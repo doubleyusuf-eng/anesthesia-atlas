@@ -1,0 +1,30 @@
+.kl22d-sekil {
+  margin-inline: 0;
+  min-width: 0;
+}
+.kl22d-sekil .sk-adimlar, .kl22d-sekil .seg {
+  flex-wrap: wrap;
+}
+.kl22d-sekil .sk-t { font-size: 16px; }
+.kl22d-ilaclar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.kl22d-ilaclar .card { min-width: 0; }
+.kl22d-ilaclar table { width: 100%; border-collapse: collapse; }
+.kl22d-ilaclar th, .kl22d-ilaclar td {
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  padding: .4rem .22rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .kl22d-sekil .sk-cz-ic { grid-template-columns: minmax(0, 1fr); }
+  [data-viz="kl22d_igne"] .sk-cz-p text { font-size: 17px !important; }
+  [data-viz="kl22d_hiatus"] .sk-cz-p text { font-size: 21px !important; }
+  [data-viz="kl22d_pozisyon"] .sk-cz-p text { font-size: 40px !important; }
+}
+.kl22d-sekil .sk-svg { max-width: 30rem; }

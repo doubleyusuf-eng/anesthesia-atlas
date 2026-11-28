@@ -16,7 +16,7 @@
     fizik: { on: 'fk', hazir: () => window.FK_HAZIR || [] },
     klinik: { on: 'kl', hazir: () => window.KL_HAZIR || [] },
   };
-  const BOLUM = /^dersler\/(fizyoloji|farmakoloji|anatomi|fizik|klinik)\/(ek\d\d|\d\d[a-f]?)$/;
+  const BOLUM = /^dersler\/(fizyoloji|farmakoloji|anatomi|fizik|klinik)\/(ek\d\d|\d\d[a-h]?)$/;
   function anahtar() {
     const h = ham();
     if (!h) return 'giris';

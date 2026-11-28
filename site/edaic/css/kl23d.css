@@ -1,0 +1,11 @@
+.kl23d-kart {
+  margin-block: .65rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.kl23d-kart summary { cursor: pointer; font-weight: 700; }
+.kl23d-kart dt { font-weight: 650; margin-top: 1em; }
+.kl23d-kart dd { margin: .2em 0 .8em; }
+[id^="kl23d-"] .sk-cz-p text { font-size: max(38px, 1em) !important; }
+[id^="kl23d-"] .sk-ust .seg { flex-wrap: wrap; }

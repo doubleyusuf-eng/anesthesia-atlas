@@ -1,0 +1,16 @@
+[id^="kl22e-"] .seg { flex-wrap: wrap; }
+[id^="kl22e-"] .sk-svg { max-width: 30rem; margin-inline: auto; }
+[id^="kl22e-"] .sk-svg .sk-t { font-size: 17px; }
+[id^="kl22e-"] .card { min-width: 0; }
+.kl22e-sayilar { width: 100%; border-collapse: collapse; }
+.kl22e-sayilar th, .kl22e-sayilar td {
+  padding: .45rem .35rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.kl22e-sayilar td { font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  [id^="kl22e-"] .cols { grid-template-columns: minmax(0, 1fr); }
+  [id^="kl22e-"] .sk-cz-p text { font-size: 16px !important; }
+}

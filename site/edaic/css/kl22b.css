@@ -1,0 +1,14 @@
+.kl22b-sekil .sk-svg { max-width: 620px; }
+.kl22b-sekil .sk-t { font-size: 15px; }
+.kl22b-sekil .seg { display: flex; flex-wrap: wrap; }
+.kl22b-sekil .seg button { white-space: normal; }
+.kl22b-sekil .sk-cz-p text { font-size: 41px !important; }
+.kl22b-kontroller { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .8rem; margin: .75rem 0; }
+.kl22b-kontroller label { display: grid; align-content: end; gap: .35rem; color: var(--ink); }
+.kl22b-kontroller label[hidden] { display: none; }
+.kl22b-kontroller select { width: 100%; min-width: 0; padding: .55rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--paper); color: var(--ink); font: inherit; }
+.kl22b-tablo { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.kl22b-tablo caption { text-align: left; font-weight: 700; padding-block: .7rem; }
+.kl22b-tablo th, .kl22b-tablo td { padding: .6rem; border-bottom: 1px solid var(--line); text-align: left; overflow-wrap: anywhere; }
+.kl22b-basvuru { margin-block: 1rem; padding: .75rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: .55rem; }
+.kl22b-basvuru summary { cursor: pointer; font-weight: 650; }

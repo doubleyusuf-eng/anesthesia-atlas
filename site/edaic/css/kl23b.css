@@ -1,0 +1,9 @@
+.kl23b-sekil { min-width: 0; }
+.kl23b-sekil .sk-t { font-size: 16px; }
+.kl23b-sekil .seg { flex-wrap: wrap; }
+.kl23b-karsilastirma { display: grid; gap: .45rem; }
+.kl23b-karsilastirma dt { font-weight: 700; }
+.kl23b-karsilastirma dd { margin: 0 0 .75rem; }
+@media (max-width: 480px) {
+  .kl23b-sekil .sk-cz-p text { font-size: 40px !important; }
+}

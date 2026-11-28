@@ -1,0 +1,19 @@
+.kl23h-liste {
+  padding-inline-start: 1.3rem;
+}
+.kl23h-liste li + li {
+  margin-block-start: .5rem;
+}
+.kl23h-sekil .seg {
+  flex-wrap: wrap;
+}
+.kl23h-sekil .sk-svg {
+  max-width: 38rem;
+  margin-inline: auto;
+}
+@media (max-width: 560px) {
+  .kl23h-sekil .sk-cz-p text {
+    font-size: 42px !important; /* 1024 birimlik resim dar ekranda küçülür. */
+    dominant-baseline: auto;
+  }
+}

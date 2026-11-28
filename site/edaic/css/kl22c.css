@@ -1,0 +1,16 @@
+.kl22c-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.kl22c-kartlar .card { min-width: 0; }
+.kl22c-kartlar h4 { margin: 0 0 .5rem; color: var(--ink); }
+.kl22c-kartlar p { margin: 0; }
+.kl22c-kartlar br { display: block; content: ""; margin-bottom: .45rem; }
+.kl22c-tablo { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+.kl22c-tablo th:first-child { width: 34%; }
+@media (max-width: 560px) {
+  [id^="kl22c-"] .sk-t { font-size: 15px; }
+  [id^="kl22c-"] .sk-cz-p text { font-size: 39px !important; }
+  [id^="kl22c-"] .seg { max-width: 100%; }
+}

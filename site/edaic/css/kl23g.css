@@ -1,0 +1,7 @@
+#kl23g-pv .viz, #kl23g-pecs .viz { margin-block: 1.25rem; }
+@media (max-width: 559px) {
+  [id^="kl23g-"] .sk .sk-t { font-size: 15px; }
+  [id^="kl23g-"] .seg { flex-wrap: wrap; }
+}
+.kl23g-sina { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.kl23g-sina summary { cursor: pointer; font-weight: 650; }
