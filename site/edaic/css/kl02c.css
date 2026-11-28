@@ -1,0 +1,7 @@
+.kl02c-sekil .seg { display: flex; flex-wrap: wrap; }
+.kl02c-sekil .seg button { white-space: normal; }
+.kl02c-sekil .sk-t { font-size: 17px; }
+@media (max-width: 560px) {
+  .kl02c-sekil .sk-cz-ic { display: grid; grid-template-columns: minmax(0,1fr); }
+  .kl02c-sekil .sk-cz-p text { font-size: 40px !important; }
+}

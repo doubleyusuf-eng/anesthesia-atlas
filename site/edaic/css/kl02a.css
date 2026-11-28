@@ -1,0 +1,24 @@
+.kl02a-boy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .65rem;
+  padding: 0;
+  list-style: none;
+}
+.kl02a-boy li, .kl02a-detay {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: .85rem 1rem;
+  border-radius: .65rem;
+}
+.kl02a-detay summary { font-weight: 650; cursor: pointer; }
+[id^="kl02a-"] .seg { flex-wrap: wrap; }
+[id^="kl02a-"] .sk-cz-p text { font-size: 36px !important; }
+[id^="kl02a-"] .sk-t { font-size: 15px; }
+
+.kl02a-aci { margin: 1rem 0; }
+.kl02a-aci svg { width: min(16rem, 100%); display: block; }
+.kl02a-detay table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+.kl02a-detay th { text-align: start; }
+[id^="kl02a-"] .sk-svg { max-width: 32rem; }

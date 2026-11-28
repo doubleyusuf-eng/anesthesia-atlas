@@ -1,0 +1,3 @@
+.kl01a-tablo { width: 100%; table-layout: fixed; min-width: 0; }
+.kl01a-tablo :is(th, td) { overflow-wrap: anywhere; }
+[id^="kl01a-"] .sk-ust .seg { flex-wrap: wrap; }

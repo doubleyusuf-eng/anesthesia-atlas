@@ -1,0 +1,13 @@
+.kl16a-sekil { margin-inline: 0; min-width: 0; }
+.kl16a-sekil .seg { flex-wrap: wrap; }
+.kl16a-malzeme { display: grid; grid-template-columns: minmax(8rem, 1fr) 3fr; gap: .65rem 1rem; }
+.kl16a-malzeme dt { font-weight: 700; }
+.kl16a-malzeme dd { margin: 0; }
+@media (max-width: 560px) {
+  .kl16a-malzeme { grid-template-columns: 1fr; gap: .25rem; }
+  .kl16a-malzeme dd { margin-bottom: .65rem; }
+  .kl16a-sekil .sk-t { font-size: 15px; }
+}
+@media (max-width: 560px) {
+  .kl16a-sekil .sk-cz-p text { font-size: 40px !important; }
+}

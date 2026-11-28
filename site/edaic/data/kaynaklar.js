@@ -109,6 +109,16 @@ window.KAYNAKLAR = {
     tur: 'Kitap · John Wiley & Sons', tarih: '2014 · sayfa numaraları basılı kitap sayfalarıdır',
     not: 'Anatomi derslerinin ana kaynağı; dersler kitabın 8 bölümünü sırayla izler, uzun bölümler kitabın kendi başlıklarına göre birkaç derse bölünür. Ders metinleri, sorular ve çizimler bu atlas için yazılmış/üretilmiştir; kitaptan metin ya da şekil kopyalanmamıştır.',
   },
+  K7: {
+    ad: 'Butterworth JF, Mackey DC, Wasnick JD. Morgan & Mikhail\'s Clinical Anesthesiology, 7. baskı',
+    tur: 'Kitap · McGraw Hill', tarih: '2022 · sayfa numaraları kitabın PDF sürümünün fiziksel sayfalarıdır',
+    not: 'Klinik anesteziyoloji derslerinin ana kaynağı; dersler kitabın bölümlerini sırayla izler, uzun bölümler kitabın kendi başlıklarına göre birkaç derse bölünür. Ders metinleri, sorular ve şekiller bu atlas için yazılmış/üretilmiştir; kitaptan metin ya da şekil kopyalanmamıştır. Doz ve uygulama bilgileri sınav hazırlığı içindir; klinik karar için güncel ürün bilgisine ve kılavuzlara bakın.',
+  },
+  K8: {
+    ad: 'Gropper MA (ed.). Miller Anestezi, 9. baskı (Türkçe çeviri, 2 cilt)',
+    tur: 'Kitap · Türkçe çeviri', tarih: 'Özgün baskı 2020 · sayfa numaraları çevirinin PDF sürümünün fiziksel sayfalarıdır (cilt belirtilir)',
+    not: 'Klinik anesteziyoloji derslerinde yalnız Morgan & Mikhail\'in kısa kaldığı konularda tamamlayıcı kaynak. Ders metinleri bu atlas için yazılmıştır; kitaptan metin ya da şekil kopyalanmamıştır.',
+  },
   K6: {
     ad: 'Middleton B, Phillips J, Stacey S. Physics in Anaesthesia, 2. baskı',
     tur: 'Kitap · Scion Publishing', tarih: '2021 · sayfa numaraları kitabın PDF sürümünün fiziksel sayfalarıdır',

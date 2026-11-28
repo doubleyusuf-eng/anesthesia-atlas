@@ -568,8 +568,8 @@ SAYFALAR['dersler'] = {
     <a class="card" href="#/dersler/farmakoloji"><span class="no">02 · Yayında · ders ders</span><h3>Farmakoloji</h3><p class="small muted">Farmakokinetik, farmakodinamik, reseptörler; anestezik, analjezik, kas gevşetici, kardiyovasküler ilaçlar; sıvılar, antimikrobiyaller, koagülasyon, hormonlar.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 2</span></span></a>
     <a class="card" href="#/dersler/fizik"><span class="no">03 · Yayında · ders ders</span><h3>Fizik ve klinik ölçüm</h3><p class="small muted">Gazlar, buharlar, akım ve basınç; monitörler, vaporizatör ve ventilatör; optik, ultrason, elektrik güvenliği; temel matematik ve istatistik.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 2</span></span></a>
     <a class="card" href="#/dersler/anatomi"><span class="no">04 · Yayında · ders ders</span><h3>Anatomi</h3><p class="small muted">Hava yolu, toraks ve kalp; omurga ve vertebral kanal; periferik, otonom ve kraniyal sinirler; orbita, karın duvarı, ağrı yolları.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 1</span></span></a>
-    <div class="card planned"><span class="no">05 · Planlanıyor</span><h3>İstatistik</h3><p class="small muted">Veri, olasılık, dağılımlar; parametrik ve parametrik olmayan testler.</p><span class="where"><span class="tag basic">Paper A</span></span></div>
-    <div class="card planned"><span class="no">06 · Planlanıyor</span><h3>Klinik anesteziyoloji</h3><p class="small muted">Preoperatif değerlendirme, genel ve rejyonel anestezi, obstetrik, yan dallar, komplikasyonlar.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 3</span></span></div>
+    <a class="card" href="#/dersler/fizik/29"><span class="no">05 · Yayında · fizik modülünde</span><h3>İstatistik</h3><p class="small muted">Hata ve belirsizlik, çalışma tasarımı, meta-analiz, veri türleri, dağılımlar, merkezi eğilim ve yayılım, yaygın istatistik testleri (Fizik · Bölüm 29).</p><span class="where"><span class="tag basic">Paper A</span></span></a>
+    <a class="card" href="#/dersler/klinik"><span class="no">06 · Hazırlanıyor · ders ders</span><h3>Klinik anesteziyoloji</h3><p class="small muted">Preoperatif değerlendirme, genel ve rejyonel anestezi, obstetrik, yan dallar, komplikasyonlar.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 3</span></span></a>
     <div class="card planned"><span class="no">07 · Planlanıyor</span><h3>Yoğun bakım</h3><p class="small muted">Dolaşım ve solunum yetmezliği, sepsis, sıvı-elektrolit, böbrek yetmezliği, travma, etik.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></div>
     <div class="card planned"><span class="no">08 · Planlanıyor</span><h3>Resüsitasyon ve acil tıp</h3><p class="small muted">Temel ve ileri yaşam desteği, hastane öncesi bakım, travma, transport.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></div>
     <div class="card planned"><span class="no">09 · Planlanıyor</span><h3>Ağrı</h3><p class="small muted">Ağrı fizyolojisi, akut ve kronik ağrı tedavisi, multidisipliner bakım, terminal dönem.</p><span class="where"><span class="tag clin">Paper B</span></span></div>
@@ -656,6 +656,28 @@ SAYFALAR['dersler/farmakoloji'] = {
   <h2>Dersler</h2>
   <p class="intro">Hazır dersler bağlantılıdır; tamamladıklarınız bu tarayıcıda işaretli kalır. Ders metinleri ve çizimler bu atlas için yazılmıştır; kitaptan kopyalanmaz. Doz ve uygulama bilgileri sınav hazırlığı içindir, klinik karar için güncel ürün bilgisine ve kılavuzlara bakın.</p>
   <div class="viz"><div data-viz="farIcindekiler"></div></div>
+</section>`,
+};
+
+SAYFALAR['dersler/klinik'] = {
+  grup: 'dersler', eyebrow: 'Dersler · 06', baslik: 'Klinik anesteziyoloji',
+  lede: 'Klinik anesteziyoloji Part I\'de Paper B\'nin, Part II\'de SOE 3\'ün konusudur. [[S6 s. 4–8]] Dersler Morgan ve Mikhail\'in Clinical Anesthesiology kitabının bölümlerini sırayla izler; uzun bölümler kitabın kendi başlıklarına göre birkaç kısa derse bölünür. [[K7]]',
+  html: `
+<section class="wrap blk">
+  <h2>Her ders nasıl işlenir?</h2>
+  <ol class="ders-format" style="margin-top:14px">
+    <li><b>Şekille anlatım</b>Algoritmalar, karar ağaçları ve eğriler etkileşimli şema; cihaz, pozisyon ve girişim yerleri etiketli çizim.</li>
+    <li><b>Kısa anlatım</b>Kitabın bütün bilgisi, tekrar ve dolgu olmadan; dozlar, eşikler ve karşılaştırmalar kart ve tablolarla.</li>
+    <li><b>Part I'de</b>Atlas için yazılmış üç MTF sorusu.</li>
+    <li><b>Part II'de</b>SOE 3 tarzı klinik senaryo ve cevap iskeleti.</li>
+    <li><b>Kendini sına</b>Özet ve ilerleme kaydı.</li>
+  </ol>
+</section>
+
+<section class="wrap blk">
+  <h2>Dersler</h2>
+  <p class="intro">Hazır dersler bağlantılıdır; tamamladıklarınız bu tarayıcıda işaretli kalır. Ders metinleri ve şekiller bu atlas için hazırlanmıştır; kitaptan kopyalanmaz. Doz ve uygulama bilgileri sınav hazırlığı içindir, klinik karar için güncel ürün bilgisine ve kılavuzlara bakın.</p>
+  <div class="viz"><div data-viz="klIcindekiler"></div></div>
 </section>`,
 };
 

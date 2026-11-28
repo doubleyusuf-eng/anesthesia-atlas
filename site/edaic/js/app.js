@@ -14,8 +14,9 @@
     farmakoloji: { on: 'far', hazir: () => window.FAR_HAZIR || [] },
     anatomi: { on: 'an', hazir: () => window.AN_HAZIR || [] },
     fizik: { on: 'fk', hazir: () => window.FK_HAZIR || [] },
+    klinik: { on: 'kl', hazir: () => window.KL_HAZIR || [] },
   };
-  const BOLUM = /^dersler\/(fizyoloji|farmakoloji|anatomi|fizik)\/(ek\d\d|\d\d[a-f]?)$/;
+  const BOLUM = /^dersler\/(fizyoloji|farmakoloji|anatomi|fizik|klinik)\/(ek\d\d|\d\d[a-f]?)$/;
   function anahtar() {
     const h = ham();
     if (!h) return 'giris';
