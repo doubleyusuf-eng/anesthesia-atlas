@@ -10,5 +10,5 @@ window.FAR_HAZIR = ['01', '02a', '02b', '02c', '03a', '03b', '04', '05', '06a', 
 /* Fizik: kimlik 'NN' ya da 'NNa'… (data/dersler/fizik.js içindekiler). Dosyalar: css/fkX.css, data/dersler/fizik-X.js, js/ders/fkX.js. */
 window.FK_HAZIR = ['01', '02', '03', '04a', '04b', '05a', '05b', '06a', '06b', '07', '08a', '08b', '09a', '09b', '10', '11a', '11b', '12', '13', '14a', '14b', '15a', '15b', '16', '17', '18', '19', '20', '21a', '21b', '22', '23', '24', '25', '26', '27', '28', '29'];
 /* Klinik: kimlik 'NN' ya da 'NNa'… (data/dersler/klinik.js içindekiler). Dosyalar: css/klX.css, data/dersler/klinik-X.js, js/ders/klX.js. */
-window.KL_HAZIR = ['01a', '02a', '02b', '02c', '02d', '03a', '03b', '03c', '03d', '03e', '03f', '03g', '04b', '16a', '22b', '22c', '22d', '22e', '23b', '23d', '23g', '23h', '26', '27c'];
+window.KL_HAZIR = ['01a', '02a', '02b', '02c', '02d', '03a', '03b', '03c', '03d', '03e', '03f', '03g', '04b', '16a', '18b', '18c', '18d', '18e', '19a', '19b', '19c', '19d', '22b', '22c', '22d', '22e', '23b', '23d', '23g', '23h', '26', '27c'];
 window.AN_HAZIR = ['01a', '01b', '01c', '01d', '01e', '01f', '02a', '02b', '03a', '03b', '03c', '04a', '04b', '04c', '04d', '04e', '04f', '05', '06a', '06b', '06c', '06d', '06e', '07a', '07b', '07c', '08'];

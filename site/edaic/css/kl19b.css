@@ -1,0 +1,6 @@
+.kl19b-tablo { width: 100%; table-layout: fixed; min-width: 0; }
+.kl19b-tablo :is(th, td) { overflow-wrap: anywhere; }
+[id^="kl19b-"] .sk-ust .seg { flex-wrap: wrap; }
+.kl19b-kaydir { overflow-x: auto; }
+.kl19b-kaydir .kl19b-ekipman { min-width: 560px; table-layout: auto; }
+.kl19b-kaydir .kl19b-ekipman :is(th, td) { overflow-wrap: normal; }
