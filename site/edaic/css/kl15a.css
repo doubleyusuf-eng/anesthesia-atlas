@@ -1,0 +1,9 @@
+/* kl15a dersine özgü yardımcı yerleşim sınıfları */
+.kl15a-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.kl15a-kartlar .card { min-width: 0; }
+.kl15a-sekil { margin-inline: 0; }
+.kl15a-sekil .seg { flex-wrap: wrap; }

@@ -1,0 +1,12 @@
+/* Ders 13a: Karaciğer hastalığında koagülasyon ve akut/kronik hepatit */
+.kl13a-sekil {
+  margin-inline: 0;
+  min-width: 0;
+}
+.kl13a-sekil .sk-adimlar,
+.kl13a-sekil .seg {
+  flex-wrap: wrap;
+}
+.kl13a-sekil .sk-svgw {
+  min-width: 0;
+}

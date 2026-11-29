@@ -3,7 +3,7 @@
   const VIZ = window.VIZ;
 
   VIZ.kl18b_sinir = (el) => SEKIL.sahne(el, {
-    baslik: 'Doğum evreleri ve perineal blok yolakları',
+    baslik: 'Doğum evrelerinde duyu bloğu ve kaudal analjezi',
     vb: [640, 250],
     vbDar: [360, 300],
     secenek: {
@@ -12,8 +12,7 @@
       liste: [
         { d: 'evre1', ad: '1. evre (T10–L1)' },
         { d: 'evre2', ad: '2. evre (T10–S4)' },
-        { d: 'pudendal', ad: 'Pudendal blok' },
-        { d: 'terk', ad: 'Paraservikal & kaudal' }
+        { d: 'kaudal', ad: 'Kaudal blok' }
       ]
     },
     ciz: (S, t, p) => {
@@ -37,50 +36,28 @@
       if (p.evre === 'evre2') {
         if (d) {
           return [
-            S.kutu(14, 14, 332, 74, { renk: 'accent', dolgu: 'accent-soft', yazi: ['İkinci Evre: Perineal Gerilme Eklenir', 'T10–L1 (uterus) + S2–S4 (pudendal somatik)'], yc: 'b' }),
+            S.kutu(14, 14, 332, 74, { renk: 'accent', dolgu: 'accent-soft', yazi: ['İkinci Evre: Perineal Gerilme Eklenir', 'T10–L1 (uterus) + S2–S4 (perine)'], yc: 'b' }),
             S.ok([[180, 92], [180, 122]], { renk: 'accent' }),
             S.kutu(14, 126, 332, 72, { renk: 'clin', dolgu: 'clin-soft', yazi: ['Epidural Uzatma (Top-up)', 'Yarı oturur/oturur pozisyonda 10–15 mL ek doz'], yc: 'b' }),
             S.kutu(14, 214, 332, 68, { renk: 'ok', dolgu: 'ok-soft', yazi: ['Doğumdan Hemen Önce Başlanırsa', 'Tek enjeksiyonlu spinal (eyer bloğu) veya KSE'], yc: 'k' })
           ].join('');
         }
         return [
-          S.kutu(20, 20, 600, 64, { renk: 'accent', dolgu: 'accent-soft', yazi: ['İkinci Evre Ağrısı: Pelvik Taban ve Perine Gerilmesi', 'Uterus (T10–L1) + Pudendal somatik afferentler (S2–S4) → T10–S4 hedefi'], yc: 'b' }),
+          S.kutu(20, 20, 600, 64, { renk: 'accent', dolgu: 'accent-soft', yazi: ['İkinci Evre Ağrısı: Pelvik Taban ve Perine Gerilmesi', 'Uterus (T10–L1) + Perine (S2–S4) → T10–S4 hedefi'], yc: 'b' }),
           S.ok([[320, 88], [320, 120]], { renk: 'accent' }),
           S.kutu(20, 124, 286, 98, { renk: 'clin', dolgu: 'clin-soft', yazi: ['Kateter Varsa: Epidural Uzatma', 'Yarı oturur/oturur pozisyonda sakral yayılım', '5 dk test dozu sonrası 10–15 mL ek karışım'], yc: 'b' }),
           S.kutu(334, 124, 286, 98, { renk: 'basic', dolgu: 'basic-soft', yazi: ['Katetersiz Acil / Geç Başlangıç', 'Tek enjeksiyonlu epidural, KSE veya', 'Girişimsel doğumda eyer (saddle) bloğu'], yc: 'b' })
         ].join('');
       }
-      if (p.evre === 'pudendal') {
-        if (d) {
-          return [
-            S.kutu(14, 14, 332, 74, { renk: 'basic', dolgu: 'basic-soft', yazi: ['Bilateral Transvajinal Pudendal Blok', 'Koback iğnesi / Iowa trompeti → spina iskiadika altı'], yc: 'b' }),
-            S.ok([[180, 92], [180, 122]], { renk: 'basic' }),
-            S.kutu(14, 126, 332, 72, { renk: 'ok', dolgu: 'ok-soft', yazi: ['Derinlik ve Lokal Anestezik', 'Sakrospinöz ligamandan 1–1,5 cm · 10 mL %1 lidokain'], yc: 'b' }),
-            S.kutu(14, 214, 332, 68, { renk: 'crit', dolgu: 'crit-soft', yazi: ['Olası Komplikasyonlar', 'İntravasküler enjeksiyon · hematom · apse'], yc: 'k' })
-          ].join('');
-        }
-        return [
-          S.kutu(20, 20, 600, 64, { renk: 'basic', dolgu: 'basic-soft', yazi: ['Pudendal Sinir Bloğu + Perine İnfiltrasyonu', 'İkinci evrede diğer yöntemler yetersiz kaldığında veya uygulanmadığında'], yc: 'b' }),
-          S.kutu(20, 108, 286, 114, { renk: 'ok', dolgu: 'ok-soft', yazi: ['Anatomi ve Doz', 'Iowa trompeti fetüsü/vajinayı korur', 'Sakrospinöz ligamandan 1–1,5 cm derinlik', 'Negatif aspirasyonla 10 mL %1 lidokain / %2 kloroprokain'], yc: 'b' }),
-          S.kutu(334, 108, 286, 114, { renk: 'crit', dolgu: 'crit-soft', yazi: ['Komplikasyon Riski', 'İntravasküler enjeksiyon', 'Retroperitoneal hematom', 'Retropsoas veya subgluteal apse'], yc: 'b' })
-        ].join('');
-      }
-      if (d) {
-        return [
-          S.kutu(14, 14, 332, 126, { renk: 'crit', dolgu: 'crit-soft', yazi: ['Paraservikal Blok (Terk Edildi)', 'Uterus arterine yakın enjeksiyon →', 'Vazokonstriksiyon + uteroplasental yetmezlik', '→ Yüksek fetal bradikardi ve LA düzeyi'], yc: 'b' }),
-          S.kutu(14, 156, 332, 126, { renk: 'warn', dolgu: 'warn-soft', yazi: ['Obstetrik Kaudal Blok (Terk Edildi)', 'T10–L1 için çok yüksek hacim gerektirir', 'Erken pelvik kas paralizisi → baş rotasyonu bozulur', 'Kazara fetal ponksiyon riski'], yc: 'b' })
-        ].join('');
-      }
-      return [
-        S.kutu(20, 24, 286, 198, { renk: 'crit', dolgu: 'crit-soft', yazi: ['Paraservikal Pleksus Bloğu (Artık Kullanılmaz)', 'Enjeksiyon yeri uterus arterine çok yakındır', 'Uterin arter vazokonstriksiyonu yapar', 'Uteroplasental yetmezlik gelişir', 'Fetal kanda LA yükselir → fetal bradikardi'], yc: 'b' }),
-        S.kutu(334, 24, 286, 198, { renk: 'warn', dolgu: 'warn-soft', yazi: ['Obstetrik Kaudal Blok (Terk Edildi)', 'Lomber epidurale göre çok daha az esnektir', 'Üst lomber/alt torakal blok için aşırı hacim gerekir', 'Pelvik kasların erken paralizisi fetal baş rotasyonunu bozar', 'Kazara fetal ponksiyon riski taşır'], yc: 'b' })
-      ].join('');
+      return S.kutu(d ? 14 : 20, d ? 36 : 24, d ? 332 : 600, d ? 228 : 198, {
+        renk: 'warn', dolgu: 'warn-soft', yc: 'b',
+        yazi: ['Obstetrik kaudal blok', 'Perinede analjezi sağlar.', 'Üst lomber ve alt torakal düzeyler', 'için büyük hacim gerekir.', 'Pelvik kasların erken paralizisi', 'fetal başın dönüşünü bozabilir.', 'Kazara fetal ponksiyon riski düşüktür.']
+      });
     },
     metin: (p) => {
       if (p.evre === 'evre1') return 'Birinci evre analjezisinde <code>T10–L1</code> blokajı yeterlidir; PIEB ve sürekli epidural en etkili yöntemlerdir [[K7 s. 1612]].';
       if (p.evre === 'evre2') return 'İkinci evrede perineal S2–S4 liflerinin katılımıyla blokaj <code>T10–S4</code> dermatomlarına genişletilmelidir [[K7 s. 1612, 1618]].';
-      if (p.evre === 'pudendal') return 'Pudendal blokta iğne kılavuzu derinliği sınırlar; her iki tarafa <code>10 mL %1 lidokain</code> veya <code>%2 kloroprokain</code> verilir [[K7 s. 1609]].';
-      return 'Paraservikal blok fetal bradikardi, kaudal blok ise büyük hacim gereksinimi ve pelvik paralizi nedeniyle artık kullanılmamaktadır [[K7 s. 1609, 1612]].';
+      return 'Kaudal bloğun doğum eyleminde kullanımı bu sınırlamalar nedeniyle büyük ölçüde terk edilmiştir [[K7 s. 1612]].';
     }
   });
 

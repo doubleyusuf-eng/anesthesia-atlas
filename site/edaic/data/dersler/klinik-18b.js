@@ -14,7 +14,7 @@
     grup: 'dersler',
     eyebrow: 'Klinik · Bölüm 18 · Ders 18b',
     baslik: 'Doğumda nöroaksiyel analjezi: epidural, KSE ve komplikasyonlar',
-    lede: 'Doğum eyleminde perineal sinir blokları, tek başına spinal opioidler, lomber epidural tekniği, aktivasyon protokolü, komplikasyon yönetimi ve KSE/DPE yaklaşımları.',
+    lede: 'Doğum evrelerine göre duyu bloğu, tek başına spinal opioidler, lomber epidural tekniği, aktivasyon protokolü, komplikasyon yönetimi ve KSE/DPE yaklaşımları.',
     html: `
 <nav class="wrap ders-nav" aria-label="Bu derste">
   <a href="#/dersler/klinik/18b" data-scroll="kl18b-yolak">Sinir blokları ve evreler</a>
@@ -29,14 +29,14 @@
 </nav>
 
 <section class="wrap blk ders-sec" id="kl18b-yolak">
-  <h2>Doğum evrelerine göre ağrı yolakları ve perineal bloklar</h2>
-  <p class="intro">Doğum analjezisinde bloke edilmesi gereken dermatomal düzey doğumun evresine göre değişir; non-nöroaksiyel perineal sinir blokları ise yalnızca diğer tekniklerin uygulanamadığı veya yetersiz kaldığı seçilmiş durumlarda tamamlayıcı rol oynar.</p>
+  <h2>Doğum evrelerine göre ağrı yolakları ve blok düzeyi</h2>
+  <p class="intro">Doğum analjezisinde hedeflenen duyu bloğu doğumun evresine göre değişir. İkinci evreye geçerken ilk evrede sağlanan analjezi sürdürülür ve blok perineyi de kapsayacak biçimde sakral dermatomlara genişletilir [[K7 s. 1612, 1618]].</p>
 
   <p>Günümüzde tek başlarına veya birlikte uygulanan epidural ve intratekal teknikler, doğum eylemi ve doğum sırasında annenin uyanık ve iş birliğine açık kalmasını sağlarken mükemmel analjezi sunabildikleri için en sık tercih edilen yöntemlerdir [[K7 s. 1609]]. Gebeliğin temel fizyolojisi ve uterotonik farmakolojisi için <a href="#/dersler/fizyoloji/82">Fizyoloji 82</a> ile <a href="#/dersler/farmakoloji/26b">Farmakoloji 26b</a> derslerine bakılabilir.</p>
 
-  <p>Diğer anestezi yöntemlerinin kullanılmadığı ya da yetersiz kaldığı ikinci evre doğumlarda pudendal sinir blokları perine anestezisi sağlamak amacıyla sıklıkla perineye lokal anestezik infiltrasyonuyla birleştirilir [[K7 s. 1609]]. Uygulama sırasında iğneyi transvajinal yolla her iki tarafta spina iskiadikanın altına yerleştirmek için özel bir Koback iğnesi veya Iowa trompeti adı verilen iğne kılavuzu kullanılır [[K7 s. 1609]]. İğne sakrospinöz ligamandan <code>1–1,5 cm</code> ilerletilir ve iğne aspirasyonunun negatif olduğu doğrulandıktan sonra her iki tarafa <code>10 mL %1 lidokain</code> veya <code>%2 kloroprokain</code> enjekte edilir [[K7 s. 1609]]. İğne kılavuzu enjeksiyon derinliğini sınırlandırarak fetüsü ve vajina duvarını iğneden korur; buna rağmen intravasküler enjeksiyon, retroperitoneal hematom ve retropsoas veya subgluteal apse gibi komplikasyonlar gelişebilir [[K7 s. 1609]].</p>
+  <p>Pudendal ve paraservikal blok önceki derste işlendi: <a href="#/dersler/klinik/18a">18a</a>.</p>
 
-  <p>Paraservikal pleksus blokları görece yüksek fetal bradikardi oranıyla ilişkili bulunmaları nedeniyle artık kullanılmamaktadır [[K7 s. 1609]]. Enjeksiyon alanının uterus arterine çok yakın olması uterin arter vazokonstriksiyonuna, uteroplasental yetersizliğe ve fetal kanda lokal anestezik düzeylerinin yükselmesine yol açabilir [[K7 s. 1609]]. Benzer biçimde obstetrik kaudal enjeksiyonlar da lomber epidurale kıyasla daha az çok yönlü olduklarından büyük ölçüde terk edilmiştir [[K7 s. 1612]]. Perineal anestezi için etkili olsalar bile üst lomber ve alt torakal dermatomları bloke etmek için büyük hacimde lokal anestezik gerektirirler [[K7 s. 1612]]. Ayrıca kaudal enjeksiyonlar fetal başın normal rotasyonunu bozabilen erken pelvik kas paralizisi ve küçük de olsa kazara fetal ponksiyon riskiyle ilişkilendirilmiştir [[K7 s. 1612]].</p>
+  <p>Obstetrik kaudal enjeksiyonlar lomber epidurale kıyasla daha az çok yönlü olduklarından büyük ölçüde terk edilmiştir [[K7 s. 1612]]. Perineal anestezi için etkili olsalar bile üst lomber ve alt torakal dermatomları bloke etmek için büyük hacimde lokal anestezik gerektirirler [[K7 s. 1612]]. Ayrıca kaudal enjeksiyonlar fetal başın normal rotasyonunu bozabilen erken pelvik kas paralizisi ve küçük de olsa kazara fetal ponksiyon riskiyle ilişkilendirilmiştir [[K7 s. 1612]].</p>
 
   <div class="card">
     <p><strong>Doğum evrelerine göre nöral blokaj hedefleri ve yöntem seçimi:</strong></p>
@@ -48,11 +48,10 @@
     </ul>
   </div>
 
-  ${sekil('kl18b_sinir', 'Doğum evreleri (T10–L1 vs T10–S4), pudendal ve paraservikal blok farkları', [
-    'Birinci evre visseral ağrısı T10–L1 dermatomlarından taşınır; PIEB, sürekli epidural veya KSE tercih edilir.',
-    'İkinci evrede S2–S4 pudendal somatik afferentler eklendiğinden blok T10–S4 düzeyine uzatılır.',
-    'Pudendal blokta Koback iğnesi veya Iowa trompetiyle sakrospinöz ligamandan 1–1,5 cm ilerlenip 10 mL %1 lidokain/%2 kloroprokain verilir.',
-    'Paraservikal blok uterin arter vazokonstriksiyonu ve fetal bradikardi; kaudal blok ise aşırı hacim, pelvik kas paralizisi ve fetal ponksiyon riskiyle terk edilmiştir.'
+  ${sekil('kl18b_sinir', 'Doğum evrelerinde duyu bloğunun sınırları ve kaudal bloğun yeri', [
+    'Birinci evrede uterus kasılmaları ve serviksin açılmasıyla oluşan ağrı için T10–L1 düzeyinde duyu bloğu yeterlidir. Bu evrede başlanan sürekli epidural analjezi vajinal doğum için de kullanılabilir [[K7 s. 1612]].',
+    'İkinci evrede perine gerildiğinde duyu bloğunun alt sınırı S4’e uzanmalıdır. Epidural kateteri bulunan gebe, ek dozdan önce yarı oturur veya oturur pozisyona alınır [[K7 s. 1612, 1618–1619]].',
+    'Kaudal blok perinede analjezi sağlar. Üst lomber ve alt torakal dermatomlara ulaşmak için yüksek hacim gerekir. Pelvik kaslarda erken paralizi fetal başın normal dönüşünü engelleyebilir [[K7 s. 1612]].'
   ])}
 </section>
 
@@ -320,7 +319,7 @@
 <section class="wrap blk ders-sec" id="kl18b-ozet">
   <h2>Özet</h2>
   <ul class="ozet">
-    <li>Birinci evre analjezisi <code>T10–L1</code>, ikinci evre <code>T10–S4</code> blokaj gerektirir; pudendal blok spina iskiadika altında <code>1–1,5 cm</code> derinlikten yapılırken paraservikal ve kaudal bloklar terk edilmiştir [[K7 s. 1609, 1612]].</li>
+    <li>Birinci evre analjezisi <code>T10–L1</code>, ikinci evre <code>T10–S4</code> duyu bloğu gerektirir. Obstetrik kaudal blok büyük ölçüde terk edilmiştir [[K7 s. 1612]].</li>
     <li>Tek başına spinal opioidler sempatektomiyi tolere edemeyen ağır kalp hastalarında yararlıdır; standart doğum analjezisinde ise <code>%0,0625–%0,125</code> bupivakain/ropivakain + düşük doz opioid sinerjisi motor bloğu azaltır [[K7 s. 1610, 1616]].</li>
     <li>Gebede epidural aralık ortalama <code>6 cm</code> derinliktedir; çok delikli kateter <code>4–6 cm</code> ilerletilir, hava direnç kaybı <code>≤2–3 mL</code> ile sınırlanır ve SC UFH için <code>4–6 saat</code>, DMAH için <code>10–12 saat</code> beklenir [[K7 s. 1612, 1614, 1616]].</li>
     <li>Negatif aspirasyon yanlış yerleşimi dışlamaz; her doz test dozu gibi <code>≤5 mL</code> artırımlarla verilir, hipotansiyonda IV fenilefrin (<code>40–120 mcg</code>) + sola deplasman, bupivakain LAST'ında derhal <code>%20 Intralipid</code> uygulanır [[K7 s. 1619–1620]].</li>
@@ -341,18 +340,18 @@
 
   VERI.sorular['kl18b-1'] = soru(
     1,
-    'Doğum eyleminde perineal sinir blokları ve tek başına spinal opioid analjezisiyle ilgili aşağıdaki ifadelerden hangileri doğrudur?',
+    'Doğum eyleminde duyu bloğunun kapsamı ve spinal opioid analjezisiyle ilgili aşağıdaki ifadelerden hangileri doğrudur?',
     'K7 Bölüm 41 · Obstetrik anestezi',
     [
       {
-        t: 'Paraservikal pleksus bloğu uterus arterine yakınlığı nedeniyle uterin vazokonstriksiyon ve fetal bradikardiye yol açabildiğinden artık kullanılmamaktadır.',
-        d: true,
-        n: 'Doğru. Uterus arteriyle yakın komşuluk uterin vazokonstriksiyona, uteroplasental yetersizliğe ve fetal kanda yüksek lokal anestezik düzeyine neden olur [[K7 s. 1609]].'
+        t: 'Doğumun ikinci evresinde T10–L1 ile sınırlı bir duyu bloğu perine ağrısını gidermek için yeterlidir.',
+        d: false,
+        n: 'Yanlış. Birinci evrede T10–L1 yeterlidir. İkinci evrede perine ağrısı da eklendiği için blok T10–S4 dermatomlarını kapsamalıdır [[K7 s. 1612]].'
       },
       {
-        t: 'Pudendal sinir bloğunda Iowa trompeti kılavuzu sakrospinöz ligamandan 4–5 cm ilerletilerek her iki tarafa 20 mL %0,5 bupivakain enjekte edilir.',
-        d: false,
-        n: 'Yanlış. İğne spina iskiadika altında sakrospinöz ligamandan 1–1,5 cm ilerletilir ve negatif aspirasyon sonrası 10 mL %1 lidokain veya %2 kloroprokain verilir [[K7 s. 1609]].'
+        t: 'Doğum analjezisinde nöroaksiyel opioide lokal anestezik eklenmesi opioid doz gereksinimini azaltır.',
+        d: true,
+        n: 'Doğru. Opioid ile lokal anesteziğin sinerjisi, her iki ilacın da daha düşük dozlarda etkili olmasını sağlar [[K7 s. 1609–1610]].'
       },
       {
         t: 'Ağır aort darlığı veya Eisenmenger sendromu gibi fonksiyonel sempatektomiyi tolere edemeyecek hastalarda tek başına spinal opioid teknikleri yararlıdır.',

@@ -1,0 +1,4 @@
+/* Ders 16b özel stilleri */
+[id^="kl16b-"] .sk-ust .seg { flex-wrap: wrap; }
+.kl16b-tbl { width: 100%; table-layout: fixed; min-width: 0; }
+.kl16b-tbl :is(th, td) { overflow-wrap: anywhere; }
