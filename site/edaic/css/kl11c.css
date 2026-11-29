@@ -1,0 +1,6 @@
+.kl11c-sekil .seg { flex-wrap: wrap; }
+.kl11c-sekil .seg button { white-space: normal; }
+.kl11c-sekil .viz-cap { overflow-wrap: break-word; }
+@media (max-width: 560px) {
+  .kl11c-sekil .sk-t { font-size: 15px; }
+}

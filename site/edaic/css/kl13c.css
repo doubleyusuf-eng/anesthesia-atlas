@@ -1,0 +1,13 @@
+.kl13c-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.kl13c-kartlar > article { min-width: 0; }
+.kl13c-kartlar h4 { margin-top: 0; }
+.kl13c-formul { overflow-wrap: anywhere; font-weight: 600; }
+.kl13c-sekil .seg { flex-wrap: wrap; }
+.kl13c-sekil .sk-t { font-size: 16px; }
+@media (max-width: 480px) {
+  .kl13c-sekil .sk-cz-p text { font-size: 42px !important; }
+}

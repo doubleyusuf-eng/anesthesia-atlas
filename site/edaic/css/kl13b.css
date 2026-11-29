@@ -1,0 +1,23 @@
+.kl13b-sekil {
+  margin-inline: 0;
+  min-width: 0;
+}
+.kl13b-sekil .sk-adimlar,
+.kl13b-sekil .seg {
+  flex-wrap: wrap;
+}
+.kl13b-sekil .sk-t {
+  font-size: 16px;
+}
+.kl13b-sekil .sk-cz-p text {
+  font-size: 40px !important;
+}
+.kl13b-sekil .sk-cz-res,
+.kl13b-sekil .sk-cz-yan {
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  .kl13b-sekil .sk-cz-ic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

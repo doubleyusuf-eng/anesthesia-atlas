@@ -1,0 +1,7 @@
+.kl09b-sekil { margin-inline: 0; min-width: 0; }
+.kl09b-sekil .seg { display: flex; flex-wrap: wrap; max-width: 100%; }
+.kl09b-sekil .seg button { white-space: normal; line-height: 1.3; }
+.kl09b-sekil .sk-t { font-size: 15px; }
+.kl09b-sinama { margin-block: 1rem; padding: .8rem 1rem; border-inline-start: 3px solid var(--c-clin); background: var(--paper); }
+.kl09b-sinama summary { color: var(--ink); font-weight: 650; cursor: pointer; }
+.kl09b-sinama p { margin-bottom: 0; }

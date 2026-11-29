@@ -1,0 +1,17 @@
+.kl09a-ilaclar {
+  display: grid;
+  gap: .45rem;
+  max-width: 54rem;
+}
+.kl09a-ilaclar details {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: .55rem;
+  padding: .65rem .9rem;
+}
+.kl09a-ilaclar summary {
+  cursor: pointer;
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+.kl09a-ilaclar details p { margin: .5rem 0; }

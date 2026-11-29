@@ -1,0 +1,10 @@
+.kl15b-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.kl15b-kartlar .card { min-width: 0; }
+.kl15b-sekil { margin-inline: 0; }
+.kl15b-sekil .seg { flex-wrap: wrap; }
+.kl15b-sekil .sk-cz-p text { font-size: 40px !important; }
+.kl15b-sekil .sk-cz-svg[viewBox^="655 "] .sk-cz-p text { font-size: 11.5px !important; }
