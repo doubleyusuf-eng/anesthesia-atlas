@@ -571,8 +571,8 @@ SAYFALAR['dersler'] = {
     <a class="card" href="#/dersler/fizik/29"><span class="no">05 · Yayında · fizik modülünde</span><h3>İstatistik</h3><p class="small muted">Hata ve belirsizlik, çalışma tasarımı, meta-analiz, veri türleri, dağılımlar, merkezi eğilim ve yayılım, yaygın istatistik testleri (Fizik · Bölüm 29).</p><span class="where"><span class="tag basic">Paper A</span></span></a>
     <a class="card" href="#/dersler/klinik"><span class="no">06 · Yayında · ders ders</span><h3>Klinik anesteziyoloji</h3><p class="small muted">Preoperatif değerlendirme, genel ve rejyonel anestezi, obstetrik, yan dallar, komplikasyonlar.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 3</span></span></a>
     <a class="card" href="#/dersler/yogun"><span class="no">07 · Yayında · ders ders</span><h3>Yoğun bakım</h3><p class="small muted">Dolaşım ve solunum yetmezliği, sepsis, sıvı-elektrolit, böbrek yetmezliği, travma, etik.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></a>
-    <div class="card planned"><span class="no">08 · Planlanıyor</span><h3>Resüsitasyon ve acil tıp</h3><p class="small muted">Temel ve ileri yaşam desteği, hastane öncesi bakım, travma, transport.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></div>
-    <div class="card planned"><span class="no">09 · Planlanıyor</span><h3>Ağrı</h3><p class="small muted">Ağrı fizyolojisi, akut ve kronik ağrı tedavisi, multidisipliner bakım, terminal dönem.</p><span class="where"><span class="tag clin">Paper B</span></span></div>
+    <a class="card" href="#/dersler/resus"><span class="no">08 · Yayında · ders ders</span><h3>Resüsitasyon ve acil tıp</h3><p class="small muted">Temel ve ileri yaşam desteği, hastane öncesi bakım, travma, transport.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></a>
+    <a class="card" href="#/dersler/agri"><span class="no">09 · Yayında · ders ders</span><h3>Ağrı</h3><p class="small muted">Ağrı fizyolojisi, akut ve kronik ağrı tedavisi, multidisipliner bakım, terminal dönem.</p><span class="where"><span class="tag clin">Paper B</span></span></a>
   </div>
   <p class="small muted" style="margin-top:12px">Etiketler konunun nerede sınandığını gösterir (Hazırlık › Beklenen bilgi). [[S6 s. 4–9]]</p>
 </section>`,
@@ -700,6 +700,50 @@ SAYFALAR['dersler/yogun'] = {
   <h2>Dersler</h2>
   <p class="intro">Hazır dersler bağlantılıdır; tamamladıklarınız bu tarayıcıda işaretli kalır. Ders metinleri ve şekiller bu atlas için hazırlanmıştır; kitaptan kopyalanmaz. Doz ve uygulama bilgileri sınav hazırlığı içindir, klinik karar için güncel ürün bilgisine ve kılavuzlara bakın.</p>
   <div class="viz"><div data-viz="ybIcindekiler"></div></div>
+</section>`,
+};
+
+SAYFALAR['dersler/resus'] = {
+  grup: 'dersler', eyebrow: 'Dersler · 08', baslik: 'Resüsitasyon ve acil tıp',
+  lede: 'Resüsitasyon ve acil tıp Part I\'de Paper B\'nin, Part II\'de SOE 4\'ün konusudur. [[S6 s. 4–9]] Dersler Morgan ve Mikhail\'in Clinical Anesthesiology kitabının travma–acil cerrahi ve kardiyopulmoner resüsitasyon bölümlerini sırayla izler; uzun bölümler kitabın kendi başlıklarına göre birkaç kısa derse bölünür. [[K7]]',
+  html: `
+<section class="wrap blk">
+  <h2>Her ders nasıl işlenir?</h2>
+  <ol class="ders-format" style="margin-top:14px">
+    <li><b>Şekille anlatım</b>Algoritmalar, karar ağaçları ve eğriler etkileşimli şema; cihaz, pozisyon ve girişim yerleri etiketli çizim.</li>
+    <li><b>Kısa anlatım</b>Kitabın bütün bilgisi, tekrar ve dolgu olmadan; dozlar, eşikler ve karşılaştırmalar kart ve tablolarla.</li>
+    <li><b>Part I'de</b>Atlas için yazılmış üç MTF sorusu.</li>
+    <li><b>Part II'de</b>SOE 4 tarzı acil/resüsitasyon senaryosu ve cevap iskeleti.</li>
+    <li><b>Kendini sına</b>Özet ve ilerleme kaydı.</li>
+  </ol>
+</section>
+
+<section class="wrap blk">
+  <h2>Dersler</h2>
+  <p class="intro">Hazır dersler bağlantılıdır; tamamladıklarınız bu tarayıcıda işaretli kalır. Ders metinleri ve şekiller bu atlas için hazırlanmıştır; kitaptan kopyalanmaz. Doz ve uygulama bilgileri sınav hazırlığı içindir, klinik karar için güncel ürün bilgisine ve kılavuzlara bakın.</p>
+  <div class="viz"><div data-viz="rsIcindekiler"></div></div>
+</section>`,
+};
+
+SAYFALAR['dersler/agri'] = {
+  grup: 'dersler', eyebrow: 'Dersler · 09', baslik: 'Ağrı',
+  lede: 'Ağrı Part I\'de Paper B\'nin konusudur. [[S6 s. 4–9]] Dersler Morgan ve Mikhail\'in Clinical Anesthesiology kitabının kronik ağrı tedavisi bölümünü sırayla izler; uzun bölüm kitabın kendi başlıklarına göre birkaç kısa derse bölünür. [[K7]]',
+  html: `
+<section class="wrap blk">
+  <h2>Her ders nasıl işlenir?</h2>
+  <ol class="ders-format" style="margin-top:14px">
+    <li><b>Şekille anlatım</b>Algoritmalar, karar ağaçları ve eğriler etkileşimli şema; cihaz, pozisyon ve girişim yerleri etiketli çizim.</li>
+    <li><b>Kısa anlatım</b>Kitabın bütün bilgisi, tekrar ve dolgu olmadan; dozlar, eşikler ve karşılaştırmalar kart ve tablolarla.</li>
+    <li><b>Part I'de</b>Atlas için yazılmış üç MTF sorusu.</li>
+    <li><b>Part II'de</b>SOE tarzı ağrı senaryosu ve cevap iskeleti.</li>
+    <li><b>Kendini sına</b>Özet ve ilerleme kaydı.</li>
+  </ol>
+</section>
+
+<section class="wrap blk">
+  <h2>Dersler</h2>
+  <p class="intro">Hazır dersler bağlantılıdır; tamamladıklarınız bu tarayıcıda işaretli kalır. Ders metinleri ve şekiller bu atlas için hazırlanmıştır; kitaptan kopyalanmaz. Doz ve uygulama bilgileri sınav hazırlığı içindir, klinik karar için güncel ürün bilgisine ve kılavuzlara bakın.</p>
+  <div class="viz"><div data-viz="agIcindekiler"></div></div>
 </section>`,
 };
 

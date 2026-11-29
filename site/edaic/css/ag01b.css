@@ -1,0 +1,11 @@
+.ag01b-sekil { margin-inline: 0; min-width: 0; }
+.ag01b-sekil .sk-adimlar { display: flex; flex-wrap: wrap; }
+.ag01b-sekil .sk-t { font-size: 16px; }
+.ag01b-sekil .sk-cz-p text { font-weight: 700; }
+.ag01b-tablo { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.ag01b-tablo th, .ag01b-tablo td { padding: .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.ag01b-tablo th:first-child { width: 28%; }
+.ag01b-tablo caption { text-align: left; font-weight: 600; padding-block: .6rem; }
+@media (max-width: 640px) {
+  .ag01b-sekil .sk-cz-p text { font-size: 40px !important; }
+}

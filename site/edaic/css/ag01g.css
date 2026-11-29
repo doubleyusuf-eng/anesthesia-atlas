@@ -1,0 +1,12 @@
+.ag01g-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.ag01g-kartlar > article { min-width: 0; }
+.ag01g-yokla { margin-block: 1rem; }
+.ag01g-yokla summary { cursor: pointer; font-weight: 650; }
+@media (max-width: 560px) {
+  [id^="ag01g-"] .sk-cz-p text { font-size: 43px !important; }
+  [id^="ag01g-"] .sk-cz-p circle { r: 32px; }
+}

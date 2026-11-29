@@ -1,0 +1,7 @@
+.rs01c-sekil { margin-inline: 0; min-width: 0; }
+.rs01c-sekil .seg { flex-wrap: wrap; }
+.rs01c-sekil .sk-t { font-size: 16px; }
+.rs01c-okuma { margin-top: .75rem; color: var(--ink); }
+.rs01c-okuma summary { cursor: pointer; color: var(--accent-ink); }
+.rs01c-okuma dt { margin-top: .75rem; font-weight: 700; }
+.rs01c-okuma dd { margin: .25rem 0 0; }

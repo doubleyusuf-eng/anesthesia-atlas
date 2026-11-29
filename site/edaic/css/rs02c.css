@@ -1,0 +1,21 @@
+.rs02c-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .8rem;
+  list-style: none;
+  padding: 0;
+}
+.rs02c-kartlar > li {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+}
+.rs02c-sekil .seg { flex-wrap: wrap; }
+.rs02c-sekil { min-width: 0; }
+@media (max-width: 560px) {
+  .rs02c-sekil .sk-cz-p text {
+    font-size: 41px !important;
+    transform: translateY(4px);
+  }
+}

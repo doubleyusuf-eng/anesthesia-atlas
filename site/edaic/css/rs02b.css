@@ -1,0 +1,9 @@
+.rs02b-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.rs02b-kart { min-width: 0; overflow-wrap: break-word; }
+.rs02b-kart h3 { color: var(--accent-ink); }
+.rs02b-kart p + p { margin-top: .65rem; }

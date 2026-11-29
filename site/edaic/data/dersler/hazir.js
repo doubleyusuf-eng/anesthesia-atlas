@@ -14,3 +14,7 @@ window.KL_HAZIR = ['01a', '01b', '02a', '02b', '02c', '02d', '03a', '03b', '03c'
 window.AN_HAZIR = ['01a', '01b', '01c', '01d', '01e', '01f', '02a', '02b', '03a', '03b', '03c', '04a', '04b', '04c', '04d', '04e', '04f', '05', '06a', '06b', '06c', '06d', '06e', '07a', '07b', '07c', '08'];
 /* Yoğun bakım: kimlik 'NN' ya da 'NNa'… (data/dersler/yogun.js içindekiler). Dosyalar: css/ybX.css, data/dersler/yogun-X.js, js/ders/ybX.js. */
 window.YB_HAZIR = ['01a', '01b', '01c', '01d', '02a', '02b', '02c', '03', '04a', '04b', '04c', '05a', '05b', '05c'];
+/* Resüsitasyon: kimlik 'NNa'… (data/dersler/resus.js içindekiler). Dosyalar: css/rsX.css, data/dersler/resus-X.js, js/ders/rsX.js. */
+window.RS_HAZIR = ['01a', '01b', '01c', '02a', '02b', '02c'];
+/* Ağrı: kimlik 'NNa'… (data/dersler/agri.js içindekiler). Dosyalar: css/agX.css, data/dersler/agri-X.js, js/ders/agX.js. */
+window.AG_HAZIR = ['01a', '01b', '01c', '01d', '01e', '01f', '01g', '01h'];

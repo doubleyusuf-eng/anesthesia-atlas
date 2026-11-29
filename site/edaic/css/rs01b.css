@@ -1,0 +1,18 @@
+.rs01b-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .8rem;
+}
+.rs01b-kartlar > div {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+}
+.rs01b-kartlar dt { font-weight: 700; }
+.rs01b-kartlar dd { margin: .4rem 0 0; }
+.rs01b-sekil .seg { flex-wrap: wrap; }
+.rs01b-sekil .sk-svg { max-width: 540px; }
+@media (max-width: 560px) {
+  .rs01b-sekil .sk-t { font-size: 15px; }
+}

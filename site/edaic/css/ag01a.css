@@ -1,0 +1,19 @@
+.ag01a-tablo {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.ag01a-tablo th, .ag01a-tablo td {
+  padding: .55rem .65rem;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+}
+.ag01a-tablo th:first-child { width: 36%; }
+[id^="ag01a-"] .seg { flex-wrap: wrap; }
+[id^="ag01a-"] .ders-gecis { display: flex; flex-wrap: wrap; gap: 1rem; }
+[id^="ag01a-"] .sk-svg { max-width: 36rem; margin-inline: auto; display: block; }
+@media (max-width: 560px) {
+  #ag01a-korteks .sk-cz-p text { font-size: 42px !important; }
+}

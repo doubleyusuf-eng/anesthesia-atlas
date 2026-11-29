@@ -1,0 +1,11 @@
+.ag01h-dozlar { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .75rem; }
+.ag01h-dozlar .card { margin: 0; }
+[id^="ag01h-"] .sk-t { font-size: 15px; }
+[id^="ag01h-"] .sk-cz-svg { max-width: 100%; }
+@media (max-width: 480px) {
+  [id^="ag01h-"] .sk-ust .seg { flex-wrap: wrap; }
+  [id^="ag01h-"] .sk-t { font-size: 14px; }
+}
+@media (max-width: 480px) {
+  [id^="ag01h-"] .sk-cz-p text { font-size: 40px !important; }
+}

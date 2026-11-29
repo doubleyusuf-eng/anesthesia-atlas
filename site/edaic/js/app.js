@@ -16,8 +16,10 @@
     fizik: { on: 'fk', hazir: () => window.FK_HAZIR || [] },
     klinik: { on: 'kl', hazir: () => window.KL_HAZIR || [] },
     yogun: { on: 'yb', hazir: () => window.YB_HAZIR || [] },
+    resus: { on: 'rs', hazir: () => window.RS_HAZIR || [] },
+    agri: { on: 'ag', hazir: () => window.AG_HAZIR || [] },
   };
-  const BOLUM = /^dersler\/(fizyoloji|farmakoloji|anatomi|fizik|klinik|yogun)\/(ek\d\d|\d\d[a-h]?)$/;
+  const BOLUM = /^dersler\/(fizyoloji|farmakoloji|anatomi|fizik|klinik|yogun|resus|agri)\/(ek\d\d|\d\d[a-h]?)$/;
   function anahtar() {
     const h = ham();
     if (!h) return 'giris';

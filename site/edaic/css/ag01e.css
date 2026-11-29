@@ -1,0 +1,14 @@
+.ag01e-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+.ag01e-kartlar h4 { margin: 0 0 .5rem; color: var(--accent-ink); }
+.ag01e-kartlar p { margin: 0; }
+.ag01e-liste { display: grid; gap: .7rem; padding-inline-start: 1.3rem; }
+.ag01e-sekil .seg { flex-wrap: wrap; }
+.ag01e-sekil .sk-svg { max-width: 570px; }
+@media (max-width: 560px) {
+  .ag01e-sekil .sk-cz-p text { font-size: 40px !important; }
+  .ag01e-sekil .sk-cz-p circle { r: 26px; }
+}

@@ -1,0 +1,15 @@
+.rs01a-sekil { margin-inline: 0; min-width: 0; }
+.rs01a-sekil .seg { flex-wrap: wrap; }
+.rs01a-sekil summary, .rs01a-detay summary { cursor: pointer; font-weight: 600; }
+.rs01a-sekil dl { margin-block-end: 0; }
+.rs01a-sekil dt { margin-block-start: .7rem; font-weight: 700; }
+.rs01a-sekil dd { margin: .2rem 0 .65rem; }
+.rs01a-tablo { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.rs01a-tablo caption { text-align: left; margin-bottom: .5rem; }
+.rs01a-tablo th, .rs01a-tablo td { padding: .65rem; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.rs01a-tablo th:first-child { width: 30%; }
+.rs01a-detay { margin-block: 1rem; }
+@media (max-width: 480px) {
+  .rs01a-sekil .sk-svg .sk-t { font-size: 14px; }
+  .rs01a-sekil .sk-cz-p text { font-size: 42px !important; }
+}
