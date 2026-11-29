@@ -1,0 +1,31 @@
+.kl03h-sekil {
+  margin-inline: 0;
+  min-width: 0;
+}
+.kl03h-sekil .seg {
+  display: flex;
+  flex-wrap: wrap;
+}
+.kl03h-sekil .seg button {
+  max-width: 100%;
+  white-space: normal;
+}
+.kl03h-vaka {
+  padding: .75rem 1rem;
+  border-inline-start: .25rem solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: .4rem;
+}
+.kl03h-vaka p:last-child { margin-bottom: .4rem; }
+.kl03h-gecis {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .8rem 2rem;
+  margin-block-start: 1.5rem;
+}
+.kl03h-gecis a { max-width: 100%; }
+.kl03h-sekil .sk-cz-p text { font-size: 43px !important; }
+@media (max-width: 640px) {
+  .kl03h-sekil .sk-cz-l { grid-template-columns: minmax(0, 1fr); }
+}

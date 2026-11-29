@@ -1,0 +1,10 @@
+.kl01b-sekil .sk-t { font-size: 15px; }
+.kl01b-sekil .seg { flex-wrap: wrap; }
+.kl01b-vaka { border-inline-start: 4px solid var(--c-clin); background: var(--c-clin-soft); padding: 1rem 1.2rem; border-radius: .4rem; }
+.kl01b-vaka p { margin-bottom: 0; }
+.kl01b-liste dt { font-weight: 700; margin-top: .8rem; }
+.kl01b-liste dd { margin: .25rem 0 .8rem; }
+.kl01b-gecis { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.kl01b-gecis a { flex: 1 1 16rem; min-width: 0; }
+.kl01b-soru { margin-block: 1rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.kl01b-soru summary { cursor: pointer; font-weight: 600; }

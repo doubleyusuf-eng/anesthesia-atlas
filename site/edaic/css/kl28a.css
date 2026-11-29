@@ -1,0 +1,15 @@
+.kl28a-dozlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+[id^="kl28a-"] .seg {
+  flex-wrap: wrap;
+}
+[id^="kl28a-"] .viz-head h3 {
+  margin: 0;
+}
+@media (max-width: 560px) {
+  [id^="kl28a-"] .sk-cz-p text { font-size: 42px !important; }
+  [id^="kl28a-"] .sk-cz-p circle { r: 31px; }
+}

@@ -1,0 +1,10 @@
+.kl27b-viz { margin-inline: 0; }
+.kl27b-viz .seg { display: flex; flex-wrap: wrap; }
+.kl27b-viz .sk-svg { max-height: 15rem; }
+.kl27b-viz .sk-cz-p text { font-size: max(40px, 1em) !important; }
+.kl27b-tablo table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.kl27b-tablo th, .kl27b-tablo td { text-align: start; vertical-align: top; padding: .7em; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.kl27b-tablo th:first-child { width: 44%; }
+.kl27b-tablo thead { background: var(--chip); }
+.kl27b-gecis { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-block: 2rem; }
+.kl27b-gecis a { flex: 1 1 15rem; }
