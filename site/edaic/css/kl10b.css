@@ -1,0 +1,11 @@
+.kl10b-ders { min-width: 0; overflow-wrap: break-word; }
+.kl10b-ders .seg { display: flex; flex-wrap: wrap; gap: .35rem; }
+.kl10b-ders .seg button { max-width: 100%; white-space: normal; }
+.kl10b-ders .sk-t { font-size: 14px; }
+.kl10b-bulgular { padding-inline-start: 1.25rem; }
+.kl10b-bulgular li + li { margin-top: .6rem; }
+.kl10b-dal { margin-block: .7rem; }
+.kl10b-ders .sk-svgw { max-width: 660px; margin-inline: auto; }
+@media (max-width: 480px) {
+  .kl10b-ders .viz { padding-inline: .65rem; }
+}

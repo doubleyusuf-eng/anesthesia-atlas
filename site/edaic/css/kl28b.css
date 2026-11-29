@@ -1,0 +1,5 @@
+/* Ders 28b: Rutin derlenme, ağrı, ajitasyon, PONV, titreme ve taburculuk ölçütleri */
+.kl28b-ald .sk-param {
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px 14px;
+}

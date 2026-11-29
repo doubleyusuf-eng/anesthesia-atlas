@@ -1,0 +1,4 @@
+/* Ders 17b: Total kalça ve diz artroplastisi, üst ekstremite ve kan koruma */
+.kl17b-tablo { width: 100%; table-layout: fixed; min-width: 0; }
+.kl17b-tablo :is(th, td) { overflow-wrap: anywhere; }
+[id^="kl17b-"] .sk-ust .seg { flex-wrap: wrap; }
