@@ -1,0 +1,17 @@
+.kl18a-kartlar {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem}
+.kl18a-kartlar > *, .kl18a-sekil {min-width:0}
+.kl18a-tablo {width:100%; margin-block:1.5rem; table-layout:fixed}
+.kl18a-tablo caption {text-align:start; color:var(--ink); font-weight:700; padding-block:.6rem}
+.kl18a-tablo th, .kl18a-tablo td {white-space:normal; overflow-wrap:anywhere}
+.kl18a-doz {margin-block:1rem}
+.kl18a-doz dt {font-weight:700; color:var(--c-clin); border-top:1px solid var(--line); padding-top:.85rem}
+.kl18a-doz dd {margin:.25rem 0 .85rem}
+.kl18a-sekil .sk-t {font-size:16px}
+.kl18a-sekil .seg {flex-wrap:wrap}
+@media(max-width:560px) {
+  .kl18a-sekil .sk-cz-p text {font-size:44px !important}
+  .kl18a-sekil .sk-t {font-size:15px}
+}
+.kl18a-nedenler {list-style:none; padding:0}
+.kl18a-nedenler li {display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; border-bottom:1px solid var(--line); padding-block:.25rem}
+.kl18a-nedenler li span:last-child {flex-shrink:0; font-variant-numeric:tabular-nums}

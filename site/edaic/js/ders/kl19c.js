@@ -81,41 +81,41 @@
           ad: 'Sagittal kesit',
           resim: 'img/klinik/19c-kaudal.webp',
           en: 1024,
-          boy: 765,
+          boy: 683,
           noktalar: [
             {
-              x: 540,
-              y: 385,
+              x: 521,
+              y: 296,
               ad: 'Dural kesenin alt ucu',
               metin: 'Sakrokoksigeal membran geçildikten sonra iğne yalnızca birkaç mm ilerletilir; böylece dural keseye girilmez, aspirasyonla BOS yokluğu doğrulanır [[K7 s. 1704]].'
             },
             {
-              x: 565,
-              y: 448,
+              x: 528,
+              y: 410,
               ad: 'Kaudal epidural boşluk ve iğne ucu',
               metin: 'Kısa eğimli 22G iğneyle epidural boşluğa girilince kan/BOS aspirasyonu kontrol edilir ve 1:200.000 epinefrinli 2 mL test dozuyla (taşikardi yokluğu) İV yerleşim dışlanır [[K7 s. 1704–1705]].'
             },
             {
-              x: 608,
-              y: 495,
+              x: 551,
+              y: 482,
               ad: 'Sakrokoksigeal ligament/membran ("pat" hissi)',
               metin: 'İğne ligamenti karakteristik bir "pat" (pop) hissiyle geçer; direnç kaybı kullanılırsa hava embolisini önlemek için enjektör hava yerine salinle doldurulmalıdır [[K7 s. 1704]].'
             },
             {
-              x: 610,
-              y: 402,
+              x: 574,
+              y: 423,
               ad: 'Sakral hiatus ve arka sakral kornu sınırı',
               metin: 'Sakral hiatus çevresinde enfeksiyon, koagülopati veya anatomik anomali kaudal bloğa kontrendikedir; işlem lateral pozisyonda hafif anestezi altında yapılır [[K7 s. 1704]].'
             },
             {
-              x: 512,
-              y: 475,
+              x: 465,
+              y: 414,
               ad: 'Sakrumun ön gövdesi',
               metin: 'Membran geçildikten hemen sonra iğne açısının düşürülmemesi ön sakral kemik gövdesine girmeye yol açabilir [[K7 s. 1704]].'
             },
             {
-              x: 665,
-              y: 535,
+              x: 613,
+              y: 516,
               ad: '22G iğne giriş açısı ve ajan hacmi',
               metin: '%0,125–0,25 bupivakain veya %0,2 ropivakain: sakral blok 0,5 mL/kg, orta torasik blok 1,25 mL/kg (4–12 sa etki); tek dozda idrar retansiyonu sorun değildir [[K7 s. 1705]].'
             }

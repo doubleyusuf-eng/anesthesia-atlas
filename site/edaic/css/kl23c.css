@@ -1,0 +1,10 @@
+.kl23c-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.kl23c-kartlar h4 { margin-block: 0 .5rem; }
+.kl23c-kartlar p { margin: 0; }
+@media (max-width: 559px) {
+  .kl23c-resim .sk-cz-p text { font-size: 44px !important; }
+}

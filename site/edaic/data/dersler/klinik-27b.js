@@ -81,9 +81,9 @@ const KL27B_SEMA = {
 };
 const KL27B_RESIM = {
   juguler: {resim:'img/klinik/27b-juguler.webp', boy:683, ad:'Juguler ven ve karotis kesiti', noktalar:[
-    {x:277,y:361,ad:'İnternal juguler ven',metin:'Santral venöz girişimde hedefin internal juguler ven olduğunu doğrulamak için ultrason dahil birden fazla yöntem kullanılmalıdır. [[K7 s. 2333]]'},
-    {x:382,y:375,ad:'Ven lümeni',metin:'Damarın doğru seçilmesiyle kateter ucunun uygun yerde olması ayrı kontrollerdir. [[K7 s. 2333]] Hat yerleştirildikten sonra ucun kalp içine uzanması veya dar açı yapması perforasyon ve tamponad açısından önem taşır. [[K7 s. 2333]]'},
-    {x:661,y:367,ad:'Karotis arteri',metin:'Santral venöz erişim dosyalarında karotis ponksiyonu yaralanma nedenleri arasındadır. [[K7 s. 2333]] Karotise yanlışlıkla kanül yerleştirilmesiyle ilgili dosyalarda inme ve beyin hasarı bildirilmiştir. [[K7 s. 2333]]'},
+    {x:263,y:393,ad:'İnternal juguler ven',metin:'Santral venöz girişimde hedefin internal juguler ven olduğunu doğrulamak için ultrason dahil birden fazla yöntem kullanılmalıdır. [[K7 s. 2333]]'},
+    {x:484,y:387,ad:'Ven içindeki kateter',metin:'Küçük halka, juguler ven içindeki kateterin kesitidir. [[K7 s. 2333]]'},
+    {x:766,y:427,ad:'Karotis arteri',metin:'Santral venöz erişim dosyalarında karotis ponksiyonu yaralanma nedenleri arasındadır. [[K7 s. 2333]] Karotise yanlışlıkla kanül yerleştirilmesiyle ilgili dosyalarda inme ve beyin hasarı bildirilmiştir. [[K7 s. 2333]]'},
   ]},
   cihaz: {resim:'img/klinik/27b-cihaz.webp', boy:512, ad:'Hava yolu araçları', noktalar:[
     {x:478,y:227,ad:'Endotrakeal tüp',metin:'Trakeaya yerleştirilen tüpün aşırı hareketi trakea yaralanmasının olası mekanizmalarındandır. [[K7 s. 2342]] Girişimin kolay görünmesi hasarı dışlamaz. [[K7 s. 2342]]'},

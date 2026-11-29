@@ -105,9 +105,9 @@ const KL12A_RESIM = {
     [465,368,'Korunan el','Kol gövdenin yanına alındığında elin ve parmakların pedle tamamen sarılması, hareketli masa parçaları arasına sıkışma riskini azaltır. [[K7 s. 1297–1298]]']
   ],
   bobrek: [
-    [272,263,'Aksiller rulo','Rulo altta kalan üst göğüs duvarının altına yerleştirilir ve brakiyal pleksus yaralanması riskini azaltır. [[K7 s. 1310]]'],
-    [704,192,'Bacaklar arası yastık','Alttaki bacak fleksiyonda, üstteki bacak ekstansiyonda tutulurken iki bacağın arasına yastık yerleştirilir. [[K7 s. 1310]]'],
-    [449,221,'Böbrek desteği','Masa eklemindeki destek yükseltilince üstteki krista iliyaka yükselir ve cerrahi görüş iyileşir. [[K7 s. 1310]] İnferior vena kava basısı kalp debisini azaltabilir. [[K7 s. 1311]]']
+    [259,274,'Aksiller rulo','Rulo altta kalan üst göğüs duvarının altına yerleştirilir ve brakiyal pleksus yaralanması riskini azaltır. [[K7 s. 1310]]'],
+    [714,230,'Bacaklar arası yastık','Alttaki bacak fleksiyonda, üstteki bacak ekstansiyonda tutulurken iki bacağın arasına yastık yerleştirilir. [[K7 s. 1310]]'],
+    [429,250,'Böbrek desteği','Masa eklemindeki destek yükseltilince üstteki krista iliyaka yükselir ve cerrahi görüş iyileşir. [[K7 s. 1310]] İnferior vena kava basısı kalp debisini azaltabilir. [[K7 s. 1311]]']
   ],
   litotriptor: [
     [480,472,'Elektromıknatıs','Elektromanyetik cihazda dalgayı üreten metal plaka elektromıknatısın önünde bulunur. [[K7 s. 1307]]'],

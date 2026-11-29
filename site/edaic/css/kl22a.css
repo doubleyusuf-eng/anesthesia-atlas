@@ -1,0 +1,8 @@
+.kl22a-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.kl22a-kartlar .card { min-width: 0; }
+[id^="kl22a-"] figure.viz { margin-inline: 0; }
+[id^="kl22a-"] .seg { flex-wrap: wrap; }

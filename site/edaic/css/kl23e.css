@@ -1,0 +1,15 @@
+[id^="kl23e-"] .viz { margin-inline: 0; }
+[id^="kl23e-"] .seg { flex-wrap: wrap; }
+[id^="kl23e-"] .viz-cap { overflow-wrap: break-word; }
+@media (max-width: 540px) {
+  [id^="kl23e-"] .sk-t { font-size: 15px; }
+  [id^="kl23e-"] .sk-cz-p text { font-weight: 700; }
+}
+.kl23e-hacim { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.kl23e-hacim caption { text-align: start; padding-block: .75rem; }
+.kl23e-hacim th, .kl23e-hacim td { vertical-align: top; text-align: start; padding: .65rem; overflow-wrap: break-word; }
+.kl23e-hacim th:first-child { width: 43%; }
+.kl23e-hacim summary { cursor: pointer; }
+@media (max-width: 540px) {
+  [id^="kl23e-"] .sk-cz-p text { font-size: 41px !important; }
+}

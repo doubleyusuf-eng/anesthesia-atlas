@@ -63,14 +63,17 @@
     metin:p=>KL06C_SEKIL.mediasten[p.kol==='sol'?0:1][3]
   });
   VIZ.kl06c_lavaj = el => sira(el,'lavaj','Tek taraflı lavaj');
-  function resim(el,id,ad,boy,dosya) {
+  function resim(el,id,ad,boy,dosya,konumlar) {
     const veri = KL06C_RESIM[id];
     return SEKIL.cizim(el,{baslik:ad,giris:veri.giris,gorunumler:[
       {ad, resim:dosya,en:1024,boy,
-        noktalar:veri.noktalar.map(([x,y,ad,metin])=>({x,y,ad,metin}))}
+        noktalar:veri.noktalar.map(([x,y,ad,metin],i)=>{
+          if (konumlar) [x,y] = konumlar[i];
+          return {x,y,ad,metin};
+        })}
     ]});
   }
   VIZ.kl06c_saha = el => resim(el,'saha','Cerrahi sahadan ventilasyon',1121,'img/klinik/06c-saha.webp');
-  VIZ.kl06c_lateral = el => resim(el,'lateral','Lateral dekübit',512,'img/klinik/06c-lateral.webp');
+  VIZ.kl06c_lateral = el => resim(el,'lateral','Lateral dekübit',683,'img/klinik/06c-lateral.webp',[[495,260],[294,295]]);
   VIZ.kl06c_boyun = el => resim(el,'boyun','Ameliyat sonrası fleksiyon',683,'img/klinik/06c-boyun.webp');
 })();

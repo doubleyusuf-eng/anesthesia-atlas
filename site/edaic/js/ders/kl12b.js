@@ -5,11 +5,11 @@
   VIZ.kl12b_pozisyon = el => SEKIL.cizim(el, {
     baslik:'Pelvik cerrahide hiperekstansiyon',
     giris:'Masa kırığı, pelvis ve baş ucunun birbirine göre konumunu inceleyin. [[K7 s. 1311–1312]]',
-    gorunumler:[{ad:'Yandan', resim:'img/klinik/12b-pozisyon.webp', en:1024, boy:512,
+    gorunumler:[{ad:'Yandan', resim:'img/klinik/12b-pozisyon.webp', en:1024, boy:683,
       noktalar:[
-        nokta(505,226,'Masa kırığı','Hasta sırtüstü yerleştirilirken iliak krest masanın kırılma noktası üzerine getirilir. [[K7 s. 1311]]'),
-        nokta(498,125,'İliak krest hizası','Masaya ekstansiyon verildiğinde iliak krest ile kosta kenarı arasındaki mesafe artar, ancak bele aşırı yük bindirilmemelidir. [[K7 s. 1311]]'),
-        nokta(100,259,'Baş ucu','Ameliyat alanını yatay hale getirmek için masaya ayrıca baş aşağı eğim verilir. [[K7 s. 1311–1312]]')
+        nokta(464,289,'Masa kırığı','Hasta sırtüstü yerleştirilirken iliak krest masanın kırılma noktası üzerine getirilir. [[K7 s. 1311]]'),
+        nokta(451,223,'İliak krest hizası','Masaya ekstansiyon verildiğinde iliak krest ile kosta kenarı arasındaki mesafe artar, ancak bele aşırı yük bindirilmemelidir. [[K7 s. 1311]]'),
+        nokta(53,483,'Baş ucu','Ameliyat alanını yatay hale getirmek için masaya ayrıca baş aşağı eğim verilir. [[K7 s. 1311–1312]]')
       ]}]
   });
   VIZ.kl12b_trend = el => SEKIL.cizim(el, {

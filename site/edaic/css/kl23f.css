@@ -1,0 +1,26 @@
+.kl23f-sinirler {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.kl23f-sinirler article {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--c-clin);
+  border-radius: .6rem;
+  background: var(--paper);
+}
+.kl23f-sinirler h3, .kl23f-sinirler p { margin: 0; }
+.kl23f-sinirler h3 { margin-bottom: .4rem; }
+.kl23f-okuma { margin: .5rem 0 1.25rem; }
+.kl23f-okuma summary { color: var(--accent-ink); cursor: pointer; }
+.kl23f-okuma dt { margin-top: .8rem; font-weight: 700; }
+.kl23f-okuma dd { margin: .25rem 0 0; }
+[id^="kl23f-"] .sk .seg { flex-wrap: wrap; }
+@media (max-width: 560px) {
+  [data-viz="kl23f_yan"] .sk-cz-p text { font-size: 42px !important; }
+}
+@media (max-width: 560px) {
+  [data-viz="kl23f_yan"] .sk-cz-p text { font-size: 42px !important; }
+}

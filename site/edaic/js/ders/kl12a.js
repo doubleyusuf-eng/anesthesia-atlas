@@ -59,5 +59,5 @@
   VIZ.kl12a_tas = el => karar(el,'tas','Taş tedavisi seçenekleri');
   VIZ.kl12a_akciger = el => karar(el,'akciger','Lateral pozisyonda gaz değişimi');
   VIZ.kl12a_eswl = el => karar(el,'eswl','Litotripsi koşulları');
-  VIZ.kl12a_bobrek = el => resim(el,'bobrek','img/klinik/12a-bobrek.webp',512,'Böbrek destekli lateral fleksiyon','Desteklerin yerini ve bacakların konumunu inceleyin. [[K7 s. 1310]]');
+  VIZ.kl12a_bobrek = el => resim(el,'bobrek','img/klinik/12a-bobrek.webp',683,'Böbrek destekli lateral fleksiyon','Desteklerin yerini ve bacakların konumunu inceleyin. [[K7 s. 1310]]');
 })();

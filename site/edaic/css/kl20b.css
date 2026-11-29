@@ -1,0 +1,7 @@
+.kl20b-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+.kl20b-kartlar h4 { margin-top: 0; }
+.kl20b-kartlar p:last-child { margin-bottom: 0; }

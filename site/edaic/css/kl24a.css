@@ -1,0 +1,20 @@
+.kl24a-sekil .sk-svg {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+.kl24a-sekil .seg {
+  display: flex;
+  flex-wrap: wrap;
+}
+.kl24a-sekil .seg button {
+  white-space: normal;
+}
+.kl24a-yorum {
+  border-inline-start: .2rem solid var(--clin);
+  padding-inline-start: 1rem;
+  margin-block: 1.25rem;
+}
+.kl24a-yorum summary {
+  cursor: pointer;
+  font-weight: 700;
+}

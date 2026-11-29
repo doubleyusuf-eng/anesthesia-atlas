@@ -1,0 +1,10 @@
+[id^="kl23a-"] .viz .seg {
+  flex-wrap: wrap;
+}
+[id^="kl23a-"] .viz .sk-svg {
+  display: block;
+  max-width: 100%;
+}
+[id^="kl23a-"] li + li {
+  margin-block-start: .45em;
+}
