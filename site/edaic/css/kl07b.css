@@ -1,0 +1,24 @@
+.kl07b-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.kl07b-tablo {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.kl07b-tablo caption { text-align: left; font-weight: 700; }
+.kl07b-tablo th, .kl07b-tablo td {
+  border-bottom: 1px solid var(--line);
+  padding: .65rem .4rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.kl07b-tablo th:first-child { width: 34%; }
+.kl07b-iki th:first-child { width: 50%; }
+.kl07b-tablo + .kl07b-tablo { margin-top: 1rem; }
+@media (max-width: 560px) {
+  #kl07b-vaka .sk-cz-p text { font-size: 40px !important; }
+}

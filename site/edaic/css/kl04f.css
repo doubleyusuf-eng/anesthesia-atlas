@@ -1,0 +1,14 @@
+.kl04f-sekil .seg {display:flex;flex-wrap:wrap;gap:.4rem}
+.kl04f-sekil .seg button {white-space:normal;overflow-wrap:anywhere}
+.kl04f-sekil .sk-svg {max-width:680px}
+.kl04f-sekil [data-viz="kl04f_segment"] .sk-svg,
+.kl04f-sekil [data-viz="kl04f_kord"] .sk-svg {max-width:440px}
+.kl04f-tablo {width:100%;border-collapse:collapse;margin:1rem 0}
+.kl04f-tablo caption {text-align:left;font-weight:700;padding:.55rem 0}
+.kl04f-tablo th,.kl04f-tablo td {text-align:left;padding:.55rem .75rem;border-bottom:1px solid var(--line)}
+.kl04f-tablo thead {background:var(--chip)}
+@media(max-width:560px) {
+  .kl04f-sekil .sk-cz-p text {font-size:42px!important}
+  .kl04f-sekil .sk-cz-p circle {r:32px}
+  .kl04f-sekil .sk-cz-ic {grid-template-columns:minmax(0,1fr)}
+}

@@ -1,0 +1,14 @@
+.kl08c-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+[id^="kl08c-"] .viz { margin-block: 1rem; }
+[id^="kl08c-"] .sk-svg .sk-t { font-size: 14px; }
+[id^="kl08c-"] .sk-ust .seg { flex-wrap: wrap; }
+[id^="kl08c-"] .sk-cz-p text { font-weight: 700; }
+@media (max-width: 559px) {
+  [id^="kl08c-"] .sk-cz-p text { font-size: 1.35em; }
+  [id^="kl08c-"] [data-viz="kl08c_pron"] .sk-cz-p text { font-size: 26px !important; }
+  [id^="kl08c-"] [data-viz="kl08c_sella"] .sk-cz-p text { font-size: 17px !important; }
+}

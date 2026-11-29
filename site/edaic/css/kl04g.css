@@ -1,0 +1,8 @@
+.kl04g-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.kl04g-kartlar > *, .kl04g-sekil { min-width: 0; }
+.kl04g-sekil .sk-t { font-size: 15px; }
+.kl04g-sekil .seg { flex-wrap: wrap; }

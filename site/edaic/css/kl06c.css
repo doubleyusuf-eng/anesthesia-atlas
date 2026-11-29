@@ -1,0 +1,5 @@
+.kl06c-sekil { min-width: 0; }
+.kl06c-sekil .seg { display: flex; flex-wrap: wrap; }
+.kl06c-sekil .seg button { max-width: 100%; white-space: normal; }
+.kl06c-gecis { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-block: 1.5rem; }
+.kl06c-gecis a { flex: 1 1 17rem; overflow-wrap: anywhere; }

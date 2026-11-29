@@ -1,0 +1,12 @@
+.kl28c-viz { min-width: 0; }
+.kl28c-viz .sk-svgw { width: 100%; max-width: 30rem; margin-inline: auto; }
+.kl28c-viz .seg { max-width: 100%; flex-wrap: wrap; }
+.kl28c-viz .seg button { white-space: normal; line-height: 1.25; }
+.kl28c-liste { padding-inline-start: 1.25rem; }
+.kl28c-liste li { margin-block: .65rem; max-width: 78ch; }
+.kl28c-vaka { border-inline-start: .25rem solid var(--c-clin); }
+.kl28c-viz .sk-cz-p text { font-weight: 700; }
+@media (max-width: 560px) {
+  .kl28c-viz .sk-t { font-size: 15px; }
+  .kl28c-viz .sk-cz-p text { font-size: 43px !important; }
+}

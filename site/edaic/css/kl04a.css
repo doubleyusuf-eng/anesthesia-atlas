@@ -1,0 +1,10 @@
+.kl04a-ders .viz { min-width: 0; }
+.kl04a-ders .sk-ust .seg { display: flex; flex-wrap: wrap; justify-content: center; }
+.kl04a-ders .sk-ust button { white-space: normal; line-height: 1.3; }
+.kl04a-ders .sk-svg { max-width: 560px; }
+.kl04a-ders .sk-svg .sk-t { font-size: 16px; }
+.kl04a-ders li + li { margin-top: .5em; }
+.kl04a-ders .viz-cap { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  .kl04a-ders .sk-cz-p text { font-size: 41px !important; }
+}
