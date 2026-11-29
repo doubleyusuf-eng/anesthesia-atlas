@@ -340,13 +340,13 @@
       en: 1024,
       boy: 1024,
       noktalar: [
-        nokta(478, 518, 'Ön mediastinal kitle', 'En sık lenfomalar sorumludur; primer pulmoner veya mediastinal neoplaziler de yol açabilir. Belirgin basıda doku tanısından önce ampirik steroid, RT veya KT düşünülebilir. [[K7 s. 1067–1068]]'),
-        nokta(416, 485, 'Vena kava süperior', 'Kaval bası baş, boyun ve kollarda venöz dolgunluk ve ödem (SVK sendromu) oluşturur; üst ekstremite venöz drenajı güvensizleştiğinden alt ekstremiteye geniş IV yol açılır. [[K7 s. 1067–1068]]'),
-        nokta(491, 430, 'Distal trakea ve karina', 'Tıkanma noktası tipik olarak trakeal tüp ucunun distalindedir; proksimal bası dispne, distal bası balgamsız öksürük yapar ve spontan solunumun kaybı tam obstrüksiyonu tetikleyebilir. [[K7 s. 1066–1067]]'),
-        nokta(694, 500, 'Ana bronşlar', 'Asemptomatik bası bile indüksiyon sonrası ağır obstrüksiyona ilerleyebilir; toraks BT, akım–hacim halkaları ve fleksibl bronkoskopi basının yerini ve şiddetini belirler. [[K7 s. 1067–1068]]'),
-        nokta(575, 470, 'Aort arkusu ve büyük damarlar', 'Mediastinal kitle büyük damarlarla komşudur; üst vücut venöz basısı ile pozitif basınçlı ventilasyon birlikte derin kardiyovasküler kollapsı tetikleyebilir. [[K7 s. 1067, 1069]]'),
-        nokta(565, 585, 'Pulmoner arter çıkışı ve sağ kalp', 'Kalbin doğrudan mekanik kompresyonu ve üst vücut venöz dönüşünün engellenmesi kalp debisini belirgin biçimde düşürür. [[K7 s. 1067]]'),
-        nokta(545, 725, 'Kalp ve perikard boşluğu', 'Malignitelerde perikard invazyonu ve sıvı birikimi kalp debisini daha da azaltır; ekokardiyogram kalp işlevini ve perikard sıvısını değerlendirmede yararlıdır. [[K7 s. 1067]]')
+        nokta(454, 372, 'Ön mediastinal kitle', 'En sık lenfomalar sorumludur; primer pulmoner veya mediastinal neoplaziler de yol açabilir. Belirgin basıda doku tanısından önce ampirik steroid, RT veya KT düşünülebilir. [[K7 s. 1067–1068]]'),
+        nokta(404, 425, 'Vena kava süperior', 'Kaval bası baş, boyun ve kollarda venöz dolgunluk ve ödem (SVK sendromu) oluşturur; üst ekstremite venöz drenajı güvensizleştiğinden alt ekstremiteye geniş IV yol açılır. [[K7 s. 1067–1068]]'),
+        nokta(508, 398, 'Distal trakea ve karina', 'Tıkanma noktası tipik olarak trakeal tüp ucunun distalindedir; proksimal bası dispne, distal bası balgamsız öksürük yapar ve spontan solunumun kaybı tam obstrüksiyonu tetikleyebilir. [[K7 s. 1066–1067]]'),
+        nokta(568, 452, 'Ana bronşlar', 'Asemptomatik bası bile indüksiyon sonrası ağır obstrüksiyona ilerleyebilir; toraks BT, akım–hacim halkaları ve fleksibl bronkoskopi basının yerini ve şiddetini belirler. [[K7 s. 1067–1068]]'),
+        nokta(642, 395, 'Aort arkusu ve büyük damarlar', 'Mediastinal kitle büyük damarlarla komşudur; üst vücut venöz basısı ile pozitif basınçlı ventilasyon birlikte derin kardiyovasküler kollapsı tetikleyebilir. [[K7 s. 1067, 1069]]'),
+        nokta(565, 558, 'Pulmoner arter çıkışı ve sağ kalp', 'Kalbin doğrudan mekanik kompresyonu ve üst vücut venöz dönüşünün engellenmesi kalp debisini belirgin biçimde düşürür. [[K7 s. 1067]]'),
+        nokta(545, 705, 'Kalp ve perikard boşluğu', 'Malignitelerde perikard invazyonu ve sıvı birikimi kalp debisini daha da azaltır; ekokardiyogram kalp işlevini ve perikard sıvısını değerlendirmede yararlıdır. [[K7 s. 1067]]')
       ]
     }]
   });
