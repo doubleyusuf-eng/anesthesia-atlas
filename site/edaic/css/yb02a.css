@@ -1,0 +1,6 @@
+.yb02a-sekil .seg { flex-wrap: wrap; }
+.yb02a-sekil .seg button { white-space: normal; }
+.yb02a-sekil .viz-cap { overflow-wrap: break-word; }
+.yb02a-tablo { width: 100%; border-collapse: collapse; margin-block: 1rem; }
+.yb02a-tablo caption { text-align: start; color: var(--muted); padding-block: .4rem; }
+.yb02a-tablo th, .yb02a-tablo td { text-align: start; padding: .4rem .6rem; border-bottom: 1px solid var(--line); }

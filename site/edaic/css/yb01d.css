@@ -1,0 +1,18 @@
+.yb01d-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+.yb01d-grid > div {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--paper);
+}
+.yb01d-grid h4, .yb01d-grid p { margin: 0; }
+.yb01d-grid p { margin-top: .55rem; }
+[id^="yb01d-"] .sk-ust .seg { flex-wrap: wrap; }
+[id^="yb01d-"] .sk-t { font-size: 16px; }
+@media (max-width: 540px) {
+  #yb01d-vaka .sk-cz-p text { font-size: 42px !important; }
+}

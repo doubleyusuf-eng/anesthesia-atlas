@@ -1,0 +1,8 @@
+.yb02c-olcut { width: 100%; table-layout: fixed; }
+.yb02c-olcut th, .yb02c-olcut td { white-space: normal; overflow-wrap: anywhere; }
+.yb02c-olcut th:first-child { width: 32%; }
+@media (max-width: 520px) {
+  .yb02c-olcut th, .yb02c-olcut td { padding: .45rem .25rem; font-size: .83rem; }
+  [id^="yb02c-"] .sk-t { font-size: 15px; }
+  [id^="yb02c-"] .sk-cz-p text { font-size: 38px !important; }
+}

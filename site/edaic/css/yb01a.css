@@ -1,0 +1,19 @@
+.yb01a-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.yb01a-sozluk dt { font-weight: 700; margin-top: .9rem; }
+.yb01a-sozluk dd { margin: .25rem 0 0; }
+.yb01a-tablo { width: 100%; border-collapse: collapse; }
+.yb01a-tablo caption { text-align: left; padding-block: .5rem; }
+.yb01a-tablo :is(td, th) { padding: .5rem .25rem; border-bottom: 1px solid var(--line); text-align: center; }
+.yb01a-tablo th:first-child { text-align: left; }
+[id^="yb01a-"] figure.viz { margin-inline: 0; }
+@media (max-width: 560px) {
+  .yb01a-tablo { table-layout: fixed; font-size: .82rem; }
+  .yb01a-tablo th { overflow-wrap: anywhere; }
+}
+@media (max-width: 560px) {
+  #yb01a-bariyer .sk-cz-p text { font-size: 43px !important; }
+}

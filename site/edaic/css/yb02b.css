@@ -1,0 +1,20 @@
+.yb02b-kartlar {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
+  gap: .15rem 1rem;
+}
+.yb02b-kartlar dt, .yb02b-kartlar dd {
+  padding: .7rem 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.yb02b-kartlar dt { font-weight: 700; color: var(--accent); }
+.yb02b-gecis { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.yb02b-gecis a { flex: 1 1 16rem; }
+[id^="yb02b-"] .sk-t { font-size: 15px; }
+@media (max-width: 600px) {
+  .yb02b-kartlar { display: block; }
+  .yb02b-kartlar dt { padding-bottom: .25rem; }
+  .yb02b-kartlar dd { padding-top: 0; border-top: 0; }
+  [id^="yb02b-"] .seg { flex-wrap: wrap; }
+}
