@@ -1,0 +1,13 @@
+.kl10a-liste { margin: 1rem 0; }
+.kl10a-liste > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+  gap: .4rem 1rem;
+  padding: .75rem .25rem;
+  border-bottom: 1px solid var(--line);
+}
+.kl10a-liste dt { font-weight: 700; }
+.kl10a-liste dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .kl10a-liste > div { grid-template-columns: 1fr; }
+}

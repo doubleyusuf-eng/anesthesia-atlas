@@ -1,0 +1,13 @@
+.kl12a-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+[id^="kl12a-"] .viz details { margin-block-start: .75rem; }
+[id^="kl12a-"] .viz summary { cursor: pointer; }
+[id^="kl12a-"] .sk .seg { flex-wrap: wrap; }
+[id^="kl12a-"] .sk-svg text { font-size: 16px; }
+@media (max-width: 640px) {
+  [id^="kl12a-"] .sk-cz-p text { font-size: 40px !important; }
+  [id^="kl12a-"] .sk-cz-p circle { r: 27px; }
+}

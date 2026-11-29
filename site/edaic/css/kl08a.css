@@ -1,0 +1,15 @@
+.kl08a-ilaclar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.kl08a-ilaclar article {
+  padding: 1rem;
+  border-inline-start: .2rem solid var(--c-clin);
+  background: var(--paper);
+}
+.kl08a-ilaclar h4, .kl08a-ilaclar p { margin: 0; }
+.kl08a-ilaclar p { margin-top: .45rem; }
+@media (max-width: 560px) {
+  [id^="kl08a-"] .sk-cz-p text { font-size: 42px !important; }
+}

@@ -1,0 +1,17 @@
+.kl11b-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+.kl11b-ilac dt {
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+}
+.kl11b-ilac dd { margin: .2rem 0 .8rem; }
+.kl11b-sekil .seg { flex-wrap: wrap; }
+.kl11b-sekil .sk-t { font-size: 16px; }
+.kl11b-sekil .sk-svgw { max-width: 42rem; margin-inline: auto; }
+@media (max-width: 560px) {
+  .kl11b-sekil .sk-cz-p text { font-size: 44px !important; }
+}

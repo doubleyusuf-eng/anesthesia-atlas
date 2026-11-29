@@ -1,0 +1,10 @@
+.kl14b-sekil .sk-adimlar { flex-wrap: wrap; }
+.kl14b-sekil .sk-t { font-size: 16px; }
+.kl14b-sekil .viz-cap { overflow-wrap: break-word; }
+.kl14b-kartlar { display: grid; gap: .3rem; }
+.kl14b-kartlar dt { color: var(--ink); font-weight: 700; }
+.kl14b-kartlar dd { margin: 0 0 .75rem; }
+@media (max-width: 560px) {
+  .kl14b-sekil .sk-t { font-size: 15px; }
+  .kl14b-sekil .sk-cz-p text { font-size: 39px !important; }
+}
