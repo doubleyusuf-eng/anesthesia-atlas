@@ -453,7 +453,7 @@
     const hazirMi = (id) => !!SAYFALAR['dersler/anatomi/' + id] || HZ.includes(id);
     const dersler = A.bolumler.flatMap((b) => b[2]);
     const top = dersler.length, yaz = dersler.filter(([id]) => hazirMi(id)).length, bit = dersler.filter(([id]) => durum[id]).length;
-    const satir = ([id, ad, s, e]) => {
+    const satir = ([id, ad, s, e, kk]) => {
       const hz = hazirMi(id), tm = durum[id];
       const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">K5 s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
       return hz ? `<li class="icd-h"><a href="#/dersler/anatomi/${id}">${ic}</a></li>` : `<li>${ic}</li>`;
@@ -470,7 +470,7 @@
     const hazirMi = (id) => !!SAYFALAR['dersler/fizik/' + id] || HZ.includes(id);
     const dersler = A.bolumler.flatMap((b) => b[2]);
     const top = dersler.length, yaz = dersler.filter(([id]) => hazirMi(id)).length, bit = dersler.filter(([id]) => durum[id]).length;
-    const satir = ([id, ad, s, e]) => {
+    const satir = ([id, ad, s, e, kk]) => {
       const hz = hazirMi(id), tm = durum[id];
       const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">K6 s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
       return hz ? `<li class="icd-h"><a href="#/dersler/fizik/${id}">${ic}</a></li>` : `<li>${ic}</li>`;
@@ -487,9 +487,9 @@
     const hazirMi = (id) => !!SAYFALAR['dersler/klinik/' + id] || HZ.includes(id);
     const dersler = A.bolumler.flatMap((b) => b[2]);
     const top = dersler.length, yaz = dersler.filter(([id]) => hazirMi(id)).length, bit = dersler.filter(([id]) => durum[id]).length;
-    const satir = ([id, ad, s, e]) => {
+    const satir = ([id, ad, s, e, kk]) => {
       const hz = hazirMi(id), tm = durum[id];
-      const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">K7 s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
+      const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">${kk || 'K7'} s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
       return hz ? `<li class="icd-h"><a href="#/dersler/klinik/${id}">${ic}</a></li>` : `<li>${ic}</li>`;
     };
     el.innerHTML = `<div class="chk-prog"><span>${yaz}/${top} ders hazır · ${bit} tamamladınız</span><span class="trk"><span class="fl" style="width:${(yaz / top) * 100}%"></span></span></div>
@@ -504,14 +504,31 @@
     const hazirMi = (id) => !!SAYFALAR['dersler/yogun/' + id] || HZ.includes(id);
     const dersler = A.bolumler.flatMap((b) => b[2]);
     const top = dersler.length, yaz = dersler.filter(([id]) => hazirMi(id)).length, bit = dersler.filter(([id]) => durum[id]).length;
-    const satir = ([id, ad, s, e]) => {
+    const satir = ([id, ad, s, e, kk]) => {
       const hz = hazirMi(id), tm = durum[id];
-      const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">K7 s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
+      const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">${kk || 'K7'} s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
       return hz ? `<li class="icd-h"><a href="#/dersler/yogun/${id}">${ic}</a></li>` : `<li>${ic}</li>`;
     };
     el.innerHTML = `<div class="chk-prog"><span>${yaz}/${top} ders hazır · ${bit} tamamladınız</span><span class="trk"><span class="fl" style="width:${(yaz / top) * 100}%"></span></span></div>
       ${A.bolumler.map(([no, ad, birim], bi) => `<details class="acc icd"${bi === 0 ? ' open' : ''}><summary>Bölüm ${no} · ${esc(ad)} <span class="small muted" style="margin-left:auto;margin-right:12px;font-weight:500">${birim.length} ders</span></summary><div class="acc-b"><ol class="icd-l">${birim.map(satir).join('')}</ol></div></details>`).join('')}
       <p class="viz-foot">${REF('Bölüm sırası K7 [[K7]]; uzun bölümler kitabın kendi başlıklarına göre birkaç derse bölünmüştür.')}</p>`;
+    return () => {};
+  };
+  /* ---------- güncel literatür içindekiler: kılavuz → ders: kitap bölümü → ders ---------- */
+  VIZ.ltIcindekiler = (el) => {
+    const A = window.LITERATUR, durum = store.get('edaic-literatur-tamam') || {};
+    const HZ = window.LT_HAZIR || [];
+    const hazirMi = (id) => !!SAYFALAR['dersler/literatur/' + id] || HZ.includes(id);
+    const dersler = A.bolumler.flatMap((b) => b[2]);
+    const top = dersler.length, yaz = dersler.filter(([id]) => hazirMi(id)).length, bit = dersler.filter(([id]) => durum[id]).length;
+    const satir = ([id, ad, s, e, kd]) => {
+      const hz = hazirMi(id), tm = durum[id];
+      const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">${kd} s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
+      return hz ? `<li class="icd-h"><a href="#/dersler/literatur/${id}">${ic}</a></li>` : `<li>${ic}</li>`;
+    };
+    el.innerHTML = `<div class="chk-prog"><span>${yaz}/${top} ders hazır · ${bit} tamamladınız</span><span class="trk"><span class="fl" style="width:${(yaz / top) * 100}%"></span></span></div>
+      ${A.bolumler.map(([no, ad, birim], bi) => `<details class="acc icd"${bi === 0 ? ' open' : ''}><summary>Bölüm ${no} · ${esc(ad)} <span class="small muted" style="margin-left:auto;margin-right:12px;font-weight:500">${birim.length} ders</span></summary><div class="acc-b"><ol class="icd-l">${birim.map(satir).join('')}</ol></div></details>`).join('')}
+      <p class="viz-foot">${REF('Kaynak künyeleri: Kaynaklar sayfası; her ders bir kılavuzu işler.')}</p>`;
     return () => {};
   };
   /* ---------- resüsitasyon içindekiler: kitap bölümü → ders ---------- */
@@ -521,9 +538,9 @@
     const hazirMi = (id) => !!SAYFALAR['dersler/resus/' + id] || HZ.includes(id);
     const dersler = A.bolumler.flatMap((b) => b[2]);
     const top = dersler.length, yaz = dersler.filter(([id]) => hazirMi(id)).length, bit = dersler.filter(([id]) => durum[id]).length;
-    const satir = ([id, ad, s, e]) => {
+    const satir = ([id, ad, s, e, kk]) => {
       const hz = hazirMi(id), tm = durum[id];
-      const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">K7 s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
+      const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">${kk || 'K7'} s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
       return hz ? `<li class="icd-h"><a href="#/dersler/resus/${id}">${ic}</a></li>` : `<li>${ic}</li>`;
     };
     el.innerHTML = `<div class="chk-prog"><span>${yaz}/${top} ders hazır · ${bit} tamamladınız</span><span class="trk"><span class="fl" style="width:${(yaz / top) * 100}%"></span></span></div>
@@ -538,9 +555,9 @@
     const hazirMi = (id) => !!SAYFALAR['dersler/agri/' + id] || HZ.includes(id);
     const dersler = A.bolumler.flatMap((b) => b[2]);
     const top = dersler.length, yaz = dersler.filter(([id]) => hazirMi(id)).length, bit = dersler.filter(([id]) => durum[id]).length;
-    const satir = ([id, ad, s, e]) => {
+    const satir = ([id, ad, s, e, kk]) => {
       const hz = hazirMi(id), tm = durum[id];
-      const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">K7 s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
+      const ic = `<span class="no">${id}</span><span class="ad">${esc(ad)}</span><span class="sy">${kk || 'K7'} s. ${s}–${e}</span><span class="st ${hz ? (tm ? 'ok' : 'hazir') : ''}">${hz ? (tm ? '✓ tamamlandı' : 'hazır') : 'sırada'}</span>`;
       return hz ? `<li class="icd-h"><a href="#/dersler/agri/${id}">${ic}</a></li>` : `<li>${ic}</li>`;
     };
     el.innerHTML = `<div class="chk-prog"><span>${yaz}/${top} ders hazır · ${bit} tamamladınız</span><span class="trk"><span class="fl" style="width:${(yaz / top) * 100}%"></span></span></div>

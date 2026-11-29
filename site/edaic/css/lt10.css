@@ -1,0 +1,3 @@
+.lt10-kunye, .lt10-oneri { border-inline-start: 4px solid var(--accent); }
+.lt10-oneri small { color: var(--muted); }
+.lt10-fark li + li { margin-top: .6rem; }

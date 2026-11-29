@@ -109,6 +109,56 @@ window.KAYNAKLAR = {
     tur: 'Kitap · John Wiley & Sons', tarih: '2014 · sayfa numaraları basılı kitap sayfalarıdır',
     not: 'Anatomi derslerinin ana kaynağı; dersler kitabın 8 bölümünü sırayla izler, uzun bölümler kitabın kendi başlıklarına göre birkaç derse bölünür. Ders metinleri, sorular ve çizimler bu atlas için yazılmış/üretilmiştir; kitaptan metin ya da şekil kopyalanmamıştır.',
   },
+  L01: {
+    ad: "Soar J, Böttiger BW, Carli P ve ark.. European Resuscitation Council Guidelines 2025 Adult Advanced Life Support",
+    tur: "Kılavuz · ERC · Resuscitation", tarih: "2025 · 215 (Suppl 1): 110769 · sayfa numaraları makalenin PDF sürümünün fiziksel sayfalarıdır",
+    not: "Güncel literatür modülünün kaynağı (DOI 10.1016/j.resuscitation.2025.110769). Ders metni bu atlas için Türkçe olarak yazılmıştır; kılavuzdan metin, tablo ya da şekil kopyalanmamıştır. Lisans: Ücretsiz tam metin. © 2025 ERC. PDF’de CC lisansı belirtilmiyor.",
+  },
+  L02: {
+    ad: "Nolan JP, Sandroni C, Cariou A ve ark.. European Resuscitation Council and European Society of Intensive Care Medicine Guidelines 2025 Post-Resuscitation Care",
+    tur: "Kılavuz · ERC–ESICM · Resuscitation", tarih: "2025 · 215 (Suppl 1): 110809 · sayfa numaraları makalenin PDF sürümünün fiziksel sayfalarıdır",
+    not: "Güncel literatür modülünün kaynağı (DOI 10.1016/j.resuscitation.2025.110809). Ders metni bu atlas için Türkçe olarak yazılmıştır; kılavuzdan metin, tablo ya da şekil kopyalanmamıştır. Lisans: Ücretsiz tam metin. © 2025 ERC. PDF’de CC lisansı belirtilmiyor.",
+  },
+  L04: {
+    ad: "Kietaibl S, Ahmed A, Afshari A ve ark.. Management of severe peri-operative bleeding: Guidelines from the European Society of Anaesthesiology and Intensive Care: Second update 2022",
+    tur: "Kılavuz · ESAIC · European Journal of Anaesthesiology", tarih: "2023 · 40(4): 226–304 · sayfa numaraları makalenin PDF sürümünün fiziksel sayfalarıdır",
+    not: "Güncel literatür modülünün kaynağı (DOI 10.1097/EJA.0000000000001803). Ders metni bu atlas için Türkçe olarak yazılmıştır; kılavuzdan metin, tablo ya da şekil kopyalanmamıştır. Lisans: Ücretsiz tam metin. © 2023 ESAIC. Hakları saklıdır.",
+  },
+  L05: {
+    ad: "Kietaibl S, Ferrandis R, Godier A ve ark.. Regional anaesthesia in patients on antithrombotic drugs: Joint ESAIC/ESRA guidelines",
+    tur: "Kılavuz · ESAIC–ESRA · European Journal of Anaesthesiology", tarih: "2022 · 39(2): 100–132 · sayfa numaraları makalenin PDF sürümünün fiziksel sayfalarıdır",
+    not: "Güncel literatür modülünün kaynağı (DOI 10.1097/EJA.0000000000001600). Ders metni bu atlas için Türkçe olarak yazılmıştır; kılavuzdan metin, tablo ya da şekil kopyalanmamıştır. Lisans: Ücretsiz tam metin. © 2021 ESAIC. Hakları saklıdır.",
+  },
+  L06: {
+    ad: "Aldecoa C, Bettelli G, Bilotta F ve ark.. Update of the European Society of Anaesthesiology and Intensive Care Medicine evidence-based and consensus-based guideline on postoperative delirium in adult patients",
+    tur: "Kılavuz · ESAIC · European Journal of Anaesthesiology", tarih: "2024 · 41(2): 81–108 · sayfa numaraları makalenin PDF sürümünün fiziksel sayfalarıdır",
+    not: "Güncel literatür modülünün kaynağı (DOI 10.1097/EJA.0000000000001876). Ders metni bu atlas için Türkçe olarak yazılmıştır; kılavuzdan metin, tablo ya da şekil kopyalanmamıştır. Lisans: CC BY 4.0",
+  },
+  L08: {
+    ad: "Prescott HC, Antonelli M, Alhazzani W ve ark.. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026",
+    tur: "Kılavuz · SSC (SCCM–ESICM) · Critical Care Medicine", tarih: "2026 · 54(4): 725–812 · sayfa numaraları makalenin PDF sürümünün fiziksel sayfalarıdır",
+    not: "Güncel literatür modülünün kaynağı (DOI 10.1097/CCM.0000000000007075). Ders metni bu atlas için Türkçe olarak yazılmıştır; kılavuzdan metin, tablo ya da şekil kopyalanmamıştır. Lisans: Ücretsiz tam metin. © 2026 SCCM ve Wolters Kluwer Health. Hakları saklıdır.",
+  },
+  L09: {
+    ad: "Grasselli G, Calfee CS, Camporota L ve ark.. ESICM guidelines on acute respiratory distress syndrome: definition, phenotyping and respiratory support strategies",
+    tur: "Kılavuz · ESICM · Intensive Care Medicine", tarih: "2023 · 49(7): 727–759 · sayfa numaraları makalenin PDF sürümünün fiziksel sayfalarıdır",
+    not: "Güncel literatür modülünün kaynağı (DOI 10.1007/s00134-023-07050-7). Ders metni bu atlas için Türkçe olarak yazılmıştır; kılavuzdan metin, tablo ya da şekil kopyalanmamıştır. Lisans: CC BY-NC 4.0",
+  },
+  L10: {
+    ad: "Gan TJ, Jin Z, Ayad S ve ark.. Fifth Consensus Guidelines for the Management of Postoperative Nausea and Vomiting: Executive Summary",
+    tur: "Kılavuz · Uluslararası PONV uzlaşı grubu (ASER desteği, SAMBA ve diğer derneklerin onayı) · Anesthesia & Analgesia", tarih: "2026 · 143(3): 497–513 · sayfa numaraları makalenin PDF sürümünün fiziksel sayfalarıdır",
+    not: "Güncel literatür modülünün kaynağı (DOI 10.1213/ANE.0000000000007816). Ders metni bu atlas için Türkçe olarak yazılmıştır; kılavuzdan metin, tablo ya da şekil kopyalanmamıştır. Lisans: Ücretsiz tam metin. © 2025 International Anesthesia Research Society. CC lisansı belirtilmiyor.",
+  },
+  L11: {
+    ad: "Lamperti M, Romero CS, Guarracino F ve ark.. Preoperative assessment of adults undergoing elective noncardiac surgery: Updated guidelines from the European Society of Anaesthesiology and Intensive Care",
+    tur: "Kılavuz · ESAIC · European Journal of Anaesthesiology", tarih: "2025 · 42(1): 1–35 · sayfa numaraları makalenin PDF sürümünün fiziksel sayfalarıdır",
+    not: "Güncel literatür modülünün kaynağı (DOI 10.1097/EJA.0000000000002069). Ders metni bu atlas için Türkçe olarak yazılmıştır; kılavuzdan metin, tablo ya da şekil kopyalanmamıştır. Lisans: Ücretsiz tam metin. © 2024 ESAIC. Hakları saklıdır.",
+  },
+  L12: {
+    ad: "Crowe G, Atterton B, Roofthooft E ve ark.. Pain management after elective caesarean section under neuraxial anaesthesia: an updated systematic review and procedure-specific postoperative pain management (PROSPECT) recommendations",
+    tur: "Kılavuz · ESRA/PROSPECT · Anaesthesia", tarih: "2026 · 81(6): 819–839 · sayfa numaraları makalenin PDF sürümünün fiziksel sayfalarıdır",
+    not: "Güncel literatür modülünün kaynağı (DOI 10.1111/anae.70141). Ders metni bu atlas için Türkçe olarak yazılmıştır; kılavuzdan metin, tablo ya da şekil kopyalanmamıştır. Lisans: CC BY-NC 4.0",
+  },
   K7: {
     ad: 'Butterworth JF, Mackey DC, Wasnick JD. Morgan & Mikhail\'s Clinical Anesthesiology, 7. baskı',
     tur: 'Kitap · McGraw Hill', tarih: '2022 · sayfa numaraları kitabın PDF sürümünün fiziksel sayfalarıdır',

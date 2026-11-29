@@ -18,8 +18,9 @@
     yogun: { on: 'yb', hazir: () => window.YB_HAZIR || [] },
     resus: { on: 'rs', hazir: () => window.RS_HAZIR || [] },
     agri: { on: 'ag', hazir: () => window.AG_HAZIR || [] },
+    literatur: { on: 'lt', hazir: () => window.LT_HAZIR || [] },
   };
-  const BOLUM = /^dersler\/(fizyoloji|farmakoloji|anatomi|fizik|klinik|yogun|resus|agri)\/(ek\d\d|\d\d[a-h]?)$/;
+  const BOLUM = /^dersler\/(fizyoloji|farmakoloji|anatomi|fizik|klinik|yogun|resus|agri|literatur)\/(ek\d\d|\d\d[a-h]?)$/;
   function anahtar() {
     const h = ham();
     if (!h) return 'giris';

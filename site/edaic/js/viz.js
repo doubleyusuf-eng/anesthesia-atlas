@@ -8,7 +8,7 @@
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   /* [[S6 s. 7]] → kaynak düğmesi */
-  const REF = (window.REF = (html) => String(html).replace(/\[\[([SK]\d+)(?:\s+([^\]]+))?\]\]/g, (m, k, s) => {
+  const REF = (window.REF = (html) => String(html).replace(/\[\[([SKL]\d+)(?:\s+([^\]]+))?\]\]/g, (m, k, s) => {
     const lbl = k + (s ? ' · ' + s.replace(/^s\.\s*/, '') : '');
     return `<button type="button" class="ref" data-k="${k}"${s ? ` data-s="${esc(s)}"` : ''} aria-label="Kaynak ${esc(lbl)}">${esc(lbl)}</button>`;
   }));

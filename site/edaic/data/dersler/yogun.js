@@ -11,5 +11,9 @@ window.YOGUN = {
     [3, "Perioperatif ve yoğun bakımda beslenme", [["03", "Perioperatif ve yoğun bakımda beslenme", 2309, 2318]]],
     [4, "Yoğun bakımda sık karşılaşılan klinik sorunlar", [["04a", "Solunum yetmezliği, pulmoner ödem, boğulma ve duman inhalasyonu", 2457, 2474], ["04b", "Azotemi ve akut böbrek hasarı", 2474, 2484], ["04c", "Yoğun bakım enfeksiyonları ve septik şok", 2484, 2500]]],
     [5, "İnhalasyon tedavisi ve mekanik ventilasyon", [["05a", "Medikal gaz tedavisi ve oksijen tedavisi cihazları", 2503, 2518], ["05b", "Mekanik ventilasyon: ventilatör sınıflaması ve modlar", 2518, 2532], ["05c", "Ventilatör mekaniği, başlangıç ayarları, ayırma ve pozitif hava yolu basıncı tedavisi", 2532, 2548]]],
+    [6, "ECMO ve mekanik dolaşım destek cihazları (K8 ek)", [["06a", "ECMO ilkeleri, VV/VA/V-PA endikasyonları, köprü kavramları, etik ve sağkalım skorları (RESP/SAVE)", 1134, 1141, "K8 C2"], ["06b", "ECMO mekaniği, gaz değişim fizyolojisi (Harlequin, resirkülasyon), kanülasyon, antikoagülasyon (HIT) ve weaning", 1142, 1151, "K8 C2"]]],
+    [7, "Nöroyoğun bakım ve beyin ölümü (K8 ek)", [["07a", "Nöroyoğun bakım: İKB/SPB, ağır travmatik beyin hasarı ve ileri nöromonitörizasyon (PbtO₂, SjvO₂, mikrodiyaliz, NIRS)", 1111, 1123, "K8 C2"], ["07b", "SAK/vazospazm, İSH, status epileptikus, GBS/MG krizi, SSS enfeksiyonları ve beyin ölümü tanı/etik ilkeleri", 1123, 1132, "K8 C2"]]],
+    [8, "Organ donörü yönetimi ve organ tedariki (K8 ek)", [["08", "Beyin ölümü donör patofizyolojisi, donör yönetim hedefleri (DYH), DCD (Wisconsin), alım cerrahisi ve canlı verici", 433, 445, "K8 C2"]]],
+    [9, "Yatak başı POCUS: akciğer, vasküler ve şok ultrasonu (K8 ek)", [["09", "Akciğer ultrasonu (BLUE protokolü, pnömotoraks, B-çizgileri, efüzyon) ve YBÜ POCUS (vasküler, şok matrisi, gastrik/optik US)", 1369, 1372, "K8 C1"]]],
   ],
 };

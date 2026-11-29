@@ -573,6 +573,7 @@ SAYFALAR['dersler'] = {
     <a class="card" href="#/dersler/yogun"><span class="no">07 · Yayında · ders ders</span><h3>Yoğun bakım</h3><p class="small muted">Dolaşım ve solunum yetmezliği, sepsis, sıvı-elektrolit, böbrek yetmezliği, travma, etik.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></a>
     <a class="card" href="#/dersler/resus"><span class="no">08 · Yayında · ders ders</span><h3>Resüsitasyon ve acil tıp</h3><p class="small muted">Temel ve ileri yaşam desteği, hastane öncesi bakım, travma, transport.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></a>
     <a class="card" href="#/dersler/agri"><span class="no">09 · Yayında · ders ders</span><h3>Ağrı</h3><p class="small muted">Ağrı fizyolojisi, akut ve kronik ağrı tedavisi, multidisipliner bakım, terminal dönem.</p><span class="where"><span class="tag clin">Paper B</span></span></a>
+    <a class="card" href="#/dersler/literatur"><span class="no">10 · Hazırlanıyor · kılavuz kılavuz</span><h3>Güncel literatür</h3><p class="small muted">Açık erişimli Avrupa ve uluslararası kılavuzlar: ERC resüsitasyon, sepsis, ARDS, preoperatif değerlendirme, perioperatif kanama, antitrombotik ilaç ve rejyonal anestezi, deliryum, PONV, akut ağrı.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 3–4</span></span></a>
   </div>
   <p class="small muted" style="margin-top:12px">Etiketler konunun nerede sınandığını gösterir (Hazırlık › Beklenen bilgi). [[S6 s. 4–9]]</p>
 </section>`,
@@ -744,6 +745,28 @@ SAYFALAR['dersler/agri'] = {
   <h2>Dersler</h2>
   <p class="intro">Hazır dersler bağlantılıdır; tamamladıklarınız bu tarayıcıda işaretli kalır. Ders metinleri ve şekiller bu atlas için hazırlanmıştır; kitaptan kopyalanmaz. Doz ve uygulama bilgileri sınav hazırlığı içindir, klinik karar için güncel ürün bilgisine ve kılavuzlara bakın.</p>
   <div class="viz"><div data-viz="agIcindekiler"></div></div>
+</section>`,
+};
+
+SAYFALAR['dersler/literatur'] = {
+  grup: 'dersler', eyebrow: 'Dersler · 10', baslik: 'Güncel literatür',
+  lede: 'Rehber, güncel literatürü sınavda beklenen altı bilgi alanından biri sayar. [[S6 s. 4–9]] Bu modül EDAIC açısından en önemli açık erişimli Avrupa ve uluslararası kılavuzları işler: her ders bir kılavuzun önerilerini, kanıt düzeylerini ve önceki sürüme göre değişenleri anlatır; kitap derslerindeki ilgili konuya bağlantı verir.',
+  html: `
+<section class="wrap blk">
+  <h2>Her ders nasıl işlenir?</h2>
+  <ol class="ders-format" style="margin-top:14px">
+    <li><b>Şekille anlatım</b>Algoritmalar, karar ağaçları ve eğriler etkileşimli şema; cihaz, pozisyon ve girişim yerleri etiketli çizim.</li>
+    <li><b>Kısa anlatım</b>Kılavuzun bütün önerileri ve kanıt düzeyleri, tekrar ve dolgu olmadan; algoritmalar şekil, eşikler ve dozlar kart ve tablolarla.</li>
+    <li><b>Part I'de</b>Atlas için yazılmış üç MTF sorusu.</li>
+    <li><b>Part II'de</b>SOE tarzı kılavuz temelli senaryo ve cevap iskeleti.</li>
+    <li><b>Kendini sına</b>Özet ve ilerleme kaydı.</li>
+  </ol>
+</section>
+
+<section class="wrap blk">
+  <h2>Dersler</h2>
+  <p class="intro">Hazır dersler bağlantılıdır; tamamladıklarınız bu tarayıcıda işaretli kalır. Ders metinleri ve şekiller bu atlas için hazırlanmıştır; kitaptan kopyalanmaz. Doz ve uygulama bilgileri sınav hazırlığı içindir, klinik karar için güncel ürün bilgisine ve kılavuzlara bakın.</p>
+  <div class="viz"><div data-viz="ltIcindekiler"></div></div>
 </section>`,
 };
 
