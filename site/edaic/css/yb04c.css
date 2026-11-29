@@ -1,0 +1,13 @@
+.yb04c-kart {
+  margin-block: .7rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  overflow-wrap: anywhere;
+}
+.yb04c-kart summary {
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.yb04c-kart[open] summary { margin-bottom: .65rem; }

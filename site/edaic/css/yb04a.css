@@ -1,0 +1,19 @@
+.yb04a-kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.yb04a-kartlar > article { min-width: 0; }
+.yb04a-formul {
+  padding: .75rem 1rem;
+  border-inline-start: .25rem solid var(--accent);
+  background: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+[id^="yb04a-"] figure.viz { margin-inline: 0; }
+[id^="yb04a-"] details { margin-block: 1rem; }
+[id^="yb04a-"] summary { cursor: pointer; font-weight: 650; }
+[id^="yb04a-"] .sk-ust .seg { flex-wrap: wrap; }
+@media (max-width: 32rem) {
+  [id^="yb04a-"] .sk-cz-p text { font-size: 40px !important; }
+}

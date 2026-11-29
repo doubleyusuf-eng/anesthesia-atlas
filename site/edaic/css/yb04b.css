@@ -1,0 +1,8 @@
+.yb04b-formul { padding: .8rem 1rem; background: var(--basic-soft); border-inline-start: 3px solid var(--basic); }
+.yb04b-tablo { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.yb04b-tablo caption { text-align: start; font-weight: 700; margin-block: .8rem; }
+.yb04b-tablo th, .yb04b-tablo td { padding: .5rem .35rem; text-align: start; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.yb04b-tablo th:first-child { width: 41%; }
+.yb04b-olcut dt { margin-top: .8rem; font-weight: 700; color: var(--clin); }
+.yb04b-olcut dd { margin: .2rem 0 .6rem; }
+[id^="yb04b-"] .sk-svg .sk-t { font-size: 15px; }

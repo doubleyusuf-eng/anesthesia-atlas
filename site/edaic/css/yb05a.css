@@ -1,0 +1,10 @@
+.yb05a-sekil { margin-inline: 0; min-width: 0; }
+.yb05a-sekil .seg { display: flex; flex-wrap: wrap; }
+.yb05a-sekil .sk-t { font-size: 15px; }
+.yb05a-tablo { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: 1rem; }
+.yb05a-tablo caption { text-align: start; font-weight: 700; padding-block: .7rem; }
+.yb05a-tablo :is(th, td) { padding: .5rem; border-bottom: 1px solid var(--line); text-align: start; overflow-wrap: anywhere; vertical-align: top; }
+@media (max-width: 560px) {
+  .yb05a-sekil [data-viz="yb05a_baslik"] .sk-cz-p text { font-size: 42px !important; }
+  .yb05a-sekil [data-viz="yb05a_baslik"] .sk-cz-p circle { r: 33px; }
+}

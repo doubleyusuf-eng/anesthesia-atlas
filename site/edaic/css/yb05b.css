@@ -1,0 +1,5 @@
+.yb05b-tablo { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.yb05b-tablo th, .yb05b-tablo td { text-align: left; vertical-align: top; padding: .65rem; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.yb05b-tablo th:first-child { width: 37%; }
+[id^="yb05b-"] .seg { flex-wrap: wrap; }
+[id^="yb05b-"] .sk-svg .sk-t { font-size: 16px; }

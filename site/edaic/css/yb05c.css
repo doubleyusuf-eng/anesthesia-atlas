@@ -1,0 +1,7 @@
+.yb05c-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+.yb05c-grid .card { margin: 0; min-width: 0; }
+.yb05c-grid p:last-child { margin-bottom: 0; }
