@@ -441,6 +441,8 @@
       : 'Ekstansiyon ve yana rotasyon çoğunlukla tüpü karinadan uzaklaştırır. [[K7 s. 624]]'
   });
 
+  VIZ.kl02d_tel_res = el=>SEKIL.cizim(el,KL02D_RESIMLER.tel_res);
+  VIZ.kl02d_blok_res = el=>SEKIL.cizim(el,KL02D_RESIMLER.blok_res);
   VIZ.kl02d_boyun = el=>SEKIL.cizim(el,KL02D_RESIMLER.boyun);
   VIZ.kl02d_stabilizasyon = el=>SEKIL.cizim(el,KL02D_RESIMLER.stabilizasyon);
   VIZ.kl02d_maske = el=>SEKIL.cizim(el,KL02D_RESIMLER.maske);

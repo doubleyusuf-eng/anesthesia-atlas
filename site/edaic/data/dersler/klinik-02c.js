@@ -31,6 +31,24 @@ VERI.sorular['kl02c-3'] = {
 };
 
 const KL02C_SEKILLER = {
+  oral_res: [
+    ['Bleyt ucu ve vallekula','Eğri bleytin ucu dil köküyle epiglot arasındaki vallekulaya oturur. [[K7 s. 602]]'],
+    ['Epiglot','Eğri bleytin ucu epiglotun önündeki vallekulaya yerleştirilir, düz bleyt ucu ise epiglotu örter. [[K7 s. 602]]'],
+    ['Ses telleri','Tüp açık ses tellerinin arasından geçer. [[K7 s. 602]]'],
+    ['Dil','Bleytin kenarı dili sola alarak görüş alanını açar. [[K7 s. 602]]'],
+    ['Üst kesiciler','Bleyt ile üst kesiciler arasında boşluk bırakılır. [[K7 s. 602]]'],
+    ['Sap','Sap çene kemiğine dik bir düzlemde yukarı ve hastadan uzağa kaldırılır. [[K7 s. 602]]'],
+    ['Özofagus girişi','Farenks krikoid düzeyinde özofagusa açılır. [[K7 s. 564]]']
+  ],
+  membran_res: [
+    ['Tiroid kıkırdak','Krikotiroid membranın üst sınırını oluşturur. [[K7 s. 568–569]]'],
+    ['Krikotiroid membran','Tiroid ve krikoid kıkırdaklar arasında uzanır. [[K7 s. 568–569]]'],
+    ['Krikoid kıkırdak','Trakea bu kıkırdağın hemen altında başlar. [[K7 s. 569]]'],
+    ['Trakea halkaları','Kıkırdak halkalar trakeayı önden destekler. [[K7 s. 569]]'],
+    ['Tiroid bezi istmusu','Çizimde iki lob arasındaki doku yarı saydamdır. Arkasında trakeanın kıkırdak halkaları görülür. [[K7 s. 569]]'],
+    ['Hyoid kemik','Hava yolu muayenesinde çene ucu ile hyoid arasındaki mesafe değerlendirilir. [[K7 s. 628]]'],
+    ['Suprasternal çentik','Tüpün kafı bu çentik düzeyinde palpasyonla değerlendirilebilir. [[K7 s. 603–604]]']
+  ],
   stile: [
     ['Konnektör','Solunum devresinden ayrılma olasılığını azaltmak için konnektörü tüpe sıkıca oturtun. [[K7 s. 599]]'],
     ['Stile','Stileyi tüpün içine yerleştirdikten sonra uca hokey sopası biçimi verin. [[K7 s. 599–600]]'],
@@ -170,6 +188,7 @@ ${kl02cSekil('pozisyon','Koklama pozisyonunda baş ve boyun')}
 <section class="wrap blk ders-sec" id="kl02c-oral"><h2>Orotrakeal entübasyon</h2>
 <p class="intro">Dil sola alındığında operatör hem glottisi hem de sağ elle ilerlettiği tüpün ses tellerinden geçişini görebilir. [[K7 s. 602]]</p>
 ${kl02cSekil('oral','Bleytin girişinden kafın şişirilmesine','Sol: operatörün eğri bleytle gördüğü glottis, sağ: bleyt, BURP ve kafın konumu. [[K7 s. 602–603]]')}
+${kl02cSekil('oral_res','Eğri bleytin vallekuladaki konumu')}
 <p>Bleytin dişlere doğrudan değmesine ve dudağın bleyt ile dişler arasında sıkışmasına izin vermeyin. [[K7 s. 602]] Fazla şişirilen kafın trakea mukozasına ilettiği basınç kapiller kan akımını engelleyip doku hasarına yol açabilir. [[K7 s. 602]]</p>
 <div class="note"><b>Hasta uyanıksa</b><p>Bu sıra bilinci kapalı hasta için tarif edilir, uyanık ve genel durumu iyi hastalar oral entübasyonu çoğunlukla güç tolere eder. [[K7 s. 605]] İntravenöz sedasyon, orofarenkse lokal anestezik sprey, bölgesel sinir bloğu ve işlem boyunca hastaya güven veren iletişim girişimi kolaylaştırır. [[K7 s. 605]]</p></div></section>
 
@@ -193,6 +212,7 @@ ${kl02cSekil('asa','ASA yaklaşımında ventilasyona göre yol seçimi','ASA zor
 <p class="intro">Kitaptaki 2015 Difficult Airway Society (DAS) şeması, erişkinde başarısız olan yöntemi yinelemek yerine oksijenasyonu koruyarak A planından D planına ilerler. [[K7 s. 608–611]]</p>
 ${kl02cSekil('das','Her planda hedefi ve çıkış yolunu izleyin','DAS 2015 genel akışı: soldaki şerit oksijenasyonun her planda sürdüğünü gösterir. [[K7 s. 609–611]]')}
 ${kl02cSekil('membran','Plan D’de membran palpasyonuna göre ilerleme','Sol: larenks iskeleti önden, sağ: orta hat sagital kesit. [[K7 s. 610–611]]')}
+${kl02cSekil('membran_res','Boyun ön yüzünde krikotiroid membran')}
 <p><b>Girişimden sonra.</b> Krikotiroidotomi sonrası acil yaşam tehdidi yoksa cerrahi ertelenir ve girişim yeri acilen cerrahi açıdan değerlendirilir. [[K7 s. 611]] Hava yolu için izleyen dönemin planını yapın, komplikasyonları izleyin ve hava yolu uyarı formunu doldurun. [[K7 s. 609]] Hastaya yüz yüze ve yazılı açıklama yapın, birinci basamak hekimine ve yerel kayıt sistemine yazılı bildirim gönderin. [[K7 s. 609]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl02c-nazal"><h2>Nazotrakeal entübasyon</h2>

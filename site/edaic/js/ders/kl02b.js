@@ -500,4 +500,67 @@
       return s + (S.dar ? `<g transform="translate(-232 222) scale(.92)">${b}</g>` : b);
     },
     metin: p => okuma.bronkoskop[+p.kip] + (p.kol !== 0 ? ' Uygulayıcı kolu çevirdiğinde açılandırma telleri giriş tüpünün distal ucunu büker. [[K7 s. 598]]' : '') });
+
+  VIZ.kl02b_yerlestir_res = el => SEKIL.cizim(el, {
+    baslik:'LMA ucunun sert damağa yönlendirilmesi',
+    gorunumler:[{ ad:'LMA ucunun sert damağa yönlendirilmesi', resim:'img/klinik/02b-lma-yerlestirme.webp', en:1024, boy:683,
+      noktalar:[
+        {x:450, y:130, ad:'Sert damak', metin:'Maske ucu sert damağa bastırılır. [[K7 s. 582]]'},
+        {x:433, y:194, ad:'İşaret parmağı', metin:'Parmak, kafı damak boyunca yönlendirir. [[K7 s. 583]]'},
+        {x:526, y:156, ad:'Söndürülmüş kaf', metin:'Uç düz ve kıvrımsız olmalıdır. [[K7 s. 582]]'},
+        {x:301, y:188, ad:'Siyah çizgi', metin:'Çizgi üst dudağa bakar. [[K7 s. 583]]'},
+        {x:823, y:419, ad:'Oksiput desteği', metin:'Diğer el oksiputu destekler. [[K7 s. 582]]'},
+        {x:495, y:389, ad:'Larinks girişi', metin:'Şişirilince kaf bu girişin çevresinde alçak basınçlı conta yapar. [[K7 s. 581]]'},
+        {x:551, y:515, ad:'Özofagus girişi', metin:'Yerleşen kafın alt sınırı üst özofagus sfinkterine oturur. [[K7 s. 581]]'}
+      ] }]
+  });
+
+  VIZ.kl02b_combi_res = el => SEKIL.cizim(el, {
+    baslik:'Combitube ve King tüpünün kafları ve gaz çıkışları',
+    gorunumler:[{ ad:'Combitube ve King tüpünün kafları ve gaz çıkışları', resim:'img/klinik/02b-combitube-king.webp', en:1024, boy:683,
+      noktalar:[
+        {x:51, y:238, ad:'Mavi bağlantı', metin:'Mavi lümen gazı yan deliklere taşır. [[K7 s. 585]]'},
+        {x:54, y:171, ad:'Saydam bağlantı', metin:'Saydam lümen distal uçta açılır. [[K7 s. 585]]'},
+        {x:243, y:219, ad:'Siyah halkalar', metin:'İki halka dişler arasında kalır. [[K7 s. 586]]'},
+        {x:397, y:161, ad:'Proksimal kaf', metin:'Proksimal kafın hacmi 100 mL’dir. [[K7 s. 586]]'},
+        {x:715, y:231, ad:'Yan delikler', metin:'Mavi lümenin gaz çıkışlarıdır. [[K7 s. 585]]'},
+        {x:905, y:209, ad:'Distal kaf', metin:'Distal kafın hacmi 15 mL’dir. [[K7 s. 586]]'},
+        {x:349, y:497, ad:'Büyük balon', metin:'Büyük balon hipofarenkste yer alır. [[K7 s. 587]]'},
+        {x:587, y:537, ad:'Gaz çıkışı', metin:'Ventilasyon gazı iki balon arasından çıkar. [[K7 s. 587]]'},
+        {x:834, y:521, ad:'Küçük balon', metin:'Küçük balon özofagusta yer alır. [[K7 s. 587]]'},
+        {x:966, y:545, ad:'Aspirasyon portu', metin:'Distal port midenin boşaltılmasını sağlar. [[K7 s. 587]]'},
+        {x:151, y:443, ad:'Ortak şişirme hattı', metin:'İki balon aynı hattan şişer. [[K7 s. 587]]'}
+      ] }]
+  });
+
+  VIZ.kl02b_video_res = el => SEKIL.cizim(el, {
+    baslik:'Dört dolaylı laringoskopta görüntü ve tüp yolu',
+    gorunumler:[{ ad:'Dört dolaylı laringoskopta görüntü ve tüp yolu', resim:'img/klinik/02b-video-laringoskoplar.webp', en:1024, boy:683,
+      noktalar:[
+        {x:393, y:281, ad:'Kamera penceresi', metin:'Video çipi görüntüyü ekrana aktarır. [[K7 s. 592]]'},
+        {x:659, y:50, ad:'Sap ekranı', metin:'Taşınabilir cihazda glottis ekrandan izlenir. [[K7 s. 595]]'},
+        {x:325, y:483, ad:'60° bleyd', metin:'GlideScope bleydinin açısı 60°’dir. [[K7 s. 595]]'},
+        {x:345, y:573, ad:'Eğri stile', metin:'Stilenin eğrisi bleyde uyar. [[K7 s. 595]]'},
+        {x:655, y:550, ad:'Tüp kanalı', metin:'Kanal tüpü glottise yönlendirir. [[K7 s. 596]]'},
+        {x:640, y:355, ad:'Mercek gövdesi', metin:'Optik sistem larinksin dolaylı görüntüsünü iletir. [[K7 s. 592]]'}
+      ] }]
+  });
+
+  VIZ.kl02b_bronkoskop_res = el => SEKIL.cizim(el, {
+    baslik:'Fleksibl bronkoskopun kumandaları ve tüp kesiti',
+    gorunumler:[{ ad:'Fleksibl bronkoskopun kumandaları ve tüp kesiti', resim:'img/klinik/02b-bronkoskop.webp', en:1024, boy:683,
+      noktalar:[
+        {x:99, y:25, ad:'Göz merceği', metin:'Görüntü demeti görüntüyü göz merceğine taşır. [[K7 s. 598]]'},
+        {x:51, y:200, ad:'Açılandırma kolu', metin:'Kolun hareketi tellerle uca iletilir. [[K7 s. 598]]'},
+        {x:179, y:273, ad:'Çalışma kanalı girişi', metin:'Kanaldan lokal anestezik verilebilir. [[K7 s. 598]]'},
+        {x:305, y:234, ad:'Işık kablosu', metin:'Işık kaynağı cihazın dışında ya da sapın içinde olabilir, bu şekil harici kaynağı gösterir. [[K7 s. 598]]'},
+        {x:371, y:461, ad:'Giriş tüpü', metin:'Giriş tüpünde iki lif demeti bulunur. [[K7 s. 597]]'},
+        {x:797, y:494, ad:'Bükülen uç', metin:'Teller distal ucun yönünü değiştirir. [[K7 s. 598]]'},
+        {x:761, y:151, ad:'Görüntü demeti', metin:'Düzenli lif demeti görüntüyü iletir. [[K7 s. 598]]'},
+        {x:907, y:185, ad:'Işık demeti', metin:'Bu demet kaynaktan ışık taşır. [[K7 s. 598]]'},
+        {x:817, y:307, ad:'Çalışma kanalı', metin:'Sekresyon bu kanaldan aspire edilir. [[K7 s. 598]]'},
+        {x:703, y:277, ad:'Açılandırma telleri', metin:'Kılıf içindeki teller ucu yönlendirir. [[K7 s. 598]]'}
+      ] }]
+  });
+
 })();

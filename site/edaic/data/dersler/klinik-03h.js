@@ -144,10 +144,14 @@ ${sekil('karar','Cerrahi zamanına göre hazırlığı seçin', [
 
 <section class="wrap blk ders-sec" id="kl03h-elektrot"><h2>Geçici uyarım için hangi elektrot?</h2>
 <p class="intro">Belgelenmiş semptomatik bradiaritmi, Mobitz II ve üçüncü derece AV blok geçici uyarım için önerilen endikasyonlardır ve genellikle ventrikülün uyarılmasını gerektirir. [[K7 s. 799]]</p>
-${sekil('elektrot','Transvenöz tel ve endokart temasını bulun', [
+${sekil('elektrot','Transvenöz elektrot ve transkütan uyarım pedleri', [
   ['Uyarı teli','Geçici transvenöz uyarım için tel veya balon uçlu kateter kullanılabilir, tel floroskopiyle yerleştirilmelidir. [[K7 s. 799]]'],
   ['Sağ ventrikül','Akımla yönlenen kateter basınç izlemi altında sağ ventriküle yerleştirilebilir. [[K7 s. 799]]'],
-  ['Elektrot ucu','Hastanın kendi ritmi varsa elektrot sağ ventrikül endokardına değdiğinde kalp içi EKG’de ST yükselmesi her iki elektrot türünde de konumu doğrular. [[K7 s. 799]]']
+  ['Elektrot ucu','Hastanın kendi ritmi varsa elektrot sağ ventrikül endokardına değdiğinde kalp içi EKG’de ST yükselmesi her iki elektrot türünde de konumu doğrular. [[K7 s. 799]]'],
+  ['Ön ped','Öndeki yapışkan ped göğüs duvarına temas eder. [[K7 s. 799]]'],
+  ['Arka ped','Şekil ikinci pedi sırtta gösterir; kitap yalnız göğüse konan büyük yapışkan pedlerden söz eder. [[K7 s. 799]]'],
+  ['Kalbin konumu','Kalp silueti, ventriküllerin ön pede göre konumunu gösterir. [[K7 s. 799]]'],
+  ['Kablolar','Kablolar dış jeneratörden gelen uyarıyı pedlere taşır. [[K7 s. 799–800]]']
 ])}
 <p>Dirençli supraventriküler taşiaritmi de geçici uyarım için önerilen bir endikasyondur, ancak atriyal elektrotlar ve hızlı uyarı verebilen programlanabilir atriyal jeneratör gerektirir. [[K7 s. 799]]</p>
 <ul><li><b>Transvenöz.</b> Geçici uyarım için genellikle en güvenilir yoldur. [[K7 s. 799]]</li>
@@ -199,6 +203,16 @@ ${sekil('ariza','Geçici pilde yakalamayı geri kazanma adımları', [
   ['Jeneratör','Tüm bağlantıları ve jeneratör bataryasını kontrol edin. [[K7 s. 801]] Çoğu cihazda batarya düzeyini gösteren bir işaret ve her uyarıda yanıp sönen bir ışık bulunur. [[K7 s. 801]]'],
   ['Ayar ve temas','Asenkron moda geçin ve ventriküler çıkışı en yüksek değere ayarlayın. [[K7 s. 801–802]] Geçici transvenöz elektrotta yakalama kaybının en sık nedeni ucun endokarttan uzaklaşmasıdır, uyarım sürerken kateter veya teli dikkatle ve yavaşça ilerletmek çoğu kez yakalamayı geri getirir. [[K7 s. 802]]'],
   ['Dolaşım desteği','Sorun giderilene dek atropin, izoproterenol veya adrenalin yararlı olabilir. [[K7 s. 802]] Adrenerjik agonistlerle yeterli arter basıncı sağlanamıyorsa yeni elektrot yerleştirilene veya yeni jeneratör temin edilene kadar kardiyopulmoner resüsitasyon uygulanmalıdır. [[K7 s. 802]] Transkütan uyarım da kullanılabilir. [[K7 s. 802]]']
+])}
+${sekil('ariza_res','Geçici pilin bağlantıları, ayarları ve elektrot ucu', [
+  ['Bağlantı uçları','Yerleştirilen elektrotlar elektriksel uyarı jeneratörüne bağlanır. [[K7 s. 800]]'],
+  ['Hız kadranı','Dakikadaki uyarı sayısını ayarlar. [[K7 s. 801]]'],
+  ['Çıkış kadranı','Ventriküle verilen akımı (mA) ayarlar. [[K7 s. 800–802]]'],
+  ['Duyarlılık kadranı','Jeneratörün kalbin elektriksel etkinliğini algılama eşiğini ayarlar. [[K7 s. 800]]'],
+  ['Uyarı ışığı','Jeneratör her uyarı verdiğinde yanıp söner. [[K7 s. 801]]'],
+  ['Batarya göstergesi','Bataryanın doluluk düzeyini gösterir. [[K7 s. 801]]'],
+  ['Vena kava süperiyordaki tel','Tel sağ atriyumdan geçerek sağ ventriküle ulaşır. [[K7 s. 799]]'],
+  ['Endokarda değen uç','Ucun endokarttan ayrılması ventriküler yakalama kaybına yol açabilir. [[K7 s. 802]]']
 ])}
 <details><summary>Uyarı ışığı yanıyor, ancak her dikenden sonra QRS yok. Hangi iki olasılığı ayırırsınız?</summary><p>Geçici transvenöz elektrot yer değiştirdiyse jeneratör uyarı üretmeyi sürdürdüğü halde uç endokartla temasını kaybetmiş olabilir. [[K7 s. 801–802]] Elektrot yerinde kalsa da potasyum bozukluğu veya miyokart hasarı nedeniyle verilen akım artık depolarizasyon için yeterli olmayabilir. [[K7 s. 801]] Yakalama geri geldiğinde elektriksel yanıtı EKG’de, mekanik yanıtı ise her uyarıya karşılık gelen arter nabzında arayın. [[K7 s. 801]]</p></details>
 <p><b>Kalıcı pilde</b> örneğin koter sırasında işlev bozulursa genellikle asenkron moda geçilmelidir. [[K7 s. 802]] Bazı cihazlar arızayı algılayıp kendiliğinden geçer, diğerlerinde jeneratör üzerine dışarıdan mıknatıs ya da tercihen programlayıcı konması gerekir. [[K7 s. 802]]</p><p>Mıknatısın etkisi bazı pillerde özellikle koter sırasında öngörülemediğinden yanıt genellikle ameliyattan önce belirlenmelidir. [[K7 s. 802]]</p>

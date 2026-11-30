@@ -643,6 +643,49 @@
     },
     metin: (p) => M('sorun', +p.s)
   });
+  const gorunum = (ad, dosya, boy, noktalar) => ({
+    ad, resim: dosya, en: 1024, boy,
+    noktalar: noktalar.map(([x, y, ad, metin]) => ({ x, y, ad, metin }))
+  });
+  VIZ.kl02a_kanul_yerinde_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Kanüllerin sagittal kesitte yerleşimi', giris: 'Kanülün girişinden distal ucuna kadar noktaları izleyin.',
+    gorunumler: [
+      gorunum('Oral kanül', 'img/klinik/02a-oral-yerinde.webp', 768, [
+        [188, 328, 'Flanş', 'Kanülün ağız dışında kalan geniş ucudur; kanalı ağızdan yerleştirilir. [[K7 s. 575]]'],
+        [376, 268, 'Kavisli gövde', 'Guedel kanülünün kavsi dil sırtını izler. [[K7 s. 575]]'],
+        [516, 361, 'Distal uç', 'Uç dil kökü ve epiglot düzeyine uzanır; ikisini farinks arka duvarından uzak tutar. [[K7 s. 575]]'],
+        [459, 395, 'Dil kökü', 'Kanül dili ve epiglotu çekerek arka duvardan uzaklaştırır. [[K7 s. 575]]'],
+        [525, 422, 'Epiglot', 'Dil ve epiglot arka duvardan ayrılınca hava geçidi açık kalır. [[K7 s. 575]]'],
+        [576, 330, 'Farinks arka duvarı', 'Arka duvar hava geçidini arkadan sınırlar. [[K7 s. 575]]']
+      ]),
+      gorunum('Nazal kanül', 'img/klinik/02a-nazal-yerinde.webp', 924, [
+        [98, 273, 'Genişlemiş uç', 'Kanül burundan girer; geniş uç dışarıda kalır. [[K7 s. 575]]'],
+        [341, 239, 'Burun tabanı', 'Kanül burun içinden geçerek ilerler. [[K7 s. 575]]'],
+        [592, 282, 'Nazofarinks', 'Kanül burundan geçip farinkse uzanır. [[K7 s. 575]]'],
+        [599, 457, 'Distal uç', 'Uç epiglotun hemen üstüne kadar uzanır. [[K7 s. 575]]'],
+        [573, 508, 'Epiglot', 'Nazal kanülün ucu epiglotun hemen üstünde biter. [[K7 s. 575]]']
+      ])
+    ]
+  });
+  VIZ.kl02a_tutus_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Maskeyi tutan elin temas noktaları', giris: 'Parmakların maske ve mandibula ile temasını karşılaştırın.',
+    gorunumler: [
+      gorunum('Tek elle', 'img/klinik/02a-tek-el.webp', 683, [
+        [648, 272, 'Başparmak ve işaret parmağı', 'İki parmak maskeyi yüze bastırır. [[K7 s. 578]]'],
+        [550, 448, 'Orta ve yüzük parmakları', 'Parmaklar mandibulanın kemik kenarını kavrar. [[K7 s. 578]]'],
+        [491, 463, 'Serçe parmak', 'Çene açısının altından mandibulayı öne kaldırır. [[K7 s. 578]]'],
+        [605, 168, 'Dik açılı bağlantı', 'Dirsek maskenin 22 mm açıklığına oturur. [[K7 s. 575]]'],
+        [174, 338, 'Rezervuar balonu', 'Sağ el balonu sıkarak pozitif basınç oluşturur. [[K7 s. 578]]']
+      ]),
+      gorunum('İki elle', 'img/klinik/02a-iki-el.webp', 683, [
+        [423, 314, 'Başparmaklar', 'Her iki başparmak maskeyi yüze bastırır. [[K7 s. 579]]'],
+        [382, 466, 'Sağ parmak uçları', 'Parmak uçları çene açısından mandibulayı öne iter. [[K7 s. 579]]'],
+        [621, 467, 'Sol parmak uçları', 'Karşı el aynı hareketi diğer çene açısında uygular. [[K7 s. 579]]'],
+        [500, 358, 'Maske kenarı', 'Kenar yüzün konturuna uyarak gaz kaçağını sınırlar. [[K7 s. 575]]'],
+        [510, 156, 'Devre bağlantısı', 'Dirsek maskeyi solunum devresine bağlar. [[K7 s. 575]]']
+      ])
+    ]
+  });
   /* ---------- eski doğru resimler (kanül, maske, rampa) ---------- */
   const DOS = { kanul: 'img/klinik/02a-kanul.webp', maske: 'img/klinik/02a-maske.webp', rampa: 'img/klinik/02a-rampa.webp' };
   const resim = (el, id, boy, nok) => SEKIL.cizim(el, {

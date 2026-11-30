@@ -120,6 +120,7 @@ ${kl02bSekil('lma','Devreden larinks girişine')}
 <h2>LMA seçimi, yerleştirme ve çıkarma</h2>
 <p class="intro">LMA hipofarinkse kör ilerletilir, ancak ucu ağız girişinde sert damağa yerleştirirken doğrudan görmek mümkündür. [[K7 s. 581–582]] Oral hava yolu yerleştirmeye kıyasla biraz daha derin anestezi ve kas gevşemesi gerekir. [[K7 s. 581]]</p>
 ${kl02bSekil('yerlestir','Hazırlıktan hava yolu reflekslerinin dönüşüne','Orta hat sagital kesit, önü solda. Adımlar Tablo 19–2 ve Şekil 19–14’teki sırayı izler. [[K7 s. 582–583]]')}
+<div class="viz"><div class="viz-head"><h3>LMA ucunun sert damağa yönlendirilmesi</h3></div><div data-viz="kl02b_yerlestir_res"></div><p class="viz-cap" aria-live="polite"></p></div>
 <h3>Hasta büyüklüğü ve kaf hacmi</h3>
 <table class="tbl kl02b-tablo"><thead><tr><th>Hasta ve ağırlık</th><th>LMA boyu</th><th>Kafa verilen hava</th></tr></thead><tbody>
 ${[['Bebek, &lt;6,5 kg','1','2–4 mL'],['Çocuk, 6,5–20 kg','2','En çok 10 mL'],['Çocuk, 20–30 kg','2,5','En çok 15 mL'],['Küçük erişkin, &gt;30 kg','3','En çok 20 mL'],['Orta yapılı erişkin, &lt;70 kg','4','En çok 30 mL'],['İri erişkin, &gt;70 kg','5','En çok 30 mL']].map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c} [[K7 s. 584]]</td></tr>`).join('')}
@@ -154,6 +155,7 @@ ${kl02bSekil('secim','Hangi klinik sorun cihaz seçimini değiştirir?','Basın�
 <h2>Combitube ve King tüpünde gazın yolu</h2>
 <p class="intro">Combitube’da ventilasyon için seçilecek lümen, distal ucun özofagusa mı yoksa trakeaya mı girdiğine bağlıdır. [[K7 s. 586]]</p>
 ${kl02bSekil('combi','Combitube ve King tüpü: gaz hangi delikten çıkar?','Şekil 19–15 ve 19–16’daki cihazlar sagital kesite yerleştirilmiştir. [[K7 s. 585–587]]')}
+<div class="viz"><div class="viz-head"><h3>Combitube ve King tüpünün kafları ve gaz çıkışları</h3></div><div data-viz="kl02b_combi_res"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Combitube birbirine bitişik iki tüpten oluşur ve her birinin proksimalinde ayrı bir 15 mm bağlantı vardır. [[K7 s. 585]] Uzun mavi tüpün ucu kapalıdır, dolayısıyla gaz yan deliklerinden çıkar. [[K7 s. 585]] Kısa saydam tüpün ucu açıktır ve yan deliği yoktur. [[K7 s. 585]]</p>
 <p>Cihaz genellikle ağızdan kör ilerletilir ve gövdesindeki iki siyah halka üst ve alt dişler arasında kalınca durulur. [[K7 s. 585–586]] Yerleştirildikten sonra iki kaf da tam şişirilir, proksimal kafın hacmi 100 mL, distal kafın hacmi 15 mL’dir. [[K7 s. 586]]</p>
 <h3>King laringeal tüpünde iki balon, tek şişirme hattı</h3>
@@ -195,6 +197,7 @@ ${kl02bSekil('bleyd','Macintosh ve Miller bleydlerini profilden tanıyın')}
 <h2>Video laringoskopide görüş ile tüpün izlediği yol</h2>
 <p class="intro">Zor hava yolunda dolaylı laringoskopi genellikle larinks görünümünü iyileştirir, ancak glottis net görünse bile tüpü trakeaya yöneltmek güç olabilir. [[K7 s. 593]]</p>
 ${kl02bSekil('video','Cihaza göre görüntü ve tüp yönlendirme','Şekil 19–20 – 19–23’teki cihazların profil şeması, oranlar yaklaşıktır. [[K7 s. 593–597]]')}
+<div class="viz"><div class="viz-head"><h3>Dört dolaylı laringoskopta görüntü ve tüp yolu</h3></div><div data-viz="kl02b_video_res"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>DCI, GlideScope, McGrath ve Airway gibi cihazlar bleyd ucundaki video çipiyle, Airtraq ise lens ve ayna sistemiyle görüntüyü uygulayıcıya iletir. [[K7 s. 592]] Cihaz seçiminde bleydin açılanması, tüpü yönlendiren bir kanalın varlığı ve cihazın tek ya da çok kullanımlı oluşu önem taşır. [[K7 s. 592]]</p>
 <div class="cols"><div class="card"><h3>Görüntüyü paylaşmak</h3>
 <p>Yazarların görüşüne göre normal hava yolunu entübe eden deneyimli uygulayıcı için dolaylı görüşün ek yararı sınırlıdır. [[K7 s. 592–593]] Eğitimde ise eğitici öğrencinin gördüğünü izler, asistan aynı görüntüye göre manevrasını değiştirebilir. [[K7 s. 592–593]]</p>
@@ -207,6 +210,7 @@ ${kl02bSekil('video','Cihaza göre görüntü ve tüp yönlendirme','Şekil 19�
 <h2>Fleksibl fiberoptik bronkoskopta üç ayrı yol</h2>
 <p class="intro">Servikal instabilite, temporomandibüler eklemde hareket kısıtlılığı veya doğumsal ya da edinilmiş üst hava yolu anomalileri direkt ve dolaylı laringoskopiyi sakıncalı veya olanaksız kılabilir. [[K7 s. 597]]</p>
 ${kl02bSekil('bronkoskop','Işık, görüntü ve çalışma kanalını izleyin','Kesit Şekil 19–24A’daki yapıları gösterir, tel sayısı şematiktir. [[K7 s. 597–598]] İnkoherent demette desenin karışması kitapta yazmaz, iki demetin işlevini ayırmak için şematik çizilmiştir. [[K7 s. 598]]')}
+<div class="viz"><div class="viz-head"><h3>Fleksibl bronkoskopun kumandaları ve tüp kesiti</h3></div><div data-viz="kl02b_bronkoskop_res"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Fleksibl fiberoptik bronkoskop bu durumlarda veya uyanık entübasyon planlandığında larinksi dolaylı görmeyi sağlar. [[K7 s. 597]] Kaplı cam lifte ışık iç yansımayla ilerler ve karşı uçtan çıkar. [[K7 s. 597]] Bu ilkenin optik temeli için <a href="#/dersler/fizik/15a">Kırılma, optik lifler ve fiberoptik endoskoplar</a> dersine bakın.</p>
 <p>Uygulayıcı giriş tüpünün distal yönünü açılandırma telleriyle değiştirir. [[K7 s. 598]] Entübasyonun uygulama basamakları <a href="#/dersler/klinik/02c">bir sonraki derste</a> ele alınır.</p>
 </section>

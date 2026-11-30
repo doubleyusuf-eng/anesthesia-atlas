@@ -2,6 +2,12 @@ VERI.sorular = VERI.sorular || {};
 
 const KL01A = {
   // Her dalın kısa etiketleri şemaya, açıklaması hem şekle hem metin görünümüne gider.
+  karar_res: [
+    ['Anesteziyolog', 'Anestezi planını hastaya açıklar. [[K7 s. 546]]'],
+    ['Hasta', 'Önceki anestezi deneyimlerini anlatır. [[K7 s. 547]]'],
+    ['Stetoskop', 'Kalp ve akciğer sesleri dinlenir. [[K7 s. 551]]'],
+    ['Hasta dosyası', 'Güncel ilaçlar ve alerjiler kaydedilir. [[K7 s. 544]]'],
+  ],
   karar: [
     ['Kalça artroplastisi', 'Kararsız anjina', 'Önce koroner tedavi', 'Elektif total kalça artroplastisi bekleyen 60 yaşındaki hastada sol ana koroner arter hastalığına bağlı kararsız anjina vardır. [[K7 s. 544]] Koroner baypasın ortopedik girişimden önce yapılması bu hastanın sağkalım olasılığını artırabilir. [[K7 s. 544]]'],
     ['Omurga füzyonu', 'Çoklu organ hastalığı', 'Beklenen yararı tart', 'Ağır kronik akciğer hastalığına son dönem böbrek hastalığı, karaciğer yetmezliği ve kronik kalp yetmezliği eşlik ediyor. [[K7 s. 544]] Hasta, enstrümantasyon gerektiren sekiz saatlik karmaşık, çok seviyeli omurga füzyonundan yarar görecek kadar yaşamayabilir. [[K7 s. 544]]'],
@@ -26,6 +32,12 @@ const KL01A = {
     ['Daha düşük risk', 'Antikoagülana ara verme', 'Ameliyat sonrası geri başla', 'Tromboz riski daha düşükse antikoagülan ameliyat öncesinde kesilip başarılı bir ameliyatın ardından yeniden başlanabilir. [[K7 s. 550]] Yazarlar köprüleme endikasyonlarının giderek daraldığını vurgular. [[K7 s. 550]]'],
     ['Koroner stent', 'İkili antiagregan tedavi', 'Girişim zamanını gözden geçir', 'Stentten hemen sonra aspirin ile klopidogrel veya benzeri bir ajanın aniden kesilmesi akut miyokart enfarktüsü riskini artırır. [[K7 s. 550]] İlaçlar, tedavi seçenekleri ve uzlaşı önerileri sık değiştiği için yazarlar tereddüt halinde kardiyolojiye danışır. [[K7 s. 550]] Burada risk değerlendirmesi yaparken reçetedeki iki ajanın hangi koroner girişimden sonra başlandığını ve cerrahinin zorunlu olup olmadığını birlikte ele alın. [[K7 s. 550]]'],
     ['Nöraksiyel girişim', 'Perioperatif antikoagülasyon', 'Güvenli zamanlamayı belirle', 'Halen antikoagülan alan hastanın yanı sıra ameliyat çevresinde antikoagülasyon başlanacak hastada da nöraksiyel girişimin güvenli zamanı değerlendirilir. [[K7 s. 549–550]] Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneğinin düzenli yenilenen uzlaşı metni ve Avrupa anesteziyoloji derneğinin önerileri bu kararı ele alır. [[K7 s. 550]]'],
+  ],
+  mide_res: [
+    ['Trakea', 'Sık reflü belirtileri hava yolunu trakeal entübasyonla koruma kararını etkileyebilir. [[K7 s. 551]]'],
+    ['Özofagus', 'Gastroözofageal reflü öyküsünde belirtilerin sıklığı sorgulanır. [[K7 s. 551]]'],
+    ['Alt özofagus sfinkteri', 'Ciddi gastroözofageal reflü hastalığı, aspirasyon riski artmış gruplardan biridir. [[K7 s. 550]]'],
+    ['Mide', 'Yakın zamanda tam öğün alınmışsa mide henüz boşalmamış olabilir. [[K7 s. 550]]'],
   ],
   mide: [
     ['Tam öğün', 'Son 6 saatte tam öğün', 'Dolu mide kabul et', 'Yakın zamanda tam öğün yemiş ve midesi henüz boşalmamış hastada aspirasyon riski artar. [[K7 s. 550]] Son altı saat içinde tam öğün alanların ve gebelerin dolu mide kabul edilmesi konusunda görüş birliği vardır. [[K7 s. 550]]'],
@@ -59,6 +71,7 @@ const KL01A = {
 <section class="wrap blk ders-sec" id="kl01a-karar"><h2>Preoperatif görüşmede hangi karar değişebilir?</h2>
 <p class="intro">Öykü ve fizik muayene, girişimden önce hangi hastanın tedaviden yararlanacağını ve hangi bulgunun anestezi planını değiştireceğini gösterir. [[K7 s. 542]] [[K7 s. 544]]</p>
 ${sekil('karar','Üç klinik durumda kararı izleyin')}
+${sekil('karar_res','Preoperatif görüşme ve muayene')}
 <h3>Görüşmenin başlangıcı</h3>
 <p>Yakın geçmişte kullanılan bütün ilaçların güncel listesini, ilgili alerjileri ve önceki anestezilere verilen yanıtları kaydedin. [[K7 s. 542]] Klinik bulgu gerektiriyorsa tanısal test, görüntüleme veya başka bir hekimin görüşü değerlendirmeyi tamamlar. [[K7 s. 544]]</p>
 <p>Perioperatif bakım ekibiyle ya da cerrahi sonrası hızlandırılmış iyileşme (ERAS) programıyla ilk temas için ideal zaman bu ziyarettir. [[K7 s. 544]] Ameliyata hazırlıkta sigarayı bırakmanın yanı sıra beslenme desteği, egzersiz programı veya ilaçların düzenlenmesi gerekebilir. [[K7 s. 544]] Yetersiz hazırlık önlenebilir gecikmelere, iptallere, komplikasyonlara ve ek maliyete yol açar. [[K7 s. 544]]</p>
@@ -120,6 +133,7 @@ ${sekil('pihti','Tedavi durumuna göre karar dalını açın')}
 <section class="wrap blk ders-sec" id="kl01a-mide"><h2>Açlık ve reflü öyküsü</h2>
 <p class="intro">Mendelson’un 1946 tarihli bildirisinden beri mide içeriğinin aspirasyonu, cerrahi anestezinin ağır sonuçlar doğurabilen bir akciğer komplikasyonu olarak tanınır. [[K7 s. 550]]</p>
 ${sekil('mide','Öyküyü değiştirerek aspirasyon yaklaşımını karşılaştırın')}
+${sekil('mide_res','Aspirasyonla ilişkili yapılar')}
 <p>Özellikle ikinci ve üçüncü trimesterde gebeler, yakın öğün sonrası midesi boşalmamış kişiler ve ciddi gastroözofageal reflü hastalığı olanlar artmış risk taşır. [[K7 s. 550]] Elektif ameliyat öncesi gerekli açlık süresinin tüm ayrıntılarında aynı görüş birliği yoktur. [[K7 s. 550–551]]</p>
 <p>ASA açlık önerisi temsilciler kurulunda art arda birkaç yıl reddedildikten sonra çoğunluğun onayını almıştır. [[K7 s. 551]] Bazı anestezistler daha sıkı sıvı kısıtlamasını tercih eder ve birçok merkezin uygulaması ASA önerisinden daha kısıtlayıcıdır. [[K7 s. 551]]</p>
 <p>Kitabın aktardığı güçlü kanıta göre diyabeti olmayanlarda indüksiyondan iki saat öncesine kadar karbonhidrat ve protein içeren sıvı tüketenlerde, daha uzun aç kalanlara göre perioperatif bulantı ve dehidratasyon daha azdır. [[K7 s. 551]]</p>

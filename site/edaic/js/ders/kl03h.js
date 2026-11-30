@@ -393,9 +393,11 @@
   VIZ.kl03h_elektrot = el => {
     const D = dallar(el);
     return SEKIL.cizim(el, {
-      baslik: 'Sağ ventrikülde geçici elektrot', giris: D[0].metin,
+      baslik: 'Geçici uyarım elektrotları', giris: 'Parçaların adını ve işlevini görmek için numaralara dokunun.',
       gorunumler: [{ ad: 'Sağ ventrikülde geçici elektrot', resim: 'img/klinik/03h-elektrot.webp', en: 1024, boy: 1121,
-        noktalar: [ [329, 381], [519, 751], [585, 1061]].map(([x, y], i) => ({ x, y, ...D[i] })) }]
+        noktalar: [ [329, 381], [519, 751], [585, 1061]].map(([x, y], i) => ({ x, y, ...D[i] })) },
+        { ad: 'Transkütan uyarım pedleri', resim: 'img/klinik/03h-transkutan.webp', en: 1024, boy: 683,
+          noktalar: [[343, 302], [722, 302], [276, 252], [511, 646]].map(([x, y], i) => ({ x, y, ...D[i + 3] })) }]
     });
   };
 
@@ -533,6 +535,16 @@
   };
 
   /* ---------- 11) Geçici pil arızası: jeneratörden endokarta ---------- */
+  VIZ.kl03h_ariza_res = el => {
+    const D = dallar(el);
+    return SEKIL.cizim(el, {
+      baslik: 'Geçici transvenöz pil sistemi', giris: D[0].metin,
+      gorunumler: [{ ad: 'Geçici transvenöz pil sistemi', resim: 'img/klinik/03h-gecici-pil.webp', en: 1024, boy: 683,
+        noktalar: [[182, 103], [141, 308], [219, 308], [297, 308], [149, 210], [267, 210], [580, 144], [711, 622]]
+          .map(([x, y], i) => ({ x, y, ...D[i] })) }]
+    });
+  };
+
   VIZ.kl03h_ariza = el => {
     const D = dallar(el);
     const RV = [ [67, -18], [66, 20], [64, 60], [72, 98], [84, 142], [96, 188], [99, 204]];

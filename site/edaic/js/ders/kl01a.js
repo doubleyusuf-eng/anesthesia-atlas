@@ -67,6 +67,12 @@
     metin: p => KL01A.karar[p.dal][3]
   });
 
+  VIZ.kl01a_karar_res = el => SEKIL.cizim(el, {
+    baslik: 'Preoperatif görüşme ve muayene', giris: 'Açıklamayı görmek için numaralı bir nokta seçin.',
+    gorunumler: [{ ad: 'Poliklinik', resim: 'img/klinik/01a-poliklinik.webp', en: 1024, boy: 683,
+      noktalar: [[225, 318], [827, 325], [230, 611], [565, 552]].map(([x, y], i) => ({ x, y, ad: KL01A.karar_res[i][0], metin: KL01A.karar_res[i][1] })) }]
+  });
+
   /* ---------- 2) ASA: hasta silüeti ve organ işaretleri ---------- */
   const ASA = [['Yok', 'Sağlıklı'], ['Hafif', 'Kısıtlama yok'], ['Ağır', 'Bir ölçüde kısıtlı'], ['Ağır, yaşamı sürekli tehdit eder', 'İşlev göremez'], ['Ölmek üzere', 'Ameliyatsız sağkalım beklenmez'], ['Beyin ölümü', 'Organ bağışı için']];
   VIZ.kl01a_asa = el => SEKIL.sahne(el, {
@@ -269,6 +275,12 @@
       return c;
     },
     metin: p => KL01A.mide[p.dal][3]
+  });
+
+  VIZ.kl01a_mide_res = el => SEKIL.cizim(el, {
+    baslik: 'Aspirasyonla ilişkili yapılar', giris: 'Açıklamayı görmek için numaralı bir nokta seçin.',
+    gorunumler: [{ ad: 'Önden oblik kesit', resim: 'img/klinik/01a-mide.webp', en: 1024, boy: 1024,
+      noktalar: [[455, 405], [514, 583], [536, 712], [618, 846]].map(([x, y], i) => ({ x, y, ad: KL01A.mide_res[i][0], metin: KL01A.mide_res[i][1] })) }]
   });
 
   VIZ.kl01a_agiz = el => SEKIL.cizim(el, {

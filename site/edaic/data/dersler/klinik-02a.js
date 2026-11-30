@@ -201,7 +201,9 @@ ${kl02aSekil('ultrason')}
 <li><b>Giriş yeri nerede?</b> Ultrason tüpün yerini doğrulamaya yardımcı olur; acil krikotiroidotomide krikotiroid membranı bulmak için de kullanılabilir. [[K7 s. 571–572]]</li></ul></section>
 <section class="wrap blk ders-sec" id="kl02a-kanul"><h2>Dil ile farinks arka duvarı arasında bir geçit</h2>
 <p class="intro">Anestezi altında üst hava yolu kas tonusu azalınca, örneğin genioglossus zayıflayınca, dil ve epiglot geriye düşüp farinks arka duvarına dayanabilir. [[K7 s. 574]]</p>
-${kl02aSekil('kanul')}${kl02aResim('kanul')}
+${kl02aSekil('kanul')}
+<div class="viz"><div class="viz-head"><h3>Kanüllerin sagittal kesitte yerleşimi</h3></div><div data-viz="kl02a_kanul_yerinde_res"><p>Oral kanül dili izler. Nazal kanülün ucu epiglotun hemen üzerinde kalır. [[K7 s. 575]]</p></div><p class="viz-cap" aria-live="polite"></p></div>
+${kl02aResim('kanul')}
 <p>Önce baş pozisyonunu düzeltin, çeneyi kaldırın veya öne itin. [[K7 s. 574]] Açılan yolu korumak için ağızdan ya da burundan yerleştirilen bir kanül, dil ile arka duvar arasında gazın geçebileceği bir kanal oluşturur. [[K7 s. 574]]</p>
 <h3>Oral yolu seçerken</h3>
 <p>Orofaringeal kanül dilin kıvrımını izler ve dil ile epiglotu arka duvardan uzak tutar. [[K7 s. 575]] Uyanık ya da yüzeyel anestezi altındaki hastada larinks refleksleri korunmuşsa yerleştirme sırasında öksürük, hatta laringospazm gelişebilir. [[K7 s. 574]] Reflekslerin baskılanması ve dilin bir dil basacağı ile aşağı alınması oral kanülün yerleştirilmesini bazen kolaylaştırır. [[K7 s. 574]]</p>
@@ -239,6 +241,8 @@ ${kl02aSekil('maske')}${kl02aResim('maske')}
 <p>Çoğu durumda ilk ventilasyon yöntemi balon ve maskedir; hızlı seri entübasyon ile planlı uyanık entübasyon bu sıranın istisnalarıdır. [[K7 s. 577]] Hızlı seri indüksiyonda özellikle tok hastada veya mide boşalması gecikmişse mideyi şişirmemek ve aspirasyon olasılığını azaltmak için maske ventilasyonundan kaçınılır. [[K7 s. 577]] Acilde hastayı oksijenlemek için aspirasyon riski gözetilerek entübasyon girişiminden önce maske ventilasyonu uygulanabilir. [[K7 s. 577–578]]</p>
 <h3>Parmakların görevini ayırın</h3>
 ${kl02aSekil('tutus')}
+<div class="viz"><div class="viz-head"><h3>Maskeyi tutan elin temas noktaları</h3></div><div data-viz="kl02a_tutus_res"><p>Tek ve iki elle tutuşta maske ve mandibula üzerindeki temas noktalarını karşılaştırın. [[K7 s. 578–579]]</p></div><p class="viz-cap" aria-live="polite"></p></div>
+
 <ol><li>Sol başparmak ve işaret parmağı maskeyi yüze doğru bastırırken sağ el rezervuar balonunu sıkarak pozitif basınç oluşturur. [[K7 s. 578]]</li>
 <li>Orta ve yüzük parmağı kemik mandibulayı kavrar; bu tutuş atlanto-oksipital eklemde ekstansiyonu kolaylaştırır. [[K7 s. 578]] Komşu yumuşak dokulara parmak basısı uygulamayın. [[K7 s. 578]]</li>
 <li>Serçe parmağı mandibula açısının altına yerleştirip çeneyi öne kaldırın; tek elle tutuşta hava yolunun açılması için en önemli hareket budur. [[K7 s. 578]] Kitap bu el yerleşiminin manken veya hasta üzerinde gösterilerek daha kolay öğretildiğini belirtir. [[K7 s. 578]]</li></ol>

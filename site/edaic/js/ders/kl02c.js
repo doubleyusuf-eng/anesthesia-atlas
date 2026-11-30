@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  /* Kl02c şekilleri: 3 GPT Image resmi (stile, pozisyon, nazal) + 7 çizim
+  /* Kl02c şekilleri: 5 GPT Image resmi + 7 çizim
      (laringoskopik görüş, tüp yeri, ASA algoritması, DAS planları, krikotiroidotomi,
      fiberoptik yol seçimi, bronkoskopla ilerleme). Metinler KL02C_SEKILLER'den gelir. */
   const M = (id) => KL02C_SEKILLER[id];
@@ -44,6 +44,19 @@
     giris: 'Tüpü alt konkanın altından orofarenkste görülen ucuna kadar izleyin. [[K7 s. 612]]',
     gorunumler: [{ ad: 'Nazal güzergâh', resim: 'img/klinik/02c-nazal.webp', en: 1024, boy: 683, kirp: [170,85,750,573],
       noktalar: noktalar('nazal', [[343,310],[450,209],[786,591]]) }] });
+
+  VIZ.kl02c_oral_res = el => SEKIL.cizim(el, {
+    baslik: 'Eğri bleytin vallekuladaki konumu',
+    giris: 'Bleyt ucundan epiglota ve ses tellerine doğru ilerleyin. [[K7 s. 602]]',
+    gorunumler: [{ ad: 'Sagital kesit', resim: 'img/klinik/02c-laringoskopi.webp', en: 1024, boy: 683,
+      noktalar: noktalar('oral_res', [[451,426],[503,404],[551,427],[421,329],[499,202],[664,96],[639,515]]) }]
+  });
+  VIZ.kl02c_membran_res = el => SEKIL.cizim(el, {
+    baslik: 'Boyun ön yüzünde krikotiroid membran',
+    giris: 'Tiroid ve krikoid kıkırdakları bulun, aralarındaki membranı seçin. [[K7 s. 568–569]]',
+    gorunumler: [{ ad: 'Önden görünüm', resim: 'img/klinik/02c-krikotiroid.webp', en: 1024, boy: 1536,
+      noktalar: noktalar('membran_res', [[509,547],[510,723],[507,809],[513,1300],[487,1110],[509,352],[511,1465]]) }]
+  });
 
   /* ---------- ortak anatomik parçalar ---------- */
   /* larenks iskeleti önden: (x,y) hyoidin orta noktası */

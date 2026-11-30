@@ -33,6 +33,36 @@ VERI.sorular['kl02d-3'] = {
 const KL02D_RESIMLER = (() => {
   const nokta = (x,y,ad,metin)=>({x,y,ad,metin});
   return {
+    tel_res:{
+      baslik:'Seldinger tekniğinde kateter, tel ve tüp',
+      giris:'Üç görünümde aynı krikotiroid giriş yerini izleyin. [[K7 s. 616–618]]',
+      gorunumler:[
+        {ad:'Kateter',resim:'img/klinik/02d-tel.webp',en:1024,boy:342,kirp:[0,0,336,342],noktalar:[
+          nokta(222,49,'Hiyoid','Üst larengeal blokta büyük boynuzu elle bulunur. [[K7 s. 631]]'),
+          nokta(220,121,'Tiroid kıkırdak','Krikotiroid membran bu kıkırdağın altında yer alır. [[K7 s. 616]]'),
+          nokta(221,169,'Krikotiroid membran','Kateter bu membrandan geçer. [[K7 s. 616]]'),
+          nokta(220,213,'Krikoid kıkırdak','Membran bu kıkırdak ile tiroid kıkırdak arasındadır. [[K7 s. 616]]'),
+          nokta(224,270,'Trakea halkaları','Kateter membrandan geçip trakea lümenine girer. [[K7 s. 616]]'),
+          nokta(261,200,'Kateter','Enjektörden hava aspire edilmesi trakeaya girildiğini gösterir. [[K7 s. 616]]')
+        ]},
+        {ad:'Kılavuz tel',resim:'img/klinik/02d-tel.webp',en:1024,boy:342,kirp:[340,0,338,342],noktalar:[
+          nokta(418,178,'Kılavuz tel','Tel kateterin içinden trakeaya ilerletilir. [[K7 s. 616]]')
+        ]},
+        {ad:'Dilatatör ve tüp',resim:'img/klinik/02d-tel.webp',en:1024,boy:342,kirp:[680,0,344,342],noktalar:[
+          nokta(974,286,'Dilatatör','Konik uç tel üzerinden ilerleyerek giriş yolunu genişletir. [[K7 s. 616]]'),
+          nokta(809,187,'Solunum tüpü','Dilatatör tel üzerinden geçirildikten sonra solunum tüpü yerleştirilir. [[K7 s. 616]]')
+        ]}
+      ]
+    },
+    blok_res:{
+      baslik:'Uyanık entübasyonda üç blok yeri',
+      giris:'Ağız içindeki ve boyundaki üç hedefi seçin. [[K7 s. 630–631]]',
+      gorunumler:[{ad:'Yandan görünüm',resim:'img/klinik/02d-blok.webp',en:1024,boy:936,noktalar:[
+        nokta(598,312,'Palatoglossal arkın tabanı','Ön tonsil plikasının tabanına iki taraflı enjeksiyon glossofarengeal sinirin dallarını bloke eder. [[K7 s. 630–631]]'),
+        nokta(669,436,'Tirohiyoid membran','Üst larengeal sinirin iç dalı, hiyoidin büyük boynuzunun 1 cm altında hedeflenir. [[K7 s. 631]]'),
+        nokta(498,729,'Krikotiroid membran','Transtrakeal blokta bu membran geçilir ve hava aspirasyonuyla lümen doğrulanır. [[K7 s. 631]]')
+      ]}]
+    },
     boyun:{baslik:'Ön boyunda iki farklı membran',giris:'Ön boyun erişiminde krikotiroid membran geçilir. [[K7 s. 616]] Üst larengeal sinirin iç dalı tirohiyoid membranı deler. [[K7 s. 631]]',
     gorunumler:[{ad:'Önden',resim:'img/klinik/02d-boyun.webp',en:1024,boy:683,noktalar:[
       nokta(510,113,'Hiyoid','Üst larengeal blok tarifinde ilk olarak hiyoid kemik bulunur. [[K7 s. 631]]'),
@@ -133,6 +163,7 @@ const KL02D_SEMALAR = {
 <p class="intro">${bilgi(616,'Entübasyon ve oksijenasyon birlikte başarısız olduğunda ön boyundan hava yolu (FONA) gerekir. Seçilmiş hastalarda bu durum öngörülerek önceden de erişim sağlanabilir.')}</p>
 ${sekil('boyun','Membranları ayırt edin')}
 ${sekil('tel','Seldinger setinde kılavuzun rolü')}
+${sekil('tel_res','Seldinger tekniğinde kateter, tel ve tüp')}
 <p>${bilgi(616,'Trakeostomi çoğunlukla elektif bir cerrahi girişimdir. Acil seçenekler arasında cerrahi krikotirotomi, kateter veya iğneyle krikotirotomi, transtrakeal jet ventilasyonu ve retrograd entübasyon yer alır.')}</p>
 <div class="kl02d-kartlar">
 ${kart('Bistüri ile erişim', '616–619','Cerrahi krikotirotomide krikotiroid membran yatay kesiyle açılır ve solunum tüpü yerleştirilir. Kitabın aktardığı Difficult Airway Society yaklaşımı, ön boyun erişimi için bistüri, buji ve küçük bir endotrakeal tüpü (ETT) tercih eder.')}
@@ -234,6 +265,7 @@ ${kart('Servikal omurga','628–629','Servikal artrit veya geçirilmiş füzyon 
 <section class="wrap blk ders-sec" id="kl02d-blok"><h2>Uyanık entübasyonu planlamak</h2>
 <p class="intro">${bilgi(629,'Bu vakada ağız açıklığı az, glottisin konumu ve biçimi değişmiştir. Hava yolu güvenceye alınana kadar indüksiyon ertelenir.')}</p>
 ${sekil('blok','Duyu alanına göre lokal anestezi seçenekleri')}
+${sekil('blok_res','Uyanık entübasyonda üç blok yeri')}
 <p>${bilgi(629,'Oral veya nazal entübasyon uyanık ya da anestezi altındaki hastada direkt, fiberoptik veya video yardımlı görüntülemeyle yapılabilir. Bu hasta için uyanık fiberoptik entübasyon, uyanık videolaringoskopi veya uyanıkken optik stile kullanımı seçeneklerdir. Seçim mevcut donanıma, ekibin deneyimine ve tercihine bağlıdır.')} <a href="#/dersler/klinik/02c">Entübasyon tekniklerini gözden geçirin →</a></p>
 <div class="kl02d-kartlar">
 ${kart('Hazırlık ve iletişim','629–630','Acil cerrahi hava yolu gerekebilir. Cerrahı da içeren deneyimli ekip ameliyathanede bulunur, malzemeler açılarak hazır edilir. Boyun hazırlanıp örtülebilir. Planlanan her basamağı hastaya anlatmak genellikle iş birliğini artırır.')}
