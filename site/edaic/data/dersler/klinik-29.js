@@ -66,6 +66,7 @@ const KL29_SEKIL = {
     ['Uygula', 'Grubun sürekli plan yaparak uygulamayı ertelemesi ilerlemeyi engeller. [[K7 s. 2559]] Planlanan değişikliği bakım sürecinde uygulayın. [[K7 s. 2559]]'],
     ['İncele', 'Değişikliği yaptıktan sonra elde edilen sonuçları inceleyin. [[K7 s. 2559]] Başlangıçta hedefe ulaşmayı nasıl ölçeceğinizi tanımlamış olmanız, bu sonuçları değerlendirmeye olanak verir. [[K7 s. 2559]]'],
     ['Harekete geç', 'Sonuçları kullanarak mevcut iyileştirme planının nasıl geliştirileceğine karar verin. [[K7 s. 2559]] Güncellenen plan sonraki çevrimin başlangıcıdır. [[K7 s. 2559]]'],
+    ['Çevrim durursa', 'Sürekli iyileştirmede sonuç alındıktan sonra da çevrim sürdürülür, çünkü çevrimler kesildiğinde performans zamanla geriler. [[K7 s. 2559]]'],
   ],
 };
 

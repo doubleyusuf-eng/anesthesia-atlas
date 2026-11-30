@@ -1,6 +1,5 @@
-.kl25b-sekil .sk-svg { max-width: 28rem; }
-.kl25b-sekil .sk-t { font-size: 15px; }
 .kl25b-sekil .sk-adimlar { flex-wrap: wrap; }
+.kl25b-sekil .sk-t.sk-buyuk { font-size: 32px; font-weight: 700; }
 .kl25b-kartlar { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap: 1rem; }
 .kl25b-degerler { margin: 1rem 0; }
 .kl25b-degerler dt { font-weight: 700; color: var(--ink); padding-top: .7rem; border-top: 1px solid var(--line); }
@@ -8,4 +7,5 @@
 @media (max-width: 560px) {
   .kl25b-sekil .sk-cz-ic { grid-template-columns: minmax(0,1fr); }
   .kl25b-sekil .sk-cz-p text { font-size: 43px !important; }
+  .kl25b-sekil .sk-t.sk-buyuk { font-size: 34px; }
 }

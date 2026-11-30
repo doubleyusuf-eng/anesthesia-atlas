@@ -2,10 +2,9 @@ VERI.sorular = VERI.sorular || {};
 
 const KL24C = {
   derlenme: [
-    ['Titreme', 'Isı kaybı', 'Oksijen tüketimi artar', 'Titremenin başlıca nedeni perioperatif hipotermidir, ancak ısı düzenlenmesinden bağımsız mekanizmalar da rol oynayabilir. [[K7 s. 2115]] Titremeyi önlemek için öncelikle ısı kaybını sınırlayın. [[K7 s. 2116]]'],
+    ['Hipotermik hasta', 'Isı kaybı', 'Oksijen tüketimi artar', 'Titremenin başlıca nedeni perioperatif hipotermidir, ancak ısı düzenlenmesinden bağımsız mekanizmalar da rol oynayabilir. [[K7 s. 2115]] Titremeyi önlemek için öncelikle ısı kaybını sınırlayın. [[K7 s. 2116]]'],
     ['Yaşlı hasta', 'Isı düzenleme zayıflar', 'Titreme seyrekleşir', 'Yaş ilerledikçe termoregülasyonun etkinliği azalır ve titreme daha seyrek görülür. [[K7 s. 2116]] Titreme geliştiğinde kardiyovasküler morbidite özellikle yaşlı hastada önem kazanır. [[K7 s. 2115–2116]]'],
-    ['Hipoksi', 'Hipoksinin doğrudan etkisi', 'Titreme baskılanabilir', 'Hipoksi titremeyi doğrudan baskılayabilir. [[K7 s. 2116]] Bu nedenle hipoksik hastalarda titreme seyrektir. [[K7 s. 2116]]'],
-    ['Bulantı ve kusma', 'Tıbbi ve cerrahi nedenleri dışla', 'İlaç tedavisini başlat', 'Postoperatif bulantı ve kusmada (PONV) tıbbi ve cerrahi nedenler dışlanınca farmakolojik tedaviyi geciktirmeyin. [[K7 s. 2116]]']
+    ['Hipoksi', 'Hipoksinin doğrudan etkisi', 'Titreme baskılanabilir', 'Hipoksi titremeyi doğrudan baskılayabilir. [[K7 s. 2116]] Bu nedenle hipoksik hastalarda titreme seyrektir. [[K7 s. 2116]]']
   ],
   ilac: [
     ['NSAİİ', 'Sistemik opioide NSAİİ ekle', 'Opioid gereksinimi azalır', 'Nonsteroid antiinflamatuvar ilaç (NSAİİ) eklendiğinde ağrı şiddeti azalır ve daha az opioid gerekir. [[K7 s. 2116]] Bulantı ve kusma, sedasyon ve idrar retansiyonu da azalır. [[K7 s. 2116]]'],
@@ -63,9 +62,10 @@ const KL24C = {
     lede:'Hasta yürürken ağrısı nasıl? Oral beslenmesini ne geciktiriyor? Servis ekibi iyileşmeyi hangi sonuçlarla izleyebilir?',
     html:`<nav class="wrap ders-nav" aria-label="Bu derste">${nav.map(([id,ad],i)=>'<button type="button" data-scroll="kl24c-'+id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+ad+'</button>').join('')}</nav>
 ${bolum('derlenme','Derlenme ünitesinde titreme ve bulantı','Titreme oksijen tüketimini artırır ve anestezi sonrası bakım ünitesinde (PACU) kalışı uzatabilir. [[K7 s. 2115–2116]]',
-sekil('derlenme','Derlenme bulgusunu seçin')+`
+sekil('derlenme','Hipotermide titreme: kim titrer, ne artar?')+`
 <p>Titreme sırasında katekolamin salınımı, kalp debisi, kalp hızı ve arter basıncı artabilir. [[K7 s. 2115]] Kafa içi ve göz içi basınçları da yükselebilir. [[K7 s. 2115]] Artan kardiyovasküler yük ve uzayan PACU izlemi perioperatif maliyete yansır. [[K7 s. 2115–2116]]</p>
-<p>Titremeyi azaltmak için meperidin, klonidin veya tramadol kullanılabilir. [[K7 s. 2116]]</p>`)}
+<p>Titremeyi azaltmak için meperidin, klonidin veya tramadol kullanılabilir. [[K7 s. 2116]]</p>
+<p>Postoperatif bulantı ve kusmada (PONV) tıbbi ve cerrahi nedenler dışlanınca farmakolojik tedaviyi geciktirmeyin. [[K7 s. 2116]]</p>`)}
 ${bolum('ilac','Multimodal analjezi ve adjuvan seçimi','Farklı mekanizmalarla etkili ilaçları birleştirmek, etkilerin toplanması veya birbirini güçlendirmesi sayesinde daha düşük dozlarla ağrıyı ve yan etkileri azaltabilir. [[K7 s. 2116]]',
 sekil('ilac','Hangi seçim opioid yükünü nasıl değiştirir?')+`
 <p>Hızlandırılmış iyileşme programlarında (ERAS) bu yaklaşım rutin kullanılır. [[K7 s. 2116]] İlaçlara yara yerine lokal anestezik infüzyonu, epidural veya intratekal analjezi, tek enjeksiyon ya da sürekli periferik sinir bloğu eşlik edebilir. [[K7 s. 2116]]</p>
@@ -82,7 +82,7 @@ sekil('ilac','Hangi seçim opioid yükünü nasıl değiştirir?')+`
 ${sekil('pca','Adjuvanı seçin: istem dozu ve kilit süresi nasıl değişiyor?')}
 <div class="kl24c-kartlar">${kartlar}</div><p>Tabloda ketamin, gabapentinoidler ve α₂ agonistlerinin merkezi sinir sistemi izlemi için verilen dipnot, psikotomimetik etkilerin doza bağlı olduğunu belirtir. [[K7 s. 2119]]</p>`)}
 ${bolum('blok','Rejyonal tekniği girişime göre seçmek','Epidural blok analjezi sağlarken cerrahiye nöroendokrin stres yanıtını ve katabolizmayı hafifletir, morbiditeyi azaltır ve işlevsel toparlanmayı hızlandırır. [[K7 s. 2119–2120]]',
-sekil('blok','Cerrahi bağlamı seçin')+`
+sekil('blok','Cerrahi bağlamı seçin: hangi teknik, nereye?')+`
 <h3>Epidural karışım ve motor blok</h3>
 <p>Uzun etkili lokal anestezikler lipofilik opioidlerle sürekli epidural infüzyon veya hasta kontrollü epidural analjezi (PCEA) şeklinde verilebilir. [[K7 s. 2120]] Sık kullanılan konsantrasyonlar aşağıdadır. [[K7 s. 2120]]</p>
 <ul><li>Ropivakain %0,2. [[K7 s. 2120]]</li><li>Bupivakain %0,0625–0,125. [[K7 s. 2120]]</li><li>Levobupivakain %0,1–0,125. [[K7 s. 2120]]</li></ul>
@@ -101,7 +101,7 @@ ${sekil('hareket','Hastanın yapabildiği harekete göre bakım planı')}
 <li><b>İşlev.</b> Ağrıyı sıfırlamaya çalışmak yerine hastanın yürürken ve fizyoterapi yaparken yeterince rahat olmasını hedefleyin. [[K7 s. 2122]] Yeterli analjezi ve düşük yan etki yükü hem hareketi hem oral alımı destekler. [[K7 s. 2122]] Sersemlik, sedasyon, bulantı ve kusma, idrar retansiyonu, ileus ve bacak güçsüzlüğünü sorgulayın. [[K7 s. 2122]]</li>
 <li><b>Yatış.</b> Opioide bağlı PONV günübirlik cerrahi sonrası plansız yatışın en sık nedenidir. [[K7 s. 2122]] Opioide bağlı ileus ise uzamış yatışın en sık nedenleri arasındadır ve her iki sorun da maliyeti artırır. [[K7 s. 2122]]</li></ul>`)}
 ${bolum('ileus','Bağırsak işlevinin dönüşünü ne geciktirir?','Postoperatif ileus enteral beslenmeyi geciktirir, hastada belirgin rahatsızlık yaratır, uzamış yatışın ve önlenebilir hastane maliyetlerinin başlıca nedenlerindendir. [[K7 s. 2123]]',
-sekil('ileus','İleusun dört mekanizmasını müdahalelerle eşleştirin')+`
+sekil('ileus','İleusun dört mekanizması: önce baskı, sonra önlem')+`
 <p>Erken enteral beslenme daha düşük postoperatif morbiditeyle ilişkili olduğundan ERAS içinde ileusun hem sıklığını hem şiddetini azaltmak önemlidir. [[K7 s. 2123]]</p>
 <ul><li><b>Nazogastrik tüp.</b> Abdominal cerrahiden sonra bağırsak işlevinin dönüşünü hızlandırmaz, aspirasyon riskini ve buna bağlı pulmoner morbiditeyi artırabilir. [[K7 s. 2123]] Gastrointestinal girişimlerde de mümkünse kullanmayın, gerekiyorsa süreyi çok kısa tutun. [[K7 s. 2123]]</li>
 <li><b>Laksatif ve prokinetik.</b> Magnezyum sütü ve bisakodil ileus süresini kısaltır, metoklopramid gibi prokinetikler etkisizdir. [[K7 s. 2123]] Neostigmin peristaltizmi artırır ancak PONV sıklığını da artırabilir. [[K7 s. 2123]]</li>

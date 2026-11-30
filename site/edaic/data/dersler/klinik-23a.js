@@ -52,10 +52,8 @@ SAYFALAR['dersler/klinik/23a'] = {
 <section class="wrap blk ders-sec" id="kl23a-secim">
 <h2>Blok hangi sorunu çözecek?</h2>
 <p class="intro">Öykü ve fizik muayeneden sonra hastanın genel anesteziyle karşılaşacağı riski, bloktan beklenen yararla birlikte değerlendirin. [[K7 s. 1863]]</p>
-<div class="viz"><div class="viz-head">Hasta özelliğinden analjezi planına</div><div data-viz="kl23a_secim">
-<p><b>Ek hastalık · Genel anestezi riski → Birden çok ek hastalık → Rejyonal tekniği değerlendir.</b> Genel anestezi riski yüksekse rejyonal tekniğin yararları daha ağır basabilir. [[K7 s. 1863]]</p>
-<p><b>Opioid intoleransı · Opioide bağlı sorunlar → Apne veya bulantı riski → Opioid gereksinimini azalt.</b> Obstrüktif uyku apnesi veya bulantı riski yüksek hastada opioid tüketimini azaltan analjezi yararlı olabilir. [[K7 s. 1863]]</p>
-<p><b>Uzamış ağrı · Ağrının beklenen süresi → Tek enjeksiyonu aşan ağrı → Perinöral infüzyonu düşün.</b> Tek enjeksiyonun etkisi geçtikten sonra oral ilaçlarla giderilemeyecek ağrı bekleniyorsa kateter düşünülebilir. [[K7 s. 1873]]</p>
+<div class="viz"><div class="viz-head">Risk–yarar dengesi ve beklenen ağrı süresi</div><div data-viz="kl23a_secim">
+<p><b>Terazi ve zaman çizelgesi.</b> Ek hastalık, opioid intoleransı ve uzamış ağrı rejyonal tekniğin yarar kefesine eklenir; ağrı tek enjeksiyonun etkisinden uzun sürecekse perinöral infüzyon düşünülür. [[K7 s. 1863]] [[K7 s. 1873]]</p>
 </div><p class="viz-cap" aria-live="polite">Sorun ve beklenen kazanç arasındaki ilişkiyi görmek için hasta özelliğini seçin. [[K7 s. 1863]]</p></div>
 <p>Anatomik ilişkiler aynı kalsa da siniri bulma yolları değişti: Winnie’nin parestezi arayan yaklaşımını sinir stimülasyonu ve ardından ultrason rehberliği izledi. [[K7 s. 1863]] Rejyonal anestezi planı bugün ameliyat sırasındaki gereksinimin yanında, sonraki günlerin ağrı tedavisini ve hastanın toparlanmasını da kapsar. [[K7 s. 1860]] [[K7 s. 1863]]</p>
 <h3>Hasta açısından beklenen kazanç</h3>
@@ -69,10 +67,8 @@ SAYFALAR['dersler/klinik/23a'] = {
 <section class="wrap blk ders-sec" id="kl23a-harita">
 <h2>Cerrahi saha bloğun neresinde kalır?</h2>
 <p class="intro">Enjeksiyon yerini seçerken operasyon sahasının hangi bölümünün uyuşacağını, hangi sinirin bu alanın dışında kalabileceğini belirleyin. [[K7 s. 1860–1862]]</p>
-<div class="viz"><div class="viz-head">Cerrahi bölgeden blok kapsamına</div><div data-viz="kl23a_harita">
-<p><b>Omuz · Omuz ve proksimal humerus → İnterskalen yaklaşım → Frenik sinir etkilenebilir.</b> Aynı tarafta frenik blok hemen her zaman gelişir; solunum rezervi ve karşı diyafragmanın işlevi önemlidir. [[K7 s. 1860–1861]]</p>
-<p><b>Medial kol · Dirsek üstünde medial kol → Brakiyal pleksus bloğu → T2 alanını ayrıca değerlendir.</b> Brakiyal pleksus bloğu interkostobrakiyal alanı korur; medial üst kol cerrahisinde alan bloğu eklenebilir. [[K7 s. 1861]] [[K7 s. 1866]]</p>
-<p><b>Medial ayak bileği · Ayak ve ayak bileği → Popliteal siyatik blok → Safen alanını kontrol et.</b> Siyatik blok medial bacak ve ayak bileğini kapsamaz; safen veya femoral blok diz altındaki anesteziyi tamamlar. [[K7 s. 1862]]</p>
+<div class="viz"><div class="viz-head">Blok düzeyi: hangi dal bloke olur, hangisi korunur?</div><div data-viz="kl23a_harita">
+<p><b>Brakiyal pleksus ve alt ekstremite sinir ağacı.</b> İnterskalen, kord düzeyi ve aksiller enjeksiyon yerleri ile popliteal siyatik ve safen blokları; bloke olan ve korunan dallar. [[K7 s. 1860–1862]]</p>
 </div><p class="viz-cap" aria-live="polite">Bir bölge seçip bloğun kapsadığı alanı ve tamamlayıcı siniri izleyin. [[K7 s. 1860–1862]]</p></div>
 <h3>Üst ekstremite</h3>
 <p><a href="#/dersler/klinik/23b">Brakiyal pleksus blokları</a> arasında omuz ve proksimal humerus için interskalen, humerus ortasının distalindeki cerrahi için supraklaviküler, infraklaviküler veya aksiller yaklaşım seçilebilir. [[K7 s. 1860]] Başarılı interskalen blok hemen her zaman aynı taraftaki frenik siniri de etkiler; ağır akciğer hastalığı ve karşı tarafta frenik paralizi özellikle önemlidir. [[K7 s. 1860–1861]] Bilateral interskalen blok kontrendikedir. [[K7 s. 1861]]</p>
@@ -92,10 +88,12 @@ SAYFALAR['dersler/klinik/23a'] = {
 <section class="wrap blk ders-sec" id="kl23a-risk">
 <h2>Hangi bulgu planı değiştirir?</h2>
 <p class="intro">İş birliği, giriş yerindeki koşullar ve hastanın nörolojik ya da solunumsal rezervi aynı bloğun farklı hastalardaki riskini değiştirir. [[K7 s. 1864–1865]]</p>
-<div class="viz"><div class="viz-head">Blok sonrası bulgudan eyleme</div><div data-viz="kl23a_risk">
-<p><b>Parestezi · Blok sonrası hafif parestezi → Subjektif duyu azalması → Bilgilendir ve aralıklı izle.</b> Bu hafif yakınmalar çoğu zaman kendiliğinden geriler. [[K7 s. 1864–1865]]</p>
-<p><b>Motor kayıp · Süren motor kayıp → Cerrahi ekiple görüş → Nörolojik incelemeyi düşün.</b> Duyunun tümden kaybı ve şiddetli ağrı da nöroloji görüşü ve sinir iletim çalışması gerektirebilir. [[K7 s. 1865]]</p>
-<p><b>Kollaps · Toksisiteye bağlı kollaps → Yardım çağır ve KPR başlat → Azaltılmış adrenalin ve lipid.</b> Adrenalini kademeli verin, intravenöz lipid emülsiyonu uygulayın; diğer önlemler başarısızsa kardiyopulmoner baypasa hazırlanın. [[K7 s. 1865]]</p>
+<table class="tbl"><thead><tr><th>Blok sonrası bulgu</th><th>Yaklaşım</th></tr></thead><tbody>
+<tr><td>Hafif parestezi, hastanın tarif ettiği duyu azalması</td><td>Bilgilendirme ve aralıklı izlem; çoğu kendiliğinden düzelir. [[K7 s. 1864–1865]]</td></tr>
+<tr><td>Süren motor kayıp, duyu yokluğu, şiddetli ağrı</td><td>Cerrahi ekiple görüşme; nöroloji değerlendirmesi ve sinir iletim çalışması. [[K7 s. 1865]]</td></tr>
+</tbody></table>
+<div class="viz"><div class="viz-head">Sinir hasarının olası mekanizmaları</div><div data-viz="kl23a_risk">
+<p><b>Kısa ve uzun eksen kesiti.</b> Yüksek enjeksiyon basıncı veya vazokonstriktöre bağlı lokal iskemi, lokal anesteziğin nörotoksik etkisi ve doğrudan travma. [[K7 s. 1864]]</p>
 </div><p class="viz-cap" aria-live="polite">Hafif duyu değişikliği, süren motor kayıp ve dolaşım kollapsında izlenecek yolları karşılaştırın. [[K7 s. 1864–1865]]</p></div>
 <ul><li><b>Hareketsiz kalamayan hasta.</b> İşlemi anlamak ve iş birliği yapmak güvenlik açısından önemlidir; çocuklarda, gelişimsel yetersizliği, demansı veya hareket bozukluğu olan bazı hastalarda girişim riski artabilir. [[K7 s. 1864]] Derin sedasyon ya da genel anestezi altında blok yapmanın riskini beklenen yararla tartın. [[K7 s. 1864]]</li>
 <li><b>Kanama.</b> Kanama bozukluğu ve antikoagülan tedavi lokal hematom veya kanama riskini artırır. [[K7 s. 1864]] Posterior lomber pleksus yaklaşımında retroperitoneal alana, paravertebral yaklaşımda nöraksise yakınlık özellikle önem taşır. [[K7 s. 1864]]</li>
@@ -124,10 +122,8 @@ SAYFALAR['dersler/klinik/23a'] = {
 <section class="wrap blk ders-sec" id="kl23a-teknik">
 <h2>Alan bloğu, parestezi ve motor yanıt</h2>
 <p class="intro">Alan bloğunda hedef terminal deri dallarıdır; sinir stimülasyonunda ise iğne ucunun motor sinire yakınlığı, oluşan kas yanıtıyla değerlendirilir. [[K7 s. 1866]] [[K7 s. 1868]]</p>
-<div class="viz"><div class="viz-head">Uyarı akımı nasıl yorumlanır?</div><div data-viz="kl23a_uyari">
-<p><b>0,2 mA altında · Motor yanıt &lt; 0,2 mA → İntranöral konum kuşkusu → Kesin yerleşim ölçütü yok.</b> Bu eşikteki kasılmanın iğne ucunun sinir içinde olduğunu gösterdiğine ilişkin kanıt sınırlıdır. [[K7 s. 1868]]</p>
-<p><b>0,2–0,5 mA · Motor yanıt 0,2–0,5 mA → Sık kullanılan enjeksiyon aralığı → Bölünmüş dozlar ve aspirasyon.</b> Çoğu uygulayıcı bu aralıkta motor yanıt aldığında lokal anesteziği verir; erişkinde çoğu blokta toplam hacim 30–40 mL’dir. [[K7 s. 1868]]</p>
-<p><b>0,5 mA ölçütü · Motor yanıt için &lt; 0,5 mA → Yaygın kullanılan hedef → Her blok için kanıt sınırlı.</b> İğnenin daha düşük akımda yanıt alınana dek yönlendirilmesi yaygındır; tek bir akım tüm girişimler için doğrulanmamıştır. [[K7 s. 1868]]</p>
+<div class="viz"><div class="viz-head">Sinir stimülatörü devresi ve motor yanıt akımı</div><div data-viz="kl23a_uyari">
+<p><b>Stimülatör, yalıtımlı iğne ve dönüş elektrodu.</b> 0–5 mA, genellikle 1 ya da 2 Hz; 0,2–0,5 mA ile motor yanıt alınınca çoğu uygulayıcı enjeksiyon yapar. [[K7 s. 1868]]</p>
 </div><p class="viz-cap" aria-live="polite">Motor yanıt alınan akımı seçin ve bu bulgudan hangi sonucun çıkarılabileceğini inceleyin. [[K7 s. 1868]]</p></div>
 <h3>Alan bloğu hangi sahayı kapsar?</h3>
 <p>Cerrahlar insizyon ağrısını azaltmak için terminal kutanöz sinirlerin dağılım alanına lokal anestezik enjekte edebilir; küçük, yüzeyel girişimlerde alan bloğu tek başına veya başka bir tekniğe ek olarak kullanılabilir. [[K7 s. 1866]]</p>
@@ -155,9 +151,9 @@ SAYFALAR['dersler/klinik/23a'] = {
 <li><b>Derin hedef.</b> Düşük frekans daha derine ulaşır, ancak görüntü ayrıntısı azalır. [[K7 s. 1869]] Derin sinire ulaşmak için iğne dik bir seyir izlediğinde lineer probla iğneyi görmek güçleşir; konveks prob iğneden dönen sesi artırarak görüntüyü iyileştirebilir. [[K7 s. 1869–1870]]</li></ul>
 <h3>Sinirin ekseni ile iğnenin düzlemini ayırın</h3>
 <p>Sinir en iyi kısa eksende, yani enine kesitte görülür; karakteristik görünüm bal peteğini andırır. [[K7 s. 1869]] İğne için kullanılan “düzlem içi” ve “düzlem dışı” terimleri ise iğnenin ultrason demetinin düzlemine göre seyrini anlatır. [[K7 s. 1869–1870]]</p>
-<div class="viz"><div class="viz-head">İğnenin görüntü düzlemindeki izi</div><div data-viz="kl23a_duzlem">
-<p><b>Düzlem içi · İğnenin gövdesi.</b> İğne ses düzlemi boyunca ilerler; gövdeyi hedefe yaklaşırken izlemek mümkündür. [[K7 s. 1869–1870]]</p>
-<p><b>Düzlem dışı · İğne ile düzlemin kesişimi.</b> İğne ses düzlemini keser; kesişim görüntüsü tek başına gövdenin tüm seyrini göstermez. [[K7 s. 1869–1870]]</p>
+<div class="viz"><div class="viz-head">Düzlem içi ve düzlem dışı: iğne ekranda nasıl görünür?</div><div data-viz="kl23a_duzlem">
+<p><b>Düzlem içi.</b> İğne ses düzlemine paralel ilerler; gövdenin tamamı izlenir. [[K7 s. 1869]]</p>
+<p><b>Düzlem dışı.</b> İğne ses düzlemine paralel değildir; ekranda yalnız kesişim noktası görülür. [[K7 s. 1869–1870]]</p>
 </div><p class="viz-cap" aria-live="polite">İki yaklaşımı seçerek iğne gövdesinin ne kadarının görüntü düzleminde kaldığını karşılaştırın. [[K7 s. 1869–1870]]</p></div>
 <p>Düzlem içi yaklaşımda iğne ses düzlemine paralel ilerler; hedefe yaklaşırken ve çevredeki yapılardan geçerken gövdesinin tamamı izlenebildiği için bu yaklaşım daha sık kullanılır. [[K7 s. 1869]] Düzlem dışı yaklaşımda iğne ses düzlemine paralel değildir. [[K7 s. 1869]]</p>
 <p>Tek başına stimülasyondan farklı olarak ultrason, enjeksiyonun son hacmini gözlenen yayılıma göre ayarlamayı sağlar. [[K7 s. 1869]] Genellikle hedef sinirin çevresini saran bir yayılım aranır; bunun için çoğu kez daha küçük bir toplam hacim, 10–30 mL yeterli olur. [[K7 s. 1869]]</p>
@@ -189,9 +185,9 @@ SAYFALAR['dersler/klinik/23a'] = {
 <section class="wrap blk ders-sec" id="kl23a-fasya">
 <h2>İğnenin hedefi sinirden plana kayınca</h2>
 <p class="intro">Fasyal plan bloğunda lokal anestezik, hedef sinirlerin seyrettiği doku planına yüksek hacimde bırakılır. [[K7 s. 1860]] [[K7 s. 1874]]</p>
-<div class="viz"><div class="viz-head">Enjeksiyon hedefi ve yayılım</div><div data-viz="kl23a_fasya">
-<p><b>Sinir çevresi · Belirli sinirin blokajı.</b> Doğrudan çevresine enjeksiyon yapıldığında belirli siniri bloke etme olasılığı daha yüksektir. [[K7 s. 1874]]</p>
-<p><b>Fasyal plan · Birden çok sinire yayılım.</b> Plana verilen yüksek hacim birden çok sinire ulaşabilir; belirli bir sinirde bloğun başarısı daha az öngörülebilir. [[K7 s. 1874]]</p>
+<div class="viz"><div class="viz-head">Perinöral enjeksiyon ile fasyal plan yayılımı</div><div data-viz="kl23a_fasya">
+<p><b>Sinir çevresi.</b> Belirli siniri bloke etme olasılığı daha yüksektir. [[K7 s. 1874]]</p>
+<p><b>Fasyal plan (TAP örneği).</b> Büyük hacim birden çok sinire ulaşır; konsantrasyon düştüğü için belirli sinirde blok daha az öngörülebilir. [[K7 s. 1862]] [[K7 s. 1874]]</p>
 </div><p class="viz-cap" aria-live="polite">Hedefi değiştirerek belirli bir sinirin çevresine enjeksiyonu fasyal plan boyunca yayılımla karşılaştırın. [[K7 s. 1874]]</p></div>
 <p>Fasyal plan blokları geleneksel alt ekstremite periferik sinir bloklarına veya torasik epidural analjeziye bir seçenek olarak yaygınlaşmıştır. [[K7 s. 1874]] Seçim yaparken iki ayrı soruyu yanıtlayın: Tek girişle kaç sinirin alanına ulaşılabilir ve cerrahi için yeterli yoğunlukta blok beklenir mi? [[K7 s. 1874]]</p>
 <ul><li><b>Kapsama alanı.</b> Geleneksel yaklaşımda ayrı enjeksiyonlar gerektirebilecek birden çok sinir veya dermatom, uygun bir plana tek enjeksiyonla bloke edilebilir. [[K7 s. 1874]] Plan bloklarının genellikle daha yüzeyel olması ve giriş sayısını azaltabilmesi güvenlik açısından avantaj sağlayabilir. [[K7 s. 1874]]</li>

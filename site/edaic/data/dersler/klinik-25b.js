@@ -124,7 +124,7 @@ ${kl25bSekil('banka','Ayırma işlemini seçerek ürünün kökenini izleyin')}
 <p><b>Lökosit azaltma.</b> ABD dahil birçok ülke, transfüzyonla ilişkili ateşli reaksiyon, enfeksiyon ve immün baskılanma riskini azaltmak amacıyla lökositi azaltılmış ürünleri hızla benimsemiştir. [[K7 s. 2265]]</p></section>
 <section class="wrap blk ders-sec" id="kl25b-set"><h2>Eritrosit ünitesini hastaya bağlamadan önce</h2>
 <p class="intro">Kan bankası kaynaklarının verimli kullanılması için eritrositler genellikle süspansiyon olarak verilir. [[K7 s. 2266]] Cerrahi hastada ayrıca hacim gerekiyorsa ikinci bir damar yolundan eşzamanlı kristalloid veya kolloid uygulanabilir. [[K7 s. 2266]]</p>
-${kl25bSekil('set','Üniteyi ve filtreyi resim üzerinde bulun')}
+${kl25bSekil('set','Üniteyi, filtreyi ve ısıtılacak hattı resim üzerinde bulun')}
 <p>İntraoperatif eritrosit transfüzyonunda kan infüzyon sırasında 37 °C’ye ısıtılmalıdır. [[K7 s. 2266]] Özellikle 2–3 üniteden fazla verilecekse ısıtmanın ihmal edilmesi derin hipotermiye yol açabilir. [[K7 s. 2266]]</p>
 <p>Depolanmış kanda 2,3-difosfogliserat (2,3-DPG) düzeyi genellikle düşüktür. [[K7 s. 2266]] Hipotermi de eklenince hemoglobin–oksijen ayrışma eğrisi belirgin biçimde sola kayabilir ve kuramsal olarak doku hipoksisini kolaylaştırabilir. [[K7 s. 2266]] <a href="#/dersler/fizyoloji/08">Oksijen taşınması ve ayrışma eğrisi →</a></p></section>
 <section class="wrap blk ders-sec" id="kl25b-plazma"><h2>Taze donmuş plazma hangi açığı kapatır?</h2>
@@ -136,7 +136,7 @@ ${kl25bSekil('plazma','Başlangıç dozu, ünite başına yanıt ve tedavi hedef
 <li><b>Uyum ve güvenlik.</b> Her TDP ünitesinin enfeksiyon riski bir ünite tam kanla aynıdır ve bazı alıcılar plazma proteinlerine duyarlanabilir. [[K7 s. 2266]] Kitaba göre genellikle ABO uyumlu ünite seçilir, ancak bu zorunlu tutulmaz. [[K7 s. 2266]] TDP de genellikle transfüzyondan önce 37 °C’ye ısıtılmalıdır. [[K7 s. 2266]]</li></ul></section>
 <section class="wrap blk ders-sec" id="kl25b-hucre"><h2>Trombosit ve granülosit hangi durumda seçilir?</h2>
 <p class="intro">Trombosit seçiminde kanama, hücre sayısı ve işlevi birlikte değerlendirilir. [[K7 s. 2267]] Granülosit için belirleyici durum ise nötropeniye eşlik eden, antibiyotiğe yanıtsız bakteriyel enfeksiyondur. [[K7 s. 2267]]</p>
-${kl25bSekil('hucre','Kanama, profilaksi veya enfeksiyon dalını açın')}
+${kl25bSekil('hucre','Başlangıç sayısını ve ünite türünü değiştirin')}
 <div class="note"><b>Atlas notu · Trombosit sayılarının birimi.</b> Kitap 10.000–20.000 gibi sayıları ×10⁹/L ile birlikte basar. [[K7 s. 2267]] Bu sayıların doğru birimi /µL’dir (10.000/µL = 10 × 10⁹/L).</div>
 <dl class="kl25b-degerler"><dt>Spontan kanama</dt><dd>Sayı 10.000–20.000/µL’nin altındaysa spontan kanama riski arttığı için profilaktik trombosit endikedir. [[K7 s. 2267]]</dd>
 <dt>Cerrahi veya invaziv işlem</dt><dd>50.000/µL altında ameliyatta kan kaybı artar ve işlem öncesinde sıklıkla profilaktik trombosit verilir. [[K7 s. 2267]] Sayı 50.000/µL’nin üzerindeyse ve trombosit işlevi normalse vajinal doğum veya küçük cerrahi işlemler yapılabilir. [[K7 s. 2267]]</dd>

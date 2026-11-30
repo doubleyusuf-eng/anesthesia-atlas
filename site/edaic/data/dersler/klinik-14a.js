@@ -71,7 +71,7 @@ const KL14A_ZAMAN = [
   {ad:'Regüler', aralik:[[15,30],[60,180],[300,420]], metin:'Regüler insülinin 15–30 dakikalık başlangıç aralığını 1–3 saatteki tepe izler ve toplam süre 5–7 saattir. [[K7 s. 1416]]'},
   {ad:'NPH', aralik:[[120,240],[480,600],[1080,1440]], metin:'Tabloda NPH için 2–4 saatte başlangıç, 8–10 saatte tepe ve 18–24 saatlik toplam süre yer alır. [[K7 s. 1416]] Metin, kimi hastalarda bu son sınırın aşılabildiğini belirtir. [[K7 s. 1415]]'}
 ];
-const kl14aSekil = (ad, baslik) => `<div class="viz kl14a-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl14a_${ad}">${(ad === 'zaman' ? KL14A_ZAMAN.map(z=>[z.ad,'','','',z.metin]) : KL14A_YOLLAR[ad] || []).map(([etiket,,,,metin]) => '<p><b>'+etiket+'</b> · '+metin+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+const kl14aSekil = (ad, baslik, foot = '', liste = true) => `<div class="viz kl14a-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl14a_${ad}">${liste ? (ad === 'zaman' ? KL14A_ZAMAN.map(z=>[z.ad,'','','',z.metin]) : KL14A_YOLLAR[ad] || []).map(([etiket,,,,metin]) => '<p><b>'+etiket+'</b> · '+metin+'</p>').join('') : ''}</div><p class="viz-cap" aria-live="polite"></p>${foot ? '<p class="viz-foot">'+foot+'</p>' : ''}</div>`;
 const KL14A_NAV = [['tani','Tanı ve insülin'],['kriz','Üç akut tablo'],['dka','DKA tedavisi'],['risk','Preoperatif değerlendirme'],['ilac','Oral ilaçlar'],['yol','İnsülin planı'],['izlem','Ölçüm ve derlenme'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
 SAYFALAR['dersler/klinik/14a'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 14 · Ders 14a', baslik:'Diyabetes mellitus: perioperatif glisemik yönetim',
@@ -80,7 +80,7 @@ SAYFALAR['dersler/klinik/14a'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL14A_NAV.map(([id,ad],i)=>'<button type="button" data-scroll="kl14a-'+id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+ad+'</button>').join('')}</nav>
 <section class="wrap blk ders-sec" id="kl14a-tani"><h2>İnsülin eksikliğinden diyabet tanısına</h2>
 <p class="intro">İnsülinin mutlak ya da göreli eksikliği veya dokuların insüline yetersiz yanıtı, diyabette hiperglisemi ve glukozüriye yol açar. [[K7 s. 1407]]</p>
-${kl14aSekil('doku','İnsülin etkisini bir dokuda izleyin')}
+${kl14aSekil('doku','İnsülin hedef hücrede ne değiştirir?','Şematik hücre çizimi; etkiler K7 Tablo 35–1’e göre. [[K7 s. 1405–1406]]')}
 <p>Erişkin pankreasının β hücreleri günde yaklaşık 50 ünite insülin salgılar ve salgı hızını başlıca plazma glukozu belirler. [[K7 s. 1405]] İnsülin kas ve yağ hücrelerine glukozla birlikte potasyum girişini kolaylaştırır. [[K7 s. 1405]]</p>
 <p>İnsülin glikojen, protein ve yağ asidi sentezini destekler, protein yıkımını azaltır. [[K7 s. 1405]] Anabolizma kilo alımını desteklerken insülin eksikliğinde katabolizma, negatif azot dengesi ve kilo kaybı görülür. [[K7 s. 1406]] <a href="#/dersler/fizyoloji/77">Endokrin fizyolojisinde insülin ve glukagon</a></p>
 <h3>Hangi ölçümü okuyorsunuz?</h3>
@@ -94,14 +94,14 @@ ${kl14aSekil('doku','İnsülin etkisini bir dokuda izleyin')}
 
 <section class="wrap blk ders-sec" id="kl14a-kriz"><h2>Glukoz değiştiğinde hangi akut tablo gelişir?</h2>
 <p class="intro">Diyabet ve tedavisi üç yaşamı tehdit eden tabloyla ilişkilidir, ayrıca diyabet sepsis gibi başka akut hastalıkların tedavisini güçleştirebilir. [[K7 s. 1408]]</p>
-${kl14aSekil('kriz','Mekanizmadan klinik bulguya')}
+${kl14aSekil('kriz','Mekanizmadan klinik bulguya','Şematik; eşikler kitaptan: ağır asidoz pH &lt;7,1, ozmolarite sıklıkla &gt;360 mOsm/L, önemli hipoglisemi &lt;50 mg/dL. [[K7 s. 1409]]')}
 <h3>Keton, laktat ve öykü birlikte değerlendirilir</h3><ul>
 <li><b>Diyabetik ketoasidoz.</b> Tip 1 diyabet ilk kez DKA ile ortaya çıkabilir veya iyi kontrollü bir hastada enfeksiyon DKA’yı tetikleyebilir. [[K7 s. 1408]] Nadiren hastanın fenotipi tip 2 diyabeti düşündürür. [[K7 s. 1408]] Takipneye karın ağrısı, bulantı, kusma ve bilinç değişikliği eşlik edebilir. [[K7 s. 1408]]</li>
 <li><b>Laktik asidoz.</b> K7, izole laktik asidozu plazma laktatının &gt;6 mmol/L olması ve plazma ile idrarda keton bulunmamasıyla tarif eder. [[K7 s. 1408]] DKA ve açlık ketozu laktik asidozla birlikte bulunabileceğinden keton saptansa da laktat ölçmek gerekir. [[K7 s. 1408]]</li>
 <li><b>Alkolik ketoasidoz.</b> Diyabeti olmayan bir kişide yoğun alkol tüketiminden sonra glukoz normal veya hafif yüksek olabilir. [[K7 s. 1408]] DKA ile karşılaştırıldığında β-hidroksibütiratın asetoasetata göre artışı orantısız olabilir. [[K7 s. 1408]]</li></ul>
 <h3>Hiperozmolar nonketotik koma</h3>
 <p>Ketoasidozun eşlik etmediği bu tabloda sıvı kaybı böbrek yetmezliğine, laktik asidoza ve yaygın damar içi pıhtılaşmaya kadar ilerleyebilir. [[K7 s. 1409]] Ciddi hiperglisemi yalancı (faktisyöz) hiponatremiye yol açar: plazma glukozunun her 100 mg/dL artışına ölçülen sodyumda 1,6 mEq/L düşüş karşılık gelir. [[K7 s. 1409]] Tedavide izotonik salinle hacim replasmanı, küçük dozlarda insülin ve potasyum desteği kullanılır. [[K7 s. 1409]]</p>
-${kl14aSekil('sodyum','Glukoz artarken ölçülen sodyum ne kadar düşer?')}
+${kl14aSekil('sodyum','Glukoz artarken ölçülen sodyum ne kadar düşer?','Doğru: plazma glukozundaki her 100 mg/dL artış için 1,6 mEq/L düşüş. [[K7 s. 1409]]')}
 <p>Yatay eksende plazma glukozunun başlangıca göre ne kadar arttığını, düşey eksende sodyumun kaç mEq/L düştüğünü okuyun. [[K7 s. 1409]] Örneğin glukoz artışı 200 mg/dL olduğunda sodyumun ölçülen değeri yaklaşık 3,2 mEq/L azalır. [[K7 s. 1409]] Böylece hiperglisemiye eşlik eden düşük sodyum değeriyle aynı anda gelişen belirgin su kaybını birlikte yorumlayabilirsiniz. [[K7 s. 1409]]</p>
 <h3>Hipoglisemi neden anestezide gözden kaçar?</h3>
 <ul><li><b>Beyin.</b> Enerji için glukoza bağımlı olduğundan hipoglisemik hasara en duyarlı organdır. [[K7 s. 1409]] Tedavisiz anksiyete, sersemlik, baş ağrısı ve konfüzyon nöbete ve komaya ilerleyebilir. [[K7 s. 1409]]</li>
@@ -110,12 +110,13 @@ ${kl14aSekil('sodyum','Glukoz artarken ölçülen sodyum ne kadar düşer?')}
 
 <section class="wrap blk ders-sec" id="kl14a-dka"><h2>DKA tedavisinde sıvı, insülin ve potasyum</h2>
 <p class="intro">DKA’da yalnız glukozu düşürmek hipovolemiyi ve toplam vücut potasyum açığını gidermez. [[K7 s. 1408]]</p>
-${kl14aSekil('dka','Tedavi boyunca hangi ölçüm planı değiştirir?')}
+<ul>${KL14A_YOLLAR.dka.map(([etiket,,,,metin]) => '<li><b>'+etiket+'.</b> '+metin+'</li>').join('')}</ul>
+${kl14aSekil('dka','Glukoz hangi hızla düşürülür, dekstroz ne zaman eklenir?','Eğri biçimi şematik; hız sınırları, sıvı ve insülin dozları ve 250 mg/dL eşiği kitaptan. [[K7 s. 1408–1409]]',false)}
 <p>Glukoz düşmeye başladığında hem düşüş hızını hem de potasyumun hücre içine geçişini izleyin. [[K7 s. 1408]] Sıvı replasmanı ve plazma glukozunun normale dönmesiyle asidoz da düzelir, pH &lt;7,1 olan ağır asidozda bile bikarbonat nadiren gerekir. [[K7 s. 1409]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl14a-risk"><h2>Ameliyat öncesinde hangi organ hasarı planı değiştirir?</h2>
 <p class="intro">Perioperatif morbidite, diyabetin ameliyattan önce oluşturduğu hedef organ hasarıyla ilişkilidir. [[K7 s. 1410]]</p>
-${kl14aSekil('risk','Dolaşım, mide veya hava yolu için riski izleyin')}
+${kl14aSekil('risk','Dolaşım, mide veya hava yolu için riski izleyin','Şematik; derin solukta kalp hızı farkı eşiği (&gt;10 atım/dk) ve zor entübasyon sıklığı (%30’a kadar) kitaptan. [[K7 s. 1404]] [[K7 s. 1411]]')}
 <p>Yüksek HbA1c uzun dönem glukoz kontrolünün yetersizliğini gösterir. [[K7 s. 1410]] Bu hastalarda ameliyat günü hiperglisemi, komplikasyonlar, olumsuz sonuçlar ve artmış bakım maliyeti daha olasıdır. [[K7 s. 1410]]</p>
 <ul><li><b>Kalp ve damarlar.</b> Hipertansiyon, koroner arter hastalığı, periferik ve serebral damar hastalıkları uzun dönem komplikasyonlar arasındadır. [[K7 s. 1407]] Preoperatif EKG’de ST segmenti ve T dalgası anormallikleri daha sıktır ve öykü sessiz olsa bile iskemi ya da geçirilmiş infarktüs saptanabilir. [[K7 s. 1410]] Diyabet tek başına rutin akciğer grafisi gerektirmez. [[K7 s. 1410]]</li>
 <li><b>Böbrek ve retina.</b> Retinopati ve böbrek hastalığı kronik komplikasyonlardır. [[K7 s. 1407]] Böbrek tutulumunun erken bulgusu proteinüri, daha geç bulgusu serum kreatinininde yükselmedir. [[K7 s. 1411]] Kitaba göre bu ölçütlerle tip 1 diyabetlilerin çoğunda 30 yaşına gelindiğinde böbrek hastalığına ilişkin bulgu vardır. [[K7 s. 1411]]</li>
@@ -131,14 +132,14 @@ ${kl14aSekil('risk','Dolaşım, mide veya hava yolu için riski izleyin')}
 
 <section class="wrap blk ders-sec" id="kl14a-ilac"><h2>Oral antidiyabetiklere ne zaman ara verilir?</h2>
 <p class="intro">K7 oral ajanların ameliyat gününe dek sürdürülebileceğini belirtir, ancak ilaca özgü kesme ve yeniden başlama zamanlarını ayrıca tanımlar. [[K7 s. 1414]]</p>
-${kl14aSekil('ilac','İlacı seçerek ameliyat öncesi arayı bulun')}
+${kl14aSekil('ilac','İlacı seçerek ameliyat öncesi arayı bulun','Kesme süreleri kitaptan; yeniden başlama günü oral alıma göre hastadan hastaya değişir. [[K7 s. 1414]]')}
 <p>Birçok klinisyen sülfonilüreleri de metformin gibi ameliyattan 24–48 saat önce keser ve oral alım başlayınca yeniden verir. [[K7 s. 1414]] Böbrek yetmezliğinde normalde kısa etkili oral ajanların etkisi uzayabilir. [[K7 s. 1414]] <a href="#/dersler/farmakoloji/25b">Oral antidiyabetiklerin farmakolojisi</a></p>
 <p>Ameliyatla karşı düzenleyici hormonlar, tümör nekroz faktörü ve interlökinler gibi inflamatuvar aracılar artar. [[K7 s. 1414]] Buna bağlı stres hiperglisemisi insülin gereksinimini artırır ve oral ajan alan birçok hastada ameliyat sırasında ve sonrasında insülin gerekir. [[K7 s. 1414]]</p>
 <p>Tip 2 diyabetliler küçük ve kısa işlemleri genellikle dışarıdan insülin almadan tolere edebilir. [[K7 s. 1414]] Buna karşılık diyabeti olmadığı düşünülen hastada kritik hastalık sırasında belirgin hiperglisemi gelişebilir ve bir süre insülin gerekebilir. [[K7 s. 1414]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl14a-yol"><h2>İnsülin planı cerrahinin kapsamına göre nasıl değişir?</h2>
 <p class="intro">Ameliyat sırasında amaç hipoglisemiden kaçınarak glukozu 180 mg/dL veya altında tutmaktır, K7 makul idame aralığını &gt;85 ve &lt;180 mg/dL olarak verir. [[K7 s. 1411–1413]]</p>
-${kl14aSekil('yol','Enjeksiyon, infüzyon ve kişisel pompa')}
+${kl14aSekil('yol','Enjeksiyon, infüzyon ve kişisel pompa','Şematik doku kesiti; derişim ve hızlar kitaptan. [[K7 s. 1412–1415]]')}
 <div class="card"><h3>Kitabın sabah dozu örneği</h3>
 <p>Hasta her sabah 30 ünite orta etkili nötral protamin Hagedorn (NPH) ve 10 ünite kısa etkili regüler insülin veya lispro kullanmaktadır. [[K7 s. 1412]] Geleneksel şemada önce damar yolu açılır ve sabah glukozu ölçülür. [[K7 s. 1412]] Değer ≥150 mg/dL ise ameliyat öncesi 15 ünite NPH subkütan uygulanır ve %5 dekstroz 1,5 mL/kg/saat hızda verilir. [[K7 s. 1412]]</p>
 <p>Yazarlar etkinliğini yetersiz buldukları bu yöntemi önermemektedir. [[K7 s. 1412]] Şemanın ameliyat sırası ve sonrası basamaklarında ölçülen glukoza göre regüler insülin bolusları kullanılır. [[K7 s. 1412–1413]] Ameliyatta &gt;180 mg/dL için IV regüler insülin verilebilir, erişkinde 1 ünite genellikle plazma glukozunu 25–30 mg/dL düşürür. [[K7 s. 1412]]</p></div>
@@ -172,7 +173,7 @@ ${kl14aSekil('cihaz','Glukometrede şeritten ekrana')}
 <p>Ölçüm doğruluğu cihaza özgü test protokolüne uyulmasına bağlıdır, özellikle çok düşük ve çok yüksek glukozda standart laboratuvar ölçümünün doğruluğuna ulaşmaz. [[K7 s. 1415]] İdrarda glukoz izlemi yalnızca glukozüriyi saptamaya yarar. [[K7 s. 1415]]</p>
 <h3>Son dozun etkisi ne zaman biter?</h3>
 <p>K7’nin tablosunda başlangıç, tepe ve toplam süre ayrı verilir, preparatların bulunabilirliği ülkeye göre değişir. [[K7 s. 1416]]</p>
-${kl14aSekil('zaman','Enjeksiyondan sonra başlangıç, tepe ve bitiş')}
+${kl14aSekil('zaman','Enjeksiyondan sonra başlangıç, tepe ve bitiş','Eğriler K7 Tablo 35–5 aralıklarının orta noktalarıyla çizilmiş şematik göreli etkidir. [[K7 s. 1416]]')}
 <p>Bir preparat seçin ve üç aralığın yatay eksendeki yerini okuyun. Şekilde son bant, enjeksiyondan sonra etkinin sona ermesi beklenen zaman aralığını gösterir. [[K7 s. 1416]] Bu aralıkları okurken K7’nin hastalar arasında belirgin değişkenlik bildirdiğini göz önünde tutun. [[K7 s. 1415–1416]]</p>
 <table class="kl14a-tablo"><caption>K7 Tablo 35–5’teki insülin grupları</caption><thead><tr><th scope="col">Preparat</th><th scope="col">Başlangıç</th><th scope="col">Tepe</th><th scope="col">Süre</th></tr></thead><tbody>
 <tr><th scope="row">Kısa · Lispro</th><td>10–20 dk</td><td>30–90 dk</td><td>4–6 sa [[K7 s. 1416]]</td></tr>

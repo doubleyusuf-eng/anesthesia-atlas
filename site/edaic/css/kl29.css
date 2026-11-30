@@ -1,7 +1,6 @@
 .kl29-sekil { margin-inline: 0; min-width: 0; }
 .kl29-sekil .seg { flex-wrap: wrap; }
 .kl29-sekil .sk-svg { display: block; max-width: 100%; }
-.kl29-sekil .sk-t { font-size: 15px; }
 .kl29-sekil details { margin-top: .8rem; border-top: 1px solid var(--line); padding-top: .7rem; }
 .kl29-sekil summary { cursor: pointer; color: var(--ink); }
 .kl29-sekil dt { font-weight: 700; margin-top: .8rem; }

@@ -75,9 +75,9 @@ const KL01B_DALLAR = {
     ['sonra', 'Derlenme'], ['olgu', 'Arrest olgusu'], ['kanit', 'Nedensellik ve onam'],
     ['p1', 'Part I'], ['p2', 'Part II'], ['ozet', 'Özet']
   ];
-  function sekil(id, baslik) {
+  function sekil(id, baslik, foot) {
     const secimler = KL01B_DALLAR[id].map(([ad, , , , metin]) => '<p><b>' + ad + '</b> · ' + metin + '</p>').join('');
-    return '<div class="viz kl01b-sekil"><div class="viz-head"><h3>' + baslik + '</h3></div><div data-viz="kl01b_' + id + '">' + secimler + '</div><p class="viz-cap" aria-live="polite"></p></div>';
+    return '<div class="viz kl01b-sekil"><div class="viz-head"><h3>' + baslik + '</h3></div><div data-viz="kl01b_' + id + '">' + secimler + '</div><p class="viz-cap" aria-live="polite"></p>' + (foot ? '<p class="viz-foot">' + foot + '</p>' : '') + '</div>';
   }
   SAYFALAR['dersler/klinik/01b'] = {
     grup: 'dersler', eyebrow: 'Klinik · Bölüm 1 · Ders 01b',
@@ -87,14 +87,14 @@ const KL01B_DALLAR = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${nav.map(([id,ad]) => '<button type="button" data-scroll="kl01b-' + id + '">' + ad + '</button>').join('')}</nav>
 <section class="wrap blk ders-sec" id="kl01b-ilac"><h2>Premedikasyon hangi amaca hizmet edecek?</h2>
 <p class="intro">Klasik bir çalışmada ameliyat öncesi anesteziyolog ziyareti, hastanın kaygısını sedatif ilaçlardan daha fazla azaltmıştır. [[K7 s. 554]]</p>
-${sekil('ilac','Klinik durumu seçin ve ilaç seçiminin amacını izleyin')}
+${sekil('ilac','Premedikasyon: nerede, hangi yolla, hangi amaçla?','Hasta servisten ameliyathaneye ilerlerken ilaç bugün hazırlık alanında, hedefe göre verilir. Etki ölçerleri şematiktir; ilaç, yol ve doz [[K7 s. 554]].')}
 <details class="kl01b-soru"><summary>Uyanık girişim ağrısı ile ameliyat sonrası ağrı beklentisi seçimi nasıl değiştirir?</summary><p>Rejyonal blok öncesinde uyanık hastanın karşılaşacağı ağrı, iğneyle yapılacak girişime bağlıdır ve hazırlıkta küçük doz fentanil verilmesinin nedeni budur. [[K7 s. 554]] Ameliyattan sonra belirgin ağrı beklenen hastada ise hedef erken derlenme dönemine uzanır ve hazırlık alanında farklı ilaç grupları bir araya getirilebilir. [[K7 s. 554]]</p></details>
 <h3>İlacın yeri ve zamanı</h3>
 <p>Eskiden sedasyon ve antikolinerjiklerin tüm hastalara yarar sağladığı düşünülür, bunlara sıkça bir opioid eklenirdi. [[K7 s. 554]] Bu yaklaşımla hemen her hastaya ameliyat öncesi hazırlık alanına ulaşmadan premedikasyon verilirdi. [[K7 s. 554]]</p>
 <p>Günübirlik cerrahi ve ameliyat günü hastaneye yatış yaygınlaşınca uygulamanın zamanı değişti. [[K7 s. 554]] Elektif cerrahiye gelen hastaya hazırlık alanına ulaşmadan sedatif-hipnotik veya opioid verilmesi artık çok seyrektir. [[K7 s. 554]] Premedikasyon kararı, o hastada hedeflenen etkiye dayanmalıdır. [[K7 s. 554]]</p></section>
 <section class="wrap blk ders-sec" id="kl01b-once"><h2>Preoperatif not hangi kararı belgeler?</h2>
 <p class="intro">Ameliyat öncesi değerlendirme hastanın kalıcı dosyasına girer ve anestezi planının hangi bulgulara dayandığını gösterir. [[K7 s. 555]] <a href="#/dersler/klinik/01a">Öykü, muayene, ASA sınıfı ve tetkik seçimi →</a></p>
-${sekil('once','İlk görüşmeden indüksiyon öncesi kontrole')}
+${sekil('once','Değerlendirme dosyası: bulgudan indüksiyon öncesi kontrole','Her adımda dosyaya bir sayfa eklenir; son kontrol indüksiyondan hemen öncedir [[K7 s. 555]].')}
 <h3>Onamın dosyada görünmesi</h3>
 <p>Değerlendirme notuna hasta veya yasal temsilcisiyle yapılan aydınlatılmış onam görüşmesini yazın. [[K7 s. 555]] Bazı merkezlerde anestezi onamı, cerrahi girişimin onam belgesinde yer alır. [[K7 s. 555]] Bir başka uygulama, aynı bilgileri içeren ayrı bir anestezi onam formunu hastanın okuyup imzalamasıdır. [[K7 s. 555]]</p>
 <details class="kl01b-soru"><summary>Önceki değerlendirme dosyadayken son kontrolde hangi soruya dönersiniz?</summary><p>Önceki not o günkü bulguları ve üzerinde uzlaşılan planı gösterir. [[K7 s. 555]] Anesteziden hemen önce yanıtlanması gereken soru, ilk görüşme ile indüksiyon arasında hastanın durumunda değişiklik olup olmadığıdır. [[K7 s. 555]] Önceki bir tarihte istenmiş tetkikin yeni çıkan sonucu veya dosyaya sonradan eklenen uzman görüşü bu kontrolün parçası olabilir. [[K7 s. 555]]</p></details>
@@ -104,7 +104,7 @@ ${sekil('once','İlk görüşmeden indüksiyon öncesi kontrole')}
 <li><b>Dosyayı sonradan inceleyenler.</b> Malpraktis iddiasında dağınık veya yetersiz belgeler savunmaya sınırlı destek sağlar. [[K7 s. 555]]</li></ul></section>
 <section class="wrap blk ders-sec" id="kl01b-sira"><h2>Ameliyat kaydından olayların sırası okunabiliyor mu?</h2>
 <p class="intro">Anestezi kaydı intraoperatif izlemi belgeler, aynı hastanın sonraki anestezilerine yol gösterir ve kalite değerlendirmesi ile faturalandırmaya veri sağlar. [[K7 s. 556]]</p>
-${sekil('sira','Ameliyathanede hangi bilgi nereye kaydedilir?')}
+${sekil('sira','Anestezi kaydı: hangi bilgi nereye yazılır?','Kayıt ızgarası 5 dakikalık aralıklarla çizilmiştir; KB (∨ ∧) ve KH (•) değerleri şematiktir. Kayıt içeriği [[K7 s. 556–557]].')}
 <h3>Elektronik kayıt ve hasta başı</h3>
 <p>Kağıt veya elektronik ortamda tutulan kayıt kısa, doğru ve klinik açıdan ilgili bilgileri içermelidir. [[K7 s. 556]] Anestezi bilgi yönetim sistemleri (AIMS) kaydın bazı bölümlerini otomatik oluşturur. [[K7 s. 556]] Kağıt kayda göre kuramsal ve pratik üstünlükleri olsa da bu sistemlerin kendine özgü sorunları vardır. [[K7 s. 556]]</p>
 <ul><li>Artefakt gerçek bir ölçüm gibi kayda geçebilir ve bu hata gözden kaçabilir. [[K7 s. 556]]</li><li>Bilgisayara yönelen dikkat hastadan uzaklaşabilir. [[K7 s. 556]]</li><li>Cihaz veya yazılım çalışmayı durdurabilir ve elektronik sistem maliyeti artırır. [[K7 s. 556]]</li></ul>
@@ -115,7 +115,7 @@ ${sekil('sira','Ameliyathanede hangi bilgi nereye kaydedilir?')}
 <p>Davacı vekilleri saat uyuşmazlıklarını yetersizlik, yanlış kayıt veya yanıltma kanıtı olarak ileri sürebilir. [[K7 s. 557]] Eksik, hatalı veya okunaksız kayıtlar, temelsiz bir iddia karşısında bile hekimin savunmasını güçleştirir. [[K7 s. 557]]</p></section>
 <section class="wrap blk ders-sec" id="kl01b-sonra"><h2>Derlenme kaydı ne zaman tamamlanır?</h2>
 <p class="intro">Hastayı derlenme ünitesine teslim etmek, üniteden çıkışını değerlendirmek ve yatan hastanın derlenmesini yeniden görmek ayrı kayıt anlarıdır. [[K7 s. 557]]</p>
-${sekil('sonra','Devirden servis izlemine bakımın zaman çizelgesi')}
+${sekil('sonra','Devirden servis değerlendirmesine zaman çizelgesi','Ameliyathane ve PACU süreleri ölçeksizdir; servis ekseni PACU çıkışından sonraki saatleri gösterir [[K7 s. 557–558]].')}
 <details class="kl01b-soru"><summary>Servise giden hastada hangi iki zaman noktasını ayırırsınız?</summary><p>İlki hasta henüz PACU’dayken yazılan çıkış notudur ve hastanın o andaki durumuyla bakımın nerede süreceğini bildirir. [[K7 s. 557]] İkincisi serviste yatan hastanın anesteziden derlenmesini yeniden değerlendirmektir. [[K7 s. 557]] Bunun için 48 saatin dolması beklenmez, değerlendirme üniteden çıkışı izleyen bu süre içinde en az bir kez yapılır. [[K7 s. 557]]</p></details>
 <h3>Postoperatif notun içeriği</h3>
 <p>ABD’de Centers for Medicare and Medicaid Services (CMS), 2009’dan itibaren her postoperatif notta aşağıdaki alanların bulunmasını ister. [[K7 s. 557–558]]</p>
@@ -128,7 +128,7 @@ ${sekil('sonra','Devirden servis izlemine bakımın zaman çizelgesi')}
 <section class="wrap blk ders-sec" id="kl01b-olgu"><h2>Olgu tartışması · Elektif cerrahide kardiyak arrest</h2>
 <div class="kl01b-vaka"><strong>Vaka kartı</strong>
 <p>Sağlıklı, 45 yaşında bir erkekte elektif laparoskopik kolesistektomi sırasında kardiyak arrest gelişiyor. [[K7 s. 558]] Kardiyopulmoner resüsitasyon başarılı oluyor, ancak kalıcı nöropsikolojik kayıplar hastanın işine dönmesini engelliyor. [[K7 s. 558]] Bir yıl sonra hasta anesteziyolog, cerrah ve hastane aleyhine şikâyette bulunuyor. [[K7 s. 558]]</p></div>
-${sekil('olgu','Davacının göstermesi gereken dört unsur')}
+${sekil('olgu','Malpraktis iddiası: dört halkalı zincir','Bir halka gösterilemezse iddia kurulamaz; ölçek üzerindeki konumlar şematiktir [[K7 s. 558–559]].')}
 <details class="kl01b-soru"><summary>Hastanın işine dönememesi dört unsurdan hangisini aydınlatır?</summary><p>Kalıcı nöropsikolojik kayıplar ve çalışma yaşamına dönememe, arrestten sonra hastanın nasıl etkilendiğini gösterir. [[K7 s. 558]] Gelir kaybı ileri sürülürse bu, zararın ekonomik yönüdür. [[K7 s. 559]] Hangi yükümlülüğün yerine getirilmediği ve bu eksikliğin zarara nasıl yol açtığı ayrıca değerlendirilir. [[K7 s. 559]] Başlangıçta sağlıklı olan bu hastada bile arrestin anesteziyoloğun denetimi dışındaki bir nedenden kaynaklanma olasılığı ele alınmalıdır. [[K7 s. 558–560]]</p></details>
 <h3>Bakım standardını kim belirler?</h3>
 <p>Ölçüt, benzer koşullarda makul ve ihtiyatlı bir hekimin karşılayacağı asgari bakım düzeyidir. [[K7 s. 559]] Hekimden sağlanabilecek en iyi veya ideal sonucu elde etmesi beklenmez. [[K7 s. 559]] Yargılamada bu standardı çoğunlukla bilirkişiler açıklar. [[K7 s. 559]]</p>
@@ -136,7 +136,7 @@ ${sekil('olgu','Davacının göstermesi gereken dört unsur')}
 <p>Her olgu kendi koşullarında değerlendirilir. [[K7 s. 559]] Hukuk, hekimler arasında görüş ayrılıkları ve farklı tıbbi yaklaşımlar olabileceğini kabul eder. [[K7 s. 559]]</p></section>
 <section class="wrap blk ders-sec" id="kl01b-kanit"><h2>Arrest tek başına ihmali gösterir mi?</h2>
 <p class="intro">Davacının genellikle zararla hekimin ihmali arasındaki bağı göstermesi gerekir, ancak bazı bulgular tek başına ihmal çıkarımına izin verebilir. [[K7 s. 559]]</p>
-${sekil('kanit','İki olayda aynı çıkarım yapılabilir mi?')}
+${sekil('kanit','Bulgu kendi adına konuşur mu? Kanıtların ağır basması','Terazi hukuk davasındaki ölçütü gösterir: bağın varlığı yokluğundan daha olası olmalıdır; kaydırıcıdaki yüzde değerleri şematiktir, anahtar örneği ve res ipsa loquitur [[K7 s. 559–560]].')}
 <p>ABD’de hukuk davasında nedensellik için kanıtların ağır basması, yani iddia edilen bağın varlığının yokluğundan daha olası bulunması yeterlidir. [[K7 s. 560]] Ceza davasında ise isnat edilen suçun her bir unsuru makul şüphenin ötesinde kanıtlanmalıdır. [[K7 s. 560]]</p>
 <details class="kl01b-soru"><summary>Komplikasyon sonrasındaki görüşmede aile ve onam kaydı nasıl değerlendirilir?</summary><p>Ameliyat sırasında bilinçsiz olan hastayla yeniden görüşmek, anesteziyoloğun hasta ile ilişki kurabileceği sınırlı fırsatlardan biridir. [[K7 s. 560]] Hastanın itirazı yoksa aile bu görüşmeye katılabilir. [[K7 s. 560]] Önceden alınmış onam değerlendirilirken, hastaya öngörülebilir riskin ve tedavi seçeneklerinin açıklanıp açıklanmadığına, uygun bilgi verilseydi makul bir kişinin nasıl karar vereceğine bakılır. [[K7 s. 560]]</p></details>
 <h3>Dava açılma olasılığını etkileyen etkenler</h3>

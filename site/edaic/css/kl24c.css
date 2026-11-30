@@ -3,7 +3,6 @@
 .kl24c-kart summary { cursor:pointer; font-weight:700; }
 .kl24c-kart li + li { margin-top:.35rem; }
 [id^="kl24c-"] .sk-ust .seg { flex-wrap:wrap; }
-[id^="kl24c-"] .sk-svg .sk-t { font-size:15px; }
 @media (max-width:560px) {
   #kl24c-servis .sk-cz-p text { font-size:42px !important; }
   #kl24c-servis .sk-cz-p circle { r:33px; }

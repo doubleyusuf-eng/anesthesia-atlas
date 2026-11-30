@@ -31,46 +31,7 @@ VERI.sorular['kl14b-3'] = {
 };
 
 // Her seçim soldan sağa (dar ekranda yukarıdan aşağıya) bir klinik ilişkiyi izletir.
-const KL14B_AKIS = {
-  hormon: [
-    ['Sentez', 'Besinle alınan iyot', 'Tiroitte iyodür', 'Tirozinden T₃ ve T₄', 'Bağırsaktan emilen iyot iyodüre dönüşür ve aktif taşımayla beze girer. [[K7 s. 1416]] İyot tirozine bağlanır, oluşan triiyodotironin (T₃) ve tiroksin (T₄) proteinlere bağlı olarak bezde depolanır. [[K7 s. 1416]]'],
-    ['Dönüşüm', 'Bezden ağırlıkla T₄', 'Periferde iyot kaybı', 'Dolaşımdaki T₃', 'Tiroit daha çok T₄ salgılar, ancak T₃ daha güçlüdür ve proteinlere daha az bağlanır. [[K7 s. 1416]] Dolaşımdaki T₃’ün çoğu periferde T₄’ten bir iyot atomunun ayrılmasıyla oluşur. [[K7 s. 1416]]'],
-    ['Denetim', 'Hipotalamustan TRH', 'Ön hipofizden TSH', 'Tiroit hormonu sentezi', 'Geri bildirimde hipotalamik tirotropin salgılatıcı hormon (TRH) ve ön hipofizin tiroit uyarıcı hormonu (TSH) görev alır. [[K7 s. 1416]] Bezin özdüzenlemesi ve iyot alımının yeterliliği de sentezi belirler. [[K7 s. 1416]]']
-  ],
-  hazirlik: [
-    ['Elektif girişim', 'Klinik hipertiroidi', 'Tıbbi tedaviyle ötiroidi', 'Elektif cerrahi', 'Subtotal tiroidektomi dahil tüm elektif girişimleri klinik ve biyokimyasal ötiroidiye kadar erteleyin. [[K7 s. 1417]] İstirahatte taşikardi kalmamalı, T₃ ve T₄ normal düzeylere gelmelidir. [[K7 s. 1417]]'],
-    ['Ameliyat sabahı', 'Ameliyat sabahı', 'Antitiroit ilacı sürdür', 'β-blokeri sürdür', 'Antitiroit ilaçlar ve β-blokerler ameliyat sabahı dahil sürdürülür. [[K7 s. 1417]] Propiltiyourasil ve metimazolün yarı ömürleri kısa olduğundan dozun aksatılmaması özellikle önemlidir. [[K7 s. 1417]]'],
-    ['Acil girişim', 'Bekleyemeyen cerrahi', 'Hiperdinamik dolaşım', 'Esmolol infüzyonu', 'Klinik hipertiroidiye rağmen acil cerrahi gerekiyorsa intraoperatif esmolol infüzyonu dolaşımı kontrol edebilir. [[K7 s. 1418]] Hipertiroidi öyküsünde kardiyovasküler işlevi ve vücut sıcaklığını yakından izleyin. [[K7 s. 1418]]']
-  ],
-  firtina: [
-    ['Tanı', 'Tiroit fırtınası', 'Hiperpireksi ve taşikardi', 'Bilinç değişikliği, hipotansiyon', 'Ajitasyon, deliryum veya koma dolaşım bozukluğuna eşlik edebilir. [[K7 s. 1418]] Başlangıç çoğunlukla ameliyat sonrası 6–24 saat içindedir, ancak ameliyat sırasında malign hipertermiyi taklit edebilir. [[K7 s. 1418]]'],
-    ['Dolaşım ve ısı', 'Sıvı + soğutma', 'İV β-bloker', 'Kalp hızı 100/dk altında', 'Yoğun tedavi ve yakın izlem gerektiren bu acilde hidrasyon ve soğutmaya intravenöz (İV) β-bloker eklenir. [[K7 s. 1418]] Genellikle esmolol infüzyonu kalp hızı 100/dk altına inecek şekilde ayarlanır. [[K7 s. 1418]]'],
-    ['Sentez → salım', 'Propiltiyourasil', 'Ardından sodyum iyodür', 'İyodür: 1 g / 12 saat', 'Propiltiyourasil 250–500 mg, 6 saatte bir ağızdan veya nazogastrik tüple verilir. [[K7 s. 1418]] Ardından 1 g sodyum iyodür intravenöz yoldan 12 saatte uygulanır. [[K7 s. 1418]]'],
-    ['Eşlik eden neden', 'Adrenal baskılanma', 'Hidrokortizon', '100–200 mg / 8 saat', 'Eşlik edebilecek adrenal baskılanmaya karşı 8 saatte bir 100–200 mg hidrokortizon veya eşdeğeri verilir. [[K7 s. 1418]] Enfeksiyon gibi krizi başlatan neden aynı zamanda tedavi edilir. [[K7 s. 1418]]']
-  ],
-  boyun: [
-    ['Ses değişikliği', 'Rekürren sinir felci', 'Tek taraf: ses kısıklığı', 'İki taraf: afoni ve stridor', 'Derin ekstübasyondan hemen sonra laringoskopiyle vokal kord hareketi değerlendirilebilir, ancak buna nadiren gerek duyulur. [[K7 s. 1419]] Bir veya iki kordun hareketsizliği yeniden entübasyon ve yara eksplorasyonu gerektirebilir. [[K7 s. 1419]]'],
-    ['Bası yapan hematom', 'Boyun yarasını aç', 'Pıhtıyı boşalt', 'Entübasyonu değerlendir', 'Hematom trakeayı sıkıştırabilir, özellikle trakeomalazide hava yolu kapanabilir. [[K7 s. 1419]] Anatomi bozulduğundan entübasyon güçleşebilir. [[K7 s. 1419]] Erken postoperatif dönemde cerrah yoksa anestezi ekibi basıyı gidermek üzere yarayı açmaya hazır olmalıdır. [[K7 s. 1419]]'],
-    ['Kalsiyum düşüşü', 'Dört bezin çıkarılması', 'Parathormon eksikliği', '12–72 saatte hipokalsemi', 'Dört paratiroit bezinin tümünün yanlışlıkla çıkarılması akut hipokalsemiye yol açar. [[K7 s. 1419]] Bu komplikasyonun zaman aralığı ameliyat sonrasındaki 12–72 saattir. [[K7 s. 1419]]']
-  ],
-  hipo: [
-    ['Hafif–orta', 'Gerekli cerrahi', 'Ötiroidi ideal hedef', 'Aciliyeti değerlendir', 'Hafif veya orta hipotiroidi gerekli bir girişime mutlak engel değildir. [[K7 s. 1420]] Örneğin acil koroner baypas gereken hastada ötiroidi sağlanana kadar beklemek zorunlu değildir. [[K7 s. 1420]]'],
-    ['Ağır', 'Düzeltilmemiş ağır hipotiroidi', 'Elektif cerrahiyi ertele', 'Acil cerrahi öncesi İV T₃', 'Ağır hipotiroidide veya miksödem komasında elektif cerrahi yapılmaz. [[K7 s. 1420]] K7, ivedi veya acil girişim öncesinde bu hastalara intravenöz T₃ verilmesini önerir. [[K7 s. 1420]]'],
-    ['Miksödem koması', 'İV T₃ ile replasman', 'İskemi ve aritmi için EKG', 'Adrenal ve solunum desteği', 'K7 bu tabloda periferik dönüşüme ihtiyaç bırakmamak için T₄ yerine intravenöz T₃ tarif eder. [[K7 s. 1420]] Sık eşlik eden adrenal baskılanma nedeniyle örneğin 8 saatte bir 100 mg İV hidrokortizon verilir. [[K7 s. 1420]] Bazı hastalar ventilasyon desteği ve dışarıdan ısıtma gerektirir. [[K7 s. 1420]]']
-  ],
-  eksen: [
-    ['PTH', 'Parathormon', 'Kemikten kalsiyum salınır', 'Böbrekte kalsiyum tutulur', 'Kalsiyum dengesinin başlıca düzenleyicisi parathormon (PTH), kemik ve diş rezorpsiyonunu artırır, böbrekten kalsiyum kaybını azaltır. [[K7 s. 1421]] Renal fosfat atılımını artırdığı için serum fosfatı düşer. [[K7 s. 1421]]'],
-    ['FGF23', 'Kemikten FGF23', 'Böbrekte α-klotho gerekli', 'Fosfatüri ↑, D₃ üretimi ↓', 'Kemik kökenli fibroblast büyüme faktörü 23 (FGF23), böbrekten fosfat atılımını artırır ve D₃ vitamini üretimini azaltır. [[K7 s. 1421]] Bu etki için α-klothonun FGF reseptörünü etkinleştirmesi gerekir. [[K7 s. 1421]]'],
-    ['D vitamini', 'Besin veya deride sentez', 'Karaciğer ve böbrek', 'Aktif 1,25(OH)₂D₃', 'Bu steroid hormon besinlerden emilebilir veya kolesterol türevlerinden sentezlenebilir. [[K7 s. 1422]] Ultraviyole ışık 7-dehidrokalsiferolün D₃’e dönüşümünü kolaylaştırır, karaciğer ve böbrekte hidroksilasyon etkin molekülü oluşturur. [[K7 s. 1422]]']
-  ],
-  yuksek: [
-    ['Primer', 'Primer hiperparatiroidi', 'Tek adenom: eksizyon', 'Hiperplazi: dört bez gerekebilir', 'Primer hiperparatiroidiye adenom, bez hiperplazisi veya bazı karsinomlar neden olur. [[K7 s. 1423]] Tek adenomun çıkarılması sporadik primer hastalıkta birçok hastayı iyileştirir, hiperplazide ise sıklıkla dört bezin çıkarılması gerekir. [[K7 s. 1423]]'],
-    ['Sekonder', 'Son dönem böbrek hastalığı', 'Hipokalsemi', 'Uyumsal PTH artışı', 'Son dönem böbrek hastalığı veya bağırsak malabsorpsiyonu hipokalsemiye yol açabilir. [[K7 s. 1423]] Buradaki PTH artışı düşük kalsiyuma verilen uyum yanıtıdır. [[K7 s. 1423]]'],
-    ['Tümör', 'Malignite', 'PTH ilişkili peptit / osteoliz', 'Hiperkalsemi', 'Hastanede yatanlarda hiperkalseminin en sık nedeni malignitedir. [[K7 s. 1423]] Akciğer veya karaciğer karsinomu PTH ilişkili peptit salgılayabilir. [[K7 s. 1423]] Miyelom, lenfoma ve lösemide kemik invazyonu osteolitik hiperkalsemi yapabilir. [[K7 s. 1423]]']
-  ]
-};
-
-const kl14bSekil = (ad, baslik) => `<div class="viz kl14b-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl14b_${ad}">${(KL14B_AKIS[ad] || []).map(([etiket, bas, orta, son, metin]) => `<div><b>${etiket}</b><ul><li>${bas}</li><li>${orta}</li><li>${son}</li></ul><p>${metin}</p></div>`).join('')}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+const kl14bSekil = (ad, baslik) => `<div class="viz kl14b-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl14b_${ad}"></div><p class="viz-cap" aria-live="polite"></p></div>`;
 const KL14B_NAV = [['hormon','Tiroit hormonu'],['hazirlik','Hipertiroidi'],['firtina','Tiroit fırtınası'],['boyun','Tiroidektomi sonrası'],['hipo','Hipotiroidi'],['eksen','Kalsiyum dengesi'],['yuksek','Hiperkalsemi'],['dusuk','Hipokalsemi'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
 SAYFALAR['dersler/klinik/14b'] = {
   grup: 'dersler', eyebrow: 'Klinik · Bölüm 14 · Ders 14b',
@@ -79,13 +40,13 @@ SAYFALAR['dersler/klinik/14b'] = {
   html: `<nav class="wrap ders-nav" aria-label="Bu derste">${KL14B_NAV.map(([id,ad]) => `<button type="button" data-scroll="kl14b-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl14b-hormon"><h2>Tiroit hormonu metabolizmayı ve dolaşımı nasıl değiştirir?</h2>
 <p class="intro">Bezin başlıca salgısı T₄ olsa da dokuların metabolizma hızını belirleyen güçlü hormon T₃’tür. [[K7 s. 1416]]</p>
-${kl14bSekil('hormon','İyottan etkin hormona')}
+${kl14bSekil('hormon','İyottan etkin hormona: sentez, dönüşüm, denetim')}
 <p>T₃ karbonhidrat ve yağ metabolizmasını hızlandırır ve büyümede rol oynar. [[K7 s. 1416]] Metabolizma hızlandıkça oksijen tüketimi ve karbondioksit üretimi artar, kalp daha hızlı ve güçlü kasılır. [[K7 s. 1416]]</p>
 <a href="#/dersler/fizyoloji/81">Fizyoloji 81 · Tiroit, paratiroit ve adrenal bezler</a></section>
 
 <section class="wrap blk ders-sec" id="kl14b-hazirlik"><h2>Hipertiroidide hasta ameliyata hazır mı?</h2>
 <p class="intro">Yeni başlayan atriyal fibrilasyon hipertiroidinin klasik başvuru bulgusudur. [[K7 s. 1417]] Anormal tiroit işlev testleri tanıyı doğrular, T₃ ve T₄ yüksekliği ile TSH düşüklüğü görülebilir. [[K7 s. 1417]]</p>
-${kl14bSekil('hazirlik','Cerrahinin zamanına göre hazırlık')}
+${kl14bSekil('hazirlik','Cerrahi bekleyebilir mi, hasta ötiroit mi?')}
 <h3>Nedeni ve klinik örüntüyü bulun</h3><ul>
 <li><b>Nedenler.</b> Graves hastalığı, toksik multinodüler guatr, TSH salgılayan hipofiz tümörü, sıcak tiroit adenomu veya kazara ya da kasıtlı aşırı hormon alımı hipertiroidiye yol açabilir. [[K7 s. 1416]]</li>
 <li><b>Muayene.</b> Kilo kaybı, sıcağa tahammülsüzlük, kas güçsüzlüğü, ishal, canlı refleksler ve sinirliliğe aritmiler eşlik edebilir. [[K7 s. 1417]] İnce tremor, ekzoftalmi ve guatr özellikle Graves’i düşündürür, kalpte sinüs taşikardisi veya konjestif yetersizlik de görülebilir. [[K7 s. 1417]]</li>
@@ -104,7 +65,7 @@ ${kl14bSekil('firtina','Tedavide hedef ve ilaç sırası')}
 
 <section class="wrap blk ders-sec" id="kl14b-boyun"><h2>Tiroidektomiden sonra ses değişikliği ve hava yolu basısı</h2>
 <p class="intro">Ameliyat sonrası hava yolu tıkanıklığında rekürren laringeal sinir felci ile trakeaya bası yapan yara hematomu farklı müdahaleler gerektirebilir. [[K7 s. 1418–1419]]</p>
-${kl14bSekil('boyun','Bulgudan müdahaleye')}
+${kl14bSekil('boyun','Glottis, trakea basısı ve paratiroitler')}
 <p>Boyun eksplorasyonundan sonra akılda tutulacak bir diğer nadir komplikasyon pnömotorakstır. [[K7 s. 1419]] Paratiroidektomiden sonraki önemli cerrahi komplikasyonlar da subtotal tiroidektomidekilere benzer. [[K7 s. 1424]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl14b-hipo"><h2>Hipotiroidide cerrahi kararından derlenmeye</h2>
@@ -124,7 +85,7 @@ ${kl14bSekil('hipo','Hastalığın ağırlığına göre karar')}
 
 <section class="wrap blk ders-sec" id="kl14b-eksen"><h2>Paratiroit, D vitamini, kemik ve böbrek</h2>
 <p class="intro">Vücut kalsiyumunun %99’u iskelettedir. [[K7 s. 1422]] Kandaki kalsiyumun %40’ı proteinlere bağlıdır, kalan %60’ı iyonize veya organik iyonlarla kompleks haldedir ve fizyolojik açıdan en önemli kısım serbest iyonize kalsiyumdur. [[K7 s. 1422]]</p>
-${kl14bSekil('eksen','Hormonun kaynağından hedef organa')}
+${kl14bSekil('eksen','Hormonun kaynağı, hedef organı ve kana etkisi')}
 <h3>Hormonların hedef organdaki etkileri</h3><dl class="kl14b-kartlar">
 <dt>Parathormon</dt><dd>Kemikten kalsiyum ve fosfat rezorpsiyonunu artırır, böbrekte kalsiyum geri emilimini artırırken fosfat ve bikarbonat geri emilimini azaltır. [[K7 s. 1422]] Bağırsak üzerindeki etkisi dolaylıdır, böbrekte 25-hidroksivitamin D₃’ün 1,25-dihidroksivitamin D₃’e dönüşümünü artırarak bağırsaktan kalsiyum emilimini destekler. [[K7 s. 1421–1422]]</dd>
 <dt>Kalsitonin</dt><dd>Tiroitteki parafoliküler C hücrelerinden salınır ve bazı hayvan türlerinde PTH’nin kalsiyum üzerindeki etkisini dengeler. [[K7 s. 1421]] İnsanda ilaç olarak etkilidir, normal fizyolojideki rolü ise önemsiz görünür. [[K7 s. 1421–1422]] Osteoklastik rezorpsiyonu baskılar, kalsiyum ve fosfatın renal geri emilimini azaltır. [[K7 s. 1422]] K7 tablosu ayrıca fosfat geri emiliminin baskılanmasını ve idrarla sodyum ve kalsiyum atılımının artmasını bildirir. [[K7 s. 1422]]</dd>

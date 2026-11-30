@@ -104,9 +104,9 @@ KL23D_NOKTA.papyon = [
   [536,251,'İliakus','Yayılımın derin sınırını iliakus kası oluşturur. [[K7 s. 1916]]']
 ];
 const KL23D_NAV = [['pleksus','Pleksuslar'],['secim','Blok seçimi'],['femoral','Femoral blok'],['fasya','Fasya iliaka'],['lateral','Lateral uyluk'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
-function kl23dSekil(ad, baslik) {
+function kl23dSekil(ad, baslik, ayak) {
   const metinler = KL23D_DALLAR[ad] ? KL23D_DALLAR[ad].map(d => '<b>'+d.slice(1,4).join(' → ')+'</b> '+d[4]) : KL23D_NOKTA[ad].map(n => '<b>'+n[2]+'</b> '+n[3]);
-  return `<div class="viz"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl23d_${ad}">${metinler.map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+  return `<div class="viz"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl23d_${ad}">${metinler.map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${ayak ? `<p class="viz-foot">${ayak}</p>` : ''}</div>`;
 }
 SAYFALAR['dersler/klinik/23d'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 23 · Ders 23d',
@@ -116,22 +116,22 @@ SAYFALAR['dersler/klinik/23d'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL23D_NAV.map(([id,ad],i)=>`<button type="button" data-scroll="kl23d-${id}"><span>${i+1}</span>${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl23d-pleksus"><h2>Kökten duyu alanına</h2>
 <p class="intro">Alt ekstremitenin innervasyonunu lumbosakral pleksus sağlar. [[K7 s. 1907–1908]] Psoas içindeki lomber pleksus L1–L4 ön dallarından oluşur ve bazen T12’den de lif alır. [[K7 s. 1907]]</p>
-${kl23dSekil('kok','Bir sinir seçip köklerini ve dağılımını izleyin')}
+${kl23dSekil('kok','Lumbosakral pleksus: kökten kasa ve deriye','Şematik ön görünüm; T12 katkısı değişken olduğu için kesik çizilmiştir. [[K7 s. 1907–1908]]')}
 <p>Lomber pleksusun proksimal uyluğa inen üç ana dalı birlikte ön uyluğun hareket ve duyusuna, medial bacağın ise duyusuna katkıda bulunur. [[K7 s. 1907–1908]] Piriformis çevresinde posterior femoral kutanöz sinir siyatik sinirle birlikte seyreder. [[K7 s. 1908]]</p>
 <p>İlgili anatomi dersleri · <a href="#/dersler/anatomi/04d">Lomber pleksus</a> · <a href="#/dersler/anatomi/04e">Sakral pleksus ve siyatik sinir</a></p></section>
 
 <section class="wrap blk ders-sec" id="kl23d-secim"><h2>Girişime göre hangi blok seçilir?</h2>
 <p class="intro">Greft alınacak uyluk yüzeyi değişince hedef sinir de değişir. [[K7 s. 1909]]</p>
-${kl23dSekil('greft','Donör alanının yerini değiştirin')}
+${kl23dSekil('greft','Uyluk kesitinde donör alanı, duyu alanı ve motor blok','Duyu alanları şematiktir. [[K7 s. 1908–1909]] [[K7 s. 1916]] [[K7 s. 1918]]')}
 <p>Girişimlerden birini bulmak için ameliyat bölgesini açın.</p>
 ${KL23D_GIRISIM.map(([bolge,satir])=>`<details class="kl23d-kart"><summary>${bolge}</summary><dl>${satir.map(([islem,blok])=>`<dt>${islem}</dt><dd>${blok}</dd>`).join('')}</dl></details>`).join('')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl23d-femoral"><h2>Femoral siniri arterin neresinde ararsınız?</h2>
 <p class="intro">İnguinal kıvrımda arterin lateraline, fasya iliakanın altına bakın. [[K7 s. 1911]] Arterin arkasındaki parlak alan sinir sanılabilir. [[K7 s. 1911–1912]]</p>
-${kl23dSekil('kesit','Enine kesitte iğne ucunu ve femoral siniri bulun')}
+${kl23dSekil('kesit','Enine kesitte iğne ucunu ve femoral siniri bulun','Lateral solda, yüzeyel yukarıda. [[K7 s. 1911–1913]]')}
 <h3>Sinir mi, akustik artefakt mı?</h3>
-${kl23dSekil('tani','Kesitte yeri seçin ve bulguyu yorumlayın')}
+${kl23dSekil('tani','Ultrason görüntüsünde sinir, artefakt ve yayılım','Şematik B-mod görüntü; iğne probun lateral kenarından düzlem içi ilerler. [[K7 s. 1911–1913]]')}
 <ul><li><b>Analjezi alanı.</b> Femoral blok tek başına cerrahi anesteziye nadiren yeter, ancak kalça, uyluk, diz ve ayak bileği ameliyatlarından sonra analjezi için sık kullanılır. [[K7 s. 1909]] Ayak bileği eklemine katkı en medial dal olan safen sinirden gelir ve bu dal medial bacak derisinin büyük bölümünün duyusunu taşır. [[K7 s. 1909]]</li>
 <li><b>Hasta seçimi.</b> Komplikasyon oranı görece düşük, kontrendikasyon sayısı azdır. [[K7 s. 1909]] Giriş bölgesinde enfeksiyon, önceden yerleştirilmiş damar grefti ve bölgesel lenfadenopati dikkatle değerlendirilir. [[K7 s. 1909]]</li>
 <li><b>Yük verme.</b> Kuadrisepsin tek motor kaynağı femoral sinirdir. [[K7 s. 1909]] Hasta ve bakım ekibi, blok çözülene kadar bacağa yük verilemeyeceğini ve denendiğinde dizin boşalacağını bilmelidir. [[K7 s. 1909]]</li>
@@ -139,14 +139,14 @@ ${kl23dSekil('tani','Kesitte yeri seçin ve bulguyu yorumlayın')}
 
 <section class="wrap blk ders-sec" id="kl23d-fasya"><h2>Fasya iliaka altında yayılım</h2>
 <p class="intro">Kalça, uyluk ve diz analjezisi için yüksek hacimli lokal anestezik fasya iliakanın altına verilir ve lomber pleksusun uç dallarına yayılır. [[K7 s. 1913]]</p>
-${kl23dSekil('duzlem','Ligamanı referans alarak iki yaklaşımı karşılaştırın')}
+${kl23dSekil('duzlem','İki yaklaşımda prob yeri ve fasya altı yayılım','Sağ hemipelvis, önden; lateral solda. SİAS spina iliaka anterior superior. [[K7 s. 1913–1916]]')}
 <p>Eski kör yöntemde iğne önce fasya latayı, ardından fasya iliakayı geçerken iki ayrı direnç kaybı hissedilirdi. [[K7 s. 1913]] Bu yöntem görece güvenilir anestezi sağlasa da günümüzde ultrason eşliğinde blok tercih edilir. [[K7 s. 1913]]</p>
 <h3>İnfrainguinal yaklaşım</h3>
 <ol><li>Yüzey işaretlerine dayalı tekniğe benzeyen bu yaklaşımda, femoral bloktaki gibi önce femoral damarları ve fasya iliakayı tanıyın. [[K7 s. 1914]]</li>
 <li>Fasyayı sartorius görünene kadar laterale doğru izleyin. [[K7 s. 1914]] Probun lateralinden girip fasyayı inguinal ligamanın yaklaşık lateral üçte birine denk gelen yerde geçin. [[K7 s. 1914]]</li>
 <li>30–50 mL lokal anesteziğin fasya altında yayıldığını görün. [[K7 s. 1914]] Tarihsel “üçü bir arada” adına karşın obturator sinirin bu teknikle blokajı son derece seyrektir. [[K7 s. 1914–1915]]</li></ol>
 <h3>Suprainguinal yaklaşım</h3>
-${kl23dSekil('papyon','Papyon görünümü ile yayılım düzlemini eşleştirin')}
+${kl23dSekil('papyon','Papyon görünümü ve kraniyale yayılım','DSİA derin sirkumfleks iliak arter, LA lokal anestezik; arter ve kemik konumları şematiktir. [[K7 s. 1915–1916]]')}
 <ol><li>Lineer probu spina iliaka anterior superiorun hemen medialine, ligaman üzerine koyun. [[K7 s. 1915–1916]] Prob hafif oblik parasagittal konumda ve ligamana yaklaşık dik olmalıdır. [[K7 s. 1915–1916]]</li>
 <li>Papyonu tanıdıktan sonra ligaman hizasından veya hemen kaudalinden girerek fasya iliakayı delin. [[K7 s. 1916]]</li>
 <li>50–60 mL lokal anesteziğin fasya ile iliakus arasında yayıldığını izleyin. [[K7 s. 1916]] Daha proksimal blok kalçanın eklem dallarını tutma olasılığını da artırabilir. [[K7 s. 1915]]</li></ol>
@@ -154,7 +154,7 @@ ${kl23dSekil('papyon','Papyon görünümü ile yayılım düzlemini eşleştirin
 
 <section class="wrap blk ders-sec" id="kl23d-lateral"><h2>Lateral uylukta yalnız duyu hedeflendiğinde</h2>
 <p class="intro">Lateral femoral kutanöz sinir motor lif taşımaz ve kısmi kalınlıkta deri grefti alınacak lateral uyluğun analjezisi için uygun bir hedeftir. [[K7 s. 1916]]</p>
-${kl23dSekil('pozisyon','Kısa eksen görüntüsü için prob ve iğne yerleşimi')}
+${kl23dSekil('pozisyon','Prob, lateral iğne girişi ve kısa eksen görüntüsü','Sinir iki kasın arasındaki aralıkta; iğne lateralden girer. [[K7 s. 1916–1917]]')}
 <p>Sinir psoastan laterale çıkar, iliakus boyunca anterolaterale ilerler ve spina iliaka anterior superiorun altından, medialinden geçerek lateral uyluk derisine ulaşır. [[K7 s. 1916]]</p>
 <ol><li>Sırtüstü hastada inguinal ligamanın hemen distalinde sartoriusu görüntüleyin. [[K7 s. 1917]]</li>
 <li>Kısa eksende sartoriusun arka kenarı ile tensor fasya lata kasının ön kenarı arasındaki siniri bulun. [[K7 s. 1917]]</li>

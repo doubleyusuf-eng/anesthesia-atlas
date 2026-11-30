@@ -9,3 +9,6 @@
 .kl23d-kart dd { margin: .2em 0 .8em; }
 [id^="kl23d-"] .sk-cz-p text { font-size: max(38px, 1em) !important; }
 [id^="kl23d-"] .sk-ust .seg { flex-wrap: wrap; }
+/* ultrason ekranı: iki temada da koyu */
+[id^="kl23d-"] { --kl23d-us0:#07090b; --kl23d-us1:#3b4146; --kl23d-us2:#8d949a; --kl23d-us3:#eef2f5; }
+.kl23d-ic + .kl23d-ic { margin-top: 18px; }
