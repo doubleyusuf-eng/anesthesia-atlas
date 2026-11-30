@@ -38,7 +38,9 @@ VERI.sorular = VERI.sorular || {};
     ['sifon', 'Sifon ve infüzyon'], ['p1', 'Part I'], ['p2', 'Part II'], ['ozet', 'Özet'],
   ];
   const altyazi = {
-    referans: 'Her iki nokta aynı ölçümü gösterir: üst ölçekte uzaklık vakumdan, alt ölçekte ise deniz seviyesindeki atmosfer basıncından başlar. [[K6 s. 97–98]]',
+    referans: 'Doğru kesikli çizgiyi kestiğinde gösterge basıncı sıfırdır ve mutlak basınç atmosfer basıncına eşittir. [[K6 s. 97–98]]',
+    manometre3b: 'Sahneyi sürükleyerek döndürün. İki koldaki sıvı yüzeylerinin düşey farkını okuyun. [[K6 s. 99–100]]',
+    bourdon3b: 'Sahneyi sürükleyerek döndürün. Kesitte tüpün açılması ve ibrenin sapması şematik olarak büyütülmüştür. [[K6 s. 101–102]]',
     manometre: 'Sıvının iki yüzeyini karşılaştırın: örnek gazın basıncı arttıkça yüzeylerden biri inerken diğeri yükselir ve aralarındaki düşey fark büyür. [[K6 s. 99–100]]',
     barometre: 'İki çizimde haznedeki basınç aynıdır, değişen yalnızca bu basıncı dengeleyecek sıvının yoğunluğu ve buna karşılık gereken sütun yüksekliğidir. [[K6 s. 102–103]]',
     bourdon: 'Tüpün basınç girişine bağlı ucu ile hareketini ibreye ileten kapalı ucunu ayırt edin. [[K6 s. 101–102]]',
@@ -85,6 +87,7 @@ ${[
 <h2>Manometrede iki yüzey arasındaki fark</h2>
 <p class="intro">Manometre, bir gazın basıncını tüpteki sıvının düşey yer değiştirmesiyle ölçer. [[K6 s. 99]]</p>
 ${sekil('manometre', 'U tüpünde basınç farkını değiştirin')}
+${sekil('manometre3b','U-tüpün iki kolu · 3B')}
 <p>Kısmen sıvı dolu U biçimli cam tüpün bir koluna örnek gaz, ötekine referans gaz etki eder. [[K6 s. 99]] Referans kolu genellikle atmosfere açıktır, böylece okunan değer atmosfere göre gösterge basıncıdır. [[K6 s. 99]] Sütunların yükseklik farkı basınç farkıyla doğru orantılıdır. [[K6 s. 99]] Referans basıncı ve sıvının yoğunluğu biliniyorsa iki yüzey arasındaki yükseklik farkından örnek gazın basıncı bulunabilir. [[K6 s. 99–100]]</p>
 <details><summary>U tüpünde hangi yüksekliği okumalıyım?</summary>
 <ol><li>Önce iki gazı aynı basınçta düşünün: iki koldaki sıvı yüzeyleri aynı düzeydedir. [[K6 s. 99–100]]</li>
@@ -115,6 +118,7 @@ ${sekil('barometre', 'Aynı atmosfer basıncını su ve cıva ile dengeleyin')}
 <section class="wrap blk ders-sec" id="fk06a-bourdon"><h2>Bourdon göstergesinde basınç nasıl ibreye aktarılır?</h2>
 <p class="intro">Adını Fransız sanayici Eugène Bourdon’dan alan gösterge, içi boş C biçimli esnek tüpün iç basıncını dış basınçla karşılaştırır. [[K6 s. 101]]</p>
 ${sekil('bourdon','Gaz girişinden ibreye')}
+${sekil('bourdon3b','C tüpten ibreye hareket aktarımı · 3B')}
 <p>İç basınç yükseldiğinde kapalı uç dışarı doğru açılır. [[K6 s. 101]] Tüpün genişleme ya da daralma hareketi ibreye aktarılır ve bağıl basınç kalibre edilmiş kadrandan okunur. [[K6 s. 101–102]]</p>
 <details><summary>Kadranda okunan basıncın referansı neresi?</summary>
 <p>Tüpün bir ucu ölçülecek basınca açıktır, kapalı uç ise serbestçe hareket edebilir. [[K6 s. 101]] İçerideki gazın tüpü açma eğilimi, dışarıdan etkiyen basınca göre belirlenir. [[K6 s. 101]] Manometrede iki sıvı yüzeyi arasındaki farkla okunan bağıl basınç burada mekanik bir harekete, ardından ibrenin konumuna dönüşür. [[K6 s. 99–102]]</p></details>

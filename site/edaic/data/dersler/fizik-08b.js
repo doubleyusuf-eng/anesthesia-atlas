@@ -50,6 +50,7 @@ VERI.sorular = VERI.sorular || {};
 
 <section class="wrap blk ders-sec" id="fk08b-venturi"><h2>Venturi valfi oksijene ne kadar hava katar?</h2>
 <p class="intro">Dar kesitteki basınç atmosfer basıncının altına inerse, buraya açılan bir delikten dış hava jete katılabilir; buna jet sürüklenmesi (jet entrainment) denir. [[K6 s. 147–148]]</p>
+<div class="viz"><div class="viz-head"><h3>Venturi boğazında basınç ve yan hava girişi · 3B</h3></div><div data-viz="fk08b_venturi3b"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sahneyi sürükleyerek döndürün. Basınç sütunları ve izleyiciler şematiktir. [[K6 s. 146–148]]</p></div>
 <div class="viz"><div class="viz-head"><h3>Valfi seçin, besleme akımını ve karışımı okuyun</h3></div><div data-viz="fk08b_valf"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Venturi maskesi, tüpten veya başka bir kaynaktan gelen %100 oksijeni karmaşık bir karıştırıcı gerektirmeden belirli bir konsantrasyonda hastaya verir. [[K6 s. 148]] Plastik hortumdan gelen oksijen, kalıplanmış plastik valfin ortasındaki dar ağızdan hızlanarak çıkar. [[K6 s. 148]] Dar ağzın yanındaki açıklıklardan içeri çekilen hava oksijene karışır. [[K6 s. 148]] Bu düzenek, oksijenle zenginleştirilmiş yüksek hava akımı sağlayan <b>HAFOE</b> valfidir. [[K6 s. 148]] Yararlandığı Venturi etkisi, Bernoulli ilkesinin özel bir durumudur. [[K6 s. 148]]</p>
 <p class="fk08b-formul"><b>Sürüklenme oranı</b> = jete katılan hava akımı / jeti oluşturan oksijen akımı. [[K6 s. 148]] İki akım aynı birimle (L·dk⁻¹) ifade edildiğinde oran birimsizdir. [[K6 s. 148–149]]</p>
@@ -66,7 +67,7 @@ VERI.sorular = VERI.sorular || {};
 
 <section class="wrap blk ders-sec" id="fk08b-coanda"><h2>Coanda etkisiyle akımın yön değiştirmesi</h2>
 <p class="intro">Dışbükey bir yüzeye teğet yönelen sıvı veya gaz jeti yüzeyin eğrisini izleyerek belirgin ölçüde sapabilir. [[K6 s. 149–150]]</p>
-<div class="viz"><div class="viz-head"><h3>Hareketli parçası olmayan ventilatör valfi</h3></div><div data-viz="fk08b_coanda"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Kaşıktan ventilatör valfine · duvarı izleyen jet</h3></div><div data-viz="fk08b_coanda"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Musluktan akan su, çevresindeki havayı sürükler. [[K6 s. 150]] Akıma kısmen sokulan kaşık, kendi tarafında suya katılabilecek havanın yolunu keser. [[K6 s. 149–150]] O tarafta basınç düşünce su kaşığa doğru sapar ve kaşığın dışbükey yüzeyini izler. [[K6 s. 150]]</p>
 <details><summary>Venturi maskesiyle kaşık örneğinde hangi akımı izlersiniz?</summary>
 <p>Maskede, hızlı oksijenin yanındaki basınç düşüşünün dış hava için ne anlama geldiğini izleyin. [[K6 s. 147–148]] Dar kesit atmosferden düşük basınçtaysa hava açıklıktan içeri girer ve asıl jete katılır. [[K6 s. 147–148]] Kaşıkta ise bu kez asıl jetin nereye gittiğini izleyin. [[K6 s. 149–150]] Su açık tarafta havayı sürüklemeyi sürdürürken kaşık tarafında sürüklenmenin kısıtlanması, jetin iki yanında farklı koşullar yaratır. [[K6 s. 150]] Görünür sonuç, suyun başlangıçtaki doğrultusundan sapmasıdır. [[K6 s. 149–150]]</p></details>

@@ -8,3 +8,4 @@
 @media (max-width: 640px) {
   [id^="fk14b-"] .sk-cz-p text { font-size: 41px !important; }
 }
+[data-viz="fk14b_hareket3b"]:has(.sk-svgw > svg) .sk-oyn { display: none; }

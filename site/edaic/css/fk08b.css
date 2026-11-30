@@ -14,3 +14,5 @@
   [id^="fk08b-"] .sk-cz-p circle { r: 29px; }
   #fk08b-rotametre .sk-cz-p circle { r: 35px; }
 }
+.fk08b-gorunum { margin-bottom: .8rem; }
+[id^="fk08b-"] .sk-svgw > svg[viewBox^="0 0 360"] { max-width: 570px; margin-inline: auto; display: block; }

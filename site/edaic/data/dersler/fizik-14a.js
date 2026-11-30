@@ -64,6 +64,7 @@ SAYFALAR['dersler/fizik/14a'] = {
 <h2>Halka sistemde bir soluğun yolu</h2>
 <p class="intro">Neredeyse ideal ve yaygın kullanılan halka sistemde iki kol ve her kolda bir tek yönlü valf, gazın devreyi tek yönde dolaşmasını sağlar. [[K6 s. 240]]</p>
 <div class="viz"><div class="viz-head"><h3>Hangi kol gaz taşıyor?</h3></div><div data-viz="fk14a_halka"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Halka sistemin içinde bir soluk</h3></div><div data-viz="fk14a_halka3b"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sahneyi sürükleyerek döndürün. Renkli noktalar seçilen evrede gazın izlediği yolu gösterir. [[K6 s. 240–241]]</p></div>
 <ol class="iskelet"><li><b>Bağlamadan önce.</b> Devredeki azotu uzaklaştırmak için önce taze gazla yıkama yapılır. [[K6 s. 240–241]]</li>
 <li><b>İnspirasyonda.</b> Soda kireci kabından geçen gaz taze gazla birleşir, taze gaz girişi inspirasyon valfinin önündedir. [[K6 s. 240]] Rezervuar torbası bu girişle hasta arasında, inspirasyon tarafında yer alır. [[K6 s. 240]] Ventilatörün itmesi veya spontan soluyan hastanın oluşturduğu negatif basınç, gazı inspirasyon valfinden akciğere taşır. [[K6 s. 240]]</li>
 <li><b>Ekspirasyonda.</b> İnspirasyon kolundaki basınç tek yönlü valfi kapatır ve soluk ekspirasyon koluna yönelir. [[K6 s. 241]] Geri dönen gaz torbada toplanabilir, ayarlanan basınca ulaşıldığında fazlası ekspirasyon kolundaki APL’den çıkar. [[K6 s. 240–241]]</li></ol>
@@ -82,6 +83,11 @@ SAYFALAR['dersler/fizik/14a'] = {
 <section class="wrap blk ders-sec" id="fk14a-emilim">
 <h2>Soda kireci CO₂’yi nasıl tutar?</h2>
 <p class="intro">Ekspirasyon gazındaki CO₂ absorban yatağında kalsiyum karbonata dönüşür, açığa çıkan su inspirasyon gazının nemlenmesine katkıda bulunur. [[K6 s. 241–242]]</p>
+<div class="tbl-wrap"><table class="tbl"><caption>Soda kirecinde karbonun dönüşümü</caption><tbody>
+<tr><th>Karbonik asit</th><td>H₂O + CO₂ → H₂CO₃ [[K6 s. 242]]</td></tr>
+<tr><th>Bikarbonat</th><td>H₂CO₃ + NaOH → NaHCO₃ + H₂O [[K6 s. 242]]</td></tr>
+<tr><th>Karbonat</th><td>NaHCO₃ + Ca(OH)₂ → CaCO₃ + H₂O + NaOH [[K6 s. 242]]</td></tr>
+</tbody></table></div>
 <div class="viz"><div class="viz-head"><h3>Karbonun izini sürün</h3></div><div data-viz="fk14a_kimya"></div><p class="viz-cap" aria-live="polite"></p></div>
 <div class="note plain"><b>Atlas notu.</b> Kitap ikinci basamağın ürün tarafında yalnız NaHCO₃ gösterir; atomları dengelemek için sağ tarafa H₂O da yazılır. [[K6 s. 242]]</div>
 <p>Net tepkime <b>CO₂ + Ca(OH)₂ → CaCO₃ + H₂O (+ ısı)</b> biçimindedir, basamaklardan birinde açığa çıkan ısı devrenin ısı kaybını da kısmen karşılar. [[K6 s. 241–242]] Soda kireci denizaltı ve uzay araçlarının atmosferinden de CO₂ uzaklaştırır. [[K6 s. 241]]</p>

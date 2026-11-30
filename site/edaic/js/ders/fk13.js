@@ -4,10 +4,19 @@
   const sec = (ad, liste) => ({id:'secili', ad, liste:liste.map(ad => ({ad,d:ad}))});
   const ortada = {a:'middle', c:'b'};
   const nokta = (x,y,ad,metin) => ({x,y,ad,metin});
-  const resim = (el, ad, dosya, boy, noktalar) => SEKIL.cizim(el,{
-    baslik:ad, giris:'Parçanın görevini okumak için bir numara seçin.',
-    gorunumler:[{ad, resim:'img/fizik/13-'+dosya+'.webp', en:1024, boy, noktalar}]
-  });
+  const ayrinti = {
+    valf: {ad:'Bağlantı yüzü', kirp:[290,270,445,440], parcalar:[1,2,3], sayfa:'222–223'},
+    entonox: {ad:'Dipteki giriş', kirp:[267,1440,490,580], parcalar:[3,4], sayfa:'229–230'},
+    vie: {ad:'Çift duvar', kirp:[252,260,257,370], parcalar:[0,1,2], sayfa:'232–233'}
+  };
+  function resim(el, ad, dosya, boy, noktalar) {
+    const detay = ayrinti[dosya];
+    const tam = {ad:'Genel görünüm', resim:'img/fizik/13-'+dosya+'.webp', en:1024, boy, noktalar};
+    return SEKIL.cizim(el, {
+      baslik:ad, giris:'Ayrıntıya geçin veya görevini okumak için bir parçayı seçin. [[K6 s. '+detay.sayfa+']]',
+      gorunumler:[tam, {...tam, ad:detay.ad, kirp:detay.kirp, noktalar:detay.parcalar.map(i=>noktalar[i])}]
+    });
+  }
   VIZ.fk13_valf = el => resim(el,'Tüpün bağlantı yüzü','valf',1089,[
     nokta(512,105,'Valf mili','Valf, tüpten çıkan gazın akışını denetler. [[K6 s. 222]]'),
     nokta(512,423,'Gaz çıkışı','Valf açıldığında içerik çıkıştan cihaza iletilir. [[K6 s. 221–222]]'),
@@ -16,7 +25,7 @@
     nokta(380,854,'Omuz','Tüpün omzu gazı tanımaya yardımcı olacak şekilde renk kodludur. [[K6 s. 223]]')
   ]);
   VIZ.fk13_entonox = el => resim(el,'Soğumuş Entonox tüpü','entonox',2159,[
-    nokta(507,229,'Valf','Dip borusu büyük tüpte alttaki sıvıdan valfe doğru örnek alınmasını sağlar. [[K6 s. 229–230]]'),
+    nokta(507,229,'Valf','Tüpten çıkan karışım valften geçer. Büyük tüplerde dip borusu buraya alttaki sıvıdan örnek taşır. [[K6 s. 229–230]]'),
     nokta(412,763,'Üst gaz fazı','Tabakalaşma sonrası üstteki gaz başlangıçta oksijence zengindir. [[K6 s. 229]]'),
     nokta(510,1040,'Dip borusu','Borunun sıvıya uzanması hipoksik karışım verilmesini geciktirir. [[K6 s. 229–230]]'),
     nokta(637,1620,'Alt sıvı faz','Altta sıvılaşan N₂O içinde yaklaşık %20 oksijen çözünmüştür. [[K6 s. 229]]'),
@@ -29,65 +38,118 @@
     nokta(508,653,'Sıvı oksijen','Oksijen yaklaşık 7 barda ve −180 ile −150 °C arasında sıvı olarak depolanır. [[K6 s. 232]]')
   ]);
 
+  // Ortak cihaz parçaları kendi koordinatlarında çizilir.
+  const orta = {a:'middle'};
+  const yol = (S,d,dolgu='none',renk='ink',w=2) =>
+    `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(renk)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const konum = (x,y,k,icerik) => `<g transform="translate(${x} ${y}) scale(${k})">${icerik}</g>`;
+  function boru(S,pts) {
+    return S.cizgi(pts,{renk:'muted',w:8}) + S.cizgi(pts,{renk:'paper',w:4});
+  }
+  function tup(S,x,y,k,seviye=0,t=0,tanecik=0) {
+    const taban=130, yuzey=taban-seviye;
+    let govde=yol(S,'M25 27V19H41V27C41 32 60 33 61 52V119Q61 132 49 134H17Q5 132 5 119V52C6 33 25 32 25 27Z','basic-soft');
+    govde+=yol(S,'M25 19V8H41V19ZM31 8V3H36V8M22 2H45M41 11H49V16H41','muted');
+    if(seviye) govde+=yol(S,`M8 ${yuzey}Q33 ${yuzey+3} 58 ${yuzey}V119Q58 130 49 131H17Q8 130 8 119Z`,'clin-soft','clin',1);
+    for(let i=0;i<tanecik;i++) {
+      const px=13+(i*13)%40+2*Math.sin(t+i), py=46+((i*17)%71)/71*(yuzey-51)+2*Math.cos(t+i);
+      govde+=S.daire(px,py,1.6,{renk:'basic',dolgu:'basic',w:1});
+    }
+    return konum(x,y,k,govde);
+  }
+  function kadran(S,x,y,r,oran) {
+    let g=S.daire(0,0,24,{dolgu:'paper',renk:'muted',w:3});
+    for(let i=0;i<=8;i++) {
+      const a=(135+27*i)*Math.PI/180;
+      g+=S.cizgi([ [17*Math.cos(a),17*Math.sin(a)],[20*Math.cos(a),20*Math.sin(a)] ],{renk:'muted',w:1.3});
+    }
+    const a=(135+216*oran)*Math.PI/180;
+    return konum(x,y,r/24,g+S.cizgi([ [0,0],[16*Math.cos(a),16*Math.sin(a)] ],{renk:'accent',w:2.5})+S.daire(0,0,2,{dolgu:'ink'}));
+  }
   const gazlar = {
-    'O₂':['137 bar','Gaz','224'], 'CO₂':['50 bar','Sıvı + buhar','224–225'],
-    'N₂O':['44 bar','Sıvı + buhar','225'], 'Tıbbi hava':['137 bar','Gaz','225'],
-    'Entonox':['137 bar','Gaz','225'], 'Heliox':['137 bar','Gaz','225']
+    'O₂':[137,false,'224'], 'CO₂':[50,true,'224–225'], 'N₂O':[44,true,'225'],
+    'Tıbbi hava':[137,false,'225'], 'Entonox':[137,false,'225'], 'Heliox':[137,false,'225']
   };
   VIZ.fk13_gaz = el => SEKIL.sahne(el,{
-    baslik:'Tüpün fazları', vb:[360,210], vbDar:[360,210], secenek:sec('Gaz',Object.keys(gazlar)),
+    baslik:'Tüpün fazları ve basıncı',vb:[360,211],vbDar:[360,211],hareket:true,
+    secenek:sec('Gaz',Object.keys(gazlar)),
     ciz:(S,t,{secili})=>{
-      const [basinc,faz] = gazlar[secili], sivi = faz.includes('+');
-      let svg = S.kutu(73,22,38,18) + S.kutu(45,40,94,151,{r:22,dolgu:'basic-soft'});
-      if(sivi) svg += S.kutu(49,125,86,60,{dolgu:'clin-soft',renk:'clin',r:14});
-      return svg + S.t(240,70,secili,ortada) + S.t(240,107,basinc,ortada) + S.t(240,145,faz,ortada);
+      const [p,sivi]=gazlar[secili];
+      return boru(S,[ [122,29],[163,29],[163,70],[217,70] ])+tup(S,61,12,1.32,sivi?52:0,t,16)+
+        kadran(S,238,70,38,p/137)+S.t(238,129,p+' bar',ortada)+S.t(238,157,sivi?'Sıvı + buhar':'Gaz',orta);
     },
-    metin:({secili})=>{const [basinc,faz,s]=gazlar[secili];return secili+' için oda sıcaklığında tüp basıncı '+basinc+', faz durumu: '+faz.toLocaleLowerCase('tr')+'. [[K6 s. '+s+']]';}
+    metin:({secili})=>{const [p,sivi,s]=gazlar[secili];return secili+' oda sıcaklığında '+p+' bar basınçta '+(sivi?'sıvı ve buhar hâlinde':'gaz hâlinde')+' depolanır. [[K6 s. '+s+']]';}
   });
+
   const sicakliklar=['20 °C','36,6 °C','40 °C'];
   const izotermMetni=[
-    '52 barda sıvı ve buhar birlikte bulunur. [[K6 s. 226]] Hacim azalırken yoğuşma sürer ve basınç sabit kalır. [[K6 s. 226]]',
-    'Kitap kritik noktayı 36,6 °C ve 72 bar olarak işaretler. [[K6 s. 225]]',
-    'Kritik sıcaklığın üzerinde sıkıştırma basıncı yükseltir, sıvı faz oluşmaz. [[K6 s. 225]]'
+    '20 °C’de hacim azalırken 52 barlık platoda buhar yoğuşur. Tümü sıvılaşınca basınç hızla artar. [[K6 s. 226]]',
+    'Kritik nokta 36,6 °C ve 72 bardır. [[K6 s. 225]]',
+    '40 °C’de sıkıştırma sırasında basınç sürekli yükselir ve sıvı faz oluşmaz. [[K6 s. 225]]'
   ];
-  VIZ.fk13_izoterm = el => SEKIL.sahne(el,{
-    baslik:'Nitröz oksit izotermleri',vb:[360,244],vbDar:[360,244],secenek:sec('İzoterm',sicakliklar),
-    ciz:(S,t,{secili})=>{
-      const i=sicakliklar.indexOf(secili);
-      const yollar=['M83 40 Q86 84 92 134 H213 Q250 163 327 184','M83 38 C94 83 119 99 149 99 C182 99 193 145 327 179','M86 32 C105 66 165 116 327 167'];
-      let svg=S.ok([[53,202],[53,28]])+S.ok([[53,202],[336,202]])+S.t(56,18,'Basınç')+S.t(295,230,'Hacim',ortada);
-      svg += '<path d="'+yollar[i]+'" fill="none" stroke="'+S.renk('accent')+'" stroke-width="4"/>';
-      if(i<2){const y=i===0?134:99;svg += S.cizgi([[53,y],[i===0?92:149,y]],{renk:'muted',kesik:true}) + S.t(47,y-7,i===0?'52':'72',{a:'end'})+S.t(47,y+12,'bar',{a:'end'});}
-      return svg;
-    },metin:({secili})=>izotermMetni[sicakliklar.indexOf(secili)]
+  // Hacimler boyutsuz çizim koordinatlarıdır. Yalnız kaynakta verilen iki basınç işaretlidir.
+  function izoterm(i,v) {
+    if(i===0) return v<0.18 ? 52+38*(1-v/0.18)**2 : v<0.58 ? 52 : 52/(1+2.3*(v-0.58));
+    if(i===1) return v<0.33 ? 72+21*((0.33-v)/0.33)**3 : 72/(1+2.7*(v-0.33)**2);
+    return 96/(1+1.05*v*v+0.18*v);
+  }
+  VIZ.fk13_izoterm = el => SEKIL.grafik(el,{
+    baslik:'N₂O basınç–hacim diyagramı',vb:[550,285],vbDar:[360,272],
+    x:{min:0,max:1,ad:'Hacim → (nitel)'},y:{min:0,max:100,ad:'Basınç (bar)',adimlar:[52,72]},
+    secenek:sec('İzoterm',sicakliklar),
+    egriler:sicakliklar.map((ad,i)=>({f:v=>izoterm(i,v),kesik:true,renk:'muted',w:1.4,goster:p=>p.secili!==ad}))
+      .concat(sicakliklar.map((ad,i)=>({f:v=>izoterm(i,v),renk:'accent',goster:p=>p.secili===ad}))),
+    noktalar:p=>p.secili===sicakliklar[1]?[{x:.33,y:72,ad:'Kritik nokta'}]:[],
+    ek:(S,p,X,Y)=>p.secili===sicakliklar[0]?S.t(X(.38),Y(52)-10,'Sıvı + buhar',orta):'',
+    okuma:p=>izotermMetni[sicakliklar.indexOf(p.secili)]
   });
-  const evreler=['Sıvı fazla','Sıvı az','Son damla','Yalnız gaz'];
+  const evreler=['A · Sıvı fazla','B · Sıvı az','C · Son damla','D · Yalnız gaz'];
   VIZ.fk13_bosalma = el => SEKIL.sahne(el,{
-    baslik:'N₂O tüpü boşalırken',vb:[360,245],vbDar:[360,245],secenek:sec('Boşalma evresi',evreler),
+    baslik:'Sıvı düzeyi, manometre ve basınç eğrisi',vb:[360,239],vbDar:[360,239],hareket:true,
+    secenek:sec('Boşalma evresi',evreler),
     ciz:(S,t,{secili})=>{
-      const i=evreler.indexOf(secili), yukseklik=[70,25,4,0][i];
-      let svg=S.kutu(23,65,64,116,{r:14,dolgu:'basic-soft'}) + S.kutu(41,50,28,15);
-      if(yukseklik) svg+=S.kutu(27,176-yukseklik,56,yukseklik,{dolgu:'clin-soft',renk:'clin',r:3});
-      const basincY = x=> x<=225?76:174-98*Math.exp(-(x-225)/42);
-      const egri=Array.from({length:111},(_,k)=>{const x=117+2*k;return [x,basincY(x)];});
-      const x=[131,184,225,292][i];
-      return svg + S.t(118,40,'Basınç')+S.ok([[114,182],[114,48]])+S.ok([[114,182],[343,182]])+
-        S.cizgi(egri,{renk:'accent',w:3})+S.daire(x,basincY(x),6,{dolgu:'clin'})+S.t(300,210,'Zaman',ortada);
-    },metin:({secili})=>secili==='Yalnız gaz'?'Gaz çıkışı sürdükçe basınç üstel olarak düşer. [[K6 s. 228]]':'Sabit sıcaklıkta sıvı tükenene kadar buharın yenilenmesi basıncı platoda tutar. [[K6 s. 227–228]]'
+      const i=evreler.indexOf(secili), x=[142,192,239,302][i];
+      const basinc=x=>x<=239?1:Math.exp(-(x-239)/45);
+      const py=x=>177-92*basinc(x);
+      const egri=Array.from({length:108},(_,j)=>[129+2*j,py(129+2*j)]);
+      return tup(S,8,57,1,[64,27,3,0][i],t,[8,14,18,6][i])+boru(S,[ [55,70],[80,70],[80,48] ])+
+        kadran(S,80,41,21,basinc(x))+
+        S.ok([ [125,180],[125,43] ])+S.ok([ [125,180],[346,180] ])+S.t(130,33,'Basınç')+
+        S.cizgi(egri,{renk:'accent',w:3})+S.cizgi([ [239,85],[239,180] ],{renk:'muted',kesik:true,w:1})+
+        S.daire(x,py(x),5,{dolgu:'accent',renk:'paper'})+S.t(x,py(x)-11,'ABCD'[i],ortada)+S.t(295,207,'Zaman →',orta);
+    },
+    metin:({secili})=>secili===evreler[3]?'D durumunda sıvı tükenmiştir. Gaz çıkışı sürdükçe basınç üstel olarak azalır. [[K6 s. 228]]':'Sıvı buharlaştıkça çekilen buharın yerini alır. Sabit sıcaklıkta A’dan C’ye kadar gösterge aynı basıncı okur. [[K6 s. 227–228]]'
   });
   VIZ.fk13_manifold = el => SEKIL.sahne(el,{
-    baslik:'İki sıralı oksijen manifoldu',vb:[360,260],vbDar:[360,260],secenek:sec('Etkin sıranın durumu',['Besliyor','Basıncı düştü']),
+    baslik:'İki bankalı oksijen beslemesi',vb:[360,240],vbDar:[360,240],hareket:true,
+    secenek:sec('Etkin sıranın durumu',['Besliyor','Basıncı düştü']),
     ciz:(S,t,{secili})=>{
-      const yedek=secili==='Basıncı düştü';
-      let svg='';
-      [false,true].forEach((sira,i)=>{
-        const x=15+i*180,etkin=sira===yedek,renk=etkin?'accent':'muted';
-        svg+=S.kutu(x,20,150,52,{yazi:i?'Yedek sıra':'İlk sıra',renk,dolgu:etkin?'accent-soft':'paper'})+
-          S.ok([[x+75,73],[x+75,91],[180,91],[180,115]],{renk,kesik:!etkin,soluk:!etkin});
+      const etkin=secili==='Besliyor'?0:1;
+      let g='';
+      [0,1].forEach(i=>{
+        const sol=i?218:13, son=i?170:148;
+        for(let j=0;j<3;j++) {
+          const x=sol+40*j;
+          g+=tup(S,x,115,.52)+boru(S,[ [x+25,122],[x+31,122],[x+31,100] ]);
+        }
+        const hat=[ [sol+31,100],[sol+111,100] ];
+        const bag=[ [sol+71,100],[sol+71,73],[son,73] ];
+        g+=boru(S,hat)+boru(S,bag);
+        if(etkin===i) {
+          for(let j=0;j<3;j++) {
+            const x=sol+31+j*40;
+            g+=S.akis([ [x,121],[x,100],[sol+71,100] ],t,{renk:'accent',n:2,r:2.3});
+          }
+          g+=S.akis(bag,t,{renk:'accent',n:4,r:3});
+        }
+        g+=S.t(sol+62,212,i?'Yedek sıra':'İlk sıra',orta);
       });
-      return svg+S.kutu(71,119,218,48,{yazi:'Basınç düşürücü'})+S.ok([[180,168],[180,194]],{renk:'accent'})+
-        S.kutu(62,198,236,43,{yazi:'Merkezi hat · 4 bar',dolgu:'accent-soft'});
-    },metin:({secili})=>secili==='Besliyor'?'Dolu tüplerdeki 137 bar, hatta verilmeden önce 4 bara düşürülür. [[K6 s. 231–232]]':'Etkin tüp grubunun basıncı düştüğünde sistem otomatik olarak diğer gruba geçer. [[K6 s. 231]]'
+      const cikis=[ [160,65],[160,39],[310,39] ];
+      return g+boru(S,cikis)+S.akis(cikis,t,{n:5,r:3})+
+        yol(S,'M145 64H174V82H145ZM151 64V57Q160 47 168 57V64','clin-soft','clin')+
+        S.t(298,24,'Hat · 4 bar',orta)+S.t(163,133,['Basınç','düşürücü'],orta);
+    },
+    metin:({secili})=>secili==='Besliyor'?'İlk banka oksijen verir. Dolu tüpteki 137 bar basınç, merkezi hatta 4 bara düşürülür. [[K6 s. 231–232]]':'İlk bankada basınç düşünce yedek banka otomatik devreye girer ve aynı hattı besler. [[K6 s. 231–232]]'
   });
   const tr = value => value.toLocaleString('tr-TR',{maximumFractionDigits:4});
   VIZ.fk13_dayanim = el => SEKIL.grafik(el,{
@@ -116,31 +178,149 @@
     egriler:[{f:v=>842*v}],noktalar:p=>[{x:p.hacim,y:842*p.hacim}],
     okuma:p=>p.hacim.toLocaleString('tr-TR')+' L sıvı × 842 = '+(842*p.hacim).toLocaleString('tr-TR',{maximumFractionDigits:2})+' L gaz (STP). [[K6 s. 232]]'
   });
-  const yollar={
-    'Aspirat':['Aspirasyon ucu','Geniş lümenli hortum','Toplama rezervuarı'],
-    'Kaynağın korunması':['Rezervuardan çıkan gaz','Hat filtresi','Vakum kaynağı'],
-    'Gazın atılması':['Aspire edilen gaz','Bakteri filtresi','Atmosfer']
-  };
+  const vakumYollari=['Aspirat','Kaynağın korunması','Gazın atılması'];
   VIZ.fk13_vakum = el => SEKIL.sahne(el,{
-    baslik:'Aspirasyon yolları',vb:[360,235],vbDar:[360,235],secenek:sec('İzlenecek yol',Object.keys(yollar)),
-    ciz:(S,t,{secili})=>yollar[secili].map((ad,i)=>{
-      const y=10+i*77;
-      return (i?S.ok([[180,y-28],[180,y-4]],{renk:'accent'}):'')+S.kutu(46,y,268,48,{yazi:ad,dolgu:i===2?'accent-soft':'paper'});
-    }).join(''),
-    metin:({secili})=>({'Aspirat':'Düşük dirençli hortumdan geçen materyal rezervuarda toplanır.','Kaynağın korunması':'Hat filtresi aspirasyon kaynağını korur.','Gazın atılması':'Atmosfere verilen gaz için bakteri filtresi bulunur.'})[secili]+' [[K6 s. 234]]'
-  });
-  const koseler=['Yakıt','Oksitleyici','Tutuşturma'];
-  VIZ.fk13_yangin = el => SEKIL.sahne(el,{
-    baslik:'Yanma üçgeni ve korunma',vb:[360,206],vbDar:[360,206],secenek:sec('Köşe',koseler),
+    baslik:'Aspiratörün sıvı ve gaz yolları',vb:[360,234],vbDar:[360,234],hareket:true,
+    secenek:sec('İzlenecek yol',vakumYollari),
     ciz:(S,t,{secili})=>{
-      let svg=S.cizgi([[180,42],[83,157],[278,157],[180,42]],{renk:'muted',w:3});
-      [[180,42],[83,157],[278,157]].forEach(([x,y],i)=>{
-        svg+=S.kutu(x-70,y-20,140,40,{yazi:koseler[i],dolgu:secili===koseler[i]?'accent-soft':'paper',renk:secili===koseler[i]?'accent':'line'});
-      });return svg;
-    },metin:({secili})=>({
-      'Yakıt':'Cilt temizliğinde kullanılan alkolün buharı dar alanlarda birikebilir. [[K6 s. 236]]',
-      'Oksitleyici':'Kapalı devre, atık gaz tahliyesi ve havalandırma çevrede oksijen birikmesini azaltır. [[K6 s. 235–236]]',
-      'Tutuşturma':'Koter gibi sıcak nesneler, elektrik arkı ve statik boşalma tutuşturma kaynağı olabilir. [[K6 s. 236]]'
+      const aspirat=[ [16,90],[34,76],[69,76],[83,90],[83,128],[83,160] ];
+      const emme=[ [118,123],[118,78],[170,78],[219,78],[219,105],[246,105] ];
+      const egzoz=[ [280,105],[303,105],[303,70],[344,70] ];
+      const filtre=(x,y)=>konum(x,y,1,yol(S,'M-14 -4L-8 -10H8L14 -4V4L8 10H-8L-14 4Z','paper','clin')+
+        yol(S,'M-6 6L-3 -6L0 6L3 -6L6 6','none','clin',1.3));
+      let g=yol(S,'M67 111H135L132 180Q132 191 122 191H79Q69 191 69 180Z','basic-soft')+
+        yol(S,'M71 161Q88 157 103 161T132 161L130 181Q129 188 122 188H80Q72 188 72 181Z','clin-soft','clin',1)+
+        boru(S,aspirat.slice(0,5))+boru(S,emme)+boru(S,egzoz)+
+        yol(S,'M65 107H137V116H65Z','muted')+
+        yol(S,'M237 91Q243 82 260 82Q283 82 287 103V126H237Z','basic-soft')+
+        S.daire(261,105,13,{renk:'basic',dolgu:'paper'})+
+        yol(S,'M253 109Q251 97 261 96Q274 98 268 109Q260 117 257 106Q256 101 262 101','none','basic')+
+        boru(S,[ [219,79],[219,59] ])+kadran(S,219,44,18,.32)+filtre(174,78)+filtre(303,82);
+      const i=vakumYollari.indexOf(secili);
+      g+=S.akis([aspirat,emme,egzoz][i],t,{renk:i?'basic':'clin',r:3.2,n:5});
+      return g+S.t(32,61,'Uç',orta)+S.t(99,216,'Rezervuar',orta)+
+        S.t(164,111,['Hat','filtresi'],orta)+S.t(260,153,'Pompa',orta)+S.t(304,39,['Bakteri','filtresi'],orta);
+    },
+    metin:({secili})=>({
+      'Aspirat':'Geniş lümenli hortum aspiratı toplama kabına taşır. [[K6 s. 234]]',
+      'Kaynağın korunması':'Rezervuarın üstünden çekilen gaz hat filtresinden geçer. Bu filtre vakum kaynağını korur. [[K6 s. 234]]',
+      'Gazın atılması':'Pompadan atmosfere verilen gaz bakteri filtresinden geçer. [[K6 s. 234]]'
     })[secili]
   });
+
+  const koseler=['Üçü birlikte','Yakıtı kaldır','Oksitleyiciyi kaldır','Tutuşturmayı kaldır'];
+  VIZ.fk13_yangin = el => SEKIL.sahne(el,{
+    baslik:'Yanma için gerekli üç öğe',vb:[360,246],vbDar:[360,246],hareket:true,
+    secenek:sec('Koşul',koseler),
+    ciz:(S,t,{secili})=>{
+      const eksik=koseler.indexOf(secili)-1;
+      const xy=[ [180,48],[76,176],[284,176] ];
+      const simgeler=[
+        yol(S,'M-7 -20H7V-10L12 -6V14Q12 18 8 18H-8Q-12 18 -12 14V-6L-7 -10ZM-8 -24H8V-20H-8Z','clin-soft','clin')+
+          yol(S,'M-9 1Q-4 -2 2 1T9 1V14H-9Z','clin','clin',1),
+        S.daire(-6,-2,11,{dolgu:'basic-soft',renk:'basic'})+S.daire(9,4,11,{dolgu:'basic-soft',renk:'basic'}),
+        yol(S,'M-21 13L-8 -2L12 -19Q17 -21 21 -15L5 2L-5 7Z','paper','warn')+
+          yol(S,'M-23 14L-28 17M-25 9L-30 8M-19 17L-20 22','none','warn')
+      ];
+      let g='';
+      for(let i=0;i<3;i++) {
+        const j=(i+1)%3;
+        g+=S.cizgi([xy[i],xy[j]],{renk:'muted',kesik:eksik===i||eksik===j,soluk:eksik===i||eksik===j});
+      }
+      xy.forEach(([x,y],i)=>{
+        g+=konum(x,y,1,S.daire(0,0,31,{dolgu:'paper',renk:eksik===i?'muted':['clin','basic','warn'][i]})+simgeler[i]+
+          (eksik===i?yol(S,'M-22 22L22 -22','none','ink',3):''));
+      });
+      if(eksik<0) {
+        const h=5*Math.sin(4*t);
+        g+=konum(180,144,1,yol(S,`M0 13C-24 11 -22 -5 -11 -18Q-12 -8 -6 -9Q1 -17 0 ${-32+h}Q16 -21 13 -9Q21 -12 19 -16Q27 5 10 12Z`,'warn-soft','warn')+
+          yol(S,'M0 10Q-7 5 -4 -1Q1 -5 3 -13Q15 3 5 10Z','warn','warn'));
+      }
+      return g+S.t(232,47,'Yakıt')+S.t(78,230,'Oksitleyici',orta)+S.t(277,230,'Tutuşturma',orta);
+    },
+    metin:({secili})=>[
+      'Yanmanın sürmesi için yakıt, oksitleyici ve tutuşturma kaynağı birlikte bulunmalıdır. [[K6 s. 235]]',
+      'Yakıt köşesi kaldırıldı. Cilt temizliğinde kullanılan alkolün buharı kapalı alanlarda birikebilir. [[K6 s. 236]]',
+      'Oksitleyici köşesi kaldırıldı. Kapalı devre, atık gaz tahliyesi ve havalandırma çevrede oksijen birikmesini azaltır. [[K6 s. 235–236]]',
+      'Tutuşturma köşesi kaldırıldı. Koter, elektrik arkı ve statik boşalma tutuşturma kaynağı olabilir. [[K6 s. 236]]'
+    ][koseler.indexOf(secili)]
+  });
+
+  VIZ.fk13_regulator3b = el => {
+    let yedekAlan, giris=137;
+    const altBasinc=137/2;
+    // Aynı kaydırıcı WebGL bulunmadığında kesiti de günceller.
+    function yedegiCiz() {
+      if(!yedekAlan) return;
+      const S=SEKIL.yardim(true), aciklik=(137-giris)/(137-altBasinc), dy=8*aciklik;
+      const govde=yol(S,'M134 133V79Q134 57 155 54H213Q234 57 234 79V157H134Z','basic-soft')+
+        yol(S,'M139 135H176L182 141L189 135H230M182 135V111','none','muted',4)+
+        yol(S,`M136 103Q161 101 182 ${106+dy}Q207 102 232 103M182 ${106+dy}V${138+dy}M174 ${146+dy}L182 ${138+dy}L190 ${146+dy}Z`,'clin-soft','clin',3)+
+        yol(S,`M182 58L169 64L195 70L169 76L195 83L169 90L194 96L182 ${104+dy}`,'none','ink',2);
+      yedekAlan.innerHTML='<svg viewBox="0 0 360 218" role="img" aria-label="Regülatör kesitinde yay, diyafram ve valf">'+
+        tup(S,9,47,.96)+boru(S,[ [55,60],[94,60],[94,149],[134,149] ])+boru(S,[ [232,120],[324,120] ])+
+        govde+S.t(32,207,tr(giris)+' bar')+S.t(291,146,'4 bar',orta)+S.t(248,72,'Yay')+S.t(248,99,'Diyafram')+S.t(166,185,'Valf',orta)+'</svg>';
+    }
+    return SEKIL.uc(el,{
+      baslik:'Oksijen tüpü ve basınç regülatörü kesiti',gorus:{target:[0,.66,0],dist:3.25,theta:.06,phi:1.42,fitAspect:1.24},
+      param:[{id:'giris',ad:'Tüp basıncı',min:altBasinc,max:137,adim:.5,deger:137,birim:'bar'}],
+      kur(K,G,A) {
+        const {THREE:T,MAT,put,std,lathe,cylG}=K;
+        const pirinc=std(0xBA9354,.45,.45), diyaframRenk=std(0x237884,.54), valfRenk=std(0xD48238,.45);
+        const silindir=(x,y,r1,r2,h,mat,rz=0)=>put(G,new T.Mesh(cylG(r1,r2,h,48),mat),x,y,0,0,0,rz);
+        // Tüpün bombeli omzu, boyun valfi ve regülatöre giden rijit giriş.
+        put(G,lathe([ [.01,.02],[.18,.02],[.215,.06],[.22,.12],[.22,.72] ],MAT.dark),-.53,0,0);
+        put(G,lathe([ [.22,.72],[.219,.77],[.20,.82],[.16,.87],[.07,.90],[.055,.93],[.055,.97] ],MAT.o2),-.53,0,0);
+        silindir(-.53,1,.066,.066,.10,pirinc);
+        silindir(-.53,1.08,.027,.027,.07,MAT.chrome);
+        silindir(-.53,1.13,.092,.092,.035,MAT.dark);
+        function hat(pts,r,mat) {
+          const egri=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));
+          return put(G,new T.Mesh(new T.TubeGeometry(egri,64,r,12,false),mat));
+        }
+        hat([ [-.48,1,0],[-.31,1,0],[-.22,.91,0],[-.22,.53,0],[-.13,.48,0],[.045,.48,0] ],.031,pirinc);
+        const cx=.28;
+        const cidar=MAT.shell2.clone(); cidar.side=T.DoubleSide;
+        // Arka yarı ve iki kesit kenarı açık ön yüzden mekanizmayı görünür kılar.
+        const profil=[ [.005,.37],[.21,.37],[.242,.40],[.242,1.04],[.21,1.10],[.09,1.13],[.01,1.13] ];
+        put(G,new T.Mesh(new T.LatheGeometry(profil.map(v=>new T.Vector2(...v)),56,Math.PI/2,Math.PI),cidar),cx,0,0);
+        for(const yon of [-1,1]) hat(profil.map(([r,y])=>[cx+yon*r,y,0]),.009,MAT.metal);
+        silindir(cx,1.14,.078,.078,.045,MAT.dark);
+        hat([ [cx+.23,.67,0],[cx+.39,.67,0],[cx+.53,.67,0] ],.037,MAT.chrome);
+        silindir(cx+.47,.67,.055,.055,.07,pirinc,Math.PI/2);
+        // Sabit valf yuvası ortada açıktır. Konik tapa alçaldıkça giriş aralığı genişler.
+        const halka=new T.RingGeometry(.055,.235,64,1,0,Math.PI);
+        const yuva=put(G,new T.Mesh(halka,cidar),cx,.55,0,-Math.PI/2);
+        yuva.material.side=T.DoubleSide;
+        const tapa=silindir(cx,.525,.016,.072,.065,valfRenk);
+        const mil=silindir(cx,.65,.014,.014,.25,MAT.chrome);
+        const zar=silindir(cx,.783,.235,.235,.018,diyaframRenk);
+        const pul=silindir(cx,.799,.098,.098,.022,MAT.dark);
+        const tur=5;
+        const yay=hat(Array.from({length:101},(_,i)=>{
+          const a=2*Math.PI*tur*i/100;
+          return [.075*Math.cos(a),.28*i/100,.075*Math.sin(a)];
+        }),.011,pirinc);
+        yay.position.set(cx,.81,0);
+        // Hareket çizim ölçeğindedir. Akım renkleri yüksek ve düşük basınç taraflarını ayırır.
+        const akisYolu=new T.CatmullRomCurve3([ [-.46,1,.002],[-.31,1,.002],[-.22,.91,.002],[-.22,.53,.002],
+          [-.13,.48,.002],[cx-.05,.48,.002],[cx+.046,.52,.002],[cx+.04,.58,.002],[cx+.10,.65,.002],[cx+.24,.67,.002],[cx+.53,.67,.002] ].map(p=>new T.Vector3(...p)));
+        const parcaciklar=Array.from({length:9},()=>put(G,new T.Mesh(new T.SphereGeometry(.013,12,8),diyaframRenk)));
+        const gEt=A.etiket('',[-.53,.55,.22]);
+        A.etiket('4 bar',[cx+.49,.76,0]);
+        return {upd(dt,t,p){
+          const d=.045*(137-p.giris)/(137-altBasinc);
+          tapa.position.y=.525-d; mil.position.y=.65-d; zar.position.y=.783-d; pul.position.y=.799-d;
+          yay.position.y=.81-d; yay.scale.y=1+d/.28;
+          gEt.el.textContent=tr(p.giris)+' bar';
+          parcaciklar.forEach((m,i)=>m.position.copy(akisYolu.getPointAt((i/parcaciklar.length+t*.18)%1)));
+        }};
+      },
+      metin:p=>{
+        giris=p.giris; yedegiCiz();
+        return 'Giriş '+tr(giris)+' bar, hat 4 bar. [[K6 s. 231–232]] Altın renkli yayın altındaki turkuaz diyafram çıkış basıncını algılar. Çıkış basıncı düşünce turuncu valfin açıklığı artar, hedefe dönünce daralır. [[K6 s. 107]] Kaydırıcının alt sınırı yalnız gösterim içindir.';
+      },
+      yedek:alan=>{yedekAlan=alan; yedegiCiz();}
+    });
+  };
 })();

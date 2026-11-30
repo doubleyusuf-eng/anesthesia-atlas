@@ -4,6 +4,5 @@
 [id^="fk06a-"] .viz, [id^="fk06a-"] .card { margin-block: 1rem; }
 [id^="fk06a-"] .sk-svg { max-height: 22rem; }
 @media (max-width: 560px) {
-  [id^="fk06a-"] .sk-cz-p text { font-size: 42px !important; }
   [id^="fk06a-"] .sk-t { font-size: 16px; }
 }
