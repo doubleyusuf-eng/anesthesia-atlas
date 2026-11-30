@@ -1,144 +1,140 @@
-/* Heparinler, protamin ve varfarin · K3, Türkçe çalışma çevirisi, s. 376–380. */
+/* K3, s. 376–380. Molekül yüzeyleri ve zincir uzunlukları şematiktir. */
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const secim = (ad, adlar) => ({
-    id: 'secili', ad, liste: adlar.map(d => ({ d, ad: d })),
+  const group = (x, y, svg) => `<g transform="translate(${x} ${y})">${svg}</g>`;
+  const path = (S, d, stroke, fill = 'none', width = 2) =>
+    `<path d="${d}" fill="${S.renk(fill)}" stroke="${S.renk(stroke)}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const label = (S, x, y, value, color = 'ink') => S.t(x, y, value, { a: 'middle', c: 'b', renk: color });
+  const choice = (ad, items) => ({ id: 'mode', ad, liste: items.map(d => ({ d, ad: d })) });
+  const progress = t => Math.min(1, Math.max(0, (t - 0.35) / 3.5));
+
+  // Glikozidik bağlarla birleşen halkalar ve dışa uzanan sülfat yan grupları.
+  function heparin(S, x, y, rings) {
+    let svg = '';
+    for (let i = 0; i < rings; i++) {
+      const dy = Math.sin(i * 0.8) * 4;
+      let unit = path(S, 'M-7 -2 L-3 -8 L5 -7 L9 0 L4 7 L-4 6 Z', 'clin', 'clin-soft');
+      if (i + 1 < rings) unit += path(S, 'M8 1 l6 3 5 -4', 'clin');
+      unit += path(S, i % 2 ? 'M4 7 l3 6 4 1' : 'M-3 -8 l-4 -5 -4 0', 'clin', 'none', 1.5);
+      svg += group(i * 24, dy, unit);
+    }
+    return group(x, y, svg);
+  }
+
+  const surfaces = {
+    at: ['basic', 'M-42 9 C-47 -6 -37 -19 -25 -18 C-20 -34 -4 -36 6 -25 Q17 -19 21 -23 C33 -28 39 -15 33 -6 Q26 2 38 9 C48 21 34 32 22 28 Q14 38 1 31 C-15 37 -22 27 -23 23 Q-40 28 -42 9Z',
+      'M-32 6 Q-33 -8 -23 -8 Q-12 -7 -12 -17 M-15 19 Q-5 8 5 17 T25 18 M0 -15 Q13 -10 18 -15'],
+    thrombin: ['accent', 'M-28 -6 Q-32 -23 -17 -25 Q-7 -33 3 -23 C19 -31 31 -16 25 -6 Q38 3 28 14 Q28 27 13 24 C0 33 -11 20 -17 18 Q-33 18 -27 6 L-19 1 Z',
+      'M-17 -15 Q-8 -21 0 -13 T15 -13 M-9 10 Q1 2 10 12 L18 10'],
+    xa: ['ok', 'M-29 -7 Q-34 -19 -18 -23 Q-7 -32 2 -20 L12 -24 Q28 -22 23 -9 C38 -6 36 9 23 13 Q20 28 8 21 Q-6 32 -15 19 Q-29 21 -28 9 L-19 2 Z',
+      'M-20 -13 Q-11 -20 -5 -11 T10 -11 M-10 12 Q-2 6 5 12 T18 10'],
+  };
+  function protein(S, x, y, type) {
+    const [color, outline, folds] = surfaces[type];
+    return group(x, y, path(S, outline, color, color + '-soft') + path(S, folds, color, 'none', 1.6));
+  }
+
+  // Aynı ölçekte iki görünüm. Telefonda yukarıdan aşağıya okunur.
+  function pair(S, first, second) {
+    return S.dar
+      ? group(20, 0, first) + S.cizgi([ [20, 171], [340, 171] ], { renk: 'line', w: 1 }) + group(20, 179, second)
+      : group(5, 4, first) + S.cizgi([ [320, 14], [320, 165] ], { renk: 'line', w: 1 }) + group(335, 4, second);
+  }
+  const paired = { vb: [640, 179], vbDar: [360, 352], hareket: true, sure: 6 };
+
+  function binding(S, heading, target, rings, approach, outcome) {
+    const x = 215 - 56 * approach;
+    return label(S, 150, 24, heading)
+      + heparin(S, 46, 124, rings)
+      + protein(S, 102, 95, 'at') + protein(S, x, 89 - 17 * (1 - approach), target)
+      + label(S, 100, 55, 'AT-III', 'basic')
+      + label(S, x + 12, 45, target === 'xa' ? 'Xa' : 'IIa', target === 'xa' ? 'ok' : 'accent')
+      + label(S, 150, 157, outcome);
+  }
+  VIZ.a24b_ufh = el => SEKIL.sahne(el, {
+    ...paired, baslik: 'Heparin üzerinde antitrombin ve trombinin birleşmesi',
+    ciz: (S, t) => pair(S,
+      binding(S, 'Bağlanma öncesi', 'thrombin', 9, 0, 'Uzun heparin zinciri'),
+      binding(S, 'Kompleks oluşumu', 'thrombin', 9, progress(t), 'İnaktif AT-III–trombin')),
+    metin: () => 'Uzun heparin zinciri antitrombin III ile trombinin (IIa) birleşmesini kolaylaştırır. İnaktif kompleks 1000 kat daha hızlı oluşur. [[K3 s. 376]]',
   });
 
-  const ufhVeri = {
-    'Etki & Kinetik': {
-      renk: 'basic',
-      k1: S => S.dar
-        ? ['Mukopolisakkarit · 5000–25.000 Da', 'AT-III–trombin hızını 1000× ↑', 'Düşük: FXa · Yüksek: IXa/XIa/XIIa']
-        : ['Mukopolisakkarit (5–25 bin Da) · Ünite/mL (oral etkisiz)', 'AT-III–trombin hızını 1000× ↑ · Düşük FXa, yüksek IXa/XIa/XIIa'],
-      k2: S => S.dar
-        ? ['KBB & plasenta GEÇMEZ (SC/İV)', 'Hepatik heparinaz → idrar', 'Hipotermide (KPB) klirens ↓']
-        : ['KBB/plasenta geçmez · Hepatik heparinazla yıkılıp idrarla', 'Hipotermide (KPB) klirens azalır · Protaminle geri çevrilir'],
-      metin: 'Fraksiyone olmayan heparin antitrombin III–trombin kompleks oluşumunu bin kat hızlandırır, KBB ve plasentayı geçmez ve KPB hipotermisinde klirensi azalır. [[K3 s. 376–377]]',
+  VIZ.a24b_lmwh = el => SEKIL.sahne(el, {
+    ...paired, baslik: 'UFH ve LMWH zincirlerinde faktör Xa ve trombin inhibisyonu',
+    secenek: choice('Hedef', ['Faktör Xa', 'Trombin']),
+    ciz: (S, t, { mode }) => {
+      const xa = mode === 'Faktör Xa', target = xa ? 'xa' : 'thrombin', u = progress(t);
+      return pair(S,
+        binding(S, 'UFH', target, 9, u, xa ? 'Xa inhibisyonu' : 'Trombinle kompleks'),
+        binding(S, 'LMWH', target, 4, xa ? u : u * 0.35, xa ? 'Xa etkisi baskın' : 'Kompleks desteği daha az'));
     },
-    'HIT Tip I / II & Yan Etkiler': {
-      renk: 'crit',
-      k1: S => S.dar
-        ? ['HIT I (≤4 g): non-immün, düzelir', 'HIT Tip II (4–14 g): PF4 + IgG', 'Yarısında ciddi tromboz · %20 arteriyel']
-        : ['HIT Tip I (≤4 gün): non-immün, kesilmeden düzelir', 'HIT Tip II (4–14 g, UFH/LMWH): PF4–IgG → %50 ciddi tromboz'],
-      k2: S => S.dar
-        ? ['Kanama · Hızlı İV hipotansiyon', 'Hiperkalemi (aldosteron inh. olab.)', 'DM & KBY yatkın · Osteoporoz']
-        : ['Kanama · Hızlı İV hipotansiyon · Osteoporoz / alopesi', 'Hiperkalemi (LMWH dahil; DM/KBY yatkın, tedavi süresiyle artar)'],
-      metin: 'HIT tip II, UFH veya LMWH sonrası 4–14. günlerde PF4–IgG kompleksiyle ağır venöz/arteriyel tromboz oluşturur; heparinler ayrıca hiperkalemi yapabilir. [[K3 s. 377]]',
-    },
-  };
-  VIZ.a24b_ufh = (el) => SEKIL.sahne(el, {
-    baslik: 'Fraksiyone olmayan heparin (UFH): mekanizma, kinetik ve HIT',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Başlık', Object.keys(ufhVeri)),
-    metin: p => ufhVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = ufhVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin: ({ mode }) => mode === 'Faktör Xa'
+      ? 'Heparinin parçalanmasıyla oluşan kısa zincirler antitrombin üzerinden faktör Xa inhibisyonunda daha etkilidir. [[K3 s. 377–378]]'
+      : 'Kısa zincirler antitrombin–trombin kompleksinin oluşumunu UFH kadar desteklemez. [[K3 s. 378]]',
   });
 
-  const lmwhVeri = {
-    'LMWH Avantajları': {
-      renk: 'ok',
-      k1: S => S.dar
-        ? ['Enoksaparin, dalteparin, tinzaparin', 'Depolimerizasyon · 2000–8000 Da', 'Majör ortopedide PE’de UFH’ye üstün']
-        : ['Enoksaparin, dalteparin, tinzaparin (2000–8000 Da)', 'Majör ortopedik cerrahide ölümcül PE’de UFH’ye üstün'],
-      k2: S => S.dar
-        ? ['1×/gün · vWF/trombosit/HIT/izlem ↓', 'FXa’da daha etkili · AT–trombinde az', 'Protamin tam geri çevirmede yetersiz']
-        : ['Uzun t½ (1×/gün) · vWF/trombosit/HIT/izlem ↓ · FXa baskın', 'Protamin LMWH etkisini geri çevirmede tam etkili değildir'],
-      metin: 'LMWH’ler FXa inhibisyonunda UFH’den daha etkilidir, günde tek doz verilir ve HIT riski daha düşüktür; ancak protamin etkilerini tam geri çevirmez. [[K3 s. 377–378]]',
+  function protamine(S, x, y) {
+    const ribbon = 'M-47 8 C-60 -9 -37 -24 -26 -13 S-30 17 -16 17 S-16 -17 1 -17 S0 13 17 14 S23 -14 37 -11 Q48 -10 49 -1';
+    return group(x, y, path(S, ribbon, 'accent', 'none', 10) + path(S, ribbon, 'accent-soft', 'none', 5));
+  }
+  function charges(S, x, y, sign, color) {
+    return [-35, 0, 35].map(offset => label(S, x + offset, y, sign, color)).join('');
+  }
+  VIZ.a24b_protamin = el => SEKIL.sahne(el, {
+    ...paired, baslik: 'Pozitif protamin ile negatif heparinin bağlanması',
+    ciz: (S, t) => {
+      const u = progress(t);
+      function state(heading, fraction, foot) {
+        const y = 65 + 42 * fraction;
+        return label(S, 150, 24, heading) + heparin(S, 66, 118, 8)
+          + charges(S, 150, 140, '−', 'clin') + protamine(S, 150, y)
+          + charges(S, 150, y - 16, '+', 'accent') + label(S, 150, 162, foot);
+      }
+      return pair(S, state('Serbest moleküller', 0, 'Protamin (+) · Heparin (−)'), state('Nötralizasyon', 0.45 + 0.55 * u, u === 1 ? 'İnaktif kompleks' : 'Zıt yükler yakınlaşır'));
     },
-    'İzlem: APTT vs Anti-Xa': {
-      renk: 'basic',
-      k1: S => S.dar
-        ? ['UFH → APTT ile izlenir (28–35 sn)', 'İntrinsik (VIII, IX, XI, XII) + ortak', 'Sitrat + fosfolipit + kaolin + Ca²⁺']
-        : ['UFH → APTT (VIII, IX, XI, XII + ortak; 28–35 sn)', 'Sitratlı kana fosfolipit, yüzey aktivatörü (kaolin) ve Ca²⁺ eklenir'],
-      k2: S => S.dar
-        ? ['LMWH: başlıca FXa → APTT değişmez', 'Gerekirse uzman laboratuvarda', 'anti-Xa aktivitesi ölçülebilir']
-        : ['LMWH başlıca FXa’yı inhibe ettiğinden APTT değişmez', 'Anti-Xa aktivitesi uzmanlaşmış laboratuvarlarda ölçülebilir'],
-      metin: 'UFH intrinsik ve ortak yolu ölçen APTT (normal ~28–35 sn) ile izlenirken, LMWH’de APTT değişmez ve gerekirse anti-Xa aktivitesi ölçülür. [[K3 s. 378]]',
-    },
-  };
-  VIZ.a24b_lmwh = (el) => SEKIL.sahne(el, {
-    baslik: 'Düşük molekül ağırlıklı heparinler (LMWH) ve izlem',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Görünüm', Object.keys(lmwhVeri)),
-    metin: p => lmwhVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = lmwhVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin: () => 'Bazik protamin anyonik heparine bağlanır. Retiküloendotelyal sistem oluşan inaktif kompleksi temizler. [[K3 s. 378]]',
   });
 
-  const protVeri = {
-    Nötralizasyon: {
-      renk: 'accent',
-      k1: S => S.dar
-        ? ['Balık sperminden bazik protein', 'Bazı insülin formlarında da bulunur', 'Pozitif yükle inaktif kompleks → RES']
-        : ['Balık sperminden bazik protein (bazı insülin formlarında var)', 'Pozitif yüküyle heparini bağlar → RES’te temizlenen inaktif'],
-      k2: S => S.dar
-        ? ['İntravenöz uygulanır:', '1 mg protamin = 100 i.u. heparin', 'Fazla miktarda antikoagülan etkili']
-        : ['İV 1 mg protamin, 100 i.u. heparinin etkisini geri çevirir', 'Fazla miktarda verildiğinde bir miktar antikoagülan etki gösterir'],
-      metin: 'Protamin pozitif yüküyle heparini bağlayarak inaktif kompleks oluşturur; 1 mg İV protamin 100 i.u. heparini nötralize eder. [[K3 s. 378]]',
+  // K vitamini çekirdeği ve hidrofobik kuyruğu, döngünün iki redoks durumu.
+  function vitamin(S, x, y, oxidized) {
+    const color = oxidized ? 'accent' : 'basic';
+    const core = 'M-33 -8 L-20 -15 -7 -8 -7 8 -20 15 -33 8 Z M-7 -8 L6 -15 19 -8 19 8 6 15 -7 8';
+    const side = 'M19 8 l9 5 8 -5 7 4 M19 -8 l6 -7 M-29 -6 v12 M-20 -11 l8 5 M-20 11 l8 -5';
+    const redox = oxidized
+      ? 'M5 -15 v-7 M8 -15 v-7 M5 15 v7 M8 15 v7 M19 -8 l10 8 -10 8'
+      : 'M6 -15 v-7 M6 15 v7 M16 -6 v12';
+    const atom = (x, y, symbol) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="11" font-weight="bold" fill="${S.renk(color)}" stroke="${S.renk('bg')}" stroke-width="2" paint-order="stroke">${symbol}</text>`;
+    const oxygen = oxidized ? 'O' : 'OH';
+    return group(x, y, path(S, core, color, color + '-soft') + path(S, side, color) + path(S, redox, color)
+      + atom(6, -23, oxygen) + atom(6, 31, oxygen) + (oxidized ? atom(30, 4, 'O') : ''));
+  }
+  VIZ.a24b_varfarin = el => SEKIL.sahne(el, {
+    vb: [640, 250], vbDar: [360, 260], hareket: true, sure: 6,
+    baslik: 'K vitamini döngüsünde varfarinin engellediği indirgenme basamağı',
+    secenek: choice('Karaciğerde', ['Varfarin var', 'Varfarin yok']),
+    ciz: (S, t, { mode }) => {
+      const block = mode === 'Varfarin var', mid = S.w / 2, r = S.dar ? 104 : 151;
+      const left = mid - r, right = mid + r;
+      const arc = (top, u) => {
+        const angle = Math.PI * (top ? 1 - u : u);
+        return [mid + r * Math.cos(angle), 130 + (top ? -60 : 64) * Math.sin(angle)];
+      };
+      function route(top, end, color) {
+        const points = Array.from({ length: 31 }, (_, i) => arc(top, 0.18 + (end - 0.18) * i / 30));
+        return S.ok(points, { renk: color }) + S.akis(points, t, { renk: color, n: 2, hiz: 0.25, r: 4 });
+      }
+      return label(S, mid, 22, 'II, VII, IX ve X öncülleri')
+        + label(S, mid, 45, 'γ-karboksilasyon', 'basic')
+        + route(true, 0.82, 'basic') + route(false, block ? 0.46 : 0.82, block ? 'accent' : 'basic')
+        + vitamin(S, left, 131, false) + vitamin(S, right, 131, true)
+        + label(S, left, 201, 'İndirgenmiş K') + label(S, right, 201, 'K epoksit')
+        + (block ? path(S, `M${mid} 184 v21`, 'crit', 'none', 5) : '')
+        + label(S, mid, 220, 'VKORC1')
+        + label(S, mid, 243, block ? 'Varfarin geri dönüşü engeller' : 'İndirgenmiş K yenilenir', block ? 'crit' : 'basic');
     },
-    'Yan Etkiler': {
-      renk: 'crit',
-      k1: S => S.dar
-        ? ['Hızlı İV → hipotansiyon (histamin)', 'Pulmoner HT (kompleman + TXA₂)', 'Dispne · Bradikardi · Kızarma']
-        : ['Hızlı İV: hipotansiyon (histamin) & pulmoner HT (kompleman/TXA₂)', 'Dispne, bradikardi ve kızarma gelişebilir'],
-      k2: S => S.dar
-        ? ['Alerji riski artmış olabilir:', '• Protaminli insülin kullanmışlar', '• Balık alerjisi olan hastalar']
-        : ['Protaminli insülin/balık alerjisinde risk artmış olabilir', 'Aşırı dozda kendisi hafif antikoagülan etki gösterir'],
-      metin: 'Hızlı İV protamin histamin aracılı hipotansiyon ile kompleman/TXA₂ aracılı pulmoner hipertansiyon yapabilir; balık alerjisi ve protaminli insülin öyküsünde risk artmış olabilir. [[K3 s. 378]]',
-    },
-  };
-  VIZ.a24b_protamin = (el) => SEKIL.sahne(el, {
-    baslik: 'Protamin: heparin nötralizasyonu ve yan etkiler',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Odak', Object.keys(protVeri)),
-    metin: p => protVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = protVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
-  });
-
-  const varfVeri = {
-    'Etki & VKORC1 / CYP2C9': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['Faktör II, VII, IX, X sentezi ↓', 'İndirgenmiş K vit. geri dönüşünü ↓', 'Tam etki 72 saate kadar · >%95 prot.']
-        : ['II, VII, IX, X γ-karboksilasyonunu / K vit. dönüşünü önler', 'Dolaşımdaki faktörler kalır → tam etki 72 sa · >%95 prot.'],
-      k2: S => S.dar
-        ? ['VKORC1 ↓ → kanama duyarlılığı ↑', 'CYP2C9 (S-varfarin) ↓ → etki ↑', 'Teratojen · Spinal/epidural YASAK']
-        : ['VKORC1 & CYP2C9 (S-varfarin) varyantı kanamayı artırır', 'Teratojen (en çok 1. trim.) · 3. trim. fetal kanama · Nöroaksiyel YASAK'],
-      metin: 'Varfarin K vitaminine bağımlı faktörlerin (II, VII, IX, X) sentezini inhibe ettiğinden tam etkisi 72 saate kadar sürer; VKORC1 ve CYP2C9 varyantları kanamayı artırır. [[K3 s. 379–380]]',
-    },
-    'Etkileşimler, Geri Çevirme & INR': {
-      renk: 'crit',
-      k1: S => S.dar
-        ? ['Güçlendirir: NSAİİ, alkol, sipro.,', 'eritro., met., kolestiramin', 'Zayıflatır: barbitürat, rif., karb.']
-        : ['Güçlendirir: NSAİİ, alkol, eritro., met., kolestiramin', 'Antagonize eder (ind.): barbitürat, rifampisin, karbamazepin'],
-      k2: S => S.dar
-        ? ['TDP hızlı · 1 mg K vit. yavaş', '10 mg K vit.: günlerce etki önler', 'PT 10–14 sn · Hedef INR 2,0–4,5']
-        : ['Geri çevirme: TDP (hızlı), 1 mg K vit. (yavaş), 10 mg (önler)', 'PT (VII + ortak; 10–14 sn) → Hedef INR 2,0–4,5'],
-      metin: 'Varfarin TDP ile hızlı, 1 mg K vitaminiyle yavaş geri çevrilir (10 mg birkaç gün antikoagülasyonu önler); PT üzerinden hesaplanan INR hedefi 2,0–4,5 arasıdır. [[K3 s. 379–380]]',
-    },
-  };
-  VIZ.a24b_varfarin = (el) => SEKIL.sahne(el, {
-    baslik: 'Varfarin: K vitamini döngüsü, etkileşimler ve INR izlemi',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Konu', Object.keys(varfVeri)),
-    metin: p => varfVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = varfVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin: ({ mode }) => mode === 'Varfarin var'
+      ? 'Varfarin indirgenmiş K vitamininin yenilenmesini engeller. Dolaşımdaki faktörler etkilenmediği için tam etki 72 saate kadar gecikebilir. [[K3 s. 379–380]]'
+      : 'Öncüllerin γ-karboksilasyonu sırasında indirgenmiş K vitamini oksitlenir. Epoksit redüktaz, vitaminin yeniden kullanılmasını sağlar. [[K3 s. 379–380]]',
   });
 })();

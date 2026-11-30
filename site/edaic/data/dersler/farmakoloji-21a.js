@@ -46,7 +46,6 @@ SAYFALAR['dersler/farmakoloji/21a'] = {
 <section class="wrap blk ders-sec" id="a21a-kompartiman">
   <h2>Vücut sıvı kompartımanları ve günlük gereksinimler</h2>
   <p class="intro">Toplam vücut suyu vücut ağırlığının yaklaşık %60’ını (75 kg erkekte 45 L) oluşturur; %66’sı intraselüler (30 L), %33’ü ekstraselülerdir (15 L). [[K3 s. 313]]</p>
-  <div class="viz"><div class="viz-head"><h3>Vücut sıvı kompartımanları ve günlük gereksinimler</h3></div><div data-viz="a21a_kompartiman"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Hacimler, elektrolitler ve günlük gereksinimler kitaptan. [[K3 s. 313]] [[K3 s. 315]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag basic">Üç kompartıman</span><ul class="ozet" style="margin-top:8px">
       <li><b>İntraselüler (30 L).</b> Bileşimi metabolik olarak aktif hücre zarıyla korunur; Na⁺ düşük (10 mmol/L), K⁺ yüksektir (150 mmol/L). [[K3 s. 313]]</li>
@@ -59,13 +58,14 @@ SAYFALAR['dersler/farmakoloji/21a'] = {
       <li><b>Glukoz:</b> 50–100 g/gün. [[K3 s. 315]]</li>
     </ul></div>
   </div>
+  <div class="viz"><div class="viz-head"><h3>Doku kesitinde 45 litre vücut suyu</h3></div><div data-viz="a21a_kompartiman"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kesit şematiktir. Şeritteki uzunluklar hacimle orantılıdır. [[K3 s. 313]]</p></div>
   <div class="note plain"><b>Atlas notu.</b> Kitap 15 L ekstraselüler hacim için %25 (3 L) intravasküler ve %75 (12 L) interstisyel değerlerini verir; aritmetik oran 3/15 = %20 ve 12/15 = %80’dir.</div>
 </section>
 
 <section class="wrap blk ders-sec" id="a21a-starling">
   <h2>Kompartımanlar arası geçiş ve hacim kinetiği</h2>
   <p class="intro">Geleneksel Starling denklemi <i>Jv</i> ∞ [(<i>Pc</i> − <i>Pi</i>) − σ(πc − πi)] venöz geri emilim öngörürken, revize model endotelyal glikokaliks nedeniyle venöz uçta bile emilim olmadığını (“emilim olmaması kuralı”) öne sürer. [[K3 s. 313–314]]</p>
-  <div class="viz"><div class="viz-head"><h3>Geleneksel ve revize Starling modelleri ile hacim kinetiği</h3></div><div data-viz="a21a_starling"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel model karşılaştırması. [[K3 s. 313–315]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Kapillerde sıvı hangi yöne geçer?</h3></div><div data-viz="a21a_starling"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Akış yönleri şematiktir. Hacim kinetiği görünümü Şekil 21.1’e dayanır. [[K3 s. 313–315]]</p></div>
   <ul class="ozet">
     <li><b>Geleneksel Starling kuvvetleri.</b> <i>Pc</i> dolaşan hacim ve İV sıvıdan, <i>Pi</i> interstisyel hacimden etkilenir. Yansıma katsayısı σ akut enflamasyon, travma, cerrahi veya hastalıkta değişerek bariyer kaybıyla <i>Jv</i>’yi artırır; kronik hastalık ve kötü beslenmede hipoalbüminemi πc’yi düşürüp doku ödemine yol açar (πi interstisyel onkotik basınçtır). Gelenekselde sıvı arteriyoler uçta kaybedilir, venöz uçta geri emilir ve yapay kolloidler πc’yi artırarak geri emilimi destekler. [[K3 s. 313–314]]</li>
     <li><b>Revize Starling ve glikokaliks.</b> Kapiller, arteriyol ve venüllerde proteoglikan, glikoprotein ve glikozaminoglikanlardan oluşan endolüminal endotelyal glikokaliks, plazmayı hemen hemen proteinsiz glikokaliks altı aralıktan (dolaşıma katılmayan plazma hacmi) ayırır; kitap buradaki onkotik basıncın (πsg) kapiller lümenin ~%70’i olduğunu yazar. Sıvı doğrudan kapillerlere hiç geri emilmez ve lenfatiklerle döner; <i>Jv</i>, πc − πsg ile orantılıdır. Sağlıklı övolemide bu fark maksimumken <i>Jv</i> tamamen <i>Pc</i>’ye bağlıdır; dolayısıyla kolloid veya kristalloid infüzyonu <i>Pc</i>’yi artırıp sıvıyı dışarı iter. Yani dışarı akışın en önemli belirleyicisi sıvının onkotik etkisi değil, hastanın hacim durumu ve <i>Pc</i>’dir. [[K3 s. 314]]</li>
@@ -78,7 +78,6 @@ SAYFALAR['dersler/farmakoloji/21a'] = {
 <section class="wrap blk ders-sec" id="a21a-nacl">
   <h2>Kristalloidler ve %0,9 sodyum klorür</h2>
   <p class="intro">İV sıvılar kristalloid ve kolloid olarak sınıflandırılabilir. Kristalloidler suda çözünmüş inorganik iyonlar ve küçük organik moleküllerden oluşur; başlıca solüt glukoz, NaCl veya her ikisidir. [[K3 s. 315]]</p>
-  <div class="viz"><div class="viz-head"><h3>Başlıca kristalloidlerin iyon ve tonisite karşılaştırması</h3></div><div data-viz="a21a_kristalloid"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Değerler Tablo 21.1’den. [[K3 s. 316]]</p></div>
   <ul class="ozet">
     <li><b>%0,9 sodyum klorür.</b> İlk kez 1800’lerin sonunda kullanılmıştır; 154 mmol/L Na⁺ ve 154 mmol/L Cl⁻ elektrokimyasal nötrlüğü sağlar ancak klorür içeriği plazmadan neredeyse %50 fazla olduğundan “normal” demek zordur. [[K3 s. 315]] Sağlıklı gönüllülerde %0,9 salin infüzyonunun hiperkloremik metabolik asidoz, renal vazokonstriksiyon, renal kan akımı ve GFH azalması, karın ağrısı, yorgunluk ve düşünmede güçlüğe yol açtığı gösterilmiştir. [[K3 s. 315–316]]</li>
   </ul>
@@ -97,28 +96,29 @@ SAYFALAR['dersler/farmakoloji/21a'] = {
       <tr><td><b>%8,4 sodyum bikarbonat</b></td><td>1000 / 0 / 0</td><td>1000 / 0 / 0</td><td>0 · —</td><td>2000 / —</td></tr>
     </tbody>
   </table></div>
+  <div class="viz"><div class="viz-head"><h3>Bir litre kristalloid ne kadar sodyum ve klorür taşır?</h3></div><div data-viz="a21a_kristalloid"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Miktar, Tablo 21.1’deki konsantrasyon ile çözelti hacminin çarpımıdır. [[K3 s. 316]]</p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="a21a-dengeli">
   <h2>Dengeli çözeltiler ve bikarbonat öncülleri</h2>
   <p class="intro">Bikarbonat tuzlarının depolanma güçlüğü ve düşük çözünürlüğü nedeniyle klorür fazlalığından kaçınan dengeli çözeltilerde laktat, asetat veya glukonat gibi organik anyon öncülleri kullanılır. [[K3 s. 317]]</p>
-  <div class="viz"><div class="viz-head"><h3>Dengeli çözeltilerdeki bikarbonat öncülü anyonlar</h3></div><div data-viz="a21a_anyon"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Metabolizma hızları ve uyarılar kitaptan. [[K3 s. 317]]</p></div>
   <ul class="ozet">
     <li><b>Laktatlı çözeltiler.</b> Muhtemelen ilk dengeli kristalloid olan Ringer çözeltisine (1800’ler; NaCl, KCl ve CaCl₂) Alexis Hartmann tarafından 1930’larda sodyum laktat eklenmesiyle Laktatlı Ringer (Hartmann çözeltisi, bileşik sodyum laktat; tam bileşim üreticilere göre biraz değişir) doğmuştur. Normal karaciğerde laktat 100 mmol/saat’e kadar CO₂ veya glukoneogenezle metabolize edilir; 70 kg sağlıklı erişkine birikmeden hızla 4 L’ye kadar verilebilir. İşlevsel karaciğer gerektirmesi ve O₂ tüketimini artırması olası dezavantajlardır; laktat birikimi laktatın doku hipoperfüzyonu belirteci olarak kullanımını karıştırabilir ancak laktik asit olmadığından asidemi eşlik etmez. [[K3 s. 317]]</li>
     <li><b>Asetat ve glukonat.</b> Plasma-lyte™, Normosol™ ve Ringer asetat bu gruba örnektir (tam bileşim üreticiye göre değişir). Asetat tuzları çözünürdür; sağlıklı durumda ve deneysel şokta karaciğer içi ve dışında 300 mmol/saat’e kadar (L-laktattan 3 kat hızlı) bikarbonata dönüşerek alkalileştirici etki gösterir. Hemodiyaliz sıvılarında proenflamatuvar ve kardiyotoksik etkilerle hemodinamik instabilite nedeniyle Avustralya’da diyalizden çıkarılmıştır, ancak perioperatif veya YBÜ hacimlerinde ortaya çıktığına dair çok az kanıt vardır. Glukonatın çoğunun değişmeden idrarla atıldığı ve ozmotik diüretik etki gösterebileceği görülmektedir (klinik sonuç belirsiz). [[K3 s. 317]]</li>
     <li><b>Kalsiyum ve klinik sonuçlar.</b> Kalsiyum içeren dengeli çözeltiler sitratlı kan bileşenleriyle aynı infüzyon setinde veya hattında pıhtılaşmaya neden olur. [[K3 s. 319]] Nöroşirürji ve nörolojik hasar hariç, perioperatif veya YBÜ’de dengeli çözeltilerin %0,9 NaCl’ye ya da birbirlerine kıyasla klinik sonuçlarda yarar sağlayıp sağlamadığı bilinmemektedir ve kanıt yoktur. [[K3 s. 319]]</li>
   </ul>
+  <div class="viz"><div class="viz-head"><h3>Laktat, asetat ve glukonatın izlediği yollar</h3></div><div data-viz="a21a_anyon"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Yollar şematiktir. Parçacık hareketi metabolizma hızını ölçmez. [[K3 s. 317]]</p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="a21a-glukoz">
   <h2>Glukoz çözeltileri, ozmolalite ve tonisite</h2>
   <p class="intro">Çözeltilerin hesaplanan ozmolaritesi ile in vivo etkin ozmolalitesi (tonisite), glukozun hızla metabolize edilmesi ve iyonların tam ayrışmaması nedeniyle farklıdır. [[K3 s. 318]]</p>
-  <div class="viz"><div class="viz-head"><h3>Ozmolarite ile etkin in vivo tonisite farkı</h3></div><div data-viz="a21a_tonisite"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Değerler Tablo 21.1 ve s. 318 metninden. [[K3 s. 316]] [[K3 s. 318]]</p></div>
   <ul class="ozet">
     <li><b>Glukoz içeren çözeltiler.</b> Geleneksel olarak dehidratasyonda su sağlamak amacıyla kullanılırlar (glukoz hızla metabolize olunca su toplam vücut suyuna difüze olur); glukoz kan dolaşımına infüzyonda hücre lizisini önlemek için eklenir. %5, %10, %20 ve %50 çözeltiler bulunur; %20 ve %50 aşırı iritan olduğundan yalnız santral yoldan verilmelidir. [[K3 s. 318]]</li>
     <li><b>Kristalloid + glukoz.</b> %4 glukoz içeren %0,18 NaCl bebeklerde ve çocuklarda şiddetli hiponatremiyle ilişkilendirilmiş olup bu grupta önerilmez; pediatride %5 glukoz genellikle %0,45 veya %0,9 NaCl ile birleştirilir (Laktatlı Ringer ve Hartmann ile nadir kombinasyonları vardır). [[K3 s. 318]]</li>
     <li><b>Ozmolalite ve tonisite farkı.</b> Ozmolarite çözeltinin litresindeki (ürün bilgilerinde verilen), ozmolalite çözücünün kilogramındaki ozmol sayısıdır ve zardan bağımsızdır; in vivo yarı geçirgen zar boyunca uygulanan ozmotik basınç ozmolalitedir. Tonisite zara göre etkin ozmolalitedir (zar boyunca ozmotik kuvvet oluşturabilen solütlerin toplamı). Plazmayla aynı ozmolalitedeki çözeltinin ekstraselüler aralıkta kalması, daha düşük olanların intraselüler aralığa da yayılması muhtemeldir. %0,9 NaCl 308 mOsm/L olsa da etkin ozmolalitesi 286 mOsm/kg(H₂O) (plazma 275–295) ile in vivo izotoniktir (“hipertonik” yanlıştır). Dengeli çözeltiler ise in vivo hipotoniktir; hipotonik infüzyon serebral ödeme yol açabildiğinden bu, beyin hasarlı ve nöroşirürji hastalarında önemlidir. [[K3 s. 318]]</li>
   </ul>
+  <div class="viz"><div class="viz-head"><h3>Çözeltiden hücre zarına: su hangi yöne geçer?</h3></div><div data-viz="a21a_tonisite"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Oklar suyun geçiş yönünü gösterir. Hücre boyutu şematiktir. [[K3 s. 316]] [[K3 s. 318]]</p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="a21a-p1">

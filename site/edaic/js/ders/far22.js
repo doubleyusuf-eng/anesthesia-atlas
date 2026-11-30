@@ -1,169 +1,200 @@
-/* Diüretikler · K3, Türkçe çalışma çevirisi, s. 328–333. */
+/* Diüretikler · K3 s. 328–333. Parçacık yoğunlukları niteldir. */
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const ortada = { a: 'middle', c: 'b' };
-  const secim = (ad, adlar) => ({
-    id: 'secili', ad, liste: adlar.map(ad => ({ d: ad, ad })),
-  });
+  function sahne(el, baslik, yukseklik, secenek, metinler, ciz) {
+    return SEKIL.sahne(el, {
+      baslik, vb: [520, yukseklik], vbDar: [360, yukseklik], hareket: true,
+      secenek: { id: 'durum', ad: secenek, liste: Object.keys(metinler).map(ad => ({ ad, d: ad })) },
+      metin: p => metinler[p.durum], ciz: (S, t, p) => ciz(S, t, p.durum),
+    });
+  }
+  function yol(S, d, kenar, ic = 'none', w = 2) {
+    return `<path d="${d}" fill="${S.renk(ic)}" stroke="${S.renk(kenar)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  function oval(S, x, y, rx, ry, renk, dolgu) {
+    return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${S.renk(dolgu)}" stroke="${S.renk(renk)}" stroke-width="1.5"/>`;
+  }
+  function etiket(S, x, y, ad, renk = 'ink') {
+    return S.t(x, y, ad, { a: 'middle', c: 'b k', renk });
+  }
+  function akim(S, t, pts, renk, n) {
+    return S.ok(pts, { renk, w: 1.6 }) + S.akis(pts, t, { renk, n, r: 3.8, hiz: 0.32 });
+  }
+  function engel(S, x, y) {
+    return yol(S, `M${x-9} ${y}h18`, 'crit', 'none', 5);
+  }
+  // Boyuna tübül kesitinde kıvrımlı hücre sınırları, apikal yüz ve bazal çekirdekler.
+  function epitel(S, y, h, sayi) {
+    let svg = '';
+    const gen = (S.w - 16) / sayi;
+    for (let i = 0; i < sayi; i++) {
+      const x = 8 + i * gen;
+      svg += yol(S, `M${x} ${y}q${gen/2} -11 ${gen} 0
+        c-8 12 7 22 0 35 l0 ${h-35}q${-gen/2} 8 ${-gen} 0
+        l0 ${35-h}c7 -13 -8 -23 0 -35Z`, 'basic', 'basic-soft', 1.5);
+      svg += oval(S, x + gen * 0.65, y+h-13, 10, 5, 'basic', 'paper');
+    }
+    return svg;
+  }
 
   const yerler = {
-    Tiyazid: 'Tiyazidler erken distal tübülde Na⁺ ve Cl⁻ geri emilimini azaltır. [[K3 s. 328]]',
-    Loop: 'Etki kalın çıkan kolda güçlü, erken distal tübülde daha zayıftır. [[K3 s. 330]]',
+    Tiyazid: 'Erken distal tübülde Na⁺ ve Cl⁻ geri emilimi azalır. [[K3 s. 328]]',
+    Loop: 'Geri emilim başlıca kalın çıkan kolda, daha az ölçüde erken distal tübülde azalır. [[K3 s. 330]]',
     Amilorid: 'Amilorid distal kıvrımlı tübülde Na⁺/K⁺ değişimini engeller. [[K3 s. 331]]',
     Spironolakton: 'Spironolakton distal tübülde aldosteronun etkisini azaltır. [[K3 s. 331]]',
-    Mannitol: 'Glomerülden serbestçe süzülen mannitol tübülde geri emilmez ve filtratın osmolalitesini artırır. [[K3 s. 332]]',
-    Asetazolamid: 'Asetazolamid proksimal tübülde karbonik anhidrazı inhibe eder. [[K3 s. 333]]',
+    Mannitol: 'Glomerülden süzülen mannitol tübülde geri emilmez ve filtratın osmolalitesini artırır. [[K3 s. 332]]',
+    Asetazolamid: 'Proksimal tübülde karbonik anhidraz inhibe edilir. [[K3 s. 333]]',
   };
-
-  VIZ.a22_yer = (el) => SEKIL.sahne(el, {
-    baslik: 'Diüretiklerin nefrondaki etki yerleri', vb: [640, 255], vbDar: [360, 255],
-    secenek: secim('İlaç grubu', Object.keys(yerler)),
-    metin: p => yerler[p.secili],
-    ciz: (S, t, { secili }) => {
-      const x = v => v * S.w / 360;
-      const filtre = secili === 'Mannitol';
-      const distal = ['Amilorid', 'Spironolakton'].includes(secili);
-      const loop = secili === 'Loop';
-      function segment(yol, etkin, ikincil = false) {
-        const pts = yol.map(([a, b]) => [x(a), b]);
-        let svg = S.cizgi(pts, { renk: etkin ? 'accent' : 'muted', w: etkin ? 10 : 5 });
-        if (ikincil) svg += S.cizgi(pts, { renk: 'accent', w: 5, kesik: true });
-        if (filtre) svg += S.cizgi(pts, { renk: 'basic', w: 3, kesik: true });
-        return svg;
+  VIZ.a22_yer = el => sahne(el, 'Nefronda filtratın yolu ve ilaçların etki yerleri', 295, 'İlaç grubu', yerler, (S,t,ilac) => {
+    // Görünümün enini değiştirirken tübülün cidar kalınlığı ve etiket boyu sabit kalır.
+    const olcek = (S.w-18)/342;
+    const segmentler = [
+      ['M58 85 C84 83 62 35 85 43 S82 99 105 82 S104 42 116 52 Q126 61 119 99', 'Asetazolamid'],
+      ['M119 99 C118 139 122 202 128 229 C134 260 158 260 166 229', ''],
+      ['M166 229 C178 192 169 126 191 86', 'Loop'],
+      ['M191 86 C201 73 181 57 199 50 S211 86 225 77', 'Tiyazid'],
+      ['M225 77 C244 71 231 44 249 49 S255 88 275 82 Q291 79 299 94', 'distal'],
+      ['M299 62 Q298 127 303 172 T312 259', ''],
+    ];
+    let nefron = yol(S,'M0 131 Q100 124 177 131 T342 130','line') +
+      yol(S,'M8 60 Q22 58 32 74 M5 70 Q20 68 30 81','clin','none',3);
+    for (const [d, grup] of segmentler) {
+      const secili = grup === ilac || (grup === 'distal' && ['Amilorid','Spironolakton'].includes(ilac));
+      const ikinci = ilac === 'Loop' && grup === 'Tiyazid';
+      const renk = secili || ikinci ? 'accent' : 'basic';
+      nefron += yol(S,d,renk,'none', grup === 'Loop' || grup === 'distal' ? 16 : 13) +
+        yol(S,d,secili ? 'accent-soft' : 'paper','none',8);
+      if (secili || ikinci || ilac === 'Mannitol') {
+        nefron += `<path d="${d}" fill="none" stroke="${S.renk(ikinci ? 'muted' : 'accent')}" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12" stroke-dashoffset="${-t*14}"/>`;
       }
-      const etiket = (a, b, ad, etkin, hiza = 'middle') =>
-        S.t(x(a), b, ad, { a: hiza, c: etkin ? 'b k' : 'k', renk: etkin ? 'accent' : 'ink', lh: 19 });
-      let svg = segment([[40,76],[53,68],[60,83],[70,66],[80,82],[89,70],[101,78],[107,99]], secili === 'Asetazolamid');
-      svg += segment([[107,99],[111,179],[119,202],[129,212],[145,214],[156,203],[162,182]], false);
-      svg += segment([[162,182],[174,103],[181,76]], loop);
-      svg += segment([[181,76],[190,58],[200,54],[209,67],[220,70]], secili === 'Tiyazid', loop);
-      svg += segment([[220,70],[233,62],[242,79],[254,63],[266,77],[277,69],[291,81],[321,81]], distal);
-      svg += segment([[321,61],[321,208]], false);
-      svg += S.daire(x(27), 76, 17, { renk: filtre ? 'accent' : 'muted', dolgu: filtre ? 'accent-soft' : 'paper', w: filtre ? 4 : 2 });
-      svg += S.cizgi([[x(18),79],[x(22),68],[x(30),84],[x(34),69],[x(26),74],[x(20),82]], { renk: filtre ? 'accent' : 'muted' });
-      return svg + etiket(8, 47, 'Glomerül', filtre, 'start')
-        + etiket(9, 108, ['Proksimal', 'tübül'], secili === 'Asetazolamid', 'start')
-        + etiket(97, 171, 'İnen kol', false, 'end')
-        + etiket(184, 154, ['Kalın çıkan', 'kol'], loop, 'start')
-        + etiket(190, 20, ['Erken distal', 'tübül'], loop || secili === 'Tiyazid')
-        + etiket(261, 109, 'Distal tübül', distal)
-        + etiket(350, 237, 'Toplayıcı kanal', false, 'end');
-    },
+    }
+    nefron += yol(S,'M25 64 C61 44 75 88 51 105 C36 116 17 102 18 85 Q17 76 24 73',ilac === 'Mannitol' ? 'accent' : 'basic','basic-soft',3);
+    nefron += yol(S,'M25 81 C44 53 58 79 36 82 C16 87 41 110 49 87 C54 63 25 76 32 94 C38 105 61 82 46 74 C30 65 20 93 36 94','clin','none',2.3);
+    return `<g transform="translate(8 0) scale(${olcek} 1)">${nefron}</g>` +
+      etiket(S,8+90*olcek,25,'Proksimal') + etiket(S,8+199*olcek,29,'Erken distal') +
+      etiket(S,8+264*olcek,112,'Distal') + etiket(S,8+40*olcek,124,'Glomerül') +
+      etiket(S,8+47*olcek,182,'Medulla','muted') + etiket(S,8+226*olcek,190,'Kalın çıkan kol') +
+      etiket(S,8+143*olcek,278,'Henle kulpu') + etiket(S,8+280*olcek,281,'Toplayıcı kanal');
   });
 
-  // Her adımda zincirin tümü görünür. Seçili basamağın kenarı ve yazısı kalınlaşır.
-  function zincir(baslik, adimlar) {
-    return {
-      baslik, vb: [640, 305], vbDar: [360, 305], oto: false, adimlar,
-      ortak: (S, secili) => adimlar.map(({ satir }, i) => {
-        const y = 8 + i * 78, etkin = secili === i;
-        const orta = S.w / 2;
-        const bag = i ? S.ok([[orta, y - 18], [orta, y - 4]], { renk: 'muted' }) : '';
-        return bag + S.kutu(S.w * 0.06, y, S.w * 0.88, 56, {
-          yazi: satir, yc: etkin ? 'b' : 'normal', lh: 21, w: etkin ? 3 : 1,
-          renk: etkin ? 'accent' : 'line', dolgu: etkin ? 'accent-soft' : 'paper',
-        });
-      }).join(''),
-    };
-  }
-  VIZ.a22_tiyazid = (el) => SEKIL.adim(el, zincir('Tiyazidlerden alkaloza giden yol', [
-    { ad: 'Geri emilim', satir: ['Erken distal tübül', 'Na⁺ ve Cl⁻ geri emilimi ↓'], metin: 'Na⁺ ve Cl⁻ lümende kalınca su atılımı da artar. [[K3 s. 328]]' },
-    { ad: 'Na⁺ yükü', satir: 'Distale ulaşan Na⁺ ↑', metin: 'Geri emilemeyen Na⁺ tübülün sonraki bölümüne taşınır. [[K3 s. 328]]' },
-    { ad: 'İyon değişimi', satir: 'Na⁺ ile K⁺ ve H⁺ değişimi ↑', metin: 'Artan Na⁺ yükü, K⁺ ve H⁺ atılımını uyarır. [[K3 s. 328]]' },
-    { ad: 'Sonuç', satir: ['Hipokalemik, hipokloremik', 'alkaloz eğilimi'], metin: 'K⁺ ve H⁺ kaybına Cl⁻ kaybı da eşlik eder. [[K3 s. 328]]' },
-  ]));
-
-  const karsilastirma = {
-    'Renal kan akımı': {
-      tiyazid: ['Kan akımı ↓'], loop: ['Kan akımı ↑', 'Dış kortekse', 'yönelim'],
-      metin: 'Tiyazidlerle renal kan akımı azalır. [[K3 s. 329]] Loop diüretiklerle akım artar ve kan jukstaglomerüler bölgeden dış kortekse yönelir. [[K3 s. 330]]',
-    },
-    'Ca²⁺': {
-      tiyazid: ['Atılım ↓', 'Hiperkalsemi', 'riski'], loop: ['Atılım ↑', 'Hipokalsemi', 'riski'],
-      metin: 'Ca²⁺ atılımındaki azalma hiperkalsemiye, artış ise hipokalsemiye yol açabilir. [[K3 s. 329–330]]',
-    },
-    Glukoz: {
-      tiyazid: ['Plazma glukozu', 'artma eğiliminde'], loop: ['Hiperglisemi', 'daha seyrek'],
-      metin: 'Tiyazidlerle glukoz artışı özellikle diyabetiklerde belirgindir. [[K3 s. 329]] Loop diüretiklerle hiperglisemi daha seyrek görülür. [[K3 s. 330]]',
-    },
-    Lipitler: {
-      tiyazid: ['Kolesterol ↑', 'Trigliserit ↑'], loop: ['Kolesterol ↑', 'Trigliserit ↑'],
-      metin: 'Her iki grup da plazma lipitlerini yükseltir. [[K3 s. 329–330]] Loop diüretiklerle uzun tedavide düzeyler genellikle normale döner. [[K3 s. 330]]',
-    },
-    İşitme: {
-      tiyazid: ['Kitapta', 'belirtilmez'], loop: ['Hızlı verilen', 'yüksek dozda', 'sağırlık riski'],
-      metin: 'Hızlı verilen yüksek doz zaman zaman sağırlığa yol açar. [[K3 s. 330–331]] Risk böbrek yetmezliğinde ve aminoglikozid alanlarda artar. [[K3 s. 330–331]] Bumetanid furosemidden daha az ototoksiktir, ancak miyalji yapabilir. [[K3 s. 331]]',
-    },
-  };
-  VIZ.a22_kars = (el) => SEKIL.sahne(el, {
-    baslik: 'Tiyazid ve loop diüretiklerin etkileri', vb: [640, 152], vbDar: [360, 152],
-    secenek: secim('Karşılaştırılacak özellik', Object.keys(karsilastirma)),
-    metin: p => karsilastirma[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const veri = karsilastirma[secili], yari = S.w / 2;
-      return ['Tiyazid', 'Loop'].map((ad, i) => {
-        const x = i * yari + 6, orta = i * yari + yari / 2;
-        return S.kutu(x, 6, yari - 12, 136, { dolgu: i ? 'clin-soft' : 'basic-soft' })
-          + S.t(orta, 34, ad, ortada)
-          + S.cizgi([[x + 16, 46], [x + yari - 28, 46]], { renk: 'line' })
-          + S.t(orta, 74, i ? veri.loop : veri.tiyazid, { a: 'middle', lh: 24 });
-      }).join('');
-    },
+  VIZ.a22_tiyazid = el => sahne(el, 'Erken distal geri emilim ve aşağı akımda iyon değişimi', 267, 'Durum', {
+    'Tiyazid var': 'Na⁺ ve Cl⁻ geri emilimi azalır. Distale daha çok Na⁺ ulaşır, K⁺ ve H⁺ kaybı artar. Hipokalemik, hipokloremik alkaloz gelişebilir. [[K3 s. 328]]',
+    'İlaç yok': 'Erken distal segmentte geri emilen Na⁺, sonraki segmentin sodyum yükünü azaltır. [[K3 s. 328]]',
+  }, (S,t,durum) => {
+    const ilac = durum === 'Tiyazid var', w = S.w, a = w*.23, b = w*.74;
+    return etiket(S,a,27,'Erken distal tübül') + etiket(S,b,27,'Sonraki segment') +
+      epitel(S,149,76,S.dar ? 5 : 7) +
+      etiket(S,w/2,66,ilac ? 'Distal Na⁺ yükü ↑' : 'Distale ulaşan Na⁺') +
+      akim(S,t,[ [a,87],[b,87] ],'basic',ilac ? 6 : 2) +
+      etiket(S,a-18,126,'NaCl') +
+      akim(S,t,[ [a+15,105],[a+15,ilac ? 139 : 190] ],'basic',ilac ? 1 : 3) +
+      (ilac ? engel(S,a+15,143) : '') +
+      akim(S,t,[ [b-22,106],[b-22,193] ],'basic',ilac ? 3 : 1) +
+      akim(S,t,[ [b+22,192],[b+22,106] ],'clin',ilac ? 4 : 1) +
+      etiket(S,b-42,132,'Na⁺') + etiket(S,b+42,132,'K⁺/H⁺') +
+      etiket(S,w/2,252,'Tübül epiteli','muted');
   });
 
-  const aldo = {
-    Normal: 'Aldosteronun uyardığı Na⁺ geri emilimi, K⁺ iyonunun lümene atılması için itici güç sağlar. [[K3 s. 331]]',
-    Amilorid: 'Amilorid distal tübülde Na⁺/K⁺ değişimini bloke eder ve K⁺ atılımı azalır. [[K3 s. 331]]',
-    Spironolakton: 'Spironolakton aldosteronu kompetitif olarak antagonize eder ve K⁺ atılımı belirgin azalır. [[K3 s. 331]] Na⁺ geri emiliminin yalnız %2’si aldosteron kontrolündedir, bu yüzden diürez sınırlıdır. [[K3 s. 331]]',
-  };
-  VIZ.a22_aldo = (el) => SEKIL.sahne(el, {
-    baslik: 'Distal tübülde iyon değişimi ve aldosteron', vb: [640, 214], vbDar: [360, 214],
-    secenek: secim('Durum', Object.keys(aldo)), metin: p => aldo[p.secili],
-    ciz: (S, t, { secili }) => {
-      const x = v => v * S.w / 360;
-      const amilorid = secili === 'Amilorid', spiro = secili === 'Spironolakton';
-      const dur = (a, b) => S.cizgi([[x(a), b - 9], [x(a), b + 9]], { renk: 'crit', w: 4 });
-      function tasima(a, b, y, bloke, renk, zayif = false) {
-        const pts = [[x(a), y], [x(b), y]];
-        return bloke ? S.cizgi(pts, { renk }) + dur(b, y) : S.ok(pts, { renk, w: zayif ? 2 : 4, kesik: zayif });
-      }
-      return S.kutu(x(98), 5, x(145), 198, { dolgu: 'basic-soft', renk: 'basic' })
-        + S.t(x(49), 33, 'Lümen', ortada) + S.t(x(170), 29, ['Distal tübül', 'hücresi'], { ...ortada, lh: 20 })
-        + S.t(x(301), 33, 'Kan', ortada)
-        + S.t(x(45), 78, 'Na⁺', ortada) + tasima(45, amilorid ? 97 : 151, 93, amilorid, 'basic', spiro)
-        + S.t(x(150), 146, 'K⁺', ortada) + tasima(151, amilorid ? 99 : 45, 160, amilorid, 'clin', spiro)
-        + S.t(x(300), 96, 'Aldosteron', { a: 'middle', c: 'k b' })
-        + tasima(312, spiro ? 243 : 207, 113, spiro, 'accent');
-    },
+  VIZ.a22_kars = el => sahne(el, 'Tübül sıvısında kalsiyum atılımı', 216, 'İlaç grubu', {
+    Tiyazid: 'Renal Ca²⁺ atılımı azalır, hiperkalsemi gelişebilir. [[K3 s. 329]]',
+    Loop: 'Renal Ca²⁺ atılımı artar, hipokalsemi gelişebilir. [[K3 s. 330]]',
+  }, (S,t,durum) => {
+    const w = S.w, loop = durum === 'Loop';
+    // Etki yerini (solda) ve sonuçta idrarla taşınan Ca²⁺ yükünü (sağda) birlikte göster.
+    const giris = w*.45, uzunluk = w-giris-8;
+    const dirsek = 'M62 100C66 121 58 160 71 165S84 135 85 124';
+    const cikan = 'M85 124Q84 103 93 85';
+    const distal = 'M93 85C108 57 104 106 120 93';
+    let svg = '';
+    for (const [d, secili] of [
+      ['M28 92Q33 65 44 77T56 90Q60 74 62 100',false],
+      [dirsek,false],[cikan,loop],[distal,!loop],
+      [`M120 93Q136 75 ${giris} 107`,false],
+    ]) {
+      svg += yol(S,d,secili ? 'accent' : 'basic','none',9)
+        + yol(S,d,secili ? 'accent-soft' : 'paper','none',4);
+    }
+    svg += oval(S,24,93,13,12,'basic','basic-soft') +
+      yol(S,'M16 95q-2 -21 12 -9q9 9 -4 12q-13 -1 0 -13q13 1 3 11','clin','none',2);
+    // Kesitin iki duvarı sola doğru daralarak aynı tübüle bağlanır.
+    for (const isaret of [-1,1]) {
+      svg += `<g transform="translate(${giris} 107) scale(1 ${isaret})">` +
+        yol(S,`M0 2Q20 20 42 22T${uzunluk} 22v16Q40 42 18 21Q7 12 0 7Z`,'basic','basic-soft') +
+        oval(S,uzunluk*.62,30,9,3,'basic','paper') + '</g>';
+    }
+    for (let i=0; i<(loop ? 3 : 1); i++) {
+      const y = loop ? 97+i*10 : 107;
+      svg += S.akis([ [giris+28,y],[w-12,y] ],t+i*.7,{renk:'clin',n:loop ? 5 : 2,r:4,hiz:.22});
+    }
+    return svg + etiket(S,w/2,24,loop ? 'İdrarda Ca²⁺ atılımı ↑' : 'İdrarda Ca²⁺ atılımı ↓') +
+      etiket(S,79,195,loop ? 'Kalın çıkan kol' : 'Erken distal tübül') +
+      etiket(S,giris+uzunluk*.52,174,'İdrar akışı') +
+      S.ok([ [giris+35,188],[w-24,188] ],{renk:'basic'});
+
   });
 
-  VIZ.a22_mannitol = (el) => SEKIL.sahne(el, {
-    baslik: 'Kan–beyin bariyerinden mannitol ve su geçişi', vb: [640, 210], vbDar: [360, 210],
-    secenek: secim('Kan–beyin bariyeri', ['Bariyer sağlam', 'Bariyer hasarlı']),
-    metin: p => p.secili === 'Bariyer sağlam'
-      ? 'Mannitol plazmada kalınca artan osmolalite suyu beyinden plazmaya çeker. [[K3 s. 332]]'
-      : 'Kafa travması bariyeri zedelerse mannitol beyne geçer. [[K3 s. 332]] Su da beyne yönelir ve serebral ödem artar. [[K3 s. 332]]',
-    ciz: (S, t, { secili }) => {
-      const hasar = secili === 'Bariyer hasarlı', orta = S.w / 2;
-      const bariyer = (a, b) => S.cizgi([[orta, a], [orta, b]], { renk: 'muted', w: 5 });
-      const damla = (x, y) => S.daire(x, y, 5, { renk: 'basic', dolgu: 'basic' });
-      const yon = hasar ? 1 : -1;
-      let svg = S.kutu(6, 5, S.w - 12, 197)
-        + S.t(orta / 2, 34, 'Plazma', ortada) + S.t(orta * 1.5, 34, 'Beyin', ortada)
-        + bariyer(17, hasar ? 82 : 190) + (hasar ? bariyer(116, 190) : '')
-        + S.t(orta / 2, 74, 'Mannitol', { a: 'middle', renk: 'basic' });
-      for (const dx of [-65, -44, -23]) svg += damla(orta + dx, 99);
-      if (hasar) svg += damla(orta, 99) + damla(orta + 23, 99) + damla(orta + 44, 99);
-      return svg + S.ok([[orta - yon * 69, 153], [orta + yon * 69, 153]], { renk: 'clin', w: 4 })
-        + S.t(orta + yon * 70, 181, 'Su', { ...ortada, renk: 'clin' });
-    },
+  VIZ.a22_aldo = el => sahne(el, 'Distal epitelde sodyum ve potasyum geçişi', 277, 'Durum', {
+    Normal: 'Aldosteronun uyardığı Na⁺ geri emilimi K⁺ atılımı için itici güç sağlar. [[K3 s. 331]]',
+    Amilorid: 'Distal Na⁺/K⁺ değişimi bloke olur ve K⁺ atılımı azalır. [[K3 s. 331]]',
+    Spironolakton: 'Spironolakton aldosteronla reseptör için yarışır. K⁺ atılımı belirgin azalır. Na⁺ geri emiliminin yalnız %2’si aldosteron kontrolünde olduğundan diürez sınırlıdır. [[K3 s. 331]]',
+  }, (S,t,durum) => {
+    const w = S.w, a=w*.23, b=w*.45, r=w*.76;
+    const blok=durum==='Amilorid', spiro=durum==='Spironolakton';
+    let svg = epitel(S,95,116,1) + etiket(S,w/2,23,'Distal tübül lümeni') +
+      etiket(S,a-20,63,'Na⁺') + etiket(S,b+20,63,'K⁺');
+    for (const x of [a,b]) {
+      for (const k of [-1,1]) svg += yol(S,`M${x+k*11} 83q${-k*9} 11 0 24l${k*5} -2q${-k*6} -12 0 -20Z`,'basic','paper');
+    }
+    svg += akim(S,t,[ [a,48],[a,blok ? 80 : 158] ],'basic',spiro || blok ? 1 : 4) +
+      akim(S,t,[ [b,158],[b,blok ? 107 : 48] ],'clin',spiro || blok ? 1 : 4);
+    if (blok) svg += engel(S,a,83) + engel(S,b,105);
+    // Aynı bağlanma cebinde agonist ve antagonist seçenekleri.
+    svg += yol(S,`M${r-22} 158q-8 -25 8 -31q15 -8 26 4q8 6 7 23l-12 -4q0 -12 -9 -12t-9 16Z`,'clin','clin-soft') +
+      oval(S,r,151,8,5,spiro ? 'crit' : 'clin',spiro ? 'crit-soft' : 'clin-soft') +
+      etiket(S,r,178,'Reseptör') + etiket(S,r,246,spiro ? 'Spironolakton' : 'Aldosteron') +
+      S.ok([ [r,225],[r,186] ],{renk:spiro ? 'crit' : 'clin'}) + etiket(S,w*.24,246,'Kan tarafı','muted');
+    return svg;
   });
 
-  VIZ.a22_ka = (el) => SEKIL.adim(el, zincir('Asetazolamidin böbrekte ve kanda etkisi', [
-    { ad: 'Tepkime', satir: ['Karbonik anhidraz', 'CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻'], metin: 'Proksimal tübülde karbonik anhidraz, karbonik asit üzerinden H⁺ ve HCO₃⁻ oluşumunu hızlandırır. [[K3 s. 333]]' },
-    { ad: 'İnhibisyon', satir: ['Asetazolamid', 'Nonkompetitif enzim inhibisyonu'], metin: 'Enzim inhibisyonuyla atılabilecek H⁺ miktarı azalır. [[K3 s. 333]]' },
-    { ad: 'İdrar', satir: ['H⁺ atılımı ↓ · HCO₃⁻ geri emilmez', 'Alkali idrar'], metin: 'Bikarbonat idrarda kaldığı için idrar alkali olur. [[K3 s. 333]]' },
-    { ad: 'Kan', satir: ['Hiperkloremik metabolik asidoz', 'Respiratuvar alkalozu dengeler'], metin: 'Metabolik asidoz, dağ hastalığında gelişen respiratuvar alkalozu dengeler. [[K3 s. 333]]' },
-  ]));
+  VIZ.a22_mannitol = el => sahne(el, 'Beyin kapillerinde su ve mannitol geçişi', 266, 'Kan–beyin bariyeri', {
+    'Bariyer sağlam': 'Mannitol plazmada kalır. Artan plazma osmolalitesi beyin dokusundaki suyu kana çeker. [[K3 s. 332]]',
+    'Bariyer hasarlı': 'Bariyeri geçen mannitol suyu beyin dokusuna çeker. Serebral ödem artabilir. [[K3 s. 332]]',
+  }, (S,t,durum) => {
+    const w=S.w, mid=w/2, hasar=durum==='Bariyer hasarlı', gap=hasar ? 27 : 0;
+    const endotel=(x,y,len) => yol(S,`M${x} ${y}q${len*.2} -4 ${len*.38} -2 q${len*.12} -13 ${len*.25} 0t${len*.37} 2l0 8q${-len*.48} -2 ${-len} 0Z`,'clin','clin-soft',1.5)
+      + oval(S,x+len*.5,y-2,7,3,'clin','paper');
+    let svg=endotel(6,48,w-12) + endotel(6,145,mid-6-gap) + endotel(mid+gap,145,mid-6-gap);
+    // Boyuna damar kesitinde eritrositler.
+    for (const x of [w*.13,w*.85]) {
+      svg += `<g transform="rotate(-14 ${x} 100)">${oval(S,x,100,19,9,'crit','crit-soft')}${oval(S,x,100,9,3,'crit','paper')}</g>`;
+    }
+    const x=mid-12, su=mid+13;
+    svg += etiket(S,w/2,24,'Beyin kapilleri') + etiket(S,w*.18,77,'Plazma') +
+      etiket(S,w*.32,105,'Mannitol','clin') + etiket(S,w*.69,191,'Su','basic') +
+      etiket(S,w/2,248,'Beyin • hücre dışı sıvı') +
+      akim(S,t,[ [x,80],[x,hasar ? 216 : 134] ],'clin',3) +
+      akim(S,t,hasar ? [ [su,80],[su,215] ] : [ [su,215],[su,80] ],'basic',3);
+    return svg + (hasar ? '' : engel(S,x,137));
+  });
+
+  VIZ.a22_ka = el => sahne(el, 'Proksimal tübülde karbonik anhidraz ve bikarbonat', 284, 'Durum', {
+    'Asetazolamid var': 'Nonkompetitif inhibisyon H⁺ oluşumunu ve atılımını azaltır. HCO₃⁻ idrarda kalır. Alkali idrara hiperkloremik metabolik asidoz eşlik eder. [[K3 s. 333]]',
+    'İlaç yok': 'Karbonik anhidraz, CO₂ ve H₂O’dan H₂CO₃ üzerinden H⁺ ve HCO₃⁻ oluşumunu hızlandırır. [[K3 s. 333]]',
+  }, (S,t,durum) => {
+    const w=S.w, a=w*.24, b=w*.74, mid=w/2, ilac=durum==='Asetazolamid var';
+    let svg=epitel(S,110,142,1);
+    // Proksimal tübülün apikal fırçamsı kenarı.
+    for (let x=14;x<w-10;x+=8) svg+=yol(S,`M${x} 108q-3 -16 0 -17q3 0 3 16`,'basic','basic-soft',1);
+    svg += etiket(S,mid,24,ilac ? 'Lümen • alkali idrar' : 'Proksimal tübül lümeni') +
+      etiket(S,a-25,75,'H⁺') + etiket(S,b,53,'HCO₃⁻') +
+      akim(S,t,[ [a,149],[a,59] ],'clin',ilac ? 1 : 4) +
+      (ilac ? akim(S,t,[ [b-30,74],[w-14,74] ],'basic',3)
+        : akim(S,t,[ [b,67],[b,149] ],'basic',3));
+    const enzim=`M${mid-30} 168q-6 -23 10 -26q6 -2 11 7l7 6q5 2 7 -6q6 -12 18 -6q17 9 7 24q-6 9 -19 6q-7 -3 -16 2q-15 7 -25 -7Z`;
+    svg += yol(S,enzim,'clin','clin-soft') + (ilac ? oval(S,mid+25,165,8,6,'crit','crit-soft') : '') +
+      etiket(S,mid,201,'Karbonik anhidraz') + etiket(S,mid,225,'CO₂ + H₂O ⇄ H₂CO₃ ⇄ H⁺ + HCO₃⁻') +
+      etiket(S,mid,270,ilac ? 'Kan • metabolik asidoz' : 'Kan tarafı','muted');
+    return svg;
+  });
 })();

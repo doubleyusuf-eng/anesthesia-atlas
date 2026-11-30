@@ -45,7 +45,7 @@ SAYFALAR['dersler/farmakoloji/22'] = {
 <section class="wrap blk ders-sec" id="a22-gruplar">
   <h2>Altı grup ve nefrondaki etki yerleri</h2>
   <p class="intro">Böbrek sıvı, elektrolit ve asit–baz dengesini sürdürür; renin ve eritropoietin salgılayarak endokrin işlev de görür. [[K3 s. 328]] Diüretikler altı gruba ayrılır. [[K3 s. 328]]</p>
-  <div class="viz"><div class="viz-head"><h3>Hangi grup nefronun neresine etki eder?</h3></div><div data-viz="a22_yer"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik nefron; etki yerleri kitaptan. [[K3 s. 328–333]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Hangi grup nefronun neresine etki eder?</h3></div><div data-viz="a22_yer"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Vurgulanan segment seçilen grubun etki yerini gösterir (Şekil 22.1). [[K3 s. 328–333]]</p></div>
   <div class="tbl-wrap" style="margin-top:16px"><table class="tbl">
     <thead><tr><th>Grup</th><th>Örnek</th><th>K⁺ ve asit–baz</th></tr></thead>
     <tbody>
@@ -87,7 +87,17 @@ SAYFALAR['dersler/farmakoloji/22'] = {
 <section class="wrap blk ders-sec" id="a22-loop">
   <h2>Loop diüretikler</h2>
   <p class="intro">Furosemid ve bumetanid (karboksilik asit türevleri), Na⁺ ve Cl⁻ geri emilimini Henle kulpunun kalın çıkan kolunda, daha az ölçüde erken distal tübülde inhibe eder. [[K3 s. 330]] Karşı akım çoğaltıcı bozulur, medulla hipertonisitesini kaybeder ve toplayıcı sistemde su geri emilimi azalır. [[K3 s. 330]] Bu segmentin NaCl geri emilim kapasitesi büyük olduğundan etki belirgindir. [[K3 s. 330]]</p>
-  <div class="viz"><div class="viz-head"><h3>Tiyazid ile loop: nerede ayrılırlar?</h3></div><div data-viz="a22_kars"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Ok yönleri kitaptan; büyüklükler nitel. [[K3 s. 329–331]]</p></div>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Etki</th><th>Tiyazid</th><th>Loop</th></tr></thead>
+    <tbody>
+      <tr><th>Renal kan akımı</th><td>Azalır. [[K3 s. 329]]</td><td>Artar, kan dış kortekse yönelir. [[K3 s. 330]]</td></tr>
+      <tr><th>Ca²⁺ atılımı</th><td>Azalır, hiperkalsemi gelişebilir. [[K3 s. 329]]</td><td>Artar, hipokalsemi gelişebilir. [[K3 s. 330]]</td></tr>
+      <tr><th>Glukoz</th><td>Özellikle diyabette yükselme eğilimi. [[K3 s. 329]]</td><td>Hiperglisemi daha seyrek. [[K3 s. 330]]</td></tr>
+      <tr><th>Lipitler</th><td>Kolesterol ve trigliserit artar. [[K3 s. 329]]</td><td>İkisi de artar, uzun tedavide genellikle normale döner. [[K3 s. 330]]</td></tr>
+      <tr><th>İşitme</th><td>Belirtilmemiş. [[K3 s. 329–330]]</td><td>Hızlı verilen yüksek dozda sağırlık riski, özellikle böbrek yetmezliği veya aminoglikozid kullanımıyla artar. Bumetanid daha az ototoksiktir, miyalji yapabilir. [[K3 s. 330–331]]</td></tr>
+    </tbody>
+  </table></div>
+  <div class="viz"><div class="viz-head"><h3>İdrara geçen kalsiyum nasıl değişir?</h3></div><div data-viz="a22_kars"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">İdrardaki Ca²⁺ tanecikleri göreli atılımı gösterir. [[K3 s. 329–331]]</p></div>
   <ul class="ozet">
     <li><b>Kullanım.</b> Ağır kalp yetmezliğinde periferik ve pulmoner ödem; kronik ve akut böbrek yetmezliği. [[K3 s. 330]]</li>
     <li><b>Kardiyovasküler.</b> Arteriyoler vazodilatasyonla sistemik vasküler direnç azalır. [[K3 s. 330]] Akut pulmoner ödemde preload ve dispne diürezden önce azalır. [[K3 s. 330]]</li>
@@ -108,7 +118,7 @@ SAYFALAR['dersler/farmakoloji/22'] = {
 <section class="wrap blk ders-sec" id="a22-tutucu">
   <h2>Potasyum tutucular ve aldosteron antagonistleri</h2>
   <p class="intro">İkisi de distal tübülde Na⁺ geri emilimini K⁺ atılımına bağlayan mekanizmayı bozar; diürez zayıftır, K⁺ tutulur. [[K3 s. 331]]</p>
-  <div class="viz"><div class="viz-head"><h3>Distal tübül hücresinde Na⁺ girer, K⁺ çıkar</h3></div><div data-viz="a22_aldo"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik tübül hücresi; kalınlıklar nitel. [[K3 s. 331]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Distal tübül hücresinde Na⁺ girer, K⁺ çıkar</h3></div><div data-viz="a22_aldo"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">İyon akışları nitel olarak gösterilmiştir. [[K3 s. 331]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag basic">Amilorid</span><p style="margin-top:8px">Zayıf bir diüretiktir; hipokalemiyi önlemek için sıklıkla loop diüretiklerle birlikte verilir. [[K3 s. 331]] Distal kıvrımlı tübülde Na⁺/K⁺ değişimini bloke eder. [[K3 s. 331]] Bazen hiperkalemi gelişir. [[K3 s. 331]] Bağırsaktan zayıf emilir, proteine çok az bağlanır, metabolize edilmez. [[K3 s. 331]]</p></div>
     <div class="card"><span class="tag clin">Spironolakton</span><p style="margin-top:8px">Kompetitif aldosteron antagonistidir; yalnız oral preparatı vardır. [[K3 s. 331]] Parenteral potasyum kanrenoat, spironolaktonun da metaboliti olan kanrenona dönüşür. [[K3 s. 331]] Etkisi birkaç günde yerleşir. [[K3 s. 331]] Asit, nefrotik sendrom ve Conn sendromunda kullanılır. [[K3 s. 331]]</p></div>

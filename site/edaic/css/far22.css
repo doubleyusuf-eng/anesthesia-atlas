@@ -1,1 +1,2 @@
-/* Farmakoloji dersi 22 — yazılacak. */
+/* Nefron ve epitel kesitlerinde etiketlerin satır uzunluğunu sınırla. */
+[id^="a22-"] .sk-svg { max-width: 680px; }

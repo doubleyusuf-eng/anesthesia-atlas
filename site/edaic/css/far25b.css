@@ -1,1 +1,6 @@
-/* Farmakoloji dersi 25b */
+/* Doku kesitini ve karar ağacını geniş ekranlarda da tek bakışta okunur tut. */
+[data-viz^="a25b_"] .sk-svg {
+  max-width: 690px;
+  margin-inline: auto;
+  display: block;
+}

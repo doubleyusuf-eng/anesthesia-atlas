@@ -1,163 +1,146 @@
-/* Kortikosteroidler · K3, Türkçe çalışma çevirisi, s. 401–405. */
+/* Kortikosteroidler · K3 s. 401–405 */
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const secim = (ad, adlar) => ({
-    id: 'secili', ad, liste: adlar.map(d => ({ d, ad: d })),
+  const merkez = { a: 'middle', c: 'b' };
+  const durum = (ad, ilk, ikinci) => ({
+    id: 'durum', ad, liste: [{ d: 'ilk', ad: ilk }, { d: 'ikinci', ad: ikinci }],
+  });
+  function yol(S, d, dolgu, kenar, kalinlik = 2) {
+    return `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(kenar)}" stroke-width="${kalinlik}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  function yer(x, y, icerik, olcek = 1) {
+    return `<g transform="translate(${x} ${y}) scale(${olcek})">${icerik}</g>`;
+  }
+  function akim(S, noktalar, t, renk, n) {
+    return S.ok(noktalar, { renk }) + S.akis(noktalar, t, { renk, n, hiz: 0.22 });
+  }
+
+  VIZ.a26a_metab = el => SEKIL.sahne(el, {
+    baslik: 'Karaciğer, kan ve kas arasında glukoz hareketi',
+    vb: [640, 263], vbDar: [360, 263], hareket: true,
+    secenek: durum('Metabolik durum', 'Glukokortikoid etkisi', 'Bazal durum'),
+    metin: p => p.durum === 'ilk'
+      ? 'Karaciğer kana daha fazla glukoz verirken kasın glukoz alımı azalır. İki etki de kan glukozunu yükseltir. [[K3 s. 401]]'
+      : 'Karşılaştırma için glukokortikoid etkisi olmayan görünüm: karaciğer salımı ve periferik alım ok yönleriyle gösterilir, vurgulu değildir. Kitap bu iki süreci yalnızca glukokortikoid etkisi olarak anlatır. [[K3 s. 401]]',
+    ciz(S, t, p) {
+      const etkin = p.durum === 'ilk', w = S.w, sol = w * 0.25, sag = w * 0.75;
+      const karaciger = yol(S, 'M-65 -6 Q-62 -40 -24 -42 Q4 -43 29 -34 Q48 -29 69 -31 Q59 -10 40 -3 Q22 0 8 13 Q-16 37 -51 41 Q-67 28 -65 -6Z', 'clin-soft', 'clin')
+        + yol(S, 'M7 -37 Q-1 -18 4 -5 Q9 1 4 13 M-48 32 Q-26 28 -9 13', 'none', 'clin', 1.5);
+      let kas = yol(S, 'M-66 24 Q-52 15 -39 -4 Q-15 -35 19 -28 Q33 -25 61 -37 L69 -29 Q48 -15 38 2 Q18 29 -17 25 Q-40 22 -60 32Z', 'crit-soft', 'crit');
+      for (let i = 0; i < 5; i++) {
+        kas += yol(S, `M${-52+i*3} ${19+i*1.3} Q-20 ${-14+i*7} 0 ${-18+i*7} T${50+i} ${-26+i*1.5}`, 'none', 'crit', 1.2);
+      }
+      const kan = yol(S, `M10 175 Q${w/2} 165 ${w-10} 175 V224 Q${w/2} 214 10 224Z`, 'basic-soft', 'basic')
+        + yol(S, `M12 181 Q${w/2} 171 ${w-12} 181 M12 218 Q${w/2} 208 ${w-12} 218`, 'none', 'basic', 1);
+      return S.t(sol, 25, 'Karaciğer', merkez) + S.t(sag, 25, 'İskelet kası', merkez)
+        + yer(sol, 82, karaciger) + yer(sag, 82, kas) + kan
+        + akim(S, [ [sol, 125], [sol, 193] ], t, 'clin', etkin ? 6 : 3)
+        + akim(S, [ [sag, 193], [sag, 121] ], t, 'accent', etkin ? 1 : 3)
+        + S.t(sol - 10, 151, etkin ? 'Salım ↑' : 'Salım', { a: 'end' })
+        + S.t(sag + 10, 151, etkin ? 'Alım ↓' : 'Alım')
+        + S.akis([ [17, 199], [w-17, 199] ], t, { renk: 'clin', n: etkin ? 14 : 6, hiz: 0.07 })
+        + S.t(w/2, 249, etkin ? 'Kan glukozu ↑' : 'Kan glukozu', merkez);
+    },
   });
 
-  /* 1) Adrenal korteks & Metabolik etkiler */
-  const metVeri = {
-    'Korteks & Ajanlar': {
-      renk: 'basic',
-      k1: S => S.dar
-        ? ['Adrenal korteksten 2 steroid sınıfı:', '• Glukokortikoid (fasikülata/retik.)', '• Mineralokortikoid (glomeruloza)']
-        : ['Glukokortikoidler: zona fasikülata & zona retikülaristen', 'Mineralokortikoidler: zona glomerulozadan salgılanır'],
-      k2: S => S.dar
-        ? ['Başlıca endojen: Hidrokortizon', 'Sentetikler: prednizolon, metilpred.,', 'betametazon, deksametazon, triams.']
-        : ['Başlıca endojen glukokortikoid: hidrokortizon', 'Sentetik: prednizolon, metilprednizolon, betametazon, deksametazon, triams.'],
-      metin: 'Glukokortikoidler zona fasikülata ve retikülaristen, mineralokortikoidler zona glomerulozadan salgılanır; başlıca endojen glukokortikoid hidrokortizondur. [[K3 s. 401]]',
-    },
-    'Karbonhidrat, Protein & Yağ': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['Glukoneogenez & glikojen ↑', 'Periferik glukoz alımı ↓ → hiperglisemi', 'Protein katab. ↑ / sentez ↓ (diyet terslemez)']
-        : ['Glukoneogenez, glikojen & hepatik salınım ↑; periferik alım ↓', 'Protein katab. ↑ / sentez ↓ → diyetsel protein geri döndürmez'],
-      k2: S => S.dar
-        ? ['Kas güçsüzlüğü & erimesi · İnce deri', 'Stria · Mide ülseri · Osteoporoz', 'Yağ: ekstremite → gövde/boyun/yüz']
-        : ['Kas güçsüzlüğü/erimesi · İnce deri & stria · Mide ülseri · Osteoporoz', 'Yağ ekstremitelerden gövde, boyun ve yüze dağılır · Glikozüri/DM'],
-      metin: 'Yüksek doz veya uzun süreli glukokortikoid hiperglisemi, kas erimesi (diyetle protein geri döndürmez), deri striaları, mide ülserasyonu, santral yağ dağılımı ve osteoporoz yapar. [[K3 s. 401]]',
-    },
-  };
-  VIZ.a26a_metab = (el) => SEKIL.sahne(el, {
-    baslik: 'Adrenal korteks hormonları ve glukokortikoidlerin metabolik etkileri',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Odak', Object.keys(metVeri)),
-    metin: p => metVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = metVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
+  VIZ.a26a_anti = el => SEKIL.sahne(el, {
+    baslik: 'Fosfolipaz A₂ etkinliği ve lipokortinin baskılayıcı etkisi',
+    vb: [640, 285], vbDar: [360, 285], hareket: true,
+    secenek: durum('Enzim etkinliği', 'Fosfolipaz A₂ etkin', 'Lipokortin etkisi'),
+    metin: p => p.durum === 'ilk'
+      ? 'Fosfolipaz A₂ zar fosfolipitlerinden araşidonik asit açığa çıkarır. Bu yağ asidi enflamatuvar mediyatörlerin öncülüdür. [[K3 s. 401]]'
+      : 'Glukokortikoidlerin uyardığı lipokortin, fosfolipaz A₂’yi inhibe eder. Prostaglandin, lökotrien ve trombosit aktive edici faktör üretimi baskılanır. [[K3 s. 401]]',
+    ciz(S, t, p) {
+      const baski = p.durum === 'ikinci', w = S.w, x = Math.round(w * 0.38 / 16) * 16;
+      const u = (t * 0.28) % 1, hedef = x + 32;
+      let zar = '';
+      for (let i = 16; i < w-8; i += 16) {
+        for (const alt of [false, true]) {
+          const y = alt ? 242 : 186, isaret = alt ? -1 : 1;
+          zar += yer(i, y, `<g transform="scale(1 ${isaret})">`
+            + yol(S, 'M3 4 L5 25', 'none', 'basic', 2)
+            + (alt || i !== hedef ? yol(S, 'M-3 4 L-4 16 L-7 22 L-5 26', 'none', 'basic', 2)
+              : baski || u < 0.12 ? yol(S, 'M-3 4 L-4 16 L-7 22 L-5 26', 'none', 'warn', 3) : '')
+            + S.daire(0, 0, 5.6, { dolgu: 'basic-soft', renk: 'basic' }) + '</g>');
+        }
+      }
+      const enzim = yol(S, 'M-42 -2 Q-52 -17 -36 -27 Q-27 -41 -11 -35 Q4 -41 13 -30 Q39 -32 43 -13 Q47 -1 31 8 L16 4 Q4 0 1 14 L-3 23 Q-18 28 -26 14 Q-39 11 -42 -2Z', 'clin-soft', 'clin');
+      const acil = yol(S, 'M0 0 l8 -5 6 4 8 -6 6 4 8 -5', 'none', 'warn', 3);
+      const salim = [ [hedef, 180], [hedef+20, 139], [w-78, 54] ];
+      let sekil = zar + yer(x, 156, enzim)
+        + S.t(x - 8, 105, 'Fosfolipaz A₂', merkez)
+        + S.t(w/2, 272, 'Zar fosfolipitleri', merkez);
+      if (baski) {
+        sekil += yer(x+22, 146, yol(S, 'M-13 11 Q-2 -2 9 3 Q23 9 33 -4 Q45 -13 51 -2 Q60 17 35 25 Q17 30 2 21 Q-15 35 -20 26Z', 'crit-soft', 'crit'))
+          + S.t(x+45, 47, 'Lipokortin', merkez)
+          + S.cizgi([ [x+48, 55], [x+53, 135] ], { renk: 'crit', kesik: true });
+      } else {
+        const konum = S.boyunca(salim, Math.max(0, (u-0.12)/0.88));
+        sekil += S.ok(salim, { renk: 'warn' });
+        if (u >= 0.12) sekil += yer(konum[0], konum[1], acil);
+      }
+      return sekil + S.t(w-15, 23, baski ? 'Araşidonik asit ↓' : 'Araşidonik asit', { a: 'end', c: 'b' })
+        + yer(w-76, 52, acil);
     },
   });
 
-  /* 2) Antienflamatuvar & İmmünosupresif yolak (SEKIL.adim) */
-  VIZ.a26a_anti = (el) => SEKIL.adim(el, {
-    baslik: 'Lipokortin–fosfolipaz A₂ blokajı, immünosupresyon ve göreli potens',
-    vb: [640, 232], vbDar: [360, 294], hareket: true,
-    adimlar: [
-      {
-        ad: 'Antienflamatuvar',
-        metin: 'Glukokortikoidler lipokortini uyararak fosfolipaz A₂’yi inhibe eder; prostaglandin, lökotrien ve PAF baskılanır, PMN/makrofaj göçü önlenir. [[K3 s. 401]]',
-        ciz: (S, t) => {
-          const d = S.dar, W = S.w;
-          if (d) {
-            return S.kutu(14, 12, W - 28, 72, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Glukokortikoid → Lipokortin ↑', 'Fosfolipaz A₂ İNHİBE EDİLİR', '(Membran fosfolipit → Araşidonik asit ↓)'], lh: 21 })
-              + S.ok([[W / 2, 84], [W / 2, 108]], { renk: 'crit' })
-              + S.kutu(14, 108, W - 28, 78, { dolgu: 'crit-soft', renk: 'crit', yazi: ['PG, Lökotrien ve PAF Baskılanır', 'Akut transüda ve ödem ↓', 'PMN & makrofaj doku göçü önlenir'], lh: 21 })
-              + S.kutu(14, 200, W - 28, 74, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Enfeksiyon direnci ↓ (Latent TB!)', 'Klinik bulgular ilerleyene dek gizlenir'], lh: 21 });
-          }
-          return S.kutu(16, 16, 176, 98, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Glukokortikoid', 'Lipokortini uyarır', '→ Fosfolipaz A₂ ↓'], lh: 22 })
-            + S.ok([[192, 65], [228, 65]], { renk: 'accent' })
-            + S.akis([[192, 65], [228, 65]], t, { renk: 'accent', n: 3 })
-            + S.kutu(228, 16, 192, 98, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Araşidonik Asit ↓', 'Prostaglandinler ↓', 'Lökotrien & PAF ↓'], lh: 22 })
-            + S.ok([[420, 65], [452, 65]], { renk: 'warn' })
-            + S.kutu(452, 16, 172, 98, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Doku Yanıtı ↓', 'Transüda/ödem ↓', 'PMN/makrofaj ↓'], lh: 22 })
-            + S.kutu(16, 134, 608, 76, { dolgu: 'paper', renk: 'line', yazi: ['Enfeksiyonlara direnç azalabilir (latent tüberküloz yeniden aktive olabilir) ve', 'olağan klinik bulgular enfeksiyon ilerleyene kadar ortaya çıkmayabilir.'], lh: 22 });
-        },
-      },
-      {
-        ad: 'İmmünosupresyon',
-        metin: 'Makrofaj fonksiyonu, dolaşımdaki T-lenfosit, antikor üretimi ile IL-1 ve IL-2 baskılanarak lenfosit proliferasyonu azaltılır. [[K3 s. 402]]',
-        ciz: (S) => {
-          const d = S.dar, W = S.w;
-          if (d) {
-            return S.kutu(14, 12, W - 28, 86, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Hücresel & Hümoral Baskılama', '• Makrofaj fonksiyonu baskılanır', '• Dolaşımdaki T-lenfosit sayısı ↓'], lh: 21 })
-              + S.kutu(14, 112, W - 28, 86, { dolgu: 'clin-soft', renk: 'clin', yazi: ['• Lenfosit taşınması & antikor ↓', '• İnterlökin 1 & 2 üretimi inhibe', '→ Lenfosit proliferasyonu ↓'], lh: 21 })
-              + S.kutu(14, 212, W - 28, 62, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Potens: Deksametazon (25) vs', 'Hidrokortizon (1) · Prednizolon (4)'], lh: 21 });
-          }
-          return S.kutu(16, 16, 294, 110, { dolgu: 'basic-soft', renk: 'basic', yazi: ['İmmünosupresif Etkiler', '• Makrofaj fonksiyonu baskılanır', '• Dolaşımdaki T-lenfositler ↓', '• Lenfosit taşınması & antikor ↓'], lh: 22 })
-            + S.kutu(330, 16, 294, 110, { dolgu: 'clin-soft', renk: 'clin', yazi: ['Sitokin & Potens', '• IL-1 ve IL-2 üretimi inhibe →', '  lenfosit proliferasyonu azalır', '• Eşdeğer doz ters orantılıdır (Tablo 26.1)'], lh: 22 })
-            + S.kutu(16, 144, 608, 68, { dolgu: 'paper', renk: 'line', yazi: ['Potens (Eşdeğer doz): Hidrokortizon 1 (100 mg) · Prednizolon 4 (25 mg) ·', 'Metilprednizolon 5 (20 mg) · Triamsinolon 5 (20 mg) · Deksametazon 25 (4 mg).'], lh: 22 });
-        },
-      },
-    ],
+  VIZ.a26a_diger = el => SEKIL.sahne(el, {
+    baslik: 'Hipotalamus, ön hipofiz ve adrenal korteks arasında geri bildirim',
+    vb: [640, 345], vbDar: [360, 345], hareket: true,
+    secenek: durum('Eksenin durumu', 'Fizyolojik döngü', 'Uzun süreli steroid'),
+    metin: p => p.durum === 'ilk'
+      ? 'Şekil 26.1: hipotalamus, ön hipofiz ve adrenal korteks arasında kortizol üretimini etkileyen geri bildirim döngüsü vardır. Kortizol CRH ve ACTH üzerinde negatif geri bildirim yapar. [[K3 s. 402]]'
+      : 'Uzun süreli ekzojen steroid CRH ve ACTH salımını baskılar. Adrenal atrofi tedavi kesildikten sonra aylarca sürebilir. [[K3 s. 402]]',
+    ciz(S, t, p) {
+      const baski = p.durum === 'ikinci', x = S.w * 0.50, sol = S.dar ? 24 : 86;
+      const beyin = yol(S, 'M-40 0 Q-50 -13 -36 -25 Q-25 -39 -1 -35 Q22 -37 35 -18 Q44 -5 31 7 Q18 13 12 22 L1 22 L-4 13 Q-27 20 -40 0Z', 'basic-soft', 'basic')
+        + yol(S, 'M-28 -7 Q-26 -24 -6 -23 Q11 -26 20 -15 M-17 -4 Q-7 -13 9 -7', 'none', 'basic', 1.5)
+        + yol(S, 'M-8 6 Q6 0 16 7 L10 19 L1 20Z', 'accent-soft', 'accent');
+      const hipofiz = yol(S, 'M-5 -24 L4 -24 Q1 -13 10 -10 Q29 -8 22 9 Q16 20 -1 16 Q-20 23 -27 10 Q-32 -5 -14 -11 Q-4 -14 -5 -24Z', 'clin-soft', 'clin')
+        + yol(S, 'M5 -10 Q-2 -2 3 6 Q7 13 0 16', 'none', 'clin');
+      const bobrek = yol(S, 'M-16 -14 Q6 -27 18 -8 Q25 3 14 10 Q8 15 16 21 Q24 31 11 40 Q-8 52 -23 31 Q-36 9 -16 -14Z', 'clin-soft', 'clin');
+      const adrenal = yol(S, 'M-25 4 Q-18 -17 -8 -22 Q4 -16 23 -7 L27 1 Q12 -3 -4 -6 Q-14 -4 -25 4Z', 'warn-soft', 'warn')
+        + yol(S, 'M-16 -2 Q-9 -11 -6 -13 L11 -6', 'none', 'warn', 1);
+      const negatif = baski ? 'crit' : 'accent';
+      let s = yer(x, 50, beyin) + yer(x, 146, hipofiz) + yer(x, 249, bobrek)
+        + yer(x, 233, adrenal, baski ? 0.65 : 1)
+        + S.t(x+51, 55, 'Hipotalamus') + S.t(x+40, 152, 'Ön hipofiz')
+        + S.t(x+38, 228, baski ? ['Adrenal korteks', 'Atrofi'] : 'Adrenal korteks')
+        + S.t(x+15, 103, baski ? 'CRH ↓' : 'CRH', { c: 'b' })
+        + S.t(x+15, 193, baski ? 'ACTH ↓' : 'ACTH', { c: 'b' })
+        + akim(S, [ [x, 77], [x, 119] ], t, 'basic', baski ? 1 : 3)
+        + akim(S, [ [x, 167], [x, 207] ], t, 'clin', baski ? 1 : 3);
+      const dal = x-51;
+      s += S.cizgi([ [x-8, baski ? 308 : 228], [sol, baski ? 308 : 228], [sol, 54], [dal, 54] ], { renk: negatif })
+        + S.cizgi([ [sol, 147], [dal, 147] ], { renk: negatif });
+      for (const y of [54,147]) s += S.cizgi([ [dal, y-7], [dal, y+7] ], { renk: negatif, w: 4 });
+      return s + S.t((sol+dal)/2, 109, 'Baskı', { a: 'middle', renk: negatif })
+        + (baski ? S.t(x, 330, 'Ekzojen glukokortikoid', merkez) : S.t((x+sol)/2, 253, 'Kortizol', merkez));
+    },
   });
 
-  /* 3) HPA baskılanması, sıvı retansiyonu ve permisif etkiler (SEKIL.adim) */
-  VIZ.a26a_diger = (el) => SEKIL.adim(el, {
-    baslik: 'HPA ekseni baskılanması, mineralokortikoid etki ve permisif etkiler',
-    vb: [640, 232], vbDar: [360, 294],
-    adimlar: [
-      {
-        ad: 'Adrenal Baskılanma',
-        metin: 'Uzun süreli steroid CRH ve ACTH’yi baskılayarak aylarca süren adrenal atrofi yapar; stres anında ek hidrokortizon verilmezse hipotansiyon/kollaps gelişebilir. [[K3 s. 402]]',
-        ciz: (S) => {
-          const d = S.dar, W = S.w;
-          if (d) {
-            return S.kutu(14, 12, W - 28, 76, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Ekzojen Glukokortikoid', 'CRH (hipotalamus) & ACTH (hipofiz)', 'üzerinde negatif geri bildirim'], lh: 21 })
-              + S.ok([[W / 2, 88], [W / 2, 114]], { renk: 'crit' })
-              + S.kutu(14, 114, W - 28, 76, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Adrenal Bez Atrofik Hale Gelir', 'Kesildikten sonra AYLARCA sürer', 'Ani kesme / cerrahi / enfeksiyon →'], lh: 21 })
-              + S.kutu(14, 204, W - 28, 70, { dolgu: 'paper', renk: 'line', yazi: ['Ek hidrokortizon yoksa:', 'Hipotansiyon ve olası KV kollaps'], lh: 21 });
-          }
-          return S.kutu(16, 16, 200, 96, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Negatif Geri Bildirim', 'Ekzojen steroid →', 'CRH ve ACTH baskılanır'], lh: 22 })
-            + S.ok([[216, 64], [250, 64]], { renk: 'warn' })
-            + S.kutu(250, 16, 178, 96, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Adrenal Atrofi', 'Kesimden sonra', 'aylarca devam eder'], lh: 22 })
-            + S.ok([[428, 64], [462, 64]], { renk: 'crit' })
-            + S.kutu(462, 16, 162, 96, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Stres / Ani Kesme', 'Hipotansiyon +', 'olası KV kollaps'], lh: 22 })
-            + S.kutu(16, 134, 608, 78, { dolgu: 'paper', renk: 'line', yazi: ['Şekil 26.1 döngüsü: >1 ay 5 mg prednizolon kadar düşük dozlar ve standart doz', 'inhale steroidler dahi kısa Synacthen testine yanıtı bozabilir.'], lh: 22 });
-        },
-      },
-      {
-        ad: 'Sıvı & Permisif',
-        metin: 'Mineralokortikoid etki hidrokortizon/kortizonda en yüksek, deksametazonda en düşüktür; vasküler katekolamin yanıtında permisif etki gösterir. [[K3 s. 403]]',
-        ciz: (S) => {
-          const d = S.dar, W = S.w;
-          if (d) {
-            return S.kutu(14, 12, W - 28, 86, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Sıvı Retansiyonu (Distal Tübül)', 'Na⁺ tutulumu · K⁺ atılımı (ödem/HT/KY)', 'Hidrokort./kortizon > pred. > metil/deks.'], lh: 21 })
-              + S.kutu(14, 112, W - 28, 90, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Vasküler Permisif Etki (Sepsis)', 'Düz kasın katekolamin yanıtı şart', 'Sepsiste İV hidrokortizon iyileştirebilir'], lh: 21 })
-              + S.kutu(14, 214, W - 28, 62, { dolgu: 'paper', renk: 'line', yazi: ['Diğer permisif: glukagon/katek. kalorijenik,', 'katekolamin lipolitik & bronkodilatör'], lh: 21 });
-          }
-          return S.kutu(16, 16, 294, 112, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Mineralokortikoid Sıvı Tutulumu', '• Distal tübül: Na⁺ tutulumu, K⁺ atılımı', '• Yüksek doz: ödem, HT, kalp yetm.', '• Hidro./kortizon > pred. > metil./deks.'], lh: 22 })
-            + S.kutu(330, 16, 294, 112, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Permisif Etkiler', '• Düz kasın katekolaminlere yanıtı', '  (sepsiste İV hidrokortizon iyileştirebilir)', '• Kalorijenik · Lipolitik · Bronkodilatör'], lh: 22 })
-            + S.kutu(16, 144, 608, 68, { dolgu: 'paper', renk: 'line', yazi: ['Mineralokortikoid etkisinin bulunmaması nedeniyle deksametazon primer', 'adrenal yetmezlikte önerilmez (K3 s. 405).'], lh: 22 });
-        },
-      },
-    ],
-  });
-
-  /* 4) Perioperatif steroid desteği (Tablo 26.2 & 26.3 özeti) */
-  const perVeri = {
-    'Primer & Sekonder AI': {
-      renk: 'crit',
-      k1: S => S.dar
-        ? ['Cerrahi (rejyonal/genel anestezi):', '100 mg İV + 200 mg/24 sa İV inf.', 'PONV/NBM: 200 mg İV (50 mg İM qds)']
-        : ['Cerrahi: İndüksiyonda 100 mg İV + hemen 200 mg/24 sa İV infüzyon', 'PONV/NBM: 200 mg/24 sa İV (veya qds 50 mg İM); oralde 2× doz'],
-      k2: S => S.dar
-        ? ['Bağırsak: 100 mg İV/İM + 24 sa 2×', 'Doğum: 100 İV+200 İV (100+50 qds İM)', 'Deksametazon primer AI’da önerilmez']
-        : ['Doğum: 100 İV+200 İV (veya 100 İM + 50 qds İM) · Oralde 48 sa 2×', 'Deksametazon mineralokortikoid etkisi olmadığından primer AI’da önerilmez'],
-      metin: 'Primer ve sekonder AI’da olağan steroide ek hidrokortizon verilir; mineralokortikoid etkisi bulunmadığından primer AI’da deksametazon önerilmez. [[K3 s. 404–405]]',
-    },
-    'Tersiyer AI (≥5 mg Pred.)': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['En sık AI · ≥5 mg prednizolon/eşdeğer', 'Majör & Orta: 100 mg İV + 200 mg/24 sa', '(veya 6–8 mg İV deksametazon 24 sa)']
-        : ['Majör & yüzey/orta cerrahi: 100 mg İV + 200 mg/24 sa İV infüzyon', 'Alternatif: 6–8 mg İV deksametazon 24 saat için yeterli olur'],
-      k2: S => S.dar
-        ? ['Postop oral: orta 48 sa 2× · majör', 'normal (komplike ≤1 hf 2×) · PONV:', 'kitap 100 İV / 50 qds İM (Atlas notu!)']
-        : ['PONV/NBM majör: kitapta 24 sa 100 mg İV / qds 50 mg İM (Atlas notu)', 'Doğum: 100+200 İV (100 İM + 50 qds İM) · Bağırsak: normal / İV'],
-      metin: 'En sık görülen tersiyer AI’da (≥5 mg prednizolon veya eşdeğeri) olağan tedaviye ek hidrokortizon ya da alternatif olarak 6–8 mg İV deksametazon verilir. [[K3 s. 403–404]]',
-    },
-  };
-  VIZ.a26a_periop = (el) => SEKIL.sahne(el, {
-    baslik: 'Perioperatif adrenal yetmezlik yönetimi: Primer/Sekonder vs Tersiyer AI',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('AI Tipi', Object.keys(perVeri)),
-    metin: p => perVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = perVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
+  const cerrahiDallar = [
+    { ad: 'Oral alım var', metin: 'Oral alım yeniden başladığında hidrokortizon dozu 24–48 saat iki katına çıkarılır. Majör cerrahiden sonra bu süre bir haftaya kadar uzayabilir. [[K3 s. 404]]' },
+    { ad: 'Oral alım yok', metin: 'Postoperatif bulantı ve kusma veya oral alım yasağında hidrokortizon 24 saatte 200 mg İV sürdürülür. Alternatif, günde dört kez 50 mg İM hidrokortizondur. [[K3 s. 404]]' },
+  ];
+  VIZ.a26a_periop = el => SEKIL.adim(el, {
+    baslik: 'Primer veya sekonder adrenal yetmezlikte cerrahi sonrası hidrokortizon yolu',
+    vb: [640, 255], vbDar: [360, 255], oto: false,
+    adimlar: cerrahiDallar,
+    ortak(S, secili) {
+      const x = S.w/2, dis = S.w/4, yarim = S.dar ? 81 : 117;
+      let s = yol(S, `M${x} 10 l103 48 -103 48 -103 -48Z`, 'basic-soft', 'basic')
+        + S.t(x, 55, ['Oral alım', 'başladı mı?'], { ...merkez, lh: 17 });
+      for (const i of [0, 1]) {
+        const yon = i ? 1 : -1, cx = x + yon*dis, aktif = i === secili;
+        const renk = aktif ? 'accent' : 'muted';
+        s += S.ok([ [x+yon*49, 83], [cx, 117], [cx, 155] ], { renk, w: aktif ? 3 : 1.5, kesik: !aktif })
+          + S.t(cx+yon*12, 137, i ? 'Hayır' : 'Evet', { a: i ? 'start' : 'end', renk })
+          + S.kutu(cx-yarim, 159, yarim*2, 77, { renk, dolgu: aktif ? 'accent-soft' : 'paper',
+            yazi: i ? ['İV hidrokortizon', '200 mg / 24 saat'] : ['Oral hidrokortizon', 'Olağan doz × 2'], lh: 23 });
+      }
+      return s;
     },
   });
 })();

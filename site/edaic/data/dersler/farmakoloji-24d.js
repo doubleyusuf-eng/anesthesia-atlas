@@ -45,21 +45,21 @@ SAYFALAR['dersler/farmakoloji/24d'] = {
 <section class="wrap blk ders-sec" id="a24d-txa">
   <h2>Traneksamik asit</h2>
   <p class="intro">1960’larda tanımlanan sentetik lizin türevi traneksamik asidin tablet ve İV formları vardır. [[K3 s. 385]]</p>
-  <div class="viz"><div class="viz-head"><h3>Traneksamik asit: Kringle mekanizması, doz ve nöbet riski</h3></div><div data-viz="a24d_txa"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel gösterim. Etki yeri [[K3 s. 385]], doz ve nöbet bildirimi [[K3 s. 386]]</p></div>
   <ul class="ozet">
-    <li><b>Etki mekanizması.</b> Plazminojenin üç disülfid bağlı büyük ilmekler oluşturan Kringle alanındaki beş lizin bağlanma bölgesine tutunarak plazminojenin plazmine dönüşümünü kompetitif inhibe eder; plazminojeni fibrinden ayırır ve yüksek konsantrasyonlarda plazmini nonkompetitif bloke ederek pıhtı çözünmesini baskılar. [[K3 s. 385]] Enflamasyonda da rolü olduğu düşünülür. [[K3 s. 385]]</li>
+    <li><b>Etki mekanizması.</b> Plazminojenin Kringle alanı (üç disülfid bağıyla kararlı büyük ilmekler oluşturan, proteolitik aktivitenin düzenlenmesinde rol alan bağımsız protein bölgesi) içindeki beş lizin bağlanma bölgesine tutunarak plazminojenin plazmine dönüşümünü kompetitif inhibe eder; plazminojeni fibrinden ayırır ve yüksek konsantrasyonlarda plazmini nonkompetitif bloke ederek pıhtı çözünmesini baskılar. [[K3 s. 385]] Enflamasyonda da rolü olduğu düşünülür. [[K3 s. 385]]</li>
     <li><b>Kullanım, doz ve yan etkiler.</b> Birinci ve ikinci basamakta kanama kontrolünde kullanılır. [[K3 s. 385]] Kitap menoraji, majör travma, elektif artroplasti, kalp ve obstetrik cerrahide kullanımı tromboz risk faktörü olmayanlarla sınırlar. [[K3 s. 385]] Ameliyathanede ampirik doz <b>0,5–1 g yavaş İV bolus</b> (± 8 saatte ek 1 g). [[K3 s. 386]] Belirgin risk faktörü olmayanlarda protrombotik risk muhtemelen abartılmıştır. [[K3 s. 386]] Kalp cerrahisi sonrası <b>&gt; 10 mg/kg</b> dozlarda nöbet bildirilmiştir. [[K3 s. 386]] GABA reseptör inhibisyonu ve serebral vazokonstriksiyona bağlı iskemi olası açıklamalardır. [[K3 s. 386]]</li>
   </ul>
+  <div class="viz"><div class="viz-head"><h3>Traneksamik asit fibrinolizi nerede durdurur?</h3></div><div data-viz="a24d_txa"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel gösterim. Etki yeri [[K3 s. 385]], doz ve nöbet bildirimi [[K3 s. 386]]</p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="a24d-aprotinin">
   <h2>Aprotinin</h2>
   <p class="intro">Tripsin, plazmin ve doku kallikreinini inhibe eden doğal proteaz inhibitörüdür. [[K3 s. 386]]</p>
-  <div class="viz"><div class="viz-head"><h3>Aprotinin: proteaz hedefleri, 2012 EMA önerisi ve ACT uyarısı</h3></div><div data-viz="a24d_aprotinin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel gösterim. [[K3 s. 386]]</p></div>
   <ul class="ozet">
     <li><b>Mekanizma ve düzenleyici geçmiş.</b> Streptokinaz–plazminojen kompleksinin fibrinolitik aktivitesini baskılar. [[K3 s. 386]] Trombosit işlevini koruyabileceği ve pıhtılaşma kaskadının aktivasyonunu azaltabileceği öne sürülmüştür. [[K3 s. 386]] 2007’de morbidite/mortalite kaygısıyla çekilmiş, 2012’de EMA kanama riski yüksek koroner arter baypas greftleme (CABG) hastalarında yararın riske ağır bastığını belirterek askının kaldırılmasını önermiştir. [[K3 s. 386]]</li>
     <li><b>Yan etkiler ve kinetik.</b> Anafilaksi dahil aşırı duyarlılık yapabilir ve heparinize kanda <b>aktive pıhtılaşma zamanını (ACT)</b> uzattığından heparin/protamin protokolleri uyarlanmalıdır. [[K3 s. 386]] Böbrekte metabolize edilip elimine edilir. [[K3 s. 386]]</li>
   </ul>
+  <div class="viz"><div class="viz-head"><h3>Aprotinin plazminin fibrini kesmesini nasıl etkiler?</h3></div><div data-viz="a24d_aprotinin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel gösterim. [[K3 s. 386]]</p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="a24d-p1">

@@ -1,102 +1,114 @@
-/* Antifibrinolitikler · K3, Türkçe çalışma çevirisi, s. 385–388. */
+/* Antifibrinolitikler · K3 s. 385–386. Molekül yüzeyleri şematiktir. */
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const secim = (ad, adlar) => ({
-    id: 'secili', ad, liste: adlar.map(d => ({ d, ad: d })),
+  const etiket = (S, x, y, ad) => S.t(x, y, ad, { a: 'middle', c: 'b' });
+
+  // Bir lif demetinin iki yarısı. Plazmin temasından sonra kesik uçlar ayrılır.
+  function lif(S, x, y, en, aralik) {
+    const iplikler = [];
+    for (const yon of [-1, 1]) {
+      const son = en / 2 - 10;
+      // Demetin yan dalları ana liften ayrılıp komşu liflere uzanır.
+      let yarim = `<g fill="none" stroke="${S.renk('accent')}" stroke-linecap="round">
+        <path d="M${son * .30} 6 Q${son * .50} 4 ${son * .66} -9 T${son} -17 M${son * .70} -11 Q${son * .82} -9 ${son * .92} -3" stroke-width="2.5"/>
+        <path d="M${son * .23} 7 Q${son * .41} 20 ${son * .54} 19 T${son} 24 M${son * .63} 19 Q${son * .76} 15 ${son * .84} 8" stroke-width="2.3"/>
+      </g>`;
+      for (let i = 0; i < 5; i++) {
+        const d = 'M0 ' + (i * 2.6) + ' Q28 ' + (16 - i * 3)
+          + ' ' + son * 0.48 + ' ' + (i * 2 - 2)
+          + ' T' + son + ' ' + (12 - i * 2.7);
+        yarim += '<path d="' + d + '" stroke="' + S.renk(i % 2 ? 'accent-soft' : 'accent') + '" stroke-width="3.6"/>';
+      }
+      iplikler.push('<g transform="translate(' + (yon * aralik) + ' 0) scale(' + yon + ' 1)">' + yarim + '</g>');
+    }
+    return '<g transform="translate(' + x + ' ' + y + ')" fill="none" stroke-linecap="round">' + iplikler.join('') + '</g>';
+  }
+
+  // İki lob arasındaki oluk life bakar.
+  function plazmin(S, x, y, oran) {
+    return `<g transform="translate(${x} ${y}) scale(${oran})" stroke-linejoin="round">
+      <path d="M-9 21 C-12 33 -23 39 -38 31 C-57 35 -66 19 -59 5 C-68 -10 -59 -28 -45 -29 C-39 -45 -18 -47 -7 -37 C3 -51 25 -48 32 -35 C50 -40 62 -27 59 -14 C73 -2 62 15 49 18 C45 32 29 39 17 29 L9 16 Q-1 6 -9 21Z" fill="${S.renk('basic-soft')}" stroke="${S.renk('basic')}" stroke-width="2.6"/>
+      <path d="M-49 12 Q-57 -2 -43 -11 T-25 -26 M-34 21 Q-26 20 -23 9 T-8 -6 M10 -31 Q23 -34 30 -21 T47 -12 M15 9 Q24 0 36 2" fill="none" stroke="${S.renk('basic')}" stroke-opacity=".58" stroke-width="2.8" stroke-linecap="round"/>
+    </g>`;
+  }
+
+  function kringle(S, x, y, bagli, ilerleme) {
+    let halkalar = '';
+    for (let i = 0; i < 5; i++) {
+      const otele = bagli ? -25 * (1 - ilerleme) : 0;
+      halkalar += `<g transform="translate(${(i - 2) * 29} ${Math.abs(2 - i) * -3})">
+        <path d="M-16 2 C-21 -13 -3 -28 8 -18 C21 -7 7 13 -3 11 C-13 9 -8 -6 1 -4 Q11 -1 16 4" fill="none" stroke="${S.renk('basic')}" stroke-width="4" stroke-linecap="round"/>
+        ${bagli ? `<path transform="translate(0 ${otele})" d="M-6 -8 l3 -5 h6 l3 5 -3 5 h-6Z" fill="${S.renk('clin-soft')}" stroke="${S.renk('clin')}" stroke-width="2.4"/>` : ''}
+      </g>`;
+    }
+    return `<g transform="translate(${x} ${y})">${halkalar}</g>`;
+  }
+
+  VIZ.a24d_txa = el => SEKIL.sahne(el, {
+    baslik: 'Traneksamik asidin fibrinoliz üzerindeki iki etki yeri',
+    vb: [640, 258], vbDar: [360, 370], hareket: true, sure: 5, dongu: false,
+    secenek: { id: 'durum', ad: 'Traneksamik asit', liste: [
+      { d: 'var', ad: 'TXA var' }, { d: 'yok', ad: 'İlaç yok' }, { d: 'yuksek', ad: 'Yüksek derişim' },
+    ] },
+    ciz(S, t, p) {
+      const etkin = p.durum !== 'yok', yuksek = p.durum === 'yuksek';
+      const u = S.clamp(t / 1.4, 0, 1), ayrilma = etkin ? S.clamp((t - 1) / 1.5, 0, 1) : 0;
+      const x = S.dar ? 180 : 153, y = S.dar ? 146 : 172;
+      const px = S.dar ? 180 : 490, py = S.dar ? 297 : 156;
+      const kesik = p.durum === 'yok' ? 12 * S.clamp((t - 1.7) / 2, 0, 1) : 0;
+      let c = etiket(S, x, S.dar ? 24 : 39, 'Plazminojen')
+        + S.t(x, S.dar ? 47 : 63, 'Kringle halkaları', { a: 'middle', c: 'm' })
+        + lif(S, x, y, 210, 0) + kringle(S, x, y - 7 - 38 * ayrilma, etkin, u)
+        + etiket(S, x, y + 37, 'Fibrin');
+      const a = S.dar ? [57, 151] : [266, 127], b = S.dar ? [57, 237] : [380, 127];
+      c += S.ok([a, b], { renk: etkin ? 'clin' : 'basic', kesik: etkin });
+      if (etkin) c += S.dar ? S.cizgi([ [48, 231], [66, 231] ], { renk: 'clin', w: 4 })
+        : S.cizgi([ [373, 117], [373, 137] ], { renk: 'clin', w: 4 });
+      c += etiket(S, px, S.dar ? 218 : 39, 'Plazmin')
+        + '<g opacity="' + (etkin && !yuksek ? 0.35 : 1) + '">'
+        + plazmin(S, px, py - (etkin ? 8 : 10 * (1 - u)), 0.9) + '</g>'
+        + lif(S, px, py + 18, 208, kesik)
+        + etiket(S, px, py + 56, etkin ? 'Fibrin korunur' : 'Fibrin parçalanır');
+      if (yuksek) {
+        c += S.t(px, S.dar ? 245 : 69, 'Nonkompetitif blok', { a: 'middle', renk: 'clin' })
+          + S.cizgi([ [px + 44, py - 31], [px + 57, py - 45] ], { renk: 'clin', w: 3 })
+          + S.cizgi([ [px + 37, py - 37], [px + 51, py - 25] ], { renk: 'clin', w: 3 });
+      }
+      return c;
+    },
+    metin(p) {
+      if (p.durum === 'yok') return 'Fibrine bağlanan plazminojen plazmine dönüşür. Plazmin fibrini parçalar. [[K3 s. 385]]';
+      if (p.durum === 'yuksek') return 'Yüksek derişimde traneksamik asit, plazminojen üzerindeki etkisine ek olarak plazmini nonkompetitif biçimde bloke eder. [[K3 s. 385]]';
+      return 'Traneksamik asit (TXA), beş lizin bağlanma bölgesine tutunur. Plazminojen fibrinden ayrılır. Kesikli ok, plazmine dönüşümün kompetitif inhibisyonunu gösterir. [[K3 s. 385]] Kringle adı, ilmeklerin benzediği İskandinav hamur işinden gelir. [[K3 s. 385]]';
+    },
   });
 
-  /* 1) Traneksamik asit — 3 adımlı fibrinoliz & inhibisyon mekanizması (SEKIL.adim) */
-  VIZ.a24d_txa = (el) => SEKIL.adim(el, {
-    baslik: 'Traneksamik asit: Kringle mekanizması, doz ve nöbet riski',
-    vb: [640, 232], vbDar: [360, 294], hareket: true,
-    adimlar: [
-      {
-        ad: 'Kringle Hedefi',
-        metin: 'Sentetik lizin türevi traneksamik asit, plazminojenin 3 disülfid bağlı Kringle alanındaki 5 lizin bağlanma bölgesine bağlanır. [[K3 s. 385]] Kringle adı, yapının benzediği İskandinav hamur işinden gelir. [[K3 s. 385]]',
-        ciz: (S, t) => {
-          const d = S.dar, W = S.w;
-          if (d) {
-            return S.kutu(14, 12, W - 28, 72, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Plazminojen · Kringle Alanı', '3 disülfid bağı · büyük ilmek', '5 lizin bağlanma bölgesi'], lh: 21 })
-              + S.ok([[W / 2, 110], [W / 2, 84]], { renk: 'accent' })
-              + S.kutu(14, 110, W - 28, 72, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Traneksamik Asit (Lizin Türevi)', '1960’larda tanımlandı · Tablet / İV', 'Enflamasyonda da rolü düşünülür'], lh: 21 })
-              + S.kutu(14, 198, W - 28, 76, { dolgu: 'paper', renk: 'line', yazi: ['Normalde: Plazminojen → Plazmin', 'Kringle: bağımsız protein bölgesi', 'Proteolitik aktiviteyi düzenler'], lh: 21 });
-          }
-          return S.kutu(16, 16, 190, 96, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Traneksamik Asit', '1960’lar · Lizin türevi', 'Tablet & İV formülasyon'], lh: 22 })
-            + S.ok([[206, 64], [242, 64]], { renk: 'accent' })
-            + S.akis([[206, 64], [242, 64]], t, { renk: 'accent', n: 3 })
-            + S.kutu(242, 16, 382, 96, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Plazminojen Kringle Bölgesi (5 Lizin Bölgesi)', '3 disülfid bağlı ilmekler · proteolitik düzenleme', 'Plazminojen fibrinden ayrılır'], lh: 22 })
-            + S.kutu(16, 130, 608, 84, { dolgu: 'paper', renk: 'line', yazi: ['Kringle bağımsız bir protein bölgesidir. Adı bir İskandinav hamur işinden gelir.', 'Traneksamik asidin enflamasyonda da rolü olabilir.'], lh: 23 });
-        },
-      },
-      {
-        ad: 'İkili Blokaj',
-        metin: 'Plazminojenin aktivasyonunu kompetitif inhibe eder ve plazminojeni fibrinden ayırır; yüksek konsantrasyonda plazmini nonkompetitif bloke eder. [[K3 s. 385]]',
-        ciz: (S, t) => {
-          const d = S.dar, W = S.w;
-          if (d) {
-            return S.kutu(14, 12, W - 28, 76, { dolgu: 'ok-soft', renk: 'ok', yazi: ['1) Kompetitif İnhibisyon', '5 lizin bölgesine bağlanır', 'Plazminojen → Plazmin önlenir'], lh: 21 })
-              + S.kutu(14, 102, W - 28, 76, { dolgu: 'warn-soft', renk: 'warn', yazi: ['2) Fibrinden Ayırma + Blokaj', 'Plazminojen fibrinden ayrılır', 'Yüksek kons.: Plazmin nonkompetitif'], lh: 21 })
-              + S.ok([[W / 2, 178], [W / 2, 206]], { renk: 'ok' })
-              + S.kutu(14, 206, W - 28, 68, { dolgu: 'paper', renk: 'line', yazi: ['Sonuç: Pıhtı çözünmesi inhibe', 'Tromboz risk faktörü olmayanlarda'], lh: 22 });
-          }
-          return S.kutu(16, 18, 288, 100, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Plazminojen Üzerindeki Etki', '• Plazminojen aktivasyonu kompetitif ↓', '• Plazminojen fibrinden ayrılır'], lh: 22 })
-            + S.kutu(336, 18, 288, 100, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Yüksek Konsantrasyon', '• Aktif plazmini nonkompetitif bloke', '  ederek pıhtı yıkımını engeller'], lh: 22 })
-            + S.ok([[160, 118], [260, 146]], { renk: 'ok' })
-            + S.ok([[480, 118], [380, 146]], { renk: 'warn' })
-            + S.kutu(16, 146, 608, 68, { dolgu: 'paper', renk: 'line', yazi: ['Sonuç: Pıhtı çözünmesi (fibrinoliz) inhibe olur.', 'Yalnız tromboz risk faktörü bulunmayan hastalarda kullanılmalıdır.'], lh: 22 });
-        },
-      },
-      {
-        ad: 'Doz & Nöbet',
-        metin: 'Ameliyathanede ampirik 0,5–1 g yavaş İV bolus (± 8 saatte 1 g) uygulanır; kalp cerrahisi sonrasında > 10 mg/kg dozlarda nöbet bildirilmiştir. [[K3 s. 386]]',
-        ciz: (S) => {
-          const d = S.dar, W = S.w;
-          if (d) {
-            return S.kutu(14, 12, W - 28, 86, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Kullanım & Ameliyathane Dozu', 'Menoraji · Majör travma · Elektif artroplasti', '0,5–1 g yavaş İV bolus ± 8 saatte ek 1 g'], lh: 21 })
-              + S.kutu(14, 112, W - 28, 84, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Nöbet Riski (> 10 mg/kg, Kalp Cer.)', 'Olası: GABA reseptör inhibisyonu', 'Olası: Serebral vazokonstriksiyon → iskemi'], lh: 21 })
-              + S.kutu(14, 210, W - 28, 64, { dolgu: 'paper', renk: 'line', yazi: ['Risk faktörü olmayanda protrombotik', 'potansiyel muhtemelen abartılmıştır'], lh: 21 });
-          }
-          return S.kutu(16, 16, 294, 112, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Endikasyon & Ampirik Doz', 'Menoraji, majör travma, elektif artroplasti,', 'kalp ve obstetrik cerrahi', '0,5–1 g yavaş İV bolus ± 8 saatte ek 1 g'], lh: 22 })
-            + S.kutu(330, 16, 294, 112, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Yüksek Doz (> 10 mg/kg) Nöbetleri', 'Kalp cerrahisi sonrası olası mekanizmalar:', '• GABA reseptör inhibisyonu', '• Serebral vazokonstriksiyon → iskemi'], lh: 22 })
-            + S.kutu(16, 144, 608, 68, { dolgu: 'paper', renk: 'line', yazi: ['Protrombotik potansiyel: belirgin tromboz risk faktörü olmayanlarda', 'muhtemelen fazla vurgulanmıştır; risk faktörü varsa kullanılmamalıdır.'], lh: 22 });
-        },
-      },
-    ],
-  });
-
-  /* 2) Aprotinin — hedefler, 2007/2012 EMA ve ACT etkileşimi */
-  const aproVeri = {
-    'Hedef & EMA Süreci': {
-      renk: 'basic',
-      k1: S => S.dar
-        ? ['Doğal proteolitik enzim inhibitörü', 'Tripsin · Plazmin · Doku kallikreini', 'Kompleksin fibrinolitik etkisi azalır']
-        : ['Doğal proteolitik enzim inhibitörü: tripsin, plazmin & doku kallikreini', 'Streptokinaz–plazminojen kompleksinin fibrinolitik aktivitesi azalır'],
-      k2: S => S.dar
-        ? ['2007: morbidite/mortalite kaygısıyla çekildi', '2012 EMA: askıyı kaldırma önerisi', 'Yalnız yüksek kanama riskli CABG']
-        : ['2007: morbidite/mortalite kaygısıyla dünya çapında kaldırıldı', '2012 EMA: yüksek kanama riskli CABG’de yarar > risk nedeniyle önerildi'],
-      metin: 'Aprotinin streptokinaz–plazminojen kompleksinin fibrinolitik aktivitesini de baskılar. [[K3 s. 386]] Dünya çapındaki 2007 geri çekilmesinin ardından 2012’de EMA yüksek kanama riskli CABG için askıya almanın kaldırılmasını önermiştir. [[K3 s. 386]]',
+  VIZ.a24d_aprotinin = el => SEKIL.sahne(el, {
+    baslik: 'Plazmin ile fibrin lifi arasındaki etkileşim',
+    vb: [640, 262], vbDar: [360, 270], hareket: true, sure: 5, dongu: false,
+    secenek: { id: 'ilac', ad: 'Aprotinin', liste: [
+      { d: 'var', ad: 'Aprotinin var' }, { d: 'yok', ad: 'İlaç yok' },
+    ] },
+    ciz(S, t, p) {
+      const varMi = p.ilac === 'var', x = S.w / 2;
+      const u = S.clamp(t / 2, 0, 1);
+      const y = varMi ? 104 : 104 + u * 56;
+      const aralik = varMi ? 0 : 18 * S.clamp((t - 2) / 1.5, 0, 1);
+      let c = etiket(S, x, 32, 'Plazmin') + plazmin(S, x, y, 1.3);
+      if (varMi) {
+        const dx = x + 70 * (1 - u), dy = y + 38 + 19 * (1 - u);
+        c += `<g transform="translate(${dx} ${dy})">
+          <path d="M-24 0 Q-20 -11 -10 -9 Q0 -31 9 -12 Q14 -6 20 -6 Q33 -2 24 11 Q20 23 7 19 Q-2 28 -14 18 Q-31 17 -24 0Z" fill="${S.renk('clin-soft')}" stroke="${S.renk('clin')}" stroke-width="2.6"/>
+          <path d="M-17 6 Q-7 -2 0 4 T18 6" fill="none" stroke="${S.renk('clin')}" stroke-width="2"/></g>`
+          + S.cizgi([ [x - 72, y + 55], [dx - 28, dy + 10] ], { renk: 'clin', w: 1 })
+          + S.t(x - 76, y + 59, 'Aprotinin', { a: 'end', renk: 'clin', c: 'b' });
+      }
+      return c + lif(S, x, 185, S.dar ? 296 : 470, aralik)
+        + etiket(S, x, 238, varMi ? 'Fibrin lifi korunur' : 'Fibrin lifi kesilir');
     },
-    'ACT, Anafilaksi & Kinetik': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['Anafilaksi dahil aşırı duyarlılık', 'Heparinize kanda ACT’yi UZATIR', 'Heparin/protamin protokolünü uyarla']
-        : ['Aşırı duyarlılık reaksiyonları (anafilaksi dahil) gelişebilir', 'Heparinize kanın ACT’sini uzatır → heparin/protamin uyarlanmalı'],
-      k2: S => S.dar
-        ? ['Kinetik (K3 s. 386):', 'Böbreklerde metabolize edilir', 've böbreklerden elimine edilir']
-        : ['Eliminasyon kinetiği: böbrekte metabolize edilir ve böbrekten atılır'],
-      metin: 'Aprotinin anafilaksi riski taşır, böbrekte metabolize edilip elimine edilir ve heparinize kanın ACT’sini uzattığından heparin/protamin protokollerinin değiştirilmesini gerektirir. [[K3 s. 386]]',
-    },
-  };
-  VIZ.a24d_aprotinin = (el) => SEKIL.sahne(el, {
-    baslik: 'Aprotinin: proteaz hedefleri, 2012 EMA önerisi ve ACT uyarısı',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Başlık', Object.keys(aproVeri)),
-    metin: p => aproVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = aproVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin: p => p.ilac === 'var'
+      ? 'Aprotinin plazmini inhibe eder. Bu etki fibrinin parçalanmasını baskılar. [[K3 s. 386]]'
+      : 'Plazminin proteolitik etkisiyle fibrin lifi parçalanır. [[K3 s. 385–386]]',
   });
 })();

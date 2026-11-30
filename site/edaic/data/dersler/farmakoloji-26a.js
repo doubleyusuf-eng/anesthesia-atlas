@@ -45,7 +45,7 @@ SAYFALAR['dersler/farmakoloji/26a'] = {
 <section class="wrap blk ders-sec" id="a26a-metab">
   <h2>Adrenal korteks ve metabolik etkiler</h2>
   <p class="intro">Adrenal korteks <b>zona fasikülata/retikülaristen</b> glukokortikoidleri, <b>zona glomerulozadan</b> mineralokortikoidleri salgılar. Başlıca endojen glukokortikoid <b>hidrokortizon</b>; sentetikler prednizolon, metilprednizolon, betametazon, deksametazon ve triamsinolondur. [[K3 s. 401]]</p>
-  <div class="viz"><div class="viz-head"><h3>Adrenal korteks hormonları ve glukokortikoidlerin metabolik etkileri</h3></div><div data-viz="a26a_metab"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Korteks kökeni ve kronik yüksek doz toksisitesi. [[K3 s. 401]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Glukozun yönü: karaciğerden kana, kandan kasa</h3></div><div data-viz="a26a_metab"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Noktalar glukozun hareketini gösterir. Akımlar nitel olarak karşılaştırılmıştır. [[K3 s. 401]]</p></div>
   <ul class="ozet">
     <li><b>Karbonhidrat, protein, yağ ve kemik.</b> Glukokortikoidler glukoneogenezi (protein gibi karbonhidrat dışı kaynaktan glukoz sentezi), glikojen depolanmasını ve hepatik glukoz salınımını uyarır; periferik glukoz alımını inhibe ederek hiperglisemi, glikozüri yapıp diyabeti tetikleyebilir. Protein katabolizmasını artırıp sentezini inhibe ederler (<b>diyetteki protein artışı bunu geri döndürmez</b>): yüksek/uzun dozda kas güçsüzlüğü/erimesi, ince deri ve strialar ile mide mukozasında ülserasyon yatkınlığı gelişir. Yağ ekstremitelerden gövde, boyun ve yüze dağılır; kemik katabolizması <b>osteoporoza</b> yol açar. [[K3 s. 401]]</li>
   </ul>
@@ -54,7 +54,7 @@ SAYFALAR['dersler/farmakoloji/26a'] = {
 <section class="wrap blk ders-sec" id="a26a-anti">
   <h2>Antienflamatuvar, immünosupresif etkiler ve göreli potens</h2>
   <p class="intro">Glukokortikoidler akut enflamasyonda doku transüdası ile hücresel ödemi azaltır ve PMN ile makrofaj göçünü engeller. [[K3 s. 401]]</p>
-  <div class="viz"><div class="viz-head"><h3>Lipokortin–fosfolipaz A₂ blokajı, immünosupresyon ve göreli potens</h3></div><div data-viz="a26a_anti"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Araşidonik asit baskılanması, IL-1/IL-2 ve Tablo 26.1. [[K3 s. 401–402]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Zar fosfolipidinden araşidonik aside</h3></div><div data-viz="a26a_anti"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik görünüm. Kıvrımlı zincir, fosfolipitten ayrılan araşidonik asidi gösterir. [[K3 s. 401]]</p></div>
   <ul class="ozet">
     <li><b>Antienflamatuvar mekanizma.</b> Fosfolipaz A₂’yi (membran fosfolipitini araşidonik aside ayıran enzim) inhibe eden <b>lipokortini</b> uyararak prostaglandinler, lökotrienler ve PAF üretimini baskılarlar. Enfeksiyon direnci düşebilir (<b>latent tüberküloz yeniden aktive olabilir</b>) ve klinik bulgular hastalık ilerleyene kadar gizlenebilir. [[K3 s. 401]]</li>
     <li><b>İmmünosupresif etkiler.</b> Makrofaj fonksiyonunu baskılar, dolaşımdaki T-lenfosit sayısını, lenfosit taşınmasını ve antikor üretimini azaltır; <b>interlökin 1 ve 2</b> inhibisyonuyla lenfosit proliferasyonunu düşürürler. [[K3 s. 402]]</li>
@@ -75,7 +75,7 @@ SAYFALAR['dersler/farmakoloji/26a'] = {
 <section class="wrap blk ders-sec" id="a26a-diger">
   <h2>Adrenal baskılanma, sıvı retansiyonu ve permisif etkiler</h2>
   <p class="intro">Uzun süreli ekzojen steroid, CRH ve ACTH üzerindeki negatif geri bildirimle aylarca sürebilen adrenal atrofi yapar (Şekil 26.1). [[K3 s. 402]]</p>
-  <div class="viz"><div class="viz-head"><h3>HPA ekseni baskılanması, mineralokortikoid etki ve permisif etkiler</h3></div><div data-viz="a26a_diger"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Geri bildirim döngüsü (Şekil 26.1) ve katekolamin yanıtlılığı. [[K3 s. 402–403]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Kortizolün negatif geri bildirimi</h3></div><div data-viz="a26a_diger"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şekil 26.1’in nitel gösterimi. Küt uçlar baskılanan iki merkezi gösterir. [[K3 s. 402]]</p></div>
   <ul class="ozet">
     <li><b>Adrenal baskılanma ve sıvı retansiyonu.</b> Ani kesme veya enfeksiyon/cerrahi stresi ek hidrokortizon verilmezse hipotansiyon ve olası KV kollaps riski taşır. Zayıf mineralokortikoid aktivite distal tübülde Na⁺ tutar ve K⁺ atar (yüksek dozlarda ödem, HT, kalp yetmezliği); sodyum tutucu etki <b>hidrokortizon ve kortizonda en yüksek, prednizolonda daha düşük, metilprednizolon ve deksametazonda en düşüktür</b>. [[K3 s. 402–403]]</li>
     <li><b>Permisif etkiler.</b> Vasküler düz kasın dolaşımdaki katekolaminlere etkin yanıt vermesini sağlar; sepsiste kortizol uygunsuz düşük olabileceğinden yüksek inotrop gereksinimi doğabilir ve <b>İV hidrokortizon</b> yanıtı iyileştirebilir. Glukagon/katekolaminlerin kalorijenik etkileri ile katekolaminlerin lipolitik ve bronkodilatör etkileri de permisiftir. [[K3 s. 403]]</li>
@@ -85,7 +85,7 @@ SAYFALAR['dersler/farmakoloji/26a'] = {
 <section class="wrap blk ders-sec" id="a26a-periop">
   <h2>Perioperatif steroid desteği</h2>
   <p class="intro">Adrenal yetmezlik (AI); primer (adrenal), sekonder (ACTH/CRH) veya en sık <b>tersiyer</b> (steroid tedavisi; bazen sekonderde gruplanır) olabilir ve destek olağan tedaviye <b>ek</b> verilir. &gt;1 ay <b>5 mg prednizolon</b> ve standart <b>inhale steroidler</b> bile kısa Synacthen testini bozabildiğinden düşük yan etkili desteğin verilmesi önerilir. [[K3 s. 403]]</p>
-  <div class="viz"><div class="viz-head"><h3>Perioperatif adrenal yetmezlik yönetimi: Primer/Sekonder vs Tersiyer AI</h3></div><div data-viz="a26a_periop"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Primer AI’da deksametazon önerilmez (mineralokortikoid etkisi yok). [[K3 s. 404–405]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Primer ve sekonder adrenal yetmezlikte cerrahi sonrası hidrokortizon</h3></div><div data-viz="a26a_periop"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Tablo 26.2’nin cerrahi dalı. Destek olağan steroid tedavisine eklenir. [[K3 s. 403–404]]</p></div>
   <div class="tbl-wrap"><table class="tbl">
     <caption>Tablo 26.2 Primer ve Sekonder Adrenal Yetmezlikte steroid desteği [[K3 s. 404]]</caption>
     <thead><tr><th>Durum</th><th>İntraoperatif</th><th>Postoperatif</th></tr></thead>

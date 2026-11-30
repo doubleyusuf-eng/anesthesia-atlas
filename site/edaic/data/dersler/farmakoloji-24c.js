@@ -46,52 +46,52 @@ SAYFALAR['dersler/farmakoloji/24c'] = {
 <section class="wrap blk ders-sec" id="a24c-dabigatran">
   <h2>Direkt trombin inhibitörü: dabigatran</h2>
   <p class="intro">İlk ruhsatlanan NOAC’lardan biri olan dabigatran kompetitif bir direkt trombin inhibitörüdür; son ortak yolun kritik bir bölümünü bloke ettiği için çok etkili bir antikoagülandır. [[K3 s. 380]]</p>
-  <div class="viz"><div class="viz-head"><h3>Dabigatran: dozlar, renal bağımlılık ve etkileşimler</h3></div><div data-viz="a24c_dabigatran"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Doz rejimleri, eGFR kontrendikasyonu ve etkileşimler kitaptan. [[K3 s. 380–381]]</p></div>
   <ul class="ozet">
     <li><b>Kullanım, kinetik ve yan etkiler.</b> Artroplastide VTE profilaksisinde günde bir kez <b>220 mg</b>, AF’de günde iki kez <b>150 mg</b> kullanılır. Ön ilaç <b>dabigatran eteksilat</b> plazma/karaciğer esterazlarıyla hızla aktif dabigatrana dönüşür; &lt;%10 karaciğer glukuronidasyonuna uğradığından eliminasyonu başlıca böbrek fonksiyonuna bağlıdır ve yaşlı/böbrek bozukluğunda eGFR’ye göre ayarlanır (kitap <code>eGFR &lt; 30 mL/dk/1,732 m²</code> altında kontrendike yazar). Kanama (özellikle intrakraniyal kanama varfarinden seyrek) ve ilacı alanların <b>%35’ine kadarında</b> Gİ rahatsızlık gelişebilir (artroplasti sonrası iyileşmede can sıkıcı). [[K3 s. 380–381]]</li>
     <li><b>Etkileşimler.</b> Ketokonazol, rifampisin, fenitoin ve karbamazepinden kaçınılması, amiodaron dozunun azaltılması ve dabigatrandan önceki 2 saat içinde verapamilden kaçınılması kitapta önerilir; PPİ’ler emilimi <b>%25’e kadar</b> azaltabilir. Bu nedenlerle ve etkinlik profili yüzünden NOAC’lar arasında en yaygın kullanılanı değildir. [[K3 s. 381]]</li>
   </ul>
+  <div class="viz"><div class="viz-head"><h3>Dabigatran trombine nasıl bağlanır?</h3></div><div data-viz="a24c_dabigatran"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim. Ön ilacın etkinleşmesi ve trombinin bağlanma cebi gösterilmiştir. [[K3 s. 380–381]]</p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="a24c-xa">
   <h2>Direkt Faktör Xa inhibitörleri: rivaroksaban, apiksaban ve edoksaban</h2>
   <p class="intro">Pıhtılaşma kaskadının son ortak yolunu direkt Faktör Xa inhibisyonuyla bloke eden üç ajan hepatik metabolizma, biliyer atılım ve P-gp etkileşimleri bakımından ayrılır. [[K3 s. 381–382]]</p>
-  <div class="viz"><div class="viz-head"><h3>Direkt Faktör Xa inhibitörleri: rivaroksaban, apiksaban ve edoksaban</h3></div><div data-viz="a24c_xa"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Biyoyararlanım, CYP3A4/P-gp ve LMWH karşılaştırması kitaptan. [[K3 s. 381–382]]</p></div>
   <ul class="ozet">
     <li><b>Rivaroksaban.</b> VTE profilaksisi <b>10 mg 1×/gün</b>, VTE tedavisi (<b>21 gün 15 mg 2×</b> ardından <b>20 mg 1×</b>) ve AF’de (<b>20 mg 1×</b>) kullanılır. Oral biyoyararlanımı <b>%80–100</b>, etki başlangıcı 2–3 saat ve %70’i hepatik (CYP3A4, CYP2J2) yıkımlıdır (yaş/ağırlık/cinsiyetle değişmeyen öngörülebilir kinetik); kitap eGFR &gt; 30’da doz azaltımı gerekmediğini yazar. Ketokonazolle kaçınılmalı; eritromisin, klaritromisin (düzey ↑) ve CYP3A4 indükleyicileriyle (düzey ↓) dikkatli olunmalıdır; yine de dabigatrandan daha az etkileşimi vardır. Kanama profili varfarine göre elverişlidir, Gİ yakınma sıktır. [[K3 s. 381]]</li>
     <li><b>Apiksaban ve Edoksaban.</b> <b>Apiksaban</b> VTE profilaksisinde 2,5 mg 2×/gün, AF’de 5 mg 2×/gün kullanılır; oral biyoyararlanımı <b>%50</b> olup CYP3A4 metabolizması ve renal atılıma sınırlı (biliyer atılıma daha fazla) bağımlıdır (etki birkaç saatte öngörülebilir biçimde başlar; kitap eGFR &gt; 30’da doz ayarı gerektirmediğini belirtir; etkileşim verisi azdır, CYP3A4 indükleyicileri düzeyi azaltabilir). <b>Edoksaban</b> besin etkileşimi olmayan günde tek doz alternatiftir, ancak P-gp inhibitörleri (ketokonazol, eritromisin, verapamil, siklosporin) düzeyi belirgin artırır, P-gp indükleyicisi rifampin belirgin düşürür. LMWH ile kıyaslandığında VTE/kanama açısından dabigatran eşdeğer, rivaroksaban daha az VTE / daha fazla kanama, apiksaban daha az kanama / eşdeğer VTE gösterir; seçimi bireysel öncelikler belirler. [[K3 s. 382]]</li>
   </ul>
+  <div class="viz"><div class="viz-head"><h3>P-glikoprotein edoksaban düzeyini nasıl değiştirir?</h3></div><div data-viz="a24c_xa"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim. Taşıma ve plazma düzeyindeki değişimler nitelikseldir. [[K3 s. 381–382]]</p></div>
   <div class="note plain"><b>Atlas notu.</b> Kitap birimi <code>1,732 m²</code> diye yazar; doğrusu yüzey normalize <code>mL/dk/1,73 m²</code>dir. Tek eGFR &gt; 30 eşiği her endikasyonda yeterli değildir; ör. AF’de apiksaban yaş ≥80, ağırlık ≤60 kg, kreatinin ≥1,5 mg/dL ölçütlerinden ikisi varsa azaltılır.</div>
 </section>
 
 <section class="wrap blk ders-sec" id="a24c-izlem">
   <h2>NOAC izlemi, doz aşımı ve nöroaksiyel anestezi</h2>
   <p class="intro">NOAC etkisini ölçen testler sınırlıdır; oral antikoagülanların sayısı arttıkça nöroaksiyel blok planlaması da karmaşıklaşır. [[K3 s. 382–383]]</p>
-  <div class="viz"><div class="viz-head"><h3>NOAC izlemi, doz aşımı değerlendirmesi ve nöroaksiyel blok</h3></div><div data-viz="a24c_izlem"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Özel test sınırları ve kılavuz başvurusu kitaptan. [[K3 s. 382–384]]</p></div>
   <ul class="ozet">
     <li><b>Laboratuvar ve nöroaksiyel planlama.</b> Kromojenik anti-faktör Xa, dilüe trombin zamanı ve ekarin pıhtılaşma testleri doğrulanmış hedef ve standardizasyon eksikliğiyle sınırlıdır. Kitap doz aşımı kuşkusunda normal aralıktaki standart testlerin önemli doz aşımını dışlayabileceğini, ancak bozulmuşlarsa koagülopati derecesini ölçemeyeceğini yazar. Varfarin nöroaksiyel blokta INR ile doğrulanabilirken NOAC’larda güvenilir rutin test yoktur; farklı böbrek bağımlı yarılanma ömürleri ile endikasyona (VTE profilaksi vs VTE/AF tedavi) bağlı kesme süreleri için <b>en güncel uluslararası kılavuzlara başvurulmalıdır</b>. [[K3 s. 382–384]]</li>
   </ul>
+  <div class="viz"><div class="viz-head"><h3>Nöroaksiyel blok öncesinde hangi bilgiye başvurulur?</h3></div><div data-viz="a24c_izlem"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şema, kitapta tarif edilen değerlendirme yollarını gösterir. [[K3 s. 382–384]]</p></div>
   <div class="note plain"><b>Atlas notu.</b> Kitap normal standart testlerin önemli doz aşımını dışlayabileceğini yazar; oysa rutin testlerin NOAC duyarlılığı ilaca ve reaktife bağlıdır ve özellikle apiksabanda normal PT/aPTT terapötik hatta üzerindeki düzeyleri dışlamaz.</div>
 </section>
 
 <section class="wrap blk ders-sec" id="a24c-antidot">
   <h2>NOAC etkilerinin geri döndürülmesi: antidotlar</h2>
   <p class="intro">Kitap yazılırken NOAC etkisini geri çevirebilen birkaç ajan kullanıma girmiş ya da değerlendirilmekteydi: özgül bir antikor fragmanı, değiştirilmiş bir rekombinant faktör Xa ve araştırma evresindeki bir molekül. [[K3 s. 382–383]]</p>
-  <div class="viz"><div class="viz-head"><h3>NOAC antidotları: idarusizumab, andeksanet alfa ve siraparantag</h3></div><div data-viz="a24c_antidot"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Doz, saklama koşulları ve trombotik riskler kitaptan. [[K3 s. 383]]</p></div>
   <ul class="ozet">
     <li><b>İdarusizumab.</b> Dabigatrana ve metabolitlerine özgül, geri dönüşümsüz bağlanan hümanize monoklonal antikor fragmanıdır; 30 dk’da etki başlar ve çoğunda 24 saat sürer. Kitapta İV 2,5 g (bir kez tekrarlanabilir) dozunda verildiği yazar. Böbrekten atılır (BY’de dabigatranla birlikte maruziyeti yükselir); buzdolabında saklanır ve ışığa maruz kalan ilaç <b>6 saat içinde</b> kullanılmalıdır. [[K3 s. 383]]</li>
     <li><b>Andeksanet alfa ve Siraparantag.</b> <b>Andeksanet alfa</b> aktif serini alaninle değiştirilmiş ve Gla bölgesi çıkarılmış, enzimatik aktivitesi olmayan rekombinant insan faktör Xa’sıdır; rivaroksaban, apiksaban ve edoksabanı doğal faktör Xa’ya benzer afiniteyle bağlar, ayrıca <b>fondaparinuksu tamamen</b> ve <b>LMWH’yi kısmen</b> geri çevirir. Buzdolabında saklanan 100/200 mg flakonları sulandırılır; t½ 1 saat olduğundan 10 dk’da 400 mg bolus + 120 dk’da 480 mg infüzyonla uygulanır (son doz zaman/büyüklüğüne göre 2× artırılabilir). Araştırmalarda DVT (%6), iskemik inme (%5), akut MI (%3) ve aynı listede pnömoni (%5) gözlenmiştir (sağlıklı gönüllülerde yok). <b>Siraparantag</b> ise UFH, LMWH, direkt trombin ve direkt Xa inhibitörlerini bağladığı gösterilen ancak halen klinik araştırma evresindeki katyonik «evrensel antidot» adayıdır. [[K3 s. 383]]</li>
   </ul>
+  <div class="viz"><div class="viz-head"><h3>Antidot antikoagülanı nerede tutar?</h3></div><div data-viz="a24c_antidot"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim. Moleküller arasındaki boyut oranları ölçekli değildir. [[K3 s. 383]]</p></div>
   <div class="note plain"><b>Atlas notu.</b> Kitap idarusizumabı 2,5 g (bir kez tekrar) olarak verir; standart önerilen doz art arda iki 2,5 g flakonla toplam 5 g’dır. Andeksanet alfa paragrafında diğer trombotik olaylarla aynı listede anılan pnömoni ise tromboembolik bir olay olmayıp ayrı bir sık bildirilen advers reaksiyondur. [[K3 s. 383]]</div>
 </section>
 
 <section class="wrap blk ders-sec" id="a24c-fibrinolitik">
   <h2>Fibrinolitik ilaçlar: streptokinaz, alteplaz ve ürokinaz</h2>
   <p class="intro">Fibrinolitik ajanlar plazminojeni aktif plazmine dönüştürerek oluşmuş arteriyel veya venöz pıhtıları lizise uğratır. [[K3 s. 384]]</p>
-  <div class="viz"><div class="viz-head"><h3>Fibrinolitik ajanlar: streptokinaz, alteplaz ve ürokinaz</h3></div><div data-viz="a24c_fibrinolitik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Antijenisite aralığı ve fibrin seçiciliği kitaptan. [[K3 s. 384]]</p></div>
   <ul class="ozet">
     <li><b>Streptokinaz, Alteplaz ve Ürokinaz.</b> C grubu β-hemolitik streptokok enzimi olan <b>streptokinaz</b> akut MI, tıkalı periferik arter, PE ve DVT’de İV yükleme (önceki enfeksiyon antikorlarını nötralize için) + infüzyonla verilir (antikor kompleksi hızla temizlenir, plazminojen kompleksi küçük fragmanlara parçalanır); aktif iç kanama, yakın inme ve ağır HT kontrendikedir; reperfüzyon aritmisi/hipotansiyon yapabilir ve çok antijenik olduğundan önceki maruziyetten <b>5 gün ile 12 ay arası</b> alternatif aranmalıdır. <b>Alteplaz (rt-PA)</b> yalnız fibrine bağlandığında aktifleşen bir glikoprotein olup sistemik fibrinolizi streptokinazdan azdır. Önceleri erkek idrarından elde edilen, bugün böbrek hücre kültüründen/rekombinant proürokinaz şeklinde hazırlanan <b>ürokinaz</b> antijenik değildir ve AV şant pıhtılarının lizisiyle dirençli trombüslü hifemada kullanılır. [[K3 s. 384]]</li>
   </ul>
+  <div class="viz"><div class="viz-head"><h3>Plazmin oluşumu ve fibrin ağının çözülmesi</h3></div><div data-viz="a24c_fibrinolitik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim. Fibrin liflerindeki kesintiler pıhtı lizisini gösterir. [[K3 s. 384]]</p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="a24c-p1">

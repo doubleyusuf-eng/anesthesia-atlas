@@ -47,7 +47,12 @@ SAYFALAR['dersler/farmakoloji/21b'] = {
 <section class="wrap blk ders-sec" id="a21b-kolloid">
   <h2>Kolloidler: jelatinler, HES ve albümin</h2>
   <p class="intro">Kolloidler büyük moleküllerin ya da mikroskobik parçacıkların ikinci bir madde içinde dağıldığı homojen, kristal yapıda olmayan maddelerdir; parçacıklar çökmez, sıradan filtrasyon veya santrifüjle ayrılamazlar ve çoğunlukla %0,9 NaCl içinde (bazen glukoz veya dengeli çözeltide) sunulurlar. [[K3 s. 319]]</p>
-  <div class="viz"><div class="viz-head"><h3>Kolloid gruplarının özellikleri ve güvenlik uyarıları</h3></div><div data-viz="a21b_kolloid"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Özellikler ve insidanslar kitaptan. [[K3 s. 319–321]]</p></div>
+  <ul class="ozet">
+    <li>Jelatinlerin &gt;%95’i değişmeden idrarla atılır. [[K3 s. 319]]</li>
+    <li>HES retiküloendotelyal sistemde birikebilir. [[K3 s. 320]]</li>
+    <li>Albümin plazmada asidik ilaçları bağlar. [[K3 s. 321]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>İki jelatin çözeltisinde elektrolit yükü</h3></div><div data-viz="a21b_kolloid"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Tablo 21.2’deki konsantrasyonlar hacimle çarpılarak çizildi. [[K3 s. 320]]</p></div>
   <ul class="ozet">
     <li><b>Sınıflama.</b> Yarı sentetik kolloidler (jelatinler, artık İV kullanılmayan dekstranlar ve hidroksietil nişastalar [HES]) ile doğal insan plazması türevleri (insan albümini çözeltileri [HAS], plazma protein fraksiyonu, taze donmuş plazma, immünoglobulin) olarak ayrılır. [[K3 s. 319]]</li>
     <li><b>Jelatinler.</b> Sığır jelatininden ısıtma–soğutma ile üretilen yüksek molekül ağırlıklı proteinlerdir: süksinillenmiş (Gelofusine™) veya üre çapraz bağlı (Hemaccel™). Sayı ortalaması ozmotik aktif parçacıkları en iyi yansıtır; üreticiler genelde daha büyük olan ağırlık ortalamasını verir. &gt;%95’i değişmeden idrarla atılır, RES’te depolanmazlar ve “emilim olmaması kuralı” ile revize Starling etkileşimi nedeniyle plazma genişletmeleri çoğu kez kristalloidlere benzerdir. Tek önemli yan etki ~6,2/100.000 anafilaksi/anafilaktoid reaksiyondur (rokuronyuma benzer); pıhtılaşma kanıtı kesin değildir. Hemaccel™ kalsiyum içeriği nedeniyle önceki setinden kan infüze edilmemelidir; Avrupa kılavuzları şiddetli sepsis, ABH riski, kafa travması ve organ donöründe jelatinden kaçınmayı önerir. [[K3 s. 319–320]]</li>
@@ -70,7 +75,11 @@ SAYFALAR['dersler/farmakoloji/21b'] = {
 <section class="wrap blk ders-sec" id="a21b-bikarbonat">
   <h2>Sodyum bikarbonat</h2>
   <p class="intro">Başlıca ekstraselüler tampon olan bikarbonat–karbonik asit sistemi karbonik asit hızla çözünmüş CO₂ ve suya ayrışır; sistem pH normalin altına düştükçe daha etkili hale gelir; kitap çözünmüş CO₂’nin bikarbonata oranını 20:1 diye yazar. [[K3 s. 322]]</p>
-  <div class="viz"><div class="viz-head"><h3>Sodyum bikarbonat çözeltileri, endikasyonlar ve yan etkiler</h3></div><div data-viz="a21b_bikarbonat"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Konsantrasyon ve klinik etkiler kitaptan. [[K3 s. 322–323]]</p></div>
+  <ul class="ozet">
+    <li>%1,26 çözelti 150 mmol/L Na⁺ ve aynı miktarda HCO₃⁻ içerir. [[K3 s. 322]]</li>
+    <li>%8,4 çözeltide her iki iyonun konsantrasyonu 1000 mmol/L’dir. [[K3 s. 322]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>CO₂ ve bikarbonat hücre zarını nasıl geçer?</h3></div><div data-viz="a21b_bikarbonat"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik geçiş. Parçacık sayıları bir geçirgenlik oranı göstermez. [[K3 s. 322]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag basic">Çözeltiler ve kullanım</span><ul class="ozet" style="margin-top:8px">
       <li>%1,26 (150 mmol/L Na⁺ ve HCO₃⁻) ve %1,4 izotonik veya hafif hipotoniktir (Cl⁻ içermez, idame olabilir); %4,2 ve %8,4 hipertonik, ileri derecede iritan olup yalnız santral vene verilmeli ve belirgin sodyum yükü taşır (%8,4: 1000 mmol/L Na⁺ ve HCO₃⁻). [[K3 s. 322]]</li>
@@ -88,7 +97,12 @@ SAYFALAR['dersler/farmakoloji/21b'] = {
 <section class="wrap blk ders-sec" id="a21b-magnezyum">
   <h2>Magnezyum</h2>
   <p class="intro">K⁺’dan sonra ikinci en bol intraselüler katyon olan magnezyum (%99 intraselüler), enzim kofaktörü, ATP işlevi, nörotransmisyon ve nöromüsküler uyarılabilirlikte temel rol oynar (normal 0,7–1,0 mmol/L). [[K3 s. 323]]</p>
-  <div class="viz"><div class="viz-head"><h3>Magnezyum sülfat: klinik dozlar ve toksisite eşikleri</h3></div><div data-viz="a21b_magnezyum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Dozlar ve toksisite eşikleri kitaptan. [[K3 s. 323]]</p></div>
+  <ul class="ozet">
+    <li>&gt;4 mmol/L — bulantı, hiporefleksi ve peltek konuşma. [[K3 s. 323]]</li>
+    <li>&gt;6 mmol/L — kas güçsüzlüğü, solunum depresyonu ve bradikardi. [[K3 s. 323]]</li>
+    <li>&gt;10 mmol/L — kardiyak arrest. [[K3 s. 323]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Eklampside 4 g MgSO₄ yüklemesi</h3></div><div data-viz="a21b_magnezyum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Grafik sabit hızda yüklemeyi gösterir. İdame infüzyonu ayrı bir evredir. [[K3 s. 323]]</p></div>
   <ul class="ozet">
     <li><b>Preparat ve kullanım.</b> MgSO₄ %20 veya %50 çözelti halinde sunulur (10 mL %50 flakon = 5 g = 20 mmol). Akut şiddetli astımda 20 dakikada 2 g İV (düz kas gevşemesi düşünülür, kanıt sınırlı); şiddetli preeklampside nöbet önleme ve eklampsi tedavisinde 5–15 dk’da 4 g yükleme ardından saatte 1 g infüzyon 24 saat (eklamptik nöbette son nöbetten sonra 24 saat, tekrarlayan nöbette 5–15 dk’da 2–4 g ek doz); torsades de pointes ve diğer VT/SVT’ler; ayrıca analjeziye yardımcı (opiyat gereksinimini azaltabilir). [[K3 s. 323]]</li>
     <li><b>Hipermagnezemi (&gt;1,05 mmol/L).</b> Genelde aşırı parenteral uygulamaya bağlıdır; hızlı/aşırı İV doz kızarma, hipotansiyon, güçsüzlük, bradikardi ve şiddetli KVS baskılanmasına yol açabilir (&gt;4 mmol/L bulantı, hiporefleksi, peltek konuşma; &gt;6 kas güçsüzlüğü, solunum depresyonu, bradikardi; &gt;10 kardiyak arrest). Fizyolojik antagonist olan İV kalsiyumla tedavi edilir. [[K3 s. 323]]</li>
@@ -98,7 +112,11 @@ SAYFALAR['dersler/farmakoloji/21b'] = {
 <section class="wrap blk ders-sec" id="a21b-ca-p">
   <h2>Kalsiyum ve fosfor</h2>
   <p class="intro">Kalsiyum kas kasılması, uyarılabilir doku ve haberci işlevlerde merkezi katyonken, fosfor ATP, cAMP ve 2,3-DPG yapısında yer alır (normal serum fosfatı 0,8–1,4 mmol/L). [[K3 s. 323–324]]</p>
-  <div class="viz"><div class="viz-head"><h3>Kalsiyum preparatları ve fosfor dengesi</h3></div><div data-viz="a21b_ca_p"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Dozlar ve klinik bulgular kitaptan. [[K3 s. 324]]</p></div>
+  <ul class="ozet">
+    <li>Kalsiyum preparatları hipokalsemik tetanide veya hiperkalemide kullanılır. [[K3 s. 324]]</li>
+    <li>İV fosfat semptomatik veya şiddetli hipofosfatemide uzun infüzyonla verilir. [[K3 s. 324]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Eşdeğer kalsiyum için enjektör ne kadar dolar?</h3></div><div data-viz="a21b_ca_p"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Her iki görünümde de enjektörün ölçeği aynıdır. [[K3 s. 324]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag basic">Kalsiyum</span><ul class="ozet" style="margin-top:8px">
       <li>Temel İV preparatlar kalsiyum glukonat ve kalsiyum klorürdür; glukonatın ek kütlesi nedeniyle kalsiyum klorür gram başına kalsiyum glukonattakinin üç katı Ca²⁺ içerir. [[K3 s. 323–324]]</li>
@@ -115,7 +133,11 @@ SAYFALAR['dersler/farmakoloji/21b'] = {
 <section class="wrap blk ders-sec" id="a21b-pn">
   <h2>Parenteral beslenme ve yeniden beslenme sendromu</h2>
   <p class="intro">Parenteral beslenme (PN) sindirim gerektirmeyen elementer makrobesinleri hepsi bir arada torbada sunar; yüksek ozmolalite nedeniyle genellikle santral erişim gerektirir. [[K3 s. 324]]</p>
-  <div class="viz"><div class="viz-head"><h3>Parenteral beslenme ve yeniden beslenme sendromu</h3></div><div data-viz="a21b_pn"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Enerji, makrobesin ve izlem aralıkları kitaptan. [[K3 s. 324–325]]</p></div>
+  <ul class="ozet">
+    <li>Yüksek ozmolaliteli PN genellikle santral venöz erişim gerektirir. [[K3 s. 324]]</li>
+    <li>Düşük ozmolariteli çözeltiler periferik venden verilebilir. [[K3 s. 324]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Klinik faz günlük enerji hedefini nasıl değiştirir?</h3></div><div data-viz="a21b_pn"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Doğruların yanındaki değerler kg başına günlük enerjidir (kcal/kg/gün). [[K3 s. 324]]</p></div>
   <ul class="ozet">
     <li><b>Enerji, makrobesinler ve azot.</b> Düşük ozmolaritelide periferik ven kullanılabilir; standart torbalara vitamin ve eser elementler steril eczanede eklenir. Akut kritik hastalıkta 20–25, iyileşmede 25–30 kcal/kg/gün önerilir (aşırı besleme zararlıdır). Protein dışı kalorinin ≤%60’ı glukoz, ≤%40’ı lipittir (LCT + fosfolipit/esansiyel yağ asitli soya [en yaygın], balık, zeytinyağı ve kuramsal avantajlı orta zincirli trigliseritler [hızlı hidroliz, şilomikrona katılmadan doğrudan karaciğere, pasif mitokondri geçişi]). Azot esansiyel ve esansiyel olmayan amino asit karışımı olarak 0,8–1,5 g protein (0,13–0,24 g azot)/kg/gün verilir. [[K3 s. 324–325]]</li>
     <li><b>Komplikasyonlar ve izlem.</b> Vasküler erişim komplikasyonları ve metabolik komplikasyonlar (yeniden beslenme sendromu, karaciğer yağlanması, anormal KCFT, hiperglisemi, mikrobesin eksiklikleri) gelişir; eser elementler düzenli ölçülüp gerekince torbaya eklenir, başlangıçta ve 6 haftalık kullanım sonrasında Zn, Se, Mn, ferritin, folat, B₁₂ ve D vitamini ölçülmelidir. [[K3 s. 325]]</li>
@@ -126,7 +148,11 @@ SAYFALAR['dersler/farmakoloji/21b'] = {
 <section class="wrap blk ders-sec" id="a21b-enteral">
   <h2>Enteral beslenme ve tiamin</h2>
   <p class="intro">Enteral beslenme gastrik ya da jejunal tüple verilir (~%50 karbonhidrat, %30 lipit, kalanı protein) ve çoğu ürün günlük vitamin ile mineralleri içerir; formülasyonlar ozmolarite, kalori yoğunluğu, protein içeriği ve önceden sindirilmiş olup olmamalarıyla değişir. [[K3 s. 325–326]]</p>
-  <div class="viz"><div class="viz-head"><h3>Enteral beslenme kategorileri ve tiamin (Pabrinex)</h3></div><div data-viz="a21b_enteral"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kalori yoğunlukları ve Pabrinex içeriği kitaptan. [[K3 s. 326]]</p></div>
+  <ul class="ozet">
+    <li>Standart enteral ürün 1 kcal/mL sağlar. [[K3 s. 326]]</li>
+    <li>Sıvı kısıtlamasında kullanılan konsantre ürün 2 kcal/mL’ye kadar çıkabilir. [[K3 s. 326]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Enteral üründe protein hangi biçimde bulunur?</h3></div><div data-viz="a21b_enteral"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik görünüm. Şerit tam proteinin katlanmasını, ayrı parçalar önceden sindirilmiş ürünü gösterir. [[K3 s. 326]]</p></div>
   <ul class="ozet">
     <li><b>Enteral kategoriler ve yoğunluk.</b> Polimerik (tam protein), önceden sindirilmiş (kısa peptit/serbest amino asit; pankreas enzimine yanıtsız malabsorpsiyon veya inatçı diyarede yararlı olabilir) ve hastalığa özgü/bağışıklık güçlendirici (omega-3, arjinin, antioksidan — yararını gösteren kanıt yok) olarak üç ana gruba ayrılır. Standart ürün 1 kcal/mL (laktozsuz, izotonik; yağ asitleri, basit ve kompleks karbonhidrat içerir), sıvı kısıtlılarda konsantre ürün 2 kcal/mL’ye kadardır (hiperozmolar hale gelip diyareye katkıda bulunabilir); düşük Na⁺, düşük K⁺ ve lifli ürünler de vardır. [[K3 s. 326]]</li>
     <li><b>Tiamin (B₁) ve Pabrinex.</b> Eksikliği alkol kötüye kullanımı ve malnütrisyonda yaygındır; periferik nöropati, kardiyomiyopati ve Korsakoff psikozuna ilerleyebilen Wernicke–Korsakoff sendromu yapar (düzenli alkol içenlere 100 mg/gün tiamin önerilir). B vitamini tükenmiş hastada kalori başlanması Wernicke’yi tetikleyebildiğinden PN başlangıcında 3 gün İV B vitaminleri (Pabrinex) önerilir. Çift ampul halinde sunulur: Ampul 1 (tiamin, riboflavin, piridoksin), Ampul 2 (askorbik asit, nikotinamid, glukoz). Şüpheli veya kesinleşmiş Wernicke ensefalopatisi tedavisi günde 3 kez 2–3 çift İV veya İM’dir; B ve C vitamini eksikliğinde de kullanılabilir. [[K3 s. 326]]</li>

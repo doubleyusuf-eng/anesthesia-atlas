@@ -1,195 +1,157 @@
-/* Beta-laktam antibiyotikler · K3, Türkçe çalışma çevirisi, s. 342–347. */
+/* β-laktamlar · K3 s. 342–347 */
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const secim = (ad, adlar) => ({
-    id: 'secili', ad, liste: adlar.map(d => ({ d, ad: d })),
-  });
+  const secim = (ad, adlar) => ({ id: 'kip', ad, liste: adlar.map(ad => ({ ad, d: ad })) });
+  const ortala = { a: 'middle', c: 'b' };
+  const yol = (S, d, renk, dolgu = 'none', w = 2) =>
+    `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(renk)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const grup = (x, y, k, ic) => `<g transform="translate(${x} ${y}) scale(${k})">${ic}</g>`;
+  const ilerle = t => Math.min(1, Math.max(0, t));
 
-  function zincir(baslik, adimlar) {
-    return {
-      baslik, vb: [640, 316], vbDar: [360, 316], oto: false, adimlar,
-      ortak: (S, secili) => adimlar.map(({ satir, darSatir }, i) => {
-        const y = 8 + i * 78, etkin = secili === i, orta = S.w / 2;
-        const bag = i ? S.ok([[orta, y - 18], [orta, y - 4]], { renk: 'muted' }) : '';
-        return bag + S.kutu(S.w * 0.05, y, S.w * 0.9, 56, {
-          yazi: (S.dar && darSatir) ? darSatir : satir, yc: etkin ? 'b' : 'normal', lh: 20, w: etkin ? 3 : 1,
-          renk: etkin ? 'accent' : 'line', dolgu: etkin ? 'accent-soft' : 'paper',
-        });
-      }).join(''),
-    };
+  // Birleşik halkaların ortak kenarı N ile köprübaşındaki karbon arasındadır.
+  function cekirdek(S, sef, acik = false) {
+    const halka = yol(S, acik ? 'M-48 23V-23H0V23' : 'M-48 23V-23H0V23Z', 'clin', acik ? 'none' : 'clin-soft', 3);
+    const komsu = sef ? 'M0 -23L36 -43L70 -24V16L36 42L0 23Z' : 'M0 -23L37 -39L64 0L36 42L0 23Z';
+    let s = halka + yol(S, komsu, 'basic', 'basic-soft', 3);
+    s += yol(S, 'M-48 21L-68 35M-45 26L-65 40', 'clin');
+    s += atom(S, -78, 44, 'O') + atom(S, 0, 23, 'N') + atom(S, 36, sef ? -43 : -39, 'S');
+    if (sef) s += yol(S, 'M64 13L36 34', 'basic', 'none', 3);
+    return s;
+  }
+  function atom(S, x, y, ad) {
+    return `<g style="paint-order:stroke;stroke:${S.renk('paper')};stroke-width:5px">${S.t(x, y + 5, ad, ortala)}</g>`;
+  }
+  function enzim(S) {
+    return yol(S, 'M-85 29C-99 3 -81 -26 -65 -27C-53 -35 -51 -59 -33 -55C-20 -54 -22 -29 -10 -24Q0 -15 13 -27C23 -39 19 -60 38 -64C63 -70 63 -48 77 -40C106 -20 97 6 83 18Q81 43 50 48C32 66 8 51 -10 57C-37 68 -65 54 -85 29Z', 'basic', 'basic-soft', 3)
+      + yol(S, 'M-76 8Q-64 -12 -56 -15M38 -47Q55 -51 64 -32M-53 34Q-31 48 -14 40M27 37Q58 43 69 16', 'basic', 'none', 1.5);
+  }
+  function duvar(S, x, y, inhibisyon, t) {
+    let s = '';
+    for (const row of [0, 80]) {
+      s += yol(S, 'M-105 ' + row + 'h210', 'basic', 'none', 4);
+      for (let i = -3; i <= 3; i++) {
+        const px = i * 30;
+        s += grup(px, row, 1, yol(S, 'M-15 0l7 -11h14l8 11l-8 11h-14Z', 'basic', i % 2 ? 'paper' : 'basic-soft'));
+      }
+    }
+    for (const px of [-60, 0, 60]) {
+      s += grup(px, 0, 1, yol(S, 'M0 11l-5 8l9 7l-5 5M0 69l5 -8l-9 -7l5 -5', 'basic', 'none', 3));
+      if (!inhibisyon) s += grup(px, 0, 1, yol(S, 'M-1 31L1 49', 'accent', 'none', 2 + 2 * ilerle(t / 2)));
+    }
+    return grup(x, y, 1, s);
   }
 
-  VIZ.a23b_pbp = (el) => SEKIL.adim(el, zincir('Penisilin yapısı, PBP bağlanması ve direnç', [
-    {
-      ad: 'Yapı & Taklit',
-      satir: ['β-laktam + tiyazolidin · Açil yan zinciri spektrumu belirler', 'β-laktam halkası D-ala-D-ala substratını taklit eder'],
-      darSatir: ['β-laktam + tiyazolidin halkası', 'D-ala-D-ala substratını taklit'],
-      metin: 'Sağlam β-laktam halkası antibakteriyel etkinlik için şarttır; açil yan zinciri mide asidinde yıkım duyarlılığını ve spektrumu belirler (yalnız Penisilin V ve G doğaldır). [[K3 s. 342–343]]',
+  VIZ.a23b_pbp = el => SEKIL.sahne(el, {
+    baslik: 'PBP aktif bölgesi ve peptidoglikan çapraz bağları',
+    vb: [640, 240], vbDar: [360, 402], hareket: true, sure: 6, dongu: false,
+    secenek: secim('Koşul', ['Penisilin var', 'İlaç yok']),
+    ciz(S, t, p) {
+      const ilac = p.kip === 'Penisilin var', u = ilerle(t / 2.6);
+      const x = S.dar ? 180 : 155, y = 141, x2 = S.dar ? 180 : 476, y2 = S.dar ? 270 : 80;
+      let s = grup(x, y, 1, enzim(S));
+      s += S.t(x, y + 26, 'PBP', ortala);
+      s += yol(S, `M${x-49} ${y+8}l9 -12l8 1`, 'accent', 'none', 3);
+      s += S.t(x-56,y+25,'Ser',{a:'middle',c:'k', renk:'accent'});
+      if (ilac) {
+        const k = 0.53, dx = x + 19, dy = y - 18 - (1-u)*61;
+        s += grup(dx, dy, k, cekirdek(S, false, u === 1));
+        if (u === 1) s += yol(S, `M${dx-48*k} ${dy+23*k}L${x-31} ${y-3}`, 'accent', 'none', 3);
+      }
+      s += S.t(x, 23, ilac ? 'Penisilin ve aktif serin' : 'Serbest transpeptidaz', ortala);
+      s += duvar(S, x2, y2, ilac, t);
+      s += S.t(x2, y2 + 114, ilac ? 'Yeni çapraz bağ kurulamaz' : 'Çapraz bağlı peptidoglikan', ortala);
+      return s;
     },
-    {
-      ad: 'PBP İnaktivasyonu',
-      satir: ['PBP (transpeptidaz) aktif serinine kovalent bağlanır', 'Halka açılır → geri dönüşümsüz inaktivasyon · Çapraz bağ ↓'],
-      darSatir: ['PBP aktif serinine kovalent bağ', 'Transpeptidaz geri dönüşümsüz ↓'],
-      metin: 'β-laktamlar peptidoglikan yan zincirindeki D-ala-D-ala yerine geçerek transpeptidazları geri dönüşümsüz inaktive eder ve hücre duvarını zayıflatır. [[K3 s. 343]]',
-    },
-    {
-      ad: 'G+ vs G− Lizis',
-      satir: ['G+ kok: persister kalabilir (+ gentamisin tam eradikasyon)', 'G− basil: dış LPS kalır → sferoplast (H. influenzae’de lizis nadir)'],
-      darSatir: ['G+: persister (+ gentamisin)', 'G−: sferoplast (H. inf. lizis ↓)'],
-      metin: 'G+ koklarda persisterler ilaç kesilene dek uykuda kalır ve gentamisin eklenmesi tam eradikasyon sağlayabilir; G− basillerde düşük osmolaliteli H. influenzae ilaç çekilince çomak şekline dönebilir. [[K3 s. 343]]',
-    },
-    {
-      ad: 'β-Laktamaz',
-      satir: ['Kromozom/plazmit β-laktamazları halkayı hidrolizler', 'Klavulanik asit / tazobaktam β-laktamazı inhibe eder'],
-      darSatir: ['β-laktamaz halkayı hidrolizler', 'Klavulanik asit / tazobaktam'],
-      metin: 'Kromozom ve plazmitlerde kodlanan β-laktamazlar yayılarak kazanılmış dirence yol açabilir; klavulanik asit (zayıf intrensek etkili) ve tazobaktam (intrensek etkisiz) koruma sağlar. [[K3 s. 343–344]]',
-    },
-  ]));
-
-  const penFarmVeri = {
-    'Kinetik & İnhibitörler': {
-      renk: 'basic',
-      k1: S => S.dar
-        ? ['Amoksisilin oral emilimi > ampisilin', 'Penisilin G: asit duyarlı → parenteral', 't½: Penisilin G 30 dk · Ampisilin 2 sa']
-        : ['Oral emilim asit duyarlılığına bağlı · Amoksisilin > ampisilin', 'Benzilpenisilin (Penisilin G) asit duyarlı → yalnız parenteral', 'Kısa plazma t½: benzilpenisilin 30 dk · ampisilin 2 saat'],
-      k2: S => S.dar
-        ? ['%60–90 idrarla · %10 safra · ≤%20 yıkım', 'KBB/kemik geçişi enflamasyon ister', 'Klavulanik asit (+) vs Tazobaktam (−)']
-        : ['Atılım: %60–90 böbrek (sekresyon), %10 safra, ≤%20 metabolize', 'KBB ve kemik geçişi için enflamasyon gerekir', 'Klavulanik asit (zayıf intrensek) · Tazobaktam (etki yok)'],
-      metin: 'Zaman-bağımlı bakterisidal penisilinler genellikle kısa yarılanma ömürlüdür ve %60–90 oranında başlıca tübüler sekresyonla böbrekten atılır. [[K3 s. 344]]',
-    },
-    'Yan Etkiler & Ensefalopati': {
-      renk: 'crit',
-      k1: S => S.dar
-        ? ['Alerji ≤%10 · Anafilaksi %0,01', 'Benzilpenisilin en prokonvülzan', 'BOS toksik: intratekal / BY + menenjit']
-        : ['Aşırı duyarlılık: %10’a varan alerji · %0,01 anafilaksi', 'Benzilpenisilin β-laktamlar arasında en prokonvülzan olandır', 'BOS toksik: intratekal, BY + menenjitte yüksek doz / probenesid'],
-      k2: S => S.dar
-        ? ['Oral tedavide diyare sık görülür', 'Ampisilin: %0,3–0,7 kolit', 'Ampisilin: %10 döküntü']
-        : ['Oral tedavide diyare sık görülür', 'Ampisilinde %0,3–0,7 psödomembranöz kolit riski', 'Ampisilin alanların %10’unda makülopapüler döküntü görülür'],
-      metin: 'Aşırı duyarlılık başta gelir; toksik BOS düzeylerinde nöbet/ensefalopati (özellikle benzilpenisilin) ve oral tedavide diyare veya döküntü görülebilir. [[K3 s. 344]]',
-    },
-  };
-  VIZ.a23b_pen_farm = (el) => SEKIL.sahne(el, {
-    baslik: 'Penisilin farmakokinetiği, β-laktamaz inhibitörleri ve yan etkiler',
-    vb: [640, 232], vbDar: [360, 290],
-    secenek: secim('Başlık', Object.keys(penFarmVeri)),
-    metin: p => penFarmVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = penFarmVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 124 : 96, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 150 : 122, W - 28, S.dar ? 126 : 96, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin: p => p.kip === 'İlaç yok'
+      ? 'PBP, peptidoglikan yan zincirleri arasında çapraz bağ kurar. [[K3 s. 343]]'
+      : 'Penisilinin β-laktam halkası doğal substrat D-ala-D-ala ile benzerlik gösterir. Halka açılıp aktif serine bağlandığında PBP geri dönüşümsüz olarak inaktive olur. [[K3 s. 343]]',
   });
 
-  const sefVeri = {
-    'Kuşaklar (1–5)': {
-      renk: 'accent',
-      k1: S => S.dar
-        ? ['Sefem: β-laktam + dihidrotiyazin', '1.–2. kuşak: G+ (+ H. influenzae)', '3. kuşak: G− ↑, Pseudomonas, KBB']
-        : ['β-laktam + dihidrotiyazin (sefem) → β-laktamazlara daha kararlı', '1.–2. kuşak: G+ koklar (sefuroksim H. influenzae’ye de etkili)', '3. kuşak: G− ↑, G+ potens ↓, Pseudomonas duyarlı, KBB geçer'],
-      k2: S => S.dar
-        ? ['4. kuşak (BK’de yok): sefepim, sefpirom', '5. kuşak: seftarolin, seftobiprol', 'MRSA, VISA, VRSA gibi ÇİD S. aureus']
-        : ['4. kuşak (sefepim, sefpirom; BK’de yok): Pseudomonas’a aktif', '5. kuşak (seftarolin, seftobiprol): MRSA/VISA/VRSA’ya aktif'],
-      metin: 'Sefalosporin kuşakları ilerledikçe G+ kapsam korunarak G− etkinlik genişler; 5. kuşak MRSA dahil çoklu ilaca dirençli S. aureus’a etkilidir. [[K3 s. 344–345]]',
-    },
-    'Kinetik & Uyarılar': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['Plasentayı geçer · 3. kuşak BOS (menenjit)', 't½ 1–1,5 sa (seftriakson 5,5–11 sa)', 'Sefotaksim KC yıkımı (%10 aktif)']
-        : ['Plasenta geçişi; seftriakson/sefotaksim enflame meninkste BOS’a geçer', 'Kısa t½ 1–1,5 sa (seftriakson 5,5–11 sa → günde tek doz)', 'Sefotaksim KC metaboliti %10 aktif (%50 değişmeden idrar)'],
-      k2: S => S.dar
-        ? ['Filtrasyon + tübüler sekresyon', 'Penisilinle çapraz duyarlılık riski', 'Kolit özellikle 3. kuşakta görülür']
-        : ['Filtrasyon + sekresyon (probenesid etkisi penisilinden az)', 'Penisilinle çapraz duyarlılık · 3. kuşakla kolit riski'],
-      metin: 'Çoğu sefalosporinin yarılanma ömrü 1–1,5 saat iken seftriaksonun 5,5–11 saatlik yarılanma ömrü günde tek doz kullanımını sağlar. [[K3 s. 345]]',
-    },
-  };
-  VIZ.a23b_sef = (el) => SEKIL.sahne(el, {
-    baslik: 'Sefalosporin kuşakları, farmakokinetik ve yan etkiler',
-    vb: [640, 232], vbDar: [360, 290],
-    secenek: secim('Görünüm', Object.keys(sefVeri)),
-    metin: p => sefVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = sefVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 124 : 98, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 150 : 124, W - 28, S.dar ? 126 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+  const yariOmur = { Benzilpenisilin: 0.5, Ampisilin: 2 };
+  VIZ.a23b_pen_farm = el => SEKIL.grafik(el, {
+    baslik: 'Penisilinlerin plazmada yarılanması', vb: [640, 300], vbDar: [380, 320],
+    secenek: secim('İlaç', Object.keys(yariOmur)),
+    x: { min: 0, max: 2, ad: 'Zaman (saat)', adimlar: [0, 0.5, 1, 1.5, 2] },
+    y: { min: 0, max: 1, ad: 'Göreli düzey (C/C₀)', adimlar: [0, 0.5, 1] },
+    egriler: [{ f: (x, p) => 2 ** (-x / yariOmur[p.kip]), renk: 'clin' }],
+    yatay: () => [{ y: 0.5, renk: 'muted' }],
+    noktalar: p => [{ x: yariOmur[p.kip], y: 0.5, renk: 'clin' }],
+    okuma: p => `${p.kip} için başlangıç düzeyinin yarısına ulaşma süresi ${p.kip === 'Ampisilin' ? '2 saattir' : '30 dakikadır'}. [[K3 s. 344]]`,
   });
 
-  const karbaVeri = {
-    İmipenem: {
-      renk: 'crit',
-      k1: S => S.dar
-        ? ['G+/G− (P. aeruginosa) & anaeroblar', 'MRSA’ya etkisiz · Monoterapide direnç', 'Tümü böbrek yetmezliğinde doz ↓']
-        : ['Geniş spektrum: G+/G− (P. aeruginosa) ve anaerob · MRSA’sız', 'Monoterapi Pseudomonas direnci yapabilir · BY’de doz ↓'],
-      k2: S => S.dar
-        ? ['Renal dehidropeptidazla yıkılır', '→ Silastatinle birlikte verilir', 'Yüksek doz + menenjitte nörotoksik']
-        : ['Renal dehidropeptidazla yıkılır → silastatinle kombine edilir', 'Pseudomonas β-laktamaz ↑ · Nörotoksik → menenjitte sınırlı'],
-      metin: 'İmipenem renal dehidropeptidazla parçalandığından silastatinle verilir; çok yüksek dozlarda, özellikle enflame meninkste nörotoksisite menenjitte kullanımını sınırlar. [[K3 s. 345–346]]',
+  VIZ.a23b_sef = el => SEKIL.sahne(el, {
+    baslik: 'Penisilin ve sefalosporin çekirdekleri', vb: [640, 250], vbDar: [360, 245],
+    secenek: secim('Çekirdek', ['Sefalosporin', 'Penisilin']),
+    ciz(S, t, p) {
+      const sef = p.kip === 'Sefalosporin';
+      let s = cekirdek(S, sef);
+      s += yol(S, 'M-48 -23l-15 -13M36 42l2 17', 'ink');
+      s += S.t(-63, -40, sef ? 'R₁–CO–NH' : 'R–CO–NH', { a:'end', c:'b' });
+      s += S.t(38, 78, 'COOH', ortala);
+      if (sef) s += yol(S, 'M70 16l20 8', 'basic') + S.t(94, 31, 'R₂', {c:'b'});
+      else s += yol(S, 'M64 0l18 -15M64 0l21 8', 'basic') + S.t(86, -14, 'CH₃') + S.t(89, 15, 'CH₃');
+      return grup(S.w/2 + 10, 108, S.dar ? 1.12 : 1.28, s)
+        + S.t(S.w/2, 231, 'β-laktam + ' + (sef ? 'dihidrotiyazin' : 'tiyazolidin'), ortala);
     },
-    'Meropenem & Ertapenem': {
-      renk: 'basic',
-      k1: S => S.dar
-        ? ['Meropenem: silastatin gerekmez', 'Daha az nörotoksik görünür', 'Bakteriyel menenjite uygundur']
-        : ['Meropenem: renal dehidropeptidazla yıkılmaz (silastatinsiz)', 'Daha az nörotoksik görünür → bakteriyel menenjite uygundur'],
-      k2: S => S.dar
-        ? ['Ertapenem: Pseudomonas’ta daha az', 'Uzun t½ → günde tek doz', 'Karbapenemaz üreten suşlar artıyor']
-        : ['Ertapenem: Pseudomonas/bazı G+ zayıf · Uzun t½ → 1×/gün', 'Karbapenemazlar klinik seçeneği sınırlayabilmektedir'],
-      metin: 'Meropenem silastatin gerektirmez ve menenjitte uygundur; ertapenem günde tek doz verilir ancak P. aeruginosa ve bazı Gram-pozitiflerde daha az aktiftir. [[K3 s. 345–346]]',
-    },
-    'Aztreonam (Monobaktam)': {
-      renk: 'ok',
-      k1: S => S.dar
-        ? ['Tek monobaktam (monosiklik)', 'Spektrum aerobik G− ile sınırlı', 'Enterobacter & Pseudomonas aktif']
-        : ['Klinik kullanımdaki tek monobaktamdır (monosiklik halka)', 'Spektrumu aerobik G− ile sınırlı (Enterobacter, Pseudomonas)'],
-      k2: S => S.dar
-        ? ['Şiddetli Pseudomonas: + gentamisin', 'KF kronik Pseudomonas’ta nebülize', 'Penisilin alerjisinde verilir']
-        : ['Şiddetli Pseudomonas: + gentamisin · KF’de nebülize verilir', 'Penisiline alerjik hastalara verilebilir (çapraz reaktivite kanıtı yok)'],
-      metin: 'Aztreonam yalnız aerobik Gram-negatiflere etkili monosiklik bir β-laktamdır ve penisilin alerjisi olan hastalarda normal şekilde verilebilir. [[K3 s. 346–347]]',
-    },
-  };
-  VIZ.a23b_karba = (el) => SEKIL.sahne(el, {
-    baslik: 'Karbapenemler ve monobaktam (aztreonam) karşılaştırması',
-    vb: [640, 228], vbDar: [360, 286],
-    secenek: secim('İlaç', Object.keys(karbaVeri)),
-    metin: p => karbaVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = karbaVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 120 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 146 : 120, W - 28, S.dar ? 124 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin: p => p.kip === 'Sefalosporin'
+      ? 'Sefem çekirdeğinde β-laktam altı üyeli dihidrotiyazin halkasıyla kaynaşır. R₁ ve R₂ değişken yan grupları gösterir. [[K3 s. 343–344]]'
+      : 'Penisilinde β-laktam beş üyeli tiyazolidin halkasıyla kaynaşır. Açil yan zinciri asit duyarlılığını ve etkinlik spektrumunu belirler. [[K3 s. 342–343]]',
   });
 
-  const alerjiVeri = {
-    Değerlendirme: {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['Alerji bildirenin >%90’ında IgE yok', 'Anestezi/YBÜ en sık anafilaksi', 'Yanlış etiket & yan etki karışması']
-        : ['Alerji bildirenlerin >%90’ında deri testinde IgE saptanmaz', 'Yine de anestezi/YBÜ’de en sık anafilaksi nedenlerindendir'],
-      k2: S => S.dar
-        ? ['Öykü: IgE vs ağır non-IgE (SJS)', 'vs GİS bulantı/diyare yan etkileri', 'İdealde alerji testiyle doğrulama']
-        : ['Öyküyle IgE, ağır non-IgE (SJS) ve GİS yan etkiyi ayırt et', 'İdeal olan tüm penisilin alerjisi öykülerinin test edilmesidir'],
-      metin: 'Alerji bildiren hastaların >%90’ında IgE duyarlılığı saptanmasa da ağır IgE/non-IgE öyküsünü basit GİS yan etkilerinden ayırmak kritiktir. [[K3 s. 346–347]]',
+  VIZ.a23b_karba = el => SEKIL.sahne(el, {
+    baslik: 'Renal dehidropeptidaz ve silastatin', vb:[640,255], vbDar:[360,260], hareket:true, sure:7,
+    secenek: secim('İlaç', ['İmipenem', 'İmipenem + silastatin', 'Meropenem']),
+    ciz(S, t, p) {
+      const x = S.w/2, y = 158, koruma = p.kip.includes('+'), yikim = p.kip === 'İmipenem';
+      const u = ilerle(t/2), v = ilerle((t-2.3)/2.5);
+      // İki lob arasındaki yarık substratı veya inhibitörü karşılar.
+      const renal = yol(S, 'M-91 9C-99 -15 -83 -32 -72 -39C-61 -52 -46 -71 -28 -60C-18 -52 -21 -30 -9 -23Q0 -16 10 -27C22 -44 15 -64 35 -70C63 -78 90 -49 91 -24C105 1 93 30 67 38C45 56 14 49 -2 43C-24 59 -62 50 -72 37Q-88 29 -91 9Z', 'basic', 'basic-soft', 3)
+        + yol(S, 'M-82 6Q-81 -19 -61 -28Q-46 -34 -43 -50M36 -52Q63 -56 70 -32Q74 -21 83 -14M-60 27Q-53 38 -35 38M38 37Q63 38 75 22', 'basic', 'none', 1.6);
+      let s = grup(x, y, 1, renal) + S.t(x, y+8, 'Renal', ortala) + S.t(x,y+29,'dehidropeptidaz',ortala);
+      if (koruma) s += grup(x, y-41, 1, yol(S, 'M-21 -7q3 15 13 22q12 9 25 -10l3 -13l-12 4l-9 -6Z','warn','warn-soft',3))
+        + S.t(x, y-60, 'Silastatin', ortala);
+      const px = x-112+112*u+103*v, py = y-108 + (koruma || !yikim ? 11 : 75)*u - (yikim ? 67 : 5)*v;
+      const parcali = yikim && t>2.2;
+      s += grup(px,py,0.74,yol(S,parcali ? 'M-27 12v-23h26v23' : 'M-27 12v-23h26v23Z','clin',parcali?'none':'clin-soft',3)
+        + yol(S,'M-1 -11l19 -10l16 19l-14 20l-21 -6Z M27 0l-10 13','clin','none',3)
+        + yol(S,'M-27 12l-10 9M-24 15l-10 9','clin') + atom(S,-1,12,'N') + atom(S,-43,28,'O'));
+      s += S.t(x,24, p.kip === 'Meropenem' ? 'Meropenem' : 'İmipenem',ortala);
+      return s + S.t(x,244,yikim ? 'Enzim ilacı parçalar' : 'İlaç bütünlüğünü korur',ortala);
     },
-    'Çapraz Reaktivite': {
-      renk: 'ok',
-      k1: S => S.dar
-        ? ['Gerçek penisilin alerjisi:', '• Sefalosporin: ≤%10 reaksiyon', '• Karbapenem: %99 tolere eder']
-        : ['Gerçek alerjide çoklu antijenle çapraz reaktivite olabilir:', 'Sefalosporinle ≤%10 reaksiyon · Karbapeneme %99 tolerans'],
-      k2: S => S.dar
-        ? ['• Monobaktam (aztreonam):', '  Çapraz reaktivite kanıtı YOK', '  Normal şekilde verilebilir']
-        : ['Monobaktamlarla (aztreonam) immünolojik çapraz reaktivite kanıtı yok', 'Penisilin alerjisi olan hastalara normal şekilde uygulanabilir'],
-      metin: 'Gerçek penisilin alerjisinde sefalosporinle %10’a varan reaksiyon bildirilmişken deri testi pozitiflerin %99’u karbapenemi tolere eder ve aztreonamla çapraz reaktivite kanıtı yoktur. [[K3 s. 347]]',
-    },
-  };
-  VIZ.a23b_alerji = (el) => SEKIL.sahne(el, {
-    baslik: 'Penisilin alerjisi öyküsü ve diğer β-laktamlarla çapraz reaktivite',
-    vb: [640, 224], vbDar: [360, 280],
-    secenek: secim('Odak', Object.keys(alerjiVeri)),
-    metin: p => alerjiVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = alerjiVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 120 : 92, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 146 : 118, W - 28, S.dar ? 120 : 92, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
+    metin: p => ({
+      'İmipenem':'Renal dehidropeptidaz imipenemi metabolize eder. [[K3 s. 346]]',
+      'İmipenem + silastatin':'Silastatin renal dehidropeptidazı inhibe eder. İmipenem bu nedenle sıklıkla silastatinle birlikte verilir. [[K3 s. 346]]',
+      'Meropenem':'Renal dehidropeptidaz meropenemi metabolize etmez. Silastatin kombinasyonu gerekmez. [[K3 s. 346]]',
+    })[p.kip],
+  });
+
+  VIZ.a23b_alerji = el => SEKIL.adim(el, {
+    baslik:'Penisilin reaksiyonu öyküsünün ayrımı', vb:[640,335], vbDar:[380,335], oto:false,
+    adimlar:[
+      {ad:'Anafilaksi', metin:'Anafilaksi öyküsü IgE aracılı bir reaksiyon düşündürür. [[K3 s. 347]]'},
+      {ad:'Stevens–Johnson', metin:'Stevens–Johnson sendromu, IgE aracılı anafilaksiden ayrı değerlendirilen ağır bir reaksiyondur. [[K3 s. 347]]'},
+      {ad:'Bulantı / ishal', metin:'Tek başına bulantı veya ishal, alerji diye bildirilmiş bir yan etki olabilir. [[K3 s. 347]]'},
+    ],
+    ortak(S,i) {
+      const x = S.dar ? 108 : 172, r = S.dar ? 78 : 102, son = S.dar ? 306 : 490;
+      function karar(y,ad) {
+        return yol(S,`M${x-r} ${y}l${r} -38l${r} 38l-${r} 38Z`,'basic','basic-soft') + S.t(x,y+4,ad,ortala);
+      }
+      function dal(y,aktif,ad) {
+        const renk = aktif ? 'accent' : 'muted';
+        return S.ok([ [x+r+3,y], [son-67,y] ],{renk})
+          + S.t((x+r+son-67)/2,y-7,'Evet',{a:'middle',c:'k',renk})
+          + S.kutu(son-64,y-27,128,54,{yazi:ad,renk,dolgu:aktif?'accent-soft':'paper',lh:18});
+      }
+      function asagi(y,aktif) {
+        const renk = aktif?'accent':'muted';
+        return S.ok([ [x,y], [x,y+46] ],{renk}) + S.t(x+9,y+25,'Hayır',{c:'k',renk});
+      }
+      return karar(51,'Anafilaksi?') + dal(51,i===0,['IgE olasılığını','değerlendir'])
+        + asagi(91,i>0) + karar(178,'Başka ağır tepki?')
+        + dal(178,i===1,['Ağır reaksiyonu','ayırt et'])
+        + asagi(218,i===2) + S.kutu(x-89,270,178,51,{yazi:['Bulantı / ishal varsa','yan etkiyi sorgula'],renk:i===2?'accent':'muted',dolgu:i===2?'accent-soft':'paper',lh:18});
     },
   });
 })();

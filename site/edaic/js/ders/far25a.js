@@ -1,195 +1,147 @@
-/* Diyabet ve insülinler · K3, Türkçe çalışma çevirisi, s. 389–393. */
+/* Diyabet ve insülinler · K3 s. 389–392 */
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const secim = (ad, adlar) => ({
-    id: 'secili', ad, liste: adlar.map(d => ({ d, ad: d })),
+  const choice = (ad, labels) => ({
+    id: 'mode', ad, liste: labels.map(label => ({ d: label, ad: label })),
+  });
+  const path = (S, d, stroke, fill = 'none', width = 2) =>
+    `<path d="${d}" fill="${S.renk(fill)}" stroke="${S.renk(stroke)}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const label = (S, x, y, text, renk = 'ink') => S.t(x, y, text, { a: 'middle', c: 'b', renk });
+  const group = (x, y, body) => `<g transform="translate(${x} ${y})">${body}</g>`;
+
+  VIZ.a25a_dm = el => SEKIL.sahne(el, {
+    baslik: 'İnsülinin kaynağı, dolaşım ve hedef hücre',
+    vb: [640, 260], vbDar: [360, 260], hareket: true,
+    secenek: choice('Metabolik durum', ['Tip 1', 'Tip 2', 'Fizyolojik yanıt']),
+    ciz(S, t, { mode }) {
+      const lost = mode === 'Tip 1', normal = mode === 'Fizyolojik yanıt';
+      const w = S.w, left = w * 0.25, right = w * 0.75;
+      let svg = path(S, `M10 128 Q${w / 2} 123 ${w - 10} 128 V179 Q${w / 2} 174 10 179Z`, 'clin', 'clin-soft');
+      // Damarın uzun ekseninde ince endotel tabakası ve yassı çekirdekler.
+      for (let x = 21; x < w - 34; x += 64) {
+        svg += group(x, 129, path(S, 'M0 0q8 -6 18 -1q-7 4 -18 1Z', 'clin', 'clin-soft', 1));
+        svg += group(x + 9, 175, path(S, 'M0 0q10 -4 19 1q-9 4 -19 -1Z', 'clin', 'clin-soft', 1));
+      }
+      // Hücre zarı ve çekirdek; Tip 1'de kesintili hat yıkılmış hücrenin yerini gösterir.
+      const cell = 'M-55 24 C-68 5 -52 -26 -27 -29 C-8 -42 25 -33 45 -20 Q70 1 50 25 C25 43 -32 46 -55 24Z';
+      let beta = lost
+        ? '<g stroke-dasharray="7 7">' + path(S, cell, 'muted') + '</g>' + path(S, 'M-41 -3q6 -7 13 -6l-3 12 -8 4Z M-7 -21q8 -4 14 1l-8 8Z M8 17l9 -10 11 7 -6 8Z M-17 17l8 2 -3 7Z', 'muted', 'chip', 1.4)
+        : path(S, cell, 'basic', 'basic-soft') + S.daire(-18, -6, 12, { renk: 'basic', dolgu: 'paper' });
+      if (!lost) {
+        for (let k = 0; k < 6; k++) beta += S.daire(4 + (k % 3) * 10, 8 + Math.floor(k / 3) * 10, 3, { renk: 'basic', dolgu: 'basic' });
+      }
+      if (!lost) beta += path(S, 'M-39 -4q-1 19 19 21 M-44 -2q0 22 22 26 M-4 -18q12 -7 22 -2 M-3 -13q10 -6 20 -2', 'basic', 'none', 1.4);
+      const target = path(S, cell, 'basic', 'basic-soft')
+        + path(S, 'M9 -16c8 -10 25 -6 27 5s-8 18 -19 14S3 -8 9 -16Z', 'basic', 'paper')
+        + S.daire(23, -11, 3, { renk: 'basic', dolgu: 'basic' })
+        + path(S, 'M-38 -7q6 -11 15 -7t-2 12q-10 6 -13 -5Z M-33 -6l4 -5 1 5 4 -5 M-12 12q7 -7 14 -2t-4 10q-9 3 -10 -8Z M-8 13l4 -2 1 4 3 -3', 'basic', 'none', 1.4)
+        + path(S, 'M29 11q11 -1 16 -11 M30 16q14 -2 20 -14', 'basic', 'none', 1.4);
+      svg += group(left, 74, beta) + group(right, 74, target);
+      svg += label(S, left, 23, lost ? 'β-hücre kaybı' : 'β-hücresi') + label(S, right, 23, 'Hedef hücre');
+      if (!lost) {
+        const route = [ [left, 107], [left, 143], [right - 23, 143], [right - 23, 111] ];
+        svg += S.akis(route, t, { renk: 'basic', n: 6, r: 4, hiz: 0.15 });
+      }
+      const count = normal ? 5 : 12;
+      for (let k = 0; k < count; k++) {
+        const x = 19 + ((k / count + t * 0.045) % 1) * (w - 38);
+        svg += group(x, 159 + 5 * Math.sin(k), path(S, 'M-5 0l2.5 -4.5h5L5 0l-2.5 4.5h-5Z', 'clin', 'clin'));
+      }
+      if (!lost) {
+        const uptake = [ [right + 15, 144], [right + 15, 90] ];
+        svg += S.ok(uptake, { renk: 'clin', w: normal ? 4 : 1, kesik: !normal });
+        const [gx, gy] = S.boyunca(uptake, (t * (normal ? 0.75 : 0.18)) % 1);
+        svg += group(gx, gy, path(S, 'M-5 0l2.5 -4.5h5L5 0l-2.5 4.5h-5Z', 'clin', 'clin'));
+      }
+      return svg + label(S, w / 2, 203, normal ? 'Dolaşımdan glukoz alımı' : 'Persistan hiperglisemi', 'clin')
+        + S.daire(w / 2 - 92, 237, 4, { renk: 'basic', dolgu: 'basic' }) + S.t(w / 2 - 80, 242, 'İnsülin')
+        + group(w / 2 + 15, 237, path(S, 'M-5 0l2.5 -4.5h5L5 0l-2.5 4.5h-5Z', 'clin', 'clin')) + S.t(w / 2 + 27, 242, 'Glukoz');
+    },
+    metin: ({ mode }) => ({
+      'Tip 1': 'Adacıktaki β-hücrelerinin yıkımı mutlak insülin eksikliğine ve ağır hiperglisemiye yol açar. [[K3 s. 389]]',
+      'Tip 2': 'İnsülin hedef hücreye ulaşsa da doku yanıtı azalmıştır. İnsülin direnciyle birlikte hiperglisemi sürer. [[K3 s. 389]]',
+      'Fizyolojik yanıt': 'β-hücresinden salınan insülin, glukozun kandan karaciğere ve diğer dokulara alımını artırır. [[K3 s. 389–390]]',
+    })[mode],
   });
 
-  /* 1) DM tipleri */
-  const dmVeri = {
-    'Tip 1 DM': {
-      renk: 'crit',
-      k1: S => S.dar
-        ? ['Langerhans β-hücrelerinin yıkımı', 'Mutlak insülin üretimi eksikliği', 'Sıklıkla otoimmün mekanizma']
-        : ['Langerhans adacıklarındaki β-hücrelerinin yıkımı → mutlak eksik', 'Sıklıkla otoimmün kökenlidir; ağır hiperglisemi gelişir'],
-      k2: S => S.dar
-        ? ['Tipik: çocukluk / erken erişkinlik', 'Ancak her yaşta ortaya çıkabilir', 'Çoklu organ/sistem bozulması']
-        : ['Çoğunlukla çocukluk ve erken erişkinlikte başlar (her yaş olası)', 'Ağır hiperglisemi; birçok vücut sisteminde tehlikeli bozulma'],
-      metin: 'Tip 1 DM çoğunlukla otoimmün β-hücre yıkımına bağlı mutlak insülin eksikliğidir; en sık çocukluk ve erken erişkinlikte ama her yaşta görülebilir. [[K3 s. 389]]',
+  VIZ.a25a_fizyoloji = el => SEKIL.sahne(el, {
+    baslik: 'Proinsülinin işlenmesi ve olgun insülindeki disülfid köprüleri',
+    vb: [640, 280], vbDar: [360, 265], hareket: true, sure: 5, dongu: false,
+    secenek: choice('Molekül', ['Dönüşümü izle', 'Proinsülin', 'Olgun insülin']),
+    ciz(S, t, { mode }) {
+      const u = mode === 'Proinsülin' ? 0 : mode === 'Olgun insülin' ? 1 : S.clamp((t - 1) / 2, 0, 1);
+      const cx = S.w / 2;
+      // C peptidi, B zincirinin ucu ile A zincirinin başlangıcını birleştirir.
+      const A = 'M-49 95 C-39 85 -41 67 -26 67 S-15 99 3 95 S30 75 52 89 S72 101 83 93';
+      const B = 'M-52 147 C-39 138 -31 154 -12 149 S20 128 46 144 S75 151 92 135';
+      const C = 'M-49 95 C-58 91 -65 79 -77 88 S-79 117 -91 118 S-105 136 -94 143 S-64 133 -52 147';
+      let molecule = group(-36 * u, 9 * u, path(S, C, 'clin', 'none', 7));
+      molecule += path(S, A, 'basic', 'none', 9) + path(S, B, 'accent', 'none', 9);
+      const bridges = 'M-39 82L-12 84 M0 95L0 145 M52 89L52 146';
+      molecule += '<g stroke-dasharray="2 5">' + path(S, bridges, 'ink', 'none', 3) + '</g>';
+      molecule += label(S, -99 - 20 * u, 179 + 5 * u, 'C peptidi', 'clin')
+        + label(S, 74, 65, 'A zinciri', 'basic') + label(S, 72, 178, 'B zinciri', 'accent');
+      return label(S, cx, 29, u === 0 ? 'Proinsülin' : u < 1 ? 'C peptidi ayrılıyor' : 'Olgun insülin ve serbest C peptidi')
+        + group(cx, 9, molecule)
+        + group(cx - 80, 224, '<g stroke-dasharray="2 5">' + path(S, 'M0 0h29', 'ink', 'none', 3) + '</g>')
+        + S.t(cx - 40, 229, 'Disülfid köprüsü');
     },
-    'Tip 2 DM': {
-      renk: 'basic',
-      k1: S => S.dar
-        ? ['Mutlak insülin yokluğunun aksine', 'Temel özellik: insülin DİRENCİ', 'Kronik persistan hiperglisemi']
-        : ['Mutlak üretim yokluğunun aksine insülin direnciyle karakterize', 'Karbonhidrat, yağ ve protein metabolizmasını bozar'],
-      k2: S => S.dar
-        ? ['Tipik: yaşamın ileri dönemleri', 'Ancak çocuklarda da görülebilir', 'Çoklu doku ve organ hasarı']
-        : ['Tipik olarak ileri yaşta gelişir; ancak çocuklarda da görülebilir', 'Persistan hiperglisemi zamanla çoklu organ hasarına yol açar'],
-      metin: 'Tip 2 DM insülin direnciyle karakterize kronik bir durumdur; tipik olarak yaşamın ileri dönemlerinde ortaya çıksa da çocuklarda da gelişebilir. [[K3 s. 389]]',
-    },
-    'Gestasyonel & Sekonder': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['Gestasyonel DM (daha nadir):', 'Gebelik sırasında gelişir ve', 'doğum sonrasında düzelir']
-        : ['Gestasyonel DM: gebelikte ortaya çıkıp doğum sonrası düzelir', 'Persistan hiperglisemi tüm tiplerin ortak metabolik sonucudur'],
-      k2: S => S.dar
-        ? ['Sekonder DM nedenleri:', '• Pankreas yıkımı veya hasarı', '• Endokrin, antiviral, antipsikotik']
-        : ['Sekonder DM: pankreas yıkımı veya hasarına bağlı gelişebilir', 'Ayrıca belirli endokrin, antiviral ve antipsikotik ilaçlar'],
-      metin: 'Daha nadir tipler gebelikte başlayıp doğum sonrası düzelen gestasyonel diyabet ile pankreas hasarına veya endokrin/antiviral/antipsikotik ilaçlara sekonder diyabettir. [[K3 s. 389]]',
-    },
+    metin: ({ mode }, t) => (mode === 'Proinsülin' || (mode === 'Dönüşümü izle' && t <= 1))
+      ? 'Proinsülinde C peptidi A ve B zincirlerini birleştirir. [[K3 s. 389–390]]'
+      : 'C peptidi ayrılır. Olgun insülinde A ve B arasında iki, A zincirinin kendi içinde bir disülfid köprüsü korunur. [[K3 s. 389–390]]',
+  });
+
+  const profiles = {
+    'Orta etkili': { rows: [ [1, 2, '1–2 sa'], [3, 12, '3–12 sa'], [11, 24, '11–24 sa'] ], note: 'Orta etkili insülin 1–2 saatte başlar, 3–12 saatte pik yapar ve 11–24 saat sürer. [[K3 s. 391]]' },
+    'Hızlı analog': { rows: [ [0, 0.25, '≤15 dk'], null, [5, 5, '≤5 sa'] ], note: 'Hızlı analogların etkisi 15 dakika içinde başlar ve 5 saate kadar sürer. [[K3 s. 391]]' },
+    'Çözünür insan': { rows: [ [0.5, 0.5, '30 dk'], null, null ], note: 'Çözünür insan insülininin subkutan başlangıcı 30 dakikadır. Bu yol için sayısal pik ve süre verilmez. [[K3 s. 391]]' },
+    'Uzun etkili': { rows: [null, null, [36, 36, '≤36 sa']], note: 'Uzun etkili insülin yavaş başlar ve 36 saate kadar sürer. Kararlı durumda tepe ve dipler varsa bile küçüktür. [[K3 s. 392]]' },
   };
-  VIZ.a25a_dm = (el) => SEKIL.sahne(el, {
-    baslik: 'Diabetes mellitus sınıflaması: Tip 1, Tip 2, gestasyonel ve sekonder',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Tip', Object.keys(dmVeri)),
-    metin: p => dmVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = dmVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
+  VIZ.a25a_preparat = el => SEKIL.grafik(el, {
+    baslik: 'Subkutan insülinlerin başlangıç, pik ve süre aralıkları',
+    vb: [640, 252], vbDar: [360, 252],
+    secenek: choice('Preparat', Object.keys(profiles)),
+    x: { min: 0, max: 36, ad: 'Subkutan enjeksiyondan sonra (saat)', adimlar: [0, 12, 24, 36] },
+    y: { min: 0, max: 3, ad: '', adimlar: [] },
+    ek(S, { mode }, X, Y) {
+      return profiles[mode].rows.map((range, i) => {
+        const y = Y(2.38 - i), color = ['basic', 'clin', 'accent'][i];
+        let row = S.t(X(0) + 4, y - 12, ['Başlangıç', 'Pik', 'Etki süresi'][i], { c: 'b' });
+        if (!range) return row + S.t(X(0) + 4, y + 9, 'Sayısal değer verilmemiş', { c: 'k m' });
+        const [lo, hi, display] = range;
+        row += S.cizgi([ [X(lo), y + 5], [X(hi), y + 5] ], { renk: color, w: 6 });
+        for (const value of new Set([lo, hi])) row += path(S, `M${X(value)} ${y}v10`, color);
+        return row + S.t(X(36) - 2, y - 12, display, { a: 'end', c: 'b', renk: color });
+      }).join('');
     },
+    okuma: ({ mode }) => profiles[mode].note,
   });
 
-  /* 2) İnsülin yapısı, β-hücre salınımı ve reseptör (SEKIL.adim) */
-  VIZ.a25a_fizyoloji = (el) => SEKIL.adim(el, {
-    baslik: 'İnsülin yapısı, β-hücre salınım zinciri ve karaciğer hedefleri',
-    vb: [640, 232], vbDar: [360, 294], hareket: true,
-    adimlar: [
-      {
-        ad: 'Yapı (51 aa)',
-        metin: 'Proinsülinden C peptidi (kitapta 34 aa; bkz. Atlas notu) koparılır; 51 amino asitlik A ve B zincirleri 2 zincirler arası + 1 A-içi disülfid köprüsü taşır. [[K3 s. 389–390]]',
-        ciz: (S) => {
-          const d = S.dar, W = S.w;
-          if (d) {
-            return S.kutu(14, 12, W - 28, 72, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Proinsülin (A + B + C peptidi)', 'Koparılır → C peptidi (kitap 34 aa;', 'gerçekte 31 aa — Atlas notu)'], lh: 21 })
-              + S.ok([[W / 2, 84], [W / 2, 112]], { renk: 'accent' })
-              + S.kutu(14, 112, W - 28, 86, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Olgun İnsan İnsülini (51 aa)', 'A & B zincirleri: 2 disülfid bağı', 'A zinciri içi: 3. disülfid köprüsü'], lh: 21 })
-              + S.kutu(14, 212, W - 28, 62, { dolgu: 'paper', renk: 'line', yazi: ['Sürekli bazal salınım +', 'glukoz yükseldikçe atımlar'], lh: 21 });
-          }
-          return S.kutu(16, 16, 260, 96, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Proinsülin', 'C peptidi çıkarılır (kitap 34 aa)', '(gerçek insan C peptidi 31 aa)'], lh: 22 })
-            + S.ok([[276, 64], [326, 64]], { renk: 'accent' })
-            + S.kutu(326, 16, 298, 96, { dolgu: 'accent-soft', renk: 'accent', yazi: ['İnsan İnsülini (51 Amino Asit)', '• A & B arası: 2 disülfid köprüsü', '• A zinciri içi: 1 disülfid (toplam 3)'], lh: 22 })
-            + S.kutu(16, 132, 608, 78, { dolgu: 'paper', renk: 'line', yazi: ['Sağlıklı bireyde sürekli bazal salınım vardır; plazma glukozu yükseldiğinde', 'buna salınım atımları eklenir.'], lh: 22 });
-        },
-      },
-      {
-        ad: 'β-Hücre Salınımı',
-        metin: 'Glukoz β-hücreye girer → ATP ↑ → K⁺ kanalı kapanır → depolarizasyon → Ca²⁺ girişi → insülin ekzositozu; negatif geri bildirim K⁺ kanalını açar. [[K3 s. 389]]',
-        ciz: (S, t) => {
-          const d = S.dar, W = S.w;
-          if (d) {
-            return S.kutu(14, 12, W - 28, 66, { dolgu: 'ok-soft', renk: 'ok', yazi: ['1) Glukoz ↑ (en güçlü uyaran)', 'β-hücresine giriş → ATP artar'], lh: 22 })
-              + S.ok([[W / 2, 78], [W / 2, 102]], { renk: 'warn' })
-              + S.kutu(14, 102, W - 28, 78, { dolgu: 'warn-soft', renk: 'warn', yazi: ['2) K⁺ Kanalları Kapanır', 'Hücre depolarize olur →', 'Voltaj duyarlı Ca²⁺ kanalı açılır'], lh: 21 })
-              + S.ok([[W / 2, 180], [W / 2, 206]], { renk: 'accent' })
-              + S.kutu(14, 206, W - 28, 68, { dolgu: 'accent-soft', renk: 'accent', yazi: ['3) Ca²⁺ Girişi → İnsülin Salınımı', 'Negatif geri bildirim K⁺’yı açar'], lh: 22 });
-          }
-          const yol = [[105, 66], [238, 66], [390, 66], [536, 66]];
-          return S.kutu(16, 20, 134, 92, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Glukoz Girişi', 'ATP ↑', '(en güçlü uyarı)'], lh: 22 })
-            + S.ok([[150, 66], [178, 66]], { renk: 'ok' })
-            + S.kutu(178, 20, 140, 92, { dolgu: 'warn-soft', renk: 'warn', yazi: ['K⁺ Kanalı', 'Kapanır →', 'Depolarizasyon'], lh: 22 })
-            + S.ok([[318, 66], [346, 66]], { renk: 'warn' })
-            + S.kutu(346, 20, 130, 92, { dolgu: 'clin-soft', renk: 'clin', yazi: ['Ca²⁺ Kanalları', 'Açılır →', 'Ca²⁺ İçeri'], lh: 22 })
-            + S.ok([[476, 66], [504, 66]], { renk: 'accent' })
-            + S.kutu(504, 20, 120, 92, { dolgu: 'accent-soft', renk: 'accent', yazi: ['İnsülin', 'Salınımı', '(Ekzositoz)'], lh: 22 })
-            + S.akis(yol, t, { renk: 'accent', n: 5 })
-            + S.kutu(16, 134, 608, 76, { dolgu: 'paper', renk: 'line', yazi: ['Negatif geri bildirim yoluyla K⁺ kanalları yeniden açılır.', 'Salınan insülin portal dolaşımla doğrudan karaciğere taşınır.'], lh: 22 });
-        },
-      },
-      {
-        ad: 'Karaciğer & Reseptör',
-        metin: 'Portal dolaşımdaki insülinin ~yarısı karaciğerde alınır ve parçalanır; hücrede 2α+2β reseptörünün α alt birimine bağlanır (β tirozin kinaz önemli). [[K3 s. 389–390]]',
-        ciz: (S, t) => {
-          const d = S.dar, W = S.w;
-          if (d) {
-            return S.kutu(14, 12, W - 28, 76, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Portal Dolaşım → Karaciğer', 'İnsülinin ~yarısı ilk geçişte yıkılır', 'Glukoz → Glikojen dönüşümü'], lh: 21 })
-              + S.kutu(14, 102, W - 28, 86, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Reseptör: 2α + 2β Alt Birim', 'α alt birimine bağlanma → kompleks', 'içeri alınır · β tirozin kinaz önemli'], lh: 21 })
-              + S.kutu(14, 202, W - 28, 72, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Anabolik Net Etki', 'Glikojen/TG/protein ↑ · Yıkım ↓'], lh: 22 });
-          }
-          return S.kutu(16, 16, 294, 100, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Portal Dolaşım → Karaciğer', '• Başlıca hedef organ', '• İnsülinin ~yarısı alınıp yıkılır', '• Glukoz glikojene dönüştürülür'], lh: 21 })
-            + S.ok([[310, 66], [338, 66]], { renk: 'accent' })
-            + S.akis([[310, 66], [338, 66]], t, { renk: 'accent', n: 3 })
-            + S.kutu(338, 16, 286, 100, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Membran Reseptörü (2α + 2β)', '• İnsülin α alt birimine bağlanır', '• Tüm kompleks hücre içine alınır', '• β alt birimi tirozin kinazı önemli'], lh: 21 })
-            + S.kutu(16, 134, 608, 76, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Anabolik etkiler: glukoz alımı ve glikojen ↑ (glikojenoliz ↓ → kan glukozu ↓) ·', 'hepatik yağ asidi ve trigliserid depolanması ↑ (lipoliz ↓) · protein sentezi ↑ (yıkım ↓)'], lh: 22 });
-        },
-      },
-    ],
-  });
-
-  /* 3) Preparatların zaman–etki profilleri (SEKIL.grafik + saat kaydırıcısı) */
-  const gauss = (x, mu, sig, pik) => (x < 0.05 ? 0 : pik * Math.exp(-Math.pow((Math.log(x) - Math.log(mu)) / sig, 2)));
-  const egriler = {
-    hizli: x => (x > 5.5 ? 0 : gauss(x, 1.0, 0.72, 92)),
-    cozunur: x => (x > 8.5 ? 0 : gauss(x, 2.2, 0.72, 74)),
-    orta: x => (x < 0.8 || x > 24.5 ? 0 : gauss(x, 6.5, 0.78, 56)),
-    uzun: x => (x < 1.2 ? Math.min(34, (x / 1.2) * 34) : (x <= 36 ? 34 - 0.15 * x : 0)),
-  };
-  VIZ.a25a_preparat = (el) => SEKIL.grafik(el, {
-    baslik: 'SC insülinlerin şematik zaman–etki profilleri (K3 başlangıç/pik aralıklarıyla)',
-    vb: [640, 290], vbDar: [380, 340],
-    x: { min: 0, max: 36, ad: 'Enjeksiyon sonrası süre (saat)', adimlar: [0, 5, 12, 24, 36] },
-    y: { min: 0, max: 100, ad: 'Şematik etki (%)', adimlar: [0, 50, 100] },
-    param: [{ id: 't', ad: 'Saat işareti', min: 0.5, max: 36, adim: 0.5, deger: 2, birim: 'sa' }],
-    egriler: [
-      { f: x => egriler.hizli(x), renk: 'crit' },
-      { f: x => egriler.cozunur(x), renk: 'warn' },
-      { f: x => egriler.orta(x), renk: 'basic' },
-      { f: x => egriler.uzun(x), renk: 'ok' },
-    ],
-    ek: (S, p, X, Y) => {
-      const lx = X(S.dar ? 12.5 : 14);
-      const satirlar = [
-        ['Hızlı analog (15 dk–≤5 sa)', 'crit', 92],
-        ['Çözünür insan (SC 30 dk; süre şematik)', 'warn', 80],
-        ['Orta (1–2 sa, pik 3–12, ≤24 sa)', 'basic', 68],
-        ['Uzun (yavaş, ≤36 sa, düz bazal)', 'ok', 56],
-      ];
-      return satirlar.map(([yazi, renk, yv]) => S.t(lx, Y(yv), '— ' + yazi, { c: 'b k', renk })).join('');
+  // Eşit hacimde aynı büyüklükteki simgeler derişim oranını gösterir.
+  function vial(S, x, concentration) {
+    let drawing = path(S, 'M-21 24v15q0 6 -12 12q-8 4 -8 14v79q0 8 9 8h64q9 0 9 -8V65q0 -10 -8 -14q-12 -6 -12 -12V24Z', 'muted', 'paper', 2.4)
+      + path(S, 'M-38 78q20 -4 38 0t38 0v65q0 6 -6 6h-64q-6 0 -6 -6Z', 'clin', 'clin-soft')
+      + path(S, 'M-25 15q0 -3 3 -3h44q3 0 3 3v13h-50Z', 'muted', 'chip')
+      + path(S, 'M-24 23h48M-19 34h38', 'muted');
+    const rows = 2 * concentration / 100;
+    for (let i = 0; i < rows; i++) {
+      for (let j = 0; j < 4; j++) {
+        drawing += S.daire(-23 + 15 * j + (i % 2) * 2, 84 + (i + 0.5) * 58 / rows, 2.7, { renk: 'clin', dolgu: 'clin' });
+      }
+    }
+    return group(x, 44, drawing);
+  }
+  VIZ.a25a_guvenlik = el => SEKIL.sahne(el, {
+    baslik: 'Aynı hacimde standart ve yüksek konsantrasyonlu insülin',
+    vb: [640, 250], vbDar: [360, 250],
+    secenek: choice('Karşılaştırılan preparat', ['200 ünite/mL', '300 ünite/mL']),
+    ciz(S, t, { mode }) {
+      const x = S.w * 0.27, other = S.w - x;
+      return label(S, x, 30, 'BK standardı') + label(S, other, 30, 'Yoğun preparat')
+        + vial(S, x, 100) + vial(S, other, parseInt(mode, 10))
+        + label(S, x, 225, '100 ünite/mL') + label(S, other, 225, mode, 'clin');
     },
-    dikey: p => [{ x: p.t, ad: `t = ${p.t} sa`, renk: 'accent' }],
-    okuma: p => {
-      const a = [];
-      if (p.t <= 5) a.push('Hızlı analog (aspart/glulisin/lispro: SC 15 dk başlangıç, ≤5 sa)');
-      if (p.t >= 0.5 && p.t <= 8) a.push('Çözünür insan (Actrapid/Humulin S: SC 30 dk, İV dakikalar)');
-      if (p.t >= 1 && p.t <= 24) a.push('Orta etkili (SC 1–2 sa başlangıç, 3–12 sa pik, 11–24 sa)');
-      if (p.t >= 1.5 && p.t <= 36) a.push('Uzun etkili (36 saate kadar; kararlı durum birkaç gün)');
-      return `Şematik SC profil · <b>${p.t}. saatte</b> etkin gruplar: ${a.join('; ')}. (Eğri yükseklikleri ve çözünür insülinin SC süresi şematiktir, kitapta yoktur; bireysel değişkenlik belirgindir.) [[K3 s. 391–392]]`;
-    },
-  });
-
-  /* 4) Güvenli kullanım ve yan etkiler */
-  const guvVeri = {
-    'Konsantrasyon & Reçete': {
-      renk: 'crit',
-      k1: S => S.dar
-        ? ['BK standardı: 100 ünite/mL', 'Kalibre 100 ünite/mL enjektör şart', 'Aşırı dirençte: 200 / 300 ünite/mL']
-        : ['Standart konsantrasyon 100 ünite/mL → kalibre insülin enjektörü şart', 'Aşırı dirençli Tip 2’de 200 veya 300 ünite/mL (belirgin hata riski)'],
-      k2: S => S.dar
-        ? ['«ünite» tam yaz (ASLA U / IU değil)', 'Tam ticari ad · Kılavuz/protokol', 'Hipoglisemi tedavisi + İV substrat']
-        : ['Tam ticari ad + «ünite» (asla U/IU değil) + hipoglisemi tedavisi', 'Protokol kullan · İV insülin (VRIII) sırasında sürekli substrat infüzyonu'],
-      metin: 'İnsülin hataları sık ölüm nedenidir; kalibre 100 ünite/mL enjektör kullanılmalı, «ünite» tam yazılmalı (asla U/IU değil) ve İV insülinle eşzamanlı sürekli substrat verilmelidir. [[K3 s. 392]]',
-    },
-    'Hipoglisemi & İmmünojenisite': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['Yetersiz kalori/substrat →', 'HİPOGLİSEMİ riski', 'Tedavisiz bırakılırsa koma ve ölüm']
-        : ['Yetersiz kalori/substrat alımında hipoglisemi gelişir', 'Tedavi edilmezse koma ve ölüme yol açar'],
-      k2: S => S.dar
-        ? ['Tüm insülinler immünojeniktir', 'Ancak immünolojik direnç nadirdir', 'Sığır 3 aa · Domuz 1 aa farklı']
-        : ['Tüm insülinler immünojeniktir fakat immünolojik direnç nadirdir', 'Sığır 3, domuz 1 amino asit farklı (domuz daha az immünojenik)'],
-      metin: 'Hipoglisemi tedavisiz koma ve ölüme gider; tüm insülinler immünojenik olsa da direnç nadirdir ve insana 1 amino asit farklı domuz insülini sığırdan (3 aa) daha az immünojeniktir. [[K3 s. 392]]',
-    },
-  };
-  VIZ.a25a_guvenlik = (el) => SEKIL.sahne(el, {
-    baslik: 'İnsülin güvenliği (100/200/300 ünite/mL, VRIII substratı) ve yan etkiler',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Başlık', Object.keys(guvVeri)),
-    metin: p => guvVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = guvVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin: ({ mode }) => `Aynı hacimde ${mode} preparat, standart 100 ünite/mL preparata göre ${mode.startsWith('200') ? 'iki' : 'üç'} kat insülin içerir. Enjektörün kalibrasyonu bu nedenle önemlidir. [[K3 s. 392]]`,
   });
 })();

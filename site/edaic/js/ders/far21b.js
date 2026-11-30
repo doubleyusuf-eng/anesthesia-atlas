@@ -1,175 +1,176 @@
-/* Kolloidler, bikarbonat, mineraller ve beslenme · K3, Türkçe çalışma çevirisi, s. 319–327. */
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const secim = (ad, adlar) => ({
-    id: 'secili', ad, liste: adlar.map(d => ({ d, ad: d })),
-  });
+  const secim = (ad, adlar) => ({ id: 'secili', ad, liste: adlar.map(ad => ({ d: ad, ad })) });
+  const grafikBoyu = { vb: [640, 290], vbDar: [372, 292] };
+  const tr = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 3 });
+  const ortala = { a: 'middle', c: 'b' };
 
-  const kolVeri = {
-    Jelatinler: {
-      renk: 'basic',
-      ozellik: ['Gelofusine™ (süksinillenmiş)', 'Hemaccel™ (üre bağlı, Ca²⁺ ↑)', '>%95 idrarla · RES birikimi yok'],
-      uyari: ['Anafilaksi ~6,2/100 bin (rok. gibi)', 'Hemaccel™ setinden kan verilmez', 'AB: sepsis/ABH/kafa trv.da kaçın'],
-      metin: 'Jelatinlerin >%95’i değişmeden idrarla atılır ve RES’te depolanmaz; “emilim olmaması kuralı” ve revize Starling nedeniyle plazma genişletici etki çoğu kez kristalloidlere benzer. [[K3 s. 319–320]]',
-    },
-    HES: {
-      renk: 'crit',
-      ozellik: ['Amilopektin · Orta MA en iyi', 'Sübstitüsyon & C2:C6 · RES ↑', 'Çözünürlük ↑, yıkım ↓ → t½ uzar'],
-      uyari: ['Tüm gruplarda ABH ↑ · Kaşıntı', 'Anafilaksi ~1/20.000 · Koag. değ.', 'Sepsis/ABH ölüm → AB askıya aldı'],
-      metin: 'HES tüm hasta gruplarında akut böbrek hasarını artırır ve RES’te birikerek kaşıntıya yol açar; kitap 2018’de AB ruhsatlarının askıya alındığını yazar. [[K3 s. 320]]',
-    },
-    Albümin: {
-      renk: 'ok',
-      ozellik: ['585 aa · 69.000 Da · Negatif yük', 'KC 10–15 g/gün · t½ 20 gün', '<%50 İV · %4,5/5 vs %20 çözelti'],
-      uyari: ['Asidik ilaç bağlar (varf., fur.)', 'Asit parasentez, HRS, SBP, yanık', 'Kafa trav.: kötü sonuç ilişkili'],
-      metin: 'Albümin kolloid onkotik basınca en büyük katkıyı sağlar ve asidik ilaçları bağlar; HAS kafa travmalarında daha kötü sonuçlarla ilişkilidir. [[K3 s. 321]]',
-    },
+  const iyon = {
+    'Ca²⁺': [0.4, 6.25],
+    'K⁺': [0.4, 5.1],
+    'Mg²⁺': [0.4, 0],
   };
-  VIZ.a21b_kolloid = (el) => SEKIL.sahne(el, {
-    baslik: 'Kolloid gruplarının özellikleri ve güvenlik uyarıları',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Kolloid', Object.keys(kolVeri)),
-    metin: p => kolVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = kolVeri[secili], W = S.w;
-      if (S.dar) {
-        return S.kutu(14, 10, W - 28, 124, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.ozellik, lh: 24 })
-          + S.kutu(14, 148, W - 28, 124, { dolgu: 'paper', renk: 'line', yazi: v.uyari, lh: 24 });
-      }
-      return S.kutu(14, 24, 298, 174, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.ozellik, lh: 28 })
-        + S.kutu(328, 24, 298, 174, { dolgu: 'paper', renk: 'line', yazi: v.uyari, lh: 28 });
+  VIZ.a21b_kolloid = el => SEKIL.grafik(el, {
+    ...grafikBoyu, baslik: 'Aynı hacimde iki jelatin çözeltisinin elektrolit içeriği',
+    secenek: secim('Elektrolit', Object.keys(iyon)),
+    x: { min: 0, max: 1, ad: 'Çözelti hacmi (L)', adimlar: [0, 0.5, 1] },
+    y: { min: 0, max: 7, ad: 'Elektrolit miktarı (mmol)', adimlar: [0, 2, 4, 6] },
+    egriler: [
+      { f: (x, p) => x * iyon[p.secili][1], renk: 'clin', w: 4 },
+      { f: (x, p) => x * iyon[p.secili][0], renk: 'basic', kesik: true },
+    ],
+    ek: (S, p, X, Y) => {
+      const [g, h] = iyon[p.secili];
+      return S.t(X(0.96), Y(h) + (h ? -10 : -45), 'Haemaccel', { a: 'end', renk: 'clin', c: 'b' })
+        + S.t(X(0.47), Y(g) - 9, 'Gelofusine', { a: 'middle', renk: 'basic', c: 'b' })
+        + (h ? '' : S.cizgi([ [X(0.94), Y(0) - 39], [X(0.98), Y(0)] ], { renk: 'clin', w: 1 }));
     },
+    okuma: p => `Bir litrede Gelofusine ${tr(iyon[p.secili][0])} mmol, %3,5 Haemaccel ${tr(iyon[p.secili][1])} mmol ${p.secili} içerir. [[K3 s. 320]]`,
   });
 
-  const bikVeri = {
-    'Çözeltiler': {
-      renk: 'basic',
-      kutu1: ['%1,26 (150 mmol/L) & %1,4 çözelti', 'İzotonik/hafif hipotonik · Cl⁻ yok'],
-      kutu2: ['%4,2 & %8,4 (%8,4 = 1000 mmol/L)', 'Hipertonik & iritan → Santral ven'],
-      metin: 'Hipertonik %4,2 ve %8,4 çözeltiler ileri derecede iritan olduğundan yalnız santral vene infüze edilmeli ve belirgin sodyum yükü taşırlar. [[K3 s. 322]]',
-    },
-    'Kullanım Alanları': {
-      renk: 'ok',
-      kutu1: ['pH < 7,1 inorg. asidoz · Diyalizat', 'Alkali diürez · Hiperkalemi · Enzim'],
-      kutu2: ['TCA doz aşımı disritmileri / QT ↑', 'pH > 7,1: miyokard depr. geri çev.'],
-      metin: 'pH’ın 7,1 üzerine çıkarılmasının miyokard depresyonunu ve düşük katekolamin duyarlılığını geri çevirdiği düşünülmektedir; yavaş verilmelidir. [[K3 s. 322]]',
-    },
-    'Yan Etkiler': {
-      renk: 'crit',
-      kutu1: ['Hipokalemi · Hipernatremi · Ca²⁺ ↓', 'Hb-O₂ sola kayar (O₂ salınımı ↓)'],
-      kutu2: ['Ventilede hiperkarbi (MV ↑ yoksa)', 'CO₂ zarı geçer → hücre içi asidoz ↑'],
-      metin: 'Çözünmüş CO₂ zardan kolayca geçerken bikarbonat çok daha az geçtiğinden intraselüler asidoz kötüleşip kontraktiliteyi bozabilir. [[K3 s. 322–323]]',
-    },
-  };
-  VIZ.a21b_bikarbonat = (el) => SEKIL.sahne(el, {
-    baslik: 'Sodyum bikarbonat çözeltileri, endikasyonlar ve yan etkiler',
-    vb: [640, 210], vbDar: [360, 246],
-    secenek: secim('Başlık', Object.keys(bikVeri)),
-    metin: p => bikVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = bikVeri[secili], W = S.w;
-      return S.kutu(14, 14, W - 28, S.dar ? 100 : 84, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.kutu1, lh: 24 })
-        + S.kutu(14, S.dar ? 128 : 112, W - 28, S.dar ? 104 : 84, { dolgu: 'paper', renk: 'line', yazi: v.kutu2, lh: 24 });
-    },
-  });
-
-  VIZ.a21b_magnezyum = (el) => SEKIL.sahne(el, {
-    baslik: 'Magnezyum sülfat: klinik dozlar ve toksisite eşikleri',
-    vb: [640, 224], vbDar: [360, 284],
-    secenek: secim('Görünüm', ['Klinik Dozlar', 'Hipermagnezemi Eşikleri']),
-    metin: p => p.secili === 'Klinik Dozlar'
-      ? 'Normal serum Mg²⁺ 0,7–1,0 mmol/L’dir; 10 mL %50 MgSO₄ flakonu 5 g (20 mmol) içerir. [[K3 s. 323]]'
-      : 'Hipermagnezemi (> 1,05 mmol/L) tedavisinde fizyolojik antagonist olan intravenöz kalsiyum kullanılır. [[K3 s. 323]]',
-    ciz: (S, t, { secili }) => {
-      const doz = secili === 'Klinik Dozlar', W = S.w;
-      if (doz) {
-        return S.kutu(14, 12, W - 28, S.dar ? 72 : 62, {
-          dolgu: 'basic-soft', renk: 'basic',
-          yazi: S.dar
-            ? ['Normal: 0,7–1,0 mmol/L', '10 mL %50 = 5 g (20 mmol) · %99 i.c.']
-            : ['Normal: 0,7–1,0 mmol/L · 10 mL %50 = 5 g (20 mmol)', 'İntraselüler %99 · K⁺’dan sonra 2. katyon'], lh: 21,
-        }) + S.kutu(14, S.dar ? 98 : 88, W - 28, S.dar ? 172 : 122, {
-          dolgu: 'paper', renk: 'line',
-          yazi: S.dar
-            ? ['Eklampsi: 4 g İV (5–15 dk)', '+ 1 g/sa 24 sa (ek nöbette 2–4 g)', 'Astım 2 g (20 dk) · Torsades · Ağrı']
-            : ['Preeklampsi/eklampsi: 4 g İV (5–15 dk) + 1 g/saat (24 sa); ek nöbette 2–4 g', 'Akut şiddetli astım: 20 dk’da 2 g İV (kanıt sınırlı)', 'Aritmiler (torsades de pointes, VT/SVT) · Analjeziye yardımcı (opiyat ↓)'], lh: 26,
-        });
-      }
-      return S.kutu(14, 12, W - 28, S.dar ? 68 : 56, {
-        dolgu: 'warn-soft', renk: 'warn',
-        yazi: S.dar ? ['> 1,05 mmol/L Hipermagnezemi', 'Tedavi: İV Kalsiyum'] : '> 1,05 mmol/L Hipermagnezemi · Tedavi: İV Kalsiyum', lh: 21,
-      }) + S.kutu(14, S.dar ? 94 : 82, W - 28, S.dar ? 176 : 126, {
-        dolgu: 'crit-soft', renk: 'crit',
-        yazi: S.dar
-          ? ['> 4 mmol/L: Bulantı · Hiporefleksi', '> 6 mmol/L: Güçsüzlük · Solunum ↓', '> 10 mmol/L: Kardiyak arrest']
-          : ['> 4 mmol/L: Bulantı · Hiporefleksi · Peltek konuşma', '> 6 mmol/L: Kas güçsüzlüğü · Solunum depr. · Bradikardi', '> 10 mmol/L: Kardiyak arrest'], lh: 27,
-      });
-    },
-  });
-
-  VIZ.a21b_ca_p = (el) => SEKIL.sahne(el, {
-    baslik: 'Kalsiyum preparatları ve fosfor dengesi',
-    vb: [640, 214], vbDar: [360, 254],
-    secenek: secim('Mineral', ['Kalsiyum', 'Fosfor (0,8–1,4 mmol/L)']),
-    metin: p => p.secili === 'Kalsiyum'
-      ? 'Kalsiyum klorür gram başına kalsiyum glukonatın üç katı Ca²⁺ içerir; hiperkalemide miyokard stabilizasyonu için 10 mL %10 CaCl₂ (santral) veya 30 mL %10 glukonat verilir. [[K3 s. 324]]'
-      : 'Hipofosfatemi nedenleri yeniden dağılım, artmış idrar atılımı ve azalmış emilimdir; hızlı İV fosfat tromboflebit veya hipokalsemi yapabileceğinden uzun infüzyonla verilir. [[K3 s. 324]]',
-    ciz: (S, t, { secili }) => {
-      const ca = secili === 'Kalsiyum', W = S.w;
-      const k1 = ca
-        ? (S.dar ? ['CaCl₂: glukonattan 3× Ca²⁺/g', '10 mL %10 CaCl₂ / 30 mL glukonat'] : ['CaCl₂: glukonattan 3× daha fazla Ca²⁺/g', '10 mL %10 CaCl₂ (santral) veya 30 mL %10 glukonat'])
-        : (S.dar ? ['Kemikte · ATP, 2,3-DPG · PTH kontrol', 'Refeeding, alkaloz, sepsis, insülin'] : ['Çoğu kemikte · ATP, cAMP, 2,3-DPG · PTH kontrolü', 'Yeniden dağılım: refeeding, alk., sepsis, insülin']);
-      const k2 = ca
-        ? (S.dar ? ['Hipokalsemik tetani tedavisi', 'Hiperkalemide miyokard koruma'] : ['Hipokalsemik tetani tedavisi', 'Akut hiperkalemide miyokard stabilizasyonu'])
-        : (S.dar ? ['Aritmi · Diyafram → solunum yetm.', 'Nöbet, konfüzyon · Uzun infüzyon'] : ['Aritmi · Diyafram güçsüzlüğü → solunum yetm.', 'Nöbet, konfüzyon, parestezi · Uzun infüzyon']);
-      return S.kutu(14, 14, W - 28, S.dar ? 106 : 86, { dolgu: 'basic-soft', renk: 'basic', yazi: k1, lh: 24 })
-        + S.kutu(14, S.dar ? 134 : 114, W - 28, S.dar ? 106 : 86, { dolgu: 'paper', renk: 'line', yazi: k2, lh: 24 });
-    },
-  });
-
-  function zincir(baslik, adimlar) {
-    return {
-      baslik, vb: [640, 316], vbDar: [360, 316], oto: false, adimlar,
-      ortak: (S, secili) => adimlar.map(({ satir }, i) => {
-        const y = 8 + i * 78, etkin = secili === i, orta = S.w / 2;
-        const bag = i ? S.ok([[orta, y - 18], [orta, y - 4]], { renk: 'muted' }) : '';
-        return bag + S.kutu(S.w * 0.05, y, S.w * 0.9, 56, {
-          yazi: satir, yc: etkin ? 'b' : 'normal', lh: 20, w: etkin ? 3 : 1,
-          renk: etkin ? 'accent' : 'line', dolgu: etkin ? 'accent-soft' : 'paper',
-        });
-      }).join(''),
-    };
+  function yol(S, d, dolgu, kenar, w = 2) {
+    return `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(kenar)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
 
-  VIZ.a21b_pn = (el) => SEKIL.adim(el, zincir('Parenteral beslenme ve yeniden beslenme sendromu', [
-    { ad: 'Yol & Enerji', satir: ['Yüksek ozmolalite → Santral ven', 'Akut 20–25 · İyil. 25–30 kcal/kg'], metin: 'Düşük ozmolariteli çözeltilerde periferik ven kullanılabilir; vitamin ve eser elementler steril eczanede eklenir. [[K3 s. 324]]' },
-    { ad: 'Makrobesin', satir: ['Glukoz ≤%60 · Lipit ≤%40', 'Azot 0,8–1,5 g protein / kg / gün'], metin: 'Soya (en yaygın), balık, zeytinyağı ve OZT emülsiyonları kullanılır; OZT şilomikronlara katılmadan karaciğere gider ve mitokondriyi pasif geçer. [[K3 s. 325]]' },
-    { ad: 'Refeeding', satir: ['Risklide 10 (hatta 5) kcal/kg · %50 N', 'PO₄³⁻↓ · K⁺↓ · KKY · Ödem · Nöbet'], metin: 'Agresif rehabilitasyonda ölümcül olabilir; yüksek doz B vitamini ve sık elektrolit izlemiyle agresif yerine koyma gerekir. [[K3 s. 324–325]]' },
-    { ad: 'İzlem', satir: ['Başlangıç & 6. haftada mikrobesin', 'Zn, Se, Mn, ferritin, folat, B12, D'], metin: 'Komplikasyonlar arasında vasküler erişim sorunları, karaciğer yağlanması, anormal KCFT ve hiperglisemi de yer alır. [[K3 s. 325]]' },
-  ]));
-
-  VIZ.a21b_enteral = (el) => SEKIL.sahne(el, {
-    baslik: 'Enteral beslenme kategorileri ve tiamin (Pabrinex)',
-    vb: [640, 224], vbDar: [360, 278],
-    secenek: secim('Konu', ['Enteral Beslenme', 'Tiamin ve Pabrinex']),
-    metin: p => p.secili === 'Enteral Beslenme'
-      ? 'Enteral beslenmede kalorilerin ~%50’si karbonhidrat, %30’u lipit ve kalanı proteindir; bağışıklık güçlendirici ürünlerin yararını gösteren kanıt yoktur. [[K3 s. 326]]'
-      : 'Kalori alımı B vitamini tükenmiş hastada Wernicke sendromunu tetikleyebileceğinden PN başında 3 gün İV B vitaminleri (Pabrinex) önerilir. [[K3 s. 326]]',
-    ciz: (S, t, { secili }) => {
-      const ent = secili === 'Enteral Beslenme', W = S.w;
-      const k1 = ent
-        ? ['Polimerik · Standart 1 kcal/mL', 'Ön sindirilmiş (malabsorpsiyon)', 'İmmün ürün: yarar kanıtı yok']
-        : ['Alkol/malnütrisyonda B₁ eksikliği', 'Wernicke · Alkol: 100 mg/gün B₁', 'PN başında 3 gün İV Pabrinex'];
-      const k2 = ent
-        ? ['Standart: laktozsuz · izotonik', 'Sıvı kısıtlı: 2 kcal/mL → diyare']
-        : ['Ampul 1: tiamin, B₂, piridoksin', 'Ampul 2: askorbat, B₃, glukoz', 'Wernicke: 3 × 2–3 çift İV / İM'];
-      if (S.dar) {
-        return S.kutu(14, 10, W - 28, 122, { dolgu: 'ok-soft', renk: 'ok', yazi: k1, lh: 23 })
-          + S.kutu(14, 144, W - 28, 122, { dolgu: 'paper', renk: 'line', yazi: k2, lh: 23 });
+  function zar(S, orta) {
+    let lipitler = '';
+    for (let y = 55; y <= 197; y += 12) {
+      const x = orta + 4 * Math.sin(y / 36);
+      for (const yon of [-1, 1]) {
+        const bas = x + yon * 16;
+        lipitler += yol(S, `M${bas} ${y-2} l${-yon*6} -2 l${-yon*7} 2 M${bas} ${y+2} l${-yon*5} 2 l${-yon*8} -1`, 'none', 'basic', 1.5)
+          + S.daire(bas, y, 4.7, { dolgu: 'basic-soft', renk: 'basic' });
       }
-      return S.kutu(14, 22, 298, 178, { dolgu: 'ok-soft', renk: 'ok', yazi: k1, lh: 27 })
-        + S.kutu(328, 22, 298, 178, { dolgu: 'paper', renk: 'line', yazi: k2, lh: 27 });
+    }
+    return lipitler;
+  }
+
+  function molekul(S, x, y, gaz) {
+    const atom = (dx, dy, r, renk) => S.daire(dx, dy, r, { dolgu: renk + '-soft', renk });
+    const govde = gaz
+      ? atom(-7, 0, 5, 'clin') + atom(7, 0, 5, 'clin') + S.daire(0, 0, 4, { dolgu: 'ink', renk: 'paper', w: 0.8 })
+      : atom(-6, 3, 5, 'accent') + atom(6, 3, 5, 'accent') + atom(0, -6, 5, 'accent') + S.daire(0, 0, 4, { dolgu: 'ink', renk: 'paper', w: 0.8 }) + atom(11, 0, 2.4, 'muted');
+    return `<g transform="translate(${x} ${y}) rotate(-18)">${govde}</g>`;
+  }
+
+  VIZ.a21b_bikarbonat = el => SEKIL.sahne(el, {
+    baslik: 'Çift katlı hücre zarından molekül geçişi', vb: [640, 246], vbDar: [368, 246], hareket: true,
+    secenek: secim('İzlenen molekül', ['CO₂', 'HCO₃⁻']),
+    ciz: (S, t, p) => {
+      const m = S.w / 2, gaz = p.secili === 'CO₂';
+      let s = yol(S, `M${m} 42 H${S.w-8} V205 H${m} Z`, 'basic-soft', 'none')
+        + S.t(m / 2, 31, 'Hücre dışı', ortala) + S.t(m * 1.5, 31, 'Hücre içi', ortala)
+        + zar(S, m) + S.t(m, 231, 'Hücre zarı', { a: 'middle', renk: 'basic' });
+      for (let i = 0; i < 7; i++) {
+        const u = (t / 6 + i * 0.37) % 1;
+        const gecer = gaz || i === 0;
+        const x = gecer ? 25 + u * (S.w - 50) : 25 + (m - 62) * Math.sin(u * Math.PI);
+        const y = 61 + i * 20 + 4 * Math.sin(2 * Math.PI * u);
+        s += molekul(S, x, y, gaz);
+      }
+      return s;
     },
+    metin: p => p.secili === 'CO₂'
+      ? 'Tamponlama sırasında oluşan çözünmüş CO₂ hücreye kolayca geçer. Hücre içi asidoz ağırlaşabilir. [[K3 s. 322]]'
+      : 'Bikarbonat hücre zarından CO₂’ye göre çok daha az geçer. [[K3 s. 322]]',
+  });
+
+  VIZ.a21b_magnezyum = el => SEKIL.grafik(el, {
+    ...grafikBoyu, baslik: 'Magnezyum sülfat yüklemesinde süre ve birikimli doz',
+    x: { min: 0, max: 15, ad: 'Yükleme başlangıcından itibaren süre (dk)', adimlar: [0, 5, 10, 15] },
+    y: { min: 0, max: 5, ad: 'Verilen MgSO₄ (g)', adimlar: [0, 2, 4] },
+    param: [{ id: 'dk', ad: 'Yükleme süresi', min: 5, max: 15, adim: 1, deger: 15, birim: 'dk' }],
+    egriler: [{ f: (x, p) => x <= p.dk ? 4 * x / p.dk : NaN, renk: 'clin' }],
+    dikey: p => [{ x: p.dk }], yatay: () => [{ y: 4 }],
+    noktalar: p => [{ x: p.dk, y: 4, renk: 'clin' }],
+    okuma: p => `Aynı 4 g yükleme dozu ${p.dk} dakikaya yayılır. Süre uzadıkça doğrunun eğimi, yani ilacın verilme hızı azalır. [[K3 s. 323]]`,
+  });
+
+  VIZ.a21b_ca_p = el => SEKIL.sahne(el, {
+    vb: [640, 224], vbDar: [368, 224], baslik: 'Eşdeğer kalsiyum miktarı için enjektör dolumu',
+    secenek: secim('Yüzde onluk preparat', ['Kalsiyum klorür', 'Kalsiyum glukonat']),
+    ciz: (S, t, p) => {
+      const klor = p.secili === 'Kalsiyum klorür', miktar = klor ? 10 : 30;
+      const w = (S.w - 100) / 2;
+      const x = (S.w - w * (1 + miktar/30)) / 2;
+      const piston = x + w*miktar/30;
+      let s = yol(S, `M${x-28} 116 h13 l3 -5 h12 v-23 h${w} v76 h-${w} v-23 h-12 l-3 -5 h-13 Z`, 'paper', 'ink')
+        + yol(S, `M${x+1} 90 H${piston} V162 H${x+1} V139 h-11 v-26 h11 Z`, klor ? 'clin-soft' : 'basic-soft', 'none')
+        + yol(S, `M${piston} 93 h7 v66 h-7 Z`, 'ink', 'ink')
+        + yol(S, `M${piston+7} 121 h${w+18} v10 h-${w+18} Z`, 'chip', 'muted')
+        + yol(S, `M${piston+w+25} 107 v38`, 'none', 'muted', 5)
+        + yol(S, `M${x+w} 75 v102`, 'none', 'ink', 4);
+      for (let i=0; i<=30; i++) {
+        const xx = x+w*i/30;
+        s += yol(S, `M${xx} 89 v${i%5 ? 6 : 13}`, 'none', 'muted', 1);
+      }
+      return s + S.t(x, 68, '0', { a:'middle' }) + S.t(x+w/3, 68, '10', { a:'middle' })
+        + S.t(x+w, 68, '30 mL', { a:'middle' })
+        + S.t(S.w/2, 202, klor ? '10 mL · %10 CaCl₂' : '30 mL · %10 glukonat', ortala);
+    },
+    metin: p => p.secili === 'Kalsiyum klorür'
+      ? 'Akut hiperkalemide miyokardı stabilize etmek için %10 kalsiyum klorürden 10 mL santral yolla verilir. [[K3 s. 324]]'
+      : 'Glukonat gram başına daha az Ca²⁺ içerir. Aynı miktarda kalsiyum için %10 glukonattan 30 mL gerekir. [[K3 s. 324]]',
+  });
+
+  const enerji = {
+    'Akut faz': [20, 25], 'İyileşme': [25, 30], 'Yeniden beslenme riski': [5, 10],
+  };
+  VIZ.a21b_pn = el => SEKIL.grafik(el, {
+    ...grafikBoyu, baslik: 'Vücut ağırlığına göre günlük parenteral enerji',
+    secenek: secim('Klinik durum', Object.keys(enerji)),
+    x: { min: 0, max: 100, ad: 'Vücut ağırlığı (kg)', adimlar: [0, 25, 50, 75, 100] },
+    y: { min: 0, max: 3.2, ad: 'Enerji (bin kcal/gün)', adimlar: [0, 1, 2, 3] },
+    egriler: [0, 1].map(i => ({ f: (x, p) => x * enerji[p.secili][i] / 1000, renk: i ? 'clin' : 'basic', kesik: !i })),
+    ek: (S, p, X, Y) => {
+      const [alt, ust] = enerji[p.secili];
+      return S.t(X(83), Y(83 * ust / 1000)-9, String(ust), { c:'b', renk:'clin' })
+        + S.t(X(83), Y(83 * alt / 1000)+18, String(alt), { c:'b', renk:'basic' });
+    },
+    okuma: p => p.secili === 'Yeniden beslenme riski'
+      ? 'Risk varsa günlük enerji 10 kcal/kg’a, gerekirse 5 kcal/kg’a düşürülür. [[K3 s. 324]]'
+      : `${p.secili === 'Akut faz' ? 'Akut fazda' : 'İyileşmede'} hedef ${enerji[p.secili].join('–')} kcal/kg/gündür. Aynı ağırlıkta iki doğru arasındaki uzaklık günlük enerji aralığını gösterir. [[K3 s. 324]]`,
+  });
+
+  VIZ.a21b_enteral = el => SEKIL.sahne(el, {
+    vb: [640, 250], vbDar: [368, 250], baslik: 'Enteral üründe protein zincirinin biçimi',
+    hareket: true, secenek: secim('Ürün', ['Polimerik', 'Önceden sindirilmiş']),
+    ciz: (S, t, p) => {
+      const tam = p.secili === 'Polimerik';
+      const m = S.w/2;
+      let s = '';
+      if (tam) {
+        // Aynı zincirin iki kıvrımlı bölümü sağda bir ilmekle birleşir.
+        const gen = S.dar ? 96 : 155;
+        const sol = m-gen, sag = m+gen;
+        s += yol(S, `M${sag} 84 C${sag+55} 74 ${sag+46} 140 ${sag+20} 146 Q${sag+8} 152 ${sag} 148`, 'none', 'basic', 5);
+        for (const [y, yon] of [ [84, 1], [148, -1] ]) {
+          for (let i=0; i<9; i++) {
+            const x = sol + 2*gen*i/9, en = 2*gen/9;
+            const yuk = yon * (22 + 3*Math.sin(t/2+i/3));
+            const on = i % 2 === 0;
+            const h = on ? yuk : -yuk;
+            s += yol(S, `M${x} ${y} q${en/2} ${2*h} ${en} 0 l0 7 q${-en/2} ${2*h} ${-en} 0 Z`, on ? 'basic' : 'basic-soft', 'basic', 1.3);
+          }
+        }
+        s += yol(S, `M${sol} 84 q-15 0 -18 -13 t-15 -7 M${sol} 148 q-18 20 -29 13`, 'none', 'basic', 4);
+      } else {
+        for (let i=0; i<6; i++) {
+          const x = S.w*(0.20 + (i%3)*0.28), y = 80 + Math.floor(i/3)*68 + 3*Math.sin(t/2+i);
+          const n = [5, 3, 1, 4, 1, 1][i];
+          const pts = Array.from({length:n}, (_, j) => [x+(j-(n-1)/2)*10, y+5*Math.sin(j*1.6+i)]);
+          if (n>1) s += S.cizgi(pts, {renk:'basic', w:5});
+          for (const [xx, yy] of pts) {
+            s += S.daire(xx, yy, 5.5, {dolgu:'basic-soft', renk:'basic'});
+            s += S.daire(xx-1.5, yy-1.6, 1.4, {dolgu:'paper', renk:'paper', w:0.5});
+          }
+        }
+      }
+      return s + S.t(S.w/2, 224, tam ? 'Tam protein' : 'Kısa peptitler ve serbest amino asitler', ortala);
+    },
+    metin: p => p.secili === 'Polimerik'
+      ? 'Polimerik ürün proteini diyetteki tam zincir biçiminde içerir. [[K3 s. 326]]'
+      : 'Önceden sindirilmiş ürün daha küçük moleküller içerir. Amaç malabsorpsiyonda besin emilimini artırmaktır. [[K3 s. 326]]',
   });
 })();

@@ -1,198 +1,161 @@
-/* Doğrudan oral antikoagülanlar ve etkilerinin geri döndürülmesi · K3, Türkçe çalışma çevirisi, s. 380–385. */
+/* Farmakoloji 24c · Molekül yüzeyleri ve lifler nitel şemalardır. */
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const secim = (ad, adlar) => ({
-    id: 'secili', ad, liste: adlar.map(d => ({ d, ad: d })),
+  const scene = { vb: [640, 240], vbDar: [380, 240], hareket: true, sure: 6 };
+  const choices = (ad, names) => ({ id: 'mode', ad, liste: names.map(ad => ({ ad, d: ad })) });
+  const label = (S, x, y, name, color = 'ink') => S.t(x, y, name, { a: 'middle', c: 'b', renk: color });
+  const path = (S, d, fill, stroke, width = 2) =>
+    '<path d="' + d + '" fill="' + S.renk(fill) + '" stroke="' + S.renk(stroke) +
+    '" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  const placed = (x, y, svg, scale = 1) => '<g transform="translate(' + x + ' ' + y +
+    ') scale(' + scale + ')">' + svg + '</g>';
+  const progress = (S, t, start, end) => S.clamp((t - start) / (end - start), 0, 1);
+
+  // Protein yüzeyindeki açık cep soldan gelen ligandı karşılar.
+  function pocket(S, x, y, scale = 1) {
+    return placed(x, y,
+      path(S, 'M-32 -12 Q-53 -16 -46 -37 Q-42 -50 -28 -47 Q-17 -66 1 -55 Q18 -63 30 -47 Q56 -46 53 -24 Q69 -10 55 8 Q60 29 40 34 Q37 54 17 50 Q1 64 -14 51 Q-39 57 -42 37 Q-61 28 -47 11 L-28 11 Q-16 8 -22 0 Q-18 -10 -32 -12Z', 'basic-soft', 'basic') +
+      path(S, 'M-37 -37 Q-26 -27 -16 -36 T7 -36 M10 -48 Q26 -33 17 -22 T30 -5 M45 -21 Q31 -18 35 -11 M-31 33 Q-21 20 -7 31 T15 33 M18 13 Q1 9 5 -4', 'none','basic',1.4),
+      scale);
+  }
+  function ligand(S, x, y, scale = 1) {
+    return placed(x, y, path(S,'M-14 -4 L-9 -10 L-2 -9 L2 -5 L8 -6 L14 0 L9 6 L2 5 L-3 10 L-10 8 L-13 3Z','clin','clin'),scale);
+  }
+  VIZ.a24c_dabigatran = el => SEKIL.sahne(el, {
+    ...scene, baslik:'Dabigatranın etkinleşmesi ve trombine bağlanması',
+    secenek: choices('Trombin', ['Dabigatran var','İlaç yok']),
+    ciz(S,t,p) {
+      const on = p.mode === 'Dabigatran var', x = S.w * .72, start = S.w * .19;
+      const u = progress(S,t,1,3.8), dx = S.lerp(start,x-35,u);
+      let svg = pocket(S,x,123);
+      if (on) {
+        // Sabit ön ilaç örneği, hareketli ürün cebe ulaştığında da karşılaştırılabilir.
+        svg += placed(start,91,ligand(S,0,0) +
+          path(S,'M-12 0 L-21 -5 L-30 0 L-39 -6','none','clin',4));
+        svg += placed(start,155,path(S,'M-36 -9 Q-25 -18 -17 -8 Q-8 3 -2 -6 Q6 -16 14 -9 Q28 -19 38 -7 Q44 6 29 13 Q20 24 6 16 Q-9 26 -24 15 Q-42 13 -36 -9Z','accent-soft','accent'));
+        svg += ligand(S,dx,123);
+        const rem = 1-progress(S,t,0,1.2);
+        svg += '<g opacity="'+rem+'">'+placed(dx-19,120-16*(1-rem),
+          path(S,'M6 1 L-2 -4 L-11 1 L-19 -6 L-28 -2','none','clin',4))+'</g>';
+        svg += label(S,start,50,'Ön ilaç') + label(S,start,199,'Esterazlar','accent');
+      }
+      svg += label(S,x,39,'Trombin','basic') + label(S,x,211,on ? 'Dabigatran → cep' : 'Bağlanma cebi açık');
+      return svg;
+    },
+    metin:p=>p.mode==='İlaç yok' ? 'Dabigatranın hedefi, son ortak yolda görev alan trombindir. [[K3 s. 380]]' :
+      'Plazma ve karaciğer esterazları eteksilatı aktif dabigatrana dönüştürür. Dabigatran trombini kompetitif olarak inhibe eder. [[K3 s. 380]]'
   });
 
-  const dabVeri = {
-    'Etki & Doz / Kinetik': {
-      renk: 'basic',
-      k1: S => S.dar
-        ? ['Kompetitif direkt trombin inh.', 'Artroplasti VTE: 220 mg 1×/gün', 'Atriyal fibrilasyon: 150 mg 2×/gün']
-        : ['Kompetitif direkt trombin (son ortak yol) inhibitörü', 'VTE profilaksisi (220 mg 1×/gün) · AF (150 mg 2×/gün)'],
-      k2: S => S.dar
-        ? ['Dabigatran eteksilat (esterazlar)', '<%10 glukuronidasyon · Renal atılım', 'eGFR < 30 eşiğinde KONTRENDİKE']
-        : ['Ön ilaç dabigatran eteksilat → aktif dabigatran (<%10 glukuronid)', 'Başlıca renal eliminasyon · eGFR < 30’da kontrendikedir'],
-      metin: 'Dabigatran <%10 oranında karaciğerde glukuronidasyonla metabolize edildiğinden başlıca böbrek yoluyla atılır ve eGFR < 30’da kontrendikedir. [[K3 s. 380–381]]',
+  VIZ.a24c_xa = el => SEKIL.sahne(el,{
+    ...scene, baslik:'Edoksabanın P-glikoproteinle dışa taşınması',
+    secenek:choices('P-gp',['İnhibisyon','İndüksiyon']),
+    ciz(S,t,p) {
+      const x=S.w*.47, induced=p.mode==='İndüksiyon';
+      let svg='';
+      for(let xx=12;xx<S.w-8;xx+=13) {
+        if(Math.abs(xx-x)<37) continue;
+        svg+=path(S,'M'+xx+' 105 l-2 12 3 6 m-1 13 l3 -8 -2 -5','none','basic',1.6);
+        for(const yy of [102,139]) svg+=S.daire(xx,yy,4,{dolgu:'basic-soft',renk:'basic',w:1.2});
+      }
+      for(const sign of [-1,1]) {
+        svg+='<g transform="translate('+x+' 119) scale('+sign+' 1)">'+
+          path(S,'M9 -38 Q25 -51 31 -34 C37 -16 23 -4 30 14 Q50 42 27 52 Q12 58 7 39 Q1 26 9 10 C18 -10 0 -23 9 -38Z','accent-soft','accent')+
+          path(S,'M18 -29 Q24 -13 18 0 T22 29','none','accent',1.5)+'</g>';
+      }
+      if(induced) {
+        for(let i=0;i<3;i++){
+          const u=(t/3+i/3)%1;
+          svg+=ligand(S,x+Math.max(0,u-.62)*95,180-u*135,.48);
+        }
+      } else {
+        svg+=path(S,'M-15 -7 L-4 -13 L6 -9 L14 -3 L7 8 L-5 11 L-14 5Z','clin-soft','clin')
+          .replace('<path ','<path transform="translate('+x+' 100)" ');
+        svg+=ligand(S,x-2,171+3*Math.sin(t*2),.5);
+      }
+      return svg+label(S,x,31,'Dışa atım','accent')+label(S,x+45,66,'P-gp','accent')+
+        label(S,S.w/2,213,induced?'Edoksaban düzeyi azalır':'Edoksaban düzeyi artar','clin');
     },
-    'Etkileşim & Yan Etkiler': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['Kaçın: ketokonazol, rifampisin,', 'fenitoin, karb. · Amiod. doz ↓', 'Önceki 2 sa verapamilden kaçın']
-        : ['Kaçın: ketokonazol, rifampisin, fenitoin, karbamazepin', 'Amiodaron doz ↓ · Önceki 2 saat içinde verapamilden kaçın'],
-      k2: S => S.dar
-        ? ['PPİ’ler emilimi %25’e kadar ↓', 'İntrakraniyal kanama varfarinden ↓', 'Gİ rahatsızlık ≤%35 görülebilir']
-        : ['PPİ emilimi ≤%25 azaltabilir · İKK varfarine göre daha seyrek', 'Gastrointestinal rahatsızlık ≤%35 oranında görülebilir'],
-      metin: 'Dabigatran birçok ilaç etkileşimi taşır, PPİ’lerle emilimi %25’e kadar azalır ve %35’e varan oranda Gİ rahatsızlığa yol açabilir. [[K3 s. 381]]',
-    },
-  };
-  VIZ.a24c_dabigatran = (el) => SEKIL.sahne(el, {
-    baslik: 'Dabigatran: dozlar, renal bağımlılık ve etkileşimler',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Başlık', Object.keys(dabVeri)),
-    metin: p => dabVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = dabVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin:p=>p.mode==='İnhibisyon'?'Ketokonazol, eritromisin, verapamil ve siklosporin P-gp’yi inhibe eder. Edoksabanın plazma düzeyi belirgin artar. [[K3 s. 382]]':
+      'Rifampin P-gp’yi indükler. Birlikte verildiğinde edoksabanın plazma düzeyi belirgin düşer. [[K3 s. 382]]'
   });
 
-  const xaVeri = {
-    Rivaroksaban: {
-      renk: 'ok',
-      k1: S => S.dar
-        ? ['VTE 10 mg · Ted. 21 g 15→20 mg', 'AF: 20 mg 1×/g · Biyoyar. %80–100', '2–3 saatte etki · %70 CYP3A4 / 2J2']
-        : ['VTE prof. 10 mg · VTE ted. 21 g 15 2×→20 1× · AF 20 mg', 'Oral %80–100 · Etki 2–3 sa · %70 CYP3A4/2J2 (kitap eGFR > 30)'],
-      k2: S => S.dar
-        ? ['Ketokonazol kaçın · Eritro./klar.', 've CYP3A4 ind. ile dikkatli kullan', 'LMWH’ye göre VTE ↓ ama kanama ↑']
-        : ['Ketokonazolle kaçın · Eritro./klaritro. ↑ · İndükleyici ↓', 'LMWH’ye göre: daha az VTE fakat daha fazla kanama'],
-      metin: 'Rivaroksaban %80–100 oral biyoyararlanıma ve %70 hepatik metabolizmaya sahiptir; ketokonazolle birlikte kullanımından kaçınılmalıdır. [[K3 s. 381]]',
+  VIZ.a24c_izlem = el=>SEKIL.adim(el,{
+    baslik:'Nöroaksiyel blok öncesi değerlendirme',vb:[640,250],vbDar:[380,250],oto:false,
+    ortak(S,i) {
+      const x=S.w/2, l=S.w*.24, r=S.w-l;
+      let svg=placed(x,66,path(S,'M0 -54 L104 0 L0 54 L-104 0Z','accent-soft','accent'))+
+        label(S,x,71,'Varfarin mi?');
+      const branches=[
+        {x:l, edge:x-104, name:'Evet', lines:['INR’yi','değerlendir'], color:'basic'},
+        {x:r, edge:x+104, name:'Hayır · NOAC', lines:['Güvenilir test yok;','güncel kılavuza başvur'],color:'clin'}
+      ];
+      for(const [j,b] of branches.entries()){
+        const active=i===j,color=active?b.color:'muted';
+        svg+=S.ok([ [b.edge,66],[b.x,66],[b.x,166] ],{renk:color,w:active?3:1.5})+
+          S.t(b.x+(j?-8:8),145,b.name,{a:j?'end':'start',renk:color,c:'b'})+
+          S.kutu(b.x-(S.dar?87:106),174,S.dar?174:212,60,{yazi:b.lines,renk:color,dolgu:active?b.color+'-soft':'paper'});
+      }
+      return svg;
     },
-    Apiksaban: {
-      renk: 'basic',
-      k1: S => S.dar
-        ? ['VTE prof. 2,5 mg 2× · AF 5 mg 2×', 'Oral biyoyararlanım yalnızca %50', 'CYP3A4 + daha fazla biliyer atılım']
-        : ['VTE profilaksisi 2,5 mg 2×/gün · AF 5 mg 2×/gün', 'Oral biyoyararlanım %50 · CYP3A4 & biliyer atılım (renal sınırlı)'],
-      k2: S => S.dar
-        ? ['Kitap: eGFR > 30’da doz ayarı yok', 'CYP3A4 ind. düzeyi azaltabilir', 'LMWH’ye göre kanama ↓, VTE eşit']
-        : ['CYP3A4 indükleyicileri düzeyi azaltabilir · Kitap eGFR > 30', 'LMWH’ye kıyasla: daha az kanama ve eşdeğer VTE oranları'],
-      metin: 'Apiksaban %50 biyoyararlanım ve ağırlıklı hepatik/biliyer klirens gösterir; LMWH ile karşılaştırıldığında daha az kanama ve eşdeğer VTE oranları bildirilir. [[K3 s. 382]]',
-    },
-    'Edoksaban & Karş.': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['Edoksaban 1×/gün (besin etkisiz)', 'P-gp inh. (ketok., erit., verap.,', 'siklosporin) düzeyi belirgin ↑']
-        : ['Edoksaban: günde tek doz, besin–ilaç etkileşimi göstermez', 'P-gp inh. (ketokonazol, eritromisin, verapamil, siklosporin) ↑'],
-      k2: S => S.dar
-        ? ['P-gp indükleyici rifampin düzeyi ↓', 'Dabigatran: VTE/kanama eşdeğer', 'Rivar. VTE↓/kan↑ · Apiks. kanama↓']
-        : ['Rifampin (P-gp ind.) edoksabanı düşürür · LMWH karşılaştırması:', 'Dabigatran eşdeğer · Rivaroksaban kanama ↑ · Apiksaban kanama ↓'],
-      metin: 'Edoksaban P-gp taşıyıcısı inhibitörleri ve rifampinle belirgin etkileşir; dabigatran, rivaroksaban ve apiksaban LMWH karşısında farklı VTE/kanama dengesi sunar. [[K3 s. 382]]',
-    },
-  };
-  VIZ.a24c_xa = (el) => SEKIL.sahne(el, {
-    baslik: 'Direkt Faktör Xa inhibitörleri: rivaroksaban, apiksaban ve edoksaban',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('İlaç', Object.keys(xaVeri)),
-    metin: p => xaVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = xaVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    adimlar:[
+      {ad:'Varfarin',metin:'Kitap, nöroaksiyel blok öncesinde varfarinin etkisini değerlendirmek için INR’yi kullanır. [[K3 s. 383]]'},
+      {ad:'NOAC',metin:'Güvenilir rutin test yoktur. Kesme süresi için doz, endikasyon, yarılanma ömrü ve böbrek işlevi güncel kılavuzla birlikte değerlendirilir. [[K3 s. 383–384]]'}
+    ]
   });
 
-  const izlVeri = {
-    'İzlem & Doz Aşımı': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['Kromojenik anti-Xa · Dilüe TT', 'Ekarin temelli pıhtılaşma testleri', 'Hedef/standardizasyon yok (sınırlı)']
-        : ['Kromojenik anti-Xa, dilüe trombin zamanı ve ekarin testleri var', 'Doğrulanmış terapötik hedef ve standardizasyon eksikliğiyle sınırlı'],
-      k2: S => S.dar
-        ? ['Kitap: normal rutin test büyük', 'doz aşımını dışlayabilir (Atlas notu)', 'Anormalse dereceyi ÖLÇEMEZ']
-        : ['Kitap normal rutin testin önemli doz aşımını dışlayacağını yazar', 'Ancak test bozuksa koagülopati derecesini ölçemez (bkz. not)'],
-      metin: 'Özel NOAC testleri standardizasyon eksikliğiyle sınırlıdır; kitaba göre normal rutin testler önemli doz aşımını dışlayabilir, bozulmuşlarsa koagülopatinin derecesini ölçemez (sınır için Atlas notu). [[K3 s. 382]]',
+  function antibody(S,x,y) {
+    const domain = path(S,'M-12 -19 Q0 -29 12 -18 Q19 -10 12 -1 Q18 10 10 19 Q0 24 -10 17 Q-18 7 -12 -1 Q-19 -10 -12 -19Z','basic-soft','basic')+
+      path(S,'M-7 -12 Q7 -18 5 -9 L-5 7 Q-6 16 6 12','none','basic',1.3);
+    return placed(x,y,placed(-18,-27,domain)+placed(14,-20,domain)+placed(-18,16,domain)+placed(14,23,domain));
+  }
+  VIZ.a24c_antidot = el=>SEKIL.sahne(el,{
+    ...scene,baslik:'Antidotun hedefini tutması',secenek:choices('Antidot',['İdarusizumab','Andeksanet alfa']),
+    ciz(S,t,p) {
+      const fab=p.mode==='İdarusizumab',x=S.w*.57,y=128,u=progress(S,t,0,3.5);
+      const endX=fab?x-3:x-34,endY=fab?y-45:y;
+      return (fab?antibody(S,x,y):pocket(S,x,y))+
+        ligand(S,S.lerp(S.w*.18,endX,u),S.lerp(74,endY,u),fab?.64:.95)+
+        label(S,S.w*.27,40,fab?'Dabigatran':'Xa inhibitörü','clin')+
+        label(S,x,211,fab?'Antikor fragmanı':'Etkinliği olmayan Xa','basic');
     },
-    'Nöroaksiyel Anestezi': {
-      renk: 'accent',
-      k1: S => S.dar
-        ? ['Varfarinde INR güvenlidir', 'NOAC’lar için güvenilir test YOK', 't½/böbrek duyarlılığı değişir']
-        : ['Varfarinde INR güvenliği doğrularken NOAC’larda güvenilir test yok', 't½ ve böbrek fonksiyonu duyarlılığı ajanlar arasında farklıdır'],
-      k2: S => S.dar
-        ? ['Kesme süresi doz/endikasyona', 've VTE/AF profiline göre değişir', 'Güncel uluslararası kılavuzlara uy']
-        : ['Kesme süresi VTE profilaksi vs AF/VTE tedavi dozuna göre değişir', 'En güncel uluslararası kılavuzlara başvurulması önerilir'],
-      metin: 'Nöroaksiyel blok öncesinde NOAC’lar için güvenilir rutin test olmadığından doz, endikasyon ve böbrek fonksiyonu için güncel kılavuzlar izlenmelidir. [[K3 s. 383–384]]',
-    },
-  };
-  VIZ.a24c_izlem = (el) => SEKIL.sahne(el, {
-    baslik: 'NOAC izlemi, doz aşımı değerlendirmesi ve nöroaksiyel blok',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Odak', Object.keys(izlVeri)),
-    metin: p => izlVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = izlVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin:p=>p.mode==='İdarusizumab'?'İdarusizumabın antikor fragmanı dabigatranı ve metabolitlerini özgül ve geri dönüşümsüz olarak bağlar. [[K3 s. 383]]':
+      'Andeksanet alfa doğal Xa’ya benzer afiniteyle inhibitörü tutar. Değiştirilmiş Xa’nın enzimatik etkinliği yoktur. [[K3 s. 383]]'
   });
 
-  const antVeri = {
-    İdarusizumab: {
-      renk: 'ok',
-      k1: S => S.dar
-        ? ['Dabigatran mAb fragmanı', 'Geri dönüşümsüz bağlar · 30 dk / 24 sa', 'Kitap 2,5 g (+tekrar) · Notta 5 g']
-        : ['Dabigatran/metabolitine özgül geri dönüşümsüz mAb fragmanı', '30 dk içinde etki, 24 saat sürer · Kitap 2,5 g (+ tekrar; notta 5 g)'],
-      k2: S => S.dar
-        ? ['Böbrekle atılır (BY’de maruziyet ↑)', 'Buzdolabında saklanır', 'Işığa maruz kalınca 6 sa kullan']
-        : ['Renal atılım (BY’de ikisi de yükselir) · Buzdolabında saklanır', 'Hazır solüsyon; ışığa maruz kalan ilaç 6 saat içinde kullanılmalı'],
-      metin: 'İdarusizumab dabigatrana özgül mAb fragmanıdır; 30 dakikada etkir, 24 saat sürer ve ışığa maruz kaldıktan sonra 6 saat içinde kullanılmalıdır. [[K3 s. 383]]',
+  function fibrin(S,x,y,lysis) {
+    let svg='';
+    // Farklı yönlerdeki liflerde açılan aralıklar ağın sürekliliğini bozar.
+    const cell=path(S,'M-13 -2 C-14 -9 -4 -13 6 -10 C15 -8 17 0 11 6 C3 14 -10 9 -13 -2Z','crit-soft','crit',1.5)+
+      path(S,'M-7 -1 Q-2 -6 4 -4 Q9 -2 5 1 Q1 5 -5 3Z','none','crit',1);
+    svg+=placed(22-lysis*15,34,cell)+placed(75+lysis*23,66,cell,.86);
+    for(let i=0;i<20;i++){
+      const a=(i*37)%94, b=(i*29+23)%94;
+      const d=i%2?'M0 '+a+' Q47 '+(b+8)+' 101 '+b:'M'+a+' 0 Q'+(b-7)+' 45 '+b+' 94';
+      const gap=lysis*(16+i%4*7);
+      svg+=path(S,d,'none',i%3?'basic':'accent',i%3?1.7:2.5)
+        .replace('<path ','<path pathLength="100" stroke-dasharray="'+(50-gap/2)+' '+gap+' 100" ');
+    }
+    return placed(x,y,svg);
+  }
+  VIZ.a24c_fibrinolitik = el=>SEKIL.sahne(el,{
+    ...scene,baslik:'Plazminin fibrin ağını parçalaması',secenek:choices('Aktivatör',['Alteplaz','Streptokinaz']),
+    ciz(S,t,p){
+      const alt=p.mode==='Alteplaz',x=S.w*.63,y=86, u=progress(S,t,0,2);
+      const cx=S.lerp(S.w*.24,alt?x+12:S.w*.29,u),cy=S.lerp(109,alt?105:128,u);
+      const destination=progress(S,t,2,4.2);
+      const enzyme=path(S,'M-16 -4 Q-17 -17 -4 -14 Q7 -21 11 -10 Q23 -8 16 2 Q21 12 8 12 Q-1 22 -9 11 Q-22 9 -16 -4Z','clin-soft','clin');
+      const protein=path(S,'M-15 0 Q-21 -12 -10 -14 Q2 -20 5 -9 Q17 -13 17 -2 Q23 10 10 13 Q4 22 -5 11 Q-15 15 -15 0Z','warn-soft','warn');
+      const px=S.lerp(alt?x+15:cx+20,x+55,destination);
+      const plasmin=path(S,'M-16 0 Q-21 -13 -10 -14 Q2 -20 5 -9 Q18 -14 17 -2 L8 0 L14 9 Q4 22 -5 11 Q-15 15 -16 0Z','warn','warn');
+      return fibrin(S,x,y,progress(S,t,3,5.8))+
+        placed(cx,cy,enzyme)+(!alt?placed(cx+18,cy+10,protein,.82):'')+
+        placed(px,S.lerp(cy+23,y+43,destination),t>=2?plasmin:protein,.85)+
+        label(S,S.w*.25,43,alt?'Alteplaz':'Streptokinaz','clin')+
+        label(S,x+42,43,'Fibrin ağı','basic')+
+        label(S,S.w/2,214,'Plazminojen → plazmin','warn');
     },
-    'Andeksanet Alfa': {
-      renk: 'crit',
-      k1: S => S.dar
-        ? ['Modifiye insan rFXa (enzimsiz)', 'Direkt Xa & bağlar; fondap. tam,', 'LMWH’yi kısmen geri çevirir']
-        : ['Gla’sız rFXa: direkt Xa bağlar · fondaparinuks tam, LMWH kısmen', 't½ 1 sa → 10 dk 400 mg + 120 dk 480 mg (2× çıkabilir)'],
-      k2: S => S.dar
-        ? ['t½ 1 sa → 400 mg + 480 mg inf. (2×)', 'DVT %6 · İnme %5 · Akut MI %3', 'Pnömoni %5 (sağlıklıda yok)']
-        : ['Çalışmalarda DVT %6, inme %5, MI %3, pnömoni %5 (sağlıklıda yok)', 'Buzdolabında saklanır · Son Xa dozuna göre doz 2× artırılabilir'],
-      metin: 'Andeksanet alfa direkt faktör Xa inhibitörlerini bağlar, fondaparinuksu tamamen, LMWH’yi kısmen geri çevirir; kısa yarılanma ömrü (1 saat) nedeniyle bolus + infüzyon verilir ve protrombotik olaylar bildirilmiştir. [[K3 s. 383]]',
-    },
-    Siraparantag: {
-      renk: 'basic',
-      k1: S => S.dar
-        ? ['Küçük, katyonik, sentetik molekül', 'Potansiyel «evrensel antidot» adayı', 'Halen klinik araştırma evresinde']
-        : ['Potansiyel «evrensel antidot» olarak araştırılan küçük katyonik molekül', 'Geliştirilmesinde halen klinik araştırma evresindedir'],
-      k2: S => S.dar
-        ? ['Bağladığı gösterilen ajanlar:', 'UFH, LMWH, direkt IIa ve Xa inh.', 'İnsan kinetiği/etkinliği belirsiz']
-        : ['UFH, LMWH, direkt IIa & Xa inhibitörlerini bağlamıştır', 'İnsan kinetiği, PD ve etkinliği hakkında pek çok veri henüz bilinmez'],
-      metin: 'Siraparantag UFH, LMWH, direkt trombin ve Xa inhibitörlerini bağlayabilen katyonik bir molekül olarak araştırılmaktadır. [[K3 s. 383]]',
-    },
-  };
-  VIZ.a24c_antidot = (el) => SEKIL.sahne(el, {
-    baslik: 'NOAC antidotları: idarusizumab, andeksanet alfa ve siraparantag',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Antidot', Object.keys(antVeri)),
-    metin: p => antVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = antVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
-  });
-
-  const fibVeri = {
-    Streptokinaz: {
-      renk: 'crit',
-      k1: S => S.dar
-        ? ['C grubu β-hemolitik streptokok', 'Plazminojen kompleksi → plazmin', 'MI, periferik arter, PE ve DVT']
-        : ['C grubu β-hemolitik streptokok enzimi · İV yükleme + infüzyon', 'Plazminojenle kompleksleşip plazmin oluşturarak pıhtıyı çözer'],
-      k2: S => S.dar
-        ? ['Kontrendike: aktif kanama, inme, HT', 'Çok antijenik → 5 gün–12 ay arası', 'alternatif ara · Reperfüzyon aritmisi']
-        : ['Kontrendike: aktif iç kanama, yakın inme, ağır HT · Reperfüzyon aritmisi', 'Çok antijenik → önceki dozdan 5 gün–12 ay arası alternatif aranmalı'],
-      metin: 'Streptokinaz çok antijeniktir; önceki streptokinaz maruziyetinden 5 gün ile 12 ay arasında yüksek antikor titreleri beklendiğinden alternatif ajan seçilmelidir. [[K3 s. 384]]',
-    },
-    'Alteplaz & Ürokinaz': {
-      renk: 'ok',
-      k1: S => S.dar
-        ? ['Alteplaz (rt-PA): fibrine bağlı', 'olunca aktive → sistemik lizis ↓', 'Ürokinaz: böbrek hücre kültürü']
-        : ['Alteplaz (rt-PA): yalnız fibrine bağlanınca aktif → sistemik lizis az', 'Ürokinaz: böbrek hücre kültürü / rekombinant proürokinaz'],
-      k2: S => S.dar
-        ? ['Ürokinaz antijenik DEĞİL', 'AV şant pıhtılarının lizisi ve', 'hifemada (ön kamara kanaması)']
-        : ['Ürokinaz antijenik değildir; AV şant pıhtısı lizisinde kullanılır', 'Ön kamara kanamasında (dirençli trombüslü hifema) da yer alır'],
-      metin: 'Alteplaz fibrine seçiciliğiyle streptokinazdan daha az sistemik fibrinoliz yaparken, ürokinaz antijenik değildir ve AV şant pıhtıları ile hifemada kullanılır. [[K3 s. 384]]',
-    },
-  };
-  VIZ.a24c_fibrinolitik = (el) => SEKIL.sahne(el, {
-    baslik: 'Fibrinolitik ajanlar: streptokinaz, alteplaz ve ürokinaz',
-    vb: [640, 224], vbDar: [360, 286],
-    secenek: secim('Ajan', Object.keys(fibVeri)),
-    metin: p => fibVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = fibVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 122 : 94, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 148 : 118, W - 28, S.dar ? 122 : 94, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin:p=>p.mode==='Alteplaz'?'Alteplaz fibrine bağlanınca etkinleşir ve plazminojeni plazmine dönüştürür. Plazmin fibrin ağını parçalar. [[K3 s. 384]]':
+      'Streptokinaz plazminojenle kompleks kurar. Kompleks başka plazminojen moleküllerinin plazmine dönüşmesini kolaylaştırır ve pıhtı çözülür. [[K3 s. 384]]'
   });
 })();

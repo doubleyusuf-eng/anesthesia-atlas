@@ -1,192 +1,168 @@
-/* Bakteriler ve antibiyotik tedavisinin ilkeleri · K3, Türkçe çalışma çevirisi, s. 335–342. */
+/* Farmakoloji 23a · K3 s. 335–341. Boyutlar ve hareket hızları şematiktir. */
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const secim = (ad, adlar) => ({
-    id: 'secili', ad, liste: adlar.map(d => ({ d, ad: d })),
-  });
+  const secim = (ad, adlar) => ({ id: 'mod', ad, liste: adlar.map(ad => ({ ad, d: ad })) });
+  const dizi = (n, ciz) => Array.from({ length: n }, (_, i) => ciz(i)).join('');
+  const grup = (x, y, svg) => `<g transform="translate(${x} ${y})">${svg}</g>`;
+  const yol = (d, dolgu, renk, kalin = 2) =>
+    `<path d="${d}" fill="${dolgu}" stroke="${renk}" stroke-width="${kalin}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const temel = 'var(--c-basic)', acik = 'var(--c-basic-soft)', ilac = 'var(--c-clin)';
+  const vurgu = 'var(--accent)', soluk = 'var(--accent-soft)', kagit = 'var(--paper)';
+  const etiket = (S, x, y, ad) => S.t(x, y, ad, { a: 'middle', c: 'b' });
+  const nokta = (x, y, r, renk) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${renk}"/>`;
 
-  const gramVeri = {
-    'Gram-pozitif': {
-      renk: 'basic',
-      k1: ['Kalın peptidoglikan duvarı', 'Dış membran yok · Mor boyanır'],
-      k2: ['Duvar sentezi ilaçlarına duyarlı', 'Örnek: S. aureus, S. pneumoniae'],
-      metin: 'Gram-pozitif bakteriler kristal viyole boyasını tutarak mor boyanır; kalın peptidoglikan duvarları vardır ve dış membranları yoktur. [[K3 s. 336–337]]',
-    },
-    'Gram-negatif': {
-      renk: 'crit',
-      k1: ['İnce duvar + Dış LPS membranı', 'Karşıt boya (sufenin) ile pembe'],
-      k2: ['Lizis → LPS (endotoksin) salınımı', 'Aşırı sitokin yanıtı oluşturabilir'],
-      metin: 'Gram-negatif bakterilerde ince peptidoglikanı lipopolisakkaritten zengin dış membran örter; lizis büyük miktarda endotoksin salarak aşırı sitokin yanıtına yol açabilir. [[K3 s. 336]]',
-    },
-    'Aside dirençli': {
-      renk: 'warn',
-      k1: ['Asit/alkol sonrası kırmızı kalır', 'Dekolorizasyona dirençlidir'],
-      k2: ['Prokaryot: 30S/50S · Sterol yok', 'Ökaryottan fark → seçici toksisite'],
-      metin: 'Aside dirençli basiller asit/alkol karışımıyla temastan sonra bile kırmızı boyayı tutar; prokaryot–ökaryot farkları seçici toksisitenin temelidir. [[K3 s. 335–336]]',
-    },
-  };
-  VIZ.a23a_gram = (el) => SEKIL.sahne(el, {
-    baslik: 'Bakteri boyanma grupları ve yapısal farklar',
-    vb: [640, 210], vbDar: [360, 248],
-    secenek: secim('Grup', Object.keys(gramVeri)),
-    metin: p => gramVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = gramVeri[secili], W = S.w;
-      return S.kutu(14, 14, W - 28, S.dar ? 100 : 84, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1, lh: 24 })
-        + S.kutu(14, S.dar ? 128 : 112, W - 28, S.dar ? 104 : 84, { dolgu: 'paper', renk: 'line', yazi: v.k2, lh: 24 });
-    },
-  });
-
-  function zincir(baslik, adimlar) {
-    return {
-      baslik, vb: [640, 316], vbDar: [360, 316], oto: false, adimlar,
-      ortak: (S, secili) => adimlar.map(({ satir, darSatir }, i) => {
-        const y = 8 + i * 78, etkin = secili === i, orta = S.w / 2;
-        const bag = i ? S.ok([[orta, y - 18], [orta, y - 4]], { renk: 'muted' }) : '';
-        return bag + S.kutu(S.w * 0.05, y, S.w * 0.9, 56, {
-          yazi: (S.dar && darSatir) ? darSatir : satir, yc: etkin ? 'b' : 'normal', lh: 20, w: etkin ? 3 : 1,
-          renk: etkin ? 'accent' : 'line', dolgu: etkin ? 'accent-soft' : 'paper',
-        });
-      }).join(''),
-    };
+  // Fosfolipit başları dışa, kuyruklar çift tabakanın ortasına bakar.
+  function membran(n) {
+    return dizi(n, i => grup(i * 9, 0,
+      yol('M2 2l-1 5 2 3 M4 2l2 5-1 3 M2 19l-1-5 2-3 M4 19l2-5-1-3', 'none', temel, 1)
+      + nokta(3, 1, 3.3, temel) + nokta(3, 20, 3.3, temel)));
   }
 
-  VIZ.a23a_hedefler = (el) => SEKIL.adim(el, zincir('Antibakteriyel ilaçların dört temel etki hedefi', [
-    {
-      ad: 'Hücre duvarı',
-      satir: ['Hücre duvarı sentezinin inhibisyonu', 'β-laktamlar · Glikopeptitler (Gram-pozitifte daha duyarlı)'],
-      darSatir: ['Hücre duvarı sentezi inh.', 'β-laktamlar · Glikopeptitler'],
-      metin: 'Gram-pozitifler kalın peptidoglikan tabakasına bağımlı olup dış LPS membranından yoksun olduğundan hücre duvarı sentezini bozan ilaçlara daha duyarlıdır. [[K3 s. 337]]',
-    },
-    {
-      ad: 'Protein sentezi',
-      satir: ['Protein sentezinin inhibisyonu (prokaryotik 30S / 50S)', 'Aminoglikozid · Tetrasiklin · Makrolid · Oksazolidinon'],
-      darSatir: ['Protein sentezi (30S / 50S)', 'Aminogl. · Tetr. · Makr. · Oks.'],
-      metin: 'Aminoglikozidler, tetrasiklinler, makrolidler ve oksazolidinonlar protein sentezini inhibe eder; prokaryot ribozomu (30S/50S) ökaryottakinden (60S/40S) farklıdır. [[K3 s. 336–338]]',
-    },
-    {
-      ad: 'Membran',
-      satir: ['Sitoplazmik membran bütünlüğünün bozulması', 'Polimiksinler · Kolistinler · Daptomisin'],
-      darSatir: ['Sitoplazmik membran bozulması', 'Polimiksin · Kolistin · Dapto.'],
-      metin: 'Polimiksinler, kolistinler ve daptomisin bakteri sitoplazmik membranının bütünlüğünü bozarak etkisini gösterir. [[K3 s. 338]]',
-    },
-    {
-      ad: 'Nükleik asit',
-      satir: ['Nükleik asit replikasyonunun inhibisyonu', 'Florokinolon · Sülfonamid · Rifampisin · Metronidazol'],
-      darSatir: ['Nükleik asit replikasyonu inh.', 'Kinolon · Sülf. · Rif. · Metr.'],
-      metin: 'Florokinolonlar, sülfonamidler, rifampisin ve metronidazol bakteri nükleik asit replikasyonunu inhibe eder. [[K3 s. 338]]',
-    },
-  ]));
+  function orgu(n, sira) {
+    return dizi(sira, j => dizi(n, i => grup(i * 12, j * 7,
+      yol('M0 4Q3 -1 6 3T12 4' + (j < sira - 1 ? ' M6 3l3 8' : ''), 'none', vurgu, 2.2))));
+  }
 
-  const pkVeri = {
-    'Doku Geçişi & Atılım': {
-      renk: 'ok',
-      k1: S => S.dar
-        ? ['Perfüzyon ↑: beyin, böbrek, KC', 'Lipofilik metronidazol > β-laktam', 'Yalnız bağlanmamış ilaç aktiftir']
-        : ['Perfüzyon ↑: beyin, böbrek, KC, kalp · ↓: tendon, d. osteomiyelit', 'Metronidazol KBB’yi geçer · Enflamasyon geçişi artırır', 'Yalnız bağlanmamış (serbest) ilaç aktiftir'],
-      k2: S => S.dar
-        ? ['Filtrasyon + tübüler sekresyon', 'Gentamisin idrarda yoğunlaşır', 'Safra: eritromisin, rif., klind.']
-        : ['Böbrek: filtrasyon + tübüler sekresyon (probenesid ↓)', 'Gentamisin glomerüler filtrasyonla idrarda yoğunlaşır', 'Safra: eritromisin, azitromisin, moksifl., klind., rif.'],
-      metin: 'Doku penetrasyonu yerel perfüzyon, kapiller bariyer (ör. KBB), protein bağlanması, lipit çözünürlüğü ve pKa’ya bağlıdır; yalnız serbest ilaç etkilidir. [[K3 s. 338–339]]',
+  function duvarKesiti(S, negatif) {
+    const zar = membran(17);
+    const yapilar = negatif
+      ? grup(0, 42, zar) + grup(0, 83, orgu(13, 1))
+        + dizi(9, i => grup(5 + i * 17, 42, yol('M0 0l-2-7 4-4-4-5 3-6', 'none', ilac, 2.4)))
+      : grup(0, 45, orgu(13, 7));
+    return etiket(S, 77, 0, negatif ? 'Gram-negatif' : 'Gram-pozitif')
+      + yapilar + grup(0, 105, zar)
+      + S.t(77, 151, negatif ? 'İnce duvar + dış zar' : 'Kalın duvar', { a: 'middle', c: 'k' });
+  }
+
+  VIZ.a23a_gram = el => SEKIL.sahne(el, {
+    baslik: 'Gram duvar kesitleri ve boya tutulması', vb: [640, 227], vbDar: [380, 224],
+    secenek: secim('Görünüm', ['Duvar kesiti', 'Boyanma']),
+    ciz(S, t, { mod }) {
+      if (mod === 'Duvar kesiti') {
+        return grup(S.w * .25 - 77, 31, duvarKesiti(S, false))
+          + grup(S.w * .75 - 77, 31, duvarKesiti(S, true))
+          + S.t(S.w / 2, 212, 'Alt sırada sitoplazmik membran', { a: 'middle', c: 'k m' });
+      }
+      const renkler = ['rebeccapurple', 'palevioletred', 'firebrick'];
+      return ['Gram-pozitif', 'Gram-negatif', 'Aside dirençli'].map((ad, i) => {
+        const x = S.w * (i + .5) / 3;
+        const hucreler = dizi(8, k => {
+          const a = k * 2.4, r = Math.sqrt(k) * 12;
+          return `<ellipse cx="0" cy="0" rx="${i ? 10 : 6}" ry="${i ? 3.5 : 6}" transform="translate(${Math.cos(a)*r} ${Math.sin(a)*r}) rotate(${k*27})" fill="${renkler[i]}"/>`;
+        });
+        return grup(x, 90, S.daire(0, 0, 49, { dolgu: 'paper', renk: 'line' }) + hucreler)
+          + etiket(S, x, 163, ad) + S.t(x, 188, ['Mor', 'Pembe', 'Kırmızı'][i], { a: 'middle' });
+      }).join('');
     },
-    '5 Yerel Faktör & Biyofilm': {
-      renk: 'warn',
-      k1: S => S.dar
-        ? ['1. Düşük pH: gentamisin/eritro. ↓', '2. Hipoksi: aminoglikozid geçişi ↓', '3. Bakteri ilacı inaktive eder']
-        : ['1. Düşük doku pH’ı: gentamisin ve eritromisin inaktive olur', '2. Hipoksi: aminoglikozid duvar geçişi O₂-bağımlı (↓)', '3. Bakteri maddeleri ilacı inaktive eder (ör. β-laktam)'],
-      k2: S => S.dar
-        ? ['4. Ca²⁺: gentamisini olumsuz etkiler', '5. Biyofilm: yabancı cisim + salgı', '   Konak & antibiyotikten korur']
-        : ['4. Lokal Ca²⁺ konsantrasyonu gentamisini olumsuz etkiler', '5. Biyofilm (mikroorganizma + salgı) yabancı cisme tutunur', '   Bakterileri konaktan ve antibiyotiklerden korur'],
-      metin: 'Enfeksiyon bölgesindeki düşük pH, hipoksi, bakteri enzimleri, kalsiyum düzeyi ve biyofilm antibiyotik etkinliğini azaltabilir. [[K3 s. 339]]',
-    },
-  };
-  VIZ.a23a_yerel = (el) => SEKIL.sahne(el, {
-    baslik: 'Antibiyotik farmakokinetiği ve enfeksiyon bölgesindeki yerel faktörler',
-    vb: [640, 232], vbDar: [360, 290],
-    secenek: secim('Konu', Object.keys(pkVeri)),
-    metin: p => pkVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = pkVeri[secili], W = S.w;
-      return S.kutu(14, 12, W - 28, S.dar ? 124 : 96, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.k1(S), lh: 23 })
-        + S.kutu(14, S.dar ? 150 : 122, W - 28, S.dar ? 126 : 96, { dolgu: 'paper', renk: 'line', yazi: v.k2(S), lh: 23 });
-    },
+    metin: ({ mod }) => mod === 'Duvar kesiti'
+      ? 'Her iki kesitte dış ortam üsttedir. Ağ peptidoglikanı gösterir. Gram-negatifte ağın üzerinde LPS zincirleri taşıyan ikinci bir membran bulunur. [[K3 s. 336]]'
+      : 'Gram-pozitifler kristal viyoleyi tutar. Gram-negatifler karşıt boyayla pembe görünür. Aside dirençli basiller asit/alkol sonrasında da kırmızı kalır. [[K3 s. 336]]',
   });
 
-  const konsZaman = (x, p) => {
-    if (p.secili === 'zaman') {
-      const f1 = x >= 0.3 ? Math.max(0, 9.8 * Math.exp(-0.42 * (x - 0.3))) * (1 - Math.exp(-4.5 * (x - 0.3))) : 0;
-      const f2 = x >= 5.0 ? Math.max(0, 9.8 * Math.exp(-0.42 * (x - 5.0))) * (1 - Math.exp(-4.5 * (x - 5.0))) : 0;
-      return Math.min(15, f1 + f2);
-    }
-    return x >= 0.4 ? Math.min(15, 14.5 * Math.exp(-0.48 * (x - 0.4)) * (1 - Math.exp(-4.5 * (x - 0.4)))) : 0;
+  const hedefler = {
+    'Duvar': ['Peptidoglikan', 138, 61, 'β-laktamlar ve glikopeptitler hücre duvarı sentezini engeller. [[K3 s. 337]]'],
+    'Ribozom': ['Ribozom', 223, 136, 'Aminoglikozidler, tetrasiklinler, makrolidler ve oksazolidinonlar protein sentezini baskılar. [[K3 s. 337–338]]'],
+    'Membran': ['Sitoplazmik membran', 151, 76, 'Polimiksinler, kolistinler ve daptomisin sitoplazmik membranın bütünlüğünü bozar. [[K3 s. 338]]'],
+    'Nükleik asit': ['Nükleik asit', 117, 119, 'Florokinolonlar, sülfonamidler, rifampisin ve metronidazol nükleik asit işlevlerini hedefler. [[K3 s. 338]]'],
   };
-  const oranUstu = (p) => {
-    let n = 0;
-    for (let i = 0; i <= 120; i++) {
-      if (konsZaman(i * 0.1, p) > p.mik) n++;
-    }
-    return Math.round((n / 121) * 100);
-  };
-  VIZ.a23a_pd = (el) => SEKIL.grafik(el, {
-    baslik: 'Zaman-bağımlı ve konsantrasyon-bağımlı öldürme profilleri (şematik)',
-    vb: [640, 320], vbDar: [380, 350],
-    x: { min: 0, max: 12, ad: 'Zaman (saat · şematik doz aralığı)', adimlar: [0, 3, 6, 9, 12] },
-    y: { min: 0, max: 16, ad: 'Serbest düzey (şematik birim)', adimlar: [0, 4, 8, 12, 16] },
-    secenek: {
-      id: 'secili', ad: 'Profil',
-      liste: [{ d: 'zaman', ad: 'Zaman-bağımlı (Penisilin)' }, { d: 'kons', ad: 'Konsantrasyon-bağımlı (Aminogl.)' }],
+  function ribozom(x, y) {
+    return grup(x, y, yol('M-9 1Q-14-5-8-10Q-5-15 0-11Q10-13 11-5Q14 2 6 3Z', acik, temel)
+      + yol('M-9 5Q0 2 10 5Q5 15-3 13Q-10 11-9 5Z', acik, temel));
+  }
+  VIZ.a23a_hedefler = el => SEKIL.sahne(el, {
+    baslik: 'Bakteri kesitinde antibiyotik hedefi', vb: [640, 248], vbDar: [360, 248],
+    secenek: secim('Hedef', Object.keys(hedefler)),
+    ciz(S, t, { mod }) {
+      const [ad, x, y] = hedefler[mod];
+      const cevre = 'M92 64H244C334 64 334 185 244 185H92C5 185 5 64 92 64Z';
+      const govde = yol(cevre, acik, vurgu, 14)
+        + `<path d="${cevre}" fill="none" stroke="${kagit}" stroke-width="5" stroke-dasharray="2 5"/>`
+        + yol('M92 76H244C317 76 317 173 244 173H92C20 173 20 76 92 76Z', kagit, temel, 4);
+      const dna = yol('M76 120C48 97 114 89 127 111S170 155 153 111S82 157 68 140S102 96 117 119S147 163 158 138', 'none', vurgu, 3);
+      return grup((S.w - 340) / 2, 0, govde + dna + ribozom(223,136) + ribozom(183,99) + ribozom(255,105)
+        + ribozom(195,155) + S.cizgi([ [x, y], [x + 13, 37], [237, 37] ], { renk: 'clin', w: 1.5 })
+        + S.daire(x,y,6,{ renk:'clin', dolgu:'paper', w:3 })
+        + etiket(S, 211, 25, ad));
     },
-    param: [{ id: 'mik', ad: 'MİK eşiği', min: 1, max: 5, adim: 1, deger: 2, birim: ' br' }],
-    bolgeler: (p) => p.secili === 'kons' ? [{ x1: 0.4 + Math.log(14.5 / p.mik) / 0.48, x2: 10.5, renk: 'basic-soft', ad: 'Uzamış PAE (<MİK)' }] : [],
-    yatay: (p) => [{ y: p.mik, ad: `MİK (${p.mik})`, renk: 'warn' }],
-    egriler: [{
-      renk: 'accent', w: 3,
-      f: (x, p) => konsZaman(x, p),
-    }],
-    ek: (S, p, X, Y) => S.t(
-      X(p.secili === 'zaman' ? 2.8 : 4.2),
-      Y(p.secili === 'zaman' ? 11.2 : 11.5),
-      'Serbest düzey',
-      { c: 'b', renk: 'accent' }
-    ),
-    okuma: (p) => {
-      const yuzde = oranUstu(p);
-      return p.secili === 'zaman'
-        ? `<b>Zaman-bağımlı bakterisidal (MİK üstü süre ≈ %${yuzde}).</b> Penisilinler ve vankomisinde daha yüksek tepe değil, MİK üzerinde geçen süre (doz aralığının ≥%50’si) belirleyicidir; minimal PAE nedeniyle sık dozlama gerekir. [[K3 s. 340–341]]`
-        : `<b>Konsantrasyon-bağımlı bakterisidal (MİK üstü süre ≈ %${yuzde}).</b> Aminoglikozidler, florokinolonlar, daptomisin, kolistin ve metronidazolde yüksek Cmax öldürmeyi artırır ve MİK altına inildikten sonra uzun süreli PAE baskılanması sürer. [[K3 s. 340–341]]`;
-    },
+    metin: ({ mod }) => hedefler[mod][3],
   });
 
-  const kombVeri = {
-    'Sinerjizm (β-laktam + Aminoglikozid)': {
-      renk: 'ok',
-      k1: ['Yavaş bakterisidal (β-laktam / glikopeptit)', '+ Standart serum düzeyinde aminoglikozid'],
-      k2: ['Hücre duvarı hasarı → aminoglikozid', 'girişi artar → hızlı bakterisidal etki'],
-      metin: 'Standart dozlarda yalnız bakteriyostatik düzeyde kalabilen aminoglikozid, hücre duvarını zedeleyen β-laktam veya glikopeptitlerle birleştiğinde hücre içi giriş artarak hızlı bakterisidal sinerji doğar. [[K3 s. 341]]',
+  function eritrosit(x, y) {
+    return grup(x, y, yol('M-18 2C-21-7-9-13 4-10S22-1 18 6S-13 13-18 2Z', 'var(--crit-soft)', 'var(--crit)')
+      + yol('M-9-1Q-2 5 9 1', 'none', 'var(--crit)', 1.6));
+  }
+  VIZ.a23a_yerel = el => SEKIL.sahne(el, {
+    baslik: 'Kapillerden dokuya serbest ilaç geçişi', vb: [640, 257], vbDar: [360, 257],
+    hareket: true, sure: 8, secenek: secim('Proteine bağlanma', ['Düşük', 'Yüksek']),
+    ciz(S, t, { mod }) {
+      const w = S.w - 32, dusuk = mod === 'Düşük';
+      let resim = yol(`M0 51H${w}V141H0Z`, 'var(--crit-soft)', 'none');
+      for (const y of [48, 139]) {
+        resim += dizi(5, i => grup(i*w/5, y, yol(`M0 2Q${w/10} -9 ${w/5} 1Q${w/10} 13 0 6Z`, acik, temel, 1.6)
+          + `<ellipse cx="${w/10}" cy="2" rx="7" ry="2.4" fill="${temel}"/>`));
+      }
+      resim += eritrosit(w*.17, 85) + eritrosit(w*.85, 110);
+      resim += dizi(3, i => grup(w*(.3+i*.17), 96+(i%2)*17,
+        yol('M-14-2Q-18-14-7-12Q0-17 4-9Q13-13 15-4Q18 6 9 7Q6 17-3 10Q-12 13-14 3Z', soluk, vurgu)
+        + (!dusuk || i === 0 ? nokta(8,-7,4.2,ilac) : '')
+        + (dusuk ? '' : nokta(-9,7,4.2,ilac))));
+      resim += dizi(dusuk ? 7 : 2, i => {
+        const u = (t / 8 + i * .37) % 1;
+        return nokta(w * (.16 + .67*((i*.41 + .19)%1)) + 8*Math.sin(u*6), 68 + 140*u, 4.3, ilac);
+      });
+      return grup(16,0,resim) + S.t(18, 31, 'Kapiller lümen', { c:'b' })
+        + S.t(18, 238, 'Doku', { c:'b' }) + S.t(S.w-15, 238, '● İlaç', { a:'end', renk:'clin' });
     },
-    'Antagonizm (Tetrasiklin + Penisilin)': {
-      renk: 'crit',
-      k1: ['Tetrasiklin (büyümeyi önler)', '+ Penisilin (büyüyen bakteri gerekir)'],
-      k2: ['Hücre büyümesi durur → duvar zayıflatıcı', 'lizis oluşamaz → penisilin duyarlılığı ↓'],
-      metin: 'Penisilinin lizis yapabilmesi için aktif büyüyen bakteri gerekir; tetrasiklin büyümeyi durdurduğu için bazı bakterilerin penisiline duyarlılığını azaltır. [[K3 s. 341]]',
+    metin: ({ mod }) => mod === 'Düşük'
+      ? 'Küçük noktalar ilacı, loblu yapılar plazma proteinini gösterir. Serbest ilaç kapillerden dokuya geçebilir. [[K3 s. 338–339]]'
+      : 'Proteine bağlanan pay arttığında aynı toplam düzeyde serbest ilaç azalır. Dokuda etkili konsantrasyona ulaşmak güçleşebilir. [[K3 s. 338–339]]',
+  });
+
+  const zaman = 'MİK üstü süre';
+  const egri = (x, mod) => (mod === zaman ? 1 : 1.65) * Math.exp(-2*x);
+  const mik = Math.exp(-1);
+  VIZ.a23a_pd = el => SEKIL.grafik(el, {
+    baslik: 'Doz aralığında serbest ilaç düzeyi', vb: [640,310], vbDar: [380,310],
+    x: { min:0, max:1, ad:'Bir doz aralığı' }, y: { min:0, max:1.8, ad:'Serbest ilaç düzeyi' },
+    secenek: secim('Vurgu', [zaman, 'Tepe düzeyi']),
+    egriler: [{ f:(x,p) => egri(x,p.mod), renk:'clin' }],
+    yatay: () => [{ y:mik, ad:'MİK', renk:'warn' }],
+    bolgeler: p => p.mod === zaman ? [{ x1:0,x2:.5, renk:'basic-soft', ad:'MİK üzerinde' }] : [],
+    noktalar: p => p.mod === zaman ? [{ x:.5,y:mik }] : [{ x:0,y:1.65 }],
+    ek: (S,p,X,Y) => p.mod === zaman
+      ? S.t(X(.5),Y(0)+20,'%50',{a:'middle',c:'b'})
+      : S.t(X(.08),Y(1.65),'Tepe',{c:'b'}),
+    okuma: p => p.mod === zaman
+      ? 'Penisilin gibi zamana bağımlı ilaçlarda düzeyi doz aralığının en az %50’sinde MİK üzerinde kalmalıdır. Renkli alan örnekteki süreyi gösterir. [[K3 s. 341]]'
+      : 'Aminoglikozidler gibi konsantrasyona bağımlı ilaçlarda tepe yükseldikçe öldürme artar. MİK altına inildikten sonra da postantibiyotik etki sürebilir. [[K3 s. 340–341]]',
+  });
+
+  VIZ.a23a_komb = el => SEKIL.sahne(el, {
+    baslik:'Penisilinin iki farklı ilaçla etkileşimi', vb:[640,253], vbDar:[360,253],
+    hareket:true, sure:6, secenek:secim('Penisiline eklenen ilaç',['Aminoglikozid','Tetrasiklin']),
+    ciz(S,t,{ mod }) {
+      const sinerji = mod === 'Aminoglikozid';
+      const kesit = grup(28, 80, orgu(10,4)) + grup(187,80,orgu(10,4))
+        + (sinerji ? '' : grup(148,80,orgu(4,4)))
+        + grup(28,120,membran(31));
+      let ayrinti = '';
+      if (sinerji) {
+        ayrinti = dizi(5, i => {
+          const u = (t/6+i/5)%1;
+          return nokta(164+15*Math.cos(u*5),48+153*u,4.5,ilac);
+        }) + etiket(S,165,29,'Aminoglikozid girişi')
+          + ribozom(175,199);
+      } else {
+        ayrinti = ribozom(168,185) + nokta(176,178,5,ilac)
+          + etiket(S,165,29,'Büyüme baskılanır')
+          + S.t(58,204,'Tetrasiklin',{c:'k'})
+          + S.cizgi([ [138,198], [157,198], [176,178] ],{renk:'clin',w:1.4});
+      }
+      return grup((S.w-330)/2,0,kesit + ayrinti + S.t(28,234,'Sitoplazma',{c:'k m'}));
     },
-  };
-  VIZ.a23a_komb = (el) => SEKIL.sahne(el, {
-    baslik: 'Antibiyotik kombinasyonlarında sinerjizm ve antagonizm',
-    vb: [640, 224], vbDar: [360, 266],
-    secenek: secim('Etkileşim', Object.keys(kombVeri)),
-    metin: p => kombVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = kombVeri[secili], W = S.w;
-      const y1 = 14, h1 = S.dar ? 94 : 76, y2 = S.dar ? 142 : 122, h2 = S.dar ? 104 : 80;
-      const d1 = S.dar ? ['β-laktam / glikopeptit', '+ Aminoglikozid (ör. gentamisin)'] : v.k1;
-      const a1 = S.dar ? ['Tetrasiklin (büyüme durur)', '+ Penisilin (büyüme gerekir)'] : v.k1;
-      const g1 = secili.startsWith('Sinerjizm') ? d1 : a1;
-      const g2 = secili.startsWith('Sinerjizm') && S.dar ? ['Duvar hasarı → giriş artar', '→ hızlı bakterisidal etki'] : (!secili.startsWith('Sinerjizm') && S.dar ? ['Büyüme durur → lizis olmaz', '→ penisilin etkisi azalır'] : v.k2);
-      return S.kutu(14, y1, W - 28, h1, { dolgu: v.renk + '-soft', renk: v.renk, yazi: g1, lh: 23 })
-        + S.ok([[W / 2, y1 + h1 + 2], [W / 2, y2 - 4]], { renk: v.renk, w: 3 })
-        + S.kutu(14, y2, W - 28, h2, { dolgu: 'paper', renk: 'line', yazi: g2, lh: 23 });
-    },
+    metin: ({ mod }) => mod === 'Aminoglikozid'
+      ? 'Penisilin duvar sentezini bozduğunda aminoglikozidin hücreye girişi artar. Bu kombinasyon hızlı bakterisidal etki gösterebilir. [[K3 s. 341]]'
+      : 'Tetrasiklin protein sentezini ve büyümeyi baskılar. Penisilinin lizis etkisi büyümeye bağlı olduğundan bazı bakterilerde penisiline duyarlılık azalır. [[K3 s. 337–338]] [[K3 s. 341]]',
   });
 })();
