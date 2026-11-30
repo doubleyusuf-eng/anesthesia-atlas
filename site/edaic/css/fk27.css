@@ -6,3 +6,5 @@
 .fk27-ders .tbl {min-width: 0; width: 100%}
 .fk27-ders td, .fk27-ders th {white-space: normal; overflow-wrap: anywhere}
 .fk27-ders li + li {margin-top:.45rem}
+.fk27-ders [data-viz="fk27_araba"]:has([data-s="oynat"][aria-pressed="true"]) .sk-param,
+.fk27-ders [data-viz="fk27_araba"]:has([data-s="incele"][aria-pressed="true"]) .btn-row {display: none}

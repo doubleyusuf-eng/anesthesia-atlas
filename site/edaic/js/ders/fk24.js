@@ -1,70 +1,77 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const alan = { vb: [480, 220], vbDar: [360, 220] };
   const orta = { a: 'middle', c: 'b' };
   const secim = (ad, liste) => ({ id: 'kip', ad, liste: liste.map(([d, ad]) => ({ d, ad })) });
+  const sahne = { vb: [560, 260], vbDar: [360, 260], hareket: true };
 
-  function dalga(S, x, y, uzunluk, periyot) {
-    const pts = Array.from({ length: Math.ceil(uzunluk) + 1 }, (_, i) =>
-      [x + i, y - 8 * Math.sin(2 * Math.PI * i / periyot)]);
-    return S.cizgi(pts, { renk: 'accent', w: 2.5 });
+  function parca(S, d, dolgu, kenar, w = 1.6) {
+    return `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(kenar)}" stroke-width="${w}" stroke-linejoin="round"/>`;
   }
 
-  VIZ.fk24_enerji = (el) => SEKIL.sahne(el, {
-    ...alan, baslik: 'Dalga boyu ve geçiş enerjisi',
-    param: [{ id: 'lambda', ad: 'Dalga boyu', min: 380, max: 1000, adim: 1, deger: 380, birim: 'nm' }],
-    ciz(S, t, p) {
-      const x = S.w / 2;
-      const ust = 178 - 124 * 380 / p.lambda;
-      return S.t(x / 2, 24, 'Elektron düzeyleri', orta) + S.t(x * 1.5, 24, 'Soğurulan foton', orta)
-        + S.cizgi([[22, ust], [x - 16, ust]], { renk: 'clin' })
-        + S.cizgi([[22, 178], [x - 16, 178]], { renk: 'basic' })
-        + S.t(24, ust - 8, 'E₂') + S.t(24, 200, 'E₁')
-        + S.ok([[x / 2, 174], [x / 2, ust + 4]], { renk: 'clin' })
-        + S.t(x / 2 + 10, (ust + 178) / 2 + 4, 'ΔE')
-        + dalga(S, x + 8, 115, x - 28, 24 * p.lambda / 380)
-        + S.t(x * 1.5, 151, p.lambda + ' nm', orta);
+  // Sınırlı dalga paketi. Eş fazlı çift için iki yol aynı örnekleri kullanır.
+  function foton(S, x, y, aci = 0) {
+    const noktalar = Array.from({ length: 77 }, (_, i) => {
+      const u = i / 76;
+      return [(u - 0.5) * 72, 12 * Math.sin(Math.PI * u) ** 2 * Math.sin(8 * Math.PI * u)];
+    });
+    return `<g transform="translate(${x} ${y}) rotate(${aci})">`
+      + S.cizgi(noktalar, { renk: 'accent', w: 2.6 })
+      + S.ok([ [35, 0], [43, 0] ], { renk: 'accent' }) + '</g>';
+  }
+
+  const enerjiYuzdesi = lambda => 100 * 380 / lambda;
+  VIZ.fk24_enerji = (el) => SEKIL.grafik(el, {
+    vb: [580, 290], vbDar: [360, 275], baslik: 'Dalga boyu ve bağıl foton enerjisi',
+    x: { min: 380, max: 1000, ad: 'Dalga boyu (nm)', adimlar: [380, 760, 1000] },
+    y: { min: 0, max: 110, ad: 'Bağıl enerji (%)', adimlar: [0, 50, 100] },
+    param: [{ id: 'lambda', ad: 'Dalga boyu', min: 380, max: 1000, adim: 1, deger: 760, birim: 'nm' }],
+    egriler: [{ f: enerjiYuzdesi, renk: 'clin' }],
+    ek(S, p, X, Y) {
+      const x = X(p.lambda), y = Y(enerjiYuzdesi(p.lambda));
+      return S.cizgi([ [X(380), y], [x, y], [x, Y(0)] ], { renk: 'basic', kesik: true, w: 1.5 })
+        + S.t(x + (p.lambda > 760 ? -10 : 10), y - 10, '%' + Math.round(enerjiYuzdesi(p.lambda)), {
+          a: p.lambda > 760 ? 'end' : 'start', c: 'b', renk: 'clin'
+        });
     },
-    metin: p => 'Seçilen dalga boyu ' + p.lambda + ' nm (boya lazeri aralığı). [[K6 s. 398]] Dalga boyu arttıkça fotonun karşılayabildiği enerji farkı küçülür. [[K6 s. 395–396]]'
+    noktalar: p => [{ x: p.lambda, y: enerjiYuzdesi(p.lambda), renk: 'clin' }],
+    okuma: p => '380 nm’deki foton enerjisi %100 alındığında, ' + p.lambda
+      + ' nm için bağıl geçiş enerjisi %' + Math.round(enerjiYuzdesi(p.lambda)) + ' olur. [[K6 s. 395–396]]'
   });
 
   VIZ.fk24_emisyon = (el) => SEKIL.sahne(el, {
-    ...alan, baslik: 'Kendiliğinden ve uyarılmış emisyon',
-    secenek: secim('Emisyon türü', [['tek','Kendiliğinden'],['cift','Uyarılmış']]),
+    ...sahne, sure: 6, baslik: 'Elektron geçişi ve foton emisyonu',
+    secenek: secim('Emisyon türü', [ ['uyarilmis', 'Uyarılmış'], ['tek', 'Kendiliğinden'] ]),
     ciz(S, t, p) {
-      const cift = p.kip === 'cift', x = S.w / 2;
-      const ust = 65, alt = 146;
-      let resim = S.t(x, 29, 'Elektron geçişi', orta)
-        + S.cizgi([[x - 40, ust], [x + 40, ust]], { renk: 'clin' })
-        + S.cizgi([[x - 40, alt], [x + 40, alt]], { renk: 'basic' })
-        + S.ok([[x, ust + 6], [x, alt - 6]], { renk: 'clin' })
-        + S.t(x - 37, ust - 7, 'E₂') + S.t(x - 37, alt + 21, 'E₁');
-      if (cift) {
-        resim += dalga(S, 12, 103, x - 79, 22)
-          + S.ok([[x - 64, 103], [x - 46, 103]], { renk: 'accent' })
-          + S.t(x / 2, 200, 'Gelen foton', orta);
-        for (const y of [86, 120]) {
-          resim += dalga(S, x + 46, y, x - 74, 22)
-            + S.ok([ [S.w - 30, y], [S.w - 12, y] ], { renk: 'accent' });
-        }
-      } else {
-        resim += '<g transform="rotate(-18 ' + (x + 42) + ' 107)">'
-          + dalga(S, x + 42, 107, x - 74, 22)
-          + S.ok([ [S.w - 34, 107], [S.w - 16, 107] ], { renk: 'accent' }) + '</g>';
+      const cift = p.kip === 'uyarilmis', x = S.w / 2;
+      const sonra = t >= 2.5;
+      const ilerleme = S.clamp((t - 2.5) / 3, 0, 1);
+      const ust = 79, alt = 175, yon = cift ? 0 : -12;
+      const yol = (x - 53) * ilerleme;
+      const paketX = x + yol, paketY = ust + yol * Math.tan(yon * Math.PI / 180);
+      let s = S.t(18, 29, sonra ? 'Geçiş sonrası' : 'Geçiş öncesi', { c: 'b' });
+      for (const [y, ad, renk] of [ [ust, 'E₂', 'clin'], [alt, 'E₁', 'basic'] ]) {
+        s += S.cizgi([ [x - 56, y], [x + 56, y] ], { renk, w: 3 })
+          + S.t(x - 62, y + 5, ad, { a: 'end', renk, c: 'b' });
       }
-      return resim + S.t(x * 1.52, 200, cift ? 'Eş fazlı çift' : 'Tek foton', orta);
+      s += S.ok([ [x, ust + 13], [x, alt - 12] ], { renk: 'muted', soluk: !sonra })
+        + S.daire(x, sonra ? alt : ust, 8, { renk: 'ink', dolgu: 'clin' })
+        + S.t(x, 226, sonra ? 'Elektron temel düzeyde' : 'Elektron uyarılmış düzeyde', orta);
+      if (cift && !sonra) s += foton(S, S.lerp(48, x, t / 2.5), ust - 12);
+      if (sonra && cift) s += foton(S, paketX, ust - 13) + foton(S, paketX, ust + 13);
+      if (sonra && !cift) s += foton(S, paketX, paketY, yon);
+      return s;
     },
-    metin: p => p.kip === 'cift'
-      ? 'Gelen foton ilerlemeyi sürdürürken ona aynı fazda bir foton katılır, ikisi aynı yönde uzaklaşır. [[K6 s. 397]]'
-      : 'Tek elektronun kendiliğinden geçişinde bir foton çıkar, çizilen yön olası yönlerden biridir. [[K6 s. 396]]'
+    metin: p => p.kip === 'uyarilmis'
+      ? 'Gelen foton yoluna devam eder. Uyarılan geçişte açığa çıkan ikinci foton ona aynı dalga boyu, faz ve yönde eşlik eder. [[K6 s. 397]]'
+      : 'Elektron kendiliğinden alt düzeye dönerken tek foton salar. Çizim, rastgele çıkış yönlerinden birini gösterir. [[K6 s. 396]]'
   });
 
   VIZ.fk24_tup = (el) => SEKIL.cizim(el, {
     baslik: 'Gaz lazeri tüpü', giris: 'Önce elektrik bağlantısını, ardından ışığın çıktığı aynayı seçin.',
     gorunumler: [{ ad: 'Yandan kesit', resim: 'img/fizik/24-gaz-lazeri.webp', en: 1024, boy: 342,
       noktalar: [
-        { x: 71, y: 184, ad: 'Arka ayna', metin: 'Tam yansıtıcı arka ayna fotonları yeniden etkin ortama gönderir. [[K6 s. 395]]' },
+        { x: 71, y: 184, ad: 'Arka ayna', metin: 'Tüpün ucundaki ayna fotonları geri yansıtıp etkin ortamda gidip gelmelerini sağlar. [[K6 s. 395]]' },
         { x: 117, y: 83, ad: 'Elektrik bağlantısı', metin: 'Tüpün iki ucuna uygulanan akım gaz ortamını uyarır. [[K6 s. 394–395]]' },
         { x: 409, y: 156, ad: 'Etkin gaz ortamı', metin: 'Uyarılmış ortamdaki fotonlar yeni emisyonlar tetikleyerek ışığı güçlendirir. [[K6 s. 395–397]]' },
         { x: 820, y: 207, ad: 'Kısmen yansıtıcı ayna', metin: 'Fotonların bir bölümü tüpe geri döner, bir bölümü bu aynayı geçer. [[K6 s. 395]]' },
@@ -72,45 +79,91 @@
       ] }]
   });
 
+  // Elciğin yerel optik ekseni sağa bakar; uç (0,0) noktasındadır.
+  function elcik(S, x, y, aci, olcek = 1) {
+    return `<g transform="translate(${x} ${y}) rotate(${aci}) scale(${olcek})">`
+      + parca(S, 'M-85 -8 Q-92 -8 -92 0 Q-92 8 -85 8 L-37 10 L-21 7 L-6 4 L0 3 V-3 L-6 -4 L-21 -7 L-37 -10 Z', 'basic-soft', 'basic')
+      + parca(S, 'M-37 -10 L-31 -9 V9 L-37 10 Z M-25 -8 L-21 -7 V7 L-25 8 Z', 'basic', 'basic')
+      + parca(S, 'M-80 -4 L-44 -4', 'none', 'paper', 2) + '</g>';
+  }
+
   VIZ.fk24_atim = (el) => SEKIL.sahne(el, {
-    ...alan, baslik: 'Zaman içinde lazer çıkışı',
-    secenek: secim('Çıkış biçimi', [['surekli','Sürekli'],['atim','Atımlı']]),
+    ...sahne, sure: 8, baslik: 'Lazer çıkışı ve odaktaki doku',
+    secenek: secim('Çıkış biçimi', [ ['atim', 'Atımlı'], ['surekli', 'Sürekli'] ]),
     ciz(S, t, p) {
-      const sol = 65, sag = S.w - 28, ust = 62, alt = 146;
-      const atim = p.kip === 'atim';
-      const pts = [[sol, ust]];
-      if (atim) {
-        const aralik = (sag - sol) / 3;
-        for (let i = 0; i < 3; i++) {
-          const kapan = sol + (i + 0.36) * aralik, acil = sol + (i + 1) * aralik;
-          pts.push([kapan, ust], [kapan, alt], [acil, alt]);
-          if (i < 2) pts.push([acil, ust]);
-        }
-      } else pts.push([sag, ust]);
-      return S.t(12, ust + 4, 'Açık') + S.t(12, alt + 4, 'Kapalı')
-        + S.cizgi([[sol, alt], [sag, alt]], { renk: 'line' })
-        + S.cizgi(pts, { renk: 'accent', w: 3 })
-        + S.ok([[sol, 177], [sag, 177]], { renk: 'muted' })
-        + S.t(sag, 202, 'Zaman', { a: 'end' });
+      const atim = p.kip === 'atim', faz = t === 8 ? 1 : (t / 2) % 1;
+      const acik = !atim || faz < 0.35;
+      const isi = acik ? 1 : 1 - (faz - 0.35) / 0.65;
+      const x = S.w / 2, ust = 105;
+      const yuzey = `M16 ${ust} Q${x - 60} 103 ${x - 21} 105 C${x - 10} 106 ${x - 12} 129 ${x} 129 S${x + 10} 107 ${x + 21} 105 Q${x + 60} 103 ${S.w - 16} 105`;
+      const ucX = x - (127 - 50) / Math.tan(55 * Math.PI / 180);
+      let s = elcik(S, ucX, 50, 55, 0.61)
+        + parca(S, yuzey + ` V164 H16 Z`, 'clin-soft', 'clin')
+        + parca(S, `M17 149 Q${x / 2} 139 ${x} 151 T${S.w - 17} 149 V163 H17Z`, 'accent-soft', 'none');
+      for (let i = 0; i < 2; i++) {
+        const gen = (atim ? 24 : 38) + 15 * isi - 8 * i;
+        s += `<g opacity="${0.12 + 0.48 * isi}">`
+          + parca(S, `M${x - gen} 106 Q${x} ${168 - i * 13} ${x + gen} 106 L${x + 20} 106 C${x + 10} 107 ${x + 12} 129 ${x} 129 S${x - 10} 107 ${x - 20} 106Z`, i ? 'crit' : 'warn', 'none') + '</g>';
+      }
+      if (acik) s += S.cizgi([ [ucX, 50], [x, 127] ], { renk: 'crit', w: 3 });
+      const buhar = atim ? faz : (t % 2) / 2;
+      for (const yon of [-1, 1]) {
+        s += `<g opacity="${1 - buhar}" transform="translate(${x + yon * (6 + 18 * buhar)} ${100 - buhar * 32})">`
+          + parca(S, 'M0 0 Q-5 -5 0 -10 T0 -19', 'none', 'muted', 2) + '</g>';
+      }
+      s += S.t(S.w - 17, 33, acik ? 'Işın açık' : 'Soğuma arası', { a: 'end', c: 'b' });
+      const sol = 75, sag = S.w - 22, yuksek = 194, dusuk = 221;
+      const iz = [ [sol, yuksek] ];
+      for (let i = 0; atim && i < 4; i++) {
+        const bas = sol + i * (sag - sol) / 4, adim = (sag - sol) / 4;
+        iz.push([bas + adim * 0.35, yuksek], [bas + adim * 0.35, dusuk], [bas + adim, dusuk]);
+        if (i < 3) iz.push([bas + adim, yuksek]);
+      }
+      if (!atim) iz.push([sag, yuksek]);
+      const imlec = S.lerp(sol, sag, t / 8);
+      return s + S.t(sol - 9, yuksek + 5, 'Açık', { a: 'end' })
+        + S.t(sol - 9, dusuk + 5, 'Kapalı', { a: 'end' })
+        + S.cizgi(iz, { renk: 'basic', w: 2.5 })
+        + S.cizgi([ [imlec, 182], [imlec, 231] ], { renk: 'muted', kesik: true, w: 1 })
+        + S.daire(imlec, acik ? yuksek : dusuk, 4, { dolgu: 'accent', renk: 'accent' })
+        + S.t(sag, 249, 'Zaman →', { a: 'end' });
     },
     metin: p => p.kip === 'atim'
-      ? 'Kısa açık dönemde odaktaki doku uzaklaştırılır, kapalı dönemde buharlaşan doku ısı taşır ve komşu dokular soğur. [[K6 s. 399]]'
-      : 'Sürekli çıkışta hedefe sabit bir demet ulaşır, ardışık atımlardaki soğuma araları yoktur. [[K6 s. 399]]'
+      ? 'Işın açıkken odaktaki doku buharlaşır. Atımlar arasında buhar ısıyı uzaklaştırır ve çevre doku soğur. [[K6 s. 399]]'
+      : 'Sürekli ışın odakta kesintisiz ısı oluşturur. Aynı güçteki atımlı lazere göre çevre dokuda ısıl hasar daha fazladır. [[K6 s. 399]]'
   });
 
+  function goz(S, x, y, aci) {
+    return `<g transform="translate(${x} ${y}) rotate(${aci})">`
+      + parca(S, 'M0 0 Q0 -14 12 -21 C31 -50 82 -37 85 -2 C88 35 37 50 12 21 Q0 14 0 0Z', 'paper', 'basic', 2.6)
+      + parca(S, 'M12 -21 Q1 0 12 21 Q-7 0 12 -21Z', 'basic-soft', 'basic')
+      + parca(S, 'M52 -32 C91 -23 91 22 53 33 C83 19 83 -18 52 -32Z', 'clin', 'clin')
+      + parca(S, 'M21 -17 Q33 0 21 17 Q9 0 21 -17Z', 'basic-soft', 'basic')
+      + parca(S, 'M13 -20 L16 -7 M13 20 L16 7', 'none', 'basic', 3) + '</g>';
+  }
+
   VIZ.fk24_risk = (el) => SEKIL.sahne(el, {
-    ...alan, baslik: 'Doğrudan ve yansıyan demetin yolu',
-    secenek: secim('Maruziyet', [['ana','Doğrudan'],['yansima','Yansıyarak']]),
+    ...sahne, vbDar: [360, 235], sure: 4, baslik: 'Lazer demetinin göze ulaşma yolları',
+    secenek: secim('Maruziyet', [ ['yansima', 'Yansıyarak'], ['ana', 'Doğrudan'] ]),
     ciz(S, t, p) {
-      const yansima = p.kip === 'yansima', x = S.w / 2, y = yansima ? 60 : 150;
-      return S.kutu(12, 132, 74, 36, { yazi: 'Lazer', dolgu: 'basic-soft' })
-        + S.ok(yansima ? [[87, 150], [x, 150], [S.w - 84, y]] : [[87, 150], [S.w - 84, y]], { renk: 'crit', w: 3 })
-        + (yansima ? S.cizgi([[x - 31, 165], [x + 31, 139]], { renk: 'muted', w: 5 })
-          + S.t(x, 198, 'Parlak alet', orta) : '')
-        + S.kutu(S.w - 78, y - 18, 66, 36, { yazi: 'Göz', dolgu: 'crit-soft' });
+      const yansima = p.kip === 'yansima', x = S.w / 2, mesafe = x - 99;
+      const aci = yansima ? 24 : 0, y = 104, temasY = y + mesafe * Math.tan(aci * Math.PI / 180);
+      const bas = [99, y], son = [S.w - 99, y];
+      const yol = yansima ? [bas, [x, temasY], son] : [bas, son];
+      let s = elcik(S, bas[0], y, aci) + goz(S, son[0], y, -aci);
+      if (yansima) {
+        s += `<g transform="translate(${x} ${temasY})">`
+          + parca(S, 'M-69 0 H18 Q31 0 46 10 L69 18 L65 25 L40 17 L21 8 C-12 9 -48 19 -69 0Z', 'basic-soft', 'muted')
+          + parca(S, 'M-65 1 H18', 'none', 'basic', 2.5) + '</g>'
+          + S.t(x, temasY + 48, 'Parlak alet yüzeyi', orta);
+      }
+      return s + S.cizgi(yol, { renk: 'crit', w: 2.5 })
+        + S.akis(yol, t, { renk: 'crit', n: 3, r: 3, hiz: 0.36 })
+        + S.t(16, 30, 'Lazer elciği', { c: 'b' })
+        + S.t(S.w - 16, 30, 'Göz kesiti', { a: 'end', c: 'b' });
     },
     metin: p => p.kip === 'yansima'
-      ? 'Parlak yüzeyden dönen demet de göze ulaşabilir, bu nedenle cerrahi aletlerde sıklıkla mat yüzey kullanılır. [[K6 s. 400]]'
-      : 'Ana demete doğrudan bakmak, özellikle kornea, mercek ve retina için ciddi risk taşır. [[K6 s. 399–400]]'
+      ? 'Parlak cerrahi alet, demeti gözün bulunduğu yöne yansıtabilir. Bu nedenle lazerle kullanılan aletlerin yüzeyi sıklıkla mattır. [[K6 s. 400]]'
+      : 'Doğrudan maruziyette demet göze arada yansıtıcı bir yüzey olmadan ulaşır. Kornea, mercek ve retina özellikle risk altındadır. [[K6 s. 399–400]]'
   });
 })();

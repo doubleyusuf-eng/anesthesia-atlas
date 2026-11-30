@@ -78,7 +78,7 @@ ${kart('Randomize kontrollü çalışma • Müdahale neyi değiştirdi?','Gözl
 <section class="wrap blk ders-sec" id="fk29-sonuc">
 <h2>Sonlanımı tanımlamak ve ölüm oranını okumak</h2>
 <p class="intro">Sağlık hizmetinin kalitesi ve etkinliği, önceden tanımlanan bir sonuca ne ölçüde ulaşıldığıyla değerlendirilebilir. [[K6 s. 455]] Aynı müdahalenin hasta, hastane ve maliyet açısından sonuçları farklı ölçüler gerektirebilir. [[K6 s. 455]]</p>
-${sekil('olum','Aynı ölüm sayılarını iki ölçekte okuyun','Gözlenen ve beklenen ölümler kişi sayısıdır, oran birimsizdir. [[K6 s. 455]]')}
+${sekil('olum','Aynı ölüm sayılarını iki ölçekte okuyun','Şerit uzunlukları şematiktir. İki ölçek aynı gözlenen ve beklenen sayıların oranından hesaplanır. [[K6 s. 455]]')}
 <ul class="ozet"><li><b>Biyomedikal ölçüler.</b> Vücut ağırlığı veya baş çevresi doğrudan ölçülebilir. [[K6 s. 455]]</li>
 <li><b>Hastanın deneyimi.</b> Algılanan sağlık düzelmesi, memnuniyet, ağrı veya rahatsızlık puanı ölçülebilir. [[K6 s. 455]]</li>
 <li><b>Klinik ve ekonomik sonuçlar.</b> Tedavinin yan etkileri, morbidite veya mortalitede azalma, tedavi maliyeti ve yatış süresi izlenebilir. [[K6 s. 455]]</li></ul>
@@ -97,7 +97,7 @@ ${kart('Hastane standartlaştırılmış mortalite oranı (HSMR)','HSMR = 100 ×
 <section class="wrap blk ders-sec" id="fk29-kanit">
 <h2>Ayrı çalışmalardan ortak bir etki tahminine</h2>
 <p class="intro">Sistematik derleme, aynı sağlık sorununu inceleyen çalışmaları kapsamlı bir aramayla bulur ve bilgiyi belirli bir yöntemle bir araya getirir. [[K6 s. 456]] Meta-analiz, bu derlemenin bulgularını sayısal olarak birleştirmede kullanılabilecek araçlardan biridir. [[K6 s. 456]]</p>
-${sekil('kanit','Araştırma sorusundan etki tahminine','Birleştirilen sonuçlar bağımsız çalışmalardan gelir. [[K6 s. 456]]')}
+${sekil('kanit','Araştırma sorusundan etki tahminine','Çalışma tahminleri şematiktir. Birleştirilen sonuçlar bağımsız çalışmalardan gelir. [[K6 s. 456]]')}
 <p>Meta-analiz birden çok çalışmanın sonuçlarından tek bir genel etki tahmini üretir. [[K6 s. 456]] Çok miktarda veriyi özetler, tek bir çalışmadaki hatanın ağırlığını azaltabilir ve ilgilenilen etkiyi saptama gücünü artırabilir. [[K6 s. 456]] Yeni bir çalışmaya gerek kalmazsa zaman ve maliyet azalabilir. [[K6 s. 456]] Birleşik sonuç yine de yanlılık içerebilir. [[K6 s. 456]]</p>
 <p>1990’larda gelişen kanıta dayalı tıp, kişisel görüş ve tekil deneyime dayanan kararlar karşısında araştırma bulgularını sistematik biçimde değerlendirmeyi öne çıkardı. [[K6 s. 456]] Cochrane Collaboration veri tabanlarındaki sistematik derlemelerden yararlanır ve klinik kanıtları yanlılıktan ne ölçüde korunduklarına göre sıralar. [[K6 s. 456]]</p>
 <h3>Kitaptaki NHS ve Oxford kanıt düzeylerini birlikte okuyun</h3>
@@ -115,7 +115,8 @@ ${kart('D • Düzey 5','Açık eleştirel değerlendirme içermeyen uzman gör�
 <section class="wrap blk ders-sec" id="fk29-veri">
 <h2>Veriye hangi soru sorulabilir?</h2>
 <p class="intro">İstatistiksel test seçiminde önce kaydın neyi temsil ettiği belirlenir. [[K6 s. 457]] Bir sayının ağırlığı mı, bir sıralamayı mı yoksa yalnızca bir kategoriyi mi gösterdiği, o sayıdan çıkarılabilecek sonucu değiştirir. [[K6 s. 457–458]]</p>
-${sekil('veri','Ölçüm, sayım, sıra veya kategori','Ağrı yüzleri örneğinde sayılar çocuğun seçtiği sıralı kategorileri belirtir. [[K6 s. 457–458]]')}
+<table class="tbl"><caption>Veri türü ve örneği [[K6 s. 457–458]]</caption><thead><tr><th>Veri türü</th><th>Örnek</th></tr></thead><tbody><tr><td>Sürekli</td><td>Uzunluk (metre cinsinden)</td></tr><tr><td>Kesikli</td><td>Yıllık izin günleri</td></tr><tr><td>Nominal</td><td>ABO kan grubu</td></tr><tr><td>Ordinal</td><td>Ağrı yüzlerinin sırası</td></tr><tr><td>İkili</td><td>Sağ / ölü</td></tr></tbody></table>
+${sekil('veri','Bir ölçek oranı, diğeri sırayı gösterir','Ağrı yüzleri örneğinde sayılar çocuğun seçtiği sıralı kategorileri belirtir. [[K6 s. 457–458]]')}
 <div class="fk29-izgara">
 ${kart('Nicel • Sürekli veya kesikli','Metre cinsinden uzunluk sürekli bir büyüklüktür ve alabileceği değerler tam sayılarla sınırlı değildir. [[K6 s. 457]] Yıllık izin günü gibi sayımlar ise kesiklidir ve yalnız tam sayı değerler alır. [[K6 s. 457]] Nicel veride aritmetik oran anlamlıdır: 120 kg, 40 kg’ın üç katıdır. [[K6 s. 457]]')}
 ${kart('Nitel • Nominal veya ikili','Nominal değişkende kategoriler birbirini dışlar ve aralarında büyüklük sırası yoktur. [[K6 s. 457]] ABO kan grubu ve kitapta verilen kadın/erkek sınıflaması örnektir. [[K6 s. 457]] Dikotom değişken yalnız iki seçenek alır: evet/hayır veya sağ/ölü. [[K6 s. 458]]')}
@@ -128,7 +129,7 @@ ${kart('Nitel • Ordinal','Birbirini dışlayan kategoriler sıralıdır, fakat
 <li>Kutu-bıyık grafiğinde aralık ve medyan birlikte okunur. [[K6 s. 458–459]] Alt çeyreğin altında gözlemlerin %25’i, üst çeyreğin üstünde yine %25’i yer alır. [[K6 s. 458]]</li>
 <li>Bir dağılımın tek, iki veya çok tepesi olabilir. [[K6 s. 459]] Simetrik dağılımın iki yanı birbirini dengelerken pozitif çarpıklıkta uzun kuyruk sağa, negatif çarpıklıkta sola uzanır. [[K6 s. 459]]</li></ul>
 <h3>Grafiği okumaya nereden başlamalı?</h3>
-${sekil('dagilim','Tepe sayısı ile kuyruğun yönünü ayrı ayrı inceleyin','Sütun yükseklikleri dağılım biçimini anlatan şematik sıklıklardır. [[K6 s. 458–459]]')}
+${sekil('dagilim','Tepe sayısı ile kuyruğun yönünü ayrı ayrı inceleyin','Eğrilerin yüksekliği şematik göreli sıklığı gösterir. [[K6 s. 458–459]]')}
 <p>Önce en sık değerlerin bir bölgede mi yoksa ayrı bölgelerde mi toplandığına bakın. [[K6 s. 453]] [[K6 s. 459]] Tek tepeli örnekte bir baskın bölge görülür, iki tepeli örnekte iki ayrı bölge öne çıkar. [[K6 s. 459]] Ardından tepeden uçlara doğru ilerleyin ve daha seyrek gözlemlerin hangi yönde uzandığını belirleyin. [[K6 s. 459]] Çarpıklığa adını veren, yüksek sütunların toplandığı taraf değil kuyruğun yönüdür. [[K6 s. 459]]</p>
 <p>Saçılım grafiğine geçildiğinde artık başka bir soru sorulur: bir kişide ölçülen iki özelliğin değerleri birlikte nasıl değişmektedir? [[K6 s. 458]] [[K6 s. 469–470]] Kulak uzunluğu çalışmasında her kişinin yaşı ile ona ait düzeltilmiş kulak ölçümü aynı gözlemin iki bileşenidir. [[K6 s. 469–470]] Bir kutu-bıyık grafiği ise bir değişkenin aralığını ve sıralamadaki belirli konumlarını özetler. [[K6 s. 458–459]]</p>
 ${sekil('kutu','Kutu ve bıyıkların hangi bölümü neyi gösterir?','Yatay konumlar şematiktir; bu çizim belirli bir hasta örnekleminin ölçümlerini içermez. [[K6 s. 458–459]]')}
@@ -164,7 +165,7 @@ ${not('Kitap eşleştirilmiş t testinin karşısına Wilcoxon sıra toplamı te
 <section class="wrap blk ders-sec" id="fk29-karar">
 <h2>Örneklemden karara: hipotez, hata ve güven aralığı</h2>
 <p class="intro">Bir araştırmada örneklemden yola çıkarak kaynak topluluk hakkında sonuca varmak isteriz. [[K6 s. 462]] Gözlenen farkın gerçek olduğuna karar vermeden önce örnekleme bağlı rastlantısal değişkenlik, yanlılık ve karıştırıcı etkenler değerlendirilir. [[K6 s. 462]]</p>
-${sekil('karar','Gerçek durum ile araştırma kararını karşılaştırın','Mahkeme benzetmesinde başlangıç varsayımı sanığın suçsuzluğudur. [[K6 s. 462–463]]')}
+${sekil('karar','Gerçek durum ile araştırma kararını karşılaştırın','Eğriler ve tek yönlü eşik şematiktir. Renkli alanlar iki hata olasılığını gösterir. [[K6 s. 463–465]]')}
 <p>Sıfır hipotezi (H₀) iki grup arasında fark bulunmadığını, başka bir deyişle müdahalenin etkisi olmadığını öne sürer. [[K6 s. 462]] Buna karşı bir alternatif hipotez kurulur, sonra örneklem verileri anlamlılık testiyle değerlendirilir. [[K6 s. 462]] Mahkeme benzetmesinde kanıtlar yeterliyse başlangıç varsayımı reddedilir, yetersizse suçluluk kararı verilmez. [[K6 s. 462–463]]</p>
 <div class="fk29-izgara">
 ${kart('Tip I hata • Yanlış pozitif','Gerçekte H₀ doğruyken reddedilir: etkisiz bir müdahale için fark var denir. [[K6 s. 463–464]] Benzetmedeki sonuç masum kişinin mahkûm edilmesidir. [[K6 s. 463]] Bu hatanın olasılığı α ile belirtilir ve bilimsel çalışmalarda sıklıkla 0,05 seçilir. [[K6 s. 463–464]]')}
@@ -197,7 +198,7 @@ ${kart('Çözümlü örnek • Kilo kaybını ne kadar hızlandırmalı?','Mevcu
 <section class="wrap blk ders-sec" id="fk29-inhaler">
 <h2>İnhaler denemesi: ortalamalar ne kadar ayrılıyor?</h2>
 <p class="intro">Standart tedavi alan 200 astım hastasında yeni bir inhalerin tepe ekspiratuvar akım hızını (PEFR) artırıp artırmadığı araştırılır. [[K6 s. 466]] Katılımcılar olabildiğince eşleştirilir ve ardından ilaç ile plaseboya, her kolda 100 kişi olacak biçimde rastgele atanır. [[K6 s. 466]]</p>
-${sekil('inhaler','İki senaryoda ortalamaları ve yayılımı karşılaştırın','Nokta ortalama iyileşmeyi, çizgi ortalamanın iki yanında birer standart sapmayı gösterir. [[K6 s. 466–467]]')}
+${sekil('inhaler','İki senaryoda ortalamaları ve yayılımı karşılaştırın','Düz çizgi ilaç, kesikli çizgi plasebo grubudur. Normal yoğunluklar bildirilen ortalama ve standart sapmalardan hesaplanmıştır. [[K6 s. 466–467]]')}
 <p>PEFR hem başlangıçta hem iki haftalık tedavi sonunda ölçülür. [[K6 s. 466]] Birincil sonlanım, iki hafta sonunda PEFR’deki iyileşmedir. [[K6 s. 466]] Her hasta için değişim elde edildikten sonra karşılaştırılan değerler, ilaç ve plasebo kollarının ortalama iyileşmeleridir. [[K6 s. 466–467]] Veriler normal dağıldığından kitap bu iki grup için iki yönlü Student t testini kullanır. [[K6 s. 467]]</p>
 <div class="fk29-izgara">
 ${kart('Hesap • Belirgin ayrışma','İlaç grubunda ortalama iyileşme 100, plaseboda 2 ve her iki grupta SS 20’dir. [[K6 s. 466]] Ortalamalar arasındaki fark 98 puandır. [[K6 s. 466]] Ayrım gözle de belirgin olsa bile teste başvurulur: p &lt; 0,0001 bulunur ve tedavinin fark oluşturmadığını söyleyen H₀ reddedilir. [[K6 s. 467]]')}
@@ -213,7 +214,7 @@ ${kart('Hesap • Örtüşen gruplar','İlaç grubunda ortalama iyileşme 10 (SS
 <section class="wrap blk ders-sec" id="fk29-sprey">
 <h2>Kategorik sonlanım: köpekbalığı kovucu sprey</h2>
 <p class="intro">İnsanlarda köpekbalığı saldırısı yaklaşık 1,3 milyarda bir görüldüğünden kitap, varsayımsal bir spreyi sınamak için Seal Island’daki fokları model olarak kullanır. [[K6 s. 468]] Burada ölçüm bir ortalama değildir: her fok gözlem süresi sonunda saldırıya uğramış veya uğramamıştır. [[K6 s. 468]]</p>
-${sekil('sprey','Örneklem değişince olay oranlarını yeniden okuyun','Çubukların ortak ekseni, ilgili grupta saldırıya uğrayanların yüzdesini gösterir. [[K6 s. 468–469]]')}
+${sekil('sprey','Örneklem değişince olay oranlarını yeniden okuyun','Noktaların yatay konumu saldırıya uğrayanların grup içindeki yüzdesini gösterir. [[K6 s. 468–469]]')}
 <p>Adadaki 20 000 fok rastgele sprey ve plasebo gruplarına ayrılır. [[K6 s. 468]] İşaretleme ve tek tek tanıma gibi güçlüklerin hesaba katıldığı varsayılır. [[K6 s. 468]] İzlem sonunda her gruptaki iki olası sonucun sayıları bir çapraz tabloya yazılır ve kategorik değişkenlerin ilişkisi ki-kare (χ²) testiyle incelenir. [[K6 s. 468–469]]</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Örneklem ve grup</th><th>Saldırı var</th><th>Saldırı yok</th></tr></thead><tbody>
 <tr><td>20 000 • Plasebo</td><td>680</td><td>9320 [[K6 s. 468]]</td></tr><tr><td>20 000 • Sprey</td><td>600</td><td>9400 [[K6 s. 468]]</td></tr>
@@ -227,7 +228,7 @@ ${not('Kitap büyük örneklemde saldırı yüzdelerini %7,3 ve %6,4 verir. [[K6
 <section class="wrap blk ders-sec" id="fk29-kulak">
 <h2>Korelasyon: yaşla kulak uzunluğu birlikte değişiyor mu?</h2>
 <p class="intro">1996’da BMJ’de yayımlanan bir Japon araştırmasında 400 hastanın kulak uzunluğu, boyu ve yaşı kaydedildi. [[K6 s. 469–470]] İlk inceleme uzun boylu kişilerde kulağın da daha uzun olma eğiliminde olduğunu gösterdi. [[K6 s. 469]]</p>
-${sekil('kulak','Boy düzeltmesinden sonra hangi ilişki okunur?','Şema analiz sırasını gösterir, hasta gözlemleri metinde tek tek verilmemiştir. [[K6 s. 469–470]]')}
+${sekil('kulak','Boy düzeltmesinden sonra hangi ilişki okunur?','Noktalar şematiktir. Kaynak metin çalışmanın korelasyon katsayısını verir, bireysel hasta ölçümlerini vermez. [[K6 s. 469–470]]')}
 ${kart('Çözümlü örnek • Pearson r','Araştırmacılar kulak uzunluğunu önce boya göre düzeltti, sonra düzeltilmiş değerleri her hastanın yaşıyla karşılıklı olarak saçılım grafiğine yerleştirdi. [[K6 s. 469–470]] En iyi uyum doğrusu yukarı eğimliydi ve birimsiz Pearson korelasyon katsayısı r = 0,6 (%95 güven aralığı 0,53–0,66) bulundu. [[K6 s. 470]] Buna göre yaş ilerledikçe düzeltilmiş kulak uzunluğu artma eğilimindedir. [[K6 s. 470]] Katsayı ilişkinin yönü ve gücü hakkında bilgi verir, bu birlikteliğin nedenini açıklamaz. [[K6 s. 470]]')}
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pearson r</th><th>Geleneksel yorum</th></tr></thead><tbody>
 <tr><td>0–0,2</td><td>Çok düşük, büyük olasılıkla anlamsız [[K6 s. 470]]</td></tr><tr><td>0,2–0,4</td><td>Düşük; ileri inceleme gerektirebilir [[K6 s. 470]]</td></tr>
@@ -238,7 +239,8 @@ ${kart('Çözümlü örnek • Pearson r','Araştırmacılar kulak uzunluğunu �
 <section class="wrap blk ders-sec" id="fk29-tup">
 <h2>Tanı ve öngörü: paydaya kim giriyor?</h2>
 <p class="intro">Yoğun bakımda gece devrinde saptanan deliryumun, hastanın gece nazogastrik tüpünü çekmesini ne kadar iyi öngördüğü incelenir. [[K6 s. 471–472]] Test sonucu devir sırasındaki değerlendirme, gerçekleşen olay ise tüpün çekilmesidir. [[K6 s. 471]]</p>
-${sekil('tup','Bir ölçü seçin ve hesaba giren hücreleri izleyin','Renkli hücreler paydayı, çift çerçeveli hücre payı gösterir. [[K6 s. 471–472]]')}
+<table class="tbl"><caption>Gece devrindeki deliryum ve tüpün çekilmesi [[K6 s. 471]]</caption><thead><tr><th>Deliryum</th><th>Tüpü çekti</th><th>Çekmedi</th></tr></thead><tbody><tr><th>Var</th><td>30</td><td>20</td></tr><tr><th>Yok</th><td>5</td><td>45</td></tr></tbody></table>
+${sekil('tup','Bir ölçü seçin ve paydaya giren hastaları görün','İşaretler seçilen ölçüye göre yeniden gruplanır. Renksiz işaretler paydanın dışında kalan hastalardır. [[K6 s. 471–472]]')}
 <p>İdeal testte duyarlılık da özgüllük de %100’dür. [[K6 s. 464]] Uygulamada duyarlılığı artırmak çoğu zaman özgüllükten ödün vermeyi gerektirir. [[K6 s. 464]] Kitabın tromboemboli örneğinde D-dimer oldukça duyarlıdır ve negatif sonuç olayı büyük ölçüde dışlar. [[K6 s. 464]] Pozitiflik çok çeşitli fizyolojik koşullarda görülebildiğinden tek başına tromboemboliye bağlanamaz. [[K6 s. 464]]</p>
 <h3>Çözümlü örnek • Gece izlenen 100 hasta</h3>
 <p>Devirde deliryumu olanlardan 30’u tüpünü çeker (doğru pozitif), 20’si çekmez (yanlış pozitif). [[K6 s. 471]] Deliryumu olmayanlardan 5’i tüpünü çeker (yanlış negatif), 45’i çekmez (doğru negatif). [[K6 s. 471]]</p>

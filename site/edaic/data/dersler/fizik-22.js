@@ -48,7 +48,7 @@ VERI.sorular['fk22-3'] = {
 <section class="wrap blk ders-sec" id="fk22-kara">
 <h2>“Kara kutu” yaklaşımı ve ölçüm zinciri</h2>
 <p class="intro">Elektronik cihazların karmaşık iç bileşenleri “kara kutu” diye özetlenir; böylece cihazın işlevi, iç devrelerin ayrıntılarına girmeden anlatılabilir. [[K6 s. 365]]</p>
-${sekil('kara', 'Fizyolojik ölçümde “kara kutu” işlem zinciri', 'Beş adımı izleyerek ham biyosinyalden klinik veriye geçişi görün. [[K6 s. 365–366]]')}
+${sekil('kara', 'Fizyolojik ölçümde “kara kutu” işlem zinciri', 'İzler aynı zaman aralığını gösterir. Girişimi açıp kapatarak ham sinyalin nasıl koşullandırıldığını izleyin. [[K6 s. 365–366]]')}
 <p><b>Ölçülen büyüklük (measurand)</b> kan basıncı veya deri sıcaklığı gibi ilgilenilen niceliktir. [[K6 s. 365]] Fiziksel veya kimyasal süreçle buna yanıt veren sensör (enerji biçimini değiştiriyorsa <b>transdüser</b>, örneğin gerinim ölçer basınç sensörü) genliği çoğu kez küçük olan ve gürültü içerebilen bir ham biyosinyal (biyolojik kökenli sinyal) üretir. [[K6 s. 365–366]]</p>
 <p>Sinyal önce <b>yükseltme</b> ve <b>filtreleme</b> ile koşullandırılır, ardından <b>analog–dijital (A–D) dönüştürücü</b> ile sayılara çevrilir. [[K6 s. 366]] Mikroişlemci, bazen kalibrasyon verisini de kullanan bir <b>algoritma</b> (matematiksel denklem) ile sinyali işleyerek klinik değişkene dönüştürür; sayısal veri kolayca saklanır, gösterilir ve ağ üzerinden iletilir. [[K6 s. 366]]</p>
 <div class="cols"><div class="card"><h3>Girişte ne değişiyor?</h3><p>Ameliyathane monitöründe basınç kanalı ile sıcaklık kanalını düşünün: hastaya bağlanan sensörün hangi değişikliğe yanıt verdiği, ölçmek istediğiniz büyüklüğe bağlıdır. [[K6 s. 365]] Gerinim ölçerde mekanik zorlanma elektriksel bir değişikliğe dönüşür ve bu değişiklik basınç hakkında bilgi taşır. [[K6 s. 365]]</p></div>
@@ -59,7 +59,6 @@ ${sekil('kara', 'Fizyolojik ölçümde “kara kutu” işlem zinciri', 'Beş ad
 <section class="wrap blk ders-sec" id="fk22-transduser">
 <h2>Transdüserler ve fizyolojik sinyal aralıkları</h2>
 <p class="intro">Transdüser, enerjiyi bir biçimden diğerine (genellikle elektriksel olmayan bir olguyu elektriksel sinyale) çeviren aygıttır. [[K6 s. 366]]</p>
-${sekil('transduser', 'Sistemlere göre ölçüm aralıkları ve transdüserler', 'Kardiyovasküler, solunum ve diğer sinyalleri seçerek inceleyin. [[K6 s. 367–368]]')}
 <p>Kimi transdüserler doğrudan akım veya gerilim üretirken kimileri ölçülen büyüklüğe göre devrede direnç gibi bir elektriksel özelliği değiştirir; seçimde büyüklüğün doğası, aralığı, gereken doğruluk, ölçüm yeri ve maliyet dikkate alınır. [[K6 s. 366–367]] Gözle okunan sıvı termometresi elektriksel dönüşüm istemez; kalbin elektriksel etkinliği (EKG) ise zaten elektriksel olduğundan transdüser gerektirmez (yalnız koşullandırma ister). [[K6 s. 367]]</p>
 <h3>Ölçüm yerinden yönteme</h3>
 <p>Sensör seçerken önce ölçüm yerini ve beklenen değer aralığını belirleyin: aort ile internal juguler vende basınç ölçülebilir, ancak bu iki yer için verilen tipik aralıklar farklıdır. [[K6 s. 367]] Sonra gereken doğruluğu ve maliyeti birlikte düşünün: her fizyolojik büyüklük için tek bir teknik zorunlu değildir. [[K6 s. 367]]</p>
@@ -86,6 +85,7 @@ ${sekil('transduser', 'Sistemlere göre ölçüm aralıkları ve transdüserler'
 <tr><td>Deri sıcaklığı</td><td>12–38 °C</td><td>Deri üzerine yerleştirilen termokupl veya termistör [[K6 s. 368]]</td></tr>
 <tr><td>Galvanik deri direnci</td><td>1–500 kΩ</td><td>EKG benzeri yüzey elektrotları [[K6 s. 368]]</td></tr>
 </tbody></table></div>
+${sekil('transduser', 'Basınç sensörü mekanik zorlanmayı nasıl algılar?', 'Kesitte yüzeyin eğilmesi görünürlük için büyütülmüştür. Basınç değişimini seçip elektriksel izi karşılaştırın. [[K6 s. 367–368]]')}
 <h3>Tablodaki ölçümleri birbirinden ayırın</h3>
 <div class="cols"><div class="card"><h3>Akım mı, hacim mi?</h3><p>Fleisch pnömotakografıyla ölçülen solunum akımı, bir saniyede geçen gaz hacmi olarak L·s⁻¹ birimiyle ifade edilir. [[K6 s. 367]] Tek bir soluktaki hacmi elde etmek için akım sinyali zaman boyunca toplanabilir; kitap bu yöntemi doğrudan spirometreyle ölçümün yanında verir. [[K6 s. 368]] Bu nedenle 0–10 L·s⁻¹ akım satırına, 250–750 mL ise tidal hacim satırına aittir. [[K6 s. 367–368]]</p>
 <p>Solunum hızında aranan bilgi yine farklıdır: dakikadaki soluk sayısı için termistör, CO₂ dedektörü veya gerinim ölçer kullanılabilir. [[K6 s. 367]] Aynı sistemden alınan ölçümlerde aranan değişkeni söylemek, neden farklı algılayıcı ve birim seçildiğini açıklar. [[K6 s. 367–368]]</p></div>
@@ -143,7 +143,7 @@ ${sekil('filtre', 'Seçilen frekans filtreden geçer mi?', 'Renkli çizgi ideal 
 <section class="wrap blk ders-sec" id="fk22-ad">
 <h2>Analog–dijital (A–D) dönüşüm</h2>
 <p class="intro">Analog sinyal dalga biçiminin doğrudan kopyasıyken A–D dönüştürücü dalgayı ikili (0 ve 1) sayı dizisine çevirir. [[K6 s. 371]]</p>
-${sekil('ad', 'Aynı kaynağın analog ve sayısal yolları', 'Plak, sayısal müzik ve puls oksimetre yollarını karşılaştırın. Hangi adımda bilgi sayı dizisine çevriliyor? [[K6 s. 371–372]]')}
+${sekil('ad', 'Bir dalga örneği nasıl sayıya dönüşür?', 'Dalga, örnek sıklığı ve ikili kod gösterim amaçlıdır. Vurgulanan örneğin yüksekliğini koduyla birlikte izleyin. [[K6 s. 371–372]]')}
 <div class="cols"><div class="card"><h3>Analog kayıt · şekli korumak</h3><p>Ses dalgası da zamana göre değişen bir gerilim de analog olarak kaydedilebilir: kayıt, asıl dalganın biçimini temsil eder. [[K6 s. 371]] Mikrofon bir transdüserdir; sese karşılık gelen bir elektriksel dalga üretir. [[K6 s. 371]] Bu dalganın biçimi bir plak üzerindeki oluğa ya da ses bandındaki küçük manyetik parçacıkların konumlarına aktarılabilir. [[K6 s. 371]]</p></div>
 <div class="card"><h3>Sayısal kayıt · sayıları korumak</h3><p>A–D dönüştürücüye aynı elektriksel dalgayı verirseniz bu kez elde edilen kayıt ikili rakamlardan, yani 0 ve 1’lerden oluşur. [[K6 s. 371]] Bu dizinin üzerinde matematiksel dönüşümler yapılabilir, dizi sabit diskte veya kompakt diskte saklanabilir ve veri paketleri halinde gönderilebilir. [[K6 s. 371–372]]</p></div></div>
 <p>Bir müzik kaydının yolunu izleyin: stüdyodaki ses sayısallaştırılır, çevrim içi müzik mağazasına ve oradan mobil ağ üzerinden telefona ulaşır. [[K6 s. 371–372]] Sayısal kaydın bozulmaya daha az duyarlı olması, hem saklanan kaynağın aslına yakın yeniden üretilmesini hem de uzak ağlar üzerinden doğru aktarılmasını kolaylaştırır. [[K6 s. 372]]</p>
@@ -153,7 +153,7 @@ ${sekil('ad', 'Aynı kaynağın analog ve sayısal yolları', 'Plak, sayısal m�
 <section class="wrap blk ders-sec" id="fk22-donanim">
 <h2>Monitör görüntüyü nasıl oluşturur?</h2>
 <p class="intro">Bir ekrandaki görüntüyü karşılaştırırken iki ayrı özelliğe bakın: pikselde ışığın nasıl oluştuğu ve görüntünün kaç pikselden oluştuğu. [[K6 s. 373–374]]</p>
-${sekil('ekran', 'Pikselde ışığın kaynağı', 'Ekran türünü seçin. Işığın kaynağını, görüntünün nasıl oluştuğunu ve kullanım açısından öne çıkan özelliği karşılaştırın. [[K6 s. 373–374]]')}
+${sekil('ekran', 'Pikselde ışığın kaynağı', 'Ekran türünü seçin; ışığın kaynağını ve piksel katmanlarını karşılaştırın. [[K6 s. 373–374]]')}
 <p><b>Çözünürlük</b>, resmi oluşturan görüntü hücrelerinin, yani piksellerin sayısını ifade eder ve genellikle genişlik × yükseklik olarak yazılır. [[K6 s. 373]] Örneğin 1600 × 1200 bir monitörde yatayda 1600, düşeyde 1200 piksel vardır; tam format 8K ekran için kitap 8192 × 4320 örneğini verir. [[K6 s. 373]] Bu sayılar büyüdükçe görüntünün çözünürlüğü artar. [[K6 s. 373]]</p>
 <div class="cols"><div class="card"><h3>Işığı pikselin üretmesi</h3><ul>
 <li><b>Plazma.</b> Küçük gaz ceplerine yeterince yüksek gerilim uygulandığında gaz ışık yayar. [[K6 s. 373]] Üretim görece ucuz olsa da LCD ve LED’e göre çözünürlüğü düşüktür; ağırlığı ve yüksek güç tüketimi nedeniyle yerini büyük ölçüde OLED’e bırakmıştır. [[K6 s. 373]]</li>
@@ -179,7 +179,7 @@ ${sekil('bilgisayar', 'Bilgi hangi yönde hareket eder?', 'Çevre birimini seçi
 <section class="wrap blk ders-sec" id="fk22-ag">
 <h2>Hastane ağları, kablosuz aktarım ve elektronik kayıtlar</h2>
 <p class="intro">Yerel alan ağları (LAN), Ethernet, Wi-Fi ve Bluetooth cihazlar ile hastane elektronik kayıtları arasında klinik veri taşır. [[K6 s. 374–375]]</p>
-${sekil('ag', 'Ethernet, Wi-Fi, Bluetooth ve Bluetooth LE', 'Bağlantı türünü seçerek frekans, menzil ve tıbbi kullanım sınırlarını görün. [[K6 s. 374–375]]')}
+${sekil('ag', 'Ethernet, Wi-Fi, Bluetooth ve Bluetooth LE', 'Bağlantı türünü seçerek paketlerin izlediği yolu karşılaştırın; frekans, menzil ve kullanım sınırı şeklin altındaki okumada verilir. [[K6 s. 374–375]]')}
 <p>İnternet birçok ağın birbirine bağlanmasıyla oluşur; yerel alan ağı (LAN) ise daha küçük ölçekte klinik verilerin ve başka bilgilerin aktarılmasını sağlar. [[K6 s. 374]] Örneğin ameliyathanedeki bir hastanın yaşamsal bulguları yoğun bakımın merkezî monitöründe eşzamanlı gösterilebilir veya bir görüntüleme tetkiki uzaktan incelenebilir. [[K6 s. 374]]</p>
 <p>Hastanenin yerel ağı merkezî bir sunucuyla internete bağlandığında ağdaki bilgisayarlar bu bağlantıdan yararlanabilir. [[K6 s. 374]] Bu kolaylıkla birlikte iki risk ortaya çıkar: bilgisayar virüsleri ve kişisel bilgilerin yetkisiz kişilerin eline geçmesi. [[K6 s. 374]] Bu nedenle hastane ağının dayanıklı olması ve gelişmiş siber güvenlik önlemleriyle korunması gerekir. [[K6 s. 374]]</p>
 <div class="cols"><div class="card"><h3>Kabloyla aktarım</h3><p>Ethernet, verilerin yerel ağda nasıl iletileceğini belirleyen kurallar bütünüdür. [[K6 s. 374]] Kablolu bağlantı güvenilirlik ve güvenlik yanında çok yüksek veri aktarım hızlarına da olanak verir. [[K6 s. 374]] Birden çok cihaz bir hub veya yönlendiricide bir araya gelebilir; yönlendirici, bilgisayarlar ile ağın geri kalanı arasında veri paketlerinin gideceği yönü belirler. [[K6 s. 374]]</p></div>

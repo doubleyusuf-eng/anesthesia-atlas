@@ -103,7 +103,7 @@ ${figure('dalga','Aynı açıda iki farklı dalga değeri','İki eğrinin tepele
 <section class="wrap blk ders-sec" id="fk27-kalk">
 <h2>Kalkülüs: bir noktada eğim, bir aralıkta alan</h2>
 <p class="intro">Türev bir niceliğin diğerine göre anlık değişim hızını, belirli integral ise iki sınır arasında eğrinin altında biriken işaretli alanı verir. [[K6 s. 435–437]]</p>
-${figure('integral','Dilimleri inceltince alan tahmini nasıl değişir?','Dilim sayısını artırın; her dikdörtgenin yüksekliği orta noktasındaki fonksiyon değeridir. [[K6 s. 437]]')}
+${figure('integral','Dilimleri inceltince alan tahmini nasıl değişir?','Sol ucu, orta noktayı veya sağ ucu seçin. Dilim sayısını artırarak alan tahminlerini karşılaştırın. [[K6 s. 437]]')}
 <p>Düşen bir elma ya da Dünya çevresinde dolanan Ay gibi hareketli sistemleri açıklama ihtiyacı Newton’u sonsuz küçük değişimlerin hesabına yöneltti. [[K6 s. 435]] Kalkülüsün önceliği konusunda Newton ile Alman filozof ve matematikçi Leibniz tartıştı; bugün kullanılan diferansiyel gösterimi Leibniz’e aittir. [[K6 s. 435]]</p>
 <h3>İki noktanın eğiminden teğete</h3>
 <p>İki nokta arasında düşey farkı yatay farka böldüğümüzde Δ<i>y</i>/Δ<i>x</i> ortalama eğimini buluruz. [[K6 s. 436]] Eğri üzerinde noktaları yaklaştırdıkça hem Δ<i>x</i> hem Δ<i>y</i> küçülür; oranlarının limiti o noktadaki teğetin eğimidir. [[K6 s. 436]] Bu türev <i>dy</i>/<i>dx</i> veya <i>f</i>′(<i>x</i>) ile gösterilir. [[K6 s. 436]]</p>
@@ -127,7 +127,7 @@ ${figure('araba','Araç hangi evrede en çok yol alır?','Şemada her evrenin s�
 <section class="wrap blk ders-sec" id="fk27-solunum">
 <h2>Klinik ölçüm: akım eğrisinden soluk hacmi</h2>
 <p class="intro">Ventilasyon döngüsünde iki an arasındaki hacim değişimini bulmak için o aralıkta akımı zaman boyunca toplayın. [[K6 s. 439]]</p>
-${figure('solunum','Nefes boyunca işaretli alanı izleyin','Sinüs, göreli eksenlerde örnek bir akım biçimidir; kitap şeklinin ölçüm değerlerini temsil etmez. [[K6 s. 432]] [[K6 s. 439]]')}
+${figure('solunum','Nefes boyunca işaretli alanı izleyin','Sinüs, göreli eksenlerde örnek bir akım biçimidir; kitap şeklinin ölçüm değerlerini temsil etmez. [[K6 s. 434]] [[K6 s. 439]]')}
 <ul><li><b>Yükseklik.</b> Seçilen andaki düşey değer <i>Q</i> akımıdır; akım, hacmin zamana göre türevidir: <i>Q</i> = <i>dV</i>/<i>dt</i>. [[K6 s. 439]]</li>
 <li><b>Eğim.</b> İnspirasyon başında akım arttığı için eğim pozitiftir; tepeyi geçince akım hâlâ inspirasyon yönündeyken yavaşlar ve eğim negatife döner. [[K6 s. 439]]</li>
 <li><b>Alan.</b> Başlangıçtan faz geçişine kadar ∫ <i>Q dt</i> inspirasyon hacmini verir; geçişten sona kadar sıfırın altındaki alanın büyüklüğü ekspirasyon hacmidir. [[K6 s. 439]] Eğriyi ince dikdörtgenlere bölerek doğrusal olmayan akımlarda da bu hacimler hesaplanabilir. [[K6 s. 437]] [[K6 s. 439]]</li></ul>

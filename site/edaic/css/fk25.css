@@ -14,3 +14,5 @@
   [id^="fk25-"] .sk-svg .sk-t { font-size: 17px; }
   [id^="fk25-"] .sk-svg .sk-t.sk-k { font-size: 15px; }
 }
+/* WebGL yedeği kendi alan ve oynatma düğmelerini taşır. */
+.fk25-yedek > :is(.sk-ust,.sk-alt) { display: none; }

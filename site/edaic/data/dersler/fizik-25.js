@@ -70,6 +70,7 @@ SAYFALAR['dersler/fizik/25'] = {
 <h2>Bir proton nasıl sinyal kaynağı olur?</h2>
 <p class="intro">Ana alan dipolleri hizalar, ikinci bir bobinden verilen radyofrekans (RF) darbesi ise protonların bir bölümünün enerji durumunu değiştirir. [[K6 s. 404]]</p>
 <div class="viz"><div class="viz-head"><h3>Diz taramasında seçili protonu izleyin</h3></div><div data-viz="fk25_dipol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Oklar dipol yönünü gösterir, örnekteki ok sayıları dokudaki proton oranlarını temsil etmez. [[K6 s. 404–406]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Mıknatıs içinde presesyon ve RF darbesi</h3></div><div data-viz="fk25_mr3b"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sahneyi sürükleyerek döndürün. Tünel boyunca uzanan ok B₀ alanını gösterir. Eğik ok büyütülmüş proton dipolüdür. Darbe sırasında B₀’a dik RF alanı da görünür. [[K6 s. 403–406]]</p></div>
 <ol class="iskelet"><li><b>Hizalanma.</b> Alan yokken rastgele yönelen dipoller, alan uygulanınca paralel veya antiparalel hizalanır. [[K6 s. 403–405]] Paralel, düşük enerjili yönde küçük ama sürekli bir sayısal üstünlük kalır. [[K6 s. 404–406]]</li>
 <li><b>Uyarılma.</b> RF darbesinin manyetik bileşeni ana alana diktir. [[K6 s. 404]] [[K6 s. 407]] Frekans Larmor frekansına yakınsa paralel protonlardan bazıları enerji soğurup yüksek enerjili antiparalel duruma geçer. [[K6 s. 404]] Rezonanstan uzak frekanslarda enerji aktarımı verimsizdir. [[K6 s. 404]]</li>
 <li><b>Geri dönüş.</b> Darbe kesildiğinde uyarılmış protonlar düşük enerjili paralel duruma dönerken iki durumun enerji farkını RF fotonlarıyla geri verir. [[K6 s. 406]] Enerji korunduğu için yayılan fotonun frekansı, enerji soğurulurken geçerli olan yerel Larmor frekansıdır. [[K6 s. 407]]</li></ol>
@@ -90,7 +91,7 @@ SAYFALAR['dersler/fizik/25'] = {
 <section class="wrap blk ders-sec" id="fk25-kontrast">
 <h2>İki dokunun parlaklığı neden farklıdır?</h2>
 <p class="intro">Dokular hidrojen yoğunlukları ve uyarılan protonlarının dengeye dönüş süreleri bakımından farklıdır. [[K6 s. 406–407]] Bu farklar beyin, iç organ, kas ve tümör gibi yumuşak dokuların ayırt edilmesini sağlar. [[K6 s. 402]] [[K6 s. 407]]</p>
-<div class="viz"><div class="viz-head"><h3>RF kesildikten sonra iki bileşeni izleyin</h3></div><div data-viz="fk25_gevseme"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Ok uzunlukları değişimin yönünü gösterir, süre veya dokuya özgü ölçüm vermez. [[K6 s. 407]]</p></div>
+<div class="viz"><div class="viz-head"><h3>RF kesildikten sonra iki bileşeni izleyin</h3></div><div data-viz="fk25_gevseme"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Eğriler şematiktir. Zaman ve mıknatıslanma göreli ölçekte gösterilmiştir. [[K6 s. 407]]</p></div>
 <div class="fk25-kartlar"><div class="card"><h3>T1 · Boyuna gevşeme</h3><p>RF darbesi kesildiğinde mıknatıslanmanın ana alana paralel bileşeni yeniden gelişir. [[K6 s. 407]] Bu toparlanmanın süresi dokunun bileşimi hakkında bilgi verir. [[K6 s. 407]]</p></div>
 <div class="card"><h3>T2 · Enine gevşeme</h3><p>Ana alana dik bileşenin azalması boyuna toparlanmadan bağımsız ölçülebilir. [[K6 s. 407]] Kitabın örneğinde T2 ağırlıklı görüntüde su içeriği yüksek doku yağ içeren dokudan daha parlaktır, bu yüzden ödemli yaralanmalar belirginleşir. [[K6 s. 407]]</p></div></div>
 <h3>Kontrast madde yakınındaki protonları nasıl etkiler?</h3>
@@ -105,7 +106,10 @@ SAYFALAR['dersler/fizik/25'] = {
 <section class="wrap blk ders-sec" id="fk25-guvenlik">
 <h2>Tarayıcı odasında cisim, hasta ve çalışan için hangi riskler var?</h2>
 <p class="intro">Güçlü ana alan serbest ferromanyetik cismi fırlatabilir, değişen alan ise iletkende akım oluşturarak ısınmaya veya sinir uyarılmasına neden olabilir. [[K6 s. 408–409]]</p>
-<div class="viz"><div class="viz-head"><h3>Tehlikeyi mekanizmasına göre ayırın</h3></div><div data-viz="fk25_risk"></div><p class="viz-cap" aria-live="polite"></p></div>
+<ul><li><b>Fırlama.</b> Ana alan, serbest ferromanyetik cismi hızlandırarak çarpma veya sıkışmaya yol açabilir. [[K6 s. 403]] [[K6 s. 408]]</li>
+<li><b>Yanık.</b> Alana çekilmeyen metalde bile alanın açılıp kapanması akım indükler, direnç ısısı yanığa yol açabilir. Temas eden ekstremiteler arasına köpük ped konur. [[K6 s. 408]]</li>
+<li><b>Uyarılma.</b> Değişim hızı 20 T·s⁻¹’yi aşarsa girdap akımları oluşur, hasta taramada hafif periferik sinir uyarılması hissedebilir. [[K6 s. 409]]</li></ul>
+<div class="viz"><div class="viz-head"><h3>Serbest serum askısının hareketini izleyin</h3></div><div data-viz="fk25_risk"></div><p class="viz-cap" aria-live="polite"></p></div>
 <div class="fk25-kartlar">
 <div class="card"><h3>Odaya giriş ve ekranlama</h3><p>Tarama odasına giriş kısıtlanır, demir içeren cisimler içeri alınmaz. [[K6 s. 408]] Dış elektromanyetik girişim, özellikle radyo dalgaları, duyarlı alıcı bobinleri etkileyebileceğinden oda ekranlanır. [[K6 s. 408]] Bakır bir tüp olan dalga kılavuzu izlem kablosunun kontrol odasına geçişini sağlar. [[K6 s. 408]] Soğutucu buharı için ayrı bir tahliye yolu gerekir. [[K6 s. 408]]</p></div>
 <div class="card"><h3>Metal ve temas</h3><p>Serbest ferromanyetik bir cisim hasta, personel veya ekipmana çarpabilir. [[K6 s. 408]] Alüminyum tarayıcıya girebilir, ferromanyetik olmayan titanyum MR eşliğindeki işlemlerde implant ve cerrahi alet için elverişlidir. [[K6 s. 408–409]] Alana çekilmeyen metalde bile alanın açılıp kapanması akım indükleyerek direnç ısısına ve yanığa yol açabilir. [[K6 s. 408]] Doku da iletken olduğundan birbirine değen ekstremiteler köpük pedle ayrılır. [[K6 s. 408]]</p></div>
