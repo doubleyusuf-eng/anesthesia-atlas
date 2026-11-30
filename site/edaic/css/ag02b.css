@@ -1,0 +1,6 @@
+/* Ağrı 02b — Ölüm yörüngeleri, yaşam sonu semptom kontrolü ve pediatrik palyatif bakım */
+.ag02b-uyari { border-left: 3px solid var(--warn); }
+
+[data-viz="ag02b_yorunge"] svg:has(.ag02b-paneller) > :not(.ag02b-paneller) {
+  display: none;
+}

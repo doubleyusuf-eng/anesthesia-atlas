@@ -1,0 +1,7 @@
+[data-viz="ag02a_prognoz"] .sk-ust::after {
+  content: "Her çiftte sol: hemşire · sağ: hekim";
+  display: block;
+  margin-top: .6rem;
+  color: var(--ink);
+  font-size: .9rem;
+}
