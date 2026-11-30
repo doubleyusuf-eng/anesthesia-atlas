@@ -143,7 +143,8 @@ ${sekil('agiz','Hava yolu muayenesi · Ağız içinde iki noktayı bulun')}
 
 <section class="wrap blk ders-sec" id="kl01a-lab"><h2>Laboratuvar sonucu hangi soruyu yanıtlar?</h2>
 <p class="intro">Öykü, muayene ve planlanan girişim, hangi test sonucunun perioperatif yönetimi değiştirebileceğini belirler. [[K7 s. 552–553]]</p>
-${sekil('lab','Paydayı seçin · Hastalık durumundan mı, test sonucundan mı başlıyorsunuz?')}
+<p>Duyarlılık = DP/(DP + YN); özgüllük = DN/(DN + YP); pozitif öngörü = DP/(DP + YP); negatif öngörü = DN/(DN + YN). [[K7 s. 553]]</p>
+${sekil('lab','Eşiği kaydırın · Hangi ölçüt değişiyor?')}
 <h3>Dört olası sonuç</h3>
 <div class="tbl-wrap"><table class="tbl kl01a-tablo"><thead><tr><th>Test sonucu</th><th>Hastalık var</th><th>Hastalık yok</th></tr></thead><tbody>
 <tr><th>Pozitif</th><td>Doğru pozitif (DP) [[K7 s. 553]]</td><td>Yanlış pozitif (YP) [[K7 s. 553]]</td></tr>

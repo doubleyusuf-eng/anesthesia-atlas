@@ -60,7 +60,7 @@ const KL02D_SEMALAR = {
   tel:[
     ['Giriş','Krikotiroid membran','Trakeaya kateter','Enjektöre bağlı kateter krikotiroid membrandan ilerletilir. [[K7 s. 616]] Tel geçirilmeden önce enjektöre havanın aspire edilebilmesi trakea içinde bulunulduğunu gösterir. [[K7 s. 616]]'],
     ['Kılavuz','Kateter lümeni','Trakeaya tel','Kılavuz tel kateterin içinden trakeaya ilerletilir. [[K7 s. 616]] Kateter çıkarılırken tel giriş yolunu korur ve cilde telin girdiği noktada kesi yapılır. [[K7 s. 617]]'],
-    ['Dilatasyon','Tel üzerinde dilatatör','Solunum tüpü','Dilatatörün ilerlediği yönü trakeadaki tel belirler. [[K7 s. 616]] Tüp ve introdüser telin üzerinden birlikte geçirilerek trakeaya yerleştirilir. [[K7 s. 618]]']
+    ['Dilatasyon','Tel üzerinde dilatatör','Solunum tüpü','Dilatatör kılavuz telin üzerinden ilerletilir. [[K7 s. 616]] Tüp ve introdüser telin üzerinden birlikte geçirilerek trakeaya yerleştirilir. [[K7 s. 618]]']
   ],
   monitor:[
     ['Satürasyon ↓','Oksijen ve ventilasyon','İki akciğeri dinle','Devreyi kontrol ederken iki hemitorakstaki sesleri karşılaştırın. [[K7 s. 619]] Çocukta tüpün bronşa ilerlemesi, obez hastada ise düşük fonksiyonel rezidüel kapasite ve atelektazi özellikle akla gelir. [[K7 s. 619]]'],
@@ -71,7 +71,7 @@ const KL02D_SEMALAR = {
   ],
   derinlik:[
     ['Özofagus','Kordlardan geçiş','Ekspirasyonda CO₂','Tüpün kordlar arasından geçtiğini görün ve ekspirasyon gazında CO₂ arayın. [[K7 s. 623]] Mide üzerinde fokurdama duyulması ve bilateral solunum seslerinin yokluğu özofagus yerleşimi açısından uyarıcıdır. [[K7 s. 623]]'],
-    ['Fazla derin','Ana bronş','Tek taraflı ses','Trakeal yerleşim daha önce doğrulanmış olsa bile seslerin tek taraflı hâle gelmesi bronş entübasyonunu düşündürür. [[K7 s. 623–624]] Balonun sertleşmesi ve yüksek tepe basıncı bu olasılığı destekler. [[K7 s. 624]]'],
+    ['Fazla derin','Ana bronş','Tek taraflı ses','Trakeal yerleşim daha önce doğrulanmış olsa bile seslerin tek taraflı hâle gelmesi bronş entübasyonunu düşündürür. [[K7 s. 623–624]] Kaf şişirilirken sternal çentikte hissedilememesi, solunum balonunun sertleşmesi ve yüksek tepe basıncı bu olasılığı destekler. [[K7 s. 624]]'],
     ['Fazla sığ','Larinkste kaf','Hipofarenkse kayma','Kaf şişirilirken tiroid kıkırdak üzerinde hissediliyorsa tüp yeterince ilerlememiş olabilir. [[K7 s. 624]] Kaf larinksi zedeleyebilir ve tüp ucu yukarıya, hipofarenkse kayabilir. [[K7 s. 624]]']
   ],
   duzey:[
@@ -102,7 +102,7 @@ const KL02D_SEMALAR = {
   ],
   vaka:[
     ['Trismus','Sınırlı ağız açıklığı','Uyanık yolu planla','Apse vakasında ağız açıklığını trismus kısıtlar, bilgisayarlı tomografi hava yolunun sola itildiğini gösterir. [[K7 s. 629]] Maske oturabilecek görünse bile bunlar indüksiyonu erteleme nedenleridir. [[K7 s. 629]]'],
-    ['Ağızda püy','Aspirasyon riski','Refleksleri koru','Apsenin ağız içine boşalması aspirasyon pnömonisi olasılığını artırır. [[K7 s. 628]] Bu riski taşıyan hastada lokal anesteziyi nazal pasajlarla sınırlamak daha uygun olabilir. [[K7 s. 632]]'],
+    ['Püy riski','Aspirasyon riski','Refleksleri koru','Apsenin ağız içine boşalması aspirasyon pnömonisi olasılığını artırır. [[K7 s. 628]] Bu riski taşıyan hastada lokal anesteziyi nazal pasajlarla sınırlamak daha uygun olabilir. [[K7 s. 632]]'],
     ['Boyunda şişlik','Bozulmuş anatomi','Deneyimli cerrahi ekip','Retrograd tel veya kateter geçirme kuramsal seçeneklerdir, ancak bu vakadaki şişlik ve anatomik bozulma uygulamayı zorlaştırır. [[K7 s. 632–633]] Deneyimli yardımın hemen hazır bulunması önemlidir. [[K7 s. 633]]']
   ],
   blok:[

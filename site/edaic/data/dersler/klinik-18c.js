@@ -71,7 +71,7 @@
     </ul>
   </div>
 
-  ${sekil('kl18c_secim', 'Sezaryende anestezi seçimi, teknik karşılaştırması ve doğum zaman eşikleri', [
+  ${sekil('kl18c_secim', 'Doğum zaman eşikleri: indüksiyon–doğum ve uterus insizyonu–doğum', [
     'Tablo 41–4 üç ana grupta toplanır: eylemin güvensiz olması, distosi ve acil doğum gerekliliği.',
     'Rejyonal teknikler aspirasyonu ve fetal ilaç maruziyetini azaltır; spinal yoğun ve hızlıdır, epidural ise titre edilebilir.',
     'Genel anestezide indüksiyon–doğum süresi ≤10 dk tutulmalıdır; uterus insizyonu–doğum >3 dk olursa tüm tekniklerde pH düşer.'
@@ -144,10 +144,14 @@
     </ul>
   </div>
 
-  ${sekil('kl18c_hava', 'Kısa boyunlu obez gebede rampa pozisyonu ve başarısız entübasyon algoritması', [
-    'Omuz yükseltilmesi servikal fleksiyonu ve atlanto-oksipital ekstansiyonu sağlayarak laringoskop sapının memeye çarpmasını önler.',
+  ${sekil('kl18c_hava', 'Obez gebede rampa (omuz yükseltme) pozisyonu', [
+    'Düz sırtüstü pozisyonda baş ekstansiyonu kısıtlıdır; kısa boyunlu obez gebede laringoskopi zorlaşır.',
+    'Omuz altı yükseltilince servikal fleksiyon ve atlanto-oksipital ekstansiyon sağlanır.'
+  ])}
+
+  ${sekil('kl18c_alg', 'Obstetrik başarısız entübasyon algoritması', [
     'Başarısız entübasyonda krikoid basılı maske/LMA ventilasyonu yeterliyse fetal distres yokluğunda hasta uyandırılır.',
-    'Fetal distres varsa sevofluran + oksijen altında ventilasyon korunarak doğum yapılır; ventilasyon başarısızsa cerrahi hava yolu açılır.'
+    'Fetal distres varsa sevofluran + oksijen altında ventilasyon korunarak doğum yapılır; ventilasyon yetersizse TTJV ya da cerrahi hava yolu açılır.'
   ])}
 </section>
 
@@ -170,7 +174,7 @@
   <p class="atlas-not"><strong>Atlas notu:</strong> Kitap IV <code>50 mg ranitidin</code> önerir; ranitidin 2020'de NDMA kirliliği nedeniyle ABD ve AB pazarından çekilmiştir, yerine başka bir H2 reseptör antagonisti (ör. famotidin) kullanılır.</p>
   <p class="atlas-not"><strong>Atlas notu:</strong> Kitap metilergonovinin IV infüzyonla verilebileceğini söyler; ürün bilgisi ani hipertansiyon ve serebrovasküler olay riski nedeniyle IV yolun rutin kullanılmamasını önerir ve ilaç hipertansiyon/preeklampside kontrendikedir.</p>
 
-  ${sekil('kl18c_rsi', 'Sezaryende 10 adımlık genel anestezi, oksitosin ve atoni basamakları', [
+  ${sekil('kl18c_rsi', 'Sezaryende 10 adımlık genel anestezi: anestezi kaydı çizelgesi', [
     'Adım 1–5: Sağ kalça kaması (LUD), 3–5 dk %100 O2, krikoid basılı propofol/ketamin + süksinilkolin RSI, PaCO2 ≥25 mm Hg koruma.',
     'Adım 6–7: Doğuma dek 1 MAC volatil + %50 O2/hava; doğum sonrası %70 N2O + 0,75 MAC volatil ve 0,3–1 IU oksitosin bolusu + 5–10 IU/saat infüzyon.',
     'Adım 8–10: Atonide halojenli ajanı kes + opioid/metilergonovin/karboprost; orogastrik aspirasyon, tam nöromüsküler dönüş ve uyanık ekstübasyon.'
@@ -207,7 +211,7 @@
     </tbody>
   </table>
 
-  ${sekil('kl18c_acil', 'Acil sezaryen karar ağacı: gerçek "crash" vs hızlı rejyonal blok', [
+  ${sekil('kl18c_acil', 'Acil sezaryen: gerçek acil mi, ek süre var mı?', [
     'Gerçek acil (masif kanama, şiddetli fetal distres, kord prolapsusu): ağır hipovolemide 4 maksimal soluk %100 O2 + ketamin 1 mg/kg + süksinilkolin RSI.',
     'Zaman izin veriyorsa (yalancı pozitif FKH şüphesi / zor hava yolu): ameliyathanede FKH teyidi sonrası %3 kloroprokain, alkalileştirilmiş %2 lidokain veya spinal.'
   ])}
