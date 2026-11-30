@@ -87,6 +87,36 @@ const KL04F_DALLAR = {
 };
 
 const KL04F_RESIM = {
+  radyal_res: {
+    dosya:'img/klinik/04f-torakotomi.webp', boy:768, baslik:'Sol torakotomi için hasta ve hatların yerleşimi',
+    noktalar:[
+      {x:197,y:327,ad:"Çift lümenli tüp",metin:"Tek akciğer ventilasyonu sol torakotomide cerrahi görüşü kolaylaştırır. [[K7 s. 890]]"},
+      {x:228,y:543,ad:"Sağ radyal arter kanülü",metin:"Sol subklavyen arter klemplenebileceği için basınç sağ bilekten izlenir. [[K7 s. 890]]"},
+      {x:518,y:270,ad:"Sol torakotomi hattı",metin:"İnen torasik aorta sol torakotomiyle ulaşılabilir. [[K7 s. 889]]"},
+      {x:319,y:460,ad:"Geniş lümenli IV kanüller ve ısıtıcı hattı",metin:"Kan kaybını karşılamak için birden çok 14 G venöz kanül ve kan ısıtıcısı kullanılabilir. [[K7 s. 890]]"},
+      {x:625,y:357,ad:"Sağ lateral dekübit",metin:"Çizimde sol hemitoraks üsttedir, kitap sol torakotomiyle erişimi anlatır. [[K7 s. 889–890]]"}
+    ]
+  },
+  kord_res: {
+    dosya:'img/klinik/04f-bos-dren.webp', boy:1024, baslik:'Lomber BOS drenajında kateterin konumu',
+    noktalar:[
+      {x:380,y:549,ad:"Lomber kateter",metin:"Lomber kateterden BOS boşaltılması omurilik perfüzyonunu destekleyebilir. [[K7 s. 892]]"},
+      {x:434,y:416,ad:"İntratekal BOS aralığı",metin:"Bu aralıktaki basınç yükselirse aynı ortalama arter basıncında omurilik perfüzyon basıncı düşer. [[K7 s. 892]]"},
+      {x:410,y:332,ad:"Konus medullaris",metin:"Çizimde konus ucu kateter girişinin üstündedir, kitap lomber kateterle BOS boşaltmayı anlatır. [[K7 s. 892]]"},
+      {x:913,y:731,ad:"Drenaj haznesi ve transdüser",metin:"Hazne boşaltılan BOS’u toplar. Drenajın amacı BOS basıncını düşürmektir. [[K7 s. 891–892]]"},
+      {x:173,y:548,ad:"Aort ve segmenter arter",metin:"Omuriliğin kanlanmasına torasik ve abdominal aorttan gelen dallar katkıda bulunur. [[K7 s. 891]]"}
+    ]
+  },
+  abdomen_res: {
+    dosya:'img/klinik/04f-stent.webp', boy:1366, baslik:'İnfrarenal anevrizmada stent greftin yerleşimi',
+    noktalar:[
+      {x:617,y:400,ad:"Renal arterler",metin:"Çizimde greft düzeyi şematiktir, kitap stentin femoral arterden kateterle yerleştirildiğini anlatır. [[K7 s. 892]]"},
+      {x:505,y:539,ad:"Stent greft gövdesi",metin:"Çizimde greft anevrizmanın içinden geçer, kitap stentleri kateterle yerleştirilen girişim olarak anlatır. [[K7 s. 892]]"},
+      {x:415,y:831,ad:"İliyak bacaklar",metin:"Çizimde greftin iki bacağı iki ortak iliyak artere uzanır, ayrıntı şematiktir. [[K7 s. 892]]"},
+      {x:579,y:634,ad:"Dışlanan anevrizma kesesi",metin:"Çizimde kese greftin dışında soluk görünür, ayrıntı şematiktir. [[K7 s. 892]]"},
+      {x:234,y:1192,ad:"Sağ femoral arter girişi",metin:"Stent çoğunlukla femoral arterden ilerletilen bir kateterle yerleştirilir. [[K7 s. 892]]"}
+    ]
+  },
   diseksiyon: {
     dosya:'img/klinik/04f-diseksiyon.webp', baslik:'Aort kesitinde diseksiyon', giris:'İntimadaki yırtık, kanın media içinde kendine yeni bir yol açmasına izin verir. [[K7 s. 886]]',
     noktalar:[
@@ -166,6 +196,7 @@ ${kl04fSekil('proksimal','Cerrahi bölgeye göre baypas ve koruma planı','Baypa
 <section class="wrap blk ders-sec" id="kl04f-toraks"><h2>İnen torasik aortta monitör ve cerrahi erişim</h2>
 <p class="intro">İnen aorta sol torakotomiyle ulaşılırken sol subklavyen arterin de klemplenmesi gerekebilir, bu yüzden arter basıncı için sağ radyal arter seçilir. [[K7 s. 889–890]]</p>
 ${kl04fSekil('radyal','Klempin proksimalindeki basınç nereden izlenir?','Basınç izleri şematiktir, sayısal değer göstermez. [[K7 s. 890]]')}
+${kl04fSekil('radyal_res', KL04F_RESIM.radyal_res.baslik)}
 <p>Lezyon inen torasik aortla sınırlıysa KPB olmadan sol torakotomi yapılabilir. [[K7 s. 889–890]] Cerrah yalnız klempleyip onarabilir veya sol ventrikül apeksi ile femoral arter arasına heparin kaplı geçici şant koyabilir. [[K7 s. 889–891]] Diğer seçenek sağ atriyumdan femoral artere parsiyel baypastır, stent ise uygun olguda karmaşık açık girişimi önleyebilir. [[K7 s. 890]]</p>
 <ul><li><b>Görüş alanı.</b> Lezyon abdominal aorta uzanıyorsa torakoabdominal kesi gerekir, tek akciğer ventilasyonu cerrahi görüşü belirgin biçimde kolaylaştırır. [[K7 s. 890]] Çift lümenli tüp veya standart trakeal tüple bronşiyal bloker gerekebilir, değişmiş anatomide fiberoptik bronkoskopla bile doğru konumlandırma zor olabilir. [[K7 s. 890]]</li>
 <li><b>Kan kaybına hazırlık.</b> Yeterli venöz erişim ve ameliyat içi izlem kritik önem taşır, tercihen kan ısıtıcısıyla birlikte birden çok geniş lümenli 14 G intravenöz kateter yararlıdır. [[K7 s. 890]]</li>
@@ -184,6 +215,7 @@ ${kl04fSekil('klemp','Klempin iki yanında basıncı ve ventrikül yanıtını i
 <section class="wrap blk ders-sec" id="kl04f-kord"><h2>Omuriliği besleyen basınç farkını koruyun</h2>
 <p class="intro">Omurilik perfüzyon basıncı, ortalama arter basıncından BOS basıncı çıkarılarak bulunur. [[K7 s. 892]]</p>
 ${kl04fSekil('kord','Hangi değişiklik perfüzyon farkını daraltır?', 'OAB ortalama arter basıncını, BOS beyin omurilik sıvısını, OPB omurilik perfüzyon basıncını gösterir, sütun yükseklikleri şematiktir. Adamkiewicz çıkış oranları kitaptandır. [[K7 s. 891–892]]')}
+${kl04fSekil('kord_res', KL04F_RESIM.kord_res.baslik)}
 <p>Torasik klempleme sonrası geçici nörolojik defisit %11, parapleji %6 oranında bildirilmiştir. [[K7 s. 891]] Klempin 30 dakikadan uzun kalması, geniş cerrahi diseksiyon ve acil ameliyat riski artırır. [[K7 s. 891]]</p>
 <ul><li><b>Klasik muayene.</b> Ön spinal arter sendromunda motor işlev ve iğne ucu duyusu kaybolur, vibrasyon ve propriosepsiyon korunur. [[K7 s. 891]]</li>
 <li><b>Değişken kanlanma.</b> Omuriliğe vertebral arterler ile torasik ve abdominal aorttan kan gelir, bir anterior ve iki posterior arter kord boyunca aşağı iner. [[K7 s. 891]] Üst torasik bölgede interkostal arterler hem anterior hem posterior sisteme katkıda bulunur. [[K7 s. 891]] <a href="#/dersler/anatomi/03c">Omurilik ve meninkslerin anatomisi</a></li>
@@ -196,6 +228,7 @@ ${kl04fSekil('kord','Hangi değişiklik perfüzyon farkını daraltır?', 'OAB o
 <section class="wrap blk ders-sec" id="kl04f-abd"><h2>Abdominal aortta klemp düzeyi ve böbrek riski</h2>
 <p class="intro">İnfrarenal klemp konduğunda dolaşımda çok az değişiklik görülmesi, böbrek kan akımının korunduğunu göstermez. [[K7 s. 892–893]]</p>
 ${kl04fSekil('abdomen','Girişimden klemp düzeyine ve organ etkisine','Klemp düzeyleri çölyak ve renal arterlere göre adlandırılır, çizim şematiktir. [[K7 s. 892–893]]')}
+${kl04fSekil('abdomen_res', KL04F_RESIM.abdomen_res.baslik)}
 <p>Açık cerrahide aorta önden transperitoneal veya anterolateral retroperitoneal yolla ulaşılabilir. [[K7 s. 892]] Genellikle klemp öncesinde heparin verilir, invaziv basınç izlemi her iki üst ekstremiteden biri kullanılarak yapılabilir. [[K7 s. 892]]</p>
 <ul><li><b>Sıvı gereksinimi.</b> Geniş kesi ve yaygın retroperitoneal diseksiyon, sıvı gereksinimini kan kaybıyla açıklanabilecek miktarın üzerine çıkarır. [[K7 s. 892–893]] Replasman santral venöz basınçla veya tercihen noninvaziv atım hacmi izlemi ya da TEE ile yönlendirilebilir. [[K7 s. 893]]</li>
 <li><b>Akut böbrek yetersizliği.</b> Acil girişim, uzayan klemp süresi ve uzun hipotansiyon dönemleri riski artırır, önceden böbrek hastalığı olanlar özellikle duyarlıdır. [[K7 s. 892]] İnfrarenal klempin azalttığı renal akım ameliyat sonrası böbrek yetersizliğine katkıda bulunabilir. [[K7 s. 893]]</li>

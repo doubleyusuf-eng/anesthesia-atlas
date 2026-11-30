@@ -149,11 +149,13 @@
     'Omuz altı yükseltilince servikal fleksiyon ve atlanto-oksipital ekstansiyon sağlanır.'
   ])}
 
+  <div class="viz"><div class="viz-head"><h3>Düz sırtüstü ve rampa pozisyonunda baş, boyun ve omuzlar</h3></div><div data-viz="kl18c_hava_res"></div><p class="viz-cap" aria-live="polite"></p></div>
   ${sekil('kl18c_alg', 'Obstetrik başarısız entübasyon algoritması', [
     'Başarısız entübasyonda krikoid basılı maske/LMA ventilasyonu yeterliyse fetal distres yokluğunda hasta uyandırılır.',
     'Fetal distres varsa sevofluran + oksijen altında ventilasyon korunarak doğum yapılır; ventilasyon yetersizse TTJV ya da cerrahi hava yolu açılır.'
   ])}
-</section>
+
+  <div class="viz"><div class="viz-head"><h3>Obstetrik zor hava yolu arabasındaki araçlar</h3></div><div data-viz="kl18c_alg_res"></div><p class="viz-cap" aria-live="polite"></p></div></section>
 
 <section class="wrap blk ders-sec" id="kl18c-uygulama">
   <h2>Sezaryende önerilen 10 adımlık genel anestezi tekniği</h2>

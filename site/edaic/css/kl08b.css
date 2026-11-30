@@ -26,3 +26,8 @@
   [id^="kl08b-"] .sk-cz-p circle { r: 37px; }
   [id^="kl08b-"] .sk-cz-ic { display: grid; grid-template-columns: minmax(0, 1fr); }
 }
+
+@media (max-width: 560px) {
+  [data-viz="kl08b_anevrizma_res"] .sk-cz-p circle { r: 25px; }
+  [data-viz="kl08b_anevrizma_res"] .sk-cz-p text { font-size: 35px !important; }
+}

@@ -108,6 +108,46 @@
     ]
   });
 
+  VIZ.kl18c_hava_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Obez gebede düz sırtüstü ve rampa pozisyonları',
+    giris: 'Üst paneldeki çene-boyun ilişkisini, alt panelde omuzlar desteklendiğinde oluşan pozisyonla karşılaştırın [[K7 s. 1629–1630]].',
+    gorunumler: [{
+      ad: 'Yandan karşılaştırma', resim: 'img/klinik/18c-rampa.webp', en: 1024, boy: 768,
+      noktalar: [
+        { x: 88, y: 105, ad: 'Baş · düz', metin: 'Düz sırtüstü yatış baş ekstansiyonunu kısıtlayabilir [[K7 s. 1630]].' },
+        { x: 149, y: 196, ad: 'Atlanto-oksipital bölge · düz', metin: 'Kafa tabanındaki bu eklemde ekstansiyon sınırlı kalabilir [[K7 s. 1629–1630]].' },
+        { x: 256, y: 312, ad: 'Omuz altında düz masa', metin: 'Üst panelde omzu yükselten ek destek yoktur [[K7 s. 1630]].' },
+        { x: 214, y: 177, ad: 'Boyun · düz', metin: 'Kısa boyun zor entübasyonu öngördüren bulgulardandır [[K7 s. 1629]].' },
+        { x: 661, y: 103, ad: 'Gebe karın · düz', metin: 'Karın konturu iki pozisyonda da görülebilir. Karşılaştırılan değişken baş ve boynun konumudur [[K7 s. 1629–1630]].' },
+        { x: 89, y: 471, ad: 'Baş · rampa', metin: 'Omuzlar yükseldiğinde baş daha kolay ekstansiyona gelir [[K7 s. 1630]].' },
+        { x: 150, y: 561, ad: 'Atlanto-oksipital bölge · rampa', metin: 'Çenenin yükselmesi kafa tabanındaki ekstansiyonu gösterir [[K7 s. 1630]].' },
+        { x: 162, y: 672, ad: 'Omuz altı destek', metin: 'Katlanmış örtü omuzları yükseltir [[K7 s. 1630]].' },
+        { x: 218, y: 551, ad: 'Boyun · rampa', metin: 'Servikal omurga hafif fleksiyondayken baş ekstansiyona gelir [[K7 s. 1629–1630]].' },
+        { x: 661, y: 518, ad: 'Gebe karın · rampa', metin: 'Karın düzeyinde destek yoktur. Rampa üst gövdeyi yükseltir [[K7 s. 1630]].' }
+      ]
+    }]
+  });
+
+  VIZ.kl18c_alg_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Obstetrik zor hava yolu arabası',
+    giris: 'Zor hava yolu için hazır bulundurulan araçları inceleyin [[K7 s. 1629–1631]].',
+    gorunumler: [{
+      ad: 'Araba üzerindeki donanım', resim: 'img/klinik/18c-havayolu-arabasi.webp', en: 1024, boy: 768,
+      noktalar: [
+        { x: 277, y: 91, ad: 'Videolaringoskop', metin: 'Ekranlı laringoskop zor entübasyon için hazır tutulur [[K7 s. 1629–1630]].' },
+        { x: 478, y: 145, ad: 'Kısa saplı laringoskop', metin: 'Büyük memeler uzun sapın hareketini kısıtlayabilir. Kısa sap ve farklı bleydler hazır tutulur [[K7 s. 1629]].' },
+        { x: 258, y: 254, ad: 'Stileli 6 mm tüp', metin: 'En az bir yedek 6 mm endotrakeal tüp stilesi takılı olarak hazırlanır [[K7 s. 1629]].' },
+        { x: 484, y: 260, ad: 'Magill pensi', metin: 'Nazal entübasyonda tüpü yönlendirmeye yardımcı olur [[K7 s. 1629]].' },
+        { x: 603, y: 278, ad: 'Laringeal maske (LMA)', metin: 'Başarısız entübasyonda ventilasyon için kullanılabilir [[K7 s. 1631]].' },
+        { x: 741, y: 285, ad: 'Entübasyon LMA’sı', metin: 'Bu laringeal maske entübasyon için tasarlanmıştır [[K7 s. 1629]].' },
+        { x: 186, y: 351, ad: 'Fiberoptik bronkoskop', metin: 'Zor hava yolu öngörüldüğünde uyanık fiberoptik entübasyon düşünülebilir [[K7 s. 1630]].' },
+        { x: 460, y: 341, ad: 'Transtrakeal jet ventilasyon seti', metin: 'Zor hava yolu donanımı transtrakeal jet ventilasyona olanak sağlamalıdır [[K7 s. 1630]].' },
+        { x: 669, y: 367, ad: 'Özofagotrakeal Combitube', metin: 'Gerektiğinde hemen erişilebilir bulundurulabilecek hava yolu aracıdır [[K7 s. 1629–1630]].' },
+        { x: 630, y: 469, ad: 'Krikotirotomi seti', metin: 'Ventilasyon sağlanamadığında cerrahi hava yolu gerekebilir [[K7 s. 1631]].' }
+      ]
+    }]
+  });
+
   /* ---------- 3) Rampa (omuz yükseltme) pozisyonu: yandan görünüm ---------- */
   VIZ.kl18c_hava = (el) => SEKIL.sahne(el, {
     baslik: 'Obez gebede rampa (omuz yükseltme) pozisyonu',

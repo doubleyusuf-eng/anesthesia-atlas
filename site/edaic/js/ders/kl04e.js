@@ -493,6 +493,18 @@
   function resim(el, dosya, baslik, boy, giris, noktalar) {
     return SEKIL.cizim(el, { baslik, giris, gorunumler: [{ ad: baslik, resim: dosya, en: 1024, boy, noktalar: noktalar.map(([x, y, ad, metin]) => ({ x, y, ad, metin })) }] });
   }
+  VIZ.kl04e_greft_res = (el) => resim(el, 'img/klinik/04e-nakil-kaflar.webp', 'Alıcıda kalan yapılar', 683,
+    'Alıcı kalbi çıkarıldıktan sonra korunan atriyum duvarlarını ve damar ağızlarını bulun. [[K7 s. 877]]', [
+      [547, 393, 'Sol atriyum kafı', 'İlk anastomoz donörün sol atriyumu ile alıcının sol atriyum arka duvarı arasında yapılır. [[K7 s. 877]]'],
+      [667, 347, 'Pulmoner ven ağzı', 'Pulmoner ven ağızları sol atriyumun korunan arka duvarında kalır. [[K7 s. 877]]'],
+      [261, 379, 'Sağ atriyum kafı', 'Sol atriyumdan sonra sağ atriyumun anastomozu yapılır. [[K7 s. 877]]'],
+      [244, 174, 'Vena kava süperior ve kanülü', 'KPB için üst ve alt vena kava ayrı ayrı kanüle edilir. [[K7 s. 877]]'],
+      [230, 565, 'Vena kava inferior ve kanülü', 'Alt vena kavanın ağzı sağ atriyumun korunan arka duvarında kalır. [[K7 s. 877]]'],
+      [459, 199, 'Aort güdüğü', 'Atriyumlardan sonra önce aort uç uca birleştirilir. [[K7 s. 877]]'],
+      [481, 136, 'Aort klempi', 'Klemp açılmadan önce metilprednizolon verilir. [[K7 s. 878]]'],
+      [434, 65, 'Aort kanülü', 'KPB, aort ve her iki vena kava kanüle edildikten sonra başlatılır. [[K7 s. 877]]'],
+      [611, 198, 'Pulmoner arter güdüğü', 'Pulmoner arter aorttan sonra uç uca birleştirilir. [[K7 s. 877]]'],
+    ]);
   VIZ.kl04e_lvad = (el) => resim(el, 'img/klinik/04e-lvad.webp', 'Sol ventrikül destek cihazı', 952,
     'Sol ventrikülden başlayın ve pompadan çıkan kanın aorta izlediği yolu bulun. [[K7 s. 878–879]]', [
       [707, 780, 'Ventrikülden giriş', 'Cihaz sol ventriküldeki kanı alır, dolum yetersizse pompa akımı düşer. [[K7 s. 878–879]]'],

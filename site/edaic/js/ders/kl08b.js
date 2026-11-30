@@ -53,12 +53,15 @@
     return s;
   }
 
-  /* ---------- servikal stabilizasyon resmi (değişmedi) ---------- */
-  function resim(el, ad, baslik, dosya) {
+  /* ---------- numaralı klinik çizimler ---------- */
+  function resim(el, ad, baslik, dosya, boy = 936) {
     const { giris, noktalar } = KL08B_RESIM[ad];
-    return SEKIL.cizim(el, { baslik, giris, gorunumler: [{ ad: baslik, resim: dosya, en: 1024, boy: 936, noktalar }] });
+    return SEKIL.cizim(el, { baslik, giris, gorunumler: [{ ad: baslik, resim: dosya, en: 1024, boy, noktalar }] });
   }
   VIZ.kl08b_servikal = (el) => resim(el, 'servikal', 'Nötr pozisyonda elle servikal stabilizasyon', 'img/klinik/08b-servikal.webp');
+
+  VIZ.kl08b_anevrizma_res = (el) => resim(el, 'willis', 'Willis poligonu, alttan görünüş', 'img/klinik/08b-willis.webp', 1084);
+  VIZ.kl08b_inme_res = (el) => resim(el, 'trombektomi', 'Trombüs içinde açılmış stent', 'img/klinik/08b-trombektomi.webp', 342);
 
   /* ---------- 1) GKS: üç yanıt basamağı + toplam ölçeği ---------- */
   VIZ.kl08b_gks = (el) => SEKIL.sahne(el, {

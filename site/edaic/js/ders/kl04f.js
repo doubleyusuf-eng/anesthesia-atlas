@@ -115,10 +115,14 @@
   });
 
   /* ---------- 2) Diseksiyon kesiti (GPT Image + noktalar) ---------- */
-  VIZ.kl04f_diseksiyon = (el) => {
-    const R = KL04F_RESIM.diseksiyon;
-    return SEKIL.cizim(el, { baslik: R.baslik, giris: R.giris, gorunumler: [{ ad: R.baslik, resim: R.dosya, en: 1024, boy: 1024, noktalar: R.noktalar }] });
-  };
+  const resimGoster = (el, R) => SEKIL.cizim(el, {
+    baslik: R.baslik, giris: R.giris,
+    gorunumler: [{ ad: R.baslik, resim: R.dosya, en: 1024, boy: R.boy || 1024, noktalar: R.noktalar }]
+  });
+  VIZ.kl04f_diseksiyon = (el) => resimGoster(el, KL04F_RESIM.diseksiyon);
+  VIZ.kl04f_radyal_res = (el) => resimGoster(el, KL04F_RESIM.radyal_res);
+  VIZ.kl04f_kord_res = (el) => resimGoster(el, KL04F_RESIM.kord_res);
+  VIZ.kl04f_abdomen_res = (el) => resimGoster(el, KL04F_RESIM.abdomen_res);
 
   /* ---------- 3) DeBakey / Stanford: yalancı lümenin uzanımı ---------- */
   VIZ.kl04f_sinif = (el) => SEKIL.sahne(el, {

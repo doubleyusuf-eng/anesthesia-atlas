@@ -95,6 +95,18 @@ const KL06C_RESIM = {
       [566,177,'Lateral dekübit','VATS uygulamalarının çoğunda hasta ameliyat masasında lateral dekübit pozisyonuna alınır. [[K7 s. 1059]]'],
       [357,199,'Göğüs duvarı','Cerrah toraksa ulaşmak için genellikle göğüs duvarında birkaç küçük kesi kullanır. [[K7 s. 1059]] Bu girişimlerin hemen hepsinde tek akciğer ventilasyonu gerekir. [[K7 s. 1059]]']
     ]},
+  mediasten_res:{
+    giris:'İnnominat arter basısının izlenmesinde sağ el, sistemik kan basıncı ölçümünde sol kol kullanılır. [[K7 s. 1060]]',
+    noktalar:[
+      [511,438,'Mediastinoskop','Mediastinoskop mediastinal lenf düğümlerine erişim sağlar. [[K7 s. 1060]]'],
+      [493,761,'İnnominat arter','Skopun artere basısı sağ kola ve beyne giden kan akımını azaltabilir. [[K7 s. 1060]]'],
+      [185,493,'Sağ subklavyen arter','Bası, sağ radial arter hattı veya sağ eldeki puls oksimetre ile saptanabilir. [[K7 s. 1060]]'],
+      [328,427,'Sağ ana karotis arteri','İnnominat arter basısı serebral iskemiye yol açabilir. [[K7 s. 1060]]'],
+      [719,655,'Sol subklavyen arter','Sistemik kan basıncı sol koldan ölçülür. [[K7 s. 1060]]'],
+      [619,907,'Aort arkı','Trakeaya veya büyük damarlara bası refleks bradikardiye neden olabilir. [[K7 s. 1060]]'],
+      [536,1160,'Trakea','İşlem öncesinde trakeanın biçimi ve bası altında olup olmadığı BT veya MR ile değerlendirilebilir. [[K7 s. 1060]]'],
+      [401,886,'Paratrakeal lenf düğümü','Düğümlerin değerlendirilmesi toraks içi kanserlerde tanıya veya rezektabilite kararına yardımcı olur. [[K7 s. 1060]]']
+    ]},
   boyun:{
     giris:'Ameliyat tamamlanır tamamlanmaz boyun pozisyonu, yeni anastomozun dikiş hattındaki gerilimi azaltacak şekilde düzenlenir. [[K7 s. 1055]]',
     noktalar:[
@@ -179,6 +191,7 @@ ${kl06cSekil('bronkoskop','Rijit bronkoskopide üç oksijen verme yolu')}
 <section class="wrap blk ders-sec" id="kl06c-mediasten"><h2>Mediastinoskopide iki kolun verdiği bilgi</h2>
 <p class="intro">İnnominat arter işlem sırasında basıya uğrayabilir, bu nedenle sistemik arter basıncı ile sağ kol perfüzyonunun izlemi farklı amaçlar taşır. [[K7 s. 1060]]</p>
 ${kl06cSekil('mediasten','İzlemek istediğiniz bulguyu seçin')}
+${kl06cSekil('mediasten_res','Mediastinoskop ve aort arkı dalları')}
 <p>Geçmişte daha sık kullanılan mediastinoskopi, mediastinal lenf düğümlerine ulaşarak intratorasik malignitenin tanısını koymaya veya rezektabilitesini belirlemeye yarar. [[K7 s. 1060]] Ameliyat öncesi BT veya MR trakeada şekil bozukluğunu ya da basıyı değerlendirmeye yardım eder. [[K7 s. 1060]]</p>
 <p>İşlem trakeal entübasyon, genel anestezi ve nöromüsküler blok altında yapılır. [[K7 s. 1060]] Kanama geliştiğinde kontrolü güç olduğundan 14–16 G geniş çaplı intravenöz damar yolu zorunludur. [[K7 s. 1060]]</p>
 <h3>Hangi komplikasyon ne zaman akla gelir?</h3>

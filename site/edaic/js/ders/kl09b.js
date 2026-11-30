@@ -548,6 +548,39 @@
   });
 
   /* ---------- 12–13) Resimler ---------- */
+  VIZ.kl09b_duzey_res = el => SEKIL.cizim(el, {
+    baslik: "Omurilik yaralanmasında anatomik düzeyler",
+    giris: "C3–5 ve T12–L1 işaretlerini seçerek solunumu etkileyen düzeyle sık yaralanan bölgeleri karşılaştırın. [[K7 s. 1162]]",
+    gorunumler: [{
+      resim: 'img/klinik/09b-omurga-duzey.webp', en: 1024, boy: 1536,
+      noktalar: [
+        { x: 381, y: 300, ad: "C3–5 frenik kökleri", metin: "C3–5 düzeyinin üzerindeki yaralanmalarda ventilasyon desteği gerekir. [[K7 s. 1162]]" },
+        { x: 293, y: 859, ad: "Diyafram", metin: "Diyaframın innervasyonu C3–5 düzeyinden gelir. [[K7 s. 1162]]" },
+        { x: 455, y: 274, ad: "C5–6", metin: "Omurga yaralanmalarının en sık görüldüğü iki bölgeden biridir. [[K7 s. 1162]]" },
+        { x: 479, y: 364, ad: "T1", metin: "T1 üzerindeki kesiler kuadriplejiye yol açar. [[K7 s. 1162]]" },
+        { x: 524, y: 577, ad: "T6", metin: "T6 üzerindeki kronik omurilik lezyonlarında otonom hiperrefleksi beklenir. [[K7 s. 1164]]" },
+        { x: 450, y: 912, ad: "T12–L1", metin: "Torakolomber bileşke sık yaralanan diğer bölgedir. [[K7 s. 1162]]" },
+        { x: 507, y: 952, ad: "Konus medullaris", metin: "Alt torakal veya lomber yaralanmada konus bölgesi etkilenebilir. [[K7 s. 1162]]" },
+        { x: 522, y: 1186, ad: "Kauda ekuina", metin: "Bu bölgedeki sendrom çoğunlukla sinir köklerinin kısmi yaralanmasıyla ilişkilidir. [[K7 s. 1162]]" }
+      ]
+    }]
+  });
+
+  VIZ.kl09b_refleks_res = el => SEKIL.cizim(el, {
+    baslik: "Otonom hiperrefleksi sırasında klinik bulgular",
+    giris: "Lezyonun iki yanındaki deri bulgularını karşılaştırın ve arter basıncının izlendiği yeri bulun. [[K7 s. 1163–1164]]",
+    gorunumler: [{
+      resim: 'img/klinik/09b-hiperrefleksi.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 286, y: 349, ad: "Yüksek torakal kesi", metin: "T6 üzerindeki kronik lezyonda cerrahi uyarı hiperrefleksiyi tetikleyebilir. [[K7 s. 1164]]" },
+        { x: 616, y: 476, ad: "Mesane kateteri", metin: "Mesane gibi lezyon altındaki iç organlardan gelen uyarılar refleksi başlatabilir. [[K7 s. 1163]]" },
+        { x: 885, y: 372, ad: "Lezyon altında soluk deri", metin: "Sempatik deşarj lezyon altında vazokonstriksiyona yol açar. [[K7 s. 1163]]" },
+        { x: 183, y: 329, ad: "Lezyon üstünde kızarık deri", metin: "Basınç artışına barorefleks yanıt, lezyon üzerinde vazodilatasyona yol açar. [[K7 s. 1163]]" },
+        { x: 452, y: 385, ad: "Radyal arter kateteri", metin: "Arter kateteriyle basınç doğrudan ve sürekli izlenir. [[K7 s. 1163]]" }
+      ]
+    }]
+  });
+
   VIZ.kl09b_maske = el => SEKIL.cizim(el,{
     baslik:'Larengeal maske', giris:'Hava yolunu kontrol etmek için kullanılan larengeal maske, uyanık değerlendirmeye geçilirken çıkarılır. [[K7 s. 1156]]',
     gorunumler:[{ad:'Larengeal yüz',resim:'img/klinik/09b-larengeal-maske.webp',en:1024,boy:683,noktalar:[

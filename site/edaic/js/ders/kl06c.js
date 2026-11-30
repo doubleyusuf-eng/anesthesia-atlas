@@ -517,5 +517,6 @@
   }
   VIZ.kl06c_saha = (el) => resim(el, 'saha', 'Cerrahi sahadan ventilasyon', 1121, 'img/klinik/06c-saha.webp');
   VIZ.kl06c_lateral = (el) => resim(el, 'lateral', 'Lateral dekübit', 683, 'img/klinik/06c-lateral.webp', [ [495, 260], [294, 295] ]);
+  VIZ.kl06c_mediasten_res = (el) => resim(el, 'mediasten_res', 'Mediastinoskop ve aort arkı dalları', 1536, 'img/klinik/06c-mediastinoskopi.webp');
   VIZ.kl06c_boyun = (el) => resim(el, 'boyun', 'Ameliyat sonrası fleksiyon', 683, 'img/klinik/06c-boyun.webp');
 })();

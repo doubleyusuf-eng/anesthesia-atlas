@@ -96,6 +96,28 @@ const KL08B_OLCEK = {
   ]
 };
 const KL08B_RESIM = {
+  willis: {
+    giris:'Beyin tabanına alttan bakıyorsunuz. Ön loblar üstte, beyincik altta. Keseden başlayarak arterleri ve üçüncü siniri bulun. [[K7 s. 1129]]',
+    noktalar:[
+      {x:557,y:353,ad:'Sakküler anevrizma kesesi',metin:'Sakküler anevrizma rüptürü subaraknoid kanamanın en sık nedenidir. [[K7 s. 1129]]'},
+      {x:502,y:381,ad:'Ön iletişim arteri',metin:'Kese bu kısa damarın ön serebral arterle birleştiği yerde görülüyor. [[K7 s. 1129]]'},
+      {x:428,y:431,ad:'İç karotis arteri',metin:'Dairesel açıklık damarın kesitidir. [[K7 s. 1129]]'},
+      {x:326,y:415,ad:'Orta serebral arter',metin:'İç karotisten dışa doğru uzanan kalın dalı izleyin. [[K7 s. 1129]]'},
+      {x:394,y:533,ad:'Arka iletişim arteri',metin:'İç karotis ile arka serebral arter arasındaki bağlantıyı izleyin. [[K7 s. 1129]]'},
+      {x:587,y:603,ad:'Okülomotor sinir',metin:'Beyin tabanında Willis poligonunun hemen yanından geçen üçüncü kraniyal sinir. Kitap bu sinirden söz etmez; yalnız konum işaretidir. [[K7 s. 1129]]'},
+      {x:506,y:621,ad:'Baziler arter tepesi',metin:'Baziler arter burada iki arka serebral artere ayrılır. [[K7 s. 1129]]'},
+      {x:687,y:603,ad:'Arka serebral arter',metin:'Baziler arter tepesinden dışa uzanan üst dalı izleyin. [[K7 s. 1129]]'}
+    ]
+  },
+  trombektomi: {
+    giris:'Orta serebral arterin boyuna kesitinde pıhtıyı kavrayan ağı bulun. [[K7 s. 1135]]',
+    noktalar:[
+      {x:552,y:187,ad:'Trombüs',metin:'Proksimal büyük arter tıkanıklığı; hedef en erken revaskülarizasyondur. [[K7 s. 1135]]'},
+      {x:326,y:165,ad:'Pıhtı yakalayıcı stent',metin:'Kitap pıhtı alma ve stent yerleştirmeyi anar; ağın ayrıntısı şematiktir. [[K7 s. 1135]]'},
+      {x:126,y:180,ad:'Mikrokateter',metin:'Endovasküler girişimde araç damara kateterle ulaşır; çizim şematiktir. [[K7 s. 1135]]'},
+      {x:918,y:74,ad:'Çatallanma sonrası dallar',metin:'Tıkanıklığın ötesindeki dallar; amaç damarı en erken açmaktır. [[K7 s. 1135]]'}
+    ]
+  },
   servikal: {
     giris:'Radyografi servikal yaralanmayı dışlayana kadar baş hava yolu girişimleri boyunca nötr pozisyonda tutulur. [[K7 s. 1126]]',
     noktalar:[
@@ -165,6 +187,7 @@ ${kl08bSekil('derlenme','Ameliyat bittiğinde trakeal tüp çıkarılabilir mi?'
 <section class="wrap blk ders-sec" id="kl08b-anevrizma"><h2>Sakküler anevrizma nasıl fark edilir?</h2>
 <p class="intro">Serebral anevrizmalar tipik olarak beyin tabanındaki arterlerin çatallanma yerlerinde oluşur, çoğu Willis poligonunun ön bölümündedir. [[K7 s. 1129]]</p>
 ${kl08bSekil('anevrizma','Willis poligonunda sakküler anevrizma yerleri',kl08bResimMetni('anevrizma'),'Alttan görünüş, şematik. ACA/MCA/PCA: ön/orta/arka serebral arter · ACoA/PCoA: ön/arka iletişim arteri · ICA: iç karotis · SCA: süperior serebellar arter · III: okülomotor sinir [[K7 s. 1129]]')}
+${kl08bSekil('anevrizma_res','Beyin tabanında anevrizma ve komşu yapılar',kl08bResimMetni('willis'),'Şematik çizim, ölçekli değildir.')}
 <p>Sakküler anevrizma ve arteriyovenöz malformasyon (AVM) travma dışı intrakraniyal kanamanın sık nedenleridir. [[K7 s. 1129]] Kanamayı önlemek için elektif, kanama sonrası komplikasyonları önlemek için acil cerrahi veya girişimsel nöroradyolojik tedavi seçilebilir. [[K7 s. 1129]] Hipertansiyon, orak hücre hastalığı veya vaskülite bağlı kanamalar ise genellikle tıbbi tedavi edilir. [[K7 s. 1129]]</p>
 <ul><li><b>Sıklık.</b> Bazı tahminler sakküler anevrizma sıklığını %5 olarak verir, yalnızca küçük bir bölümünde komplikasyon gelişir. [[K7 s. 1129]] Hastaların yaklaşık %10–30’unda birden fazla anevrizma vardır. [[K7 s. 1129]]</li>
 <li><b>Rüptürün bedeli.</b> Sakküler anevrizma rüptürü subaraknoid kanamanın (SAK) en sık nedenidir ve akut mortalitesi yaklaşık %10’dur. [[K7 s. 1129]] İlk kanamayı atlatanların yaklaşık %25’i sonraki üç ayda gecikmiş komplikasyonlardan ölür, sağ kalanların %50’ye varan bölümünde nörolojik defisit kalır. [[K7 s. 1129]] Amaç rüptürü önlemektir ancak çoğu hasta rüptürden sonra başvurur. [[K7 s. 1129]]</li>
@@ -208,6 +231,7 @@ ${kl08bSekil('avm','AVM: besleyici arter, nidus, drenaj veni ve tedavi aşamalar
 <section class="wrap blk ders-sec" id="kl08b-inme"><h2>Akut iskemik inmede damar açılmadan önce ve sonra</h2>
 <p class="intro">Proksimal büyük serebral arter tıkanmasında randomize çalışmalar, acil endovasküler girişimin yalnız trombolize göre sonlanımı belirgin iyileştirdiğini göstermiştir. [[K7 s. 1135]]</p>
 ${kl08bSekil('inme','tPA ve rekanalizasyon basınç hedefini nasıl değiştirir?','','Zaman ekseni ve göreli hipertansiyon bölgesi şematiktir (kitap sayı vermez); basınç hedefleri [[K7 s. 1135]]')}
+${kl08bSekil('inme_res','Orta serebral arterde mekanik trombektomi',kl08bResimMetni('trombektomi'),'Şematik çizim, ölçekli değildir.')}
 <p>Tedavi seçenekleri endovasküler girişim, tPA ile tromboliz veya ikisinin birlikte uygulanmasıdır. [[K7 s. 1135]] “Zaman beyindir” ilkesiyle amaç olabilecek en erken revaskülarizasyondur, arter kateteri takılması gibi hazırlıklar endovasküler tedaviyi geciktirmemelidir. [[K7 s. 1135]] Tedavisiz ölüm ve sakatlık riski acildir, yazarlar bu hastaların ASA fiziksel durum 5E ölçütlerini karşıladığını belirtir. [[K7 s. 1135]]</p>
 <p>İlk çalışmaların sonradan yapılan analizlerinde endovasküler embolektomi sırasında genel anestezi, sedasyon ve izleme kıyasla daha kötü sonuçlarla ilişkili bulunmuştur. [[K7 s. 1135]] Buna karşın birçok merkez genel anesteziyi tercih eder ve birçok hastada genel anestezi gerekir. [[K7 s. 1135]]</p></section>
 
