@@ -1,0 +1,5 @@
+/* Güncel literatür 01 — ERC 2025 Erişkin İleri Yaşam Desteği */
+.lt01-kunye { border-left: 3px solid var(--accent); }
+.lt01-fark { border-left: 3px solid var(--warn); }
+.lt01-oneri { border-left: 3px solid var(--ok); margin-bottom: 12px; }
+.lt01-oneri small { display: inline-block; font-size: .78rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; }

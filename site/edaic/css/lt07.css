@@ -1,0 +1,18 @@
+/* Güncel literatür 07 — ESAIC/ESRA 2022 Antitrombotiklerde Rejyonal Anestezi */
+.lt07-oneri {
+  border-inline-start: 3px solid var(--accent);
+  padding: .2rem .9rem;
+  margin-block: .85rem;
+}
+.lt07-oneri h3 { margin: 0 0 .45rem; font-size: .98rem; color: var(--accent); }
+.lt07-oneri ul { margin: 0; padding-left: 1.1rem; }
+.lt07-oneri li { margin-block: .35rem; }
+.lt07-duzey {
+  display: inline-block;
+  font-size: .8rem;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: .35rem;
+  padding: 0 .38rem;
+  margin-inline-end: .3rem;
+}

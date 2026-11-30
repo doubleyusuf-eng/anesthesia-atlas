@@ -19,4 +19,4 @@ window.RS_HAZIR = ['01a', '01b', '01c', '02a', '02b', '02c'];
 /* Ağrı: kimlik 'NNa'… (data/dersler/agri.js içindekiler). Dosyalar: css/agX.css, data/dersler/agri-X.js, js/ders/agX.js. */
 window.AG_HAZIR = ['01a', '01b', '01c', '01d', '01e', '01f', '01g', '01h', '02a', '02b'];
 /* Güncel literatür: kimlik 'NN' (data/dersler/literatur.js içindekiler). Dosyalar: css/ltX.css, data/dersler/literatur-X.js, js/ders/ltX.js. */
-window.LT_HAZIR = ['10'];
+window.LT_HAZIR = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'];

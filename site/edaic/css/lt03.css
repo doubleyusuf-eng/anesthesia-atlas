@@ -1,0 +1,14 @@
+/* Güncel literatür 03 — Surviving Sepsis Campaign (2026) */
+.lt03-duzey { display: inline-block; font-size: .82rem; color: var(--accent); margin-bottom: 4px; }
+.lt03-oneriler li { margin-bottom: 10px; }
+
+@media (max-width: 560px) {
+  section[id^="lt03-"] > figure.viz { margin-inline: 0; }
+}
+
+[data-viz="lt03_tarama"] .sk-svg text.sk-b {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}

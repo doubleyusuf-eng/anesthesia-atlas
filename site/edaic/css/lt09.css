@@ -1,0 +1,23 @@
+/* Güncel literatür 09 — Beşinci PONV Uzlaşı Kılavuzu */
+.lt09-tablo {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: .9rem;
+  font-size: .84rem;
+  table-layout: fixed;
+}
+.lt09-tablo th,
+.lt09-tablo td {
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.lt09-tablo thead th {
+  font-weight: 700;
+  color: var(--accent-ink);
+  border-bottom: 2px solid var(--accent);
+}
+.lt09-tablo tbody th { font-weight: 600; width: 36%; }

@@ -24,8 +24,13 @@ ${p(1,'Gillian Crowe, Benjamin Atterton, Eva Roofthooft ve arkadaşları bu gün
 ${p(2,'Grup, Obstetric Anaesthetists’ Association iş birliğiyle, işleme özgü sistematik derlemeden çıkan önerileri modifiye Delphi uzlaşısıyla kabul etti ve altı öneriye ayrı güç veya kanıt sınıfı vermedi.')}
 ${p(14,'Güncelleme bölgesel seçeneklere ilioinguinal/iliohipogastrik sinir bloğunu ve transversalis fasya plan bloğunu ekledi.','Çalışma grubu 8–10 mg deksametazonu da temel analjezinin bir bileşeni olarak kabul etti.')}
 </div>
-${sekil('kanit','Bir bulgu nasıl öneriye dönüşür?')}
-${p(2,'Sezaryen sonrası ağrı orta ya da şiddetli olabilir ve bakım sırasında olduğundan hafif değerlendirilebilir.','Yetersiz ağrı kontrolü annenin hareket etmesini, emzirmesini ve yenidoğanın bakımını üstlenmesini güçleştirebilir.','Solunumsal komplikasyonlar ve uzayan yatış erken dönemde önem taşırken kronik ağrı ve doğum sonrası depresyon daha uzun vadede kötü kontrol edilen akut ağrıyla ilişkilidir.')}
+<ul>
+<li>Hasta grubu: nöroaksiyel anestezi altında elektif sezaryen. [[L12 s. 1]]</li>
+<li>Klinik önem: görsel analog ölçekte &gt;10 mm veya sayısal ölçekte 1 puan değişim ve istatistiksel anlamlılık. [[L12 s. 3]]</li>
+<li>Karar: etkinlik, yan etkiler ve uygulanabilirlik değerlendirilerek modifiye Delphi uzlaşısına varıldı. [[L12 s. 2]]</li>
+</ul>
+${sekil('kanit','Ana taramada 99 çalışma nasıl seçildi?')}
+${p(2,'Sezaryen sonrası ağrı orta ya da şiddetli olabilir ve çoğu zaman yeterince tanınmaz ve tedavi edilmez.','Yetersiz ağrı kontrolü annenin hareket etmesini, emzirmesini ve yenidoğanın bakımını üstlenmesini güçleştirebilir.','Solunumsal komplikasyonlar ve uzayan yatış erken dönemde önem taşırken kronik ağrı ve doğum sonrası depresyon daha uzun vadede kötü kontrol edilen akut ağrıyla ilişkilidir.')}
 <h3>Hasta grubu ve karşılaştırma</h3>
 ${p(13,'Öneriler planlı cerrahide nöroaksiyel anesteziyle elde edilmiş verilere dayanır.','Acil doğum gerektiren sezaryen ile genel anestezi altında yapılan sezaryen çalışma kapsamının dışındadır ve bu gruplara doğrudan genelleme yapılamaz.')}
 ${p(3,'Ana tarama 1 Ekim 2020 ile 31 Ekim 2024 arasında İngilizce yayımlanan randomize çalışmalar, sistematik derlemeler ve meta-analizleri kapsadı.','Başlangıç tarihi bir önceki taramanın son dönemiyle örtüşecek biçimde seçildi, böylece iki tarama arasında yayın kaçırma riski azaltıldı.','Önceki sürümlerde ilioinguinal/iliohipogastrik blok ayrıca değerlendirilmediği için araştırmacılar bu teknik için tarih sınırı koymadan ikinci bir tarama yaptı.')}
@@ -56,7 +61,7 @@ ${p(11,'Bir çalışmada transversus abdominis plan bloğuna 8 mg deksametazon e
 ${oneri(2,'Primer anestezi tekniğine göre seçim','Ameliyat öncesinde intratekal uzun etkili opioid olarak 50–100 µg morfin veya 300 µg diamorfin kullanın.','Primer anestezi tekniği epidural ise alternatif olarak epidural morfin 2–3 mg veya epidural diamorfin 2–3 mg kullanılabilir.')}
 ${sekil('yol','Anestezi yolunu seçin')}
 ${p(5,'Uygulama tablosu intratekal diamorfin için 300 µg’a kadar, primer teknikte epidural kateter kullanılıyorsa epidural diamorfin için 2–3 mg’a kadar doz bildirir.')}
-${p(13,'İntratekal morfin dozunu belirlerken panel analjezi süresinin yanında ağrı şiddetini ve advers etkileri birlikte değerlendirdi.','Mevcut verilerde 100 µg’ın üstüne çıkmak ağrı puanında ek düzelme sağlamazken advers etkiler artar.','İntratekal diamorfinin yerleşik dozu, etkinliği veya güvenliğiyle çelişen yeni veri saptanmadığı için önceki öneri korundu.')}
+${p(13,'İntratekal morfin dozunu belirlerken panel analjezik yararı advers etki riskine karşı tarttı.','Mevcut verilerde 100 µg’ın üstüne çıkmak ağrı puanında ek düzelme sağlamazken advers etkiler artar.','İntratekal diamorfinin yerleşik dozu, etkinliği veya güvenliğiyle çelişen yeni veri saptanmadığı için önceki öneri korundu.')}
 ${p(6,'Düzenli temel analjezi alan hastalarda 50, 150 ve 250 µg intratekal morfin karşılaştırıldığında ağrı puanları benzer bulunmuştu.','Daha yüksek dozlarla analjezi süresi uzarken kaşıntı daha sık ortaya çıktı.','Düzenli temel analjezinin verilmediği ayrı bir çalışmada 60 ve 100 µg ile ağrı puanı ve opioid tüketimi benzerdi, ancak yüksek doz grubunda kaşıntı arttı.')}
 ${p(6,'Başka bir karşılaştırmada her iki grup düzenli parasetamol ve diklofenak alırken bir gruba 150 µg intratekal morfin, diğerine belirli zamanlarda sistemik oksikodon ve tramadol verildi.','İlk 48 saatin toplam ağrı yükü benzerdi, ancak sistemik opioid grubunda sayısal ağrı puanının en az dört olduğu ataklar daha sıktı.','İntratekal morfin grubunda bulantı, kusma ve kaşıntı daha sık bildirildi.')}
 <h3>Tek epidural doz ile ameliyat sonrası infüzyon</h3>
@@ -69,7 +74,7 @@ ${p(5,'Kanıt eksikliği nedeniyle intratekal nalokson ve epidural esketamin ön
 </section>
 <section class="wrap blk ders-sec" id="lt10-bolgesel"><h2>Uzun etkili nöroaksiyel opioid verilmediyse</h2>
 ${oneri(3,'Yara analjezisi veya bölgesel blok','Uzun etkili nöroaksiyel opioid kullanılmadıysa tek doz lokal anestezik yara infiltrasyonunu veya sürekli yara infüzyonunu değerlendirin.','Alternatif olarak quadratus lumborum, transversus abdominis planı, erektör spina planı, ilioinguinal/iliohipogastrik sinirler veya transversalis fasya planı için tanımlanan bloklardan biri önerilir.')}
-${sekil('alternatif','Nöroaksiyel opioid kararından yara veya blok seçimine')}
+${sekil('alternatif','Yara analjezisinde tek doz ve sürekli uygulama')}
 ${p(7,'Bir ağ meta-analizi 114 randomize çalışmadaki yaklaşık dokuz bin hastayı bir araya getirerek lokal anestezi tekniklerini karşılaştırdı.','En üst sıradaki teknik, değerlendirilen sonuç istirahatte ağrı yerine opioid tüketimi olduğunda veya hastalar uzun etkili intratekal opioid aldığında değişiyordu.')}
 ${p(8,'Bu sıralamalara ilişkin kanıt kesinliği düşük ya da çok düşüktü.','İntratekal morfinin kullanılmadığı çalışmaları birleştiren başka bir analizde TAP bloğu birden fazla sonuçta yararlı görünüyordu, ancak araştırmaların büyük bölümünde değerlendirilen teknik de bu bloktu.','Dolayısıyla çalışma sayısındaki ağırlığı herhangi bir tekniğin diğerlerine klinik üstünlüğü olarak yorumlamak mümkün değildi.')}
 <h3>Yeni seçenekler hangi veriye dayanıyor?</h3>
@@ -103,12 +108,17 @@ ${p(14,'Kısa süreli yüksek doz steroid kullanımında yenidoğanın toplam ma
 ${p(4,'Şiddetli erken postoperatif ağrısı olan hastalarda gabapentin plaseboyla karşılaştırılırken her iki gruba da düzenli temel analjezi ve nöroaksiyel morfin verildi.','On iki haftalık izlemde ağrı puanı, opioid tüketimi ve opioidi bırakmaya kadar geçen süre açısından fark görülmedi.','Önceki verilerdeki advers etki kaygılarıyla birlikte değerlendirildiğinde bu sonuç gabapentinoidlerin kullanımını desteklemiyordu.')}
 ${p(6,'İntravenöz magnezyum içeren bir rejimle düzenli pentazosin içeren rejim karşılaştırıldığında ağrı puanları benzer, opioidsiz grupta hipotansiyon daha sıktı.','Magnezyum meta-analizinde daha düşük ağrı puanları ve opioid tüketiminde küçük azalma bulunması, panelin kullanım önerisi vermesi için yeterli değildi.','Temel analjezi veya intratekal opioid kullanılmadan intravenöz deksmedetomidin ile midazolamı karşılaştıran çalışmada ağrı ve sedasyon puanları benzerdi.')}
 ${p(6,'Melatonin meta-analizinde erken ağrı puanı daha düşük ve ilk analjezik isteğine kadar süre daha uzun olmakla birlikte kanıt kesinliği düşüktü.','Panel bu verilerle intravenöz magnezyum, deksmedetomidin, midazolam veya melatonini sezaryen sonrası analjezi amacıyla önermedi.')}
-${p(6,'İntravenöz esketamini değerlendiren altı çalışmanın dördünde asıl soru doğum sonrası depresyondu ve hiçbir protokol temel analjezi içermiyordu.','Beş çalışmada herhangi bir ölçüm zamanında ağrı puanında fark bulunmadı, birinde ise küçük bir azalma bildirildi.','Dört çalışmada esketamin alanlarda nöropsikiyatrik belirtiler daha sıktı ve iki meta-analiz de sınırlı analjezik yararla birlikte benzer advers etki kaygısını destekledi.')}
+${p(6,'İntravenöz esketamini değerlendiren altı çalışmanın dördünde asıl soru doğum sonrası depresyondu ve hiçbir protokol temel analjezi içermiyordu.','Beş çalışmada herhangi bir ölçüm zamanında ağrı puanında fark bulunmadı, birinde ise küçük bir azalma bildirildi.','Dört çalışmada esketamin alanlarda nöropsikiyatrik belirtiler daha sıktı ve iki meta-analiz de sınırlı analjezik yararla birlikte benzer advers etki kaygısını destekledi.','Panel bu nedenle intravenöz esketamini önermedi.')}
 </section>
 <section class="wrap blk ders-sec" id="lt10-cerrahi"><h2>Cerrahi yaklaşım ve ilaç dışı destek</h2>
 ${oneri(5,'İnsizyon, periton ve abdominal korse','Cerrahi yaklaşımda Joel-Cohen insizyonunu kullanın, peritonu kapatmayın ve abdominal korse uygulayın.')}
 ${oneri(6,'Tamamlayıcı analjezi','Sezaryen sonrası analjeziye ek olarak transkütan elektriksel sinir stimülasyonu (TENS) kullanmayı değerlendirin.')}
-${sekil('destek','Destek yöntemini ve dayanağını seçin')}
+<ul>
+<li>Cerrahi yaklaşım: Joel-Cohen insizyonu ve peritonun kapatılmaması. [[L12 s. 2]]</li>
+<li>Abdominal korse: 24 ve 48 saatte sıkıntıda azalma. [[L12 s. 12]]</li>
+<li>TENS: 24 saatte daha düşük ağrı puanı için orta kesinlikli kanıt. [[L12 s. 12]]</li>
+</ul>
+${sekil('destek','Abdominal korse ve TENS')}
 ${p(12,'Güncellemede insizyon seçimiyle ilgili yeni bir randomize çalışma veya sistematik derleme saptanmadı ve önceki Joel-Cohen insizyonu önerisi korundu.','Abdominal korse için iki meta-analizde de 24 ve 48 saatte hastaların hissettiği sıkıntı azaldı.','Bunlardan yalnız biri her iki ölçüm zamanında ağrı puanlarının da azaldığını gösterdi.')}
 ${p(12,'Rektus kaslarının yeniden yaklaştırılmasını inceleyen çalışmada ağrı puanı, ilk analjezik isteğine kadar süre ve toplam opioid gereksinimi değişmedi.','Uterusun dışarı alınarak onarılmasını yerinde onarımla karşılaştıran iki meta-analizden biri analjezik gereksiniminde azalma, diğeri ise gereksinim değişmeden ağrı puanında azalma bildirdi.')}
 ${p(5,'Panel analjezi amacıyla rektus kılıfının yeniden yaklaştırılmasını destekleyecek kanıt bulunmadığını belirtir.')}
@@ -154,7 +164,7 @@ ${p(12,'Yara çevresine yerleştirilen yüzde beşlik lidokain bandı, uzun etki
     sec('İntravenöz deksametazon için önerilen zaman doğum öncesidir.',false,'Önerilen zaman doğumdan sonra, doz 8–10 mg’dır.',5),
     sec('Parasetamol ameliyat öncesinde oral yoldan verilebilir.',true,'Önceden oral verilmemişse doğumdan sonra intravenöz uygulanır.',5),
     sec('NSAİİ ameliyat sonrasında yalnız kurtarma amacıyla kullanılır.',false,'Kontrendikasyon yoksa NSAİİ ve parasetamol düzenli kullanılır.',2),
-    sec('Postoperatif oral opioid kurtarma analjeziği olarak kullanılabilir.',true,'Düzenli temel analjeziye rağmen ek tedavi gerektiğinde önerilen yol oraldir.',2),
+    sec('Postoperatif oral opioid kurtarma analjeziği olarak kullanılabilir.',true,'Dördüncü öneride oral opioid gerektiğinde kurtarma amacıyla kullanılır.',2),
     sec('TENS tamamlayıcı analjezi için değerlendirilebilir.',true,'Altıncı öneri TENS’i analjezik adjuvan olarak tanımlar.',2)
   ]);
   VERI.sorular['lt10-2'] = soru(2,'Nöroaksiyel opioid ve bölgesel alternatifler',2,[

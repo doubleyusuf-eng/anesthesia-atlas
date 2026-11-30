@@ -1,0 +1,18 @@
+.lt05-oneriler {
+  list-style: none;
+  padding: 0;
+}
+.lt05-oneriler li {
+  border-inline-start: 3px solid var(--line);
+  padding: .55rem .85rem;
+  margin-block: .45rem;
+}
+.lt05-derece {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: .35rem;
+  padding: 0 .4rem;
+  margin-inline: .1rem .3rem;
+}

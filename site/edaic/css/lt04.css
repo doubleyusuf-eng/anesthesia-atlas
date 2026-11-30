@@ -1,0 +1,4 @@
+/* Güncel literatür 04 — ESICM 2023 ARDS */
+.lt04-oneri { margin-bottom: 12px; border-left: 3px solid var(--accent); padding-left: 14px; }
+.lt04-oneri h3 { margin-top: 0; font-size: .98rem; color: var(--accent); }
+.lt04-oneri p:last-child { margin-bottom: 0; }

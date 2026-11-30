@@ -1,0 +1,5 @@
+/* Güncel literatür 02 — ERC–ESICM 2025 Kardiyak Arrest Sonrası Bakım */
+.lt02-kunye { border-left: 3px solid var(--accent); }
+.lt02-fark { border-left: 3px solid var(--warn); }
+.lt02-oneri { border-left: 3px solid var(--ok); margin-bottom: 12px; }
+.lt02-oneri small { display: inline-block; font-size: .78rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
