@@ -99,7 +99,7 @@ SAYFALAR['dersler/farmakoloji/01'] = {
 <section class="wrap blk ders-sec" id="a01-ph">
 <h2>pH ve pKa: hangi biçim geçebilir?</h2>
 <p class="intro">Lipit tabakadan yalnız yüksüz fraksiyon geçebilir ve bu fraksiyonu ilacın moleküler yapısı ile ortam pH’sı belirler. [[K3 s. 6]]</p>
-<div class="viz"><div class="viz-head"><h3>Zayıf asit ile zayıf bazı aynı pH’da karşılaştırın</h3></div><div data-viz="a01_iyon"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 6]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Zayıf asit ile zayıf bazı aynı pH’da karşılaştırın</h3></div><div data-viz="a01_iyon"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Eğriler Henderson–Hasselbalch denkleminden hesaplanmıştır. [[K3 s. 6]]</p></div>
 <p>pKa, moleküllerin %50’sinin iyonize olduğu pH’dır: yüklü ve yüksüz biçimler eşit konsantrasyondadır. [[K3 s. 6]] pKa moleküler yapıya bağlıdır ve tek başına ilacın asit ya da baz olduğunu göstermez. [[K3 s. 6]]</p>
 <div class="note"><b>Henderson–Hasselbalch denklemi.</b> pH = pKa + log([proton alıcısı]/[proton vericisi]). [[K3 s. 6]] Oranı proton alan ve veren biçimlerle kurmak, pH ve pKa’dan iyonizasyonu bulmayı kolaylaştırır. [[K3 s. 6]]</div>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Molekül</th><th>Denklem ve klinik örnek</th></tr></thead><tbody>
@@ -109,7 +109,7 @@ SAYFALAR['dersler/farmakoloji/01'] = {
 <section class="wrap blk ders-sec" id="a01-lipit">
 <h2>Lipitte çözünürlük ve etki başlangıcı</h2>
 <p class="intro">Lipitte çözünürlük yalnız yüksüz biçim için tanımlanır, bu nedenle pKa’dan bağımsızdır ve tek başına etkinin ne hızla başlayacağını belirlemez. [[K3 s. 7]]</p>
-<div class="viz"><div class="viz-head"><h3>Alfentanil neden daha hızlı etki eder?</h3></div><div data-viz="a01_opioid"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel karşılaştırma. [[K3 s. 7]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Alfentanil neden daha hızlı etki eder?</h3></div><div data-viz="a01_opioid"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Eğriler iki ilacın pKa değerlerinden hesaplanmıştır. [[K3 s. 6]] [[K3 s. 7]]</p></div>
 <p>Her iki ilaç da zayıf bazdır. [[K3 s. 7]] Alfentanilin lipitte çözünürlüğü fentanilinkinden yaklaşık yedi kat düşüktür, ancak daha düşük potensi ve daha küçük dağılım hacmi başlangıçtaki plazma–etki yeri gradyanını büyütür. [[K3 s. 7]] Alfentanilin pKa’sı 6,5, fentanilinki 8,4 olduğundan fizyolojik pH’da alfentanilin zarı geçebilen fraksiyonu daha büyüktür. [[K3 s. 7]]</p>
 <p>Lipitte çözünürlük uygulama yerinden emilim hızını da etkiler. [[K3 s. 7]]</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Uygulama</th><th>Çözünürlüğün sonucu</th></tr></thead><tbody>

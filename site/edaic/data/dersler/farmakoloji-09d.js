@@ -44,7 +44,7 @@ SAYFALAR['dersler/farmakoloji/09d'] = {
 <section class="wrap blk ders-sec" id="a09d-mak">
   <h2>MAK neyi ölçer?</h2>
   <p class="intro">Minimum alveoler konsantrasyon (MAK), bir atmosfer basınçta deri insizyonuna yanıtı deneklerin %50’sinde önleyen kararlı durum alveol konsantrasyonudur. [[K3 s. 119]]</p>
-  <div class="viz"><div class="viz-head"><h3>MAK hangi yönde değişir?</h3></div><div data-viz="a09d_mak"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Bir madde seçip akut ve kronik kullanımı karşılaştırın. [[K3 s. 120]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>MAK hangi yönde değişir?</h3></div><div data-viz="a09d_mak"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. %50 çizgisiyle kesişim MAK’ı gösterir. Yatay uzaklık yalnız değişimin yönünü belirtir. [[K3 s. 119]] [[K3 s. 120]]</p></div>
   <p>Anestezilerin çoğu yaklaşık bir atmosferde verilir ve belirleyici olan ajanın parsiyel basıncıdır. [[K3 s. 119]] Bu basınçta (yaklaşık 100 kPa) ajanın yüzde konsantrasyonu ile kPa cinsinden parsiyel basıncı sayısal olarak birbirine çok yakındır. [[K3 s. 119]] Ajanlar birlikte verildiğinde MAK katkıları toplanır. [[K3 s. 119]]</p>
   <div class="cols">
     <div class="card"><h3>MAK’ı artıranlar</h3><ul class="a09d-liste">
@@ -69,7 +69,13 @@ SAYFALAR['dersler/farmakoloji/09d'] = {
 <section class="wrap blk ders-sec" id="a09d-cevre">
   <h2>Çevresel etki nasıl karşılaştırılır?</h2>
   <p class="intro">İnhalasyon ajanları alt atmosferden uzaklaşacak kızılötesi ışınımı soğurarak sera gazı etkisi gösterir. [[K3 s. 120]]</p>
-  <div class="viz"><div class="viz-head"><h3>Bir gaz ne kadar süre kalır, ne kadar ısı tutar?</h3></div><div data-viz="a09d_cevre"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Her ölçütte çubukları aynı birimde karşılaştırın. [[K3 s. 121]]</p></div>
+  <table class="tbl a09d-tablo"><caption>İnhalasyon ajanlarının çevresel ölçütleri [[K3 s. 121]]</caption>
+  <thead><tr><th scope="col">Ajan</th><th scope="col">Atmosferik ömür (yıl)</th><th scope="col">RE (W·m⁻²·ppb⁻¹)</th><th scope="col">GWP₁₀₀</th></tr></thead>
+  <tbody><tr><th scope="row">Nitröz oksit</th><td>114</td><td>0,00303</td><td>298</td></tr>
+  <tr><th scope="row">İzofluran</th><td>3,2</td><td>0,453</td><td>510</td></tr>
+  <tr><th scope="row">Sevofluran</th><td>1,1</td><td>0,351</td><td>130</td></tr>
+  <tr><th scope="row">Desfluran</th><td>14</td><td>0,469</td><td>2540</td></tr></tbody></table>
+  <div class="viz"><div class="viz-head"><h3>Salınan kütle CO₂ eşdeğerini nasıl değiştirir?</h3></div><div data-viz="a09d_cevre"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Doğrunun eğimi ajanın GWP₁₀₀ değeridir. [[K3 s. 121]]</p></div>
   <p>Önce izofluran ve desfluranı ışınımsal etkinlik bakımından karşılaştırın, sonra atmosferik ömre geçin. İki ajanın ışınımsal etkinliği yakınken desfluran atmosferde yaklaşık beş kat uzun kalır ve GWP₁₀₀’ü çok daha büyüktür. [[K3 s. 121]]</p>
   <p>İntravenöz ajanların kullanımı artsa da genel anestezi idamesinde en sık inhalasyon ajanları kullanılır. [[K3 s. 120]] Toplam etkiyi hesaplamayı güçleştiren, yaşam döngüsünün tamamını değerlendirme gereğidir. [[K3 s. 120]] Bu değerlendirme kaynakların çıkarılmasından üretime, taşımaya, klinik uygulamaya ve bertarafa kadar uzanır. [[K3 s. 120]]</p>
   <ul class="ozet">
@@ -87,7 +93,7 @@ SAYFALAR['dersler/farmakoloji/09d'] = {
 <section class="wrap blk ders-sec" id="a09d-kinetik">
   <h2>Alveolden beyne dengeye yaklaşma</h2>
   <p class="intro">Kararlı durumda alveol (P<sub>A</sub>), arter kanı (P<sub>a</sub>) ve beyin (P<sub>B</sub>) parsiyel basınçları dengelenir. [[K3 s. 121]]</p>
-  <div class="viz"><div class="viz-head"><h3>Fonksiyonel rezidüel kapasite (FRC) değişirse</h3></div><div data-viz="a09d_kinetik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. F<sub>A</sub>/F<sub>I</sub>, alveoler konsantrasyonun inspire edilen konsantrasyona oranıdır ve dengeye yaklaşırken 1’e yönelir. [[K3 s. 122]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Hangi ajan alveoler dengeye önce yaklaşır?</h3></div><div data-viz="a09d_kinetik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Şekil 9.8’deki sıralamaya göre çizilmiştir. F<sub>A</sub>/F<sub>I</sub>, alveoler konsantrasyonun inspire edilen konsantrasyona oranıdır ve dengeye yaklaşırken 1’e yönelir. [[K3 s. 122]]</p></div>
   <p>İnspire edilen gaz büyük bir FRC içinde daha fazla seyrelir ve P<sub>A</sub> daha yavaş yükselir. [[K3 s. 122]] Küçük FRC’de aynı gazı seyreltecek hacim daha küçüktür, bu yüzden anestezi daha çabuk başlar. [[K3 s. 122]]</p>
   <p>P<sub>A</sub>, P<sub>B</sub> için dolaylı bir ölçüdür. [[K3 s. 121]] Çoğu ajanda dengeye ulaşmak saatler sürebildiğinden klinikte kararlı duruma seyrek erişilir. [[K3 s. 121]]</p>
   <ul class="ozet">
@@ -103,7 +109,8 @@ SAYFALAR['dersler/farmakoloji/09d'] = {
 <section class="wrap blk ders-sec" id="a09d-metabolizma">
   <h2>Metabolizma ve açığa çıkan ürünler</h2>
   <p class="intro">Karaciğerde sitokrom P450 enzimi CYP2E1, karbon–halojen bağını parçalayarak halojen iyonlarını açığa çıkarır. [[K3 s. 123]]</p>
-  <div class="viz"><div class="viz-head"><h3>Hangi bağ daha kolay parçalanır?</h3></div><div data-viz="a09d_bag"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Ok, metabolizmanın kolaylaşma yönünü gösterir. [[K3 s. 123]]</p></div>
+  <ul><li>Metabolize edilmesi en güç bağdan en kolaya sıra: C–F, C–Cl, C–Br, C–I. [[K3 s. 123]]</li></ul>
+  <div class="viz"><div class="viz-head"><h3>CYP2E1 karbon–halojen bağını parçaladığında</h3></div><div data-viz="a09d_bag"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Enzim cebindeki bağ parçasını ve ayrılan iyonu izleyin. [[K3 s. 123]]</p></div>
   <p>Serbestleşen F⁻, Cl⁻ ve Br⁻ iyonları karaciğer veya böbrek hasarına neden olabilir. [[K3 s. 123]]</p>
   <table class="a09d-tablo"><caption>Metabolize edilen pay ve ajana özgü ürünler [[K3 s. 123]]</caption>
   <thead><tr><th scope="col">Ajan</th><th scope="col">Pay (%)</th><th scope="col">Ürünler</th></tr></thead><tbody>

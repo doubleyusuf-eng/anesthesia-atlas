@@ -65,7 +65,7 @@ SAYFALAR['dersler/farmakoloji/03a'] = {
 <p>İyonotropik reseptörde ligandın bağlanması, zarı geçen alt birimlerin biçimini değiştirip kanalı açar ve belirli iyonlara geçirgenliği artırır. [[K3 s. 27]]</p>
 <div class="viz"><div class="viz-head"><h3>Ligand, kanal ve akım</h3></div><template data-aciklama="ach">İki α birimine asetilkolin bağlandığında Na⁺ akımı hızla artar ve membran depolarize olur. [[K3 s. 27]]</template>
 <template data-aciklama="gaba">GABA bağlanınca klorüre seçici kanal açılır ve membran hiperpolarize olur. [[K3 s. 27]] Benzodiazepinler bu reseptörde Cl⁻ iletkenliğini allosterik yolla artırır. [[K3 s. 27]]</template>
-<template data-aciklama="nmda">NMDA kanalında Na⁺ ve K⁺ geçirgenlikleri eşittir, iki değerlikli Ca²⁺ için geçirgenlik özellikle yüksektir. [[K3 s. 28–29]]</template>
+<template data-aciklama="nmda">NMDA kanalında Na⁺ ve K⁺ geçirgenlikleri eşittir, iki değerlikli Ca²⁺ için geçirgenlik özellikle yüksektir. [[K3 s. 29]]</template>
 <template data-aciklama="atp">ATP’nin açtığı katyon kanalından Na⁺ ve K⁺ eşit geçirgenlikle geçer, kanal Ca²⁺ da geçirir. [[K3 s. 29]]</template>
 <div data-viz="a03a_kanal"></div><p class="viz-cap"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 27–29]]</p></div>
 <p>Açık kanalda iyonlar elektriksel ve konsantrasyon gradyanları yönünde geçer. [[K3 s. 27]] GABA, doğal bir ligandın iki reseptörde farklı mekanizmalarla etki gösterebilmesine örnektir: GABA<sub>A</sub> iyonotropik, GABA<sub>B</sub> metabotropiktir. [[K3 s. 27]]</p>

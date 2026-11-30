@@ -1,85 +1,180 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-
-  // Aynı koordinat düzeni, seçilen yolun girdisini ve sonucunu dikey bağlar.
-  function yol(S, satirlar, oklar = true) {
-    const x = S.w / 2;
-    return satirlar.map((satir, i) => {
-      const y = 8 + i * 81;
-      return (i && oklar ? S.ok([[x, y-22],[x, y-3]], {renk:'muted'}) : '')
-        + S.kutu(12,y,S.w-24,55,{yazi:satir, renk:i ? 'accent' : 'basic',
-          dolgu:i ? 'accent-soft' : 'basic-soft', lh:20});
-    }).join('');
+  const mid = { a: 'middle', c: 'b' };
+  const group = (x, y, svg) => `<g transform="translate(${x} ${y})">${svg}</g>`;
+  function path(S, d, fill, stroke, w = 2) {
+    return `<path d="${d}" fill="${S.renk(fill)}" stroke="${S.renk(stroke)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
   }
-
-  function secimli(el, baslik, soru, durumlar, oklar = true) {
+  function dot(S, x, y, r, color) {
+    return S.daire(x,y,r,{ dolgu: color, renk: color });
+  }
+  function scene(el, title, choices, draw, caption, moving = true) {
     return SEKIL.sahne(el, {
-      baslik, vb:[640,235], vbDar:[360,235],
-      secenek:{id:'durum', ad:soru, liste:Object.keys(durumlar).map(ad=>({d:ad,ad}))},
-      ciz:(S,t,p)=>yol(S,durumlar[p.durum].satirlar,oklar),
-      metin:p=>durumlar[p.durum].metin
+      baslik: title, vb: [640,220], vbDar: [360,400], hareket: moving,
+      secenek: { id:'mod', ad:title, liste:choices.map(ad => ({ ad, d:ad })) },
+      ciz: (S,t,p) => {
+        const [a,b] = draw(S,t,p.mod);
+        return S.dar ? group(30,0,a) + group(30,195,b) : group(10,9,a) + group(330,9,b);
+      },
+      metin: p => caption[p.mod]
     });
   }
 
-  VIZ.a09b_ideal = el => secimli(el,'İdeal intravenöz anestezik','Aşama',{
-    'Hazırlık':{
-      satirlar:['Suda çözünen preparat','Oda sıcaklığında uzun raf ömrü','Enjeksiyonda ağrı olmaması'],
-      metin:'Hazırlanan ajan diğer ilaçlarla etkileşmemeli, yanlışlıkla arter içine verilse bile güvenli olmalıdır. [[K3 s. 109]]'
-    },
-    'İndüksiyon':{
-      satirlar:[['Fizyolojik pH’da','çoğunlukla iyonize olmamış'], 'Lipitte yüksek çözünürlük','Hızlı etki başlangıcı'],
-      metin:'İdeal ajan subanestezik konsantrasyonda analjezi sağlamalı, dolaşım ve solunumu en az düzeyde baskılamalıdır. [[K3 s. 109]]'
-    },
-    'Derlenme':{
-      satirlar:['Uzun infüzyonda birikim yok','Hızlı derlenme',['Eksitasyon veya','uyanma fenomeni yok']],
-      metin:'Emetik etki, toksisite, histamin salınımı ve aşırı duyarlılık beklenmez, çevresel etki de en az düzeyde olmalıdır. [[K3 s. 109]]'
-    }
-  }, false);
-
-  VIZ.a09b_ortam = el => secimli(el,'Tiyopentalin ortamla değişen davranışı','Ortam',{
-    'Flakon':{satirlar:['Sodyum karbonat + su','OH⁻ oluşumu · pH 10.5','Suda çözünen enol formu'],
-      metin:'Sodyum karbonatın oluşturduğu alkali ortam %2.5’lik preparatta enol formunu destekler. [[K3 s. 110]]'},
-    'Arter':{satirlar:['%2.5 çözelti · pH 10.5','Arter kanı · pH 7.4','Keto formu ↑ · kristaller çöker'],
-      metin:'Suda az çözünen kristaller küçük damarları tıkayarak iskemiye ve ağrıya yol açar. [[K3 s. 112]]'},
-    'Ven':{satirlar:['İntravenöz enjeksiyon','Venöz kanla sürekli seyrelme','Çökelme görülmez'],
-      metin:'Damar çevresine enjeksiyon ise ağrılıdır, büyük dozun damar dışına kaçması ciddi doku nekrozu yapabilir. [[K3 s. 112]]'}
-  });
-
-  VIZ.a09b_dolasim = el => secimli(el,'İndüksiyonda dolaşım yanıtı','Ajan',{
-    'Tiyopental':{satirlar:['Atım hacmi ve kardiyak debi ↓','Sistemik vasküler direnç ↓','Kompansatuvar taşikardi olabilir'],
-      metin:'Dolaşımdaki düşüşler doza bağlıdır, hipovolemi, asidoz ve azalmış plazma protein bağlanmasında daha sık görülür. [[K3 s. 111]]'},
-    'Propofol':{satirlar:['Sistemik vasküler direnç ↓','Arter basıncı ↓','Refleks taşikardi seyrek'],
-      metin:'Sempatik aktivite ve miyokard kontraktilitesi azalır, özellikle opioidle birlikte genellikle bradikardi görülür. [[K3 s. 113]]'}
-  }, false);
-
-  VIZ.a09b_fraksiyon = el => SEKIL.adim(el,{
-    baslik:'Plazmadaki tiyopentalin payları',vb:[640,156],vbDar:[360,156],oto:false,
-    ortak:(S, i)=>{
-      const parcalar = i ? [[80,'basic'],[8,'warn'],[12,'accent']] : [[80,'basic'],[20,'accent']];
-      let x=12;
-      let svg=S.t(S.w/2,25,'Toplam plazma tiyopentali',{a:'middle',c:'b'});
-      for (const [pay, renk] of parcalar) {
-        const genislik=(S.w-24)*pay/100;
-        svg+=S.kutu(x,43,genislik,33,{renk,dolgu:renk+'-soft',r:0});
-        x+=genislik;
+  // Kesitte çift yapraklı lipit tabaka ve içinden geçen serbest ilaç.
+  function membrane(S) {
+    let svg = '';
+    for (let y=48; y<=148; y+=10) {
+      for (const side of [-1,1]) {
+        const x = 151 + side * 18;
+        for (const d of [-2,2]) {
+          svg += path(S,`M${x} ${y+d} l${-side*7} 0 l${-side*4} 2 l${-side*5} -1`,'none','basic',1.3);
+        }
+        svg += dot(S,x,y,3.3,'basic');
       }
-      const etiket=i ? ['Bağlı %80   ·   Serbest, iyonize %8','Serbest, iyonize olmayan %12'] : ['Proteine bağlı %80','Serbest %20'];
-      return svg+S.t(S.w/2,105,etiket,{a:'middle',lh:23});
-    },
-    adimlar:[
-      {ad:'Bağlanma',metin:'Toplam ilacın %80’i proteine bağlı, %20’si serbesttir. [[K3 s. 111–112]]'},
-      {ad:'İyonizasyon',metin:'pKa 7.6 iken serbest kısmın %60’ı iyonize olmamıştır, dolayısıyla toplamın %12’si hemen kullanılabilir. [[K3 s. 111–112]]'}
-    ]
+    }
+    return svg;
+  }
+  function brain(S) {
+    return path(S,'M43 125 Q26 120 31 101 Q21 85 37 72 Q36 56 55 51 Q62 32 83 38 Q99 23 118 32 Q136 20 154 31 Q180 26 193 43 Q213 44 222 62 Q247 70 242 94 Q254 116 234 129 Q218 141 182 138 L167 155 Q149 150 145 136 Q126 146 105 139 Q84 152 68 136 Q50 143 43 125Z','basic-soft','basic',2.6)
+      + path(S,'M40 88 Q66 91 61 71 Q58 57 80 53 M53 120 Q78 123 79 99 Q82 82 105 80 M91 44 Q110 51 101 65 M112 120 Q101 102 126 89 Q145 79 145 60 Q142 45 161 41 M146 132 Q147 112 177 103 Q195 97 196 78 M167 62 Q183 60 186 48 M195 123 Q217 122 226 103 M214 62 Q204 77 225 85','none','basic',2);
+  }
+  VIZ.a09b_ideal = el => scene(el,'Geçişi inceleyin',['İyonize olmayan','İyonize'],(S,t,mode)=>{
+    const passes = mode === 'İyonize olmayan';
+    let a = membrane(S) + S.t(66,31,'Kan',mid) + S.t(229,31,'Beyin dokusu',mid);
+    for (let i=0; i<5; i++) {
+      const u = (t*0.15+i/5)%1;
+      const x = passes ? 34+228*u : 38+77*Math.sin(Math.PI*u);
+      a += dot(S,x,64+i*16,5,'clin');
+      if (!passes) a += S.daire(x,64+i*16,8,{dolgu:'none',renk:'clin',w:1});
+    }
+    a += S.t(151,179,'Lipit çift tabaka',mid);
+    let b = brain(S);
+    if (passes) for (let i=0;i<7;i++) b += dot(S,72+i*21,76+17*Math.sin(i*2+t*.5),4,'clin');
+    return [a,b+S.t(144,179,passes?'Beyne hızlı geçiş':'Geçiş sınırlı',mid)];
+  },{
+    'İyonize olmayan':'İdeal ajanın fizyolojik pH’da büyük ölçüde iyonize olmaması ve lipitte çözünmesi hızlı başlangıcı destekler. [[K3 s. 109]]',
+    'İyonize':'İyonize olmayan fraksiyon lipit bariyerini aşmaya elverişlidir. [[K3 s. 109]]'
   });
 
-  VIZ.a09b_pris = el => SEKIL.adim(el,{
-    baslik:'PRIS’te miyosit hasarının gelişimi',vb:[640,235],vbDar:[360,235],oto:false,
-    ortak:(S,i)=>yol(S,['Mitokondride enerji üretimi',['Enerji gereksinimi ile','kullanımı arasında uyumsuzluk'],'Kas nekrozu'].slice(0,i+1)),
-    adimlar:[
-      {ad:'Mitokondri',metin:'Modellerde propofol miyositlerde elektron transferini, oksidatif fosforilasyonu ve mitokondriyal enerji üretimini bozar. [[K3 s. 115]]'},
-      {ad:'Enerji açığı',metin:'Bu bozulma, enerji gereksinimi ile kullanımı arasında uyumsuzluğa yol açar. [[K3 s. 115]]'},
-      {ad:'Kas hasarı',metin:'Enerji gereksinimi ile kullanımı arasındaki uyumsuzluk sonuçta kas nekrozuna yol açar. [[K3 s. 115]]'}
-    ]
+  function vial(S,t) {
+    let svg = path(S,'M110 40 H164 V55 C164 66 181 66 182 82 V146 Q182 156 172 156 H102 Q92 156 92 146 V82 C93 66 110 66 110 55Z','paper','basic',2.8)
+      + path(S,'M95 94 Q116 88 138 94 T179 94 V144 Q179 152 171 152 H103 Q95 152 95 144Z','basic-soft','basic',1.3)
+      + path(S,'M104 33 H170 V46 H104Z','basic-soft','basic')
+      + path(S,'M108 31 V26 H166 V31Z','muted','muted');
+    for (let i=0;i<14;i++) svg+=dot(S,102+(i*17)%70,103+(i*9)%40+2*Math.sin(t+i),2,'clin');
+    return svg;
+  }
+  function vessel(S,t,artery) {
+    let svg = path(S,'M16 67 C92 65 135 71 192 87 Q225 96 283 96 V127 Q229 127 189 123 C120 114 88 134 16 135Z','clin-soft','clin',2.4)
+      + path(S,'M16 75 C92 73 141 79 189 94 Q232 105 283 103 M16 127 C89 126 137 108 190 116 Q231 121 283 120','none','clin',1.3);
+    if (!artery) {
+      svg = path(S,'M16 84 Q58 83 87 84 L52 48 L74 38 L125 78 Q162 88 283 66 V142 Q207 138 148 125 Q106 116 16 121Z','basic-soft','basic',2.4)
+        + path(S,'M17 90 Q65 89 99 91 L62 50 M73 45 L119 83 Q152 97 282 73 M17 115 Q104 110 151 119 Q205 133 282 135','none','basic',1.3)
+        + S.akis([ [65,44],[103,83],[142,98],[231,103] ],t,{renk:'basic',r:2.6,n:5,hiz:.18});
+      for (let i=0;i<14;i++) {
+        const u=(i/14+t*.13)%1;
+        const x=18+263*(u*.35+u*u*.65);
+        svg+=dot(S,x,103+Math.sin(i*2.4+u)*(5+16*u),2.4,'clin');
+      }
+      return svg;
+    }
+    for(let i=0;i<15;i++) {
+      const u=(i/15+t*.13)%1;
+      svg+=dot(S,20+192*u,103+Math.sin(i*3+u*2)*9*(1-u)+u*7,2.4,'clin');
+    }
+    for(let i=0;i<8;i++) {
+      const x=205+i*4, y=104+(i%3)*4;
+      svg+=path(S,`M${x-6} ${y+3} l6 -9 l5 3 l-6 10Z`,'warn-soft','warn',1.6);
+    }
+    return svg;
+  }
+  VIZ.a09b_ortam = el => scene(el,'Damar ortamı',['Arter','Ven'],(S,t,mode)=>{
+    const artery=mode==='Arter';
+    return [S.t(139,17,'Flakon · pH 10.5',mid)+vial(S,t)+S.t(139,182,'%2.5 çözelti · enol',mid),
+      S.t(150,30,artery?'Arter kanı · pH 7.4':'Venöz kan',mid)+vessel(S,t,artery)
+      +S.t(150,175,artery?'Keto formu · kristal çökelmesi':'Sürekli seyrelme',mid)];
+  },{
+    Arter:'Alkali flakonda enol formu çözünür. [[K3 s. 110]] Arter içinde pH düşünce keto formu artar. Çöken kristaller küçük damarlara sıkışıp iskemi ve ağrıya yol açar. [[K3 s. 112]]',
+    Ven:'Venöz kan ilacı sürekli seyreltir ve çökelme görülmez. Damar çevresine enjeksiyon ağrılıdır, büyük doz doku nekrozu yapabilir. [[K3 s. 112]]'
+  });
+
+  function ventricle(S,phase) {
+    const squeeze=6*(1-Math.cos(phase*2*Math.PI));
+    return path(S,'M113 58 Q119 44 112 28 L129 24 Q142 45 135 59 L152 64 Q169 54 162 34 Q156 17 170 14 Q195 7 205 29 L193 37 Q184 19 177 28 Q185 57 175 71 Q198 106 164 153 Q151 172 128 179 Q127 149 104 126 Q78 87 96 65Z','clin-soft','clin',2.6)
+      +path(S,`M112 72 Q124 76 133 66 L151 76 L166 69 Q${190-squeeze} 111 138 ${160-squeeze} Q133 136 ${113+squeeze} 112 Q101 91 112 72Z`,'paper','clin',2)
+      +path(S,'M112 71 l9 12 l12 -16 M152 75 q7 5 14 -6 M121 84 l-2 24 M127 80 l9 36','none','clin',1.4);
+  }
+  VIZ.a09b_dolasim = el => scene(el,'İndüksiyon ajanı',['Tiyopental','Propofol'],(S,t,mode)=>{
+    const fast=mode==='Tiyopental', period=fast?.9:1.65;
+    const pts=[];
+    for(let x=15;x<=285;x+=2) {
+      const u=((x/110-t)/period%1+1)%1;
+      const amplitude=u<.14 ? u/.14 : Math.exp(-5*(u-.14))+.095*Math.exp(-Math.pow((u-.53)/.065,2));
+      pts.push([x,125-64*amplitude]);
+    }
+    return [ventricle(S,t/period%1)+S.t(146,198,'Sol ventrikül',mid),
+      S.t(150,32,'Arteriyel nabız',mid)+S.cizgi(pts,{renk:'clin',w:3})+
+      S.ok([ [16,145],[284,145] ],{renk:'muted',w:1})+S.t(277,166,'Zaman',{a:'end',c:'k'})+
+      S.t(150,192,fast?'Taşikardi gelişebilir':'Özellikle opioidle bradikardi',mid)];
+  },{
+    Tiyopental:'Atım hacmi, kardiyak debi ve sistemik vasküler direnç doza bağlı azalır. Nabızlar kompansatuvar taşikardi geliştiğinde sıklaşır. [[K3 s. 111]]',
+    Propofol:'Sistemik vasküler direnç ve arter basıncı düşer. Refleks taşikardi seyrektir, özellikle opioidle birlikte bradikardi görülebilir. [[K3 s. 113]]'
+  });
+
+  function slice(S,start,end,color) {
+    const pt = v => [150+70*Math.sin(v*2*Math.PI),94-70*Math.cos(v*2*Math.PI)].join(' ');
+    return path(S,`M150 94 L${pt(start)} A70 70 0 ${end-start>.5?1:0} 1 ${pt(end)} Z`,color,'paper',2);
+  }
+  VIZ.a09b_fraksiyon = el => scene(el,'Plazma fraksiyonu',['Bağlanma','İyonizasyon'],(S,t,mode)=>{
+    const detail=mode==='İyonizasyon';
+    let a = slice(S,0,.8,'basic')+(detail?slice(S,.8,.88,'warn')+slice(S,.88,1,'clin'):slice(S,.8,1,'clin'))+
+      S.t(150,191,'Toplam plazma tiyopentali',mid);
+    // Ortadaki büyütme, oransal halkanın içinde bağlı–serbest değişimini gösterir.
+    a += S.daire(150,94,42,{renk:'paper',dolgu:'paper'});
+    a += path(S,'M118 92 Q116 76 130 74 Q142 72 148 82 L141 88 Q138 96 148 99 L155 96 Q160 112 146 117 Q134 122 128 113 Q116 111 118 100Z','basic-soft','basic');
+    const exchange = (1-Math.cos(t*1.4))/2;
+    a += dot(S,146+29*exchange,92-8*exchange,4.5,'clin');
+    const rows=detail?[ [ 'basic','Proteine bağlı','%80'],['warn','Serbest, iyonize','%8'],['clin','Serbest, iyonize olmayan','%12']]:
+      [ ['basic','Proteine bağlı','%80'],['clin','Serbest','%20'] ];
+    let b='';
+    rows.forEach(([color,label,value],i)=>{
+      const y=55+i*43;
+      b+=dot(S,10,y-5,5,color)+S.t(24,y,label,{c:'k'})+S.t(287,y,value,{a:'end',c:'b'});
+    });
+    return [a,b];
+  },{
+    Bağlanma:'Plazmadaki tiyopentalin %80’i proteine bağlı, %20’si serbesttir. Ortadaki büyütme iki pay arasındaki dinamik dengeyi gösterir. [[K3 s. 111–112]]',
+    İyonizasyon:'pKa 7.6 iken serbest ilacın %60’ı iyonize değildir. Bu, toplam ilacın hemen kullanılabilen %12’sidir. [[K3 s. 111–112]]'
+  });
+
+  function mitochondrion(S,t,impaired) {
+    let svg=path(S,'M25 100 C18 66 53 38 92 44 C137 52 157 54 195 42 C230 31 265 46 275 77 C291 126 251 151 210 146 C163 139 148 156 108 154 C69 152 36 141 25 100Z','basic-soft','basic',3)
+      +path(S,'M34 95 Q30 58 65 54 Q77 51 76 62 L66 91 Q65 101 71 101 Q78 103 84 81 L90 61 Q94 53 106 58 L128 63 Q134 66 123 90 L117 108 Q116 117 122 118 Q130 120 139 93 L147 69 Q151 59 165 59 Q178 56 178 64 L166 95 Q163 107 170 108 Q178 109 187 83 L197 57 Q201 48 215 48 Q247 44 261 65 Q281 109 249 129 Q226 144 208 136 Q200 134 207 113 L216 87 Q218 78 212 77 Q206 75 197 97 L183 128 Q179 138 168 137 L150 140 Q141 140 147 121 Q148 113 142 115 Q137 116 130 134 Q125 147 111 144 Q63 144 47 122 Q36 112 34 95Z','paper','basic',2);
+    const route=[ [40,89],[49,70],[65,61],[71,61],[64,87],[64,98],[71,104],[79,97],[90,68],[96,59],[109,62],[125,66] ];
+    svg+=S.akis(impaired?route.slice(0,4):route,t,{renk:'accent',hiz:impaired?.07:.25,n:impaired?2:5,r:3.5});
+    if(impaired) svg+=path(S,'M68 53 l11 15 M80 53 l-12 15','none','crit',3);
+    return svg;
+  }
+  function fibers(S,injured) {
+    let svg='';
+    for(let i=0;i<4;i++) {
+      const y=60+i*21, gap=injured?12+i*2:0;
+      const band=(x,end)=>path(S,`M${x} ${y} Q${x+18} ${y-5} ${end} ${y-1} l-4 6 l5 6 Q${x+25} ${y+9} ${x} ${y+13}Z`,'clin-soft','clin',1.4);
+      svg+=gap?band(25,141-gap+i*3)+band(141+gap+i*3,274):band(25,274);
+      for(let x=35; x<267;x+=9) {
+        if(gap && Math.abs(x-141-i*3)<gap+6) continue;
+        svg+=path(S,`M${x} ${y+1} l-2 8`,'none','clin',1.5);
+      }
+    }
+    return svg;
+  }
+  VIZ.a09b_pris = el => scene(el,'Miyosit modeli',['PRIS','Karşılaştırma'],(S,t,mode)=>{
+    const impaired=mode==='PRIS';
+    return [S.t(150,22,'Mitokondri',mid)+mitochondrion(S,t,impaired)+S.t(150,183,impaired?'Elektron aktarımı aksar':'Elektron aktarımı',mid),
+      S.t(150,22,'Kas lifi',mid)+fibers(S,impaired)+S.t(150,183,impaired?'Kas nekrozu':'Miyofibril bütünlüğü',mid)];
+  },{
+    PRIS:'Modellerde propofol elektron aktarımını ve oksidatif fosforilasyonu bozar. Enerji kullanımı gereksinimi karşılayamadığında kas nekrozu gelişebilir. [[K3 s. 115]]',
+    Karşılaştırma:'Miyositte elektron aktarımı ve oksidatif fosforilasyon enerji üretimini destekler. [[K3 s. 115]]'
   });
 })();

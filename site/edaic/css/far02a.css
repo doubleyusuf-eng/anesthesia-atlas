@@ -4,3 +4,6 @@
 [id^="a02a-"] .tbl { min-width: 0; width: 100%; }
 [id^="a02a-"] .tbl th, [id^="a02a-"] .tbl td { overflow-wrap: anywhere; white-space: normal; }
 [id^="a02a-"] .tbl tbody th { width: 32%; text-align: start; }
+
+/* Kesit etiketlerinin masaüstünde sayfa başlığı kadar büyümesini önler. */
+[id^="a02a-"] .sk-svg { max-width: 570px; }

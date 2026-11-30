@@ -11,3 +11,4 @@
   .a09e-tablo td { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .5rem; align-items: baseline; }
   .a09e-etiket { display: inline; color: var(--muted); }
 }
+[data-viz^="a09e_"] .sk-svg { max-width: 550px; }

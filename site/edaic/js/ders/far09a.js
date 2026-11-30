@@ -1,121 +1,176 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const boyut = { vb: [640, 230], vbDar: [360, 230] };
   const orta = { a: 'middle', c: 'b' };
   const secenek = (ad, adlar) => ({ id: 'secim', ad, liste: adlar.map(ad => ({ d: ad, ad })) });
-  const kutu = (S, x, y, w, h, yazi, renk) =>
-    S.kutu(x, y, w, h, { yazi, renk, dolgu: renk + '-soft' });
+  const grup = (x, y, ic) => `<g transform="translate(${x} ${y})">${ic}</g>`;
+  const yol = (S, d, dolgu, kenar, w = 2) =>
+    `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(kenar)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-  const bolgeler = [
-    ['Talamus', 'Olası birincil hedef', 'İşitsel ve duyusal uyarılmış potansiyeller talamusu öne çıkarır. [[K3 s. 105]]'],
-    ['Limbik sistem', 'Bellek', 'Limbik sistem bellekle ilişkili ikincil hedeflerdendir. [[K3 s. 105]]'],
-    ['Korteks', 'Belirli alanlar', 'Korteksin belirli alanları ikincil hedefler arasındadır. [[K3 s. 105]]'],
-    ['Omurilik', 'Hareketsizlik', 'Omurilikteki etkinlik farkındalıktan çok hareketsizlikle ilişkilidir; volatil ajanlar için daha önemli bir etki yeri olabilir. [[K3 s. 105]] [[K3 s. 107]]'],
-  ];
-  VIZ.a09a_yer = el => SEKIL.sahne(el, {
-    ...boyut, baslik: 'Beyin ve omurilikteki etki yerleri', secenek: secenek('Bölge', bolgeler.map(b => b[0])),
-    metin: p => bolgeler.find(b => b[0] === p.secim)[2],
-    ciz: (S, t, p) => {
-      const x = S.w / 2 - 70;
-      let svg = S.kutu(x - 80, 9, 162, 136, { renk: 'basic', kesik: true });
-      svg += S.t(x, 34, 'Beyin', orta);
-      bolgeler.forEach(([ad, sonuc], i) => {
-        const y = i === 3 ? 166 : 41 + 33 * i;
-        const etkin = ad === p.secim;
-        svg += S.kutu(x - 73, y, 146, 29, { yazi: ad, dolgu: etkin ? 'accent-soft' : 'paper', renk: etkin ? 'accent' : 'line' });
-        if (etkin) {
-          svg += S.ok([[x + 85, y + 14], [x + 107, y + 14]], { renk: 'accent' });
-          const etiket = i === 0 ? ['Olası birincil', 'hedef'] : i === 2 ? ['Belirli', 'alanlar'] : sonuc;
-          svg += S.t(x + 165, y + (Array.isArray(etiket) ? 10 : 20), etiket, orta);
-        }
-      });
-      return svg;
-    },
-  });
+  // Fosfolipit başları suya, iki kuyruk zarın merkezine bakar.
+  function yaprak(S, en, kalinlik) {
+    let svg = '';
+    for (let x = -en; x <= en; x += 12) {
+      for (const yon of [-1, 1]) {
+        const y = yon * kalinlik;
+        const uc = yon * 3;
+        svg += yol(S, `M${x-2} ${y} Q${x-6} ${y*.52} ${x-2} ${uc} M${x+2} ${y} L${x+4} ${y*.59} l-2 ${-yon*4} L${x+5} ${uc}`, 'none', 'basic', 1.7);
+        svg += S.daire(x, y, 5, { dolgu: 'basic-soft', renk: 'basic' });
+      }
+    }
+    return svg;
+  }
 
-  VIZ.a09a_lipit = el => SEKIL.adim(el, {
-    ...boyut, baslik: 'Lipit kuramını sınayan gözlemler', oto: false,
-    adimlar: [
-      { ad: 'Korelasyon', metin: 'Yağ:gaz katsayısı yüksek ajanların MAC değeri daha düşüktür. [[K3 s. 106]]',
-        ciz: S => {
-          const x = S.w / 2 - 108;
-          return S.ok([[x, 156], [x, 36]]) + S.ok([[x, 156], [x + 216, 156]])
-            + S.t(x, 25, 'log MAC', orta) + S.t(x + 108, 190, 'log yağ:gaz partisyon katsayısı', orta)
-            + S.cizgi([[x + 19, 54], [x + 192, 139]], { renk: 'accent', w: 4 });
-        } },
-      { ad: 'Sıcaklık', metin: 'Sıcaklık 1 °C arttığında membran volatil ajanlarla benzer ölçüde kalınlaşır, ancak anestezi güçlenmek yerine zayıflar. [[K3 s. 106]]',
-        ciz: S => {
-          const x = S.w / 2;
-          return kutu(S, x - 96, 10, 192, 42, 'Sıcaklık ↑ 1 °C', 'warn')
-            + S.ok([[x, 53], [x, 77]]) + kutu(S, x - 123, 80, 246, 42, 'Membran kalınlığı ↑', 'basic')
-            + S.t(x, 164, 'Gözlenen anestezik etki', orta)
-            + S.t(x, 195, 'Zayıflar ↓', { ...orta, renk: 'warn' });
-        } },
-      { ad: 'İzomerler', metin: 'Etomidatın izomerleri lipitte eşit çözünürken anestezik özellik yalnız R formunda görülür. [[K3 s. 105]]',
-        ciz: S => {
-          const x = S.w / 2;
-          return S.t(x, 32, 'Lipitte eşit çözünürlük', orta)
-            + S.ok([[x - 6, 46], [x - 81, 75]]) + S.ok([[x + 6, 46], [x + 81, 75]])
-            + kutu(S, x - 157, 84, 150, 50, 'R(+)-etomidat', 'basic')
-            + kutu(S, x + 7, 84, 150, 50, 'S(−)-etomidat', 'clin')
-            + S.t(x - 82, 170, 'Anestezik', orta) + S.t(x + 82, 170, ['Klinik olarak', 'etkisiz'], orta);
-        } },
-    ],
-  });
-
-  const kanalAdimlari = [
-    ['GABA', 'α ile ilişkili iki agonist bölgesi', 'GABA iki agonist bölgesine bağlanır. [[K3 s. 108]]'],
-    ['Modülatörler', 'α/γ ve β bölgeleri', 'Benzodiazepinler α/γ arayüzünden, genel anestezikler β ile ilişkili bölgeden modülasyon yapar. [[K3 s. 106–108]]'],
-    ['Kanal yanıtı', 'Açık kalma süresi ↑', 'Etomidat, propofol, barbitüratlar ve halojenli volatil ajanlar kanalın açık kalma süresini uzatır. [[K3 s. 107]]'],
-    ['İyon akımı', 'Cl⁻ girişi ↑ → hiperpolarizasyon', 'Hücreye daha fazla klorür girer ve membran hiperpolarize olur. [[K3 s. 107]]'],
-  ];
-  VIZ.a09a_gaba = el => SEKIL.adim(el, {
-    ...boyut, baslik: 'GABAₐ kanalında bağlanma ve yanıt', oto: false,
-    adimlar: kanalAdimlari.map(([ad, etiket, metin], i) => ({
-      ad, metin, ciz: S => {
-        const x = S.w / 2;
-        let svg = S.daire(x, 91, 33, { renk: 'clin', dolgu: 'clin-soft' });
-        ['γ', 'α', 'β', 'α', 'β'].forEach((birim, j) => {
-          const aci = j * 2 * Math.PI / 5 - Math.PI / 2;
-          const xx = x + 58 * Math.cos(aci), yy = 91 + 58 * Math.sin(aci);
-          const etkin = (i === 0 && birim === 'α') || (i === 1 && birim === 'β');
-          svg += S.daire(xx, yy, 25, { dolgu: etkin ? 'accent-soft' : 'paper', renk: etkin ? 'accent' : 'line' })
-            + S.t(xx, yy + 6, birim, orta);
-        });
-        if (i === 1) svg += S.daire(x + 31, 51, 7, { dolgu: 'warn', renk: 'warn' });
-        svg += S.t(x, 96, 'Cl⁻', orta);
-        if (i === 3) svg += S.ok([[x - 9, 107], [x - 9, 124]], { renk: 'clin' }) + S.ok([[x + 9, 107], [x + 9, 124]], { renk: 'clin' });
-        return svg + S.t(x, 199, etiket, orta);
-      },
-    })),
-  });
-
-  const profiller = {
-    'Propofol': ['++++', '+', '0', '−'],
-    'Tiyopental': ['+++++', '++', '0', '−'],
-    'R-etomidat': ['+++++', '0', '0', '0'],
-    'S-etomidat': ['0', '0', '0', '0'],
-    'Ketamin': ['0', '0', '−', '0'],
-    'İzofluran': ['++++', '+++', '0', '−'],
-    'Nitröz oksit': ['0', '0', '−', '0'],
-    'Ksenon': ['0', '0', '−', '0'],
+  const gozlemler = {
+    Korelasyon: 'İki logaritmik eksende yağ:gaz katsayısı arttıkça MAC düşer. [[K3 s. 106]]',
+    Sıcaklık: 'Sıcaklığın 1 °C artması ve volatil ajan benzer kalınlaşma yapar. Sıcaklık artınca anestezik etki zayıflar. [[K3 s. 106]]',
+    İzomerler: 'R ve S-etomidat lipitte eşit çözünür. Yalnız R izomeri anesteziktir. [[K3 s. 105]]',
   };
-  VIZ.a09a_profil = el => SEKIL.sahne(el, {
-    ...boyut, baslik: 'Seçilen ajanın dört santral reseptördeki etkisi', secenek: secenek('Anestezik ajan', Object.keys(profiller)),
-    metin: p => {
-      const [gaba, glisin, nmda, nikotinik] = profiller[p.secim];
-      return `<b>${p.secim}</b> · GABAₐ ${gaba}, glisin ${glisin}, NMDA ${nmda}, nöronal nikotinik ${nikotinik}. [[K3 s. 107]]`;
+
+  function korelasyon(S) {
+    const sol = 58, sag = S.w - 38, alt = 190;
+    return S.ok([ [sol, alt], [sol, 22] ]) + S.ok([ [sol, alt], [sag, alt] ])
+      + S.t(26, 110, 'log MAC', { ...orta, r: -90 })
+      + S.t((sol + sag) / 2, 228, 'log yağ:gaz partisyon katsayısı', orta)
+      + S.cizgi([ [sol+20, 42], [sag-20, alt-20] ], { renk: 'clin', w: 4 })
+      + S.t(sol+25, 30, 'N₂O', { c: 'b', renk: 'clin' })
+      + S.t(sag-15, alt-76, 'Metoksifluran', { a: 'end', c: 'b', renk: 'clin' });
+  }
+
+  function lipitKarsilastir(S, isi) {
+    const en = S.dar ? 54 : 102;
+    let svg = '';
+    for (const i of [0, 1]) {
+      const x = S.w * (i ? .75 : .25);
+      const y = 119;
+      svg += S.t(x, 42, (isi ? ['Volatil ajan', 'Sıcaklık +1 °C'] : ['R(+)-etomidat', 'S(−)-etomidat'])[i], orta);
+      svg += grup(x, y, yaprak(S, en, isi ? 32 : 23));
+      if (isi) {
+        for (const yon of [-1, 1]) {
+          svg += S.cizgi([ [x-en-6, y+yon*21], [x+en+6, y+yon*21] ], { renk: 'muted', kesik: true, w: 1.4 });
+        }
+      }
+      if (!isi || i === 0) {
+        for (const dx of [-32, 0, 32]) {
+          const donus = !isi && i ? -1 : 1;
+          svg += grup(x+dx,y,`<g transform="scale(${donus} 1)">${yol(S,'M-6 4 L-5 -3 L0 -7 L6 -3 L4 2 L0 1 Z','clin','clin')}</g>`);
+        }
+      }
+      svg += S.t(x, 193, (isi ? ['Anestezik etki', 'Etki zayıflar'] : ['Anestezik', 'Klinik etki yok'])[i], orta);
+    }
+    return svg + S.t(S.w/2, 228, isi ? 'Kesikli çizgi · başlangıç kalınlığı' : 'Zarda eşit çözünürlük', { a:'middle', c:'k m' });
+  }
+
+  VIZ.a09a_lipit = el => SEKIL.sahne(el, {
+    vb:[580,250], vbDar:[360,250], baslik:'Lipit çözünürlüğü, membran ve anestezik etki',
+    secenek:secenek('Gözlem', Object.keys(gozlemler)),
+    ciz:(S,t,p) => p.secim === 'Korelasyon' ? korelasyon(S) : lipitKarsilastir(S, p.secim === 'Sıcaklık'),
+    metin:p => gozlemler[p.secim],
+  });
+
+  const kanalDurumlari = {
+    'GABA': 'GABA, α alt birimleriyle ilişkili iki bölgeye bağlanır ve klorür kanalı açılır. [[K3 s. 106–108]]',
+    'GABA + propofol': 'Propofol β ile ilişkili bölgeden kanalın açık kalma süresini uzatır. Hücreye daha fazla Cl⁻ girer ve membran hiperpolarize olur. [[K3 s. 106–108]]',
+    'Benzodiazepin bölgesi': 'α/γ arayüzünde diazepam pozitif allosterik modülasyon yapar. Flumazenil aynı bölgede antagonisttir. [[K3 s. 106]] [[K3 s. 108]]',
+  };
+
+  function pentamer(S, secim, acik) {
+    let svg = '';
+    ['β','α','β','α','γ'].forEach((ad,i) => {
+      const renk = { α:'basic', β:'clin', γ:'warn' }[ad];
+      const aci = i*72;
+      svg += `<g transform="rotate(${aci}) translate(0 ${acik ? -4 : 2})">`;
+      svg += yol(S,'M-13 -18 C-18 -26 -39 -27 -43 -46 C-44 -59 -34 -70 -20 -72 C-13 -80 7 -80 15 -73 C30 -77 45 -64 43 -51 C46 -41 34 -32 21 -30 Q13 -15 3 -16 Q-7 -12 -13 -18 Z',renk+'-soft',renk);
+      svg += yol(S,'M-32 -51 Q-27 -65 -13 -60 T12 -61 M16 -40 Q28 -39 32 -51','none',renk,1.2);
+      svg += '</g>';
+      const rad = aci*Math.PI/180;
+      svg += S.t(49*Math.sin(rad), -49*Math.cos(rad)+5, ad, orta);
+    });
+    for (const aci of [36,180]) {
+      const r = aci*Math.PI/180;
+      svg += grup(59*Math.sin(r),-59*Math.cos(r),yol(S,'M0 -6 L6 5 H-6 Z','accent','ink',1));
+    }
+    if (secim === 'GABA + propofol') svg += grup(33,49,yol(S,'M-6 -3 L0 -8 L7 -3 L5 6 L-3 7 Z','clin','ink'));
+    if (secim === 'Benzodiazepin bölgesi') svg += S.daire(-64,21,7,{dolgu:'warn',renk:'ink'});
+    return svg;
+  }
+
+  function kanalKesiti(S, t, acik) {
+    let svg = grup(-70,0,yaprak(S,24,21)) + grup(70,0,yaprak(S,24,21));
+    for (const yon of [-1,1]) {
+      const ic = acik ? 12 : 1;
+      const d = `M15 -51 C28 -64 53 -50 54 -34 C53 -18 43 -15 42 3 L44 31 Q44 47 31 44 Q22 40 20 25 L${ic} 9 Q${ic-2} 2 ${ic} -6 L18 -30 Q9 -42 15 -51 Z`;
+      svg += `<g transform="scale(${yon} 1)">${yol(S,d,'clin-soft','clin')}${yol(S,'M35 -42 Q44 -34 34 -18 T34 29','none','clin',1.4)}</g>`;
+    }
+    if (acik) svg += S.akis([ [0,-68],[0,56] ],t,{n:4,renk:'basic',hiz:.45,r:4.5});
+    svg += S.t(-15,-62,'Cl⁻',{a:'end',c:'b',renk:'basic'});
+    return svg + S.t(0,80,acik ? 'Kapı açık' : 'Kapı kapalı',orta);
+  }
+
+  VIZ.a09a_gaba = el => SEKIL.sahne(el, {
+    vb:[610,270], vbDar:[360,478], hareket:true, sure:4, baslik:'GABAₐ reseptörünün üstten ve yandan görünümü',
+    secenek:secenek('Bağlanma',Object.keys(kanalDurumlari)),
+    ciz:(S,t,p) => {
+      const acik = t % 4 < (p.secim === 'GABA + propofol' ? 3.1 : 1.5);
+      const x = S.dar ? 180 : 150;
+      const y = S.dar ? 360 : 130;
+      const kesitX = S.dar ? 180 : 450;
+      const yer = {'GABA':'▲ GABA bölgeleri','GABA + propofol':'β · propofol bölgesi','Benzodiazepin bölgesi':'α/γ · diazepam bölgesi'}[p.secim];
+      return S.t(x,25,'Üstten görünüm',orta) + grup(x,127,pentamer(S,p.secim,acik))
+        + S.t(x,228,yer,{a:'middle',c:'k b'})
+        + S.t(kesitX,y-91,'Zar kesiti',orta) + grup(kesitX,y,kanalKesiti(S,t,acik))
+        + S.t(kesitX,y+105,'Hücre içi',{a:'middle',c:'k m'});
     },
-    ciz: (S, t, p) => {
-      const x = S.w / 2;
-      let svg = S.t(x - 80, 32, 'İnhibitör', orta) + S.t(x + 80, 32, 'Eksitatör', orta);
-      ['GABAₐ', 'Glisin', 'NMDA', 'Nöronal nACh'].forEach((ad, i) => {
-        const sol = i < 2;
-        const isaret = profiller[p.secim][i];
-        svg += kutu(S, x + (sol ? -155 : 5), i % 2 ? 130 : 51, 150, 64, [ad, isaret], sol ? 'basic' : 'clin');
-      });
-      return svg;
-    },
+    metin:p => kanalDurumlari[p.secim],
+  });
+
+  VIZ.a09a_profil = el => {
+    const tablo = el.closest('section').querySelector('.a09a-profiller');
+    const profiller = new Map(Array.from(tablo.tBodies[0].rows, satir => {
+      const [ad,...isaretler] = Array.from(satir.cells,hucre => hucre.textContent);
+      return [ad,isaretler];
+    }));
+    const hedefler = ['GABAₐ','Glisin','NMDA','Nöronal nACh'];
+    return SEKIL.grafik(el,{
+      vb:[580,245], vbDar:[370,245], baslik:'Seçilen ajanın reseptöre göre etkisinin yönü ve derecesi',
+      x:{min:-3.8,max:5.7,ad:'Nörotransmiter etkisindeki değişim'}, y:{min:0,max:4,ad:''},
+      secenek:secenek('Anestezik ajan',Array.from(profiller.keys())),
+      ek:(S,p,X,Y) => {
+        let svg = S.cizgi([ [X(0),Y(0)], [X(0),Y(4)] ],{renk:'muted',w:1.5});
+        svg += S.t(X(0),Y(0)+18,'0',{a:'middle',c:'k'});
+        profiller.get(p.secim).forEach((isaret,i) => {
+          const y = Y(3.5-i);
+          svg += S.t(X(-1.35),y+5,hedefler[i],{a:'end',c:'k b'});
+          if (isaret === '0') {
+            svg += S.daire(X(0),y,5,{renk:'muted',dolgu:'paper'});
+          } else {
+            const azalma = isaret === '−';
+            const derece = azalma ? -1 : isaret.length;
+            const renk = azalma ? 'warn' : 'basic';
+            svg += S.cizgi([ [X(0),y],[X(derece),y] ],{renk,w:5});
+            for (let j=1;j<=Math.abs(derece);j++) {
+              const x = X(azalma ? -j : j);
+              svg += S.daire(x,y,8,{renk,dolgu:'paper'}) + S.t(x,y+4,azalma ? '−' : '+',{a:'middle',c:'k b',renk});
+            }
+          }
+        });
+        return svg;
+      },
+      okuma:p => p.secim+' · '+profiller.get(p.secim).map((v,i) => hedefler[i]+' '+v).join(', ')+'. [[K3 s. 107]]',
+    });
+  };
+
+  VIZ.a09a_yer = el => SEKIL.cizim(el,{
+    baslik:'Beyin ve üst servikal omuriliğin medial görünümü',
+    giris:'Bir bölge seçerek anestezik etkiyle ilişkisini inceleyin. [[K3 s. 105]] [[K3 s. 107]]',
+    gorunumler:[{
+      ad:'Medial görünüm', resim:'img/farmakoloji/09a-beyin.webp', en:1024, boy:936,
+      noktalar:[
+        {x:506,y:345,ad:'Talamus',metin:'Uyarılmış potansiyeller talamusu en olası birincil hedef olarak düşündürür. [[K3 s. 105]]'},
+        {x:482,y:188,ad:'Limbik sistem',metin:'Renkli yay limbik sistemden bir örneği gösterir. Bellekle ilişkili bu sistem ikincil hedefler arasındadır. [[K3 s. 105]]'},
+        {x:289,y:122,ad:'Serebral korteks',metin:'Korteksin belirli alanları ikincil hedeflerdir. [[K3 s. 105]]'},
+        {x:561,y:830,ad:'Omurilik',metin:'Spinal etkinlik hareketsizlikle ilişkilidir ve halojenli volatil ajanlarda daha belirgin görünür. [[K3 s. 105]] [[K3 s. 107]]'},
+      ],
+    }],
   });
 })();

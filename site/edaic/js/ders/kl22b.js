@@ -1,45 +1,81 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const boyut = { vb:[560,204], vbDar:[300,204] };
-  const ortada = {a:'middle', c:'b'};
-  function akis(S, yol) {
-    const x = S.w/2, en = Math.min(370,S.w-18);
-    return yol.map((ad,i) => {
-      const y = 5+i*70;
-      const ok = i ? S.ok([[x,y-24],[x,y-3]],{renk:'muted'}) : '';
-      const satirlar=[''];
-      for(const kelime of ad.split(' ')) {
-        const son=satirlar.length-1;
-        if(S.dar && satirlar[son] && satirlar[son].length+kelime.length>29) satirlar.push(kelime);
-        else satirlar[son]=(satirlar[son]+' '+kelime).trim();
+  const ort = {a:'middle', c:'b'};
+  function yol(S, d, ic='none', kenar='basic', w=2) {
+    return `<path d="${d}" fill="${S.renk(ic)}" stroke="${S.renk(kenar)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  function grup(x,y,icerik,olcek=1) {
+    return `<g transform="translate(${x} ${y}) scale(${olcek})">${icerik}</g>`;
+  }
+  function sahne(el,ad,baslik,yukseklik,ciz,hareket=false) {
+    const satir=KL22B_DALLAR[ad];
+    return SEKIL.sahne(el,{vb:[520,yukseklik],vbDar:[360,yukseklik],baslik,hareket,sure:8,
+      secenek:{id:'dal',ad:baslik,liste:satir.map(([ad],i)=>({ad,d:String(i)}))},
+      ciz:(S,t,p)=>ciz(S,+p.dal,t),metin:p=>satir[+p.dal][2]});
+  }
+  VIZ.kl22b_lif = el => sahne(el,'lif','Blok üst sınırları',240,(S,i)=>{
+    const x=S.w*.32, ilk=[0,2,5];
+    let svg=yol(S,'M-9 16 Q-15 64 -11 120 L-8 195 Q-5 209 0 220 Q7 207 9 193 L12 75 Q14 42 9 16Z','basic-soft');
+    for(let n=0;n<9;n++){
+      const y=34+n*20, etkin=n>=ilk[i], renk=etkin?'clin':'muted';
+      for(const yon of [-1,1]) {
+        svg+=`<g transform="scale(${yon} 1)">`+yol(S,`M9 ${y-5} Q15 ${y-4} 22 ${y+2} Q30 ${y+7} 47 ${y+9} M10 ${y+1} Q18 ${y+2} 23 ${y+6} T47 ${y+11}`,'none',renk,etkin?2.6:1.3)+'</g>';
       }
-      return ok+S.kutu(x-en/2,y,en,45,{yazi:satirlar.map(S.esc),dolgu:i===2?'clin-soft':'paper',renk:i===2?'clin':'line'});
-    }).join('');
-  }
-  function dal(el, ad, soru, ekCizim) {
-    const dallar = KL22B_DALLAR[ad];
-    return SEKIL.sahne(el,{
-      ...boyut, baslik:soru,
-      secenek:{id:'dal',ad:soru,liste:dallar.map(([ad],i)=>({ad,d:String(i)}))},
-      ciz(S,t,p) {
-        const i=Number(p.dal);
-        return ekCizim ? ekCizim(S,i) : akis(S,dallar[i][1]);
-      },
-      metin:p=>dallar[Number(p.dal)][2]
-    });
-  }
-  VIZ.kl22b_lif = el => dal(el,'lif','Hangi blok düzeyi?',(S,secili)=>{
-    const taban=172, sol=35, gen=(S.w-sol-10)/3;
-    let svg=S.ok([[18,taban],[18,30]],{renk:'muted'})+S.t(9,18,'Kraniyal');
-    ['Sempatik','Duyu','Motor'].forEach((ad,i)=>{
-      const x=sol+gen*i, y=40+40*i, etkin=secili===i;
-      svg+=S.kutu(x+gen*.24,y,gen*.52,taban-y,{renk:etkin?'clin':'line',dolgu:etkin?'clin-soft':'chip'});
-      svg+=S.t(x+gen/2,194,ad,{a:'middle',c:etkin?'b':'m'});
-    });
-    return svg;
+    }
+    svg+=yol(S,'M0 18 C-3 58 3 91 0 124 S2 182 0 203','none','basic',1);
+    return grup(x,0,svg)+ilk.map((n,k)=>{
+      const y=42+n*20, renk=i===k?'clin':'muted';
+      return S.cizgi([ [x+50,y],[x+80,y] ],{renk,kesik:i!==k})+S.t(x+86,y+5,KL22B_DALLAR.lif[k][0],{renk,c:i===k?'b':'m'});
+    }).join('')+S.t(x,237,'Sinir kökleri',ort);
   });
-  VIZ.kl22b_dolasim = el => dal(el,'dolasim','Damar yatağı veya blok düzeyi');
+  function kalp(S) {
+    return yol(S,'M-6 -21 Q-12 -35 -8 -41 L0 -42 L3 -25 Q8 -33 11 -42 L19 -39 L14 -20 C36 -14 23 15 6 31 C-2 33 -30 8 -26 -11 Q-22 -28 -6 -21Z','clin-soft','clin',2.5)
+      +yol(S,'M-15 -16 Q2 -12 8 -2 Q11 10 6 24 M8 -2 Q13 -10 22 -11','none','clin');
+  }
+  VIZ.kl22b_dolasim = el => sahne(el,'dolasim','Damar yatağı ve yüksek blok',205,(S,i,t)=>{
+    const w=S.w, gen=i===1?24:38, a=20,b=w-108,y=103;
+    const duvar=d=>`M${a} ${y-14-d} C${a+60} ${y-14-d} ${a+58} ${y-gen-d} ${(a+b)/2} ${y-gen-d} S${b-45} ${y-14-d} ${b} ${y-14-d} L${b} ${y+14+d} C${b-48} ${y+14+d} ${b-52} ${y+gen+d} ${(a+b)/2} ${y+gen+d} S${a+48} ${y+14+d} ${a} ${y+14+d}Z`;
+    let svg=yol(S,duvar(i===1?8:3),'basic-soft','basic')+yol(S,duvar(0),'paper','basic',1);
+    const n=i===1?7:15;
+    for(let k=0;k<n;k++){
+      const u=(k/n+t*(i===1?.16:.055))%1, pos=i===1?1-u:u;
+      const dy=Math.sin(k*5)*(6+(gen-11)*Math.sin(Math.PI*pos)**2);
+      svg+=grup(a+10+(b-a-20)*pos,y+dy,yol(S,'M-7 0 C-7 -5 6 -6 8 -1 S-2 6 -7 0Z M-3 0 Q0 2 4 -1','clin-soft','clin',1.3));
+    }
+    return svg+grup(w-53,y,kalp(S),1+.065*Math.cos(t*Math.PI*(i===2?1:2)))+
+      S.t(18,29,i===1?'Arteriyel dilatasyon':'Venöz kapasite artışı',{c:'b'})+
+      S.ok(i===1?[ [b,159],[a,159] ]:[ [a,159],[b,159] ],{renk:'basic'})+
+      S.t((a+b)/2,187,i===1?'Sistemik direnç ↓':'Kalbe dönüş azalır',ort)+
+      S.t(w-53,167,i===2?'Kalp hızı ↓':'Kalp',ort);
+  },true);
+  VIZ.kl22b_organ = el => sahne(el,'organ','Blok sırasında organ işlevi',205,(S,i,t)=>{
+    const faz=Math.sin(t*Math.PI), renk='basic-soft';
+    let svg,ad;
+    if(i===0) {
+      ad='Tidal solunum korunur';
+      const taban=50+faz*4;
+      svg=yol(S,`M-10 -66 C-36 -61 -57 -21 -62 ${taban} Q-39 ${taban-10} -12 ${taban-6} Q-7 25 -8 -7Z M10 -66 C41 -49 62 4 62 ${taban} Q36 ${taban-9} 18 ${taban-4} Q3 20 12 3Z`,renk)
+        +yol(S,'M-4 -77 V-39 L-33 -8 M4 -77 V-39 L33 -8 M-24 -17 L-37 -15 M22 -19 L37 -17','none','basic',4)
+        +yol(S,`M-70 63 Q-42 ${34+faz*5} 0 53 Q38 ${34+faz*5} 69 63`,'none','clin',4);
+    } else if(i===1) {
+      ad='Peristaltik dalga';
+      const d='M-67 -52 H44 C75 -52 76 -16 44 -16 H-43 C-76 -16 -75 19 -43 19 H46 C80 19 78 55 45 55 H-63';
+      svg=yol(S,d,'none','basic',21)+yol(S,d,'none',renk,16);
+      for(let k=0;k<4;k++){const x=-55+((t*22+k*24)%97);svg+=yol(S,`M${x} -61 Q${x+8} -52 ${x} -43`,'none','clin',3);}
+    } else if(i===2) {
+      ad='Mesane boşalması gecikir';
+      svg=yol(S,'M-60 -73 Q-52 -64 -45 -31 M60 -73 Q52 -64 45 -31','none','basic',5)
+        +yol(S,'M-52 -35 C-70 -61 68 -63 56 -26 Q55 6 28 20 Q9 29 6 40 V62 H-6 V40 Q-9 28 -30 19 Q-52 7 -52 -35Z',renk)
+        +yol(S,`M-47 -17 Q-21 ${-23+faz*2} 0 -17 T49 -17 Q43 4 23 14 Q5 23 0 32 Q-8 22 -25 14 Q-41 6 -47 -17Z`,'clin-soft','clin',1.4);
+    } else {
+      ad='Afferent iletim kesilir';
+      svg=yol(S,'M-85 38 Q-61 17 -32 12 T42 -12 L81 -38 M-83 53 L-60 25 M-86 17 L-61 19 M40 -12 L73 -15','none','basic',5)
+        +S.akis([ [-78,34],[-58,21],[-32,12],[-5,6] ],t,{renk:'accent',n:3})
+        +yol(S,'M-4 -12 L6 19 M3 -14 L13 17','none','clin',4);
+    }
+    return grup(S.w/2,93,svg)+S.t(S.w/2,192,ad,ort);
+  },true);
   VIZ.kl22b_konum = el => SEKIL.cizim(el,{
     baslik:'Baş aşağı eğimli masada yatan hasta',
     giris:'Baş aşağı pozisyon venöz göllenmeye karşı ototransfüzyon sağlayabilir. [[K7 s. 1803]]',
@@ -48,16 +84,104 @@
       {x:820,y:147,ad:'Alt ekstremite',metin:'Sempatik blokta venöz kapasite damarlarının genişlemesi alt ekstremitelerde ve visseral yatakta kan göllenmesine yol açar. [[K7 s. 1802]]'}
     ]}]
   });
-  VIZ.kl22b_organ = el => dal(el,'organ','Organ yanıtı');
-  VIZ.kl22b_secim = el => dal(el,'secim','Kontrendikasyon sınıfı');
-  VIZ.kl22b_oral = el => dal(el,'oral','Oral anti-Xa ajanı');
-  VIZ.kl22b_hedef = el => dal(el,'hedef','İlaç hedefi');
-  VIZ.kl22b_klirens = el => dal(el,'klirens','Kreatinin klirensi (mL/dk)');
-  VIZ.kl22b_trombosit = el => dal(el,'trombosit','Kateter sonrası tedavi');
-  VIZ.kl22b_heparin = el => dal(el,'heparin','Standart heparin rejimi');
-  VIZ.kl22b_dmah = el => dal(el,'dmah','DMAH rejimi');
-  VIZ.kl22b_uyanik = el => dal(el,'uyanik','Ponksiyon düzeyi ve hasta grubu');
-
+  VIZ.kl22b_secim = el => SEKIL.cizim(el,{
+    baslik:'Girişim öncesinde sırtın incelenmesi',
+    giris:'Muayenede orta hattı, cilt lezyonlarını ve eski cerrahi izlerini değerlendirin. [[K7 s. 1806–1807]]',
+    gorunumler:[{ad:'Arkadan',resim:'img/klinik/22b-sirt.webp',en:1024,boy:683,noktalar:[
+      {x:518,y:340,ad:'Spinöz çıkıntılar',metin:'İnspeksiyon ve palpasyon, orta hattın ve spinöz çıkıntıların seçilebilirliğini değerlendirmeye yardım eder. [[K7 s. 1806]]'},
+      {x:446,y:487,ad:'İyileşmiş skar',metin:'Planlanan giriş seviyesinde eski sırt cerrahisi tartışmalı kontrendikasyonlar arasındadır. [[K7 s. 1807]]'},
+      {x:687,y:444,ad:'Cilt lezyonu',metin:'Cilt lezyonu muayene edilir. Planlanan giriş yerinde enfeksiyon varsa nöroaksiyel blok uygulanmaz. [[K7 s. 1806]]'}
+    ]}]});
+  VIZ.kl22b_uyanik = el => SEKIL.cizim(el,{
+    baslik:'Girişim bölgesine göre uyanıklık',giris:'Bölgeyi seçerek hasta geri bildiriminin rolünü karşılaştırın. [[K7 s. 1815]]',
+    gorunumler:[{ad:'Lateral',resim:'img/klinik/22b-omurga.webp',en:1024,boy:1536,kirp:[250,0,480,1536],noktalar:[
+      {x:410,y:125,ad:'Servikal',metin:KL22B_DALLAR.uyanik[1][2]},
+      {x:502,y:525,ad:'Torasik',metin:KL22B_DALLAR.uyanik[1][2]},
+      {x:399,y:1011,ad:'Lomber',metin:KL22B_DALLAR.uyanik[0][2]},
+      {x:539,y:1360,ad:'Sakral bölge',metin:'Çocuklarda özellikle kaudal ve epidural girişimler çoğunlukla genel anestezi altında uygulanır. [[K7 s. 1815]]'}
+    ]}]});
+  // Her satır kendi başlangıç olayından ölçülür; yatay ölçek ortaktır.
+  function araliklar(S,ust,azami,isaretler,satirlar) {
+    const sol=22,sag=S.w-28, X=h=>sol+(sag-sol)*h/azami, alt=S.h-43;
+    let svg=S.t(sol,22,ust,{c:'b'});
+    for(const h of isaretler){
+      svg+=S.cizgi([ [X(h),41],[X(h),alt] ],{renk:'line',w:1,kesik:true})+S.t(X(h),alt+18,String(h),{a:'middle',c:'m'});
+    }
+    satirlar.forEach(([ad,min,max,etiket],i)=>{
+      const y=66+i*62;
+      svg+=S.t(sol,y-9,ad)+S.t(sag,y-9,etiket,{a:'end',renk:'clin',c:'b'})
+        +S.cizgi([ [sol,y+7],[X(min),y+7] ],{renk:'basic',w:4});
+      if(max>min) svg+=S.cizgi([ [X(min),y+7],[X(max),y+7] ],{renk:'clin',w:9});
+      svg+=S.daire(X(min),y+7,4.5,{dolgu:'paper',renk:'clin'});
+    });
+    return svg+S.cizgi([ [sol,alt],[sag,alt] ],{renk:'muted',w:1})+S.t(S.w/2,alt+39,'Geçen süre (saat)',ort);
+  }
+  VIZ.kl22b_oral = el => sahne(el,'oral','Oral faktör Xa inhibitörleri',266,(S,i)=>{
+    const [a,b]=[ [22,26],[26,30],[20,28],[72,72] ][i], son=i===3?5:6;
+    return araliklar(S,'Başlangıç ve bitiş olayı',72,[0,24,48,72],[
+      ['Son doz → blok',72,72,i===3?'3 gün':'72 sa'],
+      ['Çıkarma → ilk doz',son,son,son+' sa'],
+      ['Yanlışlıkla doz → çıkarma',a,b,a===b?'72 sa':a+'–'+b+' sa']
+    ]);
+  });
+  VIZ.kl22b_klirens = el => {
+    const dal=KL22B_DALLAR.klirens, sure=[72,96,120];
+    return SEKIL.grafik(el,{baslik:'Dabigatran için kesinti süresi',vb:[520,258],vbDar:[365,258],
+      x:{min:0,max:4,ad:'Kreatinin klirensi (mL/dk)'},
+      y:{min:0,max:144,ad:'Kesinti (saat)',adimlar:[0,72,96,120]},
+      secenek:{id:'dal',ad:'Klirens',liste:dal.map(([ad],i)=>({ad,d:String(i)}))},
+      ek:(S,p,X,Y)=>dal.map(([ad],i)=>{
+        const x=X(i+.5),renk=+p.dal===i?'clin':'muted';
+        let svg=S.t(x,Y(0)+20,S.esc(ad),{a:'middle',renk});
+        if(i===3) return svg+S.t(x,Y(72),['Blok','önerilmez'],{a:'middle',renk});
+        return svg+S.cizgi([ [x,Y(0)-1],[x,Y(sure[i])] ],{renk,w:5})+
+          S.daire(x,Y(sure[i]),6,{renk,dolgu:'paper'})+S.t(x,Y(sure[i])-11,String(sure[i]),{a:'middle',renk,c:'b'});
+      }).join(''),okuma:p=>dal[+p.dal][2]});
+  };
+  VIZ.kl22b_trombosit = el => sahne(el,'trombosit','Antitrombosit tedaviye dönüş',205,(S,i)=>{
+    if(i===2) return araliklar(S,'Dipiridamol',24,[0,6,12,24],[
+      ['Son doz → blok',24,24,'24 sa'],['Çıkarma → doz',6,6,'6 sa']
+    ]);
+    return araliklar(S,'Kateterin çıkarıldığı andan itibaren',6,[0,6],[
+      [i===0?'● İdame dozu':'İdame dozu',0,0,'Çıkarma anı'],
+      [i===1?'● Yükleme dozu':'Yükleme dozu',6,6,'6 sa']
+    ]);
+  });
+  VIZ.kl22b_heparin = el => sahne(el,'heparin','UFH ve girişim aralığı',205,(S,i)=>{
+    if(i!==2) return araliklar(S,i?'Ameliyatta sistemik UFH':'Subkutan UFH · 5000 ünite',6,[0,1,2,4,6],i?[
+      ['Blok → heparin',1,1,'≥1 sa']
+    ]:[['Doz → blok',4,6,'4–6 sa'],['Doz → çıkarma',4,6,'4–6 sa']]);
+    const set=yol(S,'M-28 -60 Q-30 -70 -18 -70 H15 Q26 -69 27 -57 L24 -9 Q23 -3 7 0 L4 9 H-4 L-6 0 Q-22 -2 -25 -11Z','basic-soft')+
+      yol(S,'M-19 -35 Q-8 -41 0 -36 T20 -35 L17 -11 Q0 -6 -18 -13Z','basic','basic')+
+      yol(S,'M0 9 V42 Q0 64 30 56 T72 50','none','basic',4)+yol(S,'M-9 24 L10 15 L12 21 L-8 31Z','clin-soft','clin');
+    return grup(S.w*.26,94,set)+S.t(S.w*.54,77,['İnfüzyona','ara ver'],{c:'b'})+S.t(S.w*.54,133,['Çıkarmadan önce','koagülasyonu incele']);
+  });
+  VIZ.kl22b_dmah = el => sahne(el,'dmah','DMAH doz aralıkları',205,(S,i)=>{
+    const satirlar=[
+      [ ['Blok → ilk doz',12,12,'≥12 sa'],['Çıkarma → ilk doz',4,4,'≥4 sa'] ],
+      [ ['İğne → ilk doz',12,12,'≥12 sa'],['İlk doz → ikinci doz',24,24,'≥24 sa'] ],
+      [ ['Son doz → çıkarma',12,12,'12 sa'],['Çıkarma → doz',4,4,'≥4 sa'] ]
+    ];
+    return araliklar(S,'Her aralık soldaki olayla başlar',24,[0,4,12,24],satirlar[i]);
+  });
+  VIZ.kl22b_hedef = el => sahne(el,'hedef','Pıhtılaşmada ilaç hedefleri',280,(S,i,t)=>{
+    const x=S.w*.49, sol=32, sag=S.w-30, etkin= i===0?'clin':'muted';
+    let svg=S.t(sol,30,'VII',{c:'b',renk:etkin})+S.t(sag,30,'IX',{a:'end',c:'b',renk:etkin})
+      +S.ok([ [sol+15,33],[x-30,65] ],{renk:'basic'})+S.ok([ [sag-15,33],[x+30,65] ],{renk:'basic'})
+      +S.t(x,75,'X → Xa',{...ort,renk:i===0?'clin':'ink'});
+    const addu=[['Protrombin','Trombin'],['Fibrinojen','Fibrin']];
+    for(let k=0;k<2;k++) {
+      const y=139+85*k,engelli=k===0?(i===1||i===2):(i===2||i===3);
+      const pts=[ [x,y-52],[x,y-10] ];
+      svg+=S.ok(pts,{renk:'basic'})+S.akis([ [x,y-52],[x,y-(engelli?36:12)] ],t,{renk:'basic',n:2,r:3});
+      if(engelli) svg+=yol(S,`M${x-11} ${y-33}h22`,'none','clin',5);
+      svg+=S.t(sol,y+5,addu[k][0],{c:'b',renk:k===0&&i===0?'clin':'ink'})
+        +S.ok([ [sol+92,y],[sag-68,y] ],{renk:'basic'})
+        +S.t(sag,y+5,addu[k][1],{a:'end',c:'b'});
+      if(k===0) svg+=yol(S,`M${sag-25} ${y+11} Q${sag-26} ${y+30} ${x} ${y+33}`,'none','basic');
+    }
+    return svg+S.t(S.w/2,267,i===0?'VII, IX, X ve protrombin üretimi ↓':i===1?'Xa inhibisyonu':i===2?'Xa ve trombin inhibisyonu':'Trombin inhibisyonu',ort);
+  },true);
   const dozlar = [
     ['UFH · düşük doz','4–6 saatten fazla'],['UFH · orta doz','En az 12 saat'],['UFH · yüksek doz','En az 24 saat'],
     ['DMAH · düşük doz','En az 12 saat'],['DMAH · orta doz','Belirli süre yok'],['DMAH · yüksek doz','En az 24 saat']
@@ -71,38 +195,60 @@
     if(sureDoldu) return testUygun ? dusuk : tart;
     return testUygun ? tart : kacin;
   }
+  function kararDugumu(S,x,y,soru) {
+    return yol(S,`M${x} ${y-32} l87 32 -87 32 -87 -32Z`,'basic-soft','basic')+S.t(x,y+5,soru,ort);
+  }
+  function sonucDugumu(S,x,y,sonuc) {
+    const renk=sonuc===dusuk?'ok':sonuc===tart?'warn':'crit';
+    const satir=sonuc===dusuk?['Risk muhtemelen','düşük']:sonuc===tart?['Bireysel riskleri','tart']:['Kaçınmayı','düşün'];
+    return S.kutu(x-77,y,154,52,{yazi:satir,dolgu:renk+'-soft',renk});
+  }
+  function dallanma(S,y,secili) {
+    const xs=[S.w*.25,S.w*.75],x=S.w/2;
+    return xs.map((kol,i)=>{
+      const renk=secili===null||secili===i?'basic':'muted';
+      return S.ok([ [x,y],[x,y+8],[kol,y+8],[kol,y+42] ],{renk,kesik:secili!==null&&secili!==i})+
+        S.t(kol+(i?-8:8),y+31,i?'Evet':'Hayır',{a:i?'end':'start',renk,c:'b'});
+    }).join('');
+  }
   VIZ.kl22b_soap = el => {
-    el.innerHTML = `<div class="kl22b-kontroller">
-      <label>Obstetrik doz grubu<select data-alan="grup">${dozlar.map(([ad],i)=>`<option value="${i}">${ad}</option>`).join('')}</select></label>
-      <label>Son dozdan geçen süre<select data-alan="sure"><option value="0"></option><option value="1"></option></select></label>
-      <label>Normal aPTT veya saptanamayan anti-Xa<select data-alan="test"><option value="0">Gösterilmedi</option><option value="1">Gösterildi</option></select></label>
-      </div><div class="kl22b-karar"></div>`;
-    const grup=el.querySelector('[data-alan="grup"]'), sure=el.querySelector('[data-alan="sure"]'), test=el.querySelector('[data-alan="test"]');
-    const alan=el.querySelector('.kl22b-karar');
+    el.innerHTML='<div class="kl22b-kontroller"><label>Obstetrik doz grubu<select></select></label></div><div class="kl22b-karar"></div>';
+    const sec=el.querySelector('select'),alan=el.querySelector('.kl22b-karar');
+    dozlar.forEach(([ad],i)=>sec.add(new Option(ad,i)));
     let kapat;
-    function yenile() {
+    function yenile(){
       if(kapat) kapat();
-      const i=Number(grup.value), doldu=sure.value==='1', uygun=test.value==='1';
-      const kosul=dozlar[i][1];
-      sure.options[0].textContent=i===0 ? '4–6 saatlik aralık aşılmadı' : kosul.replace('En az ','')+' dolmadı';
-      sure.options[1].textContent=i===0 ? '4–6 saatlik aralık aşıldı' : kosul+' geçti';
-      sure.closest('label').hidden=i===4;
-      test.closest('label').hidden=i>=3 || (i===0 && doldu) || (i===2 && !doldu);
-      const sonuc=karar(i,doldu,uygun);
-      let aciklama;
-      if(sonuc===belirsiz) aciklama='Orta doz DMAH için 12–24 saat aralığında belirli bir gecikmeyi destekleyen yeterli veri yoktur.';
-      else if(sonuc===dusuk) aciklama='Bu dalda, şemanın varsayımları geçerliyse nöroaksiyel girişimin riski muhtemelen düşüktür.';
-      else if(sonuc===tart) aciklama='Zor hava yolunu değerlendirin, genel anestezi ve spinal epidural hematom risklerini klinik aciliyet ve komorbiditelerle birlikte tartın.';
-      else if(i===2 && !doldu) aciklama='Yüksek doz UFH sonrasında 24 saat dolmadan riski belirleyecek veri çok azdır, artmış hematom olasılığı nedeniyle girişimden kaçınma düşünülür.';
-      else aciklama=i>=3 ? 'Spinal epidural hematom riskindeki olası artışı genel anestezinin riskiyle tartarak girişimden kaçınmayı düşünün.' : 'Spinal epidural hematom riski artmış olabilir, nöroaksiyel girişimden kaçınmayı düşünün.';
-      const zaman=i===4 ? '12–24 saat arası' : (doldu?'Süre karşılandı':'Süre karşılanmadı');
-      kapat=SEKIL.sahne(alan,{...boyut,baslik:'Seçilen obstetrik karar dalı',
-        ciz:S=>akis(S,[dozlar[i][0],zaman,sonuc]),
-        metin:()=>aciklama+(i<3?' [[K7 s. 1813–1814]]':' [[K7 s. 1814]]')
-      });
+      // Kiti yeni köke kur: önceki doz grubunun düğme dinleyicileri taşınmaz.
+      const kok=document.createElement('div');
+      alan.replaceChildren(kok);
+      const i=Number(sec.value);
+      if(i===4) {
+        kapat=SEKIL.sahne(kok,{vb:[520,155],vbDar:[360,155],baslik:'Orta doz DMAH belirsizlik aralığı',
+          ciz:S=>araliklar(S,'Orta doz DMAH',24,[0,12,24],[['Belirsiz aralık',12,24,'12–24 sa']]),
+          metin:()=> 'Bu aralıkta belirli bir gecikme önermek için veri yetersizdir. [[K7 s. 1814]]'});
+        return;
+      }
+      const kosul=i===0?'4–6 sa aşıldı mı?':(i===1||i===3?'12':'24')+' sa doldu mu?';
+      kapat=SEKIL.adim(kok,{vb:[520,345],vbDar:[360,345],oto:false,baslik:'Son dozdan geçen süre ve koagülasyon',
+        adimlar:[false,true].map((doldu,k)=>{
+          const hayir=karar(i,doldu,false), evet=karar(i,doldu,true), test=hayir!==evet;
+          return {ad:doldu?'Süre karşılandı':'Süre karşılanmadı',
+            metin:(test?'Normal aPTT veya saptanamayan anti-Xa varsa Evet dalını izleyin. Ölçüt gösterilemediyse Hayır dalını izleyin.':hayir+'.')+' [[K7 s. 1814]]',
+            ciz:S=>{
+              const x=S.w/2,kol=S.w*(doldu?.75:.25),diger=S.w-kol;
+              let svg=kararDugumu(S,x,39,kosul)+dallanma(S,71,k);
+              const digerHayir=karar(i,!doldu,false), digerEvet=karar(i,!doldu,true);
+              if(digerHayir===digerEvet) svg+=sonucDugumu(S,diger,120,digerHayir);
+              else svg+=S.t(diger,134,['Koagülasyonu','değerlendir'],{a:'middle',c:'m'});
+              if(!test) return svg+sonucDugumu(S,kol,120,hayir);
+              svg+=S.ok([ [kol,116],[kol,126],[x,126],[x,179] ],{renk:'basic'})
+                +kararDugumu(S,x,214,'Test uygun mu?')+dallanma(S,246,null)
+                +sonucDugumu(S,S.w*.25,290,hayir)+sonucDugumu(S,S.w*.75,290,evet);
+              return svg;
+            }};
+        })});
     }
-    el.addEventListener('change',yenile);
-    yenile();
-    return ()=>{el.removeEventListener('change',yenile); kapat();};
+    sec.addEventListener('change',yenile); yenile();
+    return ()=>{sec.removeEventListener('change',yenile); kapat();};
   };
 })();

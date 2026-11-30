@@ -7,3 +7,10 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.a08b-grup text {
+  font-size: 20px;
+  paint-order: stroke fill;
+  stroke: var(--paper);
+  stroke-width: 9px;
+  stroke-linejoin: round;
+}

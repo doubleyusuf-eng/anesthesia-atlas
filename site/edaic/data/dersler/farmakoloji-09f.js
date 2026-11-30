@@ -45,7 +45,8 @@ SAYFALAR['dersler/farmakoloji/09f'] = {
 <section class="wrap blk ders-sec" id="a09f-xe">
 <h2>Ksenon</h2>
 <p class="intro">Ksenonun kan:gaz partisyon katsayısı yalnız 0,14’tür. [[K3 s. 133]] Bu nedenle etkisi hem desflurandan hem de N₂O’dan daha hızlı başlar ve sonlanır. [[K3 s. 133]]</p>
-${A09F_SEKIL('a09f_ksenon', 'Solunum yavaşlarken dakika hacmi nasıl korunur?', 'Şematik/nitel akım ve ventilasyon karşılaştırması. [[K3 s. 134]]')}
+<ul class="ozet"><li><b>N₂O ile karşılaştırma.</b> Ksenonun yoğunluğu 3 kat, viskozitesi 1,5 kattır. Yüksek konsantrasyonda hava yolu direncinin artması beklenebilir, ancak klinik etkisi muhtemelen küçüktür. [[K3 s. 134]]</li></ul>
+${A09F_SEKIL('a09f_ksenon', 'Solunum yavaşlarken dakika hacmi nasıl korunur?', 'Hacim izi şematiktir. Her iki görünüm aynı süreyi gösterir. [[K3 s. 134]]')}
 <ul class="ozet">
 <li><b>Özellik ve üretim.</b> İnert, kokusuz ksenon atmosferin %0,0000087’sini oluşturur, mesleki veya çevresel tehlike taşımaz ve MAC değeri %71’dir. [[K3 s. 133]] Havanın fraksiyonel distilasyonuyla elde edilir, üretim maliyeti N₂O’nunkinin yaklaşık 2000 katıdır. [[K3 s. 134]]</li>
 <li><b>Solunum ve dolaşım.</b> Diğer inhalasyon anesteziklerinden farklı olarak solunum yavaşlarken tidal hacim artar. [[K3 s. 134]] Yüksek konsantrasyonda bile N₂O’daki gibi difüzyon hipoksisine yol açıyor görünmez. [[K3 s. 134]] Miyokard kontraktilitesi değişmez, kalp hızı hafifçe azalabilir. [[K3 s. 134]]</li>
@@ -56,7 +57,8 @@ ${A09F_SEKIL('a09f_ksenon', 'Solunum yavaşlarken dakika hacmi nasıl korunur?',
 <section class="wrap blk ders-sec" id="a09f-o2">
 <h2>Oksijen</h2>
 <p class="intro">Hipoksemiyi önlemek için verilen oksijen de diğer tedaviler gibi reçetelenmelidir. [[K3 s. 134]]</p>
-${A09F_SEKIL('a09f_oksijen', 'Depolama yerini seçin', 'Şematik depo karşılaştırması. [[K3 s. 134]]')}
+<ul class="ozet"><li><b>Tüp.</b> Oksijen, beyaz omuzlu siyah tüpte 137 bar basınçta gaz olarak depolanır. [[K3 s. 134]]</li><li><b>Vakum yalıtımlı evaporatör.</b> Açık havadaki depoda oksijen 10 bar ve −180°C’de sıvıdır. Üç ayağın ikisi menteşelidir. Üçüncü ayak tartıya bağlıdır ve içerik kadrandan okunur. [[K3 s. 134]]</li></ul>
+${A09F_SEKIL('a09f_oksijen', 'Zeolit havadaki gazları nasıl ayırır?', 'Şematik kesit. Çıkış gazında yaklaşık %97 O₂ bulunur. [[K3 s. 134]]')}
 <p>O₂ havanın fraksiyonel distilasyonuyla üretilebilir. [[K3 s. 134]] Konsantratörde ise zeolit azotu adsorbe eder ve kalan gazın yaklaşık %97’si O₂ olur. [[K3 s. 134]] Kaynama noktası −182°C, kritik sıcaklık −119°C ve kritik basınç 50 bar’dır. [[K3 s. 134]]</p>
 <div class="tbl-wrap a09f-tablo"><table class="tbl"><thead><tr><th>Ölçüm ortamı</th><th>Yöntem</th></tr></thead><tbody>
 <tr><th>Gaz karışımı</th><td>Kütle spektrometresi, paramanyetik analizör veya yakıt hücresi [[K3 s. 135]]</td></tr>
@@ -71,7 +73,7 @@ ${A09F_SEKIL('a09f_oksijen', 'Depolama yerini seçin', 'Şematik depo karşıla�
 <section class="wrap blk ders-sec" id="a09f-no">
 <h2>Nitrik oksit</h2>
 <p class="intro">Nitrik oksit sentaz (NOS), L-arjininin uç guanidino grubundaki azotlardan birini kullanarak nitrik oksit (NO) üretir. [[K3 s. 135]]</p>
-${A09F_SEKIL('a09f_no', 'Hangi NOS formu, hangi koşulda çalışır?', 'Şematik/nitel sentez karşılaştırması. [[K3 s. 135]]')}
+${A09F_SEKIL('a09f_no', 'Endotelde NO üretimi nasıl değişir?', 'Arteriyol duvarının şematik kesiti. Noktalar NO salınımını nitel olarak gösterir. [[K3 s. 135]]')}
 <div class="note plain"><b>Atlas notu.</b> Kitap konstitütif NOS’un cGMP ile uyarıldığını yazar. Doğrusu, cGMP NOS’u uyarmaz; NO’nun çözünür guanilat siklazı uyararak oluşturduğu ikinci habercidir.</div>
 <p>Eskiden endotel kaynaklı gevşetici faktör (EDRF) denen bu endojen molekül, nitrik asit üretiminin de yan ürünüdür ve nitröz oksit tüplerinde kirletici olarak bulunabilir. [[K3 s. 135]]</p>
 <ul class="ozet">
@@ -95,7 +97,8 @@ ${A09F_SEKIL('a09f_no', 'Hangi NOS formu, hangi koşulda çalışır?', 'Şemati
 <section class="wrap blk ders-sec" id="a09f-he">
 <h2>Helyum</h2>
 <p class="intro">Heliox’un düşük yoğunluğu türbülanslı akımda hızı artırır. [[K3 s. 137]]</p>
-${A09F_SEKIL('a09f_helyum', 'Oksijenle karışınca helyumun özgül ağırlığı nasıl değişir?', 'Çubuk uzunluğu özgül ağırlıkla orantılıdır. [[K3 s. 137]]')}
+<div class="tbl-wrap a09f-tablo"><table class="tbl"><caption>Havaya göre özgül ağırlık [[K3 s. 137]]</caption><thead><tr><th>He</th><th>Heliox</th><th>O₂</th><th>Hava</th></tr></thead><tbody><tr><td>0,178</td><td>0,337</td><td>1,091</td><td>1</td></tr></tbody></table></div>
+${A09F_SEKIL('a09f_helyum', 'Aynı darlıkta hava ve Heliox nasıl akar?', 'Şematik/nitel akım. Dar bölgeden geçen izleri karşılaştırın. [[K3 s. 137]]')}
 <ul class="ozet">
 <li><b>Sunum.</b> Helyum inerttir ve yanmayı desteklemez. [[K3 s. 137]] %100 He kahverengi tüpte 137 bar’da, Heliox (%79 He, %21 O₂) beyaz omuzlu kahverengi tüpte sunulur. [[K3 s. 137]]</li>
 <li><b>Dar hava yolu.</b> Tümör gibi üst hava yolu obstrüksiyonlarında Heliox solunum işini azaltır ve oksijenlenmeyi iyileştirir. [[K3 s. 137]]</li>
@@ -105,7 +108,7 @@ ${A09F_SEKIL('a09f_helyum', 'Oksijenle karışınca helyumun özgül ağırlığ
 <section class="wrap blk ders-sec" id="a09f-co2">
 <h2>Karbondioksit</h2>
 <p class="intro">PaCO₂ yükseldikçe dakika hacmi artar, ancak 10 kPa aşıldığında solunum baskılanabilir. [[K3 s. 137]]</p>
-${A09F_SEKIL('a09f_karbondioksit', 'PaCO₂ artışına iki yanıt', 'Şematik/nitel yanıtlar. [[K3 s. 137]]')}
+${A09F_SEKIL('a09f_karbondioksit', 'PaCO₂ yükselince solunum ve beyin nasıl etkilenir?', 'Şematik/nitel solunum ve beyin yanıtı. [[K3 s. 137]]')}
 <ul class="ozet">
 <li><b>Sunum.</b> CO₂ renksizdir ve yüksek konsantrasyonda keskin kokar. [[K3 s. 137]] Gri tüplerde (C tipi 450 litre, E tipi 1800 litre) 20°C’de, 51 bar’da sıvı halde depolanır. [[K3 s. 137]]</li>
 <li><b>Fiziksel özellikler.</b> Kritik sıcaklık 31°C, kritik basınç 73,8 bar’dır. [[K3 s. 137]] Kitap −78,5°C’yi kaynama noktası olarak verir. [[K3 s. 137]]</li>
@@ -121,7 +124,7 @@ ${A09F_SEKIL('a09f_karbondioksit', 'PaCO₂ artışına iki yanıt', 'Şematik/n
 <section class="wrap blk ders-sec" id="a09f-absorban">
 <h2>Karbondioksit absorbanları</h2>
 <p class="intro">Halka sisteminde absorban CO₂’yi kimyasal olarak bağlar, böylece CO₂’nin yeniden solunmasını önler. [[K3 s. 137]]</p>
-${A09F_SEKIL('a09f_absorban', 'CO₂’nin karbonunu üç basamak boyunca izleyin', 'Şematik kimyasal dönüşüm. [[K3 s. 137]]')}
+${A09F_SEKIL('a09f_absorban', 'Soluktaki CO₂ granülde hangi ürüne dönüşür?', 'Şematik kesit. Büyütmede seçilen tepkimenin karbon içeren ürünü gösterilir. [[K3 s. 137]]')}
 <p>Kitap Birleşik Krallık için başlıca sodyum hidroksit temelli soda lime’ı, ABD için potasyum hidroksit temelli baralyme’ı tanımlar. [[K3 s. 137]]</p>
 </section>
 

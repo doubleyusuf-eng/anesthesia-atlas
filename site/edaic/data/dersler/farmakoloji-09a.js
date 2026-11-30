@@ -43,14 +43,14 @@ SAYFALAR['dersler/farmakoloji/09a'] = {
 <section class="wrap blk ders-sec" id="a09a-yer">
   <h2>Farkındalık, bellek ve hareketsizlik</h2>
   <p class="intro">Genel anesteziklerin beyin ve omurilikteki etkileri bilinç kaybını, açık belleğin baskılanmasını ve nosisepsiyona verilen fizyolojik yanıttaki değişimi açıklar. [[K3 s. 105]]</p>
-  <div class="viz a09a-sekil"><div class="viz-head"><h3>Hangi bulgu hangi bölgeye işaret eder?</h3></div><div data-viz="a09a_yer"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel bölge haritası. [[K3 s. 105]] [[K3 s. 107]]</p></div>
+  <div class="viz a09a-sekil"><div class="viz-head"><h3>Beyin kesitinde ve omurilikte etki yerleri</h3></div><div data-viz="a09a_yer"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel bölge haritası. [[K3 s. 105]] [[K3 s. 107]]</p></div>
   <p>İşitsel ve duyusal uyarılmış potansiyeller en olası birincil hedef olarak talamusu düşündürür. [[K3 s. 105]] Bellekle ilişkili limbik sistem ve belirli kortikal alanlar önemli ikincil hedeflerdir. [[K3 s. 105]]</p>
   <p>Omurilikteki etki halojenli volatil ajanlarda intravenöz ajanlara göre daha belirgin görünür. [[K3 s. 105]] Buradaki etkinlik farkındalıktan çok hareketsizlikle ilişkilidir. [[K3 s. 107]]</p>
 </section>
 <section class="wrap blk ders-sec" id="a09a-lipit">
   <h2>Lipitte çözünürlük neyi açıklar?</h2>
   <p class="intro">Yirminci yüzyılın başında Meyer ve Overton, birbirlerinden bağımsız olarak, yapıları çok farklı anesteziklerde lipitte çözünürlükle potens arasında doğrusal bir ilişki saptadı. [[K3 s. 105]]</p>
-  <div class="viz a09a-sekil"><div class="viz-head"><h3>Korelasyonu iki gözlemle sınayın</h3></div><div data-viz="a09a_lipit"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel karşılaştırma. [[K3 s. 105–106]]</p></div>
+  <div class="viz a09a-sekil"><div class="viz-head"><h3>Lipit çözünürlüğü anestezik etkiyi ne ölçüde açıklar?</h3></div><div data-viz="a09a_lipit"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel karşılaştırma. Doğru, logaritmik eksenlerde ilişkinin yönünü gösterir. [[K3 s. 105–106]]</p></div>
   <p>Yağ:gaz partisyon katsayısı arttıkça MAC düşer. [[K3 s. 106]] İlişki iki logaritmik eksende doğrusal görünür. [[K3 s. 106]] Kitaptaki örnekler nitröz oksit, ksenon, desfluran, sevofluran, enfluran, izofluran, halotan ve metoksiflurandır. [[K3 s. 106]]</p>
   <p>İlk yorum, lipofilik bir ortamda özgül olmayan etkiydi. [[K3 s. 105]] Lipitçe zengin hücre membranında çift tabaka ve anüler lipitler aday bölgeler arasındadır. [[K3 s. 105–106]]</p>
   <div class="cols">
@@ -75,6 +75,16 @@ SAYFALAR['dersler/farmakoloji/09a'] = {
 <section class="wrap blk ders-sec" id="a09a-profil">
   <h2>İnhibitör ve eksitatör kanallarda ajan profilleri</h2>
   <p class="intro">Anestezikler inhibitör iletimi güçlendirerek veya eksitatör iletimi azaltarak nöronal sinyali baskılayabilir. [[K3 s. 107–108]]</p>
+  <div class="tbl-wrap"><table class="tbl a09a-profiller"><caption>Santral reseptörlerde göreli etki [[K3 s. 107]]</caption><thead><tr><th scope="col" rowspan="2">Ajan</th><th scope="colgroup" colspan="2">İnhibitör nörotransmiterler</th><th scope="colgroup" colspan="2">Eksitatör nörotransmiterler</th></tr><tr><th scope="col">GABAₐ</th><th scope="col">Glisin</th><th scope="col">NMDA</th><th scope="col">Nöronal nACh</th></tr></thead><tbody>
+    <tr><th scope="row">Propofol</th><td>++++</td><td>+</td><td>0</td><td>−</td></tr>
+    <tr><th scope="row">Tiyopental</th><td>+++++</td><td>++</td><td>0</td><td>−</td></tr>
+    <tr><th scope="row">R-etomidat</th><td>+++++</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th scope="row">S-etomidat</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th scope="row">Ketamin</th><td>0</td><td>0</td><td>−</td><td>0</td></tr>
+    <tr><th scope="row">İzofluran</th><td>++++</td><td>+++</td><td>0</td><td>−</td></tr>
+    <tr><th scope="row">Nitröz oksit</th><td>0</td><td>0</td><td>−</td><td>0</td></tr>
+    <tr><th scope="row">Ksenon</th><td>0</td><td>0</td><td>−</td><td>0</td></tr>
+  </tbody><tfoot><tr><td colspan="5">+: nörotransmiterin etkisini artırır; −: azaltır; 0: etki yok. nACh: santral nikotinik asetilkolin reseptörü. [[K3 s. 107]]</td></tr></tfoot></table></div>
   <div class="viz a09a-sekil"><div class="viz-head"><h3>Ajanı seçin, dört reseptördeki etkisini okuyun</h3></div><div data-viz="a09a_profil"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel gösterim. Artıların sayısı güçlenmenin göreli derecesini, eksi azalmayı, sıfır etki görülmediğini gösterir. [[K3 s. 107]]</p></div>
   <div class="cols">
     <div class="card"><h3>Glisin</h3><p>Omurilik ve beyin sapının başlıca inhibitör ileticisi glisin, GABAₐ’dakine benzer bir klorür kanalı üzerinden etki eder. [[K3 s. 107]] Tüm volatil anestezikler glisinin etkisini belirgin biçimde güçlendirir. [[K3 s. 107]] Bu etkide stereoseçicilik gösterilmemiştir. [[K3 s. 107]]</p></div>

@@ -6,3 +6,21 @@
 .a09a-sekil .viz-cap {
   overflow-wrap: break-word;
 }
+
+.a09a-profiller caption {
+  text-align: left;
+  font-weight: 650;
+  padding-block: .5rem;
+}
+.a09a-profiller td {
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* İşaretli yatay profilde eksen, grafiğin içindeki ortak sıfır çizgisidir. */
+[data-viz="a09a_profil"] .sk-eksen {
+  display: none;
+}
+
+.a09a-profiller tfoot td { text-align: left; white-space: normal; }
+.a09a-profiller thead th[colspan] { text-align: center; }

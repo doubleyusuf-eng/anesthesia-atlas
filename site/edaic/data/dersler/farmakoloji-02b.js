@@ -46,6 +46,11 @@ VERI.sorular['far02b-3'] = {
 <section class="wrap blk ders-sec" id="a02b-dagilim">
   <h2>İlaç hangi dokuya önce ulaşır?</h2>
   <p class="intro">Dağılımı bölgesel kan akımı ile ilacın zardan geçişini belirleyen molekül büyüklüğü, lipit çözünürlüğü, iyonizasyon ve proteine bağlanma birlikte belirler. [[K3 s. 15]]</p>
+  <ul>
+    <li>Yüksek kan akımı: beyin, akciğer, böbrek, tiroid ve adrenal bez. [[K3 s. 15]]</li>
+    <li>Orta kan akımı: kas. [[K3 s. 15]]</li>
+    <li>Çok düşük kan akımı: yağ dokusu. [[K3 s. 15]]</li>
+  </ul>
   ${sekil('perfuzyon','Kan akımına göre dağılım sırası','[[K3 s. 15–16]]')}
   <p>Şekildeki üç doku grubu, plazmadan çıkabilen ilaçların uygulamadan sonra plazma düzeylerinin neden düştüğünü açıklayan bir modeldir. [[K3 s. 15–16]]</p>
   ${tablo(['Dağılım','Sınırı ne belirler?'],[

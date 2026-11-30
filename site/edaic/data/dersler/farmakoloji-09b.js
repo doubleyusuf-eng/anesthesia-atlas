@@ -41,7 +41,11 @@ VERI.sorular = VERI.sorular || {};
 <nav class="wrap ders-nav" aria-label="Bu derste">${nav.map(([id,ad])=>`<button type="button" data-scroll="a09b-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="a09b-ajan"><h2>İdeal ajandan ne bekleriz?</h2>
 <p class="intro">İdeal ajan hızla etki etmeli, uzun infüzyonda birikmeden hızlı derlenme sağlamalıdır. [[K3 s. 109]]</p>
-${sekil('ideal','Bir ajanı hangi aşamada değerlendiriyoruz?','Şematik/nitel · İdeal ajanın özellikleri. [[K3 s. 109]]')}
+<ul class="a09b-liste">
+<li><b>Hazırlık ve uygulama.</b> Suda çözünme, oda sıcaklığında uzun raf ömrü, ağrısız enjeksiyon, diğer ajanlarla etkileşmeme ve yanlışlıkla arter içine verilse bile güvenlilik. [[K3 s. 109]]</li>
+<li><b>İndüksiyon.</b> Fizyolojik pH’da çoğunlukla iyonize olmama, lipitte yüksek çözünürlük, hızlı başlangıç, subanestezik düzeyde analjezi ve en az düzeyde dolaşım ve solunum depresyonu. [[K3 s. 109]]</li>
+<li><b>Derlenme ve güvenlilik.</b> Uzun infüzyonda birikmeden hızlı uyanma. Eksitasyon, uyanma fenomeni, emezis, toksisite, histamin salınımı veya aşırı duyarlılık beklenmez. Çevresel etki en az düzeyde olmalıdır. [[K3 s. 109]]</li></ul>
+${sekil('ideal','Hızlı başlangıç için lipit bariyeri nasıl aşılır?','Şematik/nitel · İdeal ajanın özellikleri. [[K3 s. 109]]')}
 <p>Kitap, güncel ajanları barbitürat (tiyopental) ve barbitürat olmayanlar (propofol, ketamin, etomidat) olarak ayırır. [[K3 s. 109]] GABA<sub>A</sub> reseptöründe barbitüratlar ve propofolün genel anestezik bölgesindeki etkisi için <a href="#/dersler/farmakoloji/09a">09a dersine</a> bakın. [[K3 s. 108]]</p>
 <ul class="a09b-liste">
 <li><b>Barbitüratlar.</b> 1930’larda hızlı başlayan ve görece kısa süren etkileriyle öne çıktılar. [[K3 s. 108]] Kullanıma giriş sırası heksobarbiton, tiyopental ve metoheksitondur. [[K3 s. 108]]</li>
@@ -59,15 +63,17 @@ ${sekil('ortam','Flakondan damara geçince ne değişir?','Şematik/nitel · Kon
 </section>
 <section class="wrap blk ders-sec" id="a09b-etki"><h2>İndüksiyondan sonra ne değişir?</h2>
 <p class="intro">Her iki ilaç sistemik vasküler direnci düşürür, ancak kalp hızının yanıtı farklı olabilir. [[K3 s. 111]] [[K3 s. 113]]</p>
-${sekil('dolasim','İlacı değiştirin ve kalp hızı yanıtını izleyin','Şematik/nitel · Oklar değişimin yönünü gösterir. [[K3 s. 111]] [[K3 s. 113]]')}
+${sekil('dolasim','İlacı değiştirin ve kalp hızı yanıtını izleyin','Şematik/nitel · Nabızlar arasındaki aralık kalp hızındaki değişimi gösterir. [[K3 s. 111]] [[K3 s. 113]]')}
 <h3>Tiyopental</h3><ul class="a09b-liste">
 <li><b>Kullanım.</b> İntravenöz 3–7 mg.kg⁻¹ ile indüksiyon hızlıdır, tek dozun etkisi yaklaşık 5–10 dakika sürer. [[K3 s. 111]] Eskiden kullanılan rektal yolda başlangıç yavaştır. [[K3 s. 111]]</li>
+<li><b>Dolaşım.</b> Bu azalmalar hipovolemik, asidotik ve plazma proteinine bağlanması azalmış hastalarda daha sıktır. [[K3 s. 111]]</li>
 <li><b>Beyin.</b> Serebral oksijen tüketimi, kan akımı, kan hacmi ve beyin omurilik sıvısı basıncı azalır. [[K3 s. 111]] Çok düşük dozda antianaljeziktir. [[K3 s. 111]] Bazen status epileptikusta kullanılır. [[K3 s. 111]] Sürekli infüzyonla daha kolay korunan yeterli plazma düzeyinde izoelektrik EEG, serebral oksijen gereksiniminin en düşük düzeye indiğini gösterir. [[K3 s. 111]] Bu dozlarda yeterli serebral perfüzyon için inotropik destek gerekebilir. [[K3 s. 111]]</li>
 <li><b>Solunum ve böbrek.</b> Solunum depresyonu doza bağlıdır, laringospazm ve bronkospazm gelişebilir. [[K3 s. 111]] Düşük kardiyak debi ve santral depresyona ikincil artan antidiüretik hormon salınımı idrar çıkışını azaltabilir. [[K3 s. 111]]</li>
 <li><b>Anafilaksi ve porfiri.</b> Ciddi anafilaksi yaklaşık 20000 uygulamada 1 görülür. [[K3 s. 111]] Akut krizi tetikleyebildiğinden tiyopental porfiride kesin kontrendikedir. [[K3 s. 111]] Kitap diğer olası tetikleyiciler arasında diğer barbitüratları, etomidat, halotan, kokain, lidokain, prilokain, klonidin, metoklopramid, hiyosin, diklofenak ve ranitidini sayar, bupivakaini güvenli olarak niteler. [[K3 s. 111]]</li></ul>
 <h3>Propofol</h3><ul class="a09b-liste">
 <li><b>Emülsiyon.</b> 2,6-diizopropilfenol lipitte iyi, suda güç çözündüğü için %1 veya %2 lipit–su emülsiyonu halinde sunulur. [[K3 s. 112]] Jeneriklerin yardımcı maddeleri değişse de soya fasulyesi yağı, yumurta lesitini ve gliserol ortaktır. [[K3 s. 112–113]] Orta zincirli trigliserit eklenmesinin amacı serbest propofolü ve enjeksiyon ağrısını azaltmaktır. [[K3 s. 113]] Zayıf organik asittir (pKa 11), pH 7.4’te neredeyse tümü iyonize olmamıştır. [[K3 s. 113]]</li>
 <li><b>Kullanım.</b> Genel anestezi indüksiyon dozu 1–2 mg.kg⁻¹, idame plazma konsantrasyonu 4–8 µg.ml⁻¹’dir. [[K3 s. 113]] Yoğun bakımda ventilasyon uygulanan hastaların sedasyonunda da kullanılır. [[K3 s. 113]]</li>
+<li><b>Dolaşım.</b> Sistemik vasküler direnç düşer ve arter basıncı azalır, sempatik aktivite ve miyokard kontraktilitesi de azalır. [[K3 s. 113]]</li>
 <li><b>Hava yolu.</b> Apneye varan solunum depresyonu sıktır. [[K3 s. 113]] Öksürük ve laringospazm seyrek olduğundan supraglottik hava yolu yerleştirmek için sıklıkla seçilir. [[K3 s. 113]]</li>
 <li><b>Hareketler.</b> Hastaların %10’una kadarında koreiform bileşenli distoni ve opistotonus gibi eksitatör etkiler görülebilir. [[K3 s. 113]] Olası açıklama kortikal nöbetten çok subkortikal eksitatör ve inhibitör merkezler arasındaki dengesizliktir. [[K3 s. 113]] Propofol status epileptikus kontrolünde de kullanılmıştır. [[K3 s. 113]]</li>
 <li><b>Bulantı ve ağrı.</b> İndüksiyon, idame veya ameliyat sonrası subhipnotik dozlarda antiemetik etki için kanıt sınırlıdır, olası mekanizma dopamin D₂ antagonizmasıdır. [[K3 s. 113]] Küçük vene enjeksiyon ağrısını propofolle lidokain karıştırmak veya venöz drenaj için ekstremiteyi yükseltmek azaltabilir. [[K3 s. 114]]</li>
@@ -75,7 +81,7 @@ ${sekil('dolasim','İlacı değiştirin ve kalp hızı yanıtını izleyin','Şe
 </section>
 <section class="wrap blk ders-sec" id="a09b-kinetik"><h2>Başlangıç, uyanma ve eliminasyon</h2>
 <p class="intro">Tek bolustan sonra erken uyanmayı anlamak için ilacın önce hangi dokuya ulaştığını, ardından nereye dağıldığını izleyin. [[K3 s. 112]] [[K3 s. 114]]</p>
-${sekil('fraksiyon','Tiyopentalin ne kadarı hemen kullanılabilir?','Çubuklar toplam plazma tiyopentalinin paylarını gösterir. [[K3 s. 111–112]]')}
+${sekil('fraksiyon','Tiyopentalin ne kadarı hemen kullanılabilir?','Dairenin tamamı plazmadaki toplam tiyopentali gösterir. [[K3 s. 111–112]]')}
 <p>Proteine bağlı ve serbest tiyopental dinamik dengededir. [[K3 s. 111]] Lipit çözünürlüğü ve beynin kardiyak debiden aldığı büyük pay, küçük kullanılabilir fraksiyona rağmen başlangıcı hızlandırır. [[K3 s. 111]]</p>
 <ul class="a09b-liste"><li><b>Bağlanma değişirse.</b> Kritik hastada asidoz iyonize olmayan payı artırır, azalan protein bağlanmasıyla birlikte indüksiyon için daha küçük doz gerekir. [[K3 s. 111–112]] Nonsteroid antiinflamatuvarlar bağlanma yerlerini azaltıp serbest payı artırabilir. [[K3 s. 112]]</li>
 <li><b>Tiyopentalin üç üslü düşüşü.</b> Önce iyi perfüze beyin ve karaciğere, sonra kas ve deriye dağılım olur. [[K3 s. 112]] Erken uyanma yeniden dağılımla, son düşüş hepatik oksidasyonla açıklanır. [[K3 s. 112]] Metabolitlerin çoğu inaktiftir, pentobarbital aktif istisnadır. [[K3 s. 112]] [[K3 s. 115]] İnfüzyonda hepatik enzimler doyarsa metabolizma sıfırıncı dereceye geçebilir, tek doz bile karma işlevli oksidaz sistemini (sitokrom P450) indükler. [[K3 s. 112]]</li>

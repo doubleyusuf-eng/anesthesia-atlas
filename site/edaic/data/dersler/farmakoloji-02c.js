@@ -42,7 +42,7 @@ SAYFALAR['dersler/farmakoloji/02c'] = {
 <section class="wrap blk ders-sec" id="a02c-renal">
   <h2>İlaç idrara nasıl geçer?</h2>
   <p class="intro">Glomerülde serbest ilaç süzülür, proksimal tübülde taşıyıcılar ilacı idrara aktarabilir, distalde ise ilaç geri emilebilir. [[K3 s. 21–22]]</p>
-  <div class="viz"><div class="viz-head"><h3>Distal tübülde hangi ilaç tutulur?</h3></div><div data-viz="a02c_idrar"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · İdrarın asitliğini değiştirin. [[K3 s. 22]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Distal tübülde hangi ilaç tutulur?</h3></div><div data-viz="a02c_idrar"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · İşaretli iyonu lümende, yüksüz ilacı epitelden geçerken izleyin. [[K3 s. 22]]</p></div>
   <ul class="iskelet">
     <li><b>Filtrasyon.</b> Küçük, proteine bağlanmayan, suda kolay ve lipitte az çözünen ilaçlar ultrafiltrata geçer. [[K3 s. 21]] Yalnız süzülen plazma fraksiyonundaki serbest ilaç uzaklaşır. [[K3 s. 21]] Kalan plazmada serbest ilaç konsantrasyonu süzülen fraksiyondakiyle aynıdır ve bağlanma oranı değişmez. [[K3 s. 21]]</li>
     <li><b>Sekresyon.</b> Proteine sıkı bağlanan ilaçlar az süzülür, ancak proksimal kıvrımlı tübülde aktif olarak atılabilir. [[K3 s. 21]] Taşıyıcılar enerji harcayarak çeşitli molekülleri gradyana karşı taşır. [[K3 s. 21]] Bir asidik ilaç taşıyıcı kapasitesini doldurursa başka bir asidik ilacın klirensi azalır, bazik ilaç ayrı sistemi kullanır. [[K3 s. 21–22]] Probenesid penisilin sekresyonunu engeller. [[K3 s. 22]]</li>
@@ -76,7 +76,11 @@ SAYFALAR['dersler/farmakoloji/02c'] = {
 <section class="wrap blk ders-sec" id="a02c-karaciger">
   <h2>Karaciğer hastalığında kinetik ve analjezi</h2>
   <p class="intro">Böbrek işlevindeki kreatinin klirensine benzer bir karaciğer işlev ölçütü yoktur. [[K3 s. 23]]</p>
-  <div class="viz"><div class="viz-head"><h3>Test hangi işlevi gösterir?</h3></div><div data-viz="a02c_test"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Test grubunu seçin. [[K3 s. 23]]</p></div>
+  <table class="tbl"><thead><tr><th>Gösterge</th><th>Yansıttığı süreç</th></tr></thead><tbody>
+    <tr><td>INR veya protrombin zamanı, albümin</td><td>Karaciğerin protein sentezi [[K3 s. 23]]</td></tr>
+    <tr><td>Transaminaz yüksekliği</td><td>Hepatositte inflamatuvar hasar [[K3 s. 23]]</td></tr>
+  </tbody></table>
+  <div class="viz"><div class="viz-head"><h3>Hepatositten kana ne geçer?</h3></div><div data-viz="a02c_test"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Test grubunu seçin. [[K3 s. 23]]</p></div>
   <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Değişiklik</th><th>İlaç kinetiğine etkisi</th></tr></thead><tbody>
     <tr><td>Protein sentezi azalır</td><td>Plazma protein düzeyi ve ilacın proteine bağlanması azalır. [[K3 s. 23]]</td></tr>
     <tr><td>Faz I ve II reaksiyonları etkilenir</td><td>İlaç metabolizması azalır. [[K3 s. 23]]</td></tr>
@@ -91,7 +95,7 @@ SAYFALAR['dersler/farmakoloji/02c'] = {
 <section class="wrap blk ders-sec" id="a02c-yas">
   <h2>Yenidoğan, süt çocuğu ve yaşlı</h2>
   <p class="intro">Yenidoğan ve küçük bebekte anatomik ve fizyolojik farklar hem nicel hem niteldir, yaşlıda ise vücut bileşimi ve organ işlevlerindeki değişimler kinetiği etkiler. [[K3 s. 23–24]]</p>
-  <div class="viz"><div class="viz-head"><h3>Yaşla birlikte renal klirens</h3></div><div data-viz="a02c_yas"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Dönemi seçerek klirensin neden değiştiğini okuyun. [[K3 s. 24]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Yaşla birlikte renal klirens</h3></div><div data-viz="a02c_yas"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Yenidoğan için erişkin düzeyine göre sınır, yaşlı için değişimin yönü gösterilmiştir. [[K3 s. 24]]</p></div>
   <div class="cols">
   <div class="card"><h3>Yenidoğan ve küçük bebek</h3><ul>
     <li><b>Su.</b> Toplam su oranı ve suyun ekstraselüler payı yüksektir, doğumu izleyen saatler ve günlerde diürezle hacim azalır. [[K3 s. 23–24]]</li>

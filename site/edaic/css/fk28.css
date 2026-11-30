@@ -16,3 +16,6 @@
 [id^="fk28-"] .viz { margin-block: 1rem; }
 [id^="fk28-"] .sk-svg .sk-t { font-size: 16px; }
 [id^="fk28-"] .sk-svg .sk-k { font-size: 14px; }
+#fk28-simge .fk28-formul .sk-t { font-size: 22px; }
+#fk28-simge .fk28-formul .sk-t:first-child { font: 36px Georgia, serif; }
+#fk28-onek .sk-svg .sk-b { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }

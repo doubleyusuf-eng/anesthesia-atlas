@@ -43,7 +43,7 @@ SAYFALAR['dersler/farmakoloji/10b'] = {
 <section class="wrap blk ders-sec" id="a10b-kodein">
 <h2>Kodein ve dihidrokodein</h2>
 <p class="intro">Aynı kodein dozu, CYP2D6 etkinliğine göre az analjezi sağlayabilir veya morfine bağlı yan etkileri artırabilir. [[K3 s. 146]]</p>
-<div class="viz"><div class="viz-head"><h3>Kodeinden ne kadar morfin oluşur?</h3></div><div data-viz="a10b_kodein"></div><p class="viz-cap" aria-live="polite">CYP2D6 indüklenemez ve genetik polimorfizm gösterir. [[K3 s. 146]] Yavaş metabolize edenlerin oranı Birleşik Krallık’ta %9, Hong Kong’daki Çinli nüfusta %30 olarak tahmin edilir. [[K3 s. 146]]</p><p class="viz-foot">Şematik/nitel karşılaştırma. [[K3 s. 146]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Kodeinden ne kadar morfin oluşur?</h3></div><div data-viz="a10b_kodein"></div><p class="viz-cap" aria-live="polite">CYP2D6 indüklenemez ve genetik polimorfizm gösterir. [[K3 s. 146]] Yavaş metabolize edenlerin oranı Birleşik Krallık’ta %9, Hong Kong’daki Çinli nüfusta %30 olarak tahmin edilir. [[K3 s. 146]]</p><p class="viz-foot">Şekil 10.3’ün kodein kolu. Parçacık akışı nitel, yüzdeler metabolizma yollarının payıdır. [[K3 s. 146]]</p></div>
 <p>Morfin, kodeinin tanımlanan metabolitleri içinde µ reseptöründe anlamlı etkinlik gösteren tek üründür. [[K3 s. 146]] Bu nedenle kodeinin yalnızca bir ön ilaç olabileceği ileri sürülmüştür. [[K3 s. 146]]</p>
 <ul class="ozet">
 <li><b>Kodein (3-metilmorfin).</b> Potensi morfinin onda biridir ve şiddetli ağrıya uygun değildir. [[K3 s. 146]] Analjezi dışında öksürük, ishal ve anksiyetede, ayrıca hipnotik olarak kullanılır. [[K3 s. 146]]</li>
@@ -55,7 +55,7 @@ SAYFALAR['dersler/farmakoloji/10b'] = {
 <section class="wrap blk ders-sec" id="a10b-anestezi">
 <h2>Fentanil, alfentanil ve remifentanil</h2>
 <p class="intro">Bu üç sentetik fenilpiperidin µ agonistidir, ancak infüzyon uzadığında etki süreleri farklı davranır. [[K3 s. 147–149]]</p>
-<div class="viz"><div class="viz-head"><h3>İnfüzyon kesilince etkiyi ne belirler?</h3></div><div data-viz="a10b_infuzyon"></div><p class="viz-cap" aria-live="polite">Fentanilin küçük intravenöz dozundan sonra kısa etki süresini yalnız dağılım belirler. [[K3 s. 147]]</p><p class="viz-foot">Şematik/nitel karşılaştırma. [[K3 s. 147–149]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Bolus ve infüzyondan sonra etkiyi ne belirler?</h3></div><div data-viz="a10b_infuzyon"></div><p class="viz-cap" aria-live="polite">Fentanilin küçük intravenöz dozundan sonra kısa etki süresini yalnız dağılım belirler. [[K3 s. 147]]</p><p class="viz-foot">Şematik karşılaştırma. Damar içindeki işaretler ilacı, alttaki hücreler dokuyu gösterir. [[K3 s. 147–149]]</p></div>
 <p>Etkinin başlama hızını karşılaştırırken lipit çözünürlüğüyle birlikte membranı geçebilen noniyonize fraksiyonu da okuyun. [[K3 s. 148]]</p>
 <div class="tbl-wrap"><table class="tbl"><caption>Fentanil ve alfentanilin eşpotent dozlarda karşılaştırılması</caption><thead><tr><th scope="col">Özellik</th><th scope="col">Fentanil</th><th scope="col">Alfentanil</th></tr></thead><tbody>
 <tr><th scope="row">pKa [[K3 s. 148]]</th><td>8.4</td><td>6.5</td></tr>
@@ -97,7 +97,7 @@ SAYFALAR['dersler/farmakoloji/10b'] = {
 <section class="wrap blk ders-sec" id="a10b-petidin">
 <h2>Petidin ve metadon</h2>
 <p class="intro">Petidinin etkisi 120–150 dakika sürerken aktif metaboliti norpetidinin eliminasyon yarı ömrü 14–21 saattir. [[K3 s. 150–151]]</p>
-<div class="viz"><div class="viz-head"><h3>Norpetidin nerede birikir?</h3></div><div data-viz="a10b_birikim"></div><p class="viz-cap" aria-live="polite">Doğum eyleminde sık kullanılan lipofilik petidin fetüse önemli miktarda geçer. [[K3 s. 150]] Fetal norpetidin, annenin ilk intramüsküler dozundan yaklaşık 4 saat sonra doruğa ulaşır. [[K3 s. 150]] Düşük fetal klirens iki ilacın da yarı ömrünü üç katına çıkarır. [[K3 s. 150]]</p><p class="viz-foot">Şematik/nitel birikim yolları. [[K3 s. 150]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Norpetidin nerede birikir?</h3></div><div data-viz="a10b_birikim"></div><p class="viz-cap" aria-live="polite">Doğum eyleminde sık kullanılan lipofilik petidin fetüse önemli miktarda geçer. [[K3 s. 150]] Fetal norpetidin, annenin ilk intramüsküler dozundan yaklaşık 4 saat sonra doruğa ulaşır. [[K3 s. 150]] Düşük fetal klirens iki ilacın da yarı ömrünü üç katına çıkarır. [[K3 s. 150]]</p><p class="viz-foot">Şematik kesit. Yuvarlatılmış işaret petidini, baklava biçimi norpetidini gösterir. [[K3 s. 150]]</p></div>
 <p>Metadonda ise uzun plazma yarı ömrü ana ilaca aittir, karaciğerde oluşan metabolitler inaktiftir. [[K3 s. 151]]</p>
 <div class="cols"><article class="card"><h3>Petidin</h3><ul>
 <li>İlk olarak antikolinerjik amaçla tasarlanan bu sentetik fenilpiperidinin analjezik etkisi sonradan gösterilmiştir. [[K3 s. 150]]</li>
@@ -118,7 +118,8 @@ SAYFALAR['dersler/farmakoloji/10b'] = {
 <section class="wrap blk ders-sec" id="a10b-tramadol">
 <h2>Tramadol ve tapentadol</h2>
 <p class="intro">Her iki ilaç µ agonizmasını noradrenalin geri alımının inhibisyonuyla birleştirir, serotonin üzerindeki etkileri farklıdır. [[K3 s. 151–152]]</p>
-<div class="viz"><div class="viz-head"><h3>Analjeziye hangi yollar katılır?</h3></div><div data-viz="a10b_ikiliyol"></div><p class="viz-cap" aria-live="polite">Tramadol opioid reseptörlerini uyarırken noradrenalin ile 5-HT geri alımını azaltır ve presinaptik 5-HT salımını artırır. [[K3 s. 151]]</p><p class="viz-foot">Şematik/nitel mekanizma karşılaştırması. [[K3 s. 151–152]]</p></div>
+<div class="tbl-wrap"><table class="tbl"><caption>Opioid ve monoamin etkileri</caption><thead><tr><th scope="col">İlaç</th><th scope="col">Opioid etkisi</th><th scope="col">Monoamin etkisi</th></tr></thead><tbody><tr><th scope="row">Tramadol</th><td>Tüm opioid reseptörlerinde, özellikle µ’de agonist</td><td>Noradrenalin ve 5-HT geri alımı azalır, 5-HT salımı artar. [[K3 s. 151]]</td></tr><tr><th scope="row">Tapentadol</th><td>µ agonisti</td><td>Noradrenalin geri alımı azalır. 5-HT geri alımına etkisi zayıftır. [[K3 s. 152]]</td></tr></tbody></table></div>
+<div class="viz"><div class="viz-head"><h3>Analjeziye hangi yollar katılır?</h3></div><div data-viz="a10b_ikiliyol"></div><p class="viz-cap" aria-live="polite">Tramadol opioid reseptörlerini uyarırken noradrenalin ile 5-HT geri alımını azaltır ve presinaptik 5-HT salımını artırır. [[K3 s. 151]]</p><p class="viz-foot">Şematik sinaps. Yukarı ok geri alımı, enine çizgi inhibisyonu, aşağı ok 5-HT salımındaki artışı gösterir. [[K3 s. 151–152]]</p></div>
 <p>Tramadolde omuriliğin inen inhibitör yolları da analjeziye katılır. [[K3 s. 151]] Tapentadolün serotonerjik antidepresanlarla birlikte kullanımında serotonin sendromu bildirilmiştir. [[K3 s. 152]]</p>
 <div class="a10b-karsilastir"><article class="card"><h3>Tramadol</h3><ul>
 <li><b>Yapı ve potens.</b> Rasemik sikloheksanol türevinin enantiyomerleri özgül etkiler gösterir, analjezik potensi morfinin 1/5–1/10’u kadardır. [[K3 s. 151]]</li>
@@ -136,7 +137,8 @@ SAYFALAR['dersler/farmakoloji/10b'] = {
 <section class="wrap blk ders-sec" id="a10b-antagonist">
 <h2>Nalokson ve parsiyel agonistler</h2>
 <p class="intro">Saf antagonist nalokson µ, κ ve δ reseptörlerindeki opioid etkilerini geri döndürür, en yüksek afinitesi µ reseptörünedir. [[K3 s. 152]]</p>
-<div class="viz"><div class="viz-head"><h3>Hangi reseptörde agonist, hangisinde antagonist?</h3></div><div data-viz="a10b_reseptor"></div><p class="viz-cap" aria-live="polite">Nalokson saf antagonisttir ve en yüksek afinitesi µ reseptörünedir. [[K3 s. 152]]</p><p class="viz-foot">Şematik/nitel reseptör profilleri. [[K3 s. 152–153]]</p></div>
+<div class="tbl-wrap"><table class="tbl"><caption>İlaçların reseptör profilleri</caption><thead><tr><th scope="col">İlaç</th><th scope="col">Agonist etki</th><th scope="col">Antagonist etki</th></tr></thead><tbody><tr><th scope="row">Nalokson</th><td>Yok</td><td>µ, κ, δ [[K3 s. 152]]</td></tr><tr><th scope="row">Nalorfin</th><td>κ</td><td>µ [[K3 s. 153]]</td></tr><tr><th scope="row">Pentazosin</th><td>κ ve δ parsiyel</td><td>µ [[K3 s. 153]]</td></tr><tr><th scope="row">Buprenorfin</th><td>µ parsiyel, NOP çok zayıf parsiyel</td><td>κ ve δ [[K3 s. 153]]</td></tr><tr><th scope="row">Nalbufin</th><td>κ parsiyel</td><td>µ parsiyel [[K3 s. 153]]</td></tr></tbody></table></div>
+<div class="viz"><div class="viz-head"><h3>Hangi reseptörde agonist, hangisinde antagonist?</h3></div><div data-viz="a10b_reseptor"></div><p class="viz-cap" aria-live="polite">Nalokson saf antagonisttir ve en yüksek afinitesi µ reseptörünedir. [[K3 s. 152]]</p><p class="viz-foot">Şematik yanıt. Ok agonizmayı, enine çizgi antagonizmayı gösterir. Tire, kaynakta bu reseptör için etki belirtilmediğini gösterir. [[K3 s. 152–153]]</p></div>
 <p>Parsiyel agonistler ağrı kontrolünde ve opioide bağlı solunum depresyonunu gidermede değişken başarı göstermiştir, kullanımları yaygın değildir. [[K3 s. 152]]</p>
 <ul class="ozet">
 <li><b>Nalokson.</b> Opioid doz aşımında tercih edilen intravenöz doz 1–4 µg/kg’dır. [[K3 s. 152]] Etkisi 30–40 dakika sürer, morfin veya yüksek doz fentanilin etkisi daha uzun olduğundan ek doz ya da infüzyon gerekebilir. [[K3 s. 152]] Bazen hipertansiyon, pulmoner ödem, kardiyak aritmi ve önceden opioid almamış kişilerde antianaljezi görülür. [[K3 s. 152]]</li>

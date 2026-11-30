@@ -91,12 +91,12 @@ VERI.sorular = VERI.sorular || {};
 <nav class="wrap ders-nav" aria-label="Bu bölümde">${nav.map(([id,ad]) => '<button type="button" data-scroll="fk28-'+id+'">'+ad+'</button>').join('')}</nav>
 <section class="wrap blk ders-sec" id="fk28-sabit"><h2>Bir sabitin değeri ve birimi</h2>
 <p class="intro">Fiziksel sabitleri kullanırken sayı ile birlikte birimini de okuyun. [[K6 s. 445]]</p>
-<div class="viz"><div class="viz-head"><h3>Bilimsel gösterimi okuyun</h3></div><div data-viz="fk28_sabit"></div><p class="viz-cap" aria-live="polite">Planck sabitini seçin ve sayıyı parçalara ayırın: 6,626 katsayısını 10⁻³⁴ ile çarpıp birimi J·s olarak okuyun. [[K6 s. 445]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Bir turda kaç çap yol alınır?</h3></div><div data-viz="fk28_sabit"></div><p class="viz-cap" aria-live="polite">Bir tur tamamlandığında yerdeki izi tekerleğin çapıyla karşılaştırın. [[K6 s. 445]]</p></div>
 ${sabitler}
 <div class="note plain"><b>Atlas notu.</b> Kitap yerçekimi ivmesini değişmeyen sabitler arasında verir. [[K6 s. 445]] Yerel yerçekimi ivmesi konuma göre değişir ve 9,81 m·s⁻² yaklaşık bir değerdir. [[K6 s. 445]]</div></section>
 <section class="wrap blk ders-sec" id="fk28-birim"><h2>Temel birimlerden türetilmiş birimlere</h2>
 <p class="intro">Farklı ölçü sistemlerini sadeleştirip birleştirmek için geliştirilen SI (<i>Système international d’unités</i>), yedi temel niceliğe dayanır. [[K6 s. 446]]</p>
-<div class="viz"><div class="viz-head"><h3>Newton’dan basınca veya işe</h3></div><div data-viz="fk28_birim"></div><p class="viz-cap" aria-live="polite">Basıncı seçin ve kuvvetin birimini alana bölün: N/m², pascalın temel birimlerle açılımına giden ara basamaktır. [[K6 s. 447]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Pistonda aynı kuvvet, farklı alan ve yol</h3></div><div data-viz="fk28_birim"></div><p class="viz-cap" aria-live="polite">Kuvvet sabitken alanın basıncı, alınan yolun işi nasıl değiştirdiğini izleyin. [[K6 s. 447]]</p></div>
 <p>Diğer birimlerin tümü temel birimlerin birleşimi olarak yazılabilir. [[K6 s. 446]] Enerji birimi adını İngiliz bilim insanı James Prescott Joule’den alır ve türetilmiş newton ile temel metre biriminin çarpımına eşittir. [[K6 s. 446]]</p>
 <h3>Hangi nicelikler temel kabul edilir?</h3>${temel}
 <h3>Özel bir ad kullanmadan türetme</h3><p>Metreyi kendisiyle çarpınca alan, bir kez daha metreyle çarpınca hacim birimi elde edilir. [[K6 s. 446]] Aynı uzunluğu bir süreye bölerseniz sonuç hız birimindedir. [[K6 s. 446]]</p>${turetilen}

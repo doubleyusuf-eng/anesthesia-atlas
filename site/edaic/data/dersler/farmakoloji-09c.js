@@ -68,7 +68,7 @@ SAYFALAR['dersler/farmakoloji/09c'] = {
 <section class="wrap blk ders-sec" id="a09c-etomidat">
   <h2>Etomidat</h2>
   <p class="intro">Etomidatın dolaşımı koruması genel durumu bozuk hastada avantaj sağlar, ancak steroid sentezinin baskılanması muhtemelen en çok bu hastaya zarar verir. [[K3 s. 118–119]]</p>
-  <div class="viz"><div class="viz-head"><h3>Adrenal baskılanmanın klinik önemi ne zaman değişir?</h3></div><div data-viz="a09c_adrenal"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 118–119]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Etomidat adrenal kortekste steroid sentezini nasıl etkiler?</h3></div><div data-viz="a09c_adrenal"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 118–119]]</p></div>
   <p>Kitap, elektif hastada etomidatla indüksiyonu düşük olasılıklı görür. [[K3 s. 119]]</p>
   <ul class="ozet">
     <li><b>Sunum.</b> Etomidat, imidazol türevi bir esterdir. [[K3 s. 118]] %0.2’lik çözeltinin pH’sı 4.1’dir. [[K3 s. 118]] Hacimce %35 propilen glikol stabiliteyi artırır ve enjeksiyondaki irritasyonu azaltır. [[K3 s. 118]] Lipit formülasyonu da vardır. [[K3 s. 118]]</li>
@@ -92,7 +92,13 @@ SAYFALAR['dersler/farmakoloji/09c'] = {
 <section class="wrap blk ders-sec" id="a09c-kinetik">
   <h2>Dağılım, metabolizma ve atılım</h2>
   <p class="intro">Dağılım, ketaminin plazma düzeyindeki ilk düşüşü ve etomidatın etkisinin hızla sonlanmasını açıklar. [[K3 s. 118–119]]</p>
-  <div class="viz"><div class="viz-head"><h3>İlacın dağılımdan atılıma yolu</h3></div><div data-viz="a09c_kinetik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel akış. [[K3 s. 118–119]]</p></div>
+  <div class="a09c-tablo"><table class="tbl"><caption>Dağılımdan atılıma iki ilacın yolu</caption>
+    <thead><tr><th scope="col">Basamak</th><th scope="col">Ketamin</th><th scope="col">Etomidat</th></tr></thead>
+    <tbody><tr><th scope="row">Dağılım</th><td data-ilac="Ketamin">Plazma düzeyi iki üslü azalır. Hızlı faz lipit membranlardan dağılımı, yavaş faz hepatik metabolizmayı yansıtır. [[K3 s. 118]]</td><td data-ilac="Etomidat">Dokulara hızlı dağılım etkiyi sonlandırır. [[K3 s. 119]]</td></tr>
+    <tr><th scope="row">Metabolizma</th><td data-ilac="Ketamin">Hepatik P450 ile demetilasyon sonucu aktif norketamin oluşur. Potensi ketamininkinin %30’u kadardır. [[K3 s. 118]]</td><td data-ilac="Etomidat">Nonspesifik hepatik esterazlar ve muhtemelen plazma kolinesterazı ester bağını hidrolize eder. Etil alkol ve karboksilik asit metaboliti oluşur. Etomidat plazma kolinesterazını inhibe edebilir. [[K3 s. 119]]</td></tr>
+    <tr><th scope="row">Atılım</th><td data-ilac="Ketamin">Norketaminden oluşan inaktif glukuronidler idrarla atılır. [[K3 s. 118]]</td><td data-ilac="Etomidat">Eliminasyon hepatik metabolizmaya ve renal atılıma bağlıdır. [[K3 s. 119]]</td></tr></tbody>
+  </table></div>
+  <div class="viz"><div class="viz-head"><h3>Plazmada ilacın ne kadarı proteine bağlanır?</h3></div><div data-viz="a09c_kinetik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Her ilaç tanesi plazmadaki toplam ilacın dörtte birini temsil eder. [[K3 s. 118–119]]</p></div>
   <p>İV anestezikler içinde proteine en az bağlanan ketamindir (yaklaşık %25). [[K3 s. 118]] Etomidatın %75’i albümine bağlanır. [[K3 s. 119]]</p>
 </section>
 <section class="wrap blk ders-sec" id="a09c-p1">

@@ -69,7 +69,7 @@ VERI.sorular['far09e-3'] = {
       ['red','Hipoksik karaciğer','İndirgenmiş ürünler toksiktir, ancak halotan hepatitinden sorumlu oldukları düşünülmez. [[K3 s. 132]] Geri dönüşümlü transaminaz artışının olası nedeni hepatik hipoksidir. [[K3 s. 132]]'],
     ],
     eter: [
-      ['enf','Enfluran','Enfluran metabolizmasında açığa çıkan florürün geri dönüşümlü nefropati yapabildiği bilinmektedir. [[K3 s. 133]]'],
+      ['enf','Enfluran','Enfluran metabolizmasında açığa çıkan florürün geri dönüşümlü nefropati yapabildiği bilinmektedir; yüksek konsantrasyonda EEG’de grand mal aktivitesiyle uyumlu 3 Hz diken-dalga paterni görülür. [[K3 s. 133]]'],
       ['des','Desfluran','Desfluran çok uçucu olduğundan kitap, ajanı 2 atmosfer basınçta 39 °C’ye ısıtan elektronik Tec 6 vaporizatörünü tarif eder. [[K3 s. 133]]'],
     ],
   };
@@ -134,7 +134,14 @@ ${sekil('tup','Ayrışan tüpten çıkan gaz','Şematik/nitel. Tüp boşalırken
 <section class="wrap blk ders-sec" id="a09e-profil">
 <h2>Aynı sisteme farklı etkiler</h2>
 <p class="intro">Volatil ajanların tümü serebral oksijen gereksinimini azaltır; serebral kan akımındaki artışın büyüklüğü ise ajana göre değişir. [[K3 s. 130–131]]</p>
-${sekil('dolasim','Ajan seçerek dolaşım yanıtını karşılaştırın','Şematik/nitel. Ok sayısı tablodaki göreli değişimi gösterir. [[K3 s. 130]]')}
+${tablo('Kardiyovasküler etkiler · Tablo 9.9', ['Ajan','Kontraktilite','Kalp hızı','Sistemik damar direnci','Kan basıncı','Koroner çalma','Splanknik akım','Katekolamin duyarlılığı'], [
+['Halotan','↓↓↓','↓↓','↓','↓↓','Yok','↓','↑↑↑ [[K3 s. 130]]'],
+['İzofluran','↓','↑↑','↓↓','↓↓','Olası','Değişmez','Yok [[K3 s. 130]]'],
+['Enfluran','↓↓','↑','↓','↓↓','Yok','↓','↑ [[K3 s. 130]]'],
+['Desfluran','Minimal','↑ (1,5 MAK üzerinde ↑↑)','↓↓','↓↓','Yok','Değişmez','Yok [[K3 s. 130]]'],
+['Sevofluran','↓','Değişmez','↓','↓','Yok','Değişmez','Yok [[K3 s. 130]]']
+])}
+${sekil('dolasim','Ventrikül kasılması ve arteriyol açıklığı','Şematik/nitel. Atım ve damar çapı, tablodaki değişim yönlerini canlandırır. [[K3 s. 130]]')}
 <p>Minimal alveoler konsantrasyon (MAK) ve partisyon katsayıları için <a href="#/dersler/farmakoloji/09d">09d dersine</a> dönün. Bir ajandan diğerine geçerken kan basıncının yanı sıra kontraktiliteyi, kalp hızını ve sistemik damar direncini izleyin. Ardından aşağıdaki tablolarda aynı ajanın fiziksel özelliklerini ve diğer sistemlerdeki etkilerini okuyun. Solunum tablosunda okların yönü değişimin yönünü, sayısı kitapta verilen göreli büyüklüğü gösterir. [[K3 s. 129]]</p>
 ${tablo('Fiziksel özellikler ve potentlik', ['Ajan','Molekül ağırlığı','Kaynama (°C)','20 °C’de doymuş buhar basıncı (kPa)','MAK (%)','Kan:gaz','Yağ:gaz','Koku'], [
 ['Halotan','197,0','50,2','32,3','0,75','2,40','224','Tatlı, irritan değil [[K3 s. 128]]'],
@@ -211,7 +218,7 @@ ${sekil('karaciger','Karaciğerde iki yol, iki farklı yorum','Şematik/nitel. O
 <section class="wrap blk ders-sec" id="a09e-eter">
 <h2>Enfluran ve desfluran: klinik kullanımı ne sınırlar?</h2>
 <p class="intro">Enfluranda florür oluşumu böbrek işlevi açısından önem taşırken desfluranın yüksek uçuculuğu vaporizatör seçimini belirler. [[K3 s. 133]]</p>
-${sekil('eter','Ajandan uygulamaya','Şematik/nitel. Ajan seçildiğinde belirleyici özellik ve klinik sonuç değişir. [[K3 s. 133]]')}
+${sekil('eter','Enfluran ve desfluranın molekül yapısı','Şematik/nitel. Yıldız kiral karbonu gösterir. [[K3 s. 127]] Ajanların klinik özellikleri aşağıda karşılaştırılır. [[K3 s. 133]]')}
 <p>Desfluranın hazırlanması ve uygulanmasındaki güçlükler anesteziye girişini geciktirmiştir. [[K3 s. 133]] Kan:gaz katsayısının 0,42 olması hızlı başlangıç ve sonlanma sağlar; kitap bu nedenle uzun cerrahilerde ve bariatrik cerrahide tercih edildiğini aktarır. [[K3 s. 133]]</p>
 <div class="cols">${kart('Enfluran',[
 'İzofluranla yapısal izomer olan bu halojenli etil metil eter yerini başka ajanlara bırakmıştır. [[K3 s. 133]]',

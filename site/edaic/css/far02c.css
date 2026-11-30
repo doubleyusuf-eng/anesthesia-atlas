@@ -2,3 +2,10 @@
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
+
+/* Çizim büyürken gövde yazısı ile şekil etiketlerinin ölçeği yakın kalsın. */
+[data-viz^="a02c_"] .sk-svg {
+  max-width: 660px;
+  margin-inline: auto;
+  display: block;
+}

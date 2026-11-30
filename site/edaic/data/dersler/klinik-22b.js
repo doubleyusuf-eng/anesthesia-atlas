@@ -102,7 +102,9 @@ function kl22bSekil(ad, baslik) {
   const dallar = KL22B_DALLAR[ad] || [];
   const okuma = dallar.map(([etiket, yol, aciklama]) =>
     `<li><b>${etiket}.</b> ${yol.join(' → ')}. ${aciklama.match(/\[\[.*?\]\]$/)[0]} ${aciklama}</li>`).join('');
-  return `<div class="viz kl22b-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl22b_${ad}">${okuma ? '<ul>'+okuma+'</ul>' : ''}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+  const liste = okuma ? '<ul>'+okuma+'</ul>' : '';
+  const tasinacak = ['secim','oral','trombosit','heparin','dmah','uyanik'].includes(ad);
+  return `${tasinacak ? liste : ''}<div class="viz kl22b-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl22b_${ad}">${tasinacak ? '' : liste}</div><p class="viz-cap" aria-live="polite"></p></div>`;
 }
 SAYFALAR['dersler/klinik/22b'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 22 · Ders 22b',
@@ -112,7 +114,7 @@ SAYFALAR['dersler/klinik/22b'] = {
 <section class="wrap blk ders-sec" id="kl22b-kok"><h2>Tek enjeksiyon, farklı blok düzeyleri</h2>
 <p class="intro">En azından blok başlarken başlıca etki yerinin sinir kökü olduğu düşünülür, ancak spinal ve epidural anestezide omurilik içindeki yapılar da etkilenebilir. [[K7 s. 1800]]</p>
 ${kl22bSekil('lif','Hangi işlevi muayene ediyorsunuz?')}
-<p class="viz-foot">Sütun yükseklikleri tipik sıralamayı şematik gösterir, belirli bir hastanın dermatom seviyesini ölçmez. [[K7 s. 1801]]</p>
+<p class="viz-foot">Renkli kökler seçilen işlevin tipik blok sınırını gösterir. Segment aralıkları şematiktir. [[K7 s. 1801]]</p>
 <ul><li><b>Spinal.</b> Beyin omurilik sıvısına verilen lokal anestezik subaraknoid aralıktaki köklerle doğrudan temas eder, küçük hacim ve dozla yoğun duyu ve motor bloğu sağlanabilir. [[K7 s. 1800–1801]]</li>
 <li><b>Epidural ve kaudal.</b> İlaç epidural aralıkta kökleri çevreler, nöroaksiyel blok için daha büyük hacim ve daha fazla ilaç molekülü gerekir. [[K7 s. 1800–1801]] Epidural enjeksiyon için ideal seviye, uyuşturulacak dermatomların orta noktasıdır. [[K7 s. 1801]]</li>
 <li><b>Cerrahi koşullar.</b> Arka kökte somatik ve visseral ağrının afferent iletimi, ön kökte motor ve otonom çıkış kesilir. [[K7 s. 1801]] Ağrının kesilmesine iskelet kası tonusunun kaybı eşlik ettiğinde cerrahi için elverişli koşullar oluşur. [[K7 s. 1801]]</li></ul>
@@ -146,7 +148,7 @@ ${kl22bSekil('organ','Organı seçerek işlev değişikliğini izleyin')}
 
 <section class="wrap blk ders-sec" id="kl22b-secim"><h2>Hangi hasta, hangi cerrahi?</h2>
 <p class="intro">Boyun altındaki birçok işlemde nöroaksiyel blok tek başına veya genel anesteziyle birlikte kullanılabilir, ancak cerrahiye uygunluk ve hastanın bilgilendirilmiş onamı gerekir. [[K7 s. 1805]]</p>
-${kl22bSekil('secim','Kontrendikasyonun ağırlığını değerlendirin')}
+${kl22bSekil('secim','Girişim öncesinde sırt muayenesi')}
 <p>Birincil anestezi olarak en elverişli alanlar alt batın, kasık, ürogenital sistem, rektum ve alt ekstremite cerrahisidir, lomber omurga cerrahisi de spinal anesteziyle yapılabilir. [[K7 s. 1805]] Gastrektomi gibi üst batın girişimlerinde hastayı rahat ettirecek duyu düzeyine güvenle ulaşmak güç olduğundan bu teknikler daha seyrek seçilir. [[K7 s. 1805]]</p>
 <p>Yarar ve riskleri görüşürken hastayı zihinsel olarak hazırlayın ve blok çözülünceye kadar bacak hareketlerinin çok azalabileceğini ya da tümüyle kaybolabileceğini açıklayın. [[K7 s. 1805]] Pnömoperitoneum veya pnömotoraks gibi solunumu etkileyen manevralar ve olağan dışı uzun girişimler genellikle genel anesteziyle yapılır, nöroaksiyel blok eklenebilir. [[K7 s. 1805]]</p>
 <ul><li><b>Mutlak.</b> Onam yokluğu, giriş yerinde enfeksiyon, koagülopati veya kanama diyatezi, ağır hipovolemi ve özellikle intrakraniyal kitleyle ilişkili kafa içi basınç artışı bu gruptadır. [[K7 s. 1806]]</li>
@@ -232,7 +234,7 @@ ${kl22bSekil('soap','Doz grubu, son doz ve koagülasyona göre karar')}
 
 <section class="wrap blk ders-sec" id="kl22b-uyanik"><h2>Blok sırasında hasta uyanık mı olmalı?</h2>
 <p class="intro">Genel anesteziye eklenecek lomber bloğun indüksiyondan önce mi sonra mı uygulanacağı tartışmalıdır. [[K7 s. 1815]]</p>
-${kl22bSekil('uyanik','Girişim düzeyini ve hasta grubunu değiştirin')}
+${kl22bSekil('uyanik','Girişim bölgesi ve hastanın geri bildirimi')}
 <p>Uyutma lehindeki gerekçeler, seçim sunulsa çoğu hastanın uykuyu tercih etmesi ve yaralanmaya yol açabilecek ani hareket olasılığının azalmasıdır. [[K7 s. 1815]] Uyanık hasta ise paresteziyi ve enjeksiyon ağrısını bildirebilir, her iki belirti de postoperatif nörolojik defisitlerle ilişkilendirilmiştir. [[K7 s. 1815]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl22b-p1"><h2>Part I · Çoklu doğru–yanlış</h2><p>Her önermeyi ayrı değerlendirin.</p>

@@ -38,7 +38,7 @@ SAYFALAR['dersler/farmakoloji/08b'] = {
 <section class="wrap blk ders-sec" id="a08b-zincir">
 <h2>Karbon zinciri ve çözünürlük</h2>
 <p class="intro">Alkil zincirini uzatmak yağda, zincire hidroksil eklemek suda çözünürlüğü artırır. [[K3 s. 95–96]]</p>
-<div class="viz"><div class="viz-head"><h3>Bir karbon daha ekleyin</h3></div><div data-viz="a08b_zincir"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Her düğüm bir karbonu gösterir, çözünürlük karşılaştırması nitelikseldir. [[K3 s. 96]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Bir karbon daha ekleyin</h3></div><div data-viz="a08b_zincir"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">R bağlanma yerini, büyük küreler karbonları, küçük küreler hidrojenleri gösterir. [[K3 s. 96]]</p></div>
 <p><b>Alkil</b> bir alkan grubunu belirtir. [[K3 s. 96]] Mepivakain serisinde ropivakainin propil zinciri üç, bupivakainin bütil zinciri dört karbonludur. [[K3 s. 96]]</p>
 <div class="cols"><div class="card"><h3>Alkan</h3><p>Alkanlar yalnız karbon ve hidrojenden oluşan doymuş hidrokarbonlardır. [[K3 s. 95]] Dallanmayan normal serinin ilk üyeleri metan (CH₄), etan (CH₃CH₃), propan (CH₃CH₂CH₃) ve bütandır (CH₃CH₂CH₂CH₃). [[K3 s. 95]]</p></div>
 <div class="card"><h3>Alkanol ve karboksilik asit</h3><p>Alkanolde bir veya daha fazla –OH vardır. [[K3 s. 95]] Kitap, –OH uç karbondaysa n-alkanol, iç karbondaysa izo-alkanol adını kullanır. [[K3 s. 95]] Alkanollerden türeyen karboksilik asitler proton verir ve suda çözünür. [[K3 s. 96]]</p></div></div>
@@ -61,8 +61,9 @@ SAYFALAR['dersler/farmakoloji/08b'] = {
 <section class="wrap blk ders-sec" id="a08b-halka">
 <h2>Halkanın üyelerini sayın</h2>
 <p class="intro">Bir halkada karbon dışında en az bir atom varsa halka heterosikliktir. [[K3 s. 98]]</p>
-<div class="viz"><div class="viz-head"><h3>Halkada azot nerede?</h3></div><div data-viz="a08b_halka"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel halka iskeletleri, bağ dereceleri gösterilmez. [[K3 s. 98]] [[K3 s. 100–101]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Halkada azot nerede?</h3></div><div data-viz="a08b_halka"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik halka yapıları. Çift çizgi çift bağı gösterir. [[K3 s. 98]] [[K3 s. 100–101]]</p></div>
 <p>İmidazol zayıf bazdır, piperazin ve piperidinin –NH grupları da proton alır. [[K3 s. 98]] [[K3 s. 100]] İyonizasyon pH ve pKa ile değişir, imidazol ve piperazinde bu değişim suda çözünürlüğe yansır. [[K3 s. 98]] [[K3 s. 100]]</p>
+<ul><li><b>İmidazol:</b> iki N, üç C. [[K3 s. 98]]</li><li><b>Piperazin:</b> iki N, dört C, C₄H₁₀N₂. [[K3 s. 100]]</li><li><b>Piperidin:</b> bir N, beş C, C₅H₁₁N. [[K3 s. 100]]</li><li><b>Pirazol:</b> beş üyeli, iki N, üç C, C₃H₃·N·NH. [[K3 s. 101]]</li></ul>
 <div class="a08b-grid">
 <div class="card"><h3>Benzen, benzil ve fenil</h3><p>Kitabın “benzil” maddesi düzlemsel, doymamış, altı karbonlu benzeni (C₆H₆) anlatır. [[K3 s. 96]] Benzen lipitleri çözer, suda çözünmez. [[K3 s. 96]] Etomidat benzen halkası taşır, ketamin ve bazı benzodiazepinlerde halka klorludur. [[K3 s. 96]]</p>
 <p>Fenol (C₆H₅OH) hidroksillenmiş benzendir ve suda çözünür. [[K3 s. 100]] Kitabın “fenil” maddesi –C₆H₄OH yazımını verir, parasetamol, propofol ve edrofonyumu, sübstitüent örneği olarak da fentolamin ile fentanili sıralar. [[K3 s. 100]]</p></div>
@@ -78,7 +79,7 @@ SAYFALAR['dersler/farmakoloji/08b'] = {
 <section class="wrap blk ders-sec" id="a08b-donusum">
 <h2>Yapıdan metabolite</h2>
 <p class="intro">Bir metilin eklenmesi veya uzaklaşması karaciğerde de başka dokularda da ilaç metabolizmasının bir parçası olabilir. [[K3 s. 99]]</p>
-<div class="viz"><div class="viz-head"><h3>Metil hangi yönde taşınıyor?</h3></div><div data-viz="a08b_metil"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel dönüşüm yönleri. [[K3 s. 97]] [[K3 s. 99]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Metil hangi yönde taşınıyor?</h3></div><div data-viz="a08b_metil"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Yalnız azot çevresi gösterilmiştir. R ve R′ molekülün geri kalanına bağlanma yerleridir. [[K3 s. 97]] [[K3 s. 99]]</p></div>
 <ul><li><b>Katekol.</b> Benzen halkasında iki –OH yan yanadır (1,2). [[K3 s. 97]] Noradrenalinde etilamin taşıyan karbon 1 sayılınca hidroksiller 3 ve 4 konumlarına gelir. [[K3 s. 97]] COMT’nin (katekol O-metiltransferaz) bir –OH grubunu –OCH₃’e çevirebilmesi için iki hidroksil de gerekir. [[K3 s. 97]]</li>
 <li><b>Metoksi ve metil.</b> Metoksi (–OCH₃), hidroksile göre yağda çözünürlüğü artırır, kodein 3-metoksimorfindir. [[K3 s. 99]] Kitap, benzilizokinolinyum tipi blokerlerdeki çoklu metoksi sübstitüsyonunu suda çözünürlükle ilişkilendirir. [[K3 s. 99]] Nor- ve desmetil- önekleri ana yapıdan bir metilin (–CH₃) ayrıldığını belirtebilir. [[K3 s. 99]]</li>
 <li><b>Mandelik asit.</b> MAO ve COMT, adrenalin ve noradrenalinin metabolizmasında mandelik asit türevlerinin oluşumuna katılır, örnek ürün 3-metoksi-4-hidroksimandelik asittir. [[K3 s. 99]]</li>

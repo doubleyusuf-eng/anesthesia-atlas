@@ -1,65 +1,88 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const secim = (ad, adlar) => ({id: 'secili', ad, liste: adlar.map(ad => ({d: ad, ad}))});
-  const orta = {a:'middle', c:'b'};
-  const blok = (S, y, metin, vurgu = false) => S.kutu(S.w / 2 - 140, y, 280, 42, {
-    yazi: metin, dolgu: vurgu ? 'accent-soft' : 'paper', renk: vurgu ? 'accent' : 'line',
-  });
-  const sayi = n => n.toLocaleString('tr-TR', {useGrouping:false, maximumFractionDigits: 4});
-  const sabitler = {
-    'Planck': ['h', '6,626', '10⁻³⁴', 'J·s'],
-    'Işık hızı': ['c', '2,998', '10⁸', 'm·s⁻¹'],
-    'Avogadro': ['N<tspan baseline-shift="sub">A</tspan>', '6,022', '10²³', 'mol⁻¹'],
-  };
+  const secim = (ad, adlar) => ({id:'secili', ad, liste:adlar.map(ad => ({d:ad, ad}))});
+  const ortada = {a:'middle', c:'b'};
+  const sayi = n => n.toLocaleString('tr-TR', {useGrouping:false, maximumFractionDigits:4});
+  const usYaz = n => String(n).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('');
+  const yol = (S, d, dolgu, kenar) => '<path d="'+d+'" fill="'+S.renk(dolgu)+'" stroke="'+S.renk(kenar)+'" stroke-width="2" stroke-linejoin="round"/>';
+
   VIZ.fk28_sabit = el => SEKIL.sahne(el, {
-    baslik: 'Sabitin katsayısı, ondalık çarpanı ve birimi', vb:[600,155], vbDar:[350,155],
-    secenek: secim('Sabit', Object.keys(sabitler)),
-    ciz: (S,t,p) => {
-      const [ad,k,us,birim] = sabitler[p.secili], w = S.w / 3;
-      const parcalar = [[k,'Katsayı'],[us,'Çarpan'],[birim,'Birim']];
-      return blok(S, 8, ad+' = '+k+' × '+us+' '+birim, true) +
-        parcalar.map(([deger,etiket],i) => S.t(w*(i+0.5), 91, etiket, {a:'middle',c:'m'}) +
-          S.t(w*(i+0.5), 122, deger, orta)).join('');
+    baslik:'Çevrenin çapa oranı', vb:[640,232], vbDar:[360,212], hareket:true, sure:7,
+    secenek:secim('Tekerlek', ['Büyük çap','Küçük çap']),
+    ciz:(S,t,p) => {
+      const r = (S.dar ? 35 : 57) * (p.secili === 'Büyük çap' ? 1 : 0.7);
+      const zemin = S.h-75, bas = S.dar ? 48 : 80;
+      const oran = Math.min(t/5, 1), bitis = bas+2*Math.PI*r, x = bas+(bitis-bas)*oran;
+      const cy = zemin-r, aci = oran*360;
+      const kollar = Array.from({length:8}, (_,i) => '<g transform="rotate('+i*45+')">'+
+        yol(S,'M -3 -5 L -2 '+(-r+6)+' L 2 '+(-r+6)+' L 3 -5 Z','basic-soft','muted')+'</g>').join('');
+      let cetvel = '';
+      for (let i=0; i<=3; i++) {
+        const cx = bas+2*r*i;
+        cetvel += S.cizgi([ [cx,zemin+6],[cx,zemin+17] ],{renk:'muted'})+
+          S.t(cx,zemin+37,i ? i+'d' : '0',{a:'middle'});
+      }
+      return S.cizgi([ [bas,zemin+3],[bitis,zemin+3] ],{renk:'line',w:5})+
+        S.cizgi([ [bas,zemin+3],[x,zemin+3] ],{renk:'accent',w:5})+cetvel+
+        '<g transform="translate('+x+' '+cy+') rotate('+aci+')">'+
+        S.daire(0,0,r,{renk:'ink',dolgu:'basic-soft',w:4})+S.daire(0,0,r-5,{renk:'basic',dolgu:'paper'})+
+        kollar+S.cizgi([ [0,-r],[0,r] ],{renk:'accent',w:3})+
+        S.daire(0,0,4,{dolgu:'ink'})+S.daire(0,r-2,4,{dolgu:'accent',renk:'paper'})+'</g>'+
+        S.t(S.w-12,22,'Çevre / çap ≈ 3,1415927',{a:'end',c:'b'})+
+        S.t(bas,zemin+63,'d = tekerleğin çapı',{c:'k m'});
     },
-    metin: p => {
-      const [,k,us,birim] = sabitler[p.secili];
-      return 'Katsayı '+k+', ondalık çarpan '+us+' ve sonuç birimi '+birim+'. [[K6 s. 445]]';
-    },
+    metin:()=>'Kitap π sabitini 3,1415927 olarak verir. [[K6 s. 445]] Şekildeki tekerlek, çevrenin çapa oranının iki çapta da aynı kaldığını örnekler. Bu yuvarlanma düzeneği kitapta yoktur, π değerini canlandırmak için atlas çizimidir.',
   });
 
   VIZ.fk28_birim = el => SEKIL.sahne(el, {
-    baslik:'Kuvvet biriminden basınç ve iş birimlerine', vb:[600,214], vbDar:[350,214],
-    secenek: secim('Kuvvetten hangi niceliğe?', ['Basınç','İş']),
-    ciz: (S,t,p) => {
-      const merkez = S.w / 2;
-      const basinc = p.secili === 'Basınç';
-      return blok(S,8,'N = kg·m·s⁻²') +
-        S.ok([[merkez,51],[merkez,80]],{renk:'accent'}) +
-        blok(S,82,basinc ? 'Alana böl (÷ m²)' : 'Uzunlukla çarp (× m)',true) +
-        S.ok([[merkez,125],[merkez,154]],{renk:'accent'}) +
-        blok(S,156,basinc ? 'Pa = kg·m⁻¹·s⁻²' : 'J = kg·m²·s⁻²');
+    baslik:'Pistonda kuvvet, alan ve yol', vb:[640,228], vbDar:[360,228],
+    secenek:secim('Nicelik',['Basınç','İş']),
+    param:[{id:'kat',ad:'Başlangıca göre kat',min:1,max:3,adim:1,deger:1}],
+    ciz:(S,t,p) => {
+      const basinc = p.secili === 'Basınç', cx = S.w*0.34;
+      const r = 32*Math.sqrt(basinc ? p.kat : 1), y = basinc ? 107 : 72+28*p.kat;
+      const sag = S.w-16;
+      const govde = yol(S,'M '+(cx-r-5)+' 60 v 139 h '+(2*r+10)+' V 60 h -5 v 132 h '+(-2*r)+' V 60 Z','line','muted');
+      const piston = S.kutu(cx-6,y-42,12,42,{r:2,dolgu:'line',renk:'muted'})+
+        S.kutu(cx-r,y,2*r,14,{r:3,dolgu:'basic-soft',renk:'basic'})+
+        S.cizgi([ [cx-r+2,y+9],[cx+r-2,y+9] ],{renk:'basic'});
+      let oklar = '';
+      if (basinc) {
+        for (let i=-2;i<=2;i++) {
+          const x = cx+i*r/2.5;
+          oklar += S.ok([ [x,y+18],[x,y+18+37/p.kat] ],{renk:'basic'});
+        }
+      } else {
+        oklar = S.cizgi([ [cx-r,72],[cx+r,72] ],{renk:'muted',kesik:true})+
+          S.ok([ [cx+r+16,72],[cx+r+16,y] ],{renk:'basic',cift:true});
+      }
+      return S.kutu(cx-r,y+13,2*r,192-y-13,{r:0,dolgu:'basic-soft',renk:'basic-soft'})+
+        govde+oklar+piston+S.ok([ [cx,y-73],[cx,y-44] ],{renk:'accent',w:4})+
+        S.t(cx+12,y-55,'F',{c:'b',renk:'accent'})+
+        S.t(sag,78,basinc?'P = F / A':'W = F · x',{a:'end',c:'b'})+
+        S.t(sag,115,(basinc?'Alan':'Yol')+' × '+p.kat,{a:'end'})+
+        S.t(sag,143,(basinc?'Basınç ÷ ':'İş × ')+p.kat,{a:'end',renk:'basic'})+
+        S.t(cx,222,basinc?'Piston kesiti':'Pistonun yer değiştirmesi',ortada);
     },
-    metin: p => p.secili === 'Basınç' ? 'Kuvvetin birimindeki metreyi metrekareye bölünce geriye m⁻¹ kalır. [[K6 s. 447]]' : 'Kuvvetin birimindeki metreyi bir metreyle daha çarpınca m² elde edilir. [[K6 s. 446–447]]',
+    metin:p=>p.secili==='Basınç'?'Kuvvet sabitken piston alanı büyüdükçe basınç azalır. Pa = N/m² = kg·m⁻¹·s⁻². [[K6 s. 447]]':'Piston kuvvet yönünde ilerlerken yapılan iş alınan yolla orantılıdır. J = N·m = kg·m²·s⁻². [[K6 s. 446–447]]',
   });
 
   const onekler = ['a','f','p','n','μ','m','','k','M','G','T','P','E'];
-  const usYaz = n => String(n).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('');
-  VIZ.fk28_onek = el => SEKIL.sahne(el, {
-    baslik:'Basıncı sabit tutarak öneki değiştirme', vb:[600,175], vbDar:[350,175],
-    param:[{id:'us',ad:'Önekin onluk üssü', min:-18,max:18,adim:3,deger:3}],
-    ciz: (S,t,p) => {
-      const birim = onekler[(p.us+18)/3]+'Pa';
-      const x = u => 24 + (S.w-48)*(u+18)/36;
-      return blok(S,8,'1 Pa = '+(p.us ? '10'+usYaz(-p.us) : '1')+' '+birim,true) +
-        S.cizgi([[24,108],[S.w-24,108]],{renk:'line'}) +
-        onekler.map((o,i) => {
-          const u = (i-6)*3;
-          return S.daire(x(u),108,u===p.us ? 6 : 3,{dolgu:u===p.us ? 'accent' : 'line',renk:'line'}) +
-            (u===p.us ? S.t(x(u),87,o || 'Pa',orta) : '');
-        }).join('') + S.t(24,149,'10⁻¹⁸',{c:'m'})+S.t(S.w-24,149,'10¹⁸',{a:'end',c:'m'});
-    },
-    metin: p => 'Aynı basıncı '+(onekler[(p.us+18)/3]+'Pa')+' ile yazarken sayıyı 10'+usYaz(-p.us)+' ile çarparız. [[K6 s. 448–449]]',
+  const basincBirimi = us => onekler[(us+18)/3]+'Pa';
+  VIZ.fk28_onek = el => SEKIL.grafik(el, {
+    baslik:'Bir paskal için önek ve sayı üsleri', vb:[640,270], vbDar:[360,272],
+    x:{min:-18,max:18,ad:'Birim çarpanının onluk üssü',adimlar:[-18,-9,0,9,18]},
+    y:{min:-18,max:18,ad:'Sayının onluk üssü',adimlar:[-18,-9,0,9,18]},
+    param:[{id:'us',ad:'Önekin üssü',min:-18,max:18,adim:3,deger:3}],
+    egriler:[{f:x=>-x,renk:'basic'}],
+    ek:(S,p,X,Y)=>onekler.map((o,i)=>{
+      const x = 3*(i-6);
+      return S.daire(X(x),Y(-x),3,{renk:'basic',dolgu:'paper'});
+    }).join('')+S.t(X(p.us)+(p.us>0?-9:9),Y(-p.us)+(p.us<0?22:-11),basincBirimi(p.us),
+      {a:p.us>0?'end':'start',c:'b',renk:'accent'}),
+    dikey:p=>[{x:p.us}], yatay:p=>[{y:-p.us}], noktalar:p=>[{x:p.us,y:-p.us}],
+    okuma:p=>'1 Pa = '+(p.us ? '10'+usYaz(-p.us) : '1')+' '+basincBirimi(p.us)+'. Birimin onluk üssü büyüdükçe sayının üssü aynı miktarda azalır. [[K6 s. 448–449]]',
   });
 
   VIZ.fk28_basinc = el => SEKIL.grafik(el, {
@@ -73,18 +96,34 @@
   });
 
   VIZ.fk28_simge = el => SEKIL.sahne(el, {
-    baslik:'Karbondioksit kısmi basıncının yeri', vb:[600,156], vbDar:[350,156],
-    secenek:secim('Örnek yeri', ['Alveol gazı','Arter kanı']),
-    ciz: (S,t,p) => {
-      const alveol = p.secili === 'Alveol gazı';
-      const harf = alveol ? 'A' : 'a';
-      const metin = '<tspan font-style="italic">P</tspan><tspan baseline-shift="sub">'+harf+'</tspan>CO₂';
-      const w = S.w/3;
-      return blok(S,8,metin,true) +
-        [['P','Basınç'],[harf,alveol?'Alveol':'Arter'],['CO₂','Karbondioksit']].map(([s,ad],i) =>
-          S.t(w*(i+0.5),93,s,{a:'middle',c:'b',renk:i===1?'accent':'ink'}) +
-          S.t(w*(i+0.5),122,ad,{a:'middle'})).join('');
+    baslik:'Örnek yerine göre karbondioksit gösterimi',vb:[640,254],vbDar:[360,254],
+    secenek:secim('Örnek yeri',['Alveol gazı','Arter kanı']),
+    ciz:(S,t,p)=>{
+      const gaz = p.secili === 'Alveol gazı';
+      const sol = S.w*0.26, sag = S.w*0.75, cx = S.w/2;
+      const hedef = gaz ? sol : sag;
+      const alveol = yol(S,'M -12 3 V 27 C -14 40 -47 39 -50 62 C -56 88 -30 99 -13 94 C 5 109 33 99 37 87 C 66 84 63 52 40 43 C 26 36 12 39 12 26 V 3','basic-soft','basic');
+      const damar = yol(S,'M -58 46 Q -3 30 57 47 L 57 83 Q 0 65 -58 83 Z','clin-soft','clin')+
+        '<path d="M -58 51 Q -3 35 57 52 M -58 78 Q 0 60 57 78" fill="none" stroke="var(--c-clin)" opacity=".65"/>';
+      const hucreler = [-35,12,37].map((x,i)=>'<g transform="translate('+x+' '+(i===1?55:63)+') rotate('+(-18+15*i)+')">'+
+        '<ellipse rx="9" ry="5" fill="var(--c-clin-soft)" stroke="var(--c-clin)" stroke-width="2"/><ellipse rx="4" ry="1.5" fill="var(--c-clin)"/></g>').join('');
+      const ornekY = gaz ? 80 : 76;
+      const harf = gaz ? 'A' : 'a';
+      return '<g transform="translate('+sol+' 14)" opacity="'+(gaz?1:0.6)+'">'+alveol+'</g>'+
+        '<g transform="translate('+sag+' 14)" opacity="'+(gaz?0.6:1)+'">'+damar+hucreler+'</g>'+
+        S.daire(hedef,ornekY,7,{renk:'accent',dolgu:'paper',w:3})+
+        S.daire(hedef,ornekY,2,{renk:'accent',dolgu:'accent'})+
+        S.cizgi([ [hedef,ornekY+8],[hedef,115],[cx,156] ],{renk:'accent',w:1.5})+
+        S.t(sol,16,'Alveol gazı',{a:'middle',c:'b',renk:'basic'})+
+        S.t(sag,16,'Arter kanı',{a:'middle',c:'b',renk:'clin'})+
+        '<g class="fk28-formul">'+S.t(cx-10,183,'<tspan font-style="italic">P</tspan>',{a:'end'})+
+        S.t(cx,191,harf,{a:'middle',renk:'accent'})+S.t(cx+11,191,'CO₂')+'</g>'+
+        S.cizgi([ [cx-22,190],[cx-47,213],[cx-83,213] ],{renk:'muted',w:1})+
+        S.cizgi([ [cx,197],[cx,214] ],{renk:'accent',w:1.5})+
+        S.cizgi([ [cx+31,196],[cx+50,213],[cx+88,213] ],{renk:'muted',w:1})+
+        S.t(cx-90,237,'Kısmi basınç',{a:'middle'})+S.t(cx,237,'Yer',{a:'middle',renk:'accent'})+
+        S.t(cx+94,237,'Bileşik',{a:'middle'});
     },
-    metin:p => p.secili === 'Alveol gazı' ? 'Büyük A, karbondioksit kısmi basıncının alveol gazında ölçüldüğünü gösterir. [[K6 s. 450]]' : 'Küçük a, aynı gazın kısmi basıncının arter kanında ölçüldüğünü gösterir. [[K6 s. 450]]',
+    metin:p=>p.secili==='Alveol gazı'?'P, kısmi basıncı gösterir. Alt simgedeki büyük A alveol gazını, CO₂ karbondioksiti belirtir. [[K6 s. 450]]':'Arter kanı örneğinde yer simgesi küçük a olur. Ölçülen değişken yine kısmi basınç, bileşik yine karbondioksittir. [[K6 s. 450]]',
   });
 })();

@@ -1,73 +1,118 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-
-  function akis(S, satirlar, vurgu) {
-    const merkez = S.w / 2;
-    return satirlar.map((yazi, i) => {
-      const y = 8 + 74 * i;
-      const secili = i === vurgu;
-      const ok = i ? S.ok([ [merkez, y - 23], [merkez, y - 4]], { renk: 'muted' }) : '';
-      return ok + S.kutu(16, y, S.w - 32, 50, {
-        yazi, renk: secili ? 'accent' : 'line', dolgu: secili ? 'accent-soft' : 'paper',
-        w: secili ? 3 : 1.6,
-      });
-    }).join('');
+  const orta = { a: 'middle', c: 'b' };
+  function yol(S, d, dolgu, kenar, w = 2) {
+    return `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(kenar)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  function grup(x, y, icerik, olcek = 1) {
+    return `<g transform="translate(${x} ${y}) scale(${olcek})">${icerik}</g>`;
   }
 
-  VIZ.a09c_kalp = el => SEKIL.adim(el, {
-    baslik: 'Rasemik ketaminin doğrudan ve dolaylı dolaşım etkileri', vb: [560, 216], vbDar: [340, 216], oto: false,
-    ortak: (S, i) => {
-      const kutular = [
-        ['Doğrudan etki', 'Hafif miyokard depresyonu'],
-        ['Sempatik sinir sistemi uyarılır', 'Adrenalin ve noradrenalin ↑'],
-        ['Gözlenen yanıt', 'Kalp hızı, debi ve kan basıncı ↑'],
-      ];
-      // İlk iki etki paraleldir: aralarına nedensellik oku çizilmez.
-      return kutular.map((yazi, k) => S.kutu(14, 6 + 73*k, S.w - 28, 52, {
-        yazi, dolgu: i === k ? 'accent-soft' : 'paper', renk: i === k ? 'accent' : 'line',
-      })).join('') + S.ok([ [S.w/2, 132], [S.w/2, 149]], { renk: 'accent' });
-    },
-    adimlar: [
-      { ad: 'Doğrudan etki', metin: 'Rasemik karışımın miyokard üzerindeki doğrudan etkisi hafif depresyondur. [[K3 s. 117]]' },
-      { ad: 'Dolaylı etki', metin: 'Diğer indüksiyon ajanlarından farklı olarak ketamin, sempatik uyarı yoluyla dolaşımdaki adrenalin ve noradrenalini artırır. [[K3 s. 117]]' },
-      { ad: 'Net yanıt', metin: 'Sempatik yanıt doğrudan depresyonu maskeler, kalp hızı, kardiyak debi ve kan basıncı yükselir. [[K3 s. 117]]' },
-    ],
-  });
-
-  VIZ.a09c_adrenal = el => SEKIL.sahne(el, {
-    baslik: 'Etomidatla steroid sentezi ve klinik bağlam', vb: [560, 216], vbDar: [340, 216],
-    secenek: { id: 'baglam', ad: 'Klinik bağlam', liste: [
-      { d: 'tek', ad: 'Sağlıklı hasta · tek doz' }, { d: 'sepsis', ad: 'Sepsis · sedasyon infüzyonu' },
+  // Önden şematik kesit. Ventrikül boşlukları sistolde miyokardın içinde daralır.
+  function kalp(S, sistol) {
+    const damar = (d, renk, ic) => yol(S, d, 'none', renk, 17) + yol(S, d, 'none', ic, 12);
+    let svg = damar('M91 59 C90 43 79 17 96 12 Q116 6 121 25 L127 46', 'crit', 'crit-soft')
+      + damar('M37 65 L32 28', 'basic', 'basic-soft')
+      + damar('M65 80 Q68 47 83 40 L110 34', 'basic', 'basic-soft');
+    svg += yol(S, 'M31 53 C16 58 14 88 23 108 C34 136 69 160 97 172 C112 168 131 114 126 81 Q126 53 107 52 Q91 44 76 58 Q52 45 31 53Z', 'crit-soft', 'crit', 3);
+    svg += yol(S, 'M28 64 Q46 46 60 64 L58 84 Q41 76 25 84Z', 'basic-soft', 'basic')
+      + yol(S, 'M78 65 Q98 48 116 64 L120 80 Q101 75 82 84Z', 'crit-soft', 'crit');
+    const k = sistol;
+    svg += yol(S, `M29 90 Q44 83 55 92 Q58 119 ${78-k*6} ${145-k*9} Q${38+k*5} 124 29 90Z`, 'basic-soft', 'basic')
+      + yol(S, `M76 92 Q99 79 113 89 Q${118-k*9} 117 99 ${151-k*13} Q${78+k*7} 124 76 92Z`, 'paper', 'crit', 3)
+      + yol(S, 'M28 86 l13 6 13 -6 M80 86 l13 6 16 -8', 'none', 'muted');
+    return svg;
+  }
+  function nabiz(faz) {
+    return Math.max(0, Math.sin(Math.PI * Math.min(faz / .27, 1))) * .65
+      + (faz < .18 ? faz / .18 : Math.exp(-(faz - .18) * 5)) * .46;
+  }
+  VIZ.a09c_kalp = el => SEKIL.sahne(el, {
+    baslik: 'Kalp kesiti ve şematik arter nabzı', vb: [620, 240], vbDar: [360, 350], hareket: true,
+    secenek: { id: 'yanit', ad: 'Dolaşım yanıtı', liste: [
+      { d: 'net', ad: 'Ketamin sonrası' }, { d: 'once', ad: 'Başlangıç' },
     ] },
-    ciz: (S, t, p) => akis(S, [
-      ['11β- ve 17α-hidroksilaz', 'inhibisyonu'],
-      ['Adrenal kortekste kortizol ve', 'aldosteron sentezi ↓'],
-      p.baglam === 'tek' ? ['Tek doz', 'Klinik önemi muhtemelen az'] : ['Septik yoğun bakım hastası', 'Mortalite artışıyla ilişki'],
-    ], 2),
-    metin: p => p.baglam === 'tek'
-      ? 'Tek doz adrenokortikal işlevi etkileyebilir, ancak sağlıklı hastada bunun klinik önemi muhtemelen azdır. [[K3 s. 118–119]]'
-      : 'Yoğun bakımda septik hastaların sedasyonu için etomidat infüzyonu kullanılması mortalite artışıyla ilişkilendirilmiştir. [[K3 s. 118]]',
+    ciz(S, t, p) {
+      const net = p.yanit === 'net', siklik = net ? 1.4 : .93;
+      const faz = (t * siklik) % 1;
+      const x = S.dar ? 20 : 233, y = S.dar ? 293 : 155, w = S.w - x - 20;
+      const dalga = Array.from({ length: 200 }, (_, i) => {
+        const u = i / 199;
+        const gecmis = (faz + 10 - (1-u)*3*siklik) % 1;
+        return [x + u*w, y - (net ? 14 : 0) - nabiz(gecmis)*(net ? 53 : 40)];
+      });
+      return grup(S.dar ? 102 : 28, 7, kalp(S, nabiz(faz)), 1.05)
+        + S.t(S.dar ? 180 : 107, 213, 'Miyokard', orta)
+        + S.t(x, y-80, 'Arter basıncı', { c: 'b' })
+        + S.cizgi([ [x,y+8], [x+w,y+8] ], { renk: 'line' })
+        + S.cizgi(dalga, { renk: net ? 'crit' : 'muted', w: 3 })
+        + S.t(x+w, y+31, 'Zaman →', { a: 'end', c: 'm' });
+    },
+    metin: p => p.yanit === 'net'
+      ? 'Sempatik uyarı dolaşımdaki adrenalin ve noradrenalini artırır. Bu yanıt hafif doğrudan miyokard depresyonunu maskeler. Nabız sıklaşır, kalp debisi ve kan basıncı artar. [[K3 s. 117]]'
+      : 'Başlangıçtaki atım aralığını ve basınç düzeyini ketamin sonrası görünümle karşılaştırın. [[K3 s. 117]]',
   });
 
-  const kinetik = {
-    ketamin: {
-      yol: [['Lipit membranlardan dağılım', 'Plazma düzeyi hızla düşer'],
-        ['Hepatik P450 ile demetilasyon', 'Aktif norketamin'],
-        ['İnaktif glukuronid metabolitleri', 'İdrarla atılım']],
-      metin: 'İV ketaminin plazma düzeyi iki üslü azalır: hızlı faz dağılımı, yavaş faz hepatik metabolizmayı yansıtır. [[K3 s. 118]] Norketaminin potensi ketamininkinin %30’u kadardır. [[K3 s. 118]]',
+  function bobrekUstu(S) {
+    return yol(S, 'M88 64 C53 45 22 68 22 111 C19 148 38 174 59 169 C79 165 84 142 70 130 Q53 110 77 102 C99 96 106 77 88 64Z', 'clin-soft', 'clin', 3)
+      + yol(S, 'M71 110 Q55 118 66 129 Q81 140 76 170', 'none', 'clin', 4)
+      + yol(S, 'M18 84 Q19 50 45 24 Q61 18 92 54 Q74 49 57 58 Q34 61 18 84Z', 'warn-soft', 'warn', 3)
+      + yol(S, 'M32 64 Q37 47 49 36 Q62 33 74 45 Q48 44 32 64Z', 'paper', 'warn', 1.5);
+  }
+  VIZ.a09c_adrenal = el => SEKIL.sahne(el, {
+    baslik: 'Adrenal korteks ve hidroksilaz etkinliği', vb: [620, 235], vbDar: [360, 370], hareket: true,
+    secenek: { id: 'durum', ad: 'Enzim etkinliği', liste: [
+      { d: 'ilac', ad: 'Etomidat etkisinde' }, { d: 'bazal', ad: 'Bazal sentez' },
+    ] },
+    ciz(S, t, p) {
+      const bloke = p.durum === 'ilac', dar = S.dar;
+      const x = dar ? 21 : 230, y = dar ? 249 : 115, w = dar ? 318 : 365;
+      let svg = grup(dar ? 118 : 30, 1, bobrekUstu(S))
+        + S.t(dar ? 215 : 129, 27, 'Korteks', { c: 'b' })
+        + S.cizgi(dar ? [ [211,31], [169,28] ] : [ [126,31], [81,28] ], { renk: 'warn' });
+      const e = 105;
+      svg += grup(x, y, yol(S, 'M70 13 C57 0 69 -24 86 -24 Q95 -24 99 -13 Q107 -2 117 -15 Q121 -29 137 -25 C160 -21 155 0 149 15 Q141 34 115 26 Q91 37 70 13Z', 'basic-soft', 'basic')
+        + (bloke ? yol(S, 'M92 -28 L122 -28 Q119 -13 109 -10 Q99 -9 92 -28Z', 'clin', 'clin') : '')
+        + S.akis([ [0,0], [e-44,0] ], t, { n: 3, renk: 'muted', r: 4 })
+        + S.ok([ [155,0], [w-4,0] ], { renk: 'muted' })
+        + S.akis([ [158,0], [w-8,0] ], t, { n: bloke ? 1 : 5, renk: 'accent', r: 4 })
+        + S.t(e, -47, bloke ? 'Etomidat' : 'Aktif enzim', { ...orta, renk: bloke ? 'clin' : 'basic' })
+        + S.t(e, 56, ['11β- ve 17α-', 'hidroksilaz'], orta)
+        + S.t(w-4, 56, ['Kortizol', 'Aldosteron'], { a: 'end', c: 'b' }));
+      return svg;
     },
-    etomidat: {
-      yol: [['Dokulara hızlı dağılım', 'Etki sonlanır'],
-        ['Ester hidrolizi', 'Etil alkol ve karboksilik asit'],
-        ['Hepatik metabolizma', 'Renal atılım']],
-      metin: 'Hidrolizi nonspesifik hepatik esterazlar ve muhtemelen plazma kolinesterazı yürütür. [[K3 s. 119]] Etomidat plazma kolinesterazını da inhibe edebilir. [[K3 s. 119]]',
-    },
-  };
+    metin: p => p.durum === 'ilac'
+      ? 'Etomidat iki hidroksilazı inhibe eder. Kortizol ve aldosteron sentezi azalır. [[K3 s. 118]] Tek dozun sağlıklı hastadaki klinik önemi muhtemelen azdır. Septik hastalarda sedasyon infüzyonu mortalite artışıyla ilişkilendirilmiştir. [[K3 s. 118–119]]'
+      : 'Adrenal kortekste steroid sentezine katılan iki hidroksilaz ortak bir enzim simgesiyle gösterilmiştir. Hareketli noktalar sentez akışını temsil eder. [[K3 s. 118]]',
+  });
+
+  function albumin(S) {
+    return yol(S, 'M-16 -8 C-19 -17 -8 -22 0 -15 Q10 -21 15 -10 Q23 -1 14 8 Q12 18 2 13 Q-8 20 -13 11 Q-25 7 -16 -8Z', 'basic-soft', 'basic')
+      + yol(S, 'M-10 -9 Q-2 -11 -3 -4 Q-4 2 4 0 T12 5 M-10 6 Q-7 2 -5 6', 'none', 'basic', 1.4);
+  }
   VIZ.a09c_kinetik = el => SEKIL.sahne(el, {
-    baslik: 'Ketamin ve etomidatın kinetik basamakları', vb: [560, 216], vbDar: [340, 216],
-    secenek: { id: 'ilac', ad: 'İlaç', liste: [{ d: 'ketamin', ad: 'Ketamin' }, { d: 'etomidat', ad: 'Etomidat' }] },
-    ciz: (S, t, p) => akis(S, kinetik[p.ilac].yol, 1),
-    metin: p => kinetik[p.ilac].metin,
+    baslik: 'Plazmada proteine bağlı ve serbest ilaç', vb: [620, 220], vbDar: [360, 225], hareket: true,
+    secenek: { id: 'ilac', ad: 'Plazmadaki ilaç', liste: [
+      { d: 'ketamin', ad: 'Ketamin' }, { d: 'etomidat', ad: 'Etomidat' },
+    ] },
+    ciz(S, t, p) {
+      const ket = p.ilac === 'ketamin', sol = 18, gen = S.w-36;
+      let svg = S.t(sol, 30, ket ? 'Proteine bağlı ≈ %25' : 'Albümine bağlı %75', { c: 'b' });
+      for (const y of [54, 152]) {
+        svg += yol(S, `M${sol} ${y} q${gen/4} -5 ${gen/2} 0 t${gen/2} 0`, 'none', 'clin', 6);
+      }
+      for (let i = 0; i < 4; i++) {
+        const x = sol + gen*(i+.5)/4, y = i%2 ? 112 : 93;
+        const bagli = ket ? i === 0 : i !== 2;
+        svg += grup(x, y, albumin(S))
+          + S.daire(bagli ? x+12 : x+22+4*Math.sin(t+i), bagli ? y-9 : (i%2 ? 78 : 125)+4*Math.cos(t+i), 5, { renk: 'clin', dolgu: 'clin' });
+      }
+      return svg + grup(39,191, albumin(S), .66) + S.t(60,196, ket ? 'Plazma proteini' : 'Albümin')
+        + S.daire(S.w-115,190,5,{ renk:'clin', dolgu:'clin' }) + S.t(S.w-101,196, 'İlaç');
+    },
+    metin: p => p.ilac === 'ketamin'
+      ? 'Ketaminin yaklaşık %25’i plazma proteinlerine bağlanır. Dört ilaç tanesinden biri protein üzerinde gösterilmiştir. [[K3 s. 118]]'
+      : 'Etomidatın %75’i albümine bağlanır. Dört ilaç tanesinden üçü albümin üzerinde gösterilmiştir. [[K3 s. 119]]',
   });
 })();
