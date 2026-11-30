@@ -53,7 +53,7 @@ SAYFALAR['dersler/farmakoloji/05'] = {
 <section class="wrap blk ders-sec" id="a05-geometri">
   <h2>Geometrik izomerizm</h2>
   <p class="intro">Stereoizomerizm geometrik veya optik olabilir. [[K3 s. 46]] Geometrik izomerizmde çift bağ ya da halka, bağlı grupların serbestçe dönmesini kısıtlar. [[K3 s. 47]]</p>
-  <div class="viz"><div class="viz-head"><h3>Mivakuryumun iki halkasını okuyun</h3></div><div data-viz="a05_halka"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel yan görünüm. Çizgi halka düzlemini, noktalar karşılaştırılan grupları gösterir. [[K3 s. 47]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Mivakuryumun iki halkasını okuyun</h3></div><div data-viz="a05_halka"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik eğik görünüm. A ve B, her halkada karşılaştırılan iki grubu gösterir. [[K3 s. 47]]</p></div>
   <p>Farklı grupları taşıyan iki atom çoğu kez karbondur. [[K3 s. 47]] Gruplar çift bağın veya halkanın belirlediği düzlemin aynı tarafındaysa <b>cis</b>, karşı taraflarındaysa <b>trans</b> düzeni vardır. [[K3 s. 47]]</p>
   <p>Mivakuryum gibi bis-benzilizokinolinyum kas gevşeticilerde ester içeren karbon zinciri, iki özdeş heterosiklik grubu birbirine bağlar. [[K3 s. 47]] Her grupta bir düzlemsel halka bulunduğundan, her halkanın düzenini ayrı bir ön ekle belirtiriz. [[K3 s. 47]] Şekilde ilk ön eki soldaki halkadan, ikincisini sağdaki halkadan okuyun. Mivakuryumda trans-trans %58, cis-trans %36 ve cis-cis %6 paya sahiptir. [[K3 s. 47]] Sisatrakuryum cis-cis düzenine örnektir. [[K3 s. 47]]</p>
 </section>
@@ -76,7 +76,7 @@ SAYFALAR['dersler/farmakoloji/05'] = {
 <section class="wrap blk ders-sec" id="a05-preparat">
   <h2>Preparatta hangi izomerler bulunur?</h2>
   <p class="intro">Birçok anestezik ilaç izomer karışımı olarak sunulur. [[K3 s. 50]] Sevofluran, propofol ve dopaminde ise ne kiral merkez ne de geometrik izomerizm sağlayan bir yapı vardır. [[K3 s. 49]]</p>
-  <div class="viz"><div class="viz-head"><h3>Bupivakain preparatını seçin</h3></div><div data-viz="a05_karisim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel bileşim. [[K3 s. 50]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Bupivakain preparatını seçin</h3></div><div data-viz="a05_karisim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik bileşim. Simgeler iki enantiyomerin kiral merkezini temsil eder. [[K3 s. 50]]</p></div>
   <p>Doğada enzimlerin seçiciliği nedeniyle kiral moleküller genellikle tek izomer halinde bulunur (örneğin D-glukoz). [[K3 s. 50]] Tıbbi kullanım için saflaştırma sıklıkla rasemizasyona yol açar, bu yüzden atropin preparatında her iki izomer de bulunur. [[K3 s. 50]]</p>
   <div class="tbl-wrap"><table class="tbl a05-tablo"><thead><tr><th>Preparat</th><th>Bileşim ve örnekler</th></tr></thead><tbody>
     <tr><td>Rasemik karışım</td><td>Tek kiral merkezli ilacın iki enantiyomeri eşit miktardadır. [[K3 s. 50]] Örnekler arasında izofluran, varfarin, bupivakain, ketamin ve adrenalin bulunur. [[K3 s. 50]]</td></tr>

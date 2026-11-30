@@ -7,3 +7,11 @@
 .a08a-sekiller .seg {
   flex-wrap: wrap;
 }
+
+/* Atom simgelerinin arkasında kalan bağ uçlarını zemin rengiyle ört. */
+.a08a-sekiller .a08a-atom text {
+  paint-order: stroke fill;
+  stroke: var(--paper);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}

@@ -53,7 +53,7 @@ SAYFALAR['dersler/farmakoloji/07a'] = {
 <section class="wrap blk ders-sec" id="a07a-propofol">
   <h2>Propofol bolusundan sonra hasta neden erken uyanır?</h2>
   <p class="intro">Propofolün elverişli uyanma profili hem indüksiyonda hem idamede kullanılmasını sağlar. [[K3 s. 75]] Bolus vermek için kinetiğini bilmek şart olmasa da infüzyonu akılcı biçimde yönetmek için dağılımını ve eliminasyonunu anlamak gerekir. [[K3 s. 75]]</p>
-  <div class="viz"><div class="viz-head"><h3>Plazma ve beyin aynı anda mı doruğa ulaşır?</h3></div><div data-viz="a07a_bolus"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel düzeyler her evrede beyni plazmayla karşılaştırır. [[K3 s. 76]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Plazma ve beyin aynı anda mı doruğa ulaşır?</h3></div><div data-viz="a07a_bolus"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik eğriler. Nokta, beyin düzeyinin doruğunu gösterir. [[K3 s. 76]]</p></div>
   <p>İndüksiyon dozunun %98’i albümine bağlanır. [[K3 s. 76]] Bolustan sonra lipofilik ilaç merkezi sinir sisteminin yağdan zengin dokusuna hızla girer ve bilinç kaybı gelişir. [[K3 s. 76]] Birkaç dakika içinde periferik dağılım beyindeki düzeyi düşürür, ek doz veya başka anestezik verilmezse hasta uyanır. [[K3 s. 76]]</p>
   <ul class="ozet">
     <li><b>Erken düşüş.</b> Dağılım yarı ömrünün 1–2 dakika olması kısa etkiyi ve plazmadaki hızlı düşüşü açıklar. [[K3 s. 76]] Karaciğerde ve karaciğer dışında çok hızlı metabolizma da bu düşüşe önemli katkı sağlar. [[K3 s. 76]]</li>
@@ -70,7 +70,8 @@ SAYFALAR['dersler/farmakoloji/07a'] = {
 <section class="wrap blk ders-sec" id="a07a-remifentanil">
   <h2>Remifentanil kesilince analjeziye ne olur?</h2>
   <p class="intro">Remifentanil, saf µ agonisti bir fentanil türevidir, infüzyon uzasa bile klinik etkisi hızla sonlanır. [[K3 s. 77]]</p>
-  <div class="viz"><div class="viz-head"><h3>Cerrahiden derlenmeye analjezi</h3></div><div data-viz="a07a_analjezi"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel klinik seyir. [[K3 s. 77]]</p></div>
+  <ul><li>Cerrahi bitmeden rejyonal teknikle veya daha uzun etkili bir opioidle analjezi sağlanabilir. [[K3 s. 77]]</li><li>Kesilme sırasında analjezi yetersizse derlenmede hiperaljezi görülebilir. [[K3 s. 77]]</li></ul>
+  <div class="viz"><div class="viz-head"><h3>Remifentanil kesilince plazma düzeyi ne zaman yarıya iner?</h3></div><div data-viz="a07a_analjezi"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik geçiş. Nokta, plazma düzeyinin yarıya indiği zamanı gösterir. [[K3 s. 77]]</p></div>
   <p>Plazma esterazları ve özellikle kasta bulunan nonspesifik doku esterazları remifentanilin ester bağını çok hızlı parçalar. [[K3 s. 77]] Yaşla kas kitlesinin azalması metabolizma hızını önemli ölçüde etkiler. [[K3 s. 77]]</p>
   <div class="tbl-wrap"><table class="tbl a07a-karsilastirma"><caption>Propofol ve remifentanilin kinetik farkları</caption><thead><tr><th>Özellik</th><th>Propofol</th><th>Remifentanil</th></tr></thead><tbody>
   <tr><th>Metabolit</th><td>Aktif metaboliti yoktur. [[K3 s. 76]]</td><td>Metabolitleri çok az farmakodinamik aktivite gösterir. [[K3 s. 77]]</td></tr>
@@ -82,7 +83,7 @@ SAYFALAR['dersler/farmakoloji/07a'] = {
 <section class="wrap blk ders-sec" id="a07a-bristol">
   <h2>Manuel propofol infüzyonu · Bristol modeli</h2>
   <p class="intro">Bristol şeması, bolusu izleyen infüzyon hızını basamak basamak azaltarak 2 dakika içinde yaklaşık 3 µg/ml kan konsantrasyonuna ulaşmayı ve cerrahi boyunca bu düzeyi korumayı hedefler. [[K3 s. 78]]</p>
-  <div class="viz"><div class="viz-head"><h3>Bolustan sonra 10–8–6</h3></div><div data-viz="a07a_bristol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Çubukları soldan sağa okuyun. İlk 10 dakikada hız 10 mg/kg/h, sonraki 10 dakikada 8 mg/kg/h, daha sonra 6 mg/kg/h’dir. [[K3 s. 78]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Bolustan sonra 10–8–6</h3></div><div data-viz="a07a_bristol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Dikey basamaklar hız değişikliğini, ok 6 mg/kg/h ile süren idameyi gösterir. [[K3 s. 78]]</p></div>
   <ul class="ozet">
     <li><b>Şemanın dayanağı.</b> Plazma konsantrasyonları temazepam premedikasyonu alan sağlıklı hastalarda ölçülmüştür. [[K3 s. 78]] İndüksiyonda 3 µg/kg fentanilin ardından 1 mg/kg propofol bolusu verilmiştir. [[K3 s. 78]]</li>
     <li><b>Eşlik eden uygulama.</b> Hastalara nitröz oksit verilmiş ve ventilasyon uygulanmıştır. [[K3 s. 78]]</li>

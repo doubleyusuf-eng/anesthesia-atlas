@@ -9,3 +9,10 @@
 .a06c-tablo th, .a06c-tablo td {
   overflow-wrap: anywhere;
 }
+
+[data-viz="a06c_log"] .sk-t {
+  paint-order: stroke fill;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}

@@ -44,7 +44,7 @@ SAYFALAR['dersler/farmakoloji/07b'] = {
 <section class="wrap blk ders-sec" id="a07b-hedef">
   <h2>Pompa hangi konsantrasyonu hedefler?</h2>
   <p>Hedef kontrollü infüzyonda (TCI) mikroişlemcili pompa, plazmada ya da etki yerinde seçilen konsantrasyona ulaşmak için infüzyon hızını değiştirir. [[K3 s. 79]]</p>
-  <div class="viz"><div class="viz-head"><h3>Bolustan sonra pompa ne yapar?</h3></div><div data-viz="a07b_hedef"></div><p class="viz-cap"></p><p class="viz-foot">Şematik/nitel. İki modda da aynı hedef seçilmiştir. [[K3 s. 79–80]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Bolustan sonra pompa ne yapar?</h3></div><div data-viz="a07b_hedef"></div><p class="viz-cap"></p><p class="viz-foot">Şematik/nitel. Üstte konsantrasyonu, altta aynı zaman ekseninde pompanın verdiği toplam dozu izleyin. Her iki modda hedef aynıdır. [[K3 s. 79–80]]</p></div>
   <p>Şekilde düz çizgi plazmayı, kesikli çizgi etki yerini izler. [[K3 s. 80]] Plazma hedefinde bolusu, düzeyi hedefte tutan infüzyon izler. [[K3 s. 80]] Etki yeri hedefinde ise pompa ilk bolustan sonra beklerken verilen toplam dozun zaman eğrisi yataylaşır. [[K3 s. 84]]</p>
   <div class="cols">
     <div class="card"><h3>Pompanın girdileri</h3><p>Pompa değişken hızı hesaplarken ilacın üç kompartımanlı farmakokinetik modelini, enjektördeki ilaç konsantrasyonunu ve enjektör tipini kullanır. [[K3 s. 79]]</p></div>
@@ -57,7 +57,7 @@ SAYFALAR['dersler/farmakoloji/07b'] = {
 <section class="wrap blk ders-sec" id="a07b-model">
   <h2>Aynı hedef, farklı bolus</h2>
   <p>Bir propofol hedefini yorumlamak için merkezi kompartıman hacmini (V₁), etki yeriyle dengelenme hızını (kₑ₀) ve hangi kompartımanın hedeflendiğini birlikte okumak gerekir. [[K3 s. 79–83]]</p>
-  <div class="viz"><div class="viz-head"><h3>Ağırlık değişince V₁ ne olur?</h3></div><div data-viz="a07b_hacim"></div><p class="viz-cap"></p><p class="viz-foot">Çubuklar modeldeki V₁ değerlerini aynı litre ölçeğinde gösterir. [[K3 s. 82–83]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Ağırlık değişince V₁ ne olur?</h3></div><div data-viz="a07b_hacim"></div><p class="viz-cap"></p><p class="viz-foot">Çizgiler ağırlık–hacim ilişkisini, çubuklar seçilen ağırlıktaki V₁ değerlerini gösterir. [[K3 s. 82–83]]</p></div>
   <p>Marsh, V₁’i 0,228 L/kg alır. [[K3 s. 82]] Aynı başlangıç hedefi için daha hafif hasta daha az, daha ağır hasta daha çok propofol alır. [[K3 s. 82]] Normal vücut oranlarında anlamlı olan bu hesap, yağ dokusu orantısız arttığında V₁’i fazla tahmin eder ve tipik hedefler aşırı doza yol açar. [[K3 s. 82]]</p>
   <p>Şekildeki 70 kg seçeneğinde Marsh için hesaplanan 15,96 L, Schnider’in 4,27 L değerinin yaklaşık dört katıdır. [[K3 s. 82–83]] 140 kg seçeneğinde yalnız Marsh çubuğu uzar ve hacim 31,92 L olur. [[K3 s. 82–83]] Bu karşılaştırma hacim hesabını gösterir, ilk bolusu yorumlamak için hedefleme moduna da bakmak gerekir. [[K3 s. 83–84]]</p>
   <h3>Modelin hangi parametresi değişir?</h3>
@@ -111,7 +111,7 @@ SAYFALAR['dersler/farmakoloji/07b'] = {
 <section class="wrap blk ders-sec" id="a07b-sure">
   <h2>İnfüzyon durunca ilk yarılanma ve uyanma</h2>
   <p>Sabit bir plazma düzeyini koruyan infüzyon kesilince düzeyin yarıya inmesine kadar geçen zaman, bağlama duyarlı yarılanma süresidir (CSHT). [[K3 s. 86]]</p>
-  <div class="viz"><div class="viz-head"><h3>Bir düşüş eğrisinde iki ayrı süre</h3></div><div data-viz="a07b_yarilanma"></div><p class="viz-cap"></p><p class="viz-foot">Şematik/nitel. Noktaların zamandaki yeri, belirli bir hasta için dakika tahmini vermez. [[K3 s. 87–88]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Bir düşüş eğrisinde iki ayrı süre</h3></div><div data-viz="a07b_yarilanma"></div><p class="viz-cap"></p><p class="viz-foot">Şematik/nitel. Düz eğri ardışık yarılanmaları, kesikli eğri ilk yarılanma süresi sabit kalsaydı beklenen düşüşü gösterir. [[K3 s. 87–88]]</p></div>
   <p>Burada bağlam, infüzyonun süresidir. [[K3 s. 86]] Sık kullanılan terminal eliminasyon yarı ömrünün klinik etki sürelerini karşılaştırmadaki değeri sınırlıdır. [[K3 s. 86]] En uzun CSHT kararlı durumda görülür: kompartımanlar arası net geçiş kalmaz ve giriş hızı eliminasyon hızına eşittir. [[K3 s. 86]]</p>
   <p>Şeklin ilk iki adımında aynı düşüş eğrisi üzerinde ilerleyin. [[K3 s. 87–88]] İlk adımın başlangıcı pompanın durduğu an, ikinci adımın başlangıcı ise konsantrasyonun ilk kez yarıya indiği andır. [[K3 s. 86–88]] Her aralıkta düzey kendi başlangıcına göre yarılanır, fakat yatay eksende okunan süreler farklıdır. [[K3 s. 87–88]]</p>
   <p>Dağılım klirensinin eliminasyon klirensine oranı büyüdükçe infüzyon süresine bağlı CSHT değişimi genel olarak genişler. [[K3 s. 86]]</p>

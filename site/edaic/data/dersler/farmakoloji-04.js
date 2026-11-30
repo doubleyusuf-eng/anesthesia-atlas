@@ -40,7 +40,12 @@ SAYFALAR['dersler/farmakoloji/04'] = {
 <section class="wrap blk ders-sec" id="a04-tur">
 <h2>Etkileşim nerede başlıyor?</h2>
 <p class="intro">Etkileşimi sınıflandırmak için neyin değiştiğine bakın: preparatın özelliği, vücudun ilacı işleme biçimi veya ilacın oluşturduğu yanıt. [[K3 s. 40]]</p>
-<div class="viz"><div class="viz-head"><h3>Preparattan yanıta</h3></div><div data-viz="a04_tur"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 40–42]]</p></div>
+<div class="tbl-wrap"><table class="tbl a04-tablo"><thead><tr><th>Etkileşim türü</th><th>Örnek</th></tr></thead><tbody>
+<tr><th>Farmasötik</th><td>Preparatın özellikleri: fiziksel veya kimyasal geçimsizlik. Aynı sette karışan bikarbonat ve kalsiyum çözeltide çöker. [[K3 s. 40]]</td></tr>
+<tr><th>Farmakokinetik</th><td>İlacın vücutta işlenmesi: metabolizmanın baskılanması. Amiodaron S-varfarinin metabolizmasını yavaşlatarak aktif ilacın plazma düzeyini yükseltebilir. [[K3 s. 41]]</td></tr>
+<tr><th>Farmakodinamik</th><td>Reseptör sistemi: kompetitif antagonizma. Nalokson aynı reseptör sisteminde opioid etkisini geri çevirir. [[K3 s. 42]]</td></tr>
+</tbody></table></div>
+<div class="viz"><div class="viz-head"><h3>Uygulama setinde çökelti nerede oluşur?</h3></div><div data-viz="a04_tur"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 40–42]]</p></div>
 <p>İlaç sayısıyla birlikte anlamlı etkileşim olasılığı belirgin artar, eşlik eden hastalık ise sonuçları sıklıkla ağırlaştırır. [[K3 s. 40]] Geçmişte altı ilaç çizelgesinden birine kadarında anlamlı etkileşim saptanırken bugün elektronik reçete sistemleri uyarı verebilir. [[K3 s. 40]]</p>
 <p>Komplikasyonsuz genel anestezide bile on veya daha fazla ajan kullanılabilir. [[K3 s. 40]] Bunlar kendi aralarında veya daha sık olarak hastanın zaten kullandığı ilaçlarla etkileşebilir. [[K3 s. 40]]</p>
 <h3>Farmasötik geçimsizlik nasıl fark edilir?</h3>

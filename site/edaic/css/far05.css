@@ -1,3 +1,4 @@
 .a05-tablo { width: 100%; table-layout: fixed; }
 .a05-tablo th:first-child { width: 36%; }
 .a05-tablo td, .a05-tablo th { overflow-wrap: anywhere; vertical-align: top; }
+.a05-atom text { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }

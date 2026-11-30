@@ -1,95 +1,158 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const ortala = { a: 'middle', c: 'b' };
-
+  const orta = { a: 'middle', c: 'b' };
   function secim(ad, liste) {
-    return { id: 'durum', ad, liste: liste.map(([d, etiket]) => ({ d, ad: etiket })) };
+    return { id: 'durum', ad, liste: liste.map(([d, ad]) => ({ d, ad })) };
+  }
+  function grup(x, y, icerik, olcek = 1) {
+    return `<g transform="translate(${x} ${y}) scale(${olcek})">${icerik}</g>`;
+  }
+  function yol(S, d, renk, dolgu = 'none', w = 2) {
+    return `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(renk)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
   }
 
   VIZ.a05_ph = el => SEKIL.sahne(el, {
-    baslik: 'Midazolamın pH ile değişen halka yapısı',
-    vb: [600, 190], vbDar: [360, 190],
-    secenek: secim('Ortamın pH değeri', [['asit', 'pH 4'], ['fizyolojik', 'pH 7,4']]),
+    baslik: 'Midazolamın açık ve kapalı halka yapısı',
+    vb: [640, 310], vbDar: [360, 310],
+    secenek: secim('Ortam', [ ['asit', 'pH 4'], ['fizyolojik', 'pH 7,4'] ]),
     ciz(S, t, p) {
       const kapali = p.durum === 'fizyolojik';
-      const x = S.w / 2;
-      const halka = Array.from({ length: 7 }, (_, i) => {
-        const aci = (i - 1.5) * 2 * Math.PI / 7;
-        return [x + 48 * Math.cos(aci), 86 + 48 * Math.sin(aci)];
-      });
-      if (kapali) halka.push(halka[0]);
-      return S.cizgi(halka, { renk: 'accent', w: 4 }) +
-        S.t(x, 91, kapali ? 'Kapalı' : 'Açık', ortala) +
-        S.t(x, 164, kapali ? 'İyonize olmayan form' : 'Çözeltide iyonize form', ortala);
+      // Merkezdeki diazepin, solda benzen ve üstte imidazol ile birer kenar paylaşır.
+      const iskelet = yol(S, 'M142 152 L128 119 L91 114 L68 143 L82 176 L119 181 Z M137 148 L126 125 M90 121 L74 142 M86 171 L117 175 M68 143 L48 140', 'ink') +
+        yol(S, 'M128 119 L147 94 L185 88 L212 110 M142 152 L178 166 L177 193', 'ink') +
+        yol(S, 'M147 94 L134 62 L160 42 L189 59 L185 88 M141 62 L159 48 M182 63 L179 83 M134 62 L105 52', 'ink') +
+        yol(S, 'M177 193 L208 210 L208 245 L177 263 L146 245 L146 210 Z M178 200 L202 213 M202 241 L177 256 M152 241 L152 213 M146 210 L128 199', 'ink');
+      const liaison = kapali
+        ? 'M212 110 L211 143 L178 166 M203 142 L178 159'
+        : 'M212 110 L239 108 M178 166 L194 143 M184 168 L200 146';
+      function atome(x, y, s, renk = 'ink') {
+        return `<g class="a05-atom">${S.t(x, y + 5, s, { ...orta, renk })}</g>`;
+      }
+      const model = iskelet + yol(S, liaison, 'accent', 'none', 3) +
+        atome(147, 94, 'N') + atome(160, 42, 'N') + atome(38, 139, 'Cl') + atome(122, 196, 'F') +
+        (kapali ? atome(211, 143, 'N', 'accent') : atome(254, 108, 'NH₃⁺', 'accent') + atome(200, 140, 'O', 'accent'));
+      return grup(S.w / 2 - 145, -12, model) +
+        S.t(S.w / 2, 289, kapali ? 'Kapalı halka · lipitte çözünür' : 'Açık halka · iyonize', orta);
     },
     metin: p => p.durum === 'asit'
-      ? 'pH 4’te çözeltide iyonize midazolam bulunur. [[K3 s. 46]]'
-      : 'Fizyolojik pH olan 7,4’te yedi üyeli halka kapanır ve midazolam lipitte çözünür hale gelir. [[K3 s. 46]]'
+      ? 'pH 4’te halka açıktır ve midazolam çözeltide iyonizedir. [[K3 s. 46]]'
+      : 'pH 7,4’te yedi üyeli halka kapanır. İyonize olmayan formun kan-beyin bariyerinden geçişi kolaylaşır. [[K3 s. 46]]'
   });
 
-  const halkalar = {
-    tt: { tip: ['trans', 'trans'], pay: '%58' },
-    ct: { tip: ['cis', 'trans'], pay: '%36' },
-    cc: { tip: ['cis', 'cis'], pay: '%6' }
-  };
-  function yanGorunum(S, x, tip) {
-    const y = 86, ikinci = tip === 'cis' ? y - 30 : y + 30;
-    return S.cizgi([[x - 48, y], [x + 48, y]], { renk: 'muted', w: 4 }) +
-      S.cizgi([[x - 26, y], [x - 26, y - 30]], { renk: 'accent' }) +
-      S.cizgi([[x + 26, y], [x + 26, ikinci]], { renk: 'accent' }) +
-      S.daire(x - 26, y - 30, 7, { renk: 'accent', dolgu: 'accent' }) +
-      S.daire(x + 26, ikinci, 7, { renk: 'accent', dolgu: 'accent' }) +
-      S.t(x, 143, tip, ortala);
+  const izomerler = [
+    { d: 'tt', ad: 'trans-trans', pay: 58 }, { d: 'ct', ad: 'cis-trans', pay: 36 },
+    { d: 'cc', ad: 'cis-cis', pay: 6 }
+  ];
+  function halka(S, x, cis) {
+    // İki komşu konumdaki gruplar, halka yüzünün üstüne veya altına uzanır.
+    const yuz = yol(S, 'M-56 0 L-27 -20 L28 -20 L56 0 L27 21 L-27 21 Z', 'basic', 'basic-soft') +
+      yol(S, 'M-56 0 L-27 21 L27 21 L56 0', 'basic', 'none', 4);
+    const sol = yol(S, 'M-27 21 L-35 -29 L-25 -29 Z', 'accent', 'accent');
+    const sag = cis ? yol(S, 'M27 21 L23 -29 L33 -29 Z', 'clin', 'clin') :
+      Array.from({ length: 7 }, (_, i) => yol(S, `M${27-i*.7} ${25+i*6} h${1+i*1.4}`, 'clin')).join('');
+    return grup(x, 103, yuz + sol + sag +
+      S.t(-30, -36, 'A', { ...orta, renk: 'accent' }) +
+      S.t(28, cis ? -36 : 84, 'B', { ...orta, renk: 'clin' }));
   }
   VIZ.a05_halka = el => SEKIL.sahne(el, {
-    baslik: 'Mivakuryumda iki halkanın cis veya trans düzeni ve preparattaki payı',
-    vb: [600, 194], vbDar: [360, 194],
-    secenek: secim('Mivakuryum izomeri', [['tt', 'trans-trans'], ['ct', 'cis-trans'], ['cc', 'cis-cis']]),
+    baslik: 'Halka yüzleri ve mivakuryum izomerlerinin oranları',
+    vb: [640, 296], vbDar: [360, 296],
+    secenek: secim('İzomer', izomerler.map(z => [z.d, z.ad])),
     ciz(S, t, p) {
-      const durum = halkalar[p.durum], sol = S.w * 0.26, sag = S.w - sol;
-      return S.t(sol, 26, 'İlk halka', ortala) + S.t(sag, 26, 'İkinci halka', ortala) +
-        yanGorunum(S, sol, durum.tip[0]) + yanGorunum(S, sag, durum.tip[1]) +
-        S.t(S.w / 2, 180, 'Karışımdaki payı ' + durum.pay, ortala);
+      const z = izomerler.find(v => v.d === p.durum);
+      const sol = S.w * .26, sag = S.w - sol;
+      const w = S.w - 58;
+      let bas = 29;
+      const serit = izomerler.map(v => {
+        const en = w * v.pay / 100;
+        const renk = v === z ? 'accent' : 'line';
+        const parca = `<rect x="${bas}" y="247" width="${en}" height="13" fill="${S.renk(renk)}" stroke="${S.renk('paper')}"/>`;
+        bas += en;
+        return parca;
+      }).join('');
+      return halka(S, sol, p.durum !== 'tt') + halka(S, sag, p.durum === 'cc') +
+        S.t(sol, 28, z.ad.split('-')[0], orta) + S.t(sag, 28, z.ad.split('-')[1], orta) +
+        S.t(S.w / 2, 237, 'Karışımdaki payı', orta) + serit +
+        S.t(S.w / 2, 285, z.ad + ' · %' + z.pay, { ...orta, renk: 'accent' });
     },
-    metin: p => {
-      const durum = halkalar[p.durum];
-      return 'Mivakuryumda ' + durum.tip.join('-') + ' izomerinin payı ' + durum.pay + ' olarak verilir. [[K3 s. 47]]';
-    }
+    metin: p => ({
+      tt: 'Her iki halkada da A ve B karşı yüzlerdedir. [[K3 s. 47]]',
+      ct: 'Solda A ve B aynı yüzde, sağda karşı yüzlerdedir. [[K3 s. 47]]',
+      cc: 'Her iki halkada da A ve B aynı yüze uzanır. [[K3 s. 47]]'
+    })[p.durum]
   });
 
+  const renkler = ['accent', 'basic', 'clin', 'muted'];
+  function kure(S, x, y, r, renk, yazi) {
+    return S.daire(x, y, r, { dolgu: renk === 'muted' ? 'paper' : renk + '-soft', renk, w: 2.6 }) +
+      (yazi ? S.t(x, y + 5, yazi, orta) : '');
+  }
   VIZ.a05_yon = el => SEKIL.sahne(el, {
-    baslik: 'En küçük atom numarası arkadayken kalan üç atomun azalan atom numarası yönü',
-    vb: [600, 222], vbDar: [360, 222],
-    secenek: secim('Mutlak konfigürasyon', [['R', 'R (rectus)'], ['S', 'S (sinister)']]),
+    baslik: 'Kiral merkezin dört bağı ve öncelik sırası',
+    vb: [640, 313], vbDar: [360, 313], hareket: true, sure: 8,
+    secenek: secim('Düzen', [ ['R', 'R (rectus)'], ['S', 'S (sinister)'] ]),
     ciz(S, t, p) {
-      const x = S.w / 2, yon = p.durum === 'R' ? 1 : -1;
-      const ust = [x, 40], orta = [x + yon * 91, 150], son = [x - yon * 91, 150];
-      return [ust, orta, son].map(n => S.cizgi([[x, 107], n], { renk: 'line' })).join('') +
-        S.t(x, 113, p.durum, ortala) +
-        S.ok([[x + yon * 46, 53], [x + yon * 88, 113]], { renk: 'accent' }) +
-        S.ok([[x + yon * 46, 159], [x - yon * 43, 159]], { renk: 'accent' }) +
-        [ust, orta, son].map(([cx,cy],i) => S.kutu(cx-42,cy-16,84,32,{
-          yazi:['En büyük','Ortanca','En küçük'][i], renk:'basic', dolgu:'basic-soft'
-        })).join('') + S.t(x, 202, 'Öndeki üç atomun atom numarası', ortala);
+      const yon = p.durum === 'R' ? 1 : -1;
+      // Ortografik izdüşüm. Hafif eğim arka grubu merkezin arkasından görünür kılar.
+      const egim = .53 + .14 * Math.sin(t * Math.PI / 4);
+      const arka = [0, -93 * Math.sin(egim)];
+      // Ekran düzleminde sabit bir dönüş uygula.
+      const cevir = ([x, y]) => [x * .866 - y * .5, x * .5 + y * .866];
+      // Ön üçgen ile arka bağın aynı doğrultuda görünmemesi için bakış azimutunu değiştir.
+      const on = [0, 1, 2].map(i => {
+        const aci = i * Math.PI * 2 / 3 + .53;
+        return cevir([yon * 87 * Math.sin(aci), -87 * Math.cos(aci) * Math.cos(egim) + 31 * Math.sin(egim)]);
+      });
+      const geri = cevir(arka);
+      const yuzler = on.map((n, i) => {
+        const yuz = [geri, n, on[(i + 1) % on.length], geri];
+        return `<g opacity=".14">${S.cizgi(yuz, { renk: 'basic', dolgu: 'basic-soft', w: 1.3 })}</g>`;
+      }).join('');
+      const govde = yuzler + S.cizgi([ [0, 0], geri ], { renk: 'muted', kesik: true }) +
+        kure(S, ...geri, 13, 'muted', '4') +
+        on.map((n, i) => S.cizgi([ [0, 0], n ], { renk: renkler[i], w: 5 })).join('') +
+        S.daire(0, 0, 11, { dolgu: 'paper', renk: 'ink' }) +
+        on.map((n, i) => kure(S, ...n, 17, renkler[i], String(i + 1))).join('');
+      const aci0 = Math.atan2(on[0][1], on[0][0]);
+      const yay = Array.from({ length: 49 }, (_, i) => {
+        const a = aci0 + yon * i / 48 * Math.PI * 1.36;
+        return [113 * Math.cos(a), 113 * Math.sin(a)];
+      });
+      return grup(S.w / 2, 130, S.ok(yay, { renk: 'accent' }) +
+        S.akis(yay, t, { n: 1, hiz: .27, renk: 'accent' }) + govde) +
+        S.t(S.w / 2, 273, '1 → 2 → 3 · ' + (yon === 1 ? 'saat yönünde' : 'saat yönünün tersine'), orta) +
+        S.t(S.w / 2, 299, '4 · en düşük öncelik, arkada', { a: 'middle', renk: 'muted' });
     },
-    metin: p => 'Merkeze doğrudan bağlı atomlardan atom numarası en küçük olanı arkaya yerleştirin. [[K3 s. 48]] ' +
-      (p.durum === 'R' ? 'Kalan üçünde atom numarası saat yönünde azalırsa düzen R’dir.' :
-        'Kalan üçünde atom numarası saat yönünün tersine azalırsa düzen S’dir.') + ' [[K3 s. 48]]'
+    metin: p => 'En düşük öncelikli grup arkadayken diğer üç grubu azalan atom numarasına göre izleyin. ' +
+      (p.durum === 'R' ? 'Saat yönü R düzenini gösterir.' : 'Saat yönünün tersi S düzenini gösterir.') + ' [[K3 s. 48–49]]'
   });
 
+  function kiralSimge(S, x, y, sag) {
+    const yon = sag ? 1 : -1;
+    const c = sag ? 'clin' : 'basic';
+    const govde = yol(S, 'M0 0 L0 -16 M0 0 L-14 10 M0 0 L9 14 L16 9 Z', c, c) +
+      yol(S, 'M2 -3 l2 2 M5 -7 l4 3 M9 -12 l5 4', c);
+    return grup(x, y, `<g transform="scale(${yon} 1)">${govde}</g>`);
+  }
   VIZ.a05_karisim = el => SEKIL.sahne(el, {
-    baslik: 'Bupivakain preparatında R ve S enantiyomerlerinin payı',
-    vb: [600, 132], vbDar: [360, 132],
-    secenek: secim('Preparat', [['rasemik', 'Rasemik bupivakain'], ['saf', 'Levobupivakain']]),
+    baslik: 'Çözelti örneğinde bupivakain enantiyomerleri',
+    vb: [640, 240], vbDar: [360, 240],
+    secenek: secim('Preparat', [ ['rasemik', 'Rasemik bupivakain'], ['saf', 'Levobupivakain'] ]),
     ciz(S, t, p) {
-      const rasemik = p.durum === 'rasemik', w = S.w - 48;
-      return S.t(S.w / 2, 32, 'Preparatın bileşimi', ortala) +
-        S.kutu(24, 54, rasemik ? w / 2 : w, 52, { r: 0, yazi: 'S', renk: 'basic', dolgu: 'basic-soft' }) +
-        (rasemik ? S.kutu(S.w / 2, 54, w / 2, 52, { r: 0, yazi: 'R', renk: 'clin', dolgu: 'clin-soft' }) : '');
+      const rasemik = p.durum === 'rasemik';
+      const kap = yol(S, 'M-129 24 L-129 146 Q-129 163 -112 163 H112 Q129 163 129 146 V24', 'muted') +
+        yol(S, 'M-123 53 Q-110 61 -89 59 H89 Q112 61 123 53 V146 Q123 157 112 157 H-112 Q-123 157 -123 146 Z', 'basic', 'basic-soft', 1.4);
+      const simgeler = Array.from({ length: 8 }, (_, i) => {
+        const sutun = i % 4, satir = Math.floor(i / 4);
+        return kiralSimge(S, -89 + sutun * 59 + satir * 3, 83 + 49 * satir, rasemik && (sutun + satir) % 2 === 0);
+      }).join('');
+      return grup(S.w / 2, 0, kap + simgeler) +
+        kiralSimge(S, S.w / 2 - 107, 207, false) + S.t(S.w / 2 - 84, 212, 'S biçimi') +
+        kiralSimge(S, S.w / 2 + 30, 207, true) + S.t(S.w / 2 + 53, 212, 'R biçimi');
     },
     metin: p => p.durum === 'rasemik'
-      ? 'Rasemik bupivakainde S ve R enantiyomerleri eşit yer tutar. [[K3 s. 50]]'
-      : 'Levobupivakain, yalnız S enantiyomerini içeren saf preparattır. [[K3 s. 50]]'
+      ? 'Rasemik bupivakainde birbirinin ayna görüntüsü olan S ve R biçimleri eşit miktardadır. [[K3 s. 50]]'
+      : 'Levobupivakain yalnız S biçimini içerir. [[K3 s. 50]]'
   });
 })();

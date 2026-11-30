@@ -1,114 +1,199 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const frame = { vb: [610, 265], vbDar: [340, 265] };
-  const choice = (ad, entries) => ({
-    id: 'secim', ad, liste: entries.map(([d, label]) => ({ d, ad: label })),
-  });
-  const path = (S, points, style) =>
-    S.cizgi(points.map(([x, y]) => [24 + x * (S.w - 54), y]), style);
+  const grafik = { vb: [600, 290], vbDar: [360, 290] };
+  const sec = (ad, liste) => ({ id: 'secim', ad, liste: liste.map(([d, ad]) => ({ d, ad })) });
+  const merkez = { a: 'middle', c: 'k' };
+  const nokta = (S, x, y, renk) => S.daire(x, y, 5, { dolgu: renk, renk: 'paper', w: 2 });
+  const yol = (S, d, renk, dolgu = 'none', w = 2) =>
+    `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(renk)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
   VIZ.a07b_hedef = el => SEKIL.sahne(el, {
-    ...frame, baslik: 'Hedef seçimine göre plazma ve etki yeri eğrileri',
-    secenek: choice('Hedef', [['plazma', 'Plazma'], ['etki', 'Etki yeri']]),
+    vb: [600, 340], vbDar: [360, 340], baslik: 'Hedefe ulaşırken konsantrasyon ve toplam doz',
+    secenek: sec('Hedef', [ ['plazma', 'Plazma'], ['etki', 'Etki yeri'] ]),
     ciz(S, t, p) {
       const etki = p.secim === 'etki';
-      const plazma = etki ? [[0, 197], [.09, 65], [.20, 83], [.35, 104], [.52, 117], [.65, 120], [1, 120]]
-        : [[0, 197], [.09, 120], [1, 120]];
-      const etkiYeri = etki ? [[0, 197], [.09, 194], [.20, 177], [.35, 149], [.52, 128], [.65, 120], [1, 120]]
-        : [[0, 197], [.10, 191], [.22, 171], [.40, 149], [.58, 134], [.78, 124], [1, 120]];
-      return S.t(24, 25, 'Konsantrasyon', { c: 'b' })
-        + S.t(24, 50, 'Plazma ━', { renk: 'basic' })
-        + S.t(S.w - 30, 50, 'Etki yeri ┄', { a: 'end', renk: 'clin' })
-        + S.ok([[24, 199], [S.w - 16, 199]], { renk: 'muted' })
-        + path(S, [[0, 120], [1, 120]], { renk: 'muted', kesik: true })
-        + S.t(S.w - 32, 107, 'Hedef', { a: 'end' })
-        + path(S, plazma, { renk: 'basic', w: 4 })
-        + path(S, etkiYeri, { renk: 'clin', kesik: true, w: 3 })
-        + S.t(S.w - 17, 221, 'Zaman', { a: 'end' })
-        + S.t(S.w / 2, 249, etki ? 'Bolus → duraklama → idame' : 'Bolus → idame', { a: 'middle', c: 'b' });
+      const x = u => 22 + (S.w - 48) * u;
+      const y = c => 160 - 64 * c;
+      const doz = d => 290 - 75 * d;
+      const bolus = .07, bulusma = .54;
+      const plazma = u => {
+        if (u < bolus) return u / bolus * (etki ? 1.62 : 1);
+        const kalan = Math.max(0, (bulusma - u) / (bulusma - bolus));
+        return 1 + (etki ? .62 * kalan ** 1.4 : 0);
+      };
+      const etkiYeri = u => etki
+        ? 1 - (1 - Math.min(1, u / bulusma) ** 1.55) ** 2
+        : (1 - Math.exp(-5 * u)) ** 1.35;
+      const toplam = u => {
+        const ilk = etki ? .53 : .38;
+        const idame = etki ? bulusma : bolus;
+        return ilk * Math.min(1, u / bolus) + .58 * Math.log1p(Math.max(0, u - idame) * 1.8);
+      };
+      const egri = (fn, eksen, renk, kesik = false) => S.cizgi(Array.from({ length: 201 },
+        (_, i) => [x(i / 200), eksen(fn(i / 200))]), { renk, kesik, w: 3 });
+      const panel = (taban, yukseklik) => S.cizgi([ [x(0), taban - yukseklik], [x(0), taban], [x(1), taban] ], { renk: 'muted', w: 1 });
+      let s = '';
+      if (etki) {
+        for (const [ust, alt] of [ [42, 160], [214, 290] ]) {
+          s += S.kutu(x(bolus), ust, x(bulusma) - x(bolus), alt - ust, { dolgu: 'warn-soft', renk: 'none', r: 0 });
+        }
+      }
+      return s + panel(160, 118) + panel(290, 76)
+        + S.t(18, 24, 'Konsantrasyon', { c: 'b' })
+        + S.t(S.w - 20, 24, '━ Plazma   ┄ Etki yeri', { a: 'end', c: 'k' })
+        + egri(plazma, y, 'basic') + egri(etkiYeri, y, 'clin', true)
+        + S.t(x(1), y(1) - 10, 'Hedef', { a: 'end', c: 'k' })
+        + S.t(18, 200, 'Verilen toplam doz', { c: 'b' })
+        + egri(toplam, doz, 'accent')
+        + S.t(etki ? x(.30) : x(.13), doz(etki ? .53 : .38) - 12, etki ? 'Duraklama' : 'Bolus', merkez)
+        + S.t(x(.82), doz(toplam(.82)) - 10, 'İdame', merkez)
+        + S.t(x(.5), 323, 'Zaman →', merkez);
     },
     metin: p => p.secim === 'etki'
-      ? 'Plazma düzeyi düşerken etki yeri düzeyi hedefi aşmadan yükselir. [[K3 s. 80]] İkisi hedefte buluşunca pompa yeniden çalışır. [[K3 s. 80]]'
-      : 'Pompa bolusla plazmayı hedefe getirir ve infüzyonla orada tutar. [[K3 s. 80]] Etki yerinin hedefe yaklaşma hızını model ve kₑ₀ belirler. [[K3 s. 80]]',
+      ? 'Gölgeli aralıkta pompa durur: toplam doz sabitken plazma düzeyi düşer, etki yeri düzeyi yükselir; ikisi hedefte buluşunca pompa yeniden çalışır, hedef aşılmaz. [[K3 s. 80, 84]]'
+      : 'İlk bolustan sonra toplam doz artmayı sürdürür. Plazma hedefte tutulurken etki yeri hedefe geriden yaklaşır; hızını model ve kₑ₀ belirler. [[K3 s. 80]]',
   });
 
-  VIZ.a07b_hacim = el => SEKIL.sahne(el, {
-    vb: [610, 190], vbDar: [340, 190], baslik: 'İki ağırlıkta merkezi kompartıman hacmi',
-    secenek: choice('Ağırlık', [['70', '70 kg'], ['140', '140 kg']]),
-    ciz(S, t, p) {
-      const agir = p.secim === '140';
-      const row = (y, ad, deger, etiket, renk) =>
-        S.t(18, y, ad, { c: 'b' }) + S.t(S.w - 18, y, etiket, { a: 'end' })
-        + S.kutu(18, y + 14, (S.w - 36) * deger / 31.92, 21, { renk, dolgu: renk + '-soft', r: 3 });
-      return row(33, 'Marsh · V₁', agir ? 31.92 : 15.96, agir ? '31,92 L' : '15,96 L', 'basic')
-        + row(122, 'Schnider · V₁', 4.27, '4,27 L', 'clin');
+  VIZ.a07b_hacim = el => SEKIL.grafik(el, {
+    ...grafik, baslik: 'Ağırlığa göre iki modelin merkezi hacmi',
+    secenek: sec('Ağırlık', [ ['70', '70 kg'], ['140', '140 kg'] ]),
+    x: { min: 62, max: 148, ad: 'Ağırlık (kg)', adimlar: [70, 140] },
+    y: { min: 0, max: 38, ad: '', adimlar: [4.27, 15.96, 31.92] },
+    egriler: [
+      { f: kg => kg >= 70 && kg <= 140 ? .228 * kg : NaN, renk: 'basic' },
+      { f: kg => kg >= 70 && kg <= 140 ? 4.27 : NaN, renk: 'clin', kesik: true },
+    ],
+    ek(S, p, X, Y) {
+      const kg = +p.secim;
+      const bar = (offset, v, renk) => S.kutu(X(kg) + offset, Y(v), 8, Y(0) - Y(v), { renk, dolgu: renk, r: 1 });
+      return S.t(X(65), Y(35), 'V₁ (L)', { c: 'k' })
+        + bar(-8, .228 * kg, 'basic') + bar(0, 4.27, 'clin')
+        + S.t(X(101), Y(.228 * 101) - 12, 'Marsh', { ...merkez, renk: 'basic' })
+        + S.t(X(105), Y(4.27) - 10, 'Schnider', { ...merkez, renk: 'clin' });
     },
-    metin: p => p.secim === '70'
-      ? '70 kg’da Schnider’in V₁ değeri Marsh’ın yaklaşık dörtte biridir. [[K3 s. 82–83]]'
-      : '70 kg’dan 140 kg’a çıkıldığında Marsh’ta V₁ iki katına çıkar, Schnider’de sabit kalır. [[K3 s. 82–83]]',
+    okuma: p => `${p.secim} kg’da Marsh (0,228 L/kg) için V₁ ${p.secim === '70' ? '15,96' : '31,92'} L, Schnider için 4,27 L’dir. [[K3 s. 82–83]]`,
   });
 
-  const kombinasyonlar = {
-    prop: { konum: .14, ad: 'Propofol ağırlıklı', metin: 'Aynı etki için propofol hedefi yükseltildiğinde remifentanil hedefi düşürülebilir. [[K3 s. 84]]' },
-    orta: { konum: .43, ad: 'En güçlü sinerji', metin: 'Eğrinin içe doğru en çok büküldüğü bölgede sinerji en güçlüdür. [[K3 s. 85]]' },
-    remi: { konum: .83, ad: 'Remifentanil ağırlıklı', metin: 'Remifentanil hedefini artırmak aynı etki için daha düşük bir propofol hedefi seçmeye olanak verir. [[K3 s. 84]]' },
-  };
-  VIZ.a07b_sinerji = el => SEKIL.sahne(el, {
-    ...frame, baslik: 'Propofol ve remifentanil izobologramı',
-    secenek: choice('Kombinasyon', Object.entries(kombinasyonlar).map(([d, v]) => [d, v.ad])),
-    ciz(S, t, p) {
-      const x = u => 28 + u * (S.w - 62);
-      const y = u => 202 - 140 * Math.pow(1 - u, 3);
-      const u = kombinasyonlar[p.secim].konum;
-      return S.t(24, 29, 'Propofol hedefi', { c: 'b' })
-        + S.ok([[28, 205], [28, 44]], { renk: 'muted' })
-        + S.ok([[28, 205], [S.w - 16, 205]], { renk: 'muted' })
-        + S.cizgi(Array.from({ length: 61 }, (_, i) => [x(i / 60), y(i / 60)]), { renk: 'basic', w: 3 })
-        + S.daire(x(u), y(u), 7, { dolgu: 'clin', renk: 'paper' })
-        + S.t(S.w - 18, 235, 'Remifentanil hedefi', { a: 'end', c: 'b' });
+  const sinerji = x => (1 - x) / (1 + 4 * x);
+  const kombinasyon = { prop: .12, orta: .31, remi: .78 };
+  VIZ.a07b_sinerji = el => SEKIL.grafik(el, {
+    ...grafik, baslik: 'Eş etki eğrisinde propofol ve remifentanil hedefleri',
+    secenek: sec('Kombinasyon', [ ['orta', 'En güçlü sinerji'], ['prop', 'Propofol ağırlıklı'], ['remi', 'Remifentanil ağırlıklı'] ]),
+    x: { min: 0, max: 1, ad: 'Remifentanil hedefi →' }, y: { min: 0, max: 1, ad: 'Propofol hedefi →' },
+    egriler: [{ f: sinerji, renk: 'basic' }],
+    ek(S, p, X, Y) {
+      const x = kombinasyon[p.secim], y = sinerji(x);
+      const cx = X(.31), cy = Y(sinerji(.31));
+      return `<ellipse cx="${cx}" cy="${cy}" rx="${X(.155)-X(0)}" ry="22" transform="rotate(29 ${cx} ${cy})" fill="none" stroke="${S.renk('muted')}" stroke-dasharray="4 4"/>`
+        + S.t(X(.65), Y(.74), 'Eş etki eğrisi', merkez)
+        + S.ok([ [X(.65), Y(.70)], [X(.58), Y(sinerji(.58)) - 5] ], { renk: 'basic', w: 1.5 })
+        + S.cizgi([ [X(0), Y(y)], [X(x), Y(y)], [X(x), Y(0)] ], { renk: 'clin', kesik: true })
+        + nokta(S, X(x), Y(y), 'clin');
     },
-    metin: p => kombinasyonlar[p.secim].metin,
+    okuma: p => ({
+      orta: 'Kesikli oval, eğrinin içe büküldüğü ve sinerjinin en güçlü olduğu bölgeyi çevreler. [[K3 s. 85]]',
+      prop: 'Sol üstte aynı etki daha yüksek propofol ve daha düşük remifentanil hedefiyle sağlanır. [[K3 s. 84–85]]',
+      remi: 'Sağ altta aynı etki daha yüksek remifentanil ve daha düşük propofol hedefiyle sağlanır. [[K3 s. 84–85]]',
+    })[p.secim],
   });
+
+  // İki kesitte de bağlantı aynı yatay konumdadır. Açıldığında yalnız proksimal akış sürer.
+  function baglanti(S, t, acik, gaz) {
+    const uc = acik ? 187 : 207, y = 80;
+    const renk = gaz ? 'basic' : 'clin';
+    const once = [ [123, 65], [137, 65], [145, 75], [157, y], [uc - 8, y] ];
+    const sonra = [ [216, y], [230, y], [240, 76], [251, 76] ];
+    const tup = pts => S.cizgi(pts, { renk: 'muted', w: gaz ? 12 : 6 })
+      + S.cizgi(pts, { renk: 'paper', w: gaz ? 8 : 3 });
+    let s = tup(once) + tup(sonra)
+      + yol(S, `M${uc-10} 74 h6 l5 3 h5 v6 h-5 l-5 3 h-6 z`, 'muted', 'paper')
+      + yol(S, 'M207 73 h8 l5 3 v8 l-5 3 h-8 z', 'muted', 'paper')
+      + S.akis(once, t, { renk, n: 5, r: 2.1 });
+    if (!acik) s += S.akis(sonra, t, { renk, n: 3, r: 2 });
+    if (acik) s += yol(S, 'M197 69 l-4 9 7 -2 -5 13', 'warn', 'none', 2.5);
+    return s;
+  }
+
+  function pompa(S, t, acik) {
+    let s = yol(S, 'M13 81 Q12 78 17 76 l10 -3 h79 l10 9 4 24 q1 5 -5 5 H15 q-5 0 -4 -6 z', 'muted', 'basic-soft')
+      + yol(S, 'M13 55 h5 v6 h25 v5 H18 v5 h-5 z', 'muted', 'paper')
+      + yol(S, 'M34 53 h67 v4 l10 3 v3 h12 v5 h-12 v3 l-10 3 H34 z', 'muted', 'paper')
+      + yol(S, 'M46 56 h51 v15 H46 z', 'clin', 'clin-soft', 1)
+      + yol(S, 'M43 55 v17 M34 50 v26 M64 55 v5 M74 55 v5 M84 55 v5', 'muted')
+      + S.kutu(23, 85, 52, 17, { renk: 'muted', dolgu: 'paper', r: 2 })
+      + yol(S, 'M28 98 l9 -7 h32', 'clin')
+      + S.daire(100, 94, 6, { dolgu: 'paper', renk: 'muted' })
+      + baglanti(S, t, acik, false);
+    // Damarın çift duvarı ve lümene giren periferik kanül.
+    s += yol(S, 'M229 121 q24 -15 46 -17 t56 -7 v14 q-33 0 -53 7 t-49 18 z', 'basic', 'basic-soft')
+      + yol(S, 'M251 73 l14 1 30 29 -3 4 -31 -25 -10 -2 z', 'muted', 'paper')
+      + yol(S, 'M255 72 l6 -5 13 11 -6 5 z', 'basic', 'basic-soft');
+    if (!acik) s += S.akis([ [253, 76], [263, 78], [294, 105], [312, 104], [327, 103] ], t, { renk: 'clin', n: 5, r: 2.1 });
+    return s;
+  }
+
+  function gazDevresi(S, t, acik) {
+    // Örnekleme kolu hasta tarafında kalır; dalga ekshale ajanın nitel izidir.
+    let s = yol(S, 'M16 109 V55 q0 -5 5 -5 h39 l5 9 h41 v49 z', 'muted', 'basic-soft')
+      + yol(S, 'M33 49 V37 h22 v12 M31 37 h26 v-6 H31 z', 'muted', 'paper')
+      + yol(S, 'M80 60 h27 v3 h16 v6 h-16 v5 H80 z', 'muted', 'paper')
+      + S.kutu(25, 64, 34, 30, { dolgu: 'paper', renk: 'muted', r: 3 })
+      + yol(S, 'M34 86 l7 -13 7 13 z', 'basic', 'basic-soft')
+      + baglanti(S, t, acik, true)
+      + yol(S, 'M250 71 h14 l14 -18 q4 -4 7 0 l15 36 q1 5 -5 5 l-32 -13 h-13 z', 'muted', 'basic-soft')
+      + yol(S, 'M286 51 q4 -2 6 3 l13 33 q2 6 -4 8 l-4 -1 z', 'basic', 'paper')
+      + yol(S, 'M234 75 V47 Q234 33 220 33 H204', 'muted', 'none', 1.5)
+      + S.kutu(146, 16, 59, 34, { dolgu: 'paper', renk: 'muted', r: 4 })
+      + yol(S, acik ? 'M152 41 h46' : 'M152 41 h4 l3 -16 h9 l2 16 h7 l3 -16 h9 l2 16 h7', 'basic')
+      + S.t(222, 25, 'Gaz analizi', { c: 'k' });
+    if (!acik) s += S.akis([ [253, 76], [267, 76], [288, 80] ], t, { renk: 'basic', n: 3, r: 2.3 });
+    return s;
+  }
 
   VIZ.a07b_iletim = el => SEKIL.sahne(el, {
-    ...frame, baslik: 'Uygulama yoluna göre iletim kesintisinin izlenmesi',
-    secenek: choice('Uygulama', [['tiva', 'TİVA'], ['volatil', 'Volatil anestezi']]),
+    vb: [690, 190], vbDar: [350, 366], baslik: 'İnfüzyon hattı ve solunum devresinde iletim', hareket: true,
+    secenek: sec('Hat', [ ['acik', 'Bağlantı ayrılmış'], ['tam', 'Bağlantı sağlam'] ]),
     ciz(S, t, p) {
-      const tiva = p.secim === 'tiva';
-      const kutu = (y, yazi, renk) => S.kutu(20, y, S.w - 40, 51, { yazi, renk, dolgu: renk + '-soft' });
-      const orta = S.w / 2;
-      const ok = y => S.ok([ [orta, y], [orta, y + 19] ], { renk: 'muted' });
-      return kutu(15, tiva ? 'Propofol infüzyonu' : 'Volatil ajan', 'basic') + ok(70)
-        + kutu(94, tiva ? 'İnfüzyon bağlantısı ayrılır' : 'Solunum devresi arızalanır', 'warn') + ok(150)
-        + kutu(175, tiva ? ['İletim kesintisi için', 'eşdeğer bir gösterge yok'] : ['Ekshale gaz analizi', 'iletim kaybını gösterir'], 'clin');
+      const acik = p.secim === 'acik';
+      const panel = (gaz, x, y) => `<g transform="translate(${x} ${y})">`
+        + S.t(12, 19, gaz ? 'Volatil anestezi' : 'TİVA', { c: 'b' })
+        + (gaz ? gazDevresi(S, t, acik) : pompa(S, t, acik))
+        + S.t(12, 158, gaz ? 'Vaporizatör' : 'TCI pompası', { c: 'k' })
+        + S.t(324, 158, gaz ? 'Maske' : 'Damar yolu', { c: 'k', a: 'end' }) + '</g>';
+      return panel(false, 2, 8) + panel(true, S.dar ? 2 : 348, S.dar ? 190 : 8);
     },
-    metin: p => p.secim === 'tiva'
-      ? 'Propofol hattının ayrılması pompadaki konsantrasyon tahmininden anlaşılamaz. [[K3 s. 86]]'
-      : 'Ekshale gaz analizi derinliğin gerçek zamanlı, dolaylı bir ölçüsüdür ve volatil ajanın iletilememesini saptamaya olanak verir. [[K3 s. 86]]',
+    metin: p => p.secim === 'acik'
+      ? 'Volatil ajanın hastaya verilememesi ekshale gaz analizinde saptanır; bağlantısı ayrılmış propofol infüzyonunda böyle bir gösterge yoktur. [[K3 s. 86]]'
+      : 'Ekshale gaz analizi anestezi derinliğinin gerçek zamanlı, dolaylı bir ölçüsüdür. TİVA’da yeterli ilacın hastaya ulaştığını güvenceye alan eşdeğer bir mekanizma yoktur. [[K3 s. 86]]',
   });
 
-  VIZ.a07b_yarilanma = el => SEKIL.adim(el, {
-    ...frame, baslik: 'İnfüzyonun bitiminden sonra plazma düzeyinin düşüşü', oto: false,
-    ortak(S, i) {
-      const x = u => 25 + u * (S.w - 62);
-      const base = 202, y = oran => base - 136 * oran;
-      const noktalar = [[0, 1], [.08, .70], [.18, .5], [.30, .38], [.53, .25], [.72, .17], [.94, .12]];
-      const an = [2, 4, 6][i], [u, oran] = noktalar[an];
-      const etiket = ['İlk yarılanma', 'Sonraki yarılanma', 'Uyanma düzeyine iniş'][i];
-      return S.t(25, 26, 'Plazma konsantrasyonu', { c: 'b' })
-        + S.t(25, 53, 'İnfüzyon sonu', { c: 'm' })
-        + S.ok([[25, base], [S.w - 15, base]], { renk: 'muted' })
-        + S.cizgi([[25, y(oran)], [x(u), y(oran)], [x(u), base]], { renk: 'clin', kesik: true })
-        + S.cizgi(noktalar.map(([a, b]) => [x(a), y(b)]), { renk: 'basic', w: 3 })
-        + S.daire(x(u), y(oran), 6, { renk: 'clin', dolgu: 'clin-soft' })
-        + S.t(S.w - 20, 109, etiket, { a: 'end', c: 'b' })
-        + S.t(S.w - 15, 233, 'İnfüzyon kesildikten sonra geçen süre', { a: 'end' });
-    },
-    adimlar: [
-      { ad: 'İlk yarı', metin: 'İnfüzyonun kesildiği andan işaretli noktaya kadar geçen süre CSHT’dir. [[K3 s. 86]]' },
-      { ad: 'İkinci yarı', metin: 'Düzey yeniden yarıya indiğinde geçen ek süre, ilk yarılanmadan muhtemelen çok daha uzundur. [[K3 s. 87]]' },
-      { ad: 'Uyanma', metin: 'Uzun ve uyarıcı cerrahi sonrasında uyanma düzeyi ilk yarının çok altında olabilir. [[K3 s. 88]] Pompadaki azalma süresi, infüzyon sonundan seçilen düzeye kadar hesaplanır. [[K3 s. 85]]' },
+  const ilkYari = .17;
+  const dusus = x => 1 / (1 + x / ilkYari);
+  VIZ.a07b_yarilanma = el => SEKIL.grafik(el, {
+    ...grafik, baslik: 'İnfüzyon sonundan itibaren ardışık yarılanma aralıkları',
+    secenek: sec('Aralık', [ ['ilk', 'İlk yarı'], ['ikinci', 'İkinci yarı'], ['uyanma', 'Uyanma'] ]),
+    x: { min: 0, max: 1, ad: 'İnfüzyon kesildikten sonra geçen süre →' },
+    y: { min: 0, max: 1.18, ad: 'Plazma konsantrasyonu' },
+    egriler: [
+      { f: dusus, renk: 'basic' },
+      { f: x => x < ilkYari ? NaN : 2 ** (-x / ilkYari), renk: 'muted', kesik: true, w: 2 },
     ],
+    ek(S, p, X, Y) {
+      const ikinci = p.secim === 'ikinci', uyanma = p.secim === 'uyanma';
+      const bas = ikinci ? ilkYari : 0;
+      const son = uyanma ? .89 : ikinci ? 3 * ilkYari : ilkYari;
+      const c = dusus(son);
+      return S.cizgi([ [X(0), Y(c)], [X(son), Y(c)], [X(son), Y(0)] ], { renk: 'clin', kesik: true, w: 1.4 })
+        + S.cizgi([ [X(bas), Y(dusus(bas))], [X(bas), Y(0)] ], { renk: 'clin', kesik: true, w: 1.4 })
+        + nokta(S, X(bas), Y(dusus(bas)), 'clin') + nokta(S, X(son), Y(c), 'clin')
+        + S.ok([ [X(bas), Y(0) + 13], [X(son), Y(0) + 13] ], { renk: 'clin', cift: true })
+        + S.t(X(.65), Y(.95), uyanma ? 'Uyanma düzeyine iniş' : ikinci ? 'Yarıdan çeyreğe' : 'Başlangıçtan yarıya', merkez);
+    },
+    okuma: p => ({
+      ilk: 'Ok, pompanın durmasından düzeyin ilk kez yarıya inmesine kadar geçen süreyi (CSHT) gösterir. [[K3 s. 86]]',
+      ikinci: 'Aynı düzey yeniden yarıya inerken daha yavaş fazlar baskındır. Kesikli eğri, ilk yarılanma süresi sabit kalsaydı beklenen düşüştür. [[K3 s. 87–88]]',
+      uyanma: 'Ok, infüzyon sonundan örnek bir uyanma düzeyine kadardır. Uzun ve uyarıcı cerrahi sonrası bu düzey ilk yarının çok altında olabilir [[K3 s. 88]]; bu yüzden TCI pompaları CSHT yerine azalma süresini gösterir. [[K3 s. 85, 88]]',
+    })[p.secim],
   });
 })();

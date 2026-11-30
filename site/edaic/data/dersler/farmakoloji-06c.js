@@ -76,7 +76,7 @@ VERI.sorular['far06c-3'] = {
 <section class="wrap blk ders-sec" id="a06c-klirens">
 <h2>Klirens neyi ölçer?</h2>
 <p class="intro">Klirens, birim zamanda içerdiği ilacın tamamı uzaklaştırılmış sayılan plazma hacmidir ve genellikle mL/dk ile ifade edilir. [[K3 s. 67]]</p>
-<div class="viz"><div class="viz-head"><h3>İki farklı çarpım, birbirine yakın klirensler</h3></div><div data-viz="a06c_klirens"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kutular hacim ölçeğinde çizilmemiştir. [[K3 s. 67]]</p></div>
+<div class="viz"><div class="viz-head"><h3>İki farklı çarpım, birbirine yakın klirensler</h3></div><div data-viz="a06c_klirens"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Her iki ilaç için çubuk uzunluğu eşdeğer plazma hacmini litre cinsinden gösterir. [[K3 s. 67]]</p></div>
 <ul class="ozet">
 <li><b>Eliminasyon.</b> Tek kompartımanda klirens, Vd ile eliminasyon hız sabitinin çarpımıdır. [[K3 s. 67]] Birden çok kompartımanda sistemden kaybı V₁ × k₁₀ verir. [[K3 s. 67]] Pratikte klirens sıklıkla doz/AUC ile hesaplanır. [[K3 s. 67]]</li>
 <li><b>Propofol.</b> k₁₀ ≈ 0,12 olduğundan birim zamanda santral hacmin yaklaşık sekizde birine karşılık gelen ilaç uzaklaşır. [[K3 s. 67]]</li>

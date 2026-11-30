@@ -44,7 +44,8 @@ SAYFALAR['dersler/farmakoloji/08a'] = {
 <section class="wrap blk ders-sec" id="a08a-tasarim">
   <h2>Öncü bileşikten ilaca</h2>
   <p class="intro">Bir türevi ana ilaçla karşılaştırırken eklenen grubun hem hedefteki etkiyi hem de vücuttaki davranışı nasıl değiştirebileceğini düşünün. [[K3 s. 89]]</p>
-  <div class="viz a08a-sekiller"><div class="viz-head"><h3>İlaç tasarımında ne seçilir?</h3></div><div data-viz="a08a_tasarim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 89]]</p></div>
+  <ul><li>Hayvan modelinde istenen etkiyi gösteren bir öncü seçilir. Bu bileşik bir nörotransmittere benzeyebilir veya bir enzimi inhibe edebilir. [[K3 s. 89]]</li><li>Fonksiyonel gruplar hedefe özgüllüğü artırabilir. Uygun farmakodinamik etki elde edilince yapı, farmakokinetik özellikleri iyileştirmek için değiştirilebilir. [[K3 s. 89]]</li></ul>
+  <div class="viz a08a-sekiller"><div class="viz-head"><h3>İskelete eklenen grup suyla etkileşimi nasıl değiştirir?</h3></div><div data-viz="a08a_tasarim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 89]]</p></div>
   <p>Yapısal gruplar bir türevin agonist veya antagonist davranışını öngörmeye yardım eder. [[K3 s. 89]] Yağda ve suda çözünürlük, pKₐ ve zayıf asit ya da baz niteliği de farmakokinetiği anlamak için ipucudur. [[K3 s. 89]]</p>
   <ul class="ozet"><li><b>Karbon iskeleti.</b> Organik kimya karbon bileşiklerini inceler. [[K3 s. 89]] Grup IV’teki karbon, periyodik tablonun iki ucundaki elementlerle de kovalent bağ kurabilir. [[K3 s. 89]]</li>
   <li><b>Suyla etkileşim.</b> İnorganik kimyada iyonik bağlar yaygındır. [[K3 s. 89]] Kitap, kovalent bağları daha güçlü olarak niteler ve suyla etkileşimin zayıflığını birçok organik molekülün suda çözünmemesiyle ilişkilendirir. [[K3 s. 89]] Hidroksil (–OH) veya amin (–NH₂) eklenmesi suda çözünmeyi sağlayabilir. [[K3 s. 89]]</li>
@@ -82,7 +83,11 @@ SAYFALAR['dersler/farmakoloji/08a'] = {
 <section class="wrap blk ders-sec" id="a08a-barbiturat">
   <h2>Barbitüratlarda hangi grup değişir?</h2>
   <p class="intro">Malonik asit ile ürenin kondenzasyonu sırasında su ve barbitüratların ana bileşiği olan barbitürik asit oluşur. [[K3 s. 92]]</p>
-  <div class="viz a08a-sekiller"><div class="viz-head"><h3>Üç barbitüratın etki süreleri</h3></div><div data-viz="a08a_barbiturat"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 92]]</p></div>
+  <table class="tbl a08a-tablo"><thead><tr><th>Barbitürat</th><th>Grup</th><th>Etki süresi</th></tr></thead><tbody>
+  <tr><td>Fenobarbiton</td><td>=O</td><td>Uzun [[K3 s. 92]]</td></tr>
+  <tr><td>Pentobarbiton</td><td>=O</td><td>Orta [[K3 s. 92]]</td></tr>
+  <tr><td>Tiyopenton</td><td>=S</td><td>Kısa [[K3 s. 92]]</td></tr></tbody></table>
+  <div class="viz a08a-sekiller"><div class="viz-head"><h3>Aynı çekirdekte hangi gruplar değişir?</h3></div><div data-viz="a08a_barbiturat"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 92]]</p></div>
   <p>Barbitüratlar zayıf asittir, ancak imino grupları da taşır. [[K3 s. 92]] Etki süresini karşılaştırırken 5. karbona bağlı hidrokarbon gruplarının türüne bakın. [[K3 s. 92]]</p>
   <ul class="ozet"><li><b>Keto veya tiyo.</b> Oksibarbitüratın =O grubu tiyobarbitüratta yerini =S grubuna bırakır. [[K3 s. 92]]</li>
   <li><b>Karaciğer.</b> Oksibarbitürat, karşılık gelen tiyobarbitürattan daha az hepatik metabolizmaya uğrar. [[K3 s. 92]]</li></ul>

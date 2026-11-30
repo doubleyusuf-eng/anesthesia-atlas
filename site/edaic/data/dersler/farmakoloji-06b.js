@@ -61,7 +61,7 @@ SAYFALAR['dersler/farmakoloji/06b'] = {
 <section class="wrap blk ders-sec" id="a06b-infuzyon">
   <h2>Kararlı durum · Giriş çıkışı ne zaman karşılar?</h2>
   <p class="intro">Önceki doz hâlâ plazmadayken bolusu tekrarlamak testere dişi görünümü verir, sabit hızlı infüzyon ise konsantrasyonu düzgün bir eğriyle yükseltir. [[K3 s. 60]]</p>
-  <div class="viz a06b-sekiller"><div class="viz-head"><h3>Uygulama biçimini değiştirin</h3></div><div data-viz="a06b_infuzyon"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel plazma düzeyleri. [[K3 s. 60–61]]</p></div>
+  <div class="viz a06b-sekiller"><div class="viz-head"><h3>Aynı ortalama girişte bolus aralığını değiştirin</h3></div><div data-viz="a06b_infuzyon"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel plazma düzeyleri. [[K3 s. 60–61]]</p></div>
   <p>Aralıklı uygulamada her yeni doz, önceki dozdan kalanın üzerine eklenir. [[K3 s. 60]] Hedeflenen plazma düzeyinin oluşma hızında klirens rol oynar. [[K3 s. 60]] Sabit infüzyonda negatif üstel terim içeren yükseliş, kararlı durum düzeyine (Cₛₛ) yaklaşır. [[K3 s. 60–61]]</p>
   <ul><li><b>Girişi hesaplayın.</b> Enjektördeki konsantrasyon Cᵢ ile hacimsel infüzyon hızı I’nın çarpımı, birim zamanda verilen ilaç miktarıdır. [[K3 s. 61]]</li>
   <li><b>Çıkışı hesaplayın.</b> Kararlı durumdaki eliminasyon hızı Cₛₛ × Cl’dir. [[K3 s. 61]]</li>
@@ -94,7 +94,7 @@ SAYFALAR['dersler/farmakoloji/06b'] = {
 <section class="wrap blk ders-sec" id="a06b-hedef">
   <h2>Üç kompartıman · Dağılımdan etki bölgesine</h2>
   <p class="intro">Üçüncü kompartıman, santral hacimle daha yavaş ilaç alışverişi yapan ikinci bir periferik hacim (V₃) ekler. [[K3 s. 58]]</p>
-  <div class="viz a06b-sekiller"><div class="viz-head"><h3>Propofol modelinde dağılımı ve hedefi seçin</h3></div><div data-viz="a06b_hedef"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel dağılım ve kan–beyin dengelenmesi. [[K3 s. 64–65]]</p></div>
+  <div class="viz a06b-sekiller"><div class="viz-head"><h3>Propofolde dağılımı ve etki gecikmesini izleyin</h3></div><div data-viz="a06b_hedef"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel dağılım ve kan–beyin dengelenmesi. [[K3 s. 64–65]]</p></div>
   <p>İnfüzyon santral kompartımana girer ve ilaç vücuttan yalnız buradan uzaklaşır. [[K3 s. 62–64]] Modelde santral hacim plazmayı, V₂ iyi perfüze dokuları, V₃ az perfüze dokuları temsil edebilir. [[K3 s. 64]] İkinci kompartımana dağılım üçüncüye dağılımdan her zaman hızlıdır. [[K3 s. 64]]</p>
   <p>İlacın plazmadan kas ve yağa dağılımı nedeniyle bu düzen çoğu anestezik ajan için makul bir modeldir. [[K3 s. 64]] Kararlı durumdaki dağılım hacmi <b>Vₛₛ = V₁ + V₂ + V₃</b> olur. [[K3 s. 64]]</p>
   <div class="cols"><div class="card"><h3>Üçüncü üstel terim</h3>
