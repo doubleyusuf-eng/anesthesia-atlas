@@ -6,74 +6,98 @@
   const fmt = (v) => (Math.round(+v * 10) / 10).toString().replace('.', ',');
   const sec = (id, ad, list) => ({ id, ad, liste: list.map(([d, l]) => ({ d, ad: l })) });
 
+  // SVG parçaları kitin tema renklerini kullanır; koordinatlar yerel parça eksenindedir.
+  function yol(S, d, dolgu = 'none', renk = 'ink', w = 1.8) {
+    return `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(renk)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  const tası = (x, y, svg) => `<g transform="translate(${x} ${y})">${svg}</g>`;
+
   VIZ.fk19_pusula = (el) => SEKIL.sahne(el, {
-    baslik: 'Tel kesiti ve pusula iğnesi', vb: [640, 210], vbDar: [360, 210],
-    secenek: sec('devre', 'Anahtar', [['acik', 'Açık'], ['kapali', 'Kapalı']]),
+    baslik: 'Telin uç kesiti ve pusulanın kuzey ucu', vb: [640, 238], vbDar: [360, 228],
+    secenek: sec('devre', 'Anahtar', [ ['kapali', 'Kapalı'], ['acik', 'Açık'] ]),
     ciz(S, t, { devre }) {
-      const x = S.w / 2 - 55, y = 95, aktif = devre === 'kapali';
-      const px = x + 82, py = y + 42;
-      let alan = '';
-      if (aktif) {
-        for (const r of [38, 60, 92]) alan += S.daire(x, y, r, { renk: 'accent', dolgu: 'none' });
+      const aktif = devre === 'kapali', merkez = S.w / 2;
+      let halka = '';
+      if (aktif) for (const r of [32, 54, 78]) {
+        halka += S.daire(0, 0, r, { dolgu: 'none', renk: 'basic' })
+          + yol(S, `M4 ${-r-4} l-8 4 8 4`, 'none', 'basic');
       }
-      const dx = aktif ? 10 : 0, dy = aktif ? -20 : -23;
-      return alan + S.daire(x, y, 15, { renk: 'ink', dolgu: 'basic-soft' })
-        + S.daire(px, py, 30, { renk: 'basic' })
-        + S.ok([[px - dx, py - dy], [px + dx, py + dy]], { renk: 'clin', w: 4 })
-        + S.t(x, y + 5, aktif ? '•' : '○', orta)
-        + S.t(x, 201, 'Tel kesiti', orta) + S.t(px + 18, 181, 'Pusula', orta);
+      const tel = S.daire(0, 0, 16, { dolgu: 'warn-soft', renk: 'warn', w: 4 })
+        + S.daire(0, 0, 5, { dolgu: aktif ? 'ink' : 'paper', renk: aktif ? 'ink' : 'paper' });
+      let kadran = S.daire(0, 0, 42, { dolgu: 'paper', renk: 'muted', w: 5 });
+      for (let a = 0; a < 360; a += 30) kadran += `<g transform="rotate(${a})">${yol(S, 'M0 -33v-5','none','muted')}</g>`;
+      kadran += `<g transform="rotate(${aktif ? 28 : 0})">`
+        + yol(S,'M0 -31L7 0 0 5 -7 0Z','clin','clin') + yol(S,'M0 31L7 0 0 -4 -7 0Z','basic-soft','basic')
+        + '</g>' + S.daire(0,0,3,{dolgu:'ink'});
+      return tası(merkez-55, 101, halka + tel) + tası(merkez+44, 139, kadran)
+        + S.t(merkez-62, 201, aktif ? 'Akım gözlemciye doğru' : 'Akım yok', kucuk)
+        + S.t(merkez+75, 216, 'Pusula', orta);
     },
-    metin: ({ devre }) => devre === 'acik'
-      ? 'Devre açıkken pusulanın kuzey ucu manyetik kuzeye yönelir. [[K6 s. 316]]'
-      : 'Akım geçerken telin çevresinde dairesel alan çizgileri oluşur ve pusula iğnesi eski doğrultusundan sapar. [[K6 s. 316]]',
+    metin: ({devre}) => devre === 'kapali'
+      ? 'Telin kesitindeki nokta gözlemciye doğru akımı gösterir. Tel çevresindeki alan pusulanın kuzey ucunu saptırır. [[K6 s. 316]]'
+      : 'Devre açıkken pusulanın kuzey ucu manyetik kuzeye yönelir. [[K6 s. 316]]',
   });
 
-  const malzemeler = {
-    ferro: ['Demir', 'Güçlü çekim', -56, 'Demir, nikel ve kobalt alan kaldırıldığında mıknatıslanmanın bir bölümünü koruyabilir. [[K6 s. 317–318]]'],
-    para: ['Oksijen', 'Zayıf çekim', -19, 'Oksijenin eşleşmemiş elektronları dış alan yönünde hizalanır. [[K6 s. 318]]'],
-    diya: ['Bakır', 'Zayıf itme', 19, 'Bakırda eşleşmiş elektronlar kalıcı bir net manyetik moment oluşmasını önler. [[K6 s. 318]]'],
+  const maddeler = {
+    ferro: ['Demir', -26, 'Güçlü çekim', 'Demir, nikel ve kobalt alan kaldırıldığında mıknatıslanmanın bir bölümünü koruyabilir. [[K6 s. 317–318]]'],
+    para: ['Oksijen', -9, 'Zayıf çekim', 'Oksijen dış alana doğru zayıfça çekilir. [[K6 s. 318]]'],
+    diya: ['Bakır', 9, 'Zayıf itme', 'Bakır dış alandan zayıfça itilir. [[K6 s. 318]]'],
   };
   VIZ.fk19_alan = (el) => SEKIL.sahne(el, {
-    baslik: 'Maddenin mıknatısa tepkisi', vb: [640, 165], vbDar: [360, 165],
-    secenek: sec('sinif', 'Malzeme', [['ferro', 'Ferromanyetik'], ['para', 'Paramanyetik'], ['diya', 'Diyamanyetik']]),
-    ciz(S, t, { sinif }) {
-      const x = S.w / 2, [ad, etki, uzaklik] = malzemeler[sinif];
-      return S.kutu(x - 145, 45, 90, 48, { yazi: 'Mıknatıs', renk: 'basic', dolgu: 'basic-soft' })
-        + S.kutu(x + 6, 45, 112, 48, { yazi: ad, renk: 'clin', dolgu: 'clin-soft' })
-        + S.ok([[x + 61, 109], [x + 61 + uzaklik, 109]], { renk: 'accent', w: 3 })
-        + S.t(x + 61, 144, etki, orta);
+    baslik: 'Mıknatıs yanında asılı örneğin sapması', vb: [640, 244], vbDar: [360, 244], hareket:true, sure:4, dongu:false,
+    secenek: sec('sinif', 'Malzeme', [ ['ferro','Ferromanyetik'], ['para','Paramanyetik'], ['diya','Diyamanyetik'] ]),
+    ciz(S,t,{sinif}) {
+      const [ad, aci, etki] = maddeler[sinif];
+      let alan = '';
+      for (const r of [27,49,69]) {
+        alan += yol(S,`M110 120 C${116+r} ${120-r},${10-r/2} ${120-r*1.6},22 120 M110 122 C${116+r} ${122+r},${10-r/2} ${122+r*1.6},22 122`,'none','basic',1.2);
+      }
+      const miknatis = yol(S,'M20 105l9 -6h86l-7 6Z','chip','muted')
+        + yol(S,'M20 105h45v34H20Z','basic-soft','basic') + yol(S,'M65 105h44v34H65Z','clin-soft','clin')
+        + yol(S,'M109 105l7 -6v33l-7 7Z','clin','clin')
+        + S.t(42,128,'S',orta) + S.t(88,128,'N',orta);
+      const ornek = sinif === 'para'
+        ? yol(S,'M-8 -16h16v8q12 15 8 22q-2 6 -16 6t-16 -6q-4 -7 8 -22Z','basic-soft','basic')
+        : yol(S,'M-13 -12l7 -5h20v25l-7 6h-20Z',sinif === 'diya' ? 'warn-soft' : 'chip','ink')
+          + yol(S,'M-13 -12H7l7 -5 M7 -12v26','none','muted');
+      return tası((S.w-320)/2,0,alan + miknatis + yol(S,'M185 23h69m-60 -5l-5 5m17 -5l-5 5m17 -5l-5 5','none','muted')
+        + S.cizgi([ [217,24],[217,165] ],{kesik:true,renk:'line'})
+        + `<g transform="rotate(${-aci * Math.min(1, t / 1.3)} 217 25)">` + yol(S,'M217 25v95','none','ink')
+        + tası(217,133,ornek) + '</g>' + S.daire(217,25,3,{dolgu:'ink'})
+        + S.t(218,185,ad,orta) + S.t(218,211,etki,kucuk) + S.t(69,211,'Çubuk mıknatıs',kucuk));
     },
-    metin: ({ sinif }) => malzemeler[sinif][3],
+    metin: p => maddeler[p.sinif][3],
   });
 
-  // 2) Elektromanyetik indüksiyon: dinamo ve elektrik motoru
   VIZ.fk19_dinamo = (el) => SEKIL.sahne(el, {
-    baslik: 'Dinamo ve elektrik motorunun simetrisi',
-    vb: [640, 260], vbDar: [360, 270], hareket: true,
-    secenek: sec('kip', 'Çalışma kipi', [
-      ['dinamo', 'Dinamo (Mekanik → Elektrik)'],
-      ['motor', 'Motor (Elektrik → Mekanik)'],
-    ]),
-
-    ciz(S, t, { kip }) {
-      const cx = S.w / 2, cy = 114, nX = S.dar ? 48 : 88, sX = S.w - nX;
-      const aci = t * Math.PI;
-      const dx = Math.cos(aci) * 34, dy = Math.sin(aci) * 20;
-      let s = S.kutu(nX - 24, cy - 38, 48, 76, { renk: 'clin', dolgu: 'clin-soft', yazi: 'N' })
-        + S.kutu(sX - 24, cy - 38, 48, 76, { renk: 'basic', dolgu: 'basic-soft', yazi: 'S' })
-        + S.cizgi([[nX + 28, cy], [sX - 28, cy]], { renk: 'line', kesik: true, w: 1.5 });
-      s += S.cizgi([[cx - dx, cy - 26 + dy], [cx + dx, cy - 26 - dy], [cx + dx, cy + 26 - dy], [cx - dx, cy + 26 + dy], [cx - dx, cy - 26 + dy]], { renk: 'accent', w: 3 });
-      s += S.daire(cx, cy, 5, { dolgu: 'ink', renk: 'ink' });
-      const u1 = kip === 'dinamo' ? 'Mil döndürülür (mekanik)' : 'Bobine akım verilir';
-      const u2 = kip === 'dinamo' ? 'Bir tam tur → bir AC çevrimi' : 'Bobin ve mil döner';
-      return s + S.t(cx, 198, u1, { ...kucuk, renk: 'basic' }) + S.t(cx, 224, u2, { ...orta, renk: 'accent' });
+    baslik: 'Kutup pabuçları arasındaki döner bobin', vb:[640,272], vbDar:[360,272], hareket:true, sure:4,
+    secenek: sec('kip','Çalışma kipi',[ ['dinamo','Dinamo'],['motor','Motor'] ]),
+    ciz(S,t,{kip}) {
+      const a = t*Math.PI/2, dx = 37*Math.cos(a), dy = 13*Math.sin(a);
+      const kutup = (x, harf, renk, yon) => tası(x,0,
+        `<g transform="scale(${yon} 1)">` + yol(S,'M0 67h32l12 -10v103l-12 -9H0Z',renk+'-soft',renk)
+        + yol(S,'M0 67l9 -9h25l10 -1 -12 10Z','chip',renk) + '</g>' + S.t(yon*17,117,harf,orta));
+      let alan = '';
+      for (const y of [82,108,134]) alan += S.ok([ [-78,y],[78,y] ],{renk:'basic',w:1,soluk:true});
+      let bobin = '';
+      for (let n = 0; n < 3; n++) {
+        const w = dx*(1-n*.09), h = 37-n*2;
+        bobin += yol(S,`M${-w} ${104-h-dy}l${2*w} ${2*dy}v${2*h}l${-2*w} ${-2*dy}Z`,'none','warn',2.8);
+      }
+      const ibre = 33*Math.sin(a+Math.PI/2);
+      const gosterge = yol(S,'M-54 237a54 54 0 0 1 108 0Z','paper','muted')
+        + yol(S,'M-39 228l5 -3 M0 195v5 M39 228l-5 -3','none','muted')
+        + yol(S,`M0 235l${ibre} ${-Math.sqrt(40**2-ibre**2)}`,'none','accent',3)
+        + S.daire(0,235,3,{dolgu:'ink'});
+      return tası(S.w/2,0,kutup(-126,'N','clin',1)+kutup(126,'S','basic',-1)+alan
+        + yol(S,'M-3 45h6v129h-6Z','chip','muted')+bobin
+        + S.t(0,30,'Mil',kucuk) + (kip === 'dinamo' ? gosterge+S.t(0,260,'İndüklenen gerilim',kucuk)
+          : S.t(0,224,'Akım verilen sargı mili döndürür',kucuk)));
     },
-    metin: ({ kip }) => kip === 'dinamo'
-      ? `Dinamoda bobin sabit mıknatıs alan çizgilerini keserek döner ve üretilen alternatif akımın frekansı saniyedeki tam devir sayısına eşittir. [[K6 s. 319]]`
-      : 'Elektrik motoru aynı yapının tersidir: bobinden geçen akım elektromanyetik kuvvetle mili döndürür; dönüş hızı akımla ayarlanır. [[K6 s. 318–319]]',
+    metin: p => p.kip === 'dinamo' ? 'Mil döndürüldüğünde göstergenin ibresi her turda bir çevrim tamamlar. [[K6 s. 319–320]]'
+      : 'Motor kipinde bobine verilen akım elektromanyetik kuvvet oluşturarak mili döndürür. [[K6 s. 318–319]]',
   });
-
-  const sebeke = sec('ulke', 'Şebeke', [['bk', 'Birleşik Krallık'], ['ka', 'Kuzey Amerika']]);
+  const sebeke = sec('ulke', 'Şebeke', [ ['bk', 'Birleşik Krallık'], ['ka', 'Kuzey Amerika']]);
   const etkin = p => p.ulke === 'bk' ? 240 : 120;
   const frekans = p => p.ulke === 'bk' ? 50 : 60;
   const gerilim = (ms, p) => etkin(p) * Math.SQRT2 * Math.sin(2 * Math.PI * frekans(p) * ms / 1000);
@@ -89,88 +113,98 @@
     okuma: p => `${frekans(p)} Hz ve ${etkin(p)} V RMS için tepe ${fmt(etkin(p) * Math.SQRT2)} V, işaretli andaki gerilim ${fmt(gerilim(p.ms, p))} V’tur. [[K6 s. 320–321]] [[K6 s. 325]]`,
   });
 
-  const rmsAdim = [
-    ['Gerilim', 'Gerilim (V)', 'Bir tam çevrimde artı ve eksi yarıların ortalaması sıfırdır. [[K6 s. 321]]'],
-    ['Kare', 'Gerilimin karesi (V²)', 'Her anın gerilimini kendisiyle çarpınca her iki yarı da zaman ekseninin üstünde kalır veya sıfıra değer. [[K6 s. 321]]'],
-    ['Ortalama', 'Karelerin ortalaması (V²)', 'Bir çevrimde karelerin ortalaması 240² = 57 600 V² olur. [[K6 s. 321]]'],
-    ['Karekök', 'Etkin gerilim (V)', '57 600 V² değerinin karekökü 240 V’tur. [[K6 s. 321]]'],
-  ];
-  VIZ.fk19_rms = (el) => SEKIL.adim(el, {
-    baslik: '240 V şebeke için RMS hesabı', vb: [640, 200], vbDar: [360, 200], oto: false,
-    adimlar: rmsAdim.map(([ad, eksen, metin], i) => ({
-      ad, metin, ciz(S) {
-        const x = 72, sag = S.w - 22, sifir = i === 0 ? 106 : 156;
-        const yukseklik = i === 0 ? 58 : 108;
-        const tepe = 240 * Math.SQRT2;
-        const olcek = i === 1 || i === 2 ? tepe ** 2 : tepe;
-        const noktalar = Array.from({ length: 101 }, (_, k) => {
-          const v = tepe * Math.sin(k * Math.PI / 50);
-          const deger = [v, v ** 2, 240 ** 2, 240][i];
-          return [x + (sag - x) * k / 100, sifir - yukseklik * deger / olcek];
-        });
-        return S.t(x, 23, eksen, { c: 'b' })
-          + S.cizgi([[x, 37], [x, 164]], { renk: 'muted' })
-          + S.cizgi([[x, sifir], [sag, sifir]], { renk: 'muted' })
-          + S.t(x - 6, sifir + 5, '0', { a: 'end', c: 'k' })
-          + S.t(x - 6, sifir - yukseklik + 5, fmt(olcek), { a: 'end', c: 'k' })
-          + S.cizgi(noktalar, { renk: 'accent', w: 3 })
-          + S.t((x + sag) / 2, 190, 'Zaman · bir çevrim (20 ms)', kucuk);
-      },
-    })),
+  const kare = ms => (240 * Math.SQRT2 * Math.sin(ms * Math.PI / 10)) ** 2;
+  VIZ.fk19_rms = (el) => SEKIL.grafik(el, {
+    baslik: 'Bir çevrimde gerilim karelerinin ortalaması', vb:[640,296], vbDar:[380,312],
+    x:{min:0,max:20,ad:'Zaman (ms)',adimlar:[0,5,10,15,20]},
+    y:{min:0,max:120,ad:'',adimlar:[0,57.6,115.2]},
+    param:[{id:'ms',ad:'Örnekleme anı',min:0,max:20,adim:0.5,deger:15,birim:'ms'}],
+    egriler:[{f:x=>kare(x)/1000,renk:'basic'}],
+    yatay:()=>[{y:57.6,renk:'clin'}],
+    noktalar:p=>[{x:p.ms,y:kare(p.ms)/1000}],
+    ek(S,p,X,Y) {
+      const alan = Array.from({length:121},(_,i)=>[X(i/6),Y(kare(i/6)/1000)]);
+      return `<path d="${S.d(alan)} L${X(20)} ${Y(0)} Z" fill="${S.renk('basic')}" opacity=".10"/>`
+        + S.t(X(0)+4,Y(116),'10³ V²',{c:'k'})
+        + S.t(X(10),Y(57.6)-6,'Ortalama',{...kucuk,renk:'clin'});
+    },
+    okuma:p=>`Seçili anda gerilim ${fmt(240*Math.SQRT2*Math.sin(p.ms*Math.PI/10))} V, karesi ${Math.round(kare(p.ms)).toLocaleString('tr-TR')} V²’dir. [[K6 s. 321]] Bir çevrimde karelerin ortalaması 57 600 V², bunun karekökü 240 V RMS’tir. [[K6 s. 321]]`,
   });
 
+  function sargi(S,x,yon,adet,renk) {
+    const ust=69, adim=82/adet;
+    const dis = yon*20, ic = -dis;
+    let tel = yol(S,`M${yon*63} ${ust}H${dis} M${dis} ${ust+82}H${yon*63}`,'none',renk,3.5);
+    for (let i=0;i<adet;i++) {
+      const y=ust+i*adim, arka=y+adim/2, alt=y+adim;
+      // Arka yarım tur yalnızca çekirdeğin iki yanından görünür.
+      tel += yol(S,`M${dis} ${y} Q${dis} ${y-3} ${yon*13} ${y-3} M${-yon*13} ${arka-3} Q${ic} ${arka-3} ${ic} ${arka}`,'none',renk,3.5);
+      const on = `M${ic} ${arka} C${ic} ${arka+4} ${dis} ${alt+4} ${dis} ${alt}`;
+      tel += yol(S,on,'none',renk,3.5)+yol(S,on,'none','paper',0.7);
+    }
+    return tası(x,0,tel);
+  }
   VIZ.fk19_trafo = (el) => SEKIL.sahne(el, {
-    baslik: 'Sarım oranıyla gerilim ve akım dönüşümü', vb: [640, 225], vbDar: [360, 225],
-    param: [{ id: 'oran', ad: 'Sekonder / primer sarım oranı', min: 0.5, max: 2, adim: 0.5, deger: 0.5 }],
-    ciz(S, t, { oran }) {
-      const x = S.w / 2;
-      let s = S.kutu(x - 80, 20, 160, 96, { renk: 'muted' })
-        + S.kutu(x - 57, 39, 114, 58, { renk: 'muted', yazi: ['Demir', 'çekirdek'] });
-      for (const [sol, adet, renk] of [[x - 83, 4, 'basic'], [x + 55, 4 * oran, 'accent']]) {
-        for (let i = 0; i < adet; i++) {
-          const y = 30 + (i + 0.5) * 76 / adet;
-          s += S.cizgi([[sol, y + 4], [sol + 28, y - 4]], { renk, w: 3 });
+    baslik:'İki sargı arasında değişen çekirdek akısı',vb:[640,238],vbDar:[360,238],hareket:true,sure:4,
+    param:[{id:'oran',ad:'Sekonder / primer sarım oranı',min:0.5,max:2,adim:0.5,deger:0.5}],
+    ciz(S,t,{oran}) {
+      let sac='';
+      for (let i=-2;i<=2;i++) {
+        const pay=i*4;
+        sac+=yol(S,`M${-84-pay} ${44-pay}h${168+2*pay}v${118+2*pay}h${-168-2*pay}Z`,'none','muted',1);
+      }
+      const genlik=Math.cos(t*Math.PI/2);
+      const yon=genlik>0 ? 1 : -1;
+      return tası(S.w/2,0,yol(S,'M-84 44H84V162H-84Z','none','chip',27)+sac
+        + `<g opacity="${Math.abs(genlik)}">` + S.ok([ [-47*yon,44],[47*yon,44] ],{renk:'accent',w:3})
+        + S.ok([ [47*yon,162],[-47*yon,162] ],{renk:'accent',w:3})+'</g>'
+        + sargi(S,-84,-1,8,'basic')+sargi(S,84,1,8*oran,'clin')
+        + S.t(0,104,['Manyetik','akı'],kucuk)
+        + S.t(-84,200,['Primer','240 V'],orta)+S.t(84,200,['Sekonder',fmt(240*oran)+' V'],orta));
+    },
+    metin:({oran})=>`Sarım oranı ${fmt(oran)} olduğunda sekonder gerilimi ${fmt(240*oran)} V, ideal çıkış akımı ise giriş akımının ${(1/oran).toLocaleString('tr-TR',{maximumFractionDigits:2})} katıdır. [[K6 s. 322–323]]`,
+  });
+
+  function direk(S,x,y) {
+    return tası(x,y,yol(S,'M-16 83L0 0 16 83 M-10 61l21 12 -18 -29 14 7 -10 -25 M10 61l-21 12 18 -29 -14 7 10 -25 M-22 25L0 14l22 11Z M-16 12L0 4l16 8Z','none','muted',1.8)
+      + yol(S,'M-21 26v6m42 -6v6m-36 -20v5m30 -5v5','none','basic',3));
+  }
+  function hatTrafosu(S,x) {
+    let govde=yol(S,'M-14 128h28v24h-28Z','basic-soft','basic')
+      + yol(S,'M-9 128v-15m18 15v-15m-22 2h8m-8 4h8m10 -4h8m-8 4h8','none','basic',2);
+    for (let i=-8;i<=8;i+=4) govde+=yol(S,`M${i} 134v12`,'none','basic',1);
+    return tası(x,0,govde);
+  }
+  VIZ.fk19_iletim = (el) => SEKIL.sahne(el,{
+    baslik:'Santral, yükseltici, havai hat ve alçaltıcı trafo',vb:[640,246],vbDar:[360,252],hareket:true,sure:5,
+    secenek:sec('yuk','Tüketici',[ ['ev','Ev'],['hastane','Hastanede güçlü cihaz'] ]),
+    ciz(S,t,{yuk}) {
+      const w=S.w, sol=S.dar?74:128, sag=w-sol, ortaX=w/2, aciklik=S.dar?42:93;
+      const a=ortaX-aciklik,b=ortaX+aciklik;
+      const santral=yol(S,'M7 150l5 -50h10l4 36 12 -8v9l11 -8v23H7Z','chip','ink')
+        + yol(S,'M13 109h9m-10 5h11M32 143h4m6 0h4','none','muted',2);
+      const tuketici=yuk==='ev'
+        ? yol(S,'M-23 132l21 -21 22 21h-5v20H-17v-20Z','clin-soft','clin')+yol(S,'M-5 152v-15h9v15','none','clin')
+        : yol(S,'M-22 152v-35h13v-13h27v48Z','clin-soft','clin')+yol(S,'M-1 117h11m-5 -5v10M-15 130h5m11 0h6m-22 9h5m11 0h6','none','clin',3);
+      let teller='';
+      for (const [ofset, kot] of [ [-21,76],[-15,61] ]) {
+        const ilk = a+ofset, son = b+ofset;
+        const d = `M${sol+8} 113 Q${ilk} 102 ${ilk} ${kot} Q${(ilk+son)/2} ${kot+20} ${son} ${kot} Q${son+16} 96 ${sag-8} 113`;
+        teller += yol(S,d,'none','basic',1.8);
+        if (kot === 61) {
+          const u = t/5;
+          teller += S.daire(ilk+(son-ilk)*u,kot+40*u*(1-u),3.5,{dolgu:'accent',renk:'paper'});
         }
       }
-      return s + S.t(x - 80, 144, ['Primer', '240 V'], orta)
-        + S.t(x + 80, 144, ['Sekonder', fmt(240 * oran) + ' V'], orta)
-        + S.t(x, 203, oran === 1 ? 'Gerilim aynı' : oran < 1 ? 'Gerilim düşer · akım artar' : 'Gerilim artar · akım düşer', orta);
+      return S.t(ortaX,26,'İletim hattı · ≈ 400 kV',orta)
+        + direk(S,a,44)+direk(S,b,44)+teller+santral+hatTrafosu(S,sol)+hatTrafosu(S,sag)
+        + tası(w-28,0,tuketici)+yol(S,`M49 143H${sol-14} M${sag+14} 143H${w-48}`,'none','basic',2)
+        + S.t(9,178,'Santral',{c:'b'})+S.t(w-9,178,yuk==='ev'?'Ev':'Hastane',{a:'end',c:'b'})
+        + S.t(9,199,'Birkaç yüz V',{c:'k'})+S.t(w-9,199,yuk==='ev'?'240 V':'415 V',{a:'end',c:'k'})
+        + S.t(ortaX,233,'Yükseltici trafo → Hat → Alçaltıcı trafo',kucuk);
     },
-    metin: ({ oran }) => `Sarım oranı ${fmt(oran)} iken çıkış gerilimi 240 × ${fmt(oran)} = ${fmt(240 * oran)} V olur. [[K6 s. 323]] Kayıpsız modelde çıkış akımının giriş akımına oranı 1 / ${fmt(oran)} ≈ ${(1 / oran).toLocaleString('tr-TR', {maximumFractionDigits: 2})} olur. [[K6 s. 323]]`,
+    metin:({yuk})=>`Santral ucunda gerilim yükseltilince aynı güç daha düşük akımla taşınır ve hat kaybı azalır. [[K6 s. 324]] Alçaltıcı trafo ${yuk==='ev'?'evi 240 V ile':'bazı güçlü hastane cihazlarını 415 V ile'} besler. [[K6 s. 324–325]]`,
   });
-
-  // 5) Yüksek gerilimli güç iletimi (4 adım)
-  VIZ.fk19_iletim = (el) => SEKIL.adim(el, {
-    baslik: 'Santralden hastaneye güç iletimi',
-    vb: [640, 220], vbDar: [360, 260], oto: false,
-    adimlar: [
-      { ad: 'Santral', metin: 'Elektrik santralinde dinamo birkaç yüz voltta nispeten yüksek akımlı AC üretir. [[K6 s. 324]]',
-        ciz: S => ilet(S, 0) },
-      { ad: 'Yükseltme', metin: 'Yükseltici transformatör gerilimi ≈ 400 000 V düzeyine çıkarır; aynı güç için akım düşer. [[K6 s. 324]]',
-        ciz: S => ilet(S, 1) },
-      { ad: '400 kV Hat', metin: 'Düşük akım sayesinde ince, ucuz kablolar kullanılır ve I²R ısı kaybı azalır. [[K6 s. 324]]',
-        ciz: S => ilet(S, 2) },
-      { ad: 'Hastane', metin: 'Trafo merkezinde alçaltıcı transformatörle ev/hastane için 240 V (bazı güçlü cihazlarda 415 V) elde edilir. [[K6 s. 324]]',
-        ciz: S => ilet(S, 3) },
-    ],
-  });
-  function ilet(S, aktif) {
-    const adlar = [['Santral', '~ birkaç yüz V'], ['Yükseltici', 'Trafo'], ['İletim hattı', '~400 kV (I↓)'], ['Trafo merkezi', 'Alçaltma']];
-    if (S.dar) {
-      const mx = S.w / 2;
-      return adlar.map(([a, b], i) => {
-        const y = 14 + i * 62;
-        return (i ? S.ok([[mx, y - 16], [mx, y - 2]], { renk: 'muted' }) : '')
-          + S.kutu(40, y, S.w - 80, 44, { renk: i === aktif ? 'accent' : 'line', dolgu: i === aktif ? 'accent-soft' : 'paper', yazi: `${a} · ${b}` });
-      }).join('');
-    }
-    return adlar.map(([a, b], i) => {
-      const x = 18 + i * 156;
-      return (i ? S.ok([[x - 22, 110], [x - 2, 110]], { renk: 'muted' }) : '')
-        + S.kutu(x, 72, 132, 76, { renk: i === aktif ? 'accent' : 'line', dolgu: i === aktif ? 'accent-soft' : 'paper', yazi: [a, b] });
-    }).join('');
-  }
-
   VIZ.fk19_kayip = (el) => SEKIL.grafik(el, {
     baslik: 'Aynı kabloda akım ve ısı kaybı', vb: [640, 260], vbDar: [360, 260],
     x: { min: 0, max: 1, ad: 'Akım / başlangıç akımı', adimlar: [0, 0.5, 1] },

@@ -14,3 +14,6 @@
   .fk21a-tablo tbody th { text-align: start; background: var(--chip); }
   .fk21a-tablo td::before { content: attr(data-alan); display: block; color: var(--muted); font-weight: 600; }
 }
+@media (max-width: 560px) {
+  [data-viz="fk21a_defib3b"].sk-uc .stage { height: 310px; }
+}

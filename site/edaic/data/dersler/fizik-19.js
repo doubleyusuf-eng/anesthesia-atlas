@@ -64,7 +64,7 @@ ${sekil('pusula', 'Ørsted’in gözlemi', 'Devreyi kapatıp açın ve telin yak
 <section class="wrap blk ders-sec" id="fk19-alan">
 <h2>Manyetik akı, elektromıknatıs ve malzeme seçimi</h2>
 <p class="intro">Demir, oksijen ve bakırı aynı dış alana koyduğunuzda çekimin yönü ve büyüklüğü maddeye göre değişir. [[K6 s. 317–318]]</p>
-${sekil('alan', 'Manyetik malzemeler dış alana nasıl yanıt verir?', 'Malzeme sınıfını seçin ve mıknatısa göre hareket yönünü karşılaştırın. Okların uzunluğu şematiktir. [[K6 s. 317–318]]')}
+${sekil('alan', 'Manyetik malzemeler dış alana nasıl yanıt verir?', 'Malzeme sınıfını seçin ve mıknatısa göre hareket yönünü karşılaştırın. Kesikli düşey çizgi örneğin alan yokken konumunu gösterir. Sapma miktarları şematiktir. [[K6 s. 317–318]]')}
 <p><b>Akı mı, akı yoğunluğu mu?</b> Önce hangi yüzeyden söz ettiğinizi belirleyin. [[K6 s. 317]] Manyetik akı, yüzeyden geçen toplam alanı anlatır ve o yüzeyi kesen alan çizgilerinin sayısıyla orantılıdır. [[K6 s. 317]] Dünya yüzeyindeki belirli bir noktada alanın ne kadar güçlü olduğunu tarif etmek için ise akı yoğunluğunu kullanırsınız. [[K6 s. 317]]</p>
 <ul>
 <li><b>Bobin (solenoid) ve elektromıknatıs.</b> Sarım sayısı arttıkça alan güçlenir; bobinin demir çekirdeğe sarılması alanı daha da büyütür. [[K6 s. 316]] Anahtarla kapatılıp açılabildikleri için yangın kapılarını açık tutmada kullanılırlar: alarm akımı kesince kapı kapanır. [[K6 s. 316]]</li>
@@ -104,7 +104,7 @@ ${sekil('ac', 'Sinüsoidal AC dalgasında etkin değer ve tepe değeri', 'Şebek
 
 <section class="wrap blk ders-sec" id="fk19-rms"><h2>Bir çevrimden etkin gerilime</h2>
 <p class="intro">Gerilimin etkin değerini bulmak için önce işaretlerin birbirini götürmesini önlemek gerekir. [[K6 s. 321]]</p>
-${sekil('rms','Aynı dalganın karesi, ortalaması ve karekökü','Düşey eksenin birimi kare alma ve karekök adımlarında değişir. [[K6 s. 321]]')}
+${sekil('rms','Aynı dalganın karesi, ortalaması ve karekökü','İşareti farklı iki yarım dalga, kare alındığında aynı tepeye ulaşır. Kesikli çizgi bir çevrimin kareler ortalamasıdır. [[K6 s. 321]]')}
 <p>Sinüs dalgasında artı ve eksi yarımlar birbirini götürdüğü için tam döngü ortalaması sıfırdır; bu yüzden etkin gerilim olarak tüm noktaların karesi alınıp ortalamasının karekökü hesaplanan <b>kareler ortalamasının karekökü (RMS)</b> kullanılır: <b>RMS ≈ 0,707 × tepe genliği</b> (√2 / 2). [[K6 s. 321]]</p>
 <div class="card fk19-hesap"><h3>Hesap · Birleşik Krallık şebekesinin tepe gerilimi</h3>
 <p>BK şebekesinin RMS gerilimi 240 V’tur; tepe gerilimi bundan büyüktür ve 240 V × √2 ≈ <b>339,4 V</b> olarak hesaplanır. [[K6 s. 321]]</p></div>
@@ -139,7 +139,7 @@ ${sekil('trafo', 'Primer ve sekonder sarım sayısı gerilimi belirler', 'Sarım
 <section class="wrap blk ders-sec" id="fk19-iletim">
 <h2>Yüksek gerilimli güç iletimi</h2>
 <p class="intro">Elektrik enerjisi uzun mesafelere kayıpları en aza indirmek için çok yüksek gerilimle taşınır. [[K6 s. 324]]</p>
-${sekil('iletim', 'Santralden hastaneye gerilim dönüşümü', 'Adımları izleyerek 400 kV seçiminin nedenini görün. [[K6 s. 324–325]]')}
+${sekil('iletim', 'Santralden hastaneye gerilim dönüşümü', 'Tüketiciyi değiştirip iletim hattındaki gerilim ile alçaltıcı trafonun çıkışını karşılaştırın. [[K6 s. 324–325]]')}
 <p>Santrallerde birkaç yüz voltta yüksek akımla üretilen elektrik, direkler ve yeraltı kablolarıyla taşınmadan önce yükseltici transformatörlerle yaklaşık <b>400 000 V</b> düzeyine çıkarılır. [[K6 s. 324]] Aynı gücü iletmek için yüksek gerilimde daha düşük akım yeterli olduğundan hem daha ince ve ucuz kablolar kullanılır hem de sabit dirençli kablodaki ısı kaybı (<i>P</i> = <i>I</i>² · <i>R</i>) çarpıcı biçimde azalır. [[K6 s. 324]]</p>
 <p>Trafo merkezlerinde (substation) gerilim alçaltıcı transformatörlerle ev ve ofisler için <b>240 V</b>’a indirilir; bazı sanayi tesisleri ve hastaneler daha güçlü cihazlar için <b>415 V</b> besleme de kullanır. [[K6 s. 324]]</p>
 ${sekil('kayip','Hat akımını azaltınca ısı kaybı nasıl değişir?', 'Her iki eksen başlangıç değerine oranı gösterir. [[K6 s. 324]] Akımı yarıya indirdiğinizde kablonun ısı kaybı öncekinin dörtte birine düşer. [[K6 s. 324]]')}

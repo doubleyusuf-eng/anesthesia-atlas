@@ -10,3 +10,6 @@
   [id^="fk17-"] .sk-svg .sk-t { font-size: 16px; }
   [id^="fk17-"] .sk-svg .sk-k { font-size: 14.5px; }
 }
+@media (max-width: 560px) {
+  [data-viz="fk17_temas"] .sk-cz-p text { font-size: 42px !important; }
+}

@@ -13,8 +13,8 @@
     gorunumler: [{
       ad: 'Dikey kesit', resim: 'img/fizik/21b-elektrot.webp', en: 1024, boy: 765,
       noktalar: [
-        { x: 500, y: 170, ad: 'Metal çıtçıt bağlantısı', metin: 'EKG kablosunun bağlandığı üst metal uçtur; doğrudan deriye değmez. [[K6 s. 351–352]]' },
-        { x: 760, y: 340, ad: 'Yapışkan taşıyıcı', metin: 'Elektrodu deri üzerinde sabit tutar ve jel havuzunu çevreler. [[K6 s. 351–352]]' },
+        { x: 500, y: 170, ad: 'Metal çıtçıt bağlantısı', metin: 'EKG kablosuna giden bağlantı gümüş/gümüş klorür diskle kurulur; ter ile metalin doğrudan teması gerilim üretir ve sinyali bastırırdı. [[K6 s. 351]]' },
+        { x: 760, y: 340, ad: 'Yapışkan taşıyıcı', metin: 'Kitap elektrodu yapışkan deri elektrodu olarak tanımlar; bu kısım onu deriye tutturur. [[K6 s. 352]]' },
         { x: 408, y: 310, ad: 'Ag/AgCl diski', metin: 'Jelin arkasındaki gümüş/gümüş klorür disk kabloyla elektriksel bağlantıyı kurar. [[K6 s. 351]]' },
         { x: 510, y: 364, ad: 'İletken AgCl jeli', metin: 'Metal olmayan iletken jel yumuşak yapısıyla deriye uyumlu temas kurar ve ter–metal tepkimesini önler. [[K6 s. 351]]' },
         { x: 230, y: 397, ad: 'Deri yüzeyi', metin: 'Yüksek elektriksel direnç gösterir; bu nedenle hücre sinyalleri deri yüzeyinde belirgin biçimde zayıflar (attenuation). [[K6 s. 352]]' },
@@ -23,85 +23,122 @@
     }],
   });
 
-  // 2) Einthoven üçgeni ve bipolar I, II, III projeksiyonları
+  function kontur(S, d, renk, dolgu = 'none', w = 2) {
+    return `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(renk)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+
+  function iz(S, x, y, en, genlik, dalga, renk, n = 320) {
+    return S.cizgi(Array.from({ length: n + 1 }, (_, i) =>
+      [x + en * i / n, y - genlik * dalga(i / n)]), { renk, w: 2 });
+  }
+
+  function tepe(x, merkez, yayilim) {
+    return Math.exp(-Math.pow((x - merkez) / yayilim, 2));
+  }
+
+  function qrs(u) {
+    return tepe(u, 0.46, 0.022) - 0.19 * tepe(u, 0.42, 0.019) - 0.32 * tepe(u, 0.50, 0.021);
+  }
+
+  function zemin(S, x, y, en, boy) {
+    let s = '';
+    for (let i = 0; i <= 12; i++) {
+      const xx = x + en * i / 12;
+      s += S.cizgi([ [xx, y], [xx, y + boy] ], { renk: 'line', w: 0.8 });
+    }
+    for (let i = 0; i <= 4; i++) {
+      const yy = y + boy * i / 4;
+      s += S.cizgi([ [x, yy], [x + en, yy] ], { renk: 'line', w: 0.8 });
+    }
+    return s;
+  }
+
+  // Geçici uyarı yolları için önden göğüs ve sağ kalp boşlukları.
+  function gogus(S) {
+    return kontur(S, 'M100 12 Q103 31 76 38 L43 46 Q26 51 21 76 L9 146 30 151 46 98 Q48 140 58 167 L56 201 Q119 219 190 200 L187 167 Q196 135 196 99 L214 151 233 143 216 71 Q211 51 194 46 L160 36 Q140 30 144 12', 'muted', 'chip')
+      + kontur(S, 'M62 55 Q83 49 115 61 M129 61 Q154 49 181 56 M115 65 Q120 75 124 66', 'muted', 'none', 1.2)
+      + kontur(S, 'M95 64 Q65 66 61 94 Q52 116 58 155 Q73 163 101 145 Q109 128 112 86 Q111 70 95 64Z M146 64 Q179 63 185 92 Q194 124 184 157 Q160 159 146 144 Q130 126 132 91 Q134 71 146 64Z', 'line', 'paper');
+  }
+
+  function kalp(S) {
+    return kontur(S, 'M109 111 Q99 96 108 86 Q114 79 125 86 Q120 69 132 67 Q146 67 147 87 Q160 80 168 94 Q182 124 151 161 Q123 152 111 135 Q102 123 109 111Z', 'clin', 'clin-soft')
+      + kontur(S, 'M108 91 Q119 81 127 92 L126 105 Q115 106 109 115 Q102 105 108 91Z M112 119 Q119 111 127 110 Q127 132 147 152 Q123 145 114 134 Q109 127 112 119Z', 'basic', 'basic-soft', 1.4)
+      + kontur(S, 'M147 103 Q159 94 166 104 Q174 123 152 150 Q139 129 137 115Z', 'clin', 'paper', 1.4);
+  }
+
   VIZ.fk21b_einthoven = (el) => SEKIL.sahne(el, {
-    baslik: 'Einthoven üçgeni ve kardiyak vektörün I, II, III yansıması',
-    vb: [640, 270], vbDar: [360, 290],
+    baslik: 'Kardiyak vektörün üç bipolar derivasyondaki izdüşümü',
+    vb: [640, 255], vbDar: [360, 415],
     param: [{ id: 'aci', ad: 'Kardiyak vektör açısı', min: -90, max: 180, adim: 15, deger: 60, birim: '°' }],
     ciz(S, t, { aci }) {
-      const cx = S.dar ? S.w / 2 : 196, cy = 116, r = 82;
-      const ra = [cx - r * 0.86, cy - r * 0.5], la = [cx + r * 0.86, cy - r * 0.5], ll = [cx, cy + r];
-      const rad = (aci * Math.PI) / 180;
-      const vx = Math.cos(rad) * 52, vy = Math.sin(rad) * 52;
-      let s = S.cizgi([ra, la, ll, ra], { renk: 'line', w: 2 })
-        + S.ok([[cx, cy], [cx + vx, cy + vy]], { renk: 'clin', w: 3.5 })
-        + S.t(ra[0], ra[1] - 18, 'RA (−)', kucuk)
-        + S.t(la[0], la[1] - 18, 'LA (+I/−III)', kucuk)
-        + S.t(ll[0], ll[1] + 18, 'LL (+II/+III)', { a: 'middle', c: 'k' })
-        + S.t(ra[0] + r * 0.86, ra[1] - 10, 'I', { a: 'middle', c: 'b k', renk: 'accent' })
-        + S.t(cx - 56, cy + 32, 'II', { a: 'end', c: 'b k', renk: 'accent' })
-        + S.t(cx + 56, cy + 32, 'III', { c: 'b k', renk: 'accent' });
-
-      const p1 = Math.cos(rad), p2 = Math.cos(rad - Math.PI / 3), p3 = Math.cos(rad - (2 * Math.PI) / 3);
-      const bx = S.dar ? 34 : 386, bw = S.dar ? S.w - 68 : 216, by0 = S.dar ? 216 : 64;
-      if (!S.dar) {
-        [ ['Lead I (0°)', p1], ['Lead II (+60°)', p2], ['Lead III (+120°)', p3] ].forEach(([ad, val], idx) => {
-          const y = by0 + idx * 54;
-          const col = Math.abs(val) < 0.08 ? 'muted' : val > 0 ? 'ok' : 'crit';
-          s += S.t(bx, y, `${ad}: ${val > 0.08 ? '+' : val < -0.08 ? '−' : '0'} (${fmt(val)})`, { c: 'k' })
-            + S.kutu(bx, y + 8, bw, 14, { renk: 'line', dolgu: 'chip' })
-            + S.kutu(bx + bw / 2 + (val < 0 ? (val * bw) / 2 : 0), y + 8, Math.abs(val) * (bw / 2), 14, { renk: col, dolgu: col });
-        });
-      } else {
-        s += S.t(S.w / 2, 242, `I: ${fmt(p1)}  ·  II: ${fmt(p2)}  ·  III: ${fmt(p3)}`, orta);
+      const rad = aci * Math.PI / 180;
+      const dx = S.dar ? 83 : 62;
+      let s = `<g transform="translate(${S.dar ? 18 : 8} 5)">`
+        + kontur(S, 'M50 18 Q49 4 61 4 Q74 4 73 18 Q72 28 66 31 L67 36 81 40 Q87 42 90 56 L103 101 Q105 108 99 110 Q95 110 93 104 L80 68 77 93 Q84 112 78 139 L73 185 80 194 Q82 198 67 197 L62 190 62 142 59 116 56 142 53 193 Q51 198 38 197 Q34 195 40 190 L44 185 40 138 Q36 108 44 93 L41 67 28 104 Q26 110 22 108 Q18 106 20 100 L32 54 Q34 43 41 40 L56 36 57 30 Q50 26 50 18Z', 'muted', 'chip', 1.6);
+      for (const [x, y, ad, offset] of [ [25, 98, 'RA', -6], [99, 98, 'LA', 6], [71, 185, 'LL', 7] ]) {
+        s += S.daire(x, y, 4, { renk: 'basic', dolgu: 'basic' })
+          + S.t(x + offset, y + 5, ad, { a: offset < 0 ? 'end' : 'start', c: 'b k' });
       }
-      return s + S.t(S.dar ? S.w / 2 : 494, S.dar ? 268 : 238, 'Aynı yön +, zıt yön −, dik ise 0 sapma', kucuk);
+      s += '</g>' + `<g transform="translate(${dx} 4)">`;
+      const ra = [58, 73], la = [198, 73], ll = [128, 73 + 70 * Math.sqrt(3)];
+      for (const [a, b] of [ [ra, la], [ra, ll], [la, ll] ]) s += S.ok([a, b], { renk: 'basic', w: 2 });
+      s += S.t(56, 59, 'RA', orta) + S.t(200, 59, 'LA', orta)
+        + S.t(128, 216, 'LL', orta) + S.t(128, 67, 'I', orta) + S.t(76, 139, 'II', orta) + S.t(183, 139, 'III', orta)
+        + S.daire(128, 114, 3, { renk: 'accent', dolgu: 'accent' })
+        + S.ok([ [128, 114], [128 + 42 * Math.cos(rad), 114 + 42 * Math.sin(rad)] ], { renk: 'accent', w: 4 }) + '</g>';
+      const left = S.dar ? 56 : 342, width = S.w - left - 56;
+      const top = S.dar ? 246 : 50, dy = S.dar ? 56 : 72;
+      for (const [i, ad] of ['I', 'II', 'III'].entries()) {
+        const y = top + i * dy, p = Math.cos(rad - i * Math.PI / 3);
+        s += zemin(S, left, y - 24, width, 48) + iz(S, left, y, width, 20 * p, qrs, 'accent')
+          + S.t(left - 10, y + 5, ad, { a: 'end', c: 'b' })
+          + S.t(left + width + 5, y + 5, fmt(p), { c: 'k' });
+      }
+      return s;
     },
-    metin: ({ aci }) => {
-      const rad = (aci * Math.PI) / 180;
-      const p1 = Math.cos(rad), p2 = Math.cos(rad - Math.PI / 3), p3 = Math.cos(rad - (2 * Math.PI) / 3);
-      return `${aci}° kardiyak vektör açısında derivasyon izdüşümleri — I: ${fmt(p1)}, II: ${fmt(p2)}, III: ${fmt(p3)} (birim vektörün geometrik izdüşümleri). [[K6 s. 353–354]]`;
-    },
+    metin: ({ aci }) => `Vektör ${aci}° yönünde. İzlerin işareti ölçüm yönüne, yüksekliği birim vektörün o yöndeki izdüşümüne bağlıdır. [[K6 s. 353–354]]`,
   });
 
-  // 3) EMG yöntemleri ve lezyon ayrımı
   VIZ.fk21b_emg = (el) => SEKIL.sahne(el, {
-    baslik: 'İskelet kası EMG ölçümü ve sinir–kavşak–kas ayrımı',
-    vb: [640, 235], vbDar: [360, 270],
-    secenek: sec('kip', 'Görünüm', [
-      ['yuzey', 'Yüzeyel EMG'],
-      ['igne', 'İntramüsküler EMG'],
-      ['devre', 'Arıza yeri ayrımı'],
-    ]),
+    baslik: 'Motor sinirden kas lifine ve kayıt elektroduna', vb: [640, 244], vbDar: [360, 342], hareket: true,
+    secenek: sec('kip', 'Görünüm', [ ['yuzey', 'Yüzeyel EMG'], ['igne', 'İntramüsküler EMG'], ['devre', 'Sinir ve motor ünite'] ]),
     ciz(S, t, { kip }) {
-      const cx = S.w / 2;
+      let s = '<g transform="translate(15 7)">' + kontur(S, 'M8 63 Q80 55 153 62 T307 60 L307 97 Q216 105 151 96 T8 97Z', 'warn', 'warn-soft')
+        + kontur(S, 'M8 67 Q81 59 153 66 T307 64', 'warn')
+        + kontur(S, 'M8 157 Q48 153 80 129 Q146 92 220 122 Q262 141 308 142 L308 154 Q266 154 233 170 Q146 213 75 175 Q42 160 8 165Z', 'clin', 'clin-soft');
+      for (let k = 0; k < 6; k++) {
+        s += kontur(S, `M28 159 Q80 ${153 + k * 2} 108 ${128 + k * 10} T238 ${131 + k * 6} Q272 149 297 148`, 'clin', 'none', 1);
+      }
+      const nerve = [ [16, 105], [46, 107], [72, 112], [103, 131] ];
+      s += S.cizgi(nerve, { renk: 'basic', w: 5 });
+      for (const [x, y] of [ [133, 127], [131, 147], [113, 159] ]) {
+        const branch = [nerve[3], [x - 10, y], [x, y + 3]];
+        s += S.cizgi(branch, { renk: 'basic', w: 2.5 }) + S.akis(branch, t, { n: 1, r: 2.8, renk: 'basic' });
+      }
+      s += S.akis(nerve, t, { renk: 'basic', n: 2, r: 3 });
       if (kip === 'yuzey') {
-        return S.kutu(48, 44, S.w - 96, 66, { renk: 'basic', dolgu: 'basic-soft', yazi: 'Deri üzerinde elektrot' })
-          + S.kutu(48, 128, S.w - 96, 54, { renk: 'line', dolgu: 'paper', yazi: 'Sıcaklık ve yerel fizyoloji' })
-          + S.t(cx, 212, 'Genlik: 50 μV – 30 mV · Frekans: 7–20 Hz', orta);
+        s += kontur(S, 'M147 61 L152 53 Q156 49 166 51 L171 42 184 42 188 51 Q205 51 210 60Z', 'ink', 'paper')
+          + kontur(S, 'M178 43 C177 15 224 41 235 15', 'muted', 'none', 3) + S.t(22, 34, 'Deri elektrodu', { c: 'b' });
+      } else if (kip === 'igne') {
+        s += kontur(S, 'M224 33 L228 36 167 146Z', 'ink', 'paper')
+          + kontur(S, 'M217 35 L235 9 248 17 229 43Z', 'basic', 'basic-soft')
+          + S.t(24, 35, 'İğne elektrot', { c: 'b' });
+      } else {
+        s += S.t(14, 37, 'Motor sinir', { c: 'b', renk: 'basic' })
+          + S.t(144, 211, 'Sinir–kas kavşağı', kucuk)
+          + S.cizgi([ [151, 191], [140, 178], [131, 152] ], { renk: 'muted', w: 1 });
       }
-      if (kip === 'igne') {
-        return S.kutu(48, 44, S.w - 96, 66, { renk: 'clin', dolgu: 'clin-soft', yazi: 'Kas içinde iğne elektrot' })
-          + S.kutu(48, 128, S.w - 96, 54, { renk: 'line', dolgu: 'paper', yazi: 'Daha çok lif → daha büyük diken' })
-          + S.t(cx, 212, 'Kısa diken · hızlı repolarizasyon', orta);
-      }
-      const items = [['Motor sinir', 'İletim hızı'], ['NM kavşak', 'İletim geçişi'], ['Motor ünite', 'Kas yanıtı']];
-      if (S.dar) {
-        return items.map(([a, b], i) => S.kutu(36, 18 + i * 74, S.w - 72, 54, { renk: 'accent', dolgu: 'accent-soft', yazi: `${a} · ${b}` })).join('');
-      }
-      return items.map(([a, b], i) => {
-        const x = 30 + i * 202;
-        return (i ? S.ok([[x - 26, 108], [x - 4, 108]], { renk: 'muted' }) : '')
-          + S.kutu(x, 64, 174, 88, { renk: 'accent', dolgu: 'accent-soft', yazi: [a, b] });
-      }).join('') + S.t(cx, 198, 'Sinir iletimi ve EMG dalgaları karşılaştırılarak sorun yeri belirlenir', orta);
+      const x = S.dar ? 32 : 357, y = S.dar ? 280 : 130, w = S.w - x - 32;
+      return s + '</g>' + S.t(x, y - 43, 'Motor ünite potansiyeli', { c: 'b' })
+        + zemin(S, x, y - 31, w, 62)
+        + iz(S, x, y, w, 25, u => qrs((u * 3 + t * 0.48) % 1), 'clin');
     },
     metin: ({ kip }) => ({
-      yuzey: 'Yüzeyel EMG noninvazivdir ancak ölçülen sinyal yerel deri sıcaklığına ve fizyolojiye bağlıdır. [[K6 s. 357]]',
-      igne: 'İntramüsküler EMG iğne veya iki ince telli iğneyle kas içindeki motor ünite aksiyon potansiyelini kaydeder. [[K6 s. 357]]',
-      devre: 'Motor sinir iletimi ile EMG dalga biçimleri karşılaştırılarak patolojinin sinir, nöromüsküler kavşak ya da kasta olduğu ayırt edilir. [[K6 s. 357]]',
+      yuzey: 'Deri üzerindeki elektrodun kaydı yerel sıcaklık ve fizyolojiden etkilenir. [[K6 s. 357]]',
+      igne: 'Elektrot kas içindedir. Birlikte uyarılan lif sayısı arttıkça kaydedilen diken büyür. [[K6 s. 357]]',
+      devre: 'Motor sinir iletimi ve kas yanıtı birlikte incelendiğinde sorun sinire, kavşağa veya motor üniteye yerleştirilebilir. [[K6 s. 357]]',
     })[kip],
   });
-
   // 4) EEG frekans bantları ve burst supresyon
   VIZ.fk21b_eeg = (el) => SEKIL.sahne(el, {
     baslik: 'EEG frekans bantları ve anestezi derinliği (burst supresyon)',
@@ -122,13 +159,13 @@
         const u = i / 720;
         const etkin = u > 0.12 && u < 0.28 || u > 0.59 && u < 0.72;
         const y = burst ? (etkin ? 30 * Math.sin(48 * Math.PI * u) : 0)
-          : 30 * Math.sin(2 * Math.PI * f * u);
+          : (bant === 'delta' ? 42 : bant === 'beta' ? 14 : 28) * Math.sin(2 * Math.PI * f * u);
         return [24 + u * (S.w - 48), 108 - y];
       });
-      return S.cizgi([[24, 108], [S.w - 24, 108]], { renk: 'line' })
+      return zemin(S, 24, 58, S.w - 48, 100) + S.cizgi([ [24, 108], [S.w - 24, 108] ], { renk: 'line' })
         + S.cizgi(pts, { renk: 'accent', w: 2.2 })
-        + S.t(S.w / 2, 166, burst ? 'Boşalım ve baskılanma' : String(f).replace('.', ',') + ' Hz · bir saniyelik pencere', orta)
-        + S.t(S.w / 2, 199, 'Genlik şematiktir', kucuk);
+        + S.t(S.w / 2, 186, burst ? 'Boşalım ve baskılanma' : 'Bant ortası ' + String(f).replace('.', ',') + ' Hz · bir saniyelik pencere', orta)
+        + S.t(S.w / 2, 213, 'Genlik şematiktir', kucuk);
     },
     metin: ({ bant }) => ({
       delta: 'Delta (0,5–4 Hz): yüksek genlikli dalgalar; yetişkinde yavaş dalga uykusu, sürekli dikkat veya subkortikal lezyonu gösterebilir. [[K6 s. 358]]',
@@ -157,129 +194,159 @@
     }],
   });
 
-  // Ortak çizim düzeni: her basamakta kısa etiket ve tek akış yönü.
-  function akis(S, satirlar) {
-    const cx = S.w / 2;
-    const w = Math.min(S.w - 36, 380);
-    return satirlar.map((yazi, i) => {
-      const y = 14 + 78 * i;
-      return (i ? S.ok([[cx, y - 23], [cx, y - 4]], { renk: 'muted' }) : '')
-        + S.kutu(cx - w / 2, y, w, 52, { yazi, renk: 'accent', dolgu: 'accent-soft' });
-    }).join('');
-  }
-
   VIZ.fk21b_mod = (el) => SEKIL.sahne(el, {
-    baslik: 'Ventrikülün kendi atımına pil yanıtı', vb: [640, 238], vbDar: [360, 238],
-    secenek: sec('mod', 'Mod', [['voo', 'VOO'], ['vvi', 'VVI'], ['ddd', 'DDD']]),
-    param: [{ id: 'atim', ad: 'Bekleme aralığındaki ventrikül atımı', min: 0, max: 1, adim: 1, deger: 1 }],
+    baslik: 'Kalbin etkinliği ve pilin ventrikül çıkışı', vb: [640, 278], vbDar: [360, 278],
+    secenek: sec('mod', 'Mod', [ ['voo', 'VOO'], ['vvi', 'VVI'], ['ddd', 'DDD'] ]),
+    param: [{ id: 'atim', ad: 'İntrensek ventrikül atımı (0 = yok, 1 = var)', min: 0, max: 1, adim: 1, deger: 1 }],
     ciz(S, t, { mod, atim }) {
-      const baslangic = { voo: 'Sabit hız', vvi: 'Ventriküler bekleme aralığı', ddd: 'Atriyal olay → AV gecikme' };
-      const atimVar = atim ? 'İntrensek ventrikül atımı var' : 'İntrensek ventrikül atımı yok';
-      const sonuc = mod === 'voo' ? 'Sabit hızla uyarı' : atim ? 'Ventrikül uyarısı baskılanır' : 'Süre dolunca ventrikül uyarılır';
-      return akis(S, [baslangic[mod], atimVar, sonuc]);
+      const x = 24, w = S.w - 48, bas = 0.22, oz = 0.53, son = 0.78;
+      const X = u => x + w * u;
+      const darbe = mod === 'voo' || !atim;
+      let s = S.t(x, 23, mod === 'ddd' ? 'Atriyal olay' : mod === 'voo' ? 'Sabit uyarı aralığı' : 'Ventriküler bekleme aralığı', { c: 'b' })
+        + S.cizgi([ [X(bas), 47], [X(bas), 38], [X(son), 38], [X(son), 47] ], { renk: 'muted' })
+        + S.t(X((bas + son) / 2), 62, mod === 'ddd' ? 'AV gecikme' : 'Programlanan aralık', kucuk)
+        + S.t(x, 93, 'Kalp etkinliği', { c: 'b', renk: 'clin' }) + zemin(S, x, 102, w, 56);
+      const vent = (u, pos) => qrs(4 * (u - pos) + 0.46);
+      s += iz(S, x, 135, w, 28, u =>
+        (mod === 'ddd' ? 0.28 * tepe(u, bas, 0.022) : vent(u, bas))
+        + (atim ? vent(u, oz) : 0) + (darbe ? vent(u, son + 0.012) : 0), 'clin', 640)
+        + S.t(x, 185, 'Ventriküler pil çıkışı', { c: 'b', renk: 'basic' }) + zemin(S, x, 194, w, 44);
+      const pulse = u => [ [X(u), 229], [X(u), 201], [X(u + 0.009), 201], [X(u + 0.009), 229] ];
+      const pts = [ [x, 229] ];
+      if (mod === 'voo') pts.push(...pulse(bas));
+      if (darbe) pts.push(...pulse(son));
+      pts.push([X(1), 229]);
+      return s + S.cizgi(pts, { renk: 'basic', w: 2.5 })
+        + S.t(X(1), 262, 'Zaman →', { a: 'end', c: 'k' });
     },
     metin: ({ mod, atim }) => {
-      if (mod === 'voo') return 'VOO algılama yapmadığından alttaki ritim sabit uyarı hızını değiştirmez. [[K6 s. 362]]';
-      if (mod === 'vvi') return atim ? 'VVI kendi ventrikül atımını algıladığında darbeyi baskılar. [[K6 s. 362]]' : 'VVI programlanan aralıkta atım gelmezse ventrikülü uyarır. [[K6 s. 362]]';
-      return atim ? 'DDD atriyal olaydan sonra AV gecikme içinde ventrikül yanıtını algılarsa ventriküler darbe baskılanır. [[K6 s. 362]]' : 'DDD atriyal olaydan sonra AV gecikme boyunca ventrikül yanıtı almazsa ventrikülü uyarır. [[K6 s. 362]]';
+      if (mod === 'voo') return 'VOO kendi programına göre ventrikülü uyarır. Araya giren atım darbenin zamanını değiştirmez. [[K6 s. 362]]';
+      if (mod === 'vvi') return atim ? 'VVI araya giren ventrikül atımını algılar ve planlanan darbeyi baskılar. [[K6 s. 362]]' : 'VVI bekleme aralığı dolduğunda ventrikülü uyarır. [[K6 s. 362]]';
+      return atim ? 'DDD atriyal olaydan sonra ventrikülün kendi yanıtını algılar ve ventriküler darbeyi baskılar. [[K6 s. 362]]' : 'DDD atriyal olaydan sonra AV gecikme dolunca ventrikülü uyarır. [[K6 s. 362]]';
     },
   });
 
+  // Diferansiyel giriş ve Wilson terminali, elektrik devresi sembolleriyle.
   VIZ.fk21b_referans = (el) => SEKIL.sahne(el, {
-    baslik: 'EKG bağlantılarını karşılaştırın', vb: [420, 235], vbDar: [360, 235],
-    secenek: sec('derivasyon', 'Ölçüm', [['v', 'V1–V6'], ['i', 'I'], ['ii', 'II'], ['iii', 'III']]),
-    ciz(S, t, { derivasyon }) {
+    baslik: 'EKG yükselticisinin iki girişi', vb: [460, 222], vbDar: [360, 222],
+    secenek: sec('der', 'Ölçüm', [ ['v', 'V1–V6'], ['i', 'I'], ['ii', 'II'], ['iii', 'III'] ]),
+    ciz(S, t, { der }) {
       const cx = S.w / 2;
-      if (derivasyon !== 'v') {
-        const uclar = { i: ['Sağ kol', 'Sol kol'], ii: ['Sağ kol', 'Sol bacak'], iii: ['Sol kol', 'Sol bacak'] };
-        const pozitifX = S.w - 62;
-        const [eksi, arti] = uclar[derivasyon];
-        return S.t(62, 80, eksi, orta) + S.t(pozitifX, 80, arti, orta)
-          + S.cizgi([[62, 94], [62, 140], [cx - 53, 140]], { renk: 'basic' })
-          + S.cizgi([[pozitifX, 94], [pozitifX, 140], [cx + 53, 140]], { renk: 'clin' })
-          + S.kutu(cx - 53, 115, 106, 50, { yazi: '−  EKG  +' });
-      }
-      let svg = '';
-      for (const [i, ad] of ['RA', 'LA', 'LL'].entries()) {
-        const x = 37 + i * 56;
-        svg += S.t(x, 36, ad, orta)
-          + S.cizgi([[x, 45], [x, 68]], { renk: 'basic' })
-          + S.kutu(x - 14, 68, 28, 38, { yazi: 'R', renk: 'basic' })
-          + S.cizgi([[x, 106], [x, 126], [93, 126]], { renk: 'basic' });
-      }
-      const gogusX = S.w - 66;
-      return svg + S.cizgi([[93, 126], [93, 174], [cx - 53, 174]], { renk: 'basic' })
-        + S.daire(93, 126, 4, { renk: 'basic', dolgu: 'basic' })
-        + S.t(gogusX, 85, ['Göğüs', 'elektrodu'], orta)
-        + S.cizgi([[gogusX, 112], [gogusX, 174], [cx + 53, 174]], { renk: 'clin' })
-        + S.kutu(cx - 53, 149, 106, 50, { yazi: '−  EKG  +' });
-    },
-    metin: ({ derivasyon }) => derivasyon === 'v'
-      ? 'Üç eşit direnç ortak referansa bağlanır ve göğüs elektrodunun potansiyeli bu noktaya göre ölçülür. [[K6 s. 354–356]]'
-      : 'Bipolar derivasyonda gerilim farkı iki ekstremite elektrodu arasında ölçülür. [[K6 s. 354]]',
-  });
-
-  VIZ.fk21b_filtre = (el) => SEKIL.sahne(el, {
-    baslik: 'Parazit kaynağı ve filtre', vb: [640, 238], vbDar: [360, 238],
-    secenek: sec('kaynak', 'Kaynak', [['solunum', 'Solunum'], ['kas', 'Kas hareketi'], ['sebeke', 'Şebeke']]),
-    ciz(S, t, { kaynak }) {
-      const etiket = { solunum: 'Yavaş gövde hareketi', kas: 'Kas kaynaklı sinyal', sebeke: 'Şebeke · 50–60 Hz' };
-      return akis(S, [etiket[kaynak], 'EKG ile birlikte yükseltilir', kaynak === 'solunum' ? 'Yüksek geçiren filtre' : 'Alçak geçiren filtre']);
-    },
-    metin: ({ kaynak }) => kaynak === 'solunum'
-      ? 'Yüksek geçiren filtre solunuma ve gövde hareketine bağlı yavaş değişimleri azaltır. [[K6 s. 356]]'
-      : 'Alçak geçiren filtre kas hareketine ve şebeke elektriğine bağlı bozulmaları azaltır. [[K6 s. 356]]',
-  });
-
-  function spektralAdim(S, asama) {
-    const x = 32, w = S.w - 90, y = 148;
-    const iz = Array.from({ length: 241 }, (_, i) => {
-      const u = i / 240;
-      return [x + w * u, y - 24 * Math.sin(u * 70) * Math.cos(u * 8) - 13 * Math.sin(u * 21)];
-    });
-    if (!asama) {
-      let svg = S.cizgi(iz, { renk: 'accent' });
-      for (let i = 0; i <= 4; i++) svg += S.cizgi([[x + i * w / 4, y - 62], [x + i * w / 4, y + 44]], { renk: 'muted', kesik: true });
-      return svg + S.t(S.w / 2, 222, 'Eşit süreli epoklar → zaman', orta);
-    }
-    let svg = '';
-    const kat = asama === 1 ? 1 : 4;
-    for (let k = kat - 1; k >= 0; k--) {
-      const taban = y + 16 - k * 17;
-      const noktalar = Array.from({ length: 101 }, (_, i) => {
-        const u = i / 100;
-        const pik = (m, a) => a * Math.exp(-Math.pow((u - m) / 0.1, 2));
-        return [x + w * u + k * 12, taban - pik(0.24, 50 - k * 9) - pik(0.65, 15 + k * 11)];
+      let s = kontur(S, `M${cx - 40} 129 L${cx + 40} 129 L${cx} 184Z`, 'ink', 'chip')
+        + S.t(cx - 23, 150, '−', orta) + S.t(cx + 22, 150, '+', orta)
+        + S.cizgi([ [cx, 184], [cx, 194] ], { renk: 'ink' }) + S.t(cx, 214, 'EKG çıkışı', orta);
+      const v = der === 'v';
+      const adlar = v ? ['RA', 'LA', 'LL'] : [{ i: 'RA', ii: 'RA', iii: 'LA' }[der]];
+      adlar.forEach((ad, i) => {
+        const x = v ? 36 + i * 55 : 74;
+        s += S.t(x, 25, ad, orta) + S.daire(x, 39, 4, { renk: 'basic' })
+          + S.cizgi([ [x, 44], [x, 52] ], { renk: 'basic' });
+        if (v) {
+          const zig = Array.from({ length: 8 }, (_, j) => [x + (j % 2 ? 5 : -5), 55 + j * 3]);
+          s += S.cizgi([ [x, 52], ...zig, [x, 80] ], { renk: 'basic' }) + S.t(x + 10, 73, 'R', { c: 'k' });
+        }
+        s += S.cizgi([ [x, v ? 80 : 52], [x, 94], [v ? 91 : x, 94] ], { renk: 'basic' });
       });
-      svg += S.cizgi(noktalar, { renk: k ? 'muted' : 'accent', w: 2 });
-    }
-    return svg + S.t(S.w / 2, 210, asama === 1 ? 'Bir epok → frekans spektrumu' : 'Her sıra ayrı bir zaman dilimi', orta);
-  }
+      const ref = v ? 91 : 74, pos = S.w - 59;
+      return s + S.cizgi([ [ref, 94], [ref, 112], [cx - 22, 112], [cx - 22, 129] ], { renk: 'basic' })
+        + (v ? S.daire(ref, 94, 4, { renk: 'basic', dolgu: 'basic' }) : '')
+        + S.t(pos, 25, v ? 'Göğüs' : der === 'i' ? 'LA' : 'LL', orta) + S.daire(pos, 39, 4, { renk: 'clin' })
+        + S.cizgi([ [pos, 44], [pos, 112], [cx + 22, 112], [cx + 22, 129] ], { renk: 'clin' });
+    },
+    metin: ({ der }) => der === 'v' ? 'Üç eşit direnç Wilson terminalinde birleşir. Göğüs elektrodunun gerilimi bu ortak noktaya göre ölçülür. [[K6 s. 354–356]]' : 'Yükseltici iki ekstremite elektrodu arasındaki potansiyel farkını ölçer. [[K6 s. 354]]',
+  });
 
-  VIZ.fk21b_spektrum = (el) => SEKIL.adim(el, {
-    baslik: 'Sıkıştırılmış spektral dizi', vb: [640, 245], vbDar: [360, 245],
-    adimlar: [
-      { ad: 'Epok', ciz: S => spektralAdim(S, 0), metin: 'Kayıt dönemi sabit süreli epoklara ayrılır. [[K6 s. 359]]' },
-      { ad: 'Fourier', ciz: S => spektralAdim(S, 1), metin: 'Her epoktan Fourier analiziyle bir frekans spektrumu elde edilir. [[K6 s. 359]]' },
-      { ad: 'Dizi', ciz: S => spektralAdim(S, 2), metin: 'Spektrumların zaman sırasıyla dizilmesi spektral özelliklerin değişimini gösterir. [[K6 s. 359]]' },
-    ],
+  VIZ.fk21b_filtre = (el) => SEKIL.grafik(el, {
+    baslik: 'Aynı EKG izinde parazit ve filtreleme', vb: [640, 290], vbDar: [360, 280],
+    x: { min: 0, max: 1, ad: 'Zaman (s)', adimlar: [0, 0.5, 1] },
+    y: { min: -1, max: 3, ad: 'Göreli genlik' },
+    secenek: sec('kaynak', 'Parazit', [ ['solunum', 'Solunum'], ['kas', 'Kas hareketi'], ['sebeke', 'Şebeke'] ]),
+    egriler: [],
+    ek(S, { kaynak }, X, Y) {
+      const noise = u => {
+        if (kaynak === 'solunum') return 0.36 * Math.sin(2 * Math.PI * (0.7 * u - 0.12));
+        if (kaynak === 'sebeke') return 0.21 * Math.sin(2 * Math.PI * 50 * u);
+        return 0.15 * (Math.sin(111 * u) + Math.sin(197 * u)) * tepe(u, 0.57, 0.20);
+      };
+      const ekg = u => qrs(u) + 0.13 * tepe(u, 0.28, 0.044) + 0.26 * tepe(u, 0.72, 0.085);
+      const satir = (y, katsayi, renk) => iz(S, X(0), Y(y), X(1) - X(0), Y(0) - Y(1), u => ekg(u) + katsayi * noise(u), renk, 512);
+      return S.t(X(0.025), Y(2.73), 'Ham kayıt', { c: 'b', renk: 'clin' }) + satir(1.62, 1, 'clin')
+        + S.t(X(0.025), Y(0.85), kaynak === 'solunum' ? 'Yüksek geçiren' : 'Alçak geçiren', { c: 'b', renk: 'basic' })
+        + satir(-0.30, 0.12, 'basic');
+    },
+    okuma: ({ kaynak }) => kaynak === 'solunum' ? 'İki izde aynı atım görülür. Yüksek geçiren filtre alttaki izde solunuma bağlı taban çizgisi kaymasını azaltır. [[K6 s. 356]]' : `Alçak geçiren filtre, ${kaynak === 'kas' ? 'kas hareketinden gelen düzensiz' : 'şebekeden gelen 50 Hz frekanslı'} bileşeni azaltır. [[K6 s. 356]]`,
+  });
+
+  // Tam sayılı frekanslar bir saniyelik epokta Fourier kutularına denk gelir.
+  // Sinüslerin göreli güçleri genliklerinin karesiyle orantılıdır.
+  const frekanslar = [2, 6, 10, 18, 26];
+  function genlikler(k) {
+    const u = k / 5;
+    return [0.12 + 0.63 * u, 0.24 + 0.16 * u, 0.85 - 0.70 * u, 0.32 - 0.20 * u, 0.14 - 0.08 * u];
+  }
+  VIZ.fk21b_spektrum = (el) => SEKIL.sahne(el, {
+    baslik: 'Bir EEG epokunun dalgası ve göreli gücü', vb: [640, 310], vbDar: [360, 322],
+    param: [{ id: 'epok', ad: 'Seçili epok', min: 1, max: 6, adim: 1, deger: 1 }],
+    ciz(S, t, { epok }) {
+      const x = 32, w = S.w - 64, amplitudes = genlikler(epok - 1);
+      let s = S.t(x, 23, 'Seçili epok · EEG', { c: 'b', renk: 'accent' }) + zemin(S, x, 34, w, 54)
+        + iz(S, x, 62, w, 17, u => amplitudes.reduce((v, a, i) => v + a * Math.sin(2 * Math.PI * frekanslar[i] * u), 0), 'accent')
+        + S.t(S.w - 30, 108, 'Zaman →', { a: 'end', c: 'k' }) + S.t(x, 137, 'Göreli güç ↑', { c: 'b' });
+      const width = S.w - 118, base = 257;
+      for (let k = 5; k >= 0; k--) {
+        const left = x + k * 9, y = base - k * 12, a = genlikler(k);
+        const color = epok === k + 1 ? 'accent' : 'muted';
+        s += S.cizgi([ [left, y], [left + width, y] ], { renk: color, w: 1 });
+        frekanslar.forEach((f, i) => {
+          const xx = left + width * f / 30;
+          s += S.cizgi([ [xx, y], [xx, y - 63 * a[i] ** 2] ], { renk: color, w: epok === k + 1 ? 4 : 2 });
+        });
+        if (epok === k + 1) s += S.t(left + width + 5, y + 4, 'E' + epok, { c: 'b k', renk: color });
+      }
+      for (const f of [0, 10, 20, 30]) s += S.t(x + width * f / 30, base + 19, String(f), kucuk);
+      return s + S.t(x + width / 2, base + 44, 'Frekans (Hz)', orta)
+        + S.t(S.w - 18, 161, 'Epok sırası ↗', { a: 'end', c: 'k' });
+    },
+    metin: ({ epok }) => `Üstte ${epok}. epokun şematik EEG kaydı, altta aynı epokun renkli spektrumu görülür. Çizgilerin yüksekliği o frekansın göreli gücüdür. [[K6 s. 359]]`,
   });
 
   VIZ.fk21b_yol = (el) => SEKIL.sahne(el, {
-    baslik: 'Geçici uyarının iletim yolu', vb: [640, 238], vbDar: [360, 238],
-    secenek: sec('yol', 'Yol', [['ven', 'Transvenöz'], ['ped', 'Harici'], ['epi', 'Epikardiyal']]),
+    baslik: 'Göğüs duvarı, sağ ventrikül ve epikard üzerinde uyarı yolları',
+    vb: [480, 266], vbDar: [360, 266], hareket: true,
+    secenek: sec('yol', 'Yol', [ ['ven', 'Transvenöz'], ['ped', 'Harici'], ['epi', 'Epikardiyal'] ]),
     ciz(S, t, { yol }) {
-      const yollar = {
-        ven: ['Sağ venöz giriş', 'Röntgen eşliğinde tel', 'Sağ ventrikül'],
-        ped: ['Uyarı işlevli defibrilatör', 'Göğüs pedleri', 'Kalp ve göğüs kaslarında kasılma'],
-        epi: ['Kalp cerrahisi sonrası', 'Doğrudan yerleştirilen teller', 'Epikardiyal temas'],
-      };
-      return akis(S, yollar[yol]);
+      const dx = (S.w - 300) / 2;
+      let s = `<g transform="translate(${dx} 6)">` + gogus(S)
+        + kontur(S, 'M99 18 L107 18 Q105 48 113 58 Q121 73 119 93 L110 96 Q112 75 105 64 Q98 49 99 18Z', 'basic', 'basic-soft', 1.3) + kalp(S);
+      let route, label;
+      if (yol === 'ven') {
+        route = [ [39, 32], [55, 29], [74, 18], [91, 14], [102, 21], [103, 45], [108, 60], [115, 77], [115, 99], [117, 111], [121, 125], [136, 141] ];
+        label = 'Sağ ventrikül';
+      } else if (yol === 'epi') {
+        route = [ [39, 32], [37, 56], [24, 90], [33, 139], [71, 163], [109, 169], [135, 154] ];
+        label = 'Epikard';
+      } else {
+        route = [ [70, 85], [94, 99], [118, 113], [141, 127], [174, 146] ];
+        for (const [x, y] of [route[0], route[route.length - 1]]) {
+          s += `<g transform="translate(${x} ${y}) rotate(-18)">` + S.kutu(-17, -23, 34, 46, { renk: 'basic', dolgu: 'basic-soft', r: 9 })
+            + S.kutu(-11, -17, 22, 34, { renk: 'basic', dolgu: 'paper', r: 6 }) + '</g>';
+        }
+        s += kontur(S, 'M39 32 Q53 34 70 85 M39 32 Q6 124 59 174 T174 146', 'muted');
+        label = 'Göğüs pedleri';
+      }
+      const end = route[route.length - 1];
+      s += S.cizgi(route, { renk: 'accent', w: 2.5, kesik: yol === 'ped' }) + S.akis(route, t, { n: 2, r: 3, renk: 'accent' })
+        + S.kutu(5, 6, 37, 43, { renk: 'ink', dolgu: 'chip', r: 5 })
+        + S.kutu(10, 12, 27, 13, { renk: 'basic', dolgu: 'basic-soft', r: 2 }) + S.daire(23, 36, 4, { renk: 'muted' })
+        + S.cizgi([end, [206, end[1] + 14], [240, end[1] + 14]], { renk: 'muted', w: 1 })
+        + S.daire(end[0], end[1], 3, { renk: 'accent', dolgu: 'accent' })
+        + S.t(243, end[1] + 34, label, kucuk);
+      return s + '</g>' + S.t(S.w / 2, 247, 'Önden görünüm', kucuk);
     },
     metin: ({ yol }) => ({
-      ven: 'Geçici transvenöz tel sağ ventriküle ilerletilir. [[K6 s. 362–363]]',
-      ped: 'Pedler transvenöz uyarı sağlanana kadar köprü olabilir. [[K6 s. 363]]',
-      epi: 'Doğrudan epikarda tutturulan teller genellikle kalp cerrahisinden hemen sonra kullanılır. [[K6 s. 363]]',
+      ven: 'Tel örnekte sağ internal juguler venden girer, sağ atriyumdan geçerek sağ ventriküle ulaşır. [[K6 s. 362–363]]',
+      ped: 'Pedler göğüs duvarındadır. Uyarı hem kalp hem de göğüs kaslarında kasılma oluşturur. [[K6 s. 363]]',
+      epi: 'Tel kalbin dış yüzeyine tutturulur. Bu yol genellikle kalp cerrahisinin hemen ardından kullanılır. [[K6 s. 363]]',
     })[yol],
   });
 })();

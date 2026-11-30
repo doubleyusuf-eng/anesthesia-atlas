@@ -4,3 +4,6 @@
 @media (max-width: 560px) {
   #fk15b-prob .sk-cz-p text, #fk15b-nirs .sk-cz-p text { font-size: 40px !important; }
 }
+.fk15b-yedek { position: relative; }
+.fk15b-yedek img { display: block; width: 100%; }
+.fk15b-yedek span { position: absolute; width: 1%; top: 35%; height: 36%; }

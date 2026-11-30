@@ -47,7 +47,7 @@ VERI.sorular['fk21a-3'] = {
 <section class="wrap blk ders-sec" id="fk21a-kapasitans">
 <h2>İki plaka arasında yük nasıl tutulur?</h2>
 <p class="intro">Kapasitör, hava ya da kâğıt, mum, porselen gibi yalıtkan bir dielektrikle ayrılmış iki veya daha çok paralel metal plakadan oluşan yük depolama aygıtıdır. [[K6 s. 345]]</p>
-${sekil('plaka', 'Kapasitörün simgesi ve elektronların yolu', 'Şarj, kaynaktan ayırma ve dış devreye bağlama evrelerini sırayla seçin. [[K6 s. 345–347]]')}
+${sekil('plaka', 'İki plaka arasında alan, dış devrede elektron akışı', 'Şarj, kaynaktan ayırma ve dış devreye bağlama evrelerini sırayla seçin. [[K6 s. 345–347]]')}
 <p>Doğru gerilim uygulandığında plakalara giden elektron akışına <b>şarj akımı</b> denir. [[K6 s. 345]] Elektron toplayan plaka negatif yüklenirken karşı plakada aynı büyüklükte bir elektron eksikliği ve dolayısıyla pozitif yük oluşur. [[K6 s. 345]] Plakalar arasındaki gerilim kaynağın uyguladığı gerilime ulaştığında kapasitör tam şarjlıdır ve şarj akımı durur. [[K6 s. 345–346]]</p>
 <p>Plakalar yüklenirken dielektrik boyunca elektrostatik alan oluşur ve negatif plakadaki elektronlar pozitif plakaya çekilir. [[K6 s. 347]] Aradaki yalıtkanı aşamadıkları için, dış devreden ayrılmış ideal bir kapasitör yükünü süresiz koruyabilir. [[K6 s. 347]] Gerçek bir kapasitörde gövdeden ya da dielektrikten çok yavaş yük sızıntısı olur. [[K6 s. 347]]</p>
 ${sekil('gerilim', 'Önce kaynak, sonra dış devre', 'Gerilim–zaman çizimi şematiktir ve evrelerin süresini sayısal olarak göstermez. [[K6 s. 346–347]]')}
@@ -74,7 +74,8 @@ ${sekil('kapasitor', 'Gerilim değişince depolanan enerji', 'Kaydırıcıyı ha
 <section class="wrap blk ders-sec" id="fk21a-devre">
 <h2>Eksternal defibrilatörün şarj ve deşarj devreleri</h2>
 <p class="intro">Defibrilatör kontrollü bir elektrik yükü boşaltır ve şokun büyüklüğü enerji birimiyle ifade edilir. [[K6 s. 347]] Kalpten geçen akımın amacı, kritik büyüklükte bir miyokard kitlesini depolarize ederek aritmiyi sonlandırmak ve sinoatriyal düğümün doğal uyarı merkezi işlevini geri kazanmasını sağlamaktır. [[K6 s. 347]]</p>
-${sekil('devre', '240 V AC şebekeden 30 A göğüs akımına', 'Dört adımı izleyerek yükseltme, doğrultma ve indüktör rolünü görün. [[K6 s. 348]]')}
+${sekil('devre', '240 V AC şebekeden 30 A göğüs akımına', 'Anahtarı değiştirerek akımın geçtiği kapalı yolu izleyin. [[K6 s. 348]]')}
+${sekil('defib3b', 'Defibrilatör kesitinde dolum ve bifazik deşarj', 'Sahneyi sürükleyerek döndürün. Plakalar arasındaki alanı ve iki fazda pedler arasındaki akım yönünü karşılaştırın. Hareket yavaşlatılmıştır. [[K6 s. 346–350]]')}
 <div class="cols"><div class="card"><h3>Şarj tarafı</h3>
 <p>Şebekeden gelen 240 V alternatif gerilim ile kapasitörü şarj etmek için gereken besleme arasında iki fark vardır. [[K6 s. 348]] Yükseltici transformatör gerilimi 3000–5000 V aralığına çıkarır, doğrultucu ise şarj için doğru akım sağlar. [[K6 s. 348]] Büyük kapasitör belirlenen gerilime kadar şarj edildiğinde enerji, kaşıklardan boşaltılmak üzere hazırdır. [[K6 s. 348]]</p></div>
 <div class="card"><h3>Deşarj tarafı</h3><p>Kitabın eksternal devre örneğinde tipik enerji 360 J’dür. [[K6 s. 348]] Deşarj yolundaki indüktör boşalmayı yavaşlatır, böylece yaklaşık 3 milisaniye süren deşarj sırasında göğüsten yaklaşık 30 A akım geçer. [[K6 s. 348]] Bu örnekte joule depolanan enerjiyi, amper göğüsten geçen akımı, milisaniye ise boşalmanın süresini tanımlar. [[K6 s. 348]]</p></div></div>

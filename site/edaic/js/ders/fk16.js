@@ -53,7 +53,7 @@
       {...kateter,ad:'Distal uç',kirp:[840,95,184,130],noktalar:[
         nokta(897,159,'Termistör','Balonun hemen gerisinde kan sıcaklığındaki düşüşü kaydeder. [[K6 s. 281]]'),
         nokta(950,159,'Balon','Havayla şişirildiğinde akım kateter ucunu pulmoner artere taşır. [[K6 s. 281]]'),
-        nokta(1009,159,'Distal açıklık','Distal lümen basınç transdüserine bağlanarak damar içi basınç ölçülebilir. [[K6 s. 280–281]]')
+        nokta(1009,159,'Distal açıklık','Distal lümen basınç transdüserine bağlanarak damar içi basınç ölçülebilir. [[K6 s. 281]]')
       ]}
     ]
   });
@@ -65,62 +65,112 @@
     okuma:p=>'Seçilen kayıtta sıcaklık başlangıçtan '+sayi(p.dus)+' °C aşağı iner ve yeniden başlangıca yaklaşır. [[K6 s. 281–282]]'
   });
 
-  function surec(el,baslik,adimlar) {
-    return SEKIL.adim(el,{
-      baslik, vb:[620,205], vbDar:[360,205], oto:false,
-      adimlar:adimlar.map(([ad,metin],secili)=>({
-        ad,metin,ciz:S=>adimlar.map(([etiket],i)=>{
-          const y=8+i*68, x=S.w/2;
-          return (i ? S.ok([[x,y-18],[x,y-3]],{renk:'muted'}) : '')
-            +S.kutu(x-126,y,252,46,{yazi:etiket,renk:i===secili?'accent':'line',dolgu:i===secili?'accent-soft':'paper'});
-        }).join('')
-      }))
+  // Bütün izler kendi göreli zaman ve genlik eksenlerinde çizilir.
+  function iz(S, sol, sag, taban, genlik, deger, renk) {
+    const pts = Array.from({length:201}, (_, i) => {
+      const u = i / 200;
+      return [S.lerp(sol, sag, u), taban - genlik * deger(u)];
     });
+    return S.cizgi([ [sol,taban-genlik-3],[sol,taban],[sag,taban] ], {renk:'line',w:1})
+      + S.cizgi(pts, {renk, w:2.6});
   }
-  // Şematik aç/kapa dizisi ve ısıl yanıt; zaman ya da güç için klinik ölçek yoktur.
-  const darbeler = [[0.08,0.16],[0.25,0.42],[0.59,0.65],[0.72,0.82]];
-  function isiIzi(S, tur) {
-    const x = u => 18+(S.w-36)*u;
-    const noktalar = [];
-    if (tur === 0) {
-      noktalar.push([x(0),120]);
-      for (const [bas,son] of darbeler) {
-        noktalar.push([x(bas),120],[x(bas),62],[x(son),62],[x(son),120]);
-      }
-      noktalar.push([x(1),120]);
-    } else {
-      for (let i=0;i<=180;i++) {
-        const u=i/180;
-        let yanit;
-        if (tur===2) yanit=gecis(9*u-0.4);
-        else {
-          yanit=0;
-          for (const [bas,son] of darbeler) {
-            const yuksel=t=>t<=0?0:1-Math.exp(-20*t);
-            yanit+=yuksel(u-bas-0.035)-yuksel(u-son-0.035);
-          }
-        }
-        noktalar.push([x(u),120-60*yanit]);
-      }
+
+  function eritrosit(x,y,aci=0) {
+    return `<g transform="translate(${x} ${y}) rotate(${aci})" fill="var(--c-clin)">
+      <ellipse rx="6" ry="3.6"/><ellipse rx="2.8" ry="1.3" fill="var(--c-clin-soft)"/></g>`;
+  }
+  function damar(S,y,h,t) {
+    const w = S.w;
+    let s = `<path d="M8 ${y} Q${w/2} ${y+4} ${w-8} ${y} v${h} Q${w/2} ${y+h+4} 8 ${y+h}Z" fill="var(--c-clin-soft)"/>`;
+    for (const dy of [0,h]) {
+      s += `<path d="M8 ${y+dy} Q${w/2} ${y+dy+4} ${w-8} ${y+dy}" fill="none" stroke="var(--c-clin)" stroke-width="4"/>`;
     }
-    return S.t(18,25,['Filaman komutu','Ölçülen sıcaklık artışı','Eşdeğer ısıl yıkanma'][tur],{c:'b'})
-      +S.cizgi([[x(0),124],[x(1),124]],{renk:'line'})
-      +S.cizgi(noktalar,{renk:tur===0?'basic':'accent',w:3})
-      +S.t(S.w-18,153,'Zaman',{a:'end',c:'k'});
+    for (let i=0;i<14;i++) {
+      const x = 17 + ((t*23 + i*71) % (w-34));
+      s += eritrosit(x,y+10+(i*17)%(h-19),i%3*12-10);
+    }
+    return s;
   }
-  VIZ.fk16_isitma = el => SEKIL.adim(el,{
-    baslik:'Sürekli termodilüsyonun giriş ve çıkış sinyalleri',vb:[620,165],vbDar:[360,165],oto:false,
-    adimlar:[
-      {ad:'Isıtma',ciz:S=>isiIzi(S,0),metin:'İki termistör arasındaki filaman rastgele sinyalle açılır ve kapanır. [[K6 s. 283]]'},
-      {ad:'Isıl yanıt',ciz:S=>isiIzi(S,1),metin:'Isıtma dönemlerinin süreleri değiştikçe küçük yıkanma eğrilerinin süreleri de değişir. [[K6 s. 283]]'},
-      {ad:'Eşdeğer eğri',ciz:S=>isiIzi(S,2),metin:'Monitör giriş ve yanıtı çapraz korelasyonla ilişkilendirip tek bir teorik eğri elde eder. [[K6 s. 283]]'}
-    ]
+
+  const darbeler = [ [0.08,0.16],[0.25,0.42],[0.59,0.65],[0.72,0.82] ];
+  const isinma = u => u <= 0 ? 0 : 1-Math.exp(-20*u);
+  const yanit = u => darbeler.reduce((top,[bas,son]) =>
+    top+isinma(u-bas-0.035)-isinma(u-son-0.035),0);
+
+  VIZ.fk16_isitma = el => SEKIL.sahne(el,{
+    baslik:'İki termistör arasında ısıtma ve termal yıkanma', vb:[640,326], vbDar:[360,326],
+    hareket:true, sure:10,
+    secenek:{id:'iz',ad:'Monitör',liste:[{d:'kayit',ad:'Komut ve yanıt'},{d:'es',ad:'Eşdeğer yıkanma'}]},
+    ciz:(S,t,p)=>{
+      const w=S.w, orta=w/2, u=t/10;
+      const acik=darbeler.some(([a,b])=>u>=a && u<b);
+      let s=damar(S,48,66,t)
+        +S.t(w*.2,29,'Termistör',{a:'middle',c:'b k'})+S.t(orta,29,'Filaman',{a:'middle',c:'b k'})
+        +S.t(w*.8,29,'Termistör',{a:'middle',c:'b k'});
+      for (const x of [w*.2,w*.8]) {
+        s+=S.cizgi([ [x,34],[x,70] ],{renk:'muted',w:1});
+      }
+      s+=`<path d="M8 73 H${w-25} q18 0 16 8 q-1 5 -15 5 H8" fill="var(--paper)" stroke="var(--muted)" stroke-width="2"/>`;
+      for (const x of [w*.2,w*.8]) s+=S.kutu(x-4,72,8,15,{r:2,dolgu:'basic',renk:'ink',w:1});
+      for(let i=-4;i<=4;i++) {
+        const x=orta+5*i;
+        s+=`<path d="M${x-3} 72 q7 4 3 15" fill="none" stroke="${S.renk(acik?'warn':'muted')}" stroke-width="3"/>`;
+      }
+      s+=S.ok([ [w-85,131],[w-16,131] ],{renk:'clin'})
+        +S.t(w-91,135,'Kan akımı',{a:'end',c:'k'});
+      const x0=20,x1=w-20;
+      if(p.iz==='es') {
+        return s + S.t(x0,172,'Çapraz korelasyondan eşdeğer yanıt',{c:'b k'})
+          +iz(S,x0,x1,286,94,v=>gecis(8*v),'accent')+S.t(x1,311,'Zaman',{a:'end',c:'k'});
+      }
+      s+=S.t(x0,163,'Isıtma komutu',{c:'b k'});
+      const komut=[ [x0,208] ];
+      for(const [a,b] of darbeler) {
+        const xa=S.lerp(x0,x1,a), xb=S.lerp(x0,x1,b);
+        komut.push([xa,208],[xa,181],[xb,181],[xb,208]);
+      }
+      komut.push([x1,208]);
+      const x=S.lerp(x0,x1,u);
+      return s+S.cizgi(komut,{renk:'basic'})+S.t(x0,237,'Distal sıcaklık artışı',{c:'b k'})
+        +iz(S,x0,x1,290,44,yanit,'accent')
+        +S.cizgi([ [x,175],[x,212] ],{renk:'muted',kesik:true,w:1})
+        +S.cizgi([ [x,243],[x,293] ],{renk:'muted',kesik:true,w:1})
+        +S.daire(x,290-44*yanit(u),3.6,{dolgu:'accent',renk:'paper'})
+        +S.t(x1,313,'Ortak zaman ekseni',{c:'k',a:'end'});
+    },
+    metin:p=>p.iz==='kayit'?'Filaman açıldığında kan ısınır. Distal termistördeki yükseliş komutu gecikerek izler ve filaman kapandığında sönümlenir. [[K6 s. 283]]':
+      'Monitör, komut dizisiyle ölçülen sıcaklık artışını çapraz korelasyonla birleştirir. Debiyi tek bir eşdeğer yıkanma eğrisinden hesaplar. [[K6 s. 283]]'
   });
-  VIZ.fk16_lityum = el => surec(el,'Lityumla kalibre edilmiş basınç dalgası analizi',[
-    ['Venöz bolus','Küçük lityum klorür bolusu santral veya periferik venden verilebilir. [[K6 s. 283]]'],
-    ['Arteriyel lityum eğrisi','Arter hattından sensöre çekilen kan ilk geçiş konsantrasyon eğrisini verir. [[K6 s. 283]]'],
-    ['Dalga biçiminin kalibrasyonu','Arter basıncı dalgasından hesaplanan sürekli debi birkaç saatte bir lityum dilüsyonuyla kalibre edilir. [[K6 s. 283]]']
-  ]);
+
+  VIZ.fk16_lityum = el => SEKIL.sahne(el,{
+    baslik:'Radyal arter hattından lityum ve basınç kayıtları',vb:[640,265],vbDar:[360,265],
+    hareket:true,sure:8,
+    secenek:{id:'kip',ad:'Kayıt',liste:[{d:'li',ad:'Bolus sonrası'},{d:'p',ad:'Boluslar arası'}]},
+    ciz:(S,t,p)=>{
+      const w=S.w, li=p.kip==='li', x=w*.46;
+      let s=damar(S,69,41,t)+S.t(16,137,'Radyal arter',{c:'k'});
+      // Örnekleme kanülü ve lityum elektrodunun içinden geçen kesintisiz hat.
+      const hat=[ [x-48,89],[x,47],[w-16,47] ];
+      s+=S.cizgi(hat,{renk:'muted',w:11})+S.cizgi(hat,{renk:'paper',w:8})
+        +S.cizgi(hat,{renk:'clin',w:3});
+      if(li) s+=S.akis(hat,t,{n:4,r:3,renk:'accent',hiz:.18});
+      const sensor=w*.74;
+      s+=S.kutu(sensor-14,34,28,25,{r:5,renk:'muted',dolgu:'paper'})
+        +S.cizgi([ [sensor-14,47],[sensor+14,47] ],{renk:'clin',w:4})
+        +S.cizgi([ [sensor,34],[sensor,45] ],{renk:'basic',w:6})
+        +S.t(sensor,23,'Li⁺ sensörü',{c:'b k',a:'middle'});
+      const dalga=u=>{
+        const v=(u*4)%1;
+        return 0.14+0.82*(1-Math.exp(-40*v))*Math.exp(-3.6*v)
+          +0.12*Math.exp(-(((v-.41)/.06)**2));
+      };
+      return s+S.t(16,164,li?'Arteriyel lityum konsantrasyonu':'Arter basıncı',{c:'b k'})
+        +iz(S,17,w-17,230,56,li?v=>gecis(8*v-.7):dalga,li?'accent':'clin')
+        +S.t(w-17,255,'Zaman',{c:'k',a:'end'});
+    },
+    metin:p=>p.kip==='li'?'Venöz bolus sonrası arter hattından çekilen kan sensörden geçer. İlk geçiş eğrisinden hesaplanan debi kalibrasyonda kullanılır. [[K6 s. 283]]':
+      'İki bolus arasında debi sürekli arter basıncı dalgasından hesaplanır. Lityum dilüsyonu birkaç saatte bir yeniden kalibrasyon sağlar. [[K6 s. 283]]'
+  });
 
   const prob={resim:'img/fizik/16-prob.webp',en:1024,boy:342};
   VIZ.fk16_prob = el => SEKIL.cizim(el,{
@@ -131,39 +181,89 @@
         nokta(591,171,'Kalem prob','Prob cilt üzerinde açılandırılır, araya empedans uyumu sağlayan jel uygulanır. [[K6 s. 284]]')
       ]},
       {...prob,ad:'Prob ucu',kirp:[755,80,269,180],noktalar:[
-        nokta(976,142,'Verici kristal','Prob ucundaki düşük empedanslı verici kristal sürekli ultrason gönderir. [[K6 s. 283–284]]'),
+        nokta(976,142,'Verici kristal','Prob ucundaki düşük empedanslı verici kristal sürekli ultrason gönderir. [[K6 s. 284]]'),
         nokta(977,195,'Alıcı kristal','Aynı uçtaki alıcı, hareketli hücrelerden yansıyan sesi algılar. [[K6 s. 284]]')
       ]}
     ]
   });
   VIZ.fk16_aci = el => SEKIL.sahne(el,{
-    baslik:'Demet ile akım arasındaki açı',vb:[500,225],vbDar:[360,225],
+    baslik:'Eritrosite gelen demet ve akımın demet doğrultusundaki bileşeni',vb:[640,270],vbDar:[360,270],
+    hareket:true,
     param:[{id:'aci',ad:'Demet–akım açısı',min:0,max:90,adim:1,deger:45,birim:'°'}],
     ciz:(S,t,p)=>{
-      const x=S.w/2+44, y=134, a=p.aci*Math.PI/180;
-      return S.kutu(12,103,S.w-24,62,{dolgu:'clin-soft',renk:'clin'})
-        +S.ok([[x,y],[S.w-24,y]],{renk:'clin',w:4})
-        +S.ok([[x-108*Math.cos(a),y-108*Math.sin(a)],[x,y]],{renk:'accent',w:4})
-        +S.t(16,28,'Ses demeti',{renk:'accent',c:'b'})
-        +S.t(S.w-18,192,'Kan akımı',{a:'end',renk:'clin',c:'b'});
+      const w=S.w, x=w*.57, y=135, a=p.aci*Math.PI/180, oran=Math.cos(a);
+      let s=damar(S,106,59,t)+S.t(14,23,'Gelen ses demeti',{c:'b k',renk:'basic'})
+        +S.ok([ [x+14,y],[w-20,y] ],{renk:'clin',w:3})
+        +S.t(w-15,191,'Akım yönü',{a:'end',c:'k'});
+      // Hücre merkezli ayrıntı: gelen demetin doğrultusu döner, damar sabit kalır.
+      s+=`<g transform="translate(${x} ${y}) rotate(${p.aci})">
+        <path d="M-111 -17 L0 -4 V4 L-111 17Z" fill="var(--c-basic-soft)" stroke="var(--c-basic)" stroke-width="1"/>
+        ${S.ok([ [-109,0],[-7,0] ],{renk:'basic'})}`;
+      for(let i=0;i<5;i++) {
+        const d=17+(i*18+92-(t*19)%90)%90, h=4+d*.1;
+        s+=`<path d="M${-d} ${-h} q4 ${h} 0 ${2*h}" fill="none" stroke="var(--c-basic)" stroke-width="1.6"/>`;
+      }
+      s+='</g>'+S.cizgi([ [x-87,y],[x-4,y] ],{renk:'muted',kesik:true,w:1});
+      const r=36;
+      s+=`<path d="M${x-r} ${y} A${r} ${r} 0 0 1 ${x-r*oran} ${y-r*Math.sin(a)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`
+        +eritrosit(x,y,-14)+S.t(x+12,y-16,p.aci+'°',{c:'b k',renk:'accent'});
+      const sol=16,sag=w-18;
+      return s+S.t(sol,220,'Göreli frekans kayması',{c:'b k'})
+        +S.t(sag,220,sayi(oran),{c:'b',a:'end',renk:'accent'})
+        +S.kutu(sol,232,sag-sol,9,{r:4,dolgu:'chip',renk:'line'})
+        +(oran>1e-8?S.kutu(sol,232,(sag-sol)*oran,9,{r:4,dolgu:'accent',renk:'accent'}):'')
+        +S.t(sol,262,'0',{c:'k'})+S.t(sag,262,'1',{a:'end',c:'k'});
     },
-    metin:p=>'Aynı hızda '+p.aci+'° için kayma, eksen boyunca ölçülebilecek en büyük kaymanın '
-      +sayi(Math.abs(Math.cos(p.aci*Math.PI/180)))+' katıdır. [[K6 s. 284]]'
+    metin:p=>'Kan hızı sabitken '+p.aci+'° açıdaki kayma, demet akıma paralelken ölçülen kaymanın '
+      +sayi(Math.cos(p.aci*Math.PI/180))+' katıdır. [[K6 s. 284]]'
   });
+
   VIZ.fk16_derinlik = el => SEKIL.sahne(el,{
-    baslik:'Atımlı Doppler yankısının derinliği', vb:[500,235],vbDar:[360,235],
+    baslik:'Özofagustaki probdan inen aortaya atım ve seçilen yankının dönüşü',vb:[640,337],vbDar:[360,337],
+    hareket:true,sure:6,
     param:[oran('derin','Damar içindeki göreli derinlik',0,1,0.5)],
     ciz:(S,t,p)=>{
-      const x=S.w/2, y=97+100*p.derin;
-      return S.kutu(x-77,7,154,38,{yazi:'Özofagus probu',renk:'basic',dolgu:'basic-soft'})
-        +S.kutu(12,97,S.w-24,100,{renk:'clin',dolgu:'clin-soft'})
-        +S.cizgi([[x,45],[x,y]],{renk:'accent',kesik:true})
-        +S.daire(x,y,7,{dolgu:'accent',renk:'accent'})
-        +S.t(18,85,'Yakın duvar',{c:'k'})+S.t(18,220,'Uzak duvar',{c:'k'});
+      const w=S.w, prob=w*.22, yakin=w*.51, uzak=w*.83;
+      const y0=97, egim=Math.min(.45,105/(uzak-prob)), Y=x=>y0+(x-prob)*egim;
+      const hedef=S.lerp(yakin,uzak,p.derin), hedefY=Y(hedef);
+      const gelis=(hedef-prob)/(uzak-prob);
+      const gecen=t/6*2.4;
+      const ilerleme=gecen<=gelis?gecen:2*gelis-gecen;
+      let s=S.t(prob,24,'Özofagus',{a:'middle',c:'b k'})
+        +S.t((yakin+uzak)/2,24,'İnen aorta',{a:'middle',c:'b k'});
+      // Yan yana uzanan organların boyuna kesiti. Prob, özofagus lümeninde kalır.
+      s+=`<path d="M${prob-22} 35 q-8 46 -3 96 t-2 96 h52 q6 -55 0 -98 t0 -94Z"
+          fill="var(--c-basic-soft)" stroke="var(--c-basic)" stroke-width="2"/>
+        <path d="M${yakin} 35 V228 H${uzak} V35" fill="var(--c-clin-soft)"/>
+        <path d="M${yakin} 35 V228 M${uzak} 35 V228" fill="none" stroke="var(--c-clin)" stroke-width="5"/>
+        <path d="M${prob-8} 35 v51 q-3 8 -2 17 q1 12 11 11 q12 -1 11 -13 l-5 -17 V35" fill="var(--paper)" stroke="var(--muted)" stroke-width="2"/>
+        <path d="M${prob+1} 94 l8 -3 l4 14 l-8 3Z" fill="var(--c-basic)"/>`;
+      for(let i=0;i<10;i++) {
+        const x=yakin+10+(i*23)%(uzak-yakin-20);
+        s+=eritrosit(x,45+((t*16+i*41)%174),64+i%3*9);
+      }
+      s+=S.ok([ [uzak+16,68],[uzak+16,121] ],{renk:'clin'})
+        +S.cizgi([ [prob+7,Y(prob+7)],[uzak+5,Y(uzak+5)] ],{renk:'basic',kesik:true,w:1.8});
+      // Yankı kapısı ışın eksenine diktir. Ses paketi aynı yoldan geri döner.
+      s+=`<g transform="translate(${hedef} ${hedefY}) rotate(${Math.atan(egim)*180/Math.PI})">
+        <path d="M-4 -8 v16 M4 -8 v16" fill="none" stroke="var(--accent)" stroke-width="2.8"/></g>`;
+      if(ilerleme>=0) {
+        const x=prob+(uzak-prob)*ilerleme;
+        s+=`<g transform="translate(${x} ${Y(x)}) rotate(${Math.atan(egim)*180/Math.PI})">
+          <path d="M-5 -6 q3 6 0 12 M0 -7 q3 7 0 14 M5 -6 q3 6 0 12" fill="none" stroke="${S.renk(gecen<=gelis?'basic':'accent')}" stroke-width="2.5"/></g>`;
+      }
+      const sol=22,sag=w-22, kap=sol+(sag-sol)*gelis;
+      s+=S.t(sol,253,'Gönderim',{c:'k'})+S.t(sag,253,'Yankı kapısı',{a:'end',c:'b k',renk:'accent'})
+        +S.ok([ [sol,297],[sag+5,297] ],{renk:'muted',w:1.4})
+        +S.cizgi([ [sol,296],[sol+3,267],[sol+6,296] ],{renk:'basic'})
+        +S.kutu(kap-6,264,12,34,{renk:'accent',dolgu:'accent-soft',r:1})
+        +S.cizgi([ [kap-4,296],[kap,274],[kap+4,296] ],{renk:'accent'})
+        +S.t((sol+sag)/2,326,'Gidiş–dönüş süresi',{a:'middle',c:'k'});
+      return s;
     },
-    metin:p=>p.derin===0?'En erken seçilen damar yankısı proba yakın duvardandır. [[K6 s. 286]]':
-      p.derin===1?'Karşı duvarın yankısı damarın içinden gelen yankılardan daha geç döner. [[K6 s. 286]]':
-      'Örnekleme noktası iki duvar arasındadır. [[K6 s. 286]] Gecikme büyüdükçe probdan daha uzaktaki hücrelerin frekans kayması seçilir. [[K6 s. 286]]'
+    metin:p=>p.derin===0?'Kapı yakın duvarın yankısına ayarlıdır. Damar içindeki yankılar daha sonra ulaşır. [[K6 s. 286]]':
+      p.derin===1?'Uzak duvara giden atım daha uzun yol alır. Karşı duvarın yankısı daha geç seçilir. [[K6 s. 286]]':
+      'Atım ve yankı aynı probu kullanır. Kapının gecikmesi, aortanın hangi derinliğindeki hücrelerden hız örneklendiğini belirler. [[K6 s. 286]]'
   });
 
   VIZ.fk16_lazer = el => SEKIL.cizim(el,{

@@ -91,7 +91,7 @@ ${sekil('referans', 'Araştırıcı elektrot ve referans', 'Bağlantı şemasın
 
 <section class="wrap blk ders-sec" id="fk21b-kayit"><h2>EKG kaydında sinyal ve parazit</h2>
 <p class="intro">EKG cihazı deriden gelen küçük gerilimi yükseltirken kabloda indüklenen elektriksel paraziti ve iskelet kasından gelen EMG sinyalini de büyütür. [[K6 s. 356]]</p>
-${sekil('filtre', 'Parazit nereden geliyor?', 'Bir parazit kaynağı seçerek sinyali hangi filtrenin azalttığını izleyin. [[K6 s. 356]]')}
+${sekil('filtre', 'Parazit nereden geliyor?', 'Bir parazit kaynağı seçin ve aynı atımın iki izini karşılaştırın. Genlik ve filtre etkisi şematiktir. [[K6 s. 356]]')}
 <p>Vücut sıvıları ve deri dışındaki dokuların çoğu elektriği iyi iletir. [[K6 s. 353]] Kayda katılan miyokard kitlesi büyüdükçe daha fazla hücrenin aksiyon potansiyeli toplanır ve EKG sapması büyür. [[K6 s. 353]] Aradaki dokularda, özellikle de yüksek dirençli deride oluşan zayıflama nedeniyle cihaz yine de milivolt düzeyindeki gerilimleri ölçebilmelidir. [[K6 s. 353]]</p>
 <div class="card fk21b-hesap"><h3>Gerilimin birimini okuyun</h3><p>EKG’de gerilim milivoltla belirtilir ve <b>1 mV = 1 × 10<sup>−3</sup> V</b> bağıntısıyla volta çevrilir. [[K6 s. 356]] Bu nedenle yüzey sinyalinin 1 veya 2 mV olması yükseltme gereksinimini açıklar. [[K6 s. 353–356]]</p></div>
 <p>Cihaz on iki derivasyonu aynı anda kaydedebilirken anestezide ekranda genellikle bir ya da iki derivasyon gösterilir. [[K6 s. 356]] Görüntülenen derivasyonu seçmek bakış yönünü, filtre kipini seçmek ise bu bakıştan elde edilen sinyalin ne kadarının gösterileceğini belirler. [[K6 s. 353–356]]</p>
@@ -104,7 +104,7 @@ ${sekil('filtre', 'Parazit nereden geliyor?', 'Bir parazit kaynağı seçerek si
 <section class="wrap blk ders-sec" id="fk21b-emg">
 <h2>İskelet kası potansiyelleri: elektromiyografi (EMG)</h2>
 <p class="intro">EMG iskelet kasının aktivasyon sinyalini (≈ 50 μV – 30 mV, 7–20 Hz) kaydeder; dikenleri kalp kasından kısa, repolarizasyonu daha hızlıdır. [[K6 s. 357]]</p>
-${sekil('emg', 'Yüzeyel EMG, iğne EMG ve lezyon yeri ayrımı', 'Üç görünüm arasında geçerek ölçüm ve tanı ilkelerini inceleyin. [[K6 s. 357]]')}
+${sekil('emg', 'Yüzeyel EMG, iğne EMG ve lezyon yeri ayrımı', 'Kesitte elektrodun konumunu ve sinirin kas liflerine dağılımını izleyin. Motor ünite dalgası şematiktir. [[K6 s. 357]]')}
 <p>Bir motor nöronun uyardığı kas liflerinin sayısı, kaydedilen voltaj dikeninin büyüklüğünü etkiler. [[K6 s. 357]] Çok sayıda lif birlikte etkinleştiğinde bunların elektriksel katkıları toplanır ve daha büyük bir diken görülür. [[K6 s. 357]]</p>
 <div class="cols"><div class="card"><h3>Deriden ölçüm</h3><p>Yüzeyel EMG’de biyopotansiyel elektrotları incelenecek bölgenin üzerindeki deriye tutturulur. [[K6 s. 357]] Bu yöntem kasa giriş gerektirmez, ancak ölçülen sinyal bölgenin sıcaklığına ve yerel fizyolojik koşullara bağlıdır. [[K6 s. 357]]</p></div>
 <div class="card"><h3>Kas içinden ölçüm</h3><p>İntramüsküler EMG’de elektrot doğrudan incelenecek kasa yerleştirilir. [[K6 s. 357]] İğnenin kendisi elektrot olabilir veya içine iki ince tel yerleştirilmiş bir iğne kullanılabilir. [[K6 s. 357]]</p></div></div>
@@ -139,7 +139,7 @@ ${sekil('eeg', 'Beş EEG frekans bandı ve burst supresyon', 'Bantlar bir saniye
 
 <section class="wrap blk ders-sec" id="fk21b-analiz"><h2>EEG’den anestezi derinliğine</h2>
 <p class="intro">EEG verisini işlemenin en yaygın yollarından biri olan sıkıştırılmış spektral dizi frekans içeriğinin zaman içindeki seyrini gösterirken bispektral indeks (BIS) frontotemporal kaydı gerçek zamanlı, boyutsuz bir sayıyla özetler. [[K6 s. 359]]</p>
-${sekil('spektrum', 'Bir EEG kaydından spektral diziye', 'Epok, spektrum ve zaman dizisi arasındaki geçişi izleyin. Şema işlem sırasını gösterir. [[K6 s. 359]]')}
+${sekil('spektrum', 'Bir EEG kaydından spektral diziye', 'Kaydırıcıyla bir epok seçin. Kayıt ve frekans bileşenleri aynı şematik sinyalden hesaplanır. [[K6 s. 359]]')}
 <h3>Sıkıştırılmış spektral dizi nasıl okunur?</h3>
 <ol><li>Uzun kayıt, <b>epok</b> denilen eşit süreli zaman dilimlerine ayrılır. [[K6 s. 359]] Böylece her inceleme penceresi ölçüm döneminin belirli bir parçasını temsil eder. [[K6 s. 359]]</li>
 <li>Her epokta kaydedilen veriye ayrı ayrı Fourier analizi uygulanır ve o zaman dilimine ait frekans spektrumu elde edilir. [[K6 s. 359]]</li>
@@ -171,7 +171,7 @@ ${sekil('pil', 'Kalıcı kalp pili ve aktif/pasif lead uçları', 'Numaralı nok
 <section class="wrap blk ders-sec" id="fk21b-pil-mod">
 <h2>Pacing kodları, geçici pacing ve anestezi</h2>
 <p class="intro">Pacing modları en fazla beş harfli bir kodla tanımlanır: uyarılan odacık, algılanan odacık, yanıt, hız yanıtı (R) ve çok bölgeli pacing. [[K6 s. 362]]</p>
-${sekil('mod', 'VOO, VVI ve DDD modlarının klinik davranışı', 'Modu seçin. Kaydırıcıyla bekleme aralığında kendiliğinden ventrikül atımı olup olmadığını değiştirin. [[K6 s. 362]]')}
+${sekil('mod', 'VOO, VVI ve DDD modlarının klinik davranışı', 'İzler ortak bir şematik zaman eksenindedir. Modu seçin ve kaydırıcıyla bekleme aralığında kendiliğinden ventrikül atımı olup olmadığını değiştirin. [[K6 s. 362]]')}
 <h3>Kodu soldan sağa okuyun</h3>
 <ol><li><b>Uyarılan odacık.</b> A atriyumu, V ventrikülü, D her iki odacığı belirtir. [[K6 s. 362]]</li>
 <li><b>Algılanan odacık.</b> A, V ve D aynı odacıkları gösterir, O ise pilin kalbin kendi etkinliğini algılamadığını belirtir. [[K6 s. 362]]</li>

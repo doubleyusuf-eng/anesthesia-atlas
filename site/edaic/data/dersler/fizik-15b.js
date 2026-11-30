@@ -54,7 +54,7 @@ SAYFALAR['dersler/fizik/15b'] = {
 <section class="wrap blk ders-sec" id="fk15b-spektrum">
 <h2>Hemoglobini hangi dalga boyunda ayırt edebiliriz?</h2>
 <p class="intro">Oksihemoglobin ile deoksihemoglobinin soğurma spektrumları kırmızıdan yakın kızılötesine geçerken 805 nm’de kesişir. [[K6 s. 269–270]]</p>
-<div class="viz"><div class="viz-head"><h3>İzosbestik noktanın iki yanını karşılaştırın</h3></div><div data-viz="fk15b_spektrum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Düz çizgi deoksihemoglobini, kesikli çizgi oksihemoglobini, gölgeli bantlar puls oksimetrenin tipik ölçüm aralıklarını gösterir. [[K6 s. 269–270]] Çizgiler yalnız soğurma sırasını ve kesişmeyi gösteren nitel bir şemadır. [[K6 s. 269–270]]</p></div>
+<div class="viz"><div class="viz-head"><h3>İzosbestik noktanın iki yanını karşılaştırın</h3></div><div data-viz="fk15b_spektrum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kesikli eğri deoksihemoglobini, düz eğri oksihemoglobini, gölgeli bantlar puls oksimetrenin tipik ölçüm aralıklarını gösterir. [[K6 s. 269–270]] Dikey eksen logaritmiktir. Eğriler yaklaşık seyri ve 805 nm’deki kesişmeyi gösterir. [[K6 s. 269–270]]</p></div>
 <p>Bir soğurma spektrumunda yatay eksen dalga boyu, dikey eksen absorbans veya molar sönüm katsayısıdır. [[K6 s. 269]] Spektroskopi bu örüntüden bileşiğin kimliğini ve derişimini belirlemeye yarar. [[K6 s. 269]] Ölçümü morötesi veya kızılötesi bölgeye genişletmek bileşik hakkında ek bilgi verebilir. [[K6 s. 269]]</p>
 <ul class="ozet"><li><b>Yaklaşık 670 nm.</b> Kırmızı bölgede deoksihemoglobinin molar sönüm katsayısı oksihemoglobininkinden çok daha büyüktür. [[K6 s. 269]]</li>
 <li><b>805 nm.</b> Eşit derişim ve optik yolda iki türün absorbansı eşittir. [[K6 s. 269]] Bu dalga boyuna izosbestik dalga boyu denir. [[K6 s. 269]]</li>
@@ -67,6 +67,7 @@ SAYFALAR['dersler/fizik/15b'] = {
 <h2>Parmak probundan arteriyel satürasyona</h2>
 <p class="intro">Puls oksimetre, parmak veya kulak memesinden geçen ışığı kullanarak arteriyel oksijen satürasyonunu sürekli ve girişimsiz olarak tahmin eder. [[K6 s. 270]]</p>
 <div class="viz"><div class="viz-head"><h3>Parmakta ışığın izlediği yol</h3></div><div data-viz="fk15b_prob"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>3B probda iki LED ve ortak dedektör</h3></div><div data-viz="fk15b_prob3b"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sahneyi sürükleyerek döndürün. Üst çeneden alt çenedeki alıcıya ışığın nasıl zayıfladığını izleyin. Mor renk kızılötesi kanalı temsil eder. [[K6 s. 268–271]]</p></div>
 <p>Probun ışık kaynağı parmağı aydınlatır, karşı yüzündeki dedektör dokudan geçen ışığı algılar. [[K6 s. 270–271]] Monitör tahmini oksijen satürasyonunu (SpO<sub>2</sub>) ve kalp hızı gibi ek bilgileri gösterir. [[K6 s. 270]]</p>
 <p>Cihazın kullandığı iki bant tipik olarak görünür kırmızıda <b>650–670 nm</b>, kızılötesinde <b>940–960 nm</b> aralığındadır. [[K6 s. 270]] Her iki bantta da oksihemoglobin ile deoksihemoglobinin sönüm katsayıları belirgin biçimde farklıdır. [[K6 s. 270]] Cihaz iki dalga boyundaki soğurmanın oranından arteriyel satürasyonu tahmin eder. [[K6 s. 270]]</p>
 <div class="note plain"><b>Atlas notu.</b> Kitap hesabı iki dalga boyundaki soğurmanın oranı olarak özetler. [[K6 s. 270]] Geleneksel cihaz her kanalda önce pulsatil bileşeni o kanalın sabit bileşenine oranlar, sonra bu iki oranı karşılaştırır. [[K6 s. 270–271]]</div>
@@ -75,7 +76,7 @@ SAYFALAR['dersler/fizik/15b'] = {
 <section class="wrap blk ders-sec" id="fk15b-nabiz">
 <h2>Pleth dalgasını hangi kan oluşturur?</h2>
 <p class="intro">Arteriyel pulsasyon, arter kanının değişken optik sinyalini dokudaki diğer soğurucuların katkısından ayırmaya yarar. [[K6 s. 271]]</p>
-<div class="viz"><div class="viz-head"><h3>Sistol ile diyastolü karşılaştırın</h3></div><div data-viz="fk15b_nabiz"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Çift uçlu ok kan içindeki optik yolu, çubuk dedektöre ulaşan ışığın göreli şiddetini gösterir. [[K6 s. 271]] Çap ve çubuk uzunlukları şematiktir. [[K6 s. 271]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Sistol ile diyastolü karşılaştırın</h3></div><div data-viz="fk15b_nabiz"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Çift uçlu ok kan içindeki optik yolu, eğri üzerindeki nokta aynı anda dedektöre geçen ışığı gösterir. [[K6 s. 271]] Damar çapı ve dalga biçimi şematiktir. [[K6 s. 271]]</p></div>
 <p>Sistolde arter ve arteriyollerde diyastole göre daha çok kan bulunur. [[K6 s. 271]] Kanla dolu optik yolun uzaması doku absorbansını artırır. [[K6 s. 271]] Bu değişim her kalp döngüsünde yinelenir ve iletilen ışık şiddetinin zamanla değişen bileşeni fotopletismogramı (<i>pleth</i> dalgasını) oluşturur. [[K6 s. 271]]</p>
 <p>Şekilde kaynağın ve dedektörün yerini sabit düşünün. Değişen uzaklık probun iki ucu arasındaki mesafe değil, ışığın arter kanı içinde aldığı yoldur. [[K6 s. 270–271]] Bu yüzden sistolde doku absorbansı artarken dedektöre ulaşan ışığın şiddeti ters yönde değişir. [[K6 s. 271]]</p>
 <h3>Ölçümü ne yanıltır?</h3>
@@ -98,7 +99,7 @@ SAYFALAR['dersler/fizik/15b'] = {
 <section class="wrap blk ders-sec" id="fk15b-co">
 <h2>CO-oksimetri: kan örneğinde hemoglobin türleri</h2>
 <p class="intro">CO-oksimetre (hemoksimetre), kan örneğini çok sayıda dalga boyunda ölçerek farklı soğurma spektrumlarına sahip hemoglobin türlerini ayırt eder. [[K6 s. 273]]</p>
-<div class="viz"><div class="viz-head"><h3>Giriş portundan analiz raporuna</h3></div><div data-viz="fk15b_co"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Küvetten fotodedektör dizisine</h3></div><div data-viz="fk15b_co"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Renkli yollar farklı dalga boylarını temsil eder. Çizimdeki alıcı sayısı şematiktir. [[K6 s. 273]]</p></div>
 <p>CO-oksimetre bağımsız bir cihaz olabilir veya kan gazı analizörüne entegre edilebilir. [[K6 s. 273]] Yüksek doğruluğu ve hemoglobin türlerini ayırt edebilmesi nedeniyle oksijen satürasyonu ölçümünde altın standart kabul edilir. [[K6 s. 273]] Karboksihemoglobinemi ve puls oksimetrenin hatalı okuyabileceği diğer durumlarda kullanılır. [[K6 s. 273]]</p>
 <ol class="iskelet"><li><b>Örneği hazırlama.</b> Giriş portuna verilen 100 µL heparinli kan küvete aktarılır. [[K6 s. 273]] Ultrason eritrosit zarlarını parçalar, hücre içeriği plazmayla karışır ve optik olarak berrak bir çözelti oluşur. [[K6 s. 273]]</li>
 <li><b>Işığı ayırma.</b> Halojen lamba küveti aydınlatır ve optik lif geçen ışığı spektrometreye iletir. [[K6 s. 273]] Kırınım ağı ışığı görünür ve yakın kızılötesi dalga boylarına ayırır. [[K6 s. 273]]</li>

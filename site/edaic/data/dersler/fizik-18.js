@@ -156,7 +156,7 @@ ${sekil('guc', 'Sabit dirençte akım ve güç', 'Şekil, 6 V ve 240 Ω örneği
 <section class="wrap blk ders-sec" id="fk18-direnc">
 <h2>Seri ve paralel dirençler</h2>
 <p class="intro">Aynı iki direnç art arda bağlanınca eşdeğer direnç büyür, iki ayrı kola yerleştirilince küçülür. [[K6 s. 311–312]]</p>
-${sekil('direnc', 'Aynı dirençler, iki bağlantı', 'R₁ ile R₂ eşitken iki bağlantının eşdeğer dirençlerini karşılaştırın. [[K6 s. 311–312]]')}
+${sekil('direnc', 'Aynı dirençler, iki bağlantı', 'R₁ ile R₂ eşitken iki bağlantının eşdeğer dirençlerini karşılaştırın. [[K6 s. 311]]')}
 <div class="cols">
 <div class="card"><h3>Seri dirençler</h3><p>Seri bağlı her dirençten aynı akım geçer ve toplam (eşdeğer) direnç tüm dirençlerin toplamıdır: <b><i>R</i><sub>T</sub> = <i>R</i>₁ + <i>R</i>₂ + …</b> [[K6 s. 311]] Toplam direnç her zaman gruptaki en büyük dirençten büyüktür. [[K6 s. 311]]</p></div>
 <div class="card"><h3>Paralel dirençler</h3><p>Paralelde her direncin tersi toplanır: <b>1/<i>R</i><sub>T</sub> = 1/<i>R</i>₁ + 1/<i>R</i>₂ + …</b> [[K6 s. 311]] Toplam direnç her zaman gruptaki en küçük dirençten bile küçüktür. [[K6 s. 311]]</p></div>
@@ -168,7 +168,7 @@ ${sekil('direnc', 'Aynı dirençler, iki bağlantı', 'R₁ ile R₂ eşitken ik
 <section class="wrap blk ders-sec" id="fk18-bolucu">
 <h2>Gerilim bölücü ve ölçü aletinin yükü</h2>
 <p class="intro">Kaynaktan daha küçük bir gerilim gerektiğinde seri iki direncin birleştiği B noktasından çıkış alınır (potansiyel bölücü); buraya bir ölçü aleti bağlanınca bu gerilim değişebilir. [[K6 s. 311–312]]</p>
-${sekil('bolucu', 'Voltmetre bağlanınca ne değişir?', 'B noktasındaki çıkış gerilimi alt uca göre hesaplanır. [[K6 s. 312]]')}
+${sekil('bolucu', 'Voltmetre bağlanınca ne değişir?', 'B noktasındaki çıkış gerilimi alt uca göre hesaplanır; 6 V ve R₁ = R₂ = 240 Ω şematik örnek değerlerdir. [[K6 s. 311–312]]')}
 <ol>
 <li><b>Yüksüz çıkış.</b> Üstteki <i>R</i>₁ ile alttaki <i>R</i>₂ aynı akımı taşır ve bu akım <i>I</i> = <i>V</i><sub>giriş</sub> / (<i>R</i>₁ + <i>R</i>₂) olur. [[K6 s. 305]] [[K6 s. 311–312]] B noktasının alt uca göre gerilimi yalnız ikinci dirençteki düşüştür: <i>V</i><sub>çıkış</sub> = <i>I R</i>₂ = <i>V</i><sub>giriş</sub> · <i>R</i>₂ / (<i>R</i>₁ + <i>R</i>₂). [[K6 s. 311–312]]</li>
 <li><b>Yüklü çıkış.</b> B ile alt uç arasına bağlanan voltmetrenin direnci <i>R</i><sub>L</sub>, artık <i>R</i>₂’ye paraleldir. [[K6 s. 312]] İkisini tek direnç gibi ele alırsanız <i>R</i><sub>alt</sub> = (<i>R</i>₂ · <i>R</i><sub>L</sub>) / (<i>R</i>₂ + <i>R</i><sub>L</sub>) bulursunuz ve bölücü denkleminde <i>R</i>₂ yerine bu değeri kullanırsınız. [[K6 s. 311–312]]</li>

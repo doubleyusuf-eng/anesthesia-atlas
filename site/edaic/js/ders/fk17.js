@@ -3,71 +3,104 @@
   const VIZ = window.VIZ;
   const secim = (ad, adlar) => ({ id: 'secim', ad, liste: adlar.map(ad => ({ ad, d: ad })) });
   const ortada = { a: 'middle', c: 'b' };
-
-  // Her basamağı görünür tut; seçilen basamağın klinik karşılığı altta okunur.
-  function surec(el, baslik, adimlar) {
-    const yukseklik = adimlar.length * 68;
-    return SEKIL.adim(el, {
-      baslik, vb: [640, yukseklik], vbDar: [360, yukseklik], oto: false,
-      adimlar: adimlar.map(([ad, metin]) => ({ ad, metin, ciz: () => '' })),
-      ortak: (S, secili) => adimlar.map(([ad], i) => {
-        const y = 5 + i * 68, on = i === secili;
-        return S.kutu(S.w / 2 - 146, y, 292, 40, { yazi: ad, renk: on ? 'accent' : 'line',
-          dolgu: on ? 'accent-soft' : 'paper', w: on ? 3 : 1 })
-          + (i < adimlar.length - 1 ? S.ok([ [S.w / 2, y + 42], [S.w / 2, y + 63]], { renk: 'muted' }) : '');
-      }).join(''),
-    });
+  const grup = (x, y, svg) => `<g transform="translate(${x} ${y})">${svg}</g>`;
+  function parca(S, d, dolgu = 'none', renk = 'ink', w = 2) {
+    return `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(renk)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
   }
-  VIZ.fk17_ariza = el => surec(el, 'Arıza yönetimi', [
-    ['Kullanımdan çek', 'Arızalı cihaz hemen hizmet dışına alınır. [[K6 s. 291]]'],
-    ['Koşulları kaydet ve bildir', 'Arızanın nasıl ortaya çıktığı, ilgili ayrıntılarla birlikte uygun form veya portal üzerinden klinik mühendisliğine bildirilir. [[K6 s. 291]]'],
-    ['Onarım kararını ver', 'Cihazın üreticiye iadesi veya elden çıkarılması gerekebilir. [[K6 s. 291]]'],
-    ['Geri dönüşü doğrula', 'Yalnız onarılan ve klinik mühendislerince kontrol edilen cihaz yeniden kullanılabilir. [[K6 s. 291]]'],
-  ]);
 
+  VIZ.fk17_ariza = el => SEKIL.adim(el, {
+    baslik: 'Arızalı cihazın hizmete dönüş kararı', vb: [640, 267], vbDar: [360, 267], oto: false,
+    adimlar: [
+      { ad: 'Değerlendirme', metin: 'Cihaz hemen kullanımdan çekilir. Arızanın koşulları uygun form veya portal üzerinden klinik mühendisliğine bildirilir. [[K6 s. 291]]' },
+      { ad: 'Kontrol bekliyor', metin: 'Onarım veya kontrol eksikse cihaz kullanım dışında kalır. Üreticiye iade veya elden çıkarma gerekebilir. [[K6 s. 291]]' },
+      { ad: 'Kontrol tamam', metin: 'Onarımın ardından klinik mühendisliği cihazı kontrol ettiğinde cihaz yeniden kullanılabilir. [[K6 s. 291]]' },
+    ],
+    ortak: (S, i) => {
+      const x = S.w / 2, sol = S.w / 4, sag = S.w - sol;
+      function dal(yon, hedef, ad, sonuc, etkin, renk) {
+        const kol = x + yon * 93;
+        return S.ok([ [kol, 110], [hedef, 110], [hedef, 193]], { renk: etkin ? renk : 'muted', w: etkin ? 3.5 : 1.6 })
+          + S.t(hedef + yon * 9, 164, ad, { a: yon < 0 ? 'end' : 'start' })
+          + S.kutu(hedef - 77, 196, 154, 48, { yazi: sonuc, renk: etkin ? renk : 'line', dolgu: etkin ? renk + '-soft' : 'paper' });
+      }
+      return S.t(x, 20, 'Kullanımdan çek ve bildir', ortada)
+        + S.ok([ [x, 29], [x, 53]], { renk: 'muted' })
+        + parca(S, `M${x} 55 l93 55 -93 55 -93 -55 Z`, 'basic-soft', 'basic')
+        + S.t(x, 98, ['Onarım ve', 'kontrol', 'tamam mı?'], { a: 'middle', lh: 16 })
+        + dal(-1, sol, 'Hayır', ['Kullanım dışında', 'tut'], i === 1, 'warn')
+        + dal(1, sag, 'Evet', ['Hizmete', 'döndür'], i === 2, 'ok');
+    },
+  });
+
+  function tank(S, arizali) {
+    const kenar = arizali ? 'crit' : 'basic';
+    return parca(S, 'M-37 59 Q-37 32 0 30 Q37 32 37 59 V126 Q37 150 0 151 Q-37 150 -37 126Z', 'chip', kenar, 3)
+      + parca(S, 'M-29 60 Q-29 39 0 38 Q29 39 29 60 V125 Q29 141 0 143 Q-29 140 -29 125Z', 'paper', 'muted', 1.5)
+      + parca(S, 'M-28 87 Q-15 83 0 87 T28 87 V124 Q28 139 0 141 Q-28 139 -28 124Z', 'basic-soft', 'basic', 1.5)
+      + parca(S, 'M-23 147 v10 h-9 M23 147 v10 h9 M-42 160 h84', 'none', 'ink', 3)
+      + (arizali ? parca(S, 'M-8 62 l16 16 M8 62 l-16 16', 'none', 'crit', 3) : '');
+  }
+  function tup(S, x) {
+    return grup(x, 0, parca(S, 'M-10 144 V96 Q-10 88 -4 84 V79 H4 V84 Q10 88 10 96 V144 Q10 150 0 150 Q-10 150 -10 144Z', 'basic-soft', 'basic')
+      + parca(S, 'M-5 76 h10 M0 79 V65', 'none', 'ink', 2.5)
+      + parca(S, 'M-6 99 v40', 'none', 'paper', 2.5));
+  }
+  function olcer(S, x, kapali) {
+    return grup(x, 0, parca(S, 'M0 28 V36', 'none', 'ink')
+      + S.daire(0, 19, 11, { dolgu: 'paper', renk: kapali ? 'crit' : 'ok', w: 2.5 })
+      + parca(S, kapali ? 'M-4 15 l8 8 M4 15 l-8 8' : 'M-6 20 A6 6 0 0 1 6 20 M0 20 l3 -5', 'none', kapali ? 'crit' : 'ok'));
+  }
   VIZ.fk17_oksijen = el => SEKIL.sahne(el, {
-    baslik: 'Oksijen miktarının izlenmesi ve oksijen kaynağının yedeklenmesi',
-    vb: [640, 240], vbDar: [360, 240],
+    baslik: 'Oksijen miktarının izlenmesi ve yedek besleme hattı',
+    vb: [640, 277], vbDar: [360, 277], hareket: true,
     secenek: secim('Arızalı parça', ['Birinci ölçer', 'Evaporatör']),
     metin: p => p.secim === 'Birinci ölçer'
-      ? 'Bağımsız ikinci ölçer, evaporatörde kalan oksijenin izlenmesini sürdürür. [[K6 s. 293]]'
-      : 'Evaporatör arızasında ayrı konumdaki tüp manifoldu alternatif oksijen kaynağıdır. [[K6 s. 293]]',
+      ? 'Bir ölçer arızalansa da ikinci ölçer miktarı izler. Gazı aynı evaporatör sağlar. [[K6 s. 293]]'
+      : 'Evaporatör arızalandığında hastane oksijeni ayrı konumdaki tüp manifoldundan sağlanabilir. [[K6 s. 293]]',
     ciz: (S, t, p) => {
-      const kaynakArizali = p.secim === 'Evaporatör';
-      const sol = S.w * .25, sag = S.w * .75;
-      const kutu = (x, y, ad, renk) => S.kutu(x - 75, y, 150, 40, {yazi:ad, renk, dolgu:renk + '-soft'});
-      const bag = (x, y, hedefX, hedefY, renk) => S.ok([[x,y],[hedefX,hedefY]], {renk});
-      return kutu(sol, 9, 'Birinci ölçer', kaynakArizali ? 'basic' : 'crit')
-        + kutu(sag, 9, 'İkinci ölçer', 'basic')
-        + S.cizgi([[sol,52],[sol,66],[sag,66],[sag,52]],{renk:'muted'})
-        + S.cizgi([[sol,66],[sol,90]],{renk:'muted'})
-        + kutu(sol, 92, 'Evaporatör', kaynakArizali ? 'crit' : 'ok')
-        + kutu(sag, 92, 'Tüp manifoldu', kaynakArizali ? 'ok' : 'basic')
-        + bag(kaynakArizali ? sag : sol, 136, S.w/2, 176, 'ok')
-        + kutu(S.w/2, 181, 'Hastane oksijeni', 'ok');
+      const yedek = p.secim === 'Evaporatör', x = S.w * .26, m = S.w * .72, cikis = S.w / 2;
+      const asilHat = [ [x + 37, 67], [x + 53, 67], [x + 53, 216], [cikis, 216] ];
+      const yedekHat = [ [m + 31, 65], [m + 48, 65], [m + 48, 216], [cikis, 216] ];
+      const ortakHat = [ [cikis, 216], [cikis, 242] ];
+      const boru = yol => S.cizgi(yol, { renk: 'muted', w: 7 }) + S.cizgi(yol, { renk: 'paper', w: 4 });
+      return boru(asilHat) + boru(yedekHat) + boru(ortakHat)
+        + grup(x, 0, tank(S, yedek) + olcer(S, -17, !yedek) + olcer(S, 17, false))
+        + grup(m, 0, [-28, 0, 28].map(v => tup(S, v)).join('') + parca(S, 'M-29 65 H31', 'none', 'basic', 5))
+        + S.akis(yedek ? yedekHat : asilHat, t, { renk: 'basic', n: 7, r: 3, hiz: .18 })
+        + S.akis(ortakHat, t, { renk: 'basic', n: 2, r: 3, hiz: .6 })
+        + S.t(x - 5, 187, 'Evaporatör', ortada) + S.t(m - 5, 187, 'Manifold', ortada)
+        + S.t(cikis, 265, 'Hastane hattı', ortada);
     },
   });
 
   const pompa = {
-    'Çalışma aralığı': ['İzin verilen akış', 'Pompa yazılımı kullanıcının seçimini yönlendirir ve sınırlayabilir. [[K6 s. 294]]'],
-    'Yumuşak sınırı aş': ['Uyarı onayı gerekir', 'Kullanıcı, yumuşak üst sınırı ancak alarm uyarısını bilinçli olarak geçerek aşabilir. [[K6 s. 294]]'],
-    'Katı sınırı aş': ['Seçim engellenir', 'Katı sınırı pompanın ilaç kütüphanesine programlanan veri belirler ve daha yüksek akış seçimini engeller. [[K6 s. 294]]'],
+    'Olağan seçim': 'Çalışma aralığı içindeki akış seçilebilir. [[K6 s. 294]]',
+    'Uyarı': 'Yumuşak sınırın üzerindeki seçim için alarmın bilinçli olarak geçilmesi gerekir. [[K6 s. 294]]',
+    'Uyarı onaylı': 'Uyarı onaylandığında yumuşak sınırın üzerinde bir akış seçilebilir. [[K6 s. 294]]',
+    'Katı sınır ötesi': 'İlaç kütüphanesinde tanımlı katı üst sınırdan daha yüksek akış seçilemez. [[K6 s. 294]]',
   };
   VIZ.fk17_pompa = el => SEKIL.sahne(el, {
-    baslik: 'İstenen akış ve izin verilen seçim', vb: [640, 170], vbDar: [360, 170],
-    secenek: secim('İstenen akış', Object.keys(pompa)), metin: p => pompa[p.secim][1],
+    baslik: 'Pompa yazılımında akış seçimi', vb: [640, 205], vbDar: [360, 205],
+    secenek: secim('Akış seçimi', Object.keys(pompa)), metin: p => pompa[p.secim],
     ciz: (S, t, p) => {
-      const i = Object.keys(pompa).indexOf(p.secim), x = v => v * S.w;
-      let svg = S.ok([[x(.06), 85], [x(.94), 85]], { renk: 'muted' });
-      [[.46, 'Yumuşak', 'warn'], [.77, 'Katı', 'crit']].forEach(([u, ad, renk]) => {
-        svg += S.cizgi([[x(u), 57], [x(u), 98]], { renk, w: 3 }) + S.t(x(u), 42, ad, ortada);
-      });
-      return svg + S.daire(x([.25, .62, .88][i]), 85, 7, { dolgu: 'accent', renk: 'accent' })
-        + S.t(S.w / 2, 121, 'İstenen akış →', { a: 'middle' })
-        + S.t(S.w / 2, 154, pompa[p.secim][0], ortada);
+      const x = u => 19 + (S.w - 38) * u, durum = Object.keys(pompa).indexOf(p.secim);
+      const konum = x([.21, .58, .58, .88][durum]), sonuc = ['Seçilebilir', 'Onay bekliyor', 'Seçilebilir', 'Seçim engelli'][durum];
+      const esik = (u, ad, renk) => S.cizgi([ [x(u), 58], [x(u), 118]], { renk, w: 2 }) + S.t(x(u), 47, ad, ortada);
+      let bant = '';
+      for (const [a,b,renk] of [ [0,.42,'ok-soft'], [.42,.73,'warn-soft'], [.73,1,'crit-soft'] ]) {
+        bant += S.kutu(x(a), 71, x(b)-x(a), 32, { dolgu: renk, renk: 'line', r: 0 });
+      }
+      for (let u = .75; u < .98; u += .04) {
+        bant += S.cizgi([ [x(u), 100], [x(u+.025), 74]], { renk: 'crit', w: 1 });
+      }
+      return bant + esik(.42, 'Yumuşak', 'warn') + esik(.73, 'Katı', 'crit')
+        + parca(S, `M${konum} 105 l-6 13 h12Z`, 'accent', 'accent')
+        + S.t(konum, 142, 'İstek', ortada)
+        + S.ok([ [x(0), 159], [x(1), 159]], { renk: 'muted' })
+        + S.t(x(0), 187, sonuc, { c: 'b', renk: ['ok','warn','ok','crit'][durum] })
+        + S.t(x(1), 187, 'Artan akış', { a: 'end' });
     },
   });
-
   const hedefler = {
     'Merkezde, sık': [false, false, 'Ortalama gerçek değere yakın ve saçılma küçüktür. [[K6 s. 295]]'],
     'Merkezde, dağınık': [false, true, 'Ölçümler geniş bir alana yayılsa da ortalama gerçek değere yakın olabilir. [[K6 s. 295]]'],
@@ -80,12 +113,13 @@
     ciz: (S, t, p) => {
       const [kaymis, daginik] = hedefler[p.secim], x = S.w / 2, y = 108;
       const dx = kaymis ? 37 : 0, aralik = daginik ? 31 : 6;
-      let svg = [92, 68, 43, 18].map(r => S.daire(x, y, r, { renk: 'line' })).join('');
-      svg += S.cizgi([[x - 9,y],[x + 9,y]], { renk: 'ink' }) + S.cizgi([[x,y - 9],[x,y + 9]], { renk: 'ink' });
-      for (const [a,b] of [[-1,-.6],[1,.6],[-.6,1],[.6,-1]]) {
+      let svg = [ [92, 'paper'], [69, 'basic-soft'], [45, 'paper'], [21, 'warn-soft'] ].map(([r, dolgu]) => S.daire(x, y, r, { renk: 'muted', dolgu })).join('');
+      svg += S.cizgi([ [x - 9,y],[x + 9,y]], { renk: 'ink' }) + S.cizgi([ [x,y - 9],[x,y + 9]], { renk: 'ink' });
+      for (const [a,b] of [ [-1,-.6],[1,.6],[-.6,1],[.6,-1]]) {
         svg += S.daire(x + dx + a * aralik, y + b * aralik, 3.5, { renk: 'accent', dolgu: 'accent' });
       }
-      return svg + S.t(x, 229, 'Merkez (+) gerçek değeri gösterir', ortada);
+      svg += parca(S, `M${x + dx} ${y - 4} l4 4 -4 4 -4 -4Z`, 'paper', 'clin', 2);
+      return svg + S.t(x, 229, '+  Gerçek değer     ◇  Atış ortalaması', ortada);
     },
   });
 
@@ -104,31 +138,26 @@
       const referans = u => 206 - 95 * u;
       const yanit = u => referans(u) - (sifir ? 26 : 0) - (duyarlilik ? 40 * u : 0);
       const u = p.giris;
-      return S.ok([[33,206],[S.w-15,206]], {renk:'muted'})
-        + S.ok([[33,206],[33,26]], {renk:'muted'})
+      return S.ok([ [33,206],[S.w-15,206]], {renk:'muted'})
+        + S.ok([ [33,206],[33,26]], {renk:'muted'})
         + S.t(18,18,'Çıkış') + S.t(S.w-20,235,'Giriş', {a:'end'})
-        + S.cizgi([[x(0),referans(0)],[x(1),referans(1)]], {renk:'muted',kesik:true})
-        + S.cizgi([[x(0),yanit(0)],[x(1),yanit(1)]], {renk:'accent',w:3})
-        + S.cizgi([[x(u),referans(u)],[x(u),yanit(u)]], {renk:'clin',w:3})
+        + S.cizgi([ [x(0),referans(0)],[x(1),referans(1)]], {renk:'muted',kesik:true})
+        + S.cizgi([ [x(0),yanit(0)],[x(1),yanit(1)]], {renk:'accent',w:3})
+        + S.cizgi([ [x(u),referans(u)],[x(u),yanit(u)]], {renk:'clin',w:3})
         + S.daire(x(u),referans(u),4,{renk:'muted'}) + S.daire(x(u),yanit(u),4,{renk:'accent',dolgu:'accent'});
     },
   });
 
-  const temas = {
-    'Sağlam deri': ['Kritik olmayan', 'Temizlik', 'Gerekirse düşük düzey dezenfeksiyon', 'Sağlam deriyle temas eden malzemede temizlik asgaridir, düşük düzey dezenfeksiyon da gerekebilir. [[K6 s. 297]]'],
-    'Mukoza': ['Yarı kritik', 'Temizlik + yüksek düzey dezenfeksiyon', 'Gerekirse sterilizasyon', 'Mukozaya değen endoskopta temizlikten sonra yüksek düzey dezenfeksiyon gerekir, sterilizasyon da gerekebilir. [[K6 s. 297]]'],
-    'Steril boşluk': ['Kritik', 'Temizlik + sterilizasyon', '', 'Steril vücut boşluğuna giren alet temizlenir ve ardından steril edilir. [[K6 s. 297]]'],
-  };
-  VIZ.fk17_temas = el => SEKIL.sahne(el, {
-    baslik: 'Temasa göre asgari işlem', vb: [640, 180], vbDar: [360, 180],
-    secenek: secim('Temas', Object.keys(temas)), metin: p => temas[p.secim][3],
-    ciz: (S, t, p) => {
-      const [sinif, islem, ek] = temas[p.secim];
-      const satir = p.secim === 'Mukoza' ? ['Temizlik + yüksek düzey', 'dezenfeksiyon'] : islem;
-      return S.t(S.w/2,26,sinif,ortada) + S.ok([ [S.w/2,37],[S.w/2,61]],{renk:'accent'})
-        + S.kutu(10,67,S.w-20,54,{yazi:satir,renk:'accent',dolgu:'accent-soft'})
-        + (ek ? S.t(S.w/2,155,ek,{a:'middle',c:'k'}) : '');
-    },
+  VIZ.fk17_temas = el => SEKIL.cizim(el, {
+    baslik: 'Aletin hasta ile temas ettiği yer',
+    giris: 'Her nokta bir aletin temas yerini gösterir. [[K6 s. 297]]',
+    gorunumler: [{ ad: 'Temas yerleri', resim: 'img/fizik/17-temas.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 150, y: 369, ad: 'Manşon · sağlam deri', metin: 'Manşon sağlam deri üzerinde kalır. [[K6 s. 297]]' },
+        { x: 479, y: 510, ad: 'Endoskop · mukoza', metin: 'Endoskopun ucu lümeni döşeyen mukozaya değer. [[K6 s. 297]]' },
+        { x: 807, y: 481, ad: 'Cerrahi alet · steril boşluk', metin: 'Cerrahi alet vücut duvarını geçerek steril boşluğa girer. [[K6 s. 297]]' },
+      ],
+    }],
   });
 
   VIZ.fk17_otoklav = el => SEKIL.cizim(el, {
@@ -141,19 +170,50 @@
     ]}],
   });
 
-  const etiket = {
-    'Tek hasta': ['Aynı hasta', 'Birden çok işlem', 'Tek hasta için çoklu kullanım işareti, cihazın aynı hastada birden çok işlemde kullanılabileceğini belirtir. [[K6 s. 300]]'],
-    'Tekrar kullanma': ['Bir kullanım', 'Tek işlem', 'Tek kullanımlık cihaz bir kez ya da tek hastada tek işlem boyunca kullanılmak üzere tasarlanmıştır. [[K6 s. 300]]'],
-    'Steril': ['Uygulanan işlem', 'Sterilizasyon', 'Steril işareti cihazın bir sterilizasyon işleminden geçtiğini bildirir. [[K6 s. 300]]'],
-    'Son kullanma': ['Ambalajdaki tarih', 'Sonrasında kullanma', 'Son kullanma tarihi geçtikten sonra cihaz kullanılmaz. [[K6 s. 300]]'],
+  const ambalaj = {
+    'Tek hasta': 'Tek hasta için çoklu kullanım işareti, cihazın aynı hastada birden çok işlemde kullanılabileceğini belirtir. [[K6 s. 300]]',
+    'Tekrar kullanma': 'Tek kullanımlık cihaz bir kez ya da tek hastada tek işlem boyunca kullanılmak üzere tasarlanmıştır. [[K6 s. 300]]',
+    'Steril': 'Steril işareti cihazın bir sterilizasyon işleminden geçtiğini bildirir. [[K6 s. 300]]',
+    'Son kullanma': 'Son kullanma tarihi geçtikten sonra cihaz kullanılmaz. [[K6 s. 300]]',
   };
+  function baski(S, ad) {
+    if (ad === 'Tekrar kullanma') {
+      return S.daire(0, 0, 25, { dolgu: 'paper', renk: 'ink', w: 2.8 })
+        + '<text x="0" y="13" text-anchor="middle" fill="var(--ink)" font-size="37" font-weight="600">2</text>'
+        + parca(S, 'M-18 18 L18 -18', 'none', 'ink', 3);
+    }
+    if (ad === 'Son kullanma') {
+      return parca(S, 'M-18 -24 H18 M-18 24 H18 M-13 -23 Q-13 -10 -4 -4 Q2 0 -4 5 Q-14 12 -13 23 H13 Q14 12 4 5 Q-2 0 4 -4 Q14 -12 13 -23 Z', 'paper', 'ink', 3)
+        + parca(S, 'M-9 -15 H9 L0 -4 Z M-10 20 L0 11 L10 20 Z', 'ink', 'ink', 1);
+    }
+    if (ad === 'Steril') {
+      return parca(S, 'M-36 -12 H36 V12 H-36Z','paper','ink')
+        + '<text x="0" y="6" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="700">STERILE</text>';
+    }
+    // Metin dökümünde glif bulunmadığından aynı kullanım kapsamını açık ifadeyle bas.
+    return S.t(0, -3, ['Tek hasta', 'Çoklu kullanım'], { a: 'middle', c: 'b k', lh: 17 });
+  }
   VIZ.fk17_ambalaj = el => SEKIL.sahne(el, {
-    baslik:'MHRA ambalaj ifadelerinin anlamı', vb:[640,145], vbDar:[360,145],
-    secenek:secim('Ambalaj ifadesi',Object.keys(etiket)), metin:p=>etiket[p.secim][2],
-    ciz:(S,t,p)=>{
-      const [konu, sonuc] = etiket[p.secim];
-      return S.kutu(S.w/2-130,8,260,40,{yazi:konu}) + S.ok([ [S.w/2,52],[S.w/2,79]],{renk:'accent'})
-        + S.kutu(S.w/2-130,85,260,44,{yazi:sonuc,renk:'accent',dolgu:'accent-soft'});
+    baslik: 'Tıbbi cihaz ambalajındaki baskının okunması', vb: [640, 222], vbDar: [360, 222],
+    secenek: secim('Etiket örneği', ['Tekrar kullanma', 'Tek hasta', 'Steril', 'Son kullanma']), metin: p => ambalaj[p.secim],
+    ciz: (S, t, p) => {
+      const paket = S.w * .31, buyutec = S.w * .77;
+      const isaret = baski(S, p.secim);
+      return grup(paket, 105,
+        parca(S, 'M-87 -75 L78 -78 L88 -68 L85 72 L-80 77 L-88 69Z', 'chip', 'muted')
+        + parca(S, 'M-78 -66 L73 -68 Q79 -66 78 -57 L75 62 L-73 66Z', 'basic-soft', 'line')
+        + parca(S, 'M-87 -75 L-72 -62 M78 -78 L71 -65 M-80 77 L-72 66 M85 72 L75 62', 'none', 'muted', 1)
+        + parca(S, 'M-48 43 C-72 11 -58 -43 -18 -42 C27 -43 44 -13 30 5 C16 26 -31 22 -30 -5 C-29 -26 4 -30 10 -7', 'none', 'muted', 9)
+        + parca(S, 'M-48 43 C-72 11 -58 -43 -18 -42 C27 -43 44 -13 30 5 C16 26 -31 22 -30 -5 C-29 -26 4 -30 10 -7', 'none', 'paper', 5)
+        + parca(S, 'M-55 40 l8 -6 8 11 -10 7Z M5 -9 l10 -3 3 9 -10 3Z', 'chip', 'muted', 1.5)
+        + parca(S, 'M-80 -70 L71 -72 M-76 71 L78 66', 'none', 'muted', 1)
+        + parca(S, 'M-10 19 L73 16 L72 58 L-10 61Z', 'paper', 'muted', 1)
+        + `<g transform="translate(32 39) scale(.58)">${isaret}</g>`)
+        + S.cizgi([ [paket + 74, 131], [buyutec - 32, 66]], { renk: 'accent', kesik: true, w: 1.5 })
+        + S.cizgi([ [paket + 74, 161], [buyutec - 24, 154]], { renk: 'accent', kesik: true, w: 1.5 })
+        + S.daire(buyutec, 109, 54, { renk: 'accent', dolgu: 'paper', w: 2.5 })
+        + grup(buyutec, 109, isaret)
+        + S.t(paket, 209, 'Örnek ambalaj', ortada) + S.t(buyutec, 209, 'Etiket ayrıntısı', ortada);
     },
   });
 })();
