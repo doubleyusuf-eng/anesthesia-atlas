@@ -36,7 +36,7 @@ const KL13B_YOLLAR = {
   ],
   kanama: [
     ['İlk destek', 'Aktif varis kanaması', 'Damar içi kaybı karşıla', 'Kaybedilen kanın yerine intravenöz sıvı ve kan ürünleri verilir. [[K7 s. 1379]]'],
-    ['Endoskopi', 'Kanama odağını bul', 'Lokal kanama kontrolü', 'Endoskopi odağı gösterir ve sklerozan enjeksiyon, elektrokoagülasyon, hemoklip veya bant uygulamasına olanak verir. [[K7 s. 1378]]'],
+    ['Endoskopi', 'Kanama odağını bul', 'Lokal kanama kontrolü', 'Endoskopi odağı gösterir ve sklerozan enjeksiyon, elektrokoagülasyon, hemoklip veya bant uygulamasına olanak verir. Endoskopik unipolar koter takılı kalp pili ve defibrilatör cihazlarını olumsuz etkileyebilir. [[K7 s. 1378–1379]]'],
     ['Portal basınç', 'Portal hipertansiyon', 'TIPS ile şant', 'Perkütan transjuguler intrahepatik portosistemik şant (TIPS) portal basıncı ve sonraki kanamayı azaltabilir, ancak ensefalopati sıklığını artırabilir. [[K7 s. 1379]]'],
     ['Süren kanama', 'Kanama sürüyor veya yineliyor', 'Acil cerrahiyi değerlendir', 'Cerrahi gerekirse karaciğer rezervi riski belirler: kitap düşük riskte genellikle şant, yüksek riskte ablasyon, özofagus transeksiyonu veya gastrik devaskülarizasyon tarif eder. [[K7 s. 1379]]'],
   ],

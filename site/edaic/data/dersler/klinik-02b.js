@@ -47,7 +47,9 @@ const KL02B_OKUMA = {
   ],
   combi: [
     'Distal uç yaklaşık %95 olasılıkla özofagustadır. [[K7 s. 586]] Uzun mavi tüpten verilen gaz yan deliklerden larinkse çıkar, kısa saydam tüp mideyi boşaltmak için kullanılabilir. [[K7 s. 586]]',
-    'Distal uç trakeaya girmişse kısa saydam tüpün açık ucu akciğerlere giden yolu oluşturur. [[K7 s. 586]] Bu yerleşimde ventilasyon için saydam lümeni kullanın. [[K7 s. 586]]'
+    'Distal uç trakeaya girmişse kısa saydam tüpün açık ucu akciğerlere giden yolu oluşturur. [[K7 s. 586]] Bu yerleşimde ventilasyon için saydam lümeni kullanın. [[K7 s. 586]]',
+    'King tüpünde küçük balon özofagusa, büyük balon hipofarinkse yerleşir ve ikisi tek hattan şişirilir. [[K7 s. 587]] Akciğerlere giden gaz iki balonun arasından çıkar, özofagus balonunun distalindeki aspirasyon portu mideyi boşaltmaya izin verir. [[K7 s. 587]]',
+    'Balonlar şişirildikten sonra ventilasyon güçse tüp büyük olasılıkla fazla derine ilerlemiştir. [[K7 s. 587]] Cihazı kompliyans düzelinceye kadar yavaşça geri çekin. [[K7 s. 587]]'
   ],
   ett: [
     'Valf kaf şişirildikten sonra havanın kaçmasını engeller. [[K7 s. 589]]',
@@ -59,7 +61,7 @@ const KL02B_OKUMA = {
   ],
   secim: [
     'Önce elde edilmek istenen sonucu belirleyin: balon-maske ventilasyonu ve trakeal entübasyon başarısız olduğunda amaç akciğerlere yeniden gaz ulaştırmaktır. [[K7 s. 580]] [[K7 s. 584]] LMA yerleşince glottis çevresindeki kaf bunu sağlayabilir ve tüpün içi sonraki entübasyon girişimi için geçiş yolu olarak kullanılabilir. [[K7 s. 581]] [[K7 s. 584]]',
-    'Sorun yüz maskesinin yüze oturmamasıysa LMA ile sızdırmazlık yüz yerine larinks girişinde sağlanır. [[K7 s. 580–581]] Sakallı hastada bu özellik daha iyi bir sızdırmazlık sağlayabilir ve hava yolunu sürdürmek için elleri serbest bırakır. [[K7 s. 585]]',
+    'Sorun yüz maskesinin yüze oturmamasıysa LMA ile sızdırmazlık yüz yerine larinks girişinde sağlanır. [[K7 s. 580–581]] Sakal gibi nedenlerle maske ventilasyonu güçleşen hastada bu ayrım önem taşır. [[K7 s. 580]]',
     'Sorun mide içeriğinin geri gelme olasılığıysa iki soruyu ayırın: mideyi boşaltmak mümkün mü ve trakea aspirasyondan hangi ölçüde korunuyor? [[K7 s. 580–581]] Bir mide sondası ProSeal içinden geçirilebilir, ancak bu kanal kaflı bir trakeal tüpün sağladığı aspirasyon korumasını sağlamaz. [[K7 s. 580]] [[K7 s. 585]]',
     'Sorun akciğerlere gaz vermek için gereken basınçsa düşük kompliyansın etkisini düşünün. [[K7 s. 584]] K7, tepe inspirasyon basıncının 30 cmH₂O üzerinde olmasını gerektiren düşük kompliyansı göreceli kontrendikasyonlar arasında sayar. [[K7 s. 584]] Bu değer, LMA kafına verilecek hava miktarından farklı bir büyüklüktür. [[K7 s. 584]]'
   ],
@@ -71,7 +73,9 @@ const KL02B_OKUMA = {
   ],
   kaf: [
     'Küçük hacimde yüksek basınç oluşturan kaf, trakea mukozasında daha fazla iskemik hasarla ilişkilidir. [[K7 s. 589]] Bu özellik uzun süreli entübasyonda kullanımını sınırlar. [[K7 s. 589]]',
-    'Yüksek hacimli düşük basınçlı kafla mukoza hasarı daha seyrektir ve en sık bu tip kullanılır. [[K7 s. 589]] Kafın daha geniş bir mukoza alanına temas etmesi boğaz ağrısını artırabilir, gevşek yapısı ise tüpü yerleştirmeyi güçleştirebilir. [[K7 s. 589]] Aspirasyon ve kendiliğinden ekstübasyon olasılığı da artabilir. [[K7 s. 589]]'
+    'Yüksek hacimli düşük basınçlı kafla mukoza hasarı daha seyrektir ve en sık bu tip kullanılır. [[K7 s. 589]] Kafın daha geniş bir mukoza alanına temas etmesi boğaz ağrısını artırabilir, gevşek yapısı ise tüpü yerleştirmeyi güçleştirebilir. [[K7 s. 589]] Aspirasyon ve kendiliğinden ekstübasyon olasılığı da artabilir. [[K7 s. 589]]',
+    'Kaf basıncı verilen hava hacmine, kaf çapının trakea çapına oranına, trakea ve kafın kompliyansına ve intratorasik basınca bağlıdır. [[K7 s. 589]] Öksürükle kaf basıncı yükselir. [[K7 s. 589]]',
+    'Genel anestezi sırasında nitröz oksit trakea mukozasından kafa geçebilir ve kaf basıncı artabilir. [[K7 s. 589]] Kafa ek hava verilmese de basınç anestezi süresince yükselebilir. [[K7 s. 589]]'
   ],
   bleyd: [
     'Macintosh, Kuzey Amerika’da en yaygın eğri bleyd tasarımıdır. [[K7 s. 590]]',
@@ -90,7 +94,7 @@ const KL02B_OKUMA = {
     'Ayrı kanal sekresyon aspirasyonu, oksijen verilmesi ve lokal anestezik uygulanması için kullanılır. [[K7 s. 598]] Temizliği güçtür ve yetersiz temizlik ya da sterilizasyon enfeksiyona zemin hazırlayabilir. [[K7 s. 598]]'
   ]
 };
-const kl02bSekil = (id, ad) => `<div class="viz"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="kl02b_${id}">${KL02B_OKUMA[id].map(m=>'<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+const kl02bSekil = (id, ad, not) => `<div class="viz"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="kl02b_${id}">${KL02B_OKUMA[id].map(m=>'<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${not ? `<p class="viz-foot">${not}</p>` : ''}</div>`;
 const KL02B_NAV = [['lma','Laringeal maske'],['yer','Yerleştirme ve seçim'],['combi','Combitube ve King'],['ett','Trakeal tüpler'],['bleyd','Direkt görüş'],['video','Video laringoskopi'],['fob','Fiberoptik bronkoskop'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
 SAYFALAR['dersler/klinik/02b'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 2 · Ders 02b',
@@ -115,7 +119,7 @@ ${kl02bSekil('lma','Devreden larinks girişine')}
 <section class="wrap blk ders-sec" id="kl02b-yer">
 <h2>LMA seçimi, yerleştirme ve çıkarma</h2>
 <p class="intro">LMA hipofarinkse kör ilerletilir, ancak ucu ağız girişinde sert damağa yerleştirirken doğrudan görmek mümkündür. [[K7 s. 581–582]] Oral hava yolu yerleştirmeye kıyasla biraz daha derin anestezi ve kas gevşemesi gerekir. [[K7 s. 581]]</p>
-${kl02bSekil('yerlestir','Hazırlıktan hava yolu reflekslerinin dönüşüne')}
+${kl02bSekil('yerlestir','Hazırlıktan hava yolu reflekslerinin dönüşüne','Orta hat sagital kesit, önü solda. Adımlar Tablo 19–2 ve Şekil 19–14’teki sırayı izler. [[K7 s. 582–583]]')}
 <h3>Hasta büyüklüğü ve kaf hacmi</h3>
 <table class="tbl kl02b-tablo"><thead><tr><th>Hasta ve ağırlık</th><th>LMA boyu</th><th>Kafa verilen hava</th></tr></thead><tbody>
 ${[['Bebek, &lt;6,5 kg','1','2–4 mL'],['Çocuk, 6,5–20 kg','2','En çok 10 mL'],['Çocuk, 20–30 kg','2,5','En çok 15 mL'],['Küçük erişkin, &gt;30 kg','3','En çok 20 mL'],['Orta yapılı erişkin, &lt;70 kg','4','En çok 30 mL'],['İri erişkin, &gt;70 kg','5','En çok 30 mL']].map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c} [[K7 s. 584]]</td></tr>`).join('')}
@@ -138,7 +142,7 @@ ${[['Bebek, &lt;6,5 kg','1','2–4 mL'],['Çocuk, 6,5–20 kg','2','En çok 10 m
 <li>Gebelik ve hiatal herni gibi mide içeriğinin aspirasyon riskini artıran durumlar. [[K7 s. 584]]</li>
 <li>Restriktif hastalıkta olduğu gibi akciğer kompliyansının düşük olması ve tepe inspirasyon basıncının 30 cmH₂O’yu aşmasının gerekmesi. [[K7 s. 584]]</li></ul>
 
-${kl02bSekil('secim','Hangi klinik sorun cihaz seçimini değiştirir?')}
+${kl02bSekil('secim','Hangi klinik sorun cihaz seçimini değiştirir?','Basınç göstergesindeki tek kitap değeri 30 cmH₂O eşiğidir, iğnenin salınımı şematiktir. [[K7 s. 584]]')}
 <h3>Kurtarma ve komplikasyonlar</h3>
 <p>Maskeyle ventile edilemeyen veya entübe edilemeyen hastada, kolay yerleştirilmesi ve bildirilen %95–99 başarı oranı LMA’yı yaşam kurtarıcı geçici bir seçenek kılar. [[K7 s. 584]] Yerleştirme ile akciğerlere gaz ulaştırıldıktan sonra maskeyi bir entübasyon aracı olarak kullanmak ayrı bir adımdır. [[K7 s. 580]] [[K7 s. 584]]</p>
 <p>LMA içinden elastik buji, jet ventilasyon stilesi, fleksibl fiberoptik bronkoskop veya küçük çaplı bir ETT (6,0 mm) geçirilebilir. [[K7 s. 584]] Bazı modeller daha büyük bir tüpün bronkoskopla veya bronkoskopsuz geçirilmesine uygundur. [[K7 s. 584]] Hava yolunun uyanıkken güvenceye alınması gerekiyorsa topikal anestezi ve iki taraflı superior laringeal sinir bloğuyla LMA yerleştirilebilir. [[K7 s. 584]]</p>
@@ -149,7 +153,7 @@ ${kl02bSekil('secim','Hangi klinik sorun cihaz seçimini değiştirir?')}
 <section class="wrap blk ders-sec" id="kl02b-combi">
 <h2>Combitube ve King tüpünde gazın yolu</h2>
 <p class="intro">Combitube’da ventilasyon için seçilecek lümen, distal ucun özofagusa mı yoksa trakeaya mı girdiğine bağlıdır. [[K7 s. 586]]</p>
-${kl02bSekil('combi','Distal ucun yerini seçin ve açık gaz yolunu izleyin')}
+${kl02bSekil('combi','Combitube ve King tüpü: gaz hangi delikten çıkar?','Şekil 19–15 ve 19–16’daki cihazlar sagital kesite yerleştirilmiştir. [[K7 s. 585–587]]')}
 <p>Combitube birbirine bitişik iki tüpten oluşur ve her birinin proksimalinde ayrı bir 15 mm bağlantı vardır. [[K7 s. 585]] Uzun mavi tüpün ucu kapalıdır, dolayısıyla gaz yan deliklerinden çıkar. [[K7 s. 585]] Kısa saydam tüpün ucu açıktır ve yan deliği yoktur. [[K7 s. 585]]</p>
 <p>Cihaz genellikle ağızdan kör ilerletilir ve gövdesindeki iki siyah halka üst ve alt dişler arasında kalınca durulur. [[K7 s. 585–586]] Yerleştirildikten sonra iki kaf da tam şişirilir, proksimal kafın hacmi 100 mL, distal kafın hacmi 15 mL’dir. [[K7 s. 586]]</p>
 <h3>King laringeal tüpünde iki balon, tek şişirme hattı</h3>
@@ -168,9 +172,9 @@ ${kl02bSekil('ett','Murphy tüpünde hava yolu ve kafın şişirme hattı')}
 <table class="tbl kl02b-tablo"><thead><tr><th>Oral ETT</th><th>İç çap (mm)</th><th>Kesim uzunluğu (cm)</th></tr></thead><tbody>
 ${[['Miadında bebek','3,5','12'],['Çocuk (yaş, yıl)','4 + yaş/4','12 + yaş/2'],['Erişkin kadın','7,0–7,5','24'],['Erişkin erkek','7,5–9,0','24']].map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c} [[K7 s. 589]]</td></tr>`).join('')}
 </tbody></table>
-${kl02bSekil('olcu','Yaşa göre oral tüp tablosunu okuyun')}
+${kl02bSekil('olcu','Yaşa göre oral tüp tablosunu okuyun','Tablo 19–5. Kitap çocuk denklemi için yaş sınırı vermez, çizgi 1–12 yaş arası için çizilmiştir. [[K7 s. 589]]')}
 <h3>Kafın şişirme sistemi</h3>
-${kl02bSekil('kaf','Kaf tasarımı mukoza ile teması nasıl değiştirir?')}
+${kl02bSekil('kaf','Kaf tasarımı mukoza ile teması nasıl değiştirir?','Basınç ve temas göreli gösterilir, kitap sayısal kaf basıncı vermez. [[K7 s. 589]]')}
 <p>Erişkin tüplerinin çoğunda valf havanın geri kaçmasını önler, pilot balon ise kafın şiştiği hakkında kabaca fikir verir. [[K7 s. 589]] Tüp duvarına gömülü ince hat valfi kafa bağlar. [[K7 s. 589]] Bebek ve küçük çocuklarda kafsız tüp kullanımı yaygındır, ancak kaflı pediatrik tüpler giderek daha çok tercih edilmektedir. [[K7 s. 589]]</p>
 <p>Kaf basıncı verilen hava hacmine, kaf çapının trakea çapına oranına, iki yapının kompliyansına ve intratorasik basınca bağlıdır. [[K7 s. 589]] Öksürük basıncı artırır, anestezi sırasında nitröz oksidin trakea mukozasından kafa geçmesi de basınç artışına yol açabilir. [[K7 s. 589]]</p>
 <h3>Özel amaçlı tüpler</h3>
@@ -190,7 +194,7 @@ ${kl02bSekil('bleyd','Macintosh ve Miller bleydlerini profilden tanıyın')}
 <section class="wrap blk ders-sec" id="kl02b-video">
 <h2>Video laringoskopide görüş ile tüpün izlediği yol</h2>
 <p class="intro">Zor hava yolunda dolaylı laringoskopi genellikle larinks görünümünü iyileştirir, ancak glottis net görünse bile tüpü trakeaya yöneltmek güç olabilir. [[K7 s. 593]]</p>
-${kl02bSekil('video','Cihaza göre görüntü ve tüp yönlendirme')}
+${kl02bSekil('video','Cihaza göre görüntü ve tüp yönlendirme','Şekil 19–20 – 19–23’teki cihazların profil şeması, oranlar yaklaşıktır. [[K7 s. 593–597]]')}
 <p>DCI, GlideScope, McGrath ve Airway gibi cihazlar bleyd ucundaki video çipiyle, Airtraq ise lens ve ayna sistemiyle görüntüyü uygulayıcıya iletir. [[K7 s. 592]] Cihaz seçiminde bleydin açılanması, tüpü yönlendiren bir kanalın varlığı ve cihazın tek ya da çok kullanımlı oluşu önem taşır. [[K7 s. 592]]</p>
 <div class="cols"><div class="card"><h3>Görüntüyü paylaşmak</h3>
 <p>Yazarların görüşüne göre normal hava yolunu entübe eden deneyimli uygulayıcı için dolaylı görüşün ek yararı sınırlıdır. [[K7 s. 592–593]] Eğitimde ise eğitici öğrencinin gördüğünü izler, asistan aynı görüntüye göre manevrasını değiştirebilir. [[K7 s. 592–593]]</p>
@@ -202,7 +206,7 @@ ${kl02bSekil('video','Cihaza göre görüntü ve tüp yönlendirme')}
 <section class="wrap blk ders-sec" id="kl02b-fob">
 <h2>Fleksibl fiberoptik bronkoskopta üç ayrı yol</h2>
 <p class="intro">Servikal instabilite, temporomandibüler eklemde hareket kısıtlılığı veya doğumsal ya da edinilmiş üst hava yolu anomalileri direkt ve dolaylı laringoskopiyi sakıncalı veya olanaksız kılabilir. [[K7 s. 597]]</p>
-${kl02bSekil('bronkoskop','Işık, görüntü ve çalışma kanalını izleyin')}
+${kl02bSekil('bronkoskop','Işık, görüntü ve çalışma kanalını izleyin','Kesit Şekil 19–24A’daki yapıları gösterir, tel sayısı şematiktir. [[K7 s. 597–598]] İnkoherent demette desenin karışması kitapta yazmaz, iki demetin işlevini ayırmak için şematik çizilmiştir. [[K7 s. 598]]')}
 <p>Fleksibl fiberoptik bronkoskop bu durumlarda veya uyanık entübasyon planlandığında larinksi dolaylı görmeyi sağlar. [[K7 s. 597]] Kaplı cam lifte ışık iç yansımayla ilerler ve karşı uçtan çıkar. [[K7 s. 597]] Bu ilkenin optik temeli için <a href="#/dersler/fizik/15a">Kırılma, optik lifler ve fiberoptik endoskoplar</a> dersine bakın.</p>
 <p>Uygulayıcı giriş tüpünün distal yönünü açılandırma telleriyle değiştirir. [[K7 s. 598]] Entübasyonun uygulama basamakları <a href="#/dersler/klinik/02c">bir sonraki derste</a> ele alınır.</p>
 </section>

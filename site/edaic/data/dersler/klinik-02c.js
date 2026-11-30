@@ -130,12 +130,12 @@ const KL02C_YOLLAR = {
   ]
 };
 
-function kl02cSekil(id, baslik) {
+function kl02cSekil(id, baslik, foot) {
   const icerik = KL02C_SEKILLER[id].map(([ad, metin], i) => {
     const yol = KL02C_YOLLAR[id]?.[i];
     return '<p><b>' + (yol ? yol.join(' → ') : ad) + '</b> · ' + metin + '</p>';
   }).join('');
-  return '<div class="viz kl02c-sekil"><div class="viz-head"><h3>' + baslik + '</h3></div><div data-viz="kl02c_' + id + '">' + icerik + '</div><p class="viz-cap" aria-live="polite"></p></div>';
+  return '<div class="viz kl02c-sekil"><div class="viz-head"><h3>' + baslik + '</h3></div><div data-viz="kl02c_' + id + '">' + icerik + '</div><p class="viz-cap" aria-live="polite"></p>' + (foot ? '<p class="viz-foot">' + foot + '</p>' : '') + '</div>';
 }
 
 const KL02C_NAV = [
@@ -169,19 +169,19 @@ ${kl02cSekil('pozisyon','Koklama pozisyonunda baş ve boyun')}
 
 <section class="wrap blk ders-sec" id="kl02c-oral"><h2>Orotrakeal entübasyon</h2>
 <p class="intro">Dil sola alındığında operatör hem glottisi hem de sağ elle ilerlettiği tüpün ses tellerinden geçişini görebilir. [[K7 s. 602]]</p>
-${kl02cSekil('oral','Bleytin girişinden kafın şişirilmesine')}
+${kl02cSekil('oral','Bleytin girişinden kafın şişirilmesine','Sol: operatörün eğri bleytle gördüğü glottis, sağ: bleyt, BURP ve kafın konumu. [[K7 s. 602–603]]')}
 <p>Bleytin dişlere doğrudan değmesine ve dudağın bleyt ile dişler arasında sıkışmasına izin vermeyin. [[K7 s. 602]] Fazla şişirilen kafın trakea mukozasına ilettiği basınç kapiller kan akımını engelleyip doku hasarına yol açabilir. [[K7 s. 602]]</p>
 <div class="note"><b>Hasta uyanıksa</b><p>Bu sıra bilinci kapalı hasta için tarif edilir, uyanık ve genel durumu iyi hastalar oral entübasyonu çoğunlukla güç tolere eder. [[K7 s. 605]] İntravenöz sedasyon, orofarenkse lokal anestezik sprey, bölgesel sinir bloğu ve işlem boyunca hastaya güven veren iletişim girişimi kolaylaştırır. [[K7 s. 605]]</p></div></section>
 
 <section class="wrap blk ders-sec" id="kl02c-kontrol"><h2>Tüp trakeada mı, derinliği uygun mu?</h2>
 <p class="intro">Entübasyonun hemen ardından elle ventilasyon sırasında her iki akciğer apeksini ve epigastriyumu dinleyin, aynı anda kapnografi trasesini izleyin. [[K7 s. 603–605]]</p>
-${kl02cSekil('kontrol','Bulguyu seçin ve hangi soruyu yanıtladığını görün')}
+${kl02cSekil('kontrol','Bulguyu seçin ve hangi soruyu yanıtladığını görün','Önden larenks, trakea ve özofagus. Kapnogram ve tepe basıncı çubuğu sayısal değer değil, eğilim gösterir. [[K7 s. 603–604]]')}
 <p>Bronkoskopla ETT içinden bakıldığında trakea halkalarının ve karinanın görülmesi de yerleşimi doğrular. [[K7 s. 603]] Tüp doğru yerdeyse bantla veya bağla sabitlenir. [[K7 s. 603]] <a href="#/dersler/fizik/11a">Kapnografinin ölçüm ilkesi</a></p>
 <p>Bir elle pilot balonu sıkarken diğer elle suprasternal çentikte kafı palpe etmek, tüpün düzeyini yeniden kontrol etmeye yardım eder. [[K7 s. 603–604]] Tüpün yeri akciğer grafisi ya da yatak başı ultrasonografiyle de belgelenebilir. [[K7 s. 604]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl02c-asa"><h2>Girişim başarısızsa hangi koşul değişti?</h2>
 <p class="intro">Başarısız girişimi aynı koşullarda tekrarlamak yerine hastanın ventile edilip edilemediğini değerlendirip sonraki girişimin yöntemini değiştirin. [[K7 s. 606–608]]</p>
-${kl02cSekil('asa','ASA yaklaşımında ventilasyona göre yol seçimi')}
+${kl02cSekil('asa','ASA yaklaşımında ventilasyona göre yol seçimi','ASA zor hava yolu algoritmasının uyanık ve indüksiyon sonrası dalları, sadeleştirilmiş. [[K7 s. 607–608]]')}
 <p>Kitapta aktarılan Amerikan Anestezistler Derneği (ASA) şeması önce iş birliği ve onam güçlüğünü, maske ventilasyonunu, SGA yerleştirmeyi, laringoskopiyi, entübasyonu ve cerrahi erişimi değerlendirir. [[K7 s. 607]] Her bir güçlüğün olasılığı ve klinik sonucu ilk stratejiyle yedeğini belirlerken dikkate alınır. [[K7 s. 607]]</p>
 <p>Uyanık veya indüksiyon sonrası girişimi, invaziv veya noninvaziv başlangıcı, ilk yöntem olarak video laringoskopiyi ve spontan ventilasyonu sürdürmenin yararını tartın. [[K7 s. 607]] Tüm süreçte ek oksijen verme fırsatlarını kullanın ve ventilasyonu, SGA yerleşimini ya da entübasyonu ekshale CO₂ ile doğrulayın. [[K7 s. 607]]</p>
 <ul><li><b>Görüş veya tüp geçişi yetersiz.</b> Pozisyonu düzeltme, daha küçük tüp, stile, farklı bleyt, indirekt laringoskop, nazal yol ve başka bir anestezistten yardım ilk değişiklik seçenekleridir. [[K7 s. 606]] Glottis iyi görüldüğü hâlde tüp yönlendirilemiyorsa video laringoskopla birlikte buji kullanımı sıklıkla geçişi kolaylaştırır. [[K7 s. 611–612]]</li>
@@ -191,8 +191,8 @@ ${kl02cSekil('asa','ASA yaklaşımında ventilasyona göre yol seçimi')}
 
 <section class="wrap blk ders-sec" id="kl02c-das"><h2>Beklenmeyen zor entübasyonda DAS planları</h2>
 <p class="intro">Kitaptaki 2015 Difficult Airway Society (DAS) şeması, erişkinde başarısız olan yöntemi yinelemek yerine oksijenasyonu koruyarak A planından D planına ilerler. [[K7 s. 608–611]]</p>
-${kl02cSekil('das','Her planda hedefi ve çıkış yolunu izleyin')}
-${kl02cSekil('membran','Plan D’de membran palpasyonuna göre ilerleme')}
+${kl02cSekil('das','Her planda hedefi ve çıkış yolunu izleyin','DAS 2015 genel akışı: soldaki şerit oksijenasyonun her planda sürdüğünü gösterir. [[K7 s. 609–611]]')}
+${kl02cSekil('membran','Plan D’de membran palpasyonuna göre ilerleme','Sol: larenks iskeleti önden, sağ: orta hat sagital kesit. [[K7 s. 610–611]]')}
 <p><b>Girişimden sonra.</b> Krikotiroidotomi sonrası acil yaşam tehdidi yoksa cerrahi ertelenir ve girişim yeri acilen cerrahi açıdan değerlendirilir. [[K7 s. 611]] Hava yolu için izleyen dönemin planını yapın, komplikasyonları izleyin ve hava yolu uyarı formunu doldurun. [[K7 s. 609]] Hastaya yüz yüze ve yazılı açıklama yapın, birinci basamak hekimine ve yerel kayıt sistemine yazılı bildirim gönderin. [[K7 s. 609]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl02c-nazal"><h2>Nazotrakeal entübasyon</h2>
@@ -204,13 +204,20 @@ ${kl02cSekil('nazal','Burun tabanından orofarenkse iç güzergâh')}
 
 <section class="wrap blk ders-sec" id="kl02c-secim"><h2>Fiberoptik entübasyon için hasta ve yol seçimi</h2>
 <p class="intro">Fleksibl fiberoptik entübasyon güç hava yolunda uyanık veya sedasyon altındaki hastada uygulanabilir, seçilmiş durumlarda genel anestezi altında da yapılabilir. [[K7 s. 613–614]]</p>
-${kl02cSekil('secim','Klinik durumu seçerek yaklaşımı belirleyin')}
+<table class="tbl"><thead><tr><th>Durum</th><th>Fiberoptik yaklaşım</th></tr></thead><tbody>
+<tr><td>Maskeyle ventilasyon güçlüğü öngörülüyor, üst hava yolu tıkalı</td><td>Uyanık [[K7 s. 614]]</td></tr>
+<tr><td>Başarısız entübasyon veya güç entübasyon beklenirken maske ventilasyonu kolay</td><td>Anestezi altında [[K7 s. 614]]</td></tr>
+<tr><td>Boyun hareketini en aza indirme (travma, romatoid artrit)</td><td>Fiberoptik yöntem uygun; uyanık işlemi reddeden hastada anestezi altında [[K7 s. 614]]</td></tr>
+<tr><td>Yüz deformitesi veya yüz travması</td><td>Fiberoptik yöntem uygun [[K7 s. 614]]</td></tr>
+<tr><td>Yüz veya kafatası yaralanması</td><td>Oral yol [[K7 s. 614]]</td></tr>
+<tr><td>Kısıtlı ağız açıklığı</td><td>Nazal yol [[K7 s. 614]]</td></tr></tbody></table>
+${kl02cSekil('secim','Klinik durumu seçerek yaklaşımı belirleyin','Hava yolu lümenleri yandan: burun ve ağız yolu farenkste birleşir, arkada servikal omurlar. [[K7 s. 614]]')}
 <p>Anjiyoödem veya tümör kitlesine bağlı üst hava yolu obstrüksiyonu bu yöntemin özellikle uygun olduğu örneklerdendir. [[K7 s. 614]] Uyanık entübasyona neden ihtiyaç duyulduğunu aydınlatılmış onam görüşmesinde hastaya açıklayın. [[K7 s. 614]] Hazırlığı önceden planlamak, ameliyat öncesi anestezi süresinin gereksiz yere uzamasını önler. [[K7 s. 614]]</p>
 <p>Hava yolunu lokal anestezik spreyle uyuşturun ve hastanın tolere ettiği ölçüde sedasyon uygulayın. [[K7 s. 614]] Deksmedetomidinin avantajı sedasyon sağlarken solunumu korumasıdır. [[K7 s. 614]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl02c-fob"><h2>Bronkoskopun ve tüpün ilerletilmesi</h2>
 <p class="intro">Fleksibl fiberoptik bronkoskopla (FOB) önce trakea içinde olduğunuzu görün, ardından üzerinden ilerlettiğiniz tüpün karina ile ilişkisini kontrol edin. [[K7 s. 615–616]]</p>
-${kl02cSekil('fob','Optik uçtan tüp ucuna doğrulama sırası')}
+${kl02cSekil('fob','Optik uçtan tüp ucuna doğrulama sırası','Sol: önden trakea, bronkoskop ve üzerindeki ETT, sağ: bronkoskop kesiti ve görüntüsü. [[K7 s. 598, 615–616]]')}
 <div class="cols"><div class="card"><h3>Nazal girişte oksijen</h3><p>Her iki burun deliğini vazokonstriktör spreyle hazırlayın ve hastanın daha kolay soluduğu tarafı belirleyin. [[K7 s. 614]] Bronkoskop kanalından oksijene alternatif olarak diğer burun deliğine geniş bir nazofarengeal hava yolu aracı, örneğin 36 Fr, yerleştirilebilir. [[K7 s. 614]]</p>
 <p>Solunum devresi bu araca doğrudan bağlanarak laringoskopi sırasında %100 oksijen verilebilir. [[K7 s. 614]] Bilinci kapalı ve spontan solumayan hastada ağız kapatılarak tek nazal araçtan ventilasyon denenebilir. [[K7 s. 614]] Ventilasyonun ve oksijenasyonun yeterliliği kapnografi ve nabız oksimetresiyle doğrulanmalıdır. [[K7 s. 615]]</p></div>
 <div class="card"><h3>Görüntü kapanırsa</h3><p>Yardımcının çeneyi öne itmesi veya krikoid bası uygulaması güç olgularda görüntüyü iyileştirebilir. [[K7 s. 616]] Dilin gazlı bezle kavranıp öne çekilmesi de görüşü açmaya yardımcıdır. [[K7 s. 616]] Oral fiberoptik girişim benzer sırayı izler, oral hava yolu araçları bronkoskopu glottise yönlendirir ve dilin görüşü kapatmasını azaltır. [[K7 s. 616]]</p></div></div></section>

@@ -92,7 +92,10 @@ const KL04F_RESIM = {
     noktalar:[
       {x:415,y:512,ad:'Gerçek lümen',metin:'Aortun asıl lümeninden gelen kan, intima yırtığından damar duvarına geçebilir. [[K7 s. 886]]'},
       {x:765,y:510,ad:'İntimal flep',metin:'İntima yırtıldıktan sonra kanın media içinde ilerlemesiyle asıl lümen ile yeni akım yolu birbirinden ayrılır. [[K7 s. 886]]'},
-      {x:834,y:512,ad:'Yalancı lümen',metin:'Buradaki ikinci yol aort duvarının media tabakasında açılmıştır. [[K7 s. 886]]'}
+      {x:834,y:512,ad:'Yalancı lümen',metin:'Buradaki ikinci yol aort duvarının media tabakasında açılmıştır. [[K7 s. 886]]'},
+      {x:722,y:232,ad:'İntima yırtığı',metin:'Diseksiyon intimadaki bir yırtıkla başlar, kan bu açıklıktan duvarın içine girer. [[K7 s. 886]]'},
+      {x:205,y:819,ad:'Media',metin:'Kistik medial nekroz bu tabakanın dejenerasyonudur ve birçok hastada diseksiyona zemin hazırlar. [[K7 s. 886]]'},
+      {x:512,y:40,ad:'Adventisya',metin:'Psödoanevrizmada intima ve media yırtıldığında kanı dışta yalnız adventisya ya da pıhtı sınırlar. [[K7 s. 887]]'}
     ]
   },
   radyal: {
@@ -126,7 +129,7 @@ ${kl04fSekil('segment','Lezyonu hangi iki sınır arasına yerleştirirsiniz?', 
 <p class="intro">İntima yırtılınca kan aortun duvarına girer, ameliyat kararında belirleyici soru çıkan aortun tutulup tutulmadığıdır. [[K7 s. 886]]</p>
 ${kl04fSekil('diseksiyon','Kesitte asıl lümeni ve duvar içindeki yolu bulun')}
 <p>Kistik medial nekroz birçok hastada diseksiyona zemin hazırlayan bir dejenerasyondur. [[K7 s. 886]] Marfan veya Ehlers–Danlos sendromu gibi kalıtsal bağ dokusu bozukluklarında gelişen bu değişiklik riski artırır. [[K7 s. 886]] Aterom plağı içine kanama veya kalp cerrahisi sonrası aort kanülasyon yeri de başlangıç noktası olabilir. [[K7 s. 886]]</p>
-${kl04fSekil('sinif','Başlangıç ve uzanıma göre tedavi yolunu seçin')}
+${kl04fSekil('sinif','Başlangıç ve uzanıma göre tedavi yolunu seçin','Stanford A çıkan aortu tutar (DeBakey I ve II), Stanford B sol subklavyen arterin distalinde başlar (DeBakey III). Uzanımlar şematiktir. [[K7 s. 886]]')}
 <ul><li><b>Dal ağzı.</b> Diseksiyon aorttan doğrudan çıkan herhangi bir arterin ağzını kapatabilir. [[K7 s. 886]]</li>
 <li><b>Aort kökü.</b> Kök tutulduğunda kapak kapanışı bozulabilir ve aort yetersizliği gelişebilir. [[K7 s. 886]]</li>
 <li><b>Dışa rüptür.</b> Perikarda açılma kalp tamponadına, plevraya açılma hemotoraksa yol açabilir. [[K7 s. 886]]</li></ul>
@@ -135,7 +138,7 @@ ${kl04fSekil('sinif','Başlangıç ve uzanıma göre tedavi yolunu seçin')}
 
 <section class="wrap blk ders-sec" id="kl04f-anev"><h2>Anevrizmada çap, ağrı ve bası bulguları</h2>
 <p class="intro">Tedavisiz aort anevrizmasında en büyük tehlike rüptürle kan kaybıdır, abdominal aortta rüptür olasılığını değerlendirirken çap yol gösterir. [[K7 s. 887]]</p>
-${kl04fSekil('anevrizma','Çap ve ağrı hangi soruyu yanıtlar?')}
+${kl04fSekil('anevrizma','Çap ve ağrı hangi soruyu yanıtlar?','Eksendeki eşikler kitabın abdominal anevrizma verileridir, damar çizimi şematiktir, 2,5 cm normal aralığın (2–3 cm) ortası olarak gösterilir. [[K7 s. 887]]')}
 <p>Anevrizma abdominal aortta torasik aorttan daha sıktır ve olguların büyük çoğunluğu ateroskleroza bağlıdır. [[K7 s. 887]] Torasik anevrizmada kistik medial nekroz önemli bir diğer nedendir, sifilitik anevrizma ise karakteristik olarak çıkan aortu tutar. [[K7 s. 887]] Bağ dokusu hastalıkları ve travma da etiyolojide yer alır. [[K7 s. 887]]</p>
 <ul><li><b>Kapak ve hava yolu.</b> Kök genişlemesi sıklıkla aort yetersizliği oluşturur, üst torasik anevrizma büyüdükçe trakea veya bronşlar basıya uğrayabilir ya da yer değiştirebilir. [[K7 s. 887]] Hemoptizi ve vena kava superior sendromu görülebilir. [[K7 s. 887]]</li>
 <li><b>Ses ve girişim güçlüğü.</b> Sol rekürren laringeal sinire bası ses kısıklığı ve sol vokal kord paralizisi yapar. [[K7 s. 887]] Anatominin bozulması trakeal veya endobronşiyal entübasyonu, internal juguler ve subklavyen ven kanülasyonunu güçleştirebilir. [[K7 s. 887]]</li>
@@ -144,7 +147,7 @@ ${kl04fSekil('anevrizma','Çap ve ağrı hangi soruyu yanıtlar?')}
 
 <section class="wrap blk ders-sec" id="kl04f-diger"><h2>Tıkanma, travma ve koarktasyonu ayırın</h2>
 <p class="intro">Kan akımının bozulduğu yeri bulmak için aterosklerozda bifurkasyona, künt travmada arkusun sonuna, koarktasyonda duktus arteriyozusa bakılır. [[K7 s. 887–888]]</p>
-${kl04fSekil('diger','Mekanizmadan ayırt edici bulguya')}
+${kl04fSekil('diger','Mekanizmadan ayırt edici bulguya','Mavi damar pulmoner arteri, yeşil kesik yollar kollateral dolaşımı gösterir. [[K7 s. 887–888]]')}
 <ul><li><b>Tıkayıcı hastalık.</b> Ateroskleroz genellikle yaygındır, serebral, koroner ve renal arterleri de etkiler. [[K7 s. 887]] Stent veya açık aortobifemoral baypas grefti uygulanabilir, ayrıca proksimal tromboendarterektomi gerekebilir. [[K7 s. 887–888]]</li>
 <li><b>Travma.</b> Penetran ve künt yaralanmaların ikisi de masif kanamaya ve acil ameliyat gereğine yol açabilir. [[K7 s. 888]] Penetran yaralanma çoğu kez açıktır, künt yaralanma ise şüphe edilip araştırılmazsa gözden kaçabilir. [[K7 s. 888]]</li>
 <li><b>Travmada tanı.</b> Yüksekten düşme veya sürücünün göğsünü direksiyona çarptığı bir kazada hasar parsiyel yırtıktan aortun tam kopmasına kadar uzanır. [[K7 s. 888]] Başlangıçta en tutarlı bulgu akciğer grafisinde mediasten genişlemesidir, kesin tanı BT, MR veya TEE ile konabilir. [[K7 s. 888]]</li>
@@ -153,7 +156,7 @@ ${kl04fSekil('diger','Mekanizmadan ayırt edici bulguya')}
 
 <section class="wrap blk ders-sec" id="kl04f-ark"><h2>Çıkan aort ve arkus onarımında hazırlık</h2>
 <p class="intro">Çıkan aortta uzayan klemp süresi ve büyük kan kaybı, arkusta ise dolaşım arresti sırasında beynin korunması anestezi planını belirler. [[K7 s. 889]]</p>
-${kl04fSekil('proksimal','Cerrahi bölgeye göre baypas ve koruma planı')}
+${kl04fSekil('proksimal','Cerrahi bölgeye göre baypas ve koruma planı','Baypas devresi şematiktir: venöz kan rezervuara, pompa ve oksijenatörden geçip arter kanülüyle hastaya döner. Kitapta yalnız 15 °C ve düz EEG hedefi geçer, 37 °C başlangıcı ve soğuma eğrisi şematiktir. [[K7 s. 889]]')}
 <ul><li><b>İzlem ve kanama.</b> Anestezi KPB kullanılan diğer kalp ameliyatlarına benzer, TEE özellikle değerlidir. [[K7 s. 889]] Epsilon-aminokaproik asit veya traneksamik asit kan kaybını azaltabilir. [[K7 s. 889]] <a href="#/dersler/klinik/04b">Perioperatif TEE ve monitörizasyon</a></li>
 <li><b>Kanül seçimi.</b> Radyal arter kanülünün tarafını subklavyen veya brakiyosefalik artere klemp konma olasılığına göre seçin. [[K7 s. 889]] Diseksiyonda KPB’nin hastaya kan veren arter kanülü femoral artere yerleştirilir. [[K7 s. 889]]</li>
 <li><b>Basınç ve hız.</b> Nikardipin veya nitroprussid ile basınç hassas biçimde ayarlanabilir, diseksiyonda beta blokaj da uygulanır. [[K7 s. 889]] Eşlik eden aort yetersizliğini ağırlaştırdığı için bradikardiden kaçınılır. [[K7 s. 889]]</li>
@@ -162,7 +165,7 @@ ${kl04fSekil('proksimal','Cerrahi bölgeye göre baypas ve koruma planı')}
 
 <section class="wrap blk ders-sec" id="kl04f-toraks"><h2>İnen torasik aortta monitör ve cerrahi erişim</h2>
 <p class="intro">İnen aorta sol torakotomiyle ulaşılırken sol subklavyen arterin de klemplenmesi gerekebilir, bu yüzden arter basıncı için sağ radyal arter seçilir. [[K7 s. 889–890]]</p>
-${kl04fSekil('radyal','Klempin proksimalindeki basınç nereden izlenir?')}
+${kl04fSekil('radyal','Klempin proksimalindeki basınç nereden izlenir?','Basınç izleri şematiktir, sayısal değer göstermez. [[K7 s. 890]]')}
 <p>Lezyon inen torasik aortla sınırlıysa KPB olmadan sol torakotomi yapılabilir. [[K7 s. 889–890]] Cerrah yalnız klempleyip onarabilir veya sol ventrikül apeksi ile femoral arter arasına heparin kaplı geçici şant koyabilir. [[K7 s. 889–891]] Diğer seçenek sağ atriyumdan femoral artere parsiyel baypastır, stent ise uygun olguda karmaşık açık girişimi önleyebilir. [[K7 s. 890]]</p>
 <ul><li><b>Görüş alanı.</b> Lezyon abdominal aorta uzanıyorsa torakoabdominal kesi gerekir, tek akciğer ventilasyonu cerrahi görüşü belirgin biçimde kolaylaştırır. [[K7 s. 890]] Çift lümenli tüp veya standart trakeal tüple bronşiyal bloker gerekebilir, değişmiş anatomide fiberoptik bronkoskopla bile doğru konumlandırma zor olabilir. [[K7 s. 890]]</li>
 <li><b>Kan kaybına hazırlık.</b> Yeterli venöz erişim ve ameliyat içi izlem kritik önem taşır, tercihen kan ısıtıcısıyla birlikte birden çok geniş lümenli 14 G intravenöz kateter yararlıdır. [[K7 s. 890]]</li>
@@ -171,7 +174,7 @@ ${kl04fSekil('radyal','Klempin proksimalindeki basınç nereden izlenir?')}
 
 <section class="wrap blk ders-sec" id="kl04f-klemp"><h2>Klemp konunca ve kaldırılınca ne değişir?</h2>
 <p class="intro">Torasik klempin konması ventrikülün kanı ileri atmasını güçleştirir, en büyük dolaşım oynaklığı ise klemp kaldırıldıktan sonra görülür. [[K7 s. 890]]</p>
-${kl04fSekil('klemp','Klempin iki yanında basıncı ve ventrikül yanıtını izleyin', 'Oklar basınç değişiminin yönünü gösterir. [[K7 s. 890]]')}
+${kl04fSekil('klemp','Klempin iki yanında basıncı ve ventrikül yanıtını izleyin', 'İzler şematiktir, kesik çizgi klemp öncesi düzeyi gösterir. Kitap sayısal değer vermez. [[K7 s. 890]]')}
 <p><b>Kapatmadan önce.</b> Ventrikül işlevi iyiyse hemen önce anesteziyi derinleştirmek yararlı olabilir, aşırı basınç yükselmesini engellemek için sıklıkla vazodilatör infüzyonu gerekir. [[K7 s. 890]] Klemp ne kadar distaldeyse hemodinamik etkisi o kadar hafiftir, şant ve parsiyel baypas da yükü azaltır. [[K7 s. 890]]</p>
 <p><b>Klemp altında.</b> Önceden ventrikül işlev bozukluğu veya koroner arter hastalığı olanlarda akut sol ventrikül yetersizliği ve miyokart iskemisi gelişebilir, mevcut aort yetersizliği ağırlaşabilir. [[K7 s. 890]]</p>
 <ul><li><b>Klemp açıldığında.</b> Ağır hipotansiyona daha seyrek olarak hiperkalemi eşlik edebilir. [[K7 s. 890]]</li>
@@ -180,7 +183,7 @@ ${kl04fSekil('klemp','Klempin iki yanında basıncı ve ventrikül yanıtını i
 
 <section class="wrap blk ders-sec" id="kl04f-kord"><h2>Omuriliği besleyen basınç farkını koruyun</h2>
 <p class="intro">Omurilik perfüzyon basıncı, ortalama arter basıncından BOS basıncı çıkarılarak bulunur. [[K7 s. 892]]</p>
-${kl04fSekil('kord','Hangi değişiklik perfüzyon farkını daraltır?', 'OAB ortalama arter basıncını, BOS beyin omurilik sıvısını gösterir. [[K7 s. 892]]')}
+${kl04fSekil('kord','Hangi değişiklik perfüzyon farkını daraltır?', 'OAB ortalama arter basıncını, BOS beyin omurilik sıvısını, OPB omurilik perfüzyon basıncını gösterir, sütun yükseklikleri şematiktir. Adamkiewicz çıkış oranları kitaptandır. [[K7 s. 891–892]]')}
 <p>Torasik klempleme sonrası geçici nörolojik defisit %11, parapleji %6 oranında bildirilmiştir. [[K7 s. 891]] Klempin 30 dakikadan uzun kalması, geniş cerrahi diseksiyon ve acil ameliyat riski artırır. [[K7 s. 891]]</p>
 <ul><li><b>Klasik muayene.</b> Ön spinal arter sendromunda motor işlev ve iğne ucu duyusu kaybolur, vibrasyon ve propriosepsiyon korunur. [[K7 s. 891]]</li>
 <li><b>Değişken kanlanma.</b> Omuriliğe vertebral arterler ile torasik ve abdominal aorttan kan gelir, bir anterior ve iki posterior arter kord boyunca aşağı iner. [[K7 s. 891]] Üst torasik bölgede interkostal arterler hem anterior hem posterior sisteme katkıda bulunur. [[K7 s. 891]] <a href="#/dersler/anatomi/03c">Omurilik ve meninkslerin anatomisi</a></li>
@@ -192,7 +195,7 @@ ${kl04fSekil('kord','Hangi değişiklik perfüzyon farkını daraltır?', 'OAB o
 
 <section class="wrap blk ders-sec" id="kl04f-abd"><h2>Abdominal aortta klemp düzeyi ve böbrek riski</h2>
 <p class="intro">İnfrarenal klemp konduğunda dolaşımda çok az değişiklik görülmesi, böbrek kan akımının korunduğunu göstermez. [[K7 s. 892–893]]</p>
-${kl04fSekil('abdomen','Girişimden klemp düzeyine ve organ etkisine')}
+${kl04fSekil('abdomen','Girişimden klemp düzeyine ve organ etkisine','Klemp düzeyleri çölyak ve renal arterlere göre adlandırılır, çizim şematiktir. [[K7 s. 892–893]]')}
 <p>Açık cerrahide aorta önden transperitoneal veya anterolateral retroperitoneal yolla ulaşılabilir. [[K7 s. 892]] Genellikle klemp öncesinde heparin verilir, invaziv basınç izlemi her iki üst ekstremiteden biri kullanılarak yapılabilir. [[K7 s. 892]]</p>
 <ul><li><b>Sıvı gereksinimi.</b> Geniş kesi ve yaygın retroperitoneal diseksiyon, sıvı gereksinimini kan kaybıyla açıklanabilecek miktarın üzerine çıkarır. [[K7 s. 892–893]] Replasman santral venöz basınçla veya tercihen noninvaziv atım hacmi izlemi ya da TEE ile yönlendirilebilir. [[K7 s. 893]]</li>
 <li><b>Akut böbrek yetersizliği.</b> Acil girişim, uzayan klemp süresi ve uzun hipotansiyon dönemleri riski artırır, önceden böbrek hastalığı olanlar özellikle duyarlıdır. [[K7 s. 892]] İnfrarenal klempin azalttığı renal akım ameliyat sonrası böbrek yetersizliğine katkıda bulunabilir. [[K7 s. 893]]</li>
@@ -202,7 +205,7 @@ ${kl04fSekil('abdomen','Girişimden klemp düzeyine ve organ etkisine')}
 
 <section class="wrap blk ders-sec" id="kl04f-sonra"><h2>Onarımdan sonra ventilasyon ve izlem</h2>
 <p class="intro">Açık torasik onarımdan sonra hastaların çoğu entübe kalır, ilk bakımda dolaşımın stabil tutulması ve kanamanın izlenmesi önceliklidir. [[K7 s. 893]]</p>
-${kl04fSekil('derlenme','Yapılan onarımı seçip ventilasyon beklentisini karşılaştırın')}
+${kl04fSekil('derlenme','Yapılan onarımı seçip ventilasyon beklentisini karşılaştırın','Süreler kitabın verdiği aralıklardır. [[K7 s. 893]]')}
 <p>Çıkan aort, arkus veya torasik aortun açık cerrahisinden sonra mekanik ventilasyon çoğunlukla 1–24 saat sürer. [[K7 s. 893]] Açık abdominal girişimde ameliyat sonunda ekstübasyon mümkünken stent hastasında baştan itibaren entübasyon gerekmeyebilir. [[K7 s. 893]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl04f-p1"><h2>Part I · Çoklu doğru–yanlış</h2><p>Her önermeyi ayrı değerlendirin.</p>

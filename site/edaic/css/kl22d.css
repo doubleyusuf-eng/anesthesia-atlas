@@ -5,7 +5,12 @@
 .kl22d-sekil .sk-adimlar, .kl22d-sekil .seg {
   flex-wrap: wrap;
 }
-.kl22d-sekil .sk-t { font-size: 16px; }
+.kl22d-hl text {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
 .kl22d-ilaclar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
@@ -27,4 +32,3 @@
   [data-viz="kl22d_hiatus"] .sk-cz-p text { font-size: 21px !important; }
   [data-viz="kl22d_pozisyon"] .sk-cz-p text { font-size: 40px !important; }
 }
-.kl22d-sekil .sk-svg { max-width: 30rem; }

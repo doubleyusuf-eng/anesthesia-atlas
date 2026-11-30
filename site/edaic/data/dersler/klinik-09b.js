@@ -35,8 +35,8 @@ const KL09B_NAV = [
   ['disotonomi','Disotonomi'], ['sirinks','Siringomiyeli'], ['akut','Akut omurilik yaralanması'],
   ['kronik','Kronik kesi'], ['ensefalit','Ensefalit'], ['p1','Part I'], ['p2','Part II'], ['ozet','Özet']
 ];
-function kl09bSekil(id, ad, aciklama) {
-  return `<figure class="viz kl09b-sekil"><h3 class="viz-head">${ad}</h3><div data-viz="kl09b_${id}"></div><figcaption class="viz-cap">${aciklama}</figcaption></figure>`;
+function kl09bSekil(id, ad, aciklama, not) {
+  return `<figure class="viz kl09b-sekil"><h3 class="viz-head">${ad}</h3><div data-viz="kl09b_${id}"></div><figcaption class="viz-cap">${aciklama}</figcaption>${not ? `<p class="viz-foot">${not}</p>` : ''}</figure>`;
 }
 SAYFALAR['dersler/klinik/09b'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 9 · Ders 09b',
@@ -46,7 +46,7 @@ SAYFALAR['dersler/klinik/09b'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL09B_NAV.map(([id,ad]) => `<button type="button" data-scroll="kl09b-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl09b-parkinson"><h2>Parkinson hastalığı</h2>
 <p class="intro">Parkinson hastasında ameliyat sabahı tedaviyi sürdürmek, hareket belirtileri kadar ventilasyonu korumak açısından da önemlidir. [[K7 s. 1155]]</p>
-${kl09bSekil('parkinson','Hangi perioperatif sorunla karşılaştınız?','Levodopanın kesilmesi, antidopaminerjik ilaç verilmesi ve indüksiyon farklı sorunlar doğurabilir. [[K7 s. 1155–1156]]')}
+${kl09bSekil('parkinson','Dopamin kaybı ve ilaçlar bazal gangliyon devresini nasıl değiştirir?','Durumu seçin: nigrostriatal dopamin, GABA çekirdeklerinin talamusu baskılaması ve motor kortekse giden uyarı birlikte değişir. [[K7 s. 1154–1155]]','Koronal kesit şematiktir; çubuklar göreli düzeydir, kitap sayı vermez.')}
 <p>Parkinson sık görülen bir hareket bozukluğudur ve tipik olarak 50–70 yaşlarında ortaya çıkar. [[K7 s. 1154]] Kitap Kuzey Amerika için %3 prevalans bildirir. [[K7 s. 1154]] Nigrostriatal yolda dopamin giderek azalırken bazal gangliyonlardaki GABA çekirdeklerinin etkinliği artar. [[K7 s. 1154]] Bunun sonucunda talamus ve beyin sapı çekirdekleri inhibe olur, talamustan motor kortekse giden uyarı azalır. [[K7 s. 1154]]</p>
 <ul><li><b>Hareket.</b> Bradikinezi, rijidite, postüral instabilite ve istirahatte para sayma biçiminde tremor tipiktir. [[K7 s. 1154]] Yüz mimikleri silikleşebilir, ses kısılabilir ve yutma ya da yürüme bozulabilir. [[K7 s. 1154]] Hareket sırasında donma, rijidite ve tremor ilerledikçe hasta günlük hareketlerini yapamaz hale gelebilir. [[K7 s. 1154]]</li>
 <li><b>Biliş.</b> Başlangıçta zihinsel işlevler genellikle korunur, ilerleyen dönemde Lewy cisimcikli demans gelişebilir. [[K7 s. 1154]]</li></ul>
@@ -67,7 +67,7 @@ ${kl09bSekil('maske','Uyanık değerlendirmeye geçerken larengeal maske','Cerra
 <details class="kl09b-sinama"><summary>Tremor artınca ilacı mı, hava yolunu mu yeniden değerlendirirsiniz?</summary><p>Önce sabah levodopa dozunu ve antidopaminerjik ilaç verilip verilmediğini sorgulayın. [[K7 s. 1155]] Rijidite artışı ventilasyonu da güçleştirebildiği için motor bulguyu değerlendirirken solunumu gözden geçirin. [[K7 s. 1155]]</p></details></section>
 <section class="wrap blk ders-sec" id="kl09b-demans"><h2>Demansla gelen hastada onam ve derlenme</h2>
 <p class="intro">Orta ve ağır demansta yönelim kaybı ve iş birliği güçlüğü, onam görüşmesinden derlenmeye kadar anestezi bakımını etkiler. [[K7 s. 1157]]</p>
-${kl09bSekil('demans','Onam, ilaç seçimi ve derlenme','Hastanın karar verme yeterliliği ile derlenmede ihtiyaç duyduğu desteği ayrı değerlendirin. [[K7 s. 1157]]')}
+${kl09bSekil('demans','Antikolinerjik seçimi: kan–beyin bariyeri','Merkezi etkili antikolinerjikler bariyeri geçerek konfüzyona katkıda bulunabilir, glikopirolat geçmez. [[K7 s. 1157]]','Kapiller kesiti şematiktir.')}
 <p>Nörodejeneratif hastalıklar sıklıkla demansa yol açar ve insidans topluma göre değişse de 60 yaşından sonra her on yılda yaklaşık ikiye katlanıyor görünür. [[K7 s. 1156]] En sık nörodejeneratif hastalık olan Alzheimer, demansların yarısından fazlasını açıklar. [[K7 s. 1156]] Geri kalanın çoğunu vasküler demans ve sıklıkla Parkinson hastalığına eşlik eden Lewy cisimcikli demans oluşturur. [[K7 s. 1156]] Lewy cisimcikli demansa Parkinson eşlik ediyorsa Parkinson için anlatılan anestezi ilkeleri de geçerlidir. [[K7 s. 1157]]</p>
 <ul><li><b>Klinik seyir.</b> Bellek, yargılama ve karar verme yavaşça bozulurken duygulanım değişkenleşir. [[K7 s. 1156]] Geç dönemde belirgin ekstrapiramidal bulgular, apraksi ve afazi sıktır. [[K7 s. 1156]]</li>
 <li><b>Yapısal bulgular.</b> Belirgin kortikal atrofiye genellikle ventrikül genişlemesi eşlik eder. [[K7 s. 1156]] Otopsi bulguları arasında fosforillenmiş mikrotübül tau proteinlerini içeren nörofibriler yumaklar, nöritik plaklar ve beyinde yüksek amiloid β-peptit düzeyleri vardır. [[K7 s. 1156]]</li></ul>
@@ -79,7 +79,7 @@ ${kl09bSekil('demans','Onam, ilaç seçimi ve derlenme','Hastanın karar verme y
 
 <section class="wrap blk ders-sec" id="kl09b-ms"><h2>Multipl sklerozda atak, ısı ve teknik seçimi</h2>
 <p class="intro">Multipl sklerozda (MS) hastalığın evresi cerrahi zamanlamasını belirler, seçilen teknik ise perioperatif kötüleşmeyi tek başına öngördürmez. [[K7 s. 1158–1159]]</p>
-${kl09bSekil('ms','Değerlendirmeyi hangi bulgu değiştirir?','Atak, ısı artışı ve parezinin her biri farklı bir perioperatif karar gerektirir. [[K7 s. 1158–1159]]')}
+${kl09bSekil('ms','Demiyelinize aksonda ileti neden sıcaklığa duyarlı?','Sıcaklığı yükseltin: sağlam miyelinde ileti düğümden düğüme sıçrar, demiyelinize bölgede yavaşlar ve ısınınca sönebilir. [[K7 s. 1158]]','Şematik: kitap ileti bloğu için bir sıcaklık eşiği vermez, 38 °C yalnız gösterim içindir.')}
 <p>Beyin ve omurilikte çok odaklı demiyelinizasyonu kronik inflamasyon ve gliozis izler. [[K7 s. 1157]] MS daha çok 20–40 yaşlarında görülür, kadınların erkeklere oranı 2:1’dir. [[K7 s. 1157]] Ataklar ve remisyonlar öngörülemez, zamanla düzelme eksik kalır ve işlev kaybı ilerler. [[K7 s. 1157]] Tanıdan sonraki 15 yıl içinde hastaların yaklaşık %50’si yürümek için yardıma ihtiyaç duyar. [[K7 s. 1157]]</p>
 <p>Tutulan alana göre parestezi, optik nörit veya diplopi ve motor güçsüzlük gelişebilir. [[K7 s. 1158]] Belirtiler günler içinde ortaya çıkar, haftalar veya aylar içinde geriler. [[K7 s. 1158]] Beyin omurilik sıvısı incelemesi ve manyetik rezonans görüntüleme erken dönemde atak tanısını destekleyebilir. [[K7 s. 1158]] Remiyelinizasyon sınırlıdır, çoğu kez gerçekleşmez ve akson kaybı eklenebilir. [[K7 s. 1158]] Demiyelinize akson hâlâ uyarı iletebilir ancak iletim özellikle sıcaklığa duyarlıdır, vücut sıcaklığı artınca belirtiler ağırlaşır. [[K7 s. 1158]]</p>
 <h3>Tedavinin hedefini ayırt edin</h3>
@@ -95,7 +95,7 @@ ${kl09bSekil('ms','Değerlendirmeyi hangi bulgu değiştirir?','Atak, ısı art�
 
 <section class="wrap blk ders-sec" id="kl09b-motor"><h2>ALS ve Guillain–Barré sendromunda solunum riski</h2>
 <p class="intro">Motor güç kaybı her iki hastalıkta da ventilasyonu tehdit eder, ancak hızla yukarı yayılan arefleksik paralizi Guillain–Barré sendromunu düşündürür. [[K7 s. 1159–1160]]</p>
-${kl09bSekil('motor','Motor kayıptan anestezi kararına','ALS’de ekstübasyon ve ventilatörden ayrılma, Guillain–Barré sendromunda ayrıca dolaşımın değişkenliği önemlidir. [[K7 s. 1159–1160]]')}
+${kl09bSekil('motor','ALS ve Guillain–Barré: motor yolun hangi parçası tutulur?','ALS üst ve alt motor nöronları, GBS periferik sinir miyelinini tutar, iki hastalıkta da solunum kasları ve süksinilkolin riski önemlidir. [[K7 s. 1159–1160]]','Şematik çizim; tutulum şeridi zaman ölçekli değildir.')}
 <h3>Amiyotrofik lateral skleroz (ALS)</h3>
 <p>ALS en sık görülen nörodejeneratif motor nöron hastalığıdır ve hem üst hem alt motor nöronlarda hızlı ilerleyen kayıp yapar. [[K7 s. 1159]] Nedeni bilinmez, ailesel olguların küçük bir kısmında süperoksit dismutaz-1 geninde kusur vardır. [[K7 s. 1159]] Hastalar çoğu kez yaşamın beşinci veya altıncı on yılında güçsüzlük, atrofi, fasikülasyon ve spastisiteyle başvurur. [[K7 s. 1159]]</p>
 <p>Başlangıç asimetrik olabilir, ancak 2–3 yıl içinde tüm iskelet kasları ve bulber kaslar tutulabilir. [[K7 s. 1159]] Solunum kasları güçsüzleştikçe aspirasyona yatkınlık artar ve sonunda pnömoni veya ventilasyon yetersizliği ölümle sonuçlanabilir. [[K7 s. 1159]] Kalp tutulmasa da otonom disfonksiyon görülebilir. [[K7 s. 1159]]</p>
@@ -111,7 +111,7 @@ ${kl09bSekil('gbs','GBS alt tipleri hangi yapıyı tutar?','Alt tipi seçerek ha
 <p>Solunum yetersizliğine ek olarak otonom oynaklık, anestezi sırasında abartılı hipotansif veya hipertansif yanıtlara neden olabilir. [[K7 s. 1160]] Hiperkalemi riski nedeniyle süksinilkolin kullanılmaz. [[K7 s. 1160]] Hasarlı sinir ikinci bir hasara daha duyarlıdır (çifte hasar etkisi). [[K7 s. 1160]] Rejyonal anestezinin belirtileri ağırlaştırma olasılığı tartışmalıdır, bu nedenle rejyonal ve genel anestezinin yarar ve riskleri hasta özelinde tartılır. [[K7 s. 1160]]</p></section>
 <section class="wrap blk ders-sec" id="kl09b-disotonomi"><h2>Disotonomide dolaşım ve ısı kontrolü</h2>
 <p class="intro">Otonom disfonksiyonda anestezinin başlıca tehlikesi, beyin ve koroner dolaşımı tehlikeye sokacak kadar ağır hipotansiyondur. [[K7 s. 1161]]</p>
-${kl09bSekil('otonom','Basınç düşüşünün kaynağını seçin','Kronik hacim açığı, anesteziye bağlı vazodilatasyon ve kan kaybı dolaşımı zorlar. [[K7 s. 1161]]')}
+${kl09bSekil('otonom','Basınç düşüşünün kaynağı ve tedaviye yanıt','Koşulu seçin, hacim açığını düzeltin ve doğrudan etkili vazopresör ekleyin: arter basıncı izi ve vazopresör yanıtının belirsizliği değişir. [[K7 s. 1161]]','Basınç izi şematiktir; kitap sayısal hedef vermez.')}
 <p>Disotonomi merkezi veya periferik sinir sisteminin yaygın ya da segmental bozukluklarından kaynaklanabilir, belirtiler yaygın, segmental veya fokal olabilir. [[K7 s. 1160]] Bozukluk doğuştan, ailesel veya edinsel olabilir. [[K7 s. 1160]] İmpotans, mesane ve sindirim sistemi bozuklukları, vücut sıvılarının düzenlenmesinde aksama, terleme, gözyaşı ve tükürük salgısında azalma görülebilir. [[K7 s. 1160]] En ciddi bulgu ortostatik hipotansiyon olabilir. [[K7 s. 1160]]</p>
 <h3>Edinsel disfonksiyon hangi tabloya eşlik eder?</h3>
 ${kl09bSekil('neden','Edinsel disotonominin dağılımı','Otonom bulgular tek başına ortaya çıkabilir veya yaygın dejenerasyona, segmental bir lezyona ya da periferik sinir hastalığına eşlik edebilir. [[K7 s. 1160–1161]]')}
@@ -135,12 +135,12 @@ ${kl09bSekil('sirinks','Servikal omurilikte kavitenin yeri','Santral kanaldaki b
 
 <section class="wrap blk ders-sec" id="kl09b-akut"><h2>Akut omurilik yaralanmasında düzey ve zaman</h2>
 <p class="intro">Anestezi yönetimi yaralanmanın ne kadar eski olduğuna bağlıdır, akut yaralanmada ilk amaç taşıma, hava yolu girişimi ve pozisyon verme sırasında omuriliğin daha fazla zarar görmesini önlemektir. [[K7 s. 1163]]</p>
-${kl09bSekil('duzey','Yaralanma düzeyine göre beklenen kayıp','Diyafram innervasyonu ve ekstremite tutulumunu yaralanmanın düzeyiyle eşleştirin. [[K7 s. 1162]]')}
+${kl09bSekil('duzey','Yaralanma düzeyine göre beklenen kayıp','Düzeyi seçin: kesinin altındaki omurilik, frenik sinir (C3–5) ve ekstremite pleksusları birlikte değişir. [[K7 s. 1162]]','Sagital omurga şematiktir.')}
 <p>Yaralanmaların çoğu travmatiktir, omurgadaki kırık ve çıkık sonucunda kısmi veya tam kesi oluşabilir. [[K7 s. 1162]] Tipik mekanizma torakal bölgede kompresyon ve fleksiyon, servikal bölgede ise ekstansiyondur. [[K7 s. 1162]] En sık etkilenen yerler C5–6 ve T12–L1’dir. [[K7 s. 1162]]</p>
 <ul><li><b>Solunum.</b> Diyaframın innervasyon düzeyi olan C3–5 üzerindeki yaralanmalarda yaşamı sürdürmek için ventilasyon desteği gerekir. [[K7 s. 1162]] Yüksek keside hava yolu refleksleri sıklıkla bozulur, fonksiyonel rezidüel kapasitenin azalması ve atelektazi hipoksemiye yatkınlık yaratır. [[K7 s. 1163]]</li>
 <li><b>Motor kayıp.</b> Kitap T1 üzerindeki kesilerde kuadripleji, T2 veya altındaki kesilerde parapleji tarif eder. [[K7 s. 1162]] Alt torakal veya lomber yaralanmada kauda ekuina ya da konus medullaris tablosu görülebilir, kitap burada çoğu kez inkomplet sinir kökü hasarı tarif eder. [[K7 s. 1162]]</li>
 <li><b>Cerrahi endikasyon.</b> Yer değiştirmiş vertebra gövdesi veya kemik parçasının oluşturduğu geri döndürülebilir omurilik basısı acil cerrahi gerektirir. [[K7 s. 1163]] Omurga instabilitesinde ek hasarı önlemek de cerrahi endikasyondur. [[K7 s. 1163]] Özellikle servikal omurga instabilse hava yolu yönetimi sırasında yeni hasardan kaçınmak gerekir. [[K7 s. 1163]]</li></ul>
-${kl09bSekil('zaman','Yaralanmadan sonra hangi risk ne zaman belirir?','İlaç güvenliği için ilk 24 saat ile reflekslerin geri dönüş süresini ayırın. [[K7 s. 1162–1163]]')}
+${kl09bSekil('zaman','Yaralanmadan sonra hangi risk ne zaman belirir?','Kaydırıcıyla günleri ilerletin: süksinilkolin penceresi, spinal şok ve refleks dönüşü farklı zamanlarda değişir. [[K7 s. 1162–1163]]','Zaman ekseni karekök ölçekli; K⁺ ve refleks eğrileri şematiktir.')}
 <div class="note plain"><b>Atlas notu.</b> Kitap alt torakal ve lomber yaralanmaları kauda ekuina ve konus medullaris adlarını birlikte kullanarak anlatır. [[K7 s. 1162]] Doğrusu, kauda ekuina sinir köklerinden oluşur, konus medullaris ise omuriliğin son bölümüdür. [[K7 s. 1162]]</div>
 <p>Akut keside lezyonun altında duyu, kas tonusu ve spinal refleksler kaybolur. [[K7 s. 1162]] Flask paraliziyle seyreden spinal şok çoğunlukla 1–3 hafta sürer, izleyen haftalarda refleksler yavaşça dönerken kas spazmları ve sempatik aşırı etkinlik ortaya çıkar. [[K7 s. 1162]]</p>
 <p>Spinal şok daha anestezik verilmeden hipotansiyon ve bradikardiye neden olabilir, doğrudan arter basıncı izlemi yararlıdır. [[K7 s. 1163]] İntravenöz sıvı bolusu ve anestezide ketamin kullanımı basıncın daha da düşmesini önlemeye yardımcı olabilir, vazopresör de gerekebilir. [[K7 s. 1163]]</p>
@@ -148,7 +148,7 @@ ${kl09bSekil('zaman','Yaralanmadan sonra hangi risk ne zaman belirir?','İlaç g
 
 <section class="wrap blk ders-sec" id="kl09b-kronik"><h2>Kronik keside otonom hiperrefleksi</h2>
 <p class="intro">Kronik yüksek keside lezyonun altındaki cerrahi uyarı, ağır hipertansiyonu tetikleyebilir. [[K7 s. 1162–1164]]</p>
-${kl09bSekil('refleks','Uyarıdan barorefleks yanıta','Lezyonun altında ve üstünde damar yanıtları ters yöndedir. [[K7 s. 1163]]')}
+${kl09bSekil('refleks','Uyarıdan barorefleks yanıta','Lezyonun altında ve üstünde damar yanıtları ters yöndedir. [[K7 s. 1163]]','Basınç ve kalp hızı izleri şematiktir.')}
 <p>İnen inhibitör uyarıların kesilmesi, lezyon altındaki deri veya viseral organ uyarılarına abartılı otonom yanıt verilmesine yol açar. [[K7 s. 1163]] Sempatik aşırı etkinlik T5 ve üzerindeki kesilerde sık, T10 altındaki yaralanmalarda seyrektir. [[K7 s. 1163]] Anestezi planında T6 üzerindeki kronik lezyonda otonom hiperrefleksi beklenir, hiperkalemi riski de sürer. [[K7 s. 1163–1164]]</p>
 <ul><li><b>Refleksi tanıma.</b> Lezyon altında sempatik boşalım damarları daraltıp arter basıncını yükseltir, üstte baroreseptör aracılı bradikardi ve vazodilatasyon görülür. [[K7 s. 1163]] Kardiyak aritmiler sıktır. [[K7 s. 1163]]</li>
 <li><b>Önleme ve tedavi.</b> Rejyonal anestezi veya derin genel anestezi hiperrefleksiyi önleyebilir. [[K7 s. 1164]] Blok düzeyini belirlemenin güçlüğü, abartılı hipotansiyon ve deformitelere bağlı teknik sorunlar spinal veya epidural uygulamayı güçleştirir. [[K7 s. 1164]] Ağır hipertansiyon pulmoner ödem, miyokart iskemisi ya da serebral kanama yapabilir, hızla tedavi edilmeli ve vazodilatörler hazır bulundurulmalıdır. [[K7 s. 1164]]</li>
@@ -158,7 +158,7 @@ ${kl09bSekil('refleks','Uyarıdan barorefleks yanıta','Lezyonun altında ve üs
 
 <section class="wrap blk ders-sec" id="kl09b-ensefalit"><h2>Ensefalitte serebral perfüzyon</h2>
 <p class="intro">Ensefalit enfeksiyöz veya otoimmün mekanizmalarla ortaya çıkabilir. [[K7 s. 1164]]</p>
-${kl09bSekil('ensefalit','Etiyolojiden anestezi önceliğine','Her iki mekanizmada da olası intrakraniyal basınç artışı ve serebral hipoperfüzyon dikkate alınır. [[K7 s. 1164]]')}
+${kl09bSekil('ensefalit','Etiyolojiden anestezi önceliğine','Her iki mekanizmada da olası intrakraniyal basınç artışı ve serebral hipoperfüzyon dikkate alınır. [[K7 s. 1164]]','Şematik çizim; kafa içi basıncın fizyolojisi için bağlantıdaki derse bakın.')}
 <p>Ensefalitli hastaya, intrakraniyal basıncı artabilecek ve serebral hipoperfüzyon riski taşıyan hastalarda uygulanan bakım verilir. [[K7 s. 1164]] <a href="#/dersler/fizyoloji/49">İntrakraniyal basınç ve kafa travması →</a></p></section>
 
 <section class="wrap blk ders-sec" id="kl09b-p1"><h2>Part I · Çoklu doğru–yanlış</h2><p>Her önermeyi ayrı değerlendirin.</p>

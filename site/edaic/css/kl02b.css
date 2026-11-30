@@ -1,6 +1,6 @@
 .kl02b-tablo { width: 100%; table-layout: fixed; }
 .kl02b-tablo th, .kl02b-tablo td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
-[id^="kl02b-"] .sk-svg { max-width: 550px; }
+[id^="kl02b-"] .sk-svg { max-width: 780px; }
 [id^="kl02b-"] .seg { flex-wrap: wrap; }
 @media (max-width: 560px) {
   [id^="kl02b-"] .sk-svg .sk-t { font-size: 15px; }

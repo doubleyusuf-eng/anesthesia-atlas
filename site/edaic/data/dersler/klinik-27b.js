@@ -30,73 +30,7 @@ VERI.sorular['kl27b-3'] = {
   ],
 };
 
-// Seçenek metinleri etkileşim açılmadan önce de okunabilir.
-const KL27B_SEMA = {
-  mortalite: [
-    ['Sonuç', '1975', 56, '2000', 27, '1975’te her 100 kapanmış davanın 56’sı ölüm veya beyin hasarıyla ilgiliyken 2000’de bu pay 27’ye inmişti. [[K7 s. 2331]]'],
-    ['Mekanizma', 'Solunumsal', '>50', 'Kardiyovasküler', 27, 'İlk yıllarda ölüm veya beyin hasarı davalarının yarıdan fazlasında solunumsal olay vardı. [[K7 s. 2331]] Aynı ağır sonuçlara yol açan olaylar içinde kardiyovasküler nedenlerin payı %27 idi. [[K7 s. 2331–2332]]'],
-    ['Bakım standardı', 'Solunumsal', 64, 'Kardiyovasküler', 28, 'İncelemeciler, ağır hasara solunumsal komplikasyonun katkıda bulunduğu davaların %64’ünde ve başlıca mekanizmanın kardiyovasküler olduğu davaların %28’inde bakımı standart altı buldu. [[K7 s. 2332]]'],
-  ],
-  obstetri: [
-    ['Sürveyans', 'Canlı doğumlar', 'Anne ölümü', '1991–2002 arasında ABD’de gebelikle nedensel ilişkisi bildirilen 5.946 ölümün 86’sının anesteziyle ilişkili olduğu düşünüldü. [[K7 s. 2334]] Kitap bu payı yaklaşık %1,6 olarak verir. [[K7 s. 2334]]'],
-    ['Doğum kayıtları', 'Tüm doğumlar', 'Komplikasyon', 'New York eyaletinde 2002–2005 arasındaki 957.471 doğumun 4.438’inde anesteziye bağlı komplikasyon bildirildi (%0,5). [[K7 s. 2335]]'],
-    ['Kapanmış davalar', 'Dava dosyaları', 'Anne ve bebek', '2009’da bildirilen ASA analizinde 1990–2003 arasındaki 426 dava, 1990 öncesine ait 190 davayla karşılaştırıldı. [[K7 s. 2335]] Daha sonraki dönemde anne veya fetüs ölümüyle ilgili davaların payı azaldı, maternal sinir hasarı davalarının sayısı arttı. [[K7 s. 2335]]'],
-  ],
-  bolgesel: [
-    ['Geçici hasar', 'Periferik blok', 'Geçici hasar · %56', 'İncelenen 6.894 davanın 159’u periferik sinir bloğuyla ilgiliydi. [[K7 s. 2336]] Bu alt grubun %56’sında yaralanma geçiciydi. [[K7 s. 2336]]'],
-    ['Kalıcı hasar', 'Periferik blok', 'Kalıcı hasar · %36', 'Periferik sinir bloğu davalarının %36’sında kalıcı hasar vardı ve sinir hasarı en sık brakiyal pleksusta görülmüştü. [[K7 s. 2336]]'],
-    ['Ölüm', 'Periferik blok', 'Ölüm · %8', 'Periferik blokla ilgili davaların %8’i ölümle sonuçlanan olaylara ilişkindi. [[K7 s. 2336]] Retrobulber blok sonrası göz yaralanmasının yanı sıra kardiyak arrest de davaya konu oldu. [[K7 s. 2336]]'],
-  ],
-  cocuk: [
-    ['Solunumsal olay', '1970’ler', 51, '1990–2000', 23, 'Solunumsal olayların pediatrik davalardaki payı 1970’lerde %51 iken 1990–2000 döneminde %23’e indi. [[K7 s. 2337]]'],
-    ['İzlemle önlenebilirlik', '1970’ler', 63, '1990’lar', 16, 'İncelemecilerin daha iyi monitörizasyonla önlenebileceğini düşündüğü olayların payı, 1970’lerdeki %63’ten 1990’larda %16’ya düştü. [[K7 s. 2337]]'],
-    ['İlaçla ilişkili arrest', '1994–1997', 37, '1998–2004', 18, 'Perioperatif arrest kayıtlarında ilaçla ilişkili kabul edilen olayların payı, 1994–1997 döneminde %37 iken 1998–2004 döneminde %18 oldu. [[K7 s. 2338]] Burada payda bildirilen arrestlerdir. [[K7 s. 2338]]'],
-  ],
-  bakim: [
-    ['Sedasyon', 'Aşırı sedasyon', 'Hipoventilasyon', 'Ameliyathane dışı uygulamalarda aşırı sedasyon ve yetersiz ventilasyon hastayı tehlikeye sokar. [[K7 s. 2339]] Monitörize anestezi bakımı (MAC) davaları ayrıca incelendiğinde aşırı sedasyon ve solunum arresti sık nedenlerdi. [[K7 s. 2339]]'],
-    ['Yangın', 'Oksijen ve örtüler', 'Koter ve yanıcı sıvı', 'Ek oksijen, ameliyat örtüleri, birikmiş yanıcı antiseptik solüsyon ve koter bir araya geldiğinde cerrahi yangın çıkabilir. [[K7 s. 2339]] MAC dosyalarında yangına bağlı yanıklar da vardı. [[K7 s. 2339]]'],
-  ],
-  ekipman: [
-    ['Hazırlık', 'İş istasyonu', 'Kullanmadan denetle', 'Zorunlu preoperatif anestezi iş istasyonu kontrolünde fark edilen arızaların çoğunda hastaya verilecek zarar azaltılabilir ya da önlenebilir. [[K7 s. 2340]]'],
-    ['İlaç seçimi', 'Mevcut hasta', 'Ampul ve enjektör', 'Çalışma alanında yalnız o hastaya gereken ampul ve enjektörleri bulundurun. [[K7 s. 2341]] Her ilacı her kullanımda aynı yöntemle aynı konsantrasyona seyreltin, açıkça etiketleyin. [[K7 s. 2341]]'],
-    ['İzlem', 'Tekrarlanan tarama', 'Hasta, saha, monitör', 'Anestezi boyunca hastayı, monitörleri ve cerrahi alanı düzenli bir sırayla yeniden değerlendirin. [[K7 s. 2341]] Bası veya gerilmeyi fark etmek için pozisyonu da sık kontrol edin. [[K7 s. 2341]]'],
-    ['Devir', 'Bakım devri', 'Standart süreç', '2018 tarihli retrospektif kohortta ameliyat sırasında bakımın devredildiği olgularda postoperatif istenmeyen olaylar daha sıktı. [[K7 s. 2341]] Devirlerin sayısını azaltmak ve gereken devirleri standartlaştırmak önerilir. [[K7 s. 2341]]'],
-  ],
-  perforasyon: [
-    ['Girişim öyküsü', 'Tekrarlanan girişimler', 'Mediastiniti düşün', 'Birden çok başarısız hava yolu girişiminin ardından mediastinit olasılığını akılda tutmak gerekir. [[K7 s. 2333]] Hasarı sınırlamak için en elverişli zaman, erken müdahale edilebilen dönemdir. [[K7 s. 2333]]'],
-    ['İlk yakınmalar', 'Boğaz ve boyun ağrısı', 'Öksürük', 'Perforasyonun ilk yakınmaları boğaz ağrısı, boyun ağrısı veya öksürük olabilir. [[K7 s. 2342]] Girişim bitiminde belirgin bir bulgunun olmaması, daha sonra belirtilerin ortaya çıkmasını dışlamaz. [[K7 s. 2342]]'],
-    ['Gecikmiş bulgular', 'Ateş, disfaji, dispne', 'Mediastinit, apse, pnömoni', 'Başlangıç yakınmalarına ateş, yutma güçlüğü ve nefes darlığının eklenmesi mediastinit, apse veya pnömoni gelişimine eşlik edebilir. [[K7 s. 2342]] Subkutan amfizem ve pnömotoraks da gecikmeli ortaya çıkabilir. [[K7 s. 2342]]'],
-  ],
-  temas: [
-    ['Pron', 'Göz', 'Kornea ve retina', 'Pron hastada göz kapaklarının bantlanması veya gözün kayganlaştırılması kornea abrazyonuna karşı önlemdir. [[K7 s. 2346]] Retina iskemisini önlemek için ayrıca göz küresine dış bası olup olmadığını kontrol edin. [[K7 s. 2346]]'],
-    ['Litotomi', 'Bacak', 'Fibula ve kompartman', 'Litotomide fibulanın üst dış yüzüne sürekli bası ortak peroneal siniri tehlikeye sokar. [[K7 s. 2346]] Aynı pozisyonda ekstremite kompartman sendromunu önlemek için hem dış basıyı hem de perfüzyon basıncını değerlendirin. [[K7 s. 2346]]'],
-    ['Lateral dekübitus', 'Omuz ve bacak', 'Pleksus ve peroneal sinir', 'Göğüs rulosunun yerini değerlendirirken alttaki omuzun yatak basısından kurtulduğunu ve rulonun aksillaya doğrudan basmadığını kontrol edin. [[K7 s. 2344]] Bacakta ise fibula çevresindeki yüzeyel siniri sürekli basıdan koruyun. [[K7 s. 2346]]'],
-    ['Oturur', 'Göz ve venler', 'Retina ve hava embolisi', 'Oturur pozisyonda göz küresine basıdan kaçınılması retina iskemisine karşı önlemdir. [[K7 s. 2346]] Aynı pozisyonda venöz hava embolisini önlemek için venöz basıncı yeterli tutmak ve açık venleri bağlamak gerekir. [[K7 s. 2346]]'],
-  ],
-  noropati: [
-    ['Yakınma', 'Duyu veya motor kayıp', 'Muayeneyi kaydet', 'Ameliyat sonrası duyu veya hareket kusurunda her iki işlevi de değerlendirin ve kaydedin. [[K7 s. 2344]] Hastaya bu durumun genellikle geçici olduğunu açıklayın. [[K7 s. 2344]]'],
-    ['Süre', 'Belirti >24 saat', 'Uzmana yönlendir', 'Yakınma 24 saati aşarsa perioperatif sinir hasarını bilen bir nörolog, fizik tedavi ve rehabilitasyon uzmanı veya el cerrahından değerlendirme isteyin. [[K7 s. 2344]]'],
-    ['İnceleme', 'İletim çalışması ve EMG', 'Akut mu, kronik mi?', 'Sinir iletim çalışmaları ve elektromiyografi hasarın yeni mi kronik mi olduğunu belgelemeye yardımcı olabilir. [[K7 s. 2344–2345]] Kronik denervasyonda fibrilasyonlar görülür, akut hasarın ilk günlerinde bunlar beklenmez. [[K7 s. 2345]]'],
-  ],
-};
-const KL27B_RESIM = {
-  juguler: {resim:'img/klinik/27b-juguler.webp', boy:683, ad:'Juguler ven ve karotis kesiti', noktalar:[
-    {x:263,y:393,ad:'İnternal juguler ven',metin:'Santral venöz girişimde hedefin internal juguler ven olduğunu doğrulamak için ultrason dahil birden fazla yöntem kullanılmalıdır. [[K7 s. 2333]]'},
-    {x:484,y:387,ad:'Ven içindeki kateter',metin:'Küçük halka, juguler ven içindeki kateterin kesitidir. [[K7 s. 2333]]'},
-    {x:766,y:427,ad:'Karotis arteri',metin:'Santral venöz erişim dosyalarında karotis ponksiyonu yaralanma nedenleri arasındadır. [[K7 s. 2333]] Karotise yanlışlıkla kanül yerleştirilmesiyle ilgili dosyalarda inme ve beyin hasarı bildirilmiştir. [[K7 s. 2333]]'},
-  ]},
-  cihaz: {resim:'img/klinik/27b-cihaz.webp', boy:512, ad:'Hava yolu araçları', noktalar:[
-    {x:478,y:227,ad:'Endotrakeal tüp',metin:'Trakeaya yerleştirilen tüpün aşırı hareketi trakea yaralanmasının olası mekanizmalarındandır. [[K7 s. 2342]] Girişimin kolay görünmesi hasarı dışlamaz. [[K7 s. 2342]]'},
-    {x:844,y:151,ad:'Trakeal tüp kafı',metin:'Kafın gereğinden fazla şişirilmesi basınç nekrozu üzerinden trakeaya zarar verebilir. [[K7 s. 2342]]'},
-    {x:819,y:405,ad:'Laringeal maske',metin:'Laringeal maske yerleştirilmesi de hava yolunu yaralayabilen günlük girişimler arasındadır. [[K7 s. 2342]] Girişim sonrası yutma güçlüğü hem kendini sınırlayan hem de daha ciddi bir yaralanmanın belirtisi olabilir. [[K7 s. 2342]]'},
-  ]},
-  pozisyon: {resim:'img/klinik/27b-pozisyon.webp', boy:525, ad:'Lateral dekübitusta göğüs desteği', noktalar:[
-    {x:515,y:407,ad:'Göğüs rulosu',metin:'Rulo aksillanın kaudalinde, göğüs kafesinin altında durmalıdır. [[K7 s. 2344]] Doğrudan aksillaya yerleştirmek brakiyal pleksusa bası yapabilir. [[K7 s. 2344]]'},
-    {x:313,y:370,ad:'Altta kalan omuz',metin:'Destek, yatağın alttaki omuza yaptığı basıyı giderecek büyüklükte seçilir. [[K7 s. 2344]] Örtüler yerleştirilmeden önce son pozisyon kontrol edilir. [[K7 s. 2344]]'},
-    {x:235,y:233,ad:'Baş ve boyun',metin:'Çoğu hastada baş ve boyun nötr konumda tutulmalıdır. [[K7 s. 2344]] Boyun, omuz veya aksillada gerilme ve doğrudan bası brakiyal pleksus açısından önemlidir. [[K7 s. 2346]]'},
-  ]},
-};
-const kl27bSekil = (ad, baslik, metin) => `<figure class="viz kl27b-viz"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl27b_${ad}">${(KL27B_SEMA[ad] || []).map(row => '<p>'+row[row.length-1]+'</p>').join('') || KL27B_RESIM[ad].noktalar.map(n => '<p><b>'+n.ad+'.</b> '+n.metin+'</p>').join('')}</div><figcaption class="viz-cap" aria-live="polite">${metin}</figcaption></figure>`;
+const kl27bSekil = (ad, baslik, metin, foot = '') => `<figure class="viz kl27b-viz"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl27b_${ad}"></div><figcaption class="viz-cap" aria-live="polite">${metin}</figcaption>${foot ? `<p class="viz-foot">${foot}</p>` : ''}</figure>`;
 const kl27bNav = [
   ['olum','Ölüm ve beyin hasarı'], ['damar','Kanülasyon'], ['anne','Obstetri'], ['blok','Bölgesel anestezi'],
   ['pediatri','Çocuk'], ['mac','Ameliyathane dışı'], ['hata','Ekipman ve insan hatası'], ['hava','Hava yolu'],
@@ -110,7 +44,7 @@ SAYFALAR['dersler/klinik/27b'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${kl27bNav.map(([id,ad]) => '<button type="button" data-scroll="kl27b-'+id+'">'+ad+'</button>').join('')}</nav>
 <section class="wrap blk ders-sec" id="kl27b-olum"><h2>Ölüm ve beyin hasarı davalarında ne değişti?</h2>
 <p class="intro">1975–2000 arasında incelenen 6.750 kapanmış davanın 2.613’ü beyin hasarı veya ölümle ilgiliydi ve bu sonuçların tüm davalar içindeki payı zamanla azaldı. [[K7 s. 2331]]</p>
-${kl27bSekil('mortalite','Önce paydayı seçin','Her karşılaştırmada çubuklar seçilen dava grubunun yüzdesini gösterir. [[K7 s. 2331–2332]]')}
+${kl27bSekil('mortalite','Ağır sonuç payı: eğilim, mekanizma, bakım','Görünüm seçin: yıllara göre pay, mekanizma ya da standart altı bakım. [[K7 s. 2331–2332]]','1975 ve 2000 değerleri kitaptandır; aradaki çizgi yalnız eğilimi gösterir. [[K7 s. 2331]]')}
 <p>Ölüm ve kalıcı beyin hasarı eğilimi, davanın kapanış yılına göre değil hasarın meydana geldiği yıla göre incelendi. [[K7 s. 2333]] Geriye dönük veri toplama 1985’te başladı ve şekilde Aralık 2003’e kadar toplanan veriler kullanıldı. [[K7 s. 2333]]</p>
 <ul><li><b>Solunumsal mekanizma.</b> Zor hava yolu, özofagus entübasyonu ve beklenmedik ekstübasyon ağır sonuçlarla ilişkiliydi. [[K7 s. 2332]] Bakımın yetersiz bulunduğu dosyalarda özellikle özofagus entübasyonu, erken ekstübasyon ve yetersiz ventilasyon öne çıktı. [[K7 s. 2332]]</li>
 <li><b>Kardiyovasküler mekanizma.</b> Genellikle birden fazla etken birlikte rol oynadı. [[K7 s. 2332]] 1980’lerin sonuna gelindiğinde solunumsal ve kardiyovasküler olayların ağır beyin hasarı veya ölüme katkı payları benzerdi. [[K7 s. 2332]]</li>
@@ -130,11 +64,12 @@ ${kl27bSekil('juguler','Boyun kesitinde hedefi ve komşu arteri bulun','İnterna
 <details><summary>İntravenöz kateterle ilişkili 127 dosyada bildirilen sonuçlar</summary><ul>
 <li>Deri kaybı veya nekroz %28, şişlik/inflamasyon/enfeksiyon %17, sinir hasarı %17. [[K7 s. 2334]]</li>
 <li>Fasyotomi skarı %16, hava embolisi %8, infiltrasyon tedavisine bağlı yanık %3. [[K7 s. 2334]]</li>
-<li>Diğer sonuçlar ve temelsiz talepler ayrı ayrı %6. [[K7 s. 2334]]</li></ul></details></section>
+<li>Diğer sonuçlar ve temelsiz talepler ayrı ayrı %6. [[K7 s. 2334]]</li></ul></details>
+${kl27bSekil('iv','İntravenöz kateter dosyalarında sonuçlar','Çubuklar 127 dosyadaki sonuçların payıdır. [[K7 s. 2334]]')}</section>
 
 <section class="wrap blk ders-sec" id="kl27b-anne"><h2>Obstetride hangi sonuç ölçülüyor?</h2>
 <p class="intro">Anne ölümlerinin sürveyansı, doğum sırasındaki komplikasyon kayıtları ve sonuçlanmış davalar obstetrik anestezinin farklı sonuçlarını gösterir. [[K7 s. 2334–2335]]</p>
-${kl27bSekil('obstetri','Veri kaynağından ölçülen sonuca','Üç kayıtta hasta grubu ve ölçülen sonuç değişir. [[K7 s. 2334–2335]]')}
+${kl27bSekil('obstetri','Veri kaynağından ölçülen sonuca','Kaynak seçin: her kayıtta payda ve ölçülen sonuç değişir. [[K7 s. 2334–2335]]')}
 <p>ABD’de anesteziyle ilişkili anne ölümü, 1979–1990’da milyon canlı doğumda 2,9 iken 1991–2002’de 1,2 olarak bildirildi. [[K7 s. 2334–2335]] Genel anestezinin daha seyrek kullanılması, epidural bupivakain dozlarının azalması, hava yolu protokol ve cihazlarının gelişmesi bu düşüşe katkıda bulunmuş olabilir. [[K7 s. 2335]] Epidural kateterden tek bolus yerine dozun bölünerek verilmesinin yaygınlaşması da olası açıklamalar arasındadır. [[K7 s. 2335]]</p>
 <ul><li><b>Doğumda komplikasyon.</b> New York çalışmasında sezaryen geçirenlerde, kırsalda yaşayanlarda ve ek hastalığı olanlarda komplikasyon daha sık bildirildi. [[K7 s. 2335]] İlk sırada dural ponksiyon sonrası baş ağrısı gibi nöroaksiyel komplikasyonlar, ardından aspirasyon ve kardiyak olaylar gibi sistemik sorunlar vardı. [[K7 s. 2335]] Doz uygulama hataları ve istemsiz doz aşımı da bildirildi. [[K7 s. 2335]]</li>
 <li><b>Yenidoğanın sonucu.</b> Anestezinin katkısı olduğu düşünülen olgularda gecikme, iletişim eksikliği ve yetersiz bakım kötü sonuçla ilişkilendirildi. [[K7 s. 2335]] Acil sezaryende nöroaksiyel bloğu sağlamak için girişimleri uzatmak fetüse zarar verebilir. [[K7 s. 2335]] Doğumun aciliyeti konusunda obstetrisyen ve anestezist arasındaki iletişim eksikliğinin yenidoğan ölümü ve beyin hasarına katkıda bulunduğu düşünüldü. [[K7 s. 2335]]</li>
@@ -163,12 +98,12 @@ ${kl27bSekil('cocuk','Hangi olayın payı azaldı?','İlk iki görünüm dava do
 
 <section class="wrap blk ders-sec" id="kl27b-mac"><h2>Ameliyathane dışında ve monitörize bakımda risk</h2>
 <p class="intro">Ameliyathane dışı anestezi davalarının %54’ü ölümle ilgiliydi; ameliyathane içindeki davalarda bu oran %29’du. [[K7 s. 2339]]</p>
-${kl27bSekil('bakim','Sedasyon ve yangın dosyalarını ayırın','Monitörize bakım sırasında solunum arresti de cerrahi yangına bağlı yanık da davaya yol açmıştır. [[K7 s. 2339]]')}
+${kl27bSekil('bakim','Uzak yer, sedasyon ve yangın','Monitörize bakım sırasında solunum arresti de cerrahi yangına bağlı yanık da davaya yol açmıştır. [[K7 s. 2339]]')}
 <p>Ameliyathane dışı davaların en sık geldiği yerler endoskopi ünitesi ve kardiyak kateterizasyon laboratuvarıydı. [[K7 s. 2339]] Bu dosyalarda en sık kullanılan teknik monitörize anestezi bakımıydı ve yaralanmaların büyük çoğunluğundan solunumsal olaylar sorumluydu. [[K7 s. 2339]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl27b-hata"><h2>Ekipman, ilaç ve insan hatası</h2>
 <p class="intro">Gaz sunum sistemlerine ilişkin 72 davada ekipmanın yanlış kullanımı teknik arızadan üç kat sıktı ve ağır yaralanmayla ilişkiliydi. [[K7 s. 2340]]</p>
-${kl27bSekil('ekipman','Hata zincirini hangi aşamada kesebilirsiniz?','İş istasyonunun kontrolünden bakımın devrine kadar her aşamada farklı bir hata kaynağı vardır. [[K7 s. 2340–2341]]')}
+${kl27bSekil('ekipman','Hata zincirini hangi aşamada kesebilirsiniz?','Bir savunma katmanı seçin: zincir o katmanda durur. [[K7 s. 2340–2341]]','Katman görünümü şematiktir; katmanlar kitabın önleme önerileridir. [[K7 s. 2340–2341]]')}
 <p>Gaz sunumu davaları zaman içinde azalarak 2000’li yıllarda tüm davaların yalnız %1’ini oluşturdu. [[K7 s. 2340]] Ölümle sonuçlanan birçok olayda rastlantısal koşullar, hatalı kararlar ve teknik hatalar art arda gelerek bir kaza zinciri oluşturur. [[K7 s. 2340]] Fiksasyon hatasında kişi daha az önemli bir soruna veya yanlış bir çözüme odaklanırken asıl kritik sorunu gözden kaçırır. [[K7 s. 2340]]</p>
 <h3>Hangi koşullar hata olasılığını artırır?</h3><ul>
 <li><b>Hazırlık eksikliği.</b> Cihaz kontrolünün veya ameliyat öncesi değerlendirmenin atlanması, acele, dikkatsizlik ve işi yetiştirme baskısı. [[K7 s. 2341]]</li>
@@ -186,12 +121,16 @@ ${kl27bSekil('cihaz','Tüp, kaf ve laringeal maskeyi ayırt edin','Endotrakeal t
 <li><b>Ön değerlendirme.</b> Trakeal entübasyon, dişlerin önceden kötü durumda olması ve zor hava yolu özellikleri diş travması riskini artırır. [[K7 s. 2342]] Boyun hareket kısıtlılığı, geçirilmiş baş-boyun cerrahisi, kraniyofasiyal anomali ve zor entübasyon öyküsü sorgulanır. [[K7 s. 2342]] Dişlerin ve yapılmış diş tedavilerinin durumu belgelenmeli, ASA zor hava yolu algoritması her anestezi alanında hemen erişilebilir olmalıdır. [[K7 s. 2342]]</li>
 <li><b>Larenks ve trakea.</b> Vokal kord paralizisi, granülom ve aritenoid çıkığı larenks yaralanmaları arasındadır. [[K7 s. 2342]] Trakea yaralanmalarının çoğu acil cerrahi trakeotomiyle, az bir kısmı entübasyonla ilişkiliydi; bazı entübasyonlar kolay ve olağan görünmüştü. [[K7 s. 2342]] Tüpün trakeada aşırı hareketi ve kafın aşırı şişirilmesiyle gelişen basınç nekrozu olası mekanizmalardır. [[K7 s. 2342]]</li>
 <li><b>Farinks ve özofagus.</b> Zor entübasyon, 60 yaş üzeri ve kadın cinsiyet faringoözofageal perforasyonla ilişkilidir. [[K7 s. 2342]] Trakea perforasyonunda olduğu gibi belirti ve bulgular gecikebilir. [[K7 s. 2342]] Boğaz veya boyun ağrısı ve öksürüğü, mediastinit, apse ya da pnömoni geliştikçe ateş, disfaji ve dispne izleyebilir. [[K7 s. 2342]]</li></ul>
-${kl27bSekil('perforasyon','Girişimden sonra bulguların seyrini izleyin','Perforasyonda belirtiler gecikebilir. [[K7 s. 2342]]')}
+${kl27bSekil('perforasyon','Girişimden sonra bulguların seyrini izleyin','Evre seçin: belirtiler gecikebilir. [[K7 s. 2342]]','Aksiyel kesit ve zaman çizgisi şematiktir. [[K7 s. 2342]]')}
 <p>Gecikmiş subkutan amfizem veya pnömotoraks, beklenmeyen ateş ve sepsis özofagus perforasyonunu düşündürür. [[K7 s. 2342]] İncelenen 13 hastanın 5’inde perforasyon ölüme katkıda bulunmuş, başka bildirimlerde mortalite %50’ye kadar çıkmıştır. [[K7 s. 2342]] Trakea veya özofagus rüptürü ciddi davalara yol açar; tekrarlanan başarısız hava yolu girişimlerinden sonra mediastiniti erken düşünmek hasarı sınırlamak için en iyi fırsattır. [[K7 s. 2333]] Erken tanı ve tedavi daha iyi sonuçla ilişkilidir. [[K7 s. 2342]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl27b-sinir"><h2>Ulnar nöropati ve gecikmiş yakınma</h2>
 <p class="intro">Periferik sinirler arasında en sık ulnar sinir yaralanır; ilk belirtiler sıklıkla cerrahiden 24 saatten daha sonra fark edilir. [[K7 s. 2343]]</p>
-${kl27bSekil('noropati','Yeni yakınmadan uzman değerlendirmesine','Belirtinin süresi ve duyu-motor muayene, ameliyat sonrası değerlendirmeye yön verir. [[K7 s. 2344–2345]]')}
+<h3>Ameliyat sonrası yakınma nasıl değerlendirilir?</h3><ul>
+<li><b>Yakınma.</b> Ameliyat sonrası duyu veya hareket kusurunda her iki işlevi de değerlendirin ve kaydedin. [[K7 s. 2344]] Hastaya bu durumun genellikle geçici olduğunu açıklayın. [[K7 s. 2344]]</li>
+<li><b>Belirti 24 saati aşarsa.</b> Perioperatif sinir hasarını bilen bir nörolog, fizik tedavi ve rehabilitasyon uzmanı veya el cerrahından değerlendirme isteyin. [[K7 s. 2344]]</li>
+<li><b>İletim çalışması ve EMG.</b> Hasarın yeni mi kronik mi olduğunu belgelemeye yardımcı olabilir. [[K7 s. 2344–2345]] Kronik denervasyonda fibrilasyonlar görülür, akut hasarın ilk günlerinde bunlar beklenmez. [[K7 s. 2345]]</li></ul>
+${kl27bSekil('noropati','Kübital tünelde ulnar sinir','Önkolu çevirin: pronasyonda tünel kol tahtasına bakar, supinasyonda basıdan uzaklaşır. [[K7 s. 2343]]','Dirsek kesiti şematiktir. [[K7 s. 2343]]')}
 <p>Bir milyondan fazla hastanın geriye dönük incelemesinde üç aydan uzun süren ulnar nöropati yaklaşık 2.700 hastada bir görüldü. [[K7 s. 2343]] Erkek cinsiyet, 14 günden uzun yatış, çok zayıf veya obez vücut yapısı riskle ilişkiliydi. [[K7 s. 2343]] Hastaların yarısından fazlası bir yıl içinde duyu ve motor işlevlerini tamamen geri kazandı. [[K7 s. 2343]]</p>
 <ul><li><b>Teknik.</b> Anestezi tekniği risk etkeni olarak saptanmadı; olguların %25’i monitörize bakım veya alt ekstremiteye yönelik rejyonal anestezi almıştı. [[K7 s. 2343]]</li>
 <li><b>Dirsek.</b> Önkol pronasyondayken ulnar sinir kübital tünelde dış basıya uğrayabilir; supinasyon bu basıyı önler. [[K7 s. 2343]] Dirseğe ek ped konduğu belgelenen çok sayıda hastada da ulnar nöropati bildirilmiştir. [[K7 s. 2343]]</li>
@@ -206,7 +145,7 @@ ${kl27bSekil('pozisyon','Yan yatan hastada göğüs rulosunun yeri','Lateral dek
 <li><b>Örtmeden önce.</b> Son pozisyonu kontrol edin, çoğu durumda baş ve boynu nötr tutun. [[K7 s. 2344]] Eklemleri son fleksiyon veya ekstansiyon derecesine zorlamayın. [[K7 s. 2345]] Olanaklıysa dik Trendelenburg’dan ve bu pozisyonda kullanılan omuz desteklerinden kaçının. [[K7 s. 2344]] Omuz abdüksiyonunu ve dış rotasyonunu sınırlayın, kolu 90°’den fazla açmayın. [[K7 s. 2344]]</li>
 <li><b>Temas noktaları.</b> Sinirlerin, kemik çıkıntılarının, masa ve eklentileriyle temas edebilecek bölgelerin altını yastıklayın. [[K7 s. 2344–2345]] Diz, ayak bileği ve topuğa sürekli dış bası olmamalıdır. [[K7 s. 2344]] Pozisyon ve kullanılan pedler kayda geçirilmelidir. [[K7 s. 2344]]</li>
 <li><b>Yeniden pozisyon verirken.</b> Monitörlerin bağlantısı sıkça geçici olarak ayrılır; bu sırada hemodinamik bozulma veya hipoventilasyon fark edilmeyebilir. [[K7 s. 2345]]</li></ul>
-${kl27bSekil('temas','Pozisyonu seçip riskli temas bölgesini bulun','Kontrol edilecek sinir, organ veya dolaşım riski pozisyona göre değişir. [[K7 s. 2344–2346]]')}
+${kl27bSekil('temas','Basıya açık üç yapı','Yapı seçin: fibula başındaki sinir, kapalı kompartman ve göz küresi. [[K7 s. 2346]]','Kesitler ve basınç göstergesi şematiktir. Oturur pozisyonda venöz hava embolisini önlemek için venöz basıncı yeterli tutmak ve açık venleri bağlamak gerekir. [[K7 s. 2346]]')}
 <h3>Pozisyona göre komplikasyon ve korunma</h3>
 <div class="kl27b-tablo"><table><thead><tr><th scope="col">Risk ve pozisyon</th><th scope="col">Kontrol edilecek nokta</th></tr></thead><tbody>
 <tr><th scope="row">Venöz hava embolisi · oturur, pron, ters Trendelenburg</th><td>Yeterli venöz basıncı koruyun, açık venleri bağlayın. [[K7 s. 2346]]</td></tr>
