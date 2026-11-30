@@ -32,8 +32,8 @@ VERI.sorular['far10c-3'] = {
 
 (function () {
   const nav = [['cox','COX ve seçicilik'], ['risk','Klinik risk'], ['aspirin','Aspirin'], ['parasetamol','Parasetamol'], ['p1','Part I'], ['p2','Part II'], ['ozet','Özet']];
-  function sekil(id, baslik, sayfa) {
-    return '<div class="viz"><div class="viz-head"><h3>' + baslik + '</h3></div><div data-viz="a10c_' + id + '"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. ' + sayfa + ']]</p></div>';
+  function sekil(id, baslik, sayfa, ekKaynak = '') {
+    return '<div class="viz"><div class="viz-head"><h3>' + baslik + '</h3></div><div data-viz="a10c_' + id + '"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. ' + sayfa + ']]' + ekKaynak + '</p></div>';
   }
   // Her ilacın kinetik ve klinik satırları aynı kayıttan okunur.
   const ilaclar = [
@@ -149,7 +149,7 @@ ${sekil('solunum','Artan CO₂ yüküne verilen yanıt yaşla nasıl değişir?'
 <section class="wrap blk ders-sec" id="a10c-parasetamol">
 <h2>Parasetamol: konjugasyondan karaciğer hasarına</h2>
 <p class="intro">Parasetamolün küçük bir bölümü çok toksik bir metabolite dönüşür, bu metabolitin akıbetini karaciğerin glutatyon rezervi belirler. [[K3 s. 160]]</p>
-${sekil('glutatyon','Doz veya tedavi değişince metabolite ne olur?','160')}
+${sekil('glutatyon','Doz veya tedavi değişince metabolite ne olur?','160',' Parasetamolün yapısı [[K3 s. 158]].')}
 <p>Şekildeki toksik ürün N-asetil-p-amino-benzokinon imindir. [[K3 s. 160]] Karaciğer normalde parasetamolün çoğunu glukuronidle, kalan bir bölümünü sülfat ve sisteinle konjuge eder. [[K3 s. 160]] Konjugatlar idrarla aktif olarak atılır, ilacın yalnız küçük bir kısmı değişmeden çıkar. [[K3 s. 160]]</p>
 <div class="cols"><div class="card"><h3>Etki ve kinetik</h3><ul>
 <li>İn vitro COX etkisi yok denecek kadar azdır, ancak orta derecedeki analjezik ve antipiretik etkileri nedeniyle kitap parasetamolü NSAİİ sınıfına alır. [[K3 s. 159]]</li>

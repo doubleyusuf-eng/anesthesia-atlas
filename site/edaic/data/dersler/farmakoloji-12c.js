@@ -101,7 +101,7 @@ ${tablo('İlaçlarla etkileşim', ['Etken','Blok','Mekanizma'], [
 <section class="wrap blk ders-sec" id="a12c-yikim">
 <h2>Atrakuryum ve sisatrakuryum nasıl parçalanır?</h2>
 <p class="intro">Atrakuryum iki yolla parçalanır, sisatrakuryumda ise başlıca yol Hofmann eliminasyonudur. [[K3 s. 197]]</p>
-<div class="viz"><div class="viz-head"><h3>Ana ilacı ve yıkım ürünlerini izleyin</h3></div><div data-viz="a12c_yikim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Oklar seçilen ilacın parçalanma yolunu gösterir. [[K3 s. 197]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Ana ilacı ve yıkım ürünlerini izleyin</h3></div><div data-viz="a12c_yikim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim seçilen yolda değişen bağa odaklanır. [[K3 s. 197]]</p></div>
 <p>Esterazın devreye girdiği basamağa dikkat edin. Sisatrakuryum plazma esterazlarıyla doğrudan hidrolize uğramaz, ancak Hofmann yolunda oluşan akrilat bu enzimlere substrattır. [[K3 s. 197]]</p>
 <article class="card a12c-kart"><h3>Atrakuryum</h3><ul class="a12c-liste">
 <li><b>Yapı ve sunum.</b> Dört kiral merkezi vardır ve preparat 10 stereoizomer içerir. [[K3 s. 196]] Renksiz 10 mg/ml çözelti, 2,5, 5 ve 25 ml flakonlarda sunulur ve 4 °C’de saklanır. [[K3 s. 196]] 0,5 mg/kg ile entübasyon koşulları 90–120 saniyede sağlanır. [[K3 s. 196]]</li>
@@ -118,7 +118,8 @@ ${tablo('İlaçlarla etkileşim', ['Etken','Blok','Mekanizma'], [
 <section class="wrap blk ders-sec" id="a12c-miva">
 <h2>Mivakuryumun etkisi ne zaman uzar?</h2>
 <p class="intro">Atrakuryuma benzeyen bu benzilizokinolinyum esteri kısa etkilidir, ancak üç stereoizomeri aynı hızda metabolize olmaz. [[K3 s. 198–199]]</p>
-<div class="viz"><div class="viz-head"><h3>Karışımdan bir izomer seçin</h3></div><div data-viz="a12c_izomer"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Çubuk uzunluğu izomerin karışımdaki yüzdesini gösterir. [[K3 s. 198]]</p></div>
+<ul class="a12c-liste"><li>Sis-trans · %36 [[K3 s. 198]]</li><li>Trans-trans · %58 [[K3 s. 198]]</li><li>Sis-sis · %6 [[K3 s. 198]]</li></ul>
+<div class="viz"><div class="viz-head"><h3>Hangi izomerin yarıya inmesi daha uzun sürer?</h3></div><div data-viz="a12c_izomer"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Eğri, sabit yarı ömür varsayımıyla çizilmiş bağıl modeldir. Kitap yalnız sis-sis için “diğer ikisinin 10 katı” der. Sis-trans ve trans-trans aynı eğriyle gösterilir. Nokta yarı ömrü gösterir. [[K3 s. 198]]</p></div>
 <p>Karışımın çoğunu oluşturan sis-trans ve trans-trans izomerlerini plazma kolinesterazı parçalar. [[K3 s. 198–199]] Genetik olarak düşük enzim düzeylerinde blok uzar. [[K3 s. 199]] Son dönem karaciğer hastalığında da başlıca enzim aktivitesinin azalması nedeniyle etki belirgin biçimde uzar. [[K3 s. 199]]</p>
 <ul class="a12c-liste">
 <li><b>Sunum ve saklama.</b> Asidik sulu çözelti (pH 3,5–5,0) 2 mg/ml içerir ve 5 veya 10 ml ampullerde sunulur. [[K3 s. 198]] 25 °C’nin altında raf ömrü 18 aydır. [[K3 s. 198]]</li>

@@ -61,7 +61,7 @@ SAYFALAR['dersler/farmakoloji/12b'] = {
 <section class="wrap blk ders-sec" id="a12b-etki">
 <h2>Potasyum çıkışı ve diğer sistemik etkiler</h2>
 <p class="intro">Depolarizasyon K⁺’u hücre dışına taşır. [[K3 s. 188]] Sağlıklı kişideki küçük serum K⁺ artışı, yaygın yanıkta veya nöromüsküler hastalıkta kardiyak arreste yol açabilecek ani bir salınıma dönüşebilir. [[K3 s. 188]]</p>
-<div class="viz"><div class="viz-head"><h3>Hangi durumda K⁺ yanıtı değişir?</h3></div><div data-viz="a12b_potasyum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Ok, K⁺ çıkış yönünü gösterir. [[K3 s. 188]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Hangi durumda K⁺ yanıtı değişir?</h3></div><div data-viz="a12b_potasyum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Oklar K⁺ çıkışını gösterir. Reseptör ve iyon sayıları şematiktir. [[K3 s. 188]]</p></div>
 <p>Kas yüzeyinde çoğalan kavşak dışı ACh reseptörleri erişkin ε yerine fetal γ alt birimini taşır. [[K3 s. 188]] Uyarıldıklarında dolaşıma K⁺ salarlar. [[K3 s. 188]]</p>
 <ul class="ozet">
 <li><b>Riskin zamanı.</b> Yanık &gt; %10 ise risk yaralanmadan yaklaşık 24 saat sonra başlar, 18 aya kadar sürebilir. [[K3 s. 188]] Paraplejide özellikle ilk 6 ay risklidir. [[K3 s. 188]] İlerleyici kas hastalığında risk sürer ve tutulan kas miktarıyla artar. [[K3 s. 188]] Travmaya bağlı immobilite de benzer mekanizmayla risk taşır. [[K3 s. 188]]</li>
@@ -75,7 +75,7 @@ SAYFALAR['dersler/farmakoloji/12b'] = {
 <section class="wrap blk ders-sec" id="a12b-mh">
 <h2>Malign hipertermi: rijiditeden ısı üretimine</h2>
 <p class="intro">Malign hipertermide (MH) anormal RYR1 kanalından aşırı Ca²⁺ geçişi yaygın kas rijiditesine yol açar. [[K3 s. 189]]</p>
-<div class="viz"><div class="viz-head"><h3>Ca²⁺ hareketi ile ATP tüketimini izleyin</h3></div><div data-viz="a12b_kalsiyum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 189]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Ca²⁺ nereden salınır, ATP nerede tüketilir?</h3></div><div data-viz="a12b_kalsiyum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 189]]</p></div>
 <ul class="ozet">
 <li><b>Yatkınlık.</b> Kalıtım otozomal dominanttır, Birleşik Krallık’ta sıklık 50000–70000’de 1’dir. [[K3 s. 189]] Olguların %62’si erkek, %38’i kadındır. [[K3 s. 189]] Daha önce birçok anesteziyi sorunsuz geçiren kişide de görülebilir. [[K3 s. 189]]</li>
 <li><b>Kanal.</b> Mekanizmanın tümü bilinmese de kromozom 19’da kodlanan, sarkoplazmik retikulum zarındaki RYR1 ile yakın ilişki vardır. [[K3 s. 189]] Üç ayrı genin kodladığı izoformlardan RYR1 başlıca iskelet kasında, RYR2 kalpte, RYR3 beyindedir. [[K3 s. 189]]</li>
@@ -100,7 +100,7 @@ SAYFALAR['dersler/farmakoloji/12b'] = {
 <section class="wrap blk ders-sec" id="a12b-apne">
 <h2>Uzamış blok ve dibukain sayısı</h2>
 <p class="intro">Kalıtsal veya edinilmiş düşük plazma kolinesteraz aktivitesi, süksametonyum bloğunu uzatabilir. [[K3 s. 190]] Dibukain sayısı enzimin genetik özelliğini gösterir. [[K3 s. 191]]</p>
-<div class="viz"><div class="viz-head"><h3>Aynı dibukain sayısı, farklı blok süresi?</h3></div><div data-viz="a12b_dibukain"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Çubuk benzilkolinle ölçülen inhibisyon yüzdesini gösterir. [[K3 s. 191]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Aynı dibukain sayısı, farklı blok süresi?</h3></div><div data-viz="a12b_dibukain"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Benzilkolinle ölçülen inhibisyon. Eu:Eu her seçimde karşılaştırma için gösterilir. [[K3 s. 191]]</p></div>
 <ul class="ozet">
 <li><b>Genetik.</b> Tek amino asit değişimleri enzim aktivitesini değiştirebilir. [[K3 s. 190]] Kromozom 3’te tek lokustaki olağan (Eu), dibukaine dirençli atipik (Ea), sessiz (Es, enzim yok) ve florüre dirençli (Ef) aleller 10 genotip oluşturur. [[K3 s. 190–191]]</li>
 <li><b>Süre.</b> Toplumun %96’sı Eu homozigottur ve ilacı hızla metabolize eder. [[K3 s. 190]] Heterozigotluk %4’e kadar görülebilir ve blok 10 dakikaya kadar uzayabilir. [[K3 s. 190]] Çok seyrek genotiplerde blok birkaç saat sürebilir. [[K3 s. 190–191]]</li>

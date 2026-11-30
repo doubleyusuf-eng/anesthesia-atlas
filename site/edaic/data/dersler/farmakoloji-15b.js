@@ -39,7 +39,12 @@ SAYFALAR['dersler/farmakoloji/15b'] = {
 <section class="wrap blk ders-sec" id="a15b-vent">
 <h2>Lidokain ve meksiletin</h2>
 <p class="intro">Lidokain sınıf Ib bir antiaritmiktir; analoğu meksiletin ventriküler taşiaritmilerde benzer etki gösterir. [[K3 s. 247]]</p>
-<div class="viz"><div class="viz-head"><h3>Lidokain düzeyi yükselirken</h3></div><div data-viz="a15b_vent"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Bir plazma düzeyi seçin ve hangi bulguların belirginleştiğini izleyin. Şematik/nitel gösterim. [[K3 s. 247]]</p></div>
+<ul>
+<li><b>&gt; 4 µg/ml.</b> Ağız çevresinde karıncalanma, baş dönmesi ve parestezi. [[K3 s. 247]]</li>
+<li><b>&gt; 5 µg/ml.</b> Konfüzyon, koma ve nöbetler. [[K3 s. 247]]</li>
+<li><b>&gt; 10 µg/ml.</b> AV blok ve miyokard depresyonuna bağlı dirençli hipotansiyon. Santral medüller depresyon da katkıda bulunabilir. [[K3 s. 247]]</li>
+</ul>
+<div class="viz"><div class="viz-head"><h3>Lidokain toksisitesi hangi düzeyde belirginleşir?</h3></div><div data-viz="a15b_vent"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Açık halka eşiği, ok bu eşiğin üzerindeki plazma düzeylerini gösterir. [[K3 s. 247]]</p></div>
 <p>Her iki ilaç Na⁺ kanallarını bloke eder, eşik potansiyeli yükseltir ve faz 0 yükselişini yavaşlatır. [[K3 s. 247–248]] Faz 3 kısalınca hem aksiyon potansiyeli hem refrakter dönem kısalır. [[K3 s. 247–248]]</p>
 <h3>Lidokain</h3>
 <ul class="a15b-profil">
@@ -60,7 +65,7 @@ SAYFALAR['dersler/farmakoloji/15b'] = {
 <section class="wrap blk ders-sec" id="a15b-amio">
 <h2>Amiodaron</h2>
 <p class="intro">Benzofuran türevi amiodaron supraventriküler taşikardi (SVT), ventriküler taşikardi (VT) ve Wolff–Parkinson–White (WPW) sendromunda kullanılır. [[K3 s. 248]]</p>
-<div class="viz"><div class="viz-head"><h3>Potasyum kanalından refrakter döneme</h3></div><div data-viz="a15b_amio"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kanal, repolarizasyon ve yeniden uyarılma arasındaki ilişkiyi adım adım izleyin. Şematik/nitel gösterim. [[K3 s. 249]]</p></div>
+<div class="viz"><div class="viz-head"><h3>K⁺ kanal blokajı repolarizasyonu nasıl değiştirir?</h3></div><div data-viz="a15b_amio"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Amiodaronu seçip potansiyelin başlangıç düzeyine dönüşünü karşılaştırın. Şematik/nitel gösterim. [[K3 s. 249]]</p></div>
 <p>Amiodaronun klasik sınıf III etkisine sınıf I, II ve IV etkileri eşlik eder. [[K3 s. 249]]</p>
 <h3>Uygulama ve kinetik</h3>
 <ul class="a15b-profil">
@@ -90,7 +95,7 @@ SAYFALAR['dersler/farmakoloji/15b'] = {
 <section class="wrap blk ders-sec" id="a15b-iletim">
 <h2>Flekainid ve propafenon</h2>
 <p class="intro">Her ikisi de hızlı Na⁺ girişini engelleyerek faz 0’ı uzatır; refrakter döneme etkileri farklıdır. [[K3 s. 250]] [[K3 s. 252]]</p>
-<div class="viz"><div class="viz-head"><h3>İleti dokusunda aynı başlangıç, farklı sonuç</h3></div><div data-viz="a15b_iletim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">İlacı değiştirerek hızlı Na⁺ girişinden sonra aksiyon potansiyeli süresinin ve refrakter dönemin nasıl değiştiğini karşılaştırın. Şematik/nitel gösterim. [[K3 s. 250–252]]</p></div>
+<div class="viz"><div class="viz-head"><h3>İleti dokusunda faz 0 ve aksiyon potansiyeli süresi</h3></div><div data-viz="a15b_iletim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Yükselen kolun eğimini ve eğrinin dinlenim düzeyine döndüğü noktayı karşılaştırın. Şematik/nitel gösterim. [[K3 s. 250–252]]</p></div>
 <p>Flekainidin etkileri ileti yollarında özellikle belirgindir. [[K3 s. 250]] Propafenon eşik potansiyeli ve ventriküler fibrilasyon (VF) eşiğini yükseltir, uyarılabilirliği azaltır; yüksek dozda bir miktar β-blokaj gösterebilir. [[K3 s. 252]]</p>
 <h3>Flekainid</h3>
 <ul class="a15b-profil">
@@ -111,7 +116,11 @@ SAYFALAR['dersler/farmakoloji/15b'] = {
 <section class="wrap blk ders-sec" id="a15b-ia">
 <h2>Prokainamid ve disopiramid</h2>
 <p class="intro">Her iki sınıf Ia ilaç Na⁺ kanallarını bloke eder, faz 0 yükselişini yavaşlatır, eşik potansiyeli yükseltir ve refrakter dönemi uzatır. [[K3 s. 251–252]]</p>
-<div class="viz"><div class="viz-head"><h3>Hangi risk öne çıkar?</h3></div><div data-viz="a15b_ia"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">İlaç seçerek kullanımını sınırlayan etkileri karşılaştırın. Şematik/nitel gösterim. [[K3 s. 251–252]]</p></div>
+<ul>
+<li><b>Prokainamid.</b> Kronik kullanımda antinükleer faktör pozitif lupus %20–30 oranında görülür. Olguların birçoğu yavaş asetilleyicidir. [[K3 s. 251]]</li>
+<li><b>Disopiramid.</b> Bulanık görme, ağız kuruluğu ve bazen idrar retansiyonu toleransı sınırlar. [[K3 s. 252]]</li>
+</ul>
+<div class="viz"><div class="viz-head"><h3>Refrakter dönem ile aksiyon potansiyeli süresi</h3></div><div data-viz="a15b_ia"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Alt çizgiler refrakter dönemi gösterir. Şematik/nitel gösterim. [[K3 s. 251–252]]</p></div>
 <p>Kitap prokainamidle aksiyon potansiyeli süresinin değişmediğini, disopiramidle ise refrakter dönemdeki uzamaya eşlik ederek arttığını belirtir. [[K3 s. 251–252]]</p>
 <aside class="note plain"><b>Atlas notu.</b> Kitap prokainamidin aksiyon potansiyeli süresini değiştirmediğini söyler. Deneysel koşullarda bu süre uzayabilir.</aside>
 <h3>Prokainamid</h3>
@@ -148,7 +157,7 @@ SAYFALAR['dersler/farmakoloji/15b'] = {
 <section class="wrap blk ders-sec" id="a15b-dugum">
 <h2>Fenitoin ve ivabradin</h2>
 <p class="intro">Fenitoinin digoksin aritmilerindeki rolü sınırlıdır; ivabradin ise sinüs düğümünün pacemaker akımını seçici biçimde baskılar. [[K3 s. 253–254]]</p>
-<div class="viz"><div class="viz-head"><h3>İvabradin ve faz 4</h3></div><div data-viz="a15b_dugum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kanalın açılmasından seçici blokaja ilerleyerek kalp hızı ile inotropinin yanıtlarını ayırt edin. Şematik/nitel gösterim. [[K3 s. 254]]</p></div>
+<div class="viz"><div class="viz-head"><h3>İvabradinle iki atım arasındaki süre</h3></div><div data-viz="a15b_dugum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">İvabradini seçip faz 4 eğimini ve tepe noktaları arasındaki süreyi karşılaştırın. Şematik/nitel gösterim. [[K3 s. 254]]</p></div>
 <p>“Funny” adı, keşfedildiğinde akımın diğer akımlardan farklı özellikler göstermesinden gelir. [[K3 s. 254]] HCN, hiperpolarizasyonla aktive olan siklik nükleotid kapılı kanalı belirtir. [[K3 s. 254]]</p>
 <h3>Fenitoin</h3>
 <ul class="a15b-profil">

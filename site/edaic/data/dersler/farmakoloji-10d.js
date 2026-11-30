@@ -44,7 +44,13 @@ SAYFALAR['dersler/farmakoloji/10d'] = {
 <section class="wrap blk ders-sec" id="a10d-agri">
   <h2>Diklofenak, ketorolak, fenilbutazon ve ibuprofen</h2>
   <p class="intro">Analjezi gücü, antiinflamatuvar etki ve toksisite bu dört ilaçta farklı ağırlık taşır. [[K3 s. 161–162]]</p>
-  <div class="viz"><div class="viz-head"><h3>İlaç seçimi ağrı ve inflamasyon profilini nasıl değiştirir?</h3></div><div data-viz="a10d_profil"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel karşılaştırma. [[K3 s. 161–162]]</p></div>
+  <ul class="ozet">
+    <li><b>Diklofenak.</b> Postoperatif ağrıda ve renal kolikte kullanılır. [[K3 s. 161]]</li>
+    <li><b>Ketorolak.</b> Analjezik etkisi güçlü, antiinflamatuvar etkisi sınırlıdır. [[K3 s. 161]]</li>
+    <li><b>Fenilbutazon.</b> Güçlü antiinflamatuvar etkiye ciddi hematolojik risk eşlik eder. [[K3 s. 162]]</li>
+    <li><b>İbuprofen.</b> Diğer birçok NSAİİ’ye göre yan etkileri daha az, antiinflamatuvar etkisi daha zayıftır. [[K3 s. 162]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>İbuprofenin hangi ayna görüntüsü etkindir?</h3></div><div data-viz="a10d_profil"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kiral merkezin Fischer izdüşümü. [[K3 s. 162]]</p></div>
   <h3>Diklofenak</h3>
   <ul class="ozet">
     <li><b>Kullanım.</b> Bu fenilasetik asit türevi hafif–orta postoperatif ağrıda tek başına, şiddetli ağrıda opioid gereksinimini azaltmak için kullanılabilir. [[K3 s. 161]] Özellikle renal kolikte yararlıdır. [[K3 s. 161]]</li>
@@ -69,7 +75,7 @@ SAYFALAR['dersler/farmakoloji/10d'] = {
 <section class="wrap blk ders-sec" id="a10d-oksikam">
   <h2>Tenoksikam ve meloksikam</h2>
   <p class="intro">Tenoksikamın perioperatif avantajı hızlı intravenöz başlangıç ve uzun etkidir, meloksikamın ayırt edici özelliği ise COX-2’yi tercihli inhibe etmesidir. [[K3 s. 162–163]]</p>
-  <div class="viz"><div class="viz-head"><h3>İnaktif metabolitler hangi yoldan atılır?</h3></div><div data-viz="a10d_atilim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Çubuklar atılım yüzdelerini aynı ölçekte gösterir. [[K3 s. 163]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>İnaktif metabolitler hangi yoldan atılır?</h3></div><div data-viz="a10d_atilim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Dal kalınlığı, kaynakta bildirilen atılım payını gösterir. [[K3 s. 163]]</p></div>
   <div class="cols"><div class="card"><h3>Tenoksikam</h3><ul>
     <li>Diğer NSAİİ’lerle birçok özelliği ortaktır. [[K3 s. 162]] İntravenöz uygulamada hızla etkir, 72 saatlik eliminasyon yarı ömrü uzun etki ve günde tek doz sağlar. [[K3 s. 162]] Yan etkiler belirginleştiğinde uzun etki dezavantaj olabilir. [[K3 s. 162]]</li>
     <li>Bağırsaktan iyi emilir, oral biyoyararlanımı yüksektir ve plazma proteinlerine %99 bağlanır. [[K3 s. 163]] Doz 20 mg/gün’dür. [[K3 s. 163]]</li></ul></div>
@@ -99,7 +105,7 @@ SAYFALAR['dersler/farmakoloji/10d'] = {
 <section class="wrap blk ders-sec" id="a10d-pare">
   <h2>Parekoksibden valdekoksibe</h2>
   <p class="intro">Parenteral parekoksib etkisiz bir ön ilaçtır ve etkisi karaciğerde valdekoksibe dönüşmesine bağlıdır. [[K3 s. 164–165]]</p>
-  <div class="viz"><div class="viz-head"><h3>Ön ilaç, aktif bileşik ve metabolitler</h3></div><div data-viz="a10d_hidroliz"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel dönüşüm basamakları. [[K3 s. 164–166]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Parekoksib hidrolizinde hangi grup ayrılır?</h3></div><div data-viz="a10d_hidroliz"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik kısmi yapı. Ar ortak aromatik iskeleti gösterir. [[K3 s. 164–166]]</p></div>
   <ul class="ozet">
     <li><b>Hazırlama ve doz.</b> Parenteral COX-2 antagonisti parekoksib %0,9 salinle sulandırılır. [[K3 s. 164]] Başlangıçta 40 mg, ardından 6–12 saatte bir 20–40 mg verilir, üst sınır 80 mg/gün’dür. [[K3 s. 164]]</li>
     <li><b>Organ işlevi.</b> Hepatik eliminasyon nedeniyle böbrek işlev bozukluğu kinetiği etkilemez, ağır karaciğer işlev bozukluğunda kullanım önerilmez. [[K3 s. 165]]</li>
@@ -112,7 +118,7 @@ SAYFALAR['dersler/farmakoloji/10d'] = {
 <section class="wrap blk ders-sec" id="a10d-dmard">
   <h2>Geleneksel antiromatizmal ilaçlar</h2>
   <p class="intro">Hastalığı modifiye eden antiromatizmal ilaçlar (DMARD’lar) bağışıklığı baskılar ve ağrılı hastalığın seyrini değiştirerek ağrıyı azaltır. [[K3 s. 167]]</p>
-  <div class="viz"><div class="viz-head"><h3>Sülfasalazinde hastalığa göre etkin bileşen</h3></div><div data-viz="a10d_bilesen"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 168]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Sülfasalazinde hastalığa göre etkin bileşen</h3></div><div data-viz="a10d_bilesen"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik kısmi yapılar. Dalgalı uçlar, bileşenlerin çizim dışında kalan bölümlerini gösterir. [[K3 s. 168]]</p></div>
   <p>DMARD’ların kullanım alanları romatoid artrit, vaskülit ve inflamatuvar bağırsak hastalığını içerir. [[K3 s. 167]] Metotreksat, leflunomid, hidroksiklorokin ve sülfasalazin uzun süredir kullanılan geleneksel ajanlardır, siklofosfamid, siklosporin ve takrolimus da bu gruptadır. [[K3 s. 167]]</p>
   <h3>Metotreksat</h3><ul class="ozet">
     <li><b>Uygulama.</b> Oral veya parenteral doz haftalıktır, reçeteleme hataları geçmişte ciddi ilaç hatalarına yol açmıştır. [[K3 s. 167]]</li>

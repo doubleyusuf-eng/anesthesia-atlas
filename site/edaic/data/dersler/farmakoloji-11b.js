@@ -45,7 +45,7 @@ SAYFALAR['dersler/farmakoloji/11b'] = {
 <section class="wrap blk ders-sec" id="a11b-amid">
   <h2>Lidokain ve prilokain</h2>
   <p class="intro">Bu iki amidin kullanım alanları benzerdir, ancak metabolitleri farklı riskler taşır. [[K3 s. 177–179]]</p>
-  <div class="viz"><div class="viz-head"><h3>Metabolizma hangi klinik etkiye bağlanır?</h3></div><div data-viz="a11b_metabolizma"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel metabolizma yolları. [[K3 s. 177–179]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Hangi organlar ilacı metabolize eder?</h3></div><div data-viz="a11b_metabolizma"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel metabolizma yolları. [[K3 s. 177–179]]</p></div>
   <div class="cols a11b-kartlar">
     <div class="card"><h3>Lidokain</h3><ul>
       <li><b>Kalp.</b> Sınıf Ib antiaritmik etkisiyle ventriküler taşiaritmilerin kontrolünde kullanılır. [[K3 s. 177]]</li>
@@ -66,7 +66,7 @@ SAYFALAR['dersler/farmakoloji/11b'] = {
 <section class="wrap blk ders-sec" id="a11b-deri">
   <h2>Deride topikal anestezi</h2>
   <p class="intro">Ametokain krem EMLA’ya benzer biçimde uygulanır ve deriyi daha hızlı uyuşturur. [[K3 s. 180]]</p>
-  <div class="viz"><div class="viz-head"><h3>Kanülasyon öncesinde ne kadar beklenir?</h3></div><div data-viz="a11b_bekleme"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Deriye uygulama süreleri. [[K3 s. 177]] [[K3 s. 180]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Kanülasyon öncesinde ne kadar beklenir?</h3></div><div data-viz="a11b_bekleme"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sağlam deri kesiti şematiktir. Kadran, preparatların bekleme sürelerini aynı ölçekte gösterir. [[K3 s. 177]] [[K3 s. 180]]</p></div>
   <p><b>Ötektik karışım</b> tek bir fiziksel özellikler kümesi gösterir. [[K3 s. 177]] EMLA’da %2.5 lidokain ve %2.5 prilokain kristal bazlarının karışması erime noktasını düşürür. [[K3 s. 177]] Bileşenler tek başına kristal katıyken karışım oda sıcaklığında yağdır ve %5’lik beyaz yağ-su emülsiyonunda bulunur. [[K3 s. 177]]</p>
   <div class="cols a11b-kartlar"><div class="card"><h3>EMLA</h3><ul>
     <li><b>Sunum.</b> 5 g veya 30 g tüpler, vasküler kanülasyon ya da deri grefti alınması öncesinde kullanılır. [[K3 s. 177]]</li>
@@ -101,7 +101,11 @@ SAYFALAR['dersler/farmakoloji/11b'] = {
 <section class="wrap blk ders-sec" id="a11b-ester">
   <h2>Kokain ve kloroprokain</h2>
   <p class="intro">Kokain topikal anestezi ve lokal vazokonstriksiyon sağlar, ultra kısa etkili kloroprokain ise nöroaksiyel anestezide kullanılmıştır. [[K3 s. 180]]</p>
-  <div class="viz"><div class="viz-head"><h3>Kokainin hangi etkileri birlikte görülür?</h3></div><div data-viz="a11b_kokain"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel etki şeması. [[K3 s. 180]]</p></div>
+  <ul class="a11b-liste">
+    <li>Merkezi sinir sistemi uyarılması, uptake 1 ve MAO blokajıyla birlikte hipertansiyon ve aritmi olasılığını artırır. Kokain hipertermiyi de tetikler. [[K3 s. 180]]</li>
+    <li>Yüksek dozda konfüzyon, halüsinasyon, nöbet, aritmiler ve kardiyak rüptür görülebilir. [[K3 s. 180]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Topikal kokain damar lümenini nasıl değiştirir?</h3></div><div data-viz="a11b_kokain"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel damar kesiti. [[K3 s. 180]]</p></div>
   <div class="cols a11b-kartlar"><div class="card"><h3>Kokain</h3><ul>
     <li><b>Köken.</b> Bolivya ve Peru’ya özgü <i>Erythroxylon coca</i> yapraklarından elde edilen bir esterdir. [[K3 s. 180]]</li>
     <li><b>Nazal kullanım.</b> Moffatt çözeltisi (2 ml %8 kokain, 2 ml %1 sodyum bikarbonat, 1 ml 1:1000 adrenalin) yan etki olasılığı nedeniyle daha az tercih edilir. [[K3 s. 180]]</li>

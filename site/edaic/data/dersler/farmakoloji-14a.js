@@ -44,6 +44,11 @@ SAYFALAR['dersler/farmakoloji/14a'] = {
 <section class="wrap blk ders-sec" id="a14a-reseptor">
 <h2>Hangi reseptör, hangi yanıt?</h2>
 <p class="intro">α₂ uyarısının etkisi, reseptörün presinaptik ya da postsinaptik yerleşimine göre değişir. [[K3 s. 227]]</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Uyarılan reseptör</th><th>Yanıt</th></tr></thead><tbody>
+<tr><td>Postsinaptik α₁</td><td>Damar daralır, pupilla genişler ve mesane sfinkteri kasılır. [[K3 s. 227]]</td></tr>
+<tr><td>Postsinaptik α₂</td><td>Trombositler kümelenir. Bazı merkezi sinir sistemi nöronlarında hiperpolarizasyon gelişir. [[K3 s. 227]]</td></tr>
+<tr><td>Presinaptik α₂</td><td>Noradrenalin salınımı baskılanır. [[K3 s. 227]]</td></tr>
+</tbody></table></div>
 <div class="viz"><div class="viz-head"><h3>Reseptör uyarıldığında</h3></div><div data-viz="a14a_uyari"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Uyarılma yanıtları. [[K3 s. 227]]</p></div>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Blokaj</th><th>İlaç</th></tr></thead><tbody>
 <tr><td>Nonselektif (α₁ ve α₂)</td><td>Fentolamin ve fenoksibenzamin [[K3 s. 226]]</td></tr>
@@ -53,6 +58,7 @@ SAYFALAR['dersler/farmakoloji/14a'] = {
 
 <section class="wrap blk ders-sec" id="a14a-fentolamin">
 <h2>Fentolamin</h2><p class="intro">Bir imidazolon olarak anılan fentolamin kompetitif, nonselektif bir α-blokerdir. [[K3 s. 226]] α₁ reseptörüne afinitesi α₂ afinitesinin üç katıdır. [[K3 s. 226]]</p>
+<ul><li>α₁ blokajı damarları genişletir ve kan basıncını düşürür. [[K3 s. 226]]</li><li>α₂ blokajıyla noradrenalin salınımı kolaylaşır, kalp hızı ve debisi artar. [[K3 s. 226]]</li></ul>
 <div class="viz"><div class="viz-head"><h3>Basınç düşerken kalp debisi neden artar?</h3></div><div data-viz="a14a_fentolamin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · İki reseptörün blokaja katkısı. [[K3 s. 226]]</p></div>
 <div class="a14a-kartlar"><div class="card"><h3>Sunum ve zamanlama</h3><ul>
 <li>Berrak, soluk sarı çözeltinin 1 ml’sinde 10 mg fentolamin mesilat bulunur. [[K3 s. 226]]</li>
@@ -95,6 +101,7 @@ SAYFALAR['dersler/farmakoloji/14a'] = {
 
 <section class="wrap blk ders-sec" id="a14a-selektif">
 <h2>Selektif blokaj · Prazosin ve yohimbin</h2><p class="intro">Kinazolin türevi prazosin α₁ için çok seçicidir. [[K3 s. 228]] Yohimbin ise α₂ reseptörünü bloke eder. [[K3 s. 229]]</p>
+<ul><li>Prazosinle arter ve venler genişler, sistemik vasküler direnç azalır. En belirgin düşüş diyastolik basınçtadır. [[K3 s. 228]]</li><li>Yohimbinle kalp hızı ve kan basıncı artabilir. Ortostatik hipotansiyon da gelişebilir. [[K3 s. 229]]</li></ul>
 <div class="viz"><div class="viz-head"><h3>Seçilen ilaçla dolaşım yanıtı nasıl değişir?</h3></div><div data-viz="a14a_selektif"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Dolaşım yanıtlarının karşılaştırması. [[K3 s. 228–229]]</p></div>
 <div class="a14a-kartlar"><div class="card"><h3>Prazosin · Kullanım ve doz</h3><ul>
 <li>Esansiyel hipertansiyon, konjestif kalp yetmezliği, Raynaud sendromu ve benign prostat hipertrofisinde kullanılır. [[K3 s. 228]]</li>

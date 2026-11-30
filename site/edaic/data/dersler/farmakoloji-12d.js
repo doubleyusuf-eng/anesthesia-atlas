@@ -92,7 +92,11 @@ SAYFALAR['dersler/farmakoloji/12d'] = {
 <section class="wrap blk ders-sec" id="a12d-doz">
 <h2>Sugammadeks dozunu blok derinliğiyle eşleştirin</h2>
 <p class="intro">Rutin geri döndürmede gereken sugammadeks dozunu posttetanik seğirme ve dörtlü uyarı (TOF) yanıtıyla ayırt edebilirsiniz. [[K3 s. 203]]</p>
-<div class="viz"><div class="viz-head"><h3>Uyarı yanıtından doza</h3></div><div data-viz="a12d_doz"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Rutin dozlar rokuronyum ve vekuronyum, acil doz belirtilen rokuronyum uygulaması içindir. [[K3 s. 203–204]]</p></div>
+<table class="tbl"><caption>Sugammadeks ile geri döndürme</caption><thead><tr><th>Klinik durum</th><th>Doz</th></tr></thead><tbody>
+<tr><td>Rokuronyum veya vekuronyum, TOF’ta T2 yanıtı</td><td>2 mg/kg [[K3 s. 203]]</td></tr>
+<tr><td>Rokuronyum veya vekuronyum, posttetanik seğirme</td><td>4 mg/kg [[K3 s. 203]]</td></tr>
+<tr><td>1,2 mg/kg rokuronyumun hemen ardından acil geri döndürme</td><td>16 mg/kg [[K3 s. 204]]</td></tr></tbody></table>
+<div class="viz"><div class="viz-head"><h3>Geri döndürme dozlarının karşılaştırılması</h3></div><div data-viz="a12d_doz"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Rutin dozlar rokuronyum ve vekuronyum, acil doz belirtilen rokuronyum uygulaması içindir. [[K3 s. 203–204]]</p></div>
 <p>Çözelti 100 mg.ml⁻¹ derişiminde, 2 veya 5 ml flakonlarda sunulur ve raf ömrü 3 yıldır. [[K3 s. 203]] Acil geri döndürmede çok sayıda flakon gerekir. [[K3 s. 204]]</p>
 <div class="cols"><div class="card"><h3>Yerinden çıkarma</h3><p>Flukloksasilin, diklofenak, fusidik asit ve selektif östrojen reseptör modülatörü toremifen bağlı rokuronyum veya vekuronyumu yerinden çıkarabilir, blok tekrarlayabilir. [[K3 s. 204]]</p></div>
 <div class="card"><h3>Yakalama</h3><p>Başka ilaçların halkaya girmesi etkilerini azaltabilir. [[K3 s. 204]] Oral kontraseptif kullananlarla olası etkinlik kaybı görüşülmeli ve sugammadeksten sonraki yedi gün ek kontrasepsiyon önerilmelidir. [[K3 s. 204]]</p></div></div>

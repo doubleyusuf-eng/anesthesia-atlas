@@ -52,7 +52,7 @@ SAYFALAR['dersler/farmakoloji/15a'] = {
 <section class="wrap blk ders-sec" id="a15a-devre">
 <h2>Uyarı nasıl bir döngüye girer?</h2>
 <p class="intro">AV düğümün anatomik ve fizyolojik olarak farklı iki yolunda hızlı ileten kol geç, yavaş ileten kol erken toparlanır. [[K3 s. 240]]</p>
-<div class="viz"><div class="viz-head"><h3>Normal atımdan kendi kendini sürdüren taşikardiye</h3></div><div data-viz="a15a_devre"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Oklar impuls yönünü gösterir. [[K3 s. 240]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Normal atımdan kendi kendini sürdüren taşikardiye</h3></div><div data-viz="a15a_devre"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Oklar ileti yönünü, çarpı refrakter yolu gösterir. [[K3 s. 240]]</p></div>
 <ul class="ozet">
 <li><b>Re-entry.</b> Aksiyon potansiyelini refrakter dönem izler ve geri dönen impuls toparlanmış dokuyu bulursa döngü ektopik odak gibi davranabilir. [[K3 s. 239–240]] Wolff–Parkinson–White (WPW) sendromundaki benzer döngünün aksesuar yolu, Kent demeti, AV düğümden ayrıdır. [[K3 s. 240]]</li>
 <li><b>Artmış otomatisite.</b> İskemi veya hipokalemide kontraktil dokunun istirahat potansiyeli kararsızlaşabilir ve doku SA düğümünden önce eşiğe ulaşabilir. [[K3 s. 239]]</li>
@@ -62,6 +62,10 @@ SAYFALAR['dersler/farmakoloji/15a'] = {
 <section class="wrap blk ders-sec" id="a15a-sinif">
 <h2>Etki mekanizması ve klinik kullanım</h2>
 <p class="intro">Vaughan–Williams sınıflaması ilaçları etki mekanizmalarına göre ayırır, ancak digoksin ve adenozini kapsamaz. [[K3 s. 240–241]]</p>
+<table class="tbl"><thead><tr><th>Alt sınıf</th><th>Na⁺ kanal blokerleri</th></tr></thead><tbody>
+<tr><th scope="row">Ia</th><td>Kinidin, prokainamid, disopiramid. [[K3 s. 241]]</td></tr>
+<tr><th scope="row">Ib</th><td>Lidokain, meksiletin, fenitoin. [[K3 s. 241]]</td></tr>
+<tr><th scope="row">Ic</th><td>Flekainid, propafenon. [[K3 s. 241]]</td></tr></tbody></table>
 <div class="viz"><div class="viz-head"><h3>Na⁺ kanalı bloke olduğunda refrakter dönem</h3></div><div data-viz="a15a_sinif"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 241]]</p></div>
 <p>Sınıf I’in alt gruplarını refrakter döneme etkileri ayırır. [[K3 s. 241]] Sınıflar örtüşebilir, örneğin kitap sotalole I, II ve III. sınıf aktivite atfeder. [[K3 s. 240]]</p>
 <div class="cols"><div class="card"><h3>Diğer sınıflar</h3><ul>
@@ -76,8 +80,9 @@ SAYFALAR['dersler/farmakoloji/15a'] = {
 <section class="wrap blk ders-sec" id="a15a-digoksin">
 <h2>Digoksin · kasılma kuvveti ve ventrikül yanıtı</h2>
 <p class="intro">Digoksin miyokardın kasılma kuvvetini ve uyarılabilirliğini artırırken AV iletisini yavaşlatır. [[K3 s. 241]]</p>
-<div class="viz"><div class="viz-head"><h3>Pompa, ileti dokusu ve vagal etki</h3></div><div data-viz="a15a_digoksin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 241]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Digoksin miyositin iyon dengesini nasıl değiştirir?</h3></div><div data-viz="a15a_digoksin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 241]]</p></div>
 <div class="note plain"><b>Atlas notu.</b> Kitap, Na⁺ artışının dışarıdaki Ca²⁺ ile değişimi artırdığını söyler. Hücre içi Na⁺ artınca Na⁺/Ca²⁺ değiştiricisiyle Ca²⁺ atılımı azalır ve hücrede Ca²⁺ birikir.</div>
+<p>Doğrudan etkide AV düğümün ve His demetinin refrakter dönemi uzar, iletkenlik azalır. Dolaylı etkide kardiyak muskarinik reseptörlerde ACh salınımı artar, ileti daha da yavaşlar ve refrakter dönem uzar. [[K3 s. 241]]</p>
 <p>Atriyal fibrilasyonda (AF) atriyum hızı 1:1 ventrikül yanıtına izin vermez. [[K3 s. 242]] AV iletinin yavaşlatılması ventrikül hızını düşürür, koroner kan akımı için süre uzar, ventrikül doluşu ve kalp debisi artar. [[K3 s. 242]]</p>
 <div class="cols"><div class="card"><h3>Preparat ve doz</h3><ul>
 <li>Digitalis lanata (yüksükotu) yaprağından elde edilen glikozit, 62,5–250 µg tablet, 50 µg/ml eliksir ve 100–250 µg/ml intravenöz (İV) preparat olarak sunulur. [[K3 s. 241]]</li>
@@ -104,7 +109,7 @@ SAYFALAR['dersler/farmakoloji/15a'] = {
 <section class="wrap blk ders-sec" id="a15a-adenozin">
 <h2>Adenozin · kısa etkili nodal blok</h2>
 <p class="intro">Adenozinle ventrikül hızının geçici olarak düşmesi, taşiaritminin mekanizmasını ayırt etmeye yardım eder. [[K3 s. 243]]</p>
-<div class="viz"><div class="viz-head"><h3>Hız mı yavaşlar, devre mi kesilir?</h3></div><div data-viz="a15a_adenozin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. AF: atriyal fibrilasyon. [[K3 s. 243]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Hız mı yavaşlar, devre mi kesilir?</h3></div><div data-viz="a15a_adenozin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik ritim şeritleri aynı süreyi gösterir. AF: atriyal fibrilasyon. [[K3 s. 243]]</p></div>
 <p>Tüm hücrelerde bulunan bu doğal pürin nükleozidi, adenin bazı ile pentoz şekeri D-ribozdan oluşur. [[K3 s. 243]] Kitap etkisini kalpte SA ve AV düğüme özgü A₁ reseptörleriyle açıklar. [[K3 s. 243]] K⁺ kanallarının açılması membranı hiperpolarize eder, Gᵢ proteinleri cAMP’yi azaltır ve AV düğümde belirgin hız yavaşlaması görülür. [[K3 s. 243]]</p>
 <ul class="ozet"><li><b>Uygulama.</b> Renksiz, 3 mg/ml flakon oda sıcaklığında saklanır. [[K3 s. 243]] İV bolus 3–12 mg arasında artırılarak tercihen santral kanülden verilir. [[K3 s. 244]]</li>
 <li><b>Ritim.</b> Kısa yarı ömrü nedeniyle yan etkiler kısa sürse de hasta için çok sıkıntılı olabilir. [[K3 s. 243]] Atriyal refrakter dönemi kısaltarak AF veya flutter başlatabilir. [[K3 s. 243]] İkinci veya üçüncü derece AV blokta ve hasta sinüs sendromunda kontrendikedir. [[K3 s. 243]]</li>
@@ -113,7 +118,7 @@ SAYFALAR['dersler/farmakoloji/15a'] = {
 <section class="wrap blk ders-sec" id="a15a-verapamil">
 <h2>Verapamil · L tipi kanalın üç etki yeri</h2>
 <p class="intro">Verapamil kompetitif bir Ca²⁺ kanal antagonistidir ve etkisi kalp dokusunda görece belirgindir. [[K3 s. 244]]</p>
-<div class="viz"><div class="viz-head"><h3>Düğüm, miyosit ve damar</h3></div><div data-viz="a15a_verapamil"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 244]]</p></div>
+<div class="viz"><div class="viz-head"><h3>L tipi kanalda kalsiyum akımı</h3></div><div data-viz="a15a_verapamil"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 244]]</p></div>
 <ul class="ozet"><li><b>Preparat.</b> Film kaplı ve modifiye salınımlı tabletleri, ayrıca 2,5 mg/ml İV çözeltisi vardır. [[K3 s. 244]]</li>
 <li><b>Kullanım.</b> SVT’de hızı yavaşlatabilir veya sinüs ritmini geri getirebilir, AF ve flutterda da kullanılır. [[K3 s. 244]] Diğer kullanım alanları anjina profilaksisi ve hipertansiyondur. [[K3 s. 244]]</li>
 <li><b>Aksesuar yol.</b> WPW’ye eşlik eden SVT’de aksesuar yoldan iletim artıp VT tetiklenebilir. [[K3 s. 244]] Sol ventrikül işlevi bozuksa kalp yetmezliği gelişebilir. [[K3 s. 244]]</li>
@@ -121,7 +126,7 @@ SAYFALAR['dersler/farmakoloji/15a'] = {
 <section class="wrap blk ders-sec" id="a15a-beta">
 <h2>β-blokerler ve esmolol · hız kontrolü</h2>
 <p class="intro">Katekolamin etkisini antagonize eden β-blokerler hem uyarı oluşumunu hem AV iletiyi yavaşlatır. [[K3 s. 245]]</p>
-<div class="viz"><div class="viz-head"><h3>β-blokajın hız, ileti ve kasılmaya etkisi</h3></div><div data-viz="a15a_beta"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 245]]</p></div>
+<div class="viz"><div class="viz-head"><h3>β-blokajda iki atım arasındaki süre</h3></div><div data-viz="a15a_beta"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 245]]</p></div>
 <ul class="ozet"><li><b>Sınıf etkileri.</b> Bazılarının sınıf I membran stabilizasyonu gösteren etkisi klinikte muhtemelen sınırlıdır. [[K3 s. 245]] Sotalol ayrıca K⁺ kanallarını bloke ederek repolarizasyonu uzatır (sınıf III). [[K3 s. 245]]</li>
 <li><b>Ritim.</b> Antiaritmik kullanım paroksismal SVT, AF ve katekolamin yüksekliğine bağlı sinüs taşikardisinde hız kontrolüyle sınırlıdır. [[K3 s. 245]] Akut miyokart infarktüsü sonrasında aritmileri azaltabilir ve yeni infarktüsleri önleyebilirler. [[K3 s. 245]]</li>
 <li><b>Diğer kullanımlar.</b> Hipertansiyon, anjina, miyokart infarktüsü, tirotoksikoz, anksiyete, migren profilaksisi ve glokomda topikal tedavi. [[K3 s. 245]]</li></ul>
@@ -132,8 +137,9 @@ SAYFALAR['dersler/farmakoloji/15a'] = {
 <section class="wrap blk ders-sec" id="a15a-kinidin">
 <h2>Kinidin · refrakter dönem ve vagal tonus</h2>
 <p class="intro">Yan etkileri daha az olan seçenekler kinidin kullanımını azaltmıştır, ancak AF ve flutter dahil SVT’de ve ventriküler ektopik atımlarda hâlâ kullanılabilir. [[K3 s. 246]]</p>
-<div class="viz"><div class="viz-head"><h3>Faz 0 ve AV ileti üzerindeki etkileri</h3></div><div data-viz="a15a_kinidin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 246]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Kinidinle faz 0 ve refrakter dönem</h3></div><div data-viz="a15a_kinidin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 246]]</p></div>
 <div class="note plain"><b>Atlas notu.</b> Kitap kinidinin aksiyon potansiyeli süresini değiştirmediğini söyler. Kinidinin K⁺ kanal blokajı repolarizasyonu ve aksiyon potansiyeli süresini uzatabilir.</div>
+<p>Kinidin vagal tonusu da antagonize eder. [[K3 s. 246]]</p>
 <p>AF veya flutterda kinidinden önce β-bloker, Ca²⁺ kanal antagonisti veya digoksinle AV ileti yavaşlatılır. [[K3 s. 246]] Aksi halde AV ileti artabilir ve ventrikül hızı atriyal hıza eşitlenebilir. [[K3 s. 246]]</p>
 <ul class="ozet"><li><b>Kalp ve dolaşım.</b> Yan etkiler sıktır ve hastaların %30’una kadarında kabul edilemez düzeydedir. [[K3 s. 246]] Kalp bloğu, vagolitik sinüs taşikardisi ve ventriküler aritmiler oluşabilir. [[K3 s. 246]] EKG’de PR ve QT uzayabilir, QRS genişleyebilir. [[K3 s. 246]] α-blokaj veya hiperkalemiyle ağırlaşan doğrudan miyokart depresyonu hipotansiyon yapabilir. [[K3 s. 246]]</li>
 <li><b>Sinkonizm.</b> Merkezî sinir sistemi toksisitesi tinnitus, bulanık görme, işitme bozukluğu, baş ağrısı ve konfüzyonla kendini gösterir. [[K3 s. 246]]</li>

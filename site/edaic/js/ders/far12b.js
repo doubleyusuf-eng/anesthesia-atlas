@@ -1,102 +1,209 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const merkez = { a: 'middle', c: 'b' };
-  function secim(ad, adlar) {
-    return { id: 'sec', ad, liste: adlar.map((etiket, i) => ({ d: String(i), ad: etiket })) };
+  const middle = { a: 'middle', c: 'b' };
+  const scene = { vb: [640, 316], vbDar: [360, 316], hareket: true };
+
+  function choice(ad, labels) {
+    return { id: 'mode', ad, liste: labels.map((ad, i) => ({ ad, d: String(i) })) };
   }
 
-  VIZ.a12b_kavsak = el => SEKIL.adim(el, {
-    baslik: 'Süksametonyumun kavşağa gelişi, blok ve gradyanın tersine dönmesi',
-    vb: [640, 215], vbDar: [360, 215], oto: false,
-    ortak(S, i) {
-      const x = S.w / 2, blok = i === 1;
-      const yol = [[x, 56], [x, 111]];
-      return S.kutu(8, 8, S.w - 16, 45, { yazi: 'Plazma', dolgu: 'basic-soft' })
-        + S.kutu(8, 116, S.w - 16, 87, { renk: blok ? 'crit' : 'clin', dolgu: blok ? 'crit-soft' : 'clin-soft' })
-        + S.t(x, 145, 'Nöromüsküler kavşak', merkez)
-        + S.t(x, 179, ['Nikotinik reseptör uyarılır', 'Na⁺ kanalları inaktif · iletim kesilir', 'İletim düzelir'][i], { a: 'middle' })
-        + (blok ? S.t(x, 89, 'Depolarizasyon sürer', merkez) : S.ok(i === 2 ? yol.reverse() : yol, { renk: 'accent', w: 3 }));
+  function path(S, d, fill, line, width = 2) {
+    return `<path d="${d}" fill="${S.renk(fill)}" stroke="${S.renk(line)}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+
+  // Membran proteinlerinin iki yanı arasındaki boşluk iyon yoludur.
+  function channel(S, x, y, color, closed = false) {
+    const side = 'M-5 -20 Q-9 -29 -18 -24 Q-23 -18 -16 -10 L-13 15 Q-12 23 -5 17 L-4 4 Q-8 -6 -5 -20Z';
+    return `<g transform="translate(${x} ${y})">` + path(S, side, color + '-soft', color)
+      + '<g transform="scale(-1 1)">' + path(S, side, color + '-soft', color) + '</g>'
+      + (closed ? path(S, 'M-13 15 Q-1 30 2 10 Q4 4 8 10 Q10 16 3 16', color, color) : '') + '</g>';
+  }
+
+  // RYR1'in geniş sitoplazmik gövdesi retikulumun dışına uzanır.
+  function ryr(S, x, y, color, closed = false) {
+    const half = 'M-4 -10 L-10 -10 L-11 3 Q-26 4 -26 15 Q-33 25 -21 29 L-9 28 Q-4 26 -5 18 L-3 10Z';
+    return `<g transform="translate(${x} ${y})">` + path(S, half, color + '-soft', color)
+      + '<g transform="scale(-1 1)">' + path(S, half, color + '-soft', color) + '</g>'
+      + (closed ? path(S, 'M-5 12H5', 'none', color, 5) : '') + '</g>';
+  }
+
+  function muscle(S, y, fold) {
+    const w = S.w;
+    const edge = fold ? `H${w * .39}q7 0 8 13l3 26q3 15 8 0l3 -25q1 -14 10 -14H${w}` : 'H' + w;
+    let s = path(S, `M0 ${y}${edge}V${S.h}H0Z`, 'clin-soft', 'none')
+      + path(S, `M0 ${y}${edge} M0 ${y + 6}${edge}`, 'none', 'clin');
+    for (const y0 of [S.h - 15, S.h - 7]) {
+      s += path(S, `M0 ${y0}H${w}`, 'none', 'clin', .7);
+      for (let x = 14; x < w; x += 28) s += path(S, `M${x} ${y0 - 2}v4`, 'none', 'clin', 2);
+    }
+    return s;
+  }
+
+  function terminal(S, x, y) {
+    const neck = -Math.min(74, y - 4);
+    let s = path(S, `M-20 ${neck} L-18 -43 C-18 -29 -58 -36 -61 -9 C-65 15 -34 18 -9 17 C12 16 51 24 58 3 C67 -21 27 -23 18 -40 L18 ${neck}`, 'basic-soft', 'basic');
+    for (const [cx, cy] of [ [-39, 0], [-19, -10], [0, 4], [24, -5], [39, 5] ]) {
+      s += S.daire(cx, cy, 5, { renk: 'basic', dolgu: 'paper' });
+    }
+    return `<g transform="translate(${x} ${y})">${s}</g>`;
+  }
+
+  function stream(S, pts, t, color, n) {
+    return S.ok(pts, { renk: color, w: 1.8 }) + S.akis(pts, t, { renk: color, n, r: 3.8, hiz: .32 });
+  }
+
+  function store(S, y, label = false) {
+    const w = S.w;
+    const wall = `M12 ${y - 12}Q6 ${y + 5} 27 ${y + 6}H${w - 30}Q${w + 4} ${y + 7} ${w - 12} ${y - 24}Q${w - 23} ${y - 57} ${w * .74} ${y - 44}C${w * .5} ${y - 23} ${w * .18} ${y - 63} 27 ${y - 37}Q17 ${y - 31} 12 ${y - 12}Z`;
+    let s = path(S, wall, 'basic-soft', 'basic');
+    for (let x = 32; x < w - 20; x += 21) {
+      if (label && x > w * .35 - 46 && x < w * .35 + 46) continue;
+      s += S.daire(x, y - 12 - 6 * Math.sin(x), 3, { renk: 'basic', dolgu: 'basic' });
+    }
+    return s;
+  }
+
+  VIZ.a12b_kavsak = el => SEKIL.sahne(el, {
+    ...scene, baslik: 'Plazma, motor son plak ve komşu sodyum kanalı',
+    secenek: choice('Durum', ['Kavşağa geçiş', 'Kalıcı depolarizasyon', 'Plazmada hidroliz']),
+    ciz(S, t, p) {
+      const w = S.w, x = w * .30, na = w * .79, back = p.mode === '2', block = p.mode === '1';
+      let s = muscle(S, 203, true) + terminal(S, x, 142)
+        + path(S, `M0 13Q${w * .5} 4 ${w} 13V56Q${w * .55} 46 0 56Z`, 'accent-soft', 'accent')
+        + S.t(16, 39, 'Plazma', { c: 'b' })
+        + S.t(w - 13, 38, back ? 'Hidroliz' : 'Süksametonyum', { a: 'end' })
+        + channel(S, x, 206, 'basic') + channel(S, na, 206, block ? 'crit' : 'clin', block)
+        + S.t(x, 277, 'ACh reseptörü', middle) + S.t(na, 277, 'Na⁺ kanalı', middle)
+        + S.t(x, 103, 'Sinir ucu', middle);
+      const route = [ [w * .65, 47], [w * .67, 104], [w * .57, 149], [x + 22, 177], [x, 180] ];
+      if (block) {
+        s += path(S, `M${x + 17} 196Q${w * .53} 176 ${na - 20} 197`, 'none', 'crit', 3)
+          + S.t(na, 161, 'İnaktif', { ...middle, renk: 'crit' });
+      } else s += stream(S, back ? route.reverse() : route, t, 'accent', 5);
+      return s;
     },
-    adimlar: [
-      { ad: 'Geliş', metin: 'Plazmadan kavşağa geçen süksametonyum nikotinik ACh reseptörünü uyarır. [[K3 s. 187]]' },
-      { ad: 'Blok', metin: 'Kalıcı depolarizasyon çevresindeki uyarılamayan alan, yeni aksiyon potansiyelinin ilerlemesini engeller. [[K3 s. 187]]' },
-      { ad: 'Çözülme', metin: 'Plazmadaki hidroliz konsantrasyon gradyanını tersine çevirir. [[K3 s. 187]]' },
-    ],
+    metin: p => [
+      'İlk intravenöz dozun %20’si kavşağa ulaşır. Süksametonyum nikotinik reseptörü uyarır. [[K3 s. 187]]',
+      'Depolarizasyon sürdüğünde 1–2 mm içindeki Na⁺ kanalları inaktive olur. Yeni uyarı bu alanı geçemez. [[K3 s. 187]]',
+      'Plazmada süksametonyum → süksinilmonokolin + kolin, ardından süksinilmonokolin → süksinik asit + kolin. Plazma düzeyi düşünce ilaç kavşaktan geri geçer. [[K3 s. 187–188]]'
+    ][p.mode]
   });
 
-  const risk = [
-    ['Sağlıklı', 'Olağan depolarizasyon', 'Küçük artış', 'Normal kasta depolarizasyon serum K⁺ düzeyini az yükseltir. [[K3 s. 188]]'],
-    ['Yanık', 'Yanık > %10', 'Ani ve büyük artış olabilir', 'Risk yaklaşık 24 saat sonra başlar ve 18 aya kadar sürebilir. [[K3 s. 188]]'],
-    ['Parapleji', 'Kavşak dışı reseptör artışı', 'Ani ve büyük artış olabilir', 'Paraplejide özellikle ilk 6 ay risklidir. [[K3 s. 188]]'],
-    ['Kas hastalığı', 'İlerleyici kas tutulumu', 'Risk tutulumla artar', 'İlerleyici kas hastalığında tutulan kas miktarı arttıkça risk büyür. [[K3 s. 188]]'],
+  const potassium = [
+    'Sağlıklı kasta dışarı çıkan K⁺ serum düzeyini az yükseltir.',
+    'Vücut yüzeyinin %10’undan fazlasını tutan yanıkta risk yaklaşık 24 saat sonra başlar ve 18 aya kadar sürebilir.',
+    'Paraplejide ani K⁺ salınımı açısından özellikle ilk 6 ay risklidir.',
+    'İlerleyici kas hastalığında daha fazla kas tutuldukça ani K⁺ salınımı riski büyür.'
   ];
   VIZ.a12b_potasyum = el => SEKIL.sahne(el, {
-    baslik: 'Klinik duruma göre depolarizasyona potasyum yanıtı', vb: [640, 210], vbDar: [360, 210],
-    secenek: secim('Klinik durum', risk.map(r => r[0])),
+    ...scene, baslik: 'Motor son plakta ve kavşak dışında potasyum çıkışı',
+    secenek: choice('Kas yüzeyi', ['Sağlıklı', 'Yanık', 'Parapleji', 'İlerleyici kas hastalığı']),
     ciz(S, t, p) {
-      const x = S.w / 2, r = risk[p.sec];
-      return S.kutu(12, 8, S.w - 24, 61, { yazi: ['Kas yüzeyi', r[1]], dolgu: 'basic-soft' })
-        + S.ok([[x, 74], [x, 123]], { renk: 'accent', w: 3 })
-        + S.t(x + 13, 103, 'K⁺', { c: 'b' })
-        + S.kutu(12, 130, S.w - 24, 67, { yazi: ['Serum K⁺', r[2]], dolgu: p.sec === '0' ? 'clin-soft' : 'warn-soft' });
+      const w = S.w, x = w * .23, extra = p.mode !== '0';
+      let s = muscle(S, 179, false) + terminal(S, x, 99)
+        + S.t(x, 65, 'Sinir ucu', middle)
+        + S.t(w * .71, 32, 'Hücre dışı sıvı', middle)
+        + S.t(w * .71, 267, 'Kas lifi', middle);
+      for (const at of extra ? [x, w * .57, w * .72, w * .87] : [x]) {
+        s += channel(S, at, 180, at === x ? 'basic' : 'clin')
+          + stream(S, [ [at - 5, 219], [at, 187], [at, 152], [at + 22, 126] ], t, 'accent', 3);
+      }
+      return s + S.t(x + 25, 131, 'K⁺', { c: 'b' })
+        + S.t(x, 244, 'Son plak · ε', middle)
+        + S.t(w * .73, 85, extra ? 'Kavşak dışı · γ' : 'Kavşak dışı', middle);
     },
-    metin: p => risk[p.sec][3],
+    metin: p => potassium[p.mode] + ' [[K3 s. 188]]'
   });
 
-  VIZ.a12b_kalsiyum = el => SEKIL.adim(el, {
-    baslik: 'Malign hipertermide kalsiyum akışı ve metabolik sonuçları', vb: [640, 255], vbDar: [360, 255], oto: false,
-    ortak(S, i) {
-      const x = S.w / 2;
-      const akis = [[x, 57], [x, 111]];
-      return S.kutu(12, 6, S.w - 24, 46, { yazi: 'Sarkoplazmik retikulum', dolgu: 'basic-soft' })
-        + (i < 2 ? S.ok(i === 1 ? akis.reverse() : akis, { renk: 'accent', w: 3 }) : '')
-        + S.t(i < 2 ? x + 18 : x, 89, i === 1 ? 'Ca²⁺ · ATP' : i === 0 ? 'Ca²⁺ · RYR1' : 'Hücre yıkımı', i === 2 ? merkez : {})
-        + S.kutu(12, 119, S.w - 24, 46, { yazi: 'Kas hücresi', dolgu: 'clin-soft' })
-        + S.t(x, 207, [['Aşırı salınım', 'Yaygın rijidite'], ['Geri taşıma', 'CO₂, ısı ve laktat artışı'], ['Miyoglobinemi', 'Hiperkalemi']][i], merkez);
+  function filaments(S, short) {
+    let s = '';
+    const left = S.w * (short ? .26 : .16), right = S.w - left, mid = S.w / 2;
+    for (const y of [254, 266, 278]) {
+      s += path(S, `M${left} ${y}h${S.w * .24} M${right} ${y}h-${S.w * .24}`, 'none', 'clin', 2)
+        + path(S, `M${mid - S.w * .12} ${y + 4}h${S.w * .24}`, 'none', 'basic', 4);
+    }
+    for (const x of [left, right]) s += path(S, `M${x} 247l-2 8 4 7 -4 8 3 12`, 'none', 'clin', 3);
+    return s;
+  }
+
+  VIZ.a12b_kalsiyum = el => SEKIL.sahne(el, {
+    ...scene, baslik: 'Retikulumdan kalsiyum salınımı ve ATP ile geri alım',
+    secenek: choice('Kanal yanıtı', ['Malign hipertermi', 'Olağan salınım']),
+    ciz(S, t, p) {
+      const high = p.mode === '0', w = S.w, x = w * .30, pump = w * .71;
+      return store(S, 99) + S.t(w / 2, 33, 'Sarkoplazmik retikulum', middle)
+        + ryr(S, x, 104, 'basic')
+        + path(S, `M${pump - 11} 86q-12 6 -6 18l8 8q-13 15 0 21q15 8 22 -6q6 -12 -4 -18q8 -11 -1 -22Z`, 'clin-soft', 'clin')
+        + stream(S, [ [x, 81], [x, 137], [x + 22, 186], [w * .46, 217] ], t, 'basic', high ? 9 : 3)
+        + stream(S, [ [w * .56, 211], [pump, 165], [pump, 123], [pump, 84] ], t, 'clin', high ? 7 : 2)
+        + S.t(x - 20, 151, 'RYR1', { a: 'end', c: 'b' })
+        + S.t(pump + 15, 155, 'ATP', { c: 'b' })
+        + S.t(w / 2, 173, 'Ca²⁺', middle)
+        + filaments(S, high) + S.t(w / 2, 307, high ? 'Sürekli kasılma' : 'Kasılma', middle);
     },
-    adimlar: [
-      { ad: 'Salınım', metin: 'Anormal RYR1 kanalı sitoplazmaya aşırı Ca²⁺ geçişine izin verir. [[K3 s. 189]]' },
-      { ad: 'Geri taşıma', metin: 'Ca²⁺ retikuluma geri pompalanırken artan ATP tüketimine CO₂, ısı ve laktat üretimi eşlik eder. [[K3 s. 189]]' },
-      { ad: 'Yıkım', metin: 'Hücreler parçalandığında miyoglobinemi ve hiperkalemi gelişir. [[K3 s. 189]]' },
-    ],
+    metin: p => p.mode === '0'
+      ? 'Aşırı Ca²⁺ salınımı rijiditeye yol açar. Geri pompalama ATP tüketimini artırır. CO₂, ısı ve laktat üretimi artar. Hücre yıkımı miyoglobinemi ve hiperkalemiyle sonuçlanır. [[K3 s. 189]]'
+      : 'RYR1 açıldığında depodaki Ca²⁺ sitoplazmaya geçer ve kasılmayı başlatır. Ca²⁺ retikuluma geri pompalanır. [[K3 s. 189]]'
   });
 
   VIZ.a12b_hedef = el => SEKIL.sahne(el, {
-    baslik: 'Süksametonyum ile dantrolenin etki yerleri', vb: [640, 229], vbDar: [360, 229],
-    secenek: secim('İlaç', ['Süksametonyum', 'Dantrolen']),
+    ...scene, baslik: 'Kas yüzeyindeki nikotinik reseptör ve hücre içindeki RYR1',
+    secenek: choice('İlaç', ['Süksametonyum', 'Dantrolen']),
     ciz(S, t, p) {
-      const kavsak = p.sec === '0', x = S.w / 2;
-      function bolge(y, ad, etkin) {
-        return S.kutu(12, y, S.w - 24, 78, { yazi: ad, dolgu: etkin ? 'accent-soft' : 'paper', renk: etkin ? 'accent' : 'line', w: etkin ? 3 : 1 });
-      }
-      return bolge(8, ['Kavşak · nikotinik reseptör', kavsak ? 'Kalıcı depolarizasyon' : 'Elektriksel uyarı'], kavsak)
-        + S.ok([[x, 91], [x, 127]], { renk: 'muted' })
-        + bolge(134, ['Retikulum · RYR1', kavsak ? 'Dantrolenin etki yeri' : 'Ca²⁺ salınımı engellenir'], !kavsak);
+      const surface = p.mode === '0', w = S.w, x = w * .23, ry = w * .68;
+      let s = muscle(S, 102, true) + terminal(S, x, 45)
+        + channel(S, x, 104, surface ? 'accent' : 'basic')
+        + store(S, 231, true) + ryr(S, ry, 237, surface ? 'basic' : 'accent', !surface)
+        + S.t(w - 14, 84, 'Kas yüzeyi', { a: 'end', c: 'b' })
+        + S.t(x, 152, 'ACh reseptörü', middle)
+        + S.t(w * .35, 218, 'Retikulum', middle)
+        + S.t(ry + 33, 270, 'RYR1', { c: 'b' });
+      const target = surface ? [x, 82] : [ry + 9, 254];
+      const from = surface ? [w * .68, 40] : [w * .35, 288];
+      s += S.t(from[0], from[1] - 10, surface ? 'Süksametonyum' : 'Dantrolen', middle)
+        + stream(S, [from, target], t, 'accent', 3);
+      if (!surface) s += S.t(w / 2, 178, 'Ca²⁺ salınımı engellenir', middle);
+      return s;
     },
-    metin: p => p.sec === '0'
-      ? 'Süksametonyumun hedefi kavşaktır: kalıcı depolarizasyon yeni uyarının iletimini keser. [[K3 s. 187]]'
-      : 'Dantrolen kas aksiyon potansiyelini değiştirmeden uyarılma ile kasılma arasındaki eşleşmeyi keser. [[K3 s. 190]]',
+    metin: p => p.mode === '0'
+      ? 'Süksametonyum son plaktaki nikotinik ACh reseptörünü uyarır. Süren depolarizasyon yeni uyarının iletilmesini engeller. [[K3 s. 187]]'
+      : 'Dantrolen RYR1’e bağlanır ve Ca²⁺ salınımını engeller. Kas aksiyon potansiyeli korunurken uyarılma ile kasılma birbirinden ayrılır. [[K3 s. 190]]'
   });
 
-  const varyant = [
-    { ad: 'Eu:Eu', sayi: 80, blok: 'Normal süre' },
-    { ad: 'Eu:Es', sayi: 80, blok: 'Uzama (+)' },
-    { ad: 'Ea:Ea', sayi: 20, blok: 'Uzama (++++)' },
+  const groups = [
+    { ad: 'Eşit inhibisyon', gen: ['Eu:Es'], values: [80] },
+    { ad: '+', gen: ['Eu:Ea', 'Eu:Es', 'Eu:Ef'], values: [60, 80, 75] },
+    { ad: '++', gen: ['Ea:Ef', 'Ef:Es', 'Ef:Ef'], values: [50, 60, 70] },
+    { ad: '++++', gen: ['Ea:Ea', 'Es:Ea', 'Es:Es'], values: [20, 20, null] }
   ];
-  VIZ.a12b_dibukain = el => SEKIL.sahne(el, {
-    baslik: 'Seçilen genotipte dibukainle inhibisyon ve blok süresi', vb: [640, 190], vbDar: [360, 190],
-    secenek: secim('Genotip', varyant.map(v => v.ad)),
-    ciz(S, t, p) {
-      const v = varyant[p.sec], w = S.w - 52;
-      return S.t(S.w / 2, 34, v.ad + ' · inhibisyon %' + v.sayi, merkez)
-        + S.kutu(26, 55, w, 32, { dolgu: 'paper' })
-        + S.kutu(26, 55, w * v.sayi / 100, 32, { dolgu: 'basic', renk: 'basic' })
-        + S.t(S.w / 2, 125, 'Süksametonyum bloğu', { a: 'middle' })
-        + S.t(S.w / 2, 156, v.blok, merkez);
+  VIZ.a12b_dibukain = el => SEKIL.grafik(el, {
+    baslik: 'Blok süresine göre genotiplerde dibukain inhibisyonu',
+    vb: [640, 280], vbDar: [360, 295],
+    secenek: choice('Karşılaştırma', groups.map((g, i) => i ? 'Uzama ' + g.ad : g.ad)),
+    x: { min: -.5, max: 3.5, ad: 'Genotip' },
+    y: { min: 0, max: 100, ad: 'İnhibisyon (%)', adimlar: [0, 20, 40, 60, 80, 100] },
+    ek(S, p, X, Y) {
+      const group = groups[p.mode];
+      // Olağan homozigot her seçimde sabit karşılaştırma noktasıdır.
+      const labels = ['Eu:Eu', ...group.gen];
+      const values = [80, ...group.values];
+      return labels.map((ad, i) => {
+        const x = X((i + .5) * 4 / labels.length - .5), v = values[i], color = i === 0 ? 'basic' : 'clin';
+        const duration = i === 0 ? 'Normal' : p.mode === '0' ? '+' : group.ad;
+        let s = S.t(x, Y(0) + 17, ad, { ...middle, c: 'k b' })
+          + S.t(x, Y(0) + 35, duration, { a: 'middle', c: 'k m' });
+        if (v === null) return s + S.t(x, Y(45), '—', middle);
+        return s + S.cizgi([ [x, Y(0)], [x, Y(v)] ], { renk: color, w: 5 })
+          + S.daire(x, Y(v), 6, { renk: color, dolgu: 'paper', w: 3 })
+          + S.t(x, Y(v) - 12, String(v), middle);
+      }).join('');
     },
-    metin: p => ['Olağan homozigotta inhibisyon %80 ve blok süresi normaldir. [[K3 s. 191]]',
-      'Eu:Es aynı sayıyı verir, ancak blok uzar. [[K3 s. 191]]',
-      'Atipik homozigot enzim daha az inhibe olurken blok belirgin uzar. [[K3 s. 191]]'][p.sec],
+    okuma: p => [
+      'Eu:Eu’da blok süresi normaldir. Karşılaştırma için gösterilen Eu:Es’te inhibisyon yine %80’dir, ancak blok uzar (+).',
+      'Eu:Ea, Eu:Es ve Eu:Ef aynı uzama sınıfındadır (+). İnhibisyon sırasıyla %60, %80 ve %75’tir.',
+      'Ea:Ef, Ef:Es ve Ef:Ef için blok uzaması ++, inhibisyon sırasıyla %50, %60 ve %70’tir.',
+      'Ea:Ea ve Es:Ea’da inhibisyon %20’dir. Es:Es için değer verilmez. Üçünde de blok belirgin uzar (++++).'
+    ][p.mode] + ' [[K3 s. 191]]'
   });
 })();

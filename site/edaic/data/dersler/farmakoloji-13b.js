@@ -42,6 +42,8 @@ SAYFALAR['dersler/farmakoloji/13b'] = {
 <section class="wrap blk ders-sec" id="a13b-fen">
 <h2>Fenilefrin · Direnç yükselirken debi ne olur?</h2>
 <p class="intro">Fenilefrin, β etkisi olmayan, doğrudan ve güçlü bir α₁ agonistidir. [[K3 s. 214]]</p>
+<ul><li><b>IV bolus, 50–100 µg.</b> Basınç hızla yükselir. Etki 5–10 dakika sürer. [[K3 s. 215]]</li>
+<li><b>Kas içi veya deri altı, 2–5 mg.</b> Etki 15 dakikada başlar ve 1 saate kadar sürer. [[K3 s. 215]]</li></ul>
 <div class="viz"><div class="viz-head"><h3>Uygulama yolundan basınç yanıtına</h3></div><div data-viz="a13b_yol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel basınç yanıtı ve uygulama süreleri. [[K3 s. 214–215]]</p></div>
 <p>Direnç ve arter basıncı hızla yükselir, refleks bradikardi gelişebilir ve kalp debisi düşer. [[K3 s. 214–215]]</p>
 <ul class="ozet">
@@ -55,7 +57,10 @@ SAYFALAR['dersler/farmakoloji/13b'] = {
 <section class="wrap blk ders-sec" id="a13b-katekol">
 <h2>Sentetik katekolaminler · Debiyi artıran üç yol</h2>
 <p class="intro">Sentetik ajanlar içinde yalnız izoprenalin, dobutamin ve dopeksamin katekolamindir. [[K3 s. 213]] Üçünde de benzen halkasının 3 ve 4 konumlarında hidroksil grubu vardır. [[K3 s. 213]]</p>
-<div class="viz"><div class="viz-head"><h3>Kalp debisi arttığında basınç nasıl değişir?</h3></div><div data-viz="a13b_debi"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel reseptör ve dolaşım karşılaştırması. [[K3 s. 215–217]]</p></div>
+<ul><li><b>İzoprenalin.</b> β₁ uyarısıyla hız ve kontraktilite artar. β₂ aracılı direnç düşüşü nedeniyle arter basıncı değişkendir. [[K3 s. 215]]</li>
+<li><b>Dobutamin.</b> Hız ve kontraktilite artar. Dirençteki sınırlı düşüşe rağmen basınç genellikle yükselir. [[K3 s. 216]]</li>
+<li><b>Dopeksamin.</b> Kardiyak β₂ uyarısıyla kontraktilite artar. Periferik β₂ uyarısıyla artyük azalır ve basınç düşebilir. [[K3 s. 217]]</li></ul>
+<div class="viz"><div class="viz-head"><h3>Kalp debisi arttığında basınç nasıl değişir?</h3></div><div data-viz="a13b_debi"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Ortak katekol halkası (R: yan zincir). [[K3 s. 213–214]] Dolaşım yanıtı şematik/niteldir. [[K3 s. 215–217]]</p></div>
 <h3>İzoprenalin</h3>
 <ul class="ozet">
 <li><b>Hedef.</b> β₁ ve β₂ reseptörlerinde çok güçlüdür, α etkisi yoktur. [[K3 s. 215]] β₁ uyarısıyla kalp hızı, kontraktilite, otomatisite ve debi artar. [[K3 s. 215]]</li>
@@ -88,7 +93,10 @@ SAYFALAR['dersler/farmakoloji/13b'] = {
 <section class="wrap blk ders-sec" id="a13b-beta">
 <h2>β₂ agonistler · Bronş, potasyum ve uterus</h2>
 <p class="intro">Salbutamolün başlıca hedefi β₂ reseptörüdür ve temel etkisi bronş düz kasını gevşetmektir. [[K3 s. 217]]</p>
-<div class="viz"><div class="viz-head"><h3>Salbutamolün etkisini dokudan sonuca izleyin</h3></div><div data-viz="a13b_doku"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel organ yanıtları. [[K3 s. 217–218]]</p></div>
+<ul><li><b>Akciğer.</b> Hipoksik pulmoner vazokonstriksiyon çözülünce şant artar ve hipoksemi gelişebilir. Nebülize salbutamolle birlikte yeterli oksijen verilmelidir. [[K3 s. 217]]</li>
+<li><b>Potasyum.</b> Na⁺/K⁺ ATPaz uyarılınca K⁺ hücreye girer ve hipokalemi gelişir. [[K3 s. 218]]</li>
+<li><b>Uterus.</b> Bazen prematüre doğum eyleminde kullanılır. [[K3 s. 217]] Gebe uterusu gevşetir. Küçük bir miktarı plasentayı geçer. [[K3 s. 218]]</li></ul>
+<div class="viz"><div class="viz-head"><h3>Salbutamol potasyumu nereye taşır?</h3></div><div data-viz="a13b_doku"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel potasyum taşınması. [[K3 s. 217–218]]</p></div>
 <p>Sentetik sempatomimetik amin olan salbutamol reversibl alt hava yolu obstrüksiyonunda, bazen de prematüre doğum eyleminde kullanılır. [[K3 s. 217]]</p>
 <div class="cols"><div class="card"><h3>Salbutamol preparatları</h3><ul>
 <li>IV infüzyon için seyreltilecek berrak çözelti, 50–500 µg.ml⁻¹. [[K3 s. 217]]</li>
@@ -111,7 +119,9 @@ SAYFALAR['dersler/farmakoloji/13b'] = {
 <section class="wrap blk ders-sec" id="a13b-karma">
 <h2>Karma agonistler · Efedrin ve metaraminol</h2>
 <p class="intro">İki amin de doğrudan ve dolaylı etki gösterir, ancak basınç yükselirken kalp debisinin izlediği yön farklıdır. [[K3 s. 219]]</p>
-<div class="viz"><div class="viz-head"><h3>Rejyonal anestezide iki farklı dolaşım yanıtı</h3></div><div data-viz="a13b_karma"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel hemodinamik karşılaştırma. [[K3 s. 219]]</p></div>
+<ul><li><b>Efedrin.</b> Kalp hızı, kalp debisi ve arter basıncı artar. [[K3 s. 219]]</li>
+<li><b>Metaraminol.</b> Sistemik dirençteki artış basıncı yükseltir. β etkisine rağmen kalp debisi sıklıkla düşer. [[K3 s. 219]]</li></ul>
+<div class="viz"><div class="viz-head"><h3>Efedrinin dolaylı etkisi neden zayıflar?</h3></div><div data-viz="a13b_karma"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel noradrenalin salınımı. [[K3 s. 219]]</p></div>
 <h3>Efedrin</h3>
 <ul class="ozet">
 <li><b>Köken ve sunum.</b> Bazı bitkilerde doğal olarak bulunur, tıbbi kullanım için sentezlenir. [[K3 s. 218]] Dört izomerinden yalnız L biçimi aktiftir. [[K3 s. 219]] Tablet, eliksir, burun damlası ve 30 mg.ml⁻¹ enjeksiyonluk çözelti olarak sunulur. [[K3 s. 219]]</li>

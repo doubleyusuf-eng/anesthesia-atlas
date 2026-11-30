@@ -58,7 +58,7 @@ SAYFALAR['dersler/farmakoloji/14b'] = {
 <section class="wrap blk ders-sec" id="a14b-profil">
   <h2>Reseptör profili</h2>
   <p class="intro">β-blokerlerin tümü kompetitif antagonisttir. [[K3 s. 229]] Aralarındaki farkları reseptör seçiciliği, intrinsik sempatomimetik aktivite ve membran stabilizasyonu belirler. [[K3 s. 229]]</p>
-  <div class="viz"><div class="viz-head"><h3>Parsiyel agonistin etkisi ne zaman yön değiştirir?</h3></div><div data-viz="a14b_tonus"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Sempatik tonusa göre beklenen yanıt. [[K3 s. 230]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Parsiyel agonistin etkisi ne zaman yön değiştirir?</h3></div><div data-viz="a14b_tonus"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Altın renk katekolamini, yeşil parsiyel agonisti gösterir. Reseptörün altındaki yayları karşılaştırın. [[K3 s. 230]]</p></div>
   <p>Parsiyel agonist yeterli afiniteyle bağlansa da tam agonistin maksimum yanıtına ulaşamaz. [[K3 s. 230]] Teorik olarak bu ilaçların hafif kalp yetmezliğinde bradikardi veya yetmezlik tetikleme olasılığının daha düşük olması beklenir. [[K3 s. 230]] Ağır yetmezlikte debiyi daha da düşüreceğinden bu ilaçlar kullanılmamalıdır. [[K3 s. 230]]</p>
   <div class="tbl-wrap a14b-tablo"><table class="tbl"><caption>β₁ seçiciliğine göre profiller · − yok, + ve ++ artan derece, ± kitaptaki işaret [[K3 s. 230]]</caption><thead><tr><th>İlaç</th><th>β₁ seçiciliği</th><th>Parsiyel agonizm</th><th>Membran stabilizasyonu</th></tr></thead><tbody>
   ${A14B_PROFIL.map(([ad, b, isa, ms]) => `<tr><th scope="row">${ad}</th><td data-label="β₁ seçiciliği">${b}</td><td data-label="Parsiyel agonizm">${isa}</td><td data-label="Membran stabilizasyonu"><span>${ms} [[K3 s. 230]]</span></td></tr>`).join('')}
@@ -95,7 +95,7 @@ SAYFALAR['dersler/farmakoloji/14b'] = {
 <section class="wrap blk ders-sec" id="a14b-kinetik">
   <h2>Emilimden eliminasyona</h2>
   <p class="intro">Lipitte çözünürlük, β-blokerlerin bağırsaktan emilimi, hepatik metabolizması ve beyne geçişi arasındaki farkların temelidir. [[K3 s. 231]]</p>
-  <div class="viz"><div class="viz-head"><h3>Emilim ve oral biyoyararlanım hangi ilaçlarda ayrışır?</h3></div><div data-viz="a14b_kinetik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Her çubuk ayrı bir yüzdeyi gösterir, üçü toplanmaz. [[K3 s. 233]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Emilim ve oral biyoyararlanım hangi ilaçlarda ayrışır?</h3></div><div data-viz="a14b_kinetik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kesikli doğru üzerinde emilim ve oral biyoyararlanım eşittir. [[K3 s. 233]]</p></div>
   <p>Atenolol gibi lipitte az çözünenler bağırsaktan az emilir, hepatik metabolizmaları sınırlıdır ve çoğunlukla değişmeden idrara geçerler. [[K3 s. 231]] Lipofilik ilaçlar iyi emilir, karaciğerde yaygın metabolize olur ve daha kısa yarılanma ömürleri nedeniyle daha sık verilirler. [[K3 s. 231]] Kan–beyin bariyerini geçmeleri sedasyon ve kâbuslara yol açabilir, proteine bağlanma ise ilaçlar arasında değişir. [[K3 s. 231]]</p>
   <div class="tbl-wrap a14b-tablo"><table class="tbl"><caption>Eliminasyon ve aktif metabolitler [[K3 s. 233]]</caption><thead><tr><th>İlaç</th><th>Lipitte çözünürlük</th><th>Yarılanma ömrü (saat)</th><th>Klirens yolu</th><th>Aktif metabolit</th></tr></thead><tbody>
   ${A14B_KINETIK.map(([ad, lipit, omur, yol, aktif]) => `<tr><th scope="row">${ad}</th><td data-label="Lipitte çözünürlük">${lipit}</td><td data-label="Yarılanma ömrü (saat)">${omur}</td><td data-label="Klirens yolu">${yol}</td><td data-label="Aktif metabolit"><span>${aktif} [[K3 s. 233]]</span></td></tr>`).join('')}
@@ -105,7 +105,8 @@ SAYFALAR['dersler/farmakoloji/14b'] = {
 <section class="wrap blk ders-sec" id="a14b-selektif">
   <h2>Kardiyoselektif ilaçlar</h2>
   <p class="intro">Asebutolol yalnız oral, esmolol yalnız intravenöz kullanılır. [[K3 s. 232–234]] Esmololün etkisi hızla başlar ve hızla sonlanır. [[K3 s. 233]]</p>
-  <div class="viz"><div class="viz-head"><h3>Esmololün iki berrak çözeltisi</h3></div><div data-viz="a14b_esmolol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Preparata göre uygulama ve titrasyon. [[K3 s. 233]]</p></div>
+  <div class="tbl-wrap a14b-tablo"><table class="tbl"><caption>Esmolol preparatları ve uygulama [[K3 s. 233]]</caption><thead><tr><th>10 ml içindeki miktar</th><th>Uygulama</th></tr></thead><tbody><tr><th scope="row">2.5 g</th><td data-label="Uygulama">Seyreltilerek infüzyon, 50–200 μg.kg⁻¹.dk⁻¹.</td></tr><tr><th scope="row">100 mg</th><td data-label="Uygulama">Etkiye göre titre edilen 10 mg’lık boluslar.</td></tr></tbody></table></div>
+  <div class="viz"><div class="viz-head"><h3>Esmololün bir yarılanma ömründe ne kadarı kalır?</h3></div><div data-viz="a14b_esmolol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Eğri, tek doz sonrası eliminasyonun matematiksel modelidir. Ana metindeki yarılanma ömrü kullanılmıştır. [[K3 s. 234]]</p></div>
   <p>Esmolol perioperatif taşikardi ve hipertansiyonun kısa süreli tedavisinde ve akut supraventriküler taşikardide kullanılır. [[K3 s. 233]]</p>
   <h3>Esmolol</h3><ul class="ozet">
     <li>Yüksek lipofilisite ve β₁ seçiciliğine karşın intrinsik sempatomimetik aktivitesi veya membran stabilize edici etkisi yoktur. [[K3 s. 233]] Proteine bağlanması %60, dağılım hacmi 3.5 l.kg⁻¹’dir. [[K3 s. 234]]</li>
@@ -134,7 +135,8 @@ SAYFALAR['dersler/farmakoloji/14b'] = {
 <section class="wrap blk ders-sec" id="a14b-rasemik">
   <h2>Propranolol ve sotalol</h2>
   <p class="intro">İki ilaç da nonselektif β-blokerdir, parsiyel agonizm göstermez ve rasemik karışım olarak bulunur. [[K3 s. 234–235]]</p>
-  <div class="viz"><div class="viz-head"><h3>Hangi izomer hangi etkiyi taşır?</h3></div><div data-viz="a14b_izomer"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · İzomerlerin farmakolojik etkileri. [[K3 s. 234–235]]</p></div>
+  <div class="tbl-wrap a14b-tablo"><table class="tbl"><caption>Rasemik β-blokerlerin izomerleri [[K3 s. 234–235]]</caption><thead><tr><th>İlaç</th><th>İzomer</th><th>Etki</th></tr></thead><tbody><tr><th scope="row">Propranolol</th><td data-label="İzomer">S</td><td data-label="Etki">İlaç etkilerinin çoğu.</td></tr><tr><th scope="row">Propranolol</th><td data-label="İzomer">R</td><td data-label="Etki">Periferik T₄ → T₃ dönüşümünün engellenmesi.</td></tr><tr><th scope="row">Sotalol</th><td data-label="İzomer">D</td><td data-label="Etki">Sınıf III antiaritmik etki.</td></tr><tr><th scope="row">Sotalol</th><td data-label="İzomer">L</td><td data-label="Etki">Sınıf III ve sınıf II (β-blokaj) etkileri.</td></tr></tbody></table></div>
+  <div class="viz"><div class="viz-head"><h3>Hangi izomer hangi etkiyi taşır?</h3></div><div data-viz="a14b_izomer"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Simgeler dört farklı grubu temsil eder. Merkezler çakıştığında öne uzanan dolu kamaların yönünü karşılaştırın. [[K3 s. 234–235]]</p></div>
   <p>Propranolol terapötik konsantrasyonlarda grubun sistemik etkilerinin tümünü gösterir. [[K3 s. 234]] Hem tiroid hormonlarının etkisini hem de periferik T₄ → T₃ dönüşümünü engellediğinden tirotoksikozda tercih edilir. [[K3 s. 234]]</p>
   <h3>Propranolol</h3><ul class="ozet">
     <li><b>Diğer kullanımlar.</b> Hipertansiyon, anjina, esansiyel tremor ve migren profilaksisi. [[K3 s. 234]]</li>
@@ -153,7 +155,7 @@ SAYFALAR['dersler/farmakoloji/14b'] = {
 <section class="wrap blk ders-sec" id="a14b-kombine">
   <h2>Labetalol ile kombine α- ve β-blokaj</h2>
   <p class="intro">Labetalol α₁ reseptörlerini seçici, β reseptörlerini nonselektif olarak bloke eder. [[K3 s. 235]] İki asimetrik merkezden doğan dört stereoizomer eşit oranlardadır. [[K3 s. 235]] α₁ etkisini muhtemelen SR, β-blokajı ise RR izomeri sağlar. [[K3 s. 235]]</p>
-  <div class="viz"><div class="viz-head"><h3>Uygulama yolu blokaj oranını nasıl değiştirir?</h3></div><div data-viz="a14b_labetalol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Çubuklar aynı uygulama yolundaki göreli blokajı gösterir. [[K3 s. 235]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Uygulama yolu blokaj oranını nasıl değiştirir?</h3></div><div data-viz="a14b_labetalol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kesikli çizgiler damarın başlangıç çapını gösterir. Alttaki noktalar aynı uygulama yolundaki göreli blokajı karşılaştırır. [[K3 s. 235]]</p></div>
   <p>α₁-blokaj periferik damarları genişletirken β-blokaj refleks taşikardiyi önler. [[K3 s. 236]] Miyokardın artyükü ve oksijen gereksinimi azalır, bu durum anjinada yarar sağlar. [[K3 s. 236]]</p>
   <ul class="ozet">
     <li><b>IV.</b> Renksiz çözelti 5 mg.ml⁻¹ labetalol içerir. [[K3 s. 236]] Hipertansif krizlerde ve anestezi sırasında hipotansiyonu kolaylaştırmak için 5–20 mg IV doz toplam 200 mg’a kadar titre edilir. [[K3 s. 236]]</li>

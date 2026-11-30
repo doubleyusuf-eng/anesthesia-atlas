@@ -39,7 +39,7 @@ SAYFALAR['dersler/farmakoloji/12a'] = {
 <section class="wrap blk ders-sec" id="a12a-kavsak">
 <h2>Motor sinir kas lifine nerede ulaşır?</h2>
 <p class="intro">Nöromüsküler kavşakta motor nöron, iskelet kası lifine kimyasal yolla sinyal iletir. [[K3 s. 182]]</p>
-<div class="viz"><div class="viz-head"><h3>Kas lifi üzerinde sinir uçları</h3></div><div data-viz="a12a_uc"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel innervasyon haritası. [[K3 s. 182]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Kas lifi üzerinde sinir uçları</h3></div><div data-viz="a12a_uc"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Üstte en plaque, altta en grappe innervasyon. [[K3 s. 182]]</p></div>
 <ul><li><b>En plaque.</b> Hızlı Aα nöronunun son kısa parçası miyelinsizdir ve tek terminali lifin ortasındaki yüzey oluğuna yerleşir. [[K3 s. 182]]</li>
 <li><b>En grappe.</b> İntraoküler kaslarda, intrinsik larenks kaslarında ve bazı yüz kaslarında daha yavaş Aγ nöronlarının terminalleri yüzeye dağılır. [[K3 s. 182]] Kasılma için uyarı dalgasının bütün terminallere yayılması gerekir. [[K3 s. 182]]</li></ul>
 <p>Postsinaptik zarın çok sayıdaki kıvrımının omuzlarında nikotinik asetilkolin (ACh) reseptörleri kümelenir. [[K3 s. 182]] ACh’yi hidroliz eden asetilkolinesteraz (AChE) ise yarıklarda bulunur. [[K3 s. 182–183]]</p>
@@ -47,7 +47,7 @@ SAYFALAR['dersler/farmakoloji/12a'] = {
 <section class="wrap blk ders-sec" id="a12a-iletim">
 <h2>Bir sinir impulsundan kasılmaya</h2>
 <p class="intro">Sinir ucuna giren Ca²⁺ ACh salınımını, kas lifinde sarkoplazmik retikulumdan salınan Ca²⁺ ise kasılmayı başlatır. [[K3 s. 182–183]]</p>
-<div class="viz"><div class="viz-head"><h3>ACh’nin izlediği yol</h3></div><div data-viz="a12a_dongu"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel süreç. [[K3 s. 182–183]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Vezikülden kas zarındaki kanala</h3></div><div data-viz="a12a_dongu"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Noktalar veziküllerdeki ve sinaptik aralıktaki ACh’yi gösterir. Şematik kesit. [[K3 s. 182–183]]</p></div>
 <div class="cols"><div class="card"><h3>Sentez ve depolama</h3><p>Aksoplazmada asetil-koenzim A ile kolinden ACh sentezlenir ve küçük sinaptik veziküllere taşınır. [[K3 s. 182]] Kolin hem besinlerden hem parçalanan ACh’den sağlanır. [[K3 s. 182]]</p><p>Bir aksiyon potansiyeli yaklaşık 200 vezikülün içeriğini boşaltır ve her vezikülde yaklaşık 10 000 ACh molekülü bulunur. [[K3 s. 182]]</p></div>
 <div class="card"><h3>Reseptör ve kanal</h3><p>Erişkin nikotinik reseptörü, beş alt birimli (2α, β, ε, δ), 250 000 Da’lık integral zar proteinidir. [[K3 s. 182]] İki α alt biriminin her biri 40 000 Da’dır ve ilk ACh’nin bağlanması ikincinin ACh’ye afinitesini artırır. [[K3 s. 182]]</p><p>ACh ve tüm nöromüsküler blokerlerde α alt birimine çekilen grup kuaterner azottur [−N⁺(CH₃)₃]. [[K3 s. 182–183]]</p></div></div>
 <p><b>Reseptör akımından aksiyon potansiyeline.</b> İki α alt birimine ACh bağlanınca merkezi kanal açılır. [[K3 s. 182]] Na⁺, K⁺ ve Ca²⁺ geçişiyle oluşan minyatür son plak potansiyelleri toplanır. [[K3 s. 183]] Eşiğe ulaşılınca voltaj kapılı Na⁺ kanalları açılır ve hızlı depolarizasyon kas yüzeyi boyunca yayılan aksiyon potansiyelini doğurur. [[K3 s. 183]]</p>
@@ -56,7 +56,7 @@ SAYFALAR['dersler/farmakoloji/12a'] = {
 <section class="wrap blk ders-sec" id="a12a-uyari">
 <h2>Uyarıyı verin, kas yanıtını okuyun</h2>
 <p class="intro">Beş temel uyarı örüntüsü, motor siniri uyardıktan sonra kasın nasıl kasıldığını izleyerek bloğu değerlendirmeyi sağlar. [[K3 s. 184]]</p>
-<div class="viz"><div class="viz-head"><h3>Aynı uyarı dizisi, farklı blok</h3></div><div data-viz="a12a_sonme"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel kas yanıtları. [[K3 s. 184–186]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Aynı uyarı dizisi, farklı blok</h3></div><div data-viz="a12a_sonme"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Aynı kuvvet ölçeğinde şematik kayıtlar. [[K3 s. 184–186]]</p></div>
 <div class="tbl-wrap"><table class="tbl"><caption>Kısmi blokta kas yanıtını karşılaştırma</caption>
 <thead><tr><th scope="col">Uyarı</th><th scope="col">Depolarizan blok</th><th scope="col">Nondepolarizan blok</th></tr></thead>
 <tbody><tr><th scope="row">Dörtlü uyarı</th><td>Dört seğirme de küçülür, yükseklikleri eşit kalır. [[K3 s. 184]]</td><td>Ardışık seğirmeler küçülür, T4 ilk yanıttan düşüktür. [[K3 s. 184]] [[K3 s. 186]]</td></tr>
@@ -74,7 +74,7 @@ SAYFALAR['dersler/farmakoloji/12a'] = {
 <section class="wrap blk ders-sec" id="a12a-tof">
 <h2>Dörtlü uyarıda yükseklik ve sayı</h2>
 <p class="intro">Dörtlü uyarıda (TOF) dört kez, 2 Hz frekansta, 0,1 milisaniyelik uyarı verilir ve başlangıç seğirme yüksekliğini bilmek gerekmez. [[K3 s. 186]]</p>
-<div class="viz"><div class="viz-head"><h3>Nondepolarizan blok derinleşirken</h3></div><div data-viz="a12a_tof"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel yükseklikler. Reseptör işgali basamakları çevirideki değerlerdir. [[K3 s. 186]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Nondepolarizan blok derinleşirken</h3></div><div data-viz="a12a_tof"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel yükseklikler. Kesikli çizgi blok öncesi seğirme yüksekliğidir. [[K3 s. 186]]</p></div>
 <ul><li><b>Oran.</b> Dördüncü seğirme yüksekliğini ilkine bölün (T4/T1). [[K3 s. 186]] Oranı pratikte değerlendirmek güçtür. [[K3 s. 186]]</li>
 <li><b>Sayım.</b> Yanıt veren seğirmelerin sayısı derin nondepolarizan blok hakkında bilgi verir. [[K3 s. 186]]</li></ul>
 <p><b>Sönme nerede başlar?</b> Reseptör işgali %70’i geçtiğinde T4 küçülmeye başlar. [[K3 s. 186]] T4 yüksekliğinin dörtte birini kaybettiğinde T1 de küçülmeye başlar ve işgal %75–80’e ulaşmıştır. [[K3 s. 186]]</p>

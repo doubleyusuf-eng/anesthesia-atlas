@@ -39,6 +39,10 @@ SAYFALAR['dersler/farmakoloji/13c'] = {
 <section class="wrap blk ders-sec" id="a13c-amino">
 <h2>Aminofilin</h2>
 <p class="intro">Bu metilksantin, beş fosfodiesteraz (PDE) izoenzimini de inhibe ederek hücre içinde cAMP’yi ve muhtemelen cGMP’yi artırır. [[K3 s. 220]]</p>
+<ul>
+<li>Simetidin, eritromisin, siprofloksasin ve oral kontraseptifler eliminasyonu geciktirebilir. Dozun azaltılması önerilir. [[K3 s. 221]]</li>
+<li>Fluvoksamin aminofilin düzeyini keskin biçimde yükseltebilir. Birlikte kullanımdan kaçınılır. [[K3 s. 221]]</li>
+<li>Fenitoin, karbamazepin, barbitüratlar ve rifampisin klirensi artırır. Doz artışı gerekebilir. Sigara kullanımı da klirensi artırır. [[K3 s. 221]]</li></ul>
 <div class="viz"><div class="viz-head"><h3>Aminofilin klirensini ne değiştirir?</h3></div><div data-viz="a13c_klirens"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 221]]</p></div>
 <p>Düşük hepatik ekstraksiyon nedeniyle metabolizma karaciğer kan akımından bağımsızdır. [[K3 s. 221]] Karaciğerde P450 inaktif metabolitler oluşturur ve aynı yoldan metabolize olan ilaçlarla etkileşim görülür. [[K3 s. 221]]</p>
 <div class="cols">
@@ -63,7 +67,7 @@ SAYFALAR['dersler/farmakoloji/13c'] = {
 <section class="wrap blk ders-sec" id="a13c-pde">
 <h2>Selektif PDE III inhibitörleri</h2>
 <p class="intro">Enoksimon bir imidazolon, milrinon bir bipiridin türevidir ve her ikisi de PDE III’ü seçici olarak inhibe eder. [[K3 s. 221–222]]</p>
-<div class="viz"><div class="viz-head"><h3>Enoksimon kalpte ve damarda nasıl etki eder?</h3></div><div data-viz="a13c_doku"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Doku yolları şematik/nitel. Çubuklar başlangıca göre yaklaşık yüzde değişimini gösterir. [[K3 s. 222]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Enoksimon kalpte ve damarda nasıl etki eder?</h3></div><div data-viz="a13c_doku"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Hareket şematik/nitel. Miyokard açıklamasındaki yüzdeler kalp yetmezliğinde başlangıca göre yaklaşık değişimdir. [[K3 s. 222]]</p></div>
 <p>Kalp ve damar düz kasında cAMP’nin ve muhtemelen cGMP’nin yıkımı azalır. [[K3 s. 222]] Kasılma gücündeki artışa vazodilatasyon eşlik ettiği için enoksimona <b>inodilatör</b> denir. [[K3 s. 222]]</p>
 <h3>Preparat, kullanım ve atılım</h3>
 <div class="tbl-wrap"><table class="tbl a13c-tablo"><thead><tr><th>Konu</th><th>Enoksimon</th><th>Milrinon</th></tr></thead><tbody>
@@ -96,7 +100,11 @@ SAYFALAR['dersler/farmakoloji/13c'] = {
 <section class="wrap blk ders-sec" id="a13c-diger">
 <h2>Glukagon, kalsiyum ve tiroid hormonları</h2>
 <p class="intro">Glukagonun kalp yetmezliğindeki rolü sınırlıdır, ancak β-bloker doz aşımında zaman zaman kullanılır. [[K3 s. 223]]</p>
-<div class="viz"><div class="viz-head"><h3>Hangi durumda hangi ajan?</h3></div><div data-viz="a13c_kullanim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 223]]</p></div>
+<ul>
+<li>Glukagon, β-bloker doz aşımında zaman zaman kullanılır. [[K3 s. 223]]</li>
+<li>İntravenöz Ca²⁺ tuzlarının kullanımı hiperkalemi ve Ca²⁺ kanal antagonisti doz aşımına bağlı dolaşım kollapsıyla sınırlıdır. [[K3 s. 223]]</li>
+<li>T₃ ve T₄ bu bağlamda yalnız hipotiroidizm tedavisinde kullanılır. [[K3 s. 223]]</li></ul>
+<div class="viz"><div class="viz-head"><h3>Glukagon hücre içinde cAMP’yi nasıl artırır?</h3></div><div data-viz="a13c_kullanim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 223]]</p></div>
 <ul class="ozet">
 <li><b>Glukagon.</b> Pankreasın α hücrelerinden salgılanan bir polipeptittir. [[K3 s. 223]] β-bloker doz aşımında 10 mg başlangıç bolusunu 5 mg.saat⁻¹’ye kadar infüzyon izler. [[K3 s. 223]] Kitap olası komplikasyonlar arasında hiperglisemi ve hiperkalemiyi sayar. [[K3 s. 223]]</li>
 <li><b>Ca²⁺ tuzları.</b> İntravenöz kalsiyum çoğu kez kan basıncını yalnız birkaç dakikalığına yükseltir. [[K3 s. 223]]</li>

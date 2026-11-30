@@ -40,7 +40,7 @@ SAYFALAR['dersler/farmakoloji/16a'] = {
 <section class="wrap blk ders-sec" id="a16a-damar">
   <h2>Sodyum nitroprussid ve damar yanıtı</h2>
   <p class="intro">Sodyum nitroprussid (SNP) inorganik bir kompleks ve ön ilaçtır. [[K3 s. 257]] Gliseril trinitrat (GTN) ise organik bir nitrattır. [[K3 s. 259]]</p>
-  <div class="viz"><div class="viz-head"><h3>Aynı hücresel yol, farklı damar yanıtı</h3></div><div data-viz="a16a_damar"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel karşılaştırma. [[K3 s. 257]] [[K3 s. 259]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Aynı hücresel yol, farklı damar yanıtı</h3></div><div data-viz="a16a_damar"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kesikli çizgi başlangıçtaki lümen sınırını gösterir. Çap değişimleri nitel olarak çizilmiştir. [[K3 s. 257]] [[K3 s. 259]]</p></div>
   <p>SNP ile arter ve venlerin birlikte genişlemesi kalp yetmezliğinde hem artyükü hem önyükü azaltır. [[K3 s. 257]]</p>
   <ul class="ozet">
     <li><b>Kalp debisi.</b> Debiyi refleks taşikardi korur, fakat kalp yetmezliğinde yüklerin azalmasıyla debi kalp hızı artmadan yükselir. [[K3 s. 257]]</li>

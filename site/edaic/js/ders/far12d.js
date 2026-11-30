@@ -1,111 +1,131 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const alan = { vb: [560, 235], vbDar: [360, 235] };
+  const sahne = { vb:[520,250], vbDar:[360,250], hareket:true, sure:8 };
+  const orta = { a:'middle', c:'b' };
+  const grup = (x,y,icerik,olcek=1) =>
+    `<g transform="translate(${x} ${y}) scale(${olcek})">${icerik}</g>`;
+  const yol = (S,d,renk,dolgu='none',w=2) =>
+    `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(renk)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const ilerle = (t,a,b) => Math.min(1,Math.max(0,(t-a)/(b-a)));
 
-  function etiket(S, y, metin) {
-    return S.t(S.w / 2, y, metin, { a: 'middle', c: 'b' });
+  // Aynı kesit, üç sahnede de aktif bölgenin konumunu sabit tutar.
+  function cep(S) {
+    return yol(S,'M-147 25 Q-159 -5 -136 -30 Q-116 -51 -91 -43 Q-75 -41 -66 -18 Q-58 3 -42 4 Q-30 9 -15 5 Q5 -2 20 5 Q41 13 54 3 Q63 -2 68 -24 Q74 -46 96 -44 Q127 -47 143 -25 Q160 -3 146 23 Q133 50 104 49 Q84 45 64 54 Q40 67 11 57 Q-13 48 -36 58 Q-63 69 -89 54 Q-98 48 -112 49 Q-136 48 -147 25Z','basic','basic-soft')
+      + yol(S,'M-137 13 Q-128 34 -105 32 Q-83 29 -68 43 M96 -31 Q125 -34 136 -14 M16 41 Q39 51 61 38','basic','none',1)
+      + yol(S,'M-59 -3 Q-52 7 -40 5 M28 8 Q42 13 53 4','accent','none',4);
   }
-
-  VIZ.a12d_enzim = el => SEKIL.adim(el, {
-    ...alan, baslik: 'AChE aktif bölgesinde substrat ve edrofonyum', oto: false,
-    ortak: (S, i) => {
-      const x = S.w / 2;
-      const ad = ['Asetilkolin', 'Edrofonyum', 'ACh veya edrofonyum'][i];
-      return S.kutu(x-152, 118, 304, 91, { dolgu: 'basic-soft', renk: 'basic' })
-        + etiket(S, 192, 'Asetilkolinesteraz')
-        + S.rozet(x-75, 135, 'Anyonik bölge', { w: 134 })
-        + S.rozet(x+75, 135, 'Esteratik bölge', { w: 138 })
-        + S.kutu(x-104, 12, 208, 40, { yazi: ad, renk: 'clin', dolgu: 'clin-soft' })
-        + (i === 1
-          ? S.cizgi([[x-75,52],[x-75,121]], { renk:'clin', kesik:true })
-            + S.cizgi([[x+75,52],[x+75,121]], { renk:'clin', kesik:true })
-            + S.t(x-85,89,'N⁺',{a:'end'}) + S.t(x+85,89,'OH')
-          : S.ok([[x,57],[x,113]], { renk:'clin', cift:i === 2 }));
-    },
-    adimlar: [
-      { ad:'Substrat', metin:'ACh aktif bölgeye ulaşınca AChE tarafından hidrolize edilir. [[K3 s. 199]]' },
-      { ad:'Bağlanma', metin:'Edrofonyumun kuaterner amin grubu anyonik bölgeye çekilir, hidroksil grubu esteratik bölgeyle hidrojen bağı kurar. [[K3 s. 199]] Böylece kompleks kararlı hâle gelir ve ACh aktif bölgeye erişemez. [[K3 s. 199]]' },
-      { ad:'Yarışma', metin:'Kovalent bağ oluşmadığı için ACh enzim için edrofonyumla yarışabilir. [[K3 s. 199–200]] Edrofonyum ayrıca ACh salınımını artırır. [[K3 s. 200]]' }
-    ]
-  });
-
-  function zincir(S, basamaklar) {
-    const x = S.w / 2;
-    return basamaklar.map((ad, i) => {
-      const y = 8 + i * 78;
-      const ok = i ? S.ok([[x,y-25],[x,y-4]], { renk:'muted' }) : '';
-      return ok + S.kutu(x-145,y,290,49,{
-        yazi:ad, renk:i === 2 ? 'clin':'basic', dolgu:i === 2 ? 'clin-soft':'basic-soft'
-      });
-    }).join('');
+  function secenek(ad,ciftler) {
+    return { id:'secim', ad, liste:ciftler.map(([d,ad])=>({d,ad})) };
   }
-
-  VIZ.a12d_karbamat = el => SEKIL.sahne(el, {
-    ...alan, baslik:'Substrata göre AChE’nin dönüşümü',
-    secenek:{ id:'substrat', ad:'Enzimle tepkimeye giren madde', liste:[
-      { d:'ach', ad:'Asetilkolin' }, { d:'ester', ad:'Karbamat esteri' }
-    ] },
-    ciz:(S,t,p) => zincir(S,p.substrat === 'ach'
-      ? ['ACh + enzim', 'Asetillenmiş AChE', 'Hidroliz daha hızlı']
-      : ['Karbamat esteri + enzim', 'Karbamillenmiş AChE', 'Hidroliz çok daha yavaş']),
-    metin:p => p.substrat === 'ach'
-      ? 'Her iki substrat da enzimle tepkimede hidrolize olur, ancak ACh enzime asetil grubu aktarır. [[K3 s. 200]]'
-      : 'Karbamil grubunun yavaş hidrolizi enzimi uzun süre işlevsiz bırakır, bu sırada ACh yıkılamaz. [[K3 s. 200]]'
-  });
-
-  VIZ.a12d_fosfat = el => SEKIL.sahne(el, {
-    ...alan, baslik:'Fosforillenmiş enzimin iki farklı sonucu',
-    secenek:{ id:'yol', ad:'Düzelme yolu', liste:[{d:'sentez',ad:'Yeni enzim'},{d:'oksim',ad:'Oksim etkisi'}] },
-    ciz:(S,t,p) => zincir(S,['Fosforillenmiş AChE',
-      p.yol === 'sentez' ? 'Kararlı kompleks' : 'Oksimle hidroliz',
-      p.yol === 'sentez' ? 'İşlev için yeni enzim sentezi' : 'Mevcut enzimin reaktivasyonu']),
-    metin:p => p.yol === 'sentez'
-      ? 'Karbamil kompleksine göre fosforillenmiş kompleks çok kararlıdır, bu yüzden düzelme pratikte yeni enzim sentezine bağlıdır. [[K3 s. 202]]'
-      : 'Pralidoksim ve kitabın “obidoksin” diye adlandırdığı oksim hidrolizi destekleyerek fosforillenmiş enzimi yeniden etkinleştirir. [[K3 s. 203]]'
-  });
-
-  const halkalar = {
-    alfa: { ad:'α', sayi:6 }, beta:{ ad:'β', sayi:7 }, gama:{ ad:'γ', sayi:8 }
-  };
-  VIZ.a12d_halka = el => SEKIL.sahne(el, {
-    ...alan, baslik:'Siklodekstrin halkasında şeker sayısı ve bağlanma boşluğu',
-    secenek:{ id:'tur', ad:'Halka türü', liste:Object.entries(halkalar).map(([d,h]) => ({ d, ad:h.ad })) },
-    ciz:(S,t,p) => {
-      const h = halkalar[p.tur], x = S.w/2, y = 108, r = 67;
-      let svg = S.daire(x,y,r,{dolgu:'accent-soft',renk:'basic',w:4});
-      for (let i=0;i<h.sayi;i++) {
-        const a = i*2*Math.PI/h.sayi-Math.PI/2;
-        svg += S.daire(x+r*Math.cos(a),y+r*Math.sin(a),12,{dolgu:'basic-soft',renk:'basic'});
+  VIZ.a12d_enzim = el => SEKIL.sahne(el,{
+    ...sahne, baslik:'Edrofonyumun aktif bölgedeki iki teması',
+    secenek:secenek('Aktif bölge',[ ['ilac','Edrofonyum'],['serbest','Serbest enzim'] ]),
+    ciz:(S,t,p)=>{
+      const ilac = p.secim === 'ilac';
+      const x = S.w/2, y = 154;
+      const inis = ilac ? ilerle(t+1,0,3) : ilerle(t,0,4);
+      const dy = -52+45*inis;
+      let svg = grup(x,y,cep(S));
+      if (ilac) {
+        const halka = yol(S,'M-20 -11 L-10 -29 H11 L21 -11 L11 7 H-10Z M-14 -12 L-7 -24 M10 -23 L15 -13 M7 2 H-7 M-20 -11 L-32 -6 M11 7 L25 7','clin');
+        svg += grup(x,y+dy-23,halka+S.t(-46,1,'N⁺',orta)+S.t(42,13,'OH',orta));
+        if (inis > .9) svg += S.cizgi([ [x-46,y-22],[x-46,y+1] ],{renk:'accent',kesik:true})
+          + S.cizgi([ [x+42,y-14],[x+42,y+5] ],{renk:'accent',kesik:true});
       }
-      return svg + (p.tur === 'gama'
-        ? S.kutu(x-55,y-17,110,34,{yazi:'Rokuronyum',dolgu:'clin-soft',renk:'clin'})
-        : S.t(x,y,['Hidrofobik','boşluk'],{a:'middle'}))
-        + etiket(S,217,h.ad+' · '+h.sayi+' şeker');
+      svg += grup(x+(ilac ? -96 : 0),ilac ? 44 : 60+77*inis,
+        yol(S,'M-22 0 l9 -6 10 6 10 -6 12 6','clin')+S.t(0,-12,'ACh',orta));
+      return svg+S.t(x-78,233,'Anyonik bölge',orta)+S.t(x+78,233,'Esteratik bölge',orta)
+        + yol(S,`M${x-80} 212 L${x-48} 166 M${x+80} 212 L${x+42} 170`,'muted','none',1);
     },
-    metin:p => p.tur === 'gama'
-      ? 'Sugammadeks sekiz şekerli γ halkasında rokuronyumu veya vekuronyumu tutar. [[K3 s. 203]]'
-      : halkalar[p.tur].ad+' halkasında '+halkalar[p.tur].sayi+' şeker vardır, çevredeki daireler bu şekerleri gösterir. [[K3 s. 203]]'
+    metin:p=>p.secim === 'ilac'
+      ? 'N⁺ anyonik bölgeye çekilir. OH esteratik bölgeyle hidrojen bağı kurar. Edrofonyum bağlıyken ACh cebe erişemez. [[K3 s. 199]]'
+      : 'Serbest enzimde ACh aktif bölgeye ulaşınca AChE tarafından hidrolize edilir. [[K3 s. 199]] Edrofonyumla kovalent bağ oluşmaz, bu yüzden ACh enzim için yarışabilir. [[K3 s. 199–200]]'
   });
 
-  const dozlar = {
-    post:{ ad:'Posttetanik', bulgu:'Posttetanik seğirme var', doz:'4 mg.kg⁻¹', tur:'Rutin geri döndürme',
-      metin:'Bir miktar posttetanik seğirme aktivitesi varsa rokuronyum veya vekuronyum bloğu için 4 mg.kg⁻¹ sugammadeks kullanılır. [[K3 s. 203]]' },
-    t2:{ ad:'TOF · T2', bulgu:'TOF’ta T2 yanıtı var', doz:'2 mg.kg⁻¹', tur:'Rutin geri döndürme',
-      metin:'Dörtlü uyarının ikinci yanıtı göründüğünde rokuronyum veya vekuronyum bloğu için doz 2 mg.kg⁻¹’dir. [[K3 s. 203]]' },
-    acil:{ ad:'Acil', bulgu:['1,2 mg.kg⁻¹ rokuronyumun','hemen ardından'], doz:'16 mg.kg⁻¹', tur:'Acil geri döndürme',
-      metin:'1,2 mg.kg⁻¹ rokuronyumun hemen ardından bloğu acilen geri döndürmek için 16 mg.kg⁻¹ sugammadeks gerekir. [[K3 s. 204]]' }
-  };
-  VIZ.a12d_doz = el => SEKIL.sahne(el, {
-    ...alan, baslik:'Rutin veya acil geri döndürmede sugammadeks dozu',
-    secenek:{ id:'durum', ad:'Klinik durum', liste:Object.entries(dozlar).map(([d,k]) => ({d, ad:k.ad})) },
-    ciz:(S,t,p) => {
-      const k = dozlar[p.durum], x = S.w/2;
-      return etiket(S,28,k.tur)
-        + S.kutu(x-146,46,292,58,{yazi:k.bulgu, dolgu:'basic-soft',renk:'basic'})
-        + S.ok([[x,110],[x,141]],{renk:'clin'})
-        + S.kutu(x-124,148,248,62,{yazi:['Sugammadeks',k.doz],dolgu:'clin-soft',renk:'clin'});
+  VIZ.a12d_karbamat = el => SEKIL.sahne(el,{
+    ...sahne, baslik:'Asetil ve karbamil gruplarının enzim üzerinde kalışı',
+    secenek:secenek('Substrat',[ ['karb','Karbamat esteri'],['ach','Asetilkolin'] ]),
+    ciz:(S,t,p)=>{
+      const karb = p.secim === 'karb', x = S.w/2;
+      const varis = ilerle(t,0,1.4), ayrilma = ilerle(t,karb?6:2.6,karb?7.5:4.1);
+      const y = 82+44*varis-40*ayrilma, gx = x+42+48*ayrilma;
+      const bagli = varis===1 && ayrilma===0;
+      const grupAdi = karb?'Karbamil':'Asetil';
+      return grup(x,160,cep(S))
+        + (bagli ? yol(S,`M${x+42} 165 v-39`,'clin','none',3) : '')
+        + grup(gx,y,yol(S,'M0 0 l-20 -12 M-2 -2 v-18 M2 -2 v-18','clin')
+          +S.t(0,-23,'O',orta)+S.t(-23,-17,karb?'(CH₃)₂N':'CH₃',{a:'end',c:'b'}))
+        + S.t(x,33,grupAdi+' grubu',orta)
+        + S.t(x,243,bagli ? (karb?'Karbamillenmiş AChE':'Asetillenmiş AChE') : 'Serbest AChE',orta);
     },
-    metin:p => dozlar[p.durum].metin
+    metin:p=>p.secim==='karb'
+      ? 'Karbamat esterinden aktarılan karbamil grubu yavaş hidrolize olur. Bu sırada enzim ACh’yi parçalayamaz. [[K3 s. 200–201]]'
+      : 'ACh enzime asetil grubunu aktarır. Asetillenmiş enzim daha hızlı hidrolize olur ve yeniden kullanılabilir. [[K3 s. 200]]'
+  });
+
+  VIZ.a12d_fosfat = el => SEKIL.sahne(el,{
+    ...sahne, baslik:'Kararlı kompleks ve enzim işlevinin geri kazanılması',
+    secenek:secenek('Düzelme yolu',[ ['yeni','Yeni enzim sentezi'],['oksim','Oksimle reaktivasyon'] ]),
+    ciz:(S,t,p)=>{
+      const yeni=p.secim==='yeni', x=S.w/2, u=ilerle(t,1,4);
+      const fosfat=yol(S,'M-9 0 l-13 -10 M9 0 l13 -10 M-2 -12 v-12 M2 -12 v-12','clin')
+        +S.t(0,6,'P',orta)+S.t(0,-28,'O',orta);
+      const sol=x-(yeni?81:0), y=143, olcek=yeni ? .50 : .91;
+      let kompleks=cep(S)+((yeni || !u)?yol(S,'M40 9 V-12','clin','none',3):'')
+        + grup(40+(yeni?0:56*u),-19-(yeni?0:44*u),fosfat);
+      let svg=grup(sol,y,kompleks,olcek);
+      if (yeni) {
+        svg+=`<g opacity="${.52+.48*u}">${grup(x+81,y,cep(S),.50)}</g>`
+          +S.t(sol,209,'İnhibe AChE',orta)+S.t(x+81,209,'Yeni AChE',orta);
+      } else svg+=S.t(x,225,u===1?'Aktif cep yeniden açık':'Fosforillenmiş cep',orta);
+      return svg+S.t(x,38,yeni?'Kararlı kompleks korunur':'Fosforil grubu ayrılır',orta);
+    },
+    metin:p=>p.secim==='yeni'
+      ? 'Fosforillenmiş enzim hidrolize dirençlidir. İşlev pratikte yeni enzim senteziyle geri kazanılır. [[K3 s. 202]]'
+      : 'Oksim hidrolizi destekler. Aynı enzimin esteratik bölgesi yeniden işlev kazanır. [[K3 s. 202–203]]'
+  });
+
+  VIZ.a12d_halka = el => SEKIL.sahne(el,{
+    ...sahne, baslik:'Siklodekstrin boşluğu ve aminosteroidin enkapsülasyonu',
+    secenek:secenek('Halka',[ ['8','γ · Sugammadeks'],['7','β'],['6','α'] ]),
+    ciz:(S,t,p)=>{
+      const n=Number(p.secim), x=S.w/2, y=125, r=n*9;
+      const merkezler=Array.from({length:n},(_,i)=>[x+r*Math.sin(i*2*Math.PI/n),y-r*Math.cos(i*2*Math.PI/n)]);
+      let svg=S.cizgi([...merkezler,merkezler[0]],{renk:'basic',w:3});
+      for(let i=0;i<n;i++){
+        const a=i*2*Math.PI/n;
+        const seker=yol(S,'M-22 -8 L-6 -16 L18 -10 L23 3 L7 15 L-15 10Z M-15 10 L-23 20 M18 -10 L24 -20','basic','basic-soft');
+        svg+=`<g transform="translate(${x+r*Math.sin(a)} ${y-r*Math.cos(a)}) rotate(${i*360/n})">${seker}</g>`;
+      }
+      if(n===8){
+        const offset=110*(1-ilerle(t,0,3));
+        svg+=grup(x+offset,y-offset*.43,yol(S,'M-38 0 l7 -12 h14 l7 12 -7 12 h-14Z M-17 -12 l7 -12 h14 l7 12 -7 12 h-14 M4 0 l7 12 h14 l7 -12 -7 -12 H11 M25 -12 l12 -6 10 11 -5 12 -10 -5','clin','clin-soft'),.79);
+      } else svg+=S.t(x,y+4,'Boşluk',{a:'middle'});
+      return svg+S.t(x,28,n+' şeker birimi',orta)
+        + S.t(x,237,n===8?'Rokuronyum':'Hidrofobik iç yüz',orta);
+    },
+    metin:p=>p.secim==='8'
+      ? 'Şeker birimleri dışta hidrofilik bir yüz oluşturur. Sugammadeksin görece hidrofobik boşluğu rokuronyumu veya vekuronyumu içine alır. [[K3 s. 203]]'
+      : 'Her çokgen bir şeker birimini gösterir. Halka büyüklüğü değişirken iç yüz görece hidrofobik, dış yüz hidrofilik kalır. [[K3 s. 203]]'
+  });
+
+  const dozlar=[
+    {id:'t2',ad:'TOF’ta T2',doz:2,acik:'T2 yanıtı görüldüğünde rutin doz 2 mg/kg’dır. [[K3 s. 203]]'},
+    {id:'post',ad:'Posttetanik seğirme',doz:4,acik:'Bir miktar posttetanik seğirme varsa rutin doz 4 mg/kg’dır. [[K3 s. 203]]'},
+    {id:'acil',ad:'Acil',doz:16,acik:'1,2 mg/kg rokuronyumun hemen ardından acil geri döndürme için 16 mg/kg gerekir. [[K3 s. 204]]'}
+  ];
+  VIZ.a12d_doz = el=>SEKIL.sahne(el,{
+    vb:[520,220],vbDar:[360,220],baslik:'Klinik duruma göre sugammadeks dozu',
+    secenek:secenek('Klinik durum',dozlar.map(k=>[k.id,k.ad])),
+    ciz:(S,t,p)=>{
+      const x=18, en=S.w-86;
+      return S.t(x,24,'Sugammadeks (mg/kg)',{c:'b'})+dozlar.map((k,i)=>{
+        const y=53+i*60, renk=k.id===p.secim?'clin':'muted', son=x+en*k.doz/16;
+        return S.t(x,y,k.ad,{c:'k'})+yol(S,`M${x} ${y+17} H${son} V${y+29} H${x}Z`,renk,renk)
+          + S.t(son+10,y+29,String(k.doz),{c:'b',renk});
+      }).join('');
+    },
+    metin:p=>dozlar.find(k=>k.id===p.secim).acik
   });
 })();

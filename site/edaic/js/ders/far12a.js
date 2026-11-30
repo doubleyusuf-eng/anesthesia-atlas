@@ -1,96 +1,130 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const orta = {a:'middle', c:'b'};
-  const boyut = {vb:[560,240], vbDar:[340,240]};
-  VIZ.a12a_uc = el => SEKIL.sahne(el, {
-    ...boyut, baslik:'Kas yüzeyindeki tek veya dağınık sinir terminalleri',
-    secenek:{id:'tip', ad:'İnnervasyon', liste:[{d:'plaque',ad:'En plaque'},{d:'grappe',ad:'En grappe'}]},
-    ciz:(S,t,p) => {
-      const tek = p.tip === 'plaque', merkez = S.w/2;
-      const uclar = tek ? [merkez] : [0.18,0.38,0.62,0.82].map(f => f*S.w);
-      let s = S.kutu(14,148,S.w-28,66,{dolgu:'clin-soft',renk:'clin',yazi:'Kas lifi'});
-      s += S.t(merkez,32,tek?'Hızlı Aα':'Daha yavaş Aγ',orta);
-      uclar.forEach(x => {
-        s += S.cizgi([[x-18,54],[x,90],[x,143]],{renk:'basic',w:4});
-        s += S.daire(x,145,7,{dolgu:'basic',renk:'basic'});
-      });
-      return s;
-    },
-    metin:p => p.tip === 'plaque' ? 'Ortadaki tek temas noktasını bulun. [[K3 s. 182]]' : 'Kas yüzeyine dağılmış uçları izleyin. [[K3 s. 182]]'
+  const orta = {a:'middle', c:'b k'};
+
+  VIZ.a12a_uc = el => SEKIL.cizim(el, {
+    baslik:'Üstte tek son plak, altta lif boyunca dağılmış sinir uçları',
+    giris:'Üst lifte temas tek bir olukta toplanır. Alt lifte sinir uçlarını kas boyunca izleyin. [[K3 s. 182]]',
+    gorunumler:[{ad:'Kas yüzeyi', resim:'img/farmakoloji/12a-innervasyon.webp', en:1024, boy:512,
+      noktalar:[
+        {x:495,y:216,ad:'En plaque',metin:'Hızlı Aα nöronunun tek terminali, lifin ortasındaki oluğa yerleşir. [[K3 s. 182]]'},
+        {x:541,y:422,ad:'En grappe',metin:'Daha yavaş Aγ nöronlarının terminalleri kas yüzeyine dağılır. [[K3 s. 182]]'},
+        {x:460,y:145,ad:'Miyelinsiz son bölüm',metin:'Motor aksonun son kısa bölümü miyelinsizdir. [[K3 s. 182]]'}
+      ]}]
   });
 
-  const yol = [
-    {ad:'Sentez', neden:'Asetil-koenzim A + kolin', yer:'Aksoplazma', sonuc:'Vezikülde ACh deposu', metin:'Aksoplazmada yapılan ACh, salınıma kadar vezikülde saklanır. [[K3 s. 182]]'},
-    {ad:'Salınım', neden:'Sinir terminaline gelen impuls', yer:'Ca²⁺ girişi', sonuc:'Veziküler ACh salınımı', metin:'Terminale giren Ca²⁺ proteinlerle birleşerek vezikül içeriğinin salınmasını tetikler. [[K3 s. 182]]'},
-    {ad:'Kanal', neden:'İki α alt birimine ACh bağlanması', yer:'Merkezi kanal açılır', sonuc:'Na⁺, K⁺ ve Ca²⁺ geçişi', metin:'Nikotinik reseptörün seçici olmayan iyon kanalından geçen akım minyatür son plak potansiyeli oluşturur. [[K3 s. 182–183]]'},
-    {ad:'Eşik', neden:'Minyatür potansiyellerin toplamı', yer:'Eşik potansiyel', sonuc:'Voltaj kapılı Na⁺ kanalları açılır', metin:'Eşikte açılan Na⁺ kanalları hızlı depolarizasyona yol açar ve aksiyon potansiyeli kas yüzeyine yayılır. [[K3 s. 183]]'},
-    {ad:'Kasılma', neden:'Aksiyon potansiyeli T tübülünde', yer:'Sarkoplazmik retikulum', sonuc:'Ca²⁺ salınımı → kasılma', metin:'Uyarı T tübülüne ulaştığında retikulumdan çıkan Ca²⁺ kasılmayı başlatır. [[K3 s. 183]]'}
-  ];
-  VIZ.a12a_dongu = el => SEKIL.adim(el,{
-    ...boyut, oto:false, baslik:'Sinir impulsu ile kasılma arasındaki basamaklar',
-    adimlar:yol.map(({ad,neden,yer,sonuc,metin}) => ({
-      ad,metin,ciz:S => {
-        const x = S.w/2;
-        return S.kutu(8,8,S.w-16,50,{yazi:neden,dolgu:'basic-soft'})
-          + S.ok([[x,60],[x,84]],{renk:'basic'})
-          + S.kutu(22,88,S.w-44,50,{yazi:yer,dolgu:'accent-soft'})
-          + S.ok([[x,140],[x,164]],{renk:'accent'})
-          + S.kutu(8,168,S.w-16,50,{yazi:sonuc,dolgu:'clin-soft'});
-      }
-    }))
-  });
-
-  // Boyutlar çizim koordinatlarıdır. Sönme nitel gösterilir.
-  function segirmeler(S, x, y, genislik, yukseklikler) {
-    let s = S.cizgi([[x,y],[x+genislik,y]],{renk:'line'});
-    yukseklikler.forEach((h,i) => {
-      const konum = x+(i+0.5)*genislik/yukseklikler.length;
-      s += S.cizgi([[konum-5,y],[konum,y-h],[konum+5,y]],{renk:'clin',w:3});
-    });
+  function bicim(S, d, dolgu, kenar, kalinlik = 2) {
+    return `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(kenar)}" stroke-width="${kalinlik}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  function vezikul(S,x,y) {
+    let s = S.daire(x,y,14,{dolgu:'paper',renk:'basic'});
+    for (const [dx,dy] of [ [-4,-4],[5,-1],[-2,6] ]) {
+      s += S.daire(x+dx,y+dy,2.4,{renk:'clin',dolgu:'clin'});
+    }
     return s;
   }
-  const yanit = {
-    kontrol:{once:[45,45,45,45], tetani:[56,56], sonra:[45,45,45,45], metin:'Kas gevşetici verilmemiş kontrol dizisini iki kısmi blokla karşılaştırın. [[K3 s. 184]]'},
-    dep:{once:[24,24,24,24], tetani:[32,32], sonra:[24,24,24,24], metin:'Kısmi depolarizan blokta seğirmeler eşit küçülür, tetanik yanıt düşük kalır ve tetani sonrası güçlenme görülmez. [[K3 s. 184–185]]'},
-    non:{once:[32,26,20,14], tetani:[42,15], sonra:[48,40,32,24], metin:'Kısmi nondepolarizan blokta hem TOF hem tetani söner ve tetaniden sonraki TOF geçici olarak güçlenir. [[K3 s. 184–185]]'}
-  };
-  VIZ.a12a_sonme = el => SEKIL.sahne(el,{
-    ...boyut, baslik:'TOF, tetani ve yeniden TOF ile kas yanıtı',
-    secenek:{id:'blok',ad:'Blok türü',liste:[{d:'kontrol',ad:'Kontrol'},{d:'dep',ad:'Depolarizan'},{d:'non',ad:'Nondepolarizan'}]},
-    metin:p => yanit[p.blok].metin,
+  VIZ.a12a_dongu = el => SEKIL.sahne(el,{
+    vb:[520,310], vbDar:[360,310], baslik:'Sinir ucundan postsinaptik kanala ACh salınımı',
+    hareket:true, sure:6,
+    secenek:{id:'uyari',ad:'Sinir ucu',liste:[{d:'impuls',ad:'İmpuls geldi'},{d:'depo',ad:'Salınım öncesi'}]},
     ciz:(S,t,p) => {
-      const v = yanit[p.blok], w = (S.w-32)/3, y = 151, sol = 10+w;
-      return S.t(S.w/2,32,'Kasılma kuvveti',orta)
-        + segirmeler(S,4,y,w,v.once)
-        + S.cizgi([[sol,y],[sol+w,y]],{renk:'line'})
-        + S.cizgi([[sol+6,y],[sol+10,y-v.tetani[0]],[sol+w-10,y-v.tetani[1]],[sol+w-6,y]],{renk:'basic',w:3})
-        + segirmeler(S,sol+w+8,y,w,v.sonra)
-        + S.t(4+w/2,184,'TOF',orta) + S.t(sol+w/2,184,'Tetani',orta)
-        + S.t(sol+w*1.5+8,184,['Tekrarlanan','TOF'],orta);
-    }
+      const aktif = p.uyari === 'impuls', u = aktif ? t/6 : 0;
+      const ac = u > 0.45, bagli = u > 0.8;
+      const kenar = (S.w-360)/2;
+      let s = '<g transform="translate('+kenar+' 0)">';
+      const govde = 'M-4 26 C45 25 67 49 111 41 C155 30 208 35 244 60 C270 78 282 121 263 139 C248 153 202 147 180 148 ';
+      const agiz = ac ? 'C174 146 183 124 170 122 C155 120 159 139 160 148 ' : 'L160 148 ';
+      s += bicim(S,govde+agiz+'C99 151 78 137 63 100 C48 73 18 67 -4 67 Z','basic-soft','basic');
+      let zar = 'M-3 182 Q24 182 43 188 ';
+      for (const x of [55,125,209,280]) {
+        zar += `Q${x} 189 ${x+1} 209 C${x+2} 241 ${x+3} 254 ${x+9} 253 C${x+17} 253 ${x+13} 215 ${x+17} 202 Q${x+19} 187 ${x+33} 187 `;
+      }
+      s += bicim(S,zar+'Q335 185 363 180 V302 H-3 Z','clin-soft','clin');
+      s += vezikul(S,104,105)+vezikul(S,144,85)+vezikul(S,209,99);
+      if (!ac) s += vezikul(S,170,111+u*49);
+      const gap = bagli ? 5 : 1;
+      for (const dir of [-1,1]) {
+        s += '<g transform="translate('+(170+dir*gap)+' 186) scale('+dir+' 1)">';
+        s += bicim(S,'M0 -6 Q1 -18 9 -18 Q18 -17 15 -8 L10 2 L9 15 Q5 21 2 15 Z','accent-soft','accent')+'</g>';
+      }
+      if (aktif) {
+        // Dışarıdan terminale kalsiyum girişi, ardından vezikül füzyonu.
+        if (u < 0.46) {
+          s += S.akis([ [304,93],[274,98],[246,105],[211,120] ],t,{n:3,renk:'basic'});
+        }
+        if (ac) {
+          const yol = S.clamp((u-0.45)/0.35,0,1);
+          for (const dir of [-1,1]) {
+            s += S.daire(170+dir*(3+9*yol),140+29*yol,3.2,{renk:'clin',dolgu:'clin'});
+          }
+        }
+        if (bagli) s += S.akis([ [170,175],[170,208],[170,228] ],t,{renk:'accent',n:2});
+      }
+      s += S.t(142,65,'Sinir terminali',orta)+S.t(306,80,'Ca²⁺',orta);
+      s += S.t(13,170,'Sinaptik aralık',{c:'k m'});
+      s += S.t(171,279,'Kas lifi',orta);
+      s += S.t(221,231,'ACh kanalı',{c:'k'});
+      s += S.cizgi([ [215,226],[193,215],[181,198] ],{renk:'muted',w:1});
+      return s+'</g>';
+    },
+    metin:p => p.uyari === 'depo' ? 'Asetil-koenzim A ve kolinden sentezlenen ACh, sinir ucundaki veziküllerde depolanır. [[K3 s. 182]]' :
+      'Ca²⁺ girişi vezikülün ACh salmasını tetikler. [[K3 s. 182]] ACh iki α alt birimine bağlandığında kanal açılır. [[K3 s. 182–183]]'
   });
 
-  const basamaklar = [
-    {ad:'>%70', etiket:'T4 küçülmeye başlar', t1:88,t4:80,metin:'Reseptör işgali %70’i geçince ilk değişiklik dördüncü yanıtta görülür. [[K3 s. 186]]'},
-    {ad:'%75–80', etiket:'T1 küçülmeye başlar',t1:88,t4:66,metin:'T4 başlangıca göre %25 azaldığında T1 küçülmeye başlar ve işgal %75–80 düzeyindedir. [[K3 s. 186]]'},
-    {ad:'>%90', etiket:'T4 kaybolur',t1:22,t4:0,metin:'T4 kaybolduğunda işgal %90’ı aşmıştır ve T1 başlangıç yüksekliğinin yaklaşık %25’ine inmiştir. [[K3 s. 186]]'},
-    {ad:'%95', etiket:'Yalnız T1 kalır',t1:14,t4:0,metin:'%95 işgalde dört uyarıdan yalnız ilki yanıt oluşturur ve TOF sayımı birdir. [[K3 s. 186]]'}
-  ];
-  VIZ.a12a_tof = el => SEKIL.adim(el,{
-    ...boyut,oto:false,baslik:'Reseptör işgaline göre ilk ve dördüncü yanıt',
-    adimlar:basamaklar.map(({ad,etiket,t1,t4,metin}) => ({
-      ad,metin,ciz:S => {
-        const x = S.w/2, taban = 173;
-        let s = S.t(x,28,'Reseptör işgali '+ad,orta) + S.t(x,57,etiket,orta);
-        [t1,t4].forEach((h,i) => {
-          const sol = x+(i?46:-80);
-          s += S.cizgi([[sol-12,taban],[sol+46,taban]],{renk:'muted'});
-          if(h) s += S.kutu(sol,taban-h,34,h,{dolgu:i?'clin':'basic',r:2});
-          s += S.t(sol+17,taban+30,i?'T4':'T1',orta);
+  // Her seğirmede hızlı yükseliş ve daha yavaş gevşeme. Kuvvetler çizim ölçeğindedir.
+  function segirme(S,x,y,w,h,renk) {
+    return '<g transform="translate('+x+' '+y+') scale('+w+' '+h+')"><path d="M0 0 C.07 0 .08 -1 .22 -1 C.38 -1 .34 -.05 .79 -.012 Q.92 0 1 0" fill="none" stroke="'+S.renk(renk)+'" stroke-width="2.6" vector-effect="non-scaling-stroke"/></g>';
+  }
+  const bloklar = {
+    kontrol:{ilk:[1,1,1,1], tetani:[1,1], sonra:[1,1,1,1],metin:'Kontrolde dört seğirme eşit yüksekliktedir ve tetanik kasılma sürer. [[K3 s. 184–185]]'},
+    dep:{ilk:[.52,.52,.52,.52], tetani:[.53,.53],sonra:[.52,.52,.52,.52],metin:'Kısmi depolarizan blokta yanıt küçülür. Tetani boyunca kuvvet korunur ve son TOF’ta güçlenme görülmez. [[K3 s. 184–185]]'},
+    non:{ilk:[.69,.52,.39,.27], tetani:[.74,.27],sonra:[.94,.75,.59,.45],metin:'Kısmi nondepolarizan blokta ardışık seğirmeler ve tetanik kuvvet azalır. Tetaniden sonraki ilk seğirmeyi önceki dizinin ilkiyle karşılaştırın. [[K3 s. 184–185]]'}
+  };
+  VIZ.a12a_sonme = el => SEKIL.grafik(el,{
+    vb:[620,280],vbDar:[376,265],baslik:'Dörtlü uyarı ve tetanide kas kuvvetinin zamanla değişimi',
+    x:{min:0,max:3,ad:'Uyarı dizisi →'}, y:{min:0,max:1.32,ad:'Kasılma kuvveti (nitel)'},
+    secenek:{id:'blok',ad:'Blok türü',liste:[{d:'non',ad:'Nondepolarizan'},{d:'dep',ad:'Depolarizan'},{d:'kontrol',ad:'Kontrol'}]},
+    bolgeler:()=>[{x1:1,x2:2,renk:'basic-soft'}],
+    ek:(S,p,X,Y) => {
+      const v = bloklar[p.blok], y = Y(0), olcek = y-Y(.83);
+      let s = '';
+      for (const [alan,tepe] of [ [0,v.ilk],[2,v.sonra] ]) {
+        tepe.forEach((h,i) => {
+          const x = X(alan+.04+i*.24);
+          s += segirme(S,x,y,X(.20)-X(0),olcek*h,'clin');
         });
-        return s;
       }
-    }))
+      const a = X(1.07), b = X(1.93), w = b-a;
+      const ilk = Y(v.tetani[0]), son = Y(v.tetani[1]);
+      s += bicim(S,`M${a} ${y} C${a+w*.04} ${y} ${a+w*.02} ${ilk} ${a+w*.11} ${ilk} C${a+w*.24} ${ilk} ${a+w*.42} ${son} ${a+w*.88} ${son} C${b-w*.08} ${son} ${b-w*.08} ${y} ${b} ${y}`,'none','basic',2.8);
+      return s+S.t(X(.5),Y(1.15),'TOF',orta)+S.t(X(1.5),Y(1.15),'Tetani',orta)+S.t(X(2.5),Y(1.15),'Yeniden TOF',orta);
+    },
+    okuma:p=>bloklar[p.blok].metin
+  });
+
+  const esikler = [
+    {d:'erken',ad:'>%70',h:[1,.98,.96,.93],metin:'T4 küçülmeye başlar. [[K3 s. 186]]'},
+    {d:'orta',ad:'%75–80',h:[1,.92,.84,.75],metin:'T4 başlangıçtan %25 daha kısadır. Bu düzeyde T1 de küçülmeye başlar. [[K3 s. 186]]'},
+    {d:'derin',ad:'>%90',h:[.25,.16,.08,0],metin:'T4 kaybolurken T1 başlangıç yüksekliğinin yaklaşık %25’idir. [[K3 s. 186]]'},
+    {d:'tek',ad:'%95',h:[.12,0,0,0],metin:'Dört uyarıya karşılık yalnız T1 seçilir. TOF sayımı birdir. [[K3 s. 186]]'}
+  ];
+  VIZ.a12a_tof = el => SEKIL.grafik(el,{
+    vb:[620,280],vbDar:[376,265],baslik:'Reseptör işgaline göre aynı dört uyarının seğirme kaydı',
+    x:{min:0,max:4,ad:'Dörtlü uyarı · 2 Hz'},y:{min:0,max:1.29,ad:'Seğirme yüksekliği (nitel)'},
+    secenek:{id:'isgal',ad:'Reseptör işgali',liste:esikler},
+    yatay:()=>[{y:1,ad:'Başlangıç yüksekliği'}],
+    ek:(S,p,X,Y) => {
+      const esik = esikler.find(e=>e.d === p.isgal);
+      return esik.h.map((h,i)=>{
+        const x = X(i+.16), w = X(.69)-X(0), y = Y(0);
+        let s = S.t(X(i+.4),y+21,'T'+(i+1),orta);
+        s += S.cizgi([ [x,y],[x,y+5] ],{renk:'ink'});
+        if (h) s += segirme(S,x,y,w,y-Y(h),'clin');
+        else s += S.cizgi([ [x,y],[x+w,y] ],{renk:'clin',w:2.6});
+        return s;
+      }).join('');
+    },
+    okuma:p=>esikler.find(e=>e.d === p.isgal).metin
   });
 })();

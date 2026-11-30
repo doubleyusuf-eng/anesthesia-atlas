@@ -57,7 +57,7 @@ VERI.sorular['far11a-3'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${nav.map(([id,ad],i)=>`<button type="button" data-scroll="a11a-${id}"><span>${String(i+1).padStart(2,'0')}</span>${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="a11a-lif"><h2>Sinir lifi istirahatten uyarıya nasıl geçer?</h2>
 <p>İstirahatte zar potansiyelini ağırlıklı olarak K⁺ belirlerken aksiyon potansiyelini Na⁺ geçirgenliğindeki hızlı değişim başlatır. [[K3 s. 170]]</p>
-${figure('lif','Eşikten repolarizasyona','Zaman ekseni şematik/nitel, potansiyeller kaynak metindeki değerlerdir. [[K3 s. 170–171]]')}
+${figure('lif','Eşikten repolarizasyona','İki panelin zaman ekseni ortaktır. Potansiyeller kaynak değerleriyle, iletkenliklerin seyri şematik olarak gösterilmiştir. [[K3 s. 170–171]]')}
 <p>Potansiyel eğrisinin yükselen kolunda önce Na⁺ iletkenliği artar. [[K3 s. 170–171]] K⁺ iletkenliğindeki artış daha geç ortaya çıkar ve potansiyelin istirahat değerine dönmesine eşlik eder. [[K3 s. 170–171]] Kitabın çizimi 0–5 ms’lik bir pencere kullanır, aksiyon potansiyelinin kendisi 1–2 ms sürer. [[K3 s. 170–171]]</p>
 <ul><li><b>Lifin yapısı.</b> Aksoplazmayı çevreleyen fosfolipit zardaki integral proteinlerin bir bölümü iyon kanalıdır. [[K3 s. 170]]</li>
 <li><b>Gradiyent.</b> Na⁺/K⁺ ATPaz, K⁺ derişimini içeride dışarıdakinin 30 katında, Na⁺ derişimini dışarıda içeridekinin 10 katında tutar. [[K3 s. 170]]</li>
@@ -75,7 +75,7 @@ ${figure('blok','İlacın iki biçimini izleyin','Şematik/nitel. [[K3 s. 171–
 
 <section class="wrap blk ders-sec" id="a11a-ph"><h2>Yapı, pH ve klinik etki</h2>
 <p>Lokal anestezikler pKa değerleri 7,4’ün üzerinde olan zayıf bazlardır ve normal pH’da çoğu molekül iyonizedir. [[K3 s. 171–172]]</p>
-${figure('ph','Lidokainin ne kadarı sinire geçebilir?','Çubuklar lidokain için kitapta yuvarlanmış fraksiyonları gösterir. [[K3 s. 174]]')}
+${figure('ph','Lidokainin ne kadarı sinire geçebilir?','Eğriler lidokainin pKa değeri (7,9) ile hesaplanmıştır. Noktalar seçilen pH’ı gösterir. [[K3 s. 174]]')}
 <p><b>Hesabı okuyun.</b> pH = pKa + log₁₀([B]/[BH⁺]) denkleminde B yüksüz bazı, BH⁺ protonlanmış biçimi gösterir. [[K3 s. 174]] Lidokainin pKa’sı 7,9 olduğundan pH 7,4’te logaritma −0,5 ve [B]/[BH⁺] yaklaşık 0,3’tür. [[K3 s. 174]] pH 7,1’de oran 0,16’ya iner. [[K3 s. 174]]</p>
 <p>Enfekte dokuda asidite sinire girebilen fraksiyonu küçültür ve lokal anestezi genellikle etkisiz kalır. [[K3 s. 173]] Bölgenin damarlanması da artmış olabilir, böylece ilaç daha hızlı uzaklaşır. [[K3 s. 173]]</p>
 <ul><li><b>Kimyasal bağ.</b> Aromatik lipofilik uçla hidrofilik uç arasındaki ester bağı (−CO.O−) prokain, ametokain ve kokainde bulunur. [[K3 s. 171–172]] Amid bağı (−NH.CO−) lidokain, prilokain, bupivakain, ropivakain ve dibukainde bulunur. [[K3 s. 172]] Çözeltide esterler görece kararsızdır, amidlerin raf ömrü iki yıla ulaşabilir. [[K3 s. 172]] Yapı karşılaştırmasında mepivakain de gösterilir ve yıldız kiral merkezi belirtir. [[K3 s. 173]]</li>
@@ -86,14 +86,16 @@ ${figure('ph','Lidokainin ne kadarı sinire geçebilir?','Çubuklar lidokain iç
 
 <section class="wrap blk ders-sec" id="a11a-organ"><h2>Kalpte ve beyinde blok</h2>
 <p>Na⁺ kanalı blokajı kalpte faz 0 yükselişini yavaşlatır, beyinde ise ilk etkilenen inhibitör internöronlar olduğu için başlangıçta eksitasyon görülür. [[K3 s. 174–175]]</p>
-${figure('sss','SSS bulgularını sırayla açın','Şematik/nitel. [[K3 s. 174–175]]')}
+<ul><li>İlk belirtiler ağız çevresinde karıncalanma, görme bozukluğu, tremor ve baş dönmesidir. [[K3 s. 174–175]]</li><li>Eksitasyonu konvülsiyonlar izler. [[K3 s. 175]]</li><li>Yaygın depresyonda koma ve apne gelişebilir. [[K3 s. 175]]</li></ul>
+${figure('sss','İnhibisyon kaybolduğunda nöron etkinliği nasıl değişir?','Şematik/nitel. [[K3 s. 174–175]]')}
 <div class="cols"><div class="card"><h3>Lidokain ve bupivakain</h3><p>İkisi de faz 0’ın maksimum yükselme hızını azaltır, PR ve QRS’yi ve refrakter dönemi uzatır. [[K3 s. 174]] Ventriküler aritmilerde lidokain kullanılabilir, bupivakain bu amaçla kullanılmaz. [[K3 s. 174]]</p></div>
 <div class="card"><h3>Bupivakain neden daha toksik?</h3><p>Doğrudan miyokard depresyonu lidokainden güçlüdür ve kanaldan on kat yavaş ayrılması depresyonu sürdürür. [[K3 s. 174]] Reentran aritmi ve ventriküler fibrilasyon gelişebilir. [[K3 s. 174]] Taşikardi frekansa bağımlı bloğu artırabilir, yaşamı tehdit eden aritmilere Ca²⁺ ve K⁺ kanal bozuklukları da katkıda bulunabilir. [[K3 s. 174]]</p></div>
 <div class="card"><h3>Ropivakain nasıl ayrılır?</h3><p>Bütil yerine propil grubu taşır ve tek S enantiyomeri olarak hazırlanır. [[K3 s. 174]] Kardiyak Na⁺ kanalından bupivakainden hızlı ayrılır, miyokardı daha az deprese eder ve toksisitesi daha düşüktür. [[K3 s. 174]] Etkisi biraz daha kısa, potensi biraz daha düşük olduğundan eşdeğer blok için biraz daha yüksek doz gerekir. [[K3 s. 174]]</p></div></div></section>
 
 <section class="wrap blk ders-sec" id="a11a-kinetik"><h2>Enjeksiyon yerinden eliminasyona</h2>
 <p>Sistemik emilimi ajanın özellikleri, eklenen vazokonstriktör ve enjeksiyon bölgesi birlikte belirler. [[K3 s. 175]]</p>
-${figure('emilim','Uygulama yerine göre sistemik düzey','Şematik/nitel sıralama. [[K3 s. 175]]')}
+<ul><li>Sistemik konsantrasyon yüksekten düşüğe doğru interkostal, kaudal, epidural, brakiyal pleksus ve subkütan enjeksiyon sırasını izler. [[K3 s. 175]]</li></ul>
+${figure('emilim','Doku deposundan dolaşıma geçiş','Şematik/nitel. Noktalar emilen lokal anesteziği gösterir. [[K3 s. 171]] [[K3 s. 175]]')}
 <p>Kazara ven veya arter içine enjeksiyon, çok yüksek sistemik düzeylerle SSS ya da kardiyovasküler toksisiteye yol açabilir. [[K3 s. 175]] Kitabın örneğinde karotis veya vertebral artere kazara verilen 10 mg’dan az lidokain bile SSS düzeyini hızla yükseltip komaya, olasılıkla apne ve arreste yol açar. [[K3 s. 175]]</p>
 <ul><li><b>Plazma.</b> Esterler grup olarak az bağlanır, amidlerin bağlanma sırası bupivakain &gt; ropivakain &gt; lidokain &gt; prilokaindir. [[K3 s. 175]] α₁-asit glikoproteinin afinitesi yüksektir, daha bol bulunan albümin ise miktar olarak daha çok ilaç bağlar. [[K3 s. 175]]</li>
 <li><b>Serbest fraksiyon.</b> Bağlanma arttığında serbest pay azalır. [[K3 s. 175]] Kitap örnek olarak gebelik, miyokard enfarktüsü, böbrek yetmezliği, ameliyat sonrası dönem ve bebekliği sayar. [[K3 s. 175]]</li></ul>
