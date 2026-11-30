@@ -13,3 +13,9 @@
     font-size: 16px;
   }
 }
+
+@media (max-width: 560px) {
+  .page:has(#yb01b-hiper) .page-head h1 {
+    overflow-wrap: anywhere;
+  }
+}

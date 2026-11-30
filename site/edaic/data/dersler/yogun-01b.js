@@ -81,7 +81,7 @@ const YB01B_DALLAR = {
     {ad:'Ağır', yol:['Ağır belirtiler','Önerilen üst hız','1,5 mEq/L/saat'], metin:'Kitap ağır semptomlarda saatte 1,5 mEq/L veya altında bir hız önerildiğini bildirir. [[K7 s. 2160]] Aşırı hızlı düzeltme geçici veya kalıcı nörolojik sekellerle ilişkilidir. [[K7 s. 2160]]'}
   ]
 };
-const yb01bSekil = (id, baslik, okuma = '') => `<figure class="viz yb01b-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="yb01b_${id}">${(YB01B_DALLAR[id] || []).map(d => '<p><b>'+d.ad+'</b> · '+d.yol.join(' → ')+' '+[...new Set(d.metin.match(/\[\[K7 s\. [^\]]+\]\]/g))].join(' ')+'</p><p>'+d.metin+'</p>').join('') || okuma}</div><figcaption class="viz-cap" aria-live="polite"></figcaption></figure>`;
+const yb01bSekil = (id, baslik, okuma = '') => `<figure class="viz yb01b-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="yb01b_${id}">${(['hiper','di','osmol'].includes(id) ? [] : YB01B_DALLAR[id] || []).map(d => '<p><b>'+d.ad+'</b> · '+d.yol.join(' → ')+' '+[...new Set(d.metin.match(/\[\[K7 s\. [^\]]+\]\]/g))].join(' ')+'</p><p>'+d.metin+'</p>').join('') || okuma}</div><figcaption class="viz-cap" aria-live="polite"></figcaption></figure>`;
 const YB01B_NAV = [
   ['hiper','Hipernatremi'], ['di','Diabetes insipidus'], ['su','Su açığı'], ['osmol','Düşük sodyum'],
   ['hacim','Hacim ve idrar'], ['noral','SIADH ve tuz kaybı'], ['tedavi','Nedene göre tedavi'],
@@ -96,7 +96,8 @@ SAYFALAR['dersler/yogun/01b'] = {
 <section class="wrap blk ders-sec" id="yb01b-hiper">
 <h2>Hipernatremide su mu eksik, sodyum mu fazla?</h2>
 <p class="intro">Plazma Na⁺ >145 mEq/L ise hipernatremi vardır ve neredeyse her zaman su kaybı sodyum kaybından fazladır ya da büyük miktarda sodyum tutulmuştur. [[K7 s. 2147]]</p>
-${yb01bSekil('hiper','Hacim bulgusunu seçin ve kaybın kaynağını izleyin')}
+<table class="tbl"><caption>Hipernatremide hacim bulguları</caption><tbody>${YB01B_DALLAR.hiper.map(d => '<tr><th scope="row">'+d.ad+'</th><td><i>'+d.yol.join(' → ')+'</i><br>'+d.metin+'</td></tr>').join('')}</tbody></table>
+${yb01bSekil('hiper','Sodyumun dokulardaki depoları')}
 <p>Hiperosmolalite, toplam çözünen madde miktarının toplam vücut suyuna oranla artmasıdır ve çoğu kez hipernatremiyle birliktedir. [[K7 s. 2147]] Belirgin hiperglisemi veya plazmada başka ozmotik etkin maddelerin birikimi suyu hücreden dışarı çekerek Na⁺ konsantrasyonunu düşürebilir. [[K7 s. 2147]] Glukozdaki her 100 mg/dL artış için Na⁺ yaklaşık 1,6 mEq/L azalır. [[K7 s. 2147]]</p>
 <details class="card"><summary>Glukoz yükselirken sodyum nasıl düşebilir?</summary><p>Önce suyun yönünü belirleyin. Plazmada glukoz arttığında su hücre içinden hücre dışı sıvıya geçer. [[K7 s. 2147]] Plazmada çözünen madde yükü artmış olmasına karşın, gelen su bu bölmedeki sodyumu seyreltir. [[K7 s. 2147]] Dolayısıyla bu iki ölçümün aynı yönde değişmesi gerekmez. [[K7 s. 2147]]</p></details>
 <p>Plazma Na⁺, sodyum ve potasyum miktarının toplam vücut suyuna oranına bağlıdır. [[K7 s. 2148]] Bu oranı su, sodyum ve potasyumun net alım ve kayıpları kadar, serbest sodyumla doku depoları arasındaki alışveriş de etkiler. [[K7 s. 2148–2149]] Deri, kemik ve kıkırdakta polianyonik proteoglikanlara bağlı sodyum bir depo oluşturur. [[K7 s. 2147–2149]]</p>
@@ -111,7 +112,8 @@ ${yb01bSekil('hiper','Hacim bulgusunu seçin ve kaybın kaynağını izleyin')}
 
 <section class="wrap blk ders-sec" id="yb01b-di"><h2>Poliüride ADH yanıtını okuyun</h2>
 <p class="intro">Diabetes insipidusta (DI) böbreğin idrarı yoğunlaştırma yeteneği belirgin biçimde bozulur. [[K7 s. 2149]]</p>
-${yb01bSekil('di','Aynı ADH uyarısına iki farklı yanıt')}
+<table class="tbl"><caption>Dışarıdan ADH verildiğinde</caption><tbody>${YB01B_DALLAR.di.map(d => '<tr><th scope="row">'+d.ad+'</th><td><i>'+d.yol.join(' → ')+'</i><br>'+d.metin+'</td></tr>').join('')}</tbody></table>
+${yb01bSekil('di','ADH yanıtının yeri · toplayıcı kanal')}
 <p>Polidipsi, sıklıkla 6 L/günü aşan poliüri ve hiperglisemi bulunmaması DI düşündürür. [[K7 s. 2149]] Perioperatif dönemde glikozürisiz belirgin poliüriye, idrar osmolalitesinin plazmanın altında olması eşlik eder. [[K7 s. 2149–2150]] Bilinci kapalı hasta susayarak kaybı karşılayamaz ve hızla hipovolemiye girebilir. [[K7 s. 2150]] Temel mekanizma için <a href="#/dersler/fizyoloji/69">Su ve elektrolit dengesinin böbrekte düzenlenmesi</a> dersine bakın.</p>
 <div class="cols"><div class="card"><h3>Santral DI</h3>
 <p>Beyin ölümünde DI sık gelişir ve nöroşirürji ya da kafa travması sonrasında geçici DI sık görülür. [[K7 s. 2149]]</p>
@@ -139,7 +141,8 @@ ${yb01bSekil('acik','Ölçülen Na⁺ değiştiğinde su açığı','Yalnız su 
 <p>Dağılım hacmi küçüldüğünden çoğu intravenöz ajanın dozunu azaltmak gerekir ve kitap, düşük kalp debisinin inhalasyon anesteziklerinin alımını artırdığını belirtir. [[K7 s. 2153]] Hafif hipernatremi bile artmış perioperatif morbidite, mortalite ve uzun yatışla ilişkilidir. [[K7 s. 2153]] Na⁺ >150 mEq/L ise nedeni belirlenip toplam sodyum, su veya her ikisi düzeltilene kadar elektif anestezi ertelenmelidir. [[K7 s. 2153]]</p></section>
 <section class="wrap blk ders-sec" id="yb01b-osmol"><h2>Düşük sodyum sonucuyla birlikte osmolaliteyi okuyun</h2>
 <p class="intro">Hiponatremi plazma Na⁺ konsantrasyonunun 135 mEq/L’nin altında olmasıdır ve hipoosmolaliteye hemen her zaman eşlik eder. [[K7 s. 2153]]</p>
-${yb01bSekil('osmol','Ölçülen plazma osmolalitesi hangi dalı açar?')}
+<table class="tbl"><caption>Düşük sodyumda plazma osmolalitesi</caption><tbody>${YB01B_DALLAR.osmol.map(d => '<tr><th scope="row">'+d.ad+'</th><td><i>'+d.yol.join(' → ')+'</i><br>'+d.metin+'</td></tr>').join('')}</tbody></table>
+${yb01bSekil('osmol','Hiperglisemide su kayması ve ölçülen sodyum')}
 <p>Kitap, düşük sodyumun hipoosmolaliteyi yansıtmadığı durumları psödohiponatremi başlığı altında toplar. [[K7 s. 2153–2154]] Hiponatremik hastada rutin plazma osmolalitesi ölçümü psödohiponatremiyi hızla dışlar. [[K7 s. 2153]]</p>
 <h3>Böbrek fazla suyu atabiliyor mu?</h3>
 <ul><li><b>Normal seyreltme kapasitesi.</b> Böbrek gerektiğinde osmolalitesi 40 mOsm/kg ve özgül ağırlığı 1,001 kadar düşük idrar oluşturabilir ve günde 10 L’den fazla serbest su atabilir. [[K7 s. 2154]]</li>

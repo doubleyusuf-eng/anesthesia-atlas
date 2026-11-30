@@ -21,3 +21,6 @@
     flex-wrap: wrap;
   }
 }
+#a10a-morfin .sk-cz-p text {
+  fill: var(--on-accent);
+}

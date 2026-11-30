@@ -1,1 +1,5 @@
-/* Klinik 04c ek stilleri (gerekirse kl04c- önekli) */
+/* Yalnız seçili doz okumasının girdisini göster. */
+[data-viz="kl04c_heparin"]:has([data-s="kalan"][aria-pressed="true"]) label:has([data-k="hedef"]),
+[data-viz="kl04c_heparin"]:has([data-s="ek"][aria-pressed="true"]) label:has([data-k="act"]) {
+  display: none;
+}

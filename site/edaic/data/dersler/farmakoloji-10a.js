@@ -74,7 +74,14 @@ ${A10A_tablo('Ligandların reseptör afinitesi (+ ile +++ arası, çizgi afinite
 </section>
 <section class="wrap blk ders-sec" id="a10a-morfin"><h2>Morfinin uygulama yolu ve kinetiği</h2>
 <p class="intro">Doğal, karmaşık yapılı bir fenantren türevi olan morfin, µ agonistidir ve diğer opioidler için karşılaştırma ölçütüdür. [[K3 s. 141]]</p>
-<div class="viz"><div class="viz-head"><h3>Uygulama yolu değişince</h3></div><div data-viz="a10a_yol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Uygulama yolları, doz ve etki zamanı. [[K3 s. 141]] [[K3 s. 144]]</p></div>
+<div class="tbl-wrap a10a-tablo"><table class="tbl"><caption>Morfinin uygulama yoluna göre doz ve etkisi</caption><thead><tr><th scope="col">Yol</th><th scope="col">Kitaptaki doz</th><th scope="col">Ayırt edici özellik</th></tr></thead><tbody>
+<tr><th scope="row">Oral</th><td>4 saatte bir 5–20 mg [[K3 s. 141]]</td><td>Biyoyararlanım %30 [[K3 s. 144]]</td></tr>
+<tr><th scope="row">IM</th><td>4 saatte bir 0.1–0.2 mg/kg [[K3 s. 141]]</td><td>Doruk 30 dakika, süre 3–4 saat [[K3 s. 144]]</td></tr>
+<tr><th scope="row">IV</th><td>Etkiye göre titrasyon, toplam doz IM ile benzer [[K3 s. 141]]</td><td>Doruk 10 dakika, süre 3–4 saat [[K3 s. 144]]</td></tr>
+<tr><th scope="row">Epidural</th><td>2–4 mg [[K3 s. 144]]</td><td rowspan="2">Solunum depresyonu gecikebilir [[K3 s. 141]]</td></tr>
+<tr><th scope="row">İntratekal</th><td>0.2–1.0 mg [[K3 s. 144]]</td></tr>
+</tbody></table></div>
+<div class="viz"><div class="viz-head"><h3>Oral morfin nerede emilir, ilk geçiş nerede olur?</h3></div><div data-viz="a10a_yol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Önden görünüm · Oral uygulama, emilim ve hepatik ilk geçiş. [[K3 s. 141]] [[K3 s. 144]]</p></div>
 <p>Tablet, süspansiyon, supozituvar, yavaş salımlı kapsül ve granüller çeşitli dozlarda bulunur. [[K3 s. 141]] IV veya IM preparat 10–30 mg.ml⁻¹ içerir. [[K3 s. 141]] Kitaptaki dozlar yol göstericidir, daha sık uygulama veya doz artışı gerekebilir. [[K3 s. 141]]</p>
 <div class="cols"><div class="card"><h3>Oral ve parenteral morfin</h3><ul>
 <li>Oral doz 4 saatte bir 5–20 mg’dır. [[K3 s. 141]] Hepatik ilk geçiş nedeniyle oral biyoyararlanım %30’dur. [[K3 s. 144]]</li>
@@ -90,7 +97,7 @@ ${A10A_tablo('Ligandların reseptör afinitesi (+ ile +++ arası, çizgi afinite
 </section>
 <section class="wrap blk ders-sec" id="a10a-etki"><h2>Morfinin sistemlere etkileri</h2>
 <p class="intro">Morfin özellikle visseral ağrıyı giderir, keskin veya yüzeyel ağrıda etkisi daha sınırlıdır. [[K3 s. 143]]</p>
-<div class="viz"><div class="viz-head"><h3>Solunum merkezine hangi uyaran ulaşır?</h3></div><div data-viz="a10a_solunum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Morfin sonrası solunum yanıtı. [[K3 s. 143]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Hipoksik uyaran kalkınca solunum nasıl değişebilir?</h3></div><div data-viz="a10a_solunum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Morfin sonrası solunum yanıtı. [[K3 s. 143]]</p></div>
 <p>Zaman zaman gereken doz artışı genellikle bağımlılıktan çok patofizyolojideki bir değişikliğe bağlıdır. [[K3 s. 143]]</p>
 <div class="cols"><div class="card"><h3>Solunum ve dolaşım</h3><ul>
 <li>Solunum sayısı tidal hacimden daha fazla azalır, öksürük baskılanır. [[K3 s. 143]]</li>
@@ -112,7 +119,9 @@ ${A10A_tablo('Ligandların reseptör afinitesi (+ ile +++ arası, çizgi afinite
 </section>
 <section class="wrap blk ders-sec" id="a10a-diamorfin"><h2>Diamorfin ve opioidlerin karşılaştırılması</h2>
 <p class="intro">Diasetillenmiş morfin türevi diamorfin reseptöre afinite göstermeyen bir ön ilaçtır, analjezi ve diğer etkiler aktif metabolitlerinden gelir. [[K3 s. 144–145]]</p>
-<div class="viz"><div class="viz-head"><h3>İki opioidin metabolitlerini izleyin</h3></div><div data-viz="a10a_metabolit"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Morfin ve diamorfinin metabolik yolları. [[K3 s. 144–145]]</p></div>
+<ul><li><b>Diamorfin.</b> Karaciğer, plazma ve merkezi sinir sistemindeki ester hidroliziyle aktif 6-monoasetilmorfin ve morfin oluşur. [[K3 s. 145]]</li>
+<li><b>Morfin.</b> Başlıca karaciğerde, ayrıca böbrekte glukuronidasyona uğrar. İki ana ürün morfin 3-glukuronid ve morfin 6-glukuroniddir. [[K3 s. 144]]</li></ul>
+<div class="viz"><div class="viz-head"><h3>Morfin glukuronidleri böbrek yetmezliğinde neden birikir?</h3></div><div data-viz="a10a_metabolit"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel · Noktalar iki glukuronidi temsil eder. Sayıları ve hızları ölçüm değeri değildir. [[K3 s. 144–145]]</p></div>
 <ul class="iskelet"><li><b>Sunum.</b> Diamorfin 10 mg tablet veya kolay çözünen beyaz enjeksiyonluk hidroklorür tozu (5, 10, 30, 100 veya 500 mg) olarak bulunur. [[K3 s. 144]]</li>
 <li><b>Kullanım.</b> Şiddetli ağrı ve pulmoner ödemle ilişkili dispnede parenteral doz 2.5–10 mg’dır. [[K3 s. 144]] Analjezi için intratekal 0.1–0.4 mg veya epidural 1–3 mg kullanılır. [[K3 s. 144]]</li>
 <li><b>Lipit çözünürlüğü.</b> Morfinden daha yüksek olması, nöraksiyal uygulamada gecikmiş solunum depresyonu olasılığını teorik olarak azaltır. [[K3 s. 144]] Subkutan yol etkilidir ve bağırsaktan iyi emilir, ancak yoğun ilk geçiş oral biyoyararlanımı düşük tutar. [[K3 s. 145]]</li>

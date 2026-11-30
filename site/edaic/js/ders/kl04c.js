@@ -1,111 +1,69 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-
-  function blok(S, x, y, w, baslik, satirlar, o = {}) {
-    const h = 30 + 18 * satirlar.length;
-    let s = S.kutu(x, y, w, h, { dolgu: o.dolgu || 'clin-soft', renk: o.renk || 'clin', soluk: false });
-    s += S.t(x + 12, y + 21, baslik, { c: 'b', renk: o.baslikRenk });
-    satirlar.forEach((l, j) => { s += S.t(x + 12, y + 43 + 18 * j, l, { c: 'k' }); });
-    return { s, h };
+  const mid = { a: 'middle', c: 'b' };
+  const path = (S, d, fill, stroke, width = 2) =>
+    `<path d="${d}" fill="${S.renk(fill)}" stroke="${S.renk(stroke)}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  function tube(S, d, color, width) {
+    return path(S, d, 'none', color, width) + path(S, d, 'none', color + '-soft', width - 4);
   }
 
-  /* ---------- 1) Anestezi teknikleri karşılaştırması ---------- */
-  const IND = {
-    opioid: {
-      ad: 'Yüksek doz opioid',
-      renk: 'warn', dolgu: 'warn-soft',
-      doz: ['Fentanil: 50–100 mcg/kg', 'Sufentanil: 15–25 mcg/kg'],
-      art: ['Halotan depresyonundan kaçınır', 'Sufentanil daha erken uyanır'],
-      risk: ['12–24 sa solunum depresyonu', 'Farkındalık / rijidite / ileus', 'Korunmuş LV’de HT’yi tutamaz'],
-      cap: 'Saf yüksek doz opioid tekniği 12–24 saat solunum depresyonu, artmış farkındalık, kas rijiditesi ve uzamış ileus yapar; benzodiazepinle kombinasyonu hipotansiyon ve miyokard depresyonuna yol açabilir. [[K7 s. 842]]'
+  VIZ.kl04c_induksiyon = (el) => SEKIL.adim(el, {
+    baslik: 'Uyaran sonrası hemodinamik yanıt', vb: [560, 336], vbDar: [360, 336], oto: false,
+    ortak(S, i) {
+      const x = S.w / 2, left = x - (S.dar ? 96 : 145), right = 2 * x - left;
+      const decision = (cx, y, label, active) => path(S,
+        `M${cx} ${y-33} l84 33 -84 33 -84 -33 Z`, active ? 'accent-soft' : 'paper', active ? 'accent' : 'muted')
+        + S.t(cx, y-3, label, { ...mid, c:'k b', lh:15 });
+      const edge = (points, selected) => S.ok(points, { renk: selected ? 'accent' : 'muted', w: selected ? 3 : 1.5 });
+      const action = (cx,y,words,selected) => S.kutu(cx-76,y,152,43,{ yazi:words, yc:'k b', renk:selected?'accent':'line', dolgu:selected?'accent-soft':'paper' });
+      return decision(x,42,['KB veya KH','aniden arttı mı?'],true)
+        + edge([ [x-84,42],[left,42],[left,102] ], i===0)
+        + edge([ [x+84,42],[right,42],[right,125] ], i!==0)
+        + S.t(left+5,88,'Evet') + S.t(right-5,88,'Hayır',{a:'end'})
+        + action(left,104,['Ek anestezik ver,','yeniden değerlendir'],i===0)
+        + decision(right,160,['KB düşüşü','>%20 mi?'],i!==0)
+        + edge([ [right,193],[right,254] ],i===1)
+        + edge([ [right-84,160],[left,160],[left,254] ],i===2)
+        + S.t(right-5,235,'Evet',{a:'end'}) + S.t(left+5,235,'Hayır')
+        + action(right,257,['Genellikle','vazopresör ver'],i===1)
+        + action(left,257,['Sonraki uyaranı','değerlendir'],i===2);
     },
-    tiva: {
-      ad: 'TIVA / TCI',
-      renk: 'accent', dolgu: 'accent-soft',
-      doz: ['Propofol: 0,5–1,5 mg/kg + 25–100 mcg/kg/dk', 'TCI hedef: 1,5–2 mcg/mL', 'Fentanil 5–7 mcg/kg veya remi 0,25–1 mcg/kg/dk'],
-      art: ['Hızlı iyileşme (fast-track)', 'Erken ekstübasyon, kısa YBÜ', 'Derinlik hızlı değişir'],
-      risk: ['Remifentanil sonrası', 'postop analjezi gerekir'],
-      cap: 'Kısa etkili TIVA ve TCI (hedef kan propofol 1,5–2 mcg/mL) erken ekstübasyon, kısa YBÜ kalışı ve erken taburculukla fast-track yönetimini destekler; remifentanil kesilince postoperatif analjezi gerekir. [[K7 s. 842]]'
-    },
-    karma: {
-      ad: 'Karma İV / inhalasyon',
-      renk: 'ok', dolgu: 'ok-soft',
-      doz: ['Midazolam 0,05 mg/kg ön sedasyon', 'Propofol 0,5–1,5 veya etomidat 0,1–0,3', 'Volatil 0,5–1,5 MAC + düşük opioid'],
-      art: ['1–6 sa erken ekstübasyon', 'İskemik miyokart koruması', 'Fentanil ≤15 / sufentanil ≤5 mcg/kg'],
-      risk: ['N₂O hava kabarcığını büyütür', '(genellikle kullanılmaz)'],
-      cap: 'Karma İV–inhalasyon tekniğinde izofluran veya sevofluran (0,5–1,5 MAC) iskemik miyokardı korur ve 1–6 saatte ekstübasyona izin verir; N₂O hava kabarcıklarını genişlettiği için kullanılmaz. [[K7 s. 842–843]]'
-    },
-    ketamin: {
-      ad: 'Ketamin–midazolam',
-      renk: 'basic', dolgu: 'basic-soft',
-      doz: ['Bolus: ketamin 1–2 + midazolam 0,05–0,1', 'İdame: 1,3–1,5 + 0,065–0,075 mg/kg/sa', '(veya propofol / volatil ile)'],
-      art: ['Kırılgan hastada stabil hemodinami', 'Güvenilir amnezi ve analjezi', 'Minimal solunum depresyonu'],
-      risk: ['Uyarı sonrası HT olursa', 'propofol / opioid / β-bloker / volatil'],
-      cap: 'Ketamin–midazolam kombinasyonu hemodinamik bozukluğu olan kırılgan hastalarda stabil hemodinami, güvenilir amnezi/analjezi ve nadir psikotomimetik yan etki sunar. [[K7 s. 844]]'
-    }
-  };
-  VIZ.kl04c_induksiyon = (el) => SEKIL.sahne(el, {
-    baslik: 'Kalp cerrahisinde anestezi teknikleri',
-    vb: [640, 290], vbDar: [360, 460],
-    secenek: { id: 't', ad: 'Teknik', liste: Object.keys(IND).map((d) => ({ d, ad: IND[d].ad })) },
-    ciz: (S, t, p) => {
-      const x = IND[p.t], W = S.w;
-      let s = S.rozet(W / 2, 22, x.ad, { dolgu: x.dolgu, renk: x.renk });
-      if (S.dar) {
-        const b1 = blok(S, 10, 48, W - 20, 'İndüksiyon ve idame dozları', x.doz, { dolgu: 'paper', renk: 'line' });
-        const b2 = blok(S, 10, 58 + b1.h, W - 20, 'Üstünlükler', x.art, { dolgu: 'ok-soft', renk: 'ok' });
-        const b3 = blok(S, 10, 68 + b1.h + b2.h, W - 20, 'Dikkat / Sakıncalar', x.risk, { dolgu: 'warn-soft', renk: 'warn' });
-        s += b1.s + b2.s + b3.s;
-      } else {
-        const w = (W - 40) / 3;
-        s += blok(S, 10, 54, w, 'Dozlar', x.doz, { dolgu: 'paper', renk: 'line' }).s;
-        s += blok(S, 20 + w, 54, w, 'Üstünlükler', x.art, { dolgu: 'ok-soft', renk: 'ok' }).s;
-        s += blok(S, 30 + 2 * w, 54, w, 'Dikkat / Sakıncalar', x.risk, { dolgu: 'warn-soft', renk: 'warn' }).s;
-        s += S.kutu(10, 204, W - 20, 64, { dolgu: 'clin-soft', renk: 'clin' });
-        s += S.t(24, 228, 'Kardiyak indüksiyon ilkesi: ajan değil kademeli dozlama belirleyicidir', { c: 'b' });
-        s += S.t(24, 250, 'Bilinç kaybı → airway → idrar sondası → entübasyon (>%20 düşüşte vazopresör)', { c: 'k m' });
-      }
-      if (S.dar) {
-        s += S.kutu(10, 368, W - 20, 74, { dolgu: 'clin-soft', renk: 'clin' });
-        s += S.t(22, 392, ['Kardiyak indüksiyon ilkesi:', 'Ajan değil kademeli uyaran sınaması belirler', '>%20 KB düşüşünde vazopresör'], { c: 'k' });
-      }
-      return s;
-    },
-    metin: (p) => IND[p.t].cap
+    adimlar: [
+      {ad:'Ani artış', metin:'Kalp hızı (KH) veya kan basıncında (KB) ani artış yüzeyel anesteziyi düşündürür. Sonraki uyarandan önce ek anestezik gerekebilir. [[K7 s. 841]]'},
+      {ad:'Belirgin düşüş', metin:'Kan basıncı %20’den fazla düştüğünde genellikle vazopresör gerekir. [[K7 s. 841]]'},
+      {ad:'Diğer yanıt', metin:'Ani artış olmadan değerlerin sabit kalması veya daha küçük bir düşüş göstermesi hastanın sonraki uyarana hazır olabileceğini düşündürür. [[K7 s. 841]]'}
+    ]
   });
-
   /* ---------- 2) Heparin doz-yanıt eğrisi (Şekil 22-14) ---------- */
+  // Şekil 22–14'ün işaretleri eksenlerden yaklaşık okunmuştur.
+  const bazalACT = 110, ilkACT = 410, ilkDoz = 3;
+  const doz = act => ilkDoz * (act - bazalACT) / (ilkACT - bazalACT);
+  const okunanACT = p => p.mod === 'kalan' ? p.act : p.hedef;
   VIZ.kl04c_heparin = (el) => SEKIL.grafik(el, {
-    baslik: 'Heparin doz–yanıt eğrisi (Şekil 22–14)',
-    vb: [640, 340], vbDar: [380, 370],
-    x: { min: 100, max: 600, ad: 'ACT (sn)', adimlar: [100, 200, 300, 400, 500, 600] },
-    y: { min: 0, max: 7.5, ad: 'Heparin (mg/kg)', adimlar: [0, 2, 4, 6] },
-    param: [
-      { id: 'a', ad: 'Başlangıç ACT (A)', min: 100, max: 150, adim: 5, deger: 120, birim: 'sn' },
-      { id: 'b', ad: 'Heparin sonrası ACT (B)', min: 280, max: 520, adim: 10, deger: 380, birim: 'sn' },
-      { id: 'h', ad: 'İlk heparin dozu', min: 2.5, max: 4.5, adim: 0.5, deger: 3.5, birim: 'mg/kg' },
-      { id: 't', ad: 'Hedef ACT (C)', min: 400, max: 500, adim: 20, deger: 460, birim: 'sn' }
-    ],
-    egriler: [{
-      f: (x, p) => Math.max(0, p.h * (x - p.a) / Math.max(1, p.b - p.a)),
-      ad: 'A–B doğrusu', renk: 'accent'
-    }],
-    noktalar: (p) => {
-      const ek = p.h * (p.t - p.a) / Math.max(1, p.b - p.a);
-      return [
-        { x: p.a, y: 0, ad: 'A (Bazal)' },
-        { x: p.b, y: p.h, ad: 'B (İlk doz)' },
-        { x: p.t, y: Math.min(7.2, ek), ad: 'C (Hedef)' }
-      ];
+    baslik: 'Heparin doz–ACT doğrusu ve düşey eksen okuması',
+    vb: [620, 320], vbDar: [380, 350],
+    x: {min:0, max:500, ad:'ACT (sn)', adimlar:[0,100,200,300,400,500]},
+    y: {min:0, max:4, ad:'Toplam heparin (mg/kg)', adimlar:[0,1,2,3,4]},
+    secenek:{id:'mod',ad:'Okuma',liste:[{d:'kalan',ad:'Kalan etkinlik'},{d:'ek',ad:'Ek doz'}]},
+    param:[{id:'act',ad:'Son ölçülen ACT',min:110,max:410,adim:10,deger:350,birim:'sn'},
+      {id:'hedef',ad:'Hedef ACT',min:420,max:480,adim:10,deger:480,birim:'sn'}],
+    egriler:[{f:x=>x>=bazalACT ? doz(x) : NaN, renk:'basic'}],
+    ek:(S,p,X,Y)=>{
+      const c=okunanACT(p), d=doz(c);
+      let s=S.cizgi([ [X(c),Y(0)],[X(c),Y(d)],[X(0),Y(d)] ],{renk:'clin',kesik:true});
+      if(p.mod==='ek') {
+        s+=S.cizgi([ [X(ilkACT),Y(ilkDoz)],[X(c),Y(ilkDoz)] ],{renk:'muted',kesik:true})
+          + S.ok([ [X(c),Y(ilkDoz)],[X(c),Y(d)] ],{renk:'clin',cift:true});
+      }
+      return s+S.t(X(c)+7,Y(d)+19,'C',{c:'b',renk:'clin'});
     },
-    dikey: (p) => [{ x: 400, ad: '400 sn eşiği' }],
-    okuma: (p) => {
-      const egim = p.h / Math.max(1, p.b - p.a);
-      const hedefDoz = egim * (p.t - p.a);
-      const ekDoz = Math.max(0, hedefDoz - p.h);
-      const durum = p.b < 400 ? 'ACT <400 sn: ek heparin gerekir (+100 ünite/kg veya eğriden C−B farkı).' : 'ACT ≥400 sn: KPB için yeterli eşik aşıldı.';
-      return `<b>${durum}</b> Şekil 22–14’e göre hedef ${p.t} sn için toplam ~${hedefDoz.toFixed(2)} mg/kg, yani <b>ek ~${ekDoz.toFixed(2)} mg/kg</b> heparin öngörülür; baypas sonunda en son ACT üzerinden protamin için kalan heparin etkinliği okunur. [[K7 s. 845]][[K7 s. 850–851]]`;
+    noktalar:p=>[{x:bazalACT,y:0,ad:'A'},{x:ilkACT,y:ilkDoz,ad:'B'},{x:okunanACT(p),y:doz(okunanACT(p)),renk:'clin'}],
+    okuma:p=>{
+      const c=okunanACT(p), mg=value=>value.toFixed(1).replace('.',',');
+      return p.mod==='kalan'
+        ? `A bazal ACT’yi, B ilk doz sonrası ölçümü gösterir. Son ACT ${c} sn ise C’den sola okunarak kalan heparin etkinliği yaklaşık <b>${mg(doz(c))} mg/kg</b> olarak kestirilir. [[K7 s. 850–851]]`
+        : `Hedef ACT ${c} sn için doğru üzerindeki toplam doz yaklaşık ${mg(doz(c))} mg/kg’dır. C ile B arasındaki düşey fark, <b>${mg(doz(c)-ilkDoz)} mg/kg</b> ek doza karşılık gelir. [[K7 s. 851]]`;
     }
   });
 
@@ -118,190 +76,120 @@
       resim: 'img/klinik/04c-kpb-devre.webp',
       en: 1024, boy: 765,
       noktalar: [
-        { x: 355, y: 255, ad: 'Arteriyel giriş kanülü (çıkan aorta)', metin: 'Genellikle önce çıkan aortaya yerleştirilir; sistolik KB 90–100 mmHg’ye düşürülür, hiç hava kabarcığı kalmamalıdır ve jet akımı diseksiyon ya da innominat akıma yol açabilir. [[K7 s. 847]]' },
+        { x: 343, y: 260, ad: 'Arteriyel giriş kanülü (çıkan aorta)', metin: 'Genellikle önce çıkan aortaya yerleştirilir; sistolik KB 90–100 mmHg’ye düşürülür, hiç hava kabarcığı kalmamalıdır ve jet akımı diseksiyon ya da innominat akıma yol açabilir. [[K7 s. 847]]' },
         { x: 282, y: 294, ad: 'Aort çapraz klempi', metin: 'Çıkan aortaya arteriyel giriş kanülünün proksimalinde konur; ağır aort yetersizliğinde acil klemp ve kardiyopleji gerekebilir. [[K7 s. 848]][[K7 s. 852]]' },
-        { x: 294, y: 344, ad: 'Antegrad kardiyopleji kateteri', metin: 'Aort çapraz klempinin proksimalindeki aort kökünden koroner dolaşıma kardiyopleji verir. [[K7 s. 852]]' },
+        { x: 277, y: 332, ad: 'Antegrad kardiyopleji kateteri', metin: 'Aort çapraz klempinin proksimalindeki aort kökünden koroner dolaşıma kardiyopleji verir. [[K7 s. 852]]' },
         { x: 268, y: 456, ad: 'İki aşamalı venöz kanül (RA + IVC)', metin: 'Sağ atriyal apendiksten konur; bir açıklığı sağ atriyumda, diğer ucu inferior vena kavadadır (KABG ve aort kapak için genellikle yeterlidir). [[K7 s. 847–848]]' },
-        { x: 196, y: 476, ad: 'Retrograd kardiyopleji kateteri', metin: 'Sağ atriyumdan koroner sinüse ilerletilerek miyokarda retrograd kardiyopleji sağlar. [[K7 s. 852]]' },
+        { x: 205, y: 460, ad: 'Retrograd kardiyopleji kateteri', metin: 'Sağ atriyumdan koroner sinüse ilerletilerek miyokarda retrograd kardiyopleji sağlar. [[K7 s. 852]]' },
         { x: 912, y: 650, ad: 'Venöz rezervuar', metin: 'KPB başlatıldığında düzey yükselmeli ve akım artırılmalıdır; düzey düşerse kanül yeri, klemp, kıvrılma veya hava kilidi kontrol edilir. [[K7 s. 848]]' },
         { x: 912, y: 474, ad: 'Ana pompa', metin: 'Erişkinde akım kademeli 2–2,5 L/dk/m² (50–60 mL/kg/dk) düzeyine çıkarılır; 20°C derin hipotermide 1,2 L/dk/m² yeterli olabilir. [[K7 s. 849]][[K7 s. 851]]' },
         { x: 912, y: 336, ad: 'Membran oksijenatör / ısı değiştirici', metin: 'KPB sırasında %0,5–0,75 izofluran oksijenatörden verilebilir; yeniden ısıtmada giriş kanı çekirdekten >2°C sıcak olmamalıdır. [[K7 s. 854]]' },
-        { x: 912, y: 198, ad: 'Arteriyel hat filtresi', metin: 'Giriş hattı basıncı <300 mmHg kalmalıdır; >300 mmHg tıkalı filtre, hat tıkanması veya aort diseksiyonunu gösterebilir. [[K7 s. 850]]' }
+        { x: 925, y: 188, ad: 'Arteriyel hat filtresi', metin: 'Giriş hattı basıncı <300 mmHg kalmalıdır; >300 mmHg tıkalı filtre, hat tıkanması veya aort diseksiyonunu gösterebilir. [[K7 s. 850]]' }
       ]
     }]
   });
 
-  /* ---------- 4) KPB başlatma ve uyarı eşikleri ---------- */
-  const BAS_AD = ['Başlatma sırası', 'Dönüş & boşalma', 'Basınç hedefleri', 'Hat & lab izlemi'];
-  const BAS_METIN = [
-    'Kanüller sabitlenip ACT onaylanınca ana pompa çalıştırılır; yeterli arteriyel giriş akımı görülünce venöz klemp açılır ve akım kademeli artırılır. [[K7 s. 848]]',
-    'Rezervuar düzeyi düşerse unutulmuş klemp, kıvrılma, hava kilidi veya kanül yeri kontrol edilir; tam KPB’de kalp boşalmazsa malpozisyon veya aort yetersizliği düşünülür. [[K7 s. 848]]',
-    'Başlangıç hemodilüsyonuyla OAB 30–40 mmHg’ye inebilir (akım + vazopresör); <30 mmHg kalıcı düşüşte aort diseksiyonu, >100–110 mmHg’de akım azaltma / volatil / vazodilatör uygulanır. [[K7 s. 849–850]]',
-    'Arteriyel giriş basıncı <300 mmHg, SvO₂ ≥%70, Hct ≥%20 tutulur; ACT başlangıçta ve her 20–30 dk’da ölçülür, kardiyopleji hiperkalemisi furosemidle tedavi edilir. [[K7 s. 850]]'
-  ];
-  VIZ.kl04c_baslatma = (el) => SEKIL.adim(el, {
-    baslik: 'KPB başlatma ve baypasta uyarı eşikleri',
-    vb: [640, 290], vbDar: [360, 440], oto: false,
-    ortak: (S, ak) => {
-      let s = '';
-      const w = S.dar ? 165 : 145;
-      BAS_AD.forEach((ad, k) => {
-        const on = k === ak;
-        const x = S.dar ? 10 + (k % 2) * 175 : 8 + k * 158, y = S.dar ? 8 + Math.floor(k / 2) * 46 : 12;
-        s += S.kutu(x, y, w, 36, { yazi: ad, dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.5 });
-        if (!S.dar && k < 3) s += S.ok([[x + w + 2, y + 18], [x + 14 + w, y + 18]], { renk: 'muted' });
-      });
-      return s;
+
+  VIZ.kl04c_baslatma = (el) => SEKIL.sahne(el, {
+    baslik: 'Venöz drenaj ve rezervuar dengesi', vb:[540,256], vbDar:[360,256], hareket:true,
+    secenek:{id:'donus',ad:'Venöz dönüş',liste:[{d:'acik',ad:'Serbest'},{d:'dar',ad:'Kısıtlı'}]},
+    ciz(S,t,p) {
+      const open = p.donus==='acik', x=S.w/2-30, pump=S.w-60;
+      const phase = Math.min(t/5,1);
+      const level = 137 + (open ? -36 : 35)*phase;
+      const inlet = `M18 83 H${x-45} Q${x-27} 83 ${x-27} 100 V119`;
+      const out = `M${x} 195 V210 Q${x} 220 ${x+12} 220 H${pump-27} Q${pump-14} 220 ${pump-14} 203 V165`;
+      let s=tube(S,inlet,'basic',14)+tube(S,out,'clin',14)
+        +tube(S,`M${pump+18} 152 H${S.w-10}`,'clin',14);
+      s+=path(S,`M${x-42} 66 h84 v93 q0 14 -17 21 l-20 14 h-10 l-20 -14 q-17 -7 -17 -21 Z`,'paper','basic',3);
+      // Alt koni boşalsa bile çizilen serbest yüzey gövde sınırları içinde kalır.
+      const z=Math.min(level,156);
+      s+=path(S,`M${x-39} ${z} q20 -3 39 0 t39 0 V158 q0 12 -16 19 l-20 14 h-6 l-20 -14 q-16 -7 -16 -19 Z`,'clin-soft','clin');
+      s+=tube(S,`M${x-44} 83 h11 q9 0 9 10 v9`,'basic',9)
+        +S.akis([ [x-24,104],[x-24,z] ],t,{renk:'basic',r:2,n:open?3:1,hiz:open?.4:.1});
+      for(let k=0;k<4;k++) s+=path(S,`M${x+28} ${88+k*17} h10`,'none','basic',1);
+      s+=S.akis([ [18,83],[x-48,83] ],t,{renk:'basic',n:open?5:2,hiz:open?.35:.09,r:3})
+        +S.akis([ [x+10,220],[pump-28,220] ],t,{renk:'clin',n:4,hiz:.3,r:3});
+      if(!open) s+=path(S,`M${x-69} 68 l8 11 7 -11 M${x-69} 97 l8 -11 7 11`,'none','warn',4);
+      s+=S.daire(pump,158,31,{renk:'clin',dolgu:'paper',w:3})
+        +path(S,`M${pump-16} 177 a24 24 0 1 1 38 -24`,'none','clin',5)
+        +`<g transform="rotate(${t*75} ${pump} 158)">`
+        +path(S,`M${pump-14} 158 h28`,'none','muted',9)
+        +S.daire(pump-14,158,7,{renk:'clin'})+S.daire(pump+14,158,7,{renk:'clin'})+'</g>';
+      return s+S.t(15,54,'Venöz hat',{c:'b'})+S.t(x,42,'Rezervuar',mid)
+        +S.t(pump,103,'Pompa',mid)+S.t(x,248,open?'Düzey yükselir ↑':'Düzey düşer ↓',mid);
     },
-    adimlar: BAS_AD.map((ad, i) => ({
-      ad, metin: BAS_METIN[i],
-      ciz: (S) => {
-        const W = S.w, y0 = S.dar ? 112 : 70;
-        if (i === 0) {
-          return S.dar
-            ? blok(S, 10, y0, W - 20, 'Başlatma akışı', ['1. Kanüller sabit + ACT ≥400–480 sn', '2. Ana KPB pompasını çalıştır', '3. Arteriyel giriş akımını doğrula', '4. Venöz klempi aç ve akımı artır'], { dolgu: 'ok-soft', renk: 'ok' }).s
-            : blok(S, 10, y0, W - 20, 'Güvenli KPB başlatma sırası', ['1) Kanüller sabit ve hava yok · ACT >400–480 sn onaylı', '2) Ana pompa çalıştırılır ve arteriyel giriş akımı doğrulanır', '3) Venöz klemp açılır → rezervuar düzeyi yükselir → akım 2–2,5 L/dk/m² artırılır'], { dolgu: 'ok-soft', renk: 'ok' }).s;
-        }
-        if (i === 1) {
-          return S.dar
-            ? blok(S, 10, y0, W - 20, 'Zayıf dönüş / Kalp distansiyonu', ['Rezervuar düşerse: klemp, kıvrılma,', 'hava kilidi, kanül yeri bak + akım ↓', 'Kalp boşalmazsa: venöz malpozisyon', 'veya ciddi aort yetersizliği → acil klemp'], { dolgu: 'warn-soft', renk: 'warn' }).s
-            : blok(S, 10, y0, 295, 'Zayıf venöz dönüş (rezervuar ↓)', ['Kanül yeri, unutulmuş klemp, kıvrılma', 've hava kilidi ara; akımı azalt,', 'kan veya kolloid ekle'], { dolgu: 'warn-soft', renk: 'warn' }).s
-            + blok(S, 325, y0, 305, 'Kalp boşalmıyor / distansiyon', ['Venöz kanül malpozisyonu veya', 'beklenmedik ağır aort yetersizliği', '→ gerekirse acil klemp + kardiyopleji'], { dolgu: 'crit-soft', renk: 'crit' }).s;
-        }
-        if (i === 2) {
-          return S.dar
-            ? blok(S, 10, y0, W - 20, 'OAB = Pompa akımı × SVR', ['Başlangıç 30–40 mmHg: hemodilüsyon', '<30 mmHg kalıcı: aort diseksiyonu ara!', 'Erişkin hedefi: 65–80 mmHg', '20–25°C derin hipotermi: 30 mmHg', '>100–110 mmHg: akım ↓ / volatil / VD'], { dolgu: 'clin-soft', renk: 'clin' }).s
-            : blok(S, 10, y0, 295, 'Düşük OAB (<30–40 mmHg)', ['Başlangıç 30–40: ani hemodilüsyon', '<30 kalıcı: Aort diseksiyonu → KPB dur!', 'Sağ radiyalde innominat → yalancı HT'], { dolgu: 'crit-soft', renk: 'crit' }).s
-            + blok(S, 325, y0, 305, 'Hedef & Yüksek OAB (>100–110)', ['Erişkin hedef: 65–80 mmHg (akım 2–2,5)', '>110 mmHg: diseksiyon / beyin kanaması', 'Tedavi: akım ↓, volatil ↑, klevidipin/NP'], { dolgu: 'warn-soft', renk: 'warn' }).s;
-        }
-        return S.dar
-          ? blok(S, 10, y0, W - 20, 'Baypas içi güvenlik sınırları', ['Giriş hattı basıncı <300 mmHg', 'SvO₂ < %70 / asidoz / oligüri: düşük akım', 'ACT her 20–30 dk (soğuma yarı ömrü ↑)', 'Hct < %20 inmemeli · K⁺ ↑ → furosemid'], { dolgu: 'basic-soft', renk: 'basic' }).s
-          : blok(S, 10, y0, W - 20, 'KPB sırası monitörizasyon ve uyarı eşikleri', ['Arteriyel giriş basıncı <300 mmHg (>300 ise tıkalı filtre / obstrüksiyon / diseksiyon)', 'SvO₂ <%70, ilerleyici asidoz veya oligüri → yetersiz pompa akımı', 'ACT her 20–30 dk · Hct genelde <%20 düşürülmez · hiperkalemi → furosemid · glukoz'], { dolgu: 'basic-soft', renk: 'basic' }).s;
-      }
-    }))
+    metin:p=>p.donus==='acik'?'Arteriyel giriş doğrulanıp venöz klemp açılınca rezervuar dolar. Yeterli dönüşle pompa akımı kademeli artırılır. [[K7 s. 848]]':'Venöz dönüş pompa çıkışına yetişemezse düzey düşer. Pompa yavaşlatılır ve kanül konumu, klemp, kıvrılma ve hava kilidi kontrol edilir. [[K7 s. 848]]'
   });
 
-  /* ---------- 5) Hipotermik KPB'de α-stat vs pH-stat ---------- */
   VIZ.kl04c_gaz = (el) => SEKIL.sahne(el, {
-    baslik: 'Hipotermik KPB’de α-stat ve pH-stat yönetimi',
-    vb: [640, 280], vbDar: [360, 420],
-    secenek: { id: 'm', ad: 'Kan gazı yönetimi', liste: [
-      { d: 'n', ad: '37°C Normotermi' },
-      { d: 'a', ad: '25°C · α-stat (düzeltilmemiş)' },
-      { d: 'p', ad: '25°C · pH-stat (düzeltilmiş)' }
-    ] },
-    ciz: (S, t, p) => {
-      const W = S.w;
-      const v = {
-        n: { bas: '37°C Normotermik Bazal', pco2: '40 mmHg', ph: '7,40', co2ek: 'Hayır', cbf: 'Normal eşleşmiş', oto: 'Korunur', not: 'Ölçüm sıcaklığı hastayla aynıdır (37°C).', d: 'clin-soft', r: 'clin' },
-        a: { bas: '25°C · α-stat (Erişkinde kural)', pco2: '~23 mmHg (25°C’de)', ph: '7,60 (25°C’de)', co2ek: 'Hayır (toplam CO₂ sabit)', cbf: 'Düşük/metabolizmaya uyumlu', oto: 'Korunur', not: 'Histidin α-imidazol elektronötralitesi korunur; emboli yükü artmaz.', d: 'ok-soft', r: 'ok' },
-        p: { bas: '25°C · pH-stat (DHCA hazırlığı)', pco2: '40 mmHg (düzeltilmiş)', ph: '7,40 (düzeltilmiş)', co2ek: 'Evet (CO₂ eklenebilir)', cbf: 'Tüketime göre aşırı artar', oto: 'Bozulur (basınca bağımlı)', not: 'DHCA öncesi homojen soğuma sağlar; erişkinde beyne ateromatöz emboli taşıyabilir.', d: 'warn-soft', r: 'warn' }
-      }[p.m];
-      let s = S.rozet(W / 2, 22, v.bas, { dolgu: v.d, renk: v.r });
-      if (S.dar) {
-        s += blok(S, 10, 52, W - 20, 'Hasta sıcaklığında kan gazı', [`PaCO₂: ${v.pco2}`, `pH: ${v.ph}`, `Oksijenatöre CO₂: ${v.co2ek}`], { dolgu: 'paper', renk: 'line' }).s;
-        s += blok(S, 10, 178, W - 20, 'Serebral dolaşım etkisi', [`Serebral kan akımı: ${v.cbf}`, `Otoregülasyon: ${v.oto}`, v.not], { dolgu: v.d, renk: v.r }).s;
-      } else {
-        s += blok(S, 10, 56, 300, 'Kan gazı ve CO₂ içeriği', [`PaCO₂ (hasta T): ${v.pco2}`, `pH (hasta T): ${v.ph}`, `Oksijenatöre CO₂: ${v.co2ek}`], { dolgu: 'paper', renk: 'line' }).s;
-        s += blok(S, 330, 56, 300, 'Serebral fizyoloji ve klinik', [`Serebral kan akımı: ${v.cbf}`, `Otoregülasyon: ${v.oto}`], { dolgu: v.d, renk: v.r }).s;
-        s += S.kutu(10, 186, W - 20, 72, { dolgu: 'clin-soft', renk: 'clin' });
-        s += S.t(24, 212, v.not, { c: 'b' });
-        s += S.t(24, 236, 'Soğudukça Kw azalır (pKw ↑); 25°C’de pH 7,60’ta [H⁺]/[OH⁻] oranı 37°C’dekiyle aynıdır.', { c: 'k m' });
+    baslik:'Hasta sıcaklığında kan gazı ve serebral akım', vb:[540,220], vbDar:[360,220], hareket:true,
+    secenek:{id:'mod',ad:'Sıcaklık ve yöntem',liste:[{d:'baz',ad:'37°C'},{d:'alfa',ad:'25°C · α-stat'},{d:'ph',ad:'25°C · pH-stat'}]},
+    ciz(S,t,p) {
+      const cold=p.mod==='alfa', extra=p.mod==='ph', x=S.w/2, w=S.w;
+      const h=cold?11:extra?23:17;
+      const trunk=`M24 114 C${x-34} 114 ${x-18} 125 ${x+10} 111`;
+      const upper=`M${x} 115 Q${x+31} 107 ${x+50} 82 T${w-20} 65`;
+      const lower=`M${x} 115 Q${x+28} 111 ${x+58} 131 T${w-20} 150`;
+      let s=tube(S,upper,'clin',h*.78)+tube(S,lower,'clin',h*.85)+tube(S,trunk,'clin',h);
+      for(const y of [65,150]) {
+        const pts=[ [x,115],[x+25,y===65?102:118],[x+55,y===65?78:130],[w-65,y===65?65:148],[w-21,y] ];
+        s+=S.akis(pts,t,{n:cold?3:extra?8:5,r:2.8,renk:'clin',hiz:cold?.13:extra?.33:.2});
       }
-      return s;
+      s+=S.akis([ [24,114],[x-45,117],[x,115] ],t,{n:cold?3:extra?7:4,renk:'clin',r:3,hiz:cold?.14:extra?.34:.22});
+      // Liflerin içinden gaz, çevresinden kan geçer. Kılıf ve iki gaz kolektörü kesitte görünür.
+      const bx=26,bw=S.dar?80:106;
+      s+=tube(S,`M${bx+bw/2} 56 V80`,'basic',10)
+        +path(S,`M${bx} 89 Q${bx} 77 ${bx+13} 77 H${bx+bw-13} Q${bx+bw} 77 ${bx+bw} 89 V139 Q${bx+bw} 151 ${bx+bw-14} 151 H${bx+14} Q${bx} 151 ${bx} 139 Z`,'clin-soft','clin')
+        +path(S,`M${bx+3} 90 h${bw-6} M${bx+3} 137 h${bw-6}`,'none','basic');
+      for(let k=1;k<=7;k++) {
+        const fx=bx+k*bw/8;
+        s+=tube(S,`M${fx} 91 v45`,'basic',4);
+      }
+      if(extra) s+=S.akis([ [bx+bw/2,57],[bx+bw/2,134] ],t,{renk:'basic',n:4,r:3,hiz:.28});
+      s+=S.t(bx+bw/2,172,'Oksijenatör',{a:'middle',c:'k'});
+      return s+S.t(14,36,extra?'Gaz + CO₂':'Gaz girişi',{c:'b'})+S.t(w-16,37,'Serebral dolaşım',{a:'end',c:'b'})
+        +S.t(x,196,`PaCO₂ ${cold?'≈23':'40'} mmHg   ·   pH ${cold?'7,60':'7,40'}`,mid);
     },
-    metin: (p) => p.m === 'a'
-      ? 'α-stat erişkinde kuraldır: oksijenatöre CO₂ eklenmez, histidin α-imidazol yük dengesi ve serebral otoregülasyon korunur. [[K7 s. 853–854]]'
-      : p.m === 'p'
-        ? 'pH-stat sıcaklığa göre düzeltme yapıp PaCO₂’yi 40 mmHg ve pH’yi 7,40 tutmak için CO₂ ekleyebilir; DHCA öncesi homojen soğumaya yardım etse de erişkinde beyne ateromatöz emboliyi artırabilir. [[K7 s. 853]]'
-        : '37°C’de PaCO₂ 40 mmHg ve pH 7,40 olan kan 25°C’ye soğuduğunda toplam CO₂ içeriği değişmeden ~23 mmHg PaCO₂ ve 7,60 pH olur. [[K7 s. 852–853]]'
+    metin:p=>p.mod==='baz'?'Başlangıç örneğinde hasta sıcaklığı 37°C, PaCO₂ 40 mmHg ve pH 7,40’tır. [[K7 s. 853]]':p.mod==='alfa'?'25°C’de toplam CO₂ içeriği değişmeden PaCO₂ yaklaşık 23 mmHg’ye düşer. Serebral akım azalan metabolik gereksinimi izler ve otoregülasyon korunur görünür. [[K7 s. 852–854]]':'25°C’de sıcaklığa göre düzeltilmiş hedefleri korumak için CO₂ eklenebilir. Serebral akım oksijen gereksiniminin üzerine çıkar ve arrest öncesi beynin daha eşit soğumasını sağlayabilir. [[K7 s. 853]]'
   });
 
-  /* ---------- 6) Anestezi ve serebral koruma ---------- */
-  const KOR_AD = ['Anestezi ve ısı', 'Nörolojik risk', 'Mekanik koruma', 'DHCA ve ilaçlar'];
-  const KOR_METIN = [
-    'Hipotermi (<34°C) potensi artırır ama yeniden ısıtmada farkındalık riski doğar; oksijenatörden %0,5–0,75 izofluran veya İV ajan sürdürülür, giriş kanı çekirdekten >2°C sıcak olmamalıdır. [[K7 s. 854]]',
-    'İlk haftada nörodavranışsal defisit %80’e ulaşsa da çoğu geçicidir; ≥8 haftada %20–25 defisit ve %2–6 inme görülür. [[K7 s. 854–855]]',
-    'Açık kalpte de-airing, baş aşağı, vent, CO₂ alanı ve TEE; koroner baypasta az aort manipülasyonu, dikişsiz cihaz ve en duyarlı/özgül yöntem epiaortik EKO kullanılır. [[K7 s. 855]]',
-    'DHCA öncesi metilprednizolon 30 mg/kg + mannitol 0,5 g/kg + başa buz uygulanabilir; nimodipin, remasemid, pegorgotein, tiyopental, propofol, klometiyazol ve tirilazad yararlı bulunmamıştır. [[K7 s. 855]]'
-  ];
-  VIZ.kl04c_koruma = (el) => SEKIL.adim(el, {
-    baslik: 'Baypasta anestezi ve serebral koruma adımları',
-    vb: [640, 270], vbDar: [360, 410], oto: false,
-    ortak: (S, ak) => {
-      let s = '';
-      const w = S.dar ? 165 : 145;
-      KOR_AD.forEach((ad, k) => {
-        const on = k === ak;
-        const x = S.dar ? 10 + (k % 2) * 175 : 8 + k * 158, y = S.dar ? 8 + Math.floor(k / 2) * 46 : 12;
-        s += S.kutu(x, y, w, 36, { yazi: ad, dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.5 });
-      });
-      return s;
-    },
-    adimlar: KOR_AD.map((ad, i) => ({
-      ad, metin: KOR_METIN[i],
-      ciz: (S) => {
-        const W = S.w, y0 = S.dar ? 112 : 70;
-        const ic = [
-          ['%0,5–0,75 izofluran (ayrılmadan önce azalt)', 'veya TIVA / midazolam / opioid infüzyonu', 'Yeniden ısıtmada terleme = hipotalamik yanıt', 'Giriş kanı – çekirdek farkı ≤ 2°C'],
-          ['1. hafta defisit: ≤%80 (çoğu geçici)', '≥8 hafta defisit: %20–25 · İnme: %2–6', 'Risk: emboli, kombine kapak+KABG,', 'ileri yaş, serebrovasküler hastalık'],
-          ['De-airing + baş aşağı + vent + CO₂ alanı', 'TEE ile kalan hava · dikişsiz anastomoz', 'Az aort klempi / manipülasyonu', 'Epiaortik EKO: en duyarlı ve en özgül'],
-          ['DHCA: metilprednizolon 30 mg/kg,', 'mannitol 0,5 g/kg, başa buz (göz hariç)', 'Başarısız: nimodipin, remasemid,', 'pegorgotein, tiyopental, propofol, tirilazad']
-        ][i];
-        return blok(S, 10, y0, W - 20, KOR_AD[i], ic, { dolgu: i === 1 ? 'warn-soft' : 'clin-soft', renk: i === 1 ? 'warn' : 'clin' }).s;
-      }
-    }))
+  VIZ.kl04c_koruma = (el) => SEKIL.cizim(el,{
+    baslik:'Epiaortik ultrasonla ateromun değerlendirilmesi',
+    giris:'Çıkan aortun uzunlamasına kesitinde probun konumunu ve ateromun lümenle ilişkisini inceleyin. [[K7 s. 855]]',
+    gorunumler:[{ad:'Uzunlamasına kesit',resim:'img/klinik/04c-epiaortik.webp',en:1024,boy:683,noktalar:[
+      {x:666,y:345,ad:'Epiaortik prob',metin:'Epiaortik ekokardiyografi, koroner baypasta aort ateromu açısından yüksek riskli hastaları belirlemede en duyarlı ve özgül yöntemdir. [[K7 s. 855]]'},
+      {x:340,y:312,ad:'Aterom plağı',metin:'Aortun manipülasyonunu ve klemplenme sayısını azaltmak ateromatöz emboli riskini düşürebilir. [[K7 s. 855]]'},
+      {x:575,y:480,ad:'Çıkan aort duvarı',metin:'Aort yüzeyindeki greft bağlantılarının sayısını sınırlamak ve dikişsiz proksimal anastomoz kullanmak emboliyi azaltmaya yardımcı olabilir. [[K7 s. 855]]'}
+    ]}]
   });
 
-  /* ---------- 7) KPB sonlandırılması ve 6 ayrılma önkoşulu ---------- */
-  const AYR_AD = ['Yeniden ısıtma', 'Ritim & hava tahliyesi', '6 ayrılma ilkesi'];
-  const AYR_METIN = [
-    'Çok erken ısıtma korumayı kaldırır; aşırı hızlı ısıtma çekirdekte yeniden düşme, beyin hipertermisi ve gaz kabarcığına yol açar; vazodilatör ve minimal ejeksiyon ısıtmayı hızlandırır. [[K7 s. 855–856]]',
-    'Klemp öncesi lidokain 100–200 mg + MgSO₄ 1–2 g, VF’de 5–10 J defibrilasyon; baş aşağı pozisyon, TEE ve IMA greftini gözeterek akciğer şişirmeyle hava çıkarılır. [[K7 s. 856]]',
-    'Çekirdek ≥37°C, stabil ritim (AV blokta K⁺ bak), KH 80–100/dk, pH ≥7,20 / Ca²⁺ normal / K⁺ ≤5,5 mEq/L, Hct ideal >%22 (ultrafiltrasyon), %100 O₂ ventilasyon ve monitör kalibrasyonu sağlanmalıdır. [[K7 s. 856–857]]'
-  ];
-  VIZ.kl04c_ayrilma = (el) => SEKIL.adim(el, {
-    baslik: 'KPB sonlandırılması ve ayrılma önkoşulları',
-    vb: [640, 290], vbDar: [360, 420], oto: false,
-    ortak: (S, ak) => {
-      let s = '';
-      const w = S.dar ? 108 : 194;
-      AYR_AD.forEach((ad, k) => {
-        const on = k === ak;
-        const x = S.dar ? 10 + k * 116 : 12 + k * 210;
-        s += S.kutu(x, 12, w, 36, { yazi: ad, dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.5 });
-      });
-      return s;
-    },
-    adimlar: AYR_AD.map((ad, i) => ({
-      ad, metin: AYR_METIN[i],
-      ciz: (S) => {
-        const W = S.w, y0 = 66;
-        if (i === 0) {
-          return blok(S, 10, y0, W - 20, 'Kontrollü yeniden ısıtma', [
-            'Çok erken başlama → hipotermik korumayı kaldırır',
-            'Çok hızlı ısıtma → sıcaklık gradyanı / yeniden soğuma',
-            'Beyin hipertermisi ve gaz çözünürlüğü ↓ → gaz kabarcığı',
-            'Hızlandırıcılar: vazodilatör ve minimal ejeksiyon'
-          ], { dolgu: 'warn-soft', renk: 'warn' }).s;
-        }
-        if (i === 1) {
-          return blok(S, 10, y0, W - 20, 'Ritim ve sol kalp havasının boşaltılması', [
-            'Klemp açılmadan: lidokain 100–200 mg + MgSO₄ 1–2 g',
-            'Isınırken VF gelişirse: 5–10 J doğrudan defibrilasyon',
-            'Baş aşağı pozisyon + TEE ile kalan hava denetimi',
-            'Cerrah gözetiminde akciğer şişirme (IMA greftine dikkat)'
-          ], { dolgu: 'basic-soft', renk: 'basic' }).s;
-        }
-        return blok(S, 10, y0, W - 20, 'Ayrılma öncesi 6 zorunlu ölçüt', [
-          '1) Çekirdek sıcaklık ≥ 37°C',
-          '2) Stabil ritim / atriyal senkron pacing (AV blokta K⁺ ölç)',
-          '3) Kalp hızı 80–100 atım/dk (SVT’de kardiyoversiyon)',
-          '4) pH ≥7,20 · iyonize Ca²⁺ normal · K⁺ ≤5,5 mEq/L',
-          '5) İdeal Hct >%22 (<%22 tek başına transfüzyon değil; ultrafiltrasyon)',
-          '6) %100 O₂ ventilasyon açık · tüm monitörler kalibre'
-        ], { dolgu: 'ok-soft', renk: 'ok' }).s;
+  VIZ.kl04c_ayrilma = (el) => SEKIL.sahne(el,{
+    baslik:'Akciğer şişirilirken pulmoner venöz dönüş',vb:[540,270],vbDar:[360,270],hareket:true,
+    secenek:{id:'akc',ad:'Akciğer',liste:[{d:'once',ad:'Şişirme öncesi'},{d:'sonra',ad:'Şişirme sırasında'}]},
+    ciz(S,t,p) {
+      const inflated=p.akc==='sonra', x=S.w/2-165;
+      const lungScale=inflated?1.06:.88;
+      let s=`<g transform="translate(${x} 0)">`;
+      s+=`<g transform="translate(126 116) scale(${lungScale}) translate(-126 -116)">`
+        +path(S,'M107 40 C93 38 61 62 43 97 C28 127 19 176 25 205 Q65 197 107 203 C124 195 129 171 118 146 Q104 128 119 113 C135 91 127 46 107 40Z','basic-soft','basic',2.8)
+        +path(S,'M37 167 Q72 149 112 88','none','basic',1.4)
+        +tube(S,'M139 60 Q141 88 105 107 L77 139','basic',10)
+        +tube(S,'M106 107 Q103 89 92 76','basic',6)
+        +tube(S,'M92 125 Q79 129 61 127','basic',6)+'</g>';
+      const vessel='M64 168 Q88 155 108 146 Q139 134 157 123 Q174 112 210 113';
+      s+=tube(S,vessel,'clin',inflated?11:17)+tube(S,'M77 91 Q94 119 122 137','clin',8);
+      s+=path(S,'M207 78 Q227 62 246 77 Q264 90 259 111 Q257 122 252 128 C286 128 292 149 284 175 Q274 214 246 235 Q216 210 202 181 Q188 155 211 131 Q193 117 194 102 Q193 89 207 78Z','clin-soft','clin',3)
+        +path(S,'M209 132 Q219 139 227 149 L229 134 M250 129 Q245 144 238 148','none','clin',3)
+        +path(S,'M260 146 Q281 161 249 214 Q221 188 213 165','none','clin',2);
+      s+=S.akis([ [72,164],[111,145],[155,124],[180,115],[214,113] ],t,{n:inflated?6:2,hiz:inflated?.29:.09,r:3,renk:'clin'});
+      for(let i=0;i<(inflated?2:6);i++){
+        const bx=i<3?212+i*11:225+(i-3)*11, by=i<3?95+(i%2)*7:161+(i%2)*9;
+        s+=S.daire(bx,by+Math.sin(t+i)*2,4,{dolgu:'paper',renk:'basic'});
       }
-    }))
+      return s+S.t(64,24,'Akciğer',mid)+S.t(247,48,'Sol atriyum',mid)
+        +S.t(152,198,['Pulmoner','ven'],{a:'middle',c:'k'})+S.t(247,259,'Sol ventrikül',mid)+'</g>';
+    },
+    metin:p=>p.akc==='once'?'Aort klempi açılırken sol atriyum ve ventrikülde hava kalabilir. TEE kalan havayı gösterir. [[K7 s. 855–856]]':'Akciğerlerin şişirilmesi pulmoner damarları sıkıştırır. Sol kalbe dönen kan havanın çıkarılmasını kolaylaştırır. İlk şişirme cerrahi alan gözlenerek yapılır, aşırı genişleme internal mammaryan arter greftini etkileyebilir. [[K7 s. 856]]'
   });
 })();
