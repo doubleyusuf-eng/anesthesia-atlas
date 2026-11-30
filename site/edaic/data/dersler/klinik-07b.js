@@ -84,7 +84,7 @@ SAYFALAR['dersler/klinik/07b'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL07B_NAV.map(([id,ad])=>`<button type="button" data-scroll="kl07b-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl07b-hucre"><h2>Kan akımı kesilince nöronda ne olur?</h2>
 <p class="intro">Beyin çok oksijen tüketir ve enerji üretimi için neredeyse bütünüyle glukozun aerobik metabolizmasına bağımlıdır. [[K7 s. 1095]]</p>
-${kl07bSekil('hucre','Enerji açığından yapısal hasara')}
+${kl07bSekil('hucre','Akım düştükçe nöronda ATP, iyon ve Ca²⁺ dengesi')}
 <p>Perfüzyonun veya glukoz sunumunun kesilmesi ya da ağır hipoksemi beyin işlevini hızla bozar. [[K7 s. 1095]] Düşük akımın ikinci bir sonucu da potansiyel olarak toksik metabolitlerin dokudan yeterince uzaklaştırılamamasıdır. [[K7 s. 1095]] Oksijen basıncı, kan akımı ve glukoz sunumu hızla düzelmezse çoğu durumda ATP depoları tükenir ve geri dönüşsüz nöronal hasar başlar. [[K7 s. 1095]]</p>
 <ul><li><b>Anaerobik metabolizma.</b> Laktatın pirüvata oranı yükselir, hücre içindeki potasyum azalırken sodyum artar. [[K7 s. 1095]]</li>
 <li><b>Membran hasarı.</b> Serbest yağ asitlerinin artması ve siklooksijenaz ile lipoksijenaz etkinliğinin yükselmesi prostaglandin ve lökotrien oluşumuna yol açar. [[K7 s. 1096]] Bunların bir kısmı hücre hasarının güçlü aracılarıdır. [[K7 s. 1096]]</li>
@@ -92,7 +92,7 @@ ${kl07bSekil('hucre','Enerji açığından yapısal hasara')}
 <p><a href="#/dersler/fizyoloji/48">Fizyoloji · Serebral kan akımı</a></p></section>
 <section class="wrap blk ders-sec" id="kl07b-koruma"><h2>Hangi doku kurtarılabilir?</h2>
 <p class="intro">İskemi fokal (kısmi) ya da global (tam) olabilir, ancak her ikisinde de en etkili yaklaşım hasarı önlemektir. [[K7 s. 1096–1097]]</p>
-${kl07bSekil('koruma','İskeminin dağılımını seçin')}
+${kl07bSekil('koruma','Fokal ve global iskemi: odak, penumbra ve akım eşikleri')}
 <div class="kl07b-kartlar"><div class="card"><h3>Fokal iskemi</h3><p>Embolik, hemorajik ve aterosklerotik inmeler ile künt, penetran veya cerrahi travmalar bu gruptadır. [[K7 s. 1096]] Tıkalı bir damar bazen yeniden açılıp stentlenebilir. [[K7 s. 1096]] Akım hızla normale döner ve ek hasar sınırlanırsa penumbra işlevini bütünüyle geri kazanabilir. [[K7 s. 1096]]</p></div>
 <div class="card"><h3>Global iskemi</h3><p>Kalp durması veya planlı dolaşım arresti tüm beynin perfüzyonunu kesebilir. [[K7 s. 1096]] Ağır solunum yetmezliği, suda boğulma ve anestezi kazalarını da içeren asfiksi tüm beyni hipoksik bırakabilir. [[K7 s. 1096]]</p></div></div>
 <p>Dolaşım, arteriyel oksijenlenme veya kanın oksijen taşıma kapasitesi düzeltilebiliyorsa bu fırsat kullanılmalıdır. [[K7 s. 1096]] Damarı açma ya da oksijen sunumunu geri kazandırma olanağı bulunmadığında, tedavinin odağı hâlâ canlı olan nöronları ek hasardan korumaya kayar. [[K7 s. 1096]] Fokal ve global iskemide ortak hedefler serebral perfüzyon basıncını (CPP) iyileştirmek, bazal ve elektriksel gereksinimi azaltmak ve mümkünse hasar aracılarını engellemektir. [[K7 s. 1096–1097]]</p>
@@ -111,8 +111,8 @@ ${kl07bSekil('enerji','Elektriksel ve bazal enerji gereksinimi')}
 <li><b>Özgül tedavi.</b> Nimodipin subaraknoid kanamayla ilişkili vazospazmın tedavisinde kullanılır. [[K7 s. 1097]]</li></ul></section>
 <section class="wrap blk ders-sec" id="kl07b-eeg"><h2>EEG değişikliğini anestezi derinliğiyle birlikte okuyun</h2>
 <p class="intro">Karotis endarterektomisinde (KEA) serebral perfüzyonun yeterliliği EEG ile izlenebilir, anestezi derinliğini değerlendirmede ise çoğunlukla işlenmiş EEG kullanılır. [[K7 s. 1099]]</p>
-${kl07bSekil('eeg','Aynı zaman penceresinde EEG örüntüleri')}
-<p class="viz-foot">İzler şematiktir. Aktivasyon ve depresyonu dalgaların sıklığı ve genliği üzerinden karşılaştırın. [[K7 s. 1099]]</p>
+${kl07bSekil('eeg','Ajan ve doza göre EEG örüntüsü')}
+<p class="viz-foot">İzler şematiktir. Aktivasyon ve depresyonu dalgaların sıklığı ve genliği üzerinden, uyanık izle karşılaştırın; alttaki doz cetveli ajanın hangi dozda hangi örüntüyü verdiğini gösterir. [[K7 s. 1099–1100]]</p>
 <p>Çoğu anestezik subanestezik dozda önce aktivasyon, doz arttığında ise giderek daha belirgin depresyon oluşturur. [[K7 s. 1099]] Bu nedenle monitörde bir değişiklik görüldüğünde cerrahi uyarıyı, anestezi düzeyini ve serebral perfüzyonu birlikte değerlendirmek gerekir. [[K7 s. 1098–1099]]</p>
 <table class="kl07b-tablo"><caption>Anestezik ajana göre EEG bulgusu</caption><thead><tr><th scope="col">Ajan</th><th scope="col">Kayıtta ne değişir?</th></tr></thead><tbody>
 <tr><th scope="row">İzofluran, desfluran, sevofluran</th><td>Yüksek dozda (&gt;1,2–1,5 MAC) patlama-baskılanma görülebilir. [[K7 s. 1099]]</td></tr>
@@ -132,7 +132,7 @@ ${kl07bSekil('eeg','Aynı zaman penceresinde EEG örüntüleri')}
 <p><a href="#/dersler/fizyoloji/ek45">Fizyoloji · EEG, uyarılmış potansiyeller ve uyku</a></p></section>
 <section class="wrap blk ders-sec" id="kl07b-yol"><h2>Hangi uyarılmış yanıt hangi yolu izler?</h2>
 <p class="intro">Bu kayıtlar merkezi sinir sisteminin işlevsel bütünlüğünü değerlendirir, nörocerrahide uyarılmış potansiyeller EEG’den daha sık kullanılır. [[K7 s. 1098]]</p>
-${kl07bSekil('yol','Cerrahi alana göre izlenecek yolu seçin')}
+${kl07bSekil('yol','Uyarılmış yanıtın yolu ve volatil anesteziğin kayda etkisi')}
 <p>Uyarılmış potansiyellerin yorumu EEG’den daha karmaşıktır. [[K7 s. 1100]] Uyarandan yanıtın ortaya çıkmasına kadar geçen süre, yani latans, yanıtın kaynağı ve anesteziklere duyarlılığı hakkında ipucu verir. [[K7 s. 1100]]</p>
 <ul><li><b>Kısa latans.</b> Yanıt uyarılan sinirden veya beyin sapından doğar ve genellikle anesteziklerden en az etkilenen yanıttır. [[K7 s. 1100]] Ketamin kısa latanslı sinyalin genliğini genellikle artırır. [[K7 s. 1100]]</li>
 <li><b>Orta ve uzun latans.</b> Yanıtların kökeni ağırlıklı olarak kortekstir. [[K7 s. 1100]] Çoğu ajan uzun latanslı yanıtları subanestezik düzeylerde bile değiştirir. [[K7 s. 1100]]</li>
@@ -140,7 +140,8 @@ ${kl07bSekil('yol','Cerrahi alana göre izlenecek yolu seçin')}
 <p>Klinik dozlarda intravenöz ajanlar uyarılmış yanıtları genellikle volatil ajanlardan daha az değiştirir, ancak yüksek dozda onlar da genliği azaltıp latansı uzatabilir. [[K7 s. 1100]] İnhalasyon konsantrasyonunun sık değiştirilmesi kaydı yorumlamayı neredeyse olanaksız kılar. [[K7 s. 1100–1101]] Yazarlar bu izlem sırasında volatil ajan kullanacaklarsa konsantrasyonu ≤0,5 MAC düzeyinde ve sabit tutmayı tercih eder. [[K7 s. 1101]]</p></section>
 <section class="wrap blk ders-sec" id="kl07b-klemp"><h2>Karotis klempi sırasında aynı hemisfer yeterince kanlanıyor mu?</h2>
 <p class="intro">Klemp konduğunda ameliyat tarafındaki hemisferin yetersiz kanlandığını erken fark etmek, bozukluğu cerrahi sürerken düzeltme fırsatı verir. [[K7 s. 1102]]</p>
-${kl07bSekil('klemp','İzlem yöntemini seçip müdahaleye giden yolu izleyin')}
+${kl07bSekil('klemp','Klempte Willis poligonu üzerinden kollateral akım ve izlem')}
+<p class="viz-foot">Serebral dolaşım şemasına dayanır. Göstergeler şematiktir; kitap güdük basıncı ile EEG ya da satürasyon arasında sayısal bir ilişki vermez. [[K7 s. 1102–1104]]</p>
 <h3>Ameliyat öncesinde karşılaştırma noktası oluşturun</h3>
 <p>Ateroskleroz sistemik bir hastalıktır ve karotis darlığına sıklıkla koroner veya periferik arter hastalığı eşlik eder. [[K7 s. 1101]] Kitap, kardiyak değerlendirmede Amerikan Kardiyoloji Koleji ve Amerikan Kalp Derneğinin hasta risk etkenlerine dayanan algoritmalarını temel alır. [[K7 s. 1101]] Ayrıntılı nörolojik muayenede özellikle motor işlevi kaydedin ki derlenmede fark edilen güçsüzlüğün yeni olup olmadığı anlaşılabilsin. [[K7 s. 1101]]</p>
 <div class="kl07b-kartlar"><div class="card"><h3>Genel anestezi</h3><p>ABD’de hastaların çoğunda bu teknik kullanılmıştır. [[K7 s. 1101]] Birçok cerrah, iskemi gelişmesi durumunda hava yolunun kontrol altında ve hastanın tam anestezi altında olmasını tercih etmiştir. [[K7 s. 1101]]</p></div>
@@ -159,7 +160,7 @@ ${kl07bSekil('klemp','İzlem yöntemini seçip müdahaleye giden yolu izleyin')}
 <div class="card"><p class="intro">Sağ karotis endarterektomisi geçiren 62 yaşındaki erkekte derlenme odasına gelir gelmez karşı tarafta güçsüzlük fark ediliyor. [[K7 s. 1101]]</p></div>
 ${kl07bSekil('karotis','Geç hiperperfüzyonun görülebildiği ileri karotis darlığı')}
 <p><b>Zamanlamayı ayırın.</b> Yeni ve hemen ortaya çıkan güçsüzlükte en olası neden arterden artere emboliye bağlı inmedir, kitap benzer hastaların %95’inden fazlasını bu grupta değerlendirir. [[K7 s. 1105]] Hiperperfüzyon sendromu ise tipik olarak derlenme odasındaki ilk dakikalarda değil, birkaç saat sonra baş ağrısıyla belirir ve ağır olguda hemiparezi gelişir. [[K7 s. 1105]]</p>
-${kl07bSekil('zaman','Güç kaybının başlangıcı ayırıcı tanıyı nasıl değiştirir?')}
+${kl07bSekil('zaman','Emboli mi hiperperfüzyon mu? Mekanizma ve başlangıç zamanı')}
 <ol><li>Ameliyat öncesi motor muayeneyle karşılaştırın ve yeni bulguyu acil kabul edin. [[K7 s. 1101]] Hemen ayrıntılı nörolojik muayene yaparak kraniyal sinir tutulumunu ve karşı taraftaki güç kaybının derecesini kaydedin. [[K7 s. 1105]]</li>
 <li>Hemodinamik değişiklikleri gecikmeden tedavi edin ve hemoglobin ile oksijenlenmenin yeterli olduğundan emin olun. [[K7 s. 1105]]</li>
 <li>Cerrahı hemen haberdar edin. [[K7 s. 1105]] İntimal sütür hattında sorun olup olmadığını değerlendirmek için sıklıkla karotis ultrasonografisi gerekir ve arteri eksplorasyon için yeniden ameliyata almak gerekebilir. [[K7 s. 1105]]</li></ol></section>

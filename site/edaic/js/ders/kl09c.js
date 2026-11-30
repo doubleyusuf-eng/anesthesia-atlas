@@ -2,511 +2,564 @@
   'use strict';
   const VIZ = window.VIZ;
 
-  function kutuBlok(S, x, y, w, baslik, satirlar, o = {}) {
-    const lh = o.lh || 19;
-    const h = 36 + lh * satirlar.length;
-    let s = S.kutu(x, y, w, h, { dolgu: o.dolgu || 'paper', renk: o.renk || 'line', r: 10, w: o.w || 1.6 });
-    s += S.t(x + 12, y + 22, baslik, { c: S.dar ? 'b k' : 'b', renk: o.baslikRenk || 'ink' });
-    satirlar.forEach((l, j) => {
-      s += S.t(x + 12, y + 45 + lh * j, l, { c: o.yc || 'k', renk: o.yaziRenk || 'ink' });
+  /* ---------- ortak çizim yardımcıları ---------- */
+  const P = (S, d, fill, stroke, w = 2, ek = '') =>
+    `<path d="${d}" style="fill:${S.renk(fill || 'none')};stroke:${S.renk(stroke || 'none')};stroke-width:${w}${ek}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const f1 = (v) => Math.round(v * 10) / 10;
+  const hex = (S, x, y, r, renk) => {
+    const p = [];
+    for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; p.push(`${f1(x + r * Math.cos(a))} ${f1(y + r * Math.sin(a))}`); }
+    return P(S, 'M' + p.join('L') + 'Z', renk + '-soft', renk, 2);
+  };
+  const elmas = (S, x, y, r, renk) => P(S, `M${f1(x)} ${f1(y - r)}L${f1(x + r)} ${f1(y)}L${f1(x)} ${f1(y + r)}L${f1(x - r)} ${f1(y)}Z`, renk, 'paper', 1.2);
+  const nokta = (S, x, y, renk, r = 4) => S.daire(x, y, r, { dolgu: renk, renk: 'paper', w: 1 });
+  const lej = (S, x, y, sembol, ad) => sembol + S.t(x + 16, y + 5, ad, { c: 'k' });
+
+  /* ---------- sinaps (presinaptik uç + yarık + postsinaptik hücre) ---------- */
+  function geo(cx, hw, y0) {
+    const g = { cx, hw, y0, yPre: y0 + 120, yPost: y0 + 160 };
+    g.rec = [-0.55, -0.2, 0.15].map((u) => cx + u * hw);
+    g.tx = cx + hw * 0.55;
+    g.mx = cx + hw * 0.6; g.my = y0 + 88;
+    g.ves = [ [cx - hw * 0.45, y0 + 66], [cx - hw * 0.05, y0 + 56], [cx + hw * 0.2, y0 + 84] ];
+    return g;
+  }
+  const postY = (g, x) => { const u = (x - g.cx) / (g.hw + 10); return g.yPost + 8 * u * u; };
+  function sinaps(S, g, o = {}) {
+    const { cx, hw, y0, yPre, yPost } = g;
+    let s = P(S, `M${cx - 26} ${y0} C${cx - 28} ${y0 + 22} ${cx - hw} ${y0 + 18} ${cx - hw} ${y0 + 66} C${cx - hw} ${yPre - 14} ${cx - hw + 28} ${yPre} ${cx - hw + 66} ${yPre} L${cx + hw - 66} ${yPre} C${cx + hw - 28} ${yPre} ${cx + hw} ${yPre - 14} ${cx + hw} ${y0 + 66} C${cx + hw} ${y0 + 18} ${cx + 28} ${y0 + 22} ${cx + 26} ${y0} Z`, 'basic-soft', 'basic', 2);
+    s += P(S, `M${cx - hw - 10} ${yPost + 58} L${cx - hw - 10} ${yPost + 8} Q${cx} ${yPost - 8} ${cx + hw + 10} ${yPost + 8} L${cx + hw + 10} ${yPost + 58} Z`, 'clin-soft', 'clin', 2);
+    g.ves.forEach(([x, y], k) => {
+      s += S.daire(x, y, 15, { dolgu: 'paper', renk: 'basic', w: 1.6 });
+      const n = o.dolu ? 5 : 3;
+      for (let j = 0; j < n; j++) { const a = j * 2 * Math.PI / n + k; s += nokta(S, x + 7 * Math.cos(a), y + 7 * Math.sin(a), o.amin || 'accent', 2.6); }
     });
-    return { s, h };
+    if (o.mito) {
+      s += `<ellipse cx="${f1(g.mx)}" cy="${f1(g.my)}" rx="27" ry="12" style="fill:${S.renk('ok-soft')};stroke:${S.renk('ok')};stroke-width:1.8"/>`;
+      s += P(S, `M${f1(g.mx - 20)} ${g.my} q4 -8 8 0 t8 0 t8 0 t8 0 t8 0`, 'none', 'ok', 1.4);
+      if (o.maoBlok) s += hex(S, g.mx - 13, g.my - 12, 7, 'warn') + hex(S, g.mx + 13, g.my - 12, 7, 'warn');
+    }
+    if (o.pompa !== false) {
+      s += S.kutu(g.tx - 10, yPre - 16, 6, 22, { r: 2, dolgu: 'ok', renk: 'ok', w: 1 }) + S.kutu(g.tx + 4, yPre - 16, 6, 22, { r: 2, dolgu: 'ok', renk: 'ok', w: 1 });
+      if (o.pompaBlok) s += hex(S, g.tx, yPre - 4, 7, 'warn');
+    }
+    g.rec.forEach((x, k) => {
+      const y = postY(g, x), on = o.uyari;
+      s += P(S, `M${f1(x - 9)} ${f1(y - 14)} L${f1(x - 9)} ${f1(y + 3)} L${f1(x + 9)} ${f1(y + 3)} L${f1(x + 9)} ${f1(y - 14)}`, 'none', on ? 'crit' : 'clin', on ? 4 : 3);
+      if (o.recBlok && o.recBlok[k]) s += o.recBlok[k](x, y - 6);
+    });
+    return s;
+  }
+  /* yarıktaki serbest amin molekülleri */
+  function yarik(S, g, n, t, renk) {
+    let s = '';
+    for (let i = 0; i < n; i++) {
+      const x = g.cx - g.hw * 0.75 + (((i * 37) % 100) / 100) * g.hw * 1.5 + 3 * Math.sin(t * 2 + i);
+      const y = g.yPre + 10 + (((i * 53) % 100) / 100) * (g.yPost - g.yPre - 24) + 2 * Math.cos(t * 1.7 + i);
+      s += nokta(S, x, y, renk || 'accent', 3.4);
+    }
+    return s;
+  }
+  const salim = (g, k) => [ [g.ves[1][0], g.ves[1][1] + 14], [g.ves[1][0], g.yPre + 6], [g.rec[k], postY(g, g.rec[k]) - 12] ];
+  const geriAl = (g, ic) => [ [g.rec[2] + 14, g.yPre + 24], [g.tx - 3, g.yPre + 12], [g.tx - 3, g.yPre - 22], ic || [g.tx - 3, g.yPre - 30] ];
+  function gosterge(S, x, y, w, h, v, renk, ad, dikey) {
+    let s = S.kutu(x, y, w, h, { r: 6, dolgu: 'chip', renk: 'line' });
+    if (dikey) { const hh = Math.max(4, h * v); s += S.kutu(x, y + h - hh, w, hh, { r: 6, dolgu: renk, renk }); s += S.t(x + w / 2, y - 10, ad, { a: 'middle', c: 'b k' }); }
+    else { s += S.kutu(x, y, Math.max(4, w * v), h, { r: 6, dolgu: renk, renk }); s += S.t(x, y - 9, ad, { c: 'b k' }); }
+    return s;
   }
 
-  /* ---------- 1) Depresyon ve antidepresan sınıfları ---------- */
+  /* ---------- 1) Antidepresanlar: sinapsta geri alım blokajı ---------- */
   const DEP = {
-    ssri: {
-      ad: 'SSRI (ve SNRI/NDRI)',
-      solBas: 'Seçici geri alım blokajı',
-      sol: ['Fluoksetin · sertralin · paroksetin', 'Yan etki: baş ağrısı,', 'ajitasyon ve uykusuzluk'],
-      sagBas: 'Kardiyak ve muskarinik etki',
-      sag: ['Antikolinerjik etki yok/çok az', 'Kalp iletisini genelde etkilemez', 'SNRI ve NDRI diğer ajanlardır'],
-      alt: ['Elektif hastaların şaşırtıcı ölçüde', 'büyük bir kısmı kullanır'],
-      renk: 'basic', dolgu: 'basic-soft',
-      metin: 'Fluoksetin, sertralin ve paroksetin gibi SSRI’ların antikolinerjik etkisi çok azdır ya da yoktur ve kalp iletisini genellikle etkilemezler; başlıca yan etkileri baş ağrısı, ajitasyon ve uykusuzluktur. [[K7 s. 1165]]'
-    },
-    tca: {
-      ad: 'TCA (trisiklikler)',
-      solBas: 'Katekolamin / 5-HT blokajı',
-      sol: ['Az sedasyon: desipramin, nortriptilin', 'Çok sedasyon: amitriptilin, imipramin,', 'doksepin, trimipramin, amoksapin', 'OKB için: klomipramin'],
-      sagBas: 'Antikolinerjik ve EKG etkileri',
-      sag: ['Ağız kuruluğu · bulanık görme · ret.', 'Mide boşalması uzar · en çok: amitriptilin', 'Taşikardi · T düz/ters · PR/QRS/QT↑', 'En az kardiyak etki: doksepin'],
-      alt: ['Dolaylı vazopresör ve sempatik', 'uyarıya abartılı yanıt!'],
-      renk: 'warn', dolgu: 'warn-soft',
-      metin: 'TCA’lar katekolamin ve/veya serotonin geri alımını bloke eder; amitriptilinin antikolinerjik etkisi en belirgin, doksepinin kardiyak etkileri en azdır. [[K7 s. 1165]] Kronik kullanımda kardiyak katekolaminler tükenebilir. [[K7 s. 1166]]'
-    },
-    kantaron: {
-      ad: 'Sarı kantaron (OTC)',
-      solBas: 'Reçetesiz bitkisel kullanım',
-      sol: ['Karaciğer enzimlerini indükler', 'Diğer ilaç düzeyini düşürür', 'Ciddi komplikasyonlar yapabilir'],
-      sagBas: 'Tarama ve etkileşim',
-      sag: ['Tüm OTC ürünler sorgulanmalı', 'Serotonerjik ilaçlarla birlikte', 'serotonin sendromu riski artar'],
-      alt: ['Preoperatif tüm reçetesiz', 'ürünler gözden geçirilmeli'],
-      renk: 'crit', dolgu: 'crit-soft',
-      metin: 'Sarı kantaron karaciğer enzimlerini indükleyerek eşzamanlı ilaçların kan düzeyini düşürebilir ve serotonin sendromu riskini artırabilir; tüm reçetesiz ürünler preoperatif sorgulanmalıdır. [[K7 s. 1166–1167]]'
-    },
-    periop: {
-      ad: 'Perioperatif yönetim',
-      solBas: 'İlaç devamı ve gereksinim',
-      sol: ['Antidepresan genelde sürdürülür', 'Beyin katekolamini ↑ → anestezik', 'gereksinimi artabilir'],
-      sagBas: 'Hipotansiyon ve deliryum',
-      sag: ['Küçük doz doğrudan vazopresör', 'Dolaylı vazopresörden kaçın', 'Atropin/skopolamin → deliryum,', 'sedasyon, idrar retansiyonu ↑'],
-      alt: ['TCA hipotansiyonunda küçük doz', 'doğrudan vazopresör seçilir'],
-      renk: 'clin', dolgu: 'clin-soft',
-      metin: 'Antidepresanlar genellikle sürdürülür; hipotansiyonda dolaylı ajan yerine küçük doz doğrudan etkili vazopresör seçilir ve merkezi antikolinerjiklerin postoperatif deliryumu artırabileceği gözetilir. [[K7 s. 1166]]'
-    }
+    normal: { ad: 'Normal sinaps', n: 4, blok: false, musk: false, dol: false, v: 0.3, renk: 'ok',
+      metin: 'Sinir ucundan salınan dopamin, norepinefrin ve serotonin reseptöre bağlanır, ardından geri alım pompasıyla uca döner; tedavi depresyonun bu aminlerin eksikliğine ya da reseptör etkinliği değişikliğine bağlı olduğu varsayımına dayanır. [[K7 s. 1164]]' },
+    ssri: { ad: 'SSRI', n: 9, blok: true, musk: false, dol: false, v: 0.55, renk: 'basic',
+      metin: 'Fluoksetin, sertralin ve paroksetin gibi SSRI’lar serotonin geri alımını seçici bloke eder; antikolinerjik etkileri çok azdır ya da yoktur, kalp iletisini genellikle etkilemezler; başlıca yan etkileri baş ağrısı, ajitasyon ve uykusuzluktur. [[K7 s. 1165]]' },
+    tca: { ad: 'TCA', n: 10, blok: true, musk: true, dol: false, v: 0.6, renk: 'warn',
+      metin: 'TCA’lar katekolamin ve/veya serotonin geri alımını bloke eder; muskarinik blokaj ağız kuruluğu, bulanık görme, mide boşalmasında gecikme ve idrar retansiyonu yapar (en çok amitriptilin). Kinidin benzeri etkiler taşikardi, T değişikliği ve PR/QRS/QT uzamasıdır (en az doksepin). [[K7 s. 1165]]' },
+    dol: { ad: 'TCA + dolaylı vazopresör', n: 18, blok: true, musk: true, dol: true, v: 0.95, renk: 'crit',
+      metin: 'TCA alan hastada dolaylı etkili vazopresör ve sempatik uyarı abartılı yanıt verir; hipotansiyonda küçük dozlarda doğrudan etkili vazopresör seçilir. Kronik TCA kardiyak katekolaminleri tüketerek anesteziklerin kardiyak depresan etkisini kuramsal olarak artırabilir. [[K7 s. 1166]]' }
   };
   VIZ.kl09c_depresyon = (el) => SEKIL.sahne(el, {
-    baslik: 'Depresyon tedavileri ve perioperatif kararlar',
-    vb: [640, 265], vbDar: [360, 410],
-    secenek: { id: 'k', ad: 'İlaç grubu', liste: Object.keys(DEP).map((d) => ({ d, ad: DEP[d].ad })) },
+    baslik: 'Antidepresanların sinapstaki etkisi',
+    vb: [640, 290], vbDar: [360, 430], hareket: true,
+    secenek: { id: 'k', ad: 'Durum', liste: Object.keys(DEP).map((d) => ({ d, ad: DEP[d].ad })) },
     ciz(S, t, p) {
-      const d = DEP[p.k], W = S.w, pad = 12;
-      if (S.dar) {
-        const b1 = kutuBlok(S, pad, 8, W - 2 * pad, d.solBas, d.sol, { dolgu: d.dolgu, renk: d.renk });
-        const y2 = 8 + b1.h + 14;
-        const b2 = kutuBlok(S, pad, y2, W - 2 * pad, d.sagBas, d.sag, { dolgu: 'paper', renk: 'line' });
-        const y3 = y2 + b2.h + 14;
-        return b1.s + S.ok([[W / 2, 8 + b1.h + 1], [W / 2, y2 - 2]], { renk: d.renk }) + b2.s +
-          S.kutu(pad, y3, W - 2 * pad, 54, { yazi: d.alt, dolgu: 'accent-soft', renk: 'accent', yc: 'b k', lh: 18 });
+      const d = DEP[p.k], dar = S.dar;
+      const g = geo(dar ? 180 : 215, dar ? 148 : 170, 10);
+      let s = sinaps(S, g, { pompaBlok: d.blok, dolu: d.dol });
+      if (d.musk) {
+        const x = g.cx + g.hw * 0.72, y = postY(g, x);
+        s += P(S, `M${f1(x - 10)} ${f1(y - 12)} L${f1(x)} ${f1(y + 3)} L${f1(x + 10)} ${f1(y - 12)}`, 'none', 'warn', 3) + hex(S, x, y - 9, 6, 'warn');
+        s += S.t(x, y + 26, 'M', { a: 'middle', c: 'b k', renk: 'warn' });
       }
-      const cw = (W - 2 * pad - 24) / 2;
-      const b1 = kutuBlok(S, pad, 12, cw, d.solBas, d.sol, { dolgu: d.dolgu, renk: d.renk });
-      const b2 = kutuBlok(S, pad + cw + 24, 12, cw, d.sagBas, d.sag, { dolgu: 'paper', renk: 'line' });
-      const altY = Math.max(b1.h, b2.h) + 32;
-      return b1.s + S.ok([[pad + cw + 2, 74], [pad + cw + 22, 74]], { renk: d.renk }) + b2.s +
-        S.kutu(pad, altY, W - 2 * pad, 48, { yazi: d.alt.join(' '), dolgu: 'accent-soft', renk: 'accent', yc: 'b' });
+      [0, 1, 2].forEach((k) => { s += S.akis(salim(g, k), t, { renk: 'accent', n: 2, hiz: 0.45, r: 3.4 }); });
+      if (!d.blok) s += S.akis(geriAl(g), t, { renk: 'accent', n: 2, hiz: 0.35, r: 3.4 });
+      s += yarik(S, g, d.n, t, 'accent');
+      if (d.dol) {
+        s += S.akis([ [g.cx - g.hw * 0.9, g.y0 - 4], [g.cx - g.hw * 0.62, g.y0 + 40], [g.ves[0][0], g.ves[0][1] - 18] ], t, { renk: 'crit', n: 2, hiz: 0.3, r: 5 });
+        s += S.rozet(g.cx, g.yPost + 38, 'Abartılı KB yanıtı', { dolgu: 'crit-soft', renk: 'crit' });
+      }
+      s += S.t(g.cx - g.hw + 22, g.y0 + 34, 'Presinaptik uç', { c: 'k m' });
+      if (!d.dol) s += S.t(g.cx, g.yPost + 44, 'Postsinaptik hücre', { a: 'middle', c: 'k m' });
+      s += S.t(g.tx + 14, g.yPre - 22, 'Geri alım', { c: 'k', renk: 'ok' });
+      if (dar) {
+        s += gosterge(S, 20, 262, 320, 16, d.v, d.renk, 'Yarıktaki amin (göreli)', false);
+        const L = [ [24, 312, nokta(S, 32, 312, 'accent', 5), 'Monoamin'], [190, 312, hex(S, 198, 312, 7, 'warn'), 'Antidepresan'],
+          [24, 348, elmas(S, 32, 348, 7, 'crit'), 'Dolaylı ajan'], [190, 348, S.kutu(194, 340, 8, 16, { r: 2, dolgu: 'ok', renk: 'ok' }), 'Geri alım'],
+          [24, 384, P(S, 'M24 376 L24 390 L40 390 L40 376', 'none', 'clin', 3), 'Reseptör'], [190, 384, P(S, 'M190 378 L198 392 L206 378', 'none', 'warn', 3), 'Muskarinik (M)'] ];
+        L.forEach(([x, y, sym, ad]) => { s += sym + S.t(x + 22, y + 5, ad, { c: 'k' }); });
+        return s;
+      }
+      s += gosterge(S, 430, 50, 30, 180, d.v, d.renk, 'Yarıkta amin', true);
+      const L = [ [500, 70, nokta(S, 508, 70, 'accent', 5), 'Monoamin'], [500, 104, hex(S, 508, 104, 7, 'warn'), 'Antidepresan'],
+        [500, 138, elmas(S, 508, 138, 7, 'crit'), 'Dolaylı ajan'], [500, 172, S.kutu(504, 164, 8, 16, { r: 2, dolgu: 'ok', renk: 'ok' }), 'Geri alım'],
+        [500, 206, P(S, 'M500 198 L500 212 L516 212 L516 198', 'none', 'clin', 3), 'Reseptör'], [500, 240, P(S, 'M500 234 L508 248 L516 234', 'none', 'warn', 3), 'Muskarinik'] ];
+      L.forEach(([x, y, sym, ad]) => { s += sym + S.t(x + 24, y + 5, ad, { c: 'k' }); });
+      return s;
     },
     metin: (p) => DEP[p.k].metin
   });
 
-  /* ---------- 2) MAO inhibitörleri ve serotonin sendromu ---------- */
+  /* ---------- 2) MAO inhibitörleri: mitokondride yıkım, tiramin, süksinilkolin, serotonin sendromu ---------- */
+  const maoGeo = (S) => geo(S.dar ? 180 : 215, S.dar ? 148 : 170, 10);
+  const pacman = (S, x, y, r, t, renk) => {
+    const a = 0.25 + 0.35 * Math.abs(Math.sin(t * 4));
+    return P(S, `M${f1(x)} ${f1(y)} L${f1(x - r * Math.cos(a))} ${f1(y - r * Math.sin(a))} A${r} ${r} 0 1 1 ${f1(x - r * Math.cos(a))} ${f1(y + r * Math.sin(a))} Z`, renk + '-soft', renk, 2);
+  };
+  function damar(S, x1, x2, y, h) {
+    return P(S, `M${x1} ${y} C${x1 + (x2 - x1) * 0.3} ${y - 8} ${x1 + (x2 - x1) * 0.7} ${y + 8} ${x2} ${y} L${x2} ${y + h} C${x1 + (x2 - x1) * 0.7} ${y + h + 8} ${x1 + (x2 - x1) * 0.3} ${y + h - 8} ${x1} ${y + h} Z`, 'crit-soft', 'crit', 2);
+  }
+  function suxAkim(S, x1, x2, y, t, enzimX, kesilen) {
+    let s = '';
+    const L = x2 - x1 - 30;
+    for (let k = 0; k < 7; k++) {
+      const x = x1 + 15 + ((t * 34 + k * L / 7) % L), yy = y + 4 * Math.sin(k * 1.7);
+      if (x > enzimX && (kesilen || k % 2 === 0)) {
+        s += nokta(S, x - 6, yy - 3, 'warn', 4.5) + nokta(S, x + 7, yy + 4, 'warn', 4.5);
+      } else {
+        s += S.cizgi([ [x - 7, yy], [x + 7, yy] ], { renk: 'warn', w: 2.5 }) + nokta(S, x - 7, yy, 'warn', 5) + nokta(S, x + 7, yy, 'warn', 5);
+      }
+    }
+    return s;
+  }
+  function maoYan(S, g, v, renk, ad, ekler) {
+    let s = '';
+    if (S.dar) {
+      s += gosterge(S, 20, 262, 320, 16, v, renk, ad, false);
+      ekler.forEach((e, k) => { s += S.rozet(180, 312 + k * 34, e[0], { dolgu: e[1] + '-soft', renk: e[1] }); });
+    } else {
+      s += gosterge(S, 430, 50, 30, 180, v, renk, ad, true);
+      ekler.forEach((e, k) => { s += S.rozet(550, 70 + k * 40, e[0], { dolgu: e[1] + '-soft', renk: e[1], w: 150 }); });
+    }
+    return s;
+  }
   const MAOI_ADIM = [
     {
-      ad: 'İzoenzimler',
-      metin: 'MAO inhibitörleri doğal aminlerin oksidatif deaminasyonunu bloke eder; MAO-A serotonin, dopamin ve norepinefrin için, MAO-B dopamin ve feniletilamin için seçicidir. [[K7 s. 1166]]',
-      ciz(S) {
-        const W = S.w, p = 12;
-        if (S.dar) {
-          const b1 = kutuBlok(S, p, 10, W - 2 * p, 'MAO-A seçiciliği', ['Substrat: 5-HT, dopamin, NE', 'Geri dönüşümlü MAO-A var'], { dolgu: 'basic-soft', renk: 'basic' });
-          const y2 = 10 + b1.h + 10;
-          const b2 = kutuBlok(S, p, y2, W - 2 * p, 'MAO-B seçiciliği', ['Substrat: dopamin, feniletilamin', 'Seçici MAO-B: Parkinson tedavisi'], { dolgu: 'clin-soft', renk: 'clin' });
-          const y3 = y2 + b2.h + 10;
-          const b3 = kutuBlok(S, p, y3, W - 2 * p, 'Seçici olmayan (eski grup)', ['Fenelzin · izokarboksazid', 'Tranilsipromin (seyrek kullanılır)'], { dolgu: 'warn-soft', renk: 'warn' });
-          return b1.s + b2.s + b3.s;
-        }
-        const cw = (W - 36) / 2;
-        const b1 = kutuBlok(S, p, 12, cw, 'MAO-A (5-HT, DA, NE)', ['Geri dönüşümlü MAO-A ajanları', 'eski ilaçlardan ayrılır'], { dolgu: 'basic-soft', renk: 'basic' });
-        const b2 = kutuBlok(S, p + cw + 12, 12, cw, 'MAO-B (DA, feniletilamin)', ['Seçici MAO-B inhibitörleri', 'Parkinson hastalığında yararlıdır'], { dolgu: 'clin-soft', renk: 'clin' });
-        const b3 = kutuBlok(S, p, 114, W - 2 * p, 'Seçici olmayan: fenelzin · izokarboksazid · tranilsipromin', [
-          'Yan etkiler: ortostatik hipotansiyon, ajitasyon, tremor, nöbetler,',
-          'kas spazmları, idrar retansiyonu, parestezi ve sarılık'
-        ], { dolgu: 'warn-soft', renk: 'warn' });
-        return b1.s + b2.s + b3.s;
+      ad: 'MAO yıkımı',
+      metin: 'MAO doğal aminleri oksidatif deaminasyonla yıkar. MAO-A serotonin, dopamin ve norepinefrin için, MAO-B dopamin ve feniletilamin için seçicidir; seçici MAO-B inhibitörleri Parkinson hastalığında yararlıdır. [[K7 s. 1166]]',
+      ciz(S, t) {
+        const g = maoGeo(S);
+        let s = sinaps(S, g, { mito: true });
+        s += S.akis(salim(g, 1), t, { renk: 'accent', n: 2, hiz: 0.45, r: 3.4 });
+        s += S.akis(geriAl(g, [g.mx, g.my]), t, { renk: 'accent', n: 3, hiz: 0.35, r: 3.4 });
+        s += yarik(S, g, 4, t, 'accent');
+        s += S.t(g.mx, g.my - 20, 'MAO', { a: 'middle', c: 'b k', renk: 'ok' });
+        return s + maoYan(S, g, 0.3, 'ok', 'Yarıkta amin', [ ['MAO-A: 5-HT · DA · NE', 'basic'], ['MAO-B: DA · feniletilamin', 'clin'] ]);
+      }
+    },
+    {
+      ad: 'MAOI blokajı',
+      metin: 'Fenelzin, izokarboksazid ve tranilsipromin seçici olmayan ajanlardır; geri dönüşümlü MAO-A inhibitörleri de geliştirilmiştir. Blokajda aminler birikir; yan etkiler ortostatik hipotansiyon, ajitasyon, tremor, nöbet, kas spazmı, idrar retansiyonu, parestezi ve sarılıktır. [[K7 s. 1166–1167]]',
+      ciz(S, t) {
+        const g = maoGeo(S);
+        let s = sinaps(S, g, { mito: true, maoBlok: true, dolu: true });
+        s += S.akis(salim(g, 0), t, { renk: 'accent', n: 2, hiz: 0.45, r: 3.4 }) + S.akis(salim(g, 2), t, { renk: 'accent', n: 2, hiz: 0.45, r: 3.4 });
+        s += yarik(S, g, 9, t, 'accent');
+        for (let i = 0; i < 6; i++) s += nokta(S, g.cx + g.hw * (0.25 + 0.08 * i), g.y0 + 108 - 5 * (i % 2), 'accent', 3.2);
+        s += S.t(g.mx, g.my - 24, 'MAO ✕', { a: 'middle', c: 'b k', renk: 'warn' });
+        return s + maoYan(S, g, 0.6, 'warn', 'Yarıkta amin', [ ['Fenelzin · izokarboksazid', 'warn'], ['Tranilsipromin', 'warn'] ]);
       }
     },
     {
       ad: 'Tiramin krizi',
-      metin: 'En ciddi sonuç tiramin içeren yiyeceklerin (peynir, kırmızı şarap) alımını izleyen hipertansif krizdir; vazopresör gerekirse küçük doz doğrudan etkili ajan kullanılır. [[K7 s. 1166–1167]]',
-      ciz(S) {
-        const W = S.w, cx = W / 2;
-        if (S.dar) {
-          return S.kutu(16, 14, W - 32, 52, { yazi: ['Tiraminli gıda', '(peynir, kırmızı şarap)'], dolgu: 'warn-soft', renk: 'warn', lh: 18, yc: 'b k' }) +
-            S.ok([[cx, 68], [cx, 94]], { renk: 'warn' }) +
-            S.kutu(16, 96, W - 32, 52, { yazi: ['MAO blokajı altında', 'abartılı norepinefrin yanıtı'], dolgu: 'paper', renk: 'line', lh: 18, yc: 'b k' }) +
-            S.ok([[cx, 150], [cx, 176]], { renk: 'crit' }) +
-            S.kutu(16, 178, W - 32, 54, { yazi: ['Hipertansif kriz riski', 'Küçük doz doğrudan vazopresör'], dolgu: 'crit-soft', renk: 'crit', lh: 18, yc: 'b k' });
-        }
-        return S.kutu(18, 44, 174, 62, { yazi: ['Tiraminli gıda', '(peynir · kırmızı şarap)'], dolgu: 'warn-soft', renk: 'warn', lh: 17 }) +
-          S.ok([[194, 75], [228, 75]], { renk: 'warn' }) +
-          S.kutu(230, 44, 182, 62, { yazi: ['MAO blokajı +', 'abartılı sempatik yanıt'], dolgu: 'paper', renk: 'line', lh: 17 }) +
-          S.ok([[414, 75], [448, 75]], { renk: 'crit' }) +
-          S.kutu(450, 44, 172, 62, { yazi: ['Hipertansif kriz', '(en ciddi sonuç)'], dolgu: 'crit-soft', renk: 'crit', lh: 17 }) +
-          S.kutu(18, 142, W - 36, 46, { yazi: 'Hipotansiyonda dolaylı ajan yerine küçük doz doğrudan vazopresör seçilir', dolgu: 'clin-soft', renk: 'clin' });
+      metin: 'En ciddi sonuç peynir ve kırmızı şarap gibi tiraminli gıdaları izleyen hipertansif krizdir. Vazopresörlere ve sempatik uyarıya abartılı yanıt beklenir; vazopresör gerekirse küçük dozlarda doğrudan etkili ajan kullanılır. [[K7 s. 1166–1167]]',
+      ciz(S, t) {
+        const g = maoGeo(S);
+        let s = sinaps(S, g, { mito: true, maoBlok: true, dolu: true });
+        s += S.akis([ [g.tx + 3, g.yPre + 40], [g.tx + 3, g.yPre - 24], [g.ves[2][0] + 10, g.ves[2][1] + 10] ], t, { renk: 'crit', n: 3, hiz: 0.4, r: 4.5 });
+        [0, 1, 2].forEach((k) => { s += S.akis(salim(g, k), t, { renk: 'accent', n: 3, hiz: 0.6, r: 3.4 }); });
+        s += yarik(S, g, 18, t, 'accent');
+        s += S.rozet(g.cx, g.yPost + 38, 'Hipertansif kriz', { dolgu: 'crit-soft', renk: 'crit' });
+        return s + maoYan(S, g, 0.95, 'crit', 'Kan basıncı', [ ['Tiraminli gıda', 'crit'], ['Küçük doz doğrudan ajan', 'ok'] ]);
       }
     },
     {
-      ad: 'Fenelzin ve opioid',
-      metin: 'Fenelzin plazma kolinesteraz etkinliğini azaltarak süksinilkolini uzatabilir; MAOI alanlarda opioidlere seyrek ama ciddi tepkiler görüldüğünden meperidin kesinlikle verilmez. [[K7 s. 1167]]',
-      ciz(S) {
-        const W = S.w, p = 12;
-        if (S.dar) {
-          const b1 = kutuBlok(S, p, 14, W - 2 * p, 'Fenelzin → Süksinilkolin', ['Plazma kolinesteraz etkinliği ↓', 'Süksinilkolin süresi uzayabilir'], { dolgu: 'warn-soft', renk: 'warn' });
-          const y2 = 14 + b1.h + 14;
-          const b2 = kutuBlok(S, p, y2, W - 2 * p, 'Meperidin VERİLMEMELİ', ['Hipertermi · nöbet · koma riski', 'Opioidler dikkatle kullanılır'], { dolgu: 'crit-soft', renk: 'crit', baslikRenk: 'crit' });
-          return b1.s + b2.s;
+      ad: 'Süksinilkolin · meperidin',
+      metin: 'Fenelzin plazma kolinesteraz etkinliğini azaltarak süksinilkolinin etkisini uzatabilir. Opioidlere seyrek ama ciddi tepkiler bildirildiğinden opioidler dikkatle verilir; meperidin hipertermi, nöbet ve komaya yol açabileceği için MAOI alan hastaya verilmez. [[K7 s. 1167]]',
+      ciz(S, t) {
+        const W = S.w, x1 = 16, x2 = W - 16, dar = S.dar;
+        const y1 = dar ? 46 : 40, y2 = dar ? 176 : 146, h = 48;
+        let s = S.t(x1, y1 - 14, 'Normal plazma kolinesteraz', { c: 'b k' });
+        s += damar(S, x1, x2, y1, h);
+        const e1 = [0.3, 0.5, 0.7].map((u) => x1 + (x2 - x1) * u);
+        s += suxAkim(S, x1, x2, y1 + h / 2, t, e1[0], true);
+        e1.forEach((x) => { s += pacman(S, x, y1 + h / 2, 12, t, 'ok'); });
+        s += S.t(x1, y2 - 14, dar ? 'Fenelzin: kolinesteraz ↓' : 'Fenelzin: kolinesteraz etkinliği ↓ → süksinilkolin uzar', { c: 'b k', renk: 'warn' });
+        s += damar(S, x1, x2, y2, h);
+        const e2 = x1 + (x2 - x1) * 0.62;
+        s += suxAkim(S, x1, x2, y2 + h / 2, t, e2, false);
+        s += pacman(S, e2, y2 + h / 2, 12, t * 0.5, 'ok');
+        if (dar) {
+          s += S.t(x1, y2 + h + 26, 'Süksinilkolin uzar', { c: 'k', renk: 'warn' });
+          s += S.rozet(W / 2, 318, 'Meperidin VERİLMEZ', { dolgu: 'crit-soft', renk: 'crit' });
+          s += S.t(W / 2, 350, 'Hipertermi · nöbet · koma', { a: 'middle', c: 'k', renk: 'crit' });
+          s += lej(S, 24, 386, S.cizgi([ [18, 386], [32, 386] ], { renk: 'warn', w: 2.5 }) + nokta(S, 18, 386, 'warn', 5) + nokta(S, 32, 386, 'warn', 5), 'Süksinilkolin');
+          s += lej(S, 200, 386, pacman(S, 206, 386, 9, 0, 'ok'), 'Enzim');
+          return s;
         }
-        const cw = (W - 36) / 2;
-        const b1 = kutuBlok(S, p, 34, cw, 'Fenelzin etkileşimi', ['Plazma kolinesteraz aktivitesi ↓', 'Süksinilkolin süresi uzayabilir'], { dolgu: 'warn-soft', renk: 'warn' });
-        const b2 = kutuBlok(S, p + cw + 12, 34, cw, 'Meperidin KONTRENDİKE', ['Hipertermi · nöbet · koma', 'Tüm opioidler dikkatle verilir'], { dolgu: 'crit-soft', renk: 'crit', baslikRenk: 'crit' });
-        return b1.s + b2.s + S.rozet(W / 2, 168, 'Küçük doz doğrudan vazopresör hazır', { dolgu: 'basic-soft', renk: 'basic' });
+        s += S.rozet(W / 2, 236, 'Meperidin VERİLMEZ: hipertermi · nöbet · koma', { dolgu: 'crit-soft', renk: 'crit' });
+        s += lej(S, 40, 272, S.cizgi([ [34, 272], [48, 272] ], { renk: 'warn', w: 2.5 }) + nokta(S, 34, 272, 'warn', 5) + nokta(S, 48, 272, 'warn', 5), 'Süksinilkolin (sağlam)');
+        s += lej(S, 260, 272, nokta(S, 254, 268, 'warn', 4.5) + nokta(S, 266, 276, 'warn', 4.5), 'Yıkılmış');
+        s += lej(S, 420, 272, pacman(S, 426, 272, 9, 0, 'ok'), 'Plazma kolinesteraz');
+        return s;
       }
     },
     {
       ad: 'Serotonin sendromu',
-      metin: 'Sarı kantaron, MAOI veya meperidin gibi ilaçlarla serotonin sendromu riski artar; ajitasyon, hipertansiyon, hipertermi, tremor, asidoz ve otonom instabilite görülür, destek ve 5-HT antagonisti (siproheptadin) verilir. [[K7 s. 1167]]',
-      ciz(S) {
-        const W = S.w, p = 12;
-        if (S.dar) {
-          const b1 = kutuBlok(S, p, 10, W - 2 * p, 'Risk artıran ilaçlar', ['Sarı kantaron · MAOI · meperidin'], { dolgu: 'warn-soft', renk: 'warn' });
-          const y2 = 10 + b1.h + 10;
-          const b2 = kutuBlok(S, p, y2, W - 2 * p, 'Altı klinik bulgu', ['Ajitasyon · HT · hipertermi', 'Tremor · asidoz · otonom instab.'], { dolgu: 'crit-soft', renk: 'crit' });
-          const y3 = y2 + b2.h + 10;
-          const b3 = kutuBlok(S, p, y3, W - 2 * p, 'Tedavi', ['Destek bakım + 5-HT antagonisti', '(ör. siproheptadin)'], { dolgu: 'ok-soft', renk: 'ok' });
-          return b1.s + b2.s + b3.s;
-        }
-        const cw = (W - 36) / 2;
-        const b1 = kutuBlok(S, p, 16, cw, 'Risk artışı', ['Sarı kantaron · MAOI · meperidin', '(benzer etkili ilaçlar)'], { dolgu: 'warn-soft', renk: 'warn' });
-        const b2 = kutuBlok(S, p + cw + 12, 16, cw, 'Klinik bulgular', ['Ajitasyon · hipertansiyon · hipertermi', 'Tremor · asidoz · otonom instabilite'], { dolgu: 'crit-soft', renk: 'crit' });
-        return b1.s + b2.s + S.kutu(p, 134, W - 2 * p, 56, { yazi: ['Tedavi: destekleyici bakım +', '5-HT antagonisti (ör. siproheptadin)'], dolgu: 'ok-soft', renk: 'ok', lh: 18 });
+      metin: 'Sarı kantaron, MAO inhibitörü veya meperidin alanlarda serotonin sendromu riski artar: ajitasyon, hipertansiyon, hipertermi, tremor, asidoz ve otonom instabilite. Tedavi destekleyici bakım ve siproheptadin gibi bir 5-HT antagonistidir. [[K7 s. 1167]]',
+      ciz(S, t) {
+        const g = maoGeo(S), ant = (t % 8) > 4;
+        const kare = (x, y) => S.kutu(x - 6, y - 6, 12, 12, { r: 2, dolgu: 'ok', renk: 'paper', w: 1 });
+        let s = sinaps(S, g, { mito: true, maoBlok: true, dolu: true, uyari: !ant, amin: 'basic', recBlok: ant ? [kare, kare, kare] : null });
+        [0, 1, 2].forEach((k) => { s += S.akis(salim(g, k), t, { renk: 'basic', n: 3, hiz: 0.6, r: 3.4 }); });
+        s += yarik(S, g, 20, t, 'basic');
+        s += S.rozet(g.cx, g.yPost + 38, ant ? '5-HT antagonisti reseptörde' : 'Aşırı 5-HT uyarısı', { dolgu: ant ? 'ok-soft' : 'crit-soft', renk: ant ? 'ok' : 'crit' });
+        return s + maoYan(S, g, ant ? 0.55 : 1, ant ? 'ok' : 'crit', 'Yarıkta 5-HT', [ ['MAOI', 'warn'], ['Sarı kantaron', 'warn'], ['Meperidin', 'warn'], ['Siproheptadin', 'ok'] ]);
       }
     }
   ];
   VIZ.kl09c_maoi = (el) => SEKIL.adim(el, {
-    baslik: 'MAO inhibitörleri ve serotonin sendromu',
-    vb: [640, 230], vbDar: [360, 290], oto: false,
+    baslik: 'MAO inhibitörleri: sinaps, tiramin ve etkileşimler',
+    vb: [640, 290], vbDar: [360, 450], oto: false, hareket: true,
     adimlar: MAOI_ADIM
   });
 
-  /* ---------- 3) Bipolar bozukluk ve lityum ---------- */
-  const LIT_ADIM = [
-    {
-      ad: '0,8–1,0 mEq/L',
-      metin: 'Lityumun dar terapötik aralığı 0,8–1,0 mEq/L’dir; geri dönüşümlü T dalgası değişiklikleri, hafif lökositoz ve seyrek olarak hipotiroidizm veya vazopressine dirençli diabetes insipidus benzeri tablo görülebilir. [[K7 s. 1167]]',
-      renk: 'ok', dolgu: 'ok-soft', bolge: 0,
-      bas: 'Terapötik aralık: 0,8–1,0 mEq/L',
-      satir: ['Geri dönüşümlü T dalgası değişikliği', 'Hafif lökositoz', 'Seyrek: hipotiroidizm / Dİ benzeri tablo']
-    },
-    {
-      ad: 'Toksik düzey',
-      metin: 'Toksik lityum kan konsantrasyonları konfüzyon, sedasyon, kas güçsüzlüğü, tremor ve peltek konuşmaya yol açar. [[K7 s. 1167]]',
-      renk: 'warn', dolgu: 'warn-soft', bolge: 1,
-      bas: 'Toksik kan konsantrasyonları',
-      satir: ['Konfüzyon ve sedasyon', 'Kas güçsüzlüğü ve tremor', 'Peltek konuşma']
-    },
-    {
-      ad: 'Çok yüksek düzey',
-      metin: 'Daha da yüksek lityum düzeyleri QRS kompleksinin genişlemesi, atriyoventriküler blok, hipotansiyon ve nöbetlerle sonuçlanır. [[K7 s. 1167]]',
-      renk: 'crit', dolgu: 'crit-soft', bolge: 2,
-      bas: 'Daha yüksek düzeyler',
-      satir: ['QRS genişlemesi · AV blok', 'Hipotansiyon', 'Nöbetler']
-    },
-    {
-      ad: 'Sodyum ve ölçüm',
-      metin: 'Kıvrım veya tiyazid diüretiklerine ikincil sodyum kaybı böbrekten atılımı azaltıp toksisiteyi tetikleyebilir; sıvı kısıtlaması ve aşırı diürezden kaçınılır, lityum dilüsyonlu kalp debisi ölçümü kontrendikedir. [[K7 s. 1168]]',
-      renk: 'clin', dolgu: 'clin-soft', bolge: 1,
-      bas: 'Perioperatif kontrol ve uyarılar',
-      satir: ['Na⁺ kaybı (diüretik) → atılım ↓ → toksik', 'Sıvı kısıtlaması / aşırı diürezden kaçın', 'Lityum dilüsyonlu kalp debisi KONTRENDİKE']
-    }
+  /* ---------- 3) Lityum: nefronda Na⁺ ile birlikte geri emilim ve kan düzeyi ---------- */
+  const TUBUL = [ [84, 70], [100, 58], [118, 82], [136, 58], [154, 82], [172, 60], [190, 72], [200, 86], [200, 228], [210, 246], [226, 246], [236, 232], [236, 96], [250, 76], [268, 96], [286, 76], [304, 92], [320, 80], [330, 88], [330, 262] ];
+  const LIT_BOLGE = [
+    { renk: 'ok', bulgu: ['Geri dönüşümlü T dalgası', 'değişikliği · hafif lökositoz'],
+      metin: 'İstenen aralık 0,8–1,0 mEq/L’dir: geri dönüşümlü T dalgası değişiklikleri, hafif lökositoz ve seyrek olarak hipotiroidizm ya da vazopressine dirençli diabetes insipidus benzeri tablo görülebilir. MAK ve bazı NMB’ler üzerindeki etkisi pratikte küçüktür. [[K7 s. 1167–1168]]' },
+    { renk: 'warn', bulgu: ['Konfüzyon · sedasyon · güçsüzlük', 'tremor · peltek konuşma'],
+      metin: 'Toksik düzeyde konfüzyon, sedasyon, kas güçsüzlüğü, tremor ve peltek konuşma çıkar. Kıvrım ya da tiyazid diüretiğine bağlı Na⁺ kaybı böbrekten lityum atılımını azaltır. [[K7 s. 1167–1168]]' },
+    { renk: 'crit', bulgu: ['QRS genişlemesi · AV blok', 'hipotansiyon · nöbet'],
+      metin: 'Daha yüksek düzeylerde QRS genişlemesi, AV blok, hipotansiyon ve nöbetler gelişir. Düzey perioperatif ölçülür; sıvı kısıtlaması ve aşırı diürezden kaçınılır, lityum dilüsyonlu kalp debisi ölçümü kontrendikedir. [[K7 s. 1167–1168]]' }
   ];
-  VIZ.kl09c_lityum = (el) => SEKIL.adim(el, {
-    baslik: 'Lityum düzeyi ve perioperatif güvenlik',
-    vb: [640, 215], vbDar: [360, 240], oto: false,
-    ortak(S, i) {
-      const W = S.w, bw = (W - 44) / 3, y = 12, st = LIT_ADIM[i];
-      const adlar = S.dar ? ['0,8–1,0', 'Toksik', 'Çok yüksek'] : ['0,8–1,0 mEq/L', 'Toksik', 'Çok yüksek'];
-      const renkler = ['ok', 'warn', 'crit'];
-      let s = '';
-      adlar.forEach((ad, k) => {
-        const on = st.bolge === k;
-        s += S.kutu(16 + k * (bw + 6), y, bw, 36, { yazi: ad, dolgu: on ? renkler[k] + '-soft' : 'paper', renk: on ? renkler[k] : 'line', w: on ? 2.4 : 1.4, yc: S.dar ? 'b k' : 'b' });
+  const litPos = (p) => 0.12 + (p.na / 10) * 0.82;
+  const litBolge = (p) => { const u = litPos(p); return u < 1 / 3 ? 0 : u < 2 / 3 ? 1 : 2; };
+  VIZ.kl09c_lityum = (el) => SEKIL.sahne(el, {
+    baslik: 'Nefronda lityum geri emilimi ve kan düzeyi',
+    vb: [640, 316], vbDar: [360, 460], hareket: true,
+    param: [{ id: 'na', ad: 'Na⁺ kaybı / diürez (göreli)', min: 0, max: 10, adim: 1, deger: 0 }],
+    ciz(S, t, p) {
+      const na = p.na / 10, dar = S.dar;
+      /* peritübüler kapiller */
+      const kap = [ [56, 26], [110, 22], [160, 28], [212, 24], [250, 30] ];
+      let s = S.cizgi(kap, { renk: 'crit', w: 14 }) + S.cizgi(kap, { renk: 'crit-soft', w: 9 });
+      s += S.akis(kap, t, { renk: 'crit', n: 4, hiz: 0.25, r: 3 });
+      /* glomerül ve Bowman kapsülü */
+      s += S.daire(60, 70, 25, { dolgu: 'paper', renk: 'basic', w: 2 });
+      s += P(S, 'M48 64 q6 -12 12 0 t12 0 M46 76 q7 10 14 0 t14 0 M52 70 q8 -6 16 0', 'none', 'crit', 2.4);
+      /* tübül */
+      s += S.cizgi(TUBUL, { renk: 'basic', w: 15 }) + S.cizgi(TUBUL, { renk: 'basic-soft', w: 10 });
+      const atilan = Math.max(1, Math.round(7 - na * 5));
+      s += S.akis(TUBUL, t, { renk: 'accent', n: atilan, hiz: 0.12, r: 3.6 });
+      /* proksimalde Na⁺ ile birlikte Li⁺ geri emilimi */
+      const ng = 2 + Math.round(na * 4);
+      for (let k = 0; k < ng; k++) {
+        const x = 100 + k * (92 / Math.max(1, ng - 1));
+        s += S.ok([ [x, 56], [x, 36] ], { renk: 'warn', w: 1.6 });
+        s += S.akis([ [x + 5, 58], [x + 5, 30] ], t + k * 0.3, { renk: 'accent', n: 1, hiz: 0.5, r: 3 });
+      }
+      /* diüretik etki yerleri */
+      if (na > 0) {
+        s += `<g style="opacity:${f1(0.35 + na * 0.65)}">${hex(S, 236, 170, 8, 'warn')}${hex(S, 286, 108, 8, 'warn')}</g>`;
+        s += S.t(250, 174, 'Kıvrım', { c: 'k', renk: 'warn' }) + S.t(286, 132, 'Tiyazid', { a: 'middle', c: 'k', renk: 'warn' });
+      }
+      /* idrar */
+      s += P(S, 'M330 268 C322 282 324 292 330 294 C336 292 338 282 330 268 Z', 'accent-soft', 'accent', 1.6);
+      s += S.t(dar ? 320 : 344, dar ? 284 : 288, dar ? 'İdrar Li⁺' : 'İdrarla Li⁺ atılımı', { a: dar ? 'end' : 'start', c: 'k' });
+      s += S.t(60, 112, 'Glomerül', { a: 'middle', c: 'k m' });
+      s += S.t(96, 12, dar ? 'Kan' : 'Kana geri emilim', { c: 'k', renk: 'crit' });
+      s += S.t(140, 106, 'Proksimal tübül', { a: 'middle', c: 'k m' });
+      s = '<g transform="translate(0,14)">' + s + '</g>';
+      /* kan lityum düzeyi göstergesi */
+      const gx = dar ? 20 : 392, gy = dar ? 344 : 150, gw = dar ? 320 : 230, zw = gw / 3, b = litBolge(p), u = litPos(p);
+      s += S.t(gx, gy - 40, 'Kan lityum düzeyi', { c: 'b' });
+      const ad = [ ['0,8–1,0', 'mEq/L'], ['Toksik'], ['Daha', 'yüksek'] ], rk = ['ok', 'warn', 'crit'];
+      rk.forEach((r, k) => {
+        s += S.kutu(gx + k * zw + 1, gy, zw - 2, 22, { r: 5, dolgu: k === b ? r : r + '-soft', renk: r, w: k === b ? 2.4 : 1.2 });
+        s += S.t(gx + k * zw + zw / 2, gy + 42, ad[k], { a: 'middle', c: k === b ? 'b k' : 'k', renk: k === b ? r : 'muted', lh: 15 });
       });
+      const px = gx + u * gw;
+      s += P(S, `M${f1(px)} ${gy - 4} l-8 -14 h16 Z`, 'ink', 'paper', 1);
+      s += S.t(gx, gy + 90, LIT_BOLGE[b].bulgu, { c: 'b k', renk: LIT_BOLGE[b].renk, lh: 18 });
       return s;
     },
-    adimlar: LIT_ADIM.map((a) => ({
-      ad: a.ad, metin: a.metin,
-      ciz(S) {
-        return kutuBlok(S, 16, 62, S.w - 32, a.bas, a.satir, { dolgu: a.dolgu, renk: a.renk }).s;
-      }
-    }))
+    metin: (p) => LIT_BOLGE[litBolge(p)].metin
   });
 
-  /* ---------- 4) Şizofreni ve antipsikotikler ---------- */
-  const AP = {
-    kusak1: {
-      ad: '1. kuşak ajanlar',
-      d2: 0.9, eps: 'Yüksek EPS riski',
-      ek: ['Güçlü dopamin antagonisti etki', 'Kas rijiditesi · tardif diskinezi', 'Akut distoni · parkinsonizm'],
-      periop: 'Kilo artışı, sedasyon, hafif anksiyolitik etki; hafif α-blokaj ve antikolinerjik etki. [[K7 s. 1168]]',
-      renk: 'warn', dolgu: 'warn-soft'
-    },
-    kusak2: {
-      ad: '2. kuşak ajanlar',
-      d2: 0.45, eps: 'Azalmış EPS riski',
-      ek: ['Dopamin antagonizması daha azdır', 'Ekstrapiramidal yan etki azalmıştır', 'Etki yine dopamin blokajına bağlı'],
-      periop: 'Ortostatik hipotansiyon, sedasyon ve kilo artışı yine görülebilir. [[K7 s. 1168]]',
-      renk: 'basic', dolgu: 'basic-soft'
-    },
-    klozapin: {
-      ad: 'Klozapin / risperidon',
-      d2: 0.25, eps: 'Çok az EPS aktivitesi',
-      ek: ['Risperidon ve klozapinde EPS azdır', 'Klozapin: belirgin granülositopeni', 'riskiyle ilişkilidir'],
-      periop: 'Klozapin kullanan hastada granülositopeni olasılığı akılda tutulmalıdır. [[K7 s. 1168]]',
-      renk: 'crit', dolgu: 'crit-soft'
-    },
-    periop: {
-      ad: 'Perioperatif ve EKG',
-      d2: 0.65, eps: 'İlacı perioperatif sürdür',
-      ek: ['T düzleşmesi · ST depresyonu', 'PR ve QT uzaması → torsades riski', 'Anestezik gereksinimi ↓ · hipotansiyon'],
-      periop: 'Antipsikotik tedavinin perioperatif sürdürülmesi istenir; QT uzaması ve hipotansiyon izlenir. [[K7 s. 1168]]',
-      renk: 'clin', dolgu: 'clin-soft'
-    }
+  /* ---------- 4) Antipsikotikler: EKG değişiklikleri ve torsades ---------- */
+  function vuru(x0, s, by, o) {
+    const pts = [], q = x0 + o.pr * s, jt = q + 90 * s, tb = q + (o.qt - 180) * s, te = q + o.qt * s;
+    for (let x = x0; x <= x0 + 80 * s; x += 2) pts.push([x, by - 8 * Math.sin(Math.PI * (x - x0) / (80 * s))]);
+    pts.push([q, by], [q + 15 * s, by + 6], [q + 40 * s, by - 55], [q + 65 * s, by + 14], [jt, by + o.st]);
+    pts.push([tb, by + o.st]);
+    for (let x = tb; x <= te; x += 2) { const u = (x - tb) / (te - tb); pts.push([x, by + o.st * (1 - u) - o.ta * Math.sin(Math.PI * u)]); }
+    pts.push([x0 + o.rr * s, by]);
+    return { pts, q, te };
+  }
+  const EKG = {
+    normal: { ad: 'Normal iz', pr: 160, qt: 380, ta: 16, st: 0, rr: 900,
+      metin: 'Karşılaştırma için normal iz: PR ve QT aralıkları kısa, T dalgası belirgindir. Antipsikotikler perioperatif dönemde sürdürülür. [[K7 s. 1168]]' },
+    ap: { ad: 'Antipsikotik etkisi', pr: 230, qt: 540, ta: 5, st: 6, rr: 900,
+      metin: 'Antipsikotikler T dalgası düzleşmesi, ST depresyonu ve PR ile QT uzamasına yol açabilir; hafif α-blokaj ve antikolinerjik etki, bazı hastalarda azalmış anestezik gereksinimi ve hipotansiyon görülür. [[K7 s. 1168]]' },
+    tdp: { ad: 'Torsades riski', pr: 230, qt: 540, ta: 5, st: 6, rr: 780, tdp: true,
+      metin: 'PR ve QT uzaması torsades de pointes riskini artırabilir. İlaçlar perioperatif sürdürülürken EKG izlenir. [[K7 s. 1168]]' }
   };
   VIZ.kl09c_antipsikotik = (el) => SEKIL.sahne(el, {
-    baslik: 'Antipsikotik sınıfları, yan etkiler ve EKG',
-    vb: [640, 225], vbDar: [360, 240],
-    secenek: { id: 's', ad: 'Grup', liste: Object.keys(AP).map((d) => ({ d, ad: AP[d].ad })) },
+    baslik: 'Antipsikotiklerde EKG değişiklikleri',
+    vb: [640, 260], vbDar: [360, 280], hareket: true,
+    secenek: { id: 's', ad: 'İz', liste: Object.keys(EKG).map((d) => ({ d, ad: EKG[d].ad })) },
     ciz(S, t, p) {
-      const a = AP[p.s], W = S.w, pad = 14, barW = W - 2 * pad;
-      let s = S.t(pad, 24, S.dar ? 'Dopamin blokajı / EPS yükü (şematik)' : 'Dopamin antagonizması / ekstrapiramidal yük (şematik)', { c: 'b k', renk: 'muted' });
-      s += S.kutu(pad, 34, barW, 16, { r: 8, dolgu: 'chip', renk: 'line' });
-      s += S.kutu(pad, 34, Math.max(40, barW * a.d2), 16, { r: 8, dolgu: a.renk, renk: a.renk });
-      s += S.rozet(W / 2, 70, a.eps, { dolgu: a.dolgu, renk: a.renk });
-      s += kutuBlok(S, pad, 94, barW, a.ad, a.ek, { dolgu: 'paper', renk: a.renk }).s;
+      const e = EKG[p.s], W = S.w, dar = S.dar, by = 120, x0 = 14, x1 = W - 14;
+      let s = '';
+      for (let x = x0; x <= x1; x += 20) s += S.cizgi([ [x, 20], [x, 220] ], { renk: 'crit-soft', w: 1 });
+      for (let y = 20; y <= 220; y += 20) s += S.cizgi([ [x0, y], [x1, y] ], { renk: 'crit-soft', w: 1 });
+      const sc = dar ? 0.3 : 0.32;
+      const v = vuru(x0 + 10, sc, by, e);
+      let pts = v.pts.slice();
+      if (e.tdp) {
+        const xs = pts[pts.length - 1][0];
+        for (let x = xs; x <= x1; x += 1.5) { const u = x - xs, A = 18 + 30 * Math.abs(Math.sin(Math.PI * u / (dar ? 130 : 200))); pts.push([x, by - 10 - A * Math.sin(2 * Math.PI * u / 16)]); }
+      } else {
+        let xs = pts[pts.length - 1][0];
+        while (xs + e.rr * sc <= x1 + 1) { const w2 = vuru(xs, sc, by, e); pts = pts.concat(w2.pts); xs = w2.pts[w2.pts.length - 1][0]; }
+        pts.push([x1, by]);
+      }
+      s += S.cizgi(pts, { renk: 'ink', w: 2.2 });
+      const kz = Math.min(0.999, (t * 0.25) % 1), c = S.boyunca(pts, kz);
+      s += S.daire(c[0], c[1], 5, { dolgu: 'accent', renk: 'paper', w: 1.5 });
+      const ac = e.qt > 400 ? 'crit' : 'basic';
+      s += S.ok([ [x0 + 10, 186], [v.q, 186] ], { renk: ac, cift: true, w: 2 }) + S.t((x0 + 10 + v.q) / 2, 180, e.qt > 400 ? 'PR ↑' : 'PR', { a: 'middle', c: 'b k', renk: ac });
+      s += S.ok([ [v.q, 210], [v.te, 210] ], { renk: ac, cift: true, w: 2 }) + S.t((v.q + v.te) / 2, 204, e.qt > 400 ? 'QT ↑' : 'QT', { a: 'middle', c: 'b k', renk: ac });
+      if (e.st) {
+        s += S.t(v.te - 30, by - 34, 'T düz', { a: 'middle', c: 'k', renk: 'crit' });
+        s += S.t(v.q + 110 * sc, by + 30, 'ST ↓', { a: 'middle', c: 'k', renk: 'crit' });
+      }
+      if (e.tdp) s += S.rozet(dar ? W * 0.68 : W * 0.7, 40, 'Torsades de pointes', { dolgu: 'crit-soft', renk: 'crit' });
       return s;
     },
-    metin: (p) => AP[p.s].periop
+    metin: (p) => EKG[p.s].metin
   });
 
-  /* ---------- 5) Nöroleptik malign sendrom ---------- */
-  const NMS_ADIM = [
-    {
-      ad: 'Tetikleyici',
-      metin: 'NMS antipsikotik tedavisinden saatler veya haftalar sonra çıkabilir; Parkinson ilaçlarının ani kesilmesi, meperidin ve metoklopramid de tetikleyebilir. [[K7 s. 1169]]',
-      ciz: (S) => kutuBlok(S, 14, 48, S.w - 28, 'Tetikleyici etkenler (saat–hafta)', ['Antipsikotik ilaçlar', 'Parkinson ilacının ani kesilmesi', 'Meperidin · metoklopramid'], { dolgu: 'warn-soft', renk: 'warn' }).s
-    },
-    {
-      ad: 'Mekanizma',
-      metin: 'Mekanizma bazal gangliyonlar ve hipotalamustaki dopamin blokajı ile termoregülasyonun bozulmasına dayanır. [[K7 s. 1169]]',
-      ciz(S) {
-        const W = S.w, cx = W / 2;
-        return S.kutu(16, 46, W - 32, 50, { yazi: S.dar ? ['Bazal gangliyon ve hipotalamusta', 'dopamin blokajı'] : 'Bazal gangliyonlar ve hipotalamusta dopamin blokajı', dolgu: 'basic-soft', renk: 'basic', yc: S.dar ? 'b k' : 'b', lh: 18 }) +
-          S.ok([[cx, 98], [cx, 126]], { renk: 'crit' }) +
-          S.kutu(16, 128, W - 32, 50, { yazi: S.dar ? ['Termoregülasyon bozulur', 'Ağır biçimde MH’ye benzer'] : 'Termoregülasyon bozulması → ağır formda MH benzeri tablo', dolgu: 'crit-soft', renk: 'crit', yc: S.dar ? 'b k' : 'b', lh: 18 });
-      }
-    },
-    {
-      ad: 'Klinik ve mortalite',
-      metin: 'Kas rijiditesi, hipertermi, rabdomiyoliz, otonom instabilite, bilinç değişikliği ve sıklıkla yüksek CK görülür; mortalite %20–30’a yaklaşır (böbrek yetmezliği veya aritmiler). [[K7 s. 1169]]',
-      ciz(S) {
-        const W = S.w;
-        const b1 = kutuBlok(S, 14, 46, W - 28, 'Beş klinik bulgu + CK ↑', ['Kas rijiditesi · hipertermi', 'Rabdomiyoliz · otonom instabilite', 'Bilinç değişikliği · CK yüksekliği'], { dolgu: 'crit-soft', renk: 'crit' });
-        return b1.s + S.rozet(W / 2, 46 + b1.h + 22, S.dar ? 'Mortalite %20–30 (böbrek / aritmi)' : 'Mortalite %20–30 (böbrek yetmezliği / aritmi)', { dolgu: 'crit-soft', renk: 'crit' });
-      }
-    },
-    {
-      ad: 'Tedavi ve ayrım',
-      metin: 'Sorumlu ajan kesilir ve destekleyici bakım başlatılır; dantrolen ve bromokriptin kullanılmıştır. Ayırıcı tanıda serotonin sendromu, malign hipertermi, malign katatoni ve kokain gibi akut intoksikasyonlar vardır. [[K7 s. 1169]]',
-      ciz(S) {
-        const W = S.w, p = 14;
-        if (S.dar) {
-          const b1 = kutuBlok(S, p, 44, W - 2 * p, 'Tedavi', ['Sorumlu ajanı kes + destek bakım', 'Dantrolen ve bromokriptin'], { dolgu: 'ok-soft', renk: 'ok' });
-          const y2 = 44 + b1.h + 10;
-          return b1.s + kutuBlok(S, p, y2, W - 2 * p, 'Ayırıcı tanı', ['Serotonin sendromu · MH', 'Malign katatoni · akut kokain'], { dolgu: 'paper', renk: 'line' }).s;
-        }
-        const cw = (W - 38) / 2;
-        return kutuBlok(S, p, 52, cw, 'Tedavi', ['Sorumlu ajanı kes + destek bakım', 'Dantrolen ve bromokriptin'], { dolgu: 'ok-soft', renk: 'ok' }).s +
-          kutuBlok(S, p + cw + 10, 52, cw, 'Ayırıcı tanı', ['Serotonin sendromu · malign hipertermi', 'Malign katatoni · akut kokain'], { dolgu: 'paper', renk: 'line' }).s;
-      }
-    }
-  ];
-  VIZ.kl09c_nms = (el) => SEKIL.adim(el, {
-    baslik: 'Nöroleptik malign sendrom basamakları',
-    vb: [640, 215], vbDar: [360, 275], oto: false,
-    ortak(S, i) {
-      const W = S.w;
-      let s = S.cizgi([[36, 22], [W - 36, 22]], { renk: 'line', w: 2 });
-      for (let k = 0; k < 4; k++) {
-        const x = 36 + k * (W - 72) / 3;
-        s += S.daire(x, 22, k === i ? 9 : 5, { dolgu: k === i ? 'crit' : 'paper', renk: k === i ? 'crit' : 'line' });
-      }
+  /* ---------- 5) NMS: D2 blokajından ısı, kas ve böbreğe ---------- */
+  function termometre(S, x, y, h, v, renk) {
+    let s = S.kutu(x - 8, y, 16, h, { r: 8, dolgu: 'paper', renk: 'line', w: 1.8 });
+    s += S.daire(x, y + h + 8, 15, { dolgu: renk, renk: 'line', w: 1.8 });
+    const hh = (h - 8) * v;
+    s += S.kutu(x - 4, y + h - hh, 8, hh + 6, { r: 4, dolgu: renk, renk });
+    for (let k = 1; k < 5; k++) s += S.cizgi([ [x + 8, y + k * h / 5], [x + 14, y + k * h / 5] ], { renk: 'muted', w: 1.2 });
+    return s;
+  }
+  function kasLifi(S, x1, x2, y, h, sert) {
+    let s = P(S, `M${x1 + 10} ${y} L${x2 - 10} ${y} A10 ${h / 2} 0 0 1 ${x2 - 10} ${y + h} L${x1 + 10} ${y + h} A10 ${h / 2} 0 0 1 ${x1 + 10} ${y} Z`, 'crit-soft', sert ? 'crit' : 'clin', sert ? 2.6 : 1.8);
+    const ad = sert ? 6 : 11;
+    for (let x = x1 + 16; x < x2 - 12; x += ad) s += S.cizgi([ [x, y + 4], [x, y + h - 4] ], { renk: sert ? 'crit' : 'clin', w: 1.2, soluk: !sert });
+    return s;
+  }
+  const bobrek = (S, x, y) => P(S, `M${x - 4} ${y - 30} C${x + 28} ${y - 34} ${x + 32} ${y + 30} ${x - 4} ${y + 30} C${x - 20} ${y + 30} ${x - 24} ${y + 10} ${x - 11} ${y + 5} C${x - 4} ${y + 2} ${x - 4} ${y - 6} ${x - 11} ${y - 9} C${x - 24} ${y - 14} ${x - 20} ${y - 30} ${x - 4} ${y - 30} Z`, 'warn-soft', 'warn', 2);
+  const nmsYer = (S) => S.dar
+    ? { g: geo(180, 140, 8), tx: 40, ty: 290, th: 120, m: [90, 340, 290, 44], kx: 140, ky: 420, ex: [200, 340, 420], et: [180, 248] }
+    : { g: geo(150, 120, 14), tx: 340, ty: 44, th: 160, m: [394, 622, 52, 46], kx: 440, ky: 210, ex: [530, 622, 210], et: [150, 262] };
+  function nmsCiz(S, t, i) {
+    const Y = nmsYer(S), g = Y.g;
+    const ilac = (x, y) => hex(S, x, y, 7, 'warn');
+    const agon = (x, y) => S.daire(x, y, 6, { dolgu: 'ok', renk: 'paper', w: 1 });
+    const blok = i === 1 || i === 2;
+    let s = sinaps(S, g, { pompa: false, recBlok: blok ? [ilac, ilac, ilac] : i === 3 ? [agon, agon, agon] : null });
+    s += S.t(Y.et[0], Y.et[1], ['D2 sinapsı:', 'bazal gangliyon · hipotalamus'], { a: 'middle', c: 'k m', lh: 16 });
+    if (i === 0) {
+      g.rec.forEach((x, k) => {
+        const u = Math.min(1, ((t * 0.5 + k * 0.2) % 1.4));
+        s += ilac(S.lerp(x - 30, x, u), S.lerp(g.yPre + 6, postY(g, x) - 6, u));
+      });
+      const rx = S.dar ? 180 : 480, ry = S.dar ? 290 : 70;
+      [ ['Antipsikotik (saat–hafta)', 'warn'], ['Parkinson ilacının ani kesilmesi', 'basic'], ['Meperidin · metoklopramid', 'warn'] ].forEach((e, k) => {
+        s += S.rozet(rx, ry + k * 44, e[0], { dolgu: e[1] + '-soft', renk: e[1], w: S.dar ? 300 : 260 });
+      });
       return s;
-    },
+    }
+    s += S.akis(salim(g, 1), t, { renk: 'accent', n: 2, hiz: 0.4, r: 3.4 });
+    const isi = i === 3 ? Math.max(0.35, 0.9 - (t % 6) * 0.1) : i === 1 ? Math.min(0.9, 0.35 + (t % 6) * 0.12) : 0.92;
+    s += termometre(S, Y.tx, Y.ty, Y.th, isi, isi > 0.6 ? 'crit' : 'ok');
+    s += S.t(Y.tx, Y.ty + Y.th + 44, 'Isı', { a: 'middle', c: 'k' });
+    const [m1, m2, my, mh] = Y.m;
+    s += kasLifi(S, m1, m2, my, mh, i !== 3);
+    s += S.t((m1 + m2) / 2, my - 8, i === 3 ? 'Kas: dantrolen' : 'Kas rijiditesi', { a: 'middle', c: 'b k', renk: i === 3 ? 'ok' : 'crit' });
+    if (i === 3) s += hex(S, m2 - 22, my + mh / 2, 9, 'ok') + S.t(g.cx, g.yPost + 40, 'Bromokriptin', { a: 'middle', c: 'b k', renk: 'ok' });
+    s += bobrek(S, Y.kx, Y.ky);
+    s += S.t(Y.kx + 30, Y.ky + 4, 'Böbrek', { c: 'k' });
+    const [e1, e2, ey] = Y.ex;
+    const ekg = [];
+    for (let x = e1; x <= e2; x += 2) { const u = x - e1; ekg.push([x, ey - (i === 2 ? 14 * Math.max(0, Math.sin(u / (6 + 4 * Math.sin(u / 23)))) ** 6 : 12 * Math.max(0, Math.sin(u / 7)) ** 8)]); }
+    s += S.cizgi(ekg, { renk: i === 2 ? 'crit' : 'muted', w: 1.8 });
+    s += S.t((e1 + e2) / 2, ey + 22, i === 2 ? 'Otonom instabilite' : 'Ritim', { a: 'middle', c: 'k', renk: i === 2 ? 'crit' : 'muted' });
+    if (i === 2) {
+      s += S.akis([ [(m1 + m2) / 2, my + mh], [(m1 + m2) / 2 - 20, (my + mh + Y.ky) / 2], [Y.kx + 4, Y.ky - 30] ], t, { renk: 'warn', n: 4, hiz: 0.4, r: 4 });
+      s += S.t((m1 + m2) / 2 + 8, my + mh + 20, 'CK ↑ · rabdomiyoliz', { c: 'k', renk: 'warn' });
+      s += S.rozet(S.dar ? 180 : 480, S.dar ? 480 : 276, 'Mortalite %20–30 (böbrek / aritmi)', { dolgu: 'crit-soft', renk: 'crit' });
+    }
+    return s;
+  }
+  const NMS_ADIM = [
+    { ad: 'Tetikleyici', metin: 'NMS antipsikotik tedavisinden saatler ya da haftalar sonra çıkabilir; Parkinson ilaçlarının ani kesilmesi, meperidin ve metoklopramid de tetikleyebilir. [[K7 s. 1169]]' },
+    { ad: 'D2 blokajı', metin: 'Bazal gangliyonlar ve hipotalamusta dopamin blokajı termoregülasyonu bozar; ağır biçimde tablo malign hipertermiye benzer. [[K7 s. 1169]]' },
+    { ad: 'Klinik tablo', metin: 'Kas rijiditesi, hipertermi, rabdomiyoliz, otonom instabilite, bilinç değişikliği ve sıklıkla yüksek CK görülür; mortalite %20–30’a yaklaşır ve ölümler çoğunlukla böbrek yetmezliği ya da aritmilerdendir. [[K7 s. 1169]]' },
+    { ad: 'Tedavi', metin: 'Sorumlu ajan hemen kesilir ve destekleyici bakım başlatılır; dantrolen ve bromokriptin kullanılmıştır. Ayırıcı tanı: serotonin sendromu, malign hipertermi, malign katatoni ve kokain gibi akut intoksikasyonlar. [[K7 s. 1169]]' }
+  ].map((a, i) => ({ ...a, ciz: (S, t) => nmsCiz(S, t, i) }));
+  VIZ.kl09c_nms = (el) => SEKIL.adim(el, {
+    baslik: 'Nöroleptik malign sendrom: D2 blokajından organlara',
+    vb: [640, 300], vbDar: [360, 500], oto: false, hareket: true,
     adimlar: NMS_ADIM
   });
 
-  /* ---------- 6) Madde kötüye kullanımı ---------- */
-  const MAD = {
-    akut: {
-      ad: 'Akut intoksikasyon',
-      bas1: 'Elektif vs acil cerrahi',
-      s1: ['Elektif işlem: ERTELENİR', 'Travma/acil: çoklu madde olası', 'Öykü sorulmalı (saklanabilir)'],
-      bas2: 'İntraoperatif yaklaşım',
-      s2: ['Akut: gereksinim çoğunlukla ↓', 'Amfetamin/kokain akut: ↑ (sempatik)', 'Kronikte çoğunlukla ↑ (tablo)'],
-      renk: 'warn', dolgu: 'warn-soft',
-      metin: 'Akut intoksikasyon veya yoksunluk belirtisi olan hastalarda elektif işlemler ertelenmelidir; travma hastaları ise sıklıkla akut intoksikasyonla ve çoklu madde almış halde acil cerrahiye gelir. [[K7 s. 1169–1171]]'
-    },
-    kronik: {
-      ad: 'Kronik bağımlılık',
-      bas1: 'Tolerans ve derinlik ayarı',
-      s1: ['Çoğu anesteziğe tolerans sıktır', 'ancak düzeyi öngörülemez', 'Volatil inhalasyon tekniği yeğlenir'],
-      bas2: 'Postoperatif ağrı ve sürdürme',
-      s2: ['Kronik opioidte postop ihtiyaç ↑↑', 'Multimodal analjezi güçlü önerilir', 'İdame metadon/buprenorfin sürer'],
-      renk: 'basic', dolgu: 'basic-soft',
-      metin: 'Kronik kullanıcıda tolerans öngörülemez olduğundan derinliği kolay ayarlanan volatil inhalasyon tekniği ve farkındalık izlemi düşünülür; idame metadon veya buprenorfin mümkünse sürdürülür. [[K7 s. 1170–1171]]'
-    },
-    yoksunluk: {
-      ad: 'Yoksunluk ve ikame',
-      bas1: 'Zorunlu cerrahide önlem',
-      s1: ['Fiziksel bağımlılık: opioid, barbitürat,', 'alkol ve benzodiazepinlerle sık', 'Sempatik aşırı etkinlik tehlikelidir'],
-      bas2: 'İkame ve adjuvan tedavi',
-      s2: ['Opioid: herhangi bir opioid verilir', 'Alkol: benzodiazepin + B vit./folat', 'Karma agonist–antag.: yoksunluk yapar', 'Klonidin: postop yoksunlukta adjuvan'],
-      renk: 'clin', dolgu: 'clin-soft',
-      metin: 'Zorunlu cerrahide yoksunluğu önlemek için opioidde herhangi bir opioid, alkolde benzodiazepin ile B vitamini/folat (Korsakoff önlemi) verilir; klonidin adjuvan olarak yararlıdır. [[K7 s. 1169–1170]]'
-    },
-    uyarici: {
-      ad: 'Kokain ve amfetamin',
-      bas1: 'Akut maruziyet (NE/DA ↑)',
-      s1: ['Santral NE ve dopamin artışı', 'Perioperatif hipertansiyon ve aritmi', 'Amfetaminde benzer sempatik risk'],
-      bas2: 'Kronik kullanım (tükenme)',
-      s2: ['Sempatomimetik depolar tükenir', 'Perioperatif hipotansiyon gelişebilir', 'Ağrı ve bağımlılık konsültasyonu'],
-      renk: 'crit', dolgu: 'crit-soft',
-      metin: 'Akut kokain ve amfetamin intoksikasyonu hipertansiyon ve aritmilere yol açabilirken, kronik kullanımda sempatomimetik nörotransmiterlerin tükenmesi hipotansiyona neden olabilir. [[K7 s. 1171]]'
-    }
+  /* ---------- 6) Madde kullanımı: anestezik gereksinimi (Tablo 28–4) ---------- */
+  const MADDE = [ ['Opioidler', -1, 1], ['Barbitüratlar', -1, 1], ['Alkol', -1, 1], ['Esrar', -1, 0], ['Benzodiazepinler', -1, 1], ['Amfetaminler', 1, -1, true], ['Kokain', 1, 0, true], ['Fensiklidin', -1, null] ];
+  const MAD_METIN = {
+    iki: 'Aynı madde akut ve kronik maruziyette ters yönde etki edebilir: akutta çoğu madde anestezik gereksinimini azaltır, kronikte çoğu artırır. Esrar ve kokainin kronik etkisi yoktur, fensiklidininki bilinmez. [[K7 s. 1170]]',
+    akut: 'Akut maruziyette çoğu madde gereksinimi azaltır; amfetamin ve kokain belirgin sempatik uyarıyla artırır. Akut intoksikasyon ya da yoksunlukta elektif işlem ertelenir; akut kokain hipertansiyon ve aritmi yapabilir. [[K7 s. 1169–1171]]',
+    kronik: 'Kronik kullanımda opioid, barbitürat, alkol ve benzodiazepinde gereksinim artar, amfetaminde azalır. Tolerans öngörülemez olduğundan derinliği kolay ayarlanan volatil teknik ve farkındalık izlemi düşünülür; kronik kokain hipotansiyon yapabilir. [[K7 s. 1170–1171]]'
   };
   VIZ.kl09c_madde = (el) => SEKIL.sahne(el, {
-    baslik: 'Madde kötüye kullanımında klinik kararlar',
-    vb: [640, 200], vbDar: [360, 290],
-    secenek: { id: 'm', ad: 'Durum', liste: Object.keys(MAD).map((d) => ({ d, ad: MAD[d].ad })) },
+    baslik: 'Akut ve kronik madde kullanımında anestezik gereksinimi',
+    vb: [640, 340], vbDar: [360, 400], hareket: true, sure: 2, dongu: false,
+    secenek: { id: 'm', ad: 'Maruziyet', liste: [{ d: 'iki', ad: 'İkisi birlikte' }, { d: 'akut', ad: 'Akut' }, { d: 'kronik', ad: 'Kronik' }] },
     ciz(S, t, p) {
-      const m = MAD[p.m], W = S.w, pad = 12;
-      if (S.dar) {
-        const b1 = kutuBlok(S, pad, 10, W - 2 * pad, m.bas1, m.s1, { dolgu: m.dolgu, renk: m.renk });
-        const y2 = 10 + b1.h + 12;
-        return b1.s + kutuBlok(S, pad, y2, W - 2 * pad, m.bas2, m.s2, { dolgu: 'paper', renk: 'line' }).s;
-      }
-      const cw = (W - 36) / 2;
-      return kutuBlok(S, pad, 18, cw, m.bas1, m.s1, { dolgu: m.dolgu, renk: m.renk }).s +
-        kutuBlok(S, pad + cw + 12, 18, cw, m.bas2, m.s2, { dolgu: 'paper', renk: 'line' }).s;
+      const dar = S.dar, W = S.w, lx = dar ? 8 : 20, x0 = dar ? 132 : 210, x1 = W - (dar ? 14 : 30), cx = (x0 + x1) / 2, sx = (x1 - x0) / 2 * 0.78;
+      const top = 54, rh = (S.h - top - 40) / MADDE.length, u = Math.min(1, t / 1.2);
+      let s = S.kutu(x0, top - 8, cx - x0, S.h - top - 26, { r: 8, dolgu: 'basic-soft', renk: 'basic-soft', w: 1 });
+      s += S.kutu(cx, top - 8, x1 - cx, S.h - top - 26, { r: 8, dolgu: 'warn-soft', renk: 'warn-soft', w: 1 });
+      s += S.t(x0 + 8, top - 18, dar ? '↓ azalır' : '↓ Gereksinim azalır', { c: 'b k', renk: 'basic' });
+      s += S.t(x1 - 8, top - 18, dar ? 'artar ↑' : 'Gereksinim artar ↑', { a: 'end', c: 'b k', renk: 'warn' });
+      s += S.cizgi([ [cx, top - 8], [cx, S.h - 34] ], { renk: 'muted', w: 1.5, kesik: true });
+      if (!dar) s += S.t(cx, S.h - 16, '0 = değişmez', { a: 'middle', c: 'k m' });
+      MADDE.forEach(([ad, ak, kr, sem], k) => {
+        const y = top + rh * (k + 0.5);
+        s += S.t(lx, y + 5, dar ? ad.replace('Benzodiazepinler', 'Benzodiazepin') : ad, { c: 'k' });
+        s += S.cizgi([ [x0 + 6, y], [x1 - 6, y] ], { renk: 'line', w: 1 });
+        if (p.m !== 'kronik') {
+          const x = cx + ak * sx * u;
+          s += S.cizgi([ [cx, y - 4], [x, y - 4] ], { renk: 'clin', w: 3 }) + S.daire(x, y - 4, 7, { dolgu: 'clin', renk: 'paper', w: 1.5 });
+          if (sem) s += S.t(x + 12, y, '*', { c: 'b', renk: 'crit' });
+        }
+        if (p.m !== 'akut') {
+          if (kr == null) s += S.t(cx + 14, y + 9, '?', { c: 'b', renk: 'basic' });
+          const x = cx + (kr || 0) * sx * u;
+          s += S.cizgi([ [cx, y + 5], [x, y + 5] ], { renk: 'basic', w: 3, kesik: true }) + S.daire(x, y + 5, 6, { dolgu: 'paper', renk: 'basic', w: 2.4 });
+        }
+      });
+      const ly = S.h - 16;
+      s += S.daire(lx + 6, ly - 4, 6, { dolgu: 'clin', renk: 'paper' }) + S.t(lx + 16, ly, 'Akut', { c: 'k' });
+      s += S.daire(lx + 66, ly - 4, 6, { dolgu: 'paper', renk: 'basic', w: 2.4 }) + S.t(lx + 76, ly, 'Kronik', { c: 'k' });
+      s += S.t(x1, ly, dar ? '* sempatik' : '* sempatik uyarı', { a: 'end', c: 'k', renk: 'crit' });
+      return s;
     },
-    metin: (p) => MAD[p.m].metin
+    metin: (p) => MAD_METIN[p.m]
   });
 
-  /* ---------- 7) Olgu: EKT fizyolojisi ve kontrendikasyonlar ---------- */
-  const EKT_ADIM = [
-    {
-      ad: 'Uygulama ve hedef',
-      metin: '64 yaşında dirençli depresyonlu hastada amaç 30–60 s süren nöbet oluşturmaktır; haftada 2–3 seansla toplam 400–700 nöbet saniyesi hedeflenir, bilateral yerleşimde bellek kaybı daha sıktır. [[K7 s. 1171]]',
-      faz: 0
+  /* ---------- 7) EKT: iki fazlı otonom yanıt (kalp hızı–zaman) ---------- */
+  const EKT_KH = {
+    yok: { ad: 'Müdahale yok', br: 55, ta: 86,
+      metin: 'Uyarıdan sonra önce parasempatik deşarj: bradikardi (<30 atım/dk, kimi zaman geçici asistoli) ve sekresyon artışı. Ardından tipik olarak birkaç dakika süren hipertansiyon ve taşikardi; aritmi, T dalgası değişikliği, SKA, KİB, intragastrik ve göz içi basınç geçici artar. [[K7 s. 1172]]' },
+    gli: { ad: 'Glikopirolat', br: 20, ta: 86,
+      metin: 'Glikopirolat premedikasyonu nöbete eşlik eden bol sekresyonu önler ve bradikardiyi hafifletir; abartılı parasempatik etki atropinle tedavi edilir. [[K7 s. 1173]]' },
+    sem: { ad: 'NTG · nifedipin · α/β-bloker', br: 55, ta: 40,
+      metin: 'Kardiyovasküler rezervi sınırlı hastada nitrogliserin, nifedipin ve α/β-blokerler sempatik bulguları kontrol eder; yüksek doz β-bloker (esmolol 200 mg) ise nöbet süresini kısaltabilir. [[K7 s. 1173–1174]]' }
+  };
+  const khEgri = (x, o) => {
+    if (x < 20) return 80;
+    const u = x - 40;
+    return 80 - o.br * Math.exp(-(((x - 32) / 7) ** 2)) + (u > 0 ? o.ta * (1 - Math.exp(-u / 15)) * Math.exp(-u / 140) : 0);
+  };
+  VIZ.kl09c_ekt_faz = (el) => SEKIL.grafik(el, {
+    baslik: 'EKT nöbetinde kalp hızının iki fazlı seyri',
+    vb: [640, 320], vbDar: [380, 360],
+    x: { min: 0, max: 300, ad: 'Uyarıdan sonraki zaman (s)', adimlar: [0, 60, 120, 180, 240, 300] },
+    y: { min: 0, max: 160, ad: 'Kalp hızı (atım/dk)', adimlar: [0, 30, 80, 120, 160] },
+    secenek: { id: 'o', ad: 'Müdahale', liste: Object.keys(EKT_KH).map((d) => ({ d, ad: EKT_KH[d].ad })) },
+    bolgeler: () => [{ x1: 50, x2: 80, renk: 'ok-soft' }],
+    egriler: [
+      { f: (x) => khEgri(x, EKT_KH.yok), renk: 'muted', kesik: true, w: 2, goster: (p) => p.o !== 'yok' },
+      { f: (x, p) => khEgri(x, EKT_KH[p.o]), renk: 'crit', w: 3 }
+    ],
+    yatay: () => [{ y: 30, ad: '30/dk', renk: 'basic' }],
+    dikey: () => [{ x: 20, ad: 'Uyarı', renk: 'accent' }],
+    ek: (S, p, X, Y) => {
+      const o = EKT_KH[p.o];
+      return S.t(X(36), Y(khEgri(32, o)) + 22, '1 · parasempatik', { c: 'b k', renk: 'basic' }) +
+        S.t(X(100), Y(Math.max(khEgri(75, o), khEgri(75, EKT_KH.yok))) - 12, '2 · sempatik (birkaç dk)', { c: 'b k', renk: 'crit' });
     },
-    {
-      ad: 'Parasempatik faz',
-      metin: 'Nöbetin ilk fazında bradikardi (<30 atım/dk, hatta geçici asistoli) ve sekresyon artışı görülür; mortalite 10 000 tedavide 1 ölüm düzeyindedir. [[K7 s. 1172]]',
-      faz: 1
-    },
-    {
-      ad: 'Sempatik faz',
-      metin: 'Ardından birkaç dakika süren hipertansiyon ve taşikardi gelişir; aritmiler, T dalgası değişiklikleri, serebral kan akımı, KİB, intragastrik ve göz içi basınç artışı oluşur. [[K7 s. 1172]]',
-      faz: 2
-    },
-    {
-      ad: 'Kontrendikasyonlar',
-      metin: 'Kontrendikasyonlar yakın dönem Mİ (<3 ay), yakın dönem inme (<1 ay), intrakraniyal kitle/anevrizma ve KİB artışıdır; anjina, KKY, akciğer hastalığı, kırık, ağır osteoporoz, gebelik, glokom ve retina dekolmanı görecelidir. [[K7 s. 1172]]',
-      faz: 3
-    }
-  ];
-  VIZ.kl09c_ekt_faz = (el) => SEKIL.adim(el, {
-    baslik: 'EKT nöbet fizyolojisi ve kontrendikasyonlar',
-    vb: [640, 235], vbDar: [360, 290], oto: false,
-    adimlar: EKT_ADIM.map((a) => ({
-      ad: a.ad, metin: a.metin,
-      ciz(S) {
-        const W = S.w, pad = 14;
-        if (a.faz === 0) {
-          return kutuBlok(S, pad, 16, W - 2 * pad, 'Seans hedefleri (64 yaş olgusu)', S.dar ? [
-            'Tek nöbet hedefi: 30–60 saniye',
-            'Toplam etki: 400–700 nöbet saniyesi',
-            'Haftada 2–3 seans (günde 1)',
-            'Bilateralda bellek kaybı daha sık',
-            'GA + NMB: yaralanma ve anıyı önler'
-          ] : [
-            'Tek nöbet hedefi: 30–60 saniye',
-            'Toplam etki için: 400–700 nöbet saniyesi (haftada 2–3 seans)',
-            'Tek/iki hemisfer · bilateralda ilerleyici bellek kaybı daha sık',
-            'Genel anestezi + NMB: kas-iskelet hasarını ve uyanık paraliziyi önler'
-          ], { dolgu: 'basic-soft', renk: 'basic' }).s;
-        }
-        if (a.faz === 1 || a.faz === 2) {
-          const y0 = 114, x1 = pad, x2 = W - pad, xm = x1 + (x2 - x1) * 0.34;
-          const pts = [[x1, y0], [x1 + (xm - x1) * 0.4, y0 + 42], [xm, y0 + 24], [xm + (x2 - xm) * 0.25, y0 - 50], [xm + (x2 - xm) * 0.72, y0 - 42], [x2, y0 - 6]];
-          let s = S.cizgi([[x1, y0], [x2, y0]], { renk: 'line', kesik: true, w: 1.5 });
-          s += S.cizgi(pts, { renk: a.faz === 1 ? 'basic' : 'crit', w: 3 });
-          s += S.t(x1 + 4, 24, 'Şematik otonom KH / KB eğrisi', { c: 'k m' });
-          s += S.rozet(S.dar ? W / 2 : 168, y0 + 66, S.dar ? '1. Parasempatik (<30/dk)' : '1. Parasempatik: bradikardi (<30/dk)', { dolgu: a.faz === 1 ? 'basic-soft' : 'chip', renk: a.faz === 1 ? 'basic' : 'line' });
-          if (a.faz === 2) {
-            s += S.rozet(S.dar ? W / 2 : xm + (x2 - xm) * 0.52, 48, S.dar ? '2. Sempatik: HT · taşikardi' : '2. Sempatik: HT · taşikardi (birkaç dk)', { dolgu: 'crit-soft', renk: 'crit' });
-            s += S.t(W / 2, y0 + 104, S.dar ? 'SKA · KİB · mide ve göz basıncı ↑' : 'SKA ↑ · KİB ↑ · intragastrik basınç ↑ · göz içi basıncı ↑', { a: 'middle', c: 'b k', renk: 'crit' });
-          } else {
-            s += S.t(W / 2, y0 + 104, S.dar ? 'Geçici asistoli · sekresyon artışı' : 'Geçici asistoli ve aşırı sekresyon görülebilir', { a: 'middle', c: 'b k', renk: 'basic' });
-          }
-          return s;
-        }
-        if (S.dar) {
-          const b1 = kutuBlok(S, pad, 8, W - 2 * pad, 'Kontrendikasyonlar', ['Yakın Mİ (<3 ay) · inme (<1 ay)', 'İntrakraniyal kitle/anevrizma · KİB↑'], { dolgu: 'crit-soft', renk: 'crit' });
-          const y2 = 8 + b1.h + 10;
-          return b1.s + kutuBlok(S, pad, y2, W - 2 * pad, 'Göreceli kontrendikasyonlar', ['Anjina · KKY · akciğer hastalığı', 'Kırık · ağır osteoporoz · gebelik', 'Glokom · retina dekolmanı'], { dolgu: 'warn-soft', renk: 'warn' }).s;
-        }
-        const cw = (W - 38) / 2;
-        return kutuBlok(S, pad, 20, cw, 'Kontrendikasyonlar', ['Yakın Mİ (genellikle <3 ay)', 'Yakın inme (genellikle <1 ay)', 'İntrakraniyal kitle veya anevrizma', 'Herhangi bir nedenle KİB artışı'], { dolgu: 'crit-soft', renk: 'crit' }).s +
-          kutuBlok(S, pad + cw + 10, 20, cw, 'Göreceli kontrendikasyonlar', ['Anjina · kontrolsüz kalp yetmezliği', 'Önemli akciğer hastalığı', 'Kemik kırığı · ağır osteoporoz · gebelik', 'Glokom · retina dekolmanı'], { dolgu: 'warn-soft', renk: 'warn' }).s;
-      }
-    }))
+    okuma: (p) => EKT_KH[p.o].metin
   });
 
-  /* ---------- 8) EKT'de anestezik ilaçlar, izlem ve kalp pili ---------- */
-  const EKT_ILAC = {
-    ind: {
-      ad: 'İndüksiyon (1–5 dk)',
-      bas1: 'Seçilen ajanlar (küçük doz)',
-      s1: ['Metoheksital 0,5–1 mg/kg (en sık)', 'Çok küçük doz nöbeti artırabilir', 'Propofol 1–1,5 mg/kg (yüksek: süre ↓)'],
-      bas2: 'Diğer ajanlar ve eşik',
-      s2: ['Benzodiazepin: eşik ↑, süre ↓', 'Ketamin: süre ↑, halüsinasyon/bulantı', 'Etomidat: derlenmeyi uzatır'],
-      renk: 'basic', dolgu: 'basic-soft',
-      metin: 'Amnezi yalnız NMB verilmesinden nöbet oluşumuna kadar (1–5 dk) gerekir; metoheksital (0,5–1 mg/kg) en sık seçilir, propofol (1–1,5 mg/kg) yüksek dozda nöbet süresini azaltır. [[K7 s. 1172–1173]]'
-    },
-    nmb: {
-      ad: 'NMB ve ventilasyon',
-      bas1: 'Nöromüsküler blokaj',
-      s1: ['Uyarı → nöbet sonu kadar gerekir', 'Süksinilkolin 0,25–0,5 mg/kg en sık', 'Ardışık seanslarda nöbet eşiği ↑'],
-      bas2: 'Hava yolu ve oksijenasyon',
-      s2: ['İşlem öncesi yeterli preoksijenasyon', 'Spontan solunum dönene dek', 'balon veya halka sistemle ventilasyon'],
-      renk: 'clin', dolgu: 'clin-soft',
-      metin: 'Nöromüsküler blokaj için en sık süksinilkolin (0,25–0,5 mg/kg) kullanılır ve spontan solunum dönünceye dek kontrollü maske ventilasyonu sürdürülür. [[K7 s. 1173]]'
-    },
-    uzat: {
-      ad: 'Uzatma ve izlem',
-      bas1: 'Uyaranı artırmadan uzatma',
-      s1: ['Hiperventilasyon (kimi merkezde rutin)', 'Yavaş IV kafein (125–250 mg)'],
-      bas2: 'Standart + nöbet izlemi',
-      s2: ['Standart genel anestezi izlemi', 'İşlenmemiş (ham) EEG kaydı', 'İzole kol: süksinilkolin öncesi turnike'],
-      renk: 'ok', dolgu: 'ok-soft',
-      metin: 'Hiperventilasyon ve yavaş IV kafein (125–250 mg) nöbet süresini uzatabilir; nöbet işlenmemiş EEG ile ya da süksinilkolin öncesi turnikeyle izole edilen kolda izlenebilir. [[K7 s. 1173]]'
-    },
-    hemo: {
-      ad: 'Hemodinami ve pil',
-      bas1: 'Otonom kontrol',
-      s1: ['Parasempatik: atropin · glikopirolat', 'Sempatik: NTG · nifedipin · α/β bloker', 'Yüksek doz esmolol (200 mg) süreyi ↓'],
-      bas2: 'Kalp pili (pacemaker)',
-      s2: ['Kalp pili olan hasta EKT görebilir', 'Gerektiğinde sabit moda geçirmek için', 'mıknatıs hemen hazır bulundurulur'],
-      renk: 'crit', dolgu: 'crit-soft',
-      metin: 'Glikopirolat sekresyon ve bradikardiyi azaltır; nitrogliserin, nifedipin veya α/β blokerler sempatik yanıtı kontrol eder (esmolol 200 mg süreyi azaltabilir), kalp pilinde mıknatıs hazır tutulur. [[K7 s. 1173–1174]]'
-    }
+  /* ---------- 8) EKT: ajanların nöbet süresine etkisi (EEG + izole kol) ---------- */
+  const EKT_AJAN = {
+    meto: { ad: 'Metoheksital', L: 45,
+      metin: 'Yeterli preoksijenasyondan sonra en sık metoheksital (0,5–1 mg/kg) seçilir; çok küçük dozda nöbet etkinliğini artırabilir. Amnezi yalnız NMB’den nöbete kadar (1–5 dk) gerekir; süksinilkolin (0,25–0,5 mg/kg) uyarıdan nöbet sonuna dek gevşeme sağlar ve spontan solunuma dek maske ventilasyonu yapılır. [[K7 s. 1172–1173]]' },
+    prop: { ad: 'Propofol (yüksek doz)', L: 24,
+      metin: 'Propofol (1–1,5 mg/kg) kullanılabilir, ancak daha yüksek dozlar nöbet süresini azaltır. İndüksiyon ajanlarının çoğu antikonvülzan olduğundan küçük doz verilir. [[K7 s. 1172–1173]]' },
+    benzo: { ad: 'Benzodiazepin', L: 21,
+      metin: 'Benzodiazepinler nöbet eşiğini yükseltir ve süreyi kısaltır; ardışık her seansta eşik artışı da sık görülür. [[K7 s. 1173]]' },
+    ket: { ad: 'Ketamin', L: 66,
+      metin: 'Ketamin nöbet süresini uzatır, ancak gecikmiş uyanma, bulantı, ataksi ve uyanma halüsinasyonları nedeniyle genellikle kullanılmaz; etomidat da derlenmeyi uzatır. [[K7 s. 1173]]' },
+    hv: { ad: 'Hiperventilasyon · kafein', L: 62,
+      metin: 'Hiperventilasyon (kimi merkezde rutin) ve yavaş IV kafein (125–250 mg) uyaranı artırmadan nöbeti uzatabilir. Nöbet işlenmemiş EEG’de ya da süksinilkolinden önce turnike şişirilen kolda izlenir. [[K7 s. 1173]]' },
+    esm: { ad: 'Esmolol 200 mg', L: 27,
+      metin: 'Yüksek doz β-bloker (esmolol 200 mg) nöbet süresini azaltabilir. Kalp pili olan hasta EKT görebilir; gerekirse sabit moda geçirmek için mıknatıs hazır tutulur. [[K7 s. 1174]]' }
   };
   VIZ.kl09c_ekt_ilac = (el) => SEKIL.sahne(el, {
-    baslik: 'EKT anestezisinde ilaçlar, izlem ve kalp pili',
-    vb: [640, 205], vbDar: [360, 290],
-    secenek: { id: 'e', ad: 'Alan', liste: Object.keys(EKT_ILAC).map((d) => ({ d, ad: EKT_ILAC[d].ad })) },
+    baslik: 'EKT nöbet süresi: EEG ve izole kol',
+    vb: [640, 300], vbDar: [360, 310], hareket: true, sure: 10,
+    secenek: { id: 'e', ad: 'Ajan', liste: Object.keys(EKT_AJAN).map((d) => ({ d, ad: EKT_AJAN[d].ad })) },
     ciz(S, t, p) {
-      const e = EKT_ILAC[p.e], W = S.w, pad = 12;
-      if (S.dar) {
-        const b1 = kutuBlok(S, pad, 10, W - 2 * pad, e.bas1, e.s1, { dolgu: e.dolgu, renk: e.renk });
-        const y2 = 10 + b1.h + 12;
-        return b1.s + kutuBlok(S, pad, y2, W - 2 * pad, e.bas2, e.s2, { dolgu: 'paper', renk: 'line' }).s;
+      const a = EKT_AJAN[p.e], dar = S.dar, W = S.w, x0 = dar ? 64 : 92, x1 = W - 14, T = 120, U0 = 10;
+      const X = (s) => x0 + (s / T) * (x1 - x0);
+      const yE = 86, yM = 186, hedef = a.L >= 30 && a.L <= 60, rk = hedef ? 'ok' : 'warn';
+      let s = S.kutu(X(U0 + 30), 26, X(U0 + 60) - X(U0 + 30), 206, { r: 4, dolgu: 'ok-soft', renk: 'ok-soft', w: 1 });
+      s += S.t((X(U0 + 30) + X(U0 + 60)) / 2, 20, 'Hedef 30–60 s', { a: 'middle', c: 'b k', renk: 'ok' });
+      s += S.cizgi([ [X(U0), 26], [X(U0), 232] ], { renk: 'accent', w: 2, kesik: true }) + S.t(X(U0) + 4, 246, 'Uyarı', { c: 'k', renk: 'accent' });
+      const eeg = [], emg = [];
+      for (let x = x0; x <= x1; x += 1.5) {
+        const sec = (x - x0) / (x1 - x0) * T, rel = sec - U0;
+        let ye = Math.sin(x * 1.7) * 3 + Math.sin(x * 0.63) * 2, ym = 0;
+        if (rel > 0 && rel < a.L) {
+          const fz = (rel % 2.2) / 2.2;
+          ye = (fz < 0.18 ? -32 * Math.sin(Math.PI * fz / 0.18) : 14 * Math.sin(Math.PI * (fz - 0.18) / 0.82)) * (rel < 3 ? rel / 3 : 1);
+          ym = rel < a.L * 0.3 ? 18 * Math.sin(x * 2.3) : (Math.sin(rel * 1.6) > 0.3 ? 20 * Math.sin(x * 2.1) : 0);
+        } else if (rel >= a.L) ye = Math.sin(x * 1.7) * 0.8;
+        eeg.push([x, yE + ye]); emg.push([x, yM + ym]);
       }
-      const cw = (W - 36) / 2;
-      return kutuBlok(S, pad, 18, cw, e.bas1, e.s1, { dolgu: e.dolgu, renk: e.renk }).s +
-        kutuBlok(S, pad + cw + 12, 18, cw, e.bas2, e.s2, { dolgu: 'paper', renk: 'line' }).s;
+      s += S.cizgi(eeg, { renk: 'basic', w: 1.6 }) + S.cizgi(emg, { renk: 'clin', w: 1.4 });
+      s += S.cizgi([ [X(U0), 136], [X(U0 + a.L), 136] ], { renk: rk, w: 3 });
+      s += S.t(X(U0 + a.L) + 6, 141, `≈${a.L} s`, { c: 'b k', renk: rk });
+      s += S.t(8, yE - 4, ['EEG', '(ham)'], { c: 'b k', lh: 16 }) + S.t(8, yM - 4, dar ? ['İzole', 'kol'] : ['İzole kol', '(turnike)'], { c: 'b k', lh: 16 });
+      const cx = X(Math.min(T, (t / 10) * T));
+      s += S.cizgi([ [cx, 30], [cx, 228] ], { renk: 'muted', w: 1, soluk: true });
+      [0, 30, 60, 90, 120].forEach((v) => { s += S.t(X(v), 272, String(v), { a: 'middle', c: 'k m' }); });
+      s += S.t(x1, dar ? 300 : 294, dar ? 's' : 'saniye (şematik)', { a: 'end', c: 'k m' });
+      return s;
     },
-    metin: (p) => EKT_ILAC[p.e].metin
+    metin: (p) => EKT_AJAN[p.e].metin
   });
 })();

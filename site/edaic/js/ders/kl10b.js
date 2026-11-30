@@ -43,7 +43,7 @@
     baslik: 'Kuadriseps biyopsisinde kas ve deri alanı',
     giris: 'Kas biyopsisinde femoral blok yeterli olabilir, anterolateral deri için ek blok gerekebilir. [[K7 s. 1204]]',
     gorunumler: [{
-      ad: 'Sağ uyluk, önden', resim: 'img/klinik/10b-uyluk.webp', en: 1024, boy: 683,
+      ad: 'Uyluk, önden', resim: 'img/klinik/10b-uyluk.webp', en: 1024, boy: 683,
       noktalar: [
         { x: 251, y: 264, ad: 'Kuadriseps', metin: 'Femoral sinir bloğu kuadriseps kasının biyopsisi için iyi anestezi sağlayabilir. [[K7 s. 1204]]' },
         { x: 669, y: 277, ad: 'Anterolateral deri', metin: 'Uyluğun anterolateral derisini uyuşturmak için lateral femoral kutanöz sinire ayrı enjeksiyon gerekebilir. [[K7 s. 1204]]' },

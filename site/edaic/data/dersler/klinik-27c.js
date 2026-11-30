@@ -51,7 +51,7 @@ SAYFALAR['dersler/klinik/27c'] = {
 <section class="wrap blk ders-sec kl27c-ders" id="kl27c-fark">
 <h2>Genel anestezi sırasında ne hatırlanabilir?</h2>
 <p class="intro">Paralizi sırasında çevresini algılayıp bunu belli edememek, hastaların genel anesteziye ilişkin başlıca korkularındandır. [[K7 s. 2346]]</p>
-<div class="viz"><div class="viz-head"><h3>Hastanın anlatımını anestezi tekniğiyle eşleştirin</h3></div>
+<div class="viz"><div class="viz-head"><h3>İlaç sırası ve volatil sunumu farkındalık penceresini nasıl açar?</h3></div>
 <div data-viz="kl27c_fark"><p><b>Genel anestezi.</b> Genel anestezi sırasında hatırlama bildirildiğinde volatil ajan sunumunu, olası vaporizatör arızasını ve ilaç uygulama kaydını gözden geçirin. [[K7 s. 2347–2348]]</p>
 <p><b>Uyanık paralizisi.</b> Paralizanın indüksiyondan önce verilmiş olması, özellikle etiketleme ve ilaç uygulama hatasını düşündürür. [[K7 s. 2347]]</p>
 <p><b>Sedasyon.</b> Monitörize bakımda sedasyon sırasında algı korunabilir, hastanın beklentisi işlemden önce açıklığa kavuşturulmalıdır. [[K7 s. 2347]]</p></div><p class="viz-cap" aria-live="polite"></p></div>
@@ -103,7 +103,7 @@ SAYFALAR['dersler/klinik/27c'] = {
 <section class="wrap blk ders-sec kl27c-ders" id="kl27c-spinal">
 <h2>Spinal anestezide nabız ve basınç birlikte düşerse</h2>
 <p class="intro">Rutin görünen bir spinal anestezide ani arrest seyrektir, ancak arrest öncesindeki ilerleyici bradikardi ve hipotansiyon müdahale fırsatı sunar. [[K7 s. 2350]]</p>
-<div class="viz"><div class="viz-head"><h3>İlk uyarıdan arreste kadar yaklaşımı izleyin</h3></div>
+<div class="viz"><div class="viz-head"><h3>T4’e ulaşan blokta kalp hızı ve basınç birlikte düşer</h3></div>
 <div data-viz="kl27c_spinal"><p><b>Erken uyarı.</b> Kalp hızıyla birlikte basıncın da giderek düşmesi arrest öncesinde tarif edilen seyirdir. [[K7 s. 2350]]</p>
 <p><b>Bradikardi.</b> Erken atropin, giderek ağırlaşan bradikardi döngüsünü kesebilir. [[K7 s. 2350]]</p>
 <p><b>Hipotansiyon.</b> Kitap hipotansiyon için efedrin, epinefrin veya diğer vazoaktif ilaçların kademeli dozlarını tarif eder. [[K7 s. 2350]]</p>
@@ -117,7 +117,7 @@ SAYFALAR['dersler/klinik/27c'] = {
 <section class="wrap blk ders-sec kl27c-ders" id="kl27c-isitme">
 <h2>Ameliyattan sonra işitme azalırsa</h2>
 <p class="intro">Perioperatif işitme kaybı çoğunlukla geçicidir ve fark edilmeyebilir. [[K7 s. 2351]]</p>
-<div class="viz"><div class="viz-head"><h3>Anestezi öyküsüne göre olası yolu seçin</h3></div>
+<div class="viz"><div class="viz-head"><h3>Dural delikten iç kulağa: öyküye göre olası yol</h3></div>
 <div data-viz="kl27c_isitme"><p><b>Dural ponksiyon.</b> Dural ponksiyondan sonra düşük frekansta işitme kaybı sürüyorsa epidural kan yaması yakınmayı giderebilir. [[K7 s. 2351]]</p>
 <p><b>Genel anestezi.</b> Barotravma ve vasküler hasarın yanında aminoglikozid veya kıvrım diüretiği gibi ilaçlarla karşılaşmayı araştırın. [[K7 s. 2351]]</p></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Dural ponksiyon sonrası düşük frekanslarda işitme kaybının sıklığı %50’ye ulaşabilir. [[K7 s. 2351]] Olası neden beyin omurilik sıvısı (BOS) kaçağıdır ve yakınma sürerse epidural kan yamasıyla rahatlama sağlanabilir. [[K7 s. 2351]]</p>
@@ -126,7 +126,7 @@ SAYFALAR['dersler/klinik/27c'] = {
 <section class="wrap blk ders-sec kl27c-ders" id="kl27c-tip">
 <h2>Aşırı duyarlılıkta hangi bağışıklık yolu etkin?</h2>
 <p class="intro">Aşırı duyarlılık, daha önce duyarlanmış kişide antijenle karşılaşmaya verilen abartılı bağışıklık yanıtıdır. [[K7 s. 2351]]</p>
-<div class="viz"><div class="viz-head"><h3>Dört tip reaksiyonda hedefi ve efektörü eşleştirin</h3></div>
+<div class="viz"><div class="viz-head"><h3>Dört tip reaksiyonun hücre düzeyindeki mekanizması</h3></div>
 <div data-viz="kl27c_tip"><p><b>Tip I.</b> Ani ürtikerde antijen, mast hücresi üzerindeki komşu IgE moleküllerini birleştirerek mediyatör salınımını tetikleyebilir. [[K7 s. 2351–2353]]</p>
 <p><b>Tip II.</b> Hemolitik transfüzyon reaksiyonu hücre yüzeyini hedefleyen sitotoksik reaksiyona örnektir. [[K7 s. 2351]]</p>
 <p><b>Tip III.</b> Serum hastalığında olduğu gibi çöken immün kompleksler, kompleman ve nötrofiller aracılığıyla dokuyu zedeleyebilir. [[K7 s. 2351–2352]]</p>
@@ -146,7 +146,7 @@ SAYFALAR['dersler/klinik/27c'] = {
 <section class="wrap blk ders-sec kl27c-ders" id="kl27c-odem">
 <h2>Ürtiker ve anjiyoödemde hava yolu kararı</h2>
 <p class="intro">Farenks veya larenks mukozasını tutan anjiyoödem hava yolunu hızla daraltabilir ve acilde anestezi ekibinden yardım istenmesinin sık nedenlerindendir. [[K7 s. 2355]]</p>
-<div class="viz"><div class="viz-head"><h3>Hava yolunu değerlendirdikten sonra mekanizmayı seçin</h3></div>
+<div class="viz"><div class="viz-head"><h3>Hava yolundan sonra: kinin mi, mast hücresi mi? (Şekil 54–8)</h3></div>
 <div data-viz="kl27c_odem"><p><b>Mast hücresi bulguları.</b> Hava yolunu gerekiyorsa güvenceye alın ve mast hücresi bulgularında olası uyaranı uzaklaştırarak epinefrin ve sıvı desteğini değerlendirin. [[K7 s. 2356]]</p>
 <p><b>C1-INH eksikliği.</b> Yetersiz C1 inhibitörü düşünüldüğünde C1-INH replasmanı, bradikinin reseptörü veya kallikreine yönelik seçenekler öne çıkar. [[K7 s. 2355–2356]]</p>
 <p><b>ACE inhibitörü / ARB.</b> ACE inhibitörü veya anjiyotensin reseptör blokeri (ARB) ile ilişkili atakta sorumlu ilaç kesilir ve hava yolu gereksinimine göre yönetilir. [[K7 s. 2356]]</p></div><p class="viz-cap" aria-live="polite"></p></div>
@@ -162,7 +162,7 @@ SAYFALAR['dersler/klinik/27c'] = {
 <section class="wrap blk ders-sec kl27c-ders" id="kl27c-ana">
 <h2>Anafilaksi nasıl tanınır ve tedavi edilir?</h2>
 <p class="intro">Duyarlanmış kişide özgül antijenle karşılaştıktan dakikalar sonra akut solunum sıkıntısı, dolaşım şoku veya her ikisi birden gelişebilir. [[K7 s. 2356]]</p>
-<div class="viz"><div class="viz-head"><h3>Solunum ve dolaşım bulgularını mekanizmasına bağlayın</h3></div>
+<div class="viz"><div class="viz-head"><h3>Mediyatörler hava yolunu ve damarı nasıl daraltır, genişletir?</h3></div>
 <div data-viz="kl27c_ana"><p><b>Üst hava yolu.</b> Üst hava yolunda ödem asfiksiye kadar ilerleyebilir. [[K7 s. 2356–2357]]</p>
 <p><b>Alt hava yolu.</b> H1 reseptörü aracılı kasılma ve mukozal ödem hava geçişini sınırlar. [[K7 s. 2357]]</p>
 <p><b>Dolaşım.</b> Arteriyel hipoksemi koroner hipoperfüzyona eşlik ederse iskemi ve aritmi gelişebilir. [[K7 s. 2357]]</p></div><p class="viz-cap" aria-live="polite"></p></div>
@@ -179,7 +179,7 @@ SAYFALAR['dersler/klinik/27c'] = {
 <h3>IgE olmadan aynı tablo nasıl gelişir?</h3>
 <p>Kitap, IgE-antijen etkileşimi olmadan benzer bulgularla seyreden reaksiyonları <i>anafilaktoid</i> olarak adlandırır. [[K7 s. 2351]] Komplemanın doğrudan veya IgG aracılığıyla etkinleşmesi benzer mediyatörlerin salınmasına yol açabilir. [[K7 s. 2351]] İlaç mast hücresinden doğrudan histamin de salabilir, yüksek doz morfin sülfat sonrası ürtiker buna örnektir. [[K7 s. 2357]] İki tablo klinikte genellikle ayırt edilemez ve ikisi de yaşamı tehdit eder. [[K7 s. 2357–2358]]</p>
 <h3>K7’de akut tedavi · Tablo 54–8</h3>
-<div class="viz"><div class="viz-head"><h3>K7’nin akut müdahale basamaklarını izleyin</h3></div>
+<div class="viz"><div class="viz-head"><h3>Akut tedavi basamakları ve kullanılan donanım</h3></div>
 <div data-viz="kl27c_tedavi"><p><b>Maruziyet.</b> Serum triptazı tanıyı destekler, tedavi reaksiyonun şiddetine göre hemen başlatılır. [[K7 s. 2358]]</p>
 <p><b>Epinefrin.</b> Kitap doz ve uygulama yolu seçimini reaksiyonun şiddetine bağlar, erişkinde epinefrin infüzyonu gerekebilir. [[K7 s. 2358–2359]]</p>
 <p><b>Destek.</b> Kitabın akut tedavi tablosunda hava yolunun değerlendirilmesiyle birlikte intravenöz sıvı bolusu yer alır. [[K7 s. 2358]]</p>
@@ -195,7 +195,7 @@ SAYFALAR['dersler/klinik/27c'] = {
 <section class="wrap blk ders-sec kl27c-ders" id="kl27c-tetik">
 <h2>Maruziyet öyküsü hangi tetikleyiciyi düşündürür?</h2>
 <p class="intro">Anesteziklere bağlı gerçek anafilaksi seyrektir ve kitap anafilaktoid reaksiyonların daha sık olduğunu belirtir. [[K7 s. 2359]]</p>
-<div class="viz"><div class="viz-head"><h3>İlaç ve malzeme öyküsünden olası nedeni seçin</h3></div>
+<div class="viz"><div class="viz-head"><h3>Tetikleyicilerin payı, sıklığı ve başlangıç zamanı</h3></div>
 <div data-viz="kl27c_tetik"><p><b>Kas gevşetici.</b> Kas gevşeticiyi ilk kez alan kişide bile başka ürünlerdeki amonyum iyonlarıyla duyarlanma olasılığı öne sürülmüştür. [[K7 s. 2359]]</p>
 <p><b>Lateks.</b> İlk lateks temasından bir saatten uzun süre sonra başlayan reaksiyon ilaçlara veya kan ürünlerine yanlış bağlanabilir. [[K7 s. 2360]]</p>
 <p><b>Vankomisin.</b> Vankomisin infüzyonundaki kızarma ve hipotansiyonun yanı sıra gerçek anafilaksi olasılığı da vardır. [[K7 s. 2361]]</p></div><p class="viz-cap" aria-live="polite"></p></div>
