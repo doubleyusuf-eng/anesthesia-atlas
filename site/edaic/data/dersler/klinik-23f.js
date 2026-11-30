@@ -43,7 +43,7 @@ const KL23F_YOLLAR = {
     {ad:'Ayak ve ayak bileği', yol:['Ayak veya ayak bileği cerrahisi','Popliteal siyatik blok','Medial alan için safen blok'], metin:'Popliteal blok ayak ve ayak bileği cerrahisinde geniş kapsama sağlar. [[K7 s. 1932]] Diz altında tam anestezi için siyatik bloğa safen ya da femoral blok eklenebilir. [[K7 s. 1932]]'}
   ],
   subgluteal: [
-    {ad:'Kemik penceresi', yol:['Sims pozisyonu veya yüzüstü','Prob transvers, iki kemik arasında','İki kemik aynı kesitte'], metin:'Geniş konveks prob iskial tüberozite ile büyük trokanter arasındaki orta noktaya yerleştirilir. [[K7 s. 1930]] Çok zayıf hastada lineer prob yeterli olabilir. [[K7 s. 1930]]'},
+    {ad:'Kemik penceresi', yol:['Sims pozisyonu veya yüzüstü','Prob transvers, iki kemik arasında','İki kemik aynı kesitte'], metin:'Hasta Sims pozisyonunda veya yüzüstüdür. Geniş konveks prob iskial tüberozite ile büyük trokanter arasındaki orta noktaya transvers yerleştirilir; iki kemik aynı kesitte görülmelidir. [[K7 s. 1930]] Çok zayıf hastada lineer prob yeterli olabilir. [[K7 s. 1930]]'},
     {ad:'Sinir kesiti', yol:['Gluteal kaslar','Derin fasya altında üçgen sinir','Kuadratus femoris'], metin:'Gluteal kasların derin sınırını çizen fasyayı izleyin. [[K7 s. 1930]] Siyatik sinir iki kemik arasında yaklaşık ortada, fasyanın hemen altında ve kuadratus femorisin yüzeyinde görülür. [[K7 s. 1930]]'},
     {ad:'İğne ve yayılım', yol:['Büyük trokanter tarafı','Gluteus maksimus altında iğne ucu','Sinir çevresinde yayılım'], metin:'İğne probun hemen lateralinden ultrason düzleminde ilerletilir. [[K7 s. 1932]] Uç gluteus maksimusun derininde, sinirin yanında görülünce lokal anesteziğin sinir çevresine yayılımı izlenir. [[K7 s. 1932]]'}
   ],
@@ -53,30 +53,41 @@ const KL23F_YOLLAR = {
     {ad:'Kılıf içi', yol:['Subparanöral enjeksiyon','Daha hızlı başlangıç, azalan hacim','Fasikül içine girmekten kaçın'], metin:'Paranöral kılıf içine enjeksiyon cerrahi blok başlangıcını hızlandırır ve gereken hacmi azaltır. [[K7 s. 1935]] İntrafasiküler enjeksiyon ise geri dönüşsüz akson hasarı oluşturabilir. [[K7 s. 1935]]'}
   ],
   bilek: [
-    {ad:'Derin peroneal', yol:['Birinci dorsal parmak aralığı','Dorsalis pedis nabzının laterali','Kemik teması → geri çekerken 5 mL'], metin:'Ekstansör hallusis longus ile ekstansör digitorum longus tendonları arasındaki olukta dorsalis pedis nabzı sıklıkla alınır. [[K7 s. 1939]] Kısa, ince iğneyle nabzın hemen lateralinden cilde dik girilir; kemiğe değdikten sonra geri çekilirken 5 mL lokal anestezik verilir. [[K7 s. 1939]]'},
-    {ad:'Yüzeyel peroneal', yol:['Ayak sırtı ve parmaklar','Aynı girişten lateral malleole','Deri altına 5 mL'], metin:'Öndeki aynı giriş noktasından lateral malleole doğru deri altına 5 mL lokal anestezik verilerek kabarıklık oluşturulur. [[K7 s. 1939]]'},
-    {ad:'Safen', yol:['Anteromedial ayak','Aynı girişten medial malleole','Mediale infiltrasyon · 5 mL'], metin:'İğne geri çekilip aynı giriş yerinden mediale yönlendirilir ve medial malleole doğru 5 mL lokal anestezik verilir. [[K7 s. 1939]]'},
-    {ad:'Tibial', yol:['Plantar ve kalkaneal dallar','Medial malleol arkasında nabız','Fleksör retinakulum altına 5 mL'], metin:'Medial malleol arkasında posterior tibial arter nabzı bulunur. [[K7 s. 1939]] Kısa, ince iğneyle arterin hemen arkasından girilir ve fleksör retinakulumun derinindeki aralığa 5 mL verilir. [[K7 s. 1939]]'},
-    {ad:'Sural', yol:['Sural sinir','Lateral malleolün arkası','Deri altına 5 mL'], metin:'Lateral malleolün arkasında deri altına 5 mL lokal anestezik infiltre edilir. [[K7 s. 1939]]'}
+    {ad:'Derin peroneal', yol:['Birinci dorsal parmak aralığı','Dorsalis pedis nabzının laterali','Kemik teması → geri çekerken 5 mL'], metin:'Ekstansör hallusis longus ile ekstansör digitorum longus tendonları arasındaki olukta dorsalis pedis nabzı sıklıkla alınır. [[K7 s. 1939]] Kısa, ince iğneyle nabzın hemen lateralinden cilde dik girilir; kemiğe değdikten sonra geri çekilirken 5 mL lokal anestezik verilir. [[K7 s. 1939]] Sinir ilk dorsal parmak aralığının duyusunu ve parmak ekstansörlerinin motor işlevini taşır. [[K7 s. 1936]]'},
+    {ad:'Yüzeyel peroneal', yol:['Ayak sırtı ve parmaklar','Aynı girişten lateral malleole','Deri altına 5 mL'], metin:'Öndeki aynı giriş noktasından lateral malleole doğru deri altına 5 mL lokal anestezik verilerek kabarıklık oluşturulur. [[K7 s. 1939]] Ayak ve parmak sırtının (ilk aralık dışında) duyusunu taşır. [[K7 s. 1936]]'},
+    {ad:'Safen', yol:['Anteromedial ayak','Aynı girişten medial malleole','Mediale infiltrasyon · 5 mL'], metin:'İğne geri çekilip aynı giriş yerinden mediale yönlendirilir ve medial malleole doğru 5 mL lokal anestezik verilir. [[K7 s. 1939]] Anteromedial ayak duyusunu taşır. [[K7 s. 1936]]'},
+    {ad:'Tibial', yol:['Plantar ve kalkaneal dallar','Medial malleol arkasında nabız','Fleksör retinakulum altına 5 mL'], metin:'Medial malleol arkasında posterior tibial arter nabzı bulunur. [[K7 s. 1939]] Kısa, ince iğneyle arterin hemen arkasından girilir ve fleksör retinakulumun derinindeki aralığa 5 mL verilir. [[K7 s. 1939]] Topuk, medial ve kısmen lateral taban ile parmak uçlarının duyusunu taşır. [[K7 s. 1936]]'},
+    {ad:'Sural', yol:['Sural sinir','Lateral malleolün arkası','Deri altına 5 mL'], metin:'Lateral malleolün arkasında deri altına 5 mL lokal anestezik infiltre edilir. [[K7 s. 1939]] Lateral ayağın duyusunu taşır. [[K7 s. 1936]]'}
   ],
   peng: [
-    {ad:'Hedef', yol:['Femoral ve obturator sinir','Ön kapsüle giden eklem dalları','Kalça analjezisi'], metin:'Perikapsüler sinir grubu (PENG) bloğu, femoral ve obturator sinirlerin ön kalça kapsülüne ulaşan artiküler dallarını bir fasyal düzlemde hedefler. [[K7 s. 1939]]'},
+    {ad:'Hedef', yol:['Femoral ve obturator sinir','Ön kapsüle giden eklem dalları','Kalça analjezisi'], metin:'Perikapsüler sinir grubu (PENG) bloğu, femoral ve obturator sinirlerin ön kalça kapsülüne ulaşan artiküler dallarını bir fasyal düzlemde hedefler. [[K7 s. 1939]] Amaç, motor bloksuz kalça analjezisidir. [[K7 s. 1939–1940]]'},
     {ad:'Kanıt', yol:['Kitabın yazıldığı dönemde','Olgu serileri ve süren çalışmalar','Motor işlevi koruma olasılığı'], metin:'Kitabın yazıldığı dönemde kullanımını destekleyen veriler olgu serileriyle sınırlıydı ve klinik araştırmalar sürüyordu. [[K7 s. 1940]]'}
   ]
 };
 
 const KL23F_RESIMLER = {
   yan: {ad:'Yan yatış', resim:'img/klinik/23f-parasakral.webp', boy:577, noktalar:[
-    {x:484,y:163,ad:'Üstteki kalça',metin:'Ameliyat edilecek taraf üstte kalır; parasakral girişin kemik işaretleri bu tarafta belirlenir. [[K7 s. 1929–1930]]'},
-    {x:701,y:205,ad:'Üstteki alt ekstremite',metin:'Stimülasyonla aranan son nokta, işlem tarafında bacakta veya ayakta alınan motor yanıttır. [[K7 s. 1930]]'}
+    {x:520,y:130,ad:'Üstteki kalça',metin:'Ameliyat edilecek taraf üstte kalır; parasakral girişin kemik işaretleri bu tarafta belirlenir. [[K7 s. 1929–1930]]'},
+    {x:701,y:205,ad:'Üstteki alt ekstremite',metin:'Stimülasyonla aranan son nokta, işlem tarafında bacakta veya ayakta alınan motor yanıttır. [[K7 s. 1930]]'},
+    {x:428,y:176,ad:'SIPS bölgesi (yaklaşık)',metin:'Spina iliaka posterior superior, ameliyat tarafındaki dikey yüzey çizgisinin üst ucudur. [[K7 s. 1929–1930]]'},
+    {x:476,y:188,ad:'Giriş bölgesi (yaklaşık)',metin:'Uzun stimülasyon iğnesi çizgi üzerinde SIPS’nin 6 cm inferiorundan, parasagittal düzlemde girer. [[K7 s. 1930]]'},
+    {x:540,y:206,ad:'İskial tüberozite bölgesi (yaklaşık)',metin:'Dikey çizginin alt ucudur; çizgi SIPS ile iskial tüberoziteyi birleştirir. [[K7 s. 1929–1930]]'}
   ]},
   prob: {ad:'Diz arkası', resim:'img/klinik/23f-popliteal.webp', boy:1536, noktalar:[
     {x:487,y:684,ad:'Lineer prob',metin:'Yüksek frekanslı lineer prob diz arkasına transvers yerleştirildiğinde fossadaki damarlar ve sinir ya da dalları enine kesitte aranır. [[K7 s. 1933]]'},
-    {x:472,y:830,ad:'Diz fleksiyon çizgisi',metin:'Fleksiyon çizgisinin proksimalinde arter semitendinozus tendonunun hemen lateralinde, ven ise arterin lateralinde yer alır. [[K7 s. 1932]]'}
+    {x:472,y:830,ad:'Diz fleksiyon çizgisi',metin:'Fleksiyon çizgisinin proksimalinde arter semitendinozus tendonunun hemen lateralinde, ven ise arterin lateralinde yer alır. [[K7 s. 1932]]'},
+    {x:318,y:640,ad:'Biseps femoris tarafı (lateral)',metin:'Üst fossanın lateral sınırı biseps femoris tendonudur; sinir sıklıkla bu kasın medial kenarına komşudur. [[K7 s. 1932–1933]]'},
+    {x:652,y:640,ad:'Semitendinozus/semimembranozus tarafı (medial)',metin:'Medial sınırı bu iki tendon oluşturur; arter semitendinozusun hemen lateralindedir. [[K7 s. 1932]]'},
+    {x:326,y:716,ad:'İğne girişi',metin:'İğne probun lateralinden, biseps femorisi geçerek ultrason düzleminde ilerletilir. [[K7 s. 1935]]'},
+    {x:336,y:905,ad:'Fibula başı bölgesi',metin:'Ortak peroneal sinir fossayı fibula başı ile boynu arasından terk eder. [[K7 s. 1932]]'},
+    {x:470,y:1150,ad:'Gastroknemius',metin:'Tibial sinir gastroknemiusun arkasında derine ilerler. [[K7 s. 1932]]'}
   ]},
   ayak: {ad:'Ayak sırtı', resim:'img/klinik/23f-bilek.webp', boy:1536, noktalar:[
     {x:673,y:364,ad:'Medial malleol',metin:'Bu kemik çıkıntının hemen önünde safen sinir aranır; arkasında posterior tibial arterin nabzı tibial sinir için kılavuzdur. [[K7 s. 1936–1939]]'},
     {x:333,y:459,ad:'Lateral malleol',metin:'Öndeki giriş yerinden bu çıkıntıya doğru deri altı infiltrasyonu yüzeyel peroneal siniri, çıkıntının arkasındaki enjeksiyon ise sural siniri hedefler. [[K7 s. 1939]]'},
+    {x:505,y:470,ad:'Ön ortak giriş (EHL–EDL oluğu)',metin:'Dorsalis pedis nabzının hemen lateralinden cilde dik girilir; kemiğe değince geri çekilirken 5 mL verilir. Aynı girişten lateral ve mediale deri altı infiltrasyon yapılır. [[K7 s. 1939]]'},
+    {x:622,y:405,ad:'Medial malleol önü',metin:'Safen sinirin en tutarlı yeri; öndeki girişten mediale 5 mL infiltre edilir. [[K7 s. 1936–1939]]'},
+    {x:430,y:800,ad:'Ayak sırtı',metin:'İlk parmak aralığı dışında ayak ve parmak sırtının duyusu yüzeyel peroneal sinire aittir. [[K7 s. 1936]]'},
     {x:596,y:1234,ad:'Birinci dorsal parmak aralığı',metin:'Başparmakla ikinci parmak arasındaki dorsal aralığın duyusunu derin peroneal sinir taşır; ayak sırtının geri kalan peroneal duyu alanı yüzeyel dala aittir. [[K7 s. 1936]]'}
   ]}
 };
@@ -100,7 +111,7 @@ SAYFALAR['dersler/klinik/23f'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL23F_NAV.map(([id,ad],i)=>`<button type="button" data-scroll="kl23f-${id}"><span>${i+1}</span>${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl23f-duzey"><h2>Siyatik blok hangi alanı kapsar?</h2>
 <p class="intro">Arka diz, bacak, ayak bileği ve ayağın duyusunu büyük ölçüde siyatik sinir taşır; medial bacak ve medial ayak bileği safen sinire aittir. [[K7 s. 1928]]</p>
-${kl23fYol('duzey','Cerrahi alanı seçin')}
+${kl23fYol('duzey','Siyatik sinirin seyri: cerrahi alana göre blok düzeyi')}
 <p>Siyatik sinir lumbosakral trunkustan köken alır ve L4–L5 ile S1–S3 köklerinin liflerini içerir. [[K7 s. 1928]] Büyük siyatik foramenden pelvisi terk eder, uyluğun arkasında ilerler ve popliteal bölgede tibial sinir ile ortak peroneal sinire ayrılır. [[K7 s. 1928]]</p>
 <p>Siyatik sinir hamstring kaslarını ve dizin distalindeki bütün kasları innerve eder. [[K7 s. 1928–1929]] Seyri boyunca farklı düzeylerde bloke edilebilir; arka uyluk, diz, bacak ve ayak cerrahisi başlıca kullanım alanlarıdır. [[K7 s. 1929]]</p>
 <p><a href="#/dersler/anatomi/04e">Sakral pleksus ve siyatik sinirin anatomisi</a></p><p>Arka uyluğun deri duyusu ayrıca değerlendirilmelidir: posterior femoral kutanöz sinirin bloğa katılması seçilen yaklaşıma bağlıdır. [[K7 s. 1929]] Medial bacak derisi ve ayak bileği eklem kapsülünün tam anestezisi için <a href="#/dersler/klinik/23e">safen blok</a> gerekebilir. [[K7 s. 1932]]</p></section>
@@ -110,6 +121,7 @@ ${kl23fResim('yan','Ameliyat tarafını bulun','Hasta, ameliyat edilecek taraf �
 <ol class="iskelet"><li><b>Yüzey işaretleri.</b> Spina iliaka posterior superior ile iskial tüberoziteyi birleştiren dikey çizgiyi belirleyin. [[K7 s. 1929–1930]]</li>
 <li><b>Giriş.</b> Bu çizgi üzerinde spina iliaka posterior superiorun 6 cm inferiorundan uzun bir stimülasyon iğnesiyle girilir. [[K7 s. 1930]] İğne parasagittal düzlemde, vücut eksenine dik yönlendirilir. [[K7 s. 1930]]</li>
 <li><b>Son nokta.</b> Bacakta veya ayakta motor yanıt alınana kadar ilerlenir; bu yanıt genellikle yaklaşık 7 cm derinlikte görülür. [[K7 s. 1930]]</li></ol>
+${kl23fSekil('parasakral','Yüzey çizgisi, 6 cm giriş ve ≈7 cm derinlik','SIPS ile iskial tüberozite arasındaki çizgiden giriş noktasına ve iğne derinliğine geçin. [[K7 s. 1929–1930]]')}
 <details class="kl23f-okuma"><summary>Altı ve yedi santimetre hangi iki ayrı ölçümü anlatır?</summary><p>İlk ölçüm cilt üzerinde, spina iliaka posterior superiordan iskial tüberozite yönüne yapılır ve giriş noktasını belirler. [[K7 s. 1929–1930]] İkinci ölçüm, bacak ya da ayakta yanıtın genellikle alındığı yaklaşık iğne derinliğidir. [[K7 s. 1930]]</p></details>
 <p class="note"><b>Güvenlik.</b> Pelvik organ yaralanması olasılığı nedeniyle iğne ilerletilirken özellikle dikkat gerekir. [[K7 s. 1930]]</p></section>
 <section class="wrap blk ders-sec" id="kl23f-subgluteal"><h2>Subgluteal blok: iki kemiği aynı kesitte bulun</h2>
@@ -139,7 +151,7 @@ ${kl23fResim('ayak','Ayak sırtında yüzey işaretleri','Medial malleol önü i
 <article><h3>Yüzeyel peroneal</h3><p>Ortak peroneal sinirin bu dalı lateral kompartımanda ilerlerken ayağı eversiyona getiren kaslara motor dallar verir. [[K7 s. 1936]] Ayak bileğinde ekstansör digitorum longus ve ekstansör retinakulumun yüzeyindedir; ilk parmak aralığı dışında ayak ve parmak sırtının duyusunu taşır. [[K7 s. 1936]]</p></article>
 <article><h3>Tibial</h3><p>Soleusun derin yüzünde ilerleyip medial malleol arkasından ayağa girer ve kalkaneal, lateral plantar ve medial plantar dallarına ayrılır. [[K7 s. 1936]] Medial malleol düzeyinde posterior tibial arterin arkasındadır; topuk, medial taban, lateral tabanın bir kısmı ve parmak uçlarının duyusunu taşır. [[K7 s. 1936]]</p></article>
 <article><h3>Sural</h3><p>Tibial sinirin dalıdır; ayağa Aşil tendonu ile lateral malleol arasından girer ve lateral ayağın duyusunu taşır. [[K7 s. 1936]] Yüzey işareti lateral malleolün arka tarafıdır. [[K7 s. 1939]]</p></article></div>
-${kl23fYol('bilek','Siniri seçin ve giriş yolunu izleyin')}
+${kl23fYol('bilek','Ayak bileği kesiti: siniri seçin, giriş yolunu izleyin')}
 <p><a href="#/dersler/anatomi/04f">Popliteal fossa ve ayak sinirlerinin anatomisi</a></p><p>Tüm ayağı uyuşturmak için beş sinirin de bloke edilmesi gerekir; çoğu girişimin cerrahi alanı daha sınırlıdır. [[K7 s. 1938]] Ön taraftaki ortak girişten iğneyi yeniden yönlendirmek cilt ponksiyonu sayısını azaltır. [[K7 s. 1938–1939]]</p>
 <details class="kl23f-okuma"><summary>Aynı kemik işareti nasıl iki farklı sinire götürür?</summary><p>Medial malleolün önüne yönelen infiltrasyon safen siniri hedefler. [[K7 s. 1936–1939]] Medial malleolün arkasına geçildiğinde ise yol gösterici işaret arter nabzıdır; tibial sinir için ilaç fleksör retinakulumun derinine bırakılır. [[K7 s. 1939]]</p></details>
 <p><b>Hasta konforu.</b> Beş ayrı enjeksiyon rahatsızlık verebildiğinden işlem öncesi yeterli sedasyon ve analjezi özellikle önemlidir. [[K7 s. 1936]] <b>İskemi.</b> Aşırı enjeksiyon hacminden ve epinefrin gibi vazokonstriktörlerden kaçınılır. [[K7 s. 1936]]</p>

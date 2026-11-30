@@ -106,8 +106,19 @@ const KL08A_RESIMLER = {
     [421,507,'Doppler probu','Sağ atriyum üzerinde, genellikle üçüncü ile altıncı kaburga arasından alınan düzenli akım sesini aralıklı uğultunun kesmesi hava girişini düşündürür. [[K7 s. 1120]]']
   ]
 };
+const KL08A_DIP = {
+  basinc:'Kesit ve SKA eğrisi şematiktir; eşikler 15 ve 30 mmHg. [[K7 s. 1108]]',
+  tedavi:'Hacim çubuğu ve basınç göstergesi şematiktir; doz ve hedefler kitaptandır. [[K7 s. 1109–1110]]',
+  kitle:'Orta hat sagital kesit, şematik. [[K7 s. 1111]]',
+  induksiyon:'Basınç değerleri şematiktir; SPB = OAB − İKB. [[K7 s. 1113–1114]]',
+  uyanma:'Uçucu ajan eğrisi şematiktir; eşik 0,2 MAK. [[K7 s. 1115]]',
+  hava:'Dolaşım şeması; kabarcık boyutları şematiktir. [[K7 s. 1118–1120]]',
+  kateter:'Kateter ucunu kaydırın; P dalgası biçimleri şematiktir. [[K7 s. 1119]]',
+  mudahale:'Kitaptaki dokuz adımlık tedavi sırası karar noktalarıyla gösterilmiştir. [[K7 s. 1120–1121]]',
+  stereo:'Zaman ekseni şematiktir. [[K7 s. 1121–1122]]'
+};
 function kl08aSekil(ad, baslik) {
-  return '<div class="viz"><div class="viz-head"><h3>'+baslik+'</h3></div><div data-viz="kl08a_'+ad+'">'+(KL08A_SEMALAR[ad] || KL08A_RESIMLER[ad]).map(row=>'<p><b>'+(KL08A_SEMALAR[ad] ? row[0] : row[2])+'.</b> '+row[3]+'</p>').join('')+'</div><p class="viz-cap" aria-live="polite"></p></div>';
+  return '<div class="viz"><div class="viz-head"><h3>'+baslik+'</h3></div><div data-viz="kl08a_'+ad+'">'+(KL08A_SEMALAR[ad] || KL08A_RESIMLER[ad]).map(row=>'<p><b>'+(KL08A_SEMALAR[ad] ? row[0] : row[2])+'.</b> '+row[3]+'</p>').join('')+'</div><p class="viz-cap" aria-live="polite"></p>'+(KL08A_DIP[ad] ? '<p class="viz-foot">'+KL08A_DIP[ad]+'</p>' : '')+'</div>';
 }
 SAYFALAR['dersler/klinik/08a'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 8 · Ders 08a',
@@ -205,7 +216,7 @@ ${kl08aSekil('hava','Havanın dolaşımda izlediği yolu seçin')}
 
 <section class="wrap blk ders-sec" id="kl08a-kateter"><h2>Havayı erken saptamak ve kateterin yerini doğrulamak</h2>
 <p class="intro">Küçük hava girişinin saptanması, daha fazla hava girmeden cerrahın kaynağı kapatmasına fırsat verir. [[K7 s. 1119]]</p>
-${kl08aSekil('kateter','Çok delikli kateter ve kavoatriyal bileşke')}
+${kl08aSekil('kateter','Kateter ucunu bileşkeye getirin')}
 <p>Önceden yerleştirilen çok delikli kateterin superior vena kava ile sağ atriyum bileşkesinde bulunması en iyi hava aspirasyonunu sağlar. [[K7 s. 1107]] Aspirasyonun klinik sonucu iyileştirdiğine ilişkin kanıt sınırlıdır, oturur kraniyotomide sağ atriyal kateteri zorunlu görenler azınlıktadır. [[K7 s. 1119]]</p>
 <p>Konum radyografi, intravasküler elektrokardiyografi (EKG) veya transözofageal ekokardiyografiyle (TEE) doğrulanabilir, yazarlar en kolay yöntemin TEE olduğunu belirtir. [[K7 s. 1119]] Salin dolu kateter EKG’de V derivasyonu olarak kullanıldığında en belirgin bifazik P dalgası kavoatriyal bileşkeyi gösterir. [[K7 s. 1119]] Kateter kalp içine ilerlerse P dalgası tek yönlü olur. [[K7 s. 1119]] Basınç transdüseri çok ileride sağ ventrikül veya pulmoner arter dalgasını gösterebilir, ancak basınç trasesi bileşkenin yerini belirleyemez. [[K7 s. 1119]]</p>
 <h3>Monitör neyi, ne zaman gösterir?</h3>

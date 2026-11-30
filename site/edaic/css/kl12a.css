@@ -6,7 +6,6 @@
 [id^="kl12a-"] .viz details { margin-block-start: .75rem; }
 [id^="kl12a-"] .viz summary { cursor: pointer; }
 [id^="kl12a-"] .sk .seg { flex-wrap: wrap; }
-[id^="kl12a-"] .sk-svg text { font-size: 16px; }
 @media (max-width: 640px) {
   [id^="kl12a-"] .sk-cz-p text { font-size: 40px !important; }
   [id^="kl12a-"] .sk-cz-p circle { r: 27px; }

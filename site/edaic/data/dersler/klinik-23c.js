@@ -30,45 +30,48 @@ VERI.sorular['kl23c-3'] = {
   ]
 };
 
-// Her seçenek görseldeki yolun iki durağını ve kaynaklı açıklamasını birlikte taşır.
+// Her seçenek şekildeki bir görünümün adını ve kaynaklı açıklamasını taşır (site/js/ders/kl23c.js).
 const KL23C_YOLLAR = {
   omuz: [
-    {ad:'Önden', yol:['Üst trunkus','Omohiyoidin derini'], metin:'Ultrasonla önden bakıldığında sinir, omohiyoid kasının derininde bulunabilir. [[K7 s. 1893]]'},
-    {ad:'Arkadan', yol:['Supraskapüler çentik','Supraspinöz fossa'], metin:'Siniri arkadan görmek için çentiği geçtikten sonra girdiği supraspinöz fossaya bakılır. [[K7 s. 1892–1893]]'}
+    {ad:'Önden', metin:'Ultrasonla önden bakıldığında sinir, omohiyoid kasının derininde bulunabilir. [[K7 s. 1893]]'},
+    {ad:'Arkadan', metin:'Siniri arkadan görmek için çentiği geçtikten sonra girdiği supraspinöz fossaya bakılır. [[K7 s. 1892–1893]]'}
   ],
   onkol: [
-    {ad:'Mediyan', yol:['Önkol ortası','İki fleksör arası'], metin:'Önkolun herhangi bir düzeyinden ulaşılabilse de sinir en kolay önkol ortasında, yüzeyel ve derin parmak fleksörlerinin kas karınları arasında görülür. [[K7 s. 1896]] Tendonla karışırsa probu proksimale kaydırın. [[K7 s. 1896]] Tendon çevre kasa katılırken sinir ayrı bir yapı olarak izlenebilir. [[K7 s. 1896]]'},
-    {ad:'Ulnar', yol:['Distalde ulnar nabız','Proksimale izle'], metin:'Önkolun distal üçte birinde sinir ulnar artere paraleldir ve arter nabzı probu yerleştirmeye yardım eder. [[K7 s. 1899]] Siniri enine kesitte tanıyıp arterle bitişikliğinin sona erdiği yere kadar proksimale izlemek kazara damar içine enjeksiyondan kaçınmaya yardım eder. [[K7 s. 1899]]'},
-    {ad:'Radyal', yol:['Lateral epikondil','2–3 cm distali'], metin:'Brakiyoradiyalisin hemen derininde, kenarları hiperekojen iki hipoekoik yuvarlak yapı aranır. [[K7 s. 1902]] Lateral epikondilin 2–3 cm distalindeki bu karakteristik görüntüye “yılan gözleri” denir. [[K7 s. 1902]]'}
+    {ad:'Mediyan', metin:'Önkolun herhangi bir düzeyinden ulaşılabilse de sinir en kolay önkol ortasında, yüzeyel ve derin parmak fleksörlerinin kas karınları arasında görülür. [[K7 s. 1896]] Tendonla karışırsa probu proksimale kaydırın. [[K7 s. 1896]] Tendon çevre kasa katılırken sinir ayrı bir yapı olarak izlenebilir. [[K7 s. 1896]]'},
+    {ad:'Ulnar', metin:'Önkolun distal üçte birinde sinir ulnar artere paraleldir ve arter nabzı probu yerleştirmeye yardım eder. [[K7 s. 1899]] Siniri enine kesitte tanıyıp arterle bitişikliğinin sona erdiği yere kadar proksimale izlemek kazara damar içine enjeksiyondan kaçınmaya yardım eder. [[K7 s. 1899]]'},
+    {ad:'Radyal', metin:'Brakiyoradiyalisin hemen derininde, kenarları hiperekojen iki hipoekoik yuvarlak yapı aranır. [[K7 s. 1902]] Lateral epikondilin 2–3 cm distalindeki bu karakteristik görüntüye “yılan gözleri” denir. [[K7 s. 1902]]'}
   ],
   tamamlama: [
-    {ad:'Lateral önkol', yol:['Aksiller blok','Muskülokütanöz'], metin:'Aksiller blokla önkol ve bilekte anestezi sağlamak için muskülokütanöz sinir de bloke edilmelidir. [[K7 s. 1903]] Bu sinirin distal duyu dalı lateral önkol ile bileğe ulaşır. [[K7 s. 1903]]'},
-    {ad:'Tek parmak', yol:['Parmak tabanı','Dijital sinirler'], metin:'Parmakta küçük bir girişim yapılacaksa veya pleksus ya da terminal sinir bloğu parmakta eksik kalmışsa dijital blok kullanılabilir. [[K7 s. 1904]] Duyuyu taşıyan dört ince sinirin her biri parmak tabanının ayrı bir köşesinden girer. [[K7 s. 1904]]'},
-    {ad:'Mediyal üst kol', yol:['Turnike alanı','İnterkostobrakiyal'], metin:'İnterkostobrakiyal sinir üst torakstan (T2) gelir ve kolun mediyalinde yüzeyelleşir. [[K7 s. 1904–1905]] Proksimal kolun iç yüzünde bu sinirin taşıdığı deri duyusu brakiyal pleksus bloğuyla ortadan kalkmaz. [[K7 s. 1905]]'}
+    {ad:'Lateral önkol', metin:'Aksiller blokla önkol ve bilekte anestezi sağlamak için muskülokütanöz sinir de bloke edilmelidir. [[K7 s. 1903]] Bu sinirin distal duyu dalı lateral önkol ile bileğe ulaşır. [[K7 s. 1903]]'},
+    {ad:'Tek parmak', metin:'Parmakta küçük bir girişim yapılacaksa veya pleksus ya da terminal sinir bloğu parmakta eksik kalmışsa dijital blok kullanılabilir. [[K7 s. 1904]] Duyuyu taşıyan dört ince sinirin her biri parmak tabanının ayrı bir köşesinden girer. [[K7 s. 1904]]'},
+    {ad:'Mediyal üst kol', metin:'İnterkostobrakiyal sinir üst torakstan (T2) gelir ve kolun mediyalinde yüzeyelleşir. [[K7 s. 1904–1905]] Proksimal kolun iç yüzünde bu sinirin taşıdığı deri duyusu brakiyal pleksus bloğuyla ortadan kalkmaz. [[K7 s. 1905]]'}
   ],
   kurtarma: [
-    {ad:'Avuç içi', yol:['Palmar · radyal taraf','Mediyan sinir'], metin:'Pleksus bloğu sonrasında elin lateral avucunda ve ilk üç buçuk parmağın avuç içi yüzünde duyu sürüyorsa mediyan sinirin alanını yeniden değerlendirin. [[K7 s. 1895]] Cerrahi bu alanla sınırlıysa tek sinire yönelik bir kurtarma bloğu yeterli olabilir. [[K7 s. 1892]] [[K7 s. 1895]]'},
-    {ad:'El sırtı', yol:['Dorsal · radyal taraf','Yüzeyel radyal dal'], metin:'Parmakların dorsal yüzünde radyal taraftaki alana giden dalı bulmak için yüzeyel radyal sinirin distal önkolda artere paralel seyrini kullanabilirsiniz. [[K7 s. 1900]] [[K7 s. 1902]] Alternatif olarak başparmak ve işaret parmağının tabanlarından daha proksimalde el sırtına cilt altı alan bloğu yapılabilir. [[K7 s. 1902–1903]]'},
-    {ad:'Tek parmak', yol:['Parmak cerrahisi','Dijital blok'], metin:'Cerrahi tek parmakta sınırlıysa eksik bir terminal sinir bloğunu parmak tabanından tamamlamak mümkündür. [[K7 s. 1904]] Aynı yaklaşım, brakiyal pleksus bloğu sonrasında parmakta duyu kaldığında da kullanılabilir. [[K7 s. 1904]]'}
+    {ad:'Avuç içi', metin:'Pleksus bloğu sonrasında elin lateral avucunda ve ilk üç buçuk parmağın avuç içi yüzünde duyu sürüyorsa mediyan sinirin alanını yeniden değerlendirin. [[K7 s. 1895]] Cerrahi bu alanla sınırlıysa tek sinire yönelik bir kurtarma bloğu yeterli olabilir. [[K7 s. 1892]] [[K7 s. 1895]]'},
+    {ad:'Ulnar taraf', metin:'Elin ulnar duyu alanında blok endikasyonları mediyan sinirdekilere benzer. [[K7 s. 1899]] Bilekte ulnar sinir fleksör karpi ulnaris (FKU) tendonunun lateralinde, ulnar arterin mediyalindedir. [[K7 s. 1897]]'},
+    {ad:'El sırtı', metin:'Parmakların dorsal yüzünde radyal taraftaki alana giden dalı bulmak için yüzeyel radyal sinirin distal önkolda artere paralel seyrini kullanabilirsiniz. [[K7 s. 1900]] [[K7 s. 1902]] Alternatif olarak başparmak ve işaret parmağının tabanlarından daha proksimalde el sırtına cilt altı alan bloğu yapılabilir. [[K7 s. 1902–1903]]'},
+    {ad:'Tek parmak', metin:'Cerrahi tek parmakta sınırlıysa eksik bir terminal sinir bloğunu parmak tabanından tamamlamak mümkündür. [[K7 s. 1904]] Aynı yaklaşım, brakiyal pleksus bloğu sonrasında parmakta duyu kaldığında da kullanılabilir. [[K7 s. 1904]]'}
   ],
   hazirlik: [
-    {ad:'Yükselt', yol:['Ekstremiteyi kaldır','Pasif boşalma'], metin:'Ekstremiteyi kaldırarak venöz kanın pasif olarak boşalmasını sağlayın. [[K7 s. 1906]]'},
-    {ad:'Bandajı sar', yol:['Distalden proksimale','Aktif boşalma'], metin:'Elastik Esmarch bandajını distalden proksimale sıkıca sararak kanı aktif olarak uzaklaştırın. [[K7 s. 1906]] Yetersiz boşaltma hem anesteziyi hem cerrahi sahayı olumsuz etkiler. [[K7 s. 1906]] Bandajı sarma deneyimi sınırlıysa bu işi cerrahın üstlenmesi düşünülebilir, çünkü aynı işlem cerrahi alanın kanını da boşaltır. [[K7 s. 1906]]'},
-    {ad:'Manşeti şişir', yol:['Proksimal manşeti şişir','Esmarch bandajını çıkar'], metin:'Kalbe daha yakın olan manşet şişirildikten sonra Esmarch bandajı çıkarılır. [[K7 s. 1906]]'},
-    {ad:'Enjeksiyon', yol:['%0,5 lidokain','2–3 dakika'], metin:'Lidokain kateterden 2–3 dakikada verilir ve kateter çıkarılır. [[K7 s. 1906]] Enjeksiyon öncesinde sedasyon uygulanmazsa hasta rahatsızlık duyabilir. [[K7 s. 1906–1907]]'}
+    {ad:'Yükselt', metin:'Ekstremiteyi kaldırarak venöz kanın pasif olarak boşalmasını sağlayın. [[K7 s. 1906]]'},
+    {ad:'Bandajı sar', metin:'Elastik Esmarch bandajını distalden proksimale sıkıca sararak kanı aktif olarak uzaklaştırın. [[K7 s. 1906]] Yetersiz boşaltma hem anesteziyi hem cerrahi sahayı olumsuz etkiler. [[K7 s. 1906]] Bandajı sarma deneyimi sınırlıysa bu işi cerrahın üstlenmesi düşünülebilir, çünkü aynı işlem cerrahi alanın kanını da boşaltır. [[K7 s. 1906]]'},
+    {ad:'Manşeti şişir', metin:'Kalbe daha yakın olan manşet şişirildikten sonra Esmarch bandajı çıkarılır. [[K7 s. 1906]]'},
+    {ad:'Enjeksiyon', metin:'Lidokain kateterden 2–3 dakikada verilir ve kateter çıkarılır. [[K7 s. 1906]] Enjeksiyon öncesinde sedasyon uygulanmazsa hasta rahatsızlık duyabilir. [[K7 s. 1906–1907]]'}
   ],
   zaman: [
-    {ad:'Başlangıç', yol:['Proksimal şişik','5–10 dk'], metin:'Lidokain enjeksiyonunu takiben cerrahi anestezi genellikle 5–10 dakika içinde yerleşir. [[K7 s. 1907]]'},
-    {ad:'Turnike ağrısı', yol:['Distali şişir','Proksimali indir'], metin:'Ağrı çoğunlukla 20–30 dakika sonra başlar. [[K7 s. 1907]] Önce distal manşet şişirilir ve ancak bundan sonra proksimal manşet indirilir. [[K7 s. 1907]]'},
-    {ad:'Distal manşet', yol:['Anestezili deri','Ek 15–20 dk'], metin:'Distal manşet anestezi altındaki alan üzerine şişirildiğinden hasta turnikeyi genellikle 15–20 dakika daha tolere eder. [[K7 s. 1907]]'},
-    {ad:'Sonlandırma', yol:['Toplam süreyi gözet','Yavaş indir'], metin:'Girişim çok kısa sürse bile manşet toplam en az 15–20 dakika şişik kalmalıdır. [[K7 s. 1907]] Bu süre lokal anesteziğin hızla intravenöz bolus halinde dolaşıma karışıp sistemik toksisite oluşturmasını önlemeye yöneliktir. [[K7 s. 1907]] Ek güvenlik için turnikenin yavaş indirilmesi önerilir. [[K7 s. 1907]]'}
+    {ad:'Başlangıç', metin:'Lidokain enjeksiyonunu takiben cerrahi anestezi genellikle 5–10 dakika içinde yerleşir. [[K7 s. 1907]]'},
+    {ad:'Turnike ağrısı', metin:'Ağrı çoğunlukla 20–30 dakika sonra başlar. [[K7 s. 1907]] Önce distal manşet şişirilir ve ancak bundan sonra proksimal manşet indirilir. [[K7 s. 1907]]'},
+    {ad:'Distal manşet', metin:'Distal manşet anestezi altındaki alan üzerine şişirildiğinden hasta turnikeyi genellikle 15–20 dakika daha tolere eder. [[K7 s. 1907]]'},
+    {ad:'Sonlandırma', metin:'Girişim çok kısa sürse bile manşet toplam en az 15–20 dakika şişik kalmalıdır. [[K7 s. 1907]] Bu süre lokal anesteziğin hızla intravenöz bolus halinde dolaşıma karışıp sistemik toksisite oluşturmasını önlemeye yöneliktir. [[K7 s. 1907]] Ek güvenlik için turnikenin yavaş indirilmesi önerilir. [[K7 s. 1907]]'}
   ]
 };
 const kl23cNokta = (x,y,ad,metin)=>({x,y,ad,metin});
 const KL23C_RESIM = {
   pozisyon: {resim:'img/klinik/23c-pozisyon.webp', baslik:'İnterkostobrakiyal blok için pozisyon', giris:'Sırtüstü hastada kolun konumunu ve hedef deri alanını bulun. [[K7 s. 1905]]', boy:512, noktalar:[
-      kl23cNokta(655,113,'Omuz','Omuz abdüksiyon ve dış rotasyona alınır. [[K7 s. 1905]]'),
-      kl23cNokta(551,211,'Proksimal kolun mediyal yüzü','İnterkostobrakiyal sinir bu bölgenin derisine duyu sağlar. [[K7 s. 1905]]')
+      kl23cNokta(660,110,'Omuz','Omuz abdüksiyon ve dış rotasyona alınır. [[K7 s. 1905]]'),
+      kl23cNokta(535,200,'Proksimal kolun mediyal yüzü','İnterkostobrakiyal sinir bu bölgenin derisine duyu sağlar. [[K7 s. 1905]]'),
+      kl23cNokta(515,158,'Deltoid çıkıntısı','Doğrusal alan bloğu burada başlar ve arkaya doğru ilerler. [[K7 s. 1905]]'),
+      kl23cNokta(592,236,'Mediyal kolun en arka kısmı','Hat bu noktaya kadar uzanır; toplam 5 mL lokal anestezik kullanılır. [[K7 s. 1905]]')
     ]},
   bier: {resim:'img/klinik/23c-bier.webp', baslik:'Üst kol turnikesi ve venöz erişim', giris:'Manşetlerin kalbe göre sırasını ve kateterin yerini bulun. [[K7 s. 1906]]', boy:410, noktalar:[
       kl23cNokta(172,220,'Proksimal manşet','Kalbe yakın manşet şişirildikten sonra Esmarch bandajı çıkarılır. [[K7 s. 1906]]'),
@@ -79,7 +82,10 @@ const KL23C_RESIM = {
       kl23cNokta(175,226,'Dorsal · sol','Parmak tabanının bu köşesinden de duyuyu taşıyan küçük bir dijital sinir girer. [[K7 s. 1904]]'),
       kl23cNokta(846,227,'Dorsal · sağ','Karşı dorsal köşede ikinci bir dijital sinir yer alır. [[K7 s. 1904]]'),
       kl23cNokta(171,599,'Palmar · sol','Bu köşedeki sinir de parmağın dört duyu sinirinden biridir. [[K7 s. 1904]]'),
-      kl23cNokta(829,600,'Palmar · sağ','Dördüncü sinir karşı palmar köşeden parmağa girer. [[K7 s. 1904]]')
+      kl23cNokta(829,600,'Palmar · sağ','Dördüncü sinir karşı palmar köşeden parmağa girer. [[K7 s. 1904]]'),
+      kl23cNokta(500,390,'Proksimal falanks','Dört dijital sinir parmak tabanında kemiği çevreleyen dört köşede yer alır. [[K7 s. 1904]]'),
+      kl23cNokta(48,410,'İğne giriş yeri · bir yan','İnce bir iğne parmak tabanının mediyal ve lateral yanından girer. [[K7 s. 1904]]'),
+      kl23cNokta(976,410,'İğne giriş yeri · karşı yan','Her iki yandan toplam 2–3 mL lokal anestezik verilir. [[K7 s. 1904]]')
     ]}
 };
 function kl23cResim(id) {
@@ -90,8 +96,8 @@ const KL23C_NAV = [
   ['omuz','Omuz'], ['onkol','Önkol ve el'], ['tamamla','Eksik bloğu tamamlama'],
   ['ivra','Bier bloğu'], ['sure','Turnike yönetimi'], ['p1','Part I'], ['p2','Part II'], ['ozet','Özet']
 ];
-function kl23cYol(id, baslik) {
-  return `<div class="viz"><div class="viz-head">${baslik}</div><div data-viz="kl23c_${id}"><ul>${KL23C_YOLLAR[id].map(s=>`<li><b>${s.ad}.</b> ${s.metin}</li>`).join('')}</ul></div><p class="viz-cap" aria-live="polite"></p></div>`;
+function kl23cYol(id, baslik, ayak) {
+  return `<div class="viz"><div class="viz-head">${baslik}</div><div data-viz="kl23c_${id}"><ul>${KL23C_YOLLAR[id].map(s=>`<li><b>${s.ad}.</b> ${s.metin}</li>`).join('')}</ul></div><p class="viz-cap" aria-live="polite"></p>${ayak ? `<p class="viz-foot">${ayak}</p>` : ''}</div>`;
 }
 SAYFALAR['dersler/klinik/23c'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 23 · Ders 23c', baslik:'Üst ekstremite terminal sinir blokları ve IVRA (Bier bloğu)',
@@ -99,7 +105,7 @@ SAYFALAR['dersler/klinik/23c'] = {
   html:`<nav class="wrap ders-nav" aria-label="Bu derste">${KL23C_NAV.map(([id,ad])=>`<button type="button" data-scroll="kl23c-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl23c-omuz"><h2>Omuz analjezisi için supraskapüler sinir</h2>
 <p class="intro">Cerrahi alan küçükse veya brakiyal pleksus bloğu eksik kaldıysa tek bir siniri seyri boyunca uygun bir noktada bloke etmek yeterli olabilir. [[K7 s. 1892]]</p>
-${kl23cYol('omuz','Aynı sinire iki ultrason penceresi')}
+${kl23cYol('omuz','Aynı sinire iki ultrason penceresi: omohiyoidin derini ve supraspinöz fossa','Şematik ultrason görüntüsü; iğne ve lokal anestezik yayılımı oynatılır. Kaynak: K7 Şekil 46–22 ve 46–23. [[K7 s. 1893–1894]]')}
 <p>Supraskapüler sinir pleksusun üst trunkusundan erken ayrılır, omohiyoidin altından geçer ve supraskapüler çentikten supraspinöz fossaya girer. [[K7 s. 1892]] Buradan rotator manşet kaslarına ve glenohumeral ekleme dallar verir. [[K7 s. 1892]] Eklemin başlıca innervasyonunu taşıdığı için omuz cerrahisinden sonra analjezi sağlamada bu sinirin kapsanması gerekir. [[K7 s. 1892]]</p>
 <ul><li><b>Hedefi bulma.</b> Yüzey işaretleri, floroskopi, sinir stimülasyonu veya ultrason kullanılabilir. [[K7 s. 1893]]</li>
 <li><b>Hacim.</b> Önden ya da arkadan ultrason yaklaşımında 5–10 mL lokal anestezik yeterli olmalıdır. [[K7 s. 1893]]</li>
@@ -108,7 +114,7 @@ ${kl23cYol('omuz','Aynı sinire iki ultrason penceresi')}
 <p><a href="#/dersler/klinik/23b">Brakiyal pleksus bloklarına dön</a></p></section>
 <section class="wrap blk ders-sec" id="kl23c-onkol"><h2>Önkol ve elde hedefi nasıl ayırt edersiniz?</h2>
 <p class="intro">Mediyan siniri fleksör kaslar, ulnar siniri arterle komşuluğu, radyal siniri ise brakiyoradiyalisin altındaki ikili görünüm ele verir. [[K7 s. 1896]] [[K7 s. 1899]] [[K7 s. 1902]]</p>
-${kl23cYol('onkol','Siniri seçin ve probla izlenecek yolu bulun')}
+${kl23cYol('onkol','Kısa eksen ultrason: siniri seçin, probu proksimale kaydırın','Şematik ultrason görüntüsü; kaydırıcı mediyan ve ulnarda distalden proksimale, radyalde lateral epikondilin 5 cm distalinden epikondile doğru ilerler. Kaynak: K7 Şekil 46–26, 46–29, 46–32. [[K7 s. 1896–1902]]')}
 <h3>Mediyan sinir · lateral avuç ve parmak fleksiyonu</h3>
 <p>Lateral ve mediyal kordlardan gelen lifler kolda brakiyal arterin hemen mediyalinden ilerler. [[K7 s. 1894]] Dirsek önündeki antekübital bölgede sinir yine arterin mediyalinde, biseps tendonunun yapışma yeri yakınındadır. [[K7 s. 1894]] Buranın hemen distalinde el bileği ve parmak fleksörlerine çok sayıda motor dal verir, sonra interosseöz membranı izleyerek bileğe gelir. [[K7 s. 1894–1895]]</p>
 <p>Proksimal bilek fleksiyon çizgisinde siniri karpal tünelde, palmaris longus tendonunun hemen derininde düşünün. [[K7 s. 1895]] Önkolda parmak ve bilek fleksörlerinin başlıca motor siniridir, ulnar sinir de bu işleve katkıda bulunur. [[K7 s. 1895]] Mediyan sinir ayrıca tenar kasları innerve eder. [[K7 s. 1895]]</p>
@@ -128,13 +134,13 @@ ${kl23cYol('onkol','Siniri seçin ve probla izlenecek yolu bulun')}
 <a href="#/dersler/anatomi/04c">Brakiyal pleksus dalları ve üst ekstremite segmental innervasyonu</a></section>
 <section class="wrap blk ders-sec" id="kl23c-tamamla"><h2>Bloktan sonra hangi alan duyarlı kaldı?</h2>
 <p class="intro">Lateral önkol, tek bir parmak ve üst kolun mediyalindeki turnike alanı için birbirinden farklı hedefler gerekir. [[K7 s. 1903–1905]]</p>
-${kl23cYol('tamamlama','Açık kalan alanı seçin')}
+${kl23cYol('tamamlama','Aksiller bloktan kaçan dallar: açık kalan alanı seçin','Proksimal kolun şematik enine kesiti (ön yüz üstte, mediyal sağda): sarı perivasküler bulut aksiller bloğu, kırmızı halka duyarlı kalan siniri, yeşil alan kurtarma bloğunu gösterir. Kaynak: K7 Şekil 46–21, 46–33–46–36. [[K7 s. 1892]] [[K7 s. 1903–1906]]')}
 <h3>Lateral önkol ve bilek</h3>
 <p>Muskülokütanöz sinir lateral kordun terminal dalıdır ve pleksustan ayrılan büyük sinirler arasında en proksimalde çıkanıdır. [[K7 s. 1903]] Korakobrakiyalis ve bisepsi innerve ettikten sonra lateral antebrakiyal kutanöz sinir olarak sonlanır. [[K7 s. 1903]]</p>
 <p>Ultrason eşliğinde aksiller bloktan sonra iğne laterale çevrilir. [[K7 s. 1903]] Hedef, korakobrakiyalisin başları arasında veya korakobrakiyalis ile biseps brakii arasında olabilir. [[K7 s. 1903]] İğne sinire yaklaştırıldıktan sonra çevresine 4–8 mL lokal anestezik verilir. [[K7 s. 1903]]</p>
 <h3>Elde duyu muayenesinden hedefe</h3>
 <p>Duyarlı parmağın hangi yüzünün cerrahi alana girdiğini belirleyin. [[K7 s. 1895]] [[K7 s. 1900]] Aynı parmağın palmar ve dorsal yüzlerinde farklı terminal sinirlerin duyu alanlarıyla karşılaşırsınız. [[K7 s. 1895]] [[K7 s. 1900]]</p>
-${kl23cYol('kurtarma','Cerrahi alanı seçerek kurtarma bloğunu planlayın')}
+${kl23cYol('kurtarma','Cerrahi alana göre hedef: distal önkol ve parmak tabanı kesiti','Distal önkolun (bilek proksimali) ve parmak tabanının şematik enine kesiti; önkolda palmar, parmakta dorsal yüz üstte; R radyal, U ulnar taraf. Kaynak: K7 Şekil 46–25, 46–28, 46–31, 46–34. [[K7 s. 1895–1904]]')}
 <h3>Parmak tabanı</h3>
 ${kl23cResim('parmak')}
 <p>Seçilen parmağın tabanında mediyal ve lateral taraftan ince bir iğneyle girilir ve 2–3 mL lokal anestezik enjekte edilir. [[K7 s. 1904]]</p>
@@ -147,7 +153,7 @@ ${kl23cResim('pozisyon')}
 <p class="intro">Adını Augustus Karl Gustav Bier’den alan intravenöz rejyonal anestezi (IVRA), ekstremitenin nispeten kısa süreli (45–60 dakika) yüzeyel girişimlerinde cerrahi anestezi sağlayabilir. [[K7 s. 1906]]</p>
 ${kl23cResim('bier')}
 <p>Karpal tünel gevşetme bu kullanımın bir örneğidir. [[K7 s. 1906]] İntravenöz kateter genellikle el veya ayak sırtına yerleştirilir. [[K7 s. 1906]] Çift pnömatik turnike üst ekstremitede önkola veya kola, alt ekstremitede diz altına veya uyluğa takılabilir. [[K7 s. 1906]]</p>
-${kl23cYol('hazirlik','Kanı boşaltmadan enjeksiyona kadar adımlar')}
+${kl23cYol('hazirlik','Venöz yatak: kaldırma, Esmarch, proksimal manşet ve lidokain','Ekstremitenin şematik boyuna görünümü: venöz yatak, Esmarch bandajı, manometreli çift pnömatik manşet ve el sırtındaki kanül; sol uç kalbe bakar. Kaynak: K7 Şekil 46–37. [[K7 s. 1906–1907]]')}
 <details><summary>Bandaj ile turnikenin görevlerini nasıl ayırırsınız?</summary><p>El sırtındaki kateter ilaç vermek için hazırken Esmarch bandajı ekstremitedeki kanı proksimale doğru uzaklaştırır. [[K7 s. 1906]] Proksimal manşet şişirilince bandajın görevi biter ve bandaj enjeksiyondan önce çıkarılır. [[K7 s. 1906]] Distal manşetin devreye girdiği an ise daha sonradır, genellikle proksimal turnikeye bağlı ağrı ortaya çıktığında kullanılır. [[K7 s. 1907]]</p></details>
 <h3>Turnike düzeyine göre hacim</h3>
 <p>Kitabın %0,5 lidokain için verdiği hacimler turnikenin seviyesine göre değişir. [[K7 s. 1906]]</p>
@@ -158,7 +164,7 @@ ${kl23cYol('hazirlik','Kanı boşaltmadan enjeksiyona kadar adımlar')}
 <div class="note"><b>İlaç seçimi.</b> IVRA’da hemen her zaman lidokain kullanılır. [[K7 s. 1907]] Kardiyak toksisite olasılığı nedeniyle bupivakain ve ropivakain kesin kontrendikedir. [[K7 s. 1907]]</div></section>
 <section class="wrap blk ders-sec" id="kl23c-sure"><h2>Turnike ağrısı başladığında manşet nasıl değiştirilir?</h2>
 <p class="intro">Distal manşeti anestezi gelişmiş alanda şişirmek proksimal manşetin indirilmesine ve hastanın turnikeyi bir süre daha tolere etmesine olanak verir. [[K7 s. 1907]]</p>
-${kl23cYol('zaman','Enjeksiyondan turnikenin indirilmesine')}
+${kl23cYol('zaman','Enjeksiyondan turnikenin indirilmesine: iki manşetin zaman çizelgesi','Süreler kitaptandır; şekil en kısa şişik kalma süresi için 15–20 dk aralığının üst ucunu (20 dk) kullanır. [[K7 s. 1907]]')}
 <p>Anestezinin yerleşme süresi, turnike ağrısının olağan başlangıcı ve manşetin güvenlik amacıyla şişik tutulduğu en kısa toplam süre farklı klinik sorulara yanıt verir. [[K7 s. 1907]] Cerrahinin bitmesi tek başına turnikeyi indirmek için yeterli değildir. [[K7 s. 1907]]</p></section>
 <section class="wrap blk ders-sec" id="kl23c-p1"><h2>Part I · Çoklu doğru–yanlış</h2>
 <p>Her önermeyi ayrı değerlendirin.</p>

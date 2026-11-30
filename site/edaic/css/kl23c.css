@@ -8,3 +8,5 @@
 @media (max-width: 559px) {
   .kl23c-resim .sk-cz-p text { font-size: 44px !important; }
 }
+
+[id^="kl23c-"] .seg { flex-wrap: wrap; }

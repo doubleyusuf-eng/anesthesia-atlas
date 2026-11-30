@@ -106,7 +106,7 @@ ${kl24bSekil('zaman','Antibiyotik zaman çizelgesi')}
 
 <section class="wrap blk ders-sec" id="kl24b-stres"><h2>Cerrahi uyarıdan insülin direncine</h2>
 <p class="intro">Stres yanıtının büyüklüğü cerrahi uyarının şiddeti, hipotermi ve psikolojik stresle ilişkilidir. [[K7 s. 2104]]</p>
-${kl24bSekil('stres','Uyaranı veya iletim yolunu değiştirin')}
+${kl24bSekil('stres','Cerrahi uyarıdan glukoz yanıtına giden yol')}
 <p>Stres yanıtı organ işlevini ve perioperatif sonuçları bozabilir. [[K7 s. 2104]] Normoterminin korunması, nöral blok ve girişimin invazivliğini azaltmak bu yanıtı sınırlayarak organ işlev bozukluğu ve komplikasyon riskini düşürmeyi amaçlar. [[K7 s. 2104]]</p>
 <p>Minimal invaziv girişimlerin güvenliğine ilişkin veriler yeterli eğitim ve deneyime sahip cerrahların sonuçlarına dayanır. [[K7 s. 2104]] Laparoskopiyi iyileşme programına katmanın yararı uzun döneme de yansır. [[K7 s. 2104]] Robotik cerrahi, laparoskopide piyesin doğal açıklıktan çıkarılması, endoskopik girişimler ve minimal invaziv ortopedik cerrahi stresi azaltan diğer gelişmelerdir. [[K7 s. 2104]]</p></section>
 
@@ -150,7 +150,7 @@ ${kl24bSekil('blok','İntratekal kombinasyon ve periferik blok seçimi')}
 
 <section class="wrap blk ders-sec" id="kl24b-ilac"><h2>İntravenöz lidokain ve adrenerjik adjuvanlar</h2>
 <p class="intro">Sistemik adjuvan seçerken analjezik yarar, kanıtın hangi ameliyattan geldiği ve dolaşıma etkisi birlikte değerlendirilir. [[K7 s. 2109–2110]]</p>
-${kl24bSekil('ilac','Adjuvanın etkisini ve sınırını karşılaştırın')}
+${kl24bSekil('ilac','Lidokain dozu ve adrenerjik sinaps')}
 ${kl24bKartlar([
  ['İV lidokain · yükleme ve idame','Kitaptaki bolus 100 mg veya 1,5–2 mg/kg, ardından sürekli İV infüzyon 1,5–3 mg/kg/sa veya 2–3 mg/dk’dır. [[K7 s. 2109]] Analjezik, antihiperaljezik ve antiinflamatuvar etkileri vardır. [[K7 s. 2109]] Kısa bir infüzyon da yarar sağlayabilir, ancak işleme göre en etkili doz ve süre belirlenmemiştir. [[K7 s. 2110]] Bazı durumlarda rejyonal bloğun yerini alabileceği görüşü ERAS programlarında doğrulanmayı bekler. [[K7 s. 2109–2110]]'],
  ['β-blokaj · metabolizma ve analjezi','Adrenerjik uyarı azalınca enerji gereksiniminin düşmesi antikatabolik etkiyi açıklayabilir. [[K7 s. 2110]] Kritik hastalarda parenteral beslenmeyle birlikte β-blokaj altında pozitif protein dengesi bildirilmiştir. [[K7 s. 2110]] İV esmolol volatil anestezik gereksinimini ve minimum alveoler konsantrasyonu azaltır. [[K7 s. 2110]] Postoperatif ağrı şiddeti, opioid tüketimi ve PONV de azalabilir, ancak ERAS içinde adjuvan analjezik rolü kesinleşmemiştir. [[K7 s. 2110]]'],
@@ -160,7 +160,7 @@ ${kl24bKartlar([
 
 <section class="wrap blk ders-sec" id="kl24b-derlenme"><h2>Kısa etkili ajanlar ve bulantının önlenmesi</h2>
 <p class="intro">Erken beslenmeyi ve derlenmeyi geciktiren PONV için riski ameliyattan önce sınıflandırmak, girişim türünden bağımsız olarak koruyucu strateji seçmeyi kolaylaştırır. [[K7 s. 2113]]</p>
-${kl24bSekil('derlenme','Anestezik seçimini klinik önceliğe bağlayın')}
+${kl24bSekil('derlenme','Ajanın kazancı ve bedeli')}
 <p>İntravenöz propofol çoğu girişimde derin sedasyon ve genel anestezi indüksiyonu için tercih edilir. [[K7 s. 2111]] Desfluran ve sevofluran diğer volatil ajanlara göre uyanmayı ve derlenme ünitesinde kalışı kısaltabilir, buna bağlı maliyeti azaltabilir. [[K7 s. 2111]] Bispektral indeksle (BIS) derin genel anesteziden kaçınmanın postoperatif deliryum ve bilişsel işlev bozukluğunu azalttığına ilişkin kanıt tartışmalıdır. [[K7 s. 2111]]</p>
 <p>Azot protoksit hızlı kinetiği, düşük maliyeti ve anestezik-analjezik gereksinimini azaltması nedeniyle diğer inhalasyon ajanlarına eklenebilir. [[K7 s. 2111]] Bağırsak distansiyonu laparoskopik görüşü bozabilir ve PONV riski artabilir, bu yüzden son otuz yılda rutin kullanımı azalmıştır. [[K7 s. 2111]]</p>
 <p>Fentanil, alfentanil ve remifentanil, propofol veya inhalasyon ajanlarıyla ve rejyonal ya da lokal tekniklerle birlikte kullanılabilir. [[K7 s. 2111]] Multimodal analjezide perioperatif sürecin her evresinde opioid gereksinimini azaltmak yan etkileri sınırlayıp derlenmeyi iyileştirmeyi amaçlar. [[K7 s. 2111]]</p>
@@ -168,14 +168,14 @@ ${kl24bSekil('derlenme','Anestezik seçimini klinik önceliğe bağlayın')}
 
 <section class="wrap blk ders-sec" id="kl24b-doku"><h2>Normotermi ve doku oksijenlenmesi</h2>
 <p class="intro">Anesteziklerin termoregülasyonu baskılaması, serin ameliyathane ve girişim sırasındaki ısı kaybı tüm cerrahi hastalarında hipotermiye yol açabilir. [[K7 s. 2112]]</p>
-${kl24bSekil('doku','Isı, oksijen ve hareketin dokuya etkisi')}
+${kl24bSekil('doku','Isı, oksijen ve damar çapının yara dokusuna etkisi')}
 <p>Hipotermi riski girişimin süresi ve kapsamıyla artar. [[K7 s. 2112]] Kanama ve transfüzyon gereksinimi artabilir, birçok anesteziğin metabolizması yavaşladığından derlenme belirgin biçimde uzayabilir. [[K7 s. 2112]]</p>
 <p>Cerrahi stresin akciğer işlevini bozması arteriyel hipoksemiye, periferik vazokonstriksiyon ise yerel doku hipoksisine yol açar. [[K7 s. 2112]] Perioperatif hipoksi kardiyovasküler ve serebral komplikasyonları artırabildiği için önlenmelidir. [[K7 s. 2112]]</p>
 <p>Oksijen desteğiyle bazı klinik sonuçlar iyileşebilse de rutin yüksek inspiryum oksijen fraksiyonunu önermek için kanıt yeterli değildir. [[K7 s. 2112]] Kitapta aktarılan meta-analiz mortalitede %20 artış olasılığını dışlayamamıştır. [[K7 s. 2112]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl24b-sivi"><h2>Ne kadar sıvı? RELIEF çalışmasını okumak</h2>
 <p class="intro">Majör cerrahide hem aşırı kısıtlayıcı hem aşırı liberal sıvı uygulaması daha sık postoperatif komplikasyonla ilişkilidir. [[K7 s. 2113]]</p>
-${kl24bSekil('sivi','Çalışmanın iki kolu ve klinik sıvı yükü')}
+${kl24bSekil('sivi','RELIEF kollarında verilen kristalloid hacmi')}
 <p>Gözlemsel çalışmalarda uygulayıcılar arasında büyük fark vardır. [[K7 s. 2113]] Dikkat çoğunlukla hipovolemiye yönelir, oysa aşırı sıvı ve sonuçları ameliyathanede daha zor fark edilir ve muhtemelen daha sıktır. [[K7 s. 2113]]</p>
 <ul><li><b>Akciğer.</b> Özellikle kristalloid yükü pulmoner ödem ve pnömoniyle ilişkilidir. [[K7 s. 2113]]</li>
 <li><b>Yara ve bağırsak.</b> Azalmış doku oksijenlenmesi, anastomoz kaçağı, yara enfeksiyonu, postoperatif ileus ve uzamış yatış bildirilmiştir. [[K7 s. 2113]]</li></ul>
@@ -183,7 +183,13 @@ ${kl24bSekil('sivi','Çalışmanın iki kolu ve klinik sıvı yükü')}
 
 <section class="wrap blk ders-sec" id="kl24b-hedef"><h2>Hedefe yönelik sıvı ve hemodinamik tedavi</h2>
 <p class="intro">Yüksek cerrahi riskte kitap, hem hipovolemiden hem de sıvı fazlasından kaçınmak için hemodinamik ölçümlere göre uyarlanan sıvı tedavisini öne çıkarır. [[K7 s. 2114]]</p>
-${kl24bSekil('kayip','Kayıp türünden replasman seçimine')}
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kayıp</th><th>İlk seçenek</th><th>Miktar</th></tr></thead><tbody>
+<tr><td>Hissedilmeyen (ekstrasellüler)</td><td>İzotonik dengeli kristalloid</td><td>Abdomen kapalı 0,5 mL/kg/sa, açık 1 mL/kg/sa [[K7 s. 2115]]</td></tr>
+<tr><td>İdrar (sağlıklı böbrek)</td><td>İzotonik dengeli kristalloid</td><td>Ölçülen idrar miktarı kadar [[K7 s. 2115]]</td></tr>
+<tr><td>Kan kaybı</td><td>Dengeli izoonkotik kolloid</td><td>Tahmini kan kaybına göre [[K7 s. 2115]]</td></tr>
+<tr><td>Ek ön yük açığı</td><td>Dengeli izoonkotik kolloid</td><td>Klinik tahmin; olanak varsa PiCCO ya da özofageal Doppler [[K7 s. 2115]]</td></tr>
+</tbody></table></div>
+${kl24bSekil('kayip','Sıvı kompartımanlarında kayıp ve replasman')}
 <p>Kalp hızı, kan basıncı, atım hacmi, nabız basıncı değişkenliği ve atım hacmi değişkenliği değerlendirmeye girer. [[K7 s. 2114]] Arter basınç dalgasının nabız kontur analizi, transözofageal ekokardiyografi ve özofageal Doppler gibi noninvaziv kalp debisi yöntemleri bu ölçümleri sağlar. [[K7 s. 2114]]</p>
 <p>Ekstrasellüler kayıplar için izotonik dengeli kristalloid seçilirken klinik açıdan önemli kan kaybı ayrı değerlendirilir. [[K7 s. 2114–2115]]</p></section>
 

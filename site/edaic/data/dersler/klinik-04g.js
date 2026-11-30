@@ -50,9 +50,9 @@ const KL04G_DALLAR = {
   ],
   darlik:[
     ['GİA','Geçici iskemik atak','Aynı tarafta > %70 darlık','Cerrahi girişim endikasyonu','Bu dalda iki bulgu birlikte aranır. [[K7 s. 896]] Geçici defisit ile ağır karotis darlığı aynı taraftaki karotis dolaşımına işaret etmelidir. [[K7 s. 896]]'],
-    ['Minör inme','İnkomplet inme','Aynı tarafta ağır darlık','Cerrahi girişim endikasyonu','Nörolojik defisitin kalıcı olması cerrahi seçeneğini tek başına dışlamaz. [[K7 s. 896]] K7, minör inme geçiren hastada aynı taraftaki ağır darlığı ayrı bir girişim endikasyonu olarak sayar. [[K7 s. 896]]'],
+    ['Minör inme','İnkomplet inme','Aynı tarafta ağır darlık','Cerrahi girişim endikasyonu','Bu dalda ölçüt, aynı taraftaki ağır darlıktır. [[K7 s. 896]] K7, minör inme geçiren hastada aynı taraftaki ağır darlığı ayrı bir girişim endikasyonu olarak sayar. [[K7 s. 896]]'],
     ['Semptomatik orta darlık','İpsilateral semptomlar','%30–70 darlık','Cerrahi girişim endikasyonu','Daha düşük dereceli darlıkta hangi tarafın semptom verdiği önemlidir. [[K7 s. 896]] K7 bu grupta plağın çoğunlukla ülsere olduğunu belirtir. [[K7 s. 896]]'],
-    ['Asemptomatik darlık','İlgili karotis alanında semptom yok','>%60 darlık','K7’deki yaklaşım: stent','K7, bu hasta grubunda geçmişte endarterektomi önerildiğini aktarır. [[K7 s. 896]] Kitabın 2022 baskısında asemptomatik ancak belirgin darlık için verilen tercih stenttir. [[K7 s. 896]]']
+    ['Asemptomatik darlık','İlgili karotis alanında semptom yok','>%60 darlık','K7’deki yaklaşım: stent','K7, bu hasta grubunda geçmişte endarterektomi önerildiğini aktarır. [[K7 s. 896]] K7, günümüzde bu grup için stent önerildiğini bildirir. [[K7 s. 896]]']
   ],
   basinc:[
     ['Hafif–orta hipertansiyon','Arter basıncında yükselme','Koroner dolaşım da gözetilir','İntravenöz nitrogliserin','Hipertansiyon ameliyat sırasında sıktır ve genellikle intravenöz vazodilatör gerektirir. [[K7 s. 898]] Hafif veya orta yükselmede nitrogliserin koroner dolaşıma yararlı etkisi nedeniyle uygun bir seçenektir. [[K7 s. 898]]'],
@@ -70,13 +70,13 @@ const KL04G_DALLAR = {
     ['Diğer SVT','AF dışı supraventriküler taşikardi','QRS ile senkron','25–50 J','K7’ye göre atriyal fibrilasyon dışındaki supraventriküler taşikardilerde bu enerji ile sinüs ritmi geri dönebilir. [[K7 s. 901]]'],
     ['AF','Atriyal fibrilasyon','QRS ile senkron','Genellikle en az 50–100 J','Kitap atriyal fibrilasyonda çoğu kez daha yüksek enerji kullanıldığını belirtir. [[K7 s. 902]]'],
     ['Stabil VT','Hemodinamik olarak stabil VT','QRS ile senkron','25–50 J','Stabil ventriküler taşikardi bu enerji aralığında sıklıkla sonlandırılabilir. [[K7 s. 902]]'],
-    ['İnstabil VT','Hemodinamik olarak instabil VT','QRS ile senkron','200–360 J','K7 instabil ventriküler taşikardi için 200–360 J verir. [[K7 s. 901–902]]'],
+    ['İnstabil VT','Hemodinamik olarak instabil VT','QRS ile senkron','200–360 J','K7 instabil ventriküler taşikardi için 200–360 J verir. [[K7 s. 902]]'],
     ['VF','Ventrikül fibrilasyonu','Senkronizasyon kullanılmaz','200–360 J','Kitap, ventrikül fibrilasyonunu senkronizasyon kuralının dışında tutar ve 200–360 J bildirir. [[K7 s. 901–902]]']
   ]
 };
-const kl04gSekil = (id, baslik, metin) => `<div class="viz kl04g-sekil"><div class="viz-head"><h3>${baslik}</h3></div>
+const kl04gSekil = (id, baslik, metin, foot) => `<div class="viz kl04g-sekil"><div class="viz-head"><h3>${baslik}</h3></div>
 <div data-viz="kl04g_${id}">${(KL04G_DALLAR[id] || []).map(([ad,ilk,ara,son,aciklama])=>`<p><b>${ad}</b> · ${ilk} → ${ara} → ${son}. ${aciklama}</p>`).join('') || metin}</div>
-<p class="viz-cap" aria-live="polite">${metin}</p></div>`;
+<p class="viz-cap" aria-live="polite">${metin}</p>${foot ? `<p class="viz-foot">${foot}</p>` : ''}</div>`;
 const KL04G_NAV = [['nora','Kateter laboratuvarı'],['yapisal','Ablasyon ve yapısal girişimler'],['karotis','Karotis hastalığı'],['genel','Genel anestezi'],['sant','Klemp ve şant'],['vaka','Kardiyoversiyon vakası'],['sok','Senkronizasyon ve enerji'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
 SAYFALAR['dersler/klinik/04g'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 4 · Ders 04g',
@@ -86,13 +86,13 @@ SAYFALAR['dersler/klinik/04g'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL04G_NAV.map(([id,ad],i)=>`<button type="button" data-scroll="kl04g-${id}"><span>${String(i+1).padStart(2,'0')}</span>${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl04g-nora"><h2>Kateter laboratuvarında revaskülarizasyon ve geçici destek</h2>
 <p class="intro">Akut koroner sendroma kardiyojenik şok eşlik ediyorsa önce şoktan sorumlu lezyon açılabilir, tam revaskülarizasyon daha sonraya bırakılabilir. [[K7 s. 894]]</p>
-${kl04gSekil('destek','Pompayı seçin ve kanın yolunu izleyin','Geçici desteğin kanı aldığı ve geri verdiği yer cihaza göre değişir. [[K7 s. 894]]')}
+${kl04gSekil('destek','Pompayı seçin ve kanın yolunu izleyin','Geçici desteğin kanı aldığı ve geri verdiği yer cihaza göre değişir. [[K7 s. 894]]','Önden şematik kalp kesiti; giriş, pompa ve çıkış yerleri K7 s. 894’teki tanımlara göre çizilmiştir, kanül boyları ölçekli değildir.')}
 <p>Girişimsel kardiyolojideki ilerlemeler ameliyathane dışı anestezide (NORA) karşılaşılan hasta grubunu değiştirmiştir. [[K7 s. 893–894]] Rutin cerrahi revaskülarizasyon azalmış, cerrahiye gelen hastaların tıbbi sorunları ağırlaşmış ve cerrahi dışı girişim uygulanan karmaşık hastaların sayısı artmıştır. [[K7 s. 893–894]]</p>
 <p>Hem akut hem kronik koroner sendromlarda tercih tam revaskülarizasyondur. [[K7 s. 894]] Şoktaki hastada iki aşamalı tedavi sırasında geçici mekanik dolaşım desteği gerekebilir. [[K7 s. 894]] Seçenekler arasında intraaortik balon pompası, ekstrakorporeal membran oksijenasyonu (ECMO) ve şekildeki pompalar bulunur. [[K7 s. 894]] ECMO ile Impella birlikte de kullanılabilir (ECMELLA). [[K7 s. 894]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl04g-yapisal"><h2>Ablasyonda ventilasyon, yapısal girişimde görüntüleme</h2>
 <p class="intro">Atriyal fibrilasyon ablasyonunda frenik sinirin izlenmesi ventilasyon tercihini etkileyebilir, yapısal kalp girişimlerinde ise hedef yapı görüntüleme yöntemini belirler. [[K7 s. 894–895]]</p>
-${kl04gSekil('girisim','Hangi girişimde hangi görüntüleme?','Transözofageal ekokardiyografi (TEE) yapısal kalp girişimi sırasında işlemi yönlendirebilir. [[K7 s. 894–895]]')}
+${kl04gSekil('girisim','Hedef yapıyı seçin: kateter yolu, cihaz ve görüntüleme','Transözofageal ekokardiyografi (TEE) yapısal kalp girişimi sırasında işlemi yönlendirebilir. [[K7 s. 894–895]]','Şematik kesit; TEE probu sol atriyumun arkasındaki özofagustadır. Septal defektte venöz yol şematiktir. [[K7 s. 895]]')}
 <h3>Elektrofizyoloji laboratuvarı</h3>
 <p>Atriyal fibrilasyon (AF) erişkinde en sık görülen sürekli aritmidir ve artmış ölüm riski, inme, kalp yetersizliği ve demansla ilişkilidir. [[K7 s. 894]] K7, ilaç tedavisine kıyasla endokardiyal ablasyona yönelimin arttığını bildirir. [[K7 s. 894]] Ablasyon sedasyonla veya laringeal maske ya da endotrakeal tüple genel anestezi altında yapılabilir ve yöntemlerden birinin üstünlüğü gösterilmemiştir. [[K7 s. 894]]</p>
 <ul><li><b>Atriyoözofageal fistül.</b> Girişimci özofagus sıcaklık probu ve orogastrik tüp içinden yerleştirilen bir özofagus retraksiyon cihazı isteyebilir. [[K7 s. 894]]</li>
@@ -104,12 +104,17 @@ ${kl04gSekil('girisim','Hangi girişimde hangi görüntüleme?','Transözofageal
 
 <section class="wrap blk ders-sec" id="kl04g-karotis"><h2>Karotis plağından klinik bulguya</h2>
 <p class="intro">Ana karotisin çatallanması, özellikle internal karotisin başlangıcı, geçici iskemik atağa veya inmeye yol açabilen aterosklerotik plakların sık yerleşim yeridir. [[K7 s. 896]]</p>
-${kl04gSekil('emboli','Embolinin ulaştığı damarı seçin','Kollateral kanlanması olmayan bir alana giden embolinin belirti verme olasılığı daha yüksektir. [[K7 s. 896]]')}
+${kl04gSekil('emboli','Embolinin ulaştığı damarı seçin','Kollateral kanlanması olmayan bir alana giden embolinin belirti verme olasılığı daha yüksektir. [[K7 s. 896]]','Yandan beyin görünümü; ÖSA alanı medial yüzdedir, burada üst kenar şeridi olarak gösterilir. OSA: orta serebral arter, ÖSA: ön serebral arter.')}
 <p>İnmelerin %80’i iskemik, %20’si hemorajiktir. [[K7 s. 895]] İskemik inmeye genellikle emboli, daha seyrek tromboz neden olur ve subaraknoid kanamadan sonra ağır vazospazm da inme oluşturabilir. [[K7 s. 895]] Plaktan trombosit-fibrin veya plak materyali kopabilir, damar daralabilir ya da tromboz veya plak içine kanama lümeni tamamen kapatabilir. [[K7 s. 896]]</p>
 <ul><li><b>Süre.</b> Kitabın aktardığı geleneksel tanımda inme 24 saatten uzun süren defisittir ve patolojik karşılığı çoğunlukla fokal beyin infarktıdır. [[K7 s. 895–896]] Geçici iskemik atakta (GİA) defisit 24 saat içinde düzelir ve neden ileri darlıkta düşük akım ya da ekstrakraniyal damardan veya kalpten gelen emboli olabilir. [[K7 s. 896]]</li>
 <li><b>Seyir ve yaygınlık.</b> Bulgu ve belirtilerin giderek ağırlaşması ilerleyen inmeyi düşündürür. [[K7 s. 896]] Tam inmede ilgili alan bütünüyle etkilenmiştir (örneğin hemipleji), inkomplet inmede ise aynı alanda iskemi riski taşıyan doku kalır (örneğin hemiparezi). [[K7 s. 896]] Büyük inmeden önce GİA veya minör inme görülmesi sıktır. [[K7 s. 896]]</li></ul>
 <h3>Hangi lezyona girişim düşünülür?</h3>
-${kl04gSekil('darlik','Semptom ve darlığı birlikte değerlendirin','K7, cerrahi girişim endikasyonlarını darlığın derecesi ve aynı taraftaki semptomlarla birlikte tanımlar. [[K7 s. 896]]')}
+<table class="tbl"><thead><tr><th>Hasta grubu</th><th>Darlık</th><th>K7’deki yaklaşım</th></tr></thead><tbody>
+<tr><td>GİA</td><td>Aynı tarafta ağır, &gt; %70</td><td>Cerrahi girişim [[K7 s. 896]]</td></tr>
+<tr><td>Minör (inkomplet) inme</td><td>Aynı tarafta ağır</td><td>Cerrahi girişim [[K7 s. 896]]</td></tr>
+<tr><td>Aynı tarafta semptom</td><td>%30–70 (çoğu kez ülsere plak)</td><td>Cerrahi girişim [[K7 s. 896]]</td></tr>
+<tr><td>Asemptomatik</td><td>&gt; %60</td><td>Eskiden endarterektomi, K7’de stent [[K7 s. 896]]</td></tr></tbody></table>
+${kl04gSekil('darlik','Darlığı kaydırın, grubu seçin','K7, cerrahi girişim endikasyonlarını darlığın derecesi ve aynı taraftaki semptomlarla birlikte tanımlar. [[K7 s. 896]]','Karotis çatalının boyuna kesiti ve internal karotis kesiti şematiktir; aralıklar K7 s. 896’dan alınmıştır.')}
 <div class="note plain"><b>Atlas notu.</b> Kitap asemptomatik &gt; %60 darlıkta artık stenti önerir. Güncel Avrupa (ESVS) ve AHA/ASA kılavuzları seçilmiş asemptomatik hastada öncelikle endarterektomiyi önerir; stent, özellikle cerrahi riski yüksek hastada bir seçenektir.</div>
 <h3>Riski hastaya göre değerlendirme</h3>
 <p>Hastayı değerlendirirken ölüm riski ile yeni bir nörolojik defisit gelişme riskini ayrı ele alın. [[K7 s. 896]] Açık cerrahide mortalite %1–4’tür ve ölümler başlıca kardiyak komplikasyonlara, özellikle miyokart infarktüsüne bağlıdır. [[K7 s. 896]] Perioperatif morbidite %4–10 olup ağırlıkla nörolojiktir ve ameliyat öncesinde defisiti olanlar nörolojik olay açısından en yüksek riski taşır. [[K7 s. 896]]</p>
@@ -117,7 +122,7 @@ ${kl04gSekil('darlik','Semptom ve darlığı birlikte değerlendirin','K7, cerra
 
 <section class="wrap blk ders-sec" id="kl04g-genel"><h2>Karotis endarterektomisinde beyni ve kalbi korumak</h2>
 <p class="intro">Ortalama arter basıncını hastanın alışılmış düzeyinde veya biraz üzerinde tutmak ve taşikardiden kaçınmak, beyin ve kalp perfüzyonunu korumanın temelidir. [[K7 s. 897]]</p>
-${kl04gSekil('basinc','Basınç veya ritim değiştiğinde yanıtı seçin','Vazodilatörün seçimi hipertansiyonun derecesine bağlıdır. [[K7 s. 898]]')}
+${kl04gSekil('basinc','Monitördeki bulguyu seçin, tedaviye yanıtı izleyin','Vazodilatörün seçimi hipertansiyonun derecesine bağlıdır. [[K7 s. 898]]','Şematik EKG ve arter içi basınç izi; genlikler ölçekli değildir, kitap bu bulgular için sayısal eşik vermez.')}
 <ul><li><b>Başlangıç durumunu kaydedin.</b> Endarterektomi hastalarının çoğu ileri yaşta, hipertansif ve yaygın arteriyosklerotiktir, birçoğunda diyabet de vardır. [[K7 s. 897]] Mevcut nörolojik defisitleri tanımlayın ve eşlik eden hastalıkları kontrol altına alın. [[K7 s. 897]] Yeni postoperatif defisitlerin çoğu cerrahi teknikle ilişkili görünür. [[K7 s. 897]]</li>
 <li><b>Kardiyak durum ve glisemi.</b> Olağan kardiyak ilaçları cerrahiye kadar zamanında sürdürün, kan basıncını ve glisemiyi kontrol edin. [[K7 s. 897]] Anjina stabil ve kontrol altında olmalı, belirgin konjestif kalp yetersizliği bulguları bulunmamalıdır. [[K7 s. 897]] Kontrolsüz hiperglisemi iskemik beyin hasarını ağırlaştırarak morbiditeyi artırabilir ve ileri yaştaki hasta premedikasyona daha duyarlı olabilir. [[K7 s. 897]]</li>
 <li><b>İzlem.</b> Arter içi basınç hemen her hastada izlenir, EKG’ye iskemi için V5 derivasyonu eklenir ve bilgisayarlı sürekli ST analizi tercih edilir. [[K7 s. 897]] Önemli kan kaybı veya sıvı kayması olağan değildir. [[K7 s. 897]] <a href="#/dersler/fizik/06b">Arter basıncı ölçümü</a></li>
@@ -129,7 +134,7 @@ ${kl04gSekil('basinc','Basınç veya ritim değiştiğinde yanıtı seçin','Vaz
 
 <section class="wrap blk ders-sec" id="kl04g-sant"><h2>Klemp altında şant gereksinimini değerlendirme</h2>
 <p class="intro">Geçici şant yetersiz serebral oksijenlenmeyi önleyebilir, ancak yerleştirilirken ateromu koparıp emboliye neden olabilir. [[K7 s. 899]]</p>
-${kl04gSekil('klemp','Klemp sonrası hangi bilgi elinizde?','Bazı cerrahlar rutin şant kullanır, ancak şantın sonuçlara etkisine ilişkin veriler kesin değildir. [[K7 s. 899]]')}
+${kl04gSekil('klemp','Klemp altında karşı taraftan gelen kanı izleyin','Bazı cerrahlar rutin şant kullanır, ancak şantın sonuçlara etkisine ilişkin veriler kesin değildir. [[K7 s. 899]]','Şematik çizim; güdük basıncı, klempin kraniyalindeki internal karotiste ölçülür ve Willis poligonunun tam olduğu varsayılır. Tek sayısal eşik 50 mmHg’dir. [[K7 s. 899]]')}
 <p>Rutin şant postoperatif nörolojik defisitleri artırabilir. [[K7 s. 899]] Çok kanallı kayıt ve bilgisayarlı işleme elektroensefalografinin (EEG) duyarlılığını artırabilir. [[K7 s. 899]] Yine de ne EEG ne somatosensoriyel uyarılmış potansiyeller (SSEP) şant gereğini veya sonradan defisit gelişeceğini yeterli duyarlılık ve özgüllükle öngörür. [[K7 s. 899]]</p>
 <p>Şant kararında sorulan soru, klemp konulduğunda karşı taraftan gelen kanın ilgili hemisfere yetip yetmediğidir. [[K7 s. 899]] Güdük basıncı bu soruyu damar içi basınç üzerinden, NIRS ise hemisferin oksijenlenmesi üzerinden ele alır. [[K7 s. 899]]</p><p>Ksenon-133 ile bölgesel serebral kan akımı, transkraniyal Doppler ile orta serebral arter akım hızı, juguler venöz oksijen satürasyonu ve transkonjonktival oksijen gerilimi de tek başına yeterince güvenilir değildir. [[K7 s. 899]]</p>
 <h3>Rejyonal anestezi ve uyanık hasta</h3>
@@ -158,7 +163,13 @@ ${kl04gSekil('ped','Ön–arka yerleşimde iki pedi bulun','Ön ped ventrikül a
 
 <section class="wrap blk ders-sec" id="kl04g-sok"><h2>Şoku zamanlama ve derlenmeyi izleme</h2>
 <p class="intro">K7’nin ritme göre verdiği enerjiler aşağıdadır ve amaç miyokart hasarını sınırlayan en düşük etkili enerjiyi kullanmaktır. [[K7 s. 901–902]]</p>
-${kl04gSekil('enerji','Ritmi seçin · senkronizasyonu ve enerjiyi okuyun','İlk şok etkisizse ritimden bağımsız olarak daha yüksek enerji gerekir. [[K7 s. 902]]')}
+<table class="tbl"><thead><tr><th>Ritim</th><th>Senkronizasyon</th><th>Enerji</th></tr></thead><tbody>
+<tr><td>AF dışı SVT</td><td>QRS ile</td><td>25–50 J [[K7 s. 901]]</td></tr>
+<tr><td>AF</td><td>QRS ile</td><td>En az 50–100 J, çoğu kez daha yüksek [[K7 s. 902]]</td></tr>
+<tr><td>Stabil VT</td><td>QRS ile</td><td>25–50 J [[K7 s. 902]]</td></tr>
+<tr><td>İnstabil VT</td><td>QRS ile</td><td>200–360 J [[K7 s. 902]]</td></tr>
+<tr><td>VF</td><td>Yok</td><td>200–360 J [[K7 s. 902]]</td></tr></tbody></table>
+${kl04gSekil('enerji','Ritmi seçin · senkronizasyonu ve enerjiyi okuyun','İlk şok etkisizse ritimden bağımsız olarak daha yüksek enerji gerekir. [[K7 s. 902]]','Şematik EKG şeritleri; ölçek defibrilatörün 400 J üst sınırına göre çizilmiştir. [[K7 s. 903]]')}
 <ol><li><b>Preoksijenasyon ve hipnoz.</b> Premedikasyon gerekmez, 1–2 dakikalık hafif genel anestezi yeterlidir. [[K7 s. 903]] Genellikle kısa etkili propofol veya metoheksital seçilir. [[K7 s. 903]] Etomidat da kullanılabilir ancak hastanın ses çıkarmasına (fonasyona) yol açabilir. [[K7 s. 903]] %60–100 oksijenle 3–5 dakika preoksijenasyondan sonra hasta ile konuşmayı sürdürerek sedatif-hipnotiği 30–60 saniye aralarla küçük artışlarla verin. [[K7 s. 903]]</li>
 <li><b>Şoka hazır olma.</b> Sürekli sözel temas, genellikle propofolle sağlanan amnezi için dozun yeterliliğini değerlendirmede en iyi yöntem olabilir. [[K7 s. 903]] Sözel yanıt kesilince şok verilir ve bazı klinisyenler göz kapağı refleksinin kaybını son nokta alır. [[K7 s. 903]]</li>
 <li><b>Elektrot ve temas.</b> Derin sedasyon veya hafif genel anesteziden sonra kendinden yapışkanlı pedler ya da 8–13 cm’lik kaşıklar kullanılabilir. [[K7 s. 901]] Büyük kaşık akımı geniş alana dağıtarak şoka bağlı miyokart nekrozunu azaltmaya yardımcı olur. [[K7 s. 901]] Ön–yan yerleşimde bir elektrot sağda sternum yanında ikinci interkostal aralığa, diğeri solda midklaviküler hatta beşinci interkostal aralığa konur. [[K7 s. 901]] Ön–arka seçenekte ön ped beşinci interkostal aralıkta apeks üzerinde, arka ped sol skapulanın altındadır. [[K7 s. 901]]</li>

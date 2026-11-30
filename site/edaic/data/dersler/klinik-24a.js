@@ -73,9 +73,9 @@ const KL24A_DALLAR = {
   ],
 };
 
-function kl24aSekil(ad, baslik) {
+function kl24aSekil(ad, baslik, dip) {
   const dallar = KL24A_DALLAR[ad].map(([etiket, , , metin]) => '<p><b>' + etiket + '</b> · ' + metin + '</p>').join('');
-  return '<div class="viz kl24a-sekil"><div class="viz-head"><h3>' + baslik + '</h3></div><div data-viz="kl24a_' + ad + '">' + dallar + '</div><p class="viz-cap" aria-live="polite"></p></div>';
+  return '<div class="viz kl24a-sekil"><div class="viz-head"><h3>' + baslik + '</h3></div><div data-viz="kl24a_' + ad + '">' + dallar + '</div><p class="viz-cap" aria-live="polite"></p>' + (dip ? '<p class="viz-foot">' + dip + '</p>' : '') + '</div>';
 }
 
 SAYFALAR['dersler/klinik/24a'] = {
@@ -86,7 +86,7 @@ SAYFALAR['dersler/klinik/24a'] = {
 <button data-scroll="kl24a-program">ERAS ve sonuçları</button><button data-scroll="kl24a-ekip">Bakımın sürekliliği</button><button data-scroll="kl24a-stres">Ağrı ve ileus</button><button data-scroll="kl24a-risk">Risk ve tedaviler</button><button data-scroll="kl24a-aliskanlik">Sigara ve alkol</button><button data-scroll="kl24a-icecek">Karbonhidrat</button><button data-scroll="kl24a-mide">Berrak sıvılar</button><button data-scroll="kl24a-p1">Part I</button><button data-scroll="kl24a-p2">Part II</button><button data-scroll="kl24a-ozet">Özet</button></nav>
 <section class="wrap blk ders-sec" id="kl24a-program"><h2>ERAS’ın başarısı nasıl ölçülür?</h2>
 <p class="intro">Cerrahi sonrası hızlandırılmış iyileşme (ERAS), tek tek küçük yararlar sağlayabilen girişimleri ortak bir bakım planında birleştirir. [[K7 s. 2096]]</p>
-${kl24aSekil('program','Bir sonuç ölçütü seçin')}
+${kl24aSekil('program','ERAS çarkı: üç dönemin bileşenleri ve sonuç ölçütleri','K7 Şekil 48–1’deki bileşenler kendi çizimimizle; akan noktalar bileşenlerin birikimini simgeler. [[K7 s. 2096–2098]]')}
 <p>Cerrahi ve anestezideki ilerlemeler, hasta riski hesaba katıldığında perioperatif mortalite ve morbiditeyi zamanla azaltmıştır. [[K7 s. 2095–2096]] Daha az komplikasyon ve daha hızlı iyileşme için farklı disiplinlerin perioperatif bakım boyunca birlikte çalışması gerekir. [[K7 s. 2096]]</p>
 <ul><li><b>Marjinal kazanımların birikimi.</b> Analjezi, beslenme desteği ve fizik tedavinin tek başına yararı sınırlı olabilir; eşgüdümlü uygulandıklarında etkileri birbirine eklenebilir veya birbirini güçlendirebilir. [[K7 s. 2096]]</li>
 <li><b>Ortak yol.</b> Hızlandırılmış iyileşme programı (ERP), hızlı cerrahi bakım (fast-track) ve ERAS bu çok disiplinli yaklaşımın adlarıdır. [[K7 s. 2096]] Kanıta dayalı uygulamalar bakımın sürekliliğini sağlar, uygulama farklılıklarını, organ işlev bozukluğunu ve postoperatif komplikasyonları azaltarak iyileşmeyi hızlandırır. [[K7 s. 2093]] [[K7 s. 2096]]</li>
@@ -100,7 +100,7 @@ ${kl24aSekil('program','Bir sonuç ölçütü seçin')}
 
 <section class="wrap blk ders-sec" id="kl24a-ekip"><h2>Cerrahi kararından birinci basamağa</h2>
 <p class="intro">Perioperatif cerrahi ev, ERP’lerin bir evrimi sayılan ve ERAS’ın bazı bileşenlerini yerel bakım koşullarına uyarlayan, hastayı merkezine alan bir ekip modelidir. [[K7 s. 2093]] [[K7 s. 2099]]</p>
-${kl24aSekil('ekip','Hastanın bakımındaki üç döneme geçin')}
+${kl24aSekil('ekip','Perioperatif cerrahi evde hastanın yolu','Şematik. Anestezist bakım birimleri arasında eşgüdümü üstlenir. [[K7 s. 2093]] [[K7 s. 2099]]')}
 <p>Anestezistin görevi, ameliyat öncesi tıbbi durumu düzeltmek ve gereksiz açlığı önlemekle başlar. [[K7 s. 2099]] Ameliyatta nöroendokrin stres yanıtını hafifletmek, sonrasında ağrı ve diğer belirtileri birden çok yöntemle tedavi etmek aynı planın parçalarıdır. [[K7 s. 2099]] Ağrının azalması, hastanın erken hareket edebilmesi ve ağızdan beslenmeye dönebilmesi toparlanmayı hızlandırır. [[K7 s. 2099]]</p>
 <p>Bakım birimlerini birbirine bağlayan bu görev, anesteziyoloji uzmanlık ve üst uzmanlık eğitiminin perioperatif bakımın bütününü kapsamasını gerektirir. [[K7 s. 2099]]</p>
 <h3>Hasta ve aile görüşmeye nasıl katılır?</h3>
@@ -109,7 +109,7 @@ ${kl24aSekil('ekip','Hastanın bakımındaki üç döneme geçin')}
 
 <section class="wrap blk ders-sec" id="kl24a-stres"><h2>Analjezi, hareket ve bağırsak işlevi</h2>
 <p class="intro">Cerrahi stres yanıtının büyüklüğü uyaranın şiddetine, hipotermiye ve psikolojik strese bağlıdır; nöral blok ve daha az invaziv cerrahi bu yanıtı hafifletebilir. [[K7 s. 2094]]</p>
-${kl24aSekil('stres','Girişimin iyileşmeye etkisini izleyin')}
+${kl24aSekil('stres','Nosiseptif iletim, blok yeri ve stres yanıtı','Çubuklar ve ileus eğrisi şematiktir, ölçülmüş değer değildir; stres yanıtını hafifleten girişimler K7 Şekil 48–2’dedir. [[K7 s. 2094–2095]] [[K7 s. 2098]]')}
 <ul><li><b>Stres yanıtı ve hafifletme yolları (Şekil 48–2).</b> Cerrahi stres ağrı, katabolizma, bağışıklık bozukluğu, bulantı-kusma, ileus, akciğer işlevinde bozulma, kardiyak gereksinim artışı, pıhtılaşma-fibrinoliz bozukluğu, serebral işlev bozukluğu, sıvı dengesinde değişim, uyku bozukluğu ve yorgunluk doğurur. [[K7 s. 2098]] Hafifletenler: minimal invaziv cerrahi; aferent nöral blok (lokal infiltrasyon, periferik sinir blokları, epidural/spinal); farmakolojik girişimler (nonopioid multimodal analjezi, antiemetikler, glukokortikoidler, statinler, β-blokaj, α<sub>2</sub> agonistler, insülin ve anabolik ajanlar, beslenme, sistemik lokal anestezikler); hipoterminin önlenmesi, pre- ve intraoperatif sıvı optimizasyonu, preoperatif karbonhidrat. [[K7 s. 2098]]</li>
 <li><b>Torasik epidural.</b> Majör açık abdominal ve torasik girişimlerde lokal anestezikle torasik epidural blok güçlü analjezi sağlar, mobilizasyonu kolaylaştırır, ileusun sıklığını ve şiddetini azaltır. [[K7 s. 2094]]</li>
 <li><b>İstirahatte ve harekette ağrı.</b> Epidural lokal anesteziğe düşük doz opioid eklenmesi, her iki durumda da sistemik opioidden daha iyi analjezi sağlar. [[K7 s. 2094]] Sistemik opioid tüketimi ve yan etkileri azalınca hasta daha erken hareket eder ve ağızdan beslenebilir; egzersize dönüş hızlanır, vücut kütlesi kaybı hafifler. [[K7 s. 2094]]</li>
@@ -129,27 +129,27 @@ ${kl24aSekil('stres','Girişimin iyileşmeye etkisini izleyin')}
 
 <section class="wrap blk ders-sec" id="kl24a-risk"><h2>Hastanın riski ve süregelen tedavileri</h2>
 <p class="intro">Komplikasyon olasılığını azaltmak cerrahi iyileşmeyi destekler; bu amaçla ameliyat öncesi değerlendirmede hastanın işlevsel ve fizyolojik durumu da ele alınır. [[K7 s. 2101]]</p>
-${kl24aSekil('risk','Değerlendirmenin amacını seçin')}
+${kl24aSekil('risk','Değerlendirmenin amacını seçin','Şematik; merkez örneği risk düzeltmesi kavramını gösterir, kitap verisi değildir. [[K7 s. 2101]]')}
 <p>Kardiyovasküler, solunumsal ve metabolik komplikasyon riskini değerlendiren uluslararası kılavuzlar ayrıntılı biçimde incelenmiştir. [[K7 s. 2101]] Hastanın ameliyat öncesi işlevsel ve fizyolojik durumunun nasıl ölçüleceği ve iyileştirileceği ise görece daha az ele alınmıştır. [[K7 s. 2101]]</p>
 <details class="kl24a-yorum"><summary>İki merkezin komplikasyon oranı farklı. Bunu nasıl yorumlarsınız?</summary><p>Tek bir hastanın ameliyat sonrası riskini tahmin etmek için kullandığınız girişime özgü puan ile merkezlerin sonuçlarını karşılaştırırken yanıtladığınız soru farklıdır. [[K7 s. 2101]] İlkinde hastanın komorbiditeleri, planlanan ameliyat ve biyokimyasal veriler öne çıkar; ikincisinde karşılaştırmayı hastaların riskine göre düzelten bir sistem gerekir. [[K7 s. 2101]]</p></details></section>
 
 <section class="wrap blk ders-sec" id="kl24a-aliskanlik"><h2>Sigara ve alkol için görüşmeyi planlamak</h2>
 <p class="intro">Sigara, madde kötüye kullanımı ve aşırı alkol tüketimi postoperatif komplikasyonlar için risk etkenleridir. [[K7 s. 2101]]</p>
-${kl24aSekil('aliskanlik','Bırakma desteğini seçin')}
+${kl24aSekil('aliskanlik','Bırakma programının zamanlaması ve kazanımı','%41 azalma göreli olarak 100 → 59 çizilmiştir; alkol eğrisi şematiktir. [[K7 s. 2101–2102]]')}
 <p>Cerrahi risk ve eşlik eden hastalıklar değerlendirilirken, hastanın kısa ve uzun vadede sağlığını ve yaşam kalitesini etkileyen alışkanlıkları değiştirmek için fırsat doğar. [[K7 s. 2101]] Perioperatif girişimler komplikasyon riskini ve maliyeti azaltabilir, iyileşmeyi hızlandırabilir. [[K7 s. 2101]]</p>
 <p><b>%41 neyi ifade eder?</b> Kitabın aktardığı meta-analizde, cerrahi türünden bağımsız olarak ameliyat öncesi sigarayı bırakma ile postoperatif komplikasyonlarda %41 azalma bulunmuştur. [[K7 s. 2101]] Bu kazanım özellikle yara iyileşmesiyle ilgili sorunlarda ve akciğer komplikasyonlarında görülmüştür. [[K7 s. 2101]]</p>
 <details class="kl24a-yorum"><summary>Hasta “Kısa bir öneri yeter mi?” diye sorarsa ne söylersiniz?</summary><p>Görüşmede sigarayı bırakmanın beklenen yararını yara ve akciğer komplikasyonları üzerinden somutlaştırın. [[K7 s. 2101]] Ardından hastaya danışmanlıkla ilaç desteğinin haftalar boyunca birlikte verildiği programı açıklayın. [[K7 s. 2101–2102]] Aşırı alkol tüketimi de varsa görüşmenin ayrı bir hedefi, bırakma sürecindeki yoksunluk riskini azaltmaktır. [[K7 s. 2102]]</p></details></section>
 
 <section class="wrap blk ders-sec" id="kl24a-icecek"><h2>Karbonhidrat içeceğinden ne beklenebilir?</h2>
 <p class="intro">Preoperatif açlık ve cerrahi stres insülin direncine yol açar; yeterli sıvı ve enerji sağlanması postoperatif insülin direncini hafifletebilir. [[K7 s. 2102]]</p>
-${kl24aSekil('icecek','Cerrahi türünü veya içme biçimini değiştirin')}
+${kl24aSekil('icecek','Cerrahi türünü, içeceği veya içme biçimini değiştirin','İnsülin eğrisi ve direnç çubukları şematiktir; yönler K7’den. [[K7 s. 2102]]')}
 <p>Ön bulgularda, örneğin indüksiyondan 2–3 saat önce verilen 50 g maltodekstrinle, ameliyat öncesi karbonhidrat alımı güvenli bulunmuştur. [[K7 s. 2102]] Bu çalışmalarda insülin direnci, açlık hissi, yorgunluk ve postoperatif bulantı-kusma azalmıştır. [[K7 s. 2102]] Karbonhidrat içeceklerinin bağırsak ve bağışıklık işlevlerinin toparlanmasına da olumlu etkisi bildirilmiştir. [[K7 s. 2102]]</p>
-${kl24aSekil('zaman','İndüksiyondan geriye doğru sayın')}
+${kl24aSekil('zaman','İndüksiyon saatine göre susuz kalınan süre','Süreler kitaptaki 2 saat ve 2–3 saat aralığından hesaplanır. [[K7 s. 2102–2103]]')}
 <details class="kl24a-yorum"><summary>“Karbonhidrat içeren herhangi bir içecek aynı işi görür mü?”</summary><p>Önce çalışılan içeceği ve cerrahinin oluşturduğu stresin büyüklüğünü belirtin. [[K7 s. 2102]] Daha sonra hastaya içeceği nasıl tüketeceğini anlatın; aynı içeceği saatlerce yudumlamak insülin direncini azaltacak yanıtı oluşturmaz. [[K7 s. 2102]] Açlık hissi veya yorgunluktaki azalma ile insülin direncindeki değişim, çalışmalarda incelenen ayrı sonuçlardır. [[K7 s. 2102]]</p></details></section>
 
 <section class="wrap blk ders-sec" id="kl24a-mide"><h2>Aspirasyon riski ile uzamış açlığın bedeli</h2>
 <p class="intro">İndüksiyonda pulmoner aspirasyonu azaltmak için önerilen açlığın olası yararı, uzun süre sıvı alamamanın zararlarıyla birlikte değerlendirilmelidir. [[K7 s. 2102]]</p>
-${kl24aSekil('mide','MR çalışmasında iki koşulu karşılaştırın')}
+${kl24aSekil('mide','MR çalışmasında rezidüel mide hacmi','Boşalma hızı şematiktir; uç değerler (400 mL, %12,5, 2 saat, ort. 21 mL) K7’den. [[K7 s. 2102–2103]]')}
 <ul><li><b>Gece boyu açlık.</b> Gece açlığından sonra sıvı verilmemesi, özellikle mekanik bağırsak hazırlığı yapılanlarda dehidratasyona yol açar; hasta rahatsızlık, uyku hâli ve ayağa kalkınca sersemlik yaşayabilir. [[K7 s. 2102]]</li>
 <li><b>İndüksiyona kalan süre.</b> K7’nin aktardığı ABD ve diğer ülke kılavuzları, pulmoner aspirasyon riski düşük hastalarda anestezi indüksiyonundan iki saat öncesine kadar berrak sıvılara izin verir. [[K7 s. 2102]] Sağlıklı gönüllülerde manyetik rezonans çalışmaları berrak sıvıların, karbonhidrat içeceklerinin veya her ikisinin bu zamanda verilmesinin güvenliğini desteklemiştir. [[K7 s. 2102–2103]]</li>
 <li><b>Çalışılan diyabet grubu.</b> Bu uygulama komplikasyonsuz tip 2 diabetes mellituslu hastalarda da denenmiş ve aspirasyon riskinde artışa işaret eden bulgu saptanmamıştır. [[K7 s. 2103]]</li>

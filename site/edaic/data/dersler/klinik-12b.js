@@ -86,7 +86,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL12B_NAV.map(([id,ad])=>`<button type="button" data-scroll="kl12b-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl12b-pozisyon"><h2>Pelvisi açığa çıkaran pozisyon</h2>
 <p class="intro">Pelvik lenf nodu diseksiyonu, retropubik prostatektomi ve sistektomide sırtüstü hastaya verilen hiperekstansiyon pelvisin görülmesini kolaylaştırır. [[K7 s. 1311]]</p>
-<div class="viz kl12b-sema"><div data-viz="kl12b_pozisyon"></div><p class="viz-foot">Resimdeki masa kırığı iliak krestin altındadır ve gövde pelvis üzerinden hafifçe ekstansiyona gelir. [[K7 s. 1311]]</p></div>
+<div class="viz kl12b-sema"><div data-viz="kl12b_pozisyon"></div><p class="viz-cap"></p><p class="viz-foot">Resimdeki masa kırığı iliak krestin altındadır ve gövde pelvis üzerinden hafifçe ekstansiyona gelir. [[K7 s. 1311]]</p></div>
 <p>İliak kresti masanın kırıldığı yere getirin ve masayı açarak kosta kenarı ile iliak krest arasındaki mesafeyi artırın. [[K7 s. 1311]] Açıklığı artırırken hastanın beline aşırı yük bindirmekten kaçının. [[K7 s. 1311]] Cerrahi alanı yatay konuma getirmek için masanın baş ucunu da aşağı eğin. [[K7 s. 1311–1312]]</p>
 <p>Kurbağa bacağı varyantında gövde aynı konumda kalır, ancak dizler fleksiyona alınır ve kalçalara abdüksiyon ile dış rotasyon verilir. [[K7 s. 1312]]</p>
 <h3>Cerrahi yaklaşım neden değişti?</h3>
@@ -95,7 +95,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 
 <section class="wrap blk ders-sec" id="kl12b-prostat"><h2>Prostatektomi için hangi hazırlık değişir?</h2>
 <p class="intro">Açık retropubik girişimde kanama ve transfüzyon hazırlığı öne çıkar, robotik girişimde ise dik Trendelenburg pozisyonunun süresi özellikle önemlidir. [[K7 s. 1313–1314]]</p>
-<div class="viz kl12b-sema"><div data-viz="kl12b_prostat">${KL12B_DALLAR.prostat.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-foot">Cerrahi yol seçildiğinde değişen hazırlık, açık girişimde pelvik venler, robotik girişimde ise pozisyonla ilişkilidir. [[K7 s. 1313–1314]]</p></div>
+<div class="viz kl12b-sema"><div data-viz="kl12b_prostat">${KL12B_DALLAR.prostat.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-cap"></p><p class="viz-foot">Sagittal kesit şematiktir: açık girişimde pelvik ven pleksusu, robotik girişimde CO₂ ve baş aşağı eğim, orşiektomide skrotal kesi öne çıkar. [[K7 s. 1313–1315]]</p></div>
 <h3>Hastayı ve girişimi tanıyın</h3>
 <p>Prostat adenokarsinomu erkeklerde deri kanserleri dışında en sık kanserdir ve 55 yaşın üzerindeki erkeklerde kansere bağlı ölüm nedenleri arasında akciğer kanserinden sonra gelir. [[K7 s. 1312]] Yaklaşık her altı erkekten biri yaşamı boyunca bu tanıyı alır. [[K7 s. 1312]]</p>
 <p>İzlemden radikal cerrahiye uzanan tedavi kararında tümörün derecesi ve evresi, yaş, serum prostat spesifik antijeni (PSA) ve eşlik eden hastalıklar birlikte değerlendirilir. [[K7 s. 1312]] Transrektal biyopsiye ultrasonografi kılavuzluk eder ve önceki manyetik rezonans (MR) görüntüleri hedef seçimine yardımcı olabilir. [[K7 s. 1312]]</p>
@@ -113,7 +113,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 <li>Hızlandırılmış iyileşme yaklaşımı standart bakım olmalıdır. [[K7 s. 1313]] Epidural anestezi açık girişimden sonra DVT’yi azaltabilir, ancak ameliyat sonrası rutin farmakolojik tromboprofilaksi bu yararı sınırlayabilir ve hızlandırılmış iyileşme programlarında epidural daha az uygulanır. [[K7 s. 1313–1314]]</li>
 <li>Analjeziye ketorolak ve parasetamol eklenmesiyle daha iyi ağrı kontrolü, daha düşük opioid gereksinimi ve bağırsak işlevlerinin daha erken dönmesi bildirilmiştir. [[K7 s. 1314]]</li></ul>
 <h3>Robotik laparoskopik girişim</h3>
-<div class="viz kl12b-sema"><div data-viz="kl12b_trend"></div><p class="viz-foot">Düz masa baş ucuna doğru bütünüyle eğilir ve pelvik cerrahide kullanılan dik Trendelenburg’da eğim sıklıkla 30°’yi aşar. [[K7 s. 1314]]</p></div>
+<div class="viz kl12b-sema"><div data-viz="kl12b_trend"></div><p class="viz-cap"></p><p class="viz-foot">Düz masa baş ucuna doğru bütünüyle eğilir ve pelvik cerrahide kullanılan dik Trendelenburg’da eğim sıklıkla 30°’yi aşar. [[K7 s. 1314]]</p></div>
 <p>Radikal prostatektomilerin çoğu laparoskopiktir ve ABD’de laparoskopik girişimlerin hemen hepsinde robot kullanılır. [[K7 s. 1314]] Pelvik nod diseksiyonu için sıklıkla 30°’yi aşan Trendelenburg gerekir. [[K7 s. 1314]] Pozisyon, süre, karın distansiyonu ve dakika ventilasyonunu artırma gereği nedeniyle endotrakeal genel anestezi uygulanır. [[K7 s. 1314]] Bağırsak distansiyonunu önlemek için nitröz oksitten kaçınılır. [[K7 s. 1314]]</p>
 <ul><li><b>Açık girişimle karşılaştırma.</b> Robotik ameliyat daha uzun sürer, ancak kan kaybı, transfüzyon, ağrı skorları, opioid ihtiyacı ve ameliyat sonrası bulantı-kusma daha az, hastanede kalış daha kısadır. [[K7 s. 1314]]</li>
 <li><b>Baş ve boyun.</b> Dik Trendelenburg baş-boyun dokularında ödem ve göz içi basıncında artış oluşturabilir. [[K7 s. 1314]] Üst hava yolu ödemiyle ekstübasyon sonrası solunum sıkıntısı, iskemik optik nöropati veya retina dekolmanıyla görme kaybı ve brakiyal pleksus hasarı bildirilmiştir. [[K7 s. 1314]]</li>
@@ -123,7 +123,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 
 <section class="wrap blk ders-sec" id="kl12b-mesane"><h2>Mesane tümöründe rezeksiyonun kapsamı</h2>
 <p class="intro">Yan duvardaki yüzeyel tümörde obturator sinirin uyarılması, radikal sistektomide ise uzun cerrahi ve kan kaybı anestezi hazırlığını belirler. [[K7 s. 1315–1316]]</p>
-<div class="viz kl12b-sema"><div data-viz="kl12b_mesane">${KL12B_DALLAR.mesane.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-foot">Transüretral girişimde koterin konumu, sistektomide ise diseksiyonun kapsamı beklenen sorunu değiştirir. [[K7 s. 1315–1316]]</p></div>
+<div class="viz kl12b-sema"><div data-viz="kl12b_mesane">${KL12B_DALLAR.mesane.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-cap"></p><p class="viz-foot">Koronal kesit şematiktir ve kas yanıtı izi niteldir; obturator sinir yan duvardaki tümöre komşu olabilir. [[K7 s. 1315]]</p></div>
 <p>Mesane kanserinde ortalama yaş 65, erkek/kadın oranı 3/1’dir. [[K7 s. 1315]] Transizyonel hücreli mesane karsinomu erkek genitoüriner sistem kanserleri arasında prostat adenokarsinomundan sonra ikinci sıradadır. [[K7 s. 1315]] Sigara öyküsüyle ilişkili koroner arter hastalığı ve kronik obstrüktif akciğer hastalığı (KOAH) sıktır, yaş veya idrar yolu tıkanıklığı böbrek hastalığına katkıda bulunabilir. [[K7 s. 1315]]</p>
 <p>Evrelemede sistoskopi ve görüntüleme kullanılır. [[K7 s. 1315]] Yüzeyel tümörde intravezikal kemoterapi, düşük dereceli ve invaziv olmayan tümörde sistoskopiyle transüretral mesane tümörü rezeksiyonu (TURBT) uygulanır. [[K7 s. 1315]] Bazı hastalarda radikal sistektomiden önce tümörü küçültmek için radyoterapi verilir ve mesane çıkarılır çıkarılmaz genellikle üriner diversiyon yapılır. [[K7 s. 1315]]</p>
 <h3>Rezektoskopla yan duvara yaklaşıldığında</h3>
@@ -138,7 +138,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 
 <section class="wrap blk ders-sec" id="kl12b-diversiyon"><h2>Üriner diversiyonda hangi bağırsak segmenti kullanıldı?</h2>
 <p class="intro">Üreterlerin bağırsağa ağızlaştırılmasından sonra idrar akımının yavaşlaması mukoza ile temas süresini uzatır ve kullanılan segmente özgü metabolik bozukluklara yol açabilir. [[K7 s. 1317]]</p>
-<div class="viz kl12b-sema"><div data-viz="kl12b_diversiyon">${KL12B_DALLAR.diversiyon.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-foot">Aynı uzun süreli idrar teması jejunum ve ileokolik segmentlerde farklı elektrolit örüntüleriyle sonuçlanabilir. [[K7 s. 1317]]</p></div>
+<div class="viz kl12b-sema"><div data-viz="kl12b_diversiyon">${KL12B_DALLAR.diversiyon.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-cap"></p><p class="viz-foot">Ok uzunlukları niteldir: kitap elektrolit değişikliklerinin yönünü ve yavaş akımla uzayan teması verir. [[K7 s. 1317]]</p></div>
 <p>Üreterosigmoidostomide bağırsak segmenti yerinde kalır. [[K7 s. 1317]] Diğer bir seçenekte segment mezenterik kanlanması korunarak ayrılır ve derideki stomaya veya üretraya bağlanır. [[K7 s. 1317]] Ayrılmış bağırsak idrarı taşıyan bir konduit olarak kullanılabilir ya da idrar tutabilen bir rezervuar, yani yeni mesane oluşturacak şekilde biçimlendirilebilir. [[K7 s. 1317]]</p>
 <ul><li><b>Jejunum.</b> Jejunal konduitte hiponatremi, hipokloremi, hiperkalemi ve metabolik asidoz gelişebilir. [[K7 s. 1317]]</li>
 <li><b>İleum veya kolon.</b> Bu segmentlerle oluşturulan konduitlerde hiperkloremik metabolik asidoz görülebilir. [[K7 s. 1317]]</li>
@@ -147,7 +147,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 
 <section class="wrap blk ders-sec" id="kl12b-testis"><h2>Testis tümöründe histolojiden diseksiyona</h2>
 <p class="intro">İlk girişim tüm testis tümörlerinde radikal inguinal orşiektomidir, sonraki tedaviyi seminomatöz ya da nonseminomatöz histoloji belirler. [[K7 s. 1317]]</p>
-<div class="viz kl12b-sema"><div data-viz="kl12b_testis">${KL12B_DALLAR.testis.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-foot">Orşiektomi ortak başlangıçtır, radyoterapi, kemoterapi ve retroperitoneal diseksiyonun sırası histoloji ve evreye göre değişir. [[K7 s. 1317–1318]]</p></div>
+<div class="viz kl12b-sema"><div data-viz="kl12b_testis">${KL12B_DALLAR.testis.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-cap"></p><p class="viz-foot">Karar yolu kitabın metnindeki sıralamadan çizilmiştir; orşiektomi her yolun ortak başlangıcıdır. [[K7 s. 1317–1318]]</p></div>
 <ul><li><b>Nonseminomatöz germ hücreli tümör.</b> Retroperitoneal lenf nodu diseksiyonunun (RPLND) hem evrelemede hem tedavide önemli yeri vardır. [[K7 s. 1317]] Düşük evrede diseksiyon veya seçilmiş hastada izlem, yüksek evrede çoğunlukla kemoterapiden sonra diseksiyon uygulanır. [[K7 s. 1317]]</li>
 <li><b>Seminom.</b> Radyasyona çok duyarlı olduğundan temel yaklaşım retroperitoneal radyoterapidir. [[K7 s. 1317]] Işın tedavisi sonrası nükste kemoterapi kullanılır. [[K7 s. 1318]] Hacimli seminomda veya genellikle nonseminomla ilişkili alfa-fetoprotein yüksekliğinde ilk tercih kemoterapidir. [[K7 s. 1318]] Kemoterapi sonrası rezidüel tümörde genellikle RPLND yapılır. [[K7 s. 1318]]</li></ul>
 <p>Sık kullanılan ajanlar sisplatin, vinkristin, vinblastin, siklofosfamid, daktinomisin, bleomisin ve etoposiddir. [[K7 s. 1318]] Diseksiyona gelen hastalar çoğunlukla 15–35 yaşındadır, ancak önceki radyoterapi ve kemoterapinin kalıcı etkileri morbidite riskini artırır. [[K7 s. 1318]]</p>
@@ -163,7 +163,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 
 <section class="wrap blk ders-sec" id="kl12b-bobrek"><h2>Böbrek tümöründe ablasyon ve nefrektomi</h2>
 <p class="intro">Girişim seçimini tümörün büyüklüğü ve yayılımıyla birlikte okuyun, çünkü küçük bir kitlenin perkütan ablasyonu ile büyük, damardan zengin bir tümörün çıkarılması farklı hazırlık gerektirir. [[K7 s. 1319–1322]]</p>
-<div class="viz kl12b-sema"><div data-viz="kl12b_bobrek">${KL12B_DALLAR.bobrek.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-foot">Küçük ve metastazsız bir tümöre perkütan ulaşmak mümkünken, büyük tümörde rezeksiyonun kapsamı kanama hazırlığını belirler. [[K7 s. 1321–1322]]</p></div>
+<div class="viz kl12b-sema"><div data-viz="kl12b_bobrek">${KL12B_DALLAR.bobrek.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-cap"></p><p class="viz-foot">Önden bakış şematiktir; radikal nefrektomide böbrek, adrenal bez ve perinefrik yağ Gerota fasyasıyla tek parça çıkarılır. [[K7 s. 1322]]</p></div>
 <p>Renal hücreli karsinom erişkin kanserlerinin yaklaşık %3’ünü, böbrek kanserlerinin %95’ini oluşturur. [[K7 s. 1319]] En sık beşinci ile altıncı dekatlar arasında görülür ve erkek/kadın oranı 2/1’dir. [[K7 s. 1319]] Sıklıkla bel ağrısı için çekilen MR gibi başka bir incelemede tesadüfen saptanır. [[K7 s. 1319]]</p>
 <p>Hematüri, yan ağrısı ve ele gelen kitleden oluşan klasik üçlü yalnızca %10’unda görülür, belirtiler çoğu kez ancak kitle belirgin büyüdüğünde ortaya çıkar. [[K7 s. 1319]] Eritrositoz, hiperkalsemi, hipertansiyon ve karaciğer metastazı olmadan gelişen hepatik işlev bozukluğu paraneoplastik bulgular arasındadır. [[K7 s. 1319]] Eritrositoz dikkat çekse de hastaların çoğu anemiktir. [[K7 s. 1321]]</p>
 <h3>Ameliyat öncesi dört soru</h3>
@@ -183,7 +183,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 
 <section class="wrap blk ders-sec" id="kl12b-trombus"><h2>Kaval trombüsün üst ucu nerede?</h2>
 <p class="intro">Tümör trombüsünün üst sınırını bilmek hem damar yolu seçimini hem de kardiyopulmoner baypas hazırlığını etkiler. [[K7 s. 1323]]</p>
-<div class="viz kl12b-sema"><div data-viz="kl12b_mayo">${KL12B_DALLAR.mayo.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-foot">Renkli sütun trombüsün ulaştığı düzeyi şematik olarak gösterir, sınıflama renal ven birleşimini, hepatik venleri ve diyaframı referans alır. [[K7 s. 1321]]</p></div>
+<div class="viz kl12b-sema"><div data-viz="kl12b_mayo">${KL12B_DALLAR.mayo.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-cap"></p><p class="viz-foot">Önden bakış; kesik çizgiler Mayo sınıflamasının referanslarıdır: renal ven girişi, girişin 2 cm üstü, hepatik venler ve diyafram. [[K7 s. 1321]]</p></div>
 <h3>Mayo sınıflaması</h3>
 <ol><li><b>Düzey I.</b> Trombüs renal venin kavaya girişindedir veya vena kava inferior içinde birleşim yerinden 2 cm’den daha az uzanmıştır. [[K7 s. 1321]]</li>
 <li><b>Düzey II.</b> Birleşimin 2 cm’den fazla üzerine çıkar ancak hepatik venlerin altında kalır. [[K7 s. 1321]]</li>
@@ -198,7 +198,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 
 <section class="wrap blk ders-sec" id="kl12b-nakil"><h2>Böbrek naklinde klemp açılmadan önce ve sonra</h2>
 <p class="intro">Alıcıyı ameliyata hazırlarken serum potasyumunu, greftin dolaşımı açıldığında ise hem potasyumu hem de yeni başlayan idrar akımını değerlendirin. [[K7 s. 1324–1325]]</p>
-<div class="viz kl12b-sema"><div data-viz="kl12b_nakil">${KL12B_DALLAR.nakil.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-foot">Arter anastomozunu izleyen ilk idrar greft işlevi hakkında bilgi verir, ancak uzun iskemi bu yanıtı geciktirebilir. [[K7 s. 1325]]</p></div>
+<div class="viz kl12b-sema"><div data-viz="kl12b_nakil">${KL12B_DALLAR.nakil.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-cap"></p><p class="viz-foot">Greft iliak fossaya retroperitoneal yerleşir; K⁺ oku ve EKG izi niteldir. [[K7 s. 1324–1325]]</p></div>
 <p>İmmünosüpresyondaki gelişmeler nakil başarısını artırarak son dönem böbrek hastalarının yaşam kalitesini yükseltmiştir. [[K7 s. 1324]] Kadavra greftlerinde üç yıllık greft sağkalımı %80–90’a ulaşarak akraba canlı verici greftlerininkine neredeyse eşitlenmiştir. [[K7 s. 1324]]</p>
 <h3>Alıcı hazırlanırken</h3>
 <ul><li><b>Zamanlama.</b> Kadavra böbreğini koruma teknikleri alıcıya nakilden önce diyaliz yapılabilmesi için 24–48 saat sağlar. [[K7 s. 1324]] Akraba canlı vericide nakil elektiftir ve alıcıyla vericinin ameliyatları eş zamanlı yürütülür. [[K7 s. 1324]]</li>
@@ -218,7 +218,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 
 <section class="wrap blk ders-sec" id="kl12b-vaka"><h2>Derlenme odasında hipotansiyon</h2>
 <p class="intro">TURP sonrasında hipotansiyon ve titreme aynı anda başlayabilir ve ilk bulgularla kesin tanı koymak mümkün olmayabilir. [[K7 s. 1325–1326]]</p>
-<div class="viz kl12b-sema"><div data-viz="kl12b_vaka">${KL12B_DALLAR.vaka.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-foot">Benzer bir arter basıncında juguler dolgunluk ile sıcak ekstremite ve dolgun nabız farklı olasılıkları öne çıkarır. [[K7 s. 1326]]</p></div>
+<div class="viz kl12b-sema"><div data-viz="kl12b_vaka">${KL12B_DALLAR.vaka.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-cap"></p><p class="viz-foot">Ağaç kitabın vaka tartışmasındaki sıradan çizilmiştir; tetkik ve destek eş zamanlı yürür. [[K7 s. 1326–1327]]</p></div>
 <div class="card"><h3>Kitabın vakası</h3><p>İnferior miyokart enfarktüsü öykülü 79 yaşındaki erkek, genel anestezi altında sorunsuz geçtiği bildirilen 90 dakikalık TURP sonrası ekstübe, henüz yanıtsız, vital bulguları stabil olarak derlenmeye gelir. [[K7 s. 1325]] Yirmi dakika sonra uyanık ama huzursuzdur, şiddetle titrer ve arter basıncı 80/35 mmHg’ye iner. [[K7 s. 1325]] Solunum 40/dk, sinüs ritminde kalp hızı 140/dk ve oksijen satürasyonu %92’dir. [[K7 s. 1325]]</p></div>
 <h3>İlk ayrım hastanın başında yapılır</h3>
 <p>Kanama, TURP sendromu, mesane perforasyonu, miyokart enfarktüsü veya iskemi, septisemi ve dissemine intravasküler koagülasyonu (DİK) birlikte düşünün. [[K7 s. 1326]] Uygun girişime yanıt yoksa daha seyrek nedenleri de araştırın. [[K7 s. 1326]] Koroner hastada hipotansiyon perfüzyonu azaltırken titreme miyokardın oksijen gereksinimini artırır, bu nedenle tedavi tanının kesinleşmesini beklememelidir. [[K7 s. 1326]]</p>
