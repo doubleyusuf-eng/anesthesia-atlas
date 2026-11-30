@@ -45,7 +45,7 @@ SAYFALAR['dersler/farmakoloji/18b'] = {
 <section class="wrap blk ders-sec" id="a18b-tca">
   <h2>Trisiklik antidepresanlar (TCA)</h2>
   <p class="intro">Bölüm 18’in santral inhibisyon girişi <a href="#/dersler/farmakoloji/18a">18a · Hipnotikler</a> dersindedir; burada amitriptilin, nortriptilin, imipramin ve dotiepin gibi TCA’lar başlangıç grubudur. [[K3 s. 284–285]]</p>
-  <div class="viz"><div class="viz-head"><h3>Antidepresan gruplarının sinaptik etki yerleri</h3></div><div data-viz="a18b_sinaps"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel monoaminerjik sinaps. [[K3 s. 285–288]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Antidepresanlar sinapsın neresinde etkili olur?</h3></div><div data-viz="a18b_sinaps"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik kesitte morfoloji ve tanecik sayısı nitel gösterilmiştir. Köşeli ilaç simgesi bloke edilen hedefi işaretler. [[K3 s. 285–288]]</p></div>
   <ul class="ozet">
     <li><b>Yapı ve kullanım.</b> Başlangıçta trisiklik halkaya dayansa da birçok ikinci kuşak ilaç farklı halka sayılarına sahiptir. Depresif hastalık, noktürnal enürezis ve kronik ağrıda adjuvan olarak kullanılırlar. [[K3 s. 285]]</li>
     <li><b>Mekanizma.</b> NA ve 5-HT nöronal alımını (alım 1) kompetitif bloke ederler, ancak antidepresan etki 2 haftayı bulabilir. Muskarinik, histaminerjik ve α-adrenoseptör blokajı ile özgül olmayan sedasyon yaparlar. [[K3 s. 285]]</li>
@@ -68,7 +68,7 @@ SAYFALAR['dersler/farmakoloji/18b'] = {
 <section class="wrap blk ders-sec" id="a18b-dozasimi">
   <h2>Trisiklik doz aşımı ve yönetimi</h2>
   <p class="intro">Depresif hastalarda nadir olmayan TCA doz aşımı; kardiyovasküler, santral ve antikolinerjik bulguların karışımını içerir. [[K3 s. 285]]</p>
-  <div class="viz"><div class="viz-head"><h3>QRS genişlemesiyle artan toksisite eşikleri</h3></div><div data-viz="a18b_qrs"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">0,1 sn ve 0,16 sn eşikleri kitaptan; EKG çizimi şematiktir. [[K3 s. 285–286]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>QRS süresi nereden nereye ölçülür?</h3></div><div data-viz="a18b_qrs"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Renkli alan QRS’nin başlangıcı ile sonu arasındadır. Süre ekseni ölçekli, dalga biçimi şematiktir. [[K3 s. 285–286]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag clin">Kardiyovasküler ve santral bulgular</span><ul class="ozet" style="margin-top:8px">
       <li>Sinüs taşikardisi sıktır; doza bağlı QT uzaması, QRS genişlemesi ve sağ dal bloğu görülür. [[K3 s. 285–286]]</li>
@@ -88,7 +88,8 @@ SAYFALAR['dersler/farmakoloji/18b'] = {
 <section class="wrap blk ders-sec" id="a18b-ssri">
   <h2>SSRI’lar ve serotonerjik sendrom</h2>
   <p class="intro">Selektif serotonin geri alım inhibitörleri (fluoksetin, paroksetin, sertralin; kitap başlığı altında venlafaksin) 5-HT’nin nöronal geri alımını seçici olarak inhibe eder. [[K3 s. 286]]</p>
-  <div class="viz"><div class="viz-head"><h3>Serotonerjik sendroma giden basamaklar</h3></div><div data-viz="a18b_serotonin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Etkileşim mekanizması ve klinik bulgular kitaptan. [[K3 s. 286–288]]</p></div>
+  <ul><li>Serotonerjik sendromun bulguları hiperrefleksi, ajitasyon, klonus ve hipertermidir. [[K3 s. 286]]</li></ul>
+  <div class="viz"><div class="viz-head"><h3>Serotoninin geri alımı ve yıkımı birlikte engellendiğinde</h3></div><div data-viz="a18b_serotonin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik kesitte büyük tanecikler serotonini, küçük tanecikler deaminasyon ürünlerini gösterir. [[K3 s. 286–287]]</p></div>
   <ul class="ozet">
     <li><b>Klinik profil.</b> Standart antidepresanlardan daha etkili değildirler, ancak daha az sedatif, daha az antikolinerjik ve doz aşımında daha az kardiyotoksik görünürler. GİS yan etkileri (bulantı, kabızlık) görülür; trombosit 5-HT alımını inhibe ederek trombosit fonksiyonunu bozduklarına ilişkin bazı kanıtlar vardır (diğer antitrombositlerle önemli olabilir). [[K3 s. 286]]</li>
     <li><b>Serotonerjik sendrom.</b> Potansiyel olarak ölümcül bu tablo hiperrefleksi, ajitasyon, klonus ve hipertermiyle karakterizedir. En sık neden MAOI + SSRI kombinasyonudur; fenilpiperidin opioidler (özellikle petidin) zayıf 5-HT geri alım inhibitörü olup sendromu tetikleyebilir. [[K3 s. 286]]</li>
@@ -101,7 +102,8 @@ SAYFALAR['dersler/farmakoloji/18b'] = {
 <section class="wrap blk ders-sec" id="a18b-maoi">
   <h2>Monoamin oksidaz inhibitörleri ve genel anestezi</h2>
   <p class="intro">MAOI’ler dirençli depresyon, obsesif kompulsif bozukluk, kronik ağrı sendromları ve migrende oral kullanılır; ciddi yan etki ve hepatotoksisite riski nedeniyle birinci basamak değildirler. [[K3 s. 287]]</p>
-  <div class="viz"><div class="viz-head"><h3>MAOI altında sempatomimetik ve opioid seçimi</h3></div><div data-viz="a18b_maoi"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Metabolik yollar ve kontrendikasyonlar kitaptan. [[K3 s. 287–288]]</p></div>
+  <ul><li>Acil cerrahide MAOI alan hastaya petidin verilmemelidir. Fentanille de etkileşim bildirilmiştir. [[K3 s. 287–288]]</li></ul>
+  <div class="viz"><div class="viz-head"><h3>Acil cerrahide MAOI kullanan hastada vazopresör seçimi</h3></div><div data-viz="a18b_maoi"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Her iki dal da kardiyovasküler desteğe ihtiyaç duyulan durum içindir. [[K3 s. 288]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag clin">Nonselektif geri dönüşümsüz ve RIMA</span><ul class="ozet" style="margin-top:8px">
       <li>MAO-A tercihen 5-HT ve katekolaminleri, MAO-B tiramin ve feniletilamini deamine eder. [[K3 s. 287]]</li>
@@ -122,7 +124,8 @@ SAYFALAR['dersler/farmakoloji/18b'] = {
 <section class="wrap blk ders-sec" id="a18b-atipik">
   <h2>Atipik ajanlar: mianserin ve lityum karbonat</h2>
   <p class="intro">Tetrasiklik mianserin presinaptik α₂ blokajıyla etki ederken, dar terapötik indeksli lityum karbonat nörotransmiter salınımını azaltır ve perioperatif riskler taşır. [[K3 s. 288]]</p>
-  <div class="viz"><div class="viz-head"><h3>Lityumun dar terapötik aralığı ve toksisitesi</h3></div><div data-viz="a18b_lityum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">0,5–1,5 mmol/L eşikleri kitaptan; bant genişlikleri şematiktir. [[K3 s. 288]]</p></div>
+  <ul><li><b>Terapötik plazma düzeyi</b> 0,5–1,5 mmol/L’dir. [[K3 s. 288]]</li><li><b>Bu aralığın üzerinde</b> kusma, karın ağrısı, ataksi, konvülziyonlar, aritmiler ve ölüm görülebilir. [[K3 s. 288]]</li></ul>
+  <div class="viz"><div class="viz-head"><h3>Lityum nörotransmiter salınımını nasıl değiştirir?</h3></div><div data-viz="a18b_lityum"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik karşılaştırmada tanecik sayısı salınımdaki değişimin yönünü gösterir. [[K3 s. 288]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag basic">Mianserin</span><ul class="ozet" style="margin-top:8px">
       <li>Özellikle sedasyon gereken depresif hastalıkta kullanılan tetrasiklik bileşiktir. [[K3 s. 288]]</li>

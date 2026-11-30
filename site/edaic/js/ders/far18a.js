@@ -1,165 +1,202 @@
-/* Hipnotikler ve anksiyolitikler · K3, Türkçe çalışma çevirisi, s. 279–284. */
+/* Farmakoloji 18a · Özgün mekanizma çizimleri, K3 s. 279–284. */
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const ortada = { a: 'middle', c: 'b' };
-  const secim = (ad, adlar) => ({
-    id: 'secili', ad, liste: adlar.map(d => ({ d, ad: d })),
-  });
-
-  const gabaVeri = {
-    'GABAA (GABA)': 'GABA, ligand kapılı Cl⁻ kanalının açılma sıklığını artırarak Cl⁻ iletkenliğini yükseltir ve membranı hiperpolarize eder. [[K3 s. 279]]',
-    'GABAA (+BDZ)': 'Benzodiazepinler aktive olmuş GABAA reseptörünün α alt birimine bağlanır ve Cl⁻ iletkenliğini güçlendirir. [[K3 s. 279]]',
-    'GABAB (Baklofen)': 'Metabotropik GABAB reseptörü G-proteiniyle K⁺ iletkenliğini artırır; baklofen spastisiteyi yalnız GABAB ile azaltır. [[K3 s. 279]]',
-  };
-  VIZ.a18a_gaba = (el) => SEKIL.sahne(el, {
-    baslik: 'GABAA ve GABAB reseptör mekanizmaları',
-    vb: [640, 250], vbDar: [360, 304], hareket: true, sure: 4,
-    secenek: secim('Reseptör durumu', Object.keys(gabaVeri)),
-    metin: p => gabaVeri[p.secili],
-    ciz: (S, t, { secili }) => {
-      const b = secili === 'GABAB (Baklofen)';
-      const bdz = secili === 'GABAA (+BDZ)';
-      const W = S.w, mY = S.dar ? 94 : 88;
-      let svg = S.kutu(12, mY, W - 24, 34, { dolgu: 'chip', renk: 'line', r: 6 })
-        + S.t(W - 22, mY + 22, 'Membran', { a: 'end', c: 'k m' });
-      if (!b) {
-        const kx = W * 0.42;
-        svg += S.kutu(kx - 56, mY - 22, 112, 78, { dolgu: 'basic-soft', renk: 'basic', w: 2.5 })
-          + S.kutu(kx - 14, mY - 24, 28, 82, { dolgu: 'paper', renk: 'basic', r: 4 })
-          + S.t(kx, 20, ['GABAA (5 alt birim:', '2α, β, δ, γ)'], { a: 'middle', c: 'b k', lh: 18 });
-        svg += S.rozet(kx - 76, mY - 12, 'GABA', { dolgu: 'accent-soft', renk: 'accent', w: 60 });
-        if (bdz) svg += S.rozet(kx + 84, mY - 12, 'BDZ → α', { dolgu: 'clin-soft', renk: 'clin', w: 78 });
-        const yol = [[kx, mY - 32], [kx, mY + 84]];
-        svg += S.ok(yol, { renk: bdz ? 'clin' : 'basic', w: bdz ? 5 : 3 })
-          + S.akis(yol, t, { renk: bdz ? 'clin' : 'basic', n: bdz ? 5 : 3, hiz: bdz ? 0.65 : 0.35 })
-          + S.t(kx + 24, mY + 72, bdz ? 'Cl⁻ girişi ↑↑' : 'Cl⁻ girişi ↑', { c: 'b', renk: bdz ? 'clin' : 'basic' });
-        const sy = S.dar ? 202 : 196;
-        return svg + S.kutu(18, sy, W - 36, S.dar ? 88 : 42, {
-          dolgu: 'ok-soft', renk: 'ok',
-          yazi: S.dar ? ['Hiperpolarizasyon', 'Esas postsinaptik · BZ1/BZ2 alt tipleri'] : 'Hiperpolarizasyon · Esas postsinaptik · BZ1 anksiyoliz, BZ2 sedasyon',
-          lh: 22,
-        });
-      }
-      const kx = W * 0.34, gx = W * 0.68;
-      svg += S.kutu(kx - 48, mY - 18, 96, 68, { dolgu: 'accent-soft', renk: 'accent', w: 2.5, yazi: 'GABAB', lh: 18 })
-        + S.rozet(kx, mY - 32, 'Baklofen', { dolgu: 'accent-soft', renk: 'accent', w: 80 })
-        + S.ok([[kx + 50, mY + 22], [gx - 42, mY + 22]], { renk: 'accent', w: 2.5 })
-        + S.t((kx + gx) / 2, mY + 14, 'G-prot.', { a: 'middle', c: 'k' })
-        + S.kutu(gx - 38, mY - 14, 76, 62, { dolgu: 'basic-soft', renk: 'basic', yazi: 'K⁺ kanalı', yc: 'b k' });
-      const kyol = [[gx, mY + 74], [gx, mY - 36]];
-      svg += S.ok(kyol, { renk: 'clin', w: 3.5 })
-        + S.akis(kyol, t, { renk: 'clin', n: 3, hiz: 0.4 })
-        + S.t(gx + 16, mY - 22, 'K⁺ çıkışı ↑', { c: 'b', renk: 'clin' });
-      const sy = S.dar ? 202 : 196;
-      return svg + S.kutu(18, sy, W - 36, S.dar ? 88 : 44, {
-        dolgu: 'ok-soft', renk: 'ok',
-        yazi: S.dar ? ['Hiperpolarizasyon (metabotropik)', 'Beyin pre/postsinaptik · Arka boynuz'] : 'Hiperpolarizasyon · Beyinde pre/postsinaptik + omurilik arka boynuzu',
-        lh: 22,
-      });
-    },
-  });
-
-  VIZ.a18a_midazolam = (el) => SEKIL.sahne(el, {
-    baslik: 'Midazolamın pH ile değişen halka yapısı',
-    vb: [640, 210], vbDar: [360, 248],
-    secenek: secim('Ortam', ['Flakon (pH 3,5)', 'Plazma (pH 7,4)']),
-    metin: p => p.secili === 'Flakon (pH 3,5)'
-      ? 'pH 3,5’te diazepin halkası açıktır; molekül iyonizedir, suda çözünür ve enjeksiyonda ağrı yapmaz. [[K3 s. 280]]'
-      : 'pH > 4’te halka kapanır; pKa 6,5 nedeniyle fizyolojik pH’da %89 iyonize değildir, lipitte çözünür ve membranı geçer. [[K3 s. 280]]',
-    ciz: (S, t, { secili }) => {
-      const acik = secili === 'Flakon (pH 3,5)';
-      const W = S.w, cx = S.dar ? W / 2 : 185, cy = S.dar ? 78 : 104;
-      // Benzen + diazepin şematik halkalar
-      let svg = S.cizgi([[cx - 90, cy - 22], [cx - 60, cy - 38], [cx - 30, cy - 22], [cx - 30, cy + 16], [cx - 60, cy + 32], [cx - 90, cy + 16], [cx - 90, cy - 22]], { renk: 'muted', w: 2.5 })
-        + S.t(cx - 60, cy + 5, 'Benzen', { a: 'middle', c: 'k m' });
-      const dPts = acik
-        ? [[cx - 30, cy - 22], [cx + 4, cy - 42], [cx + 44, cy - 28], [cx + 58, cy + 8], [cx + 34, cy + 38]]
-        : [[cx - 30, cy - 22], [cx + 4, cy - 42], [cx + 44, cy - 28], [cx + 58, cy + 4], [cx + 32, cy + 32], [cx - 30, cy + 16]];
-      svg += S.cizgi(dPts, { renk: acik ? 'basic' : 'accent', w: 3.5 })
-        + S.t(cx + 18, cy + 2, acik ? 'Açık' : 'Kapalı', { a: 'middle', c: 'b', renk: acik ? 'basic' : 'accent' })
-        + S.t(cx, cy + 62, acik ? 'İyonize halka (pH < 4)' : 'Noniyonize %89 (pKa 6,5)', { a: 'middle', c: 'b k' });
-      const bx = S.dar ? 18 : 310, by = S.dar ? 162 : 34, bw = S.dar ? W - 36 : 312, bh = S.dar ? 74 : 138;
-      return svg + S.kutu(bx, by, bw, bh, {
-        dolgu: acik ? 'basic-soft' : 'accent-soft',
-        renk: acik ? 'basic' : 'accent',
-        yazi: acik
-          ? ['Suda çözünür', 'Enjeksiyon ağrısız', 'Membran geçişi düşük']
-          : ['Lipitte çözünür', 'Lipit membranları geçer', 'Dağılım nedeniyle kısa etki'],
-        lh: S.dar ? 21 : 28,
-      });
-    },
-  });
-
-  const bdzVeri = {
-    Diazepam: {
-      yol: ['Karaciğer oksidasyonu', '→ Desmetildiazepam, oksazepam,', 'temazepam (tümü AKTİF)', '→ Glukuronid idrarla'],
-      t: '20–45 sa', cl: '0,2–0,5 mL/kg/dk', prot: '%95', vd: '1,0–1,5 L/kg', renk: 'warn',
-      metin: 'Diazepam en düşük klirense ve aktif metabolitlere sahiptir; infüzyonda yarılanma ömrü çok artar. [[K3 s. 281]]',
-    },
-    Midazolam: {
-      yol: ['Hidroksilasyon → 1-α hidroksimidazolam', '(AKTİF) + <%5 oksazepam', '→ Glukuronik asit konjugasyonu', '→ Böbrekten atılım'],
-      t: '1–4 sa', cl: '6–10 mL/kg/dk', prot: '%95', vd: '1,0–1,5 L/kg', renk: 'accent',
-      metin: 'Midazolamın klirensi diazepam ve lorazepamdan yüksektir; infüzyon sonrası etki daha hızla sonlanır. [[K3 s. 280–281]]',
-    },
-    Lorazepam: {
-      yol: ['Doğrudan glukuronik asitle', 'konjugasyon', '→ İNAKTİF metabolitler', '→ İdrarla atılım'],
-      t: '10–20 sa', cl: '1,0–1,5 mL/kg/dk', prot: '%95', vd: '0,75–1,30 L/kg', renk: 'ok',
-      metin: 'Lorazepam glukuronidasyonla idrarla atılan inaktif metabolitler oluşturur. [[K3 s. 281]]',
-    },
-    Temazepam: {
-      yol: ['%80 idrarla değişmeden (kitap)', 'Karaciğerde glukuronidasyon', 'Çok az miktar demetilasyonla', 'oksazepama (<%5)'],
-      t: '~8 sa', cl: 'Kitapta yok', prot: '%75', vd: '0,8 L/kg', renk: 'basic',
-      metin: 'Temazepamın yarılanma ömrü yaklaşık 8 saattir ve ertesi güne sarkan etkiler yapabilir. [[K3 s. 282]]',
-    },
-  };
-  VIZ.a18a_bdz_met = (el) => SEKIL.sahne(el, {
-    baslik: 'Benzodiazepin metabolizması ve kinetik karşılaştırması',
-    vb: [640, 214], vbDar: [360, 260],
-    secenek: secim('Benzodiazepin', Object.keys(bdzVeri)),
-    metin: p => bdzVeri[p.secili].metin,
-    ciz: (S, t, { secili }) => {
-      const v = bdzVeri[secili], W = S.w;
-      if (S.dar) {
-        return S.kutu(12, 8, W - 24, 118, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.yol, lh: 23 })
-          + S.kutu(12, 138, W - 24, 110, {
-            dolgu: 'paper', renk: 'line',
-            yazi: [`t½: ${v.t} · Vd: ${v.vd}`, `Klirens: ${v.cl}`, `Proteine bağlanma: ${v.prot}`], lh: 26,
-          });
-      }
-      return S.kutu(12, 16, 360, 180, { dolgu: v.renk + '-soft', renk: v.renk, yazi: v.yol, lh: 26 })
-        + S.kutu(388, 16, 240, 180, {
-          dolgu: 'paper', renk: 'line',
-          yazi: [`t½: ${v.t}`, `Klirens: ${v.cl}`, `Vd: ${v.vd}`, `Protein: ${v.prot}`], lh: 30,
-        });
-    },
-  });
-
-  function zincir(baslik, adimlar) {
-    return {
-      baslik, vb: [640, 316], vbDar: [360, 316], oto: false, adimlar,
-      ortak: (S, secili) => adimlar.map(({ satir }, i) => {
-        const y = 8 + i * 78, etkin = secili === i, orta = S.w / 2;
-        const bag = i ? S.ok([[orta, y - 18], [orta, y - 4]], { renk: 'muted' }) : '';
-        return bag + S.kutu(S.w * 0.05, y, S.w * 0.9, 56, {
-          yazi: satir, yc: etkin ? 'b' : 'normal', lh: 20, w: etkin ? 3 : 1,
-          renk: etkin ? 'accent' : 'line', dolgu: etkin ? 'accent-soft' : 'paper',
-        });
-      }).join(''),
-    };
+  const merkez = { a: 'middle', c: 'b' };
+  const sec = (ad, liste) => ({ id: 'durum', ad, liste: liste.map(d => ({ d, ad: d })) });
+  const sahne = { vb: [640, 233], vbDar: [360, 432], hareket: true };
+  const grup = (x, y, svg) => '<g transform="translate(' + x + ' ' + y + ')">' + svg + '</g>';
+  function yol(S, d, dolgu, renk, w = 2) {
+    return '<path d="' + d + '" fill="' + S.renk(dolgu) + '" stroke="' + S.renk(renk)
+      + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"/>';
   }
+  function ikili(S, sol, sag) {
+    return S.dar ? grup(30, 0, sol) + grup(30, 214, sag)
+      : grup(7, 7, sol) + grup(328, 7, sag);
+  }
+  function zar(S, y) {
+    let svg = yol(S, 'M8 0H292V32H8Z', 'basic-soft', 'none');
+    for (let x = 12; x <= 288; x += 12) {
+      for (const yon of [1, -1]) {
+        const h = yon === 1 ? 0 : 32;
+        svg += yol(S, 'M' + (x - 2) + ' ' + h + 'l-2 ' + 7 * yon + ' 2 ' + 6 * yon
+          + ' M' + (x + 2) + ' ' + h + 'l2 ' + 6 * yon + ' -1 ' + 7 * yon, 'none', 'line', 1.5)
+          + S.daire(x, h, 3.7, { dolgu: 'basic-soft', renk: 'basic', w: 1 });
+      }
+    }
+    return grup(0, y, svg);
+  }
+  function kanal(S, x, y, renk) {
+    const kanat = yol(S, 'M-10 -34Q-23 -44 -36 -31C-52 -10 -28 0 -27 18L-29 43Q-29 61 -15 57Q-8 54 -12 36L-16 11Q-18 -8 -8 -21Q-4 -30 -10 -34Z', renk + '-soft', renk, 2.5);
+    const por = yol(S, 'M-23 -3H23V36H-23Z', 'paper', 'none');
+    return grup(x, y, por + kanat + '<g transform="scale(-1 1)">' + kanat + '</g>');
+  }
+  function iyon(S, t, x, disari, guclu) {
+    const hat = [ [x, 60], [x, 179] ];
+    if (disari) hat.reverse();
+    return S.ok(hat, { renk: 'accent', w: 1.4 }) + S.akis(hat, t, { n: guclu ? 7 : 3, hiz: 0.4, renk: 'accent', r: 4 });
+  }
+  function pentamer(S, bdz) {
+    let svg = '';
+    ['α', 'β', 'α', 'δ', 'γ'].forEach((ad, i) => {
+      const renk = bdz && i === 0 ? 'clin' : 'basic';
+      svg += '<g transform="rotate(' + i * 72 + ')">'
+        + yol(S, 'M-32 -45C-42 -63 -12 -83 15 -69Q38 -65 38 -48C37 -36 21 -30 12 -18Q-3 -11 -15 -24Z', renk + '-soft', renk)
+        + '<g transform="translate(0 -46) rotate(' + -i * 72 + ')">' + S.t(0, 5, ad, merkez) + '</g></g>';
+    });
+    return grup(150, 112, svg) + S.t(150, 204, 'Merkezî Cl⁻ poru', merkez);
+  }
+  VIZ.a18a_gaba = el => SEKIL.sahne(el, {
+    ...sahne, baslik: 'GABA reseptörleri ve iyon iletkenliği',
+    secenek: sec('Reseptör', ['GABAᴀ', 'GABAᴀ + BDZ', 'GABAʙ']),
+    ciz(S, t, { durum }) {
+      const b = durum === 'GABAʙ', bdz = durum === 'GABAᴀ + BDZ';
+      let sol = S.t(150, 22, b ? 'Baklofen · GABAʙ' : 'GABAᴀ · üstten görünüm', merkez);
+      let sag = S.t(150, 22, b ? 'Ayrı K⁺ kanalı' : 'Zar kesiti', merkez) + zar(S, 108)
+        + kanal(S, 150, 109, 'basic') + iyon(S, t, 150, b, bdz)
+        + S.t(150, 205, b ? 'K⁺ çıkışı' : 'Cl⁻ girişi', merkez);
+      if (b) {
+        sol += zar(S, 108) + yol(S, 'M96 70C90 40 149 39 164 59Q176 75 152 83L153 148Q149 159 143 150L137 98Q132 88 128 100L125 146Q121 156 116 144L113 85Q96 84 96 70Z', 'clin-soft', 'clin')
+          + yol(S, 'M135 151Q143 135 159 146Q169 140 180 150Q194 170 178 177Q165 186 152 174Q132 178 135 151Z', 'accent-soft', 'accent')
+          + S.ok([ [191, 161], [212, 161], [234, 146] ], { renk: 'accent' })
+          + S.akis([ [191, 161], [212, 161], [234, 146] ], t, { renk: 'accent', n: 2, r: 3 })
+          + S.t(150, 205, 'G-proteini', merkez);
+      } else {
+        sol += pentamer(S, bdz);
+        sag += grup(181, 83, yol(S, 'M-7 -2Q-8 -11 0 -9L8 -5Q11 2 3 5Q-3 8 -7 -2Z', 'accent-soft', 'accent'))
+          + S.t(199, 81, 'GABA', { c: 'k' });
+        if (bdz) sag += grup(117, 85, yol(S, 'M-9 -3L-4 -10L6 -9L9 0L2 5Z', 'clin-soft', 'clin'))
+          + S.t(99, 82, 'BDZ', { a: 'end', c: 'k' });
+      }
+      return ikili(S, sol, sag);
+    },
+    metin: ({ durum }) => ({
+      'GABAᴀ': 'GABA kanalın açılma sıklığını artırır. Cl⁻ iletkenliği artınca nöron hiperpolarize olur. [[K3 s. 279]]',
+      'GABAᴀ + BDZ': 'BDZ, GABA ile aktive olmuş reseptörün α alt birimine bağlanır ve Cl⁻ iletkenliğini güçlendirir. [[K3 s. 279]]',
+      'GABAʙ': 'Baklofenin etkisine GABAʙ aracılık eder. Bu reseptör G-proteini ve ikinci haberciler üzerinden K⁺ iletkenliğini artırır. [[K3 s. 279]]',
+    })[durum],
+  });
 
-  VIZ.a18a_flumazenil = (el) => SEKIL.adim(el, zincir('Flumazenil ile BDZ geri döndürme ve riskler', [
-    { ad: 'Sedasyon', satir: ['GABAA üzerinde BDZ etkisi', 'Aşırı sedasyon veya doz aşımı'], metin: 'Flumazenil küçük işlemler sonrası aşırı sedasyonu gidermek veya BDZ doz aşımını tedavi etmek için kullanılır. [[K3 s. 282]]' },
-    { ad: 'Antagonizma', satir: ['İV 100 μg artışlar · Etki < 2 dk', 'Kompetitif BDZ antagonisti'], metin: '100 μg artışlarla İV verilir ve 2 dakika içinde etki eder. [[K3 s. 282–283]]' },
-    { ad: 'Kısa ömür', satir: ['Flumazenil t½ ~1 saat', 'Ek doz / infüzyon gerekebilir'], metin: 'Birçok BDZ’ye göre t½ kısa olduğundan (~1 saat) ek dozlar veya infüzyon gerekebilir. [[K3 s. 282]]' },
-    { ad: 'Nöbet riski', satir: ['Çoklu ilaç aşımı / epilepsi', 'Ters agonist etkiyle nöbet olabilir'], metin: 'Bir miktar ters agonist aktivite gösterebilir; özellikle epilepside ve çoklu ilaç doz aşımında nöbet tetikleyebilir. [[K3 s. 282–283]]' },
-  ]));
+  // Yalnız halka açılmasına katılan çekirdek gösterilir. Renkli bağ imindir.
+  function halka(S, acik) {
+    const c = acik ? 'basic' : 'clin';
+    let svg = yol(S, 'M50 84L77 68L104 84V116L77 132L50 116ZM56 87V112M78 75L98 87M78 125L98 113', 'none', 'muted');
+    svg += yol(S, 'M104 84L127 66 M148 64L168 64L194 87L188 101 M104 116L145 136', 'none', c, 3)
+      + S.t(137, 69, 'N', merkez) + S.t(184, 121, acik ? 'NH₃⁺' : 'N', merkez);
+    if (acik) {
+      svg += yol(S, 'M145 136l4 13 M149 135l4 13', 'none', c)
+        + S.t(154, 165, 'O', merkez);
+    } else {
+      svg += yol(S, 'M145 136L173 117 M146 129L170 113', 'none', c, 3);
+    }
+    return svg;
+  }
+  VIZ.a18a_midazolam = el => SEKIL.sahne(el, {
+    ...sahne, baslik: 'Midazolamın diazepin halkası ve lipit zardan geçişi',
+    secenek: sec('Ortam', ['Flakon', 'Fizyolojik pH']),
+    ciz(S, t, { durum }) {
+      const acik = durum === 'Flakon';
+      const sol = S.t(150, 23, acik ? 'Flakon · pH 3,5' : 'Fizyolojik pH', merkez)
+        + grup(24, 1, halka(S, acik)) + S.t(150, 194, acik ? 'Açık diazepin halkası' : 'Kapalı diazepin halkası', merkez);
+      const u = (t * 0.22 + 0.16) % 1;
+      const gecis = [ [150, 54], [150, 165] ];
+      const [x, y] = acik ? [150 + 25 * Math.sin(u * Math.PI * 2), 75 + 5 * Math.cos(u * Math.PI * 2)] : S.boyunca(gecis, u);
+      const simge = yol(S, 'M-11 -6L-1 -12L9 -7L11 3' + (acik ? ' M4 9' : 'L4 9') + 'L-7 7L-11 -6', 'paper', acik ? 'basic' : 'clin', 2.5);
+      const sag = S.t(150, 23, acik ? 'Sulu ortam' : 'Lipit zardan geçiş', merkez)
+        + zar(S, 104) + (acik ? '' : S.ok([ [150, 49], [150, 169] ], { renk: 'clin', kesik: true }))
+        + grup(x, y, simge) + S.t(150, 194, acik ? 'İyonize form' : '%89 iyonize olmayan form', merkez);
+      return ikili(S, sol, sag);
+    },
+    metin: ({ durum }) => durum === 'Flakon' ? 'pH 3,5’te halka açıktır. İyonize midazolam suda çözünür. [[K3 s. 280]]'
+      : 'pH 4’ü geçtiğinde halka kapanır. Fizyolojik pH’da midazolamın %89’u iyonize olmayan formdadır ve lipit zarı geçebilir. [[K3 s. 280]]',
+  });
 
-  VIZ.a18a_deks = (el) => SEKIL.adim(el, zincir('Deksmedetomidinin merkezden damara etkileri', [
-    { ad: 'Mekanizma', satir: ['α₂:α₁ = 1600:1 · Locus coeruleus', 'NA ↓ → Doğal uykuya yakın sedasyon'], metin: 'Ponsta locus coeruleus’ta NA salınımını inhibe eder; substantia gelatinosa’da analjezi sağlar. [[K3 s. 283]]' },
-    { ad: 'Yükleme', satir: ['Başlangıçta vasküler α₂B uyarısı', 'Geçici hipertansiyon (bukkalde yok)'], metin: 'Parenteral yükleme sırasında vasküler düz kas α₂B reseptörleriyle başlangıç hipertansiyonu görülebilir. [[K3 s. 284]]' },
-    { ad: 'Ardından', satir: ['Santral NA ↓ → KB ↓ ve KAH ↓', 'Tek ajanda nadiren asistoli'], metin: 'Ardından hipotansiyon ve bradikardi gelişir; bu profil yükleme aşamasında daha sıktır, nadir de olsa asistoli bildirilmiştir ve ileti kusurunda son derece dikkat gerekir. [[K3 s. 284]]' },
-    { ad: 'Hava yolu', satir: ['Solunum bozulmuyor görünür · Hava yolu açık', 'Dekonjestan ve antisiyalagog'], metin: 'Ekstübasyonda ve fiberoptik entübasyon sedasyonunda yararlı olabilir. [[K3 s. 284]]' },
-  ]));
+  VIZ.a18a_bdz_met = el => SEKIL.sahne(el, {
+    vb: [640, 285], vbDar: [360, 290], hareket: true, baslik: 'Diazepamın aktif metabolitleri',
+    secenek: sec('İzlenen yol', ['Tüm yollar', 'Temazepam kolu']),
+    ciz(S, t, { durum }) {
+      const x = S.w / 2, a = S.dar ? 82 : 143, b = S.w - a;
+      const tum = durum === 'Tüm yollar';
+      let svg = grup(x - 14, 22, yol(S, 'M-31 8Q-36 -7 -17 -13Q2 -19 21 -11L45 -9Q35 1 18 3Q6 6 -2 17Q-11 30 -25 28Q-34 27 -31 8Z', 'clin-soft', 'clin')
+        + yol(S, 'M8 -13Q4 -2 -1 5', 'none', 'clin'))
+        + S.t(x, 70, 'Diazepam', merkez);
+      function dal(pts, etkin) {
+        return S.ok(pts, { renk: etkin ? 'clin' : 'line', w: etkin ? 2.5 : 1.5 })
+          + (etkin ? S.akis(pts, t, { renk: 'clin', n: 2, r: 3, hiz: 0.26 }) : '');
+      }
+      svg += dal([ [x, 78], [x, 93], [a, 112], [a, 130] ], tum)
+        + dal([ [x, 78], [x, 93], [b, 112], [b, 130] ], true)
+        + S.t(a, 152, 'Desmetildiazepam', merkez) + S.t(b, 152, 'Temazepam', merkez)
+        + dal([ [a, 161], [a, 180], [x, 213], [x, 224] ], tum)
+        + dal([ [b, 161], [b, 180], [x, 213], [x, 224] ], true)
+        + S.t(b + 2, 203, '< %5', { a: 'middle', renk: 'clin', c: 'b' })
+        + S.t(x, 248, 'Oksazepam', merkez);
+      return svg;
+    },
+    metin: ({ durum }) => durum === 'Tüm yollar' ? 'Diazepamın üç metaboliti de aktiftir. Glukuronid türevleri idrarla atılır. [[K3 s. 281–282]]'
+      : 'Temazepamın %5’ten azı oksazepama dönüşür. Hareketli işaretler dönüşüm yönünü gösterir. [[K3 s. 282]]',
+  });
+
+  VIZ.a18a_flumazenil = el => SEKIL.sahne(el, {
+    ...sahne, baslik: 'Benzodiazepin bağlanma cebinde rekabet',
+    secenek: sec('Bağlanma', ['BDZ bağlı', 'Flumazenil bağlı']),
+    ciz(S, t, { durum }) {
+      const f = durum === 'Flumazenil bağlı';
+      function ligand(x, y, antagonist) {
+        return grup(x, y, yol(S, antagonist ? 'M-24 -10L-6 -22L22 -14L21 -2L10 2L6 14Q0 23 -7 13L-12 2L-23 1Z'
+          : 'M-23 -4Q-28 -19 -13 -20Q-1 -30 12 -18Q24 -19 23 -4L12 2L6 14Q0 23 -7 13L-12 2Z',
+        antagonist ? 'accent-soft' : 'clin-soft', antagonist ? 'accent' : 'clin'));
+      }
+      const serbest = S.boyunca([ [246, 68], [252, 60] ], (1 + Math.sin(t * 2)) / 2);
+      const sol = S.t(150, 22, 'BDZ bağlanma cebi', merkez)
+        + yol(S, 'M32 119C42 91 90 93 114 112Q128 124 137 109L144 123Q150 138 157 123L164 109Q176 120 189 109C221 86 260 110 265 140Q267 160 239 168Q198 179 149 165C98 176 45 182 32 153Q24 135 32 119Z', 'basic-soft', 'basic', 2.5)
+        + ligand(150, 109, f) + S.t(150, 76, f ? 'Flumazenil' : 'BDZ', merkez)
+        + (f ? ligand(...serbest, false) + S.t(249, 40, 'BDZ', merkez) : '')
+        + S.t(150, 202, 'Aktive GABAᴀ reseptörü', merkez);
+      const sag = S.t(150, 22, 'Cl⁻ iletkenliği', merkez) + zar(S, 108)
+        + kanal(S, 150, 109, 'basic') + iyon(S, t, 150, false, !f)
+        + S.t(150, 205, f ? 'BDZ etkisi geri çevrilir' : 'BDZ ile güçlenir', merkez);
+      return ikili(S, sol, sag);
+    },
+    metin: ({ durum }) => durum === 'BDZ bağlı' ? 'BDZ, aktive GABAᴀ reseptöründe Cl⁻ iletkenliğini güçlendirir. [[K3 s. 279]]'
+      : 'Flumazenil aynı bağlanma bölgesi için BDZ ile yarışır ve BDZ etkisini geri çevirir. [[K3 s. 282–283]]',
+  });
+
+  VIZ.a18a_deks = el => SEKIL.sahne(el, {
+    ...sahne, baslik: 'Deksmedetomidinin bifazik dolaşım etkisi',
+    secenek: sec('Dolaşım yanıtı', ['Yükleme başlangıcı', 'Sonraki faz']),
+    ciz(S, t, { durum }) {
+      const erken = durum === 'Yükleme başlangıcı';
+      const d = erken ? 19 : 0;
+      let damar = '';
+      for (const yon of [1, -1]) {
+        const duvar = yol(S, 'M12 -39C65 -40 91 ' + (-39 + d) + ' 150 ' + (-39 + d) + 'S236 -40 288 -39V-60C225 -61 205 -51 150 -51S69 -61 12 -60Z', 'clin-soft', 'clin');
+        damar += '<g transform="translate(0 117) scale(1 ' + yon + ')">' + duvar;
+        for (let x = 35; x < 280; x += 33) {
+          const y = -49 + (erken ? 13 : 4) * Math.sin(x / 300 * Math.PI);
+          damar += grup(x, y, yol(S, 'M-12 1Q-2 -7 12 -1Q2 6 -12 1Z', 'clin', 'none'));
+        }
+        damar += '</g>';
+      }
+      for (let i = 0; i < 4; i++) {
+        const x = 20 + ((t * 32 + i * 66) % 260);
+        damar += grup(x, 116 + Math.sin(i * 2) * 7, yol(S, 'M-8 0Q-5 -7 4 -5Q12 -3 8 2Q1 9 -7 5Z', 'clin-soft', 'clin', 1.4));
+      }
+      const sol = S.t(150, 22, 'Vasküler düz kas', merkez) + damar
+        + S.t(150, 204, erken ? 'α₂B uyarısı · basınç ↑' : 'Arter basıncı ↓', merkez);
+      let sinaps = yol(S, 'M112 41V61C111 75 76 78 77 104Q78 127 109 128H192Q221 124 218 101C215 78 182 77 181 59V41', 'basic-soft', 'basic');
+      for (const x of [105, 140, 182]) sinaps += S.daire(x, 105, 8, { renk: 'basic', dolgu: 'paper' });
+      sinaps += yol(S, 'M68 163Q143 153 230 161L230 172Q143 164 68 174Z', 'basic-soft', 'basic');
+      for (let i = 0; i < (erken ? 6 : 2); i++) {
+        const x = 99 + (i * 53) % 93;
+        sinaps += S.akis([ [x, 129], [x + 6, 156] ], t + i, { renk: 'accent', n: 1, r: 3.5, hiz: 0.55 });
+      }
+      const sag = S.t(150, 22, 'Santral sinir ucu', merkez) + sinaps
+        + S.t(150, 204, erken ? 'Noradrenalin salınımı' : 'Noradrenalin ↓ · kalp hızı ↓', merkez);
+      return ikili(S, sol, sag);
+    },
+    metin: ({ durum }) => durum === 'Yükleme başlangıcı'
+      ? 'Parenteral yüklemede vasküler düz kasın α₂B reseptörleri uyarılır. Başlangıçta arter basıncı yükselebilir. [[K3 s. 284]]'
+      : 'Ardından santral noradrenalin salınımındaki azalmayla hipotansiyon ve bradikardi gelişir. [[K3 s. 284]]',
+  });
 })();

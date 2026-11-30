@@ -40,7 +40,7 @@ SAYFALAR['dersler/farmakoloji/16b'] = {
 <section class="wrap blk ders-sec" id="a16b-kanal">
 <h2>Hangi kalsiyum kanalı?</h2>
 <p class="intro">Kimyasal yapıları farklı olsa da bütün kalsiyum kanal antagonistleri L-tipi kanaldan Ca²⁺ girişini seçici olarak engeller. [[K3 s. 262]]</p>
-<div class="viz"><div class="viz-head"><h3>Kanalı seçin ve bulunduğu dokuyu izleyin</h3></div><div data-viz="a16b_kanal"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 262]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Antagonist hangi kanalda Ca²⁺ girişini durdurur?</h3></div><div data-viz="a16b_kanal"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 262]]</p></div>
 <p>L-tipi kanal kardiyovasküler sistemde yaygındır ve cAMP’ye bağımlı protein kinazla düzenlenir. [[K3 s. 262]] T-, N- ve P-tipi kanallar bu ilaçlardan etkilenmez. [[K3 s. 262]]</p>
 <ul class="ozet">
 <li><b>Sınıf I · Fenilalkilaminler.</b> Verapamil. [[K3 s. 263]]</li>
@@ -52,7 +52,15 @@ SAYFALAR['dersler/farmakoloji/16b'] = {
 <section class="wrap blk ders-sec" id="a16b-kalp">
 <h2>Basınç düşerken kalp nasıl yanıt verir?</h2>
 <p class="intro">Verapamil, nifedipin ve diltiazem kan basıncını düşürür, ancak iletiye, kasılmaya ve arter tonusuna etkileri farklıdır. [[K3 s. 262–264]]</p>
-<div class="viz"><div class="viz-head"><h3>İlaca göre kardiyovasküler yanıt</h3></div><div data-viz="a16b_yanit"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Tekrarlanan oklar göreli etki şiddetini gösterir. [[K3 s. 263]]</p></div>
+<table class="tbl a16b-etkiler"><caption>Kardiyovasküler etkiler · Tablo 16.2 [[K3 s. 263]]</caption>
+<thead><tr><th>Etki</th><th>Verapamil</th><th>Nifedipin</th><th>Diltiazem</th></tr></thead><tbody>
+<tr><th>Kan basıncı</th><td>↓</td><td>↓</td><td>↓</td></tr>
+<tr><th>Kalp hızı</th><td>↓</td><td>→ / ↑</td><td>↓</td></tr>
+<tr><th>AV ileti süresi</th><td>↑</td><td>→ / ↑</td><td>↑</td></tr>
+<tr><th>Miyokart kontraktilitesi</th><td>↓↓</td><td>→ / ↑</td><td>↓</td></tr>
+<tr><th>Periferik ve koroner arter genişlemesi</th><td>↑</td><td>↑↑↑</td><td>↑↑</td></tr>
+</tbody></table>
+<div class="viz"><div class="viz-head"><h3>Kalpte ileti, arterde genişleme</h3></div><div data-viz="a16b_yanit"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. Tekrarlanan oklar göreli etki şiddetini gösterir. [[K3 s. 263]]</p></div>
 <p>Şekilde AV ileti süresine bakın: yukarı ok, uyarının AV düğümden daha uzun sürede geçtiğini gösterir. [[K3 s. 262–264]] Nifedipin için yan yana iki ok, yanıtın değişmeyebileceğini veya artabileceğini belirtir. [[K3 s. 263]]</p>
 <div class="cols">
 <div class="card"><h3>Verapamil</h3><ul>
@@ -86,8 +94,8 @@ SAYFALAR['dersler/farmakoloji/16b'] = {
 <section class="wrap blk ders-sec" id="a16b-arter">
 <h2>Arteriyoler tonus ve refleks yanıt</h2>
 <p class="intro">Hidralazin ve diazoksid başlıca arteriyolleri genişletir, kapasitans damarlarını az etkiler. [[K3 s. 265–266]]</p>
-<div class="viz"><div class="viz-head"><h3>Hidralazinin etkisini izleyin</h3></div><div data-viz="a16b_refleks"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 265]]</p></div>
-<p>Şeklin son adımında β-blokajın yerini bulun: hidralazinle gelişen refleks taşikardi ve debi artışı β-blokajla sınırlanabilir. [[K3 s. 265]]</p>
+<div class="viz"><div class="viz-head"><h3>Hidralazinle arteriyol ve refleks kalp yanıtı</h3></div><div data-viz="a16b_refleks"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 265]]</p></div>
+<p>Hidralazinde kapasitans damarları daha az etkilendiği için postüral hipotansiyon genellikle sorun oluşturmaz. [[K3 s. 265]] Şekilde “Hidralazin + β-blokaj” seçimine bakın: hidralazinle gelişen refleks taşikardi ve debi artışı β-blokajla sınırlanabilir. [[K3 s. 265]]</p>
 <h3>Hidralazin</h3>
 <ul class="ozet">
 <li><b>Hazırlama.</b> Tabletler 25–50 mg’dır. [[K3 s. 265]] İntravenöz kullanım için 20 mg toz suyla sulandırılır, %5 dekstroz parçalanmayı hızlandırdığı için kullanılmaz. [[K3 s. 265]]</li>
@@ -114,7 +122,7 @@ SAYFALAR['dersler/farmakoloji/16b'] = {
 <section class="wrap blk ders-sec" id="a16b-pulmoner">
 <h2>Pulmoner arteriyel hipertansiyonda iki hedef</h2>
 <p class="intro">Sildenafil cGMP üzerinden, bosentan ise endotelin reseptörleri üzerinden etki eder. [[K3 s. 267]]</p>
-<div class="viz"><div class="viz-head"><h3>İlacı seçerek damar yanıtını karşılaştırın</h3></div><div data-viz="a16b_pulmoner"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 267]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Pulmoner damar düz kasında iki ilaç hedefi</h3></div><div data-viz="a16b_pulmoner"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel. [[K3 s. 267]]</p></div>
 <div class="cols"><div class="card"><h3>Sildenafil</h3><ul>
 <li>Pulmoner arteriyel hipertansiyonda günde üç kez 20 mg verilir, diğer kullanım alanı erektil disfonksiyondur. [[K3 s. 267]]</li>
 <li>Hızla emilir, oral biyoyararlanımı %40, proteine bağlanması %95 ve dağılım hacmi 100 litredir. [[K3 s. 267]]</li>

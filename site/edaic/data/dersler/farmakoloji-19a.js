@@ -46,7 +46,7 @@ SAYFALAR['dersler/farmakoloji/19a'] = {
 <section class="wrap blk ders-sec" id="a19a-fizyoloji">
   <h2>Bulantı–kusma fizyolojisi ve PONV ilkeleri</h2>
   <p class="intro">İlaçlar, hareket hastalığı, korku, gebelik, vestibüler hastalık ve migren kusmaya yol açar; yeni anesteziklerle ve daha agresif tedaviyle insidans azalmıştır. [[K3 s. 295]]</p>
-  <div class="viz"><div class="viz-head"><h3>Kusma refleksinin nöral girdi ve çıkışları</h3></div><div data-viz="a19a_refleks"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik; nöral yollar ve reseptör grupları kitaptan. [[K3 s. 295]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Kusma refleksinin nöral girdi ve çıkışları</h3></div><div data-viz="a19a_refleks"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Seçilen aferent yol renkli, diğer yol kesikli çizilmiştir. Şekil 19.1’in nitel yorumu. [[K3 s. 295–296]]</p></div>
   <ul class="ozet">
     <li><b>Merkezi organizasyon.</b> Kusma merkezi (VC) ayrı anatomik yerleşimi olmayan bir medulla efektör nöron topluluğudur; vagus, frenik sinirler ve karın kaslarını innerve eden spinal motor nöronlara projekte olarak kusma refleksini oluşturur. [[K3 s. 295]]</li>
     <li><b>CTZ ve vestibüler girdiler.</b> Dördüncü ventrikül tabanındaki area postremada ve işlevsel olarak KBB dışında yer alan CTZ, D₂ ile 5-HT reseptörlerinden zengindir. Vestibüler aparattan gelen iletimde ACh önemlidir. [[K3 s. 295]]</li>
@@ -58,7 +58,14 @@ SAYFALAR['dersler/farmakoloji/19a'] = {
 <section class="wrap blk ders-sec" id="a19a-fenotiyazin">
   <h2>Fenotiyazinler: klorpromazin, proklorperazin ve perfenazin</h2>
   <p class="intro">Fenotiyazinler antipsikotik (nöroleptik) ilaçların ana grubudur; kusmada sınırlı rol oynar ve kimyasal yapıya göre propilamin (klorpromazin), piperidin (tiyoridazin) ve piperazin (proklorperazin, perfenazin) olarak üç gruba ayrılırlar. [[K3 s. 296]]</p>
-  <div class="viz"><div class="viz-head"><h3>Dopamin antagonistlerinin yan etki profili</h3></div><div data-viz="a19a_etkiler"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Düzeyler (0 / + / ++ / +++) Tablo 19.2’den. [[K3 s. 298]]</p></div>
+  <div class="tbl-wrap"><table class="tbl"><caption>Yan etki dereceleri · Tablo 19.2 [[K3 s. 298]]</caption><thead><tr><th>İlaç</th><th>Sedasyon</th><th>Antikolinerjik</th><th>Ekstrapiramidal</th></tr></thead><tbody>
+    <tr><th scope="row">Klorpromazin</th><td>+++</td><td>++</td><td>++</td></tr>
+    <tr><th scope="row">Proklorperazin</th><td>+</td><td>+</td><td>+++</td></tr>
+    <tr><th scope="row">Droperidol</th><td>+</td><td>0</td><td>++</td></tr>
+    <tr><th scope="row">Domperidon</th><td>+</td><td>0</td><td>0</td></tr>
+    <tr><th scope="row">Metoklopramid</th><td>+</td><td>0</td><td>++</td></tr>
+  </tbody></table></div>
+  <div class="viz"><div class="viz-head"><h3>Klorpromazin periferik damarı nasıl genişletir?</h3></div><div data-viz="a19a_etkiler"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Damarın enine kesiti. Lümen çapındaki değişim nitel olarak gösterilmiştir. [[K3 s. 297]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag basic">Klorpromazin (“Largactil”)</span><ul class="ozet" style="margin-top:8px">
       <li><b>Kullanım.</b> Şizofrenide (RAS’ı aferentlerden yalıtarak sedasyon, dış uyaranlara kayıtsızlık ve azalmış motor aktivite = nörolepsi oluşturduğu düşünülür), terminal bakımda başarısız olunan kusma/ağrıda, PONV önlemede ve ara sıra hıçkırıkta kullanılır. [[K3 s. 296–297]]</li>
@@ -77,8 +84,8 @@ SAYFALAR['dersler/farmakoloji/19a'] = {
 
 <section class="wrap blk ders-sec" id="a19a-butirofenon">
   <h2>Butirofenonlar: droperidol ve domperidon</h2>
-  <p class="intro">Droperidol anestezide kullanılan tek butirofenon olup KBB’yi geçerken, D₂ antagonisti domperidon KBB’yi geçmediğinden ekstrapiramidal etki riski daha düşüktür. [[K3 s. 298–299]]</p>
-  <div class="viz"><div class="viz-head"><h3>Kan–beyin bariyeri geçişi ve ekstrapiramidal risk</h3></div><div data-viz="a19a_kbb"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik; etki yerleri ve zaman aralıkları kitaptan. [[K3 s. 298–299]]</p></div>
+  <p class="intro">Droperidol anestezide kullanılan tek butirofenondur ve ekstrapiramidal etkileri vardır; D₂ antagonisti domperidon ise KBB’yi geçmediğinden ekstrapiramidal etki riski daha düşüktür. [[K3 s. 298–299]]</p>
+  <div class="viz"><div class="viz-head"><h3>Kan–beyin bariyeri geçişi ve ekstrapiramidal risk</h3></div><div data-viz="a19a_kbb"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Noktalar seçili ilacın yolunu gösterir. Geçiş şematiktir. [[K3 s. 298–299]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag clin">Droperidol</span><ul class="ozet" style="margin-top:8px">
       <li><b>Kullanım ve mekanizma.</b> 0,25–5 mg dozlarda PONV önleme/tedavide (yan etki insidansı dozla artar), nörolept analjezide ve mani kontrolünde kullanılır; CTZ’de merkezi D₂ antagonisti olarak etki eder. [[K3 s. 298]]</li>
@@ -95,7 +102,13 @@ SAYFALAR['dersler/farmakoloji/19a'] = {
 <section class="wrap blk ders-sec" id="a19a-metoklopramid">
   <h2>Benzamidler: metoklopramid</h2>
   <p class="intro">Metoklopramid antiemetik ve prokinetik olarak kullanılır; indüksiyonda değil, anestezinin sonunda 20 mg verildiğinde en etkili gibi görünmektedir. [[K3 s. 299]]</p>
-  <div class="viz"><div class="viz-head"><h3>Metoklopramidin zamanlama ve güvenlik profili</h3></div><div data-viz="a19a_meto"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Doz, görülme sıklığı ve kinetik aralıklar kitaptan. [[K3 s. 299–300]]</p></div>
+  <ul class="ozet">
+    <li>Anestezi sonunda 20 mg en etkili gibi görünür. Çalışmaların yaklaşık yarısında plasebo benzer etki göstermiştir. [[K3 s. 299]]</li>
+    <li>Başlıca antiemetik hedef CTZ’de D₂ reseptörüdür. 5-HT₃ blokajı da katkıda bulunabilir. Midede prokinetik etki görülür. [[K3 s. 299]]</li>
+    <li>Hızlı İV uygulamayla hipotansiyon, taşikardi veya bradikardi bildirilmiştir. İM premedikasyonda 10–20 mg ile ara sıra ajitasyon görülür. [[K3 s. 299]]</li>
+    <li>Ekstrapiramidal etkiler 72 saate kadar görülebilir. Genç kadınlarda sıklık 5000’de 1’dir. [[K3 s. 299]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Oral metoklopramid ve ilk geçiş</h3></div><div data-viz="a19a_meto"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Çubuğun tamamı oral dozu, renkli bölümü sistemik dolaşıma ulaşan payı gösterir. [[K3 s. 299–300]]</p></div>
   <ul class="ozet">
     <li><b>Etkinlik ve mekanizma.</b> Çalışmaların yaklaşık yarısı plasebonun metoklopramid kadar etkili olduğunu göstermiştir. Mide üzerindeki prokinetik etkileri (bkz. Bölüm 20) yanında başlıca CTZ’de D₂ antagonizmasıyla etki eder ve 5-HT₃ reseptörlerini de bloke eder. [[K3 s. 299]]</li>
     <li><b>MSS ve KVS etkileri.</b> KBB’yi geçer ve 72 saate kadar ekstrapiramidal etki (genç kadınlarda 5000’de 1) ile nadiren NMS tetikleyebilir; uzun süreli kullanımda sedasyon daha sıktır ve 10–20 mg İM premedikasyon sonrası ara sıra ajitasyon görülür. Hızlı İV sonrası hipotansiyon, taşikardi ve bradikardi bildirilmiştir. [[K3 s. 299]]</li>

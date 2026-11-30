@@ -8,3 +8,10 @@
   .a16b-tablo tr + tr { border-top: 2px solid var(--line); }
   .a16b-tablo td:first-of-type::before { content: 'Oral biyoyararlanım ve proteine bağlanma'; display: block; color: var(--muted); }
 }
+
+.a16b-etkiler { width: 100%; min-width: 0; margin-block: 1rem; }
+.a16b-etkiler caption { text-align: start; font-weight: 650; padding-block: .5rem; }
+.a16b-etkiler td { text-align: center; }
+@media (max-width: 600px) {
+  .a16b-etkiler :is(th, td) { padding: .45rem .2rem; white-space: normal; font-size: .8rem; }
+}

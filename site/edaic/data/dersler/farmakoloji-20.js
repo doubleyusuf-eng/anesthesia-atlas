@@ -65,11 +65,15 @@ SAYFALAR['dersler/farmakoloji/20'] = {
 <section class="wrap blk ders-sec" id="a20-h2">
   <h2>H₂ reseptör antagonistleri</h2>
   <p class="intro">Simetidin ve ranitidin pariyetal hücre H₂ reseptörlerini bloke ederek gastrik pH’ı yükseltir ve sekresyon hacmini azaltır (AÖS ve boşalma değişmez); nizatidin ve famotidin potensleri artmış daha yeni ajanlardır. [[K3 s. 307–308]]</p>
-  <div class="viz"><div class="viz-head"><h3>H₂ reseptör antagonistlerinin karşılaştırması</h3></div><div data-viz="a20_h2_kars"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Özellikler ve kinetik sayılar kitaptan. [[K3 s. 307–308]]</p></div>
+  <ul class="ozet">
+    <li>Simetidin imidazol yapılıdır ve antiandrojenik etkileri vardır. [[K3 s. 307]]</li>
+    <li>Ranitidin, nizatidin ve famotidin hepatik CYP450’yi inhibe etmez. [[K3 s. 307–308]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>H₂ antagonisti seçimi hepatik metabolizmayı nasıl etkiler?</h3></div><div data-viz="a20_h2_kars"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel CYP450 etkinliği. [[K3 s. 307–308]]</p></div>
   <ul class="ozet">
     <li><b>Ortak kullanım.</b> Peptik ülser, reflü özofajiti, Zollinger–Ellison sendromu ve aspirasyon riskinde preoperatif kullanılırlar; aktif hematemezde simetidinin yararlı olduğu gösterilmemiştir. [[K3 s. 307–308]]</li>
-    <li><b>Simetidin.</b> İmidazol yapılı tek H₂ antagonistidir. Hızlı İV sonrası bradikardi ve hipotansiyon gelişir. Konfüzyon, halüsinasyon ve nöbet genellikle yalnız böbrek bozukluğu yüksek plazma düzeyine yol açtığında görülür. [[K3 s. 307]] Asit ortamı kalkmış gastrik içeriğin düşük dereceli aspirasyonu, ventile kritik hastalarda nozokomiyal pulmoner enfeksiyonları artırır. Antiandrojenik etkiyle erkeklerde jinekomasti, impotans ve sperm düşüşü yapar; CYP450’yi inhibe ederek lidokain, propranolol, diazepam, fenitoin, TCA’lar, varfarin ve aminofilin metabolizmasını yavaşlatır. Oralde %60’a kadar CYP450 ile metabolize olur. [[K3 s. 307]]</li>
-    <li><b>Ranitidin, nizatidin, famotidin.</b> Ranitidin simetidinden potenttir, CYP450’yi inhibe etmediğinden sıklıkla tercih edilir; <i>H. pylori</i> eradikasyonunda antibiyotiklerle ve doğum eyleminde fetüs ya da eylemin ilerlemesi üzerine görünürde zararlı etki olmaksızın yaygın kullanılır. [[K3 s. 307–308]] Hızlı İV’de aritmi yapabilir; kesin kanıt yoksa da porfiride kaçınılmalıdır. Antiandrojenik etkisi yoktur; nadiren trombositopeni, lökopeni, geri dönüşümlü KCFT bozukluğu ve anafilaksi yapar. Nizatidin ve famotidin potensleri artmış, CYP450’yi inhibe etmeyen yeni ajanlardır. [[K3 s. 308]]</li>
+    <li><b>Simetidin.</b> İmidazol yapılı tek H₂ antagonistidir. Hızlı İV sonrası bradikardi ve hipotansiyon gelişir. Konfüzyon, halüsinasyon ve nöbet genellikle yalnız böbrek bozukluğu yüksek plazma düzeyine yol açtığında görülür. [[K3 s. 307]] Asit ortamı kalkmış gastrik içeriğin düşük dereceli aspirasyonu, ventile kritik hastalarda nozokomiyal pulmoner enfeksiyonları artırır. Antiandrojenik etkiyle erkeklerde jinekomasti, impotans ve sperm düşüşü yapar; CYP450’yi inhibe ederek lidokain, propranolol, diazepam, fenitoin, TCA’lar, varfarin ve aminofilin metabolizmasını yavaşlatır. Oralde %60’a kadar CYP450 ile metabolize olur. İnce bağırsaktan iyi emilir (oral biyoyararlanım yaklaşık %60), proteine %20 bağlanır, yaklaşık %50’si değişmeden idrarla atılır. [[K3 s. 307]]</li>
+    <li><b>Ranitidin, nizatidin, famotidin.</b> Ranitidin simetidinden potenttir, CYP450’yi inhibe etmediğinden sıklıkla tercih edilir; <i>H. pylori</i> eradikasyonunda antibiyotiklerle ve doğum eyleminde fetüs ya da eylemin ilerlemesi üzerine görünürde zararlı etki olmaksızın yaygın kullanılır. [[K3 s. 307–308]] Hızlı İV’de aritmi yapabilir; kesin kanıt yoksa da porfiride kaçınılmalıdır. Antiandrojenik etkisi yoktur; nadiren trombositopeni, lökopeni, geri dönüşümlü KCFT bozukluğu ve anafilaksi yapar. Nizatidin ve famotidin potensleri artmış, CYP450’yi inhibe etmeyen yeni ajanlardır. [[K3 s. 308]] Ranitidin iyi emilir, proteine %15 bağlanır, simetidinden daha fazla ilk geçiş metabolizmasına uğrar (oral biyoyararlanım yaklaşık %50) ve dozun %50’si değişmeden idrarla atılır. [[K3 s. 308]]</li>
   </ul>
   <div class="tbl-wrap" style="margin-top:16px"><table class="tbl">
     <thead><tr><th>Parametre</th><th>Simetidin</th><th>Ranitidin</th></tr></thead>
@@ -87,7 +91,11 @@ SAYFALAR['dersler/farmakoloji/20'] = {
 <section class="wrap blk ders-sec" id="a20-ppi">
   <h2>Proton pompası inhibitörleri: omeprazol</h2>
   <p class="intro">Bir kiral merkeze sahip omeprazol R/S rasemik karışımı olarak ya da yalnız S-enantiomerini içeren esomeprazol olarak uygulanır. [[K3 s. 308]]</p>
-  <div class="viz"><div class="viz-head"><h3>Omeprazolün aktivasyonu, etkisi ve metabolizması</h3></div><div data-viz="a20_ppi"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Metabolik yollar ve oranlar kitaptan. [[K3 s. 308–309]]</p></div>
+  <ul class="ozet">
+    <li>Oral omeprazol enterik kaplı granüllerle ince bağırsağa ulaşır. [[K3 s. 309]]</li>
+    <li>Hepatik metabolizma sonrası inaktif metabolitlerin %80’i idrarla, %20’si safrayla atılır. [[K3 s. 309]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Omeprazol proton pompasında iyon değişimini nasıl durdurur?</h3></div><div data-viz="a20_ppi"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel membran kesiti. [[K3 s. 308–309]]</p></div>
   <ul class="ozet">
     <li><b>Kullanım ve mekanizma.</b> Ranitidin endikasyonlarına ek olarak H₂ blokajının yetersiz kaldığı durumlarda oral veya İV verilir. K⁺/H⁺ ATPazı geri dönüşümsüz bloke ederek tam aklorhidri sağlar; AÖS tonusu ve gastrik boşalma değişmez. [[K3 s. 308]]</li>
     <li><b>Etkileşimler ve yan etkiler.</b> Sınırlı CYP450 inhibisyonu vardır; varfarin ve fenitoinle yakın izlem önerilse de etkileri nadiren potansiyalize olur, diazepam etkileri artabilir. Döküntü ve GİS rahatsızlık nadirdir. En potent CYP2C19 inhibitörü olarak klopidogrel aktivasyonunu azaltabilir; kitap pantoprazol ve esomeprazolü alternatif sayar. [[K3 s. 308–309]]</li>
@@ -99,7 +107,11 @@ SAYFALAR['dersler/farmakoloji/20'] = {
 <section class="wrap blk ders-sec" id="a20-prokinetik">
   <h2>Gastrik motiliteyi etkileyen ilaçlar</h2>
   <p class="intro">Metoklopramid ve domperidon dopamin antagonistleridir; metoklopramidin santral bulantı–kusma etkileri <a href="#/dersler/farmakoloji/19a">Ders 19a</a>’da işlenmiştir. [[K3 s. 309–310]]</p>
-  <div class="viz"><div class="viz-head"><h3>Prokinetikler: metoklopramid ve domperidon</h3></div><div data-viz="a20_motilite"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Etki yerleri ve preparat farkları kitaptan. [[K3 s. 309–310]]</p></div>
+  <ul class="ozet">
+    <li>Metoklopramid periferik D₂ antagonizması ve gastrik muskarinik uyarıyla etki eder. [[K3 s. 309]]</li>
+    <li>Domperidon kan–beyin bariyerini geçmez. Ekstrapiramidal etki olasılığı daha düşüktür. [[K3 s. 310]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Metoklopramid mide girişi ve çıkışını nasıl etkiler?</h3></div><div data-viz="a20_motilite"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel mide kesiti. [[K3 s. 309–310]]</p></div>
   <ul class="ozet">
     <li><b>Metoklopramid mekanizması.</b> Lokal anestezik özelliği olmasa da prokainamidle yapısal benzerlik taşır. Periferik D₂ antagonizması yanında atropinle bloke edilebilen gastrik muskarinik reseptörleri seçici uyarır; AÖS tonusu artar, pilor gevşer, gastrik sekresyon değişmez. [[K3 s. 309]]</li>
     <li><b>Metoklopramid etkileri ve kinetiği.</b> Akinezi ve okülojirik kriz en sık EPS belirtileridir; kitap bunların yalnız yüksek dozda, böbrek bozukluğunda, yaşlı ve gençlerde görüldüğünü yazar ve antikolinerjik prosiklidinle tedavi edilebildiğini ekler. Bir miktar sedasyon yapabilir, antidepresan etkisini artırabilir ve NMS tetikleyebilir. Hızlı İV sonrası akut ileti bozukluğu, feokromositomada akut hipertansiyon gelişir; hiperprolaktinemi/galaktore yapabilir, porfiride kaçınılmalı ve in vitro plazma kolinesteraz inhibisyonuyla bu yoldan yıkılan ilaçları uzatabilir. İyi emilir ancak ilk geçiş değişkenliğiyle oral biyoyararlanım %30–90’dır; İV verilebilir, karaciğerde konjuge edilip değişmemiş ilaçla idrarla atılır. [[K3 s. 309–310]]</li>
@@ -111,7 +123,11 @@ SAYFALAR['dersler/farmakoloji/20'] = {
 <section class="wrap blk ders-sec" id="a20-mukoza">
   <h2>Mukoza koruyucular ve prostaglandin analogları</h2>
   <p class="intro">Sukralfat lümen bariyeri oluştururken, sentetik PGE₁ analoğu misoprostol hem asit sekresyonunu azaltır hem mukus yapımını artırır. [[K3 s. 310–311]]</p>
-  <div class="viz"><div class="viz-head"><h3>Mukoza koruyucular: sukralfat ve misoprostol</h3></div><div data-viz="a20_koruma"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Etki profili ve uyarılar kitaptan. [[K3 s. 310–311]]</p></div>
+  <ul class="ozet">
+    <li>Sukralfat bazı ilaçları lümende bağlayarak emilimlerini azaltabilir. [[K3 s. 310]]</li>
+    <li>Misoprostol, NSAİİ kaynaklı ülserlerin önlenmesi ve tedavisinde kullanılır. [[K3 s. 310]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Ülser yüzeyinde sukralfat örtüsü ve mukus tabakası</h3></div><div data-viz="a20_koruma"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel mukoza kesiti. [[K3 s. 310–311]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag basic">Sukralfat</span><ul class="ozet" style="margin-top:8px">
       <li>Özellikle ülserli bölgelerde yaygın sitoprotektif bariyer oluşturur; bakteriyostatik etkiler bildirilse de gastrik pH, motilite ve AÖS tonusunu değiştirmez. [[K3 s. 310]]</li>

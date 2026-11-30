@@ -46,7 +46,7 @@ SAYFALAR['dersler/farmakoloji/19b'] = {
 <section class="wrap blk ders-sec" id="a19b-antikolinerjik">
   <h2>Antikolinerjikler: hiyosin, atropin ve glikopirolat</h2>
   <p class="intro">Normal dozlarda nikotinik aktivitesi çok az olan seçici muskarinik antagonistlerdir; doğal tersiyer aminler (atropin, hiyosin) kan–beyin bariyerini (KBB) geçerken yüklü kuaterner amin glikopirolat geçmez. [[K3 s. 300]]</p>
-  <div class="viz"><div class="viz-head"><h3>Antikolinerjiklerde yapı, KBB geçişi ve etki profili</h3></div><div data-viz="a19b_antikol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Etki dereceleri Tablo 19.3’ten. [[K3 s. 300–301]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Hangi antikolinerjik kan–beyin bariyerini geçer?</h3></div><div data-viz="a19b_antikol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik kesit. Etki dereceleri aşağıdaki Tablo 19.3’te karşılaştırılmıştır. [[K3 s. 300–301]]</p></div>
   <div class="tbl-wrap" style="margin-top:16px"><table class="tbl">
     <thead><tr><th>Özellik</th><th>Hiyosin</th><th>Atropin</th><th>Glikopirolat</th></tr></thead>
     <tbody>
@@ -71,7 +71,8 @@ SAYFALAR['dersler/farmakoloji/19b'] = {
 <section class="wrap blk ders-sec" id="a19b-antihistaminik">
   <h2>Antihistaminikler: siklizin</h2>
   <p class="intro">Piperazin türevi bir H₁ antagonisti olan siklizin, antiemetik etkisine önemli katkı yapabilen antikolinerjik özelliklere de sahiptir. [[K3 s. 302]]</p>
-  <div class="viz"><div class="viz-head"><h3>Siklizinin etki mekanizması, AÖS ve preparat özellikleri</h3></div><div data-viz="a19b_siklizin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">pH ve biyoyararlanım kitaptan. [[K3 s. 302]]</p></div>
+  <ul class="ozet"><li>Parenteral siklizin laktik asitle pH 3,2’de hazırlanır. [[K3 s. 302]]</li><li>Oral biyoyararlanım yaklaşık %75’tir. [[K3 s. 302]]</li></ul>
+  <div class="viz"><div class="viz-head"><h3>Siklizin ve atropin alt özofagus sfinkterini nasıl etkiler?</h3></div><div data-viz="a19b_siklizin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Lümen genişliği tonus değişiminin yönünü gösterir. Kesit nitel ve ölçeksizdir. [[K3 s. 301–302]]</p></div>
   <ul class="ozet">
     <li><b>Sunum ve kullanım.</b> Parenteral preparat pH 3,2’de laktik asitle hazırlanır; İM ve İV enjeksiyon özellikle ağrılı olabilir. Hareket hastalığı, radyoterapi, PONV, opioid kusması ve Ménière hastalığında kullanılır. [[K3 s. 302]]</li>
     <li><b>Etkiler ve kinetik.</b> Alt özofagus sfinkter tonusunu artırır; İV sonrası hafif kalp hızı artışı olabilir, EPS ve sedasyon nadiren komplike eder. Oral emilimi iyi olup oral biyoyararlanımı ~%75’tir; kinetiğinin geri kalanına ilişkin şaşırtıcı derecede az bilgi vardır. [[K3 s. 302]]</li>
@@ -81,7 +82,7 @@ SAYFALAR['dersler/farmakoloji/19b'] = {
 <section class="wrap blk ders-sec" id="a19b-5ht3">
   <h2>5-HT₃ antagonistleri: ondansetron</h2>
   <p class="intro">Karbazol yapısındaki ondansetron, 5-HT₃ reseptörlerini hem periferik hem merkezi olarak antagonize eder. [[K3 s. 302–303]]</p>
-  <div class="viz"><div class="viz-head"><h3>Ondansetronun periferik ve merkezi 5-HT₃ blokajı</h3></div><div data-viz="a19b_5ht3"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Reseptör yolu ve zamanlama kitaptan. [[K3 s. 302–303]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Ondansetron vagal iletimi nerede keser?</h3></div><div data-viz="a19b_5ht3"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik yol. Noktalar 5-HT salınımını ve vagal uyarının ilerleyişini gösterir. [[K3 s. 302–303]]</p></div>
   <ul class="ozet">
     <li><b>Sunum ve kullanım.</b> Tablet (4–8 mg), dilde çözünen çilek aromalı liyofilizat (4–8 mg), supozituvar (16 mg) ve yavaş İV için 2 mg/mL berrak çözelti halinde bulunur. Kemoterapi/radyoterapi ve perioperatif bulantı-kusmada endikedir; hareket hastalığı ve dopamin agonisti kusmasında etkisizdir. &gt;2 yaş çocukta ruhsatlıdır ve anesteziden uyanmadan hemen önce kullanılmalıdır. [[K3 s. 302]]</li>
     <li><b>Etkiler ve kinetik.</b> İyi tolere edilir; baş ağrısı, kızarma, kabızlık ve hızlı İV sonrası bradikardi yapabilir. GİS’ten iyi emilir (~%60 biyoyararlanım), proteine %75 bağlanır; hidroksilasyon ve glukuronid konjugasyonuyla inaktif metabolitlere dönüşür (t½ 3 saat). Karaciğer bozukluğunda doz azaltılmalıdır. [[K3 s. 303]]</li>
@@ -91,7 +92,8 @@ SAYFALAR['dersler/farmakoloji/19b'] = {
 <section class="wrap blk ders-sec" id="a19b-nk1">
   <h2>Nörokinin 1 antagonistleri: aprepitant ve fosaprepitant</h2>
   <p class="intro">NK1 antagonistleri dorsal vagal kompleksin beyin sapı çekirdeklerinde P maddesinin etkilerini bloke eder ve özellikle kemoterapiye bağlı gecikmiş bulantı-kusmada (CINV) yararlı görünür. [[K3 s. 303]]</p>
-  <div class="viz"><div class="viz-head"><h3>Aprepitant ve fosaprepitant karşılaştırması</h3></div><div data-viz="a19b_nk1"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Mekanizma ve kinetik sayılar kitaptan. [[K3 s. 303]]</p></div>
+  <ul class="ozet"><li>Aprepitant oral verilir. [[K3 s. 303]]</li><li>Fosaprepitant, aprepitantın intravenöz ön ilacıdır. [[K3 s. 303]]</li></ul>
+  <div class="viz"><div class="viz-head"><h3>P maddesi ve dorsal vagal komplekste NK1 blokajı</h3></div><div data-viz="a19b_nk1"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik sinaps. Reseptör ve ligand biçimleri temsilîdir. [[K3 s. 303]]</p></div>
   <ul class="ozet">
     <li><b>Kullanım ve kinetik.</b> Oral aprepitant ve İV ön ilaç fosaprepitant, CINV ve PONV’de kullanılır; ondansetron ve deksametazonun etkilerini güçlendiriyor görünürler. Oral biyoyararlanım ~%60, proteine bağlanma %97’dir; CYP3A4 ile idrar ve dışkıyla atılan zayıf aktiviteli metabolitlere dönüşür. [[K3 s. 303]]</li>
   </ul>
@@ -100,7 +102,8 @@ SAYFALAR['dersler/farmakoloji/19b'] = {
 <section class="wrap blk ders-sec" id="a19b-diger">
   <h2>Diğer antiemetikler ve akupunktur</h2>
   <p class="intro">Deksametazon, nabilon, lorazepam ve akupunktur farklı zamanlama ve etki mekanizmalarıyla antiemetik profilaksi veya tedavide yer alır. [[K3 s. 303–304]]</p>
-  <div class="viz"><div class="viz-head"><h3>Antiemetiklerde uygulama yeri ve zamanlaması</h3></div><div data-viz="a19b_zamanlama"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Doz, konum ve zamanlama kitaptan. [[K3 s. 302–304]]</p></div>
+  <ul class="ozet"><li>Uyanık hastada akupunktur uygulanır. [[K3 s. 304]]</li><li>Anestezinin başında deksametazon, uyanmadan hemen önce ondansetron verilir. [[K3 s. 302–304]]</li><li>Kemoterapide lorazepam beklenti bulantısını önleyebilir. Nabilon kemoterapiden sonra antiemetik olarak kullanılmıştır. Aprepitant gecikmiş bulantı ve kusmada yararlı görünür. [[K3 s. 303–304]]</li></ul>
+  <div class="viz"><div class="viz-head"><h3>Akupunktur noktası bilekte nasıl bulunur?</h3></div><div data-viz="a19b_zamanlama"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Palmar görünüm. Tendonları ve aralarındaki uygulama yerini seçebilirsiniz. [[K3 s. 302–304]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag clin">Deksametazon (steroid)</span><ul class="ozet" style="margin-top:8px">
       <li>Sentetik glukokortikoiddir; anestezi başlangıcında PONV önlemede yerleşik rolü vardır, başlamış kusmada etkili değildir. Düşük doz rejimleri (3,3 mg) yüksek dozlar kadar etkili görünür. [[K3 s. 303–304]]</li>

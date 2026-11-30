@@ -64,7 +64,7 @@ SAYFALAR['dersler/farmakoloji/18a'] = {
 <section class="wrap blk ders-sec" id="a18a-midazolam">
   <h2>Midazolam ve pH’ya bağlı halka yapısı</h2>
   <p class="intro">Midazolamın yapısı çevresindeki pH’ya göre değişir; bu özellik onu benzodiazepinler arasında benzersiz kılar. [[K3 s. 280]]</p>
-  <div class="viz"><div class="viz-head"><h3>Flakondan plazmaya halka kapanması</h3></div><div data-viz="a18a_midazolam"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">pH değerleri ve %89 oranı kitaptan; halka çizimi şematiktir. [[K3 s. 280]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Flakondan plazmaya halka kapanması</h3></div><div data-viz="a18a_midazolam"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şekil 18.1’deki halka değişiminin şematik ayrıntısı. Yalnız açılıp kapanan çekirdek gösterilmiştir. [[K3 s. 280–281]]</p></div>
   <ul class="ozet">
     <li><b>Sunum ve geçiş.</b> pH 3,5’te berrak çözelti halindedir; açık halka suda çözünür ve enjeksiyonda ağrı yapmaz. pH &gt;4’te halka kapanıp lipitte çözünür hale gelir; pKa 6,5 nedeniyle fizyolojik pH’da %89’u iyonize değildir. [[K3 s. 280]]</li>
     <li><b>Kullanım.</b> Küçük işlemlerde İV sedasyon (güçlü amnezik) ve YBÜ’de ventile hastaların sedasyonu; premedikasyonda oral (~%40 biyoyararlanım), intranazal veya İM. [[K3 s. 280]]</li>
@@ -76,7 +76,7 @@ SAYFALAR['dersler/farmakoloji/18a'] = {
 <section class="wrap blk ders-sec" id="a18a-digerbdz">
   <h2>Diğer benzodiazepinler ve karşılaştırmalı kinetik</h2>
   <p class="intro">Diazepam, lorazepam, temazepam ve klordiazepoksid; yarılanma ömrü, klirens ve aktif metabolit oluşturma bakımından ayrılır. [[K3 s. 281–282]]</p>
-  <div class="viz"><div class="viz-head"><h3>Benzodiazepinlerin metabolizma ve kinetik profili</h3></div><div data-viz="a18a_bdz_met"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Yollar ve kinetik değerler kitaptan. [[K3 s. 280–282]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Diazepamdan aktif metabolitlere</h3></div><div data-viz="a18a_bdz_met"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şekil 18.2’nin metabolizma yolları. Tanecikler dönüşüm yönünü gösterir. [[K3 s. 280–282]]</p></div>
   <div class="tbl-wrap" style="margin-top:16px"><table class="tbl">
     <thead><tr><th>Parametre</th><th>Diazepam</th><th>Midazolam</th><th>Lorazepam</th></tr></thead>
     <tbody>
@@ -99,7 +99,8 @@ SAYFALAR['dersler/farmakoloji/18a'] = {
 <section class="wrap blk ders-sec" id="a18a-flumazenil">
   <h2>Flumazenil ve Z ilaçları</h2>
   <p class="intro">Flumazenil benzodiazepin etkilerini kompetitif olarak geri çevirirken, Z ilaçları BDZ reseptörüne etki eden yapıca farklı hipnotiklerdir. [[K3 s. 282–284]]</p>
-  <div class="viz"><div class="viz-head"><h3>Flumazenil ile geri döndürmenin sınırları</h3></div><div data-viz="a18a_flumazenil"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Doz, etki başlangıcı ve t½ kitaptan. [[K3 s. 282–283]]</p></div>
+  <ul class="ozet"><li>İV 100 μg artışlarla verilir ve 2 dakika içinde etki eder. [[K3 s. 282]]</li><li>Yarılanma ömrü yaklaşık 1 saat olduğundan ek doz veya infüzyon gerekebilir. [[K3 s. 282]]</li></ul>
+  <div class="viz"><div class="viz-head"><h3>Flumazenil aynı bağlanma bölgesi için nasıl yarışır?</h3></div><div data-viz="a18a_flumazenil"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel reseptör görünümü. [[K3 s. 282–283]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag clin">Flumazenil (imidazobenzodiazepin)</span><ul class="ozet" style="margin-top:8px">
       <li>Küçük işlem sonrası aşırı sedasyonu ve BDZ doz aşımını geri çevirir; çoklu ilaç doz aşımında nöbet tetikleyebileceğinden dikkat edilmelidir. [[K3 s. 282]]</li>
@@ -118,7 +119,7 @@ SAYFALAR['dersler/farmakoloji/18a'] = {
 <section class="wrap blk ders-sec" id="a18a-deks">
   <h2>α₂-agonist: deksmedetomidin</h2>
   <p class="intro">Deksmedetomidin, medetomidinin aktif S-enantiomeri olup yüksek α₂ seçiciliğiyle fizyolojik uykuya yakın sedasyon oluşturur (R-formu inaktiftir). [[K3 s. 283]]</p>
-  <div class="viz"><div class="viz-head"><h3>Deksmedetomidinin bifazik dolaşım ve solunum profili</h3></div><div data-viz="a18a_deks"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel etki zaman çizelgesi. [[K3 s. 283–284]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Deksmedetomidinle arter basıncı neden yön değiştirir?</h3></div><div data-viz="a18a_deks"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Damar lümeni ve noradrenalin salınımı şematik/nitel gösterilmiştir. [[K3 s. 283–284]]</p></div>
   <ul class="ozet">
     <li><b>Sunum ve kullanım.</b> 100 μg/mL renksiz flakon tipik 4–8 μg/mL’ye seyreltilir. YBÜ’de (genellikle ventile) hastalarda hafif–orta sedasyon (RASS), prosedürel sedasyon (pediyatrik dahil) ve dengeli genel anestezide kullanılır. [[K3 s. 283]]</li>
     <li><b>Doz.</b> YBÜ başlangıç 0,7 μg/kg/saat (aralık 0,2–1,4 μg/kg/saat). Anestezide 10 dk boyunca 1 μg/kg/saat yükleme ve 0,2–0,6 μg/kg/saat idame; tek ajan genel anestezide seyrek 5–10 μg/kg/saat tanımlanmıştır. [[K3 s. 283]]</li>

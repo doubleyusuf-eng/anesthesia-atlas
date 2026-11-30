@@ -46,7 +46,7 @@ SAYFALAR['dersler/farmakoloji/18c'] = {
 <section class="wrap blk ders-sec" id="a18c-klasik">
   <h2>Fenitoin ve karbamazepin</h2>
   <p class="intro">İkisi de muhtemelen inaktive Na⁺ kanallarını stabilize ederek yeni aksiyon potansiyellerini önler ve hepatik enzimleri indükler (Bölüm 18 girişi <a href="#/dersler/farmakoloji/18a">18a</a>’dadır). [[K3 s. 289–290]]</p>
-  <div class="viz"><div class="viz-head"><h3>Fenitoinde doyurulabilir hidroksilasyon ve sıfırıncı derece kinetik</h3></div><div data-viz="a18c_fenitoin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Eğri şematik; 10–20 μg/mL terapötik aralık ve %9 oranı kitaptan. [[K3 s. 289]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Fenitoinin hepatik hidroksilasyonu</h3></div><div data-viz="a18c_fenitoin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Altıgenler fenitoini, cepli yapılar ilacı metabolize eden enzimleri gösterir. Molekül sayıları şematiktir. [[K3 s. 289]]</p></div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><span class="tag clin">Fenitoin</span><ul class="ozet" style="margin-top:8px">
       <li><b>Kullanım.</b> Grand mal ve parsiyel nöbetler, trigeminal nevralji, TCA doz aşımı sonrası ventriküler aritmiler. Oral veya İV; %5 dekstrozla geçimsizdir (jelatinimsi olur). ~%9 yavaş hidroksilleyici nedeniyle bireysel doz ve kan düzeyi (10–20 μg/mL) yararlıdır. [[K3 s. 289]]</li>
@@ -67,7 +67,12 @@ SAYFALAR['dersler/farmakoloji/18c'] = {
 <section class="wrap blk ders-sec" id="a18c-valproat">
   <h2>Sodyum valproat, fenobarbital ve benzodiazepinler</h2>
   <p class="intro">Sodyum valproat Na⁺ kanallarına ve santral GABA-erjik yollara, benzodiazepinler GABA’nın Cl⁻ kanalına etki eder; valproat absans (petit mal) nöbetlerinde de kullanılır. [[K3 s. 290–291]]</p>
-  <div class="viz"><div class="viz-head"><h3>Antikonvülzanların başlıca etki mekanizmaları</h3></div><div data-viz="a18c_mekanizma"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik/nitel etki sınıfı haritası. [[K3 s. 289–292]]</p></div>
+  <ul class="ozet">
+    <li><b>Na⁺ kanalı.</b> Fenitoin, karbamazepin, valproat ve lamotrijin. [[K3 s. 289–291]]</li>
+    <li><b>GABA yolu.</b> Benzodiazepinler kanalın açılmasını güçlendirir. Valproat inhibitör yolları uyarıyor görünür. Gabapentin sinaptik GABA’yı artırır. Vigabatrin GABA yıkımını engelliyor görünür. [[K3 s. 290–292]]</li>
+    <li><b>Ca²⁺ kanalı.</b> Gabapentin ve pregabalin α₂δ alt birimine etki eder. Fenitoin de nörona Ca²⁺ girişini azaltabilir. [[K3 s. 289]] [[K3 s. 291–292]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Na⁺ ve Cl⁻ kanallarında iki farklı ilaç etkisi</h3></div><div data-viz="a18c_mekanizma"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik zar kesiti. Renkli altıgen ilacı, hareketli noktalar iyonları gösterir. [[K3 s. 289–292]]</p></div>
   <ul class="ozet">
     <li><b>Sodyum valproat.</b> Çeşitli epilepsiler (absans dahil) ve trigeminal nevraljide kullanılır; inaktif Na⁺ kanalı stabilizasyonu ve santral GABA-erjik yol uyarımıyla etki ediyor görünür. [[K3 s. 290]] Genelde iyi tolere edilir; bulantı, gastrik irritasyon, pankreatit, potansiyel ölümcül hepatotoksisite, trombositopeni, trombosit agregasyonunda azalma, geçici saç dökülmesi ve nöral tüp defektleri (teratojenite) görülür. [[K3 s. 290]]</li>
     <li><b>Fenobarbital ve BDZ.</b> Uzun etkili barbitürat fenobarbital etkilidir ancak belirgin sedasyonla sınırlıdır; enzim indüksiyonuyla varfarin, oral kontraseptif ve diğer antikonvülzanlarla etkileşir. [[K3 s. 290–291]] Benzodiazepinler status epileptikus acil tedavisinde GABA Cl⁻ kanalını güçlendirir (bkz. <a href="#/dersler/farmakoloji/18a">18a</a>). [[K3 s. 291]]</li>
@@ -77,7 +82,11 @@ SAYFALAR['dersler/farmakoloji/18c'] = {
 <section class="wrap blk ders-sec" id="a18c-yeni">
   <h2>Lamotrijin ve vigabatrin</h2>
   <p class="intro">Adjuvan antikonvülzanlardan lamotrijin eksitatör nöron Na⁺ kanallarına, vigabatrin ise GABA yıkım enzimine etki eder. [[K3 s. 291–292]]</p>
-  <div class="viz"><div class="viz-head"><h3>Lamotrijin ile vigabatrin farkları</h3></div><div data-viz="a18c_yeni"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Etki süresi, t½ ve biyoyararlanım kitaptan. [[K3 s. 291–292]]</p></div>
+  <ul class="ozet">
+    <li><b>Lamotrijin.</b> Oral biyoyararlanımı %98’dir. Konjugasyonla inaktif metabolite dönüşür. [[K3 s. 291]]</li>
+    <li><b>Vigabatrin.</b> İdrarla değişmeden atılır. [[K3 s. 292]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Yarılanma ömrü ve etkinin sürdüğü zaman</h3></div><div data-viz="a18c_yeni"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Çizgilerin uzunluğu, başlangıçtan itibaren geçen süreyi saat olarak gösterir. [[K3 s. 291–292]]</p></div>
   <ul class="ozet">
     <li><b>Lamotrijin.</b> Erişkin ve ≥2 yaş çocuklarda çeşitli nöbetlerde adjuvan, ayrıca bipolar bozuklukta duygudurum düzenleyicidir; kimyasal olarak diğerleriyle ilişkisizdir. [[K3 s. 291]] Glutamat ve aspartat üreten nöronlarda voltaja duyarlı Na⁺ kanallarını inaktive eder (başka mekanizmaları olabilir). Hepatotoksisite, pankreatit, bulantı, yaşamı tehdit eden deri reaksiyonları ve az sayıda nöroleptik malign sendrom bildirilmiştir. [[K3 s. 291]]</li>
     <li><b>Vigabatrin.</b> Kompleks parsiyel nöbetlerde adjuvan olarak günde 2 kez maks 1,5 g kullanılır. [[K3 s. 292]] GABA-transaminazı geri dönüşümsüz inhibe ettiği düşünülür; t½ 6 saat olsa da etki 24 saat sürer ve fenitoin düzeyini bilinmeyen mekanizmayla %25’e kadar azaltır. [[K3 s. 292]]</li>
@@ -87,7 +96,11 @@ SAYFALAR['dersler/farmakoloji/18c'] = {
 <section class="wrap blk ders-sec" id="a18c-gabapentinoid">
   <h2>Gabapentin, pregabalin ve kinetik karşılaştırması</h2>
   <p class="intro">Gabapentin ve pregabalin kortikal voltaj kapılı Ca²⁺ kanallarının α₂δ alt birimine bağlanır, proteine bağlanmaz ve metabolize edilmeden böbrekle atılır. [[K3 s. 291–292]]</p>
-  <div class="viz"><div class="viz-head"><h3>Gabapentin ve pregabalin karşılaştırması</h3></div><div data-viz="a18c_gaba_preg"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Doz ve kinetik veriler kitaptan. [[K3 s. 291–292]]</p></div>
+  <ul class="ozet">
+    <li><b>Gabapentin.</b> Oral biyoyararlanımı yaklaşık %60’tır ve doz arttıkça azalır. [[K3 s. 292]]</li>
+    <li><b>Pregabalin.</b> Oral biyoyararlanımı %90’dır ve dozla değişmez. Besinler emilimi geciktirir. [[K3 s. 292]]</li>
+  </ul>
+  <div class="viz"><div class="viz-head"><h3>Aynı α₂δ hedefinde sinaptik GABA nasıl değişir?</h3></div><div data-viz="a18c_gaba_preg"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik sinaps kesiti. Aralıktaki kısa çizgiler GABA düzeyindeki nitel farkı gösterir. [[K3 s. 291–292]]</p></div>
   <ul class="ozet">
     <li><b>Gabapentin.</b> Fokal nöbette 900–1200 mg/gün, nöropatik ağrıda 1800 mg/gün (artırılarak başlanır, azaltılarak kesilir); postoperatif ağrı premedikasyonunda kullanılmıştır. [[K3 s. 291]] Presinaptik α₂δ etkisi yanında sinaptik GABA’yı artırır ve olası NMDA antagonizması taşır; sık viral enfeksiyon, ataksi, baş dönmesi, yorgunluk, ateş ve psikiyatrik belirtiler yapabilir. [[K3 s. 291]]</li>
     <li><b>Pregabalin.</b> Erişkin parsiyel nöbette adjuvan ve anksiyetede kullanılır; gabapentinin yerini almak üzere tasarlanmıştır. [[K3 s. 292]] Sinaptik GABA’yı değiştirmiyor görünür; sıklıkla baş dönmesi ve uyku hali, ayrıca kilo artışı, konfüzyon, ataksi, GİS rahatsızlık ve erektil disfonksiyon yapabilir. [[K3 s. 292]]</li>
