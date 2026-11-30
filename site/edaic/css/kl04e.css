@@ -6,8 +6,7 @@
 }
 .kl04e-kartlar > article { min-width: 0; overflow-wrap: break-word; }
 .kl04e-kartlar h3 { margin-top: 0; }
-[id^="kl04e-"] .sk-svg { max-width: 34rem; }
-[id^="kl04e-"] .sk-svg .sk-t { font-size: 16px; }
+[id^="kl04e-"] .sk-svg { max-width: 46rem; }
 [id^="kl04e-"] .sk .seg { flex-wrap: wrap; }
 /* Nokta numaraları dar görünümde de lejantla birlikte okunur. */
 [id^="kl04e-"] .sk-cz-p text { font-size: 42px !important; }

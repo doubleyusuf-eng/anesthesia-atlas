@@ -98,7 +98,7 @@ const KL06C_RESIM = {
   boyun:{
     giris:'Ameliyat tamamlanır tamamlanmaz boyun pozisyonu, yeni anastomozun dikiş hattındaki gerilimi azaltacak şekilde düzenlenir. [[K7 s. 1055]]',
     noktalar:[
-      [479,326,'Çenenin yönü','Ameliyat sonrası pozisyonda çene göğse doğru yaklaşır ve boyun fleksiyonda kalır. [[K7 s. 1058]]'],
+      [479,326,'Çenenin yönü','Ameliyat sonrası boyun fleksiyonda tutulur; bu resimde fleksiyon belirgin değildir, resim yenilenecek. [[K7 s. 1058]]'],
       [388,428,'Boyun fleksiyonu','Trakea rezeksiyonu ve uçların yeniden birleştirilmesinden sonra fleksiyon ilk 24–48 saat korunur. [[K7 s. 1058]]']
     ]}
 };

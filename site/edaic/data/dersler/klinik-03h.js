@@ -81,11 +81,20 @@ ${sekil('lvad','Sol ventrikül destek cihazında kanın yolunu bulun',[
 
 <section class="wrap blk ders-sec" id="kl03h-vaka"><h2>Vaka · Düşme öncesindeki son an</h2>
 <div class="kl03h-vaka"><p>71 yaşındaki kadın sol kalça kırığının açık redüksiyonu ve içten tespiti için geliyor. [[K7 s. 793–794]] Birkaç gün önce iki kez sersemlik yaşamış. [[K7 s. 794]] Bugün banyoda ayakta dişlerini fırçaladığını, sonra yerde kalça ağrısıyla uyandığını hatırlıyor. [[K7 s. 794]]</p><p><b>EKG</b> · Sinüs ritmi, PR 220 ms ve sağ dal bloğu. [[K7 s. 794]]</p></div>
-${sekil('senkop','Senkop nedenlerini mekanizmasına göre ayırın',[
-  ['Ritim','Hem taşiaritmi (genellikle >180/dk) hem bradiaritmi (genellikle &lt;40/dk) debiyi aniden düşürerek serebral perfüzyonu bozabilir. [[K7 s. 794]]'],
-  ['Pompa','Sol ventrikül ejeksiyonunu aort darlığı, hipertrofik kardiyomiyopati, masif miyokart enfarktüsü veya atriyal miksoma bozabilir. [[K7 s. 794]] Sağ ventrikül debisini Fallot tetralojisi, primer pulmoner hipertansiyon, pulmoner emboli veya pulmoner kapak darlığı azaltabilir. [[K7 s. 794–795]] Tamponad ve masif enfarktüs her iki ventrikülü de etkileyebilir. [[K7 s. 795]]'],
-  ['Refleks ve postür','Vazodepresör refleks (vazovagal senkop), karotis sinüsü aşırı duyarlılığı ve nevraljiler artmış refleks yanıt grubundadır. [[K7 s. 795]] Postüral hipotansiyonun nedenleri arasında hipovolemi, sempatektomi ve otonom işlev bozukluğu bulunur. [[K7 s. 795]]'],
-  ['Diğer nedenler','Uzamış Valsalva manevrası, serebrovasküler hastalık ve nöbetler de ayırıcı tanıya girer. [[K7 s. 795]] Metabolik nedenler hipoksi, belirgin hipokapni ve hipoglisemidir. [[K7 s. 795]]']
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Grup</th><th>Senkop nedenleri</th></tr></thead><tbody>
+<tr><th>Aritmi</th><td>Taşiaritmi (genellikle &gt;180/dk), bradiaritmi (genellikle &lt;40/dk) [[K7 s. 794]]</td></tr>
+<tr><th>Sol ventrikül ejeksiyonu</th><td>Aort darlığı, hipertrofik kardiyomiyopati, masif miyokart enfarktüsü, atriyal miksoma [[K7 s. 794]]</td></tr>
+<tr><th>Sağ ventrikül debisi</th><td>Fallot tetralojisi, primer pulmoner hipertansiyon, pulmoner emboli, pulmoner kapak darlığı [[K7 s. 794–795]]</td></tr>
+<tr><th>İki ventrikül</th><td>Kardiyak tamponad, masif miyokart enfarktüsü [[K7 s. 795]]</td></tr>
+<tr><th>Artmış refleks</th><td>Vazodepresör refleks (vazovagal senkop), karotis sinüsü aşırı duyarlılığı, nevraljiler [[K7 s. 795]]</td></tr>
+<tr><th>Postüral hipotansiyon</th><td>Hipovolemi, sempatektomi, otonom işlev bozukluğu [[K7 s. 795]]</td></tr>
+<tr><th>Diğer</th><td>Uzamış Valsalva manevrası, serebrovasküler hastalık, nöbetler [[K7 s. 795]]</td></tr>
+<tr><th>Metabolik</th><td>Hipoksi, belirgin hipokapni, hipoglisemi [[K7 s. 795]]</td></tr></tbody></table></div>
+${sekil('senkop','Dolaşımın nerede bozulduğunu seçin',[
+  ['Ritim','Kardiyak senkop genellikle kalp debisini aniden düşürüp serebral perfüzyonu bozan ani bir aritmiden kaynaklanır. [[K7 s. 794]]'],
+  ['Pompa','Ritim bozulmasa da sol ventrikül ejeksiyonu, sağ ventrikül debisi ya da iki ventrikülün işlevi bozulabilir. [[K7 s. 794–795]]'],
+  ['Refleks ve postür','Kalp dışı nedenlerin iki büyük grubu artmış refleksler ve postüral hipotansiyondur. [[K7 s. 795]]'],
+  ['Diğer nedenler','Valsalva, serebrovasküler hastalık, nöbetler ve metabolik nedenler de ayırıcı tanıya girer. [[K7 s. 795]]']
 ])}
 <p>İleri yaşta senkop öyküsü aritmi ve altta yatan yapısal kalp hastalığı olasılığını düşündürmelidir. [[K7 s. 794]] Aritmi tek başına da ortaya çıkabilir, ancak bu iki durum sıklıkla birliktedir. [[K7 s. 794]] Sersemlik ve presenkop, beyin perfüzyonundaki daha hafif bozulmanın belirtisi olabilir. [[K7 s. 794]]</p>
 <details><summary>Vakanın öyküsünde hangi ayrıntı değerlendirmeyi değiştiriyor?</summary>
@@ -107,7 +116,7 @@ ${sekil('blok','Aynı atriyal uyarıları farklı bloklarda izleyin', [
   ['Mobitz II','Aralıklı olarak bir P dalgası ventriküle iletilmez, ancak öncesinde PR giderek uzamaz. [[K7 s. 797]] QRS tipik olarak geniştir ve blok hemen her zaman His demetinde veya daha aşağıdadır. [[K7 s. 797]] Özellikle akut anteroseptal enfarktüsten sonra tam bloğa ilerleme sıktır. [[K7 s. 797]]'],
   ['Tam blok','Üçüncü derece blokta atriyal uyarıların hiçbiri ventriküle ulaşmaz, atriyumlar ve ventriküller birbirinden bağımsız çalışır. [[K7 s. 797]]']
 ])}
-<p class="viz-foot">Şemayı üstten alta okuyun: nokta P dalgasını, kare QRS kompleksini, kesik yol ventriküle iletilmeyen uyarıyı gösterir. [[K7 s. 796–797]] Zaman aralıkları şematiktir. [[K7 s. 797]]</p>
+<p class="viz-foot">Üstte EKG şeridi, altta merdiven diyagramı: A atriyumu, AV iletim aralığını, V ventrikülü gösterir; kesik ve çubukla biten yol iletilmeyen uyarıdır. [[K7 s. 796–797]] Zaman aralıkları şematiktir. [[K7 s. 797]]</p>
 <h3>Kaçış ritmi ve QRS genişliği</h3>
 ${sekil('kacis','İletim kesildiğinde ventrikülün ritmini kim sürdürür?', [
   ['His üstünde blok','Atriyumların uyarısı His demetine ulaşmasa da sağlam bir His demeti kalbin ritmini devralabilir. [[K7 s. 796]] Uyarı buradan normal ventrikül içi yollarla yayılabiliyorsa yüzey EKG’sinde QRS olağan biçimini korur. [[K7 s. 796]]'],
@@ -155,12 +164,18 @@ ${sekil('mod','Uyarım modunu değiştirin', [
 ])}
 <p><b>Yakalama eşiği</b> elektrot üzerinden verildiğinde miyokardı depolarize edebilen en düşük akımdır, transvenöz elektrotta genellikle 2 mA’nın altındadır. [[K7 s. 800]]</p>
 <h3>Kitaptaki beş harfli kodu soldan sağa okuyun</h3>
-${sekil('kod','VVI ve DDD kodlarını konum konum çözün', [
-  ['Uyarım','İlk harf uyarılan boşluğu tanımlar: O yok, A atriyum, V ventrikül, D her ikisidir. [[K7 s. 800]] VVI ile DDD arasındaki ilk fark, yalnız ventrikülü uyarmak ile her iki boşluğu uyarabilmektir. [[K7 s. 800]]'],
-  ['Algılama','İkinci konumdaki O, A, V ve D sırasıyla algılama yok, atriyum, ventrikül veya her iki boşluk anlamına gelir. [[K7 s. 800]] VVI’da algılanan boşluk ventriküldür, DDD’de atriyumun ve ventrikülün etkinliği algılanabilir. [[K7 s. 800]]'],
-  ['Yanıt','Üçüncü harf algılamanın sonucunu belirtir: O yanıt yok, T tetikleme, I baskılama, D hem tetikleme hem baskılamadır. [[K7 s. 800]] VVI’daki I, ventrikülden gelen sinyale karşı sıradaki uyarının baskılanabildiğini gösterir. [[K7 s. 800]]'],
-  ['Programlama','Dördüncü konumda O yok, P basit, M çoklu programlanabilir, C iletişim kurabilir, R hız modülasyonu yapabilir anlamındadır. [[K7 s. 800]]'],
-  ['Antitaşiaritmi','Beşinci harf antitaşiaritmi işlevini gösterir: O yok, P elektriksel uyarım, S şok, D hem uyarım hem şoktur. [[K7 s. 800]] Aynı D harfi ilk konumda iki boşluğu, burada ise iki tedavi işlevini ifade eder. [[K7 s. 800]]']
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Konum</th><th>Anlamı</th><th>Harfler</th></tr></thead><tbody>
+<tr><th>I</th><td>Uyarılan boşluk</td><td>O yok · A atriyum · V ventrikül · D ikisi [[K7 s. 800]]</td></tr>
+<tr><th>II</th><td>Algılanan boşluk</td><td>O yok · A atriyum · V ventrikül · D ikisi [[K7 s. 800]]</td></tr>
+<tr><th>III</th><td>Algılamaya yanıt</td><td>O yok · T tetikleme · I baskılama · D ikisi [[K7 s. 800]]</td></tr>
+<tr><th>IV</th><td>Programlanabilirlik</td><td>O yok · P basit · M çoklu · C iletişim · R hız modülasyonu [[K7 s. 800]]</td></tr>
+<tr><th>V</th><td>Antitaşiaritmi işlevi</td><td>O yok · P uyarım · S şok · D ikisi [[K7 s. 800]]</td></tr></tbody></table></div>
+${sekil('kod','VVI ve DDD kodlarını kalpte konum konum çözün', [
+  ['Uyarım','VVI yalnız ventrikülü, DDD hem atriyumu hem ventrikülü uyarabilir. [[K7 s. 800]]'],
+  ['Algılama','VVI’da algılanan boşluk ventriküldür, DDD’de atriyumun ve ventrikülün etkinliği algılanabilir. [[K7 s. 800]]'],
+  ['Yanıt','VVI’daki I, ventrikülde algılanan sinyalin sıradaki uyarıyı baskıladığını gösterir; DDD’deki D tetikleme ya da baskılama anlamına gelir. [[K7 s. 800]]'],
+  ['Programlama','Dördüncü konum programlanabilirliği gösterir; VVI ve DDD yazılırken son iki harf çoğu kez atlanır. [[K7 s. 800]]'],
+  ['Antitaşiaritmi','Beşinci konum antitaşiaritmi işlevidir; buradaki D iki boşluğu değil, uyarım ile şokun ikisini birden ifade eder. [[K7 s. 800]]']
 ])}
 <p>En sık kullanılan modlar VVI ve DDD’dir, son iki harf çoğu kez yazılmaz. [[K7 s. 800]] VVI ventrikülü uyarır, ventrikülü algılar ve algılayınca uyarıyı baskılar. [[K7 s. 800]] DDD her iki boşluğu uyarıp algılayabilir, algılamaya tetikleme veya baskılama ile yanıt verebilir. [[K7 s. 800]] <a href="#/dersler/fizik/21b">Kalp pilinin elektriksel çalışma ilkeleri →</a></p></section>
 

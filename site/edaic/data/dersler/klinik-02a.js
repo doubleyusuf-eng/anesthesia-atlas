@@ -30,73 +30,106 @@ VERI.sorular['kl02a-3'] = {
   ]
 };
 
-// Her seçimin açıklaması, şekil kurulmadan önce de okunabilir.
+// Her seçimin açıklaması [ad, metin]; şekil kurulmadan önce de okunabilir.
 const KL02A_SECIM = {
-  ultrason: [
-    ['Halka','Enine trakea kesiti','Kıkırdak demeti zayıflatır','Arkada akustik gölge','Önünüzde trakeanın enine kesiti varsa önce kıkırdağı bulun, ardından bunun arkasındaki anekoik alana bakın. [[K7 s. 572]] Kitaptaki görüntüde siyah alan, ses demetinin yoğun halka kıkırdağından geçerken zayıflamasıyla açıklanır. [[K7 s. 572]]'],
-    ['Trakeal geçiş','Tüp probun altından geçer','Kıkırdağın hemen derinine bak','Hafif ekojen alanda hareket','Tüp ilerlerken tek bir durağan kesitten çok, probun altında nerenin hareket ettiğine dikkat edin. [[K7 s. 572–573]] Kitabın örneğinde gerçek zamanlı hareketin en sık seçildiği yer trakea kıkırdağının hemen derinindeki hafif parlak alandır. [[K7 s. 572–573]]'],
-    ['Özofageal geçiş','Trakeanın arka yanı','Proksimal özofagusta iki çizgi','Tüpün iç ve dış duvarı','Trakea ile özofagusu birlikte gösteren enine kesitte iki paralel ekojen çizginin hangi lümende bulunduğunu değerlendirin. [[K7 s. 573]] Örnekte bu çizgiler trakeanın arka yanında özofagusa giren tüpün iki duvar yüzeyidir. [[K7 s. 573]]']
-  ],
-  tutus: [
-    ['Maskeyi oturt','Sol başparmak ve işaret','Maskeyi yüze doğru tut','Sağ elle balonu sık','Tek elle uygulamada aşağı doğru uygulanan kuvvetin amacı, maske kenarından gaz kaçmasını önlemektir. [[K7 s. 578]] Sağ el balonu sıktığında göğsün yükselip yükselmediğine bakarak verilen soluğun etkisini değerlendirin. [[K7 s. 578–580]]'],
-    ['Çeneyi kaldır','Orta ve yüzük parmağı','Kemik mandibulayı kavra','Serçe parmak çene açısında','Maskeyi yüze yaklaştırırken çeneyi de maskeye doğru kaldırın; serçe parmağın çene açısının altından öne doğru kaldırması hava yolunun açılmasında özellikle önemlidir. [[K7 s. 578]] Parmakların oturduğu yer kemik mandibula olmalıdır. [[K7 s. 578]]'],
-    ['İkinci eli kullan','İki başparmak maskede','Parmak uçları çeneyi öne iter','Yardımcı veya ventilatör','Tek elle hem açıklık hem sızdırmazlık sağlanamıyorsa iki elin görevi maske ve çene üzerinde birleşir. [[K7 s. 579]] Başparmaklar maske temasını korurken diğer parmakların uçları veya boğumları mandibulayı öne alır; ventilasyonu başka biri ya da cihaz üstlenir. [[K7 s. 579]]']
+  rutin: [
+    ['Değerlendirme','Her anestezik işlemden önce hava yolu değerlendirilir; hedef, tüple ya da tüpsüz etkin ventilasyondur. [[K7 s. 570]] Zor entübasyon bekleniyorsa fleksibl fiberoptik bronkoskop hemen erişilebilir olmalıdır; her rutin entübasyonda odada bulunması gerekmez. [[K7 s. 574]]'],
+    ['Gereç kontrolü','Genel anestezi için sıradaki hazırlık, girişimde kullanılacak araçların elde ve çalışır durumda olmasını sağlamaktır. [[K7 s. 569]] Tepsideki gereçler (kesik çerçeveli fiberoptik bronkoskop hariç) rutin olarak hazır bulunur. [[K7 s. 573–574]]'],
+    ['Pozisyon ve O₂','Rutin dizide pozisyonu denitrojenasyon izler. [[K7 s. 569]] Maskeyle birkaç dakika oksijen verilerek FRC’deki azot uzaklaştırılır. [[K7 s. 577]]'],
+    ['Balon ve maske','Çoğu durumda ilk ventilasyon yöntemi balon ve maskedir; hızlı seri veya planlı uyanık entübasyonda yaklaşım farklıdır. [[K7 s. 577]] Oral ya da nazal kanül hava yolunu açık tutmaya yardım eder. [[K7 s. 579]]'],
+    ['Tüp veya LMA','Gerekiyorsa trakea entübe edilir veya laringeal maske yerleştirilir. [[K7 s. 569]] Laringoskoplar, farklı boyda tüpler, stile ve buji ile tüp dışı hava yolu araçları bu basamağın gereçleridir. [[K7 s. 573–574]]'],
+    ['Doğrulama','Yerleşimi doğrulamak ayrı bir basamaktır ve rutin dizinin sonunda ekstübasyon yer alır. [[K7 s. 569]] Sürekli kapnografik CO₂ trakeal yerleşimi en iyi doğrular ama bronş entübasyonunu dışlamaz. [[K7 s. 563]]']
   ],
   sinir: [
-    ['Tek rekürren','Tek taraflı hasar','Aynı tarafta felç','Ses kalitesi bozulur','Rekürren laringeal sinir bir tarafta hasar gördüğünde o taraftaki ses teli felç olur ve sesin niteliği değişir. [[K7 s. 568]]'],
-    ['İki rekürren','Akut iki taraflı hasar','Krikotiroid gerilimi sürer','Stridor ve solunum sıkıntısı','Superior laringeal sinirler çalışıyorsa krikotiroidlerin gerilimini dengeleyecek kas etkinliği kaybolur. [[K7 s. 568]] Kronik iki taraflı kayıpta larinks kaslarının atrofisi gibi uyum mekanizmalarıyla hava yolu sorunları seyrekleşir. [[K7 s. 568]]'],
-    ['Superior dal','Superior laringeal hasar','Krikotiroid işlevi azalır','Seste yorulma','Tek krikotiroid kasın denervasyonu çok silik bulgu verir. [[K7 s. 567]] İki taraflı superior laringeal felçte ses kısılabilir ya da çabuk yorulabilir, ancak hava yolu kontrolü korunur. [[K7 s. 567–568]]'],
-    ['İki vagus','İki taraflı vagal hasar','Her iki motor yol kesilir','Teller gevşek, orta konumda','Superior ve rekürren dallar birlikte devre dışı kaldığında teller süksinilkolin sonrası gibi gevşer. [[K7 s. 568]] Konuşma ciddi ölçüde bozulsa da hava yolu kontrolü nadiren sorun olur. [[K7 s. 568]]']
+    ['Sağlam','Posterior krikoaritenoid kas telleri açar, temel kapatıcı lateral krikoaritenoiddir. [[K7 s. 567]] Krikotiroid kası superior laringeal sinirin dış dalı, diğer iç kasları rekürren laringeal sinir uyarır. [[K7 s. 567]] Şekilde teller inspiryumda açılır.'],
+    ['Tek rekürren','Rekürren laringeal sinir bir tarafta hasar gördüğünde o taraftaki ses teli felç olur ve sesin niteliği değişir. [[K7 s. 568]]'],
+    ['İki rekürren','Superior laringeal sinirler çalışıyorsa krikotiroidlerin gerilimini dengeleyecek kas etkinliği kaybolur; akut iki taraflı felç stridor ve solunum sıkıntısı yapabilir. [[K7 s. 568]] Kronik iki taraflı kayıpta larinks kaslarının atrofisi gibi uyum mekanizmalarıyla hava yolu sorunları seyrekleşir. [[K7 s. 568]]'],
+    ['İki superior','Tek krikotiroid kasın denervasyonu çok silik bulgu verir. [[K7 s. 567]] İki taraflı superior laringeal felçte ses kısılabilir ya da çabuk yorulabilir, ancak hava yolu kontrolü korunur. [[K7 s. 567–568]]'],
+    ['İki vagus','Superior ve rekürren dallar birlikte devre dışı kaldığında teller süksinilkolin sonrası gibi gevşek ve orta konumdadır. [[K7 s. 568]] Konuşma ciddi ölçüde bozulsa da hava yolu kontrolü nadiren sorun olur. [[K7 s. 568]]']
   ],
   damak: [
-    ['I','Damak kavsi','Her iki yandaki pilikalar','Pilikaların tabanı görünür','Sınıf I’de damak kavsinin tamamı ve iki yandaki boğaz pilikaları tabanlarına kadar seçilir. [[K7 s. 571]]'],
-    ['II','Damak kavsi','Pilikaların üst kısmı','Uvulanın çoğu görünür','Sınıf II’de pilikaların yalnız üst bölümü seçilir, uvulanın büyük bölümü görüş alanındadır. [[K7 s. 571]]'],
-    ['III','Sert ve yumuşak damak','Pilikalar seçilmez','Uvula seçilmez','Sınıf III’te görülebilen yapılar sert damak ve yumuşak damakla sınırlıdır. [[K7 s. 571]]'],
-    ['IV','Yalnız sert damak','Yumuşak damak seçilmez','Faringeal görüş en sınırlı','Sınıf IV’te yalnız sert damak seçilir. [[K7 s. 571]] Oturur hastadaki sınıf III veya IV görünüm, laringoskopide derece III veya IV görüşle karşılaşılabileceğini düşündürür. [[K7 s. 570–571]]']
+    ['I','Sınıf I’de damak kavsinin tamamı ve iki yandaki boğaz pilikaları tabanlarına kadar seçilir. [[K7 s. 571]]'],
+    ['II','Sınıf II’de pilikaların yalnız üst bölümü seçilir, uvulanın büyük bölümü görüş alanındadır. [[K7 s. 571]]'],
+    ['III','Sınıf III’te görülebilen yapılar sert damak ve yumuşak damakla sınırlıdır. [[K7 s. 571]]'],
+    ['IV','Sınıf IV’te yalnız sert damak seçilir. [[K7 s. 571]] Oturur hastadaki sınıf III veya IV görünüm, laringoskopide derece III veya IV görüşle karşılaşılabileceğini düşündürür. [[K7 s. 570–571]]']
   ],
-  rezerv: [
-    ['Rezervi doldur','İndüksiyondan önce','Maskeyle birkaç dakika O₂','FRC’de azotun yerini O₂ alır','Normal fonksiyonel rezidüel kapasite (FRC) 2 L kabul edildiğinde, preoksijenasyonla bu hacmin %90’a kadarı oksijenle dolabilir. [[K7 s. 577]]'],
-    ['Apneyi değerlendir','Normal O₂ tüketimi','200–250 mL/dk','Ek rezerv yaklaşık 5–8 dk','Preoksijenasyon indüksiyondan sonra ventilasyon gecikirse desatürasyona kadar geçen süreyi uzatabilir. [[K7 s. 577]] Kitabın ek süre tahmini normal rezerv ve normal tüketim içindir. [[K7 s. 577]]'],
-    ['Riski değiştir','Sepsis veya gebelik','O₂ gereksinimi artar','Rezerv daha çabuk tükenir','Gebelik her iki yönden de dezavantajlıdır. [[K7 s. 577]] Tüketim artışına ek olarak morbid obezite, gebelik veya asitte FRC’nin küçülmesi desatürasyonu öne alır. [[K7 s. 577]]'],
-    ['Akışı sürdür','Açık hava yolu','Farinkse %100 O₂ akışı','Apnede akciğere O₂ girişi','FRC’den kana geçen oksijen, kandan alveole gelen karbondioksitten fazladır. [[K7 s. 577]] Alveolde oluşan negatif basınç oksijeni akciğere çeker ve ventilasyon yokken arter satürasyonu daha uzun süre korunabilir. [[K7 s. 577]]']
+  ultrason: [
+    ['Halka','Önünüzde trakeanın enine kesiti varsa önce kıkırdağı bulun, ardından bunun arkasındaki anekoik alana bakın. [[K7 s. 572]] Siyah alan, ses demetinin yoğun halka kıkırdağından geçerken zayıflamasıyla oluşan gölgedir. [[K7 s. 572]]'],
+    ['Trakeal geçiş','Tüp ilerlerken tek bir durağan kesitten çok, probun altında nerenin hareket ettiğine dikkat edin. [[K7 s. 572–573]] Gerçek zamanlı hareket en sık trakea kıkırdağının hemen derinindeki hafif parlak alanda seçilir. [[K7 s. 572–573]]'],
+    ['Özofageal geçiş','Özofagus trakeanın arkasında ve yanında görülür. [[K7 s. 573]] Proksimal özofagusta iki paralel ekojen çizgi, lümenden geçen tüpün iç ve dış duvarıdır. [[K7 s. 573]]']
   ],
-  sorun: [
-    ['Balon sönüyor','APL valfi kapalı','Rezervuar dolmuyor','Maske kenarında kaçak ara','Ayarlanabilir basınç sınırlayıcı (APL) valf kapalıyken rezervuar balonunun sönmeye devam etmesi genellikle maske çevresinde önemli gaz kaçağını gösterir. [[K7 s. 563]]'],
-    ['Basınç yüksek','Yüksek devre basıncı','Az göğüs hareketi ve ses','Hava yolunu ve hortumu denetle','Basınç yükselmesine rağmen göğüs çok az kalkıyor ve solunum sesi çok az duyuluyorsa tıkanıklık hastada veya devre hortumunda olabilir. [[K7 s. 578]]'],
-    ['Soluk çıkmıyor','Ekspirasyonda tıkanma','Maske basısı mı, çene itişi mi?','Nedene göre basıyı gevşet','Maske aşağıya fazla bastırılıyorsa basıyı azaltın. [[K7 s. 579]] Çeneyi öne itme tek yönlü valf etkisi yaratıyorsa manevrayı ekspirasyon sırasında bırakın. [[K7 s. 579]]']
-  ],
-  rutin: [
-    ['Hazırlık','Anesteziden önce','Hava yolunu değerlendir','Gereçleri hazırla ve denetle','Her anestezik işlemden önce hava yolu değerlendirilir. [[K7 s. 570]] Genel anestezi için sıradaki hazırlık, girişimde kullanılacak araçların elde ve çalışır durumda olmasını sağlamaktır. [[K7 s. 569]]'],
-    ['İndüksiyon','Hastaya pozisyon ver','Preoksijenasyon uygula','Balon ve maskeyle ventile et','Rutin dizide pozisyonu denitrojenasyon, ardından balon ve maske ventilasyonu izler. [[K7 s. 569]] Hızlı seri veya planlı uyanık entübasyonda yaklaşım farklıdır. [[K7 s. 577]]'],
-    ['Yerleşim','Endikasyonu değerlendir','Trakeal tüp veya laringeal maske','Yerini doğrula','Gerekiyorsa trakea entübe edilir veya laringeal maske yerleştirilir. [[K7 s. 569]] Yerleşimi doğrulamak ayrı bir basamaktır ve rutin dizinin sonunda ekstübasyon yer alır. [[K7 s. 569]]']
-  ]
-};
-const KL02A_RESIM = {
   kanul: [
-    'İki kanülün hastada izleyeceği yolu ve distal uçlarının ulaşacağı bölgeyi karşılaştırın. [[K7 s. 574–575]]',
-    'Oral kanülün kavisli bölümü dili izler; dil ile epiglotun farinks arka duvarına dayanmasını engelleyerek arada bir hava geçidi bırakır. [[K7 s. 575]]',
-    'Nazal kanülün uzunluğunu seçerken hastanın burun deliğiyle kulak yolu ağzı arasındaki mesafeyi kullanabilirsiniz. [[K7 s. 575]] Ağızdan kullanılan kanülden yaklaşık 2–4 cm daha uzun olmalıdır. [[K7 s. 575]]',
-    'Kayganlaştırılan kanül burun pasajının tabanı boyunca ilerler; yerindeyken distal uç epiglotun hemen üzerinde kalır. [[K7 s. 575]]'
-  ],
-  maske: [
-    'Gazın devreden girdiği açıklığı, ekspirasyonu izleyebileceğiniz gövdeyi ve yüzde sızdırmazlığı sağlayan kenarı seçin. [[K7 s. 575]]',
-    'Buradaki 22 mm açıklığa dik açılı bağlantı takılır; solunum devresinden gelen oksijen veya anestezik gaz bu yolla maskeye ulaşır. [[K7 s. 575]]',
-    'Saydam bölümden ekspiryumda nemlenmiş gazı gözleyebilir, kusmuk ortaya çıkarsa hemen fark edebilirsiniz. [[K7 s. 575]] Etkisiz ventilasyonu değerlendirirken maskede buğulanma olup olmadığına da bakılır. [[K7 s. 580]]',
-    'Yastıklı kenarın konturu farklı yüz şekillerine uyum sağlar. [[K7 s. 575]] Kenardan belirgin kaçak olduğunda rezervuar balonu, basınç sınırlama valfi kapalı olsa bile sönmeye devam edebilir. [[K7 s. 578]]'
+    ['Tonus kaybı','Anestezi altında genioglossus gibi kasların tonusu azalınca dil ve epiglot farinks arka duvarına düşer; nazal yoldan gelen gaz ilerleyemez. [[K7 s. 574]]'],
+    ['Çene itişi','Başı yeniden konumlandırmak, çeneyi kaldırmak ya da öne itmek hava yolunu açmada tercih edilen yöntemlerdir. [[K7 s. 574]]'],
+    ['Oral kanül','Oral kanülün kavisli bölümü dili izler; dil ile epiglotu farinks arka duvarından uzaklaştırarak arada bir hava geçidi bırakır. [[K7 s. 575]] Erişkin boyları 80, 90 ve 100 mm’dir (Guedel No. 3, 4, 5). [[K7 s. 574]]'],
+    ['Nazal kanül','Kayganlaştırılan kanül burun pasajının tabanı boyunca ilerler; yerindeyken distal uç epiglotun hemen üzerinde kalır. [[K7 s. 575]] Boyu burun deliği–kulak yolu ağzı mesafesiyle tahmin edilir; oral kanülden yaklaşık 2–4 cm uzundur. [[K7 s. 575]]']
   ],
   rampa: [
-    'Sırtüstü yatışta oksijen rezervi azalan morbid obez hastada baş ve gövdenin masaya göre yönünü inceleyin. [[K7 s. 577]]',
-    'Destek baş tarafına doğru yükselir; kitap morbid obez hastanın hava yolu girişimi için yukarı eğimli 30° rampaya yerleştirilmesini önerir. [[K7 s. 577]]',
-    'Morbid obez hastada sırtüstü yatış fonksiyonel rezidüel kapasiteyi azaltır; ventilasyon kesintiye uğrarsa hastanın oksijeni daha hızlı düşebilir. [[K7 s. 577]]'
+    ['Koklama','Koklama pozisyonu oral ve faringeal eksenlerin göreli olarak hizalanmasını sağlar; hava yolu girişiminde baştan doğru pozisyon büyük kolaylık sağlar. [[K7 s. 576]]'],
+    ['Servikal şüphe','Servikal omurga patolojisi düşünülüyorsa ilgili grafiler uygun uzman tarafından değerlendirilip güvenli bulunana kadar baş nötr tutulur ve boyun eksen boyunca stabilize edilir. [[K7 s. 576–577]]'],
+    ['Obez: 30° rampa','Morbid obez hasta yukarı eğimli 30° rampaya yerleştirilir. [[K7 s. 577]]'],
+    ['Obez: düz yatış','Morbid obez hastada sırtüstü yatış fonksiyonel rezidüel kapasiteyi (FRC) azaltır; ventilasyon bozulursa oksijen daha hızlı düşer. [[K7 s. 577]]']
+  ],
+  rezerv: [
+    ['O₂ akışı yok','Normal FRC 2 L kabul edildiğinde preoksijenasyonla bu hacmin %90’a kadarı oksijenle dolabilir; normal tüketim 200–250 mL/dk olduğundan kitap yaklaşık 5–8 dakikalık ek rezerv verir; indüksiyondan sonra ventilasyon gecikirse apne süresinin uzaması güvenliği artırır. [[K7 s. 577]] Sepsis ve gebelik tüketimi artırır; morbid obezite, gebelik ve asit FRC’yi küçültür; desatürasyona kadar geçen süre kısalır. [[K7 s. 577]]'],
+    ['%100 O₂ akışı','FRC’den kana geçen oksijen, kandan alveole gelen karbondioksitten fazladır; alveolde oluşan negatif basınç oksijeni akciğere çeker. [[K7 s. 577]] Açık hava yolu ve %100 oksijen akışıyla arter satürasyonu ventilasyon olmadan da daha uzun korunabilir. [[K7 s. 577]]']
+  ],
+  maske: [
+    ['Gazın yolu','Devreden gelen oksijen veya anestezik gaz dik açılı bağlantı ve 22 mm ağızdan maskeye, oradan hastaya ulaşır. [[K7 s. 575]] Saydam gövdede ekspiryumda nemli gazın buğusu, kusmuk varsa kusmuk hemen görülür. [[K7 s. 575]] Ağzın çevresindeki kancalara baş kayışı takılabilir. [[K7 s. 575]]'],
+    ['Kaçak','Yastıklı kenarın konturu farklı yüz şekillerine uyum sağlar. [[K7 s. 575]] Kenardan belirgin kaçak olduğunda rezervuar balonu, basınç sınırlama valfi kapalı olsa bile sönmeye devam edebilir. [[K7 s. 578]]'],
+    ['Ölü boşluk','Maske gövdesi ile yüz arasındaki gaz araç ölü boşluğudur. Pediatrik Rendell–Baker–Soucek maskesinin sığ gövdesi bu ölü boşluğu en aza indirir. [[K7 s. 575–576]]']
+  ],
+  tutus: [
+    ['Tek el','Sol başparmak ve işaret parmağı maskeyi yüze bastırır, sağ el balonu sıkar. [[K7 s. 578]] Orta ve yüzük parmağı kemik mandibulayı kavrar, bu tutuş atlanto-oksipital eklemde ekstansiyonu kolaylaştırır; serçe parmağın çene açısının altından çeneyi öne kaldırması hava yolunu açmada en önemli harekettir. [[K7 s. 578]]'],
+    ['İki el','Başparmaklar maskeyi aşağı tutarken parmak uçları veya boğumları mandibulayı öne alır; balonu bir yardımcı sıkar ya da cihazın ventilatörü kullanılır. [[K7 s. 579]]'],
+    ['Yanlış yer','Parmak basısı yakındaki yumuşak dokulara değil kemik mandibulaya uygulanmalıdır. [[K7 s. 578]] Şekilde yumuşak dokuya bası dili geriye iterek hava yolunu kapatır.']
+  ],
+  sorun: [
+    ['Olağan','Hava yolu açıksa balon sıkıldığında göğüs yükselir. [[K7 s. 580]] Etkili ventilasyonda soluk sonu CO₂ saptanır ve saydam maskede buğulanma görülür. [[K7 s. 580]] Maskeyle pozitif basınç olağanda 20 cmH₂O ile sınırlanır. [[K7 s. 579]]'],
+    ['Balon sönüyor','Ayarlanabilir basınç sınırlayıcı (APL) valf kapalıyken rezervuar balonunun sönmeye devam etmesi genellikle maske çevresinde önemli gaz kaçağını gösterir. [[K7 s. 563]] [[K7 s. 578]]'],
+    ['Basınç yüksek','Basınç yükselmesine rağmen göğüs çok az kalkıyor ve solunum sesi çok az duyuluyorsa tıkanıklık hava yolunda veya devre hortumunda olabilir. [[K7 s. 578]]'],
+    ['Soluk çıkmıyor','Ekspirasyonda tıkanma aşırı maske basısından ya da çene itişinin tek yönlü valf etkisinden olabilir. [[K7 s. 579]] İlkinde maske basısını azaltın, ikincisinde çene itişini ekspirasyon sırasında bırakın. [[K7 s. 579]]']
   ]
 };
+const KL02A_DERECE = [
+  'Laringoskopi derece I’de ses telleri ve aralarındaki açıklık geniş biçimde görünür. [[K7 s. 570]]',
+  'Derece II’de glottisin yalnız bir bölümü seçilir. [[K7 s. 570]]',
+  'Derece III’te epiglot görülür ancak ses telleri görünmez. [[K7 s. 570]]',
+  'Derece IV’te epiglot da seçilemez. [[K7 s. 570]]'
+];
 const KL02A_BASLIK = {
-  tutus:'Maske ve mandibula üzerindeki kuvvetler', ultrason:'Ultrason bulgusunu izleyin',
-  rutin:'Hazırlıktan ekstübasyona', sinir:'Hangi sinir, hangi ses bulgusu?', damak:'Mallampati görünümünü seçin',
-  kanul:'Oral ve nazal hava yollarını tanıyın', maske:'Maskede gazın izlediği yol', rampa:'Morbid obezitede pozisyon',
-  rezerv:'Oksijen rezervini ne değiştirir?', sorun:'Ventilasyon bulgusundan nedene'
+  tutus:'Maske ve mandibula üzerindeki kuvvetler', ultrason:'Enine kesitte trakea ve özofagus',
+  rutin:'Rutin dizide hangi gereç devrede?', sinir:'Hangi sinir, hangi ses teli konumu?', damak:'Ağız muayenesi ve laringoskopik görünüm',
+  kanul:'Dil düşünce: çene itişi, oral ve nazal kanül', maske:'Maskede gazın izlediği yol', rampa:'Koklama, nötr baş ve 30° rampa',
+  rezerv:'FRC’deki oksijen deposu apnede ne kadar dayanır?', sorun:'Balon, basınç ve göğüs hareketinden nedene'
 };
-const kl02aSekil = (id, giris) => `<div class="viz"><div class="viz-head"><h3>${KL02A_BASLIK[id]}</h3></div><div data-viz="kl02a_${id}">${(KL02A_SECIM[id] || []).map(s => '<p><b>'+s[0]+'</b> · '+s[4]+'</p>').join('') || KL02A_RESIM[id].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite">${giris || ''}</p></div>`;
+const KL02A_DIP = {
+  rutin:'Şematik gereç çizimleri; liste K7 s. 573–574. Kesik çerçeve: yalnız zor entübasyon beklenirken. [[K7 s. 574]]',
+  sinir:'Şematik laringoskopik görünüm; tellerin konumları niteldir. [[K7 s. 567–568]]',
+  damak:'Şematik ağız ve larinks görünümü; Mallampati sınıfları ve laringoskopik dereceler K7 s. 570–571.',
+  ultrason:'Şematik enine boyun görüntüsü; özofagus trakeanın arkasında ve yanındadır. Tiroid ve kayış kasları yer işareti olarak şematik eklenmiştir. [[K7 s. 572–573]]',
+  kanul:'Şematik orta sagittal kesit; ön taraf solda. [[K7 s. 574–575]]',
+  rampa:'Şematik kesit ve FRC göstergesi; tek sayısal değer 30° rampadır; yastık şematiktir. [[K7 s. 576–577]]',
+  rezerv:'Kaba hesap: FRC × O₂ oranı ÷ tüketim, doğrusal tüketim varsayımı. Yeşil bant kitabın normal hasta için verdiği 5–8 dk ek rezervdir; kesikli oda havası (%21) çizgisi karşılaştırma içindir, kitapta yoktur. [[K7 s. 577]]',
+  maske:'Şematik maske kesiti; 22 mm ağız ve parçalar K7 s. 575–576.',
+  tutus:'Şematik kuvvet okları; tek ve iki elle tutuş K7 s. 578–579.',
+  sorun:'Şematik devre; ibre değerleri niteldir, yalnız 20 cmH₂O sınırı kitaptandır. [[K7 s. 578–580]]'
+};
+const KL02A_RESIM = {
+  kanul: ['Oral ve nazal kanülü karşılaştırın. [[K7 s. 574–575]]',
+    'Kavisli bölüm dili izler; dil ile epiglotu farinks arka duvarından uzaklaştırarak hava geçidi bırakır. [[K7 s. 575]] Erişkin boyları 80, 90 ve 100 mm’dir. [[K7 s. 574]]',
+    'Boyu burun deliği–kulak yolu ağzı mesafesiyle tahmin edilir; oral kanülden yaklaşık 2–4 cm uzundur. [[K7 s. 575]]',
+    'Burun pasajının tabanı boyunca ilerler; yerindeyken distal uç epiglotun hemen üzerinde kalır. [[K7 s. 575]]'],
+  maske: ['Açıklığı, gövdeyi ve kenarı seçin. [[K7 s. 575]]',
+    '22 mm açıklığa dik açılı bağlantı takılır; devreden gelen gaz bu yolla maskeye ulaşır. [[K7 s. 575]]',
+    'Saydam gövdede ekspiryumda nemli gaz ve kusmuk görülür. [[K7 s. 575]] Maskede buğulanma olmaması etkisiz ventilasyon işaretidir. [[K7 s. 580]]',
+    'Kenarın konturu yüz şekillerine uyar. [[K7 s. 575]] Belirgin kaçakta balon, APL kapalıyken bile söner. [[K7 s. 578]]'],
+  rampa: ['Morbid obez hastada baş ve gövdenin masaya göre yönünü inceleyin. [[K7 s. 577]]',
+    'Destek baş tarafına doğru yükselir; kitap morbid obez hasta için yukarı eğimli 30° rampa önerir. [[K7 s. 577]]',
+    'Sırtüstü yatış FRC’yi azaltır; ventilasyon kesilirse oksijen daha hızlı düşer. [[K7 s. 577]]']
+};
+const kl02aResim = (id) => `<div class="viz"><div class="viz-head"><h3>${KL02A_BASLIK[id]} · resim</h3></div><div data-viz="kl02a_${id}_res">${KL02A_RESIM[id].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite">${KL02A_RESIM[id][0]}</p></div>`;
+const kl02aSekil = (id) => `<div class="viz"><div class="viz-head"><h3>${KL02A_BASLIK[id]}</h3></div><div data-viz="kl02a_${id}">${KL02A_SECIM[id].map(s => '<p><b>'+s[0]+'</b> · '+s[1]+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">${KL02A_DIP[id]}</p></div>`;
 const KL02A_NAV = [['plan','Hazırlık'],['anatomi','Anatomi'],['muayene','Değerlendirme'],['kanul','Kanüller'],['pozisyon','Pozisyon'],['oksijen','Oksijen rezervi'],['maske','Maske tekniği'],['sorun','Sorun giderme'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
 SAYFALAR['dersler/klinik/02a'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 2 · Ders 02a', baslik:'Hava yolu anatomisi, değerlendirme, preoksijenasyon ve maske ventilasyonu',
@@ -105,6 +138,7 @@ SAYFALAR['dersler/klinik/02a'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL02A_NAV.map(([id,ad],i)=>'<button type="button" data-scroll="kl02a-'+id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+ad+'</button>').join('')}</nav>
 <section class="wrap blk ders-sec" id="kl02a-plan"><h2>Hava yolunu açmadan önce</h2>
 <p class="intro">İlk muayenede entübasyonun güçlüğünü tahmin etmeye çalışırken asıl hedefi koruyun: hasta tüple veya tüpsüz etkin biçimde ventile edilebilmelidir. [[K7 s. 570]]</p>
+<ol class="kl02a-dizi"><li>Değerlendirme</li><li>Hazırlık ve gereç kontrolü</li><li>Pozisyon</li><li>Preoksijenasyon (denitrojenasyon)</li><li>Balon ve maske ventilasyonu</li><li>Gerekiyorsa trakeal entübasyon veya laringeal maske</li><li>Yerleşimin doğrulanması</li><li>Ekstübasyon [[K7 s. 569]]</li></ol>
 ${kl02aSekil('rutin')}
 <h3>Hangi gereç elinizin altında olmalı?</h3>
 <ul><li><b>Oksijen ve ventilasyon.</b> Bir oksijen kaynağı, balon ve yüz maskesi ile gerektiğinde sekresyonları uzaklaştıracak aspirasyon donanımı hazır bulunmalıdır. [[K7 s. 573–574]]</li>
@@ -167,7 +201,7 @@ ${kl02aSekil('ultrason')}
 <li><b>Giriş yeri nerede?</b> Ultrason tüpün yerini doğrulamaya yardımcı olur; acil krikotiroidotomide krikotiroid membranı bulmak için de kullanılabilir. [[K7 s. 571–572]]</li></ul></section>
 <section class="wrap blk ders-sec" id="kl02a-kanul"><h2>Dil ile farinks arka duvarı arasında bir geçit</h2>
 <p class="intro">Anestezi altında üst hava yolu kas tonusu azalınca, örneğin genioglossus zayıflayınca, dil ve epiglot geriye düşüp farinks arka duvarına dayanabilir. [[K7 s. 574]]</p>
-${kl02aSekil('kanul')}
+${kl02aSekil('kanul')}${kl02aResim('kanul')}
 <p>Önce baş pozisyonunu düzeltin, çeneyi kaldırın veya öne itin. [[K7 s. 574]] Açılan yolu korumak için ağızdan ya da burundan yerleştirilen bir kanül, dil ile arka duvar arasında gazın geçebileceği bir kanal oluşturur. [[K7 s. 574]]</p>
 <h3>Oral yolu seçerken</h3>
 <p>Orofaringeal kanül dilin kıvrımını izler ve dil ile epiglotu arka duvardan uzak tutar. [[K7 s. 575]] Uyanık ya da yüzeyel anestezi altındaki hastada larinks refleksleri korunmuşsa yerleştirme sırasında öksürük, hatta laringospazm gelişebilir. [[K7 s. 574]] Reflekslerin baskılanması ve dilin bir dil basacağı ile aşağı alınması oral kanülün yerleştirilmesini bazen kolaylaştırır. [[K7 s. 574]]</p>
@@ -180,7 +214,7 @@ ${kl02aSekil('kanul')}
 
 <section class="wrap blk ders-sec" id="kl02a-pozisyon"><h2>Baş ve gövdeyi yerleştirme</h2>
 <p class="intro">Koklama pozisyonu oral ve faringeal eksenleri birbirine yaklaştırır; servikal patoloji şüphesi ve morbid obezite pozisyon seçimini değiştirir. [[K7 s. 576–577]]</p>
-${kl02aSekil('rampa')}
+${kl02aSekil('rampa')}${kl02aResim('rampa')}
 <figure class="kl02a-aci"><svg viewBox="0 0 300 155" role="img" aria-label="Yatay masa ile 30 derece yükselen destek arasındaki açı"><path d="M32 20 L240 140 H32 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><path d="M185 140 A55 55 0 0 1 192.37 112.5" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="140" y="131" fill="var(--ink)" font-size="20">30°</text></svg><figcaption>Resimde baş ve gövdenin desteklenişini, bu kesitte ise yataya göre önerilen 30° açıyı inceleyin. [[K7 s. 577]]</figcaption></figure>
 <ul><li><b>Olağan girişim.</b> Hastaya hava yolu manipülasyonunu kolaylaştıracak pozisyonu baştan verin; koklama pozisyonunda hedef oral ve faringeal eksenlerin göreli hizalanmasıdır. [[K7 s. 576]]</li>
 <li><b>Servikal omurga şüphesi.</b> İlgili grafiler uygun uzman tarafından değerlendirilip servikal omurga güvenli bulunana kadar baş nötr tutulur ve boyun eksen boyunca stabilize edilir. [[K7 s. 576–577]]</li>
@@ -198,7 +232,7 @@ ${kl02aSekil('rezerv')}
 
 <section class="wrap blk ders-sec" id="kl02a-maske"><h2>Bir el maskede, diğer el balonda</h2>
 <p class="intro">Maske ventilasyonunun iki koşulu vardır: maske kenarı yüzle sızdırmaz temas kurmalı ve gazın akciğere geçeceği hava yolu açık olmalıdır. [[K7 s. 578]]</p>
-${kl02aSekil('maske')}
+${kl02aSekil('maske')}${kl02aResim('maske')}
 <p>Yüzün biçimine uyum sağlayan kenar, devreden verilen oksijen veya anestezik gazın hastaya ulaşmasını sağlar. [[K7 s. 575]] Maskenin 22 mm’lik ağzı anestezi devresine dik açılı bir bağlantıyla birleşir. [[K7 s. 575]] Saydam gövde ekshale nemin yoğunlaşmasını ve kusmuk varsa hemen görülmesini sağlar. [[K7 s. 575]]</p>
 <p>Bazı maskelerde açıklığın çevresindeki kancalara baş kayışı takılarak sürekli elle tutma gereksinimi azaltılır. [[K7 s. 575]] Pediatrik Rendell–Baker–Soucek maskesinin sığ gövdesi araç ölü boşluğunu en aza indirir. [[K7 s. 575–576]]</p>
 <h3>Ne zaman balon ve maske?</h3>

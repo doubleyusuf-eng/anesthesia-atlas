@@ -14,11 +14,35 @@
 }
 .kl02a-detay summary { font-weight: 650; cursor: pointer; }
 [id^="kl02a-"] .seg { flex-wrap: wrap; }
-[id^="kl02a-"] .sk-cz-p text { font-size: 36px !important; }
-[id^="kl02a-"] .sk-t { font-size: 15px; }
+.kl02a-dizi { columns: 2 16rem; column-gap: 2rem; }
+.kl02a-dizi li { break-inside: avoid; }
 
 .kl02a-aci { margin: 1rem 0; }
 .kl02a-aci svg { width: min(16rem, 100%); display: block; }
 .kl02a-detay table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
 .kl02a-detay th { text-align: start; }
-[id^="kl02a-"] .sk-svg { max-width: 32rem; }
+
+/* Kesit ve görünüm renkleri: tema değişkenlerinden karışım, açık ve koyu temada kendiliğinden uyar */
+[id^="kl02a-"] {
+  --kl-doku: color-mix(in srgb, var(--crit) 16%, var(--paper));
+  --kl-doku2: color-mix(in srgb, var(--crit) 30%, var(--paper));
+  --kl-dil: color-mix(in srgb, var(--crit) 40%, var(--paper));
+  --kl-dudak: color-mix(in srgb, var(--crit) 34%, var(--paper));
+  --kl-farinks: color-mix(in srgb, var(--crit) 55%, var(--ink) 25%);
+  --kl-damak: color-mix(in srgb, var(--crit) 12%, var(--paper));
+  --kl-mukoza: color-mix(in srgb, var(--crit) 55%, var(--ink));
+  --kl-ten: color-mix(in srgb, var(--crit) 35%, var(--muted));
+  --kl-kemik: color-mix(in srgb, var(--warn) 18%, var(--paper));
+  --kl-kemik-k: color-mix(in srgb, var(--warn) 55%, var(--muted));
+  --kl-dis: color-mix(in srgb, var(--warn) 6%, var(--paper));
+  --kl-kikirdak: color-mix(in srgb, var(--c-basic) 22%, var(--paper));
+  --kl-kikirdak-k: color-mix(in srgb, var(--c-basic) 70%, var(--muted));
+  --kl-epiglot: color-mix(in srgb, var(--crit) 14%, var(--c-basic-soft));
+  --kl-cihaz: color-mix(in srgb, var(--muted) 12%, var(--paper));
+  --kl-cihaz-k: color-mix(in srgb, var(--muted) 80%, var(--paper));
+  --kl-maske: color-mix(in srgb, var(--c-basic) 10%, var(--paper));
+  --kl-yastik: color-mix(in srgb, var(--c-clin) 16%, var(--paper));
+  --kl-ekg: #4cc789;
+  --kl-spo2: #7fa6f5;
+  --kl-co2: #f0c040;
+}

@@ -1,7 +1,7 @@
 [id^="kl22e-"] .seg { flex-wrap: wrap; }
-[id^="kl22e-"] .sk-svg { max-width: 30rem; margin-inline: auto; }
-[id^="kl22e-"] .sk-svg .sk-t { font-size: 17px; }
 [id^="kl22e-"] .card { min-width: 0; }
+/* Kesit üstündeki etiketler arka plandan ayrılsın. */
+[id^="kl22e-"] .sk-svgw text.sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
 .kl22e-sayilar { width: 100%; border-collapse: collapse; }
 .kl22e-sayilar th, .kl22e-sayilar td {
   padding: .45rem .35rem;

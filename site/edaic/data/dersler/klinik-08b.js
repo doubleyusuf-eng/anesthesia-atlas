@@ -112,7 +112,7 @@ const KL08B_RESIM = {
   }
 };
 const kl08bResimMetni = ad => '<p>'+KL08B_RESIM[ad].giris+'</p>'+KL08B_RESIM[ad].noktalar.map(n => '<p><b>'+n.ad+'</b> · '+n.metin+'</p>').join('');
-const kl08bSekil = (ad, baslik, yedek = '') => `<div class="viz"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl08b_${ad}">${yedek || (KL08B_DALLAR[ad] || []).map(([dal,,,metin]) => '<p><b>'+dal+'</b> · '+metin+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+const kl08bSekil = (ad, baslik, yedek = '', ayak = '') => `<div class="viz"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl08b_${ad}">${yedek || (KL08B_DALLAR[ad] || []).map(([dal,,,metin]) => '<p><b>'+dal+'</b> · '+metin+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${ayak ? '<p class="viz-foot">'+ayak+'</p>' : ''}</div>`;
 const KL08B_NAV = [
   ['travma','Hasarın ağırlığı'],['havayolu','Acil değerlendirme'],['ameliyat','Travmada anestezi'],
   ['anevrizma','Anevrizma'],['sak','Kanamayı derecelendirme'],['iskemi','Gecikmiş iskemi'],
@@ -125,7 +125,7 @@ SAYFALAR['dersler/klinik/08b'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL08B_NAV.map(([id,ad]) => '<button type="button" data-scroll="kl08b-'+id+'">'+ad+'</button>').join('')}</nav>
 <section class="wrap blk ders-sec" id="kl08b-travma"><h2>İlk hasar ve önlenebilir ikinci hasar</h2>
 <p class="intro">Kafa travmasında sonlanımı, darbe anındaki nöron hasarı kadar sonradan gelişen hipoksemi, hiperkapni, hipotansiyon ve intrakraniyal basınç artışı belirler. [[K7 s. 1123]]</p>
-${kl08bSekil('gks','Glasgow Koma Skalası · muayene yanıtlarını seçin',KL08B_GKS.map(([ad,yanit])=>'<p><b>'+ad+'</b> · '+yanit.map((v,i)=>v+' ('+(i+1)+')').join(', ')+'. [[K7 s. 1124]]</p>').join(''))}
+${kl08bSekil('gks','Glasgow Koma Skalası · yanıtları seçin, toplamı eşiklerle karşılaştırın',KL08B_GKS.map(([ad,yanit])=>'<p><b>'+ad+'</b> · '+yanit.map((v,i)=>v+' ('+(i+1)+')').join(', ')+'. [[K7 s. 1124]]</p>').join(''),'Basamaklar [[K7 s. 1124]] · ≤8 ve %35 [[K7 s. 1123]] · kalıcı <8 [[K7 s. 1126]]')}
 <p>Kafa yaralanması travmaya bağlı ölümlerin %50’ye varan bölümünde rol oynar. [[K7 s. 1122]] Hastaların çoğu gençtir ve %10–40’ında karın, göğüs, uzun kemik veya omurga yaralanması eşlik eder. [[K7 s. 1122–1123]] Hastalar intoksike gelebilir, yoğun bakımda sepsis ve akut solunum sıkıntısı sendromu (ARDS) tabloya eklenebilir. [[K7 s. 1123]]</p>
 <p>Glasgow Koma Skalası (GKS) genel olarak yaralanmanın ağırlığı ve sonlanımla ilişkilidir. [[K7 s. 1123]] Kabulde GKS ≤8 olduğunda mortalite yaklaşık %35’tir. [[K7 s. 1123]] Görüntülemede orta hattın 5 mm’den fazla kayması ve ventrikül basısı da belirgin biçimde kötü prognozla ilişkilidir. [[K7 s. 1123]]</p>
 <p><b>Skoru yorumlarken zamanı belirtin.</b> Kabuldeki skor yaralanmanın ağırlığı hakkında bilgi verir. [[K7 s. 1123]] Hava yolu kararında ise düşük skorun sürüp sürmediği, ventilasyon ve öğürme refleksi değerlendirilir. [[K7 s. 1126]] GKS tam 8 olduğunda hasta kabulde kötü prognozla ilişkili gruptadır. [[K7 s. 1123]] Bu hastada hipoventilasyon veya öğürme refleksinin kaybı varsa entübasyon için skorun daha da düşmesi beklenmez. [[K7 s. 1126]]</p>
@@ -139,7 +139,7 @@ ${kl08bSekil('gks','Glasgow Koma Skalası · muayene yanıtlarını seçin',KL08
 <p class="intro">Nörolojik ve cerrahi değerlendirme sürerken hava yolu açılır, oksijenlenme ve ventilasyon sağlanır, servikal omurga korunur ve hipotansiyon düzeltilir. [[K7 s. 1125]]</p>
 ${kl08bSekil('servikal','Hava yolu girişiminde nötr baş pozisyonu',kl08bResimMetni('servikal'))}
 <p>Obstrüksiyon ve hipoventilasyon sıktır, ağır kafa travmalı hastaların %70’e varan bölümünde hipoksemi görülür. [[K7 s. 1125]] Akciğer kontüzyonu, yağ embolileri ve nörojenik akciğer ödemi hipoksemiyi ağırlaştırabilir. [[K7 s. 1125]] Nörojenik ödem, yoğun sempatik aktivitenin oluşturduğu belirgin sistemik ve pulmoner hipertansiyona bağlanır. [[K7 s. 1125]]</p>
-${kl08bSekil('havayolu','Hava yolunda bir sonraki adımı belirleyin')}
+${kl08bSekil('havayolu','Hava yolu karar akışı: endikasyon, hazırlık, entübasyon, kurtarma','','Karar noktaları, doz ve kurtarma seçenekleri [[K7 s. 1125–1126]]')}
 <ol><li><b>Hava yolunu değerlendirirken oksijen verin.</b> Her hastaya ek oksijen verilir, ilaç veya alkol etkisi akılda tutulur. [[K7 s. 1125]] Servikal yaralanma sıklığı %10’a ulaşabildiğinden radyolojik olarak dışlanana kadar mevcut kabul edilir. [[K7 s. 1125–1126]] Hipoventilasyon, öğürme refleksinin kaybı veya GKS’nin kalıcı olarak 8’in altında olması entübasyon gerektirir, diğer hastalar kötüleşme açısından yakından izlenir. [[K7 s. 1126]]</li>
 <li><b>İndüksiyon.</b> Tüm hastalar tok kabul edilir ve ventilasyon ile entübasyon sırasında aspirasyon önlemleri alınır, Sellick manevrasının koruyuculuğu tartışmalıdır. [[K7 s. 1126]] Preoksijenasyondan sonra propofol (1,5–3,0 mg/kg) ve hızlı etkili nöromüsküler bloker, entübasyonun İKB üzerindeki etkisini azaltır. [[K7 s. 1126]] Rokuronyum sık kullanılır. [[K7 s. 1126]] Süksinilkolin kapalı kafa travmasında İKB’yi hafif ve geçici yükseltebilir, ancak hava yolunu gecikmeden güvenceye almak önceliklidir. [[K7 s. 1126]]</li>
 <li><b>Girişim ve kurtarma.</b> Sert boyunluk entübasyonu güçleştirir, elle aynı eksende stabilizasyon ve videolaringoskopi genellikle başın nötr tutulmasına olanak verir. [[K7 s. 1126]] Entübasyon bujisi hazır bulundurulur. [[K7 s. 1126]] Videolaringoskopi güçse fiberoptik teknik veya entübasyona uygun laringeal maske denenebilir, girişimler başarısızsa cerrahi hava yolu sağlanır. [[K7 s. 1126]]</li>
@@ -152,19 +152,19 @@ ${kl08bSekil('havayolu','Hava yolunda bir sonraki adımı belirleyin')}
 
 <section class="wrap blk ders-sec" id="kl08b-ameliyat"><h2>Travma ameliyatında perfüzyonu korumak</h2>
 <p class="intro">Anestezi sırasında amaç serebral perfüzyonu koruyarak İKB artışını sınırlamaktır, hızla kötüleşen hastada invaziv monitör kurulması cerrahi dekompresyonu geciktirmemelidir. [[K7 s. 1127]]</p>
-${kl08bSekil('basinc','Basınç değiştiğinde hangi bulgu yol gösterir?')}
+${kl08bSekil('basinc','Monitör izinden serebral perfüzyon basıncına','','Dalga biçimleri ve basınç değerleri şematiktir; SPB = OAB − İKB, hedef 70–110 mmHg [[K7 s. 1128]]')}
 <p>Büyük kontüzyon, kitle lezyonu, intraserebral kanama veya görüntülemede ödem varsa İKB izlemi genellikle endikedir. [[K7 s. 1125]] İntrakraniyal hipertansiyon bulguları olan hastada nöroşirürji dışı bir işlem yapılacaksa da izlem düşünülür. [[K7 s. 1125]] İKB’nin sürekli 60 mmHg üzerinde kalması ağır sakatlık veya ölümle ilişkilidir. [[K7 s. 1125]]</p>
 <p>Herniasyon tehdidi acil nöroşirürjik müdahale gerektirir. [[K7 s. 1125]] Randomize çalışmalar erken dönemde yüksek doz glukokortikoidin etkili olduğunu gösterememiş, hipotermi de sağkalımı iyileştirmemiştir. [[K7 s. 1125]] Kitleye yaklaşım için <a href="#/dersler/klinik/08a">intrakraniyal hipertansiyon dersine</a>, perfüzyonun fizyolojisi için <a href="#/dersler/fizyoloji/48">serebral kan akımı dersine</a> bakın.</p>
 <ul><li><b>Basınç ve ventilasyon.</b> Kitap kafa travması ameliyatında serebral perfüzyon basıncı için 70–110 mmHg aralığını verir. [[K7 s. 1128]] Hipertansiyonda indüksiyon ajanı eklenebilir, hiperkapni yoksa inhalasyon ajanı artırılabilir veya antihipertansif verilebilir. [[K7 s. 1128]] Taşikardi eşliğinde esmolol genellikle etkilidir, vazodilatörlerden dura açılana kadar kaçınılır. [[K7 s. 1128]] Oksijen sunumunu aşırı düşürmemek için yaklaşan herniasyon bulgusu dışında PaCO₂’yi 35 mmHg’nin altına indiren hiperventilasyondan kaçınılır. [[K7 s. 1128]]</li>
 <li><b>Koagülasyon ve akciğer.</b> Ağır beyin hasarında yüksek miktarda beyin tromboplastini salınır, bazen yaygın damar içi pıhtılaşma veya ARDS görülür. [[K7 s. 1128]] Aspirasyon ve nörojenik ödem de akciğer işlevini bozabilir. [[K7 s. 1128]] Pozitif ekspirasyon sonu basıncı (PEEP) uygulanırken İKB izlemi, serebral perfüzyon basıncının yeterliliğini değerlendirmeye yardım eder. [[K7 s. 1128]]</li>
 <li><b>Poliüri ve sindirim sistemi.</b> Özellikle hipofiz yaralanmasından sonra uygunsuz derecede seyreltik ve bol idrar, diabetes insipidusu düşündürür. [[K7 s. 1128]] Poliürinin diğer olası nedenleri dışlanır, tanı idrar ve serum osmolalitesiyle doğrulanır. [[K7 s. 1128]] Profilaksi almayan hastalarda stres ülserinden gastrointestinal kanama sıktır. [[K7 s. 1128]]</li>
 </ul>
-${kl08bSekil('derlenme','Ameliyat bittiğinde trakeal tüp çıkarılabilir mi?')}
+${kl08bSekil('derlenme','Ameliyat bittiğinde trakeal tüp çıkarılabilir mi?','','Karar etkenleri [[K7 s. 1128]]')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl08b-anevrizma"><h2>Sakküler anevrizma nasıl fark edilir?</h2>
 <p class="intro">Serebral anevrizmalar tipik olarak beyin tabanındaki arterlerin çatallanma yerlerinde oluşur, çoğu Willis poligonunun ön bölümündedir. [[K7 s. 1129]]</p>
-${kl08bSekil('anevrizma','Çatallanma noktasındaki sakküler anevrizma',kl08bResimMetni('anevrizma'))}
+${kl08bSekil('anevrizma','Willis poligonunda sakküler anevrizma yerleri',kl08bResimMetni('anevrizma'),'Alttan görünüş, şematik. ACA/MCA/PCA: ön/orta/arka serebral arter · ACoA/PCoA: ön/arka iletişim arteri · ICA: iç karotis · SCA: süperior serebellar arter · III: okülomotor sinir [[K7 s. 1129]]')}
 <p>Sakküler anevrizma ve arteriyovenöz malformasyon (AVM) travma dışı intrakraniyal kanamanın sık nedenleridir. [[K7 s. 1129]] Kanamayı önlemek için elektif, kanama sonrası komplikasyonları önlemek için acil cerrahi veya girişimsel nöroradyolojik tedavi seçilebilir. [[K7 s. 1129]] Hipertansiyon, orak hücre hastalığı veya vaskülite bağlı kanamalar ise genellikle tıbbi tedavi edilir. [[K7 s. 1129]]</p>
 <ul><li><b>Sıklık.</b> Bazı tahminler sakküler anevrizma sıklığını %5 olarak verir, yalnızca küçük bir bölümünde komplikasyon gelişir. [[K7 s. 1129]] Hastaların yaklaşık %10–30’unda birden fazla anevrizma vardır. [[K7 s. 1129]]</li>
 <li><b>Rüptürün bedeli.</b> Sakküler anevrizma rüptürü subaraknoid kanamanın (SAK) en sık nedenidir ve akut mortalitesi yaklaşık %10’dur. [[K7 s. 1129]] İlk kanamayı atlatanların yaklaşık %25’i sonraki üç ayda gecikmiş komplikasyonlardan ölür, sağ kalanların %50’ye varan bölümünde nörolojik defisit kalır. [[K7 s. 1129]] Amaç rüptürü önlemektir ancak çoğu hasta rüptürden sonra başvurur. [[K7 s. 1129]]</li>
@@ -173,7 +173,8 @@ ${kl08bSekil('anevrizma','Çatallanma noktasındaki sakküler anevrizma',kl08bRe
 
 <section class="wrap blk ders-sec" id="kl08b-sak"><h2>Rüptür sonrası kanamayı derecelendirme</h2>
 <p class="intro">Tipik başlangıç ani ve şiddetli baş ağrısıdır, sıklıkla bulantı ve kusma eşlik ederken fokal nörolojik defisit görülmez. [[K7 s. 1130]]</p>
-${kl08bSekil('olcek','Klinik muayene, motor defisit ve BT hangi dereceyi verir?',Object.entries(KL08B_OLCEK).map(([ad,satir])=>'<h4>'+ad+'</h4>'+satir.map(([d,m])=>'<p><b>'+d+'</b> · '+m+'</p>').join('')).join(''))}
+<div class="tbl-wrap"><table class="tbl kl08b-tablo"><thead><tr><th>Derece</th><th>Hunt–Hess (klinik)</th><th>WFNS (GKS, motor defisit)</th><th>Fisher (BT)</th></tr></thead><tbody>${KL08B_OLCEK['Hunt–Hess'].map(([d,m],i)=>'<tr><th>'+d+'</th><td>'+m+'</td><td>'+KL08B_OLCEK.WFNS[i][1]+'</td><td>'+(KL08B_OLCEK.Fisher[i] ? '<b>'+KL08B_OLCEK.Fisher[i][0]+'</b> · '+KL08B_OLCEK.Fisher[i][1] : '—')+'</td></tr>').join('')}</tbody></table></div>
+${kl08bSekil('olcek','WFNS haritası ve Fisher BT görünümü','<p>Derece tanımları yukarıdaki tablodadır. [[K7 s. 1130–1131]]</p>','BT kesiti ve kalınlık ölçeği şematiktir; dereceler [[K7 s. 1130–1131]]')}
 <p>İKB’nin aniden yükselmesiyle serebral perfüzyon basıncı hızla düşebilir ve geçici bilinç kaybı gelişebilir. [[K7 s. 1130]] İlk yükselişten sonra İKB hızla gerilemezse hasta genellikle kaybedilir. [[K7 s. 1130]] Büyük pıhtı fokal bulgulara yol açabilir, küçük kanama yalnızca hafif baş ağrısı, kusma ve ense sertliğiyle kendini gösterebilir. [[K7 s. 1130]]</p>
 <p>Hunt–Hess ve Dünya Nöroşirürji Dernekleri Federasyonu (WFNS) ölçekleri kanamanın klinik ağırlığını derecelendirir. [[K7 s. 1130]] WFNS tablosunun motor defisit ölçütü kraniyal nöropatileri dışlar, disfaziyi içerir. [[K7 s. 1131]] Fisher derecesi BT’de kan yükünü kullanır ve kitapta vazospazm olasılığı ile sonlanım için en iyi gösterge olarak tanımlanır. [[K7 s. 1130]]</p>
 <h3>Muayeneden dereceye</h3>
@@ -183,7 +184,7 @@ ${kl08bSekil('olcek','Klinik muayene, motor defisit ve BT hangi dereceyi verir?'
 
 <section class="wrap blk ders-sec" id="kl08b-iskemi"><h2>SAK sonrası gecikmiş serebral iskemi</h2>
 <p class="intro">Gecikmiş serebral iskemi hastaların %30’unda, genellikle kanamadan 4–14 gün sonra ortaya çıkar ve önemli bir ölüm ve morbidite nedenidir. [[K7 s. 1131]]</p>
-${kl08bSekil('iskemi','Vazospazmı izleme ve tedaviye yanıt')}
+${kl08bSekil('iskemi','Vazospazm: damar daralması, Doppler hızı ve doku oksijeni','','Hız, oran ve doku PO₂ daralmaya göre temsilîdir (ICA hızı 50 cm/sn varsayıldı); eşikler kitaptandır: 200 cm/sn, 3, 20 mmHg [[K7 s. 1132]]')}
 <p>Yeniden rüptür ve hidrosefali de gecikmiş komplikasyonlardır. [[K7 s. 1131]] Arter spazmının dağılımı infarkt alanlarıyla sıklıkla örtüşmediğinden başka mekanizmalar da düşünülür. [[K7 s. 1131]] Klinik bulgular, iskemi ve infarktın ağırlığı ile etkilenen damarların dağılımına bağlıdır. [[K7 s. 1132]]</p>
 <ul><li><b>Kortikal yayılan depolarizasyon.</b> Gri maddede ilerleyen nöronal depolarizasyon dalgasını inhibisyon izler. [[K7 s. 1131–1132]] Dalga serebral akımı artırabilir veya azaltabilir, yaralı beyinde ardından gelen yetersiz perfüzyon iskemiye neden olabilir. [[K7 s. 1132]] Ketamin gibi NMDA reseptör antagonistleri bu dalgaları modüle edebilir. [[K7 s. 1132]]</li>
 <li><b>Mikrotromboz.</b> SAK’ın trombosit aktivasyonuna ve iskemiye yol açabilen mikrotrombüslerin oluşumuna katkıda bulunduğu düşünülür. [[K7 s. 1132]]</li>
@@ -191,7 +192,7 @@ ${kl08bSekil('iskemi','Vazospazmı izleme ve tedaviye yanıt')}
 
 <section class="wrap blk ders-sec" id="kl08b-girisim"><h2>Anevrizma girişiminde yeniden kanama ve iskemi</h2>
 <p class="intro">Koillemede de açık cerrahide de anestezinin amacı rüptürü veya yeniden kanamayı önlemek ve iskemi ya da vazospazmı kolaylaştıran koşullardan kaçınmaktır. [[K7 s. 1133]]</p>
-${kl08bSekil('girisim','Girişim yolu ve duranın durumuna göre hazırlık')}
+${kl08bSekil('girisim','Anevrizma kesesinde basınç farkı: koil, dura kapalı, dura açık','','Basınç değerleri şematiktir; fark = OAB − İKB [[K7 s. 1133–1134]]')}
 <ul><li><b>Başlangıç muayenesi.</b> Nörolojik bulgular kaydedilir, hipertansiyon, böbrek hastalığı, kalp hastalığı ve iskemik serebrovasküler hastalık araştırılır. [[K7 s. 1132]] SAK sonrası sık görülen EKG değişiklikleri altta yatan kalp hastalığını tek başına göstermez. [[K7 s. 1132]] Troponin artışı miyokart hasarıyla ilişkilidir ve kötü sonlanımın habercisi olabilir, strese bağlı kardiyomiyopati de görülebilir. [[K7 s. 1132–1133]]</li>
 <li><b>Premedikasyon.</b> Rüptür sonrası bilinci açık ve İKB’si normal hastaların çoğunda yeniden kanamayı önlemek için verilen sedasyon indüksiyona kadar sürdürülür. [[K7 s. 1133]] İKB yüksekliği devam ediyorsa hiperkapniden kaçınmak için premedikasyon sınırlanır veya verilmez. [[K7 s. 1133]]</li>
 <li><b>Kan ve dolaşım.</b> Rüptür veya yeniden kanama ölümcül kan kaybına yol açabileceğinden ameliyat başlamadan kan hemen kullanılabilir durumda olmalıdır. [[K7 s. 1133]] İntraarteriyel basınç izlemi yararlıdır, entübasyon ve cerrahi uyarı sırasında ani basınç artışları önlenir. [[K7 s. 1133]] Ölçülü hacim yüklemesi, basıncı aşırı düşürmeden yeterli anestezi derinliği sağlamaya yardım eder. [[K7 s. 1133]] Kalsiyum kanal blokeri, anjiyotensin reseptör blokeri veya ACE inhibitörü alanlarda sistemik vazodilatasyon ve direnç azalması hipotansiyona yatkınlık yaratır. [[K7 s. 1133]] Nöroradyoloji salonunda da ekip açık cerrahideki gibi basıncı izlemeye ve değiştirmeye hazır olmalıdır. [[K7 s. 1133]]</li></ul>
@@ -200,13 +201,13 @@ ${kl08bSekil('girisim','Girişim yolu ve duranın durumuna göre hazırlık')}
 
 <section class="wrap blk ders-sec" id="kl08b-avm"><h2>AVM’de besleyici damardan uyanmaya</h2>
 <p class="intro">Arteriyovenöz malformasyon, arteriyovenöz fistüller oluşturan ve genellikle zamanla büyüyen gelişimsel bir bozukluktur. [[K7 s. 1134]]</p>
-${kl08bSekil('avm','AVM tedavisinde aşamaya göre risk')}
+${kl08bSekil('avm','AVM: besleyici arter, nidus, drenaj veni ve tedavi aşamaları','','Şematik [[K7 s. 1134–1135]]')}
 <p>AVM her yaşta belirti verebilir, kanama en sık 10–30 yaş arasında görülür ve subaraknoid kanamadan çok intraserebral kanama biçimindedir. [[K7 s. 1134]] Baş ağrısı ve nöbet de sık başvuru nedenleridir. [[K7 s. 1134]] Yüksek kan akımı ile düşük damar direnci nadiren yüksek debili kalp yetersizliğine yol açabilir. [[K7 s. 1134]]</p>
 <p>Embolizasyon sırasında normal beyni besleyen arterlere istenmeyen embolizasyon, sistemik emboli veya pulmoner emboli gelişebilir. [[K7 s. 1134]] Rezeksiyondan sonra kalan normal beyindeki otoregülasyon değişikliği hiperemi ve şişmeye yol açabilir. [[K7 s. 1134–1135]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl08b-inme"><h2>Akut iskemik inmede damar açılmadan önce ve sonra</h2>
 <p class="intro">Proksimal büyük serebral arter tıkanmasında randomize çalışmalar, acil endovasküler girişimin yalnız trombolize göre sonlanımı belirgin iyileştirdiğini göstermiştir. [[K7 s. 1135]]</p>
-${kl08bSekil('inme','tPA ve rekanalizasyon basınç hedefini nasıl değiştirir?')}
+${kl08bSekil('inme','tPA ve rekanalizasyon basınç hedefini nasıl değiştirir?','','Zaman ekseni ve göreli hipertansiyon bölgesi şematiktir (kitap sayı vermez); basınç hedefleri [[K7 s. 1135]]')}
 <p>Tedavi seçenekleri endovasküler girişim, tPA ile tromboliz veya ikisinin birlikte uygulanmasıdır. [[K7 s. 1135]] “Zaman beyindir” ilkesiyle amaç olabilecek en erken revaskülarizasyondur, arter kateteri takılması gibi hazırlıklar endovasküler tedaviyi geciktirmemelidir. [[K7 s. 1135]] Tedavisiz ölüm ve sakatlık riski acildir, yazarlar bu hastaların ASA fiziksel durum 5E ölçütlerini karşıladığını belirtir. [[K7 s. 1135]]</p>
 <p>İlk çalışmaların sonradan yapılan analizlerinde endovasküler embolektomi sırasında genel anestezi, sedasyon ve izleme kıyasla daha kötü sonuçlarla ilişkili bulunmuştur. [[K7 s. 1135]] Buna karşın birçok merkez genel anesteziyi tercih eder ve birçok hastada genel anestezi gerekir. [[K7 s. 1135]]</p></section>
 
