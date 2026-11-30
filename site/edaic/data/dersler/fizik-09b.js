@@ -44,6 +44,7 @@ SAYFALAR['dersler/fizik/09b'] = {
 <section class="wrap blk ders-sec" id="fk09b-boyle">
 <h2>Boyle yasası · Gazı daha küçük bir hacme sıkıştırmak</h2>
 <p class="intro">Birinci ideal gaz yasasına göre kapalı bir kaptaki gazın sıcaklığı sabitse hacim ile basınç ters orantılıdır. [[K6 s. 166–167]]</p>
+<div class="viz"><div class="viz-head"><h3>Pistonu itin: moleküller ve manometre</h3></div><div data-viz="fk09b_boyle3b"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sahneyi sürükleyerek döndürün. Silindirdeki gaz miktarı sabittir; yalnız hacim ve mutlak sıcaklık değişir. [[K6 s. 166–167]]</p></div>
 <div class="viz"><div class="viz-head"><h3>Hacmi yarıya indirin, iki izotermi karşılaştırın</h3></div><div data-viz="fk09b_boyle"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Her eğri tek bir sıcaklığı gösterir. [[K6 s. 167–168]] Eksenler başlangıç hacmine ve soğuk gazın başlangıç basıncına oranlanmıştır. [[K6 s. 166–167]]</p></div>
 <p>Duvarın hissettiği basınç moleküllerin çarpmasından doğar. [[K6 s. 166]] Eşit sayıda molekül içeren iki silindirden küçük olanında duvarın birim alanına daha sık çarpma olur. [[K6 s. 167]] Gaz kaçmadan hacim yarıya indiğinde çarpma sıklığı ve basınç iki katına çıkar. [[K6 s. 166–167]]</p>
 <p>Bisiklet pompasının ağzını parmağınızla kapatırsanız pistonu başlangıçta kolay itersiniz. [[K6 s. 167]] İçerideki hava sıkıştıkça piston artan basınca karşı ilerler ve itmek güçleşir. [[K6 s. 167]]</p>

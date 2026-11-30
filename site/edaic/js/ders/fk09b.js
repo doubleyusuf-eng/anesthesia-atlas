@@ -16,6 +16,68 @@
     okuma: p => `Seçilen hacim ilk hacmin ${sayi(p.v)} katı. [[K6 s. 166–167]] Sürekli eğride basınç referansın ${sayi(1 / p.v)} katı, iki kat mutlak sıcaklığı gösteren kesikli eğride ${sayi(2 / p.v)} katıdır. [[K6 s. 167]] [[K6 s. 172]]`,
   });
 
+  /* 3B: piston–silindir. Hacim kaydırıcısı pistonu taşır; sıcaklık seçimi moleküllerin hızını ve manometreyi değiştirir. */
+  VIZ.fk09b_boyle3b = el => SEKIL.uc(el, {
+    baslik: 'Kapalı silindirde Boyle yasası (3B)',
+    gorus: { target: [0, 0.42, 0], dist: 2.1, theta: 0.42, phi: 1.18, groundR: 1.4 },
+    param: [{ ...oran, id: 'v', ad: 'Hacim oranı V/V₁' }],
+    secenek: { id: 'T', ad: 'Mutlak sıcaklık', liste: [{ d: '1', ad: 'T₁' }, { d: '2', ad: '2 × T₁' }] },
+    kur(K, G, A) {
+      const { THREE, MAT, put, cylG, glass, std, canvasTex } = K;
+      const R = 0.2, Y0 = 0.05, HB = 0.3, cx = -0.18;          // HB: V/V₁ = 1 iken gaz sütunu yüksekliği
+      put(G, new THREE.Mesh(cylG(R + 0.035, R + 0.035, 0.04, 48), MAT.dark), cx, 0.02, 0);
+      put(G, new THREE.Mesh(cylG(R, R, 0.72, 48, true), glass(0xE6F3F7, 0.16)), cx, 0.04 + 0.36, 0);
+      const pis = put(G, new THREE.Mesh(cylG(R - 0.006, R - 0.006, 0.045, 48), MAT.metal), cx, 0.4, 0);
+      const rod = put(G, new THREE.Mesh(cylG(0.016, 0.016, 0.62, 14), MAT.chrome), cx, 0.7, 0);
+      const kadran = canvasTex(256, 256, (g) => {
+        g.fillStyle = '#F3F5F5'; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill();
+        g.lineWidth = 12; g.strokeStyle = '#1C4ED0'; g.beginPath(); g.arc(128, 128, 118, 0, 7); g.stroke();
+        g.strokeStyle = '#1c2226'; g.fillStyle = '#1c2226'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '600 24px sans-serif';
+        for (let i = 0; i <= 8; i++) { const a = (135 + 270 * i / 8) * Math.PI / 180; g.lineWidth = i % 2 ? 3 : 5; g.beginPath(); g.moveTo(128 + Math.cos(a) * 100, 128 + Math.sin(a) * 100); g.lineTo(128 + Math.cos(a) * (i % 2 ? 88 : 80), 128 + Math.sin(a) * (i % 2 ? 88 : 80)); g.stroke(); if (i % 2 === 0) g.fillText(String(i / 2), 128 + Math.cos(a) * 60, 128 + Math.sin(a) * 60); }
+        g.font = '600 20px sans-serif'; g.fillText('P / P1', 128, 200);
+      });
+      const gd = new THREE.Group(); gd.position.set(cx + 0.46, 0.5, 0); G.add(gd);
+      put(gd, new THREE.Mesh(cylG(0.11, 0.11, 0.03, 40), MAT.dark), 0, 0, -0.016, Math.PI / 2);
+      put(gd, new THREE.Mesh(new THREE.CircleGeometry(0.1, 40), new THREE.MeshStandardMaterial({ map: kadran, roughness: 0.4 })), 0, 0, 0.001);
+      const ibre = new THREE.Group(); ibre.position.z = 0.006; gd.add(ibre);
+      put(ibre, new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.085, 0.006), std(0xC42638, 0.4)), 0, 0.036, 0);
+      const yol = new THREE.CatmullRomCurve3([[cx + R, 0.08, 0], [cx + 0.34, 0.08, 0], [cx + 0.46, 0.2, 0], [cx + 0.46, 0.39, 0]].map((a) => new THREE.Vector3(...a)));
+      put(G, new THREE.Mesh(new THREE.TubeGeometry(yol, 30, 0.012, 10, false), MAT.chrome));
+      // moleküller
+      const N = 160, m = new THREE.InstancedMesh(new THREE.SphereGeometry(0.011, 10, 8), new THREE.MeshStandardMaterial({ color: K.lin(0x2F6BFF), roughness: 0.35 }), N);
+      m.userData.nopick = true; m.frustumCulled = false; G.add(m);
+      const P3 = new Float32Array(N * 3), V3 = new Float32Array(N * 3), D = new THREE.Object3D();
+      for (let i = 0; i < N; i++) {
+        const a = Math.random() * 6.283, r = (R - 0.03) * Math.sqrt(Math.random());
+        P3.set([r * Math.cos(a), Y0 + Math.random() * HB, r * Math.sin(a)], i * 3);
+        const th = Math.random() * 6.283, ph = Math.acos(Math.random() * 2 - 1);
+        V3.set([Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)], i * 3);
+      }
+      const e1 = A.etiket('', [cx + 0.2, 0.98, 0]);
+      return {
+        upd(dt, t, p) {
+          const h = HB * p.v, ust = Y0 + h, T = +p.T, Pr = T / p.v;
+          pis.position.y = ust + 0.024; rod.position.y = ust + 0.34;
+          ibre.rotation.z = (-(135 + 270 * Math.min(Pr / 4, 1)) - 90) * Math.PI / 180;
+          const hiz = 0.5 * Math.sqrt(T);
+          for (let i = 0; i < N; i++) {
+            let x = P3[i * 3], y = P3[i * 3 + 1], z = P3[i * 3 + 2];
+            x += V3[i * 3] * hiz * dt; y += V3[i * 3 + 1] * hiz * dt; z += V3[i * 3 + 2] * hiz * dt;
+            const r = Math.hypot(x, z), Rm = R - 0.02;
+            if (r > Rm) { const nx = x / r, nz = z / r, vn = V3[i * 3] * nx + V3[i * 3 + 2] * nz; if (vn > 0) { V3[i * 3] -= 2 * vn * nx; V3[i * 3 + 2] -= 2 * vn * nz; } x = nx * Rm; z = nz * Rm; }
+            if (y < Y0) { y = Y0; V3[i * 3 + 1] = Math.abs(V3[i * 3 + 1]); }
+            if (y > ust - 0.02) { y = ust - 0.02; V3[i * 3 + 1] = -Math.abs(V3[i * 3 + 1]); }
+            P3[i * 3] = x; P3[i * 3 + 1] = y; P3[i * 3 + 2] = z;
+            D.position.set(cx + x, y, z); D.updateMatrix(); m.setMatrixAt(i, D.matrix);
+          }
+          m.instanceMatrix.needsUpdate = true;
+          e1.el.textContent = `V/V₁ ${sayi(p.v)} · P/P₁ ${sayi(Pr)} · P×V ${sayi(Pr * p.v)}`;
+        },
+      };
+    },
+    metin: p => `Aynı molekül sayısı ${sayi(p.v)} kat hacme sığdırıldığında duvara çarpma sıklığı değişir; sıcaklık sabitken P × V sabit kalır (P/P₁ = ${sayi(+p.T / p.v)}). [[K6 s. 166–167]] Mutlak sıcaklık iki katına çıkınca moleküller hızlanır ve aynı hacimde basınç iki katına çıkar. [[K6 s. 172]]`,
+  });
+
   VIZ.fk09b_tup = el => SEKIL.cizim(el, {
     baslik: 'Oksijen tüpü ve basınç göstergesi',
     giris: 'Süre hesabına giren iki büyüklüğü resim üzerinde bulun. [[K6 s. 168–169]]',

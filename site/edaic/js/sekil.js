@@ -259,5 +259,78 @@
     return () => {};
   }
 
-  window.SEKIL = { adim, grafik, sahne, cizim, yardim, renk };
+  /* ---------- 5) 3B sahne (three.js r128; yalnız gerektiğinde yüklenir) ----------
+     cfg = { baslik, gorus:{target:[x,y,z], dist, theta, phi, minD, maxD, fov, shadow, groundR, fitAspect}, kucuk:true (alçak sahne),
+             param:[...] / secenek:{...} (sahne ile aynı), hareket:false (zaman akmaz; varsayılan akar, Duraklat düğmesi),
+             kur:(K, G, A) => ({ upd:(dt,t,p)=>{}, degis:(p)=>{} }),
+             metin:(p)=>'HTML (viz-cap)', yedek:(kutu)=>{} (WebGL yoksa 2B yedek; ör. SEKIL.sahne(kutu, {...})) }
+     K = THREE + UC3B.K3 (lin, std, glass, MAT, put, cylG, lathe, rbox, corrugated, canvasTex, gaugeTex, labelTex)
+     G = sahnenin kök grubu (birim ≈ 1 m; zemin y = 0)
+     A = { p (parametreler), V (Viewer), etiket(metin, [x,y,z]) → {el} (3B'de yüzen etiket; el.textContent değiştirilebilir), RM } */
+  let ucSoz = null;
+  const kokYol = () => { const s = [...document.scripts].find((x) => /js\/sekil\.js/.test(x.src)); return s ? s.src.replace(/js\/sekil\.js.*$/, '') : ''; };
+  const betik = (src) => new Promise((ok, red) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = red; document.head.appendChild(s); });
+  function ucYukle() {
+    if (window.UC3B) return Promise.resolve();
+    if (!ucSoz) {
+      const st = document.createElement('style');
+      st.textContent = `.sk-uc .stage{--stage-a:#FBFAF6;--stage-b:#E6E2D6;position:relative;height:clamp(340px,56vh,560px);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 95% at 50% 18%,var(--stage-a) 0%,var(--stage-b) 100%);isolation:isolate}
+.sk-uc .stage.stage-sm{height:clamp(280px,44vh,440px)}
+:root[data-theme="dark"] .sk-uc .stage{--stage-a:#2C333A;--stage-b:#14181B}
+.sk-uc .stage canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.sk-uc .stage canvas.gl.drag{cursor:grabbing}
+.sk-uc .stage .pins{position:absolute;inset:0;pointer-events:none;z-index:2}
+.sk-uc .tag3d{position:absolute;left:0;top:0;pointer-events:none;font:600 11.5px/1.25 "JetBrains Mono",ui-monospace,Menlo,monospace;padding:4px 7px;border-radius:6px;background:color-mix(in srgb,var(--paper) 86%,transparent);color:var(--ink);border:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sk-uc .tag3d[hidden]{display:none!important}
+.sk-uc .stage-tools{position:absolute;top:10px;right:10px;z-index:3;display:flex;gap:6px}
+.sk-uc .stage-tools button{font:600 14px/1 "JetBrains Mono",ui-monospace,monospace;height:32px;min-width:32px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);cursor:pointer}
+.sk-uc .uc-yuk{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.sk-uc .uc-ipucu{position:absolute;left:10px;bottom:8px;z-index:3;font:500 12px/1.3 system-ui,sans-serif;color:var(--muted);pointer-events:none}`;
+      document.head.appendChild(st);
+      const k = kokYol();
+      ucSoz = (window.THREE ? Promise.resolve() : betik(k + 'vendor/three-r128.min.js')).then(() => betik(k + 'js/uc3b.js'));
+    }
+    return ucSoz;
+  }
+  function uc(el, cfg) {
+    const I = iskelet(el, cfg);
+    el.classList.add('sk-uc');
+    const p = {}; (cfg.param || []).forEach((k) => { p[k.id] = k.deger; });
+    if (cfg.secenek) p[cfg.secenek.id] = cfg.secenek.liste[0].d;
+    const akar = cfg.hareket !== false && !RM;
+    let oyn = akar, V = null, H = {}, bitti = false, t = 0, sonMetin = null;
+    I.q('.sk-ust').innerHTML = cfg.secenek ? secenekler(cfg.secenek, p) : '';
+    I.q('.sk-svgw').innerHTML = `<div class="stage${cfg.kucuk ? ' stage-sm' : ''}" role="img" aria-label="${esc(cfg.baslik || '3B sahne')}"><div class="pins"></div>`
+      + `<div class="stage-tools"><button type="button" data-act="in" aria-label="Yakınlaştır">+</button><button type="button" data-act="out" aria-label="Uzaklaştır">−</button><button type="button" data-act="reset" aria-label="Görünümü sıfırla">⟲</button></div>`
+      + `<div class="uc-yuk">3B sahne yükleniyor…</div><div class="uc-ipucu">Sürükle: döndür · Shift+sürükle: kaydır</div></div>`;
+    I.q('.sk-alt').innerHTML = (cfg.param ? kaydiricilar(cfg.param, p) : '') + (akar ? `<div class="btn-row">${oynatBtn(oyn)}</div>` : '');
+    const yazM = () => { if (!cfg.metin) return; const m = cfg.metin(p); if (m !== sonMetin) { sonMetin = m; I.yaz(m); } };
+    el.addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; p[k] = +e.target.value; const d = cfg.param.find((z) => z.id === k); el.querySelector(`[data-o="${k}"]`).textContent = bicim(p[k], d); yazM(); if (H.degis) H.degis(p); });
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.s) { p[cfg.secenek.id] = b.dataset.s; el.querySelectorAll('[data-s]').forEach((z) => z.setAttribute('aria-pressed', z === b)); yazM(); if (H.degis) H.degis(p); }
+      else if (b.classList.contains('sk-oyn')) { oyn = !oyn; b.outerHTML = oynatBtn(oyn); }
+    });
+    yazM();
+    const kutu = I.q('.sk-svgw'), st = I.q('.stage');
+    const hata = (m) => { if (cfg.yedek) { kutu.innerHTML = ''; cfg.yedek(kutu); } else st.querySelector('.uc-yuk').textContent = m; };
+    ucYukle().then(() => {
+      if (bitti || !el.isConnected) return;
+      const U = window.UC3B;
+      if (!U || !U.K3) { hata('Bu tarayıcı 3B çizimi (WebGL) desteklemiyor.'); return; }
+      st.querySelector('.uc-yuk').remove();
+      const o = Object.assign({ target: [0, 0.45, 0], dist: 2.4, theta: 0.35, phi: 1.2, minD: 0.5, maxD: 5, fov: 30, shadow: 1.3, groundR: 1.7, panLim: 1, fitAspect: 1.5 }, cfg.gorus || {});
+      V = new U.K3.Viewer(st, o);
+      const T = window.THREE;
+      const A = { p, V, RM: U.RM, etiket: (metin, pos) => V.addTag(metin, new T.Vector3(...pos)) };
+      try { H = cfg.kur(Object.assign({ THREE: T }, U.K3), V.root, A) || {}; } catch (e) { console.error(e); hata('3B sahne kurulamadı.'); return; }
+      V.tick.push((dt) => { if (oyn) t += dt; if (H.upd) H.upd(oyn ? dt : 0, t, p); });
+    }).catch(() => hata('3B sahne yüklenemedi.'));
+    return () => {
+      bitti = true;
+      if (V) { const L = window.UC3B.viewers, i = L.indexOf(V); if (i >= 0) L.splice(i, 1); V.renderer.dispose(); if (V.renderer.forceContextLoss) V.renderer.forceContextLoss(); }
+    };
+  }
+
+  window.SEKIL = { adim, grafik, sahne, cizim, uc, yardim, renk };
 })();
