@@ -18,3 +18,7 @@
   background: var(--paper);
 }
 .fk02-okuma summary { cursor: pointer; font-weight: 650; }
+
+@media (max-width: 560px) {
+  [data-viz="fk02_laplace3b"].sk-uc .stage { height: 285px; }
+}

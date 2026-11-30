@@ -43,7 +43,7 @@ SAYFALAR['dersler/fizik/09a'] = {
 <section class="wrap blk ders-sec" id="fk09a-ideal">
 <h2>İdeal gaz modelinde neyi ölçeriz?</h2>
 <p class="intro">Gaz yasaları sıcaklık veya basınç değiştiğinde gazın nasıl davranacağını ideal gaz modeliyle öngörür. [[K6 s. 159]]</p>
-<div class="viz"><div class="viz-head"><h3>Bir molekülden gazın bütününe</h3></div><div data-viz="fk09a_ideal"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Ölçek seçin. Ok bir molekülün anlık hareketini, kap ise makroskopik ölçümün kapsadığı gaz örneğini temsil eder. [[K6 s. 159]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Bir molekülden gazın bütününe</h3></div><div data-viz="fk09a_ideal"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Bir molekülü izleyin, sonra gazın bütününe geçin. Kesikli iz duvardan yansımayı gösterir. [[K6 s. 159]]</p></div>
 <ul><li><b>Uzaklık.</b> Moleküller birbirini çekmeyecek kadar uzak kabul edilir. [[K6 s. 159]]</li>
 <li><b>Hacim.</b> Moleküllerin kendi hacmi, gazın kapladığı hacme göre ihmal edilir. [[K6 s. 159]]</li>
 <li><b>Hareket.</b> Moleküller Newton yasalarına uyarak rastgele hareket eder ve küçük lastik toplar gibi elastik çarpışır. [[K6 s. 159]]</li></ul>
@@ -55,7 +55,7 @@ SAYFALAR['dersler/fizik/09a'] = {
 <section class="wrap blk ders-sec" id="fk09a-avogadro">
 <h2>Helyum, oksijen ve ksenon balonları</h2>
 <p class="intro">Avogadro yasasına göre aynı sıcaklık ve basınçta eşit hacimdeki gazlar eşit sayıda tanecik içerir. [[K6 s. 160]]</p>
-<div class="viz"><div class="viz-head"><h3>Gazı değiştirin, hacmi sabit tutun</h3></div><div data-viz="fk09a_balon"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Balon ve tanecikler şematiktir. [[K6 s. 160]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Aynı hacimde helyum, oksijen ve ksenon</h3></div><div data-viz="fk09a_balon"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Balon ve tanecikler şematiktir. [[K6 s. 160]]</p></div>
 <p>Helyum, oksijen ve ksenon balonlarında gazın kapladığı hacmi taneciklerin kendi büyüklüğü belirlemez. [[K6 s. 160]] STP’de bir mol ideal gazın hacmi 22,4 L’dir. [[K6 s. 160]]</p>
 <p>Madde miktarının birimi mol, SI sisteminin yedi temel biriminden biridir. [[K6 s. 160]] Bir moldeki tanecik sayısını veren sabit adını İtalyan bilim insanı Avogadro’dan alır ve yaklaşık 6,02 × 10<sup>23</sup> mol<sup>−1</sup> değerindedir. [[K6 s. 160]]</p>
 <p>Kitabın benzetmesinde bu sayıda ananas Dünya’nın hacmini doldurur, bir mol katı karbon ise kabaca bir kurşun kalemin içindeki grafite karşılık gelir. [[K6 s. 160]] Kitap molü 12 g karbon-12’deki yaklaşık 6,02 × 10<sup>23</sup> atom üzerinden tanıtır. [[K6 s. 161]]</p>
@@ -77,7 +77,7 @@ SAYFALAR['dersler/fizik/09a'] = {
 <section class="wrap blk ders-sec" id="fk09a-yogunluk">
 <h2>Nemli hava neden daha az yoğundur?</h2>
 <p class="intro">Aynı sıcaklık ve basınçta eşit hacimde kuru ve nemli hava alındığında tanecik sayıları eşittir. [[K6 s. 162]]</p>
-<div class="viz"><div class="viz-head"><h3>Aynı hacimde hangi tanecikler bulunuyor?</h3></div><div data-viz="fk09a_yogunluk"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Noktalar taneciği temsil eder, nemli örneğin bileşimi şematiktir. [[K6 s. 162–163]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Aynı hacimde hangi tanecikler bulunuyor?</h3></div><div data-viz="fk09a_yogunluk"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sağ kaptaki su molekülünü üç atomlu biçiminden tanıyabilirsiniz. Nemli örneğin bileşimi ve terazinin eğimi şematiktir. [[K6 s. 162–163]]</p></div>
 <div class="fk09a-kart"><h3>Bir mol havanın kütlesini tahmin edin</h3><p>Kuru havayı yaklaşık beşte bir O₂ (32 g/mol) ve beşte dört N₂ (28 g/mol) kabul edersek ortalama molar kütle (32 + 4 × 28) / 5 = 28,8 g/mol olur. [[K6 s. 161–163]]</p><p>Gerçek oranlar ve argon gibi daha ağır, az miktardaki bileşenler hesaba katıldığında değer yaklaşık 28,9 g/mol’dür. [[K6 s. 163]]</p><p>Su buharındaki H₂O molekülleri (18 g/mol) hava moleküllerinin bir kısmının yerini alır. [[K6 s. 161–163]] Hacim aynı kalırken kütle azaldığından yoğunluk düşer. [[K6 s. 163]]</p></div>
 <p>Burada karşılaştırılan iki örnek aynı hacmi doldurur. [[K6 s. 162]] Bu nedenle nemli örneği düşünürken kuru örnekteki bütün tanecikleri tutup üzerlerine su molekülleri eklemek, Avogadro yasasındaki eşit sayı koşulunu bozar. [[K6 s. 162–163]] Şekilde bir taneciğin yerini değiştirerek kütledeki azalmanın hangi molekülden kaynaklandığını izleyebilirsiniz. [[K6 s. 162–163]]</p>
 </section>
@@ -85,6 +85,7 @@ SAYFALAR['dersler/fizik/09a'] = {
 <h2>Dalton yasası ve kabın duvarındaki basınç</h2>
 <p class="intro">Her gazın molekülleri kabın duvarlarına çarpar ve toplam basınca kendi sayılarıyla ilişkili bir katkı yapar. [[K6 s. 163]]</p>
 <div class="viz"><div class="viz-head"><h3>Kaptan yalnız helyumu uzaklaştırın</h3></div><div data-viz="fk09a_dalton"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Tanecik sayıları ve basınç payları şematiktir. [[K6 s. 163]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Dalton laboratuvarı · havanın basınç payları</h3></div><div data-viz="fk09a_dalton3b"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sahneyi sürükleyerek döndürün. Sütunda alttan üste su buharı (turkuaz), oksijen (mavi) ve diğer gazların (kehribar) kısmi basınçlarını izleyin. Tanecikler karışım oranlarını şematik olarak gösterir. [[K6 s. 164–165]]</p></div>
 <p>Bir gazın karışımdaki katkısına <b>kısmi basınç</b> denir. [[K6 s. 163]] Dalton yasası bu katkıları toplar. [[K6 s. 163]]</p>
 <div class="fk09a-kart"><p><i>P</i><sub>T</sub> = <i>P</i><sub>1</sub> + <i>P</i><sub>2</sub> + <i>P</i><sub>3</sub> + … [[K6 s. 163]]</p><p><i>P</i><sub>T</sub> toplam basıncı, her alt indis karışımı oluşturan bir gazın kısmi basıncını gösterir ve tüm terimler aynı basınç birimiyle, örneğin kPa ile yazılır. [[K6 s. 163–164]]</p></div>
 <p>Helyum ile oksijen içeren kapta helyum uzaklaştırılırsa kalan basınç oksijenin başlangıçtaki kısmi basıncına eşittir. [[K6 s. 163]] Havadaki gazların kısmi basınçları toplandığında atmosfer basıncı bulunur: N₂ 78,1 + O₂ 20,9 + H₂O 1,28 + Ar 0,97 + CO₂ 0,05 = 101,3 kPa. [[K6 s. 164]]</p>
@@ -94,7 +95,7 @@ SAYFALAR['dersler/fizik/09a'] = {
 <section class="wrap blk ders-sec" id="fk09a-nem">
 <h2>Nemlendirme solunan oksijenin payını nasıl değiştirir?</h2>
 <p class="intro">Solunan hava nemlenirken deniz seviyesinde toplam basınç 101,3 kPa kalır, su buharına ayrılan pay artar. [[K6 s. 164–165]]</p>
-<div class="viz"><div class="viz-head"><h3>Su buharı basıncını ortamdan doygunluğa taşıyın</h3></div><div data-viz="fk09a_nem"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Çubuğun tamamı atmosfer basıncını gösterir. [[K6 s. 164–165]] Kuru gazlara kalan kısmın 0,209’u oksijene aittir ve su buharı arttıkça oksijenin kullanabileceği pay küçülür. [[K6 s. 164–165]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Su buharı basıncını ortamdan doygunluğa taşıyın</h3></div><div data-viz="fk09a_nem"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Toplam basınç 101,3 kPa’da sabittir. [[K6 s. 164–165]] Kuru gazlara kalan kısmın 0,209’u oksijene aittir ve su buharı arttıkça oksijenin kullanabileceği pay küçülür. [[K6 s. 164–165]]</p></div>
 <p>Ortamdaki su buharı basıncı yerel koşullara bağlıdır ve başka değer verilmemişse 1,3 kPa alınır. [[K6 s. 164]] Hava yolları solunan gazı nemlendirir ve alveole ulaşan gazda 37 °C’de suyun doymuş buhar basıncı olan 6,3 kPa’ya erişilir. [[K6 s. 164–165]]</p>
 <p>Alveoldeki su buharı basıncı değişmez; bu doymuş buhar basıncı toplam hava basıncından bağımsızdır. [[K6 s. 164]] Yüksek irtifada oksijen kısmi basıncı zaten düşük olduğundan nemlenmeyle daha da azalması ciddi sonuçlar doğurabilir. [[K6 s. 164]]</p>
 <div class="fk09a-kart"><h3>Kitabın hesabı · alveole giren gaz</h3><ol><li>Su buharındaki artış 6,3 − 1,3 = 5 kPa’dır. [[K6 s. 165]]</li><li>Kitap bu artışı toplamdan çıkarır ve 101,3 − 5 = 96,3 kPa üzerinden oksijen payını hesaplar. [[K6 s. 165–166]]</li><li>Oksijenin kuru havadaki oranı %20,9 (fraksiyon 0,209) alınır. [[K6 s. 165]] 0,209 × 96,3 ≈ 20,1 kPa ve ara sonucu yuvarlamadan 100 × (0,209 × 96,3) / 101,3 ≈ %19,9 bulunur. [[K6 s. 165–166]]</li></ol><p>Kitabın karşılaştırmasında oksijen oranı %20,9’dan %19,9’a iner, yani fark yaklaşık bir yüzde puanıdır. [[K6 s. 166]]</p></div>

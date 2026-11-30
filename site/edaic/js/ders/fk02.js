@@ -7,20 +7,41 @@
   const sayi = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
   const nokta = (x, y, ad, metin) => ({ x, y, ad, metin });
 
+  // Boya geçişleri parça yüzeyini, kontur ise kesitteki sınırı belirtir.
+  const yol = (d, fill, stroke = 'none', w = 1) =>
+    `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const grup = (transform, body) => `<g transform="${transform}">${body}</g>`;
+  const tasima = (x, y, body) => grup(`translate(${x} ${y})`, body);
+  const boya = id => `url(#fk02-${id})`;
+  function gecis(S, id, renkler, radyal = false) {
+    const tip = radyal ? 'radialGradient' : 'linearGradient';
+    const yon = radyal ? 'cx="36%" cy="30%" r="75%"' : 'x2="0" y2="1"';
+    const duraklar = renkler.map((r,i) =>
+      `<stop offset="${i/(renkler.length-1)}" stop-color="${S.renk(r)}"/>`).join('');
+    return `<defs><${tip} id="fk02-${id}" ${yon}>${duraklar}</${tip}></defs>`;
+  }
+
   VIZ.fk02_hareket = el => SEKIL.sahne(el, {
-    ...boyut(230), baslik: 'Çembersel harekette hız ve kuvvet',
-    param: [{ id: 'konum', ad: 'Kavşakta tur kesri', min: 0, max: 1, adim: 0.01, deger: 0 }],
-    ciz: (S, t, { konum }) => {
-      const cx = S.w / 2, cy = 110, r = 66;
-      const aci = konum * 2 * Math.PI - Math.PI / 2;
-      const x = cx + r * Math.cos(aci), y = cy + r * Math.sin(aci);
-      return S.daire(cx, cy, r, { renk: 'line', w: 7 })
-        + S.ok([[x,y],[x-47*Math.sin(aci),y+47*Math.cos(aci)]], { renk: 'accent', w: 3 })
-        + S.ok([[x,y],[cx+20*Math.cos(aci),cy+20*Math.sin(aci)]], { renk: 'clin', kesik: true })
-        + S.daire(x, y, 6, { dolgu: 'accent', renk: 'accent' })
-        + S.t(cx, 213, 'Düz ok: hız   ·   Kesikli ok: net kuvvet', { a: 'middle' });
+    ...boyut(302), baslik: 'Kavşağa üstten bakış ve araca bağlı iki vektör', hareket: true, sure: 12,
+    param: [{ id:'konum', ad:'Başlangıç konumu (tur kesri)', min:0, max:1, adim:0.01, deger:0 }],
+    ciz(S,t,{konum}) {
+      const c = S.w/2, y = 143, r = 84, derece = (konum+t/12)*360;
+      const tasit = yol('M-19 -7 Q-18 -11 -10 -11 H11 Q20 -10 21 -4 V5 Q19 11 10 11 H-11 Q-20 10 -19 5Z', S.renk('accent'), S.renk('ink'), 1.4)
+        + yol('M6 -9 Q12 -6 12 0 Q12 6 6 9 L3 6 V-6Z M-11 -7 L-7 -6 V6 L-11 7Z',S.renk('paper'))
+        + yol('M-4 -8 H3 V8 H-4 Q-7 0 -4 -8Z',S.renk('accent-soft'));
+      let zemin = '';
+      for (const a of [0,90,180,270]) zemin += grup('rotate('+a+')',
+        yol('M-19 -123 V-91 H19 V-123',S.renk('chip'),S.renk('line'),2)
+        + yol('M0 -121 V-113', 'none',S.renk('muted'),2));
+      return tasima(c,y,zemin + S.daire(0,0,106,{dolgu:'chip',renk:'line',w:2})
+        + `<circle r="${r}" fill="none" stroke="${S.renk('muted')}" stroke-dasharray="9 9"/>`
+        + S.daire(0,0,63,{dolgu:'ok-soft',renk:'line',w:3})
+        + grup(`rotate(${derece}) translate(0 ${-r})`, tasit
+          + S.ok([ [0,0],[60,0] ],{renk:'accent',w:4})
+          + S.ok([ [0,0],[0,52] ],{renk:'clin',w:3,kesik:true})))
+        + S.t(c,290,'Teğetsel hız   ·   Kesikli ok: net kuvvet',ortada);
     },
-    metin: () => 'Konumu değiştirin: hız oku yörüngeye teğet kalır ve uzunluğu değişmez; içe yönelen kuvvet, 20 km/sa süratle giden aracın yönünü değiştirir. [[K6 s. 30]]',
+    metin: () => 'Araç 20 km/sa süratle dönerken hız okunun boyu sabit kalır. Net kuvvet kavşağın merkezine yönelir. [[K6 s. 30]]',
   });
 
   VIZ.fk02_agirlik = el => SEKIL.grafik(el, {
@@ -67,56 +88,104 @@
   });
 
   VIZ.fk02_yay = el => SEKIL.sahne(el, {
-    ...boyut(185), baslik: 'Yer değiştirme ile geri çağırıcı kuvvet',
-    param: [{ id: 'x', ad: 'Göreli yer değiştirme', min: -1, max: 1, adim: 0.05, deger: 0.5 }],
-    ciz: (S, t, { x }) => {
-      const sol = S.w/2-108, denge = S.w/2+28, uc = denge+56*x;
-      const sivri = Array.from({ length: 15 }, (_, i) => [sol+12+(uc-sol-24)*i/14, 94+(i%2 ? 14 : -14)]);
-      let s = S.cizgi([[sol,70],[sol,118]], { w: 5 })
-        + S.cizgi([[denge,49],[denge,147]], { renk: 'muted', kesik: true })
-        + S.t(denge,30,'Denge ucu',ortada)
-        + S.cizgi([[sol,94],...sivri,[uc,94]], { renk: 'accent', w: 3 })
-        + S.daire(uc,94,4,{dolgu:'accent',renk:'accent'});
-      if (x) s += S.ok([[uc,130],[denge,130]], { renk: 'clin', w: 3 });
-      return s + S.t(S.w/2,173,'Geri çağırıcı kuvvet   F = −kx',ortada);
+    ...boyut(218), baslik:'Helisel yayın uç konumu ve geri çağırıcı kuvveti',
+    param:[{id:'x',ad:'Göreli yer değiştirme',min:-1,max:1,adim:0.05,deger:0.5}],
+    ciz(S,t,{x}) {
+      const sol=S.dar?44:95, denge=S.w*0.62, uc=denge+x*S.w*0.19;
+      const govde=S.renk('muted'), isik=S.renk('paper');
+      let tel='';
+      for(let i=0;i<=240;i++) {
+        const u=i/240, aci=u*Math.PI*16;
+        tel += (i?'L':'M') + (sol+14+(uc-sol-28)*u+12*(Math.cos(aci)-1)).toFixed(1)+' '+(103-23*Math.sin(aci)).toFixed(1);
+      }
+      return gecis(S,'metal',['ink','line','paper','muted','ink'])
+        + S.cizgi([ [sol-18,103],[S.w-22,103] ],{renk:'line',kesik:true})
+        + yol(`M${sol-14} 60 h14 v86 h-14z`,boya('metal'),govde,2)
+        + yol(`M${sol} 103 h14 M${uc-14} 103 h14`,'none',govde,6)
+        + yol(tel,'none',govde,6)+yol(tel,'none',isik,1.3)
+        + yol(`M${uc-4} 87 h8 v32 h-8z`,boya('metal'),govde,1.5)
+        + S.cizgi([ [denge,48],[denge,182] ],{renk:'muted',kesik:true})
+        + S.t(denge,32,'Denge konumu',ortada)
+        + (x ? S.ok([ [uc,152],[denge,152] ],{renk:'clin',w:3}) : '')
+        + S.t(S.w/2,203,'Geri çağırıcı kuvvet   F = −kx',ortada);
     },
-    metin: ({ x }) => (x < 0 ? 'Sıkışan yay ucu sağa iter.' : x > 0 ? 'Uzayan yay ucu sola çeker.' : 'Denge boyunda yer değiştirme ve geri çağırıcı kuvvet sıfırdır.') + ' [[K6 s. 32–33]]',
+    metin: ({x}) => (x<0?'Sıkışan yay ucu sağa iter.':x>0?'Uzayan yay ucu sola çeker.':'Denge boyunda geri çağırıcı kuvvet sıfırdır.')+' [[K6 s. 32–33]]',
   });
 
+  function eritrosit(S,x,y,aci,uzun,kalin) {
+    return grup(`translate(${x} ${y}) rotate(${aci}) scale(${uzun} ${kalin})`,
+      yol('M-11 0 C-12 -8 10 -10 12 -2 C15 7 -5 12 -11 3Z',S.renk('crit'),S.renk('ink'),0.7)
+      + yol('M-6 1 C-5 -4 7 -5 7 -1 C5 4 -4 6 -6 1Z',S.renk('crit-soft'))
+      + yol('M-5 1 Q0 -2 5 -1','none',S.renk('crit'),1.4));
+  }
+
+  function damar(S,id,kapanma,hucreler) {
+    const c=S.w/2, kenar=c-12, omuz=kenar*0.68;
+    function sinir(yon) {
+      const y=107+yon*35, ic=107+yon*35*(1-kapanma);
+      return `M12 ${y} H${c-omuz} C${c-omuz*.42} ${y} ${c-omuz*.38} ${ic} ${c} ${ic} S${c+omuz*.42} ${y} ${c+omuz} ${y} H${S.w-12}`;
+    }
+    const ust=sinir(-1), alt=sinir(1);
+    // Simetrik alt konturu sağdan sola döndürerek kapalı lümen oluştur.
+    const ic=107+35*(1-kapanma);
+    const kapali=ust+` V142 H${c+omuz} C${c+omuz*.42} 142 ${c+omuz*.38} ${ic} ${c} ${ic} S${c-omuz*.42} 142 ${c-omuz} 142 H12Z`;
+    return gecis(S,id,['crit-soft','paper','crit-soft'])
+      + `<defs><clipPath id="fk02-${id}-ic"><path d="${kapali}"/></clipPath></defs>`
+      + yol(kapali,boya(id))
+      + `<g clip-path="${boya(id+'-ic')}">${hucreler}</g>`
+      + [ust,alt].map((d,i)=> {
+        const yon=i?1:-1;
+        return tasima(0,yon*4,yol(d,'none',S.renk('clin'),9))
+          + tasima(0,yon*5,yol(d,'none',S.renk('clin-soft'),3));
+      }).join('');
+  }
+
   VIZ.fk02_kan = el => SEKIL.sahne(el, {
-    ...boyut(170), baslik: 'Akımın eritrosit dizilimine etkisi',
-    secenek: secim('Akım', [['yavas','Yavaş akım'],['hizli','Hızlı akım']]),
-    ciz: (S, t, { secim }) => {
-      const hizli = secim === 'hizli', c = S.w/2;
-      let svg = S.kutu(c-145,40,290,85,{r:3, dolgu:'clin-soft', renk:'clin'})
-        + S.ok([[c-133,22],[c+133,22]],{renk:'muted'});
-      const yavas = [[-87,74],[-69,83],[-82,95],[-8,75],[9,83],[-5,97],[78,85],[94,74],[92,97]];
-      yavas.forEach(([dx,dy], i) => {
-        const x = c + (hizli ? ((i%3)-1)*88+(Math.floor(i/3)-1)*8 : dx);
-        const y = hizli ? 59+Math.floor(i/3)*23 : dy;
-        svg += `<ellipse cx="${x}" cy="${y}" rx="${hizli?25:12}" ry="${hizli?5:10}" fill="${S.renk('crit-soft')}" stroke="${S.renk('crit')}" stroke-width="2"/>`;
-      });
-      return svg + S.t(c,155,hizli ? 'Uzama ve hizalanma' : 'Kümelenme',ortada);
+    ...boyut(194), baslik:'Damar içinde eritrositlerin hareketi',hareket:true,
+    secenek:secim('Akım',[ ['yavas','Yavaş akım'],['hizli','Hızlı akım'] ]),
+    ciz(S,t,{secim}) {
+      const hizli=secim==='hizli', uzunluk=S.w+88;
+      let kan='';
+      for(let i=0;i<Math.ceil(uzunluk/66);i++) {
+        const x=(i*75+t*(hizli?59:16))%uzunluk-44;
+        if(hizli) {
+          for(let j=0;j<3;j++) kan+=eritrosit(S,x+j*19,86+j*20,-4,1.45,0.60);
+        } else {
+          for(let j=0;j<4;j++) kan+=eritrosit(S,x+j*6,99+(i%2)*15+j*1.5,-56,1,0.77);
+        }
+      }
+      return damar(S,'kan',0,kan)+S.ok([ [28,42],[S.w-30,42] ],{renk:'basic',w:2})
+        +S.t(S.w/2,181,hizli?'Akımla hizalanan eritrositler':'Eritrosit kümeleri',ortada);
     },
-    metin: ({ secim }) => (secim === 'yavas' ? 'Yavaş akımda eritrosit kümeleri komşu tabakaların birbirine göre kaymasını güçleştirir.' : 'Hızlı akımda eritrositler uzayıp dizilir, tabakalar arası direnç ve kanın viskozitesi azalır.') + ' [[K6 s. 34]]',
+    metin:({secim})=>(secim==='yavas'?'Eritrositler birbirinin üzerinden geçmeye çalışırken kümelenir ve kanı koyulaştırır.':'Hızlı akımda eritrositler uzayıp hizalanır ve viskozite azalır.')+' [[K6 s. 34]]',
   });
 
   VIZ.fk02_yuzey = el => SEKIL.sahne(el, {
-    ...boyut(205), baslik: 'Sıvıda molekülün çekildiği yönler',
-    secenek: secim('Molekülün yeri', [['ic','Sıvının içi'],['ust','Serbest yüzey']]),
-    ciz: (S, t, { secim }) => {
-      const c = S.w/2, ust = secim === 'ust', y = ust ? 56 : 117;
-      let s = S.kutu(c-145,56,290,141,{dolgu:'basic-soft',renk:'basic',r:0})
-        + S.t(c,30,'Su yüzeyi',ortada);
-      for (let i=0; i<8; i++) {
-        const dx=Math.cos(i*Math.PI/4), dy=Math.sin(i*Math.PI/4);
-        if (ust && dy < -0.01) continue;
-        s += S.daire(c+48*dx,y+48*dy,7,{renk:'basic',dolgu:'paper'})
-          + S.ok([[c+11*dx,y+11*dy],[c+36*dx,y+36*dy]],{renk:'basic'});
+    ...boyut(250), baslik:'Damla kesitinde bir su molekülüne etki eden çekimler',
+    secenek:secim('Molekül',[ ['ust','Yüzeyde'],['ic','İçeride'] ]),
+    ciz(S,t,{secim}) {
+      const ust=secim==='ust', x=S.w/2, y=ust?55:136;
+      function molekul(dx,dy,vurgu=false) {
+        return tasima(dx,dy,S.daire(-7,-6,4,{renk:'basic',dolgu:'paper'})
+          +S.daire(7,-6,4,{renk:'basic',dolgu:'paper'})
+          +S.daire(0,0,7,{renk:vurgu?'accent':'basic',dolgu:vurgu?'accent':'basic-soft'}));
       }
-      return s + S.daire(c,y,9,{dolgu:'accent',renk:'accent'});
+      let cevre='';
+      for(let i=0;i<8;i++) {
+        const a=i*Math.PI/4, dx=Math.cos(a), dy=Math.sin(a);
+        if(ust && dy < -0.01) continue;
+        const ky=y+dy*54+(ust && Math.abs(dy)<0.01 ? 13 : 0);
+        cevre+=molekul(x+dx*54,ky)
+          +S.ok([ [x+dx*13,y+dy*13],[x+dx*38,y+(ky-y)*0.70] ],{renk:'basic',w:2});
+      }
+      return gecis(S,'damla',['paper','basic-soft','line'],true)
+        +tasima(x,0,yol('M0 47 C55 47 101 86 101 135 C101 184 55 221 0 221 C-55 221 -101 184 -101 135 C-101 86 -55 47 0 47Z',boya('damla'),S.renk('basic'),2))
+        +cevre+molekul(x,y,true)
+        +(ust ? S.ok([ [x,y+12],[x,y+48] ],{renk:'accent',w:4}) : '')
+        +S.t(x,31,'Su damlası kesiti',ortada)
+        +S.t(x,241,ust?'Bileşke çekim içe doğru':'İçeride her yönde komşu çekimi',ortada);
     },
-    metin: ({ secim }) => (secim === 'ic' ? 'İçteki molekül her yönden komşularıyla çevrilidir.' : 'Yüzeydeki molekülün sıvı dışına doğru komşusu yoktur; kalan moleküllerin çekimi içeri yönelir.') + ' [[K6 s. 35–36]] [[K6 s. 41]]',
+    metin:({secim})=>(secim==='ust'?'Yüzeyde sıvı tarafındaki komşular molekülü içeri çeker. Yüzey gerilimi ise yüzeye paralel etkir.':'İçeride molekülün çevresinde her yönde çekim uygulayan su molekülleri vardır.')+' [[K6 s. 35–36]]',
   });
 
   const basinc = (rMm, T, katsayi) => katsayi*T/(rMm/1000);
@@ -134,55 +203,131 @@
   });
 
   VIZ.fk02_kapanma = el => SEKIL.sahne(el, {
-    ...boyut(185), baslik: 'Açık damar ve kritik kapanmada kan akımı',
-    secenek: secim('Damar durumu', [['acik','Damar açık'], ['kapali','Kritik kapanma']]),
-    ciz: (S, t, { secim }) => {
-      const c = S.w/2, acik = secim === 'acik';
-      const profil = [[-132,24],[-85,24],[-53,21],[-27,10],[0,0],[27,10],[53,21],[85,24],[132,24]];
-      const duvar = yon => profil.map(([x,y]) => [c+x, 96+yon*(acik ? 24 : y)]);
-      const ust = duvar(-1), alt = duvar(1);
-      let s = S.cizgi([...ust,...alt.slice().reverse()],{dolgu:'clin-soft',renk:'none'})
-        + S.cizgi(ust,{renk:'clin',w:4}) + S.cizgi(alt,{renk:'clin',w:4});
-      if (acik) s += S.ok([[c-88,96],[c+88,96]],{renk:'accent',w:3});
-      else s += S.ok([[c,42],[c,85]],{renk:'accent'}) + S.ok([[c,150],[c,107]],{renk:'accent'});
-      return s + S.t(c,25,acik ? 'Lümen açık' : 'Dıştan bası',ortada)
-        + S.t(c,175,acik ? 'Kan damardan geçer' : 'Akım durur',ortada);
+    ...boyut(215),baslik:'Basınç altındaki damarın boyuna kesiti',hareket:true,
+    secenek:secim('Damar durumu',[ ['acik','Açık lümen'],['kapali','Kritik kapanma'] ]),
+    ciz(S,t,{secim}) {
+      const kapali=secim==='kapali', c=S.w/2;
+      let kan='';
+      for(let i=0;i<Math.ceil(S.w/43)+1;i++){
+        const x=(i*43+(kapali?0:t*47))%(S.w+40)-20;
+        if(!kapali || Math.abs(x-c)>S.w*0.18) kan+=eritrosit(S,x,106+Math.sin(i*2)*13,-13,0.95,0.73);
+      }
+      return damar(S,'damar',kapali?1:0,kan)
+        +(kapali ? S.ok([ [c,45],[c,94] ],{renk:'accent',w:4})+S.ok([ [c,168],[c,121] ],{renk:'accent',w:4})
+          : S.ok([ [c-52,45],[c+52,45] ],{renk:'basic',w:3}))
+        +S.t(c,26,kapali?'Dış bası':'Akım yönü',ortada)
+        +S.t(c,201,kapali?'Duvarlar temas eder · akım durur':'Lümen boyunca geçiş açık',ortada);
     },
-    metin: ({ secim }) => (secim === 'acik' ? 'Açık lümen boyunca kanın izleyebileceği yolu takip edin.' : 'Kritik kapanma basıncında damar tamamen çöker ve bu damardaki kan akımı durur.') + ' [[K6 s. 36–37]]',
+    metin:({secim})=>(secim==='kapali'?'Damar dışındaki basınç iç basıncı aşar. Duvarlar tam kapandığında kan geçişi durur.':'Eritrositler açık lümenden geçer.')+' [[K6 s. 36–37]]',
   });
 
   VIZ.fk02_alveol = el => SEKIL.sahne(el, {
-    ...boyut(235), baslik: 'İki alveolde eşit gerilim veya eşit basınç',
-    secenek: secim('Surfaktan', [['yok','Surfaktan yok'],['var','Surfaktan var']]),
-    ciz: (S, t, { secim }) => {
-      const c = S.w/2, k = c-79, b = c+79, surf = secim === 'var';
-      let s = S.cizgi([[k,102],[k,52],[b,52],[b,102]], {renk:'basic',w:5})
-        + S.daire(k,126,27,{renk:'basic',dolgu:'basic-soft',w:3})
-        + S.daire(b,151,54,{renk:'basic',dolgu:'basic-soft',w:3})
-        + S.t(k,131,surf?'1':'15',ortada)
-        + S.t(b,156,surf?'1':'7,5',ortada)
-        + S.t(k,185,'0,005 mm',ortada) + S.t(b,226,'0,01 mm',ortada);
-      if (!surf) s += S.ok([[c-32,52],[c+32,52]],{renk:'accent',w:4});
-      return s + S.t(c,28,surf ? 'Basınçlar eşit (mmHg)' : 'Hava büyük keseye gider',ortada);
+    ...boyut(260), baslik:'Bağlantılı iki alveolde şişirme basınçları',hareket:true,
+    secenek:secim('Surfaktan',[ ['yok','Surfaktan yok'],['var','Surfaktan var'] ]),
+    ciz(S,t,{secim}) {
+      const varMi=secim==='var', c=S.w/2, ara=S.dar?85:128, r=32;
+      let svg=gecis(S,'kese',['paper','basic-soft','clin-soft'],true);
+      const hava=`M${c-ara} 128 V81 Q${c-ara} 64 ${c-ara+18} 64 H${c+ara-18} Q${c+ara} 64 ${c+ara} 81 V112`;
+      svg+=yol(hava,'none',S.renk('clin'),18)+yol(hava,'none',S.renk('basic-soft'),13);
+      for(const [x,rad,etiket,olcu] of [ [c-ara,r,varMi?'1':'15','0,005 mm'],[c+ara,2*r,varMi?'1':'7,5','0,01 mm'] ]) {
+        const d=`M-7 ${-rad-9} Q-6 ${-rad+1} -13 ${-rad+3} A${rad} ${rad} 0 1 0 13 ${-rad+3} Q6 ${-rad+1} 7 ${-rad-9}`;
+        svg+=tasima(x,154,yol(d,boya('kese'),S.renk('clin'),3));
+        if(varMi) for(let i=0;i<(rad===r?14:19);i++){
+          const a=0.08*Math.PI+i*(0.84*Math.PI/(rad===r?13:18));
+          svg+=S.daire(x+(rad-5)*Math.cos(a),155+(rad-5)*Math.sin(a),2.4,{dolgu:'basic',renk:'basic'});
+        }
+        svg+=S.t(x,159,etiket,ortada)+S.t(x,245,'r = '+olcu,ortada);
+      }
+      if(!varMi) svg+=S.akis([ [c-ara,113],[c-ara,65],[c+ara,65],[c+ara,84] ],t,{n:5,hiz:0.28,r:3,renk:'accent'})
+        + S.ok([ [c-23,64],[c+23,64] ],{renk:'accent',w:2});
+      return svg+S.t(c,29,'Şişirme basıncı (mmHg)',ortada);
     },
-    metin: ({ secim }) => (secim === 'var' ? 'Yüzey gerilimleri farklıdır ve şişirme basınçları her iki kesede yaklaşık 1 mmHg olur.' : 'Yüzey gerilimleri eşittir: küçük kesedeki yaklaşık 15 mmHg ile büyük kesedeki 7,5 mmHg arasındaki fark havayı büyük keseye yöneltir.') + ' [[K6 s. 38–39]]',
+    metin:({secim})=>(secim==='var'?'Küçük kesede surfaktan daha yoğundur. İki kesenin şişirme basıncı yaklaşık 1 mmHg olur.':'Eşit yüzey geriliminde basınç küçük kesede yaklaşık 15, büyük kesede 7,5 mmHg olur. Hava büyük keseye yönelir.')+' [[K6 s. 38–39]]',
+  });
+
+  const labParam=[
+    {id:'r',ad:'Sol kesenin yarıçapı',min:0.05,max:0.10,adim:0.001,deger:0.05,birim:'mm'},
+    {id:'T',ad:'Sol kesenin yüzey gerilimi',min:0.01,max:0.02,adim:0.001,deger:0.02,birim:'N/m'},
+  ];
+  const solBasinc=p=>basinc(p.r,p.T,2);
+  function labOkuma(p) {
+    const sol=solBasinc(p), sag=basinc(0.10,0.02,2);
+    const akis=Math.abs(sol-sag)<0.00001?'Basınçlar eşit, net akım yok.':sol>sag?'Hava soldan sağa yönelir.':'Hava sağdan sola yönelir.';
+    return `Sol kese ${sayi(sol)} Pa, sağ kese ${sag} Pa. ${akis} Sağ kesede r = 0,10 mm ve T = 0,02 N/m sabittir. [[K6 s. 39–40]]`;
+  }
+
+  VIZ.fk02_laplace3b = el => SEKIL.uc(el, {
+    baslik:'Bağlı iki kesede Laplace basıncı',param:labParam,
+    gorus:{target:[0,0.41,0],dist:2.12,theta:0.15,phi:1.32,groundR:1.22,fitAspect:1.65},
+    kur(K,G,A) {
+      const {THREE,std,put,cylG,glass}=K;
+      const h=0.39, x=0.41, rMax=0.25;
+      const kopru=put(G,new THREE.Mesh(cylG(0.033,0.033,2*x,32,true),glass(0xaed9df,0.36)),0,h,0,0,0,Math.PI/2);
+      const kabuk=std(0xd07868,0.27,0,{transparent:true,opacity:0.82,side:THREE.DoubleSide});
+      // Meridyeni döndürerek küresel gövdeyi kısa bir açık boyuna bağla.
+      const profil=[];
+      for(let i=0;i<=32;i++){
+        const aci=Math.PI*i/36;
+        profil.push(new THREE.Vector2(Math.sin(aci),-Math.cos(aci)));
+      }
+      profil.push(new THREE.Vector2(0.20,1.02),new THREE.Vector2(0.14,1.12),new THREE.Vector2(0.14,1.20));
+      const kese=new THREE.LatheGeometry(profil,56);
+      const sol=put(G,new THREE.Mesh(kese,kabuk),-x,h,0,0,0,-Math.PI/2);
+      const sag=put(G,new THREE.Mesh(kese,kabuk),x,h,0,0,0,Math.PI/2);
+      sag.scale.setScalar(rMax);
+      const yolcu=new THREE.SphereGeometry(0.014,16,12), mavi=std(0x176ba4,0.28);
+      const hava=Array.from({length:7},()=>put(G,new THREE.Mesh(yolcu,mavi),0,h,0));
+      const solEt=A.etiket('',[-x,0.77,0]), sagEt=A.etiket('400 Pa',[x,0.77,0]);
+      return {upd(dt,t,p) {
+        const rSol=rMax*p.r/0.1, fark=solBasinc(p)-400;
+        sol.scale.setScalar(rSol);
+        solEt.pos.y=h+rSol+0.055; sagEt.pos.y=h+rMax+0.055;
+        solEt.el.textContent=sayi(solBasinc(p))+' Pa';
+        const solUc=-x+rSol*1.12, sagUc=x-rMax*1.12;
+        kopru.scale.y=(sagUc-solUc)/(2*x);
+        kopru.position.x=(solUc+sagUc)/2;
+        hava.forEach((m,i)=>{
+          const u=(t*0.35+i/hava.length)%1;
+          m.visible=Math.abs(fark)>0.00001;
+          m.position.x=solUc+(sagUc-solUc)*(fark>0?u:1-u);
+        });
+      }};
+    },
+    metin:labOkuma,
+    yedek(kutu) {
+      function goster(){
+        const p=Object.fromEntries([...el.querySelectorAll('input[data-k]')].map(e=>[e.dataset.k,+e.value]));
+        const S=SEKIL.yardim(true), r=52*p.r/0.1, fark=solBasinc(p)-400;
+        const sekil=S.cizgi([ [89,100],[266,100] ],{renk:'basic',w:9})
+          +S.daire(89,100,r,{renk:'clin',dolgu:'clin-soft',w:3})
+          +S.daire(266,100,52,{renk:'clin',dolgu:'clin-soft',w:3})
+          +(Math.abs(fark)<0.00001?'':S.ok(fark>0?[ [154,100],[199,100] ]:[ [199,100],[154,100] ],{renk:'ink',w:3}))
+          +S.t(89,183,sayi(solBasinc(p))+' Pa',ortada)+S.t(266,183,'400 Pa',ortada);
+        kutu.innerHTML=`<svg viewBox="0 0 360 210" class="sk-svg" role="img" aria-label="İki kesede basınç dengesi">${sekil}</svg>`;
+      }
+      el.querySelector('.sk-oyn')?.remove();
+      el.addEventListener('input',goster);
+      goster();
+    },
   });
 
   VIZ.fk02_meniskus = el => SEKIL.sahne(el, {
-    ...boyut(179), baslik: 'Menisküsün cam duvarla ilişkisi',
-    secenek: secim('Yüzey biçimi', [['su','Su'],['civa','Cıva'],['duz','Düz yüzey']]),
-    ciz: (S, t, { secim }) => {
-      const c = S.w/2, kenar = secim==='su' ? 60 : secim==='civa' ? 85 : 74;
-      const orta = secim==='su' ? 85 : secim==='civa' ? 60 : 74;
-      const yuzey = `M${c-90} ${kenar} Q${c-82} ${orta} ${c-56} ${orta} H${c+56} Q${c+82} ${orta} ${c+90} ${kenar}`;
-      return `<path d="${yuzey} V148 H${c-90} Z" fill="${S.renk('basic-soft')}"/><path d="${yuzey}" fill="none" stroke="${S.renk('accent')}" stroke-width="3"/>`
-        + S.cizgi([[c-91,32],[c-91,149],[c+91,149],[c+91,32]],{renk:'muted',w:4})
-        + S.t(c,123,secim==='su' ? 'İçbükey' : secim==='civa' ? 'Dışbükey' : 'Düz',ortada);
+    ...boyut(243),baslik:'Cam tüpün boyuna kesitinde temas çizgisi ve menisküs',
+    secenek:secim('Sıvı',[ ['su','Su'],['civa','Cıva'],['duz','Düz yüzey'] ]),
+    ciz(S,t,{secim}) {
+      const c=S.w/2, su=secim==='su',duz=secim==='duz',sol=c-79,sag=c+79;
+      const kenar=duz?97:su?68:120, orta=duz?97:su?116:72;
+      const yuzey=`M${sol} ${kenar} C${sol+9} ${orta} ${sag-9} ${orta} ${sag} ${kenar}`;
+      const cam=S.renk('muted'), sivirenk=secim==='civa'?'ink':'basic';
+      return gecis(S,'sivi',secim==='civa'?['muted','paper','muted','ink']:['basic-soft','paper','basic-soft','basic'])
+        + yol(`M${sol-7} 39 V183 Q${sol-7} 198 ${sol+10} 198 H${sag-10} Q${sag+7} 198 ${sag+7} 183 V39 h-7 V181 Q${sag} 190 ${sag-10} 190 H${sol+10} Q${sol} 190 ${sol} 181 V39Z`,S.renk('line'),cam,1.4)
+        + yol(yuzey+` V181 Q${sag} 190 ${sag-10} 190 H${sol+10} Q${sol} 190 ${sol} 181 Z`,boya('sivi'))
+        + yol(yuzey,'none',S.renk(sivirenk),3)
+        + S.cizgi([ [sag,kenar],[sag+19,kenar],[sag+19,34] ],{renk:'accent',w:1.4})
+        + S.daire(sag,kenar,3.6,{renk:'accent',dolgu:'accent'})
+        + S.t(sag+19,24,'Temas çizgisi',{a:'end',c:'b'})
+        + S.t(c,226,duz?'Düz yüzey':su?'İçbükey menisküs':'Dışbükey menisküs',ortada);
     },
-    metin: ({ secim }) => ({
-      su:'Cama çekim baskındır, su cam duvar boyunca yükselir.',
-      civa:'Cıva atomlarının birbirini çekmesi baskındır, sıvı yüzeyi ortada daha yüksektir.',
-      duz:'Sıvının serbest yüzeyi içbükey ve dışbükey biçimlerin yanı sıra düz de olabilir.',
-    }[secim]) + ' [[K6 s. 40–41]]',
+    metin:({secim})=>({su:'Su cama tutunur. Sıvının kenarı merkezinden yüksekte kalır.',civa:'Cıvanın kendi atomları arasındaki çekim baskındır. Merkez, camla temas çizgisinden yüksektir.',duz:'Düz menisküste merkez ve camla temas çizgisi aynı seviyededir.'}[secim])+' [[K6 s. 40–41]]',
   });
 })();

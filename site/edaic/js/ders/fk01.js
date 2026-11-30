@@ -2,43 +2,60 @@
   'use strict';
   const VIZ = window.VIZ;
   const orta = { a: 'middle', c: 'b' };
-  const boyut = { vb: [420, 220], vbDar: [360, 220] };
   const sec = (ad, adlar) => ({ id: 'kip', ad, liste: adlar.map(ad => ({ d: ad, ad })) });
-  function tane(S, x, y, isaret, renk, r = 12) {
-    return S.daire(x, y, r, { renk, dolgu: renk + '-soft' }) + S.t(x, y + 5, isaret, orta);
+  const boyut = { vb: [520, 215], vbDar: [360, 215] };
+
+  function kure(S, x, y, r, renk, simge = '') {
+    return S.daire(x, y, r, { dolgu: renk + '-soft', renk, w: 2 })
+      + `<path d="M${x-r*.73} ${y-r*.12} Q${x-r*.66} ${y-r*.67} ${x-r*.12} ${y-r*.74}" fill="none" stroke="${S.renk(renk)}" opacity=".55" stroke-width="2" stroke-linecap="round"/>`
+      + (simge ? S.t(x, y + 5, simge, orta) : '');
   }
 
   VIZ.fk01_atom = el => SEKIL.sahne(el, {
-    ...boyut, baslik: 'Helyum çekirdeğinde ne değişir?',
+    ...boyut, baslik: 'Rutherford modelinde helyum izotopları', hareket: true,
     param: [{ id: 'n', ad: 'Nötron sayısı', min: 1, max: 2, adim: 1, deger: 2 }],
     ciz(S, t, { n }) {
-      const x = S.w / 2;
-      let s = S.daire(x, 100, 74, { renk: 'line' });
-      s += tane(S, x - 11, 87, '+', 'clin') + tane(S, x + 11, 110, '+', 'clin');
-      s += tane(S, x + 12, 86, '0', 'basic');
-      if (n === 2) s += tane(S, x - 12, 111, '0', 'basic');
-      return s + tane(S, x - 74, 100, '−', 'accent') + tane(S, x + 74, 100, '−', 'accent')
-        + S.t(x, 201, 'He-' + (2 + n) + '     Z = 2     A = ' + (2 + n), orta);
+      const x = S.w * .26, y = 101, buyuk = S.w * .76;
+      let s = S.cizgi([ [x+9,y-5], [buyuk-38,59] ], { renk: 'muted', kesik: true, w: 1 })
+        + S.cizgi([ [x+9,y+5], [buyuk-38,143] ], { renk: 'muted', kesik: true, w: 1 });
+      for (const egim of [-36, 36]) {
+        const aci = t * .85 + (egim < 0 ? 0 : Math.PI);
+        s += `<g transform="translate(${x} ${y}) rotate(${egim})"><ellipse rx="76" ry="37" fill="none" stroke="${S.renk('basic')}" opacity=".7"/>`;
+        const ex = 76*Math.cos(aci), ey = 37*Math.sin(aci);
+        s += `<g transform="translate(${ex} ${ey}) rotate(${-egim})">${kure(S,0,0,10,'accent','−')}</g></g>`;
+      }
+      s += kure(S,x,y,8,'clin') + S.daire(buyuk,y,60,{renk:'line',dolgu:'bg'})
+        + kure(S,buyuk-13,y-16,19,'clin','+') + kure(S,buyuk+15,y-14,18,'basic','0')
+        + (n === 2 ? kure(S,buyuk-15,y+14,18,'basic','0') : '')
+        + kure(S,buyuk+10,y+14,19,'clin','+');
+      return s + S.t(x,188,'Helyum-' + (2+n),orta) + S.t(buyuk,188,'Çekirdek',orta);
     },
-    metin: ({ n }) => 'İki proton ve ' + (n === 1 ? 'bir nötron He-3' : 'iki nötron He-4') + ' çekirdeğini oluşturur. [[K6 s. 20]]',
+    metin: ({ n }) => `İki proton atom numarasını belirler (Z = 2). ${n === 1 ? 'Bir nötronla kütle numarası 3' : 'İki nötronla kütle numarası 4'} olur. [[K6 s. 19–20]]`,
   });
 
   VIZ.fk01_bag = el => SEKIL.sahne(el, {
-    ...boyut, baslik: 'Paylaşım ve aktarım', secenek: sec('Bağ', ['Kovalent', 'İyonik']),
-    ciz(S, t, { kip }) {
-      const x = S.w / 2, ortak = kip === 'Kovalent';
-      let s = tane(S, x - 83, 99, ortak ? '+' : 'Na⁺', 'clin', 31)
-        + tane(S, x + 83, 99, ortak ? '+' : 'Cl⁻', 'basic', 31);
-      if (ortak) {
-        s += S.daire(x, 99, 19, { renk: 'accent', dolgu: 'accent-soft' })
-          + S.t(x, 104, 'e⁻', orta)
-          + S.ok([[x - 21,99],[x - 48,99]], { renk: 'accent' })
-          + S.ok([[x + 21,99],[x + 48,99]], { renk: 'accent' });
-      } else {
-        s += S.ok([[x - 72,60],[x - 42,40],[x + 42,40],[x + 72,60]], { renk: 'accent' })
-          + S.t(x, 31, 'e⁻ aktarımı', orta);
+    ...boyut, baslik: 'Elektron paylaşımı ve aktarımı', hareket: true, sure: 8,
+    secenek: sec('Bağ', ['Kovalent', 'İyonik']),
+    ciz(S,t,{kip}) {
+      const x = S.w/2, y = 105, ortak = kip === 'Kovalent';
+      const a = x - (ortak ? 42 : 80), b = 2*x-a;
+      const u = S.clamp((t-1)/3,0,1);
+      let s = `<defs><radialGradient id="fk01-bulut"><stop stop-color="${S.renk('basic')}" stop-opacity=".55"/><stop offset=".65" stop-color="${S.renk('basic')}" stop-opacity=".22"/><stop offset="1" stop-color="${S.renk('basic')}" stop-opacity="0"/></radialGradient></defs>`;
+      for (const merkez of (ortak ? [x] : [a,b])) {
+        s += `<ellipse cx="${merkez}" cy="${y}" rx="${ortak ? 94 : 65}" ry="53" fill="url(#fk01-bulut)"/>`;
       }
-      return s + S.t(x, 175, ortak ? 'İki çekirdeğin çektiği elektron' : 'Aktarım sonrası karşıt yüklü iyonlar', orta);
+      if (ortak) {
+        s += kure(S,a,y,16,'clin','+') + kure(S,b,y,16,'clin','+');
+        for (const faz of [0,Math.PI]) {
+          s += kure(S,x+20*Math.cos(t+faz),y+16*Math.sin(t+faz),9,'accent','−');
+        }
+        return s + S.t(x,189,'Ortak elektron bulutu',orta);
+      }
+      s += S.ok([ [a+20,y-9], [x,y-28], [b-26,y-10] ],{renk:'muted',kesik:true})
+        + kure(S,a,y,24,'clin',u > 0 ? 'Na⁺' : 'Na')
+        + kure(S,b,y,24,'basic',u >= 1 ? 'Cl⁻' : 'Cl')
+        + kure(S,S.lerp(a-32,b+32,u),y-25-28*Math.sin(u*Math.PI),9,'accent','−');
+      return s + S.t(x,189,u >= 1 ? 'Karşıt yüklü iyonlar' : 'Dış kabuk elektronu',orta);
     },
     metin: ({ kip }) => kip === 'Kovalent' ? 'Ortak elektron bulutunu iki çekirdek birden çeker. [[K6 s. 21]]' : 'Elektronu veren sodyum katyon, alan klor anyon olur. [[K6 s. 21]]',
   });
@@ -47,29 +64,48 @@
     Katı: 'Yakın ve düzenli tanecikler denge konumları çevresinde titreşir. [[K6 s. 22]]',
     Sıvı: 'Yakın tanecikler birbirlerinin yanından kayarak yer değiştirir. [[K6 s. 22]]',
     Gaz: 'Birbirinden uzak moleküller bağımsız hareket eder ve rastgele çarpışır. [[K6 s. 22]]',
-    Plazma: 'Çok yüksek sıcaklıkta atomlardan elektronlar ayrılır ve gaz benzeri ortamda serbest yükler bulunur. [[K6 s. 25]]',
+    Plazma: 'Çok yüksek sıcaklıkta ayrılan elektronlar ve pozitif yükler bir arada hareket eder. [[K6 s. 25]]',
   };
   VIZ.fk01_hal = el => SEKIL.sahne(el, {
-    ...boyut, baslik: 'Taneciklerin aralığı, düzeni ve hareketi', hareket: true,
+    ...boyut, baslik: 'Maddenin görünümü ve tanecik hareketi', hareket: true,
     secenek: sec('Madde hâli', Object.keys(haller)), metin: p => haller[p.kip],
-    ciz(S, t, { kip }) {
-      let s = S.kutu(10, 12, S.w - 20, 190, { renk: 'line' });
-      for (let i = 0; i < 12; i++) {
-        const sutun = i % 4, sira = Math.floor(i / 4);
-        let x, y;
-        if (kip === 'Katı' || kip === 'Sıvı') {
-          const sivi = kip === 'Sıvı';
-          x = S.w / 2 + (sutun - 1.5) * 25 + Math.sin(t * 2 + (sivi ? sira : i)) * (sivi ? 13 : 1.6);
-          y = 105 + (sira - 1) * 26 + Math.cos(t + i) * (sivi ? 5 : 1.6);
-        } else {
-          const sek = a => 1 - Math.abs((a % 2) - 1);
-          x = 29 + sek(i * 0.53 + t * (0.09 + i * 0.003)) * (S.w - 58);
-          y = 31 + sek(i * 0.79 + t * (0.12 + (i % 3) * 0.014)) * 150;
-        }
-        s += kip === 'Plazma' ? tane(S, x, y, i % 2 ? '−' : '+', i % 2 ? 'basic' : 'clin', 10)
-          : S.daire(x, y, 9, { renk: 'basic', dolgu: 'basic-soft' });
+    ciz(S,t,{kip}) {
+      const x = S.w*.23, lens = S.w*.73, kati = kip === 'Katı', sivi = kip === 'Sıvı', plazma = kip === 'Plazma';
+      const renk = S.renk(plazma ? 'clin' : 'basic');
+      let s = `<g transform="translate(${x} 0)"><path d="M-50 49 H-41 V147 Q-41 156 -31 156 H31 Q41 156 41 147 V49 H49" stroke="${S.renk('muted')}" stroke-width="3" fill="none"/>`;
+      if (kati) {
+        s += `<path d="M-28 112 l17 -11 41 7 v37 l-15 9 -43 -7Z" fill="${S.renk('basic-soft')}" stroke="${renk}"/><path d="M-28 112 l42 7 16 -11 M14 119 v35" fill="none" stroke="${renk}"/>`;
+      } else {
+        const yuzey = sivi ? 115 : 53;
+        s += `<path d="M-39 ${yuzey} q39 5 78 0 V146 Q39 154 31 154 H-31 Q-39 154 -39 146Z" fill="${renk}" fill-opacity="${sivi ? .3 : .10}"/>`;
       }
-      return s;
+      s += '</g>' + S.cizgi([ [x+19,129],[lens-55,56] ],{renk:'muted',kesik:true,w:1})
+        + S.cizgi([ [x+19,135],[lens-55,151] ],{renk:'muted',kesik:true,w:1})
+        + S.daire(lens,104,73,{renk:'basic',dolgu:'bg'});
+      for (let i=0;i<16;i++) {
+        let dx,dy;
+        if (sivi) {
+          // İç ve dış tanecik grupları birbirlerinin yanından kayar.
+          const ic = i < 5, adet = ic ? 5 : 11;
+          const aci = 2*Math.PI*i/adet + t*(ic ? .42 : -.26);
+          const yaricap = (ic ? 17 : 37) + 2*Math.sin(t+i);
+          dx = yaricap*Math.cos(aci);
+          dy = yaricap*Math.sin(aci)*.88;
+        } else if (kati) {
+          dx = (i%4-1.5)*21 + Math.sin(t*5+i);
+          dy = (Math.floor(i/4)-1.5)*20 + Math.cos(t*5+i);
+        } else {
+          // Her tanecik dairesel örnek alanını farklı bir kiriş boyunca geçer.
+          const aci = i*2.4, uzaklik = 50*Math.sin(i*9.3);
+          const sinir = Math.sqrt(58*58-uzaklik*uzaklik);
+          const yol = (2*Math.abs((t*(.22+i*.009)+i*.61)%2-1)-1)*sinir;
+          dx = yol*Math.cos(aci)-uzaklik*Math.sin(aci);
+          dy = yol*Math.sin(aci)+uzaklik*Math.cos(aci);
+        }
+        if (!kati && !sivi && !plazma && i%2) continue;
+        s += kure(S,lens+dx,104+dy,plazma ? 8 : kati || sivi ? 9 : 6,plazma && i%2 ? 'clin' : 'basic',plazma ? (i%2 ? '+' : '−') : '');
+      }
+      return s + S.t(x,200,kip,orta) + S.t(lens,200,'Tanecik görünümü',orta);
     },
   });
 
@@ -84,37 +120,64 @@
     okuma: ({ dt }) => '1 g su için ΔT = ' + dt.toLocaleString('tr-TR') + ' °C ve Q = ' + enerji(dt).toLocaleString('tr-TR', { maximumFractionDigits: 4 }) + ' J. [[K6 s. 23]]',
   });
 
-  const evre = ['Katı ısınır', 'Erime', 'Sıvı ısınır', 'Buharlaşma'];
-  VIZ.fk01_plato = el => SEKIL.sahne(el, {
-    ...boyut, baslik: 'Parafinin ısıtılması', secenek: sec('Evre', evre),
-    ciz(S, t, { kip }) {
-      const nokta = [[0,172],[0.24,104],[0.51,104],[0.72,47],[1,47]].map(([u,y]) => [54 + u * (S.w - 77), y]);
-      const i = evre.indexOf(kip);
-      return S.ok([[38,181],[38,29]]) + S.ok([[38,181],[S.w - 12,181]])
-        + S.t(38, 20, 'Sıcaklık') + S.t(S.w / 2, 210, 'Eklenen ısı', orta)
-        + S.cizgi(nokta, { renk: 'muted' }) + S.cizgi(nokta.slice(i, i + 2), { renk: 'accent', w: 6 })
-        + S.t(nokta[1][0], 89, '≈59 °C', orta);
+  const evreler = {
+    'Katı ısınır': 'Oda sıcaklığındaki parafin ısı aldıkça erime noktasına yaklaşır. [[K6 s. 23]]',
+    'Erime': 'Yaklaşık 59 °C’de eklenen ısı katı parafini eritir. Son katı parça eriyene kadar sıcaklık sabit kalır. [[K6 s. 23]]',
+    'Sıvı ısınır': 'Erime tamamlandığında eklenen ısı sıvının sıcaklığını yükseltir. [[K6 s. 23]]',
+    'Buharlaşma': 'Sıvı parafin buhara dönüşürken ısı almayı sürdürür ve sıcaklığı sabit kalır. [[K6 s. 23]]',
+  };
+  const sinirlar = [0, .25, .5, .75, 1];
+  function sicaklik(u) {
+    if (u < .25) return .08 + 1.28*u;
+    if (u < .5) return .4;
+    return .4 + Math.min(u-.5,.25)*1.68;
+  }
+  VIZ.fk01_plato = el => SEKIL.grafik(el, {
+    vb: [540,285], vbDar: [360,265], baslik: 'Parafinde ısınma ve hâl değişimi',
+    x: { min: 0, max: 1, ad: 'Eklenen ısı (şematik)' },
+    y: { min: 0, max: 1, ad: 'Sıcaklık (°C)' },
+    secenek: sec('Evre',Object.keys(evreler)),
+    egriler: [{ f: sicaklik, renk: 'muted' }],
+    ek(S,{kip},X,Y) {
+      const i = Object.keys(evreler).indexOf(kip), a = sinirlar[i], b = sinirlar[i+1];
+      const secili = [ [X(a),Y(sicaklik(a))], [X(b),Y(sicaklik(b))] ];
+      return S.cizgi([ [X(0),Y(.4)], [X(.25),Y(.4)] ],{renk:'muted',kesik:true,w:1})
+        + S.cizgi(secili,{renk:'accent',w:5})
+        + S.daire(...secili[0],4,{renk:'accent',dolgu:'paper'})
+        + S.daire(...secili[1],4,{renk:'accent',dolgu:'accent'})
+        + S.t(X(.375),Y(.4)-12,'≈59 °C',orta)
+        + S.t(X(.375),Y(.4)+25,'Erime',orta)
+        + S.t(X(.99),Y(.82)-12,'Buharlaşma',{a:'end',c:'b'});
     },
-    metin: ({ kip }) => ({
-      'Katı ısınır': 'Oda sıcaklığındaki parafin ısı aldıkça erime noktasına yaklaşır. [[K6 s. 23]]',
-      'Erime': 'Erime tamamlanana kadar alınan enerji bağları çözmek için kullanılır. [[K6 s. 23]]',
-      'Sıvı ısınır': 'Son katı parça da eridikten sonra sıcaklık yeniden artar. [[K6 s. 23]]',
-      'Buharlaşma': 'Fırın yeterince sıcaksa parafin buharlaşır ve faz değişimi boyunca sıcaklık sabit kalır. [[K6 s. 23]]',
-    })[kip],
+    okuma: ({kip}) => evreler[kip],
   });
 
   VIZ.fk01_faz = el => SEKIL.sahne(el, {
-    vb: [420, 275], vbDar: [360, 275], baslik: 'Suyun basınç–sıcaklık diyagramı',
+    vb: [500,275], vbDar: [360,275], baslik: 'Suyun basınç–sıcaklık diyagramı',
     secenek: sec('Sınır', ['Üçlü nokta', 'Erime çizgisi', 'Kritik nokta']),
-    ciz(S, t, { kip }) {
-      const u = [128,174], k = [S.w - 55,58], erime = [[109,43],u];
-      const etkin = (ad) => kip === ad ? 'accent' : 'muted';
-      return S.ok([[30,225],[30,32]]) + S.ok([[30,225],[S.w - 13,225]]) + S.t(30,22,'Basınç')
-        + S.t(S.w/2,258,'Sıcaklık',orta)
-        + S.cizgi([[47,213],[82,201],u], { renk:'muted' }) + S.cizgi(erime, { renk: etkin('Erime çizgisi'), w: 3 })
-        + S.cizgi([u,[173,160],[218,136],[k[0]-28,96],k], { renk:'muted' })
-        + S.daire(...u, 6, { dolgu: etkin('Üçlü nokta') }) + S.daire(...k, 6, { dolgu: etkin('Kritik nokta') })
-        + S.t(74,139,'Katı',orta) + S.t(181,104,'Sıvı',orta) + S.t(242,196,'Gaz',orta);
+    ciz(S,t,{kip}) {
+      const x = S.w*.35, kritik = S.w-26, sag = kritik;
+      const katiGaz = `M42 215 Q${x-35} 201 ${x} 164`;
+      const siviGaz = `Q${kritik-53} 132 ${kritik} 47`;
+      const erime = `M${x} 164 L${x-23} 36`;
+      function bolge(d,renk) {
+        return `<path d="${d}Z" fill="${S.renk(renk)}" fill-opacity=".16"/>`;
+      }
+      function sinir(d,renk,w) {
+        return `<path d="${d}" fill="none" stroke="${S.renk(renk)}" stroke-width="${w}"/>`;
+      }
+      return bolge(katiGaz+` L${x-23} 36 H42`,'basic')
+        + bolge(`M${x} 164 ${siviGaz} V36 H${x-23}`,'clin')
+        + bolge(katiGaz+` ${siviGaz} V215`,'warn')
+        + sinir(katiGaz+' '+siviGaz,'muted',2)
+        + sinir(erime,kip === 'Erime çizgisi' ? 'accent' : 'muted',3)
+        + S.ok([ [42,220],[42,30] ]) + S.ok([ [42,220],[sag+6,220] ])
+        + S.t(42,23,'Basınç (bar)') + S.t(S.w/2,257,'Sıcaklık (°C)',orta)
+        + S.t((42+x-23)/2,119,'Katı',orta) + S.t((kritik+x)/2-9,89,'Sıvı',orta)
+        + S.t(kritik-32,191,'Gaz',orta)
+        + S.daire(x,164,kip === 'Üçlü nokta' ? 7 : 4,{renk:'paper',dolgu:kip === 'Üçlü nokta' ? 'accent' : 'muted'})
+        + S.daire(kritik,47,kip === 'Kritik nokta' ? 7 : 4,{renk:'paper',dolgu:kip === 'Kritik nokta' ? 'accent' : 'muted'})
+        + (kip === 'Kritik nokta' ? S.t(kritik+8,24,'374 °C · 218 bar',{a:'end',c:'b'}) : '');
     },
     metin: ({ kip }) => ({
       'Üçlü nokta': 'Üç sınırın kesiştiği noktada buz, su ve buhar dengededir. [[K6 s. 25–27]]',

@@ -6,3 +6,4 @@
   [id^="fk04b-"] .sk-cz-p text { font-size: 40px !important; }
   [id^="fk04b-"] .sk-cz-p circle { r: 32px; }
 }
+[id^="fk04b-"] .sk-cz-p text { fill: var(--paper); }

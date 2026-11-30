@@ -62,7 +62,7 @@ ${sekil('atom','Bir nötron eksilirse ne değişir?', 'Şemada + protonu, 0 nöt
 <section class="wrap blk ders-sec" id="fk01-bag">
 <h2>Elektron paylaşılırsa veya aktarılırsa</h2>
 <p class="intro">Kimyasal bağ, atomları bir arada tutan ve iki ya da daha fazla atom içeren maddelerin oluşmasını sağlayan çekimdir. [[K6 s. 21]]</p>
-${sekil('bag','Elektronu hangi çekirdek çeker?', 'Oklar kovalent bağda ortak elektrona etkiyen çekimleri, iyonik bağda elektronun aktarılma yönünü gösterir. [[K6 s. 21]]')}
+${sekil('bag','Elektronu hangi çekirdek çeker?', 'Gölgeli alan elektron bulutunu gösterir. İyonik bağı seçerek dış kabuk elektronunun sodyumdan klora geçişini izleyin. [[K6 s. 21]]')}
 <div class="cols">
 <div class="card"><h3>Kovalent bağ</h3><p>İki atom dış kabuklarından bir veya daha fazla elektronu paylaşır. [[K6 s. 21]] Hızla hareket eden elektronlar, çekirdekler arasındaki denge konumu çevresinde bir bulut oluşturur. [[K6 s. 21]] İki çekirdeğin bu buluta uyguladığı çekim, çekirdekler arası itmeyi aşar ve güçlü bir bağ kurulur. [[K6 s. 21]]</p><p>Genellikle ametaller arasında görülür; organik bileşikler, iki atomlu gazlar ve su örnektir. [[K6 s. 21]]</p></div>
 <div class="card"><h3>İyonik bağ</h3><p>Dış kabuktaki bir elektron başka bir atoma geçer; orada daha sıkı bağlanır ve daha düşük enerji düzeyinde bulunur. [[K6 s. 21]] Elektronu veren atom pozitif katyon, alan atom negatif anyon olur. [[K6 s. 21]]</p><p>Genellikle metal katyonu ile ametal anyonunun elektrostatik çekimi bir metal tuzu oluşturur; sofra tuzu (Na⁺Cl⁻) örnektir. [[K6 s. 21]]</p></div>

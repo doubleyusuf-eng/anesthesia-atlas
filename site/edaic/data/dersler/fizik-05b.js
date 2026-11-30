@@ -78,7 +78,7 @@ VERI.sorular['fk05b-3'] = {
 <section class="wrap blk ders-sec" id="fk05b-tel">
   <h2>Temel frekans ve harmonikler</h2>
   <p class="intro">Bir keman telinin iki ucu sabit kalırken telin arası birden çok biçimde titreşebilir. [[K6 s. 89–90]]</p>
-  ${figure('tel', 'Telin hangi noktaları yerinde kalır?', 'Birinci harmonikten dördüncüye geçerken sabit noktaları sayın. [[K6 s. 89–90]]', 'Gri kesikli çizgi dinlenme konumunu, renkli düz ve kesikli çizgiler telin iki uç konumunu, noktalar titreşmeyen düğümleri gösterir. [[K6 s. 89–90]]')}
+  ${figure('tel', 'Telin hangi noktaları yerinde kalır?', 'Birinci harmonikten dördüncüye geçerken sabit noktaları sayın. [[K6 s. 89–90]]', 'Halkalar düğümleri, kesikli eğriler seçili telin iki uç konumunu gösterir. [[K6 s. 89–90]]')}
   <p><b>Düğüm</b>, tel üzerinde titreşim genliğinin sıfır olduğu noktadır. [[K6 s. 89]] Temel titreşimde iki uçta birer düğüm vardır ve bir üst harmoniğe her geçişte eşit aralıklı düğümlere bir yenisi eklenir. [[K6 s. 89–90]]</p>
   <p>Dizinin en düşük frekansı <i>f</i> (Hz) ise üst harmoniklerin frekansları <i>2f</i>, <i>3f</i> gibi tam sayı katlarıdır. [[K6 s. 89]] Çoğu salınıcı bu şekilde birden çok frekansta rezonans gösterebilir. [[K6 s. 89]]</p>
   <div class="card fk05b-hesap"><h3>Tel üzerinde sayın</h3><p>İlk harmonikte yalnız iki ucu işaretleyin, ardından ikinci harmoniği seçin: ortada yeni bir düğüm belirir ve tel iki eşit titreşim bölgesine ayrılır. [[K6 s. 89–90]] Dördüncü harmonikte dört bölgeyi sınırlayan beş düğüm vardır. [[K6 s. 89–90]] İki uç her seçimde düğüm olarak kalır, değişen telin iç kısmındaki düğümlerin sayısı ve aralığıdır. [[K6 s. 89–90]]</p></div>
@@ -95,7 +95,7 @@ VERI.sorular['fk05b-3'] = {
   <h3>Toplamı zaman ekseninde izleyin</h3>
   <p>Temel dalga bir döngü tamamlarken ikinci harmonik iki döngü tamamlar. [[K6 s. 89–91]] Bir zaman noktası seçin: iki kesikli eğri o anda aynı işaretliyse katkıları toplanır, ters işaretliyse biri diğerinin katkısını azaltır. [[K6 s. 90–91]] Düz çizginin o andaki yüksekliği işaretleri korunarak toplanan bu iki değerdir. [[K6 s. 90–91]]</p>
   <p>Kaydırıcıyı sıfıra çekince yalnız temel bileşen kalır. [[K6 s. 90–91]] İkinci bileşeni yeniden büyütürken bir döngünün başı ve sonu arasındaki süreyi, sonra da ilk tepenin yerini ve yüksekliğini karşılaştırın. [[K6 s. 90–91]] Böylece aynı temel frekansta farklı dalga biçimleri elde edilebilir. [[K6 s. 90]]</p>
-  ${figure('spektrum', 'Hangi tepe kalbe, hangisi solunuma ait?', 'Kalp bileşenlerine solunumu ekleyin. [[K6 s. 91]]', 'Tepe konumları kitaptaki frekanslardır, yükseklikler göreli genlikleri şematik olarak gösterir. [[K6 s. 91]]')}
+  ${figure('spektrum', 'Hangi tepe kalbe, hangisi solunuma ait?', 'Solunum bileşenini kaldırıp iki spektrumu karşılaştırın. [[K6 s. 91]]', 'Tepe konumları kitaptaki frekanslardır, yükseklikler göreli genlikleri şematik olarak gösterir. [[K6 s. 91]]')}
   <p>Hesap karmaşık olduğu için analiz genellikle bilgisayarda yapılır. [[K6 s. 91]] Sonuç bir <b>frekans spektrumudur</b>: yatay eksendeki konum bileşenin frekansını, tepenin yüksekliği genliğini verir. [[K6 s. 91]] Ventile hastada düşük frekanslı solunum bileşeninin belirmesi kan basıncının solunumla değiştiğini gösterir. [[K6 s. 91]]</p>
   <p>Spektrumda kalbin ikinci harmoniğini ararken ilk tepenin iki katı yüksekliğinde bir tepe aramak yanıltır. [[K6 s. 89–91]] İki katına çıkan, yatay eksendeki frekanstır ve bu örnekte ikinci tepe birinciden daha alçaktır. [[K6 s. 91]] Solunumu eklediğinizde yeni tepenin temel kalp frekansının hangi tarafında belirdiğine dikkat edin. [[K6 s. 91]]</p>
   <div class="card fk05b-hesap"><h3>Hesap · Dakikada 75 atım</h3>
@@ -105,7 +105,7 @@ VERI.sorular['fk05b-3'] = {
 <section class="wrap blk ders-sec" id="fk05b-doppler">
   <h2>Doppler etkisi: gözlemciye hangi sıklıkta cephe ulaşır?</h2>
   <p class="intro">Christian Doppler’in 1842’de tanımladığı etkide, kaynakla gözlemci birbirine yaklaşırken algılanan frekans yükselir, uzaklaşırken düşer. [[K6 s. 91–92]]</p>
-  ${figure('doppler', 'Ambulansın önünde ve arkasında dalga aralığı', 'Kaynağın gidiş yönünü değiştirip dalga cephelerinin hangi tarafta sıklaştığını bulun. [[K6 s. 92]]', 'Daireler eşit zaman aralıklarıyla yayılan ses cephelerinin bir andaki şematik konumlarıdır. [[K6 s. 92]]')}
+  ${figure('doppler', 'Ambulansın önünde ve arkasında dalga aralığı', 'Kaynağın gidiş yönünü değiştirip dalga cephelerinin hangi tarafta sıklaştığını bulun. [[K6 s. 92]]', 'Her çember, sirenin sesi yaydığı noktadan genişler. Dinleyiciler sabittir. [[K6 s. 92]]')}
   <p><b>Trendeki gözlemci.</b> Trendeki yolcu sabit ses kaynağına yaklaşırken dalga cepheleriyle daha sık karşılaşır ve sesi daha tiz duyar. [[K6 s. 91]] Tren kaynağı geçip uzaklaşırken karşılaşma sıklığı ve algılanan ses perdesi azalır. [[K6 s. 91]]</p>
   <p><b>Yoldaki gözlemci.</b> Yolda duran kişi için yaklaşan ambulansın önündeki ses cepheleri birbirine yakındır, aracın arkasındakilerin arası açıktır. [[K6 s. 92]] Bu örnekte gözlemciye göre sesin yayılma hızı değişmez. [[K6 s. 92]]</p>
   <div class="card"><h3>Yansımada neden iki kayma olur?</h3><ol>

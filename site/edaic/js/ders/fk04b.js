@@ -12,15 +12,57 @@
     ['Buharlaşma', 20, 'Derideki su buharlaşırken deriden enerji alır, nemli havada bu süreç yavaşlar. [[K6 s. 65]]'],
     ['Solunum', 10, 'Solunumun payı, derideki nemin buharlaşmasına ayrılan payın yarısıdır. [[K6 s. 65]]'],
   ];
+  // Kesitlerde koordinatlar, dar ve geniş görünümde aynı parçaya karşılık gelir.
+  const section = (baslik, height) => ({ baslik, vb: [438, height], vbDar: [360, height] });
+  const centered = (S, drawing) => `<g transform="translate(${(S.w - 360) / 2} 0)">${drawing}</g>`;
+  const shape = (d, fill = 'none', stroke = 'ink', width = 2) =>
+    `<path d="${d}" fill="${SEKIL.renk(fill)}" stroke="${SEKIL.renk(stroke)}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+  function heatWaves(x, y, t, color) {
+    return [0, 1, 2].map(i => {
+      const phase = (t * .48 + i / 3) % 1;
+      return `<g opacity="${1 - phase}" transform="translate(${x},${y - 22 * phase})">`
+        + shape('M-14 0 Q-7 -8 0 -5 T14 -7', 'none', color, 2.5) + '</g>';
+    }).join('');
+  }
+
   VIZ.fk04b_kayip = el => SEKIL.sahne(el, {
-    ...scene('Vücuttan ısı kaybının dört yolu', 208),
+    ...section('Dört ısı kaybı yolunun toplam içindeki payı', 174), hareket: true,
     secenek: choice('Isı kaybı yolu', losses.map(row => row[0])),
-    ciz: (S, t, p) => losses.map(([ad, pay], i) => {
-      const y = 14 + i * 48, x = 118, w = (S.w - x - 59) * pay / 40;
-      return S.t(x - 12, y + 21, ad, { a: 'end' })
-        + S.kutu(x, y, w, 30, { dolgu: ad === p.mode ? 'accent' : 'basic-soft', renk: 'basic' })
-        + S.t(x + w + 5, y + 21, '%' + pay, { c: 'b' });
-    }).join(''),
+    ciz: (S, t, p) => {
+      const index = losses.findIndex(row => row[0] === p.mode);
+      const colors = ['warn', 'basic', 'clin', 'accent'];
+      let total = 0;
+      let svg = losses.map(([, share], i) => {
+        const angle = fraction => (fraction / 100 * 2 - .5) * Math.PI;
+        const pos = fraction => [87 + 52 * Math.cos(angle(fraction)), 80 + 52 * Math.sin(angle(fraction))].join(' ');
+        const arc = shape('M' + pos(total + .55) + ' A52 52 0 0 1 ' + pos(total + share - .55),
+          'none', colors[i], i === index ? 17 : 8);
+        total += share;
+        return arc.replace('stroke-linecap="round"', 'stroke-linecap="butt"');
+      }).join('');
+      svg += S.t(87, 87, '%' + losses[index][1], center) + S.t(87, 161, p.mode, center);
+      if (index === 3) {
+        svg += shape('M235 24 Q260 26 262 49 L275 68 Q277 73 263 73 L265 81 L272 85 L261 89 Q268 106 248 106 L246 128 L211 128 Q228 109 220 94 Q201 72 206 49 Q210 26 235 24Z','clin-soft','clin')
+          + shape('M251 86 Q260 82 269 85','none','clin');
+        for (const dy of [-8, 0, 8]) svg += S.akis([ [274,85],[294,85+dy],[330,85+dy*1.6] ],t,{renk:'accent',n:3,r:2.5});
+      } else {
+        svg += shape('M189 103 Q209 95 231 101 T274 101 T337 99 V127 Q305 133 279 129 T228 130 T189 128Z','clin-soft','clin')
+          + shape('M192 116 Q210 109 232 115 T276 115 T334 112','none','clin',1);
+        if (index === 0) svg += heatWaves(228,88,t,'warn') + heatWaves(288,86,t+.4,'warn');
+        if (index === 1) {
+          svg += shape('M193 87 C226 67 253 96 283 73 S324 54 338 58','none','basic');
+          svg += S.akis([ [193,87],[215,79],[253,83],[282,74],[311,59],[338,58] ],t,{renk:'basic',r:3});
+        }
+        if (index === 2) {
+          for (const x of [227,280]) {
+            svg += shape(`M${x-10} 99 Q${x-6} 83 ${x} 80 Q${x+7} 84 ${x+10} 99Z`,'basic-soft','basic');
+            svg += S.akis([ [x,77],[x+4,62],[x+12,43] ],t,{renk:'basic',n:3,r:2.5});
+          }
+        }
+      }
+      return centered(S, svg + S.t(263,161,['Deriden ışınım','Deri üzerinde hava akımı','Terin buharlaşması','Solukla ısı kaybı'][index],center));
+    },
     metin: p => losses.find(row => row[0] === p.mode)[2],
   });
 
@@ -35,25 +77,23 @@
   });
 
   VIZ.fk04b_hat = el => SEKIL.sahne(el, {
-    ...scene('İnfüzyon hattında akış yönü ve gaz kabarcığı', 230),
-    secenek: choice('Hattın kesiti', ['Giriş', 'Isıtıcı çıkışı', 'Tutucu sonrası']),
-    ciz: (S, t, p) => {
-      const x = S.w / 2, index = ['Giriş', 'Isıtıcı çıkışı', 'Tutucu sonrası'].indexOf(p.mode);
-      let svg = S.t(x, 24, 'Hastaya doğru akış', center);
-      ['Sıvı', 'Isıtıcı', 'Tutucu', 'Hasta'].forEach((ad, i) => {
-        const a = 7 + i * (S.w - 78) / 3;
-        svg += S.kutu(a, 49, 64, 37, { yazi: ad, dolgu: 'basic-soft' });
-        if (i < 3) svg += S.ok([[a + 65, 68],[a + (S.w - 78) / 3 - 2, 68]], { renk: index === i ? 'accent' : 'muted', w: index === i ? 4 : 2 });
-      });
-      svg += S.kutu(x - 120, 120, 240, 57, { dolgu: 'basic-soft', renk: 'basic' });
-      if (index < 2) svg += S.daire(x, 148, index === 0 ? 9 : 18, { dolgu: 'paper', renk: 'basic' });
-      return svg + S.t(x, 209, ['Sıvı içinde gaz','Isınan gazın hacmi artar','Kabarcık tutulur'][index], center);
+    ...section('Isıtıcı, genişleyen gaz kabarcığı ve tutucu', 184), hareket: true, sure: 6,
+    ciz: (S,t) => {
+      const tube = 'M14 98 H246 M282 111 V129 Q282 138 292 138 H340';
+      let svg = shape('M78 73 Q78 67 86 67 H177 Q185 67 185 75 V120 Q185 128 177 128 H86 Q78 128 78 120Z','warn-soft','warn')
+        + shape(tube,'none','basic',15) + shape(tube,'none','basic-soft',11)
+        + shape('M238 64 Q238 54 249 54 H274 Q284 54 284 65 L281 115 Q278 127 261 127 Q244 127 241 114Z','basic-soft','basic')
+        + shape('M240 79 Q249 75 261 79 T283 79 L284 64 Q284 54 274 54 H249 Q238 54 238 64Z','paper','basic',1);
+      for (let x=88;x<180;x+=15) svg += shape(`M${x} 112 Q${x+6} 91 ${x+9} 84`,'none','warn',3);
+      const x = Math.min(261, 18 + t * 53);
+      const y = x < 261 ? 98 : Math.max(76,98-(t-243/53)*25);
+      svg += S.daire(x,y,3.2 + 2.3 * S.clamp((x-80)/105,0,1),{dolgu:'paper',renk:'basic'})
+        + S.ok([ [312,138],[342,138] ],{renk:'basic'})
+        + S.t(128,48,'Isıtıcı',center) + S.t(261,36,'Kabarcık tutucu',center)
+        + S.t(16,163,'Giriş') + S.t(344,164,'Hastaya',{a:'end'});
+      return centered(S,svg);
     },
-    metin: p => ({
-      'Giriş': 'Isıtıcıya giren sıvı gaz kabarcığı içerebilir. [[K6 s. 66]]',
-      'Isıtıcı çıkışı': 'Isı sıvıya ve içindeki gaza geçer, kabarcık genleşir. [[K6 s. 66]]',
-      'Tutucu sonrası': 'Kabarcığı yakalamak için tutucu sıklıkla ısıtıcı ile hasta arasına yerleştirilir. [[K6 s. 66]]',
-    })[p.mode],
+    metin: () => 'Sıvıdaki gaz ısınırken genleşir. Isıtıcıdan sonraki tutucu kabarcığı sıvı akımından ayırır. [[K6 s. 66]]',
   });
 
   VIZ.fk04b_cam = el => SEKIL.cizim(el, {
@@ -78,20 +118,27 @@
     ] }],
   });
 
-  VIZ.fk04b_direnc = el => SEKIL.sahne(el, {
-    ...scene('Isınma ve soğumada iki algılayıcının yanıtı', 182),
-    secenek: choice('Prob sıcaklığı', ['Isınıyor','Soğuyor']),
-    ciz: (S, t, p) => {
-      const hot = p.mode === 'Isınıyor';
-      return ['Platin tel','NTC termistör'].map((ad, i) => {
-        const x = S.w * (i ? .74 : .26), up = i ? !hot : hot;
-        return S.t(x, 25, ad, center)
-          + S.ok([[x, up ? 109 : 49],[x, up ? 49 : 109]], { renk: up ? 'accent' : 'clin', w: 6 })
-          + S.t(x, 146, up ? 'Direnç artar' : 'Direnç azalır', center);
-      }).join('');
-    },
-    metin: p => p.mode === 'Isınıyor' ? 'Isınmayla platin telin direnci artar, NTC termistörün direnci azalır. [[K6 s. 68–69]]' : 'Soğumayla platin telin direnci azalırken NTC termistörün direnci artar. [[K6 s. 68–69]]',
+  // K6 sayısal kalibrasyon vermiyor. Parametreler yalnız eğri biçimini çizer.
+  const platinum = x => .22 + .23*x;
+  const ntc = x => .12 + .8*Math.exp(-2*x);
+  VIZ.fk04b_direnc = el => SEKIL.grafik(el, {
+    ...scene('Platin tel ve NTC termistörde direnç–sıcaklık ilişkisi', 260),
+    x: { min: 0, max: 1, ad: 'Sıcaklık →' }, y: { min: 0, max: 1, ad: 'Direnç →' },
+    secenek: choice('Prob sıcaklığı', ['Düşük','Orta','Yüksek']),
+    egriler: [
+      { f: platinum, ad: 'Platin tel', adYer: .8, renk: 'basic' },
+      { f: ntc, ad: 'NTC', adYer: .18, renk: 'clin', kesik: true },
+    ],
+    dikey: p => [{ x: probePosition(p) }],
+    noktalar: p => [ {x:probePosition(p),y:platinum(probePosition(p)),renk:'basic'},
+      {x:probePosition(p),y:ntc(probePosition(p)),renk:'clin'} ],
+    okuma: p => ({Düşük:'Soğuk uçta NTC direnci yüksektir. Kesikli eğrinin dikliği, sıcaklıktaki küçük bir değişime verilen yanıtı gösterir.',
+      Orta:'Sıcaklık yükseldikçe platin telin direnci doğrusal artar. NTC direnci azalır ve eğimi değişir.',
+      Yüksek:'Sıcak uçta platin telin direnci artmış, NTC termistörün direnci azalmıştır.'})[p.mode] + ' [[K6 s. 68–69]]',
   });
+  function probePosition(p) {
+    return { Düşük: .08, Orta: .5, Yüksek: .92 }[p.mode];
+  }
 
   VIZ.fk04b_seebeck = el => SEKIL.grafik(el, {
     ...scene('Küçük sıcaklık farkında Seebeck gerilimi', 254),
@@ -107,34 +154,44 @@
     secenek: choice('Birleşimler', ['Aynı sıcaklık','Ölçüm ucu sıcak']),
     ciz: (S, t, p) => {
       const x = S.w / 2, l = x - 105, r = x + 105, warm = p.mode === 'Ölçüm ucu sıcak';
-      return S.cizgi([[l,117],[l,50],[x-25,50]], {renk:'basic',w:4})
-        + S.cizgi([[x+25,50],[r,50],[r,117]], {renk:'basic',w:4})
-        + S.cizgi([[l,117],[l,176],[r,176],[r,117]], {renk:'clin',w:4})
+      return S.cizgi([ [l,117],[l,50],[x-25,50]], {renk:'basic',w:4})
+        + S.cizgi([ [x+25,50],[r,50],[r,117]], {renk:'basic',w:4})
+        + S.cizgi([ [l,117],[l,176],[r,176],[r,117]], {renk:'clin',w:4})
         + S.daire(x,50,24,{dolgu:'paper'}) + S.t(x,56,'V',center)
         + S.t(l+12,35,'Bakır',center) + S.t(r-12,35,'Bakır',center)
         + S.t(x,201,'Konstantan',center)
         + S.daire(l,117,11,{dolgu:'basic',renk:'basic'})
         + S.daire(r,117,11,{dolgu:warm?'warn':'basic',renk:warm?'warn':'basic'})
-        + S.t(l,150,'Referans',center) + S.t(r,150,'Ölçüm',center)
+        + S.t(l+9,150,'Referans') + S.t(r-9,150,'Ölçüm',{a:'end'})
         + S.t(x,105,warm?'V = S · ΔT':'V = 0',center);
     },
     metin: p => p.mode === 'Aynı sıcaklık' ? 'İki birleşim aynı sıcaklıktayken sıcaklık farkından doğan net gerilim sıfırdır. [[K6 s. 69–70]]' : 'Referans sabitken ölçüm ucunu ısıtmak iki birleşim arasında sıcaklık farkı oluşturur ve gerilim okunur. [[K6 s. 69–70]]',
   });
 
   VIZ.fk04b_kulak = el => SEKIL.sahne(el, {
-    ...scene('Kulak kanalından algılayıcıya ışınım yolu', 208),
+    ...section('Timpanik ölçümde ışınımın kaynağı', 224), hareket: true,
     secenek: choice('Probun görüş hattı', ['Kanal duvarı','Kulak yukarıda']),
-    ciz: (S, t, p) => {
-      const clear = p.mode === 'Kulak yukarıda', x = S.w - 50, bend = clear ? 63 : 118;
-      let svg = S.cizgi([[65,67],[122,65],[185,bend],[x,63]], { renk: 'basic', w: 5 })
-        + S.cizgi([[65,145],[122,144],[185,bend + 66],[x - 10,143]], { renk: 'basic', w: 5 })
-        + S.cizgi([[x,63],[x - 10,143]], { renk: 'clin', w: 8 })
-        + S.kutu(12,88,59,33,{yazi:'Prob', dolgu:'accent-soft'})
-        + S.t(x,45,'Zar',center)
-        + S.t(173,31,'Kanal duvarı',center);
-      const hitX = clear ? x - 5 : 122 + (105 - 65) * (185 - 122) / (bend - 65);
-      return svg + S.ok([[hitX,105],[72,105]], { renk: 'warn', w: 4 })
-        + S.t(S.w / 2,201, clear ? 'Zardan gelen ışınım' : 'Duvardan gelen ışınım',center);
+    ciz: (S,t,p) => {
+      const lifted = p.mode === 'Kulak yukarıda';
+      const roof = lifted ? 'C154 89 179 94 207 90 S269 78 304 79'
+        : 'C147 81 164 92 181 116 S221 113 243 92 Q272 76 304 79';
+      const floor = lifted ? 'C253 151 214 149 181 148 S143 156 123 155'
+        : 'C254 144 237 156 211 171 S171 164 151 153 Q136 144 123 155';
+      const top = lifted ? 30 : 46;
+      let svg = shape(`M123 96 ${roof} L318 68 L318 50 Q250 40 175 52 Q147 59 135 ${top+5} C108 ${top-42} 69 ${top-12} 77 ${top+23} Q77 89 94 99 Q106 107 123 96Z`,
+        'clin-soft','clin')
+        + shape(`M123 155 Q105 145 96 138 Q88 138 84 150 Q76 174 93 184 Q109 194 121 180 Q204 205 304 179 L318 149 L294 139 ${floor}Z`,'clin-soft','clin')
+        + shape(`M93 83 C81 ${top+1} 105 ${top-8} 119 ${top+8} Q133 71 111 86 Q100 91 105 99`,'none','clin')
+        + shape('M304 79 Q300 108 294 139 Q305 117 309 84Z','warn-soft','warn',3)
+        + shape('M12 97 Q9 91 18 85 Q29 78 46 88 L67 102 L102 109 L104 122 L68 128 L46 147 Q34 153 24 141 L11 129 Q6 121 13 112Z','basic-soft','basic')
+        + shape('M68 104 L103 110 L104 121 L68 127Z','paper','basic')
+        + shape('M100 110 L103 121','none','basic',4);
+      const origin = lifted ? 300 : 181;
+      svg += S.ok([ [origin,116],[108,116] ],{renk:'warn',w:2})
+        + S.akis([ [origin,116],[106,116] ],t,{renk:'warn',r:2.7,n:4})
+        + S.t(37,180,'Prob',center) + S.t(304,35,'Zar',center);
+      if (lifted) svg += S.ok([ [62,69],[62,32] ],{renk:'clin',w:3});
+      return centered(S,svg + S.t(180,215,lifted ? 'Işınım kaynağı: zar' : 'Işınım kaynağı: kanal duvarı',center));
     },
     metin: p => p.mode === 'Kulak yukarıda' ? 'Kulağı yukarı kaldırmak cihazla zar arasında açık bir görüş hattı sağlar. [[K6 s. 70–71]]' : 'Cihazın gördüğü kanal duvarı yaklaşık 2 °C daha soğuktur, ölçüm yanlış düşük çıkabilir. [[K6 s. 70–71]]',
   });
@@ -149,15 +206,39 @@
   });
 
   VIZ.fk04b_pompa = el => SEKIL.sahne(el, {
-    ...scene('Sıkıştırma sırasında sistem sınırından ısı aktarımı', 190),
+    ...section('Pompa pistonunun hareketi ve valfte ısı aktarımı', 215), hareket: true,
     secenek: choice('Lastiği şişirme hızı', ['Hızlı','Yavaş']),
-    ciz: (S, t, p) => {
-      const x = S.w / 2, quick = p.mode === 'Hızlı';
-      return S.t(x,22,'Sıkıştırma işi',center) + S.ok([[x,31],[x,58]],{renk:'accent',w:4})
-        + S.kutu(x - 134,61,268,52,{yazi:'Pompa · valf · lastik',dolgu: quick ? 'warn-soft' : 'basic-soft'})
-        + S.ok([[x,115],[x,147]],{renk:'clin',w: quick ? 1.5 : 5,kesik:quick})
-        + S.t(x,176,quick ? 'Çevreye çok az ısı geçer' : 'Isı çevreye yayılır',center);
+    ciz: (S,t,p) => {
+      const quick = p.mode === 'Hızlı';
+      const phase = (t / (quick ? 2.4 : 6) + .2) % 1;
+      const stroke = (1-Math.cos(phase*2*Math.PI))/2;
+      const x = 104 + 47*stroke;
+      const gas = quick && stroke > .45 ? 'warn-soft' : 'basic-soft';
+      let svg = shape('M93 78 H178 Q189 78 189 89 V117 Q189 128 178 128 H93Z','paper','muted',3)
+        + shape(`M${x} 84 H178 Q183 84 183 90 V116 Q183 122 178 122 H${x}Z`,gas,'none')
+        + shape(`M${x-80} 103 H${x}`,'none','muted',6)
+        + shape(`M${x-80} 88 V118`,'none','basic',10)
+        + shape(`M${x} 85 V121`,'none','basic',7);
+      for (let i=0;i<18;i++) {
+        const j=(i%6+.5+.17*Math.sin(t*4+i))/6;
+        svg += S.daire(x+6+(173-x-6)*j,90+Math.floor(i/6)*12+2*Math.cos(t*4+i),1.7,{dolgu:'basic',renk:'basic',w:.5});
+      }
+      // Hortum jantın iç tarafındaki siboba ulaşır.
+      svg += S.daire(286,110,45,{dolgu:'none',renk:'ink',w:13})
+        + S.daire(286,110,36,{dolgu:'none',renk:'muted',w:2});
+      for (let i=0;i<8;i++) {
+        const a=i*Math.PI/4;
+        svg += S.cizgi([ [286,110],[286+35*Math.cos(a),110+35*Math.sin(a)] ],{renk:'line',w:1.5});
+      }
+      svg += S.daire(286,110,5,{dolgu:'muted',renk:'muted'})
+        + shape('M189 103 C219 101 196 167 237 169 S286 164 286 136','none','basic',6)
+        + shape('M281 142 V131 H291 V142Z', quick?'warn':'basic','ink',2)
+        + S.t(92,61,'Piston',center) + S.t(289,45,'Lastik',center)
+        + S.t(310,188,'Valf',center) + shape('M306 170 L291 141','none','muted',1);
+      if (!quick) svg += heatWaves(152,69,t,'warn');
+      return centered(S,svg);
     },
     metin: p => p.mode === 'Hızlı' ? 'Hızlı sıkıştırmada gazın sıcaklığı yükselir ve valf ısınır, kısa süredeki ısı alışverişi çok azdır. [[K6 s. 74]]' : 'Yavaş sıkıştırmada ısı çevreye aktarılabildiği için valfte aynı ısınma görülmez. [[K6 s. 74]]',
   });
+
 })();

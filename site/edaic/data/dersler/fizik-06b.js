@@ -50,7 +50,7 @@ const FK06B_OKUMA = {
     'Valften hava boşaltılması manşon basıncını düşürür. [[K6 s. 113]]',
   ],
   ses: [
-    'İlk ses, sistolik basıncın hemen altında başlayan kesikli akıma karşılık gelir. [[K6 s. 113]]',
+    'İlk ses, manşon basıncı sistolik değerin altına inince başlayan kesikli akıma karşılık gelir. [[K6 s. 113]]',
     'Düşük kan akımıyla yumuşak bir hışırtı duyulur. [[K6 s. 113]]',
     'Akım arttıkça ses keskinleşir. [[K6 s. 113]]',
     'Diyastolik basıncın yaklaşık 10 mmHg üzerinde tok veya üfleyici ses duyulur. [[K6 s. 113]]',
@@ -84,7 +84,7 @@ const FK06B_OKUMA = {
   ],
   kopru: [
     'Membrana bağlı dört gerinim ölçer köprünün dört direnç kolunu oluşturur. [[K6 s. 116]]',
-    'Basınç artışı membranı saptırır ve köprünün çıkış gerilimi değişir. [[K6 s. 116–118]]',
+    'Basınç artışı membranı saptırır ve köprünün çıkış gerilimi değişir. [[K6 s. 116–117]]',
   ],
   sifir: [
     'Çip ile oda havası arasında yalnız sıvı kalacak şekilde hasta yolu kapatılır. [[K6 s. 117–118]]',
@@ -140,13 +140,13 @@ ${fk06bSekil('osil','Manşon boşalırken salınım genliğini izleyin','Çizim,
 <div class="card"><h3>Denklem 6.7 ile hesap</h3>
 <p><b>OAB ≈ <i>D</i> + (<i>S</i> − <i>D</i>) / 3</b>, burada <i>S</i> sistolik, <i>D</i> diyastolik basınçtır ve üç basınç da mmHg cinsindendir. [[K6 s. 114]]</p>
 <p>Nabız basıncını bulmak için diyastolik değeri sistolikten çıkarın, farkın üçte birini diyastolik basınca ekleyin. [[K6 s. 114]] Örneğin kaydırıcıda sistolik 125 ve diyastolik 75 mmHg seçildiğinde fark 50 mmHg, yaklaşık OAB ise 75 + 50/3 ≈ 91,7 mmHg olur. [[K6 s. 112]] [[K6 s. 114]] OAB ve sistolik basınç biliniyorsa aynı yaklaşık bağıntı <i>D</i> ≈ (3 × OAB − <i>S</i>) / 2 biçiminde düzenlenebilir. [[K6 s. 114]]</p></div>
-${fk06bSekil('baginti','Bir basıncı sabit tutup diğerini değiştirin','Kaydırıcı seçenekleri arter dalgası şeklinin mmHg eksen işaretlerinden alınmıştır ve doğru, denklem 6.7’den hesaplanır. [[K6 s. 112]] [[K6 s. 114]]')}
+${fk06bSekil('baginti','Bir basıncı sabit tutup diğerini değiştirin','Kaydırıcılar örnek basınçları seçer. Doğru, denklem 6.7’den hesaplanır. [[K6 s. 112]] [[K6 s. 114]]')}
 <div class="note plain"><b>Atlas notu.</b> Kitap diyastolik basıncın hesaplanmasında bir bağıntı verir. [[K6 s. 114]] Bu, yaklaşık bir OAB bağıntısıdır ve cihazların sistolik ve diyastolik basıncı tahmin etme yöntemi üreticiye göre değişebilir. [[K6 s. 114]]</div></section>
 
 <section class="wrap blk ders-sec" id="fk06b-parmak"><h2>Peñáz tekniği ile parmakta sürekli izlem</h2>
 <p class="intro">Finapres, ilkesi osilometriye benzeyen Peñáz hacim sabitleme yöntemiyle her kalp atımında veya en azından birkaç saniyede bir basınç bildirir. [[K6 s. 115]]</p>
 ${fk06bSekil('parmak','Parmak manşonunda ışığın yolu')}
-${fk06bSekil('geri','Işık sinyalinden manşon basıncına geri besleme','Bir basamak seçin ve vurgulanan bağlantıyı izleyin. [[K6 s. 115]]')}
+${fk06bSekil('geri','Işık sinyalinden manşon basıncına geri besleme','Kesitte arterin açıklığını, izlerde dedektöre ulaşan ışık ve manşon basıncındaki değişimi karşılaştırın. Genlikler göreli gösterilmiştir. [[K6 s. 115]]')}
 <ol><li><b>Hacmi algıla.</b> Küçük manşonun içindeki kızılötesi ışık kaynağı ve fotodedektör, basınç sensörünün yerini alır. [[K6 s. 115]] Arterlerde daha çok kan olduğunda daha fazla ışık soğurulur ve dedektöre daha az ışık ulaşır. [[K6 s. 115]]</li>
 <li><b>Başlangıç düzeyini bul.</b> Mikroişlemci pompayla manşonu şişirirken fotopletismografik nabız sinyalini izler ve en büyük sinyalden ortalama arter basıncı düzeyini belirler. [[K6 s. 115]]</li>
 <li><b>Hacmi sabitle.</b> Hızlı geri besleme, arterdeki kan hacmini sabit tutacak biçimde manşon basıncını değiştirir. [[K6 s. 115]]</li></ol>
@@ -157,7 +157,7 @@ ${fk06bSekil('geri','Işık sinyalinden manşon basıncına geri besleme','Bir b
 <p class="intro">Arter kanülündeki basınç sıvı dolu kateterle dışarıdaki transdüsere iletilerek doğrudan ölçülür. [[K6 s. 116]] Damar içi transdüserler yüksek maliyet ve karmaşıklık nedeniyle artık seyrek kullanılır. [[K6 s. 116]]</p>
 ${fk06bSekil('transduser','Yıkama kolundan örnekleme musluğuna')}
 <ul><li><b>Basıncın yolu.</b> Salin-heparinle dolu sistemde kanülden gelen basınç membranı hareket ettirir. [[K6 s. 116]] Membrana yapıştırılmış dört ince yarı iletken gerinim ölçer, küçük basınç değişikliklerini ölçebilen Wheatstone direnç köprüsünü oluşturur. [[K6 s. 116]]</li></ul>
-${fk06bSekil('kopru','Membranın hareketi nasıl bir elektrik sinyaline dönüşür?','Membran hareketi ve direnç ağı şematiktir. [[K6 s. 116–118]]')}
+${fk06bSekil('kopru','Membranın hareketi nasıl bir elektrik sinyaline dönüşür?','Membran hareketi ve direnç ağı şematiktir. [[K6 s. 116–117]]')}
 <ul>
 <li><b>Seviye.</b> Kateterde hidrostatik basınç etkisini azaltmak için transdüseri kanül düzeyine, kateteri de kalp düzeyine olabildiğince yakın yerleştirin. [[K6 s. 116]]</li>
 <li><b>Yıkama ve örnekleme.</b> Torbadaki salin veya heparinli salin saydam hattan sensörü geçerek saatte 3–5 mL hızla kateter ucundan çıkar ve uçta pıhtılaşmayı önler. [[K6 s. 116]] Transdüser ile kateter arasındaki üç yollu musluktan arter kanı alınabilir. [[K6 s. 116]] Örnek alındıktan sonra kolu çekmek yıkama valfini açar ve hızlı bir sıvı bolusu verilmesini sağlar. [[K6 s. 116–117]]</li>

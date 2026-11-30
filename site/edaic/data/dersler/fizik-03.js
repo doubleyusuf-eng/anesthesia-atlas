@@ -55,7 +55,7 @@ ${sekil('is','Bir newtonluk kuvvetle ne kadar iş yapılır?', 'Yatay eksende ku
 <section class="wrap blk ders-sec" id="fk03-verim">
 <h2>Enerji nereye gider, ne hızla aktarılır?</h2>
 <p class="intro">Güneş enerjili radyoda hücre, üzerine düşen ışığı elektrik enerjisine dönüştürür. [[K6 s. 44]] Hoparlörden ses çıkarken elektrik bileşenleri de ısınır. [[K6 s. 44–45]]</p>
-${sekil('verim','Girdinin hangi kısmı yararlı çıktıya dönüşür?', 'Her çubuğun tamamı seçilen sistemin enerji girdisini gösterir. [[K6 s. 45]] [[K6 s. 51]] [[K6 s. 54]]')}
+${sekil('verim','Girdinin hangi kısmı yararlı çıktıya dönüşür?', 'Aynı girdide iki eğrinin gösterdiği enerjilerin toplamı girdi enerjisine eşittir. [[K6 s. 45]] [[K6 s. 51]] [[K6 s. 54]]')}
 <p><b>Enerjinin korunumu.</b> Radyonun aldığı enerjiden ses, ısı ve diğer çıktıları çıkarınca bakiye sıfırdır. [[K6 s. 44–45]] Enerji yoktan var olmaz ve yok olmaz: bir sistemin kazancı diğerinin kaybına eşittir. [[K6 s. 45]]</p>
 <p><b>Verim.</b> Bir otomobil motorunda benzinin kimyasal enerjisi harekete dönüşürken motor da ısınır. [[K6 s. 45]] Tungsten filamanlı ampulde elektrik girdisinin yaklaşık %2’si görünür ışık, kalan %98’i ısı olarak yayılır. [[K6 s. 45]] Termodinamik yasaları gereği hiçbir fiziksel süreç %100 verimli değildir. [[K6 s. 45]]</p>
 <p>Verim <i>η</i> = yararlı çıktı enerjisi / girdi enerjisidir; iki enerji aynı birimde alındığında sonuç birimsizdir ve yüzde için 100 ile çarpılır. [[K6 s. 45]] <b>Güç</b> ise iş yapma veya enerji aktarma hızıdır: ortalama güç (W) = iş (J) / süre (s). [[K6 s. 45–46]] Kutuyu aynı mesafede aynı kuvvetle daha kısa sürede itmek daha büyük güç gerektirir. [[K6 s. 43–46]]</p>
@@ -107,7 +107,7 @@ ${sekil('egim','Aynı hacme ulaşmak için gereken basınç','Doğrular yalnızc
 <section class="wrap blk ders-sec" id="fk03-soluk">
 <h2>Spontan solunumun mekanik ve metabolik bedeli</h2>
 <p class="intro">İnspirasyonda kasların yaptığı işin bir bölümü akciğerde elastik potansiyel enerji olarak depolanır ve ekspirasyonda geri kazanılır. [[K6 s. 51]]</p>
-${sekil('soluk','Dakikadaki soluk sayısından mekanik güce','Hesapta her soluk için 0,36 J alınmıştır. [[K6 s. 51]]')}
+${sekil('soluk','Soluk sıklığı arttıkça mekanik çıktı ve metabolik girdi','Hesapta her soluk için 0,36 J alınmıştır. [[K6 s. 51]]')}
 <ol class="iskelet"><li><b>Göğüs genişler.</b> Elastik akciğeri, göğüs duvarının içini döşeyen plevraya tutunması açık tutar. [[K6 s. 51]] Diyafram 1–1,5 cm aşağı inerken interkostal kaslar göğüs kafesini dışa doğru hareket ettirir ve göğüs boşluğu genişler. [[K6 s. 51]]</li>
 <li><b>Hava içeri girer.</b> İntraplevral basınç atmosfer basıncının altına iner, akciğer basıncı hafifçe düşer ve basınç farkını dengelemek üzere ağız ve burundan hava girer. [[K6 s. 51]]</li>
 <li><b>Geri çekilme.</b> Kaslar gevşeyince elastik akciğer dokusu ve alveoler yüzey gerilimi pasif ekspirasyonu sağlar. [[K6 s. 51]] Mekanik enerjinin geri çekilmede kullanılamayan kısmı histerezis ve hava yolu direnciyle kaybedilir. [[K6 s. 51]]</li></ol>

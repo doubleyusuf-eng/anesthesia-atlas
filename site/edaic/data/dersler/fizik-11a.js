@@ -75,7 +75,7 @@ SAYFALAR['dersler/fizik/11a'] = {
     <li><b>Soğuran gazlar.</b> Çok atomlu CO₂, N₂O ve su buharı kızılötesi ışınımı soğurur. [[K6 s. 197]] CO₂’nin seçici soğurma tepesi 4,28 µm’dedir. [[K6 s. 197]]</li>
     <li><b>Soğurmayan örnekler.</b> Tek atomlar ve genel olarak O₂, N₂ ve helyum gibi elementel gazlar kızılötesini soğurmaz. [[K6 s. 197]]</li>
   </ul>
-  <div class="viz"><div class="viz-head"><h3>Karışım soğurma tepesini nasıl değiştirir?</h3></div><div data-viz="fk11a_tepe"></div><p class="viz-cap" aria-live="polite">CO₂ tepesini seçin, sonra karışıma geçerek tepenin genişliğini ve konumunu karşılaştırın. [[K6 s. 197–198]]</p><p class="viz-foot">Tepe biçimi şematiktir. Kaymanın yönü ve büyüklüğü için sayısal ölçek verilmemiştir. [[K6 s. 197–198]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Karışım soğurma tepesini nasıl değiştirir?</h3></div><div data-viz="fk11a_tepe"></div><p class="viz-cap" aria-live="polite">Bir dalga boyu seçin ve iki örneğin soğurmasını karşılaştırın. [[K6 s. 197–198]]</p><p class="viz-foot">Tepe biçimi şematiktir. Kaymanın yönü ve büyüklüğü için sayısal ölçek verilmemiştir. [[K6 s. 197–198]]</p></div>
   <p>Karışımdaki moleküllerin birbirini etkilemesi soğurma tepesini yayvanlaştırır. [[K6 s. 197]] <b>Çarpışma genişlemesi</b> denen bu etki, tepenin görüldüğü dalga boyunu da kaydırabilir. [[K6 s. 197]] CO₂ ve N₂O birbirlerinin soğurma dalga boyunu etkileyebilir. [[K6 s. 197–198]] Ekspire edilen gazda N₂O bulunduğu biliniyorsa analizör ekspirasyon sonu CO₂’yi (EtCO₂) hesaplarken bu etkiyi dikkate almalıdır. [[K6 s. 198]]</p>
 </section>
 
@@ -83,6 +83,7 @@ SAYFALAR['dersler/fizik/11a'] = {
   <h2>Kaynak telinden fotodedektöre</h2>
   <p class="intro">Analizör, hedef gazın soğurduğu dalga boyunu seçer ve örnek gazı geçtikten sonra ışınımın şiddetini ölçer. [[K6 s. 198]]</p>
   <div class="viz"><div class="viz-head"><h3>Işığın yolunu parçalar üzerinde izleyin</h3></div><div data-viz="fk11a_optik"></div><p class="viz-cap" aria-live="polite">İlk noktada kızılötesi ışınım üretilir, son noktada örneğin içinden geçebilen ışınımın şiddeti ölçülür. [[K6 s. 198]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>CO₂ derişimi dedektöre ulaşan ışını nasıl değiştirir?</h3></div><div data-viz="fk11a_hucre3b"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sahneyi sürükleyerek döndürün. Işın şiddeti ve molekül boyutları şematiktir. [[K6 s. 197–198]]</p></div>
   <ol class="iskelet">
     <li>Isıtılan tel kızılötesi ışınım üretir. [[K6 s. 198]] Filtre, hedef gazın soğurduğu tek bir dalga boyunu geçirir. [[K6 s. 198]]</li>
     <li>Işınım safir gibi geçirgen bir pencereden örnek haznesine girer. [[K6 s. 198]] Cam kızılötesini soğuracağı için pencere malzemesi olarak kullanılamaz. [[K6 s. 198]]</li>

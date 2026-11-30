@@ -32,7 +32,7 @@ VERI.sorular['fk08a-3'] = {
 
 (() => {
   const nav = [['debi', 'Akım ve hız'], ['tabaka', 'Laminer profil'], ['direnc', 'Tüp direnci'], ['re', 'Reynolds sayısı'], ['basinc', 'Basınç–akım'], ['baglanti', 'Devre bağlantısı'], ['p1', 'Part I'], ['p2', 'Part II'], ['ozet', 'Özet']];
-  const sekil = (ad, baslik) => `<div class="viz fk08a-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="fk08a_${ad}"></div><p class="viz-cap" aria-live="polite"></p></div>`;
+  const sekil = (ad, baslik, dip) => `<div class="viz fk08a-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="fk08a_${ad}"></div><p class="viz-cap" aria-live="polite"></p>${dip ? `<p class="viz-foot">Sahneyi sürükleyerek döndürün. ${dip}</p>` : ''}</div>`;
   SAYFALAR['dersler/fizik/08a'] = {
     grup: 'dersler', eyebrow: 'Fizik · Bölüm 8 · Ders 08a', baslik: 'Akım: laminer ve türbülanslı akım',
     lede: 'Doppler aorttaki kanın hızını ölçer. [[K6 s. 137]] Aynı hız ölçümünden debiyi nasıl buluruz? Bir solunum devresinde aynı debiyi sağlamak için gereken basınç neden değişir?',
@@ -72,6 +72,7 @@ ${sekil('tup', 'Yarıçapın etkisini hangi uzunluk dengeler?')}
 <li><b>Hagen–Poiseuille.</b> Sıkıştırılamayan viskoz bir sıvı tüpte laminer akıyorsa <i>R</i> = 8<i>ηL</i>/(π<i>r</i><sup>4</sup>) ve <i>Q̇</i> = π<i>r</i><sup>4</sup>Δ<i>P</i>/(8<i>ηL</i>) olur. [[K6 s. 141–142]]</li>
 <li><b>Birimler.</b> Δ<i>P</i> basınç farkı (Pa), <i>R</i> akıma direnç (Pa·s/m³), <i>η</i> dinamik viskozite (Pa·s), <i>L</i> uzunluk ve <i>r</i> iç yarıçaptır (m). [[K6 s. 140–142]]</li></ul></div>
 <p>Grafikte önce uzunluk oranını birde bırakıp yarıçapı değiştirin: yatay eksende iki katına çıkan yarıçapın karşılığı düşey eksende 16 kat debidir. [[K6 s. 141–142]] Ardından yarıçap oranını ikide tutup uzunluk oranını 16’ya getirin; aynı basınç farkında debi başlangıç değerine döner. [[K6 s. 141–142]]</p>
+${sekil('poiseuille3b', 'Aynı basınç farkında iki tüpün debisini karşılaştırın', '[[K6 s. 141–142]]')}
 <p>Bu karşılaştırmayı basınç yönünden de okuyabilirsiniz: aynı sıvıyla ve aynı tüpte hedef debi artarsa itici basıncı artırmanız gerekir. [[K6 s. 140–141]] Buna karşılık hedef debi sabitse gerekli basıncı belirleyen tüpün direncidir; eşit dirençli iki tüpün görünüşleri farklı olsa bile gerektirdikleri basınç farkı aynıdır. [[K6 s. 140–142]]</p>
 <p>Pay ile paydayı ayrı okuyun: aynı sıvı ve aynı uzunlukta daha geniş bir lümen debiyi artırır; aynı lümende daha viskoz bir sıvı kullanmak ise debiyi azaltır. [[K6 s. 141–142]] Bu nedenle bir kanülden geçecek akımı yalnız kanül numarasıyla tarif etmek için eksik bilgi kalır; sıvı özellikleri ve uygulanan basınç farkı da sonucu belirler. [[K6 s. 140–142]]</p>
 <h3>Kanül seçimi ve sıvının etkisi</h3>
@@ -97,6 +98,7 @@ ${sekil('re', 'Su örneğinde hızı artırın ve akım desenini izleyin')}
 <p class="note"><b>Atlas notu.</b> Kitap su örneğinde dinamik viskozite birimini N·m⁻³·s olarak verir. [[K6 s. 144]] Doğrusu N·m⁻²·s, yani Pa·s’dir; bu birimle Reynolds sayısında boyutlar sadeleşir. [[K6 s. 143–144]]</p>
 <p><b>Hız kaydırıcısında sınırları bulun.</b> Aynı su ve aynı tüp için denklemi hıza göre düzenleyin: <i>v</i> = Re·η/(ρ<i>D</i>). [[K6 s. 143–144]] Re = 2000 için yaklaşık 0,089 m/s, Re = 4000 için yaklaşık 0,178 m/s elde edilir. [[K6 s. 143–144]] Bu iki hız arasında küçük dönmeler görülebilirken suyun ana akım yönü yine tüp boyunca ileridir. [[K6 s. 142–144]] Bunlar verilen su örneğine ait hızlardır; farklı bir çap, yoğunluk veya viskozite ile aynı Reynolds sayısına başka bir hızda ulaşılır. [[K6 s. 143–144]]</p>
 <p>Manşon sorusunda ve tüp sorusunda hangi büyüklüğün sabit tutulduğunu ayırın: manşon altında daralan damarda debi korunurken, su hesabında hız ve çap ayrı ayrı verilmiştir. [[K6 s. 137]] [[K6 s. 144]]</p>
+${sekil('thorpe3b', 'Thorpe tüpünde gazın şamandıra çevresinden geçişi', '[[K6 s. 150–151]]')}
 <h3>Yatak başında ne duyulur, hava yollarında ne değişir?</h3>
 <ul><li><b>Damar sesleri.</b> Ejeksiyon üfürümleri, karotis üfürümleri ve manşonla ölçümde duyulan Korotkoff sesleri türbülansla ilişkilidir. [[K6 s. 144]]</li>
 <li><b>Manşon.</b> Basınç diyastolik değeri aştığında brakiyal arter kısmen daralır; manşon basıncı sistolik değere yaklaşana kadar akım korunur ve dar kesitte kan hızlanır. [[K6 s. 144]] Reynolds sayısındaki artışla gelişen türbülansın sesi stetoskopla duyulabilir. [[K6 s. 144]]</li>

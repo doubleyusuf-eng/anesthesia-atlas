@@ -6,3 +6,7 @@
   .fk05a-sekil .sk-cz-ic { grid-template-columns: minmax(0, 1fr); }
   .fk05a-sekil .sk-cz-p text { font-size: 43px !important; }
 }
+.fk05a-lejant { display: flex; flex-wrap: wrap; gap: .3em 1em; margin-bottom: .45em; }
+.fk05a-lejant b::before { content: ''; display: inline-block; width: 1.3em; margin-right: .35em; vertical-align: middle; border-top: 3px solid var(--c-basic); }
+.fk05a-lejant b:nth-child(2)::before { border-top: 2px dashed var(--c-clin); }
+.fk05a-lejant b:nth-child(3)::before { border-top: 4px solid var(--accent); }
