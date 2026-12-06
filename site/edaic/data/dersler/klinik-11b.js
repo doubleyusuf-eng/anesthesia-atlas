@@ -74,9 +74,17 @@ const KL11B_VENLER = [
   {x:125,y:399,ad:'Subklavyen ven',metin:'Üst gövdedeki diğer seçenek subklavyen vendir ve buraya yerleştirilen geçici kateter de hemodiyaliz için kullanılabilir. [[K7 s. 1281]]'},
   {x:758,y:361,ad:'Femoral ven',metin:'Sağ panelde işaretlenen femoral ven, geçici hemodiyaliz erişimi için alt ekstremiteden kullanılabilecek yoldur. [[K7 s. 1281]]'}
 ];
+const KL11B_DIPNOT = {
+  neden: 'Aort, renal arter, böbrek, üreter ve mesane ile büyütülmüş nefron şematiktir. Sınıflama ve yaklaşım: [[K7 s. 1273–1275]]',
+  seyir: 'Eğriler şematiktir; kitaptaki sayılar 400 mL/gün sınırı, yaklaşık 2 haftalık oligüri ve 1 yılı bulabilen iyileşmedir. [[K7 s. 1274]]',
+  diyaliz: 'İçi boş lifli diyalizör kesiti ve doku çizimleri şematiktir. Geçici bulgular tedaviyi izleyen saatlerde düzelir. [[K7 s. 1277]]',
+  metabolik: 'Plazma potasyum göstergesi şematiktir; kitabın sayısal sınırı kreatinin klirensinin 5 mL/dk altına inmesidir. [[K7 s. 1278]]',
+  organ: 'Alveol, interstisyum ve kapiller kesiti şematiktir. Anemi ve dolaşım: [[K7 s. 1279]] Akciğer: [[K7 s. 1280]]',
+  inceleme: 'Solunum izi, EKG ve dört odacık eko görüntüsü şematiktir; neye bakılacağı: [[K7 s. 1280]] [[K7 s. 1282]]'
+};
 const kl11bSekil = (id, baslik) => `<div class="viz kl11b-sekil"><div class="viz-head"><h3>${baslik}</h3></div>
-<div data-viz="kl11b_${id}">${(KL11B_DALLAR[id] || KL11B_VENLER.map(n => [n.ad, '', '', '', n.metin])).map(([ad,,,,metin]) => `<p><b>${ad}</b> · ${metin}</p>`).join('')}</div>
-<p class="viz-cap" aria-live="polite"></p></div>`;
+<div data-viz="kl11b_${id}">${(KL11B_DALLAR[id] || KL11B_VENLER.map(n => [n.ad, '', '', '', n.metin])).slice(0, id === 'metabolik' ? 1 : 9).map(([ad,,,,metin]) => `<p><b>${ad}</b> · ${metin}</p>`).join('')}</div>
+<p class="viz-cap" aria-live="polite"></p>${KL11B_DIPNOT[id] ? `<p class="viz-foot">${KL11B_DIPNOT[id]}</p>` : ''}</div>`;
 SAYFALAR['dersler/klinik/11b'] = {
   grup: 'dersler', eyebrow: 'Klinik · Bölüm 11 · Ders 11b',
   baslik: 'Akut ve kronik böbrek yetmezliğinin sistemik etkileri ve preoperatif hazırlık',
@@ -85,7 +93,7 @@ SAYFALAR['dersler/klinik/11b'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL11B_NAV.map(([id,ad]) => `<button type="button" data-scroll="kl11b-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl11b-neden"><h2>Akut yetmezlikte sorun nerede?</h2>
 <p>Böbrek işlevi hızla bozulduğunda protein ve amino asit metabolizmasından gelen azotlu atıklar birikir (azotemi). [[K7 s. 1273]] Bu ürünlerin çoğu toksik etki gösterir ve böbreğin metabolik işlevindeki azalma da çoklu organ bozukluğuna katkıda bulunabilir. [[K7 s. 1273]]</p>
-${kl11bSekil('neden','Nedeni seçerek ilk yaklaşımı belirleyin')}
+${kl11bSekil('neden','Sorun nerede: perfüzyon, böbrek dokusu ya da idrar yolu')}
 <p>Prerenal ve postrenal yetmezlikte gidişi belirleyen, nedenin ne kadar erken tanınıp düzeltildiğidir. [[K7 s. 1274–1275]]</p>
 <h3>İlk değerlendirmede tedavi öncelikleri</h3>
 <ul><li><b>Perfüzyon ve ilaçlar.</b> Geri döndürülebilir nedenleri düzelt, kalp debisini ve böbrek kan akımını en uygun düzeye getir, sürdürülen ilaçların dozlarını klirense göre ayarla. [[K7 s. 1274]]</li>
@@ -95,13 +103,13 @@ ${kl11bSekil('neden','Nedeni seçerek ilk yaklaşımı belirleyin')}
 
 <section class="wrap blk ders-sec" id="kl11b-seyir"><h2>İdrar çıkışı ile böbrek işlevini ayrı izleyin</h2>
 <p>Oligürik ve nonoligürik yetmezlikte hem glomerüler filtrasyon hem tübül işlevi bozulur. [[K7 s. 1274]]</p>
-${kl11bSekil('seyir','Oligürik intrinsik yetmezliğin zaman çizelgesi')}
+${kl11bSekil('seyir','Oligürik ve nonoligürik seyirde idrar çıkışı ve GFR')}
 <p><b>Nonoligürik seyirde</b> günlük idrar miktarı 400 mL’nin üzerindedir, ancak oluşan idrarın niteliği bozulmuştur. [[K7 s. 1274]] Glomerüler filtrasyon hızı (GFR) görece daha iyi korunur, işlev kaybı genellikle daha hafiftir ve belirgin bir diüretik evre çoğu kez görülmez. [[K7 s. 1274]]</p>
 <a href="#/dersler/fizyoloji/68">Fizyoloji · Renal filtrasyon ve geri emilim</a></section>
 
 <section class="wrap blk ders-sec" id="kl11b-diyaliz"><h2>Kronik hastalık ve diyaliz sonrasında beklenenler</h2>
 <p>Kronik böbrek hastalığının (KBH) sık nedenleri hipertansif nefroskleroz, diyabetik nefropati, kronik glomerülonefrit ve polikistik böbrek hastalığıdır. [[K7 s. 1275]]</p>
-${kl11bSekil('diyaliz','Diyaliz sonrası bulgunun mekanizmasını bulun')}
+${kl11bSekil('diyaliz','Diyaliz sırasında gelişen geçici bulguların mekanizması')}
 <p>Tedaviyle düzeltilmemiş sistemik bulgular genellikle GFR 25 mL/dk altına indiğinde belirginleşir. [[K7 s. 1275]] Kitap, GFR 10 mL/dk altında yaşamın sürdürülmesi için hemodiyaliz, hemofiltrasyon veya periton diyaliziyle renal replasman tedavisi (RRT) gerektiğini belirtir. [[K7 s. 1275]]</p>
 <p>Ağır KBH’nin yaygın etkileri genellikle RRT ile kontrol edilebilir ve nakil yapılmayan son dönem hastaların çoğu haftada üç kez tedavi alır. [[K7 s. 1277]] Hipotansiyon, nötropeni, hipoksemi ve dengesizlik sendromu gelişirse bunlar çoğu kez geçicidir ve tedaviyi izleyen saatlerde düzelir. [[K7 s. 1277]]</p>
 <h3>Replasman tedavisinin komplikasyonları</h3>
@@ -112,7 +120,9 @@ ${kl11bSekil('diyaliz','Diyaliz sonrası bulgunun mekanizmasını bulun')}
 
 <section class="wrap blk ders-sec" id="kl11b-metabolik"><h2>Elektrolit, asit–baz ve endokrin değişiklikler</h2>
 <p>Potasyumu yorumlarken böbreğin atılım kapasitesini ve hastaya gelen potasyum yükünü birlikte değerlendirin. [[K7 s. 1278]]</p>
-${kl11bSekil('metabolik','Bozulan dengeyi seçin')}
+<ul><li><b>Kalsiyum.</b> ${KL11B_DALLAR.metabolik[1][4]}</li>
+<li><b>Su ve sodyum.</b> ${KL11B_DALLAR.metabolik[2][4]}</li></ul>
+${kl11bSekil('metabolik','Potasyum yükü ile böbrekten atılımın dengesi')}
 <ul><li><b>Asit ve diğer elektrolitler.</b> Uçucu olmayan asitlerin atılamaması anyon açığı artmış metabolik asidoza yol açar. [[K7 s. 1278]] Böbrek yetmezliğinde fosfat ve ürik asit düzeyleri sıklıkla yükselir. [[K7 s. 1278]] Magnezyum yüksekliği saptandığında hastanın antasit kullanımını sorgula, çünkü magnezyum içeren preparatlarla alım artmadıkça hipermagnezemi genellikle hafif kalır. [[K7 s. 1278]]</li>
 <li><b>Protein dengesi.</b> Doku proteini hızla kaybedilir ve hipoalbüminemi kolay gelişir. [[K7 s. 1279]] İştahsızlık, diyetle protein kısıtlaması ve diyaliz bu kayba katkıda bulunur. [[K7 s. 1279]]</li>
 <li><b>Glukoz ve lipidler.</b> Tip 2 diyabet KBH’nin sık nedenlerindendir ve KBH’de glukoz intoleransı genellikle periferik insülin direnciyle ilişkilidir. [[K7 s. 1280]] Lipid metabolizmasındaki bozulma sıklıkla hipertrigliseridemiye yol açar ve hızlanmış ateroskleroza katkıda bulunur. [[K7 s. 1280]]</li>
@@ -120,7 +130,7 @@ ${kl11bSekil('metabolik','Bozulan dengeyi seçin')}
 
 <section class="wrap blk ders-sec" id="kl11b-organ"><h2>Anemi, ödem ve diğer organ bulguları</h2>
 <p>Akciğer ödemi gelişen hastada damar içi hacmin yanı sıra kalbin yükünü ve alveol-kapiller geçirgenliği de hesaba katın. [[K7 s. 1279–1280]]</p>
-${kl11bSekil('organ','Oksijen sunumunu ve akciğer ödemini açıklayın')}
+${kl11bSekil('organ','Alveol–kapiller birimde anemi, hacim yükü ve geçirgenlik')}
 <div class="kl11b-kartlar">
 <article class="card"><h3>Anemi ve hemostaz</h3>
 <p>Kreatinin klirensi 30 mL/dk altına düşen hastada anemi hemen daima vardır. [[K7 s. 1279]] Kitap bu grupta ölçülen hemoglobin düzeyinin genellikle 6–8 g/dL aralığında olduğunu bildirir. [[K7 s. 1279]] Eritropoietin ve eritrosit üretimi azalır, eritrosit ömrü kısalır. [[K7 s. 1279]] Gastrointestinal kanama, hemodilüsyon, tekrarlayan enfeksiyonlarla kemik iliği baskılanması ve tetkik için kan alımı da katkıda bulunabilir. [[K7 s. 1279]]</p>
@@ -153,7 +163,7 @@ ${kl11bSekil('erisim','Geçici hemodiyaliz kateteri için üç ven')}
 
 <section class="wrap blk ders-sec" id="kl11b-inceleme"><h2>Ameliyat öncesi hazırlık</h2>
 <p>KBH’de sık bir başvuru, lokal veya bölgesel anestezi altında arteriyovenöz diyaliz fistülü açılması ya da revizyonudur. [[K7 s. 1281]] Diyaliz genellikle ameliyat günü veya önceki gün yapılır, ancak her girişim ve anestezi tekniği öncesinde düzeltilebilir üremik bulgular ele alınmalıdır. [[K7 s. 1281–1282]]</p>
-${kl11bSekil('inceleme','Klinik soruya göre inceleme seçin')}
+${kl11bSekil('inceleme','Klinik soruya göre incelemenin gösterdiği')}
 <p><b>Hacim durumu.</b> Öykü ve muayenede kalp ve solunum işlevini, sıvı yükünü ve hipovolemiyi birlikte değerlendir. [[K7 s. 1282]] Diyalizde aşırı sıvı çekilmesi hipovolemiye yol açabilir ve hastalar diyalizden hemen sonra sıklıkla göreceli hipovolemiktir. [[K7 s. 1280]] [[K7 s. 1282]]</p>
 <p>Güncel ağırlığı önceki diyalizlerin öncesinde ve sonrasında ölçülen ağırlıklarla karşılaştırmak yararlı olabilir. [[K7 s. 1282]] Hacim yükünden kuşkulanıldığında eldeki hemodinamik veriler ve akciğer grafisi klinik değerlendirmeyi destekleyebilir. [[K7 s. 1282]]</p>
 <p><b>Kan ve biyokimya.</b> Ameliyat öncesi eritrosit transfüzyonu genellikle klinik duruma göre yalnız ağır anemide yapılır. [[K7 s. 1282]] Özellikle nöroaksiyel anestezi düşünülüyorsa kanama zamanı ve koagülasyon incelemeleri veya tromboelastogram yararlı olabilir. [[K7 s. 1282]]</p>

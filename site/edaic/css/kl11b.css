@@ -10,8 +10,7 @@
 }
 .kl11b-ilac dd { margin: .2rem 0 .8rem; }
 .kl11b-sekil .seg { flex-wrap: wrap; }
-.kl11b-sekil .sk-t { font-size: 16px; }
-.kl11b-sekil .sk-svgw { max-width: 42rem; margin-inline: auto; }
+.kl11b-sekil .sk-svgw { width: 100%; max-width: 44rem; margin-inline: auto; }
 @media (max-width: 560px) {
   .kl11b-sekil .sk-cz-p text { font-size: 44px !important; }
 }

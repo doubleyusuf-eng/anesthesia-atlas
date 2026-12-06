@@ -39,6 +39,8 @@ const KL11C_OKUMA = {
   ventilasyon: [
     'Spontan ventilasyon yetersiz kaldığında CO₂ giderek birikir ve solunumsal asidoz mevcut asidemiyi ağırlaştırabilir. [[K7 s. 1285]] Dolaşım ciddi biçimde baskılanabilir, serum potasyumu tehlikeli düzeylere çıkabilir. [[K7 s. 1285]]',
     'Solunumsal alkaloz hemoglobinin oksijen ayrışma eğrisini sola kaydırır. [[K7 s. 1285]] Önceden var olan hipokalsemi ağırlaşabilir ve serebral kan akımı azalabilir. [[K7 s. 1285]]'
+,
+    'Genel anestezideki böbrek yetmezliği hastasında kontrollü ventilasyon düşünülür; amaç CO₂ birikiminden de solunumsal alkalozdan da kaçınmaktır. [[K7 s. 1285]]'
   ],
   sivi: [
     'Fizyolojik etkisi sınırlı yüzeysel bir işlemde yalnız hissedilmeyen sıvı kayıplarını karşılamak yeterlidir. [[K7 s. 1285]]',
@@ -54,7 +56,8 @@ const KL11C_OKUMA = {
   perfuzyon: [
     'Başlangıçta böbrek perfüzyonu zaten azalmış olabilir: hipovolemi üzerine anestezi indüksiyonu eklendiğinde arter basıncı sıklıkla düşer. [[K7 s. 1288]]',
     'Vazopresör verilmezse hipotansiyon genellikle entübasyon veya cerrahi uyarıya kadar sürer. [[K7 s. 1288]] Basınçtaki ilk düşüşün ardından sempatik uyarı ya da ilaçlar renal vazokonstriksiyona yol açarak perfüzyonu daha da azaltabilir. [[K7 s. 1288]]',
-    'Perfüzyon azalması sürerse ameliyat sonrasında böbrek işlev bozukluğu veya yetmezliği gelişmesine katkıda bulunabilir. [[K7 s. 1288]] Bu gidişi önlemek için müdahale zamanı indüksiyondan öncedir: yeterli preoperatif hidrasyon çoğu hastada bu olay dizisinin başlamasını engeller. [[K7 s. 1288]]'
+    'Perfüzyon azalması sürerse ameliyat sonrasında böbrek işlev bozukluğu veya yetmezliği gelişmesine katkıda bulunabilir. [[K7 s. 1288]] Bu gidişi önlemek için müdahale zamanı indüksiyondan öncedir: yeterli preoperatif hidrasyon çoğu hastada bu olay dizisinin başlamasını engeller. [[K7 s. 1288]]',
+    'Damar içi hacim indüksiyondan önce yeterliyse hipotansiyon, ardından gelen renal vazokonstriksiyon ve süren hipoperfüzyon dizisi çoğu hastada başlamaz. [[K7 s. 1288]]'
   ],
   darlik: [
     'Sol renal arterin aortadan çıktığı yerden böbreğe kadar uzanan yolunu izleyin. [[K7 s. 1289–1291]]',
@@ -64,11 +67,20 @@ const KL11C_OKUMA = {
   ],
   girisim: [
     'İzole renal arter darlığı perkütan stentle düzeltilebilir. [[K7 s. 1291]] İşlem lokal anesteziyle, bilinçli sedasyon veya derin sedasyon altında yapılabilir. [[K7 s. 1291]]',
-    'Açık revaskülarizasyonda büyük kan kayıpları, sıvı yer değiştirmeleri ve belirgin hemodinamik değişiklikler beklenebilir. [[K7 s. 1291]] Geniş retroperitoneal diseksiyon sıklıkla önemli hacimde intravenöz replasman gerektirir. [[K7 s. 1292]]',
+    'Aortorenal baypasta safen ven, sentetik greft ya da hipogastrik arter segmenti kullanılır. [[K7 s. 1291]] Tekniğe göre aort kros klempi yönetimi güçleştirir; anastomoz sırasında etkilenen böbreğe topikal soğutma uygulanabilir. [[K7 s. 1292]]',
+    'Sol renal artere splenik arterden baypas yapılabilir. [[K7 s. 1291]] Her açık girişimde büyük kan kaybı olasılığı nedeniyle geniş lümenli damar yolu ve sürekli intraarteriyel basınç izlemi kullanılır; heparinizasyon kanamayı artırır. [[K7 s. 1292]]',
     'Hastaların çoğunda hipertansiyon zamanla düzelir veya belirgin hafifler. [[K7 s. 1292]] Bununla birlikte erken postoperatif dönemde basınç oldukça değişken olabildiğinden yakın hemodinamik takip ameliyattan sonra da sürdürülür. [[K7 s. 1292]]'
   ]
 };
-const kl11cSekil = (ad, baslik) => `<div class="viz kl11c-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl11c_${ad}">${KL11C_OKUMA[ad].map(m => '<p>' + m + '</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+const KL11C_NOT = {
+  entubasyon: 'Karar akışı K7 metninden çizilmiştir; bu bölümde kitap şekli yoktur. [[K7 s. 1284–1285]]',
+  ventilasyon: 'Kapnogram ve panel eğrileri şematiktir; kitap bu etkiler için sayı vermez. [[K7 s. 1285]]',
+  sivi: 'Klorür noktaları şematiktir; kitaptaki tek sayısal değer laktatlı Ringer’in 4 mEq/L potasyumudur. [[K7 s. 1286]]',
+  rezerv: 'Klirens sınırları kitaptandır; nefron simgeleri normal 120 mL/dk’ya göre orantılıdır. [[K7 s. 1286]]',
+  perfuzyon: 'Eğriler şematiktir; kitap sırayı anlatır, sayısal değer vermez. [[K7 s. 1288]]',
+  girisim: 'Ön görünüm, şematik; hastanın solu görüntünün sağındadır. [[K7 s. 1291–1292]]'
+};
+const kl11cSekil = (ad, baslik) => `<div class="viz kl11c-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl11c_${ad}">${KL11C_OKUMA[ad].map(m => '<p>' + m + '</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${KL11C_NOT[ad] ? '<p class="viz-foot">' + KL11C_NOT[ad] + '</p>' : ''}</div>`;
 const KL11C_NAV = [['induksiyon','İndüksiyon'],['idame','Ventilasyon ve idame'],['sivi','Sıvı seçimi'],['rezerv','Böbrek rezervi'],['perfuzyon','Perfüzyon'],['vaka','Renal arter darlığı'],['girisim','Revaskülarizasyon'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
 SAYFALAR['dersler/klinik/11c'] = {
   grup: 'dersler', eyebrow: 'Klinik · Bölüm 11 · Ders 11c',

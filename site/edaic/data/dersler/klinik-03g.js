@@ -48,8 +48,8 @@ SAYFALAR['dersler/klinik/03g'] = {
 
 <section class="wrap blk ders-sec" id="kl03g-giris"><h2>Erişkine ulaşan konjenital kalp hastası</h2>
 <p class="intro">Konjenital kalp hastalığı canlı doğumların yaklaşık %1’inde görülür ve düzeltilmiş ya da palyatif cerrahi geçirmiş erişkinlerin sayısı giderek artmaktadır. [[K7 s. 779]]</p>
-${kl03gSekil('siniflama','Sınıflamada bir grup seçin','Lezyonlar obstrüksiyon ve şant yönüne göre üç gruba, sağdan sola şantlar da pulmoner kan akımına göre iki alt gruba ayrılır; seçilen grubun belirti mekanizması altta açılır. [[K7 s. 779–781]]','Şematik. Tedavi edilmeden erişkinliğe ulaşabilen altı defekt yıldızla işaretlidir. [[K7 s. 779]]')}
-<p>Bu hastalar kalp dışı cerrahide ve doğumda karşınıza çıkabilir; anesteziden önce orijinal defektin anatomisini ve yapılmış onarımları bilmek şarttır. [[K7 s. 779]] Kitap, karmaşık ve değişken patofizyoloji nedeniyle sınıflamanın güç olduğunu vurgular. [[K7 s. 779]]</p>
+${kl03gSekil('siniflama','Grup seçin: kalpte mekanizma ve akım','Her grup gerçek biçimli kalp kesitinde canlandırılır: obstrüksiyonda daralan çıkış yolları, soldan sağa şantta sağ kalbe dönen oksijenli kan, sağdan sola şantta aorta karışan oksijensiz kan; çubuklar pulmoner ve sistemik akımı karşılaştırır. [[K7 s. 779–781]]','Şematik; akım çubukları göreli. Erişkine ulaşanlar görünümü tedavisiz erişkinliğe ulaşabilen altı defektin yerini gösterir. [[K7 s. 779]]')}
+<p>Bu hastalar kalp dışı cerrahide ve doğumda karşınıza çıkabilir; anesteziden önce orijinal defektin anatomisini ve yapılmış onarımları bilmek şarttır. [[K7 s. 779]] Kitap, karmaşık ve değişken patofizyoloji nedeniyle sınıflamanın güç olduğunu vurgular. [[K7 s. 779]] Tedavisiz erişkinliğe ulaşabilen yaygın defektler: biküspit aort kapağı, aort koarktasyonu, pulmoner kapak stenozu, ostium sekundum ASD, VSD ve PDA. [[K7 s. 779]]</p>
 <table class="tbl"><thead><tr><th>Grup</th><th>Lezyonlar</th></tr></thead><tbody>
 <tr><td>Çıkış obstrüksiyonu</td><td>Sol ventrikül: aort koarktasyonu, aort stenozu; sağ ventrikül: pulmoner kapak stenozu [[K7 s. 780]]</td></tr>
 <tr><td>Soldan sağa şant</td><td>VSD, PDA, ASD, endokardiyal yastık defekti, parsiyel anormal pulmoner venöz dönüş [[K7 s. 780]]</td></tr>
@@ -74,7 +74,7 @@ ${kl03gSekil('eritrositoz','Hematokrit ve belirtilere göre eritrositoz','Hemato
 
 <section class="wrap blk ders-sec" id="kl03g-risk"><h2>Dört hasta grubu ve perioperatif risk</h2>
 <p class="intro">Planı önce hastanın cerrahi öyküsü belirler: tam düzeltilmiş hasta çoğu zaman normal hasta gibidir, ötekilerde defektin patofizyolojisini bilmek gerekir. [[K7 s. 781]]</p>
-${kl03gSekil('risk','Hasta grubunu ve risk sınıfını seçin','Bir grup seçildiğinde o hastada beklenen sorunlar, bir risk sınıfı seçildiğinde o sınıfın ölçütleri açılır. [[K7 s. 781–782]]','Risk tablosu ACC/AHA 2008 erişkin konjenital kalp hastalığı kılavuzundan alınmıştır. [[K7 s. 782]]')}
+${kl03gSekil('risk','Sağ kalanlarda altı sorunun yeri','Bir sorun seçin: kalpteki yeri numarayla vurgulanır ve mekanizması canlandırılır; risk tablosunda karşılığı varsa rozetle belirtilir. [[K7 s. 781–782]]','Şematik; aritmi ve endokardit için gösterilen yerler örnektir. Risk tablosu ACC/AHA 2008 kılavuzundan alınmıştır. [[K7 s. 782]]')}
 <ol><li>Düzeltici kalp cerrahisi geçirmiş ve başka ameliyat gerekmeyenler: profilaktik antibiyotik dışında yönetim normal hastadaki gibi olabilir. [[K7 s. 781]] <a href="#/dersler/klinik/03f">Endokardit profilaksisi →</a></li>
 <li>Yalnız palyatif cerrahi geçirmiş olanlar. [[K7 s. 781]]</li>
 <li>Henüz hiç kalp cerrahisi geçirmemiş olanlar. [[K7 s. 781]]</li>
@@ -88,7 +88,7 @@ ${kl03gSekil('risk','Hasta grubunu ve risk sınıfını seçin','Bir grup seçil
 
 <section class="wrap blk ders-sec" id="kl03g-ps"><h2>Obstrüktif lezyon: pulmoner stenoz</h2>
 <p class="intro">Pulmoner kapak stenozu sağ ventrikül çıkışını tıkar ve konsantrik sağ ventrikül hipertrofisine yol açar. [[K7 s. 783]]</p>
-${kl03gSekil('ps','Pulmoner stenozda anatomi ve anestezi hedefleri','Anatomi görünümünde kubbeleşen kapak, hipertrofik sağ ventrikül ve poststenotik genişleme; hedef görünümünde kalp hızı, ön yük ve PVR için yön okları gösterilir. [[K7 s. 783]]','Şematik; boyutlar ölçekli değildir.')}
+${kl03gSekil('ps','Pulmoner stenozda anatomi ve anestezi hedefleri','Anatomi görünümünde kubbeleşen kapak, hipertrofik sağ ventrikül, poststenotik genişleme ve sağ ventrikül–pulmoner arter basınç farkı; hedef görünümünde kalp hızı, ön yük ve PVR göstergeleri. [[K7 s. 783]]','Şematik; basınç çubukları göreli, yalnız 60–80 mm Hg eşiği kitaptandır.')}
 <ul><li><b>Seyir.</b> Ağır obstrüksiyon yenidoğan döneminde ortaya çıkar, hafif dereceler erişkinliğe kadar fark edilmeyebilir. [[K7 s. 783]]</li>
 <li><b>Kapak.</b> Genellikle deformedir, biküspit ya da trikuspittir; yaprakçıklar kısmen yapışıktır ve ekokardiyografide sistolik kubbeleşme gösterir. [[K7 s. 783]] Pulmoner arterde sıklıkla poststenotik genişleme vardır. [[K7 s. 783]]</li>
 <li><b>Belirti.</b> Sağ kalp yetersizliği tablosudur: sınırlı pulmoner akım ve dokulardaki artmış oksijen ekstraksiyonu nedeniyle eforla yorgunluk, dispne ve periferik siyanoz gelişir. [[K7 s. 783]]</li>
@@ -98,7 +98,7 @@ ${kl03gSekil('ps','Pulmoner stenozda anatomi ve anestezi hedefleri','Anatomi gö
 
 <section class="wrap blk ders-sec" id="kl03g-basit"><h2>Basit şantlar: Qp/Qs ve SVR–PVR dengesi</h2>
 <p class="intro">Basit şant sağ ve sol kalp arasındaki izole anormal bağlantıdır; sol taraftaki basınç normalde yüksek olduğundan kan soldan sağa akar ve sağ kalp ile akciğerden geçen akım artar. [[K7 s. 783]]</p>
-${kl03gSekil('denge','Defekt büyüklüğü ve SVR/PVR oranı','Defekt küçükken akım yalnız açıklığa bağlıdır; büyük defektte SVR/PVR oranı kaydırıldıkça okun yönü ve Qp/Qs değişir. [[K7 s. 783–784]]','Qp/Qs değerleri şematiktir; kitap yalnız 1’e göre yönü tanımlar.')}
+${kl03gSekil('denge','Defekt büyüklüğü ve SVR/PVR oranı','Defekt küçükken akım yalnız açıklığa bağlıdır ve terazi devre dışıdır; büyük defektte SVR/PVR oranı kaydırıldıkça VSD’deki okun yönü, pulmoner akım ve Qp/Qs değişir. [[K7 s. 783–784]]','Qp/Qs değerleri şematiktir; kitap yalnız 1’e göre yönü tanımlar.')}
 <p>Bağlantının büyüklüğüne ve yerine göre sağ ventrikül de sol taraf basınçlarına maruz kalır ve hem basınç hem hacim yükü oluşur. [[K7 s. 783]] Sağ ventrikül ardyükü normalde sol ventrikülün %5’i kadar olduğundan küçük bir soldan sağa basınç farkı bile pulmoner akımı çok artırır. [[K7 s. 783]]</p>
 <table class="tbl"><thead><tr><th>Qp/Qs</th><th>Anlamı</th></tr></thead><tbody>
 <tr><td>&gt; 1</td><td>Genellikle soldan sağa şant [[K7 s. 783]]</td></tr><tr><td>&lt; 1</td><td>Sağdan sola şant [[K7 s. 783]]</td></tr>
@@ -111,7 +111,7 @@ ${kl03gSekil('denge','Defekt büyüklüğü ve SVR/PVR oranı','Defekt küçükk
 
 <section class="wrap blk ders-sec" id="kl03g-eisenmenger"><h2>Artan pulmoner akımın sonuçları ve Eisenmenger</h2>
 <p class="intro">Büyük soldan sağa şant önce akciğeri ıslatır, yıllar içinde de PVR’yi geri dönüşsüz yükselterek şantı tersine çevirebilir. [[K7 s. 784]]</p>
-${kl03gSekil('eisenmenger','Yıllar içinde şantın tersine dönüşü','Adımları ilerletin: artan akım konjesyon yapar, damar değişiklikleri PVR’yi yükseltir, sağ basınç sol basıncı geçince ok tersine döner. [[K7 s. 784]]','Zaman ekseni şematiktir; kitap “birkaç yıl” der.')}
+${kl03gSekil('eisenmenger','Yıllar içinde şantın tersine dönüşü','Adımları ilerletin: VSD’den artan akım akciğerde konjesyon ve bronş basısı yapar, arteriyol duvarı kalınlaşıp PVR yükselir, sağ basınç sol basıncı geçince ok tersine döner. [[K7 s. 784]]','Zaman ekseni ve basınç çubukları şematiktir; kitap “birkaç yıl” der.')}
 <ul><li><b>Akciğer suyu.</b> Pulmoner damar konjesyonu ve ekstravasküler akciğer suyu artışı gaz alışverişini bozar, kompliyansı azaltır ve solunum işini artırır. [[K7 s. 784]]</li>
 <li><b>Bronş basısı.</b> Genişleyen sol atriyum sol ana bronşa, gerilen pulmoner damarlar daha küçük bronşlara bası yapar. [[K7 s. 784]]</li>
 <li><b>Eisenmenger sendromu.</b> Kronik artmış akım PVR’yi geri dönüşsüz yükseltir, sağ ventrikül hipertrofiye olur ve sağ basınçlar giderek artar. [[K7 s. 784]] İleri hastalıkta sağ kalp basıncı sol kalbi aşar ve şant sağdan sola döner. [[K7 s. 784]]</li></ul>
@@ -119,7 +119,7 @@ ${kl03gSekil('eisenmenger','Yıllar içinde şantın tersine dönüşü','Adıml
 
 <section class="wrap blk ders-sec" id="kl03g-asd"><h2>Atriyal septal defektler</h2>
 <p class="intro">Ostium sekundum ASD en sık tiptir ve genellikle fossa ovalis bölgesinde izole bir lezyondur. [[K7 s. 784]]</p>
-${kl03gSekil('asd','ASD tipini seçin','Seçilen defekt atriyal septumdaki yerinde vurgulanır ve eşlik eden anomali etiketlenir. [[K7 s. 784–785]]','Sağ atriyumdan bakışla şematik septum.')}
+${kl03gSekil('asd','ASD tipini seçin','Açılmış sağ atriyumda septum yüzü: seçilen defekt yerinde vurgulanır, soldan sağa akım canlandırılır; yan panel eşlik eden anomaliyi çizer. [[K7 s. 784–785]]','Sağ atriyumdan bakış, şematik.')}
 <ul><li><b>Sekundum.</b> Bazen parsiyel anormal pulmoner venöz dönüş eşlik eder, en sık sağ üst pulmoner ven; tek ya da çok sayıda (fenestre) açıklık olabilir. [[K7 s. 784]]</li>
 <li><b>Sinüs venozus.</b> Daha seyrek görülür ve genellikle başka anomalilerle birliktedir; septumun üst kısmında, superior vena kavaya yakındır ve sağ pulmoner venlerden biri ya da birkaçı sıklıkla superior vena kavaya açılır. [[K7 s. 784–785]]</li>
 <li><b>Primum.</b> Septumun alt kısmında, mitral ve triküspit kapakların üzerindedir; çoğu hastada mitral ön yaprakçıkta yarık, bazılarında anormal triküspit septal yaprakçığı vardır. [[K7 s. 785]] Şant sıklıkla büyüktür ve belirgin mitral yetersizliği gelişebilir. [[K7 s. 785]]</li></ul>
@@ -128,7 +128,7 @@ ${kl03gSekil('asd','ASD tipini seçin','Seçilen defekt atriyal septumdaki yerin
 
 <section class="wrap blk ders-sec" id="kl03g-vsd"><h2>Ventriküler septal defektler</h2>
 <p class="intro">VSD sık bir defekttir ve konjenital kalp hastalıklarının %25–35’ine kadarını oluşturur. [[K7 s. 785]]</p>
-${kl03gSekil('vsd','VSD yerini seçin','Septumda seçilen yer vurgulanır; altta sıklığı ve eşlik eden sorunu yazılır. [[K7 s. 785]]','Sağ ventrikülden bakışla şematik septum.')}
+${kl03gSekil('vsd','VSD yerini ve büyüklüğünü seçin','Serbest duvarı kaldırılmış sağ ventrikülde septum yüzü: seçilen defekt yerinde vurgulanır, soldan sağa jet büyüklükle değişir; panel izlem ya da cerrahi kararını gösterir. [[K7 s. 785–786]]','Sağ ventrikülden bakış, şematik.')}
 <ul><li><b>Membranöz (infrakristal).</b> En sık tiptir; arka konumda, triküspit septal yaprakçığının önündedir. [[K7 s. 785]]</li>
 <li><b>Müsküler.</b> İkinci sıklıktadır; septumun orta ya da apikal kısmında tek ya da İsviçre peyniri gibi çok sayıda açıklık olabilir. [[K7 s. 785]]</li>
 <li><b>Subpulmoner (suprakristal).</b> Sağ koroner kapakçık defekte prolabe olabildiğinden sıklıkla aort yetersizliği eşlik eder. [[K7 s. 785]]</li>
@@ -139,7 +139,7 @@ ${kl03gSekil('vsd','VSD yerini seçin','Septumda seçilen yer vurgulanır; altta
 
 <section class="wrap blk ders-sec" id="kl03g-diger"><h2>AV septal defekt, PDA ve kısmi anormal venöz dönüş</h2>
 <p class="intro">Bu üç lezyon da ağırlıklı soldan sağa şant yapar; farkları bağlantının yeri ve seyridir. [[K7 s. 786]]</p>
-${kl03gSekil('diger','Lezyonu seçin','Seçilen lezyonun bağlantı yeri kalp şemasında vurgulanır ve şant oku çizilir. [[K7 s. 786]]','Şematik.')}
+${kl03gSekil('diger','Lezyonu seçin','Seçilen lezyonun bağlantı yeri kalp kesitinde vurgulanır ve şant akımı canlandırılır. [[K7 s. 786]]','Şematik.')}
 <table class="tbl"><thead><tr><th>Lezyon</th><th>Anatomi</th><th>Seyir ve anestezi</th></tr></thead><tbody>
 <tr><td>AV septal (endokardiyal yastık, AV kanal) defekt</td><td>Bitişik atriyal ve ventriküler septal defekt, sıklıkla çok anormal AV kapaklar; Down sendromunda sıktır [[K7 s. 786]]</td><td>İki düzeyde büyük şant; mitral ve triküspit yetersizliği ventrikül hacim yükünü artırır; şant önce soldan sağadır, pulmoner hipertansiyon arttıkça belirgin siyanozla Eisenmenger gelişir [[K7 s. 786]]</td></tr>
 <tr><td>Patent duktus arteriyozus</td><td>Ana pulmoner arter ile aort arasındaki bağlantının sürmesi; restriktif ya da restriktif olmayan şant [[K7 s. 786]]</td><td>Prematürelerde kardiyopulmoner kötüleşmenin sık nedenidir; bazen ileri yaşta ortaya çıkar ve torakoskopik düzeltilebilir; hedefler ASD ve VSD’deki gibidir [[K7 s. 786]]</td></tr>
@@ -148,7 +148,7 @@ ${kl03gSekil('diger','Lezyonu seçin','Seçilen lezyonun bağlantı yeri kalp ş
 
 <section class="wrap blk ders-sec" id="kl03g-karmasik"><h2>Karmaşık şantlar: obstrüksiyon şantı sabitler</h2>
 <p class="intro">Bu gruptaki lezyonlar (bazılarına karışım lezyonu denir) çoğu kez hem ventrikül çıkış obstrüksiyonu hem şant yapar; obstrüksiyon akımı tıkanmamış tarafa yöneltir. [[K7 s. 787]]</p>
-${kl03gSekil('karmasik','Obstrüksiyonun derecesini artırın','Hafif obstrüksiyonda SVR/PVR oranı şantı değiştirir; obstrüksiyon arttıkça değişken kısım küçülür, atrezide şant tümüyle sabitlenir ve distal bir şant gerekir. [[K7 s. 787]]','Şematik; sabit ve değişken kısımların oranı sayısal değildir.')}
+${kl03gSekil('karmasik','Obstrüksiyonun derecesini artırın','Sol kalp kesitinde VSD’den aorta geçen oksijensiz akım, sağdaki eğride şantın SVR/PVR oranına göre değişimi görülür: obstrüksiyon arttıkça sabit kısım (sarı alan) büyür, eğri yataylaşır; atrezide şant tümüyle sabitlenir ve PDA gerekir. [[K7 s. 787]]','Şematik; eğrinin sayısal değeri yoktur.')}
 <ul><li><b>Hafif obstrüksiyon.</b> Şantın miktarını SVR/PVR oranı etkiler. [[K7 s. 787]]</li>
 <li><b>Artan obstrüksiyon.</b> Şantın yönünü ve büyüklüğünü giderek sabitler. [[K7 s. 787]]</li>
 <li><b>Atrezi.</b> Herhangi bir kapağın atrezisi obstrüksiyonun en uç biçimidir; şant atrezik kapağın proksimalinde oluşur ve tümüyle sabittir. [[K7 s. 787]] Yaşam, kanın ters yönde aktığı distal bir şanta (genellikle PDA, PFO, ASD ya da VSD) bağlıdır. [[K7 s. 787]]</li></ul>
@@ -162,7 +162,7 @@ ${kl03gSekil('karmasik','Obstrüksiyonun derecesini artırın','Hafif obstrüksi
 
 <section class="wrap blk ders-sec" id="kl03g-fallot"><h2>Fallot tetralojisi</h2>
 <p class="intro">Klasik tabloda sağ ventrikül çıkış obstrüksiyonu, sağ ventrikül hipertrofisi ve ata biner aortla birlikte VSD bulunur. [[K7 s. 787]]</p>
-${kl03gSekil('fallot','Fallot’ta anatomiden nöbet tedavisine','Adımlar anatomiyi, sabit ve değişken şantı, anestezi hedeflerini ve hipersiyanotik nöbet tedavisini sırayla gösterir. [[K7 s. 787–788]]','Şematik kalp; ilaç dozu kitaptandır.')}
+${kl03gSekil('fallot','Fallot’ta anatomiden nöbet tedavisine','Adımlar ata binen aortlu kalp kesitinde anatomiyi, sabit ve değişken şantı, dinamik infundibüler daralmayı, iki cerrahi yolu, anestezi hedeflerini ve hipersiyanotik nöbet tedavisini canlandırır. [[K7 s. 787–788]]','Şematik kalp; ilaç dozu kitaptandır.')}
 <ul><li><b>Obstrüksiyon.</b> Çoğu hastada subpulmonik kasın (krista ventrikülaris) hipertrofisine bağlı infundibüler stenozdur; en az %20–25’inde pulmoner stenoz, küçük bir kısmında supravalvüler obstrüksiyon da vardır. [[K7 s. 787]] Pulmoner kapak sıklıkla biküspit, daha seyrek atreziktir. [[K7 s. 787]]</li>
 <li><b>Dinamik bileşen.</b> İnfundibüler obstrüksiyon sempatik tonusla artabilir ve çok küçük hastalardaki hipersiyanotik nöbetlerden büyük olasılıkla sorumludur. [[K7 s. 787]]</li>
 <li><b>Şant.</b> Aorta hem oksijensiz sağ ventrikül kanı hem oksijenli sol ventrikül kanı atılır. [[K7 s. 787]] Sabit kısmı obstrüksiyonun ağırlığı, değişken kısmı SVR ve PVR belirler. [[K7 s. 787]]</li></ul>
@@ -174,7 +174,7 @@ ${kl03gSekil('fallot','Fallot’ta anatomiden nöbet tedavisine','Adımlar anato
 
 <section class="wrap blk ders-sec" id="kl03g-fontan"><h2>Triküspit atrezisi ve Fontan dolaşımı</h2>
 <p class="intro">Triküspit atrezisinde kan sağ atriyumdan yalnız PFO ya da ASD yoluyla çıkabilir; sol ventrikülden akciğere ulaşması için de PDA ya da VSD gerekir. [[K7 s. 788]]</p>
-${kl03gSekil('fontan','Doğumdan Fontan’a tedavi basamakları','Basamaklar ilerledikçe pulmoner akımın kaynağı duktustan şanta, sonra doğrudan sistemik venlere geçer; son adımda Fontan başarısının üç koşulu vurgulanır. [[K7 s. 788]]','Şematik; aşamaların yaşları kitapta verilmez.')}
+${kl03gSekil('fontan','Doğumdan Fontan’a tedavi basamakları','Basamaklar ilerledikçe pulmoner akımın kaynağı duktustan şanta, sonra doğrudan sistemik venlere geçer; son adımda pasif akımı sağlayan basınç farkı çizilir. [[K7 s. 788]]','Şematik; basınç sütunları göreli, aşamaların yaşları kitapta verilmez.')}
 <ol><li><b>Doğum.</b> Siyanoz genellikle doğumda belirgindir ve ağırlığı sağlanan pulmoner akıma bağlıdır. [[K7 s. 788]] Erken yaşam duktusu açık tutan prostaglandin E1 infüzyonuna bağlıdır; perkütan balon atriyal septostomi eklenebilir. [[K7 s. 788]]</li>
 <li><b>Ağır siyanoz.</b> Erken dönemde modifiye BTT şantı gerekir. [[K7 s. 788]]</li>
 <li><b>Glenn.</b> Bazı merkezlerde Fontan’dan önce ya da onun yerine superior vena kavadan ana pulmoner artere iki yönlü Glenn şantı yapılır. [[K7 s. 788]]</li>
@@ -184,7 +184,7 @@ ${kl03gSekil('fontan','Doğumdan Fontan’a tedavi basamakları','Basamaklar ile
 
 <section class="wrap blk ders-sec" id="kl03g-tga"><h2>Büyük arter transpozisyonu ve trunkus arteriyozus</h2>
 <p class="intro">Transpozisyonda venöz dönüş olağan atriyumlara gelir, ama aort sağ ventrikülden, pulmoner arter sol ventrikülden çıkar: oksijensiz kan sistemik dolaşıma, oksijenli kan akciğere geri döner. [[K7 s. 789]]</p>
-${kl03gSekil('tga','Dolaşımı ve onarımı seçin','Her seçenekte oksijenli ve oksijensiz kanın yolu iki renkle çizilir; onarım seçeneklerinde bağlantının nasıl değiştiği vurgulanır. [[K7 s. 789]]','Şematik.')}
+${kl03gSekil('tga','Dolaşımı ve onarımı seçin','Her seçenekte oksijenli ve oksijensiz kanın yolu iki renkle akar; onarımlarda bağlantının nasıl değiştiği, trunkusta PVR’nin zamanla seyri gösterilir. [[K7 s. 789]]','Şematik; PVR eğrisi sayısal değildir.')}
 <ul><li><b>Karışım.</b> Yaşam yalnız foramen ovale ve PDA üzerinden karışımla mümkündür; VSD karışımı artırır ve hipoksemiyi azaltır. [[K7 s. 789]] Genellikle prostaglandin E1 infüzyonu gerekir. [[K7 s. 789]]</li>
 <li><b>Arteriyel switch.</b> Aort kesilip sol ventriküle, pulmoner arter kesilip sağ ventriküle bağlanır; koroner arterler eski pulmoner arter köküne yeniden yerleştirilir, varsa VSD kapatılır. [[K7 s. 789]]</li>
 <li><b>Atriyal switch (Senning).</b> Arteriyel switch mümkün değilse daha seyrek yapılır: atriyum duvarından atriyum içi bir baffle oluşturulur, pulmoner venöz kan bir ASD üzerinden sağ ventriküle geçer ve sistemik dolaşıma atılır. [[K7 s. 789]]</li>
@@ -194,7 +194,7 @@ ${kl03gSekil('tga','Dolaşımı ve onarımı seçin','Her seçenekte oksijenli v
 
 <section class="wrap blk ders-sec" id="kl03g-hlhs"><h2>Hipoplastik sol kalp sendromu</h2>
 <p class="intro">Bu sendromda aort kapağı atreziktir ve sol ventrikül belirgin gelişmemiştir; sağ ventrikül hem sistemik hem pulmoner dolaşımın ana pompasıdır. [[K7 s. 790]]</p>
-${kl03gSekil('hlhs','Anatomi, Norwood ve hibrit yaklaşım','Seçenekler doğal anatomiyi, Norwood onarımını ve hibrit palyasyonu karşılaştırır; aorta giden akımın kaynağı her görünümde vurgulanır. [[K7 s. 790]]','Şematik.')}
+${kl03gSekil('hlhs','Anatomi, Norwood ve hibrit yaklaşım','Seçenekler doğal anatomiyi, Norwood onarımını ve hibrit palyasyonu karşılaştırır; aorta giden akımın kaynağı her görünümde canlandırılır. [[K7 s. 790]]','Şematik.')}
 <p>Sağ ventrikül pulmoner artere normal atar; aorta giren akımın tamamı ya da tamamına yakını genellikle PDA’dan gelir. [[K7 s. 790]] Cerrahi seçenekler Norwood onarımı ve hibrit palyasyondur. [[K7 s. 790]]</p>
 <div class="grid2"><div class="card"><h3>Norwood</h3><p>Hipoplastik aort ile ana pulmoner arterden yeni bir aort oluşturulur, pulmoner akım BTT şantıyla sağlanır ve sağ ventrikül sistemik pompa olur. [[K7 s. 790]]</p></div>
 <div class="card"><h3>Hibrit</h3><p>Pulmoner akımı azaltmak için pulmoner arterlere bant uygulanır, sistemik akımı sağlamak için PDA’ya stent yerleştirilir. [[K7 s. 790]]</p></div></div>

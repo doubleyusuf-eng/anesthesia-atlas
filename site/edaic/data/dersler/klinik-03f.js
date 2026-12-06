@@ -67,7 +67,7 @@ ${kl03fSekil('asalan', 'Kapak alanını daraltın', 'Kaydırıcı kapak alanın�
 
 <section class="wrap blk ders-sec" id="kl03f-asyon"><h2>Aort darlığında anestezi</h2>
 <p class="intro">Aort darlığında normal sinüs ritmini, kalp hızını, damar direncini ve intravasküler hacmi korumak kritiktir. [[K7 s. 769]]</p>
-${kl03fSekil('asolay', 'Ameliyatta bir olay seçin', 'Her olay için şekil, dolumun ya da miyokart oksijen dengesinin nasıl bozulduğunu ve kitabın önerdiği yanıtı gösterir. [[K7 s. 769–770]] Kırmızı kutular hemen müdahale gerektiren olayları, sarı kutular dikkatle izlenecek olanları işaretler; AF ve SVT dalında yanıt kardiyoversiyondur. [[K7 s. 769–770]]', 'Şematik gösterim · Kalp hızı sınırları kitaptan. [[K7 s. 769]]')}
+${kl03fSekil('asolay', 'Ameliyatta bir olay seçin', 'Her olayda monitördeki EKG ve arter basıncı dalgası, sol ventrikülün pasif dolumu ile atriyal katkısı ve miyokart oksijen talep–sunum terazisi değişir; altta kitabın önerdiği yanıt yer alır. [[K7 s. 769–770]] Kırmızı yanıt hemen müdahaleyi, sarı yanıt dikkatli izlemi işaretler; AF ve SVT dalında yanıt kardiyoversiyondur. [[K7 s. 769–770]]', 'Şematik gösterim · Kalp hızı sınırları kitaptan; dalga genlikleri ve dolum payları sayısal değildir. [[K7 s. 769]]')}
 <p>Ventrikül kompliyansı azaldığı için hasta intravasküler hacmin ani değişimlerine çok duyarlıdır. [[K7 s. 769]] Hastaların çoğu yeterli hidrasyona karşın sabit atım hacmi varmış gibi davranır; bu nedenle debi kalp hızına bağımlıdır. [[K7 s. 769]] Zamanında gelen atriyal sistolün kaybı, özellikle taşikardiyle birlikteyse, hızlı kötüleşmeye yol açar. [[K7 s. 769]]</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Hedef</th><th>Kitabın önerisi</th></tr></thead><tbody>
 <tr><td>Kalp hızı</td><td>Çoğu hastada 60–90/dk en uygunudur; 50/dk altı bradikardi kötü tolere edilir. [[K7 s. 769]]</td></tr>
@@ -109,7 +109,7 @@ ${kl03fSekil('arhacim', 'Geri akımı artırın, kronik ve akutu karşılaştır
 
 <section class="wrap blk ders-sec" id="kl03f-aryon"><h2>Aort yetersizliğinde anestezi</h2>
 <p class="intro">Aort yetersizliğinde kalp hızı normalin üst sınırına yakın, 80–100/dk tutulur, çünkü bradikardi ve SVR artışı regürjitan hacmi artırır. [[K7 s. 773]]</p>
-${kl03fSekil('arbasinc', 'Arter basınç dalgası ve aortada geri akım', 'Seçime göre normal dalga, geniş nabız basınçlı dalga ve pulsus bisferiens çizilir; alt şerit diyastolik geri akımın ağırlaştıkça aortanın daha uzak kesimine uzandığını gösterir. [[K7 s. 773–774]]', 'Şematik gösterim · Dalga biçimleri sayısal değildir. [[K7 s. 773]]')}
+${kl03fSekil('arbasinc', 'Arter basınç dalgası ve aortada geri akım', 'Seçime göre normal dalga, orta ve ağır yetersizlikte geniş nabız basınçlı dalga ve pulsus bisferiens çizilir; alttaki aortada diyastolik ters akım, yetersizlik ağırlaştıkça inen ve abdominal aortaya uzanır. [[K7 s. 773–774]]', 'Şematik gösterim · Dalga biçimleri sayısal değildir. [[K7 s. 773]]')}
 <p>Taşikardi miyokart iskemisine katkıda bulunabilir; aşırı miyokart depresyonundan da kaçınılır. [[K7 s. 773]] Kompansatuvar ön yük artışı korunur, ancak aşırı istekli sıvı replasmanı kolayca pulmoner ödeme yol açar. [[K7 s. 773]]</p>
 <div class="cols"><div class="card"><h3>Monitörizasyon</h3><ul>
 <li>Akut yetersizlikte ya da ağır kronik yetersizlikte invaziv hemodinamik izlem kullanılır. [[K7 s. 773]]</li>
@@ -128,7 +128,7 @@ ${kl03fSekil('arbasinc', 'Arter basınç dalgası ve aortada geri akım', 'Seçi
 
 <section class="wrap blk ders-sec" id="kl03f-tr"><h2>Triküspit yetersizliği</h2>
 <p class="intro">Klinik olarak anlamlı triküspit yetersizliği en sık, kronik sol ventrikül yetersizliğine eşlik eden pulmoner hipertansiyonun genişlettiği sağ ventrikülden kaynaklanır. [[K7 s. 774]]</p>
-${kl03fSekil('trzincir', 'Sol kalpten santral venöz basınca: adım adım', 'Adımlar, sol ventrikül yetersizliğinden triküspit anulusunun genişlemesine, oradan venöz basınç dalgasına ve karaciğere uzanan zinciri izler. [[K7 s. 774–776]] Son adımda normal santral venöz basınç dalgasıyla x inişinin kaybolduğu, cv dalgasının belirginleştiği dalga yan yana durur. [[K7 s. 776]]', 'Şematik gösterim · Basınç dalgası sayısal değildir. [[K7 s. 776]]')}
+${kl03fSekil('trzincir', 'Sol kalpten santral venöz basınca: adım adım', 'Adımlar, sol ventrikül yetersizliğinden triküspit anulusunun genişlemesine, oradan venöz basınç dalgasına ve karaciğere uzanan zinciri izler. [[K7 s. 774–776]] Basınç kutusunda normal dalga, anulus genişledikten sonra x inişinin kaybolduğu, cv dalgasının belirginleştiği dalgayla yan yana durur. [[K7 s. 776]]', 'Şematik gösterim · Basınç dalgası sayısal değildir. [[K7 s. 776]]')}
 <p>Ekokardiyografide hastaların çoğunda eser ya da hafif triküspit yetersizliği vardır ve regürjitan hacim hemen her zaman önemsizdir. [[K7 s. 774]] Yetersizlik infektif endokardit, romatizmal ateş, karsinoid sendrom ya da göğüs travmasından sonra da gelişebilir; Ebstein anomalisinde kapakçıkların anormal tutunması kapağı aşağı yer değiştirir. [[K7 s. 774]]</p>
 <h3>Fizyopatoloji</h3>
 <ul><li>Kronik sol ventrikül yetersizliği pulmoner damar basınçlarını sürekli artırır; süreğen ard yük artışı ince duvarlı sağ ventrikülü giderek genişletir ve anulusun aşırı genişlemesi sonunda yetersizlik yapar. [[K7 s. 774–775]]</li>
@@ -149,7 +149,7 @@ ${kl03fSekil('trzincir', 'Sol kalpten santral venöz basınca: adım adım', 'Ad
 
 <section class="wrap blk ders-sec" id="kl03f-endo"><h2>Endokardit profilaksisi</h2>
 <p class="intro">ACC/AHA kılavuzları son yıllarda belirgin değişerek antibiyotik profilaksisi endikasyonlarını azaltmıştır; antibiyotik vermenin riski çoğu zaman perioperatif endokardit olasılığından büyük kabul edilir. [[K7 s. 776]]</p>
-${kl03fSekil('endokarar', 'Profilaksi gerekli mi?', 'Önce girişimi, sonra hasta grubunu seçin; karar ağacı ilgili dalı ve öneri sınıfını açar. [[K7 s. 776–777]] Profilaksiye yalnız iki koşul birlikte varsa ulaşılır: en yüksek risk grubu ve diş eti ya da ağız mukozasını ilgilendiren diş girişimi. [[K7 s. 776–777]]', 'Karar ağacı kitaptaki ACC/AHA önerilerini izler. [[K7 s. 776–777]]')}
+${kl03fSekil('endokarar', 'Profilaksi gerekli mi?', 'Bir senaryo seçin; karar ağacı ilgili dalı ve öneri sınıfını vurgular, alt şerit endotel hasarlı alanda bakterinin tutunmasını gösterir. [[K7 s. 776–778]] Profilaksiye yalnız iki koşul birlikte varsa ulaşılır: en yüksek risk grubu ve diş eti ya da ağız mukozasını ilgilendiren diş girişimi. [[K7 s. 776–777]]', 'Karar ağacı kitaptaki ACC/AHA önerilerini izler. [[K7 s. 776–777]]')}
 <p>Profilaksi, diş eti manipülasyonu ya da ağız mukozasının delinmesini içeren diş girişimine alınan en yüksek riskli hastalarda önerilir (sınıf IIa). [[K7 s. 776]] Sınıf III önerilere göre TEE ve özofagogastroduodenoskopi dahil diş dışı girişimlerde, aktif enfeksiyon yoksa profilaksi gerekmez. [[K7 s. 777]]</p>
 <div class="card"><h3>En yüksek risk grupları</h3><ol>
 <li>Protez kalp kapağı ya da kalpte protez materyali olanlar [[K7 s. 777]]</li>

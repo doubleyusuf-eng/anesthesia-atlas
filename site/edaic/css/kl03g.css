@@ -1,1 +1,4 @@
-/* kl03g: şekiller SEKIL kitiyle çizilir; özel stil gerekmiyor */
+/* kl03g: kalp kesitlerinde miyokard rengi (açık / koyu tema) */
+.kl03g-sekil{--kl03g-kas:#EBCBC1;--kl03g-kas2:#B98274}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kl03g-sekil{--kl03g-kas:#4E2F29;--kl03g-kas2:#8E5C50}}
+:root[data-theme="dark"] .kl03g-sekil{--kl03g-kas:#4E2F29;--kl03g-kas2:#8E5C50}
