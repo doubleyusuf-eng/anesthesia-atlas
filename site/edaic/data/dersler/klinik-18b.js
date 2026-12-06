@@ -48,7 +48,7 @@
     </ul>
   </div>
 
-  ${sekil('kl18b_sinir', 'Doğum evrelerinde duyu bloğunun sınırları ve kaudal bloğun yeri', [
+  ${sekil('kl18b_sinir', 'Doğum ağrısının spinal giriş düzeyleri: 1. evre, 2. evre ve kaudal blok', [
     'Birinci evrede uterus kasılmaları ve serviksin açılmasıyla oluşan ağrı için T10–L1 düzeyinde duyu bloğu yeterlidir. Bu evrede başlanan sürekli epidural analjezi vajinal doğum için de kullanılabilir [[K7 s. 1612]].',
     'İkinci evrede perine gerildiğinde duyu bloğunun alt sınırı S4’e uzanmalıdır. Epidural kateteri bulunan gebe, ek dozdan önce yarı oturur veya oturur pozisyona alınır [[K7 s. 1612, 1618–1619]].',
     'Kaudal blok perinede analjezi sağlar. Üst lomber ve alt torakal dermatomlara ulaşmak için yüksek hacim gerekir. Pelvik kaslarda erken paralizi fetal başın normal dönüşünü engelleyebilir [[K7 s. 1612]].'
@@ -115,7 +115,7 @@
     </ul>
   </div>
 
-  ${sekil('kl18b_opioid', 'Spinal opioid seçimi, doz-etki profilleri ve antikoagülan bekleme süreleri', [
+  ${sekil('kl18b_opioid', 'Spinal opioidlerin başlangıç–süre çizelgesi ve heparin sonrası bekleme aralığı', [
     'Saf spinal opioidler sempatik ve motor blokaj oluşturmadan yüksek kardiyak riskli gebelerde analjezi sağlar.',
     'İntratekal morfinin yavaş (45–60 dk) başlangıcı 12,5 mcg fentanil veya 5 mcg sufentanil eklenerek 5 dakikaya düşürülür.',
     '≥7,5 mg epidural morfin 12–24 saat sürebilen gecikmiş solunum depresyonu riski nedeniyle önerilmez.',
@@ -199,7 +199,7 @@
 
   <p>İntratekal yerleşimi dışlamak için verilen <code>45–60 mg lidokain</code>, <code>7,5–10 mg bupivakain</code>, <code>6–8 mg ropivakain</code> veya <code>100 mg kloroprokain</code> test dozları, enjeksiyon intratekal ise <code>2–3 dk</code> içinde duysal blok ve <code>3–5 dk</code> içinde motor blok bulgusu verir [[K7 s. 1619]]. β-adrenerjik antagonist almayanlarda <code>15–20 mcg epinefrin</code> içeren test dozunun damar içi enjeksiyonu kalp hızını <code>30–60 sn</code> içinde tutarlı biçimde <code>20–30 atım/dk</code> artırır; ancak gebelerde kasılmalara bağlı spontan kalp hızı değişiklikleri bu yanıtı her zaman güvenilir olmaktan çıkarır [[K7 s. 1619]]. Bu nedenle kulak çınlaması, baş dönmesi, ağız çevresinde uyuşma ve metalik tat gibi erken SSS toksisitesi belirtilerinin sorgulanması ile seyreltik çözeltilerin her seferinde en fazla <code>5 mL</code> olarak yavaş enjekte edilmesi katastrofik komplikasyonlardan önce saptamayı kolaylaştırabilir [[K7 s. 1619–1620]].</p>
 
-  ${sekil('kl18b_aktivasyon', '1.–2. evre epidural aktivasyon, idame ve kateter göçü algoritması', [
+  ${sekil('kl18b_aktivasyon', 'Test dozuna kalp hızı ve blok yanıtı; idame rejimlerinde hacim–zaman', [
     '3 mL %1,5 lidokain + 1:200 000 epinefrin test dozu ağrı taşikardisinden ayırmak için kasılma arasında verilir.',
     '5 dk güvenlik gözlemi sonrası T10–L1 için 5+5 mL fraksiyone yükleme yapılır ve 20–30 dk yakından izlenir.',
     'PCEA toplam ilacı azaltıp PIEB memnuniyeti artırabilir; analjezi kaybı damar içi göçü, yükselen motor blok dura erozyonunu düşündürür.',
@@ -253,7 +253,7 @@
 
   <p class="atlas-not"><strong>Atlas notu:</strong> K7 epiduralin anne sıcaklığını etkilediğine dair açık kanıt olmadığını söyler; güncel kanıt ise epidural analjezinin çoğunlukla enfeksiyon dışı (inflamatuvar) intrapartum ateş sıklığını artırdığını gösterir; sınavda K7'nin yüksek VKİ, nulliparite ve uzamış eylem vurgusunu bilmek önemlidir.</p>
 
-  ${sekil('kl18b_komplikasyon', 'Hipotansiyon, LAST (%20 Intralipid), yüksek spinal, PDPH ve maternal ateş karar paneli', [
+  ${sekil('kl18b_komplikasyon', 'Hipotansiyon eşiği, LAST algoritması, yüksek spinal ve PDPH mekanizması', [
     'Hipotansiyon (>%20 düşüş veya SKB <100 mm Hg): fenilefrin 40–120 mcg + sola uterus deplasmanı + O2 + IV sıvı.',
     'LAST: lidokain nöbetinde propofol 20–50 mg; bupivakain kollapsında %20 Intralipid + kademeli epinefrin + amiodaron.',
     'Yüksek spinal: baş yükseltilmez; fenilefrin/epinefrin/vazopressin + solunum paralizisinde entübasyon ve %100 O2.',
@@ -283,7 +283,7 @@
     </ul>
   </div>
 
-  ${sekil('kl18b_kse', 'KSE, DPE, eyer bloğu ve vajinal doğumda acil genel anestezi karşılaştırması', [
+  ${sekil('kl18b_kse', 'İğne içinden iğne KSE/DPE ve hiperbarik eyer bloğu', [
     'KSE: 24–27G kalem uçlu iğneyle 2,5 mg bupivakain veya 3–4 mg ropivakain + 10–12,5 mcg fentanil / 5 mcg sufentanil.',
     'DPE: Dura kalem uçlu iğneyle delinir ancak intratekal ilaç verilmez; dural açıklık nedeniyle epidural titrasyon yavaş yapılır.',
     'Eyer bloğu: ≤22G kalem uçlu iğneyle hiperbarik blok sonrası litotomi + LUD için 3 dakika beklenir.',

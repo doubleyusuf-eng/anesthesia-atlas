@@ -46,10 +46,7 @@ SAYFALAR['dersler/klinik/28a'] = {
 <button type="button" data-scroll="kl28a-ozet">Özet</button></nav>
 <section class="wrap blk ders-sec" id="kl28a-kabul"><h2>Derlenme nerede başlar, nerede biter?</h2>
 <p class="intro">Anestezi sonrası bakım ünitesinde (PACU) hasta, anestezinin başlıca etkileri geçene ve önemli cerrahi ya da anestezik komplikasyonlar ele alınana kadar izlenir. [[K7 s. 2423]]</p>
-<div class="viz"><div class="viz-head"><h3>Günübirlik hastanın izleyeceği yolu seçin</h3></div><div data-viz="kl28a_yol">
-<div data-kl28a-secim="Olağan akış"><b>Anesteziden çıkış → Faz 1 · Yakın izlem → Faz 2 · Eve hazırlık</b><p>İlk fazda gözetim, hasta anesteziden çıkarken başlar ve PACU çıkış ölçütleri karşılanana dek sürer. [[K7 s. 2422]] Ardından ikinci fazda bakım yoğunluğu azaltılır; bu fazın bitiş noktası hastanın eve gitmeye hazır olmasıdır. [[K7 s. 2422]]</p></div>
-<div data-kl28a-secim="Hızlandırılmış akış"><b>Uygun günübirlik hasta → Doğrudan faz 2 → Eve gitmeye hazır olma</b><p>Seçilmiş günübirlik hastada hızlandırılmış yol ilk fazı güvenle atlamaya olanak verebilir. [[K7 s. 2422]] Hasta doğrudan daha düşük yoğunluklu bakıma geçer ve eve hazır olana dek bu düzeyde kalır. [[K7 s. 2422]]</p></div>
-</div><p class="viz-cap"></p></div>
+<div class="viz"><div class="viz-head"><h3>Fazlar boyunca bakım yoğunluğu: olağan ve hızlandırılmış akış</h3></div><div data-viz="kl28a_yol"></div><p class="viz-cap"></p><p class="viz-foot">Faz sınırları ve izlem K7 s. 2422 ve 2424’ten; yoğunluk düzeyleri şematiktir. [[K7 s. 2422]]</p></div>
 <p>Anestezi ve cerrahiden hemen sonra önlenebilir ölümlerin görülmesi, bu döneme özgü hemşirelik bakımına gereksinimi ortaya koydu. [[K7 s. 2422]] İkinci Dünya Savaşı’nda yaralıların cerrahi bakımından kazanılan deneyimle, eğitimli hemşirelerin birkaç hastayı aynı anda gözleyebildiği merkezi derlenme odaları yaygınlaştı. [[K7 s. 2422]] Cerrahi yoğun bakım yatağı yetersiz kaldığında bazı hastalar geceyi PACU’da veya eşdeğer bir ünitede geçirebilir. [[K7 s. 2422]]</p>
 <p>ABD’de cerrahi girişimlerin %70’ten fazlası günübirlik yapılır. [[K7 s. 2422]] Birinci faz anesteziden çıkış ve uyanmayla başlar, standart PACU çıkış ölçütleri karşılanınca biter. [[K7 s. 2422]] İkinci fazda bakım yoğunluğu azalır ve hasta eve gidebilecek duruma gelinceye kadar sürer. [[K7 s. 2422]]</p>
 <h3>Kim kabul edilir?</h3>
@@ -87,12 +84,7 @@ SAYFALAR['dersler/klinik/28a'] = {
 </section>
 <section class="wrap blk ders-sec" id="kl28a-uyanma"><h2>Uyanma hızını ne belirler?</h2>
 <p class="intro">Genel anesteziden ideal çıkış, kontrollü bir ortamda yavaş ve sorunsuz uyanmadır; uyanma zamanını ajan, maruziyet ve hasta özellikleri etkiler. [[K7 s. 2426]]</p>
-<div class="viz"><div class="viz-head"><h3>Ajanı ve maruziyeti değiştirin</h3></div><div data-viz="kl28a_hiz">
-<div data-kl28a-secim="Hipoventilasyon"><b>İnhalasyon ajanı → Alveoler ventilasyon ↓ → Uyanma yavaşlar</b><p>Aynı inhalasyon ajanıyla alveoler ventilasyon azaldığında uyanma gecikir. [[K7 s. 2426]] Diğer belirleyici ajanın kan çözünürlüğüdür; çözünürlük arttıkça uyanma hızı azalır. [[K7 s. 2426]]</p></div>
-<div data-kl28a-secim="Uzun inhalasyon"><b>Maruziyet uzar → Toplam doku alımı → Uyanmaya etkisi artar</b><p>İnhalasyon süresi uzadığında uyanma hızını yorumlamak için dokuların aldığı toplam miktarı da düşünün. [[K7 s. 2426]] Bu miktar ajanın çözünürlüğüne, anestezi boyunca kullanılan ortalama konsantrasyona ve maruziyet süresine bağlıdır. [[K7 s. 2426]]</p></div>
-<div data-kl28a-secim="İntravenöz ajan"><b>Çoğu intravenöz ajan → Yeniden dağılım → Erken toparlanma</b><p>Çoğu intravenöz ajanda etkinin erken sonlanmasını başlıca yeniden dağılım açıklar; bu evrede metabolizma ve eliminasyonun payı daha azdır. [[K7 s. 2426]]</p></div>
-<div data-kl28a-secim="Artan IV doz"><b>Toplam doz artar → İlaç birikir → Uyanma uzar</b><p>İntravenöz ajan biriktikçe aynı erken toparlanma beklenemez; uyanmanın zamanlamasında ilacın metabolizması veya eliminasyonu daha belirleyici olur. [[K7 s. 2426]]</p></div>
-</div><p class="viz-cap"></p></div>
+<div class="viz"><div class="viz-head"><h3>Ajanı, ventilasyonu ve süreyi değiştirip uyanma anını izleyin</h3></div><div data-viz="kl28a_hiz"></div><p class="viz-cap"></p><p class="viz-foot">Eğriler ilişkinin yönünü gösteren şematik modeldir; zaman ve düzey sayısal değildir. [[K7 s. 2426]]</p></div>
 <p>İnhalasyon anestezisinde uyanma hızı alveoler ventilasyonla doğru, ajanın kandaki çözünürlüğüyle ters orantılıdır. [[K7 s. 2426]] Hipoventilasyon bu nedenle uyanmayı geciktirir. [[K7 s. 2426]] Anestezi uzadıkça dokuların aldığı toplam anestezik önem kazanır; bu miktar ajanın çözünürlüğüne, kullanılan ortalama konsantrasyona ve maruziyet süresine bağlıdır. [[K7 s. 2426]]</p>
 <p>Çoğu intravenöz ajan için ilk toparlanmayı ilacın yeniden dağılımı belirler. [[K7 s. 2426]] Verilen toplam doz büyüdükçe birikim klinikte uzamış uyanma olarak görünür; etkinin bitmesi giderek metabolizma ve eliminasyona bağımlı olur. [[K7 s. 2426]] Bu ilişkiyi <a href="#/dersler/farmakoloji/07b">bağlama duyarlı yarılanma süresi</a> açıklar. [[K7 s. 2426]]</p>
 <ul>
@@ -103,11 +95,7 @@ SAYFALAR['dersler/klinik/28a'] = {
 </section>
 <section class="wrap blk ders-sec" id="kl28a-sorun"><h2>Uyanma sırasında hangi bulgu ne düşündürür?</h2>
 <p class="intro">Hava yolu tıkanması, titreme, ajitasyon, deliryum, ağrı, bulantı-kusma, hipotermi ve otonom dalgalanmalar uyanmayı güçleştirebilir. [[K7 s. 2426]]</p>
-<div class="viz"><div class="viz-head"><h3>Erken bulgudan olası nedene gidin</h3></div><div data-viz="kl28a_bulgu">
-<div data-kl28a-secim="Ajitasyon"><b>Henüz tam uyanmamış hasta → Ağrı veya sistemik bozukluk? → Mesane ve cerrahi alan?</b><p>Huzursuz hastada ağrıyı düşünürken hipoksemi, asidoz ve hipotansiyonu gözden geçirin. [[K7 s. 2420]] Mesane doluluğu ile gizli karın içi kanama da aynı bulguyla kendini gösterebilir. [[K7 s. 2420]]</p></div>
-<div data-kl28a-secim="Hipoventilasyon"><b>Solunum dürtüsünde azalma → Bilinç, dolaşım ve arter pH’sı → Gerektiğinde acil destek</b><p>Anestezik ve analjeziklerin kalıntı etkisine uyku apnesi eklenebilir. [[K7 s. 2421]] Bilinçte küntleşme, dolaşım depresyonu ve arter pH’sının 7,15’in altında olması eşlik ediyorsa ventilasyon ve dolaşım desteğine hemen geçilir. [[K7 s. 2421]]</p></div>
-<div data-kl28a-secim="Hipotansiyon"><b>Düşük kan basıncı → Önce hipovolemiyi düşün → Kanama, drenaj, replasman?</b><p>PACU’da düşük kan basıncının en sık nedeni dolaşan hacmin azalmasıdır. [[K7 s. 2421]] Kanama ve yaradan kayıp kadar verilen sıvının kayıpları karşılayıp karşılamadığını da değerlendirin. [[K7 s. 2421]]</p></div>
-</div><p class="viz-cap"></p></div>
+<div class="viz"><div class="viz-head"><h3>Erken bulgunun mekanizmasını görün</h3></div><div data-viz="kl28a_bulgu"></div><p class="viz-cap"></p><p class="viz-foot">Dalga biçimleri ve göstergeler şematiktir; tek sayısal eşik arter pH’sı 7,15’tir. [[K7 s. 2421]]</p></div>
 <ul>
 <li><b>Huzursuzluk.</b> Tam uyanmamış hastada ağrı kendini ajitasyonla gösterebilir; hipoksemi, solunumsal veya metabolik asidoz ve hipotansiyon da düşünülmelidir. [[K7 s. 2420]] Mesane distansiyonu ve gizli karın içi kanama gibi cerrahi komplikasyonlar ayırıcı tanıdadır. [[K7 s. 2420]]</li>
 <li><b>Bulantı-kusma ve titreme.</b> Genel anesteziden sonra en sık erken komplikasyon bulantı-kusmadır; sıklığı yaklaşık %30 veya üzerindedir. [[K7 s. 2420]] Yoğun titreme oksijen tüketimini, karbondioksit üretimini ve kalp debisini hızla artırır; kalp veya akciğer işlevi bozuk hasta bu yükü tolere edemeyebilir. [[K7 s. 2420]]</li>
@@ -121,12 +109,7 @@ SAYFALAR['dersler/klinik/28a'] = {
 </section>
 <section class="wrap blk ders-sec" id="kl28a-gecikme"><h2>Hasta beklenen sürede bilincini kazanmadıysa</h2>
 <p class="intro">Gecikmiş uyanma, genel anestezi sonrasında beklenen sürede bilincin geri dönmemesidir; en sık neden rezidüel ilaç etkisidir. [[K7 s. 2427]]</p>
-<div class="viz"><div class="viz-head"><h3>Bulguyu seçip hangi incelemenin ayırıcı olduğunu görün</h3></div><div data-viz="kl28a_tani">
-<div data-kl28a-secim="Küçük tidal hacim"><b>Az yanıt + mekanik ventilasyon → Spontan soluk hacmi küçük → Sinir stimülatörü</b><p>Mekanik ventilasyondaki hasta az yanıt veriyor ve spontan solukta yeterli hacim oluşturamıyorsa sinir stimülatörüyle nöromüsküler bloğun sürüp sürmediğini araştırın. [[K7 s. 2427]]</p></div>
-<div data-kl28a-secim="Düşük sıcaklık"><b>Çekirdek sıcaklığı &lt; 33 °C → Santral depresyon güçlenir → Sıcak hava ile ısıtma</b><p>Çekirdek sıcaklığının bu düzeyin altına inmesi hem anestezik etki oluşturur hem ilaçların santral depresan etkisini artırır. [[K7 s. 2427]] Sıcaklığı yükseltmede en etkili yöntem sıcak hava üfleyen cihazdır. [[K7 s. 2427]]</p></div>
-<div data-kl28a-secim="Metabolik şüphe"><b>Metabolik neden olasılığı → Glikoz ve elektrolit ölçümü → Yönü de değerlendirin</b><p>Glikozun hem düşüklüğü hem yüksekliği uyanmayı geciktirebilir. [[K7 s. 2427]] Kalsiyum veya magnezyum yüksekliği ve sodyum düşüklüğü için de laboratuvar ölçümü gerekir. [[K7 s. 2427]]</p></div>
-<div data-kl28a-secim="İnme şüphesi"><b>Perioperatif inme olasılığı → Nörolojik değerlendirme → Radyolojik görüntüleme</b><p>Özellikle nörolojik, kardiyak ve serebrovasküler cerrahi bağlamında perioperatif inmeyi düşünün. [[K7 s. 2427]] Nörolojik değerlendirmeyi radyolojik görüntüleme ile birlikte kullanmak tanıyı kolaylaştırır. [[K7 s. 2427]]</p></div>
-</div><p class="viz-cap"></p></div>
+<div class="viz"><div class="viz-head"><h3>Nedeni seçip ayırt edici incelemeyi görün</h3></div><div data-viz="kl28a_tani"></div><p class="viz-cap"></p><p class="viz-foot">Dozlar ve 33 °C eşiği K7 s. 2427’den; nalokson eğrisi ve TOF çubukları şematiktir. [[K7 s. 2427]]</p></div>
 <p>Mutlak ya da hastaya göre göreceli doz fazlalığı gecikmeye neden olabilir. [[K7 s. 2427]] Ameliyat öncesi uykusuzluk, alkol veya sedatif alımı anestezik etkisine eklenerek uyanmayı uzatabilir. [[K7 s. 2427]]</p>
 <div class="kl28a-dozlar">
 <div class="card"><h3>Opioid</h3><p>Erişkinde nalokson intravenöz 80 mikrogramlık artışlarla opioid etkisini geri çevirir. [[K7 s. 2427]] Birçok opioid naloksondan uzun etkilidir; solunum depresyonunun tekrarlaması (renarkotizasyon) açısından hasta yakından gözlenmelidir. [[K7 s. 2421]]</p></div>
@@ -142,11 +125,12 @@ SAYFALAR['dersler/klinik/28a'] = {
 </section>
 <section class="wrap blk ders-sec" id="kl28a-nakil"><h2>Ameliyathaneden PACU’ya güvenli nakil</h2>
 <p class="intro">Hastayı ameliyathaneden çıkarmadan önce hava yolunun açık, ventilasyon ve oksijenasyonun yeterli, hemodinaminin stabil olduğunu doğrulayın. [[K7 s. 2420]]</p>
-<div class="viz"><div class="viz-head"><h3>Çıkış kararından yol hazırlığına</h3></div><div data-viz="kl28a_nakil">
-<div data-kl28a-secim="Çıkış koşulları"><b>Hava yolu açık mı? → Ventilasyon ve oksijen yeterli mi? → Hemodinami stabil mi?</b><p>Ameliyathaneden çıkış için hava yolunun açık olması tek başına yeterli değildir; ventilasyon, oksijenasyon ve hemodinami de uygun olmalıdır. [[K7 s. 2427–2428]]</p></div>
-<div data-kl28a-secim="Nakle hazır"><b>Yetkin anestezi refakati → Maske veya kanülle oksijen → Yol boyunca puls oksimetre</b><p>Nakil sırasında oksijen verilirken puls oksimetreyle izlem sürdürülür. [[K7 s. 2423]] Oda havasında oluşabilecek geçici desatürasyon, görünüşte normal hastalarda da tüm nakil boyunca ek oksijen önerilmesinin gerekçesidir. [[K7 s. 2428]]</p></div>
-<div data-kl28a-secim="İnstabil hasta"><b>Entübasyonu sürdür → Portatif monitör ve acil ilaç → Hava yolu gereçlerini taşı</b><p>İnstabil hastada entübasyonu koruyun ve portatif monitörde EKG, SpO₂ ve kan basıncını izleyin. [[K7 s. 2428]] Özellikle asansöre binilecek ya da uzun yol alınacaksa tüpün yerinden çıkmasına karşı hava yolu gereçlerini hasta ile götürün. [[K7 s. 2428]]</p></div>
-</div><p class="viz-cap"></p></div>
+<ul>
+<li><b>Hava yolu</b> açık olmalı. [[K7 s. 2427–2428]]</li>
+<li><b>Ventilasyon ve oksijenasyon</b> yeterli olmalı. [[K7 s. 2428]]</li>
+<li><b>Hemodinami</b> stabil olmalı; nakle yetkin anestezi personeli eşlik eder. [[K7 s. 2428]]</li>
+</ul>
+<div class="viz"><div class="viz-head"><h3>Güzergâhı ve hastayı değiştirip SpO₂’yi izleyin</h3></div><div data-viz="kl28a_nakil"></div><p class="viz-cap"></p><p class="viz-foot">%30–50 ve SpO₂ &lt;%90 K7 s. 2428’den; iz şematiktir. [[K7 s. 2428]]</p></div>
 <p>Kısa bir nakilde bile monitörizasyon kısıtlanabilir; ilaçlara, hava yolu ve resüsitasyon malzemesine erişim güçleşebilir. [[K7 s. 2427]] Nakle yetkin anestezi personeli eşlik eder; oksijen nazal kanül veya maskeyle verilir ve SpO₂ puls oksimetreyle izlenir. [[K7 s. 2423]]</p>
 <p>Oda havasında taşınan, diğer yönlerden normal görünen hastaların %30–50 kadarında geçici hipoksemi (SpO₂ &lt;%90) gelişebilir. [[K7 s. 2428]] Kitap, özellikle PACU ameliyathanenin hemen yanında değilse, nakledilen tüm hastalara ek oksijen önerir. [[K7 s. 2428]]</p>
 <p>İnstabil hasta entübe tutulur; nakli portatif EKG, SpO₂ ve kan basıncı monitörüyle, acil ilaçlar eşliğinde yapılır. [[K7 s. 2428]] Entübe hastada tüp her nakilde kazara yerinden çıkabilir; özellikle uzun güzergâhta veya asansör yolculuğunda uygun hava yolu malzemesi hastayla birlikte götürülür. [[K7 s. 2428]]</p>

@@ -2,75 +2,221 @@
   'use strict';
   const VIZ = window.VIZ;
 
-  /* Ortak yardımcı: kutu içinde başlık ve satır listesi */
-  function kart(S, x, y, w, h, baslik, satirlar, o = {}) {
-    let s = S.kutu(x, y, w, h, { dolgu: o.dolgu || 'paper', renk: o.renk || 'line', w: o.w || 1.6 });
-    s += S.t(x + 12, y + 22, baslik, { c: 'b', renk: o.baslikRenk || o.renk || 'ink' });
-    satirlar.forEach((l, j) => {
-      s += S.t(x + 12, y + 44 + 19 * j, l, { c: o.satirSinif || '' });
-    });
+  /* ---------- ortak çizim yardımcıları ---------- */
+  const P = (S, d, fill, stroke, w = 1.6, op) =>
+    `<path d="${d}" style="fill:${S.renk(fill || 'none')};stroke:${S.renk(stroke || 'none')};stroke-width:${w};stroke-linejoin:round;stroke-linecap:round${op != null ? ';opacity:' + op : ''}"/>`;
+  const EL = (S, cx, cy, rx, ry, fill, stroke, w = 1.4, op) =>
+    `<ellipse cx="${S.f(cx)}" cy="${S.f(cy)}" rx="${S.f(rx)}" ry="${S.f(ry)}" style="fill:${S.renk(fill || 'none')};stroke:${S.renk(stroke || 'none')};stroke-width:${w}${op != null ? ';opacity:' + op : ''}"/>`;
+  const G = (x, y, ic) => `<g transform="translate(${x} ${y})">${ic}</g>`;
+  const vg = (x, n = 0) => (+x).toFixed(n).replace('.', ',');
+  const hs = (k) => { const s = Math.sin(k * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+  const fr = (x) => x - Math.floor(x);
+  const yuv = (pts) => { /* kapalı yumuşak eğri (orta nokta kuadratik) */
+    const n = pts.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let d = `M${m(pts[n - 1], pts[0]).map((v) => v.toFixed(1)).join(' ')}`;
+    pts.forEach((q, i) => { const e = m(q, pts[(i + 1) % n]); d += ` Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`; });
+    return d + 'Z';
+  };
+  const hucre = (cx, cy, rx, ry, tohum) => yuv(Array.from({ length: 10 }, (_, i) => {
+    const a = (i / 10) * Math.PI * 2, k = 1 + (hs(tohum * 10 + i) - 0.5) * 0.14;
+    return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k];
+  }));
+
+  /* serum torbası: dol 0–1 */
+  function torba(S, x, y, w, h, dol, renk) {
+    const yb = y + h * 0.9;
+    let s = P(S, `M${x + w * 0.42} ${y - 4} h${w * 0.16}`, 'none', 'muted', 2);
+    s += P(S, `M${x + w * 0.2} ${y} H${x + w * 0.8} Q${x + w} ${y} ${x + w} ${y + h * 0.14} V${y + h * 0.74} Q${x + w} ${yb} ${x + w * 0.62} ${yb} H${x + w * 0.38} Q${x} ${yb} ${x} ${y + h * 0.74} V${y + h * 0.14} Q${x} ${y} ${x + w * 0.2} ${y} Z`, 'paper', 'muted', 1.4);
+    if (dol > 0.01) {
+      const yl = y + h * 0.1 + (1 - Math.min(dol, 1)) * h * 0.66;
+      s += P(S, `M${x + 1.8} ${yl} H${x + w - 1.8} V${y + h * 0.74} Q${x + w - 1.8} ${yb - 1.6} ${x + w * 0.62} ${yb - 1.6} H${x + w * 0.38} Q${x + 1.8} ${yb - 1.6} ${x + 1.8} ${y + h * 0.74} Z`, renk + '-soft', 'none', 0);
+      s += P(S, `M${x + 2} ${yl} H${x + w - 2}`, 'none', renk, 1.2);
+    }
+    s += P(S, `M${x + w * 0.44} ${yb} V${y + h} M${x + w * 0.56} ${yb} V${y + h}`, 'none', 'muted', 1.4);
     return s;
   }
 
-  /* ---------- 1) İntravasküler hacim değerlendirme paneli ---------- */
+  /* dereceli silindir: oran 0–1 */
+  function silindir(S, x, y, w, h, oran, renk, cizik = 5) {
+    let s = '';
+    const ys = y + h - Math.min(oran, 1.04) * h;
+    if (oran > 0.005) s += P(S, `M${x + 1.5} ${ys + 3} Q${x + w / 2} ${ys - 2} ${x + w - 1.5} ${ys + 3} V${y + h} Q${x + w - 1.5} ${y + h + 5} ${x + w - 6} ${y + h + 5} H${x + 6} Q${x + 1.5} ${y + h + 5} ${x + 1.5} ${y + h} Z`, renk + '-soft', renk, 1.2);
+    s += P(S, `M${x - 4} ${y} H${x} V${y + h} Q${x} ${y + h + 6} ${x + 6} ${y + h + 6} H${x + w - 6} Q${x + w} ${y + h + 6} ${x + w} ${y + h} V${y} H${x + w + 4}`, 'none', 'muted', 1.6);
+    s += P(S, `M${x - 6} ${y + h + 9} H${x + w + 6}`, 'none', 'muted', 3);
+    for (let k = 1; k < cizik; k++) s += P(S, `M${x} ${y + h - (k / cizik) * h} h${k % 2 ? 5 : 9}`, 'none', 'muted', 1);
+    return s;
+  }
+
+  /* kapiller: endotel hücreleri, aralarında yarıklar */
+  function kapiler(S, x0, x1, yc, r, L = 62) {
+    const gap = 6, yarik = [];
+    let s = P(S, `M${x0} ${yc - r} H${x1} V${yc + r} H${x0} Z`, 'crit-soft', 'none', 0, 0.55);
+    for (let xs = x0; xs < x1 - 10; xs += L) {
+      const xe = Math.min(xs + L - gap, x1), m = (xs + xe) / 2;
+      s += P(S, `M${xs} ${yc - r} H${xe} V${yc - r - 5} Q${m} ${yc - r - 16} ${xs} ${yc - r - 5} Z`, 'basic-soft', 'basic', 1.2);
+      s += P(S, `M${xs} ${yc + r} H${xe} V${yc + r + 5} Q${m} ${yc + r + 16} ${xs} ${yc + r + 5} Z`, 'basic-soft', 'basic', 1.2);
+      s += EL(S, m, yc - r - 7, 8, 3.2, 'basic', 'none', 0, 0.5) + EL(S, m, yc + r + 7, 8, 3.2, 'basic', 'none', 0, 0.5);
+      if (xe < x1 - 4) yarik.push(xe + gap / 2);
+    }
+    return { s, yarik };
+  }
+
+  /* arter basıncı dalgası (0–1), dikrotik çentikli */
+  function ab(u) {
+    const b = 0.075;
+    if (u < 0.1) return b + (1 - b) * Math.sin((u / 0.1) * Math.PI / 2);
+    if (u < 0.32) return 1 - 0.45 * (u - 0.1) / 0.22;
+    if (u < 0.36) return 0.55 - 0.07 * (u - 0.32) / 0.04;
+    if (u < 0.42) return 0.48 + 0.08 * Math.sin(((u - 0.36) / 0.06) * Math.PI);
+    return b + (0.48 - b) * Math.exp(-(u - 0.42) * 6);
+  }
+
+  /* ---------- 1) İntravasküler hacim durumu: monitör, VCİ, idrar, doku ---------- */
   const BULGU = {
     hafif: {
-      ad: 'Hafif hipovolemi',
-      renk: 'basic', dolgu: 'basic-soft',
-      muayene: ['Mukozalar: kuru', 'Bilinç durumu: normal', 'Ortostatik KB/KH değişimi: yok', 'İdrar akım hızı: hafif azalmış', 'Nabız hızı: normal veya artmış', 'Kan basıncı: normal'],
-      lab: ['İdrar özgül ağırlığı >1,010', 'İdrar Na⁺ <10 mEq/L', 'İdrar ozmolalitesi >450 mOsm/L', 'BUN/kreatinin >10:1', 'USG: kollabe vena kava olabilir'],
-      rozet: 'Seri izlem · tek ölçüte güvenme',
+      ad: '%5 kayıp', kh: 92, sis: 118, dia: 74, ppv: 0.05, vci: 0.62, kol: 0.3, idr: 0.7, renk: 'basic',
+      khY: 'KH normal ya da ↑', kbY: 'KB normal', idY: 'Hafif azalmış', dkY: 'Mukoza kuru', bilinc: 'Bilinç normal',
       metin: 'Hafif (%5) sıvı kaybında mukozalar kuru, idrar akımı hafif azalmıştır; bilinç normaldir ve ortostatik değişiklik henüz yoktur. [[K7 s. 2248–2249]]'
     },
     orta: {
-      ad: 'Orta hipovolemi',
-      renk: 'warn', dolgu: 'warn-soft',
-      muayene: ['Mukozalar: çok kuru', 'Bilinç durumu: letarjik', 'Ortostatik KH/KB değişimi: var', 'İdrar akım hızı: azalmış', 'Nabız hızı: >100/dk', 'KB: solunumsal değişkenlikle hafif ↓'],
-      lab: ['Hct ve Hb yükselmeye başlar', 'Hipernatremi gelişebilir', 'İdrar Na⁺ <10 mEq/L, ozm >450 mOsm/L', 'Vazodilatör anesteziklere KB yanıtı', 'PPV / mekanik ventilasyonda KB düşüşü'],
-      rozet: 'Klinik + lab birlikte değerlendir',
+      ad: '%10 kayıp', kh: 110, sis: 104, dia: 66, ppv: 0.14, vci: 0.42, kol: 0.55, idr: 0.42, renk: 'warn',
+      khY: 'KH >100/dk', kbY: 'KB solunumla|hafif ↓', idY: 'Azalmış', dkY: 'Mukoza çok kuru', bilinc: 'Letarjik · ortostatik var',
       metin: 'Orta (%10) sıvı kaybında mukozalar çok kuru, hasta letarjiktir; ortostatik KH/KB değişimi ve kan basıncında solunumsal değişkenlik görülür. [[K7 s. 2248–2249]]'
     },
     agir: {
-      ad: 'Ağır hipovolemi',
-      renk: 'crit', dolgu: 'crit-soft',
-      muayene: ['Mukozalar: ileri derecede kuru', 'Bilinç: belirgin baskılanmış', 'Ortostatik: KH >15/dk ↑, KB >10 mmHg ↓', 'İdrar akım hızı: belirgin azalmış', 'Nabız hızı: >120/dk, ipliksi', 'Kan basıncı: azalmış'],
-      lab: ['İlerleyici metabolik / laktik asidoz', 'Hct/Hb ↑ (dehidratasyonda)', 'İdrar özgül ağırlığı >1,010, Na⁺ <10', 'USG: kollabe IVC ve boş kalp boşlukları', 'Anestezi altında refleksler maskelenebilir'],
-      rozet: 'Acil hacim resüsitasyonu gerekir',
-      metin: 'Ağır (%15) kayıpta bilinç belirgin baskılanır, nabız >120/dk ve kan basıncı azalmıştır; laktik asidoz ilerler ve USG’de vena kava kollabe görünür. [[K7 s. 2248–2249]]'
+      ad: '%15 kayıp', kh: 132, sis: 82, dia: 52, ppv: 0.22, vci: 0.24, kol: 0.8, idr: 0.14, renk: 'crit',
+      khY: 'KH >120/dk', kbY: 'KB azalmış', idY: 'Belirgin azalmış', dkY: 'İleri derecede kuru', bilinc: 'Belirgin baskılanmış',
+      metin: 'Ağır (%15) kayıpta bilinç belirgin baskılanır, nabız >120/dk ve kan basıncı azalmıştır; ortostatik değişimde KH >15/dk artar, KB >10 mmHg düşer; laktik asidoz ilerler ve USG’de vena kava kollabe görünebilir. [[K7 s. 2248–2249]]'
     },
     akut: {
-      ad: 'Akut kan kaybı',
-      renk: 'crit', dolgu: 'crit-soft',
-      muayene: ['Periferik nabız dolgunluğu azalır', 'İdrar akım hızı düşer', 'Vazodilatör/negatif inotrop anesteziklere KB yanıtı', 'Pozitif basınçlı ventilasyonda KB düşüşü', 'Gizli kanama: yara, viskus, örtü altı'],
-      lab: ['Hb ve Hct başlangıçta DEĞİŞMEZ', 'Ekstravasküler sıvı geçişi için süre yok', 'Seri Hct yalnızca eritrosit/plazma oranıdır', 'İlerleyici laktik asidoz gelişebilir', 'USG: eksik dolmuş kalp boşlukları'],
-      rozet: 'Normal Hb akut kanamayı dışlamaz',
-      metin: 'Akut kanamaya ikincil hipovolemide ekstravasküler sıvı geçişine zaman olmadığından başlangıç Hb ve Hct genellikle değişmez. [[K7 s. 2249]][[K7 s. 2257]]'
+      ad: 'Akut kanama', kh: 116, sis: 96, dia: 60, ppv: 0.17, vci: 0.32, kol: 0.65, idr: 0.35, renk: 'crit',
+      khY: 'Nabız dolgunluğu ↓', kbY: 'PPV ve anesteziğe|KB ↓', idY: 'Azalmış', dkY: 'Hct başta değişmez', bilinc: '',
+      metin: 'Akut kanamaya ikincil hipovolemide ekstravasküler sıvının damar içine geçmesine zaman olmadığından başlangıç Hb ve Hct genellikle değişmez; ameliyatta nabız dolgunluğu, idrar akımı ve pozitif basınçlı ventilasyona KB yanıtı yol gösterir. [[K7 s. 2248–2249]][[K7 s. 2257]]'
     },
     hiper: {
-      ad: 'Hipervolemi / KKY',
-      renk: 'clin', dolgu: 'clin-soft',
-      muayene: ['Gode bırakan ödem (presakral / pretibial)', 'İdrar akımında artış (normal kalp/böbrek)', 'Geç KKY: taşikardi, takipne', 'Juguler nabız basıncı yükselmesi', 'Raller, hışıltı, siyanoz, pembe köpüklü balgam'],
-      lab: ['Akciğer grafisi: Kerley B çizgileri', 'Yaygın alveoler infiltratlar', 'PAOP >18 mmHg (LV yüklenmesi)', 'Doku ödemi O₂ sunumu ve iyileşmeyi bozar', 'Bağırsak dönüşü gecikir, CAE riski ↑'],
-      rozet: 'Aşırı sıvıdan kaçın',
-      metin: 'Yatağa bağımlı hastada presakral, yürüyende pretibial gode bırakan ödem hücre dışı su fazlalığını gösterir; geç KKY’de raller, pembe köpüklü sekresyon ve Kerley B çizgileri görülür. [[K7 s. 2248–2251]]'
+      ad: 'Hipervolemi', kh: 104, sis: 132, dia: 84, ppv: 0.02, vci: 1, kol: 0.06, idr: 1.4, renk: 'clin',
+      khY: 'Geç KKY: taşikardi', kbY: 'Juguler nabız|basıncı ↑', idY: 'Artmış (normal böbrek)', dkY: 'Gode bırakan ödem', bilinc: '',
+      metin: 'Kalp, karaciğer ve böbrek işlevi normal hastada gode bırakan ödem (yatakta presakral, yürüyende pretibial) ve idrar akımında artış hücre dışı su fazlalığını gösterir; geç KKY’de taşikardi, takipne, raller ve pembe köpüklü sekresyon, grafide Kerley B çizgileri görülür. [[K7 s. 2248–2249]]'
     }
   };
 
+  function arterIzi(S, b, t, x0, x1, y0, y1) {
+    const pmin = 30, pmax = 150, Yp = (pp) => y1 - ((pp - pmin) / (pmax - pmin)) * (y1 - y0);
+    let s = P(S, `M${x0} ${y0} H${x1} V${y1} H${x0} Z`, 'chip', 'line', 1, 0.6);
+    [60, 100, 140].forEach((v) => { s += P(S, `M${x0} ${Yp(v)} H${x1}`, 'none', 'line', 1, 0.8) + S.t(x0 + 4, Yp(v) - 3, String(v), { c: 'k m' }); });
+    const pen = 6, per = 60 / b.kh, pts = [];
+    for (let x = x0; x <= x1; x += 2) {
+      const tau = t - pen + ((x - x0) / (x1 - x0)) * pen;
+      const u = fr(tau / per), sol = 1 - b.ppv * (0.5 + 0.5 * Math.sin((2 * Math.PI * tau) / 4));
+      pts.push([x, Yp(b.dia * (0.92 + 0.08 * sol) + (b.sis - b.dia) * sol * ab(u))]);
+    }
+    s += S.cizgi(pts, { renk: 'crit', w: 2.2 });
+    s += S.daire(pts[pts.length - 1][0], pts[pts.length - 1][1], 3.5, { dolgu: 'crit', renk: 'paper' });
+    return s;
+  }
+
+  function vciPanel(S, b, t, x, y, w, h) {
+    const yc = y + h * 0.55, ax = x + w * 0.5;
+    let s = P(S, `M${ax} ${y + 14} L${x + 6} ${y + h - 6} Q${ax} ${y + h + 14} ${x + w - 6} ${y + h - 6} Z`, 'muted', 'none', 0, 0.12);
+    const dmax = h * 0.34, sol = 0.5 + 0.5 * Math.sin((2 * Math.PI * t) / 4);
+    const d = dmax * b.vci * (1 - b.kol * 0.75 * sol) + 2;
+    const xa = x + w - 62, x0 = x + 14;
+    /* hepatik ven dalı */
+    s += P(S, `M${xa - 70} ${yc - d / 2 - 1} Q${xa - 90} ${y + 34} ${xa - 120} ${y + 26}`, 'none', 'basic', Math.max(5, d * 0.45));
+    s += P(S, `M${xa - 70} ${yc - d / 2 - 1} Q${xa - 90} ${y + 34} ${xa - 120} ${y + 26}`, 'none', 'basic-soft', Math.max(2, d * 0.45 - 3));
+    /* VCİ uzun eksen + sağ atriyum */
+    s += P(S, `M${x0} ${yc - d / 2} C${xa - 60} ${yc - d / 2} ${xa - 30} ${yc - d / 2 - 4} ${xa} ${yc - d * 0.55 - 6} L${xa} ${yc + d * 0.55 + 6} C${xa - 30} ${yc + d / 2 + 4} ${xa - 60} ${yc + d / 2} ${x0} ${yc + d / 2} Z`, 'basic-soft', 'basic', 2);
+    const ra = 20 + 14 * b.vci * (1 - 0.3 * b.kol * sol);
+    s += P(S, hucre(xa + 26, yc, ra + 6, ra * 0.9 + 8, 3), 'basic-soft', 'basic', 2);
+    s += S.akis([[x0 + 4, yc], [xa + 20, yc]], t, { renk: 'basic', n: 4, hiz: 0.08 + 0.12 * b.vci, r: 2.6 });
+    s += S.t(x0, y + 10, 'Subkostal USG · VCİ uzun eksen', { c: 'k b' });
+    s += S.t(xa + 26, yc + ra + 28, 'Sağ atriyum', { a: 'middle', c: 'k m' });
+    s += S.t(x0, y + h + 4, b.vci < 0.5 ? 'VCİ kollabeye yakın' : b.vci > 0.9 ? 'VCİ dolu' : 'VCİ dar, solunumla çöker', { c: 'k', renk: b.vci < 0.5 ? 'crit' : 'ink' });
+    return s;
+  }
+
+  function idrarPanel(S, b, t, x, y, w, h) {
+    const cx = x + w / 2, cy0 = y + 52, ch = h - 74, cw = Math.min(54, w - 34);
+    let s = S.t(x, y + 10, 'İdrar akımı', { c: 'k b' });
+    s += P(S, `M${cx} ${y + 18} V${cy0 - 8}`, 'none', 'warn', 5) + P(S, `M${cx} ${y + 18} V${cy0 - 8}`, 'none', 'paper', 2);
+    const per = 1.6 / b.idr, u = fr(t / per);
+    if (u < 0.6) {
+      const yd = cy0 - 4 + (u / 0.6) * (ch * 0.4);
+      s += P(S, `M${cx} ${yd - 6} Q${cx + 4} ${yd} ${cx} ${yd + 3} Q${cx - 4} ${yd} ${cx} ${yd - 6} Z`, 'warn', 'warn', 1);
+    }
+    const lev = Math.min(0.92, 0.12 + 0.5 * b.idr * (0.6 + 0.4 * fr(t / 12)));
+    s += silindir(S, cx - cw / 2, cy0, cw, ch, lev, 'warn', 6);
+    s += S.t(cx, y + h + 4, b.idY, { a: 'middle', c: 'k', renk: b.idr < 0.3 ? 'crit' : b.idr > 1 ? 'clin' : 'ink' });
+    return s;
+  }
+
+  function dokuPanel(S, b, t, x, y, w, h, key) {
+    let s = S.t(x, y + 10, key === 'akut' ? 'Hct (önce / hemen sonra)' : 'Deri ve doku kesiti', { c: 'k b' });
+    if (key === 'akut') {
+      [0, 1].forEach((k) => {
+        const tx = x + w * 0.32 + k * w * 0.32, ty = y + 26, th = h - 46, hct = 0.4;
+        s += P(S, `M${tx - 8} ${ty} H${tx + 8} V${ty + th} H${tx - 8} Z`, 'warn-soft', 'muted', 1.4);
+        s += P(S, `M${tx - 7} ${ty + th * (1 - hct)} H${tx + 7} V${ty + th - 8} H${tx - 7} Z`, 'crit', 'none', 0, 0.85);
+        s += P(S, `M${tx - 8} ${ty + th - 8} H${tx + 8} V${ty + th} H${tx - 8} Z`, 'muted', 'none', 0);
+        s += S.t(tx, ty + th + 18, k ? 'sonra' : 'önce', { a: 'middle', c: 'k m' });
+      });
+      s += P(S, `M${x + w * 0.2} ${y + 26 + (h - 46) * 0.6} H${x + w * 0.8}`, 'none', 'crit', 1.4) ;
+      s += S.t(x, y + h + 4, b.dkY, { c: 'k', renk: 'crit' });
+      return s;
+    }
+    const kat = key === 'hiper' ? 1 : key === 'hafif' ? 0.7 : key === 'orta' ? 0.55 : 0.42;
+    const yt = y + 34, ta = h - 54, kalin = ta * (0.55 + 0.45 * kat);
+    const kir = key === 'hiper' ? 0 : (1 - kat) * 5;
+    const xs = x + 4, xe = x + w - 4;
+    let ust = `M${xs} ${yt}`;
+    for (let xx = xs; xx <= xe; xx += 4) {
+      let yy = yt + Math.sin(xx * 0.9) * kir * 0.6;
+      if (key === 'hiper') { const dx = (xx - (xs + xe) / 2) / 14; yy = yt + 9 * Math.exp(-dx * dx); }
+      ust += ` L${xx} ${yy}`;
+    }
+    s += P(S, `${ust} L${xe} ${yt + kalin} L${xs} ${yt + kalin} Z`, key === 'hiper' ? 'accent-soft' : 'warn-soft', 'none', 0, key === 'hiper' ? 0.8 : 0.55);
+    s += P(S, ust, 'none', 'clin', 3);
+    s += P(S, ust.replace(/L(\S+) (\S+)/g, (m0, a, c) => `L${a} ${(+c + 7).toFixed(1)}`).replace(/^M(\S+) (\S+)/, (m0, a, c) => `M${a} ${(+c + 7).toFixed(1)}`), 'none', 'clin-soft', 2);
+    /* kılcal halka */
+    const ky = yt + kalin * 0.55;
+    s += P(S, `M${xs + 8} ${ky + 8} C${xs + 30} ${ky - 18} ${xe - 30} ${ky - 18} ${xe - 8} ${ky + 8}`, 'none', 'crit', 3, 0.7);
+    /* interstisyel sıvı */
+    const n = Math.round(4 + 14 * kat * kat);
+    for (let k = 0; k < n; k++) {
+      const px = xs + 6 + hs(k + 3) * (xe - xs - 12), py = yt + 12 + hs(k + 40) * (kalin - 18) + Math.sin(t * 1.5 + k) * 1.5;
+      s += S.daire(px, py, 2.2, { dolgu: 'accent', renk: 'paper', w: 0.6 });
+    }
+    s += S.t(x, y + h + 4, b.dkY, { c: 'k', renk: key === 'hiper' ? 'clin' : key === 'agir' ? 'crit' : 'ink' });
+    return s;
+  }
+
   VIZ.kl25a_bulgular = (el) => SEKIL.sahne(el, {
-    baslik: 'İntravasküler hacim durumuna göre muayene ve laboratuvar bulguları',
-    vb: [640, 310], vbDar: [370, 430],
+    baslik: 'Hacim durumuna göre arter basıncı, VCİ, idrar ve doku',
+    vb: [640, 360], vbDar: [360, 600], hareket: true,
     secenek: { id: 'd', ad: 'Hacim durumu', liste: Object.keys(BULGU).map((d) => ({ d, ad: BULGU[d].ad })) },
     ciz: (S, t, p) => {
       const b = BULGU[p.d], dar = S.dar;
+      let s = '';
       if (dar) {
-        let s = kart(S, 10, 10, 350, 178, 'Fizik muayene (Tablo 51–1)', b.muayene, { dolgu: b.dolgu, renk: b.renk });
-        s += kart(S, 10, 198, 350, 172, 'Laboratuvar ve görüntüleme', b.lab, { dolgu: 'paper', renk: 'line', baslikRenk: b.renk });
-        s += S.rozet(185, 400, b.rozet, { dolgu: b.dolgu, renk: b.renk });
+        s += S.t(10, 16, 'Arter basıncı (mmHg) · PPV altında', { c: 'k b' });
+        s += arterIzi(S, b, t, 10, 350, 26, 138);
+        s += S.t(10, 160, b.ad + ' · ' + b.khY, { c: 'k b', renk: b.renk });
+        s += S.t(10, 180, b.kbY.replace('|', ' '), { c: 'k' });
+        if (b.bilinc) s += S.t(10, 200, b.bilinc, { c: 'k m' });
+        s += vciPanel(S, b, t, 10, 216, 340, 150);
+        s += idrarPanel(S, b, t, 10, 404, 150, 166);
+        s += dokuPanel(S, b, t, 180, 404, 170, 166, p.d);
         return s;
       }
-      let s = kart(S, 10, 14, 304, 224, 'Fizik muayene (Tablo 51–1)', b.muayene, { dolgu: b.dolgu, renk: b.renk });
-      s += kart(S, 326, 14, 304, 224, 'Laboratuvar ve görüntüleme', b.lab, { dolgu: 'paper', renk: 'line', baslikRenk: b.renk });
-      s += S.rozet(320, 274, b.rozet, { dolgu: b.dolgu, renk: b.renk, w: 340 });
+      s += S.t(16, 16, 'Arter basıncı (mmHg) · pozitif basınçlı ventilasyon', { c: 'k b' });
+      s += arterIzi(S, b, t, 16, 470, 26, 140);
+      s += S.t(484, 44, b.ad, { c: 'b', renk: b.renk });
+      s += S.t(484, 70, b.khY, { c: 'k b', renk: b.renk });
+      s += S.t(484, 92, b.kbY.split('|'), { c: 'k', lh: 16 });
+      if (b.bilinc) s += S.t(484, 132, b.bilinc.split(' · '), { c: 'k m', lh: 16 });
+      s += vciPanel(S, b, t, 16, 170, 300, 150);
+      s += idrarPanel(S, b, t, 334, 170, 120, 160);
+      s += dokuPanel(S, b, t, 470, 170, 156, 160, p.d);
       return s;
     },
     metin: (p) => BULGU[p.d].metin
@@ -122,316 +268,495 @@
     }
   });
 
-  /* ---------- 3) Kristalloid vs kolloid dağılım ve klorür etkisi ---------- */
+  /* ---------- 3) Kristalloid / kolloid: kapiller → interstisyum → hücre ---------- */
   const KR_VERI = {
     dengeli: {
-      ad: 'Dengeli kristalloid (LR / PlasmaLyte)',
-      renk: 'ok', ivsOran: 0.25, issOran: 0.75, icsOran: 0,
-      t12: '20–30 dk',
-      notlar: ['Düşük [Cl⁻]: laktat, asetat veya glukonat', 'Hiperkloremik asidoz riski düşüktür', 'Perioperatif çoğu kullanımda tercih edilir'],
-      metin: 'Dengeli elektrolit çözeltileri hücre dışı alana dağılır (t½ 20–30 dk); klorür yerine laktat, asetat veya glukonat içerdiğinden büyük hacimde hiperkloremik asidoz riskini azaltır. [[K7 s. 2246]][[K7 s. 2251–2252]]'
+      ad: 'Dengeli kristalloid', renk: 'accent', ivsOran: 0.25, issOran: 0.75, icsOran: 0, t12: 't½ 20–30 dk', cl: [98, 112], clAd: 'PlasmaLyte 98 · LR 109 · R. asetat 112',
+      metin: 'Dengeli elektrolit çözeltileri tüm hücre dışı alana dağılır (damar içi t½ 20–30 dk); klorür yerine laktat, asetat veya glukonat içerdiğinden büyük hacimde hiperkloremik asidoz riskini azaltır. [[K7 s. 2246]][[K7 s. 2251–2253]]'
     },
     salin: {
-      ad: 'Normal salin (%0,9 NaCl)',
-      renk: 'warn', ivsOran: 0.25, issOran: 0.75, icsOran: 0,
-      t12: '20–30 dk',
-      notlar: ['Yüksek Cl⁻, HCO₃⁻ yok', 'Büyük hacimde hiperkloremik asidoz ve ABH riski', 'Tercih: hipokloremik alkaloz, PRBC seyreltme'],
-      metin: 'Normal salin büyük hacimlerde hiperkloremik metabolik asidoza ve perioperatif ABH’ye katkıda bulunabilir; hipokloremik metabolik alkalozda ve eritrosit seyreltmede tercih edilir. [[K7 s. 2252]]'
+      ad: '%0,9 NaCl', renk: 'warn', ivsOran: 0.25, issOran: 0.75, icsOran: 0, t12: 't½ 20–30 dk', cl: [154, 154], clAd: '%0,9 NaCl 154 · HCO₃⁻ yok',
+      metin: 'Normal salin de hücre dışı alana dağılır; büyük hacimlerde yüksek klorür ve bikarbonat yokluğu hiperkloremik metabolik asidoza ve perioperatif ABH’ye katkıda bulunabilir; hipokloremik alkalozda ve PRBC seyreltmede tercih edilir. [[K7 s. 2252]]'
     },
     d5w: {
-      ad: 'Sudaki %5 dekstroz (D5W)',
-      renk: 'basic', ivsOran: 0.08, issOran: 0.25, icsOran: 0.67,
-      t12: 'Hızlı dağılım',
-      notlar: ['Glukoz metabolize olur → saf su', 'Saf su açığı ve Na⁺ kısıtlı hastada idame', 'Hipotonikler yavaş verilmeli (hemoliz riski)'],
-      metin: 'D5W saf su açıklarının yerine konmasında ve sodyum kısıtlaması olan hastalarda idame sıvısı olarak kullanılır; hipotonik çözeltiler hemolizi önlemek için yavaş verilmelidir. [[K7 s. 2252]]'
+      ad: 'D5W', renk: 'basic', ivsOran: 0.08, issOran: 0.25, icsOran: 0.67, t12: 'serbest su', cl: [0, 0], clAd: 'D5W: Cl⁻ yok',
+      metin: 'D5W saf su açıklarının yerine konmasında ve sodyum kısıtlı hastada idame sıvısı olarak kullanılır; hipotonik çözeltiler hemolizi önlemek için yavaş verilir (hücre içine dağılım oranları şematiktir, kitapta verilmez). [[K7 s. 2252]]'
     },
     kolloid: {
-      ad: 'Kolloid çözelti (karşılaştırma)',
-      renk: 'clin', ivsOran: 0.85, issOran: 0.15, icsOran: 0,
-      t12: '3–6 sa',
-      notlar: ['Onkotik basınçla büyük ölçüde İVS’de kalır', 'Aynı etki için kristalloidin 1/3–1/4 hacmi', 'Çoğu %0,9 NaCl içinde (Cl⁻ 145–154 mEq/L)'],
-      metin: 'Kolloidlerin intravasküler yarı ömrü 3–6 saattir ve intravasküler açığı düzeltmede kristalloidlere göre 3–4 kat küçük hacim gerektirir; ancak çoğu normal salin içinde hazırlanır. [[K7 s. 2246]][[K7 s. 2251]][[K7 s. 2253–2254]]'
+      ad: 'Kolloid', renk: 'clin', ivsOran: 0.85, issOran: 0.15, icsOran: 0, t12: 't½ 3–6 sa', cl: [145, 154], clAd: 'Salin taşıyıcı: Cl⁻ 145–154',
+      metin: 'Kolloidler onkotik basıncı koruyarak büyük ölçüde damar içinde kalır (t½ 3–6 sa); intravasküler açığı kristalloidin 1/3–1/4’ü kadar hacimle kapatır, ancak çoğu normal salin içinde sunulduğundan onlar da hiperkloremik asidoz yapabilir. [[K7 s. 2246]][[K7 s. 2251]][[K7 s. 2253–2254]]'
     }
   };
 
+  function dagilimSahne(S, d, key, v, t, x0, x1, yc, r, isAlt, hucreY, hrx, hry) {
+    const kap = kapiler(S, x0, x1, yc, r);
+    const isUst = yc + r + 16;
+    const ivs = v * d.ivsOran, iss = v * d.issOran, ics = v * d.icsOran;
+    const odem = (key === 'dengeli' || key === 'salin') && v > 4;
+    let s = P(S, `M${x0 - 6} ${isUst} H${x1 + 6} V${isAlt} H${x0 - 6} Z`, odem ? 'crit-soft' : 'basic-soft', 'none', 0, odem ? 0.55 : 0.22);
+    for (let k = 0; k < 4; k++) {
+      const yy = isUst + 14 + k * ((isAlt - isUst - 20) / 3);
+      let dd = `M${x0} ${yy}`;
+      for (let xx = x0; xx <= x1; xx += 18) dd += ` Q${xx + 9} ${yy + (k % 2 ? 5 : -5) * (odem ? 1.6 : 1)} ${xx + 18} ${yy}`;
+      s += P(S, dd, 'none', 'muted', 1, 0.45);
+    }
+    const e = S.clamp(((t % 10) - 0.6) / 3.4, 0, 1);
+    const hx = [x0 + (x1 - x0) * 0.17, x0 + (x1 - x0) * 0.5, x0 + (x1 - x0) * 0.83];
+    const sis = 1 + 0.16 * (ics / 4) * e;
+    hx.forEach((cx, k) => {
+      s += P(S, hucre(cx, hucreY, hrx * sis, hry * sis, k + 1), 'clin-soft', 'clin', 1.6);
+      s += EL(S, cx + 8, hucreY - 2, hrx * 0.24, hry * 0.32, 'clin', 'none', 0, 0.35);
+    });
+    s += kap.s;
+    /* infüzyon kateteri */
+    s += P(S, `M${x0 - 2} ${yc - r - 40} Q${x0 - 2} ${yc} ${x0 + 26} ${yc}`, 'none', 'muted', 8) + P(S, `M${x0 - 2} ${yc - r - 40} Q${x0 - 2} ${yc} ${x0 + 26} ${yc}`, 'none', 'paper', 4);
+    s += S.akis([[x0 - 2, yc - r - 40], [x0, yc - 10], [x0 + 26, yc]], t, { renk: d.renk, n: 3, hiz: 0.35, r: 2.6 });
+    const N = Math.max(3, Math.round(v * 6)), nI = Math.round(N * d.ivsOran), nS = Math.round(N * d.issOran);
+    const rr = key === 'kolloid' ? 5.5 : 3.4;
+    const L = (a, b, u) => [S.lerp(a[0], b[0], u), S.lerp(a[1], b[1], u)];
+    for (let k = 0; k < N; k++) {
+      const h1 = hs(k + 1), h2 = hs(k + 31);
+      const lum = [x0 + 24 + fr(h1 + t * 0.05) * (x1 - x0 - 40), yc + (h2 - 0.5) * r * 1.3];
+      let q = lum;
+      if (k >= nI) {
+        const tx = x0 + 18 + h1 * (x1 - x0 - 36);
+        const yar = kap.yarik.reduce((a, b) => (Math.abs(b - tx) < Math.abs(a - tx) ? b : a), kap.yarik[0] || x0);
+        const yk = [yar, yc + r + 8];
+        if (k < nI + nS) {
+          const hed = [tx + Math.sin(t * 1.3 + k) * 2, isUst + 8 + h2 * (isAlt - isUst - 16)];
+          q = e < 0.5 ? L(lum, yk, e * 2) : L(yk, hed, (e - 0.5) * 2);
+        } else {
+          const hc = hx[k % 3], giris = [hc, hucreY - hry * sis + 4];
+          const hed = [hc + (h1 - 0.5) * hrx * 1.1 * sis, hucreY + (h2 - 0.5) * hry * 1.1 * sis];
+          q = e < 0.35 ? L(lum, yk, e / 0.35) : e < 0.65 ? L(yk, giris, (e - 0.35) / 0.3) : L(giris, hed, (e - 0.65) / 0.35);
+        }
+      }
+      s += S.daire(q[0], q[1], rr, { dolgu: d.renk, renk: 'paper', w: 1 });
+    }
+    s += S.t(x0 + 34, yc - r - 22, 'Kapiller (İVS) · ' + d.t12, { c: 'k b' });
+    s += S.t(x0 + 2, isUst + 26, 'İnterstisyum (İSS)', { c: 'k m' });
+    s += S.t(x0 + 2, hucreY + hry + 22, 'Hücre içi (İCS)', { c: 'k m' });
+    if (odem) s += S.t(x1, isAlt - 6, '>4–5 L hızlı: doku ödemi', { a: 'end', c: 'k b', renk: 'crit' });
+    return { s, ivs, iss, ics };
+  }
+
+  function klOlcek(S, d, key, x0, x1, y) {
+    const X = (c) => x0 + (c / 160) * (x1 - x0);
+    let s = S.t(x0, y - 22, 'Cl⁻ (mmol/L)', { c: 'k b' });
+    s += P(S, `M${X(94)} ${y - 8} H${X(111)} V${y + 8} H${X(94)} Z`, 'ok-soft', 'ok', 1);
+    s += P(S, `M${x0} ${y} H${x1}`, 'none', 'muted', 2);
+    [0, 50, 100, 150].forEach((c) => { s += P(S, `M${X(c)} ${y - 4} V${y + 4}`, 'none', 'muted', 1.4) + S.t(X(c), y + 20, String(c), { a: 'middle', c: 'k m' }); });
+    s += S.t(X(102), y - 12, 'plazma', { a: 'middle', c: 'k m' });
+    const r = key === 'salin' || key === 'kolloid' ? 'warn' : d.renk;
+    const a = X(d.cl[0]), b = Math.max(X(d.cl[1]), a + 6);
+    s += P(S, `M${a} ${y - 6} H${b} V${y + 6} H${a} Z`, r, r, 1.5, 0.85);
+    s += P(S, `M${(a + b) / 2} ${y + 24} L${(a + b) / 2 - 6} ${y + 34} H${(a + b) / 2 + 6} Z`, r, 'none', 0);
+    s += S.t(key === 'd5w' ? x0 : x1, y + 50, d.clAd, { a: key === 'd5w' ? 'start' : 'end', c: 'k', renk: r });
+    return s;
+  }
+
   VIZ.kl25a_kristalloid = (el) => SEKIL.sahne(el, {
-    baslik: 'İntravenöz sıvıların kompartıman dağılımı ve hacim etkisi',
-    vb: [640, 300], vbDar: [370, 420],
+    baslik: 'İnfüzyon sıvısının kapiller, interstisyum ve hücre arasında dağılımı',
+    vb: [640, 340], vbDar: [360, 600], hareket: true,
     secenek: { id: 's', ad: 'Sıvı türü', liste: [['dengeli', 'Dengeli kristalloid'], ['salin', '%0,9 NaCl'], ['d5w', 'D5W'], ['kolloid', 'Kolloid']].map(([d, ad]) => ({ d, ad })) },
     param: [{ id: 'v', ad: 'İnfüze edilen hacim', min: 0.5, max: 6.0, adim: 0.5, deger: 2.0, birim: 'L' }],
     ciz: (S, t, p) => {
       const d = KR_VERI[p.s], dar = S.dar;
-      const ivs = p.v * d.ivsOran, iss = p.v * d.issOran, ics = p.v * d.icsOran;
-      const odem = (p.s === 'dengeli' || p.s === 'salin') && p.v > 4.0;
-      const asidoz = p.s === 'salin' && p.v >= 2.0;
-
-      const komps = [
-        ['İntravasküler (İVS)', ivs, 'accent', 'accent-soft'],
-        ['İnterstisyel (İSS)', iss, odem ? 'crit' : 'basic', odem ? 'crit-soft' : 'basic-soft'],
-        ['İntraselüler (İCS)', ics, 'clin', 'clin-soft']
-      ];
-
       let s = '';
-      if (dar) {
-        s += S.kutu(10, 10, 350, 180, { dolgu: 'paper', renk: 'line' });
-        s += S.t(22, 32, 'Kompartıman dağılımı (' + S.f(p.v).replace('.', ',') + ' L) · t½: ' + d.t12, { c: 'b', renk: d.renk });
-        komps.forEach(([ad, val, r, df], k) => {
-          const yy = 48 + k * 44;
-          const bw = Math.min(200, (val / 4.5) * 200);
-          s += S.t(22, yy + 14, ad, { c: 'k' });
-          s += S.kutu(140, yy, 204, 22, { r: 6, dolgu: 'chip', renk: 'line' });
-          if (bw > 2) s += S.kutu(140, yy, bw, 22, { r: 6, dolgu: df, renk: r });
-          s += S.t(338, yy + 15, S.f(val).replace('.', ',') + ' L', { a: 'end', c: 'b k' });
+      const sil = (bx, by, bh, sp, D) => {
+        [['İVS', D.ivs, 'accent'], ['İSS', D.iss, (p.s === 'dengeli' || p.s === 'salin') && p.v > 4 ? 'crit' : 'basic'], ['İCS', D.ics, 'clin']].forEach(([ad, val, r], k) => {
+          const x = bx + k * sp;
+          s += silindir(S, x, by, 34, bh, val / 5, r, 5);
+          s += S.t(x + 17, by - 10, vg(val, 1) + ' L', { a: 'middle', c: 'k b' });
+          s += S.t(x + 17, by + bh + 28, ad, { a: 'middle', c: 'k' });
         });
-        s += kart(S, 10, 202, 350, 118, d.ad, d.notlar, { dolgu: 'paper', renk: d.renk });
-        const uyari = odem ? 'Hızlı >4–5 L kristalloid: doku ödemi riski!' : asidoz ? 'Yüksek Cl⁻ yükü: hiperkloremik asidoz' : 'Kolloid eşdeğeri: 1 L kolloid ≈ 3–4 L kristalloid';
-        const ur = odem ? 'crit' : asidoz ? 'warn' : 'ok';
-        s += S.rozet(185, 356, uyari, { dolgu: ur + '-soft', renk: ur, w: 340 });
-        s += S.t(185, 396, p.s === 'kolloid' ? 'Çoğu %0,9 NaCl içinde (Cl⁻ 145–154 mEq/L)' : 'Ödem: O₂ sunumu ↓, iyileşme ↓, ileus ↑, CAE ↑', { a: 'middle', c: 'k m' });
+      };
+      if (dar) {
+        const D = dagilimSahne(S, d, p.s, p.v, t, 24, 344, 82, 20, 210, 252, 42, 26);
+        s += D.s;
+        s += S.t(10, 338, 'Sıvının ' + vg(p.v, 1) + ' L’sinin dağılımı (şematik)', { c: 'k b' });
+        sil(40, 368, 96, 106, D);
+        s += klOlcek(S, d, p.s, 20, 340, 540);
         return s;
       }
-
-      /* Geniş ekran */
-      s += S.kutu(10, 12, 310, 210, { dolgu: 'paper', renk: 'line' });
-      s += S.t(24, 34, 'Dağılım (' + S.f(p.v).replace('.', ',') + ' L) · t½: ' + d.t12, { c: 'b', renk: d.renk });
-      komps.forEach(([ad, val, r, df], k) => {
-        const yy = 54 + k * 54;
-        const bw = Math.min(180, (val / 4.5) * 180);
-        s += S.t(24, yy + 14, ad, { c: 'k' });
-        s += S.kutu(24, yy + 22, 260, 20, { r: 6, dolgu: 'chip', renk: 'line' });
-        if (bw > 2) s += S.kutu(24, yy + 22, bw * 1.35, 20, { r: 6, dolgu: df, renk: r });
-        s += S.t(294, yy + 37, S.f(val).replace('.', ',') + ' L', { a: 'end', c: 'b k' });
-      });
-
-      s += kart(S, 334, 12, 296, 124, d.ad, d.notlar, { dolgu: d.renk + '-soft', renk: d.renk });
-      const uyari = odem ? '>4–5 L kristalloid: doku ödemi!' : asidoz ? 'Yüksek Cl⁻ → hiperkloremik asidoz' : 'Kural: 1 L kolloid ≈ 3–4 L kristalloid';
-      const ur = odem ? 'crit' : asidoz ? 'warn' : 'ok';
-      s += S.kutu(334, 150, 296, 72, { dolgu: ur + '-soft', renk: ur, yazi: [uyari, odem ? 'O₂ sunumu, iyileşme ve bağırsak dönüşü bozulur' : 'Cerrahi ECF açığı İVS açığını aşabilir'] });
-      s += S.t(320, 260, 'İlk resüsitasyon (kristalloid): hemorajik/septik şok, yanık, kafa travması, plazmaferez, karaciğer rezeksiyonu', { a: 'middle', c: 'k m' });
-      return s;
-    },
-    metin: (p) => KR_VERI[p.s].metin
-  });
-
-  /* ---------- 4) Kolloidler adım adım şema ---------- */
-  const KOL_AD = ['Albümin & PPF', 'Dekstran 40/70', 'Hetastarch (HES)', 'Jelatin & Taşıyıcı'];
-  const KOL_METIN = [
-    'Albümin (%5 ve %25) ile plazma protein fraksiyonu (%5, ör. Plasmanate) viral riski azaltmak için ≥10 saat 60°C ısıtılır; PPF α/β-globülinler nedeniyle hızlı (>10 mL/dk) infüzyonda hipotansif alerjik reaksiyon yapabilir. [[K7 s. 2254]]',
-    'Dekstran 40 (MA 40.000) ve 70 (MA 70.000) viskozite, vWF antijeni, trombosit adezyonu ve RBC agregasyonunu azaltarak mikrovasküler cerrahi sonrası akımı iyileştirir; >20 mL/kg/gün kan grubu tayinini ve kanama süresini bozar, ABH riski taşır, anafilaksiye karşı Dekstran 1 (Promit) hapteni verilebilir. [[K7 s. 2254]]',
-    'Hetastarch (%6–10, MA 200–670, substitüsyon 0,4–0,7, C2/C6 oranı) ucuz ve etkili bir plazma genişleticidir; ancak vWF’yi azaltır, PT’yi uzatır, kanama ve nefrotoksisite nedeniyle ABH riskli (yaşlı, kritik, böbrek hastası) olgularda kontrendikedir. [[K7 s. 2254–2255]]',
-    'Jelatinler (ör. Gelofusine) histamin aracılı alerjik reaksiyonlarla ilişkilidir ve ABD’de bulunmaz; çoğu kolloid normal salin (Cl⁻ 145–154 mEq/L) içinde sunulduğundan hiperkloremik asidoz yapabilir. [[K7 s. 2254]]'
-  ];
-
-  function kolUst(S, ak) {
-    let s = '';
-    const w = S.dar ? 168 : 146;
-    KOL_AD.forEach((ad, k) => {
-      const on = k === ak;
-      const x = S.dar ? 10 + (k % 2) * 180 : 10 + k * 158;
-      const y = S.dar ? 8 + Math.floor(k / 2) * 46 : 12;
-      s += S.kutu(x, y, w, 38, { yazi: ad, dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.6 });
-      if (!S.dar && k < 3) s += S.ok([[x + w + 1, y + 19], [x + w + 11, y + 19]], { renk: 'muted' });
-    });
-    return s;
-  }
-
-  function kolIcerik(S, i) {
-    const W = S.w, y0 = S.dar ? 112 : 70, w = W - 20;
-    const bloklar = [
-      {
-        sol: ['%5 ve %25 Albümin · %5 PPF (Plasmanate)', '60°C’de ≥10 sa ısıtma (hepatit/viral güvenlik)', 'Endikasyon: kan gelene dek ağır açık,', 'ağır hipoalbüminemi, sonraki yanık cerrahisi'],
-        sag: ['PPF α- ve β-globülinler içerir', 'Hızlı infüzyonda (>10 mL/dk) hipotansiyon', 'Alerjik reaksiyon riski', 'İlk yanık resüsitasyon protokollerinde yok'],
-        r1: 'clin', r2: 'warn'
-      },
-      {
-        sol: ['Dekstran 40 (MA 40 bin) · 70 (MA 70 bin)', 'Viskozite, vWF, trombosit adezyonu ↓', 'RBC agregasyonu ↓ → mikrovasküler cerrahi', 'Anafilaksi önlemi: Dekstran 1 (Promit) hapten'],
-        sag: ['>20 mL/kg/gün: kan grubu tayinini bozar', 'Kanama süresini uzatır, kanama riski', 'ABH riski: yaşlı, kritik, böbrek hastasında YASAK', 'Anafilaktoid ve anafilaktik reaksiyonlar'],
-        r1: 'basic', r2: 'crit'
-      },
-      {
-        sol: ['Konsantrasyon %6–10 · MA 200–670', 'Molar substitüsyon 0,4–0,7 · C2/C6 oranı', 'Küçük molekül böbrekten, büyük amilazla', 'Albüminden ucuz, güçlü plazma genişletici'],
-        sag: ['vWF ↓ ve PT ↑ → hemorajik komplikasyon', 'Nefrotoksik: yaşlı, kritik, böbrek hastasında', 'uygulanmamalıdır', 'ABH riski olmayanlarda perioperatif kullanım tartışmalı'],
-        r1: 'basic', r2: 'crit'
-      },
-      {
-        sol: ['Jelatinler (ör. Gelofusine): ABD’de yok', 'Histamin aracılı alerjik reaksiyonlar', 'İdame: kristalloid; kan kaybı: 1:1 kolloid', 'Kan öncesi sıvı >3–4 L ise birlikte kullanım'],
-        sag: ['Kolloidler %0,9 NaCl içinde (Cl⁻ 145–154 mEq/L)', '→ Hiperkloremik metabolik asidoz yapabilir', 'Artmış geçirgenlikte akciğer ödemini', 'artırdığı kaygısı temelsizdir'],
-        r1: 'warn', r2: 'clin'
-      }
-    ][i];
-
-    if (S.dar) {
-      let s = kart(S, 10, y0, w, 138, 'Özellikler ve endikasyon', bloklar.sol, { dolgu: bloklar.r1 + '-soft', renk: bloklar.r1 });
-      s += kart(S, 10, y0 + 150, w, 138, 'Sınırlar ve yan etkiler', bloklar.sag, { dolgu: bloklar.r2 + '-soft', renk: bloklar.r2 });
-      return s;
-    }
-    const cw = (w - 14) / 2;
-    let s = kart(S, 10, y0, cw, 162, 'Özellikler ve endikasyon', bloklar.sol, { dolgu: bloklar.r1 + '-soft', renk: bloklar.r1 });
-    s += kart(S, 10 + cw + 14, y0, cw, 162, 'Sınırlar ve yan etkiler', bloklar.sag, { dolgu: bloklar.r2 + '-soft', renk: bloklar.r2 });
-    s += S.rozet(W / 2, 266, 'Kolloid intravasküler t½: 3–6 saat (kristalloid 20–30 dk)', { dolgu: 'accent-soft', renk: 'accent', w: 420 });
-    return s;
-  }
-
-  VIZ.kl25a_kolloid = (el) => SEKIL.adim(el, {
-    baslik: 'Kolloid çözeltilerin özellikleri, sınırları ve güvenlik profilleri',
-    vb: [640, 300], vbDar: [370, 430], oto: false,
-    ortak: (S, i) => kolUst(S, i),
-    adimlar: KOL_AD.map((ad, i) => ({ ad, metin: KOL_METIN[i], ciz: (S) => kolIcerik(S, i) }))
-  });
-
-  /* ---------- 5) 4-2-1 idame ve açlık açığı hesaplayıcısı ---------- */
-  VIZ.kl25a_idame = (el) => SEKIL.sahne(el, {
-    baslik: '4-2-1 idame hızı ve preoperatif açlık açığı hesaplayıcısı',
-    vb: [640, 310], vbDar: [370, 430],
-    secenek: {
-      id: 'r', ad: 'Açlık rejimi',
-      liste: [{ d: 'guncel', ad: 'Güncel: 2 saate kadar berrak sıvı' }, { d: 'klasik', ad: 'Klasik: gece boyu açlık' }]
-    },
-    param: [
-      { id: 'kg', ad: 'Vücut ağırlığı', min: 5, max: 120, adim: 5, deger: 70, birim: 'kg' },
-      { id: 'saat', ad: 'Açlık süresi', min: 0, max: 12, adim: 1, deger: 8, birim: 'sa' }
-    ],
-    ciz: (S, t, p) => {
-      const k1 = Math.min(p.kg, 10);
-      const k2 = Math.max(0, Math.min(p.kg - 10, 10));
-      const k3 = Math.max(0, p.kg - 20);
-      const r1 = 4 * k1, r2 = 2 * k2, r3 = 1 * k3;
-      const idame = r1 + r2 + r3;
-      const klasikAcik = idame * p.saat;
-      const gercekAcik = p.r === 'guncel' ? 0 : klasikAcik;
-      const dar = S.dar;
-
-      const dilim = [
-        ['İlk 10 kg (×4)', r1, 'accent', 'accent-soft'],
-        ['11–20 kg (×2)', r2, 'basic', 'basic-soft'],
-        ['>20 kg (×1)', r3, 'clin', 'clin-soft']
-      ];
-
-      let s = '';
-      if (dar) {
-        s += S.kutu(10, 10, 350, 186, { dolgu: 'paper', renk: 'line' });
-        s += S.t(22, 32, `4-2-1 İdame hızı: ${idame} mL/sa`, { c: 'b', renk: 'accent' });
-        dilim.forEach(([ad, val, r, df], j) => {
-          const yy = 50 + j * 44;
-          const bw = Math.min(180, (val / 100) * 180);
-          s += S.t(22, yy + 14, ad, { c: 'k' });
-          s += S.kutu(142, yy, 200, 22, { r: 6, dolgu: 'chip', renk: 'line' });
-          if (bw > 2) s += S.kutu(142, yy, bw, 22, { r: 6, dolgu: df, renk: r });
-          s += S.t(336, yy + 15, `${val} mL/sa`, { a: 'end', c: 'b k' });
-        });
-        const satir = p.r === 'guncel'
-          ? ['2 saate kadar berrak sıvı / CHO yükleme', 'Esasen sıvı açığı YOK (0 mL)', 'Yatan hastada preop İV idame açık bırakmaz', 'Anormal kayıplar (kusma/NG/ishal) eklenir']
-          : [`Teorik hesap: ${idame} × ${p.saat} sa = ${klasikAcik} mL`, 'Renal koruma nedeniyle gerçek açık daha az', 'Anormal kayıplar varsa ayrıca hesaplanır', 'Kayıplar benzer bileşimli sıvıyla konur'];
-        s += kart(S, 10, 208, 350, 148, 'Preoperatif açlık açığı', satir, { dolgu: p.r === 'guncel' ? 'ok-soft' : 'warn-soft', renk: p.r === 'guncel' ? 'ok' : 'warn' });
-        s += S.rozet(185, 392, p.r === 'guncel' ? 'Öncelik: açık yoksa idame + cerrahi kayıp' : `Hesaplanan teorik açık: ${gercekAcik} mL`, { dolgu: 'accent-soft', renk: 'accent', w: 340 });
-        return s;
-      }
-
-      /* Geniş ekran */
-      s += S.kutu(10, 14, 305, 224, { dolgu: 'paper', renk: 'line' });
-      s += S.t(24, 38, `4-2-1 İdame: ${idame} mL/sa (${p.kg} kg)`, { c: 'b', renk: 'accent' });
-      dilim.forEach(([ad, val, r, df], j) => {
-        const yy = 60 + j * 56;
-        const bw = Math.min(250, (val / 100) * 200);
-        s += S.t(24, yy + 14, ad, { c: 'k' });
-        s += S.kutu(24, yy + 22, 260, 22, { r: 6, dolgu: 'chip', renk: 'line' });
-        if (bw > 2) s += S.kutu(24, yy + 22, bw, 22, { r: 6, dolgu: df, renk: r });
-        s += S.t(294, yy + 38, `${val} mL/sa`, { a: 'end', c: 'b k' });
-      });
-
-      const satir = p.r === 'guncel'
-        ? ['Elektif cerrahide 2 saate kadar berrak sıvı', 've karbonhidratlı yükleme uygulanabilir', 'Esasen sıvı açığı YOK (≈0 mL)', 'İV idame alan yatan hastada da açık yoktur']
-        : [`Klasik formül: ${idame} mL/sa × ${p.saat} sa = ${klasikAcik} mL`, 'Renal sıvı koruma nedeniyle gerçek açık azdır', 'Kusma, NG, ishal, ateş ek açık yaratır', 'Seçilen sıvı kayıp bileşimine benzemelidir'];
-      s += kart(S, 328, 14, 302, 152, 'Preoperatif açık değerlendirmesi', satir, { dolgu: p.r === 'guncel' ? 'ok-soft' : 'warn-soft', renk: p.r === 'guncel' ? 'ok' : 'warn' });
-      s += S.kutu(328, 178, 302, 60, { dolgu: 'clin-soft', renk: 'clin', yazi: [p.r === 'guncel' ? 'Net açlık açığı: ≈0 mL' : `Klasik teorik açık: ${klasikAcik} mL`, 'Cerrahi kayıplar: minimal / orta / ağır travma'] });
-      s += S.t(320, 276, 'Kitap örnekleri: 25 kg çocuk → 40 + 20 + 5 = 65 mL/sa · 70 kg, 8 sa klasik açlık → 110 × 8 = 880 mL', { a: 'middle', c: 'k m' });
+      const D = dagilimSahne(S, d, p.s, p.v, t, 34, 440, 78, 20, 220, 276, 54, 30);
+      s += D.s;
+      s += S.t(470, 20, vg(p.v, 1) + ' L’nin dağılımı', { c: 'k b' });
+      sil(478, 52, 110, 52, D);
+      s += klOlcek(S, d, p.s, 470, 628, 254);
       return s;
     },
     metin: (p) => {
-      const idame = 4 * Math.min(p.kg, 10) + 2 * Math.max(0, Math.min(p.kg - 10, 10)) + Math.max(0, p.kg - 20);
+      const d = KR_VERI[p.s];
+      return `Şematik dağılım: ${vg(p.v, 1)} L’nin ≈${vg(p.v * d.ivsOran, 1)} L’si damar içinde kalır. ` + d.metin;
+    }
+  });
+
+  /* ---------- 4) Kolloidler: molekül ve etki mekanizması ---------- */
+  function molekul(S, i, x, y) {
+    if (i === 0) return P(S, hucre(x, y, 8, 6, 7), 'clin-soft', 'clin', 1.4) + P(S, `M${x - 4} ${y} q2 -4 4 0 t4 0`, 'none', 'clin', 1.2);
+    if (i === 1) {
+      let s = '';
+      const pts = [[-12, 2], [-6, -2], [0, 2], [6, -2], [12, 2], [3, 8]];
+      s += P(S, `M${x - 12} ${y + 2} L${x - 6} ${y - 2} L${x} ${y + 2} L${x + 6} ${y - 2} L${x + 12} ${y + 2} M${x} ${y + 2} L${x + 3} ${y + 8}`, 'none', 'basic', 1.2);
+      pts.forEach(([a, b]) => { s += S.daire(x + a, y + b, 2.6, { dolgu: 'basic-soft', renk: 'basic', w: 1 }); });
+      return s;
+    }
+    if (i === 2) {
+      let s = P(S, `M${x - 15} ${y} L${x - 9} ${y - 3} L${x - 3} ${y} L${x + 3} ${y - 3} L${x + 9} ${y} L${x + 15} ${y - 3}`, 'none', 'warn', 1.2);
+      [-15, -9, -3, 3, 9, 15].forEach((a, k) => {
+        const b = k % 2 ? -3 : 0;
+        if (k % 2 === 0) s += P(S, `M${x + a} ${y + b} l0 6`, 'none', 'warn', 1.4);
+        s += S.daire(x + a, y + b, 2.7, { dolgu: 'warn-soft', renk: 'warn', w: 1 });
+      });
+      return s;
+    }
+    return P(S, `M${x - 13} ${y} q3 -6 6 0 t6 0 t6 0 t6 0`, 'none', 'accent', 2.6);
+  }
+
+  function kolOrtak(S, i, t) {
+    const x0 = 14, x1 = S.w - 14, yc = 56, r = 22;
+    let s = kapiler(S, x0, x1, yc, r, 64).s;
+    for (let k = 0; k < (S.dar ? 6 : 9); k++) {
+      const x = x0 + 22 + fr(hs(k + 4) + t * 0.04) * (x1 - x0 - 44);
+      const y = yc + (hs(k + 17) - 0.5) * r * 1.1;
+      s += molekul(S, i, x, y);
+    }
+    s += S.t(x0, 110, S.dar ? 'Molekül damar içinde kalır · t½ 3–6 sa' : 'Büyük molekül endotel yarığından geçemez → onkotik basınç, damar içi t½ 3–6 sa', { c: 'k m' });
+    return s;
+  }
+
+  /* her adımda iki blok (yerel 290 × 190) */
+  const KOL_BLOK = [
+    [
+      (S, t) => {
+        let s = S.t(0, 12, 'Albümin %5 · %25 · PPF %5', { c: 'k b' });
+        s += P(S, `M14 58 V160 Q14 172 26 172 H158 Q170 172 170 160 V58`, 'accent-soft', 'none', 0, 0.55);
+        for (let k = 0; k < 3; k++) s += P(S, `M${40 + k * 45} 186 q-5 -5 0 -10 t0 -10`, 'none', 'crit', 1.6, 0.4 + 0.6 * fr(t * 0.8 + k * 0.33));
+        s += P(S, `M14 40 V160 Q14 172 26 172 H158 Q170 172 170 160 V40`, 'none', 'muted', 2);
+        s += P(S, `M14 ${58 + Math.sin(t * 2) * 1.5} q20 -4 39 0 t39 0 t39 0 t39 0`, 'none', 'accent', 1.4);
+        s += P(S, `M72 84 V146 Q72 156 82 156 H102 Q112 156 112 146 V84 Q112 76 100 72 V62 H84 V72 Q72 76 72 84 Z`, 'paper', 'muted', 1.6);
+        s += P(S, `M74 104 H110 V146 Q110 154 102 154 H82 Q74 154 74 146 Z`, 'warn-soft', 'none', 0);
+        s += P(S, `M81 52 H103 V62 H81 Z`, 'clin', 'none', 0);
+        s += P(S, `M214 36 V150`, 'none', 'muted', 10) + P(S, `M214 36 V150`, 'none', 'paper', 6) + P(S, `M214 ${150 - 92} V150`, 'none', 'crit', 4);
+        s += S.daire(214, 160, 9, { dolgu: 'crit', renk: 'muted' });
+        s += S.t(230, 64, '60°C', { c: 'b', renk: 'crit' }) + S.t(230, 86, '≥10 sa', { c: 'k b' });
+        s += S.t(92, 196, 'Hepatit/viral bulaş riski ↓', { a: 'middle', c: 'k' });
+        return s;
+      },
+      (S, t) => {
+        let s = S.t(0, 12, 'PPF: + α- ve β-globülin', { c: 'k b' });
+        s += torba(S, 6, 30, 40, 56, 0.7, 'warn');
+        s += P(S, `M20 92 H32 V120 Q26 126 20 120 Z`, 'paper', 'muted', 1.4);
+        const u = fr(t * 2.2);
+        s += S.daire(26, 96 + u * 18, 2.2, { dolgu: 'warn', renk: 'warn', w: 0.5 });
+        s += P(S, `M26 124 V176 H64`, 'none', 'muted', 3);
+        const x0 = 64, x1 = 286, y0 = 34, y1 = 150, pts = [];
+        for (let x = x0; x <= x1; x += 2) {
+          const k = (x - x0) / (x1 - x0), env = 1 - 0.45 / (1 + Math.exp(-(k - 0.5) * 10));
+          pts.push([x, y1 - 10 - (y1 - y0 - 20) * env * (0.35 + 0.65 * ab(fr(k * 9)))]);
+        }
+        s += P(S, `M${x0} ${y0} H${x1} V${y1} H${x0} Z`, 'chip', 'line', 1, 0.6) + S.cizgi(pts, { renk: 'crit', w: 2 });
+        const kx = x0 + fr(t / 6) * (x1 - x0);
+        s += P(S, `M${kx} ${y0} V${y1}`, 'none', 'muted', 1, 0.6);
+        s += S.t(x0, y0 - 5, 'Arter basıncı', { c: 'k m' });
+        s += S.t(x1, 170, '>10 mL/dk hızlı infüzyon', { a: 'end', c: 'k b', renk: 'warn' });
+        s += S.t(x1, 192, 'Hipotansif alerjik reaksiyon', { a: 'end', c: 'k', renk: 'crit' });
+        return s;
+      }
+    ],
+    [
+      (S, t) => {
+        let s = S.t(0, 12, 'Dekstran 40 · 70: mikrodolaşım', { c: 'k b' });
+        s += P(S, `M0 32 H290 M0 132 H290`, 'none', 'crit', 3, 0.7) + P(S, `M0 34 H290 V130 H0 Z`, 'crit-soft', 'none', 0, 0.35);
+        for (let k = 0; k < 7; k++) s += EL(S, 30 + k * 8, 82, 5, 15, 'crit-soft', 'crit', 1.3);
+        for (let k = 0; k < 6; k++) {
+          const x = 160 + fr(hs(k + 2) + t * 0.06) * 120, y = 50 + hs(k + 9) * 64;
+          s += EL(S, x, y, 13, 9, 'crit-soft', 'crit', 1.3) + EL(S, x, y, 5, 3.5, 'crit', 'none', 0, 0.25);
+        }
+        s += P(S, `M100 82 H140`, 'none', 'muted', 2) + P(S, `M140 82 l-8 -5 v10 Z`, 'muted', 'none', 0);
+        for (let k = 0; k < 3; k++) s += EL(S, 20 + k * 30, 128, 6, 3, 'warn', 'warn', 1) + P(S, `M${20 + k * 30} 125 V${118}`, 'none', 'warn', 1.2);
+        for (let k = 0; k < 3; k++) s += EL(S, 180 + k * 34, 112 - fr(t * 0.3 + k / 3) * 30, 6, 3, 'warn', 'warn', 1);
+        s += S.t(0, 154, 'RBC agregasyonu ↓ · viskozite ↓', { c: 'k' });
+        s += S.t(0, 174, 'vWF ↓ · trombosit adezyonu ↓', { c: 'k' });
+        s += S.t(0, 194, 'Mikrovasküler akım ↑, tromboz ↓', { c: 'k b', renk: 'ok' });
+        return s;
+      },
+      (S, t) => {
+        let s = S.t(0, 12, 'Dekstran 1 (Promit) hapten', { c: 'k b' });
+        const ak = (x, y, renk) => P(S, `M${x} ${y + 44} V${y + 14} L${x - 20} ${y - 8} M${x} ${y + 14} L${x + 20} ${y - 8}`, 'none', renk, 6) + P(S, `M${x} ${y + 44} V${y + 14} L${x - 20} ${y - 8} M${x} ${y + 14} L${x + 20} ${y - 8}`, 'none', renk + '-soft', 2.5);
+        s += ak(60, 50, 'clin') + molekul(S, 1, 40, 34) + molekul(S, 1, 80, 34);
+        s += P(S, `M60 22 l3 -8 l3 8 l8 -3 l-5 7 l7 5 l-9 0 l-2 8 l-3 -8 l-8 1 l6 -6 l-6 -6 Z`, 'crit', 'none', 0, 0.5 + 0.5 * Math.abs(Math.sin(t * 3)));
+        s += ak(210, 50, 'clin') + S.daire(190, 42, 4, { dolgu: 'ok', renk: 'ok' }) + S.daire(230, 42, 4, { dolgu: 'ok', renk: 'ok' });
+        s += molekul(S, 1, 210, 14 - Math.abs(Math.sin(t)) * 6);
+        s += S.t(60, 118, 'Anafilaksi', { a: 'middle', c: 'k b', renk: 'crit' }) + S.t(210, 118, 'Hapten önce bağlar', { a: 'middle', c: 'k b', renk: 'ok' });
+        s += S.t(0, 154, '>20 mL/kg/gün: kan grubu tayini ↓', { c: 'k', renk: 'crit' });
+        s += S.t(0, 172, 'Kanama süresi uzar, kanama', { c: 'k', renk: 'crit' });
+        s += S.t(0, 194, 'ABH riski: yaşlı/kritik/böbrek → verme', { c: 'k b', renk: 'crit' });
+        return s;
+      }
+    ],
+    [
+      (S, t) => {
+        let s = S.t(0, 12, 'Hetastarch: atılım yolu', { c: 'k b' });
+        s += molekul(S, 2, 30, 50) + molekul(S, 2, 40, 112);
+        const ag = 0.35 + 0.3 * Math.abs(Math.sin(t * 3));
+        s += P(S, `M96 82 L${96 + 18 * Math.cos(ag)} ${82 - 18 * Math.sin(ag)} A18 18 0 1 0 ${96 + 18 * Math.cos(ag)} ${82 + 18 * Math.sin(ag)} Z`, 'ok-soft', 'ok', 1.6);
+        s += molekul(S, 2, 132, 82);
+        s += S.t(96, 118, 'amilaz', { a: 'middle', c: 'k m' });
+        s += S.akis([[150, 82], [196, 82]], t, { renk: 'warn', n: 4, hiz: 0.4, r: 2.6 });
+        s += P(S, `M232 34 C268 30 284 64 276 96 C268 132 236 140 222 120 C214 108 226 96 214 84 C204 74 210 38 232 34 Z`, 'crit-soft', 'crit', 2);
+        s += P(S, `M214 88 Q204 104 206 150`, 'none', 'warn', 3);
+        s += S.t(0, 154, 'Büyük molekül: önce amilazla yıkılır', { c: 'k' });
+        s += S.t(0, 174, 'Küçük molekül: böbrekten atılır', { c: 'k' });
+        s += S.t(0, 194, '%6–10 · MA 200–670 · MS 0,4–0,7', { c: 'k b' });
+        return s;
+      },
+      (S, t) => {
+        let s = S.t(0, 12, 'HES riskleri', { c: 'k b' });
+        s += P(S, `M40 30 C70 26 84 56 78 84 C72 114 46 120 34 104 C28 94 38 84 28 74 C20 66 24 34 40 30 Z`, 'crit-soft', 'crit', 2);
+        s += P(S, `M42 58 l10 10 M52 58 l-10 10`, 'none', 'crit', 2.6);
+        s += S.t(52, 140, 'Nefrotoksik', { a: 'middle', c: 'k b', renk: 'crit' });
+        const n = 7 - Math.round(3 * fr(t / 5));
+        for (let k = 0; k < n; k++) s += S.daire(120 + k * 11, 52, 4.5, { dolgu: 'basic-soft', renk: 'basic', w: 1.2 });
+        s += S.t(120, 34, 'vWF antijeni ↓', { c: 'k' });
+        s += S.daire(240, 74, 26, { dolgu: 'paper', renk: 'muted', w: 2 }) + P(S, `M234 44 h12 M240 44 v4`, 'none', 'muted', 2.4);
+        const a = (t * 1.4) % (Math.PI * 2);
+        s += P(S, `M240 74 L${240 + 20 * Math.sin(a)} ${74 - 20 * Math.cos(a)}`, 'none', 'crit', 2.4);
+        s += S.t(196, 120, 'PT uzar', { c: 'k' });
+        s += S.t(120, 92, 'Kanama', { c: 'k b', renk: 'crit' });
+        s += S.t(0, 166, 'Yaşlı, kritik, ABH riski olanda verme', { c: 'k b', renk: 'crit' });
+        s += S.t(0, 188, 'Alerji nadir; albüminden ucuz', { c: 'k m' });
+        return s;
+      }
+    ],
+    [
+      (S, t) => {
+        let s = S.t(0, 12, 'Jelatin (ör. Gelofusine)', { c: 'k b' });
+        s += P(S, hucre(110, 92, 68, 52, 5), 'warn-soft', 'warn', 2);
+        s += EL(S, 96, 96, 20, 15, 'warn', 'none', 0, 0.35);
+        for (let k = 0; k < 16; k++) {
+          const a = hs(k + 50) * Math.PI * 2, rr = 22 + hs(k + 70) * 32;
+          s += S.daire(110 + Math.cos(a) * rr, 92 + Math.sin(a) * rr * 0.7, 3.2, { dolgu: 'crit', renk: 'crit', w: 0.5 });
+        }
+        for (let k = 0; k < 5; k++) {
+          const u = fr(t * 0.35 + k / 5);
+          s += S.daire(176 + u * 100, 70 + k * 10 + Math.sin(u * 6 + k) * 6, 3, { dolgu: 'crit', renk: 'paper', w: 0.8 });
+        }
+        s += molekul(S, 3, 30, 36) + molekul(S, 3, 210, 150);
+        s += S.t(222, 60, 'histamin', { c: 'k', renk: 'crit' });
+        s += S.t(110, 162, 'Mast hücresi', { a: 'middle', c: 'k m' });
+        s += S.t(0, 186, 'Histamin aracılı alerji · ABD’de yok', { c: 'k b', renk: 'crit' });
+        return s;
+      },
+      (S, t) => {
+        let s = S.t(0, 12, 'Taşıyıcı: %0,9 NaCl', { c: 'k b' });
+        s += torba(S, 6, 32, 44, 62, 0.8, 'warn');
+        s += P(S, `M28 98 V118 H80`, 'none', 'muted', 3);
+        s += P(S, `M80 100 H220 M80 136 H220`, 'none', 'crit', 3, 0.7) + P(S, `M80 102 H220 V134 H80 Z`, 'crit-soft', 'none', 0, 0.35);
+        const n = 4 + Math.round(5 * fr(t / 6));
+        for (let k = 0; k < n; k++) s += S.daire(90 + fr(hs(k) + t * 0.08) * 124, 110 + hs(k + 5) * 18, 3.4, { dolgu: 'warn', renk: 'paper', w: 0.8 });
+        for (let k = 0; k < 9 - n; k++) s += S.daire(90 + fr(hs(k + 20) + t * 0.08) * 124, 110 + hs(k + 25) * 18, 3.4, { dolgu: 'accent', renk: 'paper', w: 0.8 });
+        s += S.t(80, 92, 'Cl⁻ ↑ (sarı) · HCO₃⁻ ↓ (mavi)', { c: 'k' });
+        s += S.t(66, 40, 'Cl⁻ 145–154', { c: 'k b', renk: 'warn' }) + S.t(66, 60, 'mEq/L', { c: 'k m' });
+        const cx = 256, cy = 140;
+        s += P(S, `M${cx - 26} ${cy} A26 26 0 0 1 ${cx + 26} ${cy}`, 'none', 'line', 6);
+        s += P(S, `M${cx - 26} ${cy} A26 26 0 0 1 ${cx - 18.4} ${cy - 18.4}`, 'none', 'crit', 6);
+        const aci = Math.PI * (0.85 - 0.25 * fr(t / 6));
+        s += P(S, `M${cx} ${cy} L${cx + 22 * Math.cos(aci)} ${cy - 22 * Math.sin(aci)}`, 'none', 'ink', 2.4);
+        s += S.t(cx, cy + 18, 'pH', { a: 'middle', c: 'k m' });
+        s += S.t(0, 190, 'Hiperkloremik metabolik asidoz', { c: 'k b', renk: 'warn' });
+        return s;
+      }
+    ]
+  ];
+  const KOL_AD = ['Albümin & PPF', 'Dekstran', 'Hetastarch (HES)', 'Jelatin & taşıyıcı'];
+  const KOL_METIN = [
+    'Albümin (%5 ve %25) ile plazma protein fraksiyonu (%5, ör. Plasmanate) viral bulaş riskini azaltmak için en az 10 saat 60°C’de ısıtılır; PPF α/β-globülin de içerdiğinden özellikle hızlı (>10 mL/dk) infüzyonda hipotansif alerjik reaksiyon yapabilir. [[K7 s. 2254]]',
+    'Dekstran 40 (MA 40.000) ve 70 (MA 70.000) viskoziteyi, vWF antijenini, trombosit adezyonunu ve RBC agregasyonunu azaltarak mikrovasküler cerrahi sonrası akımı iyileştirir; >20 mL/kg/gün kan grubu tayinini bozar ve kanamaya yol açabilir, ABH riski taşır; Dekstran 1 (Promit) dekstran antikorlarını bağlayan hapten olarak ağır anafilaksiyi önleyebilir. [[K7 s. 2254]]',
+    'Hetastarch (%6–10, MA 200–670, molar substitüsyon 0,4–0,7) güçlü ve albüminden ucuz bir plazma genişleticidir; küçük moleküller böbrekten atılır, büyükler önce amilazla yıkılır; vWF’yi azaltır, PT’yi uzatır, kanamaya yol açabilir ve nefrotoksik olduğundan ABH riskli hastada verilmemelidir. [[K7 s. 2254–2255]]',
+    'Jelatinler (ör. Gelofusine) histamin aracılı alerjik reaksiyonlarla ilişkilidir ve ABD’de bulunmaz; kolloidlerin çoğu normal salin (Cl⁻ 145–154 mEq/L) içinde sunulduğundan hiperkloremik metabolik asidoz yapabilir. [[K7 s. 2254]]'
+  ];
+
+  VIZ.kl25a_kolloid = (el) => SEKIL.adim(el, {
+    baslik: 'Kolloid molekülleri damar içinde: etki ve yan etki mekanizmaları',
+    vb: [640, 340], vbDar: [360, 560], hareket: true, oto: false,
+    ortak: (S, i, t) => kolOrtak(S, i, t || 0),
+    adimlar: KOL_AD.map((ad, i) => ({
+      ad, metin: KOL_METIN[i],
+      ciz: (S, t) => S.dar
+        ? G(30, 132, KOL_BLOK[i][0](S, t || 0)) + G(30, 350, KOL_BLOK[i][1](S, t || 0))
+        : G(14, 128, KOL_BLOK[i][0](S, t || 0)) + G(336, 128, KOL_BLOK[i][1](S, t || 0))
+    }))
+  });
+
+  /* ---------- 5) 4-2-1 idame eğrisi ve açlık açığı ---------- */
+  const idameF = (x) => 4 * Math.min(x, 10) + 2 * Math.max(0, Math.min(x - 10, 10)) + Math.max(0, x - 20);
+  VIZ.kl25a_idame = (el) => SEKIL.grafik(el, {
+    baslik: '4-2-1 kuralı: ağırlığa göre saatlik idame ve açlık açığı',
+    vb: [640, 340], vbDar: [370, 400],
+    x: { min: 0, max: 100, ad: 'Vücut ağırlığı (kg)', adimlar: [0, 10, 20, 40, 60, 80, 100] },
+    y: { min: 0, max: 150, ad: 'İdame (mL/sa)', adimlar: [0, 40, 60, 100, 140] },
+    secenek: { id: 'r', ad: 'Açlık rejimi', liste: [{ d: 'klasik', ad: 'Klasik gece açlığı' }, { d: 'guncel', ad: 'Güncel: 2 sa öncesine dek berrak sıvı' }] },
+    param: [
+      { id: 'kg', ad: 'Vücut ağırlığı', min: 5, max: 100, adim: 5, deger: 70, birim: 'kg' },
+      { id: 'saat', ad: 'Açlık süresi', min: 0, max: 12, adim: 1, deger: 8, birim: 'sa' }
+    ],
+    bolgeler: () => [
+      { x1: 0, x2: 10, renk: 'accent-soft', ad: '×4' },
+      { x1: 10, x2: 20, renk: 'basic-soft', ad: '×2' },
+      { x1: 20, x2: 100, renk: 'clin-soft', ad: '×1' }
+    ],
+    egriler: [
+      { f: (x) => (x <= 10 ? 4 * x : NaN), renk: 'accent', w: 4 },
+      { f: (x) => (x >= 10 && x <= 20 ? idameF(x) : NaN), renk: 'basic', w: 4 },
+      { f: (x) => (x >= 20 ? idameF(x) : NaN), ad: '+1 mL/kg/sa (>20 kg)', adYer: 0.22, renk: 'clin', w: 4 }
+    ],
+    dikey: (p) => [{ x: p.kg, ad: p.kg + ' kg', renk: 'muted' }],
+    yatay: (p) => [{ y: idameF(p.kg), ad: idameF(p.kg) + ' mL/sa', renk: 'accent' }],
+    noktalar: (p) => [
+      { x: 25, y: 65, renk: 'basic' },
+      { x: 70, y: 110, renk: 'basic' },
+      { x: p.kg, y: idameF(p.kg), renk: 'accent' }
+    ],
+    ek: (S, p, X, Y) => {
+      const id = idameF(p.kg), acik = p.r === 'guncel' ? 0 : id * p.saat;
+      const bw = S.dar ? 40 : 46, bh = S.dar ? 64 : 76;
+      const bx = S.dar ? X(44) : X(58), by = Y(52) - 8;
+      let s = torba(S, bx, by, bw, bh, acik / 1400, p.r === 'guncel' ? 'ok' : 'warn');
+      const tx = bx + bw + 10;
+      s += S.t(tx, by + 14, 'Açlık açığı', { c: 'k b' });
+      s += S.t(tx, by + 36, p.r === 'guncel' ? '≈0 mL' : S.dar ? `${acik} mL` : `${id} × ${p.saat} = ${acik} mL`, { c: 'b', renk: p.r === 'guncel' ? 'ok' : 'warn' });
+      if (!S.dar) s += S.t(tx, by + 58, p.r === 'guncel' ? 'esasen açık yok' : 'gerçek açık daha az', { c: 'k m' });
+      s += S.t(X(25) + 8, Y(65) + 18, '25 kg → 65', { c: 'k m' });
+      s += S.t(X(70) - 4, Y(110) - 12, '70 kg → 110', { a: 'end', c: 'k m' });
+      return s;
+    },
+    okuma: (p) => {
+      const idame = idameF(p.kg);
       return p.r === 'guncel'
         ? `${p.kg} kg hastada 4-2-1 kuralıyla idame ${idame} mL/sa’dır; 2 saate kadar berrak sıvı/karbonhidrat yükleme izinli güncel rejimde esasen açlık açığı oluşmaz. [[K7 s. 2255–2256]]`
         : `${p.kg} kg hastada ${p.saat} saatlik klasik açlık teorik olarak ${idame * p.saat} mL açık verir; ancak böbreklerin sıvıyı koruması nedeniyle gerçek açık daha azdır. [[K7 s. 2255–2256]]`;
     }
   });
 
-  /* ---------- 6) İzin verilebilir kan kaybı (ABL / EBV) hesaplayıcısı ---------- */
+  /* ---------- 6) İzin verilebilir kan kaybı: Hct tüpleri, eritrosit hacmi, aspiratör, kompres ---------- */
   const EBV_GRUP = {
-    kadin: ['Erişkin kadın (65 mL/kg)', 65],
-    erkek: ['Erişkin erkek (75 mL/kg)', 75],
-    bebek: ['Bebek (80 mL/kg)', 80],
-    yenidogan: ['Miadında yenidoğan (85 mL/kg)', 85],
-    premature: ['Prematüre yenidoğan (95 mL/kg)', 95]
+    kadin: ['Erişkin kadın · 65', 65],
+    erkek: ['Erişkin erkek · 75', 75],
+    bebek: ['Bebek · 80', 80],
+    yenidogan: ['Miadında yenidoğan · 85', 85],
+    premature: ['Prematüre · 95', 95]
   };
 
+  function hctTup(S, x, y, h, hct, ad) {
+    let s = P(S, `M${x - 9} ${y} H${x + 9} V${y + h} H${x - 9} Z`, 'warn-soft', 'muted', 1.4);
+    const hy = y + h - 10 - (h - 10) * hct / 60;
+    s += P(S, `M${x - 8} ${hy} H${x + 8} V${y + h - 10} H${x - 8} Z`, 'crit', 'none', 0, 0.85);
+    s += P(S, `M${x - 8} ${hy - 1.5} H${x + 8}`, 'none', 'paper', 1.6);
+    s += P(S, `M${x - 9} ${y + h - 10} H${x + 9} V${y + h} H${x - 9} Z`, 'muted', 'none', 0);
+    const y24 = y + h - 10 - (h - 10) * 24 / 60;
+    s += P(S, `M${x - 14} ${y24} H${x + 14}`, 'none', 'warn', 1.4);
+    s += S.t(x, y + h + 18, ad[0], { a: 'middle', c: 'k m' }) + S.t(x, y + h + 36, ad[1], { a: 'middle', c: 'k b' });
+    return s;
+  }
+
+  function aspirator(S, x, y, w, h, ml) {
+    const cap = 3000, fr0 = Math.min(ml / cap, 1);
+    let s = P(S, `M${x + w / 2} ${y - 6} V${y - 22} Q${x + w / 2} ${y - 30} ${x + w / 2 + 12} ${y - 30} H${x + w + 14}`, 'none', 'muted', 3);
+    s += P(S, `M${x - 3} ${y - 8} H${x + w + 3} V${y} H${x - 3} Z`, 'muted', 'none', 0);
+    s += silindir(S, x, y, w, h, fr0, 'crit', 6);
+    [1000, 2000, 3000].forEach((v) => { s += S.t(x - 6, y + h - (v / cap) * h + 5, String(v / 1000) + ' L', { a: 'end', c: 'k m' }); });
+    return s;
+  }
+
+  function kompresler(S, x, y, n, sut, sp, pw, ph) {
+    let s = '';
+    const gos = Math.min(n, sut * 4);
+    for (let k = 0; k < gos; k++) {
+      const px = x + (k % sut) * sp, py = y + Math.floor(k / sut) * (ph + 8);
+      s += P(S, `M${px} ${py + 2} Q${px + pw / 2} ${py - 2} ${px + pw} ${py + 2} V${py + ph - 2} Q${px + pw / 2} ${py + ph + 2} ${px} ${py + ph - 2} Z`, 'crit-soft', 'crit', 1.1);
+      s += P(S, `M${px + pw / 3} ${py + 1} V${py + ph - 1} M${px + 2 * pw / 3} ${py + 1} V${py + ph - 1} M${px} ${py + ph / 2} H${px + pw}`, 'none', 'crit', 0.7, 0.5);
+    }
+    if (n > gos) s += S.t(x + sut * sp, y + 3 * (ph + 8) + ph - 2, '+' + (n - gos), { c: 'k b', renk: 'crit' });
+    return s;
+  }
+
+  function torbaSira(S, x, y, n, sp, w, h, renk, enCok) {
+    let s = '';
+    for (let k = 0; k < Math.min(n, enCok); k++) s += torba(S, x + k * sp, y, w, h, 0.85, renk);
+    if (n > enCok) s += S.t(x + enCok * sp + 2, y + h * 0.6, '+' + (n - enCok), { c: 'k b' });
+    return s;
+  }
+
   VIZ.kl25a_abl = (el) => SEKIL.sahne(el, {
-    baslik: 'Tahmini kan hacmi (EBV) ve izin verilebilir kan kaybı (ABL) hesaplayıcısı',
-    vb: [640, 320], vbDar: [370, 440],
-    secenek: { id: 'g', ad: 'Hasta grubu', liste: Object.keys(EBV_GRUP).map((d) => ({ d, ad: EBV_GRUP[d][0] })) },
+    baslik: 'İzin verilebilir kan kaybı: eritrosit hacminden kompres ve torba sayısına',
+    vb: [640, 350], vbDar: [360, 640],
+    secenek: { id: 'g', ad: 'Kan hacmi (mL/kg)', liste: Object.keys(EBV_GRUP).map((d) => ({ d, ad: EBV_GRUP[d][0] })) },
     param: [
       { id: 'kg', ad: 'Vücut ağırlığı', min: 3, max: 120, adim: 1, deger: 85, birim: 'kg' },
       { id: 'h0', ad: 'Preop Hct', min: 28, max: 55, adim: 1, deger: 35, birim: '%' },
       { id: 'ht', ad: 'Hedef Hct', min: 20, max: 35, adim: 1, deger: 30, birim: '%' }
     ],
     ciz: (S, t, p) => {
-      const [gad, mlKg] = EBV_GRUP[p.g];
+      const mlKg = EBV_GRUP[p.g][1];
       const ht = Math.min(p.ht, p.h0);
       const ebv = Math.round(p.kg * mlKg);
-      const rbc0 = Math.round(ebv * p.h0 / 100);
-      const rbct = Math.round(ebv * ht / 100);
-      const rbcKayip = Math.max(0, rbc0 - rbct);
-      const abl = rbcKayip * 3;
-      const kr3 = abl * 3;
+      const rbc0 = Math.round(ebv * p.h0 / 100), rbct = Math.round(ebv * ht / 100);
+      const kayip = Math.max(0, rbc0 - rbct), abl = kayip * 3, kr3 = abl * 3;
+      const nKom = Math.round(abl / 125);
       const dar = S.dar;
-
-      const adimlar = [
-        `1. Tahmini kan hacmi: ${p.kg} × ${mlKg} = ${ebv} mL`,
-        `2. RBCVpreop (%${p.h0}): ${rbc0} mL`,
-        `3. RBCVhedef (%${ht}): ${rbct} mL`,
-        `4. RBCVkayıp: ${rbc0} − ${rbct} = ${rbcKayip} mL`,
-        `5. İzin verilebilir kan kaybı (×3): ${abl} mL`
-      ];
-
+      /* eritrosit hacmi sütunu */
+      const sutun = (x, y, w, h) => {
+        const ol = h / Math.max(ebv, 1);
+        let s = P(S, `M${x} ${y} H${x + w} V${y + h} H${x} Z`, 'warn-soft', 'muted', 1.4);
+        const r0 = rbc0 * ol, rk = kayip * ol;
+        s += P(S, `M${x} ${y + h - r0} H${x + w} V${y + h} H${x} Z`, 'crit', 'none', 0, 0.8);
+        if (rk > 0.5) s += P(S, `M${x} ${y + h - r0} H${x + w} V${y + h - r0 + rk} H${x} Z`, 'paper', 'crit', 1.6) +
+          P(S, `M${x} ${y + h - r0} L${x + w} ${y + h - r0 + rk}`, 'none', 'crit', 1);
+        const lx = x + w + 8;
+        s += S.t(lx, y + 10, `EBV ${ebv} mL`, { c: 'k b' });
+        s += S.t(lx, y + 32, `${p.kg} kg × ${mlKg}`, { c: 'k m' });
+        s += S.t(lx, y + h - r0 + 14, `Kayıp RBCV ${kayip}`, { c: 'k b', renk: 'crit' });
+        s += S.t(lx, y + h - r0 + 34, `${rbc0} − ${rbct}`, { c: 'k m' });
+        s += S.t(lx, y + h - 6, `Hedef RBCV ${rbct}`, { c: 'k' });
+        return s;
+      };
       let s = '';
       if (dar) {
-        s += kart(S, 10, 10, 350, 152, gad, adimlar, { dolgu: 'paper', renk: 'accent' });
-        s += S.kutu(10, 174, 350, 96, { dolgu: 'clin-soft', renk: 'clin' });
-        s += S.t(185, 200, `ABL = ${abl} mL (≈ EBV’nin %${ebv ? Math.round(abl * 100 / ebv) : 0}’i)`, { a: 'middle', c: 'b', renk: 'clin' });
-        s += S.t(185, 224, `ABL’ye dek: ${kr3} mL dengeli kristalloid (3×)`, { a: 'middle', c: 'k' });
-        s += S.t(185, 246, `veya ${abl} mL kolloid (1:1) · sonra PRBC (1:1)`, { a: 'middle', c: 'k' });
-        s += kart(S, 10, 282, 350, 110, 'Transfüzyon eşikleri ve verimi', [
-          'Normal Hct: genelde >%10–20 kayıp sonrası',
-          'Giderek Hct ≤%24 (Hb <8,0 g/dL) beklenir',
-          '1 Ü PRBC → Hb +1 g/dL, Hct +%2–3',
-          '10 mL/kg PRBC → Hb +3 g/dL, Hct +%10'
-        ], { dolgu: 'warn-soft', renk: 'warn' });
+        s += S.t(10, 16, 'Hct', { c: 'k b' });
+        s += hctTup(S, 26, 28, 180, p.h0, ['Preop', '%' + p.h0]) + hctTup(S, 66, 28, 180, ht, ['Hedef', '%' + ht]);
+        s += S.t(96, 16, 'Kan hacmi', { c: 'k b' });
+        s += sutun(102, 28, 40, 180);
+        s += S.t(10, 288, `× 3 → ABL ${abl} mL`, { c: 'b', renk: 'crit' });
+        s += aspirator(S, 52, 322, 50, 130, abl);
+        s += S.t(130, 310, `≈ ${nKom} ıslak lap. kompresi`, { c: 'k b' });
+        s += kompresler(S, 130, 324, nKom, 6, 34, 28, 22);
+        s += S.t(130, 456, 'her biri 100–150 mL', { c: 'k m' });
+        s += S.t(10, 496, `ABL’ye dek kristalloid 3×: ${kr3} mL`, { c: 'k b', renk: 'accent' });
+        s += torbaSira(S, 14, 508, Math.ceil(kr3 / 1000), 26, 20, 32, 'accent', 11);
+        s += S.t(10, 576, `veya kolloid 1:1: ${abl} mL`, { c: 'k b', renk: 'clin' });
+        s += torbaSira(S, 14, 588, Math.ceil(abl / 1000), 26, 20, 32, 'clin', 11);
         return s;
       }
-
-      /* Geniş ekran */
-      s += kart(S, 10, 14, 326, 170, `5 adımlı ABL hesabı · ${gad}`, adimlar, { dolgu: 'paper', renk: 'accent' });
-      s += S.kutu(10, 198, 326, 104, { dolgu: 'clin-soft', renk: 'clin' });
-      s += S.t(173, 226, `İzin verilebilir kan kaybı: ${abl} mL`, { a: 'middle', c: 'b', renk: 'clin' });
-      s += S.t(173, 250, `EBV oranı: %${ebv ? Math.round(abl * 100 / ebv) : 0} (normalde >%10–20’de transfüzyon)`, { a: 'middle', c: 'k' });
-      s += S.t(173, 274, `Eşik öncesi: ${kr3} mL kristalloid (3×) veya ${abl} mL kolloid (1:1)`, { a: 'middle', c: 'k' });
-
-      /* Sağ tarafta EBV ve kayıp çubuğu + eşik kartı */
-      s += S.kutu(350, 14, 280, 114, { dolgu: 'paper', renk: 'line' });
-      s += S.t(364, 36, 'Hacim dağılımı', { c: 'b' });
-      const ebvW = 250, rbcW = Math.round((rbc0 / ebv) * ebvW), kayipW = Math.round((rbcKayip / ebv) * ebvW);
-      s += S.kutu(364, 52, ebvW, 24, { r: 6, dolgu: 'basic-soft', renk: 'basic' });
-      if (rbcW > 2) s += S.kutu(364, 52, rbcW, 24, { r: 6, dolgu: 'crit-soft', renk: 'crit' });
-      if (kayipW > 2) s += S.kutu(364 + rbcW - kayipW, 52, kayipW, 24, { r: 2, dolgu: 'warn', renk: 'crit' });
-      s += S.t(364, 96, `Toplam EBV ${ebv} mL · Hedef RBCV ${rbct} mL`, { c: 'k' });
-      s += S.t(364, 114, `Kayıp RBCV ${rbcKayip} mL → ×3 = ${abl} mL ABL`, { c: 'k b', renk: 'crit' });
-
-      s += kart(S, 350, 142, 280, 160, 'Klinik transfüzyon kuralları', [
-        'Zorunlu tek eşik yok; hastaya göre karar',
-        'Hb <7 g/dL → istirahat kalp debisi artar',
-        'Giderek Hct ≤%24 (Hb <8 g/dL) beklenir',
-        '1 Ü PRBC → Hb +1 g/dL, Hct +%2–3',
-        '10 mL/kg PRBC → Hb +3 g/dL, Hct +%10'
-      ], { dolgu: 'warn-soft', renk: 'warn' });
+      s += S.t(14, 18, 'Hct', { c: 'k b' });
+      s += hctTup(S, 30, 32, 210, p.h0, ['Preop', '%' + p.h0]) + hctTup(S, 74, 32, 210, ht, ['Hedef', '%' + ht]);
+      s += S.t(104, 270, '— %24', { c: 'k', renk: 'warn' });
+      s += S.t(112, 18, 'Kan hacmi', { c: 'k b' });
+      s += sutun(118, 32, 40, 210);
+      s += S.ok([[268, 178], [306, 178]], { renk: 'crit', w: 2.4 });
+      s += S.t(286, 168, '×3', { a: 'middle', c: 'b', renk: 'crit' });
+      s += aspirator(S, 336, 92, 56, 150, abl);
+      s += S.t(364, 274, `ABL ${abl} mL`, { a: 'middle', c: 'b', renk: 'crit' });
+      s += S.t(364, 294, `EBV oranı %${ebv ? Math.round(abl * 100 / ebv) : 0}`, { a: 'middle', c: 'k m' });
+      s += S.t(426, 18, `≈ ${nKom} ıslak laparotomi kompresi`, { c: 'k b' });
+      s += kompresler(S, 426, 32, nKom, 6, 30, 26, 20);
+      s += S.t(426, 156, 'her biri 100–150 mL', { c: 'k m' });
+      s += S.t(426, 190, `Kristalloid 3×: ${kr3} mL`, { c: 'k b', renk: 'accent' });
+      s += torbaSira(S, 430, 202, Math.ceil(kr3 / 1000), 22, 17, 28, 'accent', 8);
+      s += S.t(426, 266, `veya kolloid 1:1: ${abl} mL`, { c: 'k b', renk: 'clin' });
+      s += torbaSira(S, 430, 278, Math.ceil(abl / 1000), 22, 17, 28, 'clin', 8);
+      s += S.t(426, 338, 'Eşik aşılınca PRBC ile 1:1', { c: 'k m' });
       return s;
     },
     metin: (p) => {
@@ -440,7 +765,7 @@
       const ebv = Math.round(p.kg * mlKg);
       const rbc0 = Math.round(ebv * p.h0 / 100), rbct = Math.round(ebv * ht / 100);
       const abl = Math.max(0, rbc0 - rbct) * 3;
-      return `${p.kg} kg hastada tahmini kan hacmi ${ebv} mL’dir; Hct %${p.h0}’ten %${ht}’a inene dek izin verilebilir kan kaybı ${abl} mL bulunur (85 kg kadın, %35→%30 kitap örneği: 828 mL, >800 mL’de transfüzyon düşünülür). [[K7 s. 2260–2261]]`;
+      return `${p.kg} kg hastada tahmini kan hacmi ${ebv} mL’dir; Hct %${p.h0}’ten %${ht}’a inene dek izin verilebilir kan kaybı ${abl} mL bulunur (85 kg kadın, %35→%30 kitap örneği: 828 mL, >800 mL’de transfüzyon düşünülür). Islak laparotomi kompresi 100–150 mL kan tutar; turuncu çizgi giderek benimsenen Hct ≤%24 eşiğidir. [[K7 s. 2257]][[K7 s. 2259–2261]]`;
     }
   });
 })();

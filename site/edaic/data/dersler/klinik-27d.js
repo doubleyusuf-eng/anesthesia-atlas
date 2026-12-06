@@ -127,7 +127,7 @@ SAYFALAR['dersler/klinik/27d'] = {
 
 <section class="wrap blk ders-sec kl27d-ders" id="kl27d-kalite"><h2>Kalite yönetimi ve PDSA döngüsü</h2>
 <p class="intro">Bölüm düzeyindeki risk yönetimi ve sürekli kalite iyileştirme programları, anestezi morbidite ve mortalite oranlarını azaltabilir ve perioperatif maliyetleri düşürebilir. [[K7 s. 2361–2362]]</p>
-${kl27dSekil('pdsa', 'Planla–Uygula–İncele–Önlem al (PDSA) döngüsü', 'Döngünün dört adımını ilerletin; her aşamada sağlık hizmeti değerinin ve kurumsal denetimin nasıl işlediğini izleyin. [[K7 s. 2362–2363]]', 'Döngü sırası (Planla → Uygula → İncele → Önlem al) ve Değer = Kalite / Maliyet kitaptandır; kalite programı öğelerinin basamaklara dağıtılması şematiktir.')}
+${kl27dSekil('pdsa', 'PDSA çarkı: iyileştirme rampası ve değişkenlik', 'Dört basamağı ilerletin; çark her çevrimde rampada yükselir, Önlem al basamağında takoz kazanımı standart olarak sabitler ve bakım değişkenliği daralır. [[K7 s. 2362–2363]]', 'Şekil 54–9’daki döngü sırası (Planla → Uygula → İncele → Önlem al, saat yönü) ve Değer = Kalite / Maliyet kitaptandır [[K7 s. 2362–2363]]; rampa, takoz ve değişkenlik grafiği şematiktir.')}
 <p>Şekilde saat yönünde ilerleyen dört basamak, bir iyileştirme kararının yalnızca planlanıp bırakılmadan sahada uygulanmasını, sonuçlarının ölçülmesini ve yeni bir standarda dönüştürülmesini gösterir. [[K7 s. 2362–2363]] Merkeze yerleştirilen sağlık hizmeti değeri (Kalite / Maliyet), hizmet satın alıcıların beklentisini özetler: anestezi sağlayıcıları giderleri en aza indirirken sürekli yüksek kaliteli sonuçlar sunmalıdır. [[K7 s. 2362]]</p>
 <p>Bölüm programları bu hedefe ulaşmak için altı temel alanı ele alır: monitörizasyon standartları, cihazlar, uygulama kılavuzları, sürekli eğitim, bakım değişkenliği ile bakım kalitesi ve personel ile sistem sorunları. [[K7 s. 2362]] Kalite iyileştirme sistemi ise komplikasyonları, standartlara uyumu ve kalite göstergelerini tarafsız biçimde ve sürekli olarak inceler. [[K7 s. 2362]] <a href="#/dersler/klinik/29">Güvenlik, kalite ve performans iyileştirme →</a></p>
 <div class="cols">
@@ -148,7 +148,7 @@ ${kl27dSekil('pdsa', 'Planla–Uygula–İncele–Önlem al (PDSA) döngüsü', 
 
 <section class="wrap blk ders-sec kl27d-ders" id="kl27d-gaz"><h2>Mesleki mortalite riskleri ve anestezik gaz maruziyeti</h2>
 <p class="intro">Anestezi sağlayıcıları iş günlerinin büyük bölümünde anestezik gazlara, düşük doz iyonizan radyasyona, elektromanyetik alanlara, kan ürünlerine ve işyeri stresine maruz kalır; bunların her biri sağlık üzerinde olumsuz etkilere katkıda bulunabilir. [[K7 s. 2363]]</p>
-${kl27dSekil('gaz', 'Atık gaz sistemi ve OSHA eser gaz sınırları', 'Scavenging durumunu değiştirin; OSHA üst sınırlarını koku eşiği (30 ppm) ve sızıntı düzeyleriyle karşılaştırın. [[K7 s. 2364]]', 'Çubuk uzunlukları 0,5 ppm ile 3000 ppm aralığını birlikte gösterebilmek için logaritmik ölçekle çizilmiştir.')}
+${kl27dSekil('gaz', 'Atık gaz uzaklaştırma ve ameliyathane eser gaz düzeyi', 'Scavenging durumunu değiştirin; APL valfinden çıkan gazın vakuma mı odaya mı gittiğini ve ölçerlerde OSHA sınırı, koku eşiği (30 ppm) ve sızıntı düzeylerini izleyin. [[K7 s. 2364]]', 'Ölçer değerleri kitaptandır [[K7 s. 2364]]; 0,5 ile 3000 ppm’i birlikte göstermek için logaritmik ölçek kullanıldı. Cihaz ve atık gaz devresi şematiktir.')}
 <h3>Anesteziyologlarda ölüm riski örüntüsü</h3>
 <p>Şeklin üstündeki risk bağlamını anlamak için 2000 tarihli çalışmada anesteziyologlar ile iç hastalıkları uzmanlarının ölüm riskleri karşılaştırılmıştır. [[K7 s. 2363]] İki grup arasında kalp hastalığı veya kanserden ölüm oranları farklı bulunmamış, ancak anesteziyologlarda intihar ve yasa dışı ilaç veya maddeyle ilişkili ölüm oranları artmıştır. [[K7 s. 2363]]</p>
 <div class="tbl-wrap"><table class="tbl">
@@ -182,7 +182,7 @@ ${kl27dSekil('gaz', 'Atık gaz sistemi ve OSHA eser gaz sınırları', 'Scavengi
 
 <section class="wrap blk ders-sec kl27d-ders" id="kl27d-enfeksiyon"><h2>Mesleki enfeksiyon hastalıkları ve iğne batması</h2>
 <p class="intro">Hastane çalışanları toplumda yaygın solunum yolu viral enfeksiyonları, kızamıkçık, tüberküloz ve SARS-CoV-2 yanında kan, vücut sıvısı ve duman yoluyla bulaşan etkenlere de maruz kalır. [[K7 s. 2364]]</p>
-${kl27dSekil('enf', 'Enfeksiyon riski, iğne batması yönetimi ve etken profilleri', 'Dört adımı izleyin: iğne tipinden acil müdahaleye, HBV–HCV–HIV özelliklerinden aerosol önlemlerine geçin. [[K7 s. 2364–2366]]')}
+${kl27dSekil('enf', 'İğne batmasında inokülum: içi boş ve dolu iğne', 'İğne tipini değiştirin; deriye giren iğnenin bıraktığı kan miktarını, iğne kesitini ve tek batma sonrası serokonversiyon aralığını karşılaştırın. [[K7 s. 2365]]', 'Serokonversiyon aralığı (%0,3–30) kitaptandır [[K7 s. 2365]]; damla büyüklükleri yalnız göreli farkı gösterir.')}
 <h3>Temas, duman bulutu ve solunum yolu önlemleri</h3>
 <ul>
   <li><b>Herpetik dolama.</b> Parmağın herpes simpleks virüs tip 1 veya 2 enfeksiyonudur; genellikle önceden travmatize olmuş derinin kontamine ağız salgılarıyla doğrudan temasıyla gelişir ve ağız salgılarıyla her temasta eldiven giyerek önlenir. [[K7 s. 2364]]</li>
@@ -209,7 +209,7 @@ ${kl27dSekil('enf', 'Enfeksiyon riski, iğne batması yönetimi ve etken profill
 
 <section class="wrap blk ders-sec kl27d-ders" id="kl27d-madde"><h2>Madde ve alkol kötüye kullanımı</h2>
 <p class="intro">Anesteziyoloji, uygulama stresi ve bağımlılık potansiyeli taşıyan ilaçlara kolay erişim (bu durum bağımlılık riski taşıyan kişileri de alana çekebilir) nedeniyle madde kötüye kullanımı açısından yüksek riskli bir uzmanlık dalıdır; eşlik eden kişisel sorunlar olasılığı artırır. [[K7 s. 2366]]</p>
-${kl27dSekil('madde', 'Madde kötüye kullanımında tanı, müdahale ve rehabilitasyon', 'Risk etkenlerinden rehabilitasyon oranlarına ve mesleğe dönüş tartışmalarına kadar dört adımı inceleyin. [[K7 s. 2366–2367]]')}
+${kl27dSekil('madde', 'İlaçla ilişkili ölüm riski ve rehabilitasyon sonuçları', 'Görünümü değiştirin: Tablo 54–9’un göreli oranlarını güven aralıklarıyla, ardından rehabilitasyon başarı ve nüks oranlarını izleyin. [[K7 s. 2363]][[K7 s. 2366–2367]]', 'Göreli oranlar ve %95 GA Tablo 54–9’dan [[K7 s. 2363]], ≈%70 ve ≥%25 oranları metinden alınmıştır [[K7 s. 2366]].')}
 <p>Reçete edilmemiş, duygudurumu değiştiren ilaçların isteyerek kullanılması bir hastalıktır ve tedavi edilmezse sıklıkla kasıtlı ya da kasıtsız aşırı ilaç dozundan ölüme yol açar. [[K7 s. 2366]] Tedavideki en büyük güçlüklerden biri etkilenen kişiyi saptamaktır; çünkü inkâr tutarlı bir özelliktir ve dışarıdan gözlenen belirtiler çoğu zaman hem geç hem de belirsizdir. [[K7 s. 2366]]</p>
 <div class="cols">
   <div class="card"><h4>Gözlenebilen geç ve belirsiz ipuçları</h4><ul>
@@ -235,7 +235,7 @@ ${kl27dSekil('madde', 'Madde kötüye kullanımında tanı, müdahale ve rehabil
 
 <section class="wrap blk ders-sec kl27d-ders" id="kl27d-radyasyon"><h2>İyonizan radyasyon ve elektromanyetik alanlar</h2>
 <p class="intro">Cerrahi sırasında ve ameliyathane dışındaki işlemlerde floroskopi gibi görüntüleme cihazlarının sık kullanımı anestezi sağlayıcısını iyonizan radyasyon risklerine maruz bırakır. [[K7 s. 2367]]</p>
-${kl27dSekil('rad', 'Ters kare yasası ve mesleki radyasyon sınırı', 'Uzaklık kaydırıcısını hareket ettirerek 1 m’den 4 m’ye çıkışta göreli dozun nasıl 1/16’ya düştüğünü izleyin. [[K7 s. 2367–2368]]', 'Eğri K7 s. 2367’deki ters kare yasasından (1 / d²) çizilmiştir; mutlak doz cihaz çıkışına göre değişir.')}
+${kl27dSekil('rad', 'Ters kare yasası ve mesleki radyasyon sınırı', 'Uzaklık kaydırıcısını hareket ettirerek 1 m’den 4 m’ye çıkışta göreli dozun nasıl 1/16’ya düştüğünü izleyin. [[K7 s. 2367–2368]]', 'Eğri ters kare yasasından (1 / d²) çizilmiştir [[K7 s. 2367]]; üstteki ışın demeti aynı dozun uzaklıkla d² kat alana yayıldığını gösterir. Mutlak doz cihaz çıkışına göre değişir.')}
 <p>Radyasyon dozunu en aza indirmenin en önemli üç yöntemi işlemler sırasındaki toplam maruziyet süresini sınırlamak, uygun bariyerler kullanmak ve radyasyon kaynağından olabildiğince uzaklaşmaktır. [[K7 s. 2367]] Grafikte uzaklık 1 m’den 4 m’ye çıkarıldığında ters kare yasası gereği maruziyetin 1/16’ya (%6,25) düştüğü görülür. [[K7 s. 2367]]</p>
 <ul>
   <li><b>Zorunlu ve ek koruma.</b> İyonizan radyasyona maruz kalan tüm personel için kurşun cam bölmeler veya tiroid koruyuculu kurşun önlükler zorunludur; floroskopi eşliğinde invaziv girişim yapan veya bu işlemlere rutin bakım verenler radyasyon korumalı gözlük de düşünmelidir. [[K7 s. 2367]]</li>
@@ -247,7 +247,7 @@ ${kl27dSekil('rad', 'Ters kare yasası ve mesleki radyasyon sınırı', 'Uzaklı
 
 <section class="wrap blk ders-sec kl27d-ders" id="kl27d-olgu"><h2>Olgu tartışması · Açıklanamayan intraoperatif taşikardi ve hipertansiyon</h2>
 <p class="intro">Sigmoid volvulusa bağlı bağırsak tıkanıklığının acil giderilmesi için cerrahiye alınan 73 yaşındaki hasta, 1 ay önce konjestif kalp yetmezliğiyle komplike miyokard enfarktüsü geçirmiştir; başvuru kan basıncı 160/90 mmHg, nabız 110 atım/dk, solunum hızı 22 soluk/dk ve vücut sıcaklığı 38,8 °C’dir. [[K7 s. 2368]]</p>
-${kl27dSekil('olgu', 'Olgu seyri: strangülasyon riskinden ilaç etiket hatasına', 'Beş adımı ilerleterek aciliyet nedenini, monitörizasyon seçimini, metoprolole paradoksal yanıtı ve kök nedenleri izleyin. [[K7 s. 2368–2370]]')}
+${kl27dSekil('olgu', 'Yanlış etiketli infüzyon: β₁ blokajına paradoks yanıt', 'Beş adımı ilerletin; infüzyon torbası ve seti, kalpte β₁ ve arteriolde α reseptörleri ile monitördeki EKG ve arter basıncı birlikte değişir. [[K7 s. 2368–2370]]', 'KH ve KB değerleri kitaptandır [[K7 s. 2368–2369]]; EKG ve arter dalga biçimleri ile VT sırasındaki basınç izi şematiktir.')}
 <h3>Olgu neden acildir ve hangi monitörizasyon gerekir?</h3>
 <p>Bağırsak strangülasyonu venöz obstrüksiyonla başlar, ancak hızla arteriyel tıkanmaya, iskemiye, enfarktüse ve perforasyona ilerleyebilir. [[K7 s. 2368]] Gelişen akut peritonit ağır dehidratasyon, sepsis, şok ve çoklu organ yetmezliğine yol açabilir. [[K7 s. 2368]]</p>
 <ul>

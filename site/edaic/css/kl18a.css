@@ -6,11 +6,9 @@
 .kl18a-doz {margin-block:1rem}
 .kl18a-doz dt {font-weight:700; color:var(--c-clin); border-top:1px solid var(--line); padding-top:.85rem}
 .kl18a-doz dd {margin:.25rem 0 .85rem}
-.kl18a-sekil .sk-t {font-size:16px}
 .kl18a-sekil .seg {flex-wrap:wrap}
 @media(max-width:560px) {
   .kl18a-sekil .sk-cz-p text {font-size:44px !important}
-  .kl18a-sekil .sk-t {font-size:15px}
 }
 .kl18a-nedenler {list-style:none; padding:0}
 .kl18a-nedenler li {display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; border-bottom:1px solid var(--line); padding-block:.25rem}

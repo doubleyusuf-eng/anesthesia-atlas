@@ -113,7 +113,7 @@ ${kl15bSekil('orbita','Derinliği kas konisine göre okuyun','Retrobulber enjeks
 
 <section class="wrap blk ders-sec" id="kl15b-risk"><h2>Retrobulber enjeksiyondan sonra nöbet mi, apne mi?</h2>
 <p class="intro">Enjeksiyon sırasında aniden gelişen nöbet ve bloktan sonra ortaya çıkan apne, lokal anesteziğin farklı yollardan merkezi sinir sistemine ulaşmasıyla açıklanabilir. [[K7 s. 1456–1457]]</p>
-${kl15bSekil('yayilim','Bulgudan yayılım yoluna','Optik sinir kılıfına enjeksiyon, blok sonrası apnenin olası açıklamasıdır. [[K7 s. 1456–1457]]')}
+${kl15bSekil('yayilim','İğne ucunun yeri ve yayılım yolu','Optik sinir kılıfına enjeksiyon, blok sonrası apnenin olası açıklamasıdır. [[K7 s. 1456–1457]]')}
 <ul><li><b>Damar içi enjeksiyon.</b> İntravasküler enjeksiyon konvülsiyona neden olabilir. [[K7 s. 1456]] Özellikle oftalmik artere basınçla verilen ilaç, akım yönünün tersine beyne ulaşarak hemen nöbete yol açabilir. [[K7 s. 1456]]</li>
 <li><b>Optik sinir kılıfı.</b> Kılıfa giren ilacın beyin omurilik sıvısına (BOS) yayılması, merkezi sinir sistemini yüksek lokal anestezik derişimine maruz bırakabilir. [[K7 s. 1456–1457]] Bilinç değişikliği bilinç kaybına kadar ilerleyebilir, apne 20 dakika içinde başlar ve bir saat içinde düzelir. [[K7 s. 1457]]</li>
 <li><b>Solunumu destekle.</b> Pozitif basınçlı ventilasyon hipoksiyi, bradikardiyi ve kardiyak arresti önlemeye yöneliktir. [[K7 s. 1457]] Retrobulber anesteziden sonra ventilasyonun yeterliliği sürekli izlenmelidir. [[K7 s. 1457]]</li>
@@ -127,6 +127,7 @@ ${kl15bSekil('yayilim','Bulgudan yayılım yoluna','Optik sinir kılıfına enje
 <section class="wrap blk ders-sec" id="kl15b-tenon"><h2>Sub-Tenon blok ve kapakların kontrolü</h2>
 <p class="intro">Tenon fasyası göz küresini ve ekstraoküler kasları sarar. [[K7 s. 1458]] Altındaki episkleral aralığa verilen ilaç skleranın çevresine ve kas kılıflarına yayılır. [[K7 s. 1458]]</p>
 ${kl15bSekil('kanul','Episkleral kanülün biçimi','Sub-Tenon blokta künt uçlu, kıvrımlı özel bir kanül kullanılır. [[K7 s. 1458]]')}
+<figure class="viz kl15b-sekil"><h3>Kanül episkleral aralıkta</h3><div data-viz="kl15b_tenon"></div><figcaption class="viz-cap">Kanül Tenon fasyasının altında küre eğriliğini izler, ilaç sklerayı çevreler. [[K7 s. 1458]]</figcaption></figure>
 <ol><li>Topikal anesteziden sonra inferonazal kadranda konjonktiva ve Tenon fasyası birlikte forsepsle kaldırılır. [[K7 s. 1458]]</li>
 <li>Künt uçlu makasla küçük bir kesi açılır, makas alttan ilerletilerek gözün eğriliğini izleyen ve ekvatoru aşan bir yol hazırlanır. [[K7 s. 1458]]</li>
 <li>Göz hâlâ forsepsle sabit tutulurken kanül yerleştirilir ve 3–4 mL lokal anestezik verilir. [[K7 s. 1458]]</li></ol>
@@ -147,7 +148,7 @@ ${kl15bSekil('damla','Topikal rejimi sırayla uygulayın','Proparakain damlalar�
 
 <section class="wrap blk ders-sec" id="kl15b-vaka"><h2>Vaka: açık göz yaralanması ve dolu mide</h2>
 <div class="card"><p>Saçma tanesiyle gözünden yaralanan 12 yaşında bir erkek çocuk acile getiriliyor. [[K7 s. 1460]] Göz hekimi yaradan göz içeriği sızdığını görüyor ve acil onarım planlıyor. [[K7 s. 1460]]</p><b>Son öğünün zamanını hangi olaya göre sorgularsınız?</b></div>
-${kl15bSekil('denge','Aynı hastada iki hedef','Göz içi basıncını sınırlayan bazı manevralar dolu midede aspirasyon tehlikesini artırır. [[K7 s. 1461–1462]]')}
+${kl15bSekil('denge','Aynı önlem göze mi, mideye mi yarar?','Göz içi basıncını sınırlayan bazı manevralar dolu midede aspirasyon tehlikesini artırır. [[K7 s. 1461–1462]]')}
 <p>Öykü ve fizik muayeneye ek olarak travmadan önceki ve sonraki son oral alım zamanını belirleyin. [[K7 s. 1460]] Yaralanma son öğünden sonraki 8 saat içinde olmuşsa, çocuk daha sonra saatlerce yememiş olsa bile mide dolu kabul edilir. [[K7 s. 1460]] Travmadan sonraki ağrı ve kaygı mide boşalmasını geciktirir. [[K7 s. 1460]]</p>
 <h3>Göz içeriğini korurken aspirasyonu önlemek</h3>
 <ul><li><b>Doğrudan bası.</b> Gözü Fox kalkanıyla koruyun, yüz maskesini küreye bası yapmadan tutun ve retrobulber ya da peribulber enjeksiyondan kaçının. [[K7 s. 1461]] Minimal sedasyonla rejyonal anestezi aspirasyon riskini azaltabilse de delici yaralanmada küre arkasına enjeksiyon göreceli kontrendikasyondur. [[K7 s. 1461]] Artan basınç göz içeriğini yaradan dışarı itebileceğinden aspirasyon riski gözetilerek genel anestezi uygulanır. [[K7 s. 1461]]</li>
@@ -162,7 +163,7 @@ ${kl15bSekil('mide','Hangi mide özelliğini değiştirmek istiyorsunuz?','İla�
 
 <section class="wrap blk ders-sec" id="kl15b-induksiyon"><h2>İndüksiyondan uyanmaya hangi risk öncelikli?</h2>
 <p class="intro">Dolu midede hızlı etki başlangıcı regürjitasyon riskini sınırlamak için önemlidir, açık gözde ise laringoskopi ve tüpe öksürmenin basınç etkisi de hesaba katılır. [[K7 s. 1461–1463]]</p>
-${kl15bSekil('hava','Damar yolu, entübasyon ve ekstübasyon','Aspirasyon riski indüksiyonla sona ermez, uyanma sırasında da sürer. [[K7 s. 1464]]')}
+${kl15bSekil('hava','Damar yolundan ekstübasyona iki tehdit','Aspirasyon riski indüksiyonla sona ermez, uyanma sırasında da sürer. [[K7 s. 1464]]')}
 <h3>Hipnotik ve laringoskopiye yanıt</h3>
 <ul><li><b>Propofol ve etomidat.</b> İkisi de benzer hızda etki gösterir ve göz içi basıncını düşürür. [[K7 s. 1463]] Kalp hastalığı olan bazı hastalarda etomidat yararlı olabilir, ancak miyoklonus sıklığı %10–60’tır. [[K7 s. 1463]] Kardiyovasküler rezervi sınırlı, açık göz yaralanması olan bir hastada şiddetli miyoklonusun tam retina dekolmanı ve vitreus prolapsusuna katkıda bulunmuş olabileceği bildirilmiştir. [[K7 s. 1463]]</li>
 <li><b>Ketamin.</b> Göz içi basıncına etkisiyle ilgili araştırmalar çelişkilidir. [[K7 s. 1463]] Blefarospazm ve nistagmus riskindeki artış nedeniyle delici yaralanmada önerilmez. [[K7 s. 1463]]</li>

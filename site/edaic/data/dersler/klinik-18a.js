@@ -37,9 +37,9 @@ const KL18A_NAV = [
 ];
 const KL18A_OKUMA = {
   risk: [
-    'Gebelik sırasında veya gebeliğin sonlanmasını izleyen 42 gün içinde ölen kadınlar sayılır, kazalar ve gebelikle ilgisiz nedenler dışlanır. [[K7 s. 1602]] Bu sayı genellikle canlı doğum sayısına oranlanır. [[K7 s. 1602]] ABD için verilen 17,4 değeri, 2018 yılında her 100.000 canlı doğuma düşen anne ölümü sayısıdır. [[K7 s. 1602]]',
+    'Gebelik sırasında veya gebeliğin sonlanmasını izleyen 42 gün içinde ölen kadınlar sayılır, kazalar ve gebelikle ilgisiz nedenler dışlanır. [[K7 s. 1602]] Bu sayı genellikle canlı doğum sayısına oranlanır. [[K7 s. 1602]] ABD için verilen 17,4 değeri, 2018 yılında her 100.000 canlı doğuma düşen anne ölümü sayısıdır. [[K7 s. 1602]] Anne ölüm göstergesi 1900’den bu yana yaklaşık 100 kat azalmıştır. [[K7 s. 1602]]',
     'Birleşik Krallık verilerinde her 1000 doğumun 12’sinde ağır obstetrik morbidite görülmüştür. [[K7 s. 1603]] Ölümden yaklaşık 100 kat sık görüldüğü için peripartum bakımın sonucunu değerlendirmede daha yararlı bir gösterge olabilir. [[K7 s. 1603]] Bu ölçütte paya giren olay, kadının ağır bir obstetrik komplikasyon geçirmesidir. [[K7 s. 1603]]',
-    '1985–1990 verilerinde anesteziye bağlanan ölüm, bir milyon canlı doğum başına genel anestezide 32, rejyonal anestezide 1,9 olarak bildirilmiştir. [[K7 s. 1604]] Bu karşılaştırma tekniklere göre ölüm sıklığını verirken sonraki dönemlerin yüzdeleri gebelikle ilişkili ölümlerin ne kadarının anesteziye bağlandığını gösterir. [[K7 s. 1604]]'
+    '1985–1990 verilerinde anesteziye bağlanan ölüm, bir milyon canlı doğum başına genel anestezide 32, rejyonal anestezide 1,9 olarak bildirilmiştir. [[K7 s. 1604]] Bu karşılaştırma tekniklere göre ölüm sıklığını verirken sonraki dönemlerin yüzdeleri gebelikle ilişkili ölümlerin ne kadarının anesteziye bağlandığını gösterir. [[K7 s. 1604]] Bu pay 2006–2010 verilerinde yaklaşık %0,9, 2014–2017 verilerinde %0,4 olarak tahmin edilmiştir. [[K7 s. 1604]]'
   ],
   kama: [
     'Sırtüstü pozisyonda hastanın sağ kalçası ile masa arasındaki kamayı bulun. [[K7 s. 1605–1606]]',
@@ -75,7 +75,7 @@ const KL18A_OKUMA = {
     'Sezaryende spinal blok daha hızlı ve öngörülebilir başlar ve daha yoğun blok sağlayabilir. [[K7 s. 1601]] Sürekli epiduralde duyu düzeyini denetlemek daha kolaydır. [[K7 s. 1601]]'
   ]
 };
-const kl18aSekil = (ad, baslik) => `<div class="viz kl18a-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl18a_${ad}">${KL18A_OKUMA[ad].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+const kl18aSekil = (ad, baslik, alt) => `<div class="viz kl18a-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl18a_${ad}">${KL18A_OKUMA[ad].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${alt ? `<p class="viz-foot">${alt}</p>` : ''}</div>`;
 SAYFALAR['dersler/klinik/18a'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 18 · Ders 18a', baslik:'Obstetrik anestezi riski ve non-nöroaksiyel doğum analjezisi',
   lede:'Doğumhaneye kabulde hangi riskleri ararsınız? Doğum ilerledikçe ağrının yeri ve analjezi seçiminiz nasıl değişir?',
@@ -83,7 +83,7 @@ SAYFALAR['dersler/klinik/18a'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL18A_NAV.map(([id,ad],i)=>`<button type="button" data-scroll="kl18a-${id}"><span>${String(i+1).padStart(2,'0')}</span>${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl18a-risk"><h2>Anne için risk nasıl ölçülür?</h2>
 <p class="intro">Doğurganlık çağında cerrahi risk genellikle düşük olsa da gebelik, anneye ve fetüse ait etkenler ve önceden var olan hastalıklar obstetrik ve cerrahi riski artırır. [[K7 s. 1602]]</p>
-${kl18aSekil('risk','Hangi sonuç, hangi payda?')}
+${kl18aSekil('risk','Hangi sonuç, hangi payda? Beş ölçüt tek ölçekte','Değerler kitaptaki paydalardan 100.000 doğuma çevrildi: 12/1000 = 1200, 32/1.000.000 = 3,2, 1,9/1.000.000 = 0,19. Ağır morbiditenin paydası doğum, diğerlerinin canlı doğumdur. [[K7 s. 1602–1604]]')}
 <p>Maternal mortalite indeksi 1900’den bu yana yaklaşık yüz kat azalmıştır. [[K7 s. 1602]] ABD’de 2018’de 100.000 canlı doğum başına 17,4 anne ölümü bildirilirken 2017 dünya ortalaması 211’dir. [[K7 s. 1602]] Dünyadaki anne ölümlerinin %99’u Afrika, Asya, Latin Amerika ve Karayipler’de gerçekleşir. [[K7 s. 1602]]</p>
 <div class="kl18a-kartlar"><article class="card"><h3>ABD’de gebelikle ilişkili ölüm</h3>
 <p>Aşağıdaki oranlar ABD’de 2017’de gebelikle ilişkili ölümlerin nedenlere göre payını gösterir. [[K7 s. 1600]]</p>
@@ -117,15 +117,15 @@ ${kl18aSekil('kama','Sırtüstü gebede sağ kalçanın desteği')}
 <div class="note plain"><b>Atlas notu.</b> Kitap H₂ blokerinin mide pH’sını düşürdüğünü söyler, doğrusu asit salgısı azaldığında mide pH’sının yükselmesidir. [[K7 s. 1605]] Bkz. <a href="#/dersler/farmakoloji/20">Mide asiditesini etkileyen ilaçlar</a>.</div></section>
 <section class="wrap blk ders-sec" id="kl18a-agri"><h2>Doğum ilerledikçe ağrının yeri neden değişir?</h2>
 <p class="intro">Doğum ağrısı miyometriyumun serviks ve perinenin direncine karşı kasılmasından, serviks ve alt uterus segmentinin genişlemesinden, pelvis ve perinedeki yapıların gerilip sıkışmasından kaynaklanır. [[K7 s. 1606]] Perine ağrısının birinci evrenin sonunda başlaması fetal inişi ve ikinci evreye geçişi haber verir. [[K7 s. 1606]]</p>
-${kl18aSekil('agri','Ağrının kaynağından duyu düzeyine')}
+${kl18aSekil('agri','Ağrının kaynağından omurilik segmentine','Organ ve sinir yolları şematiktir; segmentler eşit aralıkla çizildi. Evre seçimi blok gereken segmentleri vurgular. [[K7 s. 1600]] [[K7 s. 1606]]')}
 <p>Serviks açıldıkça, kontraksiyonlar sıklaşıp güçlendikçe ağrı artar, lumbosakral bölgeye, kalçalara ve uyluklara yayılabilir. [[K7 s. 1606]] İlk evrede nullipar kadınlar genellikle daha önce doğum yapmış kadınlardan daha fazla ağrı hisseder. [[K7 s. 1606]]</p></section>
 <section class="wrap blk ders-sec" id="kl18a-solunum"><h2>Kontraksiyon sırasında solunum ve dikkat</h2>
 <p class="intro">Bilinmeyenden korkmak veya önceki olumsuz deneyimler doğum ağrısını artırabilir. [[K7 s. 1607]] Eğitim sırasında doğum eylemiyle ilgili beklentiler ve kadının daha önce yaşadığı olumsuz deneyimler bu nedenle önem taşır. [[K7 s. 1607]] Bradley, Dick-Read, Lamaze ve LeBoyer yöntemlerinde ortak yaklaşım, kadını doğum süreci hakkında eğitmek ve olumlu koşullanmayı desteklemektir. [[K7 s. 1607]]</p>
-${kl18aSekil('lamaze','Lamaze yönteminde bir kontraksiyon')}
+${kl18aSekil('lamaze','Lamaze yönteminde bir kontraksiyon','Kasılma ve solunum izleri şematiktir; kitap süre, hız ya da hacim değeri vermez. [[K7 s. 1607]]')}
 <p>Lamaze yaygın kullanılan yöntemler arasındadır. [[K7 s. 1607]] Daha seyrek uygulanan seçenekler hipnoz, transkütan elektriksel sinir uyarımı, biyolojik geri bildirim ve akupunkturdur. [[K7 s. 1607]] Yanıt kadından kadına belirgin değişir ve birçok kadın ek analjeziye gereksinim duyar. [[K7 s. 1607]]</p></section>
 <section class="wrap blk ders-sec" id="kl18a-ilac"><h2>Sistemik analjezide ilaç, zamanlama ve izlem</h2>
 <p class="intro">Parenteral opioidlerin ve sedatiflerin hemen hepsi plasentayı kolayca geçerek fetüsü etkileyebilir. [[K7 s. 1600]] Doğum ağrısında rejyonal yöntemler tercih edilir, fetal depresyon kaygısı parenteral kullanımı erken eylemle veya rejyonal tekniğin bulunmadığı ya da uygun olmadığı durumlarla sınırlar. [[K7 s. 1607]]</p>
-${kl18aSekil('ilac','Dozdan sonra hangi etkiyi bekliyorsunuz?')}
+${kl18aSekil('ilac','Dozdan sonra hangi etkiyi, ne zaman bekliyorsunuz?','Eğri biçimleri şematiktir. Renkli pencereler (10–20 dk, 1–3 sa, 3–10 dk), yaklaşık 60 dk analjezi süresi ve 4 saat sınırı kitaptaki değerlerdir. [[K7 s. 1607–1608]]')}
 <div class="kl18a-kartlar"><article class="card"><h3>Fetüs ve yenidoğan</h3><p>Santral sinir sistemi depresyonu yenidoğanda düzenli solunumun başlamasında gecikme, respiratuvar asidoz veya anormal nörodavranışsal muayene bulgularıyla ortaya çıkabilir. [[K7 s. 1607]]</p>
 <p>Çoğu santral depresan fetal kalp hızının atımdan atıma değişkenliğini azaltır, sedasyon ise fetal hareketleri azaltarak iyilik hâlinin değerlendirilmesini güçleştirir. [[K7 s. 1607]] Uzun süreli değişkenlik kısa süreliden daha fazla etkilenir. [[K7 s. 1607]]</p></article><article class="card"><h3>Anne ve doğum zamanı</h3>
 <p>Etkinin önemi kullanılan ilaca, doza, uygulama ile doğum arasındaki zamana ve fetal olgunluğa bağlıdır. [[K7 s. 1607]] Prematüre yenidoğanlar en duyarlı gruptur. [[K7 s. 1607]] Opioidler annede solunumu baskılayabilir, bulantı ve kusmaya yol açabilir ve mide boşalmasını geciktirebilir. [[K7 s. 1607]]</p></article></div>
@@ -151,7 +151,7 @@ ${kl18aSekil('pudendal','İskial spinanın altında bağ, iğne ve kılavuz')}
 <p><b>Paraservikal pleksus bloğu neden terk edildi?</b> Fetal bradikardi oranı görece yüksektir. [[K7 s. 1609]] Enjeksiyon yerinin uterin artere yakınlığı arterde vazokonstriksiyona, uteroplasental yetersizliğe ve fetal kanda lokal anestezik düzeyinin artmasına yol açabilir. [[K7 s. 1609]]</p></section>
 <section class="wrap blk ders-sec" id="kl18a-baglanti"><h2>Bölümün ana kavramları doğum planını nasıl değiştirir?</h2>
 <p class="intro">Sürekli lomber epidural, ilk evreden doğuma kadar farklı gereksinimleri karşılayabildiği için en yaygın kullanılan ve en çok yönlü tekniktir. [[K7 s. 1601]]</p>
-${kl18aSekil('secim','Klinik duruma göre nöroaksiyel seçeneği inceleyin')}
+${kl18aSekil('secim','Klinik duruma göre nöroaksiyel seçeneği inceleyin','Lomber sagittal kesit ve blok–zaman eğrileri şematiktir; sezaryende epidural doz 5 mL’lik parçalarla verilir. [[K7 s. 1601–1602]]')}
 <ul><li><b><a href="#/dersler/klinik/18b">Doğum analjezisi</a>.</b> Epiduralde lokal anestezikle opioidin birlikte verilmesi, her birini tek başına kullanmaya göre ilaç gereksinimini belirgin azaltır. [[K7 s. 1600]] Seyreltik karışımla epidural analjezi operatif doğum oranını artırmaz, eylemin ilerlemesine etkisi azdır veya yoktur. [[K7 s. 1601]]</li>
 <li><b>Yerleşim ve hipotansiyon.</b> Aspirasyonda kan veya beyin omurilik sıvısı gelmemesi, epidural iğne ya da kateterin damar içinde veya intratekal olmasını dışlamaz. [[K7 s. 1601]] Rejyonal tekniklerde hipotansiyon sıktır, fetüsü korumak için intravenöz fenilefrin bolusları (40–120 mikrogram), ek oksijen, uterusun sola kaydırılması ve intravenöz sıvı bolusu kullanılabilir. [[K7 s. 1601]]</li>
 <li><b><a href="#/dersler/klinik/18c">Sezaryen anestezisi</a>.</b> Daha az hemodinamik dalgalanma, derlenmede analjezinin daha yavaş çözülmesi ve daha düşük maternal mortalite nedeniyle spinal veya epidural anestezi genel anesteziye tercih edilir. [[K7 s. 1601]] Spinalde düşük lokal anestezik dozu ciddi sistemik toksisite riskini önler. [[K7 s. 1601]] Epiduralde sistemik toksisite riski, eylemde seyreltik solüsyonu yavaş vererek, sezaryende ise toplam dozu 5 mL’lik parçalara bölerek azaltılır. [[K7 s. 1601–1602]]</li>
