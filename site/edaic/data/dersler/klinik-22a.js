@@ -38,8 +38,8 @@ const KL22A_SEKIL = {
     ['Sürekli infüzyon','Kateterden infüzyonla uygulama sürdürülebilir ve ameliyat sonrası analjezi sağlanabilir. [[K7 s. 1784–1786]]']
   ],
   sonuc: [
-    ['Solunum','Ağrı nedeniyle solunum hareketlerinin kısıtlanması azalınca oksijenlenme düzelebilir. [[K7 s. 1787]]'],
-    ['Pıhtılaşma','Cerrahinin yol açtığı hiperkoagülabilitenin azalması ve doku kan akımının artması, önerilen koruyucu mekanizmalardandır. [[K7 s. 1787]]'],
+    ['Solunum','Ağrı nedeniyle solunum hareketlerinin kısıtlanması azalınca oksijenlenme düzelebilir. [[K7 s. 1787]] Opioid kullanımının azalması atelektaziyi azaltabilir; çizimdeki atelektazi bu olasılığı şematik gösterir. [[K7 s. 1787]]'],
+    ['Pıhtılaşma','Cerrahinin yol açtığı hiperkoagülabilitenin azalması ve doku kan akımının artması, önerilen koruyucu mekanizmalardandır. [[K7 s. 1787]] Çizimdeki akım hızı ve pıhtı farkı şematiktir; kitap bunu sayısal vermez. [[K7 s. 1787]]'],
     ['Bağırsak','Peristaltizmin artması ve sistemik opioid gereksiniminin azalması, bağırsak işlevinin daha erken dönmesine katkı sağlayabilir. [[K7 s. 1787]]']
   ],
   kalp: [
@@ -88,7 +88,7 @@ SAYFALAR['dersler/klinik/22a'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL22A_NAV.map(([id,ad])=>`<button type="button" data-scroll="kl22a-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl22a-teknik"><h2>Nöroaksiyel blok ne zaman ve nasıl kullanılır?</h2>
 <p class="intro">Spinal, epidural ve kaudal anesteziye birlikte nöroaksiyel anestezi denir. [[K7 s. 1786]] Blok cerrahi için tek başına yeterli olabilir, genel anesteziyle birlikte kullanılabilir veya ameliyattan sonra analjezi sağlayabilir. [[K7 s. 1784]]</p>
-${kl22aFig('teknik','İlacın veriliş biçimini seçin','Uygulama yolları şematiktir. [[K7 s. 1786]]')}
+${kl22aFig('teknik','İlacın veriliş biçimini seçin','Solda orta hat sagittal kesitte iğne ya da kateter, sağda zaman şeridi; şerit doz ve aralık belirtmez. [[K7 s. 1784–1786]]')}
 <p>Şekilde önce tek enjeksiyonu seçin, sonra kateter seçeneklerine geçin. [[K7 s. 1786]] Kateterle yinelenen boluslarda ilaç ayrı uygulamalarda verilirken infüzyonda veriliş süreklidir. [[K7 s. 1786]] Zaman şeridindeki işaretler uygulama biçimini temsil eder, bolusların dozunu veya aralığını belirlemez. [[K7 s. 1786]]</p>
 <p>Bu bloklar yirminci yüzyılın başında cerrahide kullanılmaya başladı ve dünyada yaygınlaştı. [[K7 s. 1786]] Özellikle Birleşik Krallık’tan kalıcı nörolojik hasar bildirilmesi güvenlik kaygısı doğurdu. [[K7 s. 1786]] 1950’lerdeki geniş bir epidemiyolojik çalışmada, deneyimli uygulama, asepsi ve daha güvenli yeni lokal anesteziklerle komplikasyonların seyrek olduğu gösterildi. [[K7 s. 1786]]</p>
 <ul><li><b>Kullanım alanları.</b> Doğum analjezisi, sezaryen, ortopedik cerrahi, perioperatif analjezi ve kronik ağrı tedavisi başlıca örneklerdir. [[K7 s. 1786]] Kaudal epidural anestezi çocuklarda sık kullanılan bir rejyonal tekniktir. [[K7 s. 1786]]</li>
@@ -99,7 +99,7 @@ ${kl22aFig('teknik','İlacın veriliş biçimini seçin','Uygulama yolları şem
 
 <section class="wrap blk ders-sec" id="kl22a-sonuc"><h2>Hangi perioperatif sonuçlar değişebilir?</h2>
 <p class="intro">Bazı çalışmalarda tek başına veya genel anesteziye eklenen blokla postoperatif morbidite daha düşük bulunmuştur. [[K7 s. 1786–1787]] Perioperatif mortalitenin azalabileceğini düşündüren çalışmaların kanıtı daha zayıftır. [[K7 s. 1787]]</p>
-${kl22aFig('sonuc','Olası mekanizmadan klinik sonuca','Oklar önerilen ilişkileri gösterir. [[K7 s. 1787]]')}
+${kl22aFig('sonuc','Olası mekanizmadan klinik sonuca','Aynı organ blok olmadan ve blokla yan yana; çizimler önerilen mekanizmaları şematik gösterir. [[K7 s. 1787]]')}
 <ul><li><b>Dolaşım ve kanama.</b> Venöz tromboz, pulmoner emboli, damar greftinin tıkanması ve yüksek riskli hastalarda kardiyak komplikasyonlar daha seyrek olabilir. [[K7 s. 1787]] Kanama ve transfüzyon gereksinimi de azalabilir. [[K7 s. 1787]]</li>
 <li><b>Solunum.</b> Kronik akciğer hastalığında üst abdominal veya torasik cerrahi sonrası pnömoni ve solunum depresyonu azalabilir. [[K7 s. 1787]] Majör abdominal ya da torasik ameliyattan sonra epidural analjezi mekanik ventilasyon gereksinimini ve ventilasyon süresini belirgin azaltabilir. [[K7 s. 1787]]</li>
 <li><b>Sistemik ilaç yükü.</b> Nöroaksiyel blok daha yüksek sistemik anestezik ve opioid dozlarına duyulan gereksinimi azaltabilir. [[K7 s. 1787]] Opioid kullanımının azalması atelektazi, hipoventilasyon ve aspirasyon pnömonisi sıklığını azaltabilir, ileusun süresini kısaltabilir. [[K7 s. 1787]]</li>
@@ -107,7 +107,7 @@ ${kl22aFig('sonuc','Olası mekanizmadan klinik sonuca','Oklar önerilen ilişkil
 
 <section class="wrap blk ders-sec" id="kl22a-kalp"><h2>Kalp hastalığı olan yaşlıda ve obstetride seçim</h2>
 <p class="intro">Ağır koroner arter hastalığı veya düşük ejeksiyon fraksiyonu olan yaşlıda, konsültasyonda spinal önerilmiş olması tekniğin her durumda daha güvenli olacağını göstermez. [[K7 s. 1787]]</p>
-${kl22aFig('kalp','Miyokard için hangi yük değişir?','Şema tekniğin arter basıncı ve kalp hızı üzerinden doğurabileceği sonuçları gösterir. [[K7 s. 1787–1788]]')}
+${kl22aFig('kalp','Miyokard için hangi yük değişir?','Arter basıncı izi ve O₂ sunumu–tüketimi terazisi şematiktir, sayısal değer içermez. [[K7 s. 1787–1788]]')}
 <p>Hedef, hipotansiyonla miyokard perfüzyon basıncının düşmesini ve hipertansiyon ya da taşikardiyle miyokardın oksijen tüketiminin artmasını önlemektir. [[K7 s. 1787]] Çok az intravenöz sedasyonla veya sedasyonsuz spinal anestezi postoperatif deliryum ya da bilişsel bozukluk olasılığını azaltabilir. [[K7 s. 1787]] Ancak konforu ve iş birliğini sağlamak için birçok hastada sedasyon gerekir. [[K7 s. 1787]]</p>
 <div class="kl22a-kartlar"><div class="card"><h3>Blok öncesi</h3><p>Hastanın onam vermemesi, koagülasyon bozukluğu, ağır hipovolemi, kafa içi basınç artışı ve enjeksiyon yerinde enfeksiyon başlıca kontrendikasyonlardır. [[K7 s. 1785]]</p></div>
 <div class="card"><h3>Blok sırasında</h3><p>Hipotansiyon öngörülmeli ve şiddeti sınırlandırılmalıdır. [[K7 s. 1785]] Başlangıçta hipovolemisi olmayan sağlıklı hastada blok öncesi 10–20 mL/kg intravenöz sıvı verilmesi hipotansiyonu önleyememiştir. [[K7 s. 1785]] Aşırı veya semptomatik bradikardide atropin, hipotansiyonda vazopresör kullanılır. [[K7 s. 1785]]</p></div>
@@ -135,7 +135,7 @@ ${kl22aFig('sakrum','Sakrumun arka yüzünde açıklıkları ayırt edin','Yanla
 
 <section class="wrap blk ders-sec" id="kl22a-katman"><h2>Orta hattan hangi aralığa ulaşılır?</h2>
 <p class="intro">Orta hat girişinde komşu omurların laminaları ve spinöz çıkıntıları arasındaki oval açıklık kullanılır. [[K7 s. 1793]] Epidural ve spinal girişimin ayrımını, iğnenin hangi zarı geçtiği ve uçta hangi bulgunun görüldüğü belirler. [[K7 s. 1785]]</p>
-${kl22aFig('katman','Arka bağlardan beyin omurilik sıvısına','Katmanların sırası gösterilir, kalınlıkları ölçekli değildir. [[K7 s. 1785]] [[K7 s. 1793–1794]]')}
+${kl22aFig('katman','Arka bağlardan beyin omurilik sıvısına','Lomber orta hat sagittal kesiti; katman kalınlıkları ölçekli değildir, direnç izi niteldir. [[K7 s. 1785]] [[K7 s. 1793–1794]]')}
 <p>Omurganın ön bölümünde anterior ve posterior longitudinal bağlar gövdelerle diskleri birleştirip destekler. [[K7 s. 1793]] Arka bölümün stabilitesine supraspinöz bağ, interspinöz bağ ve ligamentum flavum katkıda bulunur. [[K7 s. 1793]] Kanalda omurilik ve meninkslerin yanı sıra yağ dokusu ve venöz pleksus da bulunur. [[K7 s. 1794]]</p>
 <ul><li><b>Epidural.</b> Dura ile ligamentum flavum arasında sınırları görece belirgin bir potansiyel aralık bulunur. [[K7 s. 1794]]</li>
 <li><b>Subdural.</b> Kalın, yoğun duranın hemen içindeki araknoid genellikle duraya yapışıktır. [[K7 s. 1794]] Aralarındaki subdural aralık sınırları güç seçilen potansiyel bir boşluktur. [[K7 s. 1794]]</li>
@@ -145,7 +145,7 @@ ${kl22aFig('katman','Arka bağlardan beyin omurilik sıvısına','Katmanların s
 
 <section class="wrap blk ders-sec" id="kl22a-yas"><h2>Konus mu, dural kese mi?</h2>
 <p class="intro">Lomber ponksiyonda omuriliğin, kaudal girişimde ise dural kesenin alt ucu önem taşır. [[K7 s. 1797–1798]] Yaşla birlikte bu iki sonlanma düzeyi de değişir. [[K7 s. 1797–1798]]</p>
-${kl22aFig('yas','Yaşı değiştirip iki sonlanma düzeyini karşılaştırın','Konus medullaris omuriliğin alt ucudur. [[K7 s. 1798]] Düzeyler arası aralıklar şematiktir.')}
+${kl22aFig('yas','Yaşı değiştirip iki sonlanma düzeyini karşılaştırın','Lomber omurlar ve sakrumdan sagittal kesit. Konus medullaris omuriliğin alt ucudur; filum terminale onu koksikse bağlar. [[K7 s. 1798]] Düzeyler arası aralıklar şematiktir.')}
 <p>Şekli yukarıdan aşağı okuyun. [[K7 s. 1797–1798]] Omuriliğin işareti geride kaldığı halde dural kesenin çizgisi sürer, çünkü kesenin içinde alt düzeylere giden kökler de bulunur. [[K7 s. 1797–1798]] Çocuğu seçtiğinizde her iki işaretin de daha aşağıya geçtiğini izleyin ve kaudal girişimde hangisini dikkate alacağınızı belirleyin. [[K7 s. 1797–1798]]</p>
 <p>Omurilik foramen magnumdan başlar ve erişkinde genellikle L1 düzeyine uzanır. [[K7 s. 1797]] Her spinal düzeyde ön ve arka kök birleşir ve C1’den S5’e uzanan spinal sinirler intervertebral foramenlerden çıkar. [[K7 s. 1797]] Servikal sinirler ilgili omurun üstünden, T1’den itibaren sinirler ilgili omurun altından çıkar ve yedi servikal omura karşılık sekiz servikal kök bulunur. [[K7 s. 1797]]</p>
 <ul><li><b>Kauda ekuina.</b> Servikal ve üst torasik köklerin omurilikten ayrıldığı düzey ile kanaldan çıktığı düzey birbirine yakındır. [[K7 s. 1797]] Alt kökler ise kendi foramenlerine ulaşmak için kanal içinde aşağı doğru uzanarak at kuyruğu görünümündeki kauda ekuinayı oluşturur. [[K7 s. 1797]]</li>
@@ -156,7 +156,7 @@ ${kl22aFig('yas','Yaşı değiştirip iki sonlanma düzeyini karşılaştırın'
 
 <section class="wrap blk ders-sec" id="kl22a-damar"><h2>Ön ve arka dolaşımın payı</h2>
 <p class="intro">Omurilik ve köklerin kanlanmasına bir anterior ve iki posterior spinal arter katılır. [[K7 s. 1799–1800]] Enine kesitte ön üçte ikiyi anterior arter, arka üçte biri ise posterior arter çifti besler. [[K7 s. 1799]]</p>
-${kl22aFig('damar','Arterin kaynağından beslediği alana','Kesitteki pay ile omuriliğin boyuna uzanan alt bölümü ayrı ilişkileri gösterir. [[K7 s. 1799–1800]]')}
+${kl22aFig('damar','Arterin kaynağından beslediği alana','Solda omuriliğe önden bakış, sağda enine kesit (ön aşağıda). Kesitteki pay ile boyuna alt bölüm ayrı ilişkilerdir. [[K7 s. 1799–1800]]')}
 <p>Radiküler arterler arasında genellikle belirgin biçimde büyük olan Adamkiewicz arteri (arteria radicularis magna) aortadan kaynaklanır. [[K7 s. 1799]] Tipik olarak tek taraflıdır, hemen her zaman soldan gelir ve omuriliğin boyuna alt üçte ikisinin ön bölümüne başlıca kan akımını sağlar. [[K7 s. 1799]] Bu damarın zedelenmesi anterior spinal arter sendromuna neden olabilir. [[K7 s. 1799]]</p>
 <div class="note plain"><b>Atlas notu.</b> Kitap Adamkiewicz arterinin hemen her zaman soldan çıktığını söyler; doğrusu, olguların çoğunda (yaklaşık dörtte üç) solda, bir bölümünde sağdadır.</div>
 <details><summary>“Üçte iki” ifadesini çizimde nasıl gösterirsiniz?</summary><p>Önce bir enine kesit çizin ve tek anterior spinal arterin beslediği alanı önde işaretleyin. [[K7 s. 1799–1800]] Sonra omuriliği boyuna çizin ve Adamkiewicz arterinin başlıca katkı verdiği alt üçte ikinin ön bölümünü gösterin. [[K7 s. 1799]] İlk çizimde pay, kesit alanının dağılımını, ikincisinde ise beslenen bölümün boyuna yerleşimini anlatır. [[K7 s. 1799]]</p></details></section>

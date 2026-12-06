@@ -78,10 +78,10 @@
     </tbody>
   </table>
 
-  ${sekil('kl18e_fkh', 'Fetal kalp hızı (FKH) 3 kategorili sistem ve deselerasyon örüntüleri', [
-    'Erken (Tip I) baş kompresyonu vagal yanıtıdır ve distresle ilişkili değildir; Geç (Tip II) plasental yetersizliği yansıtır ve değişkenlik kaybıyla acil doğum gerektirir.',
-    'Değişken (Tip III) deselerasyon en sıktır ve kord kompresyonuna bağlıdır; <60 atım/dk veya >60 sn sürerse fetal asfiksiyle ilişkilidir.',
-    'FKH tek başına %35–50 yalancı pozitiflik taşır; intrauterin resüsitasyona (LUD, O2, efedrin/sıvı, oksitosini durdurma) yanıt vermeyen skalp pH <7,20 acil doğum gerektirir.'
+  ${sekil('kl18e_fkh', 'Kardiyotokografi: FKH ve uterus kasılması birlikte', [
+    'Üstte FKH, altta uterus kasılması: erken deselerasyon kasılmanın ayna görüntüsüdür, geç deselerasyon kasılma tepesinden sonra başlar.',
+    'Değişken deselerasyon ani başlar; FKH <60 atım/dk ya da >60 sn sürerse asfiksiyle ilişkilidir.',
+    'Sinüzoidal örüntüde değişkenlik yoktur (Kategori III); normal bazal hız 110–160 atım/dk.'
   ])}
 </section>
 
@@ -122,10 +122,9 @@
 
   <p>Amniyotik sıvıda <strong>mekonyum</strong> bulunması veya bulunmaması (doğumların yaklaşık <code>%10–%12</code>'sinde) yenidoğanın doğumdaki ilk yönetimini doğrudan etkiler [[K7 s. 1658]]. Özellikle <code>42. gebelik haftasından</code> sonra fetal distres sıklıkla amniyotik sıvıya koyu mekonyum salınmasıyla birliktedir [[K7 s. 1658]]. Stres sırasında gelişen fetal iç çekme tarzında solunum hareketleri bol miktarda mekonyumlu amniyotik sıvının akciğerlere girmesine yol açar; bebek doğumda soluk almaya başladığında mekonyum trakea ve büyük hava yollarından akciğerin periferine doğru ilerler [[K7 s. 1658]]. Koyu ya da partiküllü mekonyum küçük hava yollarını tıkayarak mekonyumla boyanmış yenidoğanların <code>%15</code>'inde ağır solunum sıkıntısına yol açabilir ve bu bebeklerde persistan fetal dolaşım gelişebilir [[K7 s. 1658]]. Ayrıca mekonyum aspirasyonlu yenidoğanlarda pnömotoraks görülme sıklığı belirgin yükselmiştir (tüm vajinal doğumlardaki <code>%1</code>'e karşılık <code>%10</code>) [[K7 s. 1659]]. Bebekte solunum yokluğu ya da solunum depresyonu yoksa ince sulu mekonyum için baş perineden veya sezaryende uterustan çıkarken orofarenksin puarla dikkatlice aspire edilmesi dışında ek aspirasyon gerekmez [[K7 s. 1659]]. Koyu mekonyumda bazı klinisyenler ilk soluk öncesi entübasyon ve tüp geri çekilirken özel aspirasyon cihazıyla (mekonyum kesilene dek en fazla <code>3 kez</code>) trakeal aspirasyon uygular; ancak son kanıtlar deprese bebekte dahi bu işlemin yararını sorgulamıştır [[K7 s. 1659]]. Ardından pasif regürjitasyonu önlemek için mide aspire edilir, yüz maskesiyle ek oksijen verilir ve bebek yakından gözlenir [[K7 s. 1659]].</p>
 
-  ${sekil('kl18e_apgar', 'Etkileşimli Apgar skoru hesaplayıcısı ve 1. dakika triyajı', [
-    'Apgar 8–10: canlı yenidoğan (yalnız kurula, nazik uyar, koanal/özofagus atrezisi kontrolü).',
-    'Apgar 5–7 (hafif asfiksi): yüze %100 O2 üflenirken taktil uyarı; Apgar 3–4 (orta): balon-maske ile geçici PBV.',
-    'Apgar 0–2 (ağır depresyon): derhal endotrakeal entübasyon ve gerekirse göğüs kompresyonları.'
+  ${sekil('kl18e_apgar', 'Apgar halkası: beş bulgu, toplam puan ve 1. dakika gruplaması', [
+    'Beş bulgu (kalp hızı, solunum, tonus, refleks, renk) 0–2 puan alır; toplam 0–10.',
+    '8–10 nazik uyarı; 5–7 uyarı + yüze %100 O2; 3–4 balon–maske PBV; 0–2 hemen entübasyon ± kompresyon.'
   ])}
 </section>
 
@@ -155,10 +154,10 @@
 
   <p class="atlas-not"><strong>Atlas notu:</strong> K7 PBV ve uyarıyı %100 O2 ile önerir; güncel AHA/AAP ve ERC önerisi term bebekte %21, preterm (&lt;35 hf) bebekte %21–30 O2 ile başlayıp preduktal SpO2 hedeflerine göre titre etmek, %100 O2'yi göğüs kompresyonuna ayırmaktır.</p>
 
-  ${sekil('kl18e_nrp', 'Neonatal resüsitasyon algoritması: PBV, entübasyon ve göğüs kompresyonu', [
-    'Isıtma, kurulama ve 2,5 cm omuz altı havluyla hava yolu açma sonrası ilk 30 sn içinde solunum ve KAH değerlendirilir.',
-    'PBV (%100 O2, 30–60/dk, ilk ≤40 sonrası ≤30 cm H2O) apne, gasping veya KAH <100/dk durumunda hemen başlatılır.',
-    'ETT boyutları (<1 kg 2,5 mm; 1–2 kg 3,0 mm; >2 kg 3,5 mm), derinlik = 6 + kg cm; 30 sn PBV sonrası KAH <60/dk ise 3:1 göğüs kompresyonu yapılır.'
+  ${sekil('kl18e_nrp', 'Yenidoğan resüsitasyon algoritması ve kalp hızı eşikleri', [
+    'Başlangıç adımları sonrası apne, gasping ya da KAH <100/dk ise PBV (30–60/dk, ilk ≤40, sonra ≤30 cm H2O).',
+    '30 sn sonra KAH <60 ise entübasyon ve 3:1 kompresyon (90 bası + 30 soluk/dk); KAH >80 olunca durdurulur.',
+    'KAH <60 sürerse epinefrin 0,01–0,03 mg/kg IV; ETT <1 kg 2,5, 1–2 kg 3, >2 kg 3,5 mm.'
   ])}
 </section>
 
@@ -204,10 +203,9 @@
 
   <p>Yenidoğanda hipoglisemi (kan şekeri <code>&lt;35 mg/dL</code>) özellikle sezaryenle doğurtulan bebeklerde <code>%10</code>'a kadar oranlarda gelişebileceğinden kan glukozu mutlaka ölçülmelidir; ancak hiperglisemi hipoksik nörolojik defisiti ağırlaştırdığı için <code>%10 glukoz (8 mg/kg/dk)</code> yalnızca belgelenmiş hipoglisemide uygulanmalıdır [[K7 s. 1665]]. Benzer şekilde kalsiyum glukonat (<code>100 mg/kg</code>) ya da kalsiyum klorür (<code>30 mg/kg</code>) yalnızca belgelenmiş hipokalsemide veya maternal magnezyum tedavisinden kaynaklanan hipermagnezemi (hipotansif, hipotonik ve vazodilate görünüm) şüphesinde verilmelidir [[K7 s. 1664–1665]].</p>
 
-  ${sekil('kl18e_ilac', 'Yenidoğan vasküler erişim, sıvı ve resüsitasyon ilaç dozları', [
-    'UVK (3,5F/5F) deri yüzeyinin hemen altında tutulur; prematüre hipovolemisinde 10 mL/kg LR, SF veya O(-) kan verilir.',
-    'Epinefrin 0,01–0,03 mg/kg (1:10 000) 3–5 dk’da tekrarlanır; kronik maternal opioid öyküsünde nalokson yoksunluk tetikleyebilir.',
-    'Bikarbonat ≤1 mEq/kg/dk (İKK uyarısı), kalsiyum Mg/Ca↓ için, glukoz ise hiperglisemik nöron hasarı nedeniyle yalnız <35 mg/dL olguda verilir.'
+  ${sekil('kl18e_ilac', 'Umbilikal ven kateteri ve ağırlığa göre resüsitasyon dozları', [
+    'UVK ucu deri hizasının hemen altında, serbest kan geri akımıyla kalır; karaciğere ilerletilmez.',
+    'Ağırlığa göre şırıngalar: epinefrin 0,1–0,3 mL/kg (1:10 000), hacim 10 mL/kg, bikarbonat %4,2 4 mL/kg.'
   ])}
 </section>
 
@@ -229,10 +227,9 @@
     </ul>
   </div>
 
-  ${sekil('kl18e_teratojen', 'Gebede non-obstetrik cerrahi: teratojenik dönemler ve fetal koruma', [
-    '0–2. hafta: ya öldürücü etki ya etkisiz; 3–8. hafta: organogenez (büyük yapısal anomali riski); >8. hafta: büyüme geriliği.',
-    'Maternal hipotansiyon, hipoksemi, hipovolemi ve sempatik artış uteroplasental perfüzyonu bozarak fetal asfiksi tetikler.',
-    'Laparoskopide düşük insüflasyon basıncı, kısa süre ve hafif–orta hiperventilasyon fetal asidozu sınırlar.'
+  ${sekil('kl18e_teratojen', 'Teratojen duyarlılık takvimi ve uteroplasental oksijen akımı', [
+    '0–2. hafta ya hep ya hiç; 3–8. hafta organogenez (en kritik); 8. haftadan sonra büyüme geriliği ve fizyolojik bozukluk.',
+    'Hipotansiyon, hipovolemi, hipoksemi/anemi ve sempatik artış uteroplasental oksijen geçişini bozar; laparoskopide basınç ve süre sınırlanır.'
   ])}
 </section>
 
@@ -255,10 +252,9 @@
 
   <p class="atlas-not"><strong>Atlas notu:</strong> K7 tüm elektif cerrahilerin doğumdan 6 hafta sonrasına ertelenmesini vurgularken, ertelenemeyen yarı-elektif girişimlerde 3–8. haftalık organogenez döneminden çıkılmış olan ikinci trimester pratikte en güvenli pencere kabul edilir.</p>
 
-  ${sekil('kl18e_apandisit', 'Olgu tartışması: 24 haftalık gebede apandisit ve non-obstetrik cerrahi planı', [
-    'Açık apendektomide spinal anestezi (en az ilaç maruziyeti), laparoskopik apendektomide genel anestezi uygundur; supinde LUD korunur.',
-    '≥24 hafta gebede ameliyat öncesi ve derlenmede Doppler FKH + tokodinamometre izlenir; kasılmalarda ritodrin, MgSO4 veya indometazin verilir.',
-    'Tüm elektif cerrahiler postpartum 6. haftaya ertelenir; yüksek doz ve uzun nitroprussid infüzyonlarından fetal siyanür riski nedeniyle kaçınılır.'
+  ${sekil('kl18e_apandisit', 'Gebede apandisit: zamanlama, teknik, izlem ve tokoliz kararları', [
+    'Elektif ameliyat doğumdan 6 hafta sonraya; açık apendektomide spinal, laparoskopide genel anestezi; supinde sola uterus deplasmanı.',
+    '≥24 haftada ameliyat öncesi ve derlenmede Doppler FKH + tokodinamometre; düzenli kasılmada ritodrin, MgSO4 ya da indometazin.'
   ])}
 </section>
 

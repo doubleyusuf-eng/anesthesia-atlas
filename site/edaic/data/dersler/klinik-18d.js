@@ -40,11 +40,7 @@
 
   <p><strong>Anormal verteks prezentasyonlarında</strong> fetal oksiput kendiliğinden öne dönmediğinde oluşan persistan oksiput posterior gelişi daha uzun ve ağrılı eyleme yol açar; elle, vakumla veya forsepsle rotasyon genellikle gerekir ancak maternal ve fetal yaralanma riskini artırır; rejyonal anestezi perineal analjezi ve pelvik gevşeme sağlayarak rotasyonu ve forseps doğumunu kolaylaştırır [[K7 s. 1637]]. Baş hiperekstansiyonundaki yüz prezentasyonu genellikle sezaryen gerektirir; bir ekstremitenin baş ya da kalçayla pelvise girdiği bileşik prezentasyonda ise eylem ilerledikçe ekstremite çoğunlukla geri çekildiğinden vajinal doğum genellikle mümkündür [[K7 s. 1637]]. <strong>Omuz distosisi</strong> (omzun simfizis pubise takılması, <code>%0,2–%2</code>) doğum yaralanmalarının başlıca nedenlerindendir, öngörülmesi güçtür ve en önemli risk faktörü fetal makrozomidir; manevralar sırasında gecikme fetal asfiksi yapabileceğinden epidural kateter yoksa acil genel anestezi gerekebilir [[K7 s. 1638]]. <strong>Çoğul gebelikler</strong> (<code>~1:150</code> doğum) sıklıkla makat ve prematüriteyle komplike olur; versiyon, ekstraksiyon veya sezaryen için anestezi gerekebilir ve ikinci (ve sonraki) bebek genellikle ilkinden daha deprese ve asfiksiktir [[K7 s. 1638]]. Rejyonal anestezi sedatif/analjezik gereksinimini en aza indirip iki bebek arasındaki süreyi kısaltabilir ve ikinci ikizin asit–baz durumunu iyileştirebilir; ancak çoğul gebeliklerde özellikle rejyonal blok sonrası aortokaval basıya bağlı hipotansiyon eğilimi belirgindir [[K7 s. 1638]].</p>
 
-  ${sekil('kl18d_distosi', 'Kord prolapsusu, disfonksiyonel eylem, makat ve omuz distosisi yönetimi', [
-    'Kord prolapsusu (%0,2–0,6): acil GA sezaryene kadar dik Trendelenburg/diz-göğüs ve gelen kısmın elle yukarı itilmesi.',
-    'Makat (%3–4) ve baş sıkışması: ECV %75 başarılı ancak dekolman riski taşır; hapsolmuş başta volatil GA veya 50–100 mcg IV nitrogliserin.',
-    'Çoğul gebelik (1:150): ikinci ikiz asfiksiye daha yatkındır ve gebe aortokaval bası hipotansiyonunu daha ağır yaşar.'
-  ])}
+  ${sekil('kl18d_distosi', 'Kord prolapsusu mekanizması ve disfonksiyonel eylem eğrisi', 'Sagittal pelvis kesitinde kord basısı ve fetal kalp hızı izi; servikal açılma–zaman eğrisinde eylem eşikleri.')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18d-antepartum">
@@ -80,11 +76,7 @@
 
   <p>Abrupsiyoda rejyonal ve genel anestezi arasındaki seçim doğumun aciliyetine, annenin hemodinamik stabilitesine ve koagülopati varlığına göre yapılmalıdır [[K7 s. 1639]]. Plasenta previada kanama çoğunlukla kendiliğinden dursa da herhangi bir anda masif hemoraji gelişebilir; aktif kanamada iki geniş lümenli damar yolu açılır, intravasküler açık yerine konur ve transfüzyon için kan hazır bulundurulur; önceki plasenta previa veya sezaryen öyküsü anormal plasentasyon riskini artırır [[K7 s. 1639]]. Abrupsiyo plasentada abdominal ultrasonografi tanıyı destekleyebilir; ancak kanama uterus içinde gizli kalabileceği için kan kaybı olduğundan az tahmin edilebilir ve özellikle fetal ölüm sonrası gelişen fibrinoliz ile doku tromboplastini salınımına bağlı DİK tablosu acil sezaryenle birlikte pıhtılaşma faktörleri ve trombosit replasmanını gerektirir [[K7 s. 1639–1640]]. Benzer şekilde uterus rüptürü de açık vajinal kanama, fetal distres, uterus tonus kaybı veya karın içine gizli kanamaya eşlik eden hipotansiyonla seyrettiğinden hızlı volüm resüsitasyonu ve genellikle genel anestezi altında acil laparotomi gerektirir [[K7 s. 1640]].</p>
 
-  ${sekil('kl18d_kanama', 'Antepartum kanama üçlüsü: plasenta previa, abrupsiyo ve uterus rüptürü', [
-    'Previa (%0,5): ağrısız kanama, ön duvar yerleşiminde yüksek hemoraji riski, aktif kanamada GA + 2 geniş IV.',
-    'Abrupsiyo (%1–2): ağrılı kanama + uterus hassasiyeti, gizli kanama + fibrinojen <150 mg/dL + DİK.',
-    'Uterus rüptürü (1:1000–3000): epidural varken bile ani sürekli karın ağrısı + hipotansiyon → acil laparotomi.'
-  ])}
+  ${sekil('kl18d_kanama', 'Antepartum kanama: plasenta previa, abrupsiyo ve uterus rüptürü', 'Uterusun sagittal kesitinde previa, abrupsiyo ve rüptürde kanamanın yeri; sıklık ve fibrinojen göstergesi.')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18d-prom-preterm">
@@ -107,11 +99,7 @@
     </ul>
   </div>
 
-  ${sekil('kl18d_preterm', 'PROM, koryoamniyonit ve preterm doğum anestezik yönetimi', [
-    'PROM (%10): nitrazin testi (pH >7,1 mavi); >34 hf doğum, <34 hf antibiyotik + tokolitik + 2 doz glukokortikoid.',
-    'Koryoamniyonit: >38°C ateş, CRP >2 mg/dL; açık sepsis ve koagülopati yoksa antibiyotik sonrası rejyonal blok güvenlidir.',
-    'Preterm (<35 hf): terbutalin (hipokalemi, taşikardi) ve MgSO4 kas gevşeticilerle etkileşir; kalıntı tokoliz PPH riskini artırır.'
-  ])}
+  ${sekil('kl18d_preterm', 'Gebelik haftasına göre preterm eylem, PROM yönetimi ve nitrazin testi', 'Gebelik haftası çizelgesinde PROM, tokoliz, indometazin ve sürfaktan eşikleri; nitrazin pH ölçeği.')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18d-preeklampsi">
@@ -160,11 +148,7 @@
     </ul>
   </div>
 
-  ${sekil('kl18d_mgso4', 'Preeklampsi/HELLP kriterleri, magnezyum toksisitesi ve anestezi yönetimi', [
-    'Ağır kriterler: >160/110, Plt <100k, >5 g/gün proteinüri, KCFT ↑, Cr >1,1 mg/dL, oligüri, pulmoner ödem, MSS bulguları.',
-    'MgSO4 (4 g + 1–3 g/saat) terapötik 4–6 mEq/L; toksisitede 10 dk’da 1 g IV kalsiyum glukonat + NMB azaltılması.',
-    'Sürekli epidural katekolaminleri azaltıp perfüzyonu %75’e kadar artırabilir; preeklampside küçük vazopresör dozları seçilir.'
-  ])}
+  ${sekil('kl18d_mgso4', 'Preeklampside endotel dengesi ve MgSO₄ terapötik aralığı', 'Damar kesitinde TXA2/endotelin-1 ile PGI2/NO dengesi; serum magnezyum göstergesi.')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18d-kalp-afe">
@@ -185,11 +169,7 @@
 
   <p>Hastalar tipik olarak ani takipne, siyanoz, şok ve yaygın kanamayla başvurur, nöbetler dahil mental durum değişiklikleri gelişebilir; tabloyu üç ana patofizyolojik süreç tetikler: (1) <strong>akut pulmoner emboli</strong>, (2) <strong>DİK</strong> ve (3) <strong>uterus atonisi</strong> [[K7 s. 1648–1649]]. Pulmoner ödem hem kardiyojenik hem nonkardiyojenik bileşen taşır ve akut sol ventrikül disfonksiyonu sıktır [[K7 s. 1649]]. Kesin tanı yalnızca maternal dolaşımda fetal elemanların gösterilmesiyle (çoğunlukla otopside ya da nadiren santral venöz kateterden amniyotik sıvı aspire edilerek) konulabilse de ani solunum sıkıntısı ve dolaşım kollapsı daima AFE düşündürmelidir; başlangıç tablosu akut pulmoner tromboemboli, venöz hava embolisi, ağır septisemi ya da preeklamptik hastada karaciğer rüptürü ve serebral kanamayı taklit edebilir [[K7 s. 1649]]. Tedavide KPR ve destek bakımı esastır; ancak fetüs doğurtulmadan kardiyak arrest gelişirse kapalı göğüs kompresyonlarının etkinliği en iyi olasılıkla sınırlı kalır çünkü supin pozisyonda aortokaval bası resüsitasyonu bozar, yana eğimli pozisyonda ise kompresyonların gücü düşer [[K7 s. 1649]]. Hızlı doğum hem maternal hem fetal sonuçları iyileştirdiğinden derhal acil sezaryen uygulanmalıdır [[K7 s. 1649]]. Resüsitasyon sonrasında invaziv hemodinamik izlem altında mekanik ventilasyon, sıvı resüsitasyonu ve inotroplar verilir; atoni oksitosin, metilergonovin ve prostaglandin F2α ile, koagülopati ise laboratuvar sonuçlarına göre trombosit ve pıhtılaşma faktörleriyle tedavi edilir [[K7 s. 1649]].</p>
 
-  ${sekil('kl18d_kalp_afe', 'Gebelikte kalp hastalığı grupları ve amniyotik sıvı embolisi (AFE)', [
-    'Grup 1 (MY, AY, KKY, L→R şant): nöroaksiyel sempatektomi preload/afterload düşürerek yarar sağlar.',
-    'Grup 2 (AD, R→L şant, primer PHT): ↓ SVR kötü tolere edilir; saf intraspinal opioid veya GA seçilir.',
-    'AFE (1:20 000): akut PE + DİK + uterus atonisi; doğum öncesi arrestte derhal acil sezaryen yapılır.'
-  ])}
+  ${sekil('kl18d_kalp_afe', 'Kalp hastalığında nöroaksiyel blok ve amniyotik sıvı embolisi', 'Dört odacıklı kalp kesitinde SVR düşüşünün grup 1 ve grup 2 lezyonlara etkisi; AFE’de amniyon sıvısının yolu.')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18d-pph">
@@ -211,11 +191,7 @@
 
   <p class="atlas-not"><strong>Atlas notu:</strong> Kitap metilergonovini 0,2 mg IV (10 dk) olarak verir; güncel ürün bilgisi rutin IV kullanımı önermez, IM uygulamayı esas alır ve hipertansiyon/preeklampside kontrendike sayar. Kitaptaki 0,25 mg IM PGF2α, 15-metil PGF2α (karboprost) dozudur ve astımda bronkospazm riski nedeniyle kaçınılır.</p>
 
-  ${sekil('kl18d_pph', 'Postpartum kanama (>500 mL): etiyoloji, anestezi seçimi ve uterotonikler', [
-    'PPH (>500 mL, %4 sıklık): başlıca neden aşırı gerilme veya tokolitik kalıntısına bağlı uterus atonisidir.',
-    'Belirgin hipovolemide yeni nöroaksiyel blok kontrendikedir; retansiyone plasenta ve uterus inversiyonu GA gerektirir.',
-    'Atonide oksitosin (0,3–1 IU + 5–10 IU/sa), metilergonovin ve 0,25 mg IM PGF2α ile dirençte internal iliak ligasyon uygulanır.'
-  ])}
+  ${sekil('kl18d_pph', 'Postpartum kanama: atonik uterus ve basamaklı uterotonik/cerrahi kontrol', 'Atonik uterusun uterotoniklerle kasılması, kanama hızı ve internal iliak ligasyonu.')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18d-p1">

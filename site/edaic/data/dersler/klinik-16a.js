@@ -145,6 +145,7 @@ ${kl16aSekil('tup','Çift kaflı lazer tüpü · Bir kaf delinirse diğerinin i�
 
 <section class="wrap blk ders-sec" id="kl16a-yangin"><h2>Hava yolu yangını · Hazırlık ve ilk müdahale</h2>
 <p class="intro">Anestezist, hava yolu yakınında lazer veya elektrokoter kullanıldığında yangın tehlikesini işlem başlamadan ele almalıdır. [[K7 s. 1474]]</p>
+<ol class="kl16a-adim"><li>Ventilasyonu durdurun, tüpü çıkarın.</li><li>Oksijeni kapatın, devreyi cihazdan ayırın.</li><li>Tüpü suya daldırın. Hava yolundaki yangın serumla söndürülebilir. [[K7 s. 1475]]</li><li>Yüz maskesiyle ventile edin, yeniden entübe edin.</li><li>Hasarı bronkoskopi, seri akciğer grafisi ve arter kan gazıyla değerlendirin; hiçbir yabancı cisim parçası kalmadığından emin olun. [[K7 s. 1475]]</li><li>Bronş lavajı ve steroidi değerlendirin. [[K7 s. 1475]]</li></ol>
 ${kl16aSekil('yangin','Yangın fark edildiğinde · Müdahale sırasını izleyin')}
 <h3>Lazer etkinleştirilmeden önce</h3><ul>
 <li><b>Yanıcı madde.</b> Hava yolunda yanabilecek tüp, kateter veya kuru pamuk tampon gibi malzeme bulunmadığında kitap bu yangın riskinin ortadan kalktığını belirtir. [[K7 s. 1467]] [[K7 s. 1473]] Tüp yerindeyse önlemler riski azaltır, tamamen ortadan kaldırmaz. [[K7 s. 1474]]</li>

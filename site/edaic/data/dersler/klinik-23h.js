@@ -87,6 +87,9 @@ const KL23H_RESIM = {
 };
 
 const KL23H_NAV = [['tap','TAP'], ['rektus','Rektus kılıfı'], ['ql','Kuadratus lumborum'], ['p1','Part I'], ['p2','Part II'], ['ozet','Özet']];
+function kl23hListe(adimlar) {
+  return `<ol class="kl23h-liste">${adimlar.map(([ad, metin]) => `<li><strong>${ad}.</strong> ${metin}</li>`).join('')}</ol>`;
+}
 function kl23hSekil(id, baslik, adimlar = []) {
   const resim = KL23H_RESIM[id];
   const satirlar = resim ? resim.noktalar.map(n => [n.ad, n.metin]) : adimlar;
@@ -104,7 +107,8 @@ SAYFALAR['dersler/klinik/23h'] = {
 <p class="intro">Subkostal (T12), ilioinguinal (L1) ve iliohipogastrik (L1) sinirler, seyirlerinin bir bölümünde internal oblik ile transversus abdominis arasında birlikte ilerler. [[K7 s. 1956]]</p>
 ${kl23hSekil('tap_resim','Katmanları bulun')}
 <p>Ultrasonda yüzeyden derine eksternal oblik, internal oblik ve transversus abdominis seçilir. [[K7 s. 1956]] Kas dokusu çizgili ve hipoekoik, her kasın sınırındaki fasya ise hiperekoik görünür. [[K7 s. 1956]] İki derin kasın fasyaları arasına bırakılan lokal anestezik, sinirlerin geçtiği planı doldurur. [[K7 s. 1956]]</p>
-${kl23hSekil('tap_adim','Pozisyondan eliptik yayılıma',KL23H_ADIM.tap)}
+${kl23hListe(KL23H_ADIM.tap)}
+${kl23hSekil('tap_adim','Düzlem içi iğne ve eliptik yayılım')}
 <ul class="kl23h-liste">
 <li><strong>Etki alanı.</strong> Blok, umbilikusun altında ve girişimle aynı tarafta kalan karın duvarında anestezi sağlar. [[K7 s. 1956]]</li>
 <li><strong>Kullanım.</strong> Başlıca kullanım alanları, alt karın duvarındaki küçük yüzeyel girişimlerde cerrahi anestezi ve umbilikus altındaki girişimlerden sonra analjezidir. [[K7 s. 1955]]</li>
@@ -117,7 +121,8 @@ ${kl23hSekil('tap_adim','Pozisyondan eliptik yayılıma',KL23H_ADIM.tap)}
 <p class="intro">Bu ultrason eşliğindeki karın duvarı alan bloğu, 7.–12. interkostal sinirlerin anterior kutanöz dallarını rektus abdominisi deldikleri yerde hedefler. [[K7 s. 1958]]</p>
 ${kl23hSekil('rektus_resim','Linea albadan rektusun derin yüzüne')}
 <p>Lokal anestezik her iki rektusun derinine bırakıldığında orta hatta eliptik bir blok alanı oluşur. [[K7 s. 1958]] Alanın üst sınırı ksifoid çıkıntı, alt sınırı simfizis pubistir. [[K7 s. 1958]]</p>
-${kl23hSekil('rektus_adim','Ultrasonda tarama ve güvenli giriş açısı',KL23H_ADIM.rektus)}
+${kl23hListe(KL23H_ADIM.rektus)}
+${kl23hSekil('rektus_adim','Yatık giriş açısı ve hidrodiseksiyon')}
 <ul class="kl23h-liste"><li><strong>Tek enjeksiyon tekniği.</strong> Umbilikal herni onarımı gibi yüzeyel orta hat girişimleri için cerrahi anestezi sağlar. [[K7 s. 1958]] Viseral yapılar analjezi alanının dışında kalır. [[K7 s. 1958]]</li>
 <li><strong>Bilateral sürekli blok.</strong> Orta hat laparotomisini izleyen insizyon analjezisinde torakal epidural infüzyona göre daha az invaziv bir seçenektir. [[K7 s. 1958]]</li></ul>
 </section>
