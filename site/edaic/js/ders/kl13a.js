@@ -1,494 +1,382 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+  const f1 = (v) => String(Math.round(v * 10) / 10);
+  const P = (S, d, o = {}) =>
+    `<path d="${d}" style="fill:${S.renk(o.dolgu || 'none')};stroke:${S.renk(o.renk || 'none')};stroke-width:${o.w ?? 1.6};opacity:${o.op ?? 1};stroke-linejoin:round;stroke-linecap:round${o.kesik ? ';stroke-dasharray:5 4' : ''}"/>`;
+  const EL = (S, x, y, rx, ry, o = {}) =>
+    `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" style="fill:${S.renk(o.dolgu || 'none')};stroke:${S.renk(o.renk || 'none')};stroke-width:${o.w ?? 1.4};opacity:${o.op ?? 1}"/>`;
+  const boru = (S, d, renk, w) => P(S, d, { renk, w }) + P(S, d, { renk: renk + '-soft', w: Math.max(1, w - 4) });
+  const nokta = (S, x, y, r, dolgu, renk = 'paper') =>
+    `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" style="fill:${S.renk(dolgu)};stroke:${S.renk(renk)};stroke-width:1.1"/>`;
 
-  /* Ortak kutu ve madde listesi yardımcısı; yüksekliği döndürür */
-  function blok(S, x, y, w, baslik, satirlar, o = {}) {
-    const lh = o.lh || 19;
-    const h = 34 + lh * satirlar.length;
-    let s = S.kutu(x, y, w, h, { dolgu: o.dolgu || 'clin-soft', renk: o.renk || 'clin', r: 10 });
-    s += S.t(x + 12, y + 22, baslik, { c: 'b', renk: o.baslikRenk || 'ink' });
-    satirlar.forEach((satir, j) => {
-      s += S.t(x + 12, y + 44 + lh * j, satir, { c: 'k', renk: o.yaziRenk || 'ink' });
-    });
-    return { s, h };
-  }
-
-  /* ---------- 1) Karaciğer rezervi ve perioperatif dekompansasyon ---------- */
-  const REZ_AD = ['Sessiz rezerv', 'Perioperatif yük', 'Dekompansasyon'];
-  const REZ_METIN = [
-    'Karaciğerin belirgin fonksiyonel rezervi vardır; yaygın hasar gelişene dek klinik belirtiler sıklıkla gizli kalır ve bazı otopsi serilerinde siroz insidansı %5’e kadar ulaşır. [[K7 s. 1367–1368]]',
-    'Karaciğer hastalığı olan hastaların %10’u yaşamlarının son 2 yılı içinde cerrahi işlem geçirir; bu dönemdeki girişimler gizli rezerv kaybını ortaya çıkarabilir. [[K7 s. 1367–1368]]',
-    'Hepatik rezervi azalmış hastalar ameliyathaneye geldiğinde anestezi ve cerrahi işlemin etkileri hepatik dekompansasyonu ve belirgin karaciğer yetmezliğini tetikleyebilir. [[K7 s. 1368]]'
-  ];
-
-  function rezOrtak(S, ak) {
-    const W = S.w, dar = S.dar;
-    const bw = dar ? W - 24 : 186, bh = 40;
-    let s = '';
-    REZ_AD.forEach((ad, k) => {
-      const on = k === ak;
-      const x = dar ? 12 : 12 + k * 215;
-      const y = dar ? 10 + k * 52 : 14;
-      s += S.kutu(x, y, bw, bh, {
-        yazi: `${k + 1}. ${ad}`,
-        dolgu: on ? 'accent-soft' : 'paper',
-        renk: on ? 'accent' : 'line',
-        w: on ? 2.4 : 1.5
-      });
-      if (!dar && k < 2) {
-        s += S.ok([[x + bw + 3, y + bh / 2], [x + bw + 25, y + bh / 2]], { renk: 'muted' });
-      }
-      if (dar && k < 2) {
-        s += S.ok([[W / 2, y + bh + 1], [W / 2, y + bh + 11]], { renk: 'muted' });
-      }
-    });
-    return s;
-  }
-
-  function rezDetay(S, i) {
-    const W = S.w, dar = S.dar, y0 = dar ? 174 : 74, x = 12, w = W - 24;
-    if (i === 0) {
-      let s = S.kutu(x, y0, w, 134, { dolgu: 'paper', renk: 'line' });
-      s += S.t(x + 14, y0 + 24, 'Fonksiyonel rezerv ve geç belirti', { c: 'b' });
-      s += S.kutu(x + 14, y0 + 40, w - 28, 28, { dolgu: 'paper', renk: 'line', r: 6 });
-      s += S.kutu(x + 14, y0 + 40, (w - 28) * 0.85, 28, {
-        dolgu: 'ok-soft', renk: 'ok', r: 6,
-        yazi: dar ? 'Geniş hepatik rezerv' : 'Geniş fonksiyonel rezerv'
-      });
-      s += S.t(x + 14, y0 + 90, '• Belirgin bulgular yaygın hasara dek gizlidir.', { c: 'k' });
-      s += S.t(x + 14, y0 + 112, '• Otopsi serilerinde siroz insidansı %5’e ulaşır.', { c: 'k' });
-      return s;
-    }
-    if (i === 1) {
-      return blok(S, x, y0, w, 'Cerrahi yük ve zamanlama', [
-        '• Hastaların %10’u son 2 yılda cerrahi geçirir.',
-        '• Prevalans ve 4.–5. dekat erkek mortalitesi artıyor.',
-        '• Anestezi ve cerrahi stresi rezervi zorlar.'
-      ], { dolgu: 'warn-soft', renk: 'warn' }).s;
-    }
-    const cw = dar ? w : (w - 16) / 2;
-    let s = blok(S, x, y0, cw, 'Tetikleyici stresörler', [
-      '• Anestezi etkileri',
-      '• Cerrahi işlem yükü',
-      '• Azalmış başlangıç rezervi'
-    ], { dolgu: 'basic-soft', renk: 'basic' }).s;
-    s += blok(S, dar ? x : x + cw + 16, dar ? y0 + 104 : y0, cw, 'Klinik sonuç', [
-      '• Hepatik dekompansasyon',
-      '• Belirgin karaciğer yetmezliği'
-    ], { dolgu: 'crit-soft', renk: 'crit' }).s;
-    return s;
-  }
-
-  VIZ.kl13a_rezerv = (el) => SEKIL.adim(el, {
+  /* ---------- 1) Karaciğer rezervi ve perioperatif dekompansasyon (mekanizma animasyonu) ---------- */
+  VIZ.kl13a_rezerv = (el) => SEKIL.sahne(el, {
     baslik: 'Karaciğer rezervi ve perioperatif dekompansasyon',
-    vb: [640, 230],
-    vbDar: [360, 395],
-    oto: false,
-    ortak: (S, i) => rezOrtak(S, i),
-    adimlar: REZ_AD.map((ad, i) => ({ ad, metin: REZ_METIN[i], ciz: (S) => rezDetay(S, i) }))
+    vb: [640, 310],
+    vbDar: [360, 445],
+    hareket: true,
+    sure: 6,
+    secenek: {
+      id: 'ev',
+      ad: 'Klinik aşama',
+      liste: [
+        { d: 'sessiz', ad: '1. Sessiz rezerv' },
+        { d: 'yuk', ad: '2. Cerrahi yük' },
+        { d: 'dekomp', ad: '3. Dekompansasyon' }
+      ]
+    },
+    param: [{ id: 'rez', ad: 'Fonksiyonel rezerv (şematik)', min: 15, max: 95, adim: 5, deger: 80, birim: '%' }],
+    ciz: (S, t, p) => {
+      const dar = S.dar, r = p.rez / 100, yuk = p.ev === 'yuk' ? 0.35 : p.ev === 'dekomp' ? 0.6 : 0.1;
+      const dekomp = p.ev === 'dekomp' || p.rez - yuk * 100 < 20;
+      const livCol = dekomp ? 'warn' : p.ev === 'yuk' ? 'clin' : 'ok';
+      const sc = dar ? 0.72 : 1, ox = dar ? 14 : 22, oy = dar ? 26 : 36;
+      const T = (x, y) => [ox + x * sc, oy + y * sc];
+      const Td = (d) => d.replace(/(-?\d+(?:\.\d+)?)[ ,]+(-?\d+(?:\.\d+)?)/g, (_, a, b) => f1(ox + +a * sc) + ' ' + f1(oy + +b * sc));
+      let s = '';
+      /* Vena kava inferior + portal ven + hepatik arter */
+      s += boru(S, Td('M224 14 L224 220'), 'basic', 14 * sc);
+      s += boru(S, Td('M20 198 Q92 192 146 144'), 'basic', 12 * sc);
+      s += boru(S, Td('M20 222 Q104 216 154 156'), 'crit', 8 * sc);
+      /* İki loblu karaciğer kesiti + lob içi vasküler dallar */
+      s += P(S, Td('M54 96 C62 34 158 18 242 28 C312 36 334 52 330 78 C326 100 282 118 228 138 C166 162 114 190 74 176 C44 166 48 128 54 96 Z'),
+        { dolgu: livCol + '-soft', renk: livCol, w: 2.2 });
+      s += P(S, Td('M178 30 Q186 84 182 134'), { renk: livCol, w: 1.4, kesik: true });
+      s += P(S, Td('M146 144 Q168 106 220 76 M146 144 Q112 120 92 94 M194 92 L222 58'), { renk: 'basic', w: 2 * sc, op: 0.7 });
+      if (r < 0.55) {
+        [ [110, 96], [150, 74], [210, 68], [268, 66], [122, 134] ].forEach(([nx, ny], idx) => {
+          const [qx, qy] = T(nx, ny);
+          s += EL(S, qx, qy, (10 - idx % 2 * 2) * sc, 7 * sc, { dolgu: 'warn-soft', renk: 'warn', w: 1.1, op: 0.85 });
+        });
+      }
+      /* Kan akışı */
+      const hiz = dekomp ? 0.14 : 0.35;
+      s += S.akis([ T(22, 198), T(94, 190), T(146, 144), T(190, 96) ], t, { renk: 'basic', n: 4, hiz, r: 3.4 * sc });
+      s += S.akis([ T(22, 222), T(106, 214), T(154, 156) ], t, { renk: 'crit', n: 3, hiz, r: 2.8 * sc });
+      s += S.akis([ T(224, 118), T(224, 18) ], t, { renk: 'basic', n: 3, hiz, r: 3.2 * sc });
+      /* Etiketler */
+      s += S.t(...T(12, 18), 'Karaciğer parankimi', { c: 'b k', renk: livCol });
+      s += S.t(...T(242, 18), 'VCI', { c: 'b k', renk: 'basic' });
+      s += S.t(...T(16, 246), 'Portal ven + hepatik arter', { c: 'k', renk: 'muted' });
+      /* Sağ / alt rezerv silindiri ve cerrahi stres eşiği */
+      const rx = dar ? 20 : 386, ry = dar ? 236 : 44, rw = dar ? 320 : 232, rh = 190;
+      s += S.kutu(rx, ry, rw, rh, { dolgu: 'paper', renk: 'line', r: 10 });
+      s += S.t(rx + 14, ry + 24, 'Fonksiyonel rezerv vs cerrahi yük', { c: 'b k' });
+      const bx = rx + 22, by = ry + 42, bw = 42, bh = 118;
+      s += S.kutu(bx, by, bw, bh, { dolgu: 'paper', renk: 'muted', r: 8 });
+      const dolH = Math.max(8, bh * r), yukH = bh * yuk;
+      s += `<rect x="${bx + 2}" y="${f1(by + bh - dolH)}" width="${bw - 4}" height="${f1(dolH)}" rx="5" style="fill:${S.renk(dekomp ? 'crit' : 'ok')};opacity:.8"/>`;
+      const esikY = by + bh - yukH;
+      s += S.cizgi([ [bx - 6, esikY], [bx + bw + 6, esikY] ], { renk: 'warn', w: 2.4, kesik: true });
+      s += S.t(bx + bw + 12, esikY + 5, p.ev === 'sessiz' ? 'Bazal gereksinim' : 'Anestezi + cerrahi yük', { c: 'b k', renk: dekomp ? 'crit' : 'warn' });
+      s += S.t(bx + bw + 12, by + 22, `Kalan rezerv: %${p.rez}`, { c: 'b k' });
+      s += S.t(bx + bw + 12, by + 48, 'Otopsi siroz: %5’e kadar', { c: 'k m' });
+      s += S.t(bx + bw + 12, by + 68, 'Son 2 yılda cerrahi: %10', { c: 'k m' });
+      const durum = dekomp ? 'Dekompansasyon / yetmezlik riski ↑' : 'Klinik bulgu gizli kalabilir';
+      s += S.rozet(rx + rw / 2, ry + rh - 18, durum, {
+        dolgu: dekomp ? 'crit-soft' : 'ok-soft',
+        renk: dekomp ? 'crit' : 'ok',
+        w: rw - 24
+      });
+      return s;
+    },
+    metin: (p) => {
+      const yuk = p.ev === 'yuk' ? 35 : p.ev === 'dekomp' ? 60 : 10;
+      if (p.ev === 'dekomp' || p.rez - yuk < 20) {
+        return 'Azalmış hepatik rezervle gelen hastada anestezi ve cerrahi stres hepatik dekompansasyonu ve belirgin karaciğer yetmezliğini tetikleyebilir. [[K7 s. 1368]]';
+      }
+      if (p.ev === 'yuk') {
+        return 'Karaciğer hastalığı olan hastaların %10’u yaşamlarının son 2 yılı içinde cerrahi geçirir; artan yük gizli rezerv kaybını açığa çıkarabilir. [[K7 s. 1367–1368]]';
+      }
+      return 'Karaciğerin belirgin fonksiyonel rezervi nedeniyle yaygın hasar gelişene dek belirtiler sıklıkla gizlidir; bazı otopsi serilerinde siroz insidansı %5’e ulaşır. [[K7 s. 1367–1368]]';
+    }
   });
 
-  /* ---------- 2) Karaciğer hastalığında koagülasyon dengesi ---------- */
-  const KOAG_SEC = [
-    { d: 'denge', ad: 'Dengelenmiş hemostaz' },
-    { d: 'trombosit', ad: 'Trombosit ve vWF' },
-    { d: 'fibrinoliz', ad: 'Hiperfibrinoliz / TEG' },
-    { d: 'karar', ad: 'INR 3 paradoksu' }
-  ];
-  const KOAG_METIN = {
-    denge: 'Kronik karaciğer hastalığında prokoagülan faktörler azalıp PT ve INR uzarken protein C, antitrombin ve doku faktörü yolu inhibitörü de azalır; bu denge endotel trombomodulini varlığında trombin üretimi ölçülerek doğrulanabilir. [[K7 s. 1368]]',
-    trombosit: 'Yeterli trombin üretimi için işlevsel trombosit gerekir; trombosit >40.000/μL ise ağır sirozda bile koagülasyon normal olabilir ve artmış vWF daha düşük sayılarda bile pıhtılaşmayı destekleyebilir. [[K7 s. 1368]]',
-    fibrinoliz: 'Sirozlu hastalarda tipik olarak hiperfibrinoliz bulunur, ancak tek tek laboratuvar testleri gerçeği yansıtmaz; TEG, ROTEM ve Sonoclot genel koagülasyon durumunu en iyi gösterir. [[K7 s. 1368–1369]]',
-    karar: 'Bazı sirozlu hastalarda INR 3 ve trombosit 40.000/μL iken bile hiperkoagülan durum bulunabilir; koagülopati uygun değerlendirilmeden VTE profilaksisi kesilmemeli veya TDP verilmemelidir. [[K7 s. 1369]]'
-  };
-
-  function koagCiz(S, t, p) {
-    const W = S.w, dar = S.dar, k = p.k;
-    let s = '';
-    if (k === 'denge') {
-      const cw = dar ? W - 24 : 276;
-      const y1 = 16, y2 = dar ? 132 : 16;
-      const x1 = 12, x2 = dar ? 12 : W - cw - 12;
-      s += blok(S, x1, y1, cw, 'Prokoagülan azalması', [
-        '• Faktör sentezi bozulur',
-        '• PT ve INR uzar',
-        '• INR varfarin için tasarlanmıştır'
-      ], { dolgu: 'warn-soft', renk: 'warn' }).s;
-      s += blok(S, x2, y2, cw, 'Antikoagülan azalması', [
-        '• Protein C ve antitrombin ↓',
-        '• Doku faktörü yolu inhibitörü ↓',
-        '• Uzamış PT etkisini dengeleyebilir'
-      ], { dolgu: 'basic-soft', renk: 'basic' }).s;
-      const by = dar ? 250 : 142;
-      s += S.kutu(12, by, W - 24, 54, {
-        dolgu: 'ok-soft', renk: 'ok',
-        yazi: dar ? ['Denge: trombomodulin varlığında', 'trombin üretimiyle doğrulanabilir'] : 'Denge, trombomodulin varlığında trombin üretimi ölçülerek doğrulanabilir'
-      });
-      if (!dar) s += S.cizgi([[cw + 18, 66], [x2 - 6, 66]], { renk: 'accent', w: 3 }) + S.rozet(W / 2, 66, 'Denge', { dolgu: 'accent-soft', renk: 'accent' });
-      return s;
-    }
-    if (k === 'trombosit') {
-      const by = 16;
-      s += blok(S, 12, by, W - 24, 'Trombosit eşiği ve vWF telafisi', [
-        '• Trombosit >40.000/μL → koagülasyon normal olabilir',
-        '• Artmış vWF trombositleri aktive eder',
-        '• Daha düşük sayılarda bile pıhtılaşma sürebilir'
-      ], { dolgu: 'clin-soft', renk: 'clin' }).s;
-      const ky = by + 114;
-      s += blok(S, 12, ky, W - 24, 'Aşırı kanamanın başlıca nedenleri', [
-        '• Trombositopeni · endotel disfonksiyonu',
-        '• Portal HT · böbrek yetmezliği · sepsis',
-        '• Fibrinolitik sistem dengesizliği'
-      ], { dolgu: 'crit-soft', renk: 'crit' }).s;
-      return s;
-    }
-    if (k === 'fibrinoliz') {
-      const cw = dar ? W - 24 : 188, y0 = 16;
-      const testler = [
-        ['TEG', 'Tromboelastografi', 'Küresel koagülasyon'],
-        ['ROTEM', 'Tromboelastometri', 'Anlık küresel profil'],
-        ['Sonoclot', 'Viskoelastik analiz', 'Hasta başı genel durum']
-      ];
-      testler.forEach(([ad, alt, not], j) => {
-        const x = dar ? 12 : 12 + j * 214;
-        const y = dar ? y0 + j * 74 : y0;
-        s += S.kutu(x, y, cw, dar ? 64 : 104, { dolgu: 'accent-soft', renk: 'accent' });
-        s += S.t(x + 12, y + 24, ad, { c: 'b', renk: 'accent' });
-        s += S.t(x + 12, y + 44, alt, { c: 'k' });
-        if (!dar) s += S.t(x + 12, y + 72, not, { c: 'k m' });
-      });
-      const uy = dar ? 250 : 144;
-      s += S.kutu(12, uy, W - 24, 56, {
-        dolgu: 'warn-soft', renk: 'warn',
-        yazi: dar ? ['Sirozda hiperfibrinoliz tipiktir;', 'tekil testler gerçeği yansıtmaz'] : 'Sirozda hiperfibrinoliz tipiktir; tekil laboratuvar testleri gerçeği yansıtmaz'
-      });
-      return s;
-    }
-    s += S.rozet(W / 2, 28, 'INR = 3  ve  Trombosit = 40.000/μL', { dolgu: 'warn-soft', renk: 'warn' });
-    s += S.kutu(12, 54, W - 24, 56, {
-      dolgu: 'crit-soft', renk: 'crit',
-      yazi: dar ? ['Bazı sirozlu hastalarda', 'hiperkoagülan durum olabilir'] : 'Bazı sirozlu hastalarda hiperkoagülan durum ile ilişkili olabilir'
-    });
-    const cw = dar ? W - 24 : (W - 36) / 2, cy = 128;
-    s += blok(S, 12, cy, cw, 'Yapılmaması gerekenler', [
-      '• VTE profilaksisini kesme',
-      '• Körlemesine TDP uygulama'
-    ], { dolgu: 'paper', renk: 'crit', baslikRenk: 'crit' }).s;
-    s += blok(S, dar ? 12 : 24 + cw, dar ? cy + 88 : cy, cw, 'Doğru ilk adım', [
-      '• TEG / ROTEM / Sonoclot ile',
-      '  koagülopatiyi değerlendir'
-    ], { dolgu: 'ok-soft', renk: 'ok', baslikRenk: 'ok' }).s;
-    return s;
-  }
-
+  /* ---------- 2) Karaciğer hastalığında koagülasyon dengesi (terazi + vWF + TEG) ---------- */
   VIZ.kl13a_koag = (el) => SEKIL.sahne(el, {
     baslik: 'Karaciğer hastalığında koagülasyon dengesi ve viskoelastik değerlendirme',
-    vb: [640, 240],
-    vbDar: [360, 325],
-    secenek: { id: 'k', ad: 'Hemostaz bileşeni', liste: KOAG_SEC },
-    ciz: koagCiz,
-    metin: (p) => KOAG_METIN[p.k]
-  });
-
-  /* ---------- 3) Akut viral hepatitin seyri ve kronikleşme ---------- */
-  const VIR_AD = ['Prodrom', 'Sarılık / kolestaz', 'Tam iyileşme', 'Kronik / taşıyıcı'];
-  const VIR_METIN = [
-    'Viral hepatit genellikle 1–2 haftalık hafif prodromal dönemle başlar: yorgunluk, kırıklık, düşük dereceli ateş, bulantı ve kusma görülür; ardından sarılık gelişebilir veya gelişmeyebilir. [[K7 s. 1370]]',
-    'Sarılık tipik olarak 2–12 hafta sürer; HBV ve HCV seyri daha uzun ve karmaşıktır, kolestaz belirgin olabilir ve nadiren fulminan karaciğer yetmezliği (masif nekroz) gelişebilir. [[K7 s. 1370]]',
-    'Serum transaminaz ölçümleriyle doğrulanan tam iyileşme genellikle 4 ay alır; etken viral ajanı belirlemek için serolojik testler gereklidir. [[K7 s. 1370]]',
-    'Kronik aktif hepatit HBV sonrası %3–10, HCV sonrası ≥%50 görülür; HBV taşıyıcılarının %30’a kadarı HBsAg pozitif kalırken, HCV’de ~%0,5–1 asemptomatik taşıyıcılık HCV RNA ile ilişkilidir. [[K7 s. 1370–1371]]'
-  ];
-
-  function virOrtak(S, ak) {
-    const dar = S.dar, bw = dar ? 164 : 145;
-    let s = '';
-    VIR_AD.forEach((ad, k) => {
-      const on = k === ak;
-      const x = dar ? 10 + (k % 2) * 176 : 10 + k * 158;
-      const y = dar ? 8 + Math.floor(k / 2) * 44 : 12;
-      s += S.kutu(x, y, bw, 36, {
-        yazi: `${k + 1}. ${ad}`,
-        dolgu: on ? 'accent-soft' : 'paper',
-        renk: on ? 'accent' : 'line',
-        w: on ? 2.4 : 1.5,
-        yc: 'b k'
+    vb: [640, 325],
+    vbDar: [360, 475],
+    hareket: true,
+    sure: 6,
+    secenek: {
+      id: 'k',
+      ad: 'Hemostaz durumu',
+      liste: [
+        { d: 'normal', ad: 'Normal' },
+        { d: 'denge', ad: 'Siroz: INR 3 · Tr 40.000' },
+        { d: 'vwf', ad: 'vWF telafisi' },
+        { d: 'fibrin', ad: 'Hiperfibrinoliz / kanama' }
+      ]
+    },
+    ciz: (S, t, p) => {
+      const dar = S.dar, k = p.k;
+      const drop = k === 'normal' ? 0 : k === 'denge' ? -14 : k === 'vwf' ? -8 : -16;
+      const tilt = k === 'fibrin' ? 14 : k === 'denge' ? -2 : 0;
+      const leftY = 104 + drop - tilt, rightY = 104 + drop + tilt;
+      let s = '';
+      /* Terazi gövdesi */
+      const cx = dar ? 180 : 184, topY = 44;
+      s += S.t(cx, 22, 'Prokoagülan vs Antikoagülan Denge', { a: 'middle', c: 'b k' });
+      s += P(S, `M${cx} ${topY} L${cx} 174 M${cx - 54} 174 H${cx + 54}`, { renk: 'muted', w: 3 });
+      const lx = cx - 104, rx = cx + 104;
+      s += S.cizgi([ [lx, leftY - 26], [rx, rightY - 26] ], { renk: 'ink', w: 3.2 });
+      s += nokta(S, cx, (leftY + rightY) / 2 - 26, 5, 'accent', 'ink');
+      /* Kefeler */
+      [
+        [lx, leftY, 'Prokoagülanlar', k === 'normal' ? 'Faktörler N' : 'PT / INR ↑', 'warn'],
+        [rx, rightY, 'Antikoagülanlar', k === 'normal' ? 'Prot C · AT · TFPI' : 'Prot C · AT · TFPI ↓', 'basic']
+      ].forEach(([px, py, bas, alt, col]) => {
+        s += S.cizgi([ [px, py - 26], [px - 38, py + 12], [px + 38, py + 12], [px, py - 26] ], { renk: 'muted', w: 1.4 });
+        s += P(S, `M${px - 44} ${py + 12} Q${px} ${py + 28} ${px + 44} ${py + 12} Z`, { dolgu: col + '-soft', renk: col, w: 1.8 });
+        s += S.t(px, py + 44, bas, { a: 'middle', c: 'b k' });
+        s += S.t(px, py + 62, alt, { a: 'middle', c: 'k', renk: col });
       });
-      if (!dar && k < 3) s += S.ok([[x + bw + 1, y + 18], [x + bw + 12, y + 18]], { renk: 'muted' });
-    });
-    return s;
-  }
-
-  function virDetay(S, i) {
-    const W = S.w, dar = S.dar, y0 = dar ? 104 : 66, w = W - 24;
-    if (i === 0) {
-      return blok(S, 12, y0, w, '1–2 haftalık prodrom dönemi', [
-        '• Yorgunluk, kırıklık, hafif ateş, bulantı-kusma',
-        '• Sarılık gelişebilir veya gelişmeyebilir',
-        '• HAV/HEV: fekal–oral · HBV/HCV: perkütan/sıvı',
-        '• HDV: her iki yol; HBV varlığı şarttır'
-      ], { dolgu: 'basic-soft', renk: 'basic' }).s;
-    }
-    if (i === 1) {
-      return blok(S, 12, y0, w, 'Sarılık dönemi (tipik 2–12 hafta)', [
-        '• HBV ve HCV daha karmaşık ve uzun seyreder',
-        '• Kolestaz önemli bir bulgu olabilir',
-        '• Nadiren masif nekroz (fulminan yetmezlik)',
-        '• Diğerleri: EBV, HSV, CMV, koksaki, COVID-19'
-      ], { dolgu: 'warn-soft', renk: 'warn' }).s;
-    }
-    if (i === 2) {
-      return blok(S, 12, y0, w, 'Seroloji ve tam iyileşme (~4 ay)', [
-        '• Etken virüsü saptamak için seroloji gerekir',
-        '• Transaminaz düzelmesi genellikle 4 ay alır',
-        '• Önlem: eldiven, maske, gözlük, iğne kapatmama'
-      ], { dolgu: 'ok-soft', renk: 'ok' }).s;
-    }
-    const cw = dar ? w : (w - 14) / 2;
-    let s = blok(S, 12, y0, cw, 'Hepatit B (HBV)', [
-      '• Kronik aktif hepatit: %3–%10',
-      '• Taşıyıcılarda %30’a dek HBsAg (+)',
-      '• Etkili aşı ve hiperimmün globulin'
-    ], { dolgu: 'clin-soft', renk: 'clin' }).s;
-    s += blok(S, dar ? 12 : 26 + cw, dar ? y0 + 104 : y0, cw, 'Hepatit C (HCV)', [
-      '• Kronik aktif hepatit: ≥%50',
-      '• Taşıyıcılık ~%0,5–%1 (HCV RNA+)',
-      '• Aşı yok; HCC sürveyansı sürer'
-    ], { dolgu: 'crit-soft', renk: 'crit' }).s;
-    return s;
-  }
-
-  VIZ.kl13a_viral = (el) => SEKIL.adim(el, {
-    baslik: 'Akut viral hepatitin seyri ve kronikleşme',
-    vb: [640, 210],
-    vbDar: [360, 325],
-    oto: false,
-    ortak: (S, i) => virOrtak(S, i),
-    adimlar: VIR_AD.map((ad, i) => ({ ad, metin: VIR_METIN[i], ciz: (S) => virDetay(S, i) }))
-  });
-
-  /* ---------- 4) İlaca ve toksine bağlı hepatit mekanizmaları ---------- */
-  const ILAC_SEC = [
-    { d: 'toksik', ad: 'Doğrudan toksik' },
-    { d: 'idiyo', ad: 'İdiyosenkratik' },
-    { d: 'karma', ad: 'Toksik + idiyosenkratik' },
-    { d: 'kolestaz', ad: 'Başlıca kolestatik' }
-  ];
-  const ILAC_METIN = {
-    toksik: 'Doğrudan doza bağımlı hepatotoksinler: alkol (en sık), asetaminofen (≥25 g genellikle ölümcül), salisilatlar, tetrasiklinler, trikloroetilen, vinil klorür, karbon tetraklorür, sarı fosfor ve Amanita/Galerina mantarları. [[K7 s. 1371–1372]]',
-    idiyo: 'Öngörülemeyen idiyosenkratik reaksiyon yapan ajanlar: volatil anestezikler (halotan), fenitoin, sülfonamidler, rifampin ve indometazin; klinik tablo viral hepatiti taklit edebilir. [[K7 s. 1371–1372]]',
-    karma: 'Hem doğrudan toksik hem idiyosenkratik mekanizmayla hepatit oluşturabilen ilaçlar: metildopa, izoniazid, sodyum valproat ve amiodaron. [[K7 s. 1371–1372]]',
-    kolestaz: 'Başlıca kolestatik tipte reaksiyona yol açan ilaçlar: klorpromazin, siklosporin, oral kontraseptifler, anabolik steroidler, eritromisin estolat ve metimazol. [[K7 s. 1371–1372]]'
-  };
-
-  function ilacCiz(S, t, p) {
-    const W = S.w, dar = S.dar, m = p.m;
-    if (m === 'toksik') {
-      const cw = dar ? W - 24 : (W - 36) / 2;
-      let s = blok(S, 12, 14, cw, 'İlaç ve kimyasal toksinler', [
-        '• Alkol · asetaminofen (≥25 g)',
-        '• Salisilatlar · tetrasiklinler',
-        '• Trikloroetilen · vinil klorür',
-        '• Karbon tetraklorür · sarı fosfor',
-        '• Mantarlar (Amanita, Galerina)'
-      ], { dolgu: 'crit-soft', renk: 'crit' }).s;
-      s += blok(S, dar ? 12 : 24 + cw, dar ? 156 : 14, cw, 'Alkolde yağlı infiltrasyon', [
-        '• Yağ asidi oksidasyonu ↓',
-        '• Alım ve esterifikasyon ↑',
-        '• Lipoprotein sentezi/salınımı ↓',
-        '• Sonuç: hepatomegali ve hepatit'
-      ], { dolgu: 'warn-soft', renk: 'warn' }).s;
+      /* Alt sol: Endotel trombomodulin + vWF + trombosit damar kesiti */
+      const vx0 = 16, vx1 = dar ? 344 : 352, vy = 228;
+      s += P(S, `M${vx0} ${vy} H${vx1} V${vy + 52} H${vx0} Z`, { dolgu: 'crit-soft', op: 0.4 });
+      s += S.cizgi([ [vx0, vy], [vx1, vy] ], { renk: 'crit', w: 2.5 });
+      s += S.cizgi([ [vx0, vy + 52], [vx1, vy + 52] ], { renk: 'crit', w: 2.5 });
+      for (let j = 0; j < 6; j++) {
+        const tx = vx0 + 24 + j * 54;
+        s += P(S, `M${tx} ${vy + 52} V${vy + 40}`, { renk: 'basic', w: 2 }) + nokta(S, tx, vy + 39, 3, 'basic');
+      }
+      if (k === 'vwf' || k === 'denge') {
+        for (let j = 0; j < 4; j++) {
+          const wx = vx0 + 40 + j * 76 + Math.sin(t * 2 + j) * 4;
+          s += P(S, `M${wx - 12} ${vy + 22} Q${wx} ${vy + 14} ${wx + 12} ${vy + 22}`, { renk: 'accent', w: 2.4 });
+          s += EL(S, wx, vy + 24, 6, 3.5, { dolgu: 'warn', renk: 'warn', w: 1 });
+        }
+      } else {
+        s += S.akis([ [vx0 + 10, vy + 24], [vx1 - 10, vy + 24] ], t, { renk: 'warn', n: 5, hiz: 0.25, r: 3.5 });
+      }
+      s += S.t(vx0, vy + 72, k === 'vwf' ? 'Artmış vWF düşük trombosit sayısında bile aktivasyon sağlar' : 'Endotel trombomodulini varlığında trombin dengesi', { c: 'k', renk: 'muted' });
+      /* Sağ / alt panel: TEG / ROTEM pıhtı genliği izlemi */
+      const gx = dar ? 16 : 380, gy = dar ? 326 : 36, gw = dar ? 328 : 244, gh = dar ? 132 : 244;
+      s += S.kutu(gx, gy, gw, gh, { dolgu: 'paper', renk: 'line', r: 10 });
+      s += S.t(gx + 12, gy + 22, 'TEG / ROTEM / Sonoclot (şematik)', { c: 'b k' });
+      const midY = gy + gh * 0.56, xStart = gx + 18, xEnd = gx + gw - 18, rLen = k === 'denge' ? 0.14 : k === 'fibrin' ? 0.28 : 0.22;
+      const amp = k === 'denge' ? gh * 0.25 : k === 'fibrin' ? gh * 0.16 : gh * 0.21;
+      const ph = ((t + 4.2) % 6) / 6;
+      const xLim = S.lerp(xStart, xEnd, Math.min(1, ph * 1.15));
+      const ptsTop = [], ptsBot = [], refTop = [], refBot = [];
+      for (let u = 0; u <= 60; u++) {
+        const uu = u / 60, xx = S.lerp(xStart, xEnd, uu);
+        let h = 0;
+        if (uu > rLen) {
+          const z = (uu - rLen) / (1 - rLen);
+          h = amp * (1 - Math.exp(-z * 6));
+          if (k === 'fibrin' && z > 0.35) h *= Math.max(0.18, 1 - (z - 0.35) * 1.25);
+        }
+        refTop.push([xx, midY - h]);
+        refBot.push([xx, midY + h]);
+        if (xx <= xLim) {
+          ptsTop.push([xx, midY - h]);
+          ptsBot.push([xx, midY + h]);
+        }
+      }
+      s += S.cizgi([ [xStart, midY], [xEnd, midY] ], { renk: 'line', w: 1, kesik: true });
+      s += S.cizgi(refTop, { renk: k === 'fibrin' ? 'crit-soft' : 'accent-soft', w: 2 });
+      s += S.cizgi(refBot, { renk: k === 'fibrin' ? 'crit-soft' : 'accent-soft', w: 2 });
+      if (ptsTop.length > 1) {
+        s += S.cizgi(ptsTop, { renk: k === 'fibrin' ? 'crit' : 'accent', w: 2.6 });
+        s += S.cizgi(ptsBot, { renk: k === 'fibrin' ? 'crit' : 'accent', w: 2.6 });
+      }
+      const badge = k === 'denge' ? 'Hiperkoagülan olabilir: önce değerlendir'
+        : k === 'fibrin' ? 'Hiperfibrinoliz: pıhtı yıkımı ↑'
+          : k === 'vwf' ? 'vWF artışı koagülasyonu korur'
+            : 'Küresel hemostaz dengede';
+      s += S.rozet(gx + gw / 2, gy + gh - 20, badge, {
+        dolgu: k === 'fibrin' ? 'crit-soft' : k === 'denge' ? 'warn-soft' : 'ok-soft',
+        renk: k === 'fibrin' ? 'crit' : k === 'denge' ? 'warn' : 'ok',
+        w: gw - 20
+      });
       return s;
+    },
+    metin: (p) => {
+      if (p.k === 'denge') return 'Bazı sirozlu hastalarda INR 3 ve trombosit 40.000/μL iken bile hiperkoagülan durum bulunabilir; değerlendirilmeden VTE profilaksisi kesilmez veya TDP verilmez. [[K7 s. 1368–1369]]';
+      if (p.k === 'vwf') return 'Trombosit >40.000/μL ise ağır sirozda bile koagülasyon normal olabilir; artmış vWF daha düşük sayılarda bile trombosit aktivasyonunu destekleyebilir. [[K7 s. 1368]]';
+      if (p.k === 'fibrin') return 'Sirozda hiperfibrinoliz tipiktir ve pıhtı yıkımı artabilir; tekil testler yerine TEG, ROTEM ve Sonoclot küresel durumu en iyi gösterir. [[K7 s. 1368–1369]]';
+      return 'Kronik karaciğer hastalığında prokoagülanlarla birlikte protein C, antitrombin ve TFPI de azalır; denge endotel trombomodulini varlığında doğrulanabilir. [[K7 s. 1368]]';
     }
-    if (m === 'idiyo') {
-      return blok(S, 12, 14, W - 24, 'İdiyosenkratik hepatit etkenleri', [
-        '• Volatil anestezikler (halotan)',
-        '• Fenitoin · sülfonamidler',
-        '• Rifampin · indometazin',
-        '• Viral hepatite benzer klinik seyir'
-      ], { dolgu: 'basic-soft', renk: 'basic' }).s;
-    }
-    if (m === 'karma') {
-      return blok(S, 12, 14, W - 24, 'Toksik + idiyosenkratik etkenler', [
-        '• Metildopa (kronik aktif hepatit de)',
-        '• İzoniazid (kronik aktif hepatit de)',
-        '• Sodyum valproat · amiodaron'
-      ], { dolgu: 'accent-soft', renk: 'accent' }).s;
-    }
-    return blok(S, 12, 14, W - 24, 'Başlıca kolestatik ilaçlar', [
-      '• Klorpromazin · siklosporin',
-      '• Oral kontraseptif · anabolik steroid',
-      '• Eritromisin estolat · metimazol',
-      '• Bilirubin ve ALP belirgin artabilir'
-    ], { dolgu: 'clin-soft', renk: 'clin' }).s;
-  }
-
-  VIZ.kl13a_ilac = (el) => SEKIL.sahne(el, {
-    baslik: 'İlaca ve toksine bağlı hepatit mekanizmaları',
-    vb: [640, 170],
-    vbDar: [360, 285],
-    secenek: { id: 'm', ad: 'Mekanizma', liste: ILAC_SEC },
-    ciz: ilacCiz,
-    metin: (p) => ILAC_METIN[p.m]
   });
 
-  /* ---------- 5) Akut hepatitte perioperatif karar ve organ koruma ---------- */
-  const PER_AD = ['Zamanlama', 'Laboratuvar', 'Acil hazırlık', 'İntraoperatif'];
+  /* ---------- 3) Akut viral hepatitin seyri ve kronikleşme (zaman grafiği + HBV/HCV oranları) ---------- */
+  const VIR_X = (w, virus) => {
+    if (w < 2) return 0.5 + 4.2 * (w / 2);
+    if (virus === 'hav') {
+      if (w < 6) return 4.7 + 4.3 * Math.sin(((w - 2) / 4) * (Math.PI / 2));
+      if (w <= 16) return Math.max(0.6, 9 - 8.4 * ((w - 6) / 10));
+      return 0.6;
+    }
+    if (w < 7) return 4.7 + 4.5 * Math.sin(((w - 2) / 5) * (Math.PI / 2));
+    const taban = virus === 'hbv' ? 2.4 : 4.2;
+    return taban + (9.2 - taban) * Math.exp(-(w - 7) / 5);
+  };
+  const VIR_BIL = (w, virus) => {
+    if (w < 2) return 0.5;
+    if (virus === 'hav') return w <= 12 ? 0.5 + 6.5 * Math.sin(((w - 2) / 10) * Math.PI) : 0.5;
+    if (w <= 15) return 0.5 + 7.2 * Math.sin(((w - 2) / 13) * Math.PI);
+    return virus === 'hbv' ? 1.0 : 1.6;
+  };
+  VIZ.kl13a_viral = (el) => SEKIL.grafik(el, {
+    baslik: 'Akut viral hepatitin zaman seyri ve kronikleşme oranları',
+    vb: [640, 340],
+    vbDar: [380, 405],
+    x: { min: 0, max: 20, ad: 'Hafta (şematik zaman seyri)', adimlar: [0, 2, 6, 12, 16, 20] },
+    y: { min: 0, max: 11, ad: 'Göreli düzey (şematik)', adimlar: [0, 5, 10] },
+    secenek: {
+      id: 'v',
+      ad: 'Etken virüs',
+      liste: [
+        { d: 'hav', ad: 'HAV / HEV' },
+        { d: 'hbv', ad: 'HBV (%3–10 kronik)' },
+        { d: 'hcv', ad: 'HCV (≥%50 kronik)' }
+      ]
+    },
+    param: [{ id: 'hf', ad: 'Seçili hafta', min: 0, max: 20, adim: 1, deger: 6, birim: 'hf' }],
+    bolgeler: () => [
+      { x1: 0, x2: 2, renk: 'basic-soft', ad: '' },
+      { x1: 2, x2: 12, renk: 'warn-soft', ad: '' }
+    ],
+    dikey: (p) => [
+      { x: 16, ad: '', renk: 'ok' },
+      { x: p.hf, ad: '', renk: 'accent' }
+    ],
+    egriler: [
+      { f: (x, p) => VIR_X(x, p.v), renk: 'crit', w: 3 },
+      { f: (x, p) => VIR_BIL(x, p.v), renk: 'warn', kesik: true, w: 2.5 }
+    ],
+    noktalar: (p) => [
+      { x: p.hf, y: VIR_X(p.hf, p.v), renk: 'crit' },
+      { x: p.hf, y: VIR_BIL(p.hf, p.v), renk: 'warn' }
+    ],
+    ek: (S, p, X, Y) => {
+      const dar = S.dar;
+      const bx = dar ? X(9.0) : X(11.0), ky = Y(10.7), bw = dar ? 170 : 230;
+      let s = S.t(X(1), Y(10.3), dar ? 'Prod.' : 'Prodrom', { a: 'middle', c: 'k m' });
+      s += S.t(X(6.5), Y(10.3), 'Sarılık (2–12 hf)', { a: 'middle', c: 'k m' });
+      s += S.t(X(16) + 5, Y(2.8), dar ? '~4 ay' : '~4 ay iyileşme', { a: 'start', c: 'k b', renk: 'ok' });
+      s += S.t(X(p.hf) + (p.hf > 15 ? -6 : 6), Y(9.4), `${p.hf}. hf`, { a: p.hf > 15 ? 'end' : 'start', c: 'k b', renk: 'accent' });
+      s += S.t(X(3.3), Y(VIR_X(3.3, p.v)) + 16, 'Transaminaz', { c: 'k b', renk: 'crit' });
+      s += S.t(X(9.2), Y(VIR_BIL(9.2, p.v)) - 10, 'Sarılık', { c: 'k b', renk: 'warn' });
+      s += S.kutu(bx, ky, bw, dar ? 62 : 66, { dolgu: 'paper', renk: 'line', r: 8 });
+      s += S.t(bx + 8, ky + 17, dar ? 'Kronik aktif oran' : 'Kronik aktif hepatit oranı', { c: 'b k' });
+      s += S.t(bx + 8, ky + 36, dar ? 'HBV: %3–10 · HBsAg+ ≤%30' : 'HBV: %3–%10 · taşıyıcı ≤%30 HBsAg(+)', { c: 'k', renk: p.v === 'hbv' ? 'clin' : 'muted' });
+      s += S.t(bx + 8, ky + 54, dar ? 'HCV: ≥%50 · taşıyıcı ~%0,5–1' : 'HCV: ≥%50 · taşıyıcı ~%0,5–%1 RNA(+)', { c: 'k', renk: p.v === 'hcv' ? 'crit' : 'muted' });
+      return s;
+    },
+    okuma: (p) => {
+      if (p.v === 'hav') return `${p.hf}. hafta: HAV ve HEV fekal–oral bulaşır; 1–2 haftalık prodrom ve 2–12 haftalık sarılık sonrası tam iyileşme genellikle 4 ayda (~16 hf) tamamlanır. [[K7 s. 1370]]`;
+      if (p.v === 'hbv') return `${p.hf}. hafta: HBV perkütan/sıvıyla bulaşır, seyri daha uzundur; %3–%10 kronik aktif hepatit gelişir, taşıyıcıların %30’a kadarında HBsAg kalıcıdır (aşı ve hiperimmün globulin etkili). [[K7 s. 1370–1371]]`;
+      return `${p.hf}. hafta: HCV sonrası en az %50 kronik aktif hepatit gelişir, ~%0,5–%1 asemptomatik taşıyıcıdır; aşı ve koruyucu profilaksi yoktur, HCC sürveyansı sürer. [[K7 s. 1370–1371]]`;
+    }
+  });
+
+  /* ---------- 4) İlaca ve toksine bağlı hepatit (histolojik resim + noktalı inceleme) ---------- */
+  VIZ.kl13a_ilac = (el) => SEKIL.cizim(el, {
+    baslik: 'İlaca ve toksine bağlı hepatosit hasarı örüntüleri (Tablo 34–2)',
+    giris: 'Şematik karaciğer lobülü kesitinde hasar mekanizmalarını ve sorumlu ajanları görmek için numaralı noktalara dokunun. [[K7 s. 1371–1372]]',
+    gorunumler: [{
+      ad: 'Hepatosit hasar haritası',
+      resim: 'img/klinik/13a-hepatosit-hasar.webp',
+      en: 1024,
+      boy: 687,
+      noktalar: [
+        { x: 235, y: 165, ad: 'Alkol ve yağlı infiltrasyon', metin: 'Kronik alkol alımı yağ asidi oksidasyonunu azaltıp alım ile esterifikasyonu artırarak ve lipoprotein sentez/salınımını düşürerek yağlı infiltrasyon ve hepatomegali yapar; alkolik hepatit olasılıkla en sık biçimdir. [[K7 s. 1371]]' },
+        { x: 760, y: 175, ad: 'Doğrudan doza bağımlı toksik nekroz', metin: 'Doğrudan toksinler: alkol, asetaminofen (≥25 g genellikle ölümcül fulminan hepatotoksisite), salisilatlar, tetrasiklinler, trikloroetilen, vinil klorür, karbon tetraklorür, sarı fosfor ve zehirli mantarlar (Amanita, Galerina). [[K7 s. 1371–1372]]' },
+        { x: 225, y: 515, ad: 'İdiyosenkratik inflamatuvar reaksiyon', metin: 'Öngörülemeyen idiyosenkratik hepatit etkenleri: volatil anestezikler (halotan), fenitoin, sülfonamidler, rifampin ve indometazin; klinik seyir sıklıkla viral hepatiti taklit eder. [[K7 s. 1371–1372]]' },
+        { x: 495, y: 345, ad: 'Karma mekanizma (toksik + idiyosenkratik)', metin: 'Hem doğrudan toksik hem idiyosenkratik mekanizmayla hepatit yapabilen ilaçlar: metildopa, izoniazid, sodyum valproat ve amiodaron. [[K7 s. 1371–1372]]' },
+        { x: 795, y: 535, ad: 'Başlıca kolestatik kanaliküler hasar', metin: 'Başlıca kolestatik tipte reaksiyona yol açan ilaçlar: klorpromazin, siklosporin, oral kontraseptifler, anabolik steroidler, eritromisin estolat ve metimazol. [[K7 s. 1371–1372]]' }
+      ]
+    }]
+  });
+
+  /* ---------- 5) Akut hepatitte perioperatif karar algoritması (eşkenar dörtgen dallanma) ---------- */
+  const PER_AD = ['Cerrahi zamanlama', 'Alkol yoksunluğu', 'Laboratuvar & koagülasyon', 'İntraoperatif koruma'];
   const PER_METIN = [
-    'Artmış perioperatif risk nedeniyle akut hepatitte elektif cerrahi karaciğer testleri normale dönene dek ertelenir; akut alkol yoksunluğunda mortalite %50’ye çıkabildiğinden yalnızca acil cerrahi düşünülür. [[K7 s. 1372]]',
-    'PT karaciğer sentezinin en iyi göstergesidir ve vitamin K sonrası kalıcı uzama (INR ≥1,5) ağır disfonksiyonu gösterir; alkolik hepatitte AST > ALT iken diğer nedenlerde ALT > AST’dir. [[K7 s. 1373]]',
-    'Kusmaya bağlı dehidratasyon, hipokalemi ve metabolik alkaloz ile alkole bağlı hipomagnezemi düzeltilir; alkol yoksunluğunda benzodiazepin + tiamin verilir ancak ensefalopatide koma riski (flumazenil) gözetilir. [[K7 s. 1373–1374]]',
-    'İzofluran ve sevofluran hepatik kan akımını ve O₂ sunumunu koruduğu için tercih edilir; hipotansiyon, aşırı sempatik aktivasyon ve yüksek ortalama hava yolu basıncından kaçınılır. [[K7 s. 1374]]'
+    'Elektif cerrahi karaciğer testleri normale dönene dek ertelenir; hepatitli hasta ensefalopati, koagülopati veya hepatorenal sendrom açısından risk altındadır. [[K7 s. 1366, 1372–1373]]',
+    'Akut alkol yoksunluğunda perioperatif mortalite %50’ye çıkabildiğinden yalnız acil cerrahi düşünülür; yoksunlukta tiamin ve benzodiazepin verilir ancak ensefalopatide koma riski (flumazenil) izlenir. [[K7 s. 1372–1374]]',
+    'PT en iyi sentez göstergesidir ve vitamin K sonrası kalıcı INR ≥1,5 ağır disfonksiyonu gösterir (TDP gerekebilir); alkolik hepatitte AST > ALT, diğer nedenlerde ALT > AST’dir. [[K7 s. 1373]]',
+    'İzofluran ve sevofluran hepatik kan akımını ve O₂ sunumunu korur; hipotansiyon, aşırı sempatik aktivasyon ve yüksek ortalama hava yolu basıncından kaçınılır, koagülopati yoksa rejyonal uygulanabilir. [[K7 s. 1366, 1374]]'
   ];
-
-  function perOrtak(S, ak) {
-    const dar = S.dar, bw = dar ? 164 : 145;
-    let s = '';
-    PER_AD.forEach((ad, k) => {
-      const on = k === ak;
-      const x = dar ? 10 + (k % 2) * 176 : 10 + k * 158;
-      const y = dar ? 8 + Math.floor(k / 2) * 44 : 12;
-      s += S.kutu(x, y, bw, 36, {
-        yazi: `${k + 1}. ${ad}`,
-        dolgu: on ? 'accent-soft' : 'paper',
-        renk: on ? 'accent' : 'line',
-        w: on ? 2.4 : 1.5,
-        yc: 'b k'
-      });
-      if (!dar && k < 3) s += S.ok([[x + bw + 1, y + 18], [x + bw + 12, y + 18]], { renk: 'muted' });
-    });
-    return s;
-  }
-
-  function perDetay(S, i) {
-    const W = S.w, dar = S.dar, y0 = dar ? 104 : 66, w = W - 24, cw = dar ? w : (w - 14) / 2;
-    if (i === 0) {
-      let s = blok(S, 12, y0, cw, 'Elektif cerrahi', [
-        '• Testler normale dek ertele',
-        '• Risk: ensefalopati, koagülopati,',
-        '  hepatorenal sendrom'
-      ], { dolgu: 'warn-soft', renk: 'warn' }).s;
-      s += blok(S, dar ? 12 : 26 + cw, dar ? y0 + 104 : y0, cw, 'Akut alkol yoksunluğu', [
-        '• Perioperatif mortalite %50’ye dek',
-        '• Yalnızca acil cerrahi düşünülür',
-        '• Alkol intoksikasyonu yönetimi bozar'
-      ], { dolgu: 'crit-soft', renk: 'crit' }).s;
-      return s;
-    }
-    if (i === 1) {
-      let s = blok(S, 12, y0, cw, 'Sentez ve enzim örüntüsü', [
-        '• En iyi sentez göstergesi: PT',
-        '• Vit K sonrası INR ≥1,5 → ağır hasar',
-        '• Alkolik: AST > ALT · Diğer: ALT > AST',
-        '• Transaminaz nekrozla orantısız'
-      ], { dolgu: 'clin-soft', renk: 'clin' }).s;
-      s += blok(S, dar ? 12 : 26 + cw, dar ? y0 + 124 : y0, cw, 'Metabolik ve elektrolit', [
-        '• Kusma → hipokalemi + alkaloz',
-        '• Alkol → hipomagnezemi (aritmi)',
-        '• Hipoglisemi seyrek değildir',
-        '• Hipoalbüminemi uzamış/kronikte'
-      ], { dolgu: 'basic-soft', renk: 'basic' }).s;
-      return s;
-    }
-    if (i === 2) {
-      let s = blok(S, 12, y0, cw, 'Alkol: intoksikasyon vs yoksunluk', [
-        '• İntoksikasyon: küntleşme, uygunsuz',
-        '• Yoksunluk: tremor, taşikardi, HT',
-        '• Yoksunlukta benzodiazepin + tiamin',
-        '• Ensefalopatide koma riski (flumazenil)'
-      ], { dolgu: 'warn-soft', renk: 'warn' }).s;
-      s += blok(S, dar ? 12 : 26 + cw, dar ? y0 + 124 : y0, cw, 'Preoperatif düzeltme', [
-        '• İlaç, İV madde, transfüzyon öyküsü',
-        '• Dehidratasyon ve elektrolit düzelt',
-        '• Koagülopati için TDP gerekebilir',
-        '• İleri hastalıkta premedikasyon yok'
-      ], { dolgu: 'ok-soft', renk: 'ok' }).s;
-      return s;
-    }
-    let s = blok(S, 12, y0, cw, 'Ajan seçimi ve duyarlılık', [
-      '• Tercih volatil: izofluran, sevofluran',
-      '• Viral: artmış SSS duyarlılığı',
-      '• Alkol: çapraz tolerans ve KMP',
-      '• Standart İV indüksiyon dozu uygun'
-    ], { dolgu: 'ok-soft', renk: 'ok' }).s;
-    s += blok(S, dar ? 12 : 26 + cw, dar ? y0 + 124 : y0, cw, 'Hepatik kan akımını koru', [
-      '• Hipotansiyondan kaçın',
-      '• Aşırı sempatik aktivasyondan kaçın',
-      '• Yüksek ort. havayolu basıncından kaçın',
-      '• Koagülopati yoksa rejyonal uygun'
-    ], { dolgu: 'crit-soft', renk: 'crit' }).s;
-    return s;
-  }
-
   VIZ.kl13a_periop = (el) => SEKIL.adim(el, {
-    baslik: 'Akut hepatitte perioperatif karar ve organ koruma',
-    vb: [640, 200],
-    vbDar: [360, 355],
+    baslik: 'Akut hepatitte perioperatif karar ve organ koruma algoritması',
+    vb: [640, 368],
+    vbDar: [360, 560],
     oto: false,
-    ortak: (S, i) => perOrtak(S, i),
-    adimlar: PER_AD.map((ad, i) => ({ ad, metin: PER_METIN[i], ciz: (S) => perDetay(S, i) }))
+    ortak: (S, i) => {
+      const dar = S.dar, x = S.w / 2, dw = dar ? 62 : 92, dh = 28;
+      const eskenar = (cx, cy, metin, on) =>
+        `<path d="M${cx} ${cy - dh} l${dw} ${dh} -${dw} ${dh} -${dw} -${dh} Z" style="fill:${S.renk(on ? 'accent-soft' : 'paper')};stroke:${S.renk(on ? 'accent' : 'muted')};stroke-width:${on ? 2.2 : 1.5};stroke-linejoin:round"/>`
+        + S.t(cx, cy - 2, metin, { a: 'middle', c: 'k b', lh: 14 });
+      const kutu = (cx, y, w, h, metin, col, on) =>
+        S.kutu(cx - w / 2, y, w, h, { yazi: metin, yc: 'k b', lh: 14, dolgu: on ? col + '-soft' : 'paper', renk: on ? col : 'line', w: on ? 2.2 : 1.4 });
+      if (dar) {
+        const lx = 88, rx = 272;
+        let s = eskenar(x, 42, ['Cerrahi', 'acil mi?'], true);
+        s += S.ok([ [x - dw, 42], [lx, 42], [lx, 94] ], { renk: i === 0 ? 'warn' : 'muted', w: i === 0 ? 2.6 : 1.5 });
+        s += S.ok([ [x + dw, 42], [rx, 42], [rx, 94] ], { renk: i >= 1 ? 'accent' : 'muted', w: i >= 1 ? 2.6 : 1.5 });
+        s += S.t(lx, 32, 'Hayır', { a: 'middle', c: 'k' }) + S.t(rx, 32, 'Evet (acil)', { a: 'middle', c: 'k b' });
+        s += kutu(lx, 96, 152, 48, ['Elektif ertele', 'HRS / ensefalopati'], 'warn', i === 0);
+        s += eskenar(rx, 122, ['Alkol', 'yoksunluğu?'], i >= 1);
+        s += S.ok([ [rx, 150], [rx, 186] ], { renk: i === 1 ? 'crit' : 'muted', w: i === 1 ? 2.6 : 1.5 });
+        s += S.t(rx + 6, 174, 'Evet', { c: 'k' });
+        s += kutu(rx, 188, 156, 52, ['Mortalite %50’ye dek', 'BZD + tiamin'], 'crit', i === 1);
+        s += S.ok([ [rx - dw, 122], [180, 122], [180, 266], [lx, 266], [lx, 286] ], { renk: i >= 2 ? 'accent' : 'muted', w: i >= 2 ? 2.6 : 1.5 });
+        s += eskenar(lx, 316, ['Vit K →', 'INR ≥1,5?'], i >= 2);
+        s += S.ok([ [lx, 344], [lx, 384] ], { renk: i === 2 ? 'clin' : 'muted', w: i === 2 ? 2.6 : 1.5 });
+        s += S.t(lx + 6, 368, 'Evet', { c: 'k' });
+        s += kutu(lx, 386, 154, 52, ['Ağır hasar · TDP', 'K⁺/Mg²⁺/glukoz düzelt'], 'clin', i === 2);
+        s += S.ok([ [lx + dw, 316], [rx, 316], [rx, 384] ], { renk: i === 3 ? 'ok' : 'muted', w: i === 3 ? 2.6 : 1.5 });
+        s += S.t(214, 308, 'Hayır / hazır', { a: 'middle', c: 'k m' });
+        s += kutu(rx, 386, 156, 52, ['İzofluran / sevofluran', 'KB koru · Paw↑ kaçın'], 'ok', i === 3);
+        s += S.t(14, 466, '• Alkolik: AST > ALT · Diğerleri: ALT > AST', { c: 'k' });
+        s += S.t(14, 488, '• Yüksek/tekrarlı opioid uzar · koagülopati yoksa rejyonal', { c: 'k' });
+        s += S.t(14, 510, '• İleri hastalıkta rutin premedikasyon verilmez', { c: 'k m' });
+        return s;
+      }
+      const lx = 136, rx = 492;
+      let s = eskenar(x, 42, ['Cerrahi', 'acil mi?'], true);
+      s += S.ok([ [x - dw, 42], [lx, 42], [lx, 96] ], { renk: i === 0 ? 'warn' : 'muted', w: i === 0 ? 2.6 : 1.5 });
+      s += S.ok([ [x + dw, 42], [rx, 42], [rx, 86] ], { renk: i >= 1 ? 'accent' : 'muted', w: i >= 1 ? 2.6 : 1.5 });
+      s += S.t(lx + 6, 35, 'Hayır (elektif)', { c: 'k' }) + S.t(rx - 6, 35, 'Evet (acil)', { a: 'end', c: 'k b' });
+      s += kutu(lx, 98, 210, 46, ['Testler normale dek ertele', 'HRS / ensefalopati riski'], 'warn', i === 0);
+      s += eskenar(rx, 118, ['Akut alkol', 'yoksunluğu?'], i >= 1);
+      s += S.ok([ [rx, 146], [rx, 190] ], { renk: i === 1 ? 'crit' : 'muted', w: i === 1 ? 2.6 : 1.5 });
+      s += S.t(rx + 6, 174, 'Evet', { c: 'k' });
+      s += kutu(rx, 192, 236, 48, ['Mortalite %50’ye dek · yalnız acil', 'Benzodiazepin + tiamin (koma riski)'], 'crit', i === 1);
+      s += S.ok([ [rx - dw, 118], [x - 42, 118], [x - 42, 200], [lx + dw, 200] ], { renk: i >= 2 ? 'accent' : 'muted', w: i >= 2 ? 2.6 : 1.5 });
+      s += S.t(x - 10, 110, 'Değerlendir', { c: 'k m' });
+      s += eskenar(lx, 216, ['Vit K sonrası', 'INR ≥1,5?'], i >= 2);
+      s += S.ok([ [lx, 244], [lx, 286] ], { renk: i === 2 ? 'clin' : 'muted', w: i === 2 ? 2.6 : 1.5 });
+      s += S.t(lx + 6, 270, 'Evet', { c: 'k' });
+      s += kutu(lx, 288, 226, 48, ['Ağır disfonksiyon · TDP düşün', 'K⁺/Mg²⁺/glukoz düzelt'], 'clin', i === 2);
+      s += S.ok([ [lx + dw, 224], [312, 224], [312, 312], [rx - 122, 312] ], { renk: i === 3 ? 'ok' : 'muted', w: i === 3 ? 2.6 : 1.5 });
+      s += S.t(290, 246, 'Hayır /', { a: 'middle', c: 'k m' }) + S.t(290, 262, 'düzeltildi', { a: 'middle', c: 'k m' });
+      s += kutu(rx, 288, 244, 48, ['İzofluran / sevofluran seç', 'KB koru · yüksek Paw / sempatikten kaçın'], 'ok', i === 3);
+      return s;
+    },
+    adimlar: PER_AD.map((ad, i) => ({ ad, metin: PER_METIN[i], ciz: () => '' }))
   });
 
-  /* ---------- 6) Kronik hepatit alt tiplerine göre anestezi yaklaşımı ---------- */
-  const KRO_SEC = [
-    { d: 'persistan', ad: 'Kronik persistan' },
-    { d: 'lobuler', ad: 'Kronik lobüler' },
-    { d: 'aktif', ad: 'Kronik aktif' },
-    { d: 'otoimmun', ad: 'Otoimmün aktif' }
-  ];
-  const KRO_METIN = {
-    persistan: 'Kronik hepatit >6 ay süren aminotransferaz yüksekliğiyle tanımlanır; kronik persistan hepatitli hastalar akut hepatitli hastalara benzer biçimde yönetilmelidir. [[K7 s. 1374–1375]]',
-    lobuler: 'Kronik lobüler hepatit biyopside tanımlanan üç kronik hepatit sendromundan biridir; bu hastaların anestezi yönetimi de akut hepatitteki gibidir. [[K7 s. 1374–1375]]',
-    aktif: 'Kronik aktif hepatitte normal hücresel mimari yıkılır ve biyopside piecemeal nekroz görülür; %20–50 olguda siroz mevcuttur veya gelişir, bu yüzden hastada siroz bulunduğu varsayılarak yönetilir. [[K7 s. 1374–1375]]',
-    otoimmun: 'HBV/HCV dışı otoimmün kronik aktif hepatit genellikle azatioprinli/azatioprinsiz uzun süreli kortikosteroidle tedavi edilir; diyabet veya tiroidit gibi eşlik eden otoimmün sorunlar araştırılır. [[K7 s. 1375]]'
-  };
-
-  function kroCiz(S, t, p) {
-    const W = S.w, dar = S.dar, tip = p.tip;
-    let s = S.kutu(12, 12, W - 24, 42, {
-      dolgu: 'paper', renk: 'line',
-      yazi: dar ? '>6 ay aminotransferaz ↑ · zayıf korelasyon' : '>6 ay süren inflamasyon · aminotransferaz şiddetle zayıf korelasyon gösterir'
-    });
-    const y0 = 70;
-    if (tip === 'persistan' || tip === 'lobuler') {
-      const baslik = tip === 'persistan' ? 'Kronik persistan hepatit' : 'Kronik lobüler hepatit';
-      s += blok(S, 12, y0, W - 24, baslik, [
-        '• Biyopsi temelli 3 sendromdan biri',
-        '• Yönetim: akut hepatit ilkeleriyle aynı',
-        '• Hepatik kan akımını koruyan volatiller'
-      ], { dolgu: 'ok-soft', renk: 'ok' }).s;
-      return s;
-    }
-    if (tip === 'aktif') {
-      const cw = dar ? W - 24 : (W - 36) / 2;
-      s += blok(S, 12, y0, cw, 'Patoloji ve etiyoloji', [
-        '• Mimari yıkımı + piecemeal nekroz',
-        '• En sık: HBV veya HCV sekeli',
-        '• Metildopa, izoniazid, nitrofurantoin',
-        '• Yorgunluk, sarılık, artrit, serozit'
-      ], { dolgu: 'warn-soft', renk: 'warn' }).s;
-      s += blok(S, dar ? 12 : 24 + cw, dar ? y0 + 116 : y0, cw, 'Anestezi yönetimi', [
-        '• %20–%50 olguda siroz vardır/gelişir',
-        '• Siroz mevcutmuş gibi yönetilir',
-        '• Bakınız: Ders 13b (Siroz)'
-      ], { dolgu: 'crit-soft', renk: 'crit' }).s;
-      return s;
-    }
-    s += blok(S, 12, y0, W - 24, 'Otoimmün kronik aktif hepatit', [
-      '• İmmünolojik etkenler ve genetik yatkınlık',
-      '• Tedavi: kortikosteroid ± azatioprin',
-      '• Eşlikçiler: diyabet ve tiroidit',
-      '• Siroz varmış gibi yaklaşım uygulanır'
-    ], { dolgu: 'accent-soft', renk: 'accent' }).s;
-    return s;
-  }
-
-  VIZ.kl13a_kronik = (el) => SEKIL.sahne(el, {
-    baslik: 'Kronik hepatit alt tiplerine göre anestezi yaklaşımı',
-    vb: [640, 195],
-    vbDar: [360, 310],
-    secenek: { id: 'tip', ad: 'Kronik hepatit alt tipi', liste: KRO_SEC },
-    ciz: kroCiz,
-    metin: (p) => KRO_METIN[p.tip]
+  /* ---------- 6) Kronik hepatit alt tipleri (biyopsi histoloji resmi + noktalı inceleme) ---------- */
+  VIZ.kl13a_kronik = (el) => SEKIL.cizim(el, {
+    baslik: 'Kronik hepatit alt tiplerinde karaciğer biyopsisi ve siroza ilerleme',
+    giris: 'Üç biyopsi örüntüsünü ve anestezi yönetimine etkisini görmek için numaralı noktalara dokunun. [[K7 s. 1374–1375]]',
+    gorunumler: [{
+      ad: 'Biyopsi spektrumu',
+      resim: 'img/klinik/13a-kronik-biyopsi.webp',
+      en: 1024,
+      boy: 572,
+      noktalar: [
+        { x: 175, y: 286, ad: 'Kronik persistan ve lobüler hepatit', metin: 'Biyopsiye göre ayrılan üç sendromdan ikisidir (kronik persistan, kronik lobüler); bu hastalar akut hepatitli hastalara benzer biçimde yönetilir. [[K7 s. 1374–1375]]' },
+        { x: 105, y: 185, ad: '6 aydan uzun aminotransferaz yüksekliği', metin: 'Kronik hepatit 6 aydan uzun süren aminotransferaz yüksekliğiyle tanımlanır; enzim artışı yalnızca hafif olabilir ve hastalığın şiddetiyle çoğunlukla zayıf korelasyon gösterir. [[K7 s. 1366, 1374–1375]]' },
+        { x: 512, y: 270, ad: 'Kronik aktif hepatit ve piecemeal nekroz', metin: 'Normal hücresel mimari yıkılır ve biyopside piecemeal nekroz izlenir; en sık HBV veya HCV sekelidir, ayrıca metildopa, izoniazid ve nitrofurantoin ile de gelişebilir. [[K7 s. 1374–1375]]' },
+        { x: 445, y: 175, ad: 'Otoimmün kronik aktif hepatit', metin: 'Kronik HBV/HCV enfeksiyonu olmayan hastalar genellikle immünosüpresanlara iyi yanıt verir; azatioprinli veya azatioprinsiz uzun süreli kortikosteroid kullanılır. Diyabet, tiroidit gibi otoimmün sorunlar ve uzun süreli steroid etkileri de gündeme gelebilir; artrit ve serozit sık ekstrahepatik bulgulardır. [[K7 s. 1375]]' },
+        { x: 848, y: 245, ad: 'Siroza ilerleme (%20–%50)', metin: 'Kronik aktif hepatitli hastaların %20–%50’sinde siroz başlangıçta mevcuttur ya da zaman içinde gelişir; bu nedenle hastada siroz zaten varmış gibi yönetilir. [[K7 s. 1375]]' }
+      ]
+    }]
   });
 })();

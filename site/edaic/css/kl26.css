@@ -5,7 +5,7 @@
 }
 .kl26-sekil { margin-inline: 0; min-width: 0; }
 .kl26-sekil .seg { flex-wrap: wrap; }
-.kl26-sekil .sk-svgw { max-width: 35rem; margin-inline: auto; }
+.kl26-sekil .sk-svgw { min-width: 0; }
 .kl26-sekil dd { margin: .25rem 0 1rem; }
 @media (max-width: 560px) {
   .kl26-sekil .sk-svg .sk-t { font-size: 15px; }

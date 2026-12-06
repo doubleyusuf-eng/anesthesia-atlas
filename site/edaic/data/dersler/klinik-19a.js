@@ -3,11 +3,11 @@
 
   VERI.sorular = VERI.sorular || {};
 
-  function sekil(id, baslik, ekstra) {
+  function sekil(id, baslik, ekstra, foot) {
     const ic = Array.isArray(ekstra)
       ? `<p class="viz-alt-metin">${baslik}:</p><ul>${ekstra.map((m) => `<li>${m}</li>`).join('')}</ul>`
       : `<p class="viz-alt-metin">${ekstra || baslik}</p>`;
-    return `<div class="viz"><div class="viz-baslik">${baslik}</div><div data-viz="${id}">${ic}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+    return `<div class="viz"><div class="viz-baslik">${baslik}</div><div data-viz="${id}">${ic}</div><p class="viz-cap" aria-live="polite"></p>${foot ? `<p class="viz-foot">${foot}</p>` : ''}</div>`;
   }
 
   SAYFALAR['dersler/klinik/19a'] = {
@@ -72,11 +72,11 @@
     </tbody>
   </table>
 
-  ${sekil('kl19a_solunum_kardiyo', 'Yenidoğan ve bebekte solunum mekaniği ile hız bağımlı kalp debisi', [
-    'Küçük ve az alveol + yumuşak göğüs duvarı → düşük FRC; VO2 6–8 mL/kg/dk olduğundan apnede hızla hipoksemi ve atelektazi gelişir.',
-    'Olgunlaşmamış ventrikül atım hacmini sınırlar → kalp debisi kalp hızına bağımlıdır; hipovolemi taşikardisiz hipotansiyon yapabilir.',
-    'Son 2–4 haftadaki viral enfeksiyon perioperatif hırıltı, laringospazm, hipoksemi ve atelektazi riskini artırır; ekstübasyon tam uyanık veya derin planda yapılmalıdır.'
-  ])}
+  ${sekil('kl19a_solunum_kardiyo', 'Yenidoğan ve bebekte solunum mekaniği, kalp debisi ve ekstübasyon riski', [
+    'Düşük FRC + 6–8 mL/kg/dk VO₂ apnede hızlı hipoksemi yapar; 1 mm ödem küçük trakeayı daraltır [[K7 s. 1670, 1673]].',
+    'Sabit atım hacmi nedeniyle kalp debisi KAH’a bağımlıdır; hipovolemi taşikardisiz hipotansiyon yapabilir [[K7 s. 1675–1676]].',
+    'Son 2–4 haftadaki viral ÜSYE riski artırır; ekstübasyon tam uyanık ya da derin planda yapılır [[K7 s. 1671–1672]].'
+  ], 'Şematik kesitler ve animasyon; yaşamsal ve metabolik değerler K7 Tablo 42–1/42–2 ve metinden alınmıştır [[K7 s. 1670–1676]].')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl19a-termo">
@@ -119,11 +119,10 @@
     </tbody>
   </table>
 
-  ${sekil('kl19a_termo_renal', 'Yenidoğan ısı kaybı, kahverengi yağ termogenezi, böbrek ve glukoz dengesi', [
-    'Geniş yüzey alanı + ince deri → ısı kaybı; hafif hipotermi bile PVR artışı, aritmi, solunum depresyonu ve gecikmiş uyanma yapar.',
-    'Kahverengi yağ (titremesiz termogenez) prematüre ve hasta yenidoğanda yetersizdir ve volatil ajanlarla inhibe edilir.',
-    'Böbrek işlevi 6 ay–2 yaşta olgunlaşır; mikrodamla büret/programlı pompa ve düşük ölü boşluklu yıkama sıvı taşmasını önler.'
-  ])}
+  ${sekil('kl19a_termo_renal', 'Pediatrik ısı koruma donanımı, mikrodamla büret ve düşük ölü boşluklu hat', [
+    'Geniş yüzey alanı/kg + ince deri hızla ısı kaybına yol açar; hafif hipotermi PVR artışı, aritmi ve gecikmiş uyanma yapar [[K7 s. 1671, 1676–1677]].',
+    'Böbrek 6 ay–2 yaşta olgunlaşır; hata payı dar olduğundan mikrodamla büret/programlı pompa ve düşük ölü boşluklu hat kullanılır [[K7 s. 1672, 1677]].'
+  ], 'Şematik ekipman illüstrasyonu; ısı ve sıvı/glukoz ilkeleri K7 metninden alınmıştır [[K7 s. 1670–1677]].')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl19a-farmako">
@@ -183,11 +182,10 @@
 
   <p class="atlas-not"><strong>Atlas notu:</strong> Kitap Tablo 42–3'te aminofilinin terapötik düzeyini <code>10–20 mg/mL</code> yazar; doğrusu <code>10–20 mcg/mL</code>'dir [[K7 s. 1678]].</p>
 
-  ${sekil('kl19a_inh_iv', 'Pediatrik farmakokinetik farklar: inhalasyon ve intravenöz ajanlar', [
-    'Toplam su (%70–75) Vd’yi artırır; düşük kas/yağ lipofilik ilaç reddini geciktirir; azalmış protein bağlanması serbest bupivakaini yükseltir.',
-    'Yüksek dakika ventilasyonu/FRC ve düşük kan/gaz katsayısı FA/FI’yi hızlandırır; sevofluranda yenidoğan–bebek arası MAC artışı yoktur ve tercih edilen indüksiyon ajanıdır.',
-    'YBÜ’de uzun süreli propofol sedasyonu PRIS riski nedeniyle önerilmez; yenidoğan tiyopental dozu (3–4 mg/kg) bebeklerden (5–6 mg/kg) düşüktür.'
-  ])}
+  ${sekil('kl19a_inh_iv', 'Yaşa göre yaklaşık pediatrik MAC değerleri (Tablo 42–4) ve PK farklar', [
+    'Sevofluran yenidoğan ile bebek arasında MAC artışı göstermeyen tek ajandır ve indüksiyonda seçilir [[K7 s. 1671, 1684–1685]].',
+    '%70–75 toplam su Vd’yi büyütür; düşük protein bağlanması serbest bupivakain toksisitesini artırır, YBÜ uzun propofolde PRIS riski vardır [[K7 s. 1683, 1685]].'
+  ], 'MAC değerleri K7 Tablo 42–4 orta noktalarından çizilmiştir; aralıklar okuma kutusunda verilir [[K7 s. 1684]].')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl19a-kas">
@@ -222,10 +220,9 @@
 
   <p class="atlas-not"><strong>Atlas notu:</strong> Kitap (s. 1672) müsküler distrofiye bağlı skolyozlu hastaların "malign hipertansiyona" yatkın olduğunu yazar; bu bir baskı hatasıdır, doğrusu malign hipertermidir [[K7 s. 1672]].</p>
 
-  ${sekil('kl19a_kasgevsetici', 'Pediatrik kas gevşeticiler: süksinilkolin kısıtlamaları ve rokuronyum seçimi', [
-    'Tüm kas gevşeticilerin başlangıcı kısa dolaşım süresiyle %50’ye dek hızlanır; bebekte süksinilkolin dozu 2–3 mg/kg (Vd büyük) şeklindedir.',
-    'Rutin elektif çocuk entübasyonunda süksinilkolin kullanılmaz (hiperkalemik arrest; sinüs arresti için önce en az 0,1 mg atropin); genel kabul gören endikasyonlar dolu mide RSI ve PBV’ye yanıtsız laringospazmdır.',
-    'Rokuronyum (0,6 rutin; 0,9–1,2 RSI; 1,0–1,5 IM) ve yenidoğanda non-hepatik atrakuryum/sisatrakuryum öne çıkar; sugammadeks tercih edilen geri döndürücüdür.'
+  ${sekil('kl19a_kasgevsetici', 'Pediatrik kas gevşetici seçimi ve süksinilkolin güvenlik algoritması', [
+    'Kısa dolaşım süresiyle başlangıç %50’ye dek hızlıdır; rutin elektif çocuk entübasyonunda süksinilkolinden kaçınılır [[K7 s. 1686–1688]].',
+    'Acil dolu mide RSI/dirençli laringospazmda ≥0,1 mg ön atropin sonrası süksinilkolin; rutin entübasyonda rokuronyum (yenidoğanda atrakuryum/sisatrakuryum) seçilir [[K7 s. 1687–1688]].'
   ])}
 </section>
 

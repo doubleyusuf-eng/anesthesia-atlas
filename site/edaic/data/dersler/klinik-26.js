@@ -85,8 +85,8 @@ const KL26_OKUMA = {
     ['Absorban ve devre','Cihazın hazırlığına CO₂ absorbanı ile halka sistemin veya diğer solunum devresinin hortumlarının değiştirilmesi de dahildir. [[K7 s. 2307]] Genel anestezi uygulanan yerde dantrolen stoğu yeterli olmalıdır. [[K7 s. 2307]]']
   ]
 };
-function kl26Sekil(id, baslik, metin) {
-  return `<figure class="viz kl26-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl26_${id}"><dl>${KL26_OKUMA[id].map(([ad, bilgi]) => `<dt>${ad}</dt><dd>${bilgi}</dd>`).join('')}</dl></div><figcaption class="viz-cap">${metin}</figcaption></figure>`;
+function kl26Sekil(id, baslik, metin, foot) {
+  return `<figure class="viz kl26-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl26_${id}"><dl>${KL26_OKUMA[id].map(([ad, bilgi]) => `<dt>${ad}</dt><dd>${bilgi}</dd>`).join('')}</dl></div><figcaption class="viz-cap">${metin}</figcaption>${foot ? `<p class="viz-foot">${foot}</p>` : ''}</figure>`;
 }
 
 SAYFALAR['dersler/klinik/26'] = {
@@ -96,7 +96,7 @@ SAYFALAR['dersler/klinik/26'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${KL26_NAV.map(([id, ad]) => `<button type="button" data-scroll="kl26-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl26-isi"><h2>İlk saatte ısı nereye gider?</h2>
 <p class="intro">Aktif ısıtma uygulanmayan genel anestezide çekirdek sıcaklık ilk saatte genellikle 1–2 °C düşer, izleyen 3–4 saatte daha yavaş azalır ve sonunda sabitlenir. [[K7 s. 2291]]</p>
-${kl26Sekil('isi','Sıcaklık eğrisinde bir evre seçin','Eğrinin eğimi, ısının dokular arasında yer değiştirmesinden çevreye kaybına geçişi gösterir. [[K7 s. 2293–2294]]')}
+${kl26Sekil('isi','Genel anestezide çekirdek sıcaklık seyri (Şekil 52–1)','Eğrinin eğimi, ısının dokular arasında yer değiştirmesinden çevreye kaybına geçişi gösterir. [[K7 s. 2293–2294]]','Isıtmasız eğri K7 Şekil 52–1 verisidir (0 sa 37 °C → 1 sa 35 °C → 4 sa 34 °C); ön ısıtma ve aktif ısıtma eğrileri şematiktir [[K7 s. 2293–2295]].')}
 <p>Çekirdek sıcaklık olağan koşullarda santral venöz kan sıcaklığına eşittir. [[K7 s. 2293]] Ekstrakorporeal perfüzyon sırasında ve sonrasında olduğu gibi sıcaklığın hızla değiştiği dönemlerde bu iki değer ayrılabilir. [[K7 s. 2293]]</p>
 <p>Kitabın örnek eğrisinde başlangıçta 37 °C olan sıcaklık ilk saatte 35 °C’ye, dördüncü saatte 34 °C’ye iner ve yedinci saate kadar bu düzeyde kalır. [[K7 s. 2294]]</p><ol><li><b>Yeniden dağılım.</b> Genel, spinal veya epidural anestezinin yol açtığı vazodilatasyonla ısı, göğüs ve karın gibi sıcak bölgelerden daha soğuk kol ve bacaklara geçer. [[K7 s. 2293]] Bu evrede çevreye gerçek ısı kaybının katkısı küçüktür. [[K7 s. 2293]]</li>
 <li><b>Çevreye kayıp.</b> İkinci evrede düşüşü sürdüren başlıca etken hastanın çevreye sürekli ısı vermesidir. [[K7 s. 2293]]</li>
@@ -125,7 +125,7 @@ ${kl26Sekil('isitma','Basınçlı sıcak havayla ısıtma','Basınçlı sıcak h
 
 <section class="wrap blk ders-sec" id="kl26-kas"><h2>Malign hipertermide kas neden ısı üretir?</h2>
 <p class="intro">Malign hipertermi (MH), duyarlı iskelet kasında hücre içi kalsiyumun kontrolsüz artışıyla seyreden kalıtsal bir hipermetabolizma hastalığıdır. [[K7 s. 2296–2297]]</p>
-${kl26Sekil('kas','Tetiklenmeden hipermetabolizmaya','Sarkoplazmik retikulumdan kalsiyum salınması sürekli kasılma ve yüksek enerji tüketimiyle sonuçlanır. [[K7 s. 2297]]')}
+${kl26Sekil('kas','İskelet kasında RyR1 kanalı, kasılma ve hipermetabolizma','Sarkoplazmik retikulumdan kalsiyum salınması sürekli kasılma ve yüksek enerji tüketimiyle sonuçlanır. [[K7 s. 2297]]','Şematik hücresel model; RyR1 mekanizması ve ATPaz/O₂/CO₂ artışı kitaptan alınmıştır [[K7 s. 2297–2298, 2301]].')}
 <p>Riyanodin reseptörü RyR1, kas depolarizasyonunda rol alan ve sarkoplazmik retikulumdan kalsiyum salan bir kanaldır. [[K7 s. 2298]] Kanalı kodlayan gen 19. kromozomdadır ve yatkın ailelerin çoğunda bilinen RyR1 mutasyonlarından biri bulunur. [[K7 s. 2298]] Farklı mutasyonlar aileler arasındaki karmaşık kalıtım örüntüsüne katkıda bulunur. [[K7 s. 2298]]</p>
 <p>Kalsiyum aniden serbestleştiğinde troponin üzerindeki inhibisyon kalkar ve kasılma sürer. [[K7 s. 2297]] Adenozin trifosfataz (ATPaz) etkinliği belirgin artar, kas daha çok oksijen tüketip daha fazla CO₂ üretir ve ağır laktik asidoz ile hipertermi gelişebilir. [[K7 s. 2297]]</p>
 <h3>Kimde, hangi maruziyetten sonra?</h3>
@@ -140,7 +140,7 @@ ${kl26Sekil('kas','Tetiklenmeden hipermetabolizmaya','Sarkoplazmik retikulumdan 
 
 <section class="wrap blk ders-sec" id="kl26-bulgu"><h2>Monitördeki değişiklikten kas hasarına</h2>
 <p class="intro">Anestezi sırasında açıklanamayan hiperkarbi, taşikardi, rijidite veya sıcaklık artışı erken uyarı verebilir, bu bulgulardan en az ikisinin birlikteliği MH olasılığını belirgin artırır. [[K7 s. 2298]]</p>
-${kl26Sekil('bulgu','Bulguyu kaynağına bağlayın','CO₂ üretiminin, sempatik etkinliğin ve kas hasarının izleri farklı ölçümlerde görülür. [[K7 s. 2298–2299]]')}
+${kl26Sekil('bulgu','MH atağında kapnografi, hemodinami, sıcaklık ve kas yıkımı','CO₂ üretiminin, sempatik etkinliğin ve kas hasarının izleri farklı ölçümlerde görülür. [[K7 s. 2298–2299]]','Dalga biçimleri şematiktir; ETCO₂ 2–3× artışı, +1 °C/5 dk ve CK >20.000 IU/L (12–18 sa) kitaptan alınmıştır [[K7 s. 2298–2299]].')}
 <ul><li><b>Ventilasyon ve metabolizma.</b> Ventilasyon ayarı değişmeden soluk sonu CO₂’nin beklenmedik biçimde iki ya da üç katına çıkması erken ve duyarlı bir işarettir. [[K7 s. 2299]] Spontan soluyan hastada CO₂ üretimindeki artış takipneye yol açar. [[K7 s. 2298]] Oksijen tüketimi artarken karışık venöz oksijen basıncı düşer, metabolik asidoz, siyanoz ve deride beneklenme görülebilir. [[K7 s. 2298]]</li>
 <li><b>Dolaşım.</b> Sempatik aşırı etkinlik taşikardi, taşiaritmi, hipertansiyon ve benekli siyanoza yol açar. [[K7 s. 2298]] Başlangıçtaki hipertansiyonu hızla hipotansiyon ve kalp işlevinde baskılanma izleyebilir. [[K7 s. 2298]]</li>
 <li><b>Kas ve sıcaklık.</b> Masseter spazmı veya yaygın rijidite görülebilir, ancak yaygın rijidite her zaman bulunmaz. [[K7 s. 2298–2299]] Ateş ve terleme gelişebilir, hipertermi erken bir bulgu olabilir ve geliştiğinde çekirdek sıcaklık her 5 dakikada 1 °C kadar yükselebilir. [[K7 s. 2298–2299]]</li>
@@ -201,7 +201,7 @@ ${kl26Sekil('ayrim','Aynı bulgudan ayırıcı ipucuna','CO₂ artışının ba�
 
 <section class="wrap blk ders-sec" id="kl26-hazirlik"><h2>Yatkın hastada anestezi planı ve taburculuk</h2>
 <p class="intro">Tetikleyicisiz anestezi uygulanan yatkın hastaya profilaktik intravenöz dantrolen verilmesi uygun değildir, ancak genel anestezi verilen her yerde yeterli dantrolen hazır bulunmalıdır. [[K7 s. 2307]]</p>
-${kl26Sekil('hazirlik','Anestezi cihazını hazırlayın','Volatil ajan kalıntısını azaltmak için vaporizatör, taze gaz yolu, absorban ve solunum devresi birlikte ele alınır. [[K7 s. 2307]]')}
+${kl26Sekil('hazirlik','Tetikleyicisiz anestezi için cihaz hazırlığı ve dantrolen stoğu','Volatil ajan kalıntısını azaltmak için vaporizatör, taze gaz yolu, absorban ve solunum devresi birlikte ele alınır. [[K7 s. 2307]]','Şematik ekipman illüstrasyonu; hazırlık ölçütleri K7 metninden alınmıştır [[K7 s. 2307]].')}
 <ul><li><b>İlaç seçimi.</b> Propofol, etomidat, benzodiazepinler, ketamin, tiyopental ve metoheksital kullanılabilir. [[K7 s. 2307]] Opiyatlar, droperidol, azot protoksit, nondepolarizan kas gevşeticiler ve tüm lokal anestezikler de güvenli kabul edilir. [[K7 s. 2307]]</li>
 <li><b>Cihazı arındırma.</b> Kitabın aktardığı uzlaşıya göre vaporizatörler çıkarılır veya kapalı konumda sabitlenir, cihaz en az 5 dakika boyunca 10 L/dk hava ya da oksijenle yıkanır. [[K7 s. 2307]] Bu işlemle volatil ajan konsantrasyonunun milyonda birin altına düşmesi beklenir. [[K7 s. 2307]]</li>
 <li><b>Devre ve üretici talimatı.</b> CO₂ absorbanı ile halka sistemin ya da kullanılan diğer devrenin hortumları değiştirilir. [[K7 s. 2307]] Modern cihazların tasarımları ve gereken hazırlık farklı olduğundan kullanılan modele özgü üretici önerileri incelenmelidir. [[K7 s. 2307]]</li>
