@@ -49,7 +49,7 @@ SAYFALAR['dersler/klinik/03a'] = {
 
 <section class="wrap blk ders-sec" id="kl03a-ana"><h2>Bölüm 3’ün ana kavramları</h2>
 <p class="intro">Bölümün ana kavramları, her kalp hastalığında korunacak ve kaçınılacak hemodinamik değişkenleri özetler; ayrıntılar bölümün sonraki derslerindedir. [[K7 s. 702–704]]</p>
-${kl03aSekil('hedefler', 'Hastalığa göre hemodinamik hedefler', 'Bir hastalık seçin: korunacak değişkenler yeşil, kaçınılacak değişimler kırmızı okla gösterilir. [[K7 s. 702–704]]', 'Şematik özet; okların büyüklüğü nicel değildir.')}
+${kl03aSekil('hedefler', 'Hastalığa göre hemodinamik hedefler', 'Bir hastalık seçin: her değişkenin göstergesinde korunacak aralık yeşil, kaçınılacak azalma ya da artış kırmızı okla gösterilir. [[K7 s. 702–704]]', 'Şematik özet; göstergeler yönü gösterir, nicel değildir.')}
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Durum</th><th>Ana nokta</th></tr></thead><tbody>
 <tr><td>Hipertansiyon (<a href="#/dersler/klinik/03b">03b</a>)</td><td>Kan basıncı denetimi ne olursa olsun indüksiyonda abartılı hipotansiyon, entübasyonda abartılı hipertansiyon görülebilir. [[K7 s. 702]]</td></tr>
 <tr><td>İskemik kalp hastalığı (<a href="#/dersler/klinik/03c">03c</a>, <a href="#/dersler/klinik/03d">03d</a>)</td><td>Yaygın koroner hastalık, geçirilmiş MI ya da ventrikül işlev bozukluğu kardiyovasküler komplikasyon riski taşır. [[K7 s. 702]] Antianginal ilaçların, özellikle β-blokerlerin ani kesilmesi iskemi ataklarında rebound artışa yol açabilir. [[K7 s. 702]] Öncelik miyokard gereksinim–sunum dengesidir: otonom kalp hızı ve kan basıncı artışları daha derin anestezi, adrenerjik blokaj, vazodilatör ya da bunların birleşimiyle denetlenir. [[K7 s. 702–703]] Ağır koroner hastalık ve majör ya da çoklu risk etkeninde en küçük girişimler dışında arter içi basınç izlemi makuldür; uzun, büyük sıvı kayması ya da kanamalı girişimlerde santral venöz (nadiren pulmoner arter) basıncı izlenebilir. [[K7 s. 703]]</td></tr>
@@ -64,7 +64,7 @@ ${kl03aSekil('hedefler', 'Hastalığa göre hemodinamik hedefler', 'Bir hastalı
 
 <section class="wrap blk ders-sec" id="kl03a-neden"><h2>Kardiyak risk neden ayrıca değerlendirilir?</h2>
 <p class="intro">Hipertansif, iskemik, doğumsal ve kapak hastalıkları anestezide en sık karşılaşılan hastalıklar arasındadır ve perioperatif morbidite ile mortalitenin başlıca nedenidir. [[K7 s. 704]]</p>
-${kl03aSekil('yuk', 'Anestezi ve cerrahinin dolaşıma bindirdiği yükler', 'Bir yük seçin: zaten zayıflamış dolaşıma nasıl etki ettiği açılır. [[K7 s. 704]]', '')}
+${kl03aSekil('yuk', 'Anestezi ve cerrahinin dolaşıma bindirdiği yükler', 'Bir yük seçin: dolaşımın neresine bindiği hareketli modelde gösterilir; “Sempatiğe bağımlı hasta”da anestezi sempatik tonusu kaldırınca basınç izi çöker. [[K7 s. 704]]', 'Kalp, akciğer ve damar devresi şematiktir; arter basıncı izi nicel değildir.')}
 <p>Cerrahiye nöroendokrin yanıt; anestezik ajanların dolaşım etkileri, endotrakeal entübasyon, pozitif basınçlı ventilasyon, kan kaybı, sıvı kaymaları ve vücut sıcaklığındaki değişiklikler çoğu zaman zayıflamış kalbe ek yük bindirir. [[K7 s. 704]] Anesteziklerin çoğu kalbi baskılar, damarları genişletir ya da ikisini birden yapar. [[K7 s. 704]]</p>
 <p>Kalp yetersizliği ya da akut kan kaybı nedeniyle artmış sempatik etkinliğe bağımlı hastada doğrudan dolaşım etkisi olmayan bir anestezik bile belirgin dolaşım depresyonu yapabilir. [[K7 s. 704]] Anestezinin sempatik etkinliği azaltması akut dolaşım kollapsına yol açabilir. [[K7 s. 704]]</p>
 <div class="cols">
@@ -76,7 +76,7 @@ ${kl03aSekil('yuk', 'Anestezi ve cerrahinin dolaşıma bindirdiği yükler', 'Bi
 
 <section class="wrap blk ders-sec" id="kl03a-oyku"><h2>Öykü, fonksiyonel kapasite ve muayene</h2>
 <p class="intro">ACC/AHA kılavuzlarına göre ek kardiyak değerlendirme gereksinimini belirleyen başlıca öğe hastanın öyküsüdür. [[K7 s. 705]]</p>
-${kl03aSekil('met', 'Günlük işlerden fonksiyonel kapasiteye', 'Bir etkinliğe dokunun: karşılık geldiği MET aralığı ve 4 MET eşiğine göre yeri görünür. [[K7 s. 706]][[K7 s. 710]]', 'Etkinlik grupları Duke Aktivite Durum İndeksi’ne dayanan kitap tablosundan alınmıştır; çubuk uzunlukları şematiktir.')}
+${kl03aSekil('met', 'Günlük işlerden fonksiyonel kapasiteye', 'Bir etkinlik seçin: top, etkinliğin enerji gereksinimi basamağına çıkar; basamağın rengi algoritmadaki sonucu gösterir. [[K7 s. 706]][[K7 s. 710]]', 'Basamak yükseklikleri kitaptaki 4 ve 10 MET sınırlarına göre çizilmiştir (Tablo 21–1); etkinliklerin basamak içindeki yeri şematiktir.')}
 <p>Öyküde implante kardiyoverter-defibrilatör, koroner stent ve diğer girişimler sorulur; günlük yaşam işlerini yapabilme, fonksiyonel kapasitenin göstergesidir. [[K7 s. 706]] Kalp hastalığı olan ileri yaştaki hasta egzersizi iyi tolere ediyorsa, az eforla nefesi daralan benzerinden muhtemelen daha düşük risk taşır. [[K7 s. 706]]</p>
 <div class="cols cols-3">
 <div class="card"><h3>4 MET’e kadar</h3><p>Kendi bakımını yapma (yemek, giyinme, tuvalet); ev içinde dolaşma; düz yolda saatte 3,2–4,8 km hızla 1–2 blok yürüme; toz alma, bulaşık gibi hafif ev işleri. [[K7 s. 706]]</p></div>
@@ -87,7 +87,7 @@ ${kl03aSekil('met', 'Günlük işlerden fonksiyonel kapasiteye', 'Bir etkinliğe
 
 <section class="wrap blk ders-sec" id="kl03a-risk"><h2>Riski artıran ve cerrahiyi erteleten durumlar</h2>
 <p class="intro">Bazı durumlar perioperatif riski artırır; aktif kardiyak durumlar ise acil olmayan her girişimden önce kardiyoloji değerlendirmesi ve yoğun tedavi gerektirir. [[K7 s. 705–707]]</p>
-${kl03aSekil('risk', 'Risk etkeni mi, aktif durum mu?', 'Bir grup seçin: ölçütleri ve hastanın izleyeceği yol açılır. [[K7 s. 705–707]]', '')}
+${kl03aSekil('risk', 'Risk etkeni mi, aktif durum mu?', 'Bir durum seçin: iki karar noktasında izlediği dal ve sonucu (erteleme, MACE tahmini ya da düşük risk) görünür. [[K7 s. 705–707]][[K7 s. 710]]', 'Durum listeleri aşağıdaki kartlardadır.')}
 <div class="cols">
 <div class="card"><h3>Artmış riskle ilişkili durumlar</h3><ul>
 <li>İskemik kalp hastalığı: geçirilmiş MI, EKG kanıtı, göğüs ağrısı [[K7 s. 706]]</li>
@@ -107,7 +107,7 @@ ${kl03aSekil('risk', 'Risk etkeni mi, aktif durum mu?', 'Bir grup seçin: ölç�
 
 <section class="wrap blk ders-sec" id="kl03a-sinif"><h2>Kılavuz önerilerini okuma</h2>
 <p class="intro">ACC/AHA önerileri yarar–risk dengesine göre dört sınıfa, dayandıkları kanıt ise üç düzeye ayrılır. [[K7 s. 707]]</p>
-${kl03aSekil('sinif', 'Öneri sınıfı ve kanıt düzeyi', 'Bir sınıfa ya da düzeye dokunun: anlamı ve algoritmadaki rengi açılır. [[K7 s. 707]][[K7 s. 710]]', '')}
+${kl03aSekil('sinif', 'Öneri sınıfı ve kanıt düzeyi', 'Bir sınıf seçin: terazi yarar–risk dengesine göre eğilir ve kirişi algoritmadaki rengi alır; bir düzey seçin: piramitte kanıtın gücü görünür. [[K7 s. 707]][[K7 s. 710]]', 'Terazideki ağırlık sayıları şematiktir; yalnız >>>, >>, ≥ ve “yarar yok” sırasını gösterir.')}
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sınıf</th><th>Yarar–risk</th><th>Algoritmadaki renk</th></tr></thead><tbody>
 <tr><td>I</td><td>yarar &gt;&gt;&gt; risk</td><td>yeşil</td></tr>
 <tr><td>IIa</td><td>yarar &gt;&gt; risk</td><td>sarı</td></tr>
@@ -123,7 +123,7 @@ ${kl03aSekil('sinif', 'Öneri sınıfı ve kanıt düzeyi', 'Bir sınıfa ya da 
 
 <section class="wrap blk ders-sec" id="kl03a-adim"><h2>Koroner arter hastalığında yedi adımlı değerlendirme</h2>
 <p class="intro">Algoritma, majör olumsuz kardiyak olay (MACE; ör. perioperatif ölüm ya da MI) riskini cerrahinin niteliği ve hasta özellikleriyle birlikte tahmin eder. [[K7 s. 707–708]]</p>
-${kl03aSekil('algoritma', 'Basamaklı perioperatif kardiyak değerlendirme', 'Bir hasta yolu seçin: karar ağacında izlenen dal ve her adımın gerekçesi görünür. [[K7 s. 709–710]]', 'Renkler öneri sınıfını gösterir: I yeşil, IIa sarı, IIb turuncu, III kırmızı. [[K7 s. 710]]')}
+${kl03aSekil('algoritma', 'Basamaklı perioperatif kardiyak değerlendirme', 'Bir hasta yolu seçin: hasta işareti karar noktalarından (eşkenar dörtgen) geçerek ilgili eyleme ilerler. [[K7 s. 709–710]]', 'Renkler öneri sınıfını gösterir: I yeşil, IIa sarı, IIb turuncu, III kırmızı. [[K7 s. 710]]')}
 <ol class="iskelet">
 <li><b>Aciliyet.</b> Koroner arter hastalığı (KAH) risk etkeni ya da bilinen KAH’ı olan hastada önce cerrahinin aciliyeti belirlenir; acilse yönetimi etkileyecek klinik risk etkenleri saptanıp uygun izlem ve yönetimle cerrahiye geçilir. [[K7 s. 710]] Semptomatik kalp yetersizliği, kapak hastalığı ya da aritmide kılavuzun ilgili bölümlerine bakılır. [[K7 s. 710]]</li>
 <li><b>Akut koroner sendrom.</b> Cerrahi ivedi ya da elektifse AKS aranır; varsa hasta UA/NSTEMI ve STEMI kılavuzlarına uygun kılavuza dayalı tıbbi tedavi (GDMT) için kardiyolojiye gönderilir; tedaviden sonra Adım 3’e dönülür. [[K7 s. 709–710]]</li>
@@ -138,7 +138,7 @@ ${kl03aSekil('algoritma', 'Basamaklı perioperatif kardiyak değerlendirme', 'Bi
 
 <section class="wrap blk ders-sec" id="kl03a-test"><h2>Ek preoperatif testler: ne zaman yararlı?</h2>
 <p class="intro">Ek test, sonucu yönetimi değiştirecekse yapılır; düşük riskli cerrahi öncesinde rutin tarama yarar sağlamaz. [[K7 s. 711]]</p>
-${kl03aSekil('test', 'Hasta profiline göre ek test', 'Bir hasta profili seçin: her testin önerisi uygun, uygun olabilir ya da yarar yok olarak renklenir. [[K7 s. 711]]', 'Öneri gücü kitap tablosunun ifadesine göre üç kademede gösterilmiştir.')}
+${kl03aSekil('test', 'Hasta profiline göre ek test', 'Bir hasta profili seçin: ısı haritasında o sütun vurgulanır; her test uygun, uygun olabilir ya da yarar yok olarak renklenir. [[K7 s. 711]]', 'Öneri gücü kitap tablosunun (Tablo 21–2) ifadesine göre üç kademede gösterilmiştir; boş hücre, tablonun o profil için öneri vermediğini gösterir.')}
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Test</th><th>Uygun</th><th>Uygun olabilir / düşünülebilir</th><th>Yarar yok</th></tr></thead><tbody>
 <tr><td>İstirahat 12 derivasyonlu EKG</td><td>Bilinen koroner kalp hastalığı ya da önemli yapısal kalp hastalığı (düşük riskli cerrahi dışında)</td><td>Asemptomatik hasta (düşük riskli cerrahi dışında)</td><td>Düşük riskli cerrahi geçecek asemptomatik hastada rutin EKG</td></tr>
 <tr><td>Sol ventrikül işlevi</td><td>Nedeni bilinmeyen dispne; dispnesi kötüleşen ya da kliniği değişen kalp yetersizliği</td><td>Klinik olarak stabil hastada yeniden değerlendirme</td><td>Rutin değerlendirme</td></tr>
@@ -151,7 +151,7 @@ ${kl03aSekil('test', 'Hasta profiline göre ek test', 'Bir hasta profili seçin:
 
 <section class="wrap blk ders-sec" id="kl03a-kah"><h2>Koroner arter hastalığı: MI’dan sonra ne zaman, troponin ne anlatır?</h2>
 <p class="intro">MI ile kalp dışı cerrahi arasındaki süre kısaldıkça perioperatif risk artar. [[K7 s. 707]][[K7 s. 712]]</p>
-${kl03aSekil('mi', 'MI’dan bu yana geçen süre', 'Günü kaydırın ve risk altında miyokard olup olmadığını seçin: hastanın hangi zaman bandında kaldığı görünür. [[K7 s. 707]][[K7 s. 712]]', 'Zaman ekseni şematiktir; eşikler kitaptaki 7 gün, 1 ay, 60 gün ve 6 aydır.')}
+${kl03aSekil('mi', 'MI’dan bu yana geçen süre', 'Günü kaydırın ve risk altında miyokard olup olmadığını seçin: sol ventrikül kesitinde enfarkt ve çevresindeki risk altındaki miyokard, şeritte hastanın hangi zaman bandında kaldığı görünür. [[K7 s. 707]][[K7 s. 712]]', 'Kesit ve zaman ekseni şematiktir (eksen orantısız); eşikler kitaptaki 7 gün, 1 ay, 60 gün ve 6 aydır.')}
 <p>Koroner girişimle tedavi edilmemiş MI’dan sonra kalp dışı cerrahi için en az 60 gün geçmesi önerilir; cerrahiden önceki 6 ay içindeki MI artmış perioperatif mortaliteyle ilişkilidir. [[K7 s. 712]] İleri yaş ve kırılganlık da akut koroner sendrom ve inme riskini artırır. [[K7 s. 712]]</p>
 <p>Cerrahiden sonra şaşırtıcı sayıda asemptomatik hastada troponin yüksek bulunur; bu bulgu başka MI kanıtı olmasa da miyokard hasarını gösterir ve riskin belirgin arttığına işaret eder. [[K7 s. 712]] Kime troponin bakılacağı ve testi “pozitif” çıkan hastaya ne yapılacağı tartışmalıdır. [[K7 s. 712]] İskemik kalp hastalığının tedavisi ve hazırlığı <a href="#/dersler/klinik/03c">03c</a> dersindedir.</p>
 <div class="note plain"><b>Atlas notu · Troponin.</b> Kitap troponin taramasını tartışmalı bırakır. 2022 ESC kılavuzu, kardiyovasküler hastalığı ya da risk etkeni (65 yaş ve üstü dahil) olan hastada orta ve yüksek riskli cerrahiden önce ve sonraki 24. ile 48. saatte yüksek duyarlıklı troponin ölçümünü önerir.</div></section>

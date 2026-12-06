@@ -64,7 +64,7 @@ const KL10A_PLAK = [
   {x:644,y:421,ad:'Nikotinik asetilkolin reseptörü',metin:'Otoantikorlar postsinaptik reseptörleri yıkabilir veya işlevsiz bırakabilir. [[K7 s. 1180]]'},
   {x:251,y:567,ad:'Son plak zarı',metin:'Reseptör kaybına ek olarak kompleman aracılı hasar postsinaptik zarı etkiler. [[K7 s. 1180]]'}
 ];
-const kl10aViz = (id,ad) => `<div class="viz"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="kl10a_${id}">${(id === 'plak' ? KL10A_PLAK.map(n=>n.metin) : KL10A_DALLAR[id].map(d=>d[3])).map(m=>'<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+const kl10aViz = (id,ad,foot) => `<div class="viz"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="kl10a_${id}">${(id === 'plak' ? KL10A_PLAK.map(n=>n.metin) : KL10A_DALLAR[id].map(d=>d[3])).map(m=>'<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${foot ? '<p class="viz-foot">'+foot+'</p>' : ''}</div>`;
 const kl10aListe = satirlar => '<dl class="kl10a-liste">'+satirlar.map(([ad,metin])=>'<div><dt>'+ad+'</dt><dd>'+metin+'</dd></div>').join('')+'</dl>';
 SAYFALAR['dersler/klinik/10a'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 10 · Ders 10a', baslik:'Myastenia gravis: patofizyoloji, ilaç etkileşimleri ve anestezi yönetimi',
@@ -84,7 +84,7 @@ ${kl10aListe([
 ])}</section>
 <section class="wrap blk ders-sec" id="kl10a-klinik"><h2>Göz bulgusundan klinik sınıfa</h2>
 <p class="intro">MGFA sınıflaması güç kaybının şiddetini ve hangi kasların etkilendiğini birlikte tanımlar. [[K7 s. 1179–1180]]</p>
-${kl10aViz('sinif','Sınıfı seçin ve belirleyici ölçütü görün')}
+${kl10aViz('sinif','MGFA sınıfı: hangi kas grubu ne kadar zayıf?','Kas lifi dilimleri hafif/orta/ağır güçsüzlüğü gösterir; II–IV için a ve b alt tipleri yan yanadır. MGFA sınıflaması (Tablo 29–2). [[K7 s. 1179–1180]]')}
 <p><b>II, III ve IV için alt tip.</b> Ekstremite veya aksiyel kaslar baskın, orofarinks daha hafif etkilenmişse “a” alt tipi seçilir. [[K7 s. 1179–1180]] Orofarinks veya solunum kasları baskınsa “b” seçilir, ekstremite ve aksiyel kasların tutulumu daha hafif veya eşit olabilir. [[K7 s. 1179–1180]]</p>
 <p>Güçsüzlük asimetrik olabilir, bir kas grubuyla sınırlı kalabilir ya da yaygınlaşabilir. [[K7 s. 1182]] Eforla hızla belirginleşir, istirahatle azalır. [[K7 s. 1182]] Alevlenmeleri kısmi veya tam remisyonlar izleyebilir. [[K7 s. 1182]] Enfeksiyon, stres, cerrahi ve gebeliğin etkisi öngörülemez, ancak çoğu kez alevlenme görülür. [[K7 s. 1182]]</p>
 ${kl10aListe([
@@ -100,7 +100,7 @@ ${kl10aListe([
 ])}</section>
 <section class="wrap blk ders-sec" id="kl10a-solunum"><h2>Solunum bozulduğunda hangi işlev aksıyor?</h2>
 <p class="intro">Nedeni açıklanamayan akut solunum yetmezliğinde kalıtsal veya edinsel nöromüsküler hastalık düşünülür. [[K7 s. 1178]]</p>
-${kl10aViz('solunum','Bozulan işlevi seçerek komplikasyona ve tedaviye ulaşın')}
+${kl10aViz('solunum','Solunum pompasının hangi halkası bozuldu?','Önden şematik görünüm; hacim izi şematiktir. Solunum komplikasyonları ve tedavileri (Tablo 29–4). [[K7 s. 1182–1183]]')}
 <p>Kasın kendisi, onu uyaran sinir veya nöromüsküler kavşak hastalanabilir. [[K7 s. 1177]] Bu hastalar tanı, komplikasyon tedavisi veya başka girişimler için ameliyathanede ya da ameliyathane dışında görülebilir. [[K7 s. 1177]] Acilde, serviste veya yoğun bakımda başvuru nedeni hızla ilerleyen, yaşamı tehdit eden solunum bozukluğu olabilir. [[K7 s. 1177–1178]]</p>
 <p>Genel düşkünlük, solunum kası zayıflığı ve blokör duyarlılığı ameliyat sonrası ventilasyon yetmezliği, aspirasyon ve pnömoniye zemin hazırlar. [[K7 s. 1178]] Yürüme güçlüğü ve düşmeler derlenmeyi geciktirebilir, kardiyak tutulum kardiyomiyopati veya ritim bozukluğuyla ortaya çıkabilir. [[K7 s. 1178]]</p>
 <h3>Akut nöromüsküler solunum yetmezliğinde ayırıcı tanı</h3>
@@ -113,7 +113,7 @@ ${kl10aListe([
 <details><summary>Diğer hastalıklarda perioperatif ipuçları</summary><p>Lambert–Eaton ve diğer paraneoplastik sendromlarda hem depolarizan hem nondepolarizan blokörlere belirgin duyarlılık olabilir. [[K7 s. 1176]] Becker, Duchenne, fasiyoskapulohumeral ve miyotonik distrofiler kas hastalıkları arasındadır. [[K7 s. 1177]] Solunum kası dejenerasyonu öksürüğü zayıflatır, sekresyon birikimi ve sık enfeksiyona yol açar. [[K7 s. 1177]] Kalp kası dejenerasyonu sıkken dilate veya hipertrofik kardiyomiyopati hastaların yalnız %10’unda görülür. [[K7 s. 1177]]</p><p>Kitap Duchenne ve Becker distrofilerinde öngörülemez yanıt, ağır hiperkalemi ve malign hipertermi tetikleme riski nedeniyle süksinilkolinden kaçınılmasını belirtir. [[K7 s. 1177]] Periyodik paralizide amaç atağı önlemektir, plazma potasyumu sık ölçülüp düzeltilir ve aritmi açısından EKG izlenir. [[K7 s. 1177]] Blokör yanıtı değişken olduğundan nöromüsküler işlev izlenir, hipokalemik tipte nondepolarizanlara duyarlılık artabilir. [[K7 s. 1177]] <a href="#/dersler/klinik/10b">Bu tabloları ders 10b’de inceleyin.</a></p></details></section>
 <section class="wrap blk ders-sec" id="kl10a-tedavi"><h2>Güçsüzlük arttığında hastalık mı, tedavi mi sorumlu?</h2>
 <p class="intro">Myastenik kriz mekanik ventilasyon gerektiren alevlenmedir ve nedeni belirsiz akut solunum yetmezliğinde akla gelmelidir. [[K7 s. 1181]]</p>
-${kl10aViz('kriz','Kitaptaki edrofonyum testini yorumlayın')}
+${kl10aViz('kriz','Edrofonyum testi: kavşakta ne olur, güç nasıl değişir?','Kas gücü izi şematiktir; doz (≤ 10 mg IV) ve muskarinik bulgular kitaptandır. [[K7 s. 1185]]')}
 <p>Antikolinesterazlar motor son plakta asetilkolinesterazı baskılayarak kavşaktaki asetilkolini artırır. [[K7 s. 1185]] En sık kullanılan piridostigmin ağızdan alındığında 2–4 saat etkilidir. [[K7 s. 1185]] Hafif hastalıkta antikolinesteraz tek başına yeterli olabilirken orta ve ağır hastalıkta bağışıklığı düzenleyen tedavi eklenir. [[K7 s. 1185]] Genellikle önce kortikosteroid denenir, sonra diğer ajanlar değerlendirilir. [[K7 s. 1185]]</p>
 <h3>Güçsüzlüğü artırabilen ilaçları öyküde arayın</h3>
 ${kl10aListe([
@@ -139,7 +139,7 @@ ${kl10aListe([
 <p>Plazmaferez disfaji veya solunum yetmezliği gelişenlerde ve timektomi dâhil cerrahiden önce kas gücünü normale getirmek için kullanılır. [[K7 s. 1185]] Tümör olmasa bile 55 yaşından genç hastaların %85’ine varan bir bölümünde timektomiden sonra klinik iyileşme görülür, ancak bu yarar birkaç yıl gecikebilir. [[K7 s. 1185]]</p></section>
 <section class="wrap blk ders-sec" id="kl10a-ameliyat"><h2>Ameliyata hazırlık ve kas gevşetici seçimi</h2>
 <p class="intro">Anestezi planına hastalığın yakın dönemdeki seyrini, tutulan kas gruplarını, ilaç tedavisini ve eşlik eden hastalıkları değerlendirerek başlayın. [[K7 s. 1187]]</p>
-${kl10aViz('blok','Anestezi seçimi gevşeme yanıtını nasıl değiştirir?')}
+${kl10aViz('blok','Kas gevşetici yanıtı: twitch–zaman eğrisi ve TOF','Eğriler şematiktir; 2 mg/kg ve +5–10 dk kitaptandır. Zaman ekseni ölçeksizdir; TOF çubukları yalnız şemadır, kitapta TOF sönmesi anlatılmaz. [[K7 s. 1187–1188]]')}
 <p>Hasta timektomiye, hastalıkla ilgisiz başka bir ameliyata veya obstetrik girişime gelebilir, işlemden önce hastalık tedavisi en iyi düzeye getirilir. [[K7 s. 1186]] Timektomi planlanan hastada güç giderek azalırken başka elektif cerrahiye gelen hastada hastalık iyi kontrol altında veya remisyonda olabilir. [[K7 s. 1187]]</p>
 ${kl10aListe([
 ['Solunum ve orofarinks','Solunum ve orofarinks kaslarında güçsüzlüğü olan hastaya ameliyattan önce intravenöz immünoglobulin veya plazmaferez uygulanmalıdır. [[K7 s. 1186]] Güç normale gelirse postoperatif solunum komplikasyonlarının sıklığının aynı girişimi geçiren myastenisi olmayan hastalardaki düzeye yaklaşması beklenir. [[K7 s. 1186–1187]]'],
@@ -150,7 +150,7 @@ ${kl10aListe([
 <p><a href="#/dersler/farmakoloji/12a">Nöromüsküler kavşak ve blok monitörizasyonu</a></p></section>
 <section class="wrap blk ders-sec" id="kl10a-derlenme"><h2>Ventilasyon planı, ilaçların yeniden başlanması ve gebelik</h2>
 <p class="intro">Timektomiden sonra ventilasyon gereksinimini öngörmek için ameliyat öncesi kas gücü ölçümleri kadar hastalık süresi ve ilaç dozu da önemlidir. [[K7 s. 1188]]</p>
-${kl10aViz('derlenme','Timektomi, anne ve yenidoğan için solunum kararları')}
+${kl10aViz('derlenme','Timektomi eşikleri, gebelik ve yenidoğan zaman çizelgesi','Gösterge eşikleri kitaptandır (ibre −20 cmH₂O örneğini gösterir); güçsüzlük eğrisi şematiktir. [[K7 s. 1188]]')}
 <h3>Timektomi sonrası ventilasyon gereksinimini öngören bulgular</h3>
 ${kl10aListe([
 ['Öykü','Hastalık süresinin 6 yıldan uzun olması ve eşlik eden akciğer hastalığı ayrı ayrı öngördürücü bulgulardır. [[K7 s. 1188]]'],

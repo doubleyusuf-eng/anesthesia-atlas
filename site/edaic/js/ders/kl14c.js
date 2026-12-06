@@ -2,489 +2,507 @@
   'use strict';
   const VIZ = window.VIZ;
 
-  /* Uzun satırları kutu genişliğine göre böler (px taşmasını önler). */
-  function sar(satirlar, maxKar) {
-    const out = [];
-    satirlar.forEach((metin) => {
-      if (metin.length <= maxKar) { out.push(metin); return; }
-      const kel = metin.split(' ');
-      let cur = '';
-      kel.forEach((k) => {
-        if (!cur) cur = k;
-        else if (cur.length + 1 + k.length <= maxKar) cur += ' ' + k;
-        else { out.push(cur); cur = k; }
-      });
-      if (cur) out.push(cur);
-    });
-    return out;
-  }
-
-  /* Ortak yardımcı: başlıklı, madde satırlı kutu. Yükseklik döner. */
-  function blok(S, x, y, w, baslik, satirlar, o = {}) {
-    const lh = o.lh || (S.dar ? 19 : 18);
-    const maxKar = Math.max(20, Math.floor((w - 24) / (S.dar ? 8.1 : 7.0)));
-    const sat = sar(satirlar, maxKar);
-    const h = 36 + lh * sat.length;
-    let s = S.kutu(x, y, w, h, { dolgu: o.dolgu || 'clin-soft', renk: o.renk || 'clin', w: o.w || 1.6 });
-    s += S.t(x + 12, y + 22, baslik, { c: 'b', renk: o.baslikRenk });
-    sat.forEach((l, j) => {
-      s += S.t(x + 12, y + 44 + lh * j, l, { c: o.yc || 'k' });
-    });
-    return { s, h };
-  }
-
-  /* ---------- 1) Adrenal eksen ve aldosteron ayrımı ---------- */
-  const ADR_SEC = [
-    { d: 'korteks', ad: 'Korteks ve medulla' },
-    { d: 'primer', ad: 'Primer hiperaldosteronizm' },
-    { d: 'sekonder', ad: 'Sekonder hiperaldosteronizm' },
-    { d: 'eksik', ad: 'Mineralokortikoid eksikliği' }
-  ];
-  const ADR_METIN = {
-    korteks: 'Adrenal korteks aldosteron, kortizol (stres yokken ≈20 mg/gün) ve androjenler salgılar; medulla ise %80’i epinefrin olmak üzere katekolamin üretir ve sempatik kolinerjik liflerle uyarılır. [[K7 s. 1426–1427]]',
-    primer: 'Tek taraflı adenom (Conn sendromu), iki taraflı hiperplazi veya nadiren karsinom renin artışından bağımsız aldosteron fazlalığı yapar; hipokalemi, hipertansiyon ve artmış aldosteron/renin oranı tipiktir. [[K7 s. 1428]]',
-    sekonder: 'Konjestif kalp yetersizliği, asitli siroz, nefrotik sendrom veya renal arter stenozu renin–anjiyotensin sistemini uyarır; primerden farklı olarak plazma renin aktivitesi de yükselmiştir. [[K7 s. 1428]]',
-    eksik: 'Her iki adrenal bezin atrofisi veya yıkımı mineralokortikoid ve glukokortikoidlerin birlikte eksikliğine yol açar; izole mineralokortikoid eksikliği hemen hemen hiç görülmez. [[K7 s. 1428]]'
+  /* ---------- ortak çizim yardımcıları ---------- */
+  const f1 = (v) => String(Math.round(v * 10) / 10);
+  const CIFT = /(-?\d+(?:\.\d+)?)[ ,]+(-?\d+(?:\.\d+)?)/g;
+  /* hz: tasarım koordinatını ekrana taşıyan eşleme; d() yalnız mutlak M/L/C/Q/Z yollarını dönüştürür */
+  const hz = (pf, k = 1) => ({ k, p: pf, d: (s) => s.replace(CIFT, (m, a, b) => { const q = pf(+a, +b); return f1(q[0]) + ' ' + f1(q[1]); }) });
+  const olcek = (k, ox, oy, x0 = 0, y0 = 0) => hz((x, y) => [ox + (x - x0) * k, oy + (y - y0) * k], k);
+  const ic = (H, k, dx, dy, ayna) => hz((x, y) => H.p(dx + (ayna ? 230 - x : x) * k, dy + y * k), H.k * k);
+  const yol = (S, d, dolgu, renk, w = 1.8, op = 1, kesik) =>
+    `<path d="${d}" style="fill:${S.renk(dolgu || 'none')};stroke:${S.renk(renk || 'none')};stroke-width:${f1(w)};opacity:${op};stroke-linejoin:round;stroke-linecap:round${kesik ? ';stroke-dasharray:5 4' : ''}"/>`;
+  const elips = (S, x, y, rx, ry, dolgu, renk, w = 1.2, op = 1) =>
+    `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" style="fill:${S.renk(dolgu || 'none')};stroke:${S.renk(renk || 'none')};stroke-width:${w};opacity:${op}"/>`;
+  const boru = (S, d, renk, w) => yol(S, d, null, renk, w) + yol(S, d, null, renk + '-soft', Math.max(1, w - 4));
+  const nokta = (S, x, y, r, renk, op = 1) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" style="fill:${S.renk(renk)};stroke:${S.renk('paper')};stroke-width:1;opacity:${op}"/>`;
+  const etiket = (S, q, s, o) => S.t(q[0], q[1], s, o);
+  const akisH = (S, H, pts, t, o) => S.akis(pts.map((q) => H.p(q[0], q[1])), t, o);
+  /* yumru (tümör) yolu: merkez, yarıçap, girinti */
+  const yumru = (S, H, cx, cy, r, oran = 0.85) => {
+    const pts = [];
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * 2 * Math.PI, rr = r * (1 + 0.08 * Math.sin(3 * a) + 0.05 * Math.cos(5 * a));
+      pts.push(H.p(cx + rr * Math.cos(a), cy + rr * oran * Math.sin(a)));
+    }
+    return S.d(pts) + 'Z';
   };
-  function adrenalCiz(S, t, p) {
-    const W = S.w, dar = S.dar, m = p.m;
-    let s = '';
-    if (m === 'korteks') {
-      const cw = dar ? W - 20 : 298;
-      const b1 = blok(S, 10, 10, cw, 'Adrenal korteks (dış)', [
-        'Aldosteron → Na⁺/su tutar, K⁺/H⁺ atar',
-        'Kortizol (20 mg/gün) → glukoz ↑, damar',
-        'Androjenler → anesteziye etkisi yok'
-      ], { dolgu: 'basic-soft', renk: 'basic' });
-      const y2 = dar ? 10 + b1.h + 10 : 10;
-      const x2 = dar ? 10 : 326;
-      const b2 = blok(S, x2, y2, cw, 'Adrenal medulla (iç)', [
-        '%80 epinefrin, az norepinefrin/dopamin',
-        'Uyaran: sempatik kolinerjik lifler',
-        'Cerrahi, kanama, hipoksemi, ağrı, hipotermi'
-      ], { dolgu: 'clin-soft', renk: 'clin' });
-      const y3 = (dar ? y2 + b2.h : 10 + Math.max(b1.h, b2.h)) + 14;
-      s += b1.s + b2.s;
-      s += S.kutu(10, y3, W - 20, dar ? 68 : 56, {
-        yazi: dar
-          ? ['Aldosteron uyaranları: AT-III,', 'ACTH, asidoz ve hiperkalemi']
-          : 'Aldosteron uyaranları: anjiyotensin III, ACTH, metabolik asidoz ve hiperkalemi',
-        dolgu: 'accent-soft', renk: 'accent', yc: 'b k'
-      });
-      return s;
-    }
 
-    const prim = m === 'primer', sek = m === 'sekonder', eks = m === 'eksik';
-    const renRenk = sek ? 'crit' : 'ok';
-    const aldRenk = eks ? 'warn' : 'crit';
-    if (dar) {
-      s += S.kutu(10, 10, 162, 54, {
-        yazi: ['Plazma renini', sek ? '↑ YÜKSEK' : prim ? '↓ BASKILI' : '—'],
-        dolgu: sek ? 'crit-soft' : 'paper', renk: sek ? 'crit' : 'line', yc: 'b k'
-      });
-      s += S.kutu(188, 10, 162, 54, {
-        yazi: ['Aldosteron', eks ? '↓ EKSİK' : '↑ YÜKSEK'],
-        dolgu: eks ? 'warn-soft' : 'crit-soft', renk: aldRenk, yc: 'b k'
-      });
-      s += S.ok([[91, 64], [91, 88]], { renk: sek ? 'crit' : 'muted', kesik: prim });
-      s += S.kutu(10, 90, 340, 64, {
-        yazi: prim
-          ? ['Conn adenomu / hiperplazi', 'Aldosteron/Renin oranı ↑']
-          : sek
-            ? ['KKY · Siroz · Nefrotik · RAS', 'Renin kaynaklı uyarı']
-            : ['İki taraflı bez yıkımı', 'Kortizolle birlikte eksik'],
-        dolgu: 'accent-soft', renk: 'accent', yc: 'b k'
-      });
-      s += blok(S, 10, 170, 340, 'Klinik ve hazırlık', eks
-        ? ['Hiperkalemi, hiponatremi, asidoz', 'Hipovolemi ve hipotansiyon', 'İzole eksiklik neredeyse görülmez']
-        : ['Hipokalemi ve metabolik alkaloz', 'Hipertansiyon (sıvı tutulumu)', 'Spironolakton + ortostatizm'],
-        { dolgu: eks ? 'warn-soft' : 'clin-soft', renk: eks ? 'warn' : 'clin' }).s;
-    } else {
-      s += S.kutu(16, 16, 176, 62, {
-        yazi: ['Böbrek · Renin / AT-III', sek ? '↑ Renin aktivitesi artmış' : prim ? '↓ Renin baskılanmış' : '—'],
-        dolgu: sek ? 'crit-soft' : 'paper', renk: sek ? 'crit' : 'line', yc: 'b k'
-      });
-      s += S.ok([[192, 47], [234, 47]], { renk: renRenk, kesik: prim, w: 2.2 });
-      s += S.kutu(236, 16, 180, 62, {
-        yazi: ['Adrenal korteks', eks ? '↓ Aldosteron + Kortizol' : '↑ Aşırı aldosteron'],
-        dolgu: eks ? 'warn-soft' : 'accent-soft', renk: eks ? 'warn' : 'accent', yc: 'b k'
-      });
-      s += S.ok([[416, 47], [456, 47]], { renk: aldRenk, w: 2.2 });
-      s += S.kutu(458, 16, 166, 62, {
-        yazi: ['Distal nefron', eks ? 'Na⁺ kaybı · K⁺/H⁺ tutulumu' : 'Na⁺/su tutar · K⁺/H⁺ atar'],
-        dolgu: 'clin-soft', renk: 'clin', yc: 'b k'
-      });
-      const det = blok(S, 16, 102, 608,
-        prim ? 'Primer hiperaldosteronizm (ör. Conn adenomu)' : sek ? 'Sekonder hiperaldosteronizm' : 'Mineralokortikoid eksikliği',
-        eks
-          ? [
-              'Her iki adrenal bezin atrofisi veya yıkımı → kombine eksiklik',
-              'Hiponatremi, hipovolemi, hipotansiyon, hiperkalemi ve metabolik asidoz',
-              'İzole mineralokortikoid eksikliği neredeyse hiç görülmez'
-            ]
-          : [
-              prim ? 'Neden: tek taraflı adenom, iki taraflı hiperplazi veya nadir karsinom' : 'Neden: KKY, asitli siroz, nefrotik sendrom, renal arter stenozu',
-              prim ? 'Laboratuvar: yüksek aldosteron, düşük renin → artmış aldosteron/renin oranı' : 'Laboratuvar: aldosteron da plazma renin aktivitesi de yüksek',
-              'Anestezi hazırlığı: preoperatif spironolakton ile K⁺/HT düzelt, ortostatizmle hacmi değerlendir'
-            ],
-        { dolgu: eks ? 'warn-soft' : 'paper', renk: eks ? 'warn' : 'line' });
-      s += det.s;
-      s += S.rozet(320, 256, eks ? 'Kombine yetmezlikte değerlendir' : 'RAAS blokajı sağkalımı artırır', { dolgu: 'ok-soft', renk: 'ok' });
-    }
+  /* Böbrek + adrenal bez (yerel kutu 0..230 × 0..250); korteks dışta, medulla içte */
+  const BOBREK = 'M60 112C22 118 14 205 56 228C92 246 158 240 176 206C166 188 150 178 152 162C154 146 168 136 176 122C160 98 100 100 60 112Z';
+  const PELVIS = 'M174 160C150 158 132 166 130 176C128 188 146 194 172 190';
+  const URETER = 'M160 192C166 206 170 222 172 244';
+  const KORTEKS = 'M50 118C54 72 92 34 120 28C146 46 172 82 180 120C148 104 88 102 50 118Z';
+  const MEDULLA = 'M82 106C90 80 108 60 120 54C134 70 146 88 152 106C128 98 104 98 82 106Z';
+  function bez(S, H, o = {}) {
+    let s = yol(S, H.d(BOBREK), 'basic-soft', 'basic', 1.8);
+    s += yol(S, H.d(PELVIS), 'paper', 'basic', 1.3) + yol(S, H.d(URETER), null, 'basic', Math.max(1.5, 4 * H.k));
+    const op = o.atrofi ? 0.35 : 1;
+    s += yol(S, H.d(KORTEKS), 'warn-soft', 'warn', 1.8, op, o.atrofi);
+    s += yol(S, H.d(MEDULLA), 'clin-soft', 'clin', 1.3, op);
+    if (o.adenom) s += yol(S, yumru(S, H, 154, 90, 13, 0.9), 'crit-soft', 'crit', 1.6);
+    if (o.tumor) s += yol(S, yumru(S, H, 116, 62, 40), 'crit-soft', 'crit', 1.8);
     return s;
   }
+
+  /* ---------- 1) Adrenal bez, RAAS ve distal tübül (mekanizma animasyonu) ---------- */
   VIZ.kl14c_adrenal = (el) => SEKIL.sahne(el, {
-    baslik: 'Adrenal eksen ve aldosteron ayrımı', vb: [640, 290], vbDar: [360, 320],
-    secenek: { id: 'm', ad: 'Durum seçin', liste: ADR_SEC },
-    ciz: adrenalCiz, metin: (p) => ADR_METIN[p.m]
+    baslik: 'Adrenal bez, renin–aldosteron ekseni ve distal tübül', vb: [640, 330], vbDar: [360, 628], hareket: true,
+    secenek: { id: 'm', ad: 'Durum seçin', liste: [
+      { d: 'normal', ad: 'Normal fizyoloji' }, { d: 'primer', ad: 'Primer' }, { d: 'sekonder', ad: 'Sekonder' }, { d: 'eksik', ad: 'Eksiklik' }] },
+    ciz: adrCiz, metin: (p) => ADR_METIN[p.m]
   });
-
-  /* ---------- 2) Kortizol dengesi ve perioperatif stres dozu ---------- */
-  const ST_AD = ['Cushing sendromu', 'Primer ve sekonder', 'Addison krizi', 'Stres dozu rejimi'];
-  const ST_METIN = [
-    'Cushing sendromu ekzojen steroid, adrenal adenom, ektopik ACTH veya hipofiz adenomuna (Cushing hastalığı) bağlıdır; hacim yükü ve hipokalemik alkaloz düzeltilmeli, osteoporozda pozisyon kırıklarından kaçınılmalıdır. [[K7 s. 1429]]',
-    'Primer adrenal yetersizlikte (Addison) hem aldosteron hem kortizol eksiktir; en sık nedeni önceki ekzojen steroid kullanımı olan sekonder yetersizlikte ise aldosteron korunduğundan sıvı-elektrolit bozukluğu beklenmez. [[K7 s. 1429–1430]]',
-    'Stres dönemlerinde yetersiz steroid alan bağımlı hastalarda ve etomidat infüzyonu uygulananlarda ateş, karın ağrısı, ortostatik hipotansiyon ve resüsitasyona dirençli şokla seyreden Addison krizi tetiklenebilir. [[K7 s. 1430]]',
-    'Son 12 ayda 2 haftadan uzun süre günlük ≥5 mg prednizon eşdeğeri steroid alanlara (oral, inhaler, topikal) perioperatif destek verilir; geleneksel 100 mg/8 sa rejimine karşı diyabetlilerde düşük doz (25 mg + 100 mg/24 sa) uygundur. [[K7 s. 1430]]'
-  ];
-  function stKutular(S, ak) {
-    let s = '';
-    const w = S.dar ? 165 : 145;
-    ST_AD.forEach((ad, k) => {
-      const on = k === ak;
-      const x = S.dar ? 10 + (k % 2) * 175 : 8 + k * 158;
-      const y = S.dar ? 8 + Math.floor(k / 2) * 44 : 10;
-      s += S.kutu(x, y, w, 34, { yazi: ad, yc: 'b k', dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.5 });
-      if (!S.dar && k < 3) s += S.ok([[x + w + 1, y + 17], [x + w + 13, y + 17]], { renk: 'muted' });
+  const ADR = {
+    normal: { ren: 0.5, ald: 0.5, kor: 0.5, sonuc: 'Na⁺ ve su tutulur, K⁺ ve H⁺ atılır', renk: 'ok', neden: null },
+    primer: { ren: 0.12, ald: 0.95, kor: 0.5, sonuc: 'ECF ↑ · K⁺ ↓ · metabolik alkaloz', renk: 'crit',
+      neden: ['Kaynak: tek taraflı adenom (Conn), iki taraflı', 'hiperplazi, çok nadiren karsinom'] },
+    sekonder: { ren: 0.95, ald: 0.9, kor: 0.5, sonuc: 'ECF ↑ · K⁺ ↓ · metabolik alkaloz', renk: 'crit',
+      neden: ['Renin kaynağı: KKY, asitli siroz, nefrotik', 'sendrom, renal arter stenozu'] },
+    eksik: { ren: null, ald: 0.08, kor: 0.08, sonuc: 'Hipovolemi · Na⁺ ↓ · K⁺ ↑ · asidoz', renk: 'warn',
+      neden: ['İki bezin atrofisi/yıkımı: kortizol de eksik;', 'izole mineralokortikoid eksikliği çok nadir'] }
+  };
+  const ADR_METIN = {
+    normal: 'Korteks aldosteron, kortizol (stres yokken ≈20 mg/gün) ve androjen salgılar; medulla katekolamin üretir, bunun %80’i epinefrindir. [[K7 s. 1426–1427]] Renin–anjiyotensin sistemi (özellikle anjiyotensin III), ACTH, asidoz ve hiperkalemi aldosteronu uyarır; aldosteron distal tübül ve toplayıcı kanalda Na⁺ ile suyu geri emdirir, K⁺ ve H⁺ salgılatır. [[K7 s. 1427]]',
+    primer: 'Primer aldosteronizmde aldosteron reninden bağımsız artar; renin baskılanır (kesik ok). Hipokalemi, hipertansiyon ve artmış aldosteron/renin oranı tipiktir. [[K7 s. 1428]] Net etki hacim genişlemesi, K⁺ düşüşü ve metabolik alkalozdur. [[K7 s. 1427]]',
+    sekonder: 'Sekonder hiperaldosteronizmde uyarı böbrekten gelir: aldosteronla birlikte plazma renin aktivitesi de yüksektir. Preoperatif spironolakton bozuklukları düzeltir, ortostatizm hacmi gösterir. [[K7 s. 1428]]',
+    eksik: 'İki adrenal bezin atrofisi ya da yıkımı aldosteron ve kortizolü birlikte azaltır; Na⁺ idrarla kaybolur, K⁺ ve H⁺ tutulur. [[K7 s. 1428–1430]] Bu tablo hiponatremi, hipovolemi, hipotansiyon, hiperkalemi ve metabolik asidozla seyreder. [[K7 s. 1429–1430]]'
+  };
+  function gosterge(S, x, y, w, ad, v) {
+    const lab = S.dar ? 104 : 92, lx = x + lab, lw = w - lab - 26;
+    let s = S.t(x, y + 13, ad, { c: 'k b' });
+    s += S.kutu(lx, y, lw, 16, { r: 8, dolgu: 'paper', renk: 'line' });
+    s += yol(S, `M${f1(lx + lw / 2)} ${y - 4}L${f1(lx + lw / 2)} ${y + 20}`, null, 'muted', 1.2, 1, true);
+    if (v == null) return s + S.t(lx + lw + 8, y + 13, '—', { c: 'k m' });
+    const col = v > 0.8 ? 'crit' : v < 0.2 ? 'warn' : 'ok';
+    s += S.kutu(lx, y, Math.max(16, lw * v), 16, { r: 8, dolgu: col, renk: col });
+    return s + S.t(lx + lw + 8, y + 13, v > 0.8 ? '↑' : v < 0.2 ? '↓' : 'N', { c: 'b', renk: col });
+  }
+  function tubul(S, x, y, w, t, st, eks) {
+    const a = st.ald;
+    let s = S.t(x, y - 10, 'Distal tübül ve toplayıcı kanal', { c: 'k b' });
+    s += S.kutu(x, y, w, 40, { r: 18, dolgu: 'paper', renk: 'basic' });
+    s += S.t(x + w - 10, y + 26, 'lümen → idrar', { a: 'end', c: 'k m' });
+    const n = Math.floor(w / 54), cw = w / n;
+    for (let i = 0; i < n; i++) {
+      s += S.kutu(x + i * cw + 2, y + 44, cw - 4, 50, { r: 12, dolgu: 'basic-soft', renk: 'basic', w: 1.2 });
+      s += elips(S, x + i * cw + cw / 2, y + 72, 9, 6, 'basic', 'basic', 1, 0.45);
+    }
+    s += S.kutu(x, y + 104, w, 36, { r: 18, dolgu: 'crit-soft', renk: 'crit' });
+    s += S.t(x + 10, y + 127, 'Peritübüler kapiller', { c: 'k m' });
+    const hiz = 0.25 + 0.35 * a;
+    [0.14, 0.4, 0.66].forEach((u, i) => {
+      const xi = x + w * u, xk = xi + w * 0.08;
+      if (!eks) s += S.akis([ [xi, y + 18], [xi, y + 122]], t + i * 0.7, { renk: 'basic', n: Math.max(1, Math.round(1 + a * 3)), hiz, r: 4.5 });
+      if (!eks) s += S.akis([ [xk, y + 122], [xk, y + 18]], t + i * 0.4, { renk: i % 2 ? 'crit' : 'warn', n: Math.max(1, Math.round(a * 3)), hiz, r: 4 });
     });
+    if (eks) {
+      s += S.akis([ [x + 12, y + 20], [x + w - 12, y + 20]], t, { renk: 'basic', n: 7, hiz: 0.18, r: 4.5 });
+      for (let i = 0; i < 7; i++) s += nokta(S, x + w * (0.5 + i * 0.07), y + 122 + (i % 2 ? -6 : 6), 4, i % 2 ? 'crit' : 'warn');
+    }
+    const ly = y + 160, lg = eks ? ['Na⁺ kaybı', 'K⁺ tutulur', 'H⁺ tutulur'] : ['Na⁺ emilir', 'K⁺ atılır', 'H⁺ atılır'];
+    ['basic', 'warn', 'crit'].forEach((c, i) => {
+      const lx = x + i * (S.dar ? 116 : 108);
+      s += nokta(S, lx + 5, ly - 5, 5, c) + S.t(lx + 15, ly, lg[i], { c: 'k' });
+    });
+    s += S.t(x, ly + 24, st.sonuc, { c: 'b k', renk: st.renk });
+    if (st.neden) s += S.t(x, ly + 46, st.neden, { c: 'k m', lh: 17 });
     return s;
   }
-  function stDetay(S, i) {
-    const W = S.w, dar = S.dar, y0 = dar ? 102 : 62, x = 10, w = W - 20;
-    if (i === 0) {
-      return blok(S, x, y0, w, dar ? 'Cushing: anestezi noktaları' : 'Glukokortikoid fazlalığı ve anestezi noktaları', [
-        'Kas güçsüzlüğü, osteoporoz, santral obezite, stria, HT',
-        'Mineralokortikoid etki → hacim yükü ve hipokalemik alkaloz',
-        'Pozisyonda kırık riski; ekzojen olguda stres steroidi gerekir',
-        'Adrenalektomi: 100 mg/8 sa İV hidrokortizon; kanama ve pnömotoraks'
-      ], { dolgu: 'clin-soft', renk: 'clin' }).s;
-    }
-    if (i === 1) {
-      const p = ['Kortizol ↓ VE Aldosteron ↓', 'Hiponatremi, hiperkalemi', 'Hipovolemi, metabolik asidoz', 'Hipoglisemi, kilo kaybı'];
-      const sec = ['ACTH ↓ → Yalnız kortizol ↓', 'Aldosteron genellikle yeterli', 'Sıvı-elektrolit bozukluğu yok', 'En sık neden: ekzojen steroid'];
-      if (dar) {
-        const a = blok(S, x, y0, w, 'Primer (Addison)', p, { dolgu: 'crit-soft', renk: 'crit' });
-        return a.s + blok(S, x, y0 + a.h + 10, w, 'Sekonder (hipofizer)', sec, { dolgu: 'basic-soft', renk: 'basic' }).s;
-      }
-      const cw = (w - 14) / 2;
-      return blok(S, x, y0, cw, 'Primer (Addison)', p, { dolgu: 'crit-soft', renk: 'crit' }).s +
-        blok(S, x + cw + 14, y0, cw, 'Sekonder (hipofizer)', sec, { dolgu: 'basic-soft', renk: 'basic' }).s;
-    }
-    if (i === 2) {
-      const b1 = blok(S, x, y0, w, 'Tetikleyiciler', [
-        'Stres (cerrahi, travma, enfeksiyon) + eksik steroid',
-        'Etomidat infüzyonu verilen hastalar'
-      ], { dolgu: 'warn-soft', renk: 'warn' });
-      let s = b1.s;
-      s += S.ok([[W / 2, y0 + b1.h + 2], [W / 2, y0 + b1.h + 20]], { renk: 'crit', w: 2.2 });
-      s += blok(S, x, y0 + b1.h + 22, w, 'Acil tablo: Addison krizi', [
-        'Ateş, karın ağrısı, ortostatik hipotansiyon',
-        'Resüsitasyona yanıtsız dolaşım şokuna ilerler'
-      ], { dolgu: 'crit-soft', renk: 'crit' }).s;
-      return s;
-    }
-    const g = ['100 mg İV hidrokortizon / 8 saat', 'Ameliyat sabahından başlar', 'Maksimal stres >300 mg/gün temelli'];
-    const d = ['İndüksiyonda 25 mg İV hidrokortizon', 'Sonraki 24 saatte 100 mg infüzyon', 'Diyabetlilerde glukoz için uygun'];
-    let s = S.rozet(W / 2, y0 + 10, dar ? '≥5 mg prednizon >2 hf (son 12 ay)' : 'Ölçüt: son 12 ayda >2 hafta ≥5 mg prednizon eşdeğeri (her yol)', { dolgu: 'accent-soft', renk: 'accent' });
-    if (dar) {
-      const a = blok(S, x, y0 + 28, w, 'Geleneksel rejim', g, { dolgu: 'paper', renk: 'line' });
-      return s + a.s + blok(S, x, y0 + 36 + a.h, w, 'Alternatif düşük doz', d, { dolgu: 'ok-soft', renk: 'ok' }).s;
-    }
-    const cw = (w - 14) / 2;
-    return s + blok(S, x, y0 + 32, cw, 'Geleneksel rejim', g, { dolgu: 'paper', renk: 'line' }).s +
-      blok(S, x + cw + 14, y0 + 32, cw, 'Alternatif düşük doz', d, { dolgu: 'ok-soft', renk: 'ok' }).s;
-  }
-  VIZ.kl14c_steroid = (el) => SEKIL.adim(el, {
-    baslik: 'Kortizol dengesi ve perioperatif stres dozu', vb: [640, 260], vbDar: [360, 385], oto: false,
-    adimlar: ST_AD.map((ad, i) => ({ ad, metin: ST_METIN[i], ciz: (S) => stDetay(S, i) })),
-    ortak: (S, i) => stKutular(S, i)
-  });
-
-  /* ---------- 3) Feokromositoma yönetim zaman çizelgesi ---------- */
-  const FEO_AD = ['1. α-Blokaj', '2. β-Blokaj sırası', '3. İndüksiyon & kriz', '4. Ligasyon sonrası'];
-  const FEO_METIN = [
-    'Fenoksibenzamin ile preoperatif α-blokaj hipertansiyonu düzeltir ve ağır kronik hipovoleminin yerine konmasını sağlar; hacim genişledikçe hematokritin düşmesi altta yatan anemiyi açığa çıkarabilir. [[K7 s. 1431]]',
-    'β-bloker yalnızca α-blokaj iyice sağlandıktan sonra kalp hızını kontrol etmek için başlanır; α-blokaj olmadan β-blokaj verilmesi feokromositomalı hastada yıkıcı hipertansiyonu başlatabilir. [[K7 s. 1431]]',
-    'İnvaziv arteriyel basınç izlemi şarttır ve entübasyon derin genel anestezi sağlanmadan denenmez; krizde fentolamin, nitroprussid, nikardipin veya klevidipin kullanılır, efedrin, büyük ketamin bolusu, halotan ve yüksek doz morfin ile atrakuryumdan kaçınılır. [[K7 s. 1432]]',
-    'Tümör veni bağlanınca hipovolemi, süren adrenerjik blokaj ve yüksek katekolaminlerin ani kesilmesiyle hipotansiyon gelişir; hacim ekokardiyografiyle değerlendirilir ve fenilefrin veya norepinefrin infüzyonu sıklıkla gerekir. [[K7 s. 1432]]'
-  ];
-  function feoKutular(S, ak) {
+  function adrCiz(S, t, p) {
+    const m = p.m, st = ADR[m], dar = S.dar;
+    const H = dar ? olcek(1, 40, 4) : olcek(1, 20, 30);
     let s = '';
-    const w = S.dar ? 165 : 145;
-    FEO_AD.forEach((ad, k) => {
-      const on = k === ak;
-      const x = S.dar ? 10 + (k % 2) * 175 : 8 + k * 158;
-      const y = S.dar ? 8 + Math.floor(k / 2) * 44 : 10;
-      s += S.kutu(x, y, w, 34, { yazi: ad, yc: 'b k', dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.5 });
-      if (!S.dar && k < 3) s += S.ok([[x + w + 1, y + 17], [x + w + 13, y + 17]], { renk: 'muted' });
-    });
+    /* renin → anjiyotensin halkası (böbrekten kortekse) */
+    const lev = st.ren == null ? 0.35 : st.ren;
+    s += S.ok([ [22, 176], [4, 176], [4, 24], [78, 24], [80, 62]].map((q) => H.p(q[0], q[1])),
+      { renk: m === 'sekonder' ? 'crit' : 'muted', w: 1.2 + 3 * lev, kesik: m === 'primer' || m === 'eksik', soluk: m === 'eksik' });
+    s += etiket(S, H.p(10, 16), 'Renin → AT II/III', { c: 'k b', renk: m === 'sekonder' ? 'crit' : 'muted' });
+    s += bez(S, H, { adenom: m === 'primer', atrofi: m === 'eksik' });
+    /* aldosteron oku */
+    const yolA = dar ? [H.p(172, 96), [336, 100], [336, 410]] : [H.p(172, 96), [262, 126], [262, 170], [298, 170]];
+    s += S.ok(yolA, { renk: 'warn', w: 1.2 + 3.4 * st.ald, soluk: m === 'eksik' });
+    s += S.t(dar ? 222 : 196, dar ? 94 : 120, 'Aldosteron', { c: 'k b', renk: 'warn' });
+    /* göstergeler */
+    const gx = dar ? 10 : 300, gw = dar ? 316 : 320, gy = dar ? 262 : 10;
+    s += gosterge(S, gx, gy, gw, 'Renin', st.ren) + gosterge(S, gx, gy + 22, gw, 'Aldosteron', st.ald) + gosterge(S, gx, gy + 44, gw, 'Kortizol', st.kor);
+    s += tubul(S, dar ? 10 : 300, dar ? 350 : 100, dar ? 340 : 320, t, st, m === 'eksik');
+    /* korteks / medulla lejantı */
+    const by = dar ? 600 : 296;
+    s += nokta(S, (dar ? 10 : 20) + 5, by - 5, 5, 'warn') + nokta(S, (dar ? 10 : 20) + 5, by + 13, 5, 'clin');
+    s += S.t((dar ? 10 : 20) + 15, by, dar ? ['Korteks: aldosteron, kortizol ve androjen', 'Medulla: %80 epinefrin'] : ['Korteks: aldosteron, kortizol, androjen', 'Medulla: katekolamin, %80 epinefrin'], { c: 'k', lh: 18 });
     return s;
   }
-  function feoDetay(S, i) {
-    const W = S.w, dar = S.dar, y0 = dar ? 102 : 62, x = 10, w = W - 20;
-    if (i === 0) {
-      return blok(S, x, y0, w, 'Preoperatif hazırlık hedefleri', [
-        'İlaç: fenoksibenzamin (nonkompetitif α-bloker)',
-        'İzlem: istirahat KB, ortostatizm, ektopi, EKG iskemi',
-        'Plazma hacmi ve eritrosit kitlesi ↓ → kronik hipovolemi',
-        'Hacim dolunca hematokrit düşer → gizli anemi ortaya çıkar'
-      ], { dolgu: 'basic-soft', renk: 'basic' }).s;
-    }
-    if (i === 1) {
-      let s = S.kutu(x, y0, w, dar ? 56 : 50, {
-        yazi: dar ? ['DOĞRU SIRA:', 'Önce α-blokaj → Sonra β-blokaj'] : 'DOĞRU SIRA: Önce α-blokaj → Sonra β-blokaj',
-        dolgu: 'ok-soft', renk: 'ok', yc: 'b k'
+
+  /* ---------- 2) Hidrokortizon stres dozu: iki rejimin 24 saatlik toplam dozu ---------- */
+  VIZ.kl14c_steroid = (el) => SEKIL.grafik(el, {
+    baslik: 'Hidrokortizon stres dozu: iki rejimin toplam dozu', vb: [640, 340], vbDar: [380, 400],
+    x: { min: 0, max: 24, ad: 'Ameliyat başlangıcından sonra saat', adimlar: [0, 8, 16, 24] },
+    y: { min: 0, max: 350, ad: 'Toplam hidrokortizon (mg)', adimlar: [0, 100, 200, 300] },
+    secenek: { id: 'r', ad: 'Rejim', liste: [{ d: 'iki', ad: 'İki rejim' }, { d: 'gel', ad: 'Geleneksel' }, { d: 'dus', ad: 'Düşük doz' }] },
+    param: [{ id: 'h', ad: 'Okunan saat', min: 0, max: 24, adim: 1, deger: 12, birim: 'sa' }],
+    egriler: [
+      { f: (x) => gel(x), renk: 'clin', w: 3, goster: (p) => p.r !== 'dus' },
+      { f: (x) => dus(x), renk: 'ok', w: 3, goster: (p) => p.r !== 'gel' },
+      { f: (x) => endo(x), renk: 'muted', kesik: true }
+    ],
+    dikey: (p) => [{ x: p.h, ad: `${p.h} sa` }],
+    noktalar: (p) => [
+      ...(p.r !== 'dus' ? [{ x: p.h, y: gel(p.h), renk: 'clin' }] : []),
+      ...(p.r !== 'gel' ? [{ x: p.h, y: dus(p.h), renk: 'ok' }] : [])
+    ],
+    ek: (S, p, X, Y) => {
+      let s = S.cizgi([ [X(0), Y(300)], [X(24), Y(300)] ], { renk: 'crit', w: 1.5, kesik: true });
+      s += S.t(X(0.4), Y(300) - 8, S.dar ? 'Maks. stres >300 mg/gün' : 'Maksimal streste günlük kortizol >300 mg', { c: 'k', renk: 'crit' });
+      if (p.r !== 'dus') [0, 8, 16].forEach((h, i) => {
+        s += S.ok([ [X(h) + 1, Y(100 * i) - 2], [X(h) + 1, Y(100 * (i + 1)) + 6]], { renk: 'clin', w: 2.4 });
+        s += S.t(X(h) + 7, Y(100 * (i + 1)) + 16, i ? (S.dar ? '100' : '100 mg İV') : (S.dar ? '100 geleneksel' : 'Geleneksel: 100 mg İV'), { c: 'k b', renk: 'clin' });
       });
-      s += S.kutu(x, y0 + (dar ? 66 : 62), w, 64, {
-        yazi: dar
-          ? ['TEHLİKE: α olmadan β-blokaj', '→ Yıkıcı hipertansiyon']
-          : 'TEHLİKE: α-blokaj olmadan β-blokaj → karşılanmamış α etkiyle yıkıcı hipertansiyon',
-        dolgu: 'crit-soft', renk: 'crit', yc: 'b k'
-      });
+      if (p.r !== 'gel') {
+        s += S.t(X(0) + 7, Y(25) - 8, S.dar ? '25 düşük doz' : 'Düşük doz: 25 mg indüksiyonda', { c: 'k b', renk: 'ok' });
+        s += S.t(X(S.dar ? 15 : 17), Y(dus(17)) + (S.dar ? 26 : -12), S.dar ? '+100/24 sa' : '+100 mg / 24 sa infüzyon', { c: 'k b', renk: 'ok', a: 'middle' });
+      }
+      s += S.t(X(23.6), Y(endo(23.6)) - 8, S.dar ? '≈20 mg/gün' : 'stressiz endojen ≈20 mg/gün', { c: 'k', renk: 'muted', a: 'end' });
       return s;
+    },
+    okuma: (p) => {
+      const h = p.h, g = gel(h), d = Math.round(dus(h)), e = Math.round(endo(h));
+      const a = p.r !== 'dus' ? `geleneksel rejimde <b>${g} mg</b>` : '', b = p.r !== 'gel' ? `düşük doz rejimde <b>${d} mg</b>` : '';
+      return `${h}. saate kadar verilen toplam hidrokortizon: ${[a, b].filter(Boolean).join(', ')}; stressiz endojen üretim aynı sürede ≈${e} mg’dır. [[K7 s. 1430]] Geleneksel rejim ameliyat sabahından 8 saatte bir 100 mg’dır, çünkü maksimal streste kortizol salgısı 300 mg/gün’ü aşabilir; düşük doz rejim (indüksiyonda 25 mg, sonra 24 saatte 100 mg) eşit ya da daha yüksek kortizol düzeyi sağlar ve diyabetlide uygundur. [[K7 s. 1430]]`;
     }
-    if (i === 2) {
-      const a = ['Arter kanülü (kalp hastalığında santral hat + TEE)', 'Derin anestezi (± trakeal LA) sonrası entübasyon', 'Tedavi: fentolamin, nitroprussid, nikardipin, klevidipin'];
-      const b = ['Kaçın: efedrin, hipoventilasyon, yüksek ketamin', 'Kaçın: halotan (aritmojenik duyarlılık)', 'Kaçın: yüksek doz atrakuryum / morfin (histamin)'];
-      if (dar) {
-        const k1 = blok(S, x, y0, w, 'İzlem ve kriz tedavisi', a, { dolgu: 'clin-soft', renk: 'clin' });
-        return k1.s + blok(S, x, y0 + k1.h + 10, w, 'Kaçınılanlar', b, { dolgu: 'crit-soft', renk: 'crit' }).s;
-      }
-      const cw = (w - 14) / 2;
-      return blok(S, x, y0, cw, 'İzlem ve kriz tedavisi', a, { dolgu: 'clin-soft', renk: 'clin' }).s +
-        blok(S, x + cw + 14, y0, cw, 'Kaçınılanlar', b, { dolgu: 'crit-soft', renk: 'crit' }).s;
-    }
-    return blok(S, x, y0, w, dar ? 'Ven ligasyonu sonrası hipotansiyon' : 'Tümör veni bağlanınca gelişen hipotansiyon', [
-      'Neden: hipovolemi + süren blokaj + katekolamin kesilmesi',
-      'Hacim kılavuzu: eko veya noninvaziv debi/atım hacmi',
-      'Vazopresör: fenilefrin veya norepinefrin infüzyonu',
-      'Postoperatif HT nadirdir → çıkarılmamış gizli tümör'
-    ], { dolgu: 'warn-soft', renk: 'warn' }).s;
-  }
-  VIZ.kl14c_feo = (el) => SEKIL.adim(el, {
-    baslik: 'Feokromositoma yönetim zaman çizelgesi', vb: [640, 260], vbDar: [360, 415], oto: false,
-    adimlar: FEO_AD.map((ad, i) => ({ ad, metin: FEO_METIN[i], ciz: (S) => feoDetay(S, i) })),
-    ortak: (S, i) => feoKutular(S, i)
   });
+  const gel = (x) => (x >= 24 ? 300 : 100 * (Math.floor(x / 8) + 1));
+  const dus = (x) => 25 + (100 * x) / 24;
+  const endo = (x) => (20 * x) / 24;
 
-  /* ---------- 4) Morbid obezite: VKİ, solunum, doz ve OSA ---------- */
-  const OB_SEC = [
-    { d: 'mekanik', ad: 'Solunum ve pozisyon' },
-    { d: 'ilac', ad: 'İlaç ve nöroaksiyel doz' },
-    { d: 'osa', ad: 'OSA ve postop dönem' }
-  ];
-  function obSinif(v) {
-    if (v > 40) return ['İleri (morbid) obezite (>40)', 'crit'];
-    if (v >= 30) return ['Obezite (≥30)', 'warn'];
-    if (v >= 24) return ['Fazla kilolu (≥24, K7)', 'basic'];
-    return ['Fazla kilo eşiğinin altı (<24)', 'ok'];
+  /* ---------- 3) Feokromositoma: katekolamin, α₁ reseptör, monitör (mekanizma animasyonu) ---------- */
+  VIZ.kl14c_feo = (el) => SEKIL.sahne(el, {
+    baslik: 'Feokromositoma: katekolamin, α₁ reseptör ve hemodinami', vb: [640, 336], vbDar: [360, 530], hareket: true,
+    secenek: { id: 'd', ad: 'Aşama', liste: [
+      { d: 'yok', ad: 'Blokajsız' }, { d: 'alfa', ad: '1 α-blokaj' }, { d: 'beta', ad: '2 α + β' },
+      { d: 'manip', ad: '3 Manipülasyon' }, { d: 'lig', ad: '4 Ven ligasyonu' }, { d: 'yanlis', ad: 'Yanlış: α’sız β' }] },
+    ciz: feoCiz, metin: (p) => FEO_METIN[p.d]
+  });
+  const FEO = {
+    yok: { cat: 1, a: 0, b: 0, r: 10, kb: 'yuksek', kh: 2.0,
+      d: 'Paroksismal HT, baş ağrısı, terleme, çarpıntı', dd: ['Paroksismal HT, baş ağrısı,', 'terleme, çarpıntı'] },
+    alfa: { cat: 1, a: 1, b: 0, r: 28, kb: 'normal', kh: 1.9,
+      d: 'Fenoksibenzamin: KB ↓, plazma hacmi ↑, Hct ↓ (gizli anemi)', dd: ['Fenoksibenzamin: KB ↓,', 'plazma hacmi ↑, Hct ↓'] },
+    beta: { cat: 1, a: 1, b: 1, r: 28, kb: 'normal', kh: 1.15,
+      d: 'β-bloker ancak α-blokaj iyice yerleştikten sonra', dd: ['β-bloker ancak α-blokaj', 'iyice yerleştikten sonra'] },
+    yanlis: { cat: 1, a: 0, b: 1, r: 7, kb: 'cok', kh: 1.15,
+      d: 'α-blokajsız β-blokaj → yıkıcı hipertansiyon', dd: ['α-blokajsız β-blokaj →', 'yıkıcı hipertansiyon'] },
+    manip: { cat: 2.2, a: 1, b: 1, r: 18, kb: 'dalga', kh: 1.5,
+      d: 'Fentolamin · nitroprussid · nikardipin · klevidipin', dd: ['Fentolamin · nitroprussid ·', 'nikardipin · klevidipin'] },
+    lig: { cat: 0, a: 1, b: 1, r: 24, kb: 'dusuk', kh: 1.2, lig: 1, vp: 1,
+      d: 'Hipotansiyon → hacim + fenilefrin / norepinefrin', dd: ['Hipotansiyon → hacim +', 'fenilefrin / norepinefrin'] }
+  };
+  const FEO_METIN = {
+    yok: 'Tümörden salınan katekolaminler arteriol α₁ reseptörlerini uyarır: damar daralır, kalp hızlanır. Paroksismal hipertansiyon, baş ağrısı, terleme ve çarpıntı ana bulgulardır; tanısız tümör karın manipülasyonunda beklenmedik hipertansiyon ve taşikardiyle ortaya çıkabilir. [[K7 s. 1431]]',
+    alfa: 'Nonkompetitif α-bloker fenoksibenzamin hipertansiyonu ve kronik hipovolemiyi düzeltir; dolaşan hacim genişledikçe hematokritin düşmesi altta yatan anemiyi açığa çıkarabilir. Yeterliği istirahat ve ortostatik KB, kalp hızı, ventriküler ektopi ve EKG iskemisiyle değerlendirilir. [[K7 s. 1431]]',
+    beta: 'Kalp hızını kontrol etmek gerekirse β-blokaja ancak α-blokaj iyice sağlandıktan sonra başlanır; monitörde hız yavaşlar, KB normal kalır. [[K7 s. 1431]]',
+    yanlis: 'α-blokaj olmadan başlanan β-blokaj feokromositomalı hastada yıkıcı hipertansiyonu tetikleyebilir: reseptörler açık, damar dar, basınç çok yüksek. [[K7 s. 1431]]',
+    manip: 'İndüksiyon ve tümör manipülasyonunda katekolamin salımı artar; invaziv arter basıncı izlenir ve entübasyon derin anestezi sağlanmadan denenmez. Fentolamin, nitroprussid, nikardipin ya da klevidipin kullanılır; efedrin, hipoventilasyon, büyük ketamin bolusu, halotan ve yüksek doz atrakuryum ya da morfinden kaçınılır. [[K7 s. 1432]]',
+    lig: 'Tümör veni bağlanınca katekolamin akışı durur; hipovolemi, süren adrenerjik blokaj ve yüksek katekolaminlere gelişmiş tolerans hipotansiyon yapar. Hacim eko ya da noninvaziv debi/atım hacmiyle değerlendirilir, sıklıkla fenilefrin ya da norepinefrin infüzyonu gerekir. [[K7 s. 1432]]'
+  };
+  function feoTumor(S, H, t, st) { /* tasarım kutusu 10..240 × 10..300 */
+    const B = ic(H, 0.75, 10, 70);
+    let s = yol(S, H.d('M200 24L226 24L226 300L200 300Z'), 'basic-soft', 'basic', 1.6);
+    s += boru(S, H.d('M120 103L202 103'), 'basic', Math.max(7, 12 * H.k));
+    s += bez(S, B, { tumor: true });
+    if (st.lig) s += yol(S, H.d('M161 90L161 116'), null, 'ink', 4) + yol(S, H.d('M171 90L171 116'), null, 'ink', 4);
+    if (st.cat > 0) s += akisH(S, H, [ [98, 104], [200, 104], [213, 104], [213, 26]], t, { renk: 'accent', n: Math.round(4 * st.cat), hiz: st.cat > 1.5 ? 0.3 : 0.18, r: 4 });
+    s += etiket(S, H.p(14, 56), 'Feokromositoma', { c: 'k b', renk: 'crit' });
+    s += etiket(S, H.p(213, 18), 'VCI', { c: 'k b', a: 'middle' });
+    if (!S.dar) s += etiket(S, H.p(165, 132), st.lig ? 'Ven bağlandı' : 'Adrenal ven', { c: 'k', a: 'middle', renk: st.lig ? 'ink' : 'muted' });
+    else if (st.lig) s += etiket(S, H.p(120, 150), 'Ven bağlandı', { c: 'k b' });
+    return s;
   }
-  function obCiz(S, t, p) {
-    const W = S.w, dar = S.dar, v = p.vki, [snf, col] = obSinif(v);
+  function feoArteriol(S, H, t, st) { /* tasarım kutusu 262..448 × 40..260 */
+    const cy = 150, x1 = 262, x2 = 448, dw = 16, k = H.k;
+    const r = st.r + Math.sin(t * st.kh * 2 * Math.PI) * 1.2;
     let s = '';
-    const barX = 16, barW = W - 32, barY = 34;
-    const xOf = (z) => barX + ((z - 20) / 30) * barW;
-    s += S.t(barX, 20, dar ? `VKİ ${v}: ${snf}` : `VKİ: ${v} kg/m² · ${snf}`, { c: 'b', renk: col });
-    s += S.kutu(barX, barY, xOf(24) - barX, 16, { r: 4, dolgu: 'ok-soft', renk: 'ok' });
-    s += S.kutu(xOf(24), barY, xOf(30) - xOf(24), 16, { r: 2, dolgu: 'basic-soft', renk: 'basic' });
-    s += S.kutu(xOf(30), barY, xOf(40) - xOf(30), 16, { r: 2, dolgu: 'warn-soft', renk: 'warn' });
-    s += S.kutu(xOf(40), barY, barX + barW - xOf(40), 16, { r: 4, dolgu: 'crit-soft', renk: 'crit' });
-    const mx = xOf(v);
-    s += S.daire(mx, barY + 8, 8, { dolgu: col, renk: 'paper', w: 2 });
-    [24, 30, 40].forEach((e) => {
-      s += S.t(xOf(e), barY + 32, String(e), { a: 'middle', c: 'k m' });
+    s += yol(S, H.d(`M${x1} ${cy - r}L${x2} ${cy - r}L${x2} ${cy + r}L${x1} ${cy + r}Z`), 'crit-soft', null, 0, 0.45);
+    [ [cy - r - dw, cy - r], [cy + r, cy + r + dw]].forEach(([a, b]) => {
+      s += yol(S, H.d(`M${x1} ${a}L${x2} ${a}L${x2} ${b}L${x1} ${b}Z`), 'warn-soft', 'warn', 1.4);
+      for (let x = x1 + 12; x < x2 - 6; x += 22) { const q = H.p(x, (a + b) / 2); s += elips(S, q[0], q[1], 9 * k, 3.4 * k, 'warn', null, 0, 0.55); }
     });
-
-    const y0 = 78, x = 10, w = W - 20;
-    if (p.g === 'mekanik') {
-      const a = [
-        'Göğüs duvarı yağ yükü → kompliyans ↓',
-        'Abdominal kitle diyaframı yukarı iter',
-        'Sırtüstü / Trendelenburg: FRC < kapanma kap.',
-        'Alveoler kapanma → V/Q uyumsuzluğu, hipoksemi'
-      ];
-      const b = [
-        'Entübasyon rampası + VL / fiberoptik hazırlık',
-        'Yüksek FiO₂ (litotomi, Trendelenburg, prone)',
-        'Subdiyafragmatik kompres → IVC basısı, KB ↓',
-        'Hiperkapni → yaklaşan komplikasyon uyarısı'
-      ];
-      if (dar) {
-        const k1 = blok(S, x, y0, w, 'Solunum mekaniği', a, { dolgu: 'clin-soft', renk: 'clin' });
-        return s + k1.s + blok(S, x, y0 + k1.h + 10, w, 'İntraoperatif önlem', b, { dolgu: 'accent-soft', renk: 'accent' }).s;
-      }
-      const cw = (w - 14) / 2;
-      return s + blok(S, x, y0, cw, 'Solunum mekaniği', a, { dolgu: 'clin-soft', renk: 'clin' }).s +
-        blok(S, x + cw + 14, y0, cw, 'İntraoperatif önlem', b, { dolgu: 'accent-soft', renk: 'accent' }).s;
+    for (let x = x1 + 18; x < x2 - 8; x += 30) {
+      [ [cy - r, 1], [cy + r, -1]].forEach(([yy, sg]) => {
+        s += yol(S, H.d(`M${x} ${yy}L${x} ${yy + 6 * sg}L${x - 4} ${yy + 11 * sg}M${x} ${yy + 6 * sg}L${x + 4} ${yy + 11 * sg}`), null, 'clin', 1.6);
+        const q = H.p(x, yy + 12 * sg);
+        if (st.a) s += S.kutu(q[0] - 3.5, q[1] - 3.5, 7, 7, { r: 1.5, dolgu: 'ok', renk: 'ok', w: 1, soluk: st.vp });
+        else if (st.cat > 0 && Math.sin(t * 3 + x) > -0.3) s += nokta(S, q[0], q[1], 3.6, 'accent');
+      });
     }
-    if (p.g === 'ilac') {
-      const a = [
-        'Suda çözünenler (NMB): Vd küçük → İVA ile dozla',
-        'Fentanil/sufentanil: Vd çok geniş, obezite etkisi az',
-        'Volatiller: metabolizma ↑, indüksiyon/uyanma uzun'
-      ];
-      const b = [
-        'Epidural/spinal: segment başına %20–25 az LA',
-        'Neden: epidural yağ + geniş venler → BOS hacmi ↓',
-        'Rejyonal + multimodal: DVT profilaksisini bozmaz'
-      ];
-      if (dar) {
-        const k1 = blok(S, x, y0, w, 'Sistemik ilaç dağılımı', a, { dolgu: 'basic-soft', renk: 'basic' });
-        return s + k1.s + blok(S, x, y0 + k1.h + 10, w, 'Nöroaksiyel ve rejyonal', b, { dolgu: 'ok-soft', renk: 'ok' }).s;
-      }
-      const cw = (w - 14) / 2;
-      return s + blok(S, x, y0, cw, 'Sistemik ilaç dağılımı', a, { dolgu: 'basic-soft', renk: 'basic' }).s +
-        blok(S, x + cw + 14, y0, cw, 'Nöroaksiyel ve rejyonal', b, { dolgu: 'ok-soft', renk: 'ok' }).s;
-    }
-    const a = [
-      'OSA: hiperkapni, polisitemi, sağ kalp yetersizliği',
-      'Sedatif / opioid premedikasyonundan kaçın',
-      'Kardiyovasküler: kalp debisi ↑, LVH, pulmoner HT'
-    ];
-    const b = [
-      'Tam uyanık + tam NMB geri dönüşü sonrası ekstübasyon',
-      '45° modifiye oturur pozisyon + nakilde O₂',
-      'Hipoksemi riski günlerce sürer → O₂ ve/veya CPAP'
-    ];
-    if (dar) {
-      const k1 = blok(S, x, y0, w, 'OSA ve dolaşım yükü', a, { dolgu: 'warn-soft', renk: 'warn' });
-      return s + k1.s + blok(S, x, y0 + k1.h + 10, w, 'Postoperatif koruma', b, { dolgu: 'clin-soft', renk: 'clin' }).s;
-    }
-    const cw = (w - 14) / 2;
-    return s + blok(S, x, y0, cw, 'OSA ve dolaşım yükü', a, { dolgu: 'warn-soft', renk: 'warn' }).s +
-      blok(S, x + cw + 14, y0, cw, 'Postoperatif koruma', b, { dolgu: 'clin-soft', renk: 'clin' }).s;
+    if (st.cat > 0) [-0.4, 0.4].forEach((o, i) => { s += akisH(S, H, [ [x1, cy + r * o], [x2, cy + r * o]], t + i, { renk: 'accent', n: Math.max(1, Math.round(3 * st.cat)), hiz: 0.22, r: 3.6 }); });
+    if (st.vp) s += akisH(S, H, [ [x1, cy], [x2, cy]], t, { renk: 'ok', n: 4, hiz: 0.22, r: 4 });
+    s += etiket(S, H.p(355, 58), 'Arteriol · α₁ reseptör', { c: 'k b', a: 'middle' });
+    const dur = st.r < 12 ? ['Damar dar', 'crit'] : st.r < 22 ? ['Daralma sürüyor', 'warn'] : ['Damar geniş', 'ok'];
+    s += etiket(S, H.p(355, 244), dur[0], { c: 'k b', a: 'middle', renk: dur[1] });
+    if (st.a) { const q = H.p(300, 270); s += S.rozet(q[0], q[1], 'α-bloker', { dolgu: 'ok-soft', renk: 'ok' }); }
+    if (st.vp) { const q = H.p(410, 270); s += S.rozet(q[0], q[1], 'vazopresör', { dolgu: 'ok-soft', renk: 'ok' }); }
+    return s;
   }
+  const KB = { dusuk: [0.16, 0.38, 'warn', '↓ hipotansiyon'], normal: [0.3, 0.6, 'ok', 'normal'], yuksek: [0.5, 0.84, 'crit', '↑ hipertansiyon'], cok: [0.62, 0.98, 'crit', '↑↑ yıkıcı HT'] };
+  function abp(ph) { if (ph < 0.12) return Math.sin((ph / 0.12) * Math.PI / 2); const v = Math.exp(-(ph - 0.12) * 3.2); return v + 0.08 * Math.exp(-Math.pow((ph - 0.36) / 0.03, 2)); }
+  function ekg(ph) {
+    const g = (c, w, a) => a * Math.exp(-Math.pow((ph - c) / w, 2));
+    return g(0.1, 0.025, 0.12) + g(0.22, 0.008, -0.1) + g(0.25, 0.01, 1) + g(0.28, 0.01, -0.25) + g(0.5, 0.05, 0.25);
+  }
+  function monitor(S, x, y, w, h, t, st) {
+    let s = S.kutu(x, y, w, h, { r: 10, dolgu: 'paper', renk: 'line' });
+    let sv = st.kb, lv;
+    if (sv === 'dalga') { const e = Math.pow(Math.max(0, Math.sin(t * 1.3)), 2); lv = [0.3 + 0.32 * e, 0.6 + 0.38 * e, 'crit', 'ani dalgalanma']; } else lv = KB[sv];
+    const ya = y + 30, ha = h * 0.36, ye = ya + ha + 30, he = h * 0.18, N = 90;
+    s += S.t(x + 10, y + 20, 'Arter basıncı', { c: 'k b' });
+    [KB.normal[0], KB.normal[1]].forEach((v) => { s += yol(S, `M${x + 8} ${f1(ya + ha * (1 - v))}L${x + w - 8} ${f1(ya + ha * (1 - v))}`, null, 'muted', 1, 0.7, true); });
+    const pa = [], pe = [];
+    for (let i = 0; i <= N; i++) {
+      const tau = t - 3 * (1 - i / N), ph = (((tau * st.kh) % 1) + 1) % 1, xx = x + 8 + (w - 16) * (i / N);
+      pa.push([xx, ya + ha * (1 - (lv[0] + (lv[1] - lv[0]) * abp(ph)))]);
+      pe.push([xx, ye + he * 0.7 - he * 0.75 * ekg(ph)]);
+    }
+    s += S.cizgi(pa, { renk: lv[2], w: 2.2 }) + S.cizgi(pe, { renk: 'basic', w: 1.8 });
+    s += S.t(x + 10, ye - 12, 'EKG', { c: 'k b' });
+    const atim = Math.exp(-Math.pow((((t * st.kh) % 1) - 0.25) / 0.08, 2));
+    s += S.daire(x + 52, ye - 17, 4 + 2.5 * atim, { dolgu: 'crit', renk: 'paper', w: 1 });
+    if (st.b) s += S.rozet(x + w - 46, ye - 17, 'β-bloker', { dolgu: 'basic-soft', renk: 'basic' });
+    s += S.t(x + 10, y + h - 30, `KB: ${lv[3]}`, { c: 'k b', renk: lv[2] });
+    s += S.t(x + 10, y + h - 11, `Kalp hızı: ${st.kh > 1.7 ? 'taşikardi' : st.kh > 1.3 ? 'artmış' : 'kontrollü'}`, { c: 'k b', renk: st.kh > 1.7 ? 'crit' : 'ink' });
+    return s;
+  }
+  function feoCiz(S, t, p) {
+    const st = FEO[p.d], dar = S.dar;
+    const A = dar ? olcek(0.7, 10, 6, 10, 10) : olcek(1, 0, 0);
+    const B = dar ? olcek(0.85, 180, 6, 262, 40) : olcek(1, 0, 0);
+    let s = feoTumor(S, A, t, st) + feoArteriol(S, B, t, st);
+    s += dar ? monitor(S, 10, 230, 340, 244, t, st) : monitor(S, 466, 22, 166, 270, t, st);
+    s += dar ? S.t(10, 500, st.dd, { c: 'b k', lh: 18, renk: p.d === 'yanlis' ? 'crit' : 'ink' })
+      : S.t(20, 324, st.d, { c: 'b k', renk: p.d === 'yanlis' ? 'crit' : 'ink' });
+    return s;
+  }
+
+  /* ---------- 4) Morbid obezite: FRC – kapanma kapasitesi, diyafram ve alveoller ---------- */
   VIZ.kl14c_obezite = (el) => SEKIL.sahne(el, {
-    baslik: 'VKİ sınıflaması, solunum mekaniği ve doz ölçekleme', vb: [640, 260], vbDar: [360, 440],
-    secenek: { id: 'g', ad: 'Görünüm', liste: OB_SEC },
+    baslik: 'Obezitede FRC, kapanma kapasitesi ve pozisyon', vb: [640, 336], vbDar: [360, 540], hareket: true,
+    secenek: { id: 'poz', ad: 'Pozisyon', liste: Object.keys(POZ).map((d) => ({ d, ad: POZ[d].ad })) },
     param: [{ id: 'vki', ad: 'Vücut kitle indeksi (VKİ)', min: 22, max: 50, adim: 1, deger: 42, birim: 'kg/m²' }],
     ciz: obCiz,
     metin: (p) => {
-      if (p.g === 'mekanik') return 'Göğüs duvarı kompliyansı azalır ve diyafram yukarı itilir; sırtüstü ile Trendelenburg pozisyonlarında FRC kapanma kapasitesinin altına inerek V/Q uyumsuzluğu ve hipoksemi oluşturur, entübasyon rampası yardımcıdır. [[K7 s. 1433]][[K7 s. 1435]]';
-      if (p.g === 'ilac') return 'Nöromüsküler blokerler gibi suda çözünen ilaçlar ideal vücut ağırlığına (İVA) göre dozlanır; epidural yağ ve genişlemiş venler BOS hacmini azalttığından nöroaksiyel bloklarda segment başına %20–25 daha az lokal anestezik gerekir. [[K7 s. 1435–1436]]';
-      return 'Solunum yetersizliği başlıca postoperatif sorundur; tam uyanık ve kas gevşetici etkisi geri dönmüş ekstübasyon, 45° modifiye oturur pozisyon, günlerce süren hipoksemi riski için ek O₂ ve CPAP düşünülmelidir. [[K7 s. 1434]][[K7 s. 1436]]';
+      const F = frcOf(p), alt = F < CC;
+      const sin = `VKİ = kg / m²; K7 ≥24 kg/m²’yi fazla kilolu, ≥30’u obez, >40’ı ileri (morbid) obez sayar. [[K7 s. 1432–1433]] `;
+      const mek = alt
+        ? `Bu VKİ ve <b>${POZ[p.poz].ad.toLowerCase()}</b> pozisyonda FRC kapanma kapasitesinin altına iner: normal tidal solunumda bağımlı alveoller ekspiryum sonunda kapanır, V/Q uyumsuzluğu ve hipoksemi gelişir. [[K7 s. 1433]]`
+        : `Bu VKİ ve <b>${POZ[p.poz].ad.toLowerCase()}</b> pozisyonda FRC henüz kapanma kapasitesinin üzerindedir. Göğüs duvarı yağı kompliyansı azaltır, abdominal kitle diyaframı iter; sırtüstü ve Trendelenburg bu düşüşü artırır. [[K7 s. 1433]]`;
+      const poz = p.poz === 'otur' ? ' Postoperatif 45° modifiye oturur pozisyon ventilasyonu ve oksijenasyonu iyileştirir. [[K7 s. 1436]]' : '';
+      return sin + mek + poz + ' Hacimler şematiktir.';
     }
   });
-
-  /* ---------- 5) Karsinoid tümör yolu ve mediyatörler ---------- */
-  const KAR_SEC = [
-    { d: 'portal', ad: 'Portal geçiş ve kaçış' },
-    { d: 'serotonin', ad: 'Serotonin' },
-    { d: 'kallikrein', ad: 'Kallikrein' },
-    { d: 'histamin', ad: 'Histamin' },
-    { d: 'yonetim', ad: 'Perioperatif koruma' }
-  ];
-  const KAR_METIN = {
-    portal: 'Gastrointestinal karsinoidlerin ürünleri portal dolaşımla karaciğere gidip büyük ölçüde yıkılır; karaciğer metastazı ya da akciğer/over gibi bağırsak dışı tümörler portal dolaşımı atlayarak karsinoid sendroma ve sağ kalp plaklarına yol açar. [[K7 s. 1437]]',
-    serotonin: 'Serotonin vazokonstriksiyon (koroner arter spazmı, hipertansiyon), artmış bağırsak tonusu, su-elektrolit dengesizliği (ishal) ve triptofan eksikliğine (hipoproteinemi, pellagra) neden olur. [[K7 s. 1438]]',
-    kallikrein: 'Kallikrein vazodilatasyon (hipotansiyon, ciltte kızarma) ve bronkokonstriksiyona yol açar; seçili hastalarda kortikosteroidler gibi antikallikrein ilaçlar gündeme gelebilir. [[K7 s. 1438]]',
-    histamin: 'Histamin vazodilatasyon (hipotansiyon, kızarma), aritmiler ve bronkokonstriksiyon yapar; bu nedenle morfin ve atrakuryum gibi histamin salan ilaçların büyük boluslarından kaçınılır. [[K7 s. 1438]]',
-    yonetim: 'Rejyonal anestezi stres hormonu salımını sınırlayabilir; arteriyel izlem, kalp tutulumunda TEE, glukoz izlemi ve oktreotid (uzun etkili somatostatin analoğu) gibi ajanlar açısından endokrinoloji konsültasyonu planlanır. [[K7 s. 1438]]'
-  };
-  function karCiz(S, t, p) {
-    const W = S.w, dar = S.dar, k = p.k;
-    if (k === 'portal') {
-      if (dar) {
-        let s = S.kutu(10, 12, 340, 58, { yazi: ['GI tümör → Portal ven → Karaciğer', 'Yıkılır → Sendrom YOK'], dolgu: 'ok-soft', renk: 'ok', yc: 'b k' });
-        s += S.kutu(10, 84, 340, 68, { yazi: ['Karaciğer metastazı veya', 'akciğer/over tümörü → Portal baypas'], dolgu: 'crit-soft', renk: 'crit', yc: 'b k' });
-        s += S.ok([[180, 152], [180, 178]], { renk: 'crit', w: 2.2 });
-        s += blok(S, 10, 180, 340, 'Sistemik etki ve sağ kalp', ['Kızarma, bronkospazm, ishal, SVT', 'Triküspit ve pulmoner kapakta plak'], { dolgu: 'warn-soft', renk: 'warn' }).s;
-        return s;
-      }
-      let s = S.kutu(16, 18, 170, 60, { yazi: ['GI karsinoid', 'Portal dolaşım'], dolgu: 'ok-soft', renk: 'ok', yc: 'b k' });
-      s += S.ok([[186, 48], [228, 48]], { renk: 'ok', w: 2 });
-      s += S.kutu(230, 18, 180, 60, { yazi: ['Karaciğer', 'Büyük ölçüde metabolize'], dolgu: 'ok-soft', renk: 'ok', yc: 'b k' });
-      s += S.ok([[410, 48], [452, 48]], { renk: 'muted', kesik: true });
-      s += S.kutu(454, 18, 170, 60, { yazi: ['Sendrom yok', '(çoğu cerrahi hasta)'], dolgu: 'paper', renk: 'line', yc: 'b k' });
-
-      s += S.kutu(16, 112, 234, 68, { yazi: ['Karaciğer metastazı /', 'akciğer–over tümörü'], dolgu: 'crit-soft', renk: 'crit', yc: 'b k' });
-      s += S.ok([[250, 146], [308, 146]], { renk: 'crit', w: 2.4 });
-      s += S.kutu(310, 104, 314, 84, {
-        yazi: ['Portal dolaşımı atlar → Karsinoid sendrom', 'Sağ kalp plakları (triküspit / pulmoner)', 'Tanı: idrar/plazma 5-HIAA, kromogranin A'],
-        dolgu: 'warn-soft', renk: 'warn', yc: 'b k'
-      });
-      return s;
-    }
-    if (k === 'yonetim') {
-      return blok(S, 10, 16, W - 20, dar ? 'Karsinoidde anestezi planı' : 'Karsinoid sendromda anestezi koruma planı', [
-        'Salımı tetikleyen teknik ve cerrahi manipülasyondan kaçın',
-        'Kaçın: morfin ve atrakuryumun büyük bolusları (histamin)',
-        'İzlem: arteriyel kateter, kalp tutulumunda TEE, glukoz',
-        'İlaç: somatostatin / oktreotid, metiserjid, steroid'
-      ], { dolgu: 'clin-soft', renk: 'clin' }).s;
-    }
-    const harita = {
-      serotonin: ['Serotonin etkileri', ['Vazokonstriksiyon (koroner spazm, HT)', 'Artmış bağırsak tonusu', 'Su ve elektrolit dengesizliği (ishal)', 'Triptofan eksikliği (hipoproteinemi, pellagra)'], 'basic-soft', 'basic'],
-      kallikrein: ['Kallikrein etkileri', ['Vazodilatasyon → hipotansiyon ve kızarma', 'Bronkokonstriksiyon', 'Antikallikrein seçenek: kortikosteroidler'], 'warn-soft', 'warn'],
-      histamin: ['Histamin etkileri', ['Vazodilatasyon → hipotansiyon ve kızarma', 'Aritmiler (SVT) ve bronkokonstriksiyon', 'Histamin salan morfin/atrakuryum bolusundan kaçın'], 'crit-soft', 'crit']
-    };
-    const [bas, sat, dolgu, renk] = harita[k];
-    return blok(S, 10, 18, W - 20, bas, sat, { dolgu, renk }).s;
+  const POZ = { otur: { ad: '45° oturur', d: 0 }, sirt: { ad: 'Sırtüstü', d: 0.08 }, trend: { ad: 'Trendelenburg', d: 0.13 } };
+  const CC = 0.4, VT = 0.12;
+  const frcOf = (p) => 0.6 - (p.vki - 22) * 0.006 - POZ[p.poz].d;
+  function obSinif(v) {
+    if (v > 40) return ['İleri (morbid) obezite', 'crit'];
+    if (v >= 30) return ['Obezite', 'warn'];
+    if (v >= 24) return ['Fazla kilolu (K7)', 'basic'];
+    return ['Fazla kilo eşiğinin altı', 'ok'];
   }
-  VIZ.kl14c_karsinoid = (el) => SEKIL.sahne(el, {
-    baslik: 'Karsinoid tümör yolu ve mediyatörler', vb: [640, 220], vbDar: [360, 290],
-    secenek: { id: 'k', ad: 'İncele', liste: KAR_SEC },
-    ciz: karCiz, metin: (p) => KAR_METIN[p.k]
-  });
+  const hacim = (F, tau) => F + (VT * (1 - Math.cos((2 * Math.PI * tau) / 4))) / 2;
+  function spiro(S, x0, x1, yb, hh, t, F) {
+    const Y = (v) => yb - v * hh;
+    let s = yol(S, `M${x0} ${Y(1)}L${x0} ${yb}L${x1} ${yb}`, null, 'line', 1.4);
+    s += S.kutu(x0, Y(CC), x1 - x0, yb - Y(CC), { r: 0, dolgu: 'crit-soft', renk: 'crit-soft', w: 0.5 });
+    s += S.t(x0 + 8, yb - 10, 'Hava yolu kapanma bölgesi', { c: 'k', renk: 'crit' });
+    s += yol(S, `M${x0} ${f1(Y(CC))}L${x1} ${f1(Y(CC))}`, null, 'crit', 1.8, 1, true);
+    s += S.t(x1 - 4, Y(CC) + 18, 'Kapanma kapasitesi', { c: 'k b', a: 'end', renk: 'crit' });
+    s += yol(S, `M${x0} ${f1(Y(F))}L${x1} ${f1(Y(F))}`, null, 'basic', 1.6);
+    s += S.t(x0 + 8, Y(F) - 8, 'FRC', { c: 'k b', renk: 'basic' });
+    s += S.t(x0 - 8, (Y(1) + yb) / 2, 'Akciğer hacmi', { c: 'k m', a: 'middle', r: -90 });
+    const N = 160, pts = [];
+    for (let i = 0; i <= N; i++) { const tau = t - 12 * (1 - i / N); pts.push([x0 + (x1 - x0) * (i / N), Y(hacim(F, tau)), hacim(F, tau)]); }
+    s += S.cizgi(pts, { renk: 'ink', w: 2.2 });
+    let seg = [];
+    pts.forEach((q) => { if (q[2] < CC) seg.push(q); else { if (seg.length > 1) s += S.cizgi(seg, { renk: 'crit', w: 3.4 }); seg = []; } });
+    if (seg.length > 1) s += S.cizgi(seg, { renk: 'crit', w: 3.4 });
+    const son = pts[N];
+    s += S.daire(son[0], son[1], 5, { dolgu: son[2] < CC ? 'crit' : 'accent', renk: 'paper', w: 2 });
+    s += S.t(x0 + 8, Y(F + VT) - 10, 'Tidal solunum', { c: 'k m' });
+    return s;
+  }
+  function akciger(S, H, t, p, F) { /* tasarım kutusu 420..630 × 80..320 */
+    const v = hacim(F, t), push = S.clamp(((p.vki - 22) / 28) * 0.6 + (POZ[p.poz].d / 0.13) * 0.4, 0, 1);
+    const ap = 262 - push * 34, th = 3 + (p.vki - 22) * 0.55;
+    let s = '';
+    s += yol(S, H.d(`M430 ${ap + 18}C470 ${ap - 4} 566 ${ap - 4} 606 ${ap + 18}L606 318L430 318Z`), 'warn-soft', 'warn', 1.2, 0.8);
+    s += etiket(S, H.p(518, 306), 'Abdominal kitle', { c: 'k b', a: 'middle', renk: 'warn' });
+    s += yol(S, H.d(`M${428 - th} 100L428 100L428 ${ap + 18}L${428 - th} ${ap + 18}Z`), 'warn-soft', 'warn', 1, 0.9);
+    s += yol(S, H.d(`M608 100L${608 + th} 100L${608 + th} ${ap + 18}L608 ${ap + 18}Z`), 'warn-soft', 'warn', 1, 0.9);
+    s += yol(S, H.d(`M470 96C444 116 434 180 434 ${ap + 16}C470 ${ap - 6} 566 ${ap - 6} 602 ${ap + 16}C602 180 592 116 566 96C546 86 490 86 470 96Z`), 'basic-soft', 'basic', 1.6);
+    s += yol(S, H.d(`M432 ${ap + 17}C470 ${ap - 5} 566 ${ap - 5} 604 ${ap + 17}`), null, 'clin', 3.4);
+    const br = [ [518, 82, 518, 126], [518, 126, 482, 150], [518, 126, 554, 150], [482, 150, 462, 138], [482, 150, 474, 186], [554, 150, 574, 138], [554, 150, 562, 186]];
+    br.forEach(([a, b, c, d]) => { s += yol(S, H.d(`M${a} ${b}L${c} ${d}`), null, 'basic', Math.max(1.5, 4 * H.k)); });
+    const kapali = v < CC, k = H.k;
+    [ [456, 132, 0], [580, 132, 0], [472, 198, 1], [564, 198, 1]].forEach(([x, y, bag]) => {
+      const q = H.p(x, y);
+      if (bag && kapali) { [-9, 0, 9].forEach((o) => { s += elips(S, q[0] + o * k, q[1] + (o ? 2 : -3) * k, 6 * k, 2.2 * k, 'crit-soft', 'crit', 1.2); }); }
+      else { const rr = 8 * k * (0.85 + 0.35 * (v - F) / VT); [ [-7, 3], [7, 3], [0, -6]].forEach(([ox, oy]) => { s += S.daire(q[0] + ox * k, q[1] + oy * k, rr, { dolgu: 'paper', renk: 'basic', w: 1.3 }); }); }
+    });
+    s += etiket(S, H.p(430 - th - 2, 92), 'Göğüs duvarı yağı', { c: 'k', renk: 'warn' });
+    s += etiket(S, H.p(612, ap + 4), 'Diyafram', { c: 'k b', a: 'end', renk: 'clin' });
+    return s;
+  }
+  function obCiz(S, t, p) {
+    const W = S.w, dar = S.dar, v = p.vki, [snf, col] = obSinif(v), F = frcOf(p);
+    let s = '';
+    const barX = 16, barW = W - 32, barY = 30, xOf = (z) => barX + ((z - 20) / 30) * barW;
+    s += S.t(barX, 18, `VKİ ${v} kg/m² · ${snf}`, { c: 'b k', renk: col });
+    [ [20, 24, 'ok'], [24, 30, 'basic'], [30, 40, 'warn'], [40, 50, 'crit']].forEach(([a, b, c]) => { s += S.kutu(xOf(a), barY, xOf(b) - xOf(a), 14, { r: 3, dolgu: c + '-soft', renk: c }); });
+    s += S.daire(xOf(v), barY + 7, 8, { dolgu: col, renk: 'paper', w: 2 });
+    [24, 30, 40].forEach((e) => { s += S.t(xOf(e), barY + 30, String(e), { a: 'middle', c: 'k m' }); });
+    if (dar) {
+      s += spiro(S, 34, 344, 290, 200, t, F);
+      s += akciger(S, hz((x, y) => [62 + (x - 420) * 1.12, 304 + (y - 80) * 0.95], 1), t, p, F);
+    } else {
+      s += spiro(S, 40, 400, 322, 240, t, F);
+      s += akciger(S, olcek(1, 0, 0), t, p, F);
+    }
+    if (F < CC) s += S.rozet(dar ? 190 : 220, dar ? 92 : 98, 'FRC < kapanma kapasitesi · V/Q ↓', { dolgu: 'crit-soft', renk: 'crit' });
+    return s;
+  }
 
-  /* ---------- 6) MEN sendromları ve vaka karar ağacı ---------- */
-  const MEN_SEC = [
-    { d: 'vaka', ad: '36 yaş kadın · kriz' },
-    { d: 'men1', ad: 'MEN Tip 1' },
-    { d: 'men2a', ad: 'MEN Tip 2a' },
-    { d: 'men2b', ad: 'MEN Tip 2b (Tip 3)' },
-    { d: 'sira', ad: 'Cerrahi ve tarama' }
-  ];
+  /* ---------- 5) Karsinoid: portal geçiş, sistemik kaçış ve sağ kalp (mekanizma animasyonu) ---------- */
+  VIZ.kl14c_karsinoid = (el) => SEKIL.sahne(el, {
+    baslik: 'Karsinoid: portal geçiş, sistemik kaçış ve sağ kalp', vb: [640, 350], vbDar: [360, 290], hareket: true,
+    secenek: { id: 'k', ad: 'Tümör yeri', liste: [{ d: 'gi', ad: 'Bağırsak (portal)' }, { d: 'met', ad: 'Karaciğer metastazı' }, { d: 'over', ad: 'Over / akciğer' }] },
+    param: [{ id: 'salim', ad: 'Tümör uyarımı (göreli)', min: 1, max: 5, adim: 1, deger: 2 }],
+    ciz: karCiz,
+    metin: (p) => KAR[p.k] + (p.salim >= 4
+      ? ' Tümörün cerrahi manipülasyonu ve histamin salan ilaçların (morfin, atrakuryum) büyük bolusları salımı artırır; somatostatin (uzun etkili analoğu oktreotid) vazoaktif ürün salımını azaltır. [[K7 s. 1437–1438]]'
+      : ' Kaydırıcıyı artırarak manipülasyon sırasındaki salımı izleyin. Tanı: idrarda 5-HIAA, plazma kromogranin A. [[K7 s. 1437]]')
+  });
+  const KAR = {
+    gi: 'Gastrointestinal karsinoidin ürünleri portal venle karaciğere gider ve büyük ölçüde yıkılır; bu yüzden rezeksiyona giden çoğu hastada karsinoid sendrom gelişmez. [[K7 s. 1437]]',
+    met: 'Karaciğer metastazları portal dolaşımı atlar: serotonin, kallikrein ve histamin hepatik venle VCI’ye ve sağ kalbe ulaşır. Kapak ve miyokartta plak oluşur; triküspit ve pulmoner kapak tutulumu tipiktir. [[K7 s. 1437]]',
+    over: 'Akciğer ya da over gibi bağırsak dışı tümörlerin ürünleri karaciğerden geçmeden sistemik dolaşıma girer; kızarma, bronkospazm, sulu ishal, KB dalgalanması (çoğu kez hipotansiyon) ve supraventriküler aritmi görülür. [[K7 s. 1437]]'
+  };
+  const MED = [ ['Serotonin', 'accent'], ['Kallikrein', 'warn'], ['Histamin', 'crit']];
+  const KALP_YOL = [ [451, 134], [451, 100], [468, 70], [540, 140], [586, 96], [586, 30]];
+  function karCiz(S, t, p) {
+    const dar = S.dar, k = p.k, sis = k !== 'gi', n = 1 + p.salim;
+    const H = dar ? olcek(0.55, 6, 100, 0, 20) : olcek(1, 0, 0);
+    let s = '';
+    /* üst bilgi: etkiler ve mediyatör lejantı */
+    if (sis) {
+      const ch = ['Kızarma', 'Bronkospazm', 'İshal', 'KB dalgalanması', 'SVT'];
+      const yer = dar ? [ [52, 22], [160, 22], [258, 22], [80, 52], [192, 52]] : [ [54, 26], [158, 26], [252, 26], [92, 54], [196, 54]];
+      ch.forEach((c, i) => { s += S.rozet(yer[i][0], yer[i][1], c, { dolgu: 'crit-soft', renk: 'crit' }); });
+    } else s += S.rozet(dar ? 180 : 170, dar ? 34 : 40, 'Karaciğerde yıkım → sendrom yok', { dolgu: 'ok-soft', renk: 'ok' });
+    MED.forEach(([ad, c], i) => { const x = (dar ? 14 : 20) + i * (dar ? 112 : 104), y = dar ? 82 : 84; s += nokta(S, x + 5, y - 5, 5, c) + S.t(x + 15, y, ad, { c: 'k' }); });
+    /* yapılar */
+    s += boru(S, H.d('M40 300C70 262 112 334 150 292C184 254 214 330 252 292'), 'warn', Math.max(9, 18 * H.k));
+    s += boru(S, H.d('M150 286C170 252 228 236 282 206'), 'basic', Math.max(7, 12 * H.k));
+    s += yol(S, H.d('M200 150C226 112 330 100 392 120C408 128 404 150 384 168C350 196 292 214 244 210C214 206 194 186 200 150Z'), 'clin-soft', 'clin', 1.8);
+    s += boru(S, H.d('M384 138C404 136 424 134 444 134'), 'basic', Math.max(7, 12 * H.k));
+    s += yol(S, H.d('M440 92L462 92L462 330L440 330Z'), 'basic-soft', 'basic', 1.5);
+    s += boru(S, H.d('M584 100C588 72 590 48 586 22'), 'crit', Math.max(7, 12 * H.k));
+    s += yol(S, H.d('M432 92C420 62 446 34 478 38C506 42 514 74 500 96C488 108 446 110 432 92Z'), 'crit-soft', 'crit', 1.8);
+    s += yol(S, H.d('M498 98C520 84 572 82 598 104C612 126 590 170 552 190C532 170 506 140 498 98Z'), 'crit-soft', 'crit', 1.8);
+    s += yol(S, H.d('M492 88L502 100M508 86L502 100'), null, 'ink', 2) + yol(S, H.d('M578 98L586 90M594 98L586 90'), null, 'ink', 2);
+    s += yol(S, yumru(S, H, 110, 300, 13), 'accent-soft', 'accent', 1.6);
+    if (k === 'over') s += elips(S, ...H.p(560, 300), 22 * H.k, 14 * H.k, 'accent-soft', 'accent', 1.6) + boru(S, H.d('M538 300L462 300'), 'basic', Math.max(6, 10 * H.k));
+    if (k === 'met') [ [330, 150, 12], [362, 134, 9], [296, 178, 10]].forEach(([x, y, r]) => { s += yol(S, yumru(S, H, x, y, r), 'accent-soft', 'accent', 1.4); });
+    if (sis) [ [496, 92], [506, 92], [580, 94], [592, 94]].forEach(([x, y]) => { const q = H.p(x, y); s += S.daire(q[0], q[1], Math.max(3, 5 * H.k), { dolgu: 'warn', renk: 'warn', w: 1 }); });
+    /* mediyatör akışı */
+    MED.forEach(([, c], i) => {
+      const o = { renk: c, n, hiz: 0.14 + 0.02 * p.salim, r: dar ? 3.4 : 4.2 };
+      if (k === 'gi') s += akisH(S, H, [ [110, 292], [150, 286], [210, 246], [282, 206], [300, 176]], t + i * 1.3, o);
+      if (k === 'met') s += akisH(S, H, [ [330, 150], [384, 138], [444, 134], ...KALP_YOL], t + i * 1.3, o);
+      if (k === 'over') s += akisH(S, H, [ [560, 300], [462, 300], [451, 300], ...KALP_YOL.slice(1)], t + i * 1.3, o);
+    });
+    if (k === 'gi') [ [294, 168], [306, 182], [286, 186]].forEach(([x, y]) => { const q = H.p(x, y); s += yol(S, `M${f1(q[0] - 4)} ${f1(q[1] - 4)}L${f1(q[0] + 4)} ${f1(q[1] + 4)}M${f1(q[0] + 4)} ${f1(q[1] - 4)}L${f1(q[0] - 4)} ${f1(q[1] + 4)}`, null, 'ok', 2); });
+    /* etiketler */
+    s += etiket(S, H.p(300, 128), 'Karaciğer', { c: 'k b', a: 'middle', renk: 'clin' });
+    s += etiket(S, H.p(dar ? 230 : 214, 258), 'Portal ven', { c: 'k', renk: 'basic' });
+    s += etiket(S, H.p(470, 250), 'VCI', { c: 'k b', renk: 'basic' });
+    s += etiket(S, H.p(556, 212), 'Sağ kalp', { c: 'k b', a: 'middle', renk: 'crit' });
+    s += etiket(S, H.p(40, 340), 'Bağırsak + tümör', { c: 'k' });
+    if (!dar) s += etiket(S, H.p(576, 22), 'Pulmoner arter', { c: 'k', a: 'end' });
+    if (k === 'over') s += etiket(S, H.p(560, 336), 'Over tümörü', { c: 'k b', a: 'middle', renk: 'accent' });
+    if (sis && !dar) s += etiket(S, H.p(630, 126), ['Triküspit ve', 'pulmoner kapak', 'plakları'], { c: 'k', a: 'end', renk: 'warn', lh: 15 });
+    return s;
+  }
+
+  /* ---------- 6) MEN: endokrin organ haritası, olgu ve cerrahi sıra ---------- */
+  VIZ.kl14c_men = (el) => SEKIL.sahne(el, {
+    baslik: 'MEN: endokrin organ haritası, olgu ve cerrahi sıra', vb: [640, 390], vbDar: [360, 270], hareket: true,
+    secenek: { id: 'm', ad: 'Başlık seçin', liste: [
+      { d: 'vaka', ad: 'Olgu (36 yaş)' }, { d: 'men1', ad: 'MEN 1' }, { d: 'men2a', ad: 'MEN 2a' }, { d: 'men2b', ad: 'MEN 2b (3)' }, { d: 'sira', ad: 'Cerrahi sıra' }] },
+    ciz: menCiz, metin: (p) => MEN_METIN[p.m]
+  });
+  const MEN_ORG = ['hip', 'muk', 'tir', 'par', 'pan', 'adr'];
+  const MEN_Y = { hip: 40, muk: 98, tir: 142, par: 176, pan: 248, adr: 306 };
+  const MEN = {
+    men1: { hip: ['Hipofiz tümörü'], par: ['Paratiroit tümörü'], pan: ['Pankreas: gastrinoma, insülinoma', ['Pankreas: gastrinoma,', 'insülinoma']] },
+    men2a: { tir: ['Medüller tiroit karsinomu', ['Medüller tiroit Ca']], par: ['Hiperparatiroidizm'], adr: ['Feokromositoma'] },
+    men2b: { muk: ['Multipl mukozal nöromalar', ['Mukozal nöromalar']], tir: ['Medüller tiroit karsinomu', ['Medüller tiroit Ca']], adr: ['Feokromositoma'] },
+    vaka: { tir: [ ['Nodül + kalsitonin ↑ → medüller tiroit Ca', 'İshal: kalsitonin ya da diğer peptidler'], ['Nodül + kalsitonin ↑']],
+      par: ['Hiperkalsemi → primer hiperparatiroidizm', ['Hiperkalsemi → HPT']],
+      adr: [ ['Baş ağrısı + indüksiyonda 240/140 mmHg,', '140/dk, PVC → tanısız feokromositoma?'], ['Kriz: 240/140 mmHg', '→ feokromositoma?']] },
+    sira: { adr: [ ['Önce: feokromositomayı medikal kontrol', 've ilk ameliyatta çıkar'], ['Önce feo: medikal', 'kontrol + rezeksiyon']],
+      tir: [ ['Sonra: tiroidektomi / paratiroit cerrahisi'], ['Sonra tiroit cerrahisi']] }
+  };
   const MEN_METIN = {
-    vaka: 'Tiroit nodülü, ishal, baş ağrısı, hiperkalsemi ve yüksek kalsitoninle total tiroidektomiye alınan hastada indüksiyonda 240/140 mmHg KB, 140/dk kalp hızı ve sık PVC gelişir; ameliyat iptal edilip arter kanülü konur ve İV esmolol + nikardipin verilir. [[K7 s. 1438–1439]]',
-    men1: 'MEN tip 1; pankreas tümörleri (gastrinoma, insülinoma), hipofiz tümörleri ve paratiroit tümörlerinden oluşur. [[K7 s. 1439]]',
-    men2a: 'MEN tip 2a medüller tiroit karsinomu, feokromositoma ve primer hiperparatiroidizm birliğidir; bu olgudaki hiperkalsemi kalsitoninden değil eşlik eden primer hiperparatiroidizmden kaynaklanır. [[K7 s. 1439]]',
-    men2b: 'MEN tip 2b (tip 3 olarak da adlandırılır) medüller tiroit karsinomu, feokromositoma ve multipl mukozal nöromalar ile karakterizedir. [[K7 s. 1439]]',
-    sira: 'MEN’de feokromositoma birden çok küçük tümör biçiminde olabilir; herhangi bir cerrahiden önce medikal kontrol sağlanmalı, çoklu cerrahide feokromositoma önce çıkarılmalı ve aile bireyleri taranmalıdır. [[K7 s. 1439–1440]]'
+    vaka: 'Tiroit nodülü, ishal, baş ağrısı, hiperkalsemi ve yüksek kalsitoninle total tiroidektomiye alınan 36 yaşındaki kadında indüksiyonda KB 240/140 mmHg’ye, kalp hızı sık PVC ile 140/dk’ya çıkar; ameliyat iptal edilir, arter kateteri konur, İV esmolol ve nikardipin verilir. [[K7 s. 1438–1439]] Hiperkalsemi kalsitoninden değil eşlik eden primer hiperparatiroidizmden kaynaklanır. [[K7 s. 1439]]',
+    men1: 'MEN tip 1: pankreas (gastrinoma, insülinoma), hipofiz ve paratiroit tümörleri. [[K7 s. 1439]]',
+    men2a: 'MEN tip 2a: medüller tiroit karsinomu, feokromositoma ve hiperparatiroidizm; bu olgunun tablosu budur. [[K7 s. 1439]]',
+    men2b: 'MEN tip 2b (tip 3): medüller tiroit karsinomu, feokromositoma ve multipl mukozal nöromalar. [[K7 s. 1439]]',
+    sira: 'MEN’de feokromositoma birden çok küçük tümör olabilir; herhangi bir cerrahiden önce tıbbi olarak kontrol edilir, çoklu cerrahide ilk çıkarılan odur. Kalıtsal olduğundan aile bireyleri feokromositoma, tiroit kanseri ve hiperparatiroidizm için taranır. [[K7 s. 1439–1440]]'
   };
   function menCiz(S, t, p) {
-    const W = S.w, dar = S.dar, m = p.m;
-    if (m === 'vaka') {
-      return blok(S, 10, 14, W - 20, 'Klinik ipuçları → İndüksiyon krizi', [
-        'Tiroit nodülü + yüksek kalsitonin → Medüller tiroit Ca',
-        'Hiperkalsemi → Eşlik eden primer hiperparatiroidizm',
-        'Baş ağrısı → Tanısız feokromositoma; ishal → kalsitonin/peptidler',
-        'İndüksiyonda 240/140 mmHg, 140/dk, PVC → İptal + arter + esmolol/nikardipin'
-      ], { dolgu: 'crit-soft', renk: 'crit' }).s;
-    }
-    if (m === 'sira') {
-      return blok(S, 10, 14, W - 20, 'İzlem, cerrahi sırası ve aile taraması', [
-        '1. Herhangi bir cerrahi öncesi feokromositomayı tıbbi kontrolle stabilize et',
-        '2. Birden çok ameliyat planlandıysa feokromositoma rezeksiyonunu öne al',
-        '3. Kalıtsal geçiş nedeniyle aile bireylerini feo, tiroit Ca ve HPT için tara'
-      ], { dolgu: 'ok-soft', renk: 'ok' }).s;
-    }
-    const harita = {
-      men1: ['MEN Tip 1', ['Pankreas (gastrinoma, insülinoma)', 'Hipofiz tümörleri', 'Paratiroit tümörleri'], 'basic-soft', 'basic'],
-      men2a: ['MEN Tip 2a (bu olgudaki tablo)', ['Medüller tiroit karsinomu (kalsitonin ↑)', 'Feokromositoma (baş ağrısı, kriz)', 'Primer hiperparatiroidizm (hiperkalsemi)'], 'accent-soft', 'accent'],
-      men2b: ['MEN Tip 2b (Tip 3)', ['Medüller tiroit karsinomu', 'Feokromositoma', 'Multipl mukozal nöromalar'], 'warn-soft', 'warn']
-    };
-    const [bas, sat, dolgu, renk] = harita[m];
-    const b = blok(S, 10, 14, W - 20, bas, sat, { dolgu, renk });
-    let s = b.s;
-    if (m === 'men2a') {
-      s += S.rozet(W / 2, 14 + b.h + 24, dar ? 'Kalsitonin insanda Ca²⁺’u az etkiler' : 'İnsanda kalsitonin etkisi zayıftır → hiperkalsemi PTH kaynaklıdır', { dolgu: 'clin-soft', renk: 'clin' });
+    const dar = S.dar, M = MEN[p.m], H = dar ? olcek(0.72, 10, 4, 100, 0) : olcek(1.1, 30, 4, 100, 0);
+    const on = (o) => !!M[o], op = (o) => (on(o) ? 1 : 0.4), pw = 1.8 + (Math.sin(t * 3) + 1) * 0.6;
+    const cz = (o, d, dolgu, renk) => yol(S, H.d(d), dolgu, on(o) ? 'accent' : renk, on(o) ? pw : 1.4, op(o));
+    let s = '';
+    /* hipofiz */
+    s += yol(S, H.d('M178 50C190 68 230 68 242 50'), null, 'muted', 1.6, op('hip')) + yol(S, H.d('M210 12L210 30'), null, 'basic', 3, op('hip'));
+    s += cz('hip', 'M192 38C192 26 228 26 228 38C228 52 192 52 192 38Z', 'basic-soft', 'basic');
+    /* mukoza */
+    s += cz('muk', 'M150 98C165 86 180 110 195 98C210 86 225 110 240 98C255 86 262 104 270 98L270 114L150 114Z', 'crit-soft', 'crit');
+    if (on('muk')) [ [172, 96], [214, 94], [250, 97]].forEach(([x, y]) => { const q = H.p(x, y); s += S.daire(q[0], q[1], 5 * H.k, { dolgu: 'accent', renk: 'paper', w: 1 }); });
+    /* trakea, tiroit, paratiroitler */
+    s += yol(S, H.d('M198 124L222 124L222 200L198 200Z'), 'paper', 'line', 1.2, 0.8);
+    s += cz('tir', 'M206 150C190 118 160 122 160 152C160 178 186 188 204 166Z', 'clin-soft', 'clin');
+    s += cz('tir', 'M214 150C230 118 260 122 260 152C260 178 234 188 216 166Z', 'clin-soft', 'clin');
+    s += cz('tir', 'M200 154L220 154L220 168L200 168Z', 'clin-soft', 'clin');
+    [ [170, 138], [250, 138], [172, 172], [248, 172]].forEach(([x, y]) => { const q = H.p(x, y); s += elips(S, q[0], q[1], 6 * H.k, 4.5 * H.k, 'warn', on('par') ? 'accent' : 'warn', on('par') ? 2 : 1, op('par')); });
+    /* pankreas */
+    s += cz('pan', 'M140 244C150 226 190 230 230 234C262 236 286 226 296 236C300 248 280 254 250 256C210 260 170 268 148 262C138 258 136 250 140 244Z', 'ok-soft', 'ok');
+    /* böbrekler + adrenaller */
+    [ic(H, 0.34, 108, 270), ic(H, 0.34, 234, 270, true)].forEach((B) => {
+      s += `<g style="opacity:${on('adr') ? 1 : 0.35}">${bez(S, B, { tumor: on('adr') })}</g>`;
+    });
+    /* etiketler ve kılavuz çizgiler */
+    const kenar = { hip: 232, muk: 274, tir: 262, par: 254, pan: 300, adr: 316 };
+    MEN_ORG.forEach((o) => {
+      if (!M[o]) return;
+      const yazi = dar && M[o][1] ? M[o][1] : M[o][0], y = MEN_Y[o];
+      const a = H.p(kenar[o], y), b = H.p(318, y);
+      s += yol(S, `M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`, null, 'accent', 1.2);
+      const ty = Array.isArray(yazi) ? yazi : [yazi];
+      s += S.t(b[0] + 6, b[1] + 5, ty, { c: 'k b', lh: dar ? 17 : 16, renk: p.m === 'sira' ? 'ink' : 'ink' });
+    });
+    if (p.m === 'sira') {
+      [ ['adr', '1'], ['tir', '2']].forEach(([o, n]) => { const q = H.p(o === 'adr' ? 210 : 210, o === 'adr' ? 282 : 112); s += S.daire(q[0], q[1], 11, { dolgu: 'accent', renk: 'paper', w: 2 }) + S.t(q[0], q[1] + 5, n, { c: 'b k', a: 'middle', renk: 'paper' }); });
+      /* soyağacı: aile taraması */
+      const px = dar ? 196 : 470, py = dar ? 24 : 24, z = 13;
+      s += yol(S, `M${px + z} ${py + z / 2}L${px + 56} ${py + z / 2}M${px + 34} ${py + z / 2}L${px + 34} ${py + 32}M${px + 6} ${py + 32}L${px + 70} ${py + 32}`, null, 'ink', 1.4);
+      s += S.kutu(px, py, z, z, { r: 0, dolgu: 'paper', renk: 'ink' }) + S.daire(px + 62, py + z / 2, z / 2, { dolgu: 'accent', renk: 'ink' });
+      [ [6, 0, 0], [38, 1, 1], [70, 0, 2]].forEach(([dx, kare, i]) => {
+        const x = px + dx, y = py + 32;
+        s += yol(S, `M${x} ${y}L${x} ${y + 10}`, null, 'ink', 1.4);
+        s += kare ? S.daire(x, y + 10 + z / 2, z / 2, { dolgu: 'accent', renk: 'ink' }) : S.kutu(x - z / 2, y + 10, z, z, { r: 0, dolgu: i === 2 ? 'paper' : 'paper', renk: 'ink' });
+      });
+      s += S.t(px, py + 76, dar ? 'Aile taraması' : ['Aile taraması:', 'feo, tiroit Ca, HPT'], { c: 'k b', lh: 16 });
     }
     return s;
   }
-  VIZ.kl14c_men = (el) => SEKIL.sahne(el, {
-    baslik: 'MEN sendromları ve vaka karar ağacı', vb: [640, 200], vbDar: [360, 240],
-    secenek: { id: 'm', ad: 'Başlık seçin', liste: MEN_SEC },
-    ciz: menCiz, metin: (p) => MEN_METIN[p.m]
-  });
 })();

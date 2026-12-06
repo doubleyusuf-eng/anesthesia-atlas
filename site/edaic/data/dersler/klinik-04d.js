@@ -48,7 +48,7 @@ SAYFALAR['dersler/klinik/04d'] = {
 
 <section class="wrap blk ders-sec" id="kl04d-ayirma"><h2>KPB’den ayırma ve hemodinamik alt gruplar</h2>
 <p class="intro">Kardiyopulmoner baypas, sistemik arter basıncı, ventrikül hacimleri, doluş basınçları ve TEE ile değerlendirilen kardiyak işlev eşliğinde aşamalı olarak sonlandırılır. [[K7 s. 857]]</p>
-${kl04dSekil('gruplar', 'KPB sonrası hemodinamik alt gruplar (Tablo 22–2)', 'Alt grup seçerek TEE bulgusunu, hemodinamik profili ve önerilen tedaviyi inceleyin. [[K7 s. 857–859]]', 'Ventrikül boyutları şematiktir; değerler Tablo 22–2’den alınmıştır.')}
+${kl04dSekil('gruplar', 'KPB sonrası hemodinamik alt gruplar (Tablo 22–2)', 'Alt grup seçerek TEE bulgusunu, hemodinamik profili ve önerilen tedaviyi inceleyin. [[K7 s. 857–859]]', 'TEE görünümü ve ventrikül boyutları şematiktir; hemodinamik profiller Tablo 22–2’den alınmıştır.')}
 <p>Hastaların çoğu dört gruptan birine girer; Tablo 22–2 Grup III’ü IIIA (LV) ve IIIB (RV) olarak ayırır. Bu sınıflama ve hacim, vazopresör, inotrop ya da mekanik destek kararını yönlendirir; her seçeneğe tıklayarak kalbin doluş durumunu ve hemodinamik profilini karşılaştırabilirsiniz. [[K7 s. 857–858]]</p>
 
 <h3>Ayırma sırasında izlem ve mekanik süreç</h3>
@@ -91,7 +91,7 @@ ${kl04dSekil('iabp', '1:2 IABP kontrpulsasyonu ve zamanlama hataları (Şekil 22
 
 <section class="wrap blk ders-sec" id="kl04d-ilac"><h2>KPB sonrası inotrop, vazopresör ve vazodilatörler</h2>
 <p class="intro">Çoğu klinisyen miyokardın oksijen gereksinimini artırdığı için tüm hastalara rutin pozitif inotrop vermez; bunun yerine ilaç seçimi hastanın SVR, doluş basıncı ve sağ/sol ventrikül performansına göre yapılır. [[K7 s. 860–861]]</p>
-${kl04dSekil('ilac', 'KPB sonrası vazoaktif ve inotrop ajan seçimi', 'İlaç grubunu seçerek kalp debisi, SVR, doluş basıncı, kalp hızı ve miyokard oksijen tüketimi üzerindeki etkilerini karşılaştırın. [[K7 s. 859–862]]')}
+${kl04dSekil('ilac', 'Vazoaktif ajanların reseptör profili ve kalp–damar yanıtı (Tablo 22–3)', 'İlacı ve epinefrin/dopamin doz basamağını seçerek α, β, dolaylı ve PDE etkinliğinin kasılma, kalp hızı ve arteriyol tonusuna yansımasını izleyin. [[K7 s. 860–861]]', 'Etkinlik dereceleri ve dozlar Tablo 22–3’ten alınmıştır; kalp ve damar yanıtı şematiktir.')}
 <p>Şekilde profilleri karşılaştırılan ajanlardan katekolaminler, seçici fosfodiesteraz (PDE) inhibitörleri ve vazodilatörler Tablo 22–3 ve Tablo 22–4’te listelenir (<a href="#/dersler/farmakoloji/13a">sempatomimetikler →</a>, <a href="#/dersler/farmakoloji/13b">sentetik sempatomimetikler →</a>, <a href="#/dersler/farmakoloji/13c">diğer inotropik ajanlar →</a>, <a href="#/dersler/farmakoloji/16a">vazodilatörler →</a>). [[K7 s. 860–862]]</p>
 
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ajan / Sınıf (Tablo 22–3 ve 22–4)</th><th>Metindeki Öne Çıkan Özellikler</th><th>Klinik Kullanım ve Dikkat Noktası</th></tr></thead><tbody>
@@ -126,7 +126,7 @@ ${kl04dSekil('ilac', 'KPB sonrası vazoaktif ve inotrop ajan seçimi', 'İlaç g
 
 <section class="wrap blk ders-sec" id="kl04d-kanama"><h2>Baypas sonrası dönem, protamin ve süregelen kanama</h2>
 <p class="intro">KPB sonlandırıldıktan sonra kanamayı sınırlamak için sistolik basınç 140 mmHg altında tutulur, önce atriyal sonra aort kanülü çıkarılır, hemostaz kabul edilebilir olduğunda heparin protaminle nötralize edilir ve süregelen kanama neden odaklı yönetilir. [[K7 s. 862–865]]</p>
-${kl04dSekil('koagulasyon', 'Protamin nötralizasyonu ve süregelen kanama algoritması', 'Baypas sonrası kanül çıkarma sırasından protamin dozlamasına, heparin reboundundan bileşen tedavisine kadar beş adımı izleyin. [[K7 s. 862–865]]')}
+${kl04dSekil('koagulasyon', 'Baypas sonrası kanüller, protamin ve süregelen kanama', 'Baypas sonrası kanül çıkarma sırasından protamin dozlamasına, heparin reboundundan bileşen tedavisine kadar beş adımı izleyin. [[K7 s. 862–865]]', 'Molekül, tüp ve çubuk boyları şematiktir; eşikler ve dozlar kitaptandır.')}
 <p>Şekildeki beş basamak baypas sonrası kanama yönetimini sırayla özetler (<a href="#/dersler/fizyoloji/72">hemostaz →</a>, <a href="#/dersler/farmakoloji/24b">heparinler ve protamin →</a>, <a href="#/dersler/farmakoloji/24d">antifibrinolitikler →</a>, <a href="#/dersler/klinik/25b">kan bileşenleri →</a>, <a href="#/dersler/klinik/25c">masif transfüzyon ve kan koruma →</a>). [[K7 s. 862–865]]</p>
 
 <h3>Baypas sonrası kanülasyon, hacim ve ritim</h3>
@@ -159,7 +159,7 @@ ${kl04dSekil('koagulasyon', 'Protamin nötralizasyonu ve süregelen kanama algor
 
 <section class="wrap blk ders-sec" id="kl04d-postop"><h2>Baypas sonrası anestezi, YBÜ nakli ve postoperatif dönem</h2>
 <p class="intro">Ameliyathaneden YBÜ’ye nakil teknik aksaklıklar ve hemodinamik instabilite açısından yüksek risklidir; erken postoperatif izlem ise kanama kontrolü, tamponadın tanınması, hipertansiyon tedavisi ve elektrolit düzeltmesine odaklanır. [[K7 s. 865–867]]</p>
-${kl04dSekil('ybunakil', 'Baypas sonrası anestezi, YBÜ nakli ve erken izlem', 'Kapanış anestezisinden YBÜ nakline, standart devirden göğüs tüpü drenaj eşiklerine kadar dört adımı izleyin. [[K7 s. 865–867]]')}
+${kl04dSekil('ybunakil', 'Baypas sonrası anestezi, YBÜ nakli ve erken izlem', 'Kapanış anestezisinden YBÜ nakline, standart devirden göğüs tüpü drenaj eşiklerine kadar dört adımı izleyin. [[K7 s. 865–867]]', 'KB izi, zaman çubukları ve drenaj eğrileri şematiktir; eşikler ve dozlar kitaptandır.')}
 <p>Şekildeki dört adım, ameliyathanedeki analjezi–sedasyon geçişinden yoğun bakımda ekstübasyona kadar süren kesintisiz bakım zincirini özetler. [[K7 s. 865–867]]</p>
 
 <div class="cols"><div class="card"><h4>Baypas sonrası anestezi ve YBÜ nakli</h4><ul>
@@ -173,7 +173,7 @@ ${kl04dSekil('ybunakil', 'Baypas sonrası anestezi, YBÜ nakli ve erken izlem', 
 
 <section class="wrap blk ders-sec" id="kl04d-opcab_kapak"><h2>OPCAB ve perkütan kapak girişimleri</h2>
 <p class="intro">KPB’den kaçınan pompasız koroner arter baypas (OPCAB) cerrahisinde emici epikardiyal stabilizatör ve aşamalı basınç yönetimi, hibrit ameliyathanedeki perkütan aort ve mitral kapak girişimlerinde ise hızlı pacing ve ileri TEE rehberliği belirleyicidir. [[K7 s. 867–869]]</p>
-${kl04dSekil('opcab_tavr', 'OPCAB ve perkütan kapak girişimleri', 'Girişim ya da aşama seçerek mekanik düzeni, hedeflenen kan basıncını/pacing stratejisini ve TEE rolünü inceleyin. [[K7 s. 867–869]]', 'Kalp, klemp ve kateter çizimleri şematiktir.')}
+${kl04dSekil('opcab_tavr', 'OPCAB ve perkütan kapak girişimleri', 'Girişim ya da aşama seçerek mekanik düzeni, hedeflenen kan basıncını/pacing stratejisini ve TEE rolünü inceleyin. [[K7 s. 867–869]]', 'Kalp, Octopus stabilizatör (Şekil 22–16), klemp ve kateter çizimleri şematiktir.')}
 <p>Şekilde karşılaştırılan dört girişim basamağı, atan kalpte koroner cerrahisi ile kateter temelli kapak işlemlerinin ortak noktası olan hemodinamik hassasiyeti ve görüntüleme bağımlılığını ortaya koyar. [[K7 s. 867–869]]</p>
 
 <div class="cols"><div class="card"><h4>Pompasız koroner arter baypası (OPCAB)</h4><ul>

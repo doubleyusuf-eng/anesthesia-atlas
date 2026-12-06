@@ -69,7 +69,7 @@ const KL11A_DALLAR = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${nav.map(([id,ad])=>`<button type="button" data-scroll="kl11a-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="kl11a-risk"><h2>Akut böbrek hasarının nedenini aramak</h2>
 <p class="intro">Ameliyat sonrası serum kreatininindeki küçük artışlar bile morbidite ve mortalite artışıyla ilişkilidir. [[K7 s. 1259]]</p>
-${sekil('neden','İlk incelemeden nedene özgü teste','Başlangıç incelemelerinden sonra klinik bulgular hangi testin anlamlı olacağını belirler. [[K7 s. 1258]]')}
+${sekil('neden','Klinik şüphe → hedef doku → örnek ve test','Bir şüphe seçin: şekil ilgili organı ya da nefron bölümünü ve istenecek örneği gösterir. [[K7 s. 1258]]')}
 <p>Akut böbrek hasarı (ABH) hastaneye yatırılanların %5’ine kadarında, yoğun bakım hastalarının ise yaklaşık yarısında görülür. [[K7 s. 1257]] Genel cerrahi sonrası sıklık %1–5 veya daha yüksek olabilir, kardiyotorasik ve vasküler girişimlerde %30’a ulaşabilir. [[K7 s. 1257]]</p>
 ${liste([
 ['Ameliyat öncesi risk','Önceden böbrek hastalığı, hipertansiyon, diyabet, karaciğer hastalığı, multipl miyelom ve yaşın 55’in üzerinde olması riski artırır. [[K7 s. 1258]] Travma, ezilme yaralanması, sepsis, hipovolemi ve obstrüktif sarılık da değerlendirilir. [[K7 s. 1257–1258]]'],
@@ -90,7 +90,7 @@ ${liste([
 
 <section class="wrap blk ders-sec" id="kl11a-evre"><h2>Kreatinin değişimi ve idrar çıkışıyla evreleme</h2>
 <p class="intro">KDIGO, RIFLE ve AKIN sistemlerini birleştirir ve kreatinin değişimini belirli bir zaman aralığında değerlendirir. [[K7 s. 1259]]</p>
-${sekil('evre','KDIGO evresini seçin ve iki ölçütü okuyun','Kreatinin artışının yanı sıra oligürinin derinliği ve süresi de evreyi belirleyebilir. [[K7 s. 1262]]')}
+${sekil('evre','KDIGO evresi: kreatinin artışı ve oligürinin süresi','Kreatinin oranını, idrar çıkışını ve süresini değiştirin, iki ölçütten yüksek olan evreyi belirler. [[K7 s. 1262]]')}
 <p>KDIGO için kreatininin 48 saatte en az 0,3 mg/dL yükselmesi veya önceki 7 günde başlangıcın en az 1,5 katına çıktığının bilinmesi ya da varsayılması tanıyı destekler. [[K7 s. 1259–1262]] Tablo, KDIGO tanımı için mutlak artışı ≥26 µmol/L olarak da verir. [[K7 s. 1262]] AKIN tanımında hem mutlak artış (≥0,3 mg/dL, ≥26,4 µmol/L) hem de oransal artış (≥%50) için pencere 48 saattir. [[K7 s. 1262]]</p>
 ${liste([
 ['Evre I · RIFLE risk','RIFLE’de kreatinin başlangıcın 1,5–2 katına çıkar veya glomerüler filtrasyon hızı (GFR) >%25 düşer. [[K7 s. 1262]] AKIN için artış ≥26 µmol/L veya düzey başlangıcın 1,5–2 katıdır. [[K7 s. 1262]] KDIGO evre I ölçütü 48 saatte ≥26,5 µmol/L artış veya başlangıcın 1,5–1,9 katıdır. [[K7 s. 1262]] Üç sistemde de idrar çıkışının 6 saatten uzun süre <0,5 mL/kg/saat olması bu evreyi karşılar. [[K7 s. 1262]]'],
@@ -107,7 +107,7 @@ ${liste([
 </section>
 <section class="wrap blk ders-sec" id="kl11a-kan"><h2>Üre, kreatinin ve klirens aynı soruyu mu yanıtlar?</h2>
 <p class="intro">Serum kreatinini, üretim ve dağılım dengedeyken filtrasyon hakkında bilgi verir, kritik hastada tek ölçüm yanıltıcı olabilir. [[K7 s. 1265]]</p>
-${sekil('egri','Kreatinin iki katına çıkarsa GFR nasıl değişir?','Eğri, üretim sabitken iki denge durumu arasındaki ters ilişkiyi gösterir. [[K7 s. 1265–1266]]')}
+${sekil('egri','Kreatinin iki katına çıkarsa GFR nasıl değişir?','Eğri, üretim sabitken iki denge durumu arasındaki ters ilişkiyi gösterir: her iki katına çıkış GFR’nin yarıya indiğini gösterir. [[K7 s. 1265–1266]]')}
 <h3>Kan üre azotu (BUN)</h3>
 <p>Amino asitlerin deaminasyonu sırasında açığa çıkan amonyak, başlıca karaciğerde üreye çevrilir ve toksik düzeylere ulaşması önlenir. [[K7 s. 1264]] Kitabın özet tepkimesi 2 NH₃ + CO₂ → H₂N–CO–NH₂ + H₂O şeklindedir. [[K7 s. 1264]]</p>
 ${liste([
@@ -152,7 +152,7 @@ ${liste([
 ])}</section>
 <section class="wrap blk ders-sec" id="kl11a-ilac"><h2>İntravenöz ilaçlarda etki neden uzar?</h2>
 <p class="intro">Uçucu anestezikler dışında sık kullanılan ilaçların çoğu en azından kısmen böbrekten atılır, ana ilacın veya aktif metabolitin birikmesini önlemek için doz değişikliği gerekebilir. [[K7 s. 1268]]</p>
-${sekil('opioid','Opioidi seçin, etkiyi hangi bileşiğin sürdürdüğünü izleyin','Opioidin karaciğerde metabolize edilmesi aktif ürünlerinin böbrekten atılmasını gereksiz kılmaz. [[K7 s. 1270]]')}
+${sekil('opioid','Karaciğerde yıkım, böbrekten atılım: hangi metabolit birikir?','Opioidin karaciğerde metabolize edilmesi aktif ürünlerinin böbrekten atılmasını gereksiz kılmaz. [[K7 s. 1270]]')}
 <p>ABH’de azalan protein bağlanması, kan-beyin bariyerinin bozulmasına bağlı artmış beyin geçişi veya biriken toksinlerle sinerji anestezik etkiyi güçlendirebilir. [[K7 s. 1268–1269]]</p>
 ${liste([
 ['Propofol ve etomidat','Böbrek işlev bozukluğu her iki ilacın farmakokinetiğini çok az değiştirir. [[K7 s. 1269]] Bununla birlikte hipoalbüminemide etomidatın proteine bağlanması azalabilir ve farmakolojik etkisi güçlenebilir. [[K7 s. 1269]]'],
@@ -168,7 +168,7 @@ ${liste([
 
 <section class="wrap blk ders-sec" id="kl11a-gaz"><h2>İnhalasyon anestezisinde anemi neyi değiştirir?</h2>
 <p class="intro">Uçucu anesteziklerin eliminasyonu böbreğe bağımlı değildir ve renal kan akımı üzerindeki doğrudan etkileri azdır. [[K7 s. 1271]]</p>
-${sekil('gaz','Anemide gaz seçimi ve indüksiyon hızı','Hemoglobin düştüğünde oksijen içeriği ve uçucu ajanın kan/gaz dağılımı ayrı sorular doğurur. [[K7 s. 1271]]')}
+${sekil('gaz','Ağır anemide uçucu ajan alımı ve çözünmüş oksijen','Hemoglobin düştüğünde oksijen içeriği ve uçucu ajanın kan/gaz dağılımı ayrı sorular doğurur. [[K7 s. 1271]]')}
 ${liste([
 ['Uçucu ajanların alımı','Hafif ve orta derecede böbrek işlev bozukluğunda alım ve dağılım değişmez. [[K7 s. 1271]] Kronik yetmezlikte hemoglobin <5 g/dL ise muhtemelen kan/gaz dağılım katsayısının azalmasına bağlı olarak indüksiyon ve uyanma hızlanabilir. [[K7 s. 1271]] Uzun girişimlerde bazı klinisyenler sevoflurandan ve 2 L/dk altındaki gaz akımlarından kaçınır. [[K7 s. 1271]]'],
 ['Azot protoksit ve oksijen','Son dönem böbrek hastalığı ve ağır anemide bazı klinisyenler FiO₂’yi ≥%50 tutmak için azot protoksiti veya havayı sınırlar ya da kullanmaz. [[K7 s. 1271]] Hemoglobin <7 g/dL olduğunda çözünmüş oksijendeki küçük bir artış bile arteriyovenöz oksijen farkının anlamlı bir payını oluşturabilir. [[K7 s. 1271]]'],
@@ -178,7 +178,7 @@ ${liste([
 
 <section class="wrap blk ders-sec" id="kl11a-blok"><h2>Kas gevşeticiyi ve geri döndürme ajanını seçmek</h2>
 <p class="intro">Böbrek yetmezliğinde süksinilkolin kararını indüksiyon anındaki potasyum belirler. [[K7 s. 1271]]</p>
-${sekil('potasyum','İndüksiyonda potasyum sonucunu seçin','Potasyum yüksekse veya bilinmiyorsa kitap süksinilkolinden kaçınılmasını önerir. [[K7 s. 1271]]')}
+${sekil('potasyum','Süksinilkolin kararı: indüksiyondaki potasyum','Potasyum yüksekse veya bilinmiyorsa kitap süksinilkolinden kaçınılmasını önerir. [[K7 s. 1271]]')}
 <p>Hiperkalemi yoksa süksinilkolin güvenle kullanılabilir. [[K7 s. 1271]] Diyaliz sonrası üremik hastada plazma kolinesterazı düşük bulunabilir, ancak belirgin blok uzaması seyrektir. [[K7 s. 1271]]</p>
 ${liste([
 ['Sisatrakuryum ve atrakuryum','Kitap bu iki ajan için plazmada ester hidrolizini ve enzim gerektirmeyen Hofmann eliminasyonunu tanımlar. [[K7 s. 1272]] Özellikle nöromüsküler izlemin zor veya olanaksız olduğu böbrek yetmezliği hastalarında sıklıkla tercih edilirler. [[K7 s. 1272]]'],

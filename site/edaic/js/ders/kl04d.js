@@ -2,690 +2,904 @@
   'use strict';
   const VIZ = window.VIZ;
 
-  /* Ortak küçük kutu yardımcı işlevi */
-  function kart(S, x, y, w, h, baslik, satirlar, o = {}) {
-    let s = S.kutu(x, y, w, h, { dolgu: o.dolgu || 'paper', renk: o.renk || 'line', w: o.w || 1.6 });
-    s += S.t(x + 12, y + 22, baslik, { c: 'b', renk: o.baslikRenk || 'ink' });
-    satirlar.forEach((l, j) => {
-      s += S.t(x + 12, y + 44 + j * 18, l, { c: 'k', renk: o.yaziRenk || 'ink' });
-    });
+  /* ---------- ortak çizim yardımcıları ---------- */
+  const P = (S, d, fill, stroke, w = 2, ek = '') =>
+    `<path d="${d}" style="fill:${S.renk(fill)};stroke:${S.renk(stroke)};stroke-width:${w};stroke-linejoin:round;stroke-linecap:round${ek}"/>`;
+  const boru = (S, d, renk, w) => P(S, d, 'none', renk, w) + P(S, d, 'none', renk + '-soft', w - 4);
+  const ort = { a: 'middle' };
+  /* mermi biçimli ventrikül boşluğu: düz taban (kapak düzlemi) yT, apeks yT+L */
+  function mermi(S, xc, yT, w, L, adx = 0) {
+    const f = S.f, yA = yT + L;
+    return `M${f(xc - w)} ${f(yT)} C${f(xc - w)} ${f(yT + L * 0.62)} ${f(xc + adx - w * 0.55)} ${f(yA)} ${f(xc + adx)} ${f(yA)} C${f(xc + adx + w * 0.55)} ${f(yA)} ${f(xc + w)} ${f(yT + L * 0.62)} ${f(xc + w)} ${f(yT)} Z`;
+  }
+  const elips = (S, cx, cy, rx, ry) => `M${S.f(cx - rx)} ${S.f(cy)} a${S.f(rx)} ${S.f(ry)} 0 1 0 ${S.f(2 * rx)} 0 a${S.f(rx)} ${S.f(ry)} 0 1 0 ${S.f(-2 * rx)} 0 Z`;
+  const sistolFaz = (t, T) => (1 - Math.cos((2 * Math.PI * t) / T)) / 2;
+  /* yatay gösterge: ölçek, hedef bandı, ibre */
+  function gosterge(S, x, y, w, o) {
+    const X = (v) => x + ((v - o.min) / (o.max - o.min)) * w;
+    let s = S.kutu(x, y, w, 12, { r: 6, dolgu: 'paper', renk: 'line' });
+    if (o.bant) s += S.kutu(X(o.bant[0]), y, X(o.bant[1]) - X(o.bant[0]), 12, { r: 4, dolgu: o.bantRenk || 'ok-soft', renk: o.bantCizgi || 'ok' });
+    (o.isaret || []).forEach((v) => { s += S.cizgi([[X(v), y + 12], [X(v), y + 18]], { renk: 'muted', w: 1.2 }) + S.t(X(v), y + 32, String(v), { a: 'middle', c: 'k m' }); });
+    const xv = X(S.clamp(o.deger, o.min, o.max));
+    s += P(S, `M${S.f(xv)} ${y - 2} l-7 -11 h14 Z`, o.renk || 'accent', 'paper', 1.2);
+    if (o.ad) s += S.t(x, y - 10, o.ad, { c: 'b k' });
+    return s;
+  }
+
+  /* TEE orta özofageal dört boşluk görünümü (şematik): sektör, atriyumlar, RV, LV */
+  function teeKalp(S, cx, top, k, h, t, renkler) {
+    const R = 218 * k, ac = 42 * Math.PI / 180, f = S.f;
+    const sx = R * Math.sin(ac), sy = R * Math.cos(ac);
+    const sek = `M${f(cx)} ${f(top)} L${f(cx - sx)} ${f(top + sy)} A${f(R)} ${f(R)} 0 0 0 ${f(cx + sx)} ${f(top + sy)} Z`;
+    const T = 0.9, c = sistolFaz(t, T);
+    const yT = top + 112 * k;
+    const wL = 34 * k * h.lv * (1 - h.efL * c), LL = 104 * k * h.lv * (1 - h.efL * c * 0.55);
+    const xL = cx + 5 * k + wL, duvL = 8 * k * (1 + h.efL * 1.8 * c);
+    const wR = 27 * k * h.rv * (1 - h.efR * c), LR = 90 * k * h.rv * (1 - h.efR * c * 0.55);
+    const xR = cx - 5 * k - wR, duvR = 5 * k * (1 + h.efR * 1.5 * c);
+    let s = `<defs><clipPath id="kl04d-tee-k"><path d="${sek}"/></clipPath></defs>`;
+    s += P(S, sek, 'basic-soft', 'line', 1.4, ';opacity:.55');
+    s += '<g clip-path="url(#kl04d-tee-k)">';
+    // atriyumlar (sektörün tepesine yakın)
+    s += P(S, elips(S, cx + 34 * k, top + 80 * k, 30 * k, 26 * k), 'paper', 'clin', 3 * k + 1);
+    s += P(S, elips(S, cx - 30 * k, top + 84 * k, 25 * k, 23 * k), 'paper', 'clin', 3 * k + 1);
+    // ventriküller: dış duvar + boşluk
+    s += P(S, mermi(S, xR, yT, wR + duvR, LR + duvR, (wR + duvR) * 0.35), renkler.rvD, renkler.rv, 1.6);
+    s += P(S, mermi(S, xR, yT, wR, LR, wR * 0.35), 'paper', 'none', 0);
+    s += P(S, mermi(S, xL, yT, wL + duvL, LL + duvL), renkler.lvD, renkler.lv, 1.6);
+    s += P(S, mermi(S, xL, yT, wL, LL), 'paper', 'none', 0);
+    // kapaklar: diyastolde açık, sistolde kapalı
+    const ac2 = 1 - c;
+    const yap = (x0, x1) => {
+      const m = (x0 + x1) / 2, d = ac2 * 18 * k;
+      return P(S, `M${f(x0)} ${f(yT)} L${f(m - 2 - d * 0.2)} ${f(yT + 4 * k + d)}`, 'none', 'ink', 2) + P(S, `M${f(x1)} ${f(yT)} L${f(m + 2 + d * 0.2)} ${f(yT + 4 * k + d)}`, 'none', 'ink', 2);
+    };
+    s += yap(xL - wL, xL + wL) + yap(xR - wR, xR + wR);
+    s += '</g>';
+    s += S.t(cx + 34 * k, top + 85 * k, 'LA', { a: 'middle', c: 'b k' }) + S.t(cx - 30 * k, top + 89 * k, 'RA', { a: 'middle', c: 'b k' });
+    s += S.t(xL, yT + LL * 0.55, 'LV', { a: 'middle', c: 'b' }) + S.t(xR + wR * 0.1, yT + LR * 0.55, 'RV', { a: 'middle', c: 'b' });
     return s;
   }
 
   /* ---------- 1) Tablo 22-2: KPB'den ayırma hemodinamik alt grupları ---------- */
   const GRUP = {
     g1: {
-      ad: 'Grup I · Güçlü',
-      renk: 'ok',
-      dolgu: 'ok-soft',
-      rv: 'Normal',
-      lv: 'Normal',
-      tee: 'Normal (Tablo 22–2)',
-      satir: [
-        ['Kan basıncı', 'Normal', 'ok'],
-        ['CVP', 'Normal', 'ok'],
-        ['Kama (PCWP)', 'Normal', 'ok'],
-        ['Kalp debisi', 'Normal', 'ok'],
-        ['SVR', 'Normal', 'ok']
-      ],
-      tedavi: 'Tedavi: Yok — KPB’den hemen ayrılır',
+      ad: 'Grup I · Güçlü', renk: 'ok', tedavi: 'Tedavi yok: hemen ayrılır',
+      h: { lv: 1, rv: 1, efL: 0.2, efR: 0.18 }, prof: [[1, 1], [1, 1], [1, 1], [1, 1], [1, 1]],
       metin: 'Ventrikül işlevi iyi olan Grup I hastalarında kısa sürede iyi kan basıncı ve kalp debisi oluşur; Tablo 22–2’de tüm değerler normal, tedavi “Yok” olarak geçer ve hasta KPB’den hemen ayrılabilir. [[K7 s. 857–858]]'
     },
     g2: {
-      ad: 'Grup II · Hipovolemik',
-      renk: 'warn',
-      dolgu: 'warn-soft',
-      rv: 'Az dolmuş RV',
-      lv: 'Az dolmuş LV',
-      tee: 'Az dolmuş RV / LV (Tablo 22–2)',
-      satir: [
-        ['Kan basıncı', 'Düşük', 'warn'],
-        ['CVP', 'Düşük', 'warn'],
-        ['Kama (PCWP)', 'Düşük', 'warn'],
-        ['Kalp debisi', 'Düşük', 'warn'],
-        ['SVR', 'Düşük, normal veya yüksek', 'muted']
-      ],
-      tedavi: 'Tedavi: Hacim (aort kanülü bolusu)',
+      ad: 'Grup II · Hipovolemik', renk: 'warn', tedavi: 'Hacim (aort kanülünden bolus)',
+      h: { lv: 0.76, rv: 0.78, efL: 0.26, efR: 0.22 }, prof: [[0, 0], [0, 0], [0, 0], [0, 0], [0, 2]],
       metin: 'Miyokart işlevi korunmuş hipovolemik hastalar aort kanülünden kan bolusuna hızla yanıt verir ve çoğunda LV doluş basıncı <10–15 mmHg iken iyi KB ve debi sürer; hacimle KB/debi artmadan doluş basıncı yükseliyorsa ventrikül bozukluğundan kuşkulanılır (TEE tanıyı kolaylaştırır). [[K7 s. 858]]'
     },
     g3a: {
-      ad: 'Grup IIIA · LV pompa yetersizliği',
-      renk: 'crit',
-      dolgu: 'crit-soft',
-      rv: 'Değişken',
-      lv: 'Zayıf / dilate LV',
-      tee: 'Azalmış LV performansı (Tablo 22–2)',
-      satir: [
-        ['Kan basıncı', 'Düşük', 'crit'],
-        ['CVP', 'Normal veya yüksek', 'warn'],
-        ['Kama (PCWP)', 'Yüksek', 'crit'],
-        ['Kalp debisi', 'Düşük', 'crit'],
-        ['SVR', 'Düşük, normal veya yüksek', 'muted']
-      ],
-      tedavi: 'Tedavi: İnotrop; IABP, LVAD',
+      ad: 'Grup IIIA · LV yetersizliği', renk: 'crit', tedavi: 'İnotrop; IABP, LVAD',
+      h: { lv: 1.3, rv: 1, efL: 0.05, efR: 0.14 }, prof: [[0, 0], [1, 2], [2, 2], [0, 0], [0, 2]],
       metin: 'Kalp ağır ve giderek genişleyerek çıkarsa KPB yeniden başlatılıp inotrop (epinefrin, dopamin, dobutamin; yanıtsızsa veya baştan kötü EF’de milrinon) verilir; yüksek SVR’de nitroprussid, klevidipin veya milrinonla ard yük azaltılır, ilaç yetersizse IABP veya LVAD düşünülür. [[K7 s. 858–859]]'
     },
     g3b: {
-      ad: 'Grup IIIB · RV yetersizliği',
-      renk: 'crit',
-      dolgu: 'crit-soft',
-      rv: 'Dilate RV',
-      lv: 'Değişken',
-      tee: 'Dilate RV (Tablo 22–2)',
-      satir: [
-        ['Kan basıncı', 'Düşük', 'crit'],
-        ['CVP', 'Yüksek', 'crit'],
-        ['Kama (PCWP)', 'Normal veya yüksek', 'warn'],
-        ['Kalp debisi', 'Düşük', 'crit'],
-        ['SVR', 'Normal veya yüksek', 'warn']
-      ],
-      tedavi: 'Tedavi: İnotrop, pulmoner vazodilatör; RVAD',
+      ad: 'Grup IIIB · RV yetersizliği', renk: 'crit', tedavi: 'İnotrop, pulmoner vazodilatör; RVAD',
+      h: { lv: 0.92, rv: 1.45, efL: 0.14, efR: 0.05 }, prof: [[0, 0], [2, 2], [1, 2], [0, 0], [1, 2]],
       metin: 'Grup IIIB sağ ventrikül yetersizliğinde CVP yüksek ve TEE’de RV dilate görülür; tedavi inotroplar, pulmoner vazodilatörler (inhale NO, PGE1 veya inhale milrinon) ve dirençli olgularda RVAD’dır; düşük debide iskemi, kapak bozukluğu ve şant mutlaka aranmalıdır. [[K7 s. 858–859]][[K7 s. 861]]'
     },
     g4: {
-      ad: 'Grup IV · Vazodilate (hiperdinamik)',
-      renk: 'basic',
-      dolgu: 'basic-soft',
-      rv: 'Normal / az dolmuş',
-      lv: 'İyi kasılma',
-      tee: 'Normal veya az dolmuş RV / LV (Tablo 22–2)',
-      satir: [
-        ['Kan basıncı', 'Düşük', 'warn'],
-        ['CVP', 'Normal veya düşük', 'muted'],
-        ['Kama (PCWP)', 'Normal veya düşük', 'muted'],
-        ['Kalp debisi', 'Yüksek', 'ok'],
-        ['SVR', 'Düşük', 'crit']
-      ],
-      tedavi: 'Tedavi: Vazokonstriktör, hacim (+ diürez / ES)',
+      ad: 'Grup IV · Vazodilate', renk: 'basic', tedavi: 'Vazokonstriktör, hacim',
+      h: { lv: 0.86, rv: 0.86, efL: 0.32, efR: 0.28 }, prof: [[0, 0], [0, 1], [0, 1], [2, 2], [0, 0]],
       metin: 'Hiperdinamik hastalar KPB’den hızla ayrılır ancak çok düşük SVR, iyi kontraktilite ve sıklıkla düşük hematokrit (<%22) ile hipotansiftir; KPB dışında diürez, eritrosit transfüzyonları ve vazokonstriktörlerle arter basıncı yükseltilir. [[K7 s. 858]]'
     }
   };
+  const PROF_AD = ['Kan basıncı', 'CVP', 'PCWP', 'Kalp debisi', 'SVR'];
+
+  function profil(S, x, y, w, g, sat) {
+    const z = w / 3, bolge = ['Düşük', 'Normal', 'Yüksek'];
+    let s = '';
+    bolge.forEach((b, i) => { s += S.t(x + z * i + z / 2, y - 8, b, { a: 'middle', c: 'k m' }); });
+    PROF_AD.forEach((ad, r) => {
+      const yy = y + r * sat;
+      s += S.t(x - 10, yy + 15, ad, { a: 'end', c: 'b k' });
+      [0, 1, 2].forEach((i) => { s += S.kutu(x + z * i + 1, yy + 2, z - 2, sat - 10, { r: 5, dolgu: i === 1 ? 'ok-soft' : 'paper', renk: 'line', w: 1 }); });
+      const [a, b] = g.prof[r];
+      s += S.kutu(x + z * a + 6, yy + 7, z * (b - a + 1) - 12, sat - 20, { r: 9, dolgu: g.renk, renk: g.renk, w: 1 });
+      if (b > a) s += S.t(x + z * (a + b + 1) / 2, yy + sat / 2 + 1, 'değişken', { a: 'middle', c: 'k b', renk: 'paper' });
+    });
+    return s;
+  }
 
   function grupCiz(S, t, p) {
     const g = GRUP[p.g];
-    const dar = S.dar;
+    const rk = {
+      lv: p.g === 'g3a' ? 'crit' : 'clin', lvD: p.g === 'g3a' ? 'crit-soft' : 'clin-soft',
+      rv: p.g === 'g3b' ? 'crit' : 'clin', rvD: p.g === 'g3b' ? 'crit-soft' : 'clin-soft'
+    };
     let s = '';
-
-    // Ventrikül şeması
-    if (dar) {
-      s += S.kutu(10, 10, 360, 124, { dolgu: 'paper', renk: 'line' });
-      s += S.t(22, 30, 'TEE / görsel kalp durumu', { c: 'b k', renk: 'muted' });
-      const rvD = p.g === 'g3b', lvD = p.g === 'g3a', kucuk = p.g === 'g2';
-      s += S.kutu(22, 42, rvD ? 166 : kucuk ? 132 : 154, 54, { r: 14, dolgu: rvD ? 'crit-soft' : kucuk ? 'warn-soft' : g.dolgu, renk: rvD ? 'crit' : kucuk ? 'warn' : g.renk, yazi: ['Sağ ventrikül', g.rv], yc: 'b k' });
-      s += S.kutu(196, 42, lvD ? 166 : kucuk ? 132 : 154, 54, { r: 14, dolgu: lvD ? 'crit-soft' : kucuk ? 'warn-soft' : g.dolgu, renk: lvD ? 'crit' : kucuk ? 'warn' : g.renk, yazi: ['Sol ventrikül', g.lv], yc: 'b k' });
-      s += S.t(190, 120, g.tee.replace(/\s*\[\[.*?\]\]/g, ''), { a: 'middle', c: 'b k', renk: g.renk });
-
-      g.satir.forEach(([ad, val, col], k) => {
-        const yy = 146 + k * 40;
-        s += S.kutu(10, yy, 360, 34, { dolgu: 'paper', renk: 'line' });
-        s += S.t(22, yy + 22, ad, { c: 'b k' });
-        s += S.t(356, yy + 22, val, { a: 'end', c: 'b k', renk: col === 'muted' ? 'muted' : col });
-      });
-      s += S.kutu(10, 354, 360, 78, { dolgu: g.dolgu, renk: g.renk, w: 2, yazi: [g.ad, g.tedavi], yc: 'b k' });
+    if (S.dar) {
+      s += teeKalp(S, 190, 8, 0.82, g.h, t, rk);
+      s += S.t(190, 206, 'TEE · orta özofageal dört boşluk', { a: 'middle', c: 'k m' });
+      s += profil(S, 150, 240, 222, g, 36);
+      s += S.rozet(190, 436, g.tedavi, { dolgu: g.renk + '-soft', renk: g.renk });
     } else {
-      s += S.kutu(10, 12, 232, 294, { dolgu: 'paper', renk: 'line' });
-      s += S.t(126, 36, 'TEE / görsel değerlendirme', { a: 'middle', c: 'b k', renk: 'muted' });
-      const rvD = p.g === 'g3b', lvD = p.g === 'g3a', kucuk = p.g === 'g2';
-      const rw = rvD ? 98 : kucuk ? 72 : 86, rh = rvD ? 132 : kucuk ? 98 : 114;
-      const lw = lvD ? 98 : kucuk ? 72 : 86, lh = lvD ? 132 : kucuk ? 98 : 114;
-      s += S.kutu(72 - rw / 2, 122 - rh / 2, rw, rh, { r: 18, dolgu: rvD ? 'crit-soft' : kucuk ? 'warn-soft' : g.dolgu, renk: rvD ? 'crit' : kucuk ? 'warn' : g.renk, w: 2.2, yazi: ['RV', g.rv], yc: 'b k' });
-      s += S.kutu(178 - lw / 2, 122 - lh / 2, lw, lh, { r: 18, dolgu: lvD ? 'crit-soft' : kucuk ? 'warn-soft' : g.dolgu, renk: lvD ? 'crit' : kucuk ? 'warn' : g.renk, w: 2.2, yazi: ['LV', g.lv], yc: 'b k' });
-      s += S.kutu(22, 212, 208, 76, { dolgu: g.dolgu, renk: g.renk, yazi: ['TEE bulgusu', g.tee.replace(/\s*\[\[.*?\]\]/g, '')], yc: 'b k' });
-
-      g.satir.forEach(([ad, val, col], k) => {
-        const yy = 12 + k * 42;
-        s += S.kutu(256, yy, 374, 36, { dolgu: 'paper', renk: 'line' });
-        s += S.t(270, yy + 23, ad, { c: 'b' });
-        s += S.t(616, yy + 23, val, { a: 'end', c: 'b k', renk: col === 'muted' ? 'muted' : col });
-      });
-      s += S.kutu(256, 228, 374, 78, { dolgu: g.dolgu, renk: g.renk, w: 2.2, yazi: [g.ad, g.tedavi], yc: 'b' });
+      s += teeKalp(S, 146, 10, 0.98, g.h, t, rk);
+      s += S.t(146, 246, 'TEE · orta özofageal dört boşluk', { a: 'middle', c: 'k m' });
+      s += profil(S, 392, 36, 234, g, 40);
+      s += S.rozet(509, 262, g.tedavi, { dolgu: g.renk + '-soft', renk: g.renk });
+      s += S.t(146, 280, g.ad, { a: 'middle', c: 'b', renk: g.renk });
     }
     return s;
   }
 
   VIZ.kl04d_gruplar = (el) => SEKIL.sahne(el, {
     baslik: 'KPB sonrası hemodinamik alt gruplar (Tablo 22-2)',
-    vb: [640, 320],
-    vbDar: [380, 446],
+    vb: [640, 296], vbDar: [380, 456], hareket: true,
     secenek: {
-      id: 'g',
-      ad: 'Hemodinamik alt grup',
-      liste: [
-        { d: 'g1', ad: 'I · Güçlü' },
-        { d: 'g2', ad: 'II · Hipovolemik' },
-        { d: 'g3a', ad: 'IIIA · LV yetm.' },
-        { d: 'g3b', ad: 'IIIB · RV yetm.' },
-        { d: 'g4', ad: 'IV · Vazodilate' }
-      ]
+      id: 'g', ad: 'Hemodinamik alt grup',
+      liste: [{ d: 'g1', ad: 'I · Güçlü' }, { d: 'g2', ad: 'II · Hipovolemik' }, { d: 'g3a', ad: 'IIIA · LV yetm.' }, { d: 'g3b', ad: 'IIIB · RV yetm.' }, { d: 'g4', ad: 'IV · Vazodilate' }]
     },
     ciz: grupCiz,
     metin: (p) => GRUP[p.g].metin
   });
 
-  /* ---------- 2) Şekil 22-15: 1:2 IABP kontrpulsasyonu ve zamanlama ---------- */
+  /* ---------- 2) Şekil 22-15: 1:2 IABP kontrpulsasyonu ---------- */
   const IABP = {
-    ideal: {
-      ad: 'İdeal zamanlama (1:2)',
-      renk: 'ok',
-      dolgu: 'ok-soft',
-      etiket: 'Diyastolik akım ↑ · Ard yük ↓',
-      uyari: 'Dikrotik çentikte (1) şişer, ejeksiyondan hemen önce (2) söner',
-      metin: 'İdeal 1:2 kontrpulsasyonda inen aortadaki balon (sol subklavyen arterin hemen distali) dikrotik çentikte (1) şişip diyastolik basıncı ve koroner akımı artırır; LV ejeksiyonundan hemen önce (2) tamamen sönerek diyastol sonu basıncı ve izleyen atımın (A) sistolik basıncını hafifçe düşürür. [[K7 s. 859–860]]'
-    },
-    erken_sis: {
-      ad: 'Çok erken şişme',
-      renk: 'crit',
-      dolgu: 'crit-soft',
-      etiket: 'Ard yük ↑ · Aort yetersizliği ↑',
-      uyari: 'Aort kapağı kapanmadan önce şişme → ejeksiyona karşı direnç',
-      metin: 'Balonun dikrotik çentikten (aort kapağı kapanmadan) önce şişirilmesi sol ventrikül ard yükünü artırır ve aort regürjitasyonunu ağırlaştırır. [[K7 s. 859]]'
-    },
-    gec_sis: {
-      ad: 'Gecikmiş şişme',
-      renk: 'warn',
-      dolgu: 'warn-soft',
-      etiket: 'Diyastolik güçlendirme ↓',
-      uyari: 'Dikrotik çentikten geç şişme → dar ve yetersiz diyastolik tepe',
-      metin: 'Şişmenin dikrotik çentikten sonra gecikmesi diyastolik kan basıncı güçlendirmesini ve koroner perfüzyon katkısını azaltır. [[K7 s. 859]]'
-    },
-    erken_son: {
-      ad: 'Erken sönme',
-      renk: 'warn',
-      dolgu: 'warn-soft',
-      etiket: 'Diyastolik güçlendirme ve ard yük ↓ etkisiz',
-      uyari: 'Ejeksiyondan çok önce sönme → diyastol sonu basınç yeniden yükselir',
-      metin: 'Balonun sol ventrikül ejeksiyonundan gereğinden erken sönmesi hem diyastolik güçlendirmeyi hem de ard yük azaltılmasını daha az etkili kılar. [[K7 s. 859]]'
-    },
-    gec_son: {
-      ad: 'Gecikmiş sönme',
-      renk: 'crit',
-      dolgu: 'crit-soft',
-      etiket: 'Ard yük ↑ · LV ejeksiyonuna engel',
-      uyari: 'Ejeksiyon başlarken balon hâlâ şişik → yüksek diyastol sonu basınç',
-      metin: 'Balon sol ventrikül ejeksiyonundan hemen önce tamamen sönmüş olmalıdır; sönmenin gecikmesi ard yükü artırarak izleyen ventriküler ejeksiyonu zorlaştırır. [[K7 s. 859–860]]'
-    }
+    ideal: { ad: 'İdeal (1:2)', renk: 'ok', vi: 0.36, pk: 134, vd: 1.0, bed: 52, pkA: 112, etiket: 'Diyastolik akım ↑ · ard yük ↓',
+      metin: 'İdeal 1:2 kontrpulsasyonda inen aortadaki balon (sol subklavyen arterin hemen distali) dikrotik çentikte (1) şişip diyastolik basıncı ve koroner akımı artırır; LV ejeksiyonundan hemen önce (2) tamamen sönerek diyastol sonu basıncı ve izleyen atımın (A) sistolik basıncını hafifçe düşürür. [[K7 s. 859–860]]' },
+    erken_sis: { ad: 'Erken şişme', renk: 'crit', vi: 0.24, pk: 140, vd: 1.0, bed: 54, pkA: 116, etiket: 'Ard yük ↑ · aort yetersizliği ↑',
+      metin: 'Balonun dikrotik çentikten (aort kapağı kapanmadan) önce şişirilmesi sol ventrikül ard yükünü artırır ve aort regürjitasyonunu ağırlaştırır. [[K7 s. 859]]' },
+    gec_sis: { ad: 'Geç şişme', renk: 'warn', vi: 0.56, pk: 110, vd: 1.0, bed: 56, pkA: 114, etiket: 'Diyastolik güçlendirme ↓',
+      metin: 'Şişmenin dikrotik çentikten sonra gecikmesi diyastolik kan basıncı güçlendirmesini ve koroner perfüzyon katkısını azaltır. [[K7 s. 859]]' },
+    erken_son: { ad: 'Erken sönme', renk: 'warn', vi: 0.36, pk: 134, vd: 0.8, bed: 50, pkA: 120, etiket: 'Güçlendirme ve ard yük azalması zayıf',
+      metin: 'Balonun sol ventrikül ejeksiyonundan gereğinden erken sönmesi hem diyastolik güçlendirmeyi hem de ard yük azaltılmasını daha az etkili kılar. [[K7 s. 859]]' },
+    gec_son: { ad: 'Geç sönme', renk: 'crit', vi: 0.36, pk: 134, vd: 1.07, bed: 90, pkA: 126, etiket: 'Ejeksiyona direnç · ard yük ↑',
+      metin: 'Balon sol ventrikül ejeksiyonundan hemen önce tamamen sönmüş olmalıdır; sönmenin gecikmesi ard yükü artırarak izleyen ventriküler ejeksiyonu zorlaştırır. [[K7 s. 859–860]]' }
   };
+  const ED0 = 66;
+  function sistol(v, ed, pk) {
+    if (v < 0.12) return ed + (pk - ed) * Math.sin((Math.PI / 2) * (v / 0.12));
+    if (v < 0.33) return pk - (pk - 92) * Math.pow((v - 0.12) / 0.21, 1.4);
+    if (v < 0.355) return 92 - (6 * (v - 0.33)) / 0.025;
+    return 86 + (6 * Math.min(v - 0.355, 0.025)) / 0.025;
+  }
+  const diyastol = (v, edSon) => 92 - (92 - edSon) * Math.pow(Math.max(0, v - 0.38) / 0.62, 0.85);
+  const yalin = (v) => (v < 0.38 ? sistol(v, ED0, 120) : diyastol(v, ED0));
+  function iabpBasinc(u, z) {
+    const o = IABP[z];
+    if (u < 1) {
+      const v = u;
+      if (v < o.vi) return yalin(v);
+      const p0 = yalin(o.vi), r = 0.07;
+      if (v < o.vi + r) return p0 + (o.pk - p0) * Math.sin((Math.PI / 2) * ((v - o.vi) / r));
+      if (o.vd > 1) return o.pk - (o.pk - o.bed) * ((v - o.vi - r) / (1 - o.vi - r));
+      const once = o.pk - 38;
+      if (v < o.vd - 0.07) return o.pk - (o.pk - once) * ((v - o.vi - r) / (o.vd - 0.07 - o.vi - r));
+      if (v < o.vd) return once - (once - o.bed) * Math.sin((Math.PI / 2) * ((v - (o.vd - 0.07)) / 0.07));
+      return o.bed + (diyastol(v, ED0) - o.bed) * Math.min(1, (v - o.vd) / 0.14);
+    }
+    const v = u - 1;
+    return v < 0.38 ? sistol(v, iabpBasinc(0.9999, z), o.pkA) : diyastol(v, ED0);
+  }
+  /* aort kavsi + inen aorta + balon (yerel koordinat 0..190 × 0..250) */
+  function aortBalon(S, ox, oy, t, u, o, sisik) {
+    let s = `<g transform="translate(${ox} ${oy})">`;
+    const merkez = 'M40 240 C40 150 46 70 92 58 C138 46 158 76 158 118 L158 252';
+    s += boru(S, 'M70 64 C66 46 62 30 60 12', 'crit', 11) + boru(S, 'M96 57 C96 40 96 26 96 10', 'crit', 11) + boru(S, 'M124 58 C128 42 132 28 136 12', 'crit', 11);
+    s += boru(S, merkez, 'crit', 26);
+    s += boru(S, 'M34 226 C24 230 16 236 8 246', 'crit', 9);
+    s += P(S, 'M28 242 Q40 232 52 242', 'none', 'ink', 2);
+    // kateter + balon
+    s += P(S, 'M158 210 L158 252', 'none', 'ink', 2.2);
+    const bw = 4 + 13 * sisik;
+    s += S.kutu(158 - bw / 2, 128, bw, 88, { r: bw / 2, dolgu: 'accent-soft', renk: 'accent', w: 2 });
+    // akım: şişikken geriye (köke ve koronerlere), sistolde ileri
+    const geri = [[158, 128], [158, 108], [140, 64], [96, 58], [52, 78], [40, 150], [40, 224], [20, 236], [8, 246]];
+    const ileri = [[40, 236], [40, 150], [52, 78], [96, 58], [140, 64], [158, 110], [158, 250]];
+    if (sisik > 0.5) s += S.akis(geri, t, { renk: 'accent', n: 6, hiz: 0.9, r: 3.4 });
+    else if ((u % 1) < 0.36) s += S.akis(ileri, t, { renk: 'crit', n: 6, hiz: 1.1, r: 3.4 });
+    s += S.t(140, 176, 'Balon', { a: 'end', c: 'b k', renk: 'accent' });
+    s += S.t(66, 112, ['Sol', 'subklavyen a.'], { c: 'k m', lh: 15 });
+    s += S.ok([[110, 100], [130, 34]], { renk: 'muted', w: 1.2 });
+    s += S.t(4, 266, 'Koroner', { c: 'k m' });
+    return s + '</g>';
+  }
 
   function iabpCiz(S, t, p) {
-    const z = p.z, info = IABP[z], dar = S.dar;
-    const ox = dar ? 22 : 24, ow = dar ? 336 : 396, oy = 32, oh = dar ? 168 : 196;
-    const X = (u) => ox + u * ow;
-    const Y = (v) => oy + (1 - v) * oh; // v in 0..1
-
-    // Referans güçlendirilmemiş iz (kesik)
-    const ref = [
-      [0.02, 0.28], [0.10, 0.80], [0.18, 0.85], [0.25, 0.52], [0.29, 0.57], [0.42, 0.34], [0.54, 0.25],
-      [0.62, 0.80], [0.70, 0.85], [0.77, 0.52], [0.81, 0.57], [0.95, 0.30]
-    ].map(([u, v]) => [X(u), Y(v)]);
-
-    // Aktif balon eğrisi
-    let pts;
-    let p1x = 0.25, p2x = 0.54;
-    if (z === 'ideal') {
-      pts = [
-        [0.02, 0.28], [0.10, 0.80], [0.18, 0.85], [0.25, 0.52], [0.31, 0.94], [0.39, 0.86],
-        [0.48, 0.42], [0.54, 0.14], [0.62, 0.72], [0.70, 0.76], [0.77, 0.48], [0.81, 0.54], [0.95, 0.28]
-      ];
-      p1x = 0.25; p2x = 0.54;
-    } else if (z === 'erken_sis') {
-      pts = [
-        [0.02, 0.28], [0.10, 0.80], [0.16, 0.84], [0.21, 0.98], [0.33, 0.90], [0.46, 0.46],
-        [0.54, 0.18], [0.62, 0.76], [0.70, 0.80], [0.77, 0.50], [0.81, 0.55], [0.95, 0.28]
-      ];
-      p1x = 0.17; p2x = 0.54;
-    } else if (z === 'gec_sis') {
-      pts = [
-        [0.02, 0.28], [0.10, 0.80], [0.18, 0.85], [0.25, 0.52], [0.29, 0.57], [0.36, 0.43],
-        [0.42, 0.72], [0.49, 0.42], [0.54, 0.20], [0.62, 0.78], [0.70, 0.82], [0.77, 0.50], [0.81, 0.55], [0.95, 0.28]
-      ];
-      p1x = 0.36; p2x = 0.54;
-    } else if (z === 'erken_son') {
-      pts = [
-        [0.02, 0.28], [0.10, 0.80], [0.18, 0.85], [0.25, 0.52], [0.31, 0.90], [0.37, 0.68],
-        [0.43, 0.20], [0.54, 0.27], [0.62, 0.80], [0.70, 0.84], [0.77, 0.52], [0.81, 0.57], [0.95, 0.30]
-      ];
-      p1x = 0.25; p2x = 0.43;
-    } else {
-      pts = [
-        [0.02, 0.28], [0.10, 0.80], [0.18, 0.85], [0.25, 0.52], [0.31, 0.94], [0.44, 0.86],
-        [0.54, 0.55], [0.60, 0.34], [0.66, 0.66], [0.73, 0.72], [0.79, 0.48], [0.83, 0.53], [0.95, 0.28]
-      ];
-      p1x = 0.25; p2x = 0.60;
-    }
-    const act = pts.map(([u, v]) => [X(u), Y(v)]);
-
-    let s = S.kutu(ox - 10, oy - 18, ow + 20, oh + 40, { dolgu: 'paper', renk: 'line' });
-    // Şişme penceresi vurgusu
-    s += `<rect x="${S.f(X(p1x))}" y="${oy}" width="${S.f(X(p2x) - X(p1x))}" height="${oh}" style="fill:var(--${info.renk === 'ok' ? 'ok' : info.renk === 'warn' ? 'warn' : 'crit'}-soft);opacity:.65"/>`;
-    s += S.cizgi(ref, { renk: 'muted', w: 1.8, kesik: true });
-    s += S.cizgi(act, { renk: info.renk, w: 3 });
-
-    // Etiketler: N, B, A, (1), (2)
-    s += S.t(X(0.14), oy + 14, 'N (güçlendirilmemiş)', { a: 'middle', c: 'k m' });
-    s += S.t(X(0.36), oy + 14, 'B (balon)', { a: 'middle', c: 'b k', renk: info.renk });
-    s += S.t(X(0.72), oy + 14, 'A (destekli atım)', { a: 'middle', c: 'k m' });
-    s += S.daire(X(p1x), Y(pts.find((q) => Math.abs(q[0] - p1x) < 0.04)?.[1] || 0.52), 5.5, { dolgu: info.renk, renk: 'paper', w: 2 });
-    s += S.t(X(p1x), oy + oh + 16, '(1) Şişme', { a: 'middle', c: 'b k', renk: info.renk });
-    s += S.daire(X(p2x), Y(pts.find((q) => Math.abs(q[0] - p2x) < 0.04)?.[1] || 0.2), 5.5, { dolgu: 'accent', renk: 'paper', w: 2 });
-    s += S.t(X(p2x) + 4, oy + oh + 16, '(2) Sönme', { a: 'middle', c: 'b k', renk: 'accent' });
-
+    const z = p.z, o = IABP[z], dar = S.dar;
+    const ox = dar ? 46 : 52, ow = dar ? 318 : 362, oy = 28, oh = dar ? 160 : 200;
+    const X = (u) => ox + (u / 2) * ow;
+    const Y = (mm) => oy + oh - ((mm - 40) / 110) * oh;
+    let s = '';
+    [50, 100, 150].forEach((v) => { s += `<line x1="${ox}" x2="${ox + ow}" y1="${S.f(Y(v))}" y2="${S.f(Y(v))}" class="sk-izgara"/>` + S.t(ox - 6, Y(v) + 5, String(v), { a: 'end', c: 'k m' }); });
+    s += `<path d="M${ox} ${oy}V${oy + oh}H${ox + ow}" class="sk-eksen"/>`;
+    s += S.t(ox - 34, oy + oh / 2, 'mmHg', { a: 'middle', c: 'k m', r: -90 });
+    // şişik pencere
+    const x1 = X(o.vi), x2 = X(o.vd);
+    s += `<rect x="${S.f(x1)}" y="${oy}" width="${S.f(x2 - x1)}" height="${oh}" style="fill:var(--accent-soft);opacity:.55"/>`;
+    const ref = [], akt = [];
+    for (let k = 0; k <= 200; k++) { const u = (k / 200) * 1.999; ref.push([X(u), Y(yalin(u % 1))]); akt.push([X(u), Y(iabpBasinc(u, z))]); }
+    s += S.cizgi(ref, { renk: 'muted', w: 1.6, kesik: true }) + S.cizgi(akt, { renk: o.renk, w: 3 });
+    const etk = (u, ad, dy = -10) => S.t(X(u), Y(iabpBasinc(u, z)) + dy, ad, { a: 'middle', c: 'b k' });
+    s += etk(0.12, 'N') + etk(o.vi + 0.08, 'B', -12) + etk(1.12, 'A');
+    const nokta = (u, n, rk) => S.daire(X(u), Y(iabpBasinc(u, z)), 9, { dolgu: rk, renk: 'paper', w: 2 }) + S.t(X(u), Y(iabpBasinc(u, z)) + 4.5, n, { a: 'middle', c: 'b k', renk: 'paper' });
+    s += nokta(o.vi, '1', 'accent') + nokta(o.vd, '2', 'ink');
+    // zaman imleci
+    const T = 1.8, u = ((t % T) / T) * 2;
+    const yuk = (a, b, w) => S.clamp((u - a) / w, 0, 1) * (1 - S.clamp((u - b) / w, 0, 1));
+    const sisik = yuk(o.vi, o.vd, 0.06);
+    s += S.cizgi([[X(u), oy], [X(u), oy + oh]], { renk: 'ink', w: 1.2 });
+    s += S.daire(X(u), Y(iabpBasinc(u, z)), 4.5, { dolgu: 'ink', renk: 'paper', w: 1.5 });
+    s += S.t(ox + ow, oy + oh + 18, 'Kesik: balonsuz iz', { a: 'end', c: 'k m' });
     if (dar) {
-      s += S.kutu(12, 232, 356, 94, { dolgu: 'clin-soft', renk: 'clin' });
-      s += S.t(24, 254, 'Balon konumu (inen aorta)', { c: 'b k' });
-      s += S.t(24, 276, 'Sol subklavyen arterin hemen distali', { c: 'k' });
-      s += S.rozet(190, 304, info.etiket, { dolgu: info.dolgu, renk: info.renk });
-      s += S.kutu(12, 338, 356, 76, { dolgu: info.dolgu, renk: info.renk, w: 2, yazi: [info.ad, info.uyari], yc: 'b k' });
+      s += aortBalon(S, 18, 218, t, u, o, sisik);
+      s += S.t(232, 250, sisik > 0.5 ? 'Balon şişik' : 'Balon sönük', { c: 'b', renk: sisik > 0.5 ? 'accent' : 'muted' });
+      s += S.t(232, 276, sisik > 0.5 ? ['Kan köke ve', 'koronerlere döner'] : ['Ejeksiyon', 'engelsiz'], { c: 'k', lh: 18 });
+      s += S.t(232, 340, o.ad, { c: 'b', renk: o.renk });
+      s += S.t(232, 362, o.etiket.split(' · '), { c: 'k', lh: 18 });
     } else {
-      // Sağda aorta + balon şeması
-      s += S.kutu(444, 14, 184, 214, { dolgu: 'clin-soft', renk: 'clin' });
-      s += S.t(536, 36, 'Kateter konumu', { a: 'middle', c: 'b k' });
-      s += S.cizgi([[505, 86], [505, 60], [536, 50], [552, 68], [552, 198]], { renk: 'crit', w: 14, soluk: true });
-      s += S.cizgi([[532, 50], [532, 38]], { renk: 'crit', w: 4 });
-      s += S.t(542, 46, 'Sol subklavyen a.', { c: 'k m' });
-      const bW = z === 'gec_sis' ? 9 : 13;
-      s += S.kutu(552 - bW / 2, 86, bW, 72, { r: 6, dolgu: info.dolgu, renk: info.renk, w: 2 });
-      s += S.t(536, 182, 'İnen aorta (hemen distal)', { a: 'middle', c: 'k' });
-      s += S.t(536, 206, 'Kesik çizgi: balonsuz iz', { a: 'middle', c: 'k m' });
-      s += S.kutu(14, 242, 614, 64, { dolgu: info.dolgu, renk: info.renk, w: 2, yazi: [info.ad + ' — ' + info.etiket, info.uyari], yc: 'b k' });
+      s += aortBalon(S, 436, 10, t, u, o, sisik);
+      s += S.rozet(ox + ow / 2, 296, o.etiket, { dolgu: o.renk + '-soft', renk: o.renk });
+      s += S.t(531, 304, sisik > 0.5 ? 'Balon şişik → koroner akım ↑' : 'Balon sönük → ejeksiyon serbest', { a: 'middle', c: 'k b', renk: sisik > 0.5 ? 'accent' : 'muted' });
     }
     return s;
   }
 
   VIZ.kl04d_iabp = (el) => SEKIL.sahne(el, {
     baslik: '1:2 IABP kontrpulsasyonu ve balon zamanlaması',
-    vb: [640, 320],
-    vbDar: [380, 430],
-    secenek: {
-      id: 'z',
-      ad: 'Balon zamanlaması',
-      liste: Object.keys(IABP).map((d) => ({ d, ad: IABP[d].ad }))
-    },
+    vb: [640, 316], vbDar: [380, 490], hareket: true,
+    secenek: { id: 'z', ad: 'Balon zamanlaması', liste: Object.keys(IABP).map((d) => ({ d, ad: IABP[d].ad })) },
     ciz: iabpCiz,
     metin: (p) => IABP[p.z].metin
   });
 
-  /* ---------- 3) Tablo 22-3 / 22-4 ve KPB sonrası ilaç profilleri ---------- */
+  /* ---------- 3) Tablo 22-3: adrenerjik/PDE profili → kalp ve damar yanıtı ---------- */
   const ILAC = {
-    epi: {
-      ad: 'Epinefrin · En güçlü inotrop',
-      sinif: 'Tablo 22–3 · Katekolamin (düşük doz ağırlıklı β-agonist)',
-      renk: 'crit', dolgu: 'crit-soft',
-      k1: ['Kalp debisi ve KB', 'Diğer ajanlar başarısızken', 'hem CO hem sistemik KB’yi', 'artırmada sıklıkla etkili'],
-      k2: ['Kalp hızı ve SV', 'Aynı SV artışı için KH artışı', 'dobutamine eşit veya', 'daha az olabilir'],
-      k3: ['Oksijen gereksinimi', 'Pozitif inotroplar miyokard', 'O₂ gereksinimini artırır;', 'rutin verilmez'],
-      k4: ['Kombine kullanım', 'Düşük doz β-etki önde;', 'milrinon ile aditif /', 'sinerjistik inotropi'],
-      metin: 'Epinefrin en güçlü inotroptur; diğer ajanlar başarısız olduğunda hem kalp debisini hem sistemik kan basıncını artırır, düşük dozlarda ağırlıklı β-agonist etki gösterir ve aynı atım hacmi artışı için dobutamine eşit veya daha az taşikardi yapabilir. [[K7 s. 860]]'
-    },
-    dob: {
-      ad: 'Dobutamin · β-agonist inotrop',
-      sinif: 'Tablo 22–3 · Sentetik katekolamin',
-      renk: 'basic', dolgu: 'basic-soft',
-      k1: ['Kalp debisi', 'Kalp debisi sıklıkla artar;', 'kan basıncı anlamlı', 'değişmeyebilir'],
-      k2: ['Doluş basınçları', 'Dopaminin aksine', 'doluş basınçlarını', 'artırmaz'],
-      k3: ['Kalp hızı', 'Dopamine göre daha az', 'taşikardiyle ilişkili', 'olabilir'],
-      k4: ['Rutin kullanım notu', 'Bazı merkezler KPB sonunda', 'her hastada Ca²⁺ veya', 'dobutamin kullanır'],
-      metin: 'Dobutamin, dopaminin aksine doluş basınçlarını artırmaz ve daha az taşikardiyle ilişkili olabilir; ancak kalp debisi artarken kan basıncı sıklıkla anlamlı değişmez. [[K7 s. 860]]'
-    },
-    dop: {
-      ad: 'Dopamin · İnfüzyon katekolamini',
-      sinif: 'Tablo 22–3 · Endojen katekolamin',
-      renk: 'warn', dolgu: 'warn-soft',
-      k1: ['Kan basıncı vs CO', 'Bazen kalp debisini', 'artırmaktan çok kan', 'basıncını artırır'],
-      k2: ['Doluş ve KH farkı', 'Dobutaminden farklı olarak', 'doluş basınçlarını ve', 'KH’yi daha çok artırabilir'],
-      k3: ['KPB ayırma yeri', 'Grup III pompa yetmezliğinde', 'epinefrin/dobutamin ile', 'ilk basamak seçeneklerden'],
-      k4: ['Yanıtsızlık', 'Makul doza yanıt yoksa', 'milrinon eklenir veya', 'mekanik destek düşünülür'],
-      metin: 'Dopamin kalp yetersizliğinde kullanılan üç temel ajandan biridir; bazen kalp debisini artırmaktan çok kan basıncını artırmada etkilidir ve dobutamine göre doluş basınçlarını ve kalp hızını daha fazla yükseltebilir. [[K7 s. 858]][[K7 s. 860]]'
-    },
-    pde: {
-      ad: 'Milrinon / İnamrinon · İnodilatör (PDEi)',
-      sinif: 'Tablo 22–3 · Seçici fosfodiesteraz inhibitörleri',
-      renk: 'accent', dolgu: 'accent-soft',
-      k1: ['Çift etki', 'İnotrop + arteriyel ve venöz', 'dilatör (ard yükü azaltır);', 'enoksimon/olprinon da bu grup'],
-      k2: ['Miyokard O₂ tüketimi', 'Kronik KKY çalışmalarında', 'diğer inotropların aksine', 'MVO₂’yi belirgin artırmadı'],
-      k3: ['İlk seçenek & ekleme', 'Preop kötü EF’de ilk seçenek', 'veya katekolamin yanıtsız', 'olguda ek tedavi'],
-      k4: ['Kombinasyon', 'β-agonistle aditif/sinerjik;', 'aşırı hipotansiyonda', 'norepinefrinle birlikte'],
-      metin: 'Milrinon ve inamrinon seçici PDE inhibitörleridir (Kuzey Amerika’da bu ikisi vardır, milrinon çok daha yaygındır); miyokard O₂ tüketimini belirgin artırmazlar, kötü preop ventrikülde ilk seçenek olabilir ve aşırı hipotansiyonu önlemek için norepinefrinle birleştirilebilirler. [[K7 s. 859–861]]'
-    },
-    ne_vp: {
-      ad: 'Norepinefrin / Vazopressin · Vazokonstriktör',
-      sinif: 'Tablo 22–3 · Vazopresörler (Grup IV & PDEi desteği)',
-      renk: 'clin', dolgu: 'clin-soft',
-      k1: ['Norepinefrin', 'SVR’yi artırmada yararlı;', 'PDE inhibitörüyle birlikte', 'KB düşüşünü önler'],
-      k2: ['Yüksek doz uyarısı', 'Artmış dozlarda', 'splanknik ve renal kan', 'akımını bozabilir'],
-      k3: ['Arjinin vazopressin', 'Ünite/sa infüzyon; dirençli', 'düşük SVR ve NE direncinde', 'kullanılır'],
-      k4: ['Kurtarıcı deneysel', 'NE + vazopressine dirençte', 'metilen mavisi veya C vit', 'deneysel raporları var'],
-      metin: 'Norepinefrin SVR’yi artırır (yüksek dozda splanknik/renal akımı bozabilir); arjinin vazopressin norepinefrine dirençli düşük SVR’de kullanılır, ikisine de dirençte metilen mavisi veya C vitamini bildirilmiştir. T3 ve GİK infüzyonlarının yararlılığı doğrulanmamıştır. [[K7 s. 861]]'
-    },
-    pht: {
-      ad: 'Pulmoner ve sistemik vazodilatörler',
-      sinif: 'Tablo 22–4 · Klevidipin, nikardipin, NO, NTG, nitroprussid',
-      renk: 'ok', dolgu: 'ok-soft',
-      k1: ['Dirençli PHT / RV yetm.', 'İnhale NO, PGE1 veya', 'inhale milrinon sağ kalp', 'ard yükünü düşürür'],
-      k2: ['İnhale NO üstünlüğü', 'Sistemik arter basıncını', 'düşürmeme şeklinde', 'ek avantaja sahiptir'],
-      k3: ['Sistemik ard yük / HT', 'Klevidipin, nikardipin,', 'nitroprussid ve NTG', 'Tablo 22–4’te yer alır'],
-      k4: ['KPB sonrası böbrek', 'Dirençli HT’de fenoldopam', 'renal kan akımını artırarak', 'yarar sağlayabilir'],
-      metin: 'Dirençli pulmoner hipertansiyon ve RV yetmezliğinde inhale NO (sistemik basıncı düşürmez), PGE1 veya inhale milrinon; sistemik ard yük/hipertansiyonda klevidipin, nikardipin, nitrogliserin, nitroprussid veya fenoldopam kullanılır. [[K7 s. 859]][[K7 s. 861–862]][[K7 s. 865]]'
-    }
+    epi: { ad: 'Epinefrin', a: [1, 2, 3], b: 3, d: 0, pde: 0, doz: ['0,01–0,03', '0,04–0,1', '>0,1'], birim: 'mcg/kg/dk', bolus: '2–10 mcg',
+      metin: 'Epinefrin en güçlü inotroptur; diğer ajanlar başarısız olduğunda hem kalp debisini hem sistemik kan basıncını artırır. Düşük dozda ağırlıklı β etki gösterir, doz arttıkça α etkisi belirginleşir; aynı atım hacmi artışı için dobutamine eşit veya daha az taşikardi yapabilir. [[K7 s. 860–861]]' },
+    ne: { ad: 'Norepinefrin', a: 3, b: 2, d: 0, pde: 0, doz: ['0,01–0,1'], birim: 'mcg/kg/dk', bolus: '—',
+      metin: 'Norepinefrin SVR’yi artırmada yararlıdır, ancak artan dozlarda splanknik ve renal kan akımını bozabilir; PDE inhibitörleriyle birlikte sistemik basıncın aşırı düşmesini önlemek için kullanılır. [[K7 s. 861]]' },
+    dob: { ad: 'Dobutamin', a: 0, b: 2, d: 0, pde: 0, doz: ['2–20'], birim: 'mcg/kg/dk', bolus: '—',
+      metin: 'Dobutamin, dopaminin aksine doluş basınçlarını artırmaz ve daha az taşikardiyle ilişkili olabilir; kalp debisini sıklıkla kan basıncını anlamlı değiştirmeden artırır. [[K7 s. 860–861]]' },
+    dop: { ad: 'Dopamin', a: [1, 2, 2], b: 2, d: 1, pde: 0, doz: ['2–10', '10–20', '10–20'], birim: 'mcg/kg/dk', bolus: '—',
+      metin: 'Dopamin bazen kalp debisinden çok kan basıncını artırmada etkilidir; dobutamine göre doluş basınçlarını ve kalp hızını daha çok artırabilir. Tablo 22–3’te α etkisi 2–10’dan 10–20 mcg/kg/dk’ya çıkınca artar, dolaylı etkisi de vardır. [[K7 s. 860–861]]' },
+    fe: { ad: 'Fenilefrin', a: 3, b: 0, d: 0, pde: 0, doz: ['10–50 mcg/dk'], birim: '', bolus: '50–200 mcg',
+      metin: 'Fenilefrin Tablo 22–3’te yalnız belirgin α etkili ajandır (bolus 50–200 mcg, infüzyon 10–50 mcg/dk); β, dolaylı ve PDE etkisi yoktur. [[K7 s. 861]]' },
+    efe: { ad: 'Efedrin', a: 1, b: 2, d: 1, pde: 0, doz: ['—'], birim: '', bolus: '5–25 mg',
+      metin: 'Efedrin Tablo 22–3’te 5–25 mg bolus olarak yer alır; hafif α, orta β ve hafif dolaylı etkilidir. [[K7 s. 861]]' },
+    iso: { ad: 'İzoproterenol', a: 0, b: 3, d: 0, pde: 0, doz: ['0,01–0,1'], birim: 'mcg/kg/dk', bolus: '1–4 mcg',
+      metin: 'İzoproterenol Tablo 22–3’te saf ve belirgin β etkili ajandır (bolus 1–4 mcg, infüzyon 0,01–0,1 mcg/kg/dk). [[K7 s. 861]]' },
+    mil: { ad: 'Milrinon', a: 0, b: 0, d: 0, pde: 3, doz: ['0,375–0,75'], birim: 'mcg/kg/dk', bolus: '50 mcg/kg',
+      metin: 'Milrinon (ve inamrinon) arteriyel ve venöz dilatör özellikli seçici PDE inhibitörüdür; kronik kalp yetersizliğinde miyokard O₂ tüketimini belirgin artırmaz. β-agonistle birlikte en az aditif inotropi sağlar, aşırı hipotansiyonu önlemek için norepinefrin eklenebilir. [[K7 s. 860–861]]' },
+    vp: { ad: 'Vazopressin', a: 0, b: 0, d: 0, pde: 0, v: 3, doz: ['2–8 ünite/sa'], birim: '', bolus: '1–2 ünite',
+      metin: 'Arjinin vazopressin adrenerjik ve PDE etkisi olmadan (Tablo 22–3’te hepsi 0) damar tonusunu artırır; norepinefrine dirençli düşük SVR’de kullanılır. İkisine de dirençli vazodilatasyonda metilen mavisi veya C vitamini bildirilmiştir. [[K7 s. 861]]' }
   };
+  const ILAC_SIRA = ['epi', 'ne', 'dob', 'dop', 'fe', 'efe', 'iso', 'mil', 'vp'];
+  const alfa = (m, p) => (Array.isArray(m.a) ? m.a[Math.min(p.doz, m.a.length) - 1] : m.a);
 
+  function damar(S, x, y, w, yari, t, hiz) {
+    const f = S.f;
+    let s = '';
+    const duv = 13;
+    // kas tabakası: üst ve alt duvar, düz kas hücreleri iğ biçimli
+    const ust = `M${x} ${f(y - yari - duv)} H${x + w} V${f(y - yari)} H${x} Z`, alt = `M${x} ${f(y + yari)} H${x + w} V${f(y + yari + duv)} H${x} Z`;
+    s += P(S, ust, 'crit-soft', 'crit', 1.4) + P(S, alt, 'crit-soft', 'crit', 1.4);
+    for (let i = 0; i < Math.floor(w / 26); i++) {
+      const cx = x + 13 + i * 26;
+      s += P(S, `M${f(cx - 11)} ${f(y - yari - duv / 2)} Q${f(cx)} ${f(y - yari - duv / 2 - 4)} ${f(cx + 11)} ${f(y - yari - duv / 2)} Q${f(cx)} ${f(y - yari - duv / 2 + 4)} ${f(cx - 11)} ${f(y - yari - duv / 2)} Z`, 'crit', 'none', 0, ';opacity:.45');
+      s += P(S, `M${f(cx - 11)} ${f(y + yari + duv / 2)} Q${f(cx)} ${f(y + yari + duv / 2 - 4)} ${f(cx + 11)} ${f(y + yari + duv / 2)} Q${f(cx)} ${f(y + yari + duv / 2 + 4)} ${f(cx - 11)} ${f(y + yari + duv / 2)} Z`, 'crit', 'none', 0, ';opacity:.45');
+    }
+    s += `<rect x="${x}" y="${f(y - yari)}" width="${w}" height="${f(2 * yari)}" style="fill:var(--crit-soft);opacity:.35"/>`;
+    [-0.45, 0, 0.45].forEach((k, j) => { s += S.akis([[x + 4, y + k * yari], [x + w - 4, y + k * yari]], t + j * 0.3, { renk: 'crit', n: 4, hiz, r: 3 }); });
+    return s;
+  }
+  function olcer(S, x, y, w, ad, n, rk) {
+    let s = S.t(x, y, ad, { c: 'b k' });
+    for (let i = 0; i < 3; i++) s += S.kutu(x + i * (w / 3), y + 8, w / 3 - 4, 14, { r: 4, dolgu: i < n ? rk : 'paper', renk: i < n ? rk : 'line', w: 1 });
+    s += S.t(x + w, y, n ? '+'.repeat(n) : '0', { a: 'end', c: 'b k', renk: n ? rk : 'muted' });
+    return s;
+  }
   function ilacCiz(S, t, p) {
     const m = ILAC[p.d], dar = S.dar;
+    const a = alfa(m, p), b = m.b, pde = m.pde, v = m.v || 0;
+    const ino = Math.min(3, b + pde), kas = Math.max(a, v);
+    const T = 1.0 - 0.07 * b - 0.03 * pde;
+    const h = { lv: 1, rv: 1, efL: 0.08 + 0.06 * ino, efR: 0.06 + 0.05 * ino };
+    const yari = S.clamp(24 - 4.5 * kas + 5 * pde, 9, 34);
+    const kalp = (cx, top, k) => {
+      const c = sistolFaz(t, T);
+      const yT = top + 30 * k;
+      const wL = 36 * k * (1 - h.efL * c), LL = 110 * k * (1 - h.efL * c * 0.5), duv = 9 * k * (1 + 1.6 * h.efL * c);
+      const wR = 28 * k * (1 - h.efR * c), LR = 92 * k * (1 - h.efR * c * 0.5);
+      let s = P(S, mermi(S, cx - 6 * k - wR, yT, wR + 5 * k, LR + 5 * k, wR * 0.35), 'clin-soft', 'clin', 1.4) + P(S, mermi(S, cx - 6 * k - wR, yT, wR, LR, wR * 0.35), 'paper', 'none', 0);
+      s += P(S, mermi(S, cx + 6 * k + wL, yT, wL + duv, LL + duv), 'clin-soft', 'clin', 1.6) + P(S, mermi(S, cx + 6 * k + wL, yT, wL, LL), 'paper', 'none', 0);
+      s += S.t(cx + 6 * k + wL, yT + LL * 0.5, 'LV', { a: 'middle', c: 'b k' }) + S.t(cx - 6 * k - wR * 0.8, yT + LR * 0.5, 'RV', { a: 'middle', c: 'b k' });
+      return s;
+    };
+    const hizlar = ['yavaş', 'orta', 'hızlı'];
     let s = '';
     if (dar) {
-      s += S.kutu(10, 10, 360, 52, { dolgu: m.dolgu, renk: m.renk, w: 2, yazi: [m.ad, m.sinif], yc: 'b k' });
-      [m.k1, m.k2, m.k3, m.k4].forEach((k, idx) => {
-        s += kart(S, 10, 74 + idx * 90, 360, 82, k[0], k.slice(1), { dolgu: 'paper', renk: idx === 0 ? m.renk : 'line', baslikRenk: idx === 0 ? m.renk : 'ink' });
-      });
+      s += kalp(92, 4, 0.92) + S.t(92, 166, 'Kasılma ' + '↑'.repeat(ino || 0) + (ino ? '' : '—'), { a: 'middle', c: 'b k', renk: ino ? 'clin' : 'muted' });
+      s += damar(S, 190, 82, 180, yari, t, 0.35 + 0.08 * (3 - kas) + 0.06 * pde);
+      s += S.t(280, 30, 'Arteriyol', { a: 'middle', c: 'b k' });
+      s += S.t(280, 152, kas ? 'Daralma ' + '↑'.repeat(kas) : pde ? 'Genişleme ↑' : 'Ton değişmez', { a: 'middle', c: 'b k', renk: kas ? 'crit' : pde ? 'ok' : 'muted' });
+      s += olcer(S, 14, 206, 166, 'α', a, 'crit') + olcer(S, 200, 206, 166, 'β', b, 'clin');
+      s += olcer(S, 14, 256, 166, 'Dolaylı', m.d, 'warn') + olcer(S, 200, 256, 166, 'PDE inh.', pde, 'basic');
+      s += S.t(14, 318, 'Tablo 22–3 dozu', { c: 'b k' });
+      s += S.t(14, 342, 'Bolus: ' + m.bolus, { c: 'k' });
+      s += S.t(14, 364, 'İnfüzyon: ' + m.doz[Math.min(p.doz, m.doz.length) - 1] + (m.birim ? ' ' + m.birim : ''), { c: 'k' });
+      if (v) s += S.t(14, 392, 'Tablo 22–3: α/β/dolaylı/PDE hepsi 0', { c: 'k', renk: 'crit' });
+      s += S.t(14, 416, 'KH: ' + hizlar[b > 2 ? 2 : b > 0 ? 1 : 0], { c: 'k m' });
     } else {
-      s += S.kutu(12, 10, 616, 48, { dolgu: m.dolgu, renk: m.renk, w: 2, yazi: [m.ad, m.sinif], yc: 'b k' });
-      const pos = [[12, 70], [326, 70], [12, 186], [326, 186]];
-      [m.k1, m.k2, m.k3, m.k4].forEach((k, idx) => {
-        const [x, y] = pos[idx];
-        s += kart(S, x, y, 302, 104, k[0], k.slice(1), { dolgu: 'paper', renk: idx === 0 ? m.renk : 'line', baslikRenk: idx === 0 ? m.renk : 'ink' });
-      });
+      s += kalp(118, 6, 1.05) + S.t(118, 184, 'Kasılma ' + (ino ? '↑'.repeat(ino) : '—'), { a: 'middle', c: 'b', renk: ino ? 'clin' : 'muted' });
+      s += S.t(118, 204, 'Kalp hızı: ' + hizlar[b > 2 ? 2 : b > 0 ? 1 : 0], { a: 'middle', c: 'k m' });
+      s += damar(S, 254, 96, 370, yari, t, 0.25 + 0.06 * (3 - kas) + 0.05 * pde);
+      s += S.t(439, 32, 'Arteriyol (sistemik vasküler direnç)', { a: 'middle', c: 'b k' });
+      s += S.t(439, 172, kas ? 'Daralma ' + '↑'.repeat(kas) + ' → SVR ↑' : pde ? 'Arteriyel/venöz genişleme → SVR ↓' : 'Belirgin ton etkisi yok', { a: 'middle', c: 'b k', renk: kas ? 'crit' : pde ? 'ok' : 'muted' });
+      s += olcer(S, 24, 240, 128, 'α', a, 'crit') + olcer(S, 176, 240, 128, 'β', b, 'clin') + olcer(S, 328, 240, 128, 'Dolaylı', m.d, 'warn') + olcer(S, 480, 240, 128, 'PDE inh.', pde, 'basic');
+      s += S.t(24, 296, 'Tablo 22–3 · bolus ' + m.bolus + ' · infüzyon ' + m.doz[Math.min(p.doz, m.doz.length) - 1] + (m.birim ? ' ' + m.birim : ''), { c: 'k m' });
+      if (v) s += S.t(616, 296, 'Tablo 22–3: α/β/dolaylı/PDE hepsi 0', { a: 'end', c: 'k b', renk: 'crit' });
     }
     return s;
   }
 
   VIZ.kl04d_ilac = (el) => SEKIL.sahne(el, {
-    baslik: 'KPB sonrası vazoaktif ve inotrop ajan seçimi',
-    vb: [640, 304],
-    vbDar: [380, 440],
-    secenek: {
-      id: 'd',
-      ad: 'İlaç grubu',
-      liste: [
-        { d: 'epi', ad: 'Epinefrin' },
-        { d: 'dob', ad: 'Dobutamin' },
-        { d: 'dop', ad: 'Dopamin' },
-        { d: 'pde', ad: 'Milrinon / PDEi' },
-        { d: 'ne_vp', ad: 'NE / Vazopressin' },
-        { d: 'pht', ad: 'Vazodilatörler' }
-      ]
-    },
+    baslik: 'Vazoaktif ajanların reseptör profili ve kalp–damar yanıtı (Tablo 22-3)',
+    vb: [640, 310], vbDar: [380, 430], hareket: true,
+    secenek: { id: 'd', ad: 'İlaç', liste: ILAC_SIRA.map((d) => ({ d, ad: ILAC[d].ad })) },
+    param: [{ id: 'doz', ad: 'Doz basamağı (epinefrin, dopamin)', min: 1, max: 3, adim: 1, deger: 1 }],
     ciz: ilacCiz,
-    metin: (p) => ILAC[p.d].metin
+    metin: (p) => {
+      const m = ILAC[p.d];
+      const bant = Array.isArray(m.a) ? ` Seçili basamak: <b>${m.doz[Math.min(p.doz, m.doz.length) - 1]} ${m.birim}</b>, α ${'+'.repeat(alfa(m, p))}.` : '';
+      return m.metin + bant;
+    }
   });
 
-  /* ---------- 4) Protamin nötralizasyonu ve süregelen kanama algoritması ---------- */
+  /* ---------- 4) Baypas sonrası kanül, protamin ve süregelen kanama ---------- */
+  function siringa(S, x, y, w, u) {
+    // yatay şırınga; u: pistonun ilerleme oranı
+    let s = S.kutu(x, y, w, 22, { r: 4, dolgu: 'paper', renk: 'ink', w: 1.6 });
+    s += `<rect x="${S.f(x + 3 + u * (w - 20))}" y="${y + 3}" width="${S.f((1 - u) * (w - 20))}" height="16" style="fill:var(--basic-soft)"/>`;
+    s += S.kutu(x + u * (w - 20) - 4, y + 2, 6, 18, { r: 2, dolgu: 'ink', renk: 'ink', w: 1 });
+    s += S.cizgi([[x + u * (w - 20) - 1, y + 11], [x - 26 + u * (w - 20), y + 11]], { renk: 'ink', w: 3 });
+    s += S.cizgi([[x - 26 + u * (w - 20), y + 2], [x - 26 + u * (w - 20), y + 20]], { renk: 'ink', w: 3 });
+    s += S.cizgi([[x + w, y + 11], [x + w + 12, y + 11]], { renk: 'ink', w: 3 });
+    return s;
+  }
+  function tup(S, x, y, w, h, dolu, pihti, rk) {
+    const f = S.f, r = w / 2;
+    const d = `M${x} ${y} V${f(y + h - r)} A${f(r)} ${f(r)} 0 0 0 ${f(x + w)} ${f(y + h - r)} V${y}`;
+    const sv = y + h * 0.3;
+    let s = `<path d="M${x + 1} ${f(sv)} V${f(y + h - r)} A${f(r - 1)} ${f(r - 1)} 0 0 0 ${f(x + w - 1)} ${f(y + h - r)} V${f(sv)} Z" style="fill:var(--crit-soft)"/>`;
+    if (pihti > 0) s += `<path d="M${x + 1} ${f(sv)} V${f(y + h - r)} A${f(r - 1)} ${f(r - 1)} 0 0 0 ${f(x + w - 1)} ${f(y + h - r)} V${f(sv)} Z" style="fill:var(--crit);opacity:${f(0.25 + 0.6 * pihti)}"/>`;
+    if (pihti >= 1) for (let i = 0; i < 4; i++) s += P(S, `M${x + 3} ${f(sv + 8 + i * 9)} L${x + w - 3} ${f(sv + 3 + i * 9)}`, 'none', 'paper', 1.2);
+    for (let i = 0; i < dolu; i++) s += S.daire(x + w / 2, y + 8 + i * 0, 2.6 + i * 0.9, { dolgu: rk, renk: rk, w: 0.5 });
+    s += P(S, d, 'none', 'ink', 1.8);
+    return s;
+  }
+
   const KOAG_ADIM = [
     {
       ad: 'Kanül ve hedef',
-      metin: 'Baypastan sonra kanamayı azaltmak için sistolik basınç <140 mmHg tutulur; önce atriyal kanüller sonra aort kanülü çıkarılır, son hematokrit ≥%25 hedeflenir. [[K7 s. 862]]',
-      ciz: (S) => {
-        const dar = S.dar;
-        if (dar) {
-          return kart(S, 10, 114, 360, 102, '1. Cerrahi hemostaz ve kanüller', ['• SKB <140 mmHg tutulur; kalp kaldırılırken', '  ani hipotansiyon cerraha bildirilir', '• Önce atriyal kanül, sonra aort kanülü çıkar', '• Hedef son hematokrit ≥%25'], { dolgu: 'clin-soft', renk: 'clin' })
-            + kart(S, 10, 228, 360, 104, '2. Hacim ve ritim yönetimi', ['• KPB rezervuar kanı: aort kanülünden ya da', '  cell-saver ile yıkanıp İV verilir', '• Sık ventriküler ektopi: K⁺ ve Mg²⁺ düzelt,', '  amiodaron uygula (VT/VF’ye ilerleyebilir)'], { dolgu: 'warn-soft', renk: 'warn' });
-        }
-        return kart(S, 12, 80, 300, 198, 'Kanül çıkarma sırası ve KB hedefi', ['• SKB genellikle <140 mmHg', '• Arka yüzey kontrolü için kalp', '  kaldırılınca ani hipotansiyon gelişir', '• Önce atriyal, sonra aort kanülü', '  (hızlı hacim gereksinimi için)', '• TEE + doluş basıncıyla sıvı/kan', '• Final Hct ≥%25 arzulanır'], { dolgu: 'clin-soft', renk: 'clin' })
-          + kart(S, 328, 80, 300, 198, 'Rezervuar kanı ve aritmiler', ['• Kalan pompa kanı aort kanülünden', '  veya cell-saver’da yıkanarak İV', '• Yıkanmamış kan heparin içerir →', '  ek protamin (50–100 mg) düşün', '• Sık ventriküler ektopi: iskemi', '  veya hipokalemi/hipomagnezemi', '• Tedavi: amiodaron + elektrolit'], { dolgu: 'warn-soft', renk: 'warn' });
+      metin: 'Baypastan sonra sistolik basınç <140 mmHg tutulur; atriyal kanül(ler) aort kanülünden önce çıkarılır ki aort kanülü gerekirse hızlı hacim için kullanılabilsin. Son hematokrit ≥%25 hedeflenir; rezervuar kanı aort kanülünden ya da cell-saver ile yıkanıp İV verilir. [[K7 s. 862]]',
+      ciz: (S, t) => {
+        const dar = S.dar, faz = Math.min(1, (t % 8) / 3);
+        const ox = dar ? 24 : 30, oy = dar ? 40 : 44;
+        let s = `<g transform="translate(${ox} ${oy}) scale(.9)">`;
+        // kalp (önden), sağ atriyum, çıkan aorta
+        s += P(S, 'M70 120 C40 170 70 250 150 290 C220 260 260 200 240 140 C220 100 120 90 70 120 Z', 'clin-soft', 'clin', 2);
+        s += P(S, elips(S, 70, 150, 38, 44), 'clin-soft', 'clin', 2);
+        s += boru(S, 'M150 120 C150 80 160 40 200 30 C240 22 262 40 266 70', 'crit', 30);
+        s += S.t(70, 156, 'RA', { a: 'middle', c: 'b k' }) + S.t(160, 220, 'Kalp', { a: 'middle', c: 'b k' });
+        // venöz (atriyal) kanül: önce çıkar
+        const ven = 1 - faz;
+        if (ven > 0.02) s += boru(S, `M${S.f(S.lerp(70, 0, 1 - ven))} ${S.f(S.lerp(150, 70, 1 - ven))} L0 70`, 'basic', 12);
+        s += S.t(-10, 46, faz < 1 ? ['1. Atriyal kanül', 'önce çıkar'] : ['1. Atriyal kanül', 'çıktı ✓'], { c: 'b k', renk: 'basic', lh: 16 });
+        // aort kanülü: yerinde, hacim akışı
+        s += boru(S, 'M196 34 L250 -8', 'clin', 12);
+        if (faz >= 1) s += S.akis([[250, -8], [196, 34], [170, 60]], t, { renk: 'crit', n: 4, hiz: 0.8, r: 3.2 });
+        s += S.t(150, -26, '2. Aort kanülü en son', { c: 'b k', renk: 'clin' });
+        s += '</g>';
+        const gx = dar ? 24 : 360, gy = dar ? 320 : 70, gw = dar ? 330 : 250;
+        s += gosterge(S, gx, gy, gw, { ad: 'Sistolik KB (mmHg)', min: 80, max: 180, bant: [80, 140], deger: 160 - 35 * faz, isaret: [100, 140, 180] });
+        s += gosterge(S, gx, gy + 76, gw, { ad: 'Son hematokrit (%)', min: 15, max: 35, bant: [25, 35], deger: 21 + 5 * faz, isaret: [15, 25, 35] });
+        s += S.t(gx, gy + 150, ['Rezervuar kanı: aort kanülünden', 'ya da cell-saver ile yıkanıp İV'], { c: 'k', lh: 18 });
+        return s;
       }
     },
     {
-      ad: 'Protamin dozu',
-      metin: 'Protamin (+) heparini (−) bağlar; dört dozlama tekniği vardır ve her yöntemde infüzyon bitiminden 3–5 dk sonra ACT kontrol edilmelidir. [[K7 s. 863]]',
-      ciz: (S) => {
-        const dar = S.dar;
-        const sat = ['1) İlk heparin dozuna göre: 1–1,3 mg / 100 Ü', '2) Sabit erişkin dozu: 3–4 mg/kg', '3) Heparin doz–yanıt eğrisi (Şekil 22–14)', '4) Otomatik heparin–protamin titrasyonu'];
-        if (dar) {
-          return kart(S, 10, 114, 360, 116, 'Dört protamin dozlama yöntemi', sat, { dolgu: 'accent-soft', renk: 'accent' })
-            + kart(S, 10, 242, 360, 96, 'Zorunlu doğrulama ve ek doz', ['• İnfüzyon bitiminden 3–5 dk sonra ACT', '• Titrasyon kuyucuğu: en iyi eşleşen ilk pıhtılaşır', '• Yıkanmamış rezervuar kanında +50–100 mg'], { dolgu: 'ok-soft', renk: 'ok' });
+      ad: 'Protamin bağlanması',
+      metin: 'Pozitif yüklü protamin negatif yüklü heparini bağlayıp inaktive eder; kompleksler retiküloendotelyal sistemce temizlenir. Yavaş (5–10 dk) infüzyon genellikle iyi tolere edilir; infüzyon bitiminden 3–5 dk sonra ACT tekrarlanır. [[K7 s. 863–864]]',
+      ciz: (S, t) => {
+        const dar = S.dar, W = S.w, f = S.f;
+        let s = '';
+        const yS = dar ? 30 : 30;
+        s += siringa(S, 40, yS, dar ? 120 : 150, Math.min(1, (t % 10) / 8));
+        s += S.t(30, yS + 46, 'Protamin (+) · 5–10 dk', { c: 'b k', renk: 'basic' });
+        // RES hücresi (sağda)
+        const rx = W - (dar ? 70 : 90), ry = dar ? 300 : 170;
+        s += P(S, `M${rx - 46} ${ry} C${rx - 50} ${ry - 40} ${rx - 6} ${ry - 56} ${rx + 26} ${ry - 38} C${rx + 58} ${ry - 20} ${rx + 52} ${ry + 30} ${rx + 20} ${ry + 44} C${rx - 10} ${ry + 56} ${rx - 44} ${ry + 34} ${rx - 46} ${ry} Z`, 'ok-soft', 'ok', 2);
+        s += S.daire(rx + 4, ry + 2, 12, { dolgu: 'ok', renk: 'ok', w: 1 });
+        s += S.t(rx + 4, ry + 74, ['Retikülo-', 'endotelyal sistem'], { a: 'middle', c: 'k b', lh: 15 });
+        // heparin zincirleri ve protamin
+        const n = 4;
+        for (let i = 0; i < n; i++) {
+          const u = ((t / 7) + i / n) % 1;
+          const x0 = dar ? 40 : 80, x1 = rx - 40;
+          const yy = dar ? 130 + i * 38 : 132 + i * 38 + (i % 2) * 6;
+          const bag = S.clamp((u - 0.15) / 0.25, 0, 1);
+          const git = S.clamp((u - 0.45) / 0.45, 0, 1);
+          const x = S.lerp(x0, x1, git) + (dar ? 10 : 30);
+          const op = 1 - S.clamp((u - 0.88) / 0.12, 0, 1);
+          let z = `<g style="opacity:${f(op)}">`;
+          const zincir = [];
+          for (let k = 0; k < 6; k++) zincir.push([x + k * 14, yy + Math.sin(k * 1.3 + i) * 5]);
+          z += S.cizgi(zincir, { renk: 'warn', w: 3 });
+          zincir.forEach((q) => { z += S.daire(q[0], q[1], 5.5, { dolgu: 'warn-soft', renk: 'warn', w: 1.4 }) + S.t(q[0], q[1] + 4, '−', { a: 'middle', c: 'b k', renk: 'warn' }); });
+          // protamin yaklaşır ve oturur
+          const px = S.lerp(x + 30, x + 35, bag), py = S.lerp(yy - 40, yy - 13, bag);
+          z += P(S, `M${f(px - 18)} ${f(py)} Q${f(px)} ${f(py - 10)} ${f(px + 18)} ${f(py)}`, 'none', 'basic', 4);
+          [-14, 0, 14].forEach((dx) => { z += S.daire(px + dx, py - (dx ? 3 : 6), 5, { dolgu: 'basic-soft', renk: 'basic', w: 1.3 }) + S.t(px + dx, py - (dx ? 3 : 6) + 4, '+', { a: 'middle', c: 'b k', renk: 'basic' }); });
+          z += '</g>';
+          s += z;
         }
-        return kart(S, 12, 80, 320, 198, 'Dört dozlama yaklaşımı', sat.concat(['• (+) protamin + (−) heparin kompleksi', '  retiküloendotelyal sistemle temizlenir']), { dolgu: 'accent-soft', renk: 'accent' })
-          + kart(S, 346, 80, 282, 198, 'ACT kontrolü ve titrasyon mantığı', ['• Her teknikte 3–5 dk sonra ACT', '• Titrasyonda fazla/az protamin pıhtıyı', '  uzatır; ilk pıhtılaşan tüp × kan hacmi', '• Fazla protaminin insanda antikoagülan', '  etkisi gösterilmemiş; kanda kısa kalır', '• Yıkanmamış pompa kanı: +50–100 mg'], { dolgu: 'ok-soft', renk: 'ok' });
+        s += S.t(dar ? 40 : 80, dar ? 300 : 304, 'Heparin (−) zinciri', { c: 'b k', renk: 'warn' });
+        s += S.rozet(dar ? 190 : 470, dar ? 410 : 38, 'Bitimden 3–5 dk sonra ACT', { dolgu: 'accent-soft', renk: 'accent' });
+        return s;
       }
     },
     {
-      ad: 'Reaksiyonlar',
-      metin: 'Yavaş protamin (5–10 dk) iyi tolere edilir; hızlı infüzyon vazodilatasyon yapar, nadir katastrofik reaksiyon miyokard depresyonu ve belirgin pulmoner hipertansiyonla gider. [[K7 s. 863–864]]',
-      ciz: (S) => {
-        const dar = S.dar;
-        if (dar) {
-          return kart(S, 10, 114, 360, 68, 'Yavaş uygulama (5–10 dk)', ['Genellikle minimal hemodinamik etki'], { dolgu: 'ok-soft', renk: 'ok' })
-            + kart(S, 10, 192, 360, 74, 'Hızlı uygulama → Vazodilatasyon', ['Pompa-oksijenatör kanı + küçük vazokonstriktör'], { dolgu: 'warn-soft', renk: 'warn' })
-            + kart(S, 10, 276, 360, 82, 'Katastrofik / NPH insülin riski', ['Miyokard depresyonu + belirgin PHT;', 'NPH insülinli diyabetikte risk artabilir'], { dolgu: 'crit-soft', renk: 'crit' });
+      ad: 'Titrasyon kuyucukları',
+      metin: 'Otomatik heparin–protamin titrasyonunda kan örneği içeren kuyucuklara farklı miktarda protamin eklenir; protamin/heparin oranı en iyi eşleşen kuyucuk ilk pıhtılaşır, fazla ya da az protaminli olanlarda pıhtılaşma uzar. İlk pıhtılaşan tüpün konsantrasyonu hesaplanan kan hacmiyle çarpılarak doz bulunur. [[K7 s. 863]]',
+      ciz: (S, t) => {
+        const dar = S.dar, u = (t % 9);
+        const n = 5, tw = dar ? 40 : 52, gap = dar ? 26 : 56, x0 = dar ? 28 : 78, y0 = dar ? 40 : 46, th = dar ? 150 : 150;
+        const sure = [4.4, 3.0, 1.6, 3.0, 4.4];
+        let s = '';
+        for (let i = 0; i < n; i++) {
+          const x = x0 + i * (tw + gap);
+          const pihti = S.clamp(u / sure[i], 0, 1);
+          s += tup(S, x, y0, tw, th, i + 1, pihti, 'basic');
+          const bx = y0 + th + 22;
+          s += S.kutu(x - 4, bx, tw + 8, 10, { r: 5, dolgu: 'paper', renk: 'line', w: 1 });
+          s += `<rect x="${x - 4}" y="${bx}" width="${S.f((tw + 8) * S.clamp(u / 4.4, 0, 1) * (pihti < 1 ? 1 : sure[i] / 4.4))}" height="10" rx="5" style="fill:var(--${i === 2 ? 'ok' : 'muted'})"/>`;
+          if (pihti >= 1 && i === 2) s += S.rozet(x + tw / 2, y0 - 18, 'İlk pıhtı', { dolgu: 'ok-soft', renk: 'ok' });
         }
-        return kart(S, 12, 80, 194, 198, 'Yavaş (5–10 dk)', ['• Genellikle minimal etki', '• Hemostaz kabul edilebilir', '  ve hasta stabilken başlanır'], { dolgu: 'ok-soft', renk: 'ok' })
-          + kart(S, 222, 80, 196, 198, 'Hızlı infüzyon', ['• Tutarlı vazodilatasyon', '• Pompadan kan + küçük', '  vazokonstriktör dozlarıyla', '  kolayca tedavi edilir'], { dolgu: 'warn-soft', renk: 'warn' })
-          + kart(S, 434, 80, 194, 198, 'Katastrofik (nadir)', ['• İmmünolojik kökenli', '• Miyokard depresyonu +', '  belirgin pulmoner HT', '• NPH insülin öykülü', '  diyabette risk artar'], { dolgu: 'crit-soft', renk: 'crit' });
+        const xs = x0, xe = x0 + 4 * (tw + gap) + tw;
+        s += S.ok([[xs, y0 + th + 56], [xe, y0 + th + 56]], { renk: 'basic', w: 2 });
+        s += S.t(xs, y0 + th + 76, 'az', { c: 'k m' }) + S.t(xe, y0 + th + 76, 'çok', { a: 'end', c: 'k m' }) + S.t((xs + xe) / 2, y0 + th + 76, 'Protamin miktarı', { a: 'middle', c: 'b k', renk: 'basic' });
+        s += S.t((xs + xe) / 2, y0 + th + 44, 'Pıhtılaşma süresi', { a: 'middle', c: 'k m' });
+        s += S.rozet(S.w / 2, dar ? 376 : 300, dar ? 'Doz = ilk pıhtı tüpü × kan hacmi' : 'Doz = ilk pıhtılaşan tüp konsantrasyonu × kan hacmi', { dolgu: 'accent-soft', renk: 'accent' });
+        return s;
       }
     },
     {
-      ad: 'Rebound / Heparinaz',
-      metin: 'Süregelen kanama çoğu zaman >2 sa KPB sonrası çok etkenlidir; hipotermi (<35°C) düzeltilmeli ve konvansiyonel ACT heparinazlı ACT ile karşılaştırılmalıdır. [[K7 s. 864]]',
-      ciz: (S) => {
-        const dar = S.dar;
-        if (dar) {
-          return kart(S, 10, 114, 360, 106, 'Heparin reboundu ve sıcaklık', ['• Yetersiz cerrahi kontrol + koagülopati', '• Hipotermi (<35°C) hemostazı bozar → ısıt', '• Periferden heparin dağılımı + kısa protamin', '• Gerekirse ek 25–50 mg protamin'], { dolgu: 'warn-soft', renk: 'warn' })
-            + kart(S, 10, 232, 360, 106, 'Konvansiyonel ACT vs Heparinaz-ACT', ['• İki test AYNI ise rezidüel heparin YOK', '• Yaygın sızıntı + normal ACT →', '  trombositopeni / trombosit disfonksiyonu'], { dolgu: 'basic-soft', renk: 'basic' });
+      ad: 'Rebound ve heparinaz',
+      metin: 'Heparin reboundu periferdeki heparinin dolaşıma yeniden dağılması ve protaminin kanda kısa kalmasıyla açıklanır; ACT normale dönmemişse ek 25–50 mg protamin gerekebilir; hipotermi (<35 °C) hemostaz bozukluğunu artırır ve düzeltilmelidir. Konvansiyonel ACT ile heparinazlı ACT aynıysa protamin gerektiren rezidüel heparin yoktur. [[K7 s. 864]]',
+      ciz: (S, t) => {
+        const dar = S.dar, u = Math.min(1, (t % 8) / 5);
+        const x = dar ? 20 : 150, w = dar ? 300 : 360;
+        let s = '';
+        const cift = (y, baslik, konv, hep, sonuc, rk) => {
+          let z = S.t(x, y, baslik, { c: 'b', renk: rk });
+          [['Konvansiyonel ACT', konv, 'crit'], ['Heparinazlı ACT', hep, 'ok']].forEach(([ad, L, r], j) => {
+            const yy = y + 16 + j * 38;
+            z += S.t(x, yy + 13, ad, { c: 'k' });
+            const bx = x + (dar ? 150 : 170), bw = w - (dar ? 150 : 170);
+            z += S.kutu(bx, yy, bw, 18, { r: 9, dolgu: 'paper', renk: 'line', w: 1 });
+            z += `<rect x="${bx}" y="${yy}" width="${S.f(bw * L * u)}" height="18" rx="9" style="fill:var(--${r})"/>`;
+          });
+          z += S.t(x, y + 104, sonuc, { c: 'b k', renk: rk });
+          return z;
+        };
+        s += cift(24, 'A · Rezidüel heparin (rebound)', 0.95, 0.45, '→ Ek protamin 25–50 mg', 'warn');
+        s += cift(dar ? 170 : 160, 'B · İki ACT aynı', 0.5, 0.48, '→ Heparin yok: trombosit / faktör ara', 'basic');
+        // termometre
+        const tx = dar ? 330 : 590, ty = dar ? 330 : 40;
+        if (!dar) {
+          s += S.kutu(tx - 7, ty, 14, 170, { r: 7, dolgu: 'paper', renk: 'ink' });
+          s += S.daire(tx, ty + 186, 16, { dolgu: 'crit', renk: 'ink' });
+          s += `<rect x="${tx - 3}" y="${ty + 100}" width="6" height="80" style="fill:var(--crit)"/>`;
+          s += S.cizgi([[tx - 18, ty + 100], [tx + 10, ty + 100]], { renk: 'warn', w: 2 });
+          s += S.t(tx - 22, ty + 105, '35°C', { a: 'end', c: 'b k', renk: 'warn' });
+          s += S.t(tx, ty + 228, 'Hipotermi', { a: 'middle', c: 'k b' });
+          s += S.t(tx, ty + 246, 'hemostazı bozar', { a: 'middle', c: 'k m' });
+        } else {
+          s += S.rozet(190, 330, 'Isı <35°C → önce ısıt', { dolgu: 'warn-soft', renk: 'warn' });
         }
-        return kart(S, 12, 80, 300, 198, 'Çok etkenli kanama ve rebound', ['• Sıklıkla >2 sa KPB sonrasında', '• Cerrahi alan + hipotermi (<35°C)', '• Protamin sonrası ACT normale dönmeli;', '  gerekirse ek 25–50 mg protamin', '• Heparin reboundu: periferik heparin', '  redistribüsyonu + kısa protamin ömrü'], { dolgu: 'warn-soft', renk: 'warn' })
-          + kart(S, 328, 80, 300, 198, 'Heparinaz-ACT testi kararı', ['• Heparinaz heparini parçalayan enzim', '• Konvansiyonel ACT = Heparinaz-ACT →', '  ek protamin gerektiren heparin yok', '• Testler kanamasız da bozuk olabilir;', '  masif kanamada ampirik tedavi gerekir'], { dolgu: 'basic-soft', renk: 'basic' });
+        return s;
       }
     },
     {
-      ad: 'Bileşen ve lizis',
-      metin: 'Normal ACT’de yaygın sızıntı trombosit bozukluğunu düşündürür; faktör V/VIII eksikliğinde TDP, hipofibrinojenemide kriyopresipitat ve TEG’de liziste EACA/TXA verilir. [[K7 s. 864–865]]',
+      ad: 'Kanama karar ağacı',
+      metin: 'Normal ACT’de yeterli hemostaza karşın yaygın sızıntı trombosit gereksinimini, PT/aPTT uzaması (FV, FVIII) TDP’yi, fibrinojen <100 mg/dL kriyopresipitatı, TEG’de lizis ise ε-aminokaproik asit/traneksamik asidi gösterir. Masif kanamada testler beklenmeden ampirik tedavi gerekebilir; son çare faktör VII veya PCC’dir. [[K7 s. 864–865]]',
       ciz: (S) => {
         const dar = S.dar;
-        const l1 = ['• Trombosit: normal ACT + yaygın sızıntı', '• TDP: PT ve aPTT uzun (FV, FVIII)', '• Kriyopresipitat: fibrinojen <100 mg/dL'];
-        const l2 = ['• DDAVP: 0,3 mcg/kg 20 dk İV (rutin değil)', '• EACA / TXA: TEG’de lizis / hızlanmış fibrinoliz', '• Son çare: Faktör VII konsantresi veya PCC'];
-        if (dar) {
-          return kart(S, 10, 114, 360, 106, 'Trombosit, plazma ve fibrinojen', l1, { dolgu: 'clin-soft', renk: 'clin' })
-            + kart(S, 10, 232, 360, 106, 'DDAVP, antifibrinolitik ve son çare', l2, { dolgu: 'crit-soft', renk: 'crit' });
+        const kd = (cx, cy, yazi, w = 92, h = 34) => P(S, `M${cx} ${cy - h} L${cx + w} ${cy} L${cx} ${cy + h} L${cx - w} ${cy} Z`, 'accent-soft', 'accent', 2) + S.t(cx, cy - (yazi.length - 1) * 7.5 + 5, yazi, { a: 'middle', c: 'b k', lh: 15 });
+        const ey = (x, y, w, h, yazi, rk) => S.kutu(x, y, w, h, { r: 8, dolgu: rk + '-soft', renk: rk, yazi, yc: 'b k', lh: 15 });
+        let s = '';
+        if (!dar) {
+          s += S.rozet(98, 20, 'Süregelen kanama', { dolgu: 'crit-soft', renk: 'crit' });
+          s += S.ok([[98, 32], [98, 56]], { renk: 'ink' });
+          s += kd(98, 90, ['Isı', '<35°C?']);
+          s += S.ok([[190, 90], [262, 90]], { renk: 'ink' }) + S.t(226, 82, 'evet', { a: 'middle', c: 'k m' });
+          s += ey(264, 72, 120, 36, 'Hastayı ısıt', 'warn');
+          s += S.ok([[98, 124], [98, 152]], { renk: 'ink' }) + S.t(106, 142, 'hayır', { c: 'k m' });
+          s += kd(98, 186, ['ACT >', 'heparinaz-ACT?']);
+          s += S.ok([[190, 186], [262, 186]], { renk: 'ink' }) + S.t(226, 178, 'evet', { a: 'middle', c: 'k m' });
+          s += ey(264, 168, 150, 36, 'Protamin 25–50 mg', 'basic');
+          s += S.ok([[98, 220], [98, 246]], { renk: 'ink' }) + S.t(106, 238, 'hayır', { c: 'k m' });
+          s += kd(98, 280, ['Laboratuvar', '/ TEG?'], 92, 30);
+          const L = [['Normal ACT', '+ sızıntı', '→ Trombosit'], ['PT/aPTT ↑', '(FV, FVIII)', '→ TDP'], ['Fibrinojen', '<100 mg/dL', '→ Kriyo'], ['TEG lizis', '→ EACA', '/ TXA']];
+          s += S.cizgi([[190, 280], [206, 280]], { renk: 'ink', w: 1.4 });
+          L.forEach((y, i) => { s += ey(208 + i * 106, 252, 100, 60, y, i === 3 ? 'crit' : 'clin'); });
+          s += S.rozet(530, 20, 'Masif kanama: ampirik tedavi', { dolgu: 'crit-soft', renk: 'crit' });
+          s += S.rozet(530, 52, 'Son çare: FVII / PCC', { dolgu: 'paper', renk: 'line' });
+          s += S.rozet(530, 120, 'Seçilmiş: DDAVP 0,3 mcg/kg', { dolgu: 'paper', renk: 'line' });
+        } else {
+          s += S.rozet(110, 18, 'Süregelen kanama', { dolgu: 'crit-soft', renk: 'crit' });
+          s += S.ok([[110, 30], [110, 52]], { renk: 'ink' });
+          s += kd(110, 86, ['Isı', '<35°C?'], 86, 32);
+          s += S.ok([[196, 86], [232, 86]], { renk: 'ink' });
+          s += ey(234, 68, 136, 36, 'Hastayı ısıt', 'warn');
+          s += S.ok([[110, 118], [110, 146]], { renk: 'ink' }) + S.t(118, 138, 'hayır', { c: 'k m' });
+          s += kd(110, 180, ['ACT >', 'hep.-ACT?'], 86, 32);
+          s += S.ok([[196, 180], [232, 180]], { renk: 'ink' });
+          s += ey(234, 154, 136, 52, ['Protamin', '25–50 mg'], 'basic');
+          s += S.ok([[110, 212], [110, 240]], { renk: 'ink' }) + S.t(118, 232, 'hayır', { c: 'k m' });
+          s += kd(110, 272, ['Lab / TEG?'], 86, 30);
+          s += S.t(232, 76, 'evet', { c: 'k m' }) + S.t(214, 172, 'evet', { c: 'k m' });
+          const L = [['Normal ACT + sızıntı', '→ Trombosit'], ['PT/aPTT ↑', '→ TDP'], ['Fbg <100 mg/dL', '→ Kriyo'], ['TEG lizis', '→ EACA / TXA']];
+          s += S.ok([[110, 302], [110, 318]], { renk: 'ink' });
+          L.forEach((y, i) => { s += ey(6 + (i % 2) * 188, 322 + Math.floor(i / 2) * 60, 180, 52, y, i === 3 ? 'crit' : 'clin'); });
+          s += S.rozet(190, 460, 'Masif kanama: ampirik · son çare FVII/PCC', { dolgu: 'crit-soft', renk: 'crit' });
         }
-        return kart(S, 12, 80, 300, 198, 'Pıhtılaşma bileşeni seçimi', l1.concat(['  (veya heparinsiz uzamış trombin zamanı)', '• Cerrahi alanda pıhtı kaybı / yokluğu']), { dolgu: 'clin-soft', renk: 'clin' })
-          + kart(S, 328, 80, 300, 198, 'Özel ajanlar ve son çare', l2.concat(['• DDAVP: endotelden FVIII, FXII, vWF salar', '• TEG pıhtı lizisi / FYÜ tanısı doğrular']), { dolgu: 'crit-soft', renk: 'crit' });
+        return s;
       }
     }
   ];
 
-  function koagOrtak(S, ak) {
-    let s = '';
-    const dar = S.dar;
-    KOAG_ADIM.forEach((a, k) => {
-      const on = k === ak;
-      if (dar) {
-        const row = k < 3 ? 0 : 1;
-        const col = row === 0 ? k : k - 3;
-        const w = row === 0 ? 114 : 174;
-        const x = 10 + col * (w + 9);
-        const y = 8 + row * 46;
-        s += S.kutu(x, y, w, 38, { yazi: `${k + 1}. ${a.ad}`, dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.4, yc: 'b k' });
-      } else {
-        const w = 114, x = 10 + k * 126;
-        s += S.kutu(x, 12, w, 42, { yazi: `${k + 1}. ${a.ad}`, dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.4, yc: 'b k' });
-        if (k < 4) s += S.ok([[x + w + 1, 33], [x + w + 11, 33]], { renk: 'muted' });
-      }
-    });
-    return s;
-  }
-
   VIZ.kl04d_koagulasyon = (el) => SEKIL.adim(el, {
-    baslik: 'Protamin nötralizasyonu ve süregelen kanama algoritması',
-    vb: [640, 300],
-    vbDar: [380, 376],
-    oto: false,
-    ortak: koagOrtak,
+    baslik: 'Baypas sonrası kanüller, protamin ve süregelen kanama',
+    vb: [640, 316], vbDar: [380, 480], hareket: true, oto: false,
     adimlar: KOAG_ADIM
   });
 
-  /* ---------- 5) Baypas sonrası anestezi, YBÜ nakli ve drenaj eşikleri ---------- */
+  /* ---------- 5) Baypas sonrası anestezi, YBÜ nakli ve erken izlem ---------- */
+  function dalga(S, x, y, w, h, t, tur, rk) {
+    const pts = [], hiz = 70;
+    for (let i = 0; i <= 120; i++) {
+      const xx = x + (i / 120) * w;
+      const ph = (((xx - x) + t * hiz) / 70) % 1;
+      let v = 0;
+      if (tur === 'ekg') v = ph < 0.08 ? 0.12 * Math.sin((ph / 0.08) * Math.PI) : ph < 0.14 ? 0 : ph < 0.16 ? -0.15 : ph < 0.19 ? 1 : ph < 0.22 ? -0.3 : ph < 0.4 ? 0 : ph < 0.55 ? 0.25 * Math.sin(((ph - 0.4) / 0.15) * Math.PI) : 0;
+      else if (tur === 'art') v = ph < 0.12 ? Math.sin((ph / 0.12) * Math.PI / 2) : ph < 0.33 ? 1 - 0.45 * ((ph - 0.12) / 0.21) : ph < 0.36 ? 0.5 : 0.55 - 0.5 * ((ph - 0.36) / 0.64);
+      else v = ph < 0.18 ? Math.sin((ph / 0.18) * Math.PI / 2) : 1 - 0.85 * ((ph - 0.18) / 0.82) + 0.08 * Math.sin(((ph - 0.18) / 0.3) * Math.PI) * (ph < 0.48 ? 1 : 0);
+      pts.push([xx, y + h - v * h]);
+    }
+    return S.cizgi(pts, { renk: rk, w: 2.2 });
+  }
+  function tupO2(S, x, y) {
+    return P(S, `M${x} ${y + 24} Q${x} ${y + 10} ${x + 14} ${y + 10} Q${x + 28} ${y + 10} ${x + 28} ${y + 24} V${y + 110} Q${x + 28} ${y + 116} ${x + 22} ${y + 116} H${x + 6} Q${x} ${y + 116} ${x} ${y + 110} Z`, 'ok-soft', 'ok', 2)
+      + S.kutu(x + 9, y, 10, 10, { r: 2, dolgu: 'ink', renk: 'ink' }) + S.daire(x + 14, y - 4, 5, { dolgu: 'paper', renk: 'ink' });
+  }
+  function balon(S, x, y) {
+    return P(S, `M${x} ${y + 30} C${x} ${y + 8} ${x + 70} ${y + 4} ${x + 78} ${y + 26} C${x + 82} ${y + 40} ${x + 70} ${y + 56} ${x + 40} ${y + 54} C${x + 14} ${y + 52} ${x} ${y + 46} ${x} ${y + 30} Z`, 'basic-soft', 'basic', 2)
+      + S.kutu(x + 78, y + 22, 18, 10, { r: 2, dolgu: 'paper', renk: 'ink' }) + P(S, `M${x + 96} ${y + 18} q16 2 18 16 q-2 12 -18 14 Z`, 'paper', 'ink', 1.6)
+      + S.kutu(x - 18, y + 24, 18, 12, { r: 3, dolgu: 'paper', renk: 'ink' });
+  }
+  function laringoskop(S, x, y) {
+    return S.kutu(x, y, 16, 64, { r: 4, dolgu: 'line', renk: 'ink' }) + P(S, `M${x + 16} ${y + 4} H${x + 30} Q${x + 70} ${y + 8} ${x + 82} ${y + 34}`, 'none', 'ink', 5) + P(S, `M${x + 16} ${y + 4} H${x + 30} Q${x + 70} ${y + 8} ${x + 82} ${y + 34}`, 'none', 'paper', 2);
+  }
+  function ett(S, x, y) {
+    return P(S, `M${x} ${y} Q${x + 70} ${y - 6} ${x + 90} ${y + 52}`, 'none', 'ink', 8) + P(S, `M${x} ${y} Q${x + 70} ${y - 6} ${x + 90} ${y + 52}`, 'none', 'paper', 4)
+      + P(S, elips(S, x + 86, y + 36, 7, 10), 'basic-soft', 'basic', 1.4) + S.kutu(x - 10, y - 6, 12, 12, { r: 2, dolgu: 'paper', renk: 'ink' });
+  }
+  function pompa(S, x, y, akar, t) {
+    let s = S.kutu(x, y, 86, 54, { r: 6, dolgu: 'paper', renk: 'ink' }) + S.kutu(x + 8, y + 8, 40, 18, { r: 3, dolgu: akar ? 'ok-soft' : 'crit-soft', renk: 'line', w: 1 });
+    s += S.kutu(x + 8, y + 32, 70, 12, { r: 3, dolgu: 'basic-soft', renk: 'basic', w: 1 });
+    s += S.daire(x + 66, y + 17, 6, { dolgu: akar ? (Math.floor(t * 2) % 2 ? 'ok' : 'paper') : 'crit', renk: 'ink', w: 1 });
+    return s;
+  }
   const YBU_ADIM = [
     {
       ad: 'Kapanış anestezisi',
-      metin: 'Sürekli İV infüzyon yoksa izofluran veya propofol eklenir; dirençli hipertansiyonda vazodilatör (veya renal akımı artıran fenoldopam) ve nakil için opioid + propofol/deksmedetomidin verilir. [[K7 s. 865]]',
-      ciz: (S) => {
-        const dar = S.dar;
-        if (dar) {
-          return kart(S, 10, 106, 360, 106, 'Baypas sonrası anestezi', ['• Orta doz izofluran veya propofol infüzyonu', '• Yeterli anesteziye dirençli HT → vazodilatör', '• Fenoldopam: renal kan akımını artırır'], { dolgu: 'basic-soft', renk: 'basic' })
-            + kart(S, 10, 224, 360, 96, 'Nakil analjezisi ve sedasyonu', ['• Morfin 10 mg veya hidromorfon 2 mg', '• + propofol veya deksmedetomidin (YBÜ’de', '  uyanma sırasında kesilmek üzere)'], { dolgu: 'clin-soft', renk: 'clin' });
-        }
-        return kart(S, 12, 76, 300, 198, 'Anestezi idamesi ve HT kontrolü', ['• Sürekli İV infüzyon yoksa ek ajan', '• Çoğu hasta orta doz izofluran veya', '  propofol infüzyonunu tolere eder', '• Opioid + volatil/propofole yanıt', '  vermeyen HT → vazodilatör (Tablo 22–4)', '• Fenoldopam erken böbrek işlevini', '  iyileştirebilir (renal akım ↑)'], { dolgu: 'basic-soft', renk: 'basic' })
-          + kart(S, 328, 76, 300, 198, 'YBÜ nakline geçiş rejimi', ['• Opioid: morfin 10 mg veya', '  hidromorfon 2 mg', '• Eşlik eden sedasyon: propofol veya', '  deksmedetomidin infüzyonu', '• Amaç: nakil boyunca analjezi ve', '  YBÜ’de uyanmada kolay kesilme'], { dolgu: 'clin-soft', renk: 'clin' });
+      metin: 'Sürekli İV teknik yoksa orta doz izofluran veya propofol eklenir; opioid ve volatil/propofole yanıt vermeyen hipertansiyonda vazodilatör (Tablo 22–4) başlanır, fenoldopam renal akımı artırarak erken böbrek işlevini iyileştirebilir. Nakil için morfin 10 mg veya hidromorfon 2 mg + propofol ya da deksmedetomidin verilir. [[K7 s. 865]]',
+      ciz: (S, t) => {
+        const dar = S.dar, x0 = dar ? 40 : 60, w = dar ? 320 : 540, y0 = 30, h = dar ? 170 : 170;
+        const u = Math.min(1, (t % 10) / 7);
+        const sbp = (k) => (k < 0.3 ? 0.55 + 0.05 * Math.sin(k * 30) : k < 0.55 ? 0.55 + 0.35 * ((k - 0.3) / 0.25) : k < 0.62 ? 0.9 : 0.9 - 0.32 * Math.min(1, (k - 0.62) / 0.18) + 0.03 * Math.sin(k * 40));
+        let s = `<path d="M${x0} ${y0}V${y0 + h}H${x0 + w}" class="sk-eksen"/>`;
+        s += S.t(x0 - 10, y0 + h / 2, 'Sistolik KB', { a: 'middle', c: 'k m', r: -90 });
+        if (!dar) s += S.t(x0 + w, y0 + h + 40, 'zaman →', { a: 'end', c: 'k m' });
+        const bol = (a, b, ad, rk) => `<rect x="${S.f(x0 + a * w)}" y="${y0}" width="${S.f((b - a) * w)}" height="${h}" style="fill:${S.renk(rk)};opacity:.5"/>` + S.t(x0 + ((a + b) / 2) * w, y0 + h + 20, ad, { a: 'middle', c: 'k b' });
+        s += bol(0, 0.3, dar ? 'Volatil/propofol' : 'İzofluran / propofol', 'basic-soft') + bol(0.3, 0.62, dar ? 'Dirençli HT' : 'Yanıtsız HT', 'warn-soft') + bol(0.62, 1, 'Vazodilatör', 'ok-soft');
+        const pts = [];
+        for (let i = 0; i <= 100 * u; i++) { const k = i / 100; pts.push([x0 + k * w, y0 + h - sbp(k) * h]); }
+        if (pts.length > 1) s += S.cizgi(pts, { renk: 'crit', w: 3 });
+        s += dar ? S.t(x0 + 0.64 * w, y0 + 18, 'Tablo 22–4', { c: 'k b', renk: 'ok' }) : S.t(x0 + 0.63 * w, y0 + 18, ['Tablo 22–4: klevidipin, nikardipin,', 'NTG, nitroprussid, fenoldopam'], { c: 'k', renk: 'ok', lh: 16 });
+        const yy = y0 + h + 48;
+        s += pompa(S, x0, yy, true, t) + S.t(x0 + 96, yy + 22, 'Propofol / deksmedetomidin', { c: 'k b' }) + S.t(x0 + 96, yy + 42, 'YBÜ’de uyanmada kesilir', { c: 'k m' });
+        s += S.rozet(dar ? x0 + 150 : x0 + 440, dar ? yy + 80 : yy + 28, 'Morfin 10 mg / hidromorfon 2 mg', { dolgu: 'clin-soft', renk: 'clin' });
+        return s;
       }
     },
     {
       ad: 'Nakil güvenliği',
-      metin: 'YBÜ’ye nakilde monitör arızası, infüzyon kesilmesi veya instabilite riski vardır; minimum EKG, arter basıncı ve nabız oksimetresi ile tam acil donanım eşlik eder. [[K7 s. 865–866]]',
-      ciz: (S) => {
-        const dar = S.dar;
+      metin: 'YBÜ’ye nakilde monitör arızası, istem dışı ilaç aşırı dozu, infüzyon kesilmesi veya hemodinamik instabilite riski vardır. Minimum monitörizasyon EKG, arter kan basıncı ve nabız oksimetresidir; taşınabilir pompalar, kendiliğinden şişen balonla dolu O₂ tüpü, yedek ETT, laringoskop, süksinilkolin ve acil ilaçlar ameliyat bitmeden hazırlanır. [[K7 s. 865–866]]',
+      ciz: (S, t) => {
+        const dar = S.dar, mx = dar ? 14 : 20, mw = dar ? 352 : 330, my = 12, mh = 170;
+        let s = S.kutu(mx, my, mw, mh, { r: 10, dolgu: 'paper', renk: 'ink', w: 2.4 });
+        [['EKG', 'ekg', 'ok'], ['Arter', 'art', 'crit'], ['SpO₂', 'spo', 'basic']].forEach(([ad, tur, rk], i) => {
+          const yy = my + 14 + i * 52;
+          s += S.t(mx + 10, yy + 16, ad, { c: 'b k', renk: rk });
+          s += dalga(S, mx + 62, yy, mw - 74, 34, t, tur, rk);
+        });
         if (dar) {
-          return kart(S, 10, 106, 360, 100, 'Minimum nakil monitörizasyonu', ['• EKG + arter kan basıncı + SpO₂', '• Taşınabilir monitör ve infüzyon pompaları', '• Dolu O₂ tüpü + kendiliğinden şişen balon'], { dolgu: 'accent-soft', renk: 'accent' })
-            + kart(S, 10, 218, 360, 100, 'Zorunlu acil eşlik çantası', ['• Yedek endotrakeal tüp + laringoskop', '• Süksinilkolin + acil resüsitasyon ilaçları', '• Tehlike: ilaç aşırı dozu / kesilmesi'], { dolgu: 'crit-soft', renk: 'crit' });
+          s += tupO2(S, 20, 214) + S.t(34, 350, 'O₂ tüpü', { a: 'middle', c: 'k' });
+          s += balon(S, 84, 224) + S.t(140, 300, 'Ambu', { a: 'middle', c: 'k' });
+          s += laringoskop(S, 238, 216) + S.t(276, 300, 'Laringoskop', { a: 'middle', c: 'k' });
+          s += ett(S, 90, 330) + S.t(130, 410, 'Yedek ETT', { a: 'middle', c: 'k' });
+          s += pompa(S, 230, 326, true, t) + S.t(272, 400, 'Pompalar', { a: 'middle', c: 'k' });
+          s += S.rozet(190, 440, 'Süksinilkolin + acil ilaçlar', { dolgu: 'crit-soft', renk: 'crit' });
+        } else {
+          s += tupO2(S, 380, 20) + S.t(394, 156, 'O₂ tüpü', { a: 'middle', c: 'k' });
+          s += balon(S, 450, 40) + S.t(506, 116, 'Ambu', { a: 'middle', c: 'k' });
+          s += laringoskop(S, 380, 190) + S.t(420, 278, 'Laringoskop', { a: 'middle', c: 'k' });
+          s += ett(S, 490, 194) + S.t(540, 278, 'Yedek ETT', { a: 'middle', c: 'k' });
+          s += pompa(S, 30, 200, true, t) + pompa(S, 130, 200, true, t + 0.3) + S.t(122, 276, 'Taşınabilir infüzyon pompaları', { a: 'middle', c: 'k' });
+          s += S.rozet(530, 140, 'Süksinilkolin', { dolgu: 'crit-soft', renk: 'crit' });
+          s += S.rozet(170, 302, 'Minimum: EKG + arter basıncı + SpO₂', { dolgu: 'accent-soft', renk: 'accent' });
         }
-        return kart(S, 12, 76, 300, 198, 'Nakil öncesi hazırlık ve monitörler', ['• Riskler: monitör arızası, istem dışı', '  ilaç aşırı dozu / kesilmesi, instabilite', '• Minimum monitör: EKG, arter kan', '  basıncı, nabız oksimetresi', '• Dolu O₂ tüpü + ambu', '• Taşınabilir infüzyon pompaları'], { dolgu: 'accent-soft', renk: 'accent' })
-          + kart(S, 328, 76, 300, 198, 'Hava yolu ve resüsitasyon seti', ['• Yedek endotrakeal tüp', '• Laringoskop', '• Süksinilkolin', '• Acil resüsitasyon ilaçları', '• Tümü ameliyat bitmeden hazırlanır'], { dolgu: 'crit-soft', renk: 'crit' });
+        return s;
       }
     },
     {
-      ad: 'YBÜ devri ve takip',
-      metin: 'YBÜ’de tüp ventilatöre bağlanır, solunum sesleri dinlenir ve standart protokolle devir yapılır; 1–12 sa ventilasyon, göreceli hipovolemi, HT ve K⁺/Mg²⁺ açıkları yönetilir. [[K7 s. 866–867]]',
-      ciz: (S) => {
-        const dar = S.dar;
-        if (dar) {
-          return kart(S, 10, 106, 360, 100, 'Varış ve standart devir', ['• ETT → ventilatör, solunum seslerini kontrol et', '• Özet: girişim, sorunlar, ilaçlar, güçlükler', '• Standart devir protokolü güçlü önerilir'], { dolgu: 'ok-soft', renk: 'ok' })
-            + kart(S, 10, 218, 360, 108, 'İlk saatler · Hemodinami ve elektrolit', ['• 1–12 sa ventilasyon (propofol/deksmedetomidin)', '• Göreceli hipovolemi; HT’de vazodilatör/esmolol', '• Hipokalemi (diüretik) ve hipomagnezemi replasmanı'], { dolgu: 'warn-soft', renk: 'warn' });
-        }
-        return kart(S, 12, 76, 300, 198, 'YBÜ varış sırası ve devir', ['• Önce ETT ventilatöre bağlanır ve', '  solunum sesleri kontrol edilir', '• Monitör ve infüzyonlar düzenli aktarılır', '• Devir özeti: işlem, intraoperatif', '  sorunlar, güncel ilaçlar, beklenen', '  güçlükler (standart protokol önerilir)'], { dolgu: 'ok-soft', renk: 'ok' })
-          + kart(S, 328, 76, 300, 198, 'Erken YBÜ yönetimi', ['• 1–12 sa mekanik ventilasyon', '• İlk birkaç saat göreceli hipovolemi', '• Analjeziye dirençli HT → vazodilatör', '  veya esmolol infüzyonu', '• Hipokalemi (diüretikler) ve intraoperatif', '  verilmediyse hipomagnezemi düzeltilir'], { dolgu: 'warn-soft', renk: 'warn' });
+      ad: 'YBÜ ilk saatler',
+      metin: 'YBÜ’de önce ETT ventilatöre bağlanıp solunum sesleri kontrol edilir, sonra standart devir yapılır. 1–12 sa mekanik ventilasyon ve propofol/deksmedetomidin sedasyonu sürer; ilk saatlerde göreceli hipovolemi, analjeziye karşın hipertansiyon (vazodilatör/esmolol) ve hipokalemi/hipomagnezemi yönetilir. Ekstübasyon kas paralizisi geçince ve hemodinami stabilken yapılır. [[K7 s. 866–867]]',
+      ciz: (S, t) => {
+        const dar = S.dar, x0 = dar ? 132 : 200, w = dar ? 232 : 420, y0 = 34, sat = dar ? 50 : 44;
+        const X = (h) => x0 + (h / 12) * w;
+        let s = '';
+        (dar ? [0, 6, 12] : [0, 1, 6, 12]).forEach((h) => { s += `<line x1="${S.f(X(h))}" x2="${S.f(X(h))}" y1="${y0 - 6}" y2="${y0 + 5 * sat}" class="sk-izgara"/>` + S.t(X(h), y0 - 12, h + ' sa', { a: 'middle', c: 'k m' }); });
+        const satir = (i, ad, a, b, rk, solan) => {
+          const yy = y0 + i * sat;
+          let z = S.t(x0 - 10, yy + sat / 2 + 3, ad, { a: 'end', c: 'b k' });
+          z += `<rect x="${S.f(X(a))}" y="${yy + 8}" width="${S.f(X(b) - X(a))}" height="${sat - 18}" rx="7" style="fill:${S.renk(rk)}"/>`;
+          if (solan) z += `<rect x="${S.f(X(solan[0]))}" y="${yy + 8}" width="${S.f(X(solan[1]) - X(solan[0]))}" height="${sat - 18}" rx="7" style="fill:${S.renk(rk)};opacity:.35"/>`;
+          return z;
+        };
+        s += satir(0, dar ? 'Ventilasyon' : 'Mekanik ventilasyon', 0, 1, 'basic', [1, 12]);
+        s += satir(1, dar ? 'Sedasyon' : 'Propofol / deksmed.', 0, 1, 'clin', [1, 12]);
+        s += satir(2, dar ? 'Hipovolemi' : 'Göreceli hipovolemi', 0, 3, 'warn-soft');
+        s += satir(3, dar ? 'HT tedavisi' : 'HT: vazodilatör/esmolol', 0, 12, 'crit-soft');
+        s += satir(4, 'K⁺ / Mg²⁺', 0, 12, 'ok-soft');
+        const cur = (t % 10) / 10 * 12;
+        s += S.cizgi([[X(cur), y0 - 4], [X(cur), y0 + 5 * sat]], { renk: 'ink', w: 1.6 });
+        s += S.t(dar ? 20 : X(1) + 6, y0 + 5 * sat + 22, dar ? '1–12 sa ventilasyon (hastaya göre)' : '1–12 sa ventilasyon (hasta ve ameliyata göre)', { c: 'k m' });
+        const ey = y0 + 5 * sat + 40;
+        s += S.rozet(dar ? 190 : x0 + w / 2, ey + 12, 'Ekstübasyon: paralizi geçmiş + stabil', { dolgu: 'ok-soft', renk: 'ok' });
+        if (!dar) s += S.t(x0 + w / 2, ey + 44, 'Obez, yaşlı, akciğer hastası: FRC ↓ ve diyafram işlev bozukluğu', { a: 'middle', c: 'k m' });
+        return s;
       }
     },
     {
-      ad: 'Drenaj ve ekstübasyon',
-      metin: 'Hemostaz normalken ilk 2 saatte >250–300 mL/sa (10 mL/kg/sa) veya sonrasında >100 mL/sa drenaj kaygı vericidir; yetersiz drenaj tamponad yapar, ekstübasyonda FRC ve diyafram dikkate alınır. [[K7 s. 866–867]]',
-      ciz: (S) => {
-        const dar = S.dar;
-        if (dar) {
-          return kart(S, 10, 106, 360, 108, 'Göğüs tüpü drenajı ve tamponad', ['• İlk 2 sa >250–300 mL/sa (10 mL/kg/sa) → cerrahi', '• Sonraki dönem >100 mL/sa → kaygı verici', '• Drene olamayan kanama → tamponad (acil aç)', '• (Koagülopati dışlandığında geçerlidir)'], { dolgu: 'crit-soft', renk: 'crit' })
-            + kart(S, 10, 226, 360, 98, 'Ekstübasyon ve solunum', ['• Kas paralizisi geçmiş/döndürülmüş + stabil', '• Obez, yaşlı ve akciğer hastasında dikkat', '• Belirgin FRC ↓ + diyafram disfonksiyonu'], { dolgu: 'clin-soft', renk: 'clin' });
-        }
-        return kart(S, 12, 76, 300, 198, 'Postoperatif kanama eşikleri', ['• Hemostaz bozukluğu yokluğunda:', '  İlk 2 saat >250–300 mL/sa (10 mL/kg/sa)', '  → yeniden eksplorasyon gerekebilir', '• Sonrasında >100 mL/sa kaygı verici', '• Yetersiz drenaj → kardiyak tamponad', '  (göğsün hemen açılmasını gerektirir)'], { dolgu: 'crit-soft', renk: 'crit' })
-          + kart(S, 328, 76, 300, 198, 'Ekstübasyon koşulları', ['• Kas paralizisi tamamen geçmiş veya', '  antagonize edilmiş olmalı', '• Hemodinamik stabilite sağlanmalı', '• Obez, ileri yaş ve akciğer hastasında', '  özel dikkat gerekir', '• Kardiyotorasik cerrahide belirgin', '  FRC ↓ ve diyafram işlev bozukluğu'], { dolgu: 'clin-soft', renk: 'clin' });
+      ad: 'Drenaj ve tamponad',
+      metin: 'Hemostaz bozukluğu yokken ilk 2 saatte >250–300 mL/sa (10 mL/kg/sa) göğüs tüpü drenajı aşırıdır ve yeniden eksplorasyon gerektirebilir; sonrasında >100 mL/sa da kaygı vericidir. Yetersiz drene olan kanama acil göğüs açılması gerektiren kardiyak tamponada yol açabilir. [[K7 s. 866]]',
+      ciz: (S, t) => {
+        const dar = S.dar, x0 = dar ? 58 : 70, w = dar ? 304 : 540, y0 = 22, h = dar ? 250 : 220;
+        const X = (sa) => x0 + (sa / 6) * w, Y = (ml) => y0 + h - (ml / 400) * h;
+        let s = '';
+        [0, 100, 200, 300, 400].forEach((v) => { s += `<line x1="${x0}" x2="${x0 + w}" y1="${S.f(Y(v))}" y2="${S.f(Y(v))}" class="sk-izgara"/>` + S.t(x0 - 8, Y(v) + 5, String(v), { a: 'end', c: 'k m' }); });
+        [0, 1, 2, 3, 4, 5, 6].forEach((v) => { s += S.t(X(v), y0 + h + 18, String(v), { a: 'middle', c: 'k m' }); });
+        s += `<path d="M${x0} ${y0}V${y0 + h}H${x0 + w}" class="sk-eksen"/>`;
+        s += S.t(x0 + w / 2, y0 + h + 38, 'YBÜ’de saat', { a: 'middle', c: 'k' });
+        s += S.t(14, y0 + h / 2, 'mL/sa', { a: 'middle', c: 'k', r: -90 });
+        // eşikler
+        s += `<rect x="${x0}" y="${S.f(Y(300))}" width="${S.f(X(2) - x0)}" height="${S.f(Y(250) - Y(300))}" style="fill:var(--crit-soft)"/>`;
+        s += S.cizgi([[X(2), Y(100)], [x0 + w, Y(100)]], { renk: 'crit', w: 2, kesik: true });
+        s += S.t(X(0.1), Y(250) + 18, '>250–300 (ilk 2 sa)', { c: 'b k', renk: 'crit' });
+        s += S.t(x0 + w - 4, Y(100) - 8, '>100 sonrası', { a: 'end', c: 'b k', renk: 'crit' });
+        const u = Math.min(1, (t % 10) / 7) * 6;
+        const egri = (fn, rk, ad) => { const pts = []; for (let i = 0; i <= 60; i++) { const sa = (i / 60) * 6; if (sa > u) break; pts.push([X(sa), Y(fn(sa))]); } let z = pts.length > 1 ? S.cizgi(pts, { renk: rk, w: 3 }) : ''; if (u > 5.4 && ad) z += S.t(X(5.9), Y(fn(5.9)) - 8, ad, { a: 'end', c: 'b k', renk: rk }); return z; };
+        s += egri((sa) => 150 * Math.exp(-sa / 1.6) + 25, 'ok', 'Beklenen azalma');
+        s += egri((sa) => 330 - 30 * sa, 'crit', 'Aşırı: eksplorasyon');
+        s += egri((sa) => (sa < 2.6 ? 190 - 20 * sa : Math.max(4, 138 - 260 * (sa - 2.6))), 'warn', '');
+        if (u > 3.2) s += S.rozet(X(dar ? 3.9 : 3.6), Y(40), 'Drene olmayan kanama → tamponad?', { dolgu: 'warn-soft', renk: 'warn' });
+        return s;
       }
     }
   ];
 
-  function ybuOrtak(S, ak) {
-    let s = '';
-    const dar = S.dar;
-    YBU_ADIM.forEach((a, k) => {
-      const on = k === ak;
-      if (dar) {
-        const x = 10 + (k % 2) * 184, y = 8 + Math.floor(k / 2) * 44;
-        s += S.kutu(x, y, 174, 36, { yazi: `${k + 1}. ${a.ad}`, dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.4, yc: 'b k' });
-      } else {
-        const w = 144, x = 12 + k * 158;
-        s += S.kutu(x, 12, w, 42, { yazi: `${k + 1}. ${a.ad}`, dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.4, yc: 'b k' });
-        if (k < 3) s += S.ok([[x + w + 2, 33], [x + w + 12, 33]], { renk: 'muted' });
-      }
-    });
-    return s;
-  }
-
   VIZ.kl04d_ybunakil = (el) => SEKIL.adim(el, {
     baslik: 'Baypas sonrası anestezi, YBÜ nakli ve erken izlem',
-    vb: [640, 294],
-    vbDar: [380, 356],
-    oto: false,
-    ortak: ybuOrtak,
+    vb: [640, 316], vbDar: [380, 460], hareket: true, oto: false,
     adimlar: YBU_ADIM
   });
 
   /* ---------- 6) OPCAB ve perkütan kapak girişimleri ---------- */
   const GIRISIM = {
-    opcab_d: {
-      ad: 'OPCAB · Distal anastomoz',
-      renk: 'basic', dolgu: 'basic-soft',
-      etiket: 'Octopus emici stabilizatör',
-      hedef: ['• Tam (KPB) doz heparin + KPB hazır', '• Octopus anastomoz yerini aspirasyonla', '  kaldırır (bastırmaz) → stabilite ↑', '• İntraluminal şant koroner akımı korur'],
-      anestezi: ['• İV sıvı yüklemesi + aralıklı veya', '  sürekli vazopresör infüzyonu', '• Volatil ajan ve morfin uzun iskemide', '  miyokard koruması sağlar'],
-      metin: 'OPCAB distal anastomozunda Octopus retraktörü dokuyu aşağı bastırmak yerine aspirasyonla kaldırıp sabitler, gerekirse intraluminal şant konur; tam KPB dozunda heparin verilir, KPB makinesi hazır tutulur ve sıvı yüklemesiyle vazopresör gerekebilir. [[K7 s. 867–868]]'
-    },
-    opcab_p: {
-      ad: 'OPCAB · Proksimal anastomoz',
-      renk: 'warn', dolgu: 'warn-soft',
-      etiket: 'Parsiyel aort klempi · SKB 90–100',
-      hedef: ['• Aortaya parsiyel yan klemp konurken', '  SKB 90–100 mmHg’ye düşürülür', '• Hasta seçimi: daha hasta/yaşlı olanlar', '  KPB’den kaçınmadan en çok yarar görebilir'],
-      anestezi: ['• Vazodilatör (sıklıkla İV nitrogliserin,', '  iskemiyi hafiflettiği için) kullanılır', '• KPB’ye göre nörolojik olay ve transfüzyon ↓', '• Yaygın KAH / kötü hedef damar: uygun olmayabilir'],
-      metin: 'Proksimal anastomozda aortaya parsiyel klemp konurken SKB’yi 90–100 mmHg’ye indirmek için vazodilatör (sıklıkla miyokard iskemisini hafifleten İV nitrogliserin) kullanılır; OPCAB nörolojik komplikasyon ve transfüzyon gereksinimini azaltabilir. [[K7 s. 868]]'
-    },
-    tavr: {
-      ad: 'Perkütan aort kapağı (TAVR)',
-      renk: 'crit', dolgu: 'crit-soft',
-      etiket: 'Hibrit oda · Hızlı pacing',
-      hedef: ['• Hibrit ameliyathanede anjiyografi', '  rehberliğinde kateterle kapak yerleştirme', '• Açılma sırasında ejeksiyonu engellemek', '  için hızlı ventriküler pacing başlatılır'],
-      anestezi: ['• Genel anestezi veya sedasyon seçilir', '• GA altında TEE: protez kapak bütünlüğü,', '  paravalvüler kaçak dışlanması ve komşu', '  mitral kapak hasarının olmaması'],
-      metin: 'Perkütan aort kapak replasmanında hasta hibrit ameliyathaneye alınır; anjiyografik rehberlikle yerleştirme sırasında hızlı ventriküler pacing uygulanır ve genel anestezi altında TEE ile paravalvüler kaçak ile komşu mitral kapak kontrol edilir. [[K7 s. 868]]'
-    },
-    mitra: {
-      ad: 'Perkütan mitral kapak onarımı',
-      renk: 'accent', dolgu: 'accent-soft',
-      etiket: 'Transseptal klip · Çift orifis',
-      hedef: ['• Transseptal ponksiyonla sol atriyuma', '  klipsler ilerletilir', '• Ön ve arka mitral yaprakçıklar birbirine', '  klipslenip çift orifisli kapak oluşturulur'],
-      anestezi: ['• İleri EKO becerili kardiyak anestezist', '• TEE: mitral regürjitasyon azalmasının', '  değerlendirilmesi ve iyatrojenik mitral', '  stenoz gelişmediğinin doğrulanması'],
-      metin: 'Kateter temelli mitral kapak onarımında transseptal ponksiyonla yerleştirilen klipler ön ve arka yaprakçıkları birleştirerek çift orifisli kapak oluşturur; TEE hem regürjitasyon azalmasını hem iyatrojenik mitral stenoz oluşmadığını doğrular. [[K7 s. 869]]'
-    }
+    opcab_d: { ad: 'OPCAB · Distal', renk: 'basic',
+      metin: 'OPCAB distal anastomozunda Octopus stabilizatör anastomoz yerini aşağı bastırmak yerine aspirasyonla kaldırıp sabitler (Şekil 22–16); gerekirse intraluminal şant koroner akımı korur. Tam KPB dozunda heparin verilir, KPB makinesi hazır tutulur; İV sıvı yüklemesi ve aralıklı/sürekli vazopresör gerekebilir. [[K7 s. 867–868]]' },
+    opcab_p: { ad: 'OPCAB · Proksimal', renk: 'warn',
+      metin: 'Proksimal anastomoz için aortaya parsiyel klemp konurken SKB’yi 90–100 mmHg’ye indirmek için vazodilatör gerekebilir; miyokard iskemisini hafiflettiği için sıklıkla İV nitrogliserin seçilir. OPCAB nörolojik komplikasyon ve transfüzyon gereksinimini azaltabilir. [[K7 s. 868]]' },
+    tavr: { ad: 'TAVR', renk: 'crit',
+      metin: 'Perkütan aort kapak replasmanında hasta hibrit ameliyathaneye alınır; kapak anjiyografik rehberlikle yerleştirilirken ventriküler ejeksiyonu engellemek için hızlı ventriküler pacing yapılır. Genel anestezi ya da sedasyon kullanılabilir; GA’da TEE paravalvüler kaçağı ve komşu mitral kapak hasarını dışlar. [[K7 s. 868]]' },
+    mitra: { ad: 'Mitral klip', renk: 'accent',
+      metin: 'Kateter temelli mitral onarımda transseptal ponksiyonla sol atriyuma ilerletilen klip ön ve arka yaprakçıkları birleştirerek çift orifisli kapak oluşturur. TEE regürjitasyon azalmasını ve iyatrojenik mitral stenoz olmadığını doğrular; ileri ekokardiyografi becerisi gerekir. [[K7 s. 869]]' }
   };
+  const KALP_ON = 'M-70 -60 C-110 -10 -80 90 20 140 C90 110 120 30 100 -40 C80 -90 -30 -100 -70 -60 Z';
+
+  function opcabD(S, t, cx, cy) {
+    const f = S.f, c = sistolFaz(t, 0.85), dx = 3 * c, dy = -4 * c, sc = 1 + 0.035 * c;
+    let s = `<g transform="translate(${f(cx + dx)} ${f(cy + dy)}) scale(${f(sc)})">`;
+    s += P(S, KALP_ON, 'clin-soft', 'clin', 2.4);
+    s += P(S, 'M-26 -78 C-34 -20 -20 50 30 128', 'none', 'crit', 7) + P(S, 'M-26 -78 C-34 -20 -20 50 30 128', 'none', 'crit-soft', 3);
+    s += P(S, 'M-30 -10 C-60 10 -80 40 -86 60', 'none', 'crit', 4);
+    s += '</g>';
+    // sabitlenmiş bölge (hareket etmez)
+    s += P(S, elips(S, cx - 24, cy + 20, 30, 34), 'clin-soft', 'none', 0);
+    s += P(S, `M${cx - 32} ${cy - 16} C${cx - 30} ${cy + 6} ${cx - 26} ${cy + 30} ${cx - 16} ${cy + 56}`, 'none', 'crit', 7);
+    s += P(S, `M${cx - 31} ${cy + 4} C${cx - 29} ${cy + 18} ${cx - 26} ${cy + 32} ${cx - 22} ${cy + 42}`, 'none', 'basic', 3, ';stroke-dasharray:4 3');
+    // Octopus ayakları (vantuzlu)
+    const ayak = (ox) => {
+      let z = P(S, `M${cx + ox - 6} ${cy - 18} C${cx + ox - 8} ${cy + 10} ${cx + ox - 2} ${cy + 36} ${cx + ox + 6} ${cy + 58}`, 'none', 'ink', 9) + P(S, `M${cx + ox - 6} ${cy - 18} C${cx + ox - 8} ${cy + 10} ${cx + ox - 2} ${cy + 36} ${cx + ox + 6} ${cy + 58}`, 'none', 'line', 5);
+      for (let i = 0; i < 4; i++) z += S.daire(cx + ox - 6 + i * 3.2, cy - 10 + i * 20, 4.2, { dolgu: 'paper', renk: 'ink', w: 1.4 });
+      return z;
+    };
+    s += ayak(-44) + ayak(-4);
+    // eklemli kol
+    s += P(S, `M${cx - 22} ${cy - 22} L${cx + 30} ${cy - 80} L${cx + 120} ${cy - 110}`, 'none', 'ink', 7) + P(S, `M${cx - 22} ${cy - 22} L${cx + 30} ${cy - 80} L${cx + 120} ${cy - 110}`, 'none', 'line', 3);
+    [[cx - 22, cy - 22], [cx + 30, cy - 80], [cx + 120, cy - 110]].forEach(([x, y]) => { s += S.daire(x, y, 6, { dolgu: 'paper', renk: 'ink', w: 1.6 }); });
+    s += P(S, `M${cx - 24} ${cy - 20} Q${cx - 80} ${cy - 70} ${cx - 120} ${cy - 96}`, 'none', 'basic', 2, ';stroke-dasharray:5 4');
+    s += S.akis([[cx - 30, cy - 24], [cx - 80, cy - 66], [cx - 120, cy - 96]], t, { renk: 'basic', n: 4, hiz: 0.5, r: 2.6 });
+    s += S.t(cx - 118, cy - 104, 'Vakum', { c: 'k b', renk: 'basic' });
+    s += S.t(cx + 60, cy - 128, 'Octopus kolu', { c: 'k b' });
+    s += S.t(cx - 100, cy + 70, 'LAD', { a: 'end', c: 'k b', renk: 'crit' });
+    s += S.ok([[cx - 96, cy + 62], [cx - 32, cy + 34]], { renk: 'muted', w: 1.2 });
+    s += S.t(cx + 54, cy + 40, ['İntraluminal', 'şant'], { c: 'k', renk: 'basic', lh: 15 });
+    return s;
+  }
+  function opcabP(S, t, cx, cy) {
+    let s = '';
+    s += `<g transform="translate(${cx} ${cy + 40}) scale(.8)">` + P(S, KALP_ON, 'clin-soft', 'clin', 2.4) + '</g>';
+    s += boru(S, `M${cx - 10} ${cy - 20} C${cx - 10} ${cy - 80} ${cx + 10} ${cy - 120} ${cx + 70} ${cy - 124} C${cx + 120} ${cy - 128} ${cx + 140} ${cy - 100} ${cx + 140} ${cy - 60}`, 'crit', 40);
+    // yan klemp: çıkan aortanın ön duvarından bir bölüm
+    const kap = Math.min(1, (t % 6) / 2);
+    s += P(S, `M${cx - 34} ${cy - 92} Q${cx - 50} ${cy - 70} ${cx - 34} ${cy - 48}`, 'none', 'ink', 5);
+    s += P(S, `M${cx - 34} ${cy - 92} Q${cx - 18 + 8 * (1 - kap)} ${cy - 70} ${cx - 34} ${cy - 48}`, 'none', 'ink', 5);
+    s += P(S, `M${cx - 34} ${cy - 92} L${cx - 140} ${cy - 128}`, 'none', 'ink', 6) + P(S, `M${cx - 34} ${cy - 48} L${cx - 140} ${cy - 120 + 8 * (1 - kap)}`, 'none', 'ink', 6);
+    s += S.daire(cx - 140, cy - 124, 7, { dolgu: 'paper', renk: 'ink' });
+    // ven grefti
+    s += boru(S, `M${cx - 36} ${cy - 70} C${cx - 90} ${cy - 40} ${cx - 60} ${cy + 40} ${cx - 10} ${cy + 80}`, 'basic', 13);
+    s += S.t(cx - 140, cy - 140, 'Parsiyel (yan) klemp', { c: 'k b' });
+    s += S.t(cx + 60, cy - 150, 'Çıkan aorta', { a: 'middle', c: 'k b', renk: 'crit' });
+    s += S.t(cx - 100, cy + 20, ['Greft'], { a: 'end', c: 'k b', renk: 'basic', lh: 15 });
+    return s;
+  }
+  function tavrCiz(S, t, cx, cy) {
+    const f = S.f, ph = (t % 9) / 9, pace = ph > 0.33 && ph < 0.66, ac = S.clamp((ph - 0.36) / 0.22, 0, 1);
+    let s = '';
+    // LV çıkış yolu, aort kökü ve çıkan aorta (uzun eksen)
+    s += P(S, `M${cx - 70} ${cy + 140} C${cx - 74} ${cy + 80} ${cx - 40} ${cy + 40} ${cx - 30} ${cy + 20} C${cx - 52} ${cy} ${cx - 52} ${cy - 30} ${cx - 30} ${cy - 46} L${cx - 26} ${cy - 150} L${cx + 26} ${cy - 150} L${cx + 30} ${cy - 46} C${cx + 52} ${cy - 30} ${cx + 52} ${cy} ${cx + 30} ${cy + 20} C${cx + 40} ${cy + 40} ${cx + 80} ${cy + 80} ${cx + 76} ${cy + 140}`, 'crit-soft', 'crit', 2.4);
+    s += S.t(cx, cy + 130, 'LV', { a: 'middle', c: 'b' }) + S.t(cx + 40, cy - 120, 'Aorta', { c: 'k b', renk: 'crit' });
+    // kılavuz tel
+    s += P(S, `M${cx} ${cy - 160} L${cx} ${cy + 80} Q${cx} ${cy + 120} ${cx - 24} ${cy + 116} Q${cx - 40} ${cy + 106} ${cx - 20} ${cy + 92}`, 'none', 'ink', 1.6);
+    // kalsifik yaprakçıklar (itilir)
+    const yw = 30 - 8 * ac;
+    s += P(S, `M${cx - 30} ${cy + 18} L${cx - 30 + yw * 0.6} ${cy - 16}`, 'none', 'muted', 4) + P(S, `M${cx + 30} ${cy + 18} L${cx + 30 - yw * 0.6} ${cy - 16}`, 'none', 'muted', 4);
+    // stent kapak: kafes genişler
+    const w = 10 + 22 * ac, top = cy - 34, bot = cy + 26;
+    let ag = '';
+    for (let i = 0; i <= 4; i++) { const x = cx - w + (i * 2 * w) / 4; ag += `M${f(x)} ${top} L${f(x + (i < 4 ? w / 4 : -w / 4))} ${f((top + bot) / 2)} L${f(x)} ${bot} `; }
+    s += P(S, `M${f(cx - w)} ${top} H${f(cx + w)} V${bot} H${f(cx - w)} Z`, 'paper', 'ink', 1.6, ';fill-opacity:.4');
+    s += P(S, ag, 'none', 'ink', 1.3);
+    if (ac > 0 && ac < 1) s += P(S, elips(S, cx, (top + bot) / 2, w - 3, 26), 'accent-soft', 'accent', 1.2, ';opacity:.7');
+    s += S.t(cx + 46, cy + 6, ['Stent', 'kapak'], { c: 'k b', lh: 15 });
+    return { s, pace, ph };
+  }
+  function izPacing(S, x, y, w, t) {
+    // son 4 sn'lik EKG + arter basıncı izi; 9 sn döngünün ortasında hızlı pacing, arter basıncı düzleşir
+    const ekg = [], art = [];
+    for (let i = 0; i <= 220; i++) {
+      const k = i / 220, tt = t - (1 - k) * 4, xx = x + k * w;
+      const ph = (((tt % 9) + 9) % 9) / 9, pz = ph > 0.33 && ph < 0.66;
+      const per = pz ? 0.33 : 0.9, q = (((tt % per) + per) % per) / per;
+      let e = 0, a;
+      if (pz) { e = q < 0.04 ? 30 : q < 0.5 ? -9 * Math.sin((q - 0.04) / 0.46 * Math.PI) : 0; a = 0.3 + 0.05 * Math.sin(q * Math.PI * 2); }
+      else { e = q > 0.18 && q < 0.21 ? 26 : q > 0.21 && q < 0.24 ? -6 : q > 0.4 && q < 0.55 ? 5 * Math.sin((q - 0.4) / 0.15 * Math.PI) : 0; a = q < 0.2 ? 0.3 : q < 0.32 ? 0.3 + 0.7 * Math.sin((q - 0.2) / 0.12 * Math.PI / 2) : 1 - 0.7 * ((q - 0.32) / 0.68); }
+      ekg.push([xx, y + 30 - e]);
+      art.push([xx, y + 110 - a * 50]);
+    }
+    let s = S.t(x, y - 6, 'EKG', { c: 'b k', renk: 'ok' }) + S.cizgi(ekg, { renk: 'ok', w: 2 });
+    s += S.t(x, y + 54, 'Arter', { c: 'b k', renk: 'crit' }) + S.cizgi(art, { renk: 'crit', w: 2 });
+    return s;
+  }
+  function mitraCiz(S, t, cx, cy) {
+    const ph = (t % 10) / 10, f = S.f;
+    const ilerle = S.clamp(ph / 0.35, 0, 1), kapa = S.clamp((ph - 0.45) / 0.2, 0, 1);
+    let s = '';
+    // RA, LA, LV, RV (şematik dört boşluk, önden)
+    s += P(S, elips(S, cx - 62, cy - 50, 50, 42), 'basic-soft', 'basic', 2);
+    s += P(S, elips(S, cx + 52, cy - 58, 54, 40), 'clin-soft', 'clin', 2);
+    s += P(S, mermi(S, cx + 52, cy - 18, 50, 120), 'clin-soft', 'clin', 2);
+    s += P(S, mermi(S, cx - 58, cy - 12, 44, 100, 18), 'basic-soft', 'basic', 2);
+    s += P(S, `M${cx - 6} ${cy - 92} L${cx - 6} ${cy - 18}`, 'none', 'ink', 3);
+    // IVC
+    s += boru(S, `M${cx - 112} ${cy + 140} L${cx - 112} ${cy + 80}`, 'basic', 22);
+    // mitral yaprakçıklar: klipe kadar açık-kapalı sallanır, sonra uçlar birleşir
+    const sal = (1 - kapa) * 14 * Math.sin(t * 6);
+    const lx = cx + 52 - 48, rx = cx + 52 + 48, my = cy - 18;
+    const uc = kapa * 1;
+    s += P(S, `M${lx} ${my} Q${lx + 20} ${my + 18} ${f(S.lerp(cx + 40 + sal, cx + 50, uc))} ${f(my + 30)}`, 'none', 'ink', 3.4);
+    s += P(S, `M${rx} ${my} Q${rx - 20} ${my + 18} ${f(S.lerp(cx + 64 - sal, cx + 54, uc))} ${f(my + 30)}`, 'none', 'ink', 3.4);
+    // MR jeti (klipten önce)
+    if (kapa < 1) s += P(S, `M${cx + 52} ${my + 20} Q${cx + 30} ${my - 30} ${cx + 70} ${my - 64}`, 'none', 'warn', 6 * (1 - kapa), ';opacity:.7;stroke-dasharray:3 4');
+    // kateter: IVC → RA → septum → LA → mitral
+    const yol = [[cx - 112, cy + 140], [cx - 112, cy - 10], [cx - 70, cy - 48], [cx - 6, cy - 62], [cx + 40, cy - 56], [cx + 52, cy - 30], [cx + 52, my + 26]];
+    const uzun = S.clamp(0.45 + ilerle * 0.55, 0, 1);
+    const pts = [];
+    for (let i = 0; i <= 40; i++) pts.push(S.boyunca(yol, (i / 40) * uzun));
+    s += S.cizgi(pts, { renk: 'ink', w: 5 }) + S.cizgi(pts, { renk: 'accent-soft', w: 2 });
+    const uc2 = pts[pts.length - 1];
+    if (ilerle >= 1) {
+      const ac = 12 * (1 - kapa);
+      s += P(S, `M${f(uc2[0])} ${f(uc2[1] - 6)} L${f(uc2[0] - ac - 2)} ${f(uc2[1] + 8)} M${f(uc2[0])} ${f(uc2[1] - 6)} L${f(uc2[0] + ac + 2)} ${f(uc2[1] + 8)}`, 'none', 'accent', 4);
+    }
+    s += S.daire(cx - 6, cy - 62, 5, { dolgu: 'accent', renk: 'paper', w: 1.5 });
+    s += S.t(cx - 62, cy - 44, 'RA', { a: 'middle', c: 'b k' }) + S.t(cx + 72, cy - 66, 'LA', { a: 'middle', c: 'b k' }) + S.t(cx + 52, cy + 66, 'LV', { a: 'middle', c: 'b k' });
+    s += S.t(cx - 10, cy - 110, ['Transseptal', 'ponksiyon'], { a: 'middle', c: 'k b', renk: 'accent', lh: 15 });
+    return { s, kapa };
+  }
+  function kisaEksen(S, x, y, kapa) {
+    let s = P(S, elips(S, x, y, 46, 30), 'paper', 'line', 1.6);
+    if (kapa < 1) s += P(S, elips(S, x, y, 38, 10 + 8 * (1 - kapa)), 'crit-soft', 'crit', 2);
+    else s += P(S, elips(S, x - 20, y, 16, 12), 'crit-soft', 'crit', 2) + P(S, elips(S, x + 20, y, 16, 12), 'crit-soft', 'crit', 2) + S.kutu(x - 4, y - 8, 8, 16, { r: 2, dolgu: 'accent', renk: 'accent' });
+    s += S.t(x, y + 50, kapa < 1 ? 'Tek orifis + MR' : 'Çift orifis', { a: 'middle', c: 'k b', renk: kapa < 1 ? 'warn' : 'ok' });
+    return s + S.t(x, y - 40, 'TEE kısa eksen', { a: 'middle', c: 'k m' });
+  }
 
   function opcabCiz(S, t, p) {
-    const g = GIRISIM[p.m], dar = S.dar;
+    const dar = S.dar, g = GIRISIM[p.m];
+    const cx = dar ? 200 : 210, cy = dar ? 170 : 160;
     let s = '';
-    const gx = dar ? 10 : 12, gw = dar ? 360 : 254, gh = dar ? 156 : 280;
-    s += S.kutu(gx, 12, gw, gh, { dolgu: 'clin-soft', renk: 'clin' });
-    const cx = gx + gw / 2, cy = dar ? 84 : 138;
-
-    if (p.m === 'opcab_d' || p.m === 'opcab_p') {
-      // Kalp + koroner + Octopus veya parsiyel aort klempi
-      s += S.kutu(cx - 54, cy - 30, 108, 72, { r: 28, dolgu: 'crit-soft', renk: 'crit', yazi: 'Atan kalp', yc: 'b k' });
-      s += S.cizgi([[cx - 10, cy - 30], [cx - 10, cy - 58], [cx + 28, cy - 58]], { renk: 'crit', w: 10, soluk: true });
-      if (p.m === 'opcab_d') {
-        s += S.cizgi([[cx - 26, cy - 4], [cx + 26, cy + 20]], { renk: 'basic', w: 3.5 });
-        s += S.kutu(cx - 34, cy - 22, 68, 18, { r: 6, dolgu: 'basic-soft', renk: 'basic', yazi: 'Octopus', yc: 'b k' });
-        s += S.ok([[cx, cy - 24], [cx, cy - 44]], { renk: 'basic', w: 2.5 });
-      } else {
-        s += S.kutu(cx - 20, cy - 66, 22, 16, { r: 3, dolgu: 'warn-soft', renk: 'warn', w: 2 });
-        s += S.t(cx + 10, cy - 66, 'Parsiyel klemp', { c: 'b k', renk: 'warn' });
-      }
+    if (p.m === 'opcab_d') {
+      s += opcabD(S, t, cx, cy);
+      const k = Math.min(1, (t % 8) / 5);
+      const gx = dar ? 24 : 430, gy = dar ? 340 : 70;
+      s += gosterge(S, gx, gy, dar ? 330 : 190, { ad: 'Kan basıncı (şematik)', min: 0, max: 10, deger: 3 + 3.5 * k, renk: 'basic' });
+      s += S.t(gx, gy + 40, k < 1 ? 'Kalp konumlanınca KB ↓' : 'Sıvı + vazopresör ile ↑', { c: 'k b', renk: k < 1 ? 'warn' : 'ok' });
+      if (!dar) {
+        s += S.rozet(525, 170, 'Tam KPB dozu heparin', { dolgu: 'basic-soft', renk: 'basic' });
+        s += S.rozet(525, 206, 'KPB makinesi hazır', { dolgu: 'paper', renk: 'line' });
+        s += S.rozet(525, 242, 'Volatil + morfin: koruma', { dolgu: 'paper', renk: 'line' });
+      } else s += S.rozet(190, 420, 'Tam heparin · KPB hazır', { dolgu: 'basic-soft', renk: 'basic' });
+    } else if (p.m === 'opcab_p') {
+      s += opcabP(S, t, cx, cy + 20);
+      const k = Math.min(1, (t % 6) / 3);
+      const gx = dar ? 24 : 420, gy = dar ? 340 : 80, gw = dar ? 330 : 200;
+      s += gosterge(S, gx, gy, gw, { ad: 'Sistolik KB (mmHg)', min: 60, max: 160, bant: [90, 100], bantRenk: 'warn-soft', bantCizgi: 'warn', deger: 140 - 45 * k, renk: 'warn', isaret: [60, 90, 100, 160] });
+      s += S.rozet(dar ? 190 : 520, dar ? 420 : 170, 'İV nitrogliserin', { dolgu: 'warn-soft', renk: 'warn' });
+      if (!dar) s += S.t(520, 210, ['Klemp sırasında', 'hedef 90–100'], { a: 'middle', c: 'k', lh: 17 });
     } else if (p.m === 'tavr') {
-      s += S.kutu(cx - 48, cy - 28, 96, 68, { r: 24, dolgu: 'paper', renk: 'crit', yazi: 'LV / Aort kökü', yc: 'b k' });
-      s += S.cizgi([[cx, cy + 40], [cx, cy - 54]], { renk: 'crit', w: 3 });
-      s += S.kutu(cx - 14, cy - 42, 28, 20, { r: 4, dolgu: 'crit-soft', renk: 'crit', w: 2.2, yazi: 'TAVR', yc: 'b k' });
-      s += S.rozet(cx, cy + 56, 'Hızlı ventriküler pacing', { dolgu: 'crit-soft', renk: 'crit' });
+      const r = tavrCiz(S, t, dar ? 110 : 160, dar ? 180 : 160);
+      s += r.s;
+      if (dar) s += izPacing(S, 200, 60, 166, t); else s += izPacing(S, 330, 40, 290, t);
+      s += S.rozet(dar ? 282 : 475, dar ? 240 : 200, r.pace ? (dar ? 'Hızlı pacing' : 'Hızlı ventriküler pacing') : 'Pacing yok', { dolgu: r.pace ? 'crit-soft' : 'paper', renk: r.pace ? 'crit' : 'line' });
+      s += dar ? S.t(206, 276, r.pace ? ['Ejeksiyon durur,', 'kapak açılır'] : ['Normal', 'ejeksiyon'], { c: 'k m', lh: 18 }) : S.t(475, 234, r.pace ? 'Ejeksiyon durur, kapak açılır' : 'Normal ejeksiyon', { a: 'middle', c: 'k m' });
+      if (dar) s += S.rozet(190, 430, 'GA’da TEE: paravalvüler kaçak, mitral', { dolgu: 'accent-soft', renk: 'accent' });
+      else s += S.rozet(475, 300, 'GA’da TEE: kaçak + mitral', { dolgu: 'accent-soft', renk: 'accent' });
     } else {
-      s += S.kutu(cx - 72, cy - 40, 66, 76, { r: 18, dolgu: 'paper', renk: 'line', yazi: 'RA', yc: 'b k' });
-      s += S.kutu(cx + 6, cy - 40, 66, 76, { r: 18, dolgu: 'accent-soft', renk: 'accent', yazi: 'LA', yc: 'b k' });
-      s += S.ok([[cx - 30, cy - 8], [cx + 38, cy + 8]], { renk: 'accent', w: 3 });
-      s += S.t(cx, cy - 50, 'Transseptal ponksiyon', { a: 'middle', c: 'b k', renk: 'accent' });
-      s += S.rozet(cx, cy + 54, 'Çift orifisli mitral + TEE', { dolgu: 'accent-soft', renk: 'accent' });
+      const r = mitraCiz(S, t, dar ? 170 : 190, dar ? 180 : 150);
+      s += r.s;
+      s += kisaEksen(S, dar ? 190 : 510, dar ? 380 : 120, r.kapa);
+      if (!dar) s += S.rozet(510, 240, 'TEE: MR ↓ · iyatrojenik MS yok', { dolgu: 'accent-soft', renk: 'accent' });
     }
-    if (!dar) s += S.rozet(cx, 268, g.etiket, { dolgu: g.dolgu, renk: g.renk });
-
-    if (dar) {
-      s += kart(S, 10, 178, 360, 118, g.ad + ' — Mekanik ve hedef', g.hedef, { dolgu: g.dolgu, renk: g.renk, baslikRenk: g.renk });
-      s += kart(S, 10, 308, 360, 118, 'Anestezi ve TEE rolü', g.anestezi, { dolgu: 'paper', renk: 'line' });
-    } else {
-      s += kart(S, 280, 12, 348, 134, g.ad + ' — Mekanik ve hedef', g.hedef, { dolgu: g.dolgu, renk: g.renk, baslikRenk: g.renk });
-      s += kart(S, 280, 158, 348, 134, 'Anestezi ve TEE rolü', g.anestezi, { dolgu: 'paper', renk: 'line' });
-    }
+    if (!dar) s += S.t(20, 300, g.ad, { c: 'b', renk: g.renk });
     return s;
   }
 
   VIZ.kl04d_opcab_tavr = (el) => SEKIL.sahne(el, {
     baslik: 'OPCAB ve perkütan kapak girişimleri',
-    vb: [640, 304],
-    vbDar: [380, 440],
-    secenek: {
-      id: 'm',
-      ad: 'Girişim',
-      liste: [
-        { d: 'opcab_d', ad: 'OPCAB · Distal' },
-        { d: 'opcab_p', ad: 'OPCAB · Proksimal' },
-        { d: 'tavr', ad: 'TAVR (Aort)' },
-        { d: 'mitra', ad: 'Mitral klip' }
-      ]
-    },
+    vb: [640, 312], vbDar: [380, 450], hareket: true,
+    secenek: { id: 'm', ad: 'Girişim', liste: [{ d: 'opcab_d', ad: 'OPCAB · Distal' }, { d: 'opcab_p', ad: 'OPCAB · Proksimal' }, { d: 'tavr', ad: 'TAVR (aort)' }, { d: 'mitra', ad: 'Mitral klip' }] },
     ciz: opcabCiz,
     metin: (p) => GIRISIM[p.m].metin
   });

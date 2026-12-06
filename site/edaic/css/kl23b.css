@@ -1,5 +1,14 @@
-.kl23b-sekil { min-width: 0; }
-.kl23b-sekil .sk-t { font-size: 16px; }
+.kl23b-sekil { min-width: 0;
+  --kl23b-kas:#EDBDB2; --kl23b-kas-k:#B4675C; --kl23b-sinir:#F2D36B; --kl23b-sinir-k:#9C7410;
+  --kl23b-kemik:#EFE5CE; --kl23b-kemik-k:#B9A57E; --kl23b-yag:#FBF3DC; --kl23b-ven:#8FA6DD; --kl23b-ven-k:#3F5DA8;
+  /* ultrason ekranı: iki temada da koyu */
+  --kl23b-us0:#07090b; --kl23b-us1:#3b4146; --kl23b-us2:#8d949a; --kl23b-us3:#eef2f5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .kl23b-sekil { --kl23b-kas:#6A3A33; --kl23b-kas-k:#C48479; --kl23b-sinir:#B8952E; --kl23b-sinir-k:#F0D27A;
+    --kl23b-kemik:#4A4436; --kl23b-kemik-k:#9C8D6C; --kl23b-yag:#2B2619; --kl23b-ven:#34477A; --kl23b-ven-k:#8FA6DD; }
+}
+:root[data-theme="dark"] .kl23b-sekil { --kl23b-kas:#6A3A33; --kl23b-kas-k:#C48479; --kl23b-sinir:#B8952E; --kl23b-sinir-k:#F0D27A;
+  --kl23b-kemik:#4A4436; --kl23b-kemik-k:#9C8D6C; --kl23b-yag:#2B2619; --kl23b-ven:#34477A; --kl23b-ven-k:#8FA6DD; }
 .kl23b-sekil .seg { flex-wrap: wrap; }
 .kl23b-karsilastirma { display: grid; gap: .45rem; }
 .kl23b-karsilastirma dt { font-weight: 700; }

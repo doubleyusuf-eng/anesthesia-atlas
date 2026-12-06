@@ -34,7 +34,8 @@ const KL23B_OKUMA = {
   dallar: [
     'Pektoralis minörün lateral kenarında lateral korddan median sinire lateral dal ayrılır, kord müskülokütanöz sinir olarak sürer. [[K7 s. 1875]]',
     'Aynı düzeyde medial kord median sinire medial dalını verir ve ulnar sinir olarak devam eder. [[K7 s. 1875]]',
-    'Posterior kordun büyük yan dalı aksiller sinirdir, kordun devamı ise radial sinirdir. [[K7 s. 1875]]'
+    'Posterior kordun büyük yan dalı aksiller sinirdir, kordun devamı ise radial sinirdir. [[K7 s. 1875]]',
+    'Lokal anestezik pleksus boyunca istenen etkiye göre bırakılır: interskalen düzey omuz ve proksimal humerus, supraklaviküler, infraklaviküler ve aksiller düzeyler humerus ortasının distalindeki girişimler içindir. [[K7 s. 1875]]'
   ],
   halkalar: [
     'Kısa eksende ön ve orta skalen kas arasındaki parlak kenarlı üç koyu halka C5, C6 ve C7 kökleri olabilir. [[K7 s. 1879]] Bu okumada omuz analjezisi için seçilen aralık, yüzeye en yakın iki kök olan C5 ve C6 arasına düşer. [[K7 s. 1879]]',
@@ -76,10 +77,13 @@ const KL23B_OKUMA = {
   ]
 };
 const kl23bSekilNotu = {
-  pencere:'Şematik kısa eksen görünümü. [[K7 s. 1883–1885]]',
+  dallar:'Şematik pleksus: arterin arkasındaki posterior divizyonlar ve posterior kord soluk çizilmiştir. Kökler, trunkuslar, divizyonlar, kordlar ve dallar [[K7 s. 1874–1875]].',
+  halkalar:'Şematik kısa eksen ultrason görünümü (lineer prob, iğne lateralden düzlem içi); ✱ omuz analjezisi için hedef. [[K7 s. 1879–1881]]',
+  yayilim:'Şematik kesit; yayılımın büyüklüğü ve frenik sinire temas ettiği hacim niteldir, kitapta eşik verilmez. Kitap, düzgün uygulanmış interskalen blokun aynı taraf frenik sinirini hemen her zaman bloke ettiğini, bazı düşük hacimli ultrason tekniklerinde ise daha az olduğunu belirtir. [[K7 s. 1878]] Hacimler (10 mL, 20–30 mL) kitaptandır. [[K7 s. 1881]]',
+  pencere:'Şematik kısa eksen ultrason görünümü (iğne lateralden düzlem içi). [[K7 s. 1883–1885]]',
   kose:'Şematik kesit, iğnenin yönünü ve köşe cebinin sınırlarını gösterir. [[K7 s. 1884–1885]]',
   kordlar:'Şematik renkli kesitte kordların artere göre konumu gösterilmiştir. [[K7 s. 1888]]',
-  halkalar:'Şematik kesit, üç halkanın olası anatomik karşılıklarını gösterir. [[K7 s. 1879]]'
+  secim:'Şematik: kırmızı kesik çizgi çoğunlukla korunan, turuncu kesik çizgi ayrıca blok gerektirebilen ya da güvenilir biçimde bloke olmayan sinir. [[K7 s. 1876–1892]]'
 };
 const kl23bSekil = (id, ad) => `<div class="viz kl23b-sekil"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="kl23b_${id}">${KL23B_OKUMA[id].map(s => '<p>'+s+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${kl23bSekilNotu[id] ? '<p class="viz-foot">'+kl23bSekilNotu[id]+'</p>' : ''}</div>`;
 const kl23bNav = [['anatomi','Pleksus'],['interskalen','İnterskalen'],['supra','Supraklaviküler'],['infra','İnfraklaviküler'],['aksiller','Aksiller'],['secim','Blok seçimi'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
