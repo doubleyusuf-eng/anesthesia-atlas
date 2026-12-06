@@ -13,3 +13,13 @@
 @media (max-width: 540px) {
   [id^="kl23e-"] .sk-cz-p text { font-size: 41px !important; }
 }
+/* Ultrason ekranı her iki temada koyu kalır */
+.kl23e-us-zemin { fill: #15191d; }
+.kl23e-us-doku { fill: #c9c4b8; }
+.kl23e-us-cizgi { fill: none; stroke: #d8d3c7; stroke-width: 1.2; }
+.kl23e-us-parlak { fill: #f1ede4; }
+.kl23e-us-golge { fill: #05070a; opacity: .88; }
+.kl23e-us-kemik { fill: none; stroke: #fbf8f0; stroke-width: 6; stroke-linecap: round; }
+.kl23e-us-igne { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; }
+.kl23e-us-la { fill: #000; opacity: .82; stroke: #8f8a80; stroke-width: 1; }
+.kl23e-us .sk-t { fill: #f4f1ea; }

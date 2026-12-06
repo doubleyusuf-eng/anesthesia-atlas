@@ -48,7 +48,7 @@ SAYFALAR['dersler/klinik/04b'] = {
 
 <section class="wrap blk ders-sec" id="kl04b-hazir"><h2>Değerlendirme, premedikasyon ve hazırlık</h2>
 <p class="intro">Kalp cerrahisine gelen hasta tanımı gereği ileri kalp hastasıdır, bu yüzden plan basit tutulur ama her olasılığa hazırlıklı olunur. [[K7 s. 822–823]]</p>
-${kl04bSekil('hazirlik', 'Odaya girişten önce dört adım', 'Değerlendirmeden ilk kesiye kadar her adımda neyin hazır olması gerektiğini izleyin. [[K7 s. 822–823]]')}
+${kl04bSekil('hazirlik', 'Odaya girişten önce dört adım', 'Değerlendirmeden ilk kesiye kadar her adımda neyin hazır olması gerektiğini izleyin. [[K7 s. 822–823]]', 'Kalp, cihazlar ve sternum şematik çizilmiştir.')}
 <p>Yaygın kardiyovasküler hastalıklarda preoperatif değerlendirme ve anestezi ilkeleri kalp dışı cerrahideki gibidir. [[K7 s. 822]] <a href="#/dersler/klinik/03a">Kalp dışı cerrahide kardiyovasküler hasta →</a> Fark, kalp cerrahisinin amacının kalp işlevini düzeltmek olması ve hastaların çoğunda bunu başarmasıdır. [[K7 s. 822]] Hastalar genellikle ameliyattan önce ayrıntılı incelenmiştir. [[K7 s. 822]]</p>
 <div class="cols"><div class="card"><h4>Kalp işlevinin yeterliliği</h4><ul>
 <li>Egzersiz kapasitesi ve sol ventrikül ejeksiyon fraksiyonu [[K7 s. 822]]</li>
@@ -66,7 +66,7 @@ ${kl04bSekil('hazirlik', 'Odaya girişten önce dört adım', 'Değerlendirmeden
 
 <section class="wrap blk ders-sec" id="kl04b-yol"><h2>Damar yolu, EKG ve arter basıncı</h2>
 <p class="intro">Kalp cerrahisinde hızlı ve büyük kan kaybı ile çok sayıda ilaç infüzyonu gerekebileceğinden geniş venöz yol ve her hastada arter kanülü gerekir. [[K7 s. 823–824]]</p>
-${kl04bSekil('yol', 'Kateter yeri seçin', 'Bir yer seçin: venöz yolun nereden geçtiğini ve radial arterin hangi durumda yanılttığını görün. [[K7 s. 824–825]]', 'Şematik çizim: damarların seyri ve oranları gerçek ölçekte değildir.')}
+${kl04bSekil('yol', 'Kateter yeri seçin', 'Bir yer seçin: venöz yolun nereden geçtiğini ve radial arterin hangi durumda yanılttığını görün. [[K7 s. 824–825]]', 'Şematik önden görünüm; basınç izlerinin genliği kitaptan değildir.')}
 <p>Şekilde boyun venlerinden üst vena kavaya ve sağ atriyuma uzanan yolu, kolda ise radial arterin yanıltabildiği durumları izleyin. [[K7 s. 824–825]] Sağdaki düz yol ile soldaki kıvrımlı yol arasındaki fark, sağ internal juguler venin neden tercih edildiğini açıklar. [[K7 s. 825]]</p>
 <h3>Venöz yol</h3>
 <ul><li><b>Sayı ve çap.</b> En az iki adet 16 G ya da daha geniş intravenöz kateter tercih edilir, biri büyük bir santral vende olur: genellikle internal ya da eksternal juguler veya subklavyen ven. [[K7 s. 823]]</li>
@@ -99,7 +99,7 @@ ${kl04bSekil('pak', 'Baypasta kayan PA kateteri', 'Balon hangi hacimde kamalaş�
 
 <section class="wrap blk ders-sec" id="kl04b-isi"><h2>İdrar, sıcaklık, laboratuvar ve cerrahi alan</h2>
 <p class="intro">Hasta uyutulduktan sonra idrar sondası ve birden çok sıcaklık probu yerleştirilir, her ölçüm yeri farklı bir sıcaklığı temsil eder. [[K7 s. 825–826]]</p>
-${kl04bSekil('isi', 'Sıcaklık ölçüm yeri seçin', 'Bir yere dokunun: o probun soğutma ve ısıtma sırasında hangi sıcaklığı temsil ettiğini görün. [[K7 s. 826]]', 'Şematik insan silüeti; prob yerleri yaklaşık gösterilmiştir.')}
+${kl04bSekil('isi', 'Sıcaklık ölçüm yeri seçin', 'Bir ölçüm yeri seçin: soğutma ve ısıtma boyunca o probun hangi sıcaklığı izlediğini görün. [[K7 s. 826]]', 'Şematik eğriler: kitap sayısal sıcaklık vermez, yalnız hangi probun neyi temsil ettiğini söyler.')}
 <p>Mesane, rektum, özofagus ve pulmoner arter sıcaklıkları çoğu zaman birlikte izlenir. [[K7 s. 826]] Soğutma ve ısıtma sırasında bu değerler birbirinden ayrılır, bu yüzden hangi probun neyi gösterdiğini bilmek gerekir. [[K7 s. 826]]</p>
 <table class="tbl"><thead><tr><th>Ölçüm yeri</th><th>Neyi temsil eder?</th></tr></thead><tbody>
 <tr><td>Mesane ya da rektum</td><td>Soğutma ve ısıtmada ortalama vücut sıcaklığı [[K7 s. 826]]</td></tr>
@@ -117,7 +117,7 @@ ${kl04bSekil('isi', 'Sıcaklık ölçüm yeri seçin', 'Bir yere dokunun: o prob
 ${kl04bSekil('prob', 'TEE probunun ucu', 'Probun hangi parçasıyla görüntüyü değiştirdiğinizi görmek için bir numaraya dokunun. [[K7 s. 830]]')}
 <p>Prob ucu öne (antefleksiyon) ya da geriye (retrofleksiyon) bükülerek ve demet açısı 0° ile 180° arasında değiştirilerek her konumdan farklı görüntüler alınır. [[K7 s. 830]] Yapıları en iyi göstermek için prob ayrıca saat yönünde ya da tersine döndürülür. [[K7 s. 830]] Transvers görüntüde ekran hastanın sağını ve solunu, ön ve arkasını, sagittal görüntüde baş ve ayak yönünü ön ve arkayla birlikte gösterir. [[K7 s. 828]]</p>
 <p>TEE bölgesel ve global ventrikül bozukluklarını, boşluk boyutlarını, kapak anatomisini ve kalp içi havayı saptar. [[K7 s. 826–827]] Kardiyopleji için koroner sinüs kanülasyonunu doğrulamaya da yardım eder. [[K7 s. 827]] Üç boyutlu ekokardiyografi, başta kapaklar olmak üzere karmaşık anatomiyi daha iyi gösterir. [[K7 s. 827]] <a href="#/dersler/fizik/05b">Doppler etkisi →</a></p>
-${kl04bSekil('kesit', 'Düzey ve açıya göre kesit', 'Bir düzey seçin ve demet açısını değiştirin: kitabın bu düzey ve açı için verdiği kesit yazılır. [[K7 s. 827–839]]', 'Kalp ve özofagus şematiktir. Açı aralıkları yalnız kitabın verdiği değerlerdir.')}
+${kl04bSekil('kesit', 'Düzey ve açıya göre kesit', 'Bir düzey seçin ve demet açısını değiştirin: kitabın bu düzey ve açı için verdiği kesit yazılır. [[K7 s. 827–839]]', 'Yandan kesit ve eko görüntüleri şematiktir. Açı aralıkları ve Doppler sayıları kitabın verdiği değerlerdir.')}
 <p>Görüntüler üst özofagus, orta özofagus ve transgastrik konumlardan transvers, sagittal ve aradaki düzlemlerde alınır. [[K7 s. 827]] Kalp cerrahisinde izlem için en sık kullanılan iki görüntü orta özofagus dört boşluk ve papiller kas düzeyindeki transgastrik kısa eksen görüntüsüdür. [[K7 s. 827]][[K7 s. 831]] Dört boşluk görüntüsünde iki atriyum ve iki ventrikül birlikte görülür. [[K7 s. 830]] Kısa eksen görüntüsünde prob alt özofagus ya da transgastrik düzeyden sol ventriküle yukarı doğru, papiller kaslar hizasında bakar. [[K7 s. 831]] Bilgisayarlı ST analiziyle birlikte TEE, iskemi ataklarının saptanmasını belirgin biçimde iyileştirmiştir. [[K7 s. 824]]</p>
 <p>Kesit şeklinde prob ucunu önce bir düzeye götürün, sonra demet açısını çevirin: aynı düzeyde yalnız açı değiştirilerek kapağın kısa ekseninden uzun eksenine geçilebilir. [[K7 s. 830–832]]</p>
 <table class="tbl"><thead><tr><th>Düzey</th><th>Kitaptaki kesitler</th></tr></thead><tbody>
@@ -127,7 +127,7 @@ ${kl04bSekil('kesit', 'Düzey ve açıya göre kesit', 'Bir düzey seçin ve dem
 
 <section class="wrap blk ders-sec" id="kl04b-kapak"><h2>Kapak işlevinin değerlendirilmesi</h2>
 <p class="intro">Kapak morfolojisi çok düzlemli ve üç boyutlu TEE ile, basınç gradiyenti, darlığın alanı ve ağırlığı ile yetersizliğin derecesi Doppler ve renkli akımla değerlendirilir. [[K7 s. 831]]</p>
-${kl04bSekil('mitral', 'Mitral kapak bölgeleri', 'Bir bölgeye dokunun, iki ya da üç bölgeli ön yaprakçık sınıflamasını değiştirin. [[K7 s. 834]]', 'Kapağın yukarıdan şematik görünümü; yaprakçık ve arter konumları yaklaşıktır.')}
+${kl04bSekil('mitral', 'Mitral kapak bölgeleri ve kesit düzlemi', 'Demet açısını değiştirin: kesit düzlemi kapağın hangi bölgelerini kesiyor? [[K7 s. 831]][[K7 s. 834]]', 'Kapağın yukarıdan şematik görünümü; kesit düzleminin açıyla dönüşü yaklaşıktır.')}
 <p>Arka yaprakçığın P1, P2 ve P3 adlı üç segmenti vardır. [[K7 s. 834]] Ön yaprakçık genellikle A1 ve A2 diye ikiye, bazı sınıflamalarda karşısındaki arka bölgelere uyan A1, A2 ve A3 diye üçe bölünür. [[K7 s. 834]] Mitral kapak aort kapağı ve sol sirkumfleks arterle komşudur. [[K7 s. 834]]</p>
 <ul><li><b>Renk kodu.</b> Proba doğru akım genellikle kırmızı, ters yöndeki akım mavidir. [[K7 s. 831]] Nabız dalgalı Doppler mitral giriş akımında erken dolum (E) ve atriyal dolum (A) dalgalarını, renkli akım sistolde geri kaçan mitral yetersizlik jetini gösterir. [[K7 s. 832]]</li>
 <li><b>Protez kapak.</b> TEE tıkanma, yetersizlik, paravalvüler kaçak ve endokardit vejetasyonu biçimindeki protez işlev bozukluğunu saptayabilir. [[K7 s. 831]]</li>
@@ -154,7 +154,7 @@ ${kl04bSekil('duvar', 'Duvar hareketi ve koroner alanlar', 'Bir hareket tipini s
 
 <section class="wrap blk ders-sec" id="kl04b-aort"><h2>Öteki yapılar, aort ve kalan hava</h2>
 <p class="intro">TEE ameliyat sırasında beklenmeyen yapısal sorunları, aort hastalığını ve kalp içinde kalan havayı da gösterir. [[K7 s. 838–839]]</p>
-${kl04bSekil('aort', 'TEE ile aort ve kalan hava', 'Adımları izleyin: aortun hangi kısmı görülür, nerede kör nokta vardır ve kalan hava nerede toplanır. [[K7 s. 838–839]]', 'Aort, trakea ve sol ventrikül şematik çizilmiştir.')}
+${kl04bSekil('aort', 'TEE ile aort ve kalan hava', 'Adımları izleyin: aortun hangi kısmı görülür, nerede kör nokta vardır ve kalan hava nerede toplanır. [[K7 s. 838–839]]', 'Yandan kesit (önü solda) ve TEE görüntüleri şematiktir.')}
 <ul><li><b>Önceden bilinmeyen bulgular.</b> Elektif kalp cerrahisindeki erişkinlerde atriyal ya da ventriküler septal defekt gibi saptanmamış doğumsal kusurlar, perikard efüzyonu, konstriktif perikardit ve kalp tümörleri TEE ile tanınabilir. [[K7 s. 838]] Renkli Doppler kalp içi akımları ve şantları ortaya koyar. [[K7 s. 838]]</li>
 <li><b>Hipertrofik kardiyomiyopati.</b> İdiyopatik hipertrofik subaortik stenozda miyektominin genişliği değerlendirilebilir. [[K7 s. 838]]</li>
 <li><b>Aort hastalığı.</b> Üst, orta ve alt özofagus görüntüleri diseksiyon, anevrizma ve ateroma tanısında değerlidir, diseksiyonun çıkan ve inen aorttaki uzanımı doğru belirlenir. [[K7 s. 838]] Hava yolu yapıları arkusun tamamının görülmesini engeller. [[K7 s. 838]] Arkus ve inen aort üst özofagustan uzun ve kısa eksende izlenir. [[K7 s. 839]] Çıkan aort orta özofagusun üst kısmında, aort kapağı düzeyinde antefleksiyonla 110–130° görüntüde görülür. [[K7 s. 839]]</li>
@@ -163,7 +163,7 @@ ${kl04bSekil('aort', 'TEE ile aort ve kalan hava', 'Adımları izleyin: aortun h
 
 <section class="wrap blk ders-sec" id="kl04b-beyin"><h2>Beyin izlemi: EEG, TCD ve NIRS</h2>
 <p class="intro">Beyin izlemi anestezi derinliğini ve dolaşım durması öncesi elektriksel sessizliği gösterir, ama baypasa bağlı inmelerin çoğunu önceden haber vermez. [[K7 s. 839]]</p>
-${kl04bSekil('eeg', 'Soğuma ve derinleşme ile EEG', 'Kaydırıcıyı ilerletin: hipotermi ya da anestezi derinleştikçe EEG’nin aldığı biçimi izleyin, ham kayıttaki pompa artefaktını açın. [[K7 s. 839–840]]', 'EEG izleri şematiktir; genlik ve frekans değerleri kitaptan değildir.')}
+${kl04bSekil('eeg', 'Soğuma, derinleşme ve pompa artefaktı', 'Kaydırıcıyı ilerletin: hipotermi ya da anestezi derinleştikçe EEG’nin aldığı biçimi izleyin, ham kayıttaki pompa artefaktını açın. [[K7 s. 839–840]]', 'EEG izleri şematiktir; genlik ve frekans değerleri kitaptan değildir.')}
 <p>Şekildeki kaydırıcı soğumayı ya da anestezinin derinleşmesini temsil eder, her basamakta iz biraz daha yavaşlar ve düzleşir. [[K7 s. 839–840]] Ham kayıtta pompa artefaktı açıldığında düzenli sivri dalgalar eklenir, işlenmiş kayıt bunları ayıklar. [[K7 s. 840]]</p>
 <ul><li><b>İşlenmiş EEG.</b> Bilgisayarla işlenmiş kayıt anestezi derinliğini değerlendirmek için kullanılabilir. [[K7 s. 839]] İşlenmiş ya da ham EEG, beyin korunması umuduyla dolaşım durmasından önce ilaçla sağlanan tam elektriksel sessizliği doğrulamaya yarar. [[K7 s. 839]]</li>
 <li><b>Soğuma ve derinleşme.</b> Hipotermi ilerledikçe ya da anestezi derinleştikçe EEG önce yavaşlar, sonra baskılanma–boşalma (burst suppression) örüntüsüne geçer ve en sonunda izoelektrik olur. [[K7 s. 839–840]]</li>

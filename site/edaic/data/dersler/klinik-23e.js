@@ -68,8 +68,10 @@ const KL23E_OKUMA = {
 };
 
 const kl23eSematik = {
-  yuzey:'Çizgiler yüzey işaretlerinin ilişkisini şematik olarak gösterir. [[K7 s. 1924]]',
-  ultrason:'Kemik gölgeleri ve kök planı şematiktir. [[K7 s. 1924–1925]]'
+  yuzey:'Solda arkadan kemik işaretleri, sağda giriş hattındaki parasagittal kesit; ölçek ve kök yerleri şematiktir. [[K7 s. 1924]]',
+  ultrason:'Paramedian sagittal kurvilineer görüntünün çizimi: solda kranial, sağda kaudal. [[K7 s. 1924–1925]]',
+  safen:'Soldaki şeritte seçilen düzey, sağda o düzeyin şematik enine kesiti; iğne ve lokal anestezik yayılımı canlandırılmıştır. [[K7 s. 1927–1928]]',
+  yurume:'Sinir dalları ve yürüme mesafesi şematiktir; çubuk yalnız grupların sırasını gösterir, ölçek taşımaz. [[K7 s. 1925]]'
 };
 const kl23eSekil = (id, ad) => `<figure class="viz"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="kl23e_${id}">${KL23E_OKUMA[id].map(t => '<p>'+t+'</p>').join('')}</div><figcaption class="viz-cap" aria-live="polite"></figcaption>${kl23eSematik[id] ? '<p class="viz-foot">'+kl23eSematik[id]+'</p>' : ''}</figure>`;
 SAYFALAR['dersler/klinik/23e'] = {

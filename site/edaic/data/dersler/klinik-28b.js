@@ -49,7 +49,7 @@ SAYFALAR['dersler/klinik/28b'] = {
 
 <section class="wrap blk ders-sec" id="kl28b-izlem"><h2>Genel ve rejyonal anestezi sonrası rutin derlenme</h2>
 <p class="intro">Ameliyat sonrası bakım ünitesine (PACU) ulaşan her hastada ilk amaç hava yolu açıklığını, oksijenasyonu ve hemodinamik kararlılığı hemen güvenceye almaktır. [[K7 s. 2428]]</p>
-${kl28bSekil('izlem', 'PACU varış, rutin izlem ve devir basamakları', 'Adımlar arasında ilerleyerek varış kontrolünü, ölçüm sıklığını, devir raporunu ve rejyonal izlem farklarını inceleyin. [[K7 s. 2428–2429]]')}
+${kl28bSekil('izlem', 'PACU varış, rutin izlem ve devir basamakları', 'Adımlar arasında ilerleyerek varış kontrolünü, ölçüm sıklığını, devir raporunu ve rejyonal izlem farklarını inceleyin. [[K7 s. 2428–2429]]', 'Monitör izleri, kayıt formu ve blok gerileme eğrisi şematiktir; ölçüm aralıkları (ilk 15 dk en az 5 dk’da bir, sonra 15 dk’da bir) kitaptandır. [[K7 s. 2428–2429]]')}
 <p>Şema varıştan devir raporuna ve O₂/rejyonal izleme uzanan dört basamağı özetler; devir raporu ilk yaşamsal bulgular kaydedildikten sonra verilir. [[K7 s. 2428–2429]]</p>
 <h3>Genel anestezi sonrası izlem</h3>
 <p>PACU’ya varır varmaz hava yolu açıklığı, yaşamsal bulgular, oksijenasyon ve bilinç düzeyi değerlendirilir. [[K7 s. 2428]] İlk 15 dakika veya stabil olana dek en az 5 dakikada bir, sonrasında ise 15 dakikada bir kan basıncı, kalp hızı ve solunum sayısı ölçülür. [[K7 s. 2428]] Tüm hastalarda nabız oksimetrisi ve EKG sürekli izlenir, en az bir kez vücut sıcaklığı ölçülür. [[K7 s. 2428]]</p>
@@ -75,7 +75,7 @@ ${kl28bSekil('izlem', 'PACU varış, rutin izlem ve devir basamakları', 'Adıml
 
 <section class="wrap blk ders-sec" id="kl28b-agri"><h2>Postoperatif ağrı kontrolü ve opioid güvenliği</h2>
 <p class="intro">Orta ve şiddetli ağrı sıklıkla opioidlerle tedavi edilse de opioid yan etkilerini azaltmak için çok yönlü opioid-tasarrufu (opioid-sparing) stratejiler ve dikkatli parenteral titrasyon esastır. [[K7 s. 2430]]</p>
-${kl28bSekil('analjezi', 'Opioid uygulama yoluna göre analjezi ve solunum depresyonu penceresi', 'Uygulama yolunu seçerek analjezi başlangıcını, gecikmiş solunum depresyonu risk penceresini ve doz aralıklarını karşılaştırın. [[K7 s. 2430–2431]]', 'Zaman bantları kitaptaki etki başlangıcı ve pik depresyon aralıklarını şematik olarak gösterir.')}
+${kl28bSekil('analjezi', 'Opioid uygulama yoluna göre analjezi ve solunum depresyonu penceresi', 'Uygulama yolunu seçerek analjezi başlangıcını, gecikmiş solunum depresyonu risk penceresini ve doz aralıklarını karşılaştırın. [[K7 s. 2430–2431]]', 'Eğri biçimleri şematiktir; işaretli süreler (dakikalar içinde pik, 20–30 dk, 10–20 dk, 1 saate dek, 24 sa) ve dozlar kitaptandır. Epidural fentanil/sufentanil için kitap süre vermez. [[K7 s. 2430–2431]]')}
 <p>Şekildeki yol seçimi, analjezinin pik yapması ile solunum depresyonunun ortaya çıkışı arasındaki zaman farkını vurgular: intravenöz opioidlerde analjezi dakikalar içinde zirveye ulaşırken maksimum solunum depresyonu (özellikle morfin ve hidromorfonda) 20–30 dakika gecikebilir, epidural morfinde ise gözetim 24 saate uzar. [[K7 s. 2431]]</p>
 <h3>Opioid-tasarrufu ve oral/parenteral tedavi basamakları</h3>
 <p>Perioperatif opioidler bulantı ve kusma, solunum depresyonu, kaşıntı, ileus ve üriner retansiyon gibi iyileşmeyi olumsuz etkileyen yan etkilere yol açar. [[K7 s. 2430]] Ameliyat öncesi oral NSAİİ, asetaminofen (parasetamol), gabapentin veya pregabalin verilmesi ameliyat sonrası opioid gereksinimini belirgin azaltabilir; hasta yeniden oral alabildiğinde bu ilaçlar sürdürülür. [[K7 s. 2430]] Lokal anesteziklerden yararlanan yöntemler de opioid tüketimini ve yan etkilerini düşürür. [[K7 s. 2430]]</p>
@@ -92,7 +92,7 @@ ${kl28bSekil('analjezi', 'Opioid uygulama yoluna göre analjezi ve solunum depre
 
 <section class="wrap blk ders-sec" id="kl28b-ajitasyon-titreme"><h2>Derlenme ajitasyonu, hipotermi ve postoperatif titreme</h2>
 <p class="intro">PACU’da ajitasyon veya titreme görüldüğünde önce hipoksemi, asidoz, hipotansiyon, gizli kanama ve sepsis gibi hayatı tehdit eden nedenler dışlanmalı, ardından özgül tedavi uygulanmalıdır. [[K7 s. 2431]][[K7 s. 2434–2435]]</p>
-${kl28bSekil('ajit_titreme', 'Postoperatif ajitasyon, hipotermi ve titreme yönetimi', 'İlk iki adımda ajitasyonun ayırıcı tanısı ve özgül tedavisini, son iki adımda hipotermi mekanizması ile titreme kontrolünü izleyin. [[K7 s. 2431–2435]]')}
+${kl28bSekil('ajit_titreme', 'Postoperatif ajitasyon kararı, hipotermi ve titreme mekanizması', 'İlk iki adımda ajitasyonun karar akışını ve özgül tedavisini, son iki adımda çekirdekten perifere ısı dağılımını ve titreme tedavisini izleyin. [[K7 s. 2431–2435]]', 'Karar akışı kitaptaki ayırıcı tanı maddelerinden kurulmuştur (basamak sırası öğretim amaçlıdır; kitapta ağrı listenin başındadır); ısı bölmeleri ve çubuk yükseklikleri şematiktir, dozlar ve 38–39 °C kitaptandır. [[K7 s. 2431–2435]]')}
 <p>Şemanın ilk iki adımı ajitasyonu, son iki adımı titremeyi işler; her ikisinde de ilaçtan önce sistemik nedenler dışlanır. [[K7 s. 2431]][[K7 s. 2435]]</p>
 <h3>Derlenme ajitasyonu ve deliryum</h3>
 <p>Hasta tam uyanmadan önce ağrı kendini huzursuzluk veya ajitasyonla gösterebilir. [[K7 s. 2431]] Ayırıcı tanıda hipoksemi, solunumsal ya da metabolik asidoz ve hipotansiyon gibi ciddi sistemik bozukluklar, mesane distansiyonu ve gizli intraabdominal kanama gibi cerrahi komplikasyonlar mutlaka araştırılmalıdır. [[K7 s. 2431]]</p>
@@ -144,7 +144,7 @@ ${kl28bSekil('apfel', 'Apfel risk etkeni sayısına göre PONV olasılığı ve 
 
 <section class="wrap blk ders-sec" id="kl28b-taburcu"><h2>PACU ve günübirlik cerrahi taburculuk ölçütleri</h2>
 <p class="intro">PACU’dan çıkış güvenliği son parenteral opioid dozundan sonra en az 20–30 dakikalık solunum gözlemi, objektif derlenme puanlaması (Aldrete/PADS) ve rejyonal blok gerilemesinin belgelenmesine dayanır. [[K7 s. 2435–2438]]</p>
-${kl28bSekil('aldrete', 'Etkileşimli Modifiye Aldrete derlenme skorlayıcısı', 'Değiştirilmiş (SpO₂) veya Özgün (Renk) kipini seçin ve beş ölçütün kaydırıcısını ayarlayarak toplam puanın ≥9 eşiğini geçip geçmediğini test edin. [[K7 s. 2436]]')}
+${kl28bSekil('aldrete', 'Modifiye Aldrete derlenme puanı: beş ölçüt ve toplam', 'Değiştirilmiş (SpO₂) veya Özgün (Renk) kipini seçin ve beş ölçütün kaydırıcısını ayarlayarak toplam puanın ≥9 eşiğini geçip geçmediğini test edin. [[K7 s. 2436]]', 'Radar her ölçütün puanını (0–2), gösterge toplamı ve ≥9 eşiğini gösterir; SpO₂, solunum ve KB izleri seçilen puan düzeyinin şematik karşılığıdır. [[K7 s. 2436]]')}
 <p>Skorlayıcıda görüldüğü üzere Modifiye Aldrete’de ideal puan 10, PACU’dan çıkış için gereken asgari puan 9’dur; ancak yoğun bakıma nakledilecek hastaların tüm ölçütleri karşılaması gerekmez. [[K7 s. 2436]]</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ölçüt</th><th>Özgün Aldrete</th><th>Değiştirilmiş Aldrete</th><th>Puan</th></tr></thead><tbody>
 <tr><td>Renk / Oksijenasyon</td><td>Pembe / soluk veya koyu / siyanotik [[K7 s. 2436]]</td><td>Oda havasında SpO₂ &gt;%92 (2) · O₂ ile &gt;%90 (1) · O₂ ile &lt;%90 (0) [[K7 s. 2436]]</td><td>2 / 1 / 0</td></tr>
