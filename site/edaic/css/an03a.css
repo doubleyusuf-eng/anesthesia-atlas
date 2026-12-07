@@ -2,3 +2,10 @@
 .an03a-kartlar h3 { margin-top: 0; }
 .an03a-kartlar p:last-child { margin-bottom: 0; }
 .an03a-liste li + li { margin-top: .55rem; }
+
+[data-viz^="an03a_"] .sk-cz-g { display: flex; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  [data-viz^="an03a_"] .sk-cz-l { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-viz^="an03a_"] .sk-cz-l button { gap: .25rem; overflow-wrap: anywhere; }
+}
+:root[data-theme="dark"] [data-viz^="an03a_"] .sk-cz-p text { fill: var(--paper); }

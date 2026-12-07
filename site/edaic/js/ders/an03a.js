@@ -9,8 +9,8 @@
       nokta(862, 185, 'Kostotransvers çubuk', 'İki kök foramenin lateralinde bu kemik köprüyle birleşir. [[K5 s. 109]]'),
       nokta(912, 264, 'Arka tüberkül', 'Arka kökün lateral ucunu işaretler. [[K5 s. 109]]'),
       nokta(276, 352, 'Üst eklem yüzü', 'Pedikülle lamina arasındaki artiküler sütunun üst faseti yukarı ve arkaya bakar. [[K5 s. 109]]'),
-      nokta(389, 439, 'Lamina', 'Lamina nöral arkın arka bölümünü oluşturur. [[K5 s. 109]] [[K5 s. 111]]'),
-      nokta(460, 613, 'Bifid spinöz çıkıntı', 'İki uç tek ve kısa bir spinöz çıkıntıya aittir. [[K5 s. 110–111]]')
+      nokta(389, 439, 'Lamina', 'Eklem yüzleri pedikül ile lamina arasındaki artiküler sütunda bulunur. [[K5 s. 109]]'),
+      nokta(460, 613, 'Bifid spinöz çıkıntı', 'Tipik servikal vertebraların spinöz çıkıntıları kısa ve bifiddir. [[K5 s. 110]]')
     ] },
     atlas: { baslik: 'Atlas · üstten', giris: 'Ön ark üstte, arka ark altta görülüyor. [[K5 s. 110–112]]', noktalar: [
       nokta(513, 89, 'Ön tüberkül', 'Ön arkın ön yüzündedir. [[K5 s. 110]]'),
@@ -41,50 +41,76 @@
       nokta(441, 475, 'Lamina', 'Lomber laminalar kısa, geniş ve sağlamdır. [[K5 s. 115]]'),
       nokta(505, 591, 'Spinöz çıkıntı', 'Spinöz çıkıntı yatay uzanır ve dikdörtgene yakın biçimdedir. [[K5 s. 115]]')
     ] },
-    egri: { dosya: 'egrilik', boy: 683, baslik: 'Omurga eğriliklerinin gelişimi', giris: 'Üç yandan görünümde ön taraf solda, arka taraf sağdadır. [[K5 s. 109]]', noktalar: [
-      nokta(218, 232, 'Fetüs', 'Fetal omurga öne konkav tek bir yay oluşturur. [[K5 s. 109]]'),
-      nokta(429, 74, 'Baş kontrolü · servikal lordoz', 'Yenidoğan başını dik tutabildiğinde boyunda öne konveks kompansatuvar eğrilik gelişir. [[K5 s. 109]]'),
-      nokta(773, 419, 'Oturma ve ayakta durma · lomber lordoz', 'Çocuk önce oturmayı, ardından ayakta durmayı öğrendikçe belde öne konveks eğrilik belirir. [[K5 s. 109]]')
+    egri: { dosya: 'egrilik', boy: 683, baslik: 'Omurga eğriliklerinin gelişimi', giris: 'Yandan bakışta ön taraf soldadır. Boyun ve bel eğriliklerinin gelişimini izleyin. [[K5 s. 109]]', noktalar: [
+      nokta(228, 284, 'Fetüs', 'Fetal omurga öne konkav tek bir yay oluşturur. [[K5 s. 109]]'),
+      nokta(450, 97, 'Baş kontrolü · servikal lordoz', 'Yenidoğan başını dik tutabildiğinde boyunda öne konveks kompansatuvar eğrilik gelişir. [[K5 s. 109]]'),
+      nokta(794, 454, 'Oturma ve ayakta durma · lomber lordoz', 'Çocuk önce oturmayı, ardından ayakta durmayı öğrendikçe belde öne konveks eğrilik belirir. [[K5 s. 109]]')
     ] },
-    isaret: { dosya: 'palpasyon', boy: 512, baslik: 'Palpasyonda iki yüzey işareti', giris: 'Solda ense arkadan, sağda lomber gövdeler ve pelvis önden görülür. [[K5 s. 111]] [[K5 s. 118–119]]', noktalar: [
+    isaret: { dosya: 'palpasyon', boy: 512, baslik: 'Palpasyonda iki yüzey işareti', giris: 'Enseyi arkadan, lomber gövdeleri ve pelvisi önden inceleyin. [[K5 s. 111]] [[K5 s. 118–119]]', noktalar: [
       nokta(256, 339, 'C7 · ense oluğu', 'Ense oluğunda aşağı inerken ilk belirgin spinöz çıkıntı C7’ye aittir. [[K5 s. 111]]'),
       nokta(256, 408, 'T1 · ilk kaburga düzeyi', 'C7’nin hemen altındaki T1 spinöz çıkıntısı en kolay palpe edilendir. [[K5 s. 111]] [[K5 s. 114]]'),
-      nokta(598, 195, 'İliak krest', 'İki krestin en yüksek noktalarını birleştiren interkristal çizgi genellikle L4 gövdesini keser. [[K5 s. 118–119]]'),
+      nokta(601, 198, 'İliak krest · resmin solu', 'İki krestin en yüksek noktalarını birleştiren interkristal çizgi genellikle L4 gövdesini keser. [[K5 s. 118–119]]'),
+      nokta(941, 197, 'Karşı iliak krest', 'İki krestin tepesini birleştiren çizgi çoğunlukla L4 gövdesinden geçer. [[K5 s. 118–119]]'),
       nokta(747, 145, 'L3 gövdesi', 'İnterkristal çizginin hemen üstündeki aralık genellikle L3 ile L4 arasındadır. [[K5 s. 119]]'),
       nokta(791, 197, 'L4 gövdesi', 'Çizginin gövdeden geçtiği olağan düzey dördüncü lomber vertebradır. [[K5 s. 118–119]]'),
       nokta(748, 251, 'L5 gövdesi', 'Çizginin hemen altındaki aralık genellikle L4 ile L5 arasındadır. [[K5 s. 119]]')
     ] },
-    yaklasim: { dosya: 'aralik', boy: 437, baslik: 'Spinöz çıkıntıların eğimi ve giriş aralığı', giris: 'Solda orta torasik, ortada lomber omurlar yandan, sağda fleksiyondaki lomber aralık arkadan görülür. [[K5 s. 114–115]] [[K5 s. 117]]', noktalar: [
+    yaklasim: { dosya: 'aralik', boy: 437, baslik: 'Spinöz çıkıntıların eğimi ve giriş aralığı', giris: 'Spinöz çıkıntıların yönünü yandan, fleksiyondaki lomber aralığı arkadan inceleyin. [[K5 s. 114–115]] [[K5 s. 117]]', noktalar: [
       nokta(224, 215, 'Orta torasik · sefalad yön', 'Kaudale eğik spinöz çıkıntılar arasından orta hatta geçiş için iğne belirgin biçimde başa yöneltilir. [[K5 s. 114]]'),
+      nokta(328, 217, 'Lomber disk', 'Disk komşu gövdeler arasında, spinöz çıkıntılardan önde görülür. [[K5 s. 119]]'),
       nokta(611, 131, 'Lomber · orta hat', 'Yatay lomber spinöz çıkıntının üst kenarı, gövdeyle ve sırt derisiyle yaklaşık 90° açı yapar. [[K5 s. 114]]'),
       nokta(824, 172, 'Fleksiyon · genişleyen aralık', 'Öne fleksiyon interlaminar pencereyi genişletir. [[K5 s. 115]] Ekstansiyona göre daha fazla ligamentum flavum açığa çıkar. [[K5 s. 117]]')
     ] },
   };
 
-  function resim(el, id) {
-    const { baslik, giris, noktalar, dosya = id, boy = 683 } = cizimler[id];
-    return SEKIL.cizim(el, { baslik, giris, gorunumler: [{
-      ad: baslik, resim: 'img/anatomi/03a-' + dosya + '.webp', en: 1024, boy, noktalar
-    }] });
+  // Her kırpma özgün WebP koordinatlarını kullanır.
+  const ayrintilar = {
+    servikal: [{ ad: 'Transvers çıkıntı', kirp: [640, 45, 360, 290], etiketler: [2, 3, 4, 5] }],
+    atlas: [{ ad: 'Arterin oluğu', kirp: [565, 150, 440, 390], etiketler: [3, 4, 5] }],
+    torasik: [{ ad: 'Gövde ve kosta fasetleri', kirp: [60, 99, 448, 371], etiketler: [0, 1, 2, 3, 4] }],
+    lomber: [{ ad: 'Vertebral ark', kirp: [255, 225, 500, 445], etiketler: [1, 2, 4, 5, 6] }],
+    egri: [{ ad: 'Baş kontrolü', kirp: [300, 5, 330, 665], etiketler: [1] }],
+    isaret: [
+      { ad: 'Ense', kirp: [0, 0, 508, 512], etiketler: [0, 1] },
+      { ad: 'İnterkristal çizgi', kirp: [515, 0, 509, 510], etiketler: [2, 3, 4, 5, 6] }
+    ],
+    yaklasim: [
+      { ad: 'Yandan', kirp: [0, 0, 678, 437], etiketler: [0, 1, 2] },
+      { ad: 'Arkadan', kirp: [683, 0, 341, 434], etiketler: [3] }
+    ]
+  };
+
+  function resimGoster(el, id) {
+    const cizim = cizimler[id];
+    const { baslik, giris, noktalar, dosya = id, boy = 683 } = cizim;
+    const resim = { resim: 'img/anatomi/03a-' + dosya + '.webp', en: 1024, boy };
+    const gorunumler = [{ ...resim, ad: 'Genel görünüm', noktalar }];
+    for (const { ad, kirp, etiketler } of ayrintilar[id]) {
+      gorunumler.push({ ...resim, ad, kirp, noktalar: etiketler.map(i => noktalar[i]) });
+    }
+    return SEKIL.cizim(el, { baslik, giris, gorunumler });
   }
-  VIZ.an03a_servikal = (el) => resim(el, 'servikal');
-  VIZ.an03a_atlas = (el) => resim(el, 'atlas');
-  VIZ.an03a_torasik = (el) => resim(el, 'torasik');
-  VIZ.an03a_lomber = (el) => resim(el, 'lomber');
-  VIZ.an03a_egri = (el) => resim(el, 'egri');
-  VIZ.an03a_isaret = (el) => resim(el, 'isaret');
-  VIZ.an03a_yaklasim = (el) => resim(el, 'yaklasim');
+  VIZ.an03a_servikal = (el) => resimGoster(el, 'servikal');
+  VIZ.an03a_atlas = (el) => resimGoster(el, 'atlas');
+  VIZ.an03a_torasik = (el) => resimGoster(el, 'torasik');
+  VIZ.an03a_lomber = (el) => resimGoster(el, 'lomber');
+  VIZ.an03a_egri = (el) => resimGoster(el, 'egri');
+  VIZ.an03a_isaret = (el) => resimGoster(el, 'isaret');
+  VIZ.an03a_yaklasim = (el) => resimGoster(el, 'yaklasim');
 
   VIZ.an03a_katman = (el) => {
-    const katmanlar = SAYFALAR['dersler/anatomi/03a'].katmanlar;
-    return SEKIL.adim(el, { baslik: 'Orta hatta yüzeyden derine', vb: [300, 206], oto: false,
-      adimlar: katmanlar.map(({ad, metin}, secili) => ({ ad, metin, ciz: () =>
-        katmanlar.map((katman, i) => {
-          const y = 5 + i * 33;
-          const zemin = i === secili ? '#225f60' : '#eee6d8';
-          const yazi = i === secili ? '#fff' : '#3b3831';
-          return `<rect x="32" y="${y}" width="236" height="29" rx="5" fill="${zemin}"/><text x="150" y="${y+20}" text-anchor="middle" style="fill:${yazi}">${katman.ad}</text>`;
-        }).join('') }))
+    const konumlar = [ [699, 245], [683, 212], [659, 265], [610, 245], [520, 249], [462, 246] ];
+    const noktalar = SAYFALAR['dersler/anatomi/03a'].katmanlar.map((katman, i) => ({
+      ...katman, x: konumlar[i][0], y: konumlar[i][1]
+    }));
+    const resim = { resim: 'img/klinik/18b-epidural.webp', en: 1024, boy: 765, noktalar };
+    return SEKIL.cizim(el, {
+      baslik: 'Lomber orta hat · sagittal kesit',
+      giris: 'Sırt derisi sağdadır. İki spinöz çıkıntı arasındaki dokuları yüzeyden derine izleyin. [[K5 s. 119]]',
+      gorunumler: [
+        { ...resim, ad: 'Arka dokular', kirp: [427, 133, 303, 215] },
+        { ...resim, ad: 'Tüm kesit', kirp: [164, 130, 580, 222] }
+      ]
     });
   };
 })();

@@ -15,3 +15,39 @@
   cursor: pointer;
   font-weight: 650;
 }
+
+[data-viz^="an05_"] .sk-cz-g {
+  flex-wrap: wrap;
+  justify-self: start;
+}
+@media (max-width: 640px) {
+  [data-viz^="an05_"] .sk-cz-l {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
+  [data-viz^="an05_"] .sk-cz-l button {
+    min-height: 44px;
+    gap: 4px;
+  }
+}
+
+/* Levhalar iki temada da açık bir zemin üzerinde gösterilir. */
+[data-viz^="an05_"] .sk-cz-p {
+  color-scheme: light;
+}
+[data-viz^="an05_"] .sk-cz-p circle {
+  fill: CanvasText;
+  stroke: Canvas;
+  opacity: 1;
+}
+[data-viz^="an05_"] .sk-cz-p text {
+  fill: Canvas;
+}
+[data-viz^="an05_"] .sk-cz-p.on circle,
+[data-viz^="an05_"] .sk-cz-p:focus-visible circle {
+  fill: Canvas;
+  stroke: CanvasText;
+}
+[data-viz^="an05_"] .sk-cz-p.on text,
+[data-viz^="an05_"] .sk-cz-p:focus-visible text {
+  fill: CanvasText;
+}

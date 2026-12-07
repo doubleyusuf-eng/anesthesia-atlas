@@ -41,7 +41,7 @@ VERI.sorular['an03a-3'] = {
     { ad: 'Dura', metin: 'Dura delinirken çoğu kez direnç kaybı hissedilir. [[K5 s. 119]] Spinal iğnenin stilesi çıkarıldığında bağlantı yerinde beyin omurilik sıvısı görülmesi beklenir. [[K5 s. 119]]' }
   ];
   const okumalar = {
-    katman: 'Şemayı yüzeyden derine doğru okuyun. Renkli satır seçtiğiniz katmanı gösterir. Orta hat girişini paramedyan girişle karşılaştırırken, kalsifikasyonu iğne geçişini güçleştirebilen iki bağı bulun. [[K5 s. 119]]', 
+    katman: 'Sagittal kesitte iki spinöz çıkıntının arasını bulun. Deriden duraya doğru ilerleyin. Orta hat girişini paramedyan girişle karşılaştırırken, kalsifikasyonu iğne geçişini güçleştirebilen iki bağı bulun. [[K5 s. 119]]', 
     egri: 'Soldan sağa ilerleyin. Hangi evrede bel eğriliği ilk kez öne konveks görünüyor? [[K5 s. 109]]',
     atlas: 'Kemik halkayı önden arkaya izleyin. Öndeki kısa arkın iç yüzü densi karşılar, arka ark üzerindeki oluk ise damarın foramen magnuma dönüş yeridir. [[K5 s. 110–112]] İki konkav üst eklem yüzünün derinliği, atlasın üstünde oturan oksipital kondillerle ilişkisini gösterir. [[K5 s. 110]]',
     servikal: 'Ortadaki geniş açıklığı iki yandaki küçük açıklıklardan ayırın. Ortada omurilik için vertebral foramen, yanlarda vertebral damarlar için birer foramen transversarium vardır. [[K5 s. 109]] Yan açıklığın dış sınırı boyunca önden arkaya ilerlerseniz ön tüberkül, kostotransvers çubuk ve arka tüberkülü sırasıyla bulursunuz. [[K5 s. 109–111]]',
@@ -51,10 +51,10 @@ VERI.sorular['an03a-3'] = {
     yaklasim: 'İlk iki örnekte spinöz çıkıntının üst kenarını, son örnekte iki lamina arasındaki sarı bağı bulun. [[K5 s. 114–115]] [[K5 s. 117]]'
   };
   function lejant(id) {
-    if (id === 'katman') return `<ol>${katmanlar.map(k => `<li><b>${k.ad}.</b> ${k.metin}</li>`).join('')}</ol>`;
+    if (id === 'katman') return `<ul class="an03a-liste">${katmanlar.map(k => `<li><b>${k.ad}.</b> ${k.metin}</li>`).join('')}</ul>`;
     return '';
   }
-  const sekil = (id, ad) => `<div class="viz"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="an03a_${id}">${lejant(id)}</div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">${okumalar[id]}</p></div>`;
+  const sekil = (id, ad) => `${lejant(id)}<div class="viz"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="an03a_${id}"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">${okumalar[id]}</p></div>`;
   SAYFALAR['dersler/anatomi/03a'] = {
     katmanlar, grup: 'dersler', eyebrow: 'Anatomi · Bölüm 3 · Ders 03a', baslik: 'Servikal, torasik ve lomber vertebralar',
     lede: 'Spinal ve epidural blokta aynı kemik işaretler önce parmakla, sonra ilerleyen iğneyle tanınır. [[K5 s. 109]]',

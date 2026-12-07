@@ -6,3 +6,37 @@
 }
 .an01d-kartlar h3 { margin-top: 0; }
 .an01d-kartlar p:last-child { margin-bottom: 0; }
+
+.an01d-koken caption {
+  text-align: start;
+  font-weight: 600;
+  padding-block: .75rem;
+}
+@media (max-width: 600px) {
+  .an01d-koken {
+    width: 100%;
+    table-layout: fixed;
+    overflow-wrap: break-word;
+  }
+  .an01d-koken th:first-child { width: 22%; }
+}
+
+/* Yüzey izdüşümü, resmin kendi koordinatlarıyla aynı oranda ölçeklenir. */
+[data-viz="an01d_ucgen"] .sk-cz-res { position: relative; }
+[data-viz="an01d_ucgen"] .sk-cz-svg { max-height: none; }
+[data-viz="an01d_ucgen"] .sk-cz-res::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgb(0 128 146 / 28%);
+  clip-path: polygon(57.3% 31.8%, 46.1% 35.1%, 35.8% 52.8%, 58.6% 52.8%, 60.1% 38.4%);
+}
+
+/* Resim zemini iki temada da açık kalır. */
+:root[data-theme="dark"] [data-viz^="an01d_"] .sk-cz-p:not(.on) circle {
+  fill: var(--paper);
+}
+:root[data-theme="dark"] [data-viz^="an01d_"] .sk-cz-p.on text {
+  fill: var(--paper);
+}

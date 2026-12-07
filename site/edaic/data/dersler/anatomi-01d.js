@@ -199,7 +199,16 @@ SAYFALAR['dersler/anatomi/01d'] = {
 <section class="wrap blk ders-sec" id="an01d-damar">
   <h2>Bir interkostal aralığa kan nereden gelir?</h2>
   <p class="intro">Üst dokuz aralıkta arkadan gelen arter ile kollaterali, önden gelen iki arterle birleşir. [[K5 s. 54]]</p>
-  <div class="viz"><div class="viz-head"><h3>Aralığı seçip iki kaynağı izleyin</h3></div><div data-viz="an01d_damar"></div><p class="viz-cap" aria-live="polite"></p></div>
+  <table class="tbl an01d-koken"><caption>Aralığa göre interkostal arterlerin kökeni [[K5 s. 54]]</caption>
+    <thead><tr><th scope="col">Aralık</th><th scope="col">Posterior arter</th><th scope="col">Anterior arter çifti</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1.–2.</th><td>Superior interkostal arter</td><td>İnternal torasik arter</td></tr>
+      <tr><th scope="row">3.–6.</th><td>Torasik aorta</td><td>İnternal torasik arter</td></tr>
+      <tr><th scope="row">7.–9.</th><td>Torasik aorta</td><td>Müskülofrenik arter</td></tr>
+      <tr><th scope="row">10.–11.</th><td>Torasik aorta</td><td>Yok</td></tr>
+    </tbody>
+  </table>
+  <div class="viz"><div class="viz-head"><h3>Bir interkostal aralıkta iki arter bağlantısı</h3></div><div data-viz="an01d_damar"></div><p class="viz-cap" aria-live="polite"></p></div>
   <div class="an01d-kartlar">
     <div class="card"><h3>Posterior arterler</h3>
       <p>3.–11. aralık arterleri doğrudan torasik aortadan, ilk ikisi kostoservikal trunkusun superior interkostal arterinden çıkar. [[K5 s. 54]] Superior interkostal arter Sibson fasyası üzerinden kavisle birinci kaburga boynunun önüne gelir, burada medialinde sempatik trunkus, lateralinde T1 kökü vardır. [[K5 s. 54]]</p>
