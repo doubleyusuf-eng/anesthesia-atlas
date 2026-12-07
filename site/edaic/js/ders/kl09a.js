@@ -238,12 +238,22 @@
      3) Geçici şant (GPT Image resmi)
      ====================================================================== */
   VIZ.kl09a_sant = (el) => SEKIL.cizim(el, {
-    baslik: 'Klemplenen kesimi geçen geçici şant', giris: 'Geçici şant, klemplenen damar kesimini geçerek beyne kan taşır. [[K7 s. 1148]]',
-    gorunumler: [{ ad: 'Damar penceresi', resim: 'img/klinik/09a-sant.webp', en: 1024, boy: 512, noktalar: [
-      { x: 150, y: 246, ad: 'Kan girişi', metin: 'Şant kanı klemplenen kesimin önünden alır. [[K7 s. 1148]]' },
-      { x: 495, y: 267, ad: 'Geçici şant', metin: 'Açık tromboendarterektomide cerrah karotis akımını sürdürmek için şant kullanabilir. [[K7 s. 1148]]' },
-      { x: 877, y: 148, ad: 'Beyne giden kol', metin: 'Şant üzerinden gelen kan beyne doğru ilerler, ancak yeterli akım emboli olasılığını ortadan kaldırmaz. [[K7 s. 1148]]' }
-    ] }]
+    baslik: 'Klemplenen kesimi geçen geçici şant ve genel anestezide serebral izlem', giris: 'Damar penceresinde geçici şantı; ikinci görünümde genel anestezideki beyin izlem araçlarını inceleyin. [[K7 s. 1148]]',
+    gorunumler: [
+      { ad: 'Damar penceresi', resim: 'img/klinik/09a-sant.webp', en: 1024, boy: 512, noktalar: [
+        { x: 150, y: 246, ad: 'Kan girişi', metin: 'Şant kanı klemplenen kesimin önünden alır. [[K7 s. 1148]]' },
+        { x: 495, y: 267, ad: 'Geçici şant', metin: 'Açık tromboendarterektomide cerrah karotis akımını sürdürmek için şant kullanabilir. [[K7 s. 1148]]' },
+        { x: 877, y: 148, ad: 'Beyne giden kol', metin: 'Şant üzerinden gelen kan beyne doğru ilerler, ancak yeterli akım emboli olasılığını ortadan kaldırmaz. [[K7 s. 1148]]' }
+      ] },
+      { ad: 'Genel anestezide serebral izlem', resim: 'img/klinik/09a-izlem.webp', en: 1024, boy: 687, noktalar: [
+        { x: 882, y: 185, ad: 'NIRS pedleri', metin: 'Yakın kızılötesi serebral oksimetri (NIRS) ile frontal bölge oksijenasyonu izlenir. [[K7 s. 1148]]' },
+        { x: 940, y: 290, ad: 'EEG elektrotları', metin: 'Elektroensefalografi ve uyarılmış potansiyeller serebral oksijen sunumunun yeterliliğini tahmin etmeye yardım eder. [[K7 s. 1148]]' },
+        { x: 878, y: 282, ad: 'Transkraniyal Doppler probu', metin: 'Transkraniyal Doppler da genel anestezide serebral oksijen sunumunun yeterliliğini tahmin etmek için kullanılabilir. [[K7 s. 1148]]' },
+        { x: 748, y: 297, ad: 'Karotis güdük basıncı iğnesi', metin: 'Karotis güdük basıncı da serebral oksijen sunumunun yeterliliğini tahmin etmek için kullanılabilir. [[K7 s. 1148]]' },
+        { x: 205, y: 540, ad: 'Radiyal arter kanülü', metin: 'Kitap bu cerrahi için kanülü ayrıca belirtmez; invaziv arter basıncı izlemi otoregülasyonu bozulmuş hastada yararlıdır. [[K7 s. 1150]]' },
+        { x: 645, y: 310, ad: 'Boyun kesi penceresi', metin: 'Steril örtü penceresi açık tromboendarterektomi veya şant alanıdır. [[K7 s. 1148]]' }
+      ] }
+    ]
   });
 
   /* ======================================================================
@@ -482,5 +492,23 @@
     metin: (p) => (p.k === 'idame'
       ? 'Antiepileptik tedavi perioperatif dönem boyunca sürdürülür ki plazma düzeyi terapötik aralıkta kalsın (şematik eğri). [[K7 s. 1152]] Uzun süreli kullanımda hepatik enzim indüksiyonu IV anestezik ve nondepolarizan kas gevşetici dozunu ve uygulama sıklığını artırabilir. [[K7 s. 1154]]'
       : `Grand mal nöbet kas-iskelet yaralanması, hipoventilasyon, hipoksemi ve aspirasyon yapabileceği için hızla tedavi edilir. Önce açık hava yolu ve yeterli oksijenasyon; ardından nöbeti sonlandırmak için ${ILAC[p.k].ad.toLowerCase()} ${ILAC[p.k].min}–${ILAC[p.k].max} mg IV verilebilir. [[K7 s. 1152]]`)
+  });
+
+  VIZ.kl09a_tedavi_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Nöbet sırasında hava yolu, oksijenasyon ve İV erişim',
+    giris: 'Nöbet sırasında önce hava yolu ve oksijenasyonu güvenceye alıp güvenli pozisyon ile acil İV yolu sağlayın. [[K7 s. 1152]]',
+    gorunumler: [{
+      ad: 'Kurtarma düzeni',
+      resim: 'img/klinik/09a-nobet-havayolu.webp',
+      en: 1024, boy: 687,
+      noktalar: [
+        { x: 175, y: 342, ad: 'Çene itme ile açık hava yolu', metin: 'Hipoventilasyon ve hipoksemiyi önlemek için ilk öncelik hava yolunu açmaktır. [[K7 s. 1152]]' },
+        { x: 225, y: 280, ad: 'Rezervuarlı oksijen maskesi', metin: 'Açık hava yolunun yanında yeterli oksijenasyon ilk önceliktir. [[K7 s. 1152]]' },
+        { x: 425, y: 392, ad: 'İV yol (propofol / benzodiyazepin)', metin: 'Nöbeti sonlandırmak için propofol 50–100 mg veya diazepam 5–10 mg / midazolam 1–5 mg İV uygulanır. [[K7 s. 1152]]' },
+        { x: 520, y: 215, ad: 'Yastıklı yan korkuluk', metin: 'Tonik-klonik kasılma sırasında kas-iskelet yaralanmasını önlemek için kenarlar korunur. [[K7 s. 1152]]' },
+        { x: 155, y: 432, ad: 'Aspiratör', metin: 'Nöbette mide içeriği aspirasyonu riski vardır; aspiratör hazır durur. [[K7 s. 1152]]' },
+        { x: 515, y: 335, ad: 'Yan yatış pozisyonu', metin: 'Resim yan yatışı gösterir; kitap pozisyonu tarif etmez, hava yolu ve aspirasyon önlemi ön plandadır. [[K7 s. 1152]]' }
+      ]
+    }]
   });
 })();

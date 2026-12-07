@@ -172,6 +172,7 @@
   </table>
 
   ${sekil('kl18b_epidural', 'Erişkin lomber epidural yerleşimde katmanlar, epidural iğne ve kateter konumu')}
+  ${sekil('kl18b_lor', 'Direnç kaybı teknikleri: sürekli basınç ve Weiss kanatlı aralıklı ilerletme', 'Solda sırta dayanan el ve serumlu sürekli basınç, sağda Weiss kanatlarıyla iki elle 2–3 mm’lik adımlı ilerletme. [[K7 s. 1613–1615]]')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18b-aktivasyon">
@@ -289,6 +290,7 @@
     'Eyer bloğu: ≤22G kalem uçlu iğneyle hiperbarik blok sonrası litotomi + LUD için 3 dakika beklenir.',
     'Vajinal doğumda genel anestezi (Tablo 41–3): İkinci evre fetal distresi, tetanik kasılmalar, makat ekstraksiyonu, versiyon-ekstraksiyon, retansiyone plasenta ve inverte uterus.'
   ])}
+  ${sekil('kl18b_kse_set', 'KSE iğne seti ve çok delikli yay uçlu kateter anatomisi', 'Tuohy iğnesi içinden geçen 24–27G kalem uçlu spinal iğne ve üç yan delikli epidural kateter. [[K7 s. 1616]] [[K7 s. 1622–1623]]')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18b-p1">

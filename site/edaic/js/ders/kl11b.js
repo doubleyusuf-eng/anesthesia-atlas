@@ -386,4 +386,33 @@
     giris: 'Geçici hemodiyaliz kateteri için kullanılabilen venleri bulun. [[K7 s. 1281]]',
     gorunumler: [{ ad: 'Boyun, klavikula ve kasık', resim: 'img/klinik/11b-venler.webp', en: 1024, boy: 683, noktalar: KL11B_VENLER }]
   });
+
+  VIZ.kl11b_diyalizor = (el) => SEKIL.cizim(el, {
+    baslik: 'İçi boş lifli hemodiyalizörün yapısı',
+    giris: 'Kan ve diyalizat bölmelerini ve membran temasını inceleyin. [[K7 s. 1277]]',
+    gorunumler: [{
+      ad: 'Diyalizör kesiti', resim: 'img/klinik/11b-diyalizor.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 88, y: 366, ad: 'Kan girişi', metin: 'Kan diyalizörün lif demetine bu uçtan girer; diyaliz hastanın kanını membranla temas ettirir. [[K7 s. 1277]]' },
+        { x: 500, y: 366, ad: 'İçi boş lifler', metin: 'Kan çok sayıda içi boş lifin içinden geçerken membranla temas lökosit etkileşimine ve geçici nötropeniye yol açabilir. [[K7 s. 1277]]' },
+        { x: 229, y: 248, ad: 'Diyalizat girişi / çıkışı', metin: 'Liflerin dışındaki bölmede dolaşan diyalizatın vazodilatör etkisi hemodiyaliz sırasındaki hipotansiyona katkıda bulunabilir. [[K7 s. 1277]]' },
+        { x: 936, y: 366, ad: 'Kan çıkışı', metin: 'Kan buradan hastaya döner; diyaliz sırasında hızlı sıvı çekilmesi hipotansiyona katkıda bulunur. [[K7 s. 1277]]' },
+        { x: 742, y: 165, ad: 'Kesit büyütmesi', metin: 'Büyütülmüş kesitte kan lifin içinde, diyalizat lif duvarının dışındadır; kan ile diyaliz membranının teması nötropeniye yol açabilir. [[K7 s. 1277]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl11b_fistul = (el) => SEKIL.cizim(el, {
+    baslik: 'Ön kolda arteriyovenöz diyaliz fistülü',
+    giris: 'Fistül anastomozunu, genişlemiş veni ve diyaliz iğnelerini inceleyin. [[K7 s. 1281]]',
+    gorunumler: [{
+      ad: 'Ön kol görünümü', resim: 'img/klinik/11b-fistul.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 445, y: 326, ad: 'Arteriyovenöz anastomoz', metin: 'Fistül açılması ya da revizyonu KBH’de lokal veya bölgesel anestezi altında sık bir başvurudur. [[K7 s. 1281]]' },
+        { x: 645, y: 302, ad: 'Genişlemiş sefalik ven', metin: 'Fistül kolunda tromboz riski nedeniyle manşonla kan basıncı ölçülmez. [[K7 s. 1284]]' },
+        { x: 563, y: 302, ad: 'Arteriyel iğne ve hat', metin: 'Resimde diyaliz hattı bağlantısı gösterilir; fistül kolunda manşonla kan basıncı ölçülmez. [[K7 s. 1284]]' },
+        { x: 773, y: 268, ad: 'Venöz iğne ve hat', metin: 'Resimde ikinci iğne ve hat gösterilir; kitap iğne ayrıntısı vermez, fistül kolunda manşon kullanılmaz. [[K7 s. 1284]]' }
+      ]
+    }]
+  });
 })();

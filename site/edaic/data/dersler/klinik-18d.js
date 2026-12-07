@@ -41,6 +41,7 @@
   <p><strong>Anormal verteks prezentasyonlarında</strong> fetal oksiput kendiliğinden öne dönmediğinde oluşan persistan oksiput posterior gelişi daha uzun ve ağrılı eyleme yol açar; elle, vakumla veya forsepsle rotasyon genellikle gerekir ancak maternal ve fetal yaralanma riskini artırır; rejyonal anestezi perineal analjezi ve pelvik gevşeme sağlayarak rotasyonu ve forseps doğumunu kolaylaştırır [[K7 s. 1637]]. Baş hiperekstansiyonundaki yüz prezentasyonu genellikle sezaryen gerektirir; bir ekstremitenin baş ya da kalçayla pelvise girdiği bileşik prezentasyonda ise eylem ilerledikçe ekstremite çoğunlukla geri çekildiğinden vajinal doğum genellikle mümkündür [[K7 s. 1637]]. <strong>Omuz distosisi</strong> (omzun simfizis pubise takılması, <code>%0,2–%2</code>) doğum yaralanmalarının başlıca nedenlerindendir, öngörülmesi güçtür ve en önemli risk faktörü fetal makrozomidir; manevralar sırasında gecikme fetal asfiksi yapabileceğinden epidural kateter yoksa acil genel anestezi gerekebilir [[K7 s. 1638]]. <strong>Çoğul gebelikler</strong> (<code>~1:150</code> doğum) sıklıkla makat ve prematüriteyle komplike olur; versiyon, ekstraksiyon veya sezaryen için anestezi gerekebilir ve ikinci (ve sonraki) bebek genellikle ilkinden daha deprese ve asfiksiktir [[K7 s. 1638]]. Rejyonal anestezi sedatif/analjezik gereksinimini en aza indirip iki bebek arasındaki süreyi kısaltabilir ve ikinci ikizin asit–baz durumunu iyileştirebilir; ancak çoğul gebeliklerde özellikle rejyonal blok sonrası aortokaval basıya bağlı hipotansiyon eğilimi belirgindir [[K7 s. 1638]].</p>
 
   ${sekil('kl18d_distosi', 'Kord prolapsusu mekanizması ve disfonksiyonel eylem eğrisi', 'Sagittal pelvis kesitinde kord basısı ve fetal kalp hızı izi; servikal açılma–zaman eğrisinde eylem eşikleri.')}
+  ${sekil('kl18d_distosi_res', 'Umbilikal kord prolapsusunda diz–göğüs pozisyonu ve elle kaldırma', 'Kalça en yüksekteyken eldivenli parmaklar gelen fetal başı pelvik girişten yukarıda tutarak prolabe kord üzerindeki basıyı azaltır. [[K7 s. 1635–1636]]')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18d-antepartum">
@@ -77,6 +78,7 @@
   <p>Abrupsiyoda rejyonal ve genel anestezi arasındaki seçim doğumun aciliyetine, annenin hemodinamik stabilitesine ve koagülopati varlığına göre yapılmalıdır [[K7 s. 1639]]. Plasenta previada kanama çoğunlukla kendiliğinden dursa da herhangi bir anda masif hemoraji gelişebilir; aktif kanamada iki geniş lümenli damar yolu açılır, intravasküler açık yerine konur ve transfüzyon için kan hazır bulundurulur; önceki plasenta previa veya sezaryen öyküsü anormal plasentasyon riskini artırır [[K7 s. 1639]]. Abrupsiyo plasentada abdominal ultrasonografi tanıyı destekleyebilir; ancak kanama uterus içinde gizli kalabileceği için kan kaybı olduğundan az tahmin edilebilir ve özellikle fetal ölüm sonrası gelişen fibrinoliz ile doku tromboplastini salınımına bağlı DİK tablosu acil sezaryenle birlikte pıhtılaşma faktörleri ve trombosit replasmanını gerektirir [[K7 s. 1639–1640]]. Benzer şekilde uterus rüptürü de açık vajinal kanama, fetal distres, uterus tonus kaybı veya karın içine gizli kanamaya eşlik eden hipotansiyonla seyrettiğinden hızlı volüm resüsitasyonu ve genellikle genel anestezi altında acil laparotomi gerektirir [[K7 s. 1640]].</p>
 
   ${sekil('kl18d_kanama', 'Antepartum kanama: plasenta previa, abrupsiyo ve uterus rüptürü', 'Uterusun sagittal kesitinde previa, abrupsiyo ve rüptürde kanamanın yeri; sıklık ve fibrinojen göstergesi.')}
+  ${sekil('kl18d_kanama_res', 'Antepartum kanama anatomisi: previa, retroplasental hematom ve skar rüptürü', 'Solda iç osu örten plasenta previa, ortada fundal dekolmanda retroplasental hematom, sağda eski skarda tam kat yırtık ve karın içi pıhtı. [[K7 s. 1638–1640]]')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18d-prom-preterm">
@@ -192,6 +194,7 @@
   <p class="atlas-not"><strong>Atlas notu:</strong> Kitap metilergonovini 0,2 mg IV (10 dk) olarak verir; güncel ürün bilgisi rutin IV kullanımı önermez, IM uygulamayı esas alır ve hipertansiyon/preeklampside kontrendike sayar. Kitaptaki 0,25 mg IM PGF2α, 15-metil PGF2α (karboprost) dozudur ve astımda bronkospazm riski nedeniyle kaçınılır.</p>
 
   ${sekil('kl18d_pph', 'Postpartum kanama: atonik uterus ve basamaklı uterotonik/cerrahi kontrol', 'Atonik uterusun uterotoniklerle kasılması, kanama hızı ve internal iliak ligasyonu.')}
+  ${sekil('kl18d_pph_res', 'Postpartum kanamada pelvik damarlar ve internal iliak arter ligasyonu', 'Sol internal iliak (hipogastrik) arter köküne konulan ligatür uterus kan akımını azaltırken lateral eksternal iliak arter açık kalır. [[K7 s. 1650]]')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18d-p1">

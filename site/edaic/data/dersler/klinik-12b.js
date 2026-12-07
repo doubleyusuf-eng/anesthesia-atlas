@@ -198,6 +198,7 @@ SAYFALAR['dersler/klinik/12b'] = {
 
 <section class="wrap blk ders-sec" id="kl12b-nakil"><h2>Böbrek naklinde klemp açılmadan önce ve sonra</h2>
 <p class="intro">Alıcıyı ameliyata hazırlarken serum potasyumunu, greftin dolaşımı açıldığında ise hem potasyumu hem de yeni başlayan idrar akımını değerlendirin. [[K7 s. 1324–1325]]</p>
+<div class="viz kl12b-sema"><div data-viz="kl12b_nakil_res"><p><b>Greft yerleşimi.</b> Donör böbrek iliak fossaya retroperitoneal yerleştirilir; renal damarlar iliak damarlara, üreter mesaneye anastomoze edilir. [[K7 s. 1324–1325]]</p></div><p class="viz-cap"></p><p class="viz-foot">Ön pelvis görünümü şematiktir; iliak fossadaki greft ve yukarıdaki doğal böbrekler birlikte gösterilmiştir. [[K7 s. 1324]]</p></div>
 <div class="viz kl12b-sema"><div data-viz="kl12b_nakil">${KL12B_DALLAR.nakil.map(([ad,,,metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><p class="viz-cap"></p><p class="viz-foot">Greft iliak fossaya retroperitoneal yerleşir; K⁺ oku ve EKG izi niteldir. [[K7 s. 1324–1325]]</p></div>
 <p>İmmünosüpresyondaki gelişmeler nakil başarısını artırarak son dönem böbrek hastalarının yaşam kalitesini yükseltmiştir. [[K7 s. 1324]] Kadavra greftlerinde üç yıllık greft sağkalımı %80–90’a ulaşarak akraba canlı verici greftlerininkine neredeyse eşitlenmiştir. [[K7 s. 1324]]</p>
 <h3>Alıcı hazırlanırken</h3>

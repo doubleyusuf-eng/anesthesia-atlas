@@ -614,6 +614,23 @@
     })[p.yon]
   });
 
+  VIZ.kl07b_klemp_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Uyanık sağ karotis endarterektomisi: rejyonal blok ve nörolojik izlem',
+    giris: 'Sağ KEA için yüzeyel blok sahasını, hasta ile sözlü temas için açık yüzü, karşı sol kolda sıkma topu ile arter kanülünü işaretleyin. Çizim şematiktir. [[K7 s. 1102–1105]]',
+    gorunumler: [{
+      ad: 'Uyanık düzen',
+      resim: 'img/klinik/07b-kea-uyanik.webp',
+      en: 1024, boy: 687,
+      noktalar: [
+        { x: 492, y: 256, ad: 'Boyun: servikal pleksus bloğu / cerrahi alan', metin: 'Rejyonal anestezi genellikle yüzeyel servikal pleksus bloğu ile yapılır. [[K7 s. 1102]]' },
+        { x: 430, y: 296, ad: 'Hasta uyanık, yüz açık', metin: 'Uyanık hasta afazi, yüzde düşme ya da hemiparezi yönünden izlenir; sözlü temas (“cocktail conversation”) sürdürülür. [[K7 s. 1102]]' },
+        { x: 890, y: 575, ad: 'Karşı eldeki sıkma topu (2–5 dk’da bir)', metin: 'Karşı sol elin sıkma gücü 2–5 dakikada bir kontrol edilerek yeni motor defisit hemen fark edilir. [[K7 s. 1102]]' },
+        { x: 486, y: 108, ad: 'Serebral oksimetri pedleri (%10–20 düşüş)', metin: 'Serebral satürasyon monitöründe başlangıca göre %10–20 azalma şant yerleştirilmesini düşündürür. [[K7 s. 1104]]' },
+        { x: 828, y: 518, ad: 'Arter kanülü (invaziv basınç)', metin: 'Karotis cerrahisinde invaziv arter basıncı izlemi ve vazoaktif infüzyon için uygun venöz yol gerekir. [[K7 s. 1105]]' }
+      ]
+    }]
+  });
+
   /* ======================= 7) Karotis darlığı resmi ======================= */
   VIZ.kl07b_karotis = (el) => SEKIL.cizim(el, {
     baslik: 'İleri karotis darlığının uzunlamasına görünümü',

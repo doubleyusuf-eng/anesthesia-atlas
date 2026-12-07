@@ -52,6 +52,10 @@ const KL18A_OKUMA = {
     'Aktif fazda visseral ağrının alanı T10–L1’e genişler. [[K7 s. 1606]] Sempatik liflere eşlik eden afferentler önce uterovajinal, sonra inferior hipogastrik pleksustan geçerek T10–L1 kökleriyle omuriliğe girer. [[K7 s. 1606]]',
     'Fetüs inerken pelvis ve perinedeki dokular gerilip sıkışır. [[K7 s. 1606]] Perinenin duyusunu pudendal sinirler (S2–S4) taşır, bu yüzden ikinci evrede analjezi T10–S4 alanını kapsamalıdır. [[K7 s. 1606]] İlk evrede gereken nöral blok düzeyi T10–L1’dir. [[K7 s. 1600]] Bu evrede tek başına perine anestezisi uygulamak, ilk evrede başlayan visseral ağrının iletim yolunu kapsamına almaz. [[K7 s. 1606]]'
   ],
+  dermatom: [
+    'Latent fazda ağrı alt karında T11–T12 alanında başlar, aktif fazda T10–L1 ve lumbosakral bölgeye yayılır. [[K7 s. 1606]]',
+    'Fetal inişle S2–S4 perineal ağrı eklenir; ikinci evrede analjezi T10–S4 dermatomlarını kapsamalıdır. [[K7 s. 1606]]'
+  ],
   lamaze: [
     'Kadına kontraksiyon başladığında derin bir nefes alması öğretilir. [[K7 s. 1607]]',
     'Kontraksiyon sürdükçe derin nefesi hızlı ve yüzeyel soluklar izler. [[K7 s. 1607]] Solunum çizgileri şematiktir, bu yöntemde anlatılan değişim solukların hızı ve derinliğidir. [[K7 s. 1607]]',
@@ -73,6 +77,10 @@ const KL18A_OKUMA = {
     'Doğumun ilk evresinde analjezi için yerleştirilen sürekli lomber epidural kateter, vajinal doğumda veya sezaryende analjezi ya da anestezi için de kullanılabilir. [[K7 s. 1601]]',
     'Erken evrede şiddetli ağrısı olan veya doğumdan hemen önce analjezi ya da anestezi gereken hastalar kombine spinal–epidural teknikten özellikle yarar görebilir. [[K7 s. 1601]]',
     'Sezaryende spinal blok daha hızlı ve öngörülebilir başlar ve daha yoğun blok sağlayabilir. [[K7 s. 1601]] Sürekli epiduralde duyu düzeyini denetlemek daha kolaydır. [[K7 s. 1601]]'
+  ],
+  kse_res: [
+    'Lomber epidural kateter ilk evreden doğuma kadar farklı gereksinimleri karşılar. [[K7 s. 1601]]',
+    'Kombine spinal–epidural teknikte Tuohy iğnesinin içinden geçen spinal iğne durayı delip hızla analjezi başlatır. [[K7 s. 1601]]'
   ]
 };
 const kl18aSekil = (ad, baslik, alt) => `<div class="viz kl18a-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl18a_${ad}">${KL18A_OKUMA[ad].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${alt ? `<p class="viz-foot">${alt}</p>` : ''}</div>`;
@@ -118,6 +126,7 @@ ${kl18aSekil('kama','Sırtüstü gebede sağ kalçanın desteği')}
 <section class="wrap blk ders-sec" id="kl18a-agri"><h2>Doğum ilerledikçe ağrının yeri neden değişir?</h2>
 <p class="intro">Doğum ağrısı miyometriyumun serviks ve perinenin direncine karşı kasılmasından, serviks ve alt uterus segmentinin genişlemesinden, pelvis ve perinedeki yapıların gerilip sıkışmasından kaynaklanır. [[K7 s. 1606]] Perine ağrısının birinci evrenin sonunda başlaması fetal inişi ve ikinci evreye geçişi haber verir. [[K7 s. 1606]]</p>
 ${kl18aSekil('agri','Ağrının kaynağından omurilik segmentine','Organ ve sinir yolları şematiktir; segmentler eşit aralıkla çizildi. Evre seçimi blok gereken segmentleri vurgular. [[K7 s. 1600]] [[K7 s. 1606]]')}
+${kl18aSekil('dermatom','Doğum evrelerine göre ağrı dermatomları','T10–L1 visseral ağrı ile S2–S4 perineal ağrı dağılımı şematiktir. [[K7 s. 1600]] [[K7 s. 1606]]')}
 <p>Serviks açıldıkça, kontraksiyonlar sıklaşıp güçlendikçe ağrı artar, lumbosakral bölgeye, kalçalara ve uyluklara yayılabilir. [[K7 s. 1606]] İlk evrede nullipar kadınlar genellikle daha önce doğum yapmış kadınlardan daha fazla ağrı hisseder. [[K7 s. 1606]]</p></section>
 <section class="wrap blk ders-sec" id="kl18a-solunum"><h2>Kontraksiyon sırasında solunum ve dikkat</h2>
 <p class="intro">Bilinmeyenden korkmak veya önceki olumsuz deneyimler doğum ağrısını artırabilir. [[K7 s. 1607]] Eğitim sırasında doğum eylemiyle ilgili beklentiler ve kadının daha önce yaşadığı olumsuz deneyimler bu nedenle önem taşır. [[K7 s. 1607]] Bradley, Dick-Read, Lamaze ve LeBoyer yöntemlerinde ortak yaklaşım, kadını doğum süreci hakkında eğitmek ve olumlu koşullanmayı desteklemektir. [[K7 s. 1607]]</p>
@@ -152,6 +161,7 @@ ${kl18aSekil('pudendal','İskial spinanın altında bağ, iğne ve kılavuz')}
 <section class="wrap blk ders-sec" id="kl18a-baglanti"><h2>Bölümün ana kavramları doğum planını nasıl değiştirir?</h2>
 <p class="intro">Sürekli lomber epidural, ilk evreden doğuma kadar farklı gereksinimleri karşılayabildiği için en yaygın kullanılan ve en çok yönlü tekniktir. [[K7 s. 1601]]</p>
 ${kl18aSekil('secim','Klinik duruma göre nöroaksiyel seçeneği inceleyin','Lomber sagittal kesit ve blok–zaman eğrileri şematiktir; sezaryende epidural doz 5 mL’lik parçalarla verilir. [[K7 s. 1601–1602]]')}
+${kl18aSekil('kse_res','Kombine spinal–epidural (KSE) ve epidural kateter kesiti','Sol taraf omur gövdeleri (ön), sağ taraf cilt (arka); iğne içinden iğne tekniği gösterilmiştir. [[K7 s. 1601]]')}
 <ul><li><b><a href="#/dersler/klinik/18b">Doğum analjezisi</a>.</b> Epiduralde lokal anestezikle opioidin birlikte verilmesi, her birini tek başına kullanmaya göre ilaç gereksinimini belirgin azaltır. [[K7 s. 1600]] Seyreltik karışımla epidural analjezi operatif doğum oranını artırmaz, eylemin ilerlemesine etkisi azdır veya yoktur. [[K7 s. 1601]]</li>
 <li><b>Yerleşim ve hipotansiyon.</b> Aspirasyonda kan veya beyin omurilik sıvısı gelmemesi, epidural iğne ya da kateterin damar içinde veya intratekal olmasını dışlamaz. [[K7 s. 1601]] Rejyonal tekniklerde hipotansiyon sıktır, fetüsü korumak için intravenöz fenilefrin bolusları (40–120 mikrogram), ek oksijen, uterusun sola kaydırılması ve intravenöz sıvı bolusu kullanılabilir. [[K7 s. 1601]]</li>
 <li><b><a href="#/dersler/klinik/18c">Sezaryen anestezisi</a>.</b> Daha az hemodinamik dalgalanma, derlenmede analjezinin daha yavaş çözülmesi ve daha düşük maternal mortalite nedeniyle spinal veya epidural anestezi genel anesteziye tercih edilir. [[K7 s. 1601]] Spinalde düşük lokal anestezik dozu ciddi sistemik toksisite riskini önler. [[K7 s. 1601]] Epiduralde sistemik toksisite riski, eylemde seyreltik solüsyonu yavaş vererek, sezaryende ise toplam dozu 5 mL’lik parçalara bölerek azaltılır. [[K7 s. 1601–1602]]</li>

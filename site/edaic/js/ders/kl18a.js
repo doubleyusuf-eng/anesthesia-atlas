@@ -233,9 +233,36 @@
   });
 
   /* ---------- 6) Pudendal blok: GPT Image resmi ---------- */
-  VIZ.kl18a_pudendal = el => resim(el, 'pudendal', 'img/klinik/18a-pudendal.webp', 'Pudendal blok için transvajinal yaklaşım', [
-    [598,311,'İskial spina'], [278,322,'Sakrospinöz bağ'], [369,566,'İğne kılavuzu'], [506,412,'İğne']
-  ]);
+  VIZ.kl18a_pudendal = el => {
+    const bilgiler = KL18A_OKUMA.pudendal;
+    return SEKIL.cizim(el, {
+      baslik: 'Pudendal blok için transvajinal yaklaşım',
+      giris: bilgiler[0],
+      gorunumler: [
+        {
+          ad: 'Yakın plan (iskial spina ve bağ)', resim: 'img/klinik/18a-pudendal.webp', en: 1024, boy: 683,
+          noktalar: [
+            { x: 598, y: 311, ad: 'İskial spina', metin: bilgiler[1] },
+            { x: 278, y: 322, ad: 'Sakrospinöz bağ', metin: bilgiler[2] },
+            { x: 369, y: 566, ad: 'İğne kılavuzu', metin: bilgiler[3] },
+            { x: 506, y: 412, ad: 'İğne', metin: bilgiler[4] }
+          ]
+        },
+        {
+          ad: 'Pelvis ve vajina ilişkisi', resim: 'img/klinik/18a-pudendal-pelvis.webp', en: 1024, boy: 687,
+          noktalar: [
+            { x: 600, y: 336, ad: 'İskial spina', metin: 'Transvajinal yaklaşımda iğne her iki tarafta iskial spinanın altına yerleştirilir. [[K7 s. 1609]]' },
+            { x: 696, y: 295, ad: 'Sakrospinöz bağ', metin: 'İğne vajina mukozasını geçip sakrospinöz bağ boyunca 1–1,5 cm ilerletilir. [[K7 s. 1609]]' },
+            { x: 655, y: 398, ad: 'Pudendal sinir (S2–S4)', metin: 'Perinenin duyusunu pudendal sinirler (S2–S4) taşır; blok ikinci evrede perine anestezisi sağlar. [[K7 s. 1606]] [[K7 s. 1609]]' },
+            { x: 686, y: 412, ad: 'İnternal pudendal damarlar', metin: 'Enjeksiyon negatif iğne aspirasyonundan sonra yapılır; olası komplikasyonlar arasında intravasküler enjeksiyon vardır. [[K7 s. 1609]]' },
+            { x: 430, y: 414, ad: 'İğne kılavuzu (Iowa trompeti)', metin: 'Kılavuz enjeksiyon derinliğini sınırlar. [[K7 s. 1609]]' },
+            { x: 604, y: 366, ad: 'Kılavuzdan çıkan iğne ucu (1–1,5 cm)', metin: 'Kılavuz ucundan yalnız 1–1,5 cm çıkan iğneyle 10 mL %1 lidokain veya %2 kloroprokain verilebilir. [[K7 s. 1609]]' },
+            { x: 430, y: 290, ad: 'Vajina duvarı ve fetal baş', metin: 'Kılavuz fetüsü ve vajinayı iğneden korur. [[K7 s. 1609]]' }
+          ]
+        }
+      ]
+    });
+  };
 
   /* ---------- 7) Nöroaksiyel seçenekler: lomber sagittal kesit + blok–zaman eğrisi ---------- */
   const SEV = [{y0:36, y1:98}, {y0:114, y1:178}, {y0:194, y1:258}, {y0:274, y1:300}];
@@ -320,5 +347,35 @@
       return s;
     },
     metin:p => KL18A_OKUMA.secim[p.kip]
+  });
+
+  VIZ.kl18a_dermatom = el => SEKIL.cizim(el, {
+    baslik: 'Doğum evrelerine göre ağrı dermatomları (T10–S4)',
+    giris: 'Ön ve arka gövdede T10–L1 visseral doğum ağrısı ile S2–S4 perineal ağrı alanlarını inceleyin. [[K7 s. 1600]] [[K7 s. 1606]]',
+    gorunumler: [{
+      ad: 'Ön ve arka dermatom dağılımı', resim: 'img/klinik/18a-dermatom.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 264, y: 368, ad: 'T10 (göbek düzeyi)', metin: 'Aktif fazda uterustan kaynaklanan visseral ağrı T10–L1 dermatomlarına yayılır; T10 göbek düzeyidir. [[K7 s. 1600]] [[K7 s. 1606]]' },
+        { x: 204, y: 422, ad: 'T11–T12 alt karın (latent faz)', metin: 'Latent fazda kontraksiyonlar ve servikal açılma başlangıçta alt karında, başlıca T11–T12 alanında hissedilir. [[K7 s. 1606]]' },
+        { x: 262, y: 452, ad: 'L1 kasık', metin: 'İlerleyen ilk evrede ağrı alt abdominal bölgeden L1 dermatomuyla kasıklara ve üst kalçalara uzanır. [[K7 s. 1606]]' },
+        { x: 736, y: 404, ad: 'Lumbosakral bölge (yansıyan ağrı)', metin: 'Serviks açıldıkça ve kontraksiyonlar güçlendikçe ağrı arka lumbosakral bölgeye ve kalçalara yayılır. [[K7 s. 1606]]' },
+        { x: 785, y: 550, ad: 'Perine (S2–S4)', metin: 'Birinci evre sonundan itibaren pelvik gerilme ve perineal ağrı pudendal sinirlerle (S2–S4) taşınır; tam analjezi T10–S4 gerektirir. [[K7 s. 1606]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl18a_kse_res = el => SEKIL.cizim(el, {
+    baslik: 'Lomber kesitte kombine spinal–epidural (KSE) ve epidural kateter',
+    giris: 'Sarı bağı, epidural aralıkta duran Tuohy iğnesini, durayı geçen spinal iğne ucunu ve epidural kateteri inceleyin. [[K7 s. 1601]]',
+    gorunumler: [{
+      ad: 'Lomber sagittal kesit (L2–L5)', resim: 'img/klinik/18a-kse.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 512, y: 250, ad: 'Sarı bağ (ligamentum flavum)', metin: 'Sarı bağ lamina aralıklarında epidural aralığın arkasında uzanır; epidural iğne ve kateter bu aralığa yerleştirilir. [[K7 s. 1601]]' },
+        { x: 424, y: 200, ad: 'Epidural aralık ve kateter', metin: 'Sürekli lomber epidural analjezi doğumun birinci evresinde ağrıyı giderir; aynı kateter sonraki vajinal doğum ya da sezaryen için analjezi/anestezi sağlar. [[K7 s. 1601]]' },
+        { x: 600, y: 345, ad: 'Epidural (Tuohy) iğnesi', metin: 'Kombine spinal–epidural (KSE) analjezi/anestezi tekniğinde epidural iğne ve kateter spinal uygulamayla birleştirilir. [[K7 s. 1601]]' },
+        { x: 378, y: 338, ad: 'İğne ucu dura düzeyinde (KSE)', metin: 'KSE, erken evrede şiddetli ağrısı olanlara ve doğumdan hemen önce analjezi/anestezi alacaklara özellikle yarar sağlayabilir. [[K7 s. 1601]]' },
+        { x: 374, y: 262, ad: 'Dura mater', metin: 'Epidural iğne ya da kateterin istenmeden damar içine veya intratekal yerleşmesi, aspirasyonda kan ya da BOS gelmese bile olasıdır. [[K7 s. 1601]]' }
+      ]
+    }]
   });
 })();

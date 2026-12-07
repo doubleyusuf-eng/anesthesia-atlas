@@ -420,6 +420,36 @@
     roz.forEach((r, k) => { s += S.rozet(x + w / 2, yy + k * 30, r, { dolgu: k === 0 ? 'accent-soft' : 'paper', renk: k === 0 ? 'accent' : 'muted', w: Math.min(w - 8, r.length * (S.dar ? 8.6 : 7.4) + 18) }); });
     return s;
   }
+  VIZ.kl11c_fistul = (el) => SEKIL.cizim(el, {
+    baslik: 'Fistüllü hastada manşon ve damar yolu seçimi',
+    giris: 'Tansiyon manşonunun neden fistülsüz koldan ölçülmesi gerektiğini ve anatomiyi inceleyin. [[K7 s. 1284]]',
+    gorunumler: [{
+      ad: 'İki kol karşılaştırması', resim: 'img/klinik/11c-fistul-manson.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 724, y: 428, ad: 'Arteriyovenöz fistül (bilek)', metin: 'Fistüllü koldan manşonla basınç ölçülmez; tromboz riski vardır. [[K7 s. 1284]]' },
+        { x: 698, y: 312, ad: 'Genişlemiş yüzeyel ven', metin: 'Fistülün görünen venöz kısmıdır; bu kolda basınç manşonu kullanılmaz, çünkü tromboz riski vardır. [[K7 s. 1284]]' },
+        { x: 318, y: 151, ad: 'Manşon (fistülsüz kol)', metin: 'Basınç manşonu fistül bulunmayan kola yerleştirilir; fistüllü kolda manşonla ölçüm yapılmaz. [[K7 s. 1284]]' },
+        { x: 314, y: 474, ad: 'Periferik IV kanül', metin: 'Kontrolü güç hipertansiyonda sürekli invaziv veya noninvaziv basınç izlemi gerekebilir. [[K7 s. 1284]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl11c_girisim_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Sol renal artere perkütan stent yerleşimi',
+    giris: 'Kılavuz kateterin aorta içinden sol renal arter başlangıcına uzanışını ve stentin açtığı proksimal darlığı inceleyin. [[K7 s. 1290–1291]]',
+    gorunumler: [{
+      ad: 'Önden kesit', resim: 'img/klinik/11c-renal-stent.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 512, y: 200, ad: 'Abdominal aorta', metin: 'Renal arterler aortadan ayrılır; darlıkların yaklaşık üçte ikisi proksimal renal arterdeki aterom plağındandır. [[K7 s. 1289]]' },
+        { x: 496, y: 420, ad: 'Kılavuz kateter', metin: 'Renal arteriyografi kesin tanıyı koyar ve seçilmiş hastalarda aynı seansta perkütan girişim için yol açar. [[K7 s. 1290–1291]]' },
+        { x: 628, y: 286, ad: 'Balon', metin: 'Perkütan balon anjiyoplasti, kesin tanı konan aynı seansta stentle birlikte yapılabilir. [[K7 s. 1290]]' },
+        { x: 584, y: 256, ad: 'Stent (plak üstünde)', metin: 'İzole renal arter darlığında perkütan stent lokal anestezi ve bilinçli ya da derin sedasyonla yapılabilir; anjiyoplasti sonrası bir yılda yeniden darlık tahmini %15’in altındadır. [[K7 s. 1290–1291]]' },
+        { x: 825, y: 300, ad: 'Sol böbrek', metin: 'Revaskülarizasyondan sonra hastaların çoğunda hipertansiyon zamanla düzelir veya belirgin hafifler. [[K7 s. 1292]]' },
+        { x: 355, y: 336, ad: 'Sağ renal arter', metin: 'Açık cerrahide geniş hidrasyon, yeterli kalp debisi ve kan basıncı hem etkilenen hem sağlam böbreği korur. [[K7 s. 1292]]' }
+      ]
+    }]
+  });
+
   VIZ.kl11c_girisim = (el) => SEKIL.sahne(el, {
     baslik: 'Renal revaskülarizasyon seçenekleri ve izlem', vb: [640, 330], vbDar: [360, 560], hareket: true, sure: 6,
     secenek: { id: 'g', ad: 'Girişim', liste: [{ d: 'stent', ad: 'Perkütan stent' }, { d: 'aorto', ad: 'Aortorenal baypas' }, { d: 'splen', ad: 'Splenorenal baypas' }, { d: 'postop', ad: 'Ameliyat sonrası' }] },

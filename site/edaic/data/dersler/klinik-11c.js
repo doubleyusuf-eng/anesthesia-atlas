@@ -36,6 +36,10 @@ const KL11C_OKUMA = {
     'Hiperkalemide roküronyum 1 mg/kg, veküronyum 0,1 mg/kg ya da sisatraküryum 0,15 mg/kg düşünülebilir. [[K7 s. 1285]]',
     'Hiperkalemide diğer bir seçenek, kas gevşetici vermeden propofol ve lidokain ile indüksiyon ve entübasyondur. [[K7 s. 1285]]'
   ],
+  fistul: [
+    'Arteriyovenöz fistülü olan koldan manşonla kan basıncı ölçmeyin; bası fistülde tromboza yol açabilir. [[K7 s. 1284]]',
+    'Kontrolü güç hipertansiyonda sürekli invaziv veya noninvaziv basınç izlemi gerekebilir. [[K7 s. 1284]]'
+  ],
   ventilasyon: [
     'Spontan ventilasyon yetersiz kaldığında CO₂ giderek birikir ve solunumsal asidoz mevcut asidemiyi ağırlaştırabilir. [[K7 s. 1285]] Dolaşım ciddi biçimde baskılanabilir, serum potasyumu tehlikeli düzeylere çıkabilir. [[K7 s. 1285]]',
     'Solunumsal alkaloz hemoglobinin oksijen ayrışma eğrisini sola kaydırır. [[K7 s. 1285]] Önceden var olan hipokalsemi ağırlaşabilir ve serebral kan akımı azalabilir. [[K7 s. 1285]]'
@@ -70,14 +74,20 @@ const KL11C_OKUMA = {
     'Aortorenal baypasta safen ven, sentetik greft ya da hipogastrik arter segmenti kullanılır. [[K7 s. 1291]] Tekniğe göre aort kros klempi yönetimi güçleştirir; anastomoz sırasında etkilenen böbreğe topikal soğutma uygulanabilir. [[K7 s. 1292]]',
     'Sol renal artere splenik arterden baypas yapılabilir. [[K7 s. 1291]] Her açık girişimde büyük kan kaybı olasılığı nedeniyle geniş lümenli damar yolu ve sürekli intraarteriyel basınç izlemi kullanılır; heparinizasyon kanamayı artırır. [[K7 s. 1292]]',
     'Hastaların çoğunda hipertansiyon zamanla düzelir veya belirgin hafifler. [[K7 s. 1292]] Bununla birlikte erken postoperatif dönemde basınç oldukça değişken olabildiğinden yakın hemodinamik takip ameliyattan sonra da sürdürülür. [[K7 s. 1292]]'
+  ],
+  girisim_res: [
+    'Kesin tanı renal arteriyografiyle konur ve aynı seansta perkütan balon anjiyoplasti ile stent uygulanabilir. [[K7 s. 1290]]',
+    'İzole renal arter darlığında perkütan stent lokal anestezi ve bilinçli ya da derin sedasyonla yapılabilir. [[K7 s. 1291]]'
   ]
 };
 const KL11C_NOT = {
   entubasyon: 'Karar akışı K7 metninden çizilmiştir; bu bölümde kitap şekli yoktur. [[K7 s. 1284–1285]]',
+  fistul: 'İki kol görünümü şematiktir; sağda bilek AV fistülü, solda manşon ve IV kanül görünür (kanülün yeri kitapta anlatılmaz). [[K7 s. 1284]]',
   ventilasyon: 'Kapnogram ve panel eğrileri şematiktir; kitap bu etkiler için sayı vermez. [[K7 s. 1285]]',
   sivi: 'Klorür noktaları şematiktir; kitaptaki tek sayısal değer laktatlı Ringer’in 4 mEq/L potasyumudur. [[K7 s. 1286]]',
   rezerv: 'Klirens sınırları kitaptandır; nefron simgeleri normal 120 mL/dk’ya göre orantılıdır. [[K7 s. 1286]]',
   perfuzyon: 'Eğriler şematiktir; kitap sırayı anlatır, sayısal değer vermez. [[K7 s. 1288]]',
+  girisim_res: 'Ön görünüm şematiktir; sol renal arter başlangıcında kesit penceresiyle stent ve plak gösterilmiştir. [[K7 s. 1290–1291]]',
   girisim: 'Ön görünüm, şematik; hastanın solu görüntünün sağındadır. [[K7 s. 1291–1292]]'
 };
 const kl11cSekil = (ad, baslik) => `<div class="viz kl11c-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl11c_${ad}">${KL11C_OKUMA[ad].map(m => '<p>' + m + '</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${KL11C_NOT[ad] ? '<p class="viz-foot">' + KL11C_NOT[ad] + '</p>' : ''}</div>`;
@@ -95,6 +105,7 @@ ${kl11cSekil('entubasyon','Entübasyon planını potasyuma göre seçin')}
 <ul><li><b>Monitörizasyon.</b> Böbrek hastalığı ve yetmezliğinde perioperatif komplikasyon riski artar; izlemin kapsamını hastanın genel durumu ve planlanan ameliyat belirler. [[K7 s. 1284]]</li>
 <li><b>Manşonun yeri.</b> Arteriyovenöz fistülü olan koldan manşonla basınç ölçmeyin; bası fistülde tromboza yol açabilir. [[K7 s. 1284]] Kontrolü güç hipertansiyonda sürekli invaziv veya noninvaziv basınç izlemi gerekebilir. [[K7 s. 1284]] <a href="#/dersler/fizik/06b">Kan basıncını ölçme yöntemleri</a></li>
 <li><b>Hacim ve genel durum.</b> Düşkün ya da kritik hastada ve yakın zamanda hemodiyaliz görüp göreceli hipovolemisi süren hastada indüksiyon ajanının dozunu azaltın. [[K7 s. 1284–1285]]</li></ul>
+${kl11cSekil('fistul','Fistüllü hastada manşon ve damar yolu yerleşimi')}
 <div class="card"><h3>İndüksiyon ajanı ve hava yolu yanıtı</h3><p>Sık kullanılan seçenekler propofol 1–2 mg/kg ve etomidat 0,2–0,4 mg/kg’dır. [[K7 s. 1285]] Hava yolu girişimi ve entübasyona hipertansif yanıtı azaltmak için bir opioid, esmolol veya lidokain kullanılabilir. [[K7 s. 1285]]</p></div>
 </section>
 <section class="wrap blk ders-sec" id="kl11c-idame"><h2>İdame sırasında kalp debisi ve ventilasyon</h2>
@@ -149,6 +160,7 @@ ${kl11cSekil('darlik','Sol renal arterde plağın yeri ve etkilediği böbrek')}
 <p>Arteriyografi anatomik darlığı gösterir; bu darlığın böbrek üzerindeki işlevsel etkisi ayrı bir sorudur. [[K7 s. 1290]] Bu etkiyi araştırmak için her iki renal ven selektif olarak kateterize edilip her böbrekten gelen kanda plazma renin aktivitesi ölçülebilir. [[K7 s. 1290]] Anjiyoplasti sonrası bir yılda yeniden darlık oranı %15’in altında tahmin edilir; anjiyoplasti ve stente uygun olmayan hastalar cerrahiye yönlendirilir. [[K7 s. 1290]]</p></section>
 <section class="wrap blk ders-sec" id="kl11c-girisim"><h2>Revaskülarizasyonda anestezi planı</h2>
 <p class="intro">Girişimden önce ideal olarak arter basıncı iyi kontrol edilir; açık cerrahide anestezi tekniğini genellikle hastanın kardiyovasküler işlevi belirler. [[K7 s. 1290–1292]]</p>
+${kl11cSekil('girisim_res','Sol renal arterde perkütan stent yerleşimi')}
 ${kl11cSekil('girisim','Stent, açık cerrahi ve ameliyat sonrası izlem')}
 <h3>Bu hastada stente hemen geçilir mi?</h3>
 <p>Kitap, bu basınç değerini girişim kararı için sayısal bir eşik olarak kullanmaz; hastanın önce tıbbi tedavisinin düzenlenmesini ve arter basıncının olabildiğince iyi kontrol edilmesini ister. [[K7 s. 1290–1291]]</p>

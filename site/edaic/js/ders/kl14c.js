@@ -505,4 +505,52 @@
     }
     return s;
   }
+
+  VIZ.kl14c_adrenal_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Böbrek üstünde adrenal bezler ve korteks–medulla kesiti',
+    giris: 'Bezlerin böbrek üstündeki konumunu ve enine kesitte dış korteks ile iç medulla ayrımını inceleyin. [[K7 s. 1426–1427]]',
+    gorunumler: [{
+      ad: 'Ön anatomik görünüm ve kesit', resim: 'img/klinik/14c-adrenal.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 262, y: 318, ad: 'Sağ adrenal bez', metin: 'Sağ böbreğin üst kutbunda yer alan bez; korteks androjen, mineralokortikoit ve glukokortikoit, medulla katekolamin salgılar. [[K7 s. 1426]]' },
+        { x: 518, y: 294, ad: 'Sol adrenal bez', metin: 'Sol böbreğin üst kutbundaki bez; iki bezin de korteks ve medulla bölümleri vardır. [[K7 s. 1426]]' },
+        { x: 830, y: 418, ad: 'Adrenal korteks (kesit)', metin: 'Dış bölüm korteks: aldosteron (mineralokortikoit), kortizol (glukokortikoit) ve androjenleri salgılar; androjenlerin anestezi yönetimi açısından önemi hemen hiç yoktur. [[K7 s. 1426–1427]]' },
+        { x: 852, y: 468, ad: 'Adrenal medulla', metin: 'İç bölüm medulla: katekolamin salgılar, başlıca adrenalin, az miktarda noradrenalin ve dopamin. [[K7 s. 1426]]' },
+        { x: 878, y: 548, ad: 'Adrenal ven', metin: 'Bezden çıkan ven; feokromositomada tümörün venöz akımı bağlandıktan sonra asıl sorun hipotansiyondur. [[K7 s. 1432]]' },
+        { x: 566, y: 392, ad: 'Böbrek üst kutbu', metin: 'Bezler böbreklerin üst kutbunda yer alır; resimde böbrek yalnız konum için gösterilmiştir. [[K7 s. 1426]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl14c_obezite_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Morbid obezitede rampa pozisyonu ve derlenmede CPAP',
+    giris: 'Entübasyon rampasında kulak–sternal çentik hizalamasını ve ameliyat sonrası 45° oturur CPAP desteğini inceleyin. [[K7 s. 1435–1436]]',
+    gorunumler: [{
+      ad: 'İndüksiyon ve derlenme pozisyonları', resim: 'img/klinik/14c-rampa.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 220, y: 468, ad: 'Entübasyon rampası (kama yastıklar)', metin: 'Entübasyon rampası obez hastada çok yararlıdır; resimde kama yastıklarla baş-omuz yükseltilmiştir. [[K7 s. 1435]]' },
+        { x: 170, y: 384, ad: 'Kulak–sternal çentik hizası', metin: 'Resim, dış kulak yolu ile sternal çentiği aynı hizaya getiren rampa pozisyonunu şematik gösterir (kitapta açıklanmaz). [[K7 s. 1435]]' },
+        { x: 125, y: 490, ad: 'Videolaringoskop', metin: 'Entübasyon güç görünüyorsa videolaringoskopi ya da fiberoptik bronkoskopi kullanılır. [[K7 s. 1435]]' },
+        { x: 670, y: 400, ad: '45° yarı oturur pozisyon', metin: '45° modifiye oturur pozisyon ventilasyonu ve oksijenasyonu iyileştirir. [[K7 s. 1436]]' },
+        { x: 760, y: 185, ad: 'CPAP maskesi', metin: 'Postoperatif hipoksemi riski günlerce sürebilir; oksijen ya da CPAP rutin düşünülmelidir. OSA’lı hastada hava yolunu koruyana kadar CPAP düşünülür. [[K7 s. 1436]][[K7 s. 1434]]' },
+        { x: 412, y: 398, ad: 'Abdominal kitle', metin: 'Artmış abdominal kitle diyaframı sefalede iter ve akciğer hacimlerini restriktif hastalığa benzer biçimde azaltır. [[K7 s. 1433]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl14c_karsinoid_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Karsinoid kalp hastalığında sağ kalp kapak ve endokard tutulumu',
+    giris: 'Karsinoid sendromda sağ kalp kapak ve miyokartında oluşan plakları inceleyin. [[K7 s. 1437]]',
+    gorunumler: [{
+      ad: 'Sağ kalp ön kesiti', resim: 'img/klinik/14c-karsinoid-kalp.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 290, y: 470, ad: 'Sağ atriyum', metin: 'Karsinoid sendrom sağ kalp hastalığıyla ilişkilidir; resimde sağ atriyum açılmıştır. [[K7 s. 1437]]' },
+        { x: 340, y: 608, ad: 'Kalınlaşmış triküspit kapak', metin: 'Triküspit kapakta plak oluşumu ve bazen tümör yerleşmesi görülür. [[K7 s. 1437]]' },
+        { x: 545, y: 745, ad: 'Sağ ventrikül endokard plağı', metin: 'Kapak ve miyokartta plak oluşumu karsinoid sağ kalp hastalığının mekanizmasıdır. [[K7 s. 1437]]' },
+        { x: 490, y: 425, ad: 'Kalınlaşmış pulmoner kapak', metin: 'Pulmoner kapakta plak oluşumu ve bazen tümör yerleşmesi görülür. [[K7 s. 1437]]' },
+        { x: 600, y: 215, ad: 'Pulmoner arter', metin: 'Pulmoner kapağın ardındaki çıkış damarı; hastalık sağ kalple ilişkilidir. [[K7 s. 1437]]' },
+        { x: 290, y: 800, ad: 'Vena kava inferior', metin: 'Bağırsak dışı tümörler ve karaciğer metastazları portal dolaşımı atlar; ürünleri sistemik belirtilere yol açar. [[K7 s. 1437]]' }
+      ]
+    }]
+  });
 })();

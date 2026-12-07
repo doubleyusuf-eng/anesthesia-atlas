@@ -573,10 +573,10 @@
       resim: 'img/klinik/09b-hiperrefleksi.webp', en: 1024, boy: 683,
       noktalar: [
         { x: 286, y: 349, ad: "Yüksek torakal kesi", metin: "T6 üzerindeki kronik lezyonda cerrahi uyarı hiperrefleksiyi tetikleyebilir. [[K7 s. 1164]]" },
-        { x: 616, y: 476, ad: "Mesane kateteri", metin: "Mesane gibi lezyon altındaki iç organlardan gelen uyarılar refleksi başlatabilir. [[K7 s. 1163]]" },
+        { x: 616, y: 476, ad: "Mesane kateteri", metin: "Lezyon altındaki deri veya iç organ uyarısı yoğun otonom refleks başlatabilir (kateter, mesane uyarısını simgeler). [[K7 s. 1163]]" },
         { x: 885, y: 372, ad: "Lezyon altında soluk deri", metin: "Sempatik deşarj lezyon altında vazokonstriksiyona yol açar. [[K7 s. 1163]]" },
         { x: 183, y: 329, ad: "Lezyon üstünde kızarık deri", metin: "Basınç artışına barorefleks yanıt, lezyon üzerinde vazodilatasyona yol açar. [[K7 s. 1163]]" },
-        { x: 452, y: 385, ad: "Radyal arter kateteri", metin: "Arter kateteriyle basınç doğrudan ve sürekli izlenir. [[K7 s. 1163]]" }
+        { x: 452, y: 385, ad: "Radyal arter kateteri", metin: "Doğrudan arter basıncı izlemi yararlıdır (kitap bunu spinal şok için belirtir). [[K7 s. 1163]]" }
       ]
     }]
   });

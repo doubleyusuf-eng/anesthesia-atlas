@@ -65,6 +65,9 @@ const KL07B_OKUMA = {
     'Genel anestezi altında EEG’yi hem inhalasyon hem de intravenöz ajanlar değiştirebilir. [[K7 s. 1104]] Yine de klemp konmasıyla ortaya çıkan belirgin EEG değişiklikleri kolayca seçilebilir. [[K7 s. 1104]] Klemp konduğu anda belirginleşen iskemik değişiklik cerrah açısından bir müdahale fırsatıdır, şant kanın onarım süresince aynı hemisfere ulaşmasını sağlayabilir. [[K7 s. 1104]]',
     'Serebral satürasyon izlemi kullanılıyorsa klemp sonrasındaki değeri hastanın kendi başlangıç değeriyle karşılaştırın. [[K7 s. 1104]] Başlangıca göre %10–20 azalma şant yerleştirilmesini düşündürür. [[K7 s. 1104]] Burada dikkate alınan, hastanın klemp öncesindeki satürasyonundan ne kadar uzaklaşıldığıdır. [[K7 s. 1104]]'
   ],
+  klemp_res: [
+    'Uyanık sağ karotis endarterektomisinde yüzeyel servikal pleksus bloğu sahası, hasta uyanık ve yüzü açık, alında serebral satürasyon pedleri, karşı sol elde sıkma topu ve invaziv arter basıncı izlenir. [[K7 s. 1102–1105]]'
+  ],
   zaman: [
     'Sol taraftaki güçsüzlüğün derlenmede fark edilmesi tek başına bunun ameliyatta başladığını göstermez. [[K7 s. 1101]] Önceden sol tarafta kuvvet kaybı varsa şimdi gözlenen hemiparezi eski bir bulgu olabilir. [[K7 s. 1101]] Yeni olduğu anlaşılan güç kaybında en olası mekanizma arterden artere embolidir ve değerlendirme hemen başlamalıdır. [[K7 s. 1101–1105]]',
     'Darlık çok ileriyken etkilenen hemisfere akımın yeniden sağlanması, farklı bir klinik tabloya yol açabilir. [[K7 s. 1105]] Bu tabloda uyarıcı yakınma genellikle birkaç saat sonra başlayan baş ağrısıdır ve hemiparezi ağır olgularda görülür. [[K7 s. 1105]]'
@@ -145,6 +148,7 @@ ${kl07bSekil('yol','Uyarılmış yanıtın yolu ve volatil anesteziğin kayda et
 <section class="wrap blk ders-sec" id="kl07b-klemp"><h2>Karotis klempi sırasında aynı hemisfer yeterince kanlanıyor mu?</h2>
 <p class="intro">Klemp konduğunda ameliyat tarafındaki hemisferin yetersiz kanlandığını erken fark etmek, bozukluğu cerrahi sürerken düzeltme fırsatı verir. [[K7 s. 1102]]</p>
 ${kl07bSekil('klemp','Klempte Willis poligonu üzerinden kollateral akım ve izlem')}
+${kl07bSekil('klemp_res','Uyanık karotis endarterektomisi: rejyonal blok ve nörolojik izlem')}
 <p class="viz-foot">Serebral dolaşım şemasına dayanır. Göstergeler şematiktir; kitap güdük basıncı ile EEG ya da satürasyon arasında sayısal bir ilişki vermez. [[K7 s. 1102–1104]]</p>
 <h3>Ameliyat öncesinde karşılaştırma noktası oluşturun</h3>
 <p>Ateroskleroz sistemik bir hastalıktır ve karotis darlığına sıklıkla koroner veya periferik arter hastalığı eşlik eder. [[K7 s. 1101]] Kitap, kardiyak değerlendirmede Amerikan Kardiyoloji Koleji ve Amerikan Kalp Derneğinin hasta risk etkenlerine dayanan algoritmalarını temel alır. [[K7 s. 1101]] Ayrıntılı nörolojik muayenede özellikle motor işlevi kaydedin ki derlenmede fark edilen güçsüzlüğün yeni olup olmadığı anlaşılabilsin. [[K7 s. 1101]]</p>

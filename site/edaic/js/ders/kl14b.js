@@ -531,4 +531,34 @@
       ]
     }]
   });
+
+  VIZ.kl14b_boyun_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Tiroit cerrahisi anatomisi: paratiroitler, sinirler ve glottis',
+    giris: 'Tiroit arka yüzündeki paratiroit bezleri ile rekürren sinirleri ve direkt laringoskopide glottis görünümünü inceleyin. [[K7 s. 1418–1419]]',
+    gorunumler: [
+      {
+        ad: 'Tiroit arka yüzü ve sinirler', resim: 'img/klinik/14b-tiroit-arka.webp', en: 1024, boy: 1024,
+        noktalar: [
+          { x: 705, y: 590, ad: 'Sağ tiroit lobu', metin: 'Tiroidektomi, bu bezin çıkarıldığı ameliyattır; komplikasyonları sinir felci, yara hematomu ve hipoparatiroidizmdir. [[K7 s. 1418–1419]]' },
+          { x: 318, y: 590, ad: 'Sol tiroit lobu', metin: 'Tiroidektomi sonrası yara hematomu trakeaya bası yaparak hızla solunum yolunu tıkayabilir; sütürlerin hemen açılması gerekebilir. [[K7 s. 1419]]' },
+          { x: 360, y: 598, ad: 'Paratiroit bezi (üst)', metin: 'Dört paratiroit bezinin tümü istemeden çıkarılırsa hipoparatiroidizm gelişir. [[K7 s. 1419]]' },
+          { x: 655, y: 768, ad: 'Paratiroit bezi (alt)', metin: 'Dört bezin istemeden çıkarılması 12–72 saat içinde akut hipokalsemi yapar. [[K7 s. 1419]]' },
+          { x: 618, y: 550, ad: 'Rekürren laringeal sinir', metin: 'Rekürren laringeal sinir felci tek taraflıysa ses kısıklığı, iki taraflıysa afoni ve stridor yapar. [[K7 s. 1418–1419]]' },
+          { x: 765, y: 650, ad: 'Tiroit arteri', metin: 'Yara kanaması hematom yapıp trakeaya bası yapabilir; hematom hava yolu anatomisini bozup entübasyonu zorlaştırabilir. [[K7 s. 1419]]' },
+          { x: 512, y: 695, ad: 'Özofagus ve trakea', metin: 'Yara hematomu trakeayı sıkıştırıp hava yolunu tıkayabilir, özellikle trakeomalazide. Önce yara açılır, pıhtı boşaltılır, sonra yeniden entübasyon gereği değerlendirilir. [[K7 s. 1419]]' }
+        ]
+      },
+      {
+        ad: 'Direkt laringoskopide glottis', resim: 'img/klinik/14b-glottis.webp', en: 1024, boy: 1024,
+        noktalar: [
+          { x: 512, y: 175, ad: 'Epiglot', metin: 'Kord işlevi “derin ekstübasyon” sonrası laringoskopiyle değerlendirilebilir; nadiren gerekir. [[K7 s. 1419]]' },
+          { x: 575, y: 480, ad: 'Sağ gerçek vokal kord', metin: 'Tek taraflı rekürren sinir felci ses kısıklığı yapar; bir ya da iki kordun hareketsizliği yeniden entübasyon ve yara keşfi gerektirebilir. [[K7 s. 1418–1419]]' },
+          { x: 450, y: 480, ad: 'Sol gerçek vokal kord', metin: 'İki taraflı felç afoni ve stridor yapar. [[K7 s. 1418–1419]]' },
+          { x: 512, y: 560, ad: 'Glottis aralığı', metin: 'Bu resim normal, açık glottisi gösterir; kord hareketsizliği olan hastada görünüm değişir. [[K7 s. 1419]]' },
+          { x: 618, y: 760, ad: 'Aritenoit kıkırdaklar', metin: 'Kord hareketsizliği yeniden entübasyon ve yara keşfi gerektirebilir. [[K7 s. 1419]]' },
+          { x: 360, y: 455, ad: 'Ventriküler bant (yalancı kord)', metin: 'Yalancı kord, gerçek kordun yanındaki pembe kıvrımdır; kord işlevi bu görünümle laringoskopide değerlendirilir. [[K7 s. 1419]]' }
+        ]
+      }
+    ]
+  });
 })();

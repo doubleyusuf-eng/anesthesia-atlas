@@ -70,6 +70,7 @@ const KL11A_DALLAR = {
 <section class="wrap blk ders-sec" id="kl11a-risk"><h2>Akut böbrek hasarının nedenini aramak</h2>
 <p class="intro">Ameliyat sonrası serum kreatininindeki küçük artışlar bile morbidite ve mortalite artışıyla ilişkilidir. [[K7 s. 1259]]</p>
 ${sekil('neden','Klinik şüphe → hedef doku → örnek ve test','Bir şüphe seçin: şekil ilgili organı ya da nefron bölümünü ve istenecek örneği gösterir. [[K7 s. 1258]]')}
+${sekil('ustsistem','Üriner sistem anatomisi ve mesane içi basınç ölçümü','Koronal böbrek kesiti, üreterler ve abdominal kompartman şüphesinde mesane basıncı düzeneği. [[K7 s. 1258]]')}
 <p>Akut böbrek hasarı (ABH) hastaneye yatırılanların %5’ine kadarında, yoğun bakım hastalarının ise yaklaşık yarısında görülür. [[K7 s. 1257]] Genel cerrahi sonrası sıklık %1–5 veya daha yüksek olabilir, kardiyotorasik ve vasküler girişimlerde %30’a ulaşabilir. [[K7 s. 1257]]</p>
 ${liste([
 ['Ameliyat öncesi risk','Önceden böbrek hastalığı, hipertansiyon, diyabet, karaciğer hastalığı, multipl miyelom ve yaşın 55’in üzerinde olması riski artırır. [[K7 s. 1258]] Travma, ezilme yaralanması, sepsis, hipovolemi ve obstrüktif sarılık da değerlendirilir. [[K7 s. 1257–1258]]'],
@@ -91,6 +92,7 @@ ${liste([
 <section class="wrap blk ders-sec" id="kl11a-evre"><h2>Kreatinin değişimi ve idrar çıkışıyla evreleme</h2>
 <p class="intro">KDIGO, RIFLE ve AKIN sistemlerini birleştirir ve kreatinin değişimini belirli bir zaman aralığında değerlendirir. [[K7 s. 1259]]</p>
 ${sekil('evre','KDIGO evresi: kreatinin artışı ve oligürinin süresi','Kreatinin oranını, idrar çıkışını ve süresini değiştirin, iki ölçütten yüksek olan evreyi belirler. [[K7 s. 1262]]')}
+${sekil('idrarolcer','Saatlik idrar ölçümü ve kapalı drenaj sistemi','ABH evrelemesinde saatlik idrar çıkışının izlendiği kapalı ölçüm haznesi ve toplama sistemi. [[K7 s. 1262]]')}
 <p>KDIGO için kreatininin 48 saatte en az 0,3 mg/dL yükselmesi veya önceki 7 günde başlangıcın en az 1,5 katına çıktığının bilinmesi ya da varsayılması tanıyı destekler. [[K7 s. 1259–1262]] Tablo, KDIGO tanımı için mutlak artışı ≥26 µmol/L olarak da verir. [[K7 s. 1262]] AKIN tanımında hem mutlak artış (≥0,3 mg/dL, ≥26,4 µmol/L) hem de oransal artış (≥%50) için pencere 48 saattir. [[K7 s. 1262]]</p>
 ${liste([
 ['Evre I · RIFLE risk','RIFLE’de kreatinin başlangıcın 1,5–2 katına çıkar veya glomerüler filtrasyon hızı (GFR) >%25 düşer. [[K7 s. 1262]] AKIN için artış ≥26 µmol/L veya düzey başlangıcın 1,5–2 katıdır. [[K7 s. 1262]] KDIGO evre I ölçütü 48 saatte ≥26,5 µmol/L artış veya başlangıcın 1,5–1,9 katıdır. [[K7 s. 1262]] Üç sistemde de idrar çıkışının 6 saatten uzun süre <0,5 mL/kg/saat olması bu evreyi karşılar. [[K7 s. 1262]]'],

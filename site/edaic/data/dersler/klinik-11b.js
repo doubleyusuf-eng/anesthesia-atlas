@@ -80,10 +80,23 @@ const KL11B_DIPNOT = {
   diyaliz: 'İçi boş lifli diyalizör kesiti ve doku çizimleri şematiktir. Geçici bulgular tedaviyi izleyen saatlerde düzelir. [[K7 s. 1277]]',
   metabolik: 'Plazma potasyum göstergesi şematiktir; kitabın sayısal sınırı kreatinin klirensinin 5 mL/dk altına inmesidir. [[K7 s. 1278]]',
   organ: 'Alveol, interstisyum ve kapiller kesiti şematiktir. Anemi ve dolaşım: [[K7 s. 1279]] Akciğer: [[K7 s. 1280]]',
+  diyalizor: 'İçi boş lifli hemodiyalizörün anatomik kesiti şematiktir. [[K7 s. 1277]]',
+  fistul: 'Ön kolda arteriyovenöz fistül ve iki diyaliz hattı resmi şematiktir; kitap yalnız fistül açılması/revizyonunu ve fistül kolunda manşon yasağını belirtir. [[K7 s. 1281]] [[K7 s. 1284]]',
   inceleme: 'Solunum izi, EKG ve dört odacık eko görüntüsü şematiktir; neye bakılacağı: [[K7 s. 1280]] [[K7 s. 1282]]'
 };
+const KL11B_RESIM_OKUMA = {
+  diyalizor: [
+    ['Kan girişi', '', '', '', 'Diyalizör liflerine kan girişi. [[K7 s. 1277]]'],
+    ['İçi boş lifler', '', '', '', 'Membranla lökosit teması geçici nötropeniye yol açabilir. [[K7 s. 1277]]'],
+    ['Diyalizat bölmesi', '', '', '', 'Diyalizatın vazodilatör etkisi ve hızlı sıvı çekilmesi hipotansiyona katkıda bulunur. [[K7 s. 1277]]']
+  ],
+  fistul: [
+    ['Arteriyovenöz anastomoz', '', '', '', 'Fistül açılması veya revizyonu sıklıkla lokal ya da bölgesel anesteziyle yapılır. [[K7 s. 1281]]'],
+    ['Genişlemiş sefalik ven', '', '', '', 'Fistül kolunda tromboz riski nedeniyle manşonla kan basıncı ölçülmez. [[K7 s. 1284]]']
+  ]
+};
 const kl11bSekil = (id, baslik) => `<div class="viz kl11b-sekil"><div class="viz-head"><h3>${baslik}</h3></div>
-<div data-viz="kl11b_${id}">${(KL11B_DALLAR[id] || KL11B_VENLER.map(n => [n.ad, '', '', '', n.metin])).slice(0, id === 'metabolik' ? 1 : 9).map(([ad,,,,metin]) => `<p><b>${ad}</b> · ${metin}</p>`).join('')}</div>
+<div data-viz="kl11b_${id}">${(KL11B_DALLAR[id] || KL11B_RESIM_OKUMA[id] || KL11B_VENLER.map(n => [n.ad, '', '', '', n.metin])).slice(0, id === 'metabolik' ? 1 : 9).map(([ad,,,,metin]) => `<p><b>${ad}</b> · ${metin}</p>`).join('')}</div>
 <p class="viz-cap" aria-live="polite"></p>${KL11B_DIPNOT[id] ? `<p class="viz-foot">${KL11B_DIPNOT[id]}</p>` : ''}</div>`;
 SAYFALAR['dersler/klinik/11b'] = {
   grup: 'dersler', eyebrow: 'Klinik · Bölüm 11 · Ders 11b',
@@ -112,6 +125,7 @@ ${kl11bSekil('seyir','Oligürik ve nonoligürik seyirde idrar çıkışı ve GFR
 ${kl11bSekil('diyaliz','Diyaliz sırasında gelişen geçici bulguların mekanizması')}
 <p>Tedaviyle düzeltilmemiş sistemik bulgular genellikle GFR 25 mL/dk altına indiğinde belirginleşir. [[K7 s. 1275]] Kitap, GFR 10 mL/dk altında yaşamın sürdürülmesi için hemodiyaliz, hemofiltrasyon veya periton diyaliziyle renal replasman tedavisi (RRT) gerektiğini belirtir. [[K7 s. 1275]]</p>
 <p>Ağır KBH’nin yaygın etkileri genellikle RRT ile kontrol edilebilir ve nakil yapılmayan son dönem hastaların çoğu haftada üç kez tedavi alır. [[K7 s. 1277]] Hipotansiyon, nötropeni, hipoksemi ve dengesizlik sendromu gelişirse bunlar çoğu kez geçicidir ve tedaviyi izleyen saatlerde düzelir. [[K7 s. 1277]]</p>
+${kl11bSekil('diyalizor','Hemodiyalizör yapısı ve fizyolojik etkileri')}
 <h3>Replasman tedavisinin komplikasyonları</h3>
 <ul><li><b>Sinir sistemi ve dolaşım.</b> Dengesizlik sendromu, demans, damar içi hacim kaybı, hipotansiyon ve aritmi görülebilir. [[K7 s. 1277]]</li>
 <li><b>Akciğer ve karın.</b> Hipoksemi ve asit gelişebilir. [[K7 s. 1277]]</li>
@@ -164,6 +178,7 @@ ${kl11bSekil('erisim','Geçici hemodiyaliz kateteri için üç ven')}
 <section class="wrap blk ders-sec" id="kl11b-inceleme"><h2>Ameliyat öncesi hazırlık</h2>
 <p>KBH’de sık bir başvuru, lokal veya bölgesel anestezi altında arteriyovenöz diyaliz fistülü açılması ya da revizyonudur. [[K7 s. 1281]] Diyaliz genellikle ameliyat günü veya önceki gün yapılır, ancak her girişim ve anestezi tekniği öncesinde düzeltilebilir üremik bulgular ele alınmalıdır. [[K7 s. 1281–1282]]</p>
 ${kl11bSekil('inceleme','Klinik soruya göre incelemenin gösterdiği')}
+${kl11bSekil('fistul','Diyaliz fistülü ve kanülasyon hatları')}
 <p><b>Hacim durumu.</b> Öykü ve muayenede kalp ve solunum işlevini, sıvı yükünü ve hipovolemiyi birlikte değerlendir. [[K7 s. 1282]] Diyalizde aşırı sıvı çekilmesi hipovolemiye yol açabilir ve hastalar diyalizden hemen sonra sıklıkla göreceli hipovolemiktir. [[K7 s. 1280]] [[K7 s. 1282]]</p>
 <p>Güncel ağırlığı önceki diyalizlerin öncesinde ve sonrasında ölçülen ağırlıklarla karşılaştırmak yararlı olabilir. [[K7 s. 1282]] Hacim yükünden kuşkulanıldığında eldeki hemodinamik veriler ve akciğer grafisi klinik değerlendirmeyi destekleyebilir. [[K7 s. 1282]]</p>
 <p><b>Kan ve biyokimya.</b> Ameliyat öncesi eritrosit transfüzyonu genellikle klinik duruma göre yalnız ağır anemide yapılır. [[K7 s. 1282]] Özellikle nöroaksiyel anestezi düşünülüyorsa kanama zamanı ve koagülasyon incelemeleri veya tromboelastogram yararlı olabilir. [[K7 s. 1282]]</p>

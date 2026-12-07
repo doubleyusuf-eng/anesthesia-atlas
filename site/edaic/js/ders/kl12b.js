@@ -504,4 +504,20 @@
       sep: KL12B_DALLAR.vaka[2][3]
     })[p.y]
   });
+
+  VIZ.kl12b_nakil_res = el => SEKIL.cizim(el, {
+    baslik: 'Böbrek nakli yerleşimi ve damar anastomozları',
+    giris: 'Greft böbreğin iliak fossadaki yerini, damar bağlantılarını ve doğal böbreklerle ilişkisini inceleyin. [[K7 s. 1324–1325]]',
+    gorunumler: [{
+      ad: 'Ön pelvis görünümü', resim: 'img/klinik/12b-nakil.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 343, y: 309, ad: 'Greft böbrek', metin: 'Nakledilen böbrek iliak fossaya retroperitoneal olarak yerleştirilir. [[K7 s. 1324]]' },
+        { x: 450, y: 314, ad: 'Renal arter–iliak arter anastomozu', metin: 'Renal damarlar iliak damarlara anastomoze edilir; iliak damarların geçici klemplenmesinden önce heparin verilir. [[K7 s. 1324]]' },
+        { x: 430, y: 322, ad: 'Renal ven–iliak ven anastomozu', metin: 'Renal damarlar iliak damarlara anastomoze edilir; damar klempi açıldıktan sonra koruma sıvısındaki potasyum hiperkalemiye yol açabilir. [[K7 s. 1324–1325]]' },
+        { x: 425, y: 440, ad: 'Greft üreteri → mesane', metin: 'Üreter mesaneye anastomoze edilir; arter anastomozundan sonra gelen bol idrar akımı genellikle iyi greft işlevini gösterir. [[K7 s. 1324–1325]]' },
+        { x: 625, y: 110, ad: 'Doğal böbrekler', metin: 'Resimde alıcının kendi böbrekleri yukarıda gösterilir; greft ise iliak fossaya konur. Başarısız greftin nefrektomisi dirençli hipertansiyon veya kronik enfeksiyonda yapılabilir. [[K7 s. 1324]]' },
+        { x: 274, y: 266, ad: 'İliak fossa', metin: 'Donör böbrek iliak fossada retroperitoneal olarak yerleştirilir. [[K7 s. 1324]]' }
+      ]
+    }]
+  });
 })();

@@ -372,4 +372,44 @@
       metin: p => D.derlenme[+p.d][3]
     });
   };
+
+  VIZ.kl10a_timus = el => SEKIL.cizim(el, {
+    baslik: 'Ön mediasten ve timus anatomisi (timektomi alanı)',
+    giris: 'İki loblu timusu, komşu büyük damarları ve perikart yanındaki frenik sinirleri tanıyın. [[K7 s. 1180, 1185, 1188]]',
+    gorunumler: [{
+      ad: 'Ön mediasten',
+      resim: 'img/klinik/10a-timus.webp',
+      en: 1024, boy: 687,
+      noktalar: [
+        { x: 428, y: 392, ad: 'Timus sağ lob', metin: 'Myastenia gravis hastalarının %10–15’inde timoma gelişir, ~%70’inde timusta lenfoid foliküler hiperplazi bulunur. [[K7 s. 1180]]' },
+        { x: 545, y: 405, ad: 'Timus sol lob', metin: 'Tümör olmasa bile 55 yaşından genç hastaların %85’e varan bölümünde timektomi sonrası iyileşme görülebilir, yarar yıllar gecikebilir. [[K7 s. 1185]]' },
+        { x: 610, y: 168, ad: 'Sol brakiyosefalik ven', metin: 'Timusun üstünde eğik seyreden büyük ven (anatomik yer işareti). Timus ameliyatı: myasteni hastalarında timektomi, tümör olmasa da düşünülebilir. [[K7 s. 1185]]' },
+        { x: 418, y: 270, ad: 'Superior vena kava', metin: 'Hastanın sağında timus lobunun yanında inen büyük ven (anatomik yer işareti). Timektomi sonrası ventilasyon gereksinimini öngörenler için kaburga kıkırdağı noktasına bakın. [[K7 s. 1188]]' },
+        { x: 610, y: 268, ad: 'Aort kavsi', metin: 'Timusun arkasında yer alan büyük arter (anatomik yer işareti); kitapta ayrıca ele alınmaz. [[K7 s. 1180]]' },
+        { x: 486, y: 585, ad: 'Perikard', metin: 'Timus alt bölümde perikard üzerinde uzanır (anatomik yer işareti); timus, myasteni ile ilişkili organdır. [[K7 s. 1180]]' },
+        { x: 690, y: 470, ad: 'Frenik sinir', metin: 'Perikard yanında inen sinir, diyaframı innerve eder (anatomik yer işareti). Ameliyat sonrası solunum yetmezliği riski: hastalık >6 yıl, eşlik eden akciğer hastalığı. [[K7 s. 1188]]' },
+        { x: 300, y: 196, ad: 'Kosta kıkırdağı kesik kenarı', metin: 'Timektomi sonrası ventilasyon gereksinimini >6 yıl hastalık, eşlik eden akciğer hastalığı, −20 cmH₂O PİB, <4 mL/kg VK ve >750 mg/gün piridostigmin öngörür. [[K7 s. 1188]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl10a_solunum_res = el => SEKIL.cizim(el, {
+    baslik: 'Solunum pompasının anatomik halkaları ve aspirasyon riski',
+    giris: 'Üst hava yolu, özofagus, diyafram ve sağ ana bronş ilişkisiyle solunum yetmezliği ve aspirasyon riskini inceleyin. [[K7 s. 1182–1183]]',
+    gorunumler: [{
+      ad: 'Solunum pompası',
+      resim: 'img/klinik/10a-solunum-pompasi.webp',
+      en: 1024, boy: 1527,
+      noktalar: [
+        { x: 500, y: 120, ad: 'Farinks', metin: 'Bulbar ve farinks kası güçsüzlüğü üst hava yolu tıkanması ve obstrüktif uyku apnesine zemin hazırlar. [[K7 s. 1182–1183]]' },
+        { x: 500, y: 215, ad: 'Larinks', metin: 'Larinks zayıflığı konuşmayı, öksürüğü ve hava yolu korumasını bozar. [[K7 s. 1182]]' },
+        { x: 552, y: 375, ad: 'Özofagus', metin: 'Disfaji ve sekresyon temizleme güçlüğü pulmoner aspirasyon riskini artırır. [[K7 s. 1182–1183]]' },
+        { x: 500, y: 405, ad: 'Trakea', metin: 'Hava yolu açıklığı ve gerekirse erken entübasyon/ventilasyon desteğiyle gaz değişimi korunur. [[K7 s. 1183]]' },
+        { x: 245, y: 695, ad: 'Kaburga ve interkostal kaslar', metin: 'Göğüs duvarı kası zayıflığı ve azalmış kompliyans öksürüğü ve vital kapasiteyi düşürür. [[K7 s. 1182–1183]]' },
+        { x: 675, y: 1085, ad: 'Diyafram', metin: 'Ana inspiratuvar kasın güçsüzleşmesi hipoventilasyona ve hiperkapnik solunum yetmezliğine yol açar. [[K7 s. 1183]]' },
+        { x: 265, y: 955, ad: 'Akciğer tabanı', metin: 'Zayıf öksürük ve sığ solunum bazal atelektazi ile pnömoniye eğilimi artırır. [[K7 s. 1178, 1183]]' },
+        { x: 445, y: 690, ad: 'Sağ ana bronş', metin: 'Yutma güçlüğü ve sekresyon temizleme güçlüğü pulmoner aspirasyona yol açabilir; aspirasyonun sağ bronşa yönelmesi anatomik bilgidir, kitapta yazmaz. [[K7 s. 1182]]' }
+      ]
+    }]
+  });
 })();

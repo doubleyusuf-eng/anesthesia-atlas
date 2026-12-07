@@ -159,6 +159,7 @@
     '30 sn sonra KAH <60 ise entübasyon ve 3:1 kompresyon (90 bası + 30 soluk/dk); KAH >80 olunca durdurulur.',
     'KAH <60 sürerse epinefrin 0,01–0,03 mg/kg IV; ETT <1 kg 2,5, 1–2 kg 3, >2 kg 3,5 mm.'
   ])}
+  ${sekil('kl18e_nrp_res', 'Yenidoğan endotrakeal entübasyonu ve göğüs basısı teknikleri', 'Görünüm 1’de omuz altı rulo ve düz Miller bleyd ile entübasyon, Görünüm 2’de iki başparmak ve iki parmakla göğüs basısı gösterilmiştir. [[K7 s. 1660–1663]]')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18e-ilac">
@@ -256,6 +257,7 @@
     'Elektif ameliyat doğumdan 6 hafta sonraya; açık apendektomide spinal, laparoskopide genel anestezi; supinde sola uterus deplasmanı.',
     '≥24 haftada ameliyat öncesi ve derlenmede Doppler FKH + tokodinamometre; düzenli kasılmada ritodrin, MgSO4 ya da indometazin.'
   ])}
+  ${sekil('kl18e_lud_res', '24 haftalık gebede sola uterus deplasmanı ve Doppler–toko izlemi', 'Sağ kalça altındaki takozla sola kaydırma, göbek düzeyinde fundus ve karında tokodinamometre ile Doppler FKH probları. [[K7 s. 1666–1667]]')}
 </section>
 
 <section class="wrap blk ders-sec" id="kl18e-p1">

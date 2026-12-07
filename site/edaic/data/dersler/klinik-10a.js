@@ -64,7 +64,7 @@ const KL10A_PLAK = [
   {x:644,y:421,ad:'Nikotinik asetilkolin reseptörü',metin:'Otoantikorlar postsinaptik reseptörleri yıkabilir veya işlevsiz bırakabilir. [[K7 s. 1180]]'},
   {x:251,y:567,ad:'Son plak zarı',metin:'Reseptör kaybına ek olarak kompleman aracılı hasar postsinaptik zarı etkiler. [[K7 s. 1180]]'}
 ];
-const kl10aViz = (id,ad,foot) => `<div class="viz"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="kl10a_${id}">${(id === 'plak' ? KL10A_PLAK.map(n=>n.metin) : KL10A_DALLAR[id].map(d=>d[3])).map(m=>'<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${foot ? '<p class="viz-foot">'+foot+'</p>' : ''}</div>`;
+const kl10aViz = (id,ad,foot) => `<div class="viz"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="kl10a_${id}">${(id === 'plak' ? KL10A_PLAK.map(n=>n.metin) : (KL10A_DALLAR[id] || []).map(d=>d[3])).map(m=>'<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${foot ? '<p class="viz-foot">'+foot+'</p>' : ''}</div>`;
 const kl10aListe = satirlar => '<dl class="kl10a-liste">'+satirlar.map(([ad,metin])=>'<div><dt>'+ad+'</dt><dd>'+metin+'</dd></div>').join('')+'</dl>';
 SAYFALAR['dersler/klinik/10a'] = {
   grup:'dersler', eyebrow:'Klinik · Bölüm 10 · Ders 10a', baslik:'Myastenia gravis: patofizyoloji, ilaç etkileşimleri ve anestezi yönetimi',
@@ -101,6 +101,7 @@ ${kl10aListe([
 <section class="wrap blk ders-sec" id="kl10a-solunum"><h2>Solunum bozulduğunda hangi işlev aksıyor?</h2>
 <p class="intro">Nedeni açıklanamayan akut solunum yetmezliğinde kalıtsal veya edinsel nöromüsküler hastalık düşünülür. [[K7 s. 1178]]</p>
 ${kl10aViz('solunum','Solunum pompasının hangi halkası bozuldu?','Önden şematik görünüm; hacim izi şematiktir. Solunum komplikasyonları ve tedavileri (Tablo 29–4). [[K7 s. 1182–1183]]')}
+${kl10aViz('solunum_res','Solunum pompasının anatomik halkaları ve aspirasyon riski')}
 <p>Kasın kendisi, onu uyaran sinir veya nöromüsküler kavşak hastalanabilir. [[K7 s. 1177]] Bu hastalar tanı, komplikasyon tedavisi veya başka girişimler için ameliyathanede ya da ameliyathane dışında görülebilir. [[K7 s. 1177]] Acilde, serviste veya yoğun bakımda başvuru nedeni hızla ilerleyen, yaşamı tehdit eden solunum bozukluğu olabilir. [[K7 s. 1177–1178]]</p>
 <p>Genel düşkünlük, solunum kası zayıflığı ve blokör duyarlılığı ameliyat sonrası ventilasyon yetmezliği, aspirasyon ve pnömoniye zemin hazırlar. [[K7 s. 1178]] Yürüme güçlüğü ve düşmeler derlenmeyi geciktirebilir, kardiyak tutulum kardiyomiyopati veya ritim bozukluğuyla ortaya çıkabilir. [[K7 s. 1178]]</p>
 <h3>Akut nöromüsküler solunum yetmezliğinde ayırıcı tanı</h3>
@@ -151,6 +152,7 @@ ${kl10aListe([
 <section class="wrap blk ders-sec" id="kl10a-derlenme"><h2>Ventilasyon planı, ilaçların yeniden başlanması ve gebelik</h2>
 <p class="intro">Timektomiden sonra ventilasyon gereksinimini öngörmek için ameliyat öncesi kas gücü ölçümleri kadar hastalık süresi ve ilaç dozu da önemlidir. [[K7 s. 1188]]</p>
 ${kl10aViz('derlenme','Timektomi eşikleri, gebelik ve yenidoğan zaman çizelgesi','Gösterge eşikleri kitaptandır (ibre −20 cmH₂O örneğini gösterir); güçsüzlük eğrisi şematiktir. [[K7 s. 1188]]')}
+${kl10aViz('timus','Ön mediasten ve timus anatomisi (timektomi alanı)')}
 <h3>Timektomi sonrası ventilasyon gereksinimini öngören bulgular</h3>
 ${kl10aListe([
 ['Öykü','Hastalık süresinin 6 yıldan uzun olması ve eşlik eden akciğer hastalığı ayrı ayrı öngördürücü bulgulardır. [[K7 s. 1188]]'],

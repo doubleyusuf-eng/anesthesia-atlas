@@ -562,4 +562,36 @@
     },
     metin: (p) => EKT_AJAN[p.e].metin
   });
+
+  VIZ.kl09c_ekt_duzen = (el) => SEKIL.cizim(el, {
+    baslik: 'EKT hazırlığı ve izole kol turnikesi tekniği',
+    giris: 'Bilateral elektrot yerleşimini, mıknatıs/EKT ünitesi hazırlığını ve süksinilkolin öncesi turnikeyle izole edilen kolu inceleyin. [[K7 s. 1171–1174]]',
+    gorunumler: [
+      {
+        ad: 'Hasta ve ünite düzeni',
+        resim: 'img/klinik/09c-ekt-duzen.webp',
+        en: 1024, boy: 687,
+        noktalar: [
+          { x: 835, y: 158, ad: 'Bilateral uyarı elektrotları', metin: 'Elektrik uyarısı bir ya da iki serebral hemisfere verilir; elektrotlar bilateral konduğunda ilerleyici bellek kaybı daha sık görülür. [[K7 s. 1171]]' },
+          { x: 785, y: 112, ad: 'Ham EEG elektrotları', metin: 'Nöbet etkinliği bazen işlenmemiş (ham) EEG ile izlenir. [[K7 s. 1173]]' },
+          { x: 565, y: 245, ad: 'Turnikeli sağ kol', metin: 'Süksinilkolin enjeksiyonundan önce bir kolun çevresinde turnike şişirilir (resimde manşon); NMB o kola girmez ve kolda konvülsif motor aktivite izlenebilir. [[K7 s. 1173]]' },
+          { x: 895, y: 275, ad: 'Maske ve kendiliğinden şişen balon', metin: 'Spontan solunum dönene kadar balon veya halka sistemle kontrollü maske ventilasyonu sürdürülür. [[K7 s. 1173]]' },
+          { x: 582, y: 452, ad: 'İV yol', metin: 'Kısa etkili indüksiyon için genellikle metoheksital (0,5–1 mg/kg) ve kas gevşetici süksinilkolin (0,25–0,5 mg/kg) verilir. [[K7 s. 1173]]' },
+          { x: 672, y: 245, ad: 'EKG ve nabız oksimetresi', metin: 'İzlem, diğer genel anesteziklerdekine benzer olmalıdır. [[K7 s. 1173]]' },
+          { x: 486, y: 115, ad: 'EKT uyarı cihazı', metin: 'Amaç 30–60 saniye süren terapötik jeneralize nöbet oluşturmaktır. [[K7 s. 1171]]' },
+          { x: 448, y: 185, ad: 'Mıknatıs (kalp pili için)', metin: 'Kalp pili taşıyan hastada gerektiğinde pili sabit moda geçirebilmek için mıknatıs hazır tutulur. [[K7 s. 1174]]' }
+        ]
+      },
+      {
+        ad: 'İzole kol bulgusu',
+        resim: 'img/klinik/09c-izole-kol.webp',
+        en: 1024, boy: 687,
+        noktalar: [
+          { x: 315, y: 275, ad: 'Şişirilmiş turnike', metin: 'Süksinilkolin öncesinde bir kolun çevresinde şişirilen turnike, NMB’nin o kola girmesini önler. [[K7 s. 1173]]' },
+          { x: 845, y: 382, ad: 'Kasılan önkol ve el', metin: 'Turnikeli kolda NMB’ye karşın konvülsif motor aktivite gözlenir. [[K7 s. 1173]]' },
+          { x: 745, y: 145, ad: 'Gevşek karşı kol (NMB etkili)', metin: 'Turnikesiz kollarda NMB kas gevşemesi sağlar; böylece nöbete bağlı kas-iskelet yaralanmaları önlenir. [[K7 s. 1172–1173]]' }
+        ]
+      }
+    ]
+  });
 })();

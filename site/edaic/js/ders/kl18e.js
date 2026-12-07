@@ -712,4 +712,47 @@
       }
     ]
   });
+
+  VIZ.kl18e_nrp_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Yenidoğan resüsitasyonunda endotrakeal entübasyon ve göğüs basısı',
+    giris: 'Omuz altı rulo, düz Miller bleyd tutuşu ile hiyoid basısını ve iki farklı göğüs basısı tekniğini inceleyin. [[K7 s. 1660–1663]]',
+    gorunumler: [
+      {
+        ad: 'Yenidoğan entübasyonu (Miller bleyd)', resim: 'img/klinik/18e-entubasyon.webp', en: 1024, boy: 687,
+        noktalar: [
+          { x: 562, y: 318, ad: 'Düz Miller bleyd', metin: 'Yenidoğan entübasyonunda Miller 00, 0 veya 1 bleyd kullanılır; düz bleyd (Miller 0 ya da 1) genellikle en iyi görüntüyü verir. [[K7 s. 1660–1661]]' },
+          { x: 576, y: 175, ad: 'Laringoskop sapı (başparmak ve işaret)', metin: 'Laringoskop sapı başparmak ve işaret parmağıyla tutulur; baş nötral pozisyondadır. [[K7 s. 1661]]' },
+          { x: 468, y: 354, ad: 'Çeneyi destekleyen parmaklar', metin: 'Çene, sapı tutan elin kalan parmaklarıyla desteklenir. [[K7 s. 1661]]' },
+          { x: 532, y: 380, ad: 'Hiyoid üstüne bastıran serçe parmak', metin: 'Serçe parmakla hiyoid kemik üzerine bası yapmak larinksi görüş alanına getirir. [[K7 s. 1661]]' },
+          { x: 500, y: 536, ad: 'Omuz altı rulo (≈2,5 cm)', metin: 'Boyun aşırı fleksiyon ya da ekstansiyonda hava yolunu tıkayabilir; omuz altına yaklaşık 1 inç (≈2,5 cm) yüksekliğinde havlu baş pozisyonunu korumaya yardım eder. [[K7 s. 1660]]' },
+          { x: 688, y: 274, ad: 'Kafsız endotrakeal tüp', metin: 'ETT çapı kiloya göre seçilir: 2,5 / 3 / 3,5 mm (<1 / 1–2 / >2 kg); doğru boyutta 20 cm H₂O basınçta küçük sızıntı olur. Derinlik (dudakta) 6 cm + kilo (kg); yerleşim kapnografiyle doğrulanır. [[K7 s. 1660–1661]]' }
+        ]
+      },
+      {
+        ad: 'Göğüs basısı teknikleri (3:1)', resim: 'img/klinik/18e-kompresyon.webp', en: 1024, boy: 687,
+        noktalar: [
+          { x: 242, y: 318, ad: 'İki başparmak (meme başı çizgisi altı)', metin: 'İki başparmak (göğsü çevreleyen eller) tekniği genellikle tercih edilir; çünkü daha yüksek en yüksek sistolik ve koroner perfüzyon basıncı oluşturur. Başparmaklar meme başlarını birleştiren çizginin hemen altına konur. [[K7 s. 1662]]' },
+          { x: 162, y: 344, ad: 'Göğsü çevreleyen parmaklar', metin: 'Kalan parmaklar göğsü sarar; hız 120/dk, derinlik ön-arka çapın yaklaşık 1/3’ü (≈1 cm) ve nabız hissedilecek kadardır; 3:1 oranda dakikada 90 bası + 30 soluk verilir. [[K7 s. 1662–1663]]' },
+          { x: 242, y: 278, ad: 'Meme başı çizgisi', metin: 'Başparmaklar iki meme başını birleştiren çizginin hemen altına yerleştirilir. [[K7 s. 1662]]' },
+          { x: 760, y: 318, ad: 'İki parmak tekniği (sternum alt 1/3)', metin: 'Alternatif teknikte iki parmak sternum alt üçte birine, göğse dik konur; yaklaşık 1 cm bastırılır, hız 120/dk. [[K7 s. 1662–1663]]' },
+          { x: 630, y: 325, ad: 'Sırtı destekleyen el', metin: 'İki parmak tekniğinde diğer el yenidoğanı tutar (sırtı destekler). [[K7 s. 1663]]' }
+        ]
+      }
+    ]
+  });
+
+  VIZ.kl18e_lud_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Gebede non-obstetrik cerrahide sola uterus deplasmanı ve fetal izlem',
+    giris: '24 haftalık gebede sağ kalça altındaki takozu, fundus üzerindeki tokodinamometreyi ve Doppler FKH probunu inceleyin. [[K7 s. 1666–1667]]',
+    gorunumler: [{
+      ad: 'Ameliyat masasında sola eğim ve izlem', resim: 'img/klinik/18e-gebe-lud.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 312, y: 348, ad: 'Sağ kalça altındaki takoz (LUD)', metin: 'Supinde gebe sola uterus deplasmanıyla izlenir; resimde bu, sağ kalça altına konan takozla sağlanmıştır. [[K7 s. 1666]]' },
+        { x: 512, y: 164, ad: 'Fundustaki tokodinamometre', metin: '24 hafta ve üstünde uterus aktivitesi ameliyattan hemen önce ve derlenmede tokodinamometreyle izlenir; düzenli, organize aktivitede erken tokoliz uygulanır. [[K7 s. 1667]]' },
+        { x: 512, y: 234, ad: 'Doppler FKH probu', metin: '24 hafta ve üstünde fetal kalp hızı ameliyattan hemen önce ve derlenmede Doppler ile izlenir. [[K7 s. 1667]]' },
+        { x: 468, y: 198, ad: 'Göbek düzeyindeki fundus (24 hafta)', metin: 'Resimde 24 haftalık gebe gösterilir; izlem eşiği 24 hafta ve üstüdür (ikinci trimesterin sonunda, 20–24 hf sonrası, gebeliğin başlıca fizyolojik değişiklikleri oluşmuştur). [[K7 s. 1666–1667]]' },
+        { x: 684, y: 184, ad: 'Kan basıncı manşonu', metin: 'Standart monitörlere (EKG, kan basıncı) ek olarak FKH ve uterus aktivitesi izlenir; maternal hipotansiyon ve hipoksi fetüse zarar verdiğinden önlenir. [[K7 s. 1667, 1665]]' }
+      ]
+    }]
+  });
 })();

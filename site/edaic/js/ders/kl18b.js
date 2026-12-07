@@ -565,4 +565,39 @@
       return 'Epidural iğne çekilir. Kateter kullanmadan önce dikkatle aspire edilir ve ilaç yavaş, küçük dozlarla titre edilir: dural delik epidural ilacın intratekal aralığa geçişini artırabilir [[K7 s. 1623]].';
     }
   });
+
+  VIZ.kl18b_kse_set = (el) => SEKIL.cizim(el, {
+    baslik: 'İğne içinden iğne KSE seti ve çok delikli yay uçlu kateter',
+    giris: '17G Tuohy epidural iğnesi, içinden çıkan ince kalem uçlu 25G spinal iğne ve çok delikli kateterin parçalarını inceleyin. [[K7 s. 1616]] [[K7 s. 1622–1623]]',
+    gorunumler: [{
+      ad: 'KSE seti teknik görünümü', resim: 'img/klinik/18b-kse-igne.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 480, y: 290, ad: 'Tuohy gövdesi (17G)', metin: 'İğne içinden iğne tekniğinde epidural iğne önce epidural aralığa yerleştirilir; uzun spinal iğne bunun içinden geçirilir. [[K7 s. 1622–1623]]' },
+        { x: 246, y: 250, ad: 'Huber eğimli uç (kraniyale açık)', metin: 'Spinal iğne Tuohy’nin ucundan çıkarak subaraknoid aralığa ilerler; sonra kateter aynı epidural iğneden geçirilir. [[K7 s. 1622–1623]]' },
+        { x: 840, y: 290, ad: 'Tuohy ve koaksiyel spinal iğne göbeği', metin: 'İntratekal enjeksiyon ve spinal iğnenin çekilmesinden sonra kateter yerleştirilir, epidural iğne geri çekilir. [[K7 s. 1623]]' },
+        { x: 150, y: 296, ad: 'İnce spinal iğne gövdesi (24–27G)', metin: 'KSE ve DPE’de PDPH sıklığını en aza indirmek için 24–27G kalem uçlu iğne kullanılır; ≤25G iğnede kateterin dural delikten ilerleme riski ihmal edilebilir. [[K7 s. 1622–1623]]' },
+        { x: 734, y: 130, ad: 'Kalem uç ve yan delik (büyütme)', metin: 'Kalem uçlu (Whitacre, Sprotte, Gertie Marx) iğne PDPH sıklığını azaltmak için seçilir. [[K7 s. 1622]]' },
+        { x: 264, y: 409, ad: 'Çok delikli kateter yan delikleri', metin: 'Çok delikli kateter tek taraflı bloğu ve yanlış negatif aspirasyonu azaltır; epidural aralıkta 4–6 cm ilerletmek yeterli duyu düzeyi için en uygunudur (tek delikli: 3–5 cm). [[K7 s. 1616]]' },
+        { x: 104, y: 444, ad: 'Yay / spiral uç', metin: 'Spiral ya da yaylı uç, özellikle stile kullanılmadığında parestezi sıklığını ve şiddetini azaltır; spiral telli kateterler bükülmeye çok dirençlidir. [[K7 s. 1616]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl18b_lor = (el) => SEKIL.cizim(el, {
+    baslik: 'Direnç kaybı (LOR) tekniğinde tek elle sürekli ve iki elle aralıklı ilerletme',
+    giris: 'Oturur fleksiyondaki hastada sürekli serum basıncıyla tek iğne ilerletmeyi (sol) ve Weiss kanatlı iki elle tekniği (sağ) inceleyin. [[K7 s. 1613–1615]]',
+    gorunumler: [{
+      ad: 'İki LOR tekniği karşılaştırması', resim: 'img/klinik/18b-lor-teknik.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 232, y: 403, ad: 'L3–4 orta hat giriş yeri', metin: 'Çoğu hekim orta hat yaklaşımını savunur, azınlık paramedian yolu seçer; kateteri L3–4 ya da L4–5 aralığına yerleştirmek T10–S5 blok için genellikle en uygundur. [[K7 s. 1614]]' },
+        { x: 176, y: 316, ad: 'Sırta dayanan sol el', metin: 'Çoğu anestezist epidural iğneyi, hastanın sırtına dayalı sol elle ilerletir (Şekil 41–1A). [[K7 s. 1614–1615]]' },
+        { x: 202, y: 402, ad: 'Tuohy iğne göbeği', metin: 'Epidural iğne sol elle ilerletilir; epidural aralığın ortalama derinliği obstetrik hastada cilden yaklaşık 6 cm’dir. [[K7 s. 1614]]' },
+        { x: 165, y: 398, ad: 'Serum + hava kabarcıklı cam LOR enjektörü', metin: 'Steril serumla dolu cam enjektöre sıkıştırılabilir bir hava kabarcığı eklenir; piston oynatılarak serbestçe hareket ettiği, cidara yapışmadığı doğrulanır. [[K7 s. 1614–1615]]' },
+        { x: 122, y: 400, ad: 'Sürekli basılan piston', metin: 'Sürekli basınç tekniğinde iğne ilerletilirken cam enjektörün pistonuna kesintisiz basınç uygulanır. [[K7 s. 1614–1615]]' },
+        { x: 736, y: 384, ad: 'Weiss kanatları (sağ panel)', metin: 'İki elle aralıklı teknikte Weiss iğnesinin kanatlarından tutularak iğne her seferinde birkaç mm (2–3 mm) ilerletilir; ilerlerken dokunsal geri bildirimle direnç sürekli değerlendirilir. [[K7 s. 1614–1615]]' },
+        { x: 644, y: 402, ad: 'Hava dolu LOR enjektörü', metin: 'İlerletmeler arasında hava dolu enjektörün pistonuna aralıklı basılarak uç direnci sınanır. Hava kullanılırsa miktar sınırlanır: >2–3 mL hava yamalı ya da tek taraflı analjezi ve baş ağrısıyla ilişkilidir. [[K7 s. 1614–1615]]' },
+        { x: 830, y: 215, ad: 'Oturur pozisyon / fleksiyon', metin: 'Oturur pozisyon orta hattı ve omurgayı belirlemeyi çoğu kez kolaylaştırır, özellikle obezlerde; ikinci evrede sakral yayılımı artırabilir. [[K7 s. 1613]]' }
+      ]
+    }]
+  });
 })();

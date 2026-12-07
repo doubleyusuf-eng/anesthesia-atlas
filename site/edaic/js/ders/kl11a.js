@@ -410,4 +410,45 @@
         { x: 788, y: 338, ad: 'Serbest eritrosit', metin: 'Taş, tümör, enfeksiyon, koagülopati veya kateter travmasına bağlı kanamada serbest eritrosit görülebilir. [[K7 s. 1268]]' }
       ] }]
   });
+
+  VIZ.kl11a_ustsistem = el => SEKIL.cizim(el, {
+    baslik: 'Üriner sistem anatomisi ve mesane içi basınç ölçümü',
+    giris: 'Koronal böbrek kesitini, üreterleri ve abdominal kompartman sendromunda kullanılan mesane içi basınç hattını tanıyın. [[K7 s. 1258]]',
+    gorunumler: [{
+      ad: 'Üriner sistem ve kateter',
+      resim: 'img/klinik/11a-uriner-sistem.webp',
+      en: 1024, boy: 687,
+      noktalar: [
+        { x: 332, y: 168, ad: 'Böbrek korteksi', metin: 'Böbrek işlev bozukluğunun nedenlerinden biri glomerüler işlev bozukluğudur. [[K7 s. 1259]]' },
+        { x: 342, y: 215, ad: 'Medüller piramit', metin: 'Nedenlerden bir diğeri tübüler işlev bozukluğudur; tübüler hasar belirteçleri Şekil 31–3’te toplanır. [[K7 s. 1259, 1264]]' },
+        { x: 382, y: 235, ad: 'Renal pelvis', metin: 'Üriner yol obstrüksiyonu, böbrek işlev bozukluğunun üçüncü nedenidir. [[K7 s. 1259]]' },
+        { x: 575, y: 205, ad: 'Renal arter', metin: 'Kalp ve büyük aort rekonstrüksiyonu cerrahisinde böbrek yetmezliği sık görülür; renal kan akımının korunması önemlidir. [[K7 s. 1257]]' },
+        { x: 588, y: 360, ad: 'Üreter', metin: 'Üreter ve alt yolun tıkanması üriner yol obstrüksiyonudur; tübüler akımı azaltır. [[K7 s. 1259]]' },
+        { x: 512, y: 505, ad: 'Mesane', metin: 'Üriner yol obstrüksiyonu açısından değerlendirilir. [[K7 s. 1259]]' },
+        { x: 512, y: 545, ad: 'Foley kateter', metin: 'Saatlik idrar çıkışı, KDIGO evrelemesinin kreatininle birlikte kullanılan ikinci ölçütüdür. [[K7 s. 1262]]' },
+        { x: 788, y: 345, ad: 'Basınç dönüştürücü', metin: 'Mesane içi basınç ölçümü, ABH ayırıcı tanı incelemeleri arasında (Şekil 31–1) yer alır. [[K7 s. 1258]]' },
+        { x: 530, y: 145, ad: 'Abdominal aort', metin: 'Büyük aort rekonstrüksiyonu, ameliyat sonrası böbrek yetmezliği sıklığı yüksek girişimlerdendir. [[K7 s. 1257]]' },
+        { x: 472, y: 145, ad: 'Vena kava inferior', metin: 'Aort ile birlikte böbreğe giden ve dönen kan akımının ana yoludur; renal kan akımının korunması önemlidir. [[K7 s. 1257]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl11a_idrarolcer = el => SEKIL.cizim(el, {
+    baslik: 'Saatlik idrar ölçümü ve kapalı drenaj sistemi',
+    giris: 'KDIGO, RIFLE ve AKIN evrelemesinde saatlik mL/kg/saat hesabının yapıldığı kapalı ölçüm sistemini inceleyin. [[K7 s. 1262]]',
+    gorunumler: [{
+      ad: 'Saatlik idrar ölçer',
+      resim: 'img/klinik/11a-idrar-olcer.webp',
+      en: 1024, boy: 1527,
+      noktalar: [
+        { x: 265, y: 305, ad: 'Kateter hortumu', metin: 'İdrarı ölçüm sistemine taşır; saatlik idrar çıkışı KDIGO, RIFLE ve AKIN’da evreleme ölçütüdür. [[K7 s. 1262]]' },
+        { x: 245, y: 405, ad: 'Örnek alma portu', metin: 'İdrar örneği (sediment, idrar elektrolitleri) incelemeleri ABH ayırıcı tanısında yer alır. [[K7 s. 1258]]' },
+        { x: 468, y: 515, ad: 'Damla odacığı', metin: 'İdrar ölçüm haznesine buradan iner; saatlik hacim hastanın kilosuna bölünerek mL/kg/saat bulunur. [[K7 s. 1262]]' },
+        { x: 565, y: 540, ad: 'Saatlik ölçüm haznesi', metin: '6 saatten uzun <0,5 mL/kg/saat evre I, >12 saat evre II, ≥24 saat <0,3 mL/kg/saat veya 12 saat anüri evre III ölçütüdür. [[K7 s. 1262]]' },
+        { x: 568, y: 745, ad: 'Boşaltma valfi', metin: 'Saatlik okuma kaydedildikten sonra hazne bu valften torbaya boşaltılır; evreleme saatlik değerlere dayanır. [[K7 s. 1262]]' },
+        { x: 568, y: 1050, ad: 'Toplama torbası', metin: 'Boşaltılan idrarı toplar; evreleme için gereken 6, 12 ve 24 saatlik süreler saatlik kayıtlardan izlenir. [[K7 s. 1262]]' },
+        { x: 695, y: 155, ad: 'Yatak askısı', metin: 'Sistem yatak kenarından asılır; idrar çıkışı saat saat izlenir. [[K7 s. 1262]]' }
+      ]
+    }]
+  });
 })();

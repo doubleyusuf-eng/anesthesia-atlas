@@ -552,4 +552,49 @@
       return 'Dirençli kanamada internal iliak (hipogastrik) arterlerin erken ligasyonu ya da radyolojik embolizasyonu uterus kan akımını keser, kaybı azaltır ve histerektomiden kaçındırabilir; nadiren acil laparotomi ve histerektomi gerekir [[K7 s. 1650]].';
     }
   });
+
+  VIZ.kl18d_kanama_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Antepartum kanama nedenleri: previa, dekolman ve rüptür',
+    giris: 'Üçüncü trimester uterus kesitlerinde plasentanın yeri, retroplasental hematom ve eski skar yırtığındaki karın içi pıhtıyı inceleyin. [[K7 s. 1638–1640]]',
+    gorunumler: [{
+      ad: 'Üçlü sagittal karşılaştırma', resim: 'img/klinik/18d-plasenta.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 154, y: 495, ad: 'Previa plasentası / iç os', metin: 'Plasenta alt uterus segmentine yerleşerek iç servikal osu örter; genellikle ağrısız vajinal kanama yapar, kanama çoğu kez kendiliğinden durur ama her an şiddetli hemoraji gelişebilir. [[K7 s. 1639]]' },
+        { x: 618, y: 224, ad: 'Retroplasental hematom', metin: 'Abrupsiyoda normal yerleşimli plasenta erken ayrılır; kanama uterus içinde gizli kalıp kan kaybının az tahmin edilmesine yol açabilir; ağrılı kanama, palpasyonda hassasiyet ve ağır olguda DİK görülebilir. [[K7 s. 1639]]' },
+        { x: 738, y: 378, ad: 'Skar yırtığı (uterus rüptürü)', metin: 'Rüptürün nedenlerinden biri önceki (çoğunlukla klasik) sezaryen skarının açılmasıdır; açık kanama, fetal distres, uterus tonus kaybı veya karına gizli kanamayla hipotansiyon verebilir. [[K7 s. 1640]]' },
+        { x: 712, y: 330, ad: 'Karın içi pıhtı', metin: 'Rüptürde kanama karın içinde gizli kalabilir ve hipotansiyonla seyreder; hacim resüsitasyonu ve acil laparotomi gerekir. [[K7 s. 1640]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl18d_distosi_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Umbilikal kord prolapsusunda diz–göğüs pozisyonu ve elle yukarı itme',
+    giris: 'Kord basısını azaltmak için uygulanan diz–göğüs pozisyonunu ve gelen kısmın vajinal muayene ile yukarı itilmesini inceleyin. [[K7 s. 1635–1636]]',
+    gorunumler: [{
+      ad: 'Diz–göğüs ve pelvik kesit', resim: 'img/klinik/18d-diz-gogus.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 715, y: 300, ad: 'Diz–göğüs pozisyonu (kalça en yüksekte)', metin: 'Tedavi hemen dik Trendelenburg veya diz–göğüs pozisyonudur. [[K7 s. 1636]]' },
+        { x: 668, y: 328, ad: 'Elle yukarı itilen gelen kısım', metin: 'Gelen fetal kısım, genel anestezi altında acil sezaryen yapılana dek elle pelvis içine doğru geri itilir. [[K7 s. 1636]]' },
+        { x: 560, y: 382, ad: 'Prolabe umbilikal kord', metin: 'Kord basısı hızla fetal asfiksiye yol açar; ani fetal bradikardi veya derin deselerasyonlarla şüphelenilir, muayeneyle doğrulanır. [[K7 s. 1635]]' },
+        { x: 630, y: 384, ad: 'Simfizis pubis', metin: 'Resimde pelvisin ön kemik sınırı; kesit yönünü gösterir (kitapta ayrıca anlatılmaz).' },
+        { x: 596, y: 226, ad: 'Sakrum', metin: 'Resimde pelvisin arka kemik sınırı; kesit yönünü gösterir (kitapta ayrıca anlatılmaz).' }
+      ]
+    }]
+  });
+
+  VIZ.kl18d_pph_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Postpartum kanamada pelvik damar anatomisi ve internal iliak ligasyonu',
+    giris: 'Aort bifurkasyonundan iliak dallara uzanan akışı ve hipogastrik arter ligasyon noktasını inceleyin. [[K7 s. 1650]]',
+    gorunumler: [{
+      ad: 'Pelvis arter anatomisi', resim: 'img/klinik/18d-iliak.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 516, y: 298, ad: 'Aort bifurkasyonu', metin: 'Resimde abdominal aorta iki ana iliak artere ayrılır; pelvik kanamada ligasyon bu damarların dallarında yapılır (anatomi kitapta anlatılmaz). [[K7 s. 1650]]' },
+        { x: 616, y: 392, ad: 'Ana iliak arter', metin: 'Resimde eksternal ve internal (hipogastrik) iliak dallara ayrılır; kitap ligasyon/embolizasyonu internal iliak arterlerde tarif eder. [[K7 s. 1650]]' },
+        { x: 652, y: 540, ad: 'İnternal iliak (hipogastrik) arter ve ligatür', metin: 'Dirençli postpartum kanamada erken internal iliak arter ligasyonu veya embolizasyonu uterus kan akımını azaltarak histerektomiden koruyabilir. [[K7 s. 1650]]' },
+        { x: 726, y: 615, ad: 'Eksternal iliak arter', metin: 'Resimde ligatür internal dala konmuştur, eksternal dal açık kalır; kitap yalnız internal iliak arterlerin bağlanmasını söyler. [[K7 s. 1650]]' },
+        { x: 590, y: 550, ad: 'Uterin arter', metin: 'Resimde internal iliak daldan uterus duvarına uzanan damar; ligasyon uterus kan akımını azaltmayı amaçlar. [[K7 s. 1650]]' },
+        { x: 500, y: 455, ad: 'Postpartum uterus', metin: 'Uterus atonisi postpartum kanamanın nedenidir; önce oksitosin, metilergonovin ve PGF2α verilir, dirençli olguda iliak ligasyon düşünülür. [[K7 s. 1650]]' }
+      ]
+    }]
+  });
 })();

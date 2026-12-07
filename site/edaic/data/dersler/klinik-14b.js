@@ -66,6 +66,7 @@ ${kl14bSekil('firtina','Tedavide hedef ve ilaç sırası')}
 <section class="wrap blk ders-sec" id="kl14b-boyun"><h2>Tiroidektomiden sonra ses değişikliği ve hava yolu basısı</h2>
 <p class="intro">Ameliyat sonrası hava yolu tıkanıklığında rekürren laringeal sinir felci ile trakeaya bası yapan yara hematomu farklı müdahaleler gerektirebilir. [[K7 s. 1418–1419]]</p>
 ${kl14bSekil('boyun','Glottis, trakea basısı ve paratiroitler')}
+${kl14bSekil('boyun_res','Tiroit arka yüzü, sinirler ve direkt laringoskopide glottis')}
 <p>Boyun eksplorasyonundan sonra akılda tutulacak bir diğer nadir komplikasyon pnömotorakstır. [[K7 s. 1419]] Paratiroidektomiden sonraki önemli cerrahi komplikasyonlar da subtotal tiroidektomidekilere benzer. [[K7 s. 1424]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl14b-hipo"><h2>Hipotiroidide cerrahi kararından derlenmeye</h2>

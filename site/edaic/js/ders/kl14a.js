@@ -459,4 +459,33 @@
       {ad:'Sonuç ekranı',x:512,y:275,metin:'Yeni cihazlar örnek tam kan olsa bile hesapladıkları plazma glukozunu gösterir. [[K7 s. 1407]]'}
     ]}]
   });
+
+  VIZ.kl14a_yol_res = el => SEKIL.cizim(el, {
+    baslik: 'İnsülin ve dekstroz için ayrılmış infüzyon hattı',
+    giris: 'Şırınga pompası ve dekstroz hattının ayrılmış damar yolunda birleşmesini inceleyin. [[K7 s. 1413]]',
+    gorunumler: [{
+      ad: 'Ayrılmış damar yolu düzeni', resim: 'img/klinik/14a-insulin-hat.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 205, y: 375, ad: 'Şırınga pompası (regüler insülin 1 ünite/mL)', metin: 'Regüler insülin izotonik saline 1 ünite/mL eklenir; başlangıç hızı 0,1 ünite/kg/saat veya daha düşüktür. [[K7 s. 1413]]' },
+        { x: 660, y: 300, ad: 'Dekstroz torbası ve pompası (D5W)', metin: 'Dekstroz infüzyonu insülinle aynı ayrılmış hattan verilir; hasta hipoglisemik olursa (<100 mg/dL) ek dekstroz uygulanabilir. [[K7 s. 1413]]' },
+        { x: 636, y: 463, ad: 'Y-bağlantı', metin: 'İnsülin ve dekstroz infüzyonları tek ayrılmış hatta birleşir; böylece diğer ameliyat sıvıları ve ilaçları istemsiz hız değişikliği yapmaz. [[K7 s. 1413]]' },
+        { x: 655, y: 542, ad: 'Ayrılmış damar yolu kanülü', metin: 'Dekstroz ve insülin infüzyonları için ayrılmış damar yolu, diğer sıvı ve ilaçların neden olacağı istemsiz hız değişikliklerini önler. [[K7 s. 1413]]' },
+        { x: 918, y: 350, ad: 'Ayrı idame hattı', metin: 'Diğer ameliyat sıvıları ve ilaçlar bu hattan ayrı verilir; insülin potasyumu hücre içine kaydırdığından idame sıvısının her litresine örneğin 20 mEq KCl eklenmesi yararlı olabilir. [[K7 s. 1413–1414]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl14a_risk_res = el => SEKIL.cizim(el, {
+    baslik: 'Diyabetlide sınırlı boyun ekstansiyonu ve hava yolu muayenesi',
+    giris: 'Uzun süreli tip 1 diyabette eklem sertliğinin entübasyonu nasıl güçleştirdiğini inceleyin. [[K7 s. 1404]] [[K7 s. 1411]]',
+    gorunumler: [{
+      ad: 'Yan boyun ve çene profili', resim: 'img/klinik/14a-hava-yolu.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 503, y: 435, ad: 'Temporomandibular eklem', metin: 'Kronik hiperglisemi doku proteinlerinin glikozilasyonuna ve eklem hareketinin azalmasına yol açar; temporomandibular eklem hareketi ameliyat öncesi değerlendirilir. [[K7 s. 1411]]' },
+        { x: 535, y: 515, ad: 'Baş–boyun bileşkesi', metin: 'Glikozilasyonla eklem hareketi azaldığından boynun hareketliliği, yani baş–boyun bileşkesindeki eklemlerin hareketi, ameliyat öncesi değerlendirilir. [[K7 s. 1411]]' },
+        { x: 508, y: 575, ad: 'Servikal omurga', metin: 'Servikal omurga hareketliliği ameliyat öncesi değerlendirilir; tip 1 diyabetlilerde zor entübasyon %30’a varan sıklıkta bildirilmiştir. [[K7 s. 1404]]' },
+        { x: 292, y: 416, ad: 'Kısıtlı ağız açıklığı', metin: 'Çene eklemi ve boyun hareketinin önceden değerlendirilmesi beklenmeyen zor entübasyon olasılığını azaltmayı amaçlar. [[K7 s. 1404]] [[K7 s. 1411]]' }
+      ]
+    }]
+  });
 })();
