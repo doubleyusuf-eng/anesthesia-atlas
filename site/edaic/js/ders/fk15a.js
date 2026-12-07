@@ -7,38 +7,59 @@
   const secim = (ad, adlar) => ({ id: 'secili', ad, liste: adlar.map(ad => ({ d: ad, ad })) });
   const ortala = { a: 'middle', c: 'b' };
 
-  // Kısa enine çizgiler eş fazdaki dalga cephelerini gösterir.
-  function dalga(S, bas, son, aralik, faz, renk) {
-    const dx = son[0] - bas[0], dy = son[1] - bas[1];
-    const boy = Math.hypot(dx, dy), ux = dx / boy, uy = dy / boy;
-    let svg = S.cizgi([bas, son], { renk, w: 11, soluk: true }) +
-      S.ok([bas, son], { renk, w: 2.4 });
-    for (let d = faz * aralik; d < boy; d += aralik) {
-      if (d < 5 || d > boy - 5) continue;
-      const x = bas[0] + d * ux, y = bas[1] + d * uy;
-      svg += S.cizgi([ [x - 5 * uy, y + 5 * ux], [x + 5 * uy, y - 5 * ux] ], { renk, w: 2 });
+  // Cepheler iki ortamda aynı frekanstadır. Sınırda faz süreklidir.
+  function dalga(S, merkez, yon, gelen, aralik, faz, renk, kirp) {
+    const ux = Math.sin(yon * rad), uy = -Math.cos(yon * rad);
+    const boy = 100, yariEn = 13 * Math.abs(uy);
+    const nokta = (d, h) => [merkez[0] + d * ux - h * uy, merkez[1] + d * uy + h * ux];
+    const yonIsareti = gelen ? -1 : 1;
+    const uzak = boy * yonIsareti, yakin = -boy * yonIsareti;
+    let svg = S.cizgi([nokta(yakin,-yariEn), nokta(uzak,-yariEn), nokta(uzak,yariEn),
+      nokta(yakin,yariEn)], {renk:'none',dolgu:renk,soluk:true});
+    for (let k = -Math.ceil(boy/aralik); k <= Math.ceil(boy/aralik); k++) {
+      const mesafe = ((faz % 1) + k) * aralik;
+      if (Math.abs(mesafe) > boy) continue;
+      svg += S.cizgi([nokta(mesafe,-yariEn),nokta(mesafe,yariEn)],{renk,w:1.6});
     }
-    return svg;
+    const bas = gelen ? nokta(uzak,0) : merkez;
+    const son = gelen ? merkez : nokta(uzak,0);
+    return '<g clip-path="url(#' + kirp + ')">' + svg + S.ok([bas,son],{renk,w:2.4}) + '</g>';
   }
 
   function isinlar(S, t, gelis, cikis, yansir, camdan) {
-    const x = S.w / 2, y = 148, boy = 107;
+    const x = S.w / 2, y = 142, sag = S.w - 8;
     const nokta = (a, r) => [x + r * Math.sin(a * rad), y - r * Math.cos(a * rad)];
+    const yay = (a, b, r) => Array.from({length:41}, (_, i) => nokta(a + (b-a)*i/40,r));
+    const id = camdan ? 'fk15a-esik-' : 'fk15a-snell-';
     const gelen = camdan ? 180 + gelis : -gelis;
     const giden = camdan && !yansir ? cikis : 180 - cikis;
-    const merkez = [x, y], sag = S.w - 8;
-    const yay = (a, b, r, renk) => S.cizgi(Array.from({ length: 25 }, (_, i) =>
-      nokta(a + (b - a) * i / 24, r)), { renk, w: 2 });
-    const faz = t * 0.9, girisAraligi = camdan ? 15 : 22.5;
-    return S.cizgi([ [8,y], [sag,y], [sag,274], [8,274], [8,y] ],
-      { dolgu:'basic-soft', renk:'basic', w:1 }) +
-      S.t(16, 39, 'Hava · n ≈ 1', {c:'b'}) + S.t(16, 265, 'Cam · n ≈ 1,5', {c:'b'}) +
-      S.cizgi([ [x,32], [x,261] ], { renk:'muted', kesik:true, w:1.5 }) +
-      S.t(x, 22, 'Normal', {a:'middle', c:'m'}) +
-      yay(camdan ? 180 : 0, gelen, 37, 'accent') +
-      yay(camdan && !yansir ? 0 : 180, giden, 49, 'clin') +
-      dalga(S, nokta(gelen,boy), merkez, girisAraligi, (faz + boy / girisAraligi) % 1, 'accent') +
-      dalga(S, merkez, nokta(giden,boy), camdan && !yansir ? 22.5 : 15, faz % 1, 'clin');
+    const merkez = [x,y];
+    let svg = '<defs><clipPath id="'+id+'hava"><rect x="8" y="34" width="'+(sag-8)+'" height="'+(y-34)+'"/></clipPath>' +
+      '<clipPath id="'+id+'cam"><rect x="8" y="'+y+'" width="'+(sag-8)+'" height="107"/></clipPath></defs>' +
+      S.kutu(8,y,sag-8,108,{r:0,dolgu:'basic-soft',renk:'line'}) +
+      S.t(12,23,'Hava · n ≈ 1',{c:'b'}) + S.t(12,273,'Cam · n ≈ 1,5',{c:'b'});
+    if (camdan) {
+      // İki kritik doğrultu arasında kalan cam içi gelişler havaya geçebilir.
+      svg += S.cizgi([merkez,...yay(180-kritik,180+kritik,98),merkez],
+        {dolgu:'ok-soft',renk:'none'});
+      for (const a of [180-kritik,180+kritik]) {
+        svg += S.cizgi([merkez,nokta(a,98)],{renk:'ok',kesik:true,w:1.2});
+      }
+    }
+    svg += S.cizgi([ [8,y],[sag,y] ],{renk:'basic',w:2}) +
+      S.cizgi([ [x,32],[x,246] ],{renk:'muted',kesik:true,w:1.2}) +
+      S.t(x,23,'Normal',{a:'middle',c:'m'});
+    svg += dalga(S,merkez,gelen+180,true,camdan?15:22.5,t,'accent',id+(camdan?'cam':'hava'));
+    if (camdan && !yansir && cikis === 90) {
+      const son = nokta(90,105);
+      svg += S.ok([merkez,son],{renk:'clin',w:3}) + S.akis([merkez,son],t,{renk:'clin',n:3,r:3});
+    } else {
+      svg += dalga(S,merkez,giden,false,camdan&&!yansir?22.5:15,t,'clin',id+(camdan&&!yansir?'hava':'cam'));
+    }
+    return svg + S.cizgi(yay(camdan?180:0,gelen,34),{renk:'accent',w:2}) +
+      S.cizgi(yay(camdan&&!yansir?0:180,giden,46),{renk:'clin',w:2}) +
+      (yansir ? '' : S.t(sag,23,(camdan?'Kırılma':'Geliş')+' '+derece(camdan?cikis:gelis),{a:'end',renk:camdan?'clin':'accent'})) +
+      S.t(sag,273,(camdan?(yansir?'Yansıma':'Geliş'):'Kırılma')+' '+derece(camdan&&!yansir?gelis:cikis),{a:'end',renk:camdan&&!yansir?'accent':'clin'});
   }
   VIZ.fk15a_snell = el => SEKIL.sahne(el, {
     baslik: 'Havadan cama geçen ışın', hareket: true, vb: [510, 287], vbDar: [346, 287],
@@ -116,15 +137,21 @@
     vb:[560,284], vbDar:[352,284], secenek:secim('Katmanı seçin', katlar),
     ciz: (S,t,p) => {
       const w = S.w, i = katlar.indexOf(p.secili);
-      const bitis = [w-30, w*0.68, w*0.39], yaricap = [13,25,37];
+      const bitis = [w-99, w*0.48, w*0.27], yaricap = [13,25,37];
       const bas = [bitis[1],bitis[2],26];
       let svg = '';
       for (let k=2; k>=0; k--) {
         svg += silindir(S, bas[k], bitis[k], 84, yaricap[k],
           ['clin-soft','basic-soft','chip'][k], renkler[k]);
       }
-      const x = (bas[i]+bitis[i])/2;
-      svg += S.t(x,23,katlar[i],ortala) +
+      const merkez = w-51;
+      for (let k=2; k>=0; k--) {
+        svg += S.daire(merkez,84,yaricap[k],{dolgu:['clin-soft','basic-soft','chip'][k],
+          renk:renkler[k],w:k===i?3:1});
+      }
+      svg += S.t(merkez,145,'Enine kesit',{a:'middle'});
+      const x = Math.max(58,(bas[i]+bitis[i])/2);
+      svg += S.t(i===2?12:x,23,katlar[i],i===2?{c:'b'}:ortala) +
         S.cizgi([ [x,29], [x,84-yaricap[i]+3] ], {renk:renkler[i]}) +
         S.t(14,158,'Boyuna kesit', {c:'b'});
       for (let k=2; k>=0; k--) {
@@ -138,6 +165,7 @@
     metin:p => katMetni[katlar.indexOf(p.secili)]
   });
 
+  const darbeAraliklari = [ [0.08,0.15],[0.25,0.32],[0.35,0.42],[0.63,0.7],[0.78,0.85] ];
   const olcumler = ['Verici çıkışı','Tekrarlayıcı girişi','Tekrarlayıcı çıkışı'];
   VIZ.fk15a_iletim = el => SEKIL.sahne(el, {
     baslik:'Optik bağlantıda darbe şiddeti', vb:[560,273], vbDar:[352,273], hareket:true,
@@ -157,22 +185,31 @@
       // Metal bağlantı bilezikleri arasındaki iki optik segment.
       for (const [a,b] of [ [sol+13,orta-21], [orta+21,sag-13] ]) {
         svg += silindir(S,a,b,y,7,'basic-soft','basic');
-        for (let k=0;k<4;k++) {
-          const u=(t*0.22+k/4)%1, x=a+(b-a)*u;
-          svg += '<g opacity="'+(1-0.77*u)+'">'+S.cizgi([ [x-2,y],[x+2,y] ],{renk:'clin',w:5})+'</g>';
+        // Aynı zaman dizisi sağa ilerler. Her darbe lif boyunca sönükleşir.
+        for (const [bas,son] of darbeAraliklari) {
+          const u = ((t*0.22 - son) % 1 + 1) % 1;
+          for (const solUc of [u-1,u]) {
+            const ilk = Math.max(0,solUc), sonUc = Math.min(1,solUc+son-bas);
+            if (sonUc <= ilk) continue;
+            svg += '<g opacity="'+(1-0.77*ilk)+'">'+
+              S.cizgi([ [a+(b-a)*ilk,y],[a+(b-a)*sonUc,y] ],{renk:'clin',w:5})+'</g>';
+          }
         }
       }
       for (const [x,r] of [ [sol,13], [orta,21], [sag,13] ]) {
         svg += silindir(S,x-r,x+r,y,13,'chip','muted');
         for (const dx of [-r+3,r-4]) svg += S.cizgi([ [x+dx,y-11],[x+dx,y+11] ],{renk:'muted'});
       }
+      // Ortada optik giriş ve güçlendirilmiş çıkışı aynı ölçekte göster.
+      svg += S.cizgi([ [orta-16,y+5],[orta-16,y+1],[orta-10,y+1],[orta-10,y+5],[orta-3,y+5] ],{renk:'clin',w:2}) +
+        S.cizgi([ [orta+2,y+5],[orta+6,y+5],[orta+6,y-6],[orta+13,y-6],[orta+13,y+5],[orta+17,y+5] ],{renk:'clin',w:2});
       const i=olcumler.indexOf(p.secili), x=[sol+20,orta-27,orta+27][i];
-      svg += S.cizgi([ [x,99],[x,121],[orta,121],[orta,136] ],{renk:'clin',kesik:true,w:1.4}) +
+      svg += S.daire(x,y,9,{dolgu:'none',renk:'clin',w:2}) + S.cizgi([ [x,99],[x,121],[orta,121],[orta,136] ],{renk:'clin',kesik:true,w:1.4}) +
         S.t(18,161,'Optik darbe şiddeti',{c:'b'}) +
         S.cizgi([ [22,176],[22,236],[w-18,236] ],{renk:'muted',w:1.2}) +
         S.t(w-18,259,'Zaman',{a:'end'});
       const iz=[ [23,235] ], yuk=i===1 ? 15 : 46;
-      for (const [a,b] of [ [0.08,0.15],[0.25,0.32],[0.35,0.42],[0.63,0.7],[0.78,0.85] ]) {
+      for (const [a,b] of darbeAraliklari) {
         const x1=23+a*(w-45), x2=23+b*(w-45);
         iz.push([x1,235],[x1,235-yuk],[x2,235-yuk],[x2,235]);
       }
@@ -233,7 +270,7 @@
     baslik: 'Kateter ucundaki basınç algılayıcısının boyuna kesiti',
     giris: 'Işığın yansıtıcı zarla buluştuğu ucu bulun. [[K6 s. 265–266]]',
     gorunumler: [{ ad: 'Boyuna kesit', resim: 'img/fizik/15a-transduser.webp', en: 1024, boy: 342, kirp: [180, 48, 840, 256], noktalar: [
-      { x: 571, y: 177, ad: 'Optik lif demeti', metin: 'Lifler zarın üzerine ışık taşır ve yansıyan ışığı geri iletir. [[K6 s. 265–266]]' },
+      { x: 571, y: 177, ad: 'Optik lif demeti', metin: 'Sensör, bir optik lif demeti ile yansıtıcı metal zardan oluşur. [[K6 s. 265]]' },
       { x: 960, y: 173, ad: 'Yansıtıcı metal zar', metin: 'Dış basınç zarı eğdiğinde geri dönen ışığın şiddeti değişir. [[K6 s. 265]]' }
     ] }]
   });

@@ -10,11 +10,13 @@
   const yol = (S, d, renk, dolgu = 'none', w = 2) =>
     '<path d="' + d + '" fill="' + S.renk(dolgu) + '" stroke="' + S.renk(renk) + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"/>';
   function akciger(S, x, y, olcek) {
-    const lob = 'M4 15 Q13 -7 23 -4 C36 -1 48 37 47 58 Q45 68 30 63 L10 58 Q4 56 5 45 Z';
-    const dal = 'M0 3 L0 17 L18 34 M16 32 L29 25 M18 34 L31 46 M23 39 L21 50';
-    const yarim = yol(S, lob, 'clin', 'clin-soft') + yol(S, dal, 'clin');
-    return '<g transform="translate(' + x + ' ' + y + ') scale(' + olcek + ')">' + yarim +
-      '<g transform="scale(-1 1)">' + yarim + '</g></g>';
+    const sag = 'M-5 14 Q-12 -10 -23 -4 C-35 0 -48 32 -47 58 Q-45 68 -32 63 L-10 58 Q-5 56 -6 44 Z';
+    const sol = 'M5 15 Q14 -9 23 -3 C36 2 48 35 46 59 Q44 66 31 63 L11 58 Q5 54 11 43 Q17 36 8 27 Z';
+    const brons = 'M0 1 V17 L-18 34 L-32 48 M-18 34 L-28 26 M-23 40 L-21 50 M0 17 L18 32 L32 46 M18 32 L28 24 M25 39 L22 51';
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + olcek + ')">' +
+      yol(S, sag, 'clin', 'clin-soft') + yol(S, sol, 'clin', 'clin-soft') +
+      yol(S, 'M-42 39 Q-32 39 -23 34 M-15 30 Q-27 41 -37 60 M12 31 Q25 40 38 59', 'clin', 'none', 1) +
+      yol(S, brons, 'clin', 'none', 3) + yol(S, brons, 'paper', 'none', 1) + '</g>';
   }
   function gazYolu(S, pts, t, renk, ters = false) {
     return S.cizgi(pts, { renk, w: 10 }) + S.cizgi(pts, { renk: 'paper', w: 7 })
@@ -50,7 +52,7 @@
     },
     metin: p => p.tur === 'Kaçak'
       ? 'Yukarı ayrılan akım kaçan gazdır. Basınç üreteci kaçağı karşılayabilir. Sabit akımın bir bölümü kaçtığında akciğere daha az gaz ulaşır. [[K6 s. 253]]'
-      : 'Kompliyans azalınca aynı basınçla akciğer daha az dolar. Sabit akım üreteci aynı sürede aynı hacmi verebilir. [[K6 s. 253]]',
+      : 'Kompliyans azalınca basınç üreteci buna uyum sağlayamaz, akciğere giren hacim azalır. Akım üreteci kompliyans değişikliğini karşılayabilir. [[K6 s. 253]]',
   });
   VIZ.fk14b_koruk = el => SEKIL.cizim(el, {
     baslik: 'Şişe içindeki körük ve iki gaz yolu', giris: 'Körüğün içindeki taze gaz ile dışındaki sürücü gazın bağlantılarını bulun. [[K6 s. 254]]',
@@ -63,32 +65,49 @@
   });
 
   VIZ.fk14b_faz = el => SEKIL.sahne(el, {
-    vb: [600, 245], vbDar: [360, 245], hareket: true, sure: 4, dongu: false,
-    baslik: 'İki gaz bölmesi arasında hareket eden körük',
+    vb: [640, 350], vbDar: [360, 350], hareket: true, sure: 5, dongu: false,
+    baslik: 'Gaz bölmeleri ve birbirine karşıt hacim değişimleri',
     secenek: secim('Solunum fazı', ['İnspirasyon', 'Ekspirasyon']),
     ciz(S, t, p) {
       const giris = p.tur === 'İnspirasyon';
-      const u = Math.min(1, t / 4), basma = giris ? u : 1 - u;
-      const x = S.w * 0.34, hasta = S.w * 0.8, taban = 160, ust = 62 + 53 * basma;
-      const d = 'M' + (x - 65) + ' 160 v-96 q0 -30 30 -30 h70 q30 0 30 30 v96 z';
-      let svg = yol(S, d, 'basic', 'basic-soft', 3);
-      const kat = (taban - ust) / 7;
-      for (let i = 0; i < 7; i++) {
-        const y = ust + i * kat;
-        svg += yol(S, 'M' + (x - 36) + ' ' + y + ' q-17 ' + kat * 0.55 + ' 0 ' + kat +
-          ' h72 q17 ' + (-kat * 0.45) + ' 0 ' + (-kat) + ' z', 'clin', 'clin-soft');
+      const u = Math.min(1, t / 5), ilerleme = v => (1 - Math.cos(Math.PI * v)) / 2;
+      const dolum = v => giris ? ilerleme(v) : 1 - ilerleme(v);
+      const x = S.w * 0.3, hasta = S.w * 0.8, taban = 153, ust = 53 + 49 * dolum(u);
+      const kat = (taban - ust) / 8;
+      let govde = 'M-37 ' + taban;
+      for (let i = 0; i < 8; i++) govde += ' l-8 ' + (-kat / 2) + ' 8 ' + (-kat / 2);
+      govde += ' q37 -7 74 0';
+      for (let i = 0; i < 8; i++) govde += ' l8 ' + (kat / 2) + ' -8 ' + (kat / 2);
+      let kesit = yol(S, 'M-58 155 V54 Q-58 30 -36 30 H36 Q58 30 58 54 V155Z', 'basic', 'basic-soft', 3)
+        + yol(S, govde + ' Z', 'clin', 'clin-soft');
+      for (let i = 0; i < 8; i++) {
+        const y = ust + (i + 0.5) * kat;
+        kesit += yol(S, 'M-45 ' + y + ' Q0 ' + (y + kat * 0.44) + ' 45 ' + y, 'clin', 'none', 1.5);
       }
-      const surucu = [ [12, 85], [x - 56, 85] ];
-      const hastaYolu = [ [x, 163], [x, 184], [x + 78, 184], [x + 78, 71], [hasta, 71], [hasta, 94] ];
-      const boru = (pts, renk, ters) => t < 4 ? gazYolu(S, pts, t, renk, ters)
-        : S.cizgi(pts, { renk, w: 9 }) + S.cizgi(pts, { renk: 'paper', w: 6 });
-      svg += S.kutu(x - 66, 158, 132, 8, { dolgu: 'muted', renk: 'muted', r: 3 })
-        + boru(surucu, 'basic', !giris) + boru(hastaYolu, 'clin', !giris)
-        + akciger(S, hasta, 94, 0.68 + 0.42 * basma)
-        + S.t(x, 216, 'Körük', ortada) + S.t(hasta, 216, 'Akciğer', ortada)
-        + S.t(x, 20, giris ? 'Sürücü gaz girer' : 'Hazne boşalır', ortada);
-      if (!giris) svg += boru([ [x + 78, 209], [x + 78, 184], [x + 39, 184] ], 'accent', false);
-      return svg;
+      const hastaYolu = [ [x, 154], [x, 179], [x + 73, 179], [x + 73, 66], [hasta, 66], [hasta, 85] ];
+      const boru = (pts, renk, ters) => S.cizgi(pts, { renk, w: 10 }) +
+        S.cizgi(pts, { renk: 'paper', w: 7 }) + (u < 1 ? S.akis(pts, t, { renk, ters, r: 2.7 }) : '');
+      let svg = '<g transform="translate(' + x + ' 0)">' + kesit +
+        yol(S, 'M-61 154 H61 V162 H-61Z', 'muted', 'paper') + '</g>'
+        + boru([ [9, 69], [x - 53, 69] ], 'basic', !giris)
+        + boru(hastaYolu, 'clin', !giris) + akciger(S, hasta, 83, 0.72 + 0.42 * dolum(u))
+        + S.ok(giris ? [ [16, 83], [x - 65, 83] ] : [ [x - 65, 83], [16, 83] ], { renk: 'basic' })
+        + S.t(x, 18, 'Dış hazne', ortada) + S.t(hasta, 18, 'Akciğer', ortada);
+      if (!giris) svg += boru([ [x + 73, 201], [x + 73, 179], [x + 40, 179] ], 'accent', false)
+        + S.t(x + 85, 202, 'Taze gaz', { renk: 'accent' });
+      const sol = 28, sag = S.w - 25, X = v => sol + (sag - sol) * v;
+      svg += S.t(sol, 226, 'Göreli hacim', { c: 'b' }) +
+        S.t(sag, 226, 'Faz boyunca →', { a: 'end' });
+      for (const [ad, renk, hacim] of [
+        ['Körük', 'basic', v => 1 - dolum(v)], ['Akciğer', 'clin', dolum],
+      ]) {
+        const Y = v => 304 - 62 * hacim(v);
+        const pts = Array.from({ length: 61 }, (_, i) => [X(i / 60), Y(i / 60)]);
+        svg += S.cizgi(pts, { renk, w: 3, kesik: ad === 'Körük' })
+          + S.daire(X(u), Y(u), 5, { dolgu: renk, renk: 'paper' });
+      }
+      return svg + S.t(sol, 334, '┄ Körük', { renk: 'basic', c: 'b' })
+        + S.t(sag, 334, '━ Akciğer', { a: 'end', renk: 'clin', c: 'b' });
     },
     metin: p => p.tur === 'İnspirasyon'
       ? 'Mavi yol sürücü gazı dış hazneye taşır. Sıkışan körükteki anestezi gazı ayrı bir yoldan akciğere gider. [[K6 s. 254]]'
@@ -223,20 +242,26 @@
     return Math.min(1 - Math.exp(-(x - bas) * 110), 1 - Math.exp(-(son - x) * 86));
   }
   VIZ.fk14b_soluk = el => SEKIL.sahne(el, {
-    vb: [640, 268], vbDar: [360, 268], baslik: 'Hasta çabası ile ventilatör yanıtının zaman ilişkisi',
+    vb: [640, 283], vbDar: [360, 283], baslik: 'Hasta çabası ile ventilatör yanıtının zaman ilişkisi',
     secenek: secim('Mod', ['SIMV', 'Basınç desteği']),
+    param: [{ id: 'zaman', ad: 'Hasta çabasının başlangıcı (göreli zaman)', min: 45, max: 70, deger: 58, adim: 1, birim: '%' }],
     ciz(S, t, p) {
       const sol = 18, sag = S.w - 18, X = u => sol + (sag - sol) * u;
-      let svg = S.t(sol, 25, 'Hasta çabası', { c: 'b' })
-        + iz(S, sol, sag, 48, -33, x => plato(x, 0.58, 0.70), 'basic')
-        + S.t(sol, 117, 'Hava yolu basıncı', { c: 'b' })
-        + iz(S, sol, sag, 207, 53, x => plato(x, 0.61, 0.82) +
-          (p.tur === 'SIMV' ? plato(x, 0.12, 0.34) : 0), 'clin')
-        + S.cizgi([ [X(0.61), 83], [X(0.61), 206] ], { kesik: true, renk: 'muted', w: 1 })
-        + S.t(X(0.73), 144, 'Tetiklenen', ortada)
-        + S.t(sol, 239, 'PEEP 5 cmH₂O') + S.t(sag, 239, 'Zaman →', { a: 'end' });
-      if (p.tur === 'SIMV') svg += S.t(X(0.23), 144, 'Zorunlu', ortada);
-      return svg;
+      const bas = p.zaman / 100, tetik = bas + 0.035;
+      const caba = x => x > bas && x < bas + 0.15 ? Math.sin(Math.PI * (x - bas) / 0.15) : 0;
+      const zorunlu = p.tur === 'SIMV';
+      const basinc = x => plato(x, tetik, tetik + 0.21) + (zorunlu ? plato(x, 0.08, 0.30) : 0);
+      const alan = (fn, y, h, renk) => S.cizgi(Array.from({length: 201}, (_, i) =>
+        [X(i / 200), y - h * fn(i / 200)]), { dolgu: renk, renk: 'none' });
+      return S.t(sol, 25, 'Hasta çabası', { c: 'b' })
+        + alan(caba, 45, -42, 'basic-soft') + iz(S, sol, sag, 45, -42, caba, 'basic')
+        + S.t(sol, 118, 'Hava yolu basıncı', { c: 'b' })
+        + alan(basinc, 219, 56, 'clin-soft') + iz(S, sol, sag, 219, 56, basinc, 'clin')
+        + S.cizgi([ [X(tetik), 45], [X(tetik), 219] ], { kesik: true, renk: 'muted', w: 1 })
+        + S.daire(X(tetik), 45 + 42 * caba(tetik), 4, { dolgu: 'basic' })
+        + S.t(X(tetik + 0.1), 150, 'Tetiklenen', ortada)
+        + (zorunlu ? S.t(X(0.19), 150, 'Zorunlu', ortada) : '')
+        + S.t(sol, 247, 'PEEP 5 cmH₂O') + S.t(sag, 270, 'Zaman →', { a: 'end' });
     },
     metin: p => p.tur === 'SIMV' ? 'İlk soluğu cihaz verir. İkinci solukta önce hasta çabası görülür, ardından basınç desteği başlar. [[K6 s. 255–256]]'
       : 'Zorunlu soluk kalkar. Hasta çabasını izleyen soluğa aynı basınç desteği verilir. [[K6 s. 256]]',
@@ -273,24 +298,35 @@
   });
 
   VIZ.fk14b_niv = el => SEKIL.sahne(el, {
-    vb: [640, 270], vbDar: [360, 270], baslik: 'Solunum akımıyla eşzamanlı maske basıncı',
+    vb: [640, 320], vbDar: [360, 320], baslik: 'Solunum akımı ve atmosfer basıncına göre maske basıncı',
     secenek: secim('Maske desteği', ['CPAP', 'BPAP']),
+    param: [{ id: 'konum', ad: 'Soluk içindeki konum', min: 0, max: 100, adim: 1, deger: 24, birim: '%' }],
     ciz(S, t, p) {
-      const sol = 18, sag = S.w - sol, X = u => sol + (sag - sol) * u;
-      const bpap = p.tur === 'BPAP';
-      return S.kutu(sol, 16, X(0.46) - sol, 223, { dolgu: 'basic-soft', renk: 'basic-soft', r: 0 })
-        + S.t(X(0.23), 39, 'İnspirasyon', ortada) + S.t(X(0.73), 39, 'Ekspirasyon', ortada)
-        + S.t(sol + 5, 66, 'Akım', { c: 'b' })
-        + iz(S, sol, sag, 106, 26, x => x < 0.46 ? Math.sin(Math.PI * x / 0.46)
-          : -Math.sin(Math.PI * (x - 0.46) / 0.54), 'basic')
-        + S.t(sol + 5, 160, 'Maske basıncı', { c: 'b' })
-        + iz(S, sol, sag, 220, 35, x => bpap ? plato(x, 0, 0.46) : 0, 'clin')
-        + S.t(X(0.23), bpap ? 181 : 211, bpap ? 'IPAP' : 'CPAP', ortada)
-        + S.t(X(0.73), 211, bpap ? 'EPAP' : 'CPAP', ortada)
-        + S.t(sag, 260, 'Zaman →', { a: 'end' });
+      const sol = 19, sag = S.w - sol, X = u => sol + (sag - sol) * u;
+      const bpap = p.tur === 'BPAP', u = p.konum / 100;
+      const akim = x => x < 0.46 ? Math.sin(Math.PI * x / 0.46)
+        : -Math.sin(Math.PI * (x - 0.46) / 0.54);
+      const basinc = x => 0.38 + (bpap ? 0.62 * plato(x, 0, 0.46) : 0);
+      return S.kutu(sol, 12, X(0.46) - sol, 256, { dolgu: 'basic-soft', renk: 'none', r: 0 })
+        + S.t(X(0.23), 35, 'İnspirasyon', ortada) + S.t(X(0.73), 35, 'Ekspirasyon', ortada)
+        + S.t(sol + 4, 63, 'Akım', { c: 'b' }) + iz(S, sol, sag, 103, 31, akim, 'basic')
+        + S.t(sol + 4, 166, 'Maske basıncı', { c: 'b' })
+        + iz(S, sol, sag, 268, 68, basinc, 'clin')
+        + S.cizgi([ [X(u), 68], [X(u), 140] ], { renk: 'muted', w: 1, kesik: true })
+        + S.cizgi([ [X(u), 198], [X(u), 268] ], { renk: 'muted', w: 1, kesik: true })
+        + S.daire(X(u), 103 - 31 * akim(u), 5, { dolgu: 'basic', renk: 'paper' })
+        + S.daire(X(u), 268 - 68 * basinc(u), 5, { dolgu: 'clin', renk: 'paper' })
+        + S.t(X(0.23), bpap ? 193 : 234, bpap ? 'IPAP' : 'CPAP', ortada)
+        + S.t(X(0.73), 234, bpap ? 'EPAP' : 'CPAP', ortada)
+        + S.t(sol, 291, 'Atmosfer basıncı', { c: 'm' }) + S.t(sag, 310, 'Zaman →', { a: 'end' });
     },
-    metin: p => p.tur === 'CPAP' ? 'Solunum akımı yön değiştirirken maske basıncı iki fazda da aynı pozitif düzeyde kalır. [[K6 s. 255]] [[K6 s. 258]]'
-      : 'İnspirasyonda maske basıncı IPAP’a çıkar. Ekspirasyonda EPAP’a döner. İki düzey arasındaki fark inspiratuvar desteği gösterir. [[K6 s. 258]]',
+    metin(p) {
+      const faz = p.konum === 0 || p.konum === 46 || p.konum === 100 ? 'İmleç faz sınırında.'
+        : p.konum < 46 ? 'İmleç inspirasyonda, akım hastaya doğru.' : 'İmleç ekspirasyonda, akım hastadan dışarı.';
+      return faz + (p.tur === 'CPAP'
+        ? ' Maske basıncı her iki fazda aynı pozitif düzeyde kalır. [[K6 s. 255]] [[K6 s. 258]]'
+        : ' Basınç inspirasyonda IPAP’a çıkar, ekspirasyonda EPAP’a döner. Aradaki fark inspiratuvar destektir. [[K6 s. 258]]');
+    },
   });
   VIZ.fk14b_zirh = el => SEKIL.cizim(el, {
     baslik: 'Ön göğüs duvarına oturan zırh', giris: 'Zırhın sınırını ve serbest kalan hava yolunu bulun. [[K6 s. 259]]',

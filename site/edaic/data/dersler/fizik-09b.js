@@ -77,7 +77,7 @@ SAYFALAR['dersler/fizik/09b'] = {
 <section class="wrap blk ders-sec" id="fk09b-charles">
 <h2>Charles yasası · Sabit basınçta genleşme</h2>
 <p class="intro">İkinci ideal gaz yasasında basınç ve gaz miktarı sabit tutulur, hacim mutlak sıcaklıkla doğru orantılı değişir. [[K6 s. 170–171]]</p>
-<div class="viz"><div class="viz-head"><h3>Balonun mutlak sıcaklığını değiştirin</h3></div><div data-viz="fk09b_charles"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Eksenlerdeki oranlar ilk durumun sıcaklık ve hacmine göredir. [[K6 s. 170–171]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Balonun mutlak sıcaklığını değiştirin</h3></div><div data-viz="fk09b_charles"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Balonun hacmi ve grafikteki nokta aynı sıcaklık ayarını izler. Kesikli eğik çizgi ideal gaz doğrusunun mutlak sıfıra uzantısıdır. [[K6 s. 170–171]]</p></div>
 <p>Genleşebilen bir kutudaki gazı ısıtınca moleküller hızlanır ve duvarları dışa iter. [[K6 s. 170]] Eşit sayıda molekül taşıyan iki parti balonundan öğle güneşinde bırakılanın hacmi artarken buzdolabına konulan küçülür. [[K6 s. 170]]</p>
 <p><i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>V</i><sub>2</sub>/<i>T</i><sub>2</sub> yazarken <i>T</i> kelvin (K) cinsindendir. [[K6 s. 170–171]] Hacim–sıcaklık doğrusu mutlak sıfıra uzanır, ancak bu sınıra yaklaşıldığında ideal gaz modeli geçerliliğini yitirir. [[K6 s. 170–171]] Yaklaşık −273 °C’ye karşılık gelen 0 K, molekül hareketinin kuramsal olarak durduğu sıcaklıktır. [[K6 s. 170]]</p>
 <details class="fk09b-okuma"><summary>İki balon örneğinde hangi nicelikleri karşılaştırıyoruz?</summary>
@@ -95,7 +95,7 @@ SAYFALAR['dersler/fizik/09b'] = {
 <section class="wrap blk ders-sec" id="fk09b-basinc">
 <h2>Gay-Lussac yasası · Hacim sabitse basınç değişir</h2>
 <p class="intro">Joseph Louis Gay-Lussac’ın adıyla anılan üçüncü ideal gaz yasası, sabit hacimdeki gazın basıncını mutlak sıcaklığına bağlar. [[K6 s. 172]]</p>
-<div class="viz"><div class="viz-head"><h3>Kapalı tüpü başlangıç sıcaklığının iki katına ısıtın</h3></div><div data-viz="fk09b_basinc"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sıcaklık ve basınç başlangıç değerlerine oranlanmıştır. [[K6 s. 172–173]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Kapalı tüpü başlangıç sıcaklığının iki katına ısıtın</h3></div><div data-viz="fk09b_basinc"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kap aynı hacimde kalır. Kesikli eğik çizgi mutlak sıfıra uzantıyı gösterir; gaz yoğunlaşınca bu model geçerliliğini yitirir. [[K6 s. 172–173]]</p></div>
 <p>Özdeş tüplerden biri serin odada kalırken güneşe bırakılan tüpte moleküllerin kinetik enerjisi artar. [[K6 s. 172]] Daha hızlı hareket eden moleküller sert duvarlara daha sık çarpar, böylece gazın basıncı yükselir. [[K6 s. 172]] Soğuyan tüpte basınç düşer. [[K6 s. 172]]</p>
 <p>Basınç yasası <i>P</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>P</i><sub>2</sub>/<i>T</i><sub>2</sub> biçiminde yazılır. [[K6 s. 172]] Basınç–sıcaklık doğrusu Celsius eksenine uzatılırsa ekseni −273,15 °C’de, yani 0 K’de keser. [[K6 s. 172–173]] Bu bir uzatmadır; gaz kaynama noktasının altında yoğunlaşıp sıvıya dönüştüğünde yasa uygulanamaz. [[K6 s. 172]]</p>
 <details class="fk09b-okuma"><summary>Grafikte sıcaklığı iki katına çıkarmak ne demek?</summary>
@@ -123,7 +123,15 @@ SAYFALAR['dersler/fizik/09b'] = {
 <p class="intro">Avogadro yasasına göre basınç ve sıcaklık sabitken gazın hacmi tanecik sayısıyla doğru orantılıdır. [[K6 s. 175]] Bu ilişki birleşik yasaya eklendiğinde <i>P</i>·<i>V</i> = <i>n</i>·<i>R</i>·<i>T</i> elde edilir. [[K6 s. 175]]</p>
 <div class="viz"><div class="viz-head"><h3>Standart koşullarda oksijen kütlesini değiştirin</h3></div><div data-viz="fk09b_mol"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Oksijen kütlesi mol sayısına çevrilir, hacim denklemden hesaplanır. [[K6 s. 175–177]]</p></div>
 <h3>Üç yasadan tek denkleme</h3>
-<div class="viz"><div class="viz-head"><h3>Sabit kalan büyüklüğü seçin ve bağıntıyı okuyun</h3></div><div data-viz="fk09b_yasalar"></div><p class="viz-cap" aria-live="polite"></p></div>
+<table class="tbl"><thead><tr><th>Yasa</th><th>Sabit tutulan</th><th>Bağıntı</th></tr></thead><tbody>
+<tr><th scope="row">Boyle</th><td>T, n</td><td>PV = sabit [[K6 s. 167]]</td></tr>
+<tr><th scope="row">Charles</th><td>P, n</td><td>V/T = sabit [[K6 s. 170–171]]</td></tr>
+<tr><th scope="row">Gay-Lussac</th><td>V, n</td><td>P/T = sabit [[K6 s. 172]]</td></tr>
+<tr><th scope="row">Birleşik</th><td>n</td><td>PV/T = sabit [[K6 s. 173]]</td></tr>
+<tr><th scope="row">Avogadro</th><td>P, T</td><td>V/n = sabit [[K6 s. 175]]</td></tr>
+<tr><th scope="row">Evrensel</th><td>—</td><td>PV = nRT [[K6 s. 175]]</td></tr>
+</tbody></table>
+<div class="viz"><div class="viz-head"><h3>Gaz miktarı ve sıcaklık izotermi nasıl değiştirir?</h3></div><div data-viz="fk09b_yasalar"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kesikli eğri başlangıç koşullarını, sürekli eğri seçilen gaz miktarı ve sıcaklığı gösterir. [[K6 s. 175]]</p></div>
 <ol class="iskelet"><li><b>Önce aynı gazı izleyin.</b> Sıcaklık değişmiyorsa Boyle yasası basınç ile hacmin çarpımını korur. [[K6 s. 167]] Bu koşulu kaldırınca çarpımın alacağı yeni değeri, sabit basınçta hacmin ya da sabit hacimde basıncın sıcaklıkla nasıl değiştiğinden çıkarabilirsiniz. [[K6 s. 170–173]] Her iki yoldan da <i>PV</i> çarpımının mutlak sıcaklıkla aynı oranda değiştiği sonucuna varılır. [[K6 s. 173]]</li>
 <li><b>Sonra gaz miktarını değiştirin.</b> Aynı sıcaklık ve basınçta ikinci bir gaz örneği ilkinden daha fazla tanecik içeriyorsa hacmi de aynı oranda büyüktür. [[K6 s. 175]] Bu yüzden <i>PV</i>/<i>T</i> değeri her miktarda gaz için aynı sayı olamaz; gaz miktarını mol cinsinden yazdığımızda bu değer <i>nR</i> olur. [[K6 s. 175–177]]</li>
 <li><b>Bilinmeyeni seçin.</b> Kabarcık sorusunda ilk ve son hâldeki gaz miktarı aynı olduğundan kaç mol gaz bulunduğunu öğrenmeye gerek yoktur. [[K6 s. 173–174]] Oksijenin tartıldığı örnekte ise başlangıç ve son durum karşılaştırılmaz; kütleden bulunan mol sayısı tek bir durumda hacmi hesaplamaya yeter. [[K6 s. 175–177]]</li></ol>

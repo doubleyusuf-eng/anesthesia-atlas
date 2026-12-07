@@ -65,7 +65,8 @@ ${sekil('konum', 'Devre içi ve devre dışı yerleşim', 'Sıralama, taze gazı
 <h2>Değişken baypaslı vaporizatörde iki gaz yolu</h2>
 <p class="intro">Plenum vaporizatöründe taze gazın bir bölümü ajanın bulunduğu hazneden geçer, kalanı hazneyi baypas eder ve iki akım çıkışta birleşir. [[K6 s. 213–214]]</p>
 ${sekil('kesit', 'Kesitte baypas kanalını ve fitili bulun', 'Kesit akım yollarını ve buharlaşma yüzeyini gösterir. [[K6 s. 213–215]]')}
-${sekil('bolunme', 'Bölünme oranını değiştirip iki koldaki payları izleyin', 'Yüzdeler girişteki taze gazın bölünme oranından hesaplanır ve ok kalınlıkları şematiktir. [[K6 s. 213–214]]')}
+${sekil('bolunme', 'Bölünme oranını değiştirip iki koldaki payları izleyin', 'Yüzdeler girişteki taze gazın paylaşımını gösterir. Hazne tipini değiştirerek gazın ıslak fitillerin üzerinden veya sıvının içinden geçişini izleyin. [[K6 s. 213–214]]')}
+${sekil('plenum3b', 'Fitilden çıkışa buharı üç boyutta izleyin', 'Sahneyi sürükleyerek döndürün. Ajanı ve bölünme oranını değiştirerek karışımdaki buhar payını karşılaştırın. [[K6 s. 213–214]] [[K6 s. 216–217]]')}
 <p>Anestezi makinesindeki pozitif basınç, taşıyıcı gazı hazneden geçirir ve uçucu ajan bu gaz akımına buhar olarak katılır. [[K6 s. 214]] Plenum tipi güvenilir ve makul ölçüde doğrudur, ancak yüksek iç direnci nedeniyle devre içine yerleştirmeye uygun değildir. [[K6 s. 213–214]]</p>
 <div class="card"><h3>Bölünme oranını okuyun</h3><p><i>r</i> = <i>Q</i><sub>hazne</sub> / <i>Q</i><sub>baypas</sub>. [[K6 s. 214]] Pay hazneye giren taşıyıcı gaz akımı, payda hazneyi atlayan gaz akımıdır. [[K6 s. 214]] İki akım aynı birimle (L·dk<sup>−1</sup>) ifade edildiğinde oran birimsizdir. [[K6 s. 214]] [[K6 s. 217]]</p></div>
 <details class="card"><summary>İki koldan eşit akım geçerse kadran nasıl yorumlanır?</summary><p>Şekilde bölünme oranını bire getirin. [[K6 s. 214]] Hazne akımı baypas akımına eşit olduğu için giren taze gazın yarısı ajana uğrar ve yarısı doğrudan çıkışa yönelir. [[K6 s. 213–214]] Buradaki yüzde taşıyıcı gazın izlediği yolu tarif eder, çıkıştaki ajan yüzdesini bulmak için haznede gaza katılan buharı da hesaba katmak gerekir. [[K6 s. 213–214]]</p></details>
@@ -84,7 +85,7 @@ ${sekil('boyle', 'Pistondan sıvı yüzeyine kadar düzeneği izleyin', 'Yönlen
 <section class="wrap blk ders-sec" id="fk12-isi">
 <h2>Isı deposu ve sıcaklık telafisi</h2>
 <p class="intro">Isı deposu buharlaşan sıvının soğumasını sınırlar, otomatik sıcaklık telafisi ise hazne sıcaklığı değiştiğinde akımın nasıl bölüneceğini ayarlar. [[K6 s. 215–216]]</p>
-${sekil('telafi', 'Isınmaya yanıt veren üç mekanizma', 'Çubuk, körük ve şeridin hareketi şematiktir. [[K6 s. 215–216]]')}
+${sekil('telafi', 'Isınmaya yanıt veren üç mekanizma', 'Isınmayı artırın ve valf ucu ile altındaki yatak arasında kalan gaz geçişini izleyin. Hareketler şematiktir. [[K6 s. 215–216]]')}
 <p><b>Buharlaşmayla soğuma.</b> Yüzeyden ayrılması en kolay olanlar enerjisi en yüksek moleküllerdir. [[K6 s. 215]] Taşıyıcı gaz bu molekülleri götürdüğünde sıvıda kalanların ortalama enerjisi ve dolayısıyla sıcaklığı düşer. [[K6 s. 215]] Birim kütlede sıvıyı buhara dönüştürmek için gereken enerjiye <b>gizli buharlaşma ısısı</b> denir. [[K6 s. 215]]</p>
 <p><b>Isı deposu.</b> Katı veya sıvı bir ısı deposu, akışkana ısı aktararak sıcaklık dalgalanmalarını azaltır. [[K6 s. 215]] Vaporizatörde bunun için özgül ısı kapasitesi yüksek ve ısıyı iyi ileten bir malzeme kullanılır. [[K6 s. 215]] Cihazın ağırlığının büyük bölümü ısı deposundan gelir, metal gövde ise çevreden ajana ısı iletir. [[K6 s. 215]]</p>
 <p><b>Otomatik ayar.</b> Akım bölünmesi değişmezse haznenin ısınması SVP’yi ve hastaya giden ajan konsantrasyonunu artırır. [[K6 s. 215]] Bunu dengelemek için cihaz, ısınan hazneye giren gaz payını azaltır ve baypas payını artırır. [[K6 s. 215]] En sık kullanılan mekanizma bimetalik şerittir. [[K6 s. 216]]</p>
@@ -93,7 +94,7 @@ ${sekil('telafi', 'Isınmaya yanıt veren üç mekanizma', 'Çubuk, körük ve �
 <section class="wrap blk ders-sec" id="fk12-ayar">
 <h2>Fabrika kalibrasyonu ve çıkışın doğrulanması</h2>
 <p class="intro">Ajanlar aynı sıcaklıkta farklı doymuş buhar basınçlarına ulaştığından vaporizatör genellikle tek bir ajan için kalibre edilir. [[K6 s. 216–217]]</p>
-${sekil('ajan', 'Ajanı seçip 20 °C’deki buhar basıncını karşılaştırın', 'Çubuk uzunluğu doymuş buhar basıncıyla orantılıdır; her ajanın SVP’si sıcaklıkla artar. [[K6 s. 215–217]]')}
+${sekil('ajan', '20 °C’den kaynama noktasına buhar basıncı', 'Eğriler SVP’nin sıcaklıkla arttığını gösterir. Kalın eğri seçili ajandır, dolu noktalar onun 20 °C’deki SVP’sini ve normal kaynama noktasını işaretler. Eğri biçimi şematiktir, değerler tablodadır. [[K6 s. 215–217]]')}
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ajan</th><th>20 °C’de SVP</th><th>Kaynama noktası</th></tr></thead><tbody>
 <tr><td>Sevofluran</td><td>21 kPa</td><td>58,6 °C [[K6 s. 216–217]]</td></tr>
 <tr><td>Halotan</td><td>32 kPa</td><td>50,2 °C [[K6 s. 216–217]]</td></tr>

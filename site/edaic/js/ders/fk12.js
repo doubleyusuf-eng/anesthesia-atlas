@@ -40,48 +40,70 @@
         bicim(S, 'M240 110 H259 M240 179 H259', 'none', 'line');
     },
     metin: p => p.secim === 'acik' ? 'Yüzeyden ayrılan moleküller şişenin ağzından çevreye yayılır. [[K6 s. 211–212]]' :
-      'Dengede yüzeyden ayrılan ve sıvıya dönen moleküllerin hızları eşittir. Buharın parsiyel basıncı SVP’ye ulaşır. [[K6 s. 212]]',
+      'Kapalı kapta sıvı ve gaz fazı dengeye ulaşır. Dengede ölçülen buhar basıncı doymuş buhar basıncıdır (SVP). [[K6 s. 212]]',
   });
 
   VIZ.fk12_konum = el => SEKIL.sahne(el, {
     ...boyut, baslik: 'Taze gaz girişi ve vaporizatörün konumu',
     secenek: sec('Yerleşim', [ ['vic','Devre içi · VIC'], ['voc','Devre dışı · VOC'] ]),
     ciz(S,t,p) {
-      const ic = p.secim === 'vic', x = ic ? 186 : 65;
-      const giris = [ [13,95], [125,95] ], ileri = [ [125,95], [125,60], [251,60], [269,95] ];
-      const geri = [ [269,95], [251,165], [125,165], [125,95] ];
-      const y = ic ? 60 : 95;
-      let s = boru(S, giris) + boru(S, ileri) + boru(S, geri) + boru(S, [ [269,95],[302,95],[302,118] ]);
-      s += akis(S,giris,t) + akis(S,ileri,t,ic ? 'basic' : 'clin') + akis(S,geri,t,'clin');
-      s += akis(S,ic ? [ [x,60],[251,60],[269,95],[302,95],[302,118] ] : [ [x,95],[125,95] ],t,'clin');
-      s += bicim(S,'M301 117 C293 112 277 131 277 153 Q277 167 292 159 Q301 155 301 145Z M305 117 C314 112 329 131 329 153 Q329 167 314 159 Q305 155 305 145Z','clin-soft','clin');
-      s += `<g transform="translate(${x} ${y})">` + bicim(S,'M-22 -7 Q-22 -13 -14 -13 H14 Q22 -13 22 -7 V28 Q22 34 16 34 H-16 Q-22 34 -22 28Z','paper') +
-        bicim(S,'M-18 16 Q-8 12 2 16 T18 16 V28 H-18Z','warn-soft','warn') + bicim(S,'M-9 -14 V-21 H9 V-14Z','muted') + '</g>';
-      return s + etiket(S,x,y-31,'Vaporizatör') + etiket(S,48,151,'Taze gaz') + etiket(S,190,198,'Solunum devresi') + etiket(S,304,184,'Hasta');
+      const ic = p.secim === 'vic';
+      const x = ic ? 202 : 61, y = ic ? 81 : 121;
+      const giris = [ [12,121],[117,121],[133,81],[271,81],[290,117] ];
+      const donus = [ [290,117],[266,177],[137,177],[117,121] ];
+      const hasta = [ [290,117],[315,117],[315,137] ];
+      let s = bicim(S,'M106 48 Q106 37 119 37 H339 Q351 37 351 50 V192 Q351 205 339 205 H118 Q106 205 106 192Z','basic-soft','line');
+      s += etiket(S,221,25,'Solunum devresi') + etiket(S,51,182,'Taze gaz');
+      s += boru(S,giris) + boru(S,donus) + boru(S,hasta);
+      const once = ic ? [ [12,121],[117,121],[133,81],[x-21,81] ] : [ [12,121],[x-21,121] ];
+      const sonra = ic ? [ [x+21,81],[271,81],[290,117] ] : [ [x+21,121],[117,121],[133,81],[271,81],[290,117] ];
+      s += akis(S,once,t,'basic',ic?8:2) + akis(S,sonra,t,'clin',ic?4:9) + akis(S,hasta,t,'clin',3) + akis(S,donus,t,'clin',8);
+      s += bicim(S,'M312 134 Q307 130 300 140 Q291 151 292 165 Q292 170 300 167 L311 162Z M318 134 Q326 132 334 150 Q340 171 331 168 L320 163Z','clin-soft','clin');
+      s += bicim(S,'M315 128 V144 M315 140 L305 151 M315 140 L325 151','none','muted',3);
+      s += `<g transform="translate(${x} ${y})">` +
+        bicim(S,'M-23 -8 Q-21 -14 -14 -14 H14 Q22 -14 23 -7 V25 Q23 32 16 32 H-16 Q-23 32 -23 25Z','paper') +
+        bicim(S,'M-19 14 Q-9 11 2 14 T19 14 V25 Q19 28 15 28 H-15 Q-19 28 -19 25Z','warn-soft','warn') +
+        bicim(S,'M-22 -2 H22 M-7 -14 V-19 H7 V-14','none','muted',3) +
+        bicim(S,'M-11 -20 V-25 H11 V-20Z','muted') + '</g>';
+      return s + etiket(S,x,ic?y+48:y-32,ic?'OMV':'Plenum') + etiket(S,316,192,'Hasta') +
+        bicim(S,'M106 144 V156','none','basic') + etiket(S,111,225,'Devre sınırı') +
+        bicim(S,'M106 205 V211','none','basic');
     },
     metin: p => p.secim === 'vic' ? 'Gaz devreye girer, ardından vaporizatörden geçip hastaya ulaşır. [[K6 s. 212–213]]' : 'Vaporizatör taze gaza devreye girişten önce buhar katar. [[K6 s. 212–213]]',
   });
 
-  function bolunme(S,t,r) {
+  function bolunme(S,t,r,kabarcik = false) {
     const pay = r/(1+r);
     const ust = [ [60,83],[81,55],[274,55],[298,83] ];
-    const alt = [ [60,83],[86,103],[99,135],[259,135],[274,104],[298,83] ];
-    let s = bicim(S,'M73 91 Q73 78 86 78 H270 Q283 78 283 91 V191 Q283 204 270 204 H86 Q73 204 73 191Z','paper');
+    const alt = kabarcik ? [ [60,83],[89,104],[99,185],[112,185],[117,166],[130,140],[259,135],[274,104],[298,83] ] : [ [60,83],[86,103],[99,115],[259,115],[274,104],[298,83] ];
+    let s = bicim(S,'M56 89 L73 111 V191 Q73 204 86 204 H270 Q283 204 283 191 V111 L302 89 L295 77 L267 99 H89 L64 77Z','basic-soft','none');
     s += bicim(S,'M77 169 Q126 162 180 169 T279 169 V191 Q279 200 268 200 H88 Q77 200 77 191Z','warn-soft','warn');
-    for (const x of [122,158,194,230]) {
+    if (kabarcik) {
+      s += boru(S,[ [89,104],[99,185],[111,185] ],10);
+      if (r) {
+        for (let i=0; i<4; i++) {
+          const u = (t*.48+i/4)%1;
+          s += S.daire(113+6*u+2*Math.sin(u*9),185-18*u,2+3*u,{dolgu:'basic-soft',renk:'basic',w:1});
+        }
+      }
+    } else for (const x of [122,158,194,230]) {
       s += bicim(S,`M${x} 186 v-64 q4 -4 8 0 v64Z`,'warn-soft','warn');
       for (let y=129; y<183; y+=7) s += bicim(S,`M${x+1} ${y+4} l6 -4`,'none','warn',1);
     }
     s += boru(S,ust) + boru(S,[ [14,83],[60,83] ]) + boru(S,[ [298,83],[345,83] ]);
-    s += bicim(S,'M60 77 L89 96 L102 114 M57 89 L79 108 L88 119 M255 112 L269 98 L295 77 M269 118 L280 109 L301 89');
+    s += bicim(S,'M56 89 L73 111 V191 Q73 204 86 204 H270 Q283 204 283 191 V111 L302 89 M64 77 L89 99 H267 L295 77');
     s += akis(S,[ [14,83],[60,83] ],t) + akis(S,ust,t,'basic',Math.round(15*(1-pay))) + akis(S,alt,t,'basic',Math.round(15*pay));
-    if (r) s += akis(S,[ [162,160],[177,143],[255,137],[274,104],[298,83],[345,83] ],t,'warn',Math.ceil(8*pay));
+    if (r) {
+      const yuzey = kabarcik ? [ [119,166],[129,144] ] : [ [162,123],[175,113] ];
+      s += akis(S,[ ...yuzey,[254,115],[274,104],[298,83],[345,83] ],t,'warn',Math.ceil(8*pay));
+    }
     return s + akis(S,[ [298,83],[345,83] ],t,'basic',4) + etiket(S,180,34,'Baypas %'+tr(100*(1-pay))) + etiket(S,179,226,'Hazne %'+tr(100*pay));
   }
   VIZ.fk12_bolunme = el => SEKIL.sahne(el, {
     ...boyut, baslik: 'Taze gazın iki kola bölünmesi', param: [oran],
-    ciz: (S,t,p) => bolunme(S,t,p.oran),
-    metin: p => 'Giren taze gazın %'+tr(100*p.oran/(1+p.oran))+' kadarı fitillerin üzerinden geçer. İki kol çıkışta birleşir. [[K6 s. 213–214]]',
+    secenek: sec('Hazne', [ ['fitil','Fitilli'],['kabarcik','Kabarcıklı'] ]),
+    ciz: (S,t,p) => bolunme(S,t,p.oran,p.secim === 'kabarcik'),
+    metin: p => 'Giren taze gazın %'+tr(100*p.oran/(1+p.oran))+' kadarı '+(p.secim === 'kabarcik' ? 'sıvı içine verilir ve kabarcıklarla yüzeye çıkar.' : 'sıvıyla ıslanmış fitillerin üzerinden geçer.')+' İki kol çıkışta birleşir. [[K6 s. 213–214]]',
   });
 
   VIZ.fk12_plenum3b = el => {
@@ -112,7 +134,7 @@
         const { THREE:T, put, MAT, glass, std, cylG } = K;
         const kutu = (w,h,d,m,x,y,z) => put(G,new T.Mesh(new T.BoxGeometry(w,h,d),m),x,y,z);
         const govde = glass(0xc6e4eb,.16), sivi = glass(0xedaa44,.70), fitil = std(0xc9af85,.94);
-        kutu(.99,.05,.48,MAT.dark,0,.045,0);
+        const taban = kutu(.99,.05,.48,MAT.dark,0,.045,0);
         kutu(.95,.09,.43,sivi,0,.115,0);
         for (const z of [-.23,.23]) kutu(.98,.50,.012,govde,0,.32,z);
         for (const x of [-.48,.48]) kutu(.016,.50,.46,govde,x,.32,0);
@@ -121,12 +143,17 @@
         for (const z of [-.155,.155]) {
           for (const x of [-.422,.422]) kutu(.145,.045,.15,MAT.metal,x,.58,z);
         }
-        put(G,new T.Mesh(cylG(.028,.028,.19,18),MAT.chrome),0,.70,0);
+        put(G,new T.Mesh(cylG(.028,.028,.19,18),MAT.chrome),0,.70,.12);
         for (const x of [-.3,-.1,.1,.3]) {
           kutu(.034,.28,.29,fitil,x,.25,0);
-          for (let y=.14; y<.39; y+=.032) kutu(.038,.005,.295,MAT.metal,x,y,0);
+          for (let y=.14; y<.39; y+=.032) kutu(.038,.005,.295,fitil,x,y,0);
         }
-        put(G,new T.Mesh(cylG(.11,.12,.08,32),MAT.dark),0,.84,0);
+        const kadran = put(G,new T.Mesh(cylG(.11,.12,.08,32),MAT.dark),0,.821,.12);
+        put(kadran,new T.Mesh(new T.BoxGeometry(.011,.003,.065),MAT.chrome),0,.042,.058);
+        for (let i=0; i<16; i++) {
+          const aci = i*Math.PI/8;
+          put(kadran,new T.Mesh(cylG(.008,.008,.055,8),MAT.dark),.115*Math.sin(aci),0,.115*Math.cos(aci));
+        }
         const yollar = [
           [ [-.89,.67],[-.55,.67] ],
           [ [-.55,.67],[-.39,.76],[.39,.76],[.55,.67] ],
@@ -140,7 +167,12 @@
             .map(([x,y]) => new T.Vector3(yon*x,y,0)));
           put(G,new T.Mesh(new T.TubeGeometry(dirsek,20,.042,12,false),govde));
         }
-        for (const x of [-.87,.87,-.55,.55]) put(G,new T.Mesh(cylG(.049,.049,.045,24),MAT.metal),x,.67,0,0,0,Math.PI/2).castShadow = false; // yerde havada duran gölge parçalarını önler
+        const halka = new T.TorusGeometry(.044,.009,10,28);
+        for (const x of [-.87,.87,-.55,.55]) {
+          put(G,new T.Mesh(halka,MAT.chrome),x,.67,0,0,Math.PI/2,0);
+        }
+        // Saydam kesitte üst parçaların zemine düşen gölgeleri iç yapı gibi görünmesin.
+        G.traverse(parca => { if (parca.isMesh) parca.castShadow = parca === taban; });
         const tane = new T.SphereGeometry(.014,10,8), gaz = std(0x347feb,.35), ajan = std(0xe09119,.4);
         const konum = new T.Vector3(), matris = new T.Matrix4();
         function dizi(yol,malzeme,ofset=0) {
@@ -160,6 +192,7 @@
         const cikis = dizi(yollar[4],ajan,.2);
         return { upd(dt,t,p) {
           const pay = p.oran/(1+p.oran), svp = ajanlar[p.secim][0], buhar = pay*svp/(101.3-svp);
+          kadran.rotation.y = -1 + p.oran;
           const adet = [7, Math.round(22*(1-pay)), Math.round(32*pay), Math.ceil(35*buhar), 7];
           ciz.forEach((g,i)=>g(adet[i],t)); cikis(Math.ceil(10*buhar),t);
         } };
@@ -172,31 +205,39 @@
     secenek: sec('Eleman', [ ['cubuk','Metal çubuk'],['koruk','Sıvılı körük'],['serit','Bimetalik şerit'] ]),
     param: [{id:'isi',ad:'Bağıl ısınma',min:0,max:1,adim:.1,deger:.5}],
     ciz(S,t,p) {
-      const u = p.isi, uc = 195+36*u, koruk = p.secim==='koruk', serit = p.secim==='serit';
-      let s = bicim(S,'M38 82 H248 L264 95 H330 V103 H269 L249 115 H238 L232 99 H38Z','basic-soft');
-      s += bicim(S,'M38 160 H232 L238 142 H249 L270 154 H330 V162 H264 L248 176 H38Z','basic-soft');
-      s += bicim(S,'M47 117 V161 H62 V117Z','muted');
+      const u = p.isi, serit = p.secim === 'serit', koruk = p.secim === 'koruk';
+      // Alttaki tek açıklık bütün gazı hazneye taşır. Isınma elemanı yatağa yaklaştırır.
+      const ucY = 128 + 27*u, yatakY = 163;
+      let s = bicim(S,'M22 99 H137 V46 Q137 36 148 36 H184 Q196 36 196 47 V99 H332 V111 H190 V52 H145 V111 H22Z','basic-soft','muted');
+      s += bicim(S,'M22 172 H143 L157 163 H179 L192 172 H332 V183 H22Z','basic-soft','muted');
       if (serit) {
-        const y=150-25*u;
-        s += bicim(S,`M62 122 Q150 126 239 ${y}`,'none','basic',7) + bicim(S,`M62 128 Q150 132 239 ${y+6}`,'none','warn',5);
+        s += bicim(S,'M145 52 H154 V69 H145Z','muted');
+        s += bicim(S,`M150 65 Q158 68 170 ${ucY-48}`,'none','basic',7) +
+          bicim(S,`M146 67 Q153 71 165 ${ucY-48}`,'none','warn',5);
       } else {
+        s += bicim(S,'M147 48 H187 V59 H147Z','muted');
         if (koruk) {
-          const dx = (uc-85)/16;
-          const kenar = Array.from({length:17},(_,i)=>[62+dx*i, i%2 ? 108 : 119]);
-          s += S.cizgi([...kenar,...kenar.map(([x,y])=>[x,257-y]).reverse(),kenar[0]],{dolgu:'clin-soft',renk:'clin'});
-        } else s += bicim(S,`M62 119 H${uc-18} V139 H62Z`,'basic-soft','basic');
-        s += bicim(S,`M${uc-24} 115 L${uc+6} 127 V131 L${uc-24} 143Z`,'muted');
+          const sag = Array.from({length:15},(_,i)=>[i%2?185:180,59+(ucY-107)*i/14]);
+          const sol = sag.map(([x,y])=>[334-x,y]).reverse();
+          s += S.cizgi([...sag,...sol,sag[0]],{dolgu:'clin-soft',renk:'clin'});
+        } else {
+          s += bicim(S,`M160 59 H174 V${ucY-48} H160Z`,'basic-soft','basic');
+        }
+
       }
-      const yol = [ [28,107],[143,107],[207,109],[243,119],[273,126],[332,126] ];
-      s += akis(S,yol,t,'basic',Math.round(11-7*u));
-      return s + etiket(S,77,56,'Taşıyıcı gaz') + etiket(S,276,56,'Hazneye →') + etiket(S,182,204,serit?'İki metal tabakası':koruk?'Sıvıyla dolu körük':'Genleşen metal çubuk');
+      s += bicim(S,`M160 ${ucY-48} H174 V${ucY-8} L170 ${ucY} H164 L160 ${ucY-8}Z`,'muted');
+      s += bicim(S,'M138 99 H158 V110 H138Z M176 99 H196 V110 H176Z','basic-soft','muted');
+      const gecis = (ucY+yatakY)/2;
+      const yol = [ [24,137],[107,137],[143,gecis],[168,gecis],[188,gecis],[215,143],[332,143] ];
+      s += akis(S,yol,t,'basic',Math.round(12-6*u));
+      return s + etiket(S,62,92,'Taşıyıcı gaz') + etiket(S,290,92,'Hazneye →') +
+        etiket(S,170,211,serit?'Bimetalik şerit':koruk?'Sıvılı körük':'Metal çubuk');
     },
-    metin: p => ({cubuk:'Isınan çubuk uzadıkça konik uç valf yatağına yaklaşır.',koruk:'Körüğün içindeki sıvı genleşince kıvrımlar açılır ve valf ucu ilerler.',serit:'İki tabakanın farklı genleşmesi şeridi büker ve gazın geçebildiği açıklığı değiştirir.'})[p.secim]+' Sıcaklık yükseldikçe hazneye gereken akım payı azalır. [[K6 s. 215–216]]',
+    metin: p => ({cubuk:'Isınan çubuk uzadıkça valf ucu yatağa yaklaşır.',koruk:'Körüğün içindeki sıvı genleşince kıvrımlar açılır ve valf ucu ilerler.',serit:'İki tabakanın farklı genleşmesi şeridi büker ve gazın geçebildiği açıklığı değiştirir.'})[p.secim]+' Sıcaklık yükseldikçe hazneye gereken akım payı azalır. [[K6 s. 215–216]]',
   });
 
   // SVP eğrisi: ln SVP, 1/T ile doğrusal kabul edilerek her ajanın iki kaynak noktasından (20 °C ve normal kaynama noktası) geçirilir; ara değerler kitapta sayısal verilmez.
   const svpEgri = ([svp,kay]) => { const a = 1/293.15, b = 1/(kay+273.15), m = Math.log(101.3/svp)/(b-a); return T => T > kay ? NaN : svp*Math.exp(m*(1/(T+273.15)-a)); };
-  const egriAd = { Sevofluran:.55, Halotan:.4, İzofluran:.75, Desfluran:.5 };
   VIZ.fk12_ajan = el => SEKIL.grafik(el, {
     vb:[640,310], vbDar:[360,300], baslik:'Sıcaklık ve doymuş buhar basıncı',
     x:{min:16,max:64,ad:'Sıcaklık (°C)',adimlar:[20,40,60]},
@@ -204,11 +245,12 @@
     secenek:sec('Ajan',Object.keys(ajanlar).map(a=>[a,a])),
     yatay:()=>[{y:101.3,ad:'Atmosfer basıncı'}],
     egriler:Object.keys(ajanlar).flatMap(a => [
-      { f:svpEgri(ajanlar[a]), renk:'muted', w:1.5, goster:p=>p.secim!==a, ad:a, adYer:egriAd[a] },
-      { f:svpEgri(ajanlar[a]), renk:'accent', w:3.5, goster:p=>p.secim===a, ad:a, adYer:egriAd[a] },
+      { f:svpEgri(ajanlar[a]), renk:'muted', w:1.5, goster:p=>p.secim!==a },
+      { f:svpEgri(ajanlar[a]), renk:'accent', w:3.5, goster:p=>p.secim===a },
     ]),
+    ek:(S,p,X,Y)=>S.t(X(61),Y(17),p.secim,{a:'end',c:'k b',renk:'accent'}),
     noktalar:p=>[{x:20,y:ajanlar[p.secim][0],renk:'basic'},{x:ajanlar[p.secim][1],y:101.3,renk:'warn'}],
-    okuma:p=>`${p.secim} için 20 °C’de SVP ${tr(ajanlar[p.secim][0])} kPa’dır. ${tr(ajanlar[p.secim][1])} °C’de SVP atmosfer basıncına (101,3 kPa) ulaşır ve ajan kaynar. [[K6 s. 212]] [[K6 s. 216–217]] SVP sıcaklıkla artar. [[K6 s. 217]] Eğri şematiktir: kitap yalnız bu iki değeri verir, ara değerler iki noktayı birleştiren yaklaşımdır.`,
+    okuma:p=>`${p.secim} için 20 °C’de SVP ${tr(ajanlar[p.secim][0])} kPa’dır. ${tr(ajanlar[p.secim][1])} °C’de SVP atmosfer basıncına (101,3 kPa) ulaşır ve ajan kaynar. [[K6 s. 212]] [[K6 s. 216–217]] SVP sıcaklıkla artar. [[K6 s. 215]] [[K6 s. 217]] Ara değerler bu iki kaynak noktasından yaklaşık olarak hesaplanmıştır. [[K6 s. 216–217]]`,
   });
 
   VIZ.fk12_sunum = el => SEKIL.sahne(el, {
@@ -245,7 +287,7 @@
       s += akis(S,[ [cift?316:249,176],[340,176] ],t+.3,'warn',cift?2:4,hiz);
       return s + etiket(S,65,210,'Taze gaz') + etiket(S,295,210,'Karışım →');
     },
-    metin:p=>p.secim==='cift'?'Isıtılmış hazneden buhar ayrı bir kolla gelir. Transdüser iki koldaki basınç farkını ölçer ve buhar kolundaki düzeltme valfini denetler. [[K6 s. 218–219]]':'Dereceli valf taze gaz akımını ayarlar. Akım arttığında meme daha fazla sıvı püskürtür ve verilen konsantrasyon korunur. [[K6 s. 218]]',
+    metin:p=>p.secim==='cift'?'Desfluran haznede 39 °C ve 200 kPa’da tutulur. [[K6 s. 218]] Isıtılmış hazneden buhar ayrı bir kolla gelir. Transdüser iki koldaki basınç farkını ölçer ve buhar kolundaki düzeltme valfini denetler. [[K6 s. 218–219]]':'Dereceli valf taze gaz akımını ayarlar. Akım arttığında meme daha fazla sıvı püskürtür ve verilen konsantrasyon korunur. [[K6 s. 218]]',
   });
 
   VIZ.fk12_kesit = (el) => SEKIL.cizim(el, {

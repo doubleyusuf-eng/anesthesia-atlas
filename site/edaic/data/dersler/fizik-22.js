@@ -85,7 +85,7 @@ ${sekil('kara', 'Fizyolojik ölçümde “kara kutu” işlem zinciri', 'İzler 
 <tr><td>Deri sıcaklığı</td><td>12–38 °C</td><td>Deri üzerine yerleştirilen termokupl veya termistör [[K6 s. 368]]</td></tr>
 <tr><td>Galvanik deri direnci</td><td>1–500 kΩ</td><td>EKG benzeri yüzey elektrotları [[K6 s. 368]]</td></tr>
 </tbody></table></div>
-${sekil('transduser', 'Basınç sensörü mekanik zorlanmayı nasıl algılar?', 'Kesitte yüzeyin eğilmesi görünürlük için büyütülmüştür. Basınç değişimini seçip elektriksel izi karşılaştırın. [[K6 s. 367–368]]')}
+${sekil('transduser', 'Basınç sensörü mekanik zorlanmayı nasıl algılar?', 'Basınç değişimini seçin. Kesikli çizgi yüzeyin başlangıç konumunu gösterir. Eğilme ve çıkış genliği şematiktir. [[K6 s. 365–367]]')}
 <h3>Tablodaki ölçümleri birbirinden ayırın</h3>
 <div class="cols"><div class="card"><h3>Akım mı, hacim mi?</h3><p>Fleisch pnömotakografıyla ölçülen solunum akımı, bir saniyede geçen gaz hacmi olarak L·s⁻¹ birimiyle ifade edilir. [[K6 s. 367]] Tek bir soluktaki hacmi elde etmek için akım sinyali zaman boyunca toplanabilir; kitap bu yöntemi doğrudan spirometreyle ölçümün yanında verir. [[K6 s. 368]] Bu nedenle 0–10 L·s⁻¹ akım satırına, 250–750 mL ise tidal hacim satırına aittir. [[K6 s. 367–368]]</p>
 <p>Solunum hızında aranan bilgi yine farklıdır: dakikadaki soluk sayısı için termistör, CO₂ dedektörü veya gerinim ölçer kullanılabilir. [[K6 s. 367]] Aynı sistemden alınan ölçümlerde aranan değişkeni söylemek, neden farklı algılayıcı ve birim seçildiğini açıklar. [[K6 s. 367–368]]</p></div>
@@ -153,7 +153,7 @@ ${sekil('ad', 'Bir dalga örneği nasıl sayıya dönüşür?', 'Dalga, örnek s
 <section class="wrap blk ders-sec" id="fk22-donanim">
 <h2>Monitör görüntüyü nasıl oluşturur?</h2>
 <p class="intro">Bir ekrandaki görüntüyü karşılaştırırken iki ayrı özelliğe bakın: pikselde ışığın nasıl oluştuğu ve görüntünün kaç pikselden oluştuğu. [[K6 s. 373–374]]</p>
-${sekil('ekran', 'Pikselde ışığın kaynağı', 'Ekran türünü seçin; ışığın kaynağını ve piksel katmanlarını karşılaştırın. [[K6 s. 373–374]]')}
+${sekil('ekran', 'Pikselde ışığın kaynağı', 'Pikseli açıp kapatın. LCD’de arka ışığın, diğer ekranlarda yayıcı elemanın davranışını izleyin. [[K6 s. 373–374]]')}
 <p><b>Çözünürlük</b>, resmi oluşturan görüntü hücrelerinin, yani piksellerin sayısını ifade eder ve genellikle genişlik × yükseklik olarak yazılır. [[K6 s. 373]] Örneğin 1600 × 1200 bir monitörde yatayda 1600, düşeyde 1200 piksel vardır; tam format 8K ekran için kitap 8192 × 4320 örneğini verir. [[K6 s. 373]] Bu sayılar büyüdükçe görüntünün çözünürlüğü artar. [[K6 s. 373]]</p>
 <div class="cols"><div class="card"><h3>Işığı pikselin üretmesi</h3><ul>
 <li><b>Plazma.</b> Küçük gaz ceplerine yeterince yüksek gerilim uygulandığında gaz ışık yayar. [[K6 s. 373]] Üretim görece ucuz olsa da LCD ve LED’e göre çözünürlüğü düşüktür; ağırlığı ve yüksek güç tüketimi nedeniyle yerini büyük ölçüde OLED’e bırakmıştır. [[K6 s. 373]]</li>
@@ -163,7 +163,7 @@ ${sekil('ekran', 'Pikselde ışığın kaynağı', 'Ekran türünü seçin; ış
 
 <section class="wrap blk ders-sec" id="fk22-bilgisayar"><h2>Donanım, yazılım ve depolama ortamı</h2>
 <p class="intro">Bir monitörde dokunmayı algılayan yüzey, görüntüyü hesaplayan program ve veriyi saklayan sürücü farklı görevler üstlenir. [[K6 s. 372–373]]</p>
-${sekil('bilgisayar', 'Bilgi hangi yönde hareket eder?', 'Çevre birimini seçin ve kullanıcı ile işlem birimi arasındaki okun yönünü izleyin. [[K6 s. 372]]')}
+${sekil('bilgisayar', 'Bilgi hangi yönde hareket eder?', 'Veri yolundaki işareti izleyin. Dokunmatik ekranda giriş ve çıkış yönleri sırayla gösterilir. [[K6 s. 372]]')}
 <p><b>Donanım</b> bilgisayarın fiziksel parçalarının tümüdür: ana işlem biriminde işlemci ve bellek bulunur; çevre birimleri bu birime bağlanır. [[K6 s. 372–373]] Yazıcı gibi bir çevre birimi ile mikroişlemci arasındaki iletişimi sağlayan arayüze veri yolu denir; USB (Universal Serial Bus) bir örnektir. [[K6 s. 372]] Okuma ve yazma yapabilen sabit disk gibi birimler kasanın içine de yerleştirilebilir. [[K6 s. 372]]</p>
 <ul><li><b>Giriş.</b> Klavyede tuşlanan bilgi, farenin hareketi veya kameradan gelen görüntü bilgisayara gider. [[K6 s. 372]]</li>
 <li><b>Çıkış.</b> Monitör bilgisayardan gelen elektronik sinyalleri alır ve ekranda bir görüntüye dönüştürür. [[K6 s. 372]]</li>
@@ -179,7 +179,7 @@ ${sekil('bilgisayar', 'Bilgi hangi yönde hareket eder?', 'Çevre birimini seçi
 <section class="wrap blk ders-sec" id="fk22-ag">
 <h2>Hastane ağları, kablosuz aktarım ve elektronik kayıtlar</h2>
 <p class="intro">Yerel alan ağları (LAN), Ethernet, Wi-Fi ve Bluetooth cihazlar ile hastane elektronik kayıtları arasında klinik veri taşır. [[K6 s. 374–375]]</p>
-${sekil('ag', 'Ethernet, Wi-Fi, Bluetooth ve Bluetooth LE', 'Bağlantı türünü seçerek paketlerin izlediği yolu karşılaştırın; frekans, menzil ve kullanım sınırı şeklin altındaki okumada verilir. [[K6 s. 374–375]]')}
+${sekil('ag', 'Ethernet, Wi-Fi, Bluetooth ve Bluetooth LE', 'Bağlantı türünü seçerek paketlerin izlediği yolu karşılaştırın; Wi-Fi ve Bluetooth için tipik menziller aynı ölçekte gösterilir. [[K6 s. 374–375]]')}
 <p>İnternet birçok ağın birbirine bağlanmasıyla oluşur; yerel alan ağı (LAN) ise daha küçük ölçekte klinik verilerin ve başka bilgilerin aktarılmasını sağlar. [[K6 s. 374]] Örneğin ameliyathanedeki bir hastanın yaşamsal bulguları yoğun bakımın merkezî monitöründe eşzamanlı gösterilebilir veya bir görüntüleme tetkiki uzaktan incelenebilir. [[K6 s. 374]]</p>
 <p>Hastanenin yerel ağı merkezî bir sunucuyla internete bağlandığında ağdaki bilgisayarlar bu bağlantıdan yararlanabilir. [[K6 s. 374]] Bu kolaylıkla birlikte iki risk ortaya çıkar: bilgisayar virüsleri ve kişisel bilgilerin yetkisiz kişilerin eline geçmesi. [[K6 s. 374]] Bu nedenle hastane ağının dayanıklı olması ve gelişmiş siber güvenlik önlemleriyle korunması gerekir. [[K6 s. 374]]</p>
 <div class="cols"><div class="card"><h3>Kabloyla aktarım</h3><p>Ethernet, verilerin yerel ağda nasıl iletileceğini belirleyen kurallar bütünüdür. [[K6 s. 374]] Kablolu bağlantı güvenilirlik ve güvenlik yanında çok yüksek veri aktarım hızlarına da olanak verir. [[K6 s. 374]] Birden çok cihaz bir hub veya yönlendiricide bir araya gelebilir; yönlendirici, bilgisayarlar ile ağın geri kalanı arasında veri paketlerinin gideceği yönü belirler. [[K6 s. 374]]</p></div>

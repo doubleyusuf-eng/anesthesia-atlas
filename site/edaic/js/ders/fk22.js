@@ -62,24 +62,38 @@
   });
 
   VIZ.fk22_transduser = el => SEKIL.sahne(el, {
-    baslik: 'Gerinim ölçerli basınç sensörünün kesiti', vb:[410,243], vbDar:[360,243], hareket:true,
-    secenek: sec('basinc','Basınç değişimi',[ ['az','Küçük değişim'],['cok','Büyük değişim'] ]),
-    ciz(S,t,{basinc}) {
-      const d = (basinc === 'az' ? 10 : 25) * (.25 + .75 * nabiz(t * .38));
-      const kesit = yol(S,'M25 74 H54 V138 H25 Z M169 74 H192 V138 H169 Z','muted','chip')
-        + yol(S,`M54 100 Q112 ${100-2*d} 169 100 L169 106 Q112 ${106-2*d} 54 106 Z`,'basic','basic-soft')
-        + yol(S,`M75 ${99-.64*d} Q110 ${99-1.35*d} 148 ${99-.64*d}`,'accent','none',5)
-        + yol(S,`M148 ${99-.64*d} Q163 52 185 58 H209 V86 H231`,'accent')
-        + [78,111,144].map(x=>S.ok([ [x,155],[x,120-d*.55] ],{renk:'basic'})).join('')
-        + S.t(111,184,'Basınç',orta) + S.t(105,34,'Bağlı gerinim ölçer',orta)
-        + yol(S,`M106 40 V${88-d}`,'muted','none',1)
-        + grup(275,95,1.2,monitor(S,false))
-        + S.cizgi(seri(70,i=>[244+i*.89,99-(basinc==='az'?7:18)*nabiz(i/28+t*.38)]),{renk:'accent'})
-        + S.t(275,165,'Elektriksel sinyal',orta);
-      return grup((S.w-350)/2,14,1,kesit);
+    baslik: 'Basınç haznesi ve elektriksel çıkış', vb: [500, 228], vbDar: [360, 228], hareket: true,
+    secenek: sec('basinc', 'Basınç değişimi', [ ['az', 'Küçük değişim'], ['cok', 'Büyük değişim'] ]),
+    ciz(S, t, {basinc}) {
+      const faz = t * .42, genlik = basinc === 'az' ? 9 : 24;
+      const sehim = genlik * nabiz(faz);
+      const yuzey = x => 113 - sehim * (1 - ((x - 97) / 57) ** 2);
+      const iz = seri(94, i => [i, -genlik * nabiz(faz - (93 - i) / 55)]);
+      const sag = S.w - 135;
+      // Hazne, sabit kenarlar ve onlara tutunan esnek yüzey aynı kesitte.
+      const hazne = yol(S, 'M8 142 H24 V99 H40 V146 Q40 156 50 156 H144 Q154 156 154 146 V99 H171 V151 Q171 172 147 172 H42 Q25 172 24 157 H8 Z', 'muted', 'chip')
+        + yol(S, `M8 146 H38 V113 Q97 ${113-2*sehim} 156 113 V146 Q156 159 144 159 H48 Q35 159 35 153 H8 Z`, 'none', 'basic-soft')
+        + S.cizgi([ [40,113],[154,113] ], {renk:'muted', kesik:true, w:1})
+        + yol(S, `M40 113 Q97 ${113-2*sehim} 154 113`, 'basic', 'none', 4);
+      const izgaralar = seri(13, i => {
+        const x = 68 + 4.5*i;
+        return [x, yuzey(x) - (i % 2 ? 3 : 9)];
+      });
+      const [ex, ey] = izgaralar[izgaralar.length-1];
+      const bag = yol(S, `M68 ${yuzey(68)-9} Q54 69 74 62 H${sag-8} Q${sag+4} 62 ${sag+4} 75 V86 M${ex} ${ey} Q148 73 161 69 H${sag-11} Q${sag-2} 69 ${sag-2} 79 V90`, 'accent', 'none', 1.8);
+      const ekran = S.kutu(sag-7,81,131,78,{r:7,renk:'muted',dolgu:'chip'})
+        + S.kutu(sag,88,117,59,{r:3,renk:'line',dolgu:'paper'})
+        + grup(sag+12,131,1,yol(S,'M0 -33 V3 H96','muted','none',1)
+          + S.cizgi(iz,{renk:'accent',w:2.3}) + S.daire(93,iz[93][1],3,{renk:'accent',dolgu:'accent'}));
+      return hazne + S.cizgi(izgaralar,{renk:'accent',w:2.5}) + bag
+        + [66,97,128].map(x=>S.ok([ [x,149],[x,yuzey(x)+8] ],{renk:'basic'})).join('')
+        + ekran + S.t(98,40,'Bağlı gerinim ölçer',orta)
+        + yol(S,`M100 46 V${yuzey(100)-12}`,'muted','none',1)
+        + S.t(96,201,'Basınç haznesi',orta) + S.t(sag+57,201,'Elektriksel çıkış',orta);
     },
-    metin: ({basinc}) => (basinc==='az'?'Basınçtaki küçük değişim':'Basınçtaki daha büyük değişim') + ' algılayıcıda mekanik zorlanma doğurur. Bağlı gerinim ölçer bu zorlanmayı elektriksel sinyale çevirir. Kesitteki yüzey eğilmesi şematiktir. [[K6 s. 365–367]]',
+    metin: ({basinc}) => (basinc === 'az' ? 'Küçük' : 'Büyük') + ' basınç değişiminde ölçerin bulunduğu yüzeyi ve elektriksel izin sağ ucunu birlikte izleyin. Kesitteki eğilme şematiktir. [[K6 s. 365–367]]',
   });
+
   VIZ.fk22_prob = (el) => SEKIL.cizim(el, {
     baslik: 'Geçirimli fotopletismografi probu',
     giris: 'İki yayıcıyı ve fotodiyodu bulmak için numaraları seçin. [[K6 s. 367]]',
@@ -153,9 +167,10 @@
   });
 
   VIZ.fk22_ekran = el => SEKIL.sahne(el, {
-    baslik:'Pikselin yandan kesiti', vb:[410,218], vbDar:[360,218], hareket:true,
+    baslik:'Pikselin yandan kesiti', vb:[410,245], vbDar:[360,245], hareket:true,
+    param:[{id:'acik',ad:'Piksel sürme gerilimi (kapalı / açık)',min:0,max:1,adim:1,deger:1}],
     secenek:sec('tip','Piksel türü',[ ['lcd','LCD'],['led','LED'],['oled','OLED'],['plazma','Plazma'] ]),
-    ciz(S,t,{tip}) {
+    ciz(S,t,{tip,acik}) {
       const levha=(x,w,renk,dolgu)=>yol(S,`M${x} 58 l12 -9 h${w} v95 l-12 9 h-${w} Z M${x} 58 h${w} l12 -9 M${x+w} 58 v95`,renk,dolgu);
       const isin=(a,b,y,renk)=>yol(S,`M${a} ${y} H${b}`,renk,'none',1)
         + S.akis([ [a,y],[b,y] ],t,{renk,n:2,r:3});
@@ -164,7 +179,9 @@
         s+=levha(24,17,'warn','warn-soft')+levha(99,16,'basic','basic-soft')+levha(180,9,'muted','chip');
         ['crit','ok','basic'].forEach((c,i)=>{
           const y=77+i*27;
-          s+=isin(56,98,y,'warn')+isin(126,179,y,'warn')+yol(S,`M181 ${y-9} v18`,c,'none',5)+isin(200,302,y,c);
+          s+=isin(56,98,y,'warn')+yol(S,`M181 ${y-9} v18`,c,'none',5);
+          if (acik) s+=isin(126,179,y,'warn')+isin(200,302,y,c);
+          s+=yol(S,acik ? `M104 ${y-5} v10 m5 -10 v10` : `M102 ${y-4} h10 m-10 7 h10`, 'basic','none',2);
         });
         s+=S.t(35,181,'Arka ışık',orta)+S.t(114,200,'Sıvı kristal',orta)+S.t(188,181,'Filtre',orta);
         etiket='Geçen ışık';
@@ -173,23 +190,23 @@
         if(tip==='led') {
           ['crit','ok','basic'].forEach((c,i)=>{
             const y=75+28*i;
-            s+=yol(S,`M118 ${y-8} h8 q17 8 0 16 h-8 Z`,c,c+'-soft')+isin(142,299,y,c);
+            s+=yol(S,`M118 ${y-8} h8 q17 8 0 16 h-8 Z`,c,c+'-soft')+(acik?isin(142,299,y,c):'');
           });
         }else if(tip==='oled'){
           s+=levha(118,4,'clin','clin-soft')+levha(130,4,'basic','basic-soft')+levha(142,4,'clin','clin-soft');
-          [76,103,130].forEach(y=>{s+=isin(158,299,y,'warn');});
+          [76,103,130].forEach(y=>{if(acik) s+=isin(158,299,y,'warn');});
         }else {
           [75,103,131].forEach(y=>{
             s+=yol(S,`M119 ${y-10} h47 q12 10 0 20 h-47 Z`,'basic','basic-soft')
-              +yol(S,`M126 ${y} l8 -4 4 7 8 -5 8 3`,'clin')+isin(181,299,y,'warn');
+              +(acik?yol(S,`M126 ${y} l8 -4 4 7 8 -5 8 3`,'clin')+isin(181,299,y,'warn'):'');
           });
         }
         s+=S.t(126,183,{led:'Yarı iletken diyotlar',oled:'Organik ince filmler',plazma:'Gaz hücreleri'}[tip],orta);
         etiket='Yayılan ışık';
       }
-      return grup((S.w-332)/2,0,1,s+S.t(270,44,etiket,orta));
+      return grup((S.w-332)/2,0,1,s+S.t(270,44,acik?etiket:'Karanlık piksel',orta));
     },
-    metin:({tip})=>({
+    metin:({tip,acik})=>(acik?'Piksel açık. ':'Piksel kapalı. ')+({
       lcd:'Arka ışık, gerilimle saydamlaşan sıvı kristalden ve renk filtresinden geçer. [[K6 s. 374]]',
       led:'Pikselin kırmızı, yeşil ve mavi diyotlarını elektronik devre açıp kapatır; diyotlar küçük yapılabildiği için görüntü kalitesi yüksektir. [[K6 s. 373]]',
       oled:'Işığı ince organik filmler üretir. OLED derin kontrast verir ve güç tüketimi düşüktür. [[K6 s. 374]]',
@@ -202,19 +219,35 @@
       + seri(3,r=>seri(8,k=>S.kutu(-36+9*k-r,-12+r*8,6,5,{r:1,renk:'muted',dolgu:'paper',w:1})).join('')).join('')
       + yol(S,'M-18 13 H20','muted');
   }
-  VIZ.fk22_bilgisayar = el => SEKIL.sahne(el,{
-    baslik:'Çevre birimi ve işlemci arasında veri iletimi',vb:[440,200],vbDar:[360,200],hareket:true,
+  VIZ.fk22_bilgisayar = el => SEKIL.sahne(el, {
+    baslik:'Çevre birimi ve işlem biriminin veri yolu', vb:[470,235], vbDar:[360,235], hareket:true,
     secenek:sec('aygit','Çevre birimi',[ ['klavye','Klavye'],['ekran','Monitör'],['dokun','Dokunmatik ekran'] ]),
     ciz(S,t,{aygit}) {
-      const sol=69,sag=S.w-67, ekran=aygit!=='klavye';
-      let s=grup(sol,82,1.03,ekran?monitor(S):klavye(S))+grup(sag,82,1.23,islemci(S));
-      const hat=y=>[ [sol+55,y],[sag-45,y] ];
-      if(aygit!=='ekran') s+=iletim(S,hat(71),t)+S.t(S.w/2,57,'Giriş',orta);
-      if(ekran) s+=iletim(S,hat(96),t,true)+S.t(S.w/2,124,'Çıkış',orta);
-      if(aygit==='dokun') s+=grup(sol,82,1,yol(S,'M3 8 Q1 5 4 4 Q6 3 8 6 L16 16 L15 12 Q18 9 21 13 Q26 11 30 18 L35 24 L27 33 L17 29 Z','clin','clin-soft'));
-      return s+S.t(sol,160,{klavye:'Klavye',ekran:'Monitör',dokun:'Dokunmatik ekran'}[aygit],orta)+S.t(sag,160,'İşlemci',orta);
+      const klavyeMi = aygit === 'klavye', cikis = aygit === 'ekran' || (aygit === 'dokun' && t % 4 >= 2);
+      const u = (t % 2) / 2, kart = S.w-153;
+      const girisAygiti = klavyeMi ? klavye(S)
+        + S.kutu(-10,-5,7,6,{r:1,renk:'accent',dolgu:u<.4?'accent':'accent-soft'})
+        : monitor(S,false)
+        + yol(S,'M-22 -1 H-14 L-10 2 L-5 -10 L0 7 L4 -1 H20','basic')
+        + (aygit==='dokun' && !cikis ? yol(S,'M2 4 q-3 -6 1 -7 q2 -1 5 3 l8 9 q8 -4 12 2 l6 11 -10 7 -18 -10 Z','accent','accent-soft') : '');
+      const port = klavyeMi ? 112 : 99;
+      const veriYolu = [ [port,113],[kart-26,113],[kart-12,99],[kart+17,99],[kart+31,113],[kart+65,113] ];
+      const konum = S.boyunca(veriYolu,cikis?1-u:u);
+      const bellek = seri(3,i=>S.kutu(kart+67+i*17,52,12,14,{r:1,renk:'basic',dolgu:'basic-soft'})).join('');
+      const plaket = yol(S,`M${kart} 38 h132 l7 8 v112 l-7 7 H${kart} Z`,'muted','chip')
+        + S.kutu(kart+61,46,62,27,{r:2,renk:'basic',dolgu:'paper'}) + bellek
+        + seri(3,i=>yol(S,`M${kart+90+i*6} 74 v${5+i*3} l-8 8 v11`,'basic','none',1)).join('')
+        + grup(kart+92,113,.88,islemci(S));
+      return plaket + S.cizgi(veriYolu,{renk:'muted',w:7}) + S.cizgi(veriYolu,{renk:'paper',w:3})
+        + grup(60,111,1.13,girisAygiti) + S.kutu(port-7,105,14,15,{r:2,dolgu:'chip',renk:'muted'})
+        + S.kutu(konum[0]-5,konum[1]-4,10,8,{r:1,renk:'accent',dolgu:'accent'})
+        + S.ok(cikis?[ [kart-29,81],[123,81] ]:[ [123,81],[kart-29,81] ],{renk:'accent'})
+        + S.t((kart+94)/2,64,cikis?'Çıkış':'Giriş',orta)
+        + S.t(kart+88,27,'Bellek',orta) + S.t(kart+91,187,'İşlemci',orta)
+        + S.t(64,187,{klavye:'Klavye',ekran:'Monitör',dokun:'Dokunmatik ekran'}[aygit],orta)
+        + S.t((kart+89)/2,146,'Veri yolu',orta);
     },
-    metin:({aygit})=>({klavye:'Tuş bilgisi işlemciye gider.',ekran:'Monitör bilgisayardan gelen sinyali görüntüler.',dokun:'Dokunma bilgisi işlemciye giderken görüntü sinyali ekrana gelir.'})[aygit]+' [[K6 s. 372]]',
+    metin:({aygit})=>({klavye:'Tuş bilgisi veri yolu üzerinden işlemciye gider.',ekran:'İşlem biriminden gelen sinyal monitörde görüntüye dönüşür.',dokun:'Dokunmatik ekran iki yönü de kullanır. Dokunma bilgisi işlemciye gider, görüntü sinyali ekrana gelir.'})[aygit]+' [[K6 s. 372]]',
   });
 
   function telefon(S) {
@@ -228,21 +261,28 @@
       + seri(4,i=>yol(S,`M${-20+11*i} 9 h5`,'basic','none',3)).join('');
   }
   VIZ.fk22_ag = el => SEKIL.sahne(el,{
-    baslik:'Yerel ağ ve eşlenmiş cihazlarda paket aktarımı',vb:[430,220],vbDar:[360,220],hareket:true,
+    baslik:'Yerel ağ ve eşlenmiş cihazlarda paket aktarımı',vb:[430,285],vbDar:[360,285],hareket:true,
     secenek:sec('tur','Bağlantı',[ ['eth','Ethernet'],['wifi','Wi-Fi'],['bt','Bluetooth'],['ble','Bluetooth LE'] ]),
     ciz(S,t,{tur}) {
       const ag=tur==='eth'||tur==='wifi', ble=tur==='ble';
       const a=53,b=S.w/2,c=S.w-52;
       const hat=(pts)=>S.cizgi(pts,{kesik:tur!=='eth',renk:'muted',w:tur==='eth'?3:1.5})
         + (ble&&t%4>1?'':S.akis(pts,ble?t%4:t,{n:ble?1:2,hiz:ble?1:.35,r:4,renk:'clin'}));
-      if(ag) return hat([ [a+29,104],[b-27,104] ])+hat([ [b+26,104],[c-30,59] ])+hat([ [b+26,104],[c-30,151] ])
+      // Her iki radyo bağlantısının tipik menzili aynı uzaklık ölçeğinde.
+      const mesafe = tur==='wifi'?20:10, sol=38, boy=S.w-76;
+      const cetvel = tur==='eth'||ble?'':yol(S,`M${sol} 242 h${boy}`,'line','none',3)
+        +yol(S,`M${sol} 242 h${boy*mesafe/20}`,'clin','none',5)
+        +[0,10,20].map(n=>yol(S,`M${sol+boy*n/20} 238 v9`,'muted')
+          +S.t(sol+boy*n/20,268,n+' m',orta)).join('')
+        +S.t(S.w/2,229,'Yaklaşık menzil',orta);
+      if(ag) return cetvel+hat([ [a+29,104],[b-27,104] ])+hat([ [b+26,104],[c-30,59] ])+hat([ [b+26,104],[c-30,151] ])
         +grup(a,103,.88,monitor(S))+grup(b,99,.97,yonlendirici(S,tur==='wifi'))
         +grup(c,56,.84,monitor(S))+grup(c,153,.84,monitor(S))
         +S.t(a,152,'Hasta monitörü',orta)+S.t(b,153,'Yönlendirici',orta)+S.t(c,200,'İzlem uçları',orta);
       const sensor=yol(S,'M-28 -33 Q-7 -23 27 -30 M-28 29 Q0 20 27 28','muted')
         +yol(S,'M-23 0 Q-22 -18 0 -19 Q25 -18 23 0 Q21 16 0 18 Q-21 17 -23 0 Z','basic','basic-soft')
         +yol(S,'M-12 -2 Q-4 -10 12 -5','basic');
-      return hat([ [a+35,102],[c-23,102] ])+grup(a,102,1,ble?sensor:monitor(S))+grup(c,102,1,telefon(S))
+      return cetvel+hat([ [a+35,102],[c-23,102] ])+grup(a,102,1,ble?sensor:monitor(S))+grup(c,102,1,telefon(S))
         +S.t(a,168,ble?['Giyilebilir','sensör']:'Monitör',orta)+S.t(c,168,'Eşlenen cihaz',orta)
         +S.t(b,75,ble?'Seyrek paketler':'Doğrudan bağlantı',orta);
     },
@@ -254,30 +294,45 @@
     })[tur],
   });
 
-  function hastane(S) {
-    return yol(S,'M-32 22 V-5 H-18 V-28 H17 V-8 H31 V22 Z','muted','chip')
-      +yol(S,'M-4 -19 H2 V-14 H7 V-8 H2 V-3 H-4 V-8 H-9 V-14 H-4 Z','basic','basic')
-      +yol(S,'M-6 22 V10 H6 V22 M-25 3 h5 M21 3 h5 M-25 10 h5 M21 10 h5','muted');
+  function kayitBelgesi(S,x,y,kilitli) {
+    const sayfa = yol(S,'M-12 -16 H4 L12 -8 V16 H-12 Z M4 -16 V-8 H12','basic','paper')
+      + yol(S,'M-7 -4 H4 M-7 1 H7 M-7 6 H3','basic','none',1.4);
+    const kilit = yol(S,'M4 7 V4 a4 4 0 0 1 8 0 V7 M2 7 h12 v9 H2 Z','accent','accent-soft');
+    return grup(x,y,1,sayfa+(kilitli?kilit:''));
   }
-  VIZ.fk22_kayit = el => SEKIL.sahne(el,{
-    baslik:'Elektronik kaydın erişim alanı',vb:[440,224],vbDar:[360,224],hareket:true,
+  function kurumKesiti(S,x,y,etkin) {
+    const oda = yol(S,'M-50 35 V-19 L0 -46 L50 -19 V35 H-50 Z','muted','chip')
+      + yol(S,'M-42 27 V-15 L0 -38 L42 -15 V27 Z','line','paper')
+      + yol(S,'M-33 12 H34 M-29 13 V26 M29 13 V26','muted','none',3);
+    return grup(x,y,1,oda + grup(5,-4,.55,monitor(S,false))
+      + (etkin ? grup(6,-6,.39,kayitBelgesi(S,0,0,false)) : ''));
+  }
+  VIZ.fk22_kayit = el => SEKIL.sahne(el, {
+    baslik:'Hasta kaydının kurum içinde ve kurumlar arasında okunması',vb:[480,265],vbDar:[360,265],hareket:true,
     secenek:sec('tip','Kayıt türü',[ ['emr','EMR'],['ehr','EHR'] ]),
     ciz(S,t,{tip}) {
-      const ortak=tip==='ehr', a=61, b=S.w/2, c=S.w-58;
-      const belge=yol(S,'M-20 -26 H6 L19 -13 V25 H-20 Z M6 -26 V-13 H19','basic','paper')
-        +yol(S,'M-13 -4 h23 M-13 4 h21 M-13 12 h16','muted');
-      const kilit=yol(S,'M-6 0 V-6 a6 6 0 0 1 12 0 V0 M-9 0 h18 v14 h-18 Z','clin','clin-soft');
-      let s=S.kutu(9,34,ortak?109:S.w-18,129,{r:17,dolgu:'basic-soft',renk:'basic',kesik:true})
-        +grup(a,104,1,belge)+S.t(a,148,ortak?'Sağlık kaydı':'Hasta notu',orta)
-        +S.t(20,22,ortak?'Kaydı paylaşan kurum':'Hastane iç ağı', {c:'k b'});
-      if(ortak) return s+grup(a+16,115,.87,kilit)
-        +iletim(S,[ [a+30,103],[b+13,103],[c-35,62] ],t)
-        +iletim(S,[ [b+13,103],[c-35,150] ],t)
-        +grup(c,60,.9,hastane(S))+grup(c,150,.9,hastane(S))
-        +S.t(c,105,'Hastane',orta)+S.t(c,196,'Diğer kurum',orta);
-      return s+iletim(S,[ [a+33,99],[c-42,99] ],t)
-        +grup(c,100,.97,monitor(S,false) + yol(S,'M-20 -10 h20 M-20 -4 h38 M-20 2 h32 M-20 8 h24','basic','none',1.6))+S.t(c-5,148,'Yetkili kullanıcı',orta);
+      const paylas = tip === 'ehr', yerel = S.w*.45, dis = S.w-60;
+      const yollar = [ [ [51,124],[51,90],[yerel-13,90],[yerel-13,100] ],
+        [ [51,152],[51,190],[dis+5,190],[dis+5,111] ] ];
+      const u = t*.30 % 1;
+      const raf = S.kutu(22,111,58,49,{r:4,dolgu:'chip',renk:'muted'})
+        + seri(3,i=>yol(S,`M28 ${119+14*i} h45 m-42 -3 v6 m5 -6 v6 m24 -3 h8`,'basic','none',1.8)).join('');
+      const aktar = (pts,i) => {
+        const konum = S.boyunca(pts,(u+i*.37)%1);
+        return S.cizgi(pts,{renk:'basic',w:2,kesik:i===1})
+          + grup(konum[0],konum[1],.54,kayitBelgesi(S,0,0,paylas));
+      };
+      return S.kutu(7,37,yerel+55,139,{r:12,renk:'basic',dolgu:'basic-soft',kesik:true})
+        + S.t(18,23,'Hastane iç ağı',{c:'k b'})
+        + aktar(yollar[0],0) + (paylas?aktar(yollar[1],1):'')
+        + raf + kurumKesiti(S,yerel,111,true)
+        + '<g opacity="'+(paylas?1:.58)+'">'+kurumKesiti(S,dis,111,paylas)+'</g>'
+        + S.t(51,73,'Kayıt',orta) + S.t(yerel,167,'Yerel birim',orta)
+        + S.t(dis,paylas?214:167,'Diğer kurum',orta)
+        + (paylas?grup(51,192,.77,kayitBelgesi(S,0,0,true)):'')
+        + S.t(S.w/2,235,paylas?'Şifreli kayda ortak erişim':'Hasta notuna yerel erişim',orta);
     },
-    metin:({tip})=>(tip==='emr'?'Yetkili kullanıcı hasta notlarını hastanenin intranetinden okur. [[K6 s. 375]]':'Kişisel sağlık belgesi birden çok kurum ve kuruluş arasında paylaşılır; şifrelenmiş ve güvenli saklanır, her yerden erişilebilir, kurumlar arası iş birliğini sağlar. [[K6 s. 375–376]]'),
+    metin:({tip})=>tip==='emr'?'Yetkili kullanıcı hasta notunu hastanenin iç ağından açar. [[K6 s. 375]]':'Farklı kurumların yetkili kullanıcıları aynı kişisel sağlık belgesine erişebilir. Kayıt şifrelenir ve güvenli saklanır. Bu erişim kurumlar arası iş birliğini destekler. [[K6 s. 375–376]]',
   });
+
 })();

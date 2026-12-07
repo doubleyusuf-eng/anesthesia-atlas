@@ -55,7 +55,7 @@ SAYFALAR['dersler/fizik/15a'] = {
 <section class="wrap blk ders-sec" id="fk15a-kritik">
   <h2>Işın hangi açıda dışarı çıkamaz?</h2>
   <p class="intro">Su altında maskeyle tam yukarı bakan bir dalgıç gökyüzünü görür. [[K6 s. 263]] Uzağa baktığında ise su yüzeyi ayna gibi davranır, deniz tabanındaki cisimleri yansıtabilir. [[K6 s. 263]]</p>
-  <div class="viz"><div class="viz-head"><h3>Camdan havaya giden ışını izleyin</h3></div><div data-viz="fk15a_esik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şekildeki açılar cam ve hava için yaklaşık indislerden Snell yasasıyla hesaplanır. [[K6 s. 261–264]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Camdan havaya giden ışını izleyin</h3></div><div data-viz="fk15a_esik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Camdaki kesikli eğik çizgiler kritik açıyı iki yönde gösterir. Aralarından yüzeye gelen ışın havaya geçer. Açılar Snell yasasıyla hesaplanır. [[K6 s. 261–264]]</p></div>
   <ol class="iskelet"><li><b>Kritik açının altında.</b> Suyun içinden yüzeye dik doğrultuya yakın gelen ışın havaya çıkar. [[K6 s. 262–263]] Eğik gelen ışın sudan havaya geçerken normalden uzaklaşır. [[K6 s. 262]]</li>
     <li><b>Kritik açıda.</b> Kırılma açısı 90° olduğunda kırılan ışın ara yüzey boyunca yönelir. [[K6 s. 263]] Tam bu durumu sağlayan geliş açısına kritik açı (<i>θ</i><sub>k</sub>) denir. [[K6 s. 263]]</li>
     <li><b>Kritik açının üstünde.</b> Işın bütünüyle geldiği ortama döner (tam iç yansıma). [[K6 s. 261–263]] Bu durum camdan veya kırılma indisi havanınkinden büyük başka bir ortamdan havaya yönelen ışıkta da görülebilir. [[K6 s. 263]]</li></ol>
@@ -67,7 +67,7 @@ SAYFALAR['dersler/fizik/15a'] = {
 <section class="wrap blk ders-sec" id="fk15a-lif">
   <h2>Optik lif ışığı nasıl taşır?</h2>
   <p class="intro">Işık, lifin ekseniyle küçük açı yapacak biçimde girmelidir. [[K6 s. 265]] Böylece çekirdeğin yan duvarına normale göre büyük açıyla gelir ve art arda tam iç yansımalarla uzun mesafe ilerler. [[K6 s. 263–265]]</p>
-  <div class="viz"><div class="viz-head"><h3>Lifin katmanlarını ve çekirdekteki ışını izleyin</h3></div><div data-viz="fk15a_lif"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Katman kalınlıkları ve ışın yolu şematiktir. [[K6 s. 264–265]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Lifin katmanlarını ve çekirdekteki ışını izleyin</h3></div><div data-viz="fk15a_lif"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Seçilen katmanın enine kesitteki sınırı kalın çizilmiştir. Katman kalınlıkları ve ışın yolu şematiktir. [[K6 s. 264–265]]</p></div>
   <ul class="ozet"><li><b>Çekirdek.</b> Son derece saf ve saydam silika camdan üretilir. [[K6 s. 264]] Çıplak çekirdek de ışık taşıyabilir, ancak yüzeyindeki kir veya yağ dış ortamın indisini yükseltip ışık kaybına yol açabilir. [[K6 s. 265]]</li>
     <li><b>Cam kaplama.</b> Çekirdeği dıştan sarar ve indisi daha düşüktür. [[K6 s. 265]] Böylece ışığın yansıdığı sınırda yüksek indisli taraf çekirdek olarak kalır. [[K6 s. 265]]</li>
     <li><b>Birincil koruyucu (primary buffer).</b> En dıştaki plastik tabaka, cam kaplamayı mekanik hasardan korur. [[K6 s. 265]]</li></ul>

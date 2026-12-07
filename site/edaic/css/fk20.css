@@ -7,5 +7,6 @@
   #fk20-diyatermi .sk-cz-l button { min-width: 0; overflow-wrap: anywhere; }
   [id^="fk20-"] .sk-svg .sk-t { font-size: 16px; }
   [id^="fk20-"] .sk-svg .sk-k { font-size: 14.5px; }
-  [id^="fk20-"] .sk-cz-svg text { font-size: 38px !important; }
+  #fk20-diyatermi .sk-cz-svg text,
+  [data-viz="fk20_sinif"] .sk-cz-svg[viewBox="0 0 1024 683"] text { font-size: 38px !important; }
 }

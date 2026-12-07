@@ -11,7 +11,7 @@
     x: eksen('Hacim oranı V/V₁', 0.5, 2, [0.5, 1, 1.5, 2]),
     y: eksen('Basınç oranı P/P₁', 0, 4, [0, 1, 2, 3, 4]),
     param: [{ ...oran, id: 'v', ad: 'Hacim oranı' }],
-    egriler: [{ f: v => 1 / v, renk: 'basic' }, { f: v => 2 / v, renk: 'clin', kesik: true }],
+    egriler: [{ f: v => 1 / v, ad: 'T₁', renk: 'basic' }, { f: v => 2 / v, ad: '2T₁', renk: 'clin', kesik: true }],
     noktalar: p => [{ x: p.v, y: 1 / p.v, renk: 'basic' }, { x: p.v, y: 2 / p.v, renk: 'clin' }],
     okuma: p => `Seçilen hacim ilk hacmin ${sayi(p.v)} katı. [[K6 s. 166–167]] Sürekli eğride basınç referansın ${sayi(1 / p.v)} katı, iki kat mutlak sıcaklığı gösteren kesikli eğride ${sayi(2 / p.v)} katıdır. [[K6 s. 167]] [[K6 s. 172]]`,
   });
@@ -19,7 +19,7 @@
   /* 3B: piston–silindir. Hacim kaydırıcısı pistonu taşır; sıcaklık seçimi moleküllerin hızını ve manometreyi değiştirir. */
   VIZ.fk09b_boyle3b = el => SEKIL.uc(el, {
     baslik: 'Kapalı silindirde Boyle yasası (3B)',
-    gorus: { target: [0, 0.42, 0], dist: 2.1, theta: 0.42, phi: 1.18, groundR: 1.4 },
+    gorus: { target: [0, 0.65, 0], dist: 2.9, theta: 0.42, phi: 1.18, groundR: 1.4 },
     param: [{ ...oran, id: 'v', ad: 'Hacim oranı V/V₁' }],
     secenek: { id: 'T', ad: 'Mutlak sıcaklık', liste: [{ d: '1', ad: 'T₁' }, { d: '2', ad: '2 × T₁' }] },
     kur(K, G, A) {
@@ -41,7 +41,7 @@
       put(gd, new THREE.Mesh(new THREE.CircleGeometry(0.1, 40), new THREE.MeshStandardMaterial({ map: kadran, roughness: 0.4 })), 0, 0, 0.001);
       const ibre = new THREE.Group(); ibre.position.z = 0.006; gd.add(ibre);
       put(ibre, new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.085, 0.006), std(0xC42638, 0.4)), 0, 0.036, 0);
-      const yol = new THREE.CatmullRomCurve3([[cx + R, 0.08, 0], [cx + 0.34, 0.08, 0], [cx + 0.46, 0.2, 0], [cx + 0.46, 0.39, 0]].map((a) => new THREE.Vector3(...a)));
+      const yol = new THREE.CatmullRomCurve3([ [cx + R, 0.08, 0], [cx + 0.34, 0.08, 0], [cx + 0.46, 0.2, 0], [cx + 0.46, 0.39, 0]].map((a) => new THREE.Vector3(...a)));
       put(G, new THREE.Mesh(new THREE.TubeGeometry(yol, 30, 0.012, 10, false), MAT.chrome));
       // moleküller
       const N = 160, m = new THREE.InstancedMesh(new THREE.SphereGeometry(0.011, 10, 8), new THREE.MeshStandardMaterial({ color: K.lin(0x2F6BFF), roughness: 0.35 }), N);
@@ -53,7 +53,7 @@
         const th = Math.random() * 6.283, ph = Math.acos(Math.random() * 2 - 1);
         V3.set([Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)], i * 3);
       }
-      const e1 = A.etiket('', [cx + 0.2, 0.98, 0]);
+      const e1 = A.etiket('', [cx + 0.32, 1.03, 0]);
       return {
         upd(dt, t, p) {
           const h = HB * p.v, ust = Y0 + h, T = +p.T, Pr = T / p.v;
@@ -89,24 +89,77 @@
     }],
   });
 
-  function sicaklikGrafigi(el, basinc) {
-    const nicelik = basinc ? 'basınç' : 'hacim';
-    const kaynak = basinc ? '[[K6 s. 172–173]]' : '[[K6 s. 170–171]]';
-    return SEKIL.grafik(el, {
-      ...boyut, baslik: 'Mutlak sıcaklık ve ' + nicelik,
-      x: eksen('Mutlak sıcaklık oranı T/T₁', 0, 2, [0, 0.5, 1, 1.5, 2]),
-      y: eksen(basinc ? 'Basınç oranı P/P₁' : 'Hacim oranı V/V₁', 0, 2, [0, 0.5, 1, 1.5, 2]),
-      param: [{ ...oran, id: 't', ad: 'Mutlak sıcaklık oranı' }],
-      egriler: [
-        { f: t => t < oran.min ? t : NaN, kesik: true, renk: 'muted' },
-        { f: t => t >= oran.min ? t : NaN },
-      ],
-      noktalar: p => [{ x: p.t, y: p.t }],
-      okuma: p => `Mutlak sıcaklık başlangıcın ${sayi(p.t)} katına geldiğinde ${nicelik} de başlangıcın ${sayi(p.t)} katı olur. ${kaynak} Kesikli parça doğrunun mutlak sıfıra doğru matematiksel uzantısını gösterir. ${kaynak}`,
+  // Tanecikler kabın kesitindeki farklı kirişler boyunca gidip gelir.
+  function tanecikler(S, t, sicaklik, kapaliKap) {
+    let svg = '';
+    for (let i = 0; i < 12; i++) {
+      const aci = i * 2.4, ofset = Math.sin(i * 1.73) * 31;
+      const yariKiris = Math.sqrt(47 ** 2 - ofset ** 2);
+      const faz = (i * 0.39 + t * 40 * Math.sqrt(sicaklik) / yariKiris) % 2;
+      const x = (1 - 2 * Math.abs(faz - 1)) * yariKiris;
+      const y = ofset;
+      const u = (x * Math.cos(aci) - y * Math.sin(aci)) / 47;
+      const v = (x * Math.sin(aci) + y * Math.cos(aci)) / 47;
+      // Dairesel yörünge alanını kap kesitine uyarla. Alt ucu daralan balon
+      // ile omuzlu silindirde tanecik merkezleri duvarın içinde kalır.
+      const genislik = kapaliKap ? 49 : 51 * (1 - 0.21 * v);
+      const px = kapaliKap ? u * genislik / Math.sqrt(1 - 0.72 * v * v) : u * genislik;
+      const py = kapaliKap ? 51 * v : 56 * v;
+      const iz = (faz < 1 ? -1 : 1) * 4 * Math.sqrt(sicaklik);
+      svg += S.cizgi([ [px + iz * Math.cos(aci), py + iz * Math.sin(aci)], [px, py] ], {
+        renk: kapaliKap ? 'clin' : 'basic', soluk: true, w: 2,
+      }) + S.daire(px, py, 3, { dolgu: kapaliKap ? 'clin' : 'basic', renk: 'paper', w: 1 });
+    }
+    return svg;
+  }
+
+  function gazModeli(S, t, sicaklik, rijit) {
+    const olcek = rijit ? 1 : Math.cbrt(sicaklik);
+    const govde = rijit
+      ? '<path d="M-18 -58 V-67 H18 V-58 Q53 -52 53 -29 V37 Q53 55 36 55 H-36 Q-53 55 -53 37 V-29 Q-53 -52 -18 -58Z" fill="var(--c-clin-soft)" stroke="var(--c-clin)" stroke-width="4"/><path d="M-21 -68 H21 M-18 -63 H18 M-36 54 H36" stroke="var(--muted)" stroke-width="4"/><path d="M-45 -26 Q-45 -40 -31 -46 M-45 -18 V25" fill="none" stroke="var(--c-clin)" opacity=".4" stroke-width="2"/>'
+      : '<path d="M0 64 C-13 57 -55 32 -55 -6 C-55 -40 -35 -58 0 -58 C35 -58 55 -40 55 -6 C55 32 13 57 0 64Z M0 64 l-5 8 h10Z" fill="var(--c-basic-soft)" stroke="var(--c-basic)" stroke-width="2.6"/><path d="M0 72 c8 7 -5 12 -1 17" fill="none" stroke="var(--muted)" stroke-width="1.5"/>';
+    return '<g transform="scale(' + olcek + ')">' + govde + tanecikler(S, t / olcek, sicaklik, rijit) + '</g>';
+  }
+
+  function sicaklikSahnesi(el, rijit) {
+    const oranAdi = rijit ? 'P/P₁' : 'V/V₁';
+    const sabit = rijit ? 'V sabit' : 'P sabit';
+    const kaynak = rijit ? '[[K6 s. 171–173]]' : '[[K6 s. 170–171]]';
+    return SEKIL.sahne(el, {
+      baslik: rijit ? 'Rijit kapta sıcaklık ve basınç' : 'Balonda sıcaklık ve hacim',
+      vb: [640, 270], vbDar: [350, 440], hareket: true,
+      param: [{ ...oran, id: 't', ad: 'Mutlak sıcaklık T/T₁', deger: 1.5 }],
+      ciz(S, t, p) {
+        const cx = S.dar ? 175 : 136, cy = S.dar ? 85 : 125;
+        const x = S.dar ? 58 : 318, y = S.dar ? 388 : 217;
+        const w = S.dar ? 262 : 285, h = S.dar ? 151 : 165;
+        const X = v => x + w * v / 2, Y = v => y - h * v / 2;
+        const renk = rijit ? 'clin' : 'basic';
+        let svg = '<g transform="translate(' + cx + ' ' + cy + ')">' + gazModeli(S, t, p.t, rijit) + '</g>';
+        svg += S.t(cx, S.dar ? 213 : 259, sabit + ' · ' + oranAdi + ' = ' + sayi(p.t), { a: 'middle', c: 'b', renk });
+        for (const v of [1, 2]) {
+          svg += S.cizgi([ [X(v), y], [X(v), Y(2)] ], { renk: 'line', w: 1 })
+            + S.cizgi([ [x, Y(v)], [X(2), Y(v)] ], { renk: 'line', w: 1 })
+            + S.t(X(v), y + 21, String(v), { a: 'middle' })
+            + S.t(x - 12, Y(v) + 5, String(v), { a: 'end' });
+        }
+        svg += S.cizgi([ [x, Y(2)], [x, y], [X(2), y] ], { renk: 'muted' })
+          + S.t(x - 9, y + 18, '0', { a: 'end' })
+          + S.t(x - 11, Y(2) - 12, oranAdi, { a: 'middle', c: 'b' })
+          + S.t(X(1), y + 43, 'Mutlak sıcaklık T/T₁', { a: 'middle' })
+          + S.cizgi([ [x, y], [X(0.5), Y(0.5)] ], { renk, kesik: true })
+          + S.cizgi([ [X(0.5), Y(0.5)], [X(2), Y(2)] ], { renk, w: 3 })
+          + S.cizgi([ [X(p.t), y], [X(p.t), Y(p.t)], [x, Y(p.t)] ], { renk: 'muted', w: 1, kesik: true })
+          + S.daire(X(p.t), Y(p.t), 6, { renk: 'paper', dolgu: renk });
+        return svg;
+      },
+      metin: p => (rijit
+        ? 'Kabın hacmi değişmez. Mutlak sıcaklık başlangıcın ' + sayi(p.t) + ' katıyken basınç da başlangıcın ' + sayi(p.t) + ' katıdır.'
+        : 'Balonun içindeki gaz miktarı ve basınç sabittir. Mutlak sıcaklık başlangıcın ' + sayi(p.t) + ' katıyken hacim de başlangıcın ' + sayi(p.t) + ' katıdır.') + ' ' + kaynak,
     });
   }
-  VIZ.fk09b_charles = el => sicaklikGrafigi(el, false);
-  VIZ.fk09b_basinc = el => sicaklikGrafigi(el, true);
+  VIZ.fk09b_charles = el => sicaklikSahnesi(el, false);
+  VIZ.fk09b_basinc = el => sicaklikSahnesi(el, true);
 
   VIZ.fk09b_termometre = el => SEKIL.cizim(el, {
     baslik: 'Gazlı Bourdon termometresi',
@@ -135,21 +188,20 @@
     okuma: p => `${p.d} m’de mutlak basınç yüzey basıncının ${sayi(basincOrani(p.d))} katıdır. [[K6 s. 174]] Seçilen sıcaklıkta (${273 + p.t} K) kabarcık hacmi yaklaşık <b>${sayi(kabarcikHacmi(p.d, p.t), 1)} mL</b> olur. [[K6 s. 173–174]]`,
   });
 
-  const yasalar = [
-    ['Boyle', 'PV = sabit', 'T ve n sabit', 'Sıcaklık sabitken basınç ile hacmin çarpımı korunur. [[K6 s. 167]]'],
-    ['Charles', 'V/T = sabit', 'P ve n sabit', 'Sıcaklığı değiştirirken basıncı korursanız hacim mutlak sıcaklıkla orantılı artar. [[K6 s. 170–171]]'],
-    ['Gay-Lussac', 'P/T = sabit', 'V ve n sabit', 'Hacmi koruduğunuzda mutlak sıcaklıktaki artış basınçta aynı oranda artış doğurur. [[K6 s. 172]]'],
-    ['Birleşik', 'PV/T = sabit', 'n sabit', 'Basınç, hacim ve sıcaklık birlikte değişse de gaz miktarı korununca bu oran aynıdır. [[K6 s. 173]]'],
-    ['Avogadro', 'V/n = sabit', 'P ve T sabit', 'Aynı sıcaklık ve basınçta hacim gazın mol sayısıyla doğru orantılıdır. [[K6 s. 175]]'],
-    ['Evrensel', 'PV = nRT', 'Gaz miktarı denklemde', 'Birleşik denklemin PV/T oranı gaz miktarıyla orantılıdır ve nR’ye eşittir. [[K6 s. 173–175]]'],
-  ];
-  VIZ.fk09b_yasalar = el => SEKIL.adim(el, {
-    baslik: 'Sabit kalan büyüklükten gaz denklemine', vb: [640, 152], vbDar: [350, 152], oto: false,
-    adimlar: yasalar.map(([ad, denklem, kosul, metin]) => ({
-      ad, metin, ciz: S => S.kutu(12, 12, S.w - 24, 55, { yazi: kosul, dolgu: 'basic-soft', renk: 'basic' })
-        + S.ok([ [S.w / 2, 69], [S.w / 2, 87] ], { renk: 'muted' })
-        + S.kutu(12, 89, S.w - 24, 51, { yazi: denklem, dolgu: 'accent-soft', renk: 'accent' }),
-    })),
+  VIZ.fk09b_yasalar = el => SEKIL.grafik(el, {
+    ...boyut, baslik: 'Evrensel denklemde gaz miktarı ve sıcaklık',
+    x: eksen('Hacim oranı V/V₁', 0.5, 2, [0.5, 1, 1.5, 2]),
+    y: eksen('Basınç oranı P/P₁', 0, 8, [0, 2, 4, 6, 8]),
+    param: [
+      { ...oran, id: 'n', ad: 'Gaz miktarı n/n₁', deger: 2 },
+      { ...oran, id: 't', ad: 'Mutlak sıcaklık T/T₁' },
+    ],
+    egriler: [
+      { f: v => 1 / v, renk: 'muted', kesik: true },
+      { f: (v, p) => p.n * p.t / v, renk: 'basic' },
+    ],
+    noktalar: p => [{ x: 1, y: p.n * p.t, renk: 'basic' }],
+    okuma: p => `Başlangıç hacminde (V/V₁ = 1) basınç oranı, gaz miktarı ve mutlak sıcaklık oranlarının çarpımıdır: ${sayi(p.n)} × ${sayi(p.t)} = <b>${sayi(p.n * p.t, 4)}</b>. [[K6 s. 175]]`,
   });
 
   const oksijenHacmi = kutle => (kutle / 32) * 8.31 * 273 / 101300 * 1000;

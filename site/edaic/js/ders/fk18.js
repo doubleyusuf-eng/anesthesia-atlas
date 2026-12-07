@@ -42,6 +42,26 @@
     return S.akis(path, t, { renk: color, n, hiz: milliamps / (15 * n), r: 3.8 });
   }
 
+  // İki gerilim aynı sıfırdan ve aynı ölçekle okunur.
+  function voltages(S, y, rows, maximum, reference) {
+    const left = S.dar ? 72 : 132, right = S.w - left;
+    const voltageX = value => left + (right - left) * value / maximum;
+    let svg = '';
+    rows.forEach(([name, value, color], i) => {
+      const cy = y + i * 27, x = voltageX(value);
+      svg += S.cizgi([ [left, cy], [right, cy] ], { renk: 'muted', w: 1 })
+        + S.cizgi([ [left, cy], [x, cy] ], { renk: color, w: 6 })
+        + S.daire(x, cy, 4, { renk: color, dolgu: 'paper', w: 2 })
+        + S.t(left - 10, cy + 5, name, { a: 'end', c: 'b k' })
+        + S.t(right + 9, cy + 5, fmt(value) + ' V', { c: 'b k', renk: color });
+    });
+    if (reference !== undefined) {
+      const x = voltageX(reference);
+      svg += S.cizgi([ [x, y - 10], [x, y + 37] ], { renk: 'muted', kesik: true });
+    }
+    return svg;
+  }
+
   // 1) Geleneksel akım (I), elektron akışı ve alternatif akım (AC)
   VIZ.fk18_akim = (el) => SEKIL.sahne(el, {
     baslik: 'Geleneksel akım yönü, elektron akışı ve alternatif akım',
@@ -227,7 +247,7 @@
   // 6) Seri ve paralel dirençler
   VIZ.fk18_direnc = (el) => SEKIL.sahne(el, {
     baslik: 'Seri ve paralel dirençler',
-    hareket: true, vb: [640, 280], vbDar: [360, 280],
+    hareket: true, vb: [640, 352], vbDar: [360, 352],
     secenek: sec('kip', 'Devre', [
       ['seri', 'Seri bağlama'],
       ['paralel', 'Paralel bağlama'],
@@ -261,7 +281,11 @@
           + label(S, cx, top + 30, fmt(i1) + ' mA', 'accent') + label(S, cx, lower + 30, fmt(6000 / r2) + ' mA', 'clin')
           + node(S, ...left) + node(S, ...right);
       }
-      return svg + label(S, cx, 255, 'Rₜ = ' + fmt(rt) + ' Ω');
+      return svg + label(S, cx, 251, 'Rₜ = ' + fmt(rt) + ' Ω')
+        + voltages(S, 285, [
+          ['V₁', series ? total * r1 / 1000 : besleme, 'basic'],
+          ['V₂', series ? total * r2 / 1000 : besleme, 'clin']
+        ], besleme);
     },
     metin: ({ kip, r1, r2 }) => {
       if (kip === 'seri') return `Seride aynı akım her dirençten geçer ve toplam direnç (${r1 + r2} Ω) her zaman en büyük dirençten büyüktür. [[K6 s. 311]]`;
@@ -278,7 +302,7 @@
   }
 
   VIZ.fk18_bolucu = (el) => SEKIL.sahne(el, {
-    baslik: 'Ölçü aletinin bölücü çıkışına etkisi', hareket: true, vb: [640, 350], vbDar: [360, 350],
+    baslik: 'Ölçü aletinin bölücü çıkışına etkisi', hareket: true, vb: [640, 376], vbDar: [360, 376],
     secenek: sec('kip', 'Ölçü aleti', [ ['bagli', 'Ölçer bağlı'], ['acik', 'Açık çıkış']]),
     param: [{ id: 'rl', ad: 'Ölçerin direnci', min: 240, max: 2400, adim: 240, deger: 240, birim: 'Ω' }],
     ciz(S, t, { kip, rl }) {
@@ -303,7 +327,9 @@
         + label(S, x - 16, b - 9, 'B') + label(S, x, base + 25, '0 V')
         + dial(S, meter, 201, connected ? out / 3 * 2 - 1 : -1, connected ? fmt(out) + ' V' : 'Ayrık', 'clin', -31)
         + label(S, meter, b - 36, 'Ölçer kolu', 'clin')
-        + label(S, cx, 327, 'B çıkışı   ' + fmt(out) + ' V');
+        + voltages(S, 316, [
+          ['Yüksüz', besleme / 2, 'basic'], ['B çıkışı', out, 'clin']
+        ], besleme / 2, besleme / 2);
     },
     metin: ({ kip, rl }) => kip === 'acik'
       ? 'Ölçer ayrıyken (örnek: 6 V, R₁ = R₂ = 240 Ω) iki eşit direnç kaynak gerilimini eşit paylaşır ve B noktasının gerilimi 3 V olur. [[K6 s. 311–312]]'
@@ -311,10 +337,10 @@
   });
 
   VIZ.fk18_wheatstone = (el) => SEKIL.sahne(el, {
-    baslik: 'Wheatstone köprüsünde sıfır yöntemi', hareket: true, vb: [640, 330], vbDar: [360, 330],
+    baslik: 'Wheatstone köprüsünde sıfır yöntemi', hareket: true, vb: [640, 402], vbDar: [360, 402],
     param: [
       { id: 'rtr', ad: 'Transdüser direnci', min: 120, max: 480, adim: 2, deger: 240, birim: 'Ω' },
-      { id: 'rvar', ad: 'Potansiyometre', min: 60, max: 240, adim: 1, deger: 119, birim: 'Ω' },
+      { id: 'rvar', ad: 'Potansiyometre', min: 60, max: 240, adim: 1, deger: 60, birim: 'Ω' },
     ],
     ciz(S, t, { rtr, rvar }) {
       const cx = S.w / 2, dx = S.dar ? 102 : 145;
@@ -337,7 +363,10 @@
       return svg + node(S, ...a) + node(S, ...b) + node(S, ...top) + node(S, ...bottom)
         + label(S, a[0] - 18, a[1] + 5, 'A') + label(S, b[0] + 18, b[1] + 5, 'B')
         + dial(S, cx, 160, diff / 2, (diff > 0 ? '+' : '') + fmt(diff) + ' V', diff === 0 ? 'ok' : 'accent')
-        + label(S, cx, 108, 'A − B');
+        + label(S, cx, 108, 'A − B')
+        + voltages(S, 342, [
+          ['A', va, 'accent'], ['B', vb, 'clin']
+        ], besleme, vb);
     },
     metin: ({ rtr, rvar }) => {
       const va = bol(120, rvar), vb = bol(240, rtr);

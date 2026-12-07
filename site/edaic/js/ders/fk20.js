@@ -84,34 +84,45 @@
   }
 
   VIZ.fk20_toprak = el => sahne(el, {
-    baslik:'Gövde ve yalıtım üzerinden akım yolları',
-    secenek: secim('Bağlantı', [ ['saglam','Topraklı gövde'],['kopuk','Topraksız gövde'],['ac','Kapasitif kaçak'] ]),
+    baslik:'Lamba gövdesinde arıza ve yalıtılmış telde AC kaçağı',
+    secenek:secim('Bağlantı',[ ['saglam','Topraklı gövde'], ['kopuk','Topraksız gövde'], ['ac','Kapasitif kaçak'] ]),
     ciz(S,t,{kip}) {
-      const ac = kip === 'ac', koruma = kip === 'saglam', faz = 2 + Math.sin(t*3);
-      let s = kol(S) + yol(S,'M238 157h83q5 0 5 5t-5 5h-83q-5 0 -5 -5t5 -5Zm66 10v17','muted','line')
-        + zemin(S,304,194) + ad(S,284,133,'Yatak');
+      const ac = kip === 'ac', saglam = kip === 'saglam';
+      const faz = 2 + Math.sin(3*t);
+      const hasta = [ [146,93],[183,105],[207,125],[257,149],[255,162],[304,162],[304,184] ];
+      let s = yol(S,'M234 157h87a5 5 0 0 1 0 10h-87a5 5 0 0 1 0 -10Zm67 10h6v18h-6Z','muted','line')
+        + zemin(S,304,195) + kol(S) + ad(S,291,121,'Yatak');
       if (ac) {
-        s += yol(S,'M37 76l116 6 -1 15 -116 -6Z','basic','basic-soft')
-          + yol(S,'M24 82l124 7','basic','none',3)
-          + ad(S,87,56,'Yalıtılmış AC teli','basic')
-          + yol(S,'M129 90l10 1m-10 5l10 1','accent','none',2);
+        // İletken kesiti: metal çekirdek bütünüyle yalıtkan bir kılıf içinde.
+        s += yol(S,'M22 73l126 12q7 1 6 8t-7 8L21 89q-9 -1 -7 -9t8 -7Z','basic','basic-soft')
+          + yol(S,'M18 80l128 13','basic','none',3)
+          + yol(S,'M91 59l14 8 4 15','muted','none',1)
+          + ad(S,75,52,'Yalıtkan kılıf')
+          + yol(S,'M127 94l11 1m-12 5l11 1','accent','none',2)
+          + iz(S,hasta,faz,'accent',4);
       } else {
-        s += ampul(S,122,101,true) + yol(S,'M56 156h40l-5 -9H75V76l27 -16 8 9 9 -4 -12 -18 -44 23v77Z','muted','line')
-          + yol(S,'M108 65q13 -8 24 3l19 22q-14 9 -53 9l6 -26Z','basic','basic-soft')
-          + yol(S,'M31 142h38V78l36 -22 11 15','warn','none',2)
-          + ad(S,98,28,'Arızalı lamba');
-        const pe = [ [69,144],[42,144],[42,185] ];
-        if (koruma) s += iz(S,pe,faz,'ok');
-        else s += yol(S,'M69 144H53m-12 9v32','muted');
-        s += zemin(S,42,196);
+        // Kol ve metal başlık kesiti; fazın açık ucu başlığın iç duvarına değiyor.
+        s += yol(S,'M28 161q0 -9 9 -10l26 -3V77q0 -7 5 -10l35 -22 6 9 -35 25v69l17 4q7 2 7 9Z','muted','line')
+          + ampul(S,121,91,true)
+          + yol(S,'M101 54q15 -9 29 7l19 30q-24 12 -53 6l3 -32Z','basic','basic-soft')
+          + yol(S,'M100 95q25 3 45 -6','basic','none',1)
+          + ad(S,98,24,'Lamba gövdesi');
+        const besleme = [ [15,137],[67,137],[67,77],[102,54],[116,57] ];
+        const govde = saglam ? [ [116,57],[104,51],[70,74],[70,145],[40,145],[40,184] ]
+          : [ [116,57],[130,64],[146,90],[146,93],...hasta.slice(1) ];
+        s += iz(S,besleme,faz,'warn',3) + iz(S,govde,faz,saglam ? 'ok' : 'warn',7)
+          + yol(S,'M113 58l5 -7 -1 6 5 -2 -7 9','crit','warn-soft',1.5)
+          + zemin(S,40,195);
+        if (!saglam) s += yol(S,'M70 145H51l-4 -5m-7 16v28','muted');
+        s += ad(S,23,122,'Faz','warn') + ad(S,209,44,'Arıza noktası','crit')
+          + yol(S,'M172 49l-25 1 -23 6','muted','none',1);
       }
-      if (!koruma) s += iz(S,[ [148,94],[188,110],[210,130],[258,148],[254,161],[304,161],[304,184] ],faz, ac ? 'accent' : 'warn',ac ? 3 : 6);
-      return s + ad(S,174,220,koruma ? 'Düşük dirençli koruma yolu' : ac ? 'Yalıtım üzerinden kuplaj' : 'Hastadan geçen dönüş yolu',koruma ? 'ok' : 'warn');
+      return s + ad(S,180,219,ac ? 'Yalıtım üzerinden kapasitif kaçak' : saglam ? 'Arıza akımı → koruma iletkeni' : 'Arıza akımı → el → yatak',saglam ? 'ok' : 'accent');
     },
-    metin: ({kip}) => ({
-      saglam:'Faz gövdeye değdiğinde düşük dirençli koruyucu iletken arıza akımını toprağa taşır. [[K6 s. 332–333]]',
-      kopuk:'Toprak teli kopuksa lamba gövdesi ile topraklı yatağa birlikte dokunan hasta dönüş yolunu tamamlar. [[K6 s. 332–333]]',
-      ac:'İletken ile parmak arasındaki yalıtım bir dielektrik gibi davranır. Alternatif gerilim kapasitif kaçak akımına yol açabilir. [[K6 s. 334–335]]',
+    metin:({kip}) => ({
+      saglam:'Fazın gövdeye değdiği noktadan başlayan arıza akımı, düşük dirençli koruma iletkeni üzerinden toprağa döner. [[K6 s. 332–333]]',
+      kopuk:'Koruma iletkeni kopunca lamba gövdesine ve topraklı yatağa dokunan hasta dönüş yoluna girer. [[K6 s. 332–333]]',
+      ac:'Metal tel ve parmak arasında yalıtkan kılıf kalır. Alternatif gerilim bu kapasitif bağlantı üzerinden küçük bir kaçak akım oluşturabilir. [[K6 s. 334–335]]',
     })[kip],
   });
 
@@ -150,37 +161,55 @@
       : (t >= 2 ? 'RCD, faz ve nötr akımları arasındaki farkı algılayarak beslemeyi keser.' : 'Toprak teli kopukken hasta üzerinden dönen kaçak, nötrden dönen akımı azaltır.') + ' [[K6 s. 335–336]]',
   });
 
-  VIZ.fk20_sinif = el => sahne(el, {
-    baslik:'Santral kateter ve el üzerinden geçen akım yolları',
-    secenek:secim('Giriş noktası',[ ['parmak','Sol başparmak'], ['kateter','Santral kateter'] ]),
-    ciz(S,t,{kip}) {
-      const ic = kip === 'kateter';
-      // Önden göğüs ve hastanın sola uzattığı eli aynı düzlemde gösterilir.
-      let s = yol(S,'M33 213l5 -82q2 -24 22 -31l24 -8 4 -16q-10 -7 -12 -21l-2 -13q-1 -25 23 -27 25 -2 28 23l-1 16q-1 14 -11 22l4 16 27 8q16 5 23 18l23 37 51 -13 16 -10 11 -22q3 -6 7 -4 5 1 2 9l-4 17 33 -9q10 -2 11 2 2 5 -7 8l-26 10 22 -3q9 -1 8 4 0 4 -8 6l-21 5 17 -1q7 0 5 5 -1 3 -8 5l-17 3q5 4 -2 7l-21 1 -18 -6 -66 19q-11 2 -18 -8l-11 -14 5 36Z','muted','basic-soft')
-        + yol(S,'M83 91q14 20 33 0m-35 16q14 -3 21 5 8 -8 30 -7m13 16q-3 29 4 44m-94 -47q8 27 5 48','muted','none',1.2)
-        + yol(S,'M105 132q-6 -10 0 -15l-2 -9 6 -3 4 10 3 -5 4 3 -2 7q9 -1 12 7 4 13 -4 29 -14 -3 -21 -12 -3 -5 0 -12Z','clin','clin-soft')
-        + yol(S,'M99 79q-4 15 4 28l7 16','basic','none',4)
-        + yol(S,'M109 123q8 9 14 10','clin','none',1.2);
-      const pts = ic ? [ [99,79],[99,96],[110,123],[118,134],[148,129],[180,171],[243,156],[271,147],[311,127] ]
-        : [ [274,108],[267,133],[266,142],[288,136],[311,127] ];
-      s += iz(S,pts,t,ic ? 'clin' : 'accent',ic ? 8 : 3);
-      return s + ad(S,228,39,ic ? 'Santral kateter' : 'Sol başparmak',ic ? 'clin' : 'accent')
-        + yol(S,ic ? 'M189 45h-34l-56 34' : 'M235 46h20l19 57','muted','none',1)
-        + ad(S,266,206,'Sol işaret parmağı')
-        + yol(S,'M306 191l19 -17v-36l-12 -10','muted','none',1);
-    },
-    metin:({kip}) => kip === 'parmak' ? 'Başparmak ile işaret parmağı arasındaki akım yolu elde kalır. [[K6 s. 337]]'
-      : 'Santral kateter deri engelini aşar. İşaret parmağına giden akım kalpten geçebilir. Kalbe doğrudan uygulanan 50 μA fibrilasyona yol açabilir. [[K6 s. 337]]',
-  });
+  VIZ.fk20_sinif = el => {
+    const resim = { resim:'img/fizik/20-mikrosok.webp', en:1024, boy:683 };
+    const cikis = { x:994, y:510, ad:'Sol işaret parmağı', metin:'İki örnekte de akımın çıkış noktası sol işaret parmağıdır. [[K6 s. 337]]' };
+    const temizle = SEKIL.cizim(el, {
+      baslik:'Mikroşokta giriş ve çıkış noktaları',
+      giris:'Kesikli iz olası akım yolunu gösterir. Giriş ve çıkış noktalarını seçin. [[K6 s. 337]]',
+      gorunumler:[
+        { ...resim, ad:'Santral kateter', noktalar:[
+          { x:151,y:152,ad:'Kateter bağlantısı',metin:'Kateterden giren akım, derinin yüksek direncini aşarak kalbe yaklaşabilir. [[K6 s. 337]]' },
+          { x:365,y:345,ad:'Kalp',metin:'Kalbe doğrudan ulaşan 50 μA gibi küçük bir akım ventriküler fibrilasyona yol açabilir. [[K6 s. 337]]' },
+          cikis,
+        ] },
+        { ...resim, ad:'Parmak teması', kirp:[754,360,270,270], noktalar:[
+          { x:944,y:439,ad:'Sol başparmak',metin:'Başparmaktan girip aynı elin işaret parmağından çıkan akım elde yerel bir yol izler. [[K6 s. 337]]' },
+          cikis,
+        ] },
+      ],
+    });
+    // Kit nokta seçildiğinde SVG'yi yeniden kurar. Yolu resim ile noktalar arasına yerleştir.
+    function yoluCiz() {
+      const svg = el.querySelector('.sk-cz-svg');
+      if (svg.querySelector('.fk20-akim-izi')) return;
+      const yerel = el.querySelector('[data-g="1"]').getAttribute('aria-pressed') === 'true';
+      const d = yerel ? 'M944 439 Q927 463 901 482 Q930 494 994 510'
+        : 'M151 152 Q182 137 218 115 T252 100 Q277 107 292 175 T303 286 Q309 319 365 345 Q432 307 538 308 Q564 366 606 474 Q686 513 814 524 Q887 499 994 510';
+      svg.querySelector('image').insertAdjacentHTML('afterend',
+        '<g class="fk20-akim-izi" pointer-events="none" fill="none" stroke-linecap="round">' +
+        '<path d="' + d + '" stroke="var(--paper)" stroke-width="6"/>' +
+        '<path d="' + d + '" stroke="var(--c-clin)" stroke-width="3.4" stroke-dasharray="9 6"/></g>');
+    }
+    yoluCiz();
+    el.addEventListener('click', yoluCiz);
+    el.addEventListener('keydown', yoluCiz);
+    return () => {
+      el.removeEventListener('click', yoluCiz);
+      el.removeEventListener('keydown', yoluCiz);
+      temizle();
+    };
+  };
 
   VIZ.fk20_statik = el => sahne(el, {
-    baslik:'Sürtünmeden sonra taban ve halıdaki yük', sure:6,
+    baslik:'Sürtünme, yük ayrılması ve yükün dağılması', sure:8,
     secenek:secim('Hava',[ ['kuru','Kuru'], ['nemli','Nemli'] ]),
     ciz(S,t,{kip}) {
-      const nemli = kip === 'nemli', kayma = t < 2 ? 12*Math.sin(t*Math.PI*2) : 0;
-      const yukselme = Math.min(1,Math.max(0,t-2));
+      const temas = t < 3, nemli = kip === 'nemli';
+      const kayma = temas ? 11*Math.sin(2*Math.PI*t) : 0;
+      const yukselme = S.clamp(t-3,0,1);
       const dy = -26*yukselme;
-      const kalan = nemli ? Math.max(0.1,1-Math.max(0,t-2)/3.5) : 1;
+      const kalan = nemli ? 1-S.clamp((t-4)/3,0,1) : 1;
       let s = yol(S,'M28 155h304v19H28Z','basic','basic-soft');
       for(let x=30;x<330;x+=7) s += yol(S,`M${x} 155q-4 -11 0 -11t5 11`,'basic','none',1.5);
       let ayak = yol(S,'M84 37l47 1 -1 38q5 10 20 15l34 11 28 4q22 2 27 18l-2 9H65l-2 -15 7 -39 11 -3Z','muted','basic-soft')
@@ -188,17 +217,24 @@
         + yol(S,'M64 125q67 7 110 5 43 0 65 -8l-1 13q-7 8 -57 8l-116 -4Z','basic','basic-soft')
         + yol(S,'M140 91l-8 7m18 -4l-8 7m18 -4l-8 7','muted');
       for (let i=0;i<6;i++) {
-        const x=83+26*i;
-        ayak += `<g opacity="${kalan}">${ad(S,x,138,'−','clin')}</g>`;
+        const x = 83 + 26*i;
+        // Ardışık temaslarda elektron halıdan tabana geçerken karşı yük yerinde kalır.
+        const aktarim = S.clamp((t - 0.43*i)*2.5,0,1);
+        if (aktarim <= 0 || kalan <= 0) continue;
         s += `<g opacity="${kalan}">${ad(S,x,170,'+','accent')}</g>`;
+        if (aktarim < 1) {
+          const y = S.lerp(155,135,aktarim);
+          s += ad(S,x+kayma*aktarim,y,'−','clin');
+        } else {
+          ayak += `<g opacity="${kalan}">${ad(S,x,137,'−','clin')}</g>`;
+        }
       }
       s += `<g transform="translate(${kayma} ${dy})">${ayak}</g>`;
-      if(nemli && t>2) {
-        const u = Math.min(1,(t-2)/3.5);
-        s += `<g opacity="${1-u}">${ad(S,226+61*u,116-30*u,'−','clin')}${ad(S,246+40*u,162-22*u,'+','accent')}</g>`;
-      }
-      return s + ad(S,276,54,'Taban') + yol(S,'M270 60l-40 44','muted','none',1)
-        + ad(S,281,197,'Naylon halı','basic') + ad(S,113,216,nemli ? 'Yük giderek dağılır' : 'Yüzey yükü birikir',nemli ? 'basic' : 'clin');
+      const evre = temas ? 'Sürtünme ve elektron aktarımı'
+        : yukselme < 1 ? 'Yüzeyler ayrılıyor'
+        : nemli ? 'Yüzey yükleri dağılıyor' : 'Zıt yükler yüzeylerde kalır';
+      return s + ad(S,284,58,'Taban') + yol(S,`M275 64L237 ${123+dy}`,'muted','none',1)
+        + ad(S,289,197,'Naylon halı','basic') + ad(S,157,217,evre,nemli ? 'basic' : 'clin');
     },
     metin:({kip}) => kip === 'kuru' ? 'Sürtünmeyle elektronlar bir yüzeyden diğerine geçer. Kuru havada zıt yükler birikebilir ve boşalma kıvılcımı oluşabilir. İşaretler örnek bir yük ayrımını gösterir. [[K6 s. 339]]'
       : 'Nemli hava daha iletkendir. Sürtünmeyle ayrılan yükler giderek dağılır. [[K6 s. 339]]',
@@ -223,7 +259,7 @@
         { x: 237, y: 171, ad: 'Unipolar kalem (aktif elektrot)', metin: '0,4–3 MHz (genelde 1 MHz) RF akımı hasta dokusuna küçük alandan iletir; hasta devrenin parçasıdır. [[K6 s. 340]]' },
         { x: 52, y: 283, ad: 'Aktif elektrodun bıçak ucu', metin: 'Küçük uçla temas eden hücreler 1000 °C’nin üzerine çıkabilir, doku suyu kaynar ve damarlar koterize olur. [[K6 s. 340]]' },
         { x: 265, y: 360, ad: 'Hasta dönüş plağı (dispersif)', metin: 'Geniş alan ve iyi kanlanan dokuya tam temas ederek dönüşte akım yoğunluğunu düşürür; kemik çıkıntıdan kaçınılır ve hasta metal masaya değmemelidir. [[K6 s. 341]]' },
-        { x: 424, y: 249, ad: 'Dönüş kablosu', metin: 'Akımı hastadan jeneratöre geri taşır; gevşek veya küçük temas alanında ciddi yanıklar oluşabilir. [[K6 s. 340–341]]' },
+        { x: 424, y: 249, ad: 'Dönüş kablosu', metin: 'Akımı hastadan jeneratöre geri taşır; dönüş plağı düzgün yapışmaz veya temas alanı küçülürse ciddi yanıklar oluşabilir. [[K6 s. 340–341]]' },
         { x: 879, y: 196, ad: 'Yalıtımlı bipolar sap', metin: 'Forsepsin iki kolunu elektriksel olarak ayırır; ayrı bir dönüş plağına gerek kalmaz. [[K6 s. 342]]' },
         { x: 733, y: 254, ad: 'Forsepsin iki kolu', metin: 'Akım yolu yalnızca forseps uçları arasındaki kısa mesafeyle sınırlıdır; kalp pili girişimi unipolardan düşüktür. [[K6 s. 342]]' },
         { x: 558, y: 377, ad: 'Bipolar forseps uçları', metin: 'Mikrokoagülasyon ve periferik bölgelerde noktasal koagülasyon sağlar; daha yerel kaldığından unipolardan daha az güçlü algılanabilir. [[K6 s. 342]]' },
