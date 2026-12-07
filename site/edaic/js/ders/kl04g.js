@@ -515,4 +515,45 @@
         : 'Şokun ' + p.an + ' üzerine düşmesi ventrikül fibrilasyonu dahil daha ciddi aritmi başlatabilir. [[K7 s. 902]]'
     });
   };
+
+  VIZ.kl04g_cea = (el) => SEKIL.cizim(el, {
+    baslik: 'Uyanık karotis endarterektomisi: rejyonal anestezi ve izlem',
+    giris: 'KEA için baş pozisyonunu, yüzeyel blok alanını ve karşı el muayenesini inceleyin. [[K7 s. 897–900]]',
+    gorunumler: [{
+      ad: 'Ameliyathane düzeni',
+      resim: 'img/klinik/04g-cea.webp',
+      en: 1024, boy: 687,
+      noktalar: [
+        { x: 420, y: 270, ad: 'Boyun kesi hattı (karotis kılıfı)', metin: 'Hastaların önemli bir kısmında cerrah, blok yapılsa da karotis kılıfına ek lokal anestezik verir. [[K7 s. 900]]' },
+        { x: 350, y: 283, ad: 'Yüzeyel servikal pleksus bloğu yeri (C2–C4)', metin: 'Yüzeyel blok C2–C4 sinirlerini bloke eder, hasta rahat ve uyanık kalır; derin blok gerekmez. [[K7 s. 899–900]]' },
+        { x: 750, y: 532, ad: 'Radiyal arter kanülü', metin: 'Karotis cerrahisinde arter basıncı izlemi hemen her zaman invaziv yapılır. [[K7 s. 897]]' },
+        { x: 262, y: 175, ad: 'NIRS pedi', metin: 'NIRS, klemp sırasında hemisfer desatürasyonunu ve şant gereğini hızlı gösterebilir; uyanık hastada en güvenilir ölçüt nörolojik muayenedir. [[K7 s. 899–900]]' },
+        { x: 556, y: 382, ad: 'V5 elektrodu', metin: 'İskemiyi saptamak için EKG izlemine V5 derivasyonu dahil edilir. [[K7 s. 897]]' },
+        { x: 842, y: 185, ad: 'Karşı el sıkma topu', metin: 'Bilinç düzeyi, konuşma ve karşı el sıkma gücü asgari nörolojik muayenedir; yeni defisit hemen fark edilir. [[K7 s. 900]]' },
+        { x: 335, y: 175, ad: 'Yüz açık örtü (konuşma)', metin: 'Minimal sedasyonla sohbet sürdürülerek konuşma ve bilinç değişimi anında fark edilir. [[K7 s. 900]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl04g_kardiyoversiyon = (el) => SEKIL.cizim(el, {
+    baslik: 'Elektif kardiyoversiyon ünitesi ve hazırlık',
+    giris: 'İşlem öncesinde defibrilatörü, ped yerleşimini ve eksiksiz hava yolu/resüsitasyon hazırlığını denetleyin. [[K7 s. 901–903]]',
+    gorunumler: [{
+      ad: 'İşlem odası düzeni',
+      resim: 'img/klinik/04g-kardiyoversiyon.webp',
+      en: 1024, boy: 687,
+      noktalar: [
+        { x: 335, y: 225, ad: 'Defibrilatör (400 J’ye kadar)', metin: '400 J’ye kadar senkron veya asenkron şok ve transkütan pacing yapabilen defibrilatör hazır bulunur. [[K7 s. 903]]' },
+        { x: 648, y: 315, ad: 'Ön ped', metin: 'Anterolateral yerleşimde üst göğüste sternum sağına yerleştirilir. [[K7 s. 901]]' },
+        { x: 632, y: 392, ad: 'Yan ped', metin: 'Anterolateral yerleşimde ikinci ped sol 5. interkostal aralıkta midklaviküler hatta, ön-arka yerleşimde apeks üzerine konur. [[K7 s. 901]]' },
+        { x: 565, y: 518, ad: 'Nabız oksimetresi', metin: 'Asgari izlemin parçası olarak işlem boyunca oksijenasyon izlenir. [[K7 s. 903]]' },
+        { x: 565, y: 295, ad: 'Kan basıncı manşonu', metin: 'EKG ve SpO₂ ile birlikte kan basıncı yakından takip edilir. [[K7 s. 903]]' },
+        { x: 645, y: 455, ad: 'Güvenilir İV yol', metin: 'Güvenilir damar yolu asgari donanımdadır. [[K7 s. 903]]' },
+        { x: 715, y: 205, ad: 'Balon-maske + %100 O₂', metin: '%100 oksijen verebilen çalışır balon-maske ve duvar prizi ya da dolu tüp bulunur. [[K7 s. 903]]' },
+        { x: 900, y: 200, ad: 'Aspiratör', metin: 'Çalışır durumda aspirasyon düzeneği asgari donanımdadır. [[K7 s. 903]]' },
+        { x: 880, y: 445, ad: 'Hava yolu tepsisi', metin: 'Oral/nazal hava yolları, uygun laringoskop ve endotrakeal tüpler hazırlanır. [[K7 s. 903]]' },
+        { x: 88, y: 365, ad: 'Resüsitasyon arabası', metin: 'En az bir sedatif-hipnotik ve süksinilkolin içeren ilaç seti ile KPR için gerekli tüm ilaç ve ekipman bulunur. [[K7 s. 903]]' }
+      ]
+    }]
+  });
 })();

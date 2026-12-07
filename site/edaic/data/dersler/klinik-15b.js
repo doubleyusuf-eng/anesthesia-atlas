@@ -50,8 +50,18 @@ const KL15B_NOKTA = {
     [653,272,'Optik sinir','Retrobulber giriş sırasında optik sinir hasarı gelişebilir ve sinirin kılıfına enjeksiyon lokal anesteziğin BOS’a yayılmasını açıklayabilir. [[K7 s. 1456]]']
   ],
   kanul: [
-    [802,163,'Kıvrımlı gövde','Kıvrımlı kanül, makasla önceden açılmış ve göz küresinin eğriliğini izleyerek ekvatoru geçen yola yerleştirilir. [[K7 s. 1458]]'],
-    [998,84,'Künt uç','Sub-Tenon blok için özel künt kanül kullanılır ve göz forsepsle sabit tutulurken kanül üzerinden 3–4 mL lokal anestezik verilir. [[K7 s. 1458]]']
+    [520,640,'Konjonktiva ve Tenon fasyası','Topikal anesteziden sonra inferonazal kadranda konjonktiva ve Tenon fasyası forsepsle birlikte kaldırılır. [[K7 s. 1458]]'],
+    [580,598,'İnferonazal kesi','Künt uçlu makasla küçük bir kesi açılıp küre eğriliğini izleyerek ekvatoru aşan episkleral yol hazırlanır. [[K7 s. 1458]]'],
+    [720,678,'Kıvrımlı künt gövde','Göz küresinin eğriliğini izleyen özel künt kanül Tenon fasyası altında ekvatoru aşacak biçimde ilerletilir. [[K7 s. 1458]]'],
+    [895,880,'Kanül göbeği ve enjektör','Göz forsepsle sabit tutulurken kanül üzerinden 3–4 mL lokal anestezik enjekte edilir. [[K7 s. 1458]]'],
+    [450,240,'Kapak spekulumu','Fasiyal blok kapak spekulumunun yerleştirilmesini sağlar. [[K7 s. 1459]]']
+  ],
+  fasiyal: [
+    [343,390,'Van Lint bloğu','Şekil 36–3’te (1) gösterilen fasiyal blok tekniğidir; başlıca komplikasyon cilt altı kanamadır. [[K7 s. 1459]]'],
+    [313,525,'Atkinson bloğu','Şekil 36–3’te (2) gösterilen fasiyal blok tekniğidir; başlıca komplikasyon cilt altı kanamadır. [[K7 s. 1459]]'],
+    [616,543,'O’Brien bloğu','Şekil 36–3’te (3) gösterilen fasiyal blok tekniğidir; başlıca komplikasyon cilt altı kanamadır. [[K7 s. 1459]]'],
+    [607,686,'Nadbath bloğu (önerilmez)','Fasiyal sinir dış kulak yolunun altında stilomastoid foramenden çıkarken hedeflenir; vagus ve glossofaringeale yakındır; vokal kord paralizisi, laringospazm ve disfaji nedeniyle önerilmez. [[K7 s. 1459]]'],
+    [455,508,'Fasiyal sinir dalları','Fasiyal blok hastanın kapaklarını sıkmasını engeller ve spekulumun yerleştirilmesini sağlar. [[K7 s. 1459]]']
   ]
 };
 const KL15B_DALLAR = {
@@ -133,6 +143,7 @@ ${kl15bSekil('kanul','Episkleral kanülün biçimi','Sub-Tenon blokta künt uçl
 <li>Göz hâlâ forsepsle sabit tutulurken kanül yerleştirilir ve 3–4 mL lokal anestezik verilir. [[K7 s. 1458]]</li></ol>
 <p>Sub-Tenon blokta komplikasyonlar retrobulber ve peribulber tekniklerden belirgin biçimde daha azdır. [[K7 s. 1458]] Yine de göz perforasyonu, kanama, selülit, kalıcı görme kaybı ve ilacın BOS’a yayılması bildirilmiştir. [[K7 s. 1458]]</p>
 <h3>Kapak spekulumu için fasiyal blok</h3>
+${kl15bSekil('fasiyal','Fasiyal sinir blok yerleri','Van Lint, Atkinson ve O’Brien tekniklerinde başlıca komplikasyon cilt altı kanamadır; Nadbath önerilmez. [[K7 s. 1459]]')}
 <p>Fasiyal blok hastanın kapaklarını sıkmasını engeller ve kapak spekulumunun yerleştirilmesini sağlar. [[K7 s. 1459]] Van Lint, Atkinson ve O’Brien tekniklerinde başlıca komplikasyon cilt altı kanamadır. [[K7 s. 1459]]</p>
 <p>Nadbath tekniğinde fasiyal sinir, dış kulak yolunun altında stilomastoid foramenden çıkarken hedeflenir. [[K7 s. 1459]] Vagus ve glossofaringeal sinirler yakındadır. [[K7 s. 1459]] Vokal kord paralizisi, laringospazm, disfaji ve solunum sıkıntısıyla ilişkilendirildiği için bu teknik önerilmez. [[K7 s. 1459]]</p></section>
 

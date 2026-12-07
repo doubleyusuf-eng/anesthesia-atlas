@@ -237,13 +237,23 @@
   VIZ.kl08c_pron = (el) => SEKIL.cizim(el, {
     baslik: 'Yüzüstü hastada baş, göğüs, karın ve kol',
     giris: 'Baş desteğini, göğsün taşıdığı yükü ve karın altındaki boşluğu sırayla inceleyin. [[K7 s. 1137]]',
-    gorunumler: [{ ad: 'Yandan', resim: 'img/klinik/08c-pron.webp', en: 1024, boy: 342, kirp: [0, 0, 625, 217],
-      noktalar: [
-        { x: 71, y: 111, ad: 'Baş yastığı', metin: 'Yüzü aralıklarla kontrol ederek gözlerin, burnun ve kulakların basısız kaldığını doğrulayın. [[K7 s. 1137]]' },
-        { x: 253, y: 155, ad: 'Göğüs desteği', metin: 'Göğsün iki yanını paralel destekler taşır, böylece ventilasyon kolaylaşır. [[K7 s. 1137]]' },
-        { x: 396, y: 150, ad: 'Serbest karın', metin: 'Karnın serbest kalması epidural venlerdeki basınç artışını hafifletebilir. [[K7 s. 1137]]' },
-        { x: 422, y: 106, ad: 'Gövde yanındaki kol', metin: 'Kol gövdenin yanında rahatça tutulabilir veya omuz aşırı abdüksiyona getirilmeden dirsek bükülü uzatılabilir. [[K7 s. 1137]]' }
-      ] }]
+    gorunumler: [
+      { ad: 'Yastıkla', resim: 'img/klinik/08c-pron.webp', en: 1024, boy: 342, kirp: [0, 0, 625, 217],
+        noktalar: [
+          { x: 71, y: 111, ad: 'Baş yastığı', metin: 'Yüzü aralıklarla kontrol ederek gözlerin, burnun ve kulakların basısız kaldığını doğrulayın. [[K7 s. 1137]]' },
+          { x: 253, y: 155, ad: 'Göğüs desteği', metin: 'Göğsün iki yanını paralel destekler taşır, böylece ventilasyon kolaylaşır. [[K7 s. 1137]]' },
+          { x: 396, y: 150, ad: 'Serbest karın', metin: 'Karnın serbest kalması epidural venlerdeki basınç artışını hafifletebilir. [[K7 s. 1137]]' },
+          { x: 422, y: 106, ad: 'Gövde yanındaki kol', metin: 'Kol gövdenin yanında rahatça tutulabilir veya omuz aşırı abdüksiyona getirilmeden dirsek bükülü uzatılabilir. [[K7 s. 1137]]' }
+        ] },
+      { ad: 'Üç pimle', resim: 'img/klinik/08c-pron-pim.webp', en: 1024, boy: 572,
+        noktalar: [
+          { x: 215, y: 185, ad: 'Üç pimli baş tutucu', metin: 'Uzun girişimlerde yüzü basıdan tamamen kurtarmak için pim veya tong ile tespit seçilebilir; boyun nötral tutulur. [[K7 s. 1136–1137]]' },
+          { x: 205, y: 265, ad: 'Serbest yüz ve gözler', metin: 'Yüz boşta kalır; göz küreleri kornea abrazyonu ve retina iskemisinden korunur. [[K7 s. 1137]]' },
+          { x: 370, y: 315, ad: 'Göğüs desteği', metin: 'Toraks köpük veya jel desteklere oturtulur, böylece göğüs kafesinin hareketi ve ventilasyon kolaylaşır. [[K7 s. 1137]]' },
+          { x: 485, y: 315, ad: 'Serbest karın boşluğu', metin: 'Göğüs ve pelvis destekleri arasında karın serbestçe sarkar; vena kava basısı ve epidural ven dolgunluğu azalır. [[K7 s. 1137]]' },
+          { x: 255, y: 366, ad: 'Dirsek bükülü kol desteği', metin: 'Kollar dirsekler bükülü biçimde yastıklı desteklere alınır, omuz aşırı abdüksiyondan korunur. [[K7 s. 1137]]' }
+        ] }
+    ]
   });
 
   /* ---------- 2) Karın basısı → epidural venler ---------- */
@@ -474,12 +484,36 @@
 
   VIZ.kl08c_sella = (el) => SEKIL.cizim(el, {
     baslik: 'Sfenoid sinüs, sella tabanı ve hipofiz',
-    giris: 'Sinüs boşluğundan hipofize doğru ilerlerken aradaki kemik sınırı bulun. [[K7 s. 1139–1140]]',
-    gorunumler: [{ ad: 'Kemik model', resim: 'img/klinik/08c-sella.webp', en: 1024, boy: 512, kirp: [300, 56, 390, 285],
+    giris: 'Sinüs boşluğundan hipofize doğru ilerlerken aradaki kemik sınırı ve komşulukları bulun. [[K7 s. 1139–1140]]',
+    gorunumler: [
+      { ad: 'Sagittal kesit', resim: 'img/klinik/08c-sella-sagittal.webp', en: 1024, boy: 765,
+        noktalar: [
+          { x: 608, y: 350, ad: 'Sfenoid sinüs', metin: 'Transsfenoidal girişimde cerrah sellaya sfenoid sinüsün tavanından ulaşır. [[K7 s. 1140]]' },
+          { x: 645, y: 338, ad: 'Sella tabanı', metin: 'Sinüs tavanının geçilmesiyle ulaşılan sella tabanı bezin altındaki ince kemik sınırdır. [[K7 s. 1139–1140]]' },
+          { x: 668, y: 308, ad: 'Hipofiz', metin: 'Beyne sapıyla bağlanan hipofiz sfenoid kemikteki sella turcicaya oturur. [[K7 s. 1139]]' },
+          { x: 655, y: 240, ad: 'Sap ve optik kiazma', metin: 'Optik kiazma sapa çok yakındır; yukarı uzanan tümörler kiazmaya basarak bitemporal hemianopsi yapar. [[K7 s. 1140–1141]]' },
+          { x: 410, y: 440, ad: 'Burun boşluğu ve konkalar', metin: 'Sublabial girişimde üst dudak altından burun boşluğuna girilir ve septum boyunca sinüse ilerlenir. [[K7 s. 1140]]' },
+          { x: 762, y: 425, ad: 'Klivus ve arka duvar', metin: 'Sella arkadan ve alttan kemikle çevrilidir; yanlarda kavernöz sinüs ile internal karotis bulunur. [[K7 s. 1139–1140]]' }
+        ] },
+      { ad: 'Kemik model', resim: 'img/klinik/08c-sella.webp', en: 1024, boy: 512, kirp: [300, 56, 390, 285],
+        noktalar: [
+          { x: 468, y: 247, ad: 'Sfenoid sinüs', metin: 'Transsfenoidal girişimde cerrah sellaya sfenoid sinüsün tavanından ulaşır. [[K7 s. 1140]]' },
+          { x: 528, y: 183, ad: 'Sella tabanı', metin: 'Sinüs tavanının geçilmesiyle ulaşılan sella tabanı bezin altındaki kemik sınırdır. [[K7 s. 1139–1140]]' },
+          { x: 530, y: 154, ad: 'Hipofiz', metin: 'Beyne sapıyla bağlanan hipofiz sfenoid kemikteki sella turcicaya oturur. [[K7 s. 1139]]' }
+        ] }
+    ]
+  });
+
+  VIZ.kl08c_surec_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Transsfenoidal rezeksiyonda ameliyathane düzeni',
+    giris: 'Baş yukarı eğimi, hava yolu kontrolünü, monitörleri ve lomber dreni düzenek üzerinde inceleyin. [[K7 s. 1140–1142]]',
+    gorunumler: [{ ad: 'Ameliyathane düzeni', resim: 'img/klinik/08c-transsfenoidal-duzen.webp', en: 1024, boy: 572,
       noktalar: [
-        { x: 468, y: 247, ad: 'Sfenoid sinüs', metin: 'Transsfenoidal girişimde cerrah sellaya sfenoid sinüsün tavanından ulaşır. [[K7 s. 1140]]' },
-        { x: 528, y: 183, ad: 'Sella tabanı', metin: 'Sinüs tavanının geçilmesiyle ulaşılan sella tabanı bezin altındaki kemik sınırdır. [[K7 s. 1139–1140]]' },
-        { x: 530, y: 154, ad: 'Hipofiz', metin: 'Beyne sapıyla bağlanan hipofiz sfenoid kemikteki sella turcicaya oturur. [[K7 s. 1139]]' }
+        { x: 725, y: 115, ad: 'Ameliyat mikroskobu', metin: 'Cerrah mikroskopla çalışırken ani hareketi önlemek için etkin nöromüsküler blok sağlanır. [[K7 s. 1142]]' },
+        { x: 705, y: 232, ad: 'Oral tüp', metin: 'Girişim boyunca cerrahi sahadan gelen kan ve doku artıkları farenks ve midede birikebilir. [[K7 s. 1140]]' },
+        { x: 605, y: 238, ad: 'Prekordiyal Doppler probu', metin: 'Hafif baş yukarı pozisyon venöz hava embolisine yatkınlık yaratır; erken saptama için Doppler kullanılır. [[K7 s. 1140–1141]]' },
+        { x: 532, y: 322, ad: 'Geniş lümenli venöz yol', metin: 'Kavernöz sinüs veya internal karotis yaralanmasına bağlı masif kanama için geniş lümenli damar yolu açılır. [[K7 s. 1140–1141]]' },
+        { x: 452, y: 478, ad: 'Lomber dren ve torba', metin: 'Lomber dren kafa içi basıncı düşürmek, görüşü kolaylaştırmak ve BOS kaçağını azaltmak için konur. [[K7 s. 1142]]' }
       ] }]
   });
 

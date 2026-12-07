@@ -74,14 +74,26 @@ const KL23H_RESIM = {
     ],
   },
   ql_resim: {
-    ad: 'Lomber enine kesit · üst taraf anterior', dosya: 'ql', boy: 683,
-    giris: 'QL kasını seçin, ardından anterior ve posterior yaklaşımlarda hedefi hangi komşu kasın sınırladığını bulun. [[K7 s. 1960–1962]]',
+    ad: 'Lomber enine kesit · üst taraf anterior', dosya: 'ql', boy: 572,
+    giris: 'QL kasını ve komşu psoas ile erektör spinayı belirleyip üç yaklaşımın hedef yüzlerini karşılaştırın. [[K7 s. 1960–1962]]',
     noktalar: [
-      {x: 383, y: 154, ad: 'Psoas', metin: 'Psoas, QL’nin anterior yüzüne komşudur ve transmusküler yaklaşımda lokal anestezik bu iki kas arasına bırakılır. [[K7 s. 1962]]'},
-      {x: 677, y: 275, ad: 'Kuadratus lumborum', metin: 'Yaklaşımlara adını veren QL kasının lateral, posterior ve anterior yüzleri üç ayrı enjeksiyon hedefi tanımlar. [[K7 s. 1960]]'},
-      {x: 524, y: 270, ad: 'Anterior hedef', metin: 'Psoas ile QL arasındaki bu sınıra ulaşmak için iğne QL kas karnının içinden geçer. [[K7 s. 1962]]'},
-      {x: 716, y: 313, ad: 'Posterior hedef', metin: 'Posterior yaklaşımla verilen lokal anestezik QL ile erektör spina arasındaki fasiyal planı açar. [[K7 s. 1962]]'},
-      {x: 555, y: 482, ad: 'Erektör spina', metin: 'Posterior QL bloğunda erektör spina ile QL arasındaki fasya açılır. [[K7 s. 1962]] Anterior hedefe giderken iğne önce erektör spinayı geçer. [[K7 s. 1962]]'},
+      {x: 400, y: 155, ad: 'Psoas', metin: 'Psoas, QL’nin anterior yüzüne komşudur; transmusküler yaklaşımda lokal anestezik bu iki kas arasına bırakılır. [[K7 s. 1962]]'},
+      {x: 610, y: 225, ad: 'Kuadratus lumborum', metin: 'QL kasının lateral, posterior ve anterior yüzleri üç ayrı enjeksiyon hedefi tanımlar. [[K7 s. 1960]]'},
+      {x: 545, y: 345, ad: 'Erektör spina', metin: 'Posterior blokta erektör spina ile QL arasındaki fasya açılır; anterior hedefte iğne erektör spinadan geçer. [[K7 s. 1962]]'},
+      {x: 420, y: 240, ad: 'Transvers çıkıntı', metin: 'Kesitte psoas, QL ve erektör spina transvers çıkıntı çevresinde dizilir; transmusküler yaklaşımda iğne erektör spina ve QL’den geçerek psoas sınırına ulaşır. [[K7 s. 1962]]'},
+      {x: 732, y: 238, ad: 'Lateral hedef (QL1)', metin: 'Tip 1 yaklaşımda iğne transversus abdominisin posterior aponevrozunu deler; 20–30 mL lokal anestezik QL’nin lateral yüzüne bırakılır. [[K7 s. 1962]]'},
+      {x: 585, y: 272, ad: 'Posterior hedef (QL2)', metin: 'Tip 2 yaklaşımla verilen ilaç QL ile erektör spina arasındaki posterior fasiyal planı açar. [[K7 s. 1962]]'},
+      {x: 480, y: 198, ad: 'Anterior hedef', metin: 'Transmusküler yaklaşımda iğne QL kas karnından geçip psoas ile QL arasındaki anterior plana ulaşır. [[K7 s. 1962]]'},
+    ],
+  },
+  tap_poz_res: {
+    ad: 'Yan karın duvarında prob ve iğne yerleşimi', dosya: 'tap-poz', boy: 687,
+    giris: 'Kostal kenar ile iliak krest arasında probun ve düzlem içi iğnenin konumunu inceleyin. [[K7 s. 1956–1957]]',
+    noktalar: [
+      {x: 315, y: 240, ad: 'Kostal kenar', metin: 'Kostal kenar, probun üst sınırını kabaca gösteren yönlendirme işaretidir; kitap bu işareti adlandırmaz. Hasta tercihen lateral dekübitte, hareket kısıtlıysa supin yatırılır. [[K7 s. 1956]]'},
+      {x: 585, y: 275, ad: 'İliak krest', metin: 'Prob inguinal ligamana paralel tutulur; üç kas tabakası ASIS’in hemen üstünde tanınır. [[K7 s. 1956]]'},
+      {x: 556, y: 175, ad: 'Lineer ultrason probu', metin: 'Çok obez hastada lineer yerine kurvilineer prob kullanılır; kaslar hipoekoik, fasya sınırları hiperekoiktir. [[K7 s. 1956]]'},
+      {x: 632, y: 185, ad: 'Düzlem içi iğne', metin: 'İğne probun lateralinden (posteriorundan) düzlem içi girer ve internal oblik ile transversus abdominis arasındaki fasyaya ilerletilir. [[K7 s. 1956]]'},
     ],
   },
 };
@@ -109,6 +121,7 @@ ${kl23hSekil('tap_resim','Katmanları bulun')}
 <p>Ultrasonda yüzeyden derine eksternal oblik, internal oblik ve transversus abdominis seçilir. [[K7 s. 1956]] Kas dokusu çizgili ve hipoekoik, her kasın sınırındaki fasya ise hiperekoik görünür. [[K7 s. 1956]] İki derin kasın fasyaları arasına bırakılan lokal anestezik, sinirlerin geçtiği planı doldurur. [[K7 s. 1956]]</p>
 ${kl23hListe(KL23H_ADIM.tap)}
 ${kl23hSekil('tap_adim','Düzlem içi iğne ve eliptik yayılım')}
+${kl23hSekil('tap_poz_res','Yan karın duvarında hasta, prob ve iğne yerleşimi')}
 <ul class="kl23h-liste">
 <li><strong>Etki alanı.</strong> Blok, umbilikusun altında ve girişimle aynı tarafta kalan karın duvarında anestezi sağlar. [[K7 s. 1956]]</li>
 <li><strong>Kullanım.</strong> Başlıca kullanım alanları, alt karın duvarındaki küçük yüzeyel girişimlerde cerrahi anestezi ve umbilikus altındaki girişimlerden sonra analjezidir. [[K7 s. 1955]]</li>

@@ -614,6 +614,18 @@
   });
 
   /* ---------- 13) Masif asit (resim) ---------- */
+  VIZ.kl13b_tamponad_res = el => SEKIL.cizim(el, {
+    baslik: 'Sengstaken–Blakemore tüpünün anatomik yerleşimi',
+    giris: 'Özofageal ve gastrik balonların varislerle kardiyaya nasıl oturduğunu inceleyin. [[K7 s. 1378–1379]]',
+    gorunumler: [{ ad: 'Kesit görünümü', resim: 'img/klinik/13b-tamponad.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 502, y: 260, ad: 'Şişmiş özofageal balon', metin: 'Sengstaken–Blakemore tüpüyle balon tamponadı varis kanamasında cerrahi dışı seçeneklerden biridir; çizimde balon varisli özofagus segmentindedir. [[K7 s. 1379]]' },
+        { x: 550, y: 345, ad: 'Özofagus varisleri', metin: 'Kanayan özofagus varisleri hastayı akut hipovolemik ve hipotansif bırakabilir. [[K7 s. 1379]]' },
+        { x: 645, y: 595, ad: 'Gastrik balon ve kardia', metin: 'Tüpün mide içindeki yuvarlak balonu kardia düzeyindedir (çizim; balonların işlevi kitapta ayrıntılandırılmaz). [[K7 s. 1379]]' },
+        { x: 575, y: 832, ad: 'Delikli mide ucu', metin: 'Tüpün distal ucu midededir; mide kan ve yiyecekle dolu olabilir. [[K7 s. 1379]]' }
+      ] }],
+  });
+
   VIZ.kl13b_asit = el => SEKIL.cizim(el, {
     baslik: 'Masif asitte diyafram ve akciğer tabanı',
     giris: 'Peritondaki sıvıdan diyaframa ve akciğer tabanına ilerleyerek solunum mekaniğindeki değişimi izleyin. [[K7 s. 1384–1385]]',

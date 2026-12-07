@@ -903,4 +903,60 @@
     ciz: opcabCiz,
     metin: (p) => GIRISIM[p.m].metin
   });
+
+  VIZ.kl04d_iabp_res = (el) => SEKIL.cizim(el, {
+    baslik: 'İntraaortik balon pompasının aortadaki konumu',
+    giris: 'Balonun inen aortada, sol subklavyen arterin hemen distalinde durduğunu işaretleyin. [[K7 s. 860]]',
+    gorunumler: [{
+      ad: 'Anatomik konum',
+      resim: 'img/klinik/04d-iabp-konum.webp',
+      en: 1024, boy: 1372,
+      noktalar: [
+        { x: 592, y: 215, ad: 'Sol subklavyen arter çıkışı', metin: 'Balon inen aortada, sol subklavyen arterin hemen distaline yerleştirilir. [[K7 s. 860]]' },
+        { x: 565, y: 315, ad: 'Balonun üst ucu', metin: 'Balonun üst ucu sol subklavyen arterin hemen distalindedir (Şekil 22–15 yerleşimi). [[K7 s. 860]]' },
+        { x: 545, y: 520, ad: 'Şişik balon (inen torasik aorta)', metin: 'Dikrotik çentikte (1) şişer, sol ventrikül ejeksiyonuna başlarken (2) tamamen söner. [[K7 s. 860]]' },
+        { x: 605, y: 755, ad: 'Renal arterler', metin: 'Şekil yerleşimi gösterir; renal arterler kitapta ayrıca ele alınmaz, balon inen aortada konumlanır. [[K7 s. 860]]' },
+        { x: 345, y: 1215, ad: 'Femoral arter girişi', metin: 'Kateter alttan, iliyak-femoral yoldan inen aortaya ilerletilmiş olarak çizilmiştir; giriş yolu kitapta ayrıca anlatılmaz. [[K7 s. 859–860]]' },
+        { x: 455, y: 405, ad: 'Aort kökü ve koroner ostiyumlar', metin: 'Dikrotik çentik sonrası şişme diyastolik basıncı ve koroner akımı güçlendirir. [[K7 s. 859]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl04d_ybunakil_res = (el) => SEKIL.cizim(el, {
+    baslik: 'YBÜ nakil yatağı ve zorunlu donanım',
+    giris: 'Ameliyathaneden yoğun bakıma nakilde yatağa bağlı izlem ve acil kurtarma ekipmanlarını tanıyın. [[K7 s. 865–866]]',
+    gorunumler: [{
+      ad: 'Nakil donanımı',
+      resim: 'img/klinik/04d-ybu-nakil.webp',
+      en: 1024, boy: 687,
+      noktalar: [
+        { x: 176, y: 168, ad: 'Taşınabilir monitör', metin: 'Nakil sırasında en az EKG, invaziv arter basıncı ve SpO₂ kesintisiz izlenir. [[K7 s. 866]]' },
+        { x: 705, y: 112, ad: 'İnfüzyon pompaları', metin: 'İnfüzyon pompaları ameliyat bitmeden hazırlanır; amaç ilaç infüzyonlarının yolda kesilmemesi ve doz hatası olmamasıdır. [[K7 s. 866]]' },
+        { x: 193, y: 425, ad: 'Dolu oksijen tüpü', metin: 'Kendiliğinden şişen balonla birlikte dolu bir oksijen tüpü hazır olmalıdır. [[K7 s. 866]]' },
+        { x: 845, y: 315, ad: 'Kendiliğinden şişen balon', metin: 'Ventilasyon için kendiliğinden şişen balon, nakil öncesi hazırlanır. [[K7 s. 866]]' },
+        { x: 345, y: 445, ad: 'Yedek ETT ve laringoskop', metin: 'Yedek endotrakeal tüp ve laringoskop hastayla birlikte taşınır. [[K7 s. 866]]' },
+        { x: 420, y: 465, ad: 'Acil ilaçlar (süksinilkolin)', metin: 'Süksinilkolin ve acil resüsitasyon ilaçları hastaya eşlik eder. [[K7 s. 866]]' },
+        { x: 688, y: 515, ad: 'Göğüs tüpü drenaj ünitesi', metin: 'İlk 2 saatte >250–300 mL/sa (10 mL/kg/sa) drenaj aşırıdır ve yeniden eksplorasyon gerektirebilir; sonra >100 mL/sa da kaygı vericidir. [[K7 s. 866]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl04d_opcab_octopus_res = (el) => SEKIL.cizim(el, {
+    baslik: 'OPCAB ameliyatında epikardiyal emici stabilizatör (Octopus)',
+    giris: 'Atan kalpte LAD anastomozu sırasında aspirasyonlu stabilizatörün ve şantın yerleşimini inceleyin. [[K7 s. 867–868]]',
+    gorunumler: [{
+      ad: 'Cerrahi saha',
+      resim: 'img/klinik/04d-opcab-octopus.webp',
+      en: 1024, boy: 1024,
+      noktalar: [
+        { x: 492, y: 505, ad: 'Stabilizatör vantuzlu ayakları', metin: 'Emiş, anastomoz bölgesini bastırmadan sabitler ve kaldırır; böylece hemodinami daha iyi korunur. [[K7 s. 867]]' },
+        { x: 760, y: 405, ad: 'Eklemli kol', metin: 'Stabilizatörü taşıyan eklemli kol (Şekil 22–16, şematik); sabitleme ayrıntısı kitapta anlatılmaz. [[K7 s. 867–868]]' },
+        { x: 542, y: 525, ad: 'LAD ve arteriyotomi', metin: 'Distal anastomoz bu damarda dikilir; ayaklar arasında stabilize edilen bölge görülür. [[K7 s. 867–868]]' },
+        { x: 543, y: 590, ad: 'İntraluminal şant', metin: 'Cerrah distal anastomozlar dikilirken koroner kan akımını sürdürmek için intraluminal şant kullanabilir. [[K7 s. 868]]' },
+        { x: 645, y: 745, ad: 'Greft (şematik)', metin: 'Distal anastomozlar dikilirken IV sıvı yüklemesi ve vazopresör gerekebilir. [[K7 s. 868]]' },
+        { x: 165, y: 510, ad: 'Sternal retraktör', metin: 'Şekildeki açık sternum çerçevesi şematiktir; kitapta ayrıca anlatılmaz. Bu ameliyatta genellikle tam KPB dozu heparin verilir ve KPB makinesi hazır bulunur. [[K7 s. 867]]' },
+        { x: 925, y: 265, ad: 'Vakum hattı', metin: 'Stabilizatör emişle (suction) çalışır; hattı vakum kaynağına bağlanır. [[K7 s. 867]]' }
+      ]
+    }]
+  });
 })();

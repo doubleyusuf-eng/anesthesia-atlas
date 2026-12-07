@@ -55,6 +55,9 @@ const KL16A_METIN = {
     'Laringoskopun yan portundan 30–50 psi basınçla verilen oksijen jeti glottisten geçer. [[K7 s. 1471]] İnspirasyonun 1–2 saniyesi içinde jet çevredeki oda havasını da sürükler ve akciğerlere oksijen ile hava karışımı ulaşır (Venturi etkisi). [[K7 s. 1471]]',
     'Jet kesilince 4–6 saniyelik pasif ekspirasyona zaman tanınır. [[K7 s. 1471]] Göğüs duvarı hareketini izleyin. [[K7 s. 1467]] [[K7 s. 1471]] Gaz çıkışına yeterli zaman tanınmaması hava hapsine ve barotravmaya yol açabilir. [[K7 s. 1471]]'
   ],
+  jet_res:[
+    'Süspansiyon laringoskopunun yan portundan verilen yüksek basınçlı O₂ jeti, tüpün cerrahi görüşü engellediği durumlarda seçenektir. [[K7 s. 1471]]'
+  ],
   isik:[
     'CO₂ lazerinin dalga boyu 10.600 nm’dir. [[K7 s. 1472]] Daha uzun dalga boyu suda daha fazla emilir ve dokuya daha az girer, dolayısıyla etki daha sınırlı ve yüzeyseldir. [[K7 s. 1472]]',
     'İtriyum-alüminyum-granat (YAG) lazerinde dalga boyu 1064 veya 1320 nm’dir. [[K7 s. 1472]] CO₂ lazerine göre suda daha az emilen ışın dokuda daha derine ulaşır. [[K7 s. 1472]]'
@@ -106,6 +109,7 @@ ${kl16aSekil('karar','Ventilasyon ve entübasyon olasılığını ayrı değerle
 <section class="wrap blk ders-sec" id="kl16a-vent"><h2>Endoskopi boyunca oksijenasyon, ventilasyon ve hareketsizlik</h2>
 <p class="intro">Süspansiyon laringoskopu için masseter yeterince gevşemeli ve cerrahi alan hareketsiz kalmalıdır. [[K7 s. 1467]] [[K7 s. 1470]] Uyarının şiddeti hızla değişirken oksijenasyonu, ventilasyonu ve dolaşım kararlılığını birlikte sürdürmek gerekir. [[K7 s. 1470]]</p>
 ${kl16aSekil('jet','Manuel jet döngüsü · Gazın girişini ve çıkışını izleyin')}
+${kl16aSekil('jet_res','Süspansiyon laringoskopu ve manuel jet düzeneği')}
 <h3>Cerrahi görüşe göre ventilasyon seçimi</h3>
 ${kl16aSekil('mlt','Mikrolaringeal tüp · Dar gövde, geniş kaf')}
 <ul><li><b>Küçük çaplı tüple pozitif basınç.</b> En sık kullanılan yöntemdir. [[K7 s. 1470]] Entübasyon aspirasyondan korur, inhalasyon anestezisi verilmesine ve ekspirasyon sonu CO₂’nin sürekli izlenmesine olanak tanır. [[K7 s. 1470–1471]]</li>

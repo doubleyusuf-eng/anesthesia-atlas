@@ -117,7 +117,8 @@ ${sekil('kanama','Kanama odağından sonraki karara','Destek tedavisine çoğu k
 <ul><li><b>Endoskopi öncesi.</b> Fizyolojik rezervi sınırlı hasta akut hipovolemik ve hipotansif olabilir; ensefalopati iş birliğini bozarken mide kan ve yiyecekle dolu olabilir. [[K7 s. 1379]] Endoskopik unipolar elektrokoter implante kalp pili ve defibrilatörlerin çalışmasını bozabilir. [[K7 s. 1379]]</li>
 <li><b>Cerrahi dışı seçenekler.</b> Vazopressin, somatostatin ve propranolol kan kaybını yavaşlatır; Sengstaken–Blakemore tüpüyle balon tamponadı da seçenekler arasındadır. [[K7 s. 1379]]</li>
 <li><b>Vazopressin sırasında.</b> Yüksek doz konjestif kalp yetmezliğine veya miyokart iskemisine yol açabilir. [[K7 s. 1379]] Birlikte intravenöz nitrogliserin infüzyonu hem bu komplikasyonların olasılığını hem kanamayı azaltabilir. [[K7 s. 1379]]</li></ul>
-${sekil('tamponad','Balon tamponadı için kullanılan tüp','Sengstaken–Blakemore tüpü varis kanamasında cerrahi dışı tamponad seçeneklerinden biridir. [[K7 s. 1379]]')}</section>
+${sekil('tamponad','Balon tamponadı için kullanılan tüp','Sengstaken–Blakemore tüpü varis kanamasında cerrahi dışı tamponad seçeneklerinden biridir. [[K7 s. 1379]]')}
+${sekil('tamponad_res','Sengstaken–Blakemore tüpünün anatomik yerleşimi','Özofageal balon varislere bası yaparken gastrik balon kardiada tüpü sabitler. [[K7 s. 1379]]')}</section>
 
 <section class="wrap blk ders-sec" id="kl13b-rezerv"><h2>Hepatik rezerv ve kan ürünleri</h2>
 <p class="intro">Varis cerrahisinin perioperatif riski, klinik bulgular ve laboratuvar sonuçlarıyla değerlendirilen hepatik işlev kaybının derecesine bağlıdır. [[K7 s. 1379]]</p>

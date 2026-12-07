@@ -129,6 +129,7 @@ ${kl03gSekil('asd','ASD tipini seçin','Açılmış sağ atriyumda septum yüzü
 <section class="wrap blk ders-sec" id="kl03g-vsd"><h2>Ventriküler septal defektler</h2>
 <p class="intro">VSD sık bir defekttir ve konjenital kalp hastalıklarının %25–35’ine kadarını oluşturur. [[K7 s. 785]]</p>
 ${kl03gSekil('vsd','VSD yerini ve büyüklüğünü seçin','Serbest duvarı kaldırılmış sağ ventrikülde septum yüzü: seçilen defekt yerinde vurgulanır, soldan sağa jet büyüklükle değişir; panel izlem ya da cerrahi kararını gösterir. [[K7 s. 785–786]]','Sağ ventrikülden bakış, şematik.')}
+${kl03gSekil('vsd_res','Sağ ventrikülden VSD yerleşim bölgeleri','Triküspit kapağa ve kristaya göre dört VSD bölgesi. [[K7 s. 785]]','')}
 <ul><li><b>Membranöz (infrakristal).</b> En sık tiptir; arka konumda, triküspit septal yaprakçığının önündedir. [[K7 s. 785]]</li>
 <li><b>Müsküler.</b> İkinci sıklıktadır; septumun orta ya da apikal kısmında tek ya da İsviçre peyniri gibi çok sayıda açıklık olabilir. [[K7 s. 785]]</li>
 <li><b>Subpulmoner (suprakristal).</b> Sağ koroner kapakçık defekte prolabe olabildiğinden sıklıkla aort yetersizliği eşlik eder. [[K7 s. 785]]</li>
@@ -163,6 +164,7 @@ ${kl03gSekil('karmasik','Obstrüksiyonun derecesini artırın','Sol kalp kesitin
 <section class="wrap blk ders-sec" id="kl03g-fallot"><h2>Fallot tetralojisi</h2>
 <p class="intro">Klasik tabloda sağ ventrikül çıkış obstrüksiyonu, sağ ventrikül hipertrofisi ve ata biner aortla birlikte VSD bulunur. [[K7 s. 787]]</p>
 ${kl03gSekil('fallot','Fallot’ta anatomiden nöbet tedavisine','Adımlar ata binen aortlu kalp kesitinde anatomiyi, sabit ve değişken şantı, dinamik infundibüler daralmayı, iki cerrahi yolu, anestezi hedeflerini ve hipersiyanotik nöbet tedavisini canlandırır. [[K7 s. 787–788]]','Şematik kalp; ilaç dozu kitaptandır.')}
+${kl03gSekil('fallot_res','Fallot tetralojisinde dört anatomik bileşen','Daralan infundibulum, VSD, ata binen aort ve hipertrofik sağ ventrikül. [[K7 s. 787]]','')}
 <ul><li><b>Obstrüksiyon.</b> Çoğu hastada subpulmonik kasın (krista ventrikülaris) hipertrofisine bağlı infundibüler stenozdur; en az %20–25’inde pulmoner stenoz, küçük bir kısmında supravalvüler obstrüksiyon da vardır. [[K7 s. 787]] Pulmoner kapak sıklıkla biküspit, daha seyrek atreziktir. [[K7 s. 787]]</li>
 <li><b>Dinamik bileşen.</b> İnfundibüler obstrüksiyon sempatik tonusla artabilir ve çok küçük hastalardaki hipersiyanotik nöbetlerden büyük olasılıkla sorumludur. [[K7 s. 787]]</li>
 <li><b>Şant.</b> Aorta hem oksijensiz sağ ventrikül kanı hem oksijenli sol ventrikül kanı atılır. [[K7 s. 787]] Sabit kısmı obstrüksiyonun ağırlığı, değişken kısmı SVR ve PVR belirler. [[K7 s. 787]]</li></ul>
@@ -175,6 +177,7 @@ ${kl03gSekil('fallot','Fallot’ta anatomiden nöbet tedavisine','Adımlar ata b
 <section class="wrap blk ders-sec" id="kl03g-fontan"><h2>Triküspit atrezisi ve Fontan dolaşımı</h2>
 <p class="intro">Triküspit atrezisinde kan sağ atriyumdan yalnız PFO ya da ASD yoluyla çıkabilir; sol ventrikülden akciğere ulaşması için de PDA ya da VSD gerekir. [[K7 s. 788]]</p>
 ${kl03gSekil('fontan','Doğumdan Fontan’a tedavi basamakları','Basamaklar ilerledikçe pulmoner akımın kaynağı duktustan şanta, sonra doğrudan sistemik venlere geçer; son adımda pasif akımı sağlayan basınç farkı çizilir. [[K7 s. 788]]','Şematik; basınç sütunları göreli, aşamaların yaşları kitapta verilmez.')}
+${kl03gSekil('fontan_res','Modifiye ekstrakardiyak Fontan bağlantıları','Sağ ventrikül pompası olmadan SVK ve İVK akımının doğrudan pulmoner arterlere yönlendirilmesi. [[K7 s. 788]]','')}
 <ol><li><b>Doğum.</b> Siyanoz genellikle doğumda belirgindir ve ağırlığı sağlanan pulmoner akıma bağlıdır. [[K7 s. 788]] Erken yaşam duktusu açık tutan prostaglandin E1 infüzyonuna bağlıdır; perkütan balon atriyal septostomi eklenebilir. [[K7 s. 788]]</li>
 <li><b>Ağır siyanoz.</b> Erken dönemde modifiye BTT şantı gerekir. [[K7 s. 788]]</li>
 <li><b>Glenn.</b> Bazı merkezlerde Fontan’dan önce ya da onun yerine superior vena kavadan ana pulmoner artere iki yönlü Glenn şantı yapılır. [[K7 s. 788]]</li>

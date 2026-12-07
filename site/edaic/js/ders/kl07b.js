@@ -228,6 +228,22 @@
       : O().koruma[0]
   });
 
+  VIZ.kl07b_koruma_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Fokal serebral iskemide infarkt odağı ve penumbra',
+    giris: 'MCA tıkanıklığı sonrası ağır hasarlı odak ile kurtarılabilir penumbra bölgesini işaretleyin. [[K7 s. 1096]]',
+    gorunumler: [{
+      ad: 'Aksiyel beyin kesiti',
+      resim: 'img/klinik/07b-beyin-penumbra.webp',
+      en: 1024, boy: 1372,
+      noktalar: [
+        { x: 745, y: 645, ad: 'Ağır hasarlı odak', metin: 'Kan akımı 10 mL/100 g/dk altına indiğinde iyon pompaları durur ve geri dönüşsüz infarkt gelişir. [[K7 s. 1095–1096]]' },
+        { x: 740, y: 815, ad: 'Penumbra', metin: 'Akımın 15 mL/100 g/dk altında olduğu bu çevresel bölgede işlev kaybolsa da doku hâlâ canlıdır ve korunabilir. [[K7 s. 1096]]' },
+        { x: 858, y: 572, ad: 'Trombüslü orta serebral arter', metin: 'Tıkalı damar yeniden açılıp akım hızla normale dönerse penumbra tümüyle toparlanabilir. [[K7 s. 1096]]' },
+        { x: 265, y: 695, ad: 'Sağlam karşı hemisfer', metin: 'Fokal iskemide karşı hemisfer korunurken global iskemide tüm beyin etkilenir. [[K7 s. 1096]]' }
+      ]
+    }]
+  });
+
   /* ======================= 3) Hipotermi ve anestezik: enerji bileşenleri ======================= */
   const ELEK = 0.6, BAZ = 0.4, SESSIZ = 60;
   const elek = (ajan, d) => ELEK * Math.max(ajan === 'd' ? 0.22 : 0, 1 - d / SESSIZ);
@@ -602,10 +618,19 @@
   VIZ.kl07b_karotis = (el) => SEKIL.cizim(el, {
     baslik: 'İleri karotis darlığının uzunlamasına görünümü',
     giris: KL07B_OKUMA.karotis[0],
-    gorunumler: [{ ad: 'Uzunlamasına kesit', resim: 'img/klinik/07b-karotis.webp', en: 1024, boy: 342, noktalar: [
-      { x: 470, y: 190, ad: 'Darlığa yol açan plak', metin: KL07B_OKUMA.karotis[1] },
-      { x: 520, y: 127, ad: 'Kalan kanal', metin: KL07B_OKUMA.karotis[2] }
-    ] }]
+    gorunumler: [
+      { ad: 'Uzunlamasına kesit', resim: 'img/klinik/07b-karotis.webp', en: 1024, boy: 342, noktalar: [
+        { x: 470, y: 190, ad: 'Darlığa yol açan plak', metin: KL07B_OKUMA.karotis[1] },
+        { x: 520, y: 127, ad: 'Kalan kanal', metin: KL07B_OKUMA.karotis[2] }
+      ] },
+      { ad: 'Bifurkasyon kesiti', resim: 'img/klinik/07b-karotis-bifurkasyon.webp', en: 1024, boy: 687, noktalar: [
+        { x: 412, y: 560, ad: 'Ana karotis arteri', metin: 'Çatalın altındaki ana karotis, yönelim için gösterilen referans yapıdır.' },
+        { x: 325, y: 280, ad: 'İnternal karotis başlangıcındaki plak', metin: KL07B_OKUMA.karotis[1] },
+        { x: 386, y: 265, ad: '<1 mm kalan kanal', metin: KL07B_OKUMA.karotis[2] },
+        { x: 575, y: 245, ad: 'Eksternal karotis arteri', metin: 'Çatalda ayrılan eksternal karotis dalı, yönelim için gösterilen referans yapıdır.' },
+        { x: 295, y: 95, ad: 'Distal internal karotis', metin: 'İleri darlıkta akım yeniden kurulunca etkilenen hemisferde hiperperfüzyon sendromu gelişebilir. [[K7 s. 1105]]' }
+      ] }
+    ]
   });
 
   /* ======================= 8) Güçsüzlüğün zamanlaması ======================= */

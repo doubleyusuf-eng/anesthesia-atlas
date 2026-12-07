@@ -424,6 +424,7 @@
     },
     metin:p => KATM[bolge(.2+p.k/100*.8)]
   });
+  VIZ.kl08a_kateter_res = el => resim(el,'kateter_res','img/klinik/08a-kateter.webp','Kavoatriyal bileşkede çok delikli kateter',1527,'Çok delikli kateter ucunun superior vena kava ile sağ atriyum bileşkesindeki yerini inceleyin. [[K7 s. 1107]] [[K7 s. 1119]]');
   VIZ.kl08a_doppler = el => resim(el,'doppler','img/klinik/08a-doppler.webp','Prekordiyal Doppler',936,'Sternuma göre probun hangi tarafta olduğunu belirleyin. [[K7 s. 1120]]');
 
   /* ---------- 8) Venöz hava embolisinde müdahale: karar akışı ---------- */

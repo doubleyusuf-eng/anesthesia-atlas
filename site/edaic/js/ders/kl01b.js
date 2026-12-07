@@ -133,6 +133,40 @@
     }
     return s;
   }
+  VIZ.kl01b_ilac_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Hazırlık alanında premedikasyon uygulaması',
+    giris: 'Çocuklarda ayrılık kaygısını azaltan nazal deksmedetomidin uygulamasını inceleyin. [[K7 s. 554]]',
+    gorunumler: [{ ad: 'Hazırlık alanı', resim: 'img/klinik/01b-hazirlik.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 490, y: 258, ad: 'Nazal deksmedetomidin', metin: 'Özellikle 2–10 yaşındaki çocuklarda ayrılık kaygısı için hazırlık alanında nazal deksmedetomidin veya midazolam verilebilir. [[K7 s. 554]]' },
+        { x: 310, y: 375, ad: 'Ebeveynle hazırlık alanı', metin: 'Günübirlik cerrahide sedatif ilaçlar servisten değil hazırlık alanında, hedeflenen etkiye göre uygulanır. [[K7 s. 554]]' },
+        { x: 775, y: 295, ad: 'İlaç seçimi ve hedef', metin: 'Erişkinlerde damar yolu sonrası 1–5 mg İV midazolam, uyanık blokta fentanil, hava yolu cerrahisinde antikolinerjik seçilebilir. [[K7 s. 554]]' }
+      ] }]
+  });
+
+  VIZ.kl01b_sira_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Anestezi iş istasyonu: monitör, AIMS ve kağıt kayıt',
+    giris: 'Fizyolojik monitör, elektronik kayıt sistemi ve hasta başı belgelemesini karşılaştırın. [[K7 s. 556–557]]',
+    gorunumler: [{ ad: 'İş istasyonu', resim: 'img/klinik/01b-aims.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 435, y: 105, ad: 'Fizyolojik monitör', metin: 'Arter basıncı ve kalp hızı en az beş dakikada bir grafik olarak kaydedilir. [[K7 s. 557]]' },
+        { x: 715, y: 125, ad: 'AIMS elektronik ekranı', metin: 'AIMS kaydın bir bölümünü otomatik oluşturur; ancak artefakt gerçek ölçüm gibi geçebilir ve dikkat hastadan uzaklaşabilir. [[K7 s. 556]]' },
+        { x: 535, y: 370, ad: 'Olay ve işlem notu', metin: 'El yazısı kayıt arrest gibi kritik olayı belgelemeye elverişsizdir; ayrı bir metin notu gerekebilir ve olayların zamanı dikkatle kaydedilir. [[K7 s. 557]]' },
+        { x: 865, y: 345, ad: 'Hasta başı dikkat', metin: 'Dikkat ekrana kayarsa hastadan uzaklaşabilir; kayıtta her ilacın saati, dozu, yolu ile kan kaybı ve idrar çıkışı da yer alır. [[K7 s. 556]]' }
+      ] }]
+  });
+
+  VIZ.kl01b_kanit_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Torakotomi sonrası akciğer grafisi · Res ipsa loquitur',
+    giris: 'Tek başına ihmal çıkarımına izin veren klasik bulguyu grafide bulun. [[K7 s. 559]]',
+    gorunumler: [{ ad: 'PA akciğer grafisi', resim: 'img/klinik/01b-grafi.webp', en: 1024, boy: 1372,
+      noktalar: [
+        { x: 955, y: 650, ad: 'Torakotomi hattı', metin: 'Kitap örneği torakotomi sonrası çekilen akciğer grafisidir. Dikişli kesi hattı şematik ameliyat sahasını gösterir. [[K7 s. 559]]' },
+        { x: 805, y: 535, ad: 'Göğüs tüpü', metin: 'Kitap yalnız anahtar demetini anar; tüp resimde ameliyat sonrası şematik ayrıntıdır, ihmal çıkarımı ona değil anahtara dayanır. [[K7 s. 559]]' },
+        { x: 760, y: 935, ad: 'Hemitoraksta anahtar demeti', metin: 'Grafide göğüs boşluğunda anahtar görülmesi res ipsa loquitur ilkesine örnektir: bulgu kendi adına ihmale işaret eder. [[K7 s. 559]]' }
+      ] }]
+  });
+
   VIZ.kl01b_ilac = (el) => SEKIL.sahne(el, {
     baslik: 'Premedikasyon: nerede, hangi yolla, hangi amaçla', vb: [640, 340], vbDar: [360, 470], hareket: true, sure: 7, dongu: false,
     secenek: {id: 'dal', ad: 'Klinik durum', liste: D('ilac').map((d, k) => ({d: String(k), ad: d[0]}))},

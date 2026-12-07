@@ -147,6 +147,14 @@
     }
   });
 
+  VIZ.kl16a_jet_res = el => cizim(el, 'img/klinik/16a-jet.webp', 'Süspansiyon laringoskopu ve manuel jet düzeneği', 'Yandan kesit', 687, [
+    [470, 185, 'Süspansiyon laringoskopu', 'Süspansiyon laringoskopu kordlara cerrahi erişimi sağlar; masseter gevşekliği ve hareketsiz alan gerekir. [[K7 s. 1470]]'],
+    [658, 125, 'Yan port ve jet iğnesi', 'Manuel jet ventilasyonu laringoskopun yan portundan verilir; inspirasyon 1–2 sn sürer. [[K7 s. 1471]]'],
+    [795, 165, 'Yüksek basınçlı O₂ hattı', 'Jet, 30–50 psi yüksek basınçlı oksijenle verilir; teknik total intravenöz anestezi gerektirir. [[K7 s. 1471]]'],
+    [475, 368, 'Glottis ve vokal kordlar', 'Jet glottik aralıktan geçer; ekspirasyon pasiftir. [[K7 s. 1471]] Havayolunda yanıcı materyal yoksa yangın riski ortadan kalkar. [[K7 s. 1473]]'],
+    [575, 425, 'Trakea ve pasif çıkış', 'Her 1–2 saniyelik jetten sonra pasif çıkış için 4–6 saniye bırakılmazsa hava hapsi gelişir. [[K7 s. 1471]]']
+  ]);
+
   VIZ.kl16a_mlt = el => cizim(el, 'img/klinik/16a-mlt.webp', 'Mikrolaringeal tüp', 'Yandan', 342, [
     [510, 249, 'Erişkin uzunluğunda dar gövde', KL16A_METIN.mlt[0]],
     [905, 198, 'Yüksek hacimli kaf', KL16A_METIN.mlt[1]],
@@ -376,14 +384,14 @@
     }))
   });
 
-  VIZ.kl16a_sinus = el => cizim(el, 'img/klinik/16a-sinus.webp', 'Sinüslerin orbitaya komşuluğu', 'Koronal kesit (şematik)', 683, [
-    [376, 200, 'Orbitanın medial duvarı', KL16A_METIN.sinus[0]],
-    [439, 207, 'Etmoid hücreler', KL16A_METIN.sinus[1]],
-    [207, 462, 'Maksiller sinüs', KL16A_METIN.sinus[2]],
-    [215, 345, 'Orbita tabanı', 'Kesitte maksiller sinüs orbitanın hemen altında görünür; sinüslerin orbitaya yakınlığı endoskopik sinüs cerrahisinde orbita kırığı riskinin nedenidir. [[K7 s. 1477]]'],
-    [512, 430, 'Nazal septum', 'Orta hatta iki burun boşluğunu ayıran yapıdır. Deviye septum ameliyat öncesi burun tıkanıklığının ve maske ventilasyon güçlüğünün nedenlerindendir. [[K7 s. 1475]]'],
-    [452, 460, 'Konkalar (lateral duvar)', 'Burun boşluğunun lateral duvarı. Septum ve lateral duvarın duyusunu anterior etmoidal ve sfenopalatin sinirler taşır; gazlı bez ya da pamukla topikal lokal anestezik bu siniri bloke eder. [[K7 s. 1476]]'],
-    [220, 190, 'Göz küresi', 'Endoskopik sinüs diseksiyonunda cerrah göz hareketini aralıklı kontrol etmek isteyebilir, o ana kadar gözler bantla korunur. [[K7 s. 1476]]']
+  VIZ.kl16a_sinus = el => cizim(el, 'img/klinik/16a-sinus.webp', 'Sinüslerin orbitaya komşuluğu', 'Koronal kesit', 1024, [
+    [349, 340, 'Orbitanın medial duvarı', KL16A_METIN.sinus[0]],
+    [420, 330, 'Etmoid hücreler', KL16A_METIN.sinus[1]],
+    [210, 680, 'Maksiller sinüs', KL16A_METIN.sinus[2]],
+    [215, 535, 'Orbita tabanı', 'Maksiller sinüs orbitanın hemen altındadır; yakın komşuluk endoskopik cerrahide kırık riskini açıklar. [[K7 s. 1477]]'],
+    [500, 500, 'Nazal septum', 'Orta hatta iki burun boşluğunu ayıran yapıdır; deviasyon maske ventilasyonunu güçleştirebilir. [[K7 s. 1475]] [[K7 s. 1477]]'],
+    [405, 685, 'Konkalar (lateral duvar)', 'Septum ve lateral duvar duyusunu anterior etmoidal ve sfenopalatin sinirler taşır; topikal blok buraya yönelir. [[K7 s. 1476]]'],
+    [200, 340, 'Göz küresi', 'Endoskopik diseksiyonda cerrah göz hareketini kontrol etmek isteyebilir, o ana dek gözler bantla korunur. [[K7 s. 1476]]']
   ]);
 
   /* ---------- 6) İntranazal kokain: kan düzeyi–zaman [[K7 s. 1476]] ---------- */

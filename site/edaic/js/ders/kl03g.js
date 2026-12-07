@@ -731,4 +731,49 @@
       h: 'Pulmoner akımı azaltmak için pulmoner arterlere bant konur, sistemik akımı sağlamak için PDA’ya stent yerleştirilir. [[K7 s. 790]]'
     }[p.k])
   });
+
+  /* ================= 15. Klinik resimler (SEKIL.cizim) ================= */
+  VIZ.kl03g_vsd_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Sağ ventrikülden VSD yerleşim bölgeleri',
+    giris: 'İnterventriküler septum yüzünde dört VSD yerleşimini anatomik işaretlerle bulun. [[K7 s. 785]]',
+    gorunumler: [{ ad: 'Sağ ventrikül kesiti', resim: 'img/klinik/03g-vsd-sag-ventrikul.webp', en: 1024, boy: 765,
+      noktalar: [
+        { x: 485, y: 320, ad: 'Membranöz (infrakristal) bölge', metin: 'En sık VSD tipidir; arka konumda, triküspit septal yaprakçığının önünde bulunur. [[K7 s. 785]]' },
+        { x: 625, y: 225, ad: 'Suprakristal (subpulmoner) bölge', metin: 'Pulmoner kapağın altındadır; sağ koroner kapakçığın sarkması nedeniyle sıklıkla aort yetersizliği eşlik eder. [[K7 s. 785]]' },
+        { x: 435, y: 395, ad: 'İnlet bölgesi', metin: 'Triküspit ve mitral kapakların altında yer alır; gelişim bakımından AV septal defektlere benzer. [[K7 s. 785]]' },
+        { x: 595, y: 415, ad: 'Müsküler orta/apikal septum', metin: 'İkinci sıklıktadır; tek ya da çok sayıda olabilir ve küçük olanları çocuklukta kapanabilir. [[K7 s. 785]]' },
+        { x: 515, y: 235, ad: 'Krista supraventrikülaris', metin: 'Defektlerin “infrakristal” ve “suprakristal” adı, bu kas kemerinin altında ya da üstünde olmalarından gelir. [[K7 s. 785]]' },
+        { x: 680, y: 90, ad: 'Pulmoner kapak', metin: 'Çıkış yolunun üst sınırını oluşturur ve sağ ventrikülü pulmoner trunkusa bağlar. [[K7 s. 785]]' },
+        { x: 345, y: 320, ad: 'Triküspit kapak', metin: 'Septal yaprakçığı membranöz ve inlet defektlerin yerini tanımlamada ana işarettir. [[K7 s. 785]]' }
+      ] }]
+  });
+
+  VIZ.kl03g_fallot_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Fallot tetralojisinde dört anatomik bileşen',
+    giris: 'Sağ ventrikül çıkış darlığı, hipertrofi, VSD ve ata binen aortu kesitte inceleyin. [[K7 s. 787]]',
+    gorunumler: [{ ad: 'Önden kesit', resim: 'img/klinik/03g-fallot.webp', en: 1024, boy: 1372,
+      noktalar: [
+        { x: 578, y: 640, ad: 'İnfundibüler stenoz', metin: 'Subpulmonik kas hipertrofisine bağlı darlık dinamiktir ve hipersiyanotik nöbetlerden sorumlu tutulur. [[K7 s. 787]]' },
+        { x: 598, y: 745, ad: 'Pulmoner kapak ve çıkış yolu', metin: 'Olguların en az %20–25’inde pulmoner kapak stenozu ya da nadiren supravalvüler darlık da bulunur. [[K7 s. 787]]' },
+        { x: 320, y: 1085, ad: 'Hipertrofik sağ ventrikül duvarı', metin: 'Yüksek çıkış yolu direncine karşı çalışan sağ ventrikül belirgin hipertrofiye olur. [[K7 s. 787]]' },
+        { x: 510, y: 785, ad: 'VSD', metin: 'Üst septumdaki geniş defektten aorta sağdan sola şantla oksijensiz kan karışır. [[K7 s. 787]]' },
+        { x: 450, y: 560, ad: 'Ata binen aort', metin: 'Geniş aort defektin üzerinde yer alır ve hem sol hem sağ ventrikülden kan alır. [[K7 s. 787]]' },
+        { x: 755, y: 935, ad: 'Sol ventrikül', metin: 'Sol ventrikül VSD üzerinden sağ ventrikülle basıncı ve sistemik atımı paylaşır. [[K7 s. 787]]' },
+        { x: 280, y: 690, ad: 'Sağ atriyum', metin: 'Sistemik venöz kan sağ atriyumdan hipertrofik sağ ventriküle geçer. [[K7 s. 787]]' }
+      ] }]
+  });
+
+  VIZ.kl03g_fontan_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Modifiye ekstrakardiyak Fontan bağlantıları',
+    giris: 'Ventrikül desteği olmadan sistemik venlerin doğrudan pulmoner arterlere bağlantısını inceleyin. [[K7 s. 788]]',
+    gorunumler: [{ ad: 'Dıştan önden görünüm', resim: 'img/klinik/03g-fontan.webp', en: 1024, boy: 1372,
+      noktalar: [
+        { x: 345, y: 415, ad: 'SVK–sağ PA (Glenn) bağlantısı', metin: 'Üst vücut venöz dönüşü iki yönlü Glenn anastomozuyla doğrudan sağ pulmoner artere gider. [[K7 s. 788]]' },
+        { x: 225, y: 720, ad: 'Ekstrakardiyak İVK grefti', metin: 'Alt vücut venöz dönüşü sağ atriyum dışından geçen tüp greftle pulmoner artere yöneltilir. [[K7 s. 788]]' },
+        { x: 715, y: 462, ad: 'Sağ ve sol pulmoner arter', metin: 'Kan sağ ventrikül olmadan aktığından düşük PVR ve düşük sol atriyal basınç yaşamsaldır. [[K7 s. 788]]' },
+        { x: 720, y: 960, ad: 'Sol ventrikül', metin: 'Tek işlevsel ventrikül olan sol ventrikül tüm sistemik dolaşımı sürdürür. [[K7 s. 788]]' },
+        { x: 535, y: 310, ad: 'Aort', metin: 'Sistemik akım aorta tek işlevsel ventrikülden verilir; başarı yüksek sistemik venöz basınca bağlıdır. [[K7 s. 788]]' },
+        { x: 805, y: 555, ad: 'Sol atriyum ve pulmoner venler', metin: 'Sol atriyal basıncın yükselmesi pasif transpulmoner akım farkını hemen azaltır. [[K7 s. 788]]' }
+      ] }]
+  });
 })();

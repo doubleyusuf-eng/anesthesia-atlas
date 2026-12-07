@@ -101,6 +101,13 @@ const KL08A_RESIMLER = {
     [509,288,'Kavoatriyal bileşke','Salin dolu kateter V derivasyonu olarak kullanıldığında bileşkede P dalgasının bifazik görünümü en belirgindir. [[K7 s. 1119]]'],
     [614,466,'Sağ atriyum','Kateter kalp içine daha fazla ilerletilirse P dalgası bifazik görünümünü kaybedip tek yönlü hale gelir. [[K7 s. 1119]]']
   ],
+  kateter_res: [
+    [375,260,'Superior vena kava','Santral kateter superior vena kavadan ilerletilir; hedef bölge damarın sağ atriyuma açıldığı bileşkedir. [[K7 s. 1107]]'],
+    [357,690,'Çok delikli kateter ucu','Çok delikli uç kavoatriyal bileşkeye yerleştirildiğinde venöz havanın aspirasyonu için en iyi konumu verir. [[K7 s. 1107]] [[K7 s. 1119]]'],
+    [330,610,'Kavoatriyal bileşke','Salin dolu kateter EKG’de V derivasyonu olarak kullanıldığında bileşkede en belirgin bifazik P dalgası izlenir. [[K7 s. 1119]]'],
+    [290,860,'Sağ atriyum','Kateter sağ atriyum içine fazla ilerlerse P dalgası bifazik biçimini yitirip tek yönlü hale gelir. [[K7 s. 1119]]'],
+    [525,1185,'Triküspit kapak ve sağ ventrikül','Uç çok ileri giderse basınç trasesi sağ ventrikül veya pulmoner arter dalgası verir, ancak bileşkeyi göstermez. [[K7 s. 1119]]']
+  ],
   doppler: [
     [514,348,'Sternum','Önden bakarken probun yerini hastanın sternumuna göre belirleyin, tipik dinleme noktası sternumun sağındadır. [[K7 s. 1120]]'],
     [421,507,'Doppler probu','Sağ atriyum üzerinde, genellikle üçüncü ile altıncı kaburga arasından alınan düzenli akım sesini aralıklı uğultunun kesmesi hava girişini düşündürür. [[K7 s. 1120]]']
@@ -217,6 +224,7 @@ ${kl08aSekil('hava','Havanın dolaşımda izlediği yolu seçin')}
 <section class="wrap blk ders-sec" id="kl08a-kateter"><h2>Havayı erken saptamak ve kateterin yerini doğrulamak</h2>
 <p class="intro">Küçük hava girişinin saptanması, daha fazla hava girmeden cerrahın kaynağı kapatmasına fırsat verir. [[K7 s. 1119]]</p>
 ${kl08aSekil('kateter','Kateter ucunu bileşkeye getirin')}
+${kl08aSekil('kateter_res','Kavoatriyal bileşkede çok delikli kateter')}
 <p>Önceden yerleştirilen çok delikli kateterin superior vena kava ile sağ atriyum bileşkesinde bulunması en iyi hava aspirasyonunu sağlar. [[K7 s. 1107]] Aspirasyonun klinik sonucu iyileştirdiğine ilişkin kanıt sınırlıdır, oturur kraniyotomide sağ atriyal kateteri zorunlu görenler azınlıktadır. [[K7 s. 1119]]</p>
 <p>Konum radyografi, intravasküler elektrokardiyografi (EKG) veya transözofageal ekokardiyografiyle (TEE) doğrulanabilir, yazarlar en kolay yöntemin TEE olduğunu belirtir. [[K7 s. 1119]] Salin dolu kateter EKG’de V derivasyonu olarak kullanıldığında en belirgin bifazik P dalgası kavoatriyal bileşkeyi gösterir. [[K7 s. 1119]] Kateter kalp içine ilerlerse P dalgası tek yönlü olur. [[K7 s. 1119]] Basınç transdüseri çok ileride sağ ventrikül veya pulmoner arter dalgasını gösterebilir, ancak basınç trasesi bileşkenin yerini belirleyemez. [[K7 s. 1119]]</p>
 <h3>Monitör neyi, ne zaman gösterir?</h3>

@@ -59,6 +59,7 @@ ${KL03D_SEKIL('denge', 'Bir bozulma seçin: terazi hangi yöne kayar?', 'Seçile
 <section class="wrap blk ders-sec" id="kl03d-izlem"><h2>İzlem seçimi ve ACC/AHA intraoperatif önerileri</h2>
 <p class="intro">Girişimsel izlemin kapsamı koroner hastalığın ağırlığına ve girişimin büyüklüğüne göre genişler. [[K7 s. 740]]</p>
 ${KL03D_SEKIL('izlem', 'Hastayı ve girişimi seçin: monitöre hangi kanal eklenir?', 'Hasta riski ve girişimin büyüklüğü seçildikçe monitöre arter basıncı, santral venöz basınç ve TEE kanalları eklenir. [[K7 s. 740]]', 'Şematik monitör · Dalgalar biçimseldir, sayı içermez; II ve V5 kitabın önerdiği derivasyonlardır. [[K7 s. 740–742]]')}
+${KL03D_SEKIL('izlem_res', 'Hasta üzerinde monitör ve kateter yerleşimi', 'Radial arter hattı, sağ IJV kateteri, TEE probu, V5 ve II EKG elektrotları. [[K7 s. 740–742]] [[K7 s. 751]]', '')}
 <p>Ağır KAH’ı ve majör ya da çok sayıda kardiyak risk etkeni olan hastada, en küçük girişimler dışında intraarteriyel basınç izlemi uygundur. [[K7 s. 740]] Büyük sıvı değişimi ya da kan kaybı olan uzun veya karmaşık girişimlerde santral venöz, nadiren de pulmoner arter basıncı izlenebilir. [[K7 s. 740]] Kitap invaziv olmayan kalp debisi ve hacim değerlendirme yöntemlerini önerir. [[K7 s. 740]] TEE ve TTE kontraktilite ile ventrikül boyutu (önyük) hakkında nitel ve nicel bilgi verir. [[K7 s. 740]]</p>
 <table class="tbl"><caption>ACC/AHA (2014): anestezi ve intraoperatif yönetim önerileri [[K7 s. 739–740]]</caption>
 <thead><tr><th>Konu</th><th>Öneri</th></tr></thead><tbody>
@@ -186,6 +187,7 @@ ${KL03D_SEKIL('crt', 'Geniş QRS ile CRT’yi karşılaştırın', 'Geç kasıla
 <li><b>Kaçak akım riski yüksekse.</b> Defibrilatör işlevi ameliyattan hemen önce kapatılır, hemen sonra açılır; dış defibrilasyon pedleri yapışık ve defibrilatöre bağlı kalır. [[K7 s. 751]] Koter artefaktı sırasında pacemaker’ın baskılanmadığı ve perfüzyonun sürdüğü nabız oksimetresi ya da arteriyel dalgayla izlenir. [[K7 s. 751]]</li>
 <li><b>Ameliyat sonrası.</b> Cihaz sorgulanarak tedavi işlevlerinin geri geldiği doğrulanır; antitaşikardi işlevi geri gelip doğrulanana kadar hasta sürekli izlenir. [[K7 s. 750]]</li></ol>
 ${KL03D_SEKIL('icd', 'Koter ICD’yi nasıl etkiler? Koter türünü ve defibrilatör işlevini seçin', 'Koter akımının yolu, cihazın gördüğü artefakt ve nabız dalgası birlikte oynatılır; artefakt pacing’i baskılarsa nabız dalgası kaybolur. [[K7 s. 750–751]]', 'Şematik gösterim · Akım yolu, artefaktın büyüklüğü ve plak uzaklığına göre etkiler şematiktir. [[K7 s. 750–751]]')}
+${KL03D_SEKIL('icd_res', 'ICD, koter, topraklama plağı ve dış ped yerleşimi', 'Plak ICD’den uzağa yerleştirilir; dış defibrilasyon pedleri bağlı tutulur. [[K7 s. 749–751]]', '')}
 <div class="cols"><div class="card"><h3>Koter ICD’yi nasıl şaşırtır?</h3><ol>
 <li>Koteri VF olarak yorumlayabilir. [[K7 s. 750]]</li>
 <li>Koter artefaktı nedeniyle pacemaker işlevini baskılayabilir. [[K7 s. 750]]</li>
@@ -220,6 +222,7 @@ ${KL03D_SEKIL('diyastol', 'Diyastolik dolumu artırın: LVEDP nasıl değişir?'
 <section class="wrap blk ders-sec" id="kl03d-hkm"><h2>Hipertrofik kardiyomiyopati ve mitralin sistolik öne hareketi</h2>
 <p class="intro">HKM’de perioperatif yönetimin amacı sol ventrikül çıkış yolu (LVOT) obstrüksiyonunu en aza indirmektir. [[K7 s. 754]]</p>
 ${KL03D_SEKIL('hkm', 'Hacim, damar tonusu ve kontraktiliteyi değiştirin', 'Orta özofageal uzun eksen şemasında seçimlere göre mitral ön yaprakçığın septuma yaklaşması ve çıkış yolunun daralması gösterilir. [[K7 s. 753–754]]', 'Şematik gösterim · Septum kalınlığı 20–30 mm kitaptandır, daralma derecesi şematiktir. [[K7 s. 753–754]]')}
+${KL03D_SEKIL('hkm_res', 'Hipertrofik kardiyomiyopatide anatomik kesit', 'Hipertrofik septum ve sistolik öne hareket (SAM) nedeniyle daralan LVOT. [[K7 s. 753–754]]', '')}
 <ul>
 <li><b>Tanım ve sıklık.</b> HKM otozomal dominant geçer ve 500 erişkinde 1 kişiyi etkiler; çok sayıda genetik varyant sorumlu bulunmuştur. [[K7 s. 753]]</li>
 <li><b>Başvuru.</b> Birçok hasta durumunun farkında değildir; bazılarında ilk bulgu ani kardiyak ölümdür. [[K7 s. 753]] Semptomlar dispne, egzersiz intoleransı, çarpıntı ve göğüs ağrısıdır. [[K7 s. 753]]</li>

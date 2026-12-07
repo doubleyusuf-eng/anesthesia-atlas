@@ -41,6 +41,9 @@ const KL07B_OKUMA = {
     'Fokal iskemide ağır hasarlı odağın çevresindeki dokunun işlevi belirgin bozulsa da doku canlı kalabilir. [[K7 s. 1096]] Bu penumbrada akımın 15 mL/100 g/dk altında olduğu düşünülür. [[K7 s. 1096]] Bu değer odağın çevresindeki dokunun ne kadar sınırlı kanlandığını anlatır, o bölgede işlevin kalıcı olarak kaybedildiği anlamına gelmez. [[K7 s. 1096]]',
     'Global iskemi tüm dolaşım durduğunda veya beyin yaygın hipoksiye maruz kaldığında gelişebilir. [[K7 s. 1096]] Etkili dolaşımın ve arteriyel oksijenlenmenin yeniden sağlanması, neden düzeltilebildiğinde öncelikli hedeftir. [[K7 s. 1096]]'
   ],
+  koruma_res: [
+    'Aksiyel kesitte ağır hasarlı infarkt odağı, çevresindeki kurtarılabilir penumbra ve Sylvian fissürdeki trombüslü MCA izlenir. [[K7 s. 1096]]'
+  ],
   enerji: [
     'Hipotermi beynin tamamında hem bazal işlevlerin hem de elektriksel etkinliğin enerji gereksinimini azaltır. [[K7 s. 1097]] EEG tamamen sessizleştiğinde bile soğutmayla metabolik gereksinim azalmayı sürdürür. [[K7 s. 1097]]',
     'Elektriksel sessizlik oluşturabilen anestezikler elektriksel etkinliğe harcanan enerjiyi ortadan kaldırabilir. [[K7 s. 1097]] Bu ajanlarla baskılanmış bir EEG, bazal hücresel süreçlerin enerji gereksiniminin azaldığını göstermez. [[K7 s. 1097]]'
@@ -93,6 +96,7 @@ ${kl07bSekil('hucre','Akım düştükçe nöronda ATP, iyon ve Ca²⁺ dengesi')
 <section class="wrap blk ders-sec" id="kl07b-koruma"><h2>Hangi doku kurtarılabilir?</h2>
 <p class="intro">İskemi fokal (kısmi) ya da global (tam) olabilir, ancak her ikisinde de en etkili yaklaşım hasarı önlemektir. [[K7 s. 1096–1097]]</p>
 ${kl07bSekil('koruma','Fokal ve global iskemi: odak, penumbra ve akım eşikleri')}
+${kl07bSekil('koruma_res','Fokal serebral iskemide infarkt odağı ve penumbra')}
 <div class="kl07b-kartlar"><div class="card"><h3>Fokal iskemi</h3><p>Embolik, hemorajik ve aterosklerotik inmeler ile künt, penetran veya cerrahi travmalar bu gruptadır. [[K7 s. 1096]] Tıkalı bir damar bazen yeniden açılıp stentlenebilir. [[K7 s. 1096]] Akım hızla normale döner ve ek hasar sınırlanırsa penumbra işlevini bütünüyle geri kazanabilir. [[K7 s. 1096]]</p></div>
 <div class="card"><h3>Global iskemi</h3><p>Kalp durması veya planlı dolaşım arresti tüm beynin perfüzyonunu kesebilir. [[K7 s. 1096]] Ağır solunum yetmezliği, suda boğulma ve anestezi kazalarını da içeren asfiksi tüm beyni hipoksik bırakabilir. [[K7 s. 1096]]</p></div></div>
 <p>Dolaşım, arteriyel oksijenlenme veya kanın oksijen taşıma kapasitesi düzeltilebiliyorsa bu fırsat kullanılmalıdır. [[K7 s. 1096]] Damarı açma ya da oksijen sunumunu geri kazandırma olanağı bulunmadığında, tedavinin odağı hâlâ canlı olan nöronları ek hasardan korumaya kayar. [[K7 s. 1096]] Fokal ve global iskemide ortak hedefler serebral perfüzyon basıncını (CPP) iyileştirmek, bazal ve elektriksel gereksinimi azaltmak ve mümkünse hasar aracılarını engellemektir. [[K7 s. 1096–1097]]</p>

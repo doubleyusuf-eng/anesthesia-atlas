@@ -55,7 +55,8 @@
 
   VIZ.kl15b_goz = el => resim(el, 'goz', 'img/klinik/15b-goz.webp', 'Sağ gözün yüzey işaretleri', 512, 'İnferotemporal ve medial peribulber girişlerin konjonktivadaki yerleri farklıdır. [[K7 s. 1457–1458]]', [655,195,245,210]);
   VIZ.kl15b_orbita = el => resim(el, 'orbita', 'img/klinik/15b-orbita.webp', 'Orbitada kas konisi', 525, 'Ekstraoküler kasların oluşturduğu koni, retrobulber ve peribulber hedefleri ayırır. [[K7 s. 1454–1457]]');
-  VIZ.kl15b_kanul = el => resim(el, 'kanul', 'img/klinik/15b-kanul.webp', 'Sub-Tenon kanülü', 342, 'Künt, kıvrımlı kanül gözün eğriliğini izleyen episkleral yola yerleştirilir. [[K7 s. 1458]]');
+  VIZ.kl15b_kanul = el => resim(el, 'kanul', 'img/klinik/15b-kanul.webp', 'Sub-Tenon kanülü', 1024, 'Künt, kıvrımlı kanül inferonazal kesiden gözün eğriliğini izleyen episkleral yola yerleştirilir. [[K7 s. 1458]]');
+  VIZ.kl15b_fasiyal = el => resim(el, 'fasiyal', 'img/klinik/15b-fasiyal.webp', 'Fasiyal sinir blok yerleri', 1024, 'Kapak sıkmasını önleyen blok yerlerini ve stilomastoid çıkıştaki riskli Nadbath bölgesini inceleyin. [[K7 s. 1459]]');
 
   /* ---------- 1) Retrobulber iğnenin ucu: koni içi, oftalmik arter, optik sinir kılıfı ---------- */
   function orbitaKesit(S, uc, t, u) {

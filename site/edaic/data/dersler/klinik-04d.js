@@ -79,6 +79,7 @@ ${kl04dSekil('gruplar', 'KPB sonrası hemodinamik alt gruplar (Tablo 22–2)', '
 <section class="wrap blk ders-sec" id="kl04d-mekanik"><h2>Mekanik destek: IABP zamanlaması ve destek cihazları</h2>
 <p class="intro">İlaç tedavileri başarısız olduğunda kalp KPB üzerinde “dinlendirilirken” intraaortik balon pompası (IABP) veya dirençli pompa yetmezliğinde ventrikül destek cihazı (LVAD/RVAD) devreye alınır. [[K7 s. 859]]</p>
 ${kl04dSekil('iabp', '1:2 IABP kontrpulsasyonu ve zamanlama hataları (Şekil 22–15)', 'Zamanlama seçeneğini değiştirerek balonun şişme (1) ve sönme (2) noktasının santral arter trasesine etkisini izleyin. [[K7 s. 859–860]]', 'Basınç eğrileri ve zaman penceresi Şekil 22–15’e dayalı şematik gösterimdir.')}
+${kl04dSekil('iabp_res', 'İntraaortik balon pompasının aortadaki konumu', 'Balonun inen aortada, sol subklavyen arterin hemen distalindeki yerleşimini işaretleyin. [[K7 s. 860]]')}
 <p>Şekil 22–15’te gösterildiği gibi sol subklavyen arterin hemen distalinde, inen aortada konumlandırılan balonun etkinliği şişme ve sönmenin tam doğru zamanlanmasına bağlıdır. [[K7 s. 859–860]] İdeal 1:2 kontrpulsasyonda güçlendirilmemiş atım (N) ile balon destekli diyastolik güçlendirme (B) karşılaştırıldığında, balon sonrası diyastol sonu basıncın düştüğü ve izleyen atımın (A) sistolik basıncının hafifçe azaldığı görülür. [[K7 s. 860]] Yukarıdaki zamanlama seçenekleriyle erken veya geç şişme ve sönmenin basınç izini nasıl bozduğunu izleyebilirsiniz. [[K7 s. 859]]</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>IABP Zamanlama Olayı</th><th>Beklenen Nokta / Hata</th><th>Hemodinamik Sonuç</th></tr></thead><tbody>
 <tr><td>Doğru şişme (1)</td><td>Dikrotik çentikten hemen sonra (aort kapağı kapanınca) [[K7 s. 859–860]]</td><td>Diyastolik kan basıncını ve koroner kan akımını güçlendirir [[K7 s. 859]]</td></tr>
@@ -160,6 +161,7 @@ ${kl04dSekil('koagulasyon', 'Baypas sonrası kanüller, protamin ve süregelen k
 <section class="wrap blk ders-sec" id="kl04d-postop"><h2>Baypas sonrası anestezi, YBÜ nakli ve postoperatif dönem</h2>
 <p class="intro">Ameliyathaneden YBÜ’ye nakil teknik aksaklıklar ve hemodinamik instabilite açısından yüksek risklidir; erken postoperatif izlem ise kanama kontrolü, tamponadın tanınması, hipertansiyon tedavisi ve elektrolit düzeltmesine odaklanır. [[K7 s. 865–867]]</p>
 ${kl04dSekil('ybunakil', 'Baypas sonrası anestezi, YBÜ nakli ve erken izlem', 'Kapanış anestezisinden YBÜ nakline, standart devirden göğüs tüpü drenaj eşiklerine kadar dört adımı izleyin. [[K7 s. 865–867]]', 'KB izi, zaman çubukları ve drenaj eğrileri şematiktir; eşikler ve dozlar kitaptandır.')}
+${kl04dSekil('ybunakil_res', 'YBÜ nakil yatağı ve zorunlu donanım', 'Nakilde taşınabilir monitör, infüzyon pompaları ve acil hava yolu donanımını tanıyın. [[K7 s. 865–866]]')}
 <p>Şekildeki dört adım, ameliyathanedeki analjezi–sedasyon geçişinden yoğun bakımda ekstübasyona kadar süren kesintisiz bakım zincirini özetler. [[K7 s. 865–867]]</p>
 
 <div class="cols"><div class="card"><h4>Baypas sonrası anestezi ve YBÜ nakli</h4><ul>
@@ -174,6 +176,7 @@ ${kl04dSekil('ybunakil', 'Baypas sonrası anestezi, YBÜ nakli ve erken izlem', 
 <section class="wrap blk ders-sec" id="kl04d-opcab_kapak"><h2>OPCAB ve perkütan kapak girişimleri</h2>
 <p class="intro">KPB’den kaçınan pompasız koroner arter baypas (OPCAB) cerrahisinde emici epikardiyal stabilizatör ve aşamalı basınç yönetimi, hibrit ameliyathanedeki perkütan aort ve mitral kapak girişimlerinde ise hızlı pacing ve ileri TEE rehberliği belirleyicidir. [[K7 s. 867–869]]</p>
 ${kl04dSekil('opcab_tavr', 'OPCAB ve perkütan kapak girişimleri', 'Girişim ya da aşama seçerek mekanik düzeni, hedeflenen kan basıncını/pacing stratejisini ve TEE rolünü inceleyin. [[K7 s. 867–869]]', 'Kalp, Octopus stabilizatör (Şekil 22–16), klemp ve kateter çizimleri şematiktir.')}
+${kl04dSekil('opcab_octopus_res', 'OPCAB ameliyatında epikardiyal emici stabilizatör (Octopus)', 'Atan kalpte emici stabilizatörün, arteriyotominin ve intraluminal şantın yerini inceleyin. [[K7 s. 867–868]]')}
 <p>Şekilde karşılaştırılan dört girişim basamağı, atan kalpte koroner cerrahisi ile kateter temelli kapak işlemlerinin ortak noktası olan hemodinamik hassasiyeti ve görüntüleme bağımlılığını ortaya koyar. [[K7 s. 867–869]]</p>
 
 <div class="cols"><div class="card"><h4>Pompasız koroner arter baypası (OPCAB)</h4><ul>

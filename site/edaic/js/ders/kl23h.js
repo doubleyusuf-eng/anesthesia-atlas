@@ -72,6 +72,12 @@
     gorunumler: [{ ad: KL23H_RESIM.tap_resim.ad, resim: 'img/klinik/23h-tap.webp', en: 1024, boy: 683, noktalar: KL23H_RESIM.tap_resim.noktalar }],
   });
 
+  /* ---------- 1b) Resim: TAP pozisyonu ve prob yeri ---------- */
+  VIZ.kl23h_tap_poz_res = (el) => SEKIL.cizim(el, {
+    baslik: KL23H_RESIM.tap_poz_res.ad, giris: KL23H_RESIM.tap_poz_res.giris,
+    gorunumler: [{ ad: KL23H_RESIM.tap_poz_res.ad, resim: 'img/klinik/23h-tap-poz.webp', en: 1024, boy: 687, noktalar: KL23H_RESIM.tap_poz_res.noktalar }],
+  });
+
   /* ---------- 2) TAP bloğu: düzlem içi iğne + eliptik hidrodiseksiyon (K7 s. 1956, Şekil 46–79 konusu) ---------- */
   VIZ.kl23h_tap_adim = (el) => SEKIL.sahne(el, {
     baslik: 'TAP bloğu: ASIS üstünde enine kesit, düzlem içi iğne ve eliptik yayılım',
@@ -239,7 +245,7 @@
   /* ---------- 5) Resim: lomber enine kesit (QL) ---------- */
   VIZ.kl23h_ql_resim = (el) => SEKIL.cizim(el, {
     baslik: KL23H_RESIM.ql_resim.ad, giris: KL23H_RESIM.ql_resim.giris,
-    gorunumler: [{ ad: KL23H_RESIM.ql_resim.ad, resim: 'img/klinik/23h-ql.webp', en: 1024, boy: 683, noktalar: KL23H_RESIM.ql_resim.noktalar }],
+    gorunumler: [{ ad: KL23H_RESIM.ql_resim.ad, resim: 'img/klinik/23h-ql.webp', en: 1024, boy: 572, noktalar: KL23H_RESIM.ql_resim.noktalar }],
   });
 
   /* ---------- 6) QL yaklaşımları: prob yeri, iğne yolu, hedef yüz (K7 s. 1960–1962, Şekil 46–81) ---------- */

@@ -48,6 +48,7 @@ SAYFALAR['dersler/klinik/03f'] = {
 <section class="wrap blk ders-sec" id="kl03f-as"><h2>Aort darlığı: neden ve fizyopatoloji</h2>
 <p class="intro">Valvüler aort darlığı, sol ventrikül çıkış yolu obstrüksiyonunun en sık nedenidir. [[K7 s. 767]] Obstrüksiyon hemen her zaman yavaş geliştiği için ventrikül konsantrik hipertrofiyle bir süre atım hacmini korur. [[K7 s. 768]]</p>
 ${kl03fSekil('asalan', 'Kapak alanını daraltın', 'Kaydırıcı kapak alanını değiştirir; normal (2,5–3,5 cm²) ve kritik (0,5–0,7 cm²) aralıklarda kapak açıklığı, sol ventrikül duvarı ve efor yanıtı değişir. [[K7 s. 768]]', 'Şematik gösterim · Yalnız aralık sınırları ve 50 mm Hg değeri kitaptan; ara alanlar için sayı verilmez. [[K7 s. 768]]')}
+${kl03fSekil('asalan_res', 'Kısa eksende normal, kalsifik ve biküspit kapak', 'TEE orta özofageal kısa eksen bakışında üç kapak biçimi. [[K7 s. 767–768]]', '')}
 <p>Kritik darlıkta, normal debide istirahat transvalvüler gradyanı yaklaşık 50 mm Hg’dir ve hasta eforla debisini artıramaz. [[K7 s. 768]] Gradyanın daha da artması atım hacmini anlamlı artırmaz. [[K7 s. 768]] Konsantrik hipertrofi gereken gradyanı üretir ve duvar gerimini azaltır, ancak uzun süreli darlıkta kontraktilite giderek bozulur. [[K7 s. 768]]</p>
 <div class="cols"><div class="card"><h3>Nedenler</h3><ul>
 <li><b>Konjenital.</b> Kapakçık sayısındaki (en sık biküspit kapak) ya da yapısındaki bozukluk türbülans yapar, kapağı örseler ve sonunda darlığa yol açar. [[K7 s. 767]]</li>
@@ -174,6 +175,7 @@ ${kl03fSekil('endokarar', 'Profilaksi gerekli mi?', 'Bir senaryo seçin; karar a
 <section class="wrap blk ders-sec" id="kl03f-antikoag"><h2>Protez kapakta antikoagülasyon</h2>
 <p class="intro">Mekanik protez kapaklı hastalar antikoagülasyon gerektirir ve bu günümüzde varfarinle yapılır. [[K7 s. 778]]</p>
 ${kl03fSekil('kopru', 'Ameliyat öncesi varfarin planı', 'Tromboz riskini seçin; zaman çizelgesi varfarinin kesilmesini, INR eşiğini, heparin köprüsünü ve yeniden başlamayı gösterir. [[K7 s. 778]] Düşük risk dalında köprü yoktur; yüksek risk dalında heparin INR 2,0’ın altına inince başlar ve ameliyattan 4–6 saat önce durur. [[K7 s. 778]]', 'Saat ve INR değerleri kitaptan; zaman ekseni ölçekli değildir. [[K7 s. 778]]')}
+${kl03fSekil('kopru_res', 'İki yapraklı mekanik aort kapağı protezi', 'Açık mekanik protez yapısı ve aort köküne yerleştirilmiş hali. [[K7 s. 778]]', '')}
 <p>Trombüs oluşumunu önlemek için hem mekanik hem biyoprotez kapaklı hastalarda aspirin de endikedir. [[K7 s. 778]] Mitral biyoprotez kapaklarda başlangıçta bazen varfarin de kullanılır. [[K7 s. 778]] Kalp dışı cerrahi çoğu zaman antikoagülasyona geçici ara vermeyi gerektirir. [[K7 s. 778]]</p>
 <ol><li><b>Düşük tromboz riski.</b> Ek sorunu olmayan (ör. AF ya da hiperkoagülabilite yok), aort pozisyonunda iki yapraklı mekanik kapaklı hastada varfarin ameliyattan 48–72 saat önce kesilir ve INR’nin 1,5’in altına inmesi beklenir. [[K7 s. 778]]</li>
 <li><b>Yüksek tromboz riski.</b> Varfarin kesilir; INR 2,0’ın altına inince fraksiyone olmayan ya da düşük molekül ağırlıklı heparin başlanır. [[K7 s. 778]]</li>

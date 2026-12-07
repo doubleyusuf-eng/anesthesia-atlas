@@ -658,4 +658,40 @@
     secenek: { id: 'm', ad: 'Risk altında miyokard', liste: [{ d: 'yok', ad: 'Risk altında miyokard: yok' }, { d: 'var', ad: 'Risk altında miyokard: var' }] },
     ciz: (S, t, p) => miCz(S, p, t).s, metin: (p) => miMetin(p)
   });
+
+  /* ---------- 9) Klinik resimler (SEKIL.cizim) ---------- */
+  VIZ.kl03a_muayene_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Preoperatif kardiyak fizik muayene',
+    giris: 'Oskültasyon odağını, cihaz izini ve eşlik eden tetkikleri inceleyin. [[K7 s. 706]] [[K7 s. 711]]',
+    gorunumler: [{ ad: 'Poliklinik muayenesi', resim: 'img/klinik/03a-muayene.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 518, y: 412, ad: 'Aort odağı (sağ 2. İKA)', metin: 'Aort darlığını düşündüren sert sistolik üfürüm ek ultrason değerlendirmesi gerektirir; aort darlığı riski belirgin artırır. [[K7 s. 706]]' },
+        { x: 625, y: 455, ad: 'Akciğer alanı', metin: 'Her hastada fizik muayenede kalp ve akciğerler dinlenir; eşlik eden akciğer hastalığı sorgulanır. [[K7 s. 706]]' },
+        { x: 225, y: 535, ad: 'İstirahat EKG ve tansiyon', metin: 'Bilinen koroner hastalık ya da yapısal hastalıkta düşük riskli olmayan cerrahiden önce 12 derivasyonlu EKG uygundur. [[K7 s. 711]]' },
+        { x: 632, y: 362, ad: 'Sol infraklaviküler iz', metin: 'Öyküde ICD, koroner stent ve önceki girişimler mutlaka sorulur. [[K7 s. 706]]' }
+      ] }]
+  });
+
+  VIZ.kl03a_kapasite_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Fonksiyonel kapasite: düz yol ile bir kat merdiven',
+    giris: 'Günlük etkinlik düzeylerini 4 MET eşiğiyle karşılaştırın. [[K7 s. 706]] [[K7 s. 710]]',
+    gorunumler: [{ ad: 'Günlük efor', resim: 'img/klinik/03a-merdiven.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 145, y: 495, ad: 'Düz yolda yürüme (<4 MET)', metin: 'Ev içi dolaşma ve 3,2–4,8 km/sa hızla 1–2 blok düz yürüme 4 MET’e kadar kapasiteyi gösterir. [[K7 s. 706]]' },
+        { x: 535, y: 325, ad: 'Bir kat merdiven (≈4 MET)', metin: 'Bir kat merdiven ya da yokuş çıkabilme 4 MET ve üzeri kapasiteyi gösterir; artmış riskte bu eşik karar değiştirir. [[K7 s. 706]] [[K7 s. 710]]' },
+        { x: 462, y: 375, ad: 'Günlük iş (çanta taşıma)', metin: 'Günlük yaşam işlerini yapabilme hastanın ameliyat öncesi egzersiz toleransını yansıtır. [[K7 s. 706]]' }
+      ] }]
+  });
+
+  VIZ.kl03a_stres_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Dobutamin stres ekokardiyografisi düzeni',
+    giris: 'Düşük kapasiteli ve artmış riskli hastada karar değiştirecekse istenen stres testi düzeneğini inceleyin. [[K7 s. 710–711]]',
+    gorunumler: [{ ad: 'Stres testi', resim: 'img/klinik/03a-stres-eko.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 575, y: 195, ad: 'İnfüzyon pompası (dobutamin)', metin: 'Egzersiz yapamayan seçilmiş artmış riskli hastalarda farmakolojik stres testi uygundur (sınıf IIa). [[K7 s. 710–711]]' },
+        { x: 575, y: 382, ad: 'Ekokardiyografi probu', metin: 'Dobutamin stres ekokardiyografisi, sonucu cerrahi ya da revaskülarizasyon kararını değiştirecekse istenir. [[K7 s. 710–711]]' },
+        { x: 660, y: 462, ad: 'EKG elektrotları', metin: 'Farmakolojik stres testi anormalse koroner anjiyografi ve revaskülarizasyon düşünülür; normalse GDMT ile cerrahiye geçilir. [[K7 s. 710]]' },
+        { x: 715, y: 553, ad: 'Tansiyon manşonu', metin: 'Düşük riskli cerrahi öncesinde rutin noninvaziv stres testi taraması yarar sağlamaz. [[K7 s. 711]]' }
+      ] }]
+  });
 })();

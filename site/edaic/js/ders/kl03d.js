@@ -788,4 +788,46 @@
     el.addEventListener('input', adlar);
     return temizle;
   };
+
+  /* ---------- 13) Klinik resimler (SEKIL.cizim) ---------- */
+  VIZ.kl03d_izlem_res = (el) => SEKIL.cizim(el, {
+    baslik: 'İntraoperatif invaziv izlem ve EKG yerleşimi',
+    giris: 'Radial arter kanülünden V5 ve II derivasyonlarına kadar monitörizasyon noktalarını inceleyin. [[K7 s. 740–742]] [[K7 s. 751]]',
+    gorunumler: [{ ad: 'Ameliyathane monitörleri', resim: 'img/klinik/03d-izlem.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 852, y: 292, ad: 'Radial arter kanülü', metin: 'Ağır KAH ve majör riskte en küçük girişimler dışında arter içi basınç izlemi uygundur. [[K7 s. 740]]' },
+        { x: 342, y: 232, ad: 'Santral venöz kateter (sağ IJV)', metin: 'Büyük sıvı değişimi ya da kan kaybı beklenen uzun girişimlerde santral venöz basınç izlenebilir. [[K7 s. 740]]' },
+        { x: 355, y: 118, ad: 'TEE probu', metin: 'Rutin TEE önerilmez; uzmanlık varsa hemodinamik instabilitede acil TEE uygundur. [[K7 s. 740]]' },
+        { x: 590, y: 252, ad: 'Modifiye V5 elektrodu', metin: 'Tek derivasyonda en yüksek duyarlılığı modifiye V5 verir; anterior duvar iskemisini izler. [[K7 s. 742]]' },
+        { x: 414, y: 268, ad: 'II derivasyonu elektrotları', metin: 'İdeal olarak en az iki derivasyon (II inferior duvar ve aritmi, V5 anterior iskemi) izlenir. [[K7 s. 742]]' },
+        { x: 648, y: 610, ad: 'Nabız oksimetresi', metin: 'Koter artefaktı sırasında perfüzyonun sürdüğü nabız oksimetresi ya da arter dalgasıyla doğrulanır. [[K7 s. 751]]' }
+      ] }]
+  });
+
+  VIZ.kl03d_icd_res = (el) => SEKIL.cizim(el, {
+    baslik: 'ICD’li hastada koter, topraklama plağı ve dış pedler',
+    giris: 'Elektromanyetik girişimi sınırlayan yerleşimi inceleyin. [[K7 s. 749–751]]',
+    gorunumler: [{ ad: 'Önden yerleşim', resim: 'img/klinik/03d-icd.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 605, y: 175, ad: 'ICD jeneratörü', metin: 'Mıknatıs çoğu ICD’de antitaşikardi işlevini kapatır ama asenkron pacemaker’a çevirmez. [[K7 s. 750]]' },
+        { x: 518, y: 258, ad: 'RV şok bobini ve elektrot', metin: 'Elektrodun taşıdığı pacing ve algılama işlevi ameliyat öncesi sorgulanır ve sonrası yeniden doğrulanır. [[K7 s. 749–750]]' },
+        { x: 510, y: 422, ad: 'Monopolar koter kalemi', metin: 'Mümkünse bipolar koter ya da kısa vuruşlar yeğlenir; monopolar koter cihazı VF sanmaya ya da baskılamaya yol açabilir. [[K7 s. 750]]' },
+        { x: 400, y: 630, ad: 'Uylukta topraklama plağı', metin: 'Topraklama plağı ICD jeneratöründen olabildiğince uzağa yerleştirilerek kaçak akım yolu cihazdan uzaklaştırılır. [[K7 s. 750]]' },
+        { x: 410, y: 185, ad: 'Dış defibrilasyon pedleri', metin: 'Defibrilatör kapatıldığında dış pedler yapışık ve defibrilatöre bağlı kalır; geçici pacing ve şok için hazırlanır. [[K7 s. 750–751]]' }
+      ] }]
+  });
+
+  VIZ.kl03d_hkm_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Hipertrofik kardiyomiyopati · orta özofageal uzun eksen',
+    giris: 'Kalınlaşmış septum ile mitral ön yaprakçığın çıkış yolundaki ilişkisini inceleyin. [[K7 s. 753–754]]',
+    gorunumler: [{ ad: 'Anatomik kesit', resim: 'img/klinik/03d-hkm.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 515, y: 465, ad: 'Hipertrofik septum (20–30 mm)', metin: 'Semptomatik hastalarda interventriküler septum sıklıkla 20–30 mm kalınlıktadır ve çıkış yoluna kabarır. [[K7 s. 753]]' },
+        { x: 512, y: 355, ad: 'Mitral ön yaprakçık (SAM)', metin: 'Sistolde çıkış yoluna çekilip septuma yaklaşan ön yaprakçık dinamik obstrüksiyona ve üfürüme yol açar. [[K7 s. 753–754]]' },
+        { x: 565, y: 335, ad: 'LVOT', metin: 'Hacmi korumak, vazodilatasyondan kaçınmak ve kontraktiliteyi azaltmak LVOT obstrüksiyonunu azaltır. [[K7 s. 754]]' },
+        { x: 455, y: 130, ad: 'Sol atriyum', metin: 'Septum miyokardı anormaldir; belirgin dinamik gradyan olmadan da diyastolik işlev bozukluğu gelişebilir. [[K7 s. 753]]' },
+        { x: 700, y: 345, ad: 'Aort kapağı ve kök', metin: 'Dinamik LVOT obstrüksiyonu geç sistolik üfürümle saptanır. [[K7 s. 753]]' },
+        { x: 345, y: 365, ad: 'Sol ventrikül boşluğu', metin: 'Damar içi hacim açığı ve yüksek kontraktilite ventrikül boşluğunu küçültüp obstrüksiyonu artırır. [[K7 s. 754]]' }
+      ] }]
+  });
 })();

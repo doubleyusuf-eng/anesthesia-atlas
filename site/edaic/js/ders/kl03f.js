@@ -583,4 +583,29 @@
       : p.risk === 'yu' ? 'Varfarin kesilir; INR 2,0’ın altına inince heparin başlar, ameliyattan 4–6 saat önce durur, cerrahi kanama izin verir vermez yeniden başlar ve varfarine geçilene kadar sürer. [[K7 s. 778]]'
         : 'Varfarin etkisini kesmek için gerekirse taze donmuş plazma ya da protrombin kompleks konsantresi verilir. [[K7 s. 778]]'
   });
+
+  /* ============ 8. Klinik resimler (SEKIL.cizim) ============ */
+  VIZ.kl03f_asalan_res = (el) => SEKIL.cizim(el, {
+    baslik: 'Normal, kalsifik ve biküspit aort kapağı (kısa eksen)',
+    giris: 'Normal üç yapraklı kapakla kalsifik dejenerasyonu ve biküspit kapağı karşılaştırın. [[K7 s. 767–768]]',
+    gorunumler: [{ ad: 'Kısa eksen karşılaştırma', resim: 'img/klinik/03f-aort-kapak.webp', en: 1024, boy: 572,
+      noktalar: [
+        { x: 178, y: 285, ad: 'Normal üç kapakçık ve geniş açıklık', metin: 'Normal aort kapağı üç yaprakçıklıdır; yaprakçıklar sistolde açılır. [[K7 s. 767]]' },
+        { x: 545, y: 230, ad: 'Kalsiyum nodülleri', metin: 'Dejeneratif kalsifik aort darlığında normal yaprakçıklarda kalsiyum birikir ve tam açılmalarını engeller. [[K7 s. 767]]' },
+        { x: 512, y: 284, ad: 'Daralmış açıklık', metin: 'Darlıklı aort kapağı TEE orta özofageal kısa eksen kesitte belirgin görülür. [[K7 s. 768]]' },
+        { x: 838, y: 215, ad: 'Biküspit kapak', metin: 'Yaprakçık sayısı ya da yapısındaki bozukluk (en sık biküspit kapak) türbülans yapar, kapağı zedeler ve sonunda darlığa götürür. [[K7 s. 767]]' },
+        { x: 850, y: 298, ad: 'Yarık açıklık', metin: 'Biküspit kapakta açıklık iki yaprakçık arasındadır; bu yapı konjenitaldir. [[K7 s. 767–768]]' }
+      ] }]
+  });
+
+  VIZ.kl03f_kopru_res = (el) => SEKIL.cizim(el, {
+    baslik: 'İki yapraklı mekanik aort kapağı protezi',
+    giris: 'Açık protez yapısını ve aort anulusuna dikilmiş yerleşimini inceleyin. [[K7 s. 778]]',
+    gorunumler: [{ ad: 'Protez ve yerleşim', resim: 'img/klinik/03f-mekanik-kapak.webp', en: 1024, boy: 572,
+      noktalar: [
+        { x: 115, y: 290, ad: 'Mekanik protez', metin: 'Mekanik protez kapakta varfarin ve aspirin ile antikoagülasyon gerekir. [[K7 s. 778]]' },
+        { x: 275, y: 285, ad: 'İki yaprakçık', metin: 'Aort pozisyonunda iki yapraklı mekanik kapak, ek sorun (AF, hiperkoagülabilite) yoksa düşük risklidir: varfarin 48–72 saat önce kesilir, INR 1,5’in altına iner. [[K7 s. 778]]' },
+        { x: 730, y: 212, ad: 'Aort pozisyonu', metin: 'Aort pozisyonundaki kapak; ek risk varsa varfarin kesilir, INR 2,0’ın altına inince heparin başlanır. [[K7 s. 778]]' }
+      ] }]
+  });
 })();

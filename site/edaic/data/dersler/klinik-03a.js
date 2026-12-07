@@ -77,6 +77,8 @@ ${kl03aSekil('yuk', 'Anestezi ve cerrahinin dolaşıma bindirdiği yükler', 'Bi
 <section class="wrap blk ders-sec" id="kl03a-oyku"><h2>Öykü, fonksiyonel kapasite ve muayene</h2>
 <p class="intro">ACC/AHA kılavuzlarına göre ek kardiyak değerlendirme gereksinimini belirleyen başlıca öğe hastanın öyküsüdür. [[K7 s. 705]]</p>
 ${kl03aSekil('met', 'Günlük işlerden fonksiyonel kapasiteye', 'Bir etkinlik seçin: top, etkinliğin enerji gereksinimi basamağına çıkar; basamağın rengi algoritmadaki sonucu gösterir. [[K7 s. 706]][[K7 s. 710]]', 'Basamak yükseklikleri kitaptaki 4 ve 10 MET sınırlarına göre çizilmiştir (Tablo 21–1); etkinliklerin basamak içindeki yeri şematiktir.')}
+${kl03aSekil('kapasite_res', '4 MET eşiği · Bir kat merdiven ve düz yürüme', 'Fonksiyonel kapasitenin 4 MET sınırını klinik örneklerle inceleyin. [[K7 s. 706]]', '')}
+${kl03aSekil('muayene_res', 'Preoperatif kardiyak muayene ve cihaz öyküsü', 'Aort odağını dinleme, sol infraklaviküler iz ve istirahat EKG’si. [[K7 s. 706]] [[K7 s. 711]]', '')}
 <p>Öyküde implante kardiyoverter-defibrilatör, koroner stent ve diğer girişimler sorulur; günlük yaşam işlerini yapabilme, fonksiyonel kapasitenin göstergesidir. [[K7 s. 706]] Kalp hastalığı olan ileri yaştaki hasta egzersizi iyi tolere ediyorsa, az eforla nefesi daralan benzerinden muhtemelen daha düşük risk taşır. [[K7 s. 706]]</p>
 <div class="cols cols-3">
 <div class="card"><h3>4 MET’e kadar</h3><p>Kendi bakımını yapma (yemek, giyinme, tuvalet); ev içinde dolaşma; düz yolda saatte 3,2–4,8 km hızla 1–2 blok yürüme; toz alma, bulaşık gibi hafif ev işleri. [[K7 s. 706]]</p></div>
@@ -139,6 +141,7 @@ ${kl03aSekil('algoritma', 'Basamaklı perioperatif kardiyak değerlendirme', 'Bi
 <section class="wrap blk ders-sec" id="kl03a-test"><h2>Ek preoperatif testler: ne zaman yararlı?</h2>
 <p class="intro">Ek test, sonucu yönetimi değiştirecekse yapılır; düşük riskli cerrahi öncesinde rutin tarama yarar sağlamaz. [[K7 s. 711]]</p>
 ${kl03aSekil('test', 'Hasta profiline göre ek test', 'Bir hasta profili seçin: ısı haritasında o sütun vurgulanır; her test uygun, uygun olabilir ya da yarar yok olarak renklenir. [[K7 s. 711]]', 'Öneri gücü kitap tablosunun (Tablo 21–2) ifadesine göre üç kademede gösterilmiştir; boş hücre, tablonun o profil için öneri vermediğini gösterir.')}
+${kl03aSekil('stres_res', 'Dobutamin stres ekokardiyografisi düzeneği', 'Artmış risk ve düşük kapasitede karar değiştirecekse farmakolojik stres testi yapılır. [[K7 s. 710–711]]', '')}
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Test</th><th>Uygun</th><th>Uygun olabilir / düşünülebilir</th><th>Yarar yok</th></tr></thead><tbody>
 <tr><td>İstirahat 12 derivasyonlu EKG</td><td>Bilinen koroner kalp hastalığı ya da önemli yapısal kalp hastalığı (düşük riskli cerrahi dışında)</td><td>Asemptomatik hasta (düşük riskli cerrahi dışında)</td><td>Düşük riskli cerrahi geçecek asemptomatik hastada rutin EKG</td></tr>
 <tr><td>Sol ventrikül işlevi</td><td>Nedeni bilinmeyen dispne; dispnesi kötüleşen ya da kliniği değişen kalp yetersizliği</td><td>Klinik olarak stabil hastada yeniden değerlendirme</td><td>Rutin değerlendirme</td></tr>
