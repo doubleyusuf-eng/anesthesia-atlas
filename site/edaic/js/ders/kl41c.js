@@ -2,61 +2,119 @@
   'use strict';
   const VIZ = window.VIZ;
   const orta = { a: 'middle' };
+  const ss = (a, b, u) => { const k = Math.max(0, Math.min(1, (u - a) / (b - a))); return k * k * (3 - 2 * k); };
 
-  // Kaynakta iki modelin de eksenleri nitel. Çizim koordinatları test puanı değildir.
+  /* ---------- 1) Şekil 82.1: ameliyat çevresinde bilişsel seyir ----------
+     Kaynakta eksenler nitel. v (0–1) göreceli bilişsel beceri, u (0–1) zaman. Çizgi kalınlığı = izlenme olasılığının kaba göstergesi. */
+  const donus = u => 0.6 - 0.35 * ss(0.29, 0.34, u) + 0.35 * ss(0.36, 0.56, u);
   const seyir = [
-    { ad: 'Kararlı', renk: 'ink', yol: 'M0 85 H100', metin: 'Çoğunluk başlangıçtaki bilişsel seyrini sürdürür.' },
-    { ad: 'İyileşme', renk: 'ok', yol: 'M0 85 H30 C40 85 44 42 58 42 H100', metin: 'Ağrı azalıp hareketlilik arttığında bazı kişiler başlangıç düzeyinin üstüne çıkar.' },
-    { ad: 'Derlenme', renk: 'basic', yol: 'M0 85 H28 C31 85 31 151 37 151 S47 85 61 85 H100', metin: 'Akut düşüş yaşayanların çoğu toparlar. Bazılarında bilişsel gerileme daha sonra yeniden başlar.' },
-    { ad: 'Süren kayıp', renk: 'crit', yol: 'M0 65 L28 85 C32 90 32 150 38 150 S49 111 58 115 L100 172', metin: 'Ameliyata zaten gerileyen bir seyirle giren az sayıda kişide tam derlenme görülmeyebilir.' }
+    { ad: 'Kararlı', renk: 'ink', w: 7, v: () => 0.6,
+      metin: 'Hastaların çoğunluğu ameliyattan sonra başlangıçtaki seyrini sürdürür. En kalın çizgi en olası yoldur.' },
+    { ad: 'POKİ', renk: 'ok', w: 2.6, v: u => 0.6 + 0.22 * ss(0.31, 0.56, u),
+      metin: 'Küçük bir kısımda ameliyat sonrası kognitif iyileşme (POKİ) görülür. Ağrı azalıp hareketlilik ve günlük işlev düzeldikçe biliş başlangıcın üstüne çıkabilir.' },
+    { ad: 'Akut düşüş, derlenme', renk: 'basic', w: 3.6, v: donus,
+      metin: 'Bazı hastalar POD ya da gNKD düzeyine akut bir düşüş yaşar. Bunların çoğu başlangıç düzeyine toparlanır.' },
+    { ad: 'Derlenme, sonra gerileme', renk: 'warn', w: 2.2, v: u => donus(u) - 0.17 * ss(0.66, 1, u),
+      metin: 'Toparlananların bir kısmı daha sonra yeniden geriler.' },
+    { ad: 'Önceden gerileyen', renk: 'crit', w: 1.6, v: u => 0.74 - 0.5 * Math.min(u, 0.3) - 0.36 * ss(0.29, 0.35, u) + 0.12 * ss(0.36, 0.5, u) - 0.23 * ss(0.5, 1, u),
+      metin: 'Ameliyata zaten azalan bir seyirle giren çok küçük bir bölüm hiç tam derlenmez. Eğimin, ameliyat olmasalardı izleyecekleri eğimden daha dik olduğu varsayılır.' }
   ];
+  const donem = [ { a: 0, b: 0.28, ad: 'Bazal', kisa: 'Bazal' }, { a: 0.28, b: 0.42, ad: 'Perioperatif', kisa: 'Periop.', bant: 'POD', renk: 'warn-soft' },
+    { a: 0.42, b: 0.68, ad: '1–3 ay', kisa: '1–3 ay', bant: 'gNKD', renk: 'basic-soft' }, { a: 0.68, b: 1, ad: '1–5 yıl', kisa: '1–5 yıl', bant: 'NKB', renk: 'clin-soft' } ];
   VIZ.kl41c_zaman = el => SEKIL.sahne(el, {
-    baslik: 'Göreceli bilişsel yeteneğin ameliyat çevresindeki seyri', vb: [640, 240], vbDar: [360, 240],
-    secenek: { id: 'tip', ad: 'İzlenecek seyir', liste: seyir.map((s,i) => ({d:String(i), ad:s.ad})) },
-    ciz(S,t,p) {
-      const gen = S.w - 62, x = u => 27 + u * gen;
-      let svg = S.t(15, 21, 'Göreceli bilişsel yetenek ↑', { c:'b' });
-      const etiketler = ['Bazal', 'Cerrahi', '1–3 ay', '1–5 yıl'];
-      [0, 0.3, 0.61, 1].forEach((u,i) => {
-        svg += S.cizgi([ [x(u), 38], [x(u), 196] ], { renk:'line', kesik:true })
-          + S.t(x(u), 219, etiketler[i], orta);
+    baslik: 'Göreceli bilişsel becerinin ameliyat çevresindeki seyri', vb: [640, 290], vbDar: [360, 300], hareket: true, sure: 6,
+    secenek: { id: 'tip', ad: 'İzlenecek seyir', liste: seyir.map((s, i) => ({ d: String(i), ad: s.ad })) },
+    ciz(S, t, p) {
+      const L = S.dar ? 30 : 44, R = S.w - 12, T = 36, B = S.h - 48, W = R - L, H = B - T;
+      const X = u => L + u * W, Y = v => T + (1 - v) * H;
+      let svg = '';
+      donem.forEach((d, i) => {
+        if (d.bant) svg += `<rect x="${S.f(X(d.a))}" y="${T}" width="${S.f(X(d.b) - X(d.a))}" height="${H}" style="fill:${S.renk(d.renk)};opacity:.55"/>`;
+        if (i) svg += S.cizgi([ [X(d.a), T], [X(d.a), B] ], { renk: 'line', w: 1.2, kesik: true });
+        svg += S.t(X((d.a + d.b) / 2), B + 20, S.dar ? d.kisa : d.ad, { a: 'middle', c: 'k' });
+        if (d.bant) svg += S.t(X((d.a + d.b) / 2), B - 7, d.bant, { a: 'middle', c: 'b k m' });
       });
-      const sec = Number(p.tip);
-      for (const i of [...seyir.keys()].filter(i => i !== sec).concat(sec)) {
-        const s = seyir[i];
-        svg += '<path transform="translate(27 0) scale('+gen/100+' 1)" d="'+s.yol+'" fill="none" stroke="'+S.renk(i === sec ? s.renk : 'muted')+'" opacity="'+(i === sec ? 1 : 0.34)+'" stroke-width="'+(i === sec ? 4 : 1.4)+'" vector-effect="non-scaling-stroke"/>';
-      }
+      svg += `<path d="M${L} ${T - 6}V${B}H${R}" class="sk-eksen"/>`
+        + S.t(L - 4, T - 14, 'Göreceli bilişsel beceri ↑', { c: 'b k' })
+        + S.t(X(0.3), B + 38, S.dar ? 'Cerrahi ▲' : 'Cerrahi ▲  (zaman ölçeği eşit değil)', { a: 'middle', c: 'k m' });
+      const sec = Number(p.tip), yol = s => Array.from({ length: 201 }, (_, k) => [X(k / 200), Y(s.v(k / 200))]);
+      seyir.forEach((s, i) => { if (i !== sec) svg += `<g style="opacity:.32">${S.cizgi(yol(s), { renk: s.renk, w: s.w })}</g>`; });
+      const s = seyir[sec], pts = yol(s);
+      svg += S.cizgi(pts, { renk: s.renk, w: s.w + 1.6 });
+      svg += S.t(X(0.62), Y(0.82) - 10, 'POKİ', { a: 'middle', c: 'b k', renk: 'ok' });
+      const u = Math.min(1, t / 5), q = [X(u), Y(s.v(u))];
+      svg += `<circle cx="${S.f(q[0])}" cy="${S.f(q[1])}" r="7" style="fill:${S.renk(s.renk === 'ink' ? 'accent' : s.renk)};stroke:${S.renk('paper')};stroke-width:2"/>`;
       return svg;
     },
-    metin: p => seyir[p.tip].metin+' [[K8 C2 s. 1082]]'
+    metin: p => seyir[p.tip].metin + ' Çizgi kalınlığı, o seyri izleme olasılığının kaba bir göstergesidir. [[K8 C2 s. 1082]]'
   });
 
-  const sorular = [ ['Akut başlangıç', 've dalgalanma?'], ['Dikkatsizlik', 'var mı?'], ['Dağınık düşünce', 'veya bilinç değişimi?'] ];
-  VIZ.kl41c_cam = el => SEKIL.adim(el, {
-    baslik:'CAM taramasında olası karar yolları', vb:[520,410], vbDar:[360,410], oto:false,
-    ortak(S, sec) {
-      const x = S.dar ? 117 : 175, sag = S.w - 52, r = S.dar ? 107 : 133;
+  /* ---------- 2) Kutu 82.1: CAM karar yolu ---------- */
+  const camDurum = [
+    { ad: 'A + B + C', var: [1, 1, 1, 0], cik: 3, metin: 'Akut başlangıç ve dalgalı seyir ile dikkatsizlik birlikte var. Dağınık düşünce son koşulu karşılar: CAM pozitif.' },
+    { ad: 'A + B + D', var: [1, 1, 0, 1], cik: 3, metin: 'Düşünce dağınık görünmese de bilinç düzeyi değişmiştir. A ve B de bulunduğu için CAM pozitif.' },
+    { ad: 'A + B, C/D yok', var: [1, 1, 0, 0], cik: 2, metin: 'A ve B var, ancak ne dağınık düşünce ne de bilinç değişikliği saptanır. Son karar noktasında yol negatife döner.' },
+    { ad: 'A yok', var: [0, 1, 1, 1], cik: 0, metin: 'Akut başlangıç ve dalgalı seyir yoksa diğer bulgular bulunsa da CAM karşılanmaz.' },
+    { ad: 'B yok', var: [1, 0, 1, 1], cik: 1, metin: 'Dikkatsizlik zorunlu ikinci bulgudur. Yoksa C ve D tek başına sonucu pozitife çevirmez.' }
+  ];
+  const bulgu = [ ['A', 'akut, dalgalı'], ['B', 'dikkatsizlik'], ['C', 'dağınık düşünce'], ['D', 'bilinç değişimi'] ];
+  const karar = [ ['A: akut başlangıç', 've dalgalı seyir?'], ['B: dikkatsizlik', 'var mı?'], ['C dağınık düşünce', 'ya da D bilinç?'] ];
+  VIZ.kl41c_cam = el => SEKIL.sahne(el, {
+    baslik: 'CAM karar yolu', vb: [640, 366], vbDar: [360, 566], hareket: true, sure: 6,
+    secenek: { id: 'd', ad: 'Bulgu birleşimi', liste: camDurum.map((c, i) => ({ d: String(i), ad: c.ad })) },
+    ciz(S, t, p) {
+      const c = camDurum[p.d], dar = S.dar;
+      const G = dar ? { x: 140, w: 110, h: 38, ys: [262, 352, 442], bus: 318, giris: 226, son: 502, th: 48, nw: 76 }
+                    : { x: 380, w: 108, h: 38, ys: [56, 156, 256], bus: 586, giris: 4, son: 314, th: 44, nw: 104 };
       let svg = '';
-      sorular.forEach((satir,i) => {
-        const y = 47 + 115*i, renk = i === sec ? 'accent' : 'muted';
-        svg += S.cizgi([ [x,y-42],[x+r,y],[x,y+42],[x-r,y],[x,y-42] ],{renk,dolgu:i===sec?'accent-soft':'paper'})
-          + S.t(x,y-3,satir,orta)
-          + S.cizgi([ [x+r,y],[sag,y] ],{renk:'muted'})
-          + S.t((x+r+sag)/2,y-7,'Hayır',orta)
-          + S.ok([ [x,y+43],[x,y+70] ],{renk:'basic'})
-          + S.t(x+8,y+63,'Evet',{renk:'basic'});
+      /* seyir izi: A varsa akut düşüş + dalgalanma */
+      const tL = dar ? 24 : 24, tR = dar ? 340 : 222, tT = dar ? 34 : 46, tB = dar ? 128 : 170;
+      svg += S.t(tL - 6, tT - 14, 'Seyir (şematik)', { c: 'b k' })
+        + `<path d="M${tL} ${tT}V${tB}H${tR}" class="sk-eksen"/>` + S.t(tR, tB + 16, 'zaman →', { a: 'end', c: 'k m' })
+        + S.cizgi([ [tL, tT + 14], [tR, tT + 14] ], { renk: 'line', w: 1, kesik: true });
+      const iz = Array.from({ length: 121 }, (_, k) => {
+        const u = k / 120, x = tL + u * (tR - tL);
+        const v = c.var[0] ? 1 - 0.5 * ss(0.22, 0.3, u) + 0.22 * ss(0.3, 0.4, u) * Math.sin((u - 0.3) * 30 + t * 1.2) : 1;
+        return [x, tT + 14 + (1 - v) * (tB - tT - 22)];
       });
-      return svg + S.ok([ [sag,47],[sag,348] ],{renk:'muted'})
-        + S.kutu(x-68,348,136,43,{yazi:'CAM pozitif',renk:'basic',dolgu:'basic-soft'})
-        + S.kutu(sag-51,348,102,43,{yazi:'CAM negatif'});
+      svg += S.cizgi(iz, { renk: c.var[0] ? 'clin' : 'ink', w: 3 });
+      /* dört bulgu */
+      bulgu.forEach((b, i) => {
+        const x = dar ? (i % 2 ? 270 : 90) : 123, y = dar ? 162 + 34 * Math.floor(i / 2) : 210 + 36 * i, on = c.var[i];
+        svg += S.rozet(x, y, (on ? '✓ ' : '✕ ') + b[0] + ' ' + b[1], { w: dar ? 176 : 200, dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', yazi: on ? 'ink' : 'muted' });
+      });
+      /* karar akışı */
+      const yolda = (i) => c.cik >= i;
+      const evetKenar = (i) => c.cik > i;
+      svg += S.ok([ [G.x, G.giris], [G.x, G.ys[0] - G.h] ], { renk: 'accent', w: 2 });
+      G.ys.forEach((y, i) => {
+        const gec = yolda(i);
+        svg += S.cizgi([ [G.x, y - G.h], [G.x + G.w, y], [G.x, y + G.h], [G.x - G.w, y], [G.x, y - G.h] ], { renk: gec ? 'accent' : 'line', dolgu: gec ? 'accent-soft' : 'paper', w: gec ? 2.2 : 1.6 })
+          + S.t(G.x, y - 4, karar[i], { a: 'middle', c: 'k b', lh: dar ? 19 : 17 });
+        const altY = i < 2 ? G.ys[i + 1] - G.h : G.son;
+        svg += S.ok([ [G.x, y + G.h], [G.x, altY] ], { renk: evetKenar(i) ? 'ok' : 'muted', w: evetKenar(i) ? 3 : 1.6, soluk: !evetKenar(i) })
+          + S.t(G.x - 8, y + G.h + 17, 'Evet', { a: 'end', c: 'k', renk: evetKenar(i) ? 'ok' : 'muted' });
+        const hayir = c.cik === i;
+        svg += S.cizgi([ [G.x + G.w, y], [G.bus, y] ], { renk: hayir ? 'crit' : 'muted', w: hayir ? 3 : 1.6, soluk: !hayir })
+          + S.t((G.x + G.w + G.bus) / 2, y - 7, 'Hayır', { a: 'middle', c: 'k', renk: hayir ? 'crit' : 'muted' });
+      });
+      svg += S.ok([ [G.bus, G.ys[0]], [G.bus, G.son] ], { renk: 'muted', w: 1.6, soluk: true });
+      if (c.cik < 3) svg += S.ok([ [G.bus, G.ys[c.cik]], [G.bus, G.son] ], { renk: 'crit', w: 3 });
+      const poz = c.cik === 3;
+      svg += S.kutu(G.x - 75, G.son, 150, G.th, { yazi: 'CAM pozitif', r: 22, renk: poz ? 'ok' : 'line', dolgu: poz ? 'ok-soft' : 'paper', soluk: !poz })
+        + S.kutu(G.bus - G.nw / 2, G.son, G.nw, G.th, { yazi: dar ? ['CAM', 'negatif'] : 'CAM negatif', lh: 17, r: 22, renk: poz ? 'line' : 'crit', dolgu: poz ? 'paper' : 'crit-soft', soluk: poz });
+      /* imleç karar yolunu izler */
+      const yol = [ [G.x, G.giris] ];
+      for (let i = 0; i <= Math.min(c.cik, 2); i++) yol.push([G.x, G.ys[i]]);
+      if (poz) yol.push([G.x, G.son + G.th / 2]); else yol.push([G.bus, G.ys[c.cik]], [G.bus, G.son + G.th / 2]);
+      const q = S.boyunca(yol, Math.min(1, t / 4));
+      svg += `<circle cx="${S.f(q[0])}" cy="${S.f(q[1])}" r="6" style="fill:${S.renk(poz ? 'ok' : 'crit')};stroke:${S.renk('paper')};stroke-width:2;opacity:.75"/>`;
+      return svg;
     },
-    adimlar:[
-      {ad:'Başlangıç',metin:'Başlangıcın akut olması ve bulguların dalgalanması birlikte aranır. Bu ölçüt yoksa CAM karşılanmaz. [[K8 C2 s. 1081]]'},
-      {ad:'Dikkat',metin:'Dikkatsizlik ikinci zorunlu bulgudur. Yoksa diğer belirtiler tek başına CAM sonucunu pozitife çevirmez. [[K8 C2 s. 1081]]'},
-      {ad:'Düşünce ve bilinç',metin:'İlk iki ölçüt varsa dağınık düşünce veya bilinç düzeyinde değişimden herhangi biri pozitif sonuç için yeterlidir. [[K8 C2 s. 1081]]'}
-    ]
+    metin: p => camDurum[p.d].metin + ' CAM için A ve B birlikte, ardından C ya da D gerekir. [[K8 C2 s. 1081]]'
   });
 
+  /* ---------- 3) ve 4) GPT Image resimleri + numaralı noktalar ---------- */
   VIZ.kl41c_onlem = el => SEKIL.cizim(el, {
     baslik:'Hastanın çevresine yeniden yönelmesine yardımcı olan araçlar',
     giris:'Bir aracı seçerek hastaya hangi duyuyu veya yönelim ipucunu geri kazandırdığını inceleyin. [[K8 C2 s. 1084]]',
@@ -77,31 +135,57 @@
     ]}]
   });
 
-  const belirtecler = [
-    {ad:'BOS Aβ₄₂', renk:'accent', orta:0.20, not:'BOS Aβ₄₂ düşerken anormallik artar.'},
-    {ad:'Amiloid PET', renk:'clin', orta:0.33, not:'Plaklara bağlanan ligandın PET sinyali erken dönemde artar.'},
-    {ad:'BOS tau', renk:'basic', orta:0.47, not:'Tau değişikliği modelde amiloid bulgularından sonra gelir.'},
-    {ad:'MR / FDG PET', renk:'warn', orta:0.60, not:'Yapısal MR ve FDG PET nörodejenerasyonu izler.'},
-    {ad:'Biliş', renk:'ink', orta:0.76, not:'Klinik işlev kaybı belirginleştiğinde altta yatan patoloji yıllardır sürüyor olabilir.'}
+  /* ---------- 5) Şekil 82.2: biyobelirteç modeli ----------
+     Varsayımsal model: düşey eksen anormallik derecesi (Min–Maks), yatay eksen on yıllar mertebesinde zaman. Sayısal ölçek yok. */
+  const sig = (x, m) => { const g = v => 1 / (1 + Math.exp(-12 * (v - m))); return (g(x) - g(0)) / (g(1) - g(0)); };
+  const belirtec = [
+    { ad: 'BOS Aβ₄₂', renk: 'clin', m: 0.22 },
+    { ad: 'Amiloid PET', renk: 'crit', m: 0.31 },
+    { ad: 'BOS tau', renk: 'basic', m: 0.45 },
+    { ad: 'MR + FDG PET', renk: 'warn', m: 0.57 }
   ];
-  VIZ.kl41c_belirtec = el => SEKIL.sahne(el,{
-    baslik:'Biyobelirteç anormalliği ve bilişsel kaybın göreceli sırası',vb:[640,230],vbDar:[360,230],
-    secenek:{id:'sec',ad:'Vurgulanan ölçüm',liste:belirtecler.map((b,i)=>({d:String(i),ad:b.ad}))},
-    ciz(S,t,p) {
-      const sol=23,sag=S.w-24;
-      let svg=S.t(sol,23,'Anormallik derecesi ↑',{c:'b'})
-        + S.ok([ [sol,181],[sag,181] ],{renk:'muted'})
-        + S.t(sol,207,'Normal biliş')+S.t(S.w/2,207,'Hafif bozukluk',orta)+S.t(sag,207,'Demans',{a:'end'});
-      belirtecler.forEach((b,i)=>{
-        const egri=Array.from({length:101},(_,k)=>{
-          const u=k/100, yanit=v=>1/(1+Math.exp(-11*(v-b.orta)));
-          const oran=(yanit(u)-yanit(0))/(yanit(1)-yanit(0));
-          return [sol+u*(sag-sol),174-131*oran];
-        });
-        const sec = i === Number(p.sec);
-        svg+=S.cizgi(egri,{renk:sec?b.renk:'muted',w:sec?4:1.4,soluk:!sec});
+  const BIL = [0.67, 0.81];
+  const evre = [ { a: 0, b: 0.45, ad: 'Normal', renk: 'ok-soft' }, { a: 0.45, b: 0.72, ad: 'HKB', renk: 'warn-soft' }, { a: 0.72, b: 1, ad: 'Demans', renk: 'crit-soft' } ];
+  const derece = v => v > 0.6 ? 'belirgin' : v > 0.15 ? 'artmakta' : 'henüz belirgin değil';
+  VIZ.kl41c_belirtec = el => SEKIL.grafik(el, {
+    baslik: 'Biyobelirteç anormalliği ve bilişsel bozukluğun zaman içindeki sırası', vb: [640, 380], vbDar: [380, 470],
+    x: { min: 0, max: 1, ad: 'Zaman (on yıllar mertebesinde) →', adimlar: [] },
+    y: { min: -0.2, max: 1.5, ad: 'Biyobelirteç anormalliği', adimlar: [] },
+    param: [ { id: 'u', ad: 'Ameliyat anı', min: 0, max: 100, adim: 1, deger: 45, birim: '' } ],
+    egriler: belirtec.map(b => ({ f: x => sig(x, b.m), renk: b.renk, w: 3 })),
+    ek(S, p, X, Y) {
+      const u = p.u / 100;
+      let s = '';
+      /* biliş bozukluğu: yüksek riskten düşük riske uzanan bant */
+      const ust = Array.from({ length: 81 }, (_, k) => [X(k / 80), Y(sig(k / 80, BIL[0]))]);
+      const alt = Array.from({ length: 81 }, (_, k) => [X(1 - k / 80), Y(sig(1 - k / 80, BIL[1]))]);
+      s += `<path d="${S.d(ust.concat(alt))}Z" style="fill:${S.renk('ink')};opacity:.14;stroke:${S.renk('ink')};stroke-width:1.2;stroke-dasharray:4 3"/>`;
+      /* evre şeridi */
+      evre.forEach(e => {
+        s += `<rect x="${S.f(X(e.a))}" y="${S.f(Y(-0.04))}" width="${S.f(X(e.b) - X(e.a))}" height="${S.f(Y(-0.19) - Y(-0.04))}" style="fill:${S.renk(e.renk)};stroke:${S.renk('paper')};stroke-width:1.5"/>`
+          + S.t(X((e.a + e.b) / 2), (Y(-0.04) + Y(-0.19)) / 2 + 5, e.ad, { a: 'middle', c: 'b k' });
       });
-      return svg;
-    },metin:p=>belirtecler[p.sec].not+' Şematik zaman ölçeği on yıllardır. [[K8 C2 s. 1086]]'
+      s += S.t(X(0) - 6, Y(1) + 5, 'Maks', { a: 'end', c: 'k m' }) + S.t(X(0) - 6, Y(0) + 5, 'Min', { a: 'end', c: 'k m' })
+        + S.cizgi([ [X(0), Y(1)], [X(1), Y(1)] ], { renk: 'line', w: 1, kesik: true });
+      /* lejant */
+      const lj = belirtec.map(b => [b.ad, b.renk, false]).concat([ ['Bilişsel bozukluk', 'ink', true] ]);
+      const sut = S.dar ? 2 : 3, gen = S.dar ? 158 : 178, sat = S.dar ? 22 : 21;
+      lj.forEach((l, i) => {
+        const x = X(0) + 6 + (i % sut) * gen, y = Y(1.5) + 14 + Math.floor(i / sut) * sat;
+        s += (l[2] ? `<rect x="${S.f(x)}" y="${S.f(y - 6)}" width="22" height="11" style="fill:${S.renk('ink')};opacity:.18;stroke:${S.renk('ink')};stroke-dasharray:3 2"/>` : S.cizgi([ [x, y], [x + 22, y] ], { renk: l[1], w: 3.5 }))
+          + S.t(x + 28, y + 5, l[0], { c: 'k' });
+      });
+      /* ameliyat anı */
+      s += S.cizgi([ [X(u), Y(1.06)], [X(u), Y(-0.04)] ], { renk: 'ink', w: 2, kesik: true })
+        + S.t(X(u) + (u > 0.7 ? -6 : 6), Y(1.06) + 2, 'Ameliyat', { a: u > 0.7 ? 'end' : 'start', c: 'b k', renk: 'ink' });
+      belirtec.forEach(b => { s += S.daire(X(u), Y(sig(u, b.m)), 5.5, { dolgu: b.renk, renk: 'paper', w: 2 }); });
+      return s;
+    },
+    okuma(p) {
+      const u = p.u / 100, ev = evre.find(e => u <= e.b) || evre[2];
+      const sira = belirtec.map(b => `${b.ad} ${derece(sig(u, b.m))}`).join('; ');
+      const bil = sig(u, BIL[0]) > 0.15 ? 'bilişsel bozukluk belirginleşmeye başlamış' : 'biliş henüz bozulmamış';
+      return `<b>Ameliyat ${ev.ad} evresinde:</b> ${sira}; ${bil}. Modelde amiloid önce, tau sonra, nörodejenerasyon ve biliş en son değişir. Dereceler şematik eğri üzerindeki konumdur, ölçülmüş değer değildir. Normal–HKB sınırındaki çizgi ameliyata gelen yaşlıların büyük bölümünü temsil eder: çoğu, ameliyat sırasında önemli nöropatoloji taşır. [[K8 C2 s. 1086]]`;
+    }
   });
 })();

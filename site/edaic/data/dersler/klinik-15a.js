@@ -170,7 +170,7 @@ SAYFALAR['dersler/klinik/15a'] = {
 <section class="wrap blk ders-sec" id="kl15a-ilacgib">
   <h2>Anestezik ilaçların göz içi basıncına etkisi</h2>
   <p class="intro">Anestezik ilaçların çoğu göz içi basıncını düşürür ya da değiştirmez; bu kuralın temel istisnaları ketamin ve süksinilkolindir. [[K7 s. 1446–1447]]</p>
-  ${kl15aSekil('gib_ilac', 'İlaç grupları ve mekanik etkenlerin GİB üzerindeki etkisi', 'Bir etken grubu seçin; göz içi basıncını hangi mekanizmayla değiştirdiğini ve klinik sonucunu izleyin. [[K7 s. 1445–1448]]')}
+  ${kl15aSekil('gib_ilac', 'Göz içi basıncı: ilaçlar ve mekanik etkenler göz kesitinde', 'Bir etken seçin; koroid kan hacmi, ekstraoküler kas gerilimi, pupilla ve aköz dışa akımının nasıl değiştiğini ve manometrenin yönünü izleyin. [[K7 s. 1445–1448]]', 'Manometre ibresi yönü gösterir (Tablo 36-1, 36-3); kitaptaki sayılar: normal 12–20, kırpma +5, sıkma >50, süksinilkolin +5–10 mm Hg. Göz kesiti şematiktir. [[K7 s. 1445–1447]]')}
   <div class="kl15a-kartlar" style="margin-top:14px">
     <article class="card">
       <h4>İnhalasyon ve intravenöz ajanlar</h4>
@@ -204,7 +204,7 @@ SAYFALAR['dersler/klinik/15a'] = {
 <section class="wrap blk ders-sec" id="kl15a-ocr">
   <h2>Okülokardiyak refleks: yolak, profilaksi ve yönetim</h2>
   <p class="intro">Ekstraoküler kaslara traksiyon uygulanması, göz küresine bası, retrobulber blok uygulanması ve göz travması; bradikardiden sinüs arresti veya ventriküler fibrilasyona dek uzanan kardiyak aritmileri tetikleyebilir. [[K7 s. 1443]][[K7 s. 1448]]</p>
-  ${kl15aSekil('ocr_adim', 'Okülokardiyak refleks arkı ve 4 adımlı acil yönetim', 'Afferent V1–vagal efferent yolağı ve bradikardi geliştiğinde izlenecek dört basamağı adım adım inceleyin. [[K7 s. 1448–1449]]')}
+  ${kl15aSekil('ocr_adim', 'Okülokardiyak refleks arkı ve dört basamaklı yönetim algoritması', 'Traksiyondan başlayarak V1 afferent–vagal efferent arkı, EKG’deki bradikardiyi ve karar basamaklarını adım adım izleyin. [[K7 s. 1448–1449]]', 'Refleks arkı ve EKG şematiktir; doz ve basamak sırası kitaptandır. [[K7 s. 1448–1449]]')}
   <p>Okülokardiyak refleks trigeminal (V1) afferent ve vagal efferent yollardan oluşur. [[K7 s. 1448]] Tüm yaş gruplarında ve çeşitli oküler girişimlerde ortaya çıkabilmesine karşın en sık şaşılık cerrahisi geçiren çocuklarda görülür; uyanık hastalarda reflekse bulantı eşlik edebilir. [[K7 s. 1448]] Aritmi yelpazesi bradikardi ve ventriküler ektopiden sinüs arresti veya ventriküler fibrilasyona kadar değişir. [[K7 s. 1448]]</p>
   <div class="cols">
     <div class="card">
@@ -231,7 +231,7 @@ SAYFALAR['dersler/klinik/15a'] = {
 <section class="wrap blk ders-sec" id="kl15a-gaz">
   <h2>Göz içi gaz genişlemesi ve nitröz oksit</h2>
   <p class="intro">Vitreus cerrahisinde ayrılmış bir retinanın düzleşmesi ve anatomik olarak doğru iyileşmesi için göz içine hava veya sülfür hekzaflorür (SF₆) kabarcığı enjekte edilebilir; kapalı gözde nitröz oksit kabarcığı hızla büyüterek basıncı tehlikeli biçimde yükseltir. [[K7 s. 1449]]</p>
-  ${kl15aSekil('gaz_grafik', 'N₂O’nun intravitreal SF₆ kabarcığı hacmine etkisi (şematik)', 'N₂O kullanım durumunu değiştirerek 30. dakikadaki ~3 kat hacim artışını ve N₂O kesildikten sonraki hızlı çöküşü izleyin. [[K7 s. 1449]]', 'Şematik eğri: 1 mL kabarcık, %70 N₂O ile 30 dakikada neredeyse 3 kat genişleme ve N₂O olmadan 24 saatte 2 katına çıkma verilerine dayanır. [[K7 s. 1449]]')}
+  ${kl15aSekil('gaz_grafik', 'N₂O’nun intravitreal SF₆ kabarcığı hacmine etkisi (şematik)', 'N₂O durumunu ve zamanı değiştirerek 30. dakikadaki ~3 kat hacim artışını ve N₂O kesildikten sonraki hızlı çöküşü göz kesitinde izleyin. [[K7 s. 1449]]', 'Şematik eğri: 1 mL kabarcık, %70 N₂O ile 30 dakikada neredeyse 3 kat genişleme ve N₂O olmadan 24 saatte 2 katına çıkma verilerine dayanır. Sağ üstteki göz kesiti seçilen dakikadaki kabarcığı gösterir. [[K7 s. 1449]]')}
   <ul>
     <li><b>Hava kabarcığı ve çözünürlük.</b> Nitröz oksit kanda azottan 35 kat daha fazla çözünür; bu nedenle hava kabarcığının içine, ana bileşen olan azotun kan dolaşımıyla emildiğinden çok daha hızlı difüze olur. [[K7 s. 1449]] Göz küresi kapatıldıktan sonra kabarcık genişlerse göz içi basıncı yükselir; bu nedenle nitröz oksit kontrendikedir. [[K7 s. 1449]] Gaz kinetiği için <a href="#/dersler/farmakoloji/09e">inhalasyon ajanları dersine →</a> bakabilirsiniz.</li>
     <li><b>Sülfür hekzaflorür (SF₆) dinamiği.</b> SF₆, kanda azottan daha az, nitröz oksitten ise çok daha az çözünen inert bir gazdır ve hava kabarcığına göre daha uzun (10 güne kadar) etki süresi sağlar. [[K7 s. 1449]] Enjeksiyondan sonraki 24 saat içinde solunan havadaki azotun içeri giriş hızı SF₆’nın kana difüzyonundan yüksek olduğundan kabarcık hacmi iki katına çıkar; ancak yüksek hacimde saf SF₆ enjekte edilmedikçe bu yavaş genişleme genellikle GİB’i artırmaz. [[K7 s. 1449]]</li>
@@ -244,7 +244,7 @@ SAYFALAR['dersler/klinik/15a'] = {
 <section class="wrap blk ders-sec" id="kl15a-damla">
   <h2>Oftalmik ilaçların sistemik emilimi ve yan etkileri</h2>
   <p class="intro">Topikal göz damlaları konjonktival kese ve nazolakrimal kanal mukozasındaki damarlardan, intravenöz ile subkutan enjeksiyon arası bir hızla sistemik dolaşıma emilir. [[K7 s. 1443]][[K7 s. 1450]]</p>
-  ${kl15aSekil('damla_emilim', 'Topikal oftalmik ilaçların sistemik etkileri ve doz sınırları', 'Bir ilaç grubu seçin; mukozal emilimle oluşan sistemik doz yükünü ve perioperatif risklerini görün. [[K7 s. 1450–1451]]')}
+  ${kl15aSekil('damla_emilim', 'Göz damlasının sistemik emilim yolu ve sonuçları', 'Damlanın konjonktival kese ve nazolakrimal kanaldan burun mukozasına, oradan sistemik dolaşıma geçişini izleyin; bir ilaç seçerek sonucunu görün. [[K7 s. 1450–1451]]', 'Fenilefrin çubukları logaritmik ölçektedir; %2,5 damla dozu kitaptaki 1/20 mL ve %10 = 5 mg verilerinden hesaplanmıştır. EKG ve bronş çizimi şematiktir. [[K7 s. 1450–1451]]')}
   <div class="cols">
     <div class="card">
       <h4>Fenilefrin: damladaki gizli doz</h4>
@@ -280,7 +280,7 @@ SAYFALAR['dersler/klinik/15a'] = {
 <section class="wrap blk ders-sec" id="kl15a-genel">
   <h2>Oftalmik cerrahide genel anestezi: premedikasyondan ekstübasyona</h2>
   <p class="intro">Genel ve lokal anestezi seçimi hasta, anesteziyolog ve cerrahça birlikte yapılır; mikrocerrahide küçük bir baş hareketi bile yıkıcı olabileceğinden çocuklarda ve iş birliği yapmayan hastalarda genel anestezi endikedir. [[K7 s. 1451]]</p>
-  ${kl15aSekil('ga_akis', 'Oftalmik cerrahide genel anestezi akışı ve oral RAE tüpü', 'Beş adımı izleyerek açık göz indüksiyonunu, oral RAE tüpü kıvrımını, bebek hipertermisini ve derin ekstübasyonu gözden geçirin. [[K7 s. 1451–1454]]')}
+  ${kl15aSekil('ga_akis', 'Oral RAE tüpü: diş düzeyindeki dik açı ve kıvrılma riski', 'Tüp türünü değiştirin ve cerrahi alandan gelen basıyı artırın; standart tüpün nasıl kıvrıldığını, RAE tüpünün neden etkilenmediğini görün. [[K7 s. 1452–1453]]', 'Tüp oranları ve monitör izleri şematiktir; kıvrılma, devre ayrılması ve istem dışı ekstübasyon riski kitaptandır. [[K7 s. 1452–1453]]')}
   <h3>Seçim, premedikasyon ve indüksiyon</h3>
   <ul>
     <li><b>Lokal anestezi reddi ve temel hazırlık.</b> Hastalar ameliyatta uyanık kalmaktan, göz bloğundan veya önceki hoş olmayan lokal/blok deneyiminden ötürü lokal anesteziyi reddedebilir. [[K7 s. 1451]] Anestezi tekniğinden bağımsız olarak Amerikan Anesteziyologlar Derneğinin (ASA) temel monitörizasyon standartları uygulanmalı; hava yolu yönetimi ve resüsitasyon için gereken donanım ile ilaçlar hemen erişilebilir olmalıdır. [[K7 s. 1444]]</li>
