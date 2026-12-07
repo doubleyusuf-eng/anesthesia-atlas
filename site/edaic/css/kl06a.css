@@ -1,1 +1,2 @@
-/* Klinik 06a: ortak site.css ve sekil.js sınıfları kullanılır. */
+/* Klinik 06a: bronkoskopik görünüm renkleri (gerçek görüntüye benzesin diye iki temada da aynı). */
+:root{--kl06a-mukoza:#E7A29C;--kl06a-halka:#B8615C;--kl06a-delik:#3A1416;--kl06a-tup:#DCE3E8;--kl06a-kaf:#2F7FD0;--kl06a-parlak:#FBE3DF;--kl06a-yazi:#FFFFFF;--kl06a-yazi2:#3A1416}

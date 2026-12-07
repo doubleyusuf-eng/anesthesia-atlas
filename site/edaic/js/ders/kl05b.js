@@ -3,17 +3,84 @@
   const VIZ = window.VIZ;
   const RM = window.VIZ_YARDIM.RM;
   const PI = Math.PI;
+  const r1 = (v) => Math.round(v * 10) / 10;
 
-  function blok(S, x, y, w, baslik, satirlar, o = {}) {
-    const lh = o.lh || 17;
-    const h = 30 + lh * satirlar.length;
-    let s = S.kutu(x, y, w, h, { dolgu: o.dolgu || 'clin-soft', renk: o.renk || 'clin', w: o.w || 1.6 });
-    s += S.t(x + 12, y + 20, baslik, { c: 'b', renk: o.baslikRenk || 'ink' });
-    satirlar.forEach((l, j) => { s += S.t(x + 12, y + 41 + lh * j, l, { c: o.satirC || 'k', lh }); });
-    return { s, h };
+  /* ---------- ortak çizim yardımcıları ---------- */
+  const yol = (S, d, o = {}) => `<path d="${d}" style="fill:${S.renk(o.dolgu || 'none')};stroke:${S.renk(o.renk || 'ink')};stroke-width:${o.w ?? 1.6};opacity:${o.op ?? 1};stroke-linejoin:round;stroke-linecap:round${o.kesik ? ';stroke-dasharray:5 4' : ''}"/>`;
+  /* Catmull-Rom → kübik Bezier: yumuşak kontur */
+  function egri(pts, kapali) {
+    const n = pts.length, g = (i) => (kapali ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))]);
+    let d = `M${r1(pts[0][0])} ${r1(pts[0][1])}`;
+    const son = kapali ? n : n - 1;
+    for (let i = 0; i < son; i++) {
+      const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+      d += `C${r1(p1[0] + (p2[0] - p0[0]) / 6)} ${r1(p1[1] + (p2[1] - p0[1]) / 6)} ${r1(p2[0] - (p3[0] - p1[0]) / 6)} ${r1(p2[1] - (p3[1] - p1[1]) / 6)} ${r1(p2[0])} ${r1(p2[1])}`;
+    }
+    return d + (kapali ? 'Z' : '');
+  }
+  const hale = (x) => x.replace('class="sk-t', 'stroke-linejoin="round" class="sk-t kl05b-hale');
+  const harita = (ox, oy, k) => (x, y) => [ox + k * x, oy + k * y];
+  const nefes = (t, T = 4) => (RM ? 0.6 : (1 - Math.cos((2 * PI * t) / T)) / 2);
+  const rnd = (i) => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+  function cip(S, x, y, s, on, col) {
+    const w = s.length * (S.dar ? 9 : 7.8) + 18;
+    return `<g style="opacity:${on ? 1 : 0.35}">${S.rozet(x, y, s, { w, dolgu: on ? col + '-soft' : 'paper', renk: on ? col : 'line' })}</g>`;
+  }
+  /* Seçeneğe göre kaydırıcıları göster/gizle (sahne kitinin tıklama dinleyicisinden sonra çalışır) */
+  function paramGizle(el, gor) {
+    const g = () => {
+      const b = el.querySelector('.sk-ust [aria-pressed="true"]');
+      const liste = gor[b ? b.dataset.s : ''] || [];
+      el.querySelectorAll('.sk-rng').forEach((l, i) => { l.style.display = liste.includes(i) ? '' : 'none'; });
+      const w = el.querySelector('.sk-param'); if (w) w.style.display = liste.length ? '' : 'none';
+    };
+    el.addEventListener('click', g); g();
   }
 
-  /* ---------- 1) Akım-hacim halkası: Normal vs KOAH vs Restriktif ---------- */
+  /* ---------- akciğer konturu (önden; birim kutu: sağ akciğer x 0–90, sol akciğer 110–200, y 0–100) ---------- */
+  const AKC = [[60, 3], [70, 8], [76, 22], [74, 40], [80, 58], [84, 78], [86, 92], [66, 86], [46, 83], [26, 86], [10, 95], [6, 74], [8, 50], [16, 28], [32, 12], [46, 5]];
+  const TABAN = { 6: 0.7, 7: 1, 8: 1, 9: 1, 10: 0.7 };
+  function akcNokta(taraf, o = {}) {
+    const yuk = o.yuk || 0, c = o.c ?? 1, hx = 74, hy = 45;
+    return AKC.map(([x, y], i) => {
+      if (taraf === 'L' && (i === 4 || i === 5)) x -= 12; /* kalp çentiği */
+      y -= yuk * (TABAN[i] || 0);
+      x = hx + (x - hx) * c; y = hy + (y - hy) * c;
+      return [taraf === 'L' ? 200 - x : x, y];
+    });
+  }
+  function akciger(S, M, taraf, o = {}) {
+    const pts = akcNokta(taraf, o).map((q) => M(q[0], q[1]));
+    const c = o.c ?? 1, hx = 74, hy = 45, mx = (x) => (taraf === 'L' ? 200 - x : x);
+    const br = (a) => a.map(([x, y]) => M(mx(hx + (x - hx) * c), hy + (y - hy) * c));
+    let s = yol(S, egri(pts, true), { dolgu: o.dolgu || 'basic-soft', renk: o.renk || 'basic', w: 1.8, op: o.op });
+    [[[74, 42], [56, 26], [44, 18]], [[74, 42], [52, 56], [34, 66]], [[74, 42], [66, 66], [60, 78]]].forEach((a) => {
+      s += yol(S, egri(br(a), false), { renk: o.renk || 'basic', w: 1.3, op: (o.op ?? 1) * 0.45 });
+    });
+    return s;
+  }
+  function trakea(S, M) {
+    const d = egri([M(100, -22), M(100, 26)], false) + egri([M(100, 26), M(92, 34), M(80, 42)], false).replace('M', ' M') + egri([M(100, 26), M(108, 34), M(120, 42)], false).replace('M', ' M');
+    return yol(S, d, { renk: 'muted', w: 6 }) + yol(S, d, { renk: 'paper', w: 2.4 });
+  }
+  function diyafram(S, M, yR, yL, o = {}) {
+    const R = akcNokta('R', { yuk: yR }), L = akcNokta('L', { yuk: yL });
+    const sag = [10, 9, 8, 7, 6].map((i) => M(R[i][0], R[i][1] + 3));
+    const orta = M(100, 93 - (yR + yL) * 0.35);
+    const sol = [6, 7, 8, 9, 10].map((i) => M(L[i][0], L[i][1] + 3));
+    return yol(S, egri([...sag, orta], false), { renk: o.rR || 'clin', w: o.w || 3.2 }) + yol(S, egri([orta, ...sol], false), { renk: o.rL || 'clin', w: o.w || 3.2 });
+  }
+  function kaburga(S, M) {
+    let s = '';
+    for (let j = 0; j < 6; j++) {
+      const a = [[84, 4 + j * 15], [46, 2 + j * 16], [12, 14 + j * 16], [2, 28 + j * 14]];
+      s += yol(S, egri(a.map((q) => M(q[0], q[1])), false), { renk: 'line', w: 1.6 });
+      s += yol(S, egri(a.map((q) => M(200 - q[0], q[1])), false), { renk: 'line', w: 1.6 });
+    }
+    return s;
+  }
+
+  /* ---------- 1) Akım–hacim halkası + spirogram: Normal / KOAH / Restriktif ---------- */
   const HALKA_VERI = {
     norm: [
       { tlc: 6.0, rv: 1.2, pef: 7.6, pif: 5.0, scoop: 0.05 },
@@ -31,6 +98,8 @@
       { tlc: 3.0, rv: 0.6, pef: 4.2, pif: 2.9, scoop: -0.20 }
     ]
   };
+  const ORAN = { norm: [0.8, 0.8, 0.8], koah: [0.62, 0.48, 0.35], rest: [0.85, 0.88, 0.9] };
+  const renkTip = (tip) => (tip === 'norm' ? 'ok' : tip === 'koah' ? 'crit' : 'basic');
   function halkaNoktalariSaf(d, X, Y) {
     const pts = [], vc = d.tlc - d.rv, vPeak = d.tlc - 0.14 * vc;
     pts.push([X(d.tlc), Y(0)]);
@@ -46,19 +115,16 @@
     }
     for (let k = 1; k <= 20; k++) {
       const u = k / 20;
-      const v = d.rv + vc * u;
-      const q = -d.pif * Math.sin(PI * u);
-      pts.push([X(v), Y(q)]);
+      pts.push([X(d.rv + vc * u), Y(-d.pif * Math.sin(PI * u))]);
     }
     return pts;
   }
-  function halkaCiz(S, t, p) {
-    const dar = S.dar;
-    const xL = dar ? 48 : 54, xR = dar ? 356 : 374, yT = dar ? 22 : 24, yB = dar ? 244 : 264;
+  function halkaPanel(S, p, b) {
+    const { xL, xR, yT, yB } = b;
     const X = (v) => xR - (v / 8) * (xR - xL);
     const Y = (q) => yT + ((8 - q) / 14) * (yB - yT);
     const y0 = Y(0);
-    let s = '';
+    let s = S.t(xL, yT - 14, 'Akım–hacim halkası', { c: 'b' });
     [0, 2, 4, 6, 8].forEach((v) => {
       s += S.cizgi([[X(v), yT], [X(v), yB]], { renk: 'line', w: 1, soluk: true });
       s += S.t(X(v), yB + 16, String(v), { a: 'middle', c: 'k m' });
@@ -68,194 +134,295 @@
       s += S.t(xL - 7, Y(q) + 5, (q > 0 ? '+' : '') + q, { a: 'end', c: 'k m' });
     });
     s += S.cizgi([[xL, yT], [xL, yB], [xR, yB]], { renk: 'ink', w: 1.8 });
-    s += S.t((xL + xR) / 2, yB + 34, 'Hacim (L) · solda TLC, sağda RV', { a: 'middle', c: 'k' });
-    s += S.t(14, (yT + yB) / 2, 'Akım (L/sn)', { a: 'middle', c: 'k', r: -90 });
+    s += S.t((xL + xR) / 2, yB + 36, 'Hacim (L) · solda TLC, sağda RV', { a: 'middle', c: 'k' });
+    s += S.t(xL - 38, (yT + yB) / 2, 'Akım (L/sn)', { a: 'middle', c: 'k', r: -90 });
     s += S.t(xR - 6, yT + 14, 'Ekspirasyon (+)', { a: 'end', c: 'k m' });
     s += S.t(xR - 6, yB - 8, 'İnspirasyon (−)', { a: 'end', c: 'k m' });
-
-    const norm = HALKA_VERI.norm[0];
-    if (p.tip !== 'norm') {
-      s += S.cizgi(halkaNoktalariSaf(norm, X, Y), { renk: 'muted', w: 2, kesik: true });
-    }
-    const cur = HALKA_VERI[p.tip][p.sid - 1];
-    const col = p.tip === 'norm' ? 'ok' : p.tip === 'koah' ? 'crit' : 'basic';
-    const dolgu = col + '-soft';
-    s += S.cizgi(halkaNoktalariSaf(cur, X, Y), { renk: col, dolgu, w: 2.8 });
+    if (p.tip !== 'norm') s += S.cizgi(halkaNoktalariSaf(HALKA_VERI.norm[0], X, Y), { renk: 'muted', w: 2, kesik: true });
+    const cur = HALKA_VERI[p.tip][p.sid - 1], col = renkTip(p.tip);
+    s += S.cizgi(halkaNoktalariSaf(cur, X, Y), { renk: col, dolgu: col + '-soft', w: 2.8 });
     s += S.daire(X(cur.tlc), y0, 4.5, { dolgu: col, renk: 'paper', w: 1.5 });
     s += S.daire(X(cur.rv), y0, 4.5, { dolgu: col, renk: 'paper', w: 1.5 });
-    s += S.t(X(cur.tlc), y0 - 10, 'TLC', { a: 'middle', c: 'b k', renk: col });
-    s += S.t(X(cur.rv), y0 + 16, 'RV', { a: 'middle', c: 'b k', renk: col });
-
+    s += hale(S.t(X(cur.tlc), y0 - 10, 'TLC', { a: 'middle', c: 'b k', renk: col }));
+    s += hale(S.t(X(cur.rv), y0 + 18, 'RV', { a: 'middle', c: 'b k', renk: col }));
     if (p.tip === 'koah') {
-      s += S.ok([[X(6.1), y0 - 26], [X(cur.tlc), y0 - 26]], { renk: 'warn', w: 2 });
-      s += S.t((X(6.1) + X(cur.tlc)) / 2, y0 - 34, 'hiperinflasyon', { a: 'middle', c: 'k', renk: 'warn' });
+      s += S.ok([[X(6.1), Y(-4.4)], [X(cur.tlc), Y(-4.4)]], { renk: 'warn', w: 2 });
+      s += hale(S.t(X(6.1) + 4, Y(-4.4) + 18, 'hiperinflasyon', { c: 'k', renk: 'warn' }));
     } else if (p.tip === 'rest') {
-      s += S.ok([[X(5.9), y0 - 26], [X(cur.tlc), y0 - 26]], { renk: 'basic', w: 2 });
-      s += S.t((X(5.9) + X(cur.tlc)) / 2, y0 - 34, 'hacim ↓', { a: 'middle', c: 'k', renk: 'basic' });
+      s += S.ok([[X(5.9), Y(-4.4)], [X(cur.tlc), Y(-4.4)]], { renk: 'basic', w: 2 });
+      s += hale(S.t((X(5.9) + X(cur.tlc)) / 2, Y(-4.4) + 18, 'hacim ↓', { a: 'middle', c: 'k', renk: 'basic' }));
     }
-
-    const bx = dar ? 16 : 396, by = dar ? 294 : 24, bw = dar ? 348 : 230;
-    const ozet = p.tip === 'norm'
-      ? ['FEV₁: normal', 'FVC: normal', 'FEV₁/FVC: normal', 'RV ve TLC: normal', 'Elastik geri çekilme: korunmuş']
-      : p.tip === 'koah'
-        ? ['FEV₁: belirgin ↓', 'FVC: normal / ↓', 'FEV₁/FVC: ↓ (obstrüksiyon)', 'RV: ↑ · TLC: amfizemde ↑', '(kronik bronşitte TLC normal)', 'Ekspiryum içbükey (erken kollaps)']
-        : ['FEV₁: ↓', 'FVC: ↓', 'FEV₁/FVC: normal (akım korunur)', 'Akciğer hacimleri ve TLC: ↓', 'Kompliyans: ↓ · hızlı yüzeyel solunum'];
-    s += blok(S, bx, by, bw, p.tip === 'norm' ? 'Normal spirometri' : p.tip === 'koah' ? 'KOAH örüntüsü' : 'Restriktif örüntü', ozet, {
-      dolgu: dolgu, renk: col, baslikRenk: col, lh: 19
-    }).s;
-    if (!dar) {
-      s += S.t(bx + 6, by + 174, p.tip === 'koah' ? 'Kesik eğri: normal referans' : p.tip === 'rest' ? 'Kesik eğri: normal referans' : 'Sert içbükeylik veya daralma yok', { c: 'k m' });
-    }
+    if (p.tip !== 'norm') s += S.t(xR - 6, yT + 34, '- - normal', { a: 'end', c: 'k m' });
+    return s;
+  }
+  function spiroPanel(S, p, b) {
+    const { xL, xR, yT, yB } = b;
+    const X = (t) => xL + (t / 6) * (xR - xL), Y = (v) => yB - (v / 6) * (yB - yT);
+    let s = S.t(xL, yT - 14, 'Hacim–zaman (spirogram)', { c: 'b' });
+    [0, 1, 2, 4, 6].forEach((t) => { s += S.cizgi([[X(t), yT], [X(t), yB]], { renk: 'line', w: 1, soluk: true }) + S.t(X(t), yB + 16, String(t), { a: 'middle', c: 'k m' }); });
+    [2, 4, 6].forEach((v) => { s += S.cizgi([[xL, Y(v)], [xR, Y(v)]], { renk: 'line', w: 1, soluk: true }) + S.t(xL - 7, Y(v) + 5, String(v), { a: 'end', c: 'k m' }); });
+    s += S.cizgi([[xL, yT], [xL, yB], [xR, yB]], { renk: 'ink', w: 1.8 });
+    s += S.t((xL + xR) / 2, yB + 36, 'Zaman (sn)', { a: 'middle', c: 'k' });
+    s += S.t(xL - 30, (yT + yB) / 2, 'Hacim (L)', { a: 'middle', c: 'k', r: -90 });
+    const spiro = (fvc, oran) => { const tau = -1 / Math.log(1 - oran), pts = []; for (let k = 0; k <= 60; k++) { const t = k / 10; pts.push([X(t), Y(fvc * (1 - Math.exp(-t / tau)))]); } return pts; };
+    const nd = HALKA_VERI.norm[0];
+    if (p.tip !== 'norm') s += S.cizgi(spiro(nd.tlc - nd.rv, 0.8), { renk: 'muted', w: 2, kesik: true });
+    const d = HALKA_VERI[p.tip][p.sid - 1], fvc = d.tlc - d.rv, oran = ORAN[p.tip][p.sid - 1], fev = fvc * oran, col = renkTip(p.tip);
+    s += S.cizgi([[X(1), yB], [X(1), Y(fev)], [xL, Y(fev)]], { renk: col, w: 1.4, kesik: true });
+    s += S.cizgi([[X(1), Y(fvc)], [xR, Y(fvc)]], { renk: col, w: 1.4, kesik: true });
+    s += S.cizgi(spiro(fvc, oran), { renk: col, w: 2.8 });
+    s += S.daire(X(1), Y(fev), 4.5, { dolgu: col, renk: 'paper', w: 1.5 });
+    s += hale(S.t(X(1) + 8, Y(fev) + 18, 'FEV₁ (1. sn)', { c: 'b k', renk: col }));
+    s += hale(S.t(xR - 4, Y(fvc) + 20, 'FVC', { a: 'end', c: 'b k', renk: col }));
+    s += S.rozet((xL + xR) / 2 + 24, yB - 22, 'FEV₁/FVC ' + (p.tip === 'koah' ? '↓' : 'normal'), { w: (p.tip === 'koah' ? 10 : 15) * (S.dar ? 9 : 7.8) + 18, dolgu: col + '-soft', renk: col });
     return s;
   }
   VIZ.kl05b_halka = (el) => SEKIL.sahne(el, {
-    baslik: 'Akım–hacim halkası: normal, KOAH ve restriktif',
-    vb: [640, 320], vbDar: [380, 456],
-    secenek: { id: 'tip', ad: 'Örüntü', liste: [{ d: 'norm', ad: 'Normal' }, { d: 'koah', ad: 'KOAH (Obstrüktif)' }, { d: 'rest', ad: 'Restriktif' }] },
+    baslik: 'Akım–hacim halkası ve spirogram: normal, KOAH ve restriktif',
+    vb: [640, 316], vbDar: [380, 590],
+    secenek: { id: 'tip', ad: 'Örüntü', liste: [{ d: 'norm', ad: 'Normal' }, { d: 'koah', ad: 'KOAH (obstrüktif)' }, { d: 'rest', ad: 'Restriktif' }] },
     param: [{ id: 'sid', ad: 'Bozukluk şiddeti (1 hafif, 3 ağır)', min: 1, max: 3, adim: 1, deger: 2 }],
-    ciz: halkaCiz,
+    ciz: (S, t, p) => (S.dar
+      ? halkaPanel(S, p, { xL: 58, xR: 362, yT: 34, yB: 250 }) + spiroPanel(S, p, { xL: 58, xR: 362, yT: 340, yB: 530 })
+      : halkaPanel(S, p, { xL: 64, xR: 338, yT: 34, yB: 262 }) + spiroPanel(S, p, { xL: 420, xR: 628, yT: 34, yB: 262 })),
     metin: (p) => p.tip === 'norm'
-      ? 'Normal akım–hacim halkasında ekspiratuvar ve inspiratuvar akımlar ile akciğer hacimleri (RV, TLC) ve FEV₁/FVC oranı korunmuştur. [[K7 s. 994, 1000]]'
+      ? 'Normal halkada ekspiratuvar ve inspiratuvar akımlar, akciğer hacimleri (RV, TLC) ve FEV₁/FVC oranı korunmuştur. [[K7 s. 994, 1000]]'
       : p.tip === 'koah'
-        ? 'KOAH’ta ekspiratuvar hava akımı kısıtlanması ekspiryum eğrisini içbükeyleştirir; özellikle amfizemde elastik geri çekilme ve radyal traksiyon kaybıyla küçük hava yolları erken kapanır, RV, FRC, TLC ve RV/TLC artar (kronik bronşitte RV artar, TLC çoğu zaman normaldir). [[K7 s. 994, 996]]'
-        : 'Restriktif akciğer hastalıklarında kompliyans ve akciğer hacimleri azalır, ancak normal ekspiratuvar akım hızları korunur; bu nedenle hem FEV₁ hem FVC düşer fakat FEV₁/FVC oranı normal kalır. [[K7 s. 1000]]'
+        ? 'KOAH’ta ekspiratuvar akım kısıtlanması ekspiryum kolunu içbükeyleştirir ve FEV₁ FVC’den çok düşer (FEV₁/FVC ↓). Amfizemde elastik geri çekilme ve radyal traksiyon kaybıyla küçük hava yolları erken kapanır; RV, FRC, TLC ve RV/TLC artar (kronik bronşitte RV artar, TLC çoğu zaman normaldir). [[K7 s. 994, 996]]'
+        : 'Restriktif hastalıkta kompliyans ve akciğer hacimleri azalır, normal ekspiratuvar akım hızları korunur: FEV₁ ve FVC birlikte düşer, FEV₁/FVC oranı normal kalır. [[K7 s. 1000]]'
   });
 
-  /* ---------- 2) Preoperatif hazırlık ve rejyonal anestezi sınırları ---------- */
-  const PR_AD = ['SFT ve risk', 'Sigara bırakma', 'İlaç / fizyoterapi', 'Rejyonal sınırlar'];
-  const PR_M = [
-    'FEV₁ < %50 (1,2–1,5 L) efor dispnesi ve yüksek postoperatif komplikasyon riskiyle, FEV₁ < %25 (< 1 L erkeklerde) minimal aktiviteyle dispne, CO₂ retansiyonu ve pulmoner hipertansiyonla ilişkilidir; büller ve kalp hastalığı da değerlendirilir. [[K7 s. 997–998]]',
-    'Yalnızca 24 saat sigarayı bırakmak bile CO (karboksihemoglobin) ve NO/NO₂ (methemoglobin) yükünü azaltarak kuramsal oksijen taşıma yararı sağlar; ancak mukus üretimini azaltıp komplikasyonları düşürmek için en az 6–8 hafta bırakılmalıdır. [[K7 s. 998]]',
-    'Astımdan farklı olarak kısa süreli yoğun hazırlık KOAH’ta solunum işlevini sınırlı düzeltir; yine de uzun etkili bronkodilatör ve mukolitikler cerrahi günü sürdürülür, alevlenmeler tedavi edilir ve akciğer genişletme fizyoterapisi uygulanır. [[K7 s. 998]]',
-    'Rejyonal anestezi sık tercih edilse de yüksek spinal/epidural akciğer hacimlerini ve öksürüğü bozar; göğüs propriyosepsiyon kaybı ile litotomi veya lateral dekübit uyanık hastada dispneyi artırabilir, interskalen blok hemidiyafragma paralizisi yapabilir. [[K7 s. 998–999]]'
-  ];
-  function adimUstKutular(S, ak, adlar) {
+  /* ---------- 2) Preoperatif hazırlık: SFT eşikleri, sigara, fizyoterapi, rejyonal blok ---------- */
+  function sftCiz(S, p) {
+    const dar = S.dar, W = S.w, x0 = dar ? 24 : 50, x1 = dar ? 356 : 600, by = dar ? 92 : 78, bh = 30;
+    const X = (v) => x0 + (v / 100) * (x1 - x0), v = p.fev;
     let s = '';
-    const w = S.dar ? 164 : 145;
-    adlar.forEach((ad, k) => {
-      const on = k === ak;
-      const x = S.dar ? 10 + (k % 2) * 176 : 8 + k * 158, y = S.dar ? 8 + Math.floor(k / 2) * 46 : 12;
-      s += S.kutu(x, y, w, 36, { yazi: ad, dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.4 : 1.5, yc: on ? 'b' : 'k' });
-      if (!S.dar && k < adlar.length - 1) s += S.ok([[x + w + 1, y + 18], [x + 14 + w, y + 18]], { renk: 'muted' });
-    });
+    [[0, 25, 'crit'], [25, 50, 'warn'], [50, 80, 'clin'], [80, 100, 'ok']].forEach(([a, b, c]) => { s += S.kutu(X(a), by, X(b) - X(a), bh, { dolgu: c + '-soft', renk: c, r: 0, w: 1 }); });
+    s += S.t(x0, by + bh + 20, '0', { a: 'middle', c: 'k m' }) + S.t(x1, by + bh + 20, '%100', { a: 'middle', c: 'k m' });
+    [25, 50, 80].forEach((k) => { s += S.cizgi([[X(k), by - 4], [X(k), by + bh + 4]], { renk: 'ink', w: 1.6 }) + S.t(X(k), by + bh + 20, '%' + k, { a: 'middle', c: 'k b' }); });
+    s += S.t((x0 + x1) / 2, by + bh + 42, 'FEV₁ (beklenenin %’si)', { a: 'middle', c: 'k' });
+    const z = v < 25 ? ['crit', 'FEV₁ < %25 (erkekte < 1 L)', 'minimal aktivitede dispne'] : v < 50 ? ['warn', 'FEV₁ < %50 (1,2–1,5 L)', 'efor dispnesi · en yüksek risk'] : v <= 80 ? ['clin', 'FEV₁ %50–80', 'yüksek risk eşiğinin üstü'] : ['ok', 'FEV₁ > %80', 'alevlenmede kısa etkili bronkodilatör'];
+    const lx = Math.max(x0 + 120, Math.min(x1 - 120, X(v)));
+    s += S.t(lx, by - 34, z[1], { a: 'middle', c: 'b k', renk: z[0] }) + S.t(lx, by - 16, z[2], { a: 'middle', c: 'k' });
+    s += yol(S, `M${r1(X(v))} ${by - 2}l-8 -10h16Z`, { dolgu: 'ink', renk: 'ink', w: 1 }) + S.cizgi([[X(v), by], [X(v), by + bh]], { renk: 'ink', w: 3 });
+    /* akciğer: FEV₁ düştükçe hiperinflasyon (düzleşen diyafram) */
+    const M = dar ? harita(W / 2 - 66, 196, 0.66) : harita(70, 200, 0.7), hip = -(100 - v) / 100 * 12;
+    s += kaburga(S, M) + akciger(S, M, 'R', { yuk: hip, dolgu: z[0] + '-soft', renk: z[0] }) + akciger(S, M, 'L', { yuk: hip, dolgu: z[0] + '-soft', renk: z[0] }) + trakea(S, M) + diyafram(S, M, hip, hip);
+    const cx = dar ? W / 2 : 430, cy = dar ? 296 : 186, dy = dar ? 34 : 30;
+    [['Postop komplikasyon riski ↑', v < 50, 'warn'], ['Postop ventilasyon/YBÜ konuş', v < 50, 'warn'], ['CO₂ retansiyonu (bronşit)', v < 25, 'crit'], ['Pulmoner HT (bronşit)', v < 25, 'crit']]
+      .forEach(([a, on, c], k) => { s += cip(S, cx, cy + k * dy, a, on, c); });
     return s;
   }
-  function prDetay(S, i) {
-    const W = S.w, dar = S.dar, y0 = dar ? 108 : 72, x = 12, w = W - 24;
+  function sigaraCiz(S, p) {
+    const dar = S.dar, xL = dar ? 50 : 76, xR = dar ? 360 : 610, yT = dar ? 44 : 40, yB = dar ? 390 : 236;
+    const X = (d) => xL + Math.sqrt(d / 60) * (xR - xL), Y = (v) => yB - (v / 100) * (yB - yT);
+    let s = S.kutu(X(42), yT, X(56) - X(42), yB - yT, { dolgu: 'ok-soft', renk: 'ok-soft', r: 0, w: 0.5 });
+    s += S.t((X(42) + X(56)) / 2, yT + 16, '6–8 hf', { a: 'middle', c: 'b k', renk: 'ok' });
+    [[0, '0'], [1, '24 sa'], [7, '1 hf'], [14, '2 hf'], [28, '4 hf'], [42, '6 hf'], [56, '8 hf']].forEach(([d, a]) => {
+      s += S.cizgi([[X(d), yT], [X(d), yB]], { renk: 'line', w: 1, soluk: true }) + S.t(X(d), yB + 17, a, { a: 'middle', c: 'k m' });
+    });
+    s += S.cizgi([[xL, yT], [xL, yB], [xR, yB]], { renk: 'ink', w: 1.8 });
+    s += S.t((xL + xR) / 2, yB + 38, 'Sigarayı bırakmadan bu yana geçen süre', { a: 'middle', c: 'k' });
+    s += S.t(xL - 16, (yT + yB) / 2, 'Göreli düzey', { a: 'middle', c: 'k', r: -90 });
+    const co = (d) => 100 * Math.exp(-d / 0.25), mk = (d) => 15 + 85 * Math.exp(-d / 15);
+    const pts = (f) => { const a = []; for (let k = 0; k <= 120; k++) { const d = 60 * Math.pow(k / 120, 2); a.push([X(d), Y(f(d))]); } return a; };
+    s += S.cizgi(pts(co), { renk: 'clin', w: 3 }) + S.cizgi(pts(mk), { renk: 'warn', w: 3 });
+    s += S.t(X(1.2), Y(9), 'CO-Hb / MetHb yükü', { c: 'b k', renk: 'clin' });
+    s += S.t(xR - 4, Y(dar ? 58 : 52), ['Mukus · sekresyon', 'pulmoner komplikasyon'], { a: 'end', c: 'b k', renk: 'warn', lh: 18 });
+    const g = p.gun;
+    s += S.cizgi([[X(g), yT], [X(g), yB]], { renk: 'accent', w: 2 });
+    s += S.daire(X(g), Y(co(g)), 5.5, { dolgu: 'clin', renk: 'paper', w: 1.6 }) + S.daire(X(g), Y(mk(g)), 5.5, { dolgu: 'warn', renk: 'paper', w: 1.6 });
+    return s;
+  }
+  function fizyoCiz(S, t) {
+    const dar = S.dar, ox = dar ? 30 : 40, oy = dar ? 8 : 26, br = nefes(t, 5);
+    const q = RM ? 0.6 : Math.max(0, Math.sin((2 * PI * t) / 5));
     let s = '';
-    if (i === 0) {
-      const cw = dar ? w : (w - 14) / 2;
-      const a = blok(S, x, y0, cw, 'FEV₁ < %50 (1,2–1,5 L)', ['Efor dispnesi', 'Postoperatif komplikasyon riski ↑', 'Postop ventilasyon / YBÜ konuşulur'], { dolgu: 'warn-soft', renk: 'warn', baslikRenk: 'warn' });
-      const y2 = dar ? y0 + a.h + 10 : y0, x2 = dar ? x : x + cw + 14;
-      const b = blok(S, x2, y2, cw, 'FEV₁ < %25 (< 1 L erkek)', ['Minimal aktivitede dispne', 'Kronik bronşitte CO₂ retansiyonu ↑', 'Pulmoner hipertansiyon sıklığı ↑'], { dolgu: 'crit-soft', renk: 'crit', baslikRenk: 'crit' });
-      const yy = dar ? y2 + b.h + 16 : y0 + Math.max(a.h, b.h) + 20;
-      s += a.s + b.s + S.rozet(W / 2, yy + 10, 'Akciğer grafisinde bül + kardiyak değerlendirme', { dolgu: 'clin-soft', renk: 'clin' });
-    } else if (i === 1) {
-      const cw = dar ? w : (w - 14) / 2;
-      const a = blok(S, x, y0, cw, '≥ 24 saat bırakma', ['CO → karboksihemoglobin ↓', 'NO ve NO₂ → methemoglobin ↓', 'Kuramsal O₂ taşıma kapasitesi yararı'], { dolgu: 'basic-soft', renk: 'basic', baslikRenk: 'basic' });
-      const y2 = dar ? y0 + a.h + 10 : y0, x2 = dar ? x : x + cw + 14;
-      const b = blok(S, x2, y2, cw, '≥ 6–8 hafta bırakma', ['Mukus üretimi ↓, klirens ↑', 'Glutatyon / C vit. tüketimi ve oksidatif hasar ↓', 'Postoperatif pulmoner komplikasyonlar ↓'], { dolgu: 'ok-soft', renk: 'ok', baslikRenk: 'ok' });
-      s += a.s + b.s;
-    } else if (i === 2) {
-      const cw = dar ? w : (w - 14) / 2;
-      const a = blok(S, x, y0, cw, 'İlaç ve alevlenme yönetimi', ['Kısa hazırlıkta sınırlı SFT düzelmesi (vs astım)', 'Uzun etkili bronkodilatör ve mukolitikler sürer', 'Alevlenmeler ve enfeksiyonlar tedavi edilir'], { dolgu: 'clin-soft', renk: 'clin', baslikRenk: 'clin' });
-      const y2 = dar ? y0 + a.h + 10 : y0, x2 = dar ? x : x + cw + 14;
-      const b = blok(S, x2, y2, cw, 'Göğüs fizyoterapisi', ['Teşvik spirometrisi · derin solunum', 'Öksürme · göğüs perküsyonu', 'Postüral drenaj ile sekresyon mobilizasyonu'], { dolgu: 'ok-soft', renk: 'ok', baslikRenk: 'ok' });
-      s += a.s + b.s;
+    /* teşvik spirometresi: taban, saydam silindir + piston, akım göstergesi, hortum, ağızlık */
+    s += yol(S, egri([[ox + 200, oy + 242], [ox + 250, oy + 236], [ox + 262, oy + 170], [ox + 268, oy + 104]].map((a) => a), false), { renk: 'muted', w: 13 });
+    s += yol(S, egri([[ox + 200, oy + 242], [ox + 250, oy + 236], [ox + 262, oy + 170], [ox + 268, oy + 104]], false), { renk: 'line', w: 9 }).replace('stroke-linecap:round', 'stroke-linecap:butt;stroke-dasharray:3 3');
+    s += yol(S, `M${ox + 258} ${oy + 104}h20l-3 -26h-14Z`, { dolgu: 'line', renk: 'muted', w: 1.6 });
+    s += S.kutu(ox + 16, oy + 232, 196, 26, { dolgu: 'line', renk: 'muted', r: 9 });
+    s += S.kutu(ox + 36, oy + 30, 96, 204, { dolgu: 'paper', renk: 'muted', r: 14, w: 2.2 });
+    for (let j = 0; j < 8; j++) s += S.cizgi([[ox + 40, oy + 52 + j * 22], [ox + (j % 2 ? 50 : 56), oy + 52 + j * 22]], { renk: 'muted', w: 1.2 });
+    s += yol(S, `M${ox + 132} ${oy + 64}l9 -6v12Z`, { dolgu: 'ok', renk: 'ok', w: 1 });
+    const py = oy + 214 - 150 * br;
+    s += S.cizgi([[ox + 84, py + 14], [ox + 84, oy + 232]], { renk: 'muted', w: 3 });
+    s += S.kutu(ox + 42, py, 84, 14, { dolgu: 'clin', renk: 'clin', r: 4 });
+    s += S.kutu(ox + 150, oy + 84, 34, 150, { dolgu: 'paper', renk: 'muted', r: 12, w: 2 });
+    s += S.daire(ox + 167, oy + 220 - 110 * q, 9, { dolgu: 'warn', renk: 'paper', w: 1.4 });
+    s += S.t(ox + 84, oy + 22, 'hacim', { a: 'middle', c: 'k m' }) + S.t(ox + 167, oy + 76, 'akım', { a: 'middle', c: 'k m' });
+    s += S.t(ox + 114, oy + 280, 'Teşvik spirometresi', { a: 'middle', c: 'b' });
+    /* akciğer: derin solukla genişler, sekresyon trakeaya doğru taşınır */
+    const M = dar ? harita(78, 360, 1.12) : harita(390, 74, 1.1);
+    s += kaburga(S, M) + akciger(S, M, 'R', { yuk: -10 * br }) + akciger(S, M, 'L', { yuk: -10 * br }) + trakea(S, M) + diyafram(S, M, -10 * br, -10 * br);
+    const yolR = [[30, 72], [52, 55], [80, 41], [100, 26], [100, -20]];
+    s += S.akis(yolR.map((a) => M(a[0], a[1])), t, { renk: 'warn', n: 3, hiz: 0.12, r: 4.5 });
+    s += S.akis(yolR.map((a) => M(200 - a[0], a[1])), t + 1.3, { renk: 'warn', n: 3, hiz: 0.12, r: 4.5 });
+    const lx = dar ? 190 : 500, ly = dar ? 300 : 238;
+    s += S.t(lx, ly, 'Derin soluk: akciğer genişler', { a: 'middle', c: 'b k', renk: 'basic' });
+    s += S.t(lx, ly + 20, 'Öksürük · perküsyon · postüral drenaj', { a: 'middle', c: 'k' });
+    s += S.t(lx, ly + 38, 'sekresyonu yukarı taşır', { a: 'middle', c: 'k', renk: 'warn' });
+    return s;
+  }
+  function rejyonalCiz(S, t) {
+    const dar = S.dar, br = nefes(t, 4);
+    const M = dar ? harita(50, 96, 1.4) : harita(195, 72, 1.25);
+    const yR = 18, yL = 4 - 16 * br;
+    let s = kaburga(S, M);
+    s += akciger(S, M, 'R', { yuk: yR, dolgu: 'warn-soft', renk: 'warn' }) + akciger(S, M, 'L', { yuk: yL }) + trakea(S, M);
+    s += diyafram(S, M, yR, yL, { rR: 'crit', rL: 'clin', w: 3.6 });
+    const sinR = [[86, -28], [85, 0], [83, 30], [76, 56], [54, 68]].map((a) => M(a[0], a[1]));
+    const sinL = [[114, -28], [115, 0], [117, 30], [124, 54], [146, 82 - yL]].map((a) => M(a[0], a[1]));
+    s += yol(S, egri(sinR.slice(0, 2), false), { renk: 'warn', w: 2.4 }) + yol(S, egri(sinR.slice(1), false), { renk: 'warn', w: 2.4, kesik: true });
+    s += yol(S, egri(sinL, false), { renk: 'ok', w: 2.4 });
+    const bk = M(86, -20);
+    s += S.daire(bk[0], bk[1], 8, { dolgu: 'crit-soft', renk: 'crit', w: 2 }) + S.cizgi([[bk[0] - 5, bk[1] - 5], [bk[0] + 5, bk[1] + 5]], { renk: 'crit', w: 2.2 }) + S.cizgi([[bk[0] + 5, bk[1] - 5], [bk[0] - 5, bk[1] + 5]], { renk: 'crit', w: 2.2 });
+    if (dar) {
+      s += S.t(bk[0] - 14, bk[1] - 12, 'İnterskalen blok', { a: 'end', c: 'b k', renk: 'crit' });
+      s += S.t(190, 290, 'Blok tarafı: frenik sinir iletimi kesilir,', { a: 'middle', c: 'k', renk: 'crit' });
+      s += S.t(190, 310, 'hemidiyafragma yükselir ve inmez', { a: 'middle', c: 'k', renk: 'crit' });
+      s += S.t(190, 340, 'Karşı taraf: diyafram inspiryumda iner', { a: 'middle', c: 'k', renk: 'clin' });
     } else {
-      const rows = [
-        ['Yüksek spinal / epidural', dar ? ['Akciğer hacimleri ↓, yardımcı kaslar kısıtlanır', 'Etkisiz öksürük ve sekresyon retansiyonu'] : ['Akciğer hacimleri ↓ · yardımcı kaslar kısıtlanır · etkisiz öksürük'], 'warn'],
-        ['Göğüs propriyosepsiyon kaybı', dar ? ['Litotomi veya lateral dekübit pozisyonu', 'Uyanık hastada dispneyi belirginleştirir'] : ['Litotomi / lateral dekübit pozisyonuyla uyanıkta dispne artar'], 'warn'],
-        ['İnterskalen blok', dar ? ['Hemidiyafragmatik paralizi kaygısı nedeniyle', 'akciğer hastalığında daha az caziptir'] : ['Hemidiyafragmatik paralizi kaygısı nedeniyle daha az caziptir'], 'crit']
-      ];
-      rows.forEach(([bas, satirlar, col], idx) => {
-        const yy = y0 + idx * (dar ? 78 : 66);
-        s += blok(S, x, yy, w, bas, satirlar, { dolgu: col + '-soft', renk: col, baslikRenk: col, lh: 16 }).s;
-      });
+      s += S.t(bk[0] - 14, bk[1] - 4, 'İnterskalen blok', { a: 'end', c: 'b k', renk: 'crit' });
+      const n1 = M(84, 20), d1 = M(30, 86 - yR);
+      s += S.cizgi([[176, 122], [n1[0] - 4, n1[1]]], { renk: 'muted', w: 1 }) + S.t(172, 118, ['Frenik sinir', 'iletimi kesilir'], { a: 'end', c: 'k', lh: 17 });
+      s += S.cizgi([[176, 214], [d1[0], d1[1] + 2]], { renk: 'muted', w: 1 }) + S.t(172, 210, ['Hemidiyafragma', 'yükselir, inmez'], { a: 'end', c: 'k', renk: 'crit', lh: 17 });
+      const d2 = M(170, 86 - yL);
+      s += S.cizgi([[462, 214], [d2[0], d2[1] + 2]], { renk: 'muted', w: 1 }) + S.t(466, 210, ['Karşı taraf:', 'inspiryumda iner'], { c: 'k', renk: 'clin', lh: 17 });
+      s += S.t(466, 118, ['Frenik sinir', 'sağlam'], { c: 'k', lh: 17 });
     }
     return s;
   }
-  VIZ.kl05b_preop = (el) => SEKIL.adim(el, {
-    baslik: 'KOAH’ta preoperatif hazırlık ve anestezi seçimi',
-    vb: [640, 290], vbDar: [360, 410], oto: false,
-    ortak: (S, i) => adimUstKutular(S, i, PR_AD),
-    adimlar: PR_AD.map((ad, i) => ({ ad, metin: PR_M[i], ciz: (S) => prDetay(S, i) }))
-  });
+  const PR_AD = { sft: 'SFT riski', sigara: 'Sigara bırakma', fizyo: 'Fizyoterapi', rejyonal: 'Rejyonal blok' };
+  VIZ.kl05b_preop = (el) => {
+    const temiz = SEKIL.sahne(el, {
+      baslik: 'KOAH’ta preoperatif hazırlık ve rejyonal blok sınırları',
+      vb: [640, 300], vbDar: [380, 500], hareket: true,
+      secenek: { id: 'g', ad: 'Adım', liste: Object.keys(PR_AD).map((d) => ({ d, ad: PR_AD[d] })) },
+      param: [
+        { id: 'fev', ad: 'FEV₁ (beklenenin %’si)', min: 10, max: 100, adim: 5, deger: 40 },
+        { id: 'gun', ad: 'Sigarasız süre', min: 0, max: 60, adim: 1, deger: 1, birim: 'gün' }
+      ],
+      ciz: (S, t, p) => (p.g === 'sft' ? sftCiz(S, p) : p.g === 'sigara' ? sigaraCiz(S, p) : p.g === 'fizyo' ? fizyoCiz(S, t) : rejyonalCiz(S, t)),
+      metin: (p) => {
+        if (p.g === 'sft') {
+          return p.fev < 25 ? 'FEV₁ < %25 (erkekte < 1 L) olan hastada minimal aktiviteyle dispne vardır; kronik bronşit baskınsa sıklıkla CO₂ retansiyonu ve pulmoner hipertansiyon eşlik eder. Postoperatif ventilasyon ve yoğun bakım olasılığı hasta ve cerrahla önceden konuşulur. [[K7 s. 997–998]]'
+            : p.fev < 50 ? 'FEV₁ < %50 (1,2–1,5 L) genellikle efor dispnesiyle gider; SFT değerleri beklenenin %50’sinin altındaki hastalar postoperatif pulmoner komplikasyon açısından en yüksek risktedir. [[K7 s. 997–998]] Bu hastalarda özellikle üst abdominal ve torasik cerrahiden sonra bir süre postoperatif ventilasyon gerekebilir. [[K7 s. 1000]]'
+              : p.fev <= 80 ? 'FEV₁ beklenenin %50’sinin üstündedir; yine de dispne, balgam ve hışıltıdaki son değişiklikler sorulur, SFT, grafi (bül) ve kan gazı incelenir, eşlik eden kalp hastalığı değerlendirilir. [[K7 s. 997]]'
+                : 'Bronkodilatöre yanıtlı ve FEV₁’i beklenenin %80’inin üzerinde olan hastada akut alevlenmeler kısa etkili bronkodilatörle tedavi edilir; FEV₁ ve semptomlar kötüleştikçe uzun etkili bronkodilatör ve inhale kortikosteroid eklenir. [[K7 s. 997]]';
+        }
+        if (p.g === 'sigara') {
+          return (p.gun < 1 ? 'Akut sigara dumanı karboksihemoglobini artıran CO ile methemoglobin oluşturabilen NO ve NO₂ açığa çıkarır. ' : 'Yalnız 24 saatlik bırakma bile CO ve NO/NO₂ yükünü azaltarak hemoglobinin oksijen taşıma kapasitesine kuramsal yarar sağlar. ')
+            + (p.gun >= 42 ? 'En az 6–8 haftalık bırakma sekresyonları ve pulmoner komplikasyonları azaltır. ' : 'Sigara mukus üretimini artırıp klirensi azalttığından sekresyon ve komplikasyonları azaltmak için en az 6–8 hafta bırakılmalıdır. ') + '[[K7 s. 998]]';
+        }
+        if (p.g === 'fizyo') return 'Teşvik spirometresi, derin solunum egzersizleri, öksürük, göğüs perküsyonu ve postüral drenaj postoperatif pulmoner komplikasyonları azaltabilir. Uzun etkili bronkodilatör ve mukolitikler cerrahi günü de sürdürülür, alevlenmeler agresif tedavi edilir; kısa yoğun hazırlıkla düzelme astımdakinden sınırlıdır. [[K7 s. 998]]';
+        return 'İnterskalen blok aynı taraftaki hemidiyafragmayı felç edebileceği için akciğer hastasında daha az caziptir. [[K7 s. 998–999]] Yüksek spinal ya da epidural anestezi akciğer hacimlerini düşürür, yardımcı solunum kaslarını kısıtlar ve öksürüğü etkisizleştirir; göğüs propriyosepsiyonunun kaybı ve litotomi ya da lateral dekübit pozisyonu uyanık hastada dispneyi artırabilir. [[K7 s. 998]]';
+      }
+    });
+    paramGizle(el, { sft: [0], sigara: [1] });
+    return temiz;
+  };
 
-  /* ---------- 3) Dinamik hiperinflasyon ve oto-PEEP (iPEEP) ---------- */
-  const OT_AD = ['Erken kollaps', 'Hava hapsi / iPEEP', 'Klinik tehlikeler', '4 düzeltme'];
-  const OT_M = [
-    'Pozitif basınçlı ventilasyonda inspiryum hava yolunu açar; ancak amfizemde radyal traksiyon ve elastik geri çekilme kaybı ekspiryumda küçük hava yollarının erken kollabe olmasına yol açar. [[K7 s. 996, 999]]',
-    'Ekspiratuvar akım kısıtlanması nedeniyle akciğer boşalmadan sonraki mekanik soluk gelir; hava hapsi, dinamik hiperinflasyon ve artmış intrinsik PEEP (iPEEP) oluşur. [[K7 s. 999]]',
-    'Dinamik hiperinflasyon akciğer hasarına, hemodinamik instabiliteye, hiperkapniye ve asidoza yol açabilir; hipotansiyonda pnömotoraks ve hiperkapni/asidoza bağlı sağ kalp yetersizliği de düşünülür. [[K7 s. 999]]',
-    'Hava hapsini azaltmak için solunum sayısı ve I:E oranı düşürülür, permisif hiperkapni uygulanır, düşük düzeyde ekstrinsik PEEP verilir ve bronkospazm agresif tedavi edilir. [[K7 s. 999]]'
-  ];
-  function otopeepDetay(S, i, t) {
-    const dar = S.dar, W = S.w;
-    if (i === 3) {
-      const y0 = dar ? 112 : 74, x = 14, w = W - 28;
-      const cw = dar ? w : (w - 14) / 2;
-      const kartlar = [
-        ['1. Solunum sayısı ↓ ve I:E ↓', 'Ekshalasyona daha fazla süre tanınır', 'ok'],
-        ['2. Permisif hiperkapni', 'PaCO₂ ≤ 70 mmHg kısa vadede tolere', 'basic'],
-        ['3. Düşük ekstrinsik PEEP', 'Düşük düzey PEEP hava hapsini azaltır', 'clin'],
-        ['4. Agresif bronkodilatasyon', 'Geri dönüşlü obstrüksiyon tedavi edilir', 'accent']
-      ];
-      let s = '';
-      kartlar.forEach(([b, a, c], k) => {
-        const col = dar ? 0 : k % 2, row = dar ? k : Math.floor(k / 2);
-        const kx = x + col * (cw + 14), ky = y0 + row * (dar ? 68 : 96);
-        s += blok(S, kx, ky, cw, b, [a], { dolgu: c + '-soft', renk: c, baslikRenk: c }).s;
+  /* ---------- 3) Dinamik hiperinflasyon ve oto-PEEP: tek bölmeli akım–hacim modeli ---------- */
+  const TAU = { koah: 2.0, tedavi: 1.1, normal: 0.5 };
+  function otoModel(p) {
+    const cyc = 60 / p.rr, ti = cyc / (1 + p.ie), te = cyc - ti, tau = TAU[p.d];
+    const e = Math.exp(-te / tau), vt = 0.5;
+    return { cyc, ti, te, tau, vt, vtr: (vt * e) / (1 - e), mv: p.rr * vt };
+  }
+  function otoAn(m, tc) {
+    if (tc < m.ti) return { v: m.vtr + (m.vt * tc) / m.ti, q: m.vt / m.ti, insp: true };
+    const v = (m.vtr + m.vt) * Math.exp(-(tc - m.ti) / m.tau);
+    return { v, q: -v / m.tau, insp: false, u: (tc - m.ti) / m.te };
+  }
+  function otoCiz(S, t, p) {
+    const m = otoModel(p), dar = S.dar, W = S.w;
+    const L = dar ? { x0: 58, x1: 362, vT: 40, vB: 128, fT: 170, fB: 290 } : { x0: 66, x1: 392, vT: 40, vB: 128, fT: 170, fB: 300 };
+    const Tw = 2 * m.cyc, X = (tw) => L.x0 + (tw / Tw) * (L.x1 - L.x0);
+    const Yv = (v) => L.vB - (v / 1.0) * (L.vB - L.vT);
+    const fz = (L.fT + L.fB) / 2, Yq = (q) => fz - (q / 1.1) * ((L.fB - L.fT) / 2);
+    const hap = m.vtr > 0.03;
+    let s = '';
+    if (m.vtr > 0.005) s += S.kutu(L.x0, Yv(m.vtr), L.x1 - L.x0, Yv(0) - Yv(m.vtr), { dolgu: 'warn-soft', renk: 'warn-soft', r: 0, w: 0.5 });
+    s += S.cizgi([[L.x0, L.vT], [L.x0, L.vB], [L.x1, L.vB]], { renk: 'ink', w: 1.5 });
+    s += S.cizgi([[L.x0, L.fT], [L.x0, L.fB]], { renk: 'ink', w: 1.5 }) + S.cizgi([[L.x0, fz], [L.x1, fz]], { renk: 'muted', w: 1.2 });
+    s += S.t(L.x0 - 8, L.vT + 4, 'Hacim', { a: 'end', c: 'b k', r: dar ? 0 : 0 });
+    s += S.t(L.x0 - 8, fz + 5, 'Akım', { a: 'end', c: 'b k' });
+    s += S.t(L.x0 - 8, Yq(0.8) + 5, '+', { a: 'end', c: 'k m' }) + S.t(L.x0 - 8, Yq(-0.8) + 5, '−', { a: 'end', c: 'k m' });
+    s += S.t(L.x1, L.vB + 16, 'gevşek FRC düzeyi', { a: 'end', c: 'k m' });
+    if (hap) s += S.t(L.x0 + 4, L.vB + 16, 'taralı: hapsolan hacim', { c: 'k', renk: 'warn' });
+    const vp = [], qp = [];
+    for (let k = 0; k <= 200; k++) { const tw = (k / 200) * Tw, a = otoAn(m, k === 200 ? m.cyc - 1e-6 : tw % m.cyc); vp.push([X(tw), Yv(a.v)]); qp.push([X(tw), Yq(a.q)]); }
+    /* soluk sınırlarında akımın dikey geçişi */
+    s += S.cizgi(vp, { renk: 'basic', w: 2.6 }) + S.cizgi(qp, { renk: 'clin', w: 2.6 });
+    if (hap) [1, 2].forEach((k) => { s += S.daire(X(k * m.cyc), Yq(-m.vtr / m.tau), 5, { dolgu: 'crit', renk: 'paper', w: 1.4 }); });
+    const tw = RM ? m.cyc * 1.55 : t % Tw, a = otoAn(m, tw % m.cyc);
+    s += S.cizgi([[X(tw), L.vT - 4], [X(tw), L.fB]], { renk: 'accent', w: 1.6 });
+    s += S.daire(X(tw), Yv(a.v), 4.5, { dolgu: 'basic', renk: 'paper', w: 1.3 }) + S.daire(X(tw), Yq(a.q), 4.5, { dolgu: 'clin', renk: 'paper', w: 1.3 });
+    const st = hap ? (dar ? ['Akım sıfıra inmeden yeni soluk:', 'hava hapsi → iPEEP'] : ['Akım sıfıra inmeden yeni soluk: hava hapsi → iPEEP']) : ['Ekspiryum tamamlanıyor: akım sıfıra iner'];
+    s += S.t(L.x0, L.fB + 22, st, { c: 'b k', renk: hap ? 'crit' : 'ok', lh: 19 });
+
+    /* küçük hava yolu + alveol kümesi */
+    const k = dar ? 1.3 : 1.0, ax = dar ? 30 : 432, ay = dar ? 430 : 104, A = (x, y) => [ax + k * x, ay + k * y];
+    const kol = TAU[p.d] > 1.5 ? 11 : TAU[p.d] > 0.8 ? 7 : 2;
+    const daral = a.insp ? 0 : kol * Math.min(1, 0.3 + (1 - (a.u || 0)));
+    const rAt = (x) => 18 - 6 * (x / 124) - daral * Math.exp(-Math.pow((x - 62) / 22, 2));
+    const ust = [], alt = [];
+    for (let x = 0; x <= 124; x += 6) { ust.push(A(x, -rAt(x))); alt.push(A(x, rAt(x))); }
+    const kayip = p.d !== 'normal';
+    for (let j = 0; j < 7; j++) {
+      const x = 8 + j * 18;
+      [[-1, -1], [1, 1]].forEach(([sy]) => {
+        const p0 = A(x, sy * rAt(x)), p1 = A(x + (j % 2 ? 8 : -8), sy * (rAt(x) + 22));
+        s += yol(S, `M${r1(p0[0])} ${r1(p0[1])}L${r1(p1[0])} ${r1(p1[1])}`, { renk: 'basic', w: 1.6, op: kayip ? 0.3 : 0.9, kesik: kayip });
       });
+    }
+    s += yol(S, egri(ust, false) + 'L' + egri([...alt].reverse(), false).slice(1) + 'Z', { dolgu: 'paper', renk: 'clin', w: 2.6 });
+    [30, 62, 94].forEach((x) => {
+      const w0 = p.d === 'koah' ? 4 : 2, c0 = A(x, 0), ry = (rAt(x) + 3) * k;
+      s += `<ellipse cx="${r1(c0[0])}" cy="${r1(c0[1])}" rx="${r1(5 * k)}" ry="${r1(ry)}" style="fill:none;stroke:${S.renk('clin')};stroke-width:${w0};opacity:0.5"/>`;
+    });
+    s += S.akis([A(2, 0), A(150, 0)], t, { renk: a.insp ? 'basic' : 'warn', n: 3, hiz: a.insp ? 0.6 : 0.25, ters: !a.insp, r: 3.6 });
+    const cx = 155, rr = 13 + 10 * a.v, rr0 = 13;
+    const of = [[0, 0], [-1, -1], [-1, 1], [1, -1], [1, 1]];
+    of.forEach(([dx, dy]) => { const c = A(cx + dx * 20, dy * 19); s += S.daire(c[0], c[1], rr * k, { dolgu: hap ? 'warn-soft' : 'basic-soft', renk: hap ? 'warn' : 'basic', w: 1.8 }); });
+    of.forEach(([dx, dy]) => { const c = A(cx + dx * 20, dy * 19); s += `<circle cx="${r1(c[0])}" cy="${r1(c[1])}" r="${r1(rr0 * k)}" style="fill:none;stroke:${S.renk('muted')};stroke-width:1.3;stroke-dasharray:4 3"/>`; });
+    const l1 = A(62, -44), l2 = A(62, 46), l3 = A(cx, -52);
+    s += S.t(l1[0], l1[1], 'Küçük hava yolu', { a: 'middle', c: 'b k' });
+    s += S.t(l2[0], l2[1] + 4, ['Elastik lifler', '(radyal traksiyon)'], { a: 'middle', c: 'k', renk: 'basic', lh: 16 });
+    s += S.t(l3[0], l3[1] - 4, 'Alveol (kesik: gevşek FRC)', { a: 'middle', c: 'k' });
+
+    /* çubuklar ve sonuç çipleri */
+    const bx0 = dar ? 24 : 432, bx1 = dar ? 356 : 630, by = dar ? 542 : 196;
+    const bar = (y, lab, oran, col) => S.t(bx0, y, lab, { c: 'b k' }) + S.kutu(bx0, y + 6, bx1 - bx0, 12, { dolgu: 'paper', renk: 'line', r: 6, w: 1 }) + S.kutu(bx0, y + 6, Math.max(6, (bx1 - bx0) * Math.min(1, oran)), 12, { dolgu: col, renk: col, r: 6, w: 1 });
+    s += bar(by, 'Hava hapsi (iPEEP)', m.vtr / 0.45, hap ? 'warn' : 'ok');
+    s += bar(by + 40, m.mv <= 5 ? 'Dakika ventilasyonu ↓ (permisif hiperkapni)' : 'Dakika ventilasyonu', m.mv / 10, 'basic');
+    const lit = m.vtr > 0.12, chips = [['Akciğer hasarı', 'crit'], ['Hemodinamik instabilite', 'crit'], ['Hiperkapni', 'warn'], ['Asidoz', 'warn']];
+    if (dar) chips.forEach(([a, c], j) => { s += cip(S, W / 2, 626 + j * 32, a, lit, c); });
+    else { let x = 70; chips.forEach(([a, c]) => { const w = a.length * 7.8 + 18; s += cip(S, x + w / 2, 352, a, lit, c); x += w + 14; }); s += S.t(x, 357, '← dinamik hiperinflasyon', { c: 'k m' }); }
+    return s;
+  }
+  VIZ.kl05b_otopeep = (el) => SEKIL.sahne(el, {
+    baslik: 'Dinamik hiperinflasyon ve oto-PEEP (iPEEP)',
+    vb: [640, 370], vbDar: [380, 740], hareket: true,
+    secenek: { id: 'd', ad: 'Hava yolu', liste: [{ d: 'koah', ad: 'KOAH + bronkospazm' }, { d: 'tedavi', ad: 'Bronkospazm tedavi edildi' }, { d: 'normal', ad: 'Normal akciğer' }] },
+    param: [
+      { id: 'rr', ad: 'Solunum sayısı', min: 6, max: 20, adim: 1, deger: 16, birim: '/dk' },
+      { id: 'ie', ad: 'I:E oranı (1:x)', min: 1, max: 4, adim: 0.5, deger: 1.5 }
+    ],
+    ciz: otoCiz,
+    metin: (p) => {
+      const m = otoModel(p), hap = m.vtr > 0.03;
+      let s = hap
+        ? 'Ekspiratuvar akım kısıtlanmasında akım sıfıra inmeden yeni soluk başlar: hava hapsi, dinamik hiperinflasyon ve artmış iPEEP oluşur; bu akciğer hasarı, hemodinamik instabilite, hiperkapni ve asidoza yol açabilir. [[K7 s. 999]]'
+        : 'Ekshalasyon için yeterli süre kaldığında akım sıfıra iner ve hava hapsi oluşmaz; solunum sayısını ve I:E oranını düşürmek ekshalasyona zaman tanır. [[K7 s. 999]]';
+      if (p.d === 'koah') s += ' Amfizemde radyal traksiyonu sağlayan elastik geri çekilmenin kaybı küçük hava yollarının ekspiryumda erken kapanmasına yol açar. [[K7 s. 996]]';
+      if (p.d === 'tedavi') s += ' Bronkodilatör etkili anestezikler yalnız geri dönüşlü bileşeni düzeltir; derin anestezide bile belirgin ekspiratuvar obstrüksiyon sürebilir. [[K7 s. 999]]';
+      if (m.mv <= 5) s += ' Dakika ventilasyonu azalınca permisif hiperkapni kabul edilir; yeterli kardiyovasküler rezervde PaCO₂ 70 mmHg’ye dek kısa sürede iyi tolere edilir. [[K7 s. 999]]';
+      else if (hap) s += ' Dört girişim: solunum sayısı ve I:E ↓, permisif hiperkapni, düşük düzey ekstrinsik PEEP, bronkospazmın agresif tedavisi. [[K7 s. 999]]';
       return s;
     }
-
-    const u = RM ? 0.72 : (t % 3.2) / 3.2;
-    const insp = u < 0.4;
-    const daral = insp ? 16 : (i === 0 ? 7 : 4.5);
-    const alvR = i === 0 ? (insp ? 34 + 10 * (u / 0.4) : 44 - 10 * ((u - 0.4) / 0.6))
-      : i === 1 ? (insp ? 40 + 10 * (u / 0.4) : 50 - 3 * ((u - 0.4) / 0.6))
-        : 52 + (insp ? 4 * (u / 0.4) : -1);
-
-    const cx = dar ? 180 : 170, cy = dar ? 196 : 186;
-    let s = '';
-    const tuy = daral;
-    s += S.kutu(cx - 120, cy - 22, 95, 44, { dolgu: 'paper', renk: 'line', r: 6 });
-    s += S.cizgi([[cx - 120, cy - tuy], [cx - 25, cy - tuy]], { renk: i === 0 && !insp ? 'warn' : 'ink', w: 3 });
-    s += S.cizgi([[cx - 120, cy + tuy], [cx - 25, cy + tuy]], { renk: i === 0 && !insp ? 'warn' : 'ink', w: 3 });
-    s += S.daire(cx + 34, cy, alvR, { dolgu: i === 2 ? 'crit-soft' : i === 1 ? 'warn-soft' : 'basic-soft', renk: i === 2 ? 'crit' : i === 1 ? 'warn' : 'basic', w: 2.4 });
-    s += S.t(cx - 74, cy - 30, insp ? 'İnspiryum (+)' : 'Ekspiryum (erken kollaps)', { a: 'middle', c: 'k b', renk: insp ? 'basic' : 'warn' });
-    s += S.t(cx + 34, cy + 4, i === 0 ? 'Alveol' : i === 1 ? 'iPEEP ↑' : 'Hiperinflasyon', { a: 'middle', c: 'b k', renk: i === 2 ? 'crit' : i === 1 ? 'warn' : 'basic' });
-    s += S.akis([[cx - 115, cy], [cx + 15, cy]], t, { renk: insp ? 'basic' : 'warn', n: insp ? 4 : 2, hiz: insp ? 0.55 : 0.18, ters: !insp });
-
-    const bx = dar ? 14 : 334, by = dar ? 276 : 74, bw = dar ? 332 : 292;
-    if (i === 0) {
-      s += blok(S, bx, by, bw, 'Mekanizma', [
-        'Pozitif basınç inspiryumda yolu açar',
-        'Radyal traksiyon kaybı: ekspiryumda erken kollaps',
-        'Derin anestezide bile obstrüksiyon sürebilir'
-      ], { dolgu: 'basic-soft', renk: 'basic', baslikRenk: 'basic', lh: 19 }).s;
-    } else if (i === 1) {
-      s += blok(S, bx, by, bw, 'Hava hapsi → iPEEP', [
-        'Alveol boşalmadan sonraki soluk gelir',
-        'İntrinsik PEEP (iPEEP) yükselir',
-        'Bül / PH varsa N₂O’dan kaçınılır'
-      ], { dolgu: 'warn-soft', renk: 'warn', baslikRenk: 'warn', lh: 19 }).s;
-    } else {
-      s += blok(S, bx, by, bw, 'Sonuçlar ve acil uyarı', [
-        'Akciğer hasarı · hiperkapni · asidoz',
-        'Hipotansiyon: hiperkapni/asidoz → sağ kalp y.',
-        'Pnömotoraks: ↑tepe basıncı, ↓VT, hipoksemi,',
-        'sıvı ve vazopresöre dirençsiz ani kollaps'
-      ], { dolgu: 'crit-soft', renk: 'crit', baslikRenk: 'crit', lh: 18 }).s;
-    }
-    return s;
-  }
-  VIZ.kl05b_otopeep = (el) => SEKIL.adim(el, {
-    baslik: 'Dinamik hiperinflasyon ve oto-PEEP (iPEEP)',
-    vb: [640, 310], vbDar: [360, 430], hareket: true, oto: false,
-    ortak: (S, i) => adimUstKutular(S, i, OT_AD),
-    adimlar: OT_AD.map((ad, i) => ({ ad, metin: OT_M[i], ciz: (S, t) => otopeepDetay(S, i, t) }))
   });
 
   /* ---------- 4) Akut restriktif hastalıkta akciğer koruyucu ventilasyon ---------- */
@@ -299,78 +466,159 @@
     }
   });
 
-  /* ---------- 5) Kronik interstisyel ve ekstrinsik restriktif hastalıklar ---------- */
-  const REST_KONU = {
-    ild: ['İnterstisyel fibrozis', 'Kronik intrinsik (interstisyel) akciğer hastalıklarında alveol duvarı inflamasyonu ve fibrozis gelişir; vital kapasitenin < 15 mL/kg olması ağır disfonksiyonu gösterir (normal > 70 mL/kg). [[K7 s. 1002]]'],
-    bleo: ['Bleomisin ve O₂ sınırı', 'Kronik intrinsik hastalar ve özellikle bleomisin almış olanlar oksijen toksisitesine duyarlıdır; FiO₂ kabul edilebilir oksijenasyonla (SpO₂ > %90) uyumlu en düşük düzeyde tutulur. [[K7 s. 1002–1003]]'],
-    rv: ['PVR ve nitrik oksit', 'İleri fibrozis, kronik hipoksemi ve permisif hiperkapni pulmoner vasküler direnci (PVR) artırıp sağ ventrikül yükünü ve kor pulmonale riskini yükseltir; nitrik oksit PVR’yi azaltabilir. [[K7 s. 1001–1003]]'],
-    ecmo: ['ECMO (VV / VA)', 'Akut solunum yetmezliğinde antikoagülasyon sonrası kan venöz kanüllerle membran oksijenatöre alınır; kalp işlevi korunmuşsa venöz sisteme (VV), kalp ve akciğer desteği gerekirse arteriyel dolaşıma (VA) döndürülür. [[K7 s. 1003]]'],
-    ekst: ['Ekstrinsik kısıtlanma', 'Plevral efüzyon, pnömotoraks, mediastinal kitle, kifoskolyoz, pektus ekskavatum, nöromüsküler hastalıklar, asit/gebelik/kanamaya bağlı karın içi basınç artışı ve belirgin obezite akciğer genişlemesini kısıtlar. [[K7 s. 1003]]']
-  };
-  function restCiz(S, t, p) {
-    const dar = S.dar, W = S.w, x = 14, w = W - 28;
-    let s = '';
-    if (p.k === 'ild') {
-      const evre = ['Buzlu cam', 'Retikülonodüler', 'Bal peteği'];
-      const bw = dar ? (w - 16) / 3 : 186, gap = dar ? 8 : 26;
-      evre.forEach((ad, k) => {
-        const bx = x + k * (bw + gap);
-        s += S.kutu(bx, 18, bw, 50, { yazi: dar ? ad : ['Grafi ' + (k + 1) + '.', ad], dolgu: k === 2 ? 'crit-soft' : k === 1 ? 'warn-soft' : 'basic-soft', renk: k === 2 ? 'crit' : k === 1 ? 'warn' : 'basic', yc: dar ? 'k b' : 'b' });
-        if (k < 2) s += S.ok([[bx + bw + 1, 43], [bx + bw + gap - 1, 43]], { renk: 'muted' });
-      });
-      const y1 = 92, cw = dar ? w : (w - 14) / 2;
-      const a = blok(S, x, y1, cw, 'Fizik muayene ve AKG', ['Efor dispnesi · balgamsız öksürük', 'Bazallerde ince (kuru) raller', 'AKG: hafif hipoksemi + normokarbi'], { dolgu: 'clin-soft', renk: 'clin', baslikRenk: 'clin' });
-      const b = blok(S, dar ? x : x + cw + 14, dar ? y1 + a.h + 12 : y1, cw, 'SFT ve indüksiyon uyarısı', ['VC < 15 mL/kg = ağır (normal > 70 mL/kg)', 'DLCO azalmıştır', 'FRC ↓ → indüksiyonda hızlı hipoksemi'], { dolgu: 'warn-soft', renk: 'warn', baslikRenk: 'warn' });
-      s += a.s + b.s;
-    } else if (p.k === 'bleo') {
-      const cw = dar ? w : (w - 14) / 2;
-      const a = blok(S, x, 24, cw, 'Yüksek duyarlılık nedenleri', ['İlaç toksisitesi: bleomisin, nitrofurantoin', 'Kronik interstisyel akciğer hastalığı', 'O₂ toksisitesi kronik fibroz yapabilir'], { dolgu: 'crit-soft', renk: 'crit', baslikRenk: 'crit', lh: 19 });
-      const y2 = dar ? 156 : 24, x2 = dar ? x : x + cw + 14;
-      const b = blok(S, x2, y2, cw, 'İntraoperatif O₂ kuralı', ['Hedef: SpO₂ > %90', 'Bu hedefi sağlayan en düşük FiO₂', 'Koruyucu ventilasyon YBÜ gibi sürer'], { dolgu: 'ok-soft', renk: 'ok', baslikRenk: 'ok', lh: 19 });
-      s += a.s + b.s;
-      s += S.rozet(W / 2, dar ? 316 : 210, 'Bleomisin öyküsünde gereksiz %100 O₂’den kaçının', { dolgu: 'warn-soft', renk: 'warn' });
-    } else if (p.k === 'rv') {
-      const boxes = [
-        ['İleri fibrozis / Hipoksemi / Hiperkapni', 'Kronik hipoksemi · permisif hiperkapni', 'warn'],
-        ['Pulmoner vasküler direnç (PVR) ↑', 'Sağ ventrikül yükü artar → geç dönemde kor pulmonale', 'crit'],
-        ['Nitrik oksit (iNO)', 'PVR’yi düşürür, sağ ventrikül işini azaltır', 'ok']
-      ];
-      boxes.forEach(([b, a, c], k) => {
-        const yy = 20 + k * (dar ? 104 : 84);
-        s += blok(S, x, yy, w, b, [a], { dolgu: c + '-soft', renk: c, baslikRenk: c }).s;
-        if (k < 2) s += S.ok([[W / 2, yy + 54], [W / 2, yy + (dar ? 100 : 80)]], { renk: 'muted' });
-      });
-    } else if (p.k === 'ecmo') {
-      if (dar) {
-        s += S.kutu(20, 22, 340, 44, { yazi: '1. Antikoagülasyon + Venöz drenaj', dolgu: 'basic-soft', renk: 'basic' });
-        s += S.ok([[190, 68], [190, 96]], { renk: 'muted' });
-        s += S.kutu(20, 98, 340, 48, { yazi: '2. Membran oksijenatör (O₂ ↑, CO₂ ↓)', dolgu: 'accent-soft', renk: 'accent' });
-        s += S.ok([[140, 148], [95, 186]], { renk: 'ok' }) + S.ok([[240, 148], [285, 186]], { renk: 'crit' });
-        s += blok(S, 14, 188, 168, 'VV ECMO', ['Kalp sağlamsa', 'Venöz sisteme dönüş', 'Akciğer desteği'], { dolgu: 'ok-soft', renk: 'ok', baslikRenk: 'ok' }).s;
-        s += blok(S, 198, 188, 168, 'VA ECMO', ['Kalp + akciğer', 'Arteriyel dolaşıma', 'Kalp-akciğer baypas'], { dolgu: 'crit-soft', renk: 'crit', baslikRenk: 'crit' }).s;
-      } else {
-        s += S.kutu(20, 56, 155, 76, { yazi: ['Antikoagülasyon', 'Venöz kanül'], dolgu: 'basic-soft', renk: 'basic' });
-        s += S.ok([[177, 94], [218, 94]], { renk: 'muted' });
-        s += S.kutu(220, 56, 160, 76, { yazi: ['Membran', 'oksijenatör'], dolgu: 'accent-soft', renk: 'accent' });
-        s += S.ok([[382, 80], [426, 56]], { renk: 'ok' }) + S.ok([[382, 108], [426, 148]], { renk: 'crit' });
-        s += blok(S, 428, 16, 196, 'VV: Venöz dönüş', ['Kalp işlevi korunmuşsa', 'Yalnız solunum desteği'], { dolgu: 'ok-soft', renk: 'ok', baslikRenk: 'ok' }).s;
-        s += blok(S, 428, 118, 196, 'VA: Arteriyel pompa', ['Kalp ve akciğer baypası', 'Kalp + akciğer yetmezliği'], { dolgu: 'crit-soft', renk: 'crit', baslikRenk: 'crit' }).s;
-        s += S.t(320, 240, 'ECMO akut solunum ve dolaşım yetmezliğinde geçici destek sağlar', { a: 'middle', c: 'm' });
+  /* ---------- 5) Kronik interstisyel hastalık, ECMO ve ekstrinsik kısıtlanma ---------- */
+  const DAMAR = [[[-1, -0.1], [-0.5, -0.15], [0, -0.35], [0.5, -0.62]], [[-0.5, -0.15], [-0.1, 0.05], [0.4, 0.1], [0.92, 0.05]], [[-1, 0.2], [-0.4, 0.35], [0.1, 0.6], [0.35, 0.88]], [[-0.1, 0.05], [0.2, -0.15], [0.62, -0.25]], [[-0.4, 0.35], [0, 0.3], [0.52, 0.45]]];
+  function doku(S, cx, cy, r, evre, id) {
+    const P = (x, y) => [cx + x * r, cy + y * r];
+    let s = `<clipPath id="kl05b-ild${id}"><circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}"/></clipPath><g clip-path="url(#kl05b-ild${id})">`;
+    s += S.daire(cx, cy, r, { dolgu: 'basic-soft', renk: 'basic-soft', w: 0 });
+    const damar = (op) => DAMAR.map((a) => yol(S, egri(a.map((q) => P(q[0], q[1])), false), { renk: 'basic', w: 2.4, op })).join('');
+    if (evre === 0) {
+      s += damar(0.75) + S.daire(cx, cy, r, { dolgu: 'muted', renk: 'muted', w: 0 }).replace('opacity:1', 'opacity:0.3');
+    } else if (evre === 1) {
+      s += damar(0.6);
+      const N = 7, g = [];
+      for (let i = 0; i <= N; i++) { g[i] = []; for (let j = 0; j <= N; j++) g[i][j] = P(-1 + (2 * i) / N + (rnd(i * 9 + j) - 0.5) * 0.18, -1 + (2 * j) / N + (rnd(j * 7 + i + 50) - 0.5) * 0.18); }
+      let d = '';
+      for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) {
+        if (i < N) d += `M${r1(g[i][j][0])} ${r1(g[i][j][1])}L${r1(g[i + 1][j][0])} ${r1(g[i + 1][j][1])}`;
+        if (j < N) d += `M${r1(g[i][j][0])} ${r1(g[i][j][1])}L${r1(g[i][j + 1][0])} ${r1(g[i][j + 1][1])}`;
       }
+      s += yol(S, d, { renk: 'ink', w: 1.3, op: 0.45 });
+      for (let n = 0; n < 16; n++) { const q = P(rnd(n + 3) * 1.8 - 0.9, rnd(n + 31) * 1.8 - 0.9); s += S.daire(q[0], q[1], r * 0.045, { dolgu: 'ink', renk: 'ink', w: 0 }).replace('opacity:1', 'opacity:0.6'); }
     } else {
-      const cw = dar ? w : (w - 14) / 2;
-      const a = blok(S, x, 24, cw, 'Göğüs duvarı, plevra ve sinir-kas', ['Plevral efüzyon · pnömotoraks', 'Mediastinal kitle', 'Kifoskolyoz · pektus ekskavatum', 'Nöromüsküler hastalıklar'], { dolgu: 'clin-soft', renk: 'clin', baslikRenk: 'clin', lh: 19 });
-      const y2 = dar ? 154 : 24, x2 = dar ? x : x + cw + 14;
-      const b = blok(S, x2, y2, cw, 'Karın içi basınç ve obezite', ['Asit · gebelik · karın içi kanama', 'Belirgin obezite', 'Yönetim ilkeleri intrinsikle benzer', 'Büyük efüzyon/asit acilde drene edilir'], { dolgu: 'basic-soft', renk: 'basic', baslikRenk: 'basic', lh: 19 });
-      s += a.s + b.s;
+      s += S.daire(cx, cy, r, { dolgu: 'muted', renk: 'muted', w: 0 }).replace('opacity:1', 'opacity:0.3');
+      const rc = 0.14;
+      for (let row = -4; row <= 4; row++) for (let col = -4; col <= 4; col++) {
+        const x = col * rc * 1.9 + (row % 2 ? rc * 0.95 : 0), y = row * rc * 1.65, dd = Math.hypot(x, y);
+        if (dd > 1.05 || (dd < 0.42 && rnd(row * 13 + col) > 0.35)) continue;
+        const q = P(x, y);
+        s += S.daire(q[0], q[1], r * rc * (0.75 + rnd(row * 5 + col + 9) * 0.3), { dolgu: 'paper', renk: 'ink', w: 2.2 });
+      }
+    }
+    return s + `</g>` + S.daire(cx, cy, r, { dolgu: 'none', renk: 'muted', w: 2 });
+  }
+  function vcGosterge(S, x0, x1, y, vc) {
+    const X = (v) => x0 + (v / 80) * (x1 - x0);
+    let s = S.t(x0, y - 18, 'Vital kapasite (mL/kg)', { c: 'b k' });
+    const dur = vc < 15 ? ['crit', 'ağır bozukluk'] : vc > 70 ? ['ok', 'normal'] : ['warn', 'azalmış'];
+    s += S.t(x1, y - 18, `${vc} mL/kg: ${dur[1]}`, { a: 'end', c: 'b k', renk: dur[0] });
+    [[0, 15, 'crit'], [15, 70, 'warn'], [70, 80, 'ok']].forEach(([a, b, c]) => { s += S.kutu(X(a), y, X(b) - X(a), 20, { dolgu: c + '-soft', renk: c, r: 0, w: 1 }); });
+    [0, 15, 70, 80].forEach((v) => { s += S.t(X(v), y + 38, String(v), { a: 'middle', c: 'k b' }); });
+    s += S.t(X(7.5), y + 15, '< 15', { a: 'middle', c: 'k', renk: 'crit' });
+    s += yol(S, `M${r1(X(vc))} ${y - 1}l-8 -11h16Z`, { dolgu: 'ink', renk: 'ink', w: 1 }) + S.cizgi([[X(vc), y], [X(vc), y + 20]], { renk: 'ink', w: 3 });
+    return s;
+  }
+  function ildCiz(S, p) {
+    const ad = [['Buzlu cam', 'başlangıç'], ['Retikülonodüler', 'izler'], ['Bal peteği', 'son evre']];
+    let s = '';
+    if (S.dar) {
+      [0, 1, 2].forEach((i) => {
+        const cy = 74 + i * 128;
+        s += doku(S, 110, cy, 56, i, i);
+        s += S.t(188, cy - 4, ad[i][0], { c: 'b' }) + S.t(188, cy + 18, ad[i][1], { c: 'k m' });
+        if (i < 2) s += S.ok([[110, cy + 60], [110, cy + 70]], { renk: 'muted', w: 2 });
+      });
+      s += vcGosterge(S, 24, 356, 430, p.vc);
+    } else {
+      [0, 1, 2].forEach((i) => {
+        const cx = 120 + i * 200;
+        s += doku(S, cx, 94, 66, i, i);
+        s += S.t(cx, 184, ad[i][0], { a: 'middle', c: 'b' }) + S.t(cx, 202, ad[i][1], { a: 'middle', c: 'k m' });
+        if (i < 2) s += S.ok([[cx + 76, 94], [cx + 124, 94]], { renk: 'muted', w: 2.2 });
+      });
+      s += vcGosterge(S, 60, 600, 244, p.vc);
     }
     return s;
   }
-  VIZ.kl05b_restriktif = (el) => SEKIL.sahne(el, {
-    baslik: 'Kronik interstisyel ve ekstrinsik restriktif yönetim',
-    vb: [640, 280], vbDar: [380, 360],
-    secenek: { id: 'k', ad: 'Klinik durum', liste: Object.keys(REST_KONU).map((d) => ({ d, ad: REST_KONU[d][0] })) },
-    ciz: restCiz,
-    metin: (p) => REST_KONU[p.k][1]
-  });
+  function boru(S, pts, col, w) {
+    const d = egri(pts, false);
+    return yol(S, d, { renk: col, w }) + yol(S, d, { renk: col + '-soft', w: w - 4 });
+  }
+  function ecmoPanel(S, ox, oy, tip, t) {
+    const L = (x, y) => [ox + x, oy + y], Ls = (a) => a.map((q) => L(q[0], q[1]));
+    const va = tip === 'va';
+    let s = '';
+    const M = harita(ox + 135, oy + 24, 0.45);
+    s += `<g style="opacity:${va ? 0.4 : 0.5}">` + akciger(S, M, 'R') + akciger(S, M, 'L') + '</g>';
+    s += S.t(ox + 132, oy + 52, 'Akciğer', { a: 'end', c: 'k m' });
+    s += boru(S, Ls([[130, 236], [130, 120], [150, 104]]), 'basic', 14);
+    s += boru(S, Ls([[192, 92], [198, 70], [222, 62], [238, 76], [238, 236]]), 'crit', 14);
+    const kalp = Ls([[-28, -18], [-6, -27], [20, -24], [32, -6], [26, 14], [10, 30], [-2, 38], [-18, 24], [-30, 4]].map((q) => [178 + q[0], 116 + q[1]]));
+    s += `<g style="opacity:${va ? 0.4 : 1}">` + yol(S, egri(kalp, true), { dolgu: 'crit-soft', renk: 'crit', w: 2 }) + yol(S, egri(Ls([[180, 92], [176, 118], [172, 150]]), false), { renk: 'crit', w: 1.2, op: 0.5 }) + '</g>';
+    s += S.t(ox + 178, oy + 121, 'Kalp', { a: 'middle', c: 'b k' });
+    const dren = Ls([[130, 176], [130, 250], [60, 250], [60, 222]]), pk = Ls([[60, 190], [60, 172]]);
+    const don = va ? Ls([[60, 110], [60, 10], [238, 10], [238, 132]]) : Ls([[60, 110], [60, 88], [124, 88], [130, 98]]);
+    s += S.cizgi(dren, { renk: 'basic', w: 4 }) + S.cizgi(pk, { renk: 'basic', w: 4 }) + S.cizgi(don, { renk: 'crit', w: 4 });
+    s += S.akis(dren, t, { renk: 'basic', n: 3, hiz: 0.35, r: 3.6 }) + S.akis(don, t, { renk: 'crit', n: va ? 5 : 3, hiz: va ? 0.22 : 0.35, r: 3.6 });
+    const pc = L(60, 206), a0 = RM ? 0 : t * 5;
+    s += S.daire(pc[0], pc[1], 16, { dolgu: 'paper', renk: 'ink', w: 2 });
+    for (let j = 0; j < 3; j++) { const a = a0 + (j * 2 * PI) / 3; s += S.cizgi([pc, [pc[0] + 12 * Math.cos(a), pc[1] + 12 * Math.sin(a)]], { renk: 'muted', w: 2.4 }); }
+    s += S.kutu(ox + 38, oy + 110, 44, 62, { dolgu: 'paper', renk: 'ink', r: 6, w: 2 });
+    for (let j = 0; j < 8; j++) s += S.cizgi(Ls([[42, 116 + j * 7], [78, 116 + j * 7]]), { renk: j < 4 ? 'crit' : 'basic', w: 1.4, soluk: false });
+    s += S.cizgi(Ls([[82, 128], [94, 128]]), { renk: 'muted', w: 3 }) + S.t(ox + 98, oy + 133, 'O₂', { c: 'k b', renk: 'muted' });
+    s += S.t(ox + 30, oy + 141, 'Oksijenatör', { a: 'middle', c: 'k', r: -90 });
+    s += S.t(ox + 40, oy + 211, 'Pompa', { a: 'end', c: 'k' });
+    s += S.t(ox + 120, oy + 228, 'Ven', { a: 'end', c: 'k', renk: 'basic' });
+    s += S.t(ox + 248, oy + 206, 'Aorta', { c: 'k', renk: 'crit' });
+    s += S.t(ox + 150, oy + 278, va ? 'VA ECMO' : 'VV ECMO', { a: 'middle', c: 'b', renk: va ? 'crit' : 'ok' });
+    s += S.t(ox + 150, oy + 298, va ? 'arteriyel dönüş: kalp ve akciğer baypas' : 'kalp sağlamsa: venöz sisteme dönüş', { a: 'middle', c: 'k' });
+    return s;
+  }
+  function ekstHucre(S, cx, oy, k, tur) {
+    const M = harita(cx - 100 * k, oy, k);
+    let s = kaburga(S, M);
+    if (tur === 0) {
+      const R0 = akcNokta('R', { yuk: 0 }), R1 = akcNokta('R', { yuk: 24 });
+      const sivi = [...[6, 7, 8, 9, 10].map((i) => R1[i]), [4, 70], ...[10, 9, 8, 7, 6].map((i) => [R0[i][0], R0[i][1] + 3])];
+      s += yol(S, egri(sivi.map((q) => M(q[0], q[1])), true), { dolgu: 'basic', renk: 'basic', w: 1.4, op: 0.65 });
+      s += akciger(S, M, 'R', { yuk: 24 }) + akciger(S, M, 'L') + diyafram(S, M, 0, 0);
+    } else if (tur === 1) {
+      s += yol(S, egri(akcNokta('R').map((q) => M(q[0], q[1])), true), { dolgu: 'paper', renk: 'muted', w: 1.6, kesik: true });
+      s += akciger(S, M, 'R', { c: 0.55 }) + akciger(S, M, 'L') + diyafram(S, M, 0, 0);
+      const h = M(26, 30); s += S.t(h[0], h[1], 'hava', { a: 'middle', c: 'k m' });
+    } else if (tur === 2) {
+      s += yol(S, egri([M(-4, 104), M(40, 150), M(100, 160), M(160, 150), M(204, 104)], false) + `L${M(204, 98).join(' ')}L${M(-4, 98).join(' ')}Z`, { dolgu: 'warn-soft', renk: 'warn', w: 1.6 });
+      s += akciger(S, M, 'R', { yuk: 20 }) + akciger(S, M, 'L', { yuk: 20 }) + diyafram(S, M, 20, 20);
+      [50, 150].forEach((x) => { s += S.ok([M(x, 140), M(x, 104)], { renk: 'warn', w: 2.2 }); });
+    } else {
+      s += yol(S, egri([M(100, -16), M(90, 26), M(112, 62), M(96, 104)], false), { renk: 'muted', w: 7, op: 0.55 });
+      s += akciger(S, M, 'R', { c: 0.78, yuk: 8 }) + akciger(S, M, 'L') + diyafram(S, M, 8, 0);
+    }
+    return s + trakea(S, M);
+  }
+  const EKST_AD = [['Plevral efüzyon', ''], ['Pnömotoraks', ''], ['Karın içi basınç ↑', 'asit · gebelik · kanama · obezite'], ['Kifoskolyoz', 'pektus ekskavatum']];
+  function ekstCiz(S) {
+    let s = '';
+    EKST_AD.forEach(([a, b], i) => {
+      const dar = S.dar, cx = dar ? (i % 2 ? 285 : 95) : 80 + i * 160, oy = dar ? 50 + Math.floor(i / 2) * 250 : 58, k = dar ? 0.76 : 0.64;
+      s += ekstHucre(S, cx, oy, k, i);
+      const ly = oy + 168 * k + (dar ? 26 : 24);
+      s += S.t(cx, ly, a, { a: 'middle', c: 'b k' });
+      if (b) s += S.t(cx, ly + 19, dar ? b.replace(' · kanama · ', ' · ') : b, { a: 'middle', c: 'k m' });
+    });
+    return s;
+  }
+  const REST_AD = { ild: 'İnterstisyel fibrozis', ecmo: 'ECMO (VV / VA)', ekst: 'Ekstrinsik kısıtlanma' };
+  VIZ.kl05b_restriktif = (el) => {
+    const temiz = SEKIL.sahne(el, {
+      baslik: 'Kronik interstisyel hastalık, ECMO ve ekstrinsik kısıtlanma',
+      vb: [640, 312], vbDar: [380, 620], hareket: true,
+      secenek: { id: 'k', ad: 'Klinik durum', liste: Object.keys(REST_AD).map((d) => ({ d, ad: REST_AD[d] })) },
+      param: [{ id: 'vc', ad: 'Vital kapasite', min: 5, max: 80, adim: 1, deger: 12, birim: 'mL/kg' }],
+      ciz: (S, t, p) => (p.k === 'ild' ? ildCiz(S, p)
+        : p.k === 'ecmo' ? (S.dar ? ecmoPanel(S, 40, 4, 'vv', t) + ecmoPanel(S, 40, 314, 'va', t) : ecmoPanel(S, 6, 4, 'vv', t) + ecmoPanel(S, 330, 4, 'va', t))
+          : ekstCiz(S)),
+      metin: (p) => {
+        if (p.k === 'ild') {
+          return 'Kronik interstisyel hastalıkta akciğer grafisi buzlu cam görünümünden retikülonodüler izlere, sonunda bal peteği görünümüne ilerler; SFT restriktif örüntü gösterir ve DLCO azalır. [[K7 s. 1002]] '
+            + (p.vc < 15 ? 'Vital kapasitenin 15 mL/kg’ın altında olması ağır disfonksiyonu gösterir (normal > 70 mL/kg). ' : 'Ağır disfonksiyon eşiği vital kapasite < 15 mL/kg’dır; normal değer > 70 mL/kg’dır. ') + '[[K7 s. 1002]] Azalmış FRC indüksiyondan sonra hızlı hipoksemiye zemin hazırlar. [[K7 s. 1003]]';
+        }
+        if (p.k === 'ecmo') return 'ECMO’da antikoagülasyondan sonra kan venöz kanüllerle alınıp membran oksijenatöre verilir; kalp işlevi korunmuşsa venöz sisteme döndürülür (VV), gerekirse arteriyel dolaşıma pompalanarak kalp ve akciğer baypas edilir (VA). Böylece kalp ve akciğer yetersizliğine geçici destek sağlanır. [[K7 s. 1003]]';
+        return 'Ekstrinsik restriktif hastalıklar akciğerin normal genişlemesini engelleyerek gaz değişimini bozar: plevral efüzyon, pnömotoraks, mediastinal kitle, kifoskolyoz, pektus ekskavatum, nöromüsküler hastalıklar, asit, gebelik ya da kanamaya bağlı karın içi basınç artışı ve belirgin obezite. Anestezi yönetimi intrinsik restriktif hastalıklara benzer. [[K7 s. 1003]] Büyük plevral efüzyonlar genellikle anesteziden önce drene edilir; masif abdominal distansiyon nazogastrik aspirasyon ya da asit drenajıyla giderilir. [[K7 s. 1001]]';
+      }
+    });
+    paramGizle(el, { ild: [0] });
+    return temiz;
+  };
 })();

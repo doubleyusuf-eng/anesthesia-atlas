@@ -46,7 +46,7 @@ SAYFALAR['dersler/klinik/03e'] = {
 
 <section class="wrap blk ders-sec" id="kl03e-deger"><h2>Kapak hastasını ameliyattan önce değerlendirme</h2>
 <p class="intro">Lezyon ve nedeni ne olursa olsun değerlendirme; lezyonun türünü ve ağırlığını, hemodinamik önemini, ventrikül işlevini ve akciğer, böbrek ya da karaciğerdeki ikincil etkileri ortaya koymayı amaçlar. [[K7 s. 754]]</p>
-${KL03E_SEKIL('degerlendirme','Bir bulguya dokunun: neyi düşündürür?','Gövde şemasında sol ve sağ kalp yetersizliği bulguları, embolik nörolojik defisit, karaciğer konjesyonu ve ortostatik hipotansiyon ayrı ayrı açılır. [[K7 s. 755–756]]','Şematik gövde çizimi. [[K7 s. 755]]')}
+${KL03E_SEKIL('degerlendirme','Bir bulguya dokunun: dolaşımın neresinden geliyor?','Dolaşım şemasında sol ve sağ kalp yetersizliği bulguları, embolik nörolojik defisit, karaciğer konjesyonu ve ortostatik hipotansiyon ayrı ayrı açılır. [[K7 s. 755–756]]','Şematik dolaşım: kalp kesiti, akciğerler, venler, karaciğer, dalak, beyin damarları ve bacak dokusu. [[K7 s. 755–756]]')}
 <p>Eşlik eden koroner arter hastalığı (KAH), özellikle yaşlılarda ve risk etkeni olanlarda atlanmamalıdır. [[K7 s. 754–755]] Ağır aort darlığı ya da yetersizliğinde anlamlı koroner tıkanıklık olmadan da miyokart iskemisi gelişebilir. [[K7 s. 755]] Risk değerlendirmesi için <a href="#/dersler/klinik/03a">Kalp dışı cerrahide preoperatif kardiyak risk değerlendirmesi</a>.</p>
 <ul>
 <li><b>Öykü.</b> Egzersiz kapasitesi, çabuk yorulma, ayak ödemi, nefes darlığı, ortopne ve paroksismal noktürnal dispne sorulur. [[K7 s. 755]] Göğüs ağrısı, nörolojik belirtiler ve tromboembolik olaylar da sorgulanır; valvotomi ya da kapak replasmanı gibi önceki girişimler ve sonuçları kaydedilir. [[K7 s. 755]]</li>
@@ -58,7 +58,7 @@ ${KL03E_SEKIL('degerlendirme','Bir bulguya dokunun: neyi düşündürür?','Göv
 
 <section class="wrap blk ders-sec" id="kl03e-ufurum"><h2>İleri incelemeler ve yeni duyulan üfürüm</h2>
 <p class="intro">Ekokardiyografi, görüntüleme ve kateterizasyon yalnız sonucu tedaviyi ya da sonucu değiştirecekse istenir. [[K7 s. 756]]</p>
-${KL03E_SEKIL('ufurum','Yeni üfürümden karara: adımları izleyin','Adımlar, ameliyat öncesi muayenede yeni bir üfürüm duyulduğunda izlenen yolu ve ileri incelemenin yanıtlaması gereken beş soruyu sıralar. [[K7 s. 756–757]]')}
+${KL03E_SEKIL('ufurum','Yeni üfürümden karara: adımları izleyin','Adımlar, ameliyat öncesi muayenede yeni bir üfürüm duyulduğunda karar noktalarından geçen yolu izler; ileri incelemenin yanıtladığı beş soru aşağıdaki listededir. [[K7 s. 756–757]]')}
 <p>Noninvaziv incelemeler çoğu kez kateterizasyonu gereksiz kılar; KAH kuşkusu varsa kateterizasyon yine gerekebilir. [[K7 s. 756]] İleri inceleme şu soruları yanıtlar: [[K7 s. 756]]</p>
 <ol><li>Hemodinamik olarak en önemli kapak bozukluğu hangisi?</li><li>Saptanan lezyon ne kadar ağır?</li><li>Ventrikül işlevi ne ölçüde bozuk?</li><li>Öteki bozuklukların hemodinamik önemi ne?</li><li>KAH kanıtı var mı?</li></ol>
 <p>Üfürüm, darlık ya da yetersizlik olan dar açıklıktan hızlanarak geçen kandan doğar. [[K7 s. 757]] Değerlendirme genellikle kardiyoloğa düşer, ancak daha önce saptanmamış bir üfürümü bazen anestezi ekibi bulur. [[K7 s. 756]] Asıl kaygı, bölgesel ya da genel anestezide hemodinamik kollapsa yol açabilecek tanınmamış kritik aort darlığıdır. [[K7 s. 756]] Yeni üfürümde hastanın hekimiyle görüşmek ekokardiyografi gereğine karar vermeye yardım eder; birçok merkezde ekokardiyografi ameliyat öncesi alanda, çoğu kez anestezi ekibinden biri tarafından hemen yapılabilir. [[K7 s. 757]]</p>
@@ -79,7 +79,7 @@ ${KL03E_SEKIL('md_akim','Gradyanı belirleyen etkenleri değiştirin','Kaydırı
 
 <section class="wrap blk ders-sec" id="kl03e-md-sonuc"><h2>Sol atriyumdan geriye ve ileriye yansıyan sonuçlar</h2>
 <p class="intro">Sol atriyum basıncındaki artış geriye akciğerlere ve sağ kalbe, atriyumdaki pıhtı ise sistemik dolaşıma yansır. [[K7 s. 758]]</p>
-${KL03E_SEKIL('md_zincir','Sonuç zincirini adım adım açın','Her adımda zincirin bir halkası vurgulanır: akciğer kapillerleri, pulmoner damarlar, sağ ventrikül, embolinin yolu, rekürren sinir ve az dolan sol ventrikül. [[K7 s. 758–759]]','Şematik kalp ve akciğer çizimi. [[K7 s. 758–759]]')}
+${KL03E_SEKIL('md_zincir','Sonuç zincirini adım adım açın','Her adımda zincirin bir halkası vurgulanır: akciğer kapillerleri, pulmoner damarlar, sağ ventrikül, embolinin yolu, rekürren sinir ve az dolan sol ventrikül. [[K7 s. 758–759]]','Şematik dolaşım: kalp kesiti, akciğerler, venler, beyin damarları ve sol rekürren laringeal sinir. [[K7 s. 758–759]]')}
 <ul>
 <li><b>Akut pulmoner ödem.</b> Sol atriyum basıncının ani artışı hızla pulmoner kapillerlere iletilir; ortalama kapiller basınç belirgin yükselirse sıvı transüdasyonu ödeme yol açar. [[K7 s. 758]]</li>
 <li><b>Pulmoner hipertansiyon.</b> Kronik basınç artışını artan lenf akımı bir süre kısmen dengeler; sonunda damar yapısı değişir, pulmoner vasküler direnç (PVR) geri dönüşsüz artar. [[K7 s. 758]] Azalan akciğer kompliyansı ve artan solunum işi kronik dispneye katkıda bulunur. [[K7 s. 758]]</li>
@@ -104,7 +104,7 @@ ${KL03E_SEKIL('md_iz','Mitral darlığın izlerdeki imzası','Bir iz seçin; vur
 
 <section class="wrap blk ders-sec" id="kl03e-md-anestezi"><h2>Mitral darlıkta anestezi: hedefler ve ilaçlar</h2>
 <p class="intro">Temel hedefler: varsa sinüs ritmini korumak, taşikardiden ve kalp debisindeki büyük artışlardan kaçınmak, sıvıyı dikkatle vererek hem hipovolemiden hem sıvı yüklenmesinden korunmak. [[K7 s. 760]]</p>
-${KL03E_SEKIL('md_yonetim','Ameliyathanede ne oldu? Bir durum seçin','Her durum seçildiğinde karar ağacı kitabın önerdiği müdahaleye ve gerekçesine dallanır. [[K7 s. 760–761]]')}
+${KL03E_SEKIL('md_yonetim','Ameliyathanede ne oldu? Bir durum seçin','Her durumda monitör önce sorunu, kesik çizgiden sonra kitabın önerdiği müdahalenin etkisini gösterir; müdahale ve gerekçe burada yazılır. [[K7 s. 760–761]]','Şematik monitör izi; sayısal değer gösterilmez. [[K7 s. 760–761]]')}
 <p>Hastalar spinal ve epidural anestezinin vazodilatör etkisine çok duyarlı olabilir; sempatik blok daha yavaş başladığı için epidural anestezinin kuramsal olarak daha kolay yönetileceği düşünülür. [[K7 s. 760]] “İdeal” genel anestezik yoktur; ilaçlar sol ventrikülü dolduracak kadar diyastol süresi bırakacak biçimde kullanılır. [[K7 s. 760]] İndüksiyondan sonra damar tonusunu korumak için çoğu kez vazopressör gerekir. [[K7 s. 760]] Vazopressör seçiminde ölçüt, kalp hızını artırmadan damar tonusunu geri getirmektir: β-agonist etkili bir ilaç diyastolü kısaltarak az dolan sol ventrikülü daha da boş bırakır. [[K7 s. 759–761]]</p>
 <div class="tbl-wrap"><table><thead><tr><th>Durum</th><th>Müdahale</th></tr></thead><tbody>
 <tr><td>Taşikardi</td><td>Anesteziyi opioidle (meperidin dışında) derinleştirmek ya da β-bloker (esmolol, metoprolol) [[K7 s. 760]]</td></tr>
@@ -115,7 +115,7 @@ ${KL03E_SEKIL('md_yonetim','Ameliyathanede ne oldu? Bir durum seçin','Her durum
 
 <section class="wrap blk ders-sec" id="kl03e-my-neden"><h2>Mitral yetersizlik: nedenler ve primer–sekonder ayrımı</h2>
 <p class="intro">Mitral yetersizlik (MY) pek çok hastalığa bağlı olarak akut ya da sinsi gelişebilir. [[K7 s. 761]]</p>
-${KL03E_SEKIL('my_siniflama','Bir grup seçin: neden ve onarımın anlamı','Kronik ve akut nedenler ile ACC/AHA’nın primer–sekonder ayrımı ayrı sekmelerde açılır; kapak aygıtı çiziminde ilgili parça vurgulanır. [[K7 s. 761]]')}
+${KL03E_SEKIL('my_siniflama','Bir grup seçin: neden ve onarımın anlamı','Her nedende kapak aygıtının bozulan parçası uzun eksen kesitinde ve atriyumdan bakışta gösterilir; Primer ve Sekonder sekmelerinde onarım öncesi ve sonrası sırayla oynar. [[K7 s. 761]]','Şematik uzun eksen kesiti ve sistolde atriyumdan bakış. [[K7 s. 761]] [[K7 s. 762–764]]')}
 <div class="tbl-wrap"><table><thead><tr><th>Seyir</th><th>Başlıca nedenler</th></tr></thead><tbody>
 <tr><td>Kronik</td><td>Romatizmal ateş (çoğu kez MD ile birlikte); kapak aygıtının konjenital ya da gelişimsel bozuklukları; mitral anulusun genişlemesi, yıkımı ya da kireçlenmesi [[K7 s. 761]]</td></tr>
 <tr><td>Akut</td><td>Miyokart iskemisi ya da enfarktüsü (papiller kas işlev bozukluğu, korda tendinea yırtılması); infektif endokardit; göğüs travması [[K7 s. 761]]</td></tr>

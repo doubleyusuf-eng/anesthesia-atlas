@@ -47,7 +47,7 @@ SAYFALAR['dersler/klinik/05a'] = {
 
 <section class="wrap blk ders-sec" id="kl05a-risk"><h2>Postoperatif pulmoner risk etkenleri ve cerrahi etkiler</h2>
 <p class="intro">Önceden var olan akciğer hastalığının ağırlığı arttıkça anestezi sırasındaki solunum fonksiyon değişimleri ve postoperatif pulmoner komplikasyon oranları yükselir; risk altındaki hastayı fark etmemek optimal perioperatif bakımı engeller. [[K7 s. 982]]</p>
-${kl05aSekil('frc', 'Üst abdominal cerrahi sonrası FRC ve atelektazi', 'Postoperatif günü kaydırın ve analjezi seçeneğini değiştirin: FRC kaybının zaman içindeki seyrini ve atelektazi zincirini izleyin. [[K7 s. 984–985]]', 'FRC eğrisi ve yüzdeleri şematiktir; kitaptaki veriler >%30 düşüş, 1. günde tepe etki ve 7–10 günlük süredir.')}
+${kl05aSekil('frc', 'Üst abdominal cerrahi sonrası diyafram, atelektazi ve FRC', 'Postoperatif günü kaydırın ve analjeziyi değiştirin: diyaframın yükselişini, bazal atelektaziyi, kısıtlanan soluğu ve FRC seyrini izleyin. [[K7 s. 984–985]]', 'Akciğer çizimi, FRC eğrisi ve yüzdeleri şematiktir; kitaptaki veriler >%30 düşüş, 1. günde tepe etki ve 7–10 günlük süredir.')}
 <p>Şekilde görüldüğü gibi özellikle diyaframa yakın üst abdominal ve toraks ameliyatları akciğer hacimlerini daraltır; postoperatif 1. günde zirve yapan fonksiyonel rezidüel kapasite (FRC) düşüşü rejyonal analjeziyle hafiflese de genellikle tamamen ortadan kalkmaz. [[K7 s. 984–985]] Postoperatif dönemde sık karşılaşılan atelektazi, pnömoni, pulmoner emboli ve solunum yetmezliğinin insidansı incelenen hasta popülasyonuna ve uygulanan cerrahi girişime göre geniş ölçüde değişir; abdominal cerrahi popülasyonunda oran %2 ile %6 arasındadır. [[K7 s. 983]]</p>
 <p>Postoperatif pulmoner komplikasyonların en güçlü iki öngördürücüsü cerrahi bölge ve dispne öyküsüdür; dispne öyküsü altta yatan önceden var olan akciğer hastalığının derecesiyle doğrudan ilişkilidir. [[K7 s. 983]]</p>
 <h3>Postoperatif pulmoner komplikasyonlar için risk etkenleri</h3>
@@ -71,7 +71,7 @@ ${kl05aSekil('frc', 'Üst abdominal cerrahi sonrası FRC ve atelektazi', 'Postop
 
 <section class="wrap blk ders-sec" id="kl05a-tani"><h2>Dispne değerlendirmesi ve obstrüktif solunum örüntüsü</h2>
 <p class="intro">Daha önce incelenmemiş dispne öyküsüyle başvuran hastalarda ayırıcı tanı hem primer pulmoner hem de kardiyak ve sistemik patolojileri içerir; solunum fonksiyon testlerindeki (PFT) açık ara en yaygın anormal örüntü obstrüktif hastalıktır. [[K7 s. 985–986]]</p>
-${kl05aSekil('obstr', 'Obstrüktif hava yolu hastalığında ilerleme', 'Adımları ilerletin: erken FEF25–75% düşüşünden FEV1/FVC kaybına, hava hapsine ve hışıltının kaybolabileceği kritik daralmaya kadar süreci izleyin. [[K7 s. 987]]')}
+${kl05aSekil('obstr', 'Obstrüksiyon ilerledikçe bronşiyol, akım–hacim eğrisi ve hışıltı', 'Evre seçin: bronşiyol lümeninin daralmasını, ekspiratuvar akım–hacim eğrisinin içe çökmesini, hava hapsini (RV, TLC) ve hışıltının değişimini izleyin. [[K7 s. 987]]', 'Kesit, eğriler ve hacim kaymaları şematiktir; eşikler (FEF₂₅–₇₅ ve FEV₁/FVC <%70) kitaptandır.')}
 <p>Şekilde gösterilen evrim, obstrüktif hastalıklarda spirometrik bozulma ile oskültasyon bulgularının nasıl paralel ilerlediğini ve çok ağır daralmada sesin paradoks olarak kaybolabildiğini özetler. [[K7 s. 987]]</p>
 <h3>Dispne değerlendirme algoritması</h3>
 <p>Öncelikle ayrıntılı öykü ve fizik muayene yapılır; ardından klinik şüpheye göre kardiyak, pulmoner veya diğer sistemik nedenler hedefe yönelik testlerle araştırılır. [[K7 s. 985–986]]</p>
@@ -102,7 +102,7 @@ ${kl05aSekil('obstr', 'Obstrüktif hava yolu hastalığında ilerleme', 'Adımla
 
 <section class="wrap blk ders-sec" id="kl05a-astim"><h2>Astım: patofizyoloji ve farmakolojik tedavi</h2>
 <p class="intro">Toplumun %5–7’sini etkileyen astımın başlıca özelliği bronşiyol inflamasyonu ve çeşitli uyaranlara karşı gelişen hava yolu hiperreaktivitesidir. [[K7 s. 987]]</p>
-${kl05aSekil('astim', 'Astım patofizyolojisi, ilaç hedefleri ve ağır atak', 'Üstteki sekmelerle mediyatör–ilaç hedeflerini, atak çözülme sırasını ve solunum yetmezliği uyarılarını inceleyin. [[K7 s. 988–990]]')}
+${kl05aSekil('astim', 'Astımda bronkokonstriksiyon mekanizmaları, ilaç hedefleri ve ağır atak', 'Tetikleyici ya da ilaç seçin: mast hücresi, vagal refleks ve ilaçların düz kas ve lümen üzerindeki etkisini, ağır atakta PaCO₂ seyrini izleyin. [[K7 s. 988–990]]', 'Doku kesiti ve PaCO₂ eğrisi şematiktir.')}
 <p>Klinik olarak epizodik dispne, öksürük ve hışıltı ataklarıyla ortaya çıkan astımda genellikle geri dönüşlü olan hava yolu obstrüksiyonu bronş düz kasının kasılması, mukozal ödem ve artmış sekresyonların sonucudur. [[K7 s. 987]] Şekildeki üç görünüm hücresel aracıların bronşiyol tonusunu nasıl yönettiğini, ilaç sınıflarının hangi basamakları hedeflediğini ve ağır atakta hangi uyarı işaretlerinin geliştiğini özetler. [[K7 s. 988–990]]</p>
 <div class="cols"><div class="card"><h4>Tetikleyiciler ve sınıflama</h4><ul>
 <li><b>Havadaki ve kimyasal tetikleyiciler.</b> Polenler, hayvan deri döküntüleri, tozlar, kirleticiler ve çeşitli kimyasallar klasik atak başlatıcılarıdır; bazı hastalarda aspirin, nonsteroid antiinflamatuvar ajanlar (NSAİİ) ya da sülfit alımı bronkospazma yol açar. [[K7 s. 987]]</li>
@@ -127,7 +127,7 @@ ${kl05aSekil('astim', 'Astım patofizyolojisi, ilaç hedefleri ve ağır atak', 
 
 <section class="wrap blk ders-sec" id="kl05a-preop"><h2>Astımlı hastada preoperatif değerlendirme ve hazırlık</h2>
 <p class="intro">Astımı iyi kontrol edilmeyen veya anestezi indüksiyonu sırasında hışıltısı bulunan hastalarda perioperatif komplikasyon riski yüksektir; buna karşılık iyi kontrol edilen astım intraoperatif veya postoperatif komplikasyonlar için bir risk faktörü değildir. [[K7 s. 990]]</p>
-${kl05aSekil('preop', 'Astımlı hastada preoperatif karar yolu', 'Adımları sırayla izleyin: elektif hastada optimizasyon ve PFT değerlendirmesinden acil cerrahi protokolüne ve steroid hazırlığına geçin. [[K7 s. 990–991]]')}
+${kl05aSekil('preop', 'Astımlı hastada preoperatif karar yolu', 'Adımları izleyin: acil cerrahide yoğun tedavi, elektif hastada kontrol ve optimizasyon, steroid desteği ve ameliyat günü dalları. [[K7 s. 990–991]]')}
 <p>Preoperatif değerlendirmede hastalığın şiddeti, yakın dönemdeki seyri ve hastanın optimal tıbbi tedavi alıp almadığı netleştirilmelidir; şekil elektif optimizasyon ile acil müdahale basamaklarını ayırır. [[K7 s. 990–991]]</p>
 <div class="cols"><div class="card"><h4>Elektif değerlendirme, grafi ve PFT</h4><ul>
 <li><b>Öykü ve fizik muayene.</b> Hastada dispne, hışıltı ya da öksürük olmamalı veya minimal düzeyde kalmalıdır. Yakın dönem alevlenmelerin tamamen düzeldiği göğüs oskültasyonuyla doğrulanmalı, sık veya kronik bronkospazmı olanlar optimal bronkodilatör rejimine alınmalıdır. [[K7 s. 990]]</li>
@@ -141,7 +141,7 @@ ${kl05aSekil('preop', 'Astımlı hastada preoperatif karar yolu', 'Adımları s�
 
 <section class="wrap blk ders-sec" id="kl05a-intraop"><h2>İntraoperatif yönetim, bronkospazm ve ekstübasyon</h2>
 <p class="intro">Anestezi altındaki astımlı hastalar için en kritik dönem hava yolu enstrümantasyonu sırasıdır; bu nedenle entübasyon veya cerrahi uyarı öncesinde refleksleri köreltecek yeterli anestezi derinliği sağlanmalıdır. [[K7 s. 991]]</p>
-${kl05aSekil('kapno', 'İntraoperatif bronkospazm kapnogramı ve yönetimi', 'Durum seçin: obstrüksiyon arttıkça ETCO₂ yükselme eğiminin nasıl yavaşladığını, tepe basıncı artışını, tedavi basamaklarını ve taklit eden nedenleri karşılaştırın. [[K7 s. 981]][[K7 s. 992–993]]', 'Kapnogram dalga biçimi ve basınç çubukları şematiktir.')}
+${kl05aSekil('kapno', 'İntraoperatif bronkospazm: monitör izleri ve ekspirasyon süresi', 'Durum seçin ve ekspirasyonu uzatın: tepe–plato basınç farkını, tamamlanmayan ekshalasyonu, gecikmiş ETCO₂ yükselişini ve tedavi sonrası düzelmeyi karşılaştırın. [[K7 s. 981]][[K7 s. 992–993]]', 'Basınç, akım ve CO₂ dalga biçimleri şematiktir; eksenlerde sayı yoktur.')}
 <p>Şekilde görüldüğü gibi ekspiratuvar hava akımı obstrüksiyonunda kapnogramda end-tidal CO₂ değeri gecikmiş yükselir; obstrüksiyonun şiddeti genellikle ETCO₂ yükselme hızıyla ters orantılıdır ve plato basıncı sabit kalabilirken tepe basıncı artar. [[K7 s. 981]][[K7 s. 992–993]] Mekanik ve kardiyopulmoner bazı nedenler bronkospazmı taklit edebilir. [[K7 s. 981]][[K7 s. 993]]</p>
 <h3>Anestezi tekniği, indüksiyon ve idame</h3>
 <ul><li><b>Rejyonal ve noninvaziv yaklaşım.</b> Noninvaziv ventilasyonlu genel anestezi veya rejyonal anestezi hava yolu enstrümantasyonundan kaçınsa da bronkospazm olasılığını ortadan kaldırmaz. Bazı klinisyenlere göre yüksek spinal veya epidural anestezi alt hava yollarına giden sempatik tonusu (T1–T4) bloke edip parasempatik aktiviteyi karşılıksız bırakarak bronkokonstriksiyonu ağırlaştırabilir. [[K7 s. 991]]</li>

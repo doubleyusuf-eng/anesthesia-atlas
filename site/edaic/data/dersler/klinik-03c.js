@@ -111,7 +111,7 @@ SAYFALAR['dersler/klinik/03c'] = {
 
 <section class="wrap blk ders-sec" id="kl03c-neden"><h2>Miyokart iskemisi: gereksinim sunumu aşınca</h2>
 <p class="intro">Miyokart iskemisi, metabolik oksijen gereksinimi oksijen sunumunu aştığında ortaya çıkar; gereksinim artışı, sunum azalması ya da ikisi birden neden olabilir. [[K7 s. 724]]</p>
-${kl03cSekil('denge','Terazinin hangi kefesi değişiyor?','Bir neden seçin: sunum kefesi hafifler ya da gereksinim kefesi ağırlaşır. [[K7 s. 724]]','Kefelere atama şematiktir; kitap nedenleri tek listede sayar.')}
+${kl03cSekil('denge','Sunum mu azalıyor, gereksinim mi artıyor?','Bir neden seçin: koroner akım, kanın oksijeni ya da kalbin işi değişir; çubuklar dengeyi, kırmızı bant subendokard iskemisini gösterir. [[K7 s. 724]]','Çubuk uzunlukları şematiktir; nedenler kitaptandır.')}
 <p>En sık neden, açık ara koroner arter aterosklerozudur. [[K7 s. 724]] Koroner arter hastalığı (KAH) Batı toplumlarında ölümlerin yaklaşık %25’inden sorumludur ve perioperatif morbidite ile mortalitenin başlıca nedenlerindendir. [[K7 s. 724]] Cerrahi hastalarda KAH sıklığı %5–10 olarak tahmin edilir. [[K7 s. 724]]</p>
 <ul><li><b>Başlıca risk etkenleri:</b> hiperlipidemi, hipertansiyon, diyabet, sigara, ileri yaş, erkek cinsiyet ve aile öyküsü. [[K7 s. 724]]</li>
 <li><b>Diğerleri:</b> obezite, serebrovasküler ya da periferik damar hastalığı öyküsü, menopoz, sigara içen kadında yüksek östrojenli oral kontraseptif ve hareketsiz yaşam. [[K7 s. 724–725]]</li></ul>
@@ -119,7 +119,7 @@ ${kl03cSekil('denge','Terazinin hangi kefesi değişiyor?','Bir neden seçin: su
 
 <section class="wrap blk ders-sec" id="kl03c-angina"><h2>Angina tipleri: kararsız, stabil, vazospastik, sessiz</h2>
 <p class="intro">Kararsız angina, istirahat anginası ya da hızla ağırlaşan ve yeni başlayan ataklarla tanımlanır ve çoğu kez ağır koroner hastalığı yansıtır. [[K7 s. 725]]</p>
-${kl03cSekil('angina','Bir angina tipine dokunun','Seçilen tipin tanım ölçütleri ve tetikleyicileri açılır. [[K7 s. 725–726]]')}
+${kl03cSekil('angina','Bir angina tipine dokunun','Üstte damar lezyonu, altta gereksinim eğrisi ve sunum eşiği; eşiğin aşıldığı her yer bir atak. Tipin tanımı açılır. [[K7 s. 725–726]]','Eğriler şematiktir; tanım ölçütleri kitaptandır.')}
 <p>Kararsız angina MI’den sonra ortaya çıkabilir ya da büyük cerrahi veya kalp dışı bir durumla tetiklenebilir. [[K7 s. 725]] Daha önce stabil olan hastada ağır anemi, ateş, enfeksiyon, tirotoksikoz, hipoksemi ve duygusal sıkıntı tetikleyiciler arasındadır. [[K7 s. 725]] İstirahatte belirgin ST değişikliği varsa ardından MI gelebilir. [[K7 s. 725]] Patolojide sık olarak trombosit kümeli ya da trombüslü plak yırtılması ve vazospazm bulunur. [[K7 s. 725]] Kritik darlık hastaların %80’inden fazlasındadır, bu nedenle değerlendirme ve tedavi gerekir, buna koroner girişim de girebilir. [[K7 s. 725]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl03c-darlik"><h2>Darlık derecesi, kollateral ve prognoz</h2>
@@ -135,12 +135,12 @@ ${kl03cSekil('darlik','Darlık yüzdesini kaydırın','İstirahat ve efor eğril
 <li>Oksijen sunumu–gereksinimi ilişkisini ilaçla düzenlemek. [[K7 s. 726]]</li>
 <li>Antikoagülasyon. [[K7 s. 726]]</li>
 <li>Koroner lezyonu perkütan koroner girişimle (stentli ya da stentsiz anjiyoplasti, aterektomi) veya koroner arter baypas cerrahisiyle düzeltmek. [[K7 s. 727]]</li></ol>
-${kl03cSekil('ilac','Bir ilaç sınıfı seçin','Oklar kalp hızı, kontraktilite, ön yük, ard yük ve koroner çap üzerindeki etkiyi; renk etkinin gereksinim ya da sunum tarafına düştüğünü gösterir. [[K7 s. 727–730]]','Ok sayıları kitabın karşılaştırma tablosundandır; AV ileti ve sistemik vazodilatasyon satırları gösterilmez.')}
+${kl03cSekil('ilac','Bir ilaç sınıfı seçin','Kalp hızı, kasılma, ön yük (ven), ard yük (arteriyol) ve koroner çap modelde değişir; çubuklar sunum ve gereksinimin ilaçsız duruma göre yönünü gösterir. [[K7 s. 727–730]]','Ok sayıları kitabın karşılaştırma tablosundandır (Tablo 21–6); çubuk uzunlukları şematiktir, AV ileti satırı gösterilmez.')}
 <p>Stabil iskemik kalp hastalığında en sık kullanılan ilaçlar nitratlar, β-blokerler, kalsiyum kanal blokerleri ve trombosit inhibitörleridir. [[K7 s. 727]] Kitap dolaşım etkisi olan ilaçları ön yük, ard yük, kontraktilite, SA düğüm otomatisitesi, AV ileti ile koroner ve sistemik vazodilatasyon açısından karşılaştırır. [[K7 s. 727]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl03c-bbloker"><h2>β-blokerler: ilk seçenek</h2>
 <p class="intro">β-blokerler stabil iskemik kalp hastalığında ilk seçenek ilaçlardır ve diğer sınıflardan farklı olarak sağkalımı uzatırlar. [[K7 s. 727]]</p>
-${kl03cSekil('bhedef','Kalp hızını ayarlayın','Dinlenme hızı ve efordaki artış hedef bantta ise blokaj optimaldir. [[K7 s. 727]]')}
+${kl03cSekil('bhedef','Kalp hızını ayarlayın','Dinlenme hızı yeşil bantta (50–60/dk) kalır ve efor tepesi kesik +20/dk çizgisinin altında kalırsa blokaj optimaldir. [[K7 s. 727]]','Eğrinin zaman biçimi şematiktir; hedefler kitaptandır.')}
 <ul><li><b>Kanıtlı yarar:</b> sol ventrikül işlevi bozuk hastada ve MI sonrasında sağkalımı artırır, yeni infarkt olasılığını azaltır. [[K7 s. 727]] Bisoprolol, karvedilol ve uzatılmış etkili metoprolol kronik kalp yetersizliğinde sağkalımı iyileştirir. [[K7 s. 727–728]]</li>
 <li><b>Ajanlar arası fark:</b> reseptör seçiciliği, intrinsik sempatomimetik (kısmi agonist) etkinlik ve membran stabilizasyonu. [[K7 s. 727]] Membran stabilizasyonu antiaritmik etki sağlar. [[K7 s. 727]] İntrinsik sempatomimetik etkili ajanları hafif–orta ventrikül disfonksiyonlu hasta daha iyi tolere eder. [[K7 s. 727]]</li>
 <li><b>β2 blokajının bedeli:</b> diyabetlide hipoglisemi belirtilerini maskeler, hipoglisemiden metabolik düzelmeyi geciktirir ve büyük potasyum yükünün işlenmesini bozar. [[K7 s. 728]]</li>
@@ -150,13 +150,13 @@ ${kl03cSekil('bhedef','Kalp hızını ayarlayın','Dinlenme hızı ve efordaki a
 
 <section class="wrap blk ders-sec" id="kl03c-kkb"><h2>Kalsiyum kanal blokerleri ve anestezik etkileşim</h2>
 <p class="intro">Kalsiyum kanal blokerleri, β-bloker kullanılamadığında ya da yetmediğinde seçilir. [[K7 s. 729]]</p>
-${kl03cSekil('kkb','Bir ajan seçin','Ajanın kalp hızı ve damar üzerindeki etkisi ile anestezi sırasında neyi güçlendirdiği vurgulanır. [[K7 s. 729–730]]')}
+${kl03cSekil('kkb','Bir ajan seçin','Solda ileti sistemi (AV düğümde bekleme), ortada arteriyol lümeni, sağda anestezide güçlenen etkiler. [[K7 s. 729–730]]','Lümen çapları ve ileti süreleri şematiktir.')}
 <p>Ard yükü azaltarak gereksinimi düşürür, koroner vazodilatasyonla sunumu artırırlar. [[K7 s. 729]] Nifedipinin sistemik basınç üzerindeki güçlü etkisi nedeniyle uzun etkili verapamil, diltiazem, amlodipin veya felodipin tercih edilir. [[K7 s. 729]] Kitabın karşılaştırma tablosu verapamil, nifedipin, diltiazem, nikardipin, nimodipin, bepridil, isradipin, felodipin ve amlodipini yol, doz, yarı ömür ve angina, hipertansiyon, serebral vazospazm ya da supraventriküler taşikardide kullanım yönünden sıralar (ör. IV verapamil 5–15 mg, IV diltiazem 0,25–0,35 mg/kg, IV nikardipin 5 mg/sa, oral nimodipin 240 mg); tablodaki dozlar aksi belirtilmedikçe üçe bölünen toplam günlük oral dozdur ve bepridilin antiaritmik özelliği de vardır. [[K7 s. 729]]</p>
 <div class="note"><b>Anestezide dikkat.</b> Bütün kalsiyum kanal blokerleri depolarizan ve nondepolarizan nöromüsküler blokerleri ve volatil ajanların dolaşım etkilerini güçlendirir. [[K7 s. 730]] <a href="#/dersler/farmakoloji/16b">Kalsiyum kanal antagonistleri →</a></div></section>
 
 <section class="wrap blk ders-sec" id="kl03c-nitrat"><h2>Nitratlar, antitrombositler, diğer tedaviler ve kombinasyon</h2>
 <p class="intro">Nitratlar duvar gerimini azaltarak gereksinimi düşürür, darlıktaki küçük genişlemeyle de akımı artırır. [[K7 s. 730]]</p>
-${kl03cSekil('nitrat','Darlıktaki yarıçapı artırın','Yarıçaptaki her artış akımda dördüncü kuvvetle büyür; ikinci panel kanın iskemik subendokarda yönelmesini gösterir. [[K7 s. 730]]','Akım ekseni görelidir; yalnız dördüncü kuvvet ilişkisi kitaptandır.')}
+${kl03cSekil('nitrat','Darlıktaki yarıçapı artırın','Yarıçaptaki her artış akımda dördüncü kuvvetle büyür; sol üstte darlık boğazı açılır, yanında kan iskemik subendokarda yönelir. [[K7 s. 730]]','Akım ekseni görelidir; yalnız dördüncü kuvvet ilişkisi kitaptandır.')}
 <p>Belirgin venodilatasyon, konjestif kalp yetersizliği eşlik ettiğinde nitratları mükemmel ilaç yapar. [[K7 s. 730]] Nitratlar hem akut iskemi tedavisinde hem sık angina ataklarının profilaksisinde kullanılır. [[K7 s. 730]]</p>
 <ul><li><b>Aspirin:</b> KAH’ta koroner olayları azaltır, risk altındaki hastada koroner ve iskemik serebral olayları önler. [[K7 s. 730]] Perkütan koroner stent sonrası genellikle başka trombosit antagonistleri de eklenir. [[K7 s. 730]] Antikoagülan ve antitrombosit ilaçları gözden geçirmek, özellikle nöraksiyel anestezi düşünülüyorsa, zorunludur. [[K7 s. 730]] <a href="#/dersler/klinik/22b">Nöraksiyel blok ve antikoagülan kılavuzları →</a></li>
 <li><b>ACE inhibitörleri:</b> konjestif kalp yetersizliği ya da sol ventrikül disfonksiyonunda sağkalımı uzatır. [[K7 s. 730]]</li>
@@ -166,7 +166,7 @@ ${kl03cSekil('nitrat','Darlıktaki yarıçapı artırın','Yarıçaptaki her art
 
 <section class="wrap blk ders-sec" id="kl03c-risk"><h2>Preoperatif risk ve kılavuz önerileri</h2>
 <p class="intro">Perioperatif sonuç hastalığın ağırlığına, ventrikül işlevine ve cerrahinin türüne bağlıdır. [[K7 s. 731]] Revaskülarizasyon yalnız ameliyat gereksiniminden bağımsız olarak endike olduğunda önerilir. [[K7 s. 731]]</p>
-${kl03cSekil('pci','Girişimi ve geçen günü seçin','Elektif kalp dışı cerrahinin bu noktada ertelenmesi mi, düşünülmesi mi gerektiği renkle okunur. [[K7 s. 733]]')}
+${kl03cSekil('pci','Girişimi ve geçen günü seçin','Üstte girişimin damar içindeki görünümü; altta elektif kalp dışı cerrahinin bu günde ertelenmesi mi, düşünülmesi mi gerektiği renkle okunur. [[K7 s. 733]]')}
 <p>En yüksek risk yaygın (üç damar ya da sol ana) KAH, yakın zamanda MI ve ventrikül disfonksiyonu olan hastadadır. [[K7 s. 731]] MI öyküsünün risk etkeni olarak önemi bölümün başında işlenir. [[K7 s. 731]] <a href="#/dersler/klinik/03a">Kardiyak risk değerlendirmesi →</a> Kronik stabil (hafif–orta) angina ile tek başına eski baypas ya da anjiyoplasti öyküsü riski belirgin artırmaz. [[K7 s. 731]]</p>
 <p>Bazı çalışmalarda sürdürülen β-bloker perioperatif mortaliteyi ve kardiyovasküler komplikasyonları azaltmış, ancak riskli hastada ameliyat öncesi yeni başlanması inme ve ölümü artırmıştır. [[K7 s. 731]] Bu nedenle riskli hastada akut β-bloker başlamak artık önerilmez. [[K7 s. 731–732]] Statin de kullanan hastada sürdürülür. [[K7 s. 732]]</p>
 <table class="tablo"><caption>ACC/AHA 2014 perioperatif tedavi önerileri [[K7 s. 732–733]]</caption>
@@ -180,7 +180,7 @@ ${kl03cSekil('pci','Girişimi ve geçen günü seçin','Elektif kalp dışı cer
 
 <section class="wrap blk ders-sec" id="kl03c-oyku"><h2>Öykü, muayene, laboratuvar ve EKG</h2>
 <p class="intro">Öyküde en önemli belirtiler göğüs ağrısı, dispne, kötü egzersiz toleransı, senkop ya da senkop öncesi durumdur; belirtiler günlük işlerle ölçülen aktivite düzeyiyle ilişkilendirilir. [[K7 s. 734]]</p>
-${kl03cSekil('ekg','Bir EKG bulgusu seçin','Seçilen bulgunun şematik izi ve neyi düşündürdüğü açılır. [[K7 s. 735]]','İzler şematiktir; QTc eşiği kitaptandır.')}
+${kl03cSekil('ekg','Bir EKG bulgusu seçin','Seçilen bulgunun 25 mm/sn kâğıttaki izi, ölçümü ve neyi düşündürdüğü açılır. [[K7 s. 735]]','İzler şematiktir; QTc eşiği kitaptandır. Kalp hızı 60/dk (RR 1 s) olduğunda QTc, QT’ye eşittir.')}
 <ul><li><b>Aktivite:</b> yürüme ya da merdiven çıkma gibi günlük işlerle tanımlanır; hareketsiz yaşayan hasta ağır KAH’a karşın görece belirtisiz olabilir, diyabetli hasta sessiz iskemiye özellikle yatkındır. [[K7 s. 734]] Kolay yorulma ya da nefes darlığı ventrikül işlevinin bozulduğunu düşündürür. [[K7 s. 734]]</li>
 <li><b>Eski MI ya da kararsız angina:</b> zamanı ve aritmi, ileti bozukluğu ya da kalp yetersizliğiyle seyredip seyretmediği sorulur. [[K7 s. 734–735]] Aritmi ve ileti bozukluğu eski infarktlı ve ventrikül işlevi kötü hastada daha sıktır, ikinci grupta çoğu kez ICD bulunur. [[K7 s. 735]]</li>
 <li><b>Muayene ve laboratuvar:</b> değerlendirme hipertansif hastadakine benzer. [[K7 s. 735]] Yakın zamanda kararsız angina öyküsüyle acil girişime alınan hastada kardiyak enzimler bakılır; normal troponin, CK-MB ve LDH-1 MI’yi dışlamada yararlıdır. [[K7 s. 735]] BNP ya da prohormonu ventrikül disfonksiyonunu belirlemede ve perioperatif risk taramasında işe yarar. [[K7 s. 735]]</li>
@@ -191,7 +191,7 @@ ${kl03cSekil('ekg','Bir EKG bulgusu seçin','Seçilen bulgunun şematik izi ve n
 
 <section class="wrap blk ders-sec" id="kl03c-test"><h2>Özel testler: kime hangisi?</h2>
 <p class="intro">Test seçimi hastanın egzersiz yapıp yapamamasına ve bazal EKG’nin yorumlanabilmesine göre dallanır. [[K7 s. 736–737]]</p>
-${kl03cSekil('test','Karar ağacında ilerleyin','Her yanıtla bir dal açılır ve uygun testin sayıları gösterilir. [[K7 s. 736–738]]')}
+${kl03cSekil('test','Kime hangi test, test ne gösterir?','Bir yol seçin: solda karar akışının dalı yanar, sağda testin gösterdiği bulgu ve sayıları çizilir. [[K7 s. 736–738]]','Görüntüler şematiktir; sayılar kitaptandır.')}
 <ul><li><b>Holter:</b> sessiz iskemi KAH’ta sık bulunur; preoperatif Holter’da sık iskemi intraoperatif ve postoperatif iskemiyle iyi ilişkilidir. [[K7 s. 736]]</li>
 <li><b>Egzersiz EKG:</b> bazal ST anormalliği varsa ya da yorgunluk, dispne veya ilaç nedeniyle kalp hızı öngörülen maksimumun %85’ini aşamıyorsa görüntülemesiz değeri sınırlıdır. [[K7 s. 736]] Sirkumfleks hastalığı standart EKG’de kaçabilir; normal test KAH’ı dışlamaz ama ağır hastalığı olası kılmaz. [[K7 s. 736]] ST çökmesinin derecesi, biçimi, başlama ve düzelme zamanı önemlidir; düşük eforda iskemi perioperatif ve uzun dönem olay riskini belirgin artırır. [[K7 s. 736]] Kan basıncı değişikliği ve aritmi de anlamlıdır; eforla gelen ventriküler ektopi sıklıkla ventrikül disfonksiyonlu ağır KAH’ı gösterir. [[K7 s. 736]] Risk iskemiye açık miyokardın genişliğiyle ilişkili göründüğünden test sıklıkla perfüzyon ya da eko ile birleştirilir, ama ayaktan hastada tek başına egzersiz EKG’si fonksiyonel kapasiteyi ve iskemiyi gösterdiği için yararlıdır. [[K7 s. 736]]</li>
 <li><b>Perfüzyon sintigrafisi:</b> talyum-201 ya da teknesyum-99m ile yapılır; örnekler periferik damar hastalığı ve sol dal bloğudur. [[K7 s. 737]] Egzersiz yapamayana dipiridamol ya da adenozin verilerek egzersize benzer hiperemi oluşturulur. [[K7 s. 737]] İki ya da üç damar hastalığını en iyi gösterir; iskemi ile skarı yerleştirir, ölçer ve ayırır: yeniden dağılım evresinde dolan defekt eski infarkt değil iskemidir. [[K7 s. 737]] MR, PET ve BT koroner anatomiyi ve miyokart canlılığını belirlemede giderek daha çok kullanılır. [[K7 s. 737]]</li>
@@ -201,7 +201,7 @@ ${kl03cSekil('test','Karar ağacında ilerleyin','Her yanıtla bir dal açılır
 
 <section class="wrap blk ders-sec" id="kl03c-premed"><h2>Premedikasyon ve ilaçların sürdürülmesi</h2>
 <p class="intro">Premedikasyon korku, kaygı ve ağrıyı giderip sempatik aktivasyonu azaltmalı, ama solunumu ve kan basıncını baskılamamalıdır. [[K7 s. 738]]</p>
-${kl03cSekil('devam','Bir ilaca dokunun','Ameliyat sabahı sürdür, başlama ya da dikkat kararı ve gerekçesi görünür. [[K7 s. 738]]')}
+${kl03cSekil('devam','Bir ilaç ya da durum seçin','İlaç etkisi ve iskemi/sempatik yük önceki günden ameliyat sonrasına izlenir. [[K7 s. 738]]','Eğriler şematiktir.')}
 <p>Sempatik aktivasyon miyokardın oksijen sunumu–gereksinimi dengesini bozar. [[K7 s. 738]] Aşırı premedikasyon da hipoksemi, respiratuvar asidoz ya da hipotansiyona yol açabileceği için aynı derecede zararlıdır. [[K7 s. 738]] Preoperatif ilaçlar genellikle ameliyat saatine kadar sürdürülür; antianginal ilaçların, özellikle β-blokerlerin, ani kesilmesi iskemi epizotlarında ani rebound artış başlatabilir. [[K7 s. 738]] Perioperatif dönemde transdermal nitrogliserin emilimi düzensiz olabilir. [[K7 s. 738]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl03c-p1"><h2>Part I · Çoklu doğru–yanlış</h2>
