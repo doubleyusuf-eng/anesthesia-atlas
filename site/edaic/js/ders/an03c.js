@@ -1,8 +1,6 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const middle = {a:'middle'};
-  const secim = (ad, names) => ({id:'secim', ad, liste:names.map(ad => ({d:ad, ad}))});
   const nokta = (x,y,ad,metin) => ({x,y,ad,metin});
 
   VIZ.an03c_konus = el => SEKIL.cizim(el, {
@@ -46,25 +44,39 @@
     ]}]
   });
 
-  VIZ.an03c_akis = el => SEKIL.adim(el,{
-    baslik:'BOS çıkışı ve geri emilimi',vb:[640,245],vbDar:[360,245],oto:false,
-    adimlar:[
-      {ad:'Çıkışlar',metin:'Magendie orta hatta, Luschka açıklıkları iki yandadır. [[K5 s. 136]]'},
-      {ad:'Sisternalar',metin:'Orta açıklık serebellomedüller, lateral açıklıklar pontin sisterna düzeyinde subaraknoid aralığa açılır. [[K5 s. 136]]'},
-      {ad:'Emilim',metin:'BOS basıncı venöz basıncı aştığında villuslardan pasif emilim olur. [[K5 s. 136]]'}
-    ],
-    ortak:(S,i)=>{
-      const w=S.w, x=w/2;
-      let svg=S.kutu(x-95,4,190,32,{yazi:'Dördüncü ventrikül'});
-      ['Magendie','Luschka'].forEach((ad,j)=>{
-        const cx=w*(j?0.75:0.25);
-        svg+=S.ok([[x,36],[cx,55]],{renk:'accent'});
-        svg+=S.kutu(cx-w*.23,55,w*.46,37,{yazi:ad,dolgu:i===0?'accent-soft':'paper'});
-        svg+=S.ok([[cx,92],[cx,111]]);
-        svg+=S.kutu(cx-w*.24,112,w*.48,50,{yazi:j?['Pontin','sisterna']:['Serebellomedüller','sisterna'],dolgu:i===1?'accent-soft':'paper',yc:'k'});
-        svg+=S.ok([[cx,162],[x,190]]);
+  VIZ.an03c_akis = el => SEKIL.sahne(el, {
+    baslik:'Araknoid villusta basınç farkı ve BOS emilimi',
+    vb:[640,330], vbDar:[360,390], hareket:true,
+    secenek:{id:'basinc', ad:'BOS ve venöz sinüs basınçları', liste:[
+      {d:'yuksek',ad:'BOS basıncı daha yüksek'}, {d:'esit',ad:'Basınçlar eşit'}
+    ]},
+    metin:p => p.basinc === 'yuksek'
+      ? 'BOS basıncı venöz basıncı aştığında sıvı, villustan venöz sinüse geçer. Kraniyal villuslar BOS’un yaklaşık beşte dördünü geri emer. [[K5 s. 136]]'
+      : 'Basınçlar eşitlendiğinde villustan sinüse pasif emilimi sağlayan basınç farkı ortadan kalkar. [[K5 s. 136]]',
+    ciz:(S,t,p) => {
+      const x = S.dar ? 25 : 12;
+      const etiketler = ['Venöz sinüs','Araknoid villus','Subaraknoid aralık'];
+      const hedefler = [ [271,77], [197,147], [57,289] ];
+      const yol = [ [83,291], [121,274], [145,244], [149,213], [151,180],
+        [166,145], [187,116], [215,94], [229,75], [246,62] ];
+      const akim = p.basinc === 'yuksek';
+      let svg = `<g transform="translate(${x} 6)"><image href="img/anatomi/03c-bos-akisi.webp" width="310" height="314"/>`;
+      if (akim) {
+        svg += S.ok(yol,{renk:'basic',w:2.6}) + S.akis(yol,t,{renk:'basic',n:5,r:4.6,hiz:0.14});
+      }
+      hedefler.forEach(([cx,cy],i) => {
+        if (!S.dar) {
+          svg += S.cizgi([ [cx,cy], [297,cy], [322,cy] ],{renk:'muted',w:1.4});
+          svg += S.t(334,cy+5,etiketler[i],{c:'b'});
+        }
+        svg += S.rozet(cx,cy,String(i+1),{w:24,dolgu:'paper',renk:'ink'});
       });
-      return svg+S.kutu(x-140,191,280,46,{yazi:['Subaraknoid aralıktan','villuslara ve lenf yollarına'],dolgu:i===2?'accent-soft':'paper'});
+      svg += '</g>';
+      if (S.dar) {
+        svg += S.t(10,343,'1  Venöz sinüs',{c:'k b'}) + S.t(162,343,'2  Araknoid villus',{c:'k b'})
+          + S.t(10,373,'3  Subaraknoid aralık',{c:'k b'});
+      }
+      return svg;
     }
   });
 
@@ -113,17 +125,24 @@
       ]}
     ]
   });
-  const bulgular={
-    'Hareket':['Paralizi','Motor işlev korunur','Sol lateral piramidal yolun kesilmesi lezyonun altında solda paralizi yapar. [[K5 s. 146]]'],
-    'Pozisyon':['Pozisyon kaybı','Pozisyon korunur','Sol arka kolon kesildiğinde sol ekstremitede hareket ve pozisyon duyusu ile dokunsal ayırt etme kaybolur. [[K5 s. 146]]'],
-    'Ağrı ve sıcaklık':['Duyu korunur','Duyu kaybı','Sol spinotalamik yol sağdan gelen ve daha önce çaprazlaşmış lifleri taşır. [[K5 s. 146]]']
-  };
-  VIZ.an03c_lezyon = el => SEKIL.sahne(el,{
-    baslik:'Sol hemiseksiyonda lezyon altındaki bulgular',vb:[640,145],vbDar:[360,145],secenek:secim('İşlev',Object.keys(bulgular)),
-    metin:p=>bulgular[p.secim][2],ciz:(S,t,p)=>{
-      const w=S.w,v=bulgular[p.secim],agri=p.secim==='Ağrı ve sıcaklık';
-      return S.t(w/2,22,'Sol hemiseksiyon · lezyonun altı',middle)+
-        [0,1].map(j=>S.t(w*(.25+.5*j),58,j?'Sağ':'Sol',middle)+S.kutu(w*(.02+.5*j),70,w*.46,52,{yazi:v[j],yc:'k',dolgu:j===Number(agri)?'crit-soft':'paper'})).join('');
-    }
+  const lezyonLevhasi = {resim:'img/anatomi/03c-lezyon.webp',en:1024,boy:683};
+  const solBacak = [709,412], sagBacak = [871,412];
+  VIZ.an03c_lezyon = el => SEKIL.cizim(el, {
+    baslik:'Sol omurilik hemiseksiyonu ve lezyon altındaki kayıp',
+    giris:'Pembe alan sol hemiseksiyonu gösterir. İlk nokta kesilen yolu, ikinci nokta arkadan bakılan ekstremitede işlev kaybının tarafını gösterir. [[K5 s. 140–141]] [[K5 s. 146]]',
+    gorunumler:[
+      {...lezyonLevhasi, ad:'Hareket', noktalar:[
+        nokta(121,222,'Sol lateral piramidal yol','Motor lifler medullada çapraz yaptıktan sonra omurilikte iner. [[K5 s. 140]]'),
+        nokta(...solBacak,'Solda paralizi','Sol piramidal yolun kesilmesi lezyonun altında sol ekstremitede paraliziye yol açar. [[K5 s. 146]]')
+      ]},
+      {...lezyonLevhasi, ad:'Pozisyon', noktalar:[
+        nokta(271,181,'Sol arka kolon','Pozisyon bilgisini taşıyan lifler omurilikte aynı tarafta yükselir. [[K5 s. 141]]'),
+        nokta(...solBacak,'Solda pozisyon duyusu kaybı','Paralize ekstremitede pozisyon ve hareket duyusuyla dokunsal ayırt etme kaybolur. [[K5 s. 146]]')
+      ]},
+      {...lezyonLevhasi, ad:'Ağrı ve sıcaklık', noktalar:[
+        nokta(70,394,'Sol lateral spinotalamik yol','Sağdan gelen ağrı ve sıcaklık lifleri omurilikte çapraz yaparak sol tarafta yükselir. [[K5 s. 141]]'),
+        nokta(...sagBacak,'Sağda ağrı ve sıcaklık kaybı','Ağrı ve sıcaklık duyusu lezyonun karşı tarafındaki, motor işlevi korunmuş ekstremitede kaybolur. [[K5 s. 146]]')
+      ]}
+    ]
   });
 })();

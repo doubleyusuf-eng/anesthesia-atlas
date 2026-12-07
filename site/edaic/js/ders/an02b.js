@@ -1,8 +1,6 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const secenek = (ad, adlar) => ({ ad, id: 'secim', liste: adlar.map(ad => ({ ad, d: ad })) });
-
   VIZ.an02b_bolunme = el => SEKIL.cizim(el, {
     baslik: 'Gelişen kalpte bölünme', giris: 'Ortak atriyoventriküler açıklığı, atriyumu ve çıkış yolunu ayrı kesitlerde inceleyin. [[K5 s. 92–93]]',
     gorunumler: [
@@ -34,62 +32,81 @@
         noktalar: [
           { x: 225, y: 140, ad: 'Sağ vagus', metin: 'Larinkse giden rekürren dal vagustan ayrılır. [[K5 s. 94]]' },
           { x: 141, y: 258, ad: 'Sağ subklavyen arter', metin: 'Beşinci ark ile distal altıncı ark gerileyince sağdaki dönüşü dördüncü arkın türevi olan subklavyen arter belirler. [[K5 s. 94]]' },
-          { x: 240, y: 323, ad: 'Sağ rekürren sinir', metin: 'Dal subklavyen arterin altından döner ve larinkse doğru yükselir. [[K5 s. 94]]' },
+          { x: 240, y: 323, ad: 'Sağ rekürren sinir', metin: 'Sağda sinir, dördüncü arkın türevi olan sağ subklavyen arterin etrafında kıvrılır. [[K5 s. 94]]' },
         ] },
       { ad: 'Sol', resim: 'img/anatomi/02b-rekurren.webp', en: 1024, boy: 512, kirp: [500, 0, 524, 510],
         noktalar: [
           { x: 836, y: 83, ad: 'Sol vagus', metin: 'Sol rekürren laringeal sinir vagusun bir dalıdır. [[K5 s. 94]]' },
           { x: 661, y: 210, ad: 'Aort arkı', metin: 'Aort arkı, kendisinden çok daha küçük olan ligamentum arteriozumun üzerinden geçer. [[K5 s. 94–95]]' },
           { x: 766, y: 303, ad: 'Ligamentum arteriozum', metin: 'Pulmoner trunkusla bağlantılı kalan sol altıncı ark dorsal aortla bağlantısını korur: fetüste duktus arteriozusu, erişkinde bu bağı oluşturur. [[K5 s. 94–95]]' },
-          { x: 808, y: 294, ad: 'Sol rekürren sinir', metin: 'Sinir arkın altında bağı dolanarak larinkse döner. [[K5 s. 94–95]]' },
+          { x: 808, y: 294, ad: 'Sol rekürren sinir', metin: 'Solda sinir, ligamentum arteriozumun çevresinde bir halka oluşturmayı sürdürür. [[K5 s. 94–95]]' },
         ] },
     ],
   });
 
-  // Her basamakta seçilen akım yukarıdan aşağıya okunur.
-  const yollar = [
-    ['Plasentadan', ['Umbilikal ven', 'Duktus venozus', 'Vena kava inferior', 'Sağ atriyum'], 'Duktus venozus, plasentadan gelen kanın büyük kısmını karaciğeri atlayarak kalbe taşır. [[K5 s. 95]]'],
-    ['Beyin ve kalp', ['Foramen ovale', 'Sol atriyum → sol ventrikül', 'Çıkan aort', 'Beyin ve kalp'], 'Alt kavadan gelen kanın yöneldiği bu yolda vertebral, karotis ve koroner arterler görece iyi oksijenlenmiş kan alır. [[K5 s. 95–96]]'],
-    ['Alt gövde', ['Üst kava → sağ atriyum', 'Triküspit → sağ ventrikül', ['Pulmoner trunkus', '→ Duktus arteriozus'], 'İnen aort'], 'Alt gövdeyi besleyen akımın plasentaya dönüşü internal iliak arterlerden ayrılan umbilikal arterlerle olur. [[K5 s. 96]]'],
-    ['İlk soluk', ['Akciğerler genişler', 'Pulmoner direnç düşer', 'Sol atriyum basıncı yükselir', 'Septumlar karşı karşıya gelir'], 'Sağ atriyum basıncındaki azalma ve sol atriyum basıncındaki artış, foramen ovalenin kapakçığını kapatır. [[K5 s. 96]]'],
-    ['Duktus', ['Oksijen gerilimi artar', 'Duktus kası kasılır', 'İşlevsel kapanma', '2–3 ayda obliterasyon'], 'Duktus arteriozusun ilk kapanması kasılmayla gerçekleşir, anatomik kapanma daha sonra tamamlanır. [[K5 s. 96]]'],
-  ];
-  function zincir(S, adlar) {
-    const x = S.w / 2, w = Math.min(368, S.w - 20);
-    return adlar.map((ad, i) => {
-      const y = 10 + 65*i;
-      return (i ? S.ok([[x,y-22],[x,y-3]], { renk: 'accent' }) : '')
-        + S.kutu(x-w/2, y, w, 42, { yazi: ad, dolgu: i === adlar.length-1 ? 'accent-soft' : 'paper' });
-    }).join('');
+  // İki yerel kesit aynı evreyi gösterir. Lümenler açıkken akım yolu süreklidir.
+  const evreMetni = {
+    fetal: 'Alt kavadan gelen kan sağ atriyumdan foramen ovale yoluyla sola geçer. [[K5 s. 95]] Pulmoner trunkustaki kanın çoğu duktus arteriozus üzerinden inen aorta yönelir. [[K5 s. 96]]',
+    kapali: 'Akciğerler genişlediğinde sağ atriyum basıncı düşer, sol atriyum basıncı yükselir. Yapraklar birbirine yaslanır. [[K5 s. 96]] Oksijen geriliminin artmasıyla duktus kasılır ve akım kesilir. Anatomik kapanma 2–3 ayda tamamlanır. [[K5 s. 96]]',
+  };
+
+  function atriyum(S, t, acik) {
+    const doku = S.renk('clin-soft'), kenar = S.renk('clin');
+    const yaprak = acik ? 'Q154 109 190 76 Q192 117 164 151' : 'Q154 111 155 76 Q143 110 164 151';
+    const yol = [ [57,158], [83,145], [112,139], [136,132], [150,124], [156,107], [167,88], [179,68], [218,63] ];
+    return S.t(150, 17, 'Foramen ovale', {a:'middle', c:'b'})
+      + `<path d="M24 115 C18 69 47 39 91 37 Q124 35 145 44 Q192 22 231 41 C277 62 283 107 271 145 Q256 179 210 182 Q178 182 152 161 Q111 185 70 177 Q31 170 24 115Z" fill="${doku}" stroke="${kenar}" stroke-width="2"/>
+        <path d="M35 111 C30 74 58 49 95 48 Q120 47 135 52 Q132 90 135 117 Q139 130 146 116 Q158 86 155 53 C207 25 269 59 263 112 Q266 163 220 171 Q182 178 164 151 ${yaprak} Q153 165 146 150 C110 181 47 173 35 127Z" fill="${S.renk('paper')}" stroke="${kenar}" stroke-width="1.5"/>`
+      + (acik ? S.ok(yol, {renk:'basic'}) + S.akis(yol,t,{renk:'basic',n:4,hiz:0.17,r:3.5}) : '')
+      + S.t(83,92,'Sağ atriyum',{a:'middle',c:'k'})
+      + S.t(221,134,'Sol atriyum',{a:'middle',c:'k'})
+      + S.t(150,210,acik ? 'Kapakçık açık' : 'Yapraklar temas eder',{a:'middle',c:'b k'});
   }
-  VIZ.an02b_fetus = el => SEKIL.adim(el, {
-    baslik: 'Fetal akım ve doğumda geçiş', vb: [640, 260], vbDar: [380, 260], oto: false,
-    adimlar: yollar.map(([ad, yol, metin]) => ({ ad, metin, ciz: S => zincir(S, yol) })),
+
+  function arterler(S, t, acik) {
+    // Duktus pulmoner bifurkasyonu aort istmusuna bağlar.
+    const boru = (d, kalinlik, renk) =>
+      `<path d="${d}" fill="none" stroke="${S.renk(renk)}" stroke-width="${kalinlik}"/>`;
+    const pulmoner = 'M91 168 Q104 132 102 104 Q99 79 67 56';
+    const aort = 'M176 47 Q227 48 230 91 L232 168';
+    const kanal = 'M102 108 C139 115 185 99 229 85';
+    const yol = [ [94,162], [100,140], [103,112], [122,109], [149,107], [179,100], [205,93], [227,88], [230,105], [232,161] ];
+    const akciger = [ [93,161], [100,138], [102,111], [99,94], [90,77], [69,57] ];
+    return S.t(150,17,'Duktus arteriozus',{a:'middle',c:'b'})
+      + boru(kanal,acik ? 24 : 16,'clin')
+      + boru(pulmoner,34,'basic') + boru(aort,41,'clin')
+      + boru(pulmoner,24,'paper') + boru(aort,30,'paper')
+      + (acik ? boru(kanal,15,'paper') : '')
+      + S.ok(acik ? yol : akciger,{renk:'basic'})
+      + S.akis(acik ? yol : akciger,t,{renk:'basic',n:5,hiz:0.15,r:3.5})
+      + S.t(56,42,'Akciğere',{a:'middle',c:'k'})
+      + S.t(78,189,'Pulmoner trunkus',{a:'middle',c:'k'})
+      + S.t(235,189,'İnen aort',{a:'middle',c:'k'})
+      + S.t(150,210,acik ? 'Duktus açık' : 'Duktus kasılır',{a:'middle',c:'b k'});
+  }
+
+  VIZ.an02b_fetus = el => SEKIL.sahne(el, {
+    baslik: 'Foramen ovale ve duktus arteriozusta akım', vb: [640,232], vbDar: [320,458],
+    hareket: true,
+    secenek: {id:'evre', ad:'Dolaşım', liste:[{d:'fetal',ad:'Fetüste'},{d:'kapali',ad:'Doğum sonrası'}]},
+    metin: p => evreMetni[p.evre],
+    ciz: (S,t,p) => {
+      const acik = p.evre === 'fetal';
+      return `<g transform="translate(10 7)">${atriyum(S,t,acik)}</g>
+        <g transform="translate(${S.dar ? '10 236' : '330 7'})">${arterler(S,t,acik)}</g>`;
+    },
   });
 
-  const defektler = {
-    'Fallot': [['Spiral septumun yer değiştirmesi', ['Dar pulmoner çıkış', 've ata binen aort'], ['Ventriküler septal defekt', 've sağ ventrikül hipertrofisi'], 'Sağdan sola geçiş ve siyanoz'],
-      'Sağ ventriküldeki desatüre kan defektten sol ventriküle, ayrıca doğrudan aorta geçer. [[K5 s. 97]]'],
-    'ASD': [['Atriyal septum', 'Sekundum: yukarıdaki açıklık', 'Primum: AV sınıra yakın açıklık'],
-      'Primum defektine membranöz ventriküler septum defekti de eşlik edebilir. [[K5 s. 96]]'],
-    'VSD': [['Ventriküler septum', 'Çok geniş açıklık', 'Ortak ventrikül boşluğu', 'Üç odacıklı kalp'],
-      'Ventriküllerin tek boşluk gibi birleşmesi çok geniş defektte görülebilir. [[K5 s. 96]]'],
-    'PDA': [['Aort ve pulmoner trunkus', 'Arada açık kalan duktus', 'Sol kalpte ilerleyici hipertrofi', 'Eşlik eden pulmoner hipertansiyon'],
-      'Patent duktus düzeltilmezse sol kalp hipertrofisi ve pulmoner hipertansiyon gelişir. [[K5 s. 97]]'],
-  };
-  VIZ.an02b_fallot = el => SEKIL.sahne(el, {
-    baslik: 'Doğumsal defektlerin karşılaştırılması', vb: [640, 260], vbDar: [380, 260],
-    secenek: secenek('Defekt', Object.keys(defektler)),
-    metin: p => defektler[p.secim][1],
-    ciz: (S, t, p) => {
-      if (p.secim === 'ASD' || p.secim === 'PDA') {
-        const w = S.w - 22;
-        const etiketler = defektler[p.secim][0];
-        return etiketler.map((ad, i) => S.kutu(11, 12+i*62, w, 46,
-          { yazi: ad, dolgu: i ? 'paper' : 'accent-soft' })).join('');
-      }
-      return zincir(S, defektler[p.secim][0]);
-    },
+  VIZ.an02b_fallot = el => SEKIL.cizim(el, {
+    baslik: 'Fallot tetralojisinde ventrikül çıkışları',
+    giris: 'Septumun üst kenarını bulun. Açıklığın ve aort kökünün iki ventrikülle ilişkisini inceleyin. [[K5 s. 97]]',
+    gorunumler: [{ad:'Önden açılmış ventriküller', resim:'img/anatomi/02b-fallot.webp', en:1024, boy:936,
+      noktalar: [
+        {x:333,y:238,ad:'Dar pulmoner çıkış',metin:'Spiral septum trunkusu eşit olmayan böler ve pulmoner trunkus daralır. [[K5 s. 97]]'},
+        {x:532,y:210,ad:'Ata binen aort',metin:'Geniş aort kökü septumun iki yanına açılır. Sağ ventriküldeki desatüre kan doğrudan aorta geçebilir. [[K5 s. 97]]'},
+        {x:485,y:389,ad:'Ventriküler septal defekt',metin:'Yer değiştiren septum interventriküler septumu kapatamaz. Sağ ventrikülden gelen desatüre kan bu defektten sol ventriküle geçer. [[K5 s. 97]]'},
+        {x:81,y:524,ad:'Sağ ventrikül hipertrofisi',metin:'Dar pulmoner çıkışa karşı çalışan sağ ventrikülün kas duvarı kalınlaşır. [[K5 s. 97]]'},
+      ]}],
   });
 
   VIZ.an02b_kilif = el => SEKIL.cizim(el, {
@@ -130,8 +147,8 @@
       { ad: 'Kateter ucu', resim: 'img/anatomi/02b-kaval-uc.webp', en: 1024, boy: 683, kirp: [398, 25, 280, 465],
         noktalar: [
           { x: 441, y: 155, ad: 'Superior vena kava', metin: 'Juguler ve subklavyen yollardan ilerletilen santral kateterin hedef damarı superior vena kavadır. [[K5 s. 103]]' },
-          { x: 467, y: 281, ad: 'Kateter ucu', metin: 'Uç, kavanın sağ atriyuma giriş düzeyinde ve damarın içinde kalır. [[K5 s. 103]]' },
-          { x: 530, y: 395, ad: 'Sağ atriyum', metin: 'Kavanın açıldığı sağ atriyum, resimde kateter ucunun aşağısındadır. [[K5 s. 103]]' },
+          { x: 467, y: 281, ad: 'Kateter ucu', metin: 'Uç vena kava superior içinde, sağ atriyuma girdiği noktada durur. [[K5 s. 103]]' },
+          { x: 530, y: 395, ad: 'Sağ atriyum', metin: 'Kateter ucu, vena kava superiorun sağ atriyuma girdiği noktada kava içinde yerleştirilmelidir. [[K5 s. 103]]' },
         ] },
     ],
   });

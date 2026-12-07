@@ -81,7 +81,7 @@ SAYFALAR['dersler/anatomi/02b'] = {
 <section class="wrap blk ders-sec" id="an02b-fetus">
   <h2>Plasentadan beyne ve yeniden plasentaya</h2>
   <p class="intro">Alt ve üst vena kavadan gelen kan sağ atriyuma girer, ancak kaval akımların yönü farklı olduğundan karışım sınırlı kalır. [[K5 s. 95]]</p>
-  <div class="viz"><div class="viz-head"><h3>Bir kan akımını seçip çıkışını izleyin</h3></div><div data-viz="an02b_fetus"></div><p class="viz-cap" aria-live="polite"></p></div>
+  <div class="viz"><div class="viz-head"><h3>Fetüste ve doğum sonrasında iki şantı karşılaştırın</h3></div><div data-viz="an02b_fetus"></div><p class="viz-cap" aria-live="polite"></p></div>
   <div class="cols"><div class="card"><h3>Kalbe ve beyne giden yol</h3><p>Plasentadan umbilikal venle gelen oksijenlenmiş kanın çoğu duktus venozus yoluyla karaciğeri atlayarak vena kava inferiora ulaşır. [[K5 s. 95]] Kava ağzındaki kapak bu akımı foramen ovaleye yöneltir. [[K5 s. 95]] Sol atriyumda akciğerlerden dönen az miktarda, oksijeni düşük kan da bu akıma katılır. [[K5 s. 95–96]]</p><p>Sol ventrikülden çıkan aorta geçen kan vertebral ve karotis arterleriyle beyne, koronerlerle kalbe ulaşır. [[K5 s. 96]]</p></div>
   <div class="card"><h3>Alt gövdeye giden yol</h3><p>Superior vena kavanın oksijeni az kanı triküspit kapaktan sağ ventriküle yönelir. [[K5 s. 95]] Fetal akciğerler henüz işlev görmediğinden pulmoner trunkustaki kanın çoğu duktus arteriozustan inen aorta geçer. [[K5 s. 96]]</p><p>Bu kan karın organlarını ve alt ekstremiteleri besler, internal iliak arterlerin dalları olan umbilikal arterlerle yeniden oksijenlenmek üzere plasentaya döner. [[K5 s. 96]]</p></div></div>
   <h3>İlk solukla hangi basınçlar değişir?</h3>
@@ -92,7 +92,6 @@ SAYFALAR['dersler/anatomi/02b'] = {
 <section class="wrap blk ders-sec" id="an02b-anomali">
   <h2>Doğumsal anomalilerde açıklığın ve darlığın yeri</h2>
   <p class="intro">Kalp ve büyük arterlerin gelişimindeki bozukluklar tek bir yapıyı etkileyebilir veya birlikte görülebilir. [[K5 s. 96]]</p>
-  <div class="viz"><div class="viz-head"><h3>Defekti seçin ve etkilenen yapıları izleyin</h3></div><div data-viz="an02b_fallot"></div><p class="viz-cap" aria-live="polite"></p></div>
   <p><b>Yerleşim.</b> Dekstropozisyonda kalp ve kalpten çıkan damarlar olağan düzenin ayna görüntüsüdür. [[K5 s. 96]] Karın organlarının tümü de ters yerleşimli olabilir (situs inversus). [[K5 s. 96]]</p>
   <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Defekt</th><th>Ayırt ettiren bulgu</th></tr></thead><tbody>
   <tr><th>Kalıcı açık foramen ovale</th><td>Kişilerin yaklaşık %10’unda görülür ve septal defektler arasında sayılır. [[K5 s. 96]]</td></tr>
@@ -102,6 +101,7 @@ SAYFALAR['dersler/anatomi/02b'] = {
   <tr><th>Pulmoner stenoz</th><td>Darlık pulmoner trunkusta, kapakta veya sağ ventrikül infundibulumunda olabilir. [[K5 s. 96]] Hipertrofik sağ ventrikülde basınç yeterince yükselirse eşlik eden septal defektten sola kan geçer ve çocuk doğumda siyanotik olabilir. [[K5 s. 96–97]]</td></tr>
   <tr><th>Patent duktus arteriozus</th><td>Sol rekürren laringeal sinir açık duktusun yakınından geçer. [[K5 s. 98]] Görece sık görülen bu defekt düzeltilmezse sol kalpte ilerleyici hipertrofi ve pulmoner hipertansiyon gelişir. [[K5 s. 97]]</td></tr>
   </tbody></table></div>
+  <div class="viz"><div class="viz-head"><h3>Fallot tetralojisinin dört bulgusunu kesitte bulun</h3></div><div data-viz="an02b_fallot"></div><p class="viz-cap" aria-live="polite"></p></div>
   <p>Fallot tetralojisi, K5’te siyanoz yapan doğumsal anomalilerin en sık birlikteliği olarak verilir. [[K5 s. 97]] Spiral septum çıkışı eşitsiz böler, dar pulmoner trunkusun yanında geniş aort iki ventrikül üzerine biner. [[K5 s. 97]] Yer değiştiren septum ventriküler açıklığı kapatamaz, pulmoner darlık da sağ ventrikül hipertrofisine yol açar. [[K5 s. 97]]</p>
   <h3>Koarktasyonda alt gövde kanı nereden alır?</h3>
   <p>Koarktasyonun duktusu kapatan süreçteki bir bozuklukla ilişkili olduğu düşünülür. [[K5 s. 97]] Yaygın darlık sol subklavyen arterden genişçe açık duktusa kadar uzanabilir ve alt gövdeyi duktus besler. [[K5 s. 97]] Bu bebeklerde sıklıkla başka defektler bulunur ve erken ölüm sık görülür. [[K5 s. 97]]</p>

@@ -1,3 +1,12 @@
 .an01c-iliskiler li + li {
   margin-top: 0.65em;
 }
+
+/* Açık renkli tel ve fasetler koyu lümen üzerinde iki temada da seçilir. */
+.an01c-duvar { fill: color-mix(in srgb, var(--crit) 34%, linen); stroke: var(--crit); }
+.an01c-kas { fill: color-mix(in srgb, var(--crit) 54%, linen); }
+.an01c-tel { fill: ivory; stroke: rosybrown; stroke-width: 1.3; }
+.an01c-kikirdak { fill: lightsteelblue; stroke: slategray; stroke-width: 1.3; }
+.an01c-faset { fill: aliceblue; opacity: .65; }
+.an01c-lumen { fill: color-mix(in srgb, maroon 25%, black); }
+.an01c-lif { fill: none; stroke: linen; opacity: .45; stroke-width: 1.2; }

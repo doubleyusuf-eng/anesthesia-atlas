@@ -88,7 +88,7 @@ VERI.sorular['an01b-3'] = {
 
 <section class="wrap blk ders-sec" id="an01b-yutma"><h2>Yutma sırasında bolus hangi yolu izler?</h2>
 <p class="intro">Yutma istemli başlar, farinksin uyarılmasıyla refleks olarak sürer. [[K5 s. 21]]</p>
-<div class="viz"><div class="viz-head"><h3>Bolusu ağızdan kardiyaya izleyin</h3></div><div data-viz="an01b_yutma"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Bolusu ağızdan özofagusa izleyin</h3></div><div data-viz="an01b_yutma"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Yutma hem besini taşır hem solunum yolunda toz ve bakteri taşıyan mukusu temizler. [[K5 s. 21]] Medulladaki yutma merkezi vagus çekirdeğiyle solunum merkezlerinin yakınındadır ve refleksleri eşgüdümler. [[K5 s. 21]] Farengeal duyu anesteziyle ortadan kalktığında normal yutma gerçekleşemez. [[K5 s. 21]]</p>
 <p>Besinin farinkse ulaşması için önce çiğnenmesi ve tükürükle kayganlaşması gerekir. [[K5 s. 21]] Kuru boğazla hap yutmanın güçlüğü, kayganlaşmanın önemini gösterir. [[K5 s. 21]] Ağız tabanı kasları dili desteklerken dil damağa bastırır ve bolusu arkaya, orofarengeal istmustan geçirir. [[K5 s. 21]]</p>
 <h3>Geri kaçışı önleyen üç kapanma</h3>

@@ -7,3 +7,7 @@
   padding-block: .35rem;
   text-underline-offset: .2em;
 }
+
+[data-viz^="an04b_"] .sk-cz-p text {
+  fill: var(--on-accent);
+}

@@ -6,7 +6,7 @@
     giris: 'Frenulumu bulun, ardından yanındaki kanal ağzından kıvrımı arkaya doğru izleyin. [[K5 s. 3–4]]',
     gorunumler: [{ ad: 'Önden', resim: 'img/anatomi/01a-taban.webp', en: 1024, boy: 683, noktalar: [
       nokta(510, 326, 'Dil frenulumu', 'Dilin alt yüzünü mandibulaya yönelen ağız tabanı mukozasına bağlayan orta hat kıvrımıdır. [[K5 s. 3–4]]'),
-      nokta(461, 452, 'Submandibular kanal ağzı', 'Wharton kanalları frenulumun iki yanında, sublingual kıvrımların ucuna açılır. [[K5 s. 3–4]]'),
+      nokta(474, 452, 'Submandibular kanal ağzı', 'Wharton kanalları frenulumun iki yanında, sublingual kıvrımların ucuna açılır. [[K5 s. 3–4]]'),
       nokta(706, 406, 'Sublingual kıvrım', 'Sublingual bezin üzerini örter ve submandibular kanal ağzından arkaya ve dışa uzanır. [[K5 s. 3]]'),
     ] }],
   });
@@ -48,32 +48,18 @@
     ] }],
   });
 
-  // Şematik bağlantılarda kutular arasında yalnız kaynakta belirtilen yol çizilir.
-  function baglanti(secenek, dugumler, metin) {
-    return {
-      ad: secenek, metin,
-      ciz: (S) => dugumler.map((ad, i) => {
-        const y = 10 + i * 70;
-        const orta = S.w / 2;
-        const ok = i ? S.ok([[orta, y - 20], [orta, y - 2]], { renk: 'accent' }) : '';
-        return ok + S.kutu((S.w - 288) / 2, y, 288, 50, {
-          yazi: ad, dolgu: i === dugumler.length - 1 ? 'accent-soft' : 'paper',
-        });
-      }).join(''),
-    };
-  }
-
-  VIZ.an01a_drenaj = (el) => SEKIL.adim(el, {
-    baslik: 'Sinüsten burun boşluğuna drenaj', vb: [480, 200], vbDar: [350, 200], oto: false,
-    adimlar: [
-      baglanti('Sfenoid', ['Sfenoid sinüs', 'Sfenoetmoidal reses'], 'Sfenoid sinüsün ağzı üst konka ile sfenoid gövde arasındaki resestedir. [[K5 s. 8]]'),
-      baglanti('Arka etmoid', ['Arka etmoid hücreler', 'Üst meatus'], 'Arka grup üst meatusa boşalır. [[K5 s. 8]]'),
-      baglanti('Orta etmoid', ['Orta etmoid hücreler', 'Etmoid bulla yüzeyi', 'Orta meatus'], 'Orta etmoid hücreler, orta meatusta oluşturdukları kabarıklığa açılır. [[K5 s. 8]]'),
-      baglanti('Ön etmoid', ['Ön etmoid hücreler', 'İnfundibulum', 'Orta meatus'], 'İnfundibulum, semilunar hiatusun bulla önünde kıvrılan devamıdır. [[K5 s. 8]]'),
-      baglanti('Maksiller', ['Maksiller sinüs', 'Semilunar hiatus', 'Orta meatus'], 'Antrumun ostiumu bullanın altındaki yarığa açılır. [[K5 s. 8–9]]'),
-      baglanti('Frontal', ['Frontal sinüs', 'Frontonazal kanal', ['İnfundibulum üzerinden veya', 'doğrudan orta meatusa']], 'Kanal yaklaşık %50 olguda infundibuluma, kalanlarda orta meatusun ön ucuna açılır. [[K5 s. 8–9]]'),
-      baglanti('Gözyaşı', ['Nazolakrimal kanal', 'Alt meatusun ön ucu'], 'Gözyaşı alt meatusun ön ucuna, buraya tek başına açılan kanaldan gelir. [[K5 s. 9]]'),
-    ],
+  VIZ.an01a_drenaj = (el) => SEKIL.cizim(el, {
+    baslik: 'Sağ burun yan duvarında drenaj açıklıkları',
+    giris: 'Ön taraf soldadır. Konkalar kısmen kaldırılmıştır. Orta meatusta önce bullayı, ardından alt kenarını izleyen semilunar hiatusu bulun. [[K5 s. 8–9]]',
+    gorunumler: [{ ad: 'Medialden diseksiyon', resim: 'img/anatomi/01a-drenaj.webp', en: 1024, boy: 683, noktalar: [
+      nokta(725, 177, 'Sfenoetmoidal reses', 'Sfenoid sinüs, üst konkanın arkasında ve yukarısında kalan bu girintiye açılır. [[K5 s. 8]]'),
+      nokta(652, 284, 'Üst meatus', 'Kısa üst konkanın altında görülen açıklıklardan arka etmoid hücreler boşalır. [[K5 s. 8–9]]'),
+      nokta(414, 291, 'Etmoid bulla', 'Orta etmoid hücreler orta meatusun yan duvarında bu kabarıklığı oluşturur ve yüzeyine açılır. [[K5 s. 8]]'),
+      nokta(501, 358, 'Maksiller sinüs ağzı', 'Antrumun ağzı, bullanın altında uzanan semilunar hiatusa açılır. [[K5 s. 8–9]]'),
+      nokta(304, 244, 'İnfundibulum', 'Semilunar hiatusun etmoid bullanın önünde öne doğru kıvrılan bölümüdür. Ön etmoid hücrelerin drenajını alır. [[K5 s. 8]]'),
+      nokta(273, 104, 'Frontal sinüs', 'Frontonazal kanal yaklaşık %50 olguda infundibuluma, kalanlarda doğrudan orta meatusun ön ucuna açılır. [[K5 s. 8–9]]'),
+      nokta(233, 517, 'Nazolakrimal kanal ağzı', 'Alt meatusun ön ucundaki bu açıklıktan gözyaşı gelir. [[K5 s. 9]]'),
+    ] }],
   });
 
   VIZ.an01a_damar = (el) => SEKIL.cizim(el, {

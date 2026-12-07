@@ -156,7 +156,7 @@ SAYFALAR['dersler/anatomi/01e'] = {
 <section class="wrap blk ders-sec" id="an01e-kan">
   <h2>Akciğerin iki kan dolaşımı</h2>
   <p class="intro">Pulmoner arterin alveole komşu kapiller ağı gaz alışverişine, bronşiyal arterler ise akciğer stromasının beslenmesine hizmet eder. [[K5 s. 69–70]]</p>
-  <div class="viz"><div class="viz-head"><h3>Kan hangi yoldan döner?</h3></div><div data-viz="an01e_kan"></div><p class="viz-cap" aria-live="polite"></p></div>
+  <div class="viz"><div class="viz-head"><h3>Alveol yüzeyinde ve bronş duvarında kanı izleyin</h3></div><div data-viz="an01e_kan"></div><p class="viz-cap" aria-live="polite"></p></div>
   <dl class="an01e-satirlar">
     <div><dt>Pulmoner arter ve ven</dt><dd>Arter dalları bronşları izleyerek her hava kesesine küçük bir dal verir ve vücudun en zengin kapiller ağını oluşturur. [[K5 s. 69–70]] Pulmoner ven kolları hem pulmoner hem bronşiyal kapillerlerden kan toplar. [[K5 s. 70]] Segmentler arasındaki venler rezeksiyon sınırını gösterir. [[K5 s. 70]] Segment apeksinde ven segmental arterle buluşup yanında hilusa gider. [[K5 s. 70]]</dd></div>
     <div><dt>Sol atriyuma dönüş</dt><dd>Her akciğerden iki ana pulmoner ven ayrı ayrı sol atriyuma açılır. [[K5 s. 70]] Solda üst ve alt lob kendi veniyle, sağda üst ve orta lob ortak üst venle, alt lob ise alt venle boşalır. [[K5 s. 70]]</dd></div>
@@ -195,7 +195,7 @@ SAYFALAR['dersler/anatomi/01e'] = {
 <section class="wrap blk ders-sec" id="an01e-gelisim">
   <h2>Ön bağırsaktan hava yoluna</h2>
   <p class="intro">Solunum yolu ile özofagusun yakın gelişimsel ilişkisi konjenital trakeoözofageal fistülün yerleşimini açıklar. [[K5 s. 71–72]]</p>
-  <div class="viz"><div class="viz-head"><h3>Ön bağırsakta ayrılma ve tomurcuklanma</h3></div><div data-viz="an01e_gelisim"></div><p class="viz-cap" aria-live="polite"></p></div>
+  <div class="viz"><div class="viz-head"><h3>Ön bağırsağın ayrılması ve tipik fistül</h3></div><div data-viz="an01e_gelisim"></div><p class="viz-cap" aria-live="polite"></p></div>
   <dl class="an01e-satirlar">
     <div><dt>Başlangıç</dt><dd>3 mm’lik embriyoda ön bağırsağın ventral orta hattında trakeobronşiyal oluk adı verilen bir divertikül belirir. [[K5 s. 71]] Oluk derinleşir, kaudalde kenarları birleşir ve larinks girişi dışında ilkel özofagustan ayrılır. [[K5 s. 71]]</dd></div>
     <div><dt>İki tomurcuk</dt><dd>Kaudal uç iki ana bronşa ayrılır ve proliferasyonla iki tarafta birer akciğer tomurcuğu gelişir. [[K5 s. 71]]</dd></div>

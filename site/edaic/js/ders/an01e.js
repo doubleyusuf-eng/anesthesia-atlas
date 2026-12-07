@@ -77,16 +77,6 @@
     ] }]
   });
 
-  // Bir yol seçildiğinde durakları yukarıdan aşağıya okutur.
-  function yol(S, duraklar) {
-    const h = 38, bosluk = 19, genislik = Math.min(360, S.w - 26), x = (S.w - genislik) / 2;
-    return duraklar.map((ad, i) => {
-      const y = 10 + i * (h + bosluk), orta = S.w / 2;
-      return (i ? S.ok([[orta, y - bosluk], [orta, y - 2]], { renk: 'basic' }) : '')
-        + S.kutu(x, y, genislik, h, { yazi: ad, dolgu: i === 0 ? 'accent-soft' : 'paper' });
-    }).join('');
-  }
-
   VIZ.an01e_hava = (el) => SEKIL.cizim(el, {
     baslik: 'Bronşiyolden alveole',
     giris: 'Havanın izlediği yolu sol üstteki bronşiyolden başlayarak kese duvarına kadar takip edin. [[K5 s. 68–69]]',
@@ -100,41 +90,47 @@
     ] }]
   });
 
-  VIZ.an01e_kan = (el) => SEKIL.sahne(el, {
-    baslik: 'Arterden venöz dönüşe', vb: [540, 236], vbDar: [360, 236],
-    secenek: { id: 'yatak', ad: 'Yatak', liste: [{ d: 'pulmoner', ad: 'Alveol' }, { d: 'proksimal', ad: 'Proksimal bronş' }, { d: 'distal', ad: 'Distal bronş' }] },
-    ciz: (S, t, p) => {
-      const yollar = {
-        pulmoner: ['Pulmoner arter', 'Alveoler kapillerler', 'Pulmoner ven', 'Sol atriyum'],
-        proksimal: ['Bronşiyal arter', 'Proksimal bronş duvarı', 'Bronşiyal ven', 'Sağda azigos / solda iki olası yol'],
-        distal: ['Bronşiyal arter', 'Distal bronş duvarı', 'Pulmoner ven', 'Sol atriyum']
-      };
-      return yol(S, yollar[p.yatak]);
-    },
-    metin: (p) => ({
-      pulmoner: 'Alveoler gaz alışverişinden geçen kan pulmoner venlerle sol atriyuma döner. [[K5 s. 69–70]]',
-      proksimal: 'İlk iki veya üç çatallanma bronşiyal venlerle sağda azigosa, solda superior hemiazigosa veya sol superior interkostal vene drene olur. [[K5 s. 70]]',
-      distal: 'Distal bronş duvarından çıkan venöz kan pulmoner venlere karışarak fizyolojik şanta katkı verir. [[K5 s. 70]]'
-    })[p.yatak]
+  VIZ.an01e_kan = (el) => SEKIL.cizim(el, {
+    baslik: 'Alveol ve bronş duvarında kan dolaşımı',
+    giris: 'Alveol yüzeyindeki kılcal ağı izleyin. Bronş kesitine geçip damarların kas tabakasını nerede geçtiğini bulun. [[K5 s. 69–71]]',
+    gorunumler: [{ ad: 'Alveol yüzeyi', resim: 'img/anatomi/01e-kan.webp', en: 1024, boy: 683, noktalar: [
+      { x: 119, y: 151, ad: 'Pulmoner arter dalı', metin: 'Bronş dallarını izleyen pulmoner arter her hava kesesine ince bir dal verir. [[K5 s. 69–70]]' },
+      { x: 277, y: 333, ad: 'Alveoler kapiller ağ', metin: 'Kapillerler gaz alışverişinin gerçekleştiği alveol duvarında yayılır. [[K5 s. 69–70]]' },
+      { x: 439, y: 357, ad: 'Alveol boşluğu', metin: 'Alveol havası ile kapillerdeki kanı ince hava–kan bariyeri ayırır. [[K5 s. 67]]' },
+      { x: 846, y: 567, ad: 'Pulmoner ven dalı', metin: 'Alveoler kapillerlerden toplanan kan pulmoner venlerle sol atriyuma döner. [[K5 s. 69–70]]' }
+    ] }, { ad: 'Bronş duvarı', resim: 'img/anatomi/01e-bronsduvari.webp', en: 1024, boy: 936, noktalar: [
+      { x: 846, y: 74, ad: 'Bronşiyal arter dalı', metin: 'Bronşiyal arterler bronş duvarına besleyici kan getirir. [[K5 s. 69–70]]' },
+      { x: 462, y: 171, ad: 'Submukozal ağ', metin: 'Arteriyel pleksustan çıkan dallar kas tabakasını geçer ve mukoza altında kılcal ağ oluşturur. [[K5 s. 70]]' },
+      { x: 880, y: 537, ad: 'Venöz dönüş', metin: 'Küçük venler kası geçip dıştaki venöz ağa ulaşır. [[K5 s. 70–71]] İlk iki veya üç çatallanmanın kanı bronşiyal venlere, distal kanın önemli bir bölümü ise pulmoner venlere döner. [[K5 s. 70]]' }
+    ] }]
   });
 
-  VIZ.an01e_lenf = (el) => SEKIL.sahne(el, {
-    baslik: 'Lenfatik drenajın durakları', vb: [540, 298], vbDar: [360, 298],
-    secenek: { id: 'pleksus', ad: 'Başlangıç', liste: [{ d: 'yuzey', ad: 'Yüzeyel ağ' }, { d: 'derin', ad: 'Derin ağ' }] },
-    ciz: (S, t, p) => yol(S, [p.pleksus === 'yuzey' ? 'Visseral plevra' : 'Bronşlar', 'Bronkopulmoner düğüm', 'Trakeobronşiyal düğüm', 'Bronkomediastinal trunkus', 'Genellikle aynı tarafın venöz açısı']),
-    metin: () => 'Her iki pleksus aynı düğüm yolunu izler. [[K5 s. 71]] Trunkuslar çoğunlukla kendi tarafındaki juguler–subklavyen birleşime doğrudan açılır. [[K5 s. 71]]'
+  VIZ.an01e_lenf = (el) => SEKIL.cizim(el, {
+    baslik: 'Sağ akciğerin lenf yolları',
+    giris: 'Yüzeydeki ince ağı ve bronş boyunca uzanan derin damarları bulun. Lenfin hangi düğümlerde toplandığını izleyin. [[K5 s. 71]]',
+    gorunumler: [{ ad: 'Sağ akciğer', resim: 'img/anatomi/01e-lenf.webp', en: 1024, boy: 1366, noktalar: [
+      { x: 180, y: 779, ad: 'Yüzeyel pleksus', metin: 'Akciğer yüzeyindeki ağ visseral plevranın lenfini toplar. [[K5 s. 71]]' },
+      { x: 613, y: 461, ad: 'Derin pleksus', metin: 'Pulmoner damarlara eşlik eden derin ağ bronşları drene eder ve alveoler kanalların ötesine uzanmaz. [[K5 s. 71]]' },
+      { x: 492, y: 879, ad: 'Bronkopulmoner düğüm', metin: 'İki ağın lenfi büyük bronşların çatallarındaki düğümlerde buluşur. [[K5 s. 71]]' },
+      { x: 734, y: 700, ad: 'Trakeobronşiyal düğümler', metin: 'Bronkopulmoner düğümlerden gelen lenf, trakeobronşiyal düğümlerden bronkomediastinal trunkusa geçer. [[K5 s. 71]]' },
+      { x: 788, y: 301, ad: 'Bronkomediastinal trunkus', metin: 'Sağ trunkus sağ lenf kanalına da açılabilir. [[K5 s. 71]]' },
+      { x: 755, y: 91, ad: 'Sağ venöz açı', metin: 'Daha sık görülen sonlanmada trunkus aynı tarafın internal juguler ve subklavyen venlerinin birleşimine açılır. [[K5 s. 71]]' }
+    ] }]
   });
 
-  VIZ.an01e_gelisim = (el) => SEKIL.adim(el, {
-    baslik: 'Solunum yolunun gelişimi ve tipik fistül', vb: [540, 168], vbDar: [360, 168], oto: false,
-    adimlar: [
-      { ad: 'Oluk', metin: 'Ön bağırsağın ventral orta hattında divertikül belirir. [[K5 s. 71]]', ciz: (S) => yol(S, ['3 mm embriyo', 'Ön bağırsak', 'Ventral trakeobronşiyal oluk']) },
-      { ad: 'Ayrılma', metin: 'Oluk kaudalde kapanır ve larinks girişi dışında ilkel özofagustan ayrılır. [[K5 s. 71]]', ciz: (S) => yol(S, ['Oluk derinleşir', 'Kaudal kenarlar birleşir', 'Hava yolu ve özofagus ayrılır']) },
-      { ad: 'Dallanma', metin: 'Kaudal uzantıdan iki ana bronş, proliferasyonla iki akciğer tomurcuğu gelişir. [[K5 s. 71]]', ciz: (S) => yol(S, ['Kaudal uzantı', 'İki ana bronş', 'Sağ ve sol akciğer tomurcukları']) },
-      { ad: 'Tipik anomali', metin: 'Üst özofagus kör sonlanırken distal özofagus T4 hizasında trakeaya bağlanır. [[K5 s. 72]]', ciz: (S) => S.kutu(8, 12, S.w - 16, 44, { yazi: 'Üst özofagus · kör poş' })
-        + S.kutu(8, 93, S.w * .38, 54, { yazi: 'Trakea' }) + S.kutu(S.w * .56, 93, S.w * .41, 54, { yazi: 'Distal özofagus' })
-        + S.cizgi([[8 + S.w * .38, 120], [S.w * .56, 120]], { renk: 'accent', w: 4 })
-        + S.t(S.w * .48, 108, 'T4', { a: 'middle' }) }
-    ]
+  VIZ.an01e_gelisim = (el) => SEKIL.cizim(el, {
+    baslik: 'Ön bağırsaktan bronş tomurcuklarına ve tipik fistüle',
+    giris: 'İlk görünümde ventral çıkıntıdan iki tomurcuğa geçişi izleyin. Fistül görünümünde özofagusun iki ucunu ayrı ayrı bulun. [[K5 s. 71–72]]',
+    gorunumler: [{ ad: 'Normal gelişim', resim: 'img/anatomi/01e-tomurcuk.webp', en: 1024, boy: 683, noktalar: [
+      { x: 298, y: 319, ad: 'Ventral divertikül', metin: '3 mm’lik embriyoda trakeobronşiyal oluk ön bağırsağın ventral orta hattında belirir. [[K5 s. 71]]' },
+      { x: 699, y: 270, ad: 'Ayrılan hava yolu', metin: 'Oluk derinleşip kaudalde kapanırken hava yolu, larinks girişi dışında ilkel özofagustan ayrılır. [[K5 s. 71]]' },
+      { x: 722, y: 592, ad: 'İlkel özofagus', metin: 'Ayrılma sonunda ön bağırsağın dorsalde kalan bölümü ilkel özofagus olarak izlenir. [[K5 s. 71]]' },
+      { x: 794, y: 482, ad: 'Akciğer tomurcuğu', metin: 'Kaudal uç iki ana bronşa ayrılır ve iki yanda birer akciğer tomurcuğu gelişir. [[K5 s. 71]]' }
+    ] }, { ad: 'Tipik fistül', resim: 'img/anatomi/01e-gelisim.webp', en: 1024, boy: 1236, noktalar: [
+      { x: 574, y: 323, ad: 'Üst özofagus poşu', metin: 'Tipik atrezide üst özofagus kör sonlanır. [[K5 s. 72]]' },
+      { x: 389, y: 491, ad: 'Trakea', metin: 'Tipik fistül alt özofagusu trakeaya bağlar. [[K5 s. 72]]' },
+      { x: 533, y: 602, ad: 'Distal fistül', metin: 'Bağlantı atretik kesimin altında, T4 düzeyindedir. [[K5 s. 72]]' },
+      { x: 725, y: 1071, ad: 'Alt özofagus', metin: 'Alt özofagusun kraniyal ucu fistülle hava yoluna açılır. [[K5 s. 72]]' }
+    ] }]
   });
 })();

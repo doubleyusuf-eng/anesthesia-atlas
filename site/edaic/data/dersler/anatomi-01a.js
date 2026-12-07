@@ -117,7 +117,6 @@ SAYFALAR['dersler/anatomi/01a'] = {
 <section class="wrap blk ders-sec an01a-icerik" id="an01a-sinus">
 <h2>Hangi boşluk nereye açılır?</h2>
 <p class="intro">Paranazal sinüsler burun yan duvarından gelişen ve burun boşluğuna açılan ceplerdir. [[K5 s. 9]]</p>
-<div class="viz"><div class="viz-head"><h3>Yan duvarda drenaj düzeyini seçin</h3></div><div data-viz="an01a_drenaj"></div><p class="viz-cap" aria-live="polite"></p></div>
 <h3>Konkadan açıklığa</h3>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Yan duvarda bakılacak yer</th><th scope="col">Buraya ne boşalır?</th></tr></thead><tbody>
 <tr><th scope="row">Üst konkanın üstü ve arkası</th><td>Sfenoid sinüsü ararken üst meatusun üzerine çıkın ve sfenoetmoidal resesi bulun. [[K5 s. 8]]</td></tr>
@@ -125,6 +124,7 @@ SAYFALAR['dersler/anatomi/01a'] = {
 <tr><th scope="row">Orta meatus</th><td>Maksiller sinüs, ön ve orta etmoid hücreler ile frontal sinüs bu düzeye drene olur. [[K5 s. 8–9]] Frontonazal kanal olguların yaklaşık yarısında infundibuluma ulaşır, kalanlarda doğrudan orta meatusun ön ucuna girer. [[K5 s. 8–9]]</td></tr>
 <tr><th scope="row">Alt meatus</th><td>Ön uçtaki tek açıklıktan gözyaşı gelir, buraya açılan yapı nazolakrimal kanaldır. [[K5 s. 9]]</td></tr>
 </tbody></table></div>
+<div class="viz"><div class="viz-head"><h3>Konkaların altında sinüs ve kanal açıklıkları</h3></div><div data-viz="an01a_drenaj"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Sfenoetmoidal reses kısa üst konka ile sfenoid gövdenin ön yüzü arasındadır. [[K5 s. 8]] Orta meatusta orta etmoid hücreler etmoid bullayı kabartır ve yüzeyine açılır. [[K5 s. 8]] Bullanın altındaki semilunar hiatus, önde kıvrılıp ön etmoid hücrelerin boşaldığı infundibulumu oluşturur. [[K5 s. 8]]</p>
 <p>Sinüslerin boyutu ve yayılımı kişiye göre değişir, iki taraf nadiren simetriktir. [[K5 s. 9]] Yenidoğanda maksiller ve sfenoid taslaklar vardır. [[K5 s. 9]] Diğer sinüsler daimi dişlerin sürmesi ve yüzün uzamasıyla yaklaşık 7–8 yaşında belirginleşir, sinüsler tam boyutlarına ancak ergenlikte ulaşır. [[K5 s. 9]]</p>
 </section>

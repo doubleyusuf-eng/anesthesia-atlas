@@ -100,7 +100,10 @@ ${sekil('ventrikuller','Ventriküllerin boşluk kalıbı')}
 <p>BOS’un bileşimi basit bir plazma diyalizatından farklıdır ve birçok çözünür ilaç kan-beyin bariyerini aşamaz. [[K5 s. 136]] Bu gözlemler ependim hücrelerinde aktif salgılama ve seçici difüzyonu düşündürür. [[K5 s. 136]]</p>
 </section>
 <section class="wrap blk ders-sec" id="an03c-akis"><h2>BOS dolaşımı ve basıncı</h2>
-${sekil('akis','Dördüncü ventrikülden geri emilime')}
+<table class="tbl"><thead><tr><th>Dördüncü ventrikül çıkışı</th><th>Ulaştığı sisterna</th></tr></thead><tbody>
+<tr><td>Magendie · orta açıklık</td><td>Serebellomedüller sisterna [[K5 s. 136]]</td></tr>
+<tr><td>Luschka · yan açıklıklar</td><td>Pontin sisterna [[K5 s. 136]]</td></tr></tbody></table>
+${sekil('akis','BOS araknoid villustan ne zaman geçer?')}
 <p class="an03c-rehber">İki çıkış kolunu ayrı ayrı izleyin. Kollar dördüncü ventrikülün farklı açıklıklarından geçse de her ikisi BOS’u beyin subaraknoid aralığına ulaştırır. [[K5 s. 136]] Çıkış açıklıklarından geçen akımı, venöz sinüslere komşu villuslarda gerçekleşen geri emilimden ayırın. [[K5 s. 136]]</p>
 <ul class="ozet">
 <li><b>Çıkış.</b> Ortadaki Magendie forameni serebellomedüller sisternaya, yanlardaki Luschka foramenleri pontin sisternaya açılır. [[K5 s. 136]]</li>

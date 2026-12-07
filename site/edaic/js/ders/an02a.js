@@ -89,21 +89,15 @@
       ] }],
   });
 
-  const donus = [
-    { ad:'Koroner sinüs', yol:['Eşlikçi kardiyak venler','Koroner sinüs','Sağ atriyum'], metin:'Kalbin venöz kanının çoğu koroner arterlere eşlik eden venlerle sağ atriyuma ulaşır. [[K5 s. 89]] Koroner sinüs posterior atriyoventriküler olukta seyreder ve inferior vena kava ağzının hemen soluna açılır. [[K5 s. 90]]' },
-    { ad:'Anterior kardiyak ven', yol:['Kalbin ön yüzü','Anterior kardiyak ven','Sağ atriyum'], metin:'Ön yüzün çoğunu drene eden ven, anterior atriyoventriküler oluğu ve sağ koroner arteri çaprazlayıp doğrudan sağ atriyuma açılır. [[K5 s. 90]]' },
-    { ad:'Doğrudan dönüş', yol:['Miyokart','Küçük venler','Kalp boşluğu'], metin:'Geri kalan kan küçük venlerle doğrudan kalp boşluğuna döner. [[K5 s. 89]]' },
-  ];
-  VIZ.an02a_ven = el => SEKIL.sahne(el, {
-    baslik:'Miyokardın venöz dönüş yolları', vb:[640,198], vbDar:[360,198],
-    secenek:{id:'yol',ad:'Dönüş yolu',liste:donus.map(({ad},i)=>({ad,d:String(i)}))},
-    metin:p=>donus[p.yol].metin,
-    ciz:(S,t,p)=>donus[p.yol].yol.map((ad,k)=>{
-      const x=S.w/2, y=9+k*65;
-      return (k ? S.ok([[x,y-22],[x,y-2]],{renk:'accent'}) : '')
-        + S.kutu(x-141,y,282,40,{renk:'accent',dolgu:k===2?'accent-soft':'paper'})
-        + S.t(x,y+26,ad,{a:'middle',c:'b'});
-    }).join(''),
+  VIZ.an02a_ven = el => SEKIL.cizim(el, {
+    baslik: 'Küçük venlerin kalp boşluğuna açılışı',
+    giris: 'Kesitte küçük veni kasın içinden kalp boşluğuna kadar izleyin. [[K5 s. 89]]',
+    gorunumler: [{ ad: 'Ventrikül duvarı', resim: 'img/anatomi/02a-kucuk-ven.webp', en: 1024, boy: 1024,
+      noktalar: [
+        nokta(242,395,'Miyokart içindeki küçük ven','Miyokardın venöz kanının bir bölümü küçük venlere geçer. [[K5 s. 89]]'),
+        nokta(529,490,'Venin açıldığı ağız','Küçük ven bu ağızdan doğrudan kalp boşluğuna açılır. [[K5 s. 89]]'),
+        nokta(748,549,'Kalp boşluğu','Küçük venlerle dönen kan doğrudan kalp boşluğuna boşalır. [[K5 s. 89]]'),
+      ] }],
   });
 
   VIZ.an02a_arter = el => SEKIL.cizim(el, {

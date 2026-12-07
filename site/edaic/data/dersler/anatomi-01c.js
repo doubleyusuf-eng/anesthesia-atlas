@@ -139,6 +139,11 @@ SAYFALAR['dersler/anatomi/01c'] = {
 <section class="wrap blk ders-sec" id="an01c-damar">
 <h2>Ses telinin iki yanında damar ve lenf yolları</h2>
 <p class="intro">Üst ve alt laringeal damarlar sırasıyla üst ve rekürren laringeal sinirlere eşlik eder, lenf drenajının sınırını ise ses telleri çizer. [[K5 s. 36]]</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Lenfin kaynağı</th><th scope="col">İzlediği yol ve hedef</th></tr></thead><tbody>
+<tr><th scope="row">Ses tellerinin üstü</th><td>Üst laringeal ven boyunca üst derin servikal düğümlere. [[K5 s. 36]]</td></tr>
+<tr><th scope="row">Ses tellerinin altı</th><td>Alt laringeal ven boyunca alt derin servikal zincire. [[K5 s. 36]]</td></tr>
+<tr><th scope="row">Alt larinksin ön bölümü</th><td>Ek olarak prelaringeal ve pretrakeal düğümlere. [[K5 s. 36]]</td></tr>
+</tbody></table></div>
 <div class="viz"><div data-viz="an01c_dolasim"></div><p class="viz-cap" aria-live="polite"></p></div>
 <ul class="an01c-iliskiler">
 <li><b>Üst arter yolu.</b> Eksternal karotisin ilk dalı olan üst tiroid arterinden üst laringeal arter çıkar. [[K5 s. 36]] Üst laringeal sinirin internal dalıyla birlikte tirohiyoid membranı delerek larinksin içini besler. [[K5 s. 36]]</li>
@@ -151,6 +156,11 @@ SAYFALAR['dersler/anatomi/01c'] = {
 <section class="wrap blk ders-sec" id="an01c-sinir">
 <h2>Sinirin seyrinden ses teli bulgusuna</h2>
 <p class="intro">Vagusun üst ve rekürren laringeal dalları duyuyu ses teli düzeyinde paylaşır, motor dağılımda ayırt edici kas krikotiroiddir. [[K5 s. 37]]</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Hasar</th><th scope="col">Ses tellerinde ve solunumda bulgu</th></tr></thead><tbody>
+<tr><th scope="row">Eksternal dal</th><td>Üst kutup damarları düzeyinde hasar, krikotiroidin teli germesini bozar. Karşı kas ses kısıklığını telafi edebilir. [[K5 s. 37]]</td></tr>
+<tr><th scope="row">Tek rekürren sinir</th><td>Hareketsiz tel orta hatta yakın ve daha aşağıdadır. Karşı tel aşırı addüksiyonla kısıklığı giderebilir. [[K5 s. 38]]</td></tr>
+<tr><th scope="row">İki rekürren sinir</th><td>Ses gücü tamamen kaybolur. İnspirasyonda birbirine yaklaşan teller kapak gibi tıkanmaya, belirgin inspiratuvar stridora ve ağır dispneye yol açar. [[K5 s. 38]]</td></tr>
+</tbody></table></div>
 <div class="viz"><div data-viz="an01c_sinir"></div><p class="viz-cap" aria-live="polite"></p></div>
 <h3>Üst laringeal sinirin iki dalı</h3>
 <p>Üst laringeal sinir internal ve eksternal karotislerin derininden geçtikten sonra ikiye ayrılır. [[K5 s. 37]] Büyük internal dal tirohiyoid membranı delerek larinks içinin ses tellerine kadar duyusunu taşır ve muhtemelen interaritenoide motor lif de verir. [[K5 s. 37]] Piriform fossada mukozanın hemen altından geçtiği için laringoskopi ve bronkoskopide bu bölgeye uygulanan topikal lokal anestezikle bloke edilebilir. [[K5 s. 37]]</p>

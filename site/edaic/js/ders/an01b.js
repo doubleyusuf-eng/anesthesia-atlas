@@ -54,28 +54,28 @@
       ] }],
   });
 
-  const evreler = [
-    { ad: 'Ağız', metin: 'Çiğneme besini parçalar, tükürük kayganlaştırır. [[K5 s. 21]] Kuru boğazda hap yutmak bu yüzden güçtür. [[K5 s. 21]] Ağız tabanı kaslarının yardımıyla dil damağa bastırıp bolusu istmustan geriye iter. [[K5 s. 21]]' },
-    { ad: 'Farinks', metin: 'Larinks yükselirken girişi kapanır, dikleşen epiglot besini iki piriform fossaya ayırır. [[K5 s. 21–22]]' },
-    { ad: 'Özofagus', metin: 'Krikofaringeus gevşeyince bolus bileşkeyi aşar, özofagus katı besini peristaltik dalgayla kardiyaya taşır. [[K5 s. 22]]' },
-  ];
-  VIZ.an01b_yutma = el => SEKIL.adim(el, {
-    baslik: 'Bolusun yolu ve hava yolunun korunması', vb: [640, 292], vbDar: [360, 292], oto: false, adimlar: evreler,
-    ortak: (S, i) => {
-      const x = S.w / 2, aralik = S.w * .29;
-      const ok = (yol, evre) => S.ok(yol, { renk: evre === i ? 'accent' : 'muted', w: evre === i ? 4 : 2 });
-      let svg = S.kutu(x - 84, 8, 168, 36, { yazi: 'Dil ve damak' }) + ok([[x, 45], [x, 71]], 0)
-        + S.kutu(x - 60, 72, 120, 34, { yazi: 'Epiglot' })
-        + S.kutu(x - 52, 143, 104, 48, { yazi: ['Larinks', 'girişi'], dolgu: i === 1 ? 'clin-soft' : 'paper' });
-      for (const yon of [-1, 1]) {
-        const yan = x + yon * aralik;
-        svg += ok([[x + yon * 26, 107], [yan, 127], [yan, 145]], 1)
-          + S.t(yan, 163, ['Piriform', 'fossa'], { a: 'middle' })
-          + ok([[yan, 189], [yan, 202], [x + yon * 12, 227]], 2);
-      }
-      return svg + S.kutu(x - 84, 231, 168, 44, { yazi: 'Özofagus', dolgu: i === 2 ? 'accent-soft' : 'paper' });
-    },
-  });
+  VIZ.an01b_yutma = el => {
+    const levha = { resim: 'img/anatomi/01b-yutma.webp', en: 1024, boy: 342 };
+    return SEKIL.cizim(el, {
+      baslik: 'Yutma sırasında bolusun izlediği yol',
+      giris: 'Altın renkli besini dilin üzerinden iki piriform fossaya, ardından özofagusa kadar izleyin. [[K5 s. 21–22]]',
+      gorunumler: [
+        { ...levha, ad: 'Ağız', kirp: [12, 4, 303, 306], noktalar: [
+          nokta(136, 134, 'Dil sırtı', 'Ağız tabanı kaslarının yardımıyla dil damağa bastırıp bolusu istmustan geriye iter. [[K5 s. 21]]'),
+          nokta(178, 94, 'Damak altındaki bolus', 'Çiğneme besini parçalar, tükürük kayganlaştırır. [[K5 s. 21]] Kuru boğazda hap yutmak bu yüzden güçtür. [[K5 s. 21]]'),
+        ] },
+        { ...levha, ad: 'Farinks', kirp: [355, 26, 324, 221], noktalar: [
+          nokta(515, 107, 'Epiglot', 'Larinks yükselirken girişi kapanır, dikleşen epiglot besini iki piriform fossaya ayırır. [[K5 s. 21–22]]'),
+          nokta(439, 164, 'Sol fossadaki akım', 'Dik epiglot bolusu iki ayrı akıma böler; akımlardan biri bu piriform fossa boyunca iner. [[K5 s. 22]]'),
+          nokta(600, 165, 'Sağ fossadaki akım', 'İkinci akım karşı piriform fossa boyunca iner. [[K5 s. 22]]'),
+        ] },
+        { ...levha, ad: 'Özofagus', kirp: [717, 4, 267, 333], noktalar: [
+          nokta(851, 98, 'Bolusun arkasındaki kasılma', 'Krikofaringeus gevşeyince bolus bileşkeyi aşar, özofagus yarı katı ve katı maddeleri peristaltizmle taşır. [[K5 s. 22]]'),
+          nokta(850, 208, 'Özofagustaki bolus', 'Yarı katı ve katı maddeler peristaltizmle ilerler. [[K5 s. 22]]'),
+        ] },
+      ],
+    });
+  };
 
   VIZ.an01b_hava = el => SEKIL.cizim(el, {
     baslik: 'İndüksiyonda tıkanma ve laringeal maske',

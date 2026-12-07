@@ -118,7 +118,12 @@ SAYFALAR['dersler/anatomi/02a'] = {
 </section>
 
 <section class="wrap blk ders-sec" id="an02a-donus"><h2>Miyokardın venöz dönüşü</h2>
-<div class="viz"><h3>Üç dönüş yolunu karşılaştırın</h3><div data-viz="an02a_ven"></div><p class="viz-cap" aria-live="polite"></p></div>
+<ul>
+<li><b>Koroner sinüs.</b> Kalbin venöz kanının çoğu koroner arterlere eşlik eden venlerle sağ atriyuma ulaşır. [[K5 s. 89]] Koroner sinüs posterior atriyoventriküler olukta seyreder ve inferior vena kava ağzının hemen soluna açılır. [[K5 s. 90]]</li>
+<li><b>Anterior kardiyak ven.</b> Ön yüzün çoğunu drene eden ven, anterior atriyoventriküler oluğu ve sağ koroner arteri çaprazlayıp doğrudan sağ atriyuma açılır. [[K5 s. 90]]</li>
+<li><b>Doğrudan dönüş.</b> Geri kalan kan küçük venlerle doğrudan kalp boşluğuna döner. [[K5 s. 89]]</li>
+</ul>
+<div class="viz"><h3>Küçük ven kalp boşluğuna nereden açılır?</h3><div data-viz="an02a_ven"></div><p class="viz-cap" aria-live="polite"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="an02a-sinus"><h2>Koroner sinüs ve dalları</h2>

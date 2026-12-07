@@ -43,23 +43,6 @@
     ] }],
   });
 
-  // Seçilen anatomik ilişkiyi ortak bir dikey düzende gösterir.
-  function yol(el, baslik, yollar) {
-    return SEKIL.adim(el, {
-      baslik, vb: [640, 220], vbDar: [360, 220], oto: false,
-      adimlar: yollar.map(([ad, duraklar, metin]) => ({
-        ad, metin, ciz: S => {
-          const x = S.w / 2;
-          return duraklar.map((durak, i) => {
-            const y = 12 + i * 72;
-            return (i ? S.ok([[x, y - 24], [x, y - 3]], { renk: 'muted' }) : '')
-              + S.kutu(x - 148, y, 296, 46, { yazi: durak, renk: i === 2 ? 'accent' : 'basic', dolgu: i === 2 ? 'accent-soft' : 'paper' });
-          }).join('');
-        },
-      })),
-    });
-  }
-
   VIZ.an01c_katman = (el) => SEKIL.cizim(el, {
     baslik: 'Larinksin yan duvarı, arkadan görülen koronal kesit',
     giris: 'Mukoza altındaki fibröz çatıyı larinks sinüsü üst ve alt kata ayırır. [[K5 s. 29]]',
@@ -87,36 +70,74 @@
     ] }],
   });
 
-  const hareket = [
-    ['Abdüksiyon', 58, 164, 'Posterior krikoaritenoid', 'İki aritenoid dışa döndüğünde vokal çıkıntılar ve bunlara bağlı teller birbirinden uzaklaşır. [[K5 s. 35]]'],
-    ['Addüksiyon', 2, 164, 'Lateral krikoaritenoid', 'İçe rotasyonla teller yaklaşır, arka açıklığın kapanmasına interaritenoid de katılır. [[K5 s. 35]]'],
-    ['Gerilme', 11, 193, 'Krikotiroid', 'Aritenoidleri taşıyan krikoid laminanın geriye yatması ön ve arka tutunma yerlerini birbirinden uzaklaştırır. [[K5 s. 35]]'],
-    ['Gevşeme', 11, 140, 'Tiroaritenoid', 'Aritenoidin öne çekilmesi telin iki tutunma noktası arasındaki uzaklığı azaltır. [[K5 s. 35]]'],
-  ];
-  VIZ.an01c_hareket = (el) => SEKIL.sahne(el, {
-    baslik: 'Üstten glottis, hareketler şematik', vb: [640, 245], vbDar: [360, 245],
-    secenek: { id: 'hal', ad: 'Hareket', liste: hareket.map(([ad], i) => ({ d: String(i), ad })) },
-    metin: p => hareket[p.hal][4],
+  const hareketler = {
+    ac: { ad: 'Abdüksiyon', kas: 'Posterior krikoaritenoid', aci: 32, kayma: 4, derinlik: 0,
+      metin: 'Posterior krikoaritenoid aritenoidleri dışa döndürür. Vokal çıkıntılar birbirinden uzaklaşınca glottis açılır. [[K5 s. 35]]' },
+    kapa: { ad: 'Addüksiyon', kas: 'Lateral krikoaritenoid ve interaritenoid', aci: -23, kayma: -16, derinlik: 0,
+      metin: 'Lateral krikoaritenoidin içe döndürdüğü vokal çıkıntılar orta hatta yaklaşır. İnteraritenoid, arkada kalan aralığın kapanmasına yardım eder. [[K5 s. 35]]' },
+    ger: { ad: 'Gerilme', kas: 'Krikotiroid', aci: 0, kayma: 0, derinlik: 23,
+      metin: 'Krikoid lamina geriye eğilince üzerindeki aritenoidler de geriye gider. Öndeki sabit tutunma ile vokal çıkıntılar arasındaki mesafe artar ve teller gerilir. [[K5 s. 35]]' },
+    gevse: { ad: 'Gevşeme', kas: 'Tiroaritenoid', aci: 0, kayma: 0, derinlik: -24,
+      metin: 'Tiroaritenoid, aritenoidi öne çeker. Vokal çıkıntı tiroid açısına yaklaşırken tel kısalır ve gevşer. [[K5 s. 35]]' },
+  };
+
+  // Yerel çizim düzleminde ön komissür orta hatta sabittir. Her telin arka ucu
+  // aynı taraftaki kıkırdağın vokal çıkıntısıyla aynı dönüşümü izler.
+  function glottisModeli(hal, oran) {
+    const aci = hal.aci * oran * Math.PI / 180;
+    const merkezX = 27 + hal.kayma * oran;
+    const merkezY = 185 + hal.derinlik * oran;
+    const x = merkezX + 25 * Math.sin(aci);
+    const y = merkezY - 25 * Math.cos(aci);
+    const gevseme = Math.max(0, -hal.derinlik * oran) / 4;
+    const duvar = '<path class="an01c-duvar" d="M0 38 Q33 50 62 107 Q87 161 72 207 Q57 228 11 218 L0 213 Z"/>'
+      + `<path class="an01c-kas" d="M0 48 Q41 68 60 128 Q76 174 64 195 Q53 207 ${merkezX} ${merkezY} L${x} ${y} Z"/>`
+      + [0, 1, 2, 3].map(i => `<path class="an01c-lif" d="M${8+i*2} ${59+i*2} Q${28+i*8} 109 ${merkezX+8+i*4} ${merkezY-8+i*2}"/>`).join('');
+    const kivrim = `<path class="an01c-tel" d="M0 48 Q${x/2 + gevseme} ${(48+y)/2} ${x} ${y} Q${x+4} ${y+7} ${x+12} ${y+6} Q${x/2+12+gevseme} 95 0 48Z"/>`
+      + `<g transform="translate(${merkezX} ${merkezY}) rotate(${hal.aci*oran})"><path class="an01c-kikirdak" d="M0 -25 Q5 -17 10 -10 L24 -2 Q25 1 17 3 L9 5 Q7 15 -4 14 Q-12 13 -11 5 Q-9 -6 0 -25Z"/><path class="an01c-faset" d="M0 -20 Q3 -6 8 -3 L0 9 Q-7 8 -6 3Z"/></g>`;
+    // Koyu lümen, iki kıvrımın serbest kenarları ve arka duvarla sınırlıdır.
+    const bosluk = `M0 48 Q${x/2+gevseme} ${(48+y)/2} ${x} ${y} L${merkezX} ${merkezY+8} Q0 ${merkezY+16} ${-merkezX} ${merkezY+8} L${-x} ${y} Q${-x/2-gevseme} ${(48+y)/2} 0 48Z`;
+    return duvar + `<g transform="scale(-1 1)">${duvar}</g><path class="an01c-lumen" d="${bosluk}"/>`
+      + [1, -1].map(yon => `<g transform="scale(${yon} 1)">${kivrim}</g>`).join('');
+  }
+
+  VIZ.an01c_hareket = el => SEKIL.sahne(el, {
+    baslik: 'Ses tellerinin üstten hareket modeli', vb: [640, 275], vbDar: [360, 275],
+    hareket: true, sure: 4,
+    secenek: { id: 'hal', ad: 'Hareket', liste: Object.entries(hareketler).map(([d, h]) => ({ d, ad: h.ad })) },
     ciz: (S, t, p) => {
-      const [, aciklik, arka, kas] = hareket[p.hal];
-      const x = S.w / 2;
-      return S.t(x, 22, 'Ön · tiroid açısı', { a: 'middle' })
-        + S.cizgi([[x - aciklik, arka], [x, 45], [x + aciklik, arka]], { renk: 'accent', w: 6 })
-        + [-1, 1].map(yon => S.daire(x + yon * aciklik, arka, 5, { dolgu: 'basic', renk: 'basic' })).join('')
-        + S.t(x, 225, kas, { a: 'middle', c: 'b' });
+      const hal = hareketler[p.hal];
+      const oran = (1 + Math.cos(t * Math.PI / 2)) / 2;
+      const uzaklik = S.dar ? 85 : 125;
+      return [ { x: S.w/2-uzaklik, oran: 0, ad: 'Başlangıç' }, { x: S.w/2+uzaklik, oran, ad: hal.ad } ].map(g =>
+        S.t(g.x, 24, g.ad, { a: 'middle', c: 'b' })
+        + `<g transform="translate(${g.x} 0)">${glottisModeli(hal, g.oran)}</g>`).join('')
+        + S.t(S.w/2, 259, hal.kas, { a: 'middle', c: 'k' });
     },
+    metin: p => hareketler[p.hal].metin,
   });
 
-  VIZ.an01c_dolasim = (el) => yol(el, 'Lenfin izlediği yol', [
-    ['Supraglottis', ['Ses tellerinin üstü', 'Üst laringeal ven boyunca', 'Üst derin servikal düğümler'], 'Üst bölgenin lenfini taşıyan damarlar üst laringeal venle birlikte seyreder. [[K5 s. 36]]'],
-    ['İnfraglottis', ['Ses tellerinin altı', 'Alt laringeal ven boyunca', 'Alt derin servikal zincir'], 'Derin servikal zincirin alt bölümüne giden yol alt laringeal veni izler. [[K5 s. 36]]'],
-    ['Ön bölüm', ['Alt larinksin ön kısmı', 'Ek drenaj', ['Prelaringeal ve', 'pretrakeal düğümler']], 'Alt bölümün ön yüzünde derin servikal drenaja ek olarak iki küçük düğüm grubu bulunur. [[K5 s. 36]]'],
-  ]);
-  VIZ.an01c_sinir = (el) => yol(el, 'Sinir yaralanmasında işlev ve bulgu', [
-    ['Eksternal dal', ['Üst tiroid damarları', 'Krikotiroid işlev kaybı', 'Ses kısıklığı'], 'Üst kutuptaki sinir hasarı telin gerilmesini bozar, karşı krikotiroid telafi edebilir. [[K5 s. 37]]'],
-    ['Tek rekürren', ['Tek taraflı sinir hasarı', 'Aynı tarafta hareketsiz tel', 'Karşı telde aşırı addüksiyon'], 'Etkilenen tel orta hatta yakın ve daha aşağıdadır, karşı telin hareketi hafif kısıklığı giderebilir. [[K5 s. 38]]'],
-    ['İki rekürren', ['İki taraflı sinir hasarı', 'İnspirasyonda teller yaklaşır', 'Stridor ve ağır dispne'], 'İnspirasyonda birbirine yönelen felçli teller glottiste kapak benzeri tıkanma oluşturur. [[K5 s. 38]]'],
-  ]);
+  VIZ.an01c_dolasim = el => SEKIL.cizim(el, {
+    baslik: 'Önden larinks ve lenf düğümleri',
+    giris: 'Yeşil lenf yollarını boynun yanındaki zincire ve ön orta çizgideki küçük düğümlere kadar izleyin. [[K5 s. 36]]',
+    gorunumler: [{ ad: 'Önden', resim: 'img/anatomi/01c-lenf.webp', en: 1024, boy: 936, noktalar: [
+      nokta(752, 182, 'Üst derin servikal düğümler', 'Supraglottik bölgenin lenfi üst laringeal ven boyunca bu gruba ulaşır. [[K5 s. 36]]'),
+      nokta(700, 662, 'Alt derin servikal düğümler', 'Ses tellerinin altındaki lenf damarları alt laringeal veni izleyerek zincirin alt bölümüne ulaşır. [[K5 s. 36]]'),
+      nokta(512, 570, 'Prelaringeal düğüm', 'Alt larinksin ön bölümünden gelen lenfin ek drenaj yollarından biridir. [[K5 s. 36]]'),
+      nokta(512, 744, 'Pretrakeal düğüm', 'Alt larinksin ön bölümündeki lenfin bir kısmı trakeanın önündeki küçük düğümlere gider. [[K5 s. 36]]'),
+    ] }],
+  });
+
+  VIZ.an01c_sinir = el => SEKIL.cizim(el, {
+    baslik: 'Alt tiroid arteri ile rekürren laringeal sinirin çaprazlaşması',
+    giris: 'Sarı siniri aşağıdan yukarı izleyin. Bu örnekte sinir alt tiroid arterinin arkasından geçer. [[K5 s. 37–38]]',
+    gorunumler: [{ ad: 'Tiroid yatağı', resim: 'img/anatomi/01c-sinir.webp', en: 1024, boy: 973, noktalar: [
+      nokta(486, 866, 'Rekürren laringeal sinir', 'Sinir trakeoözofageal olukta yükselirken üzerini tiroidin lateral lobu örter. [[K5 s. 37]]'),
+      nokta(372, 288, 'Tiroidin lateral lobu', 'Sinir bu lobun örttüğü oluktan geçer ve alt tiroid arteriyle yakın komşuluk kurar. [[K5 s. 38]]'),
+      nokta(695, 612, 'Alt tiroid arteri', 'Arter ortak karotisin arkasından mediale doğru geçerek beze ulaşır. [[K5 s. 37]]'),
+      nokta(527, 584, 'Sinir ve arterin kesişimi', 'Bu resimde sinir arterin arkasındadır. Sinir arterin önünden veya terminal dalları arasından da geçebilir. Sağda üç durumun olasılığı eşittir, solda arkadan geçiş daha olasıdır. [[K5 s. 37–38]]'),
+    ] }],
+  });
 
   VIZ.an01c_derece = (el) => SEKIL.cizim(el, {
     baslik: 'Direkt laringoskopide Cormack–Lehane dereceleri',

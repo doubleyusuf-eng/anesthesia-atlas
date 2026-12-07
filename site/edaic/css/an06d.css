@@ -5,3 +5,7 @@
 }
 .an06d-iliskiler dt { font-weight: 700; }
 .an06d-iliskiler dd { margin: .2rem 0 0; }
+
+/* Numaralar açık kemik ve koyu sinir dokusu üzerinde aynı karşıtlığı korur. */
+[data-viz^="an06d_"] .sk-cz-p circle { fill: #65420c; opacity: 1; }
+[data-viz^="an06d_"] .sk-cz-p.on circle { fill: #9d3028; }
