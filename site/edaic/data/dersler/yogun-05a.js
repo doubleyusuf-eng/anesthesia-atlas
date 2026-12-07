@@ -90,6 +90,7 @@ const YB05A = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${nav.map(([id,ad],i)=>`<button type="button" data-scroll="yb05a-${id}"><span>${String(i+1).padStart(2,'0')}</span>${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="yb05a-end"><h2>Hipoksi hangi basamakta gelişti?</h2>
 <p class="intro">Oksijen tedavisinin amacı hipoksemiyi veya doku hipoksisini önlemek ya da düzeltmektir. [[K7 s. 2505]] Solunan oksijen fraksiyonunu (FiO₂) artırmak her iki sorunu da tek başına çözmeyebilir. [[K7 s. 2505]]</p>
+<table class="tbl yb05a-tablo"><caption>Hipoksi türü ve aksayan basamak [[K7 s. 2505]]</caption><tbody>${YB05A.hipoksi.map(([ad,basamak])=>`<tr><th scope="row">${ad}</th><td>${basamak}</td></tr>`).join('')}</tbody></table>
 ${figure('hipoksi','Oksijenin yolunda aksayan basamağı bulun',YB05A.hipoksi[0][2])}
 <details><summary>Beş hipoksi türünü klinik örneklerle karşılaştırın</summary><ul>${YB05A.hipoksi.map(([ad,,metin])=>`<li><b>${ad} hipoksi.</b> ${metin}</li>`).join('')}</ul></details>
 <p>Kollabe alveolleri yeniden açmak için sürekli pozitif hava yolu basıncı (CPAP) veya ekspirasyon sonu pozitif basınç (PEEP) gerekebilir. [[K7 s. 2505]] Belirgin hiperkapnide ventilasyon desteği gerekebilir. [[K7 s. 2505]] Damar ya da vücut boşluğunda hapsolmuş azot gibi gazların uzaklaştırılması için yüksek konsantrasyonda, bazen hiperbarik basınçta oksijen düşünülebilir. [[K7 s. 2505]]</p>
@@ -190,6 +191,11 @@ ${figure('baslik','Başlıkta gazın girdiği ve çıktığı yerleri bulun','Ba
 
 <section class="wrap blk ders-sec" id="yb05a-gaz"><h2>Helioks, nitrik oksit ve hiperbarik oksijen</h2>
 <p class="intro">Medikal gaz seçimi tedavi hedefine bağlıdır. [[K7 s. 2504–2505]] Kısmi üst hava yolu obstrüksiyonunda düşük yoğunluklu bir karışım solunum işini hafifletebilirken, pulmoner damarları seçici olarak genişletmek için inhale nitrik oksit kullanılır. [[K7 s. 2505]]</p>
+<table class="tbl yb05a-tablo"><caption>Medikal gazların etki yerleri</caption><thead><tr><th>Gaz</th><th>Özellik</th><th>Hedef</th></tr></thead><tbody>
+<tr><th>Helioks</th><td>Düşük yoğunluk</td><td>Daralmış üst hava yolu [[K7 s. 2515]]</td></tr>
+<tr><th>Nitrik oksit</th><td>Seçici vazodilatasyon</td><td>Pulmoner damar [[K7 s. 2505]]</td></tr>
+<tr><th>Hiperbarik O₂</th><td>Basınçlı oda</td><td>Yüksek oksijen gerilimi [[K7 s. 2515]]</td></tr>
+</tbody></table>
 ${figure('gaz','Gazı seçin ve hangi özelliğinden yararlanıldığını izleyin',YB05A.gaz[0][3])}
 <ul><li><b>Helioksun sunumu.</b> Standart helyum–oksijen karışımları büyük basınçlı tüplerde bulunur. [[K7 s. 2515]] En sık kullanılan %79 helyum ve %21 oksijen karışımıyla, küçük çaplı endotrakeal tüpten ventilasyon için gereken basınç belirgin azalabilir. [[K7 s. 2515]] Hava yolu kısmen tıkalı hastada geleneksel oksijen–azot karışımına göre solunum işi azalabilir. [[K7 s. 2505]] [[K7 s. 2515]]</li>
 <li><b>Kesin tedaviye kadar.</b> Subglottik ödem, yabancı cisim veya trakea tümörüne bağlı üst hava yolu obstrüksiyonunda akut sıkıntıyı hafifletebilir. [[K7 s. 2515]] KOAH veya akut astıma bağlı alt hava yolu obstrüksiyonu için yararı daha az ikna edicidir. [[K7 s. 2515]]</li>

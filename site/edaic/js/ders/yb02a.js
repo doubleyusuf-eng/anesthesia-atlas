@@ -1,97 +1,431 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+  const GOR = () => YB02A_GORUNUM;
   const sayi = (n, basamak = 2) => n.toLocaleString('tr-TR', {maximumFractionDigits:basamak});
   const hidrojen = ph => 10 ** (9 - ph);
+  const ac = (t, s = 2.2) => { const k = Math.max(0, Math.min(1, t / s)); return k * k * (3 - 2 * k); };
+
+  /* ---------- küçük çizim yardımcıları ---------- */
+  const P = (S, d, st, fi = 'none', w = 1.6, op = 1, kesik) =>
+    `<path d="${d}" style="fill:${S.renk(fi)};stroke:${S.renk(st)};stroke-width:${w};opacity:${op};stroke-linejoin:round;stroke-linecap:round${kesik ? ';stroke-dasharray:5 4' : ''}"/>`;
+  const G = (tr, c) => `<g transform="${tr}">${c}</g>`;
+  const E = (S, cx, cy, rx, ry, st, fi, w = 1.4, op = 1) =>
+    `<ellipse cx="${S.f(cx)}" cy="${S.f(cy)}" rx="${rx}" ry="${ry}" style="fill:${S.renk(fi)};stroke:${S.renk(st)};stroke-width:${w};opacity:${op}"/>`;
+  // Hale kenarlı kimyasal etiket: dolgulu zemin üstünde de okunur.
+  const C = (S, x, y, s, renk = 'ink', a = 'middle', c = 'b k') =>
+    `<g style="stroke:${S.renk('paper')};stroke-width:4px;stroke-linejoin:round;paint-order:stroke">${S.t(x, y, s, {a, c, renk})}</g>`;
+  const eritrosit = (S, x, y, op = 1) => E(S, x, y, 10, 5.5, 'crit', 'crit-soft', 1.3, op) + E(S, x, y, 4, 2, 'none', 'paper', 1, .55 * op);
+
+  /* ---------- 1. pH – H⁺ eğrisi ---------- */
   VIZ.yb02a_ph = el => SEKIL.grafik(el, {
-    baslik:'Arteriyel pH ile H⁺ derişimi', vb:[610,290], vbDar:[340,265],
+    baslik:'Arteriyel pH ile H⁺ derişimi', vb:[610,300], vbDar:[340,290],
     x:{min:6.8, max:7.8, ad:'Arteriyel pH', adimlar:[6.8,7.1,7.4,7.8]},
     y:{min:0, max:160, ad:'H⁺ (nEq/L)', adimlar:[16,40,80,160]},
     param:[{id:'ph', ad:'pH', min:6.8, max:7.8, adim:0.01, deger:7.4}],
+    bolgeler:() => [{x1:7.35, x2:7.45, renk:'ok-soft', ad:'normal'}],
     egriler:[{f:hidrojen, renk:'clin'}],
+    ek:(S,p,X,Y) => S.cizgi([ [X(7.1),Y(hidrojen(7.1))], [X(7.5),Y(hidrojen(7.5))] ], {renk:'accent', w:2, kesik:true}) +
+      C(S, X(7.47), Y(S.dar ? 96 : 100), S.dar ? '≈ doğrusal' : '7,10–7,50 ≈ doğrusal', 'accent', 'start'),
     noktalar:p => [{x:p.ph, y:hidrojen(p.ph)}],
     dikey:p => [{x:p.ph}],
-    okuma:p => `pH ${p.ph.toFixed(2).replace('.',',')} için [H⁺] yaklaşık <b>${sayi(hidrojen(p.ph),1)} nEq/L</b> bulunur. [[K7 s. 2204–2205]]`
+    okuma:p => `pH ${p.ph.toFixed(2).replace('.',',')} için [H⁺] yaklaşık <b>${sayi(hidrojen(p.ph),1)} nEq/L</b> bulunur. Kesikli doğru 7,10–7,50 arasında eğrinin neredeyse doğrusal olduğunu gösterir. [[K7 s. 2204–2205]]`
   });
 
-  // Üç kısa basamak dar görünümde de aynı okuma yönünü korur.
-  function akis(S, etiketler) {
-    const gen = Math.min(S.w - 34, 365), sol = (S.w - gen) / 2;
-    return etiketler.map((ad, i) => {
-      const y = 8 + i * 62;
-      const ok = i ? S.ok([ [S.w/2,y-22], [S.w/2,y-4] ], {renk:'muted'}) : '';
-      return ok + S.kutu(sol,y,gen,39,{
-        yazi:ad, renk:i===2?'clin':'line', dolgu:i===2?'clin-soft':'paper'
-      });
-    }).join('');
+  /* ---------- 2. Güçlü iyon farkı: gamblegram + Stewart değişkenleri ---------- */
+  function blok(S, x, y, w, h, ad, renk, on, kesik) {
+    const op = on ? 1 : .38;
+    return `<rect x="${S.f(x)}" y="${S.f(y)}" width="${w}" height="${S.f(h)}" rx="2" style="fill:${S.renk(renk + '-soft')};stroke:${S.renk(renk)};stroke-width:${on ? 2 : 1.2};opacity:${op}${kesik ? ';stroke-dasharray:4 3' : ''}"/>` +
+      `<g style="opacity:${on ? 1 : .55}">${S.t(x + w / 2, y + h / 2 + 5, ad, {a:'middle', c:'b k'})}</g>`;
   }
-  function dallar(el, id, baslik) {
-    const durumlar = YB02A_GORUNUM[id];
-    return SEKIL.sahne(el, {
-      baslik, vb:[580,180], vbDar:[340,180],
-      secenek:{id:'dal', ad:baslik, liste:durumlar.map((g,i)=>({d:String(i),ad:g.ad}))},
-      ciz:(S,t,p)=>akis(S,durumlar[p.dal].yol),
-      metin:p=>durumlar[p.dal].metin
+  function parantez(S, x, y1, y2, ad, on) {
+    return P(S, `M${x - 6} ${y1} H${x} V${y2} H${x - 6}`, on ? 'accent' : 'muted', 'none', on ? 2.2 : 1.4, on ? 1 : .6) +
+      S.t(x + 6, (y1 + y2) / 2 + 5, ad, {c:'b k', renk:on ? 'accent' : 'muted'});
+  }
+  function gamble(S, sel) {
+    const B = 300, kat = [['Na⁺',210],['K⁺',18],['Ca²⁺',18],['Mg²⁺',18]];
+    const an = [['Cl⁻',162,'s','basic'],['Laktat⁻',18,'s','basic'],['HCO₃⁻',42,'c','clin'],['A⁻',24,'a','warn'],['SIG',18,'g','crit']];
+    let s = '', y = B;
+    kat.forEach(([ad,h]) => { y -= h; s += blok(S, 50, y, 90, h, ad, 'basic', sel === 's'); });
+    y = B;
+    const yer = {};
+    an.forEach(([ad,h,g,r]) => { y -= h; yer[ad] = [y, y + h]; s += blok(S, 160, y, 90, h, ad, r, g === sel || (sel === 's' && g === 'g'), g === 'g'); });
+    s += parantez(S, 262, yer['HCO₃⁻'][1], yer['A⁻'][0], 'SIDe', sel !== 's');
+    s += parantez(S, 262, yer.SIG[1] - 1, yer.SIG[0], 'SIG', sel === 's');
+    s += parantez(S, 316, yer['HCO₃⁻'][1], yer.SIG[0], 'SIDa', sel === 's');
+    s += S.t(95, 322, 'Katyonlar', {a:'middle', c:'b k'}) + S.t(205, 322, 'Anyonlar', {a:'middle', c:'b k'});
+    return s;
+  }
+  function stewart(S, sel, t) {
+    const dug = [['s','SID',28],['c','PaCO₂',95],['a','Aᴛᴏᴛ',162]];
+    let s = '';
+    dug.forEach(([d,ad,y]) => {
+      const on = d === sel, hedef = [216, 95 + (y - 95) * .35];
+      s += S.ok([ [104,y], hedef ], {renk:on ? 'clin' : 'muted', w:on ? 2.6 : 1.4, soluk:!on});
+      if (on) s += S.akis([ [104,y], hedef ], t, {renk:'clin', n:3, r:3.6, hiz:.45});
+      s += S.rozet(60, y, ad, {w:86, dolgu:on ? 'clin-soft' : 'paper', renk:on ? 'clin' : 'line'});
     });
+    s += S.daire(252, 95, 33, {renk:'accent', dolgu:'accent-soft', w:2}) + S.t(252, 101, 'H⁺', {a:'middle', c:'b'}) +
+      S.t(252, 146, 'bağımlı değişken', {a:'middle', c:'k m'}) + S.t(252, 168, 'H₂O ⇌ H⁺ + OH⁻', {a:'middle', c:'k'});
+    const den = {s:'Na⁺ + K⁺ + Ca²⁺ + Mg²⁺ − Cl⁻ − laktat⁻', c:'CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻', a:'Aᴛᴏᴛ = HA + A⁻ (fosfat, protein)'}[sel];
+    return s + S.t(170, 198, den, {a:'middle', c:'b k', renk:'clin'});
   }
-  function sureSirasi(S, secili) {
-    const zaman = YB02A_GORUNUM.zaman;
-    let svg = S.cizgi([ [24,37],[24,151] ],{renk:'muted',w:2});
-    zaman.forEach((g,i) => {
-      const y = 36 + i * 58, sec = i === secili;
-      svg += S.daire(24,y,sec ? 9 : 5,{renk:'clin',dolgu:sec?'clin':'paper'});
-      svg += S.t(46,y-2,g.ad,{c:sec?'b':''}) + S.t(46,y+18,g.yol[2],{renk:'muted'});
-    });
-    return svg;
-  }
-  function renalYol(S, i) {
-    const satirlar = [
-      ['Süzülen HCO₃⁻ + H⁺ → CO₂ + H₂O','CO₂ + H₂O → H⁺ + HCO₃⁻','Geri kazanılan HCO₃⁻'],
-      ['HPO₄²⁻ + H⁺ → H₂PO₄⁻','H⁺ salgısı · HCO₃⁻ oluşumu','Yeni HCO₃⁻'],
-      ['NH₃ + H⁺ → NH₄⁺','Glutamin → NH₃','NH₄⁺ idrarla atılır']
-    ][i];
-    const alan = ['Tübül lümeni','Tübül hücresi',i===2?'Net atılım':'Kana geçen'];
-    return alan.map((ad,k)=>{
-      const y = 5 + 64 * k;
-      return S.kutu(8,y,S.w-16,59,{renk:'line',dolgu:k===0?'basic-soft':k===2?'clin-soft':'paper'})
-        + S.t(20,y+20,ad,{renk:'muted'}) + S.t(S.w/2,y+44,satirlar[k],{a:'middle',c:'b'});
-    }).join('');
-  }
-  function adimlar(el, id, baslik, ciz) {
-    return SEKIL.adim(el,{
-      baslik, vb:[580,200], vbDar:[340,200], oto:false,
-      adimlar:YB02A_GORUNUM[id].map((g,i)=>({ad:g.ad,metin:g.metin,ciz:S=>ciz(S,i)}))
-    });
-  }
-  VIZ.yb02a_iyon = el => dallar(el,'iyon','H⁺ derişiminin bağımsız belirleyicileri');
-  VIZ.yb02a_tani = el => dallar(el,'tani','pH ve birincil değişkenle sınıflama');
-  VIZ.yb02a_zaman = el => adimlar(el,'zaman','Tamponlamanın zaman çizelgesi',sureSirasi);
-  VIZ.yb02a_yuk = el => dallar(el,'yuk','HCl ve CO₂ yükünün karşılaştırılması');
+  VIZ.yb02a_iyon = el => SEKIL.sahne(el, {
+    baslik:'Güçlü iyon farkı ve üç bağımsız değişken', vb:[640,332], vbDar:[360,545], hareket:true,
+    secenek:{id:'d', ad:'Bağımsız değişken', liste:[{d:'s',ad:'Güçlü iyonlar'},{d:'c',ad:'CO₂'},{d:'a',ad:'Zayıf asitler'}]},
+    ciz:(S,t,p) => gamble(S, p.d) + G(S.dar ? 'translate(10 336)' : 'translate(290 56)', stewart(S, p.d, t)),
+    metin:p => GOR().iyon[{s:0,c:1,a:2}[p.d]].metin
+  });
 
-  function solunum(p) {
-    const asidoz = p.yon === 'az';
-    return {
-      bikarbonat:24 + (asidoz ? -p.fark : p.fark),
-      alt:40 + (asidoz ? -1.5 : 0.25) * p.fark,
-      ust:40 + (asidoz ? -1 : 1) * p.fark
-    };
+  /* ---------- 3. Basit bozuklukların tanısı: dallanan algoritma ---------- */
+  const YAPRAK = [
+    ['birincil HCO₃⁻ ↓','Metabolik asidoz','yanıt: PaCO₂ ↓'],
+    ['birincil PaCO₂ ↑','Solunumsal asidoz','yanıt: HCO₃⁻ ↑'],
+    ['birincil PaCO₂ ↓','Solunumsal alkaloz','yanıt: HCO₃⁻ ↓'],
+    ['birincil HCO₃⁻ ↑','Metabolik alkaloz','yanıt: PaCO₂ ↑']
+  ];
+  function karo(S, cx, cy, w, h, satir, on) {
+    return P(S, `M${cx} ${cy - h / 2} L${cx + w / 2} ${cy} L${cx} ${cy + h / 2} L${cx - w / 2} ${cy} Z`, on ? 'accent' : 'line', on ? 'accent-soft' : 'paper', on ? 2.2 : 1.4) +
+      S.t(cx, cy - (satir.length - 1) * 8 + 5, satir, {a:'middle', c:'b k', lh:16});
   }
-  VIZ.yb02a_solunum = el => SEKIL.sahne(el, {
-    baslik:'Metabolik bozuklukta beklenen solunumsal yanıt', vb:[580,180], vbDar:[340,180],
-    secenek:{id:'yon',ad:'Bikarbonatın değişim yönü',liste:[{d:'az',ad:'Bikarbonat azalır'},{d:'art',ad:'Bikarbonat artar'}]},
-    param:[{id:'fark',ad:'24 mEq/L’ye göre fark',min:1,max:13.5,adim:0.5,deger:3,birim:'mEq/L'}],
-    ciz(S,t,p) {
-      const r = solunum(p);
-      return akis(S,[`HCO₃⁻ ${sayi(r.bikarbonat)} mEq/L`, p.yon==='az'?'Alveoler ventilasyon ↑':'Alveoler ventilasyon ↓',
-        `PaCO₂ ${sayi(r.alt)}–${sayi(r.ust)} mmHg`]);
+  function yaprak(S, cx, y, w, h, i, on) {
+    const [a,b,c] = YAPRAK[i];
+    return S.kutu(cx - w / 2, y, w, h, {renk:on ? 'clin' : 'line', dolgu:on ? 'clin-soft' : 'paper', r:12, w:on ? 2.2 : 1.4}) +
+      S.t(cx, y + 20, a, {a:'middle', c:'k m'}) + S.t(cx, y + 41, b, {a:'middle', c:'b k', renk:on ? 'ink' : 'ink'}) + S.t(cx, y + 60, c, {a:'middle', c:'k'});
+  }
+  const kenar = (S, pts, on, t) => S.ok(pts, {renk:on ? 'clin' : 'muted', w:on ? 2.6 : 1.4, soluk:!on}) + (on ? S.akis(pts, t, {renk:'clin', n:2, r:3.4, hiz:.4}) : '');
+  function tani(S, i, t) {
+    const sol = i < 2;
+    let s = '';
+    if (!S.dar) {
+      const lx = [85,240,400,555];
+      s += kenar(S, [ [235,36],[165,36],[165,92] ], sol, t) + kenar(S, [ [405,36],[475,36],[475,92] ], !sol, t);
+      s += S.t(200, 28, 'pH < 7,35', {a:'middle', c:'b k', renk:sol ? 'clin' : 'muted'}) + S.t(440, 28, 'pH > 7,45', {a:'middle', c:'b k', renk:!sol ? 'clin' : 'muted'});
+      lx.forEach((x, j) => { const px = j < 2 ? 165 : 475; s += kenar(S, [ [px,151],[px,166],[x,166],[x,180] ], j === i, t); });
+      s += karo(S, 320, 36, 170, 58, ['Arteriyel','pH?'], true) + karo(S, 165, 122, 160, 58, ['Asidemi','birincil?'], sol) + karo(S, 475, 122, 160, 58, ['Alkalemi','birincil?'], !sol);
+      lx.forEach((x, j) => { s += yaprak(S, x, 182, 146, 70, j, j === i); });
+      return s;
+    }
+    s += kenar(S, [ [105,34],[96,34],[96,94] ], sol, t) + kenar(S, [ [255,34],[264,34],[264,94] ], !sol, t);
+    s += S.t(40, 26, '< 7,35', {a:'middle', c:'b k', renk:sol ? 'clin' : 'muted'}) + S.t(320, 26, '> 7,45', {a:'middle', c:'b k', renk:!sol ? 'clin' : 'muted'});
+    s += kenar(S, [ [96,150],[96,172] ], i === 0, t) + kenar(S, [ [21,122],[5,122],[5,292],[16,292] ], i === 1, t);
+    s += kenar(S, [ [264,150],[264,172] ], i === 2, t) + kenar(S, [ [339,122],[355,122],[355,292],[344,292] ], i === 3, t);
+    s += karo(S, 180, 34, 150, 56, ['Arteriyel','pH?'], true) + karo(S, 96, 122, 150, 56, ['Asidemi','birincil?'], sol) + karo(S, 264, 122, 150, 56, ['Alkalemi','birincil?'], !sol);
+    s += yaprak(S, 96, 174, 160, 72, 0, i === 0) + yaprak(S, 96, 256, 160, 72, 1, i === 1) + yaprak(S, 264, 174, 160, 72, 2, i === 2) + yaprak(S, 264, 256, 160, 72, 3, i === 3);
+    return s;
+  }
+  VIZ.yb02a_tani = el => SEKIL.sahne(el, {
+    baslik:'Basit asit–baz bozukluğunun tanı akışı', vb:[640,262], vbDar:[360,338], hareket:true,
+    secenek:{id:'d', ad:'Kan gazı örüntüsü', liste:GOR().tani.map((g,i) => ({d:String(i), ad:g.ad}))},
+    ciz:(S,t,p) => tani(S, +p.d, t),
+    metin:p => GOR().tani[+p.d].metin
+  });
+
+  /* ---------- 4. Tamponların zamanlaması: bölmeler + logaritmik zaman ekseni ---------- */
+  const ZD = {
+    gen:{cap:[24,96], ara:[96,300], hucre:[385,105,72,80], kemik:[478,28,148,156], ust:22, alt:188, ex:[44,600], ey:240, vb:[640,292]},
+    dar:{cap:[10,62], ara:[62,168], hucre:[264,56,84,46], kemik:[178,116,172,84], ust:12, alt:200, ex:[24,336], ey:252, vb:[360,302]}
+  };
+  const logx = (L, dk) => L.ex[0] + (L.ex[1] - L.ex[0]) * Math.log10(1 + dk) / Math.log10(7201);
+  function kemik(S, x, y, w, h, on) {
+    let s = P(S, `M${x + 10} ${y} H${x + w - 10} Q${x + w} ${y} ${x + w} ${y + 12} V${y + h - 12} Q${x + w} ${y + h} ${x + w - 10} ${y + h} H${x + 10} Q${x} ${y + h} ${x} ${y + h - 12} V${y + 12} Q${x} ${y} ${x + 10} ${y} Z`, 'muted', 'line', on ? 2 : 1.3, on ? 1 : .55);
+    const delik = [[.18,.25,.09,.12],[.45,.2,.12,.1],[.75,.3,.1,.14],[.3,.6,.13,.11],[.62,.62,.1,.13],[.85,.72,.07,.1],[.12,.8,.07,.09]];
+    delik.forEach(([a,b,rx,ry]) => { s += E(S, x + a * w, y + b * h, rx * w, ry * h, 'muted', 'paper', 1, on ? 1 : .55); });
+    return s;
+  }
+  function bolmeler(S, L, i) {
+    const [c0,c1] = L.cap, [a0,a1] = L.ara, [hx,hy,hrx,hry] = L.hucre, [kx,ky,kw,kh] = L.kemik;
+    const cm = (c0 + c1) / 2, op = k => i === k ? 1 : .55;
+    let s = `<rect x="${a0}" y="${L.ust}" width="${a1 - a0}" height="${L.alt - L.ust}" style="fill:${S.renk('warn-soft')};opacity:${.55 * op(1) + .15}"/>`;
+    for (let y = L.ust + 18; y < L.alt - 8; y += 26) s += P(S, `M${a0 + 8} ${y} q12 -7 24 0` + ' t24 0'.repeat(Math.max(0, Math.floor((a1 - a0 - 16) / 24) - 1)), 'warn', 'none', 1.1, .45 * op(1));
+    s += `<rect x="${c0}" y="${L.ust}" width="${c1 - c0}" height="${L.alt - L.ust}" style="fill:${S.renk('crit-soft')};opacity:${.75 * op(0)}"/>` +
+      P(S, `M${c0} ${L.ust} V${L.alt} M${c1} ${L.ust} V${L.alt}`, 'crit', 'none', 2.4, op(0));
+    for (let y = L.ust + 22, k = 0; y < L.alt - 6; y += 34, k++) s += eritrosit(S, cm + (k % 2 ? 7 : -7), y, op(0));
+    s += P(S, `M${hx - hrx} ${hy} C${hx - hrx} ${hy - hry * 1.05} ${hx + hrx * .6} ${hy - hry * 1.1} ${hx + hrx} ${hy - hry * .25} C${hx + hrx * 1.05} ${hy + hry * .6} ${hx + hrx * .3} ${hy + hry} ${hx - hrx * .2} ${hy + hry} C${hx - hrx * .8} ${hy + hry} ${hx - hrx} ${hy + hry * .5} ${hx - hrx} ${hy} Z`, 'basic', 'basic-soft', i === 2 ? 2 : 1.4, op(2)) +
+      E(S, hx + hrx * .15, hy - hry * .12, hrx * .32, hry * .34, 'basic', 'paper', 1.3, op(2)) + E(S, hx + hrx * .2, hy - hry * .1, 4, 4, 'none', 'basic', 1, op(2));
+    s += kemik(S, kx, ky, kw, kh, i === 2);
+    const yz = S.dar ? L.alt + 18 : L.alt + 20;
+    s += S.t(cm, yz, 'Plazma', {a:'middle', c:'b k'}) + S.t((a0 + a1) / 2, yz, 'İnterstisyum', {a:'middle', c:'b k'}) +
+      C(S, hx - hrx * .15, hy + hry * .72, 'Hücre içi', 'ink') + C(S, kx + kw / 2, ky + kh - 10, 'Kemik', 'ink');
+    // logaritmik zaman ekseni
+    const [x0,x1] = L.ex, ey = L.ey;
+    s += P(S, `M${x0} ${ey} H${x1}`, 'ink', 'none', 1.6);
+    const bx = logx(L, 1080);
+    s += `<rect x="${S.f(bx)}" y="${ey - 7}" width="${S.f(x1 - bx)}" height="14" rx="7" style="fill:${S.renk('ok-soft')};stroke:${S.renk('ok')};stroke-width:1;opacity:.8"/>` +
+      S.t((bx + x1) / 2, ey - 13, 'böbrek', {a:'middle', c:'k', renk:'ok'});
+    const cent = [[0,'anında','start'],[17.5,'15–20 dk','middle'],[180,'2–4 sa','middle'],[1080,'12–24 sa','middle'],[7200,'5 gün','end']];
+    cent.forEach(([dk,ad,a], k) => {
+      const x = logx(L, dk);
+      s += P(S, `M${x} ${ey - 5} V${ey + 5}`, 'ink', 'none', 1.4) + S.t(x, ey + 21 + (S.dar && k % 2 ? 17 : 0), ad, {a, c:'k m'});
+    });
+    return s;
+  }
+  function zamanAkis(S, L, i, t) {
+    const [c0,c1] = L.cap, [a0,a1] = L.ara, [hx,hy,hrx] = L.hucre, [kx,ky,kw,kh] = L.kemik, cm = (c0 + c1) / 2;
+    let s = '';
+    if (i === 0) s += S.akis([ [cm,L.ust - 6],[cm,L.alt] ], t, {renk:'crit', n:6, r:4, hiz:.35});
+    if (i === 1) [.25,.5,.75].forEach((u,k) => { const y = L.ust + (L.alt - L.ust) * u; s += S.akis([ [cm,y],[a1 - 18,y + (k - 1) * 8] ], t + k * .3, {renk:'crit', n:3, r:4, hiz:.3}); });
+    if (i === 2) {
+      const giris = [hx - hrx + 4, hy];
+      s += S.akis([ [a0 + 40,hy + 6], giris ], t, {renk:'crit', n:3, r:4, hiz:.35}) +
+        S.akis([ [hx - hrx + 20, hy - 18], [a1 - 30, hy - 26] ], t, {renk:'warn', n:2, r:4, hiz:.3}) +
+        S.akis([ [a0 + 60, ky + kh * .55], [kx + 6, ky + kh * .55] ], t, {renk:'crit', n:3, r:4, hiz:.35}) +
+        S.akis([ [kx + 10, ky + kh * .3], [a1 - 26, ky + kh * .25] ], t, {renk:'ok', n:2, r:4, hiz:.3}) +
+        C(S, (a0 + a1) / 2 + (S.dar ? 10 : 30), hy - 32, 'K⁺ çıkar', 'warn') + C(S, (a0 + a1) / 2 + (S.dar ? 0 : 30), ky + kh * .25 - 10, 'Na⁺ · Ca²⁺', 'ok');
+    }
+    const dk = [0,17.5,180][i], x = logx(L, dk), ad = ['Plazma HCO₃⁻ · Hb','İnterstisyel HCO₃⁻','Proteinler · kemik'][i];
+    s += S.daire(x, L.ey, 8, {renk:'paper', dolgu:'crit', w:2}) + C(S, x, L.ey - 16, ad, 'crit', i === 0 ? 'start' : 'middle');
+    return s;
+  }
+  VIZ.yb02a_zaman = el => SEKIL.adim(el, {
+    baslik:'Asit yükünün bölmelere yayılması', vb:ZD.gen.vb, vbDar:ZD.dar.vb, hareket:true, oto:false,
+    ortak:(S,i) => bolmeler(S, S.dar ? ZD.dar : ZD.gen, i),
+    adimlar:GOR().zaman.map((g,i) => ({ad:g.ad, metin:g.metin, ciz:(S,t) => zamanAkis(S, S.dar ? ZD.dar : ZD.gen, i, t)}))
+  });
+
+  /* ---------- 5. HCl ve CO₂ yükü: kapiller–alveol modeli + ölçülen değerler ---------- */
+  const YUK = {
+    '0':{pa:40, hc:24, h:40, ph:'7,40', hc_s:'24', den:'24 × 40 / 24 = 40 nEq/L · pH 7,40', tep:'CO₂ + H₂O ⇌ H⁺ + HCO₃⁻'},
+    '1':{pa:40, hc:21, h:45.7, ph:'7,34', hc_s:'21', den:'24 × 40 / 21 = 45,7 nEq/L · pH 7,34', tep:'H⁺ + HCO₃⁻ → H₂O + CO₂ ↑'},
+    '2':{pa:80, hc:24.00004, h:80, ph:'7,10', hc_s:'24,00004', den:'24 × 80 / 24 = 80 nEq/L · pH 7,10', tep:'CO₂ + H₂O → H⁺ + HCO₃⁻ (1:1)'}
+  };
+  function reaksiyon(S, d, t) {
+    let s = P(S, 'M112 66 C82 66 70 34 98 20 C116 4 156 2 178 10 C204 0 248 6 252 30 C272 46 252 68 228 66 Z', 'basic', 'basic-soft', 1.6) +
+      S.t(176, 42, 'Alveol', {a:'middle', c:'k m'});
+    s += `<rect x="10" y="80" width="320" height="60" style="fill:${S.renk('crit-soft')};opacity:.7"/>` + P(S, 'M10 80 H330 M10 140 H330', 'crit', 'none', 2.2) +
+      S.t(14, 158, 'Kapiller kan', {c:'k m'});
+    const nHc = d === '1' ? 7 : 8;
+    for (let k = 0; k < nHc; k++) {
+      const x = 22 + ((k * 39 + t * 14) % 300), y = 98 + (k % 2) * 22;
+      s += S.daire(x, y, 5.5, {renk:'paper', dolgu:'basic', w:1.2});
+    }
+    if (d === '0') {
+      s += S.akis([ [176,92],[176,50] ], t, {renk:'muted', n:2, r:4.5, hiz:.3}) + S.akis([ [196,50],[196,92] ], t, {renk:'muted', n:2, r:4.5, hiz:.3});
+      [60,250].forEach((x,k) => { s += S.daire(x + ((t * 10) % 40), 110 + k * 6, 4.5, {renk:'paper', dolgu:'crit', w:1.2}); });
+    } else if (d === '1') {
+      s += S.akis([ [10,110],[170,110] ], t, {renk:'crit', n:4, r:4.5, hiz:.4}) +
+        S.akis([ [176,110],[176,40],[214,4] ], t, {renk:'muted', n:3, r:4.5, hiz:.35}) +
+        S.ok([ [222,14],[248,-4] ], {renk:'muted', w:2}) + S.t(260, 4, 'atılır', {c:'k m'});
+    } else {
+      for (let k = 0; k < 6; k++) s += S.daire(118 + k * 22, 30 + (k % 2) * 16, 4.5, {renk:'paper', dolgu:'muted', w:1.2});
+      s += S.akis([ [150,56],[150,104] ], t, {renk:'muted', n:3, r:4.5, hiz:.3}) + S.akis([ [210,56],[210,104] ], t + .5, {renk:'muted', n:3, r:4.5, hiz:.3});
+      for (let k = 0; k < 4; k++) s += S.daire(40 + ((k * 75 + t * 10) % 280), 118 - (k % 2) * 14, 4.5, {renk:'paper', dolgu:'crit', w:1.2});
+      s += S.rozet(292, 40, 'CO₂ birikir', {w:96, dolgu:'warn-soft', renk:'warn'});
+    }
+    s += S.t(170, 182, YUK[d].tep, {a:'middle', c:'b k'});
+    [['H⁺','crit',60],['HCO₃⁻','basic',150],['CO₂','muted',250]].forEach(([ad,r,x]) => {
+      s += S.daire(x - 14, 203, 5, {renk:'paper', dolgu:r, w:1.2}) + S.t(x - 4, 208, ad, {c:'k'});
+    });
+    return s;
+  }
+  function gostergeler(S, d, t) {
+    const b = YUK['0'], v = YUK[d], k = d === '0' ? 1 : ac(t);
+    const kol = [['PaCO₂','mmHg',b.pa,v.pa,90,'basic',String(v.pa)],['HCO₃⁻','mEq/L',b.hc,v.hc,30,'clin',v.hc_s],['H⁺','nEq/L',b.h,v.h,90,'crit',sayi(v.h,1)]];
+    let s = '';
+    kol.forEach(([ad,birim,b0,b1,mx,r,yazi], j) => {
+      const x = 45 + j * 90, y0 = 34, H = 140, deger = S.lerp(b0, b1, k), h = H * deger / mx;
+      s += `<rect x="${x - 20}" y="${y0}" width="40" height="${H}" rx="6" style="fill:${S.renk('paper')};stroke:${S.renk('line')};stroke-width:1.4"/>` +
+        `<rect x="${x - 20}" y="${S.f(y0 + H - h)}" width="40" height="${S.f(h)}" rx="6" style="fill:${S.renk(r + '-soft')};stroke:${S.renk(r)};stroke-width:1.6"/>` +
+        P(S, `M${x - 26} ${S.f(y0 + H - H * b0 / mx)} H${x + 26}`, 'ink', 'none', 1.3, .8, true) +
+        S.t(x, 24, yazi, {a:'middle', c:'b k'}) + S.t(x, 196, ad, {a:'middle', c:'b k'}) + S.t(x, 213, birim, {a:'middle', c:'k m'});
+    });
+    return s + S.t(135, 238, v.den, {a:'middle', c:'b k', renk:'clin'});
+  }
+  VIZ.yb02a_yuk = el => SEKIL.sahne(el, {
+    baslik:'HCl ve CO₂ yükünün karşılaştırılması', vb:[640,252], vbDar:[360,482], hareket:true,
+    secenek:{id:'d', ad:'Deney', liste:GOR().yuk.map((g,i) => ({d:String(i), ad:g.ad}))},
+    ciz:(S,t,p) => G(S.dar ? 'translate(10 10)' : 'translate(0 18)', reaksiyon(S, p.d, t)) + G(S.dar ? 'translate(45 240)' : 'translate(360 6)', gostergeler(S, p.d, t)),
+    metin:p => GOR().yuk[+p.d].metin
+  });
+
+  /* ---------- 6. Metabolik bozuklukta beklenen PaCO₂ bandı ---------- */
+  const alt = x => x < 24 ? 40 - 1.5 * (24 - x) : 40 + .25 * (x - 24);
+  const ust = x => x < 24 ? 40 - (24 - x) : 40 + (x - 24);
+  VIZ.yb02a_solunum = el => SEKIL.grafik(el, {
+    baslik:'Plazma HCO₃⁻ değerine göre beklenen PaCO₂', vb:[610,320], vbDar:[350,320],
+    x:{min:10, max:38, ad:'Plazma HCO₃⁻ (mEq/L)', adimlar:[10,17,24,31,38]},
+    y:{min:15, max:60, ad:'PaCO₂ (mmHg)', adimlar:[20,30,40,55]},
+    param:[{id:'h', ad:'Plazma HCO₃⁻', min:10.5, max:37.5, adim:0.5, deger:21, birim:'mEq/L'}],
+    egriler:[{f:ust, renk:'clin', w:2.4}, {f:alt, renk:'clin', w:2.4, kesik:true}],
+    yatay:() => [{y:55, ad:'≈ 55 mmHg üst sınır', renk:'warn'}],
+    ek:(S,p,X,Y) => {
+      const ptsU = [], ptsA = [];
+      for (let x = 10; x <= 38.001; x += .5) { ptsU.push([X(x), Y(ust(x))]); ptsA.push([X(x), Y(alt(x))]); }
+      const d = 'M' + ptsU.concat(ptsA.reverse()).map(q => S.f(q[0]) + ' ' + S.f(q[1])).join('L') + 'Z';
+      return `<path d="${d}" style="fill:${S.renk('clin-soft')};opacity:.75;stroke:none"/>` +
+        S.daire(X(10.5), Y(24), 5, {renk:'paper', dolgu:'warn', w:1.6}) + C(S, X(10.5) + 9, Y(24) - 9, 'örnek: 24', 'warn', 'start') +
+        S.t(X(24) + 5, Y(15) - 8, '24 / 40', {c:'k m'});
     },
-    metin(p) {
-      const r = solunum(p);
-      const kaynak = p.yon==='az' ? '[[K7 s. 2214]]' : '[[K7 s. 2215]]';
-      return `Başlangıç değerleri 24 mEq/L ve 40 mmHg alındığında, bikarbonattaki ${sayi(p.fark)} mEq/L ${p.yon==='az'?'azalma':'artış'} için beklenen PaCO₂ yaklaşık <b>${sayi(r.alt)}–${sayi(r.ust)} mmHg</b> olur. [[K7 s. 2213]] ${kaynak}`;
+    noktalar:p => [{x:p.h, y:alt(p.h), renk:'clin'}, {x:p.h, y:ust(p.h), renk:'clin'}],
+    dikey:p => [{x:p.h}],
+    okuma:p => {
+      const az = p.h < 24, fark = Math.abs(24 - p.h), a = Math.min(alt(p.h), ust(p.h)), u = Math.max(alt(p.h), ust(p.h));
+      if (!fark) return 'Başlangıç değerleri 24 mEq/L ve 40 mmHg alınmıştır. [[K7 s. 2213]]';
+      return `HCO₃⁻ ${sayi(p.h)} mEq/L, yani 24’e göre ${sayi(fark)} mEq/L ${az ? 'azalma' : 'artış'}: beklenen PaCO₂ yaklaşık <b>${sayi(a)}–${sayi(u)} mmHg</b>. ` +
+        (az ? 'Eğim her 1 mEq/L için 1–1,5 mmHg düşüştür. [[K7 s. 2214]]' : 'Eğim her 1 mEq/L için 0,25–1 mmHg artıştır; hipoksemi yanıtı sınırladığından PaCO₂ genellikle 55 mmHg’yi aşmaz. [[K7 s. 2215]]') + ' [[K7 s. 2213]]';
     }
   });
-  VIZ.yb02a_bobrek = el => adimlar(el,'bobrek','Asidemide renal yanıt',renalYol);
-  VIZ.yb02a_alkali = el => dallar(el,'alkali','Böbrekte bikarbonatın akıbeti');
-  VIZ.yb02a_baz = el => dallar(el,'baz','Baz fazlasının işareti');
+
+  /* ---------- 7–8. Tübül hücresi kesiti: lümen · fırçamsı kenar · hücre · peritübüler kapiller ---------- */
+  function tubul(S, ust) {
+    let s = `<rect x="8" y="22" width="86" height="280" style="fill:${S.renk('warn-soft')};opacity:.65"/>` + P(S, 'M8 22 V302', 'muted', 'none', 1.2, .7, true);
+    for (let y = 36; y <= 292; y += 13) s += P(S, `M112 ${y} H101 a4 4 0 0 1 0 -8 H112`, 'basic', 'basic-soft', 1);
+    s += P(S, 'M112 26 H252 Q262 26 262 36 V286 Q262 296 252 296 H112 Z', 'basic', 'basic-soft', 1.8) +
+      P(S, 'M108 26 H116 M108 296 H116', 'ink', 'none', 4);
+    s += `<rect x="284" y="22" width="68" height="280" style="fill:${S.renk('crit-soft')};opacity:.7"/>` + P(S, 'M284 22 V302 M352 22 V302', 'crit', 'none', 2.2);
+    [44,82,184,222,268].forEach((y,k) => { s += eritrosit(S, 318 + (k % 2 ? 9 : -9), y); });
+    s += S.t(50, 15, 'Lümen', {a:'middle', c:'b k'}) + S.t(187, 15, ust, {a:'middle', c:'b k'}) + S.t(318, 15, 'Kan', {a:'middle', c:'b k'}) +
+      S.ok([ [40,302],[40,322] ], {renk:'muted', w:1.8}) + S.t(52, 322, 'İdrar', {c:'k m'});
+    return s;
+  }
+  // Hücre içi karbonik anhidraz tepkimesi: H⁺ lümene, HCO₃⁻ kana
+  function hucreTepkime(S, t, yeni) {
+    return C(S, 200, 226, 'CO₂ + H₂O') + S.ok([ [200,210],[200,190] ], {renk:'ink', w:1.6}) + S.t(214, 205, 'KA', {c:'k m'}) +
+      C(S, 200, 180, 'H₂CO₃') + S.ok([ [186,166],[164,146] ], {renk:'crit', w:1.6}) + S.ok([ [214,166],[234,146] ], {renk:'basic', w:1.6}) +
+      C(S, 154, 140, 'H⁺', 'crit') + C(S, 240, 140, 'HCO₃⁻', 'basic') +
+      S.ok([ [262,128],[296,128] ], {renk:'basic', w:2}) + S.akis([ [244,128],[318,128],[318,300] ], t, {renk:'basic', n:4, r:4, hiz:.3}) +
+      C(S, 318, 156, 'HCO₃⁻', 'basic') + (yeni ? C(S, 318, 174, 'yeni', 'clin') : '');
+  }
+  const tasiyici = S => `<rect x="104" y="92" width="16" height="44" rx="8" style="fill:${S.renk('clin-soft')};stroke:${S.renk('clin')};stroke-width:1.6"/>`;
+  function hSalgi(S, t, na) {
+    return tasiyici(S) + S.ok([ [140,124],[66,124],[44,148] ], {renk:'crit', w:2}) + S.akis([ [140,124],[66,124],[44,148] ], t, {renk:'crit', n:3, r:3.6, hiz:.4}) +
+      (na ? S.ok([ [70,102],[150,102] ], {renk:'ok', w:2}) + C(S, 58, 107, 'Na⁺', 'ok') : '');
+  }
+  function bobrekCiz(S, i, t) {
+    let s = tubul(S, 'Tübül hücresi') + hucreTepkime(S, t, i > 0) + hSalgi(S, t, i < 2);
+    if (i === 0) {
+      s += S.ok([ [38,26],[38,48] ], {renk:'basic', w:1.6}) + C(S, 38, 66, 'HCO₃⁻', 'basic') + S.ok([ [38,74],[38,156] ], {renk:'basic', w:1.6}) +
+        C(S, 40, 178, 'H₂CO₃') + S.ok([ [40,186],[40,204] ], {renk:'ink', w:1.6}) + S.t(56, 200, 'KA', {c:'k m'}) +
+        C(S, 48, 226, 'CO₂ + H₂O') + S.ok([ [88,221],[154,221] ], {renk:'muted', w:2}) + S.akis([ [84,221],[156,221] ], t, {renk:'muted', n:2, r:4, hiz:.35});
+    } else if (i === 1) {
+      s += S.ok([ [38,26],[38,48] ], {renk:'basic', w:1.6}) + C(S, 38, 66, 'HPO₄²⁻', 'basic') + S.ok([ [38,74],[38,156] ], {renk:'basic', w:1.6}) +
+        C(S, 42, 178, 'H₂PO₄⁻', 'crit') + S.ok([ [40,188],[40,296] ], {renk:'crit', w:1.8}) + S.akis([ [40,188],[40,300] ], t, {renk:'crit', n:3, r:4, hiz:.3});
+    } else {
+      s += E(S, 205, 268, 46, 17, 'warn', 'warn-soft', 1.6) + P(S, 'M168 268 l8 -9 l8 16 l8 -16 l8 16 l8 -16 l8 16 l8 -16 l8 16 l8 -9', 'warn', 'none', 1, .55) +
+        C(S, 205, 273, 'Glutamin') + S.ok([ [160,262],[120,244],[70,236] ], {renk:'ok', w:2}) + S.akis([ [160,262],[120,244],[66,236] ], t, {renk:'ok', n:3, r:3.8, hiz:.35}) +
+        C(S, 132, 240, 'NH₃', 'ok') + S.ok([ [44,156],[42,246] ], {renk:'crit', w:1.6}) + C(S, 40, 266, 'NH₄⁺', 'crit') +
+        S.akis([ [40,272],[40,300] ], t, {renk:'crit', n:2, r:4, hiz:.3}) + P(S, 'M62 284 H96', 'crit', 'none', 1.6, .8, true) + C(S, 80, 290, '✕', 'crit');
+    }
+    return s;
+  }
+  function bobrekPanel(S, i) {
+    const sat = ['HCO₃⁻ → HCO₃⁻ geri kazanılır','HPO₄²⁻ → H₂PO₄⁻ · yeni HCO₃⁻','NH₃ → NH₄⁺ · yeni HCO₃⁻'];
+    const not = ['Proksimal %80–90 · distal %10–20','pK 6,8 · idrar pH 4,4’te tükenir','Asidemi NH₃ üretimini artırır'];
+    let s = S.t(0, 14, 'Lümende H⁺ alıcısı', {c:'b k'});
+    sat.forEach((a,k) => {
+      const y = 42 + k * 32, on = k === i;
+      s += `<rect x="-4" y="${y - 19}" width="254" height="28" rx="8" style="fill:${S.renk(on ? 'clin-soft' : 'paper')};stroke:${S.renk(on ? 'clin' : 'line')};stroke-width:${on ? 1.8 : 1}"/>` +
+        S.t(8, y, (k + 1) + '. ' + a, {c:on ? 'b k' : 'k', renk:on ? 'ink' : 'muted'});
+    });
+    return s + S.t(0, 146, not[i], {c:'k', renk:'clin'});
+  }
+  VIZ.yb02a_bobrek = el => SEKIL.adim(el, {
+    baslik:'Tübül hücresinde proton salgısı ve lümendeki alıcılar', vb:[640,340], vbDar:[360,505], hareket:true, oto:false,
+    adimlar:GOR().bobrek.map((g,i) => ({ad:g.ad, metin:g.metin, ciz:(S,t) => G(S.dar ? 'translate(0 8)' : 'translate(8 8)', bobrekCiz(S, i, t)) + G(S.dar ? 'translate(52 350)' : 'translate(388 100)', bobrekPanel(S, i))}))
+  });
+
+  function alkaliCiz(S, d, t) {
+    let s = tubul(S, d === '2' ? 'Distal tübül hücresi' : 'Proksimal tübül hücresi');
+    if (d === '0') {
+      s += S.ok([ [38,26],[38,48] ], {renk:'basic', w:1.6}) + C(S, 40, 66, 'HCO₃⁻ ↑', 'basic') +
+        S.ok([ [38,76],[38,296] ], {renk:'basic', w:2.4}) + S.akis([ [38,76],[38,300] ], t, {renk:'basic', n:8, r:4.2, hiz:.3}) +
+        tasiyici(S) + S.ok([ [70,114],[150,114] ], {renk:'basic', w:1.4, soluk:true}) + C(S, 200, 160, 'hızla', 'muted') + C(S, 200, 180, 'atılabilir', 'muted');
+    } else {
+      s += hucreTepkime(S, t, true) + hSalgi(S, t, d === '1');
+      if (d === '1') {
+        s += S.ok([ [70,80],[150,80] ], {renk:'basic', w:1.4, soluk:true}) + C(S, 58, 85, 'Cl⁻', 'muted') +
+          C(S, 52, 200, 'Cl⁻ < 10', 'warn') + C(S, 52, 218, 'mEq/L', 'warn') + C(S, 318, 206, 'Hacim ↓', 'crit');
+      } else {
+        s += `<rect x="104" y="58" width="16" height="22" rx="5" style="fill:${S.renk('ok-soft')};stroke:${S.renk('ok')};stroke-width:1.6"/>` +
+          S.ok([ [70,69],[150,69] ], {renk:'ok', w:2}) + C(S, 58, 74, 'Na⁺', 'ok') + S.t(130, 150, 'ATP', {c:'k m'});
+        const hex = (x, y) => P(S, `M${x - 8} ${y} l4 -7 h8 l4 7 l-4 7 h-8 Z`, 'clin', 'clin-soft', 1.6);
+        const q = S.boyunca([ [330,60],[226,60] ], (t * .25) % 1);
+        s += hex(q[0], q[1]) + E(S, 214, 60, 13, 9, 'clin', 'paper', 1.6) + C(S, 214, 44, 'Aldosteron', 'clin');
+      }
+    }
+    return s;
+  }
+  function alkaliPanel(S, d) {
+    const sev = {'0':[.5,.85,.55], '1':[.85,.15,.12], '2':[.85,.15,.55]}[d];
+    let s = S.t(0, 14, 'Sonuç (şematik)', {c:'b k'});
+    ['Kan HCO₃⁻','İdrar HCO₃⁻','İdrar Cl⁻'].forEach((ad,k) => {
+      const y = 50 + k * 40, r = ['clin','basic','warn'][k];
+      s += S.t(0, y + 5, ad, {c:'b k'}) + `<rect x="110" y="${y - 7}" width="140" height="14" rx="7" style="fill:${S.renk('paper')};stroke:${S.renk('line')};stroke-width:1.2"/>` +
+        `<rect x="110" y="${y - 7}" width="${S.f(140 * sev[k])}" height="14" rx="7" style="fill:${S.renk(r + '-soft')};stroke:${S.renk(r)};stroke-width:1.4"/>`;
+    });
+    s += P(S, 'M152 126 V148', 'warn', 'none', 2) + S.t(152, 166, '10 mEq/L', {a:'middle', c:'k', renk:'warn'});
+    return s;
+  }
+  VIZ.yb02a_alkali = el => SEKIL.sahne(el, {
+    baslik:'Bikarbonatın atıldığı ve korunduğu koşullar', vb:[640,340], vbDar:[360,520], hareket:true,
+    secenek:{id:'d', ad:'Koşul', liste:GOR().alkali.map((g,i) => ({d:String(i), ad:g.ad}))},
+    ciz:(S,t,p) => G(S.dar ? 'translate(0 8)' : 'translate(8 8)', alkaliCiz(S, p.d, t)) + G(S.dar ? 'translate(52 346)' : 'translate(388 92)', alkaliPanel(S, p.d)),
+    metin:p => GOR().alkali[+p.d].metin
+  });
+
+  /* ---------- 9. Baz fazlası: standart koşullarda titrasyon ---------- */
+  function titrasyon(S, be, t) {
+    const baz = be < 0, mik = Math.abs(be), k = mik ? ac(t, 3) : 1, r = baz ? 'basic' : 'warn';
+    let s = S.t(66, 16, 'Standart koşul', {a:'middle', c:'b k'}) +
+      S.rozet(66, 42, '37 °C', {w:124, dolgu:'paper', renk:'line'}) + S.rozet(66, 76, 'SO₂ %100', {w:124, dolgu:'paper', renk:'line'}) +
+      S.rozet(66, 110, 'PaCO₂ 40 mmHg', {w:124, dolgu:'paper', renk:'line'}) + S.rozet(66, 150, 'Hb ölçülür', {w:124, dolgu:'warn-soft', renk:'warn'});
+    // büret
+    const bos = mik ? 22 + 100 * (mik / 15) * k : 22;
+    s += `<rect x="168" y="${S.f(bos)}" width="16" height="${S.f(150 - bos)}" style="fill:${S.renk(mik ? r + '-soft' : 'paper')}"/>` +
+      `<rect x="166" y="10" width="20" height="142" rx="4" style="fill:none;stroke:${S.renk('muted')};stroke-width:1.8"/>`;
+    for (let y = 24; y <= 140; y += 12) s += P(S, `M166 ${y} h${y % 36 === 0 ? 9 : 5}`, 'muted', 'none', 1);
+    s += P(S, 'M171 152 L176 172 L181 152', 'muted', 'paper', 1.6) + `<rect x="158" y="156" width="36" height="8" rx="3" style="fill:${S.renk('line')};stroke:${S.renk('muted')};stroke-width:1.2"/>` +
+      S.t(196, 34, mik ? (baz ? 'baz' : 'asit') : '—', {c:'b k', renk:mik ? r : 'muted'});
+    if (mik && k < 1) s += S.akis([ [176,176],[176,232] ], t, {renk:r, n:2, r:4, hiz:.9});
+    // beher ve kan örneği
+    s += P(S, 'M120 228 H232 V282 Q232 292 222 292 H130 Q120 292 120 282 Z', 'none', 'crit-soft', 0) +
+      P(S, 'M116 198 V284 Q116 296 128 296 H224 Q236 296 236 284 V198', 'muted', 'none', 2) + C(S, 176, 268, 'Kan örneği');
+    // pH ölçeği
+    const yph = 150 - Math.max(-110, Math.min(110, be * 6.5)) * (1 - k);
+    s += `<rect x="282" y="36" width="16" height="114" rx="4" style="fill:${S.renk('basic-soft')};stroke:${S.renk('basic')};stroke-width:1"/>` +
+      `<rect x="282" y="150" width="16" height="114" rx="4" style="fill:${S.renk('crit-soft')};stroke:${S.renk('crit')};stroke-width:1"/>` +
+      P(S, 'M276 150 H304', 'ink', 'none', 2) + S.t(290, 28, 'alkali', {a:'middle', c:'k m'}) + S.t(290, 282, 'asidik', {a:'middle', c:'k m'}) +
+      P(S, `M300 ${S.f(yph)} l12 -7 v14 Z`, 'ink', 'accent', 1.4) + C(S, S.dar ? 276 : 316, S.dar ? 140 : 145, 'pH 7,40', 'ink', S.dar ? 'end' : 'start');
+    return s;
+  }
+  function bePanel(S, be) {
+    const X = v => 125 + v * 125 / 15;
+    return S.t(0, 14, 'Baz fazlası (mEq/L)', {c:'b k'}) +
+      `<rect x="0" y="40" width="125" height="18" rx="4" style="fill:${S.renk('crit-soft')};stroke:${S.renk('crit')};stroke-width:1"/>` +
+      `<rect x="125" y="40" width="125" height="18" rx="4" style="fill:${S.renk('basic-soft')};stroke:${S.renk('basic')};stroke-width:1"/>` +
+      P(S, 'M125 34 V64', 'ink', 'none', 1.6) + S.t(0, 82, '−15', {c:'k m'}) + S.t(125, 82, '0', {a:'middle', c:'k m'}) + S.t(250, 82, '+15', {a:'end', c:'k m'}) +
+      P(S, `M${S.f(X(be))} 38 l-7 -12 h14 Z`, 'ink', 'accent', 1.4) +
+      S.t(62, 106, 'metabolik asidoz', {a:'middle', c:'k', renk:'crit'}) + S.t(188, 106, 'metabolik alkaloz', {a:'middle', c:'k', renk:'basic'});
+  }
+  VIZ.yb02a_baz = el => SEKIL.sahne(el, {
+    baslik:'Baz fazlası: pH 7,40’a dönmek için gereken ekleme', vb:[640,300], vbDar:[360,432], hareket:true, sure:5,
+    param:[{id:'be', ad:'Baz fazlası', min:-15, max:15, adim:1, deger:-8, birim:'mEq/L'}],
+    ciz:(S,t,p) => G(S.dar ? 'translate(0 2)' : 'translate(12 2)', titrasyon(S, p.be, t)) + G(S.dar ? 'translate(55 312)' : 'translate(380 110)', bePanel(S, p.be)),
+    metin:p => p.be < 0 ? GOR().baz[0].metin + ` Seçilen örnekte yaklaşık <b>${-p.be} mEq/L baz</b> eklenir.` :
+      p.be > 0 ? GOR().baz[1].metin + ` Seçilen örnekte yaklaşık <b>${p.be} mEq/L asit</b> eklenir.` :
+      'Baz fazlası sıfırken standart koşullardaki örneği pH 7,40’a getirmek için asit ya da baz eklemek gerekmez. [[K7 s. 2220]]'
+  });
+  VIZ.yb02a_kangazi_res = el => SEKIL.cizim(el, {
+    baslik:'Arteriyel kan gazı örneği ve analizör',
+    giris:'Bir nokta seçerek ölçülen ve hesaplanan değerleri inceleyin.',
+    gorunumler:[{ad:'Kan gazı seti', resim:'img/yogun/02a-kangazi.webp', en:1024, boy:683, noktalar:[
+      {x:320, y:180, ad:'Heparinli enjektör', metin:'Arter kanı örneğinde pH ve PaCO₂ ölçülür. [[K7 s. 2211]]'},
+      {x:527, y:298, ad:'Kapaklı arter kanı örneği', metin:'Ölçülen pH ve PaCO₂ değerlerinden HCO₃⁻ hesaplanır. [[K7 s. 2211]]'},
+      {x:808, y:456, ad:'Analizörün örnek girişi', metin:'pH ve PaCO₂ ölçülür. HCO₃⁻ ve baz fazlası hesaplanır. Baz fazlasının hesabı için hemoglobin derişimi de ölçülür. [[K7 s. 2211]] [[K7 s. 2220]]'}
+    ]}]
+  });
+
+  VIZ.yb02a_nefron_res = el => SEKIL.cizim(el, {
+    baslik:'Nefronun tübülleri ve peritübüler kapiller',
+    giris:'Bir yapı seçerek süzülen bikarbonatın ve salgılanan protonun yolunu izleyin.',
+    gorunumler:[{ad:'Nefron', resim:'img/yogun/02a-nefron.webp', en:1024, boy:683, noktalar:[
+      {x:460, y:140, ad:'Glomerül ve Bowman kapsülü', metin:'Glomerülde süzülen HCO₃⁻ tübül sıvısına geçer. [[K7 s. 2216]]'},
+      {x:206, y:102, ad:'Proksimal tübül', metin:'Süzülen HCO₃⁻ yükünün %80–90’ı burada Na⁺ ile geri emilir. Tübül hücreleri glutaminden NH₃ üretir. [[K7 s. 2216]] [[K7 s. 2218]]'},
+      {x:155, y:191, ad:'Fırçamsı kenar', metin:'Lümene bakan yüzeyde karbonik anhidraz, H₂CO₃’ün CO₂ ve suya dönüşmesini hızlandırır. [[K7 s. 2216]]'},
+      {x:415, y:644, ad:'Henle kulpu', metin:'Süzüntü proksimal tübülden Henle kulpuna, oradan distal tübüle geçer. HCO₃⁻ geri emiliminin %80–90’ı kulptan önce, kalan %10–20’si distalde olur. [[K7 s. 2216]]'},
+      {x:729, y:162, ad:'Distal tübül', metin:'HCO₃⁻ yükünün kalan %10–20’si burada geri emilir. H⁺ pompası Na⁺’dan bağımsız çalışabilir ve idrar pH’sı 4,4’e inebilir. Aldosteron distal H⁺ salgısını artırır. [[K7 s. 2216]] [[K7 s. 2220]]'},
+      {x:918, y:371, ad:'Toplayıcı kanal', metin:'Lümene salgılanan H⁺ idrarda H₂PO₄⁻ ve NH₄⁺ olarak atılır; NH₄⁺ tübül içinde hapsolur. [[K7 s. 2217–2219]]'},
+      {x:707, y:74, ad:'Peritübüler kapiller', metin:'Tübül hücresinde oluşan HCO₃⁻ kana geçer. [[K7 s. 2216]]'}
+    ]}]
+  });
 })();

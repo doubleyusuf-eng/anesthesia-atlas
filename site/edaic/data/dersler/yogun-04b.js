@@ -98,7 +98,7 @@ ${yb04bSekil('per','Kan akımını hangi mekanizma azaltıyor?')}
 <p>İlgili dersler · <a href="#/dersler/fizyoloji/67">Renal kan akımı</a> · <a href="#/dersler/fizyoloji/68">Filtrasyon ve geri emilim</a> · <a href="#/dersler/klinik/13b">Hepatorenal sendrom</a></p></section>
 <section class="wrap blk ders-sec" id="yb04b-post"><h2>Postrenal azotemi: tıkanıklık nerede?</h2>
 <p class="intro">İdrar yolundaki tıkanıklığın azotemiyle birlikte oligüri veya anüri yapması için genellikle her iki böbreğin idrar akımı engellenmelidir. [[K7 s. 2476]]</p>
-${yb04bSekil('post','Tıkanma düzeyini seçin')}
+${yb04bSekil('post','İki taraflı üreter tıkanıklığında genişleme nerede?')}
 <ul><li><b>Alt idrar yolu.</b> Üretra veya mesane çıkışı tıkanabilir, nörojenik mesane de çıkış sorunu oluşturabilir. [[K7 s. 2475]] Distandü mesanenin üst sınırı perküsyonla saptanabilir veya dolu mesane yatak başı ultrasonla görülebilir. [[K7 s. 2476]]</li>
 <li><b>Üreterin içi.</b> İki taraflı tıkanıklık taş, tümör, pıhtı veya papiller nekroza bağlı olabilir. [[K7 s. 2475–2476]]</li>
 <li><b>Üreterin dışı.</b> Abdominal veya pelvik tümör, retroperitoneal fibrozis ya da cerrahi sırasında üreterin bağlanması akımı engelleyebilir. [[K7 s. 2476]]</li></ul>
@@ -133,7 +133,7 @@ ${yb04bSekil('hasar','Yetersiz oksijen sunumundan filtrasyon kaybına')}
 <li><b>İntrinsik hastalık ve yatkınlık.</b> Glomerül hastalığı ve interstisyel nefrit intrinsik nedenlerdir. [[K7 s. 2479]] Önceden bozuk böbrek işlevi, ileri yaş, aterosklerotik damar hastalığı, diyabet ve dehidratasyon ABH’ye yatkınlık oluşturur. [[K7 s. 2478]]</li></ul>
 <h3>Günlük idrar hacmi ne söyler?</h3>
 ${yb04bSekil('hacim','İdrar hacmine göre hangi tanım geçerli?')}
-<p class="viz-foot">Şerit nitel bir gösterimdir. [[K7 s. 2479]] Anüri eşiği oligüri aralığının içinde yer alır. [[K7 s. 2479]]</p>
+<p class="viz-foot">Kaptaki sıvı düzeyi her sınıf için temsili bir örnektir. [[K7 s. 2479]] Anüri eşiği oligüri aralığının içinde yer alır. [[K7 s. 2479]]</p>
 <ul><li><b>Nonoligürik ABH.</b> İdrar hacmi >400 mL/gündür, olguların %50’ye kadarını oluşturur ve idrar sodyumu oligürik hastalardakinden genellikle düşüktür. [[K7 s. 2479]]</li>
 <li><b>Oligürik ABH.</b> Kitap günlük idrar hacmi &lt;400 mL olduğunda oligürik biçimden söz eder. [[K7 s. 2479]]</li>
 <li><b>Anürik ABH.</b> Günlük hacim &lt;100 mL olduğunda kullanılan tanımdır. [[K7 s. 2479]]</li></ul>
@@ -141,7 +141,10 @@ ${yb04bSekil('hacim','İdrar hacmine göre hangi tanım geçerli?')}
 
 <section class="wrap blk ders-sec" id="yb04b-destek"><h2>Destek tedavisini bulguya göre seçmek</h2>
 <p class="intro">ABH yoğun bakım yatışlarının yaklaşık %15’inden sorumludur, mortalitesi ve bakım maliyeti yüksektir ve tedavi ağırlıkla destekleyicidir. [[K7 s. 2480]]</p>
-${yb04bSekil('destek','Elektrolit veya asit–baz bozukluğunu seçin')}
+<table class="tbl yb04b-tablo"><caption>Bulguya göre destek tedavisi</caption><thead><tr><th scope="col">Bulgu</th><th scope="col">Yaklaşım</th></tr></thead><tbody>
+${YB04B_YOLLAR.destek.map(([ad,girdi,bulgu,sonuc,aciklama])=>`<tr><th scope="row">${ad}</th><td>${yb04bGuvenli(bulgu)} · ${yb04bGuvenli(sonuc)}. ${aciklama}</td></tr>`).join('')}
+</tbody></table>
+${yb04bSekil('destek','Su miktarı sodyum yoğunluğunu nasıl değiştirir?')}
 <ul><li><b>Günlük plan.</b> Oligüri veya anüride sıvı, sodyum, potasyum ve fosfor alımını kısıtla, sıvı planını günlük ağırlıkla izle. [[K7 s. 2480]]</li>
 <li><b>Nedene özgü tedavi.</b> Glomerülonefrit veya vaskülite bağlı hasar glukokortikoidlere yanıt verebilir. [[K7 s. 2480]] Hacim yükü veya rabdomiyoliz gibi olağan endikasyonlarda diüretiklerin yeri vardır. [[K7 s. 2480]]</li>
 <li><b>İlaç dozu.</b> Böbrekten atılan ilaçların dozunu tahmini glomerüler filtrasyon hızına veya ölçülen kreatinin klirensine göre ayarla. [[K7 s. 2480]]</li></ul>

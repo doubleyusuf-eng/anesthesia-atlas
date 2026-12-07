@@ -76,11 +76,11 @@ const YB02A_GORUNUM = {
     ['bobrek','Renal asit atılımı'], ['alkali','Alkalozun sürmesi'], ['baz','Baz fazlası'],
     ['p1','Part I'], ['p2','Part II'], ['ozet','Özet']
   ];
-  function sekil(id, baslik, aciklama) {
+  function sekil(id, baslik, aciklama, foot) {
     const gorunum = YB02A_GORUNUM[id] || [];
     return `<div class="viz yb02a-sekil"><div class="viz-head"><h3>${baslik}</h3></div>
       <div data-viz="yb02a_${id}">${gorunum.map(g => `<p><b>${g.ad}.</b> ${g.metin}</p>`).join('')}</div>
-      <p class="viz-cap" aria-live="polite">${aciklama || ''}</p></div>`;
+      <p class="viz-cap" aria-live="polite">${aciklama || ''}</p>${foot ? `<p class="viz-foot">${foot}</p>` : ''}</div>`;
   }
   SAYFALAR['dersler/yogun/02a'] = {
     grup:'dersler', eyebrow:'Yoğun bakım · Bölüm 2 · Ders 02a', baslik:'Asit–baz kimyası, tamponlar ve kompansasyon',
@@ -104,7 +104,7 @@ ${sekil('ph','pH’yi değiştirin, H⁺ derişimini okuyun','H⁺ derişimi pH 
 
 <section class="wrap blk ders-sec" id="yb02a-iyon"><h2>H⁺ derişimini hangi değişkenler belirler?</h2>
 <p class="intro">Fizyolojik sıvıda H⁺ derişimini öngörmek için güçlü iyon farkını, PaCO₂’yi ve toplam zayıf asit derişimini birlikte değerlendirin. [[K7 s. 2203–2207]]</p>
-${sekil('iyon','Üç bağımsız değişkeni inceleyin')}
+${sekil('iyon','Üç bağımsız değişkeni inceleyin','','Sütun yükseklikleri şematiktir; iki sütunun toplam yükü elektronötralite gereği eşittir. SIG = SIDa − SIDe. [[K7 s. 2207]]')}
 <p><b>Yük ve kütle dengesi.</b> H⁺ güçlü iyonlar arasında sayılmaz, çünkü su tam ayrışmaz. [[K7 s. 2207]] Bağımsız değişkenlerden biri değiştiğinde suyun ayrışması H⁺ üretir veya tüketir ve böylece elektriksel nötrlük ile kütlenin korunumu sağlanır. [[K7 s. 2207]] Güçlü iyonların yükleri birbirini karşılamıyorsa çözeltide farkı dengeleyen başka iyonlar bulunmalıdır. [[K7 s. 2207]]</p>
 <p>Görünür güçlü iyon farkından etkin güçlü iyon farkı (SIDe) çıkarıldığında güçlü iyon açığı (SIG) bulunur. [[K7 s. 2207]] Bu fark anyon açığını temsil eder. [[K7 s. 2207]]</p>
 <div class="cols">
@@ -118,7 +118,8 @@ ${sekil('iyon','Üç bağımsız değişkeni inceleyin')}
 
 <section class="wrap blk ders-sec" id="yb02a-tani"><h2>Kan gazındaki durum ve onu oluşturan süreç</h2>
 <p class="intro">Arteriyel pH bütün süreçlerin net sonucunu, birincil değişken ise bozukluğun türünü gösterir. [[K7 s. 2208–2210]]</p>
-${sekil('tani','Basit bozuklukta pH ve birincil değişkeni eşleştirin')}
+${sekil('tani','Basit bozuklukta pH ve birincil değişkeni eşleştirin','','Önce pH net durumu, sonra birincil değişken bozukluğun türünü belirler. [[K7 s. 2208–2210]]')}
+${sekil('kangazi_res','Arteriyel kan gazında ölçülen ve hesaplanan değerler')}
 <p>Erişkinde arteriyel pH’nin olağan aralığı 7,35–7,45’tir. [[K7 s. 2209–2210]] Bu aralığın altındaki ölçüm <b>asidemi</b>, üstündeki ölçüm <b>alkalemi</b> adını alır. [[K7 s. 2210]] Bir sürecin asidoz veya alkaloz diye adlandırılması ise pH’yi hangi yöne çektiğine bağlıdır. [[K7 s. 2208]]</p>
 <p><b>Basit mi, karma mı?</b> Bir patolojik süreç basit bozukluk, iki ya da daha fazla birincil süreç karma bozukluk oluşturur. [[K7 s. 2209]] İkincil fizyolojik yanıtı kompansasyon olarak adlandırın: örneğin “solunumsal kompansasyonlu metabolik asidoz”. [[K7 s. 2208]]</p>
 <details class="card"><summary>İki değişken aynı yönde hareket ediyorsa hangisi birincil?</summary>
@@ -130,14 +131,14 @@ ${sekil('tani','Basit bozuklukta pH ve birincil değişkeni eşleştirin')}
 
 <section class="wrap blk ders-sec" id="yb02a-zaman"><h2>Bir asit yükünü önce hangi tampon karşılar?</h2>
 <p class="intro">İlk savunma kimyasal tamponlamadır, ardından mümkünse solunumsal yanıt ve daha yavaş gelişen renal kompansasyon gelir. [[K7 s. 2210]]</p>
-${sekil('zaman','Tamponların devreye giriş sırasını izleyin')}
+${sekil('zaman','Tamponların devreye giriş sırasını izleyin','','Zaman ekseni logaritmiktir; renal yanıt 12–24 saatte belirginleşir, en yüksek düzeye 5 günde ulaşabilir. [[K7 s. 2210]] [[K7 s. 2216]]')}
 <p>Hücre dışında karbonik asit/bikarbonat (H₂CO₃/HCO₃⁻), eritrositte hemoglobin (HbH/Hb⁻), diğer hücrelerde ise muhtemelen başlıca proteinler (PrH/Pr⁻) etkilidir. [[K7 s. 2210]] İdrarda fosfat (H₂PO₄⁻/HPO₄²⁻) ve amonyak/amonyum (NH₃/NH₄⁺) önem kazanır. [[K7 s. 2210]]</p>
 <p>Hücre dışındaki H⁺, hücre içindeki K⁺ veya kemikteki Na⁺ ve Ca²⁺ ile yer değiştirebilir. [[K7 s. 2210]] Asit yükü kemikte demineralizasyona ve CaCO₃ ile CaHPO₄ gibi alkali bileşiklerin açığa çıkmasına neden olabilir. [[K7 s. 2210]] NaHCO₃ biçimindeki alkali yükü ise kemikte karbonat birikimini artırır. [[K7 s. 2210]]</p>
 <p>Böbrek yanıtı tamponlamadan daha yavaş gelişse de etkilidir: altta yatan patolojik süreç devam ederken bile arteriyel pH’yi normale yaklaştırabilir. [[K7 s. 2210]]</p></section>
 
 <section class="wrap blk ders-sec" id="yb02a-yuk"><h2>Bikarbonat neden iki asit yüküne farklı yanıt verir?</h2>
 <p class="intro">Uçucu olmayan asit bikarbonat tüketir, oysa CO₂ birikiminde tek başına bikarbonat çiftinin sağladığı tamponlama çok sınırlıdır. [[K7 s. 2212–2213]]</p>
-${sekil('yuk','Aynı başlangıçtan HCl ve CO₂ yükünü karşılaştırın')}
+${sekil('yuk','Aynı başlangıçtan HCl ve CO₂ yükünü karşılaştırın','','Kesikli çizgi başlangıç değeridir. Sayılar kitabın örneğindendir; nokta sayıları şematiktir. [[K7 s. 2212–2213]]')}
 <p>Karbonik anhidraz CO₂’nin suyla birleşmesini hızlandırır ve oluşan H₂CO₃, H⁺ ile HCO₃⁻ arasında denge kurar. [[K7 s. 2211]] Çözünmüş CO₂ için 0,03 × PaCO₂ kullanıldığında oran, pH = 6,1 + log₁₀([HCO₃⁻]/(0,03 × PaCO₂)) biçiminde yazılır. [[K7 s. 2206]] [[K7 s. 2211]]</p>
 <p>Bu çiftin pK′ değeri olan 6,1 arteriyel pH 7,40’tan uzaktır. [[K7 s. 2211]] Yine de hücre dışında bikarbonat boldur ve oranın iki bileşeni ayrı organların denetimindedir: akciğerler PaCO₂’yi, böbrekler plazma bikarbonatını düzenler. [[K7 s. 2211]]</p>
 <div class="card"><h3>Kan gazından bikarbonatı bulun</h3><p>Pratik bağıntı [H⁺] (nEq/L) ≈ 24 × PaCO₂ (mmHg) / [HCO₃⁻] (mEq/L) şeklindedir. [[K7 s. 2211–2213]] Kitabın yaklaşık dönüşümünde 7,40’ın altında her 0,01 pH düşüşü H⁺ için 1,25 nEq/L artışa, üstünde her 0,01 yükseliş 0,8 nEq/L azalmaya karşılık gelir. [[K7 s. 2211]]</p>
@@ -151,7 +152,7 @@ ${sekil('yuk','Aynı başlangıçtan HCl ve CO₂ yükünü karşılaştırın')
 
 <section class="wrap blk ders-sec" id="yb02a-solunum"><h2>Metabolik değişime karşı beklenen PaCO₂</h2>
 <p class="intro">Metabolik asidoz ventilasyonu uyarır, metabolik alkalozda ise hipoventilasyonun derecesini gelişen hipoksemi sınırlar. [[K7 s. 2214–2215]]</p>
-${sekil('solunum','Bikarbonat değişince beklenen PaCO₂ aralığını bulun','Başlangıçta HCO₃⁻ 24 mEq/L ve PaCO₂ 40 mmHg alınmıştır. [[K7 s. 2213]]')}
+${sekil('solunum','Bikarbonat değişince beklenen PaCO₂ aralığını bulun','Başlangıçta HCO₃⁻ 24 mEq/L ve PaCO₂ 40 mmHg alınmıştır. [[K7 s. 2213]]','Düz çizgi beklenen aralığın büyük, kesikli çizgi küçük PaCO₂ ucudur; turuncu nokta Part II örneğidir (HCO₃⁻ 10,5, PaCO₂ 24). [[K7 s. 2212–2215]]')}
 <details class="card"><summary>Şekildeki aralığı elde hesaplayın</summary>
 <p>Metabolik asidoz dalında 3 mEq/L’lik değişimi seçin: bikarbonat 24’ten 21 mEq/L’ye iner. [[K7 s. 2213–2214]] PaCO₂’de beklenen düşüşün küçük ucu 3 × 1 = 3 mmHg, büyük ucu 3 × 1,5 = 4,5 mmHg’dir. [[K7 s. 2214]] Bunları 40 mmHg’den çıkardığınızda beklenen basınç aralığı 35,5–37 mmHg olur. [[K7 s. 2213–2214]]</p>
 <p>Önceki HCl deneyinde 40 mmHg sabit alınmıştı, çünkü orada yalnızca tampon tepkimesiyle açığa çıkan CO₂’nin atılması inceleniyordu. [[K7 s. 2213]] Buradaki ek PaCO₂ düşüşü, medüller uyarıyla gelişen ventilasyon artışının katkısıdır. [[K7 s. 2214]]</p>
@@ -164,7 +165,8 @@ ${sekil('solunum','Bikarbonat değişince beklenen PaCO₂ aralığını bulun',
 
 <section class="wrap blk ders-sec" id="yb02a-bobrek"><h2>Böbrek süzülen bazı nasıl korur, yeni bazı nasıl kazanır?</h2>
 <p class="intro">Asidemide böbrek süzülmüş bikarbonatın geri emilimini, titre edilebilir asit atılımını ve amonyak üretimini artırır. [[K7 s. 2202]] [[K7 s. 2216]]</p>
-${sekil('bobrek','Protonun lümendeki alıcısını izleyin')}
+${sekil('bobrek','Protonun lümendeki alıcısını izleyin','','KA: karbonik anhidraz. Lümen, tübül hücresi ve peritübüler kapiller soldan sağa. [[K7 s. 2216–2219]]')}
+${sekil('nefron_res','Nefron boyunca bikarbonat ve asit atılımı')}
 <p><b>Yanıtın zamanı.</b> Bu mekanizmalar muhtemelen hemen etkinleşir, fakat etkileri genellikle 12–24 saat içinde belirginleşir ve en yüksek yanıta ulaşmak beş günü bulabilir. [[K7 s. 2216]] Böylece böbrek hem solunumsal hem de metabolik bozukluk sırasında pH üzerinde etkili olabilir. [[K7 s. 2215]]</p>
 <details class="card"><summary>Kana geçen bikarbonat hangi aşamada yenidir?</summary>
 <p>İlk aşamada lümen tarafındaki protonun alıcısı zaten süzülmüş bikarbonattır. [[K7 s. 2216]] Hücreden kana bir bikarbonat girerken lümendeki bir bikarbonat harcanır ve süzülen baz dolaşıma geri kazandırılmış olur. [[K7 s. 2216]] Lümen tarafında oluşan CO₂ hücreye döndüğünde döngünün başlangıcında kullanılan CO₂’nin yerini alabilir. [[K7 s. 2216]]</p>
@@ -178,13 +180,13 @@ ${sekil('bobrek','Protonun lümendeki alıcısını izleyin')}
 
 <section class="wrap blk ders-sec" id="yb02a-alkali"><h2>Böbrek baz atabilirken alkaloz nasıl sürer?</h2>
 <p class="intro">Böbrek bikarbonatı hızla atabildiği için metabolik alkaloz genellikle sodyum eksikliği veya mineralokortikoid fazlalığıyla birlikte görülür. [[K7 s. 2219–2220]]</p>
-${sekil('alkali','Bikarbonatın atıldığı ve korunduğu koşulları karşılaştırın')}
+${sekil('alkali','Bikarbonatın atıldığı ve korunduğu koşulları karşılaştırın','','Sağdaki çubuklar yönü gösterir, ölçek şematiktir; tek sayı idrar Cl⁻ eşiğidir. [[K7 s. 2219–2220]]')}
 <p>Sodyum eksikliğinde hücre dışı hacim azalır ve proksimal tübülde sodyumu geri kazanma eğilimi güçlenir. [[K7 s. 2220]] Sodyum geri emilimine karşılık artan H⁺ salgısı, bikarbonat oluşumunu da destekler. [[K7 s. 2220]]</p>
 <p>Mineralokortikoid etkinliği artmışsa sodyum ve klorür eksikliği olmasa bile metabolik alkaloz görülebilir. [[K7 s. 2220]] Bu nedenle aynı kan gazı görünümüne proksimalde hacim kaybına verilen yanıtla veya distalde artmış aldosteron etkisiyle ulaşılabilir. [[K7 s. 2220]]</p></section>
 
 <section class="wrap blk ders-sec" id="yb02a-baz"><h2>Baz fazlasının işareti neyi gösterir?</h2>
 <p class="intro">Baz fazlası, kanın karbonik olmayan tamponlarını da hesaba katarak bozukluğun metabolik bileşenini özetler. [[K7 s. 2220]]</p>
-${sekil('baz','Standart koşullarda hangi yönde düzeltme gerekir?')}
+${sekil('baz','Standart koşullarda hangi yönde düzeltme gerekir?','','Kaydırıcıdaki değerler örnektir; baz fazlası klinikte hemoglobin ölçülerek nomogramdan bulunur. [[K7 s. 2220]]')}
 <p>Kan tam oksijen doygunluğunda ve 37 °C’de ele alınır, PaCO₂ 40 mmHg’ye getirilir. [[K7 s. 2220]] Bu koşullarda pH’yi 7,40’a döndürmek için gereken asit ya da baz miktarı mEq/L cinsinden ifade edilir. [[K7 s. 2220]]</p>
 <p><b>İki ölçümü birlikte okuyun.</b> Arteriyel pH gerçek örnekteki birincil süreçlerin ve fizyolojik yanıtların toplam etkisini gösterir. [[K7 s. 2209–2210]] Baz fazlasını yorumlarken ise PaCO₂ standart düzeyde tutulduğu için soru, metabolik bileşeni karşılamak üzere ne kadar asit veya baz gerektiğidir. [[K7 s. 2220]]</p>
 <p>Hesapta hemoglobinin de katkısı bulunduğundan hemoglobin derişimini ölçmek gerekir ve baz fazlası genellikle bir nomogramdan elde edilir. [[K7 s. 2220]]</p></section>

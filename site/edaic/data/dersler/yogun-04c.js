@@ -56,6 +56,11 @@ SAYFALAR['dersler/yogun/04c'] = {
 </section>
 <section class="wrap blk ders-sec" id="yb04c-etken"><h2>Odağı ve konak savunmasını birlikte değerlendirin</h2>
 <p class="intro">Bağışıklık durumu hem enfeksiyonun seyrini hem de olası etkeni değiştirir. [[K7 s. 2484–2485]] Bağışıklığı sağlam kişide ağır hastalık yapmayan bir mikroorganizma, savunması baskılanmış hastada yaşamı tehdit edebilir. [[K7 s. 2485]]</p>
+<ul>
+<li><b>Toplum kökenli pnömoni.</b> Bağışıklığı sağlam konakta pnömokok, H. influenzae ve influenza virüsü örnek etkenlerdir. [[K7 s. 2485]]</li>
+<li><b>Sağlık bakımıyla ilişkili pnömoni.</b> MRSA ve P. aeruginosa olası etkenler arasındadır. [[K7 s. 2485]]</li>
+<li><b>Nötropeni.</b> Olağan etkenlere Aspergillus ve Candida eklenir. [[K7 s. 2485]]</li>
+</ul>
 <figure class="viz"><div data-viz="yb04c_etken"></div><figcaption class="viz-cap">Aynı pnömoni odağında edinilme yeri ve nötropeni olası etkenleri değiştirir. [[K7 s. 2485]]</figcaption></figure>
 <p>Önce enfeksiyonun yerini belirleyin, sonra aynı odak için hastanın öyküsünün hangi etkenleri eklediğine bakın. [[K7 s. 2485–2488]] Örneğin, pnömonili hastada bağışıklık baskılanmasının türü önem taşırken menenjitte yenidoğan dönemiyle cerrahi veya travma sonrası dönem farklı olasılıklara götürür. [[K7 s. 2485–2486]]</p>
 <h3>Odağa göre etken kartları</h3>
@@ -85,6 +90,11 @@ SAYFALAR['dersler/yogun/04c'] = {
 </section>
 <section class="wrap blk ders-sec" id="yb04c-bulgu"><h2>Yatak başındaki bulguları organlarla eşleştirin</h2>
 <p class="intro">Klinik görünümü çoğu zaman konağın verdiği yanıt belirler. [[K7 s. 2491]] Titreme, ateş ve bulantı aniden başlayabilir, kusma, bilinçte bozulma, takipne, hipotansiyon ve taşikardi eşlik edebilir. [[K7 s. 2491]]</p>
+<ul>
+<li><b>Laktat yüksekliği.</b> Yetersiz perfüzyonda üretim artar, karaciğer ve böbrekte alım azalır. [[K7 s. 2491]]</li>
+<li><b>Trombositopeni.</b> Erken bulgu olabilir. DİK laboratuvar bulgularına karşın kanama seyrektir. [[K7 s. 2491]]</li>
+<li><b>Oligüri.</b> Hipovolemi ve hipotansiyonu izleyebilir, akut böbrek hasarına ilerleyebilir. [[K7 s. 2491]]</li>
+</ul>
 <figure class="viz"><div data-viz="yb04c_bulgu"></div><figcaption class="viz-cap">Aynı hastada laktat üretimi artarken karaciğer ve böbreğin laktatı dolaşımdan uzaklaştırması azalabilir. [[K7 s. 2491]]</figcaption></figure>
 <p><b>Deri ve ısı.</b> Hiperdinamik hastanın cildi kızarık ve sıcak, hipodinamik hastanınki soluk ve ekstremiteleri soğuk, sıklıkla siyanotiktir. [[K7 s. 2491]] Yaşlı, düşkün hastalarda ve bebeklerde başlangıç silik olabilir, ateş yerine hipotermi görülebilir. [[K7 s. 2491]]</p>
 <p><b>Kan ve pıhtılaşma.</b> Genç hücrelere sola kaymanın eşlik ettiği lökositoz tipiktir, ağır sepsiste lökopeni kötüye işarettir. [[K7 s. 2491]] Trombositopeni sık ve erken bir bulgudur. [[K7 s. 2491]] Yaygın damar içi pıhtılaşmayı (DİK) destekleyen laboratuvar bulgularına sık rastlansa da kanama seyrektir. [[K7 s. 2491]]</p>
@@ -145,6 +155,11 @@ SAYFALAR['dersler/yogun/04c'] = {
 </section>
 <section class="wrap blk ders-sec" id="yb04c-vaka"><h2>Vaka kartı · Bilinci baskılanmış genç kadın</h2>
 <p class="intro">23 yaşındaki kadın evde yatağında, yanında boş diazepam, hidrokodon–parasetamol ve fluoksetin kutularıyla bulunuyor. [[K7 s. 2497]] Solunum hızı 7/dk, kan basıncı 90/60 mmHg ve nabzı 90/dk. [[K7 s. 2497]]</p>
+<ul>
+<li><b>Hipoventilasyon.</b> Bu olguda naloksondan önce entübasyon ve ventilasyon seçilir. [[K7 s. 2498]]</li>
+<li><b>Eşlik eden antidepresan alımı.</b> Nöbeti açığa çıkarma riski nedeniyle flumazenilden kaçınılır. [[K7 s. 2498]]</li>
+<li><b>Olası toksik parasetamol alımı.</b> N-asetilsisteinin ilk dozu için plazma düzeyi beklenmez. [[K7 s. 2499]]</li>
+</ul>
 <figure class="viz"><div data-viz="yb04c_vaka"></div><figcaption class="viz-cap">Bu olguda hidrokodon ve diazepam birlikte solunumu baskılayabileceği için K7, naloksondan önce entübasyonu seçer. [[K7 s. 2498]]</figcaption></figure>
 <p>İlaç alımının ilk tanısı öyküye, olay yerindeki ipuçlarına ve tanıklara dayanır, belirti ve bulgular tek başına yol göstermeyebilir. [[K7 s. 2497]] Vücut sıvılarında şüpheli maddenin laboratuvarda doğrulanması zaman alır. [[K7 s. 2497]]</p>
 <details class="yb04c-kart"><summary>Öyküde hangi maruziyetler aranır?</summary><p>En sık mekanizma kasıtlı kendini zehirlemedir, tipik olarak depresyonu olan genç erişkinlerde görülür ve birden çok ilaç alımı sıktır. [[K7 s. 2497]] Benzodiazepinler, antidepresanlar, aspirin, parasetamol ve alkol sık alınan maddelerdir. [[K7 s. 2497]]</p><p>Kazara doz aşımı damar içi madde kullananlarda ve çocuklarda sık görülür. [[K7 s. 2497]] Opioidler, kokain ve metamfetamin gibi uyarıcılar, ketamin ve fensiklidin gibi halüsinojenler kötüye kullanılabilir. [[K7 s. 2497]]</p><p>Çocuklarda erişilebilir ilaçların yanı sıra lavabo açıcı gibi kostik alkaliler, asitler ve petrol ürünleri, erişkinlerde tarımsal paratiyon ve malatiyon maruziyeti sorgulanır. [[K7 s. 2497]] Başkasını zehirleme girişimi daha seyrektir. [[K7 s. 2497]]</p></details>

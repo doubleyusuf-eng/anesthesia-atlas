@@ -6,3 +6,5 @@
 .yb04b-olcut dt { margin-top: .8rem; font-weight: 700; color: var(--clin); }
 .yb04b-olcut dd { margin: .2rem 0 .6rem; }
 [id^="yb04b-"] .sk-svg .sk-t { font-size: 15px; }
+[id^="yb04b-"] .sk-svg { max-width: 580px; margin-inline: auto; display: block; }
+[id^="yb04b-"] .sk-svg .sk-k { font-size: 12px; }

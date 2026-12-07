@@ -16,3 +16,10 @@
 @media (max-width: 540px) {
   #yb01d-vaka .sk-cz-p text { font-size: 42px !important; }
 }
+/* Noktaların rakamları her iki tema zemininde de okunur. */
+[id^="yb01d-"] .sk-cz-p circle { fill: var(--c-basic); opacity: 1; }
+[id^="yb01d-"] .sk-cz-p text { fill: var(--paper); }
+[id^="yb01d-"] .sk-cz-p.on circle { fill: var(--crit); }
+@media (max-width: 540px) {
+  #yb01d-magnezyum .sk-cz-p text { font-size: 27px !important; }
+}

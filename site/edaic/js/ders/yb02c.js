@@ -1,97 +1,152 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const format = n => String(n).replace('.', ',');
+  const ortada = { a: 'middle', c: 'b' };
+  const bicim = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+  const secim = (id, ad, adlar) => ({
+    id, ad, liste: adlar.map((ad, i) => ({ d: String(i), ad })),
+  });
 
-  // Her dal dikey okunur. Metin ve bağlantılar aynı koordinat sisteminde kalır.
-  function zincir(S, satirlar) {
-    const x = S.w / 2, w = Math.min(318, S.w - 16);
-    return satirlar.map((ad, i) => {
-      const y = 6 + i * 74;
-      const ok = i ? S.ok([ [x, y - 22], [x, y - 2] ], { renk: 'muted' }) : '';
-      return ok + S.kutu(x - w / 2, y, w, 50, {
-        yazi: ad, renk: i === 2 ? 'accent' : 'line', dolgu: i === 2 ? 'accent-soft' : 'paper',
+  function iyonYolu(S, t, x, bas, son, iyon, renk) {
+    const yol = [ [x, bas], [x, son] ];
+    return S.ok(yol, { renk, w: 3 }) + S.akis(yol, t, { renk, n: 2, hiz: .35 }) +
+      S.t(x, bas < son ? bas - 9 : bas + 19, iyon, { ...ortada, renk });
+  }
+
+  VIZ.yb02c_etki = el => SEKIL.sahne(el, {
+    baslik: 'Alkalozda hücre zarını geçen iyonlar', vb: [560, 244], vbDar: [360, 244], hareket: true,
+    secenek: secim('iyon', 'İzlenen iyon', ['Birlikte', 'H⁺ çıkışı', 'K⁺ girişi']),
+    ciz: (S, t, p) => {
+      const w = S.w;
+      let s = '<path d="M4 113 Q' + w/2 + ' 75 ' + (w-4) + ' 113 V232 H4Z" fill="var(--c-basic-soft)"/>';
+      // Eğri çift katmanın hidrofilik başları dışa, kuyrukları birbirine bakar.
+      for (let x = 10; x < w-6; x += 12) {
+        const y = 91 + 18 * ((x-w/2)/(w/2)) ** 2;
+        for (const yon of [1, -1]) {
+          const bas = yon === 1 ? y : y + 32;
+          s += S.cizgi([ [x-2,bas], [x-4,bas+7*yon], [x-1,bas+14*yon] ], { renk: 'basic', w: 1.5 }) +
+            S.cizgi([ [x+2,bas], [x+4,bas+8*yon], [x+3,bas+14*yon] ], { renk:'basic', w:1.5 }) +
+            S.daire(x,bas,4.4,{dolgu:'basic-soft',renk:'basic'});
+        }
+      }
+      if (p.iyon !== '2') s += iyonYolu(S,t,w*.34,176,48,'H⁺','clin');
+      if (p.iyon !== '1') s += iyonYolu(S,t,w*.66,52,179,'K⁺','accent');
+      return s + S.t(10,23,'Hücre dışı', {c:'b'}) + S.t(10,219,'Hücre içi',{c:'b'});
+    },
+    metin: p => [
+      'Alkalozda H⁺ hücreden çıkarken K⁺ hücreye girer. [[K7 s. 2233]]',
+      'H⁺ hücre içinden hücre dışı sıvıya geçer. [[K7 s. 2233]]',
+      'K⁺ hücre içine geçtiğinde plazma potasyumu düşebilir. [[K7 s. 2233]]',
+    ][p.iyon],
+  });
+
+  VIZ.yb02c_klorur = el => SEKIL.sahne(el, {
+    baslik: 'Tübül epitelinde net iyon taşınması', vb: [560,278], vbDar:[360,278], hareket:true,
+    secenek: secim('tip','Metabolik alkaloz',['Hacim kaybı','Mineralokortikoid artışı']),
+    ciz: (S,t,p) => {
+      const w = S.w, sayi = S.dar ? 6 : 10, en = (w-8)/sayi;
+      let s = '';
+      for (let i=0; i<sayi; i++) {
+        const x=4+i*en;
+        s += '<g transform="translate('+x+' 81)"><path d="M0 8 Q'+en/2+' -4 '+en+' 8 L'+(en-2)+' 41 Q'+(en+2)+' 62 '+en+' 88 Q'+en/2+' 97 0 88 L2 57Z" fill="var(--c-basic-soft)" stroke="var(--c-basic)" stroke-width="1.5"/><ellipse cx="'+en*.26+'" cy="66" rx="7" ry="10" fill="var(--c-basic)" opacity=".48"/></g>';
+      }
+      const tasima = p.tip === '0' ?
+        [ ['Na⁺',true], ['HCO₃⁻',true], ['H⁺',false], ['K⁺',false] ] :
+        [ ['Na⁺',true], ['H⁺',false], ['K⁺',false] ];
+      tasima.forEach(([ad,emilim],i) => {
+        s += iyonYolu(S,t,w*(i+.5)/tasima.length,emilim?61:193,emilim?195:59,ad,emilim?'basic':'clin');
       });
-    }).join('');
-  }
-  function secimli(el, baslik, dallar) {
-    return SEKIL.sahne(el, {
-      baslik, vb: [480, 210], vbDar: [340, 210],
-      secenek: { id: 'dal', ad: baslik, liste: dallar.map((d, i) => ({ d: String(i), ad: d.ad })) },
-      ciz: (S, t, p) => zincir(S, dallar[p.dal].sira),
-      metin: p => dallar[p.dal].metin,
+      return s + S.t(8,23,'Tübül lümeni',{c:'b'}) + S.t(8,243,'İnterstisyum',{c:'b'}) +
+        S.t(w-7,23,p.tip==='0'?'İdrar Cl⁻ <10 mEq/L':'İdrar Cl⁻ >20 mEq/L',{a:'end',c:'b',renk:'clin'});
+    },
+    metin: p => p.tip === '0'
+      ? 'Hacim kaybında Na⁺ ve HCO₃⁻ geri emilimi, H⁺ ve K⁺ sekresyonu artar. İdrar klorürü tipik olarak düşüktür. [[K7 s. 2236]]'
+      : 'Mineralokortikoid etkisi Na⁺ tutulumunu, H⁺ ve K⁺ sekresyonunu artırır. Hücre dışı hacim genişlerken idrar klorürü tipik olarak yüksek kalır. [[K7 s. 2237]]',
+  });
+
+  function karar(S, soru, evet, hayir) {
+    const x=S.w/2, kol=S.w/4, y=71, r=130;
+    const elmas=[ [x,8], [x+r,y], [x,134], [x-r,y], [x,8] ];
+    let s=S.cizgi(elmas,{renk:'basic',dolgu:'basic-soft'}) + S.t(x,y-4,soru,ortada);
+    [evet,hayir].forEach((sonuc,i) => {
+      const yon=i?1:-1, hedef=x+yon*kol;
+      s+=S.ok([ [x+yon*r,y], [x+yon*(r+16),y], [x+yon*(r+16),151], [hedef,151], [hedef,185] ],{renk:'basic'}) +
+        S.t(hedef+8,175,i?'Hayır':'Evet',{c:'b',renk:'basic'}) +
+        S.kutu(hedef-kol+5,190,2*kol-10,54,{yazi:sonuc,dolgu:'paper',renk:'basic'});
     });
+    return s;
   }
-  VIZ.yb02c_etki = el => secimli(el, 'Alkaleminin hedefleri', [
-    { ad: 'Oksijen', sira: ['Hemoglobinin O₂ afinitesi ↑', 'Ayrışma eğrisi sola kayar', 'Dokuya O₂ bırakılması güçleşir'], metin: 'Oksijeni daha sıkı bağlayan hemoglobin dokuda daha zor oksijen bırakır. [[K7 s. 2233]]' },
-    { ad: 'Potasyum', sira: ['H⁺ hücre dışına çıkar', 'K⁺ hücre içine girer', 'Hipokalemi gelişebilir'], metin: 'H⁺ ile K⁺ hücre zarını karşı yönlerde geçer. [[K7 s. 2233]]' },
-    { ad: 'Kalsiyum', sira: ['Proteinde bağlanma yerleri ↑', 'Serbest Ca²⁺ azalabilir', 'Nöromüsküler uyarılabilirlik ↑'], metin: 'İyonize kalsiyumdaki düşüş dolaşımı da baskılayabilir. [[K7 s. 2233]]' },
-    { ad: 'Beyin', sira: ['Solunumsal alkaloz', 'Serebral kan akımı ↓', 'Özellikle hipotansiyonda iskemi riski'], metin: 'Kan akımındaki belirgin düşüş, özellikle hipotansiyon eşlik ediyorsa serebral iskemiye yol açabilir. [[K7 s. 2238]]' },
-  ]);
-  VIZ.yb02c_klorur = el => secimli(el, 'İdrar klorürü ve klinik bağlam', [
-    { ad: 'Hacim kaybı', sira: ['NaCl ve hücre dışı sıvı kaybı', 'İdrar Cl⁻ tipik olarak <10 mEq/L', 'İntravenöz NaCl ve KCl'], metin: 'Klorüre duyarlı tipte tedavi hacim, klorür ve potasyum kaybına yönelir. [[K7 s. 2235–2238]]' },
-    { ad: 'Mineralokortikoid artışı', sira: ['Na⁺ tutulumu ve hacim genişlemesi', 'İdrar Cl⁻ tipik olarak >20 mEq/L', ['Primer mineralokortikoid artışında', 'spironolakton']], metin: 'H⁺ ve K⁺ kaybı sürerken idrar klorürü yüksek olabilir. [[K7 s. 2237]] Primer mineralokortikoid artışı aldosteron antagonizmasına yanıt verir. [[K7 s. 2238]]' },
-  ]);
   VIZ.yb02c_tani = el => SEKIL.adim(el, {
-    baslik: 'Kan gazında tanı sırası', vb: [480, 210], vbDar: [340, 210], oto: false,
-    adimlar: [
-      { ad: 'Ön tanı', metin: 'pH’ın yönünü PaCO₂ ve HCO₃⁻ değişimleriyle eşleştirerek primer bileşeni belirleyin. [[K7 s. 2238–2239]]', ciz: S => zincir(S, ['Arteriyel pH', 'PaCO₂ pH değişimini açıklıyor mu?', 'HCO₃⁻ ile metabolik bileşeni ara']) },
-      { ad: 'Yön', metin: 'İki değişken zıt yönlerdeyse tek bir primer sürece verilen kompansasyon bu tabloyu açıklamaz. [[K7 s. 2239]]', ciz: S => zincir(S, ['PaCO₂ ile HCO₃⁻', 'Değişimler zıt yönde mi?', 'Evet → karma bozukluk']) },
-      { ad: 'Büyüklük', metin: 'Yön uyumlu olsa bile kompansasyon beklenenden az veya fazlaysa karma bozukluk vardır. [[K7 s. 2239]]', ciz: S => zincir(S, ['PaCO₂ ve HCO₃⁻ aynı yönde', 'Yanıt beklenen büyüklükte mi?', 'Hayır → karma bozukluk']) },
-      { ad: 'Hedefli test', metin: 'Metabolik bileşenin tipine göre plazmada anyon açığını hesaplayın veya idrarda klorürü ölçün. [[K7 s. 2239]]', ciz: S => {
-        const x = S.w / 2, w = S.w / 2 - 10;
-        return S.kutu(x - 100, 8, 200, 44, { yazi: 'Metabolik bileşen' }) +
-          [ { ad: 'Asidoz', test: 'Plazma anyon açığı' }, { ad: 'Alkaloz', test: 'İdrar klorürü' } ].map((d,i) => {
-            const sol = 5 + i * S.w / 2, orta = sol + w / 2;
-            return S.ok([ [x,52], [orta,80] ]) + S.kutu(sol,83,w,40,{yazi:d.ad}) +
-              S.ok([ [orta,123], [orta,147] ]) + S.kutu(sol,150,w,48,{yazi:d.test,dolgu:'accent-soft',renk:'accent'});
-          }).join('');
-      } },
+    baslik:'Kan gazında karar dalları',vb:[520,254],vbDar:[360,254],oto:false,
+    adimlar:[
+      { ad:'Ön tanı', ciz:S=>karar(S,['PaCO₂ değişimi','pH’ı açıklıyor mu?'],['Solunumsal bileşeni','belirle'],['HCO₃⁻ değişimini','incele']), metin:'Arteriyel pH ile asidemiyi veya alkalemiyi belirleyin. PaCO₂ ve HCO₃⁻ değişimleriyle ön tanıyı kurun. [[K7 s. 2238–2239]]' },
+      { ad:'Yön', ciz:S=>karar(S,['PaCO₂ ve HCO₃⁻','zıt yönde mi?'],['Karma bozukluğu','tanı'],['Kompansasyon','miktarına bak']), metin:'Zıt yöndeki değişimler karma bozukluğu gösterir. [[K7 s. 2239]]' },
+      { ad:'Büyüklük', ciz:S=>karar(S,['Yanıt beklenen','büyüklükte mi?'],['Basit bozuklukla','uyumu değerlendir'],['Karma bozukluğu','tanı']), metin:'Kompansasyon beklenenden az veya fazlaysa ikinci bir primer süreç vardır. [[K7 s. 2239]]' },
+      { ad:'Metabolik tip', ciz:S=>karar(S,['Metabolik bileşen','asidoz mu?'],['Plazma anyon','açığını hesapla'],['Alkalozda idrar','klorürünü ölç']), metin:'Metabolik bileşen saptandığında asidoz için plazma anyon açığını, alkaloz için idrar klorürünü değerlendirin. [[K7 s. 2239]]' },
     ],
   });
-  VIZ.yb02c_beklenen = el => {
-    const sonuc = p => 24 - (40 - p.co2) * Number(p.katsayi) / 10;
-    return SEKIL.sahne(el, {
-      baslik: 'PaCO₂ ve beklenen bikarbonat', vb: [480,210], vbDar: [340,210],
-      secenek: { id: 'katsayi', ad: 'Solunumsal alkaloz', liste: [{ d: '2', ad: 'Akut' }, { d: '4', ad: 'Kronik' }] },
-      param: [{ id: 'co2', ad: 'PaCO₂', birim: 'mmHg', min: 11, max: 40, deger: 23, adim: 1 }],
-      ciz: (S,t,p) => zincir(S, [
-        'PaCO₂ düşüşü: 40 − ' + p.co2 + ' mmHg',
-        'HCO₃⁻ düşüşü: ' + format(40-p.co2) + ' × ' + p.katsayi + '/10',
-        'Beklenen HCO₃⁻: ' + format(Number(sonuc(p).toFixed(1))) + ' mEq/L',
-      ]),
-      metin: p => 'PaCO₂ ' + p.co2 + ' mmHg olduğunda tablodaki ' + (p.katsayi === '2' ? 'akut' : 'kronik') +
-        ' yanıtla beklenen bikarbonat ' + format(Number(sonuc(p).toFixed(1))) + ' mEq/L olur. [[K7 s. 2239]][[K7 s. 2242]]',
-    });
-  };
+
+  const beklenen = (x, katsayi) => 24 - (40-x)*katsayi/10;
+  VIZ.yb02c_beklenen = el => SEKIL.grafik(el, {
+    baslik:'Akut ve kronik solunumsal alkalozda beklenen bikarbonat',vb:[580,290],vbDar:[360,290],
+    x:{min:11,max:40,ad:'PaCO₂ (mmHg)',adimlar:[11,23,35,40]},
+    y:{min:10,max:26,ad:'HCO₃⁻ (mEq/L)',adimlar:[12,16,20,24]},
+    secenek:secim('tip','Kompansasyon',['Akut','Kronik']),
+    param:[{id:'co2',ad:'PaCO₂',birim:'mmHg',min:11,max:40,deger:23,adim:1}],
+    egriler:[{f:x=>beklenen(x,2),renk:'basic',ad:'Akut',adYer:.22},
+      {f:x=>beklenen(x,4),renk:'clin',kesik:true}],
+    dikey:p=>[{x:p.co2}],
+    ek:(S,p,X,Y)=>S.t(X(18),Y(beklenen(18,4))+21,'Kronik',{...ortada,renk:'clin'}),
+    noktalar:p=>[{x:p.co2,y:beklenen(p.co2,p.tip==='0'?2:4),renk:p.tip==='0'?'basic':'clin'}],
+    okuma:p=>'PaCO₂ '+p.co2+' mmHg olduğunda '+(p.tip==='0'?'akut':'kronik')+' yanıtta beklenen HCO₃⁻ '+bicim(beklenen(p.co2,p.tip==='0'?2:4))+' mEq/L’dir. [[K7 s. 2239]][[K7 s. 2242–2243]]',
+  });
   VIZ.yb02c_ornek = el => SEKIL.cizim(el, {
     baslik: 'Havası çıkarılmış kapalı kan gazı şırıngası',
-    giris: 'Örneğin hava ile temasını sınırlayan kapağı, kanı ve şırınga gövdesini seçin. [[K7 s. 2240]]',
-    gorunumler: [{ ad: 'Yandan görünüm', resim: 'img/yogun/02c-kan-gazi.webp', en: 1024, boy: 683, kirp: [0,205,1024,270],
+    giris: 'Kapalı örneği inceleyin veya buz üzerindeki görünümü seçin. [[K7 s. 2240]]',
+    gorunumler: [{ ad: 'Yandan görünüm', resim: 'img/yogun/02c-kan-gazi.webp', en: 1024, boy: 1208, kirp: [0,205,1024,270],
       noktalar: [
         { x: 65, y: 344, ad: 'Kapak', metin: 'Hava kabarcıkları çıkarıldıktan sonra şırınganın ucu kapatılır. [[K7 s. 2240]]' },
         { x: 340, y: 344, ad: 'Kan örneği', metin: 'Örnek mümkün olduğunca çabuk analiz edilmelidir. [[K7 s. 2240]]' },
-        { x: 706, y: 299, ad: 'Şırınga gövdesi', metin: 'Örnek genellikle heparin kaplı şırıngaya alınır. [[K7 s. 2240]] Fazla heparin PaCO₂’yi seyrelmeyle orantılı düşürür. [[K7 s. 2241]]' },
+        { x: 706, y: 342, ad: 'Şırınga gövdesi', metin: 'Örnek genellikle heparin kaplı şırıngaya alınır. [[K7 s. 2240]] Fazla heparin PaCO₂’yi seyrelmeyle orantılı düşürür. [[K7 s. 2241]]' },
+      ],
+    }, {
+      ad:'Buz üzerinde', resim:'img/yogun/02c-kan-gazi.webp', en:1024, boy:1208, kirp:[0,683,1024,525],
+      noktalar:[
+        { x:163, y:946, ad:'Kapalı uç', metin:'Hava kabarcıkları uzaklaştırıldıktan sonra örneğin atmosferle temasını sınırlamak için uç kapatılır. [[K7 s. 2240]]' },
+        { x:461, y:941, ad:'Kan örneği', metin:'Örnek en kısa sürede analiz edilir. [[K7 s. 2240]]' },
+        { x:548, y:1024, ad:'Buz', metin:'Kitap, kan hücrelerinin gaz tüketimini sınırlamak için kapalı örneğin buz üzerine konmasını tarif eder. [[K7 s. 2240]]' },
       ],
     }],
   });
-  VIZ.yb02c_olgu = el => {
-    const evreler = [
-      { ad: 'İlk örnek', hco: 7.7, laktat: 14.4, ph: '7,47', metin: 'Beklenen HCO₃⁻ yaklaşık 18 mEq/L iken bulunan değer 7,7 mEq/L’dir. [[K7 s. 2242]] Yüksek laktat ve anyon açığı metabolik asidoza işaret eder. [[K7 s. 2242]]' },
-      { ad: 'Diürez sonrası', hco: 18, laktat: 13.2, ph: '7,52', metin: 'HCO₃⁻ yükselmesine rağmen laktat çok az düşmüştür. [[K7 s. 2242–2244]] Diüreze bağlı metabolik alkaloz laktik asidozu maskeliyor olabilir. [[K7 s. 2244]]' },
-      { ad: '24 saat içinde', hco: 26.8, laktat: 2.7, ph: '7,51', metin: 'Salin içinde eritrosit verilmesinden sonra laktat düşer ve metabolik alkaloz belirgin kalır. [[K7 s. 2244]]' },
-    ];
-    return SEKIL.sahne(el, {
-      baslik: 'Bikarbonat ile laktatın olgudaki seyri', vb: [480, 180], vbDar: [340,180],
-      secenek: { id: 'evre', ad: 'Örnek zamanı', liste: evreler.map((e,i) => ({ d: String(i), ad: e.ad })) },
-      ciz: (S,t,p) => {
-        const e = evreler[p.evre], w = S.w - 32;
-        const cubuk = (y, ad, deger, renk) => S.t(16,y,ad,{c:'b'}) +
-          S.t(S.w-16,y,format(deger)+' mEq/L',{a:'end'}) +
-          S.kutu(16,y+8,w*deger/26.8,13,{r:4,renk,dolgu:renk});
-        return S.t(S.w/2,25,'Arteriyel pH  '+e.ph,{a:'middle',c:'b'}) +
-          cubuk(64,'Bikarbonat',e.hco,'basic') + cubuk(124,'Laktat',e.laktat,'clin');
-      }, metin: p => evreler[p.evre].metin,
-    });
-  };
+  const ornekler = ['İlk örnek','Diürez sonrası','24 saat içinde'];
+  const seriler = [
+    {ad:'HCO₃⁻',renk:'basic',veri:[7.7,18,26.8]},
+    {ad:'Laktat',renk:'clin',veri:[14.4,13.2,2.7]},
+  ];
+  VIZ.yb02c_olgu = el => SEKIL.grafik(el, {
+    baslik:'Üç kan örneğinde bikarbonat ve laktat',vb:[560,310],vbDar:[360,310],
+    x:{min:-.25,max:2.25,ad:'Örnek sırası',adimlar:[]},
+    y:{min:0,max:32,ad:'Konsantrasyon (mEq/L)',adimlar:[0,10,20,30]},
+    secenek:secim('evre','Örnek zamanı',ornekler),
+    dikey:p=>[{x:+p.evre}],
+    ek:(S,p,X,Y)=>{
+      let s=ornekler.map((ad,i)=>S.t(X(i),Y(0)+20,['İlk','Diürez','≤24 sa'][i],{a:'middle'})).join('');
+      seriler.forEach(({ad,renk,veri},j)=>{
+        const yol=veri.map((v,i)=>[X(i),Y(v)]);
+        s+=S.cizgi(yol,{renk,w:3,kesik:!!j}) +
+          S.t(X(1.51),Y((veri[1]+veri[2])/2)+(j?22:-12),ad,{...ortada,renk});
+        yol.forEach(([x,y],i)=>{
+          const aktif=i===+p.evre;
+          s+=S.daire(x,y,aktif?7:4,{renk,dolgu:aktif?renk:'paper'});
+          if (aktif) s+=S.t(x,y+(veri[i]<seriler[1-j].veri[i] && veri[i]>5?22:-12),bicim(veri[i]),{...ortada,renk});
+        });
+      });
+      return s;
+    },
+    okuma:p=>[
+      'İlk örnekte pH 7,47 iken HCO₃⁻ 7,7 mEq/L ve laktat 14,4 mEq/L’dir. [[K7 s. 2241–2242]]',
+      'Diürez sonrası pH 7,52’ye ve HCO₃⁻ 18 mEq/L’ye yükselir. Laktatın hâlâ 13,2 mEq/L olması, laktik asidozu maskeleyen metabolik alkalozu düşündürür. [[K7 s. 2243–2244]]',
+      'Salin içinde eritrosit verilmesini izleyen 24 saat içinde laktat 2,7 mEq/L’ye düşer. pH 7,51 ve HCO₃⁻ 26,8 mEq/L iken metabolik alkaloz belirgindir. [[K7 s. 2244]]',
+    ][p.evre],
+  });
 })();

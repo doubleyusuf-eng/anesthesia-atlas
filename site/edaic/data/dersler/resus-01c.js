@@ -48,7 +48,7 @@ const RS01C_OKUMA = {
   ],
   alan: [
     ['Erişkin', 'Bir bacağın iki yüzü birlikte tutulmuşsa ön yüzün %9’una arka yüzün %9’u eklenir. [[K7 s. 1558]] İki bacak birden etkilenmişse her ekstremitenin ilgili yüzlerini ayrı değerlendirirsiniz. [[K7 s. 1558]]'],
-    ['Çocuk', 'Çocukta başın yalnız ön yüzü erişkindeki aynı bölgenin iki katı alan payına sahiptir. [[K7 s. 1557–1558]] Çocuk çiziminde arkada sırt ve iki kalça için ayrı verilen paylar toplamda ön gövdenin payına eşittir. [[K7 s. 1557]]'],
+    ['Çocuk', 'Çocukta başın yalnız ön yüzü erişkindeki aynı bölgenin iki katı alan payına sahiptir. [[K7 s. 1558]] Çocuk çiziminde arkada sırt ve iki kalça için ayrı verilen paylar toplamda ön gövdenin payına eşittir. [[K7 s. 1558]]'],
   ],
   hacim: [
     ['Parkland', 'Şemada hacim kilogram başına gösterilir, hastanın hacmini bulmak için bu değeri vücut ağırlığıyla çarpın. [[K7 s. 1557]] Seçilen alanda ilk günün planı bütünüyle uygulanırsa ikinci gün ilk gün hacminin yarısı kadar sıvı verilir. [[K7 s. 1557]]'],
@@ -101,16 +101,16 @@ ${rs01cSekil('derinlik','Deri kesitinde yanık sınırını seçin (şematik)','
 <li><b>Üçüncü derece.</b> Dermisin tam kalınlığı boyunca sinirler, damarlar, lenf yolları ve diğer derin yapılar yıkılabilir. [[K7 s. 1556]] Ağır hasara karşın merkez duyusuzken çevresindeki canlı dokunun çok ağrılı olması bu ayrımı gösterir. [[K7 s. 1556]] İyileşme için hemen her zaman debridman ve deri grefti gerekir. [[K7 s. 1556]]</li></ul>
 <h3>Yanık şoku ve ardından gelen dolaşım yanıtı</h3>
 <p>Kitap majör yanığı, ikinci veya üçüncü derece yanığın TVYA’nın en az %20’sini tutması olarak tanımlar. [[K7 s. 1556]] Özellikle bu derinliklerde alan %20’yi geçtiğinde yanığa özgü bakım en iyi yanık tedavi merkezinde sağlanır. [[K7 s. 1555–1556]] Oksijen tedavisine ve yoğun sıvı resüsitasyonuna erken başlanması sağkalımı artırır. [[K7 s. 1556]]</p>
-${rs01cSekil('sok','İlk yarım saatten iyileşme dönemine','Erken hipoperfüzyonu, yeterli damar içi sıvı verildiğinde dolaşımın toparlanması izler, zaman ekseni şematiktir. [[K7 s. 1556]]')}
+${rs01cSekil('sok','Yanık şokunda damar lümeni ve akım (şematik)','Erken hipoperfüzyonu, yeterli damar içi sıvı verildiğinde dolaşımın toparlanması izler, akım şematiktir. [[K7 s. 1556]]')}
 <p>İlk 30 dakikada şiddetli vazokonstriksiyon kalp debisini %50’ye kadar düşürebilir. [[K7 s. 1556]] Bu erken normovolemik hipoperfüzyon yanık şokudur, eşlik eden ciddi hastalığı olan kişi bunu güç tolere edebilir. [[K7 s. 1556]] Başlangıçta plazma hacmi ve idrar çıkışı da azalır. [[K7 s. 1556]]</p>
 <p>Sağkalım dolaşan hacmin yeniden sağlanmasına ve protokole göre kristalloid verilmesine bağlıdır. [[K7 s. 1556]] Yeterli sıvıyla kardiyak işlev 48 saat içinde normale döner, ardından iyileşmenin metabolik yüküyle tipik olarak hiperdinamik dolaşım gelişir. [[K7 s. 1556]]</p></section>
 
 <section class="wrap blk ders-sec" id="rs01c-sivi"><h2>Yanık alanından ilk iki günün sıvı planına</h2>
 <p class="intro">Dokuzlar Kuralı yanık yüzeyinin yüzdesini verir, Parkland ve modifiye Brooke bu yüzdeyi ilk günün kristalloid hacmine çevirir. [[K7 s. 1557–1558]]</p>
-${rs01cSekil('alan','Aynı bölge çocukta ve erişkinde ne kadar alan tutar?','Dokuzlar Kuralı’nda başın ve bacağın payları yaş grubuna göre değişir. [[K7 s. 1557–1558]]')}
-<p>Ön ve arka yüzleri ayrı değerlendirin, yalnız sıvı replasmanı hesabına giren derinlikteki bölgelerin yüzdelerini toplayın. [[K7 s. 1556–1558]] Bir kol veya bacak için verilen yüzey payı tek ekstremiteye aittir. [[K7 s. 1557–1558]]</p>
 <ul><li><b>Erişkin.</b> Başın ön ve arka yüzü ayrı ayrı %4,5, her kolun ön ve arka yüzü ayrı ayrı %4,5’tir. [[K7 s. 1558]] Gövdenin önü %18, arkası %18, perine %1, her bacağın ön ve arka yüzü ayrı ayrı %9’dur. [[K7 s. 1558]]</li>
-<li><b>Çocuk.</b> Başın ön ve arka yüzü ayrı ayrı %9, her kolun ön ve arka yüzü ayrı ayrı %4,5’tir. [[K7 s. 1557]] Önde gövde %18, arkada sırt %13 ve her kalça %2,5’tir. [[K7 s. 1557]] Her bacağın ön ve arka yüzü ayrı ayrı %7’dir. [[K7 s. 1557]]</li></ul>
+<li><b>Çocuk.</b> Başın ön ve arka yüzü ayrı ayrı %9, her kolun ön ve arka yüzü ayrı ayrı %4,5’tir. [[K7 s. 1558]] Önde gövde %18, arkada sırt %13 ve her kalça %2,5’tir. [[K7 s. 1558]] Her bacağın ön ve arka yüzü ayrı ayrı %7’dir. [[K7 s. 1558]]</li></ul>
+${rs01cSekil('alan','Dokuzlar Kuralı · erişkinin ön ve arka yüzü','Dokuzlar Kuralı’nda başın ve bacağın payları yaş grubuna göre değişir. [[K7 s. 1557–1558]]')}
+<p>Ön ve arka yüzleri ayrı değerlendirin, yalnız sıvı replasmanı hesabına giren derinlikteki bölgelerin yüzdelerini toplayın. [[K7 s. 1556–1558]] Bir kol veya bacak için verilen yüzey payı tek ekstremiteye aittir. [[K7 s. 1557–1558]]</p>
 ${rs01cSekil('hacim','Protokolü değiştirin ve aynı yanık için hacimleri karşılaştırın','İlk 24 saatin hesabında kilogram başına ve yanık yüzdesi başına kullanılan katsayı protokole bağlıdır. [[K7 s. 1557]]')}
 <p><b>Hangi sıvı?</b> Künt veya penetran travmadaki kanama yaklaşımından farklı olarak yanık resüsitasyonunda dengeli kristalloid tercih edilir. [[K7 s. 1556–1557]] Kitap başlangıç replasmanında albümin, hidroksietil nişasta, normal salin, hipertonik salin ve kanı dengeli kristalloide alternatif ilk seçenekler olarak önermez. [[K7 s. 1556–1557]] Sıvı tiplerinin özellikleri için <a href="#/dersler/klinik/25a">İntravasküler hacim ve kristalloidler</a> dersine bakın. [[K7 s. 1556–1557]]</p>
 <p>Başlangıçta hipertonik salin verilenlerde akut böbrek yetersizliği, kan verilenlerde ölüm daha sık görülmüştür. [[K7 s. 1557]] Albüminle resüsitasyonun sonucu kristalloidle elde edilenden farklı bulunmamıştır. [[K7 s. 1557]]</p>
@@ -150,7 +150,7 @@ ${rs01cSekil('hava','Hava yolu bulgusu sonraki adımı nasıl değiştirir?','Y�
 
 <section class="wrap blk ders-sec" id="rs01c-yas"><h2>Yaşlı hastada ayakta durma yüksekliğinden düşme</h2>
 <p class="intro">Yaşlı bir hastada hafif görünen travmanın sonucunu, fizyolojik rezervi ve toparlanma kapasitesini azaltan hastalıklar kronolojik yaştan daha fazla etkileyebilir. [[K7 s. 1561]]</p>
-${rs01cSekil('dusme','Düşmenin ardından riski katmanlandırın','Yaralanma şiddeti benzer olduğunda bile yaş ve antikoagülan kullanımı sonuçların yorumunu değiştirir. [[K7 s. 1562]]')}
+${rs01cSekil('dusme','Yaşlıda travma · ölüm riski ve düşmenin payı','Yaralanma şiddeti benzer olduğunda bile yaş ve antikoagülan kullanımı sonuçların yorumunu değiştirir. [[K7 s. 1562]]')}
 <p>Yaşlılar dünyada travma merkezlerine başvuranlar içinde en hızlı büyüyen gruptur ve görece küçük travmalardan sonra bile ciddi komplikasyon ve ölüm riskleri yüksektir. [[K7 s. 1561]] Geriatrik travma için kesin bir yaş sınırı yoktur, bazı çalışmalarda sonuçların 45–55 yaş arasında kötüleşmeye başladığı gözlenmiştir. [[K7 s. 1561–1562]] Bu gözlem travmadan sonra kullanılabilir fizyolojik rezervin beklenenden daha erken azalabileceğini düşündürür. [[K7 s. 1562]]</p>
 <ul><li><b>Yaralanma şiddeti aynıysa.</b> Bazı çalışmalarda, yaralanma şiddeti bakımından eşleştirilen 65 yaş üzerindeki kişilerde ölüm riski 65 yaş altındakilerin iki katı bulunmuştur. [[K7 s. 1562]]</li>
 <li><b>Mekanizma basitse.</b> Ayakta durma yüksekliğinden düşme 65 yaş üzerindeki yaralanmaların %90’ından sorumludur ve düşmeleri önlemek giderek önem kazanan bir halk sağlığı konusudur. [[K7 s. 1562]] İntrakraniyal kanama, iskelet kırıkları ve toraks ya da abdomen içindeki büyük damar yaralanmaları morbiditeyi ve mortaliteyi artırır. [[K7 s. 1562]]</li>
@@ -169,7 +169,7 @@ ${rs01cSekil('triyaj','Hastanenin kapasitesine göre yolu seçin','Olağan kayna
 
 <section class="wrap blk ders-sec" id="rs01c-vaka"><h2>Vaka kartı · Künt abdominal travma</h2>
 <div class="card"><p>Önceden sağlıklı, 22 yaşında, 70 kg erkek bir önceki akşam karnına tekrarlayan tekmeler almış, sabah evde bayılınca annesi onu saat 09.00’da acile getirmiştir. [[K7 s. 1563]] Soluk ve letarjiktir, nabzı 140/dk, kan basıncı 60/34 mmHg’dir ve FAST incelemesinde karında serbest sıvı vardır. [[K7 s. 1563]]</p></div>
-${rs01cSekil('vaka','Kanama kontrolüne göre resüsitasyon kararını izleyin','Bu olguda hasar kontrol cerrahisi ve kan bileşenleriyle resüsitasyon aynı anda yürütülür. [[K7 s. 1565–1566]]')}
+${rs01cSekil('vaka','Olguda kan bileşenlerinin oranı nasıl değişti?','Bu olguda hasar kontrol cerrahisi ve kan bileşenleriyle resüsitasyon aynı anda yürütülür. [[K7 s. 1565–1566]]')}
 <h3>İndüksiyondan önce hangi işler eşzamanlı yürür?</h3>
 <p>Antekübital bölgeden iki adet 18 G damar yolu açılır, kan grubu ve çapraz karşılaştırma için örnek gönderilir, masif transfüzyon protokolü başlatılır. [[K7 s. 1563–1564]] Hasta acile gelişinden itibaren 16 dakika içinde ameliyathaneye alınır. [[K7 s. 1564]] İndüksiyonla dolaşım çökerse cerrahın hemen kesi yapabilmesi için hazırlıklar önceden tamamlanır. [[K7 s. 1564]]</p>
 <ul><li><b>Hipotermiyi önleyin.</b> Hasta örtülene kadar salon olabildiğince sıcak tutulur, çeneden ayak parmaklarına kadar cilt indüksiyon öncesinde veya sırasında ılık solüsyonla hazırlanır. [[K7 s. 1564]]</li>

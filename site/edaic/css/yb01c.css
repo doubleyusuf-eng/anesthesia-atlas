@@ -5,7 +5,7 @@
 }
 .yb01c-kartlar > .card { min-width: 0; }
 @media (max-width: 560px) {
-  [data-viz="yb01c_damar"] .sk-cz-p text {
+  :is([data-viz="yb01c_damar"], [data-viz="yb01c_hacim_res"], [data-viz="yb01c_acil_res"]) .sk-cz-p text {
     font-size: 42px !important;
     dominant-baseline: auto;
     transform: translateY(4px);

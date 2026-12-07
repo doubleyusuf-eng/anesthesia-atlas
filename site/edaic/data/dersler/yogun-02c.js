@@ -44,7 +44,12 @@ VERI.sorular['yb02c-3'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${nav.map(([id,ad]) => `<button type="button" data-scroll="yb02c-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="yb02c-etki"><h2>Solunumsal alkalozda ne değişir?</h2>
 <p class="intro">Solunumsal alkalozun başlangıç noktası PaCO₂ düşüşüdür. [[K7 s. 2233]] Çoğu kez alveoler ventilasyon, vücudun CO₂ üretimine göre fazladır. [[K7 s. 2233]]</p>
-${sekil('etki','Alkaleminin etkisini izleyin','Alkalozda oksijenin hemoglobinden ayrılması güçleşir. [[K7 s. 2233]]')}
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Alkaleminin hedefi</th><th>Değişim</th></tr></thead><tbody>
+<tr><th>Hemoglobin</th><td>O₂ afinitesi artar, ayrışma eğrisi sola kayar. [[K7 s. 2233]]</td></tr>
+<tr><th>Plazma proteinleri</th><td>Ca²⁺ bağlanması artar, iyonize kalsiyum azalabilir. [[K7 s. 2233]]</td></tr>
+<tr><th>Beyin dolaşımı</th><td>Solunumsal alkalozda kan akımı azalır. [[K7 s. 2238]]</td></tr>
+</tbody></table></div>
+${sekil('etki','Alkalozda H⁺ ve K⁺ hücre zarını hangi yönde geçer?','Alkalozda H⁺ hücreden çıkarken hücre dışı K⁺ hücreye girer. [[K7 s. 2233]]')}
 <p>Oksijen ayrışma eğrisindeki sola kaymayı <a href="#/dersler/fizyoloji/08">Oksijen taşınması</a> dersindeki eğriyle karşılaştırın. [[K7 s. 2233]]</p>
 <ul><li><b>Potasyum.</b> Hücreden dışarı H⁺ çıkarken hücre dışı K⁺ içeri girer ve hipokalemi gelişebilir. [[K7 s. 2233]]</li>
 <li><b>Kalsiyum.</b> Plazma proteinlerinde Ca²⁺ bağlayabilen negatif yüklü yerlerin sayısı artar. [[K7 s. 2233]] İyonize kalsiyumun azalması dolaşımın baskılanmasına ve nöromüsküler uyarılabilirliğin artmasına yol açabilir. [[K7 s. 2233]]</li>
@@ -58,7 +63,7 @@ ${sekil('etki','Alkaleminin etkisini izleyin','Alkalozda oksijenin hemoglobinden
 <p>Tedaviyi solunumsal alkaloza yol açan sürece yöneltin. [[K7 s. 2235]] Kitaba göre arteriyel pH &gt;7,60 olduğunda intravenöz hidroklorik asit, arjinin klorür veya amonyum klorür gerekebilir. [[K7 s. 2235]]</p></section>
 <section class="wrap blk ders-sec" id="yb02c-klorur"><h2>Metabolik alkalozda idrar klorürü ne anlatır?</h2>
 <p class="intro">Primer değişiklik plazma HCO₃⁻ konsantrasyonunda artıştır. [[K7 s. 2235]] Olguların çoğunda ya NaCl ve hücre dışı sıvı kaybı ya da artmış mineralokortikoid etkinliği vardır. [[K7 s. 2235]]</p>
-${sekil('klorur','İdrar klorüründen tedaviye','Klorür ve hacim kaybında idrar klorürü tipik olarak 10 mEq/L altındadır. [[K7 s. 2236]]')}
+${sekil('klorur','Tübülde geri emilim ve sekresyon','Hacim kaybında idrar klorürü tipik olarak 10 mEq/L altında, mineralokortikoid artışında 20 mEq/L üzerindedir. [[K7 s. 2236–2237]]')}
 <h3>Klorüre duyarlı alkaloz</h3>
 <p>Hücre dışı hacim azaldığında tübüller Na⁺ geri emilimini artırır. [[K7 s. 2236]] Sodyuma eşlik edecek Cl⁻ yetersizse elektriksel dengeyi korumak üzere H⁺ sekresyonu artar ve idrarla atılabilecek bikarbonat geri emilir. [[K7 s. 2236]] Böylece böbrek hacmi korurken alkaloz sürer. [[K7 s. 2236]]</p>
 <p>Elektriksel dengeyi K⁺ sekresyonu da sağlayabilir. [[K7 s. 2236]] Artan potasyum kaybıyla gelişen hipokalemi H⁺ sekresyonunu ve HCO₃⁻ geri emilimini daha da artırır. [[K7 s. 2236]] Ağır hipokalemi tek başına da alkaloza neden olabilir. [[K7 s. 2236]]</p>

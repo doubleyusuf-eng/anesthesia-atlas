@@ -127,6 +127,7 @@ ${yb01bSekil('di','ADH yanıtının yeri · toplayıcı kanal')}
 <section class="wrap blk ders-sec" id="yb01b-su"><h2>Hipernatremide hacmi düzeltin ve su açığını hesaplayın</h2>
 <p class="intro">Tedavinin amacı altta yatan nedeni düzeltmek ve plazma osmolalitesini normale getirmektir. [[K7 s. 2151]]</p>
 ${yb01bSekil('su','Hangi sıvı, hangi sırayla?')}
+${yb01bSekil('su_res','Yatak başında sıvı seçimi','Hipernatremide enteral su ve intravenöz sıvı seçenekleri. [[K7 s. 2151–2153]]')}
 ${yb01bSekil('beyin','Suyun yönü ve zaman · akut yükselişten düzeltmeye')}
 <ul><li><b>Akut yükseliş.</b> Bulgular mutlak Na⁺ değerinden çok, suyun beyin hücrelerini ne hızla terk ettiğine bağlıdır. [[K7 s. 2151]] Huzursuzluk, letarji ve hiperrefleksi nöbet, koma ve ölüme ilerleyebilir. [[K7 s. 2151]] Beyin hızla küçülürse serebral venler yırtılabilir ve fokal intraserebral ya da subaraknoid kanama gelişebilir. [[K7 s. 2151]] Akut hipernatremide Na⁺ >158 mEq/L olduğunda, özellikle çocuklarda nöbet ve ağır nörolojik hasar sıktır. [[K7 s. 2151]]</li>
 <li><b>Kronik uyum.</b> Hücre içinde inositol ve amino asitler 24–48 saat sonra artmaya başlar. [[K7 s. 2151]] Hücre içi osmolalite yükselirken beynin hücre içi suyu yavaşça normale yaklaşır ve kronik hipernatremi genellikle daha iyi tolere edilir. [[K7 s. 2151]]</li>

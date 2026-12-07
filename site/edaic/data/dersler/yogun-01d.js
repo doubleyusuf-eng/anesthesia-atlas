@@ -74,7 +74,7 @@ const YB01D_OKUMA = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${nav.map(([id, ad]) => `<button type="button" data-scroll="yb01d-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="yb01d-denge"><h2>Kalsiyum sonucunu hangi fraksiyon açıklar?</h2>
 <p class="intro">Plazmadaki kalsiyumun yaklaşık yarısı serbesttir ve fizyolojik etkiyi en iyi bu iyonize fraksiyon gösterir. [[K7 s. 2181]]</p>
-${sekil('olcum','Albümin veya pH değiştiğinde hangi sonuç değişir?')}
+${sekil('olcum','pH değişimi iyonize kalsiyumu ne kadar etkiler?')}
 <ul><li><b>Total kalsiyum.</b> Normal aralık 8,5–10,5 mg/dL (2,1–2,6 mmol/L) olup ölçüm serbest, proteine bağlı ve kompleks hâlindeki kalsiyumu birlikte kapsar. [[K7 s. 2181]] Yaklaşık %40’ı başta albümin olmak üzere proteinlere bağlıdır, %10’u sitrat ve amino asitler gibi anyonlarla kompleks oluşturur. [[K7 s. 2181]]</li>
 <li><b>İyonize kalsiyum.</b> Normal plazma düzeyi 4,75–5,3 mg/dL (1,19–1,33 mmol/L) olarak verilir. [[K7 s. 2181]] Albümin her 1 g/dL arttığında veya azaldığında total kalsiyum aynı yönde yaklaşık 0,8–1,0 mg/dL değişir, iyonize kalsiyum bundan etkilenmez. [[K7 s. 2181–2182]]</li>
 <li><b>Proteinlere bağlanma.</b> pH her 0,1 birim azaldığında iyonize kalsiyum yaklaşık 0,16 mg/dL artar, pH aynı miktarda yükseldiğinde ise yaklaşık 0,16 mg/dL düşer. [[K7 s. 2182]]</li></ul>
@@ -139,7 +139,8 @@ ${sekil('fosfat','Fosfat hareketini ve klinik sonucunu izleyin')}
 
 <section class="wrap blk ders-sec" id="yb01d-magnezyum"><h2>Magnezyum dengesini hangi organ belirler?</h2>
 <p class="intro">Magnezyum çok sayıda enzim yolunda kofaktördür ve toplam deponun yalnız %1–2’si hücre dışı sıvıda, %67’si kemikte, kalan %31’i hücre içindedir. [[K7 s. 2191]]</p>
-${sekil('renal','Böbreğin magnezyum yanıtını karşılaştırın')}
+<ul><li><b>Hacim kaybı.</b> Mg²⁺ geri emilimi artar. [[K7 s. 2191]]</li><li><b>Akut hacim genişlemesi.</b> İdrarla Mg²⁺ atılımı artar. [[K7 s. 2191]]</li></ul>
+${sekil('renal','Süzülen magnezyum nefronun neresinde geri emilir?')}
 <ul><li><b>Giriş ve çıkış.</b> Erişkinde günlük ortalama alım 20–30 mEq (240–370 mg) olup yalnız %30–40’ı, ağırlıklı olarak distal ince bağırsakta emilir. [[K7 s. 2191]] Başlıca eliminasyon yolu böbrektir ve idrarla günde ortalama 6–12 mEq atılır. [[K7 s. 2191]] Süzülen magnezyumun %25’i proksimal tübülde, %50–60’ı Henle kulpunun kalın çıkan kolunda geri emilir. [[K7 s. 2191]]</li>
 <li><b>Geri emilimi artıranlar.</b> Hipomagnezemi, PTH, hipokalsemi, hücre dışı sıvı hacminde azalma ve metabolik alkaloz böbrekte magnezyum tutulmasını artırır. [[K7 s. 2191]]</li>
 <li><b>Atılımı artıranlar.</b> Hipermagnezemi, akut hacim genişlemesi, aldosteron, hiperkalsemi, ketoasidoz, diüretikler, fosfat eksikliği ve alkol alımı idrarla magnezyum kaybını artırır. [[K7 s. 2191]]</li>

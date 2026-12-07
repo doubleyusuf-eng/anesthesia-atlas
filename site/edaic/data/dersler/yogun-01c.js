@@ -66,7 +66,7 @@ const YB01C_DALLAR = {
   dusukekg: [
     ['3,9 mEq/L', 'T ve U', 'Başlangıç örneğinde önce QRS sonrasındaki T dalgasını, ardından daha küçük U dalgasını bulun. [[K7 s. 2173]] Diğer örneklerde aynı iki dalganın birbirine göre yüksekliğini karşılaştırın. [[K7 s. 2173]]'],
     ['2,7 mEq/L', 'T düzleşir, U belirginleşir', 'Potasyum azaldıkça repolarizasyon gecikir ve T dalgası daha basık görünür. [[K7 s. 2172–2173]] Ardından gelen U dalgasının belirginleşmesi bu örnekte iki dalgayı ayırt etmeye yardım eder. [[K7 s. 2173]]'],
-    ['1,3 mEq/L', 'T negatif, U belirgin', 'Ağır hipokalemi örneğinde ters T dalgasını belirgin U dalgası izler. [[K7 s. 2172–2173]] Değerlendirmede ST çökmesini, P genliğindeki artışı ve PR uzamasını da arayın. [[K7 s. 2172–2173]]']
+    ['1,3 mEq/L', 'T çok basık, U belirgin', 'Ağır hipokalemi örneğinde çok basıklaşmış T dalgasını belirgin U dalgası izler. [[K7 s. 2172–2173]] Değerlendirmede ST çökmesini, P genliğindeki artışı ve PR uzamasını da arayın. [[K7 s. 2172–2173]]']
   ],
   damar: [
     ['Periferik venöz yol', 'Periferik venin tahrişi infüzyon hızını sınırlar. [[K7 s. 2174]] Kitabın bu yol için verdiği üst sınır saatte 8 mEq potasyumdur. [[K7 s. 2174]]'],
@@ -103,6 +103,7 @@ SAYFALAR['dersler/yogun/01c'] = {
 <section class="wrap blk ders-sec" id="yb01c-hacim"><h2>Böbrek hangi hacme yanıt verir?</h2>
 <p class="intro">Toplam vücut sodyumu hücre dışı sıvı hacmiyle yakından ilişkilidir, ancak böbreğin sodyum yanıtını belirleyen sinyal etkin damar içi hacimdir. [[K7 s. 2162]]</p>
 ${yb01cSekil('hacim','Hacim sinyalinden idrar sodyumuna','Başlangıç sinyalini seçip sodyum ve su dengesine etkisini izleyin. [[K7 s. 2163–2164]]')}
+<div class="viz"><div class="viz-head"><h3>Hacim sinyalinin anatomik yerleri</h3></div><div data-viz="yb01c_hacim_res"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Erişkin günde ortalama 170 mEq sodyum alır. [[K7 s. 2162]] Net dengeyi bulmak için alımdan idrarla atılan sodyumu ve böbrek dışı kayıpları çıkarın. [[K7 s. 2162]] Bir gram saf sodyum 43 mEq, bir gram sodyum klorür ise 17 mEq Na⁺ sağlar. [[K7 s. 2162]]</p>
 <p>Böbrek idrar sodyumunu 1 mEq/L altından 100 mEq/L üzerine kadar değiştirebilir. [[K7 s. 2162]] Etkin hacim, ölçülen plazma hacminden çok böbrek kapillerlerinden geçen kan akımını yansıtır. [[K7 s. 2162]] Kalp yetersizliği, siroz veya böbrek yetersizliğinde ödem varken etkin hacim plazma hacminden, hücre dışı sıvı hacminden ve kalp debisinden bağımsız olabilir. [[K7 s. 2162]]</p>
 <p>Etkin hacim azalınca böbrek sodyum tutar, artınca idrarla daha fazla sodyum atar. [[K7 s. 2163]] Böbrek hastalığı, diüretik kullanımı ve renal iskemi yoksa idrar Na⁺ değerinin 10 mEq/L altında olması genellikle düşük etkin hacme ikincil sodyum tutulumunu gösterir. [[K7 s. 2162]]</p>
@@ -145,7 +146,7 @@ ${yb01cSekil('dagilim','Hücre zarı boyunca potasyumun yönü','Ok, seçilen et
 <li><b>Isı.</b> Hipotermide hücreye alımın plazma K⁺ değerini düşürdüğü bildirilmiştir. [[K7 s. 2168]] Yeniden ısınma bu kaymayı tersine çevirir ve soğukken replasman yapılmışsa geçici hiperkalemi gelişebilir. [[K7 s. 2168]]</li></ul></section>
 <section class="wrap blk ders-sec" id="yb01c-kayip"><h2>Hipokaleminin kaynağını bulun</h2>
 <p class="intro">Plazma K⁺ değerinin 3,5 mEq/L altında olması hipokalemidir ve hücre içine geçişten, artmış kayıptan veya yetersiz alımdan kaynaklanabilir. [[K7 s. 2169]]</p>
-${yb01cSekil('kayip','İdrar potasyumuyla kaybın yerini araştırın','Dallar kayıp olasılığına yön verir. [[K7 s. 2171]]')}
+${yb01cSekil('kayip','İdrar potasyumuyla kaybın yerini araştırın','Kitabın üç neden grubunu ve 20 mEq/L idrar K⁺ eşiğini karar noktası olarak izleyin. [[K7 s. 2169–2171]]')}
 <p>Plazma konsantrasyonu ile toplam açık arasındaki ilişki zayıftır. [[K7 s. 2169]] Plazma K⁺ değerinin 4’ten 3 mEq/L’ye düşmesi genellikle 100–200 mEq açığa karşılık gelirken 3 mEq/L altındaki değer 200–400 mEq açığı yansıtabilir. [[K7 s. 2169]]</p>
 <div class="yb01c-kartlar">
 <div class="card"><h3>Hücre içine geçiş</h3><p>Akut alkaloz, insülin, β₂ agonistleri, hipotermi ve hipokalemik periyodik paralizi atağında potasyum hücreye geçer. [[K7 s. 2170]] Baryum alımı ve nadiren tirotoksikoz da hipokalemi nedenlerindendir. [[K7 s. 2170]] Megaloblastik anemide folat veya B₁₂ tedavisi başlandıktan sonra eritrosit ve trombositlerin potasyum alması plazma değerini düşürebilir. [[K7 s. 2170]]</p></div>
@@ -202,6 +203,7 @@ ${yb01cSekil('yuksekekg','Sivri T dalgasından sinüs dalgasına','Şematik EKG�
 <section class="wrap blk ders-sec" id="yb01c-acil"><h2>Hiperkalemide hangi müdahale neyi değiştirir?</h2>
 <p class="intro">Kitaba göre 6 mEq/L’yi aşan hiperkalemi ölümcül olabileceğinden düzeltilmelidir. [[K7 s. 2179]]</p>
 ${yb01cSekil('acil','Kardiyak etki, hücreye geçiş ve vücuttan atılım','Tedavinin hedefini seçin; kalp üzerindeki etki, dağılım değişikliği ve toplam yük azalması farklı sonuçlardır. [[K7 s. 2179–2180]]')}
+<div class="viz"><div class="viz-head"><h3>Başucunda hiperkalemi tedavisi</h3></div><div data-viz="yb01c_acil_res"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Tedavi seçimi nedene, bulguların şiddetine ve durumun aciliyetine bağlıdır. [[K7 s. 2179–2180]] Hedef kardiyak bulguları ve kas güçsüzlüğünü gidermek, plazma potasyumunu normale döndürmektir. [[K7 s. 2179]] Katkıda bulunan ilaçlar kesilir, potasyum kaynakları azaltılır veya durdurulur ve hipoaldosteronizmde mineralokortikoid replasmanı düşünülebilir. [[K7 s. 2179]]</p>
 <div class="yb01c-kartlar"><div class="card"><h3>Kardiyak etkileri azaltın</h3>
 <p>Belirgin hiperkalemisi olan semptomatik hastada %10 kalsiyum glukonat 5–10 mL veya %10 kalsiyum klorür 3–5 mL kardiyak etkileri kısmen antagonize eder. [[K7 s. 2179]] Etki hızla başlar ancak kısa sürer. [[K7 s. 2179]] Digoksin kullanan hastada kalsiyum digoksin toksisitesini güçlendirebildiğinden dikkat gerekir. [[K7 s. 2179]]</p></div>

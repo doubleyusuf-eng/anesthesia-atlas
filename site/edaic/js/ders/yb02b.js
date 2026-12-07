@@ -2,40 +2,6 @@
   'use strict';
   const VIZ = window.VIZ;
 
-  // Dar ekranda neden → ara basamak → sonuç yukarıdan aşağı okunur.
-  function zincir(S, etiketler) {
-    const dar = S.dar;
-    const w = dar ? 288 : 190;
-    const h = 58;
-    const x = i => dar ? (S.w - w) / 2 : 5 + i * 220;
-    const y = i => dar ? 4 + i * 82 : 13;
-    return etiketler.map((etiket, i) => {
-      const kutu = S.kutu(x(i), y(i), w, h, { yazi: etiket, dolgu: i === 2 ? 'accent-soft' : 'paper', renk: i === 2 ? 'accent' : 'line' });
-      if (i === 2) return kutu;
-      const yol = dar ? [ [S.w / 2, y(i) + h], [S.w / 2, y(i + 1) - 3] ] : [ [x(i) + w, y(i) + h / 2], [x(i + 1) - 3, y(i) + h / 2] ];
-      return kutu + S.ok(yol, { renk: 'accent' });
-    }).join('');
-  }
-  function dallar(el, baslik, yollar) {
-    return SEKIL.sahne(el, {
-      baslik, vb: [640, 88], vbDar: [320, 230],
-      secenek: { id: 'dal', ad: baslik, liste: yollar.map((dal, i) => ({ d: String(i), ad: dal.ad })) },
-      ciz: (S, t, p) => zincir(S, yollar[p.dal].yol),
-      metin: p => yollar[p.dal].metin,
-    });
-  }
-  function adimlar(el, baslik, dizi) {
-    return SEKIL.adim(el, {
-      baslik, vb: [640, 88], vbDar: [320, 230], oto: false,
-      adimlar: dizi.map(d => ({ ad: d.ad, metin: d.metin, ciz: S => zincir(S, d.yol) })),
-    });
-  }
-
-  VIZ.yb02b_etki = el => dallar(el, 'Asidemide organ yanıtı', [
-    { ad: 'Dolaşım', yol: ['pH < 7,20', ['Kasılma gücü ↓', 'Damar direnci ↓'], 'Hipotansiyon'], metin: 'Kalp ve damar düz kasındaki doğrudan depresyon ilerleyici hipotansiyona yol açabilir. [[K7 s. 2221]]' },
-    { ad: 'Potasyum', yol: ['H⁺ hücreye girer', 'K⁺ hücreden çıkar', 'Plazma K⁺ ↑'], metin: 'Kitap pH’da 0,10 düşüş başına plazma potasyumunda yaklaşık 0,6 mEq/L artış verir. [[K7 s. 2221]]' },
-    { ad: 'Beyin', yol: ['CO₂ birikir', ['Kan–beyin bariyerini', 'kolay geçer'], 'CO₂ narkozu'], metin: 'H⁺ kan–beyin bariyerini CO₂ kadar kolay geçmediğinden santral depresyon solunumsal asidozda daha belirgindir. [[K7 s. 2221]]' },
-  ]);
   VIZ.yb02b_komp = el => SEKIL.grafik(el, {
     baslik: 'PaCO₂ ve beklenen bikarbonat artışı', vb: [640, 275], vbDar: [325, 250],
     x: { min: 40, max: 60, ad: 'PaCO₂ (mmHg)', adimlar: [40, 50, 60] },
@@ -52,42 +18,176 @@
       return `PaCO₂ ${p.co2} mmHg iken 40 mmHg’ye göre beklenen HCO₃⁻ artışı akut durumda yaklaşık <b>${artis.toLocaleString('tr-TR')} mEq/L</b>, kronik durumda <b>${(4 * artis).toLocaleString('tr-TR')} mEq/L</b> olur. [[K7 s. 2223]]`;
     },
   });
-  VIZ.yb02b_vent = el => dallar(el, 'Ventilasyon hedefi', [
-    { ad: 'Akut asidoz', yol: ['CO₂ atılımı yetersiz', ['Alveoler ventilasyonu', 'artır'], 'PaCO₂ düşer'], metin: 'Ağır asidoz, CO₂ narkozu veya solunum kası yorgunluğu mekanik ventilasyon endikasyonudur. [[K7 s. 2224]]' },
-    { ad: 'Kronik üzerine akut', yol: [['Akut ventilasyon', 'yetersizliği'], ['Hastanın alışılmış', 'PaCO₂’sini hedefle'], ['Oksijen tedavisini', 'kontrollü uygula']], metin: 'Bazal PaCO₂’si yüksek hastada değeri 40 mmHg’ye indirmek solunumsal alkaloza eşdeğer etki yaratır. [[K7 s. 2224–2225]]' },
-  ]);
-  VIZ.yb02b_acik = el => dallar(el, 'Bikarbonatın yerini alan anyon', [
-    { ad: 'Asit birikimi', yol: ['HCO₃⁻ tüketilir', ['Asidin ölçülmeyen', 'anyonu birikir'], 'Anyon açığı ↑'], metin: 'H⁺ bikarbonatla tamponlanırken organik anyon plazmada kalır ve ölçülen iyonlar arasındaki fark büyür. [[K7 s. 2228]]' },
-    { ad: 'Bikarbonat kaybı', yol: ['HCO₃⁻ kaybedilir', 'Cl⁻ yükselir', 'Anyon açığı normal'], metin: 'Klorür ölçümde yer aldığı için bikarbonat kaybına rağmen plazma anyon açığı normal kalabilir. [[K7 s. 2229]]' },
-  ]);
-  VIZ.yb02b_asit = el => dallar(el, 'Maruziyetten klinik bulguya', [
-    { ad: 'Salisilat', yol: ['Salisilat', ['Asit birikimi ve', 'solunum uyarısı'], ['Metabolik asidoz +', 'solunumsal alkaloz']], metin: 'Erişkinlerin çoğunda doğrudan solunum uyarısı nedeniyle karma bozukluk gelişir. [[K7 s. 2229]]' },
-    { ad: 'Metanol', yol: ['Metanol', 'Formik asit', 'Retina toksisitesi'], metin: 'Alkol dehidrogenazla yavaş oksidasyon, retinit ve asidozun gecikerek ortaya çıkmasını açıklar. [[K7 s. 2229]]' },
-    { ad: 'Etilen glikol', yol: ['Etilen glikol', ['Glikolik asit', 'Asidoz'], ['Oksalik asit', 'Tübüler hasar']], metin: 'Glikolik asit başlıca asit yükünü oluşturur, ondan türeyen oksalik asit böbrek tübüllerinde çökebilir. [[K7 s. 2229]]' },
-  ]);
-  VIZ.yb02b_idrar = el => dallar(el, 'Asidozda renal yanıt', [
-    { ad: 'Uygun yanıt', yol: ['NH₄⁺ atılımı ↑', 'Cl⁻ atılımı ↑', 'İdrar açığı negatif'], metin: 'İdrardaki başlıca ölçülmeyen katyon olan amonyumun klorürle birlikte atılması hesaplanan açığı negatif yapar. [[K7 s. 2229]]' },
-    { ad: 'Yetersiz sekresyon', yol: ['Sistemik asidoz', ['H⁺ veya NH₄⁺', 'sekresyonu yetersiz'], 'İdrar açığı pozitif'], metin: 'Böbrek yetmezliğinde veya renal tübüler asidozda sistemik asidoza rağmen pozitif idrar anyon açığı görülebilir. [[K7 s. 2229]]' },
-  ]);
-  VIZ.yb02b_rta = el => dallar(el, 'Renal tübüler asidozun sınıflaması', [
-    { ad: 'Distal', yol: ['Distal tübül', 'H⁺ sekresyonu ↓', 'Tip 1 RTA'], metin: 'Distal tübülde hidrojen iyonu sekresyon kusuru tip 1 ile eşleşir. [[K7 s. 2230]]' },
-    { ad: 'Proksimal', yol: ['Proksimal tübül', 'HCO₃⁻ geri emilimi ↓', 'Tip 2 RTA'], metin: 'Filtre edilmiş bikarbonatın proksimal tübülden geri alınması aksar. [[K7 s. 2230]]' },
-    { ad: 'İkisi birlikte', yol: ['Proksimal + distal', ['Geri emilim ve', 'sekresyon kusurları'], 'Tip 3 RTA'], metin: 'Kitabın sınıflamasında iki kusurun birlikteliği tip 3 olarak adlandırılır. [[K7 s. 2230]]' },
-    { ad: 'Aldosteron', yol: ['Aldosteron etkisi ↓', ['Eksiklik veya', 'renal duyarsızlık'], 'Tip 4 RTA'], metin: 'Tip 4, hipoaldosteronizm veya böbreğin aldosterona yanıt verememesiyle ilişkilidir. [[K7 s. 2230]]' },
-  ]);
-  VIZ.yb02b_tedavi = el => adimlar(el, 'Ağır metabolik asidemide yaklaşım', [
-    { ad: 'Solunum', yol: ['Asidemi', ['Solunumsal bileşeni', 'düzelt'], 'pH’yı değerlendir'], metin: 'Gerekirse ventilasyon kontrol edilirken altta yatan hastalığın tedavisi sürdürülür. [[K7 s. 2231]]' },
-    { ad: 'Alkali', yol: ['pH < 7,20 sürüyor', ['Alkali gereksinimini', 'değerlendir'], 'CO₂ atılımını izle'], metin: 'Asit tüketimiyle oluşan CO₂, verilen bikarbonattan sonra PaCO₂’yi geçici olarak yükseltebilir. [[K7 s. 2231]]' },
-    { ad: 'Yeniden ölç', yol: ['Seri kan gazı', ['pH, PaCO₂ ve', 'tedavi yanıtı'], ['Dirençli ağır asidemi:', 'diyalizi değerlendir']], metin: 'pH’nın 7,25’i aşması çoğu kez yeterlidir, derin veya dirençli asidemide bikarbonatlı diyalizat gerekebilir. [[K7 s. 2231]]' },
-  ]);
-  VIZ.yb02b_doz = el => adimlar(el, 'Kitabın bikarbonat hesabı', [
-    { ad: 'Hacim', yol: ['70 kg', 'Dağılım payı %30', 'Hacim 21 L'], metin: 'Bu örnekte tahmini bikarbonat dağılım hacmi 70 × 0,30 = 21 L’dir. [[K7 s. 2232]]' },
-    { ad: 'Açık', yol: ['10 mEq/L', '× 21 L', 'Toplam 210 mEq'], metin: 'Baz açığının büyüklüğü hacimle çarpıldığında konsantrasyondan toplam miktara geçilir. [[K7 s. 2232]]' },
-    { ad: 'İlk infüzyon', yol: ['210 mEq × %50', 'İlk doz 105 mEq', 'Kan gazını yinele'], metin: 'Hesaplanan miktarın genellikle yarısı verilir, kalan gereksinim yeni kan gazıyla değerlendirilir. [[K7 s. 2232]]' },
-  ]);
-  VIZ.yb02b_anestezi = el => dallar(el, 'Anestezide ilaç ve risk', [
-    { ad: 'Dolaşım', yol: ['Asidemi', ['Sempatik tonusta', 'hızlı azalma'], ['Dolaşım depresyonu', 'belirginleşebilir']], metin: 'Volatil ve intravenöz anesteziklerin dolaşımı baskılayıcı etkisi asidemide artabilir. [[K7 s. 2233]]' },
-    { ad: 'Halotan', yol: ['Asidoz', 'Halotan', 'Aritmi eğilimi ↑'], metin: 'Asidoz halotanın aritmojenik etkisini artırır. [[K7 s. 2233]]' },
-    { ad: 'Süksinilkolin', yol: [['Asidoz ile birlikte', 'hiperkalemi'], ['Plazma K⁺ daha da', 'yükselebilir'], ['Süksinilkolinden', 'genellikle kaçın']], metin: 'Süksinilkolin seçiminde asidozla birlikte bulunan hiperkalemi önemlidir. [[K7 s. 2233]]' },
-  ]);
+  const sayi = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+  const secim = (ad, liste) => ({ id: 'durum', ad, liste: liste.map((ad, i) => ({ ad, d: String(i) })) });
+  const orta = { a: 'middle', c: 'b' };
+  function yol(S, d, renk, dolgu, w = 2) {
+    return '<path d="' + d + '" fill="' + S.renk(dolgu) + '" stroke="' + S.renk(renk) +
+      '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+
+  VIZ.yb02b_etki = el => SEKIL.grafik(el, {
+    baslik: 'pH düşüşüne eşlik eden potasyum değişimi', vb: [600, 270], vbDar: [350, 260],
+    x: { min: 0, max: 0.1, ad: 'Başlangıca göre pH düşüşü', adimlar: [0, 0.05, 0.1] },
+    y: { min: 0, max: 0.6, ad: 'K⁺ artışı (mEq/L)', adimlar: [0, 0.3, 0.6] },
+    param: [{ id: 'dus', ad: 'pH düşüşü', min: 0, max: 0.1, adim: 0.01, deger: 0.1 }],
+    egriler: [{ f: x => 6 * x, renk: 'clin' }],
+    dikey: p => [{ x: p.dus }], noktalar: p => [{ x: p.dus, y: 6 * p.dus, renk: 'clin' }],
+    okuma: p => 'pH düşüşü ' + sayi(p.dus) + ' birim olduğunda plazma K⁺ artışı yaklaşık <b>' +
+      sayi(6 * p.dus) + ' mEq/L</b> olur. [[K7 s. 2221]]',
+  });
+
+  VIZ.yb02b_vent = el => SEKIL.sahne(el, {
+    baslik: 'Alveolden CO₂ uzaklaştırılması', vb: [540, 225], vbDar: [350, 225], hareket: true,
+    secenek: secim('Alveoler ventilasyon', ['Hipoventilasyon', 'Ventilasyon artınca']),
+    ciz: (S, t, p) => {
+      const iyi = p.durum === '1';
+      const merkez = S.w / 2;
+      const genislik = 1 + Math.sin(t * 2) * (iyi ? 0.055 : 0.012);
+      let s = '<g transform="translate(' + merkez + ' 0)">';
+      // Açık alveol boynu, çevresindeki kapiller yatak ve eritrositler.
+      s += yol(S, 'M-90 108 C-114 216 105 231 96 109', 'clin', 'none', 21) +
+        yol(S, 'M-90 108 C-114 216 105 231 96 109', 'clin-soft', 'none', 16);
+      for (const [x, y, r] of [ [-83,149,50], [-49,177,22], [4,187,0], [52,179,-20], [88,151,-65] ]) {
+        s += '<ellipse cx="'+x+'" cy="'+y+'" rx="9" ry="4" transform="rotate('+r+' '+x+' '+y+')" fill="'+S.renk('clin')+'"/>';
+      }
+      s += '<g transform="scale('+genislik+' 1)">' +
+        yol(S, 'M-15 22 L-15 61 C-17 76 -63 61 -78 94 C-102 146 -45 176 0 176 C55 177 92 149 82 106 C74 70 26 78 17 61 L17 22', 'basic', 'basic-soft', 3) + '</g>';
+      const akim = [ [-52,174], [-42,149], [-27,135], [-6,103], [0,71], [0,24] ];
+      s += S.ok(akim, {renk:'clin', w:1.5}) + S.akis(akim,t,{renk:'clin',n:iyi?7:3,hiz:iyi?0.38:0.13});
+      s += S.t(31,37,'CO₂ ↑',{renk:'clin'}) + S.t(26,122,'Alveol',{a:'middle'}) +
+        S.t(0,218,'Pulmoner kapiller',orta) + '</g>';
+      return s;
+    },
+    metin: p => p.durum === '0' ? 'Üretim sürerken alveoler ventilasyon yetersiz kalırsa CO₂ birikir. [[K7 s. 2221–2222]]' :
+      'Ventilasyon artırıldığında CO₂ atılımı artar. Kronik hiperkapnide hedef hastanın alışılmış PaCO₂ düzeyidir. [[K7 s. 2224–2225]]',
+  });
+
+  VIZ.yb02b_acik = el => SEKIL.sahne(el, {
+    baslik: 'Plazma anyonlarının göreli dağılımı', vb: [560, 208], vbDar: [350, 208],
+    hareket: true, sure: 3, dongu: false,
+    secenek: secim('Bikarbonat azalmasının nedeni', ['Asit birikimi', 'Bikarbonat kaybı']),
+    ciz: (S, t, p) => {
+      const x = 15, w = S.w - 30;
+      // Aynı toplam yükte iki bileşim. Dilim genişlikleri nicel ölçek değildir.
+      function sutun(y, klor, bik) {
+        let kenar = x;
+        return [ [klor,'Cl⁻','basic'], [bik,'HCO₃⁻','clin'], [1-klor-bik,'Açık','accent'] ].map(([pay, ad, renk]) => {
+          const bas = kenar; kenar += w * pay;
+          return S.kutu(bas,y,w*pay,38,{r:0,renk,dolgu:renk+'-soft'}) +
+            S.t((bas+kenar)/2,y+24,ad,orta);
+        }).join('');
+      }
+      const asit = p.durum === '0';
+      const kayip = 0.13 * Math.min(t / 1.5, 1);
+      return S.t(x,27,'Başlangıç') + sutun(40,0.49,0.31) +
+        S.t(x,118,asit?'Ölçülmeyen anyon birikir':'Klorür bikarbonatın yerini alır') + sutun(131,asit?0.49:0.49+kayip,0.31-kayip) +
+        S.t(S.w/2,197,'Toplam yük sabit · şematik',orta);
+    },
+    metin: p => p.durum === '0' ? 'H⁺ bikarbonatı tüketir. Eşlenik anyon plazmada kalır ve hesaplanan açık büyür. [[K7 s. 2227–2228]]' :
+      'Klorür artışı bikarbonat azalmasını dengeler. Ölçülen anyonların toplamı ve açık korunur. [[K7 s. 2229]]',
+  });
+
+  VIZ.yb02b_asit = el => SEKIL.cizim(el, {
+    baslik:'Toksinlerin solunum, retina ve tübülle ilişkisi',
+    giris:'Bir yapı seçerek maruziyetin solunuma veya dokuya etkisini inceleyin. [[K7 s. 2229]]',
+    gorunumler:[{ad:'Hedef organlar', resim:'img/yogun/02b-hedef.webp', en:1024,boy:342,
+      noktalar:[
+        {x:87,y:189,ad:'Solunum · salisilat',metin:'Akciğerler artan ventilasyonu temsil eder. Salisilat solunumu uyarır ve erişkinlerde metabolik asidoza sıklıkla solunumsal alkaloz eklenir. [[K7 s. 2229]]'},
+        {x:598,y:86,ad:'Retina · metanol',metin:'Metanolün yavaş oksidasyonuyla oluşan formik asit retinaya toksiktir. [[K7 s. 2229]]'},
+        {x:847,y:179,ad:'Tübül · etilen glikol',metin:'Asidozun başlıca nedeni glikolik asittir. Ondan türeyen oksalat tübül lümeninde çökebilir. [[K7 s. 2229]]'},
+      ]}],
+  });
+
+  VIZ.yb02b_idrar = el => SEKIL.sahne(el, {
+    baslik:'Tübül sıvısında amonyum ve klorür',vb:[540,220],vbDar:[350,220],hareket:true,
+    secenek:secim('Asit yüküne yanıt',['Uygun atılım','Yetersiz atılım']),
+    ciz:(S,t,p) => {
+      const w=S.w, uygun=p.durum==='0';
+      let s=S.t(12,23,'Tübül kesiti') + S.t(w-12,23,'İdrara doğru →',{a:'end'});
+      for (const ust of [true,false]) {
+        const y=ust?57:158, yon=ust?1:-1;
+        for(let x=(w-Math.floor(w/36)*36)/2;x+35<=w;x+=36) {
+          s+=yol(S,'M'+x+' '+y+'q18 '+(-yon*9)+' 35 0l-2 '+(yon*17)+'q-15 '+(yon*9)+' -32 0Z','basic','basic-soft',1);
+          s+=S.daire(x+16,y+yon*7,3,{renk:'basic',dolgu:'basic'});
+        }
+      }
+      const n=uygun?6:2;
+      for(const [y,ad,renk] of [ [96,'NH₄⁺','clin'], [123,'Cl⁻','accent'] ]) {
+        s+=S.t(15,y+5,ad,{c:'b',renk});
+        s+=S.akis([ [69,y],[w-20,y] ],t,{renk,n,hiz:0.18,r:5});
+      }
+      return s+S.t(w/2,202,uygun?'İdrar anyon açığı < 0':'İdrar anyon açığı > 0',orta);
+    },
+    metin:p=>p.durum==='0'?'NH₄⁺ ile birlikte atılan Cl⁻ artar. Amonyumun klorürle birlikte artması idrar anyon açığını negatif yapar. [[K7 s. 2229]]':
+      'H⁺ veya NH₄⁺ sekresyonu yetersizse sistemik asidoza rağmen idrar anyon açığı pozitif kalabilir. [[K7 s. 2229]]',
+  });
+
+  VIZ.yb02b_rta = el => SEKIL.cizim(el, {
+    baslik:'Nefronda asitleştirme kusurunun yeri',
+    giris:'Proksimal ve distal kusurlar birlikteyse kitap bunu tip 3 RTA olarak sınıflandırır. [[K7 s. 2230]]',
+    gorunumler:[{ad:'Nefron',resim:'img/yogun/02b-nefron.webp',en:1024,boy:683,noktalar:[
+      {x:391,y:169,ad:'Proksimal tübül',metin:'Tip 2 RTA’da filtre edilen HCO₃⁻ yeterince geri emilemez. [[K7 s. 2230]]'},
+      {x:782,y:143,ad:'Distal tübül',metin:'Tip 1 RTA’da distal H⁺ sekresyonu aksar. [[K7 s. 2230]]'},
+      {x:951,y:292,ad:'Aldosterona yanıt',metin:'Tip 4 RTA aldosteron eksikliği veya renal duyarsızlıkla ilişkilidir. [[K7 s. 2230]]'},
+    ]}],
+  });
+
+  VIZ.yb02b_tedavi = el => SEKIL.adim(el,{
+    baslik:'Ventilasyon düzeltildikten sonra alkali kararı',vb:[560,230],vbDar:[350,230],oto:false,
+    ortak:(S,i)=>{
+      const x=S.w/2,sol=x/2,sag=x+sol;
+      let s=S.t(x,19,'Solunumsal bileşeni düzelt',orta)+S.ok([ [x,26],[x,50] ],{renk:'basic'});
+      s+=S.cizgi([ [x,51],[x+89,85],[x,119],[x-89,85],[x,51] ],{renk:'accent',dolgu:'accent-soft'})+
+        S.t(x,90,'pH < 7,20 mi?',orta);
+      for(const [merkez,ad,eylem,etkin] of [ [sol,'Evet',['Alkali gereksinimini','değerlendir'],i===0],[sag,'Hayır',['Nedene yönelik','tedaviyi sürdür'],i===1] ]) {
+        const renk=etkin?'accent':'muted';
+        s+=S.ok([ [x,119],[x,135],[merkez,135],[merkez,162] ],{renk}) +
+          S.t(merkez+(merkez<x?-8:8),130,ad,{a:'middle',renk}) +
+          S.kutu(merkez-78,164,156,55,{yazi:eylem,renk,dolgu:etkin?'accent-soft':'paper'});
+      }
+      return s;
+    },
+    adimlar:[
+      {ad:'pH düşük kalıyor',metin:'pH 7,20 altında kalıyorsa alkali gerekebilir. Verilirse seri kan gazıyla pH ve PaCO₂ izlenir. [[K7 s. 2231]]'},
+      {ad:'pH eşiğin üzerinde veya eşit',metin:'Altta yatan sürecin tedavisi sürer. pH’nın 7,25’i aşması olumsuz fizyolojik etkileri gidermek için genellikle yeterlidir. [[K7 s. 2231]]'},
+    ],
+  });
+
+  VIZ.yb02b_doz = el => SEKIL.grafik(el,{
+    baslik:'70 kg ve 10 mEq/L baz açığında dağılım payının etkisi',vb:[600,295],vbDar:[350,270],
+    x:{min:25,max:60,ad:'Tahmini dağılım payı (%)',adimlar:[25,30,40,50,60]},
+    y:{min:0,max:420,ad:'NaHCO₃ (mEq)',adimlar:[0,105,210,420]},
+    param:[{id:'pay',ad:'Dağılım payı',min:25,max:60,adim:1,deger:30,birim:'%'}],
+    egriler:[
+      {f:x=>7*x,ad:'Toplam',renk:'basic',adYer:0.72},
+      {f:x=>3.5*x,ad:'İlk %50',renk:'clin',kesik:true,adYer:0.72},
+    ],
+    dikey:p=>[{x:p.pay}],noktalar:p=>[{x:p.pay,y:7*p.pay,renk:'basic'},{x:p.pay,y:3.5*p.pay,renk:'clin'}],
+    okuma:p=>'70 kg × %'+p.pay+' = '+sayi(0.7*p.pay)+' L. Baz açığının büyüklüğü 10 mEq/L olduğunda toplam <b>'+
+      sayi(7*p.pay)+' mEq</b>, ilk yarı <b>'+sayi(3.5*p.pay)+' mEq</b> eder. Sonraki gereksinim kan gazıyla değerlendirilir. [[K7 s. 2232]]',
+  });
+
+  VIZ.yb02b_anestezi = el => SEKIL.sahne(el,{
+    baslik:'Asidemide sempatik destek ve ventrikül kasılması',vb:[540,228],vbDar:[350,228],hareket:true,
+    secenek:secim('Sempatik tonus',['Destek sürüyor','Tonus azalıyor']),
+    ciz:(S,t,p)=>{
+      const az=p.durum==='1';
+      const kasilma=(1-Math.cos(t*3))/2;
+      const daralma=1-kasilma*(az?0.09:0.27);
+      const x=S.w/2-35;
+      let s='<g transform="translate('+x+' 9)">';
+      // Uzun eksende sol ventrikül, çıkış yolu, papiller kas ve mitral yaprakçıklar.
+      s+=yol(S,'M-41 49 C-21 63 6 59 15 39 L17 4 Q30 0 42 5 L36 48 C60 88 54 146 12 186 Q2 199 -8 189 C-38 171 -77 98 -60 60Z','clin','clin-soft',3);
+      s+='<g transform="translate(0 48) scale('+daralma+' '+(1-(1-daralma)*0.45)+')">'+
+        yol(S,'M-40 11 Q-18 24 9 10 L19 -31 L31 -29 L23 8 C50 66 17 115 6 127 C-11 107 -49 65 -48 32Z','clin','paper',2)+
+        yol(S,'M-32 15 L-23 39 L-13 21 M-10 22 L-5 36 L4 18 M-22 40 L-26 76 M-5 36 L12 84','clin','none',1.5)+'</g>';
+      s+=S.ok([ [25,40],[29,9] ],{renk:'basic'})+
+        S.t(66,94,['Kasılma',az?'zayıflar':'desteklenir'],{c:'b'})+
+        S.t(0,209,'Sol ventrikül',orta)+'</g>';
+      return s;
+    },
+    metin:p=>p.durum==='0'?'Sempatoadrenal yanıt asideminin miyokardı doğrudan baskılayan etkisine karşı koyar. Kasılma genliği şematiktir. [[K7 s. 2220–2221]]':
+      'Sempatik tonusu hızla azaltan bir anestezik dolaşım depresyonunu belirginleştirebilir. [[K7 s. 2233]]',
+  });
 })();

@@ -8,3 +8,5 @@
   .yb05a-sekil [data-viz="yb05a_baslik"] .sk-cz-p text { font-size: 42px !important; }
   .yb05a-sekil [data-viz="yb05a_baslik"] .sk-cz-p circle { r: 33px; }
 }
+.yb05a-sekil .sk-svg { max-width: 640px; }
+.yb05a-sekil .sk-svg text { font-variant-numeric: tabular-nums; }

@@ -126,6 +126,7 @@ SAYFALAR['dersler/resus/01a'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${RS01A_NAV.map(([id,ad])=>`<button type="button" data-scroll="rs01a-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="rs01a-ilk"><h2>İlk değerlendirmede hangi tehlike bekleyemez?</h2>
 <p class="intro">Travma bakımında olay yerindeki müdahaleden nakle, resüsitasyona, cerrahiye, yoğun bakıma ve rehabilitasyona kadar ekiplerin eşgüdümü hastanın iyileşme şansını artırır. [[K7 s. 1530–1531]]</p>
+<ul><li>Hava yolunu değerlendirin ve temel yaşam desteğinden sonra oksijenasyonu yeniden kontrol edin. [[K7 s. 1531]]</li><li>Ventilasyonda tepe basıncı ile tidal hacmi izleyin. Ani kollapsta pnömotoraksı araştırın. [[K7 s. 1533–1534]]</li><li>Dolaşımı değerlendirirken basılabilir kanamayı durdurun. [[K7 s. 1534–1535]]</li><li>Nörolojik muayeneyi yapın ve ısıyı koruyarak tüm vücudu inceleyin. [[K7 s. 1535]]</li></ul>
 ${rs01aSekil('tarama','Birincil değerlendirmenin sırası','1531–1535')}
 <details class="rs01a-detay"><summary>Devir sırasında hangi üç bilgiyi birbirine bağlarsınız?</summary><ol>
 <li><b>Girişim öncesi.</b> Sahadaki ilk vital bulgularla acilde ölçülen nabız ve basıncı birlikte ele alın, hava yolu ekibi çağrılmışsa hangi rutin yaklaşımın başarısız kalmış olabileceğini hesaba katın. [[K7 s. 1531]] [[K7 s. 1534]]</li>

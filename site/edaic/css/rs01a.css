@@ -13,3 +13,7 @@
   .rs01a-sekil .sk-svg .sk-t { font-size: 14px; }
   .rs01a-sekil .sk-cz-p text { font-size: 42px !important; }
 }
+.rs01a-fast-sec { min-width: 0; border: 1px solid var(--line); border-radius: .5rem; margin: .8rem 0 0; padding: .5rem .85rem; }
+.rs01a-fast-sec legend { font-weight: 650; }
+.rs01a-fast-sec label { display: inline-flex; gap: .35rem; align-items: center; margin: .2rem .85rem .2rem 0; }
+.rs01a-fast-sec p { margin: .5rem 0; }

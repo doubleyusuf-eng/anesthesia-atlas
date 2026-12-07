@@ -43,6 +43,7 @@ const YB05B_OKUMA = {
   basinc: ['Basınç çevrimini izlerken önce hava yolu basıncının ayarlı eşiğe ulaştığı anı bulun. [[K7 s. 2522]] Bu an inspirasyonun bitişini, o ana kadar verilen gaz da hastaya ulaşan tidal hacmi belirler. [[K7 s. 2522]]','Büyük kaçak seçildiğinde hava yolu basıncının eşik altında kaldığı örneği izleyin. [[K7 s. 2522]] Devre gerekli basınca ulaşamazsa basınçla çevrim tetiklenmez. [[K7 s. 2522]]','Dirençte ani artış seçildiğinde aynı basınç sınırına daha erken ulaşılır. [[K7 s. 2522]] İnspirasyonun erken sonlanması verilen tidal hacmi düşürür. [[K7 s. 2522]]'],
   maske: ['Yüze sıkı oturan maske, pozitif basıncın üst hava yoluna noninvaziv olarak uygulanmasına olanak verir. [[K7 s. 2519]]','Cihaz devresi ile alveoller arasında basınç farkı kurulduğunda gaz hastaya doğru akar. [[K7 s. 2520]]'],
   faz: ['Tetikleme için zaman, basınç, akım veya hacim önceden seçilen değere ulaşır. [[K7 s. 2521]]','İnspirasyon boyunca hedef değişken, basınç, hacim veya akımın ulaşacağı düzeyi tanımlar. [[K7 s. 2522]]','Çevrim ölçütüne ulaşılınca inspirasyon sona erer. [[K7 s. 2522]]','Ekspirasyon pasiftir ve sonraki tetiklemeye kadar sürer. [[K7 s. 2520–2521]]'],
+  kayip_res: ['Ekspiratuvar tidal hacmi ölçen sensörü Y parça ile trakeal tüp arasında bulun. [[K7 s. 2522]]'],
   kayip: ['Devre kompliyansı, basınçtaki birim artış başına solunum devresinin ne kadar genişlediğini gösterir. [[K7 s. 2522]]','İnspirasyon basıncı 30 cmH₂O olduğunda devre kompliyansının 3’ten 5 mL/cmH₂O’ya çıkması, devrede kalan hacmi 90’dan 150 mL’ye çıkarır. [[K7 s. 2522]]'],
   kontrol: ['İnspirasyon başlarken tidal hacim ve akım ayarlanmışsa hacim kontrolü söz konusudur. [[K7 s. 2524]]','Başlangıçta ayarlanan basınç veya inspiratuvar çabayla orantılı değişen hava yolu basıncı, basınç kontrolünü gösterir. [[K7 s. 2524]]','Bu koşulların hiçbiri karşılanmıyorsa Şekil 58–2’deki karar yolu zaman kontrolüne çıkar. [[K7 s. 2524]]'],
   dizi: ['Her solukta hasta hem başlangıcı hem bitişi belirliyorsa ve zorunlu soluk yoksa dizi CSV’dir. [[K7 s. 2525–2527]]','Mekanik soluklarla birlikte spontan soluklara izin veriliyorsa dizi IMV’dir. [[K7 s. 2526–2527]]','Her soluk zorunluysa, hasta bunların bazılarını tetikleyebilse bile dizi CMV’dir. [[K7 s. 2527]]'],
@@ -60,7 +61,7 @@ SAYFALAR['dersler/yogun/05b'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${YB05B_NAV.map(([id,ad],i)=>`<button type="button" data-scroll="yb05b-${id}"><span>${String(i+1).padStart(2,'0')}</span>${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="yb05b-gereksinim"><h2>Mekanik ventilasyona ne zaman ihtiyaç duyulur?</h2>
 <p class="intro">Kritik hastada mekanik ventilasyon spontan solunumu destekler veya onun yerini alır. [[K7 s. 2518]] Kararı klinik değerlendirme belirler, ölçümler bu karara yol gösterir. [[K7 s. 2518–2519]]</p>
-${yb05bViz('maske','Pozitif basınç hastaya hangi yoldan ulaşır?')}
+${yb05bViz('maske','Maske ve demir akciğer basıncı nereye uygular?')}
 <p>Ventilatuvar yetmezlikte temel sorun CO₂’nin uzaklaştırılamamasıdır. [[K7 s. 2518]] Hipoksemide ise mekanik ventilasyon çoğunlukla pozitif basınç tedavisini tamamlar. [[K7 s. 2518]] <a href="#/dersler/fizyoloji/25">Ventilatuvar yetmezliğin fizyolojisi →</a></p>
 <h3>Kararı destekleyen göstergeler</h3>
 <table class="yb05b-tablo"><thead><tr><th>Ölçüm</th><th>K7’de verilen gösterge</th></tr></thead><tbody>
@@ -92,6 +93,7 @@ ${yb05bViz('pencere','Hasta sinyalinin zamanını okuyun')}
 <section class="wrap blk ders-sec" id="yb05b-cevrim"><h2>İnspirasyonu ne bitirir?</h2>
 <p class="intro">Cihaz, seçilen basınç, hacim, akım ya da zaman ölçütü gerçekleştiğinde ekspirasyona geçer. [[K7 s. 2522–2523]]</p>
 ${yb05bViz('kayip','Ayarlı hacmin ne kadarı devrede kalır?')}
+${yb05bViz('kayip_res','Spirometre devrenin neresinde olmalı?')}
 <ul><li><b>Basınç çevrimi.</b> Hava yolu basıncı eşiğe ulaşınca inspirasyon biter. [[K7 s. 2522]] Hava yolu direnciyle akciğer ve devre kompliyansı hem inspirasyon süresini hem Vᴛ’yi etkiler. [[K7 s. 2522]] Büyük bir kaçakta basınç yeterince yükselmeyebilir ve cihaz çevrimi tamamlayamayabilir. [[K7 s. 2522]] Tüpün kıvrılması, direncin ani artması veya kompliyansın düşmesi erken çevrime ve düşük Vᴛ’ye yol açabilir. [[K7 s. 2522]] Bu ventilatörler en çok transport gibi kısa süreli uygulamalarda kullanılmıştır. [[K7 s. 2522]]</li>
 <li><b>Hacim çevrimi.</b> Seçilen hacim verilince inspirasyon biter. [[K7 s. 2522]] Bu şekilde çalışan birçok erişkin ventilatöründe ikincil inspiratuvar basınç sınırı barotravmaya karşı koruma sağlar. [[K7 s. 2522]] Sınır aşılırsa cihaz Vᴛ tamamlanmadan ekspirasyona geçer. [[K7 s. 2522]]</li>
 <li><b>Akım çevrimi.</b> Basınç ve akım sensörleri, önceden belirlenmiş sabit basınçta inspiratuvar akımın azalmasını izler. [[K7 s. 2523]] Akım genellikle başlangıçtaki tepe mekanik inspiratuvar akımın %25’ine indiğinde ekspirasyon başlar. [[K7 s. 2523]]</li>

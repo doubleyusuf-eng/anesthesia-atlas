@@ -17,3 +17,7 @@
 @media (max-width: 32rem) {
   [id^="yb04a-"] .sk-cz-p text { font-size: 40px !important; }
 }
+[id^="yb04a-"] .sk-svg { max-width: 690px; }
+@media (max-width: 35rem) {
+  [id^="yb04a-"] .sk-t { font-size: 15px; }
+}
