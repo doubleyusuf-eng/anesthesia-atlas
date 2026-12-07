@@ -77,7 +77,7 @@ ${sekil('prob','Probun dokuya bakan yüzünü inceleyin','Kesitte seramik eleman
 <section class="wrap blk ders-sec" id="fk23-dizi">
 <h2>Probu oynatmadan ışının yönünü değiştirmek</h2>
 <p class="intro">Faz dizili probda yan yana sıralanan küçük elemanların her biri bağımsız olarak ses gönderebilir ve yankı alabilir. [[K6 s. 380]] Elemanları uyarma sırası, oluşan dalga cephesinin yönünü belirler. [[K6 s. 380–381]]</p>
-${sekil('dizi','Elemanlar hangi sırayla uyarılsın?','Çizgiler ortak dalga cephesini, ok ilerleme yönünü gösterir. [[K6 s. 380–381]]')}
+${sekil('dizi','Elemanlar hangi sırayla uyarılsın?','Üstte kristallere ulaşan elektrik uyarılarını, altta her kristalden yayılan dalgayı izleyin. Ok, ortak cephenin ilerleme yönünü gösterir. [[K6 s. 380–381]]')}
 ${sekil('transduser3b','Kristal dizisinden doku sınırına','Sahneyi sürükleyerek döndürün. Odak ayarı ışının en dar kesitini taşır. Mavi atım ilerler, turuncu yankı geri döner. [[K6 s. 380]] [[K6 s. 384–386]] [[K6 s. 388–389]]')}
 <p>Tüm elemanlara aynı anda akım verilirse küresel dalgalar yapıcı girişimle birleşir ve dizinin yüzüne paralel düz bir cephe oluşturur. [[K6 s. 380–381]] Elemanlar sırayla uyarılırsa bir uçtan çıkan dalga diğer uçtakine göre yol almış olur ve ortak cephe eğilir. [[K6 s. 380–381]] Ardışık uyarılar arasındaki gecikme büyüdükçe ışın daha eğik çıkar. [[K6 s. 380]]</p>
 <p>Farklı açılarda art arda atım gönderilmesi dokuyu yelpaze biçiminde tarar. [[K6 s. 381]] Kitap, hastanede iki boyutlu görüntü üreten modern sistemleri bu dizi ilkesiyle açıklar. [[K6 s. 380]] Matris dizili dönüştürücüler ise incelenen yapının üç boyutlu görüntüsünü oluşturabilir. [[K6 s. 381]]</p>
@@ -126,7 +126,7 @@ ${sekil('doppler','Hız bilgisi ışının neresinden geliyor?','Şema, sürekli
 <section class="wrap blk ders-sec" id="fk23-zayiflama">
 <h2>Frekans seçimi ve derinden gelen zayıf yankı</h2>
 <p class="intro">Atım dokuda ilerlerken genliği ve şiddeti azalır. [[K6 s. 384]] Frekans arttıkça birim uzaklık başına zayıflama artar, seçilebilen ayrıntı artarken ulaşılabilen derinlik azalır. [[K6 s. 384]]</p>
-${sekil('zayiflama','Hedef yüzeyde mi, derinde mi?','Frekansın ayrıntı ve erişim üzerindeki karşıt etkileri nitel olarak gösterilir. [[K6 s. 384–385]]')}
+${sekil('zayiflama','Hedef yüzeyde mi, derinde mi?','Kesikli zarflar 2 ve 8 MHz dalgaların genliğini gösterir. Hedefi derine taşıyıp aynı derinlikteki kesitleri karşılaştırın. [[K6 s. 384–385]]')}
 <p>Kitabın ses benzetmesinde uzaktaki tiz ses daha anlaşılırken pes ses daha uzaktan duyulabilir. [[K6 s. 383–384]] Tiz seste aynı süreye daha çok çevrim sığar. [[K6 s. 384]] Ultrasonda da tek başına en yüksek frekansı seçmek yerine, incelenecek yapının boyutu ve derinliği birlikte düşünülür. [[K6 s. 384–385]]</p>
 <p>Tıbbi görüntüleme dönüştürücüleri 2–19 MHz aralığındadır. [[K6 s. 384]] Örneğin 8 MHz'lik prob 2 MHz'lik prob kadar derine ulaşamaz. [[K6 s. 384]] Küçük ve yüzeysel damarlar için tipik seçim 10 MHz iken derin karındaki büyük yapılar için 2–5 MHz kullanılır. [[K6 s. 384–385]]</p>
 <h3>Işından enerji nasıl uzaklaşır?</h3>

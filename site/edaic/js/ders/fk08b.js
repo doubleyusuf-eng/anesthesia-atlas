@@ -30,7 +30,8 @@
     for(const k of [-.57,0,.57]) {
       res+=S.cizgi(hat(k),{renk:'basic',soluk:true,w:1});
       for(let j=0;j<9;j++) {
-        const hedef=((t*.12+j/9+(k+1)*.08)%1)*sure.at(-1);
+        const gecis=sure.at(-1);
+        const hedef=(t*9.6+(j/9+(k+1)*.08)*gecis)%gecis;
         const i=Math.max(1,sure.findIndex(v=>v>=hedef));
         const x=xs[i-1]+4*(hedef-sure[i-1])/(sure[i]-sure[i-1]);
         res+=S.daire(x,123+k*yaricap(x),2.6,{dolgu:'basic',renk:'basic'});
@@ -41,11 +42,28 @@
       res+=parca(S,'M'+(x-5)+' 31 V'+alt+' H'+(x+5)+' V31','paper')+
         S.cizgi([ [x,alt],[x,ust] ],{renk:'clin',w:6});
     }
+    // Uç flanşları ve menisküsler, boru duvarı ile basınç okumalarını ayırır.
+    for (const x of [21, 337]) {
+      for (const y of [81, 159]) {
+        res+=parca(S,`M${x-4} ${y-5} h8 v10 h-8 Z`);
+      }
+    }
+    res+=S.cizgi([ [64,40],[173,40] ],{renk:'muted',kesik:true,w:1});
+    for (const [x,oran,ad] of [ [78,1,'Giriş'],[222,alan,'Boğaz'] ]) {
+      const r=24*Math.sqrt(oran);
+      res+=S.daire(x,213,r+3,{dolgu:'chip',renk:'muted'})+
+        S.daire(x,213,r,{dolgu:'basic-soft',renk:'basic',w:1});
+      for (const [dx,dy] of [ [0,0],[-.52,0],[.52,0],[0,-.52],[0,.52] ]) {
+        res+=S.daire(x+dx*r,213+dy*r,1.8,{dolgu:'basic',renk:'basic'});
+      }
+      res+=S.t(x,258,ad+' kesiti',ortala);
+    }
     return res+S.t(58,22,'Giriş',ortala)+S.t(180,22,'Boğaz',ortala)+
-      S.t(180,193,'Boğaz hızı / giriş hızı = '+sayi(1/alan),ortala);
+      S.t(335,47,'Duvar',{a:'end'})+S.t(335,66,'basıncı',{a:'end'})+
+      S.t(180,287,'Boğaz hızı / giriş hızı = '+sayi(1/alan),ortala);
   }
   VIZ.fk08b_darlik = el => SEKIL.sahne(el,{
-    ...boyut, baslik:'Sabit akımda hız ve basınç sütunları',param:[kesit],
+    ...boyut, vb:[360,300], vbDar:[360,300], baslik:'Sabit akımda boru kesitleri ve duvar basınçları',param:[kesit],
     ciz:(S,t,p)=>boruKesiti(S,t,p.alan),
     metin:p=>p.alan===1?'Kesitler eşitken hızlar ve basınç sütunlarının seviyeleri eşittir. [[K6 s. 146–148]]':
       'Daralan kesitte izleyiciler hızlanır. Boğazdaki daha düşük duvar basıncı, sütunun daha alçak seviyesiyle gösterilir. [[K6 s. 146–148]]'
@@ -219,22 +237,38 @@
   });
 
   VIZ.fk08b_wright = el => SEKIL.sahne(el,{
-    ...boyut,baslik:'Ekspirasyonda diyafram ve tepe işaretçisi',hareket:false,
-    param:[{id:'faz',ad:'Üflemenin seyri',min:0,max:100,adim:1,deger:40,birim:'%'}],
+    ...boyut,vb:[360,242],vbDar:[360,242],baslik:'Wright akımölçerinde tepe kaydı',
+    param:[{id:'faz',ad:'Üflemenin seyri',min:0,max:100,adim:1,deger:65,birim:'%'}],
     ciz(S,t,p) {
-      const u=p.faz/100, x=99+132*Math.sin(Math.PI*u), isaret=u>.5?231:x;
-      const yay=Array.from({length:43},(_,i)=>[x+8+(312-x-8)*i/42,99+12*Math.sin(i*Math.PI/3)]);
-      let res=parca(S,'M16 86 H48 L75 64 Q82 61 94 61 H311 Q327 61 327 78 V128 Q327 139 314 139 H242 V131 H312 Q319 131 319 123 V79 Q319 69 309 69 H90 L52 92 H16 Z M16 111 H49 L87 131 H99 V139 H84 L48 118 H16 Z');
-      res+=S.cizgi([ [x,135],[241,135] ],{renk:'muted',w:6})+
-        parca(S,`M${x-5} 69 Q${x+6} 91 ${x+3} 132 H${x-4} Q${x} 99 ${x-10} 69 Z`,'basic','basic')+
-        S.cizgi(yay,{renk:'muted',w:3})+
-        parca(S,`M${isaret} 59 l-7 -11 h14 Z`,'clin','clin');
-      for(let i=0;i<=14;i++) res+=S.cizgi([ [95+i*10,40],[95+i*10,i%2?44:46] ],{renk:'muted',w:1});
-      if(u>0 && u<1) res+=S.ok([ [20,102],[x-21,102] ],{renk:'basic'})+
-        S.ok([ [99+(x-99)/2,118],[99+(x-99)/2,161] ],{renk:'clin'});
-      return res+S.t(170,27,'Tepe işaretçisi',ortala)+S.t(278,173,'Yay',ortala)+S.t(131,191,'Çıkış yarığı',ortala);
+      const faz=p.faz/100, itme=Math.sin(Math.PI*faz);
+      const x=103+126*itme, tepe=faz>.5?229:x;
+      let res=parca(S,'M12 108 H44 L75 79 Q83 74 94 74 H310 Q337 74 337 98 V137 Q337 155 317 155 H241 V147 H316 Q327 147 327 135 V98 Q327 84 310 84 H94 Q85 84 79 87 L48 116 H12 Z M12 134 H47 L78 148 H102 V156 H77 L44 142 H12 Z');
+      // Kılavuz rayındaki işaretçiyi diyafram iter. Yay yalnız diyaframa bağlıdır.
+      res+=parca(S,'M96 63 H241 V69 H96 Z')+
+        parca(S,`M${tepe-6} 62 v-6 l6 -9 6 9 v6 Z`,'clin','clin')+
+        parca(S,`M${x-4} 80 v-15 h4 v15 Z`,'muted')+
+        parca(S,`M${x-5} 84 Q${x+6} 115 ${x+1} 147 H${x-5} Q${x-1} 117 ${x-11} 84 Z`,'basic','ink')+
+        parca(S,`M${x} 146 H241 V154 H${x} Z`);
+      for(let i=0;i<14;i++) res+=S.cizgi([ [103+10*i,39],[103+10*i,i%2?43:47] ],{renk:'muted',w:1});
+      const bobin=Array.from({length:137},(_,i)=>{
+        const u=i/136, aci=u*16*Math.PI;
+        return [x+9+(304-x)*u+4*(Math.cos(aci)-1),115-13*Math.sin(aci)];
+      });
+      res+=S.cizgi([ [x,115],[x+9,115] ],{renk:'muted',w:3})+
+        S.cizgi(bobin,{renk:'muted',w:3})+S.cizgi([ [313,115],[327,115] ],{renk:'muted',w:3});
+      if(itme>.01){
+        const cikis=(102+x)/2;
+        const yol=[ [14,124],[54,124],[82,120],[cikis-5,124],[cikis,143],[cikis,178] ];
+        res+=iz(S,yol,t,'basic',6,.3*itme)+S.ok(yol.slice(-2),{renk:'basic'});
+      }
+      return res+S.t(170,25,'Tepe işaretçisi',ortala)+
+        S.t(290,185,'Yay',ortala)+S.t(160,211,'Çıkış yarığı',ortala)+
+        S.cizgi([ [287,168],[286,132] ],{renk:'muted',w:1})+
+        S.cizgi([ [154,193],[105,159] ],{renk:'muted',w:1});
     },
-    metin:p=>p.faz>50?'Üfleme azalınca diyafram yayla geri döner. İşaretçi ulaşılan en yüksek akımı saklar. [[K6 s. 155–156]]':'Ekspirasyon diyaframı yay kuvvetine karşı iter. İşaretçi ilerlerken gazın kaçabileceği yarık açılır. [[K6 s. 155]]'
+    metin:p=>p.faz===100?'Üfleme bittiğinde işaretçi, diyaframın itebildiği en uzak noktada, yani en yüksek akımın kaydında kalır. Diyaframın geri dönüşü şemaya öğretim amacıyla eklenmiştir. [[K6 s. 155–156]]':
+      p.faz>50?'Yay kuvveti hava basıncına üstün gelince diyafram ilerlemeyi bırakır. İşaretçi tepe konumunda kalır. [[K6 s. 155–156]]':
+      'Hava diyaframı akım yönünde iter, yay buna karşı koyar. Diyafram ilerledikçe dar bir yarık açılır ve hava buradan kaçar. [[K6 s. 155–156]]'
   });
 
   VIZ.fk08b_turbin = el => SEKIL.sahne(el,{
@@ -316,28 +350,40 @@
   }
 
   VIZ.fk08b_rotametre = el => cihazGorunumu(el,{
-    ...boyut,vb:[360,250],vbDar:[360,250],baslik:'Konik tüpte gaz ve şamandıra',
-    secenek:secim('akis','Gaz akımı',['Düşük akım','Yüksek akım']),
+    ...boyut,vb:[360,282],vbDar:[360,282],baslik:'Konik cam tüpte şamandıranın okuma düzlemi',
+    param:[{id:'akis',ad:'Gaz akımı (göreli)',min:1,max:5,adim:.1,deger:3}],
+    secenek:secim('bicim','Şamandıra',['Düz tepeli','Küresel']),
     ciz(S,t,p) {
-      const yuksek=p.akis==='Yüksek akım', y=yuksek?68:148;
-      let res=parca(S,'M97 32 L112 199 H156 L171 32 Z','basic-soft','muted')+
-        parca(S,'M94 32 V22 H118 V12 H146 V22 H174 V32 Z M110 199 H158 V210 H195 V225 H158 V236 H107 V225 H44 V210 H110 Z')+
-        parca(S,'M44 215 H124 V198 H141 V220 H44 Z','basic-soft','none')+
-        parca(S,'M178 214 L143 218 L178 222 H201 V214 Z','muted')+
-        S.kutu(194,205,19,27,{r:3,dolgu:'chip',renk:'muted'});
-      for(const yon of [-1,1]) {
-        const gecis=23+(yuksek?6:0);
-        res+=iz(S,[ [134+yon*5,196],[134+yon*9,y+35],[134+yon*gecis,y+6],[134+yon*gecis,y-5],[134+yon*10,37] ],t,'basic',5,yuksek ? .6:.3);
+      const u=(p.akis-1)/4, y=173-98*u, kure=p.bicim==='Küresel';
+      const igne=145+8*u;
+      let res=parca(S,'M93 37 L109 205 H157 L174 37 Z','basic-soft')+
+        parca(S,'M91 37 V29 H119 V13 H126 V37 Z M140 37 V13 H147 V29 H176 V37 Z')+
+        parca(S,'M107 205 H159 V217 H190 V213 H201 V250 H187 V243 H44 V218 H107 Z')+
+        parca(S,'M44 225 H115 V205 H149 V232 H122 V237 H44 Z','basic-soft','none')+
+        parca(S,`M${igne-17} 230 L${igne+7} 224 H203 V236 H${igne+7} Z`,'muted','ink')+
+        S.kutu(196+7*u,212,22,36,{r:5,dolgu:'chip',renk:'muted'});
+      for(let i=0;i<3;i++) res+=S.cizgi([ [201+7*u+5*i,216],[201+7*u+5*i,244] ],{renk:'muted',w:1});
+      for(const taraf of [-1,1]){
+        const kenar=133+taraf*(22+4*u);
+        res+=iz(S,[ [52,231],[113,231],[130+taraf*4,206],[kenar,y+12],[kenar,y-7],[133+taraf*9,42],[133+taraf*3,18] ],t,'basic',6,.18+.18*u);
       }
-      res+=parca(S,`M114 ${y} H154 L145 ${y+25} Q134 ${y+30} 123 ${y+25} Z`,'muted','ink');
-      for(let i=0;i<4;i++){
-        const dx=(i*9+t*12)%36;
-        res+=S.cizgi([ [117+dx,y+3],[124+dx*.55,y+22] ],{renk:'paper',w:1.5});
+      if(kure){
+        res+=S.daire(133,y,18,{dolgu:'muted',renk:'ink'})+
+          parca(S,`M119 ${y-4} q2 -9 10 -10`,'none','paper',2);
+      } else {
+        res+=parca(S,`M113 ${y} H153 L145 ${y+22} Q133 ${y+28} 121 ${y+22} Z`,'muted','ink');
+        for(let i=0;i<4;i++){
+          const dx=(i*9+t*12)%36;
+          res+=S.cizgi([ [115+dx,y+3],[124+dx*.52,y+20] ],{renk:'paper',w:1.4});
+        }
       }
-      for(let i=0;i<14;i++) res+=S.cizgi([ [180,44+i*11],[i%2?187:193,44+i*11] ],{renk:'muted'});
-      return res+S.cizgi([ [114,y],[206,y] ],{renk:'clin',kesik:true})+S.t(210,y+5,'Üst kenar')+
-        S.t(226,224,'İğneli valf')+S.t(27,195,'Giriş');
-    },metin:p=>(p.akis==='Düşük akım'?'Düşük akımda şamandıra tüpün dar bölümünde dengelenir.':'Akım arttığında şamandıra tüpün daha geniş bölümünde dengelenir.')+' Düz tepeyi ölçekle hizalayın. [[K6 s. 150–151]]'
+      for(let i=0;i<15;i++) res+=S.cizgi([ [180,45+i*10],[i%2?186:192,45+i*10] ],{renk:'muted',w:1.4});
+      return res+S.cizgi([ [113,y],[202,y] ],{renk:'clin',kesik:true,w:2})+
+        S.t(206,y+5,kure?'Merkez':'Üst kenar')+S.t(160,21,'Çıkış')+
+        S.t(224,235,'İğneli valf')+S.t(42,261,'Gaz girişi');
+    },
+    metin:p=>'Akım arttıkça şamandıra yükselir ve çevresindeki geçiş alanı genişler. '+
+      (p.bicim==='Küresel'?'Küresel şamandırayı merkezinden okuyun.':'Düz tepeli şamandırayı üst kenarından okuyun.')+' [[K6 s. 150–151]]'
   },rotametreResmi);
 
   VIZ.fk08b_pnomotakograf = el => cihazGorunumu(el,{

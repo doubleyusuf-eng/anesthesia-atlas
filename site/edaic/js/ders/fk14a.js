@@ -34,6 +34,7 @@
 
   const siniflar={
     A:'Magill’de taze gaz torba ucundan girer ve APL maskeye yakındır. [[K6 s. 244–245]]',
+    'A · Lack':'Lack devresinde Magill düzeni koaksiyel bir hortumda toplanır. APL torbanın yanındadır. [[K6 s. 245]]',
     B:'Taze gaz girişi APL’nin hastadan uzak tarafındadır; hortum ve torba birlikte rezervuar oluşturur. [[K6 s. 245]]',
     C:'Waters düzenidir. Çok yüksek akımla çalıştığı için anestezik gaz vermede nadiren kullanılır, resüsitasyon balon-valf-maskesi de bir C türüdür. [[K6 s. 245–246]]',
     D:'Gaz hastaya yakın girer; torba ve APL ekspirasyon kolunun uzak ucundadır. [[K6 s. 246–247]]',
@@ -98,19 +99,32 @@
       +(acik?yol(S,'M-11 2v-13q0 -12 11 -10l17 11','none','accent',2):''),ters?-1:1,1);
   }
   function halkaKesiti(S,t,{kip}) {
-    const ins=kip==='İnspirasyon', m=S.w/2, r=S.w-60;
-    let s=boru(S,`M58 160V75Q58 61 73 61H${r-20}L${r+3} 113L${r-20} 169H75Q58 169 58 160`,12)
-      +boru(S,`M${r+3} 113h23`,12)+maske(S,r+32,113)
-      +S.kutu(34,93,48,45,{dolgu:'paper',renk:'muted',r:7})
-      +tekrar(21,i=>S.daire(41+(i%7)*5.6,101+Math.floor(i/7)*10+(i%2)*2,2.6,{dolgu:'warn-soft',renk:'warn',w:1}))
-      +disk(S,m,61,ins,false)+disk(S,m,169,!ins,true);
-    const p=ins?[ [59,88],[59,63],[m-32,61] ]:[ [r+2,116],[r-19,168],[m+33,169] ];
-    const q=ins?[ [m+32,61],[r-20,61],[r+2,111] ]:[ [m-33,169],[60,169],[59,141] ];
-    return s+flot(S,p,t,ins?'accent':'clin',3)+flot(S,q,t,ins?'accent':'clin',3)
-      +S.t(m,16,'İnspirasyon valfi',ortada)+S.t(m,206,'Ekspirasyon valfi',ortada)
-      +S.t(58,225,'CO₂ emici',ortada);
+    const ins=kip==='İnspirasyon', m=S.w*.54, r=S.w-68, x=53, y=184;
+    const ust=boru(S,`M${x} 113V83Q${x} 66 70 66H${r-24}Q${r-12} 66 ${r-8} 85L${r+3} 120`,14);
+    const alt=boru(S,`M${r+3} 120L${r-8} 163Q${r-13} ${y} ${r-25} ${y}H${x}V144`,14);
+    const dolgu=ins?'accent':'clin';
+    let c=ust+alt+boru(S,`M${r+3} 120h18`,13)+maske(S,r+34,120)
+      +oluk(S,m+41,r-33,66,6)+oluk(S,m+41,r-33,y,6)
+      +boru(S,'M53 183v31',12)+torba(S,x,213,ins?.73:1)
+      +apl(S,104,y-7,false)+S.t(104,119,'APL',ortada)
+      +boru(S,'M98 38v28',8)+flot(S,[ [98,35],[98,60] ],t,'accent',2)
+      +S.t(97,24,'Taze gaz',ortada)
+      +yol(S,'M32 102Q53 96 74 102V145Q53 152 32 145Z','paper')
+      +tekrar(28,i=>S.daire(37+(i%7)*5.4,107+Math.floor(i/7)*10+(i%2)*2,2.6,{dolgu:'warn-soft',renk:'warn',w:1}))
+      +yol(S,'M30 99Q53 93 76 99v6q-23 6 -46 0ZM30 143q23 6 46 0v6q-23 6 -46 0Z','basic-soft','muted',1.5)
+      +disk(S,m,66,ins,false)+disk(S,m,y,!ins,true);
+    const inlet=ins?[ [53,96],[53,78],[64,67],[m-36,66] ]:[ [r+4,126],[r-11,166],[r-23,y],[m+36,y] ];
+    const outlet=ins?[ [m+36,66],[r-24,66],[r-12,82],[r+4,120],[r+16,120] ]:[ [m-36,y],[x,y],[x,211] ];
+    if(ins) c+=flot(S,[ [x,210],[x,153] ],t,dolgu,2);
+    c+=flot(S,inlet,t,dolgu,4)+flot(S,outlet,t,dolgu,4);
+    const state=(acik)=>acik?'açık':'kapalı';
+    return c+S.t(m+13,15,'İnspirasyon',{a:'middle',c:'b'})
+      +S.t(m+50,96,state(ins),{a:'middle',renk:ins?'accent':'muted'})
+      +S.t(m+12,222,'Ekspirasyon',{a:'middle',c:'b'})
+      +S.t(m+44,157,state(!ins),{renk:ins?'muted':'clin'})
+      +S.t(8,83,'Emici',{c:'k b'})+S.t(x+34,261,'Rezervuar',{c:'b'});
   }
-  VIZ.fk14a_halka = el => SEKIL.sahne(el,{...sahne,baslik:'Tek yönlü valflerin kesiti',secenek:evre,ciz:halkaKesiti,metin:halkaMetin});
+  VIZ.fk14a_halka = el => SEKIL.sahne(el,{...sahne,vb:[520,288],vbDar:[360,288],baslik:'Tek yönlü valflerin kesiti',secenek:evre,ciz:halkaKesiti,metin:halkaMetin});
 
   VIZ.fk14a_denge = el => SEKIL.grafik(el,{
     baslik:'Oksijen girişine göre net oksijen dengesi',vb:[530,330],vbDar:[365,320],
@@ -149,56 +163,95 @@
   });
 
   function mapleson(S,t,tip,faz) {
-    const r=S.w-38,b=tip==='C'?r-110:42,y=121;
-    const g=tip==='A'?b+12:'BC'.includes(tip)?r-74:r-35;
-    const v=tip==='D'?b+19:r-40;
-    const valf='ABCD'.includes(tip),acik=faz>=3,son=tip==='F';
-    let s=boru(S,`M${b} ${y}H${r-12}`,19)
-      +(tip==='C'?'':oluk(S,b+8,r-85,y,9))
-      +maske(S,r,y)+boru(S,`M${g} ${y-52}v50`,9)
-      +flot(S,[ [g,y-54],[g,y-10] ],t,'accent',2)
-      +S.t(g,52,'Taze gaz',ortada);
-    if(valf) s+=apl(S,v,y-8,acik)+S.t(v+4,50,'APL',{a:'start',c:'b'});
-    if(tip==='E') s+=S.ok([ [b+6,y],[b-24,y] ],{renk:'clin'})+S.t(b,166,'Açık uç',ortada);
-    else s+=boru(S,`M${b+8} ${y}H${b}v18`,12)
-      +torba(S,b,y+18,faz===1?.62:faz===2?.84:1,son)
-      +S.t(b,228,son?'Açık uç':'Torba',ortada);
-    if(faz) {
-      let yol1;
-      if(faz===1) yol1=[ [b,y+16],[b,y],[r-16,y] ];
-      else if(tip==='A' && faz===4) yol1=[ [g,y],[v,y],[v,y-25] ];
-      else if(tip==='A' && faz===3) yol1=[ [r-16,y],[v,y],[v,y-25] ];
-      else yol1=[ [faz===4?g:r-16,y],[faz===4?v:b,y],[faz===4?v:b,faz===4?y-25:y+16] ];
-      s+=flot(S,yol1,t,faz===1||faz===4?'accent':'clin',6);
-      if(acik) s+=flot(S,[ [v+17,y-34],[v+30,y-34],[v+35,y-46] ],t,'clin',2);
+    if(tip==='A · Lack') {
+      const r=S.w-38;
+      return boru(S,`M45 112H${r-10}`,41)+oluk(S,82,r-40,112,20)
+        +boru(S,'M48 132v15',12)+torba(S,48,147)
+        +boru(S,'M85 62v34',10)+flot(S,[ [85,61],[85,94] ],t,'accent',2)
+        +flot(S,[ [91,99],[r-18,99] ],t,'accent',5)
+        +boru(S,`M38 86v26H${r-9}`,11)+apl(S,38,86,true)
+        +flot(S,[ [r-15,112],[38,112],[38,85] ],t,'clin',5)
+        +maske(S,r,112)+S.t(38,23,'APL',ortada)+S.t(91,51,'Taze gaz',ortada)
+        +S.t(91,204,'Torba',{c:'b'})+S.t(S.w*.63,164,'Koaksiyel hortum',ortada);
     }
-    return s;
+    const r=S.w-36, y=105, b=tip==='C'?r-148:36;
+    const g=tip==='A'?b+56:'BC'.includes(tip)?r-91:r-37;
+    const v=tip==='D'?b+22:r-38;
+    const acik=faz>=3, valf='ABCD'.includes(tip);
+    let s=boru(S,`M${b} ${y}H${r-13}`,24);
+    // Soluk gazları için işaretli lümen: erken dönüş, geç dönüş ve yıkama.
+    const l=b+5, h=r-18, span=h-l;
+    if(faz) {
+      const bant=(left,right,col)=>yol(S,`M${left} ${y}H${right}`,'none',col,18);
+      s+=bant(l,h,'accent-soft');
+      if(faz>1 && faz<4) {
+        if(tip==='A') {
+          s+=bant(l+span*.54,h,'basic-soft');
+          if(faz===3) s+=bant(v,h,'clin-soft');
+        } else {
+          s+=bant(l,h,'basic-soft');
+          if(faz===3) s+=tekrar(15,i=>yol(S,`M${l+i*span/16} ${y+5}l6 -10`,'none','clin',2));
+        }
+      }
+      if(faz===4 && tip==='D') s+=bant(l,v,'clin-soft');
+    }
+    if(tip!=='C') s+=oluk(S,b+10,Math.max(b+12,r-101),y,11);
+    s+=maske(S,r,y)+boru(S,`M${g} ${y+45}v-43`,10)
+      +flot(S,[ [g,y+45],[g,y+8] ],t,'accent',2)
+      +S.t(g,y+70,'Taze gaz',ortada);
+    if(valf) s+=apl(S,v,y-9,acik)+S.t(v,31,'APL',ortada);
+    if(tip==='E') s+=S.ok([ [b+3,y],[b-23,y] ],{renk:'clin'})+S.t(b+2,191,'Açık uç',ortada);
+    else s+=boru(S,`M${b+6} ${y}H${b}v23`,14)
+      +torba(S,b,y+23,faz===1?.62:faz===2?.82:1,tip==='F')
+      +S.t(b,222,tip==='F'?'Açık uç':'Torba',ortada);
+    if(!faz) return s;
+    const bas=faz===1?b:faz===4?g:r-18;
+    const erkenA=tip==='A' && faz===2;
+    const son=faz===1?r-19:acik?v:erkenA?l+span*.54:b;
+    const col=faz===1||faz===4?'accent':faz===2?'basic':'clin';
+    s+=flot(S,[ [bas,y],[son,y] ],t,col,5);
+    if(acik) s+=flot(S,[ [v,y],[v,y-30],[v+19,y-37],[v+27,y-46] ],t,'clin',3);
+    else if(erkenA) s+=flot(S,[ [g,y],[b,y],[b,y+24] ],t,'accent',3);
+    else if(faz===2) s+=flot(S,[ [b,y],[b,y+24] ],t,'basic',2);
+    const ad=['İnspirasyon','Erken ekspirasyon','Geç ekspirasyon','Ekspirasyon sonu bekleme'];
+    return s+S.t(S.w/2,252,ad[faz-1],ortada);
   }
   VIZ.fk14a_sinif = el => SEKIL.sahne(el,{
     ...sahne,baslik:'Mapleson devrelerinin parça yerleşimi',secenek:sec('Mapleson sınıfı',Object.keys(siniflar)),
     ciz:(S,t,{kip})=>mapleson(S,t,kip), metin:({kip})=>siniflar[kip]
   });
   VIZ.fk14a_faz = el => SEKIL.sahne(el,{
-    ...sahne,baslik:'Spontan solunumda gaz akımı',secenek:sec('Devre',Object.keys(fazlar)),
+    ...sahne,vb:[520,265],vbDar:[360,265],baslik:'Spontan solunumda gaz akımı',secenek:sec('Devre',Object.keys(fazlar)),
     param:[{id:'faz',ad:'Solunum evresi',min:1,max:4,adim:1,deger:1}],
-    ciz:(S,t,{kip,faz})=>mapleson(S,t,kip[0],faz)+S.t(12,21,['İnspirasyon','Erken ekspirasyon','Geç ekspirasyon','Ekspirasyon sonu bekleme'][faz-1],{c:'b'}),
+    ciz:(S,t,{kip,faz})=>mapleson(S,t,kip[0],faz),
     metin:({kip,faz})=>fazlar[kip][faz-1]
   });
 
   VIZ.fk14a_bain = el => SEKIL.sahne(el,{
-    ...sahne,baslik:'Bain koaksiyel hortumunun kesiti',secenek:sec('İç bağlantı',['Bağlı','Ayrılmış']),
+    ...sahne,vb:[520,285],vbDar:[360,285],baslik:'Bain koaksiyel hortumunun kesiti',secenek:sec('İç bağlantı',['Bağlı','Ayrılmış']),
     ciz:(S,t,{kip})=>{
-      const r=S.w-29,kopuk=kip==='Ayrılmış',x=kopuk?98:48;
-      let s=yol(S,`M17 86H${r+6}V154H17Z`,'paper','none',0)
-        +yol(S,`M17 86H${r+6}M17 154H${r+6}`,'none','muted',3)
-        +oluk(S,60,r-30,120,33)
-        +yol(S,`M47 98H${r-15}V143H47Z`,'paper','none',0)
-        +boru(S,`M15 112H51`,16)+boru(S,`M${x} ${kopuk?118:112}Q${x+20} 112 ${x+40} 112H${r}`,14)
-        +flot(S,[ [r-5,139],[31,139] ],t,'clin',6);
-      const gaz=kopuk?[ [17,112],[52,112],[74,123],[63,135],[35,139] ]:[ [17,112],[r,112] ];
-      return s+flot(S,gaz,t,'accent',kopuk?4:7)+S.t(15,42,'Makine ucu',{c:'b'})+S.t(S.w-15,42,'Hasta ucu',{a:'end',c:'b'})
-        +S.t(S.w/2,191,kopuk?'Ayrılma yerinde karışım':'İç lümen → hasta',ortada)
-        +S.t(S.w/2,214,'Dış lümen → makine',{a:'middle',renk:'clin'});
+      const r=S.w-24,kopuk=kip==='Ayrılmış',bas=kopuk?106:57;
+      let s=yol(S,`M20 62H${r}v79H20Z`,'clin-soft','none')
+        +oluk(S,75,r-16,101,38)
+        +yol(S,`M15 58h55v10H15ZM15 136h55v10H15Z`,'basic-soft','muted')
+        +yol(S,`M70 63H${r}M70 140H${r}`,'none','muted',3)
+        +yol(S,'M8 82H61v20H8Z','paper','none')
+        +yol(S,'M8 82H61M8 102H61','none','muted',2)
+        +yol(S,`M${bas} ${kopuk?96:83}Q${bas+34} 83 ${bas+54} 83H${r}v18H${bas+54}Q${bas+34} 101 ${bas} ${kopuk?114:101}Z`,'paper','none')
+        +yol(S,`M${bas} ${kopuk?96:83}Q${bas+34} 83 ${bas+54} 83H${r}M${bas} ${kopuk?114:101}Q${bas+34} 101 ${bas+54} 101H${r}`,'none','muted',2)
+        +flot(S,[ [r-3,124],[27,124] ],t,'clin',7);
+      const gaz=kopuk?[ [15,92],[60,92],[79,99],[87,112],[71,123] ]:[ [15,92],[r,92] ];
+      s+=flot(S,gaz,t,'accent',kopuk?3:7)+S.t(14,31,'Makine ucu',{c:'b'})+S.t(r,31,'Hasta ucu',{a:'end',c:'b'});
+      const cx=S.w*.28,cy=218;
+      s+=S.daire(cx,cy,36,{renk:'muted',dolgu:'clin-soft',w:3})
+        +S.daire(cx,cy,15,{renk:'basic',dolgu:'accent-soft',w:3})
+        +yol(S,`M${cx+4} ${cy}h55l12 -16h17`,'none','accent',1.7)
+        +yol(S,`M${cx+23} ${cy+20}h36l12 14h17`,'none','clin',1.7)
+        +S.t(cx+92,cy-11,'İç lümen',{c:'b',renk:'accent'})
+        +S.t(cx+92,cy+39,'Dış lümen',{c:'b',renk:'clin'})
+        +S.t(cx,275,'Enine kesit',ortada);
+      if(kopuk) s+=yol(S,'M63 157v6h42v-6','none','clin',2)+S.t(111,167,'Ayrılma',{renk:'clin'});
+      return s;
     },metin:({kip})=>kip==='Bağlı'?'Taze gaz iç lümenden hastaya gider. Ekspirasyon gazı dış lümenden makineye döner. [[K6 s. 247]]':'İç hortum ayrılınca taze gaz dış kola karışır. Yüksek akım oluşan büyük ölü boşluğu telafi edemez. [[K6 s. 247]]'
   });
 
@@ -263,8 +316,8 @@
       const giris=hat([ [x,.55,0],[x,yi,-.13],[-.31,yi,-.23],[-.15,yi,-.23],[.25,.62,-.26],[.50,.54,-.16],[.64,.53,0] ],.037,saydam,true);
       const donus=hat([ [.64,.53,0],[.50,.54,.16],[.25,.62,.26],[-.15,yi,.23],[-.32,yi,.23],[-.48,.51,.23],[-.57,.23,.19],[x,.15,0] ],.037,saydam,true);
       hat([ [.64,.53,0],[.72,.53,0],[.79,.53,0] ],.045,MAT.shell);
-      hat([ [x-.15,.77,-.16],[x-.07,.68,-.15],[x,yi,-.13] ],.026,matGaz);
-      hat([ [-.48,.51,.23],[-.63,.51,.30],[-.67,.43,.30] ],.03,kapak);
+      const tazeHat=hat([ [x-.15,.77,-.16],[x-.07,.68,-.15],[x,yi,-.13] ],.026,saydam);
+      const torbaHat=hat([ [-.48,.51,.23],[-.63,.51,.30],[-.67,.43,.30] ],.03,saydam);
       const profil=[ [0,-.29],[.015,-.27],[.058,-.22],[.088,-.14],[.092,-.09],[.075,-.02],[.031,.045],[.021,.08] ];
       const balon=goruntu(new T.LatheGeometry(profil.map(v=>new T.Vector2(...v)),40),std(0x19675d,.52),-.67,.35,.30);
       const aplX=-.34,aplZ=.23;
@@ -277,11 +330,12 @@
         return silindir(.051,.010,mat,-.15,yi+.024,z);
       }
       const inspirasyon=valf(-.23,matGaz),ekspirasyon=valf(.23,matDonus);
-      const akim=(egri,mat)=>Array.from({length:12},(_,i)=>{
+      const akim=(egri,mat,n=12)=>Array.from({length:n},(_,i)=>{
         const tane=goruntu(kure,mat,0,0,0);tane.scale.setScalar(.017);
-        return (t,etkin)=>{tane.visible=etkin;if(etkin)tane.position.copy(egri.getPointAt((t*.20+i/12)%1));};
+        return (t,etkin)=>{tane.visible=etkin;if(etkin)tane.position.copy(egri.getPointAt((t*.20+i/n)%1));};
       });
       const ileri=akim(giris,matGaz),geri=akim(donus,matDonus);
+      const besleme=akim(tazeHat,matGaz,3),depo=akim(torbaHat,matDonus,3);
       A.etiket('Taze gaz',[x-.14,.83,-.17]);A.etiket('APL',[aplX,.84,aplZ]);
       A.etiket('CO₂ emici',[x,.10,0]);A.etiket('Hasta',[.70,.65,0]);
       return {upd(dt,t,p) {
@@ -290,6 +344,7 @@
         ekspirasyon.position.y=yi+(ins?.022:.066);
         balon.scale.x=balon.scale.z=ins?.72:1.08;
         ileri.forEach(f=>f(t,ins));geri.forEach(f=>f(t,!ins));
+        besleme.forEach(f=>f(t,true));depo.forEach(f=>f(t,!ins));
       }};
     },
     metin:halkaMetin,
@@ -300,7 +355,7 @@
       ust.querySelector('.sk-alt').hidden=true;
       const yer=document.createElement('div');kutu.appendChild(yer);
       yer.addEventListener('click',e=>e.stopPropagation());
-      SEKIL.sahne(yer,{...sahne,hareket:false,baslik:'Halka devresi, iki boyutlu kesit',secenek:evre,ciz:halkaKesiti,metin:halkaMetin});
+      SEKIL.sahne(yer,{...sahne,vb:[520,288],vbDar:[360,288],hareket:false,baslik:'Halka devresi, iki boyutlu kesit',secenek:evre,ciz:halkaKesiti,metin:halkaMetin});
     }
   });
 })();

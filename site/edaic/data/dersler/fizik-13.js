@@ -43,7 +43,7 @@ VERI.sorular = VERI.sorular || {};
 <section class="wrap blk ders-sec" id="fk13-tup">
 <h2>Tüpü tanıma ve cihaza bağlama</h2>
 <p class="intro">Bir tüpe daha fazla gaz basıldığında sabit hacimde moleküller birbirine yaklaşır, yoğunluk ve basınç artar. [[K6 s. 221]]</p>
-${sekil('valf','Valf yüzünde hangi açıklık ne işe yarar?','Deliklerin düzeni şematiktir, bu çizimden gaza özgü pim konumu okunmaz. [[K6 s. 222–223]]')}
+${sekil('valf','Boyunduruk pimleri valf yüzüne nasıl oturur?','Deliklerin düzeni şematiktir, bu çizimden gaza özgü pim konumu okunmaz. [[K6 s. 222–223]]')}
 <p>Gaz tüpü, içeriğini atmosfer basıncının üzerinde tutan bir kaptır. [[K6 s. 221]] Kitap, sıkıştırma ile basınç artışı arasındaki ilişkiyi Boyle yasasıyla açıklar. [[K6 s. 221]] CO₂ ve N₂O’da yakınlaşan moleküller arasındaki çekim sıvı faz oluşmasına izin verir ve valf açıldığında sıvının üstündeki buhar çıkar. [[K6 s. 221]]</p>
 <h3>Bağlantı sırası</h3><ol>
 <li><strong>Mührü kontrol et.</strong> Kitap, mühür sağlamsa tüpü cihaza takmadan önce valfin kısa süre açılmasını, çıkan gazın toz ve üretim artıklarını uzaklaştırmasını tarif eder. [[K6 s. 222]]</li>
@@ -97,7 +97,7 @@ ${sekil('bosalma','Son sıvı kaybolunca gösterge nasıl değişir?','Plato ve 
 <aside class="fk13-kart"><h3>Çözümlü örnek · Bir saat yüksek akım sonrası kırağı</h3><p>Kritik sıcaklığın (örnekte 36,5 °C) altında dolu N₂O tüpünde sıvı ve buhar birlikte bulunur. [[K6 s. 229]] Bir saat yüksek akımla çekilen buharın yerini sıvıdan kaçan yüksek enerjili moleküller alır. [[K6 s. 229]] Moleküller arası bağları kırmak için gereken enerji içerikten çekildiğinden tüp soğur. [[K6 s. 229]] Havadaki su buharı dış yüzeyde yoğuşur ve yüzey 0 °C’nin altına inerse donar. [[K6 s. 229]]</p></aside></section>
 <section class="wrap blk ders-sec" id="fk13-entonox"><h2>Entonox soğuduğunda hastaya ne gider?</h2>
 <p class="intro">Entonox normalde eşit oranlarda O₂ ve N₂O içerir, fakat tüpün soğuması hastaya ulaşan karışımın bileşimini değiştirebilir. [[K6 s. 228–229]]</p>
-${sekil('entonox','Tabakalaşmış tüpte gaz fazını ve dip borusunu bulun','Şematik kesitte üst gaz fazı ile dip borusunun ulaştığı sıvı farklı renklerle gösterilir. [[K6 s. 229–230]]')}
+${sekil('entonox','Entonox tüpünde dip borusuna hangi faz girer?','Tüp içeriğini değiştirerek dip borusunun açık ucunu ve çıkışa giden fazı izleyin. [[K6 s. 229–230]]')}
 <ol><li><strong>Hazırlama.</strong> Önce N₂O doldurulur, ardından tüp ters çevrilir ve oksijen içerikten kabarcıklar hâlinde geçirilir. [[K6 s. 228]] Son karışım %50 oksijen ve %50 N₂O içerir ve 13 700 kPa (137 bar) basınçta gaz olarak saklanır. [[K6 s. 228]]</li>
 <li><strong>Soğuma.</strong> Tüp, psödokritik sıcaklığı olan −5,5 °C’nin üzerinde tutulmalıdır. [[K6 s. 228–229]] Bunun altında N₂O sıvılaşır ve karışım kısmen ayrılır, bu olaya tabakalaşma ya da Poynting etkisi denir. [[K6 s. 229]]</li>
 <li><strong>Hastaya ulaşan gaz.</strong> Sıvı N₂O içinde yaklaşık %20 oksijen çözünürken üstte oksijence zengin gaz kalır. [[K6 s. 229]] Başlangıçta analjezi zayıflayabilir ve sıvı azaldıkça üstteki gazın yerini oksijence fakir buhar aldığında hipoksi gelişebilir. [[K6 s. 229]]</li>

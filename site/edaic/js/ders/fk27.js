@@ -16,94 +16,114 @@
   const area = (S,points,renk) => S.cizgi(points,{renk:'none',dolgu:renk});
 
   VIZ.fk27_kesir = el => scene(el,{
-    baslik:'Aynı kesrin daire ve sayı doğrusundaki yeri',
-    param:[param('pay','Seçilen üçte birlerin sayısı',1,3,1,1)],
+    baslik:'Üçte birin ondalık basamaklarına yakınlaşma',
+    param:[param('k','Ondalık basamak',1,3,1,3)],
     ciz:(S,t,p)=>{
-      const cx=S.w/2, cy=S.dar?78:91, r=S.dar?58:72;
-      const base=S.h-45, start=S.w*0.12, unit=(S.w-2*start)/3;
+      const l=30, r=S.w-30, width=r-l;
+      const digit=(power,value)=>value.toLocaleString('tr-TR',{minimumFractionDigits:power,maximumFractionDigits:power});
       let out='';
-      for(let i=0;i<3;i++){
-        const startAngle=Math.PI/2-i*tau/3;
-        out+=S.cizgi([ [cx,cy],...arc(cx,cy,r,startAngle,startAngle-tau/3),[cx,cy] ],
-          {dolgu:i<p.pay?'basic':'basic-soft',renk:'paper',w:3});
+      for(let level=0;level<p.k;level++){
+        const y=35+level*(S.h-65)/3, scale=10**level;
+        const lower=Math.floor(scale/3)/scale;
+        const a=l+width*0.3, b=l+width*0.4;
+        if(level+1<p.k){
+          const next=y+(S.h-65)/3;
+          out+=area(S,[ [a,y+12],[b,y+12],[r,next-9],[l,next-9] ],'basic-soft');
+        }
+        out+=line(S,[ [l,y],[r,y] ],'muted',2)+line(S,[ [a,y],[b,y] ],'basic',7);
+        for(let i=0;i<=10;i++){
+          const x=l+width*i/10;
+          out+=line(S,[ [x,y-6],[x,y+6] ],'ink',1);
+        }
+        out+=label(S,l,y+24,digit(level,lower),'ink','start')+
+          label(S,r,y+24,digit(level,lower+1/scale),'ink','end')+dot(S,l+width/3,y,'accent');
       }
-      out+=line(S,[ [start,base],[start+3*unit,base] ],'line',4);
-      out+=line(S,[ [start,base],[start+p.pay*unit,base] ],'basic',5);
-      ['0','⅓','⅔','1'].forEach((v,i)=>{
-        const x=start+unit*i;
-        out+=line(S,[ [x,base-7],[x,base+7] ],'ink',1.5)+label(S,x,base+27,v);
-      });
-      return out+dot(S,start+p.pay*unit,base,'basic',7);
+      return out;
     },
-    metin:p=>['Bir dilim bütünün ⅓’üdür. Ondalık karşılığı 0,333… olarak sürer.',
-      'İki dilimin toplamı ⅔’tür. Ondalık karşılığı 0,666… olarak sürer.',
-      'Üç dilim bir bütünü tamamlar. Sayı doğrusunda 3/3 ile 1 aynı noktadır.'][p.pay-1]+' [[K6 s. 426–428]]'
+    metin:p=>'Üçte bir, vurgulanan aralığın içinde kalır. '+['0,3','0,33','0,333'][p.k-1]+
+      ' yazınca açılımın ilk '+p.k+' basamağını görürsünüz. Sonraki basamak da 3’tür. [[K6 s. 428]]'
   });
 
   const hydrogen = ph => 10**(9-ph);
   const phTable = [ [7,100],[7.1,80],[7.4,40],[7.7,20],[8,10] ];
   VIZ.fk27_ph = el => plot(el,{
     baslik:'pH ve hidrojen iyonu derişimi', x:axis('pH',7,8,[7,7.1,7.4,7.7,8]),
-    y:axis('[H⁺] (nmol/L)',0,100,[0,20,40,80,100]),
-    param:[param('ph','pH',7,8,0.1,7.1)],
+    y:axis('[H⁺] (nmol/L)',0,100,[0,20,40,60,80,100]),
+    param:[param('i','Tablodaki nokta',1,5,1,2)],
     egriler:[{f:hydrogen,renk:'basic'}],
     ek:(S,p,X,Y)=>{
-      const y=Y(hydrogen(p.ph)), x=X(p.ph);
-      return line(S,[ [X(7),y],[x,y],[x,Y(0)] ],'accent',1.8,true)+
-        phTable.map(([ph,h])=>S.daire(X(ph),Y(h),4,{dolgu:'paper',renk:'basic'})).join('');
+      const [ph,h]=phTable[p.i-1], ref=40;
+      const points=phTable.map(([v,c])=>dot(S,X(v),Y(c),'basic',4)).join('');
+      const guide=(v,c,color)=>line(S,[ [X(7),Y(c)],[X(v),Y(c)],[X(v),Y(0)] ],color,1.7,true);
+      return guide(7.4,ref,'clin')+guide(ph,h,'accent')+points+
+        dot(S,X(7.4),Y(ref),'clin',6)+dot(S,X(ph),Y(h),'accent',6)+
+        label(S,X(7.98),Y(91),'pH '+fmt(ph)+'  ·  '+fmt(h)+' nmol/L','ink','end');
     },
-    noktalar:p=>[{x:p.ph,y:hydrogen(p.ph)}],
-    okuma:p=>'Halkalar tablodaki yuvarlanmış değerlerdir. pH '+fmt(p.ph)+' için eğri yaklaşık '+
-      fmt(hydrogen(p.ph))+' nmol/L verir. Bu, pH 7,4’teki derişimin '+fmt(hydrogen(p.ph)/hydrogen(7.4))+' katıdır. [[K6 s. 430]]'
+    okuma:p=>{const [ph,h]=phTable[p.i-1];return 'Tabloda pH '+fmt(ph)+' için '+h+' nmol/L, pH 7,4 için 40 nmol/L okunur. Oran '+fmt(h/40)+' kattır. Eğri hesaplanan, noktalar yuvarlanmış değerleri gösterir. [[K6 s. 430]]';}
   });
+
 
   const polynomial = (x,p) => p.tip==='kare'?x*x:x;
   VIZ.fk27_egim = el => plot(el,{
-    baslik:'Teğet boyunca yatay ve düşey değişim', x:axis('x',0,2,[0,1,2]),y:axis('y',0,4,[0,1,2,3,4]),
+    baslik:'İki noktanın keseninden bir noktanın teğetine', x:axis('x',0,2,[0,1,2]),y:axis('y',0,4,[0,1,2,3,4]),
     secenek:{id:'tip',liste:[{d:'kare',ad:'y = x²'},{d:'dogru',ad:'y = x'}]},
-    param:[param('x','Teğet noktası x',0,2,0.1,1)],
+    param:[param('dx','İki nokta arası Δx',0,1,0.05,0.75)],
     egriler:[{f:polynomial,renk:'basic'}],
     ek:(S,p,X,Y)=>{
-      const m=p.tip==='kare'?2*p.x:1, y=polynomial(p.x,p);
-      const lo=Math.max(0,p.x-0.65,m?p.x-y/m:0), hi=Math.min(2,p.x+0.65,m?p.x+(4-y)/m:2);
-      const a=[X(lo),Y(y+m*(lo-p.x))], b=[X(hi),Y(y+m*(hi-p.x))], corner=[b[0],a[1]];
-      return area(S,[a,corner,b],'clin-soft')+line(S,[a,corner,b],'clin',2,true)+line(S,[a,b],'clin',2.5);
+      const x=1+p.dx, y=polynomial(x,p), m=p.tip==='kare'?2:1;
+      const a=[X(1),Y(1)], b=[X(x),Y(y)], corner=[X(x),Y(1)];
+      return area(S,[a,corner,b],'basic-soft')+line(S,[a,corner,b],'muted',1.5,true)+
+        line(S,[ [X(0.5),Y(1-0.5*m)],[X(2),Y(1+m)] ],'clin',2,true)+
+        line(S,[a,b],'accent',3)+dot(S,...a,'clin')+dot(S,...b,'accent')+
+        label(S,X(0.08),Y(3.65),'Δx = '+fmt(p.dx),'ink','start');
     },
-    noktalar:p=>[{x:p.x,y:polynomial(p.x,p),renk:'basic'}],
-    okuma:p=>'Teğet üzerindeki düşey değişimin yatay değişime oranı yerel eğimdir. x = '+fmt(p.x)+
-      ' noktasında dy/dx = '+fmt(p.tip==='kare'?2*p.x:1)+'. [[K6 s. 431–432]] [[K6 s. 436]]'
+    okuma:p=>{const m=p.tip==='kare'?2:1;return (p.dx?'Kesenin eğimi '+fmt(m+(p.tip==='kare'?p.dx:0))+'. ':'İki nokta çakıştı. ')+
+      'x = 1 noktasında teğetin eğimi '+m+'’dir. Kesikli çizgi bu teğeti gösterir. [[K6 s. 431–432]] [[K6 s. 436]]';}
   });
 
   VIZ.fk27_ucgen = el => scene(el,{
-    baslik:'Birim hipotenüsün yatay ve düşey izdüşümleri',
-    param:[param('aci','Açı (°)',1,89,1,45)],
+    baslik:'Dik üçgenin kenarları üzerine kurulan kareler',vb:[600,325],vbDar:[360,320],
+    param:[param('aci','Açı (°)',1,89,1,40)],
     ciz:(S,t,p)=>{
-      const a=p.aci*Math.PI/180, r=S.dar?145:182, x0=S.w/2-r*0.63,y0=S.h-55;
-      const x=x0+r*Math.cos(a),y=y0-r*Math.sin(a), c=Math.min(10,(x-x0)/2,(y0-y)/2);
-      const origin=[x0,y0], foot=[x,y0], tip=[x,y];
-      return line(S,arc(x0,y0,r,0,Math.PI/2),'line',2,true)+area(S,[origin,foot,tip],'basic-soft')+
-        line(S,[origin,[x0,y0-r]],'line',1)+line(S,[origin,[x0+r,y0]],'line',1)+
-        line(S,[origin,foot],'clin',4)+line(S,[foot,tip],'basic',4)+line(S,[origin,tip],'ink',3)+
-        line(S,[ [x-c,y0],[x-c,y0-c],[x,y0-c] ],'muted',1)+
-        line(S,arc(x0,y0,23,0,a),'accent')+dot(S,x,y,'ink')+
-        label(S,x0-8,y0+20,p.aci+'°','accent','end')+
-        label(S,x0+r*0.55,y0+35,'Komşu · cos θ','clin')+
-        label(S,x0+r+10,y0-r*0.45,'Karşı','basic','start')+
-        label(S,x0+r+10,y0-r*0.45+18,'sin θ','basic','start');
+      const a=p.aci*Math.PI/180, c=Math.cos(a), h=Math.sin(a);
+      // Üç kenarın dış tarafına kurulan karelerin köşeleri, hipotenüs biriminde.
+      const base=[ [0,0],[c,0],[c,c],[0,c] ];
+      const rise=[ [c,0],[c,-h],[c+h,-h],[c+h,0] ];
+      const hyp=[ [0,0],[c,-h],[c-h,-h-c],[-h,-c] ];
+      const scale=Math.min((S.w-64)/(c+2*h),(S.h-38)/(h+2*c));
+      const ox=(S.w-scale*c)/2, oy=(S.h+scale*h)/2;
+      const xy=([x,y])=>[ox+scale*x,oy+scale*y];
+      const square=(poly,col,tag)=>{
+        const points=poly.map(xy);
+        const center=points.reduce(([x,y],[a,b])=>[x+a/4,y+b/4],[0,0]);
+        return S.cizgi([...points,points[0]],{dolgu:col+'-soft',renk:col,w:2})+
+          (Math.hypot(points[1][0]-points[0][0],points[1][1]-points[0][1])>32?label(S,center[0],center[1]+5,tag,col):'');
+      };
+      const size=Math.min(0.09,c/2,h/2);
+      return square(base,'clin','a²')+square(rise,'basic','b²')+square(hyp,'accent','1²')+
+        line(S,[ [c-size,0],[c-size,-size],[c,-size] ].map(xy),'ink',1.5)+
+        line(S,arc(ox,oy,Math.min(scale*c/2,20),0,a),'ink',2);
     },
-    metin:p=>{const a=p.aci*Math.PI/180;return 'Hipotenüs 1 iken komşu kenar '+fmt(Math.cos(a),3)+
-      ', karşı kenar '+fmt(Math.sin(a),3)+' olur. Karşı kenarın komşuya oranı tan θ ≈ '+fmt(Math.tan(a),3)+'. [[K6 s. 433]]';}
+    metin:p=>{const a=p.aci*Math.PI/180;return 'Hipotenüs 1 iken komşu kenar a = cos θ ≈ '+fmt(Math.cos(a),3)+
+      ', karşı kenar b = sin θ ≈ '+fmt(Math.sin(a),3)+' olur. İki küçük karenin alanları toplamı hipotenüs karesinin alanına eşittir. [[K6 s. 433]]';}
   });
 
   const sine=x=>Math.sin(Math.PI*x), cosine=x=>Math.cos(Math.PI*x);
   VIZ.fk27_dalga = el => plot(el,{
     baslik:'Sinüs ve kosinüs tepeleri arasındaki faz farkı',
-    x:axis('Açı / π (radyan)',0,2,[0,0.5,1,1.5,2]),y:axis('Genlik',-1.1,1.4,[-1,0,1]),
+    vb:[600,350],vbDar:[350,325], x:axis('Açı / π (radyan)',0,2,[0,0.5,1,1.5,2]),y:axis('Genlik',-1.12,2.35,[-1,0,1]),
     param:[param('u','Açı / π',0,2,0.05,0.5)],
     egriler:[{f:sine,renk:'basic'},{f:cosine,renk:'clin',kesik:true}],
     dikey:p=>[{x:p.u}],yatay:()=>[{y:0}],
-    ek:(S,p,X,Y)=>line(S,[ [X(0),Y(1.04)],[X(0),Y(1.19)],[X(0.5),Y(1.19)],[X(0.5),Y(1.04)] ],'ink',1.5)+
-      label(S,X(0.25),Y(1.19)-4,'π/2')+dot(S,X(0),Y(1),'clin',4)+dot(S,X(0.5),Y(1),'basic',4),
+    ek:(S,p,X,Y)=>{
+      const r=22,cx=X(0.24),cy=Y(1.78),x=cx+r*cosine(p.u),y=cy-r*sine(p.u);
+      return S.daire(cx,cy,r,{renk:'muted',dolgu:'paper'})+
+        line(S,[ [cx,cy],[x,cy] ],'clin',3)+line(S,[ [x,cy],[x,y] ],'basic',3)+
+        line(S,[ [cx,cy],[x,y] ],'ink',1.5)+dot(S,x,y,'accent',4)+
+        label(S,X(0.62),cy+5,'θ = '+fmt(p.u)+'π','ink','start')+
+        line(S,[ [X(0),Y(1.04)],[X(0),Y(1.19)],[X(0.5),Y(1.19)],[X(0.5),Y(1.04)] ],'ink',1.5)+
+        label(S,X(0.53),Y(1.19)+3,'π/2','ink','start');
+    },
     noktalar:p=>[{x:p.u,y:sine(p.u),renk:'basic'},{x:p.u,y:cosine(p.u),renk:'clin'}],
     okuma:p=>'Açı '+fmt(p.u)+'π radyan iken sürekli sinüs eğrisi '+fmt(sine(p.u))+', kesikli kosinüs eğrisi '+
       fmt(cosine(p.u))+' değerini alır. Kosinüs tepeye π/2 radyan önce ulaşır. [[K6 s. 434–435]]'
@@ -118,13 +138,17 @@
       for(let i=0;i<p.n;i++){
         const a=i/p.n,b=(i+1)/p.n,v=p.uc==='sol'?a:p.uc==='sag'?b:(a+b)/2;
         out+=S.kutu(X(a),Y(v*v),X(b)-X(a),Y(0)-Y(v*v),{r:0,dolgu:'basic-soft',renk:'basic',w:1});
+        // Eğri ile örnek yüksekliği arasındaki iki alanı ayrı tara.
+        const fillError=(l,r,color)=>area(S,[ [X(l),Y(v*v)],...samples(l,r,8,x=>[X(x),Y(x*x)]),[X(r),Y(v*v)] ],color);
+        if(v>a) out+=fillError(a,v,'clin-soft');
+        if(v<b) out+=fillError(v,b,'accent-soft');
         if(p.n<=12) out+=dot(S,X(v),Y(v*v),'basic',3);
       }
       return out+line(S,samples(0,1,90,x=>[X(x),Y(x*x)]),'accent',3);
     },
     okuma:p=>{
       const n=p.n, value=p.uc==='orta'?1/3-1/(12*n*n):1/3+(p.uc==='sol'?-1:1)/(2*n)+1/(6*n*n);
-      return 'Dikdörtgenlerin toplam alanı '+fmt(value,5)+', eğrinin altında kalan alan ⅓’tür. Aradaki fark yaklaşık '+
+      return 'Dikdörtgen ile eğri arasındaki renkli şeritler yerel alan farkını gösterir. Dikdörtgenlerin toplam alanı '+fmt(value,5)+', eğrinin altında kalan alan ⅓’tür. Aradaki fark yaklaşık '+
         fmt(Math.abs(1/3-value),5)+' birim karedir. [[K6 s. 436–437]]';
     }
   });
@@ -157,18 +181,26 @@
 
   const flow=u=>Math.sin(tau*u), volume=u=>(1-Math.cos(tau*u))/2;
   VIZ.fk27_solunum = el => scene(el,{
-    baslik:'Aynı nefeste akım ve net hacim değişimi',vb:[600,345],vbDar:[340,330],
+    baslik:'Aynı nefeste akım ve net hacim değişimi',vb:[600,365],vbDar:[340,350],
     param:[param('u','Döngünün tamamlanan kesri',0,1,0.01,0.65)],
     ciz:(S,t,p)=>{
       const x0=32,X=u=>x0+u*(S.w-x0-18), F=u=>100-55*flow(u), V=u=>S.h-60-72*volume(u);
       const curve=(a,b,f)=>samples(a,b,80,u=>[X(u),f(u)]);
       const fill=(a,b,color)=>area(S,[ [X(a),100],...curve(a,b,F),[X(b),100] ],color);
-      return label(S,x0,22,'Akım (göreli)','ink','start')+label(S,x0,S.h-151,'Hacim değişimi (göreli)','ink','start')+
-        fill(0,Math.min(p.u,0.5),'basic-soft')+(p.u>0.5?fill(0.5,p.u,'clin-soft'):'')+
+      const u=p.u, du=0.065, lo=Math.max(0,u-du), hi=Math.min(1,u+du);
+      const tangent=v=>F(u)-55*tau*Math.cos(tau*u)*(v-u);
+      const phase=u<=0.5?'İnspirasyon':'Ekspirasyon';
+      return label(S,X(1),22,phase,'muted','end')+label(S,x0,22,'Akım (göreli)','ink','start')+label(S,x0,S.h-151,'Hacim değişimi (göreli)','ink','start')+
+        Array.from({length:32},(_,i)=>{
+          const a=i/32,b=Math.min((i+1)/32,p.u);
+          if(b<=a) return '';
+          const col=a<0.5?'basic':'clin';
+          return fill(a,b,col+'-soft')+line(S,[ [X(a),100],[X(a),F(a)] ],col,0.75);
+        }).join('')+
         line(S,[ [x0,100],[X(1),100] ],'muted',1.5)+line(S,[ [x0,V(0)],[X(1),V(0)] ],'muted',1.5)+
         line(S,curve(0,0.5,F),'basic',3)+line(S,curve(0.5,1,F),'clin',3)+line(S,curve(0,1,V),'accent',3)+
         line(S,[ [X(p.u),37],[X(p.u),V(0)] ],'muted',1.5,true)+
-        dot(S,X(p.u),F(p.u),p.u<=0.5?'basic':'clin')+dot(S,X(p.u),V(p.u),'accent')+
+        line(S,[ [X(lo),tangent(lo)],[X(hi),tangent(hi)] ],'ink',2.5)+dot(S,X(p.u),F(p.u),p.u<=0.5?'basic':'clin')+dot(S,X(p.u),V(p.u),'accent')+
         label(S,x0-8,105,'0','muted','end')+label(S,x0-8,V(0)+5,'0','muted','end')+
         [0,0.5,1].map(u=>label(S,X(u),V(0)+21,fmt(u))).join('')+label(S,S.w/2,S.h-10,'Döngünün tamamlanan kesri');
     },
@@ -177,12 +209,24 @@
 
   const compound=x=>100*1.1**x, simple=x=>100+10*x;
   VIZ.fk27_faiz = el => plot(el,{
-    baslik:'Tam yıl bakiyeleri ve aralarındaki fark',x:axis('Yıl',0,10,[0,2,4,6,8,10]),y:axis('Bakiye (£)',100,260,[100,150,200,250]),
+    baslik:'Anapara ve yıllık faiz katkıları',x:axis('Yıl',0,10,[0,2,4,6,8,10]),y:axis('Bakiye (£)',100,260,[100,150,200,250]),
+    secenek:{id:'gor',liste:[{d:'bakiye',ad:'Bakiyeler'},{d:'katki',ad:'Bileşik faizin birikimi'}]},
     param:[param('yil','Tamamlanan yıl',0,10,1,10)],
     ek:(S,p,X,Y)=>{
       const years=Array.from({length:11},(_,i)=>i);
       const points=(list,f)=>list.map(v=>[X(v),Y(f(v))]);
       const selected=years.slice(0,p.yil+1);
+      if(p.gor==='katki'){
+        let steps='';
+        for(const yr of years.slice(1)){
+          const before=compound(yr-1), after=compound(yr);
+          const l=X(yr-1), r=X(yr), active=yr<=p.yil;
+          steps+=line(S,[ [l,Y(before)],[r,Y(before)] ],active?'basic':'muted',1.5,true)+
+            S.kutu(l+(r-l)*0.2,Y(after),(r-l)*0.6,Y(before)-Y(after),
+              {r:0,renk:active?'basic':'muted',dolgu:active?'basic-soft':'paper'});
+        }
+        return steps+dot(S,X(p.yil),Y(compound(p.yil)),'accent');
+      }
       let out=area(S,[...points(selected,compound),...points(selected.slice().reverse(),simple)],'basic-soft');
       for(const [f,col] of [ [simple,'clin'],[compound,'basic'] ]){
         out+=line(S,points(years,f),col,2.5,f===simple)+years.map(v=>dot(S,X(v),Y(f(v)),col,3.5)).join('');
@@ -190,24 +234,39 @@
       return out+line(S,[ [X(p.yil),Y(simple(p.yil))],[X(p.yil),Y(compound(p.yil))] ],'accent',3)+
         [simple,compound].map(f=>dot(S,X(p.yil),Y(f(p.yil)),'accent')).join('');
     },
-    okuma:p=>'Bileşik faizle '+fmt(compound(p.yil))+' £ (sürekli çizgi), basit faizle '+fmt(simple(p.yil))+
+    okuma:p=>p.gor==='katki'?(p.yil?'Seçilen yılda bakiye '+fmt(compound(p.yil-1))+' £ üzerinden %10 artar. Yıllık katkı '+fmt(compound(p.yil)-compound(p.yil-1))+' £ olur.':'Başlangıç bakiyesi 100 £. Henüz faiz eklenmedi.')+' [[K6 s. 442]]':'Bileşik faizle '+fmt(compound(p.yil))+' £ (sürekli çizgi), basit faizle '+fmt(simple(p.yil))+
       ' £ (kesikli çizgi) birikir. Seçilen yıldaki bakiye farkı '+fmt(compound(p.yil)-simple(p.yil))+' £ olur. [[K6 s. 442]]'
   });
 
   const remaining=x=>100*2**(-x);
-  VIZ.fk27_azalma = el => plot(el,{
-    baslik:'Eşit sürede kalan derişimin yarılanması',x:axis('Geçen yarı ömür sayısı',0,4,[0,1,2,3,4]),y:axis('Kalan derişim (%)',0,100,[0,25,50,75,100]),
-    param:[param('t','Geçen yarı ömür sayısı',0,4,0.1,2)],
-    egriler:[{f:remaining,renk:'basic'}],
-    ek:(S,p,X,Y)=>{
-      let out='';
-      for(let i=0;i<4;i++){
-        const a=remaining(i),b=a/2,col=i<Math.floor(p.t)?'clin':'muted';
-        out+=line(S,[ [X(i),Y(a)],[X(i+1),Y(a)],[X(i+1),Y(b)] ],col,1.5,true)+dot(S,X(i+1),Y(b),'basic',4);
-      }
-      return out+line(S,[ [X(0),Y(remaining(p.t))],[X(p.t),Y(remaining(p.t))],[X(p.t),Y(0)] ],'accent',1.5);
+  VIZ.fk27_azalma = el => scene(el,{
+    baslik:'Küvet boşalırken kalan hacim ve çıkış debisi',vb:[580,325],vbDar:[350,335],
+    param:[param('t','Geçen yarı ömür sayısı',0,4,0.05,1)],
+    ciz:(S,t,p)=>{
+      const f=remaining(p.t)/100, cx=S.w/2, l=cx-90, r=cx+90, floor=106;
+      const surface=floor-74*f, drain=r-22;
+      const tub='M'+l+' 27 V87 Q'+l+' 109 '+(l+20)+' 109 H'+(r-20)+' Q'+r+' 109 '+r+' 87 V27';
+      const water='M'+l+' '+surface+' H'+r+' V109 H'+l+' Z';
+      let out='<defs><clipPath id="fk27-kuvet"><path d="'+tub+' Z"/></clipPath></defs>'+
+        '<g clip-path="url(#fk27-kuvet)">'+shape(S,water,'basic-soft')+
+        line(S,[ [l,surface],[r,surface] ],'basic',2)+'</g>'+
+        line(S,[ [drain,109],[drain,133],[r+22,133] ],'muted',10)+
+        line(S,[ [drain,109],[drain,133],[r+22,133] ],'paper',7)+
+        line(S,[ [drain,109],[drain,133],[r+22,133] ],'basic',1+5*f)+
+        shape(S,tub,'none','ink')+
+        line(S,[ [l-5,27],[l+4,27] ],'ink',4)+line(S,[ [r-4,27],[r+5,27] ],'ink',4)+
+        label(S,cx,20,'Kalan hacim  %'+fmt(f*100,1),'basic');
+      const x0=48,x1=S.w-25,y0=S.h-45,top=163;
+      const X=v=>x0+(x1-x0)*v/4,Y=v=>y0-(y0-top)*v/100;
+      out+=line(S,[ [x0,top],[x0,y0],[x1,y0] ],'muted',1.5)+
+        label(S,x0,top-7,'Kalan (%)','ink','start')+
+        line(S,samples(0,4,80,v=>[X(v),Y(remaining(v))]),'basic',3)+
+        line(S,[ [x0,Y(f*100)],[X(p.t),Y(f*100)],[X(p.t),y0] ],'accent',1.5,true);
+      for(const i of [0,1,2,3,4]) out+=label(S,X(i),y0+19,String(i));
+      for(const y of [0,50,100]) out+=label(S,x0-7,Y(y)+5,String(y),'muted','end');
+      return out+dot(S,X(p.t),Y(f*100),'accent')+label(S,S.w/2,S.h-5,'Geçen yarı ömür sayısı');
     },
-    noktalar:p=>[{x:p.t,y:remaining(p.t)}],
-    okuma:p=>'Başlangıç derişiminin %'+fmt(remaining(p.t))+' kadarı kalır. Basamakların genişliği sabittir. Her düşey basamak bir öncekinin yarısı kadardır. [[K6 s. 443–444]]'
+    metin:p=>'Modelde '+fmt(p.t)+' yarı ömür sonra başlangıç hacminin %'+fmt(remaining(p.t))+' kadarı kalır. Çıkış debisi de aynı oranda azalır. Birinci derece ilaç eliminasyonunda derişim aynı eğriyi izler. [[K6 s. 443–444]]'
   });
+
 })();

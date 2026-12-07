@@ -47,28 +47,37 @@
 
   VIZ.fk26_engel = el => SEKIL.sahne(el, {
     ...sahne, baslik:'Kâğıt, alüminyum ve kurşunda giricilik',
-    secenek:secim('Vurgulanan iz',['Alfa','Beta','Gama']),
+    secenek:secim('Engel dizisi',['Tümü','Kâğıt','Kâğıt + Al']),
     ciz:(S,t,p) => {
-      const levha = (x,kalin,renk,dolgu) => grup(konum(x,32),
-        yol(S,'M0 0 l18 -11 v130 l-18 11Z',dolgu,renk) +
-        yol(S,'M18 -11 h'+kalin+' v130 l-18 11 H0 l18 -11Z',renk,renk) +
-        yol(S,'M0 0 l18 -11 h'+kalin+' l-18 11Z',dolgu,renk));
-      const son = [101,196,306];
-      return levha(98,1,'muted','paper') + levha(192,6,'basic','basic-soft') +
-        levha(283,30,'muted','line') + dizi(3,i => {
-          const y = 57+43*i, x = son[i], secili = i === +p.secim;
-          const px = 40+(x-40)*Math.min(1,t/3.5);
-          const paket = i === 0 ? parcacik(S,-3,-2,3,'clin')+parcacik(S,2,-2,3,'muted')+
-            parcacik(S,-3,3,3,'muted')+parcacik(S,2,3,3,'clin') : i === 1 ? parcacik(S,0,0,4,'basic') :
-            yol(S,'M-9 0 q3 -9 6 0 t6 0 t6 0','none','accent',2);
-          return S.t(19,y+5,['α','β','γ'][i],orta) + saydam(secili ? 1 : .55,
-            S.cizgi([ [38,y],[x,y] ],{renk:'accent',w:secili?2.7:1.4}) +
-            grup(konum(px,y),paket) + yol(S,'M'+x+' '+(y-5)+'v10','none','accent',2));
-        }) + S.t(105,191,'Kâğıt',orta)+S.t(201,191,'Alüminyum',orta)+S.t(304,191,'Kurşun',orta);
+      const adet = [3,1,2][+p.secim];
+      const xler = [96,182,279];
+      const levha = (x,kalin,renk,dolgu) => grup(konum(x,38),
+        yol(S,'M0 0 l20 -13 v133 l-20 13Z',dolgu,renk) +
+        yol(S,'M0 0 h'+kalin+' v133 H0Z',dolgu,renk) +
+        yol(S,'M'+kalin+' 0 l20 -13 v133 l-20 13Z',renk,renk) +
+        yol(S,'M0 0 l20 -13 h'+kalin+' l-20 13Z',dolgu,renk));
+      const levhalar = [levha(96,1,'muted','paper'),levha(182,5,'basic','basic-soft'),
+        levha(279,31,'muted','line')];
+      const iz = i => {
+        const y = 62 + i*42, durur = i < adet;
+        const son = durur ? xler[i]+[0,3,21][i] : 342;
+        const renk = ['clin','basic','accent'][i];
+        const x = 35 + (t/5)*332;
+        const paket = i===0 ? parcacik(S,-3,-3,3,'clin')+parcacik(S,3,-3,3,'muted')+
+          parcacik(S,-3,3,3,'muted')+parcacik(S,3,3,3,'clin') : i===1 ? parcacik(S,0,0,4,'basic') :
+          yol(S,'M-10 0 q2 -8 5 0 t5 0 t5 0 t5 0','none','accent',2);
+        return S.t(16,y+5,['α','β','γ'][i],orta) +
+          S.cizgi([ [34,y],[son,y] ],{renk,w:2,kesik:true}) +
+          (durur ? grup(konum(son,y),yol(S,'M-3 -4 l6 8 m0 -8 l-6 8','none',renk,2)) :
+            S.ok([ [son-11,y],[son,y] ],{renk})) +
+          (x < son ? grup(konum(x,y),paket) : '');
+      };
+      return levhalar.slice(0,adet).join('') + dizi(3,iz) +
+        dizi(adet,i=>S.t(xler[i]+10,195,['Kâğıt','Alüminyum','Kurşun'][i],orta));
     },
-    metin:p => ['Alfa parçacığını tek yaprak kâğıt durdurabilir. [[K6 s. 413]]',
-      'Beta parçacığı kâğıdı geçer. Birkaç milimetre alüminyum onu durdurabilir. [[K6 s. 413]]',
-      'Gama ışınlarını zayıflatmak için kalın kurşun veya beton gerekir. İzler şematiktir. [[K6 s. 413–414]]'][p.secim]
+    metin:p => ['Alfa kâğıtta, beta alüminyumda durur. Gama için kalın kurşun gerekir. İzler ve kalınlıklar şematiktir. [[K6 s. 413–414]]',
+      'Kâğıt alfa parçacığını durdurur. Beta ve gama kâğıdı geçer. [[K6 s. 413–414]]',
+      'Kâğıdı geçen beta parçacığını birkaç milimetre alüminyum durdurabilir. Gama bu iki engeli geçer. [[K6 s. 413–414]]'][p.secim]
   });
 
   VIZ.fk26_yari = (el) => SEKIL.grafik(el, {
@@ -133,11 +142,11 @@
       };
       return grup('translate(180 111) scale(1.28)',toraks(S)) + acilar.map(alan).join('') +
         grup('translate(216 111)',yol(S,'M-9 -4 Q-8 -12 0 -9 Q6 -13 10 -5 Q15 2 7 8 Q2 14 -5 9 Q-14 9 -9 -4Z','warn-soft','warn',2)) +
-        S.cizgi([ [211,119],[188,172],[152,172] ],{renk:'muted',w:1}) + S.t(146,177,'Tümör',{a:'end',c:'b'}) +
+        S.cizgi([ [212,119],[175,182],[106,182] ],{renk:'muted',w:1}) + S.t(100,187,'Tümör',{a:'end',c:'b'}) +
         S.t(14,20,'Toraks · enine kesit',{c:'k'});
     },
     metin:p => p.secim === '0' ? 'Farklı yönlerden gelen demetler tümörde örtüşür. Hedef, çevresindeki dokuya göre daha yüksek doz alır. [[K6 s. 418]]' :
-      'Tek demet tümöre ulaşırken yolundaki sağlıklı dokuyu da ışınlar. Alan genişlikleri şematiktir. [[K6 s. 418]]'
+      'Tek yönden gelen demet tümörü hedefler. Kitap, hedefte çevreye göre çok daha büyük doz için birkaç açıdan gelen demetlerin kesiştirilmesini anlatır. Alan genişlikleri şematiktir. [[K6 s. 418]]'
   });
 
   VIZ.fk26_tup = (el) => SEKIL.cizim(el, {
@@ -170,23 +179,30 @@
         if ((beyin && Math.abs(x)<4) || (!beyin && x>15 && i%4)) continue;
         izler.push([x,y]);
       }
-      const kaynak = izler[Math.floor(t)%izler.length];
-      const merkez = [153,127], sx=merkez[0]+kaynak[0], sy=merkez[1]+kaynak[1];
-      const faz=t%1;
-      return grup(konum(...merkez),doku+dizi(izler.length,i=>daire(S,...izler[i],2.2,'accent'))) +
-        yol(S,'M88 17 H218 l-5 17 H92Z','muted','ink') +
-        dizi(23,i=>yol(S,'M'+(96+5*i)+' 25 v9','none','paper',1.6)) +
-        S.t(226,28,'Gama kamerası',{c:'k'}) +
-        S.cizgi([ [sx,sy],[sx,35] ],{renk:'accent',kesik:true,w:1.2}) +
-        parcacik(S,sx,S.lerp(sy,35,faz),4,'accent') +
-        S.t(180,205,beyin?'Beyinde izleyici tutulumu':'Miyokartta bölgesel tutulum',orta);
+      const gorus = Math.floor(t)%5;
+      const kaynak = izler[Math.floor((gorus+.5)*izler.length/5)];
+      const aci = [-28,-14,0,14,28][gorus], radyan=aci*Math.PI/180;
+      // Paralel kolimatör kanallarıyla hizalı fotonun kamera düzlemindeki konumu.
+      const kanal = kaynak[0]*Math.cos(radyan)+kaynak[1]*Math.sin(radyan);
+      const derinlik = -kaynak[0]*Math.sin(radyan)+kaynak[1]*Math.cos(radyan);
+      const faz = t%1;
+      const kamera = yol(S,'M-64 -69 h128 l-6 -13 h-35 l-6 -7 h-36 l-6 7 h-34Z','muted','ink') +
+        yol(S,'M-63 -69 h126 v6 H-63Z','basic-soft','basic') +
+        dizi(32,i=>yol(S,'M'+(-62+4*i)+' -63 v9','none','muted',2)) +
+        S.cizgi([ [kanal,derinlik],[kanal,-67] ],{renk:'accent',kesik:true,w:1}) +
+        (faz<.82 ? parcacik(S,kanal,S.lerp(derinlik,-67,faz/.82),3.5,'accent') :
+          parcacik(S,kanal,-67,5,'warn'));
+      const tutulum = izler.map(([x,y])=>saydam(.19,daire(S,x,y,5.2,'accent'))+
+        daire(S,x,y,1.9,'accent')).join('');
+      return grup('translate(180 112)',doku+tutulum+grup('rotate('+aci+')',kamera)) +
+        S.t(180,201,beyin?'Beyinde izleyici tutulumu':'Miyokartta bölgesel tutulum',orta);
     },
     metin:p => p.secim === '0' ? 'Noktalar izleyiciyi gösterir. ⁹⁹ᵐTc-HMPAO’nun beyin dokusuna alınma hızı kan akımıyla orantılıdır. Kamera yayılan gama fotonlarını algılar. [[K6 s. 421]]' :
       'Stres altında az kanlanan miyokart bölgesinde daha az izleyici tutulur. Seyrek noktalar bu bölgeyi gösterir. [[K6 s. 421]]'
   });
 
   VIZ.fk26_pet = el => SEKIL.sahne(el, {
-    ...sahne, baslik:'Yok oluş ve dedektör çiftinin eşzamanlı kaydı',
+    ...sahne, vbDar:[360,267], vb:[360,267], baslik:'Yok oluş ve dedektör çiftinin eşzamanlı kaydı',
     secenek:secim('Algılama',['Eşzamanlı çift','Tek kayıt']),
     param:[{id:'yon',ad:'Foton çiftinin yönü',min:0,max:180,adim:10,deger:20,birim:'°'}],
     ciz:(S,t,p) => {
@@ -202,30 +218,57 @@
         (t>=.85 ? parcacik(S,u*81,0,3.5,'accent') : '')));
       const carp = t<.85 ? parcacik(S,-10*(1-t/.85),0,3,'clin') + parcacik(S,9*(1-t/.85),0,3,'basic') :
         yol(S,'M-4 -4 l8 8 m0 -8 l-8 8','none','warn',2);
-      return grup('translate(180 101)',grup('scale(.77)',toraks(S))+halka+izler+carp) +
-        S.t(180,211,u===1 ? (cift?'Karşılıklı çift kaydedildi':'Yalnız bir kayıt') : (t<.85?'Pozitron ve elektron':'Zıt yönlü gama fotonları'),orta);
+      const kayit = (y,alinan,ad) => {
+        const taban = [ [88,y],[224,y] ];
+        const iz = u===1 && alinan ? [ [88,y],[150,y],[154,y-11],[158,y],[224,y] ] : taban;
+        return S.t(76,y+4,ad,{a:'end',c:'k'}) + S.cizgi(iz,{renk:alinan?'basic':'muted',w:2});
+      };
+      return grup('translate(180 99)',grup('scale(.77)',toraks(S))+halka+izler+carp) +
+        kayit(208,true,'Bir uç') + kayit(228,cift,'Karşı uç') +
+        S.t(237,224,'Zaman →',{c:'k'}) +
+        S.t(180,257,u===1 ? (cift?'Eşzamanlı çift kaydedildi':'Eşleşmeyen tek kayıt') : (t<.85?'Pozitron ve elektron':'Zıt yönlü gama fotonları'),orta);
     },
-    metin:p=>p.secim==='0' ? 'Pozitron ve elektron yok olduğunda iki gama fotonu zıt yönlere gider. Eşzamanlı kayıt, ortak kökeni iki dedektör arasındaki doğruyla ilişkilendirir. [[K6 s. 422–423]]' :
+    metin:p=>p.secim==='0' ? 'Pozitron ve elektron yok olduğunda iki gama fotonu zıt yönlere gider. İki dedektöre aynı anda ulaşan foton çifti kökenini doğrular. [[K6 s. 422]]' :
       'Yok oluş yine iki foton üretir. Yalnız bir dedektör sinyal verdiğinde koinsidans kaydı oluşmaz. [[K6 s. 422]]'
   });
 
   VIZ.fk26_tarama = el => SEKIL.sahne(el, {
-    ...sahne, hareket:false, baslik:'Toraks kesitinden geçen yelpaze demet',
+    ...sahne, vb:[360,300], vbDar:[360,300], hareket:false, baslik:'Toraks kesitinden geçen yelpaze demet',
     param:[{id:'aci',ad:'Tüpün halka üzerindeki açısı',min:0,max:360,adim:1,deger:0,birim:'°'}],
     ciz:(S,t,p) => {
-      const fan=yol(S,'M0 -75 L49 63 Q0 98 -49 63Z','accent');
-      const isinlar=dizi(9,i=>{
-        const a=(i-4)*.15;
-        return S.cizgi([ [0,-75],[81*Math.sin(a),81*Math.cos(a)] ],{renk:'accent',w:.8});
+      // Aynı yelpazedeki her ışının gövde ve akciğer elipsleri içinde kalan kirişleri.
+      const aci = p.aci*Math.PI/180, cos=Math.cos(aci), sin=Math.sin(aci);
+      const dondur = (x,y) => [x*cos-y*sin,x*sin+y*cos];
+      const [sx,sy] = dondur(0,-85);
+      function kiris(dx,dy,cx,cy,rx,ry) {
+        const x=(sx-cx)/rx, y=(sy-cy)/ry, u=dx/rx, v=dy/ry;
+        const a=u*u+v*v, b=x*u+y*v, delta=b*b-a*(x*x+y*y-1);
+        return delta>0 ? 2*Math.sqrt(delta)/a : 0;
+      }
+      const hucreler = 31;
+      const ornekler = Array.from({length:hucreler},(_,i)=>{
+        const derece=(i-15)*4, r=derece*Math.PI/180;
+        const x=88*Math.sin(r), y=88*Math.cos(r);
+        const [ex,ey]=dondur(x,y), uzunluk=Math.hypot(ex-sx,ey-sy);
+        const dx=(ex-sx)/uzunluk, dy=(ey-sy)/uzunluk;
+        const govde=kiris(dx,dy,0,0,65,32);
+        const hava=kiris(dx,dy,-32,0,20,21)+kiris(dx,dy,32,0,20,21);
+        const kemik=kiris(dx,dy,0,21,7,6);
+        return {x,y,derece,gecis:Math.exp(-(govde-.75*hava+2*kemik)/80)};
       });
-      const duzenek=yol(S,'M-19 -92 h38 l3 10 -12 6 H-9 l-13 -6Z','muted','ink') +
-        yol(S,'M-7 -80 h14 l-3 5 h-8Z','paper','ink') +
-        dizi(13,i=>grup('rotate('+((i-6)*6)+')',yol(S,'M-4 81 h8 l.6 7 h-9Z','basic-soft','basic',1)));
-      return grup('translate(180 104)',S.daire(0,0,91,{dolgu:'none',renk:'line',w:11}) +
-        grup('scale(.79)',toraks(S)) + grup('rotate('+p.aci+')',saydam(.17,fan)+saydam(.75,isinlar)+duzenek)) +
-        S.t(180,212,'Tüp ve karşı dedektör dizisi',orta);
+      const demet = saydam(.13,yol(S,'M0 -85 L76 44 A88 88 0 0 1 -76 44Z','accent')) +
+        ornekler.filter((_,i)=>i%3===0).map(n=>S.cizgi([ [0,-85],[n.x,n.y] ],{renk:'accent',w:.65})).join('');
+      const cihaz = yol(S,'M-17 -99 h34 l4 6 -12 7 H-9 l-12 -7Z','muted','ink') +
+        ornekler.map(n=>grup('rotate('+(-n.derece)+')',yol(S,'M-2.9 88 h5.8 l.2 7 h-6.2Z','basic-soft','basic',.7) +
+          saydam(n.gecis,yol(S,'M-2.5 89 h5 v5 h-5Z','basic')))).join('');
+      const profil = ornekler.map((n,i)=>[62+i*7.85,269-38*n.gecis]);
+      return grup('translate(180 103)',S.daire(0,0,95,{dolgu:'none',renk:'line',w:7}) +
+        grup('scale(.76)',toraks(S)) + grup('rotate('+p.aci+')',demet+cihaz)) +
+        S.t(180,223,'Dedektöre ulaşan göreli şiddet',orta) +
+        S.cizgi([ [62,230],[62,269],[298,269] ],{renk:'muted',w:1}) +
+        S.cizgi(profil,{renk:'basic',w:2.5}) + S.t(180,288,'Dedektör boyunca konum',{a:'middle',c:'k'});
     },
-    metin:p=>'Seçili açı '+p.aci+'°. Tüp ve karşısındaki dedektör birlikte döner. Aynı kesitten farklı yönlerde alınan ölçümler kesit görüntüsünü oluşturur. [[K6 s. 423–424]]'
+    metin:p=>'Seçili açı '+p.aci+'°. Tüp ve karşısındaki dedektör birlikte döner. Eğri, doku yoğunluğu ve ışının dokuda aldığı yola göre dedektöre ulaşan şiddeti şematik olarak gösterir. [[K6 s. 420]] [[K6 s. 423–424]]'
   });
 
   VIZ.fk26_bt = (el) => SEKIL.cizim(el, {

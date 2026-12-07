@@ -41,7 +41,7 @@ VERI.sorular['fk27-3'] = {
 <section class="wrap blk ders-sec" id="fk27-temel">
 <h2>Bir sayıyı nasıl yazmalı?</h2>
 <p class="intro">Aynı niceliği kesirle, ondalık gösterimle veya on kuvvetleriyle ifade edebiliriz. [[K6 s. 426–428]]</p>
-${figure('kesir','Bir bütünden kaç parça aldınız?','Paydayı sabit tutup payı değiştirin. [[K6 s. 426–428]]')}
+${figure('kesir','Üçte bir sayı doğrusunda nereye düşer?','Vurgulanan onda birlik aralığı bir sonraki satırda büyütün. [[K6 s. 426–428]]')}
 <h3>Kesirden anlamlı basamağa</h3>
 <ul><li><b>Kesir.</b> Payda bütünü kaç eşit parçaya ayırdığımızı, pay bu parçalardan kaçını aldığımızı gösterir. [[K6 s. 426–428]] Örneğin %12,5 = 0,125 = 1/8’dir. [[K6 s. 426]]</li>
 <li><b>Devirli ondalık.</b> Aynı rakam sonsuza kadar yinelendiğinde rakamın üzerine nokta koyabiliriz: 1/3 = 0,3̇. [[K6 s. 428]]</li>
@@ -59,7 +59,7 @@ ${figure('kesir','Bir bütünden kaç parça aldınız?','Paydayı sabit tutup p
 <section class="wrap blk ders-sec" id="fk27-log">
 <h2>Logaritma ve pH ölçeği</h2>
 <p class="intro">Logaritma “Bu sayıyı elde etmek için tabanı hangi kuvvete yükseltmeliyim?” sorusunu yanıtlar. [[K6 s. 429]]</p>
-${figure('ph','pH 7,4’ten 7,1’e indiğinde ne değişir?','Kaydırıcıdaki pH için noktanın yüksekliği hidrojen iyonu derişimini verir. [[K6 s. 430]]')}
+${figure('ph','pH 7,4’ten 7,1’e indiğinde ne değişir?','Tablodan bir nokta seçip pH 7,4 referansıyla karşılaştırın. [[K6 s. 430]]')}
 <p><i>b</i><sup><i>y</i></sup> = <i>x</i> ise log<sub><i>b</i></sub>(<i>x</i>) = <i>y</i> olur. [[K6 s. 429]] Yaygın iki taban 10 ve Euler sayısı <i>e</i>’dir: “log” genellikle 10 tabanını, “ln” doğal logaritmayı belirtir. [[K6 s. 429]] Örneğin log 100 000 = 5, log 236 = 2,373 (10<sup>2,373</sup> = 236) ve ln 7,839 = 2’dir (<i>e</i>² = 7,839). [[K6 s. 429]]</p>
 <p>Tabanı ve sonucu yerlerine koyarak kontrol edebilirsiniz: log<sub>10</sub>(1) = 0 çünkü 10⁰ = 1; ln(<i>e</i>) = 1 çünkü <i>e</i>¹ = <i>e</i>. [[K6 s. 428–429]]</p>
 <div class="note plain"><b>Atlas notu.</b> Kitap <i>e</i> için 2,7818 yazar; doğru yaklaşık değer 2,71828’dir. [[K6 s. 429]]</div>
@@ -76,7 +76,7 @@ ${figure('ph','pH 7,4’ten 7,1’e indiğinde ne değişir?','Kaydırıcıdaki 
 <section class="wrap blk ders-sec" id="fk27-fonk">
 <h2>Fonksiyonun biçimi ve eğimi</h2>
 <p class="intro">Bir fonksiyon bir veya birkaç bağımsız değişkenin değerini bir sonuca bağlar: <i>y</i> = <i>f</i>(<i>x</i>); <i>y</i> bağımlı, <i>x</i> bağımsız değişkendir. [[K6 s. 430–431]]</p>
-${figure('egim','Teğeti doğru ve parabol üzerinde gezdirin','Şemada katsayıları birim seçilen iki polinom karşılaştırılır. [[K6 s. 431–432]]')}
+${figure('egim','İki nokta yaklaşırken eğim nasıl değişir?','Şemada katsayıları birim seçilen iki polinom karşılaştırılır. [[K6 s. 431–432]]')}
 <div class="fk27-hesap"><b>Eşit adımları karşılaştırın</b><p>Şekilde <i>x</i> sırasıyla 0, 1 ve 2 iken <i>y</i> = <i>x</i> doğrusunun çıktıları 0, 1 ve 2’dir. [[K6 s. 431]] Aynı girdiler <i>y</i> = <i>x</i>² parabolünde 0, 1 ve 4 verir. [[K6 s. 432]] İkinci yatay adım da bir birimdir, ancak parabolde karşılık gelen düşey değişim üç birime çıkmıştır. [[K6 s. 431–432]]</p></div>
 <ul><li><b>Tek girdi.</b> Dairenin alanı <i>A</i> = π<i>r</i>² yalnız yarıçapa bağlıdır; yarıçap iki katına çıkarsa alan dört katına çıkar. [[K6 s. 431]]</li>
 <li><b>İki girdi.</b> Beden kitle indeksi, kütlenin (kg) boyun (m) karesine bölümüdür; birimi kg/m²’dir. [[K6 s. 431]]</li>
@@ -85,7 +85,7 @@ ${figure('egim','Teğeti doğru ve parabol üzerinde gezdirin','Şemada katsayı
 <section class="wrap blk ders-sec" id="fk27-ucgen">
 <h2>Dik üçgende hangi kenar?</h2>
 <p class="intro">Eski Yunan’da sistemleştirilen trigonometri, kenar uzunlukları ile açıları ilişkilendirir; mekanikte, dalgalarda ve basit harmonik harekette kullanılır. [[K6 s. 432]]</p>
-${figure('ucgen','Bir açının üç oranı','Hipotenüs, 90°’nin karşısındaki en uzun kenardır. [[K6 s. 432]]')}
+${figure('ucgen','Açı değişirken üç karenin alanını izleyin','Hipotenüs, 90°’nin karşısındaki en uzun kenardır. [[K6 s. 432]]')}
 <p>Önce θ açısını seçin: karşı kenar onun karşısındadır, komşu dik kenar ise bu açıyı hipotenüsle birlikte oluşturur. [[K6 s. 432–433]] Aynı açıyı koruyarak üçgeni büyütürseniz kenarların oranı değişmez. [[K6 s. 433]]</p>
 <table class="tbl"><thead><tr><th>İşlev</th><th>Kenar oranı</th></tr></thead><tbody><tr><td>sin θ</td><td>Karşı / hipotenüs [[K6 s. 433]]</td></tr><tr><td>cos θ</td><td>Komşu / hipotenüs [[K6 s. 433]]</td></tr><tr><td>tan θ</td><td>Karşı / komşu [[K6 s. 433]]</td></tr></tbody></table>
 <p>Komşu ve karşı adları seçilen açıya bağlıdır. [[K6 s. 432–433]] Şekilde θ yerine öteki dar açıya bakarsanız karşı ve komşu kenarlar yer değiştirir, hipotenüs aynı kalır. [[K6 s. 432–433]] Bu yüzden bir açının sinüsü, öteki dar açının kosinüsüne eşittir. [[K6 s. 433]]</p>
@@ -93,7 +93,7 @@ ${figure('ucgen','Bir açının üç oranı','Hipotenüs, 90°’nin karşısın
 <section class="wrap blk ders-sec" id="fk27-dalga">
 <h2>Daireden dalgaya: radyan ve faz</h2>
 <p class="intro">Çember üzerinde ilerleyen açıyı radyanla ifade etmek daire ve dalga hesaplarını kolaylaştırır. [[K6 s. 434]]</p>
-${figure('dalga','Aynı açıda iki farklı dalga değeri','İki eğrinin tepeleri arasında çeyrek çevrim vardır. [[K6 s. 434–435]]')}
+${figure('dalga','Dairesel hareketten sinüs ve kosinüse','Çemberdeki düşey izdüşüm sinüsü, yatay izdüşüm kosinüsü verir. Tepeler arasında çeyrek çevrim vardır. [[K6 s. 434–435]]')}
 <p>Çevrenin çapa oranı π = 3,14159265359’dur (12 anlamlı basamak); π iki tam sayının oranı olarak yazılamaz. [[K6 s. 433–434]] Yarıçap <i>r</i> ise çevre 2π<i>r</i>, alan π<i>r</i>² olur. [[K6 s. 431]] [[K6 s. 433–434]]</p>
 <p>Bir radyan, uzunluğu yarıçapa eşit yayı gören merkez açıdır; üç anlamlı basamakla 57,3° eder. [[K6 s. 434]] Tam tur 2π radyan (360°), yarım tur π radyan (180°), çeyrek tur π/2 radyandır (90°). [[K6 s. 434–435]] Radyan değerleri sıklıkla tam sayı çıkmasa da dalga, dairesel hareket ve faz grafiklerinde açı bu birimle verilir. [[K6 s. 434]]</p>
 <p>Uzayda ilerleyen dalgalar sinüs fonksiyonuyla betimlenebilir. [[K6 s. 432]] Kosinüsün tepesi sinüsünkinden π/2 radyan önce gelir: cos θ = sin(θ + π/2). [[K6 s. 434–435]] İki bağımsız açı için toplama bağıntıları daha karmaşık ifadeleri sadeleştirir. [[K6 s. 435]]</p>
@@ -136,7 +136,7 @@ ${figure('solunum','Nefes boyunca işaretli alanı izleyin','Sinüs, göreli eks
 <section class="wrap blk ders-sec" id="fk27-buyume">
 <h2>Üstel büyüme: artışın dayandığı miktar</h2>
 <p class="intro">Üstel büyümede eklenen miktar mevcut miktarla orantılıdır; büyüklük arttıkça birim zamanda eklenen miktar da artar. [[K6 s. 439–440]]</p>
-${figure('faiz','İkinci yılda faiz hangi tutardan hesaplanır?','Noktalar tam yıl bakiyelerini gösterir; yıllar arasındaki eğriler karşılaştırmayı kolaylaştırır. [[K6 s. 442]]')}
+${figure('faiz','İkinci yılda faiz hangi tutardan hesaplanır?','Tam yıl bakiyelerini karşılaştırın. Birikim görünümünde her basamağın yüksekliği o yıl eklenen faizdir. [[K6 s. 442]]')}
 <div class="fk27-hesap"><b>Satranç tahtası</b><p>İlk kareye iki para koyup her karede sayıyı ikiye katlayın: 2, 4, 8, 16, 32, 64, 128… [[K6 s. 440]] <i>n</i>’inci karedeki para sayısı <i>x</i> = 2<sup><i>n</i></sup> olduğundan yalnız 64’üncü karede yaklaşık 1,8 × 10<sup>19</sup> para vardır. [[K6 s. 440–441]] Her biri 2 mm kalınlığındaki bu paralar üst üste konursa yükseklik Alfa Centauri’ye uzaklığın yarısını aşar. [[K6 s. 441–442]]</p></div>
 <p>Tahtada bir kare ilerlerken eklenen para sayısına bakın: iki paradan dörde geçerken iki, dörtten sekize geçerken dört para eklenir. [[K6 s. 440]] Bir önceki kareye göre artış oranı aynı kalırken mutlak artış büyür. [[K6 s. 440–441]] Genel biçim <i>x</i>(<i>t</i>) = <i>a</i>·<i>b</i><sup><i>t</i>/τ</sup>’dur: <i>a</i> başlangıç değeri, <i>b</i> pozitif büyüme çarpanı, <i>t</i> zaman, τ ise <i>x</i>’in <i>b</i> katına çıktığı süredir (zaman sabiti). [[K6 s. 440]]</p>
 <p>Basit faizde yıllık kazanç ilk yatırılan paraya, bileşik faizde bir önceki yılın son bakiyesine göre hesaplanır. [[K6 s. 442]] 100 £ için yıllık %10 faiz iki yöntemde de ilk yıl 10 £ kazandırır. [[K6 s. 442]] İkinci yılda basit faizin matrahı yine 100 £, bileşik faizinki ise 110 £’dur. [[K6 s. 442]]</p>
@@ -146,7 +146,7 @@ ${figure('faiz','İkinci yılda faiz hangi tutardan hesaplanır?','Noktalar tam 
 <section class="wrap blk ders-sec" id="fk27-azalma">
 <h2>Üstel azalma: neden önce hızlı, sonra yavaş?</h2>
 <p class="intro">Üstel azalmada eşit zaman aralıklarında kalan miktarın aynı oranı kaybedilir. [[K6 s. 443]]</p>
-${figure('azalma','Her yarı ömürde kalan derişimi okuyun','Zaman ekseni yarı ömür, düşey eksen başlangıç derişiminin yüzdesi cinsindendir. [[K6 s. 443–444]]')}
+${figure('azalma','Boşalan küvette hacim ve debi nasıl değişir?','Küvet, debinin kalan hacimle orantılı olduğu kitap modelini gösterir. Grafikte hacim başlangıca göre ölçeklenmiştir. [[K6 s. 443–444]]')}
 <p>Kitaptaki küvet modelinde su azalınca giderin üzerindeki su sütunu alçalır, basınç düşer ve çıkış yavaşlar. [[K6 s. 442–443]] Modeldeki çıkış hızı kalan su hacmiyle orantılıdır. [[K6 s. 443]] Genel biçim <i>x</i>(<i>t</i>) = <i>a</i>·<i>e</i><sup>−<i>t</i>/τ</sup>’dur: <i>a</i> başlangıç değeri, τ ise <i>x</i>’in <i>e</i> kat azaldığı süredir (zaman sabiti). [[K6 s. 443]]</p>
 <div class="fk27-hesap"><b>Birinci dereceden ilaç eliminasyonu</b><p>Plazma derişimi <i>C</i>, başlangıç derişimi <i>C</i>₀ ve eliminasyon sabiti <i>k</i> (kitapta <i>k</i><sub>e</sub>) ise <i>C</i> = <i>C</i>₀ <i>e</i><sup>−<i>kt</i></sup> olur; azalma hızı plazma derişimiyle doğru orantılıdır. [[K6 s. 443–444]] Başlangıçta derişim yüksekken mutlak düşüş daha hızlıdır; derişim sıfıra yaklaşırken eğri yatıklaşır. [[K6 s. 443]]</p>
 <p>Kaydırıcıda ardışık iki yarı ömrü karşılaştırın: ilkinde başlangıcın %100’ünden %50’sine, ikincisinde %50’sinden %25’ine inilir. [[K6 s. 443–444]] İki aralığın süresi eşit olsa da başlangıç derişimi cinsinden kayıp önce 50, sonra 25 yüzde puanıdır. [[K6 s. 443–444]]</p>

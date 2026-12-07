@@ -112,7 +112,7 @@ SAYFALAR['dersler/fizik/14a'] = {
 <section class="wrap blk ders-sec" id="fk14a-sinif">
 <h2>Mapleson sınıflamasını bağlantılardan okuyun</h2>
 <p class="intro">Tıbbi fizikçi William Mapleson, gazı ekonomik kullanırken yeniden solumayı önleme koşullarını incelemiş ve beş yarı kapalı devreyi A’dan E’ye sınıflandırmıştır. [[K6 s. 243]]</p>
-<div class="viz"><div class="viz-head"><h3>Hasta ucundan başlayarak devreyi tanıyın</h3></div><div data-viz="fk14a_sinif"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Mapleson devrelerinde gaz girişi ve çıkışı</h3></div><div data-viz="fk14a_sinif"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Mapleson’un BJA’da yayımlanan çalışmasında düzeni belirleyen parçalar taze gaz girişi, maske, APL (taşma valfi), hortum ve torbadır; bunlar yalnız beş işlevsel düzende dizilebilir. [[K6 s. 243]] Küçük bir örnekleme dayanan hesapların dört varsayımı vardır. [[K6 s. 243]]</p>
 <ol class="iskelet"><li>Solunum düzenli bir patern izler. [[K6 s. 243]]</li><li>Soluk hacmi, ekspirasyon gazını torbaya kadar itip taze gazla karıştıracak kadar büyük değildir. [[K6 s. 243]]</li><li>Ölü boşluk gazı ile alveol gazı arasında keskin bir sınır vardır. [[K6 s. 243]]</li><li>Gaz hortum içinde ilerlerken bu sınır korunur. [[K6 s. 243]]</li></ol>
 <h3>A, B ve C · Torba hastaya gelen kolda</h3>
@@ -131,7 +131,7 @@ SAYFALAR['dersler/fizik/14a'] = {
 <section class="wrap blk ders-sec" id="fk14a-akis">
 <h2>A ve D’de solunum döngüsü</h2>
 <p class="intro">A devresi spontan solunumda, D devresi ise kontrollü ventilasyonda daha az taze gazla alveol gazının yeniden solunmasını sınırlar. [[K6 s. 245–247]]</p>
-<div class="viz"><div class="viz-head"><h3>Aynı solunum evresini iki devrede karşılaştırın</h3></div><div data-viz="fk14a_faz"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Aynı solunum evresini iki devrede karşılaştırın</h3></div><div data-viz="fk14a_faz"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Oklar gazın yönünü, D devresinde geç ekspirasyondaki tarama ise karışımı gösterir. Renkli bölgelerin uzunluğu gaz hacmini ölçmez. [[K6 s. 244]] [[K6 s. 246]]</p></div>
 <h3>Magill’de önce hangi gaz geri döner?</h3>
 <p>İnspirasyonda negatif basınç APL’yi kapatır, hasta hem önceden taze gazla dolmuş devreden hem torbadan gaz çeker. [[K6 s. 244]] İnspirasyon bitince taze gaz kısmen sönmüş torbayı doldurmaya başlarken hasta ilk 150 mL’lik CO₂ içermeyen ölü boşluk gazını hortuma verir. [[K6 s. 244]]</p>
 <p>Torba doldukça direnci artar; yaklaşık olarak alveol gazının gelişinde torba ve hastanın direnci APL’nin açılmasına yetecek düzeye gelir. [[K6 s. 244]] Böylece CO₂ içeren gaz dışarı çıkar. [[K6 s. 244]] Ekspirasyon sonu beklemede hastaya doğru direnç yüksek kalır ve taze gaz, APL yakınındaki CO₂ içerebilen gazı dışarı süpürür. [[K6 s. 244]]</p>
@@ -152,7 +152,7 @@ SAYFALAR['dersler/fizik/14a'] = {
 <section class="wrap blk ders-sec" id="fk14a-bain">
 <h2>Bain’de görünmeyen ayrılma</h2>
 <p class="intro">Bain ve Spoerel’in 1972’de tanıttığı koaksiyel D devresinde taze gaz iç hortumdan hastaya gider, ekspirasyon gazı dıştaki körüklü hortumdan geri döner. [[K6 s. 247]]</p>
-<div class="viz"><div class="viz-head"><h3>İç hortumun bağlantısını değiştirin</h3></div><div data-viz="fk14a_bain"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Bain devresinde iki lümeni izleyin</h3></div><div data-viz="fk14a_bain"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Lack’te olduğu gibi koaksiyel yerleşim devrenin kapladığı alanı azaltır ve makine tarafındaki ayarlara otururken erişim sağlar. [[K6 s. 247]] Bain, örneğin manyetik rezonans görüntülemede makinenin hastadan uzakta durduğu anesteziler için özellikle elverişlidir. [[K6 s. 247]]</p>
 <p>İç hortum makine ucunda taze gaz girişi ve APL’nin bulunduğu bölümden ayrılırsa iki gaz daha hastaya ulaşmadan uzak uçta karışır. [[K6 s. 247]] Dış hortum sağlam görünebilir, ancak oluşan büyük ölü boşluğu çok yüksek akım bile telafi edemez. [[K6 s. 247]]</p>
 <ol class="iskelet"><li><b>Akımölçerle kontrol.</b> Kitapta tarif edilen ilk yöntemde 2 mL’lik enjektörün pistonu çıkarılır ve iç hortumu tıkamak için kullanılır. [[K6 s. 247]] Geri basınç artışı, akımölçer şamandırasının aşağı inmesiyle anlaşılır. [[K6 s. 247]]</li><li><b>Oksijen yıkamasıyla kontrol.</b> Kitabın tercih ettiği yöntemde yaklaşık 5 L/dk akım başlatılır, ardından oksijen yıkama düğmesine basılır. [[K6 s. 247–248]] Dar iç hortumda hızlanan akım Venturi etkisiyle dış koldan gaz çeker; torbanın sönmesi beklenen gözlemdir. [[K6 s. 248]]</li></ol>

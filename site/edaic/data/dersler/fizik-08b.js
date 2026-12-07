@@ -41,7 +41,7 @@ VERI.sorular = VERI.sorular || {};
 <nav class="wrap ders-nav" aria-label="Bu derste">${nav.map(([id, ad]) => `<button type="button" data-scroll="fk08b-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="fk08b-bernoulli"><h2>Dar kesitte duvar basıncı neden düşer?</h2>
 <p class="intro">Hızla hareket eden akışkan, borunun duvarına durgun ya da yavaş hareket eden akışkandan daha az basınç uygular. [[K6 s. 146]]</p>
-<div class="viz"><div class="viz-head"><h3>Aynı akım, farklı kesit</h3></div><div data-viz="fk08b_darlik"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Boruyu daraltın, hızı ve duvar basıncını karşılaştırın</h3></div><div data-viz="fk08b_darlik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sütunlar duvar basıncını şematik olarak gösterir. Alttaki daireler akıma dik kesitlerdir. [[K6 s. 146–148]]</p></div>
 <p>Akışkanın kinetik enerjisi hızından, basınca bağlı potansiyel enerjisi ise duvara uyguladığı basınçtan gelir. [[K6 s. 146–147]] Daralan kesitte aynı akımın sürmesi için hız artar. [[K6 s. 148]] Toplam enerji korunduğundan kinetik enerjideki artışa potansiyel enerjide azalma eşlik eder. [[K6 s. 147]]</p>
 <ul><li><b>Uçak kanadı.</b> Kanadın üstünden geçen hava daha hızlıdır ve üst yüzeyde basınç daha düşüktür. [[K6 s. 147]] Alt ve üst yüzey arasındaki basınç farkı kaldırma kuvveti doğurur. [[K6 s. 147]]</li>
 <li><b>Kamyonu geçerken.</b> Araçlar arasındaki dar aralıktan geçen hava hızlanır ve basıncı düşer. [[K6 s. 147]] Dış yüzeylerdeki daha yüksek basınç araçları birbirine doğru iter. [[K6 s. 147]]</li></ul>
@@ -77,7 +77,7 @@ VERI.sorular = VERI.sorular || {};
 
 <section class="wrap blk ders-sec" id="fk08b-rotametre"><h2>Rotametreyi hangi hizadan okursunuz?</h2>
 <p class="intro">Değişken açıklıklı akımölçer (Rotameter), oksijenin ve diğer gazların akımını elektrik beslemesine gerek duymadan sürekli ve güvenilir biçimde gösterir. [[K6 s. 150]]</p>
-<div class="viz"><div class="viz-head"><h3>Rotametrenin kesiti</h3></div><div data-viz="fk08b_rotametre"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Rotametrede şamandıranın okuma hizası</h3></div><div data-viz="fk08b_rotametre"></div><p class="viz-cap" aria-live="polite"></p></div>
 <ol><li><b>Akımı ayarlayın.</b> Kontrol düğmesi iğneli valfi hareket ettirerek gaz akımının hassas biçimde ayarlanmasını sağlar. [[K6 s. 150]] Gaz buradan yukarı doğru genişleyen dikey cam tüpe girer. [[K6 s. 150–151]]</li>
 <li><b>Dengeyi bulun.</b> Akım başlayınca şamandıra yükselir. [[K6 s. 150–151]] Yükseldikçe çevresindeki geçit genişler, gaz daha kolay geçer ve yukarı iten kuvvet azalır. [[K6 s. 151]] Bu kuvvet ağırlığı dengelediğinde şamandıra, akıma karşılık gelen yükseklikte durur. [[K6 s. 151]]</li>
 <li><b>Ölçeği okuyun.</b> Tepesi düz şamandırada üst kenarı, küresel şamandırada merkezi ölçekle hizalayın. [[K6 s. 151]] Şamandıranın yivleri gaz geçerken dönmesini sağlayarak duvara yapışma riskini azaltır. [[K6 s. 151]]</li></ol>
@@ -124,7 +124,7 @@ VERI.sorular = VERI.sorular || {};
 
 <section class="wrap blk ders-sec" id="fk08b-wright"><h2>Wright ölçer en yüksek akımı nasıl kaydeder?</h2>
 <p class="intro">Basit ve düşük maliyetli Wright tepe akım ölçerinde ekspirasyonla ilerleyen diyafram, kayar işaretçiyi ulaşılan en yüksek akıma taşır. [[K6 s. 155–156]]</p>
-<div class="viz"><div class="viz-head"><h3>Diyafram, çıkış yarığı ve yay</h3></div><div data-viz="fk08b_wright"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Wright akımölçerinde tepe değerinin kaydı</h3></div><div data-viz="fk08b_wright"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Hastanın üflediği hava diyaframı akım yönünde iterken yay bu harekete karşı koyar. [[K6 s. 155]] Diyafram ilerledikçe dar bir çıkış yarığı açılır ve dışarı kaçan hava diyaframa uygulanan basıncı azaltır. [[K6 s. 155]] Yay kuvveti havanın itişine üstün gelene kadar diyafram işaretçiyi ileri taşır. [[K6 s. 155]]</p>
 <p><b>Sonuç nasıl yorumlanır?</b> Türbinli ölçer soluk boyunca değişen akımı sürekli gösterirken Wright ölçer tek bir ekspirasyonda ulaşılmış en yüksek akımı kaydeder. [[K6 s. 153]] [[K6 s. 155]] İşaretçinin son konumu üflemenin tamamı boyunca ne kadar gaz çıktığını vermez; hacmi akımdan hesaplamak için zaman içindeki akım değerleri gerekir. [[K6 s. 152]] [[K6 s. 155]]</p></section>
 

@@ -49,22 +49,31 @@
     return group(`translate(${x} ${y})`,path(S,`M0 0h${w}v${h}H0Z`,'clin-soft')+faded(marks,.22));
   }
   VIZ.fk23_dizi = el => SEKIL.sahne(el,{
-    ...scene,baslik:'Kristal dizisinde dalga cephelerinin birleşmesi',
+    ...scene, vb:[520,325], vbDar:[360,325], baslik:'Elektrik uyarısından yönlendirilmiş dalga cephesine',
     secenek:sec('Uyarı zamanlaması',['Eşzamanlı','Kısa gecikme','Uzun gecikme']),
     ciz(S,t,p){
-      const x=S.w/2, slope={'Eşzamanlı':0,'Kısa gecikme':.23,'Uzun gecikme':.43}[p.kip];
-      const normal=Math.sqrt(1-slope*slope), base=20+103*((t/4+.32)%1);
-      let s=tissue(S,12,65,S.w-24,153)+head(S,x,60,1.32), tangent=[];
+      const x=S.w/2, face=138, pitch=12, slope={'Eşzamanlı':0,'Kısa gecikme':.32,'Uzun gecikme':.58}[p.kip];
+      const normal=Math.sqrt(1-slope*slope), distance=((t/4+.56)%1)*180-42;
+      let drawing=tissue(S,10,face,S.w-20,156);
+      drawing+=head(S,x,face-3,1.5);
+      const envelope=[];
       for(let i=0;i<12;i++){
-        const dx=(i-5.5)*10.56, r=base-dx*slope;
-        if(r<=0) continue;
-        const cx=x+dx, y=65;
-        s+=faded(path(S,`M${cx-r} ${y} a${r} ${r} 0 0 0 ${2*r} 0`,'none','basic',1.3),.46);
-        tangent.push([cx+r*slope,y+r*normal]);
+        const dx=(i-5.5)*pitch, cx=x+dx, delay=(dx+5.5*pitch)*slope;
+        const radius=distance-delay;
+        // Each channel has its own electrical trace, aligned with its ceramic element.
+        const peak=34+delay*.44;
+        drawing+=path(S,`M${cx} 25V${peak}h3v5h-3V${face-23}`,'none',radius>=0?'warn':'muted',1.4);
+        if(radius<=0) continue;
+        const arc=path(S,`M${cx-radius} ${face}a${radius} ${radius} 0 0 0 ${2*radius} 0`,'none','basic',1.4);
+        drawing+=faded(arc,.44);
+        envelope.push([cx+radius*slope,face+radius*normal]);
       }
-      const px=x+base*slope, py=65+base*normal;
-      return s+S.cizgi(tangent,{renk:'accent',w:3.5})+S.ok([ [px,py],[px+21*slope,py+21*normal] ],{renk:'accent'})+label(S,x,237,'Birleşik dalga cephesi');
-    },metin:p=>p.kip==='Eşzamanlı'?'Birlikte uyarılan kristallerin ortak cephesi prob yüzüne paraleldir. [[K6 s. 380–381]]':'Elemanlar arasındaki ardışık gecikme ortak cepheyi eğer. Gecikme büyüdükçe ışın daha eğik ilerler. [[K6 s. 380–381]]'
+      if(envelope.length>1){
+        const mid=envelope[Math.floor(envelope.length/2)];
+        drawing+=S.cizgi(envelope,{renk:'accent',w:3.5})+S.ok([mid,[mid[0]+19*slope,mid[1]+19*normal]],{renk:'accent'});
+      }
+      return drawing+label(S,x,18,'Elemanlara giden elektrik uyarıları')+label(S,x,319,'Yaylar · tekil dalgalar     Kalın çizgi · ortak cephe');
+    },metin:p=>p.kip==='Eşzamanlı'?'Aynı anda başlayan dalgaların ortak cephesi prob yüzüne paraleldir. [[K6 s. 380–381]]':'Erken uyarılan kristalin dalgası daha uzağa ulaşır. Ardışık uyarılar arasındaki gecikme arttıkça ışın eksenden daha fazla sapar. [[K6 s. 380–381]]'
   });
 
   // Aynı iki sınır, üç ekranın da sinyal kaynağıdır.
@@ -114,71 +123,99 @@
         }
         s+=group(`translate(${x} ${y}) rotate(-9)`,lumen);
       }
-      s+=head(S,x,52,.83)+S.cizgi([ [x,56],[x,211] ],{renk:'muted',kesik:true});
-      const cw=p.kip==='Sürekli dalga', mid=p.kip==='Atımlı · derin'?169:103;
+      const origin=x+47, beamX=y=>origin-.4*(y-56);
+      const crossing=y=>(y-Math.tan(Math.PI/20)*(origin-x+.4*56))/(1-.4*Math.tan(Math.PI/20));
+      s+=head(S,origin,52,.83,22)+S.cizgi([ [origin,56],[beamX(211),211] ],{renk:'muted',kesik:true});
+      const cw=p.kip==='Sürekli dalga', mid=crossing(p.kip==='Atımlı · derin'?169:103);
       const lo=cw?57:mid-8,hi=cw?210:mid+8;
-      return s+S.cizgi([ [x,lo],[x,hi] ],{renk:'accent',w:4})+path(S,`M${x-10} ${lo}h20 M${x-10} ${hi}h20`,'none','accent',2)+label(S,x,236,cw?'Tüm hat':'Seçilen hacim');
+      return s+S.cizgi([ [beamX(lo),lo],[beamX(hi),hi] ],{renk:'accent',w:4})+path(S,`M${beamX(lo)-8} ${lo-3}l16 6 M${beamX(hi)-8} ${hi-3}l16 6`,'none','accent',2)+label(S,x,236,cw?'Tüm hat':'Seçilen hacim');
     },metin:p=>p.kip==='Sürekli dalga'?'Işının kestiği iki damarın akımı aynı kayda girer. [[K6 s. 383]]':`Örnekleme kapısı ${p.kip.includes('derin')?'derindeki':'yüzeydeki'} damara yerleşir. Hız bilgisi yalnız bu hacimden gelir. [[K6 s. 383]] Şekildeki damar açısı şematiktir. Akım ışına dik olursa Doppler etkisi kaybolur. [[K6 s. 392]]`
   });
 
   VIZ.fk23_zayiflama = el => SEKIL.sahne(el,{
-    ...scene,baslik:'Dokuda ilerleyen dalganın zayıflaması',param:[{id:'f',ad:'Prob frekansı',min:2,max:19,adim:1,deger:8,birim:'MHz'}],
+    ...scene,vb:[520,310],vbDar:[360,310],baslik:'Aynı derinlikte iki frekansın karşılaştırılması',
+    secenek:sec('Hedef',['Yüzeysel','Derin']),
     ciz(S,t,p){
-      const l=34,w=S.w-65,y=119;
-      const amp=u=>57*Math.exp(-u*(.6+p.f/4)), Y=(u,sign)=>y+sign*amp(u);
-      let s=tissue(S,l,50,w,139);
-      for(const sign of [-1,1]) s+=S.cizgi(samples(90,u=>[l+w*u,Y(u,sign)]),{renk:'muted',kesik:true,w:1.4});
-      return s+S.cizgi(samples(450,u=>[l+w*u,y+amp(u)*Math.sin(2*Math.PI*(u*p.f*1.3-t))]),{renk:'basic',w:2.4})+label(S,S.w/2,218,'Dokuda ilerleme →')+S.t(l,31,'Genlik zarfı',{c:'b'});
-    },metin:p=>`${p.f} MHz · Frekans yükseldikçe dalga boyu kısalır ve aynı yol boyunca genlik daha fazla azalır. Zarf nitel bir karşılaştırmadır. [[K6 s. 384–385]]`
+      const top=73, bottom=260, target=p.kip==='Derin'?227:124, span=(S.w-34)/2;
+      let drawing='';
+      for(const [i,f] of [2,8].entries()){
+        const left=12+i*(span+10), x=left+span/2, depth=(target-top)/(bottom-top);
+        drawing+=tissue(S,left,top,span,bottom-top)+head(S,x,top-3,.73);
+        const amplitude=u=>span*.36*Math.exp(-u*f/4);
+        for(const sign of [-1,1]) drawing+=S.cizgi(samples(60,u=>[x+sign*amplitude(u),top+u*(bottom-top)]),{renk:'muted',kesik:true,w:1.1});
+        drawing+=S.cizgi(samples(300,u=>[x+amplitude(u)*Math.sin(2*Math.PI*(u*f*1.4-t*f/4)),top+u*(bottom-top)]),{renk:'basic',w:2});
+        drawing+=path(S,`M${left+4} ${target}h${span-8}`,'none','warn',1.4);
+        drawing+=S.cizgi([ [x-amplitude(depth),target],[x+amplitude(depth),target] ],{renk:'warn',w:5});
+        drawing+=label(S,x,22,f+' MHz');
+      }
+      return drawing+label(S,S.w/2,290,'Kalın kesit · hedefte kalan genlik zarfı');
+    },metin:p=>`${p.kip} hedefte iki zarfın genişliğini karşılaştırın. Aynı başlangıç genliğinde 8 MHz dalga, 2 MHz dalgadan daha hızlı zayıflar. Zarf şematiktir. [[K6 s. 384–385]]`
   });
+
   const z={Hava:0.0004,Yağ:1.38,Su:1.48,Kan:1.65,Kas:1.70,Kemik:7.80};
   const reflection=material=>((z[material]-z.Kas)/(z[material]+z.Kas))**2;
   VIZ.fk23_yansima = el => SEKIL.sahne(el,{
     ...scene,baslik:'Doku sınırında şiddetin paylaşılması',secenek:sec('İkinci ortam',['Kemik','Kas','Kan','Yağ','Su','Hava']),
     ciz(S,t,p){
-      const mid=S.w/2,w=mid-20,r=reflection(p.kip),y=116;
-      let s=tissue(S,20,55,w,118)+path(S,`M${mid} 55h${w}v118h-${w}Z`,'basic-soft');
-      s+=label(S,mid-w/2,36,'Kas')+label(S,mid+w/2,36,p.kip);
-      s+=path(S,`M${mid} 54v121`,'none','muted',2);
-      const phase=(t/4+.32)%1;
-      function packet(cx,amp,col){
-        return S.cizgi(samples(80,u=>[cx+(u-.5)*40,y+amp*Math.sin(4*Math.PI*u)*Math.sin(Math.PI*u)**2]),{renk:col,w:2.8});
+      const x=S.w*.52, left=16, right=S.w-16, y=118, r=reflection(p.kip);
+      let drawing=tissue(S,left,49,x-left,121)+path(S,`M${x} 49H${right}v121H${x}Z`,'basic-soft');
+      // Trabeculae, fat lobules or bubbles identify the selected far-side material.
+      if(p.kip==='Kas') drawing+=tissue(S,x,49,right-x,121);
+      else for(let row=0;row<3;row++) for(let col=0;col<5;col++){
+        const a=x+10+(right-x-20)*(col+.3*(row%2))/5, b=67+36*row;
+        let mark='';
+        if(p.kip==='Kemik') mark=path(S,'M-6 -12L3 -4L0 7L12 14 M3 -4L18 -10','none','warn',3);
+        if(p.kip==='Yağ'||p.kip==='Hava') mark=path(S,'M-7 0Q-10 -9 0 -9Q12 -10 11 1Q9 10 0 10Q-7 9 -7 0Z','paper','basic',1.4);
+        if(p.kip==='Kan') mark=path(S,'M-9 2Q-6 -6 5 -5Q14 -3 6 3Q-4 8 -9 2Z','clin','clin',1);
+        drawing+=group(`translate(${a} ${b})`,faded(mark,.48));
       }
-      if(phase<.5) s+=packet(mid-(w-22)*(1-2*phase),28,'accent');
-      else{
-        const d=(phase*2-1)*(w-22);
-        if(r>0) s+=packet(mid-d,28*Math.sqrt(r),'clin');
-        if(r<1) s+=packet(mid+d,28*Math.sqrt(1-r),'basic');
+      drawing+=label(S,(left+x)/2,35,'Kas')+label(S,(right+x)/2,35,p.kip)+path(S,`M${x} 48v123`,'none','ink',2);
+      const phase=(t/4+.66)%1, u=phase<.5?phase*2:phase*2-1;
+      const incident=x-(1-u)*(x-left-18);
+      function fronts(cx,energy,color,dir){
+        const half=29*Math.sqrt(energy);
+        if(!energy) return '';
+        let lines='';
+        for(let i=0;i<3;i++) lines+=path(S,`M${cx-i*dir*4} ${y-half}q${dir*6} ${half} 0 ${2*half}`,'none',color,2.2);
+        return lines;
       }
-      return s+label(S,mid-w/2,201,'← Yansıyan')+label(S,mid+w/2,201,'Geçen →')+label(S,mid-w/2,226,'%'+sayi(r*100,3))+label(S,mid+w/2,226,'%'+sayi((1-r)*100,3));
-    },metin:p=>`Kasın empedansı 1,70 MRayl, ikinci ortamınki ${sayi(z[p.kip],4)} MRayl. Sınır gelen şiddetin %${sayi(100*reflection(p.kip),3)} kadarını yansıtır. [[K6 s. 386–387]]`
+      drawing+=phase<.5?fronts(incident,1,'accent',1):
+        fronts(x-u*(x-left-16),r,'clin',-1)+fronts(x+u*(right-x-16),1-r,'basic',1);
+      const bar=right-left;
+      drawing+=path(S,`M${left} 187h${bar}v9h-${bar}Z`,'basic')+path(S,`M${left} 187h${bar*r}v9h-${bar*r}Z`,'clin');
+      return drawing+S.t(left,222,'← Yansıyan %'+sayi(r*100,3),{c:'b',renk:'clin'})+S.t(right,222,'Geçen %'+sayi((1-r)*100,3)+' →',{a:'end',c:'b',renk:'basic'});
+    },metin:p=>`Kasın empedansı 1,70 MRayl, ikinci ortamınki ${sayi(z[p.kip],4)} MRayl. Alttaki şerit, gelen şiddetin yansıyan ve geçen paylarını gösterir. [[K6 s. 386–387]]`
   });
 
   VIZ.fk23_cozunurluk = el => SEKIL.sahne(el,{
-    ...scene,baslik:'Hedefleri ayıran atım ve ışın',secenek:sec('İncele',['Aksiyal','Lateral','Yakın alan · dar prob','Yakın alan · geniş prob']),
+    ...scene,vb:[520,290],vbDar:[360,290],baslik:'İki hedefin yankısı hangi koşulda ayrılır?',
+    secenek:sec('İncele',['Aksiyal','Lateral','Yakın alan · dar prob','Yakın alan · geniş prob']),
     param:[{id:'f',ad:'Frekans',min:2,max:19,deger:8,adim:1,birim:'MHz'}],
     ciz(S,t,p){
-      const wide=p.kip==='Yakın alan · geniş prob', aperture=wide?34:24;
-      const x=S.w*.37, near=79+p.f*3.7+(wide?32:0),ax=p.kip==='Aksiyal',lat=p.kip==='Lateral',far=!ax&&!lat;
-      const width=y=>y<near?aperture-(aperture-9)*(y-47)/(near-47):9+(y-near)*.34;
-      let s=tissue(S,12,47,S.w-24,161)+head(S,x,45,aperture/48);
-      const ys=[47,near,207];
-      s+=S.cizgi([...ys.map(y=>[x-width(y),y]),...ys.slice().reverse().map(y=>[x+width(y),y]),[x-width(47),47]],{renk:'basic',dolgu:'basic-soft',w:1.7});
-      if(far){
-        s+=path(S,`M${x+10} ${near}H${S.w-26}`,'none','muted');
-        return s+S.t(x+49,(near+51)/2,'Fresnel',{c:'b'})+S.t(x+49,(near+213)/2,'Fraunhofer',{c:'b'});
+      const x=S.w*.24, top=63, bottom=234, wide=p.kip.includes('geniş');
+      const aperture=wide?41:28, focus=82+3.4*p.f+(wide?40:0);
+      const axial=p.kip==='Aksiyal', field=p.kip.startsWith('Yakın');
+      const radius=y=>y<focus?aperture-(aperture-7)*(y-top)/(focus-top):7+(y-focus)*.47;
+      let d=tissue(S,9,top,S.w*.47,bottom-top)+head(S,x,top-3,aperture/48);
+      const envelope=[top,focus,bottom].map(y=>[x-radius(y),y]);
+      d+=S.cizgi([...envelope,...envelope.slice().reverse().map(([cx,y])=>[2*x-cx,y]),envelope[0]],{renk:'basic',dolgu:'basic-soft',w:1.8});
+      const px=S.w*.55, w=S.w-px-16;
+      if(field){
+        d+=S.cizgi([ [x+8,focus],[px+w,focus] ],{renk:'muted',kesik:true});
+        return d+S.t(px,(top+focus)/2,'Fresnel',{c:'b'})+S.t(px,(focus+bottom)/2+4,'Fraunhofer',{c:'b'})+label(S,S.w/2,272,'Kesikli çizgi · yakın alanın sonu');
       }
-      const targets=ax?[ [x,106],[x,130] ]:[ [x-11,131],[x+11,131] ];
-      for(const [cx,cy] of targets) s+=path(S,`M${cx-5} ${cy}q3 -5 9 -2l2 4q-7 3 -11 -2Z`,'warn','ink',1);
-      const center=77+(t/4)*88, length=13+40*(19-p.f)/17;
-      s+=S.cizgi(samples(66,u=>[x+8*Math.sin(u*4*Math.PI)*Math.sin(Math.PI*u),center+length*(u-.5)]),{renk:'accent',w:2});
-      const lx=x+57;
-      const traceWidth=S.w-lx-28;
-      const spread=ax?.055+.13*(19-p.f)/17:width(131)/95;
-      const echo=(u,c)=>Math.exp(-.5*((u-c)/spread)**2);
-      const trace=samples(100,u=>[lx+u*traceWidth,165-34*(echo(u,.35)+echo(u,.65))]);
-      return s+S.t(lx,85,ax?'Atım uzunluğu':'Işın genişliği',{c:'b'})+S.t(lx,111,ax?'Eksenel yankılar':'Yanal yankılar')+S.cizgi(trace,{renk:'accent',w:2.4})+label(S,S.w/2,233,ax?'Hedefler aynı ışın ekseninde':'Hedefler aynı derinlikte');
-    },metin:p=>p.kip==='Aksiyal'?'Yüksek frekansta aynı sayıda çevrim daha kısa yer kaplar. Art arda iki hedeften gelen yankılar daha kolay ayrılır. [[K6 s. 388]]':p.kip==='Lateral'?'Yan yana hedeflerin ayrımını, bulundukları derinlikteki ışın genişliği belirler. [[K6 s. 388]]':'Aynı frekansta geniş probun yakın alanı daha derindir. Aynı probda frekans yükseldikçe yakın alan uzar. Uzak alanda ışın açılır. [[K6 s. 389]]'
+      const depth=150, targets=axial?[ [x,depth-13],[x,depth+13] ]:[ [x-10,depth],[x+10,depth] ];
+      const center=top+15+((t/4+.32)%1)*(bottom-top-30), half=8+20*(19-p.f)/17;
+      d+=S.cizgi(samples(80,u=>[x+7*Math.sin(4*Math.PI*u)*Math.sin(Math.PI*u),center+half*(2*u-1)]),{renk:'accent',w:2});
+      for(const [cx,cy] of targets) d+=path(S,`M${cx-5} ${cy}q1 -5 7 -4l4 4q-2 5 -8 4Z`,'warn','ink',1);
+      const sigma=axial?half/120:radius(depth)/120;
+      const peak=(u,c)=>Math.exp(-.5*((u-c)/sigma)**2);
+      const baseline=192;
+      d+=S.ok([ [px,baseline],[px+w,baseline] ],{renk:'muted',w:1.4});
+      d+=S.cizgi(samples(120,u=>[px+u*w,baseline-44*(peak(u,.34)+peak(u,.66))]),{renk:'accent',w:2.8});
+      for(const u of [.34,.66]) d+=path(S,`M${px+u*w} ${baseline+2}v6`,'none','warn',3);
+      return d+label(S,px+w/2,104,'Yankı profili')+label(S,px+w/2,222,axial?'Derinlik →':'Yanal konum →')+label(S,S.w/2,272,axial?'Hedefler aynı eksende':'Hedefler aynı derinlikte');
+    },metin:p=>p.kip==='Aksiyal'?'Frekansı artırınca iki çevrimlik atım kısalır ve art arda gelen yankılar ayrılır. [[K6 s. 388]]':p.kip==='Lateral'?'Işın, yan yana iki hedefin derinliğinde daraldıkça yankı profillerinin örtüşmesi azalır. [[K6 s. 388–389]]':'Geniş prob veya daha yüksek frekans, yakın alanın sonunu derine taşır. Uzak alanda ışın genişler. [[K6 s. 389]]'
   });
 
   const focalOptions=sec('Odak konumu',['Yüzeysel','Derin']);
@@ -205,13 +242,15 @@
       for(let i=0;i<16;i++) block(.034,.055,.165,gold,(i-7.5)*.039,1.089,0);
       block(.65,.02,.17,std(0x529da7,.37),0,1.052,0);
       block(1.05,.89,.52,tint(0xe6ad97,.10),0,.595,0);
-      block(1.05,.11,.52,std(0xbe9284,.72),0,.09,0);
+      block(1.05,.14,.52,tint(0xbe9284,.28),0,.08,0);
       block(1.05,.016,.52,tint(0xd9a28d,.7),0,.15,0);
       const beamMat=tint(0x1688b8,.38);
       const segment=(top,bottom)=>mesh(new T.CylinderGeometry(top,bottom,1,48,1,true),beamMat,0,0,0);
       const above=segment(.31,.055), below=segment(.055,.18);
       const rings=[0,1,2].map(()=>mesh(new T.TorusGeometry(1,.056,8,48),tint(0x007bb5,.93),0,0,0));
       const echo=mesh(new T.TorusGeometry(1,.095,8,48),tint(0xe77f25,.95),0,0,0);
+      const through=mesh(new T.TorusGeometry(1,.075,8,48),tint(0x007bb5,.85),0,0,0);
+      through.rotation.x=Math.PI/2;
       const mark=A.etiket('Odak',[.12,.75,0]);
       A.etiket('Kristal dizisi',[-.24,1.09,.10]);
       A.etiket('Doku sınırı',[.37,.17,.17]);
@@ -232,6 +271,13 @@
           ring.visible=u>=0&&u<=1;
           if(ring.visible){placeRing(ring,top-(top-end)*u,f);ring.material.opacity=.98*Math.exp(-u*(.35+p.f/13));}
         });
+        const travel=(phase-.5)*2*(top-end);
+        through.visible=travel>=0&&travel<.14;
+        if(through.visible){
+          through.position.y=end-travel;
+          through.scale.set(.18+travel*.2,.076+travel*.08,.18);
+          through.material.opacity=.85*Math.exp(-(1+travel)*(.35+p.f/13));
+        }
         echo.visible=phase>=.5;
         if(echo.visible){const u=phase*2-1;placeRing(echo,end+(top-end)*u,f);echo.material.opacity=.88*Math.exp(-(1+u)*(.35+p.f/13));}
       }};

@@ -84,7 +84,7 @@ ${sekil('ciy','Regnault higrometresinde hangi sıvı nerede?')}
 <section class="wrap blk ders-sec" id="fk07-vucut">
 <h2>Deride buharlaşma, hava yolunda nemlenme</h2>
 <p class="intro">Deride ter buharlaşırken vücuttan ısı çeker, solunan gaz ise burundan büyük bronşlara ilerlerken ısı ve su kazanır. [[K6 s. 127–128]]</p>
-${sekil('ter','Aynı oda sıcaklığı neden farklı hissedilir?')}
+${sekil('ter','24 °C’de bağıl nem terin buharlaşmasını nasıl etkiler? [[K6 s. 127]]')}
 <div class="note"><b>Hesap kartı · Hissedilen sıcaklık.</b> Kitabın 24 °C’lik oda örneğinde bağıl nem %0 iken hissedilen sıcaklık 21 °C, %100 iken 27 °C’dir. [[K6 s. 127]] İki uç arasındaki fark 27 − 21 = 6 °C’dir, oysa kuru termometrenin gösterdiği ortam sıcaklığı iki durumda da aynıdır. [[K6 s. 124]] [[K6 s. 127]]</div>
 <p><b>Terleme.</b> Derideki ter bezlerinin salgısı ağırlıklı olarak sudur ve terleme insanın başlıca soğuma mekanizmasıdır. [[K6 s. 127]] Buharlaşma için gereken gizli ısıyı deri sağlar, terin buharlaşma hızı çevrenin bağıl nemine bağlıdır. [[K6 s. 127]] Doymuş ortamda bu soğutma yolu işlemez ve en rahat hissedilen bağıl nem aralığı %45–55’tir. [[K6 s. 127]]</p>
 <ol class="iskelet"><li><b>Burun ve bronşlar.</b> Soğuk hava alt konkalar üzerinden geçerken 36 °C’ye kadar ısınır ve nemli burun mukozasından su buharı alır. [[K6 s. 127]] Büyük bronşlara ulaştığında gaz doymuştur, su içeriği 44 mg·L<sup>−1</sup> ve su buharının kısmi basıncı yaklaşık 6 kPa’dır. [[K6 s. 127]]</li>

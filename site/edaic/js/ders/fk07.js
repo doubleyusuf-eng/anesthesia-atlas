@@ -43,13 +43,13 @@
       const ciy=p.durum==='1';
       let s=yol(S,'M111 48 Q161 38 212 48 L209 171 Q205 201 161 204 Q118 201 114 172Z','chip','muted',3);
       s+=yol(S,'M119 110 Q145 103 171 110 T204 109 L202 171 Q197 190 163 196 Q126 192 122 170Z','warn-soft','warn');
-      s+=boru(S,'M54 30 H119 Q137 30 137 47 V161',7);
+      s+=boru(S,'M54 30 H119 Q137 30 137 47 V155 Q137 161 144 161',7);
       s+=yol(S,'M173 28 Q177 18 181 28 V154 Q190 171 177 177 Q165 173 173 154Z','paper','muted');
       s+=yol(S,`M177 167V${ciy?94:72}`,'none','clin',3)+dizi(9,i=>yol(S,`M181 ${36+i*11}h5`,'none','muted',1));
-      s+=dizi(5,i=>{const u=(t*.37+i/5)%1;return S.daire(137+Math.sin(u*8)*4,161-u*52,2+u*3,{dolgu:'paper',renk:'warn'});});
+      s+=dizi(5,i=>{const u=(t*.37+i/5)%1;return S.daire(147+Math.sin(u*8)*3,161-u*52,2+u*3,{dolgu:'paper',renk:'warn'});});
       s+=akis(S,[ [155,105],[149,82],[156,59],[151,29],[160,17] ],t,{n:4,renk:'warn'});
       if(ciy) s+=damla(S,213,132,6);
-      return s+S.t(24,19,'Hava')+S.t(67,138,'Eter',{a:'middle'})+yol(S,'M88 134h34','none','warn',1)+
+      return s+S.t(24,19,'Hava')+S.t(67,138,'Eter',{a:'middle'})+yol(S,'M88 134h39','none','warn',1)+
         S.t(226,ciy?136:111,ciy?'İlk su damlası':'Gümüş yüzey')+S.t(180,226,'Regnault higrometresi',etiket);
     }
   });
@@ -59,16 +59,30 @@
     metin:p=>p.durum==='0'?'Ter buharlaşırken deriden ısı alır. [[K6 s. 127]] Kitabın 24 °C örneğinde hissedilen sıcaklık 21 °C’dir. [[K6 s. 127]]':'Doymuş havada terin buharlaşmasıyla soğuma durur. [[K6 s. 127]] Aynı 24 °C ortam 27 °C gibi hissedilir. [[K6 s. 127]]',
     ciz:(S,t,p)=>{
       const kuru=p.durum==='0';
-      let s=yol(S,'M12 123 Q60 115 112 124 T212 122 T348 121 V211 Q251 220 181 212 T12 215Z','clin-soft','clin');
-      s+=yol(S,'M12 134 Q35 127 57 137 T104 138 T154 135 T209 137 T263 133 T312 134 T348 131','none','clin',2);
-      const bez='M150 123 C148 142 164 144 153 157 C147 166 122 167 129 184 C136 199 167 192 165 177 C164 162 136 161 136 178 C136 191 157 194 170 184 C182 171 163 159 153 170 C144 181 161 187 172 178';
-      s+=boru(S,bez,4);
-      s+=yol(S,'M132 123 Q140 111 150 111 Q160 112 172 123Z','basic-soft','basic');
+      // Bir ter damlasının kendini yenileyen buharlaşma döngüsü.
+      const evre = (t / 4) % 1;
+      const hacim = kuru ? 1 - evre * .82 : 1;
+      let s = yol(S,'M10 127 Q66 123 118 127 T226 126 T350 127 V218 H10Z','clin-soft','clin');
+      s += yol(S,'M10 127 Q65 123 118 127 T226 126 T350 127 V137 Q333 130 320 140 T291 138 T260 139 T230 139 T198 138 T165 139 T132 140 T99 139 T66 138 T35 139 Q20 144 10 138Z','warn-soft','clin',1.2);
+      // İnce kıvrımlı kanal yüzeyde tek bir gözenekle açılır.
+      const kanal = 'M151 127 C146 133 159 134 151 140 S148 152 154 157 C164 167 162 169 149 172 C121 175 127 200 145 201 C169 203 177 181 157 178 C143 175 133 186 142 191 C158 201 177 190 174 177 C171 162 145 162 139 175';
+      s += boru(S,kanal,4);
+      const genislik = (kuru ? 37 : 74) * Math.sqrt(hacim);
+      const yukseklik = (kuru ? 24 : 19) * hacim;
+      s += yol(S,`M${151-genislik} 126 Q130 ${126-yukseklik} 151 ${126-yukseklik} T${151+genislik} 126 Q153 129 ${151-genislik} 126Z`,'basic-soft','basic');
       if(kuru){
-        for(const dx of [-17,0,17]) s+=akis(S,[ [150,110],[150+dx,87],[152+dx*2,59],[159+dx*2,38] ],t+dx/9+3,{n:3});
-        s+=S.ok([ [98,149],[100,110],[111,87] ],{renk:'warn'})+S.t(55,91,'Isı');
-      } else s+=yol(S,'M165 122 Q184 116 201 119 Q215 105 228 114 Q237 119 252 119 L253 122 Q202 129 165 122Z','basic-soft','basic');
-      return s+S.t(180,23,kuru?'Hissedilen 21 °C':'Hissedilen 27 °C',etiket)+S.t(210,180,'Ter bezi')+yol(S,'M177 177h28','none','muted',1);
+        for(const yon of [-1,0,1]){
+          const iz = [ [151+yon*9,126-yukseklik],[151+yon*19,86],[151+yon*31,67],[151+yon*48,43] ];
+          s += akis(S,iz,t,{n:3,r:2.5});
+        }
+        s += S.ok([ [64,173],[76,156],[98,142],[121,131] ],{renk:'warn',w:2.5}) +
+          S.t(39,195,'Deri ısısı') + S.t(233,80,'Su buharı');
+      } else {
+        s += S.t(235,81,'Ter filmi') + yol(S,'M251 88l-34 31','none','basic',1.3);
+      }
+      return s + S.t(180,24,kuru?'Hissedilen 21 °C':'Hissedilen 27 °C',etiket) +
+        S.t(228,190,'Ter bezi') + yol(S,'M177 187h45','none','muted',1);
+
     }
   });
 
@@ -88,7 +102,7 @@
       s+=dizi(4,i=>damla(S,140+i*15,88+(i%2)*44,2.8+1.6*(eksp?1:-1)*Math.sin(t*2)));
       return s+S.t(20,84,'Hasta')+S.t(340,84,'Devre',{a:'end'})+
         S.ok(eksp?[ [85,34],[273,34] ]:[ [273,34],[85,34] ],{renk:'basic'})+
-        S.t(151,195,'Higroskopik eleman',etiket)+S.t(253,195,'Filtre',{a:'middle'});
+        S.t(132,195,'Higroskopik eleman',etiket)+S.t(243,195,'Filtre',{a:'middle'});
     }
   });
 
@@ -96,14 +110,34 @@
   function banyo(S,t,aktif,sicaklik){
     let s=yol(S,'M22 84 Q22 73 34 73 H111 Q125 73 125 87 V155 Q125 168 111 169 H37 Q22 168 22 154Z','paper','muted',3);
     s+=yol(S,'M27 112 Q42 107 59 112 T91 112 T120 110 V154 Q119 164 111 164 H39 Q27 163 27 153Z','basic-soft','basic');
-    s+=boru(S,'M11 47 H45 Q53 47 53 56 V147',7);
-    s+=dizi(5,i=>{const u=(t*.43+i/5)%1;return S.daire(53+Math.sin(u*7)*3,148-37*u,1.6+3*u,{dolgu:'paper',renk:'basic'});});
+    s+=boru(S,'M11 47 H45 Q53 47 53 56 V145 Q53 150 62 150',7);
+    s+=akis(S,[ [12,47],[45,47],[53,56],[53,145],[62,150] ],t,{n:5,renk:'muted',r:2});
+    s+=dizi(5,i=>{
+      const u=(t*.43+i/5)%1;
+      return S.daire(65+u*5+Math.sin(u*7)*2,150-39*u,1.6+3*u,{dolgu:'paper',renk:'basic'});
+    });
     const hortum='M102 74 V57 Q102 48 114 48 H143 C168 48 174 108 202 108 S239 47 262 47 H344';
-    s+=boru(S,hortum,12);
-    s+=akis(S,[ [103,68],[106,49],[145,49],[158,63],[180,98],[200,108],[216,103],[235,76],[249,52],[264,47],[341,47] ],t,{n:9});
-    s+=yol(S,'M197 115v14h-9l3 35q10 8 21 0l4-35h-10v-14','paper','muted',2);
-    s+=yol(S,'M192 153q9 -3 19 0l-2 10q-8 5 -15 0Z','basic-soft','basic',1);
-    s+=damla(S,202,119+(t*.4%1)*30,2.7);
+    s+=boru(S,hortum,15);
+    // Körüklü hortumun kesiti. Gaz lümende ilerlerken kondens alt duvarı izler.
+    const gazYolu = [ [103,67],[103,51],[114,48],[144,48],[158,61],[179,96],[192,106],[204,108],[218,99],[237,69],[251,51],[263,47],[341,47] ];
+    for(let j=1;j<32;j++){
+      const u=j/33;
+      const [x,y]=S.boyunca(gazYolu,u);
+      const [xx,yy]=S.boyunca(gazYolu,u+.005);
+      const aci=Math.atan2(yy-y,xx-x)*180/Math.PI;
+      s+=`<g transform="translate(${x} ${y}) rotate(${aci})">`+
+        yol(S,'M0 -9q3 1 0 3 M0 6q3 2 0 3','none','muted',1.3)+'</g>';
+    }
+    s+=akis(S,gazYolu,t,{n:9,renk:'muted',r:2.3});
+    s+=yol(S,'M197 114v13h-11l4 36q12 11 24 0l4-36h-11v-13','paper','muted',2);
+    s+=yol(S,'M191 151q11 3 22 0l-2 11q-9 6 -17 0Z','basic-soft','basic',1.3);
+    const kondens = [ [242,73],[233,88],[221,105],[210,113],[202,115],[202,130],[202,150] ];
+    for(let j=0;j<3;j++){
+      const u=(t*.27+j/3)%1;
+      const [x,y]=S.boyunca(kondens,u);
+      s+=damla(S,x,y,1.6+u*2.1);
+    }
+    s+=S.ok([ [267,47],[286,47] ],{renk:'muted'});
     if(aktif){
       s+=yol(S,'M29 173 H119 L115 184 H33Z','warn-soft','warn');
       s+=yol(S,'M38 178 h8 l4 -3 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 5 -3 h10','none','warn');
@@ -123,11 +157,11 @@
   });
   VIZ.fk07_sicaklik = el => sahne(el,{
     baslik:'Aktif banyoda sıcaklık ayarı',
-    param:[{id:'banyo',ad:'Banyo sıcaklığı',min:40,max:60,adim:20,deger:40,birim:'°C'}],
-    metin:p=>p.banyo===40?'Yaklaşık 40 °C’de yanık riski daha düşüktür. [[K6 s. 130]] Banyo mikroorganizmaların üremesine elverişli olabilir. [[K6 s. 130]]':'60 °C’de bakteriyel kontaminasyon riski azalır. [[K6 s. 130]] Termistör, termostata geri besleme sağlayarak hastanın hava yolunun yanmasını önler. [[K6 s. 130]]',
+    secenek:secim('Banyo sıcaklığı',['40 °C','60 °C']),
+    metin:p=>p.durum==='0'?'Yaklaşık 40 °C’de yanık riski daha düşüktür. [[K6 s. 130]] Banyo mikroorganizmaların üremesine elverişli olabilir. [[K6 s. 130]]':'60 °C’de bakteriyel kontaminasyon riski azalır. [[K6 s. 130]] Termistör, termostata geri besleme sağlayarak hastanın hava yolunun yanmasını önler. [[K6 s. 130]]',
     ciz:(S,t,p)=>{
-      const ilik=p.banyo===40;
-      let s=banyo(S,t,true,p.banyo);
+      const ilik=p.durum==='0';
+      let s=banyo(S,t,true,ilik?40:60);
       if(ilik){
         s+=dizi(5,i=>`<g transform="translate(${72+(i%3)*15} ${130+Math.floor(i/3)*18}) rotate(${i*35})">`+
           yol(S,'M-3 -2q-4 2 0 4h5q4 -2 0 -4Z','clin-soft','clin',1.3)+'</g>');
@@ -139,7 +173,7 @@
     }
   });
 
-  const caplar=['5–10 µm','3–<5 µm','1–<3 µm','<1 µm','1 µm’nin çok altı'];
+  const caplar=['5–10 µm','3–<5 µm','1–<3 µm','1 µm altı','1 µm’nin çok altı'];
   const birikim=['Üst hava yolu','Derin hava yolu','Alveol','Alveol','Ekshalasyon'];
   const capNotlari=['Üst hava yollarına çökelme eğilimi baskındır.','5 µm altında yerçekimi etkisi azalır, damlacıklar akciğerde daha derine ilerler.','3 µm altındaki damlacıklar alveollere ulaşabilir.','Kitap 1 µm altındaki damlacıkları alveoler iletim için ideal kabul eder.','Çap 1 µm’nin çok altına indiğinde parçacık solukla geri çıkabilir.'];
   VIZ.fk07_damla = el => sahne(el,{
@@ -151,21 +185,43 @@
       s+=yol(S,'M45 49q6 -4 12 -1 M95 58q9 -8 10 1t-8 11','none','muted',1.6);
       s+=yol(S,'M37 64 Q56 51 79 57 Q92 60 91 75 L91 111','none','paper',8);
       s+=yol(S,'M83 110 Q67 99 52 116 Q30 141 28 184 Q28 197 48 193 L76 182 Q87 177 85 154Z M101 110 Q118 102 131 120 Q147 140 158 181 Q161 194 145 193 L112 182 Q99 175 101 155Z','clin-soft','clin');
+      s+=yol(S,'M47 172l-8 8m12-11 3 12m6-23 1 12m7-21 6 12m0-17-1-15m59 34 15 8m-16-11 1 13m-13-22-2 15m-4-20 4-16m-14 7 1-13','none','muted',1.4);
       s+=boru(S,'M91 93 V132 M91 132 Q80 139 65 151 L48 174 M91 132 Q104 138 118 151 L137 173',7);
       s+=boru(S,'M118 151l16 4 9 9 M65 151l-15 2 -9 10',3);
       for(let j=0;j<5;j++)s+=yol(S,`M87 ${101+j*6}h8`,'none','muted',1);
       s+=S.cizgi([ [138,169],[203,98] ],{kesik:true,renk:'line'})+S.cizgi([ [141,178],[205,172] ],{kesik:true,renk:'line'});
       s+=yol(S,'M194 130 L215 130 Q214 108 232 107 Q229 83 249 84 Q267 72 276 92 Q297 82 306 102 Q327 99 332 120 Q349 135 332 150 Q332 170 311 173 Q307 190 286 181 Q271 196 255 184 Q231 190 227 169 Q213 167 215 147 H194','clin-soft','clin',2.3);
       s+=yol(S,'M232 107q11 0 14 10 M276 92q-6 10 -4 19 M306 102q-10 5 -11 15 M332 150q-11 1 -18 -8 M286 181q-4 -9 2 -17 M255 184q5 -13 -1 -21','none','clin');
+      s+=yol(S,'M217 128q8 -8 16 -6m-2 -14q-5 9 2 14m15 -35q-3 9 3 14m53 75q-10 -4 -9 -12m-80 -18q12 0 14 12m99 -35q-10 -4 -14 1','none','clin',1.5);
       const ust=[ [27,62],[52,58],[72,58],[86,64] ];
       const derin=ust.concat([ [91,77],[91,132],[104,140],[118,151],[134,155] ]);
       const tam=derin.concat([ [142,164] ]);
-      const hedef=i===0?ust:i===1?derin:tam;
+      const hedef=i===0 ? ust.concat([ [90,67] ]) : i===1 ? derin.concat([ [142,162] ]) : tam;
       const geri=i===4;
-      s+=akis(S,hedef,t,{n:5,r:[4,3,2.5,2,1.7][i],ters:geri,renk:'accent'});
-      if(i>=2)s+=akis(S,[ [196,139],[223,139],[248,132],[278,130],[303,113] ],t,{n:5,ters:geri,renk:'accent'});
-      if(geri)s+=S.ok([ [61,42],[21,47] ],{renk:'accent'});
-      return s+S.t(269,62,'Alveoller',etiket)+S.t(180,222,birikim[i],etiket);
+      const yaricap=[4,3,2.5,2,1.7][i];
+      // Çökelen parçacık duvarda bekler. En küçük sınıf aynı yolu geri izler.
+      const evre=(t/6)%1;
+      const soluk=geri ? 1-Math.abs(2*evre-1) : evre;
+      function tanecik(iz,ilerleme,r){
+        const [x,y]=S.boyunca(iz,ilerleme);
+        return S.daire(x,y,r,{dolgu:'accent',renk:'paper',w:.9});
+      }
+      s+=S.cizgi(hedef,{renk:'accent',w:1.3,kesik:true});
+      if(i<2){
+        for(let j=0;j<3;j++){
+          s+=tanecik(hedef,Math.min(1,((evre+j/3)%1)*1.55),yaricap);
+        }
+      }else{
+        const alveolYolu=[ [196,139],[223,139],[248,132],[279,132],[300,118],[314,105] ];
+        s+=S.cizgi(alveolYolu,{renk:'accent',w:1.3,kesik:true});
+        if(soluk<.56) s+=tanecik(hedef,soluk/.56,yaricap);
+        else s+=tanecik(alveolYolu,Math.min(1,(soluk-.56)/(geri ? .44 : .28)),yaricap+1);
+      }
+      if(geri){
+        const disari=evre>=.5;
+        s+=S.ok(disari?[ [59,44],[21,47] ]:[ [21,47],[59,44] ],{renk:'accent'});
+      }
+      return s+S.t(269,62,'Alveoller',etiket)+S.t(180,222,geri?(evre<.5?'İnspirasyon':'Ekshalasyon'):birikim[i],etiket);
     }
   });
 
@@ -204,9 +260,9 @@
   });
   VIZ.fk07_oran = el => SEKIL.grafik(el, {
     vb:[540,270],vbDar:[360,248], baslik:'Sabit sıcaklıkta bağıl nem',
-    x:{min:0,max:44,ad:'Su içeriği (mg/L)',adimlar:[0,44]},
-    y:{min:0,max:100,ad:'Bağıl nem (%)',adimlar:[0,100]},
-    param:[{id:'su',ad:'Su içeriği',min:0,max:44,adim:1,deger:44,birim:'mg/L'}],
+    x:{min:0,max:44,ad:'Su içeriği (mg/L)',adimlar:[0,22,44]},
+    y:{min:0,max:100,ad:'Bağıl nem (%)',adimlar:[0,50,100]},
+    param:[{id:'su',ad:'Su içeriği',min:0,max:44,adim:1,deger:22,birim:'mg/L'}],
     egriler:[{f:x=>100*x/44,renk:'basic'}],
     noktalar:p=>[{x:p.su,y:100*p.su/44}],
     dikey:p=>[{x:p.su}], yatay:p=>[{y:100*p.su/44}],
