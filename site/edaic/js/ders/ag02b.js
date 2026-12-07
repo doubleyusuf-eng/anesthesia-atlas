@@ -55,32 +55,37 @@
     giris: 'Hareket, anksiyete ve mide stazı aynı belirtiyi farklı yollarla başlatabilir. [[K8 C2 s. 81]]',
     gorunumler: [{ ad: 'Beyin ve mide', resim: 'img/agri/02b-emezis.webp', en: 1024, boy: 525, noktalar: [
       { x: 221, y: 62, ad: 'Serebral korteks', metin: 'Anksiyete kortikal yoldan bulantıyı tetikleyebilir. Şekil 52.12 bu yolu GABA ile ilişkilendirir. [[K8 C2 s. 81]]' },
-      { x: 361, y: 431, ad: 'Beyin sapı', metin: 'Kemoreseptör tetik bölgesi ilaç ve biyokimyasal değişikliklere, vestibüler yol harekete yanıt verir. Kusma merkezinde histamin, asetilkolin ve serotonin rol alır. [[K8 C2 s. 81]]' },
+      { x: 361, y: 431, ad: 'Beyin sapı', metin: 'Kemoreseptör tetik bölgesi (dopamin, serotonin) ilaç ve biyokimyasal değişikliklere, vestibüler çekirdek (histamin, asetilkolin) harekete yanıt verir. Artmış intrakraniyal basınç da şekilde bir girdidir. Kusma merkezinde histamin, asetilkolin ve serotonin rol alır. [[K8 C2 s. 81]]' },
       { x: 904, y: 350, ad: 'Gastrointestinal yol', metin: 'Gastrik staz, kabızlık ve bağırsak tıkanıklığı gastrointestinal girdiyi uyarabilir. Bu yolda dopamin ve serotonin yer alır. [[K8 C2 s. 81]]' }
     ] }]
   });
 
-  function karar(S, blok) {
-    const w = S.dar ? 360 : 640, orta = w / 2, sol = w / 4, sag = 3 * w / 4;
-    const stil = { a: 'middle', c: 'b' };
-    const dal = (x, ad, satirlar, etkin) => {
-      const renk = etkin ? 'clin' : 'muted';
-      return S.ok([ [orta + (x < orta ? -83 : 83), 75], [x, 75], [x, 168] ], { renk, w: etkin ? 3 : 1.5 })
-        + S.t(x + (x < orta ? 27 : -25), 142, ad, { ...stil, renk })
-        + S.kutu(x - 81, 170, 162, 80, { dolgu: etkin ? 'clin-soft' : 'paper', renk, yazi: satirlar });
-    };
-    return S.cizgi([ [orta, 15], [orta + 83, 75], [orta, 135], [orta - 83, 75], [orta, 15] ], { dolgu: 'basic-soft', renk: 'basic' })
-      + S.t(orta, 71, ['Mevcut blok', 'sürüyor mu?'], stil)
-      + dal(sol, 'Hayır', ['Ağrı ve dispneyi', 'değerlendir'], !blok)
-      + dal(sag, 'Evet', ['Aşırı yük yoksa', 'derlenmeyi bekle'], blok);
-  }
-
-  VIZ.ag02b_olum = (el) => SEKIL.adim(el, {
-    baslik: 'Yaşam desteği çekilirken ekstübasyon öncesi karar', vb: [640, 265], vbDar: [360, 265],
-    adimlar: [
-      { ad: 'Blok sürüyor', ciz: S => karar(S, true), metin: 'Blok, sıkıntının davranışsal belirtilerini örtebilir. Hasta için aşırı yük oluşturmadığı sürece ekstübasyondan önce nöromüsküler işlevin geri dönmesi beklenir. [[K8 C2 s. 85]]' },
-      { ad: 'Blok yok', ciz: S => karar(S, false), metin: 'Ekstübasyon için paralizi başlatılmaz. Ağrı ve dispne için opioid, kaygı ve ajitasyon için benzodiazepin hastanın bulgularına göre kullanılır. [[K8 C2 s. 83, 85]]' }
-    ]
+  VIZ.ag02b_olum = (el) => SEKIL.grafik(el, {
+    baslik: 'Ekstübasyondan ölüme kadar gözlenen süre',
+    vb: [640, 185], vbDar: [360, 190],
+    x: { min: 0, max: 934, ad: 'Ekstübasyondan sonra geçen süre (dakika)', adimlar: [0, 300, 600, 900] },
+    y: { min: 0, max: 1, ad: '' },
+    secenek: { id: 'gorunum', ad: 'Süre', liste: [
+      { d: 'ortalama', ad: 'Aralık ve ortalama' }, { d: 'aralik', ad: 'Yalnız aralık' }
+    ] },
+    ek: (S, p, X, Y) => {
+      const sol = X(4), sag = X(934), orta = X(153), y = 75;
+      const uc = x => S.cizgi([ [x, y - 9], [x, y + 9] ], { renk: 'basic', w: 3 });
+      let iz = S.cizgi([ [X(0), Y(0)], [sag, Y(0)] ], { renk: 'muted', w: 1 })
+        + S.cizgi([ [sol, y], [sag, y] ], { renk: 'basic', w: 5 })
+        + uc(sol) + uc(sag)
+        + S.t(sol, y + 32, 'En kısa: 4', { c: 'b', renk: 'basic' })
+        + S.t(sag, y + 32, 'En uzun: 934', { a: 'end', c: 'b', renk: 'basic' });
+      if (p.gorunum === 'ortalama') {
+        iz += S.cizgi([ [orta, y - 27], [orta, y] ], { renk: 'clin' })
+          + S.daire(orta, y, 6, { dolgu: 'clin', renk: 'paper', w: 2 })
+          + S.t(orta, y - 35, 'Ortalama: 153', { a: 'middle', c: 'b', renk: 'clin' });
+      }
+      return iz;
+    },
+    okuma: p => (p.gorunum === 'ortalama'
+      ? '74 hastada ortalama süre 153 dakikaydı. Ortalama, gözlenen aralığın kısa süreli ucuna daha yakındır.'
+      : 'Seride en erken ölüm ekstübasyondan 4 dakika, en geç ölüm 934 dakika sonra görüldü. Çizginin iki ucu bu gözlemleri gösterir.') + ' [[K8 C2 s. 84]]'
   });
 
   VIZ.ag02b_pediatri = (el) => SEKIL.cizim(el, {
@@ -89,7 +94,7 @@
     gorunumler: [{ ad: 'Çocuk ve ailesi', resim: 'img/agri/02b-pediatri.webp', en: 1024, boy: 683, noktalar: [
       { x: 477, y: 248, ad: 'Çocuğun sorusu', metin: 'On yaşındaki bir çocuk ölüm sürecinin ayrıntılarını merak edebilir. Açıklamanın içeriğini çocuğun gelişim düzeyi belirler. [[K8 C2 s. 85]]' },
       { x: 211, y: 249, ad: 'Ebeveynin gözlemi', metin: 'Geriye dönük görüşmelerde ebeveynler ağrı, yorgunluk ve nefes darlığının çocuklarına ağır sıkıntı verdiğini bildirmiştir. [[K8 C2 s. 85]]' },
-      { x: 836, y: 246, ad: 'Klinisyenin değerlendirmesi', metin: 'Çocuğun nörolojik belirtileri ve hastalığın belirsiz seyri bakım planına dahil edilir. [[K8 C2 s. 85]]' }
+      { x: 836, y: 246, ad: 'Klinisyenin değerlendirmesi', metin: 'Pediatrik hastalarda nörolojik bulgular daha yaygın bildirilmiştir. Prognoz ve tedaviyi sonlandırma kararı klinisyen için de zordur. [[K8 C2 s. 85]]' }
     ] }]
   });
 })();

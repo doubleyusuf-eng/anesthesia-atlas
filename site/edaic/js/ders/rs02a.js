@@ -1,67 +1,158 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const kutu = (S, y, yazi, dolgu) => S.kutu((S.w - 268) / 2, y, 268, 45, { yazi, dolgu, renk:'line' });
-  // Seçilen klinik bulgu, değerlendirme ve izleyen eylem aynı hat üzerinde okunur.
-  function karar(el, ad, baslik, soru, dallar) {
-    const secenek = { id:'dal', ad:soru, liste:dallar.map(([etiket], i) => ({ad:etiket, d:String(i)})) };
-    return SEKIL.sahne(el, {
-      baslik, vb:[540,198], vbDar:[330,198], secenek,
-      ciz(S, t, p) {
-        const [, bulgu, karar, sonuc] = dallar[Number(p.dal)];
-        const orta = S.w / 2;
-        const ok = y => S.ok([ [orta,y], [orta,y+15] ], {renk:'muted'});
-        return kutu(S,9,bulgu,'basic-soft') + ok(55) + kutu(S,72,karar,'accent-soft') +
-          ok(118) + kutu(S,135,sonuc,'clin-soft');
-      },
-      metin:p => RS02A_OKUMA[ad][Number(p.dal)]
+  const orta = {a:'middle', c:'b'};
+  const yol = (S,d,renk,dolgu='none',w=2) =>
+    `<path d="${d}" fill="${S.renk(dolgu)}" stroke="${S.renk(renk)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const grup = (donus, svg) => `<g transform="${donus}">${svg}</g>`;
+
+  // Her iki dal görünür kalır. Seçilen örnek yalnız izlenen yolu vurgular.
+  function karar(S, soru, eylemler, secili, ritim) {
+    const x=S.w/2, y=ritim?62:69, kol=S.dar?85:140, yan=[x-kol,x+kol];
+    let s=S.t(x,18,ritim?'Nabızsız arrest · ritim kontrolü':'Yanıtsız erişkin · yardım çağrısı',orta);
+    s+=S.ok([ [x,24],[x,y-31] ],{renk:'muted'});
+    s+=yol(S,`M${x-89} ${y} l89 -29 89 29 -89 29 Z`,'accent','accent-soft');
+    s+=S.t(x,y+5,soru,orta);
+    yan.forEach((a,i)=>{
+      const renk=i===secili?'accent':'muted';
+      const gen=S.dar?150:205;
+      s+=S.ok([ [x+(i?45:-45),y+15],[a,y+33],[a,133] ],{renk,w:i===secili?3:1.5});
+      s+=S.t(a+(i?12:-12),116,i?'Hayır':'Evet',{a:i?'start':'end',renk});
+      s+=S.kutu(a-gen/2,137,gen,54,{yazi:eylemler[i],renk,dolgu:i===secili?'accent-soft':'paper'});
+      if(ritim) s+=S.ok([ [a,192],[a,213],[x+(i?55:-55),213] ],{renk});
     });
+    if(ritim) {
+      s+=S.t(x,218,'2 dk KPR',orta);
+      s+=yol(S,`M${x} 227 v13 H${S.w-6} V62 H${x+98}`,'basic');
+      s+=S.ok([ [x+101,62],[x+90,62] ],{renk:'basic'});
+    }
+    return s;
+  }
+  function algoritma(el,ad,baslik,secimler,ciz,yukseklik) {
+    return SEKIL.adim(el,{baslik,vb:[540,yukseklik],vbDar:[360,yukseklik],oto:false,
+      adimlar:secimler.map((etiket,i)=>({ad:etiket,metin:RS02A_OKUMA[ad][i],ciz:S=>ciz(S,i)}))});
+  }
+  VIZ.rs02a_ilk = el=>algoritma(el,'ilk','Yanıtsız erişkinde ilk karar',
+    ['Tek tanık','İki tanık','Nabız yok','Nabız var'],(S,i)=>i<2
+      ? karar(S,'İkinci tanık¹ var mı?', [ ['Biri bası uygular,','diğeri soluk verir'],['Göğüs basısını','sürdür']],i===1?0:1,false)
+        + S.t(S.w/2,224,'¹ Maskeyle soluk verebilen kurtarıcı.',{a:'middle'})
+      : karar(S,'Nabız var mı?', [ ['Solunumu izle,','apnede destekle'],['İlk soluktan önce','basıya başla']],i===3?0:1,false)
+        + S.t(S.w/2,224,'Sağlık çalışanı · karotis kontrolü < 10 sn',{a:'middle'}),246);
+  VIZ.rs02a_ritim = el=>algoritma(el,'ritim','Ritim kontrolü ve KPR döngüsü',
+    ['VF / nabızsız VT','NEA / asistoli'],(S,i)=>karar(S,'Şoklanabilir mi?', [ ['Bir şok ver','KPR’ye dön'],['KPR’ye başla','Erken adrenalin']],i,true),253);
+
+  function mekanizma(el,ad,baslik,secimler,ciz,yukseklik=256) {
+    return SEKIL.sahne(el,{baslik,vb:[540,yukseklik],vbDar:[360,yukseklik],hareket:true,
+      secenek:{id:'bulgu',ad:baslik,liste:secimler.map((ad,i)=>({ad,d:String(i)}))},
+      ciz:(S,t,p)=>grup(`translate(${(S.w-360)/2} 0)`,ciz(S,t,+p.bulgu)),
+      metin:p=>RS02A_OKUMA[ad][+p.bulgu]});
   }
 
-  VIZ.rs02a_ilk = el => karar(el, 'ilk', 'İlk değerlendirmede görev ve eylem','Kurtarıcı ve bulgu', [
-    ['Tek tanık','Yanıtsız kişi','Yardım çağır','Göğüs basısına başla'],
-    ['İki tanık','İkinci kurtarıcı hazır','Bası ve soluğu paylaş','Ağızdan maskeye soluk'],
-    ['Sağlıkçı · nabız yok','Nabız kontrolü < 10 sn','Nabız saptanmadı','İlk soluktan önce bası'],
-    ['Sağlıkçı · nabız var','Nabız yeterli','Etkili solunum var mı?','Apnede solunum desteği']
-  ]);
-  VIZ.rs02a_ritim = el => karar(el, 'ritim','Ritme göre bir sonraki döngü','Ritmi seçin', [
-    ['VF / nabızsız VT','Şoklanabilir ritim','Bir şok → 2 dakika KPR','Ritmi yeniden değerlendir'],
-    ['NEA / asistoli','Şoklanamayan ritim',['2 dakika KPR','Erken adrenalin'],'Ritmi yeniden değerlendir']
-  ]);
-  VIZ.rs02a_solunum = el => karar(el, 'solunum','Soluk denemesini yorumlama','Bulguyu seçin', [
-    ['Agonal soluma','Hava yolu açıldı','Agonal soluk ≠ etkili solunum','Ventilasyonu destekle'],
-    ['Göğüs kalkmıyor','İlk soluk iletilemedi','Konum · maske teması · engel',['Açıklığı ve soluğu','tekrar denetle']],
-    ['Tüp yerleştirildi','İleri hava yolu','Kapnografi ile yeri doğrula','Göğsün kalkıp inmesini izle']
-  ]);
-  VIZ.rs02a_jet = el => karar(el, 'jet','Jet ventilasyonunda kaynaktan hastaya','Sistemi seçin', [
-    ['Jet düzeni','Yüksek basınçlı oksijen','Regülatör · düşük kompliyans','Sabit kateter → trakea'],
-    ['Halka devresi','Halka devresi ve balon','Yüksek kompliyans',['Dar kateterde','yetersiz ventilasyon']],
-    ['Kateter yerinden çıktı','Jet basıncı → yer değiştirme','Kateter ucu cilt altında','Subkutan amfizem riski']
-  ]);
-  VIZ.rs02a_izlem = el => karar(el, 'izlem','Perfüzyon işaretlerinin yorumu','Monitördeki bulgu', [
-    ['Düşük CO₂','Entübe · KPR > 20 dk',['Ekspirasyon sonu CO₂','< 10 mmHg'],'ROSC olasılığı azalır'],
-    ['CO₂ yükselişi','Ekspirasyon sonu CO₂ artışı','Geçici mi, kalıcı mı?','Ani, kalıcı artış → ROSC lehine'],
-    ['Arter basıncı','Gevşeme fazı','Diyastolik basınç > 20 mmHg','Yeterli bası lehine'],
-    ['Venöz satürasyon','Juguler ven örneği','ScvO₂ < %30',['Bası ve ilaç desteğini','gözden geçir']]
-  ]);
+  function akciger(S,ayna,genislik) {
+    const govde=yol(S,'M164 78 C157 56 146 51 134 64 C108 85 95 129 94 174 Q95 190 112 185 Q135 174 156 179 C169 173 169 144 165 132 Q157 118 164 100 Z','basic','basic-soft');
+    const brons=yol(S,'M181 83 Q164 97 147 115 Q135 126 116 132 M148 114 Q143 143 124 163 M140 130 L153 148 M135 125 L128 104','basic','none',3);
+    return grup(ayna?'translate(360 0) scale(-1 1)':'translate(0 0)',
+      grup(`translate(180 76) scale(${genislik} ${genislik}) translate(-180 -76)`,govde+brons+
+        yol(S,ayna?'M162 122 Q142 142 102 163':'M162 122 Q138 138 97 158 M160 124 Q138 121 105 116','basic','none',0.8)));
+  }
+  VIZ.rs02a_solunum = el=>mekanizma(el,'solunum','Hava yolu ve göğüs hareketi',
+    ['Agonal soluk','Göğüs kalkmıyor','Tüple ventilasyon'],(S,t,i)=>{
+      const faz=(1-Math.cos(t*2))/2, gen=1+faz*[0.015,0,0.12][i];
+      let s=yol(S,'M175 27 Q163 41 141 45 C99 48 86 90 79 132 Q71 179 80 199 M185 27 Q197 41 219 45 C261 48 274 90 281 132 Q289 179 280 199','muted','none',1.5);
+      s+=akciger(S,false,gen)+akciger(S,true,gen);
+      s+=yol(S,`M82 198 Q124 ${158+faz*(i===2?15:1)} 165 185 Q179 192 195 185 Q237 ${158+faz*(i===2?15:1)} 278 198`,'clin','none',2);
+      s+=yol(S,'M174 35 V76 Q172 86 158 95 L163 103 L180 91 L197 103 L202 95 Q187 86 186 76 V35','basic','basic-soft');
+      for(let y=41;y<78;y+=7) s+=yol(S,`M175 ${y} Q180 ${y+3} 185 ${y}`,'basic');
+      if(i===1) s+=yol(S,'M172 39 Q177 29 187 37 L185 44 Q176 50 172 39Z','warn','warn-soft');
+      if(i===2) s+=yol(S,'M160 15 Q180 14 180 38 V68','clin','none',6);
+      if(i===2) for(const x of [124,236]) s+=S.akis([ [180,55],[180,81],[(180+x)/2,110],[x,149] ],t,{ters:Math.sin(t*2)<0,renk:'accent',n:3,r:3});
+      s+=S.t(180,218,['Agonal soluk · etkisiz çaba','Soluk iletilemiyor','Akciğerler genişler ve geri döner'][i],orta);
+      return s;
+    },237);
 
-  VIZ.rs02a_pompa = el => SEKIL.adim(el, {
-    baslik:'Bası ve gevşemede akım yönü', vb:[520,184], vbDar:[330,184], oto:false,
-    adimlar:['Bası','Gevşeme','Uzayan KPR'].map((ad,i) => ({
-      ad, metin:RS02A_OKUMA.pompa[i],
-      ciz(S) {
-        const yari = (S.w-32)/2;
-        const gevse = i === 1;
-        const dolgu = aktif => aktif ? 'accent-soft' : 'paper';
-        const ust = S.kutu(16,10,yari,38,{yazi:'Bası · %50',dolgu:dolgu(!gevse)}) +
-          S.kutu(16+yari,10,yari,38,{yazi:'Gevşeme · %50',dolgu:dolgu(gevse)});
-        const x = S.w / 2;
-        const yer = gevse ? 'Venöz kan' : (i === 0 ? 'Kalbin sıkışması' : 'Göğüs içi basınç artışı');
-        return ust + S.t(x,85,yer,{a:'middle',c:'b'}) +
-          S.ok([ [x,95],[x,125] ],{renk:gevse?'clin':'basic',w:4}) +
-          kutu(S,130,gevse?'Göğse ve kalbe dönüş':'İleri kan akımı',gevse?'clin-soft':'basic-soft');
+  function kaynak(S,halka,t) {
+    if(halka) {
+      const esneme=(1+Math.sin(t*2))/2;
+      let s=yol(S,`M27 104 C${12-8*esneme} 114 ${14-8*esneme} 152 28 170 Q39 182 47 167 C${55+8*esneme} 145 ${55+8*esneme} 112 42 104 L41 94 H28 Z`,'clin','clin-soft');
+      s+=yol(S,'M35 99 V78 H70 Q89 78 99 94 T124 107','muted','none',12);
+      for(let x=43;x<73;x+=5) s+=yol(S,`M${x} 72 v12`,'paper');
+      return s;
+    }
+    let s=yol(S,'M24 87 Q22 74 33 69 V60 H44 V69 Q56 74 54 87 V163 Q54 171 46 171 H31 Q24 171 24 163 Z','basic','basic-soft');
+    s+=yol(S,'M30 59 H47 M39 59 V50 H54 V62 H78','muted','none',5);
+    s+=S.daire(77,49,15,{renk:'basic',dolgu:'paper'});
+    s+=yol(S,'M67 49 Q76 33 87 47 M77 50 L81 41','basic');
+    s+=yol(S,'M77 63 V90 L94 102 H124','muted','none',6);
+    s+=yol(S,'M88 95 L97 87 L113 101 H125 V112 H107 L100 123 L95 119 L99 109 Z','clin','clin-soft');
+    return s;
+  }
+  VIZ.rs02a_jet = el=>mekanizma(el,'jet','Devre ve kateter ucunda gaz akımı',
+    ['Jet devresi','Halka devresi','Kateter çıkmış'],(S,t,i)=>{
+      const disarida=i===2;
+      let s=kaynak(S,i===1,t);
+      s+=yol(S,'M312 33 Q292 48 275 62 Q253 79 250 109 L248 164 Q247 179 240 189 H315 V33 Z','muted','clin-soft');
+      s+=yol(S,'M283 79 Q272 96 273 118 L273 185 H300 L300 100 Q300 81 307 64','basic','paper');
+      for(let y=119;y<183;y+=13) s+=yol(S,`M271 ${y} l5 2 M298 ${y} l4 -1`,'basic','none',4);
+      s+=yol(S,'M124 107 C145 107 134 146 160 146 C190 146 185 94 208 102 L223 109','basic','none',8);
+      s+=yol(S,'M124 107 C145 107 134 146 160 146 C190 146 185 94 208 102 L223 109','paper','none',4);
+      const fin=disarida?[265,131]:[286,145];
+      s+=yol(S,`M220 106 L240 112 L${fin[0]} ${fin[1]} l-2 4 -${fin[0]-239} -${fin[1]-116} -21 -5 Z`,'clin','clin-soft');
+      if(i!==1) {
+        s+=S.akis([ [128,108],[139,122],[145,140],[159,146],[174,139],[188,113],[199,102],[209,103],[223,109],[240,115],fin ],t,{renk:'accent',n:7,r:3});
+        if(disarida) {
+          for(const [dx,dy] of [ [-9,13],[4,18],[-6,24] ]) s+=S.daire(fin[0]+dx,fin[1]+dy,3+(1+Math.sin(t*3+dx)),{renk:'accent',dolgu:'paper'});
+        } else s+=S.akis([fin,[288,162],[287,183]],t,{renk:'accent',n:3,r:3});
+      } else {
+        s+=S.akis([ [50,78],[71,79],[86,84],[101,96],[121,106] ],t,{renk:'clin',n:3,r:3});
       }
-    }))
+      s+=S.t(80,207,i===1?'Balon ve körüklü hat':'O₂ ve regülatör',orta);
+      s+=S.t(268,207,disarida?'Uç cilt altında':'Trakea lümeni',orta);
+      return s;
+    },227);
+
+  VIZ.rs02a_pompa = el=>mekanizma(el,'pompa','Toraks kesitinde ileri akım ve venöz dönüş',
+    ['Bası · %50','Gevşeme · %50','Uzayan KPR'],(S,t,i)=>{
+      const dolus=i===1, ilerleme=(t%3)/3;
+      const basinc=dolus?1-ilerleme:ilerleme;
+      const ust=57+basinc*18;
+      let s=yol(S,`M35 173 Q48 121 78 95 Q115 ${ust} 164 ${ust} C226 ${ust} 285 99 313 157 L310 187 Q249 202 177 195 Q92 200 35 184 Z`,'muted','basic-soft');
+      // Ön duvarda sternum, arkada omur gövdesi. Kalp ikisinin arasında.
+      s+=yol(S,`M135 ${ust+4} Q163 ${ust-3} 189 ${ust+5} L185 ${ust+14} Q161 ${ust+8} 137 ${ust+14} Z`,'muted','paper');
+      s+=yol(S,'M142 181 Q145 168 157 167 H183 Q196 171 197 184 L190 192 H149 Z','muted','paper');
+      s+=yol(S,'M68 164 Q100 144 140 148 L151 154 L144 159 Q98 155 70 175 Z','basic','basic-soft');
+      s+=yol(S,'M172 114 C171 86 198 77 211 98 Q219 114 244 108 L246 116 Q215 127 202 105 Q191 89 184 117 Z','clin','clin-soft');
+      const heart=yol(S,'M137 127 C129 115 141 102 155 106 Q164 106 168 115 C181 100 195 110 198 125 C202 143 188 163 178 171 Q149 165 137 145 Z','clin','clin-soft')
+        +yol(S,'M144 120 Q157 112 162 125 Q163 140 177 159 M176 119 Q185 113 190 124 Q192 142 181 151','clin');
+      s+=grup(`translate(0 ${168*(basinc*.21)}) scale(1 ${1-basinc*.21})`,heart);
+      s+=S.t(25,33,'Sternum',{c:'k'});
+      s+=yol(S,`M69 35 L122 42 L145 ${ust+8}`,'muted','none',1);
+      if(dolus) s+=S.akis([ [70,169],[99,157],[121,153],[144,153],[154,142] ],t,{renk:'basic',n:4,r:4});
+      else {
+        s+=S.akis([ [177,122],[178,102],[186,93],[196,92],[205,103],[214,112],[241,113] ],t,{renk:'clin',n:4,r:3.5});
+        for(const x of (i===2?[109,162,218]:[162])) s+=S.ok([ [x,27],[x,ust-4] ],{renk:'accent',w:3});
+      }
+      s+=S.t(180,224,['Sternum iner · kan ileri gider','Göğüs geri açılır · venöz dönüş','Göğüs içi basınç ileri akıma katkı verir'][i],orta);
+      return s;
+    },247);
+
+  // K7 yalnız değişimin biçimini tarif eder. Düşey ölçek göreli, zaman nitelikseldir.
+  VIZ.rs02a_izlem = el=>SEKIL.grafik(el,{
+    baslik:'Ekspirasyon sonu CO₂ değişiminin süresi',vb:[540,242],vbDar:[360,242],
+    secenek:{id:'seyir',ad:'CO₂ seyri',liste:[{d:'gecici',ad:'Geçici yükseliş'},{d:'kalici',ad:'Kalıcı yükseliş'}]},
+    x:{min:0,max:12,ad:'Zaman'},y:{min:0,max:1,ad:'CO₂ (göreli düzey)'},
+    ek(S,p,X,Y) {
+      const noktalar=[];
+      let tepeler='';
+      for(let n=0;n<12;n++) {
+        const tepe=n<3?0.28:p.seyir==='kalici'?0.82:0.28+0.54*Math.max(0,1-(n-3)/4);
+        for(const [z,h] of [ [0,0],[.15,.02],[.26,.71],[.40,.91],[.73,1],[.83,.08],[.90,0] ]) {
+          noktalar.push([X(n+z),Y(.04+h*tepe)]);
+        }
+        tepeler+=S.daire(X(n+.73),Y(.04+tepe),2.4,{renk:'clin',dolgu:'clin'});
+      }
+      return S.cizgi(noktalar,{renk:'clin',w:2.3})+tepeler;
+    },
+    okuma:p=>(p.seyir==='gecici'?'Bikarbonat sonrası yükseliş geçici olabilir.':'Ani ve kalıcı yükseliş spontan dolaşımın dönüşünü düşündürür.')+' Noktalar soluk sonunu gösterir. Eğri şematiktir. [[K7 s. 2392]]'
   });
 
   function resim(el, ad, baslik, dosya, boy, giris, noktalar) {
@@ -76,7 +167,7 @@
     ]);
   VIZ.rs02a_maske = el => resim(el,'maske','Balon ve yüz maskesi','img/resus/02a-maske.webp',512,
     'Hava yolu açık olduğu hâlde solunum yetersizse balon-maske ile ventilasyon desteklenir. [[K7 s. 2384]]', [
-      [325,185,'Sıkılan balon'],[869,414,'Yüz maskesi']
+      [325,185,'Sıkılabilir balon'],[869,414,'Yüz maskesi']
     ]);
   VIZ.rs02a_boyun = el => resim(el,'boyun','Ön boyunda orta hat','img/resus/02a-boyun.webp',1121,
     'Krikotiroid membranın orta hattı kateterin trakeaya giriş yeridir. [[K7 s. 2385]]', [

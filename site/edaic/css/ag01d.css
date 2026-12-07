@@ -21,3 +21,6 @@
 [id^="ag01d-"] .sk-ust .seg { flex-wrap: wrap; }
 
 [id="ag01d-yuz"] .sk-cz-p text { font-size: 40px !important; }
+
+#ag01d-kanser .tbl { width: 100%; }
+#ag01d-kanser .tbl caption { text-align: start; font-weight: 650; padding-bottom: .5rem; }

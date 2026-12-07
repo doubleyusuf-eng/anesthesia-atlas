@@ -87,7 +87,7 @@ const AG01E_RESIM = {
     resim: 'img/agri/01e-pompa.webp', boy: 683, giris: 'Kesitte sırt üstte, ön karın duvarı alttadır. Pompa ile kateter ucunu birleştiren yolu izleyin. [[K7 s. 2039–2040]]',
     noktalar: [
       { x: 132, y: 555, ad: 'İmplante pompa', metin: 'İlaç rezervuarı anterolateral karın duvarındaki pompadadır ve cilt üzerinden belirli aralıklarla doldurulur. [[K7 s. 2039–2040]]' },
-      { x: 54, y: 283, ad: 'Yan duvar tüneli', metin: 'İnce kateter kostal kenarın altından yan duvarı dolaşır ve karın duvarındaki pompayı intratekal aralığa bağlar. [[K7 s. 2039–2040]]' },
+      { x: 43, y: 283, ad: 'Yan duvar tüneli', metin: 'İnce kateter kostal kenarın altından yan duvarı dolaşır ve karın duvarındaki pompayı intratekal aralığa bağlar. [[K7 s. 2039–2040]]' },
       { x: 514, y: 153, ad: 'Posterior intratekal uç', metin: 'Posterior girişten ilerletilen kateterin ucu intratekal aralıkta kalır, burada oluşan granülom ilaç sunumunun etkinliğini azaltabilir. [[K7 s. 2039]]' },
     ],
   },
@@ -104,8 +104,10 @@ const AG01E_RESIM = {
 };
 
 function ag01eSekil(id, baslik) {
-  const okuma = AG01E_RESIM[id] ? AG01E_RESIM[id].noktalar.map(n => '<p><b>'+n.ad+'.</b> '+n.metin+'</p>').join('') : (AG01E_SEMA[id] || []).map(d => '<p><b>' + d[0] + '.</b> ' + d[3] + '</p>').join('');
-  return '<div class="viz ag01e-sekil"><div class="viz-head"><h3>' + baslik + '</h3></div><div data-viz="ag01e_' + id + '">' + okuma + '</div><p class="viz-cap" aria-live="polite"></p></div>';
+  const dallar = AG01E_SEMA[id];
+  const liste = dallar && id !== 'plato' ? '<ul class="ag01e-liste">' + dallar.map(d => '<li><b>' + d[0] + '.</b> ' + d[3] + '</li>').join('') + '</ul>' : '';
+  const okuma = AG01E_RESIM[id] ? AG01E_RESIM[id].noktalar.map(n => '<p><b>'+n.ad+'.</b> '+n.metin+'</p>').join('') : id === 'plato' ? dallar.map(d => '<p>' + d[3] + '</p>').join('') : '';
+  return liste + '<div class="viz ag01e-sekil"><div class="viz-head"><h3>' + baslik + '</h3></div><div data-viz="ag01e_' + id + '">' + okuma + '</div><p class="viz-cap" aria-live="polite"></p></div>';
 }
 
 SAYFALAR['dersler/agri/01e'] = {
@@ -116,7 +118,7 @@ SAYFALAR['dersler/agri/01e'] = {
 <section class="wrap blk ders-sec" id="ag01e-nonopioid">
 <h2>Parasetamol ve NSAİİ seçerken hangi risk öne çıkar?</h2>
 <p>Oral nonopioid analjezikler arasında salisilatlar, parasetamol ve nonsteroid antiinflamatuvar ilaçlar (NSAİİ) yer alır. [[K7 s. 2030]] Prostaglandinler nosiseptif girdiye duyarlılığı artırır ve ağrı sinyalini güçlendirir. [[K7 s. 2030]]</p>
-${ag01eSekil('cox','İlaç hedefini seçin ve klinik sonucu izleyin')}
+${ag01eSekil('cox','COX-1 ve trombositlerin bir araya gelmesi')}
 <p>NSAİİ’lerin siklooksijenazı (COX) baskılaması analjezik, antipiretik ve antiinflamatuvar etkilerini açıklar. [[K7 s. 2030]] Hem periferik hem santral etkileri olması muhtemeldir, özellikle ortopedik ve jinekolojik cerrahi sonrası ağrı iyi yanıt verebilir. [[K7 s. 2030–2031]] <a href="#/dersler/farmakoloji/10c">COX ve parasetamol farmakolojisi</a></p>
 <ul class="ag01e-liste">
 <li><b>Parasetamol ve karaciğer.</b> Yan etkileri azdır ancak yüksek doz hepatotoksiktir. [[K7 s. 2030]] Kitabın erişkin için verdiği günlük üst sınır 3000 mg’dır, önceki sınır 4000 mg/gün olarak belirtilir. [[K7 s. 2030]] İzoniazid, zidovudin, barbitüratlar ve alkol toksisiteyi artırabilir. [[K7 s. 2030]]</li>
@@ -128,7 +130,7 @@ ${ag01eSekil('cox','İlaç hedefini seçin ve klinik sonucu izleyin')}
 <section class="wrap blk ders-sec" id="ag01e-noropati">
 <h2>Nöropatik ağrıda adjuvan seçimi</h2>
 <p>Antidepresanlar özellikle nöropatik ağrıda yararlıdır ve analjezi için gereken doz depresyon tedavisindekinden düşüktür. [[K7 s. 2031]]</p>
-${ag01eSekil('sinir','Klinik bulgudan ilaç grubuna')}
+${ag01eSekil('sinir','Sinapsta geri alım nasıl değişir?')}
 <h3>Antidepresanlar</h3>
 <p>Eski trisiklikler analjezide seçici serotonin geri alım inhibitörlerinden (SSRI) daha etkili görünür. [[K7 s. 2032]] Serotonin ve noradrenalin geri alım inhibitörleri (SNRI) analjezi ile yan etkiler arasında en uygun dengeyi sağlayabilir. [[K7 s. 2032]] Antidepresanlar opioid etkisini güçlendirir ve sıklıkla uyku düzenini iyileştirir. [[K7 s. 2032]] <a href="#/dersler/farmakoloji/18b">Antidepresanların farmakolojisi</a></p>
 <p>Kitap, grup genelinde belirgin hepatik ilk geçiş ve yüksek protein bağlanması tarif eder. [[K7 s. 2032]] Çoğu lipofiliktir, dağılım hacmi geniştir ve eliminasyon yarı ömrü 1–4 gündür, birçoğunun aktif metaboliti vardır. [[K7 s. 2032]]</p>
@@ -149,13 +151,13 @@ ${ag01eSekil('sinir','Klinik bulgudan ilaç grubuna')}
 <section class="wrap blk ders-sec" id="ag01e-spazm">
 <h2>Kas spazmı, spastisite ve fokal distoni</h2>
 <p>Antispazmodikler kas-iskelet sistemi zorlanmalarında ve spazm veya kontraktüre eşlik eden ağrıda yararlı olabilir. [[K7 s. 2033]]</p>
-${ag01eSekil('kas','Kas etkinliğini hangi düzeyde değiştiririz?')}
+${ag01eSekil('kas','Motor sinir ucunda botulinum toksininin etkisi')}
 <p class="note"><b>Baklofen kesilirse.</b> İntratekal tedavinin aniden kesilmesi ateş, bilinç değişikliği, belirgin spastisite veya rijidite, rabdomiyoliz ve ölümle ilişkilendirilmiştir. [[K7 s. 2033]]</p>
 <p>Onabotulinumtoksin A’nın ağrı sendromlarında enjeksiyonla kullanımı artmıştır ve ABD’de kronik migrenin önlenmesi için FDA onayı vardır. [[K7 s. 2042]] Analjeziyi açıklamak için lokal kan akımında düzelme, spazmın çözülmesi ve sinir lifleri üzerindeki kas basısının kalkması önerilmiştir. [[K7 s. 2042]]</p></section>
 <section class="wrap blk ders-sec" id="ag01e-steroid">
 <h2>Kortikosteroidlerde etki profili ve enjeksiyon riski</h2>
 <p>Glukokortikoidler ağrı tedavisinde antiinflamatuvar ve olası analjezik etkileri için kullanılır. [[K7 s. 2033]] Uygulama topikal veya oral olabileceği gibi intravenöz, subkutan, bursa içi, eklem içi veya epidural de olabilir. [[K7 s. 2033]]</p>
-${ag01eSekil('steroid','Hormon etkisini enjeksiyon riskinden ayırın')}
+${ag01eSekil('steroid','Süspansiyon partikülü arter dalına ulaşırsa')}
 <p>Yüksek doz veya uzun kullanımda enfeksiyona yatkınlık, peptik ülser, osteoporoz, femur başında aseptik nekroz, proksimal miyopati, katarakt ve nadiren psikoz gelişebilir. [[K7 s. 2034]]</p>
 <h3>Yedi preparatın karşılaştırması</h3>
 <p>Her kartta önce uygulama yolları, ardından göreli glukokortikoid ve mineralokortikoid etkinlik, eşdeğer doz ve yarı ömür yer alır. [[K7 s. 2034]]</p>
@@ -172,7 +174,7 @@ ${ag01eSekil('steroid','Hormon etkisini enjeksiyon riskinden ayırın')}
 <section class="wrap blk ders-sec" id="ag01e-lokal">
 <h2>Nöropatik ağrıda lokal anestezik ve klonidin</h2>
 <p>Sistemik lokal anestezik uygulanırken analjezik yanıtla birlikte erken toksisite belirtileri de izlenir. [[K7 s. 2035]]</p>
-${ag01eSekil('infuzyon','İnfüzyonda bulguya göre karar')}
+${ag01eSekil('infuzyon','Toksisite bulgusunda infüzyon akışı')}
 <ul class="ag01e-liste">
 <li><b>İntravenöz seçenekler.</b> Kitap lidokain için 5–30 dakikada toplam 1–5 mg/kg, prokain için 1–2 saatte toplam 200–400 mg bildirir. [[K7 s. 2035]]</li>
 <li><b>İnfüzyon boyunca.</b> Yetkin personel EKG’yi, kan basıncını, solunumu, nabız oksimetresini ve mental durumu izlemeli, tam resüsitasyon donanımı hemen erişilebilir olmalıdır. [[K7 s. 2035]] <a href="#/dersler/farmakoloji/11a">Lokal anestezik toksisitesi</a></li>
@@ -186,7 +188,7 @@ ${ag01eSekil('infuzyon','İnfüzyonda bulguya göre karar')}
 <section class="wrap blk ders-sec" id="ag01e-oral">
 <h2>Oral opioidler: sürekli ağrı ve atak ağrısı</h2>
 <p>Kanser ağrısında idame tedavisini düzenlerken günlük toplam gereksinim ile gün içindeki geçici ağrı atakları ayrı değerlendirilir. [[K7 s. 2036–2037]]</p>
-${ag01eSekil('morfin','Günlük gereksinimden idame ve kurtarma tedavisine')}
+${ag01eSekil('morfin','Oral morfin idamesinde atak ağrısı')}
 <p>Sık reçete edilen oral opioidler kodein, oksikodon ve hidrokodondur. [[K7 s. 2036]] İyi emilseler de hepatik ilk geçiş sistemik dolaşıma ulaşan miktarı sınırlar. [[K7 s. 2036]] Karaciğerde biyotransformasyon ve konjugasyonu böbrekten atılım izler, kodein karaciğerde morfine dönüşür. [[K7 s. 2036]] <a href="#/dersler/farmakoloji/10a">Opioid reseptörleri ve morfin</a> · <a href="#/dersler/farmakoloji/10b">Diğer opioidler ve antagonistler</a></p>
 <ul class="ag01e-liste">
 <li><b>Tramadol.</b> Bu sentetik oral opioid nöronal noradrenalin ve serotonin geri alımını da baskılar. [[K7 s. 2036]] Analjezisi kodein–parasetamol kombinasyonuna benzer görünür, solunum depresyonu belirgin olarak daha azdır ve mide boşalmasına etkisi küçüktür. [[K7 s. 2036]] Serotonin sendromu riski nedeniyle SSRI, SNRI veya MAOİ kullananlarda kitap tramadolü kontrendike sayar. [[K7 s. 2036]]</li>
@@ -214,7 +216,7 @@ ${ag01eSekil('pompa','İmplante sistem: karın duvarından posterior intratekal 
 <li><b>Etkinlik ve konum.</b> Önce geçici kateterle analjezi sınanır, ardından kalıcı kateterin doğru konumu kontrastlı floroskopiyle doğrulanır. [[K7 s. 2038]] Tam implante intratekal sistemin pompası dışarıdan programlanabilir ve rezervuarı düzenli aralıklarla perkütan doldurulur. [[K7 s. 2038–2039]]</li>
 <li><b>Güzergâh.</b> Sağ lateral dekübit pozisyonu hem intratekal aralığa hem ön karın duvarına erişim sağlar. [[K7 s. 2039]] Posterior insizyondan iğne intratekal aralığa ilerletilir, kateter iğneden geçirilerek posterior intratekal aralığa yerleştirilir. [[K7 s. 2039]] Proksimal uç sabitlenir, distal uç kostal kenarın altından yan duvar çevresinde tünellenerek anterolateral karın duvarındaki pompaya götürülür. [[K7 s. 2039–2040]]</li>
 </ul>
-${ag01eSekil('yolsec','Klinik durum değiştiğinde hangi soruyu sorarsınız?')}
+${ag01eSekil('yolsec','Spinal tedavide beklenen süre ve sistem seçimi')}
 <h3>Etki azalırsa veya komplikasyon gelişirse</h3>
 <ul class="ag01e-liste">
 <li><b>Tolerans ve granülom.</b> En sık sorun intratekal opioide toleranstır, genellikle yavaş gelişir ancak seyri her zaman yavaş değildir. [[K7 s. 2040]] Kateter ucundaki inflamatuvar kitle de etkinliği azaltabilir. [[K7 s. 2039]]</li>
@@ -233,7 +235,7 @@ ${ag01eSekil('bant','Rezervuarlı bantta ilacın deriye geçtiği katmanlar')}
 <li><b>Plato.</b> Kandaki fentanil 12–40 saatte platoya ulaşır. [[K7 s. 2041]] Ortalama konsantrasyonlar 50 µg/saat için 1 ng/mL, 75 µg/saat için 1,5 ng/mL ve 100 µg/saat için 2 ng/mL’dir. [[K7 s. 2041]] Hastalar arası değişkenlik nedeniyle kitap gerçekleşen sunum hızını 50–200 µg/saat aralığında bildirir. [[K7 s. 2041]]</li>
 <li><b>Değişen gereksinim.</b> Başlıca dezavantajlar ilaç sunumunun yavaş başlaması ve değişen opioid gereksinimine göre dozun hızla değiştirilememesidir. [[K7 s. 2041]] Bantların amaç dışı kullanıma yönlendirilmesi çok sayıda kazara ölümle ilişkilendirilmiştir. [[K7 s. 2041]]</li>
 </ul>
-${ag01eSekil('plato','Bant hızını seçin: hangi ortalama plazma düzeyi bildirilmiş?')}
+${ag01eSekil('plato','Bant hızı ve ortalama plato konsantrasyonu')}
 <h3>Kanser dışı kronik ağrıda yarar ve risk</h3>
 <p>Fiziksel bağımlılık, bağımlılık bozukluğu, aşırı doz, endokrin değişiklikler, bağışıklık işlevinde bozulma, hiperaljezi ve yaşamı tehdit edebilen solunum depresyonu opioidlerin önemli riskleridir. [[K7 s. 2041]] Kanser dışı kronik ağrıda riskler beklenen veya elde edilen yararı aşabilir, bu nedenle tedavinin etkinliği ve uygunluğu sorgulanmaktadır. [[K7 s. 2041]] Kitap, ABD Hastalık Kontrol ve Önleme Merkezlerinin riskleri azaltmak amacıyla 2016’da yayımladığı kronik ağrıda opioid reçeteleme rehberini anmaktadır. [[K7 s. 2041]]</p>
 </section>

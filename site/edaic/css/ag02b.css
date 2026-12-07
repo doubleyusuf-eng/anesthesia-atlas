@@ -4,3 +4,6 @@
 [data-viz="ag02b_yorunge"] svg:has(.ag02b-paneller) > :not(.ag02b-paneller) {
   display: none;
 }
+
+/* Süre aralığı tek bir nicel eksen kullanır. */
+[data-viz="ag02b_olum"] .sk-eksen { display: none; }

@@ -194,7 +194,10 @@ VERI.sorular = VERI.sorular || {};
     <li>Hastanın mekanik ventilasyon veya başka bir yaşam desteğini sonlandırma isteğine saygı gösterilir. Bu karar etik açıdan kabul edilebilir. Anestezist ventilasyon desteğinin sonlandırılması, ağrı ve kaygının yönetimi konusunda ekibe katkı sağlar. ${K8('83')}</li>
     <li>Ağrı veya nefes darlığı için opioid, ajitasyon veya kaygı için benzodiazepin içeren protokoller vardır. Ekstübasyondan hemen önce yeni nöromüsküler blok uygulanması sıkıntıyı görünmez kılabilir. Mevcut bloğun değerlendirilmesi bu yüzden ayrı bir karardır. ${K8('83, 85')}</li>
   </ul>
-  ${sekil('olum', 'Ekstübasyon öncesinde nöromüsküler blok', `Dalı seçerek mevcut bloğun ekstübasyon zamanlamasını nasıl etkilediğini izleyin. ${K8('85')}`)}
+  <ul>
+    <li>Mevcut nöromüsküler blok sürüyorsa, beklemek hastaya aşırı yük getirmediği sürece ekstübasyondan önce nöromüsküler işlevin geri dönmesi beklenir. ${K8('85')}</li>
+  </ul>
+  ${sekil('olum', 'Ekstübasyondan sonra ölüm ne zaman gerçekleşti?', `Çalışmaya, ekstübasyondan kısa süre sonra ölmesi beklenen yoğun bakım hastaları alındı. ${K8('84')}`)}
   <p>Protokol kullanılan çalışmalarda bakım verenlerin algıladığı ölüm kalitesinde belirgin bir iyileşme gösterilmemiştir. Pilot çalışmada ekstübasyon sırasında semptomlar genellikle kontrol altındaydı. Buna karşılık aile toplantılarının kaydı, aile ve personele duygusal veya manevi destek verilmesi iyileştirme alanlarıydı. Dolayısıyla yalnız ekstübasyon sırasında hastanın semptomlarının kontrol edilip edilmediğini kaydetmek, ailenin ve bakım ekibinin deneyimini değerlendirmek için yetersiz kalabilir. ${K8('83')}</p>
   <p>Kimin hastanın yanında bulunacağı, ailenin bir tören isteyip istemediği ve manevi danışman ya da din görevlisinin katılımı aileyle konuşulabilir. Bu ihtiyaçlar ekstübasyon sırasında dispnenin veya anksiyetenin giderilmesinden ayrı olarak ele alınır. ${K8('83')}</p>
   <h3>Ekstübasyondan ölüme kadar geçen süre</h3>

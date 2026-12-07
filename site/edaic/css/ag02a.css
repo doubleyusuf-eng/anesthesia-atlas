@@ -5,3 +5,9 @@
   color: var(--ink);
   font-size: .9rem;
 }
+
+/* Bilgi tercihleri ayrı dallardır. Dal seçimleri doğrudan üstteki düğmelerle yapılır. */
+[data-viz="ag02a_iletisim"] .sk-adimlar b,
+[data-viz="ag02a_iletisim"] .sk-alt {
+  display: none;
+}

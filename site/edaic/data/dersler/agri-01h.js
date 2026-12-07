@@ -121,7 +121,8 @@ SAYFALAR['dersler/agri/01h'] = {
 <li><b>İşlem sonu.</b> Fistül traktı ve ciltte renk değişikliğini önlemek için iğne çekilmeden önce lümende kalan steroid temizlenir. [[K7 s. 2072]] Daha yüksek dozlar veya daha sık tekrar adrenal baskılanma ve sistemik yan etki riskini artırır. [[K7 s. 2073]]</li>
 </ul>
 <h3>Hedefe ulaşma</h3>
-<div class="viz"><div class="viz-head"><h3>İğne nerede, solüsyon nereye gidiyor?</h3></div><div data-viz="ag01h_yayilim">${ag01hOkuma('yayilim')}</div><p class="viz-cap" aria-live="polite"></p></div>
+<ul><li><b>Kaudal yaklaşım</b> · ${AG01H_DALLAR.yayilim[2][4]}</li></ul>
+<div class="viz"><div class="viz-head"><h3>Foramende ve foramen dışında solüsyonun yayılımı</h3></div><div data-viz="ag01h_yayilim">${ag01hOkuma('yayilim')}</div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Ön-arka şemada hareketli noktalar solüsyonun izlediği yolu gösterir. [[K7 s. 2073–2075]]</p></div>
 <p>Enjeksiyon lezyon düzeyinde yapıldığında daha etkili olabilir. [[K7 s. 2072]] Çoğu uygulayıcı floroskopi kullanır ve yerleşimi radyoopak kontrast vererek doğrular. [[K7 s. 2073]]</p>
 <ul>
 <li><b>Transforaminal epidural enjeksiyon (TFESI).</b> Floroskopi altında iğne etkilenen kökün foramenine yöneltilir, steroid öncesi kontrastla epidural yayılım ve damar içine kaçış olmadığı kontrol edilir. [[K7 s. 2073]] Radiküler ağrıda standart interlaminar yaklaşımdan daha etkili olabilir, teknik olarak daha kolay parasagittal interlaminar yaklaşım ise benzer sonuç verebilir. [[K7 s. 2073]]</li>
@@ -133,7 +134,7 @@ SAYFALAR['dersler/agri/01h'] = {
 </section>
 <section class="wrap blk ders-sec" id="ag01h-termal"><h2>Isı ve soğukla sinir iletiminin kesilmesi</h2>
 <p class="intro">Radyofrekans ablasyonunda (RFA) özel iğnenin ucundaki aktif elektrottan geçen akım ısı üretir, kriyonörolizde ise doku ardışık olarak dondurulur ve çözülür. [[K7 s. 2075–2076]]</p>
-<div class="viz"><div class="viz-head"><h3>Yöntemi seçin, konum testinden lezyona ilerleyin</h3></div><div data-viz="ag01h_termal">${ag01hOkuma('termal')}</div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Aktif uç çevresinde doku nasıl değişir?</h3></div><div data-viz="ag01h_termal">${ag01hOkuma('termal')}</div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Lezyonun boyutu ve animasyonun hızı şematiktir. [[K7 s. 2076]]</p></div>
 <h3>Radyofrekans ablasyonu</h3>
 <ul>
 <li><b>Konumu doğrulama.</b> İğne floroskopiyle yerleştirilir, ablasyondan önce elektrot üzerinden empedans ölçülür ve elektriksel uyarıya yanıt aranır. [[K7 s. 2076]] Motor yanıt 2 Hz, duyusal yanıt 50 Hz ile sınanır. [[K7 s. 2076]]</li>
@@ -153,7 +154,8 @@ SAYFALAR['dersler/agri/01h'] = {
 </section>
 <section class="wrap blk ders-sec" id="ag01h-kimya"><h2>Kimyasal nöroliz için hastayı ve hedefi seçmek</h2>
 <p class="intro">Şiddetli ve dirençli kanser ağrısında olağan tedavi yetersiz kalırsa veya tolere edilemeyen yan etkiler yaratırsa nörolitik blok düşünülebilir. [[K7 s. 2077]] Kanser hastasında en sık yapılanlar çölyak pleksus, lomber sempatik zincir, hipogastrik pleksus ve ganglion impar bloklarıdır. [[K7 s. 2077]]</p>
-<div class="viz"><div class="viz-head"><h3>Ağrılı bölgeye göre olası hedefleri açın</h3></div><div data-viz="ag01h_noroliz">${ag01hOkuma('noroliz')}</div><p class="viz-cap" aria-live="polite"></p></div>
+<ul>${AG01H_DALLAR.noroliz.map(([ad, , , , metin]) => '<li><b>'+ad+'</b> · '+metin+'</li>').join('')}</ul>
+<div class="viz"><div class="viz-head"><h3>Subaraknoid alanda alkol ve gliserinli fenol</h3></div><div data-viz="ag01h_noroliz"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kesit şematiktir. Ok yerçekiminin yönünü gösterir. [[K7 s. 2078]]</p></div>
 <p>Refrakter benign nevraljide zaman zaman, periferik damar hastalığında ise nadiren kimyasal nörolize başvurulur. [[K7 s. 2077]] Alternatif analjezi yolları önceden tartılmalıdır çünkü motor ve duyusal işlev kaybı ciddi olabilir. [[K7 s. 2077]]</p>
 <p>Başlangıçta çok iyi yanıt alınsa bile hastaların çoğunda haftalar veya aylar içinde ilk ağrı dönebilir ya da yeni deaferantasyon veya santral ağrı gelişebilir. [[K7 s. 2077]]</p>
 <h3>Nasıl bir hasar oluşturulur?</h3>
@@ -213,6 +215,7 @@ SAYFALAR['dersler/agri/01h'] = {
 </ul>
 <div class="viz"><div class="viz-head"><h3>Posterior epidural alandaki uyarım elektrotları</h3></div><div data-viz="ag01h_scs">${ag01hResimOkuma('scs')}</div><p class="viz-cap" aria-live="polite"></p></div>
 <h3>Omurilik stimülasyonu (SCS)</h3>
+<ul>${AG01H_DENEME.slice(0,2).map(adim => '<li>'+adim.metin+'</li>').join('')}</ul>
 <div class="viz"><div class="viz-head"><h3>Denemeden implantasyona</h3></div><div data-viz="ag01h_deneme">${AG01H_DENEME.map(adim => '<p>'+adim.metin+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Dorsal kolon stimülasyonu adı, analjezinin bu kolonlardaki büyük Aβ liflerinin doğrudan uyarılmasına bağlandığı açıklamadan gelir. [[K7 s. 2081]] Denemede posterior epidural alana geçici elektrotlar yerleştirilip dış puls üretecine bağlanır ve yarar 5–7 gün izlenir. [[K7 s. 2081]]</p>
 <p>Kompleks rejyonal ağrı sendromunda (CRPS) hasta daha yoğun fizik tedaviyi tolere edebiliyorsa deneme uzatılabilir. [[K7 s. 2081–2082]] Olumlu yanıtta tümüyle implante edilen sisteme geçilir, bazı hastalarda etkinlik zamanla azalır. [[K7 s. 2082]]</p>
@@ -243,7 +246,8 @@ SAYFALAR['dersler/agri/01h'] = {
 </section>
 <section class="wrap blk ders-sec" id="ag01h-ekip"><h2>Multidisipliner tedavide hedef ve yöntem</h2>
 <p class="intro">Ağrıyla baş etme becerileri bireysel olarak veya grup içinde öğretilebilir, kronik ağrı rehabilitasyonunun her programında egzersiz yer almalıdır. [[K7 s. 2087–2088]]</p>
-<div class="viz"><div class="viz-head"><h3>Rehabilitasyon hedefini seçin</h3></div><div data-viz="ag01h_rehab">${ag01hOkuma('rehab')}</div><p class="viz-cap" aria-live="polite"></p></div>
+<ul>${AG01H_DALLAR.rehab.map(([ad, , , , metin]) => '<li><b>'+ad+'</b> · '+metin+'</li>').join('')}</ul>
+<div class="viz"><div class="viz-head"><h3>Sıcak ve soğuk uygulamada damar yanıtı</h3></div><div data-viz="ag01h_rehab"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Damar çapı ve akım hızı şematik gösterilmiştir. [[K7 s. 2088]]</p></div>
 <h3>Psikolojik girişimler</h3>
 <ul>
 <li><b>Bilişsel tedavi.</b> Hastanın ağrıya ilişkin tutumu ağrıyı algılayışını etkileyebilir, uyumu bozan tutumlar ıstırabı ve işlev kaybını artırır. [[K7 s. 2087]] Dikkati başka yöne çevirme ve imgeleme sık öğretilen baş etme becerileridir. [[K7 s. 2087]]</li>

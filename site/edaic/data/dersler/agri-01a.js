@@ -81,7 +81,8 @@ SAYFALAR['dersler/agri/01a'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste"><button type="button" data-scroll="ag01a-bakim">Başvuru</button><button type="button" data-scroll="ag01a-tanim">Ağrı deneyimi</button><button type="button" data-scroll="ag01a-akut">Akut ağrı</button><button type="button" data-scroll="ag01a-sure">Kronik ağrı</button><button type="button" data-scroll="ag01a-iletim">İletim</button><button type="button" data-scroll="ag01a-boynuz">Arka boynuz</button><button type="button" data-scroll="ag01a-cikis">Çıkan yollar</button><button type="button" data-scroll="ag01a-korteks">Korteks</button><button type="button" data-scroll="ag01a-klinik">Klinik örüntüler</button><button type="button" data-scroll="ag01a-p1">Part I</button><button type="button" data-scroll="ag01a-p2">Part II</button><button type="button" data-scroll="ag01a-ozet">Özet</button></nav>
 <section class="wrap blk ders-sec" id="ag01a-bakim"><h2>Ağrı nedeniyle başvuran hastada ilk ayrım</h2>
 <p class="intro">Ağrıyı tanımlamadan önce şu soruyu sorun: Altta yatan neden saptanıp tedavi edildiğinde ağrı da geriliyor mu?</p>
-<div class="viz"><div class="viz-head"><h3>Tanıdan sonraki olası seyir</h3></div><div data-viz="ag01a_basvuru">${AG01A_DALLAR.basvuru.map(d => '<p><b>' + d.ad + '.</b> ' + d.metin + '</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>
+<ul>${AG01A_DALLAR.basvuru.map(d => '<li><b>' + d.ad + '.</b> ' + d.metin + '</li>').join('')}</ul>
+<div class="viz"><div class="viz-head"><h3>Konservatif tedaviye yanıt var mı?</h3></div><div data-viz="ag01a_basvuru"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Ağrı tıbbı, perioperatif dönemin tamamında ve cerrahi dışı hastalıklarda, yatan ya da ayaktan izlenen hastaların bakımını kapsar. [[K7 s. 1967]] Akut ağrı hizmeti daha çok ameliyat sonrası veya akut tıbbi hastalığı olan kişilere hastanede ve günübirlik cerrahi merkezlerinde verilir. [[K7 s. 1967]] Kronik ağrı hastaları ise neredeyse her zaman poliklinikte görülür. [[K7 s. 1967–1968]]</p>
 <p>Kanser hastası hem kısa hem uzun süreli tedaviye, kimi zaman yatışa, kimi zaman ayaktan izleme ihtiyaç duyabilir. [[K7 s. 1968]] Bu örnek, akut ve kronik ağrı hizmetleri arasındaki sınırın uygulamada neden kesin olmadığını gösterir. [[K7 s. 1968]]</p>
 <h3>Bakımı kim planlar?</h3><p>En etkili yaklaşımlar çok disiplinlidir. [[K7 s. 1968]] Bir veya birkaç hekim ilk muayeneyi yapar, tanıyı koyar ve diğer sağlık çalışanlarıyla uygulanacak tedaviyi planlar. [[K7 s. 1968]] Fiziksel tıp ve rehabilitasyon, cerrahi, iç hastalıkları, onkoloji, psikiyatri ve nöroloji uzmanları bu değerlendirmeye katılabilir. [[K7 s. 1968]]</p>
@@ -89,7 +90,8 @@ SAYFALAR['dersler/agri/01a'] = {
 
 <section class="wrap blk ders-sec" id="ag01a-tanim"><h2>Ağrı deneyimi ile nosisepsiyon nasıl ayrılır?</h2>
 <p class="intro">Ağrı, gerçekleşmiş ya da olası doku hasarıyla ilişkili olan veya böyle bir deneyime benzeyen, hoş olmayan duyusal ve duygusal bir yaşantıdır. [[K7 s. 1968–1969]]</p>
-<div class="viz"><div class="viz-head"><h3>Aynı ağrıyı hangi soruyla sınıflıyorsunuz?</h3></div><div data-viz="ag01a_sinif">${AG01A_DALLAR.sinif.map(d => '<p><b>' + d.ad + '.</b> ' + d.metin + '</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>
+<ul>${AG01A_DALLAR.sinif.map(d => '<li><b>' + d.ad + '.</b> ' + d.metin + '</li>').join('')}</ul>
+<div class="viz"><div class="viz-head"><h3>Ağrıyı taşıyan iki lif</h3></div><div data-viz="ag01a_sinif"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>IASP tanımı, fizyolojik duyu bileşeniyle kişinin duygusal ve psikolojik deneyimini birlikte ele alır. [[K7 s. 1969]] Aynı uyaran karşısında insanlar farklı tepki verebilir ve aynı kişinin yanıtı da zaman içinde değişebilir. [[K7 s. 1969]] Yaş ve cinsiyet, algı, deneyim ve baş etme biçimleriyle ilişkilidir. [[K7 s. 1969]] Beyin aktivasyonu ve görüntüleme örüntülerinde cinsiyetle ilişkili bazı farklar yaşla azalır ve 40 yaşından sonra kaybolur. [[K7 s. 1969]]</p>
 <p><b>Nosisepsiyon</b> sözcüğündeki Latince <i>noci</i> zarar veya yaralanmayı anlatır ve terim travmatik ya da zararlı uyarana sinir sisteminin yanıtını belirtir. [[K7 s. 1969]] Ağrı, süren bir zararlı uyaran olmadan da hissedilebilir. [[K7 s. 1969]] Akut ağrıda nosisepsiyon ön plandayken kronik ağrı nosiseptif girdiye bağlı olabilir veya olmayabilir ve psikolojik ya da davranışsal etkenler önem kazanabilir. [[K7 s. 1969]]</p>
 <aside class="note plain"><b>Atlas notu.</b> Kitap her nosisepsiyonun ağrı oluşturduğunu söyler. [[K7 s. 1969]] Doğrusu, nosiseptif etkinlik bilinçli ağrı deneyimi olmadan da (ör. genel anestezide) ortaya çıkabilir; ağrı ve nosisepsiyon ayrı olgulardır.</aside>
@@ -134,7 +136,8 @@ SAYFALAR['dersler/agri/01a'] = {
 
 <section class="wrap blk ders-sec" id="ag01a-sure"><h2>Kronik ağrıda süre ve mekanizma</h2>
 <p class="intro">Akut hastalığın olağan seyri veya beklenen doku iyileşme süresi aşıldığında ağrı kronik kabul edilir ve bu süre tipik olarak 1–6 aydır. [[K7 s. 1973]]</p>
-<div class="viz"><div class="viz-head"><h3>Hastalığı seçerek baskın mekanizmayı bulun</h3></div><div data-viz="ag01a_kronik">${AG01A_DALLAR.kronik.map(d => '<p><b>' + d.ad + '.</b> ' + d.metin + '</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>
+<ul>${AG01A_DALLAR.kronik.map(d => '<li><b>' + d.ad + '.</b> ' + d.metin + '</li>').join('')}</ul>
+<div class="viz"><div class="viz-head"><h3>Ağrı sinyali nereden başlıyor?</h3></div><div data-viz="ag01a_kronik"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>Periferik, santral ve psikolojik mekanizmalar bir arada etkili olabilir. [[K7 s. 1965]] Psikolojik etkenler ve çevre sıklıkla önemli rol oynar. [[K7 s. 1973]] Ağrıya eşlik eden nöroendokrin stres yanıtı hafifleyebilir veya kaybolabilirken uyku ve duygudurum bozukluğu belirginleşebilir. [[K7 s. 1973]]</p>
 <ul><li><b>Periferik sinir, kök ve arka kök gangliyonu.</b> Diyabetik nöropati, kozalji, fantom ekstremite ağrısı ve postherpetik nevralji periferik nöral kökenli örneklerdir. [[K7 s. 1974]]</li>
 <li><b>Merkezi sinir sistemi.</b> İnme, omurilik yaralanması ve multipl skleroz ağrıya neden olabilir ve nöral hastalıklarda ağrı ağırlıkla nöropatiktir. [[K7 s. 1974]]</li>
@@ -177,7 +180,8 @@ SAYFALAR['dersler/agri/01a'] = {
 
 <section class="wrap blk ders-sec" id="ag01a-cikis"><h2>Çıkan yollar hangi bilgileri taşır?</h2>
 <p class="intro">Başlıca ağrı yolu olan spinotalamik traktus omuriliğin anterolateral beyaz cevherinde yükselir. [[K7 s. 1982]]</p>
-<div class="viz"><div class="viz-head"><h3>Yolu seçin, hedef ve işlevin birlikte nasıl değiştiğini görün</h3></div><div data-viz="ag01a_hedef">${AG01A_DALLAR.hedef.map(d => '<p><b>' + d.ad + '.</b> ' + d.metin + '</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>
+<ul>${AG01A_DALLAR.hedef.map(d => '<li><b>' + d.ad + '.</b> ' + d.metin + '</li>').join('')}</ul>
+<div class="viz"><div class="viz-head"><h3>Aynı spinal düzey iki çıkan yolda nerede temsil edilir?</h3></div><div data-viz="ag01a_hedef"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>İkinci sıra nöronların uzantıları talamus yanında retiküler formasyona, nükleus rafe magnusa ve periakuaduktal gri cevhere ulaşır. [[K7 s. 1982]] Kesitte spinotalamik sistemde sakral lifler daha dışta, lomber, torakal ve servikal lifler giderek daha içte yer alır. [[K7 s. 1983]] Arka kolonda sakral ve lomber lifler medialde grasil, torakal ve servikal lifler daha lateralde kuneat fasikülde gösterilir. [[K7 s. 1983]] <a href="#/dersler/fizyoloji/50">Omurilikte çıkan yolları karşılaştırın.</a></p>
 <h3>Karşı spinotalamik yol kesilse bile ağrı neden sürebilir?</h3><p>Ağrı lifleri aynı tarafta ve karşı tarafta çeşitli yollardan yükselir, dolayısıyla bazı hastalar karşı spinotalamik yolun ablasyonundan sonra da ağrıyı algılar. [[K7 s. 1983]]</p>
 <ul><li><b>Spinoretiküler yol.</b> Ağrıya uyanıklık ve otonom yanıtların oluşmasında rol oynadığı düşünülür. [[K7 s. 1983]]</li>
@@ -198,7 +202,8 @@ SAYFALAR['dersler/agri/01a'] = {
 
 <section class="wrap blk ders-sec" id="ag01a-klinik"><h2>Ağrı öyküsünden tedavi seçimine</h2>
 <p class="intro">Ağrının yeri, niteliği ve zaman içindeki değişimi, altta yatan mekanizmayı ve önceki tedavilere yanıtı birlikte değerlendirmeye yardım eder. [[K7 s. 1965–1967]]</p>
-<div class="viz"><div class="viz-head"><h3>Öykü, psikososyal değerlendirme ve tedavi seçimi</h3></div><div data-viz="ag01a_ipuclari">${AG01A_DALLAR.ipuclari.map(d => '<p><b>' + d.ad + '.</b> ' + d.metin + '</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>
+<ul>${AG01A_DALLAR.ipuclari.map(d => '<li><b>' + d.ad + '.</b> ' + d.metin + '</li>').join('')}</ul>
+<div class="viz"><div class="viz-head"><h3>Kompleks bölgesel ağrı sendromunda alt tip ayrımı</h3></div><div data-viz="ag01a_ipuclari"></div><p class="viz-cap" aria-live="polite"></p></div>
 <h3>Muayenede tanınan örüntüler</h3><ul>
 <li><b>Miyofasiyal ağrı.</b> Sık görülen bu sendromlarda kaslarda sızı, spazm, sertlik ve güçsüzlüğe bazen otonom işlev bozukluğu eşlik eder. [[K7 s. 1965]]</li>
 <li><b>Disk hernisi.</b> Olguların %90’ı L4–L5 veya L5–S1 düzeyindedir. [[K7 s. 1965]] Belirtiler genellikle fleksiyon yaralanması veya ağır kaldırmayı izler ve diskte bombeleşme, protrüzyon ya da ekstrüzyon eşlik edebilir. [[K7 s. 1965]]</li>

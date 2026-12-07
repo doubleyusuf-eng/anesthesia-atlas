@@ -11,64 +11,82 @@
   }
 
   VIZ.ag02a_palyatif = (el) => resim(el, 'hospis', 'Evde hospis ziyareti', 67, [
-    { x: 103, y: 225, ad: 'Ziyaretçi hemşire', metin: 'Hemşire evde klinik bakımı izler. Aile günün her saatinde telefonla hemşirelik desteğine ulaşabilir.' + kaynak(67) },
-    { x: 376, y: 295, ad: 'Hasta', metin: 'Hasta için öncelik ağrının ve diğer sıkıntıların hafifletilmesidir. Evde kontrol edilemeyen belirtilerde kısa süreli yatış mümkündür.' + kaynak(67) },
-    { x: 408, y: 500, ad: 'Bakım yatağı', metin: 'Hastanın gereksinimine uygun yatak ve yürüteç, hospis kapsamında sağlanabilen ekipmandandır.' + kaynak(67) },
-    { x: 880, y: 327, ad: 'Bakım veren yakın', metin: 'Aile desteği hasta yaşarken başlar. Hospis, ölümden sonra bir yıl boyunca yas danışmanlığı da sunar.' + kaynak(67) }
+    { x: 103, y: 225, ad: 'Evde hemşirelik desteği', metin: 'Hemşire evde klinik bakımı izler. Aile günün her saatinde telefonla hemşirelik desteğine ulaşabilir.' + kaynak(67) },
+    { x: 376, y: 295, ad: 'Hasta', metin: 'Kontrol altına alınamayan bulguları olan hastanın sürekli bakım ve kısa süreli hastaneye yatış hakkı vardır.' + kaynak(67) },
+    { x: 242, y: 443, ad: 'Ayarlanabilir yatak', metin: 'Tıbbi ekipman, örneğin yatak ve yürüteç, hospis sigorta kapsamındadır.' + kaynak(67) },
+    { x: 880, y: 327, ad: 'Aile ve yas desteği', metin: 'Ailenin ölümden sonraki bir yıl boyunca yas danışmanlığı alma hakkı vardır.' + kaynak(67) }
   ]);
 
   const senaryolar = [
-    { ad: 'En iyi', etiket: ['Bakımevine geçiş', 'Eve dönebilme'], metin: 'Kaynağın örneğinde en iyi cerrahi sonuç bile uzun bir ameliyat, 1–3 hafta yoğun bakım ve ardından bakımevine geçiş içerir. Destekleyici bakımda ağrı kontrolü, vedalaşma ve eve dönüş mümkün olabilir.' },
-    { ad: 'En olası', etiket: ['Uzayan yoğun bakım', 'Aileyle zaman'], metin: 'Cerrahi için olası sonuç kötü uca yakındır. Örnekte yoğun bakım 2–6 hafta, yaşam beklentisi 2–3 aydır. Destekleyici bakımda halsizlik sürebilir, ancak ağrı kontrolü ve ailenin bir araya gelmesi için zaman olabilir.' },
-    { ad: 'En kötü', etiket: ['YBÜ’de ölüm', 'Ölümün yakınlığı'], metin: 'Cerrahi sonrası komplikasyonlar hastanın ailesiyle görüşemeden yoğun bakımda ölmesine yol açabilir. Destekleyici bakımın kötü ucunda kalan zaman çok kısadır.' }
+    { ad: 'En iyi', etiket: ['Bakımevine geçiş', 'Eve dönüş olası'], metin: 'Kaynağın örneğinde en iyi cerrahi sonuç bile uzun bir ameliyat, 1–3 hafta yoğun bakım ve ardından bakımevine geçiş içerir. Destekleyici bakımda ağrı kontrolü, vedalaşma ve eve dönüş mümkün olabilir.' },
+    { ad: 'En olası', etiket: ['Uzayan YBÜ yatışı', 'Aileyle zaman'], metin: 'Cerrahi için olası sonuç kötü uca yakındır. Örnekte yoğun bakım 2–6 hafta, yaşam beklentisi 2–3 aydır. Destekleyici bakımda halsizlik sürebilir, ancak ağrı kontrolü ve ailenin bir araya gelmesi için zaman olabilir.' },
+    { ad: 'En kötü', etiket: ['YBÜ’de ölüm', 'Ölüm yakın'], metin: 'Cerrahi sonrası komplikasyonlar hastanın ailesiyle görüşemeden yoğun bakımda ölmesine yol açabilir. Destekleyici bakımın kötü ucunda kalan zaman çok kısadır.' }
   ];
   VIZ.ag02a_karar = (el) => SEKIL.sahne(el, {
-    baslik: 'İki tedavinin olası sonuç aralıkları', vb: [640, 265], vbDar: [360, 265],
+    baslik: 'Cerrahi ve destekleyici bakım için sonuç aralıkları', vb: [640, 290], vbDar: [360, 290],
     secenek: { id: 'sonuc', ad: 'Senaryo', liste: senaryolar.map((s, i) => ({ d: String(i), ad: s.ad })) },
     ciz(S, t, p) {
-      const i = Number(p.sonuc);
+      const secili = Number(p.sonuc);
       return ['Cerrahi', 'Destekleyici bakım'].map((ad, k) => {
-        const x = (k + 0.5) * S.w / 2;
-        const ys = [61, k ? 133 : 171, 207];
+        const x = k * S.w / 2 + (S.dar ? 19 : 36);
+        const etiketX = x + (S.dar ? 22 : 36);
+        const ys = [70, k ? 142 : 195, 255];
         const renk = k ? 'basic' : 'clin';
-        return S.t(x, 24, ad, { a: 'middle', c: 'b' })
-          + S.cizgi([ [x, ys[0]], [x, ys[2]] ], { renk, w: 3 })
-          + S.daire(x, ys[i], 22, { dolgu: renk + '-soft', renk })
-          + '<g transform="translate(' + x + ' 61)" fill="' + S.renk(renk) + '"><path d="M0 -14 L4 -4 L15 -4 L6 3 L9 14 L0 8 L-9 14 L-6 3 L-15 -4 L-4 -4Z"/></g>'
-          + '<ellipse cx="' + x + '" cy="' + ys[1] + '" rx="14" ry="7" fill="' + S.renk(renk) + '"/>'
-          + S.kutu(x - 8, 199, 16, 16, { r: 0, renk, dolgu: renk })
-          + S.t(x, 251, senaryolar[i].etiket[k], { a: 'middle', c: 'b k' });
+        const ayrinti = k ? ['Ağrı kontrolü', 'Halsizlik', 'Süre kısa'] : ['YBÜ: 1–3 hafta', 'YBÜ: 2–6 hafta', 'Komplikasyonlar'];
+        const simgeler = [
+          '<path d="M0 -12 L3.5 -4 L13 -4 L5.5 2 L8 12 L0 6 L-8 12 L-5.5 2 L-13 -4 L-3.5 -4Z"/>',
+          '<ellipse rx="10" ry="5"/>',
+          '<rect x="-7" y="-7" width="14" height="14"/>'
+        ];
+        return S.t(x - 10, 24, ad, { c: 'b', renk })
+          + S.cizgi([ [x, ys[0]], [x, ys[2]] ], { renk, w: 2 })
+          + ys.map((y, j) => {
+            const halka = j === secili ? S.daire(x, y, 16, { renk, dolgu: renk + '-soft' }) : '';
+            return halka + '<g transform="translate(' + x + ' ' + y + ')" fill="' + S.renk(renk) + '">' + simgeler[j] + '</g>'
+              + S.t(etiketX, y - 1, senaryolar[j].etiket[k], { c: 'b k' })
+              + S.t(etiketX, y + 17, ayrinti[j], { c: 'k m' });
+          }).join('');
       }).join('');
     },
     metin: (p) => senaryolar[p.sonuc].metin + kaynak(69)
   });
 
   VIZ.ag02a_iletisim = (el) => SEKIL.adim(el, {
-    baslik: 'Hastanın bilgi paylaşımı tercihi', vb: [640, 240], vbDar: [360, 240], oto: false,
+    baslik: 'Hastanın bilgi paylaşımı tercihi', vb: [640, 360], vbDar: [360, 360], oto: false,
     adimlar: [
       { ad: 'Tercihi sor', metin: 'Aile tanının saklanmasını istiyorsa önce kaygısını dinleyin. Sonra hastanın bilgiyi nasıl almak istediğini kendisine sorun.' + kaynak(72) },
       { ad: 'Kendisi ister', metin: 'Hasta bilgiyi doğrudan almak istiyorsa istediği ayrıntı düzeyini belirleyin ve anlayabileceği bir dille paylaşın.' + kaynak('72–74') },
-      { ad: 'Vekil ister', metin: 'Hasta bilgiyi bir yakınının almasını ve kararları onun vermesini tercih edebilir. Kimi seçtiğini hastanın kendisinden öğrenin.' + kaynak(72) }
+      { ad: 'Vekil ister', metin: 'Hasta bilgiyi bir yakınının almasını ve kararları onun vermesini tercih edebilir. Hasta bir vekil karar verici de belirtebilir.' + kaynak(72) }
     ],
     ortak(S, i) {
       const x = S.w / 2;
-      const elmas = [ [x, 10], [x + 83, 65], [x, 120], [x - 83, 65], [x, 10] ];
-      return S.cizgi(elmas, { renk: 'accent', dolgu: 'accent-soft' })
-        + S.t(x, 61, ['Bilgiyi kendisi', 'almak istiyor mu?'], { a: 'middle', c: 'b' })
-        + ['Evet', 'Hayır'].map((ad, k) => {
-          const hedef = x * (k ? 1.5 : 0.5), renk = i === k + 1 ? 'accent' : 'muted';
-          return S.ok([ [x, 121], [x, 144], [hedef, 144], [hedef, 179] ], { renk })
-            + S.t(hedef, 135, ad, { a: 'middle', c: 'b' })
-            + S.kutu(hedef - 79, 182, 158, 48, { yazi: k ? ['Seçtiği vekili', 'görüşmeye kat'] : ['Hasta ile', 'doğrudan görüş'], renk, dolgu: i === k + 1 ? 'accent-soft' : 'paper' });
-        }).join('');
+      const sol = x * 0.49, sag = x * 1.49;
+      const soru = (cx, cy, w, h, satir, renk) =>
+        S.cizgi([ [cx, cy-h], [cx+w, cy], [cx, cy+h], [cx-w, cy], [cx, cy-h] ], { renk, dolgu: renk + '-soft' })
+        + S.t(cx, cy - 4, satir, { a: 'middle', c: 'b k' });
+      const dogrudan = i === 1 ? 'basic' : 'muted';
+      const vekil = i === 2 ? 'clin' : 'muted';
+      return soru(x, 62, 84, 54, ['Bilgiyi kendisi', 'almak ister mi?'], 'accent')
+        + S.ok([ [x-84, 62], [sol, 62], [sol, 143] ], { renk: dogrudan })
+        + S.t(sol+8, 131, 'Evet', { c: 'b k', renk: dogrudan })
+        + S.kutu(sol-71, 147, 142, 49, { yazi: ['İstediği ayrıntıyı', 'hastayla paylaş'], yc: 'b k', renk: dogrudan })
+        + S.ok([ [x+84, 62], [sag, 62], [sag, 143] ], { renk: vekil })
+        + S.t(sag+8, 131, 'Hayır', { c: 'b k', renk: vekil })
+        + soru(sag, 196, S.dar ? 82 : 96, 50, ['Bir yakınını', 'seçiyor mu?'], 'clin')
+        + S.ok([ [sag, 247], [sag, 292] ], { renk: vekil })
+        + S.t(sag+8, 279, 'Evet', { c: 'b k', renk: vekil })
+        + S.kutu(sag-71, 297, 142, 49, { yazi: ['Seçtiği yakını', 'görüşmeye kat'], yc: 'b k', renk: vekil })
+        + S.ok([ [sag-(S.dar ? 82 : 96), 196], [sol, 243], [sol, 292] ], { renk: 'muted' })
+        + S.t(sol+8, 278, 'Hayır', { c: 'b k' })
+        + S.kutu(sol-71, 297, 142, 49, { yazi: ['Nasıl katılmak', 'istediğini sor'], yc: 'b k', renk: 'muted' });
     }
   });
 
   VIZ.ag02a_protokol = (el) => resim(el, 'gorusme', 'Ciddi hastalık görüşmesinin ortamı', '72–74', [
-    { x: 601, y: 105, ad: 'Özel görüşme alanı', metin: 'SPIKES görüşmesinden önce herkesin sığacağı sessiz ve özel bir yer hazırlayın.' + kaynak(74) },
-    { x: 133, y: 308, ad: 'Hasta', metin: 'Önce hastanın hastalığını nasıl anladığını sorun. Ardından ne kadar ayrıntı istediğini öğrenin.' + kaynak('73–74') },
-    { x: 410, y: 305, ad: 'Hasta yakını', metin: 'Yakına hastanın yaşamında neye değer verdiğini sorun. Yanıtı için zaman bırakın ve eklemek istediklerini dinleyin.' + kaynak(74) },
-    { x: 917, y: 327, ad: 'Görüşmeyi yürüten hekim', metin: 'Duyguyu kabul edin. Hastanın önceliklerini özetleyip birlikte kararlaştırdığınız sonraki adımı açıklayın.' + kaynak('73–74') }
+    { x: 695, y: 230, ad: 'Kapalı kapı · mahremiyet', metin: 'SPIKES görüşmesinden önce herkesin sığacağı sessiz ve özel bir yer hazırlayın.' + kaynak(74) },
+    { x: 133, y: 308, ad: 'Hasta · bilgi tercihi', metin: 'Önce hastanın hastalığını nasıl anladığını sorun. Ardından ne kadar ayrıntı istediğini öğrenin.' + kaynak('73–74') },
+    { x: 410, y: 305, ad: 'Yakın · hastanın değerleri', metin: 'Yakına hastanın yaşamında neye değer verdiğini sorun. Yanıtı için zaman bırakın ve eklemek istediklerini dinleyin.' + kaynak(74) },
+    { x: 730, y: 482, ad: 'Hekim · empatik yanıt', metin: 'Duyguyu kabul edin. Hastanın önceliklerini özetleyip birlikte kararlaştırdığınız sonraki adımı açıklayın.' + kaynak('73–74') }
   ]);
 
   const gruplar = {

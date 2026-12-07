@@ -195,12 +195,12 @@ ${ag01cSekil('konum','L4–L5 diskinde herninin yerini değiştirin','Aynı disk
 
 <section class="wrap blk ders-sec" id="ag01c-stenoz"><h2>Stenoz, faset ve servikal ağrı</h2>
 <p class="intro">Uzun süre ayakta durmak veya yürümekle başlayan ve öne eğilip oturmakla hafifleyen ağrı nörojenik kladikasyonu düşündürür. [[K7 s. 2013]] Faset ağrısında ise omurganın hiperekstansiyonu ve yana rotasyonu yakınmayı belirginleştirir. [[K7 s. 2013–2014]]</p>
-${ag01cSekil('stenoz','Stenozda bulgu ve şiddete göre hangi yol açılır?','Radiküler belirtileri, kanal darlığının şiddetini ve tutulan düzeyleri birlikte değerlendirin. [[K7 s. 2013]]')}
 <p>Yaşla nükleus dejenerasyonu disk yüksekliğini azaltır; komşu vertebra son plaklarında osteofitler gelişir (spondiloz). [[K7 s. 2013]] Faset hipertrofisi ile ligamentum flavumun hipertrofi ve kalsifikasyonu eklendiğinde kanal ve nöral foramenler giderek daralır. [[K7 s. 2013]] Kök basısı disk hernisini taklit edebilir; yaygın osteofitler birden fazla köke basarak iki taraflı ağrı yapabilir. [[K7 s. 2013]]</p>
 <p>Belden kalçaya, uyluğa ve bacağa yayılan ağrı eforla artar, dinlenmeyle azalır. [[K7 s. 2013]] Özellikle omurgayı öne eğerek oturmanın rahatlatması “alışveriş arabası” bulgusudur; bu ağrıya psödokladikasyon da denir. [[K7 s. 2013]] Klinik şüphe MRG, BT veya miyelografiyle doğrulanır; elektromiyografi ve sinir iletim çalışmaları nörolojik etkilenmenin derecesini değerlendirmeye yardım edebilir. [[K7 s. 2013]]</p>
 <ul><li><b>Hafif–orta stenoz, radiküler yakınma.</b> Transforaminal, interlaminar veya kaudal epidural steroid enjeksiyonu yarar sağlayabilir ve fizik tedaviyi daha tolere edilebilir kılabilir. [[K7 s. 2013]]</li>
 <li><b>Orta–ağır stenoz.</b> Minimal invaziv lomber dekompresyonda (MILD) lamina ve ligamentum flavum perkütan olarak şekillendirilerek santral kanal üzerindeki bası azaltılır. [[K7 s. 2013]]</li>
 <li><b>Birden çok düzeyde ağır belirtiler.</b> Cerrahi dekompresyon gerekebilir. [[K7 s. 2013]]</li></ul>
+${ag01cSekil('stenoz','Spinal kanalı hangi yapılar daraltır?','Aksiyel kesitte fasetler ve ligamentum flavum kalınlaşırken kanalın sınırını izleyin. [[K7 s. 2013]]')}
 <h3>Faset eklemi ve medial dal</h3>
 <p>Dejeneratif zigapofizyel eklem ağrısı orta hatta yakın hissedilebilir, gluteal bölgeye, uyluğa ve dize yayılabilir; kas spazmı eşlik edebilir. [[K7 s. 2013]] Etkilenen ekleme lokal anestezik enjeksiyonu veya eklemi besleyen arka dalın medial dalına blok sonrası rahatlama tanıyı doğrulayabilir. [[K7 s. 2014]]</p>
 <p>Uzun dönem çalışmalar medial dal bloklarının eklem içi enjeksiyondan daha etkili olabileceğini düşündürür. [[K7 s. 2014]] Medial dal rizotomisi uzun süreli analjezi sağlayabilir. [[K7 s. 2014]]</p>
@@ -210,7 +210,7 @@ ${ag01cSekil('stenoz','Stenozda bulgu ve şiddete göre hangi yol açılır?','R
 <p>Baş veya omuzlara uzanan, ağırlıklı olarak aksiyel boyun ağrısında servikal medial dal blokları tanıyı aydınlatabilir. [[K7 s. 2014]] Faset eklemleri innerve eden medial dalların radyofrekans ablasyonu uzun süreli analjezi sağlayabilir. [[K7 s. 2014]]</p></section>
 <section class="wrap blk ders-sec" id="ag01c-diger"><h2>Doğumsal, neoplastik, enfeksiyöz ve romatolojik nedenler</h2>
 <p class="intro">Kronik ağrıya ateş eşlik etmemesi spinal enfeksiyonu dışlamaz; akut enfeksiyon bulgularına güçsüzlük eklenmesi ise cerrahi önceliği değiştirir. [[K7 s. 2015]]</p>
-${ag01cSekil('enfeksiyon','Spinal enfeksiyonda hangi bulgu yaklaşımı değiştirir?','Kronik ve akut sunumu seçin, ardından akut güçsüzlüğün karara etkisini inceleyin. [[K7 s. 2015]]')}
+${ag01cSekil('enfeksiyon','Spinal enfeksiyonda hangi bulgu yaklaşımı değiştirir?','Akut enfeksiyonda antibiyotiği başlattıktan sonra güçsüzlüğün cerrahi karara etkisini izleyin. [[K7 s. 2015]]')}
 <h3>Doğumsal anomaliler</h3>
 <p>Yıllarca sessiz kalan bir anomali, omurga mekaniğini değiştirerek ağrıya ve bazen ilerleyici deformiteye yatkınlık oluşturur. [[K7 s. 2014]] Tanı radyografik görüntülemeyle konur; ilerleyici yakınma ve omurga instabilitesi varsa füzyon gerekebilir. [[K7 s. 2015]] <a href="#/dersler/anatomi/03b">Sakrum, omur anomalileri ve omurlar arası bağlar</a></p>
 <ul><li><b>Sakralizasyon ve lumbalizasyon.</b> Sakralizasyonda L5 cismi sakruma kaynamıştır; lumbalizasyonda S1 altıncı lomber omur gibi işlev görür. [[K7 s. 2014]]</li>

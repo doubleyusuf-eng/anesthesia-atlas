@@ -126,7 +126,7 @@ ${rs02aSekil('cene','Çeneyi öne itme','Servikal yaralanma olasılığında man
 
 <section class="wrap blk ders-sec" id="rs02a-soluk"><h2>Hava yolunu açtıktan sonra solunumu değerlendirin</h2>
 <p class="intro">Hava yolu açılır açılmaz göğüs hareketi, solunum sesi ve hava akımını arayın; üçünün de yokluğu apneyi destekler, agonal soluma ise arrestte sık görülür. [[K7 s. 2389]]</p>
-${rs02aSekil('maske','Balonla verilen soluğun hastaya ulaştığını nasıl anlarsınız?','Başarı, göğsün kalkıp inmesi ve ekspirasyonda çıkan havanın duyulup hissedilmesiyle anlaşılır. [[K7 s. 2389]]')}
+${rs02aSekil('maske','Balondan yüz maskesine','Başarı, göğsün kalkıp inmesi ve ekspirasyonda çıkan havanın duyulup hissedilmesiyle anlaşılır. [[K7 s. 2389]]')}
 <p>Apnede balon ve maske hazırsa kurtarıcı solunumu başlatın; varsa ek oksijen kullanın, tercihen %100 oksijen verin. [[K7 s. 2389]] Hastane içinde kurtarıcının ağzını kullanmasını gerektirmeyen araçlara her yerde hemen erişilebilmelidir. [[K7 s. 2389]]</p>
 ${rs02aSekil('solunum','Soluk denemesinde ne gördünüz?','Hava yolu açıldıktan sonra solunum değerlendirilir ve soluk iletilemiyorsa tıkanıklık yeniden araştırılır. [[K7 s. 2389]]')}
 <ul><li><b>İlk soluklar.</b> Kitabın apne anlatımında başlangıçta iki yavaş soluk verilir; her biri erişkinde 2 saniye, bebek ve çocukta 1–1,5 saniye sürer. [[K7 s. 2389]] Soluk iletilemiyorsa baş ve boynun konumunu yeniden değerlendirin, gerekirse oral hava yolu kullanın ve yabancı cisim olup olmadığına bakın. [[K7 s. 2389]] Hasta maske ile ventile edilemiyorsa hava yolunu yeniden açmak veya maskenin sızdırmazlığını artırmak çoğu zaman yeterlidir. [[K7 s. 2389]]</li>
@@ -181,7 +181,12 @@ ${rs02aSekil('basi','Ellerin yeri ve kuvvetin yönü','Üst vücudun ağırlığ
 
 <section class="wrap blk ders-sec" id="rs02a-izlem"><h2>Basılar perfüzyon sağlıyor mu?</h2>
 <p class="intro">Bası sırasında hissedilen arter pulsasyonu tek başına basının kalitesini göstermez; basılardan bağımsız, spontan pulsasyon ise spontan dolaşımın geri dönüşünü (ROSC) düşündürür. [[K7 s. 2391–2392]]</p>
-${rs02aSekil('izlem','Monitördeki bulguyu yorumlayın','Ekspirasyon sonu CO₂, arter diyastolik basıncı ve santral venöz satürasyon bası yeterliliğinin dolaylı göstergeleridir. [[K7 s. 2391–2392]]')}
+<table class="tbl"><thead><tr><th>İzlenen bulgu</th><th>K7’deki yorumu</th></tr></thead><tbody>
+<tr><td>Ekspirasyon sonu CO₂</td><td>&gt; 10 mmHg iyi basılarla uyumludur. KPR 20 dakikayı aştığında &lt; 10 mmHg dolaşımın geri dönme olasılığının azaldığını düşündürür. [[K7 s. 2392]]</td></tr>
+<tr><td>Arter basıncı</td><td>Gevşemede diyastolik basıncın &gt; 20 mmHg olması yeterli basıları destekler. [[K7 s. 2392]]</td></tr>
+<tr><td>Juguler santral venöz satürasyon</td><td>&lt; %30 ise basıların ve ilaç desteğinin yeterliliği yeniden değerlendirilir. [[K7 s. 2392]]</td></tr>
+</tbody></table>
+${rs02aSekil('izlem','Kapnogramda yükseliş ne kadar sürüyor?','Ekspirasyon sonu CO₂, arter diyastolik basıncı ve santral venöz satürasyon bası yeterliliğinin dolaylı göstergeleridir. [[K7 s. 2391–2392]]')}
 <p>K7, önceki kılavuzların resüsitasyonu fizyolojik hedeflere göre ayarlamakla sonuçların iyileşmediği yönündeki görüşünü aktarır; yine de izlem, KPR kalitesini değerlendirmeye ve dolaşımın dönüşünü tanımaya yardım eder. [[K7 s. 2380]] Kitabın “on ve katları” hatırlatıcısında nabız kontrolü ve hava yolunu yerleştirip sabitleme için ayrı ayrı 10 saniyeden kısa süre hedeflenir. [[K7 s. 2380]]</p>
 <ul><li><b>Ekspirasyon sonu karbondioksit basıncı (P<sub>ET</sub>CO₂).</b> Entübe hastada 10 mmHg üzeri iyi basılarla uyumludur; 20 dakikayı aşan KPR’de 10 mmHg altı, dolaşımın dönme olasılığının düşük olmasıyla ilişkilidir. [[K7 s. 2392]] Kılavuz, entübe hastada 20 dakikadan sonra 10 mmHg’nin üzerine çıkılamamasını ROSC olasılığının azalmasıyla ilişkilendirir. [[K7 s. 2381]] Bikarbonat sonrasında geçici bir yükselme görülebilir; ani ve kalıcı yükseliş ROSC lehinedir. [[K7 s. 2392]]</li>
 <li><b>Diyastolik arter basıncı.</b> Koroner perfüzyon basıncı, aortun diyastolik basıncı ile sağ atriyumun diyastolik basıncı arasındaki farktır. [[K7 s. 2392]] Radyal, brakiyal veya femoral arterden ölçülen diyastolik basınç bu fark hakkında fikir verir; gevşeme fazında 20 mmHg üzeri yeterli basıyı destekler. [[K7 s. 2391–2392]]</li>

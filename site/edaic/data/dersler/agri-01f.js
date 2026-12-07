@@ -90,7 +90,8 @@ SAYFALAR['dersler/agri/01f'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${AG01F_NAV.map(([id,ad])=>'<button type="button" data-scroll="ag01f-'+id+'">'+ad+'</button>').join('')}</nav>
 <section class="wrap blk ders-sec" id="ag01f-secim"><h2>Ağrı hangi yoldan iletiliyor?</h2>
 <p class="intro">Ağrının yeri ve olası mekanizması hedefi belirlerken, hekimin deneyimi ve becerisi uygulanacak blok tipinin seçiminde rol oynar. [[K7 s. 2042]]</p>
-${ag01fSekil('amac','Bloktan hangi bilgiyi bekliyorsunuz?')}
+<table class="tbl"><thead><tr><th>Amaç</th><th>Blok yanıtının yorumu</th></tr></thead><tbody>${AG01F_DALLAR.amac.map(d=>`<tr><th scope="row">${d.ad}</th><td>${d.metin}</td></tr>`).join('')}</tbody></table>
+${ag01fSekil('amac','Afferent lifte iletim nerede kesilir?', AG01F_DALLAR.amac.map(d=>d.soru))}
 <p>Lokal anestezik, nosiseptif uyarıların afferent iletimini keser. [[K7 s. 2042]] Sempatik lifleri ve iskelet kasının innervasyonunu içeren anormal reflekslerin afferent ve efferent kollarının blokajı da analjeziye katkıda bulunabilir. [[K7 s. 2042]] Ağrıda azalma ilacın beklenen etki süresini saatler, hatta birkaç hafta aşabilir. [[K7 s. 2042]]</p>
 <p>Kitaba göre tanısal blok, plasebo yanıtı gösteren hastaları ve ağrıda psikojenik mekanizmaların rol oynadığı durumları belirlemeye yardım edebilir. [[K7 s. 2042]] Hedefe göre lokal infiltrasyon, periferik sinir, somatik pleksus, sempatik gangliyon veya sinir kökü enjeksiyonu seçilebilir; epidural ve intratekal uygulamalar da mümkündür. [[K7 s. 2042]]</p>
 <h3>Görüntüleme seçiminde neyi görmek istiyorsunuz?</h3>
@@ -99,11 +100,12 @@ ${ag01fSekil('amac','Bloktan hangi bilgiyi bekliyorsunuz?')}
 
 <section class="wrap blk ders-sec" id="ag01f-trigeminal"><h2>Trigeminal ağrıda gangliyon mu, dal mı?</h2>
 <p class="intro">Başlıca endikasyonlar trigeminal nevralji ve tedaviye dirençli yüz kanseri ağrısıdır; ağrının dağılımına göre Gasser gangliyonu, ana dallardan biri veya daha küçük bir dal hedeflenebilir. [[K7 s. 2043]]</p>
-${ag01fSekil('dallar','Ana dalı seçin ve yönü izleyin')}
+${ag01fSekil('dallar','Trigeminal gangliyondan üç dalı izleyin')}
 <p>V. kraniyal sinirin beyin sapından çıkan kökçükleri Meckel boşluğunda birleşerek çoğu dura kılıfıyla örtülü, hilal biçimli duyusal Gasser gangliyonunu oluşturur. [[K7 s. 2043]] Oftalmik, maksiller ve mandibular dallar buradan çıkar ve kafatasını ayrı yollardan terk eder. [[K7 s. 2043]] <a href="#/dersler/anatomi/06b">Gangliyon ve ilk iki dalın anatomisi →</a></p>
 <h3>Gasser gangliyonuna yaklaşım</h3>
 <p>Gasser gangliyonunun bloğunda floroskopik rehberlik zorunludur. [[K7 s. 2045]] Giriş noktası, iki ayrı düzlemdeki hizalama ve kafatası tabanındaki geçiş, aynı iğne yolunun ardışık kontrolleridir. [[K7 s. 2045–2046]]</p>
-${ag01fSekil('gasser','Girişten enjeksiyona dört kontrol',AG01F_GASSER.map(a=>a.metin))}
+<ul>${AG01F_GASSER.map(a=>`<li><b>${a.ad}.</b> ${a.metin}</li>`).join('')}</ul>
+${ag01fSekil('gasser','Gasser bloğunda önden ve yandan hizalama',[])}
 
 <h3>Yüzeyel dalların kemik işaretleri</h3>
 ${ag01fSekil('yuz','Yüzde üç blok yerini bulun',AG01F_RESIM.yuz)}
@@ -135,7 +137,7 @@ ${ag01fSekil('komsu','Glossofaringeal bloktan sonra hangi bulguyu beklersiniz?')
 <li><b>Güvenlik.</b> Disfaji gelişebilir; vagus, aksesuar ve hipoglossal sinir bloklarının bulgularını yukarıdaki şemada karşılaştırın. [[K7 s. 2049]] Damar içi enjeksiyonu önlemek için dikkatli aspirasyon gerekir. [[K7 s. 2049]]</li></ul></section>
 <section class="wrap blk ders-sec" id="ag01f-ense"><h2>Oksipital ağrıda iki ayrı hedef</h2>
 <p class="intro">Oksipital baş ağrısı ve nevraljide oksipital sinir bloğu hem tanıyı desteklemek hem de ağrıyı gidermek için kullanılabilir. [[K7 s. 2049]]</p>
-${ag01fSekil('ense','Kökten ense çizgisine büyük ve küçük oksipital sinir')}
+${ag01fSekil('ense','Ense çizgisinde iki sinir ve oksipital arter')}
 <p>Büyük oksipital sinirin blok yeri, üst ense çizgisi üzerinde oksipital çıkıntının yaklaşık 3 cm lateralindedir. [[K7 s. 2050]] Sıklıkla palpe edilebilen oksipital arter bulunursa sinir hemen medialinde aranır; küçük oksipital sinir için aynı kabartı boyunca daha laterale gidilir. [[K7 s. 2050]]</p>
 <ul><li><b>Görüntüleme ve güvenlik.</b> Sinirleri tanımak için ultrason kullanılabilir; nadiren damar içi enjeksiyon görülebilir. [[K7 s. 2050]]</li>
 <li><b>Yanıtın süresi.</b> Bloktan belirgin fakat geçici yarar gören hastalarda implante edilen oksipital sinir stimülatörü daha uzun süre rahatlama sağlayabilir. [[K7 s. 2050]]</li></ul></section>

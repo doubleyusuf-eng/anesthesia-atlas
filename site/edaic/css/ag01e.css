@@ -9,6 +9,10 @@
 .ag01e-sekil .seg { flex-wrap: wrap; }
 .ag01e-sekil .sk-svg { max-width: 570px; }
 @media (max-width: 560px) {
-  .ag01e-sekil .sk-cz-p text { font-size: 40px !important; }
-  .ag01e-sekil .sk-cz-p circle { r: 26px; }
+  .ag01e-sekil .sk-cz-svg[viewBox^="0 0"] .sk-cz-p text { font-size: 40px !important; }
+  .ag01e-sekil .sk-cz-svg[viewBox^="0 0"] .sk-cz-p circle { r: 26px; }
 }
+
+.ag01e-sekil .sk-cz-p circle { fill: var(--c-basic); }
+.ag01e-sekil .sk-cz-p text { fill: var(--paper); }
+.ag01e-sekil .sk-cz-p.on circle { fill: var(--crit); }

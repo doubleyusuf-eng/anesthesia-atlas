@@ -9,3 +9,6 @@
 @media (max-width: 640px) {
   .ag01b-sekil .sk-cz-p text { font-size: 40px !important; }
 }
+.ag01b-sekil .seg { display: flex; flex-wrap: wrap; }
+.ag01b-sekil .sk-svg { display: block; max-width: 680px; margin-inline: auto; }
+.ag01b-dallar li + li { margin-top: .25em; }

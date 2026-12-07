@@ -83,7 +83,11 @@ const AG01B_DALLAR = {
   ]
 };
 
-const ag01bSekil = (id, baslik, aciklama) => `<figure class="viz ag01b-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="ag01b_${id}">${(AG01B_DALLAR[id] || []).map(([ad, , , , metin]) => `<p><b>${ad}.</b> ${metin}</p>`).join('')}</div><figcaption class="viz-cap" aria-live="polite">${aciklama}</figcaption></figure>`;
+const ag01bSekil = (id, baslik, aciklama) => {
+  const dallar = AG01B_DALLAR[id];
+  const liste = dallar ? `<ul class="ag01b-dallar">${dallar.map(([ad, , , , metin]) => `<li><b>${ad}.</b> ${metin}</li>`).join('')}</ul>` : '';
+  return `${liste}<figure class="viz ag01b-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="ag01b_${id}"></div><figcaption class="viz-cap" aria-live="polite">${aciklama}</figcaption></figure>`;
+};
 SAYFALAR['dersler/agri/01b'] = {
   grup:'dersler', eyebrow:'Ağrı · Bölüm 1 · Ders 01b',
   baslik:'Nosisepsiyon fizyolojisi, kronik ağrı patofizyolojisi ve ağrının değerlendirilmesi',
@@ -92,7 +96,7 @@ SAYFALAR['dersler/agri/01b'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${AG01B_NAV.map(([id,ad])=>`<button type="button" data-scroll="ag01b-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="ag01b-uc"><h2>Bir uyarı, iki ağrı duyumu</h2>
 <p class="intro">Bir iğne batmasını önce keskin ve yeri belirgin, ardından daha künt ve yeri belirsiz bir ağrı olarak duyabilirsiniz. [[K7 s. 1984–1985]]</p>
-${ag01bSekil('uc','Dokuya göre uyaranı seçin','Derin dokudaki ve iç organdaki nosiseptörlerin uyarılma koşulları deridekinden farklıdır. [[K7 s. 1985–1986]]')}
+${ag01bSekil('uc','Bir uyarının iki lifte ilerleyişi','Derin dokudaki ve iç organdaki nosiseptörlerin uyarılma koşulları deridekinden farklıdır. [[K7 s. 1985–1986]]')}
 <p>Yüksek eşikli nosiseptör, uyaranın şiddetini deşarj sıklığını kademeli artırarak kodlar. [[K7 s. 1984]] Tekrarlanan uyarıda geç adaptasyon, duyarlılaşma ve uyaran bittikten sonra süren deşarj görülebilir. [[K7 s. 1984]] İğne ucuyla sınanan ilk ağrıyı Aδ lifleri yaklaşık 0,1 saniye gecikmeyle taşır, daha geç başlayan ikinci ağrıyı C lifleri iletir. [[K7 s. 1984–1985]]</p>
 <p>Yeri iyi ayırt edilen epikritik duyuyu özelleşmiş uç organlar, örneğin dokunmayı Pacini cisimciği algılayabilir. [[K7 s. 1985]] Yeri güç ayırt edilen protopatik duyuda ısıyı, mekanik ve kimyasal hasarı çoğunlukla serbest sinir uçları algılar. [[K7 s. 1985]]</p>
 <ul><li><b>Mekanonosiseptör</b> sıkıştırmaya ve iğne batmasına yanıt verir. [[K7 s. 1985]]</li>
@@ -120,7 +124,7 @@ ${ag01bSekil('kimya','P maddesinin etkisini izleyin','P maddesi hem periferik u�
 
 <section class="wrap blk ders-sec" id="ag01b-cevre"><h2>Hasar odağında ve çevresinde hiperaljezi</h2>
 <p class="intro">Ağrı periferde, omurilikte ve üst merkezlerde baskılanabilir veya güçlenebilir. [[K7 s. 1988]] Tekrarlanan uyarı, zararlı bir uyarana yanıtı artırabildiği gibi önceden zararsız bir uyaranın da yanıt oluşturmasını sağlayabilir. [[K7 s. 1988]]</p>
-${ag01bSekil('cevre','Hasardan çıkan yolları karşılaştırın','Doku hasarından sonra yerel kimyasal aracılar ve duyusal sinir kollateralleri duyarlılığı artırabilir. [[K7 s. 1988–1990]]')}
+${ag01bSekil('cevre','Membran fosfolipitlerinden hangi ürün çıkar?','Doku hasarından sonra yerel kimyasal aracılar ve duyusal sinir kollateralleri duyarlılığı artırabilir. [[K7 s. 1988–1990]]')}
 <p><b>Primer hiperaljezi.</b> Yaralanan veya ısı uygulanan dokuda salınan maddeler nosiseptörün eşiğini düşürür, yanıt gecikmesini kısaltır. [[K7 s. 1988]] Aynı şiddette uyaran daha sık deşarj doğurur, uyarı çekilince de nöron kendiliğinden ateşlemeyi sürdürebilir. [[K7 s. 1988]] Histamin mast hücresi, bazofil ve trombositlerden, serotonin mast hücresi ve trombositlerden salınır. [[K7 s. 1988]] Faktör XII etkinleşince dokudan salınan bradikinin B₁ ve B₂ reseptörleri üzerinden serbest sinir uçlarını uyarır. [[K7 s. 1988–1989]]</p>
 <ul><li><b>Membran lipitleri.</b> Fosfolipaz A₂ (PLA₂), hasarlı membranın fosfolipitlerinden, örneğin fosfatidilkolinden, araşidonik asit oluşmasını sağlar. [[K7 s. 1989]] Siklooksijenaz (COX) kolunda önce endoperoksitler, ardından prostaglandinler, prostasiklin ve tromboksanlar oluşur. [[K7 s. 1989]] Lipooksijenaz kolunda hidroperoksi ara ürünlerinden lökotrienler oluşur. [[K7 s. 1989]]</li>
 <li><b>Hücre içi sinyal.</b> G proteiniyle ilişkili yolda fosfolipaz C, PIP₂’yi IP₃ ve diasilgliserole ayırır. [[K7 s. 1989]] IP₃ hücre içi kalsiyumu serbestleştirir ve kalsiyum PLA₂’yi etkinleştirir, bu sırada diasilgliserol protein kinaz C üzerinden protein fosforilasyonuna yol açar. [[K7 s. 1989]]</li>
@@ -130,7 +134,7 @@ ${ag01bSekil('cevre','Hasardan çıkan yolları karşılaştırın','Doku hasar�
 
 <section class="wrap blk ders-sec" id="ag01b-merkez"><h2>Dorsal boynuzda sinyal nasıl büyür veya baskılanır?</h2>
 <p class="intro">Ağrı iletimi omurilikte güçlenebilir, aynı düzeydeki devreler ve üst merkezlerden inen yollarla baskılanabilir. [[K7 s. 1988–1991]]</p>
-${ag01bSekil('merkez','Dorsal boynuza gelen girdiyi değiştirin','Geniş dinamik aralıklı (WDR) nöronların çıktısı uyarının tekrarına ve inhibitör girdilere bağlıdır. [[K7 s. 1990–1991]]')}
+${ag01bSekil('merkez','Aynı girdi, büyüyen spinal yanıt','Geniş dinamik aralıklı (WDR) nöronların çıktısı uyarının tekrarına ve inhibitör girdilere bağlıdır. [[K7 s. 1990–1991]]')}
 <h3>Santral duyarlılaşmanın üç bulgusu</h3>
 <ol><li><b>Wind-up.</b> Aynı C lifi uyarısı tekrarlandıkça ikinci sıra WDR nöronunun deşarj sıklığı artar ve afferent girdi kesilince de deşarj uzar. [[K7 s. 1990]]</li>
 <li><b>Reseptif alan genişlemesi.</b> Komşu dorsal boynuz nöronları artık önceden yanıtsız kaldıkları alandan gelen zararlı veya zararsız uyarana da yanıt verir. [[K7 s. 1990]]</li>
@@ -147,7 +151,7 @@ ${ag01bSekil('merkez','Dorsal boynuza gelen girdiyi değiştirin','Geniş dinami
 
 <section class="wrap blk ders-sec" id="ag01b-kronik"><h2>Kronik ağrıyı sürdüren mekanizmalar</h2>
 <p class="intro">Kronik ağrıda periferik, santral ve psikolojik mekanizmalar bir arada bulunabilir. [[K7 s. 1992]] Kronik kas-iskelet ve visseral ağrıda nosiseptör duyarlılaşması öne çıkarken nöropatik ağrıda sinir sisteminin farklı düzeylerindeki hasar bir arada etkili olabilir. [[K7 s. 1992]]</p>
-${ag01bSekil('kronik','Hasar düzeyinden ağrıya gidin','Periferik sinirin, dorsal kök gangliyonunun, kökün veya daha merkezî yapıların kısmi ya da tam lezyonları nöropatik ağrıyla ilişkili olabilir. [[K7 s. 1992]]')}
+${ag01bSekil('kronik','Miyelin kaybında komşu lifin uyarılması','Periferik sinirin, dorsal kök gangliyonunun, kökün veya daha merkezî yapıların kısmi ya da tam lezyonları nöropatik ağrıyla ilişkili olabilir. [[K7 s. 1992]]')}
 <ul><li><b>Primer afferent.</b> Nöromada kendini sürdüren spontan deşarj, kronik basıda belirgin mekanik duyarlılık gelişebilir. [[K7 s. 1993]] Reseptörlerin mekanik, termal ve kimyasal uyaranlara duyarlılığı ve adrenerjik reseptörlerin sayısı artabilir, sinirde inflamasyon eşlik edebilir. [[K7 s. 1992]]</li>
 <li><b>Lifler arası geçiş.</b> Demiyelinizasyon, komşu duyu lifleri ile ağrı lifleri arasında elektriksel kısa devreye izin verebilir. [[K7 s. 1993]] Efaptik iletim denen bu durumda hasar alanına uygulanan zararsız uyaran nosiseptif lifi etkinleştirir. [[K7 s. 1993]]</li>
 <li><b>Dorsal boynuz ve talamus.</b> Reseptif alanlar yeniden düzenlenince çevredeki sağlam sinirlerden gelen girdi hasar alanının sinyalini güçlendirebilir. [[K7 s. 1993]] Deafferente nöronların spontan etkinliği, dorsal boynuz veya talamik çekirdeklerde kendiliğinden deşarj ve WDR nöronlarında wind-up ağrıya katkıda bulunur. [[K7 s. 1993]]</li>
@@ -163,7 +167,7 @@ ${ag01bSekil('kronik','Hasar düzeyinden ağrıya gidin','Periferik sinirin, dor
 
 <section class="wrap blk ders-sec" id="ag01b-stres"><h2>Ağrının sistemik karşılığı</h2>
 <p class="intro">Akut ağrıda stres yanıtı genellikle ağrının şiddetiyle orantılıdır, orta veya şiddetli ağrı yeri neresi olursa olsun perioperatif iyileşmeyi olumsuz etkileyebilir. [[K7 s. 1994]]</p>
-${ag01bSekil('stres','Stres yanıtını organ düzeyinde izleyin','Afferent kol ağrı yollarından, efferent kol sempatik sinir sistemi ve endokrin yanıttan oluşur. [[K7 s. 1994]]')}
+${ag01bSekil('stres','Kesi ağrısı solunumu nasıl kısıtlar?','Afferent kol ağrı yollarından, efferent kol sempatik sinir sistemi ve endokrin yanıttan oluşur. [[K7 s. 1994]]')}
 <p>Sempatik çıkış iç organlarda artar ve adrenal medulladan katekolamin salınır, hormonal yanıta hipotalamus aracılı refleksler de katılır. [[K7 s. 1994]]</p>
 <ul><li><b>Dolaşım.</b> Hipertansiyon, taşikardi, miyokard uyarılabilirliğinde ve sistemik damar direncinde artış görülebilir. [[K7 s. 1994]] Normal ventrikül çoğunlukla debiyi artırır, işlevi bozuk ventrikülde debi azalabilir. [[K7 s. 1994–1995]] Miyokardın artan oksijen gereksinimi iskemiyi başlatabilir veya ağırlaştırabilir. [[K7 s. 1995]]</li>
 <li><b>Solunum.</b> Oksijen tüketimi ve karbondioksit üretimi artınca dakika ventilasyonu ve özellikle akciğer hastasında solunum işi artar. [[K7 s. 1995]] Toraks veya karın kesisi ağrısında göğüs duvarını koruyarak soluma tidal hacmi ve fonksiyonel rezidüel kapasiteyi düşürür. [[K7 s. 1995]] Atelektazi, akciğer içi şant, hipoksemi ve daha seyrek hipoventilasyon gelişebilir, vital kapasitenin azalması öksürmeyi ve sekresyon temizliğini bozar. [[K7 s. 1995]]</li>
@@ -175,7 +179,7 @@ ${ag01bSekil('stres','Stres yanıtını organ düzeyinde izleyin','Afferent kol 
 
 <section class="wrap blk ders-sec" id="ag01b-olcum"><h2>Hastanın tarifinden ölçüm aracına</h2>
 <p class="intro">Ağrının nerede ve ne zaman başladığını, nasıl hissedildiğini, neyle azalıp arttığını ve önceki tedavilerle zaman içinde nasıl değiştiğini sorun. [[K7 s. 1996]]</p>
-${ag01bSekil('olcum','Sorunuza uygun ölçüm aracını seçin','Ağrının şiddetini bildirmek ile niteliğini tarif etmek farklı ölçüm görevleridir. [[K7 s. 1997]]')}
+${ag01bSekil('olcum','McGill anketinde sözcük kümelerinin dağılımı','Ağrının şiddetini bildirmek ile niteliğini tarif etmek farklı ölçüm görevleridir. [[K7 s. 1997]]')}
 <p>Öykü ve muayenede ağrının yerini, tipini ve varsa sistemik sonuçlarını belirleyin, kronik ağrıya eşlik eden psikolojik bileşeni de araştırın. [[K7 s. 1996]] Anketler, vücut şemaları ve ölçekler hastanın ağrıyı ve yaşam kalitesine etkisini ifade etmesini kolaylaştırır. [[K7 s. 1996]] Direkt grafi, BT, MRG ve kemik sintigrafisi altta yatan nedeni aydınlatabilir, tedavi seçeneklerini belirlemeden önce değerlendirmeyi bütünleyin. [[K7 s. 1996–1997]]</p>
 <p>Psikolojik, sosyal ve kültürel etkenler öznel ağrı deneyimini biçimlendirir. [[K7 s. 1997]] Hasta doku hasarını, bedensel tepkiyi veya duygusal sıkıntıyı tarif ediyor olabilir, ölçülen özelliği baştan tanımlayın. [[K7 s. 1997]]</p>
 <ul><li><b>Sayısal derecelendirme.</b> Hasta ağrısının şiddetine bir sayı verir: 0 ağrı yok, 10 olabilecek en kötü ağrıdır. [[K7 s. 1997]]</li>
@@ -189,7 +193,7 @@ ${ag01bSekil('vas','VAS üzerinde işareti taşıyın','Ekrandaki şematik çizg
 
 <section class="wrap blk ders-sec" id="ag01b-psiko"><h2>Psikososyal etkenler ve işlev kaybı</h2>
 <p class="intro">Tıbbi inceleme nedeni açıklamıyorsa, ağrının şiddeti, niteliği veya süresi hasarla orantısızsa ya da psikososyal sorunlar belirginse davranışsal katkıyı değerlendirin. [[K7 s. 1998]]</p>
-${ag01bSekil('psiko','Klinik sorudan değerlendirme aracına','Psikolojik değerlendirme davranışsal etkenlerin rolünü aydınlatır. [[K7 s. 1998]]')}
+${ag01bSekil('psiko','Görüşmede ağrı ve duygusal sıkıntı','Psikolojik değerlendirme davranışsal etkenlerin rolünü aydınlatır. [[K7 s. 1998]]')}
 <p>Minnesota Çok Yönlü Kişilik Envanteri (MMPI) psikolojik etkenlere ilişkin klinik izlenimi değerlendirmeye yardım eder, organik ve işlevsel ağrıyı güvenilir biçimde ayıramaz. [[K7 s. 1998]] Depresyon kronik ağrıda sıktır, çekilen acının ne kadarına katkıda bulunduğunu ayırmak güçtür. [[K7 s. 1998]] Beck Depresyon Envanteri majör depresyonlu hastaların belirlenmesine yardımcı olur. [[K7 s. 1998]]</p>
 <p>İşlev kısıtlılığı ve yaşam kalitesi için Çok Boyutlu Ağrı Envanteri (MPI), SF-36, Ağrı Yetiyitimi İndeksi (PDI) ve Oswestry Yetiyitimi İndeksi (ODI) kullanılabilir. [[K7 s. 1998]] Ağrı ruhsal sıkıntı doğurabilir ve duygusal bozukluklar ağrıya eşlik edebilir, tedavi her iki sorunu da kapsar. [[K7 s. 1998]]</p>
 <h3>K7’de duygusal veya ilişkili bozukluğa öncelik verilen durumlar</h3>
@@ -207,7 +211,7 @@ ${ag01bSekil('emg','İğne EMG’sinde kayıt yerini bulun','İğne elektrot tek
 <li><b>Motor iletim.</b> Motor veya karma sinir supramaksimal uyarılır, ilgili kas üzerinden bileşik motor aksiyon potansiyeli kaydedilir. [[K7 s. 2000]] Uyaranla kas yanıtının başlangıcı arasındaki latans en hızlı ileten motor lifleri yansıtır. [[K7 s. 2000]] Genlik işlevsel motor ünite sayısı, süre sinirdeki iletim hızlarının dağılımı hakkında bilgi verir. [[K7 s. 2000]]</li>
 <li><b>İki uyarım yeri.</b> Aynı siniri iki noktadan uyarıp latansları karşılaştırmak iletim hızını belirlemeyi sağlar. [[K7 s. 2000]] Saf duyu siniri uyarıldığında aksiyon potansiyeli proksimalden veya distalden kaydedilebilir, distal kayıt antidromiktir. [[K7 s. 2000]]</li>
 </ul>
-${ag01bSekil('motor','Aynı motor kayıtta üç ölçümü bulun','İz şematiktir, uyarıdan yanıtın başlangıcına kadar geçen zaman ile kas yanıtının kendi süresi ayrı ölçümlerdir. [[K7 s. 2000]]')}
+${ag01bSekil('motor','Motor iletim çalışmasında uyarı yeri ve yanıt','İz şematiktir, uyarıdan yanıtın başlangıcına kadar geçen zaman ile kas yanıtının kendi süresi ayrı ölçümlerdir. [[K7 s. 2000]]')}
 <p>Kaydı okumaya uyarı anından başlayın ve önce kas potansiyelinin başlangıcını bulun. [[K7 s. 2000]] Bu aralığı belirledikten sonra kas yanıtına dönün: yanıtın büyüklüğü ile ne kadar sürdüğü, motor ünite sayısı ve iletim hızlarının dağılımı hakkında farklı soruları yanıtlar. [[K7 s. 2000]]</p>
 <ul><li><b>Dağılım.</b> Travma, bası veya tuzaklanmaya bağlı mononöropati, birden çok siniri tutan süreçten ayırt edilebilir. [[K7 s. 2000]] Akut ya da kronik polinöropatiler diyabet, alkol kötüye kullanımı, malnütrisyon, toksinler ve kemoterapötikler gibi ilaçlarla ilişkili, yaygın ve simetrik olabilir. [[K7 s. 2000]] Mononöropati multiplekste tutulum odaksal ve düzensiz dağılır. [[K7 s. 2000]]</li></ul></section>
 

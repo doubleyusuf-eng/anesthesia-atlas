@@ -61,7 +61,8 @@ const RS02C_DALLAR = {
     ['Komut almıyor', 'Komada', 'Sıcaklık yönetimi + beyin BT + EEG', 'K7’nin aktardığı 2020 şemasında hedefli sıcaklık yönetimi mümkün olan en kısa sürede başlatılır. [[K7 s. 2415]] Geri beslemeli soğutma cihazıyla 32–36 °C’de 24 saat hedeflenir, beyin BT’si alınır ve EEG izlenir. [[K7 s. 2415]]']
   ]
 };
-const rs02cSekil = (id, baslik) => `<div class="viz rs02c-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="rs02c_${id}">${(RS02C_DALLAR[id] || []).map(([ad,,,metin]) => '<p><b>'+ad+'</b> · '+metin+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+const rs02cDipnot = {arrest:'Şeritler şematiktir. [[K7 s. 2408]] [[K7 s. 2410]]', bradi:'EKG örneği şematiktir. [[K7 s. 2412]]', taki:'EKG örnekleri şematiktir. [[K7 s. 2413]]', sync:'İzler şematiktir. Enerji izinin başlangıcı şokun zamanını gösterir. [[K7 s. 2406–2407]]', bakim:'Kalp ve beyin eşzamanlı değerlendirilir. [[K7 s. 2415]]'};
+const rs02cSekil = (id, baslik) => `<div class="viz rs02c-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="rs02c_${id}">${(id === 'sync' ? [] : RS02C_DALLAR[id] || []).map(([ad,,,metin]) => '<p><b>'+ad+'</b> · '+metin+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${rs02cDipnot[id] ? '<p class="viz-foot">'+rs02cDipnot[id]+'</p>' : ''}</div>`;
 const RS02C_NAV = [
   ['arrest','Nabızsız ritim'], ['bradi','Bradikardi'], ['taki','Taşikardi'], ['sync','Kardiyoversiyon'],
   ['bakim','Arrest sonrası'], ['vaka','Travma vakası'], ['p1','Part I'], ['p2','Part II'], ['ozet','Özet']
@@ -95,7 +96,9 @@ ${rs02cSekil('taki','Perfüzyona ve QRS genişliğine göre yol seçin')}
 <li><b>Stabil geniş QRS · sotalol.</b> IV 100 mg (1,5 mg/kg) 5 dakikada verilir, uzamış QT’de kaçınılır. [[K7 s. 2414]]</li></ul></section>
 <section class="wrap blk ders-sec" id="rs02c-sync"><h2>Senkronize şokun zamanlaması</h2>
 <p class="intro">Senkronize moddaki defibrilatör enerjiyi yapışkan elektrotlar veya elde tutulan kaşıklar üzerinden QRS’nin R dalgasından hemen sonra verir. [[K7 s. 2406]]</p>
-${rs02cSekil('sync','İlk hazırlıktan sonraki şoka')}
+<ul>${RS02C_DALLAR.sync.map(([ad,,,metin]) => '<li><b>'+ad+'.</b> '+metin+'</li>').join('')}</ul>
+${rs02cSekil('sync','EKG ile şok çıkışını aynı zaman çizgisinde okuyun')}
+${rs02cSekil('cihaz','Monitör ve şoku ileten pedler')}
 <p>Nabızlı, semptomatik ve instabil reentran supraventriküler taşikardi veya VT’de senkronize kardiyoversiyon tercih edilir, instabil atriyal fibrilasyon ve flutterda da önerilir. [[K7 s. 2406]] Kavşak taşikardisi ile ektopik veya multifokal atriyal taşikardide hücreler kendiliğinden hızla depolarize olur. [[K7 s. 2406]] Şok bu otomatik odağı genellikle susturamaz, hızı artırabilir. [[K7 s. 2406]]</p></section>
 <section class="wrap blk ders-sec" id="rs02c-bakim"><h2>Dolaşım döndüğünde kalp ve beyni birlikte değerlendirin</h2>
 <p class="intro">Spontan dolaşımın geri dönmesi (ROSC), ilk stabilizasyondan yoğun bakım yönetimine geçişi başlatır. [[K7 s. 2406]] Kardiyak girişim ve nöroproteksiyon kararları eş zamanlı ele alınır. [[K7 s. 2415]]</p>

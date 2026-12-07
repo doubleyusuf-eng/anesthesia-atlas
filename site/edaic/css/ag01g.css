@@ -10,3 +10,11 @@
   [id^="ag01g-"] .sk-cz-p text { font-size: 43px !important; }
   [id^="ag01g-"] .sk-cz-p circle { r: 32px; }
 }
+
+/* Pupilla, sklera ve kornea ışık yansıması her iki temada da doğal görünür. */
+.ag01g-goz {
+  --paper: ivory;
+  --ink: black;
+  --muted: dimgray;
+  --warn-soft: bisque;
+}

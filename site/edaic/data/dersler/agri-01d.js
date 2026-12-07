@@ -111,7 +111,7 @@ SAYFALAR['dersler/agri/01d'] = {
 <nav class="wrap ders-nav" aria-label="Bu derste">${ag01dNav.map(([id, ad]) => '<button type="button" data-scroll="ag01d-' + id + '">' + ad + '</button>').join('')}</nav>
 <section class="wrap blk ders-sec" id="ag01d-sinir"><h2>Nöropatik ağrı ve diyabetik nöropati</h2>
 <p class="intro">Ataklar halinde gelen yanıcı, bazen saplanıcı ağrıya çoğu kez hiperpati eşlik eder. [[K7 s. 2016]]</p>
-${ag01dSekil('dagilim','Diyabette dağılımdan işlev kaybına')}
+${ag01dSekil('dagilim','Diyabetik polinöropatide eldiven-çorap dağılımı')}
 <p>Diyabetik nöropati, kozalji, fantom ekstremite ağrısı ve postherpetik nevralji bu örüntüyü gösterebilir. [[K7 s. 2016]] İnme, omurilik yaralanması ve multipl skleroz da olası nedenlerdir. [[K7 s. 2016]] Kanser ağrısı ve kronik bel ağrısı belirgin bir nöropatik bileşen taşıyabilir. [[K7 s. 2016]]</p>
 <p><a href="#/dersler/anatomi/08">Ağrı yollarının anatomisi</a> · <a href="#/dersler/agri/01b">Kronik ağrının mekanizmaları</a></p>
 <h3>Tedaviyi ne sınırlar?</h3><ul>
@@ -170,7 +170,7 @@ ${ag01dSekil('atak','Atağın yerini, süresini ve eşlikçisini eşleştirin')}
 <p>Gözde kızarıklık ve yaşarma, burun tıkanıklığı, pitoz ve Horner sendromu klasik eşlikçilerdir. [[K7 s. 2023]] Hastaların %90’ı erkektir. [[K7 s. 2023]] Atakta oksijen ve sfenopalatin blok, profilakside lityum, kısa süreli steroid ve verapamil kullanılabilir. [[K7 s. 2023]]</p></section>
 <section class="wrap blk ders-sec" id="ag01d-yuz"><h2>Şakakta künt ağrı mı, yüzde elektrik çarpması mı?</h2>
 <p class="intro">Temporal arteritte ağrı saatler içinde gelişir, trigeminal nevraljide tek bir ağrı atağı saniyeler ile dakikalar sürer. [[K7 s. 2024]]</p>
-${ag01dSekil('yuz','Eşlik eden bulgu tanı ve tedaviyi nasıl değiştirir?')}
+${ag01dSekil('yuz','Şakak, yanak ve çenede ağrının yeri')}
 ${ag01dSekil('temas','Trigeminal sinirin çıkışında damar teması')}
 <ul><li><b>Temporal arterit.</b> Ekstrakraniyal arterlerin inflamasyonudur ve ağrı bir ya da iki taraflı olabilir. [[K7 s. 2024]] Hastaların en az %50’sinde şakak tutulur ve saçlı deri çoğunlukla hassastır. [[K7 s. 2024]] Ağrı genellikle künt, bazen saplanıcıdır ve gece veya soğuk havada artabilir. [[K7 s. 2024]] Polimiyalji romatika, ateş ve kilo kaybı sık eşlik eder. [[K7 s. 2024]]</li>
 <li><b>Görme riski.</b> Özellikle 55 yaş üzerinde görülür, yıllık insidans yaklaşık 1/10.000’dir ve kadınlarda biraz daha sıktır. [[K7 s. 2024]] Oftalmik arter tutulumu körlüğe yol açabileceğinden erken tanı ve steroid tedavisi önemlidir. [[K7 s. 2024]]</li>
@@ -186,7 +186,11 @@ ${ag01dSekil('karin','Blok yanıtından olası kaynağa')}
 <li><b>Santral köken.</b> Danışmanlık ve biyogeribildirim eğitimi içeren multidisipliner tedaviye yanıt alınabilir. [[K7 s. 2025]]</li></ul></section>
 <section class="wrap blk ders-sec" id="ag01d-kanser"><h2>Kanser ağrısında neden, şiddet ve uygulama yolu</h2>
 <p class="intro">Kanserli hastanın ağrısı primer tümörden, metastazdan, sinir basısından, enfeksiyondan veya cerrahi, kemoterapi ve radyoterapiden kaynaklanabilir. [[K7 s. 2025]]</p>
-${ag01dSekil('basamak','Ağrı şiddetine göre oral analjezik seçimi')}
+<table class="tbl"><caption>Kanser ağrısında oral analjezik basamakları [[K7 s. 2025]]</caption><thead><tr><th scope="col">Ağrı</th><th scope="col">İlaç grubu</th><th scope="col">K7’deki örnekler</th></tr></thead><tbody>
+<tr><th scope="row">Hafif</th><td>Nonopioid</td><td>Aspirin, parasetamol veya NSAİİ [[K7 s. 2025]]</td></tr>
+<tr><th scope="row">Orta</th><td>“Zayıf” opioid</td><td>Kodein veya oksikodon [[K7 s. 2025]]</td></tr>
+<tr><th scope="row">Şiddetli</th><td>Güçlü opioid</td><td>Morfin veya hidromorfon [[K7 s. 2025]]</td></tr></tbody></table>
+${ag01dSekil('basamak','Oral basamaklar hangi durumda yeterli olur?')}
 <p>Ağrı kanserden bağımsız, akut veya kronik bir hastalığa da bağlı olabilir. [[K7 s. 2025]] Değerlendirmede tümörün türünü, evresini, metastaz varlığını ve uygulanan tedavileri birlikte ele alın. [[K7 s. 2025]] Cerrahi, radyoterapi, kemoterapi ve kapsamlı palyatif bakım sağkalımı uzatabilir. [[K7 s. 2029]] Sağkalım döneminde radyasyon fibrozu veya kemoterapiye bağlı periferik nöropati gibi nedenlerle akut ya da kronik ağrı görülebilir. [[K7 s. 2029]]</p>
 <ul><li><b>Oral basamaklar.</b> Kanser ağrısının çoğu oral analjeziklerle yönetilebilir. [[K7 s. 2025]] Kitap DSÖ yaklaşımını hafif ağrıda aspirin, parasetamol veya NSAİİ, orta ağrıda kodein veya oksikodon, şiddetli ağrıda morfin veya hidromorfon olarak aktarır. [[K7 s. 2025]]</li>
 <li><b>Zamanlama ve yol.</b> Çoğu durumda düzenli saatlerde tedavi verilir ve araya giren ağrı için kısa etkili ek ilaç hazır tutulur. [[K7 s. 2025]] Ağrı dirençliyse, hasta ağızdan alamıyorsa veya enteral emilim yetersizse parenteral tedavi gerekir. [[K7 s. 2025]]</li>

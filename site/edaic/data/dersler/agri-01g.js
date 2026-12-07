@@ -117,7 +117,12 @@ function ag01gOkuma(ad) {
   if (ad !== 'faset' && resim) return [resim.giris, ...resim.noktalar.map(n => n[3])];
   return AG01G_YOL[ad].map(y => y[3]);
 }
-const ag01gSekil = (ad, baslik) => `<div class="viz"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="ag01g_${ad}">${ag01gOkuma(ad).map(metin => '<p>'+metin+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+const ag01gSekil = (ad, baslik) => {
+  const okumalar = ag01gOkuma(ad);
+  const liste = AG01G_YOL[ad] ? '<ul>' + okumalar.map(m => '<li>' + m + '</li>').join('') + '</ul>' : '';
+  const yedek = liste ? '' : okumalar.map(m => '<p>' + m + '</p>').join('');
+  return liste + `<div class="viz"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="ag01g_${ad}">${yedek}</div><p class="viz-cap" aria-live="polite"></p></div>`;
+};
 const AG01G_NAV = [
   ['faset','Faset'], ['sakral','Transsakral'], ['pudendal','Pudendal'], ['tonus','Sempatik yanıt'],
   ['stellat','Stellat'], ['toraks','Torakal ve splanknik'], ['colyak','Çölyak'], ['pelvis','Pelvik hedefler'],
@@ -132,7 +137,7 @@ SAYFALAR['dersler/agri/01g'] = {
 <section class="wrap blk ders-sec" id="ag01g-faset">
 <h2>Faset eklemi mi, medial dal mı?</h2>
 <p class="intro">Bel ağrısında tanısal blok, lomber faset (zigapofizer) eklem hastalığının ağrıya ne ölçüde katkıda bulunduğunu değerlendirmeye yardım eder. [[K7 s. 2055]]</p>
-${ag01gSekil('faset','Hedef seçimi ve tanısal yanıt')}
+${ag01gSekil('faset','Bir faset eklemine ulaşan iki medial dal')}
 <p>Servikal, torakal ve lomber faset eklemlerine tanısal ve olası tedavi amaçlı enjeksiyon yapılabilir. [[K7 s. 2055]] Her eklem, üstündeki ve altındaki spinal sinirlerin primer arka dallarından ayrılan medial dallarla, yani en az iki komşu sinirden innerve olur. [[K7 s. 2056]]</p>
 <ul>
 <li><b>Lomber medial dal.</b> Floroskopi altında hasta yüzüstü yatırılır; arkadan öne projeksiyon lomber omurganın görülmesini kolaylaştırır. [[K7 s. 2056–2057]] Seçilen düzeyde 10 cm uzunluğunda 22 G iğne spinöz çıkıntının 3–4 cm lateralinden girilerek öne, transvers çıkıntıyla üst artiküler çıkıntının birleşimine yöneltilir. [[K7 s. 2057]] Kemik hedefin ilişkileri arkadan ve 30° oblik arkadan görünümde karşılaştırılabilir. [[K7 s. 2056]] Kitaptaki sol lomber medial dal bloğu oblik floroskopik görünümde gösterilir. [[K7 s. 2058]]</li>
@@ -142,7 +147,7 @@ ${ag01gSekil('faset','Hedef seçimi ve tanısal yanıt')}
 <li><b>Ablasyon çevresinde steroid.</b> İşlem sonrası nörit olasılığını teorik olarak azaltmak için ablasyondan önce veya sonra steroid enjeksiyonu düşünülebilir. [[K7 s. 2059]]</li>
 </ul>
 ${ag01gSekil('fasetkemik','Lomber vertebrada iğne ucunu bulun')}
-${ag01gSekil('yayilim','İğne yeri değişirse hangi komplikasyon beklenir?')}
+${ag01gSekil('yayilim','Eklem içi hacim ve kapsül gerilimi')}
 </section>
 <section class="wrap blk ders-sec" id="ag01g-sakral">
 <h2>Transsakral blokta hangi çıkış aranır?</h2>
@@ -165,14 +170,14 @@ ${ag01gSekil('litotomi','Transperineal yaklaşımda hasta pozisyonu')}
 <section class="wrap blk ders-sec" id="ag01g-tonus">
 <h2>İzole sempatik blok nasıl anlaşılır?</h2>
 <p class="intro">İntratekal, epidural veya paravertebral bloklarla sempatik liflere ulaşılabilir, ancak bu yaklaşımlar genellikle somatik lifleri de etkiler. [[K7 s. 2061]]</p>
-${ag01gSekil('tonus','Deri yanıtını seçin')}
+${ag01gSekil('tonus','Sempatik tonus ve deride kan akımı')}
 <p>Sempatik liflerin seçici bloğu ağrının sürmesinde sempatik sistemin rolünü araştırmaya, kimi hastalarda da uzun süreli rahatlama sağlamaya yarayabilir. [[K7 s. 2061–2062]] Sempatik yolların genel dağılımı için <a href="#/dersler/anatomi/05">Otonom sinir sistemi</a> dersine bakın.</p>
 <p><b>Sık endikasyonlar.</b> Refleks sempatik distrofi, visseral ağrı, akut herpetik nevralji, postherpetik ağrı ve periferik damar hastalığı bu gruptadır. [[K7 s. 2062]]</p>
 <details class="ag01g-yokla"><summary>Deri sıcaklığı ile somatik duyuyu neden birlikte değerlendirirsiniz?</summary><p>Sıcaklık artışı sempatik tonusun kaybıyla uyumludur; bloğun o bölgede izole sempatik nitelikte olmasını destekleyen eşlikçi bulgu somatik duyunun değişmeden kalmasıdır. [[K7 s. 2062]] İntratekal, epidural ve paravertebral yaklaşımlar ise çoğu zaman her iki lif grubunu birlikte etkiler. [[K7 s. 2061]]</p></details></section>
 <section class="wrap blk ders-sec" id="ag01g-stellat">
 <h2>Servikotorakal (stellat) blok</h2>
 <p class="intro">Baş, boyun, kol ve üst göğüs ağrısında kullanılan stellat blok genellikle bütün servikal gangliyonları ve üst torakal gangliyonları etkiler; daha büyük hacimlerle blok sıklıkla T5’e uzanır. [[K7 s. 2062]]</p>
-${ag01gSekil('stellat','İki teknikte doğrulama ve beklenen yanıt')}
+${ag01gSekil('stellat','Stellat blok sonrası göz bulguları')}
 <h3>Kolun sempatik lifleri nereden gelir?</h3>
 <p>Baş, boyun ve kolun büyük bölümünün sempatik lifleri dört servikal gangliyondan gelir; en büyüğü olan stellat gangliyon genellikle alt servikal gangliyonla ilk torakal gangliyonun birleşmesinden oluşur. [[K7 s. 2062]] Üstteki beş torakal gangliyon bütün toraks içi organlara, ayrıca T1 üzerinden kolun bir bölümüne sempatik lif verir. [[K7 s. 2062]]</p>
 <p>Bazı kişilerde T2–T3’ten ayrı bir yol izleyen Kuntz sinirleri aksillanın üst bölümünde brakiyal pleksusa katılır; stellat blok bu lifleri kaçırabilirken aksiller blok kapsar. [[K7 s. 2062]] Aksiller yaklaşım için <a href="#/dersler/klinik/23b">Brakiyal pleksus blokları</a> dersine bakın.</p>
@@ -194,7 +199,7 @@ ${ag01gSekil('stellat','İki teknikte doğrulama ve beklenen yanıt')}
 <section class="wrap blk ders-sec" id="ag01g-toraks">
 <h2>Torakal zincir ve splanknik sinirler</h2>
 <p class="intro">Splanknik blok, çölyak pleksus bloğuna göre daha az anestezik gerektirmesi ve lomber sempatik zinciri daha az etkilemesi nedeniyle tercih edilebilir. [[K7 s. 2064]]</p>
-${ag01gSekil('toraks','Torakal hedef ve analjeziye göre izlem')}
+${ag01gSekil('toraks','Torakal zincirden çölyak gangliyonlara')}
 <ul><li><b>Giriş ve hacim.</b> İğne T11 spinöz çıkıntısının alt ucu hizasında orta hattın 6–7 cm lateralinden girilerek floroskopi altında T12’nin anterolateral yüzüne ilerletilir. [[K7 s. 2065]] Her yana 10 mL lokal anestezik verilir. [[K7 s. 2065]]</li>
 <li><b>Plevra ve komşu yapılar.</b> Pnömotorakstan kaçınmak için iğne her zaman vertebra cismiyle temasta tutulur. [[K7 s. 2065]] Hipotansiyon gelişebilir; sağda azigos veni, solda hemiazigos veni ve duktus torasikus yaralanabilir. [[K7 s. 2065]]</li>
 <li><b>Sonraki girişim.</b> Ağrı azalırsa rahatlamanın plasebo etkisine bağlı olup olmadığını değerlendirmek için blok tekrarlanabilir. [[K7 s. 2065]] Ablasyonda pnömotoraks riski nedeniyle önce tek tarafın, diğer tarafın ise başka bir gün yapılması önerilir. [[K7 s. 2065]]</li></ul>
@@ -210,12 +215,12 @@ ${ag01gSekil('colyak','Görüntü değişince iğne ucu nerede aranır?')}
 <li><b>Damar içi enjeksiyon.</b> Vena kavaya enjeksiyonun ağır sistemik reaksiyon oluşturma olasılığı aort içine enjeksiyondan daha yüksektir. [[K7 s. 2066]]</li>
 <li><b>Diğer yaralanmalar.</b> Daha seyrek olarak pnömotoraks, retroperitoneal kanama, böbrek veya pankreas yaralanması ve cinsel işlev bozukluğu görülebilir. [[K7 s. 2066]] Adamkiewicz arterinin spazmı veya hasarı nadiren paraplejiye yol açabilir. [[K7 s. 2066]]</li>
 <li><b>Bağırsak ve sırt.</b> Sempatik zincir bloğuyla parasempatik etkinlik görece baskın kalabilir; bağırsak hareketleri artabilir ve ishal gelişebilir. [[K7 s. 2066]] Sırt ağrısı da sık bir yan etkidir. [[K7 s. 2066]]</li></ul>
-${ag01gSekil('celyanetki','Belirtiden mekanizmaya')}
+${ag01gSekil('celyanetki','Çölyak blok sonrası bağırsak hareketi')}
 </section>
 <section class="wrap blk ders-sec" id="ag01g-pelvis">
 <h2>Pelviste ağrının kaynağına göre hedef seçimi</h2>
 <p class="intro">Lomber zincir pelvik pleksusa sempatik lif verir; superior hipogastrik pleksus pelvik organların visseral duyu liflerini de taşır. [[K7 s. 2067–2068]]</p>
-${ag01gSekil('pelvis','Ağrı dağılımını seçin')}
+${ag01gSekil('pelvis','Pelvik hedeflerin kemik işaretleri')}
 <h3>Lomber sempatik zincir</h3>
 <p>Torakal zincirin devamında üç ila beş lomber gangliyon bulunur; bunlar pelvik pleksus ve gangliyonlara lif gönderir. [[K7 s. 2067]] Torakal gangliyonlara göre vertebra cisimlerinin daha anteromedialinde, psoas kası ve fasyasının önündedirler. [[K7 s. 2067]] Zincir sağda genellikle vena kavanın arkasında, solda aortun hemen lateralindedir. [[K7 s. 2067]]</p>
 <ul><li><b>Tek iğne tekniği.</b> En sık yüzüstü ya da yan yatan hastada sağ veya sol L3 düzeyinden uygulanır. [[K7 s. 2067]] Spinöz çıkıntının üst kenarı hizasında girilen iğne, orta hatta uzaklığına göre transvers çıkıntının üstünden ya da hemen lateralinden ilerletilir; sıklıkla floroskopi veya ultrason kullanılır. [[K7 s. 2067]]</li>
@@ -223,7 +228,7 @@ ${ag01gSekil('pelvis','Ağrı dağılımını seçin')}
 <h3>Superior hipogastrik pleksus</h3>
 <p>Serviks, uterus, mesane, prostat veya rektum kanserine bağlı pelvik ağrı bu blok için sıklıkla uygundur; kanser dışı kronik pelvik ağrısı olan bazı kadınlarda da etkili olabilir. [[K7 s. 2068]] Pleksus bu organlardan gelen visseral duyu lifleriyle lomber sempatik zincirden gelen postgangliyonik lifleri birlikte taşır. [[K7 s. 2068]]</p>
 <p>Pleksus genellikle L5 cismi düzeyinde, orta hattın biraz solunda ve aort bifurkasyonunun altındadır. [[K7 s. 2068–2069]] Lifler sağ ve sol dallara ayrılıp her iki yanda inferior hipogastrik ve pelvik pleksuslar üzerinden organlara iner; inferior hipogastrik pleksus ayrıca S2–S4’ten pregangliyonik parasempatik lif alır. [[K7 s. 2069]]</p>
-${ag01gSekil('hipogastrik','Giriş noktasından retroperitoneal enjeksiyona')}
+${ag01gSekil('hipogastrik','Aort çatallanmasının altında hipogastrik pleksus')}
 <p><b>Riskler.</b> Damar içi enjeksiyon ile geçici bağırsak ve mesane işlev bozukluğu görülebilir; alternatif transdiskal yol ayrıca diskit riski taşır. [[K7 s. 2069]]</p>
 <h3>Ganglion impar (Walther gangliyonu)</h3>
 <p>Sempatik trunkusların en kaudal bölümünde, en alttaki iki pelvik sempatik gangliyon sıklıkla birleşerek koksiksin hemen önünde, orta hatta tek bir gangliyon oluşturur. [[K7 s. 2069]]</p>

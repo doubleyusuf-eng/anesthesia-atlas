@@ -29,7 +29,7 @@ VERI.sorular = VERI.sorular || {};
   <h2>Palyatif bakım ve hospis: tanımlar, ekip, YBÜ entegrasyonu ve sonuçlar</h2>
   <p class="intro">DSÖ ve İleri Palyatif Bakım Merkezi (CAPC) palyatif bakımı, herhangi bir yaş ve evredeki ciddi hastalıkta tam şifa sağlayacak tedavilerle eşzamanlı olarak fiziksel, psikososyal ve manevi acıyı önleyen ve hafifleten disiplinler arası yaklaşım olarak tanımlar. ${K8('62–63')}</p>
 
-  ${sekil('palyatif', 'Evde hospis ziyaretinde kim ne sağlar?', `Hasta, ailesi ve ziyaretçi hemşireyi seçerek evde sunulan hizmetleri inceleyin. ${K8(67)}`)}
+  ${sekil('palyatif', 'Evde hospis ziyaretinde kim ne sağlar?', `Hemşire, hasta, ayarlanabilir yatak ve bakım veren üzerindeki noktalar evde hospis hizmetlerini gösterir. ${K8(67)}`)}
 
   <h3>Ciddi hastalıkta bakım ne zaman başlar?</h3>
   <p>Hasta ağrısını ilk kez anlattığında henüz tanıya yönelik tedavi alıyor olabilir. Bu aşamada semptomu araştırmak, bakım verenin kaygısını anlamak ve hastanın tedaviden beklentisini sormak palyatif bakımın parçasıdır. Hasta ağırlaştıkça hastalığı değiştiren tedavinin ve rahatlatıcı bakımın göreli ağırlığı değişir. Ölümden sonra da ekibin aileyle ilişkisi yas desteği biçiminde sürebilir. ${K8('62–64')}</p>
@@ -92,7 +92,7 @@ VERI.sorular = VERI.sorular || {};
   <p>2004’te 1000’den fazla ileri kanser hastasını kapsayan seride 30 günlük morbidite %29, mortalite %11’di. Hastaların %80’inde belirti hafifledi. 2011’deki 227 kişilik seride aynı sonuçlar sırasıyla %20, %4 ve %90’dı. ${K8(68)} Otuz günlük sonuçlarda belirtinin hafiflemesi, morbidite ve mortalite ayrı sonlanımlardır. Bir hastanın belirtisi azalırken ameliyata bağlı bir komplikasyon da gelişebilir. Yazarlar seriler arasındaki iyileşmenin bir bölümünü ortak karara ve daha iyi hasta seçimine bağlamıştır. Bu yorum bir neden-sonuç karşılaştırmasına dayanmaz. ${K8('68')}</p>
   <p>Risk görüşmesinde yalnız komplikasyon adlarını sıralamak hastanın kendisini sonuçların içinde görebilmesine yetmez. Ameliyatın gerektireceği iyileşme süreci, bilişsel ve fiziksel işlevde olası değişiklikler, uzamış ventilasyon, diyaliz veya bakımevi gereksinimi ve eve dönme olanağı somutlaştırılır. ${K8('68–69, 71')} Aynı konuşmada ameliyatsız tedaviyle hangi bakımın sürdürüleceği de açıklanır. Her iki seçeneğin sonuçları için hastanın ek hastalıkları ve işlemin kendine özgü riskleri hesaba katılır. ${K8('68–69')}</p>
   <p>En iyi/en kötü durum aracında kalemle kâğıda çizilen her çizgi ayrı bir tedavi seçeneğidir. Uçlar iki olası yaşam deneyimini, aradaki oval klinisyenin kanıt ve deneyimine göre en muhtemel gördüğü seyri anlatır. Oval her zaman ortada durmaz. Hekim iki çizgiyi anlatırken hasta özellikle hangi sonucun kendisi için kabul edilebilir olduğuna karar verebilir. ${K8('68–69')}</p>
-  ${sekil('karar', 'Aynı hasta için iki sonuç yelpazesi', `Yıldız en iyi, oval en olası, kare en kötü sonucu gösterir. Dikey uzaklık bir olasılık ya da süre ölçeği değildir. ${K8(69)}`)}
+  ${sekil('karar', 'Aynı hasta için iki sonuç yelpazesi', `Her çizgide yıldız en iyi, oval en olası, kare en kötü sonucu gösterir. Seçtiğiniz sonucun iki tedavideki karşılığını halkalar belirtir. Dikey uzaklık bir olasılık ya da süre ölçeği değildir. ${K8(69)}`)}
 
   <p>Odak gruplarında yaşlı hastalar ve yakınları farklı yolları yan yana görmenin karar vermeyi kolaylaştırdığını bildirmiştir. Cerrahlar ise çizimin konuşmaya bir düzen verdiğini ve ameliyatsız seçenekte de hastanın bakımının süreceğini açıklamayı kolaylaştırdığını belirtmiştir. Bunlar aracın nasıl algılandığına ilişkin nitel bulgulardır. Araç, belirli bir hastanın kaç hafta yaşayacağını hesaplayan bir model değildir. ${K8('68–69')}</p>
   <h3>Anestezi değerlendirmesinde üç zaman noktası</h3>
@@ -141,7 +141,7 @@ VERI.sorular = VERI.sorular || {};
   <p>Maneviyat kişinin yaşamına anlam ve amaç veren, kendisini çevresine bağlı hissettiren deneyimleri kapsar. Din bunun bir parçası olabilir. Swinton’ın yoğun bakımda ölmekte olan 70 hastanın bakımını inceleyen nitel çalışmasında aileler ve klinisyenler bu boyutun ölümden önce, ölüm sırasında ve sonrasında önem taşıdığını belirtmiştir. İnançların tedavi kararını nasıl etkilediğini öğrenmek isteyen hekim, önce hastanın bu konuyu konuşmak isteyip istemediğini sorabilir. ${K8('72')} “Din ya da maneviyatın yaşamınızda nasıl bir yeri var?” sorusu bu görüşmeyi açabilir. ${K8(72)}</p>
   <p>Bir aile tanının hastadan saklanmasını istediğinde önce bu isteğin ardındaki kaygıyı empatiyle dinleyin. Ülkelerin ve ailelerin bilgiyi açıklama konusundaki alışkanlıkları değişebilir. ${K8('72–73')} Uzmanların önerdiği yaklaşım, kararı hastanın tercihine bağlamaktır. “Bu bilgiyi doğrudan siz mi almak istersiniz, yoksa önce seçtiğiniz bir yakınınızla mı konuşalım?” diye sorabilirsiniz. ${K8(72)}</p>
 
-  ${sekil('iletisim', 'Aile tanının saklanmasını istediğinde', `Hangi yolun izleneceğini, karar verebilen hastanın bilgi paylaşımı tercihi belirler. ${K8(72)}`)}
+  ${sekil('iletisim', 'Aile tanının saklanmasını istediğinde', `Önce ailenin kaygısını dinleyin. Görüşmeye kimin katılacağını karar verebilen hastanın tercihi belirler. ${K8(72)}`)}
 </section>
 
 <section class="wrap blk ders-sec" id="ag02a-protokol">
@@ -158,7 +158,7 @@ VERI.sorular = VERI.sorular || {};
   </ol>
   <p>Hasta ve ailesiyle görüşürken bütün iletişim araçlarını sırayla tamamlamak gerekmez. Kaynak, kılavuzların birbirine üstünlüğünü sınayan çalışma olmadığını ve belirli bir kılavuzun hasta ya da aile sonuçlarına etkisinin seyrek incelendiğini belirtir. ${K8('72')}</p>
   <h3>Aile toplantısı, kötü haber ve duyguya yanıt</h3>
-  ${sekil('protokol', 'Kötü haber görüşmesi için ortamı hazırlamak', `Görüşmenin mekânını ve katılımcılarını seçerek her birinin iletişimdeki rolünü inceleyin. ${K8(74)}`)}
+  ${sekil('protokol', 'Kötü haber görüşmesi için ortamı hazırlamak', `Kapalı kapı görüşmenin mahremiyetini, kişiler üzerindeki noktalar ise bilgi tercihini, hastanın değerlerini ve empatik yanıtı gösterir. ${K8(74)}`)}
 
   <p>Aile toplantısına kimlerin katıldığını açıklamak, ekibi ve aileyi birbirine tanıtmak yararlı bir başlangıçtır. Yakının hastaya şimdiye kadar ne söylendiğini kendi sözcükleriyle anlatması istenir. Ardından toplantının amacı özetlenir. Bu açılış hem bilgi boşluğunu ortaya çıkarır hem de uzun bir klinik sunumdan önce ailenin asıl sorusunun duyulmasını sağlar. ${K8('72')} YBÜ’ye yatıştan sonraki ilk 72 saatte yapılan aile görüşmeleri mortalite artışı olmadan daha kısa hastane yatışıyla ilişkili bulunmuştur. ${K8('72, 74')}</p>
   <p><strong>VALUE ile aile toplantısı (Kutu 52.2).</strong> Yakın, hastanın geçen yıl içinde neleri yapamaz hâle geldiğini anlattığında verdiği bilginin değerini belirtin (V). Üzüntüsünü kabul edin (A) ve ona sessizce kulak verin (L). Hastayı bir insan olarak tanımaya çalışın (U) ve ailenin sorularına yer açın (E). ${K8('74')} Lautrette ve arkadaşlarının 2007 çalışmasında bu görüşme yas broşürüyle birlikte uygulandı. Üçüncü ayda aile üyeleri daha az psikolojik sıkıntı bildirdi. ${K8('72, 74')}</p>

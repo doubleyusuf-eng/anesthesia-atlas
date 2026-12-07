@@ -114,12 +114,18 @@ ${sekil('tibia','Proksimal tibiada intraosseöz erişim')}
 <li><b>Endotrakeal.</b> Kitabın aktardığı öneride yalnız IV ve IO uygulama yapılamıyorsa tüp ucunu geçen kateterden lidokain, adrenalin, atropin, nalokson veya vazopressin verilebilir, bikarbonat verilmez. [[K7 s. 2399]] Erişkinde IV dozun 2–2,5 katı 5–10 mL serum fizyolojik veya distile suyla seyreltilir, tüpe geri kaçan sıvı soluk sonu CO₂ ölçümünü yanıltabilir. [[K7 s. 2399]]</li></ul></section>
 <section class="wrap blk ders-sec" id="rs02b-ilac"><h2>Ritim ve dolaşım hedefine göre ilaçlar</h2>
 <p class="intro">Nabızsız VT/VF ile perfüzyonu koruyan taşikardide amiodaronun başlangıç dozu ve veriliş hızı farklıdır. [[K7 s. 2396]]</p>
-${sekil('amiodaron','Amiodaronu hangi ritim için hazırlıyorsunuz?')}
+<table class="tbl"><thead><tr><th scope="col">Ritim</th><th scope="col">Erişkin</th><th scope="col">Çocuk</th></tr></thead><tbody>
+<tr><th scope="row">Şoka dirençli VF / nabızsız VT</th><td>300 mg hızlı IV/IO, 20–30 mL serum fizyolojik veya dekstrozlu suda seyreltilmiş. İkinci doz 150 mg, enfarktüs şüphesinde ek dozdan kaçınılır. [[K7 s. 2396]] [[K7 s. 2402]]</td><td>5 mg/kg. [[K7 s. 2396]]</td></tr>
+<tr><th scope="row">Perfüzyonlu taşikardi</th><td>10 dakikada 150 mg, ardından 6 saat 1 mg/dk, sonra 0,5 mg/dk. Gerektiğinde ek 150 mg infüzyonlarla toplam 2 g’a kadar çıkılabilir. [[K7 s. 2396]]</td><td>5 mg/kg IV/IO yükleme, en çok 15 mg/kg/gün. [[K7 s. 2396]]</td></tr></tbody></table>
+${sekil('amiodaron','Perfüzyonlu taşikardide erişkin yükleme dozu')}
 <p>Doz kartları K7 Tablo 55–3’ün erişkin ve çocuk uygulamalarını gösterir. [[K7 s. 2394–2397]] <a href="#/dersler/farmakoloji/15a">Supraventriküler taşiaritmi ilaçları</a> · <a href="#/dersler/farmakoloji/15b">Ventriküler antiaritmikler</a> · <a href="#/dersler/farmakoloji/13a">Katekolaminler</a></p>
 <div class="rs02b-kartlar">${ilaclar.join('')}</div></section>
 <section class="wrap blk ders-sec" id="rs02b-destek"><h2>Elektrolit, asit-baz ve hacim tedavisi</h2>
 <p class="intro">Kalsiyum klorür, sodyum bikarbonat ve bretilyum rutin resüsitasyon ilaçları tablosunda yer almaz. [[K7 s. 2403]]</p>
-${sekil('destek','Altta yatan bozukluğu seçin')}
+<ul><li><b>Kalsiyum.</b> Belgelenmiş hipokalsemi, hiperkalemi, hipermagnezemi veya kalsiyum kanal blokeri doz aşımında %10 kalsiyum klorür 2–4 mg/kg, 10 dakikada bir verilebilir. [[K7 s. 2403]]</li>
+<li><b>Bikarbonat.</b> Kılavuzlarda rutin önerilmez; yalnız önceden metabolik asidoz, hiperkalemi, trisiklik antidepresan veya barbitürat doz aşımında 0,5–1 mEq/kg düşünülür. [[K7 s. 2403]]</li>
+<li><b>Hacim.</b> Akut kan kaybı, diyabetik ketoasidoz veya yanıkta intravasküler hacim azalmışsa kolloid veya dengeli tuz çözeltisi kullanılır. [[K7 s. 2404]]</li></ul>
+${sekil('destek','Plazmadan hücreye hangi molekül geçer?')}
 <p>Bikarbonat H⁺ ile birleşerek karbonik asit oluşturur, bu da CO₂ ve suya ayrılır ve plazma pH’sı yükselir. [[K7 s. 2403]] CO₂ hücre zarını ve kan-beyin bariyerini kolayca geçerken bikarbonat geçemez, arteriyel hiperkapni hücre içi asidoza yol açar. [[K7 s. 2403]]</p>
 <p>Şok başarısı arteriyel pH ile ilişkili değildir, ancak miyokard içinde CO₂ artışı resüsitasyon başarısını azaltabilir. [[K7 s. 2403]] Bikarbonat ozmolaliteyi ve oksihemoglobin ayrışma eğrisini olumsuz etkileyebilir, kitap eşlik eden respiratuvar ve metabolik asidoz için etkili alveoler hiperventilasyon ve yeterli doku perfüzyonunu vurgular. [[K7 s. 2403]]</p>
 <p>Dekstrozlu sıvılar nörolojik sonucu kötüleştirebilir ve hiperozmolar diüreze yol açabilir, hipoglisemi şüphesi dışında kaçınılır. [[K7 s. 2404]] Serbest su sağlayan %5 dekstroz serebral ödeme yol açabilir. [[K7 s. 2404]]</p></section>
