@@ -12,7 +12,7 @@
     param: [{ ...sicaklik, ad: 'Son sıcaklık' }],
     egriler: [{ f: (t, p) => ozisi[p.madde] * (t - 15) }],
     noktalar: (p) => [{ x: p.t, y: ozisi[p.madde] * (p.t - 15) }],
-    okuma: (p) => 'Başlangıç 15 °C iken 1 g ' + (p.madde === 'su' ? 'su' : 'demir') +
+    okuma: (p) => 'Başlangıç 15 °C iken 1 g ' + (p.madde === 'su' ? 'Su' : 'Demir').toLowerCase() +
       ' için gereken ısı ' + sayi(ozisi[p.madde]) + ' × ' + sayi(p.t - 15) + ' = <b>' +
       sayi(ozisi[p.madde] * (p.t - 15), 3) + ' J</b> olur. [[K6 s. 57]]',
   });

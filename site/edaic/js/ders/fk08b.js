@@ -69,9 +69,9 @@
       'Daralan kesitte izleyiciler hızlanır. Boğazdaki daha düşük duvar basıncı, sütunun daha alçak seviyesiyle gösterilir. [[K6 s. 146–148]]'
   });
 
-  const valfler = { Mavi:[2,24], Beyaz:[4,28], Turuncu:[6,31], Sarı:[8,35], Kırmızı:[10,40], Yeşil:[15,60] };
+  const valfler = { mavi:[2,24,'Mavi','blue'], beyaz:[4,28,'Beyaz','white'], turuncu:[6,31,'Turuncu','darkorange'], sari:[8,35,'Sarı','gold'], kirmizi:[10,40,'Kırmızı','firebrick'], yesil:[15,60,'Yeşil','seagreen'] };
   VIZ.fk08b_valf = el => SEKIL.sahne(el,{
-    ...boyut,baslik:'Venturi valfinin boyuna kesiti',secenek:secim('valf','Valf rengi',Object.keys(valfler)),
+    ...boyut,baslik:'Venturi valfinin boyuna kesiti',secenek:{ id:'valf', ad:'Valf rengi', liste:Object.entries(valfler).map(([d,v])=>({ d, ad:v[2] })) },
     ciz(S,t,p) {
       const [q,o]=valfler[p.valf], bit=145+18+(60-o)*.7;
       let res='';
@@ -82,13 +82,12 @@
         const x=(145+bit)/2;
         res+=iz(S,[ [x,y(76)],[x,y(46)],[x+6,y(29)],[198,y(13)],[244,y(8)],[338,y(10)] ],t,'clin',6);
       }
-      const renkler={Mavi:'blue',Beyaz:'white',Turuncu:'darkorange',Sarı:'gold',Kırmızı:'firebrick',Yeşil:'seagreen'};
-      res+='<path d="M82 73 L91 76 V84 L82 82 Z M82 139 L91 136 V128 L82 130 Z" fill="'+renkler[p.valf]+'" stroke="'+S.renk('muted')+'" stroke-width="1"/>';
+      res+='<path d="M82 73 L91 76 V84 L82 82 Z M82 139 L91 136 V128 L82 130 Z" fill="'+valfler[p.valf][3]+'" stroke="'+S.renk('muted')+'" stroke-width="1"/>';
       res+=iz(S,[ [15,106],[135,106],[205,106],[341,106] ],t,'basic',9);
       return res+S.t(17,60,'Saf O₂')+S.t(174,22,'Oda havası',ortala)+S.t(343,62,'Maskeye',{a:'end'})+
         S.t(20,193,q+' L/dk O₂')+S.t(340,193,'Karışım  %'+o,{a:'end',c:'b'});
     },
-    metin:p=>p.valf+' valfte besleme '+valfler[p.valf][0]+' L/dk olduğunda yan pencerelerden katılan hava ile %'+valfler[p.valf][1]+' oksijen elde edilir. Açıklıklar şematiktir. [[K6 s. 148–149]]'
+    metin:p=>valfler[p.valf][2]+' valfte besleme '+valfler[p.valf][0]+' L/dk olduğunda yan pencerelerden katılan hava ile %'+valfler[p.valf][1]+' oksijen elde edilir. Açıklıklar şematiktir. [[K6 s. 148–149]]'
   });
 
   VIZ.fk08b_coanda = el => SEKIL.sahne(el,{

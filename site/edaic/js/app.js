@@ -111,5 +111,7 @@
 
   window.addEventListener('hashchange', ciz);
   ciz();
+  // dil seçici: öteki dile geçerken aynı sayfada kal (rota korunur)
+  document.querySelectorAll('.lang-switch a').forEach((a) => a.addEventListener('click', () => { a.href = a.getAttribute('href').split('#')[0] + location.hash; }));
   window.EDAIC_APP = { ciz };
 })();

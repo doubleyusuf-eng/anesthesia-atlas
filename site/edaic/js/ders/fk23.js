@@ -129,7 +129,7 @@
       const cw=p.kip==='Sürekli dalga', mid=crossing(p.kip==='Atımlı · derin'?169:103);
       const lo=cw?57:mid-8,hi=cw?210:mid+8;
       return s+S.cizgi([ [beamX(lo),lo],[beamX(hi),hi] ],{renk:'accent',w:4})+path(S,`M${beamX(lo)-8} ${lo-3}l16 6 M${beamX(hi)-8} ${hi-3}l16 6`,'none','accent',2)+label(S,x,236,cw?'Tüm hat':'Seçilen hacim');
-    },metin:p=>p.kip==='Sürekli dalga'?'Işının kestiği iki damarın akımı aynı kayda girer. [[K6 s. 383]]':`Örnekleme kapısı ${p.kip.includes('derin')?'derindeki':'yüzeydeki'} damara yerleşir. Hız bilgisi yalnız bu hacimden gelir. [[K6 s. 383]] Şekildeki damar açısı şematiktir. Akım ışına dik olursa Doppler etkisi kaybolur. [[K6 s. 392]]`
+    },metin:p=>p.kip==='Sürekli dalga'?'Işının kestiği iki damarın akımı aynı kayda girer. [[K6 s. 383]]':`Örnekleme kapısı ${p.kip==='Atımlı · derin'?'derindeki damara':'yüzeydeki damara'} yerleşir. Hız bilgisi yalnız bu hacimden gelir. [[K6 s. 383]] Şekildeki damar açısı şematiktir. Akım ışına dik olursa Doppler etkisi kaybolur. [[K6 s. 392]]`
   });
 
   VIZ.fk23_zayiflama = el => SEKIL.sahne(el,{
@@ -192,9 +192,9 @@
     secenek:sec('İncele',['Aksiyal','Lateral','Yakın alan · dar prob','Yakın alan · geniş prob']),
     param:[{id:'f',ad:'Frekans',min:2,max:19,deger:8,adim:1,birim:'MHz'}],
     ciz(S,t,p){
-      const x=S.w*.24, top=63, bottom=234, wide=p.kip.includes('geniş');
+      const x=S.w*.24, top=63, bottom=234, wide=p.kip==='Yakın alan · geniş prob';
       const aperture=wide?41:28, focus=82+3.4*p.f+(wide?40:0);
-      const axial=p.kip==='Aksiyal', field=p.kip.startsWith('Yakın');
+      const axial=p.kip==='Aksiyal', field=wide||p.kip==='Yakın alan · dar prob';
       const radius=y=>y<focus?aperture-(aperture-7)*(y-top)/(focus-top):7+(y-focus)*.47;
       let d=tissue(S,9,top,S.w*.47,bottom-top)+head(S,x,top-3,aperture/48);
       const envelope=[top,focus,bottom].map(y=>[x-radius(y),y]);
