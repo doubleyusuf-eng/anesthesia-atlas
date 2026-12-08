@@ -1,0 +1,140 @@
+/* K3, s. 376–380. Molekül yüzeyleri ve zincir uzunlukları şematiktir. */
+(function () {
+  'use strict';
+  const VIZ = window.VIZ;
+  const group = (x, y, svg) => `<g transform="translate(${x} ${y})">${svg}</g>`;
+  const path = (S, d, stroke, fill = 'none', width = 2) =>
+    `<path d="${d}" fill="${S.renk(fill)}" stroke="${S.renk(stroke)}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const label = (S, x, y, value, color = 'ink') => S.t(x, y, value, { a: 'middle', c: 'b', renk: color });
+  const choice = (ad, items) => ({ id: 'mode', ad, liste: items.map(d => ({ d, ad: d })) });
+  const progress = t => Math.min(1, Math.max(0, (t - 0.35) / 3.5));
+
+  // Glikozidik bağlarla birleşen halkalar ve dışa uzanan sülfat yan grupları.
+  function heparin(S, x, y, rings) {
+    let svg = '';
+    for (let i = 0; i < rings; i++) {
+      const dy = Math.sin(i * 0.8) * 4;
+      let unit = path(S, 'M-7 -2 L-3 -8 L5 -7 L9 0 L4 7 L-4 6 Z', 'clin', 'clin-soft');
+      if (i + 1 < rings) unit += path(S, 'M8 1 l6 3 5 -4', 'clin');
+      unit += path(S, i % 2 ? 'M4 7 l3 6 4 1' : 'M-3 -8 l-4 -5 -4 0', 'clin', 'none', 1.5);
+      svg += group(i * 24, dy, unit);
+    }
+    return group(x, y, svg);
+  }
+
+  const surfaces = {
+    at: ['basic', 'M-42 9 C-47 -6 -37 -19 -25 -18 C-20 -34 -4 -36 6 -25 Q17 -19 21 -23 C33 -28 39 -15 33 -6 Q26 2 38 9 C48 21 34 32 22 28 Q14 38 1 31 C-15 37 -22 27 -23 23 Q-40 28 -42 9Z',
+      'M-32 6 Q-33 -8 -23 -8 Q-12 -7 -12 -17 M-15 19 Q-5 8 5 17 T25 18 M0 -15 Q13 -10 18 -15'],
+    thrombin: ['accent', 'M-28 -6 Q-32 -23 -17 -25 Q-7 -33 3 -23 C19 -31 31 -16 25 -6 Q38 3 28 14 Q28 27 13 24 C0 33 -11 20 -17 18 Q-33 18 -27 6 L-19 1 Z',
+      'M-17 -15 Q-8 -21 0 -13 T15 -13 M-9 10 Q1 2 10 12 L18 10'],
+    xa: ['ok', 'M-29 -7 Q-34 -19 -18 -23 Q-7 -32 2 -20 L12 -24 Q28 -22 23 -9 C38 -6 36 9 23 13 Q20 28 8 21 Q-6 32 -15 19 Q-29 21 -28 9 L-19 2 Z',
+      'M-20 -13 Q-11 -20 -5 -11 T10 -11 M-10 12 Q-2 6 5 12 T18 10'],
+  };
+  function protein(S, x, y, type) {
+    const [color, outline, folds] = surfaces[type];
+    return group(x, y, path(S, outline, color, color + '-soft') + path(S, folds, color, 'none', 1.6));
+  }
+
+  // Aynı ölçekte iki görünüm. Telefonda yukarıdan aşağıya okunur.
+  function pair(S, first, second) {
+    return S.dar
+      ? group(20, 0, first) + S.cizgi([ [20, 171], [340, 171] ], { renk: 'line', w: 1 }) + group(20, 179, second)
+      : group(5, 4, first) + S.cizgi([ [320, 14], [320, 165] ], { renk: 'line', w: 1 }) + group(335, 4, second);
+  }
+  const paired = { vb: [640, 179], vbDar: [360, 352], hareket: true, sure: 6 };
+
+  function binding(S, heading, target, rings, approach, outcome) {
+    const x = 215 - 56 * approach;
+    return label(S, 150, 24, heading)
+      + heparin(S, 46, 124, rings)
+      + protein(S, 102, 95, 'at') + protein(S, x, 89 - 17 * (1 - approach), target)
+      + label(S, 100, 55, 'AT-III', 'basic')
+      + label(S, x + 12, 45, target === 'xa' ? 'Xa' : 'IIa', target === 'xa' ? 'ok' : 'accent')
+      + label(S, 150, 157, outcome);
+  }
+  VIZ.a24b_ufh = el => SEKIL.sahne(el, {
+    ...paired, baslik: 'Formation of the antithrombin–thrombin complex on heparin',
+    ciz: (S, t) => pair(S,
+      binding(S, 'Before binding', 'thrombin', 9, 0, 'Long heparin chain'),
+      binding(S, 'Complex formation', 'thrombin', 9, progress(t), 'Inactive AT-III–thrombin')),
+    metin: () => 'The long heparin chain helps antithrombin III and thrombin (IIa) come together. The inactive complex forms 1000 times faster. [[K3 s. 376]]',
+  });
+
+  VIZ.a24b_lmwh = el => SEKIL.sahne(el, {
+    ...paired, baslik: 'Factor Xa and thrombin inhibition by UFH and LMWH chains',
+    secenek: choice('Target', ['Factor Xa', 'Thrombin']),
+    ciz: (S, t, { mode }) => {
+      const xa = mode === 'Factor Xa', target = xa ? 'xa' : 'thrombin', u = progress(t);
+      return pair(S,
+        binding(S, 'UFH', target, 9, u, xa ? 'Xa inhibition' : 'Complex with thrombin'),
+        binding(S, 'LMWH', target, 4, xa ? u : u * 0.35, xa ? 'Xa inhibition predominates' : 'Less promotion of complex formation'));
+    },
+    metin: ({ mode }) => mode === 'Factor Xa'
+      ? 'The short chains produced by fragmentation of heparin are more effective at inhibiting factor Xa via antithrombin. [[K3 s. 377–378]]'
+      : 'Short chains promote formation of the antithrombin–thrombin complex less than UFH does. [[K3 s. 378]]',
+  });
+
+  function protamine(S, x, y) {
+    const ribbon = 'M-47 8 C-60 -9 -37 -24 -26 -13 S-30 17 -16 17 S-16 -17 1 -17 S0 13 17 14 S23 -14 37 -11 Q48 -10 49 -1';
+    return group(x, y, path(S, ribbon, 'accent', 'none', 10) + path(S, ribbon, 'accent-soft', 'none', 5));
+  }
+  function charges(S, x, y, sign, color) {
+    return [-35, 0, 35].map(offset => label(S, x + offset, y, sign, color)).join('');
+  }
+  VIZ.a24b_protamin = el => SEKIL.sahne(el, {
+    ...paired, baslik: 'Binding of positively charged protamine to negatively charged heparin',
+    ciz: (S, t) => {
+      const u = progress(t);
+      function state(heading, fraction, foot) {
+        const y = 65 + 42 * fraction;
+        return label(S, 150, 24, heading) + heparin(S, 66, 118, 8)
+          + charges(S, 150, 140, '−', 'clin') + protamine(S, 150, y)
+          + charges(S, 150, y - 16, '+', 'accent') + label(S, 150, 162, foot);
+      }
+      return pair(S, state('Free molecules', 0, 'Protamine (+) · Heparin (−)'), state('Neutralisation', 0.45 + 0.55 * u, u === 1 ? 'Inactive complex' : 'Opposite charges draw together'));
+    },
+    metin: () => 'Basic protamine binds anionic heparin. The reticuloendothelial system clears the inactive complex formed. [[K3 s. 378]]',
+  });
+
+  // K vitamini çekirdeği ve hidrofobik kuyruğu, döngünün iki redoks durumu.
+  function vitamin(S, x, y, oxidized) {
+    const color = oxidized ? 'accent' : 'basic';
+    const core = 'M-33 -8 L-20 -15 -7 -8 -7 8 -20 15 -33 8 Z M-7 -8 L6 -15 19 -8 19 8 6 15 -7 8';
+    const side = 'M19 8 l9 5 8 -5 7 4 M19 -8 l6 -7 M-29 -6 v12 M-20 -11 l8 5 M-20 11 l8 -5';
+    const redox = oxidized
+      ? 'M5 -15 v-7 M8 -15 v-7 M5 15 v7 M8 15 v7 M19 -8 l10 8 -10 8'
+      : 'M6 -15 v-7 M6 15 v7 M16 -6 v12';
+    const atom = (x, y, symbol) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="11" font-weight="bold" fill="${S.renk(color)}" stroke="${S.renk('bg')}" stroke-width="2" paint-order="stroke">${symbol}</text>`;
+    const oxygen = oxidized ? 'O' : 'OH';
+    return group(x, y, path(S, core, color, color + '-soft') + path(S, side, color) + path(S, redox, color)
+      + atom(6, -23, oxygen) + atom(6, 31, oxygen) + (oxidized ? atom(30, 4, 'O') : ''));
+  }
+  VIZ.a24b_varfarin = el => SEKIL.sahne(el, {
+    vb: [640, 250], vbDar: [360, 260], hareket: true, sure: 6,
+    baslik: 'The reduction step of the vitamin K cycle blocked by warfarin',
+    secenek: choice('In the liver', ['Warfarin present', 'No warfarin']),
+    ciz: (S, t, { mode }) => {
+      const block = mode === 'Warfarin present', mid = S.w / 2, r = S.dar ? 104 : 151;
+      const left = mid - r, right = mid + r;
+      const arc = (top, u) => {
+        const angle = Math.PI * (top ? 1 - u : u);
+        return [mid + r * Math.cos(angle), 130 + (top ? -60 : 64) * Math.sin(angle)];
+      };
+      function route(top, end, color) {
+        const points = Array.from({ length: 31 }, (_, i) => arc(top, 0.18 + (end - 0.18) * i / 30));
+        return S.ok(points, { renk: color }) + S.akis(points, t, { renk: color, n: 2, hiz: 0.25, r: 4 });
+      }
+      return label(S, mid, 22, 'Precursors of II, VII, IX and X')
+        + label(S, mid, 45, 'γ-karboksilasyon', 'basic')
+        + route(true, 0.82, 'basic') + route(false, block ? 0.46 : 0.82, block ? 'accent' : 'basic')
+        + vitamin(S, left, 131, false) + vitamin(S, right, 131, true)
+        + label(S, left, 201, 'Reduced K') + label(S, right, 201, 'K epoxide')
+        + (block ? path(S, `M${mid} 184 v21`, 'crit', 'none', 5) : '')
+        + label(S, mid, 220, 'VKORC1')
+        + label(S, mid, 243, block ? 'Warfarin blocks vitamin K recycling' : 'Reduced K is regenerated', block ? 'crit' : 'basic');
+    },
+    metin: ({ mode }) => mode === 'Warfarin present'
+      ? 'Warfarin prevents regeneration of reduced vitamin K. Because circulating factors are unaffected, the full effect may be delayed for up to 72 hours. [[K3 s. 379–380]]'
+      : 'During γ-carboxylation of the precursors, reduced vitamin K is oxidised. Epoxide reductase allows the vitamin to be reused. [[K3 s. 379–380]]',
+  });
+})();
