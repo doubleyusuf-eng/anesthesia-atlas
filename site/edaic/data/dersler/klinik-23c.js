@@ -141,6 +141,7 @@ ${kl23cYol('tamamlama','Aksiller bloktan kaçan dallar: açık kalan alanı seç
 <h3>Elde duyu muayenesinden hedefe</h3>
 <p>Duyarlı parmağın hangi yüzünün cerrahi alana girdiğini belirleyin. [[K7 s. 1895]] [[K7 s. 1900]] Aynı parmağın palmar ve dorsal yüzlerinde farklı terminal sinirlerin duyu alanlarıyla karşılaşırsınız. [[K7 s. 1895]] [[K7 s. 1900]]</p>
 ${kl23cYol('kurtarma','Cerrahi alana göre hedef: distal önkol ve parmak tabanı kesiti','Distal önkolun (bilek proksimali) ve parmak tabanının şematik enine kesiti; önkolda palmar, parmakta dorsal yüz üstte; R radyal, U ulnar taraf. Kaynak: K7 Şekil 46–25, 46–28, 46–31, 46–34. [[K7 s. 1895–1904]]')}
+<div class="viz kl23c-resim"><div class="viz-head">Elin terminal sinir duyu alanları</div><div data-viz="kl23c_duyu"></div><p class="viz-cap">Mediyan, ulnar ve yüzeyel radyal dağılım (avuç ve el sırtı). [[K7 s. 1895–1903]]</p></div>
 <h3>Parmak tabanı</h3>
 ${kl23cResim('parmak')}
 <p>Seçilen parmağın tabanında mediyal ve lateral taraftan ince bir iğneyle girilir ve 2–3 mL lokal anestezik enjekte edilir. [[K7 s. 1904]]</p>

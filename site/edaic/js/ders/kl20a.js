@@ -603,4 +603,51 @@
     },
     metin: (p) => RG_METIN[p.alan]
   });
+
+  VIZ.kl20a_kirilganlik_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Preoperatif kırılganlık değerlendirmesi: kavrama gücü ve yürüme hızı',
+    giris: 'Yaşlı hastada el dinamometresiyle kavrama gücünün ve kronometreli yürüme hızının nasıl ölçüldüğünü inceleyin. [[K7 s. 1733]]',
+    gorunumler: [{
+      ad: 'Güçsüzlük ve yavaşlık testleri', resim: 'img/klinik/20a-kirilganlik.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 362, y: 174, ad: 'El dinamometresi kadranı (kavrama gücü)', metin: 'Güçsüzlük, Makary kırılganlık puanının beş ölçütünden biridir; el dinamometresi çizimi atlasın örneğidir. [[K7 s. 1733]]' },
+        { x: 190, y: 326, ad: 'Dirsek 90° oturur pozisyon', metin: 'Şekilde hasta oturur ve dirseği yaklaşık 90° bükülüdür; bu ölçüm duruşu kitapta anlatılmaz, atlasın çizimidir. Kitapta güçsüzlük Makary ölçütlerinden biridir. [[K7 s. 1733]]' },
+        { x: 552, y: 576, ad: 'Yürüme parkuru başlangıç bandı', metin: 'Yavaşlık (yavaş yürüme) Makary ölçütlerinden biridir; işaretli parkur atlasın çizimidir, kitap mesafe vermez. [[K7 s. 1733]]' },
+        { x: 945, y: 576, ad: 'Bitiş bandı (yavaşlık: yürüme hızı)', metin: 'Parkurun yavaş geçilmesi kırılganlık puanlamasında yavaşlık ölçütünü oluşturur; 4–5 puan kırılganlığı gösterir. [[K7 s. 1733]]' },
+        { x: 935, y: 213, ad: 'Kronometre', metin: 'Beş ölçüt küçülme, güçsüzlük, tükenmişlik, düşük fiziksel aktivite ve yavaşlıktır; kronometre atlasın çizimidir. [[K7 s. 1733]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl20a_preoks_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Yaşlı hastada preoksijenasyon düzeni ve bağımlı hava yolu kapanması',
+    giris: 'Sıkı yüz maskesiyle yüksek FiO₂ preoksijenasyonu ve supin pozisyonda kapanma kapasitesi etkisini inceleyin. [[K7 s. 1738]]',
+    gorunumler: [{
+      ad: 'Supin preoksijenasyon', resim: 'img/klinik/20a-preoksijenasyon.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 712, y: 245, ad: 'Sıkı oturan yüz maskesi', metin: 'Kitap, yaşlıda hipoksiyi önlemek için indüksiyondan önce daha uzun preoksijenasyon önerir; maskenin sıkı oturması atlasın çizimidir. [[K7 s. 1738]]' },
+        { x: 575, y: 224, ad: 'Rezervuar balon ve devre (yüksek FiO₂)', metin: 'Kitap, anestezi sırasında inspire edilen oksijen konsantrasyonunun artırılmasını önlemler arasında sayar; balon ve devre atlasın çizimidir. [[K7 s. 1738]]' },
+        { x: 335, y: 165, ad: 'Anestezi makinesi (PEEP)', metin: 'Ekspiryum sonu pozitif basınç (PEEP), yaşlıda perioperatif hipoksiyi önleme önlemleri arasında sayılır. [[K7 s. 1738]]' },
+        { x: 212, y: 540, ad: 'Pulse oksimetre', metin: 'Kapanma kapasitesi ve FRC değişimleri arteriyel oksijen basıncını değişken biçimde düşürür; SpO₂ izlemi bu yüzden anlamlıdır (izlem atlasın yorumudur). [[K7 s. 1738]]' },
+        { x: 545, y: 360, ad: 'Bağımlı akciğer bölgeleri', metin: 'Supinde 45 yaşta kapanma kapasitesi FRC’yi aşar; bazı hava yolları normal tidal solunumun bir bölümünde kapanır ve ventilasyon–perfüzyon uyumsuzluğu oluşur. Bağımlı bölge vurgusu atlasın çizimidir. [[K7 s. 1738]]' },
+        { x: 385, y: 355, ad: 'Supin pozisyon', metin: 'Kapanma kapasitesi FRC’yi supinde 45, oturur pozisyonda 65 yaşında aşar. [[K7 s. 1738]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl20a_eko_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Apikal dört boşluk TTE penceresi ve diyastolik Doppler örnek hacimleri',
+    giris: 'Kalınlaşmış sol ventrikülde transmitral akım (E/A) ve lateral anülüs doku Doppleri (E′) örnekleme noktalarını görmek için noktalara tıklayın. [[K7 s. 1736–1737]]',
+    gorunumler: [{
+      ad: 'Apikal TTE kesiti', resim: 'img/klinik/20a-eko.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 570, y: 182, ad: '1. Prob (apikal pencere)', metin: 'Kitap Doppler ölçümlerini (Şekil 43–2) verir; apikal pencere ve prob konumu atlasın çizimidir. [[K7 s. 1737]]' },
+        { x: 535, y: 290, ad: '2. Sol ventrikül (kalınlaşmış duvar)', metin: 'Diyastolik disfonksiyonda ventrikül gevşeyemez, kompliyansı azalır ve dolum basınçları artar; duvar kalınlığı atlasın çizimidir. [[K7 s. 1736]]' },
+        { x: 462, y: 240, ad: '3. Sol atriyum', metin: 'Diyastolik disfonksiyonda ventrikül dolumuna atriyal katkı daha da önemlidir; atriyal genişleme atriyal fibrilasyon ve flutter’a yatkınlık yapar. [[K7 s. 1737]]' },
+        { x: 495, y: 258, ad: '4. Mitral kapak uçları (PW Doppler E/A)', metin: 'Transmitral diyastolik dolum akımının tepe E hızı (Şekil 43–2A: 90,9 cm/s) buradan ölçülür; örnek hacmin konumu atlasın çizimidir. [[K7 s. 1737]]' },
+        { x: 497, y: 232, ad: '5. Lateral mitral anülüs (doku Doppleri E′)', metin: 'Mitral lateral anülüsün hızı doku Dopplerle ölçülür (E′ 6,95 cm/s); E/E′ > 15 yüksek sol ventrikül sonu-diyastolik basıncı, < 8 normal diyastolik işlevi gösterir. [[K7 s. 1736–1737]]' },
+        { x: 650, y: 410, ad: '6. Sol lateral dekübit pozisyon', metin: 'Sol yan yatış, TTE için olağan duruştur; kitapta anlatılmaz, atlasın çizimidir. Kitabın Doppler değerleri Şekil 43–2’dedir. [[K7 s. 1737]]' }
+      ]
+    }]
+  });
 })();

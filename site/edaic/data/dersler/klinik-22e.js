@@ -158,10 +158,12 @@ ${kl22eSekil('bas')}
 <li><b>Epidural kan yaması.</b> Dura ponksiyonunun yapıldığı aralıktan veya bir alt aralıktan epidural boşluğa 15–20 mL otolog kan verilir. [[K7 s. 1851]] Sık kullanılan bu etkili tedavinin, kitle etkisiyle veya pıhtı oluşturarak devam eden BOS kaçağını durdurduğu düşünülür. [[K7 s. 1851]]</li>
 <li><b>Yanıtı değerlendirirken.</b> Ağrı genellikle hemen ve tamamen geçer, ancak BOS üretimiyle kafa içi basıncının yeniden yükselmesi birkaç saat sürebilir. [[K7 s. 1851]] İlk yamaya yaklaşık %90 yanıt alınır, ilkine yanıt vermeyenlerin de yaklaşık %90’ı ikinci enjeksiyonla rahatlar. [[K7 s. 1851]]</li></ol>
 ${kl22eSekil('yama')}
+<div class="viz"><div class="viz-head"><h3>Epidural kan yaması uygulaması</h3></div><div data-viz="kl22e_yama_resim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">15–20 mL otolog kan epidural alana verilir; koruyucu kan yaması önerilmez. [[K7 s. 1851]]</p></div>
 <p>Kitabın yazarları kazara dura ponksiyonundan sonra koruyucu kan yamasını önermez. [[K7 s. 1851]] Her hastada PDPH gelişmez ve profilaktik uygulamanın yeterince etkili olduğu gösterilmemiştir. [[K7 s. 1851]]</p></section>
 <section class="wrap blk ders-sec" id="kl22e-agri"><h2>Bel ve bacak ağrısı olduğunda nörolojik işlevi sorgulayın</h2>
 <p>Girişimden sonra hafif lokal ağrı sık karşılaşılan bir yakınmayken kalıcı nörolojik kayıp, görünürde sorunsuz bir bloktan sonra bile hematom ve apsenin dışlanmasını gerektirir. [[K7 s. 1850]] [[K7 s. 1852]]</p>
 ${kl22eSekil('agri')}
+<div class="viz"><div class="viz-head"><h3>Epidural hematom ve apse sagittal kesiti</h3></div><div data-viz="kl22e_agri_resim"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Nörolojik kayıpla gelen bel ağrısında acil görüntüleme ve nöroşirürji değerlendirmesi gerekir. [[K7 s. 1852–1853]]</p></div>
 <h3>Lokal doku travması ve doğrudan sinir hasarı</h3>
 <p>İğne deri, deri altı, kas ve bağlardan geçerken oluşan travma, morarma ve lokal inflamasyona yol açar. [[K7 s. 1850]] Refleks kas spazmı eşlik edebilir. [[K7 s. 1850]] Genel anestezi alan hastaların da %25–30’a kadarı ameliyat sonrası bel ağrısı bildirir ve toplumda kronik bel ağrısı yaygındır. [[K7 s. 1850]]</p>
 <p>Lokal hassasiyet veya ağrı çoğu kez hafif ve kendini sınırlayıcıdır, bazen haftalar sürer. [[K7 s. 1850]] Tedavi gerekirse parasetamol veya NSAİİ genellikle yeterlidir, ancak bel ağrısı hematom ya da apsenin ilk uyarısı da olabilir. [[K7 s. 1850]]</p>

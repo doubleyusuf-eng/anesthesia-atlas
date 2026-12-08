@@ -556,4 +556,38 @@
       metin: (p) => metinBul('mide', p.g) + (p.g === 'Gece boyu açlık' ? '' : ' Güvenlik tip 2 diyabetli komplikasyonsuz hastalarda da sınanmış, aspirasyon riskinde artış saptanmamıştır. [[K7 s. 2103]]'),
     });
   };
+
+  /* ---------- Resimler (Gemini) ---------- */
+  VIZ.kl24a_mobilizasyon = (el) => SEKIL.cizim(el, {
+    baslik: 'Ameliyat sonrası 1. günde erken mobilizasyon',
+    giris: 'Nazogastrik tüp ve dren olmaksızın, torasik epidural pompa eşliğinde yürüme. [[K7 s. 2094–2095]]',
+    gorunumler: [{ ad: 'Yandan görünüm · 1. gün', resim: 'img/klinik/24a-mobilizasyon.webp', en: 1024, boy: 687, noktalar: [
+      { x: 478, y: 222, ad: 'Torasik epidural kateter', metin: 'Açık abdominal cerrahide sürekli torasik epidural analjezi ileusu azaltır ve hareketi kolaylaştırır. [[K7 s. 2094]]' },
+      { x: 650, y: 315, ad: 'İnfüzyon pompası (LA + düşük doz opioid)', metin: 'Lokal anestezik + düşük doz opioid çözeltisi, istirahatte ve harekette sistemik opioidden daha iyi analjezi sağlar. [[K7 s. 2094]]' },
+      { x: 522, y: 132, ad: 'Nazogastrik tüp yok', metin: 'Nazogastrik tüpten mümkün olduğunca kaçınılır ya da çok kısa süre kullanılır. [[K7 s. 2095]]' },
+      { x: 465, y: 535, ad: 'Erken mobilizasyon', metin: 'Opioid tasarrufu ve epidural analjezi hastanın daha erken hareket etmesini sağlar. [[K7 s. 2094]]' },
+      { x: 525, y: 322, ad: 'IV kanül / sıvı', metin: 'Aşırı da, aşırı kısıtlı da sıvı tedavisi ileusu artırır; hedefe yönelik sıvı yönetimi yararlı olabilir. [[K7 s. 2095]]' }
+    ] }]
+  });
+
+  VIZ.kl24a_karbonhidrat = (el) => SEKIL.cizim(el, {
+    baslik: 'Preoperatif karbonhidrat içeceği',
+    giris: 'Aspirasyon riski düşük hastalarda berrak sıvı ve karbonhidrat içeceği indüksiyondan 2 saat öncesine dek verilebilir. [[K7 s. 2102]]',
+    gorunumler: [{ ad: 'Preop hazırlık', resim: 'img/klinik/24a-karbonhidrat.webp', en: 1024, boy: 687, noktalar: [
+      { x: 392, y: 290, ad: 'Berrak karbonhidrat içeceği', metin: 'Örneğin indüksiyondan 2–3 saat önce 50 g maltodekstrin güvenlidir; insülin direncini, açlığı, yorgunluğu ve PONV’u azaltır. [[K7 s. 2102]]' },
+      { x: 508, y: 178, ad: 'Kısa sürede içme', metin: 'İçecek kısa sürede içilmelidir; saatlerce yudumlamak insülin direncini azaltacak yeterli insülin yanıtını oluşturmaz. [[K7 s. 2102]]' },
+      { x: 312, y: 118, ad: 'İndüksiyondan 2 sa öncesine kadar berrak sıvı', metin: 'Düşük aspirasyon riskinde berrak sıvı ve karbonhidrat içeceği 2 saat öncesine dek serbesttir; güvenlik MR çalışmalarında gösterilmiştir. [[K7 s. 2102]]' }
+    ] }]
+  });
+
+  VIZ.kl24a_gorusme = (el) => SEKIL.cizim(el, {
+    baslik: 'Preoperatif hasta ve aile eğitimi',
+    giris: 'ERP’nin etkili olması için hasta ve aile etkin katılmalı; anlatım sade olmalıdır. [[K7 s. 2100]]',
+    gorunumler: [{ ad: 'Görüşme', resim: 'img/klinik/24a-gorusme.webp', en: 1024, boy: 687, noktalar: [
+      { x: 415, y: 255, ad: 'Hasta ve aile katılımı', metin: 'ERP’nin etkili olması için hasta ve aile işbirliği yapmalı, etkin katılmalıdır; anlatımda tıbbi jargon kullanılmaz. [[K7 s. 2100]]' },
+      { x: 570, y: 368, ad: 'Basılı / video / çevrim içi materyal', metin: 'Hastanın ana dilinde hazırlanmış basılı, video ve çevrim içi materyaller ERP’yi tanıtmada yararlıdır. [[K7 s. 2100]]' },
+      { x: 635, y: 428, ad: 'Kısa mesaj ve yönlendirme uygulaması', metin: 'Akıllı telefon kısa mesajları ve hasta yönlendirme uygulamaları süreci düzenlemeye yardımcı olur. [[K7 s. 2100–2101]]' },
+      { x: 282, y: 425, ad: 'Anestezist eşgüdümü', metin: 'Anestezist, perioperatif bakım sürekliliğini birleştiren eşgüdüm rolünü üstlenir. [[K7 s. 2099]]' }
+    ] }]
+  });
 })();

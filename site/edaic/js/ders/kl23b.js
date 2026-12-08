@@ -405,4 +405,21 @@
   VIZ.kl23b_pozisyon = (el) => resim(el, 'pozisyon', 'img/klinik/23b-pozisyon.webp', 'Aksiller blok için sağ kolun pozisyonu', 1024, 683, 'Üstten görünüm', [
     [608, 143, 'Başın yönü'], [245, 353, 'Abdüksiyondaki üst kol'], [354, 386, 'Sağ aksilla']
   ]);
+
+  VIZ.kl23b_interskalen_poz = (el) => SEKIL.cizim(el, {
+    baslik: 'İnterskalen blok pozisyonu, yüzey işaretleri ve prob–iğne yerleşimi',
+    giris: 'Krikoid (C6) düzeyinde sternokleidomastoid arka kenarı, dış juguler ven, lineer prob ve posterolateral düzlem içi iğne girişini inceleyin. [[K7 s. 1878–1880]]',
+    gorunumler: [{
+      ad: 'Hasta ve prob yerleşimi', resim: 'img/klinik/23b-interskalen-poz.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 472, y: 232, ad: '1. Krikoid kıkırdak düzeyi (C6)', metin: 'Pleksus ön ve orta skalen kasları arasından krikoid kıkırdak (C6) düzeyinde geçer; skalen oluk bu düzeyde palpe edilir. [[K7 s. 1878–1879]]' },
+        { x: 450, y: 325, ad: '2. Sternokleidomastoid kası', metin: 'Hastanın başı dirence karşı kaldırıp çevirmesi anatomiyi belirginleştirir; ultrasonda kas yüzeyde arka kenarına doğru incelir. [[K7 s. 1878–1879]]' },
+        { x: 452, y: 365, ad: '3. İnterskalen oluk', metin: 'Ön ve orta skalen kasları arasındaki oluktan C5–C7 kökleri (seyrek olarak trunkuslar) geçer. [[K7 s. 1878–1879]]' },
+        { x: 494, y: 385, ad: '4. Dış juguler ven', metin: 'Dış juguler ven sıklıkla krikoid düzeyde oluğu çaprazlar; iğne girişinden önce tanınmalıdır. [[K7 s. 1878]]' },
+        { x: 546, y: 260, ad: '5. Lineer prob (kısa eksen, kaslara dik)', metin: 'Yüksek frekanslı lineer prob skalen kasların seyrine dik konarak pleksus ve iki kas kısa eksende görüntülenir. [[K7 s. 1879]]' },
+        { x: 424, y: 412, ad: '6. İğne girişi (posterolateral, düzlem içi)', metin: 'Genellikle düzlem içi teknikte iğne probun hemen posterolateralinden ultrason demetine paralel anteromediale ilerletilir. [[K7 s. 1880]]' },
+        { x: 260, y: 260, ad: '7. Karşı tarafa ≤ 30° çevrilmiş baş', metin: 'Hasta sırtüstü yatırılır ve oluk palpasyonu için baş karşı tarafa en çok 30° çevrilir. [[K7 s. 1878]]' }
+      ]
+    }]
+  });
 })();

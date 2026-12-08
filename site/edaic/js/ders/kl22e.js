@@ -590,4 +590,35 @@
       ]
     }]
   });
+
+  VIZ.kl22e_yama_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Epidural kan yaması uygulaması ve epidural yayılım',
+    giris: 'Tuohy iğnesiyle verilen 15–20 mL otolog kanın dura deliği komşuluğundaki epidural alanda yayılımını inceleyin. [[K7 s. 1851]]',
+    gorunumler: [{
+      ad: 'Lateral dekübit kesit görünümü', resim: 'img/klinik/22e-kan-yamasi.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 548, y: 376, ad: '1. Tuohy iğnesi (aynı ya da bir alt aralık)', metin: 'İğne dura ponksiyonunun yapıldığı aralıktan veya bir alt aralıktan epidural boşluğa yerleştirilir. [[K7 s. 1851]]' },
+        { x: 682, y: 410, ad: '2. Otolog kan enjektörü (15–20 mL)', metin: 'Epidural boşluğa 15–20 mL hastanın kendi venöz kanı enjekte edilir. [[K7 s. 1851]]' },
+        { x: 475, y: 348, ad: '3. Epidural kan kitlesi', metin: 'Verilen kan kitle etkisi veya pıhtı oluşturarak süren BOS kaçağını durdurur. [[K7 s. 1851]]' },
+        { x: 525, y: 326, ad: '4. Dura deliği', metin: 'Dura ponksiyonu yeri BOS kaçağının kaynağıdır; kan duranın dışına, epidural boşluğa verilir. [[K7 s. 1851]]' },
+        { x: 342, y: 322, ad: '5. Kauda ekuina / BOS', metin: 'Subaraknoid alanda BOS kaçağı durduğunda kafa içi basıncı birkaç saat içinde normale dönebilir. [[K7 s. 1851]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl22e_agri_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Spinal epidural hematom ve apse: sagittal kesit karşılaştırması',
+    giris: 'Posterior epidural aralıktaki kitle etkisini, basılan dural keseyi ve konus (L1) düzeyini karşılaştırın. [[K7 s. 1852–1853]]',
+    gorunumler: [{
+      ad: 'Hematom vs Apse (T11–S1)', resim: 'img/klinik/22e-hematom-apse.webp', en: 1024, boy: 572,
+      noktalar: [
+        { x: 292, y: 290, ad: '1. Epidural hematom', metin: 'Ani şiddetli bel/bacak ağrısı, motor güçsüzlük ve sfinkter kaybı yaratır; acil MR/BT ve dekompresyon gerekir. [[K7 s. 1852]]' },
+        { x: 252, y: 305, ad: '2. Basılan dural kese', metin: 'Posterior epidural aralıktaki kitle dural keseyi ve sinir köklerini öne doğru sıkıştırarak iskemiye yol açar. [[K7 s. 1852]]' },
+        { x: 286, y: 190, ad: '3. Konus (L1)', metin: 'Omurilik erişkinde L1’de sonlanır; bası düzeyi konus veya kauda ekuina bulgularını belirler. [[K7 s. 1852]]' },
+        { x: 740, y: 296, ad: '4. Epidural apse', metin: 'Ateş ve lokal spinal hassasiyetle başlar, radiküler ağrı ve paraliziye ilerleyebilir; prognoz tanı anındaki defisitle ilişkilidir. [[K7 s. 1853]]' },
+        { x: 795, y: 230, ad: '5. Kateter yolu', metin: 'Epidural kateterler apse gelişimi için giriş yolu oluşturabilir; kateter çıkarılması hematomla da ilişkili olabilir. [[K7 s. 1852–1853]]' },
+        { x: 806, y: 150, ad: '6. Ligamentum flavum', metin: 'Hematom ve apse, bu ligamanın önündeki posterior epidural aralıkta yer alır. [[K7 s. 1852–1853]]' }
+      ]
+    }]
+  });
 })();

@@ -768,4 +768,40 @@
       return `${p.kg} kg hastada tahmini kan hacmi ${ebv} mL’dir; Hct %${p.h0}’ten %${ht}’a inene dek izin verilebilir kan kaybı ${abl} mL bulunur (85 kg kadın, %35→%30 kitap örneği: 828 mL, >800 mL’de transfüzyon düşünülür). Islak laparotomi kompresi 100–150 mL kan tutar; turuncu çizgi giderek benimsenen Hct ≤%24 eşiğidir. [[K7 s. 2257]][[K7 s. 2259–2261]]`;
     }
   });
+
+  /* ---------- 7–8) Klinik hacim değerlendirmesi resimleri ---------- */
+  VIZ.kl25a_vciresim = (el) => SEKIL.cizim(el, {
+    baslik: 'Subkostal ultrasonografi ile inferior vena kava değerlendirmesi',
+    giris: 'Ultrasonografide hipovolemide neredeyse kollabe bir vena kava veya tam dolmamış kalp boşlukları görülebilir; resim anatomik yönlendirme içindir, damar çapı şematiktir. [[K7 s. 2249]]',
+    gorunumler: [{ ad: 'Subkostal sagital kesit', resim: 'img/klinik/25a-vci-usg.webp', en: 1024, boy: 765, noktalar: [
+      { x: 502, y: 275, ad: '1. Konveks prob (subkostal)', metin: 'Ultrasonografi hacim değerlendirmesinde kullanılır; prob konumu şematiktir, kitapta ayrıca tarif edilmez. [[K7 s. 2249]]' },
+      { x: 410, y: 470, ad: '2. Karaciğer', metin: 'Yönlendirme noktası: VCİ karaciğerin arkasında yukarı seyreder; kitapta ayrıca anlatılmaz.' },
+      { x: 480, y: 412, ad: '3. İnferior vena kava', metin: 'Ultrasonografide hipovolemide neredeyse kollabe bir vena kava görülebilir; bu resimde çap normal çizilmiştir. [[K7 s. 2249]]' },
+      { x: 515, y: 442, ad: '4. Hepatik ven birleşimi', metin: 'Yönlendirme noktası: hepatik ven VCİ’ye açılır; ölçüm düzeyi kitapta verilmez.' },
+      { x: 312, y: 378, ad: '5. Sağ atriyum', metin: 'Hipovolemide ultrasonografide kalp boşlukları tam dolmamış görülebilir. [[K7 s. 2249]]' },
+      { x: 615, y: 395, ad: '6. Abdominal aort', metin: 'Yönlendirme noktası: aort VCİ’nin hastanın solunda uzanır; kitapta ayrıca anlatılmaz.' }
+    ] }]
+  });
+
+  VIZ.kl25a_odemresim = (el) => SEKIL.cizim(el, {
+    baslik: 'Pretibial ve presakral gode bırakan ödem',
+    giris: 'Gode bırakan ödem ve artmış idrar akımı, kalp, karaciğer ve böbrek işlevi normal hastalarda ekstraselüler su fazlalığına ve olası hipervolemiye işaret eder: yürüyende pretibial, yatağa bağımlıda presakral. [[K7 s. 2248]]',
+    gorunumler: [{ ad: 'Pretibial ve presakral bölge', resim: 'img/klinik/25a-gode-odem.webp', en: 1024, boy: 572, noktalar: [
+      { x: 226, y: 260, ad: '1. Pretibial gode', metin: 'Yürüyebilen hastada gode bırakan ödem pretibial yerleşir. [[K7 s. 2248]]' },
+      { x: 212, y: 345, ad: '2. Tibia ön yüzü üstündeki ödemli deri', metin: 'Ödem bu bölgede aranır; normal kalp, karaciğer, böbrek işlevinde ekstraselüler su fazlalığı göstergesidir. [[K7 s. 2248]]' },
+      { x: 748, y: 268, ad: '3. Gövdede gode (yatağa bağımlı)', metin: 'Yatağa bağımlı hastada gode bırakan ödem presakral aranır; bu resimde sakrum değil karın/yan gövde görünür, yalnız çukur örneği olarak bakın. [[K7 s. 2248]]' }
+    ] }]
+  });
+
+  VIZ.kl25a_kanresim = (el) => SEKIL.cizim(el, {
+    baslik: 'Ameliyathanede cerrahi kan kaybı tahmini gereçleri',
+    giris: 'Aspiratördeki sıvıdan irrigasyon hacmini düşün; ıslak gazlı bez ve kompresleri görsel olarak veya tartarak değerlendir. [[K7 s. 2257]]',
+    gorunumler: [{ ad: 'Masa düzeni', resim: 'img/klinik/25a-kan-kaybi.webp', en: 1024, boy: 765, noktalar: [
+      { x: 232, y: 305, ad: '1. Dereceli aspiratör kabı', metin: 'Toplam aspirasyon hacminden kullanılan yıkama sıvısı mutlaka çıkarılır. [[K7 s. 2257]]' },
+      { x: 405, y: 295, ad: '2. İrrigasyon sıvısı', metin: 'İrrigasyon çözeltilerinin hacmi tahmini güçleştirir ve düşülmelidir. [[K7 s. 2257]]' },
+      { x: 212, y: 535, ad: '3. Islak 4×4 gazlı bez', metin: 'Tamamen kanla ıslanmış küçük bir 4×4 gazlı bez yaklaşık 10 mL kan tutar. [[K7 s. 2257]]' },
+      { x: 555, y: 495, ad: '4. Islak laparotomi kompresi', metin: 'Tamamen ıslanmış büyük bir laparotomi kompresi 100–150 mL kan tutar. [[K7 s. 2257]]' },
+      { x: 845, y: 520, ad: '5. Tartı', metin: 'Kompres ve gazlı bezlerin kullanım öncesi–sonrası tartılması özellikle çocuklarda doğruluğu artırır. [[K7 s. 2257]]' }
+    ] }]
+  });
 })();

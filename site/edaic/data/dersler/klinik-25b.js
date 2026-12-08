@@ -115,6 +115,7 @@ ${kl25bSekil('karar','Klinik durumu seçip hangi güvenceyi elde ettiğinizi gö
 <section class="wrap blk ders-sec" id="kl25b-banka"><h2>Bir ünite tam kandan hangi ürünler elde edilir?</h2>
 <p class="intro">Toplanan ünitelerin hemen hepsi eritrosit, trombosit ve plazmaya ayrıldığı için sivil uygulamada transfüzyona hazır tam kan nadir bulunur. [[K7 s. 2265]]</p>
 ${kl25bSekil('banka','Ayırma işlemini seçerek ürünün kökenini izleyin')}
+<div class="viz kl25b-sekil"><div class="viz-head"><h3>Kan bankasından dört temel bileşen</h3></div><div data-viz="kl25b_bilesenler"></div><p class="viz-cap" aria-live="polite">Eritrosit (1–6 °C), taze donmuş plazma, trombosit (20–24 °C) ve kriyopresipitat. [[K7 s. 2265]]</p></div>
 <p><b>Bağışçı ve ünite taraması.</b> Önce bağışçı veya alıcıya zarar verebilecek tıbbi durumlar dışlanır. [[K7 s. 2264]] Alınan kanın grubu belirlenir, antikor taraması yapılır ve hepatit B, hepatit C, sifiliz ile insan immün yetmezlik virüsü açısından test edilir. [[K7 s. 2264]]</p>
 <p><b>Koruyucu çözelti.</b> En sık kullanılan CPDA-1’de sitrat kalsiyumu bağlayarak pıhtılaşmayı engeller, fosfat tampon görevi görür. [[K7 s. 2264–2265]] Dekstroz eritrosite enerji sağlar, adenozin ise adenozin trifosfat (ATP) sentezi için öncüldür. [[K7 s. 2265]]</p>
 <div class="kl25b-kartlar">

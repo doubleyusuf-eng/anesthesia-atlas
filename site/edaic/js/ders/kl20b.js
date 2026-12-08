@@ -271,4 +271,35 @@
       {ad:'Pozisyon güç', metin:'Kırık ağrısı ve dejeneratif omurga pozisyonu zorlaştırırsa paramedyan yaklaşım yardımcı olur; hipobarik veya izobarik solüsyon hastanın kırık üzerine yatırılmasını önleyebilir. [[K7 s. 1748–1749]]'}
     ]
   });
+
+  VIZ.kl20b_pozisyon = (el) => SEKIL.cizim(el, {
+    baslik: 'Kırık kalça üstteyken lateral pozisyon ve paramedyan spinal yaklaşım',
+    giris: 'Kırık kalçanın üstte olduğu yan yatış, omurga ve spinal iğne girişi şematik gösterilir. [[K7 s. 1748–1749]]',
+    gorunumler: [{
+      ad: 'Lateral pozisyon (arka görünüm)', resim: 'img/klinik/20b-spinal-pozisyon.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 612, y: 268, ad: 'Kırık tarafı (üstte kalça)', metin: 'Hipobarik veya izobarik intratekal solüsyon, hastanın kırık üzerine yatmasını önlemek için kullanılabilir. [[K7 s. 1749]]' },
+        { x: 755, y: 368, ad: 'İki diz arası yastık', metin: 'Yastık çizimin ayrıntısıdır; kitap pozisyon ayrıntısı vermez. Kırık ağrısı uygun pozisyonu güçleştirir. [[K7 s. 1749]]' },
+        { x: 504, y: 344, ad: 'Paramedyan giriş yeri (lomber)', metin: 'İdeal pozisyon sağlanamadığında paramedyan yaklaşım yardımcı olabilir. [[K7 s. 1748]]' },
+        { x: 534, y: 244, ad: 'İliak krista düzeyi', metin: 'Yaşlıda dejenerasyon yüzey işaretlerini belirsizleştirir; iliak krista çizimde yön bulmak için gösterilmiştir. [[K7 s. 1749]]' },
+        { x: 274, y: 326, ad: 'Kifoz (yaşlı omurga)', metin: 'Omurganın dejenerasyonu işaretleri belirsizleştirir ve uygun pozisyonu güçleştirir. [[K7 s. 1749]]' },
+        { x: 712, y: 290, ad: 'Şiş uyluk (gizli kan kaybı)', metin: 'Subtrokanterik kırık 1 L’yi aşan gizli kan kaybıyla birlikte olabilir; propofol indüksiyonunda arter basıncı aşırı düşebilir. [[K7 s. 1749]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl20b_beyin = (el) => SEKIL.cizim(el, {
+    baslik: 'Genç ve yaşlı beyin: koronal kesit karşılaştırması',
+    giris: 'Genç ve yaşlı beynin şematik karşılaştırması; noktalara dokunun. [[K7 s. 1740]]',
+    gorunumler: [{
+      ad: 'Koronal karşılaştırma', resim: 'img/klinik/20b-yasli-beyin.webp', en: 1024, boy: 572,
+      noktalar: [
+        { x: 140, y: 145, ad: '1. Frontal korteks (genç)', metin: 'Karşılaştırma için genç erişkin korteksi. Beyin kütlesi yaşla azalır. [[K7 s. 1740]]' },
+        { x: 645, y: 165, ad: '2. Frontal korteks incelmesi (yaşlı)', metin: 'Nöron kaybı en belirgin olarak kortekste, özellikle frontal loblarda görülür. [[K7 s. 1740]]' },
+        { x: 908, y: 275, ad: '3. Genişlemiş sulkuslar', metin: 'Beyin kütlesinin azalması çizimde sulkusların genişlemesiyle gösterilir (şematik yorum). [[K7 s. 1740]]' },
+        { x: 796, y: 255, ad: '4. Genişlemiş lateral ventrikül', metin: 'Ventrikül genişlemesi aynı kütle kaybının çizimdeki göstergesidir; kitap ventrikülü ayrıca anlatmaz. [[K7 s. 1740]]' },
+        { x: 336, y: 305, ad: '5. Beyaz cevher (şematik)', metin: 'Kitap beyaz cevheri anlatmaz; nöronlarda dendrit dallanması, sinaps sayısı ve nörotransmiter sentezi azalır. [[K7 s. 1740]]' }
+      ]
+    }]
+  });
 })();

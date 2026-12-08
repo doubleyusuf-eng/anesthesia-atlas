@@ -529,4 +529,16 @@
         {x: 462, y: 950, ad: 'Hastaya giden hat', metin: 'İntraoperatif transfüzyonda kan infüzyon sırasında 37 °C’ye ısıtılmalıdır. [[K7 s. 2266]] Özellikle 2–3 üniteden fazlası verilecekse ısıtmanın ihmali derin hipotermiye yol açabilir. [[K7 s. 2266]]'}
       ]}]
   });
+
+  /* ---------- 9) Resim: kan bankası bileşenleri ---------- */
+  VIZ.kl25b_bilesenler = el => SEKIL.cizim(el, {
+    baslik: 'Tam kandan ayrılan kan bileşenleri',
+    giris: 'Eritrosit süspansiyonu, taze donmuş plazma, trombosit ve kriyopresipitatın hacim, içerik ve saklama özelliklerini karşılaştırın. [[K7 s. 2265]]',
+    gorunumler: [{ ad: 'Bileşen torbaları', resim: 'img/klinik/25b-bilesenler.webp', en: 1024, boy: 687, noktalar: [
+      { x: 145, y: 345, ad: 'Eritrosit (≈250 mL, Htk %70)', metin: 'Bir ünite tam kanın santrifüjüyle ayrılır; 1–6 °C’de (CPDA-1 ile 35 gün, AS-1/3 ile 6 hafta) saklanır. [[K7 s. 2265]]' },
+      { x: 398, y: 345, ad: 'TDP (≈200 mL, hızlı dondurma)', metin: 'Labil faktör V ve VIII’i korumak için hızla dondurulur; çözüldükten sonra 24 saat içinde verilmelidir. [[K7 s. 2265]]' },
+      { x: 650, y: 365, ad: 'Trombosit (50–70 mL plazma)', metin: 'Üst plazmanın yeniden santrifüjü veya aferezle elde edilir; 20–24 °C’de 5 gün saklanır. [[K7 s. 2265]]' },
+      { x: 880, y: 415, ad: 'Kriyopresipitat (F VIII + fibrinojen)', metin: 'TDP yavaş çözdürüldüğünde oluşan çökelti ayrılıp yeniden dondurulur; faktör VIII ve fibrinojenden zengindir. [[K7 s. 2265]]' }
+    ] }]
+  });
 })();

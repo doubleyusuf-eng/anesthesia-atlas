@@ -21,9 +21,27 @@
         noktalar: koordinatlar.map(([x, y, ad], i) => ({ x, y, ad, metin: KL22C_OKUMA[id][i] })) }]
     });
   }
-  VIZ.kl22c_oturus = el => resim(el, 'oturus', 'img/klinik/22c-oturus.webp', 'Oturur pozisyonda fleksiyon', 936, [
-    [300,365,'Lomber fleksiyon'], [535,384,'Dirseğin uylukta desteği']
-  ], 'Fleksiyonla giriş için kullanılabilen aralık genişler. [[K7 s. 1817–1819]]');
+  VIZ.kl22c_oturus = el => SEKIL.cizim(el, {
+    baslik: 'Oturur ve yan yatar pozisyonda lomber fleksiyon',
+    giris: 'Oturarak ve yan yatarak verilen fleksiyonla spinöz çıkıntılar arası giriş penceresinin açılışını karşılaştırın. [[K7 s. 1817–1820]]',
+    gorunumler: [
+      {
+        ad: 'Oturarak', en: 1024, boy: 936, resim: 'img/klinik/22c-oturus.webp',
+        noktalar: [
+          { x: 300, y: 365, ad: 'Lomber fleksiyon', metin: KL22C_OKUMA.oturus[0] },
+          { x: 535, y: 384, ad: 'Dirseğin uylukta desteği', metin: KL22C_OKUMA.oturus[1] }
+        ]
+      },
+      {
+        ad: 'Yan yatarak', en: 1024, boy: 687, resim: 'img/klinik/22c-yanyatis.webp',
+        noktalar: [
+          { x: 468, y: 410, ad: '1. Yuvarlatılmış lomber sırt (fleksiyon)', metin: 'Fetal pozisyonda omurga fleksiyona gelir, sırtın yuvarlak konturu bunu gösterir. Fleksiyon komşu çıkıntılar arasındaki hedefi genişletir. [[K7 s. 1819–1820]]' },
+          { x: 424, y: 194, ad: '2. Göğse çekilmiş dizler', metin: 'Hasta dizlerini bükerek karnına ya da göğsüne doğru yüksekçe çeker, bu “fetal pozisyon”dur. [[K7 s. 1819]]' },
+          { x: 850, y: 372, ad: '3. Yardımcının desteği', metin: 'Bir yardımcı hastanın fetal pozisyonu almasına ve tutmasına, maksimal omurga fleksiyonu sağlamasına yardım eder. [[K7 s. 1819–1820]]' }
+        ]
+      }
+    ]
+  });
   VIZ.kl22c_giris = el => resim(el, 'giris', 'img/klinik/22c-giris.webp', 'Paramedian pencere, arkadan görünüm', 683, [
     [510,277,'Üst spinöz çıkıntı'], [613,429,'Alt vertebranın laminası'], [599,331,'Paramedian iğne']
   ], 'İğnenin orta hatta göre yönünü ve alt laminayla komşuluğunu inceleyin. [[K7 s. 1821–1823]]');

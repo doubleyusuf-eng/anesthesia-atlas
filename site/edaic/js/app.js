@@ -35,14 +35,16 @@
   function bolumYukle(modul, id) {
     const on = MODUL[modul].on, anah = on + id;
     if (yuklenen[anah]) return yuklenen[anah];
+    /* çeviri sürümü (site/en/): ortak dosyalar bir üst klasörde; çevrilmemiş bölüm Türkçe dosyalarla açılır */
+    const kok = window.EDAIC_KOK || '', tr = window.CEVRILEN && !window.CEVRILEN.includes(anah) ? kok : '';
     const ekle = (tag, a) => new Promise((ok, no) => {
       const e = document.createElement(tag); if (tag === 'script') e.async = false; Object.assign(e, a);
       e.onload = ok; e.onerror = () => no(new Error(a.src || a.href)); document.head.appendChild(e);
     });
     return (yuklenen[anah] = Promise.all([
-      ekle('link', { rel: 'stylesheet', href: `css/${on}${id}.css` }),
-      ekle('script', { src: `data/dersler/${modul}-${id}.js` }),
-      ekle('script', { src: `js/ders/${on}${id}.js` }),
+      ekle('link', { rel: 'stylesheet', href: `${kok}css/${on}${id}.css` }),
+      ekle('script', { src: `${tr}data/dersler/${modul}-${id}.js` }),
+      ekle('script', { src: `${tr}js/ders/${on}${id}.js` }),
     ]).catch((e) => { delete yuklenen[anah]; throw e; }));
   }
 

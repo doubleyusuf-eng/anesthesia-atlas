@@ -82,7 +82,7 @@ sekil('ilac','Hangi seçim opioid yükünü nasıl değiştirir?')+`
 ${sekil('pca','Adjuvanı seçin: istem dozu ve kilit süresi nasıl değişiyor?')}
 <div class="kl24c-kartlar">${kartlar}</div><p>Tabloda ketamin, gabapentinoidler ve α₂ agonistlerinin merkezi sinir sistemi izlemi için verilen dipnot, psikotomimetik etkilerin doza bağlı olduğunu belirtir. [[K7 s. 2119]]</p>`)}
 ${bolum('blok','Rejyonal tekniği girişime göre seçmek','Epidural blok analjezi sağlarken cerrahiye nöroendokrin stres yanıtını ve katabolizmayı hafifletir, morbiditeyi azaltır ve işlevsel toparlanmayı hızlandırır. [[K7 s. 2119–2120]]',
-sekil('blok','Cerrahi bağlamı seçin: hangi teknik, nereye?')+`
+sekil('blok','Cerrahi bağlamı seçin: hangi teknik, nereye?')+sekil('blok_resim','Açık cerrahide kateter ve infüzyon pompaları')+`
 <h3>Epidural karışım ve motor blok</h3>
 <p>Uzun etkili lokal anestezikler lipofilik opioidlerle sürekli epidural infüzyon veya hasta kontrollü epidural analjezi (PCEA) şeklinde verilebilir. [[K7 s. 2120]] Sık kullanılan konsantrasyonlar aşağıdadır. [[K7 s. 2120]]</p>
 <ul><li>Ropivakain %0,2. [[K7 s. 2120]]</li><li>Bupivakain %0,0625–0,125. [[K7 s. 2120]]</li><li>Levobupivakain %0,1–0,125. [[K7 s. 2120]]</li></ul>
@@ -97,6 +97,7 @@ ${bolum('servis','Serviste hedef: yürüyebilen ve beslenebilen hasta','Akut ağ
 sekil('servis','Yatak çevresini mobilizasyona hazırlayın','Yatak yanında sandalye ve yürütece kolay erişim oturmayı, ayağa kalkmayı ve yürümeyi destekler, düşme riskini azaltmaya yardımcı olur. [[K7 s. 2122]]')+`
 <p>Cerrah, anestezi ekibi, hemşire, beslenme uzmanı, fizyoterapist, eczacı, konsültanlar ve vaka yöneticisi veya sosyal hizmet uzmanı girişime özgü standart protokolle çalışır. [[K7 s. 2122]] Eğitimli ve iyi örgütlenmiş akut ağrı servisi bu ekibe analjezi ve yan etki yönetiminde destek verir. [[K7 s. 2122]]</p>
 ${sekil('hareket','Hastanın yapabildiği harekete göre bakım planı')}
+${sekil('hareket_resim','Yatak içi egzersiz, spirometre ve mobilizasyon')}
 <ul><li><b>Hareket.</b> Rutin yatak istirahatinden kaçının, ameliyat günü öğleden sonra veya akşam hastayı sandalyede oturmaya teşvik edin. [[K7 s. 2122]] Yürüyüş aynı gün veya ertesi gün başlar. [[K7 s. 2122]] Yataktan kalkamayan hastaya yatakta fiziksel egzersiz ve derin solunum egzersizi öğretin. [[K7 s. 2122]]</li>
 <li><b>İşlev.</b> Ağrıyı sıfırlamaya çalışmak yerine hastanın yürürken ve fizyoterapi yaparken yeterince rahat olmasını hedefleyin. [[K7 s. 2122]] Yeterli analjezi ve düşük yan etki yükü hem hareketi hem oral alımı destekler. [[K7 s. 2122]] Sersemlik, sedasyon, bulantı ve kusma, idrar retansiyonu, ileus ve bacak güçsüzlüğünü sorgulayın. [[K7 s. 2122]]</li>
 <li><b>Yatış.</b> Opioide bağlı PONV günübirlik cerrahi sonrası plansız yatışın en sık nedenidir. [[K7 s. 2122]] Opioide bağlı ileus ise uzamış yatışın en sık nedenleri arasındadır ve her iki sorun da maliyeti artırır. [[K7 s. 2122]]</li></ul>`)}

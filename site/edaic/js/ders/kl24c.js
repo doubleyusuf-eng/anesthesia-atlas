@@ -478,4 +478,30 @@
       { x: 899, y: 349, ad: 'Yürüteç', metin: 'Yürüteci yatağın yakınında hazır bulundurun ve aynı gün veya ertesi gün yürümeyi destekleyin. [[K7 s. 2122]]' }
     ] }]
   });
+
+  /* ---------- 9) Rejyonal analjezi kateterleri + yatak içi egzersiz (resimler) ---------- */
+  VIZ.kl24c_blok_resim = el => SEKIL.cizim(el, {
+    baslik: 'Postoperatif kateter ve pompa analjezisi',
+    giris: 'Torakal epidural, yara infüzyon kateteri ve sürekli periferik sinir bloğu düzenekleri (bir resimde birlikte gösterilmiştir). [[K7 s. 2120–2121]]',
+    gorunumler: [{ ad: 'Kateterler ve pompalar', resim: 'img/klinik/24c-rejyonal.webp', en: 1024, boy: 687, noktalar: [
+      { x: 250, y: 402, ad: '1. Torakal epidural kateter', metin: 'Torakal epidural kateter omuz üzerinden geçen sarı hattır; bu resimde pompaya bağlantısı şematiktir. Düşük doz LA torakal düzeyden verilir, alt ekstremite motor blokajı olmaz. [[K7 s. 2120]]' },
+      { x: 358, y: 108, ad: '2. Epidural infüzyon pompası (LA + lipofilik opioid)', metin: 'Uzun etkili LA (ropivakain %0,2, bupivakain %0,0625–0,125, levobupivakain %0,1–0,125) lipofilik opioidle sürekli infüzyon ya da hasta kontrollü epidural analjezi (PCEA) olarak verilir. [[K7 s. 2120]]' },
+      { x: 535, y: 312, ad: '3. Orta hat laparotomi pansumanı', metin: 'Açık karın cerrahisinde torakal epidural yararlıdır; orta hat insizyon pansumanı yara kateterlerinin çıktığı yerdir. [[K7 s. 2120–2121]]' },
+      { x: 578, y: 410, ad: '4. Yara infüzyon kateterleri', metin: 'Yara infüzyonu postoperatif analjeziyi iyileştirebilir; epidural kontrendike olduğunda seçenektir. [[K7 s. 2121]]' },
+      { x: 626, y: 488, ad: '5. Elastomerik pompa', metin: 'Yara kateterlerine bağlı balon pompa lokal anesteziği sürekli verir; etkinlik LA türü, dozu, kateter yeri ve veriş biçimine bağlıdır. [[K7 s. 2121]]' },
+      { x: 650, y: 392, ad: '6. Perinöral kateter (kasık)', metin: 'Tek enjeksiyon ve sürekli periferik sinir bloğu ortopedik cerrahide sık kullanılır; analjeziyi ve hasta memnuniyetini artırır, opioid gereksinimini azaltır. [[K7 s. 2120]]' }
+    ] }]
+  });
+
+  VIZ.kl24c_hareket_resim = el => SEKIL.cizim(el, {
+    baslik: 'Yatak içi egzersiz, derin solunum ve mobilizasyon hazırlığı',
+    giris: 'Yataktan kalkamayan hastada yatak içi fiziksel ve derin solunum egzersizi; sandalye ve yürüteç elde hazır. [[K7 s. 2122]]',
+    gorunumler: [{ ad: 'Yatak içi bakım', resim: 'img/klinik/24c-yatak-egzersiz.webp', en: 1024, boy: 687, noktalar: [
+      { x: 160, y: 295, ad: '1. Başı yükseltilmiş yatak', metin: 'Rutin yatak istirahatından kaçınılır; başı yükseltilmiş yatak oturmaya geçişe zemin hazırlar. [[K7 s. 2122]]' },
+      { x: 406, y: 226, ad: '2. Derin solunum egzersizi (spirometre)', metin: 'Kalkamayan hastaya yatakta derin solunum egzersizi öğretilir ve teşvik edilir (spirometre resimde örnektir, kitapta anılmaz). [[K7 s. 2122]]' },
+      { x: 688, y: 412, ad: '3. Yatak içi bacak egzersizi', metin: 'Yataktan kalkamayan hastaya yatak içinde fiziksel egzersiz öğretilir (bacak hareketi örnek). [[K7 s. 2122]]' },
+      { x: 686, y: 240, ad: '4. Yatak yanında sandalye', metin: 'Rahat sandalye yatağın yanında hazır tutulur; hasta ameliyatı izleyen öğleden sonra veya akşam oturtulur. [[K7 s. 2122]]' },
+      { x: 902, y: 365, ad: '5. Yürüteç', metin: 'Yürüteç yatağın yanında hazır bulunur; yürüme aynı gün veya ertesi gün başlar, düşme riski azalır. [[K7 s. 2122]]' }
+    ] }]
+  });
 })();

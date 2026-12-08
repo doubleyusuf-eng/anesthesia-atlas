@@ -126,6 +126,7 @@ ${kl23fSekil('parasakral','Yüzey çizgisi, 6 cm giriş ve ≈7 cm derinlik','SI
 <p class="note"><b>Güvenlik.</b> Pelvik organ yaralanması olasılığı nedeniyle iğne ilerletilirken özellikle dikkat gerekir. [[K7 s. 1930]]</p></section>
 <section class="wrap blk ders-sec" id="kl23f-subgluteal"><h2>Subgluteal blok: iki kemiği aynı kesitte bulun</h2>
 <p class="intro">Arka diz ve posterior femoral kutanöz sinirin kapsanması istendiğinde subgluteal yaklaşım kullanılabilir; kutanöz sinir parasakral blok kadar sık uyuşmaz. [[K7 s. 1930]]</p>
+${kl23fSekil('sims','Sims pozisyonunda kemik işaretler ve konveks prob','Prob büyük trokanter ile iskial tüberozite arasına konur. [[K7 s. 1930–1931]]')}
 ${kl23fYol('subgluteal','Ultrason penceresinden enjeksiyona')}
 <p>Giriş, sinir stimülatörüyle uygulanan klasik Labat yaklaşımının hemen distalindedir. [[K7 s. 1930]] Labat düzeyinde blok çok derindir; siyatik sinir pelvik organlara daha yakındır ve ultrasonla güç seçilir. [[K7 s. 1930]]</p>
 <p>Örnek girişimler tibia plato kırığının cerrahi tespiti, diz artroplastisi ve diz altı amputasyonudur. [[K7 s. 1930]] Obez hastalarda veya amputasyon sonrası anatomik ilişkiler değiştiğinde sinir stimülasyonu ultrasona yardımcı olabilir. [[K7 s. 1932]]</p>
@@ -158,6 +159,7 @@ ${kl23fYol('bilek','Ayak bileği kesiti: siniri seçin, giriş yolunu izleyin')}
 <p><b>Sınırlar.</b> Siyatik bloktan farklı olarak ayak bileği bloğu diz altı turnike ağrısına analjezi sağlamaz ve perinöral kateter yerleştirmeye elvermez. [[K7 s. 1938–1939]]</p></section>
 <section class="wrap blk ders-sec" id="kl23f-peng"><h2>PENG: ön kalça kapsülünün analjezisi</h2>
 <p class="intro">Kalça kırığı, artroplasti veya artroskopide motor işlevi koruyarak analjezi sağlamak PENG bloğunun olası kullanım alanıdır. [[K7 s. 1940]]</p>
+${kl23fSekil('pengprob','PENG bloğunda yüzey işaretleri ve prob konumu','Şematik hasta konumu: ön kalça kapsülü hedeflenir; kitap yüzey işareti vermez. [[K7 s. 1939]]')}
 ${kl23fYol('peng','Anatomik hedef ve kanıt düzeyi')}
 <p>Kitap, o dönemde yeni tarif edilmiş bu teknikle motor blok gelişmeden kalça analjezisi sağlanmasını klinik araştırmaların aydınlatacağı bir olasılık olarak sunar. [[K7 s. 1939–1940]]</p>
 <p class="note plain"><b>Atlas notu.</b> Kitap yalnız olgu serisi kanıtından söz eder; bugün kalça kırığı ve artroplastide PENG bloğunu inceleyen randomize çalışmalar vardır. Yüksek hacimlerde kuadriseps güçsüzlüğü bildirildiğinden motor koruma kesin değildir.</p></section>

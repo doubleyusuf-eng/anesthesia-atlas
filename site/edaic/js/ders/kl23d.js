@@ -380,7 +380,7 @@
   /* ---------- 7) Lateral femoral kutanöz blok: resim + kısa eksen ultrason (cizim + sahne) ---------- */
   VIZ.kl23d_pozisyon = (el) => ikili(el,
     (k) => SEKIL.cizim(k, { baslik: 'Prob ve lateral iğne girişi', giris: KL23D_GIRIS.pozisyon,
-      gorunumler: [{ ad: 'Yüzeyde prob ve iğne', resim: 'img/klinik/23d-pozisyon.webp', en: 1024, boy: 683,
+      gorunumler: [{ ad: 'Yüzeyde prob ve iğne', resim: 'img/klinik/23d-pozisyon2.webp', en: 1024, boy: 687,
         noktalar: KL23D_NOKTA.pozisyon.map(([x, y, ad, metin]) => ({ x, y, ad, metin })) }] }),
     (k) => {
       const id = 'kl23d-us' + (++kimlik), ZEMIN = benek(57, 520, 640, 14, 280);
@@ -413,4 +413,13 @@
         metin: (p) => `<b>${p.v} mL.</b> Sinir kısa eksende sartoriusun arka kenarı ile tensor fasya latanın ön kenarı arasındaki aralıktadır; kısa 22 G iğne probun lateralinden bu aralığa ilerler. [[K7 s. 1917]] ${p.v >= 5 ? 'Kitaptaki 5–10 mL aralığındasınız.' : 'Hedef hacim 5–10 mL’dir.'} [[K7 s. 1917]]`
       });
     });
+
+  VIZ.kl23d_fasya_prob = (el) => SEKIL.cizim(el, {
+    baslik: 'Fasya iliaka bloklarında iki prob yerleşimi',
+    giris: 'İnfrainguinal enine yerleşim ile SİAS medialindeki parasagittal-oblik suprainguinal yerleşimi karşılaştırın. [[K7 s. 1913–1916]]',
+    gorunumler: [{
+      ad: 'İki prob konumu', resim: 'img/klinik/23d-fasya-prob.webp', en: 1024, boy: 687,
+      noktalar: KL23D_NOKTA.fasya_prob.map(([x, y, ad, metin]) => ({ x, y, ad, metin }))
+    }]
+  });
 })();

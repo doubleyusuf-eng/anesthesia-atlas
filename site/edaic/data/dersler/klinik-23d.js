@@ -61,8 +61,12 @@ const KL23D_NOKTA = {
     [735,182,'Femoral ven','Yüksek frekanslı lineer probla inguinal kıvrımda arter ve venin enine kesitleri görüntülenir. [[K7 s. 1911]]']
   ],
   pozisyon:[
-    [528,275,'Lineer prob','Sırtüstü hastada probla inguinal ligamanın hemen distalinde sartorius bulunur. [[K7 s. 1917]]'],
-    [426,304,'Kısa blok iğnesi','22 G iğne lateralden girer ve iki kas arasındaki düzleme ilerler. [[K7 s. 1917]]']
+    [300,130,'SİAS','Spina iliaka anterior superior, lateral femoral kutanöz sinirin geçtiği başlangıç yüzey işaretidir. [[K7 s. 1916–1917]]'],
+    [445,295,'İnguinal kıvrım / ligaman hattı','Prob bu hattın hemen distalinde transvers yerleştirilir. [[K7 s. 1917]]'],
+    [445,455,'Sartorius kabartısı','Sinir, sartoriusun arka kenarı ile tensor fasya lata ön kenarı arasında aranır. [[K7 s. 1917]]'],
+    [370,392,'Lineer prob','Sırtüstü hastada probla inguinal ligamanın hemen distalinde sartorius bulunur. [[K7 s. 1917]]'],
+    [295,362,'Kısa 22 G iğne (probun lateralinde)','Kısa 22 G iğne lateralden girer ve iki kas arasındaki düzleme 5–10 mL lokal anestezik verir. [[K7 s. 1917]]'],
+    [288,515,'Lateral uyluk (greft donör alanı)','Saf duyu bloğu sağladığından kısmi kalınlıkta deri grefti donör alanı analjezisinde seçilir; sınırı önceden işaretlenir. [[K7 s. 1916]]']
   ]
 };
 const KL23D_GIRIS = {
@@ -103,6 +107,13 @@ KL23D_NOKTA.papyon = [
   [299,195,'Lokal anestezik yayılımı','Sıvı fasya iliaka ile iliakus arasındaki düzlemi açar. [[K7 s. 1916]]'],
   [536,251,'İliakus','Yayılımın derin sınırını iliakus kası oluşturur. [[K7 s. 1916]]']
 ];
+KL23D_NOKTA.fasya_prob = [
+  [268,175,'SİAS','Spina iliaka anterior superior, suprainguinal prob yerleşiminin lateral sınırını belirler. [[K7 s. 1915–1916]]'],
+  [315,268,'İnguinal kıvrım','İnfrainguinal yaklaşım kıvrımın altında, suprainguinal yaklaşım ise ligaman üzerinde kıvrıma dik uygulanır. [[K7 s. 1914–1916]]'],
+  [510,415,'İnfrainguinal prob (enine)','Femoral damarlar ve fasya iliaka femoral blokla aynı biçimde tanınır; prob ligamanın altında enine durur, iğne probun lateralinden girip fasyayı ligamanın lateral üçte birine denk gelen yerde deler ve 30–50 mL verilir. [[K7 s. 1914]]'],
+  [395,315,'Suprainguinal prob (parasagittal)','SİAS’ın hemen medialinde, ligamana yaklaşık dik parasagittal-oblik yerleştirilerek 50–60 mL verilir. [[K7 s. 1915–1916]]'],
+  [590,315,'Femoral nabız bölgesi (medialde)','Medialdeki femoral damarlar tanındıktan sonra fasya iliaka altında yayılım sağlanır. [[K7 s. 1914]]']
+];
 const KL23D_NAV = [['pleksus','Pleksuslar'],['secim','Blok seçimi'],['femoral','Femoral blok'],['fasya','Fasya iliaka'],['lateral','Lateral uyluk'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
 function kl23dSekil(ad, baslik, ayak) {
   const metinler = KL23D_DALLAR[ad] ? KL23D_DALLAR[ad].map(d => '<b>'+d.slice(1,4).join(' → ')+'</b> '+d[4]) : KL23D_NOKTA[ad].map(n => '<b>'+n[2]+'</b> '+n[3]);
@@ -140,6 +151,7 @@ ${kl23dSekil('tani','Ultrason görüntüsünde sinir, artefakt ve yayılım','Ş
 <section class="wrap blk ders-sec" id="kl23d-fasya"><h2>Fasya iliaka altında yayılım</h2>
 <p class="intro">Kalça, uyluk ve diz analjezisi için yüksek hacimli lokal anestezik fasya iliakanın altına verilir ve lomber pleksusun uç dallarına yayılır. [[K7 s. 1913]]</p>
 ${kl23dSekil('duzlem','İki yaklaşımda prob yeri ve fasya altı yayılım','Sağ hemipelvis, önden; lateral solda. SİAS spina iliaka anterior superior. [[K7 s. 1913–1916]]')}
+${kl23dSekil('fasya_prob','İnfrainguinal ve suprainguinal prob yönleri','Enine infrainguinal ve ligamana dik parasagittal suprainguinal konumlar. [[K7 s. 1913–1916]]')}
 <p>Eski kör yöntemde iğne önce fasya latayı, ardından fasya iliakayı geçerken iki ayrı direnç kaybı hissedilirdi. [[K7 s. 1913]] Bu yöntem görece güvenilir anestezi sağlasa da günümüzde ultrason eşliğinde blok tercih edilir. [[K7 s. 1913]]</p>
 <h3>İnfrainguinal yaklaşım</h3>
 <ol><li>Yüzey işaretlerine dayalı tekniğe benzeyen bu yaklaşımda, femoral bloktaki gibi önce femoral damarları ve fasya iliakayı tanıyın. [[K7 s. 1914]]</li>

@@ -513,16 +513,53 @@
       : 'Düzlem dışı yaklaşımda iğne ses düzlemine paralel değildir; ekranda iğnenin yalnız düzlemi kestiği yer parlak bir nokta olarak görülür, gövdenin seyri izlenemez. Sinir kısa eksende bal peteği görünümündedir. [[K7 s. 1869–1870]]')
   });
 
-  /* ---------- 8) Perinöral kateter (resim) ---------- */
+  /* ---------- 8) Perinöral kateter ve taşınabilir pompalar (resim) ---------- */
   VIZ.kl23a_kateter = el => SEKIL.cizim(el, {
-    baslik: 'Perinöral kateterin perkütan seyri',
-    giris: 'Kateteri cilt girişinden sinirin yanındaki ucuna kadar izleyin. [[K7 s. 1871–1872]]',
-    gorunumler: [{ad: 'Doku kesiti', resim: 'img/klinik/23a-kateter.webp', en: 1024, boy: 683,
-      noktalar: [
-        {x: 162, y: 186, ad: 'Cilt girişi', metin: 'Kateter perkütan olarak yerleştirilir. [[K7 s. 1871–1872]]'},
-        {x: 654, y: 455, ad: 'Kateter ucu', metin: 'Lokal anestezik sinire komşu kateterden verilerek bloğun süresi uzatılır. [[K7 s. 1871–1872]]'},
-        {x: 900, y: 484, ad: 'Periferik sinir', metin: 'Hedef, kateter ucunun periferik sinirin yanında kalmasıdır. [[K7 s. 1871–1872]]'}
-      ]}]
+    baslik: 'Perinöral kateter ve taşınabilir infüzyon pompaları',
+    giris: 'İlk görünümde kateterin cilt girişinden sinir komşuluğuna uzanan seyrini, ikinci görünümde elastomerik ve elektronik pompaları inceleyin. [[K7 s. 1871–1873]]',
+    gorunumler: [
+      {ad: 'Doku kesiti', resim: 'img/klinik/23a-kateter.webp', en: 1024, boy: 683,
+        noktalar: [
+          {x: 162, y: 186, ad: 'Cilt girişi', metin: 'Kateter perkütan olarak yerleştirilir. [[K7 s. 1871–1872]]'},
+          {x: 654, y: 455, ad: 'Kateter ucu', metin: 'Lokal anestezik sinire komşu kateterden verilerek bloğun süresi uzatılır. [[K7 s. 1871–1872]]'},
+          {x: 900, y: 484, ad: 'Periferik sinir', metin: 'Hedef, kateter ucunun periferik sinirin yanında kalmasıdır. [[K7 s. 1871–1872]]'}
+        ]},
+      {ad: 'Taşınabilir pompalar', resim: 'img/klinik/23a-pompalar.webp', en: 1024, boy: 687,
+        noktalar: [
+          {x: 276, y: 260, ad: 'Elastomerik balon hazne', metin: 'Tek kullanımlık elastomerik pompanın balon haznesi hastane dışında sürekli bazal perinöral infüzyon sağlar. [[K7 s. 1871–1873]]'},
+          {x: 250, y: 612, ad: 'Akım kısıtlayıcı', metin: 'Hat üzerindeki akım kısıtlayıcı elastomerik pompanın şemadaki bileşenidir; kitap pompaları yalnız genel olarak tanıtır, kısıtlayıcıdan ayrıca söz etmez. [[K7 s. 1873]]'},
+          {x: 712, y: 260, ad: 'Elektronik pompa gövdesi', metin: 'Taşınabilir elektronik pompa, elastomerik pompa gibi, ayaktan sürekli periferik sinir bloğunu sağlar. [[K7 s. 1871–1873]]'},
+          {x: 564, y: 232, ad: 'Hasta bolus düğmesi', metin: 'Lokal anestezik yalnız bolus dozlarıyla (hasta kontrollü ya da otomatik), bazal infüzyonla ya da ikisinin birleşimiyle verilebilir. [[K7 s. 1871]]'},
+          {x: 424, y: 412, ad: 'Klemp ve bağlantı ucu', metin: 'Pompadan kateter yönüne giden ince uzatma hattı, klemp ve bağlantı ucu şemada gösterilmiştir. [[K7 s. 1873]]'}
+        ]}
+    ]
+  });
+
+  /* ---------- 8b) Blok haritası anatomik resimler (üst ve alt ekstremite) ---------- */
+  VIZ.kl23a_haritaResim = el => SEKIL.cizim(el, {
+    baslik: 'Blok düzeyleri: brakiyal pleksus ve alt ekstremite anatomisi',
+    giris: 'Üst ekstremitede interskalen oluktan aksillaya uzanan düzeyleri, ikinci görünümde popliteal siyatik ve safen sinirini inceleyin. [[K7 s. 1860–1862]]',
+    gorunumler: [
+      {ad: 'Brakiyal pleksus (üst ekstremite)', resim: 'img/klinik/23a-pleksus-ust.webp', en: 1024, boy: 687,
+        noktalar: [
+          {x: 402, y: 162, ad: 'İnterskalen oluk (kökler)', metin: 'Ön ve orta skalen kasları arasında kökler uzanır; interskalen yaklaşım omuz ve proksimal humerusu hedefler. [[K7 s. 1860]]'},
+          {x: 462, y: 180, ad: 'Frenik sinir (ön skalen üstü)', metin: 'Aynı taraf frenik sinir interskalen blokta hemen her zaman bloke olur; bilateral blok kontrendikedir. [[K7 s. 1860–1861]]'},
+          {x: 350, y: 210, ad: 'Trunkuslar (supraklaviküler düzey)', metin: 'Trunkuslar klavikula üstündedir; supraklaviküler yaklaşım humerus ortasının distalindeki cerrahi için seçilebilir. [[K7 s. 1860]]'},
+          {x: 290, y: 290, ad: 'Kordlar (infraklaviküler düzey)', metin: 'Klavikula altında kordlar aksiller arter çevresinde yer alır; dirsek ve distali cerrahisinde etkilidir. [[K7 s. 1861]]'},
+          {x: 230, y: 345, ad: 'Aksiller terminal sinirler', metin: 'Aksiller yaklaşımda arter çevresindeki terminal sinirler bloke edilir; interkostobrakiyal sinir (T2) korunur. [[K7 s. 1861]]'},
+          {x: 176, y: 420, ad: 'Müskülokütanöz sinir', metin: 'Proksimalde korakobrakiyalis kasına yönelip ayrıldığından aksiller yaklaşımda çoğunlukla korunur; lateral önkol için ayrıca bloke edilir. [[K7 s. 1861]]'},
+          {x: 305, y: 228, ad: 'Klavikula', metin: 'Supraklaviküler trunkus düzeyi ile infraklaviküler kord düzeyini ayıran kemik sınırdır. [[K7 s. 1860–1861]]'}
+        ]},
+      {ad: 'Alt ekstremite (siyatik ve safen)', resim: 'img/klinik/23a-bacak-alt.webp', en: 1024, boy: 687,
+        noktalar: [
+          {x: 521, y: 215, ad: 'Siyatik sinir (popliteal blok yeri)', metin: 'Siyatik sinir bölünmeden hemen önce bloke edildiğinde ayak ve ayak bileği cerrahisi için iyi anestezi sağlanır. [[K7 s. 1861–1862]]'},
+          {x: 498, y: 280, ad: 'Tibial sinir', metin: 'Popliteal kıvrım üzerinde siyatik sinirden ayrılan daha kalın dal bacağın arkasından ayağa devam eder. [[K7 s. 1861–1862]]'},
+          {x: 535, y: 290, ad: 'Peroneus kommunis', metin: 'Daha ince olan lateral dal fibula boynu çevresinden dolanarak anterolateral bacağa uzanır. [[K7 s. 1861–1862]]'},
+          {x: 478, y: 135, ad: 'Hamstring kasları', metin: 'Popliteal blok hamstring kaslarının büyük bölümünü korur; diz fleksiyonuyla ayağı kaldırmaya izin verir ve yürümeyi kolaylaştırır. [[K7 s. 1862]]'},
+          {x: 472, y: 358, ad: 'Safen sinir (medial diz)', metin: 'Medial bacak ve ayak bileği safen sinirle inerve olur; safen (veya femoral) blok eklenince diz altı tam anestezi sağlanır. [[K7 s. 1862]]'},
+          {x: 472, y: 608, ad: 'Medial malleol önü (safen alanı)', metin: 'Medial bacak ve ayak bileği safen sinirin alanıdır; her siyatik blok bu bölgede tam anestezi sağlamaz. [[K7 s. 1862]]'}
+        ]}
+    ]
   });
 
   /* ---------- 9) Perinöral enjeksiyon ile fasyal plan yayılımı (TAP örneği) ---------- */

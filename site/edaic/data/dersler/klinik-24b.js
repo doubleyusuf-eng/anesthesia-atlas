@@ -107,6 +107,7 @@ ${kl24bSekil('zaman','Antibiyotik zaman çizelgesi')}
 <section class="wrap blk ders-sec" id="kl24b-stres"><h2>Cerrahi uyarıdan insülin direncine</h2>
 <p class="intro">Stres yanıtının büyüklüğü cerrahi uyarının şiddeti, hipotermi ve psikolojik stresle ilişkilidir. [[K7 s. 2104]]</p>
 ${kl24bSekil('stres','Cerrahi uyarıdan glukoz yanıtına giden yol')}
+<div class="viz"><div class="viz-head"><h3>Açık laparotomi ve laparoskopik portlar</h3></div><div data-viz="kl24b_karin"></div><p class="viz-cap">Küçük port kesileri cerrahi doku travmasını ve stres yanıtını azaltır. [[K7 s. 2104]]</p></div>
 <p>Stres yanıtı organ işlevini ve perioperatif sonuçları bozabilir. [[K7 s. 2104]] Normoterminin korunması, nöral blok ve girişimin invazivliğini azaltmak bu yanıtı sınırlayarak organ işlev bozukluğu ve komplikasyon riskini düşürmeyi amaçlar. [[K7 s. 2104]]</p>
 <p>Minimal invaziv girişimlerin güvenliğine ilişkin veriler yeterli eğitim ve deneyime sahip cerrahların sonuçlarına dayanır. [[K7 s. 2104]] Laparoskopiyi iyileşme programına katmanın yararı uzun döneme de yansır. [[K7 s. 2104]] Robotik cerrahi, laparoskopide piyesin doğal açıklıktan çıkarılması, endoskopik girişimler ve minimal invaziv ortopedik cerrahi stresi azaltan diğer gelişmelerdir. [[K7 s. 2104]]</p></section>
 
@@ -190,6 +191,7 @@ ${kl24bSekil('sivi','RELIEF kollarında verilen kristalloid hacmi')}
 <tr><td>Ek ön yük açığı</td><td>Dengeli izoonkotik kolloid</td><td>Klinik tahmin; olanak varsa PiCCO ya da özofageal Doppler [[K7 s. 2115]]</td></tr>
 </tbody></table></div>
 ${kl24bSekil('kayip','Sıvı kompartımanlarında kayıp ve replasman')}
+<div class="viz"><div class="viz-head"><h3>Özofageal Doppler ile akım izlemi</h3></div><div data-viz="kl24b_doppler"></div><p class="viz-cap">Özofageal Doppler, hedefe yönelik sıvı yönetiminde kullanılan noninvaziv yöntemlerden biridir. [[K7 s. 2114]]</p></div>
 <p>Kalp hızı, kan basıncı, atım hacmi, nabız basıncı değişkenliği ve atım hacmi değişkenliği değerlendirmeye girer. [[K7 s. 2114]] Arter basınç dalgasının nabız kontur analizi, transözofageal ekokardiyografi ve özofageal Doppler gibi noninvaziv kalp debisi yöntemleri bu ölçümleri sağlar. [[K7 s. 2114]]</p>
 <p>Ekstrasellüler kayıplar için izotonik dengeli kristalloid seçilirken klinik açıdan önemli kan kaybı ayrı değerlendirilir. [[K7 s. 2114–2115]]</p></section>
 

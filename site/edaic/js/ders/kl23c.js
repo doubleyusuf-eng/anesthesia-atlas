@@ -487,4 +487,20 @@
     gorunumler: [{ ad: KL23C_RESIM.pozisyon.baslik, resim: 'img/klinik/23c-pozisyon.webp', en: 1024, boy: 512, noktalar: KL23C_RESIM.pozisyon.noktalar }] });
   VIZ.kl23c_bier = (el) => SEKIL.cizim(el, { baslik: KL23C_RESIM.bier.baslik, giris: KL23C_RESIM.bier.giris,
     gorunumler: [{ ad: KL23C_RESIM.bier.baslik, resim: 'img/klinik/23c-bier.webp', en: 1024, boy: 410, noktalar: KL23C_RESIM.bier.noktalar }] });
+
+  VIZ.kl23c_duyu = (el) => SEKIL.cizim(el, {
+    baslik: 'Elin terminal sinir duyu alanları (avuç içi ve el sırtı)',
+    giris: 'Sarı (mediyan), mavi (ulnar) ve yeşil (yüzeyel radyal) duyu dağılımını sağ elin iki yüzünde karşılaştırın. [[K7 s. 1895]] [[K7 s. 1899–1903]]',
+    gorunumler: [{
+      ad: 'Avuç ve el sırtı', resim: 'img/klinik/23c-el-duyu.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 195, y: 340, ad: 'Mediyan alan · avuç', metin: 'Lateral avucu, ilk üç parmağı ve dördüncü parmağın radyal yarısının palmar yüzünü kapsar. [[K7 s. 1895]]' },
+        { x: 750, y: 610, ad: 'Mediyan alan · dorsal parmak uçları', metin: 'İkinci, üçüncü parmak ve dördüncü parmağın radyal yarısının dorsal distal uçlarına uzanır. [[K7 s. 1895]]' },
+        { x: 345, y: 360, ad: 'Ulnar alan · avuç', metin: 'Mediyal avucu, beşinci parmağı ve dördüncü parmağın ulnar yarısını kapsar. [[K7 s. 1899]]' },
+        { x: 648, y: 340, ad: 'Ulnar alan · el sırtı', metin: 'El sırtının ulnar tarafı ile beşinci parmağın ve dördüncü parmak ulnar yarısının dorsal yüzünü innerve eder. [[K7 s. 1899]]' },
+        { x: 790, y: 320, ad: 'Yüzeyel radyal dal · el sırtı', metin: 'El sırtının radyal tarafı ile dorsal 3,5 parmağın proksimalini kapsar. [[K7 s. 1900]]' },
+        { x: 800, y: 395, ad: 'Cilt altı alan bloğu yeri', metin: 'Radyal sinir bloğuna alternatif: başparmak ve işaret parmağı tabanının proksimalinde el sırtında cilt altı alan bloğu yapılabilir. [[K7 s. 1902–1903]]' }
+      ]
+    }]
+  });
 })();

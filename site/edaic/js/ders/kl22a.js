@@ -475,4 +475,25 @@
       return g;
     }
   });
+
+  VIZ.kl22a_katman_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'L3–L4 orta hat sagittal anatomisi ve epidural Tuohy iğnesi katmanları',
+    giris: 'Cilt altından epidural aralığa kadar geçilen tüm bağları, kemik yapıları ve dural keseyi inceleyin. [[K7 s. 1785]] [[K7 s. 1793–1794]]',
+    gorunumler: [{
+      ad: 'Orta hat L3–L4 kesiti', resim: 'img/klinik/22a-ortahat.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 190, y: 220, ad: '1. Omur gövdesi', metin: 'Omurun büyük silindirik ön parçasıdır; omurga kanalının ön duvarını oluşturur. [[K7 s. 1792]]' },
+        { x: 190, y: 342, ad: '2. İntervertebral disk', metin: 'Komşu omur gövdelerini birleştirir; posteriorunda arka longitudinal bağ yer alır. [[K7 s. 1792–1793]]' },
+        { x: 354, y: 485, ad: '3. Dural kese / BOS', metin: 'Spinal girişimde iğne epidural aralığı geçip dura ile araknoidi deler ve serbest BOS akışı alınır. [[K7 s. 1785]]' },
+        { x: 388, y: 220, ad: '4. Kauda ekuina', metin: 'Erişkinde omurilik L1’de sonlandığından L3–L4 düzeyinde dural kese içinde kauda ekuina sinir kökleri seyreder. [[K7 s. 1797–1798]]' },
+        { x: 438, y: 255, ad: '5. Epidural aralık', metin: 'Dura ile ligamentum flavum arasındaki, sınırları görece belirgin potansiyel aralıktır; kanalda yağ dokusu ve venöz pleksus da bulunur. [[K7 s. 1794]]' },
+        { x: 535, y: 330, ad: '6. Ligamentum flavum', metin: 'Orta hatta iğnenin geçtiği üç dorsal bağdan biridir; epidural girişimde iğne bunu geçerken ani direnç kaybı olur. [[K7 s. 1793]] [[K7 s. 1785]]' },
+        { x: 590, y: 385, ad: '7. İnterspinöz bağ', metin: 'Komşu spinöz çıkıntılar arasında yer alır ve dorsal bağ stabilize edici yapılardan biridir. [[K7 s. 1793]]' },
+        { x: 662, y: 395, ad: '8. Supraspinöz bağ', metin: 'Arka bölümün stabilitesine katkıda bulunur; orta hatta iğnenin geçtiği üç dorsal bağdan biridir. [[K7 s. 1793]]' },
+        { x: 595, y: 215, ad: '9. Spinöz çıkıntı', metin: 'Orta hat girişinde iki komşu spinöz çıkıntı arasındaki açıklıktan ilerlenir. [[K7 s. 1793]]' },
+        { x: 452, y: 342, ad: '10. Tuohy iğnesi ucu', metin: 'Epidural girişimde iğne ligamentum flavumu geçip epidural aralığa girer; spinalde ise epidural aralığı geçip dura–araknoidi deler. [[K7 s. 1785]]' },
+        { x: 860, y: 352, ad: '11. Direnç kaybı enjektörü', metin: 'İğne ligamentum flavumu geçerken enjektördeki hava veya salin enjeksiyonuna karşı direnç aniden kaybolur. [[K7 s. 1785]]' }
+      ]
+    }]
+  });
 })();

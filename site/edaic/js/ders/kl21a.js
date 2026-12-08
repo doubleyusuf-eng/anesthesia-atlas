@@ -668,4 +668,52 @@
     }
     return s;
   }
+
+  VIZ.kl21a_stopbang_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Obezitede uyanık ve sedatize üst hava yolu kesiti',
+    giris: 'Uyanıkken açık olan orofarinks lümeni ile sedasyonda yumuşak damak ve dil kökünün geriye çökmesini karşılaştırın. [[K7 s. 1756–1764]]',
+    gorunumler: [{
+      ad: 'Uyanık vs sedasyon kesiti', resim: 'img/klinik/21a-osa-havayolu.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 732, y: 335, ad: '1. Yumuşak damak', metin: 'Sağdaki sedasyon çiziminde yumuşak damak geriye çökmüş gösterilir (şematik). Kitap, OSA’lı hastada uzamış hava yolu tıkanıklığı ve apne riskini bildirir. [[K7 s. 1756]]' },
+        { x: 780, y: 318, ad: '2. Dil kökü', metin: 'Sağdaki çizimde dil kökü geriye çökerek faringeal lümeni daraltır (şematik). OSA’da propofolle işlemsel sedasyonda hipoksi riski artabilir. [[K7 s. 1764]]' },
+        { x: 235, y: 358, ad: '3. Orofarinks lümeni (uyanık açık / uykuda kapalı)', metin: 'Soldaki uyanık çizimde lümen açıktır, sağda sedasyonda ince bir yarığa kapanır (şematik). Obezite ve OSA’da uzamış hava yolu tıkanıklığı ve apne görülebilir. [[K7 s. 1756]]' },
+        { x: 312, y: 325, ad: '4. Epiglot', metin: 'Zor hava yolu yönetimi ve kardiyopulmoner arrest, OSA ile ilişkili dava gerekçelerinin başında gelir. [[K7 s. 1764]]' },
+        { x: 272, y: 475, ad: '5. Artmış submental–boyun yağ dokusu (boyun >40 cm)', metin: 'Boyun çevresi >40 cm, STOP-Bang’in “N” maddesidir ve bir puan getirir. [[K7 s. 1761]]' },
+        { x: 422, y: 368, ad: '6. Trakea', metin: 'OSA’da opioidler ve nöromüsküler blok postoperatif solunum yetmezliği riskini artırabilir. [[K7 s. 1764]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl21a_cied_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'CIED’li hastada monopolar koter ve dağıtıcı ped yerleşimi',
+    giris: 'Akım yolunun CIED jeneratörü ve RV kablosundan uzak tutulmasını ve harici defibrilatör hazırlığını inceleyin. [[K7 s. 1764–1765]]',
+    gorunumler: [{
+      ad: 'Ameliyathane düzeni', resim: 'img/klinik/21a-cied-ped.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 602, y: 114, ad: '1. CIED jeneratörü (sol infraklaviküler cep)', metin: 'Elektromanyetik girişim (EMI) olasıysa antitaşikardi işlevleri askıya alınır ve hasta monitörize ortamda izlenir; akım yolu cihazdan uzak tutulur. [[K7 s. 1764–1765]]' },
+        { x: 536, y: 205, ad: '2. Kablo / RV ucu', metin: 'Kablo ucu sağ ventrikülde gösterilir (şematik). Akım jeneratörün veya kabloların yakınından geçmemelidir. [[K7 s. 1765]]' },
+        { x: 430, y: 308, ad: '3. Umbilikus üstü cerrahi alan', metin: 'Umbilikusun üzerinde monopolar elektrocerrahi planlanıyorsa kalp piline bağımlı hastada pil asenkron moda alınır. [[K7 s. 1765]]' },
+        { x: 315, y: 276, ad: '4. Monopolar koter', metin: 'Mümkünse bipolar elektrocerrahi yeğlenir; monopolar kullanılacaksa dağıtıcı ped akım cihazın veya kabloların yakınından geçmeyecek biçimde yerleştirilir. [[K7 s. 1765]]' },
+        { x: 382, y: 572, ad: '5. Dağıtıcı ped (akım yolu cihazdan uzak)', metin: 'Dağıtıcı elektrot pedi akımın jeneratör veya kabloların yakınından geçmesini önleyecek şekilde yerleştirilir. [[K7 s. 1765]]' },
+        { x: 935, y: 235, ad: '6. Harici defibrilatör', metin: 'ICD antitaşikardi işlevleri askıya alındığında harici bir defibrilatör her zaman hazır bulundurulmalıdır. [[K7 s. 1764–1765]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl21a_teknik_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Baş–boyun MAC sırasında oksijen birikimi ve ameliyathane yangını riski',
+    giris: 'Çadırlaşmış örtü altında O₂ birikimi ile düz ve açık örtü düzenini karşılaştırın. [[K7 s. 1766]]',
+    gorunumler: [{
+      ad: 'Örtü düzeni ve yangın riski', resim: 'img/klinik/21a-mac-yangin.webp', en: 1024, boy: 687,
+      noktalar: [
+        { x: 728, y: 212, ad: '1. Nazal kanül (en az ek O₂)', metin: 'Baş ve boyun cerrahisinde MAC altında ek oksijen gerekiyorsa mümkün olan en düşük akım verilmelidir. [[K7 s. 1766]]' },
+        { x: 60, y: 295, ad: '2. O₂ akım ölçeri', metin: 'MAC sırasında ek oksijen, koterle tutuşmayı kolaylaştıran oksijenden zengin bir ortam oluşturabilir; gerekirse en az miktarda verilir. [[K7 s. 1766]]' },
+        { x: 685, y: 130, ad: '3. Çadırlaşmış örtü', metin: 'Örtülerin hastanın başı üzerinde çadır gibi yükseltilmesi oksijenin örtü altında hapsolmasına yol açar. [[K7 s. 1766]]' },
+        { x: 700, y: 300, ad: '4. Örtü altında O₂’den zengin bölge', metin: 'Örtü altında biriken oksijen (şematik) koterle tutuşmayı kolaylaştıran ortamı sürdürür. [[K7 s. 1766]]' },
+        { x: 585, y: 200, ad: '5. Monopolar koter kalemi (tutuşma kaynağı)', metin: 'Oksijenden zengin ortam, koter cihazlarıyla tutuşmayı kolaylaştırır; baş–boyun cerrahisinde özellikle dikkatli olunmalıdır. [[K7 s. 1766]]' },
+        { x: 765, y: 570, ad: '6. Düz/açık örtü (doğru düzen)', metin: 'Hastanın başı çevresinde örtülerin çadırlaşması önlenir; çizimdeki düz örtüde duman/oksijen birikimi yoktur (şematik). [[K7 s. 1766]]' }
+      ]
+    }]
+  });
 })();

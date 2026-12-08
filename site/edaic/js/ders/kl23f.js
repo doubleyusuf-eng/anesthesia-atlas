@@ -497,6 +497,36 @@
   VIZ.kl23f_yan = el => SEKIL.cizim(el, resimAyar(el, 'yan'));
   VIZ.kl23f_prob = el => SEKIL.cizim(el, resimAyar(el, 'prob'));
   VIZ.kl23f_ayak = el => SEKIL.cizim(el, resimAyar(el, 'ayak'));
+
+  VIZ.kl23f_sims = el => SEKIL.cizim(el, {
+    baslik: 'Subgluteal blokta Sims pozisyonu, konveks prob ve iğne girişi',
+    giris: 'Büyük trokanter ile iskial tüberozite ortasında konveks prob yerleşimini ve lateral düzlem içi girişi inceleyin. [[K7 s. 1930–1931]]',
+    gorunumler: [{
+      ad: 'Sims pozisyonu', resim: 'img/klinik/23f-sims.webp', en: 1024, boy: 765,
+      noktalar: [
+        { x: 452, y: 260, ad: '1. Büyük trokanter', metin: 'Lateral kemik işarettir; konveks prob büyük trokanter ile iskial tüberozite arasına konur. [[K7 s. 1930–1931]]' },
+        { x: 508, y: 435, ad: '2. İskial tüberozite', metin: 'Medial kemik işarettir; subgluteal kesitte siyatik sinir iki kemik arasında aranır. [[K7 s. 1930–1931]]' },
+        { x: 512, y: 345, ad: '3. Konveks prob (orta nokta)', metin: 'Geniş (curvilinear) prob, iki kemik arasındaki orta noktaya transvers konur; iki kemik aynı görüntüde görünmelidir. [[K7 s. 1930–1931]]' },
+        { x: 568, y: 250, ad: '4. İğne girişi (lateral, düzlem içi)', metin: 'İğne probun hemen lateralinden, büyük trokanter yakınında girer; ucu gluteus maksimusun derininde siyatik sinirin yanında görülene kadar ilerletilir. [[K7 s. 1932]]' },
+        { x: 380, y: 325, ad: '5. Üstteki (ameliyat) kalça', metin: 'Hasta Sims pozisyonunda ya da yüzüstü yatırılır; işlem tarafı üsttedir. [[K7 s. 1930]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl23f_pengprob = el => SEKIL.cizim(el, {
+    baslik: 'PENG bloğunda hasta konumu, yüzey işaretleri ve konveks prob',
+    giris: 'Ön kalça kapsülünü hedefleyen fasyal düzlem bloğunun şematik hasta konumunu inceleyin; kitap yüzey işareti ve prob açısı vermez. [[K7 s. 1939]]',
+    gorunumler: [{
+      ad: 'Önden prob ve iğne yerleşimi', resim: 'img/klinik/23f-peng-prob.webp', en: 1024, boy: 765,
+      noktalar: [
+        { x: 315, y: 315, ad: '1. Spina iliaka anterior superior', metin: 'Atlas şemasında genel yüzey işareti olarak gösterilir; kitap bu işareti PENG için tarif etmez.' },
+        { x: 502, y: 260, ad: '2. Pubik tüberkül', metin: 'Atlas şemasında genel yüzey işareti olarak gösterilir; kitap bu işareti PENG için tarif etmez.' },
+        { x: 528, y: 305, ad: '3. İnguinal bölge (femoral nabız, medial)', metin: 'Atlas şemasında ön kalça bölgesini gösterir; hedef, femoral ve obturator sinirlerin ön kapsüle giden artiküler dallarıdır. [[K7 s. 1939]]' },
+        { x: 432, y: 342, ad: '4. Prob (ön kalça kapsülü üstü)', metin: 'Ön kalça eklemi üzerine yerleştirilen prob şemadır; kitap probun tipini ve açısını belirtmez. Blok, ön kapsüle giden dalları fasyal düzlemde hedefler. [[K7 s. 1939]]' },
+        { x: 322, y: 412, ad: '5. İğne girişi (lateral)', metin: 'İğne yolu şemadır; kitap iğne yönünü tarif etmez. Amaç, motor blok olmadan kalça analjezisidir. [[K7 s. 1939–1940]]' }
+      ]
+    }]
+  });
   function resimAyar(el, id) {
     const r = KL23F_RESIMLER[id];
     const giris = el.closest('.viz').querySelector('.viz-cap').innerHTML;

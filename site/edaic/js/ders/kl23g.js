@@ -591,4 +591,38 @@
         {x: 439, y: 371, ad: 'Lineer prob', metin: 'Prob önce sagittal yerleşimle dördüncü veya beşinci kaburgaya kadar sayar; bu kaburgalar enine kesitte tutularak orta aksiller hatta kaydırılır ve sonunda koronale yakın konuma gelir. Resimdeki prob yeri ve yönü şematiktir. [[K7 s. 1954–1955]]'}
       ]}]
   });
+
+  VIZ.kl23g_boyunresim = el => SEKIL.cizim(el, {
+    baslik: 'Sağ boyunda sternokleidomastoid arka kenarı ve servikal kutanöz sinirler',
+    giris: 'Mastoid–klavikula ortasında ortak noktadan dağılan dört kutanöz dalı ve yüzeyel seyreden eksternal juguler veni inceleyin. [[K7 s. 1941–1942]]',
+    gorunumler: [{
+      ad: 'Sağ boyun anatomisi', resim: 'img/klinik/23g-boyun.webp', en: 1024, boy: 687,
+      noktalar: [
+        {x: 365, y: 358, ad: '1. Mastoid çıkıntı', metin: 'Sternokleidomastoid kasının üst tutunma yeridir; yüzeyel blokta kas ortası mastoid–klavikula mesafesinden belirlenir. [[K7 s. 1941–1942]]'},
+        {x: 450, y: 365, ad: '2. Sternokleidomastoid arka kenarı', metin: 'Hasta başını dirence karşı ameliyat tarafına çevirdiğinde arka kenar belirginleşir; enjeksiyon bu kenar boyunca yapılır. [[K7 s. 1942]]'},
+        {x: 492, y: 372, ad: '3. Ortak çıkış noktası (orta nokta)', metin: 'Kutanöz dallar kasın mastoid ile klavikula arasındaki uzunluğunun yaklaşık ortasında arka kenardan çıkar. [[K7 s. 1941]]'},
+        {x: 410, y: 402, ad: '4. Küçük oksipital sinir', metin: 'Dört kutanöz daldan biridir; kutanöz dallar birlikte oksiput derisini innerve eder. Resimde dal seyri şematiktir. [[K7 s. 1940–1941]]'},
+        {x: 380, y: 315, ad: '5. Büyük auriküler sinir', metin: 'Dört kutanöz daldan biridir; kutanöz dallar birlikte çene ve boyun derisini innerve eder. Resimde dal seyri şematiktir. [[K7 s. 1940–1941]]'},
+        {x: 552, y: 248, ad: '6. Transvers servikal sinir', metin: 'Dört kutanöz daldan biridir; ortak noktadan kasa doğru yayılır. Resimde dal seyri şematiktir. [[K7 s. 1940–1941]]'},
+        {x: 660, y: 445, ad: '7. Supraklaviküler sinirler', metin: 'Dört kutanöz daldan biridir; klavikula üzerinden omuz ve göğüs derisine dağılır. Resimde dal seyri şematiktir. [[K7 s. 1940–1941]]'},
+        {x: 520, y: 312, ad: '8. Eksternal juguler ven', metin: 'Sternokleidomastoidi çaprazlayan bu veni ayırt etmek damar içi enjeksiyondan kaçınmaya yardımcı olur. [[K7 s. 1942]]'},
+        {x: 718, y: 300, ad: '9. Klavikula', metin: 'Supraklaviküler dalların aştığı alt kemik sınırdır; klavikula girişimlerinde yüzeyel blok analjezi sağlar. [[K7 s. 1941]]'}
+      ]
+    }]
+  });
+
+  VIZ.kl23g_pvresim = el => SEKIL.cizim(el, {
+    baslik: 'Torakal paravertebral blok: yüzey işaretleri ve Tuohy iğnesi',
+    giris: 'C7 spinöz çıkıntıdan sayılarak 2,5 cm laterale konan giriş noktalarını ve Tuohy iğnesinin dik girişini inceleyin. [[K7 s. 1949–1950]]',
+    gorunumler: [{
+      ad: 'Oturur pozisyon (arka görünüm)', resim: 'img/klinik/23g-pv-yuzey.webp', en: 1024, boy: 765,
+      noktalar: [
+        {x: 512, y: 204, ad: '1. C7 spinöz çıkıntı', metin: 'Boyun tabanındaki belirgin vertebra prominens (C7) torakal spinöz çıkıntıları saymak için başlangıç referansıdır. [[K7 s. 1949]]'},
+        {x: 513, y: 337, ad: '2. Spinöz çıkıntı işaretleri', metin: 'Orta hatta ardışık spinöz çıkıntılar işaretlenir; aşağı eğimli olduklarından hedef kök bir üstteki çıkıntının lateralindedir. [[K7 s. 1949]]'},
+        {x: 586, y: 337, ad: '3. 2,5 cm laterale konan giriş noktaları', metin: 'Her spinöz çıkıntının üst kenarının orta noktasından 2,5 cm laterale giriş noktası işaretlenir. [[K7 s. 1949]]'},
+        {x: 625, y: 410, ad: '4. Tuohy iğnesi', metin: '20 G Tuohy iğnesi cilde dik ilerletilip transvers çıkıntıya değdirilir, ardından kaudale 1 cm yönlendirilip kostotransvers bağ geçilir. Resimde iğne yalnız cilde giriş noktasında şematik gösterilmiştir. [[K7 s. 1949–1950]]'},
+        {x: 512, y: 496, ad: '5. Fleksiyondaki torakal omurga', metin: 'Hasta oturur pozisyonda öne fleksiyona alınarak torakal spinöz çıkıntılar ve giriş aralığı belirginleştirilir. [[K7 s. 1949]]'}
+      ]
+    }]
+  });
 })();

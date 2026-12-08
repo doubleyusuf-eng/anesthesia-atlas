@@ -573,8 +573,43 @@
   /* ---------- 9) Torakal epidural bölge haritası (resim) ---------- */
   VIZ.kl24b_omurga = el => SEKIL.cizim(el, {
     baslik: 'Torakal epidural bölge seçimi',
-    giris: 'Noktalar toraks, üst abdomen ve alt abdomen girişimlerinde kateter için düşünülen torakal bölgeleri şematik olarak gösterir. [[K7 s. 2108]]',
-    gorunumler: [{ ad: 'Arkadan · torakal omurga', resim: 'img/klinik/24b-torakal.webp', en: 1024, boy: 1536,
-      noktalar: KL24B_BOLGELER.map((bolge, i) => ({ ...bolge, x: 512, y: [330, 752, 1210][i] })) }]
+    giris: 'Noktalar toraks, üst abdomen ve alt abdomen girişimlerinde kateter için düşünülen torakal bölgeleri ve oturur pozisyonda girişimi gösterir. [[K7 s. 2106–2108]]',
+    gorunumler: [
+      { ad: 'Arkadan · torakal omurga', resim: 'img/klinik/24b-torakal.webp', en: 1024, boy: 1536,
+        noktalar: KL24B_BOLGELER.map((bolge, i) => ({ ...bolge, x: 512, y: [330, 752, 1210][i] })) },
+      { ad: 'Oturarak girişim', resim: 'img/klinik/24b-epidural.webp', en: 1024, boy: 687,
+        noktalar: [
+          { x: 425, y: 258, ad: '1. Skapula alt açısı (≈ T7)', metin: 'Orta torakal düzeyi bulmak için genel anatomi işaretidir; kitap bölgeyi yalnız Şekil 48–4’te gösterir. [[K7 s. 2108]]' },
+          { x: 512, y: 282, ad: '2. Tuohy iğnesi giriş yeri', metin: 'Torakal epidüral kateter için orta torakal aralıktan orta hatta girilir; düzey cerrahi alana göre seçilir. [[K7 s. 2108]]' },
+          { x: 708, y: 458, ad: '3. Epidural kateter', metin: 'Kateterden lokal anestezik ve düşük doz opioid karışımı verilir; sistemik opioide göre dinlenmede ve hareketle daha iyi analjezi sağlar. [[K7 s. 2106]]' },
+          { x: 502, y: 164, ad: '4. Vertebra prominens (C7)', metin: 'Torakal omurları saymak için genel anatomi referansıdır; kitapta ayrıca anılmaz. [[K7 s. 2108]]' },
+          { x: 502, y: 470, ad: '5. Bel hizası (lomber)', metin: 'Abdominal insizyonda lomber epidural önerilmez: segmental analjezi çoğu kez yetersizdir, idrar retansiyonu ve bacak bloğu yapar. [[K7 s. 2105]]' }
+        ] }
+    ]
+  });
+
+  /* ---------- 10) Karın kesisi vs laparoskopi + Özofageal Doppler (resim) ---------- */
+  VIZ.kl24b_karin = el => SEKIL.cizim(el, {
+    baslik: 'Açık laparotomi ve laparoskopik port yerleşimi',
+    giris: 'Orta hat kesisi ile küçük laparoskopik port girişleri arasındaki cerrahi travma farkını inceleyin. [[K7 s. 2104]]',
+    gorunumler: [{ ad: 'Ön görünüm · kesiler', resim: 'img/klinik/24b-karin.webp', en: 1024, boy: 687, noktalar: [
+      { x: 256, y: 360, ad: '1. Orta hat laparotomi insizyonu', metin: 'Açık girişim, karşılığı olan minimal invaziv girişimden belirgin daha fazla cerrahi stres oluşturur. [[K7 s. 2104]]' },
+      { x: 750, y: 385, ad: '2. Göbek düzeyi port', metin: 'Laparoskopi küçük kesilerle yapılır; açık girişime göre cerrahi komplikasyon, özellikle cerrahi alan enfeksiyonu daha azdır. [[K7 s. 2104]]' },
+      { x: 828, y: 442, ad: '3. Çalışma portları', metin: 'Laparoskopi daha az postoperatif cerrahi ağrı, daha iyi solunum işlevi ve yaşlı hastada daha az morbidite ile ilişkilidir. [[K7 s. 2104]]' },
+      { x: 748, y: 255, ad: '4. Ksifoid / kostal kenar', metin: 'Üst karın sınırını gösteren yüzey işaretidir; üst abdomen cerrahisinde torakal epidural bölgenin orta kısmı seçilir. [[K7 s. 2108]]' }
+    ] }]
+  });
+
+  VIZ.kl24b_doppler = el => SEKIL.cizim(el, {
+    baslik: 'Özofageal Doppler probu (sagittal kesit)',
+    giris: 'Özofageal Doppler, hedefe yönelik sıvı tedavisinde kullanılan noninvaziv kalp debisi yöntemlerinden biridir; şekil probu ve komşu yapıları gösterir. [[K7 s. 2114]]',
+    gorunumler: [{ ad: 'Sagittal kesit', resim: 'img/klinik/24b-ozofageal-doppler.webp', en: 1024, boy: 687, noktalar: [
+      { x: 536, y: 444, ad: '1. Prob ucu (özofagus)', metin: 'Prob ucu özofagusta, inen aortanın hemen yanındadır; ışın aortaya yönelir. [[K7 s. 2114]]' },
+      { x: 564, y: 520, ad: '2. İnen torasik aorta', metin: 'Hedefe yönelik tedavi atım hacmi ve atım hacmi değişkenliği gibi ölçümleri optimize eder. [[K7 s. 2114]]' },
+      { x: 495, y: 318, ad: '3. Aort kavsi', metin: 'Anatomik referans noktasıdır; kavis inen aortaya devam eder. [[K7 s. 2114]]' },
+      { x: 520, y: 565, ad: '4. Özofagus', metin: 'Trakeanın arkasında, inen aortanın önünde seyreder; prob bu yoldan ilerler. [[K7 s. 2114]]' },
+      { x: 506, y: 235, ad: '5. Trakea', metin: 'Özofagusun önündeki hava yoludur; anatomik referanstır. [[K7 s. 2114]]' },
+      { x: 425, y: 405, ad: '6. Kalp', metin: 'Hedefe yönelik tedavi hem hipovolemiyi hem sıvı fazlasını önlemeyi amaçlar. [[K7 s. 2114]]' }
+    ] }]
   });
 })();
