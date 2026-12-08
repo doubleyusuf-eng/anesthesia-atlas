@@ -30,6 +30,7 @@
   const darMi = () => !!(window.matchMedia && window.matchMedia('(max-width:600px)').matches);
   // Türkçe iyelik eki: "%30'u", "%60'ı", "%43'ü" (sayının okunuşundaki son sözcüğe göre)
   const ekI = (n) => {
+    if (document.documentElement.lang !== 'tr') return '';
     n = Math.round(n);
     if (n % 100 === 0) return "'ü";
     const b = n % 10;

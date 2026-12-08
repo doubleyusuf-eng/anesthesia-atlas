@@ -76,8 +76,8 @@
     return n % 1000 ? 'yüz' : 'bin';
   };
   const sonSesli = (w) => { for (let i = w.length - 1; i >= 0; i--) if (SESLI.includes(w[i])) return w[i]; return 'e'; };
-  const ekIyelik = (n) => { const w = sonSozcuk(n), v = sonSesli(w); return "'" + (SESLI.includes(w[w.length - 1]) ? 's' : '') + { a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[v]; };
-  const ekYonelme = (n) => { const w = sonSozcuk(n), v = sonSesli(w); return "'" + (SESLI.includes(w[w.length - 1]) ? 'y' : '') + ('aıou'.includes(v) ? 'a' : 'e'); };
+  const ekIyelik = (n) => { if (document.documentElement.lang !== 'tr') return ''; const w = sonSozcuk(n), v = sonSesli(w); return "'" + (SESLI.includes(w[w.length - 1]) ? 's' : '') + { a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[v]; };
+  const ekYonelme = (n) => { if (document.documentElement.lang !== 'tr') return ''; const w = sonSozcuk(n), v = sonSesli(w); return "'" + (SESLI.includes(w[w.length - 1]) ? 'y' : '') + ('aıou'.includes(v) ? 'a' : 'e'); };
 
   /* ================================================================
      1 · Kalp debisi artınca: açılma (recruitment) ve genişleme (distansiyon)

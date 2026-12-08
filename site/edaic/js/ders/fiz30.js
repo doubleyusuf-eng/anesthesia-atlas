@@ -573,7 +573,7 @@
       const h = hedef(), sv = sv90(h.V, h.S), ef = (sv / h.V) * 100;
       okuYaz(el, 'v', n0(h.V) + ' <small>mL</small>');
       okuYaz(el, 'sv', '≈ ' + n0(sv) + ' <small>mL</small>');
-      okuYaz(el, 'ef', '%' + n0(ef) + (ef < 45 ? '<small class="f30-esik">< %45: sistolik yetersizlik eşiği</small>' : ''), ef < 45 ? 'f30-kt-crt' : '');
+      okuYaz(el, 'ef', '%' + n0(ef) + (ef < 45 ? '<small class="f30-esik">&lt; %45: sistolik yetersizlik eşiği</small>' : ''), ef < 45 ? 'f30-kt-crt' : '');
       const dia = s.m === 'dia';
       el.querySelector('.f30-dia-ctl').classList.toggle('f30-pasif', !dia);
       el.querySelector('[data-r="hr"]').disabled = !dia;

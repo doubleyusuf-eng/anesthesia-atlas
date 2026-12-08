@@ -33,11 +33,11 @@
     { id: 'goz', ad: 'Pupilla', s: 'Dilatasyon', p: 'Konstriksiyon', x: 340, y: 52, sol: true },
     { id: 'tuk', ad: 'Tükürük bezleri', s: 'Salgı baskılanır', p: 'Salgı uyarılır', x: 316, y: 84, sol: true },
     { id: 'akc', ad: 'Akciğer', s: 'Bronkodilatasyon', p: 'Bronkokonstriksiyon, mukus artışı', x: 316, y: 132, sol: true },
-    { id: 'art', ad: 'Arteriyoller', s: 'Vazokonstriksiyon', p: 'Etki yok', x: 274, y: 186, sol: true, dip: '² Parasempatik innervasyon önemsizdir; penis istisnadır.' },
+    { id: 'art', ad: 'Arteriyoller', s: 'Vazokonstriksiyon', p: 'Etki yok', pYok: 1, x: 274, y: 186, sol: true, dip: '² Parasempatik innervasyon önemsizdir; penis istisnadır.' },
     { id: 'mes', ad: 'Mesane', s: 'Gevşer', p: 'Kasılır', x: 340, y: 306, sol: true },
     { id: 'kal', ad: 'Kalp', s: 'Hız ve kontraktilite artar', p: 'Hız azalır', x: 340, y: 168, sol: false, dip: '¹ Ventrikül kası çok az parasempatik lif alır (Bölüm 57).' },
-    { id: 'ter', ad: 'Ter bezleri', s: 'Terleme başlar', p: 'Etki yok', x: 408, y: 190, sol: false },
-    { id: 'adr', ad: 'Adrenal bez', s: 'Adrenalin ve noradrenalin salınır', p: 'Etki yok', x: 320, y: 218, sol: false },
+    { id: 'ter', ad: 'Ter bezleri', s: 'Terleme başlar', p: 'Etki yok', pYok: 1, x: 408, y: 190, sol: false },
+    { id: 'adr', ad: 'Adrenal bez', s: 'Adrenalin ve noradrenalin salınır', p: 'Etki yok', pYok: 1, x: 320, y: 218, sol: false },
     { id: 'gis', ad: 'Gastrointestinal kanal', s: 'Peristaltizm baskılanır', p: 'Peristaltizm uyarılır', x: 370, y: 262, sol: false },
     { id: 'pen', ad: 'Penis', s: 'Ejakülasyon', p: 'Ereksiyon', x: 340, y: 332, sol: false },
   ];
@@ -50,7 +50,7 @@
       ? { pup: 7.5, bro: 5, muk: 0, lum: 2.5, bla: 15, sal: 0, ter: 1, adr: 1, gis: 0, hz: 2.2, amp: 0.2 }
       : { pup: 2.4, bro: 1.8, muk: 1, lum: 5, bla: 9, sal: 1, ter: 0, adr: 0, gis: 1, hz: 0.9, amp: 0.12 });
     const kut = (o, i, sel1) => {
-      const etki = bol === 's' ? o.s : o.p, yok = etki === 'Etki yok';
+      const etki = bol === 's' ? o.s : o.p, yok = bol !== 's' && !!o.pYok;
       const y = 8 + 76 * (o.sol ? ORG.filter((q) => q.sol).indexOf(o) : ORG.filter((q) => !q.sol).indexOf(o)), x = o.sol ? 12 : 468;
       const L = sel1 ? [`S: ${o.s}`, `P: ${o.p}`] : [etki];
       const sat = L.flatMap((t) => wrap(t, 27));

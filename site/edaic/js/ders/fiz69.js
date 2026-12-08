@@ -551,8 +551,8 @@
     return mount(el, (dar) => {
       const W = dar ? 360 : 640, H = dar ? 330 : 190;
       const svg = svgRoot(W, H, 'ADH ekseni: hipotalamus, arka hipofiz, toplayıcı kanal ve idrar', dar, el);
-      const B = dar ? { hy: [20, 8, 130, 40], hp: [20, 82, 130, 40], tk: [20, 156, 130, 40], id: [20, 230, 130, 40] } : { hy: [10, 20, 120, 50], hp: [170, 20, 120, 50], tk: [350, 20, 130, 50], id: [520, 20, 110, 50] };
-      const nm = { hy: 'Hipotalamus', hp: 'Arka hipofiz', tk: 'Toplayıcı kanal', id: 'İdrar' };
+      const B = dar ? { hy: [20, 8, 130, 40], hp: [20, 82, 130, 40], tk: [20, 156, 130, 40], idr: [20, 230, 130, 40] } : { hy: [10, 20, 120, 50], hp: [170, 20, 120, 50], tk: [350, 20, 130, 50], idr: [520, 20, 110, 50] };
+      const nm = { hy: 'Hipotalamus', hp: 'Arka hipofiz', tk: 'Toplayıcı kanal', idr: 'İdrar' };
       const gB = S('g', {}, svg), gA = S('g', {}, svg), gX = S('g', {}, svg);
       Object.entries(B).forEach(([k, [x, y, w, h]]) => { S('rect', { x, y, width: w, height: h, rx: 10, class: 'f69-di-box' }, gB); T(gB, x + w / 2, y + h / 2 + 5, nm[k], 'f69-t f69-b', 'middle'); });
       const mid = (k) => [B[k][0] + B[k][2] / 2, B[k][1] + B[k][3] / 2];
@@ -565,7 +565,7 @@
           if (!dar) { const a = B[k1], b = B[k2]; arrow(gA, a[0] + a[2] + 4, a[1] + 25, b[0] - 4, b[1] + 25, th, col, op); if (label) T(gA, (a[0] + a[2] + b[0]) / 2, a[1] + 25 - th / 2 - 6, label, 'f69-s f69-b f69-clin', 'middle'); }
           else { const a = B[k1], b = B[k2]; arrow(gA, a[0] + 65, a[1] + 42, b[0] + 65, b[1] - 3, th, col, op); if (label) T(gA, a[0] + 65 + th / 2 + 8, (a[1] + 42 + b[1]) / 2 + 4, label, 'f69-s f69-b f69-clin'); }
         };
-        ap('hy', 'hp', 4, 1); ap('hp', 'tk', adhTh, adhOp, 'ADH', 'var(--c-clin)'); ap('tk', 'id', mode === 'normal' ? 6 : mode === 'siadh' ? 3 : 14, 1);
+        ap('hy', 'hp', 4, 1); ap('hp', 'tk', adhTh, adhOp, 'ADH', 'var(--c-clin)'); ap('tk', 'idr', mode === 'normal' ? 6 : mode === 'siadh' ? 3 : 14, 1);
         if (mode === 'siadh') {
           S('rect', { x: ek[0], y: ek[1], width: ek[2], height: ek[3], rx: 10, class: 'f69-di-ek' }, gX); wrapT(gX, ek[0] + ek[2] / 2, ek[1] + 22, 'Ektopik kaynak (küçük hücreli akciğer kanseri)', dar ? 22 : 28, 'f69-s f69-b', 15, 'middle');
           if (!dar) arrow(gX, ek[0] + ek[2] / 2 + 20, ek[1] - 2, ek[0] + ek[2] / 2 + 20, 76, 8, 'var(--c-clin)'); else arrow(gX, ek[0] + 20, ek[1] - 2, 150, 130, 8, 'var(--c-clin)');

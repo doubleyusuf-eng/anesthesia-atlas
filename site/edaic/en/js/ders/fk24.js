@@ -30,7 +30,7 @@
     ek(S, p, X, Y) {
       const x = X(p.lambda), y = Y(enerjiYuzdesi(p.lambda));
       return S.cizgi([ [X(380), y], [x, y], [x, Y(0)] ], { renk: 'basic', kesik: true, w: 1.5 })
-        + S.t(x + (p.lambda > 760 ? -10 : 10), y - 10, '%' + Math.round(enerjiYuzdesi(p.lambda)), {
+        + S.t(x + (p.lambda > 760 ? -10 : 10), y - 10, Math.round(enerjiYuzdesi(p.lambda)) + '\x25', {
           a: p.lambda > 760 ? 'end' : 'start', c: 'b', renk: 'clin'
         });
     },

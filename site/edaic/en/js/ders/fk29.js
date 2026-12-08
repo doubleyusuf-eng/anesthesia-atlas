@@ -213,7 +213,7 @@
       const [z, yuzde] = normalAlan(p.kip);
       return alan(S,X,Y,-3.6,3.6,can,'clin-soft') + alan(S,X,Y,-z,z,can,'basic-soft') +
         ciz(S,X(0),Y(.54),X(0),Y(1),'muted',1.5,true) + S.cizgi(ornekle(-3.6,3.6,x => [X(x),Y(can(x))]),{renk:'basic',w:3}) +
-        [-z,z].map(v => ciz(S,X(v),Y(0),X(v),Y(can(v)),'clin',2)).join('') + S.t(X(0),Y(.45),'%' + yuzde,orta);
+        [-z,z].map(v => ciz(S,X(v),Y(0),X(v),Y(can(v)),'clin',2)).join('') + S.t(X(0),Y(.45),yuzde + '\x25',orta);
     }, okuma: p => 'Between the chosen limits lie approximately ' + normalAlan(p.kip)[1] + '% of observations. [[K6 s. 460–461]]',
   });
   function normalAlan(kip) {
@@ -289,7 +289,7 @@
       });
       svg += ciz(S,x(risk[1]),171,x(risk[0]),171,'ink',3);
       return svg + ciz(S,x(0),194,x(8),194,'muted') +
-        [0,2,4,6,8].map(v => ciz(S,x(v),191,x(v),198) + S.t(x(v),216,'%'+v,orta)).join('') +
+        [0,2,4,6,8].map(v => ciz(S,x(v),191,x(v),198) + S.t(x(v),216,v+'\x25',orta)).join('') +
         S.t(S.w/2,234,'Risk difference · '+tr(risk[0]-risk[1])+' percentage points',orta);
     }, metin: p => (p.kip === '20 000 fok' ? 'The risk of attack is 6.8% with placebo and 6.0% with spray (p = 0.02).' :
       'The risk of attack is 8% with placebo and 4% with spray. In the small sample, p = 0.4.') + ' [[K6 s. 468–469]]',

@@ -41,7 +41,7 @@
         total += share;
         return arc.replace('stroke-linecap="round"', 'stroke-linecap="butt"');
       }).join('');
-      svg += S.t(87, 87, '%' + losses[index][1], center) + S.t(87, 161, p.mode, center);
+      svg += S.t(87, 87, losses[index][1] + '\x25', center) + S.t(87, 161, p.mode, center);
       if (index === 3) {
         svg += shape('M235 24 Q260 26 262 49 L275 68 Q277 73 263 73 L265 81 L272 85 L261 89 Q268 106 248 106 L246 128 L211 128 Q228 109 220 94 Q201 72 206 49 Q210 26 235 24Z','clin-soft','clin')
           + shape('M251 86 Q260 82 269 85','none','clin');
