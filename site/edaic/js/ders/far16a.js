@@ -153,7 +153,7 @@
     'Nikorandil · K⁺': 'Nikorandil kalp ve arteriyollerde ATP’ye duyarlı K⁺ kanallarını açarak K⁺ çıkışına yol açar. Hiperpolarizasyon Ca²⁺ kanallarını kapatır. [[K3 s. 261]]',
     'Nikorandil · nitrat': 'Nikorandilin nitrat grubu venöz düz kasta guanilat siklazı uyarır. cGMP artar ve venöz kapasitans damarları gevşer. [[K3 s. 261]]',
   }, (S,t,mode) => {
-    if (mode.endsWith('nitrat')) return pair(S,vessel(S,true,0,t,'Ven · başlangıç','Başlangıç lümeni'),
+    if (mode === 'Nikorandil · nitrat') return pair(S,vessel(S,true,0,t,'Ven · başlangıç','Başlangıç lümeni'),
       vessel(S,true,29,t,'Ven · nikorandil','cGMP ↑  ·  Gevşeme'));
     const normal = mode === 'Normal döngü', w = S.w, k = w*0.29, ca = w*0.72;
     let membrane = '';
@@ -171,5 +171,5 @@
       + S.t(ca,88,'Ca²⁺ kanalı kapalı',mid) + S.ok(stream,{renk:'accent'}) + S.akis(stream,t,{renk:'accent',n:3})
       + S.ok([ [ca,-61],[ca,-19] ],{renk:'clin'}) + S.cizgi([ [ca-7,-16],[ca+7,-16] ],{renk:'clin',w:3});
     return S.t(12,20,'Hücre dışı',{c:'m k'}) + place(0,111,art) + S.t(12,230,'Hücre içi',{c:'m k'});
-  }, {vb: dar => dar ? [360, el.querySelector('button[data-s="Nikorandil · nitrat"][aria-pressed="true"]') ? 398 : 245] : [620,245]});
+  }, {vb: dar => dar ? [360, el.querySelector('.seg button[aria-pressed="true"]')?.dataset.s === 'Nikorandil · nitrat' ? 398 : 245] : [620,245]});
 })();

@@ -93,11 +93,11 @@
   VIZ.a01_pompa = el => SEKIL.sahne(el, {
     ...boyut(245), hareket: true, baslik: 'Primer ve sekonder aktif taşımada yük hareketi',
     secenek: secim('Taşıyıcı', ['Na⁺/K⁺ ATPaz', 'Na⁺/amino asit simportu']),
-    metin: ({ secili }) => secili.includes('ATPaz')
+    metin: ({ secili }) => secili === 'Na⁺/K⁺ ATPaz'
       ? 'ATP hidrolizi Na⁺ ve K⁺ iyonlarının karşıt yönlerde, kendi gradyanlarına karşı taşınmasını sağlar. [[K3 s. 4]]'
       : 'Na⁺, ATPazın oluşturduğu gradyan yönünde lümenden hücreye girer. Aynı taşıyıcı amino asidi de içeri alır. [[K3 s. 4]]',
     ciz(S, t, { secili }) {
-      const pompa = secili.includes('ATPaz'), x = S.w / 2, y = 121;
+      const pompa = secili === 'Na⁺/K⁺ ATPaz', x = S.w / 2, y = 121;
       const u = (t * 0.35 + 0.2) % 1;
       let s = grup('translate(12 121)', tabaka(S, S.w - 24, [ [x-43, x+19] ]));
       s += tasiyici(S, x, y, 7 * Math.cos(u * Math.PI * 2));

@@ -122,7 +122,7 @@
         kutu.append(resim);
         function guncelle() {
           const k = +el.querySelector('input[data-k]').value;
-          const kizil = el.querySelector('[data-s="Kırmızı"]').getAttribute('aria-pressed') === 'true';
+          const kizil = el.querySelector('.seg button[aria-pressed="true"]')?.dataset.s === 'Red';
           const renk = kizil ? '224,54,43' : '155,86,214';
           const yol = resim.querySelector('span');
           yol.style.left = (kizil ? 41.8 : 45.2) + '%';
