@@ -298,7 +298,7 @@
     baslik: 'Effects of the pneumatic tourniquet by phase',
     vb: [640, 400], vbDar: [380, 600], hareket: true,
     secenek: { id: 'd', ad: 'Tourniquet phase', liste: [{ d: 'sis', ad: 'Exsanguination' }, { d: 'uzun', ad: 'Prolonged inflation' }, { d: 'ind', ad: 'After deflation' }, { d: 'orak', ad: 'Sickle cell' }] },
-    param: [{ id: 'dk', ad: 'Inflation time', min: 0, max: 150, adim: 15, deger: 60, birim: 'dk' }],
+    param: [{ id: 'dk', ad: 'Inflation time', min: 0, max: 150, adim: 15, deger: 60, birim: 'min' }],
     ciz: (S, t, p) => {
       const W = S.w;
       return turUst(S, t, p, W) + (S.dar ? turGrafik(S, t, p, 54, 300, W - 74, 220) : turGrafik(S, t, p, 66, 186, W - 90, 150));

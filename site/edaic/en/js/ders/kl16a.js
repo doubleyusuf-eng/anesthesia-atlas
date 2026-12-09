@@ -399,7 +399,7 @@
   VIZ.kl16a_zaman = el => SEKIL.grafik(el, {vb:[640,340], vbDar:[380,380], baslik:'Blood cocaine concentration after intranasal administration',
     x:{min:0, max:90, ad:'Time after application (min)', adimlar:[0,10,30,60,90]},
     y:{min:0, max:120, ad:'Blood level (% of peak)', adimlar:[0,50,100]},
-    param:[{id:'t', ad:'After application', min:0, max:90, adim:1, deger:10, birim:'dk'}],
+    param:[{id:'t', ad:'After application', min:0, max:90, adim:1, deger:10, birim:'min'}],
     egriler:[{f:x => kokain(x), ad:'cocaine blood level (schematic)', renk:'clin', adYer:0.72}],
     bolgeler:() => [{x1:0, x2:10, renk:'basic-soft'}],
     dikey:() => [{x:10, renk:'basic'}, {x:30, renk:'clin'}],

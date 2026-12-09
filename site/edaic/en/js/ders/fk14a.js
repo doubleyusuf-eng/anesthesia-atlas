@@ -130,8 +130,8 @@
     baslik:'Net oxygen balance relative to oxygen inflow',vb:[530,330],vbDar:[365,320],
     x:{min:250,max:500,ad:'Oxygen inflow (mL/min)',adimlar:[250,375,500]},
     y:{min:-250,max:250,ad:'Net O₂ (mL/min)',adimlar:[-250,0,250]},
-    param:[{id:'tuketim',ad:'Oxygen consumption',min:250,max:500,adim:1,deger:375,birim:'mL/dk'},
-      {id:'giris',ad:'Oxygen inflow',min:250,max:500,adim:1,deger:250,birim:'mL/dk'}],
+    param:[{id:'tuketim',ad:'Oxygen consumption',min:250,max:500,adim:1,deger:375,birim:'mL/min'},
+      {id:'giris',ad:'Oxygen inflow',min:250,max:500,adim:1,deger:250,birim:'mL/min'}],
     egriler:[{f:(x,p)=>x-p.tuketim}],yatay:()=>[{y:0}],
     noktalar:p=>[{x:p.giris,y:p.giris-p.tuketim}],
     okuma:p=>`Inflow − consumption = ${p.giris-p.tuketim} mL/min. ${p.giris===p.tuketim?'Inflow meets consumption.':p.giris<p.tuketim?'Oxygen in the circle falls.':'Inflow exceeds consumption.'} [[K6 s. 240–241]]`

@@ -50,7 +50,7 @@
         { d: 'ekst', ad: 'Extubation & URTI' }
       ]
     },
-    param: [{ id: 'kah', ad: 'Heart rate (in the cardiac view)', min: 60, max: 180, adim: 10, deger: 140, birim: '/dk' }],
+    param: [{ id: 'kah', ad: 'Heart rate (in the cardiac view)', min: 60, max: 180, adim: 10, deger: 140, birim: '/min' }],
     ciz: (S, t, p) => {
       const dar = S.dar;
       let s = '';

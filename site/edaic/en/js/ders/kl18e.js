@@ -588,7 +588,7 @@
         { d: 'lap', ad: 'Laparoscopy' }
       ]
     },
-    param: [{ id: 'hafta', ad: 'Week of exposure', min: 1, max: 24, adim: 1, deger: 6, birim: 'hf' }],
+    param: [{ id: 'hafta', ad: 'Week of exposure', min: 1, max: 24, adim: 1, deger: 6, birim: 'wk' }],
     ciz: (S, t, p) => S.dar
       ? takvim(S, 4, 4, 352, 250, p.hafta) + P(S, 'M10 272H350', 'none', 'line', 1) + akim(S, 10, 300, 340, 340, t, p.etken)
       : takvim(S, 6, 2, 628, 210, p.hafta) + P(S, 'M12 226H628', 'none', 'line', 1) + akim(S, 12, 250, 616, 186, t, p.etken),

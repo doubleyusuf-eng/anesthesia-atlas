@@ -247,7 +247,7 @@
         lej: [ ['clin', 'Catheter in an epidural vein'], ['crit', 'High serum level'], ['warn', 'Tinnitus, altered tongue sensation'] ] }
     ],
     alt: (S, y, d) => zaman(S, y, {
-      ad: 'Onset of symptoms', max: 30, ticks: [0, 15, 30], birim: 'dk',
+      ad: 'Onset of symptoms', max: 30, ticks: [0, 15, 30], birim: 'min',
       isaret: [{ d: 'it', x: 0.8, ad: 'Usually rapid', renk: 'crit' }, { d: 'sd', x: 15, x2: 30, ad: '15–30 min delay', renk: 'warn' }, { d: 'dv', x: 0.8, ad: 'Early: tinnitus, altered tongue sensation', renk: 'clin' }]
     }, d)
   });

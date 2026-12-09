@@ -260,7 +260,7 @@
     baslik: 'Renal reserve as creatinine clearance falls', vb: [640, 340], vbDar: [380, 390],
     x: { min: 0, max: 120, ad: 'Creatinine clearance (mL/min)', adimlar: [0, 25, 40, 60, 90, 120] },
     y: { min: 0, max: 100, ad: 'Function (% of normal)', adimlar: [0, 25, 50, 75, 100] },
-    param: [{ id: 'k', ad: 'Creatinine clearance', min: 25, max: 120, adim: 5, deger: 60, birim: 'mL/dk' }],
+    param: [{ id: 'k', ad: 'Creatinine clearance', min: 25, max: 120, adim: 5, deger: 60, birim: 'mL/min' }],
     bolgeler: () => [{ x1: 60, x2: 120, renk: 'ok-soft', ad: 'No symptoms' }, { x1: 40, x2: 60, renk: 'basic-soft', ad: 'Mild' }, { x1: 25, x2: 40, renk: 'warn-soft', ad: 'Moderate' }],
     egriler: [{ f: (x) => x / 120 * 100, renk: 'basic' }],
     noktalar: (p) => [{ x: p.k, y: p.k / 120 * 100, renk: p.k < 40 ? 'warn' : 'accent' }],

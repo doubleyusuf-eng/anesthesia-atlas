@@ -24,7 +24,7 @@
       },
       param: [
         { id: 'kg', ad: 'Weight', min: 2, max: 50, adim: 0.5, deger: 5, ondalik: 1, birim: ' kg' },
-        { id: 'aclik', ad: 'Fasting time', min: 0, max: 8, adim: 1, deger: 4, ondalik: 0, birim: ' sa' }
+        { id: 'aclik', ad: 'Fasting time', min: 0, max: 8, adim: 1, deger: 4, ondalik: 0, birim: ' h' }
       ],
       ciz: function (S, t, p) {
         var kg = Number(p.kg) || 5;

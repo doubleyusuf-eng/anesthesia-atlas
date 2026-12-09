@@ -112,7 +112,7 @@
   VIZ.fk03_soluk = (el) => SEKIL.grafik(el, {
     ...grafik, baslik: 'Mechanical power of breathing', x: eksen(15, 'Respiratory rate (/min)', [0, 15]),
     y: eksen(900, 'Power (mW)', [0, 90, 900]),
-    param: [{ id: 'f', ad: 'Respiratory rate', min: 0, max: 15, deger: 15, adim: 1, birim: '/dk' }],
+    param: [{ id: 'f', ad: 'Respiratory rate', min: 0, max: 15, deger: 15, adim: 1, birim: '/min' }],
     egriler: [
       { f: (f) => 60 * f, renk: 'clin', kesik: true },
       { f: (f) => 6 * f, ad: 'Mechanical output', adYer: 0.58 },

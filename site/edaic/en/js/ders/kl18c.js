@@ -53,8 +53,8 @@
       ]
     },
     param: [
-      { id: 'ind', ad: 'Induction → delivery', min: 2, max: 20, adim: 1, deger: 8, birim: 'dk' },
-      { id: 'ins', ad: 'Uterine incision → delivery', min: 0.5, max: 8, adim: 0.5, deger: 2, birim: 'dk' }
+      { id: 'ind', ad: 'Induction → delivery', min: 2, max: 20, adim: 1, deger: 8, birim: 'min' },
+      { id: 'ins', ad: 'Uterine incision → delivery', min: 0.5, max: 8, adim: 0.5, deger: 2, birim: 'min' }
     ],
     ciz: (S, t, p) => {
       const d = S.dar, ga = p.teknik === 'ga';

@@ -146,7 +146,7 @@
   VIZ.kl07b_hucre = (el) => SEKIL.sahne(el, {
     vb: [600, 345], vbDar: [360, 545], hareket: true, sure: 14, baslik: 'From energy deficit to structural damage in the ischaemic neurone',
     secenek: { id: 'evre', ad: 'Stage', liste: [{ d: 'i', ad: 'As flow falls' }, { d: 'r', ad: 'Reperfusion' }] },
-    param: [{ id: 'akim', ad: 'Cerebral blood flow', min: 0, max: 40, adim: 1, deger: 30, birim: 'mL/100 g/dk' }],
+    param: [{ id: 'akim', ad: 'Cerebral blood flow', min: 0, max: 40, adim: 1, deger: 30, birim: 'mL/100 g/min' }],
     ciz: hucreCiz,
     metin: (p, t) => {
       if (p.evre === 'r') return O().hucre[3];

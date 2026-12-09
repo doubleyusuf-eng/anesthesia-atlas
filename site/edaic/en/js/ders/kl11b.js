@@ -225,7 +225,7 @@
   VIZ.kl11b_metabolik = (el) => SEKIL.sahne(el, {
     baslik: 'Balance between potassium load and renal excretion', vb: [640, 300], vbDar: [360, 470], hareket: true,
     secenek: { id: 'yuk', ad: 'Potassium load', liste: ([{ d: 'ol', ad: 'Usual load' }, { d: 'ek', ad: 'Large load' }]) },
-    param: [{ id: 'k', ad: 'Creatinine clearance', min: 1, max: 30, adim: 1, deger: 12, birim: 'mL/dk' }],
+    param: [{ id: 'k', ad: 'Creatinine clearance', min: 1, max: 30, adim: 1, deger: 12, birim: 'mL/min' }],
     ciz(S, t, p) {
       const D = S.dar, L = kDuzey(p), ek = p.yuk === 'ek';
       const kay = [['travma', 'Trauma'], ['hemoliz', 'Haemolysis'], ['enf', 'Infection'], ['iv', 'K⁺ administration']];

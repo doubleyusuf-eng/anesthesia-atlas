@@ -28,7 +28,7 @@
         { d: 'aktif', ad: 'Intraop. active warming (schematic)' }
       ]
     },
-    param: [{ id: 'saat', ad: 'Time point (h)', min: 0, max: 7, adim: 0.5, deger: 1, birim: 'sa' }],
+    param: [{ id: 'saat', ad: 'Time point (h)', min: 0, max: 7, adim: 0.5, deger: 1, birim: 'h' }],
     bolgeler: () => [
       { x1: 0, x2: 1, renk: 'warn-soft', ad: '' },
       { x1: 1, x2: 4, renk: 'basic-soft', ad: '' },

@@ -427,7 +427,7 @@
       x:{min:0, max:24, ad:'After injection (hours)', adimlar:[0,4,8,12,16,20,24]},
       y:{min:0, max:110, ad:'Relative action (%)', adimlar:[0,50,100]},
       secenek:{id:'tip', ad:'Preparation', liste:KL14A_ZAMAN.map((z, i) => ({d:String(i), ad:z.ad}))},
-      param:[{id:'h', ad:'Time elapsed', min:0, max:24, adim:.5, deger:2, birim:'sa'}],
+      param:[{id:'h', ad:'Time elapsed', min:0, max:24, adim:.5, deger:2, birim:'h'}],
       bolgeler:p => { const z = KL14A_ZAMAN[+p.tip]; return z.aralik.map((a, i) => ({x1:a[0] / 60, x2:a[1] / 60, renk:['ok-soft', 'accent-soft', 'crit-soft'][i]})); },
       dikey:p => [{x:p.h, renk:'ink'}],
       ek:(S, p, X, Y) => {

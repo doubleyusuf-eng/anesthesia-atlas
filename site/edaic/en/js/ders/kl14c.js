@@ -138,7 +138,7 @@
     x: { min: 0, max: 24, ad: 'Hours after the start of surgery', adimlar: [0, 8, 16, 24] },
     y: { min: 0, max: 350, ad: 'Total hydrocortisone (mg)', adimlar: [0, 100, 200, 300] },
     secenek: { id: 'r', ad: 'Regimen', liste: [{ d: 'iki', ad: 'Two regimens' }, { d: 'gel', ad: 'Conventional' }, { d: 'dus', ad: 'Low dose' }] },
-    param: [{ id: 'h', ad: 'Selected hour', min: 0, max: 24, adim: 1, deger: 12, birim: 'sa' }],
+    param: [{ id: 'h', ad: 'Selected hour', min: 0, max: 24, adim: 1, deger: 12, birim: 'h' }],
     egriler: [
       { f: (x) => gel(x), renk: 'clin', w: 3, goster: (p) => p.r !== 'dus' },
       { f: (x) => dus(x), renk: 'ok', w: 3, goster: (p) => p.r !== 'gel' },

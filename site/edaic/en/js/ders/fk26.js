@@ -84,7 +84,7 @@
     baslik: 'Exponential decay of fluorine-18', vb: [550, 310], vbDar: [360, 290],
     x: { min: 0, max: 330, ad: 'Elapsed time (min)', adimlar: [0,110,220,330] },
     y: { min: 0, max: 100, ad: 'Remaining (%)', adimlar: [0,25,50,75,100] },
-    param: [{ id: 'sure', ad: 'Elapsed time', min: 0, max: 330, deger: 110, adim: 1, birim: 'dk' }],
+    param: [{ id: 'sure', ad: 'Elapsed time', min: 0, max: 330, deger: 110, adim: 1, birim: 'min' }],
     egriler: [{ f: yuzde, renk: 'accent' }],
     noktalar: p => [{ x: p.sure, y: yuzde(p.sure) }],
     dikey: p => [{ x: p.sure }], yatay: p => [{ y: yuzde(p.sure) }],

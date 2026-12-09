@@ -465,7 +465,7 @@
   VIZ.kl02a_rezerv = (el) => SEKIL.sahne(el, {
     baslik: B('rezerv'), vb: [640, 330], vbDar: [360, 600], hareket: true, sure: 4,
     secenek: { id: 'o', ad: 'Pharynx', liste: [{ d: 'yok', ad: 'No O₂ flow' }, { d: 'var', ad: '100% O₂ to the open airway' }] },
-    param: [{ id: 'frc', ad: 'FRC', min: 1, max: 2.5, adim: 0.1, deger: 2, birim: 'L' }, { id: 'fo', ad: 'O₂ fraction in the FRC', min: 21, max: 90, adim: 1, deger: 90, birim: '%' }, { id: 'vo', ad: 'O₂ consumption', min: 200, max: 400, adim: 10, deger: 250, birim: 'mL/dk' }],
+    param: [{ id: 'frc', ad: 'FRC', min: 1, max: 2.5, adim: 0.1, deger: 2, birim: 'L' }, { id: 'fo', ad: 'O₂ fraction in the FRC', min: 21, max: 90, adim: 1, deger: 90, birim: '%' }, { id: 'vo', ad: 'O₂ consumption', min: 200, max: 400, adim: 10, deger: 250, birim: 'mL/min' }],
     ciz: (S, t, p) => {
       const gx = S.dar ? 58 : 62, gy = 24, gw = S.dar ? 284 : 330, gh = S.dar ? 210 : 240;
       const X = (m) => gx + (m / 12) * gw, Y = (l) => gy + gh - (l / 2.5) * gh;

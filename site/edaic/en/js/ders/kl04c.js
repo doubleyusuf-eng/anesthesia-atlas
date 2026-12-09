@@ -46,8 +46,8 @@
     x: {min:0, max:500, ad:'ACT (s)', adimlar:[0,100,200,300,400,500]},
     y: {min:0, max:4, ad:'Total heparin (mg/kg)', adimlar:[0,1,2,3,4]},
     secenek:{id:'mod',ad:'Reading',liste:[{d:'kalan',ad:'Remaining effect'},{d:'ek',ad:'Additional dose'}]},
-    param:[{id:'act',ad:'Last measured ACT',min:110,max:410,adim:10,deger:350,birim:'sn'},
-      {id:'hedef',ad:'Target ACT',min:420,max:480,adim:10,deger:480,birim:'sn'}],
+    param:[{id:'act',ad:'Last measured ACT',min:110,max:410,adim:10,deger:350,birim:'s'},
+      {id:'hedef',ad:'Target ACT',min:420,max:480,adim:10,deger:480,birim:'s'}],
     egriler:[{f:x=>x>=bazalACT ? doz(x) : NaN, renk:'basic'}],
     ek:(S,p,X,Y)=>{
       const c=okunanACT(p), d=doz(c);

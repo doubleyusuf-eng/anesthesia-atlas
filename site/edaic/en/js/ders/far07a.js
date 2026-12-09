@@ -83,7 +83,7 @@
     ...boyut, baslik: 'Infusion rates following the bolus in the Bristol scheme',
     x: { min: 0, max: 30, ad: 'Time after bolus (min)', adimlar: [0, 10, 20] },
     y: { min: 0, max: 12, ad: 'Infusion rate (mg/kg/h)', adimlar: [0, 6, 8, 10] },
-    param: [{ id: 'dk', ad: 'Elapsed time', min: 0, max: 30, adim: 1, deger: 10, birim: 'dk' }],
+    param: [{ id: 'dk', ad: 'Elapsed time', min: 0, max: 30, adim: 1, deger: 10, birim: 'min' }],
     ek: (S,p,X,Y) => {
       const basamak = [ [0,10], [10,10], [10,8], [20,8], [20,6], [30,6] ].map(([x,y]) => [X(x),Y(y)]);
       return S.cizgi([...basamak, [X(30),Y(0)], [X(0),Y(0)]], { dolgu: 'basic-soft', renk: 'none' }) +

@@ -494,7 +494,7 @@
         { d: 'gec', ad: 'Stop after graft' }
       ]
     },
-    param: [{ id: 'kes', ad: 'Time from stopping N₂O to graft placement (min, for early discontinuation)', min: 0, max: 35, adim: 5, deger: 20, birim: 'dk' }],
+    param: [{ id: 'kes', ad: 'Time from stopping N₂O to graft placement (min, for early discontinuation)', min: 0, max: 35, adim: 5, deger: 20, birim: 'min' }],
     egriler: [{ f: n2oBasinc, ad: 'Pressure trend', renk: 'accent', w: 3, adYer: 0.9 }],
     dikey: (p) => {
       const l = [{ x: 45, ad: 'Graft placement', renk: 'clin' }];

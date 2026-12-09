@@ -204,7 +204,7 @@
     baslik: 'Deep hypothermic circulatory arrest', vb: [640, 330], vbDar: [380, 380],
     x: { min: 0, max: 200, ad: 'Time (min; cooling and rewarming durations schematic)', adimlar: [0, 50, 100, 150, 200] },
     y: { min: 10, max: 40, ad: 'Core temperature (°C)', adimlar: [10, 15, 20, 25, 30, 35, 40] },
-    param: [{ id: 'A', ad: 'Duration of total circulatory arrest', min: 10, max: 80, adim: 5, deger: 45, birim: 'dk' }],
+    param: [{ id: 'A', ad: 'Duration of total circulatory arrest', min: 10, max: 80, adim: 5, deger: 45, birim: 'min' }],
     egriler: [{ f: (x, p) => isi(x, p.A), renk: 'basic', w: 3.5 }],
     bolgeler: (p) => [{ x1: 15, x2: 45, ad: 'Cooling', renk: 'basic-soft' }, { x1: 45, x2: 45 + p.A, ad: 'Arrest', renk: p.A > 60 ? 'crit-soft' : 'accent-soft' }, { x1: 45 + p.A, x2: 95 + p.A, ad: 'Rewarming', renk: 'warn-soft' }],
     yatay: () => [{ y: 15, ad: '15 °C', renk: 'basic' }],

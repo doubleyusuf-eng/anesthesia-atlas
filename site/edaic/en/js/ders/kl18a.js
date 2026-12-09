@@ -202,7 +202,7 @@
     x:{min:0, max:Math.log10(300), ad:'Time after the dose (min, log scale)', adimlar:[]},
     y:{min:0, max:118, ad:'Relative effect (%)', adimlar:[0,50,100]},
     secenek:secenek('Select the drug and route', ['Pethidine IV','Pethidine IM','Fentanyl IV']),
-    param:[{id:'dogum', ad:'Time from dose to delivery', min:10, max:300, adim:10, deger:150, birim:'dk'}],
+    param:[{id:'dogum', ad:'Time from dose to delivery', min:10, max:300, adim:10, deger:150, birim:'min'}],
     egriler:[
       {f:x => ETKI.mivSol(dk(x)), renk:'crit', ad:'Respiratory depression', adYer:0.7, goster:p => p.kip === '0'},
       {f:x => ETKI.mimSol(dk(x)), renk:'crit', ad:'Respiratory depression', adYer:0.62, goster:p => p.kip === '1'},

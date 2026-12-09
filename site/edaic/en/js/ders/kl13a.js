@@ -235,7 +235,7 @@
         { d: 'hcv', ad: 'HCV (≥50% chronic)' }
       ]
     },
-    param: [{ id: 'hf', ad: 'Selected week', min: 0, max: 20, adim: 1, deger: 6, birim: 'hf' }],
+    param: [{ id: 'hf', ad: 'Selected week', min: 0, max: 20, adim: 1, deger: 6, birim: 'wk' }],
     bolgeler: () => [
       { x1: 0, x2: 2, renk: 'basic-soft', ad: '' },
       { x1: 2, x2: 12, renk: 'warn-soft', ad: '' }

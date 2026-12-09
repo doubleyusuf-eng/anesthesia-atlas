@@ -138,7 +138,7 @@
     baslik: 'Onset and duration of spinal opioids; waiting time after heparin',
     vb: [640, 330], vbDar: [360, 386],
     secenek: { id: 'yol', ad: 'Regimen', liste: [ { d: 'it', ad: 'Intrathecal' }, { d: 'ep', ad: 'Epidural' }, { d: 'ak', ad: 'Block after heparin' } ] },
-    param: [ { id: 'dk', ad: 'Time marker', min: 0, max: 1440, adim: 5, deger: 90, birim: 'dk' } ],
+    param: [ { id: 'dk', ad: 'Time marker', min: 0, max: 1440, adim: 5, deger: 90, birim: 'min' } ],
     ciz: (S, t, p) => {
       const d = S.dar, x0 = d ? 14 : 24, x1 = d ? 344 : 612, top = d ? 44 : 44, ay = d ? 318 : 266;
       const X = (h) => x0 + (x1 - x0) * Math.sqrt(Math.max(0, h) / 24);

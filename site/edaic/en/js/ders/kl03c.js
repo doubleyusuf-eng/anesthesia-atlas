@@ -241,7 +241,7 @@
       baslik: 'Resting heart rate and response to exercise', vb: [640, 320], vbDar: [380, 380],
       x: { min: 0, max: 20, ad: 'Time (min)', adimlar: [0, 5, 10, 15, 20] },
       y: { min: 40, max: 140, ad: 'Heart rate (/min)', adimlar: [40, 50, 60, 80, 100, 120, 140] },
-      param: [{ id: 'hr', ad: 'Resting heart rate', min: 40, max: 100, adim: 1, deger: 72, birim: '/dk' }, { id: 'ef', ad: 'Rise on exercise', min: 0, max: 50, adim: 1, deger: 30, birim: '/dk' }],
+      param: [{ id: 'hr', ad: 'Resting heart rate', min: 40, max: 100, adim: 1, deger: 72, birim: '/min' }, { id: 'ef', ad: 'Rise on exercise', min: 0, max: 50, adim: 1, deger: 30, birim: '/min' }],
       egriler: [{ f: (x, p) => p.hr + p.ef * ef(x), ad: 'Heart rate', renk: 'accent', adYer: 0.12 }],
       bolgeler: () => [{ x1: 5, x2: 16, ad: 'Exercise', renk: 'warn-soft' }],
       yatay: (p) => [{ y: p.hr + 20, ad: 'Rest +20/min', renk: 'warn' }],

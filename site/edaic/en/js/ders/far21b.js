@@ -80,7 +80,7 @@
     ...grafikBoyu, baslik: 'Elapsed time and cumulative dose during magnesium sulphate loading',
     x: { min: 0, max: 15, ad: 'Time since start of loading (min)', adimlar: [0, 5, 10, 15] },
     y: { min: 0, max: 5, ad: 'MgSO₄ given (g)', adimlar: [0, 2, 4] },
-    param: [{ id: 'dk', ad: 'Loading time', min: 5, max: 15, adim: 1, deger: 15, birim: 'dk' }],
+    param: [{ id: 'dk', ad: 'Loading time', min: 5, max: 15, adim: 1, deger: 15, birim: 'min' }],
     egriler: [{ f: (x, p) => x <= p.dk ? 4 * x / p.dk : NaN, renk: 'clin' }],
     dikey: p => [{ x: p.dk }], yatay: () => [{ y: 4 }],
     noktalar: p => [{ x: p.dk, y: 4, renk: 'clin' }],

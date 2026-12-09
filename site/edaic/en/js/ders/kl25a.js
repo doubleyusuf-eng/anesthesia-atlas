@@ -600,7 +600,7 @@
     secenek: { id: 'r', ad: 'Fasting regimen', liste: [{ d: 'klasik', ad: 'Traditional overnight fast' }, { d: 'guncel', ad: 'Current: clear fluids until 2 h before surgery' }] },
     param: [
       { id: 'kg', ad: 'Body weight', min: 5, max: 100, adim: 5, deger: 70, birim: 'kg' },
-      { id: 'saat', ad: 'Duration of fasting', min: 0, max: 12, adim: 1, deger: 8, birim: 'sa' }
+      { id: 'saat', ad: 'Duration of fasting', min: 0, max: 12, adim: 1, deger: 8, birim: 'h' }
     ],
     bolgeler: () => [
       { x1: 0, x2: 10, renk: 'accent-soft', ad: '×4' },

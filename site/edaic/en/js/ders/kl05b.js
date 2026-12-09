@@ -408,7 +408,7 @@
     vb: [640, 370], vbDar: [380, 740], hareket: true,
     secenek: { id: 'd', ad: 'Airway', liste: [{ d: 'koah', ad: 'COPD + bronchospasm' }, { d: 'tedavi', ad: 'Bronchospasm treated' }, { d: 'normal', ad: 'Normal lung' }] },
     param: [
-      { id: 'rr', ad: 'Respiratory rate', min: 6, max: 20, adim: 1, deger: 16, birim: '/dk' },
+      { id: 'rr', ad: 'Respiratory rate', min: 6, max: 20, adim: 1, deger: 16, birim: '/min' },
       { id: 'ie', ad: 'I:E ratio (1:x)', min: 1, max: 4, adim: 0.5, deger: 1.5 }
     ],
     ciz: otoCiz,

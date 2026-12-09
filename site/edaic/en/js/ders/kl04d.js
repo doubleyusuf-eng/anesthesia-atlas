@@ -251,21 +251,21 @@
 
   /* ---------- 3) Tablo 22-3: adrenerjik/PDE profili → kalp ve damar yanıtı ---------- */
   const ILAC = {
-    epi: { ad: 'Adrenaline', a: [1, 2, 3], b: 3, d: 0, pde: 0, doz: ['0,01–0,03', '0,04–0,1', '>0,1'], birim: 'mcg/kg/dk', bolus: '2–10 mcg',
+    epi: { ad: 'Adrenaline', a: [1, 2, 3], b: 3, d: 0, pde: 0, doz: ['0,01–0,03', '0,04–0,1', '>0,1'], birim: 'mcg/kg/min', bolus: '2–10 mcg',
       metin: 'Adrenaline is the most powerful inotrope; when other agents fail it raises both cardiac output and systemic blood pressure. At low doses it acts mainly on β receptors, and α effects become prominent as the dose increases; for the same rise in stroke volume it may cause the same degree of tachycardia as dobutamine or less. [[K7 s. 860–861]]' },
-    ne: { ad: 'Noradrenaline', a: 3, b: 2, d: 0, pde: 0, doz: ['0,01–0,1'], birim: 'mcg/kg/dk', bolus: '—',
+    ne: { ad: 'Noradrenaline', a: 3, b: 2, d: 0, pde: 0, doz: ['0,01–0,1'], birim: 'mcg/kg/min', bolus: '—',
       metin: 'Noradrenaline is useful for raising SVR, but at increasing doses it may impair splanchnic and renal blood flow; it is used with PDE inhibitors to prevent an excessive fall in systemic pressure. [[K7 s. 861]]' },
-    dob: { ad: 'Dobutamine', a: 0, b: 2, d: 0, pde: 0, doz: ['2–20'], birim: 'mcg/kg/dk', bolus: '—',
+    dob: { ad: 'Dobutamine', a: 0, b: 2, d: 0, pde: 0, doz: ['2–20'], birim: 'mcg/kg/min', bolus: '—',
       metin: 'Unlike dopamine, dobutamine does not increase filling pressures and may be associated with less tachycardia; it often increases cardiac output without significantly changing blood pressure. [[K7 s. 860–861]]' },
-    dop: { ad: 'Dopamine', a: [1, 2, 2], b: 2, d: 1, pde: 0, doz: ['2–10', '10–20', '10–20'], birim: 'mcg/kg/dk', bolus: '—',
+    dop: { ad: 'Dopamine', a: [1, 2, 2], b: 2, d: 1, pde: 0, doz: ['2–10', '10–20', '10–20'], birim: 'mcg/kg/min', bolus: '—',
       metin: 'Dopamine is sometimes more effective at raising blood pressure than cardiac output; compared with dobutamine it may raise filling pressures and heart rate more. In Table 22–3 its α effect increases when the dose goes from 2–10 to 10–20 mcg/kg/min, and it also has an indirect effect. [[K7 s. 860–861]]' },
     fe: { ad: 'Phenylephrine', a: 3, b: 0, d: 0, pde: 0, doz: ['10–50 mcg/dk'], birim: '', bolus: '50–200 mcg',
       metin: 'In Table 22–3 phenylephrine has marked α activity only (bolus 50–200 mcg, infusion 10–50 mcg/min); it has no β, indirect or PDE effect. [[K7 s. 861]]' },
     efe: { ad: 'Ephedrine', a: 1, b: 2, d: 1, pde: 0, doz: ['—'], birim: '', bolus: '5–25 mg',
       metin: 'In Table 22–3 ephedrine is listed as a 5–25 mg bolus; it has mild α, moderate β and mild indirect effects. [[K7 s. 861]]' },
-    iso: { ad: 'Isoprenaline', a: 0, b: 3, d: 0, pde: 0, doz: ['0,01–0,1'], birim: 'mcg/kg/dk', bolus: '1–4 mcg',
+    iso: { ad: 'Isoprenaline', a: 0, b: 3, d: 0, pde: 0, doz: ['0,01–0,1'], birim: 'mcg/kg/min', bolus: '1–4 mcg',
       metin: 'In Table 22–3 isoprenaline is a pure β-agonist with marked activity (bolus 1–4 mcg, infusion 0.01–0.1 mcg/kg/min). [[K7 s. 861]]' },
-    mil: { ad: 'Milrinone', a: 0, b: 0, d: 0, pde: 3, doz: ['0,375–0,75'], birim: 'mcg/kg/dk', bolus: '50 mcg/kg',
+    mil: { ad: 'Milrinone', a: 0, b: 0, d: 0, pde: 3, doz: ['0,375–0,75'], birim: 'mcg/kg/min', bolus: '50 mcg/kg',
       metin: 'Milrinone (and inamrinone) are selective PDE inhibitors with arterial and venous dilator properties; in chronic heart failure they do not markedly increase myocardial O₂ consumption. Combined with a β-agonist they give at least additive inotropy, and noradrenaline may be added to prevent excessive hypotension. [[K7 s. 860–861]]' },
     vp: { ad: 'Vasopressin', a: 0, b: 0, d: 0, pde: 0, v: 3, doz: ['2–8 units/h'], birim: '', bolus: '1–2 units',
       metin: 'Arginine vasopressin raises vascular tone without adrenergic or PDE effects (all 0 in Table 22–3); it is used for low SVR resistant to noradrenaline. Methylene blue or vitamin C has been reported for vasodilatation resistant to both. [[K7 s. 861]]' }

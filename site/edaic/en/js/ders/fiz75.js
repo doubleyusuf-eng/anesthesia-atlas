@@ -150,7 +150,7 @@
     return out;
   },{vb:[640,470],vbDar:[360,520]});
 
-  const D75_sirsParams=[{id:'t',ad:'Body temperature',min:34,max:41,adim:.1,deger:37,birim:'°C'},{id:'kh',ad:'Heart rate',min:50,max:160,adim:1,deger:80,birim:'/dk'},{id:'sh',ad:'Respiratory rate',min:8,max:40,adim:1,deger:14,birim:'/dk'},{id:'wbc',ad:'White cell count',min:1,max:25,adim:.5,deger:8,birim:'× 10⁹/L'}];
+  const D75_sirsParams=[{id:'t',ad:'Body temperature',min:34,max:41,adim:.1,deger:37,birim:'°C'},{id:'kh',ad:'Heart rate',min:50,max:160,adim:1,deger:80,birim:'/min'},{id:'sh',ad:'Respiratory rate',min:8,max:40,adim:1,deger:14,birim:'/min'},{id:'wbc',ad:'White cell count',min:1,max:25,adim:.5,deger:8,birim:'× 10⁹/L'}];
   const D75_criteria=p=>[p.t<36||p.t>38,p.kh>90,p.sh>20,p.wbc<4||p.wbc>12];
   const D75_n=p=>D75_criteria(p).filter(Boolean).length;
   const D75_f=n=>Number(n).toFixed(1);

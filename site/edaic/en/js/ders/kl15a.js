@@ -381,7 +381,7 @@
         { d: 'kes', ad: 'Stopped ≥15 min before injection' }
       ]
     },
-    param: [{ id: 'dk', ad: 'Time', min: 0, max: 60, adim: 1, deger: 30, birim: 'dk' }],
+    param: [{ id: 'dk', ad: 'Time', min: 0, max: 60, adim: 1, deger: 30, birim: 'min' }],
     bolgeler: (p) => p.mod === 'n2o' ? [{ x1: 0, x2: 30, renk: 'crit-soft', ad: 'N₂O on' }, { x1: 30, x2: 60, renk: 'warn-soft', ad: 'N₂O stopped' }] : [],
     egriler: [
       { f: (x) => sf6Hacim(x, 'yok'), renk: 'ok', ad: 'No N₂O', kesik: true, adYer: 0.3 },

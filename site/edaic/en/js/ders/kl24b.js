@@ -491,7 +491,7 @@
     x: { min: 0, max: 8, ad: 'Duration of surgery (h)', adimlar: [0, 2, 4, 6, 8] },
     y: { min: 0, max: 8, ad: 'Crystalloid given (L)', adimlar: [0, 2, 4, 6, 8] },
     param: [{ id: 'kg', ad: 'Weight', min: 50, max: 120, adim: 5, deger: 70, birim: 'kg' },
-      { id: 'sa', ad: 'Duration', min: 1, max: 8, adim: 0.5, deger: 4, birim: 'sa' }],
+      { id: 'sa', ad: 'Duration', min: 1, max: 8, adim: 0.5, deger: 4, birim: 'h' }],
     egriler: [{ f: (x, p) => 5 * p.kg * x / 1000, renk: 'basic', ad: '≤5 mL/kg/sa', adYer: 0.92 },
       { f: (x, p) => 8 * p.kg * x / 1000, renk: 'clin', ad: '8 mL/kg/sa', adYer: 0.7 }],
     dikey: p => [{ x: p.sa }],

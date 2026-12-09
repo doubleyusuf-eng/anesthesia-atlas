@@ -291,7 +291,7 @@
     baslik: 'Management of preterm labour and PROM by gestational age; nitrazine test',
     vb: [640, 352], vbDar: [360, 490], hareket: true, sure: 6,
     secenek: { id: 'sivi', ad: 'Leaking fluid', liste: [ { d: 'amn', ad: 'Amniotic fluid' }, { d: 'vaj', ad: 'Vaginal secretion' } ] },
-    param: [ { id: 'hf', ad: 'Gestational age', min: 20, max: 40, adim: 1, deger: 31, birim: 'hf' } ],
+    param: [ { id: 'hf', ad: 'Gestational age', min: 20, max: 40, adim: 1, deger: 31, birim: 'wk' } ],
     ciz: (S, t, p) => preterm(S, t, p),
     metin: (p) => {
       const h = p.hf;

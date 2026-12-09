@@ -112,7 +112,7 @@
   VIZ.a14b_esmolol = el => SEKIL.grafik(el,{
     baslik:'Elimination of esmolol', vb:[580,280],vbDar:[360,280],
     x:{min:0,max:10,ad:'Elapsed time (min)',adimlar:[0,10]},y:{min:0,max:100,ad:'Remaining relative to baseline (%)',adimlar:[0,50,100]},
-    param:[{id:'sure',ad:'Elapsed time',min:0,max:10,adim:1,deger:10,birim:'dk'}],
+    param:[{id:'sure',ad:'Elapsed time',min:0,max:10,adim:1,deger:10,birim:'min'}],
     egriler:[{f:kalan,renk:'clin'}],
     ek:(S,p,X,Y)=>S.cizgi([ [X(0),Y(kalan(p.sure))],[X(p.sure),Y(kalan(p.sure))],[X(p.sure),Y(0)] ],{renk:'muted',kesik:true,w:1.5}),
     noktalar:p=>[{x:p.sure,y:kalan(p.sure),renk:'clin'}],

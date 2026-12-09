@@ -330,7 +330,7 @@
   const sig = (x) => 1 / (1 + Math.exp(-x));
   const AN_YOL = {
     iv: {
-      ad: 'IV morphine / hydromorphone', xmax: 60, birim: 'dk', tik: [0, 15, 30, 45, 60],
+      ad: 'IV morphine / hydromorphone', xmax: 60, birim: 'min', tik: [0, 15, 30, 45, 60],
       an: (x) => (1 - Math.exp(-x / 1.6)) * Math.exp(-x / 75),
       dep: (x) => 0.78 * (x / 25) * Math.exp(1 - x / 25),
       bant: [20, 30, 'crit', 'peak respiratory depression at 20–30 min', 'alt'],
@@ -340,7 +340,7 @@
       metin: 'The analgesic effect of intravenous opioids peaks within minutes; however, with morphine and hydromorphone, maximum respiratory depression may not appear until 20–30 min later. At least 20–30 min of observation is required before discharge. [[K7 s. 2430–2431]][[K7 s. 2435]]'
     },
     im: {
-      ad: 'IM opioid', xmax: 90, birim: 'dk', tik: [0, 15, 30, 45, 60, 75, 90],
+      ad: 'IM opioid', xmax: 90, birim: 'min', tik: [0, 15, 30, 45, 60, 75, 90],
       an: (x) => 0.85 * sig((x - 10) / 2.5) * Math.exp(-x / 160),
       an2: (x) => 0.85 * sig((x - 22) / 3.5) * Math.exp(-x / 160),
       dep: (x) => 0.7 * (x / 60) * Math.exp(1 - x / 60),
@@ -358,7 +358,7 @@
       metin: 'A bolus of fentanyl (50–100 mcg) or sufentanil (10–20 mcg) with 5–10 mL of 0.1% bupivacaine through an epidural catheter can provide excellent pain relief in adults. [[K7 s. 2431]]'
     },
     epm: {
-      ad: 'Epidural morphine', xmax: 24, birim: 'sa', tik: [0, 6, 12, 18, 24],
+      ad: 'Epidural morphine', xmax: 24, birim: 'h', tik: [0, 6, 12, 18, 24],
       an: (x) => 0.85 * (1 - Math.exp(-x / 0.8)) * Math.exp(-x / 40),
       dep: (x) => 0.42 * (x / 8) * Math.exp(1 - x / 8),
       bant: [0, 24, 'warn', 'close respiratory monitoring for 24 h'],

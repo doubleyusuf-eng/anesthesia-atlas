@@ -437,8 +437,8 @@
   /* ---------- 6) Turnike zaman çizelgesi (K7 s. 1907 sayılarıyla) ---------- */
   VIZ.kl23c_zaman = (el) => SEKIL.sahne(el, {
     baslik: 'Timeline of the two cuffs from injection to deflation', vb: [640, 300], vbDar: [360, 330],
-    param: [{ id: 'ag', ad: 'Onset of tourniquet pain', min: 20, max: 30, adim: 1, deger: 25, birim: 'dk' },
-      { id: 'bt', ad: 'End of surgery', min: 5, max: 60, adim: 1, deger: 40, birim: 'dk' }],
+    param: [{ id: 'ag', ad: 'Onset of tourniquet pain', min: 20, max: 30, adim: 1, deger: 25, birim: 'min' },
+      { id: 'bt', ad: 'End of surgery', min: 5, max: 60, adim: 1, deger: 40, birim: 'min' }],
     ciz(S, t, p) {
       const x0 = S.dar ? 70 : 110, x1 = S.w - 16, X = (m) => x0 + (m / 60) * (x1 - x0);
       const yA = 58, yP = S.dar ? 140 : 130, yD = S.dar ? 210 : 190, bh = 30, yE = S.dar ? 262 : 236;

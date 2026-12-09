@@ -194,7 +194,7 @@
   VIZ.kl24c_pca = el => SEKIL.sahne(el, {
     baslik: 'PCA: demand dose and lockout interval', vb: [640, 200], vbDar: [360, 410], hareket: true, sure: 32, dongu: true,
     secenek: { id: 'a', ad: 'Adjuvant', liste: KL24C.pca.map(([ad], i) => ({ d: String(i), ad })) },
-    param: [ { id: 'ara', ad: 'Interval between patient button presses', min: 1, max: 12, adim: 1, deger: 3, birim: 'dk' } ],
+    param: [ { id: 'ara', ad: 'Interval between patient button presses', min: 1, max: 12, adim: 1, deger: 3, birim: 'min' } ],
     ciz(S, t, p) {
       const ix = +p.a, simdi = Math.min(t, 30), kilit = PCA[ix][2];
       const r = pcaSim(p.ara, kilit, simdi), sonOk = r.filter(z => z.ok).pop();

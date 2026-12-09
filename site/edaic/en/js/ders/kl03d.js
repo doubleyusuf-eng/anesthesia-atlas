@@ -262,7 +262,7 @@
   VIZ.kl03d_stent = (el) => SEKIL.sahne(el, {
     vb: [640, 430], vbDar: [360, 376], baslik: 'Stent type and timing of surgery',
     secenek: { id: 'tur', ad: 'Stent type', liste: [{ d: 'bms', ad: 'BMS + DAPT' }, { d: 'des', ad: 'DES + DAPT' }] },
-    param: [{ id: 'ay', ad: 'Time since PCI', min: 0, max: 12, adim: 0.5, deger: 2, birim: 'ay' }],
+    param: [{ id: 'ay', ad: 'Time since PCI', min: 0, max: 12, adim: 0.5, deger: 2, birim: 'months' }],
     ciz: (S, t, p) => {
       const dar = S.dar, des = p.tur === 'des', x0 = dar ? 30 : 50, W = S.w - 2 * x0, by = 34, bh = 24;
       const kon = (u) => x0 + (W * u) / 4;

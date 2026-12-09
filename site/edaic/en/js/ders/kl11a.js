@@ -178,7 +178,7 @@
     param: [
       { id: 'baz', ad: 'Baseline creatinine', min: 50, max: 200, adim: 5, deger: 80, birim: 'µmol/L' },
       { id: 'oran', ad: 'Creatinine / baseline', min: 1, max: 4, adim: 0.1, deger: 1.6, birim: (document.documentElement.lang === 'tr' ? 'kat' : '×') },
-      { id: 'uo', ad: 'Urine output', min: 0, max: 1, adim: 0.05, deger: 0.4, birim: 'mL/kg/sa' },
+      { id: 'uo', ad: 'Urine output', min: 0, max: 1, adim: 0.05, deger: 0.4, birim: 'mL/kg/h' },
       { id: 'sure', ad: 'Time at this level', min: 0, max: 36, adim: 1, deger: 8, birim: 'hour' }
     ],
     ciz(S, t, p) {

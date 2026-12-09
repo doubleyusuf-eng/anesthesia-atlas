@@ -259,7 +259,7 @@
       { id: 'dlco', ad: 'Preop DLCO', min: 40, max: 110, adim: 2, deger: 72, birim: '%' },
       { id: 'q', ad: 'Pneumonectomy: fraction of total perfusion reaching the lung to be removed', min: 30, max: 70, adim: 1, deger: 55, birim: '%' },
       { id: 'sct', ad: 'Stair-climb test (SCT)', min: 0, max: 30, adim: 1, deger: 18, birim: 'm' },
-      { id: 'vo2', ad: 'V̇O₂max (CPET)', min: 8, max: 26, adim: 1, deger: 16, birim: 'mL/kg/dk' }
+      { id: 'vo2', ad: 'V̇O₂max (CPET)', min: 8, max: 26, adim: 1, deger: 16, birim: 'mL/kg/min' }
     ],
     ciz: ppoCiz,
     metin: ppoMetin
