@@ -204,7 +204,7 @@
       g += T(L.gx1 - 4, L.q0 + 11, 'peripheral flow', 'f34-ts f34-acc-t f34-halo', 'end') + T(L.gx1 - 4, L.q0 + 25, 'ejected by the heart (dashed)', 'f34-ts f34-halo', 'end');
       g += T(L.gx0 - 6, (L.p0 + L.p1) / 2, 'pressure', 'f34-ts', 'middle', `transform="rotate(-90 ${L.gx0 - 10} ${(L.p0 + L.p1) / 2})"`);
       g += T(L.gx0 - 6, (L.q0 + L.q1) / 2, 'flow', 'f34-ts', 'middle', `transform="rotate(-90 ${L.gx0 - 10} ${(L.q0 + L.q1) / 2})"`);
-      g += T(L.gx1, L.q1 + 15, 'zaman →', 'f34-ts', 'end');
+      g += T(L.gx1, L.q1 + 15, 'time →', 'f34-ts', 'end');
       g += `<g class="f34-sonuc" hidden><rect x="${r1(X(TC * 1.08))}" y="${L.q0 + 30}" width="${dar ? 150 : 176}" height="24" rx="6"/>${T(X(TC * 1.08) + 8, L.q0 + 46, 'pulsatile flow damped', 'f34-ts f34-acc-t')}</g>`;
       kut.innerHTML = `<svg class="f34-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Aortic segment with aortic pressure and peripheral flow curves"><defs>${okMarker('f34-el-ok', 'f34-uc-acc')}${okMarker('f34-el-oki', 'f34-uc-ok', 5)}</defs>${g}<g class="f34-sah"></g><line class="f34-imlec" y1="${L.p0 - 4}" y2="${L.q1}"/></svg>`;
       svg = kut.querySelector('svg'); gSah = svg.querySelector('.f34-sah'); gImlec = svg.querySelector('.f34-imlec');
@@ -233,12 +233,12 @@
       // yay / rijit etiket
       const yx0 = lerp(L.a0, L.a1, 0.3), yl = (L.a1 - L.a0) * (0.22 + 0.16 * bf), yy = ay - (h0 + 8 * k) - 14;
       if (mod === 'el') { const zp = []; for (let i = 0; i <= 12; i++) zp.push([yx0 + yl * i / 12, yy + (i % 2 ? -5 : 5) * (i && i < 12 ? 1 : 0)]); g += `<path class="f34-yay" d="${yol(zp)}"/>` + T(yx0 + yl + 6, yy + 4, 'elastic tissue', 'f34-ts f34-ok-t'); }
-      else g += T(yx0, yy + 4, 'rijit duvar: esnemez', 'f34-ts');
+      else g += T(yx0, yy + 4, 'rigid wall: does not stretch', 'f34-ts');
       if (bf > 0.45 && sis) g += T((L.a0 + L.a1) / 2 + 40 * k, ay + h0 + 8 * k + 18, 'stored blood', 'f34-ts f34-acc-t', 'middle');
       if (!sis && mod === 'el' && bf > 0.05) {
         const mx = (L.a0 + L.a1) / 2;
         g += `<path class="f34-ic" marker-end="url(#f34-el-oki)" d="M${mx} ${r1(ay - hh - 12)}V${r1(ay - hh + 1)}M${mx} ${r1(ay + hh + 12)}V${r1(ay + hh - 1)}"/>`;
-        g += T(L.a0, ay + h0 + 8 * k + 18, 'geri yaylanma: kan ileri itilir', 'f34-ts f34-ok-t');
+        g += T(L.a0, ay + h0 + 8 * k + 18, 'recoil: blood is propelled forward', 'f34-ts f34-ok-t');
       }
       // parçacıklar
       par.forEach((p) => {
@@ -423,7 +423,7 @@
       // üst etiket
       let ust = '';
       if (sek === 'hiz') ust = ST.hiz >= 40 ? 'sialic acid (−) repels cells' : 'low flow: rouleaux form';
-      if (sek === 'hct') ust = `hematokrit ${vir(ST.hct, 2)}`;
+      if (sek === 'hct') ust = `haematocrit ${vir(ST.hct, 2)}`;
       if (sek === 'isi') ust = `${vir(ST.isi, 1)} °C`;
       if (sek === 'cap') ust = `diameter ${Math.round(cap())} μm` + (cap() < 300 ? ' · axial flow' : '');
       g += T(L.vx0, vy0 - 10, ust, 'f34-t');
@@ -469,7 +469,7 @@
         g += `<line class="f34-kes" x1="${r1(X(0.3))}" x2="${r1(X(0.3))}" y1="${y0 - 6}" y2="${y1}"/>` + T(X(0.3) + 5, y0 - 2, '≈ 0.3 best balance', 'f34-ts f34-halo');
         g += `<line class="f34-imlec-k" x1="${r1(X(ST.hct))}" x2="${r1(X(ST.hct))}" y1="${y0 - 6}" y2="${y1}"/>`;
         [0.2, 0.3, 0.4, 0.5, 0.6].forEach((h) => { g += T(X(h), y1 + 15, vir(h, 1), 'f34-ts', 'middle'); });
-        g += T(x1, y1 + 30, 'hematokrit', 'f34-ts', 'end');
+        g += T(x1, y1 + 30, 'haematocrit', 'f34-ts', 'end');
         const ly = y1 + (dar ? 48 : 30);
         g += T(x0, ly, 'flow', 'f34-ts f34-acc-t') + T(x0 + 44, ly, 'O₂-carrying capacity', 'f34-ts f34-crit-t') + (dar ? '' : T(x0 + 200, ly, 'O₂ delivery (balance, dashed)', 'f34-ts f34-ink-t'));
         if (dar) g += T(x0, ly + 16, 'O₂ delivery (balance, dashed)', 'f34-ts f34-ink-t');
@@ -546,7 +546,7 @@
         for (let i = 0; i <= 100; i++) { const v = i / 100; a.push([X(v), Y(Math.min(1, EG[k].f(v)))]); }
         g += `<path class="${EG[k].cls}" d="${yol(a)}"/>`;
       });
-      if (acik.es) g += `<path class="f34-kol-b" d="M${L.x0} ${L.y1}H${r1(X(0.08))}"/>` + T(X(0.04) + 4, L.y1 - 10, 'kollaps', 'f34-ts f34-basic-t', 'start');
+      if (acik.es) g += `<path class="f34-kol-b" d="M${L.x0} ${L.y1}H${r1(X(0.08))}"/>` + T(X(0.04) + 4, L.y1 - 10, 'collapse', 'f34-ts f34-basic-t', 'start');
       if (acik.mi) { const yb = Y(0.34) - 16; g += `<path class="f34-ayrac" d="M${r1(X(0.3))} ${r1(yb + 6)}V${r1(yb)}H${r1(X(0.75))}V${r1(yb + 6)}"/>` + T(X(0.525), yb - 6, 'autoregulation', 'f34-t f34-acc-t', 'middle'); }
       g += `<g class="f34-ba-dyn"></g>`;
       kut.innerHTML = `<svg class="f34-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Pressure–flow curves and the vessel cross-section at the cursor">${g}</svg>`;
@@ -669,7 +669,7 @@
       if (dar) g += T(kx + 10, ky + 18, `Total resistance (SVR, relative): ${svrS(svr)}`, 'f34-t');
       else g += T(kx + 10, ky + 16, 'Total resistance', 'f34-ts') + T(kx + 10, ky + 33, `SVR ${svrS(svr)} (relative)`, 'f34-t f34-acc-t');
       g += T(dar ? 10 : 16, dar ? 492 : 330, 'arterial pressure held constant', 'f34-ts');
-      g += T(c0, ay - 16, 'arter', 'f34-ts') + T(v1, ay - 16, 'ven', 'f34-ts', 'end');
+      g += T(c0, ay - 16, 'artery', 'f34-ts') + T(v1, ay - 16, 'vein', 'f34-ts', 'end');
       const html = `<svg class="f34-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Two-organ circuit: organ A's share of flow ${Math.round(pay * 100)}%, SVR ${svrS(svr)}"><defs>${okMarker('f34-ag-ok', 'f34-uc-basic', 5)}</defs>${g}</svg>`;
       kut.innerHTML = html;
       el.querySelector('[data-o="ton"]').textContent = `r = ${vir(rA, 2).replace(/^(\d)$/, '$1,0')} (relative)`;
@@ -700,8 +700,8 @@
     const ORG = [['deri', 'Skin', 0.9, 0], ['bag', 'Gut', 0.9, 0], ['bob', 'Kidney', 0.9, 0], ['bey', 'Brain', 0.25, 0], ['kalp', 'Heart', 0.25, 0.9], ['kas', 'Skeletal muscle', 0, 0.9]];
     /* yön: k daralma, g genişleme, o organa göre; org: {id: işaret}; kay: kaynak simgesi */
     const E = [
-      ['YEREL', 'mi', 'Pressure ↑ (myogenic)', 'k', { bey: '✓', kalp: '✓', bob: '✓', deri: '✗' }, '', 'pressure', 'autoregulation: ✓ present · ✗ absent', '<b>Myogenic autoregulation.</b> The arteriole constricts as intravascular pressure rises and dilates as it falls, keeping flow constant. Important in the brain, heart and kidney, absent in the skin. [[K1 s. 150]]'],
-      ['YEREL', 'me', 'Metabolites', 'g', {}, '', 'met', '', '<b>Metabolites.</b> When metabolism rises, PO₂ falls and CO₂, H⁺ and lactate rise; the arteriole dilates and O₂ delivery increases. Reactive hyperaemia (e.g. when a tourniquet is released) most likely occurs by this route. [[K1 s. 150]]'],
+      ['LOCAL', 'mi', 'Pressure ↑ (myogenic)', 'k', { bey: '✓', kalp: '✓', bob: '✓', deri: '✗' }, '', 'pressure', 'autoregulation: ✓ present · ✗ absent', '<b>Myogenic autoregulation.</b> The arteriole constricts as intravascular pressure rises and dilates as it falls, keeping flow constant. Important in the brain, heart and kidney, absent in the skin. [[K1 s. 150]]'],
+      ['LOCAL', 'me', 'Metabolites', 'g', {}, '', 'met', '', '<b>Metabolites.</b> When metabolism rises, PO₂ falls and CO₂, H⁺ and lactate rise; the arteriole dilates and O₂ delivery increases. Reactive hyperaemia (e.g. when a tourniquet is released) most likely occurs by this route. [[K1 s. 150]]'],
       ['HUMORAL', 'ki', 'Kinins', 'g', { deri: '↑', bag: '↑' }, '', 'kan', 'salivary glands', '<b>Kinins</b> (e.g. bradykinin) cause vasodilatation in the salivary glands, gut and skin. [[K1 s. 150]]'],
       ['HUMORAL', 'hi', 'Histamine', 'g', {}, '', 'mast', 'widespread in allergy', '<b>Histamine</b> is released from basophils and mast cells in inflammation; it increases flow in the affected tissue. In allergy, systemic release causes widespread arteriolar dilatation. [[K1 s. 150]]'],
       ['HUMORAL', 'no', 'NO', 'g', {}, '', 'endo', 'also dilates veins', '<b>Nitric oxide</b> (formerly endothelium-derived relaxing factor) is released from the endothelium by shear stress and is a powerful vasodilator; it also dilates veins: the mechanism behind slapping a vein before cannulation. [[K1 s. 150]]'],
@@ -715,9 +715,9 @@
       ['NEURAL', 'sk', 'Sympathetic cholinergic', 'g', { kas: '↑' }, '', 'sinir', 'eccrine sweat glands also receive cholinergic innervation', '<b>The sympathetic cholinergic pathway</b> is found in skeletal muscle arterioles; at the onset or in anticipation of exercise, and in fear, anger and pain, ACh is released from the postganglionic terminal; muscle flow increases markedly. [[K1 s. 151]]'],
     ];
     const CAP0 = '<b>Choose a factor.</b> The arteriolar diameter and the affected organs appear in the diagram. For adrenaline and sympathetic stimulation, look at the organ map. [[K1 s. 150–151]]';
-    const KAY = { 'pressure': 'intravascular pressure', met: 'tissue metabolism', kan: 'hormone carried in the blood', mast: 'mast cell, basophil', endo: 'endotel', trom: 'activated platelet', hip: 'posterior pituitary', sinir: 'nerve terminal' };
+    const KAY = { 'pressure': 'intravascular pressure', met: 'tissue metabolism', kan: 'hormone carried in the blood', mast: 'mast cell, basophil', endo: 'endothelium', trom: 'activated platelet', hip: 'posterior pituitary', sinir: 'nerve terminal' };
     let sec = null, dar = false;
-    const gruplar = ['YEREL', 'HUMORAL', 'NEURAL'];
+    const gruplar = ['LOCAL', 'HUMORAL', 'NEURAL'];
     el.innerHTML = `<div class="f34-kon-g"><div class="f34-etk">${gruplar.map((gr) => `<div class="f34-etk-gr"><span class="f34-etk-b">${gr}</span>${E.filter((e) => e[0] === gr).map((e) => `<button type="button" class="f34-etk-btn" data-e="${e[1]}" aria-pressed="false">${e[2]}</button>`).join('')}</div>`).join('')}</div>
       <div class="f34-kon-s"><div class="f34-svgk"></div><p class="f34-rozetler"></p></div></div>`;
     const kut = el.querySelector('.f34-svgk'), roz = el.querySelector('.f34-rozetler');
@@ -907,8 +907,8 @@
       [['map', 'co'], ['map', 'svr'], ['co', 'hr'], ['co', 'sv'], ['sv', 'on'], ['sv', 'kon'], ['sv', 'art']].forEach(([a, b]) => { const p = alt(a), q = ust(b); g += `<path class="f34-agac-c" d="M${p[0]} ${p[1]}C${p[0]} ${(p[1] + q[1]) / 2} ${q[0]} ${(p[1] + q[1]) / 2} ${q[0]} ${q[1]}"/>`; });
       if (dar) g += T(180, 60, '≈ CO × SVR', 'f34-t f34-q', 'middle') + T(180, 77, 'MAP − RAP = CO × SVR; RAP is small,', 'f34-ts', 'middle') + T(180, 92, 'important in right ventricular failure', 'f34-ts', 'middle');
       else g += T(280, 66, '≈ CO × SVR', 'f34-t f34-q', 'middle') + T(280, 82, '(MAP − RAP = CO × SVR; RAP is small, important in right ventricular failure)', 'f34-ts', 'middle');
-      if (dar) g += T(270, 163, 'arteriolar smooth muscle tone:', 'f34-ts', 'middle') + T(270, 177, 'local, humoral, neural', 'f34-ts', 'middle') + T(8, 254, 'sempatik ↑', 'f34-ts') + T(8, 268, 'parasempatik ↓', 'f34-ts');
-      else g += T(400, 162, 'arteriolar smooth muscle tone: local, humoral, neural', 'f34-ts', 'middle') + T(95, 252, 'sempatik ↑ / parasempatik ↓', 'f34-ts', 'middle');
+      if (dar) g += T(270, 163, 'arteriolar smooth muscle tone:', 'f34-ts', 'middle') + T(270, 177, 'local, humoral, neural', 'f34-ts', 'middle') + T(8, 254, 'sympathetic ↑', 'f34-ts') + T(8, 268, 'parasympathetic ↓', 'f34-ts');
+      else g += T(400, 162, 'arteriolar smooth muscle tone: local, humoral, neural', 'f34-ts', 'middle') + T(95, 252, 'sympathetic ↑ / parasympathetic ↓', 'f34-ts', 'middle');
       // müdahale işaretleri: hedef kutu → [numara, yön]
       const mi = {}; t.mud.forEach(([, hd], i) => hd.forEach(([k, y]) => { (mi[k] = mi[k] || []).push([i + 1, y]); }));
       Object.keys(B).forEach((k) => {

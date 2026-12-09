@@ -382,7 +382,7 @@
     metin: (p) => {
       const [ad, hiz, satirlar] = KL22D_ILAC.find(([a]) => a === p.dal);
       const [dusuk, , ilk] = satirlar[0], [yuksek, , son] = satirlar[satirlar.length - 1];
-      return ad + ' has a ' + hiz.toLocaleLowerCase('tr') + ' onset. Motor block by concentration: ' + dusuk + ' solution, ' + ilk.toLocaleLowerCase('tr') + ', ' + yuksek + ' solution, ' + son.toLocaleLowerCase('tr') + '. [[K7 s. 1839]]';
+      return ad + ' has a ' + hiz.toLocaleLowerCase(document.documentElement.lang || 'tr') + ' onset. Motor block by concentration: ' + dusuk + ' solution, ' + ilk.toLocaleLowerCase(document.documentElement.lang || 'tr') + ', ' + yuksek + ' solution, ' + son.toLocaleLowerCase(document.documentElement.lang || 'tr') + '. [[K7 s. 1839]]';
     }
   });
 

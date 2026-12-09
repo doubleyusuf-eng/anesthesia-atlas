@@ -150,7 +150,7 @@
         for (let i = 0; i <= n * 2; i++) z.push(`${(x0 + (x1 - x0) * i / (n * 2)).toFixed(1)} ${(i % 2 ? yb - 9 * k : yb + 2).toFixed(1)}`);
         const html = `${dial(cxL, '1400 g')}${dial(cxR, '&lt; 50 g', 'f46-c-b')}
           <line class="f46-ip" x1="${cxL}" y1="56" x2="${cxL}" y2="${cyB - ry}"/>${beyinSil(cxL, cyB, rx, ry)}
-          ${tx(cxL, cyB + ry + 22, 'havada', 'f46-lbl', 'middle')}
+          ${tx(cxL, cyB + ry + 22, 'in air', 'f46-lbl', 'middle')}
           <g data-kafa><ellipse class="f46-kafa" cx="${cxR}" cy="${cyK}" rx="${krx}" ry="${kry}"/>
             <polyline class="f46-taban" points="${z.join(' ')}"/>
             <line class="f46-ip" x1="${cxR}" y1="56" x2="${cxR}" y2="${cyK - 8 - ry}"/>
@@ -427,8 +427,8 @@
       { id: 'dort', p: [206, 238], w: ['r', 240, 'fourth|ventricle'], n: [172, '4. v.'] },
       { id: 'lus', p: [168, 252], w: ['l', 240, 'Luschka|(2, lateral)'], n: [194, 'Luschka'] },
       { id: 'mag', p: [212, 288], w: ['r', 284, 'Magendie|(midline)'], n: [216, 'Magendie'] },
-      { id: 'cbl', p: [282, 262], n: [238, 'serebellum'] },
-      { id: 'omur', p: [183, 340], w: ['r', 340, 'omurilik'], n: [262, 'omurilik'] },
+      { id: 'cbl', p: [282, 262], n: [238, 'cerebellum'] },
+      { id: 'omur', p: [183, 340], w: ['r', 340, 'spinal cord'], n: [262, 'spinal cord'] },
     ];
     const NOKTA = [[262, 148], [122, 150], [200, 198], [224, 240], [232, 306], [322, 118], [72, 132]];
     let adim = 0, oyn = false, dar = false, acc = 0, parcalar = [], svg = null;
@@ -460,7 +460,7 @@
       kap.innerHTML = `<svg class="f46-svg${dar ? ' f46-n' : ''}" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="CSF circulation pathway in sagittal section; step by step">
         <defs>${okDef('f46-ok-ak', 'f46-mk-a')}</defs>
         ${beyinHtml(L)}
-        ${dar ? '' : tx(L.ox + 258 * L.s, L.oy + 266 * L.s, 'serebellum', 'f46-kucuk', 'middle')}
+        ${dar ? '' : tx(L.ox + 258 * L.s, L.oy + 266 * L.s, 'cerebellum', 'f46-kucuk', 'middle')}
         <g data-iz></g><g data-yolok></g>
         ${etiketHtml(ETK, L, dar)}
         <g data-par></g>
@@ -656,7 +656,7 @@
       ['Glucose', 'mmol/L', 4, 6, null, null, (v) => v / 6, '↓', '4', '6', '<b>Glucose.</b> CSF ≈ 4, plasma ≈ 6 mmol/L: lower in CSF. [[K1 s. 199]]'],
       ['Cl⁻', 'mmol/L', 120, 110, null, null, (v) => v / 120, '↑', '120', '110', '<b>Cl⁻.</b> CSF ≈ 120, plasma ≈ 110 mmol/L: higher in CSF. [[K1 s. 199]]'],
       ['HCO₃⁻', 'mmol/L', 24, 24, null, null, (v) => v / 24, '=', '24', '24', '<b>HCO₃⁻.</b> ≈ 24 mmol/L in both. [[K1 s. 199]]'],
-      ['pH', 'eksen 7,0\'dan', 7.32, 7.4, null, null, (v) => (v - 7) / 0.4, '↓', '7,32', '7,4', '<b>pH.</b> CSF 7.32, plasma 7.4: CSF is slightly more acidic. Because its buffering capacity is low, it is very sensitive to changes in PCO₂. [[K1 s. 198–199]]'],
+      ['pH', 'axis from 7.0', 7.32, 7.4, null, null, (v) => (v - 7) / 0.4, '↓', '7,32', '7,4', '<b>pH.</b> CSF 7.32, plasma 7.4: CSF is slightly more acidic. Because its buffering capacity is low, it is very sensitive to changes in PCO₂. [[K1 s. 198–199]]'],
       ['Protein', 'g/L · log', 0.3, 70, [0.2, 0.4], null, (v) => lg(v, 0.1, 100), '↓↓', '0,2–0,4', '70', '<b>Protein.</b> CSF 0.2–0.4 g/L, plasma 70 g/L. Hence the oncotic pressure of CSF is very low and its buffering capacity small. [[K1 s. 199]]'],
       ['Leucocytes', 'cells/mm³ · log', 2.5, 7500, [0, 5], [4000, 11000], (v) => lg(v, 1, 20000), '↓↓', '0–5', '4000–11.000', '<b>Leucocytes.</b> CSF 0–5, blood 4000–11,000 cells/mm³: CSF contains almost no cellular elements. [[K1 s. 199]]'],
     ];
@@ -752,7 +752,7 @@
       { id: 'mon', p: [139, 131], w: ['l', 112, 'foramina|of Monro'], n: [106, 'Monro'] },
       { id: 'uc', p: [150, 158], w: ['l', 164, 'third|ventricle'], n: [128, '3. v.'] },
       { id: 'aq', p: [182, 201], w: ['r', 176, 'aqueduct|of Sylvius'], n: [150, 'Sylvius'] },
-      { id: 'sis', p: [150, 230], w: ['l', 222, 'bazal|sisternalar'], n: [218, 'sisterna'] },
+      { id: 'sis', p: [150, 230], w: ['l', 222, 'basal|cisterns'], n: [218, 'sisterna'] },
       { id: 'dort', p: [206, 238], w: ['r', 228, 'fourth|ventricle'], n: [172, '4. v.'] },
       { id: 'cik', p: [204, 270], w: ['r', 276, 'outlets|(Luschka, Magendie)'], n: [196, 'outlets'] },
     ];
@@ -789,7 +789,7 @@
       kap.innerHTML = `<svg class="f46-svg${dar ? ' f46-n' : ''}" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Hydrocephalus: site of obstruction and treatment">
         <defs>${okDef('f46-ok-hd', 'f46-mk-a')}</defs>
         ${beyinHtml(L)}
-        ${dar ? '' : tx(L.ox + 258 * L.s, L.oy + 266 * L.s, 'serebellum', 'f46-kucuk', 'middle')}
+        ${dar ? '' : tx(L.ox + 258 * L.s, L.oy + 266 * L.s, 'cerebellum', 'f46-kucuk', 'middle')}
         ${etiketHtml(ETK, L, dar)}
         <g data-pihti>${GRAN.map((p) => { const [x, y] = gp(L, p); return `<circle class="f46-pihti" cx="${(x - 2).toFixed(1)}" cy="${(y + 1).toFixed(1)}" r="2.6"/><circle class="f46-pihti" cx="${(x + 2.5).toFixed(1)}" cy="${(y - 1.5).toFixed(1)}" r="2"/>`; }).join('')}</g>
         <g data-blok></g>

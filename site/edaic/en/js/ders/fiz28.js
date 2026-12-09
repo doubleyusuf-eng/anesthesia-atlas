@@ -59,7 +59,7 @@
     { ad: 'Slow ventricular filling', kisa: 'slow filling', kk: 'slow filling', t0: 0, t1: 0.18, sis: false, dol: true, hok: '↗', hac: 'rises slowly' },
     { ad: 'Atrial contraction', kisa: 'atrial contraction', kk: 'atrial contraction', t0: 0.18, t1: 0.30, sis: false, dol: true, hok: '↑', hac: 'final contribution → end-diastolic volume' },
     { ad: 'Isovolumetric contraction', kisa: 'Isovol. contraction', kk: 'IVC', t0: 0.30, t1: 0.35, sis: true, hok: '=', hac: 'sabit' },
-    { ad: 'Ejection', kisa: 'ejeksiyon', kk: 'ejeksiyon', t0: 0.35, t1: 0.60, sis: true, hok: '↓', hac: 'falls → end-systolic volume' },
+    { ad: 'Ejection', kisa: 'ejection', kk: 'ejection', t0: 0.35, t1: 0.60, sis: true, hok: '↓', hac: 'falls → end-systolic volume' },
     { ad: 'Isovolumetric relaxation', kisa: 'Isovol. relaxation', kk: 'IVR', t0: 0.60, t1: 0.67, sis: false, hok: '=', hac: 'sabit' },
     { ad: 'Rapid ventricular filling', kisa: 'rapid filling', kk: 'rapid filling', t0: 0.67, t1: 0.80, sis: false, dol: true, hok: '↑', hac: 'rises rapidly' },
   ];
@@ -166,7 +166,7 @@
         o('.f28-hk-faz').textContent = e.sis ? 'SYSTOLE' : 'DIASTOLE';
         o('.f28-hk-faz').classList.toggle('s', e.sis);
         o('.f28-k-ad').textContent = e.ad;
-        o('.f28-k-faz').textContent = `Phase: ${e.sis ? 'sistol' : 'diyastol'} · stage ≈ ${vir(e.t1 - e.t0, 2)} s`;
+        o('.f28-k-faz').textContent = `Phase: ${e.sis ? 'systole' : 'diastole'} · stage ≈ ${vir(e.t1 - e.t0, 2)} s`;
         kpAyar(o('.f28-kp.av'), HK_AV[i]); kpAyar(o('.f28-kp.sl'), HK_SL[i]);
         o('[data-o="av"]').textContent = `AV valves: ${HK_AV[i] ? 'open' : 'closed'}`;
         o('[data-o="sl"]').textContent = `Semilunar valves: ${HK_SL[i] ? 'open' : 'closed'}`;
@@ -263,7 +263,7 @@
       const sb = (x, y, s, cls = '') => `<text class="f28-w-sb ${cls}" x="${x}" y="${y}">${s}</text>`;
       let bas = sb(G.x0 + 5, G.P[0] + 14, dar ? 'Pressure (mmHg)' : 'Pressure (mmHg)')
         + sb(G.x0 + 5, G.Z[0] + 15, dar ? 'zoom 0–12' : '0–12 mmHg zoom')
-                + sb(G.x0 + 5, G.E[0] + 12, 'EKG')
+                + sb(G.x0 + 5, G.E[0] + 12, 'ECG')
         + sb(G.x0 + 5, G.S[0] + 18, dar ? 'ses' : 'Heart sounds');
       if (!dar) bas += `<text class="f28-tk" x="${G.x1}" y="${G.tk + 16}" text-anchor="end">Time (s)</text>`;
       else bas += `<text class="f28-tk" x="${G.x1}" y="${G.tk + 17}" text-anchor="end">Time (s)</text>`;
@@ -364,7 +364,7 @@
           svg.querySelectorAll('.f28-w-bant,.f28-w-bl').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
           el.querySelectorAll('.f28-nok button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
           q('.f28-w-ead').textContent = dar ? `${i + 1} · ${EV[i].ad}` : EV[i].ad;
-          q('.f28-w-efaz').textContent = `${i + 1}. evre · ${EV[i].sis ? 'sistol' : 'diyastol'}`;
+          q('.f28-w-efaz').textContent = `${i + 1}. evre · ${EV[i].sis ? 'systole' : 'diastole'}`;
           q('.f28-w-efaz').classList.toggle('s', EV[i].sis);
         }
       };
@@ -399,17 +399,17 @@
      3 · a, c, x, v, y ve S1, S2, S3
      ===================================================================== */
   const DL = {
-    a: { cap: '<b>a wave.</b> The pressure of atrial contraction is transmitted back into the venae cavae and pulmonary veins because they have no valves. Touch another wave or sound. [[K1 s. 117]]', bant: [1], seg: [0.18, 0.29], k: 'Tricuspid (mitral) · open', ust: 'atriyum', alt: 'ventricle', th0: 70, th: 70, ok: [60, 40, 60, 8], h: 'The atrium contracts; pressure is transmitted back into the valveless veins (upward arrow).' },
-    c: { cap: '<b>c wave · isovolumetric contraction.</b> The rising right ventricular pressure makes the tricuspid valve bulge towards the right atrium; on the left the mitral valve bulges towards the left atrium. [[K1 s. 118]]', bant: [2], seg: [0.29, 0.36], k: 'Tricuspid (mitral) · closed', ust: 'atriyum', alt: 'ventricle', th0: 0, th: -28, ok: [60, 62, 60, 34], h: 'The closed valve bulges towards the atrium with the rising ventricular pressure.' },
-    x: { cap: '<b>x descent · ejection.</b> Right ventricular contraction pulls the tricuspid valve downward; the right atrium lengthens, its pressure falls to zero and the atrium fills rapidly with blood. [[K1 s. 118]]', bant: [3], seg: [0.35, 0.47], k: 'Tricuspid · closed', ust: 'atriyum', alt: 'ventricle', th0: 0, th: 0, dy: 12, ok: [60, 50, 60, 76], h: 'The contracting ventricle pulls the closed valve downward; the atrium lengthens and its pressure falls.' },
-    v: { cap: '<b>v wave · late systole and isovolumetric relaxation.</b> Venous return from the lungs and venae cavae slowly raises atrial pressure while the AV valves are closed. [[K1 s. 119]]', bant: [3, 4], seg: [0.47, 0.665], k: 'Tricuspid (mitral) · closed', ust: 'atriyum', alt: 'ventricle', th0: 0, th: 0, ok: [60, 4, 60, 36], h: 'Venous return fills the atrium above the closed valve (downward arrow).' },
-    y: { cap: '<b>y descent · rapid filling.</b> When atrial pressure exceeds ventricular pressure the AV valves open and blood flows into the ventricle; atrial pressure falls. [[K1 s. 119]]', bant: [5], seg: [0.665, 0.8], k: 'Tricuspid (mitral) · opens', ust: 'atriyum', alt: 'ventricle', th0: 0, th: 70, ok: [60, 22, 60, 76], h: 'The valve opens; blood flows into the ventricle and atrial pressure falls.' },
-    S1: { cap: '<b>S1 · closure of the AV valves.</b> They close when ventricular pressure exceeds atrial pressure; because the mitral valve closes slightly before the tricuspid, S1 is split. [[K1 s. 117]]', bant: [2], k: 'Mitral, then tricuspid · closes', ust: 'atriyum', alt: 'ventricle', th0: 70, th: 0, h: 'The AV valves close: M1 first, T1 immediately after.' },
-    S2: { cap: '<b>S2 · closure of the semilunar valves.</b> They close when ventricular pressure falls below that in the aorta and pulmonary artery; the aortic valve closes slightly before the pulmonary. Switch inspiration on. [[K1 s. 118]]', bant: [4], k: 'Aortic, then pulmonary · closes', ust: 'arter', alt: 'ventricle', sl: true, th0: -70, th: 0, h: 'The semilunar valves close: A2 first, then P2.' },
-    S2i: { cap: '<b>Physiological splitting of S2.</b> Inspiration accentuates the difference between closure of the aortic and pulmonary valves, especially in young people: A2 and P2 separate. [[K1 s. 118]]', bant: [4], k: 'Aortic, then pulmonary · closes', ust: 'arter', alt: 'ventricle', sl: true, th0: -70, th: 0, h: 'In inspiration the pulmonary valve closes later: the A2–P2 interval widens.' },
+    a: { cap: '<b>a wave.</b> The pressure of atrial contraction is transmitted back into the venae cavae and pulmonary veins because they have no valves. Touch another wave or sound. [[K1 s. 117]]', bant: [1], seg: [0.18, 0.29], k: 'Tricuspid (mitral) · open', ust: 'atrium', alt: 'ventricle', th0: 70, th: 70, ok: [60, 40, 60, 8], h: 'The atrium contracts; pressure is transmitted back into the valveless veins (upward arrow).' },
+    c: { cap: '<b>c wave · isovolumetric contraction.</b> The rising right ventricular pressure makes the tricuspid valve bulge towards the right atrium; on the left the mitral valve bulges towards the left atrium. [[K1 s. 118]]', bant: [2], seg: [0.29, 0.36], k: 'Tricuspid (mitral) · closed', ust: 'atrium', alt: 'ventricle', th0: 0, th: -28, ok: [60, 62, 60, 34], h: 'The closed valve bulges towards the atrium with the rising ventricular pressure.' },
+    x: { cap: '<b>x descent · ejection.</b> Right ventricular contraction pulls the tricuspid valve downward; the right atrium lengthens, its pressure falls to zero and the atrium fills rapidly with blood. [[K1 s. 118]]', bant: [3], seg: [0.35, 0.47], k: 'Tricuspid · closed', ust: 'atrium', alt: 'ventricle', th0: 0, th: 0, dy: 12, ok: [60, 50, 60, 76], h: 'The contracting ventricle pulls the closed valve downward; the atrium lengthens and its pressure falls.' },
+    v: { cap: '<b>v wave · late systole and isovolumetric relaxation.</b> Venous return from the lungs and venae cavae slowly raises atrial pressure while the AV valves are closed. [[K1 s. 119]]', bant: [3, 4], seg: [0.47, 0.665], k: 'Tricuspid (mitral) · closed', ust: 'atrium', alt: 'ventricle', th0: 0, th: 0, ok: [60, 4, 60, 36], h: 'Venous return fills the atrium above the closed valve (downward arrow).' },
+    y: { cap: '<b>y descent · rapid filling.</b> When atrial pressure exceeds ventricular pressure the AV valves open and blood flows into the ventricle; atrial pressure falls. [[K1 s. 119]]', bant: [5], seg: [0.665, 0.8], k: 'Tricuspid (mitral) · opens', ust: 'atrium', alt: 'ventricle', th0: 0, th: 70, ok: [60, 22, 60, 76], h: 'The valve opens; blood flows into the ventricle and atrial pressure falls.' },
+    S1: { cap: '<b>S1 · closure of the AV valves.</b> They close when ventricular pressure exceeds atrial pressure; because the mitral valve closes slightly before the tricuspid, S1 is split. [[K1 s. 117]]', bant: [2], k: 'Mitral, then tricuspid · closes', ust: 'atrium', alt: 'ventricle', th0: 70, th: 0, h: 'The AV valves close: M1 first, T1 immediately after.' },
+    S2: { cap: '<b>S2 · closure of the semilunar valves.</b> They close when ventricular pressure falls below that in the aorta and pulmonary artery; the aortic valve closes slightly before the pulmonary. Switch inspiration on. [[K1 s. 118]]', bant: [4], k: 'Aortic, then pulmonary · closes', ust: 'artery', alt: 'ventricle', sl: true, th0: -70, th: 0, h: 'The semilunar valves close: A2 first, then P2.' },
+    S2i: { cap: '<b>Physiological splitting of S2.</b> Inspiration accentuates the difference between closure of the aortic and pulmonary valves, especially in young people: A2 and P2 separate. [[K1 s. 118]]', bant: [4], k: 'Aortic, then pulmonary · closes', ust: 'artery', alt: 'ventricle', sl: true, th0: -70, th: 0, h: 'In inspiration the pulmonary valve closes later: the A2–P2 interval widens.' },
     cen: { cap: '<b>Dicrotic notch · closure of the aortic valve.</b> According to the book it is a positive deflection produced by elastic recoil of the valve and aorta; the Atlas note on the page gives the detail. [[K1 s. 118]]', bant: [4], aseg: [0.59, 0.65], k: 'Aortic valve · closes', ust: 'aort', alt: 'left ventricle', sl: true, th0: -70, th: 0, h: 'The valve closes; elastic recoil of the valve and aorta produces a small wave.' },
-    S3y: { cap: '<b>Filling is normally silent.</b> Switch the S3 condition on. [[K1 s. 119]]', bant: [5], k: 'Mitral · open', ust: 'atriyum', alt: 'ventricle', th0: 70, th: 70, ok: [60, 22, 60, 76], h: 'Rapid filling normally makes no sound.' },
-    S3: { cap: '<b>S3 · rapid filling.</b> When an increased atrial blood volume (e.g. in mitral regurgitation) flows into an LV with reduced compliance (e.g. after myocardial infarction or in dilated cardiomyopathy), the ventricular wall vibrates. [[K1 s. 119]]', bant: [5], k: 'Mitral · open', ust: 'atriyum', alt: 'left ventricle', th0: 70, th: 70, ok: [60, 22, 60, 76], tit: true, h: 'Blood flows rapidly into the low-compliance LV; the ventricular wall vibrates.' },
+    S3y: { cap: '<b>Filling is normally silent.</b> Switch the S3 condition on. [[K1 s. 119]]', bant: [5], k: 'Mitral · open', ust: 'atrium', alt: 'ventricle', th0: 70, th: 70, ok: [60, 22, 60, 76], h: 'Rapid filling normally makes no sound.' },
+    S3: { cap: '<b>S3 · rapid filling.</b> When an increased atrial blood volume (e.g. in mitral regurgitation) flows into an LV with reduced compliance (e.g. after myocardial infarction or in dilated cardiomyopathy), the ventricular wall vibrates. [[K1 s. 119]]', bant: [5], k: 'Mitral · open', ust: 'atrium', alt: 'left ventricle', th0: 70, th: 70, ok: [60, 22, 60, 76], tit: true, h: 'Blood flows rapidly into the low-compliance LV; the ventricular wall vibrates.' },
   };
   VIZ.f28_dalga = (el) => {
     const cap = capOf(el);
@@ -698,7 +698,7 @@
         sk.textContent = skT;
         const dol = st.af ? 'AF: no atrial contraction' : `filling: passive ${Math.round((1 - g.pay) * 100)}% + atrial ${g.pay > 0.2 ? '≤ ' : ''}${Math.round(g.pay * 100)}%`;
         const l1 = q('[data-o="l1"]'), l2 = q('[data-o="l2"]');
-        const sd = `<tspan class="s">sistol ${vir(g.s, 2)} s</tspan> · <tspan class="d">diyastol ${vir(g.d, 2)} s</tspan>`;
+        const sd = `<tspan class="s">systole ${vir(g.s, 2)} s</tspan> · <tspan class="d">diastole ${vir(g.d, 2)} s</tspan>`;
         if (l2) { l1.innerHTML = sd; l2.innerHTML = `<tspan class="${st.af ? 'af' : 'p'}">${dol}</tspan>`; }
         else l1.innerHTML = `${sd} · <tspan class="${st.af ? 'af' : 'p'}">${dol}</tspan>`;
       };

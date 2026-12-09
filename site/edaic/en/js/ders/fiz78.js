@@ -55,10 +55,10 @@
   ];
   D78_VIZ.f78_evre = (el) => D78_steps(el, {
     baslik: 'Changing fuel pathways in starvation', vb: [640, 480], vbDar: [360, 570], hareket: true, sure: 7,
-    adimlar: ['24–48 sa: glikojen', '24–48 h: fat', 'Following days', 'Following weeks'].map((ad, i) => ({
+    adimlar: ['24–48 h: glycogen', '24–48 h: fat', 'Following days', 'Following weeks'].map((ad, i) => ({
       ad, metin: D78_evreText[i], ciz: (S, t) => {
         const w = S.w, cx = w / 2, bw = S.dar ? 300 : 450, left = (w - bw) / 2;
-        const times = ['24–48 saat', 'Days', 'Weeks'];
+        const times = ['24–48 hours', 'Days', 'Weeks'];
         let s = times.map((v, k) => D78_box(S, 8 + k * (w - 16) / 3, 8, (w - 28) / 3, 32, v, k === (i < 2 ? 0 : i - 1) ? 'accent' : 'basic')).join('');
         if (i === 0) {
           s += D78_box(S, left, 65, bw, 90, ['Liver', 'Glycogen → glucose']);
@@ -150,9 +150,9 @@
       s += D78_box(S, 20, 60, w - 40, 66, kh ? ['Carbohydrate drink', 'Up to 2 h before'] : ['Fasting ≥ 6 h', 'Often longer'], kh ? 'ok' : 'basic');
       const bw = S.dar ? 320 : 290;
       const rows = [
-        ['Insulin resistance', kh ? 'decreases' : 'artar', kh ? 0.3 : 0.85],
-        ['Muscle loss', kh ? 'decreases' : 'artar', kh ? 0.3 : 0.85],
-        ['Aspiration risk', kh ? 'artmaz' : 'comparison', 0.5]
+        ['Insulin resistance', kh ? 'decreases' : 'increases', kh ? 0.3 : 0.85],
+        ['Muscle loss', kh ? 'decreases' : 'increases', kh ? 0.3 : 0.85],
+        ['Aspiration risk', kh ? 'does not increase' : 'comparison', 0.5]
       ];
       rows.forEach((r, i) => {
         const y = 156 + 54 * i, col = i === 2 ? 'basic' : kh ? 'ok' : 'crit';

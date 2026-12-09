@@ -39,7 +39,7 @@
     noktalar: p => [{ x: p.c, y: p.c / 5 }],
     dikey: p => [{ x: p.c }], yatay: p => [{ y: p.c / 5 }],
     okuma: p => 'At ' + p.c.toLocaleString('en-GB') + '% CO₂ by volume, absorbance as a percentage of that at 5% CO₂ is '
-      + Math.round(100 * p.c / 5) + ' olur. [[K6 s. 197–198]]',
+      + Math.round(100 * p.c / 5) + '. [[K6 s. 197–198]]',
   });
 
   // Yatay konum ve bant genişlikleri şematiktir. Yalnız CO₂ tepe dalga boyu ölçeklidir.

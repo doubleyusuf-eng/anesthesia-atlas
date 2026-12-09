@@ -85,7 +85,7 @@
       koah: { al: 1, lb: 'koah', cap: '<b>COPD.</b> The alveolar septa are destroyed, the air spaces enlarge and the surface available for gas exchange decreases; most of the air entering the enlarged spaces cannot take part in gas exchange: alveolar dead space increases. [[K1 s. 46]]' },
     };
     const ANAT = [['buyuk', 'Large patient'], ['hacim', 'High lung volume'], ['sirt', 'Supine'], ['bk', 'Bronchoconstriction'], ['bd', 'Bronchodilatation']];
-    const ALV = [['dik', 'Upright posture'], ['dpa', 'Low PA pressure'], ['peep', 'PEEP / positive pressure'], ['pe', 'Pulmonary embolism'], ['koah', 'KOAH']];
+    const ALV = [['dik', 'Upright posture'], ['dpa', 'Low PA pressure'], ['peep', 'PEEP / positive pressure'], ['pe', 'Pulmonary embolism'], ['koah', 'COPD']];
 
     // geometri (viewBox 420 × 420; sol taraf hesaplanır, sağ taraf aynalanır)
     const W = 420;
@@ -261,9 +261,9 @@
       bL.querySelector('b').textContent = al ? '↑' : '';
       bL.classList.toggle('sifir', !al);
       not.style.visibility = norm ? 'hidden' : 'visible';
-      rA.querySelector('b').textContent = an > 0 ? '↑ artar' : an < 0 ? '↓ decreases' : '150 mL';
-      rL.querySelector('b').textContent = al ? '↑ artar' : 'negligible';
-      rP.querySelector('b').textContent = an > 0 || al ? '↑ artar' : an < 0 ? '↓ decreases' : '≈ 150 mL';
+      rA.querySelector('b').textContent = an > 0 ? '↑ increases' : an < 0 ? '↓ decreases' : '150 mL';
+      rL.querySelector('b').textContent = al ? '↑ increases' : 'negligible';
+      rP.querySelector('b').textContent = an > 0 || al ? '↑ increases' : an < 0 ? '↓ decreases' : '≈ 150 mL';
       rA.classList.toggle('on', !!an); rL.classList.toggle('on', !!al); rP.classList.toggle('on', !norm);
     };
     const sec = (key) => {
@@ -306,7 +306,7 @@
     let G = null, X = null, Y = null;
     el.innerHTML = `<div class="f11-dk">
       <div class="f11-dk-ctl">
-        ${segHtml('Preset conditions', 'h', [['h1', 'Hasta 1'], ['h2', 'Hasta 2'], ['x2', 'Patient 1, ventilation × 2'], ['mh', 'Malignant hyperthermia example']], 'h1')}
+        ${segHtml('Preset conditions', 'h', [['h1', 'Patient 1'], ['h2', 'Patient 2'], ['x2', 'Patient 1, ventilation × 2'], ['mh', 'Malignant hyperthermia example']], 'h1')}
         <label class="f11-rng"><span>Tidal volume <b data-o="vt"></b></span><input type="range" min="200" max="700" step="10" value="500" data-r="vt" aria-label="Tidal volume (mL)"></label>
         <label class="f11-rng"><span>Respiratory rate <b data-o="rr"></b></span><input type="range" min="6" max="35" step="1" value="15" data-r="rr" aria-label="Respiratory rate (/min)"></label>
         <div class="f11-grp"><span class="f11-grp-t">CO₂ production (<span class="f11-v">${V}</span>CO₂), mL/min</span>${segHtml('CO₂ production (mL/min)', 'c', [['200', '200'], ['300', '300'], ['400', '400']], '200')}</div>
@@ -567,8 +567,8 @@
     const dugme = () => { bOy.textContent = oyna && durHedef == null ? 'Pause' : 'Play'; };
     const okuA = () => {
       o('S').textContent = S + ' mL';
-      o('ys').textContent = Math.min(S, 350) + ' mL/soluk';
-      o('tz').textContent = Math.max(0, 350 - S) + ' mL/soluk';
+      o('ys').textContent = Math.min(S, 350) + ' mL/breath';
+      o('tz').textContent = Math.max(0, 350 - S) + ' mL/breath';
       o('gv').innerHTML = `${500 + S} mL <small>(RR 15'te ${V}<sub>E</sub> ${(500 + S) * 15} mL/dk)</small>`;
       const uy = o('uy');
       uy.hidden = S < 350;
@@ -1014,7 +1014,7 @@
         ayrac(xa + 1, L.x1 - 1, L.b1, `V${sub('A')}`, vurgu);
         ayrac(L.x0 + 1, L.x1 - 1, L.b2, (adim === 5 ? `V${sub('T')} 500` : `V${sub('T')}`) + ' · expired volume', vurgu);
       } else {
-        ayrac(L.x0 + 1, xa - 1, L.b1, 'anatomik');
+        ayrac(L.x0 + 1, xa - 1, L.b1, 'anatomical');
         ayrac(xa + 1, L.x1 - 1, L.b1, 'alveolar part');
         ayrac(L.x0 + 1, L.x1 - 1, L.b2, `V${sub('T')} ${Math.round(vt)} mL · expired volume`);
       }
@@ -1147,9 +1147,9 @@
     const g4 = grp('4');
     mk('path', { d: 'M202 32 V44 Q202 50 208 50 H212 Q218 50 218 44 V32', class: 'f11-tn-mk-y' }, g4);
     mk('rect', { x: 150, y: 14, width: 120, height: 18, rx: 9, class: 'f11-tn-mk-y' }, g4);
-    mk('text', { x: 280, y: 22, class: 'f11-tn-l f11-tn-c-mk f11-tn-gen' }, g4, 'ekipman ·');
+    mk('text', { x: 280, y: 22, class: 'f11-tn-l f11-tn-c-mk f11-tn-gen' }, g4, 'equipment ·');
     mk('text', { x: 280, y: 37, class: 'f11-tn-l f11-tn-c-mk f11-tn-gen' }, g4, 'anaesthesia only');
-    ['ekipman ·', 'only', 'anestezide'].forEach((t, i) => mk('text', { x: 280, y: 16 + i * 15, class: 'f11-tn-l f11-tn-c-mk f11-tn-dar' }, g4, t));
+    ['equipment ·', 'only', 'in anaesthesia'].forEach((t, i) => mk('text', { x: 280, y: 16 + i * 15, class: 'f11-tn-l f11-tn-c-mk f11-tn-dar' }, g4, t));
 
     // 1 · anatomik ölü boşluk (iletici hava yolları)
     const g1 = grp('1 5');
@@ -1158,7 +1158,7 @@
     mk('path', { d: 'M28 56 H20 V228 H28', class: 'f11-tn-cet' }, g1);
     mk('text', { x: 32, y: 60, class: 'f11-tn-l f11-tn-c-an' }, g1, 'generation 0');
     mk('text', { x: 32, y: 232, class: 'f11-tn-l f11-tn-c-an' }, g1, 'generation 16');
-    mk('text', { x: 32, y: 138, class: 'f11-tn-l f11-tn-c-an' }, g1, 'iletici');
+    mk('text', { x: 32, y: 138, class: 'f11-tn-l f11-tn-c-an' }, g1, 'conducting');
     mk('text', { x: 32, y: 154, class: 'f11-tn-l f11-tn-c-an' }, g1, 'airways');
 
     // asinüsler (3 · perfüze, 2 · ölü)
@@ -1183,13 +1183,13 @@
       }
     });
     mk('text', { x: 20, y: 334, class: 'f11-tn-l f11-tn-c-va' }, g3, 'perfused alveolus');
-    mk('text', { x: 410, y: 326, class: 'f11-tn-l f11-tn-c-al', 'text-anchor': 'end' }, g2, 'ventile,');
+    mk('text', { x: 410, y: 326, class: 'f11-tn-l f11-tn-c-al', 'text-anchor': 'end' }, g2, 'ventilated,');
     mk('text', { x: 410, y: 341, class: 'f11-tn-l f11-tn-c-al', 'text-anchor': 'end' }, g2, 'not perfused');
 
     // 5 · fizyolojik ölü boşluk ayracı
     const g5 = grp('5');
     mk('path', { d: 'M388 60 H396 V306 H388', class: 'f11-tn-ayr' }, g5);
-    mk('text', { x: 386, y: 176, class: 'f11-tn-l f11-tn-c-ph', 'text-anchor': 'end' }, g5, 'fizyolojik');
+    mk('text', { x: 386, y: 176, class: 'f11-tn-l f11-tn-c-ph', 'text-anchor': 'end' }, g5, 'physiological');
     mk('text', { x: 386, y: 192, class: 'f11-tn-l f11-tn-c-ph', 'text-anchor': 'end' }, g5, '= 1 + 2');
 
     // bir soluk çubuğu: x 20–400 = 500 mL

@@ -89,7 +89,7 @@
       acap.textContent = coken ? `Atelectasis: collapsed alveoli = ${coken}` : ins ? 'Inspiration: alveoli fill' : 'Expiration: alveoli remain open';
       const frc = top / AP.length;
       if (mod === 'spon') {
-        bar('peep', 0.35, '≈ 3–4 cmH₂O (fizyolojik)', 'var(--c-clin)');
+        bar('peep', 0.35, '≈ 3–4 cmH₂O (physiological)', 'var(--c-clin)');
         bars.itp.hidden = bars.vd.hidden = true;
       } else {
         bars.itp.hidden = bars.vd.hidden = false;
@@ -97,7 +97,7 @@
         bar('itp', 0.2 + P * 0.075, P ? '↑ rises with PEEPe' : 'reference level', 'var(--warn)');
         bar('vd', 1 - P * 0.05, P ? '↓ falls with PEEPe' : 'reference level', P > 5 ? 'var(--crit)' : 'var(--c-basic)');
       }
-      bar('frc', frc, frc > 0.97 ? 'korunuyor' : 'falling', frc > 0.97 ? 'var(--ok)' : 'var(--crit)');
+      bar('frc', frc, frc > 0.97 ? 'preserved' : 'falling', frc > 0.97 ? 'var(--ok)' : 'var(--crit)');
       cap(mod === 'spon' ? (ins ? C.si : C.se) : P < 3 ? (coken ? C.e0b : P ? C.e0a.replace('No PEEPe.', `PEEPe ${P} cmH₂O, below the physiological level.`) : C.e0a) : P <= 5 ? C.e5 : C.e10);
     };
     el.addEventListener('click', (e) => {
@@ -105,7 +105,7 @@
       mod = b.dataset.m; T = RM ? 30 : 0;
       basili(el, '[data-m]', (x) => x === b);
       rng.disabled = mod !== 'ett';
-      pv.textContent = mod === 'ett' ? P + ' cmH₂O' : 'uygulanmaz';
+      pv.textContent = mod === 'ett' ? P + ' cmH₂O' : 'not applied';
       draw();
     });
     rng.addEventListener('input', () => { P = +rng.value; T = RM ? 30 : 0; pv.textContent = P + ' cmH₂O'; draw(); });
@@ -121,7 +121,7 @@
       { a: 2, b: 2, ad: 'Lobar bronchi', k: 'cartilaginous airway', t: 'The right lung has three lobes (upper, middle, lower) and the left has two (upper, lower). The lingula is part of the left upper lobe and is regarded as the remnant of a left middle lobe lost in evolution. [[K1 s. 26]]' },
       { a: 3, b: 4, ad: 'Segmental bronchi', k: 'irregular plates', m: 'layer surrounding the epithelium', t: 'There are 10 bronchopulmonary segments on the right (upper lobe 3, middle lobe 2, lower lobe 5) and 9 on the left (upper lobe 5, lower lobe 4). A layer of smooth muscle surrounds the epithelium; irregularly shaped cartilage plates prevent collapse. [[K1 s. 26]]' },
       { a: 5, b: 11, ad: 'Subsegmental bronchi', k: 'irregular plates', m: 'layer surrounding the epithelium', t: 'Same wall structure as the segmental bronchi: smooth muscle surrounding the epithelium and irregular cartilage plates. Cartilaginous airways end at generation 11. [[K1 s. 25–26]]' },
-      { a: 12, b: 15, ad: 'Bronchioles', k: 'yok', m: 'var: bronkokonstriksiyon ve bronkodilatasyon', t: 'The first generation without cartilage. Smooth muscle regulates gas flow by contracting (bronchoconstriction) or relaxing (bronchodilatation). [[K1 s. 26]]' },
+      { a: 12, b: 15, ad: 'Bronchioles', k: 'yok', m: 'present: bronchoconstriction and bronchodilatation', t: 'The first generation without cartilage. Smooth muscle regulates gas flow by contracting (bronchoconstriction) or relaxing (bronchodilatation). [[K1 s. 26]]' },
       { a: 16, b: 16, ad: 'Terminal bronchioles', k: 'yok', t: 'The last (16th) generation of the conducting zone. The total volume of generations 0–16 is the anatomical dead space of about 150 mL. [[K1 s. 25–26]]' },
       { a: 17, b: 19, ad: 'Respiratory bronchioles', k: 'yok', t: 'The first generations of the respiratory zone. They function mainly as conducting airways; alveoli scattered along their walls take part in gas exchange. [[K1 s. 26]]' },
       { a: 20, b: 22, ad: 'Alveolar ducts', k: 'yok', t: 'Ducts into which the respiratory bronchioles divide; they open into the alveolar sacs and alveoli. The resting volume of the respiratory zone is about 3000 mL. [[K1 s. 25–26]]' },
@@ -470,7 +470,7 @@
     const CN = 500 / 3, R0 = 0.35 / CN; // kompliyans (mL/cmH₂O) ve direnç (cmH₂O·s/mL): τ ≈ 0,35 s
     const SC = { nor: { C: CN }, ards: { C: 50 }, ptx: { C: CN } };
     const PER = 5, TI = 1.6, TH = 0.7, TE = 0.9, N = 200;
-    const FAZ = [['run', 'Continuous'], ['a', 'a · istirahat'], ['b', 'b · early insp.'], ['c', 'c · end-insp.'], ['d', 'd · ekspirasyon']];
+    const FAZ = [['run', 'Continuous'], ['a', 'a · rest'], ['b', 'b · early insp.'], ['c', 'c · end-insp.'], ['d', 'd · expiration']];
     el.innerHTML = `<div class="viz-head f07-mk-bas">
         <div class="seg" role="group" aria-label="Lung"><button type="button" data-s="nor" aria-pressed="true">Normal</button><button type="button" data-s="ards" aria-pressed="false">ARDS</button><button type="button" data-s="ptx" aria-pressed="false">Pneumothorax</button></div>
         <div class="seg" role="group" aria-label="Phase">${FAZ.map(([k, a], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${a}</button>`).join('')}</div>
@@ -564,7 +564,7 @@
       pll.textContent = ptx ? 'air in the pleural space' : '';
       // okumalar
       const akT = Math.abs(PA) < 0.05 ? 'yok' : PA < 0 ? 'inwards ↓' : 'outwards ↑';
-      oku.innerHTML = [['PA', 'alveol', sg(PA)], ['Ppl', 'intraplevral', sg(Ppl)], ['Pel', 'inward recoil', sg(pe)], ['ΔV', 'above FRC, mL', sg(V, 0)], ['Flow', '', akT], ['PB', 'atmosfer', '0']]
+      oku.innerHTML = [['PA', 'alveol', sg(PA)], ['Ppl', 'intrapleural', sg(Ppl)], ['Pel', 'inward recoil', sg(pe)], ['ΔV', 'above FRC, mL', sg(V, 0)], ['Flow', '', akT], ['PB', 'atmosphere', '0']]
         .map(([k, a, v]) => `<span><i>${k}</i><b>${v}</b><em>${a}</em></span>`).join('');
       // grafik
       $('.m-ppl').setAttribute('points', H.map((h, i) => xg(i).toFixed(1) + ',' + Yp(clamp(h.p, -10, 6)).toFixed(1)).join(' '));
@@ -591,7 +591,7 @@
     const sifirla = () => { t = 0; V = 0; Ppl = -5; sKas = 0; akim = 0; H.forEach((h) => { h.p = -5; h.a = 0; h.v = 0; }); };
     el.addEventListener('click', (e) => {
       const s = e.target.closest('[data-s]');
-      if (s) {
+      if (s && SC[s.dataset.s]) {
         const once = sc; sc = s.dataset.s; basili(el, '[data-s]', (b) => b === s);
         if (sc === 'ptx') { faz = 'run'; basili(el, '[data-f]', (b) => b.dataset.f === 'run'); }
         else if (once === 'ptx') sifirla();
@@ -690,7 +690,7 @@
       if (tahmin && !gorulen.has(cur.id)) { deneme++; if (ok) dogru++; gorulen.add(cur.id); }
       const b = el.querySelector(`.f07-mb[data-id="${cur.id}"] .f07-mi`);
       b.textContent = KAT[cur.s[0]] + (cur.s.length > 1 ? ' · tutulur' : '');
-      const bas = tahmin ? (ok ? '<b>Correct.</b> ' : `<b>Your guess: ${KAT[tahmin].toLocaleLowerCase('tr')}.</b> The answer: ${KAT[cur.s[0]].toLocaleLowerCase('tr')}. `) : '';
+      const bas = tahmin ? (ok ? '<b>Correct.</b> ' : `<b>Your guess: ${KAT[tahmin].toLocaleLowerCase(document.documentElement.lang || 'tr')}.</b> The answer: ${KAT[cur.s[0]].toLocaleLowerCase(document.documentElement.lang || 'tr')}. `) : '';
       cap(bas + (ace && cur.tA ? cur.tA : cur.t));
       tah.hidden = true; T = RM ? 3.4 : 0;
       skor.textContent = deneme ? `Guesses: ${dogru}/${deneme} correct · ${M.length - gorulen.size} substances left` : '';

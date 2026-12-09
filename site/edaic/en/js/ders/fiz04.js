@@ -22,7 +22,7 @@
     o2: '<circle cx="-3.2" r="4.2"/><circle cx="3.2" r="4.2"/>',
     ach: '<path d="M0 -6.5L6.5 5H-6.5Z"/>',
   };
-  const ADI = { na: 'Na⁺', k: 'K⁺', ca: 'Ca²⁺', glu: 'glukoz', o2: 'O₂', ach: 'ACh' };
+  const ADI = { na: 'Na⁺', k: 'K⁺', ca: 'Ca²⁺', glu: 'glucose', o2: 'O₂', ach: 'ACh' };
   const pt = (t) => `<g class="f04-pt f04-${t}">${SEKIL[t]}</g>`;
   const lejant = (ts) => `<div class="f04-lej">${ts.map((t) => `<span><svg viewBox="-8 -8 16 16" aria-hidden="true">${pt(t)}</svg>${ADI[t]}</span>`).join('')}</div>`;
 

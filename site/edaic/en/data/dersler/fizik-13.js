@@ -28,12 +28,12 @@ VERI.sorular = VERI.sorular || {};
   const nav = [['tup','Cylinder and valve'],['kimlik','Gas cards'],['faz','Pressure and phase'],['entonox','Entonox'],['merkez','Central gas'],['vie','Liquid oxygen'],['vakum','Vacuum'],['yangin','Fire risk'],['p1','Part I'],['p2','Part II'],['ozet','Summary']];
   const sekil = (id, baslik, dip) => `<div class="viz"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="fk13_${id}"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">${dip}</p></div>`;
   const gazlar = [
-    ['Oxygen · O₂','Black (green in the USA)','White','−118 °C / 50 bar','137 bar · gaz','224'],
+    ['Oxygen · O₂','Black (green in the USA)','White','−118 °C / 50 bar','137 bar · gas','224'],
     ['Carbon dioxide · CO₂','Grey','Grey','31 °C / 73.8 bar','50 bar · liquid and vapour','224–225'],
     ['Nitrous oxide · N₂O','Blue','Blue','36.5 °C / 71.7 bar','44 bar · liquid and vapour','225'],
-    ['Medical air','Grey (yellow in the USA)','White and black quarters','Not given','137 bar · gaz','225'],
-    ['Entonox · O₂ and N₂O','Blue','White and blue quarters','Not given','137 bar · gaz','225'],
-    ['Heliox · O₂ and helium','Brown','White and brown quarters','Not given','137 bar · gaz','225']
+    ['Medical air','Grey (yellow in the USA)','White and black quarters','Not given','137 bar · gas','225'],
+    ['Entonox · O₂ and N₂O','Blue','White and blue quarters','Not given','137 bar · gas','225'],
+    ['Heliox · O₂ and helium','Brown','White and brown quarters','Not given','137 bar · gas','225']
   ];
   SAYFALAR['dersler/fizik/13'] = {
     grup:'dersler', eyebrow:'Physics · Chapter 13', baslik:'Medical gas sources: cylinders, central gas supply, vacuum and fire risk',

@@ -27,7 +27,7 @@
         }
       } else if (p.kip === 'Time average') {
         const y = yol.slice(1).reduce((toplam,pt,i) => toplam+(pt[1]+yol[i][1])/2,0)/(yol.length-1);
-        c += S.cizgi([ [26,y],[S.w-26,y]],{kesik:true,renk:'clin'}) + S.t(S.w-28,y-8,'OAB',{a:'end'});
+        c += S.cizgi([ [26,y],[S.w-26,y]],{kesik:true,renk:'clin'}) + S.t(S.w-28,y-8,'MAP',{a:'end'});
       } else if (p.kip === 'Upstroke') c += S.cizgi(yol.slice(11,41),{renk:'clin',w:6});
       return c;
     },
@@ -245,7 +245,7 @@
         yol(S,hasta?'M-126 0H122':'M-126 0H-6Q0 0 0 -7V-56','clin','none',7)+
         yol(S,hasta?'M-8 -32h16':'M33 -8v16','crit','none',4)+
         yol(S,'M-142 -18h15v36h-15l-8 -7v-22Z','basic','basic-soft')+'</g>';
-      c+=S.t(x,26,'Room air',orta)+S.t(x-147,y+47,'Sensor',{c:'b'})+S.t(x+145,y+47,'Hasta',{a:'end',c:'b'});
+      c+=S.t(x,26,'Room air',orta)+S.t(x-147,y+47,'Sensor',{c:'b'})+S.t(x+145,y+47,'Patient',{a:'end',c:'b'});
       const mx=x-112,my=177;
       c+=S.kutu(mx,my,224,77,{r:10,renk:'muted',dolgu:'basic-soft'})+
         S.kutu(mx+8,my+8,208,61,{r:5,renk:'line',dolgu:'paper'});

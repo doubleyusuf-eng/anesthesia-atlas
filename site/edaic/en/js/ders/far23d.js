@@ -137,7 +137,7 @@
     }) + (blocked ? block(0, 8) : '');
   }
   window.VIZ.a23d_hiv = el => scene(el, 'HIV enzymes and antiretroviral action', [
-    ['NRTI', 'Proviral DNA elongates', 'Chain terminated', 'When active zidovudine triphosphate is incorporated into proviral DNA, it stops chain elongation. [[K3 s. 364]]',
+    ['NRTIs', 'Proviral DNA elongates', 'Chain terminated', 'When active zidovudine triphosphate is incorporated into proviral DNA, it stops chain elongation. [[K3 s. 364]]',
       (a, u) => polymerase(a, u, 'end')],
     ['NNRTI', 'Reverse transcriptase', 'Enzyme directly inhibited', 'NNRTIs inhibit reverse transcriptase non-competitively without needing intracellular activation. [[K3 s. 364]]',
       (a, u) => polymerase(a, u, 'enzyme')],

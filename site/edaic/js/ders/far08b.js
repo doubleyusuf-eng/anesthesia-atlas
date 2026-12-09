@@ -107,7 +107,7 @@
   });
 
   const halkalar = {
-    İmidazol: { gruplar: ['NH','CH','N','CH','CH'], cift: [1,3], metin: 'Etomidat, enoksimon ve fentolamin imidazol halkası taşır. [[K3 s. 98]]' },
+    'İmidazol': { gruplar: ['NH','CH','N','CH','CH'], cift: [1,3], metin: 'Etomidat, enoksimon ve fentolamin imidazol halkası taşır. [[K3 s. 98]]' },
     Piperazin: { gruplar: ['NH','CH₂','CH₂','NH','CH₂','CH₂'], cift: [], metin: 'Piperazinin iki azotu 1 ve 4 konumlarında karşı karşıya gelir. [[K3 s. 100]]' },
     Piperidin: { gruplar: ['NH','CH₂','CH₂','CH₂','CH₂','CH₂'], cift: [], metin: 'Fentanil, alfentanil, remifentanil, bupivakain ve ropivakain piperidin halkası taşır. [[K3 s. 100]]' },
     Pirazol: { gruplar: ['NH','N','CH','CH','CH'], cift: [1,3], metin: 'Selekoksibin pirazol çekirdeğinde iki azot yan yanadır. [[K3 s. 101]]' },

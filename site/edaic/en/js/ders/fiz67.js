@@ -442,8 +442,8 @@
       svg.querySelector('[data-a=l]').setAttribute('stroke-width', d.toFixed(1));
       el.querySelector('[data-o]').textContent = p + ' mmHg';
       const kv = (k, v) => { el.querySelector(`[data-k=${k}]`).textContent = v; };
-      kv('a', !inr ? (p < 75 ? 'widest (cannot dilate further)' : 'en dar (daha fazla daralamaz)') : p < 100 ? 'dilated' : p === 100 ? 'bazal' : 'constricted');
-      kv('f', inr ? 'sabit' : p < 75 ? 'falls with pressure' : 'rises with pressure');
+      kv('a', !inr ? (p < 75 ? 'widest (cannot dilate further)' : 'narrowest (cannot narrow further)') : p < 100 ? 'dilated' : p === 100 ? 'baseline' : 'constricted');
+      kv('f', inr ? 'constant' : p < 75 ? 'falls with pressure' : 'rises with pressure');
       kv('d', inr ? 'within the autoregulation range' : p < 75 ? 'below the range: risk of ischaemia' : 'above the range: risk of pressure damage');
       el.querySelector('[data-r]').setAttribute('aria-valuetext', `${p} mmHg, GFR approx. ${Math.round(gv)}`);
     };
@@ -517,8 +517,8 @@
       svg.querySelector('[data-l=a]').setAttribute('stroke-width', dia(a).toFixed(1));
       svg.querySelector('[data-l=e]').setAttribute('stroke-width', dia(e).toFixed(1));
       const g = svg.querySelector('[data-g=p]'); g.style.fillOpacity = String(clamp(0.18 + (r.pgc / 200) * 0.9, 0.15, 1));
-      el.querySelector('[data-o=a]').textContent = a < 0.95 ? 'relaxed' : a > 1.05 ? 'constricted' : 'bazal';
-      el.querySelector('[data-o=e]').textContent = e < 0.95 ? 'relaxed' : e > 1.05 ? 'constricted' : 'bazal';
+      el.querySelector('[data-o=a]').textContent = a < 0.95 ? 'relaxed' : a > 1.05 ? 'constricted' : 'baseline';
+      el.querySelector('[data-o=e]').textContent = e < 0.95 ? 'relaxed' : e > 1.05 ? 'constricted' : 'baseline';
       el.querySelectorAll('.seg [data-pre]').forEach((b) => { const p = PRE[+b.dataset.pre]; b.setAttribute('aria-pressed', String(p[1] === a && p[2] === e)); });
       mk(r);
     };
@@ -776,11 +776,11 @@
       s += '<g class="f67-parts"></g>';
       // RBF çubuğu
       if (!n) {
-        s += `<rect class="f67-bar0" x="470" y="40" width="30" height="170" rx="6"/><rect class="f67-barf" data-bar x="470" y="40" width="30" height="170" rx="6"/><path class="f67-ln" d="M462,40 L508,40"/>${txt(485, 232, 'RBF', 'b', 'middle')}${txt(512, 44, 'bazal', 'm s')}`;
+        s += `<rect class="f67-bar0" x="470" y="40" width="30" height="170" rx="6"/><rect class="f67-barf" data-bar x="470" y="40" width="30" height="170" rx="6"/><path class="f67-ln" d="M462,40 L508,40"/>${txt(485, 232, 'RBF', 'b', 'middle')}${txt(512, 44, 'baseline', 'm s')}`;
         s += `<rect class="f67-box" x="530" y="56" width="104" height="70" rx="8"/>${txt(582, 76, 'Cyclo-oxygenase', 'b s', 'middle')}${txt(582, 91, '(COX)', 'm s', 'middle')}${txt(582, 109, '→ PGE₂, PGI₂', 'c-ok s', 'middle')}<g data-x><path class="f67-cross" d="M538,62 L626,120 M626,62 L538,120"/>${txt(582, 150, 'NSAID', 'b c-crit', 'middle')}</g>`;
         s += txt(20, 24, 'Vasoconstrictors: noradrenaline, angiotensin II', 'b c-crit s') + txt(20, 40, 'Vasodilators: PGE₂, PGI₂', 'b c-ok s');
       } else {
-        s += `<rect class="f67-bar0" x="20" y="222" width="320" height="22" rx="6"/><rect class="f67-barf" data-bar x="20" y="222" width="320" height="22" rx="6"/><path class="f67-ln" d="M340,216 L340,250"/>${txt(20, 262, 'RBF', 'b')}${txt(336, 262, 'bazal', 'm s', 'end')}`;
+        s += `<rect class="f67-bar0" x="20" y="222" width="320" height="22" rx="6"/><rect class="f67-barf" data-bar x="20" y="222" width="320" height="22" rx="6"/><path class="f67-ln" d="M340,216 L340,250"/>${txt(20, 262, 'RBF', 'b')}${txt(336, 262, 'baseline', 'm s', 'end')}`;
         s += `<rect class="f67-box" x="20" y="272" width="320" height="48" rx="8"/>${txt(180, 291, 'Cyclo-oxygenase (COX) → PGE₂, PGI₂', 'b s', 'middle')}${txt(180, 308, 'NSAIDs block this', 'm s', 'middle')}<g data-x><path class="f67-cross" d="M26,276 L334,316 M334,276 L26,316"/></g>`;
         s += txt(8, 20, 'Vasoconstrictors: noradrenaline, angiotensin II', 'b c-crit s') + txt(8, 36, 'Vasodilators: PGE₂, PGI₂', 'b c-ok s');
       }

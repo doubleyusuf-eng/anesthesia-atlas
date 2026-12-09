@@ -78,7 +78,7 @@
         + S.ok([ [155,0], [w-4,0] ], { renk: 'muted' })
         + S.akis([ [158,0], [w-8,0] ], t, { n: bloke ? 1 : 5, renk: 'accent', r: 4 })
         + S.t(e, -47, bloke ? 'Etomidate' : 'Active enzyme', { ...orta, renk: bloke ? 'clin' : 'basic' })
-        + S.t(e, 56, ['11β- ve 17α-', 'hidroksilaz'], orta)
+        + S.t(e, 56, ['11β- ve 17α-', 'hydroxylase'], orta)
         + S.t(w-4, 56, ['Cortisol', 'Aldosterone'], { a: 'end', c: 'b' }));
       return svg;
     },

@@ -24,7 +24,7 @@
     const TOK = [['co2a', 'CO₂', R.co2], ['su', 'H₂O', R.su], ['h2co3', 'H₂CO₃', R.h2co3], ['h', 'H⁺', R.h], ['hco3', 'HCO₃⁻', R.hco3], ['cl', 'Cl⁻', R.cl], ['co2b', 'CO₂', R.co2], ['co2c', 'CO₂', R.co2], ['o2a', 'O₂', R.o2], ['o2b', 'O₂', R.o2], ['suin', 'H₂O', R.su]];
     const MOD = {
       doku: {
-        bant: 'Tissue cells · produce CO₂', hb: ['oksiHb', 'deoksiHb'],
+        bant: 'Tissue cells · produce CO₂', hb: ['oxyHb', 'deoxyHb'],
         hl: ['bant', 'zar', 'ca', 'ayr', 'deg', 'hb', 'su'],
         ad: ['Start', 'Diffusion', 'Carbonic anhydrase', 'Dissociation', 'Chloride shift', 'H⁺ binds to Hb', 'Net result and water'],
         T: {
@@ -51,7 +51,7 @@
         ],
       },
       akciger: {
-        bant: 'Alveolus · high PO₂', hb: ['deoksiHb', 'oksiHb'],
+        bant: 'Alveolus · high PO₂', hb: ['deoxyHb', 'oxyHb'],
         hl: ['bant', 'hb', 'hb', 'deg', 'ayr', 'ca', 'bant'],
         ad: ['Start', 'O₂ binds', 'H⁺ and CO₂ released', 'Reverse chloride shift', 'Carbonic acid forms', 'CA in reverse', 'CO₂ enters the alveolus'],
         T: {
@@ -384,7 +384,7 @@
       const lab = gor === 'tum' ? [[5.3, 48, 'a · 5,3 kPa / 48', 9.2, 30], [6.1, 52, 'v̄ · 6,1 kPa / 52', 0.6, 72]] : [[5.3, 48, 'a · 5,3 kPa / 48', 6.5, 42.5], [6.1, 52, 'v̄ · 6,1 kPa / 52', 4.1, 58.4]];
       $('.f09-eg-pt').innerHTML = lab.map(([p, c, t, lx, ly]) => `<line class="f09-eg-kl" x1="${X(p)}" y1="${Y(c)}" x2="${X(lx) + (lx > p ? -4 : 60)}" y2="${Y(ly) + (ly > c ? 4 : -12)}"/><circle cx="${X(p)}" cy="${Y(c)}" r="4.5"/><text x="${X(lx)}" y="${Y(ly)}">${t}</text>`).join('')
         + (gor === 'tum'
-          ? `<text class="f09-eg-cl" x="${X(13.6)}" y="${Y(icerik(13.6, 0)) - 8}" text-anchor="end" style="fill:var(--c-basic)">tam deoksijenli</text><text class="f09-eg-cl" x="${X(14.8)}" y="${Y(icerik(7.6, 0.97)) + 16}" text-anchor="end" style="fill:var(--crit)">arteriyel (oksijenli)</text>`
+          ? `<text class="f09-eg-cl" x="${X(13.6)}" y="${Y(icerik(13.6, 0)) - 8}" text-anchor="end" style="fill:var(--c-basic)">fully deoxygenated</text><text class="f09-eg-cl" x="${X(14.8)}" y="${Y(icerik(7.6, 0.97)) + 16}" text-anchor="end" style="fill:var(--crit)">arterial (oxygenated)</text>`
           : `<text class="f09-eg-cl" x="${X(7.9)}" y="${Y(icerik(7.9, 0.75)) - 8}" text-anchor="end" style="fill:var(--c-basic)">mixed venous</text><text class="f09-eg-cl" x="${X(7.9)}" y="${Y(icerik(7.9, 0.97)) + 18}" text-anchor="end" style="fill:var(--crit)">arterial</text>`);
       rng.min = g.min; rng.max = g.p1; P = clamp(P, g.min, g.p1); rng.value = P;
       el.querySelectorAll('[data-gor]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.gor === gor)));

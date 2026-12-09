@@ -134,7 +134,7 @@
         const x = 540, yb = 270, yt = 140, Y = (v) => yb - ((yb - yt) * v) / 40;
         s += T(x - 10, 116, 'CO scale (L/min)', 'f29-s');
         s += Rc(x, yt, 16, yb - yt, `fill:var(--chip);stroke:${LINE}`, ' rx="4"') + Rc(x, Y(co), 16, yb - Y(co), 'fill:var(--ok)', ' rx="4"');
-        [[0, '0'], [5.25, '5,25 istirahat'], [26, '≈ 26 maks. egzersiz (5 kat)'], [40, '40 (elite athlete)']].forEach(([v, l]) => {
+        [[0, '0'], [5.25, '5.25 at rest'], [26, '≈ 26 max. exercise (5-fold)'], [40, '40 (elite athlete)']].forEach(([v, l]) => {
           s += Ln(x - 4, Y(v), x + 22, Y(v), `stroke:${INK};stroke-width:1.5`) + T(x + 28, Y(v) + 4.5, l, v === 0 ? 'f29-ax' : 'f29-s');
         });
         fig.innerHTML = svgAc(760, 290, s, 'SV times HR equals CO; the three determinants of SV');
@@ -148,7 +148,7 @@
         const x0 = 10, x1 = 350, y = 262, X = (v) => x0 + ((x1 - x0) * v) / 40;
         s += T(x0, 252, 'CO scale (L/min)', 'f29-s');
         s += Rc(x0, y, x1 - x0, 12, `fill:var(--chip);stroke:${LINE}`, ' rx="4"') + Rc(x0, y, X(co) - x0, 12, 'fill:var(--ok)', ' rx="4"');
-        [[5.25, '5,25 istirahat', 290, 'start'], [26, '≈ 26 max. exercise', 308, 'middle'], [40, '40 sporcu', 290, 'end']].forEach(([v, l, ly, a]) => {
+        [[5.25, '5.25 at rest', 290, 'start'], [26, '≈ 26 max. exercise', 308, 'middle'], [40, '40 sporcu', 290, 'end']].forEach(([v, l, ly, a]) => {
           s += Ln(X(v), y - 3, X(v), y + 16, `stroke:${INK};stroke-width:1.5`) + T(a === 'start' ? X(v) - 4 : a === 'end' ? X(v) : X(v), ly, l, 'f29-s', a);
         });
         fig.innerHTML = svgAc(360, 318, s, 'SV times HR equals CO; the three determinants of SV');
@@ -205,7 +205,7 @@
       }
       [0, 0.5, 1].forEach((v) => { s += Ln(L.bx0 + v * bw, L.by + L.bh, L.bx0 + v * bw, L.by + L.bh + 6, `stroke:${MUTED}`) + T(L.bx0 + v * bw, L.by + L.bh + 20, v === 1 ? '1,0 s' : fmt(v, 1), 'f29-ax', v === 0 ? 'start' : v === 1 ? 'end' : 'middle'); });
       const ly = L.by + L.bh + 42;
-      const sisL = `sistol ${fmt(m.ts, 2)} s`, diL = kritik ? `diyastol ${fmt(m.td, 2)} s: dolum yetmiyor` : `diyastol ${fmt(m.td, 2)} s`;
+      const sisL = `systole ${fmt(m.ts, 2)} s`, diL = kritik ? `diastole ${fmt(m.td, 2)} s: filling is inadequate` : `diastole ${fmt(m.td, 2)} s`;
       s += Rc(L.bx0, ly - 11, 13, 13, 'fill:var(--accent-soft);stroke:var(--accent)') + T(L.bx0 + 19, ly, sisL, 'f29-t');
       if (dar) s += Rc(L.bx0, ly + 9, 13, 13, `fill:var(--chip);stroke:${kritik ? 'var(--crit)' : MUTED}`) + T(L.bx0 + 19, ly + 20, diL, 'f29-t', '', kritik ? ' style="fill:var(--crit)"' : '');
       else s += Rc(L.bx0 + 130, ly - 11, 13, 13, `fill:var(--chip);stroke:${kritik ? 'var(--crit)' : MUTED}`) + T(L.bx0 + 149, ly, diL, 'f29-t', '', kritik ? ' style="fill:var(--crit)"' : '');
@@ -221,7 +221,7 @@
       s += T((L.gx0 + L.gx1) / 2, L.gy0 + 38, 'Heart rate (/min)', 'f29-s', 'middle') + T(L.gx0 - 6, L.gy1 - 10, 'CO (L/min)', 'f29-s', dar ? 'start' : 'end');
       const pts = []; for (let h = 40; h <= 200; h += 2) pts.push([X(h), Y(COf(h))]);
       s += `<path d="${yolD(pts)}" style="fill:none;stroke:var(--ok);stroke-width:3"/>`;
-      s += T(X(140), Y(7.8) - 12, '≈ 140: tepe', 'f29-s f29-hale', 'middle');
+      s += T(X(140), Y(7.8) - 12, '≈ 140: peak', 'f29-s f29-hale', 'middle');
       s += Ln(X(S.hr), L.gy0, X(S.hr), Y(m.co), `stroke:${INK};stroke-width:1.2;stroke-dasharray:4 4`) + Ci(X(S.hr), Y(m.co), 7, `fill:var(--ok);stroke:var(--paper);stroke-width:2.5`);
       // otonom şema
       const hx = dar ? 180 : 190, hy = dar ? L.ay + 92 : 248, k = L.hk;
@@ -242,7 +242,7 @@
         s += T(360, 338, 'Adrenal medulla · adrenaline (via blood)', 'f29-t', 'end', ' style="fill:var(--warn)"');
       }
       s += `<path d="${kalpYolu(hx, hy, k)}" style="fill:var(--crit-soft);stroke:var(--crit);stroke-width:2"/>`;
-      if (S.hr >= 170) s += `<ellipse cx="${r1(hx - 6 * k)}" cy="${r1(hy + 6 * k)}" rx="${r1(13 * k)}" ry="${r1(10 * k)}" style="fill:var(--crit);opacity:.55"/>` + T(hx - 6 * k, hy + 6 * k + 4, 'iskemi', 'f29-s f29-hale', 'middle', ' style="fill:var(--ink)"');
+      if (S.hr >= 170) s += `<ellipse cx="${r1(hx - 6 * k)}" cy="${r1(hy + 6 * k)}" rx="${r1(13 * k)}" ry="${r1(10 * k)}" style="fill:var(--crit);opacity:.55"/>` + T(hx - 6 * k, hy + 6 * k + 4, 'ischaemia', 'f29-s f29-hale', 'middle', ' style="fill:var(--ink)"');
       s += Ci(sax, say, 6.5, 'fill:var(--accent);stroke:var(--paper);stroke-width:2') + T(sax + 10, say - 10, 'SA node', 'f29-s f29-hale');
       s += T(hx, hy + 46 * k + 4, d === 2 ? 'no autonomic influence' : d >= 3 ? 'vagal withdrawal + β1' : 'tonic vagal activity', 'f29-s', 'middle');
       fig.innerHTML = svgAc(L.W, L.H, s, 'Cycle bar, CO–heart rate curve and autonomic limbs');
@@ -327,10 +327,10 @@
       const cy = dar ? 24 : 54;
       if (art) s += `<path d="M${L.vx - 26},${cy - 9} L${L.vx - 5},${cy} L${L.vx - 26},${cy + 9}Z M${L.vx + 26},${cy - 9} L${L.vx + 5},${cy} L${L.vx + 26},${cy + 9}Z" style="fill:var(--c-clin)"/>`;
       s += T(L.vx + 32, cy + 5, art ? 'afterload ↑' : 'afterload', art ? 'f29-tb' : 'f29-s', '', art ? ' style="fill:var(--c-clin)"' : '');
-      s += T(L.vx - 32, cy + 5, 'aort', 'f29-s', 'end');
+      s += T(L.vx - 32, cy + 5, 'aorta', 'f29-s', 'end');
       // venöz dönüş
-      if (dar) s += ok(16, L.vy - 40, L.vx - 64, L.vy - 14, 'var(--c-basic)', 2.5) + T(6, 24, S.b === 0 ? 'baseline' : `vuru ${S.b}`, 'f29-tb') + T(180, 226, 'venous return: +70 mL every diastole', 'f29-s', 'middle');
-      else s += ok(20, L.vy - 80, L.vx - 88, L.vy - 40, 'var(--c-basic)', 2.5) + T(20, L.vy - 32, 'mitral', 'f29-s') + T(20, 30, S.b === 0 ? 'baseline' : `vuru ${S.b}`, 'f29-tb') + T(L.vx, 338, 'venous return: +70 mL every diastole', 'f29-s', 'middle');
+      if (dar) s += ok(16, L.vy - 40, L.vx - 64, L.vy - 14, 'var(--c-basic)', 2.5) + T(6, 24, S.b === 0 ? 'baseline' : `beat ${S.b}`, 'f29-tb') + T(180, 226, 'venous return: +70 mL every diastole', 'f29-s', 'middle');
+      else s += ok(20, L.vy - 80, L.vx - 88, L.vy - 40, 'var(--c-basic)', 2.5) + T(20, L.vy - 32, 'mitral', 'f29-s') + T(20, 30, S.b === 0 ? 'baseline' : `beat ${S.b}`, 'f29-tb') + T(L.vx, 338, 'venous return: +70 mL every diastole', 'f29-s', 'middle');
       s += `<g class="f29-v">${ventrikul(hacim())}</g>`;
       // çubuk grafik
       const { px0, px1, py0, py1 } = L, slot = (px1 - px0) / 6, Y = (v) => py0 - ((py0 - py1) * v) / 90;
@@ -449,7 +449,7 @@
       const { c } = L;
       let s = '';
       s += Rc(c.x, c.y, c.w, c.h, `fill:var(--c-basic-soft);fill-opacity:.35;stroke:${MUTED};stroke-width:2`, ' rx="22"');
-      s += T(c.x + 14, c.y + c.h - 12, 'miyosit', 'f29-ax');
+      s += T(c.x + 14, c.y + c.h - 12, 'myocyte', 'f29-ax');
       // L tipi kanal
       const lx = c.x + c.w * 0.2;
       s += `<g style="${op(st === 1)}">${Rc(lx - 15, c.y - 9, 9, 18, 'fill:var(--accent)', ' rx="2"')}${Rc(lx + 6, c.y - 9, 9, 18, 'fill:var(--accent)', ' rx="2"')}${T(lx + 22, c.y - 14, 'L-type Ca²⁺ channel', 'f29-t', '', ' style="fill:var(--accent-ink)"')}${T(lx - 20, c.y + 26, 'Ca²⁺', 'f29-ax', 'end')}</g>`;
@@ -457,7 +457,7 @@
       const px = c.x + c.w, py = c.y + c.h * 0.5;
       s += `<g style="${op(st === 2 || st === 4)}">${Ci(px, py, 16, 'fill:var(--c-basic);stroke:var(--paper);stroke-width:2')}${T(px, py + 4.5, 'ATP', 'f29-ax', 'middle', ' style="fill:var(--paper);font-weight:700"')}
         ${T(px - 22, py - (L.dar ? 24 : 30), 'Na⁺/K⁺-ATPase', 'f29-t', 'end', ' style="fill:var(--c-basic)"')}${T(px - 40, py - 3, 'Na⁺', 'f29-ax', 'end')}${T(px - 40, py + 14, 'K⁺', 'f29-ax', 'end')}
-        ${st === 4 ? `${Ln(px - 13, py - 13, px + 13, py + 13, 'stroke:var(--crit);stroke-width:4')}${Ln(px - 13, py + 13, px + 13, py - 13, 'stroke:var(--crit);stroke-width:4')}${T(px - 22, py + 36, 'digoksin', 'f29-tb', 'end', ' style="fill:var(--crit)"')}` : ''}</g>`;
+        ${st === 4 ? `${Ln(px - 13, py - 13, px + 13, py + 13, 'stroke:var(--crit);stroke-width:4')}${Ln(px - 13, py + 13, px + 13, py - 13, 'stroke:var(--crit);stroke-width:4')}${T(px - 22, py + 36, 'digoxin', 'f29-tb', 'end', ' style="fill:var(--crit)"')}` : ''}</g>`;
       // değiştirici
       const nx = c.x + c.w * 0.62, ny = c.y + c.h;
       s += `<g style="${op(st === 3)}">${Rc(nx - 20, ny - 9, 40, 18, 'fill:var(--ok)', ' rx="6"')}${T(nx, ny + 36, 'Na⁺/Ca²⁺ exchanger', 'f29-t', 'middle', ' style="fill:var(--ok)"')}
@@ -474,8 +474,8 @@
         if (j === 3) sr += Ln(x - 1, L.sy - 16, x - 1, L.by + 4, `stroke:${INK};stroke-width:1.3;stroke-dasharray:4 4`) + T(x + 3, L.sy - 6, 'rate rises →', 'f29-s');
         x += w;
       });
-      sr += T(L.sx0, L.sy - 6, 'zaman', 'f29-s');
-      sr += Rc(L.sx0, L.leg - 10, 12, 12, 'fill:var(--accent-soft);stroke:var(--accent)') + T(L.sx0 + 17, L.leg, 'sistol', 'f29-ax') + Rc(L.sx0 + 76, L.leg - 10, 12, 12, `fill:var(--chip);stroke:${MUTED}`) + T(L.sx0 + 93, L.leg, 'diyastol', 'f29-ax');
+      sr += T(L.sx0, L.sy - 6, 'time', 'f29-s');
+      sr += Rc(L.sx0, L.leg - 10, 12, 12, 'fill:var(--accent-soft);stroke:var(--accent)') + T(L.sx0 + 17, L.leg, 'systole', 'f29-ax') + Rc(L.sx0 + 76, L.leg - 10, 12, 12, `fill:var(--chip);stroke:${MUTED}`) + T(L.sx0 + 93, L.leg, 'diastole', 'f29-ax');
       s += `<g style="${op(st === 0 || st === 3)}">${sr}</g>`;
       s += Ln(L.sx0, L.by, x, L.by, `stroke:${MUTED};stroke-width:1.4`) + T(L.sx0, L.by + 18, 'force of contraction (relative)', 'f29-s');
       s += `<g class="f29-k" style="${op(st >= 3)}">${kuvvetler()}</g>`;
@@ -554,7 +554,7 @@
       s += Rc(L.art0, ay - ah, a0 - L.art0, 2 * ah, `fill:var(--crit-soft);stroke:${MUTED}`);
       s += `<path d="M${a0},${ay - ah} C${a0 + 20},${ay - ah} ${a0 + 20},${r1(ay - rh)} ${a0 + 34},${r1(ay - rh)} L${a1 - 34},${r1(ay - rh)} C${a1 - 20},${r1(ay - rh)} ${a1 - 20},${ay - ah} ${a1},${ay - ah} L${a1},${ay + ah} C${a1 - 20},${ay + ah} ${a1 - 20},${r1(ay + rh)} ${a1 - 34},${r1(ay + rh)} L${a0 + 34},${r1(ay + rh)} C${a0 + 20},${r1(ay + rh)} ${a0 + 20},${ay + ah} ${a0},${ay + ah}Z" style="fill:var(--crit-soft);stroke:var(--c-clin);stroke-width:3"/>`;
       s += T((a0 + a1) / 2, ay - ah - 12, `SVR × ${fmt(m.svr, 2)}`, 'f29-tb', 'middle', ' style="fill:var(--c-clin)"');
-      s += T((a0 + a1) / 2, ay + ah + 20, 'arteriyol', 'f29-s', 'middle');
+      s += T((a0 + a1) / 2, ay + ah + 20, 'arteriole', 'f29-s', 'middle');
       s += `<g class="f29-nk">${noktalar()}</g>`;
       s += `<path d="${kalpYolu(L.hx, L.hy, L.hk)}" style="fill:var(--ok-soft);stroke:var(--ok);stroke-width:2.5"/>`;
       s += T(L.hx, L.hy + 34 * L.hk + 22, `CO ${fmt(S.co, 2)} L/min`, 'f29-tb', 'middle', ' style="fill:var(--ok)"');
@@ -624,7 +624,7 @@
         cap: '<b>Exertional syncope.</b> Exercise lowers SVR; normally the rise in CO maintains MAP. Here the rise does not occur: MAP and cerebral blood flow fall. [[K1 s. 124]]' },
       blok: { ad: 'Central neuraxial block (severe stenosis)', svr: 0.25, co: 0.5, map: 0.16, coT: 'unchanged', mapT: 'devastating fall ↓↓', ek: 'profound fall in MAP',
         cap: '<b>Central neuraxial block.</b> The fall in SVR caused by sympathetic blockade cannot be offset by an increase in cardiac output, resulting in a profound fall in MAP. [[K1 s. 124]]' },
-      norm: { ad: 'Normal valve, if SVR falls', svr: 0.3, co: 0.74, map: 0.48, coT: 'artar ↑', mapT: 'korunur', ek: '',
+      norm: { ad: 'Normal valve, if SVR falls', svr: 0.3, co: 0.74, map: 0.48, coT: 'artar ↑', mapT: 'preserved', ek: '',
         cap: '<b>Normal valve.</b> When SVR falls, CO increases and MAP is maintained. [[K1 s. 124]]' },
     };
     el.innerHTML = `<div class="f29-sls f29-as-r" style="grid-template-columns:minmax(0,1fr)"><label class="f29-sl"><span><span>Aortic valve area (narrows towards the right)</span><b data-o="A"></b></span><input type="range" data-k="A" min="0.6" max="3" step="0.1" value="3"><div class="f29-asol" aria-hidden="true"><i class="n" style="left:0;width:16.7%"></i><i class="c" style="left:83.3%;right:0"></i><span style="left:0">normal 2.6–3.5</span><span style="right:0">severe &lt; 1.0</span></div></label></div>
@@ -682,18 +682,18 @@
       const lab = (x, y, t, a = 'start', st = '') => { const [qx, qy] = P(x, y); return T(qx, qy, t, 'f29-s f29-hale', a, st); };
       s += lab(100, 100, 'left atrium', 'middle') + lab(165, 236, 'left ventricle', 'middle') + lab(286, 40, 'aort') + lab(244, 126, 'aortic valve') + lab(98, 322, 'coronary artery', 'middle');
       const [wx, wy] = P(240, 250), [wx2, wy2] = P(290, 262);
-      s += Ln(wx, wy, wx2, wy2, `stroke:${MUTED}`) + T(wx2 + 3, wy2 + 4, 'duvar', 'f29-s') + T(wx2 + 3, wy2 + 20, `× ${fmt(m.duvar, 1)}`, 'f29-n');
+      s += Ln(wx, wy, wx2, wy2, `stroke:${MUTED}`) + T(wx2 + 3, wy2 + 4, 'wall', 'f29-s') + T(wx2 + 3, wy2 + 20, `× ${fmt(m.duvar, 1)}`, 'f29-n');
       // göstergeler
       const G = (y, ad, f, renk, sag, sagRenk) => T(L.gx0, y, ad, 'f29-t') + (sag ? T(L.gx1, y, sag, 'f29-t', 'end', ` style="fill:${sagRenk || INK}"`) : '')
         + Rc(L.gx0, y + 8, L.gx1 - L.gx0, 14, `fill:var(--chip);stroke:${LINE}`, ' rx="4"') + Rc(L.gx0, y + 8, (L.gx1 - L.gx0) * clamp(f, 0, 1), 14, `fill:${renk}`, ' rx="4"');
       const y0 = L.gy, d = dar ? 50 : 56;
-      s += G(y0, 'SV / CO', 1, 'var(--ok)', m.ciddi ? 'fixed output' : 'korunur', m.ciddi ? 'var(--crit)' : 'var(--ok)');
+      s += G(y0, 'SV / CO', 1, 'var(--ok)', m.ciddi ? 'fixed output' : 'preserved', m.ciddi ? 'var(--crit)' : 'var(--ok)');
       s += G(y0 + d, 'Atrial contribution (LVEDV)', m.atr / 50, 'var(--accent)', `%${n0(m.atr)}`);
       const x40 = L.gx0 + (L.gx1 - L.gx0) * 0.8;
-      s += Ln(x40, y0 + d + 4, x40, y0 + d + 26, `stroke:${INK};stroke-width:1.5;stroke-dasharray:3 3`) + T(x40, y0 + d + 40, '%40\'a kadar', 'f29-ax', 'middle');
+      s += Ln(x40, y0 + d + 4, x40, y0 + d + 26, `stroke:${INK};stroke-width:1.5;stroke-dasharray:3 3`) + T(x40, y0 + d + 40, 'up to 40%', 'f29-ax', 'middle');
       s += G(y0 + 2 * d + 8, 'Myocardial O₂ requirement', m.ihtiyac, 'var(--warn)', '');
       s += G(y0 + 3 * d - 4, 'Coronary flow', m.akim, 'var(--c-basic)', '');
-      if (m.ihtiyac > m.akim) s += T(L.gx1, y0 + 2 * d + 8, m.ciddi ? 'uyumsuzluk → anjina' : 'widening supply–demand gap', 'f29-t', 'end', ` style="fill:${m.ciddi ? 'var(--crit)' : 'var(--warn)'}"`);
+      if (m.ihtiyac > m.akim) s += T(L.gx1, y0 + 2 * d + 8, m.ciddi ? 'mismatch → angina' : 'widening supply–demand gap', 'f29-t', 'end', ` style="fill:${m.ciddi ? 'var(--crit)' : 'var(--warn)'}"`);
       s += G(y0 + 4 * d - 4, 'LV systolic pressure', m.lvp, 'var(--c-clin)', m.sev > 0.05 ? '↑' : '');
       fig.innerHTML = svgAc(L.W, L.H, s, 'Section of the left heart and indicators of aortic stenosis');
       gA = fig.querySelector('.f29-k');
@@ -756,16 +756,16 @@
     const k = (d, st) => `<path class="k" pathLength="1" d="${d}" style="fill:none;${st}"/>`;
     const lab = (x, y, t, a = 'start') => T(x, y, t, 'f29-s f29-hale', a, ' style="fill:var(--ink)"');
     const LY = {
-      spiro: `${k('M138,56 L162,56 L166,68 L134,68Z', 'stroke:var(--c-clin);stroke-width:3')}${k('M166,62 C200,60 210,40 236,40', 'stroke:var(--c-clin);stroke-width:3')}${Rc(236, 28, 50, 24, 'fill:var(--c-clin-soft);stroke:var(--c-clin);stroke-width:2', ' rx="5"')}${lab(261, 20, 'spirometre', 'middle')}`,
+      spiro: `${k('M138,56 L162,56 L166,68 L134,68Z', 'stroke:var(--c-clin);stroke-width:3')}${k('M166,62 C200,60 210,40 236,40', 'stroke:var(--c-clin);stroke-width:3')}${Rc(236, 28, 50, 24, 'fill:var(--c-clin-soft);stroke:var(--c-clin);stroke-width:2', ' rx="5"')}${lab(261, 20, 'spirometer', 'middle')}`,
       pac: `${k('M136,72 L140,100 L150,158 C152,180 170,188 174,176 C178,164 172,150 186,138', 'stroke:var(--accent);stroke-width:3.5')}${Ci(187, 137, 4.5, 'fill:var(--paper);stroke:var(--accent);stroke-width:2')}${lab(196, 132, 'PAC tip: pulmonary artery')}`,
       pacp: `${Rc(146, 154, 9, 9, 'fill:var(--accent)')}${lab(214, 186, 'proximal lumen:')}${lab(214, 201, 'right atrium')}${Ln(158, 160, 212, 182, 'stroke:var(--muted)')}${lab(196, 147, '(thermistor)')}`,
-      cvc: `${k('M128,72 L134,100 L144,138', 'stroke:var(--c-basic);stroke-width:3.5')}${Ci(144, 139, 3.5, 'fill:var(--c-basic)')}${lab(70, 128, 'santral', 'end')}${lab(70, 143, 'kateter', 'end')}${Ln(74, 134, 140, 136, 'stroke:var(--muted)')}`,
+      cvc: `${k('M128,72 L134,100 L144,138', 'stroke:var(--c-basic);stroke-width:3.5')}${Ci(144, 139, 3.5, 'fill:var(--c-basic)')}${lab(70, 128, 'central', 'end')}${lab(70, 143, 'catheter', 'end')}${Ln(74, 134, 140, 136, 'stroke:var(--muted)')}`,
       rad: `${k('M56,226 L48,252', 'stroke:var(--crit);stroke-width:4')}${Ci(48, 252, 3.5, 'fill:var(--crit)')}${lab(10, 280, 'radial artery')}`,
       fem: `${k('M134,262 L128,296', 'stroke:var(--crit);stroke-width:4')}${Ci(128, 297, 4, 'fill:var(--paper);stroke:var(--crit);stroke-width:2')}${lab(140, 304, 'femoral artery (with thermistor)')}`,
       esod: `${k('M154,40 L152,80 L149,214', 'stroke:var(--warn);stroke-width:3.5')}${Ci(149, 216, 4, 'fill:var(--warn)')}${k('M147,214 L139,202 M147,216 L138,214', 'stroke:var(--warn);stroke-width:2')}${lab(160, 226, 'oesophageal Doppler probe')}${lab(160, 241, '(next to the descending aorta)')}`,
       toe: `${k('M154,40 L152,80 L151,190', 'stroke:var(--warn);stroke-width:6')}${Rc(145, 188, 12, 14, 'fill:var(--warn)', ' rx="3"')}${lab(196, 206, 'TOE probe')}${lab(196, 221, '(behind the heart)')}${Ln(158, 196, 194, 204, 'stroke:var(--muted)')}`,
       tte: `${Rc(192, 160, 18, 30, 'fill:var(--c-basic);stroke:var(--paper);stroke-width:1.5', ' rx="4" transform="rotate(-25 201 175)"')}${lab(214, 162, 'chest probe')}`,
-      elek: `${[[128, 96], [172, 96], [112, 248], [188, 248]].map(([x, y]) => Ci(x, y, 6, 'fill:var(--ok);stroke:var(--paper);stroke-width:2')).join('')}${lab(196, 266, 'elektrotlar')}`,
+      elek: `${[[128, 96], [172, 96], [112, 248], [188, 248]].map(([x, y]) => Ci(x, y, 6, 'fill:var(--ok);stroke:var(--paper);stroke-width:2')).join('')}${lab(196, 266, 'electrodes')}`,
       mr: `${k('M52,182 A98,26 0 1 0 248,182 A98,26 0 1 0 52,182', 'stroke:var(--c-clin);stroke-width:4;stroke-dasharray:none')}${lab(150, 228, 'MR', 'middle')}`,
     };
     const govde = `<path d="M100,92 L200,92 Q222,96 224,120 L218,262 Q150,282 82,262 L76,120 Q78,96 100,92Z" style="fill:var(--chip);stroke:var(--muted);stroke-width:1.5"/>
@@ -827,7 +827,7 @@
       s += Rc(L.sx - 80, 12, 160, 34, 'fill:var(--c-clin-soft);stroke:var(--c-clin);stroke-width:2', ' rx="8"') + T(L.sx, 34, `V̇O₂ ${S.vo2} mL/min`, 'f29-tb', 'middle');
       s += T(dar ? 10 : L.sx + 90, dar ? 62 : 26, 'Spirometer', 'f29-t', dar ? 'start' : 'start') + T(dar ? 10 : L.sx + 90, dar ? 78 : 42, '100% O₂, CO₂ absorber', 'f29-s');
       s += Ln(L.sx, 46, L.sx, L.ay - 20, `stroke:var(--c-clin);stroke-width:3`);
-      s += `<path d="M${mid - 100},${y0} C${mid - 100},${L.ay - 30} ${mid + 100},${L.ay - 30} ${mid + 100},${y0}" style="fill:var(--c-basic-soft);stroke:var(--c-basic);stroke-width:1.5"/>` + T(mid - 104, L.ay + 4, 'alveol', 'f29-s', 'end');
+      s += `<path d="M${mid - 100},${y0} C${mid - 100},${L.ay - 30} ${mid + 100},${L.ay - 30} ${mid + 100},${y0}" style="fill:var(--c-basic-soft);stroke:var(--c-basic);stroke-width:1.5"/>` + T(mid - 104, L.ay + 4, 'alveolus', 'f29-s', 'end');
       s += Rc(x0, y0, x1 - x0, y1 - y0, `fill:var(--crit-soft);fill-opacity:.4;stroke:${MUTED};stroke-width:1.5`, ' rx="22"');
       s += `<g class="f29-e">${eritro()}</g>`;
       if (dar) {
@@ -957,7 +957,7 @@
       // eksenler
       s += Ln(gx0, gy0, gx1, gy0, `stroke:${MUTED};stroke-width:1.4`) + Ln(gx0, gy0, gx0, gy1, `stroke:${MUTED};stroke-width:1.4`);
       [0, 5, 10, 15, 20].forEach((t) => { s += Ln(X(t), gy0, X(t), gy0 + 5, `stroke:${MUTED}`) + T(X(t), gy0 + 19, t, 'f29-ax', 'middle'); });
-      s += T((gx0 + gx1) / 2, gy0 + 38, 'zaman (s)', 'f29-s', 'middle');
+      s += T((gx0 + gx1) / 2, gy0 + 38, 'time (s)', 'f29-s', 'middle');
       if (S.log) {
         const yLog = (v) => gy0 - ((gy0 - gy1) * (Math.log10(v) + 2.2)) / 2.4;
         [[1, '1'], [0.1, '0,1'], [0.01, '0,01']].forEach(([v, l]) => { s += Ln(gx0, yLog(v), gx1, yLog(v), `stroke:${LINE}`) + T(gx0 - 6, yLog(v) + 4, l, 'f29-ax', 'end'); });
@@ -976,7 +976,7 @@
           const [x, y] = L.nod[i];
           s += Rc(20, y - 18, 130, 36, `fill:var(--paper);stroke:${i === inj ? (termo ? 'var(--c-basic)' : 'var(--ok)') : i === olc ? INK : LINE};stroke-width:${i === inj || i === olc ? 2.5 : 1.5}`, ' rx="8"') + T(x, y + 5, a, 'f29-t', 'middle');
           if (i < 5) s += ok(x, y + 18, x, y + 33, MUTED, 1.5, 6);
-          if (i === inj) s += T(156, y + 5, '← enjeksiyon', 'f29-s', '', ` style="fill:${termo ? 'var(--c-basic)' : 'var(--ok)'}"`);
+          if (i === inj) s += T(156, y + 5, '← injection', 'f29-s', '', ` style="fill:${termo ? 'var(--c-basic)' : 'var(--ok)'}"`);
           if (i === olc) s += T(156, y + (inj === olc ? 22 : 5), '← measurement', 'f29-s', '', ' style="fill:var(--ink)"');
         });
       } else {
@@ -986,7 +986,7 @@
           const [x, y] = L.nod[i];
           s += Rc(x - 56, y - 17, 112, 34, `fill:var(--paper);stroke:${i === inj ? (termo ? 'var(--c-basic)' : 'var(--ok)') : i === olc ? INK : LINE};stroke-width:${i === inj || i === olc ? 2.5 : 1.5}`, ' rx="8"') + T(x, y + 5, a, 'f29-t', 'middle', ' style="font-size:13px"');
           if (i < 2) s += ok(x + 56, y, x + 62, y, MUTED, 1.5, 5); if (i === 2) s += ok(x + 44, y + 17, x + 44, y + 69, MUTED, 1.5, 6); if (i > 2 && i < 5) s += ok(x - 56, y, x - 62, y, MUTED, 1.5, 5);
-          if (i === inj) s += T(x, y + 33, '↑ enjeksiyon', 'f29-s', 'middle', ` style="fill:${termo ? 'var(--c-basic)' : 'var(--ok)'}"`);
+          if (i === inj) s += T(x, y + 33, '↑ injection', 'f29-s', 'middle', ` style="fill:${termo ? 'var(--c-basic)' : 'var(--ok)'}"`);
           if (i === olc) s += T(x, y + (i === inj ? 50 : 33), '↑ measurement', 'f29-s', 'middle', ' style="fill:var(--ink)"');
         });
       }
@@ -1122,7 +1122,7 @@
       let s = T(gx0, gy - 10, 'SVV (stroke volume variation)', 'f29-t');
       s += Rc(X(0), gy, X(10) - X(0), 18, 'fill:var(--muted);opacity:.25') + Rc(X(10), gy, X(15) - X(10), 18, 'fill:var(--chip)') + Rc(X(15), gy, X(30) - X(15), 18, 'fill:var(--ok-soft);stroke:var(--ok)');
       [0, 10, 15, 30].forEach((v) => { s += T(X(v), gy + 32, `%${v}`, 'f29-ax', 'middle'); });
-      s += T(X(5), gy + 50, 'response unlikely', 'f29-s', 'middle') + T(X(12.5), gy + 50, 'ara', 'f29-s', 'middle') + T(X(22.5), gy + 50, 'CO ↑ likely with fluid', 'f29-s', 'middle', ' style="fill:var(--ok)"');
+      s += T(X(5), gy + 50, 'response unlikely', 'f29-s', 'middle') + T(X(12.5), gy + 50, 'intermediate', 'f29-s', 'middle') + T(X(22.5), gy + 50, 'CO ↑ likely with fluid', 'f29-s', 'middle', ' style="fill:var(--ok)"');
       s += `<path d="M${r1(X(m.svv))},${gy + 20} l-7,-12 l14,0Z" style="fill:${INK}"/>` + Ln(X(m.svv), gy - 4, X(m.svv), gy + 20, `stroke:${INK};stroke-width:2.5`);
       return s;
     };
@@ -1242,11 +1242,11 @@
           const [q1, q2] = P(120, 330); s += T(q1 - 16, q2, '%70 →', 'f29-tb f29-hale', 'end', ' style="fill:var(--crit)"') + T(q1 - 16, q2 + 16, 'descending aorta', 'f29-s', 'end');
           const [a1, a2] = P(120, 238); s += T(a1 - 18, a2 - 14, 'θ = 45°', 'f29-tb f29-hale', 'end');
           const [p1, p2] = P(168, 300); s += T(p1 + 6, p2, 'prob', 'f29-s f29-hale') + T(p1 + 6, p2 + 16, '(oesophagus)', 'f29-s f29-hale');
-          const [k1, k2] = P(222, 236); s += T(k1 + 32, k2 + 4, 'kalp', 'f29-s');
+          const [k1, k2] = P(222, 236); s += T(k1 + 32, k2 + 4, 'heart', 'f29-s');
           s += T(10, 270, `cross-sectional area ${fmt(ALAN, 1)} cm²`, 'f29-n');
         } else {
           s += lb(196, 40, '30% of SV') + lb(196, 56, '→ upper body') + lb(112, 330, '%70', 'end', ' style="fill:var(--crit);font-weight:750"') + lb(112, 312, 'descending aorta', 'end');
-          s += lb(100, 214, 'θ = 45°', 'end', ' style="font-weight:750;fill:var(--ink)"') + lb(176, 300, 'probe (oesophagus)') + lb(222, 240, 'kalp', 'middle');
+          s += lb(100, 214, 'θ = 45°', 'end', ' style="font-weight:750;fill:var(--ink)"') + lb(176, 300, 'probe (oesophagus)') + lb(222, 240, 'heart', 'middle');
           s += lb(163, 12, 'oesophagus', 'middle');
           s += T(20, 392, `cross-sectional area ${fmt(ALAN, 1)} cm² (nomogram; M-mode in newer devices)`, 'f29-s');
         }
@@ -1294,8 +1294,8 @@
         a += `<path class="f29-lv" d="" style="fill:none;stroke:${INK};stroke-width:1.5;stroke-dasharray:4 3"/>`;
         a += Ln(cx, ly + 50, cx, ly + 262, `stroke:${INK};stroke-width:1.2;stroke-dasharray:5 4`) + T(cx + 6, ly + 170, 'L', 'f29-tb');
         a += ok(cx - 76, ly + 40, cx + 76, ly + 40, INK, 1.4, 6) + ok(cx + 76, ly + 40, cx - 76, ly + 40, INK, 1.4, 6) + T(cx, ly + 32, 'D', 'f29-tb', 'middle');
-        a += T(lx + 4, ly + 120, 'diyastol', 'f29-t', '', ' style="fill:var(--c-basic)"') + T(lx + 4, ly + 137, 'EDV 120 mL', 'f29-n', '', ' style="fill:var(--c-basic)"');
-        a += T(lx + 4, ly + 172, 'sistol', 'f29-t', '', ' style="fill:var(--accent-ink)"') + T(lx + 4, ly + 189, 'ESV 50 mL', 'f29-n', '', ' style="fill:var(--accent-ink)"');
+        a += T(lx + 4, ly + 120, 'diastole', 'f29-t', '', ' style="fill:var(--c-basic)"') + T(lx + 4, ly + 137, 'EDV 120 mL', 'f29-n', '', ' style="fill:var(--c-basic)"');
+        a += T(lx + 4, ly + 172, 'systole', 'f29-t', '', ' style="fill:var(--accent-ink)"') + T(lx + 4, ly + 189, 'ESV 50 mL', 'f29-n', '', ' style="fill:var(--accent-ink)"');
         a += T(cx, ly + 282, 'conical left ventricle (long axis)', 'f29-s', 'middle');
         s += `<g style="${on('hac')}">${a}</g>`;
         const [rx, ry] = L.r;
@@ -1305,7 +1305,7 @@
         const pts = [], ar = [];
         for (let t = 0; t <= 1.0001; t += 0.01) { const u = (t - 0.05) % 0.5; pts.push([X(t), Y(t < 0.05 ? 0 : v(u))]); if (t >= 0.05 && t <= 0.39) ar.push([X(t), Y(v(t - 0.05))]); }
         b += `<path d="${yolD(ar)} Z" style="fill:var(--c-basic);opacity:.3"/><path d="${yolD(pts)}" style="fill:none;stroke:var(--c-basic);stroke-width:2.2"/>` + Ln(wx0, wb, wx1, wb, `stroke:${MUTED}`);
-        b += T(X(0.2), Y(0.35), 'VTI', 'f29-tb f29-hale', 'middle') + T(wx0, wt - 6, 'LVOT Doppler velocity', 'f29-s') + T(wx1, wb + 18, 'zaman', 'f29-ax', 'end');
+        b += T(X(0.2), Y(0.35), 'VTI', 'f29-tb f29-hale', 'middle') + T(wx0, wt - 6, 'LVOT Doppler velocity', 'f29-s') + T(wx1, wb + 18, 'time', 'f29-ax', 'end');
         s += `<g style="${on('lvot')}">${b}</g>`;
         fig.innerHTML = svgAc(L.W, L.H, s, 'TOE: volumes of the conical left ventricle and LVOT Doppler');
         oku.innerHTML = S.yol === 'hac' ? 'EDV 120 mL − ESV 50 mL = SV 70 mL × HR 75 = CO 5.25 L/min' : 'LVOT flow = velocity–time integral (VTI) × measured cross-sectional area → SV; SV × HR = CO';

@@ -5,7 +5,7 @@
   const nokta = (x, y, ad, metin) => ({ x, y, ad, metin });
   const boyut = { vb: [360, 232], vbDar: [360, 232], hareket: true };
   const tr = v => v.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
-  const ajanlar = { Sevofluran: [21, 58.6], Halotan: [32, 50.2], İzofluran: [33, 48.5], Desfluran: [88.5, 22.8] };
+  const ajanlar = { 'Sevofluran': [21, 58.6], 'Halotan': [32, 50.2], 'İzofluran': [33, 48.5], 'Desfluran': [88.5, 22.8] };
   const oran = { id: 'oran', ad: 'Hazne akımı / baypas akımı', min: 0, max: 2, adim: 0.1, deger: 0.2 };
   const etiket = (S, x, y, ad) => S.t(x, y, ad, { a: 'middle', c: 'k b' });
   function bicim(S, d, dolgu = 'none', kenar = 'muted', w = 2) {

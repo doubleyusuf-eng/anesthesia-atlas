@@ -45,7 +45,7 @@
       s+=S.kutu(px,py,S.dar?320:280,175,{dolgu:'basic-soft'})+S.t(px+(S.dar?160:140),py+27,'Plasma · IgM',{a:'middle',c:'b'});
       const ab=p.g==='O'?['anti-A','anti-B']:p.g==='AB'?[]:[p.g==='A'?'anti-B':'anti-A'];
       ab.forEach((a,i)=>{const x=px+(S.dar?160:140)+(ab.length===2?(i?65:-65):0);s+=D73_IGM(S,x,py+80)+S.t(x,py+133,a,{a:'middle'});});
-      if(!ab.length) s+=S.t(px+(S.dar?160:140),py+90,['anti-A ve','anti-B yok'],{a:'middle'});
+      if(!ab.length) s+=S.t(px+(S.dar?160:140),py+90,['anti-A ve','no anti-B'],{a:'middle'});
       const fy=S.dar?530:325;
       s+=S.t(S.w/2,fy,'Frequency in the UK population',{a:'middle',c:'b'});
       D73_GRUP.forEach((g,i)=>{const x=25+i*(S.w-50)/4,w=(S.w-50)/4-10,n=[44,42,10,4][i];s+=S.kutu(x,fy+18,w,65,{renk:p.g===g?'accent':'line',dolgu:p.g===g?'accent-soft':'paper'})+S.kutu(x+6,fy+53,(w-12)*n/44,20,{dolgu:'accent',renk:'accent',r:2})+S.t(x+w/2,fy+41,g+' %'+n,{a:'middle',c:'k b'});});
@@ -96,7 +96,7 @@
         s+=S.t(tx,ty+105,['Recipient serum +','donor red cells'],{a:'middle',c:'k'});
         s+=S.t(ax,ay-45,'Recipient '+D73_SEKIZ[p.a],{a:'middle',c:'b'})+S.t(ax,ay-20,'Plasma antibodies',{a:'middle',c:'k'});
         u.ab.forEach((v,i)=>{s+=D73_Y(S,ax-55+i*52,ay+10,9)+S.t(ax-55+i*52,ay+42,v,{a:'middle',c:'k'});});
-        if(!u.ab.length)s+=S.t(ax,ay+20,'anti-A/B/D yok',{a:'middle',c:'k'});
+        if(!u.ab.length)s+=S.t(ax,ay+20,'no anti-A/B/D',{a:'middle',c:'k'});
         if(u.a===7)s+=S.t(ax,ay+80,'Universal recipient',{a:'middle',c:'k',renk:'ok'});
         const status=u.abo?['ABO: agglutination → complement','Immediate intravascular haemolysis']:u.rh?['Anti-D: extravascular haemolysis','Usually milder']:u.duyar?['No agglutination in this model','Risk of sensitisation']:['No agglutination','Compatible for ABO / RhD'];
         return s+S.t(S.w/2,S.dar?690:345,status,{a:'middle',c:'b',renk:u.abo?'crit':u.rh||u.duyar?'warn':'ok'});
@@ -105,7 +105,7 @@
         if(p.d==='O−'&&p.a===3&&!p.anti)return '<b>O RhD negative → A RhD positive.</b> The donor red cell carries only the H antigen; the recipient\'s anti-B finds no target to bind: compatible. Change the donor and the recipient. [[K1 s. 351–352]]';
         if(u.abo)return head+'The recipient\'s antibodies bind to the donor red cells; complement is activated and immediate intravascular haemolysis develops: urticaria, chest pain, dyspnoea, shock, haemoglobinuria and DIC. [[K1 s. 351]]';
         if(u.rh)return head+'The anti-D antibody of a sensitised recipient binds to the donor red cells: usually milder extravascular haemolysis. [[K1 s. 351]]';
-        return head+'Recipient antibodies ('+(u.ab.join(', ')||'anti-A/B/D yok')+') find no target. A full crossmatch is needed for minor groups. '+(u.duyar?'Anti-D is not yet present; giving D+ blood may trigger anti-D formation. ':'')+'[[K1 s. 351–352]]';}
+        return head+'Recipient antibodies ('+(u.ab.join(', ')||'no anti-A/B/D')+') find no target. A full crossmatch is needed for minor groups. '+(u.duyar?'Anti-D is not yet present; giving D+ blood may trigger anti-D formation. ':'')+'[[K1 s. 351–352]]';}
     });
     // Kit sayısal aralık kullanır; erişilebilir çıktı alıcının gerçek grup adını gösterir.
     const guncelle=()=>{const input=el.querySelector('[data-k="a"]'),out=el.querySelector('[data-o="a"]');out.textContent=D73_SEKIZ[+input.value];input.setAttribute('aria-valuetext',out.textContent);};
@@ -116,7 +116,7 @@
     secenek:D73_SEC('e','Shown',[{d:'k',ad:'K⁺ in the bag'},{d:'d',ad:'2,3-DPG and ATP'}]),param:[{id:'gun',ad:'Storage day',min:0,max:42,adim:1,deger:28,birim:'days'}],
     ciz:(S,t,p)=>{
       const X=x=>55+x/42*(S.w-78),Y=y=>330-y/(p.e==='k'?50:100)*240;
-      let s=S.t(55,20,p.e==='k'?'K⁺ (mmol/L)':['Percentage of baseline','(nitel)'],{c:'b'})+S.t(55,54,'4 °C · shelf life 42 days',{c:'k'});
+      let s=S.t(55,20,p.e==='k'?'K⁺ (mmol/L)':['Percentage of baseline','(qualitative)'],{c:'b'})+S.t(55,54,'4 °C · shelf life 42 days',{c:'k'});
       [0,14,28,42].forEach(x=>{s+=S.cizgi([[X(x),90],[X(x),330]],{renk:'line',w:1})+S.t(X(x),353,x,{a:'middle',c:'k'});});
       (p.e==='k'?[0,10,20,30,40,50]:[0,25,50,75,100]).forEach(y=>{s+=S.cizgi([[55,Y(y)],[S.w-23,Y(y)]],{renk:'line',w:1})+S.t(45,Y(y)+5,y,{a:'end',c:'k'});});
       s+=S.cizgi([[55,90],[55,330],[S.w-23,330]])+S.t(S.w/2,380,'Storage day',{a:'middle',c:'k'});
@@ -162,7 +162,7 @@
   const D73_SAL_AD=['Collection','Centrifugation','Washing','Leucocyte depletion filter','Reinfusion'];
   const D73_SAL_METIN=['Blood spilled into the surgical field is aspirated and collected in a reservoir. Press the forward button.','The red cells are separated from the plasma; clotting factors are lost, and dilutional coagulopathy may develop.','The red cells are washed and resuspended in normal saline. Reinfusion of large volumes may cause electrolyte disturbances.','Markedly reduces the risk of returning amniotic fluid or tumour cells missed by washing; considered safe in obstetrics with this filter.','The patient\'s own red cells are returned: the need for allogeneic transfusion and its risks are reduced.'];
   D73_VIZ.f73_salvage=el=>SEKIL.adim(el,{baslik:'Cell salvage cycle',vb:[640,510],vbDar:[360,850],hareket:true,adimlar:D73_SAL_AD.map((ad,i)=>({ad,metin:D73_SAL_METIN[i]+(i===0||i===4?' [[K1 s. 353–354]]':' [[K1 s. 354]]'),ciz:(S,t)=>{
-    const labels=[['Surgical','alan'],['Collection','haznesi'],['Centrifugation'],['Washing','bag'],['Leucocyte','filtresi'],['Hasta','vein']],pts=labels.map((_,j)=>S.dar?[180,35+j*75]:[55+j*106,60]);let s='';
+    const labels=[['Surgical','alan'],['Collection','reservoir'],['Centrifugation'],['Washing','bag'],['Leucocyte','filter'],['Patient','vein']],pts=labels.map((_,j)=>S.dar?[180,35+j*75]:[55+j*106,60]);let s='';
     pts.forEach((q,j)=>{if(j){const prev=pts[j-1],path=S.dar?[[prev[0],prev[1]+25],[q[0],q[1]-25]]:[[prev[0]+45,prev[1]],[q[0]-45,q[1]]];s+=S.ok(path,{renk:j===i+1?'accent':'line'});if(j===i+1)s+=S.akis(path,t,{renk:'crit',n:2});}s+=S.kutu(q[0]-(S.dar?95:45),q[1]-25,S.dar?190:90,50,{yazi:labels[j],renk:j===i+1?'accent':'line',dolgu:j===i+1?'accent-soft':'paper',soluk:j<i+1,yc:'k b'});});
     s+=S.ok(S.dar?[[275,410],[320,410],[320,35],[275,35]]:[[585,90],[585,130],[55,130],[55,90]],{renk:'ok',kesik:true});
     const y=S.dar?535:240,cx=S.w/2;
@@ -174,14 +174,14 @@
     return s;
   }}))});
   D73_VIZ.f73_masif=el=>SEKIL.sahne(el,{baslik:'Five additional problems of massive transfusion: qualitative model',vb:[640,740],vbDar:[360,1030],
-    param:[{id:'v',ad:'Volume given',min:0,max:2,adim:.25,deger:1,birim:'× circulating volume'},...[[ 'isit','Blood/fluid and active patient warming'],['ca','CaCl₂ (10 mL of 10%)'],['ffp','Pre-emptive FFP/cryo/platelets']].map(a=>({id:a[0],ad:a[1]+' (0: yok, 1: var)',min:0,max:1,adim:1,deger:0}))],
+    param:[{id:'v',ad:'Volume given',min:0,max:2,adim:.25,deger:1,birim:'× circulating volume'},...[[ 'isit','Blood/fluid and active patient warming'],['ca','CaCl₂ (10 mL of 10%)'],['ffp','Pre-emptive FFP/cryo/platelets']].map(a=>({id:a[0],ad:a[1]+' (0: absent, 1: present)',min:0,max:1,adim:1,deger:0}))],
     ciz:(S,t,p)=>{
       const isi=.3*p.v*(p.isit?.25:1),ca=.35*p.v*(p.ca?.2:1),f=.4*p.v*(p.ffp?.3:1),ph=.2*p.v,k=p.v*.25+(p.v>0&&(isi>.25||ph>.25)?.15:0);
       let s=S.t(S.w/2,25,['Massive transfusion: >1 blood volume in 24 hours','or more than ½ blood volume in 4 hours'],{a:'middle',c:'k'});
       const n=Math.ceil(p.v*2);for(let j=0;j<n;j++)s+=S.kutu(25+j*50,65,40,50,{dolgu:p.isit?'ok-soft':'basic-soft',yazi:p.isit?'Warm':'4 °C',yc:'k'});
       if(n)s+=S.ok([[25+n*50,90],[S.w-40,90]],{renk:'crit'});
-      s+=S.t(S.w-35,135,'Hasta',{a:'end',c:'k'});
-      const rows=[['Core temperature ↓',1-isi,['Heat loss by conduction','Coagulopathy, arrhythmia; curve shifts left']],['Factors / platelets ↓',1-f,['Red cells + crystalloid dilute','Dilutional coagulopathy']],['Ionised Ca²⁺ ↓',1-ca,['Citrate binds Ca²⁺','More in FFP and platelets']],['K⁺ ↑',k,['Return into cells','asidoz / hipotermide aksar']],['pH ↓',1-ph,['Unit pH ≈ 6.8 · lactate','The liver clears the additional lactate']]];
+      s+=S.t(S.w-35,135,'Patient',{a:'end',c:'k'});
+      const rows=[['Core temperature ↓',1-isi,['Heat loss by conduction','Coagulopathy, arrhythmia; curve shifts left']],['Factors / platelets ↓',1-f,['Red cells + crystalloid dilute','Dilutional coagulopathy']],['Ionised Ca²⁺ ↓',1-ca,['Citrate binds Ca²⁺','More in FFP and platelets']],['K⁺ ↑',k,['Return into cells','fails in acidosis / hypothermia']],['pH ↓',1-ph,['Unit pH ≈ 6.8 · lactate','The liver clears the additional lactate']]];
       rows.forEach((r,j)=>{const x=S.dar?20:20+(j%2)*310,y=165+(S.dar?j:Math.floor(j/2))*150,w=S.dar?320:290;s+=S.kutu(x,y,w,135,{dolgu:'paper'})+S.t(x+12,y+26,r[0],{c:'b'})+S.kutu(x+12,y+42,w-24,20,{dolgu:'line',renk:'line',r:3})+S.kutu(x+12,y+42,Math.max(0,(w-24)*S.clamp(r[1],0,1)),20,{dolgu:j===3?'warn':'basic',renk:j===3?'warn':'basic',r:3})+S.t(x+12,y+88,r[2],{c:'k'});});
       const y=S.dar?945:645;s+=S.t(S.w/2,y,ca>.25?['Hypocalcaemia: hypotension, bradycardia','Flat ST segment · prolonged QT interval']:['Bars are qualitative; not a numerical measurement','Measures reduce the risk'],{a:'middle',c:'k',renk:ca>.25?'warn':'muted'});
       if(ca>.25)s+=S.cizgi([ [S.w/2-90,y+55],[S.w/2-60,y+55],[S.w/2-55,y+43],[S.w/2-50,y+65],[S.w/2-45,y+55],[S.w/2+20,y+55],[S.w/2+35,y+48],[S.w/2+50,y+55],[S.w/2+90,y+55]],{renk:'warn'});

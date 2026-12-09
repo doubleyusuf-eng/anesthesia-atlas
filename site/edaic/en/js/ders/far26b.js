@@ -48,7 +48,7 @@
   });
 
   const hiper = {
-    Karbimazol:'Methimazole inhibits peroxidase. Because stored hormone remains available, reaching euthyroidism takes weeks. [[K3 s. 406]]',
+    Carbimazole:'Methimazole inhibits peroxidase. Because stored hormone remains available, reaching euthyroidism takes weeks. [[K3 s. 406]]',
     PTU:'Tyrosine iodination is blocked. Peripheral T₄ → T₃ conversion is also partly suppressed. [[K3 s. 407]]',
     'Propranolol':'Peripheral T₄ → T₃ conversion is suppressed. β-blockade also reduces the sympathetic effects of thyrotoxic crisis. [[K3 s. 407]]',
     'High-dose iodide':'Iodide binding and thyroglobulin proteolysis are suppressed. The effect of TSH and the vascularity of the gland are reduced. [[K3 s. 407]]'
@@ -138,7 +138,7 @@
             s+=S.ok([ [m+(k?82:-82),64],[x,64],[x,153] ],{renk,w:k===i?3:1.5})
               +S.t(x+9,129,k?'No':'Yes',{renk,c:'b'})
               +S.kutu(x-(S.dar?76:98),159,S.dar?152:196,58,{dolgu:k===i?'clin-soft':'paper',renk,
-                yazi:k?'Oestrogen alone':['Oestrogen','+ progesteron']});
+                yazi:k?'Oestrogen alone':['Oestrogen','+ progesterone']});
           }
           return s;
         }

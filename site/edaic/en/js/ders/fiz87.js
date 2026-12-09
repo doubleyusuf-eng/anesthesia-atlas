@@ -66,7 +66,7 @@
   VIZ.f87_dolasim = el => karsilastir(el,'Cause and effect by vascular bed','Vascular bed',{
     sistem:{ad:'Systemic', renk:'basic', yol:['Preload ↓','Stroke volume ↓',['With tachycardia','cardiac output is maintained']],
       metin:window.REF(D87_OKUMA.dolasim.sistem)},
-    akciger:{ad:'Pulmonary', renk:'clin', yol:[['Generalised hypoxic','vazokonstriksiyon'],['Pulmonary vascular resistance','%50–300 artar'],['Pulmonary','hipertansiyon']],
+    akciger:{ad:'Pulmonary', renk:'clin', yol:[['Generalised hypoxic','vasoconstriction'],['Pulmonary vascular resistance','increases 50–300%'],['Pulmonary','hypertension']],
       metin:window.REF(D87_OKUMA.dolasim.akciger)}
   });
 
@@ -100,19 +100,19 @@
   });
 
   VIZ.f87_hastalik = el => karsilastir(el,'Clinical course of acute altitude syndromes','Syndrome',{
-    ams:{ad:'AMS',renk:'basic',yol:['Headache',['Accompanying','belirtiler'],['At the same altitude','symptoms usually improve']],
+    ams:{ad:'AMS',renk:'basic',yol:['Headache',['Accompanying','symptoms'],['At the same altitude','symptoms usually improve']],
       metin:window.REF(D87_OKUMA.hastalik.ams)},
     hace:{ad:'HACE',renk:'warn',yol:['Headache',['Ataxia or','cognitive impairment'],['May progress to','seizures or coma']],
       metin:window.REF(D87_OKUMA.hastalik.hace)},
-    hape:{ad:'HAPE',renk:'clin',yol:[['Fluid in the alveolus','birikimi'],['Exertional dyspnoea','and dry cough'],['Haemoptysis','and orthopnoea']],
+    hape:{ad:'HAPE',renk:'clin',yol:[['Fluid in the alveolus','accumulation'],['Exertional dyspnoea','and dry cough'],['Haemoptysis','and orthopnoea']],
       metin:window.REF(D87_OKUMA.hastalik.hape)}
   });
 
   VIZ.f87_vapor = el => SEKIL.sahne(el,{
     baslik:'Percentage setting and clinical effect',vb:[640,118],vbDar:[360,250],secenek:yer,
     ciz:(S,t,p)=>zincir(S,p.yer === 'deniz'
-      ? [['Isoflurane','ayar %1'],['Delivered percentage','equal to setting'],['Alveolar partial pressure','at reference level']]
-      : [['Isoflurane','ayar %1'],['Delivered percentage','higher than setting'],['Alveolar partial pressure','at the same level']], 'accent'),
+      ? [['Isoflurane','set point 1%'],['Delivered percentage','equal to setting'],['Alveolar partial pressure','at reference level']]
+      : [['Isoflurane','set point 1%'],['Delivered percentage','higher than setting'],['Alveolar partial pressure','at the same level']], 'accent'),
     metin:p=>p.yer === 'deniz'
       ? window.REF(D87_OKUMA.vapor.deniz)
       : window.REF(D87_OKUMA.vapor.irtifa)

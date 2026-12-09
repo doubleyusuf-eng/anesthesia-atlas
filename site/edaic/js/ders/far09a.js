@@ -24,7 +24,7 @@
   const gozlemler = {
     Korelasyon: 'İki logaritmik eksende yağ:gaz katsayısı arttıkça MAC düşer. [[K3 s. 106]]',
     Sıcaklık: 'Sıcaklığın 1 °C artması ve volatil ajan benzer kalınlaşma yapar. Sıcaklık artınca anestezik etki zayıflar. [[K3 s. 106]]',
-    İzomerler: 'R ve S-etomidat lipitte eşit çözünür. Yalnız R izomeri anesteziktir. [[K3 s. 105]]',
+    'İzomerler': 'R ve S-etomidat lipitte eşit çözünür. Yalnız R izomeri anesteziktir. [[K3 s. 105]]',
   };
 
   function korelasyon(S) {

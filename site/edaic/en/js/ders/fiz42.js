@@ -70,7 +70,7 @@
     };
     const GOS = {
       din: [['SVR', -1, 30, ['capillary bed', 'dilates']], ['DBP', -1, 22, ['SVR falls']], ['HR', 1, 34, ['falling DBP →', 'baroreceptors']]],
-      sta: [['SVR', 1, 30, ['kapillerler', 'compressed']], ['DBP', 1, 26, ['SVR rises']], ['HR', 1, 16, ['sympathetic activity', '(smaller rise)']]],
+      sta: [['SVR', 1, 30, ['capillaries', 'compressed']], ['DBP', 1, 26, ['SVR rises']], ['HR', 1, 16, ['sympathetic activity', '(smaller rise)']]],
     };
     let mod = 'din', dar = false, t = 0, R = null;
     el.innerHTML = `<div class="f42-ust">${segHtml('Type of contraction', 'm', [['din', 'Dynamic (isotonic)'], ['sta', 'Static (isometric)']], 'din')}</div><div class="f42-sahne f42-gen-m"></div>`;
@@ -100,7 +100,7 @@
       const my = A[1] + (g.B[1] - A[1]) * 0.5;
       s += st ? T(140, my - h - 34, 'external pressure', 'f42-t f42-warn-t', 'middle') + T(140, 238, 'capillaries compressed → anaerobic', 'f42-ts f42-warn-t', 'middle')
         : T(140, my - h - 12, 'O₂ → aerobic', 'f42-t f42-ok-t', 'middle') + T(140, 238, 'capillary bed wide', 'f42-ts f42-ok-t', 'middle');
-      s += T(J[0], J[1] + 26, 'eklem', 'f42-ts', 'middle') + '</g>';
+      s += T(J[0], J[1] + 26, 'joint', 'f42-ts', 'middle') + '</g>';
       /* göstergeler */
       GOS[mod].forEach(([ad, dir, boy, ger], i) => {
         const x = dar ? 16 : 352, y = dar ? 230 + i * 60 : 22 + i * 84;
@@ -250,7 +250,7 @@
     let v = v0, dar = false, R = null, sonCap = -1;
     const isaret = (t, l) => `<span style="left:${(100 * Math.log(t / 0.5)) / Math.log(TMAX)}%">${l}</span>`;
     el.innerHTML = `<div class="f42-kont f42-kont-row">${rngHtml('Exercise duration', 'Exercise duration', 0, 1000, v0, 1)}<button type="button" class="btn ghost" data-a="oyn"${RM ? ' disabled title="Reduced motion is on"' : ''}>Play</button></div>
-      <div class="f42-isaret" aria-hidden="true">${isaret(1.4, '1–2 s')}${isaret(7, '≈ 7 s')}${isaret(180, 'dakikalar')}${isaret(5400, 'saatler')}</div>
+      <div class="f42-isaret" aria-hidden="true">${isaret(1.4, '1–2 s')}${isaret(7, '≈ 7 s')}${isaret(180, 'minutes')}${isaret(5400, 'hours')}</div>
       <div class="f42-oku" aria-live="off"></div><div class="f42-sahne f42-gen-m"></div><div class="legend f42-lej"></div>`;
     const sahne = el.querySelector('.f42-sahne'), inp = el.querySelector('input'), out = el.querySelector('[data-o]'), okuEl = el.querySelector('.f42-oku'), lej = el.querySelector('.f42-lej'), oyn = el.querySelector('[data-a="oyn"]');
     const zYaz = (t) => (t < 60 ? fmt(t, t < 10 ? 1 : 0) + ' s' : t < 3600 ? fmt(t / 60, t < 600 ? 1 : 0) + ' dk' : fmt(t / 3600, 1) + ' sa');
@@ -276,7 +276,7 @@
       s += `<line class="f42-imlec" x1="0" y1="${G.y0 - 4}" x2="0" y2="${G.y1}"/>`;
       /* glikojen göstergesi */
       if (dar) s += T(G.x0, 276, 'Muscle + liver glycogen', 'f42-ts f42-ink') + `<rect class="f42-bar-z f42-gk-c" x="${G.x0}" y="284" width="${G.x1 - G.x0}" height="12" rx="6"/><rect class="f42-bar-ok f42-gk" x="${G.x0}" y="284" width="0" height="12" rx="6"/>` + T(G.x1, 276, '', 'f42-t f42-crit-t f42-duvar', 'end');
-      else s += T(515, 18, 'Glycogen', 'f42-ts f42-ink', 'middle') + `<rect class="f42-bar-z f42-gk-c" x="500" y="${G.y0}" width="30" height="${G.y1 - G.y0}" rx="8"/><rect class="f42-bar-ok f42-gk" x="500" y="${G.y1}" width="30" height="0" rx="8"/>` + T(515, G.y1 + 16, 'kas + KC', 'f42-tk', 'middle') + T(515, G.y1 + 34, '', 'f42-t f42-crit-t f42-duvar', 'middle');
+      else s += T(515, 18, 'Glycogen', 'f42-ts f42-ink', 'middle') + `<rect class="f42-bar-z f42-gk-c" x="500" y="${G.y0}" width="30" height="${G.y1 - G.y0}" rx="8"/><rect class="f42-bar-ok f42-gk" x="500" y="${G.y1}" width="30" height="0" rx="8"/>` + T(515, G.y1 + 16, 'muscle + liver', 'f42-tk', 'middle') + T(515, G.y1 + 34, '', 'f42-t f42-crit-t f42-duvar', 'middle');
       sahne.innerHTML = s + '</svg>';
       const svg = sahne.querySelector('svg');
       R = { g, G, U, im: svg.querySelector('.f42-imlec'), gk: svg.querySelector('.f42-gk'), gkc: svg.querySelector('.f42-gk-c'), duv: svg.querySelector('.f42-duvar'), al: [...svg.querySelectorAll('.f42-alan')] };
@@ -333,12 +333,12 @@
       /* kas lifi (yerel çerçeve 310 × 230) */
       const ox = dar ? 22 : 238, oy = dar ? 150 : 24;
       s += `<g transform="translate(${ox} ${oy})">`;
-      s += `<rect class="f42-inter" x="200" y="0" width="114" height="160" rx="10"/>` + T(257, 152, 'interstisyum', 'f42-tk', 'middle');
-      s += `<rect class="f42-kap-v" x="270" y="8" width="30" height="128" rx="14"/>` + T(285, 22, 'kap.', 'f42-tk', 'middle');
+      s += `<rect class="f42-inter" x="200" y="0" width="114" height="160" rx="10"/>` + T(257, 152, 'interstitium', 'f42-tk', 'middle');
+      s += `<rect class="f42-kap-v" x="270" y="8" width="30" height="128" rx="14"/>` + T(285, 22, 'cap.', 'f42-tk', 'middle');
       s += `<rect class="f42-lif-k" x="0" y="0" width="210" height="160" rx="16"/>` + T(12, 18, 'Muscle fibre', 'f42-t f42-gb');
       s += `<path class="f42-sr" d="M20 38 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>` + T(184, 42, 'SR', 'f42-ts f42-basic-t');
-      s += `<ellipse class="f42-mito2" cx="62" cy="112" rx="30" ry="14"/><path class="f42-mito-ic" d="M38 112 q6 -8 12 0 t12 0 t12 0 t12 0"/>` + T(62, 140, 'mitokondri', 'f42-tk', 'middle');
-      s += `<g class="f42-glik">${Array.from({ length: 14 }, (_, i) => `<circle class="f42-gli" cx="${126 + (i % 5) * 12 + (Math.floor(i / 5) % 2) * 6}" cy="${96 + Math.floor(i / 5) * 12}" r="3.6"/>`).join('')}</g>` + T(150, 140, 'glikojen', 'f42-tk', 'middle');
+      s += `<ellipse class="f42-mito2" cx="62" cy="112" rx="30" ry="14"/><path class="f42-mito-ic" d="M38 112 q6 -8 12 0 t12 0 t12 0 t12 0"/>` + T(62, 140, 'mitochondrion', 'f42-tk', 'middle');
+      s += `<g class="f42-glik">${Array.from({ length: 14 }, (_, i) => `<circle class="f42-gli" cx="${126 + (i % 5) * 12 + (Math.floor(i / 5) % 2) * 6}" cy="${96 + Math.floor(i / 5) * 12}" r="3.6"/>`).join('')}</g>` + T(150, 140, 'glycogen', 'f42-tk', 'middle');
       s += `<rect class="f42-katp" x="203" y="62" width="14" height="${sec === 0 ? 30 : 30}" rx="3"/><rect class="f42-katp-g${sec === 0 ? ' acik' : ''}" x="207.5" y="62" width="5" height="30"/>` + T(210, 56, 'K_ATP', 'f42-tk', 'middle');
       /* Ca²⁺ dönüş okları */
       [70, 110, 150].forEach((x) => { s += ok(x, 76, x, 50, 'f42-ok-basic' + (sec === 0 ? ' f42-ince' : ''), sec === 0 ? 1 : 2.4, 6) + `<circle class="f42-ca" cx="${x - 8}" cy="${82}" r="3"/>`; });
@@ -401,7 +401,7 @@
       const cx = x + w / 2;
       let s = `<g class="f42-kart" data-i="${i}"><rect class="f42-kart-z" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`;
       const ty = y + 18, iy = y + 42, l1 = y + h - 26, l2 = y + h - 11;
-      if (i === 0) s += T(x + 10, ty, '1 · Veins', 'f42-t f42-gb') + `<path class="f42-tup-v" d="M${x + 14} ${iy - 9} H${cx - 12} C${cx} ${iy - 9} ${cx} ${iy - 4} ${cx + 12} ${iy - 4} H${x + w - 14} V${iy + 4} H${cx + 12} C${cx} ${iy + 4} ${cx} ${iy + 9} ${cx - 12} ${iy + 9} H${x + 14} Z"/>` + T(x + 10, l1, 'venokonstriksiyon', 'f42-ts f42-ink') + T(x + 10, l2, '→ venous return ↑', 'f42-ts f42-ink');
+      if (i === 0) s += T(x + 10, ty, '1 · Veins', 'f42-t f42-gb') + `<path class="f42-tup-v" d="M${x + 14} ${iy - 9} H${cx - 12} C${cx} ${iy - 9} ${cx} ${iy - 4} ${cx + 12} ${iy - 4} H${x + w - 14} V${iy + 4} H${cx + 12} C${cx} ${iy + 4} ${cx} ${iy + 9} ${cx - 12} ${iy + 9} H${x + 14} Z"/>` + T(x + 10, l1, 'venoconstriction', 'f42-ts f42-ink') + T(x + 10, l2, '→ venous return ↑', 'f42-ts f42-ink');
       if (i === 1) {
         s += T(x + 10, ty, '2 · Heart', 'f42-t f42-gb');
         const gx = x + w - 34, gy = iy + 8;
@@ -410,7 +410,7 @@
         s += T(x + 10, l1, 'HR, contractility ↑ · CO ↑', 'f42-ts f42-ink') + T(x + 10, l2, mod === 'sp' ? 'larger rise' : 'smaller rise', 'f42-ts f42-acc-t');
       }
       if (i === 2) s += T(x + 10, ty, '3 · Skeletal muscle', 'f42-t f42-gb') + `<path class="f42-tup-k" d="M${x + 14} ${iy - 4} H${cx - 12} C${cx} ${iy - 4} ${cx} ${iy - 10} ${cx + 12} ${iy - 10} H${x + w - 14} V${iy + 10} H${cx + 12} C${cx} ${iy + 10} ${cx} ${iy + 4} ${cx - 12} ${iy + 4} H${x + 14} Z"/>` + T(x + 10, l1, 'cholinergic vasodilatation', 'f42-ts f42-ink') + T(x + 10, l2, 'a large pressure rise is prevented', 'f42-ts f42-ink');
-      if (i === 3) s += T(x + 10, ty, '4 · Gut and skin', 'f42-t f42-gb') + `<path class="f42-tup-a" d="M${x + 14} ${iy - 9} H${cx - 12} C${cx} ${iy - 9} ${cx} ${iy - 4} ${cx + 12} ${iy - 4} H${x + w - 14} V${iy + 4} H${cx + 12} C${cx} ${iy + 4} ${cx} ${iy + 9} ${cx - 12} ${iy + 9} H${x + 14} Z"/>` + T(x + 10, l1, 'vazokonstriksiyon', 'f42-ts f42-ink') + T(x + 10, l2, '(flow is directed to muscle)', 'f42-ts');
+      if (i === 3) s += T(x + 10, ty, '4 · Gut and skin', 'f42-t f42-gb') + `<path class="f42-tup-a" d="M${x + 14} ${iy - 9} H${cx - 12} C${cx} ${iy - 9} ${cx} ${iy - 4} ${cx + 12} ${iy - 4} H${x + w - 14} V${iy + 4} H${cx + 12} C${cx} ${iy + 4} ${cx} ${iy + 9} ${cx - 12} ${iy + 9} H${x + 14} Z"/>` + T(x + 10, l1, 'vasoconstriction', 'f42-ts f42-ink') + T(x + 10, l2, '(flow is directed to muscle)', 'f42-ts');
       return s + '</g>';
     };
     const ciz = () => {
@@ -559,15 +559,15 @@
         R.co.setAttribute('y', R.cy0 + R.ch - H); R.co.setAttribute('height', H);
         R.cok.setAttribute('y', R.cy0 + R.ch - Hk); R.cok.setAttribute('height', Hk);
         R.coT.textContent = v === 0 ? 'CO 5 L/min' : v === 100 ? 'CO 25 L/min (×5)' : `CO ≈ ${fmt(co)} L/min`;
-        R.coK.textContent = v === 0 ? 'kas %20' : v === 100 ? 'kas %80' : `kas ≈ %${Math.round(kp * 100)}`;
+        R.coK.textContent = v === 0 ? 'muscle 20%' : v === 100 ? 'muscle 80%' : `kas ≈ %${Math.round(kp * 100)}`;
         R.coK2.textContent = v === 0 ? '(1000 mL/dk)' : '';
       }
       const lit = v > 10;
       dort.innerHTML = [
         ['Preload ↑', 'venoconstriction, muscle and respiratory pumps'],
         st ? ['SVR ↑', 'capillary beds occluded', 'w'] : ['Afterload ↓', 'SVR falls (metabolites)'],
-        ['HR ↑', 'parasempatik ↓ sempatik ↑'],
-        ['Contractility ↑', 'sempatik + Bowditch'],
+        ['HR ↑', 'parasympathetic ↓ sympathetic ↑'],
+        ['Contractility ↑', 'sympathetic + Bowditch'],
       ].map(([a, b, w]) => `<li class="${lit ? 'on' : ''} ${w ? 'w' : ''}"><b>${a}</b> · ${b}</li>`).join('');
       okuEl.innerHTML = `<span><i class="f42-i-crit"></i>HR ${v === 0 ? '' : '≈ '}${Math.round(hr(x))}</span>${st ? '' : `<span><i class="f42-i-ok"></i>SV ${v === 0 ? '' : '≈ '}${Math.round(sv(x))} mL</span>`}<span><i class="f42-i-crit"></i>SBP ≈ ${Math.round(F[mod].sbp(x))}</span><span><i class="f42-i-basic"></i>DBP ≈ ${Math.round(F[mod].dbp(x))}</span><span><i class="f42-i-acc"></i>MAP ≈ ${Math.round(map(mod, x))} mmHg</span>`;
       const ci = st && v > 0 ? 4 : v === 0 ? 0 : v <= 33 ? 1 : v <= 67 ? 2 : 3;
@@ -608,10 +608,10 @@
     const ORG = [
       ['Skeletal muscle', 1, 40, 'f42-f-ok', '%20 · 1000 mL/dk', '80% · ≈ 20 L/min'],
       ['Coronary', 1, 26, 'f42-f-crit', '250 mL/dk', '1250 mL/dk (×5)'],
-      ['Skin', 1, 22, 'f42-f-crit', 'istirahat', 'markedly ↑ · heat loss'],
-      ['Splanchnic', -1, 32, 'f42-f-warn', 'istirahat', 'belirgin ↓'],
-      ['Kidney', -1, 16, 'f42-f-warn', 'istirahat', '↓ · stronger autoregulation'],
-      ['Brain', 0, 0, 'f42-f-ok', 'istirahat', 'unchanged'],
+      ['Skin', 1, 22, 'f42-f-crit', 'rest', 'markedly ↑ · heat loss'],
+      ['Splanchnic', -1, 32, 'f42-f-warn', 'rest', 'belirgin ↓'],
+      ['Kidney', -1, 16, 'f42-f-warn', 'rest', '↓ · stronger autoregulation'],
+      ['Brain', 0, 0, 'f42-f-ok', 'rest', 'unchanged'],
     ];
     let mod = 'ist', f = 0, hedef = 0, dar = false, R = null;
     el.innerHTML = `<div class="f42-ust">${segHtml('State', 'a', [['ist', 'Rest'], ['egz', 'Heavy exercise']], 'ist')}</div><div class="f42-sahne f42-gen-m"></div>`;
@@ -640,7 +640,7 @@
       if (dar) { R.co.setAttribute('width', (328 * co) / 25); R.cok.setAttribute('width', (328 * co * kp) / 25); }
       else { const H = (250 * co) / 25, Hk = H * kp; R.co.setAttribute('y', 284 - H); R.co.setAttribute('height', H); R.cok.setAttribute('y', 284 - Hk); R.cok.setAttribute('height', Hk); R.coK.setAttribute('y', 284 - Hk / 2 + 4); }
       R.coT.textContent = f > 0.5 ? 'CO 25 L/min (×5)' : 'CO 5 L/min';
-      R.coK.textContent = f > 0.5 ? 'kas %80' : 'kas %20';
+      R.coK.textContent = f > 0.5 ? 'muscle 80%' : 'muscle 20%';
       R.ok.forEach((g, i) => { const tr = g.getAttribute('transform').replace(/ scale\([^)]*\)/, ''); const k = i < 2 ? 0.35 + 0.65 * e : e; g.setAttribute('transform', tr + ` scale(${Math.max(0.001, k)})`); g.style.opacity = i < 2 || f > 0.02 ? 1 : 0; });
       R.t.forEach((t2, i) => { t2.textContent = f > 0.5 ? ORG[i][5] : ORG[i][4]; t2.setAttribute('class', 'f42-ts f42-org-t ' + (f > 0.5 || i < 2 ? 'f42-ink' : '')); });
     };
@@ -679,7 +679,7 @@
       s += g1.s + `<line class="f42-esik" x1="${g1.X(0.7)}" y1="${A[0]}" x2="${g1.X(0.7)}" y2="${A[1]}"/>` + `<path class="f42-hayal f42-s-basic" d="${yolF(ve, 0, 1, g1.X, g1.Y, 100)}"/><path class="f42-egri f42-s-basic" data-c="ve"/>`;
       s += `<g class="f42-ann" data-u="0.02">${T(g1.X(0.06), g1.Y(24), 'Initial increase', 'f42-ts f42-ink')}</g>`;
       s += `<g class="f42-ann" data-u="0.3">${T(g1.X(0.3), g1.Y(dar ? 46 : 44), 'proportional to CO₂', 'f42-ts f42-ink', 'middle')}</g>`;
-      s += `<g class="f42-ann" data-u="0.68">${T(g1.X(0.68), g1.Y(dar ? 96 : 95), 'Anaerobic threshold', 'f42-ts f42-warn-t', 'end')}${T(g1.X(0.68), g1.Y(dar ? 85 : 86), 'asidoz V̇E\'yi', 'f42-ts f42-ink', 'end')}${T(g1.X(0.68), g1.Y(dar ? 76 : 78), 'increases further', 'f42-ts f42-ink', 'end')}</g>`;
+      s += `<g class="f42-ann" data-u="0.68">${T(g1.X(0.68), g1.Y(dar ? 96 : 95), 'Anaerobic threshold', 'f42-ts f42-warn-t', 'end')}${T(g1.X(0.68), g1.Y(dar ? 85 : 86), 'acidosis drives V̇E', 'f42-ts f42-ink', 'end')}${T(g1.X(0.68), g1.Y(dar ? 76 : 78), 'increases further', 'f42-ts f42-ink', 'end')}</g>`;
       s += g2.s + `<g clip-path="url(#f42-mp-k)"><path class="f42-hayal f42-karsi" d="${yolF((x) => 15 + 25 * x, 0, 1, g2.X, g2.Y, 10)}"/></g>` + `<path class="f42-hayal f42-s-basic" d="${yolF(mpap, 0, 1, g2.X, g2.Y, 10)}"/><path class="f42-egri f42-s-basic" data-c="mp"/>`;
       s += T(g2.X(0.3), g2.Y(28.5), 'without recruitment and distension', 'f42-ts', 'start') + T(g2.X(0.98), g2.Y(mpap(1)) + 16, 'slight increase', 'f42-ts f42-basic-t', 'end');
       s += T((gx0 + gx1) / 2, B[1] + 34, 'Exercise intensity', 'f42-tk', 'middle');
@@ -725,7 +725,7 @@
       }
       const vq = 0.8 + 0.2 * x;
       kv.innerHTML = [
-        ['V̇O₂', v === 0 ? '250 mL/dk (bazal)' : v === 100 ? '5000 mL/dk' : 'rises from 250 to 5000 mL/min'],
+        ['V̇O₂', v === 0 ? '250 mL/min (basal)' : v === 100 ? '5000 mL/dk' : 'rises from 250 to 5000 mL/min'],
         ['V̇E', v === 0 ? '5 L/min' : v === 100 ? '100 L/min (×20)' : `≈ ${Math.round(ve(x))} L/min`],
         ['CO', '×5 (for comparison)'],
         ['V̇/Q̇', (v === 0 || v === 100 ? '' : '≈ ') + fmt(vq, 2).replace(/0$/, '')],
@@ -944,7 +944,7 @@
     let mod = 'sed', alt = 'day';
     el.innerHTML = `<div class="f42-ust">${segHtml('Person', 's', [['sed', 'Sedentary person'], ['sp', 'Trained athlete']], 'sed')}<span class="f42-alt-s" hidden>${segHtml('Type of training', 'k', [['day', 'Endurance'], ['tek', 'Repeated intense bouts'], ['dir', 'Resistance']], 'day')}</span></div><div class="f42-kartlar"></div>`;
     const kap = el.querySelector('.f42-kartlar'), altS = el.querySelector('.f42-alt-s');
-    const satir = (ad, deg, cls) => `<li><span>${ad}</span><b class="${mod === 'sp' ? cls || '' : ''}">${mod === 'sp' ? deg : 'referans'}</b></li>`;
+    const satir = (ad, deg, cls) => `<li><span>${ad}</span><b class="${mod === 'sp' ? cls || '' : ''}">${mod === 'sp' ? deg : 'reference'}</b></li>`;
     const ciz = () => {
       const sp = mod === 'sp', dw = sp ? 16 : 9;
       const kalp = `<svg class="f42-mini" viewBox="0 0 160 110" role="img" aria-label="${sp ? 'Thickened left ventricular wall (physiological hypertrophy)' : 'Normal heart wall'}"><ellipse class="f42-kalp-d" cx="80" cy="56" rx="${44 + dw / 2}" ry="${40 + dw / 2}" stroke-width="${dw}"/><ellipse class="f42-kalp-b" cx="80" cy="56" rx="${44 - dw / 2}" ry="${40 - dw / 2}"/><text class="f42-ts f42-ink" x="80" y="60" text-anchor="middle">${sp ? 'wall thick' : 'left ventricle'}</text></svg>`;
@@ -954,7 +954,7 @@
       const kasT = !sp ? ['Varies with the type of training'] : alt === 'day' ? ['Type I fibre diameter ↑', 'Muscle capillary formation ↑', 'Mitochondrial density ↑', 'Oxidative enzyme activity ↑'] : alt === 'tek' ? ['Type IIb fibre diameter ↑', 'Anaerobic enzyme activity ↑'] : ['Muscle hypertrophy', '(resistance work, not aerobic)'];
       kap.innerHTML = `
         <section class="f42-kart2${sp ? ' on' : ''}"><h4>Heart</h4>${kalp}<p class="f42-k-not">${sp ? 'Physiological hypertrophy · different from the pathological hypertrophy of aortic stenosis' : 'Sedentary heart (reference)'}</p>
-          <ul class="f42-sat">${satir('Stroke volume', '↑ %40\'a kadar', 'up')}${satir('Resting HR', '↓ with increased vagal tone', 'dn')}${satir('Maximum HR', '= unchanged', 'eq')}${satir('Resting CO', '= same', 'eq')}${satir('Maximum CO', '↑', 'up')}</ul>${sp ? '<p class="f42-k-not">Sinus arrhythmia may persist into adulthood.</p>' : ''}</section>
+          <ul class="f42-sat">${satir('Stroke volume', '↑ up to 40%', 'up')}${satir('Resting HR', '↓ with increased vagal tone', 'dn')}${satir('Maximum HR', '= unchanged', 'eq')}${satir('Resting CO', '= same', 'eq')}${satir('Maximum CO', '↑', 'up')}</ul>${sp ? '<p class="f42-k-not">Sinus arrhythmia may persist into adulthood.</p>' : ''}</section>
         <section class="f42-kart2${sp ? ' on' : ''}"><h4>V̇O₂ max</h4><div class="f42-vbars">${vb(100 / 1.25, 'n', 'Sedentary')}${vb(sp ? 100 : 100 / 1.25, sp ? 's' : 'n f42-soluk', 'Athlete')}</div><p class="f42-k-not">${sp ? '↑ by up to 25% · muscle vascularisation ↑ → O₂ delivery ↑' : 'Select the athlete'}</p></section>
         <section class="f42-kart2${sp ? ' on' : ''}"><h4>Lung</h4><ul class="f42-sat">${satir('Max. respiratory rate', '↑', 'up')}${satir('Lung volume', '↑', 'up')}${satir('Pulmonary capillaries', '↑', 'up')}${satir('Maximum V̇E', 'up to +15 L/min', 'up')}</ul></section>
         <section class="f42-kart2${sp ? ' on' : ''}"><h4>Muscle and bone</h4>${kas}<ul class="f42-liste">${kasT.map((x) => `<li>${x}</li>`).join('')}</ul><p class="f42-k-not"><b>Bone:</b> ${sp ? 'weight-bearing exercise → bone mineral density ↑ · fracture risk in the elderly ↓' : 'changes with weight-bearing exercise'}</p></section>`;

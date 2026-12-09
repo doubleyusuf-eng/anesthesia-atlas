@@ -170,7 +170,7 @@
     const ciz = () => {
       const te = RM ? 2 * T : t;
       R.forEach((S) => satirCiz(S, t, te));
-      const sis = faz(t) < SIS, fz = RM ? '' : sis ? 'sistol' : 'diyastol';
+      const sis = faz(t) < SIS, fz = RM ? '' : sis ? 'sistol' : 'diastole';
       if (fz !== sonFaz) { fazT.textContent = fz; fazT.classList.toggle('on', sis); sonFaz = fz; }
       const S = R.find((x) => x.r.z === zon), an = `${RM ? 'peak systole' : fz} · Pa ${tam(paT(S.r, t))} · flow ${tam(qT(S.r, t))}`;
       if (an !== sonAn) { o('an').textContent = an; sonAn = an; }
@@ -214,7 +214,7 @@
     ];
     const SONUC = (x) => `<b>${x} out of 6 correct.</b> Rule: if PA &lt; Pv it is zone 3; if Pv ≤ PA &lt; systolic Pa it is zone 2; if PA ≥ systolic Pa it is zone 1. [[K1 s. 71]]`;
     const Y = (v) => 182 - (v + 10) * (160 / 60), Y0 = Y(0), BX = [140, 250, 360], BW = 56;
-    const BAR = [['Pa', 'sistolik', 'pa'], ['PA', 'alveoler', 'alv'], ['Pv', 'venous', 'pv']];
+    const BAR = [['Pa', 'systolic', 'pa'], ['PA', 'alveolar', 'alv'], ['Pv', 'venous', 'pv']];
     const cap = aciklama(el);
     let i = 0, dogru = 0, cevap = null, sonucta = false, cur = [0, 0, 0], iptal = () => {};
     el.innerHTML = `<div class="f16-zb"><div class="f16-zb-sol"><div class="f16-zb-ust"><span data-o="no"></span><span data-o="puan"></span></div>
@@ -460,7 +460,7 @@
       o('rM').textContent = `${tam(p.M)} mmHg`;
       o('rL').textContent = `${tam(p.L)} mmHg`;
       o('rH').textContent = `${yuk(hp)} cm`;
-      o('sd').textContent = `sistolik/diyastolik ≈ ${Math.round((p.M * 25) / 15)}/${Math.round((p.M * 8) / 15)} mmHg`;
+      o('sd').textContent = `systolic/diastolic ≈ ${Math.round((p.M * 25) / 15)}/${Math.round((p.M * 8) / 15)} mmHg`;
       inp('L').max = lmax(p.M);
     };
     const capYaz = (m) => { if (haz === 'normal') cap.geri(); else if (haz) cap.yaz(CAP[haz]); else cap.yaz(CAP.el(m)); };
@@ -597,7 +597,7 @@
       o('peep').textContent = `${tam(pe)} cmH₂O`;
       o('yer').textContent = U.yer;
       o('zon').innerHTML = `<span class="f16-zt z${z}">Zone ${z}</span>`;
-      o('sut').textContent = z === 3 ? 'kesintisiz' : 'interrupted: capillary compressed by alveolar pressure';
+      o('sut').textContent = z === 3 ? 'continuous' : 'interrupted: capillary compressed by alveolar pressure';
       o('o5').textContent = `${fmt(oku(h, 5))} mmHg`;
       if (hedefOku) { o('o15').textContent = `${fmt(oku(h, pe))} mmHg`; }
     };

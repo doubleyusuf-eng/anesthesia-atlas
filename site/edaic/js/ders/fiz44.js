@@ -550,8 +550,9 @@
       const n = N.find((m) => m.id === sec), a = sahne.querySelector('.f44-dar-ad');
       if (a) {
         const t = n.alt || '', k = t.length > 24 ? t.lastIndexOf(', ', 24) : -1;
-        sahne.querySelector('.f44-dar-alt').textContent = k > 0 ? t.slice(0, k + 1) : t;
-        sahne.querySelector('.f44-dar-alt2').textContent = k > 0 ? t.slice(k + 2) : '';
+        const a1 = sahne.querySelector('.f44-dar-alt'), a2 = sahne.querySelector('.f44-dar-alt2');
+        if (a1) a1.textContent = k > 0 ? t.slice(0, k + 1) : t;
+        if (a2) a2.textContent = k > 0 ? t.slice(k + 2) : '';
       }
     };
     const secYap = (id) => { sec = id; guncel(); capYaz(el, C[id]); };

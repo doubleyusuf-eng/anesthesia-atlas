@@ -82,8 +82,8 @@
     null,D77_ref('Phosphorylation keeps free intracellular glucose low; glucose entry continues. G6P also comes from glycogen.','373'),D77_ref('One more ATP is spent; the six-carbon molecule is split into two three-carbon pieces. There are seven intermediates between G6P and pyruvate.','374'),D77_ref('Two NADH are formed. The pathway to 2,3-DPG branches off at 1,3-BPG; 2,3-DPG facilitates the release of O₂ from Hb.','375'),D77_ref('Four ATP are gained and two ATP spent: net 2 ATP, 2 NADH and 2 pyruvate. No O₂ is consumed and no CO₂ released.','374'),D77_ref('Electrons are transferred to the mitochondrion and NAD⁺ is regenerated; pyruvate enters the cycle via acetyl-CoA.','374–375'),D77_ref('LDH reduces pyruvate to lactate while NADH → NAD⁺. Lactate can be converted back to pyruvate, or to glucose in the liver (Cori cycle).','374')],(S,t,i)=>{
     const spend=i<2?1:2,gain=i<4?0:4;
     let out=D77_text(S,S.w/2,24,'Cytoplasm · glycolysis','accent');
-    out+=D77_flow(S,t,['Glucose · 6C','Glucose-6-phosphate · 6C','2 × gliseraldehit-3-fosfat · 3C','2 × 1,3-bisfosfogliserat · 3C','2 × piruvat · 3C'],{start:45,gap:76,h:50,active:[1,1,2,3,4,4,4][i],motion:true,color:'accent'});
-    out+=D77_box(S,20,430,S.w-40,62,['ATP: −'+spend+' harcanan / +'+gain+' gained','Net: '+(gain-spend)+' ATP · NADH: '+(i<3?0:2)],'ok');
+    out+=D77_flow(S,t,['Glucose · 6C','Glucose-6-phosphate · 6C','2 × glyceraldehyde-3-phosphate · 3C','2 × 1,3-bisphosphoglycerate · 3C','2 × pyruvate · 3C'],{start:45,gap:76,h:50,active:[1,1,2,3,4,4,4][i],motion:true,color:'accent'});
+    out+=D77_box(S,20,430,S.w-40,62,['ATP: −'+spend+' consumed / +'+gain+' gained','Net: '+(gain-spend)+' ATP · NADH: '+(i<3?0:2)],'ok');
     const notes=[['ATP → ADP','Liver: glucokinase','Other tissues: hexokinase'],['Glucose outside → into the cell','Glucose → G6P: gradient maintained','Glycogen phosphorylase → G6P','G6P → pentose phosphate pathway'],['ATP → ADP (second expenditure)','6C → 2 × 3C'],['2 NAD⁺ → 2 NADH + 2 H⁺','PO₂ ↓ → phosphofructokinase ↑','Glycolysis ↑ → 2,3-DPG ↑','1,3-BPG → 2,3-DPG','O₂ release from Hb ↑'],['4 ADP → 4 ATP','Aerobic: to the mitochondrion','Anaerobic: LDH → lactate'],['Pyruvate → acetyl-CoA → cycle','NADH electrons → mitochondrion','NAD⁺ regenerated in the cytoplasm'],['Pyruvate → lactate (LDH)','NADH → NAD⁺ → glycolysis continues','Lactate → pyruvate / Cori → glucose']];
     out+=D77_box(S,20,525,S.w-40,95,notes[i],i===6?'warn':'basic');
     out+=D77_arrow(S,[ [S.w/2,400],[S.w/2,420]],t,'ok',i===4);
@@ -108,7 +108,7 @@
   D77_VIZ.f77_krebs=el=>D77_steps(el,'krebs',['Entry','Citrate','6C → 5C','5C → 4C','4C pathway','Round summary'],[null,D77_ref('Acetyl-CoA (2C) + oxaloacetate (4C) → citrate (6C); CoA-SH is released.','375'),D77_ref('Citrate → isocitrate → α-ketoglutarate: one NADH and one CO₂ are formed.','375'),D77_ref('α-ketoglutarate + CoA-SH → succinyl-CoA: one more NADH and one more CO₂ are formed.','375'),D77_ref('From succinyl-CoA to oxaloacetate no CO₂ is released; one ATP, one FADH₂ and one NADH are formed.','375'),D77_ref('Per acetyl group: 3 NADH, 1 FADH₂, 1 ATP, 2 CO₂. The cycle does not consume O₂; regeneration of the carriers depends on O₂.','375')],(S,t,i)=>{
     // Dikdörtgen halka: sekiz tam ad için mobilde ayrı satırlar.
     const x1=S.dar?85:170,x2=S.w-x1, ys=[175,255,335,415];
-    const nodes=[['Citrate · 6C',S.w/2,100],['Isocitrate · 6C',x2,175],['α-ketoglutarat','5C',x2,255],['Succinyl-CoA · 4C',x2,335],['Succinate · 4C',S.w/2,415],['Fumarate · 4C',x1,335],['Malate · 4C',x1,255],['Oxaloacetate','4C',x1,175]];
+    const nodes=[['Citrate · 6C',S.w/2,100],['Isocitrate · 6C',x2,175],['α-ketoglutarate','5C',x2,255],['Succinyl-CoA · 4C',x2,335],['Succinate · 4C',S.w/2,415],['Fumarate · 4C',x1,335],['Malate · 4C',x1,255],['Oxaloacetate','4C',x1,175]];
     const pos=nodes.map(n=>n.slice(-2));
     let out=D77_text(S,S.w/2,22,['Entry: pyruvate (3C) → acetyl-CoA (2C)','CoA-SH + NAD⁺ → NADH + H⁺ + CO₂']);
     const active=i===0?[]:i===1?[7,0]:i===2?[0,1,2]:i===3?[2,3]:i===4?[3,4,5,6,7]:[0,1,2,3,4,5,6,7];
@@ -161,7 +161,7 @@
     return out+D77_text(S,S.w/2,535,['Anaerobic: 2 · Aerobic: 36','The carriers yield ATP via the electron transport chain.']);
   },580);
 
-  D77_VIZ.f77_yag=el=>D77_steps(el,'yag',['Lipolysis','Glycerol','Short / medium chain','Carnitine shuttle','β-oksidasyon'],[null,D77_ref('Glycerol is converted to glucose in the liver by gluconeogenesis; the glucose is used by cells for ATP.','378'),D77_ref('Short- and medium-chain fatty acids enter the mitochondrion unaided.','378'),D77_ref('A long-chain fatty acid is activated as acyl-CoA, crosses the inner membrane as acyl-carnitine, and acyl-CoA is re-formed in the matrix. Carnitine returns.','378–379'),D77_ref('A 12C fatty acid yields 6 acetyl-CoA, 5 NADH and 5 FADH₂ in five rounds; the last 4C piece splits into two acetyl-CoA.','378–379')],(S,t,i)=>{
+  D77_VIZ.f77_yag=el=>D77_steps(el,'yag',['Lipolysis','Glycerol','Short / medium chain','Carnitine shuttle','β-oxidation'],[null,D77_ref('Glycerol is converted to glucose in the liver by gluconeogenesis; the glucose is used by cells for ATP.','378'),D77_ref('Short- and medium-chain fatty acids enter the mitochondrion unaided.','378'),D77_ref('A long-chain fatty acid is activated as acyl-CoA, crosses the inner membrane as acyl-carnitine, and acyl-CoA is re-formed in the matrix. Carnitine returns.','378–379'),D77_ref('A 12C fatty acid yields 6 acetyl-CoA, 5 NADH and 5 FADH₂ in five rounds; the last 4C piece splits into two acetyl-CoA.','378–379')],(S,t,i)=>{
     const paths=[['Adipose tissue: triglyceride','Lipase → 3 fatty acids + glycerol','Circulation → tissues / liver'],['Glycerol → liver','Gluconeogenesis → glucose','Circulation → ATP in cells'],['Short- or medium-chain fatty acid','Crosses the mitochondrial membranes','Matrix → β-oxidation'],['Long chain + CoA → acyl-CoA','Carnitine → acyl-carnitine','Inner membrane: specific carrier','Matrix: acyl-CoA re-formed','Carnitine → returns']];
     let out='';
     if(i<4)out=D77_flow(S,t,paths[i],{gap:82,h:58,motion:true,color:'warn'});
@@ -183,7 +183,7 @@
       const y=165+k*130;
       if(k===2){out+=D77_box(S,20,y,S.w-40,105,[ad,...lines],'crit');return;}
       out+=S.kutu(20,y,S.w-40,115,{renk:'accent'});
-      out+=D77_text(S,S.w/2,y+22,ad+(k===0&&i===2?' · keton %70’e dek':''),'accent');
+      out+=D77_text(S,S.w/2,y+22,ad+(k===0&&i===2?' · ketones up to 70%':''),'accent');
       const values=k===0?(i===0?[1,0,0]:i===2?[.3,0,.7]:[.6,0,.4]):(i===0?[.35,.8,.03]:[.2,.7,.4]);
       ['Glucose','Fatty acid','Ketones'].forEach((fuel,j)=>{
         out+=S.t(30,y+45+j*26,fuel,{c:'k'});
@@ -209,8 +209,8 @@
       out+=D77_box(S,a-bw/2,305,bw,145,['Cycle: energy','Gluconeogenesis','Amino acid / fatty acid'],'clin');
       out+=D77_box(S,b-bw/2,305,bw,145,['Urea (ornithine) cycle','3 ATP / urea','→ Urea'],'crit');
     }else out=D77_flow(S,t,rows[i],{gap:75,h:52,color:'clin'});
-    if(i===1)out+=D77_box(S,20,270,S.w-40,175,['9 esansiyel: besinle gelmeli','Phenylalanine · valine · threonine','Tryptophan · isoleucine · methionine','Leucine · lysine · histidine'],'clin');
-    return out+D77_text(S,S.w/2,495,['Energy equivalent: 1.75 g protein','≈ 1 g karbonhidrat']);
+    if(i===1)out+=D77_box(S,20,270,S.w-40,175,['9 essential: must come from diet','Phenylalanine · valine · threonine','Tryptophan · isoleucine · methionine','Leucine · lysine · histidine'],'clin');
+    return out+D77_text(S,S.w/2,495,['Energy equivalent: 1.75 g protein','≈ 1 g carbohydrate']);
   },[null,D77_ref('Aminotransferases transfer the amino group. The nine essential amino acids must come from the diet.','378–380'),D77_ref('NH₃ from deamination of glutamate in the kidney is excreted directly in urine.','378')],540);
 
   D77_VIZ.f77_depo=el=>D77_scene(el,'depo',['Fed (insulin)','Glucose low'],(S,t,i)=>{
@@ -223,7 +223,7 @@
       out+=D77_box(S,30,y+45,S.w-60,70,rows,'accent');
       out+=D77_arrow(S,[ [S.w/2,y+118],[S.w/2,y+145]],t,'accent',i===1,{soluk:i===0});
       if(i===1&&k===1)out+=D77_text(S,S.w/2,y+215,'Adrenaline · growth hormone');
-      out+=D77_text(S,S.w/2,y+165,k===0?['G6P → glucose-6-phosphatase','→ glukoz → kan']:['G6P → glycolysis / pentose phosphate pathway','No glucose-6-phosphatase → no release into blood ×']);
+      out+=D77_text(S,S.w/2,y+165,k===0?['G6P → glucose-6-phosphatase','→ glucose → blood']:['G6P → glycolysis / pentose phosphate pathway','No glucose-6-phosphatase → no release into blood ×']);
     });
     return out+D77_text(S,S.w/2,565,['G6P ⇄ G1P: phosphoglucomutase',i===0?'Insulin → glycogen synthase ↑':'Liver: glucagon + adrenaline','G6P: glucose-6-phosphate','G1P: glucose-1-phosphate']);
   },[null,D77_ref('Glycogenolysis supplies G6P. The liver releases glucose into the blood; muscle uses its own glycogen locally because it lacks glucose-6-phosphatase.','380–381')],660,true);
@@ -253,7 +253,7 @@
     out+=S.cizgi([[X(p.g),42],[X(p.g),82]],{renk:'accent',w:3});
     out+=D77_text(S,S.w/2,110,'Normal range: 3.5–5.5','ok');
     const ins=S.clamp((p.g-3)/7,.05,1),glu=S.clamp((6-p.g)/4,.05,1);
-    [['β → insulin',ins,'accent'],['α → glukagon',glu,'warn']].forEach(([ad,v,c],k)=>{let x=S.w/2-130+k*150;out+=S.kutu(x,140,110,100,{dolgu:'paper'});out+=S.kutu(x,240-v*100,110,v*100,{dolgu:c+'-soft',renk:c});out+=D77_text(S,x+55,265,ad,c);});
+    [['β → insulin',ins,'accent'],['α → glucagon',glu,'warn']].forEach(([ad,v,c],k)=>{let x=S.w/2-130+k*150;out+=S.kutu(x,140,110,100,{dolgu:'paper'});out+=S.kutu(x,240-v*100,110,v*100,{dolgu:c+'-soft',renk:c});out+=D77_text(S,x+55,265,ad,c);});
     out+=D77_box(S,20,295,S.w-40,100,['Muscle / fat / heart: GLUT-4',hi?'Glucose uptake ↑; K⁺ and amino acid uptake ↑':lo?'Insulin effect and glucose uptake decrease':'Insulin-dependent glucose uptake',hi?'Esterification in adipose tissue ↑':''],'accent');
     out+=D77_box(S,20,420,S.w-40,100,['Liver: GLUT-2 (independent)',hi?'Glycogenesis / fatty acid synthesis ↑':lo?'Gluconeogenesis / glycogenolysis ↑':'Contributes to glucose balance',hi?'Gluconeogenesis / glycogenolysis ↓':lo?'Hepatic glycolysis ↓':''],'basic');
     out+=D77_box(S,20,545,S.w-40,55,['Brain: GLUT-1','Independent of insulin'],'clin');
@@ -280,7 +280,7 @@
     if(i===11){let out=D77_text(S,S.w/2,25,'MET = multiple of BMR');[[10,'Strenuous exercise'],[8,'Light jogging'],[4,'Two flights of stairs without stopping'],[3,'Walking on the level at a moderate pace'],[1,'Awake at rest; > 12 h fasted']].forEach(([n,ad],k)=>{out+=D77_box(S,20,55+k*85,S.w-40,65,[n+' MET',ad],n<4?'crit':'basic');});return out+D77_text(S,S.w/2,510,['< 4 METs: poor physiological reserve','Perioperative cardiac event risk ↑'],'crit');}
     let out=D77_box(S,20,20,S.w-40,130,['Adult BMR (book values)','≈ 200 kJ m⁻² sa⁻¹','40 kcal m⁻² sa⁻¹','Rest · 12 h after a meal'],'basic');
     out+=D77_box(S,20,180,S.w-40,105,[D77_FACTORS[i][0],D77_FACTORS[i][1]],i>7?'basic':'warn');
-    out+=D77_text(S,S.w/2,330,['Increase: exercise, catecholamines,','hipertiroidi, gebelik / emzirme,','temperature change / fever, meal, childhood'],'warn');
+    out+=D77_text(S,S.w/2,330,['Increase: exercise, catecholamines,','hyperthyroidism, pregnancy / breastfeeding,','temperature change / fever, meal, childhood'],'warn');
     out+=D77_text(S,S.w/2,420,['Decrease: hypothyroidism, starvation, age'],'basic');
     return out+D77_text(S,S.w/2,475,['Corrected for age and surface area.','When corrected for lean mass','there is no sex difference.']);
   },D77_FACTORS.map((x,i)=>i?D77_ref(x[1],'383'):null),555);

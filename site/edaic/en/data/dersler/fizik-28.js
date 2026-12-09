@@ -39,11 +39,11 @@ VERI.sorular = VERI.sorular || {};
     ['Universal gas constant · R','8.314 J·mol⁻¹·K⁻¹'],
   ], 445);
   const temel = tablo(['Base quantity','Unit and symbol'], [
-    ['Length','metre (m)'], ['Mass','kilogram (kg)'], ['Time','saniye (s)'], ['Amount of substance','mol (mol)'],
-    ['Thermodynamic temperature','kelvin (K)'], ['Electric current','amper (A)'], ['Luminous intensity','kandela (cd)'],
+    ['Length','metre (m)'], ['Mass','kilogram (kg)'], ['Time','second (s)'], ['Amount of substance','mol (mol)'],
+    ['Thermodynamic temperature','kelvin (K)'], ['Electric current','ampere (A)'], ['Luminous intensity','candela (cd)'],
   ], 446);
   const turetilen = tablo(['Derived quantity','Expressed in base units'], [
-    ['Area','metrekare (m²)'], ['Volume','cubic metre (m³)'], ['Speed and velocity','metre per second (m·s⁻¹)'],
+    ['Area','square metre (m²)'], ['Volume','cubic metre (m³)'], ['Speed and velocity','metre per second (m·s⁻¹)'],
     ['Acceleration','metre per second squared (m·s⁻²)'], ['Wavenumber','reciprocal metre (m⁻¹)',447],
     ['Mass density','kilogram per cubic metre (kg·m⁻³)',447], ['Current density','ampere per square metre (A·m⁻²)',447],
     ['Magnetic field strength','ampere per metre (A·m⁻¹)',447],
@@ -63,7 +63,7 @@ VERI.sorular = VERI.sorular || {};
   const onekler = tablo(['Submultiple','Multiple'], [
     ['atto (a) · 10⁻¹⁸','eksa (E) · 10¹⁸','448–449'], ['femto (f) · 10⁻¹⁵','peta (P) · 10¹⁵','448–449'],
     ['piko (p) · 10⁻¹²','tera (T) · 10¹²'], ['nano (n) · 10⁻⁹','giga (G) · 10⁹'],
-    ['mikro (μ) · 10⁻⁶','mega (M) · 10⁶'], ['mili (m) · 10⁻³','kilo (k) · 10³'],
+    ['micro (μ) · 10⁻⁶','mega (M) · 10⁶'], ['milli (m) · 10⁻³','kilo (k) · 10³'],
   ], 448);
   const gaz = tablo(['Quantity in gas calculations','How do we choose the unit?'], [
     ['Pressure · P','The SI unit is Pa = N·m⁻² = m⁻¹·kg·s⁻²; pressure is often given in kPa.'],

@@ -62,7 +62,7 @@
         s += S.kutu(22, 42, 172, 92, { dolgu: 'basic-soft', renk: 'basic', yazi: ['External environmental cue', 'E.g. snowfall', '(before temperature changes)'], yc: 'k', lh: 20 });
         s += S.ok([[194, 88], [234, 88]], { renk: 'basic' });
         s += S.akis([[194, 88], [234, 88]], t, { renk: 'basic', n: 2, hiz: 0.65 });
-        s += S.kutu(236, 42, 170, 92, { dolgu: 'accent-soft', renk: 'accent', yazi: ['CNS interpretation and', 'anticipation', '(ileri besleme)'], yc: 'b', lh: 20 });
+        s += S.kutu(236, 42, 170, 92, { dolgu: 'accent-soft', renk: 'accent', yazi: ['CNS interpretation and', 'anticipation', '(feedforward)'], yc: 'b', lh: 20 });
         s += S.ok([[406, 88], [446, 88]], { renk: 'accent' });
         s += S.akis([[406, 88], [446, 88]], t, { renk: 'accent', n: 2, hiz: 0.65 });
         s += S.kutu(448, 42, 170, 92, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Preventive behaviour', 'Putting on a coat', 'Change is prevented'], yc: 'k', lh: 20 });
@@ -87,7 +87,7 @@
           dolgu: col + '-soft', renk: col,
           yazi: isCold
             ? ['Vasoconstriction', 'Shivering (up to ×6)', 'Non-shivering thermogenesis', '(neonate / infant)', 'Behavioural changes']
-            : ['Sweating', '(evaporasyon)', 'Cutaneous vasodilatation', 'Heat loss increases'],
+            : ['Sweating', '(evaporation)', 'Cutaneous vasodilatation', 'Heat loss increases'],
           yc: 'k', lh: 21,
         });
 
@@ -130,7 +130,7 @@
         { d: 'komb', ad: 'Combined GA + neuraxial' },
       ],
     },
-    param: [{ id: 'saat', ad: 'Duration of surgery', min: 0, max: 3, adim: 0.1, deger: 1.5, birim: 'saat' }],
+    param: [{ id: 'saat', ad: 'Duration of surgery', min: 0, max: 3, adim: 0.1, deger: 1.5, birim: 'h' }],
     bolgeler: () => [
       { x1: 0, x2: 0.7, renk: 'warn-soft', ad: 'Redistrib.' },
       { x1: 0.7, x2: 2.7, renk: 'basic-soft', ad: 'Linear' },
@@ -263,7 +263,7 @@
               + S.kutu(20, 136, 340, 108, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Myocardial ischaemia and infarction', 'Arrhythmias', 'Viscosity ↑ · HbO₂ curve shifts left · LV work ↑'], yc: 'k', lh: 24 })
               + S.rozet(cx, 290, 'Perioperative cardiac morbidity ↑', { dolgu: 'crit-soft', renk: 'crit', w: 280 });
           }
-          return S.kutu(28, 72, 196, 108, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Mild perioperative', 'hipotermi', '(34,0–36,5 °C)'], lh: 22 })
+          return S.kutu(28, 72, 196, 108, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Mild perioperative', 'hypothermia', '(34,0–36,5 °C)'], lh: 22 })
             + S.ok([[224, 126], [278, 126]], { renk: 'crit' })
             + S.kutu(280, 52, 332, 148, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Myocardial ischaemia and infarction', 'Arrhythmias', 'HbO₂ curve shifts left · viscosity ↑ → LV work ↑'], yc: 'k', lh: 26 });
         },
@@ -274,7 +274,7 @@
         ciz: (S) => {
           if (S.dar) {
             return S.kutu(20, 24, 340, 136, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Increased intraoperative blood loss', 'and transfusion requirement', '(platelet/coagulation dysfunction)'], yc: 'k', lh: 24 })
-              + S.kutu(20, 184, 340, 136, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Increased incidence of', 'postoperative wound infection', '(perioperatif hipotermi sonucu)'], yc: 'k', lh: 24 });
+              + S.kutu(20, 184, 340, 136, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Increased incidence of', 'postoperative wound infection', '(result of perioperative hypothermia)'], yc: 'k', lh: 24 });
           }
           return S.kutu(28, 56, 276, 152, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Increased intraoperative blood loss', 'Increased transfusion requirement'], lh: 26 })
             + S.kutu(336, 56, 276, 152, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Increased incidence of', 'postoperative wound infection'], lh: 26 });
@@ -310,7 +310,7 @@
           }
           return S.kutu(22, 24, 274, 62, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Active warming: forced-air', 'warmers and heated mattresses'], yc: 'k', lh: 20 })
             + S.kutu(22, 102, 274, 62, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Warming of intravenous fluids and', 'blood products'], yc: 'k', lh: 20 })
-            + S.kutu(22, 180, 274, 62, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Inspired gases', 'nemlendirilmesi'], yc: 'k', lh: 20 })
+            + S.kutu(22, 180, 274, 62, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Inspired gases', 'humidification'], yc: 'k', lh: 20 })
             + S.ok([[296, 55], [386, 126]], { renk: 'ok' })
             + S.ok([[296, 133], [386, 133]], { renk: 'ok' })
             + S.ok([[296, 211], [386, 140]], { renk: 'ok' })

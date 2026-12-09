@@ -12,10 +12,10 @@
   /* standart genetik kod; kodon DNA harfleriyle (T) verilir */
   const BZ = 'TCAG', KOD1 = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
   const cevir = (k) => KOD1[BZ.indexOf(k[0]) * 16 + BZ.indexOf(k[1]) * 4 + BZ.indexOf(k[2])];
-  const AA3 = { A: 'Ala', R: 'Arg', N: 'Asn', D: 'Asp', C: 'Cys', Q: 'Gln', E: 'Glu', G: 'Gly', H: 'His', I: 'Ile', L: 'Leu', K: 'Lys', M: 'Met', F: 'Phe', P: 'Pro', S: 'Ser', T: 'Thr', W: 'Trp', Y: 'Tyr', V: 'Val', '*': 'DUR' };
-  const AAT = { A: 'alanin', R: 'arjinin', N: 'asparajin', D: 'aspartic acid', C: 'sistein', Q: 'glutamin', E: 'glutamic acid', G: 'glisin', H: 'histidin', I: 'isoleucine', L: 'leucine', K: 'lizin', M: 'metiyonin', F: 'fenilalanin', P: 'prolin', S: 'serin', T: 'treonin', W: 'triptofan', Y: 'tirozin', V: 'valin', '*': 'durdurma' };
+  const AA3 = { A: 'Ala', R: 'Arg', N: 'Asn', D: 'Asp', C: 'Cys', Q: 'Gln', E: 'Glu', G: 'Gly', H: 'His', I: 'Ile', L: 'Leu', K: 'Lys', M: 'Met', F: 'Phe', P: 'Pro', S: 'Ser', T: 'Thr', W: 'Trp', Y: 'Tyr', V: 'Val', '*': 'STOP' };
+  const AAT = { A: 'alanin', R: 'arjinin', N: 'asparajin', D: 'aspartic acid', C: 'sistein', Q: 'glutamin', E: 'glutamic acid', G: 'glisin', H: 'histidin', I: 'isoleucine', L: 'leucine', K: 'lizin', M: 'methionine', F: 'fenilalanin', P: 'prolin', S: 'serin', T: 'treonin', W: 'triptofan', Y: 'tirozin', V: 'valin', '*': 'durdurma' };
   const ES = { A: 'T', T: 'A', G: 'C', C: 'G' };
-  const ADI = { A: 'adenin', G: 'guanin', T: 'timin', C: 'sitozin', U: 'urasil' };
+  const ADI = { A: 'adenine', G: 'guanine', T: 'thymine', C: 'cytosine', U: 'urasil' };
   const PUR = { A: 1, G: 1 };
 
   /* ---------- 1. DNA çift sarmalı: tamamlayıcı eşleşme ve RNA farkları ---------- */
@@ -54,7 +54,7 @@
         </svg>
         <div class="f03-dna-yan">
           <p class="small f03-secili" aria-live="polite"></p>
-          <div class="f03-palet" role="group" aria-label="Choose the partner base">${['A', 'T', 'G', 'C'].map((b) => `<button type="button" class="f03-pb f03-c${b}" data-b="${b}"><b>${b}</b><span>${ADI[b]} · ${PUR[b] ? 'purine' : 'pirimidin'}</span></button>`).join('')}</div>
+          <div class="f03-palet" role="group" aria-label="Choose the partner base">${['A', 'T', 'G', 'C'].map((b) => `<button type="button" class="f03-pb f03-c${b}" data-b="${b}"><b>${b}</b><span>${ADI[b]} · ${PUR[b] ? 'purine' : 'pyrimidine'}</span></button>`).join('')}</div>
           <div class="btn-row"><button type="button" class="btn" data-a="oto">Complete automatically</button><button type="button" class="btn ghost" data-a="yeni">New sequence</button><button type="button" class="btn ghost" data-a="sil">Clear</button></div>
           <div class="f03-sayac"></div>
           <ul class="f03-lej">
@@ -70,7 +70,7 @@
     const secili = el.querySelector('.f03-secili'), sayac = el.querySelector('.f03-sayac'), pal = [...el.querySelectorAll('.f03-pb')];
     let oi = 0, sol = [...ORNEK[0]], sag = Array(N).fill(null), sel = 0, mod = 'dna', oto = false, acc = 0, sonCap = '';
     const durum = (l, r) => (!r ? 'bos' : ES[l] === r ? 'ok' : PUR[l] && PUR[r] ? 'genis' : !PUR[l] && !PUR[r] ? 'dar' : 'bag');
-    const tur = (b) => (PUR[b] ? 'purine' : 'pirimidin');
+    const tur = (b) => (PUR[b] ? 'purine' : 'pyrimidine');
     const yorum = (i) => {
       const l = sol[i], r = sag[i], d = durum(l, r);
       if (d === 'ok') return `<b>${l}–${r}: correct pairing.</b> A ${tur(l)} (${ADI[l]}) and a ${tur(r)} (${ADI[r]}) fit together exactly and hydrogen bonds form between them (Atlas note: ${HB[l]} bonds in this pair). [[K1 s. 9]]`;
@@ -301,7 +301,7 @@
       const cerceve = fark % 3 === 0;
       const erken = M.dur && P.length < N.length && !ayni, kayip = !M.dur;
       const degSay = Math.max(0, degSon - degBas);
-      sonuc.innerHTML = `<span class="${cerceve ? 'ok' : 'kotu'}">Reading frame: <b>${cerceve ? 'korunuyor' : 'shifted'}</b></span><span>Protein: <b>${uzN}</b> → <b>${uzM}</b> amino acids${kayip ? ' (no STOP)' : ''}</span><span class="${degSay ? 'kotu' : 'ok'}">Altered region: <b>${degSay}</b> amino acids</span>`;
+      sonuc.innerHTML = `<span class="${cerceve ? 'ok' : 'kotu'}">Reading frame: <b>${cerceve ? 'preserved' : 'shifted'}</b></span><span>Protein: <b>${uzN}</b> → <b>${uzM}</b> amino acids${kayip ? ' (no STOP)' : ''}</span><span class="${degSay ? 'kotu' : 'ok'}">Altered region: <b>${degSay}</b> amino acids</span>`;
       let c;
       const v = P[degBas], o = N[degBas];
       if (hazir === 'normal' && ayni) c = '<b>Normal sequence.</b> Reading starts at ATG, proceeds in groups of three and ends at a stop codon; each codon before the stop codon specifies one amino acid. Create a mutation by pressing a base, or choose one of the ready-made examples. [[K1 s. 10–11]]';
@@ -476,12 +476,12 @@
       return `<span class="f03-al${c === AL[tip].h ? ' h' : ''}">${c}</span>`;
     };
     const gt = (s, tip) => [...s].map((c) => al(c, tip)).join('');
-    const ETK = { ad: { aa: 'healthy', Aa: 'hasta' }, ar: { AA: 'healthy', Aa: 'carrier', aa: 'hasta' }, xr: { XX: 'healthy', Xx: 'carrier', xx: 'hasta', XY: 'healthy', xY: 'hasta' } };
+    const ETK = { ad: { aa: 'healthy', Aa: 'affected' }, ar: { AA: 'healthy', Aa: 'carrier', aa: 'affected' }, xr: { XX: 'healthy', Xx: 'carrier', xx: 'affected', XY: 'healthy', xY: 'affected' } };
     const durum = (g, tip) => { // çocuğun genotipi → [etiket, sınıf, cinsiyet]
-      if (tip === 'xr') { const k = g.includes('Y'); const n = k ? g : [...g].sort((p, q) => (p === 'X' ? -1 : q === 'X' ? 1 : 0)).join(''); const st = n === 'XX' || n === 'XY' ? ['healthy', 'ok'] : n === 'Xx' ? ['carrier', 'warn'] : ['hasta', 'crit']; return { g: n, st, cs: k ? 'son' : 'daughter' }; }
+      if (tip === 'xr') { const k = g.includes('Y'); const n = k ? g : [...g].sort((p, q) => (p === 'X' ? -1 : q === 'X' ? 1 : 0)).join(''); const st = n === 'XX' || n === 'XY' ? ['healthy', 'ok'] : n === 'Xx' ? ['carrier', 'warn'] : ['affected', 'crit']; return { g: n, st, cs: k ? 'son' : 'daughter' }; }
       const n = [...g].sort((p, q) => (p === p.toUpperCase() && q !== q.toUpperCase() ? -1 : p !== p.toUpperCase() && q === q.toUpperCase() ? 1 : 0)).join('');
-      if (tip === 'ad') return { g: n, st: n.includes('A') ? ['hasta', 'crit'] : ['healthy', 'ok'], cs: '' };
-      return { g: n, st: n === 'aa' ? ['hasta', 'crit'] : n === 'Aa' ? ['carrier', 'warn'] : ['healthy', 'ok'], cs: '' };
+      if (tip === 'ad') return { g: n, st: n.includes('A') ? ['affected', 'crit'] : ['healthy', 'ok'], cs: '' };
+      return { g: n, st: n === 'aa' ? ['affected', 'crit'] : n === 'Aa' ? ['carrier', 'warn'] : ['healthy', 'ok'], cs: '' };
     };
     let tip = 'ar', anne = 'Aa', baba = 'Aa', aile = [];
     el.innerHTML = `<div class="viz-head"><div class="seg" role="group" aria-label="Mode of inheritance">${Object.entries(AL).map(([k, v]) => `<button type="button" data-t="${k}" aria-pressed="${k === tip}">${v.ad}</button>`).join('')}</div></div>
@@ -502,17 +502,17 @@
       const sec = (kim, liste, deger) => `<div class="f03-eb"><span class="f03-eb-k">${kim === 'anne' ? 'Mother' : 'Father'}</span><div class="seg" role="group" aria-label="${kim}">${liste.map((g) => `<button type="button" data-${kim}="${g}" aria-pressed="${g === deger}"><span class="f03-gt">${gt(g, tip)}</span><small>${ETK[tip][g]}</small></button>`).join('')}</div></div>`;
       ebv.innerHTML = sec('anne', A.anne, anne) + sec('baba', A.baba, baba);
       const H = hucreler();
-      pun.innerHTML = `<span class="f03-pk bos" role="cell"><small>anne ↓ · baba →</small></span>${[...baba].map((p) => `<span class="f03-pk bas" role="columnheader">${al(p, tip)}</span>`).join('')}
+      pun.innerHTML = `<span class="f03-pk bos" role="cell"><small>mother ↓ · father →</small></span>${[...baba].map((p) => `<span class="f03-pk bas" role="columnheader">${al(p, tip)}</span>`).join('')}
         ${[...anne].map((m, i) => `<span class="f03-pk bas" role="rowheader">${al(m, tip)}</span>${[0, 1].map((j) => { const c = H[i * 2 + j]; return `<span class="f03-pk ck ${c.st[1]}" role="cell" style="--d:${(i * 2 + j) * 0.12}s"><b>${gt(c.g, tip)}</b><small>${c.cs ? c.cs + ' · ' : ''}${c.st[0]}</small></span>`; }).join('')}`).join('')}`;
       // oranlar
-      const say = { hasta: 0, 'carrier': 0, 'healthy': 0 };
+      const say = { affected: 0, 'carrier': 0, 'healthy': 0 };
       H.forEach((c) => { say[c.st[0]]++; });
-      const seg = [['hasta', 'crit'], ['carrier', 'warn'], ['healthy', 'ok']].filter(([k]) => say[k]);
+      const seg = [['affected', 'crit'], ['carrier', 'warn'], ['healthy', 'ok']].filter(([k]) => say[k]);
       let cins = '';
       if (tip === 'xr') {
         const kz = H.filter((c) => c.cs === 'daughter'), og = H.filter((c) => c.cs === 'son');
         const yuz = (arr, k) => Math.round((arr.filter((c) => c.st[0] === k).length / arr.length) * 100);
-        cins = `<p class="small"><b>Daughters:</b> ${yuz(kz, 'hasta')}% affected, ${yuz(kz, 'carrier')}% carriers, ${yuz(kz, 'healthy')}% healthy<br><b>Sons:</b> ${yuz(og, 'hasta')}% affected, ${yuz(og, 'healthy')}% healthy</p>`;
+        cins = `<p class="small"><b>Daughters:</b> ${yuz(kz, 'affected')}% affected, ${yuz(kz, 'carrier')}% carriers, ${yuz(kz, 'healthy')}% healthy<br><b>Sons:</b> ${yuz(og, 'affected')}% affected, ${yuz(og, 'healthy')}% healthy</p>`;
       }
       oran.innerHTML = `<span class="small muted">Probability for each child</span><div class="f03-cubuk">${seg.map(([k, c]) => `<i class="${c}" style="flex:${say[k]}">%${say[k] * 25}</i>`).join('')}</div>
         <div class="f03-cubuk-l">${seg.map(([k, c]) => `<span><i class="${c}"></i>${k} %${say[k] * 25}</span>`).join('')}</div>${cins}`;
@@ -529,7 +529,7 @@
     };
     const aileCiz = () => {
       if (!aile.length) { ail.innerHTML = ''; return; }
-      const hs = aile.filter((c) => c.st[0] === 'hasta').length, ph = hucreler().filter((c) => c.st[0] === 'hasta').length * 25;
+      const hs = aile.filter((c) => c.st[0] === 'affected').length, ph = hucreler().filter((c) => c.st[0] === 'affected').length * 25;
       ail.innerHTML = `<div class="f03-cocuk">${aile.map((c, i) => `<span class="${c.st[1]}" style="--d:${i * 0.15}s"><b>${gt(c.g, tip)}</b><small>${c.cs ? c.cs + ' · ' : ''}${c.st[0]}</small></span>`).join('')}</div><p class="small muted">In this family of 4 children, the number affected is ${hs}. The probability of being affected is again ${ph}% in every pregnancy; this does not mean that exactly this proportion of children will be affected (Atlas note).</p>`;
     };
     el.addEventListener('click', (e) => {
@@ -672,14 +672,14 @@
           ${buyutec(334, 74, 22, 'f03-kr-clip')}${metin(334, 110, ['double helix'], 'f03-km-s')}
           ${metin(272, 212, ['Chromosome'], 'f03-km-l')}${metin(272, 228, ['a single coiled', 'DNA molecule'], 'f03-km-s', 'middle', 14)}
         </g>
-        ${ok(370, 112, 414, 112)}${metin(392, 88, ['in the cell', hucre === 'g' ? '23 tane' : '46 tane'], 'f03-km-o', 'middle', 11.5)}
+        ${ok(370, 112, 414, 112)}${metin(392, 88, ['in the cell', hucre === 'g' ? '23' : '46'], 'f03-km-o', 'middle', 11.5)}
         <g class="f03-km-pano" data-p="C" tabindex="0" role="button" aria-label="Panel C: 22 pairs of autosomes and 1 pair of allosomes">
           <rect class="f03-km-zemin" x="418" y="0" width="302" height="290"/>
           ${metin(570, 18, [hucre === 'g' ? 'one of each of 23 pairs' : '23 pairs'], 'f03-km-t')}
           ${C}
           <rect class="f03-km-kutu" x="636" y="106" width="66" height="82" rx="8"/>
           <text class="f03-km-xx" x="669" y="182" text-anchor="middle">${cinsAd()}</text>
-          ${metin(669, 44, ['Allosomes'], 'f03-km-l f03-km-lc')}${metin(669, 59, ['(cinsiyet', 'chromosomes)', adet(1, 1)], 'f03-km-s', 'middle', 13)}
+          ${metin(669, 44, ['Allosomes'], 'f03-km-l f03-km-lc')}${metin(669, 59, ['(sex', 'chromosomes)', adet(1, 1)], 'f03-km-s', 'middle', 13)}
           ${metin(669, 206, ['XX or XY;', 'only these', 'determine sex'], 'f03-km-s', 'middle', 13)}
           <path class="f03-km-ayr" d="M424 190 v6 H610 v-6 M517 196 v5"/>
           ${metin(517, 216, [`Autosomes · ${adet(22, 22)}`], 'f03-km-l')}${metin(517, 231, ['carry DNA, do not determine sex'], 'f03-km-s')}

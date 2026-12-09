@@ -69,7 +69,7 @@
       nokta(S,a,y,'basic') + nokta(S,b,y,'clin');
   }
   VIZ.a03b_agonist = el => grafik(el,'Dose scale, potency and efficacy','',
-    secim('Dose–response comparison',{abc:'A, B and C',dogru:'Linear dose',log:'Log(doz)',karisim:'A and mixture'}),
+    secim('Dose–response comparison',{abc:'A, B and C',dogru:'Linear dose',log:'Log(dose)',karisim:'A and mixture'}),
     [egri((x,p)=>p.tur==='dogru'?yanit(12*x):referans(x),'basic'),
      egri(x=>yanit(doz(x),5),'clin',true,p=>p.tur==='abc'),
      egri(x=>.42*referans(x),'accent',false,p=>p.tur==='abc'),

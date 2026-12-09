@@ -64,7 +64,7 @@
       nokta(527,208,'Thumb','The thumb applies force by pressing on the back of the pin. [[K6 s. 32]]'),
       nokta(356,289,'Head of the pin','The broad head offers the thumb a wide contact area. [[K6 s. 32]]'),
       nokta(512,576,'Sharp point','The force transmitted to the board acts on a very small area and produces a high pressure. [[K6 s. 32]]'),
-      nokta(679,625,'Tahta','The surface of the board deforms under the pressure applied by the point. [[K6 s. 32]]'),
+      nokta(679,625,'Board','The surface of the board deforms under the pressure applied by the point. [[K6 s. 32]]'),
     ] }],
   });
 

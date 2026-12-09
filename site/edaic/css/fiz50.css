@@ -26,7 +26,7 @@
 @media (max-width:700px){.f50-uzun{grid-template-columns:1fr}}
 .f50-tk{stroke:var(--muted);stroke-width:1.2;opacity:.7}
 .f50-tk.on{stroke:var(--accent);stroke-width:2.6;opacity:1}
-.f50-tk.sol{opacity:.2}
+.f50-tk.f50-sol{opacity:.2}
 .f50-cord.on{stroke:var(--accent);stroke-width:2.4}
 .f50-hit.on path:nth-child(2){stroke:var(--accent)}
 .f50-tab{list-style:none;padding:0;margin:0;display:grid;gap:6px}

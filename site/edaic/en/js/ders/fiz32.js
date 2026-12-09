@@ -165,7 +165,7 @@
       h += `<rect class="f32-bar-tal" data-r="tal" x="${g.xt}" width="${g.bw}" rx="3"/><rect class="f32-bar-def" data-r="def" x="${g.xt}" width="${g.bw}"/><rect class="f32-bar-sun" data-r="sun" x="${g.xs}" width="${g.bw}" rx="3"/>`;
       h += `<text class="f32-tk2" data-r="vt" x="${g.xt + g.bw / 2}" text-anchor="middle"></text><text class="f32-tk2" data-r="vs" x="${g.xs + g.bw / 2}" text-anchor="middle"></text>`;
       h += `<line class="f32-tavan" data-r="tav" x1="${g.ax}" x2="${g.W - 8}"/><text class="f32-tk" data-r="tavt" x="${g.W - 8}" text-anchor="end">flow ceiling</text>`;
-      h += `<text class="f32-lb f32-wrn" text-anchor="middle">${tsp(['Demand', '(VO2)'], g.xt + g.bw / 2, g.ly, 15)}</text><text class="f32-lb f32-okt" text-anchor="middle">${tsp(['With coronary flow', 'sunum (DO2)'], g.xs + g.bw / 2, g.ly, 15)}</text>`;
+      h += `<text class="f32-lb f32-wrn" text-anchor="middle">${tsp(['Demand', '(VO2)'], g.xt + g.bw / 2, g.ly, 15)}</text><text class="f32-lb f32-okt" text-anchor="middle">${tsp(['With coronary flow', 'delivery (DO2)'], g.xs + g.bw / 2, g.ly, 15)}</text>`;
       h += `<g data-r="rz" class="f32-rozet"><rect x="${g.W - 176}" y="5" width="170" height="22" rx="6"/><text x="${g.W - 91}" y="20" text-anchor="middle">ISCHAEMIA: VO2 &gt; DO2</text></g>`;
       h += `<path class="f32-plak" data-r="plk"/><path class="f32-lumen" data-r="lum"/><path class="f32-duvar" data-r="dv"/><g data-r="nok"></g>`;
       h += T(g.tx0, g.tyc - g.th * 1.25 - 6, 'f32-tk', 'coronary artery');
@@ -401,7 +401,7 @@
       h += T(L.plx[0], L.plx[1], 'f32-lb', 'cardiac plexus', 'middle') + T(L.horn[0], L.horn[1], 'f32-lb', 'dorsal horn', L.horn[2]) + T(L.seg[0], L.seg[1], 'f32-tk', 'same spinal segment', 'middle');
       h += Ln(L.horn[2] === 'start' ? L.horn[0] - 3 : L.horn[0] - 72, L.horn[1] + 3, cx + 30, cy - 34, 'f32-kilavuz');
       h += `<text x="${L.beyne[0]}" y="${L.beyne[1]}" class="f32-lb" text-anchor="${L.beyne[2]}" data-r="bt">beyne</text>`;
-      if (L.etk) h += `<text class="f32-lb f32-bsc" text-anchor="middle">${tsp(['unmyelinated afferent', 'sympathetic neurone'], 400, 106, 15)}</text>` + T(400, 290, 'f32-lb f32-acc', 'deri (dermatom) afferenti', 'middle');
+      if (L.etk) h += `<text class="f32-lb f32-bsc" text-anchor="middle">${tsp(['unmyelinated afferent', 'sympathetic neurone'], 400, 106, 15)}</text>` + T(400, 290, 'f32-lb f32-acc', 'skin (dermatome) afferent', 'middle');
       // nakil: kopuk yol işareti
       h += `<g data-r="kes" class="f32-kes"></g><g data-r="nok"></g>`;
       const sz = P(150, 212);
@@ -409,7 +409,7 @@
       el.innerHTML = `${adimHtml(ADIM)}
         <div class="f32-ctl">${segHtml('Patient group', 'g', [['tipik', 'Typical'], ['diyabet', 'Diabetes'], ['nakil', 'Heart transplant'], ['kadin', 'Woman']], s.g)}</div>
         <div class="f32-ya-sahne">${svgAc(L.W, L.H, 'f32-ya-svg', 'Pathway from the ischaemic heart via afferent sympathetic neurones and the cardiac plexus to the dorsal horn of the spinal cord, and the areas of referred pain', h)}</div>
-        <div class="f32-cipler" data-r="cip"><span class="f32-cip-bas">Accompanying symptoms:</span>${['terleme', 'nausea / vomiting', 'dispne', 'senkop', 'yorgunluk'].map((c) => `<span class="tag">${c}</span>`).join('')}</div>
+        <div class="f32-cipler" data-r="cip"><span class="f32-cip-bas">Accompanying symptoms:</span>${['sweating', 'nausea / vomiting', 'dyspnoea', 'syncope', 'fatigue'].map((c) => `<span class="tag">${c}</span>`).join('')}</div>
         <div class="f32-cipler" data-r="rzt"></div>
         <div class="legend"><span><i class="f32-li-a"></i>unmyelinated afferent sympathetic neurone</span><span><i class="f32-li-b"></i>skin (dermatome) afferent</span><span><i class="f32-li-zk"></i>solid: classic radiation</span><span><i class="f32-li-zo"></i>dashed: possible radiation</span></div>
         <p class="f32-not" data-r="not">Silent MI: up to half of MIs present without symptoms or with atypical symptoms. Most of these patients develop pathological Q waves. Mortality is similar to that of recognised MI. <span data-r="notref"></span></p>`;
@@ -420,7 +420,7 @@
       if (R.a1.getPointAtLength) {
         const m = R.a1.getPointAtLength(R.L.a1 * 0.5), m2 = R.a1.getPointAtLength(R.L.a1 * 0.5 + 2);
         const ang = Math.atan2(m2.y - m.y, m2.x - m.x) * 180 / Math.PI;
-        R.kes.innerHTML = `<g transform="translate(${r1(m.x)},${r1(m.y)}) rotate(${r1(ang)})"><rect x="-6" y="-6" width="12" height="12" class="f32-bosluk"/><line x1="-6" y1="-8" x2="-6" y2="8"/><line x1="6" y1="-8" x2="6" y2="8"/></g>` + T(m.x + (L.etk ? 0 : 14), m.y + (L.etk ? -16 : 4), 'f32-tk f32-crt', 'denerve', L.etk ? 'middle' : 'start');
+        R.kes.innerHTML = `<g transform="translate(${r1(m.x)},${r1(m.y)}) rotate(${r1(ang)})"><rect x="-6" y="-6" width="12" height="12" class="f32-bosluk"/><line x1="-6" y1="-8" x2="-6" y2="8"/><line x1="6" y1="-8" x2="6" y2="8"/></g>` + T(m.x + (L.etk ? 0 : 14), m.y + (L.etk ? -16 : 4), 'f32-tk f32-crt', 'denervated', L.etk ? 'middle' : 'start');
       }
       R.nok.innerHTML = Array.from({ length: 10 }, (_, k) => `<circle r="3.6" class="${k < 6 ? 'f32-nk-a' : 'f32-nk-b'}"/>`).join('');
       R.noks = [...R.nok.children];
@@ -508,7 +508,7 @@
       R.pk = [pk0, pk1];
       const lt = A.yc - A.lh, lb = A.yc + A.lh;
       const plakUst = lb - 0.3 * 2 * A.lh;
-      let h = T(A.t[0], A.t[1], 'f32-bas', 'Coronary artery') + T(V.t[0], V.t[1], 'f32-bas', 'Left ventricular wall', 'middle') + T(E.t[0], E.t[1], 'f32-bas', 'EKG', 'middle');
+      let h = T(A.t[0], A.t[1], 'f32-bas', 'Coronary artery') + T(V.t[0], V.t[1], 'f32-bas', 'Left ventricular wall', 'middle') + T(E.t[0], E.t[1], 'f32-bas', 'ECG', 'middle');
       h += Rc(A.x0, lt - A.dw, A.x1 - A.x0, A.dw, 'f32-ad', ' rx="4"') + Rc(A.x0, lb, A.x1 - A.x0, A.dw, 'f32-ad', ' rx="4"') + Rc(A.x0, lt, A.x1 - A.x0, 2 * A.lh, 'f32-alum');
       h += `<path d="M${pk0},${lb} C${pk0 + 14},${plakUst} ${pk1 - 14},${plakUst} ${pk1},${lb} Z" class="f32-aterom"/>`;
       h += `<path d="M${pm - 22},${plakUst + 5} l7,-5 l6,6 l7,-6 l6,6 l7,-5" class="f32-catlak" data-r="cat"/>`;
@@ -517,13 +517,13 @@
       // ventrikül kesiti
       h += `<circle cx="${V.cx}" cy="${V.cy}" r="${(V.ro + V.ri) / 2}" class="f32-lvd" stroke-width="${V.ro - V.ri}"/><path data-r="has" class="f32-hasar"/>`;
       h += `<circle cx="${V.cx}" cy="${V.cy}" r="${V.ri}" class="f32-lvc"/><circle cx="${V.cx}" cy="${V.cy}" r="${V.ro}" class="f32-lvc"/>`;
-      h += T(V.cx, V.cy - V.ri + 18, 'f32-tk', 'endokard', 'middle') + T(V.cx, V.cy + 4, 'f32-tk', 'LV cavity', 'middle') + T(V.cx, V.cy + V.ro + 16, 'f32-tk', 'epikard', 'middle');
+      h += T(V.cx, V.cy - V.ri + 18, 'f32-tk', 'endocardium', 'middle') + T(V.cx, V.cy + 4, 'f32-tk', 'LV cavity', 'middle') + T(V.cx, V.cy + V.ro + 16, 'f32-tk', 'epicardium', 'middle');
       h += `<text data-r="hast" class="f32-lb f32-crt" text-anchor="middle" x="${V.cx}" y="${V.cy + V.ro + 34}"></text>`;
       // EKG
       h += Ln(E.x0, E.yb, E.x0 + E.w, E.yb, 'f32-izo') + `<path data-r="ekn" class="f32-ekg-ref"/><path data-r="ek" class="f32-ekg"/>`;
       h += `<text data-r="ekt" class="f32-lb" text-anchor="middle" x="${E.x0 + E.w / 2}" y="${E.yb + 64}"></text>`;
       h += T(E.x0 + E.w / 2, E.yb + 82, 'f32-tk', 'dashed: normal ST', 'middle');
-      el.innerHTML = `${adimHtml(ADIM)}<div class="f32-ctl">${segHtml('Occlusion', 't', [['kismi', 'Partial'], ['tam', 'Tam']], s.t)}</div>
+      el.innerHTML = `${adimHtml(ADIM)}<div class="f32-ctl">${segHtml('Occlusion', 't', [['kismi', 'Partial'], ['tam', 'Complete']], s.t)}</div>
         ${svgAc(G.W, G.H, 'f32-ti-svg', 'Plaque rupture and thrombus in a coronary artery; depth of damage in the left ventricular wall and ECG change', h)}`;
       R.has = null;
       el.querySelectorAll('[data-r]').forEach((e) => { R[e.dataset.r] = e; });
@@ -570,7 +570,7 @@
     const tw = tween(ciz, 600);
     const metin = () => {
       const son = s.i === 2, tam = s.t === 'tam';
-      R.hast.textContent = son ? (tam ? 'tam kat (transmural)' : 'partial-thickness (subendocardial)') : '';
+      R.hast.textContent = son ? (tam ? 'full thickness (transmural)' : 'partial-thickness (subendocardial)') : '';
       R.ekt.textContent = son ? (tam ? 'ST elevation' : 'ST depression + inverted T wave') : 'normal';
       R.ekt.setAttribute('class', 'f32-lb' + (son ? ' f32-crt' : ''));
       el.querySelectorAll('[data-t]').forEach((b) => { b.disabled = !son; });
@@ -616,14 +616,14 @@
   VIZ.f32_ekg = (el) => {
     const capY = capYazici(el);
     const BOL = {
-      inferior: { ad: 'Inferior', der: { II: 1, III: 1, aVF: 1 }, dt: 'II, III, aVF', st: 'elevasyon', ar: ['rca', 'piv'], art: 'right coronary (RCA) + posterior interventricular', ya: ['inferior'],
+      inferior: { ad: 'Inferior', der: { II: 1, III: 1, aVF: 1 }, dt: 'II, III, aVF', st: 'elevation', ar: ['rca', 'piv'], art: 'right coronary (RCA) + posterior interventricular', ya: ['inferior'],
         not: 'The RCA often supplies the SA and AV nodes: occlusion can cause hypotension and bradycardia; complete heart block is a common presentation of inferior STEMI. [[K1 s. 142]]' },
-      lateral: { ad: 'Lateral', der: { I: 1, aVL: 1, V5: 1, V6: 1 }, dt: 'I, aVL, V5, V6', st: 'elevasyon', ar: ['cx'], art: 'sirkumfleks', ya: ['lateral'], not: 'The infarct causes left ventricular dysfunction. [[K1 s. 142]]' },
-      septal: { ad: 'Septal', der: { V1: 1, V2: 1 }, dt: 'V1, V2', st: 'elevasyon', ar: ['lad'], art: 'septal branch of the LAD', ya: ['septal'], not: 'The bundle of His lies in the septum: the infarct can cause LBBB. [[K1 s. 142]]' },
-      apikal: { ad: 'Apical', der: { V3: 1, V4: 1 }, dt: 'V3, V4', st: 'elevasyon', ar: ['lad', 'piv'], art: 'distal LAD or, in a right-dominant circulation, the posterior interventricular artery', ya: ['apikal'], not: 'Apical involvement is associated with mural thrombus. [[K1 s. 142–143]]' },
-      anterior: { ad: 'Anterior', der: { I: 1, aVL: 1, V1: 1, V2: 1, V3: 1, V4: 1, V5: 1, V6: 1 }, dt: 'I, aVL, V1–V6 (up to eight)', st: 'elevasyon', ar: ['lad'], art: 'LAD', ya: ['anterior', 'septal'],
+      lateral: { ad: 'Lateral', der: { I: 1, aVL: 1, V5: 1, V6: 1 }, dt: 'I, aVL, V5, V6', st: 'elevation', ar: ['cx'], art: 'circumflex', ya: ['lateral'], not: 'The infarct causes left ventricular dysfunction. [[K1 s. 142]]' },
+      septal: { ad: 'Septal', der: { V1: 1, V2: 1 }, dt: 'V1, V2', st: 'elevation', ar: ['lad'], art: 'septal branch of the LAD', ya: ['septal'], not: 'The bundle of His lies in the septum: the infarct can cause LBBB. [[K1 s. 142]]' },
+      apikal: { ad: 'Apical', der: { V3: 1, V4: 1 }, dt: 'V3, V4', st: 'elevation', ar: ['lad', 'piv'], art: 'distal LAD or, in a right-dominant circulation, the posterior interventricular artery', ya: ['apikal'], not: 'Apical involvement is associated with mural thrombus. [[K1 s. 142–143]]' },
+      anterior: { ad: 'Anterior', der: { I: 1, aVL: 1, V1: 1, V2: 1, V3: 1, V4: 1, V5: 1, V6: 1 }, dt: 'I, aVL, V1–V6 (up to eight)', st: 'elevation', ar: ['lad'], art: 'LAD', ya: ['anterior', 'septal'],
         not: 'Complete occlusion leaves a large part of the LV ischaemic: severe LV dysfunction, ventricular septal defect, aneurysm. [[K1 s. 143]]' },
-      posterior: { ad: 'Posterior', der: { V1: -1, V2: -1, V3: -1, V4: -1 }, dt: 'V1, V2, V3, V4', st: 'depresyon', ar: ['cx', 'piv'], art: 'circumflex + posterior interventricular', ya: ['posterior'],
+      posterior: { ad: 'Posterior', der: { V1: -1, V2: -1, V3: -1, V4: -1 }, dt: 'V1, V2, V3, V4', st: 'depression', ar: ['cx', 'piv'], art: 'circumflex + posterior interventricular', ya: ['posterior'],
         not: 'Difficult to diagnose: ST depression is seen in the anterior leads; causes LV dysfunction. [[K1 s. 143]]' },
       solana: { ad: 'Left main', der: { I: -1, II: -1, V4: -1, V5: -1, V6: -1, aVR: 1 }, dt: 'I, II, V4, V5, V6 · aVR', st: 'widespread depression · elevation in aVR', ar: ['lm', 'lad', 'cx'], art: 'left main stem (common trunk of the LAD and circumflex arteries)', ya: ['anterior', 'septal', 'lateral', 'apikal'],
         not: 'Widespread ST depression, often in I, II and V4–6; ST elevation in aVR. [[K1 s. 142]]' },
@@ -644,9 +644,9 @@
     let s = null, R = {};
     const kalpSvg = () => {
       let h = `<path d="M62,120 C58,82 98,62 140,70 C180,58 236,66 262,104 C284,140 272,200 240,250 C222,280 202,305 188,322 C150,300 100,262 76,214 C62,186 62,150 62,120 Z" class="f32-kalp-d"/>`;
-      h += `<ellipse cx="252" cy="292" rx="34" ry="21" class="f32-yama f32-yama-arka" data-ya="posterior"/>` + T(252, 297, 'f32-tk', 'arka', 'middle');
+      h += `<ellipse cx="252" cy="292" rx="34" ry="21" class="f32-yama f32-yama-arka" data-ya="posterior"/>` + T(252, 297, 'f32-tk', 'posterior', 'middle');
       for (const k in YAMA) h += `<path d="${YAMA[k]}" class="f32-yama" data-ya="${k}"/>`;
-      h += `<rect x="112" y="22" width="34" height="60" rx="12" class="f32-aort"/>` + T(129, 16, 'f32-tk', 'aort', 'middle');
+      h += `<rect x="112" y="22" width="34" height="60" rx="12" class="f32-aort"/>` + T(129, 16, 'f32-tk', 'aorta', 'middle');
       for (const k in ARTER) h += `<path d="${ARTER[k]}" class="f32-ar" data-ar="${k}"/>`;
       h += `<path d="M130,272 C150,290 170,306 186,318" class="f32-ar f32-ar-arka" data-ar="piv"/><path d="M258,222 C254,250 246,268 238,282" class="f32-ar f32-ar-arka" data-ar="cx"/>`;
       h += `<text x="152" y="70" class="f32-tk2 f32-hale">left main</text><text x="200" y="85" class="f32-tk2 f32-hale">circumflex</text><text x="186" y="198" class="f32-tk2 f32-hale">LAD</text><text x="58" y="150" class="f32-tk2 f32-hale" text-anchor="end">RCA</text>`;
@@ -865,14 +865,14 @@
       let h = '';
       // tıkalı koroner simgesi
       h += Rc(6, vc - 13, 40, 26, 'f32-ad', ' rx="6"') + Rc(6, vc - 8, 40, 16, 'f32-alum') + `<g data-r="trb" class="f32-trombus"><circle cx="30" cy="${vc}" r="7" class="f32-tr-t"/><circle cx="22" cy="${vc - 3}" r="5" class="f32-tr-t"/><circle cx="24" cy="${vc + 4}" r="4.5" class="f32-tr-t"/></g>`;
-      h += T(4, 22, 'f32-tk', 'koroner');
+      h += T(4, 22, 'f32-tk', 'coronary');
       // kılcal damar: duvarlar (endotel hücreleri) değişken çizilir
       h += `<rect data-r="lum" x="${vx0}" width="${vx1 - vx0}" class="f32-alum"/><g data-r="end"></g><g data-r="lok"></g><g data-r="kt"></g><g data-r="nok"></g><g data-r="no"></g>`;
       h += `<text data-r="noT" x="${vx0}" y="${vt - 20}" class="f32-lb f32-okt"></text><text data-r="infT" x="${vx1}" y="${vt - 20}" class="f32-lb f32-wrn" text-anchor="end">inflamasyon</text>`;
       // metabolizma çubuğu ve temizleyiciler çipi
       const tw0 = dar ? 214 : 210, myM = dar ? my + 26 : my;
       h += `<g data-r="tem" class="f32-tem"><rect x="${vx0}" y="${my - 14}" width="${tw0}" height="23" rx="11.5"/><text x="${vx0 + tw0 / 2}" y="${my + 2}" text-anchor="middle">free radical scavengers</text></g>`;
-      h += T(W - 118, myM + 2, 'f32-tk', 'metabolizma', 'end') + Rc(W - 112, myM - 7, 100, 10, 'f32-met-z', ' rx="5"') + `<rect data-r="met" x="${W - 112}" y="${myM - 7}" height="10" rx="5" class="f32-met"/>`;
+      h += T(W - 118, myM + 2, 'f32-tk', 'metabolism', 'end') + Rc(W - 112, myM - 7, 100, 10, 'f32-met-z', ' rx="5"') + `<rect data-r="met" x="${W - 112}" y="${myM - 7}" height="10" rx="5" class="f32-met"/>`;
       // miyositler
       h += `<g data-r="miy"></g><g data-r="ca"></g><g data-r="ros"></g>`;
       h += `<text data-r="rosT" x="${W - 10}" y="${H - 8}" class="f32-lb f32-crt" text-anchor="end">ROS</text><text data-r="caT" x="${vx0}" y="${H - 8}" class="f32-lb f32-bsc">Ca²⁺ · ion imbalance</text>`;
@@ -901,7 +901,7 @@
       R.lok.innerHTML = i >= 2 ? [0.3, 0.55, 0.8].map((u) => `<circle cx="${r1(vx0 + u * (vx1 - vx0))}" cy="${vt + dar + 7}" r="6.5" class="f32-lokosit"/>`).join('') : '';
       R.infT.style.opacity = i >= 2 ? 1 : 0;
       // mikrotrombüs
-      R.kt.innerHTML = i >= 3 ? `<g class="f32-trombus"><circle cx="${r1(vx0 + 0.45 * (vx1 - vx0))}" cy="${vb - dar - 7}" r="6" class="f32-tr-t"/><circle cx="${r1(vx0 + 0.45 * (vx1 - vx0) + 9)}" cy="${vb - dar - 5}" r="4.5" class="f32-tr-t"/></g>` + T(vx0 + 0.45 * (vx1 - vx0) + 2, vb + 24, 'f32-tk f32-crt', 'tromboz · emboli', 'middle') : '';
+      R.kt.innerHTML = i >= 3 ? `<g class="f32-trombus"><circle cx="${r1(vx0 + 0.45 * (vx1 - vx0))}" cy="${vb - dar - 7}" r="6" class="f32-tr-t"/><circle cx="${r1(vx0 + 0.45 * (vx1 - vx0) + 9)}" cy="${vb - dar - 5}" r="4.5" class="f32-tr-t"/></g>` + T(vx0 + 0.45 * (vx1 - vx0) + 2, vb + 24, 'f32-tk f32-crt', 'thrombosis · emboli', 'middle') : '';
       // NO
       const noSay = i >= 2 ? 2 : 6;
       R.no.innerHTML = Array.from({ length: noSay }, (_, k) => `<circle cx="${r1(vx0 + 14 + k * ((vx1 - vx0 - 28) / Math.max(1, noSay - 1)))}" cy="${vt - 14 + dar}" r="4" class="f32-no"/>`).join('');
@@ -916,7 +916,7 @@
         if (k === 1 && i >= 3) {
           const parc = [[mx0 + 14, 0.22], [mx0 + 0.32 * (mx1 - mx0), 0.16], [mx0 + 0.56 * (mx1 - mx0), 0.2]];
           parc.forEach(([x, w]) => { m += Rc(x, y + 5, w * (mx1 - mx0), mh - 10, 'f32-miy f32-miy-h', ' rx="8"'); });
-          m += T(mx1 - 4, y + mh / 2 + 5, 'f32-tk f32-crt', 'apoptoz', 'end');
+          m += T(mx1 - 4, y + mh / 2 + 5, 'f32-tk f32-crt', 'apoptosis', 'end');
         } else {
           m += Rc(mx0, y, mx1 - mx0, mh, 'f32-miy' + (k === 2 && i >= 3 ? ' f32-miy-k' : ''), ' rx="10"');
           for (let x = mx0 + 16; x < mx1 - 10; x += 14) m += Ln(x, y + 5, x, y + mh - 5, 'f32-cizgi');
@@ -981,7 +981,7 @@
       const by = G.ax - 8 - G.bh;
       const ux0 = W * 0.64, ux1 = W - 10;
       let h = `<defs><clipPath id="f32-ok-clip"><rect data-r="clip" x="0" y="0" height="${H}" width="${W}"/></clipPath></defs>`;
-      h += Ln(6, G.ax, W - 10, G.ax, 'f32-eks', ' marker-end="url(#f32-ook)"') + okMarker('f32-ook') + T(W - 10, G.ax + 16, 'f32-tk', 'zaman', 'end');
+      h += Ln(6, G.ax, W - 10, G.ax, 'f32-eks', ' marker-end="url(#f32-ook)"') + okMarker('f32-ook') + T(W - 10, G.ax + 16, 'f32-tk', 'time', 'end');
       h += `<g clip-path="url(#f32-ok-clip)"><g data-r="on"></g>${Rc(ux0, by, ux1 - ux0, G.bh, 'f32-blok-uzun', ' rx="5"')}</g>`;
       h += T((ux0 + ux1) / 2, by + 18, 'f32-blok-t', 'prolonged ischaemia', 'middle');
       R.geo = { by, ux0 };
@@ -998,7 +998,7 @@
       const { W } = G, { by } = R.geo, bh = G.bh, k = s.k;
       if (k === 'yok') return '';
       const ty = by - 8;
-      if (k === 'anes') return Rc(W * 0.05, by + 4, W * 0.5, bh - 8, 'f32-ilac', ' rx="9"') + T(W * 0.05, ty, 'f32-lb f32-cln', W < 400 ? 'izofluran (koroner baypas)' : 'izofluran (koroner baypas cerrahisi)');
+      if (k === 'anes') return Rc(W * 0.05, by + 4, W * 0.5, bh - 8, 'f32-ilac', ' rx="9"') + T(W * 0.05, ty, 'f32-lb f32-cln', W < 400 ? 'isoflurane (coronary bypass)' : 'isoflurane (coronary bypass surgery)');
       let h = '';
       for (let j = 0; j < 3; j++) {
         const x = W * (0.06 + j * 0.17);

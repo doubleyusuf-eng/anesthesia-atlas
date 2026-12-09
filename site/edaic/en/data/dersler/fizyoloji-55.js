@@ -34,7 +34,7 @@ VERI.sorular['fiz55-3'] = {
 };
 
 const D55_NAV = [
-  ['d55-igcik', 'Muscle spindle'], ['d55-yanit', 'Ia and II fibres'], ['d55-koakt', 'α–γ koaktivasyonu'], ['d55-golgi', 'Golgi tendon organ'],
+  ['d55-igcik', 'Muscle spindle'], ['d55-yanit', 'Ia and II fibres'], ['d55-koakt', 'α–γ coactivation'], ['d55-golgi', 'Golgi tendon organ'],
   ['d55-refleks', 'Reflex arc'], ['d55-diz', 'Knee-jerk reflex'], ['d55-tonus', 'Tone and spinal shock'],
   ['d55-p1', 'Part I'], ['d55-p2', 'Part II'], ['d55-ozet', 'Summary'],
 ];

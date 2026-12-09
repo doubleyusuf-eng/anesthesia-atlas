@@ -130,7 +130,7 @@
         tx(gK, kx + kw / 4, ky + kh / 2 + 4, 'Right', 'f33-t', 'middle'); tx(gK, kx + kw / 4, ky + kh / 2 + 17, 'kalp', 'f33-ts', 'middle');
         tx(gK, kx + kw * 0.75, ky + kh / 2 + 4, 'Left', 'f33-t', 'middle'); tx(gK, kx + kw * 0.75, ky + kh / 2 + 17, 'kalp', 'f33-ts', 'middle');
       }
-      const at = tx(svg, L.atr[0], L.atr[1], 'atriyum', 'f33-atr-t', L.atr[2]); at.setAttribute('data-atrt', '1');
+      const at = tx(svg, L.atr[0], L.atr[1], 'atrium', 'f33-atr-t', L.atr[2]); at.setAttribute('data-atrt', '1');
       // organlar
       Object.keys(L.org).forEach((k) => {
         const [cx, cy, w, h] = L.org[k];
@@ -230,7 +230,7 @@
     let dar = false, ton = false, f = 0, sec = null, t = 0, E = {}, svg, gHap, refYol, L1 = 0, Lt = 0;
     el.innerHTML = `<div class="btn-row f33-ust"><button type="button" class="btn" data-ton aria-pressed="false">Increase venous tone</button><button type="button" class="btn ghost" data-sif>Reset</button></div>
       <div class="f33-svgk"></div>
-      <div class="legend f33-lej">${DIL.map(([k, a]) => `<span data-l="${k}"><i class="f33-i-${RENK[k]}"></i><b data-lp="${k}"></b> ${a}<em class="f33-tems" data-lt="${k}">temsilî</em></span>`).join('')}<span class="tag basic">Venous system: 65% · reservoir &gt; 1000 mL</span></div>`;
+      <div class="legend f33-lej">${DIL.map(([k, a]) => `<span data-l="${k}"><i class="f33-i-${RENK[k]}"></i><b data-lp="${k}"></b> ${a}<em class="f33-tems" data-lt="${k}">representative</em></span>`).join('')}<span class="tag basic">Venous system: 65% · reservoir &gt; 1000 mL</span></div>`;
     const kut = el.querySelector('.f33-svgk');
     const P = () => { const e = ease(f), o = {}; for (const k in DIN) o[k] = lerp(DIN[k], TON[k], e); return o; };
 
@@ -246,8 +246,8 @@
       ['lv', 'ra', 'rv', 'la'].forEach((k) => { E[k].t = tx(E[k].g, 0, 0, k.toUpperCase(), 'f33-t', 'middle'); });
       ['art', 'cap', 'ven', 'pulm'].forEach((k) => { E[k].ad = tx(svg, 0, 0, '', 'f33-t', 'middle'); E[k].p = tx(svg, 0, 0, '', 'f33-p', 'middle'); });
       E.kalpP = tx(svg, 0, 0, '', 'f33-ts', 'middle');
-      E.sa1 = tx(svg, 0, 0, dar ? 'arterler · arterioller' : 'arterler', 'f33-ts', 'middle'); E.sa2 = tx(svg, 0, 0, 'arterioller', 'f33-ts', 'middle');
-      E.sv1 = tx(svg, 0, 0, dar ? 'venules · veins' : 'venules', 'f33-ts', 'middle'); E.sv2 = tx(svg, 0, 0, 'venler', 'f33-ts', 'middle');
+      E.sa1 = tx(svg, 0, 0, dar ? 'arteries · arterioles' : 'arteries', 'f33-ts', 'middle'); E.sa2 = tx(svg, 0, 0, 'arterioles', 'f33-ts', 'middle');
+      E.sv1 = tx(svg, 0, 0, dar ? 'venules · veins' : 'venules', 'f33-ts', 'middle'); E.sv2 = tx(svg, 0, 0, 'venules', 'f33-ts', 'middle');
       if (dar) E.sa2.style.display = E.sv2.style.display = 'none';
       E.vd = tx(svg, 0, 0, 'venous return ↑', 'f33-vd', 'middle');
       refYol = mk('path', { fill: 'none', stroke: 'none' }, svg);
@@ -290,7 +290,7 @@
         T(E.sv1, 376, yc + hV / 2 + 14); T(E.sv2, 433, yc + hV / 2 + 14);
         const hP = p.pulm * sc;
         R(E.pulm.r, 80, yT - hP / 2, 382, hP); T(E.pulm.ad, 200, yT + 4.5, 'Pulmonary circulation'); T(E.pulm.p, 340, yT + 5, yuz(p.pulm));
-        T(E.kalpP, 34, yc + ch / 2 + 14, 'kalp ' + yuz(p.kalp));
+        T(E.kalpP, 34, yc + ch / 2 + 14, 'heart ' + yuz(p.kalp));
         E.yol.setAttribute('d', `M58 ${yc} H492 M516 ${yc - ch / 2} V${yT + ch / 2} M492 ${yT} H${462} M80 ${yT} H58 M34 ${yT + ch / 2} V${yc - ch / 2}`);
         T(E.vd, 554, yc + ch / 2 + 18, null); E.vd.setAttribute('text-anchor', 'end');
         yolPts = [[405, yc], [516, yc], [516, yT], [34, yT], [34, yc], [137, yc]];
@@ -315,7 +315,7 @@
         R(E.la.r, xR - cw / 2, yLA - ch / 2, cw, ch); T(E.la.t, xR, yLA + 5);
         const hP = Math.max(p.pulm * sc, 17), wP = 112, yPc = (yLA + yRV) / 2;
         R(E.pulm.r, xR - wP / 2, yPc - hP / 2, wP, hP); T(E.pulm.ad, xR, yPc - hP / 2 - 8, 'Pulmonary'); T(E.pulm.p, xR, yPc + 5, yuz(p.pulm));
-        T(E.kalpP, X - cw / 2 - 8, yLV + 5, 'kalp ' + yuz(p.kalp)); E.kalpP.setAttribute('text-anchor', 'end');
+        T(E.kalpP, X - cw / 2 - 8, yLV + 5, 'heart ' + yuz(p.kalp)); E.kalpP.setAttribute('text-anchor', 'end');
         E.yol.setAttribute('d', `M${X} ${yLV + ch / 2} V${yb} M${X + W / 2} ${yRA} H${xR - cw / 2} M${xR} ${yRA - ch / 2} V${yRV + ch / 2} M${xR} ${yRV - ch / 2} V${yPc + hP / 2} M${xR} ${yPc - hP / 2 - 22} V${yLA + ch / 2} M${xR - cw / 2} ${yLA} H${X + cw / 2}`);
         T(E.vd, xR, yRA + ch / 2 + 16, null);
         yolPts = [[X, yv + hv * 0.7], [X, yRA], [xR, yRA], [xR, yLA], [X, yLA], [X, ya + ha / 2]];
@@ -399,7 +399,7 @@
       const X = (t) => G.x0 + (t / 4) * (G.x1 - G.x0), Yp = (p) => G.yb - (p / 150) * (G.yb - G.yt);
       G.X = X; G.Y = Yp;
       E.hipB = mk('rect', { x: X(1), y: G.yt, width: X(2) - X(1), height: G.yb - G.yt, class: 'f33-hipb' }, svg);
-      E.hipT = tx(svg, X(1.5), G.yt + 54, 'hipoksi', 'f33-ts f33-warn', 'middle');
+      E.hipT = tx(svg, X(1.5), G.yt + 54, 'hypoxia', 'f33-ts f33-warn', 'middle');
       [0, 25, 50, 100, 150].forEach((v) => { mk('line', { x1: G.x0, x2: G.x1, y1: Yp(v), y2: Yp(v), class: 'f33-izgara' }, svg); tx(svg, G.x0 - 6, Yp(v) + 4, String(v), 'f33-tk', 'end'); });
       for (let i = 1; i < 4; i++) mk('line', { x1: X(i), x2: X(i), y1: G.yt, y2: G.yb, class: 'f33-izgara f33-izgara-k' }, svg);
       tx(svg, G.x0 - 6, G.yt - 6 < 10 ? 11 : G.yt - 6, 'mmHg', 'f33-tk', 'start');
@@ -616,7 +616,7 @@
         for (let k = 0; k < n; k++) {
           const cx = n === 1 ? (x0 + x1) / 2 : lerp(x0 + rr + 6, x1 - rr - 6, k / (n - 1)), cy = (ya + yb) / 2;
           mk('circle', { cx, cy, r: rr, class: 'f33-dmr' }, g);
-          if (i === 6) tx(g, cx, cy + 4.5, k ? 'SVK' : 'IVC', 'f33-t', 'middle');
+          if (i === 6) tx(g, cx, cy + 4.5, k ? 'SVC' : 'IVC', 'f33-t', 'middle');
         }
       } else {
         let s = 5 + i; const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
@@ -652,7 +652,7 @@
       }
       serit();
       el.querySelector('[data-r="q"]').textContent = sayi(Q) + ' mL/s';
-      el.querySelector('[data-r="a"]').textContent = (i === 3 ? '≈ ' : '') + sayi(A[i]) + ' cm²' + ([0, 3, 6].includes(i) ? '' : ' (temsilî)');
+      el.querySelector('[data-r="a"]').textContent = (i === 3 ? '≈ ' : '') + sayi(A[i]) + ' cm²' + ([0, 3, 6].includes(i) ? '' : ' (representative)');
       el.querySelector('[data-r="v"]').textContent = i === 3 ? `${sayi(Q / 4000)} cm/s = ${sayi(Q / 400)} mm/s` : (i === 6 && Q === 80 ? '12 cm/s (80/7 ≈ 11,4)' : sayi(Vh(i)) + ' cm/s');
       el.querySelector('[data-qo]').textContent = Q + ' mL/s'; el.querySelector('[data-sv]').textContent = Q + ' mL';
       capYaz(el, capMetin());

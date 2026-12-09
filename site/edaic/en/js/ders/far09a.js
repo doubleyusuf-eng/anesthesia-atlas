@@ -24,7 +24,7 @@
   const gozlemler = {
     'Correlation': 'With both axes on logarithmic scales, MAC falls as the oil:gas partition coefficient rises. [[K3 s. 106]]',
     'Temperature': 'A 1 °C rise in temperature and a volatile agent cause a similar thickening. As temperature rises, the anaesthetic effect weakens. [[K3 s. 106]]',
-    İzomerler: 'R- and S-etomidate dissolve equally in lipid. Only the R isomer is anaesthetic. [[K3 s. 105]]',
+    'Isomers': 'R- and S-etomidate dissolve equally in lipid. Only the R isomer is anaesthetic. [[K3 s. 105]]',
   };
 
   function korelasyon(S) {

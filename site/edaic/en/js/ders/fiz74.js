@@ -255,7 +255,7 @@
       s += D74_akis(S, path, t, count, high ? 'muted' : 'ok', 2);
       const bound = Math.round(p.hepsidin / 17);
       for (let j = 0; j < bound; j++) s += S.daire(cx - 48 + j * 19, 531, 5, { dolgu: 'warn', renk: 'warn' });
-      s += S.t(S.dar ? 180 : 320, 589, ['Liver → hepcidin: ' + (p.hepsidin <= 33 ? 'low' : p.hepsidin <= 66 ? 'orta' : 'high')], { a: 'middle', c: 'k', renk: 'warn' });
+      s += S.t(S.dar ? 180 : 320, 589, ['Liver → hepcidin: ' + (p.hepsidin <= 33 ? 'low' : p.hepsidin <= 66 ? 'medium' : 'high')], { a: 'middle', c: 'k', renk: 'warn' });
       s += S.ok([[left + 10, 595], [left + 10, 509], [cx - 73, 509]], { renk: 'warn' });
       s += D74_kutu(S, left, 625, w, 68, ['Fe²⁺ → Fe³⁺ (oxidation)', 'Fe³⁺ + transferrin'], 'ok');
       s += D74_akis(S, [[cx, 693], [cx, 723]], t, count, 'ok');
@@ -283,7 +283,7 @@
       s += S.t(x + w / 2, y + 22, 'Vessel', { a: 'middle', c: 'k' });
       s += S.kutu(x + 10, y + 33, w - 20, 29, { renk: 'crit', dolgu: 'crit-soft' });
       for (let j = 0; j < Math.round(p.hct * 20); j++) s += S.daire(x + 17 + (j % 7) * (w - 37) / 6, y + 41 + Math.floor(j / 7) * 13, 3, { dolgu: 'crit', renk: 'crit' });
-      s += S.t(x + w / 2, y + 84, ['Resistance ∝', 'viskozite'], { a: 'middle', c: 'k' });
+      s += S.t(x + w / 2, y + 84, ['Resistance ∝', 'viscosity'], { a: 'middle', c: 'k' });
       s += S.kutu(x + 10, y + 120, (w - 20) * D74_vis(p.hct) / 6, 9, { dolgu: color, renk: color, r: 2 });
       s += S.t(X(0.69), Y(0.55), ['Threshold: > ' + D74_esik(p).toFixed(2), 'Polycythaemia →'], { a: 'end', c: 'k', renk: 'warn' });
       return s;

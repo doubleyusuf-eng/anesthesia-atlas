@@ -128,7 +128,7 @@
   // Na⁺, Cl⁻ (mmol/L), hesaplanan ozmolarite (mOsm/L), etkin ozmolalite (mOsm/kg).
   const sivi = {
     'Hartmann': [131,111,278,256], '0.9% NaCl': [154,154,308,286],
-    'Plasma-lyte': [140,98,295,271], '%5 glukoz': [0,0,278,0],
+    'Plasma-lyte': [140,98,295,271], '5% glucose': [0,0,278,0],
   };
   const sayi = n => n.toLocaleString('en-GB', { maximumFractionDigits: 2 });
   VIZ.a21a_kristalloid = el => SEKIL.grafik(el, {
@@ -190,7 +190,7 @@
 
   VIZ.a21a_tonisite = el => SEKIL.sahne(el, {
     baslik:'Effective osmolality and water movement across the cell membrane', vb:[640,256],vbDar:[360,270],
-    hareket:true, secenek:secim('Solution',['0.9% NaCl','%5 glukoz','Hartmann','Plasma-lyte']),
+    hareket:true, secenek:secim('Solution',['0.9% NaCl','5% glucose','Hartmann','Plasma-lyte']),
     ciz:(S,t,p)=>{
       const w=S.w, izo=p.secili==='0.9% NaCl', cx=w*.69, cy=147;
       const [, ,hesap,etkin]=sivi[p.secili];
@@ -207,7 +207,7 @@
     },
     metin:p=>{
       if(p.secili==='0.9% NaCl') return '286 mOsm/kg lies within the plasma range (275–295 mOsm/kg). The opposing arrows indicate the isotonic state with no net water movement. [[K3 s. 318]]';
-      if(p.secili==='%5 glukoz') return 'When glucose is metabolised, the remaining water also enters the cells. The effective osmolality of the solution is 0 mOsm/kg. [[K3 s. 316]] [[K3 s. 318]]';
+      if(p.secili==='5% glucose') return 'When glucose is metabolised, the remaining water also enters the cells. The effective osmolality of the solution is 0 mOsm/kg. [[K3 s. 316]] [[K3 s. 318]]';
       return `The effective osmolality of ${p.secili} is ${sivi[p.secili][3]} mOsm/kg. Hypotonic fluid may cause water to move into the cells. [[K3 s. 316]] [[K3 s. 318]]`;
     },
   });

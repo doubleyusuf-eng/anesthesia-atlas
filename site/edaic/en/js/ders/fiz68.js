@@ -61,7 +61,7 @@
       glu: { ad: 'Glucose', kda: 1, lbl: '< 7', yuk: 0, tur: 'kucuk' },
       anyon: { ad: 'Small anion (Cl⁻)', kda: 1, lbl: '< 7', yuk: 1, tur: 'kucuk' },
       alb: { ad: 'Albumin', kda: 67, lbl: '67', yuk: 1, tur: 'prot' },
-      hb: { ad: 'Haemoglobin', kda: 69.8, lbl: '69,8 (kitap)', yuk: 0, tur: 'hb' },
+      hb: { ad: 'Haemoglobin', kda: 69.8, lbl: '69.8 (book)', yuk: 0, tur: 'hb' },
       igg: { ad: 'IgG', kda: 150, lbl: '≈ 150', yuk: 0, tur: 'prot' },
       ilac: { ad: 'Protein-bound drug', kda: 67, lbl: 'drug + albumin', yuk: 1, tur: 'ilac' },
     };
@@ -175,7 +175,7 @@
     function ozelCap() {
       const m = cur(); let s;
       if (m.kda < 7) s = 'Freely filtered: below 7 kDa.'; else if (m.kda > 70) s = 'Retained: particles above 70 kDa cannot pass through the pores.'; else if (m.yuk) s = 'Retained: a negatively charged protein is repelled by the negative charges of the barrier.'; else s = 'Partially filtered: 7–70 kDa.';
-      return `<b>${fm(m.kda, m.kda < 10 ? 1 : 0)} kDa, ${m.yuk ? 'negatif' : 'neutral'}.</b> ${s} [[K1 s. 313]]`;
+      return `<b>${fm(m.kda, m.kda < 10 ? 1 : 0)} kDa, ${m.yuk ? 'negative' : 'neutral'}.</b> ${s} [[K1 s. 313]]`;
     }
     set('kda', '');
     refresh();
@@ -304,8 +304,8 @@
       const et = q('esikt'); et.textContent = preg ? 'Threshold ≈ 8 mmol/L (representative)' : 'Threshold ≈ 12 mmol/L'; et.setAttribute('x', xs(th) + 4); et.setAttribute('text-anchor', xs(th) > 250 ? 'end' : 'start'); if (xs(th) > 250) et.setAttribute('x', xs(th) - 4);
       el.querySelector('[data-g="n"]').style.opacity = preg ? 0.3 : 1;
       el.querySelector('[data-g="p"]').style.display = preg ? '' : 'none';
-      q('vF').textContent = fm(f) + ' mg/dk'; q('vR').textContent = fm(r) + ' mg/dk'; q('vE').textContent = fm(e) + ' mg/dk';
-      q('gli').textContent = e > 0 ? 'var' : 'yok';
+      q('vF').textContent = fm(f) + ' mg/min'; q('vR').textContent = fm(r) + ' mg/min'; q('vE').textContent = fm(e) + ' mg/min';
+      q('gli').textContent = e > 0 ? 'present' : 'absent';
       const n = e > 0 ? Math.min(30, Math.max(3, Math.round(e / 12))) : 0;
       q('tupd').innerHTML = pts.slice(0, n).map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" class="f68-ne"/>`).join('');
       q('tup').setAttribute('class', e > 0 ? 'f68-tupk on' : 'f68-tupk');
@@ -449,7 +449,7 @@
       const c = C();
       q('form').innerHTML = `Clearance = U × V / P = ${fm(U)} × ${fm(V, 1)} / ${fm(Pp, 1)} = <b>${c > 600 ? '> 600 (vessel limit)' : fm(c)}</b> mL/min`;
       q('mik').textContent = `${fm(c)} mL × ${fm(Pp, 1)} = ${fm(V, 1)} mL × ${fm(U)}`;
-      q('U').textContent = fm(U) + ' birim/mL'; q('V').textContent = fm(V, 1) + ' mL/dk'; q('P').textContent = fm(Pp, 1) + ' birim/mL';
+      q('U').textContent = fm(U) + ' units/mL'; q('V').textContent = fm(V, 1) + ' mL/min'; q('P').textContent = fm(Pp, 1) + ' units/mL';
       q('tlbl').textContent = '';
     }
     let shown = 0;
@@ -600,10 +600,10 @@
       const u = Math.max(0, S.f + S.s - S.r);
       if (u > 0.25) h += arrow(P, 262, 176, 262, 222, '--warn', 'w', Math.max(1.4, u), 'class="f68-akis"'); else h += '<text x="262" y="214" text-anchor="middle" class="f68-t f68-muted">not in urine</text>';
       q('ar').innerHTML = h;
-      const bar = (lbl, v, col) => `<div class="f68-mrow"><span>${lbl}</span><div class="f68-trk"><i style="width:${clamp(v / 200 * 100, 0, 100).toFixed(1)}%;background:var(${col})"></i></div><b>${fm(v)} mL/dk</b></div>`;
+      const bar = (lbl, v, col) => `<div class="f68-mrow"><span>${lbl}</span><div class="f68-trk"><i style="width:${clamp(v / 200 * 100, 0, 100).toFixed(1)}%;background:var(${col})"></i></div><b>${fm(v)} mL/min</b></div>`;
       q('cmp').innerHTML = bar('True GFR', S.g, '--ok') + (S.cl == null ? '<div class="f68-mrow"><span>Clearance of the marker</span><b class="f68-w">not measured in urine: estimated from the plasma level</b></div>' : bar('Clearance of the marker', S.cl, b === 'kreat' ? '--c-clin' : '--accent')) + `<p class="f68-uy">${S.yorum}</p>`;
       q('sl').hidden = b !== 'kreat';
-      if (b === 'kreat') { q('F').textContent = fail === 0 ? 'yok' : fail + '%'; q('hata').innerHTML = `Overestimate: <b>${fm((S.cl - S.g) / S.g * 100)}%</b> (representative)`; q('kutu').classList.toggle('on', fail >= 50); }
+      if (b === 'kreat') { q('F').textContent = fail === 0 ? 'none' : fail + '%'; q('hata').innerHTML = `Overestimate: <b>${fm((S.cl - S.g) / S.g * 100)}%</b> (representative)`; q('kutu').classList.toggle('on', fail >= 50); }
       basSec(el, 'b', b);
       cap(el, capHtml);
     }
@@ -624,7 +624,7 @@
       hemo: '<b>Intermittent haemodialysis and continuous haemofiltration.</b> The artificial membrane in the extracorporeal circuit sieves the blood: small molecules pass, cells and large proteins stay. Solute transport occurs by diffusion, convection or both, depending on the method; "reabsorption" is provided by infusing pH-balanced, electrolyte-rich fluid into the bloodstream. [[K1 s. 316]]',
       nak: '<b>Renal transplantation.</b> It is the best way of replacing the function of a failed kidney. [[K1 s. 317]]',
     };
-    const KART = [['Clearance of toxic substances', 'uraemia'], ['Electrolyte balance', 'life-threatening hyperkalaemia'], ['Water excretion', 'fluid overload'], ['Acid excretion', 'asidemi']];
+    const KART = [['Clearance of toxic substances', 'uraemia'], ['Electrolyte balance', 'life-threatening hyperkalaemia'], ['Water excretion', 'fluid overload'], ['Acid excretion', 'acidaemia']];
     el.innerHTML = `<div class="f68-kart" data-o="kart">${KART.map((k, i) => `<div class="f68-k" data-i="${i}"><b>${k[0]}</b><span>→ ${k[1]}</span></div>`).join('')}</div>
       <svg class="f68-svg" viewBox="0 0 360 214" role="img" aria-label="Diagram of the selected renal replacement method"><g data-o="sah"></g><g class="f68-pt"></g></svg>
       <div class="f68-lej" data-o="lej"></div>
@@ -717,12 +717,12 @@
       s += `<rect x="${fx}" y="180" width="${fw}" height="${yb}" rx="3" class="f68-rb-f2"/><rect x="${ex}" y="180" width="${Math.max(0, pl - fw)}" height="${yb}" rx="3" class="f68-rb-e2"/>`;
       q('rb').innerHTML = s;
       const LX = 224, T = (x, y, a, b, c) => `<text x="${x}" y="${y}" class="f68-t ${c || ''}">${a}</text>${b ? `<text x="${x}" y="${y + 13}" class="f68-t f68-muted">${b}</text>` : ''}`;
-      q('lb').innerHTML = T(LX, 52, 'Renal blood flow', '1000 mL/dk (sabit)', 'f68-b') + T(LX, 106, 'Red cells ' + fm(1000 * h) + ' mL/dk') + T(LX, 128, 'Plasma ' + fm(rpf) + ' mL/dk', 'glomerular plasma flow') +
-        T(LX, 184, 'Filtrate: GFR ' + fm(g) + ' mL/dk', 'Bowman\'s space', 'f68-b') + T(LX, 208, 'Efferent plasma ' + fm(ef) + ' mL/dk');
+      q('lb').innerHTML = T(LX, 52, 'Renal blood flow', '1000 mL/min (constant)', 'f68-b') + T(LX, 106, 'Red cells ' + fm(1000 * h) + ' mL/min') + T(LX, 128, 'Plasma ' + fm(rpf) + ' mL/min', 'glomerular plasma flow') +
+        T(LX, 184, 'Filtrate: GFR ' + fm(g) + ' mL/min', 'Bowman\'s space', 'f68-b') + T(LX, 208, 'Efferent plasma ' + fm(ef) + ' mL/min');
       const ff = g / rpf * 100;
       const kitap = Math.abs(h - 0.4) < 0.001 && g === 125;
-      q('sonuc').innerHTML = `Filtration fraction = ${fm(g)} / ${fm(rpf)} × 100 ≈ <b>${fm(ff)}%</b>${kitap ? ' <span class="f68-muted">(kitap: ≈ %20)</span>' : ''}`;
-      q('H').textContent = fm(h, 2); q('G').textContent = fm(g) + ' mL/dk';
+      q('sonuc').innerHTML = `Filtration fraction = ${fm(g)} / ${fm(rpf)} × 100 ≈ <b>${fm(ff)}%</b>${kitap ? ' <span class="f68-muted">(book: ≈ 20%)</span>' : ''}`;
+      q('H').textContent = fm(h, 2); q('G').textContent = fm(g) + ' mL/min';
       if (final) cap(el, `<b>Haematocrit ${fm(h, 2)}.</b> Of a renal blood flow of 1000 mL/min, ≈ ${fm(rpf)} mL/min is plasma; if GFR is ${fm(g)} mL/min, the filtration fraction is ${fm(g)}/${fm(rpf)} × 100 ≈ ${fm(ff)}%. [[K1 s. 317]]`);
     }
     el.addEventListener('input', (e) => {

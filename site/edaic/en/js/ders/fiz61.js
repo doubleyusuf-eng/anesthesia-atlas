@@ -196,11 +196,11 @@
     const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
     const ciz = () => {
       const L = S.L, rod = 1 - 0.85 * smooth((L - 20) / 55), con = smooth((L - 12) / 50);
-      val.textContent = L >= 60 ? 'parlak' : L >= 25 ? 'twilight' : 'dim';
+      val.textContent = L >= 60 ? 'bright' : L >= 25 ? 'twilight' : 'dim';
       sc.style.filter = `saturate(${clamp((L - 18) / 40, 0, 1).toFixed(2)}) brightness(${(0.32 + 0.68 * Math.min(1, L / 60)).toFixed(2)})`;
-      rodBar.setAttribute('width', (aw * rod).toFixed(1)); rodV.textContent = rod > 0.66 ? 'high' : rod > 0.3 ? 'orta' : 'low';
+      rodBar.setAttribute('width', (aw * rod).toFixed(1)); rodV.textContent = rod > 0.66 ? 'high' : rod > 0.3 ? 'medium' : 'low';
       conSeg.forEach((s, i) => { s.setAttribute('x', (ax + (aw / 3) * i + 1).toFixed(1)); s.setAttribute('width', Math.max(0, (aw / 3 - 2) * con).toFixed(1)); });
-      conV.textContent = con > 0.66 ? 'high' : con > 0.3 ? 'orta' : 'low';
+      conV.textContent = con > 0.66 ? 'high' : con > 0.3 ? 'medium' : 'low';
       syms.forEach(([e, t]) => e.setAttribute('opacity', (0.3 + 0.7 * (t === 'k' ? con : rod)).toFixed(2)));
     };
     const capL = () => setCap(el, S.L >= 60 ? '<b>Bright light.</b> Red, green and blue cones are active and together provide colour vision. Reduce the light level. [[K1 s. 276]]' : S.L >= 25 ? '<b>Transition.</b> Cone activity falls as rods become active, and colours fade. [[K1 s. 276]]' : '<b>Dim light.</b> Rods work: they are extremely sensitive to light but cannot distinguish wavelengths; the scene looks grey. [[K1 s. 276]]');
@@ -270,7 +270,7 @@
     const gI = node('symp kan', mk('g', {}, main));
     mk('rect', { class: 'f61-ica', x: LY.ica[0] - 6, y: LY.ica[1], width: 12, height: LY.ica[2] - LY.ica[1], rx: 5 }, gI);
     txt(gI, narrow ? LY.ica[0] - 12 : LY.ica[0] + 14, narrow ? 180 : 200, 'Internal carotid', 'f61-t', { 'text-anchor': narrow ? 'end' : 'start' });
-    txt(gI, narrow ? LY.ica[0] - 12 : LY.ica[0] + 14, narrow ? 195 : 216, 'arter', 'f61-t', { 'text-anchor': narrow ? 'end' : 'start' });
+    txt(gI, narrow ? LY.ica[0] - 12 : LY.ica[0] + 14, narrow ? 195 : 216, 'artery', 'f61-t', { 'text-anchor': narrow ? 'end' : 'start' });
     // yollar
     const paths = [];
     const path = (sys, cls, pts, o) => { const p = mk('path', { class: 'f61-pth ' + cls, d: dpath(pts), 'data-sys': sys }, main); paths.push({ p, sys, flow: !(o && o.noflow), rev: o && o.rev, len: 0 }); return p; };
@@ -304,7 +304,7 @@
       txt(kl, 275, 168 - 80, 'anterior ciliary a.', 'f61-ts', { 'text-anchor': 'start' });
       txt(kl, 150, 52, 'vortex veins', 'f61-ts', { 'text-anchor': 'start' });
       txt(kl, 150, 327, 'vortex veins', 'f61-ts', { 'text-anchor': 'start' });
-      txt(kl, 270, 192, 'santral retinal a./v.', 'f61-ts', { 'text-anchor': 'start' });
+      txt(kl, 270, 192, 'central retinal a./v.', 'f61-ts', { 'text-anchor': 'start' });
       txt(kl, 232, 292, 'posterior ciliary a.', 'f61-ts', { 'text-anchor': 'start' });
     } else {
       txt(kl, 14, 322, 'vorteks v.', 'f61-ts', { 'text-anchor': 'start' });
@@ -313,8 +313,8 @@
       txt(kl, 14, 440, 'anterior / posterior siliyer a.', 'f61-ts', { 'text-anchor': 'start' });
     }
     const dl = node('duyu', mk('g', { class: 'f61-lbls' }, main));
-    if (!narrow) { txt(dl, 132, 50, 'lakrimal → konjonktiva', 'f61-ts'); txt(dl, 232, 84, 'nazosiliyer →', 'f61-ts'); txt(dl, 232, 98, 'cornea, sclera, iris, ciliary body', 'f61-ts'); }
-    else { txt(dl, 100, 306, 'lakrimal → konjonktiva', 'f61-ts'); txt(dl, 14, 220, 'nazosiliyer → kornea,', 'f61-ts'); txt(dl, 14, 234, 'sclera, iris, ciliary body', 'f61-ts'); }
+    if (!narrow) { txt(dl, 132, 50, 'lacrimal → conjunctiva', 'f61-ts'); txt(dl, 232, 84, 'nasociliary →', 'f61-ts'); txt(dl, 232, 98, 'cornea, sclera, iris, ciliary body', 'f61-ts'); }
+    else { txt(dl, 100, 306, 'lacrimal → conjunctiva', 'f61-ts'); txt(dl, 14, 220, 'nasociliary → cornea,', 'f61-ts'); txt(dl, 14, 234, 'sclera, iris, ciliary body', 'f61-ts'); }
     // hedef işaretleri (parlayan)
     const tg = mk('g', {}, main);
     const targets = { para: [E(-47, 18), E(-38, 74)], symp: [E(-47, -44), E(-35, -105)] };
@@ -419,7 +419,7 @@
     const ng = mk('g', { class: narrow ? 'f61-hnw' : '', transform: narrow ? 'translate(8 6) scale(0.7)' : '' }, svg);
     // boyun şeması (x 20–260, y 20–260 sahne birimleri)
     mk('rect', { class: 'f61-vert', x: 140, y: 170, width: 72, height: 58, rx: 8 }, ng); txt(ng, 176, 204, 'C7', 'f61-th', { 'text-anchor': 'middle' });
-    txt(ng, 20, 252, 'Stellate ganglion', 'f61-t'); txt(ng, 20, 268, '(inf. servikal + T1)', 'f61-ts');
+    txt(ng, 20, 252, 'Stellate ganglion', 'f61-t'); txt(ng, 20, 268, '(inf. cervical + T1)', 'f61-ts');
     const fib = mk('path', { class: 'f61-fib', d: 'M118 188 L118 70 L330 70', 'marker-end': 'url(#f61-hok)' }, ng);
     const mkr = mk('marker', { id: 'f61-hok', viewBox: '0 0 8 8', refX: 6, refY: 4, markerWidth: 9, markerHeight: 9, markerUnits: 'userSpaceOnUse', orient: 'auto' }, defs); mk('path', { d: 'M0 0 L8 4 L0 8 Z', class: 'f61-mk' }, mkr);
     const flow = [0, 1, 2].map(() => mk('circle', { class: 'f61-fl f61-c-symp', r: 4 }, ng));
@@ -442,7 +442,7 @@
     // etiketler
     const lab = (x, y, s, tx, ty, anchor) => { const g = mk('g', {}, fg); mk('path', { class: 'f61-lead', d: `M${x} ${y - 12} L${tx} ${ty}` }, g); txt(g, x, y, s, 'f61-t', { 'text-anchor': anchor || 'start' }); };
     lab(300, 274, 'Dilator pupillae', 462, 155, 'start'); lab(430, 274, 'Superior tarsal muscle', 480, 120, 'start'); lab(570, 274, 'Sweat glands', 538, 208, 'start');
-    txt(fg, 470, 66, 'Levator palpebrae superioris', 'f61-ts', { 'text-anchor': 'middle' }); txt(fg, 470, 98, '(bloktan etkilenmez)', 'f61-ts', { 'text-anchor': 'middle' });
+    txt(fg, 470, 66, 'Levator palpebrae superioris', 'f61-ts', { 'text-anchor': 'middle' }); txt(fg, 470, 98, '(unaffected by the block)', 'f61-ts', { 'text-anchor': 'middle' });
     // bulgu listesi
     const kv = document.createElement('dl'); kv.className = 'kv f61-kv';
     kv.innerHTML = '<dt>Pupil</dt><dd data-r="pup"></dd><dt>Eyelid</dt><dd data-r="lid"></dd><dt>Sweat</dt><dd data-r="ter"></dd>';
@@ -531,7 +531,7 @@
     txt(sg, 275, 346, 'Posterior chamber', 'f61-sl'); mk('path', { class: 'f61-lead', d: 'M290 334 L243 285' }, sg);
     txt(sg, 296, 268, 'Lens', 'f61-sl', { 'text-anchor': 'middle' });
     txt(sg, 362, 118, 'Ciliary body', 'f61-sl'); mk('path', { class: 'f61-lead', d: 'M358 114 L346 112' }, sg);
-    txt(sg, 358, 250, 'Vitreous', 'f61-sl'); txt(sg, 358, 266, '(volume relatively', 'f61-sl'); txt(sg, 358, 282, 'sabit)', 'f61-sl');
+    txt(sg, 358, 250, 'Vitreous', 'f61-sl'); txt(sg, 358, 266, '(volume relatively', 'f61-sl'); txt(sg, 358, 282, 'constant)', 'f61-sl');
     txt(sg, 350, 14, 'Episcleral vein', 'f61-sl', { 'text-anchor': 'start' });
     // parçacıklar
     const cum = [0]; for (let i = 1; i < ROUTE.length; i++) cum.push(cum[i - 1] + Math.hypot(ROUTE[i][0] - ROUTE[i - 1][0], ROUTE[i][1] - ROUTE[i - 1][1]));
@@ -560,7 +560,7 @@
       mk('rect', { class: 'f61-ptube', x: px, y: Y(60), width: pw, height: Y(0) - Y(60), rx: 4 }, gg);
       pfill = mk('rect', { class: 'f61-pf', x: px + 4, width: pw - 8 }, gg);
       pnum = txt(gg, px + pw / 2, 0, '', 'f61-ts', { 'text-anchor': 'middle' });
-      txt(gg, px + pw / 2, 322, 'Pv', 'f61-t', { 'text-anchor': 'middle' }); txt(gg, px + pw / 2, 338, 'episkleral', 'f61-ts', { 'text-anchor': 'middle' }); txt(gg, px + pw / 2, 352, 'venous pressure', 'f61-ts', { 'text-anchor': 'middle' });
+      txt(gg, px + pw / 2, 322, 'Pv', 'f61-t', { 'text-anchor': 'middle' }); txt(gg, px + pw / 2, 338, 'episcleral', 'f61-ts', { 'text-anchor': 'middle' }); txt(gg, px + pw / 2, 352, 'venous pressure', 'f61-ts', { 'text-anchor': 'middle' });
     } else {
       const { x0, w, y, h, sx } = GIB;
       txt(gg, x0, y - 12, 'IOP', 'f61-t'); gnum = txt(gg, x0 + 36, y - 11, '', 'f61-big');

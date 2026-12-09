@@ -71,7 +71,7 @@
   }
   const fates = {
     'Formation': 'In the erythrocyte, the reaction of SNP with oxyhaemoglobin produces methaemoglobin, NO and five CN⁻ ions. [[K3 s. 257]]',
-    Methemoglobin: 'In the erythrocyte, CN⁻ binding to methaemoglobin forms cyanomethaemoglobin, which is thought to be non-toxic. [[K3 s. 258]]',
+    Methaemoglobin: 'In the erythrocyte, CN⁻ binding to methaemoglobin forms cyanomethaemoglobin, which is thought to be non-toxic. [[K3 s. 258]]',
     'Rhodanase': 'CN⁻ leaving the erythrocyte takes up a sulphydryl group via rhodanase in liver and kidney mitochondria and is converted to SCN. [[K3 s. 258]]',
     'B₁₂': 'When hydroxocobalamin binds CN⁻, cyanocobalamin is formed. This non-toxic store can be excreted in the urine. [[K3 s. 258]]',
     'Free CN⁻': 'CN⁻ can bind to cytochrome oxidase. When tissue O₂ utilisation is impaired, metabolic acidosis develops and mixed venous O₂ saturation rises. [[K3 s. 258]]',

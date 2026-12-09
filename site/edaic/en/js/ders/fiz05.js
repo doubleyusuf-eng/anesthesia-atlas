@@ -211,7 +211,7 @@
       // etkinlik çubuğu ve grafik
       let et, etTxt;
       if (mod === 'oz') { et = yerde ? (uydu ? 1 : 0) : 0; etTxt = yerde ? (uydu ? 'bound · reaction proceeds' : `${m}/3 groups in their pockets${m === 3 ? ' · H inside' : ''} · cannot bind`) : 'not yet placed'; }
-      else { et = etkin(); etTxt = 'etkinlik %' + pct(et) + (mod === 'T' ? ' · optimum ≈ ' + Math.round(TOPT) + ' °C (model)' : ' · optimum 7,4 (model)'); }
+      else { et = etkin(); etTxt = 'activity %' + pct(et) + (mod === 'T' ? ' · optimum ≈ ' + Math.round(TOPT) + ' °C (model)' : ' · optimum 7,4 (model)'); }
       fl.style.width = (et * 100).toFixed(1) + '%'; etO.textContent = etTxt;
       if (mod !== 'oz') {
         const x0 = mod === 'T' ? 0 : 4, x1 = mod === 'T' ? 60 : 10.6, X = (v) => 44 + ((v - x0) / (x1 - x0)) * 300, Y = (v) => 116 - v * 100;
@@ -428,9 +428,9 @@
     const S = [
       { ad: 'Oxidoreductases', ec: 1, tanim: 'Catalyse oxidation and reduction (redox) reactions.', ornek: 'Ethanol + NAD⁺ → acetaldehyde + NADH + H⁺', oe: 'alcohol dehydrogenase; NAD⁺ accepts the hydride (H⁻) ion [[K1 s. 19]]', bu: 'cytochrome P450, monoamine oxidase (MAO), alcohol dehydrogenase, superoxide dismutase',
         it: [m('Ethanol', 80, 62, 80, 62, 1, 0, 84, [0, 1], FADE), m('Acetaldehyde', 80, 62, 80, 62, 0, 1, 104, [0, 1], FADE), m('NAD⁺', 272, 62, 272, 62, 1, 0, 66, [0, 1], FADE), m('NADH', 272, 62, 272, 62, 0, 1, 66, [0, 1], FADE), d('H⁻', 118, 36, 250, 36, 1, 0, [0.05, 0.55], [0.6, 0.8]), d('H⁺', 100, 92, 176, 104, 0, 1, [0.3, 0.8], [0.3, 0.5])] },
-      { ad: 'Transferases', ec: 2, tanim: 'Transfer functional groups from one molecule to another; for example, a kinase transfers a phosphate group.', ornek: 'Glucose + ATP → glucose-6-phosphate + ADP', oe: 'hekzokinaz (Mg²⁺ ile) [[K1 s. 19]]', bu: 'kinases (hexokinase, phosphofructokinase), COMT (transfers a methyl group)',
+      { ad: 'Transferases', ec: 2, tanim: 'Transfer functional groups from one molecule to another; for example, a kinase transfers a phosphate group.', ornek: 'Glucose + ATP → glucose-6-phosphate + ADP', oe: 'hexokinase (with Mg²⁺) [[K1 s. 19]]', bu: 'kinases (hexokinase, phosphofructokinase), COMT (transfers a methyl group)',
         it: [m('Glucose', 80, 62, 80, 62, 1, 0, 80, [0, 1], FADE), m('Glucose-6-P', 80, 62, 80, 62, 0, 1, 104, [0, 1], FADE), m('ATP', 272, 62, 272, 62, 1, 0, 58, [0, 1], FADE), m('ADP', 272, 62, 272, 62, 0, 1, 58, [0, 1], FADE), d('P', 294, 38, 128, 38, 1, 1, [0.05, 0.6], [0, 1])] },
-      { ad: 'Hydrolases', ec: 3, tanim: 'Catalyse hydrolysis reactions: break a bond with the addition of water.', ornek: 'Acetylcholine + H₂O → acetate + choline', oe: 'asetilkolinesteraz [[K1 s. 20]]', bu: 'acetylcholinesterase, pseudocholinesterase, esterases that break down remifentanil and esmolol',
+      { ad: 'Hydrolases', ec: 3, tanim: 'Catalyse hydrolysis reactions: break a bond with the addition of water.', ornek: 'Acetylcholine + H₂O → acetate + choline', oe: 'acetylcholinesterase [[K1 s. 20]]', bu: 'acetylcholinesterase, pseudocholinesterase, esterases that break down remifentanil and esmolol',
         it: [m('Acetyl', 146, 62, 84, 62, 1, 0, 64, [0.3, 0.8], FADE), m('Acetate', 146, 62, 84, 62, 0, 1, 64, [0.3, 0.8], FADE), m('Choline', 212, 62, 276, 62, 1, 1, 64, [0.3, 0.8], [0, 1]), m('ester bond', 179, 30, 179, 30, 1, 0, 0, [0, 1], [0.1, 0.3], 't'), d('H₂O', 179, 104, 179, 104, 1, 0, [0, 1], [0.22, 0.4]), d('OH', 179, 104, 118, 38, 0, 1, [0.3, 0.8], [0.22, 0.4]), d('H', 179, 104, 244, 38, 0, 1, [0.3, 0.8], [0.22, 0.4])] },
       { ad: 'Lyases', ec: 4, tanim: 'Break bonds by routes other than hydrolysis and oxidation.', ornek: 'H₂CO₃ → CO₂ + H₂O', oe: 'carbonic anhydrase; no water is added, no oxidation occurs', bu: 'carbonic anhydrase',
         it: [m('H₂CO₃', 180, 62, 180, 62, 1, 0, 80, [0, 1], [0.15, 0.4]), m('CO₂', 180, 62, 96, 62, 0, 1, 62, [0.15, 0.75], [0.15, 0.4]), m('H₂O', 180, 62, 264, 62, 0, 1, 62, [0.15, 0.75], [0.15, 0.4])] },
@@ -658,7 +658,7 @@
       coa: '<b>Coenzyme A (CoA).</b> The coenzyme that many enzymes (e.g. acetyl-CoA carboxylase) use to transfer an acyl group. [[K1 s. 19]]',
       nad: '<b>NAD⁺ (nicotinamide adenine dinucleotide).</b> A coenzyme that accepts a hydride (H⁻) ion; for example, it is used together with alcohol dehydrogenase. [[K1 s. 19]]',
     };
-    const ION = [['zn', 'Zn²⁺', ['karbonik', 'anhidraz']], ['fe', 'Fe²⁺', ['sitokrom', 'P450 group', '(all)']], ['co', 'Co²⁺', ['B₁₂', 'vitamini']], ['cu', 'Cu²⁺', ['superoxide', 'dismutaz']], ['mg', 'Mg²⁺', ['hekzokinaz']]];
+    const ION = [['zn', 'Zn²⁺', ['carbonic', 'anhydrase']], ['fe', 'Fe²⁺', ['cytochrome', 'P450 group', '(all)']], ['co', 'Co²⁺', ['B₁₂', 'vitamin']], ['cu', 'Cu²⁺', ['superoxide', 'dismutase']], ['mg', 'Mg²⁺', ['hexokinase']]];
     const KO = [['coa', 'CoA (coenzyme A)', 'carries an acyl group', 'e.g. acetyl-CoA carboxylase'], ['nad', 'NAD⁺', 'accepts a hydride (H⁻) ion', 'e.g. alcohol dehydrogenase']];
     const INOR = ION.map((i) => i[0]).join(' '), ORG = 'coa nad', ALT = INOR + ' ' + ORG, HEPSI = 'prot kof ' + ALT;
     const RENK = { prot: '--c-basic', kof: '--accent', coa: '--c-clin', nad: '--c-clin' };
@@ -686,7 +686,7 @@
         ${ln('M520,206V214H418', ORG)}${ln('M418,214V253H430', 'coa')}${ln('M418,214V319H430', 'nad')}
       </g>
       ${kutu('', HEPSI, 262, 16, 116, 34, 'kok', 'Enzyme', [])}
-      ${kutu('prot', 'prot', 16, 70, 220, 66, 'prot', 'Protein only', ['catalyses the reaction alone', 'katalizler'], blob(44, 103, false))}
+      ${kutu('prot', 'prot', 16, 70, 220, 66, 'prot', 'Protein only', ['catalyses the reaction alone', 'catalyses'], blob(44, 103, false))}
       ${kutu('kof', 'kof ' + ALT, 316, 70, 228, 66, 'kofk', 'Protein + cofactor', ['a non-protein helper', 'molecule is needed'], blob(344, 103, true))}
       ${kutu('', INOR, 150, 154, 200, 52, 'inor', 'Inorganic · metal ion', ['metal in the active site'])}
       ${kutu('', ORG, 410, 154, 220, 52, 'org', 'Organic · coenzyme', ['an organic cofactor is called a coenzyme'])}

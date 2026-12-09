@@ -109,7 +109,7 @@
           return s;
         }
         s += S.kutu(20, 14, 600, 48, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Brown fat (neonate): β₃-sympathetic stimulation → uncoupled oxidative phosphorylation · Metabolism ×2'] });
-        s += S.kutu(26, 86, 162, 60, { dolgu: 'paper', renk: 'accent', yazi: ['Triglycerides', '(hidroliz)'], lh: 21 });
+        s += S.kutu(26, 86, 162, 60, { dolgu: 'paper', renk: 'accent', yazi: ['Triglycerides', '(hydrolysis)'], lh: 21 });
         s += S.ok([[188, 116], [234, 116]], { renk: 'accent' });
         s += S.akis([[188, 116], [234, 116]], t, { renk: 'accent', n: 2, hiz: 0.55 });
         s += S.kutu(236, 86, 174, 60, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Free fatty acids', '+ Glycerol'], lh: 21 });
@@ -137,13 +137,13 @@
         s += S.kutu(18, 250, 344, 80, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Skeletal muscle and myocardium', 'FFAs used as an energy source', 'Heat production without mechanical work'], yc: 'k', lh: 22 });
         return s;
       }
-      s += S.kutu(24, 96, 170, 92, { dolgu: 'warn-soft', renk: 'warn', yazi: ['β₃-sempatik', 'adipose tissue', 'lipolizi'], lh: 22 });
+      s += S.kutu(24, 96, 170, 92, { dolgu: 'warn-soft', renk: 'warn', yazi: ['β₃-sympathetic', 'adipose tissue', 'lipolysis'], lh: 22 });
       s += S.ok([[194, 142], [238, 142]], { renk: 'warn' });
       s += S.akis([[194, 142], [238, 142]], t, { renk: 'warn', n: 2, hiz: 0.6 });
-      s += S.kutu(240, 96, 168, 92, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Glycerol and', 'free fatty', 'asitleri'], lh: 22 });
+      s += S.kutu(240, 96, 168, 92, { dolgu: 'basic-soft', renk: 'basic', yazi: ['Glycerol and', 'free fatty', 'acids'], lh: 22 });
       s += S.ok([[408, 142], [452, 142]], { renk: 'accent' });
       s += S.akis([[408, 142], [452, 142]], t, { renk: 'accent', n: 2, hiz: 0.6 });
-      s += S.kutu(454, 86, 164, 112, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Skeletal muscle and', 'miyokartta', 'energy source', '(heat without mechanical work)'], yc: 'k', lh: 22 });
+      s += S.kutu(454, 86, 164, 112, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Skeletal muscle and', 'myocardium', 'energy source', '(heat without mechanical work)'], yc: 'k', lh: 22 });
       return s;
     },
     metin: (p) => {

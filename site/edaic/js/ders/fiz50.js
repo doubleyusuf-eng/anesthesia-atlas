@@ -118,7 +118,7 @@
     };
     ciz();
     const isaret = () => {
-      el.querySelectorAll('.f50-tk').forEach((t) => { const gi = +t.dataset.gr; const on = secili === 'S' || (secili && GR[gi][0] === secili); t.classList.toggle('on', !!on); t.classList.toggle('sol', !!secili && !on); });
+      el.querySelectorAll('.f50-tk').forEach((t) => { const gi = +t.dataset.gr; const on = secili === 'S' || (secili && GR[gi][0] === secili); t.classList.toggle('on', !!on); t.classList.toggle('f50-sol', !!secili && !on); });
       el.querySelectorAll('.f50-tab button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === secili)));
       let s = '';
       if (secili && secili !== 'S' && secili !== 'menin' && secili !== 'uc') { const gi = GR.findIndex((g) => g[0] === secili), a = sy(gi, 0) - 4, b = sy(gi, GR[gi][2] - 1) + 4; s = `<path d="M128,${a}V${b}" stroke="var(--accent)" stroke-width="3" fill="none"/><text x="134" y="${((a + b) / 2 + 4).toFixed(1)}" class="f50-lb" fill="var(--accent-ink)">${GR[gi][0] === 'Co' ? 'Co' : GR[gi][0] + '1–' + GR[gi][0] + GR[gi][2]}</text>`; }

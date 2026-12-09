@@ -76,13 +76,13 @@
     const cap = capOf(el);
     const ADIM = {
       1: { ad: '1 · Loop', A: 14, T: 4, a: 0.42, k: 0, bolge: null, efe: '', c: '<b>The loop.</b> Sensors detect a rise in PaCO₂. The respiratory nuclei in the brainstem integrate this input and send signals to the respiratory muscles; increased alveolar ventilation returns PaCO₂ to the set point. Sensors, control centre and effectors are the three elements of every feedback loop. [[K1 s. 93]]' },
-      2: { ad: '2 · DRG', A: 14, T: 4, a: 0.42, k: 0, bolge: 'drg', efe: 'dia', cip: ['normal tidal', 'inspirasyon'], c: '<b>Dorsal respiratory group (DRG).</b> Mainly controls the diaphragm; this is the region responsible for normal tidal inspiration. [[K1 s. 93]]' },
+      2: { ad: '2 · DRG', A: 14, T: 4, a: 0.42, k: 0, bolge: 'drg', efe: 'dia', cip: ['normal tidal', 'inspiration'], c: '<b>Dorsal respiratory group (DRG).</b> Mainly controls the diaphragm; this is the region responsible for normal tidal inspiration. [[K1 s. 93]]' },
       3: { ad: '3 · VRG', A: 22, T: 3, a: 0.6, k: 0, bolge: 'vrg', efe: 'rib', cip: ['forced expiration +', 'force of inspiration'], c: '<b>Ventral respiratory group (VRG).</b> Controls the intercostal muscles: initiates forced expiration and increases the force of inspiration. The pre-Boetzinger complex within it is thought to be the pacemaker of breathing; these neurons express the same channels as the pacemaker cells of the sinoatrial node. [[K1 s. 93]]' },
       4: { ad: '4 · Apneustic', A: 14, T: 4, a: 0.42, k: 1, bolge: 'apn', efe: 'dia', c: '<b>Apneustic centre.</b> Modifies the activity of DRG neurons to prevent over-inflation of the lungs. Impulses from lung stretch receptors carried by the vagus also reach it and decrease the depth of inspiration: the Hering–Breuer reflex. [[K1 s. 93, 95]]' },
       5: { ad: '5 · Pneumotaxic', A: 8, T: 2.2, a: 0.42, k: 0, bolge: 'pno', efe: 'dia', c: '<b>Pneumotaxic centre.</b> Modifies DRG impulses to decrease the depth of inspiration and fine-tune the respiratory pattern; it can also increase the respiratory rate. [[K1 s. 93]]' },
     };
     const BOLGE_ADIM = { drg: 2, vrg: 3, apn: 4, pno: 5 };
-    const SENS = [['merkezi', 'chemoreceptors'], ['periferik', 'chemoreceptors'], ['pulmonary stretch', 'receptors'], ['J-receptors'], ['irritan', 'receptors'], ['eklem', 'proprioceptors']];
+    const SENS = [['merkezi', 'chemoreceptors'], ['periferik', 'chemoreceptors'], ['pulmonary stretch', 'receptors'], ['J-receptors'], ['irritant', 'receptors'], ['joint', 'proprioceptors']];
     const st = { s: 1 };
     el.innerHTML = `<div class="f22-ust">${segHtml('Step', 'adim', Object.keys(ADIM).map((k) => [k, ADIM[k].ad]), st.s)}</div><div class="f22-svgk"></div>`;
     const kap = el.querySelector('.f22-svgk');
@@ -106,7 +106,7 @@
       ritim: [380, 252, 380, 340], ritimL: [374, 336, END],
       pan: [12, 340, 696, 54], c: 367, pl: [[22, 362], [22, 378]], wx: [110, 596], ix: 606, iy: 360,
       dot: (lp) => [[150, 214], [234, 214], [360, 214], [486, 214], [560, 214], [620, 250], ...lp, [100, 280], [150, 214]],
-      bolgeAlt: { pno: ['Pneumotaxic centre', 'insp. depth ↓ · RR ↑'], apn: ['Apneustic centre', 'prevents over-inflation'], drg: ['DRG', 'diyafram', 'tidal insp.'], vrg: ['VRG', 'interkostaller', 'forced exp.'] },
+      bolgeAlt: { pno: ['Pneumotaxic centre', 'insp. depth ↓ · RR ↑'], apn: ['Apneustic centre', 'prevents over-inflation'], drg: ['DRG', 'diaphragm', 'tidal insp.'], vrg: ['VRG', 'intercostals', 'forced exp.'] },
     };
     const LN = {
       w: 360, h: 600, dar: true,
@@ -125,7 +125,7 @@
       ritim: [192, 353, 192, 512], ritimL: [186, 508, END],
       pan: [8, 512, 344, 80], c: 552, pl: [[16, 546], [16, 562]], wx: [92, 250], ix: 258, iy: 540,
       dot: (lp) => [[172, 128], [172, 166], [172, 256], [172, 372], [172, 443], ...lp, [172, 71], [172, 128]],
-      bolgeAlt: { pno: ['Pneumotaxic', 'derinlik ↓ · RR ↑'], apn: ['Apneustic', 'prevents over-inflation'], drg: ['DRG', 'diyafram', 'tidal insp.'], vrg: ['VRG', 'interkostaller', 'forced exp.'] },
+      bolgeAlt: { pno: ['Pneumotaxic', 'depth ↓ · RR ↑'], apn: ['Apneustic', 'prevents over-inflation'], drg: ['DRG', 'diaphragm', 'tidal insp.'], vrg: ['VRG', 'intercostals', 'forced exp.'] },
     };
     const silu = ({ l0, r0, l1, r1, t, b }) => {
       const h = b - t;
@@ -166,10 +166,10 @@
         <g class="f22-dv-rit"><line x1="${g.ritim[0]}" y1="${g.ritim[1]}" x2="${g.ritim[2]}" y2="${g.ritim[3]}"/>${T(g.ritimL[0], g.ritimL[1], 'ritim', 'f22-t f22-ritt', g.ritimL[2])}</g>
         <g class="f22-dv-cipg"><rect class="f22-dv-cipr" x="${g.cip[0]}" y="${g.cip[1]}" width="${g.cip[2]}" height="${g.cip[3]}" rx="8"/><text class="f22-dv-cipt"></text></g>
         ${R(px, py, pw, ph, 10, 'f22-dv-pan')}
-        ${T(g.pl[0][0], g.pl[0][1], 'Tidal volume', 'f22-t')}${T(g.pl[1][0], g.pl[1][1], 'zaman →', 'f22-t')}
+        ${T(g.pl[0][0], g.pl[0][1], 'Tidal volume', 'f22-t')}${T(g.pl[1][0], g.pl[1][1], 'time →', 'f22-t')}
         <line class="f22-dv-sinir" x1="${g.wx[0]}" x2="${g.wx[1]}" y1="${g.c - 8}" y2="${g.c - 8}"/>
         <g class="f22-dv-sinirl">${satir(['over-', 'inflation', 'limit'], g.ix, g.iy - 6, 13, 'f22-t f22-crit')}</g>
-        <g class="f22-dv-pnol">${R(g.ix - 2, g.iy - 18, dar ? 90 : 96, 34, 7, 'f22-dv-pnor')}${T(g.ix + 6, g.iy - 4, 'derinlik ↓', 'f22-t f22-ink')}${T(g.ix + 6, g.iy + 10, 'rate ↑', 'f22-t f22-ink')}</g>
+        <g class="f22-dv-pnol">${R(g.ix - 2, g.iy - 18, dar ? 90 : 96, 34, 7, 'f22-dv-pnor')}${T(g.ix + 6, g.iy - 4, 'depth ↓', 'f22-t f22-ink')}${T(g.ix + 6, g.iy + 10, 'rate ↑', 'f22-t f22-ink')}</g>
         <path class="f22-dv-hayal"/>
         <path class="f22-dv-dalga"/>
         <circle class="f22-dv-nokta" r="5" visibility="hidden"/>
@@ -281,10 +281,10 @@
     const cap = capOf(el);
     const OPT = {
       ist: { ad: 'Rest', kar: 0, aort: 0, hiz: 28, ve: ['V̇E normal', 0], oku: ['both basal', 'IX and X', 'V̇E normal'], c: '<b>Rest.</b> The carotid and aortic bodies fire at a basal rate. The carotid bodies lie at the carotid bifurcation and their afferents travel in the glossopharyngeal nerve; the aortic bodies lie in the aortic arch and their afferents travel in the vagus. Both have a very high blood flow relative to their weight. [[K1 s. 93]]' },
-      o2: { ad: 'Low PaO₂', kar: 1, aort: 1, hiz: 95, ust: 'the only chemoreceptors that respond to hypoxaemia', ve: ['V̇E ↑', 1], oku: ['karotis + aort', 'IX and X', 'V̇E ↑ rapid'], c: '<b>Low PaO₂.</b> The aortic and carotid bodies are the only chemoreceptors in the body that respond to hypoxaemia. For respiratory responses the carotid bodies are the most important; the aortic bodies are more involved in cardiovascular responses. [[K1 s. 93]]' },
-      co2: { ad: 'High PaCO₂', kar: 1, aort: 1, hiz: 80, ve: ['V̇E ↑', 1], oku: ['karotis + aort', 'IX and X', 'V̇E ↑ rapid (1–3 s)'], c: '<b>High PaCO₂.</b> The peripheral chemoreceptors are responsible for only 20% of the body\'s response to hypercapnia; the central chemoreceptors account for the remaining 80%. The peripheral chemoreceptors respond fastest, within 1–3 seconds. [[K1 s. 93]]' },
+      o2: { ad: 'Low PaO₂', kar: 1, aort: 1, hiz: 95, ust: 'the only chemoreceptors that respond to hypoxaemia', ve: ['V̇E ↑', 1], oku: ['carotid + aortic', 'IX and X', 'V̇E ↑ rapid'], c: '<b>Low PaO₂.</b> The aortic and carotid bodies are the only chemoreceptors in the body that respond to hypoxaemia. For respiratory responses the carotid bodies are the most important; the aortic bodies are more involved in cardiovascular responses. [[K1 s. 93]]' },
+      co2: { ad: 'High PaCO₂', kar: 1, aort: 1, hiz: 80, ve: ['V̇E ↑', 1], oku: ['carotid + aortic', 'IX and X', 'V̇E ↑ rapid (1–3 s)'], c: '<b>High PaCO₂.</b> The peripheral chemoreceptors are responsible for only 20% of the body\'s response to hypercapnia; the central chemoreceptors account for the remaining 80%. The peripheral chemoreceptors respond fastest, within 1–3 seconds. [[K1 s. 93]]' },
       asit: { ad: 'Acidaemia', kar: 1, aort: -1, hiz: 85, ve: ['V̇E ↑', 1], oku: ['carotid only', 'IX', 'V̇E ↑ rapid'], c: '<b>Acidaemia (pH < 7.35).</b> Only the carotid bodies are stimulated by acidaemia. In profound metabolic acidosis (e.g. diabetic ketoacidosis) ventilation is stimulated by this route and Kussmaul breathing appears. [[K1 s. 93–94]]' },
-      hipo: { ad: 'Hypotension', kar: 1, aort: 1, hiz: 70, ince: true, ust: 'perfusion ↓ → neuronal output ↑', not: 'RR ↑ in septic shock', ve: ['V̇E ↑', 1], oku: ['karotis + aort', 'IX and X', 'V̇E ↑ (RR ↑)'], c: '<b>Hypotension.</b> Reduced perfusion of the carotid and aortic bodies increases their neuronal output. This explains the rise in respiratory rate as septic shock develops, even when there is no impairment of gas exchange. [[K1 s. 94]]' },
+      hipo: { ad: 'Hypotension', kar: 1, aort: 1, hiz: 70, ince: true, ust: 'perfusion ↓ → neuronal output ↑', not: 'RR ↑ in septic shock', ve: ['V̇E ↑', 1], oku: ['carotid + aortic', 'IX and X', 'V̇E ↑ (RR ↑)'], c: '<b>Hypotension.</b> Reduced perfusion of the carotid and aortic bodies increases their neuronal output. This explains the rise in respiratory rate as septic shock develops, even when there is no impairment of gas exchange. [[K1 s. 94]]' },
       anemi: { ad: 'Anaemia · CO', kar: -1, aort: -1, hiz: 28, rozet: 'O₂ content ↓ but PaO₂ normal → no stimulation', ve: ['V̇E unchanged', 0], oku: ['—', '—', 'V̇E unchanged'], c: '<b>Anaemia and carbon monoxide poisoning do not stimulate peripheral chemoreceptors.</b> The stimulus for the peripheral chemoreceptors is a low arterial oxygen <b>partial pressure</b>, not a low oxygen content. In these two conditions the content is low but PaO₂ is normal, so the chemoreceptors are not stimulated. [[K1 s. 93]]' },
     };
     const st = { o: 'ist' };
@@ -300,7 +300,7 @@
       cx: 150, ay: 250, ar: 60, fy: 120, by: 40, bx: 40, legs: 280, sw: 6,
       kb: [150, 120], kbL: [[168, 128], [168, 142]], hp: [150, 82],
       ab: [[115, 198], [185, 198]], abL: [150, 262], abN: [150, 277],
-      etk: [[62, 236, 'aortic arch', END], [102, 36, 'a. karotis', END]],
+      etk: [[62, 236, 'aortic arch', END], [102, 36, 'carotid a.', END]],
       ix: 'M161 116 C 280 70 430 80 520 142', ixL: [395, 74],
       x: 'M115 198 Q150 176 185 198 C 300 236 440 222 520 180', xL: [430, 236],
       med: [520, 110, 188, 100], medT: [614, 146], medV: [614, 176], medN: [614, 228],
@@ -313,7 +313,7 @@
       cx: 105, ay: 205, ar: 45, fy: 110, by: 40, bx: 30, legs: 236, sw: 5,
       kb: [105, 110], kbL: [[90, 128], [90, 141]], kbEnd: true, hp: [105, 76],
       ab: [[80, 165], [130, 165]], abL: [105, 256], abN: [105, 270],
-      etk: [[56, 196, 'aortic arch', END], [70, 36, 'a. karotis', END]],
+      etk: [[56, 196, 'aortic arch', END], [70, 36, 'carotid a.', END]],
       ix: 'M114 106 C 160 90 190 100 220 112', ixL: [222, 72],
       x: 'M80 165 Q105 150 130 165 C 165 178 195 160 220 146', xL: [222, 184],
       med: [220, 84, 132, 80], medT: [286, 112], medV: [286, 142], medN: [286, 202],
@@ -346,7 +346,7 @@
         ${T(g.medN[0], g.medN[1], 'RR ↑ in septic shock', 'f22-t f22-warn f22-pf-not', MID)}
         <g class="f22-pf-ust"><rect class="f22-pf-ustr" rx="7" height="22"/><text class="f22-t f22-ink"></text></g>
         <g class="f22-pf-hz">
-          ${T(hz.ad[0], hz.y1 + 4, 'periferik', 'f22-t f22-ink')}${T(hz.ad[0], hz.y2 + 4, 'merkezi', 'f22-t')}
+          ${T(hz.ad[0], hz.y1 + 4, 'peripheral', 'f22-t f22-ink')}${T(hz.ad[0], hz.y2 + 4, 'central', 'f22-t')}
           <line class="f22-eksen" x1="${hz.x0}" x2="${hz.x1}" y1="${hz.y2 + 14}" y2="${hz.y2 + 14}"/>
           ${[0, 3, 6, 9, 12].map((s) => `<line class="f22-eksen" x1="${xs(s)}" x2="${xs(s)}" y1="${hz.y2 + 14}" y2="${hz.y2 + 18}"/>` + T(xs(s), hz.y2 + 30, s + (s === 12 ? ' s' : ''), 'f22-t f22-kucuk', MID)).join('')}
           ${R(xs(1), hz.y1 - 4, xs(3) - xs(1), 8, 3, 'f22-pf-hzp')}${T(xs(3) + 6, hz.y1 + 4, '1–3 s', 'f22-t f22-acc f22-b')}
@@ -355,8 +355,8 @@
         <g class="f22-pf-pay">
           ${T(p.x, p.y - 6, 'share of the hypercapnic response', 'f22-t')}
           ${R(p.x, p.y, p.w * 0.2, 22, 4, 'f22-pf-pay1')}${R(p.x + p.w * 0.2, p.y, p.w * 0.8, 22, 4, 'f22-pf-pay2')}
-          ${T(p.x + p.w * 0.1, p.y + 15, '%20', 'f22-t f22-onacc f22-b', MID)}${T(p.x + p.w * 0.6, p.y + 15, 'merkezi %80', 'f22-t f22-ink', MID)}
-          ${T(p.x, p.y + 38, 'periferik', 'f22-t f22-acc')}
+          ${T(p.x + p.w * 0.1, p.y + 15, '%20', 'f22-t f22-onacc f22-b', MID)}${T(p.x + p.w * 0.6, p.y + 15, 'central 80%', 'f22-t f22-ink', MID)}
+          ${T(p.x, p.y + 38, 'peripheral', 'f22-t f22-acc')}
         </g>
       </svg>`;
       const $ = (s) => kap.querySelector(s);
@@ -663,7 +663,7 @@
     const cap = capOf(el);
     const H = (P) => Math.exp((8 - P) / 2.2);
     const VN = (P) => 6 + H(P), VH = (P) => 10.5 + 1.55 * H(P), VP = (P) => Math.max(0.5, 6 - 0.6 * Math.max(0, H(P) - 1));
-    const EG = { n: { f: VN, ad: 'normokapni · PaCO₂ 5,3 kPa', kisa: 'normokapni', cls: 'n' }, h: { f: VH, ad: 'hiperkapni · PaCO₂ 8 kPa', kisa: 'hiperkapni', cls: 'h' }, p: { f: VP, ad: 'no peripheral chemoreceptors', kisa: 'no peripheral input', cls: 'p' } };
+    const EG = { n: { f: VN, ad: 'normocapnia · PaCO₂ 5.3 kPa', kisa: 'normocapnia', cls: 'n' }, h: { f: VH, ad: 'hypercapnia · PaCO₂ 8 kPa', kisa: 'hypercapnia', cls: 'h' }, p: { f: VP, ad: 'no peripheral chemoreceptors', kisa: 'no peripheral input', cls: 'p' } };
     const ADIM = {
       1: { ad: '1 · Normocapnia', g: ['n'], ana: 'n' },
       2: { ad: '2 · + Hypercapnia', g: ['n', 'h'], ana: 'h' },
@@ -742,7 +742,7 @@
       // normal 6 L/dk'ya göre artış: yalnız hipoksemi (normokapni eğrisi), yalnız hiperkapni (yüksek PaO₂'de 10,5), birlikte (hiperkapni eğrisi)
       const r1 = (v) => Math.round(v * 10) / 10;
       const dH = r1(VN(P) - 6), dC = 4.5, dB = r1(VH(P) - 6);
-      const satirlar = [`hypoxaemia alone +${fmt(dH)}`, `hypercapnia alone +${fmt(dC)}`, `toplam ${fmt(dH + dC)}`, `birlikte +${fmt(dB)}` + (dB > dH + dC + 0.05 ? ' → sinerji' : '')];
+      const satirlar = [`hypoxaemia alone +${fmt(dH)}`, `hypercapnia alone +${fmt(dC)}`, `total ${fmt(dH + dC)}`, `combined +${fmt(dB)}` + (dB > dH + dC + 0.05 ? ' → synergy' : '')];
       const bas = `increase at PaO₂ ${fmt(P)} kPa (L/min)`;
       if (!g.dar) { sv.querySelector('.f22-sin-t').textContent = bas; satirlar.forEach((s, i) => { sv.querySelector('.f22-sin-r.r' + i).textContent = s; }); }
       sinH.hidden = !(g.dar && st.s === 4);
@@ -777,7 +777,7 @@
   VIZ.f22_co2 = (el) => {
     const cap = capOf(el);
     const VN = (P) => (P <= 10 ? 6 + 4.5 * (P - 5.3) : Math.max(0, 27.15 + 4.5 * (P - 10) - 1.8 * (P - 10) * (P - 10)));
-    const EG = { n: { s: 0, ad: 'normal', cls: 'n' }, a: { s: 1.5, ad: 'anaesthetic agents', cls: 'a' }, o: { s: 2.5, ad: 'opioidler', cls: 'o' } };
+    const EG = { n: { s: 0, ad: 'normal', cls: 'n' }, a: { s: 1.5, ad: 'anaesthetic agents', cls: 'a' }, o: { s: 2.5, ad: 'opioids', cls: 'o' } };
     const VS = (k, P) => (P - EG[k].s < 5 - 1e-9 ? null : VN(P - EG[k].s));
     const OPT = { n: { ad: 'Normal', g: ['n'] }, a: { ad: '+ Anaesthetic agent', g: ['n', 'a'], k: 'a' }, o: { ad: '+ Opioid', g: ['n', 'o'], k: 'o' }, ucu: { ad: 'All three together', g: ['n', 'a', 'o'] } };
     const st = { o: 'n', P: 8 };
@@ -882,7 +882,7 @@
       el.querySelector('[data-o="p"]').textContent = fmt(P) + ' kPa';
       el.querySelector('[data-o="vn"]').textContent = fmt(vn) + ' L/min';
       const vi = el.querySelector('[data-o="vi"]');
-      if (st.o === 'ucu') { const a = VS('a', P), b = VS('o', P); vi.textContent = `anestezik ${a === null ? '—' : fmt(a)} · opioid ${b === null ? '—' : fmt(b)}`; }
+      if (st.o === 'ucu') { const a = VS('a', P), b = VS('o', P); vi.textContent = `anaesthetic ${a === null ? '—' : fmt(a)} · opioid ${b === null ? '—' : fmt(b)}`; }
       else vi.textContent = k ? (vk === null ? '—' : fmt(vk) + ' L/min') : '—';
       const bd = el.querySelector('[data-o="b"]');
       const [bt, bc] = P <= 10 ? ['linear 5–10 kPa', 'f22-ok'] : P <= 12.5 ? ['above the linear range', ''] : ['respiratory depression', 'f22-crit'];
@@ -914,10 +914,10 @@
       { t: 'Cerebral cortex', a: 'voluntary control; break point', e: ['temporarily suppresses', 'f22-warn', '', 'temporary voluntary override'], c: '<b>Cerebral cortex.</b> All the other inputs can be temporarily suppressed by voluntary thought. But after a short period of apnoea, chemoreceptor stimulation by hypoxaemia or hypercapnia overcomes voluntary control: the break point. [[K1 s. 95]]' },
       { t: 'Limbic system', a: 'extreme emotion', e: ['V̇E ↑', 'f22-ok', '', 'V̇E ↑ (hyperventilation)'], c: '<b>Limbic system.</b> Extreme emotional states stimulate the respiratory centre and cause hyperventilation. [[K1 s. 95]]' },
       { t: 'Thalamus', a: 'core temperature ↑', e: ['V̇E ↑', 'f22-ok'], c: '<b>Thalamus.</b> According to the book, a rise in core body temperature stimulates ventilation (the temperature centre is the hypothalamus). [[K1 s. 95]]' },
-      { t: 'Stretch receptors', a: 'lung · bronchial smooth muscle · vagus', e: ['derinlik ↓', 'f22-acc', '', 'insp. depth ↓ (Hering–Breuer)'], soru: 1, apn: 1, c: '<b>Lung stretch receptors.</b> They lie in bronchial smooth muscle. Over-inflation triggers impulses that travel via the vagus nerve to the apneustic centre, reducing the depth of inspiration: the Hering–Breuer reflex. It is unlikely to be triggered in normal breathing; it may be important in the neonate and in the ventilated patient. [[K1 s. 94–95]]' },
+      { t: 'Stretch receptors', a: 'lung · bronchial smooth muscle · vagus', e: ['depth ↓', 'f22-acc', '', 'insp. depth ↓ (Hering–Breuer)'], soru: 1, apn: 1, c: '<b>Lung stretch receptors.</b> They lie in bronchial smooth muscle. Over-inflation triggers impulses that travel via the vagus nerve to the apneustic centre, reducing the depth of inspiration: the Hering–Breuer reflex. It is unlikely to be triggered in normal breathing; it may be important in the neonate and in the ventilated patient. [[K1 s. 94–95]]' },
       { t: 'J-receptors', a: 'alveolar wall · unmyelinated C fibres', e: ['V̇E ↑', 'f22-ok', '', 'V̇E ↑, dyspnoea, bradycardia, hypotension'], c: '<b>J-receptors (juxtacapillary).</b> Unmyelinated C fibres in the alveolar wall. Their activation increases ventilation and causes dyspnoea, bradycardia and hypotension; they are thought to be stimulated by pulmonary oedema and pulmonary embolism. [[K1 s. 95]]' },
-      { t: 'Irritant receptors', a: 'airway epithelium · noxious gas', e: ['V̇E ↑', 'f22-ok', '', 'bronkokonstriksiyon + V̇E ↑'], c: '<b>Irritant receptors.</b> They lie in the airway epithelium; they cause bronchoconstriction and stimulate ventilation in response to noxious gases. [[K1 s. 95]]' },
-      { t: 'Muscle spindles', a: 'egzersiz', e: ['V̇E ↑', 'f22-ok', '', 'V̇E ↑ (initiate the response)'], soru: 1, c: '<b>Muscle spindles.</b> Thought to initiate the ventilatory response to exercise. [[K1 s. 95]]' },
+      { t: 'Irritant receptors', a: 'airway epithelium · noxious gas', e: ['V̇E ↑', 'f22-ok', '', 'bronchoconstriction + V̇E ↑'], c: '<b>Irritant receptors.</b> They lie in the airway epithelium; they cause bronchoconstriction and stimulate ventilation in response to noxious gases. [[K1 s. 95]]' },
+      { t: 'Muscle spindles', a: 'exercise', e: ['V̇E ↑', 'f22-ok', '', 'V̇E ↑ (initiate the response)'], soru: 1, c: '<b>Muscle spindles.</b> Thought to initiate the ventilatory response to exercise. [[K1 s. 95]]' },
       { t: 'Pain receptors', a: 'pain', e: ['V̇E ↑', 'f22-ok'], c: '<b>Pain receptors.</b> Their activation stimulates ventilation. [[K1 s. 95]]' },
       { t: 'Joint proprioceptors', a: 'counted among the sensors', e: ['', 'f22-gmut', '', 'effect not given separately in the book'], kes: 1, c: '<b>Joint proprioceptors.</b> The book counts them among the sensors of ventilation. [[K1 s. 93]]' },
     ];

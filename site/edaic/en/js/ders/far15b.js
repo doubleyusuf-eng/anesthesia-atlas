@@ -144,7 +144,7 @@
         let svg = '<g transform="translate('+cx+' '+cy+')">'+mekanik+'</g>';
         svg += S.t(cx,cy-66,beta ? 'β-receptor' : hcn ? 'HCN · net Iƒ current' : 'K⁺ channel', {a:'middle',c:'b'})
           + S.t(cx-139,cy-32,'Extracellular',{c:'k m'}) + S.t(cx-139,cy+45,'Intracellular',{c:'k m'})
-          + S.t(cx,cy+78,blok ? (beta ? 'β-blokaj' : 'Channel blockade') : (beta ? 'No β-blockade' : hcn ? 'Inward current' : 'Outward current'),orta)
+          + S.t(cx,cy+78,blok ? (beta ? 'β-blockade' : 'Channel blockade') : (beta ? 'No β-blockade' : hcn ? 'Inward current' : 'Outward current'),orta)
           + S.t(x,y-16,hcn ? 'Sinus node potential' : 'Action potential',{c:'b k'})
           + S.ok([ [x,y+2], [x,y+h], [x+w+4,y+h]],{renk:'muted',w:1.2})
           + dalga(ilac,false);

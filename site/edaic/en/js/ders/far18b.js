@@ -130,7 +130,7 @@
       s += yol(S, `M${cx} 56 l95 48 -95 48 -95 -48 Z`, 'basic-soft', 'basic');
       s += S.t(cx, 101, ['Is the agent', 'directly acting?'], orta);
       for (const [k, yon, ad, sonuc, renk] of [
-        [0, -1, 'No', ['Avoid indirect agents', 'verme'], 'crit'],
+        [0, -1, 'No', ['Avoid indirect agents', 'do not give'], 'crit'],
         [1, 1, 'Yes', ['Use a directly acting agent', 'with caution'], 'clin'],
       ]) {
         const x = cx + yon * (S.dar ? 101 : 156);

@@ -20,7 +20,7 @@
   const svgOpen = (nm, w, h, aria) => `<svg class="f70-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${defs(nm)}`;
   const seg = (ad, key, opts, cur) => `<div class="seg" role="group" aria-label="${ad}">${opts.map(([v, l]) => `<button type="button" data-${key}="${v}" aria-pressed="${String(String(v) === String(cur))}">${l}</button>`).join('')}</div>`;
   const segSet = (el, key, v) => el.querySelectorAll(`[data-${key}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === String(v))));
-  const hBand = (p) => (p < 7.35 ? 'asidemi' : p > 7.45 ? 'alkalemi' : 'normal');
+  const hBand = (p) => (p < 7.35 ? 'acidaemia' : p > 7.45 ? 'alkalaemia' : 'normal');
   const hCls = (p) => (p < 7.35 ? 'crit' : p > 7.45 ? 'acc' : 'ok');
   // pH şeridi: x0..x1 arası p0..p1; arka plan üç bant
   const phBand = (x0, x1, y, h, p0, p1) => {
@@ -99,7 +99,7 @@
       else if (pi === 735) t = `<b>pH ${p}.</b> Lower limit of the normal range (acidaemia < 7.35); [H⁺] ${h} nmol/L. [[K1 s. 329]]`;
       else if (pi < 745) t = `<b>pH ${p}.</b> [H⁺] ${h} nmol/L: within the normal range (7.35–7.45). [[K1 s. 329]]`;
       else if (pi === 745) t = `<b>pH ${p}.</b> Upper limit of the normal range (alkalaemia > 7.45); [H⁺] ${h} nmol/L. [[K1 s. 329]]`;
-      else t = `<b>pH ${p}: alkalemi.</b> [H⁺] ${h} nmol/L. [[K1 s. 329]]`;
+      else t = `<b>pH ${p}: alkalaemia.</b> [H⁺] ${h} nmol/L. [[K1 s. 329]]`;
       capSet(el, t);
     };
     rng.addEventListener('input', () => { ph = +rng.value; draw(); cap(); });
@@ -128,8 +128,8 @@
         `<path d="M180 125L160 175L200 175z" class="f70-k-chip"/>` + L(lx, ly, rx, ry, 'f70-beam') + C(180, 125, 5, 'f70-pivot') +
         R(lx - 24, ly - 3 - lh, 48, lh, 'f70-k-acc', 3) + R(rx - 24, ry - 3 - rh, 48, rh, 'f70-k-co2', 3) +
         T(lx, ly - 7 - lh, fm(hco, 0), 'f70-b', 'middle') + T(rx, ry - 7 - rh, fm(co * 10, 1), 'f70-b', 'middle') +
-        T(10, 196, 'HCO₃⁻', 'f70-b f70-tc-acc') + T(10, 211, '(metabolik)', 'f70-m') +
-        T(350, 196, '0.23 × PaCO₂ (× 10 scale)', 'f70-b f70-tc-co2', 'end') + T(350, 211, '(solunumsal)', 'f70-m', 'end') +
+        T(10, 196, 'HCO₃⁻', 'f70-b f70-tc-acc') + T(10, 211, '(metabolic)', 'f70-m') +
+        T(350, 196, '0.23 × PaCO₂ (× 10 scale)', 'f70-b f70-tc-co2', 'end') + T(350, 211, '(respiratory)', 'f70-m', 'end') +
         T(180, 232, 'oran = ' + fm(r, 1) + ' : 1', 'f70-big', 'middle') +
         R(10, 246, 340, 62, 'f70-box', 8) +
         T(20, 266, `pH = 6,1 + log₁₀ ( ${fm(hco, 0)} / (0,23 × ${fm(pco, 1)}) )`, 'f70-eq') +
@@ -174,7 +174,7 @@
       const d = D[cur], ch = SIM[cur];
       const kef = (id, x, lab, cls) => { const c = ch.filter((q) => q[0] === id); const ok = (c.length ? c.map((q) => AR('sn', x + 78, 44, x + 78, 44 + (q[1] > 0 ? -22 : 22), q[2] ? 'muted' : 'ink', q[2] ? 2 : 3.5, !!q[2])).join('') : ''); return R(x, 20, 60, 48, cls, 6) + T(x + 30, 49, lab, 'f70-b', 'middle') + ok; };
       sim.innerHTML = svgOpen('sn', 360, 80, 'Which pan of the scale changes: HCO₃⁻ and PaCO₂') + kef('hco', 14, 'HCO₃⁻', 'f70-k-acc') + kef('pco', 120, 'PaCO₂', 'f70-k-co2') +
-        T(224, 40, 'birincil: dolu ok', 'f70-m') + T(224, 58, 'kompansasyon: kesikli', 'f70-m') + '</svg>';
+        T(224, 40, 'primary: solid arrow', 'f70-m') + T(224, 58, 'compensation: dashed', 'f70-m') + '</svg>';
       const anest = cur === 'sa' ? `<div class="f70-an"><b>In anaesthesia</b>${ul(d.an)}</div>` : '';
       panel.innerHTML = `<div class="f70-pc"><h4>Primary</h4><p class="f70-pri">${d.pri[0]}</p></div>
         <div class="f70-pc"><h4>Causes</h4>${ul(d.nd)}${anest}</div>
@@ -218,8 +218,8 @@
         let h = svgOpen('be', 360, s < 3 ? 214 : s === 3 ? 284 : 334, 'Base excess: the blood sample is brought to standard conditions and titrated') +
           R(56, 4, 18, 36, 'f70-k-chip', 3) + `<path d="M58 40L72 40L65 54z" class="f70-k-chip"/>` + T(84, 22, 'burette (base / acid)', 'f70-m') + drops +
           `<path d="M30 80 L30 170 Q30 182 42 182 L88 182 Q100 182 100 170 L100 80" class="f70-beaker"/>` +
-          R(32, 96, 66, 84, 'f70-k-crit', 4) + T(65, 128, 'kan', 'f70-m', 'middle') + T(65, 152, 'pH ' + fm(ph, 2), 'f70-b', 'middle') +
-          (s >= 2 ? T(65, 200, 'baz: ' + fm(sayac, 1) + ' mEq/L', 'f70-b f70-tc-acc', 'middle') : T(65, 200, s === 0 ? 'BE unknown' : 'respiratory component removed', 'f70-m', 'middle'));
+          R(32, 96, 66, 84, 'f70-k-crit', 4) + T(65, 128, 'blood', 'f70-m', 'middle') + T(65, 152, 'pH ' + fm(ph, 2), 'f70-b', 'middle') +
+          (s >= 2 ? T(65, 200, 'base: ' + fm(sayac, 1) + ' mEq/L', 'f70-b f70-tc-acc', 'middle') : T(65, 200, s === 0 ? 'BE unknown' : 'respiratory component removed', 'f70-m', 'middle'));
         for (let i = 0; i < 3; i++) {
           const y = 28 + i * 52, ok = kosul(i);
           h += R(140, y, 210, 40, ok ? 'f70-k-ok' : 'f70-k-chip', 8) + T(152, y + 25, kl[i], 'f70-b') + (ok ? T(338, y + 26, '✓', 'f70-b f70-tc-ok', 'end') : '');
@@ -361,7 +361,7 @@
       const kar = (x, y, ad, lab, g) => R(x, y, 160, 46, g > 0.5 ? 'f70-k-warn' : 'f70-k-chip', 8).replace('<rect', `<rect style="opacity:${0.45 + g * 0.55}"`) + T(x + 80, y + 20, ad, 'f70-b', 'middle') + T(x + 80, y + 36, lab, 'f70-m', 'middle');
       stage.innerHTML = svgOpen('so', 360, 410, 'Stimulus, chemoreceptors, respiratory centre and alveolar ventilation') +
         R(60, 4, 240, 30, 'f70-k-acc', 8) + T(180, 24, s.up, 'f70-b', 'middle') + AR('so', 100, 36, 100, 66, 'ink', 2) + AR('so', 260, 36, 260, 66, 'ink', 2) +
-        kar(12, 68, 'Carotid bodies', '(periferik)', s.car) + kar(188, 68, 'Central chemoreceptors', '', s.cen) +
+        kar(12, 68, 'Carotid bodies', '(peripheral)', s.car) + kar(188, 68, 'Central chemoreceptors', '', s.cen) +
         AR('so', 100, 116, 160, 142, 'ink', 2) + AR('so', 260, 116, 200, 142, 'ink', 2) + R(90, 144, 180, 30, 'f70-k-co2', 8) + T(180, 164, 'Respiratory centre (medulla)', 'f70-b', 'middle') +
         AR('so', 180, 176, 180, 200, 'ink', 2) +
         T(30, 214, 'V̇A (representative scale)', 'f70-m') + R(30, 222, 300, 20, 'f70-bar-bg', 4) + R(30, 222, s.va * 3, 20, s.va > 16 ? 'f70-k-ok' : 'f70-k-acc', 4) +
@@ -478,8 +478,8 @@
           R(0, 106, 200, 54, 'f70-k-warn', 0) + T(6, 122, 'PCT cell', 'f70-m') + R(0, 162, 214, 34, 'f70-k-chip', 0) + T(6, 178, 'PCT lumen', 'f70-m') +
           `<path d="M214 179V330Q214 346 227 346Q240 346 240 330V214" class="f70-tube"/><path d="M240 340V214" class="f70-tube2"/><path d="M322 214V424" class="f70-tube"/>` +
           T(180, 268, 'Descending limb', 'f70-m', 'end') + L(184, 264, 208, 264, 'f70-ref') + T(180, 300, 'Thick ascending limb', 'f70-m', 'end') + L(184, 296, 233, 296, 'f70-ref') +
-          T(312, 232, 'Collecting duct', 'f70-m', 'end') + T(312, 246, 'kanal', 'f70-m', 'end') + AR('nh', 322, 424, 322, 452, 'nh', 2) + T(314, 462, 'Urine', 'f70-b', 'end') +
-          R(8, 4, 118, 50, 'f70-k-crit', 8) + T(67, 20, 'Liver', 'f70-b', 'middle') + T(34, 44, 'urea', 'f70-m f70-strike', 'middle') + T(94, 44, 'glutamin', 'f70-b f70-tc-warn', 'middle') + AR('nh', 67, 56, 67, 80, 'muted', 1.5, true);
+          T(312, 232, 'Collecting duct', 'f70-m', 'end') + T(312, 246, 'channel', 'f70-m', 'end') + AR('nh', 322, 424, 322, 452, 'nh', 2) + T(314, 462, 'Urine', 'f70-b', 'end') +
+          R(8, 4, 118, 50, 'f70-k-crit', 8) + T(67, 20, 'Liver', 'f70-b', 'middle') + T(34, 44, 'urea', 'f70-m f70-strike', 'middle') + T(94, 44, 'glutamine', 'f70-b f70-tc-warn', 'middle') + AR('nh', 67, 56, 67, 80, 'muted', 1.5, true);
         if (s === 0) h += MOL(67, lerp(40, 94, pr(0)), 'gln', 'Gln');
         if (s === 1) { const q = pr(1); if (q < 0.5) h += MOL(lerp(67, 110, q * 2), lerp(94, 132, q * 2), 'gln', 'Gln'); else { const m = (q - 0.5) * 2; h += MOL(110 - m * 22, 132, 'nh4', 'NH₄⁺') + MOL(110 + m * 26, 132, 'hco', 'HCO₃⁻'); } }
         if (s === 2) {
@@ -512,29 +512,29 @@
       return o;
     };
     const ST = {
-      hafif: { ad: 'Mild acidosis', terazi: ['depresyon', 'katekolamin'], m: 0, sonuc: ['Cardiac output ≈ maintained', 'ok'], cap: null,
+      hafif: { ad: 'Mild acidosis', terazi: ['depression', 'catecholamine'], m: 0, sonuc: ['Cardiac output ≈ maintained', 'ok'], cap: null,
         ciz: () => R(140, 120, 80, 48, 'f70-k-crit', 24) + T(180, 149, 'Heart', 'f70-b', 'middle') + BOX(70, 8, 220, ['Acidosis: direct myocardial', 'depression → stroke volume ↓'], 'f70-k-crit') + AR('et', 180, 54, 180, 116, 'crit', 3) +
-          BOX(4, 190, 150, ['Adrenal medulla →', 'katekolamin → inotropi ↑'], 'f70-k-ok') + AR('et', 90, 186, 144, 160, 'ok', 3) + T(256, 200, 'Hypercapnia: adrenal', 'f70-m', 'middle') + T(256, 214, 'medulla releases', 'f70-m', 'middle') + T(256, 228, 'catecholamines', 'f70-m', 'middle') },
-      agir: { ad: 'Severe acidosis (pH < 7.0)', terazi: ['depresyon', 'katekolamin'], m: -0.75, sonuc: ['Cardiac output ↓', 'crit'],
+          BOX(4, 190, 150, ['Adrenal medulla →', 'catecholamine → inotropy ↑'], 'f70-k-ok') + AR('et', 90, 186, 144, 160, 'ok', 3) + T(256, 200, 'Hypercapnia: adrenal', 'f70-m', 'middle') + T(256, 214, 'medulla releases', 'f70-m', 'middle') + T(256, 228, 'catecholamines', 'f70-m', 'middle') },
+      agir: { ad: 'Severe acidosis (pH < 7.0)', terazi: ['depression', 'catecholamine'], m: -0.75, sonuc: ['Cardiac output ↓', 'crit'],
         cap: '<b>pH < 7.0.</b> The negative inotropy of acidosis outweighs the positive effect of adrenaline; increased parasympathetic outflow causes bradycardia; cardiac output falls. Arrhythmias are common. [[K1 s. 334]]',
         ciz: () => R(140, 120, 80, 48, 'f70-k-crit', 24) + T(180, 149, 'Heart', 'f70-b', 'middle') + BOX(70, 8, 220, ['Acidosis: direct myocardial', 'depression → stroke volume ↓↓'], 'f70-k-crit') + AR('et', 180, 54, 180, 116, 'crit', 7) +
-          BOX(4, 190, 150, ['Adrenal medulla →', 'katekolamin → inotropi ↑'], 'f70-k-ok') + AR('et', 90, 186, 144, 160, 'ok', 3) +
-          BOX(206, 190, 150, ['Parasympathetic outflow ↑', '→ bradikardi'], 'f70-k-warn') + AR('et', 270, 186, 216, 160, 'warn', 3) + R(206, 238, 150, 36, 'f70-k-crit f70-hatch', 8) + T(281, 253, 'Arrhythmia: ventricular', 'f70-b', 'middle') + T(281, 267, 'ekstrasistol, AF', 'f70-b', 'middle') },
-      damar: { ad: 'Hypercapnia: vessels', terazi: ['daralma', 'dilatation'], m: 0.3, sonuc: ['Bounding pulse', 'warn'],
+          BOX(4, 190, 150, ['Adrenal medulla →', 'catecholamine → inotropy ↑'], 'f70-k-ok') + AR('et', 90, 186, 144, 160, 'ok', 3) +
+          BOX(206, 190, 150, ['Parasympathetic outflow ↑', '→ bradycardia'], 'f70-k-warn') + AR('et', 270, 186, 216, 160, 'warn', 3) + R(206, 238, 150, 36, 'f70-k-crit f70-hatch', 8) + T(281, 253, 'Arrhythmia: ventricular', 'f70-b', 'middle') + T(281, 267, 'extrasystoles, AF', 'f70-b', 'middle') },
+      damar: { ad: 'Hypercapnia: vessels', terazi: ['narrowing', 'dilatation'], m: 0.3, sonuc: ['Bounding pulse', 'warn'],
         cap: '<b>Vascular tone.</b> Acidosis constricts arterioles, whereas hypercapnia dilates many vascular beds such as skin and brain: the bounding pulse of the hypercapnic patient. [[K1 s. 335]]',
-        ciz: () => C(180, 118, 30, 'f70-k-chip') + C(180, 118, 16, 'f70-k-crit') + T(180, 122, 'arteriyol', 'f70-m', 'middle').replace('f70-m', 'f70-tk') + BOX(4, 8, 170, ['Acidosis:', 'vazokonstriksiyon'], 'f70-k-crit') + AR('et', 120, 56, 160, 96, 'crit', 3) +
-          BOX(186, 8, 170, ['Hypercapnia: vasodilatation', '(deri, beyin)'], 'f70-k-ok') + AR('et', 230, 56, 200, 96, 'ok', 3) + T(60, 190, 'Skin', 'f70-b', 'middle') + T(180, 190, 'Brain', 'f70-b', 'middle') + T(300, 190, 'Many vascular beds', 'f70-b', 'middle') +
+        ciz: () => C(180, 118, 30, 'f70-k-chip') + C(180, 118, 16, 'f70-k-crit') + T(180, 122, 'arteriole', 'f70-m', 'middle').replace('f70-m', 'f70-tk') + BOX(4, 8, 170, ['Acidosis:', 'vasoconstriction'], 'f70-k-crit') + AR('et', 120, 56, 160, 96, 'crit', 3) +
+          BOX(186, 8, 170, ['Hypercapnia: vasodilatation', '(skin, brain)'], 'f70-k-ok') + AR('et', 230, 56, 200, 96, 'ok', 3) + T(60, 190, 'Skin', 'f70-b', 'middle') + T(180, 190, 'Brain', 'f70-b', 'middle') + T(300, 190, 'Many vascular beds', 'f70-b', 'middle') +
           [60, 180, 300].map((x) => AR('et', x - 22, 208, x - 22 - 0, 208, 'ok', 0)).join('') + [60, 180, 300].map((x) => C(x, 214, 14, 'f70-k-ok') + C(x, 214, 5, 'f70-k-chip')).join('') },
       alk: { ad: 'Alkalosis', terazi: ['O₂ delivery ↓', 'O₂ requirement ↑'], m: 0.7, sonuc: ['O₂ demand > delivery', 'crit'],
         cap: '<b>Alkalosis.</b> Increased catecholamine sensitivity raises contractility and O₂ requirement; coronary vasoconstriction and a leftward-shifted curve reduce O₂ delivery. [[K1 s. 335]]',
         ciz: () => R(130, 86, 80, 44, 'f70-k-crit', 22) + T(170, 114, 'Heart', 'f70-b', 'middle') + BOX(4, 4, 200, ['Catecholamine response ↑ →', 'contractility ↑ → O₂ requirement ↑'], 'f70-k-warn') + AR('et', 110, 52, 150, 82, 'warn', 3) +
-          BOX(214, 4, 142, ['Coronary', 'vazokonstriksiyon', '→ O₂ delivery ↓'], 'f70-k-crit') + AR('et', 280, 70, 210, 106, 'crit', 3) +
-          odc(30, 150, 120, 80, [[0, 'muted'], [-0.35, 'acc']]) + T(90, 250, 'ODC shifts left', 'f70-b', 'middle') + T(180, 150, '', '') + T(200, 180, 'normal', 'f70-m').replace('x="200"', 'x="162"') + T(162, 196, 'alkaloz', 'f70-b f70-tc-acc') + T(162, 214, 'O₂ release ↓', 'f70-m') },
-      akc: { ad: 'Lung', terazi: ['bronchoconstriction (dominant)', 'bronkodilatasyon'], m: -0.55, sonuc: ['Airway resistance ↑, work of breathing ↑', 'warn'],
+          BOX(214, 4, 142, ['Coronary', 'vasoconstriction', '→ O₂ delivery ↓'], 'f70-k-crit') + AR('et', 280, 70, 210, 106, 'crit', 3) +
+          odc(30, 150, 120, 80, [[0, 'muted'], [-0.35, 'acc']]) + T(90, 250, 'ODC shifts left', 'f70-b', 'middle') + T(180, 150, '', '') + T(200, 180, 'normal', 'f70-m').replace('x="200"', 'x="162"') + T(162, 196, 'alkalosis', 'f70-b f70-tc-acc') + T(162, 214, 'O₂ release ↓', 'f70-m') },
+      akc: { ad: 'Lung', terazi: ['bronchoconstriction (dominant)', 'bronchodilation'], m: -0.55, sonuc: ['Airway resistance ↑, work of breathing ↑', 'warn'],
         cap: '<b>Lung.</b> V̇A increases; the curve shifts right in acidosis and left in alkalosis. In the otherwise healthy hypercapnic patient, parasympathetic bronchoconstriction outweighs direct bronchodilatation: resistance and work of breathing increase. [[K1 s. 335]]',
-        ciz: () => BOX(4, 4, 200, ['V̇A ↑ (carotid: low pH;', 'santral: hiperkapni)'], 'f70-k-co2') + `<path d="M280 20V90M280 90L250 126M280 90L310 126" class="f70-tube2"/>` + T(280, 14, 'bronchi', 'f70-m', 'middle') + AR('et', 232, 70, 262, 90, 'co2', 2) +
-          BOX(4, 100, 170, ['CO₂ directly →', 'bronkodilatasyon'], 'f70-k-ok') + AR('et', 174, 124, 232, 130, 'ok', 2) + BOX(4, 154, 170, ['Parasympathetic ↑ →', 'bronchoconstriction (dominant)'], 'f70-k-crit') + AR('et', 174, 178, 232, 150, 'crit', 4) +
-          odc(220, 170, 90, 56, [[0.3, 'crit'], [0, 'muted'], [-0.3, 'acc']]) + T(315, 190, 'asidoz →', 'f70-m').replace('x="315"', 'x="212"').replace('f70-m', 'f70-m') + T(265, 244, 'ODC', 'f70-m', 'middle') },
+        ciz: () => BOX(4, 4, 200, ['V̇A ↑ (carotid: low pH;', 'central: hypercapnia)'], 'f70-k-co2') + `<path d="M280 20V90M280 90L250 126M280 90L310 126" class="f70-tube2"/>` + T(280, 14, 'bronchi', 'f70-m', 'middle') + AR('et', 232, 70, 262, 90, 'co2', 2) +
+          BOX(4, 100, 170, ['CO₂ directly →', 'bronchodilation'], 'f70-k-ok') + AR('et', 174, 124, 232, 130, 'ok', 2) + BOX(4, 154, 170, ['Parasympathetic ↑ →', 'bronchoconstriction (dominant)'], 'f70-k-crit') + AR('et', 174, 178, 232, 150, 'crit', 4) +
+          odc(220, 170, 90, 56, [[0.3, 'crit'], [0, 'muted'], [-0.3, 'acc']]) + T(315, 190, 'acidosis →', 'f70-m').replace('x="315"', 'x="212"').replace('f70-m', 'f70-m') + T(265, 244, 'ODC', 'f70-m', 'middle') },
     };
     let cur = 'hafif';
     el.innerHTML = wrapHTML(`${seg('State', 'sc', Object.keys(ST).map((k) => [k, ST[k].ad]), 'hafif')}<div class="f70-stage"></div>`);
@@ -564,13 +564,13 @@
       const nH = ph < 7.4 ? Math.round(((7.4 - ph) / 0.4) * 3) : 0, nCa = Math.round(bound * 10);
       const pi = Math.round(ph * 100), asid = pi < 740, alk = pi > 740;
       let h = svgOpen('kc', 360, 520, 'Plasma K⁺ and albumin-bound Ca²⁺ according to pH') +
-        T(10, 16, 'Plasma K⁺', 'f70-b') + R(20, 30, 320, 24, 'f70-frame', 4) + R(20, 30, Math.max(2, KX(k) - 20), 24, k > 5 || k < 3.5 ? 'f70-kfill' : 'f70-kok', 4) + R(KX(3.5), 26, KX(5) - KX(3.5), 32, 'f70-bant', 0) + T(KX(4.25), 22, 'normal bant', 'f70-m', 'middle') + [2, 3, 4, 5, 6, 7].map((v) => T(KX(v), 70, v, 'f70-tk', 'middle')).join('') +
+        T(10, 16, 'Plasma K⁺', 'f70-b') + R(20, 30, 320, 24, 'f70-frame', 4) + R(20, 30, Math.max(2, KX(k) - 20), 24, k > 5 || k < 3.5 ? 'f70-kfill' : 'f70-kok', 4) + R(KX(3.5), 26, KX(5) - KX(3.5), 32, 'f70-bant', 0) + T(KX(4.25), 22, 'normal band', 'f70-m', 'middle') + [2, 3, 4, 5, 6, 7].map((v) => T(KX(v), 70, v, 'f70-tk', 'middle')).join('') +
         T(10, 104, 'K⁺ ' + fm(k, 1) + ' mmol/L', 'f70-big') + T(350, 104, '+0.6 mmol/L for each 0.1 fall in pH', 'f70-m', 'end').replace('+0.6 mmol/L for each 0.1 fall in pH', '0,1 pH ↓ → +0,6') +
         // hücre ve pompa
         R(20, 120, 150, 92, 'f70-k-warn', 12) + T(30, 138, 'Cell', 'f70-m') + C(95, 210, 19, 'f70-tr') + T(95, 214, 'Na⁺/K⁺', 'f70-trl', 'middle') + (asid ? T(95, 192, '✕', 'f70-x', 'middle') : '') +
         T(95, 166, 'ATPase', 'f70-m', 'middle') + C(52, 180, 10, 'f70-k-chip') + T(52, 184, 'K⁺', 'f70-mol', 'middle') +
         (asid ? AR('kc', 64, 170, 186, 150, 'crit', 2.5) + T(200, 142, 'K⁺ leaks out', 'f70-m') : alk ? AR('kc', 200, 150, 90, 170, 'acc', 2) + T(194, 142, 'K⁺ in', 'f70-m') : '') +
-        (asid ? R(190, 156, 160, 52, 'f70-k-crit', 8) + T(270, 174, 'Total body K⁺ is often', 'f70-b', 'middle').replace('f70-b', 'f70-trl') + T(270, 188, 'depleted: if not replaced', 'f70-trl', 'middle') + T(270, 202, 'hipokalemi', 'f70-trl', 'middle') : '') +
+        (asid ? R(190, 156, 160, 52, 'f70-k-crit', 8) + T(270, 174, 'Total body K⁺ is often', 'f70-b', 'middle').replace('f70-b', 'f70-trl') + T(270, 188, 'depleted: if not replaced', 'f70-trl', 'middle') + T(270, 202, 'hypokalaemia', 'f70-trl', 'middle') : '') +
         // albümin
         T(10, 244, 'Albumin and Ca²⁺', 'f70-b') + `<ellipse cx="110" cy="330" rx="76" ry="56" class="f70-k-chip"/>` + T(110, 334, 'Albumin', 'f70-b', 'middle');
       for (let i = 0; i < 10; i++) {
@@ -581,7 +581,7 @@
       h += T(200, 266, '10 binding sites (schematic)', 'f70-m') + T(200, 286, 'Ca  Ca²⁺', 'f70-m').replace('Ca  Ca²⁺', '') +
         C(206, 296, 7, 'f70-k-ok') + T(218, 300, 'Ca²⁺', 'f70-m') + C(206, 316, 7, 'f70-k-crit') + T(218, 320, 'H⁺', 'f70-m') + C(206, 336, 7, 'f70-site') + T(218, 340, 'free site', 'f70-m') +
         T(10, 418, 'Ionised (active) Ca²⁺', 'f70-m') + R(10, 426, 340, 22, 'f70-frame', 4) + R(10, 426, 3.4 * (100 - bp), 22, 'f70-k-ok', 4) + R(10 + 3.4 * (100 - bp), 426, 3.4 * bp, 22, 'f70-k-chip', 4) +
-        T(14 + 0, 442, (100 - bp) + '\x25' + ' iyonize', 'f70-b') + T(346, 442, bp + '\x25' + ' bound', 'f70-b', 'end');
+        T(14 + 0, 442, (100 - bp) + '\x25' + ' ionised', 'f70-b') + T(346, 442, bp + '\x25' + ' bound', 'f70-b', 'end');
       if (asid) h += R(10, 460, 340, 22, 'f70-k-crit', 8) + T(180, 475, pi < 735 ? 'pH < 7.35: risk of hyperkalaemia → arrhythmia' : 'Acidosis: K⁺ ↑', 'f70-b', 'middle');
       if (pi > 745) h += R(10, 456, 340, 34, 'f70-k-acc', 8) + T(180, 470, 'Effective hypocalcaemia → Na⁺ permeability ↑, RMP unstable', 'f70-trl', 'middle') + T(180, 484, 'paraesthesia (sensory), tetany (motor); hypocapnoea: seizures', 'f70-trl', 'middle');
       stage.innerHTML = h + '</svg>';

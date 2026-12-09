@@ -127,7 +127,7 @@
       $('.f10-log-fl').style.width = (pos * 100).toFixed(1) + '%';
       $('.f10-log-n').style.left = '33.33%';
       const vur = (k, s) => `<span class="${son === k ? 'on' : ''}">${s}</span>`;
-      o('denk').innerHTML = `rate ∝ ${vur('A', `alan ${fmt(A / 70, 2)}`)} × ${vur('G', `gradyan ${fmt(G / 8, 2)}`)} × ${vur('gaz', `solubility ${gaz === 'o2' ? '1' : '23,45'}`)} ÷ (${vur('T', `thickness ${fmt(T)}`)} × ${vur('gaz', `√MW ${fmt(Math.sqrt(g.mw / 32), 2)}`)}) = <b>${R < 0.005 ? '0' : fmt(R, 2)}</b>`;
+      o('denk').innerHTML = `rate ∝ ${vur('A', `area ${fmt(A / 70, 2)}`)} × ${vur('G', `gradient ${fmt(G / 8, 2)}`)} × ${vur('gaz', `solubility ${gaz === 'o2' ? '1' : '23,45'}`)} ÷ (${vur('T', `thickness ${fmt(T)}`)} × ${vur('gaz', `√MW ${fmt(Math.sqrt(g.mw / 32), 2)}`)}) = <b>${R < 0.005 ? '0' : fmt(R, 2)}</b>`;
       $('.f10-fk-yon').textContent = gaz === 'o2' ? 'O₂: alveolus → blood' : 'CO₂: blood → alveolus';
       const C = {
         bas: '<b>Model.</b> See the effect of the barrier and the gradient with the sliders, and of the gas with the buttons above. The rate is given relative to the O₂ rate under normal conditions (×1). [[K1 s. 40]]',
@@ -231,7 +231,7 @@
       iz.style.stroke = RENK[gaz]; nk.style.fill = RENK[gaz]; hale.style.fill = RENK[gaz];
       oklar.forEach((l) => { l.style.stroke = RENK[gaz]; });
       const tr = 0.75 / akim, G = GZ[gaz];
-      o('d').textContent = G.denge === null ? 'kurulmaz' : `${fmt(G.denge, G.denge < 0.1 ? 3 : 2)} s${gaz === 'vol' ? ' (schematic)' : ''}`;
+      o('d').textContent = G.denge === null ? 'not reached' : `${fmt(G.denge, G.denge < 0.1 ? 3 : 2)} s${gaz === 'vol' ? ' (schematic)' : ''}`;
       const fs = G.f(tr);
       o('s').textContent = `%${Math.round(fs * 100)}` + (fs > 0.99 ? ' · equal to the alveolar partial pressure' : ' · large difference persists');
       o('l').textContent = G.denge === null ? 'diffusion' : 'perfusion';
@@ -339,8 +339,8 @@
       const pe = degerAt(P, tr), te = dengeZ(P, PA), ok = te !== null && te <= tr + 1e-9, fark = PA - pe;
       o('pa').textContent = `${fmt(PA)} kPa`;
       o('pe').textContent = `${fmt(pe)} kPa · SO₂ %${Math.round(sat(pe) * 100)}`;
-      o('d').textContent = ok ? `${fmt(te, 2)} s'de` : te === null ? 'kurulmaz' : `at ${fmt(te, 2)} s (late)`;
-      o('g').textContent = ok ? '×' + fmt(tr / te, 1) : 'yok';
+      o('d').textContent = ok ? `${fmt(te, 2)} s'de` : te === null ? 'not reached' : `at ${fmt(te, 2)} s (late)`;
+      o('g').textContent = ok ? '×' + fmt(tr / te, 1) : 'none';
       const tag = o('tag');
       tag.className = 'tag ' + (ok ? 'ok' : 'crit');
       tag.textContent = ok ? 'Perfusion-limited · equilibrium reached' : `Diffusion-limited · ${fmt(fark)} kPa short`;
@@ -352,7 +352,7 @@
           : '<b>Extreme exercise.</b> The transit time falls to 0.25 s; with a normal barrier alveolar and plasma PO₂ only just equilibrate in this time. [[K1 s. 42]]');
       else {
         if (b !== 'n') parts.push(`<b>${b === 'h' ? 'Mild' : 'Marked'} barrier thickening</b> (e.g. pulmonary fibrosis) lowers the rate of diffusion, and the curve rises more slowly. [[K1 s. 42]]`);
-        if (tr < 0.75) parts.push(`<b>${tr === 0.25 ? 'Extreme exercise' : 'Exercise'}</b> shortens the transit time (down to 0.25 s in extreme exercise); ${b === 'n' ? 'normal bariyerde deniz seviyesinde denge 0,25 s\'de ancak kurulur.' : 'when the barrier is diseased, any reduction in transit time causes hypoxaemia.'} [[K1 s. 42]]`);
+        if (tr < 0.75) parts.push(`<b>${tr === 0.25 ? 'Extreme exercise' : 'Exercise'}</b> shortens the transit time (down to 0.25 s in extreme exercise); ${b === 'n' ? 'with a normal barrier at sea level, equilibrium is only reached at 0.25 s.' : 'when the barrier is diseased, any reduction in transit time causes hypoxaemia.'} [[K1 s. 42]]`);
         if (ort === 'irtifa') {
           let ek = '';
           if (b === 'n' && tr < 0.75) ek = ' At altitude, even in a normal lung, intense exercise can lead to diffusion limitation and hypoxaemia.';
@@ -397,7 +397,7 @@
       odem: { ad: 'Pulmonary oedema', k: 0.65, va: 1, dl: '↓', duvar: 2, sivi: true, t: '<b>Pulmonary oedema (acute).</b> Fluid thickens the barrier and reduces the area available for gas exchange: DLCO decreases. [[K1 s. 42–43]]' },
       amfizem: { ad: 'Emphysema', k: 0.55, va: 1, dl: '↓', kapF: 0.5, t: '<b>Emphysema.</b> The gas exchange surface shrinks: DLCO decreases [[K1 s. 43]]. Atlas note: the alveolar walls and the capillaries within them are destroyed.' },
       emboli: { ad: 'Pulmonary embolism', k: 0.7, va: 1, dl: '↓', kapF: 0.62, tikali: true, t: '<b>Pulmonary embolism.</b> The gas exchange surface shrinks: DLCO decreases [[K1 s. 43]]. Atlas note: capillaries supplied by the blocked vessel receive no blood and cannot take up CO.' },
-      pnomo: { ad: 'Pneumonectomy', k: 1, va: 0.5, dl: '↓', kco: 'normal (modelde)', t: '<b>After pneumonectomy or lobectomy.</b> The gas exchange surface decreases and DLCO falls. The transfer coefficient (KCO), corrected for the loss of alveolar volume, shows the function of the remaining alveoli [[K1 s. 43]]: in the model the remaining alveoli are normal, so the CO uptake fraction in each alveolus does not change. Atlas note: in reality the blood flow redirected to the remaining lung increases capillary blood volume, so KCO is found to be normal or high.' },
+      pnomo: { ad: 'Pneumonectomy', k: 1, va: 0.5, dl: '↓', kco: 'normal (in the model)', t: '<b>After pneumonectomy or lobectomy.</b> The gas exchange surface decreases and DLCO falls. The transfer coefficient (KCO), corrected for the loss of alveolar volume, shows the function of the remaining alveoli [[K1 s. 43]]: in the model the remaining alveoli are normal, so the CO uptake fraction in each alveolus does not change. Atlas note: in reality the blood flow redirected to the remaining lung increases capillary blood volume, so KCO is found to be normal or high.' },
       egzersiz: { ad: 'Exercise', k: 1.35, va: 1, dl: '↑', genis: true, t: '<b>Exercise.</b> Pulmonary capillaries open up (recruitment) and distend: DLCO increases. [[K1 s. 43]]' },
       kanama: { ad: 'Pulmonary haemorrhage', k: 1.5, va: 1, dl: '↑', alvRbc: true, t: '<b>Pulmonary haemorrhage.</b> DLCO increases [[K1 s. 43]]. Atlas note: the Hb of red cells that have passed into the alveolus also binds CO.' },
       astim: { ad: 'Asthma', k: 1.1, va: 1, dl: '↑ or normal', t: '<b>Asthma.</b> DLCO may be raised or normal. [[K1 s. 43]]' },
@@ -458,7 +458,7 @@
       const kf = D.kapF || 1, kxe = geo.kx0 + (geo.kx1 - geo.kx0) * kf;
       const kx = $('.f10-dl-kapx'); kx.setAttribute('x', kxe); kx.setAttribute('width', Math.max(0, geo.kx1 - kxe)); kx.setAttribute('height', kh); kx.setAttribute('opacity', kf < 1 ? 1 : 0);
       const kl = $('.f10-dl-kapl'); kl.setAttribute('x', AX0); kl.setAttribute('y', KY + kh + 16);
-      kl.textContent = D.tikali ? 'gri: kanlanmayan kapiller' : kf < 1 ? 'grey: destroyed capillary' : D.genis ? 'recruited and distended capillaries' : D.rbcN ? 'few red cells (low Hb)' : 'pulmonary capillary';
+      kl.textContent = D.tikali ? 'grey: unperfused capillaries' : kf < 1 ? 'grey: destroyed capillary' : D.genis ? 'recruited and distended capillaries' : D.rbcN ? 'few red cells (low Hb)' : 'pulmonary capillary';
       const n = D.rbcN || (D.genis ? 8 : Math.round(6 * D.va));
       rbcG.innerHTML = '';
       rbcs = [];
@@ -491,10 +491,10 @@
         c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('opacity', op);
         c.classList.toggle('bag', bag);
       });
-      $('.f10-dl-sure').textContent = s === 1 ? `breath-hold ${Math.floor(tut)} s` : s === 0 ? 'inspirasyon' : 'ekspirasyon';
+      $('.f10-dl-sure').textContent = s === 1 ? `breath-hold ${Math.floor(tut)} s` : s === 0 ? 'inspiration' : 'expiration';
       $('.f10-dl-fl').setAttribute('width', (126 * (s === 0 ? giris : kal)).toFixed(1));
-      $('.f10-dl-ok1').textContent = 'inspire %0,30';
-      $('.f10-dl-ok2').textContent = s >= 2 ? `ekspire %${fmt(0.3 * F(10), 2)}` : 'ekspire —';
+      $('.f10-dl-ok1').textContent = 'inspired 0.30%';
+      $('.f10-dl-ok2').textContent = s >= 2 ? `expired ${fmt(0.3 * F(10), 2)}%` : 'expired —';
       $('.f10-dl-ok3').textContent = s === 3 ? `taken up ${Math.round((1 - F(10)) * 100)}%` : '';
       el.querySelectorAll('.f10-adim button').forEach((b, i) => { b.classList.toggle('on', i === s); b.classList.toggle('gecti', i < s); });
       let c = ADIM[s][2];
@@ -558,13 +558,13 @@
       o('A').textContent = fmt(D.A, 2); o('T').textContent = '×' + fmt(D.T, 1); o('G').textContent = `${fmt(D.G)} kPa`; o('R').textContent = '×' + fmt(D.R, 2);
       bar('A').style.width = D.A * 100 + '%'; bar('T').style.width = (D.T / 3) * 100 + '%'; bar('G').style.width = clamp(D.G / 30, 0, 1) * 100 + '%'; bar('R').style.width = clamp(D.R / 3.5, 0, 1) * 100 + '%';
       o('P').textContent = `${fmt(pe)} kPa (alveoler ${fmt(D.PA)})`;
-      const tg = o('tag'), ok = te !== null && te <= 0.75; tg.className = 'tag ' + (ok ? 'ok' : 'crit'); tg.textContent = ok ? 'denge var' : 'diffusion-limited';
+      const tg = o('tag'), ok = te !== null && te <= 0.75; tg.className = 'tag ' + (ok ? 'ok' : 'crit'); tg.textContent = ok ? 'equilibrium present' : 'diffusion-limited';
       // çizim
       const ic = $('.f10-od-int'), kal = 5 + (D.T - 1) * 14;
       ic.setAttribute('height', kal); ic.classList.toggle('odem', odem);
       $('.f10-od-kap').setAttribute('y', 102 + kal);
       el.querySelectorAll('.f10-od-rbc').forEach((r) => r.setAttribute('cy', 113 + kal));
-      $('.f10-od-intl').textContent = odem ? (peep ? 'barrier: oedema reduced' : 'barrier: thick with oedema') : 'bariyer: ince';
+      $('.f10-od-intl').textContent = odem ? (peep ? 'barrier: oedema reduced' : 'barrier: thick with oedema') : 'barrier: thin';
       alvG.forEach((g, i) => {
         const kollabe = odem && (i === 1 || i === 3) && !peep, dolu = odem && (i === 1 || i === 3);
         const r = kollabe ? 16 : 30;
@@ -743,9 +743,9 @@
           ${ok(612, 112, 638, 72)}${ok(612, 132, 638, 172)}
           <g class="f10-rz-g" data-k="risk" tabindex="0" role="button" aria-label="Risk classification">${kutu('risk', 640, 40, 112, 56, 'dus')}${T(696, 73, ['Low risk'], 'f10-rz-bt2', 'middle')}
             ${kutu('risk', 640, 146, 112, 56, 'yuk')}${T(696, 179, ['High risk'], 'f10-rz-bt2', 'middle')}
-            ${T(696, 222, ['death and', 'postoperative pulmonary', 'komplikasyonlar'], 'f10-rz-tk', 'middle')}</g>
+            ${T(696, 222, ['death and', 'postoperative pulmonary', 'complications'], 'f10-rz-tk', 'middle')}</g>
           <g class="f10-rz-g" data-k="mort" tabindex="0" role="button" aria-label="Mortality"><rect x="2" y="244" width="600" height="56" rx="8" class="f10-rz-sb" data-k="mort"/>
-            ${s.yap('Pneumonectomy mortality', 8, 252, 'var(--crit)', '%8\'e kadar')}${s.yap('Lobectomy mortality', 2, 278, 'var(--warn)', '≈ %2')}</g>
+            ${s.yap('Pneumonectomy mortality', 8, 252, 'var(--crit)', 'up to 8%')}${s.yap('Lobectomy mortality', 2, 278, 'var(--warn)', '≈ %2')}</g>
         </svg>`;
       } else {
         const s = seritYap(12, 0, 0, 27, false);
@@ -765,7 +765,7 @@
             ${kutu('risk', 184, 358, 170, 44, 'yuk')}${T(269, 385, ['High risk'], 'f10-rz-bt2', 'middle')}
             ${T(180, 422, ['death and postoperative pulmonary complications'], 'f10-rz-tk', 'middle')}</g>
           <g class="f10-rz-g" data-k="mort" tabindex="0" role="button" aria-label="Mortality"><rect x="2" y="436" width="356" height="120" rx="8" class="f10-rz-sb" data-k="mort"/>
-            ${s.yap('Pneumonectomy mortality', 8, 458, 'var(--crit)', '%8\'e kadar')}${s.yap('Lobectomy mortality', 2, 506, 'var(--warn)', '≈ %2')}</g>
+            ${s.yap('Pneumonectomy mortality', 8, 458, 'var(--crit)', 'up to 8%')}${s.yap('Lobectomy mortality', 2, 506, 'var(--warn)', '≈ %2')}</g>
         </svg>`;
       }
       el.innerHTML = `<div class="f10-rz">${svg}</div>`;

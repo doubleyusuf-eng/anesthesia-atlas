@@ -81,17 +81,17 @@
   }
   const barH = (ad, id, deger, renk) => `<div class="f63-bar"><span class="f63-bar-t">${ad}</span><span class="f63-bar-trk"><i data-b="${id}" style="width:${deger}%;background:${C(renk || 'accent')}"></i></span><span class="f63-bar-v" data-bv="${id}"></span></div>`;
   const setBar = (el, id, v, txt) => { const b = el.querySelector(`[data-b="${id}"]`); if (b) b.style.width = cl(v, 0, 100) + '%'; const t = el.querySelector(`[data-bv="${id}"]`); if (t) t.textContent = txt || ''; };
-  const niteller = (v) => (v < 25 ? 'low' : v < 55 ? 'orta' : v < 80 ? 'high' : 'very high');
+  const niteller = (v) => (v < 25 ? 'low' : v < 55 ? 'medium' : v < 80 ? 'high' : 'very high');
   const sade = (nar) => { FS = 12; K = nar ? 1.12 : 1.05; };
 
   /* ================= 1 · Mide bezi ================= */
   VIZ.f63_bez = (el) => {
     const HC = {
-      par: { ad: 'Parietal cell', salgi: 'HCl, intrinsic factor (IF)', uy: 'histamin (H2), vagus (ACh), gastrin',
+      par: { ad: 'Parietal cell', salgi: 'HCl, intrinsic factor (IF)', uy: 'histamine (H2), vagus (ACh), gastrin',
         cap: '<b>Parietal cell.</b> Secretes HCl and intrinsic factor. Its stimulants are histamine (H2), the vagus (ACh) and gastrin. Touch a cell or press "Feedback". [[K1 s. 283]]' },
-      ecl: { ad: 'ECL cell', salgi: 'histamin', uy: 'gastrin, vagus',
+      ecl: { ad: 'ECL cell', salgi: 'histamine', uy: 'gastrin, vagus',
         cap: '<b>ECL cell.</b> Enterochromaffin-like cell; releases histamine on stimulation by gastrin and the vagus. Histamine is the most important stimulant of the parietal cell. [[K1 s. 283–284]]' },
-      esas: { ad: 'Chief cell', salgi: 'pepsinojen', uy: 'gastrin, vagus',
+      esas: { ad: 'Chief cell', salgi: 'pepsinogen', uy: 'gastrin, vagus',
         cap: '<b>Chief cell.</b> Secretes pepsinogen; it is converted to pepsin in acid, and pepsin is the peptidase that starts protein breakdown. Its stimulants are gastrin and the vagus. [[K1 s. 283]]' },
       g: { ad: 'G cell', salgi: 'gastrin', uy: 'vagus, distension, partially digested protein',
         cap: '<b>G cell.</b> Releases the peptide hormone gastrin. Its stimulants are the vagus, gastric distension and partially digested protein. Gastrin increases HCl and pepsinogen secretion and stimulates gastric motility. [[K1 s. 283]]' },
@@ -141,7 +141,7 @@
         const fin = fb.done;
         if (ph === 1 || fin) {
           if (!fin) s += dots(gA, fb.t, 4, 'c-basic', { sp: 0.5 }) + dots(gB, fb.t, 4, 'c-basic', { sp: 0.5 }) + dots(hist, fb.t, 2, 'c-basic', { sp: 0.9, r: 2.8 });
-          s += tx(276, 262, 'gastrin', { c: 'c-basic', b: 1 }) + tx(264, 124, 'histamin', { c: 'c-basic', b: 1 });
+          s += tx(276, 262, 'gastrin', { c: 'c-basic', b: 1 }) + tx(264, 124, 'histamine', { c: 'c-basic', b: 1 });
         }
         if (fin || ph >= 1) { s += poly(gA, 'c-basic', { d: '5 4', op: fin ? 0.85 : 0.45 }) + poly(gB, 'c-basic', { d: '5 4', op: fin ? 0.85 : 0.45 }) + poly(hist, 'c-basic', { w: 1.8, op: fin ? 0.9 : 0.5 }); }
         if (ph >= 2 && !fin) {
@@ -228,7 +228,7 @@
         if (Math.ceil(cur) >= 2) s += tx(g.c[2][0], g.c[2][1] + (nar ? 52 : 70), 'B12 not absorbed → megaloblastic anaemia', { c: 'crit', b: 1, fs: 11 });
       }
       // tripsin
-      if (v[5] > 0.02) { const c1 = g.c[1]; s += rc(c1[0] - 6, c1[1] - 40, 62, 20, { f: 'paper', s: 'ink', sw: 1, op: n(v[5]) }) + tx(c1[0] + 25, c1[1] - 30, '✂ tripsin', { vc: 1, fs: 11, op: n(v[5]) }); }
+      if (v[5] > 0.02) { const c1 = g.c[1]; s += rc(c1[0] - 6, c1[1] - 40, 62, 20, { f: 'paper', s: 'ink', sw: 1, op: n(v[5]) }) + tx(c1[0] + 25, c1[1] - 30, '✂ trypsin', { vc: 1, fs: 11, op: n(v[5]) }); }
       // B12–IF bağı / düşük afinite
       if (v[8] > 0.02) {
         if (v[7] > 0.5) s += ln(v[0], v[1], v[2], v[3], { s: 'c-clin', sw: 5 });
@@ -402,7 +402,7 @@
       const lock = sel === 'ppi';
       s += M.R(414, 96, 428, 134, { f: lock ? 'warn-soft' : 'crit-soft', s: lock ? 'warn' : 'crit', sw: 2.2, rx: 3 });
       s += M.T(405, 115, 'Proton|pump', { aw: 'end', fs: 11, nu: 390, nv: 115 });
-      if (lock) s += M.T(445, 115, 'kilitli ⊣', { c: 'warn', b: 1, fs: 11.5, nu: 445, nv: 115 });
+      if (lock) s += M.T(445, 115, 'locked ⊣', { c: 'warn', b: 1, fs: 11.5, nu: 445, nv: 115 });
       // asit noktaları
       const N = 26, shown = Math.round(N * d.lvl) + (sel === 'an' || sel === 'na' ? Math.max(0, Math.round(6 * (1 - ez(cl(T / 2.5, 0, 1))))) * (RM ? 0 : 1) : 0);
       for (let i = 0; i < Math.min(N, shown); i++) {
@@ -416,7 +416,7 @@
         if (sel === 'an') s += M.T(495, 318, 'sediment → lung injury|on aspiration', { c: 'crit', b: 1, fs: 11, nu: 520, nv: 180 });
       }
       sv.innerHTML = svgW(M.w, M.h, 'Parietal cell and the site of action of the selected drug', s, nar ? 380 : 720);
-      setBar(el, 'bas', d.bas, d.bas > 70 ? 'fast' : d.bas > 35 ? 'orta' : 'slow'); setBar(el, 'sure', d.sure, d.sure > 70 ? 'uzun' : d.sure > 45 ? 'orta' : 'short');
+      setBar(el, 'bas', d.bas, d.bas > 70 ? 'fast' : d.bas > 35 ? 'medium' : 'slow'); setBar(el, 'sure', d.sure, d.sure > 70 ? 'long' : d.sure > 45 ? 'medium' : 'short');
     };
     const kutuYaz = () => { kutu.hidden = sel !== 'ppi'; kutu.innerHTML = sel === 'ppi' ? '<b>Long-term use:</b> C. difficile, osteoporosis, B12 deficiency, iron deficiency anaemia.' : ''; };
     el.addEventListener('click', (e) => {
@@ -455,7 +455,7 @@
       let s = '';
       // baş
       const [hx, hy] = g.head;
-      s += el2(hx, hy, 32, 42, { f: 'paper', s: 'ink' }) + pa(`M${hx + 30} ${hy - 4}l10 8l-10 4`, { s: 'ink' }) + el2(hx - 6, hy - 14, 18, 14, { f: 'chip', s: 'muted', sw: 1 }) + tx(hx - 6, hy - 14, 'beyin', { fs: 10.5, c: 'muted', vc: 1 });
+      s += el2(hx, hy, 32, 42, { f: 'paper', s: 'ink' }) + pa(`M${hx + 30} ${hy - 4}l10 8l-10 4`, { s: 'ink' }) + el2(hx - 6, hy - 14, 18, 14, { f: 'chip', s: 'muted', sw: 1 }) + tx(hx - 6, hy - 14, 'brain', { fs: 10.5, c: 'muted', vc: 1 });
       if (ev === 0) {
         const glow = 0.55 + 0.45 * Math.sin(T * 3);
         s += ci(hx + 12, hy - 4, 4, { f: 'ok', op: n(glow) }) + tx(hx + 12, hy + 42 + 14, 'eyes · nose · thought', { c: 'ok', b: 1, fs: 11 });
@@ -477,7 +477,7 @@
       Object.keys(cellsP).forEach((k) => { const c = cellsP[k]; s += ci(c[0], c[1], 9, { f: 'paper', s: c[2], sw: 1.4, op: ev === 2 && k !== 'G' ? 0.5 : 1 }) + tx(c[0], c[1], k, { vc: 1, fs: 11, b: 1, c: c[2] }); });
       if (ev === 0) s += tx(sx, sy - 58 * gr, 'HCl · gastrin · pepsinogen', { c: 'ok', b: 1, fs: 11 });
       if (ev === 1) {
-        s += tx(sx, sy - 62, 'gerilme → gastrin', { c: 'c-basic', b: 1, fs: 11 });
+        s += tx(sx, sy - 62, 'distension → gastrin', { c: 'c-basic', b: 1, fs: 11 });
         const G = cellsP.G;
         [['E', cellsP.E], ['H', cellsP.H], ['P', cellsP.P]].forEach(([k, c], i) => { s += dots([[G[0], G[1]], [c[0], c[1]]], T + i * 0.3, 2, 'c-basic', { sp: 0.7, r: 2.6 }); });
       }
@@ -492,7 +492,7 @@
       if (ev === 2) {
         const sec = nar ? [[dx + 150, dy + dh + 1], [dx + 150, pn[1] - 2]] : [[dx + 70, dy + dh + 1], [dx + 70, pn[1] - 2]];
         const gmid = nar ? [[dx + 40, dy - 8], [dx + 40, 150], [g.gc[0], g.gc[1] + 12]] : [[dx + 20, dy - 4], [dx + 20, 40], [g.gc[0] + 8, 40], [g.gc[0] + 8, g.gc[1] - 10]];
-        s += poly(sec, 'c-basic', { w: 1.8 }) + dots(sec, T, 3, 'c-basic', { sp: 0.5 }) + tx(sec[0][0] + 6, (sec[0][1] + sec[1][1]) / 2, 'sekretin', { a: 'start', c: 'c-basic', b: 1, fs: 11 });
+        s += poly(sec, 'c-basic', { w: 1.8 }) + dots(sec, T, 3, 'c-basic', { sp: 0.5 }) + tx(sec[0][0] + 6, (sec[0][1] + sec[1][1]) / 2, 'secretin', { a: 'start', c: 'c-basic', b: 1, fs: 11 });
         s += poly(gmid, 'warn', { inh: 1, w: 2 }) + dots(gmid, T, 4, 'warn', { sp: 0.4 }) + tx(gmid[1][0] + (nar ? 8 : 8), gmid[1][1] + (nar ? 10 : -6), 'gastrin ⊣', { a: 'start', c: 'warn', b: 1, fs: 11 });
         const bic = nar ? [[dx + 100, pn[1] - 2], [dx + 100, dy + dh + 1]] : [[dx + 110, pn[1] - 2], [dx + 110, dy + dh + 1]];
         s += dots(bic, T, 3, 'accent', { sp: 0.5 }) + tx(bic[0][0] + 6, bic[0][1] - 8, 'HCO₃⁻', { a: 'start', c: 'accent-ink', b: 1, fs: 11 });
@@ -560,7 +560,7 @@
       s += rc(dx, dy, dw, dh, { f: 'accent-soft', s: 'ink', rx: 14 }) + tx(dx + dw / 2, dy + dh + 16, 'Duodenum', { b: 1, c: 'muted' });
       const solid = meal !== 'sivi', pul = solid ? 0.5 + 0.5 * Math.sin(T * 5) : 0;
       s += rc(px - 4 - yagB * 2 - pul * 2, py - 20, 8 + yagB * 4 + pul * 4, 40, { f: yagB ? 'warn-soft' : 'chip', s: yagB ? 'warn' : 'ink', sw: 1.6, rx: 3 });
-      s += tx(px - 6, py - 26, 'pilor', { fs: 11, c: 'muted', b: 1 });
+      s += tx(px - 6, py - 26, 'pylorus', { fs: 11, c: 'muted', b: 1 });
       // kimus parçacıkları
       const N = 10 + Math.round(hac / 100 * 12), sp = 0.07 + r * 0.22;
       for (let i = 0; i < N; i++) {
@@ -576,7 +576,7 @@
       if (ot.length) s += poly([[24, y - 8 + 4], [24, sy - g.ry + 22]], 'warn', { inh: 1, w: 2.2 });
       if (on.yag) s += poly([[dx + 40, dy], [px, py - 20]], 'warn', { w: 1.6 });
       sv.innerHTML = svgW(g.w, g.h, 'Stomach, pylorus and duodenum: emptying rate of chyme and duodenal brakes', s, nar ? 420 : 720);
-      setBar(el, 'hiz', r / 1.3 * 100, r > 0.9 ? 'fast' : r > 0.5 ? 'orta' : r > 0.25 ? 'slow' : 'very slow');
+      setBar(el, 'hiz', r / 1.3 * 100, r > 0.9 ? 'fast' : r > 0.5 ? 'medium' : r > 0.25 ? 'slow' : 'very slow');
     };
     el.addEventListener('click', (e) => {
       const m = e.target.closest('[data-m]');
@@ -630,7 +630,7 @@
       FA.forEach(([h, lb, a, yy]) => { s += ln(X(h), yy + 4, X(h), g.y1, { s: 'ok', sw: 1.4, d: '5 4' }) + tx(X(h) + (a === 'end' ? 4 : 0), yy, lb, { a, c: 'ok', b: 1, fs: 11 }); });
       // gecikme
       s += ln(X(0), g.y0 - 8, X(0.45), g.y0 - 8, { s: 'c-clin', sw: 1.6 }) + ln(X(0), g.y0 - 12, X(0), g.y0 - 4, { s: 'c-clin', sw: 1.6 }) + ln(X(0.45), g.y0 - 12, X(0.45), g.y0 - 4, { s: 'c-clin', sw: 1.6 });
-      s += tx(X(0) + (nar ? 0 : 0), g.y0 - 16 + (nar ? 0 : 0), 'gecikme 20–30 dk', { a: 'start', c: 'c-clin', b: 1, fs: 11 });
+      s += tx(X(0) + (nar ? 0 : 0), g.y0 - 16 + (nar ? 0 : 0), 'delay 20–30 min', { a: 'start', c: 'c-clin', b: 1, fs: 11 });
       const path = (fn) => { let d = ''; for (let h = 0; h <= 6.001; h += 0.05) d += (d ? 'L' : 'M') + n(X(h)) + ' ' + n(Y(fn(h))); return d; };
       s += `<g clip-path="url(#f63-egri-klip)">` + pa(path(solid), { s: 'c-clin', sw: 3.6 }) + pa(path(liq), { s: 'accent', sw: 3.6 }) + '</g>';
       s += tx(X(4.4), Y(solid(4.4)) - 12, 'Solid meal', { c: 'c-clin', b: 1 }) + tx(X(1.5), Y(liq(1.5)) - 12, mix > 0.5 ? 'Hyperosmolar liquid' : 'Clear liquid', { a: 'start', c: 'accent-ink', b: 1 });
@@ -655,8 +655,8 @@
 
   /* ================= 8 + 10 · Kusma merkezi girdi haritası ================= */
   const INP = {
-    ktb: { ad: 'KTB', chips: ['D2', '5-HT3', 'ACh', 'Opioid', 'NK-1 (substance P)'], not: 'Area postrema; outside the blood–brain barrier.' },
-    viii: { ad: 'Cranial nerve VIII', chips: ['muskarinik', 'H1'], not: 'Vestibular system; motion sickness.' },
+    ktb: { ad: 'ENT', chips: ['D2', '5-HT3', 'ACh', 'Opioid', 'NK-1 (substance P)'], not: 'Area postrema; outside the blood–brain barrier.' },
+    viii: { ad: 'Cranial nerve VIII', chips: ['muscarinic', 'H1'], not: 'Vestibular system; motion sickness.' },
     ix: { ad: 'Cranial nerve IX', chips: [], not: 'Pharynx; gag reflex.' },
     x: { ad: 'Cranial nerve X + ENS', chips: ['5-HT3'], not: 'GI tract: distension, infection (gastroenteritis), chemotherapy, radiotherapy.' },
     ust: { ad: 'Higher centres', chips: [], not: 'Limbic system: anxiety, extreme emotional states.' },
@@ -686,7 +686,7 @@
     const ktbSel = sel === 'ktb';
     s += poly(G.vessel, 'crit', { w: 3 }) + tx(G.vessel[0][0] + 8, G.vessel[0][1] + 16, 'systemic blood', { a: 'start', c: 'crit', b: 1, fs: 11 });
     s += rc(G.ring[0], G.ring[1], G.ring[2] - G.ring[0], G.ring[3] - G.ring[1], { s: 'crit', sw: 1.4, d: '4 3', rx: 8 });
-    s += rc(G.ktb[0], G.ktb[1], G.ktb[2] - G.ktb[0], G.ktb[3] - G.ktb[1], { f: ktbSel ? 'accent-soft' : 'paper', s: ktbSel ? 'accent-ink' : 'ink', sw: ktbSel ? 2.4 : 1.5, rx: 6, id: 'ktb', cur: 1 }) + tx(mid(G.ktb)[0], mid(G.ktb)[1], 'KTB', { vc: 1, b: 1, id: 'ktb' });
+    s += rc(G.ktb[0], G.ktb[1], G.ktb[2] - G.ktb[0], G.ktb[3] - G.ktb[1], { f: ktbSel ? 'accent-soft' : 'paper', s: ktbSel ? 'accent-ink' : 'ink', sw: ktbSel ? 2.4 : 1.5, rx: 6, id: 'ktb', cur: 1 }) + tx(mid(G.ktb)[0], mid(G.ktb)[1], 'ENT', { vc: 1, b: 1, id: 'ktb' });
     if (!sade_) s += tx(G.ring[2] + 6, G.ring[1] + 10, nar ? 'outside|BBB' : 'outside BBB', { a: 'start', c: 'crit', b: 1, fs: 11 });
     // kusma merkezi
     const vmSel = sel === 'vm' || sig > 0.8;
@@ -719,7 +719,7 @@
     if (sade_) {
       const chip = (x, y, lab, bl) => { const wd = 12 + lab.length * 6.6; return rc(x, y, wd, 20, { f: bl ? 'warn-soft' : 'chip', s: bl ? 'warn' : 'c-basic', sw: bl ? 2.2 : 1.2, rx: 10 }) + tx(x + wd / 2, y + 10, (bl ? '⊣ ' : '') + lab, { vc: 1, fs: 11, b: !!bl, c: bl ? 'warn' : 'c-basic' }) + '\u0000' + wd; };
       const row = (x, y, labs, bk, vert) => { let xx = x, yy = y; labs.forEach((l) => { const r = chip(xx, yy, l[0], bk.includes(l[1])).split('\u0000'); s += r[0]; if (vert) yy += 24; else xx += +r[1] + 6; }); };
-      const CH = { ktb: [['D2', 'D2'], ['5-HT3', '5-HT3']], viii: [['muskarinik', 'mus'], ['H1', 'H1']], x: [['5-HT3', '5-HT3']] };
+      const CH = { ktb: [['D2', 'D2'], ['5-HT3', '5-HT3']], viii: [['muscarinic', 'mus'], ['H1', 'H1']], x: [['5-HT3', '5-HT3']] };
       row(G.ring[2] + 6, G.ring[1] - 6, CH.ktb, blok.ktb || [], true);
       row(nd.viii[0], nd.viii[3] + 4, CH.viii, blok.viii || [], false);
       row(nd.x[0], nd.x[3] + 4, CH.x, blok.x || [], false);
@@ -738,7 +738,7 @@
     };
     const cap0 = getCap(el);
     let sel = 'ktb', sig = RM ? 1.8 : 0;
-    el.innerHTML = `${segH('Select an input', 'i', [['ktb', 'KTB'], ['viii', 'Cranial nerve VIII'], ['ix', 'Cranial nerve IX'], ['x', 'Cranial nerve X + ENS'], ['ust', 'Higher centres']], sel)}<div class="f63-sv"></div><div class="f63-chips"></div>`;
+    el.innerHTML = `${segH('Select an input', 'i', [['ktb', 'ENT'], ['viii', 'Cranial nerve VIII'], ['ix', 'Cranial nerve IX'], ['x', 'Cranial nerve X + ENS'], ['ust', 'Higher centres']], sel)}<div class="f63-sv"></div><div class="f63-chips"></div>`;
     const sv = el.querySelector('.f63-sv'), ch = el.querySelector('.f63-chips');
     const w = izle(el, () => draw());
     const draw = () => {
@@ -801,11 +801,11 @@
       // göğüs / akciğer
       s += el2(236, 198, 60 + insp * 5, 54 + insp * 4, { f: 'chip', s: 'muted', op: 0.9 }) + tx(236, 204, 'Lung', { c: 'muted', b: 1 });
       [150, 185, 220].forEach((y) => { s += pa(`M262 ${y - 28}Q${290 + insp * 8} ${y - 6} ${264} ${y + 8}`, { s: 'muted', sw: 1.4 }); });
-      s += tx(332, 140, 'interkostal|kaslar', { fs: 11, c: 'muted', a: 'middle', op: 1 });
+      s += tx(332, 140, 'intercostal|muscles', { fs: 11, c: 'muted', a: 'middle', op: 1 });
       // baş
       s += el2(200, 56, 52, 44, { f: 'paper', s: 'ink' });
       s += rc(238, 58, 34, 18, { f: 'crit-soft', s: 'ink', sw: 1.2, rx: 6 }) + tx(305, 70, 'mouth', { fs: 11 });
-      s += rc(212, 36, 30, 12, { f: ph === 2 ? 'ok-soft' : 'chip', s: 'muted', sw: 1, rx: 3 }) + tx(298, 46, 'nazofarinks', { fs: 11, c: 'muted' });
+      s += rc(212, 36, 30, 12, { f: ph === 2 ? 'ok-soft' : 'chip', s: 'muted', sw: 1, rx: 3 }) + tx(298, 46, 'nasopharynx', { fs: 11, c: 'muted' });
       s += ph === 2 ? pa('M214 54Q232 46 244 40', { s: 'ok', sw: 4 }) + tx(292, 22, 'soft palate closes nasopharynx', { fs: 11, c: 'ok', b: 1 }) : pa('M214 54Q226 62 232 74', { s: 'ink', sw: 3 }) + tx(292, 22, 'soft palate', { fs: 11, c: 'muted' });
       // trakea, özofagus, glottis
       s += rc(204, 100, 14, 90, { f: 'chip', s: 'muted', sw: 1.2, rx: 4 });
@@ -814,18 +814,18 @@
       const gc = ph >= 1;
       s += rc(201, 96, 20, 6, { f: gc ? 'accent' : 'paper', s: 'accent-ink', sw: 1.3, rx: 3 });
       s += tx(246, 106, gc ? 'glottis closed' : 'glottis', { a: 'start', fs: 11, c: gc ? 'accent-ink' : 'muted', b: gc });
-      s += tx(246, 150, 'trakea', { a: 'start', fs: 11, c: 'muted' });
+      s += tx(246, 150, 'trachea', { a: 'start', fs: 11, c: 'muted' });
       s += tx(170, 150, 'oesophagus', { a: 'end', fs: 11, c: 'muted' });
       // diyafram
-      s += pa(`M150 ${264 + dia * 0.4}Q230 ${238 + dia} 312 ${264 + dia * 0.4}`, { s: 'ink', sw: 3.2 }) + tx(140, 262 + dia * 0.4, 'diyafram', { a: 'end', fs: 11 });
+      s += pa(`M150 ${264 + dia * 0.4}Q230 ${238 + dia} 312 ${264 + dia * 0.4}`, { s: 'ink', sw: 3.2 }) + tx(140, 262 + dia * 0.4, 'diaphragm', { a: 'end', fs: 11 });
       // LOS
       const los = ph === 2;
       s += ci(190, 268 + dia * 0.4, 7, { f: los ? 'paper' : 'accent', s: 'accent-ink', sw: 1.6, d: los ? '3 2' : null }) + tx(170, 282 + dia * 0.4, 'LOS', { a: 'end', fs: 11, b: 1, c: 'accent-ink' });
       // mide, pilor, bağırsak
       const sk = ph === 2 ? 0.92 : 1;
       s += el2(214, 335, 62 * sk, 42 * sk, { f: 'crit-soft', s: 'ink', rot: -18 });
-      s += tx(160, 345, 'mide', { a: 'end', fs: 11.5, b: 1, c: 'crit' });
-      s += rc(262, 348, 8 + (ph === 2 ? 6 : 0), 22, { f: ph === 2 ? 'warn-soft' : 'chip', s: ph === 2 ? 'warn' : 'ink', sw: 1.4, rx: 2 }) + tx(266, 388, 'pilor', { fs: 11, c: ph === 2 ? 'warn' : 'muted', b: ph === 2 });
+      s += tx(160, 345, 'stomach', { a: 'end', fs: 11.5, b: 1, c: 'crit' });
+      s += rc(262, 348, 8 + (ph === 2 ? 6 : 0), 22, { f: ph === 2 ? 'warn-soft' : 'chip', s: ph === 2 ? 'warn' : 'ink', sw: 1.4, rx: 2 }) + tx(266, 388, 'pylorus', { fs: 11, c: ph === 2 ? 'warn' : 'muted', b: ph === 2 });
       s += pa('M270 360L300 360Q316 360 316 376Q316 392 296 392Q276 392 280 408Q286 420 310 418', { s: 'muted', sw: 6, d: null }) + tx(318, 430, 'small intestine', { a: 'end', fs: 11, c: 'muted' });
       // karın duvarı
       const aw = 7 + abd * 0.45;
@@ -834,7 +834,7 @@
       if (ph === 0) {
         s += dots([[312, 410], [292, 392], [284, 362], [262, 358], [240, 345]], T, 5, 'accent', { sp: 0.3 }) + tx(80, 392, 'reverse peristalsis|(alkaline contents to stomach)', { fs: 11, c: 'accent-ink', b: 1 });
         s += Array.from({ length: 3 }, (_, i) => ci(252 + i * 6, 80 + ((T * 20 + i * 9) % 22), 2.6, { f: 'c-basic' })).join('') + tx(300, 96, 'saliva', { fs: 11, c: 'c-basic', b: 1 });
-        s += ci(152, 60 + ((T * 14) % 16), 3, { f: 'c-basic', op: 0.9 }) + tx(96, 30, 'terleme', { fs: 11, c: 'c-basic', b: 1 });
+        s += ci(152, 60 + ((T * 14) % 16), 3, { f: 'c-basic', op: 0.9 }) + tx(96, 30, 'sweating', { fs: 11, c: 'c-basic', b: 1 });
         const hb = 1 + 0.18 * Math.sin(T * 9); s += `<text x="60" y="${n(210)}" font-size="${n(26 * hb)}" text-anchor="middle" style="fill:var(--crit)">♥</text>` + tx(60, 232, 'tachycardia', { fs: 11, c: 'crit', b: 1 });
       }
       if (ph === 1) {
@@ -850,7 +850,7 @@
       sv.innerHTML = svgW(360, 440, 'Lateral section of the trunk: head, oesophagus, lungs, diaphragm, stomach and abdominal wall; the three phases of vomiting', s, 440);
       const th = ph === 0 ? 15 : ph === 1 ? 35 + 40 * pulse : 80, ab = ph === 0 ? 15 : ph === 1 ? 30 + 35 * pulse : 40 + 60 * sud;
       const pH = ph === 0 ? 15 : ph === 1 ? 15 + 45 * ez(cl(T / 3, 0, 1)) : 62;
-      setBar(el, 'th', th, niteller(th)); setBar(el, 'ab', ab, niteller(ab)); setBar(el, 'ph', pH, pH < 30 ? 'asidik' : 'rises');
+      setBar(el, 'th', th, niteller(th)); setBar(el, 'ab', ab, niteller(ab)); setBar(el, 'ph', pH, pH < 30 ? 'acidic' : 'rises');
     };
     const setPh = (i) => { ph = i; tt = RM ? RMT[i] : 0; basSec(el, 'p', i); setCap(el, i === 0 ? EKS : CAP[i]); draw(); };
     el.addEventListener('click', (e) => {

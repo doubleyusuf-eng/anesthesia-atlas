@@ -68,7 +68,7 @@
       : 'The β-lactam ring of penicillin resembles the natural substrate D-ala-D-ala. When the ring opens and binds to the active-site serine, the PBP is irreversibly inactivated. [[K3 s. 343]]',
   });
 
-  const yariOmur = { Benzilpenisilin: 0.5, 'Ampicillin': 2 };
+  const yariOmur = { Benzylpenicillin: 0.5, 'Ampicillin': 2 };
   VIZ.a23b_pen_farm = el => SEKIL.grafik(el, {
     baslik: 'Plasma half-life of penicillins', vb: [640, 300], vbDar: [380, 320],
     secenek: secim('Drug', Object.keys(yariOmur)),
@@ -77,7 +77,7 @@
     egriler: [{ f: (x, p) => 2 ** (-x / yariOmur[p.kip]), renk: 'clin' }],
     yatay: () => [{ y: 0.5, renk: 'muted' }],
     noktalar: p => [{ x: yariOmur[p.kip], y: 0.5, renk: 'clin' }],
-    okuma: p => `For ${p.kip}, the time to fall to half of the initial level is ${p.kip === 'Ampicillin' ? '2 saattir' : '30 min'}. [[K3 s. 344]]`,
+    okuma: p => `For ${p.kip}, the time to fall to half of the initial level is ${p.kip === 'Ampicillin' ? '2 hours' : '30 min'}. [[K3 s. 344]]`,
   });
 
   VIZ.a23b_sef = el => SEKIL.sahne(el, {
@@ -92,7 +92,7 @@
       if (sef) s += yol(S, 'M70 16l20 8', 'basic') + S.t(94, 31, 'R₂', {c:'b'});
       else s += yol(S, 'M64 0l18 -15M64 0l21 8', 'basic') + S.t(86, -14, 'CH₃') + S.t(89, 15, 'CH₃');
       return grup(S.w/2 + 10, 108, S.dar ? 1.12 : 1.28, s)
-        + S.t(S.w/2, 231, 'β-laktam + ' + (sef ? 'dihidrotiyazin' : 'tiyazolidin'), ortala);
+        + S.t(S.w/2, 231, 'β-lactam + ' + (sef ? 'dihydrothiazine' : 'thiazolidine'), ortala);
     },
     metin: p => p.kip === 'Cephalosporin'
       ? 'In the cephem nucleus the β-lactam is fused to a six-membered dihydrothiazine ring. R₁ and R₂ indicate variable side groups. [[K3 s. 343–344]]'
@@ -108,7 +108,7 @@
       // İki lob arasındaki yarık substratı veya inhibitörü karşılar.
       const renal = yol(S, 'M-91 9C-99 -15 -83 -32 -72 -39C-61 -52 -46 -71 -28 -60C-18 -52 -21 -30 -9 -23Q0 -16 10 -27C22 -44 15 -64 35 -70C63 -78 90 -49 91 -24C105 1 93 30 67 38C45 56 14 49 -2 43C-24 59 -62 50 -72 37Q-88 29 -91 9Z', 'basic', 'basic-soft', 3)
         + yol(S, 'M-82 6Q-81 -19 -61 -28Q-46 -34 -43 -50M36 -52Q63 -56 70 -32Q74 -21 83 -14M-60 27Q-53 38 -35 38M38 37Q63 38 75 22', 'basic', 'none', 1.6);
-      let s = grup(x, y, 1, renal) + S.t(x, y+8, 'Renal', ortala) + S.t(x,y+29,'dehidropeptidaz',ortala);
+      let s = grup(x, y, 1, renal) + S.t(x, y+8, 'Renal', ortala) + S.t(x,y+29,'dehydropeptidase',ortala);
       if (koruma) s += grup(x, y-41, 1, yol(S, 'M-21 -7q3 15 13 22q12 9 25 -10l3 -13l-12 4l-9 -6Z','warn','warn-soft',3))
         + S.t(x, y-60, 'Cilastatin', ortala);
       const px = x-112+112*u+103*v, py = y-108 + (koruma || !yikim ? 11 : 75)*u - (yikim ? 67 : 5)*v;

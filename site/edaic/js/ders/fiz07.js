@@ -591,7 +591,7 @@
     const sifirla = () => { t = 0; V = 0; Ppl = -5; sKas = 0; akim = 0; H.forEach((h) => { h.p = -5; h.a = 0; h.v = 0; }); };
     el.addEventListener('click', (e) => {
       const s = e.target.closest('[data-s]');
-      if (s) {
+      if (s && SC[s.dataset.s]) {
         const once = sc; sc = s.dataset.s; basili(el, '[data-s]', (b) => b === s);
         if (sc === 'ptx') { faz = 'run'; basili(el, '[data-f]', (b) => b.dataset.f === 'run'); }
         else if (once === 'ptx') sifirla();
@@ -690,7 +690,7 @@
       if (tahmin && !gorulen.has(cur.id)) { deneme++; if (ok) dogru++; gorulen.add(cur.id); }
       const b = el.querySelector(`.f07-mb[data-id="${cur.id}"] .f07-mi`);
       b.textContent = KAT[cur.s[0]] + (cur.s.length > 1 ? ' · tutulur' : '');
-      const bas = tahmin ? (ok ? '<b>Doğru.</b> ' : `<b>Tahmininiz: ${KAT[tahmin].toLocaleLowerCase('tr')}.</b> Doğrusu: ${KAT[cur.s[0]].toLocaleLowerCase('tr')}. `) : '';
+      const bas = tahmin ? (ok ? '<b>Doğru.</b> ' : `<b>Tahmininiz: ${KAT[tahmin].toLocaleLowerCase(document.documentElement.lang || 'tr')}.</b> Doğrusu: ${KAT[cur.s[0]].toLocaleLowerCase(document.documentElement.lang || 'tr')}. `) : '';
       cap(bas + (ace && cur.tA ? cur.tA : cur.t));
       tah.hidden = true; T = RM ? 3.4 : 0;
       skor.textContent = deneme ? `Tahmin: ${dogru}/${deneme} doğru · ${M.length - gorulen.size} madde kaldı` : '';

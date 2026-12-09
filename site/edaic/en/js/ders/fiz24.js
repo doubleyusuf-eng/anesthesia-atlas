@@ -349,7 +349,7 @@
       const [hx, hy, hw, hh] = G.havuz;
       s.push(`<rect class="f24-havuz" x="${hx}" y="${hy}" width="${hw}" height="${hh}" rx="8"/><text class="f24-havuzt" x="${hx + hw / 2}" y="${hy + hh / 2 + 4.5}" text-anchor="middle">H₂O</text>`);
       s.push('<g class="f24-jtl"></g>'); // jetonlar süzgeçlerin ve H₂O havuzunun üstünde görünsün
-      s.push(`<text class="f24-fm" x="${G.yak[0][0]}" y="${G.yak[0][1]}">yakalanan</text><text class="f24-fm f24-ink" x="${G.yak[1][0]}" y="${G.yak[1][1]}" data-v="yak"></text>`);
+      s.push(`<text class="f24-fm" x="${G.yak[0][0]}" y="${G.yak[0][1]}">scavenged</text><text class="f24-fm f24-ink" x="${G.yak[1][0]}" y="${G.yak[1][1]}" data-v="yak"></text>`);
       s.push(`<text class="f24-fm" x="${G.tas[0]}" y="${G.tas[1]}" data-v="tas"></text>`);
       // hedefler
       HED.forEach((h, t) => {
@@ -445,7 +445,7 @@
       const m = model(), q = R.q, k3 = katki(m);
       o('fi').textContent = `FiO₂ ${fmt(f, 2)} · inspired O₂ ≈ ${fmt(f * 101.3)} kPa`;
       o('U').textContent = fmt(m.U); o('T').textContent = fmt(m.T); o('K').textContent = fmt(m.K);
-      const kv = R.svg.querySelectorAll('[data-kv]'), ekAd = rad && bleo ? 'both' : rad ? 'radyasyon' : bleo ? 'bleomisin + Fe' : '';
+      const kv = R.svg.querySelectorAll('[data-kv]'), ekAd = rad && bleo ? 'both' : rad ? 'radiation' : bleo ? 'bleomycin + Fe' : '';
       if (R.G.dar) { kv[0].textContent = `Baseline ${fmt(1)}`; kv[1].textContent = `O₂ ${fmt(k3[1])}`; kv[2].textContent = k3[2] ? `Additional +${fmt(k3[2])}` : 'Additional off'; }
       else { kv[0].textContent = fmt(1); kv[1].textContent = `${fmt(k3[1])} (FiO₂ ${fmt(f, 2)})`; kv[2].textContent = k3[2] ? `+${fmt(k3[2])} · ${ekAd}` : 'off'; }
       q('[data-k="2"]').classList.toggle('kapali', !k3[2]);
@@ -649,7 +649,7 @@
         } else {
           const yd = (d) => Y1 + (d / 40) * (Y0 - Y1);
           D = { yd, yat: false };
-          s.push(`<text class="f24-t2" x="12" y="30">derinlik</text><rect class="f24-su" x="18" y="${Y1}" width="24" height="${Y0 - Y1}" rx="3"/><rect class="f24-kusak" x="18" width="24" data-d="kusak"/><line class="f24-kusakc" x1="14" x2="46" data-d="kc"/>
+          s.push(`<text class="f24-t2" x="12" y="30">depth</text><rect class="f24-su" x="18" y="${Y1}" width="24" height="${Y0 - Y1}" rx="3"/><rect class="f24-kusak" x="18" width="24" data-d="kusak"/><line class="f24-kusakc" x1="14" x2="46" data-d="kc"/>
             <line class="f24-yuzey" x1="12" x2="48" y1="${Y1}" y2="${Y1}"/>${[10, 20, 30].map((d) => `<line class="f24-tik" x1="18" x2="42" y1="${yd(d)}" y2="${yd(d)}"/>`).join('')}
             <text class="f24-t" x="50" y="${Y1 + 4}" data-d="t0">0 m</text><text class="f24-t" x="50" y="${Y0 + 4}" data-d="t40">40 m</text><text class="f24-t" x="50" y="${yd(10) + 4}" data-d="t10">+100 kPa</text>
             <text class="f24-kusakt" x="50" data-d="kt"></text>
@@ -679,7 +679,7 @@
       ky.setAttribute('x1', G.X0); ky.setAttribute('x2', px.toFixed(1)); ky.setAttribute('y1', py.toFixed(1)); ky.setAttribute('y2', py.toFixed(1));
       const etk = q('.f24-etk');
       if (etk) {
-        const tx = `${fmt(p)} kPa · ${st} saat`, w = tx.length * 7.3 + 14, hh = 22;
+        const tx = `${fmt(p)} kPa · ${st} h`, w = tx.length * 7.3 + 14, hh = 22;
         // dört aday konum: grafiğin içinde kalan ve etiketlerle çakışmayan ilki
         const icte = ([x, y]) => x >= G.X0 + 2 && x + w <= G.X1 + 30 && y >= G.Y1 - 4 && y + hh <= G.Y0 - 4;
         const bos = ([x, y]) => !R.engel.some(([a, b, c, d]) => x < a + c && x + w > a && y < b + d && y + hh > b);
@@ -713,8 +713,8 @@
       svg.setAttribute('aria-label', `Inspired O₂ pressure ${fmt(p)} kPa, exposure ${st} hours. This is${p <= ESIK ? ' below' : ' above'} the safe limit of 50 kPa.`);
       // denetimler ve okumalar
       inp.fio2.value = String(fio2); inp.der.value = String(der); inp.sure.value = String(st);
-      o('fio2').textContent = fmt(fio2, 2); o('der').textContent = `${der} m`; o('sure').textContent = `${st} saat`;
-      o('ort').textContent = `${fmt(on)} kPa`; o('fi').textContent = fmt(F, 2); o('pi').textContent = `${fmt(p)} kPa`; o('su').textContent = `${st} saat`;
+      o('fio2').textContent = fmt(fio2, 2); o('der').textContent = `${der} m`; o('sure').textContent = `${st} h`;
+      o('ort').textContent = `${fmt(on)} kPa`; o('fi').textContent = fmt(F, 2); o('pi').textContent = `${fmt(p)} kPa`; o('su').textContent = `${st} h`;
       if (yerS === 'deniz') { h('o1').textContent = 'ambient pressure'; h('o2').textContent = `${fmt(on)} kPa`; }
       else { h('o1').textContent = `101,3 + 10 × ${der} m`; h('o2').textContent = `${fmt(on)} kPa`; h('e').textContent = `${fmt(esikDer())} m`; }
       h('f').textContent = fmt(F, 2); h('p').textContent = `${fmt(p)} kPa`;
@@ -824,7 +824,7 @@
     const sahneGenis = () => [
       // 1
       anim('f24-gir', '--d:0ms', `<rect class="f24-kapak" x="328" y="102" width="64" height="16" rx="4"/><rect class="f24-kutu" x="300" y="116" width="120" height="104" rx="12"/><text class="f24-lb" x="360" y="166" text-anchor="middle" style="font-size:15px">Bleomycin</text><text class="f24-t" x="360" y="186" text-anchor="middle">chemotherapy drug</text>`)
-        + `<line class="f24-ince" x1="420" y1="160" x2="452" y2="143"/><line class="f24-ince" x1="420" y1="176" x2="452" y2="191"/><text class="f24-t" x="456" y="120">endikasyon</text>`
+        + `<line class="f24-ince" x1="420" y1="160" x2="452" y2="143"/><line class="f24-ince" x1="420" y1="176" x2="452" y2="191"/><text class="f24-t" x="456" y="120">indication</text>`
         + anim('f24-kay', '--dx:24px;--o0:0;--d:250ms', tag(532, 128, 156, 'Hodgkin lymphoma', 'mavi'))
         + anim('f24-kay', '--dx:24px;--o0:0;--d:400ms', tag(532, 176, 156, 'Testicular carcinoma', 'mavi'))
         + `<line class="f24-ince" x1="300" y1="168" x2="268" y2="168"/><text class="f24-t" x="98" y="138">most serious side effect</text>`
@@ -837,7 +837,7 @@
       // 3
       yer(220, 182, anim('f24-kay', '--dx:140px;--d:0ms', kompleks()))
         + yer(220, 118, anim('f24-kay', '--dx:300px;--o0:0;--d:250ms', MOL.o2))
-        + anim('f24-gir', '--d:620ms', '<line class="f24-okc b" x1="296" y1="182" x2="412" y2="182" marker-end="url(#f24-ok-b)"/><text class="f24-t" x="354" y="172" text-anchor="middle">tepkime</text>')
+        + anim('f24-gir', '--d:620ms', '<line class="f24-okc b" x1="296" y1="182" x2="412" y2="182" marker-end="url(#f24-ok-b)"/><text class="f24-t" x="354" y="172" text-anchor="middle">reaction</text>')
         + yer(468, 146, anim('f24-akis', '--dx:-150px;--dy:36px;--d:760ms', MOL.sup)) + yer(468, 220, anim('f24-akis', '--dx:-150px;--dy:-38px;--d:900ms', MOL.oh))
         + anim('f24-gir', '--d:1300ms', '<text class="f24-k" x="504" y="150">superoxide anion</text><text class="f24-k" x="504" y="224">hydroxyl radical</text>'),
       // 4
@@ -866,7 +866,7 @@
     const sahneDar = () => [
       // 1
       anim('f24-gir', '--d:0ms', '<rect class="f24-kapak" x="148" y="92" width="64" height="16" rx="4"/><rect class="f24-kutu" x="120" y="106" width="120" height="104" rx="12"/><text class="f24-lb" x="180" y="156" text-anchor="middle" style="font-size:15px">Bleomycin</text><text class="f24-t" x="180" y="177" text-anchor="middle">chemotherapy drug</text>')
-        + '<text class="f24-t" x="180" y="240" text-anchor="middle">endikasyon</text>'
+        + '<text class="f24-t" x="180" y="240" text-anchor="middle">indication</text>'
         + anim('f24-kay', '--dy:16px;--o0:0;--d:250ms', tag(180, 248, 200, 'Hodgkin lymphoma', 'mavi'))
         + anim('f24-kay', '--dy:16px;--o0:0;--d:400ms', tag(180, 286, 200, 'Testicular carcinoma', 'mavi'))
         + '<text class="f24-t" x="180" y="346" text-anchor="middle">most serious side effect</text>'
@@ -879,7 +879,7 @@
       // 3
       yer(160, 158, anim('f24-kay', '--dx:20px;--dy:52px;--d:0ms', kompleks()))
         + yer(250, 118, anim('f24-kay', '--dx:110px;--o0:0;--d:250ms', MOL.o2))
-        + anim('f24-gir', '--d:620ms', '<line class="f24-okc b" x1="160" y1="210" x2="160" y2="282" marker-end="url(#f24-ok-b)"/><text class="f24-t" x="172" y="250">tepkime</text>')
+        + anim('f24-gir', '--d:620ms', '<line class="f24-okc b" x1="160" y1="210" x2="160" y2="282" marker-end="url(#f24-ok-b)"/><text class="f24-t" x="172" y="250">reaction</text>')
         + yer(96, 322, anim('f24-akis', '--dx:64px;--dy:-100px;--d:760ms', MOL.sup)) + yer(250, 322, anim('f24-akis', '--dx:-90px;--dy:-100px;--d:900ms', MOL.oh))
         + anim('f24-gir', '--d:1300ms', '<text class="f24-k" x="96" y="364" text-anchor="middle">superoxide anion</text><text class="f24-k" x="250" y="364" text-anchor="middle">hydroxyl radical</text>'),
       // 4
@@ -929,7 +929,7 @@
       g.querySelector('.f24-simc').setAttribute('x1', x); g.querySelector('.f24-simc').setAttribute('x2', x);
       g.querySelector('.f24-simk').setAttribute('x', x - 23); const t = g.querySelector('.f24-simt'); t.setAttribute('x', x); t.textContent = `%${sat}`;
       const d = svg.querySelector('.f24-durt'), ic = sat >= 88 && sat <= 92;
-      d.textContent = ic ? 'hedefte' : sat < 88 ? 'below the target' : 'above the target: more O₂ than necessary';
+      d.textContent = ic ? 'on target' : sat < 88 ? 'below the target' : 'above the target: more O₂ than necessary';
       d.setAttribute('class', 'f24-durt ' + (ic ? 'ok' : 'warn'));
       $('[data-o="sat"]').textContent = `%${sat}`;
     };
@@ -978,7 +978,7 @@
      ===================================================================== */
   VIZ.f24_organlar = (el) => {
     const K = [
-      { k: 'mss', ust: 'Paul Bert effect', bas: 'Central nervous system', org: 'MSS', sat: [['seizures · loss of consciousness'], ['hiperbarik O₂ solurken'], ['important for divers']] },
+      { k: 'mss', ust: 'Paul Bert effect', bas: 'Central nervous system', org: 'MSS', sat: [['seizures · loss of consciousness'], ['breathing hyperbaric O₂'], ['important for divers']] },
       { k: 'akc', ust: 'Lorrain Smith effect', bas: 'Lung', org: 'lung', sat: [['premature neonate', '→ bronchopulmonary dysplasia'], ['older child, adult', '→ absorption atelectasis, ARDS']] },
       { k: 'ret', ust: 'neonate', bas: 'Retina', org: 'retina', sat: [['retrolental fibroplasia'], ['= retinopathy of prematurity (ROP)']] },
     ];

@@ -176,10 +176,10 @@
     const $ = (s) => el.querySelector(s);
     const dots = $('.f52-dots'); dots.innerHTML = [1, 2, 3, 4, 5, 6, 7].map((i) => `<button type="button" data-i="${i - 1}" aria-label="Step ${i}">${i}</button>`).join('');
     const TS = [0, 0.3, 0.55, 0.85, 1.0, 1.9, 3.2];
-    const NAS = ['closed', 'a few channels opening', 'most opening', 'open', 'inaktive (refrakter)', 'inaktive (refrakter)', 'inactivated to closed'];
+    const NAS = ['closed', 'a few channels opening', 'most opening', 'open', 'inactivated (refractory)', 'inactivated (refractory)', 'inactivated to closed'];
     const KS = ['closed', 'closed', 'closed', 'closed', 'opening', 'open', 'closing'];
     const NAG = [2, 6, 10, 16, 16, 16, 5], KG = [2, 2, 2, 2, 8, 16, 8]; // kanal aralığı
-    const EVR = ['', 'uyaran', 'threshold', 'upstroke', 'tepe ≈ +30', 'repolarizasyon', 'after-hyperpolarisation'];
+    const EVR = ['', 'stimulus', 'threshold', 'upstroke', 'peak ≈ +30', 'repolarisation', 'after-hyperpolarisation'];
     const KAP = [
       '<b>1 · Rest.</b> Membrane potential ≈ −70 mV; because the K⁺ leak channels are open it is relatively close to E<sub>K</sub> (≈ −90 mV) (Chapter 51). Press Next. [[K1 s. 225]]',
       '<b>2 · Stimulus.</b> Depolarisation arising at a sensory receptor, at a synapse or elsewhere on the nerve causes Na⁺ and K⁺ movements. If the stimulus is small, K⁺ efflux through the leak channels predominates and the membrane returns to −70 mV. [[K1 s. 225]]',
@@ -397,7 +397,7 @@
       s += `<line class="f52-ax" x1="250" x2="352" y1="${gy1}" y2="${gy1}"/>`;
       s += `<text class="f52-tx" x="262" y="${gy1 + 20}" text-anchor="middle" style="fill:var(--crit)">R<tspan dy="3" font-size="11">m</tspan><tspan dy="-3"> ${lv(mi)}</tspan></text><text class="f52-tx" x="340" y="${gy1 + 20}" text-anchor="middle" style="fill:var(--c-clin)">C<tspan dy="3" font-size="11">m</tspan><tspan dy="-3"> ${lv(!mi)}</tspan></text>`;
       if (!mi) for (let i = 0; i < 5; i++) s += `<path d="M${170 + i * 18} ${f1(yb + 4)} v14" stroke="var(--crit)" stroke-width="2.2" marker-end="url(#f52-hz-a)"/>`;
-      if (mi) s += `<text class="f52-mu" x="${f1(20)}" y="${f1(cy - hl - 14)}">miyelin</text>`;
+      if (mi) s += `<text class="f52-mu" x="${f1(20)}" y="${f1(cy - hl - 14)}">myelin</text>`;
       if (!mi) s += `<text class="f52-mu" x="170" y="${f1(yb + 44)}">leak</text>`;
       if (mi) s += `<text class="f52-mu" x="210" y="${f1(yb + 24)}">no leak</text>`;
       $('.f52-cab').innerHTML = s;
@@ -416,7 +416,7 @@
       if (neden === 'mi') return `<b>No myelin.</b> Low transmembrane resistance lets current escape into the ECF and high capacitance delays the change of polarity: propagation slows. [[K1 s. 226–227]]`;
       if (neden === 'd' && d !== 1) return `<b>Diameter ${fmt(d, d % 1 ? 1 : 0)} μm.</b> As in a copper wire: the intracellular fluid of a thick axon offers less resistance to longitudinal current and conduction is faster. [[K1 s. 226]]`;
       if (d === 1 && !mi && T === 37) return `<b>Diameter 1 μm, unmyelinated, 37 °C.</b> The longitudinal resistance of the thin axoplasm is high and current leaks across the membrane: conduction is slow. Change the parameters. [[K1 s. 226–227]]`;
-      return `<b>Diameter ${fmt(d, d % 1 ? 1 : 0)} μm, ${mi ? 'miyelinli' : 'miyelinsiz'}, ${T} °C.</b> Conduction ≈ ${v} m/s (model). [[K1 s. 226–227]]`;
+      return `<b>Diameter ${fmt(d, d % 1 ? 1 : 0)} μm, ${mi ? 'myelinated' : 'unmyelinated'}, ${T} °C.</b> Conduction ≈ ${v} m/s (model). [[K1 s. 226–227]]`;
     }
     function gonder() { pt = RM ? 99 : 0; yerlestir(); }
     function yerlestir() {
@@ -522,7 +522,7 @@
       return 'Subtypes (decreasing velocity):<ul>' + L.map(([k, t]) => `<li class="${alt === k ? 'on' : ''}">${t}</li>`).join('') + '</ul>';
     }
     function ciz() {
-      $('.f52-kes').innerHTML = kes(70, 46, 15, 'A · 12–20 μm', 'miyelinli', '', sec === 'A') + kes(210, 24, 6, 'B · < 3 μm', 'miyelinli', '', sec === 'B') + kes(350, 10, 0, 'C · 0.4–1.2 μm', 'miyelinsiz', '', sec === 'C');
+      $('.f52-kes').innerHTML = kes(70, 46, 15, 'A · 12–20 μm', 'myelinated', '', sec === 'A') + kes(210, 24, 6, 'B · < 3 μm', 'myelinated', '', sec === 'B') + kes(350, 10, 0, 'C · 0.4–1.2 μm', 'unmyelinated', '', sec === 'C');
       let s = '';
       Object.values(LIF).forEach((l) => {
         const on = l.ad === sec, x0 = X(l.lo), x1 = X(l.hi);
@@ -603,7 +603,7 @@
       const row = (y, col, t0, l1, l2, ring, r) => `<g><rect x="6" y="${y}" width="408" height="84" rx="12" fill="var(${col}-soft)" stroke="var(${col})" stroke-width="2"/>
         <circle cx="46" cy="${y + 42}" r="${r}" fill="${ring ? 'var(--c-clin-soft)' : 'var(--chip)'}" stroke="var(--c-clin)" stroke-width="2"/>${ring ? `<circle cx="46" cy="${y + 42}" r="${r - ring}" fill="var(--chip)" stroke="var(--line)"/>` : ''}
         <text class="f52-tx f52-b" x="88" y="${y + 24}" style="fill:var(${col})">${t0}</text><text class="f52-tx" x="88" y="${y + 47}">${l1}</text><text class="f52-tx" x="88" y="${y + 67}">${l2}</text></g>`;
-      $('.f52-ld').innerHTML = row(6, '--ok', '1 · blocked most easily', 'Medium-sized myelinated: Aδ (fast nociceptive)', '· B (preganglionic autonomic)', 5, 24) + row(100, '--warn', '2 · sonra', 'Larger: Aα, Aβ, Aγ (touch,', 'pressure, proprioception)', 6, 32) + row(194, '--crit', '3 · most resistant', 'Unmyelinated C fibres', '', 0, 11) + `<text class="f52-mu" x="12" y="304">↓ sensitivity falls: small fibre &gt; large fibre; myelinated &gt; unmyelinated</text>`;
+      $('.f52-ld').innerHTML = row(6, '--ok', '1 · blocked most easily', 'Medium-sized myelinated: Aδ (fast nociceptive)', '· B (preganglionic autonomic)', 5, 24) + row(100, '--warn', '2 · then', 'Larger: Aα, Aβ, Aγ (touch,', 'pressure, proprioception)', 6, 32) + row(194, '--crit', '3 · most resistant', 'Unmyelinated C fibres', '', 0, 11) + `<text class="f52-mu" x="12" y="304">↓ sensitivity falls: small fibre &gt; large fibre; myelinated &gt; unmyelinated</text>`;
     }
     function git(i, anim) {
       adim = clamp(i, 0, 5); u = RM || !anim ? 1 : 0;
@@ -671,7 +671,7 @@
       if (so === 'yok') r2.setAttribute('d', '');
       else { const t1 = Math.min(6, d + 0), t2 = 6; let p = ''; for (let t = Math.max(0, d - 0.001); t <= t2; t += 0.05) p += (p ? 'L' : 'M') + f1(gx(t)) + ' ' + f1(gy(Vtot(t))); r2.setAttribute('d', p); }
       const h = 12 + 10 * b, sx = gx(d);
-      $('.f52-sk').innerHTML = `<line x1="${f1(sx)}" x2="${f1(sx)}" y1="${f1(Y0 + H)}" y2="${f1(Y0 + H - h)}" stroke="var(--accent)" stroke-width="3" marker-end="url(#f52-rf-a)"/><text class="f52-tx" x="${f1(sx + (d > 4.4 ? -6 : 6))}" y="${f1(Y0 + H - h - 4)}" text-anchor="${d > 4.4 ? 'end' : 'start'}" style="fill:var(--accent-ink)">2. uyaran</text>`;
+      $('.f52-sk').innerHTML = `<line x1="${f1(sx)}" x2="${f1(sx)}" y1="${f1(Y0 + H)}" y2="${f1(Y0 + H - h)}" stroke="var(--accent)" stroke-width="3" marker-end="url(#f52-rf-a)"/><text class="f52-tx" x="${f1(sx + (d > 4.4 ? -6 : 6))}" y="${f1(Y0 + H - h - 4)}" text-anchor="${d > 4.4 ? 'end' : 'start'}" style="fill:var(--accent-ink)">2nd stimulus</text>`;
       const pt = $('.f52-pt'); const bb = d >= 1.55 ? b : 4.4;
       pt.setAttribute('cx', f1(gx(d))); pt.setAttribute('cy', f1(d < 1.55 ? TY0 + 6 : mY(b))); pt.setAttribute('fill', so === 'ap' ? 'var(--ok)' : 'var(--crit)');
       $('[data-o=d]').textContent = fmt(d) + ' ms'; $('[data-o=b]').textContent = fmt(b) + '×';

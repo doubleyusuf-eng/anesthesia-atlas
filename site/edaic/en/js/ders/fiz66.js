@@ -186,20 +186,20 @@
       tok: {
         out: [['Pancreas\n(insulin)', 10, 8, 130, 40, 'f66-ink2'], ['Plasma\nglucose ↑', 220, 8, 130, 40, 'f66-acc']],
         nodes: [['Glucose', 25, 96, 100, 28, 'f66-chip'], ['Glycogen\n(≤ 100 g glucose)', 235, 92, 110, 36, 'f66-chip'], ['Pyruvate', 25, 166, 100, 28, 'f66-chip'], ['Triglyceride', 25, 236, 100, 28, 'f66-chip'], ['Apolipoprotein', 130, 236, 100, 28, 'f66-chip'], ['Cholesterol', 235, 236, 100, 28, 'f66-chip'], ['Membrane · steroid hormone\n· bile salt', 235, 166, 110, 36, 'f66-chip'], ['VLDL · LDL · HDL', 105, 316, 150, 30, 'f66-warn']],
-        ok: [[[[75, 48], [75, 90]], '--c-basic', 'Insulin', 80, 70], [[[285, 48], [285, 70], [75, 70], [75, 94]], '--accent', '', 0, 0], [[[125, 110], [233, 110]], '--ok', 'glikojenez', 180, 104, 3], [[[75, 124], [75, 164]], '--muted', 'glikoliz', 80, 148, 1.5], [[[75, 194], [75, 234]], '--warn', 'lipid synthesis', 80, 218, 1.5], [[[110, 194], [250, 236]], '--warn', '', 0, 0, 1.5], [[[285, 236], [285, 204]], '--ink', '', 0, 0, 1.5], [[[75, 264], [130, 314]], '--warn', '', 0, 0, 1.5], [[[180, 264], [180, 314]], '--warn', '', 0, 0, 1.5], [[[285, 264], [230, 314]], '--warn', '', 0, 0, 1.5], [[[255, 331], [350, 331]], '--warn', 'plazmaya', 330, 322, 1.5]],
+        ok: [[[[75, 48], [75, 90]], '--c-basic', 'Insulin', 80, 70], [[[285, 48], [285, 70], [75, 70], [75, 94]], '--accent', '', 0, 0], [[[125, 110], [233, 110]], '--ok', 'glycogenesis', 180, 104, 3], [[[75, 124], [75, 164]], '--muted', 'glycolysis', 80, 148, 1.5], [[[75, 194], [75, 234]], '--warn', 'lipid synthesis', 80, 218, 1.5], [[[110, 194], [250, 236]], '--warn', '', 0, 0, 1.5], [[[285, 236], [285, 204]], '--ink', '', 0, 0, 1.5], [[[75, 264], [130, 314]], '--warn', '', 0, 0, 1.5], [[[180, 264], [180, 314]], '--warn', '', 0, 0, 1.5], [[[285, 264], [230, 314]], '--warn', '', 0, 0, 1.5], [[[255, 331], [350, 331]], '--warn', 'into plasma', 330, 322, 1.5]],
         not: 'Arrow thicknesses are representative.',
       },
       ac: {
         out: [['Pancreas\n(glucagon)', 10, 8, 130, 40, 'f66-ink2'], ['Plasma\nglucose ↓', 220, 8, 130, 40, 'f66-acc']],
         nodes: [['Glycogen', 25, 96, 100, 28, 'f66-chip'], ['Glucose', 135, 96, 90, 28, 'f66-chip'], ['Amino acids ·\nlactate · glycerol', 110, 176, 140, 36, 'f66-chip'], ['Free fatty\nacids', 20, 272, 100, 36, 'f66-chip'], ['Mitochondrion\nβ-oxidation', 135, 268, 100, 44, 'f66-warn'], ['Energy', 260, 276, 80, 28, 'f66-chip']],
-        ok: [[[[75, 48], [75, 90]], '--c-basic', 'Glucagon', 82, 72], [[[125, 110], [133, 110]], '--ok', '', 0, 0, 3], [[[180, 174], [180, 126]], '--ok', 'glukoneogenez', 188, 152, 2.5], [[[225, 110], [290, 110], [290, 52]], '--accent', 'glukoz → kana', 296, 80, 3], [[[75, 120], [75, 150]], '--muted', '', 0, 0, 0], [[[120, 290], [133, 290]], '--warn', '', 0, 0, 2], [[[235, 290], [258, 290]], '--warn', '', 0, 0, 2]],
+        ok: [[[[75, 48], [75, 90]], '--c-basic', 'Glucagon', 82, 72], [[[125, 110], [133, 110]], '--ok', '', 0, 0, 3], [[[180, 174], [180, 126]], '--ok', 'gluconeogenesis', 188, 152, 2.5], [[[225, 110], [290, 110], [290, 52]], '--accent', 'glucose → blood', 296, 80, 3], [[[75, 120], [75, 150]], '--muted', '', 0, 0, 0], [[[120, 290], [133, 290]], '--warn', '', 0, 0, 2], [[[235, 290], [258, 290]], '--warn', '', 0, 0, 2]],
         not: 'Glycogenolysis: glycogen → glucose.',
-        extra: (gg) => { T(gg, 75, 146, 'glikojenoliz', 'm', 'middle'); },
+        extra: (gg) => { T(gg, 75, 146, 'glycogenolysis', 'm', 'middle'); },
       },
       pro: {
         out: [],
         nodes: [['Amino acid', 20, 20, 100, 28, 'f66-chip'], ['Deamination', 130, 20, 100, 28, 'f66-warn'], ['NH₃', 260, 20, 80, 28, 'f66-crit'], ['Keto acid', 130, 96, 100, 28, 'f66-chip'], ['Urea or\nglutamine', 250, 90, 95, 40, 'f66-ok'], ['Citric acid\ncycle (energy)', 15, 180, 105, 40, 'f66-chip'], ['Another\namino acid', 130, 180, 100, 40, 'f66-chip'], ['Glucose\n(gluconeogenesis)', 240, 180, 105, 40, 'f66-chip'], ['Transamination: amino acid + keto acid\n→ new (non-essential) amino acid', 15, 262, 330, 44, 'f66-warn']],
-        ok: [[[[120, 34], [128, 34]], '--ink', '', 0, 0, 2], [[[230, 34], [258, 34]], '--crit', 'amonyak', 244, 66, 2.5], [[[180, 48], [180, 94]], '--accent', '', 0, 0, 2.5], [[[300, 48], [300, 88]], '--ok', 'detoksifikasyon', 296, 68, 2.5, 1], [[[160, 124], [80, 178]], '--accent', '', 0, 0, 2], [[[180, 124], [180, 178]], '--accent', '', 0, 0, 2], [[[200, 124], [290, 178]], '--accent', '', 0, 0, 2], [[[180, 220], [180, 260]], '--muted', '', 0, 0, 1.5]],
+        ok: [[[[120, 34], [128, 34]], '--ink', '', 0, 0, 2], [[[230, 34], [258, 34]], '--crit', 'ammonia', 244, 66, 2.5], [[[180, 48], [180, 94]], '--accent', '', 0, 0, 2.5], [[[300, 48], [300, 88]], '--ok', 'detoksifikasyon', 296, 68, 2.5, 1], [[[160, 124], [80, 178]], '--accent', '', 0, 0, 2], [[[180, 124], [180, 178]], '--accent', '', 0, 0, 2], [[[200, 124], [290, 178]], '--accent', '', 0, 0, 2], [[[180, 220], [180, 260]], '--muted', '', 0, 0, 1.5]],
         not: '',
         extra: (gg) => {
           Nd(gg, 15, 326, 150, 40, 'f66-chip', 'Essential amino acid\n→ diet only', 'f66-strike');
@@ -334,7 +334,7 @@
     S('path', { d: 'M60 264 V314', class: 'f66-pipe' }, base); T(base, 68, 294, 'Bile ducts', 'm');
     T(base, 248, 345, 'Portal vein', 'm');
     [[150, 440], [180, 434], [210, 442]].forEach(([x, y]) => S('ellipse', { cx: x, cy: y, rx: 7, ry: 3.5, class: 'f66-bakt' }, base));
-    T(base, 150, 424, 'bakteri', 'm');
+    T(base, 150, 424, 'bacteria', 'm');
     const infoG = S('g', {}, svg);
     const A = [
       { pts: [[300, 22], [300, 56]], c: 'var(--crit)', b: [336, 40], i: ['Globin → amino acids', 'Fe → transferrin → bone marrow', 'Porphyrin ring: not reused'] },
@@ -422,8 +422,8 @@
       else { Ok(dyn, [[232, 158], [262, 158]], 'var(--crit)', 1.5, 1); S('path', { d: 'M244 148 l12 20 M256 148 l-12 20', class: 'f66-x' }, dyn); S('circle', { cx: 238, cy: 150, r: 6, class: 'f66-tas' }, dyn); T(dyn, 236, 190, 'stone', 'm', 'end'); }
       if (post) { P([[140, 136], [140, 104]], cj, 3, 5, 36); P([[232, 89], [270, 89]], cj, 3, 4, 34); P([[310, 100], [310, 112], [310, 44]], cj, 0.01, 0, 1); }
       if (hep) { P([[200, 136], [200, 104]], cj, 2.5, 3, 34); P([[260, 89], [310, 89], [310, 62]], cj, 2, 2, 30); }
-      if (kon) { S('path', { d: 'M150 120 l16 -14 M166 120 l-16 -14', class: 'f66-x' }, dyn); T(dyn, 176, 120, 'konjugasyon ↓', 'b'); }
-      if (hep) { for (let i = 0; i < 6; i++) S('circle', { cx: 134 + i * 16, cy: 168 + (i % 2) * 4, r: 4, class: 'f66-necr' }, dyn); T(dyn, 176, 198, 'nekroz', 'b', 'middle'); }
+      if (kon) { S('path', { d: 'M150 120 l16 -14 M166 120 l-16 -14', class: 'f66-x' }, dyn); T(dyn, 176, 120, 'conjugation ↓', 'b'); }
+      if (hep) { for (let i = 0; i < 6; i++) S('circle', { cx: 134 + i * 16, cy: 168 + (i % 2) * 4, r: 4, class: 'f66-necr' }, dyn); T(dyn, 176, 198, 'necrosis', 'b', 'middle'); }
       // idrar yolu
       if (post || hep) { Ok(dyn, [[310, 62], [310, 46]], cj, 2.5); }
       // bağırsak -> dışkı
@@ -505,7 +505,7 @@
       ['Haemostasis', [['I', 'I (fibrinogen)'], ['II', 'II (prothrombin)'], ['V', 'V'], ['VII', 'VII'], ['IX', 'IX'], ['X', 'X'], ['XI', 'XI'], ['AT', 'Antithrombin III'], ['C', 'Protein C'], ['S', 'Protein S']]],
       ['Transport proteins', [['alb', 'Albumin'], ['hapto', 'Haptoglobin (α)'], ['seru', 'Ceruloplasmin (α)'], ['tbg', 'Thyroxine-binding globulin (α)'], ['trf', 'Transferrin (β)'], ['shbg', 'Sex hormone-binding globulin (β)'], ['agp', 'α₁-acid glycoprotein']]],
       ['Immunity', [['komp', 'Complement proteins'], ['crp', 'C-reactive protein']]],
-      ['Protease inhibitor', [['a1at', 'α₁-antitripsin']]],
+      ['Protease inhibitor', [['a1at', 'α₁-antitrypsin']]],
     ];
     const IZ = { hemo: cap0, K: '<b>Vitamin K-dependent factors.</b> In the synthesis of II, VII, IX, X, protein C and protein S, vitamin K is the cofactor in γ-carboxylation; without vitamin K they cannot be made in functional form. [[K1 s. 302]]',
       alb: '<b>Albumin.</b> The main plasma transport protein (Chapter 76); plasma half-life is 30 days. [[K1 s. 302, 304]]', hapto: '<b>Haptoglobin (α-globulin).</b> Binds free Hb released from red cells in haemolysis. [[K1 s. 302]]',
@@ -670,7 +670,7 @@
     T(gauge, 20, 14, 'Portal vein pressure (mmHg)', 'b');
     const gx = (v) => 20 + (320 * v) / 30;
     R(gauge, 20, 22, 320, 14, 'f66-n f66-chip', 5); R(gauge, gx(5), 22, gx(10) - gx(5), 14, 'f66-n f66-ok', 3);
-    S('line', { x1: gx(12), x2: gx(12), y1: 18, y2: 42, class: 'f66-lim' }, gauge); T(gauge, gx(12) + 4, 54, '12: portal hipertansiyon', 'f66-tc');
+    S('line', { x1: gx(12), x2: gx(12), y1: 18, y2: 42, class: 'f66-lim' }, gauge); T(gauge, gx(12) + 4, 54, '12: portal hypertension', 'f66-tc');
     T(gauge, gx(7.5), 54, 'normal', 'f66-to', 'middle'); [0, 30].forEach((v) => T(gauge, gx(v), 54, String(v), 'm', v ? 'end' : 'start'));
     gauge.lastChild.style.display = 'none';
     const mk = S('path', { d: 'M0 44 l-6 -9 h12z', class: 'f66-mk' }, gauge); const pt = T(gauge, 0, 76, '', 'b', 'middle');

@@ -80,11 +80,11 @@
         <g class="f06-etk">
           ${lb(0, 6, 22, 'nasal hairs', 'start', [40, 28, 50, 140])}
           ${lb(1, 150, 22, 'superior, middle and inferior conchae', 'start', [178, 28, 178, 88])}
-          ${lb(2, 330, 136, 'mucus and', 'start', [326, 140, 272, 182])}${lb(2, 330, 152, 'silyalar', 'start', null)}${lb(2, 330, 352, 'yutulur', 'start', [326, 348, 278, 346])}
+          ${lb(2, 330, 136, 'mucus and', 'start', [326, 140, 272, 182])}${lb(2, 330, 152, 'cilia', 'start', null)}${lb(2, 330, 352, 'swallowed', 'start', [326, 348, 278, 346])}
           ${lb(3, 6, 22, 'frontal sinus', 'start', [52, 28, 86, 42])}${lb(3, 300, 22, 'sphenoid sinus', 'start', [318, 28, 262, 58])}
           ${lb(4, 150, 22, 'olfactory receptors', 'start', [178, 28, 178, 75])}
-          ${kos(5, 96, 184, 'nazofarinks')}${kos(5, 188, 252, 'orofarinks')}${kos(5, 256, 318, 'laringofarinks')}
-          ${lb(5, 150, 362, 'trakea', 'end', [154, 358, 218, 352])}${lb(5, 330, 374, 'oesophagus', 'start', [326, 370, 278, 368])}
+          ${kos(5, 96, 184, 'nasopharynx')}${kos(5, 188, 252, 'oropharynx')}${kos(5, 256, 318, 'laryngopharynx')}
+          ${lb(5, 150, 362, 'trachea', 'end', [154, 358, 218, 352])}${lb(5, 330, 374, 'oesophagus', 'start', [326, 370, 278, 368])}
         </g>
       </svg>
       <div class="f06-yol-yan">
@@ -261,7 +261,7 @@
       return '<b>Anaesthesia, sedation.</b> Anaesthetic and sedative agents other than ketamine reduce central respiratory drive and pharyngeal muscle tone; the result is upper airway obstruction. Apply positive pressure to see the difference. [[K1 s. 22]]';
     };
     const etiket = () => {
-      o('L').textContent = (L < 0.34 ? 'low' : L < 0.67 ? 'orta' : 'high') + ' · ' + Math.round(L * 100);
+      o('L').textContent = (L < 0.34 ? 'low' : L < 0.67 ? 'mid' : 'high') + ' · ' + Math.round(L * 100);
       o('E').textContent = '−' + E + ' cmH₂O';
       o('C').textContent = C ? '+' + C + ' cmH₂O' : 'off';
       el.querySelector('[data-r="L"]').value = Math.round(L * 100); el.querySelector('[data-r="E"]').value = E; el.querySelector('[data-r="C"]').value = C;
@@ -562,9 +562,9 @@
         $s('.f06-hf-yk').setAttribute('d', yik ? `M${X(TI).toFixed(1)} ${Y(0).toFixed(1)} L${X(TI).toFixed(1)} ${Y(Qd).toFixed(1)} L${X1} ${Y(Qd).toFixed(1)} L${X1} ${Y(0).toFixed(1)} Z` : '');
         const ql = $s('.f06-hf-q'); ql.setAttribute('x1', X0); ql.setAttribute('x2', X1); ql.setAttribute('y1', Y(Qd)); ql.setAttribute('y2', Y(Qd));
         const tx = (s, x, y, t) => { const e = $s(s); e.setAttribute('x', x); e.setAttribute('y', y); e.textContent = t; };
-        tx('.f06-hf-t.ql', X1 - 4, Y(Qd) - 6, 'cihaz ' + Qd + ' L/min');
+        tx('.f06-hf-t.ql', X1 - 4, Y(Qd) - 6, 'device ' + Qd + ' L/min');
         tx('.f06-hf-t.oh', X(TI / 2), Y((PIF + Qd) / 2) + 5, fazla && PIF - Qd > 14 ? 'ambient air' : '');
-        tx('.f06-hf-t.cz', X(TI / 2), Y(Math.min(Qd, PIF) / 2) + 5, Math.min(Qd, PIF) > 14 ? 'cihazdan' : '');
+        tx('.f06-hf-t.cz', X(TI / 2), Y(Math.min(Qd, PIF) / 2) + 5, Math.min(Qd, PIF) > 14 ? 'from device' : '');
         tx('.f06-hf-t.yk', X(TI + TE / 2), Y(Qd / 2) + 5, c === 'hfno' && Qd >= 14 ? 'washout during expiration' : '');
         // göstergeler
         const f = pay(), fio = f + (1 - f) * 0.21;

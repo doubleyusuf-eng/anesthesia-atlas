@@ -126,7 +126,7 @@
     vb: [640, 268], vbDar: [360, 268],
     x: { min: 0, max: 60, ad: 'Frequency (Hz)', adimlar: [0, 7, 20, 40, 50, 60] },
     y: { min: 0, max: 1, ad: 'Gain', adimlar: [0, 1] },
-    secenek: sec('sinyal', 'Biosignal', [ ['emg', 'EMG'], ['ekg', 'EKG'], ['eeg', 'EEG']]),
+    secenek: sec('sinyal', 'Biosignal', [ ['emg', 'EMG'], ['ekg', 'ECG'], ['eeg', 'EEG']]),
     param: [{ id: 'hz', ad: 'Test frequency', min: 0, max: 60, adim: 0.5, deger: 50, birim: 'Hz' }],
     ek(S, { sinyal, hz }, X, Y) {
       const [a, b] = bantlar[sinyal];

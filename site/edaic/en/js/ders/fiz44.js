@@ -61,7 +61,7 @@
       W: 340, H: 432, tx: 170, ty: 22,
       box: [[20, 36, 300, 112], [20, 172, 300, 110], [20, 306, 300, 120]],
       rec: [110, 74], br: [110, 204, 40, 20], kord: [110, 226, 272], kas: [110, 340, 34], bez: [110, 396],
-      lb: [[178, 92, 'Sensory receptor', 't'], [178, 110, 'internal and external environment', 'ts'], [178, 222, 'CNS', 't'], [178, 240, '(beyin + omurilik)', 'ts'],
+      lb: [[178, 92, 'Sensory receptor', 't'], [178, 110, 'internal and external environment', 'ts'], [178, 222, 'CNS', 't'], [178, 240, '(brain + spinal cord)', 'ts'],
         [178, 338, 'Muscle', 't'], [178, 354, '(skeletal muscle)', 'ts'], [178, 390, 'Gland', 't'], [178, 405, 'e.g. salivary gland', 'ts']],
       duz: [178, 421],
       ok1: [[110, 148], [110, 170]], ok2: [[110, 282], [110, 304]],
@@ -73,7 +73,7 @@
       W: 640, H: 252, tx: 320, ty: 30,
       box: [[10, 52, 160, 186], [225, 52, 160, 186], [440, 52, 190, 186]],
       rec: [90, 104], br: [305, 96, 46, 28], kord: [305, 120, 176], kas: [490, 100, 26], bez: [490, 168],
-      lb: [[90, 204, 'Sensory receptor', 't', 'middle'], [90, 222, 'internal and external environment', 'ts', 'middle'], [305, 204, 'CNS', 't', 'middle'], [305, 222, '(beyin + omurilik)', 'ts', 'middle'],
+      lb: [[90, 204, 'Sensory receptor', 't', 'middle'], [90, 222, 'internal and external environment', 'ts', 'middle'], [305, 204, 'CNS', 't', 'middle'], [305, 222, '(brain + spinal cord)', 'ts', 'middle'],
         [526, 97, 'Muscle', 't'], [526, 113, '(skeletal muscle)', 'ts'], [526, 164, 'Gland', 't'], [526, 180, 'e.g. salivary gland', 'ts']],
       duz: [526, 210],
       ok1: [[170, 140], [223, 140]], ok2: [[385, 160], [438, 160]],
@@ -140,7 +140,7 @@
     const LB = (d) => (d ? {
       W: 340, H: 346, beyin: [4, 40, 52, 222], hedef: [284, 40, 52, 222], hedefT: ['Target'],
       ny: 104, soma: 70, a1: 230, gap: [236, 284], ey: 212, ex: [56, 284],
-      lb: [[62, 54, 'Neural', 'tb', 'start'], [150, 76, 'akson iletimi:', 'ts', 'middle'], [150, 90, '120 m/s\'ye kadar', 'ts', 'middle'],
+      lb: [[62, 54, 'Neural', 'tb', 'start'], [150, 76, 'axonal conduction:', 'ts', 'middle'], [150, 90, '120 m/s\'ye kadar', 'ts', 'middle'],
         [280, 128, 'kimyasal sinaps:', 'ts', 'end'], [280, 142, 'slower', 'ts', 'end'], [280, 157, '(elektriksel ya da kimyasal)', 'ts', 'end'],
         [170, 338, 'target: neuron, muscle cell or gland cell', 'ts', 'middle'],
         [62, 182, 'Endocrine', 'tb', 'start'], [170, 252, 'hormone → circulation → target organ', 'ts', 'middle']],
@@ -292,7 +292,7 @@
         ? `<g class="f44-p f44-schw" data-p="schwann" tabindex="0" role="button" aria-label="Schwann cell"><rect class="f44-schw-z" x="${segs[c.schwI] - 2}" y="${cy - mh - 2}" width="${L + 4}" height="${2 * mh + 4}" rx="9"/><ellipse class="f44-schw-n" cx="${sc}" cy="${cy - mh - 2}" rx="11" ry="5"/></g>`
         : `<g class="f44-p f44-oligo" data-p="schwann" tabindex="0" role="button" aria-label="Oligodendrocyte">${[c.schwI - 1, c.schwI, c.schwI + 1].filter((i) => i >= 0 && i < c.n).map((i) => `<path class="f44-oligo-k" d="M${sc} ${cy - 64} Q${(sc + segC(i)) / 2} ${cy - 44} ${segC(i)} ${cy - mh}"/>`).join('')}<circle class="f44-oligo-g" cx="${sc}" cy="${cy - 66}" r="11"/><circle class="f44-oligo-n" cx="${sc}" cy="${cy - 66}" r="4.5"/></g>`;
       const hedef = yer === 'pns'
-        ? `<g class="f44-hedefg"><rect class="f44-kaslif" x="${hx}" y="${hy}" width="${hw}" height="${hh}" rx="8"/>${[0.25, 0.5, 0.75].map((f) => `<line class="f44-cizgi" x1="${hx + 6}" y1="${hy + hh * f}" x2="${hx + hw - 6}" y2="${hy + hh * f}"/>`).join('')}${tx(hx + hw / 2, hy + hh / 2 + 4, 'kas', 'f44-mini-t', 'middle')}</g>`
+        ? `<g class="f44-hedefg"><rect class="f44-kaslif" x="${hx}" y="${hy}" width="${hw}" height="${hh}" rx="8"/>${[0.25, 0.5, 0.75].map((f) => `<line class="f44-cizgi" x1="${hx + 6}" y1="${hy + hh * f}" x2="${hx + hw - 6}" y2="${hy + hh * f}"/>`).join('')}${tx(hx + hw / 2, hy + hh / 2 + 4, 'muscle', 'f44-mini-t', 'middle')}</g>`
         : `<g class="f44-hedefg"><rect class="f44-hedefn" x="${hx}" y="${hy}" width="${hw}" height="${hh}" rx="${hw / 2}"/>${tx(hx + hw / 2, hy + hh / 2 + 4, 'neuron', 'f44-mini-t', 'middle')}</g>`;
       const pt = { gov: [c.sx, cy + c.sr + 1], sch: yer === 'pns' ? [sc, cy - mh - 6] : [sc, cy - 78], n1: [nodes[1], cy + 7], b2: [c.term[2][0], c.term[2][1] + 7], b3: [c.term[3][0] + 2, c.term[3][1] + 7], m0: [segC(0), cy + mh], m4: [segC(4) || segC(c.n - 1), cy - mh] };
       const dP = ab(DEN[0][1]);
@@ -400,11 +400,11 @@
       { id: 'uni', ad: 'Unipolar', bicim: 'A single axon arises from the cell body', yer: 'Uncommon in humans; found in the cochlea (according to the book)',
         cap: '<b>Unipolar.</b> A single axon arises from the cell body. It is uncommon in humans; the book says it is found in the cochlea (see the Atlas note on the page). [[K1 s. 190]]',
         svg: `<path class="f44-n-ak" d="M102 110 L290 110 ${uc(290, 110, 24)}"/><circle class="f44-n-g" cx="80" cy="110" r="22"/>`,
-        et: [[80, 74, 'cell body'], [200, 98, 'akson']], yol: [[[80, 110], [102, 110], [290, 110], [318, 110]]] },
+        et: [[80, 74, 'cell body'], [200, 98, 'axon']], yol: [[[80, 110], [102, 110], [290, 110], [318, 110]]] },
       { id: 'bi', ad: 'Bipolar', bicim: 'Cell body between the dendrites and the axon', yer: 'Retina, olfactory neurons',
         cap: '<b>Bipolar.</b> The cell body lies between the dendrites and the axon; found in the retina and in olfactory neurons. [[K1 s. 190]]',
         svg: `<path class="f44-n-d" d="M22 90 L60 110 M18 110 L60 110 M22 130 L60 110 M60 110 L148 110"/><path class="f44-n-ak" d="M188 110 L292 110 ${uc(292, 110, 24)}"/><circle class="f44-n-g" cx="168" cy="110" r="20"/>`,
-        et: [[100, 98, 'dendrit'], [168, 78, 'cell body'], [240, 98, 'akson']], yol: [[[18, 110], [60, 110], [148, 110], [168, 110], [188, 110], [318, 110]]] },
+        et: [[100, 98, 'dendrite'], [168, 78, 'cell body'], [240, 98, 'axon']], yol: [[[18, 110], [60, 110], [148, 110], [168, 110], [188, 110], [318, 110]]] },
       { id: 'psodo', ad: 'Pseudounipolar', bicim: 'Bipolar origin, appears unipolar', yer: 'Most sensory neurons; cell body in the dorsal root ganglion',
         cap: '<b>Pseudounipolar.</b> Some bipolar neurons appear unipolar: the axon is interrupted by the cell body at about its middle. Most sensory neurons are of this type; the cell body lies on a process beside the axon, in the dorsal root ganglion. [[K1 s. 190–191]]',
         svg: `<path class="f44-n-d" d="M40 140 L16 122 M40 140 L12 140 M40 140 L16 158"/><path class="f44-n-ak" d="M40 140 L300 140 ${uc(300, 140, 22)}"/><path class="f44-n-sap" d="M170 140 L170 92"/><circle class="f44-n-g" cx="170" cy="74" r="20"/>`,
@@ -412,7 +412,7 @@
       { id: 'multi', ad: 'Multipolar', bicim: 'Dendrites enter the cell body without merging', yer: 'Classic example: motor neuron',
         cap: '<b>Multipolar.</b> Dendrites enter the cell body directly without merging. The classic example is the motor neuron. Select a class. [[K1 s. 190]]',
         svg: `<path class="f44-n-d" d="${dalYol(110, 110, MULTI_A, 22, 50, 80, 0.4)}"/><path class="f44-n-ak" d="M132 110 L296 110 ${uc(296, 110, 24)}"/><polygon class="f44-n-g" points="${pol(110, 110, 25, 7, 0.2)}"/>`,
-        et: [[40, 30, 'dendritler'], [216, 98, 'single axon']], yol: [0, 3, 5].map((k) => { const a = MULTI_A[k] * Math.PI / 180; return [rad(110, 110, a, 80), rad(110, 110, a, 22), [110, 110], [132, 110], [296, 110], [320, 110]]; }) },
+        et: [[40, 30, 'dendrites'], [216, 98, 'single axon']], yol: [0, 3, 5].map((k) => { const a = MULTI_A[k] * Math.PI / 180; return [rad(110, 110, a, 80), rad(110, 110, a, 22), [110, 110], [132, 110], [296, 110], [320, 110]]; }) },
       { id: 'anak', ad: 'Anaxonic', bicim: 'Axon and dendrites indistinguishable', yer: 'Amacrine cell in the retina',
         cap: '<b>Anaxonic.</b> Dendrites and axons cannot be distinguished. Together they form a large tree-like structure attached to the cell body. Example: amacrine cells of the retina. [[K1 s. 190]]',
         svg: `<path class="f44-n-d" d="${dalYol(170, 106, ANAK_A, 18, 52, 82, 0.42)}"/><circle class="f44-n-g" cx="170" cy="106" r="20"/>`,
@@ -420,7 +420,7 @@
       { id: 'pir', ad: 'Pyramidal', bicim: 'Triangular cell body, one axon, many dendrites; integrates many afferent signals', yer: 'Cerebral cortex, hippocampus',
         cap: '<b>Pyramidal cell.</b> Its triangular cell body gives it its name; it has a single axon and many dendrites, with which it integrates many afferent signals. Commonly found in the cerebral cortex and hippocampus. [[K1 s. 190]]',
         svg: `<path class="f44-n-d" d="M170 92 L170 18 M170 50 L144 30 M170 38 L196 20 M170 66 L198 52 M152 130 L112 150 L92 172 M112 150 L94 136 M188 130 L228 150 L248 172 M228 150 L246 136 M158 132 L140 168"/><path class="f44-n-ak" d="M170 132 L170 206 M170 184 L188 198"/><polygon class="f44-n-g" points="170,90 196,134 144,134"/>`,
-        et: [[182, 22, 'apical dendrite', 'start'], [204, 112, 'triangular cell body', 'start'], [180, 210, 'akson', 'start'], [70, 190, 'basal dendrites']], yol: [[[170, 18], [170, 92], [170, 112], [170, 134], [170, 206]]] },
+        et: [[182, 22, 'apical dendrite', 'start'], [204, 112, 'triangular cell body', 'start'], [180, 210, 'axon', 'start'], [70, 190, 'basal dendrites']], yol: [[[170, 18], [170, 92], [170, 112], [170, 134], [170, 206]]] },
     ];
     let sec = 'multi', dar = false, faz = 0, dongu = 0;
     el.innerHTML = `<div class="f44-kartlar" role="group" aria-label="Select a neuron class">${TIP.map((t) => `<button type="button" class="f44-tkart" data-t="${t.id}" aria-pressed="${t.id === sec}"><svg viewBox="0 0 340 220" class="f44-mini" aria-hidden="true">${t.svg}</svg><span>${t.ad}</span></button>`).join('')}</div>
@@ -468,8 +468,8 @@
       { id: 'pns', ad: 'PNS', d: 1, b: [230, 64, 200, 32], ust: 'sis' },
       { id: 'duy', ad: 'Sensory (afferent)', alt: 'mostly pseudounipolar', d: 2, b: [250, 114, 180, 44], ust: 'pns', r: 'ok' },
       { id: 'mot', ad: 'Somatic motor (efferent)', alt: 'voluntary, multipolar', d: 2, b: [250, 166, 180, 44], ust: 'pns', r: 'warn' },
-      { id: 'ent', ad: 'Enteric', alt: '"ikinci beyin"', d: 2, b: [250, 218, 180, 44], ust: 'pns' },
-      { id: 'oto', ad: 'Autonomic', alt: 'istemsiz', d: 2, b: [250, 270, 180, 44], ust: 'pns' },
+      { id: 'ent', ad: 'Enteric', alt: '"second brain"', d: 2, b: [250, 218, 180, 44], ust: 'pns' },
+      { id: 'oto', ad: 'Autonomic', alt: 'involuntary', d: 2, b: [250, 270, 180, 44], ust: 'pns' },
       { id: 'sem', ad: 'Sympathetic', alt: 'Chapter 59', d: 3, b: [276, 330, 76, 40], ust: 'oto' },
       { id: 'par', ad: 'Parasympathetic', alt: 'Chapter 59', d: 3, b: [356, 330, 88, 40], ust: 'oto' },
     ];
@@ -550,8 +550,9 @@
       const n = N.find((m) => m.id === sec), a = sahne.querySelector('.f44-dar-ad');
       if (a) {
         const t = n.alt || '', k = t.length > 24 ? t.lastIndexOf(', ', 24) : -1;
-        sahne.querySelector('.f44-dar-alt').textContent = k > 0 ? t.slice(0, k + 1) : t;
-        sahne.querySelector('.f44-dar-alt2').textContent = k > 0 ? t.slice(k + 2) : '';
+        const a1 = sahne.querySelector('.f44-dar-alt'), a2 = sahne.querySelector('.f44-dar-alt2');
+        if (a1) a1.textContent = k > 0 ? t.slice(0, k + 1) : t;
+        if (a2) a2.textContent = k > 0 ? t.slice(k + 2) : '';
       }
     };
     const secYap = (id) => { sec = id; guncel(); capYaz(el, C[id]); };
@@ -576,7 +577,7 @@
       '<b>2 · Perineurium.</b> It then crosses the perineurium surrounding the fascicle; a fascicle is a bundle in which nerve fibres are gathered together. [[K1 s. 191]]',
       '<b>3 · Endoneurium.</b> Finally it crosses the thin endoneurium surrounding each nerve fibre. [[K1 s. 191]]',
       '<b>Reached the axon.</b> To act on the axons, the local anaesthetic must diffuse through all three layers: the epineurium, perineurium and endoneurium. [[K1 s. 191]]'];
-    const LEJ = [['epi', 'Epineurium', 'thick outer layer; surrounds the fascicles and their vessels'], ['peri', 'Perineurium', 'surrounds and supports each fascicle'], ['endo', 'Endoneurium', 'thin connective tissue surrounding each nerve fibre'], ['lif', 'Schwann cell myelin', 'miyelinli aksonu sarar (akson + miyelin = sinir lifi)']];
+    const LEJ = [['epi', 'Epineurium', 'thick outer layer; surrounds the fascicles and their vessels'], ['peri', 'Perineurium', 'surrounds and supports each fascicle'], ['endo', 'Endoneurium', 'thin connective tissue surrounding each nerve fibre'], ['lif', 'Schwann cell myelin', 'myelinated: wraps the axon (axon + myelin = nerve fibre)']];
     const FAS = [[-55, -50, 44, 10], [52, -56, 40, 10], [66, 40, 46, 10], [-40, 58, 42, 10], [4, -2, 24, 4]];
     const DAM = [[-100, -10, 8], [100, -12, 7], [-20, 110, 7], [10, -110, 6]];
     let adim = 0, dar = false, oyn = false, oynT = 0, onceki = 0, durT = () => {}, flT = 0;
@@ -613,12 +614,12 @@
       kesit.innerHTML = `<svg class="f44-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cross-section of a peripheral nerve: epineurium, fascicles surrounded by perineurium, nerve fibres surrounded by endoneurium; inward spread of local anaesthetic">
         <ellipse class="f44-la-bulut" cx="${nx + 52}" cy="${cy}" rx="${dar ? 22 : 26}" ry="${dar ? 40 : 46}"/>
         <line class="f44-igne" x1="${nx}" y1="${cy - 66}" x2="${nx + 50}" y2="${cy - 16}"/><line class="f44-igne-u" x1="${nx}" y1="${cy - 66}" x2="${nx + 16}" y2="${cy - 50}"/>
-        ${tx(nx + 52, cy + (dar ? 62 : 70), 'lokal', 'f44-ts f44-la-t', 'middle')}${tx(nx + 52, cy + (dar ? 76 : 84), 'anestezik', 'f44-ts f44-la-t', 'middle')}
+        ${tx(nx + 52, cy + (dar ? 62 : 70), 'local', 'f44-ts f44-la-t', 'middle')}${tx(nx + 52, cy + (dar ? 76 : 84), 'anaesthetic', 'f44-ts f44-la-t', 'middle')}
         <g class="f44-p" data-p="epi" tabindex="0" role="button" aria-label="Epineurium"><circle class="f44-epi" cx="${cx}" cy="${cy}" r="${R}"/></g>
         ${DAM.map(([x, y, r]) => `<circle class="f44-dam" cx="${cx + x * sk}" cy="${cy + y * sk}" r="${r * sk}"/>`).join('')}
         ${fas.map(([x, y, r], i) => `<g class="f44-p" data-p="peri" tabindex="0" role="button" aria-label="Perineurium and fascicle"><circle class="f44-fas" cx="${x}" cy="${y}" r="${r}"/></g>
           <g class="f44-p" data-p="lif" tabindex="0" role="button" aria-label="Nerve fibres">${lifler[i].map(([a, b]) => `<circle class="f44-endo" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${lifR}"/><circle class="f44-miy2" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${lifR - 1.8}"/><circle class="f44-aks2" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="2.2"/>`).join('')}</g>
-          <g class="f44-rozet"><rect x="${x - 17}" y="${y - r - 8}" width="34" height="15" rx="7.5"/>${tx(x, y - r + 3, 'blok', '', 'middle')}</g>`).join('')}
+          <g class="f44-rozet"><rect x="${x - 17}" y="${y - r - 8}" width="34" height="15" rx="7.5"/>${tx(x, y - r + 3, 'block', '', 'middle')}</g>`).join('')}
         <circle class="f44-buyut" cx="${buy[0].toFixed(1)}" cy="${buy[1].toFixed(1)}" r="${lifR + 3.5}"/>
         <circle class="f44-cephe" cx="${cx}" cy="${cy}" r="0" opacity="0"/>
         ${fas.map(([x, y]) => `<circle class="f44-cephe f44-cephe-f" cx="${x}" cy="${y}" r="0" opacity="0"/>`).join('')}

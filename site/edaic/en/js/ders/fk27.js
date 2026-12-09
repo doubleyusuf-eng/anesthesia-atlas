@@ -234,8 +234,8 @@
       return out+line(S,[ [X(p.yil),Y(simple(p.yil))],[X(p.yil),Y(compound(p.yil))] ],'accent',3)+
         [simple,compound].map(f=>dot(S,X(p.yil),Y(f(p.yil)),'accent')).join('');
     },
-    okuma:p=>p.gor==='katki'?(p.yil?'In the selected year, the opening balance of £'+fmt(compound(p.yil-1))+' increases by 10%. The interest added that year is '+fmt(compound(p.yil)-compound(p.yil-1))+' £ olur.':'The starting balance is £100. No interest has been added yet.')+' [[K6 s. 442]]':'The balance with compound interest is £'+fmt(compound(p.yil))+' (solid line). With simple interest, the balance is £'+fmt(simple(p.yil))+
-      ' (dashed line). The difference between the balances in the selected year is '+fmt(compound(p.yil)-simple(p.yil))+' £ olur. [[K6 s. 442]]'
+    okuma:p=>p.gor==='katki'?(p.yil?'In the selected year, the opening balance of £'+fmt(compound(p.yil-1))+' increases by 10%. The interest added that year is '+fmt(compound(p.yil)-compound(p.yil-1))+' £.':'The starting balance is £100. No interest has been added yet.')+' [[K6 s. 442]]':'The balance with compound interest is £'+fmt(compound(p.yil))+' (solid line). With simple interest, the balance is £'+fmt(simple(p.yil))+
+      ' (dashed line). The difference between the balances in the selected year is '+fmt(compound(p.yil)-simple(p.yil))+' £. [[K6 s. 442]]'
   });
 
   const remaining=x=>100*2**(-x);

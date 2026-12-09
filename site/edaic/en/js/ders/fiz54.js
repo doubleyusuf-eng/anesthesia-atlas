@@ -230,11 +230,11 @@
         g.innerHTML = s;
         g.querySelectorAll('[data-b]').forEach((e) => { e.style.cursor = 'pointer'; });
         const H0 = Math.max(0, S - 2 * T);
-        el.querySelector('[data-o="k"]').textContent = k + '\x25' + (k === 0 ? ' · dinlenme' : k >= 100 ? ' · shortest' : ' · shortening');
+        el.querySelector('[data-o="k"]').textContent = k + '\x25' + (k === 0 ? ' · rest' : k >= 100 ? ' · shortest' : ' · shortening');
         const ch = (c, t, cl) => { const e = el.querySelector(`[data-c="${c}"]`); e.textContent = t; e.className = 'f54-chip ' + cl; };
-        ch('s', 'Sarcomere: ' + (k === 0 ? 'dinlenme' : 'shortening'), k ? 'warn' : '');
+        ch('s', 'Sarcomere: ' + (k === 0 ? 'rest' : 'shortening'), k ? 'warn' : '');
         ch('i', 'I band: ' + (k ? 'narrowing' : 'wide'), k ? 'warn' : '');
-        ch('h', 'H band: ' + (H0 <= 0 ? 'kayboldu' : k ? 'narrowing' : 'wide'), k ? 'warn' : '');
+        ch('h', 'H band: ' + (H0 <= 0 ? 'lost' : k ? 'narrowing' : 'wide'), k ? 'warn' : '');
         basSec(el, 'm', mode); rng.value = k; capSet(el, capK());
       };
       const stop = () => { playing = false; if (stopT) { stopT(); stopT = null; } pbtn.textContent = 'Play'; pbtn.setAttribute('aria-pressed', 'false'); };
@@ -630,7 +630,7 @@
             const col = nr ? i % 3 : i, row = nr ? Math.floor(i / 3) : 0, x = cx0 + col * (nr ? 106 : 90), y0 = nr ? 20 + row * 124 : 20, on = act[i];
             s += `<g opacity="${on ? 1 : 0.4}"><circle cx="${x + 14}" cy="${y0 + 12}" r="9" fill="${on ? 'var(--accent)' : 'var(--chip)'}" stroke="var(--accent-ink)" stroke-width="2"/><path d="M${x + 23} ${y0 + 12}h10" stroke="var(--accent)" stroke-width="2.4"/>`;
             for (let j = 0; j < n; j++) s += `<rect x="${x + 36}" y="${y0 + j * (nr ? 5.2 : 9.8)}" width="${nr ? 46 : 40}" height="${nr ? 3.8 : 5.5}" rx="2" fill="${on ? 'var(--accent-soft)' : 'var(--chip)'}" stroke="${on ? 'var(--accent)' : 'var(--line)'}" stroke-width="1.2"/>`;
-            s += `</g>` + `<text x="${x + 14}" y="${y0 + (nr ? 108 : 200)}" class="f54-t f54-s f54-m" text-anchor="middle">${n} lif</text>`;
+            s += `</g>` + `<text x="${x + 14}" y="${y0 + (nr ? 108 : 200)}" class="f54-t f54-s f54-m" text-anchor="middle">${n} fibres</text>`;
           });
           void cw;
           const bx = nr ? 332 : 596, bh = nr ? 200 : 190;
@@ -694,7 +694,7 @@
       const draw = () => {
         const dys = hk === 'duchenne', bek = hk === 'becker', na = hk === 'dm', cl = hk === 'dm' || hk === 'kon', spikes = na || cl;
         const lab = (x, y, t, c = '', a = 'start') => `<text x="${x}" y="${y}" class="f54-t f54-s" fill="${c || 'var(--ink)'}" text-anchor="${a}">${t}</text>`;
-        let s = `<rect x="6" y="38" width="388" height="9" rx="3" fill="var(--chip)" stroke="var(--line)" stroke-width="2.4"/>${lab(390, 80, 'sarkolemma', 'var(--muted)', 'end')}`;
+        let s = `<rect x="6" y="38" width="388" height="9" rx="3" fill="var(--chip)" stroke="var(--line)" stroke-width="2.4"/>${lab(390, 80, 'sarcolemma', 'var(--muted)', 'end')}`;
         s += `<rect x="60" y="28" width="16" height="28" rx="4" fill="${na ? 'var(--crit-soft)' : 'var(--c-basic-soft)'}" stroke="${na ? 'var(--crit)' : 'var(--c-basic)'}" stroke-width="${na ? 3.4 : 2.4}"/>${lab(68, 20, 'Na⁺ channel', na ? 'var(--crit)' : '', 'middle')}`;
         s += `<rect x="150" y="28" width="16" height="28" rx="4" fill="${cl ? 'var(--crit-soft)' : 'var(--ok-soft)'}" stroke="${cl ? 'var(--crit)' : 'var(--ok)'}" stroke-width="${cl ? 3.4 : 2.4}"/>${lab(158, 20, hk === 'kon' ? 'Cl⁻ channel (ClC-1)' : 'Cl⁻ channel', cl ? 'var(--crit)' : '', 'middle')}`;
         if (spikes) s += `<path d="M10 100l14 0l6-26l6 40l6-14h14l6-26l6 40l6-14h14l6-26l6 40l6-14h40" transform="translate(0 -4)" fill="none" stroke="var(--crit)" stroke-width="2.2"/>${lab(6, 132, 'repetitive APs', 'var(--crit)')}`;
@@ -734,7 +734,7 @@
       const draw = () => {
         const a = lo(day), b = hi(day), mid = (a + b) / 2;
         const cx = nr ? 180 : 120, cy = nr ? 100 : 118, R0 = nr ? 78 : 92, rb = 22, R = Math.sqrt(rb * rb + (R0 * R0 - rb * rb) * mid / 100);
-        let s = `<circle cx="${cx}" cy="${cy}" r="${R0}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${rb}" fill="var(--chip)" stroke="var(--line)" stroke-width="3"/><text x="${cx}" y="${cy + 5}" class="f54-t f54-s f54-m" text-anchor="middle">kemik</text>`;
+        let s = `<circle cx="${cx}" cy="${cy}" r="${R0}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${rb}" fill="var(--chip)" stroke="var(--line)" stroke-width="3"/><text x="${cx}" y="${cy + 5}" class="f54-t f54-s f54-m" text-anchor="middle">bone</text>`;
         s += `<text x="${cx}" y="${cy + R0 + 26}" class="f54-t" text-anchor="middle">Muscle remaining: ${fmt(a, 1)}–${fmt(b, 1)}%</text>`;
         // grafik
         const gx0 = nr ? 52 : 286, gx1 = nr ? 340 : 620, gy0 = nr ? 262 : 24, gy1 = nr ? 392 : 214;

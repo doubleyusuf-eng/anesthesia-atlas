@@ -103,10 +103,10 @@
       s += badge('purk', bx, n ? 156 : 156, bw, 70, 'Purkinje fibre', 'spreads the AP', 'to the ventricles; no contraction');
       if (!n) {
         s += tx(350, 14, 'Like skeletal muscle', { b: 1, c: '--ink' }) + card('cizgili', 350, 22, 160, 124, 'Striated', 'thick + thin', 'filamentler') + card('stub', 520, 22, 160, 124, 'Sarcotubular system', 'T tubule + SR', 'less well developed');
-        s += tx(350, 172, 'Like smooth muscle', { b: 1, c: '--ink' }) + card('istem', 350, 180, 160, 124, 'Involuntary', 'ANS + endocrine', 'eksenler') + card('gap', 520, 180, 160, 124, 'Gap junctions', 'konneksin', 'sinsityum');
+        s += tx(350, 172, 'Like smooth muscle', { b: 1, c: '--ink' }) + card('istem', 350, 180, 160, 124, 'Involuntary', 'ANS + endocrine', 'axes') + card('gap', 520, 180, 160, 124, 'Gap junctions', 'connexin', 'syncytium');
       } else {
         s += tx(8, 262, 'Like skeletal muscle', { b: 1, c: '--ink' }) + card('cizgili', 8, 270, 168, 124, 'Striated', 'thick + thin', 'filamentler') + card('stub', 184, 270, 168, 124, 'Sarcotubular system', 'T tubule + SR', 'less well developed');
-        s += tx(8, 418, 'Like smooth muscle', { b: 1, c: '--ink' }) + card('istem', 8, 426, 168, 124, 'Involuntary', 'ANS + endocrine', 'eksenler') + card('gap', 184, 426, 168, 124, 'Gap junctions', 'konneksin', 'sinsityum');
+        s += tx(8, 418, 'Like smooth muscle', { b: 1, c: '--ink' }) + card('istem', 8, 426, 168, 124, 'Involuntary', 'ANS + endocrine', 'axes') + card('gap', 184, 426, 168, 124, 'Gap junctions', 'connexin', 'syncytium');
       }
       s += '</svg>';
       host.innerHTML = s;
@@ -352,7 +352,7 @@
       const yb = (n ? 190 : 205) + 8, r = sonuc();
       let s = svgOpen(W, H, 'Ventricular action potential, contractile tension and bands marking the absolute and relative refractory periods; the second stimulus can be dragged', n, 'style="touch-action:pan-y"');
       [20, 0, -90].forEach((v) => { s += ln(x0, Y(v), x1, Y(v), '--line', 1) + tx(x0 - 5, Y(v) + 4, String(v).replace('-', '−'), { a: 'end' }); });
-      s += tx(x0 - 5, 12, 'mV', { a: 'end' }) + tx(x1, 12, '% gerim', { a: 'end', c: '--crit' });
+      s += tx(x0 - 5, 12, 'mV', { a: 'end' }) + tx(x1, 12, '% strain', { a: 'end', c: '--crit' });
       s += rc(X(0), yb, X(200) - X(0), 26, '--crit-soft', '--crit', 3) + tx((X(0) + X(200)) / 2, yb + 18, 'ARP ≈ 200 ms', { a: 'middle', c: '--ink', b: 1 });
       s += rc(X(200), yb, X(260) - X(200), 26, '--warn-soft', '--warn', 3) + tx(X(230), yb + 18, 'RRP', { a: 'middle', c: '--ink', b: 1 });
       for (let t = 0; t <= 400; t += 100) s += tx(X(t), yb + 46, String(t), { a: 'middle' });
@@ -424,14 +424,14 @@
     const CL = {
       I: { v: vArr(apGen(200, 50, 6)), a: baseA, lbl: '↓ excitability, ↓ conduction velocity', erp: 0, row: ['Na⁺ channel blockade', 'subclasses IA, IB, IC', '—', '↓ excitability, ↓ conduction velocity'] },
       IA: { v: vArr(apGen(252, 50, 6)), a: baseA, lbl: '↑ APD and ERP', erp: 312, row: ['Na⁺ channel blockade (intermediate kinetics)', 'quinidine, procainamide', 'AF, SVT', '↑ APD and ERP'] },
-      IB: { v: vArr(apGen(161, 50, 4)), a: baseA, lbl: '↓ APD and ERP', erp: 224, row: ['Na⁺ channel blockade (fast kinetics)', 'lidokain', 'in digoxin toxicity (VF)', '↓ APD and ERP'] },
-      IC: { v: vArr(apGen(200, 50, 12)), a: baseA, lbl: 'APD normal', erp: 0, row: ['Na⁺ channel blockade (slow kinetics); also blocks K⁺ channels', 'flekainid', 'AF, SVT', 'APD normal'] },
-      II: { v: baseV, a: aArr(pm(377, 60, 80, 10)), lbl: '↓ sympathetic effect, ↓ AV conduction', erp: 0, row: ['β-bloker', 'propranolol, bisoprolol', 'VT, AF, SVT', '↓ sympathetic effect, ↓ AV conduction'] },
+      IB: { v: vArr(apGen(161, 50, 4)), a: baseA, lbl: '↓ APD and ERP', erp: 224, row: ['Na⁺ channel blockade (fast kinetics)', 'lidocaine', 'in digoxin toxicity (VF)', '↓ APD and ERP'] },
+      IC: { v: vArr(apGen(200, 50, 12)), a: baseA, lbl: 'APD normal', erp: 0, row: ['Na⁺ channel blockade (slow kinetics); also blocks K⁺ channels', 'flecainide', 'AF, SVT', 'APD normal'] },
+      II: { v: baseV, a: aArr(pm(377, 60, 80, 10)), lbl: '↓ sympathetic effect, ↓ AV conduction', erp: 0, row: ['β-blocker', 'propranolol, bisoprolol', 'VT, AF, SVT', '↓ sympathetic effect, ↓ AV conduction'] },
       III: { v: vArr(apGen(265, 50, 1)), a: baseA, lbl: '↑ APD and ERP', erp: 325, row: ['K⁺ channel blockade; amiodarone also blocks Na⁺ and Ca²⁺ channels, and sotalol also blocks β receptors', 'amiodarone, sotalol', 'VT, AF, SVT, (VF)', '↑ APD and ERP'] },
       IV: { v: baseV, a: aArr(pm(310, 120, 80, 0)), lbl: '↓ AV conduction without changing sympathetic effect', erp: 0, row: ['Ca²⁺ channel blockade', 'verapamil', 'AF, SVT', '↓ AV conduction without changing sympathetic effect'] },
       V: { v: baseV, a: baseA, lbl: '', erp: 0, row: ['others', 'adenosine, digoxin, MgSO₄', 'SVT, AF, TdP', ''] },
     };
-    const SUB = { ad: { a: aArr(pm(350, 60, 80, 10)), v: baseV, lbl: '↓ AV conduction', row: ['adenozin', 'SVT', '↓ AV conduction'] }, dg: { a: aArr(pm(390, 60, 80, 10)), v: baseV, lbl: '↓ AV conduction and HR', row: ['digoksin', 'AF', '↓ AV conduction and HR'] }, mg: { a: baseA, v: vArr(ead), lbl: '↓ Ca²⁺ entry and EAD', row: ['MgSO₄', 'TdP', '↓ Ca²⁺ entry and EAD'], ead: true } };
+    const SUB = { ad: { a: aArr(pm(350, 60, 80, 10)), v: baseV, lbl: '↓ AV conduction', row: ['adenosine', 'SVT', '↓ AV conduction'] }, dg: { a: aArr(pm(390, 60, 80, 10)), v: baseV, lbl: '↓ AV conduction and HR', row: ['digoxin', 'AF', '↓ AV conduction and HR'] }, mg: { a: baseA, v: vArr(ead), lbl: '↓ Ca²⁺ entry and EAD', row: ['MgSO₄', 'TdP', '↓ Ca²⁺ entry and EAD'], ead: true } };
     const AC = {
       I: null,
       IA: '<b>Class IA · intermediate kinetics.</b> Quinidine, procainamide; in AF and SVT. APD and ERP lengthen. [[K1 s. 256]]',
@@ -541,7 +541,7 @@
       });
       const ye = r0 + 4 * dy - 4;
       for (let t = 0; t <= TOT; t += 250) s += tx(X(t), ye + 14, String(t), { a: 'middle' });
-      s += tx(x1, ye + 32, 'ms (temsilî)', { a: 'end' });
+      s += tx(x1, ye + 32, 'ms (representative)', { a: 'end' });
       s += `<line x1="${f1(X(tcur))}" y1="${ya0}" x2="${f1(X(tcur))}" y2="${ye - 6}" style="stroke:var(--accent);stroke-width:1.6"/>` + ci(X(tcur), cy, 5, '--accent', '--paper');
       if (!n) {
         const ix = 74, iy = 24, ar = (cx, dir, w, c) => `<line x1="${ix + cx}" y1="${dir > 0 ? iy + 18 : iy + 58}" x2="${ix + cx}" y2="${dir > 0 ? iy + 56 : iy + 20}" style="stroke:var(${c});stroke-width:${w}"/>` + pa(`M${ix + cx - 5} ${dir > 0 ? iy + 49 : iy + 27} L${ix + cx} ${dir > 0 ? iy + 56 : iy + 20} L${ix + cx + 5} ${dir > 0 ? iy + 49 : iy + 27}`, c, 2);
@@ -606,7 +606,7 @@
       h += ln(200, 24, 200, 150, '--line', 1.4) + ln(200, 168, 200, 326, '--line', 1.4);
       h += `<g data-k="an" class="f57-hitg${sh('an')}" style="cursor:pointer"><rect x="24" y="150" width="352" height="18" rx="4" style="fill:var(--chip);stroke:var(--muted);stroke-width:${all('an') ? 3 : 1.2}"/></g>`;
       h += `<text x="30" y="163" class="f57-t" style="font-size:${n ? 12 : 11.5}px;fill:var(--ink)">Annulus fibrosus</text><text x="216" y="163" class="f57-t" style="font-size:${n ? 12 : 11.5}px;fill:var(--ink)">(insulating)</text>`;
-      h += `<rect x="82" y="2" width="22" height="30" rx="4" style="fill:var(--paper);stroke:var(--muted)"/>` + halo(110, 16, 'SVK');
+      h += `<rect x="82" y="2" width="22" height="30" rx="4" style="fill:var(--paper);stroke:var(--muted)"/>` + halo(110, 16, 'SVC');
       h += cp('M112 54 C150 38 180 58 186 132', 3, pIn, 'ic') + cp('M150 44 C200 28 260 32 300 62', 3, pBach, 'ic') + cp('M110 68 C130 100 160 108 176 132', 3, pIn, 'ic') + cp('M100 72 C98 104 120 128 166 138', 3, pIn, 'ic');
       h += `<ellipse data-k="sa" cx="92" cy="62" rx="24" ry="11" class="f57-nd${sh('sa')}" style="fill:${t > 0.02 ? 'var(--accent)' : 'var(--accent-soft)'};stroke:var(--accent);stroke-width:${all('sa') ? 4 : 2};cursor:pointer"/>` + halo(92, 49, 'SA node', { a: 'middle' });
       h += `<ellipse data-k="av" cx="180" cy="139" rx="18" ry="9" class="f57-nd${sh('av')}" style="fill:var(--accent);fill-opacity:${(0.18 + 0.82 * avPulse).toFixed(2)};stroke:var(--accent);stroke-width:${all('av') ? 4 : 2};cursor:pointer"/>` + halo(214, 134, 'AV node');
@@ -758,12 +758,12 @@
       if (!n) {
         out += lab('Cytoplasmic Ca²⁺', 528, 40, { a: 'middle', c: '--ink', b: 1 }) + lab('Tension', 640, 40, { a: 'middle', c: '--ink', b: 1 });
         [[513, gc, '--warn'], [625, gt, '--crit']].forEach(([x, v, c]) => { out += rc(x, 56, 30, 270, '--chip', '--line', 4) + rc(x, 56 + 270 * (1 - v), 30, 270 * v, c, null, 4); });
-        out += ln(543, 56 + 270 * 0.9, 556, 56 + 270 * 0.9, '--muted', 1.5) + lab('diyastol', 560, 56 + 270 * 0.9 - 14, { c: '--muted' }) + lab('≈ 0,1', 560, 56 + 270 * 0.9 + 2, { c: '--muted' }) + lab('μmol/L', 560, 56 + 270 * 0.9 + 18, { c: '--muted' });
+        out += ln(543, 56 + 270 * 0.9, 556, 56 + 270 * 0.9, '--muted', 1.5) + lab('diastole', 560, 56 + 270 * 0.9 - 14, { c: '--muted' }) + lab('≈ 0,1', 560, 56 + 270 * 0.9 + 2, { c: '--muted' }) + lab('μmol/L', 560, 56 + 270 * 0.9 + 18, { c: '--muted' });
       } else {
         const by = 336;
         out += lab('Cytoplasmic Ca²⁺', 8, by + 15, { c: '--ink', b: 1 }) + lab('Tension', 8, by + 52, { c: '--ink', b: 1 });
         out += rc(150, by, 200, 22, '--chip', '--line', 4) + rc(150, by, 200 * gc, 22, '--warn', null, 4) + rc(150, by + 36, 200, 22, '--chip', '--line', 4) + rc(150, by + 36, 200 * gt, 22, '--crit', null, 4);
-        out += ln(150 + 200 * 0.1, by - 4, 150 + 200 * 0.1, by + 26, '--muted', 1, '3 3') + lab('diyastol ≈ 0,1 μmol/L', 350, by + 80, { a: 'end' });
+        out += ln(150 + 200 * 0.1, by - 4, 150 + 200 * 0.1, by + 26, '--muted', 1, '3 3') + lab('diastole ≈ 0.1 μmol/L', 350, by + 80, { a: 'end' });
       }
       host.innerHTML = out + '</svg>';
       sayac.textContent = `${step + 1} / 6 · ${AD[step]}`;
@@ -843,7 +843,7 @@
       // eğim etiketi
       const t1 = cur.C * 0.3, v1 = f(t1);
       s += tx(X(t1) - 8, Y(v1) - 14, ST[sel].es, { a: 'end', c: col === '--ink' ? '--ink' : col, b: 1 });
-      if (sel === 'vag') s += tx(x1, Y(-70) + 16, '−70 mV (hiperpolarize)', { a: 'end', c: '--accent' });
+      if (sel === 'vag') s += tx(x1, Y(-70) + 16, '−70 mV (hyperpolarised)', { a: 'end', c: '--accent' });
       if (!RM) s += ci(X(tcur), Y(f(tcur)), 5.5, col === '--ink' ? '--ink' : col, '--paper');
       if (av) {
         const sy = ya1 + 40, sh = 44;
@@ -912,8 +912,8 @@
       const colK = act.includes(4) ? '--crit-soft' : act.includes(3) ? '--warn-soft' : '--chip';
       const ic = n ? [[70, 48], [250, 48]] : [[48, mY + 26], [48, kY + 26]];
       s += brain(ic[0][0], ic[0][1], colM) + heart(ic[1][0], ic[1][1], colK);
-      if (n) { s += tx(70, 82, 'MSS', { a: 'middle', c: '--ink', b: 1 }) + tx(250, 82, 'Heart', { a: 'middle', c: '--ink', b: 1 }); }
-      else { s += tx(48, mY + 62, 'MSS', { a: 'middle', c: '--ink', b: 1 }) + tx(48, kY + 62, 'Heart', { a: 'middle', c: '--ink', b: 1 }); }
+      if (n) { s += tx(70, 82, 'CNS', { a: 'middle', c: '--ink', b: 1 }) + tx(250, 82, 'Heart', { a: 'middle', c: '--ink', b: 1 }); }
+      else { s += tx(48, mY + 62, 'CNS', { a: 'middle', c: '--ink', b: 1 }) + tx(48, kY + 62, 'Heart', { a: 'middle', c: '--ink', b: 1 }); }
       const row = (y, bands, names, cols, rowTag) => {
         let o = rc(x0, y, x1 - x0, rh, '--paper', '--line', 6);
         bands.forEach(([a, b], i) => { o += rc(X(a), y, X(b) - X(a), rh, cols[i], val >= a && val <= b ? '--ink' : '--line', 4, `style="stroke-width:${val >= a && val <= b ? 2.5 : 1}"`) + lbl(names[i], (X(a) + X(b)) / 2, y + rh / 2, X(b) - X(a) - 6, n ? 12 : 12.5); });
@@ -1010,15 +1010,15 @@
       let s = svgOpen(W, H, 'Heart rate response of the normal and transplanted heart: the two curves are compared over time in the selected scenario', n);
       if (n) {
         s += heartG(24, 8, 0, false) + heartG(200, 8, 0, true) + tx(80, 142, 'Normal heart', { a: 'middle', c: '--ink', b: 1 }) + tx(256, 142, 'Transplanted heart', { a: 'middle', c: '--ink', b: 1 });
-        s += tx(8, 166, 'vagus', { c: '--accent', b: 1 }) + tx(62, 166, 'sempatik', { c: '--c-clin', b: 1 });
+        s += tx(8, 166, 'vagus', { c: '--accent', b: 1 }) + tx(62, 166, 'sympathetic', { c: '--c-clin', b: 1 });
       } else {
         s += heartG(30, 18, 0, false) + heartG(30, 176, 0, true) + tx(85, 152, 'Normal heart', { a: 'middle', c: '--ink', b: 1 }) + tx(85, 310, 'Transplanted heart', { a: 'middle', c: '--ink', b: 1 });
-        s += tx(150, 40, 'vagus', { c: '--accent', b: 1 }) + tx(150, 58, 'sempatik', { c: '--c-clin', b: 1 });
+        s += tx(150, 40, 'vagus', { c: '--accent', b: 1 }) + tx(150, 58, 'sympathetic', { c: '--c-clin', b: 1 });
       }
       if (c.band) s += rc(X(c.band[0]), cy0, X(c.band[1]) - X(c.band[0]), cy1 - cy0, '--warn-soft', null, 0) + tx((X(c.band[0]) + X(c.band[1])) / 2, cy0 + 16, 'Exercise', { a: 'middle', c: '--ink', b: 1 });
       s += ln(cx0, cy1, cx1, cy1, '--muted', 1.2) + ln(cx0, cy0, cx0, cy1, '--muted', 1.2) + tx(cx0 - 6, cy0 + 4, 'HR', { a: 'end', c: '--ink', b: 1 });
       for (let t = 0; t <= 10; t += 2) s += ln(X(t), cy1, X(t), cy1 + 4, '--muted') + tx(X(t), cy1 + 18, String(t), { a: 'middle' });
-      s += tx(cx1, cy1 + 34, 'dakika (temsilî)', { a: 'end' });
+      s += tx(cx1, cy1 + 34, 'minutes (representative)', { a: 'end' });
       s += ln(cx0, Y(100), cx1, Y(100), '--line', 1, '5 4');
       if (sel === 'din') s += tx(cx1, Y(100) - 6, '≈ 100/dk', { a: 'end', c: '--accent-ink', b: 1 });
       const lim = prog * 10;

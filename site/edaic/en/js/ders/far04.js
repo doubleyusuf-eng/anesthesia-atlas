@@ -33,7 +33,7 @@
         })
         + S.t(-108,32,'Bicarbonate',orta) + S.t(108,32,'Calcium',{...orta,renk:karisim?'clin':'muted'})
         + S.cizgi([ [12,170],[32,157],[42,157] ],{renk:'muted'})
-        + S.t(48,159,karisim ? ['Calcium','karbonat'] : ['Bicarbonate','solution'],{c:'b'})
+        + S.t(48,159,karisim ? ['Calcium','carbonate'] : ['Bicarbonate','solution'],{c:'b'})
         + S.t(0,247,'Common line',orta));
     },
   });
@@ -123,7 +123,7 @@
         + S.akis([ [x,89],[x-8,113],[ex+10,152] ],t,{renk:'accent',n:inhibe?2:6,hiz:0.22})
         + (inhibe? S.akis([ [x+4,94],[x+22,143],[rx,205] ],t,{renk:'accent',n:6,hiz:0.22})+asetik(rx,208):'')
         + konum(rx+(inhibe?30:0),inhibe?174+3*Math.sin(t):207,gevsetici)
-        + S.t(ex,185,inhibe?['AChE','inhibe']:['AChE','etkin'],{...orta,lh:16}) + S.t(rx,280,'Nicotinic receptor',orta)
+        + S.t(ex,185,inhibe?['AChE','inhibited']:['AChE','active'],{...orta,lh:16}) + S.t(rx,280,'Nicotinic receptor',orta)
         + asetik(17,310)+S.t(30,315,'Acetylcholine')+konum(x+6,310,gevsetici)+S.t(x+22,315,'Muscle relaxant');
     },
   });

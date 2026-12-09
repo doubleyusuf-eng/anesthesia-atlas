@@ -231,8 +231,8 @@
     const VARDI = '<b>Pulse felt.</b> What the finger feels is the pressure wave produced by stretching of the aortic wall in systole, not the flow wave. In this time the blood has covered only one twentieth of the distance. [[K1 s. 155]]';
     const ciz = (d) => {
       G = d
-        ? { W: 360, H: 200, x0: 40, x1: 318, yc: 100, R: 8, kalp: [20, 100], dlY: 62, dlC: [100, 230], nbY: 24, nbX: 354, knY: 140, bol: [{ x: 70, t: 'aort' }, { x: 196, t: 'brachial artery' }, { x: 354, t: 'bilek', a: 'end' }], bgY: 180, pm: [306, 322] }
-        : { W: 560, H: 200, x0: 58, x1: 504, yc: 96, R: 9, kalp: [30, 96], dlY: 54, dlC: [120, 400], nbY: 24, nbX: 552, knY: 136, bol: [{ x: 110, t: 'aort' }, { x: 300, t: 'brachial artery' }, { x: 552, t: 'radiyal arter (bilek)', a: 'end' }], bgY: 176, pm: [490, 508] };
+        ? { W: 360, H: 200, x0: 40, x1: 318, yc: 100, R: 8, kalp: [20, 100], dlY: 62, dlC: [100, 230], nbY: 24, nbX: 354, knY: 140, bol: [{ x: 70, t: 'aorta' }, { x: 196, t: 'brachial artery' }, { x: 354, t: 'wrist', a: 'end' }], bgY: 180, pm: [306, 322] }
+        : { W: 560, H: 200, x0: 58, x1: 504, yc: 96, R: 9, kalp: [30, 96], dlY: 54, dlC: [120, 400], nbY: 24, nbX: 552, knY: 136, bol: [{ x: 110, t: 'aorta' }, { x: 300, t: 'brachial artery' }, { x: 552, t: 'radial artery (wrist)', a: 'end' }], bgY: 176, pm: [490, 508] };
       const [hx, hy] = G.kalp;
       sv.innerHTML = `<svg class="f35-svg" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="Artery running from the heart to the wrist; the pressure wave travelling in the wall and the blood inside moving much more slowly">
         <path class="f35-kalp" d="M${hx} ${hy + 14} C ${hx - 22} ${hy} ${hx - 14} ${hy - 16} ${hx} ${hy - 7} C ${hx + 14} ${hy - 16} ${hx + 22} ${hy} ${hx} ${hy + 14}Z"/>
@@ -675,7 +675,7 @@
       r.l1.setAttribute('x1', m1); r.l1.setAttribute('x2', m1 + 4); r.l1.setAttribute('y1', Y(model.b1.dbp + 4)); r.l1.setAttribute('y2', ly - 12);
       r.l2.setAttribute('x1', m2); r.l2.setAttribute('x2', m2 - 4); r.l2.setAttribute('y1', Y(model.b2.dbp + 4)); r.l2.setAttribute('y2', ly - 12);
       el.querySelector('[data-o=kv]').innerHTML = `<div><dt>Systolic pressure variation</dt><dd>${fmt(model.sp)} mmHg</dd></div><div><dt>SVV</dt><dd>${fmt(model.svv)}%</dd></div>${dar ? '<div class="f35-kv-not"><dt>Area 1 / Area 2</dt><dd>largest / smallest stroke volume</dd></div>' : ''}`;
-      el.querySelector('[data-o=vad]').textContent = v < 0.25 ? 'normovolemi' : v < 0.75 ? 'mild hypovolaemia' : 'marked hypovolaemia';
+      el.querySelector('[data-o=vad]').textContent = v < 0.25 ? 'normovolaemia' : v < 0.75 ? 'mild hypovolaemia' : 'marked hypovolaemia';
     }
     function kare() {
       const { X, Y } = olcek(G.ax);

@@ -382,7 +382,7 @@
     metin: (p) => {
       const [ad, hiz, satirlar] = KL22D_ILAC.find(([a]) => a === p.dal);
       const [dusuk, , ilk] = satirlar[0], [yuksek, , son] = satirlar[satirlar.length - 1];
-      return ad + ' için başlangıç ' + hiz.toLocaleLowerCase('tr') + ' olarak sınıflanır, ' + dusuk + ' çözeltide motor blok ' + ilk.toLocaleLowerCase('tr') + ', ' + yuksek + ' çözeltide ' + son.toLocaleLowerCase('tr') + ' düzeydedir. [[K7 s. 1839]]';
+      return ad + ' için başlangıç ' + hiz.toLocaleLowerCase(document.documentElement.lang || 'tr') + ' olarak sınıflanır, ' + dusuk + ' çözeltide motor blok ' + ilk.toLocaleLowerCase(document.documentElement.lang || 'tr') + ', ' + yuksek + ' çözeltide ' + son.toLocaleLowerCase(document.documentElement.lang || 'tr') + ' düzeydedir. [[K7 s. 1839]]';
     }
   });
 

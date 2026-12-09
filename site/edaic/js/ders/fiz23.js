@@ -929,7 +929,7 @@
     let adim = 0, L = PW, E = {}, Tn = 0, seg = [{ t0: -100, w: 'RA' }], olay = [], son = -1;
     const uc = Gecis(0);
     el.innerHTML = `<div class="f23-pac-btn">
-        <button type="button" class="btn ghost" data-b="balon" aria-pressed="false">Balonu şişir</button>
+        <button type="button" class="btn ghost" data-b="bln" aria-pressed="false">Balonu şişir</button>
         <button type="button" class="btn" data-b="ileri">İlerlet ▸</button>
         <button type="button" class="btn ghost" data-b="geri">Geri ◂</button>
         <button type="button" class="btn ghost" data-b="bas">Baştan</button>
@@ -1069,7 +1069,7 @@
       o('bas').textContent = BASINC[A.w];
       o('ip').textContent = A.ip;
       // düğmeler
-      const bb = btn('balon'), ib = btn('ileri'), gb = btn('geri'), sb = btn('bas');
+      const bb = btn('bln'), ib = btn('ileri'), gb = btn('geri'), sb = btn('bas');
       bb.textContent = sisik ? 'Balonu indir' : 'Balonu şişir';
       bb.setAttribute('aria-pressed', String(sisik));
       bb.disabled = adim === 2 || adim === 3;
@@ -1096,7 +1096,7 @@
     el.addEventListener('click', (e) => {
       const b = e.target.closest('[data-b]'); if (!b || b.disabled) return;
       const k = b.dataset.b;
-      if (k === 'balon') git(adim === 0 ? 1 : adim === 1 ? 0 : adim === 4 ? 5 : adim === 5 ? 4 : adim);
+      if (k === 'bln') git(adim === 0 ? 1 : adim === 1 ? 0 : adim === 4 ? 5 : adim === 5 ? 4 : adim);
       else if (k === 'ileri' && adim >= 1 && adim <= 3) git(adim + 1);
       else if (k === 'geri' && adim > 0) git(adim - 1);
       else if (k === 'bas') git(0);

@@ -286,7 +286,7 @@
         m.querySelector('.e-dash').setAttribute('y1', Y(s));
         m.querySelector('.e-pt').setAttribute('cy', Y(s));
         const t = m.querySelector('.e-ml');
-        t.setAttribute('y', Y(s) - 10); t.textContent = (k === 'art' ? 'arteriyel ' : 'venous ') + Math.round(s) + '\x25';
+        t.setAttribute('y', Y(s) - 10); t.textContent = (k === 'art' ? 'arterial ' : 'venous ') + Math.round(s) + '\x25';
       });
       const cs = S(cur), cl = q('.e-cur');
       cl.querySelector('.e-curl').setAttribute('x1', X(cur)); cl.querySelector('.e-curl').setAttribute('x2', X(cur));
@@ -306,7 +306,7 @@
           : 'Very low PO₂: when PaO₂ is pathologically low the patient is on the steep part of the curve, and small falls produce large desaturation. [[K1 s. 32]]';
       if (sec.size && Math.abs(p50 - P50N) < 0.05) c += ' <b>In this model the selected right-shifting and left-shifting factors have cancelled each other out.</b>';
       else if (sec.size) {
-        const yon = p50 > P50N ? 'right' : 'sola';
+        const yon = p50 > P50N ? 'right' : 'to the left';
         c += ` <b>Curve shifted ${yon}.</b> ` + (p50 > P50N
           ? 'Affinity has fallen: for a given PO₂, SaO₂ is lower, i.e. O₂ is released more readily. [[K1 s. 32]]'
           : 'Affinity has risen: O₂ is bound more tightly and less O₂ is released to the tissues. [[K1 s. 33]]');
@@ -407,7 +407,7 @@
       { id: 'hba', ad: 'HbA', tur: 'fiz', z: 'α₂β₂', t: 'More than 95% of circulating Hb in the adult. The four globin subunits (two α, two β) are held together in an approximately tetrahedral arrangement by weak electrostatic forces; each chain has its own haem group. [[K1 s. 31]]' },
       { id: 'hba2', ad: 'HbA₂', tur: 'fiz', z: 'α₂δ₂', t: 'The other normal variant in the adult; about 2–3% of total Hb. [[K1 s. 34]]' },
       { id: 'hbf', ad: 'HbF', tur: 'fiz', z: 'α₂γ₂', t: 'The normal variant of foetal life. Its O₂ affinity is higher than that of HbA, so it can take up O₂ from maternal blood in the placenta. Two mechanisms: it shifts the curve to the left, and because 2,3-DPG binds only to β chains it cannot bind to the γ chain. According to the book its production continues until 3 months of age, and by 6 months it should have been replaced by the adult variants (Atlas note: adult levels are usually reached at 1–2 years); it may persist when β-globin synthesis is impaired (e.g. β-thalassaemia). [[K1 s. 33–34]]' },
-      { id: 'hbs', ad: 'HbS', tur: 'pat', z: 'anormal β', t: 'The haemoglobin of sickle cell disease: the glutamate at the sixth position of the β-globin chain is replaced by valine (point mutation). Under hypoxic conditions the molecules aggregate and distort the red cell into a sickle shape. It shifts the curve to the right. [[K1 s. 32–34]]' },
+      { id: 'hbs', ad: 'HbS', tur: 'pat', z: 'abnormal β', t: 'The haemoglobin of sickle cell disease: the glutamate at the sixth position of the β-globin chain is replaced by valine (point mutation). Under hypoxic conditions the molecules aggregate and distort the red cell into a sickle shape. It shifts the curve to the right. [[K1 s. 32–34]]' },
       { id: 'methb', ad: 'MetHb', tur: 'pat', z: 'Fe³⁺', t: 'The ferrous iron (Fe²⁺) of the haem group has been oxidised to ferric iron (Fe³⁺); Fe³⁺ cannot bind O₂, so MetHb does not take part in O₂ transport. Normally less than 1% of total Hb. [[K1 s. 34–35]]' },
       { id: 'cohb', ad: 'COHb', tur: 'pat', z: 'CO bound', t: 'Hb binds inhaled carbon monoxide. The affinity of CO for Hb is 250 times that of O₂; Hb preferentially forms COHb and carrying capacity falls. Normally <2%, up to 9% in heavy smokers. [[K1 s. 34–35]]' },
       { id: 'cnhb', ad: 'CyanoHb', tur: 'pat', z: 'CN⁻ bound', t: 'Formed when Hb is exposed to cyanide ions. [[K1 s. 34]]' },
@@ -451,7 +451,7 @@
       const oku = {}; kap.querySelectorAll('[data-o]').forEach((n) => { oku[n.dataset.o] = n; });
       const f = pay / 100, hb = 15, fhb = hb * (1 - f), ct = HUFNER * fhb * 0.97 + COZ * 13, deo = fhb * 0.03;
       oku.ad.textContent = NIC[tip].ad; oku.pay.textContent = pay + '\x25';
-      oku.fhb.textContent = fmt(fhb) + ' g/dL (15 g/dL\'nin %' + Math.round((1 - f) * 100) + 'i)';
+      oku.fhb.textContent = document.documentElement.lang === 'tr' ? `${fmt(fhb)} g/dL (15 g/dL’nin %${Math.round((1 - f) * 100)}’i)` : `${fmt(fhb)} g/dL (${Math.round((1 - f) * 100)}% of 15 g/dL)`;
       oku.ct.textContent = fmt(ct) + ' mL/100 mL';
       oku.deo.textContent = fmt(deo, 2) + ' g/dL (threshold 5 g/dL)';
       oku.ox.textContent = NIC[tip].ox(pay);
@@ -558,7 +558,7 @@
         <text x="14" y="-45" class="f08-o2t">O₂</text>`;
     };
     const P = [
-      { k: 'rbc', ad: 'Red cell', art: artA, sat: [['Red cell', 't'], ['6–8 µm · bikonkav', 's'], ['kapiller ≈ 3 µm', 'n']] },
+      { k: 'rbc', ad: 'Red cell', art: artA, sat: [['Red cell', 't'], ['6–8 µm · biconcave', 's'], ['capillary ≈ 3 µm', 'n']] },
       { k: 'hba', ad: 'HbA molecule', art: artB, sat: [['HbA · α₂β₂', 't'], ['4 hem, 4 O₂', 's'], ['dashed line: weak', 'n'], ['electrostatic forces', 'n']] },
       { k: 'hem', ad: 'Haem group', art: artC, sat: [['Haem', 't'], ['iron-containing', 's'], ['porphyrin ring', 's'], ['↕ reversible', 'n kr'], ['coordinate bond', 'n kr']] },
     ];
@@ -616,14 +616,14 @@
       let y = 6, s = '';
       /* 1 · mutasyon */
       {
-        const x = 6, w = W - 12, h1 = bas(x + 10, y + 18, '1 · β-globin, 6. konum: glutamat → valin', w - 20);
+        const x = 6, w = W - 12, h1 = bas(x + 10, y + 18, '1 · β-globin, position 6: glutamate → valine', w - 20);
         const y1 = y + 18 + h1.h - 2, sq = 16, gp = 4, x0 = W / 2 - (10 * sq + 9 * gp) / 2 + (dar ? 14 : 0);
         let ic = h1.svg;
         for (let i = 0; i < 10; i++) ic += `<rect x="${x0 + i * (sq + gp)}" y="${y1 + 14}" width="${sq}" height="${sq}" rx="3" class="f08-aa${i === 5 ? ' v' : ''}"/>`;
         const cx = x0 + 5 * (sq + gp) + sq / 2;
         ic += `<text x="${cx}" y="${y1 + 9}" class="f08-glu" style="font-size:${fb}px" text-anchor="middle">Glu</text><line x1="${cx - 11}" y1="${y1 + 5.5}" x2="${cx + 11}" y2="${y1 + 5.5}" class="f08-ust"/>`;
         ic += `<text x="${cx}" y="${y1 + 14 + sq + fb + 3}" class="f08-val2" style="font-size:${fb + 1}px" text-anchor="middle">Val</text>`;
-        ic += `<text x="${x0 - 6}" y="${y1 + 14 + sq - 4}" class="f08-on" style="font-size:${fb}px" text-anchor="end">β zinciri</text>`;
+        ic += `<text x="${x0 - 6}" y="${y1 + 14 + sq - 4}" class="f08-on" style="font-size:${fb}px" text-anchor="end">β chain</text>`;
         const h = y1 + 14 + sq + fb + 10 - y;
         s += kut('s1', 'Step 1 · point mutation', x, y, w, h, 'w', ic); y += h;
       }
@@ -641,7 +641,7 @@
         ic += orak(cR, cy - 4, 64, 34, 'f08-orakc') + cubuk(cR, cy - 4, 64, 34);
         const a = cL + 30, b = cR - 38;
         ic += `<line x1="${a}" y1="${cy}" x2="${b}" y2="${cy}" class="f08-ince" marker-start="url(#f08-ok-asagi)" marker-end="url(#f08-ok-asagi)"/>`;
-        ic += D08_yaz((a + b) / 2, cy - 6, ['yinelenen'], fb, 'f08-on', 'middle').svg;
+        ic += D08_yaz((a + b) / 2, cy - 6, ['recurrent'], fb, 'f08-on', 'middle').svg;
         ic += D08_yaz((a + b) / 2, cy + fb + 6, D08_sar('aggregation ↔ dispersal', b - a, fb), fb, 'f08-on', 'middle').svg;
         const h = cy + 28 - y + (dar ? 10 : 0);
         s += kut('s2', 'Step 2 · hypoxic aggregation', x, y, w, h, 'w', ic); y += h;
@@ -668,7 +668,7 @@
         let ic = h1.svg;
         ic += `<line x1="${cx0}" y1="${cy - 7}" x2="${cx0 + 84}" y2="${cy - 7}" class="f08-cap"/><line x1="${cx0}" y1="${cy + 7}" x2="${cx0 + 84}" y2="${cy + 7}" class="f08-cap"/>`;
         [16, 38, 60].forEach((dx) => { ic += orak(cx0 + dx, cy - 3, 24, 16, 'f08-orakc'); });
-        ic += `<rect x="${cx0 + 94}" y="${cy - 13}" width="${Math.min(76, w - 118)}" height="26" rx="6" class="f08-enf"/><text x="${cx0 + 94 + Math.min(76, w - 118) / 2}" y="${cy + 4}" class="f08-enft" style="font-size:${fb}px" text-anchor="middle">enfarkt</text>`;
+        ic += `<rect x="${cx0 + 94}" y="${cy - 13}" width="${Math.min(76, w - 118)}" height="26" rx="6" class="f08-enf"/><text x="${cx0 + 94 + Math.min(76, w - 118) / 2}" y="${cy + 4}" class="f08-enft" style="font-size:${fb}px" text-anchor="middle">infarct</text>`;
         let yy = cy + 13 + fb + 8;
         ['viscosity ↑, venous thrombosis, ischaemia', 'organ infarction: ischaemic pain, organ dysfunction', 'splenic infarction in childhood → infection with encapsulated bacteria'].forEach((m) => {
           const t = D08_yaz(x + 22, yy, D08_sar(m, w - 34, fb), fb, 'f08-ot', 'start', lh);
@@ -764,7 +764,7 @@
       () => `<ellipse cx="0" cy="-18" rx="40" ry="24" class="f08-mito"/><path d="M-30,-18 l6,-10 l6,18 l6,-18 l6,18 l6,-18 l6,18 l6,-18 l6,18 l6,-10" class="f08-krista"/><circle cx="-34" cy="-34" r="3.6" class="f08-o2 z"/>`,
     ];
     const ROL = ['Uptake', 'Binding', 'Release', 'Utilisation'];
-    const AD = [['Alveolus', 'PO₂ 13 kPa'], ['Haemoglobin'], ['Tissue capillaries'], ['Mitochondrion', 'Complex IV', 'sitokrom c oksidaz']];
+    const AD = [['Alveolus', 'PO₂ 13 kPa'], ['Haemoglobin'], ['Tissue capillaries'], ['Mitochondrion', 'Complex IV', 'cytochrome c oxidase']];
     const ciz = () => {
       const s = z, Zs = Z[s], kes = Zs.dur.length ? Math.min(...Zs.dur) : 9;
       let W, H, pos, ws, hh = 168, fr, fn, oklar;

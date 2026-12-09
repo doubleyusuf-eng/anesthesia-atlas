@@ -206,7 +206,7 @@
     noktalar: (p) => [{ x: p.T, y: gereksinim(p.T), renk: 'clin' }],
     okuma: (p) => {
       const v = Math.round(gereksinim(p.T)), a = ARALIK[+p.ar];
-      const ic = ARALIK.filter((z) => p.T >= z.a && p.T <= z.b).map((z) => z.ad.toLocaleLowerCase('tr'));
+      const ic = ARALIK.filter((z) => p.T >= z.a && p.T <= z.b).map((z) => z.ad.toLocaleLowerCase(document.documentElement.lang || 'tr'));
       let m = `At ${p.T} °C the oxygen requirement is about <b>${v}%</b> of that at 37 °C; the requirement generally halves with every 10 °C fall. [[K7 s. 816]] `;
       if (ic.length) m += `This temperature is in the ${ic.join(' ve ')} range. `;
       return m + (a.d === '3'

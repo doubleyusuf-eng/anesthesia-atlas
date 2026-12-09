@@ -58,9 +58,9 @@
   }
   VIZ.a14b_denge = el => SEKIL.sahne(el,{
     baslik:'Ventricle and coronary perfusion', vb:[540,212],vbDar:[360,217],hareket:true,sure:8,
-    secenek:secim('State',['Before blockade','β-blokaj']),
+    secenek:secim('State',['Before blockade','β-blockade']),
     ciz:(S,t,{secili})=>{
-      const blok = secili==='β-blokaj';
+      const blok = secili==='β-blockade';
       const faz = (t / (blok?2.8:2))%1;
       const sistol = blok?.32:.4;
       const kas = faz<sistol ? Math.sin(Math.PI*faz/sistol)*(blok?.55:1) : 0;
@@ -80,7 +80,7 @@
         + S.t((sinir+son)/2,168,'Diastole',{a:'middle',c:'k'})
         + S.t(S.w/2,200,blok?'Slower and weaker contraction':'Baseline contraction',orta);
     },
-    metin:({secili})=>(secili==='β-blokaj'?'As diastole lengthens, more time is left for coronary perfusion. Weaker contraction reduces oxygen requirement. Increased resistance from coronary β₂ blockade opposes this benefit.':'The ventricular cavity shrinks as the ventricle contracts. Follow coronary perfusion throughout diastole.')+' [[K3 s. 230]]'
+    metin:({secili})=>(secili==='β-blockade'?'As diastole lengthens, more time is left for coronary perfusion. Weaker contraction reduces oxygen requirement. Increased resistance from coronary β₂ blockade opposes this benefit.':'The ventricular cavity shrinks as the ventricle contracts. Follow coronary perfusion throughout diastole.')+' [[K3 s. 230]]'
   });
 
   const kinetik = {
@@ -143,7 +143,7 @@
           const isim=(prop?['S','R']:['D','L'])[i];
           // Merkezler üst üste geldiğinde öne uzanan iki kama karşı yönlerde kalır.
           const merkez = S.lerp(x,mid,dalga(t/8));
-          return grup(merkez,89,kiralMerkez(S,sag),1.12)+S.t(x,157,isim+' izomeri',orta)
+          return grup(merkez,89,kiralMerkez(S,sag),1.12)+S.t(x,157,isim+' isomer',orta)
             +S.t(x,184,(prop?['Most of the effects','T₄ → T₃ blocked']:['Class III','Class III + II'])[i],{a:'middle',c:'k'});
         }).join('');
     },

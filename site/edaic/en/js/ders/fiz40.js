@@ -67,7 +67,7 @@
       dis: { ad: 'External stimuli', u: 'pain, emotion, temperature', a: 'receptors outside the cardiovascular system', y: 'cardiovascular reflex response',
         c: '<b>External stimuli.</b> Stimuli from outside the cardiovascular system, such as pain, emotion and temperature, also trigger cardiovascular reflexes. [[K1 s. 170]]' },
     };
-    const AD = { baro: ['Baroreceptor', 'refleksi'], bain: ['Bainbridge', 'refleksi'], kemo: ['Chemoreceptor', 'refleksi'], sss: ['CNS ischaemic', 'response'] };
+    const AD = { baro: ['Baroreceptor', 'reflex'], bain: ['Bainbridge', 'reflex'], kemo: ['Chemoreceptor', 'reflex'], sss: ['CNS ischaemic', 'response'] };
     const ROZ = { baro: ['main · short-term', 'ok', 146], kemo: ['in severe hypotension', 'clin', 136] };
     let sec = 'baro', dar = false, yollar = {};
     el.innerHTML = '<div class="f40-cizim f40-harita"></div><div class="f40-kart f40-detay"></div>';
@@ -87,7 +87,7 @@
           s += nd(k, `<rect class="f40-ndr" x="${xs[i]}" y="128" width="118" height="58" rx="10"/>${satir(cx, 152, AD[k], 17, 'f40-t f40-b')}${ROZ[k] ? rozet(cx, 194, k) : ''}`);
         });
         yollar.dis = 'M340 60 V72 H596 V86 M596 110 V128';
-        s += nd('dis', `<rect class="f40-ndr" x="514" y="128" width="164" height="58" rx="10"/>${cip(548, 134, 40, 'pain')}${cip(594, 134, 52, 'duygu')}${cip(561, 160, 66, 'temperature')}`);
+        s += nd('dis', `<rect class="f40-ndr" x="514" y="128" width="164" height="58" rx="10"/>${cip(548, 134, 40, 'pain')}${cip(594, 134, 52, 'emotion')}${cip(561, 160, 66, 'temperature')}`);
         s = `<rect class="f40-kok" x="240" y="6" width="200" height="54" rx="10"/>${tx(340, 29, 'Cardiovascular reflexes', 'f40-t f40-b')}${tx(340, 48, 'keeps MAP at the set point', 'f40-ts')}
           ${tx(256, 104, 'Stimuli within the circulation', 'f40-t f40-dal')}${tx(596, 104, 'External stimuli', 'f40-t f40-dal')}` + s;
       } else {
@@ -100,7 +100,7 @@
           s += nd(k, `<rect class="f40-ndr" x="24" y="${y}" width="330" height="46" rx="10"/>${tx(38, y + 28, AD[k].join(' '), 'f40-t f40-b', 'start')}${ROZ[k] ? rozet(354 - ROZ[k][2] - 8, y + 12, k, 'start') : ''}`);
         });
         yollar.dis = 'M180 60 V70 H12 V368 H24';
-        s += nd('dis', `<rect class="f40-ndr" x="24" y="345" width="330" height="46" rx="10"/>${cip(40, 357, 46, 'pain')}${cip(94, 357, 58, 'duygu')}${cip(160, 357, 76, 'temperature')}`);
+        s += nd('dis', `<rect class="f40-ndr" x="24" y="345" width="330" height="46" rx="10"/>${cip(40, 357, 46, 'pain')}${cip(94, 357, 58, 'emotion')}${cip(160, 357, 76, 'temperature')}`);
         s = `<rect class="f40-kok" x="80" y="6" width="200" height="54" rx="10"/>${tx(180, 29, 'Cardiovascular reflexes', 'f40-t f40-b')}${tx(180, 48, 'keeps MAP at the set point', 'f40-ts')}
           ${tx(22, 89, 'Stimuli within the circulation', 'f40-t f40-dal', 'start')}${tx(22, 336, 'External stimuli', 'f40-t f40-dal', 'start')}` + s;
       }
@@ -143,18 +143,18 @@
         '<b>5 · MAP returns to normal.</b> [[K1 s. 171]]',
       ],
     };
-    const EF = [['Heart', 'HR, contractility'], ['Arterioles · SVR', 'vazokonstriksiyon'], ['Veins', 'venokonstriksiyon'], ['Adrenal medulla', 'adrenalin']];
+    const EF = [['Heart', 'HR, contractility'], ['Arterioles · SVR', 'vasoconstriction'], ['Veins', 'venoconstriction'], ['Adrenal medulla', 'adrenaline']];
     const ACIK = [1, 0.3, 0.45, 0.6, 0.8, 1];
     const traj = (x, sg) => (x < 0.15 ? 0 : x < 0.25 ? sg * ease((x - 0.15) / 0.1) : x < 0.6 ? sg : sg * Math.exp(-(x - 0.6) / 0.09));
     const L = {
       g: { vb: '0 0 700 356', arch: 'M50 326 C50 258 190 258 190 326', cc: 'M120 278 V150', ica: 'M120 150 C112 130 104 110 100 40', eca: 'M120 150 C130 130 140 110 146 40',
         sin: [107, 128, 9, 15], sinT: tx(94, 132, 'carotid sinus', 'f40-ts', 'end'), archT: tx(120, 348, 'aortic arch (less important)', 'f40-ts'),
         ix: 'M110 116 C150 70 220 68 298 76', ixT: tx(196, 60, 'IX · glossopharyngeal', 'f40-ts f40-acc-t'), x: 'M168 286 C232 250 252 150 298 112', xT: tx(250, 214, 'X · vagus', 'f40-ts f40-acc-t', 'start'), key: '',
-        med: [290, 14, 210, 150], medT: [395, 32], pres: [298, 42, 104, 88], presL: [['Vasoconstrictor', '(pressor,', 'savunma)', 'alan'], 350, 64, 16], dep: [410, 42, 82, 88], depL: [['Vasodilator', '(depressor)', 'alan'], 451, 72, 16],
+        med: [290, 14, 210, 150], medT: [395, 32], pres: [298, 42, 104, 88], presL: [['Vasoconstrictor', '(pressor,', 'defence)', 'alan'], 350, 64, 16], dep: [410, 42, 82, 88], depL: [['Vasodilator', '(depressor)', 'alan'], 451, 72, 16],
         inh: 'M451 130 C451 152 352 152 352 134', inhBar: 'M344 134 H360', inhT: [401, 160], eff: 'M320 130 V180 H508', bus: 'M508 41 V203', busX: 508,
         effT: tx(414, 174, 'sympathetic efferents', 'f40-ts f40-warn-t'), efx: 520, efw: 172, efy: [18, 72, 126, 180], efh: 46,
         eksi: [330, 206], eksiT: tx(348, 211, 'negative feedback', 'f40-ts', 'start'),
-        gx0: 300, gx1: 690, gmid: 286, gamp: 40, gax: 'M300 236 V336 H690', gl: [[294, 250, 'high'], [294, 290, 'set point'], [294, 330, 'low']], gxT: tx(495, 352, 'zaman →', 'f40-ts') },
+        gx0: 300, gx1: 690, gmid: 286, gamp: 40, gax: 'M300 236 V336 H690', gl: [[294, 250, 'high'], [294, 290, 'set point'], [294, 330, 'low']], gxT: tx(495, 352, 'time →', 'f40-ts') },
       d: { vb: '0 0 360 572', arch: 'M30 384 C30 326 150 326 150 384', cc: 'M90 342 V236', ica: 'M90 236 C84 220 80 204 78 182', eca: 'M90 236 C98 220 104 204 108 182',
         sin: [82, 220, 7, 12], sinT: tx(118, 222, 'karotis', 'f40-ts', 'start') + tx(118, 237, 'sinus', 'f40-ts', 'start'), archT: tx(90, 404, 'aortic arch', 'f40-ts') + tx(90, 419, '(less important)', 'f40-ts'),
         ix: 'M80 210 C44 200 34 186 40 160', ixT: tx(30, 196, 'IX', 'f40-ts f40-acc-t f40-b', 'end'), x: 'M118 338 C146 296 146 210 104 160', xT: tx(146, 280, 'X', 'f40-ts f40-acc-t f40-b', 'start'),
@@ -163,7 +163,7 @@
         inh: 'M263 124 C263 144 99 144 99 128', inhBar: 'M91 128 H107', inhT: [181, 154], eff: 'M150 124 V166 H178', bus: 'M178 166 V356', busX: 178,
         effT: tx(190, 175, 'sympathetic efferents', 'f40-ts f40-warn-t', 'start'), efx: 190, efw: 160, efy: [180, 230, 280, 330], efh: 44,
         eksi: [334, 400], eksiT: tx(316, 405, 'negative feedback', 'f40-ts', 'end'),
-        gx0: 94, gx1: 350, gmid: 508, gamp: 36, gax: 'M94 462 V552 H350', gl: [[88, 478, 'high'], [88, 512, 'set point'], [88, 546, 'low']], gxT: tx(222, 568, 'zaman →', 'f40-ts') },
+        gx0: 94, gx1: 350, gmid: 508, gamp: 36, gax: 'M94 462 V552 H350', gl: [[88, 478, 'high'], [88, 512, 'set point'], [88, 546, 'low']], gxT: tx(222, 568, 'time →', 'f40-ts') },
     };
     let mod = null, adim = 0, dar = false, oyn = false, sure = 0, acik = 1, ates = 1, symp = 1, refs = null, durT = null;
     el.innerHTML = `<div class="f40-ust">${segHtml('MAP disturbance', 'mod', [['dus', 'MAP falls'], ['yuk', 'MAP rises'], ['sifir', 'Reset']], '', 'f40-seg')}
@@ -236,9 +236,9 @@
       el.querySelector('[data-m="ates"]').style.width = (ates / 2.2) * 100 + '%';
       el.querySelector('[data-m="symp"]').style.width = (symp / 2.2) * 100 + '%';
       el.querySelector('[data-m="map"]').style.width = ((mv + 1.5) / 3) * 100 + '%';
-      el.querySelector('[data-o="ates"]').textContent = ates < 0.8 ? '↓' : ates > 1.2 ? '↑' : 'orta';
-      el.querySelector('[data-o="symp"]').textContent = symp < 0.8 ? '↓' : symp > 1.2 ? '↑' : 'orta';
-      el.querySelector('[data-o="map"]').textContent = mv < -0.15 ? '↓' : mv > 0.15 ? '↑' : 'ayar n.';
+      el.querySelector('[data-o="ates"]').textContent = ates < 0.8 ? '↓' : ates > 1.2 ? '↑' : 'mid';
+      el.querySelector('[data-o="symp"]').textContent = symp < 0.8 ? '↓' : symp > 1.2 ? '↑' : 'mid';
+      el.querySelector('[data-o="map"]').textContent = mv < -0.15 ? '↓' : mv > 0.15 ? '↑' : 'set pt.';
       if (!RM && dt > 0) { refs.ix.adim(dt, 1.6 * ates, 1.4); refs.x.adim(dt, 1.6 * ates, 1.4); refs.ef.adim(dt, 1.6 * symp, 1.4); }
     };
     const ileri = () => { if (!mod) { mod = 'dus'; adim = 1; acik = 0.12; basSec(el, 'mod', 'dus'); } else if (adim < 5) adim++; else { adim = 1; acik = 0.12; } durum(); };
@@ -286,8 +286,8 @@
         <label class="f40-rng"><span>Cursor: MAP <b data-o="m">100 mmHg</b></span><input type="range" min="40" max="200" step="1" value="100" aria-label="MAP at the cursor (mmHg)"></label>
         <div class="f40-mtr"><span>Afferent AP frequency</span><span class="f40-bar f40-bar-acc"><i data-m="f"></i></span><b data-o="f"></b></div></div>
       <div class="f40-panel f40-kart"><h4>Plasma volume</h4>
-        <div class="f40-zincir">${['MAP ↓', 'sempatik ↑', 'renin ↑', 'RAA', 'plasma volume ↑'].map((s, i) => `<span class="f40-cip${i === 0 ? ' f40-cip-crit' : i === 4 ? ' f40-cip-ok' : ''}">${s}</span>`).join('<span class="f40-ok">→</span>')}</div>
-        <div class="f40-zincir">${['MAP ↑', 'sempatik ↓', 'renin ↓', 'plasma volume ↓'].map((s, i) => `<span class="f40-cip${i === 0 ? ' f40-cip-crit' : i === 3 ? ' f40-cip-bas' : ''}">${s}</span>`).join('<span class="f40-ok">→</span>')}</div>
+        <div class="f40-zincir">${['MAP ↓', 'sympathetic ↑', 'renin ↑', 'RAA', 'plasma volume ↑'].map((s, i) => `<span class="f40-cip${i === 0 ? ' f40-cip-crit' : i === 4 ? ' f40-cip-ok' : ''}">${s}</span>`).join('<span class="f40-ok">→</span>')}</div>
+        <div class="f40-zincir">${['MAP ↑', 'sympathetic ↓', 'renin ↓', 'plasma volume ↓'].map((s, i) => `<span class="f40-cip${i === 0 ? ' f40-cip-crit' : i === 3 ? ' f40-cip-bas' : ''}">${s}</span>`).join('<span class="f40-ok">→</span>')}</div>
         <p class="f40-klinik">Pre-eclampsia: persistently high MAP → relative hypovolaemia</p></div></div>`;
     const kap = el.querySelector('.f40-cizim'), rng = el.querySelector('input[type=range]'), ikili = el.querySelector('.f40-ikili');
     const G = () => (dar ? { W: 360, X0: 50, X1: 346 } : { W: 460, X0: 56, X1: 446 });
@@ -335,7 +335,7 @@
       refs.imln.setAttribute('cx', X(imlec)); refs.imln.setAttribute('cy', Y(f));
       el.querySelector('[data-o="m"]').textContent = `${imlec} mmHg`;
       el.querySelector('[data-m="f"]').style.width = (f * 100).toFixed(1) + '%';
-      el.querySelector('[data-o="f"]').textContent = f < 0.15 ? 'low' : f > 0.85 ? 'doyum' : 'orta';
+      el.querySelector('[data-o="f"]').textContent = f < 0.15 ? 'low' : f > 0.85 ? 'doyum' : 'mid';
     };
     const sinif = () => { if (refs) refs.svg.setAttribute('class', `f40-svg${dar ? ' f40-dar' : ''} f40-egri-${dur}`); el.querySelector('.f40-lej').className = `f40-lej f40-egri-${dur}`; };
     const secDur = (v) => {
@@ -394,10 +394,10 @@
         <circle class="f40-sa" cx="124" cy="122" r="5.5"/><path class="f40-ld f40-ld-w" d="M86 101 L120 119"/>${tx(84, 100, 'SA node', 'f40-ts f40-warn-t f40-b', 'end')}
         <rect class="f40-vmc" x="214" y="8" width="138" height="44" rx="10"/>${tx(283, 35, 'vasomotor centre', 'f40-t f40-b')}
         <path class="f40-sinir f40-on" data-p="vag" d="M106 96 C150 80 180 40 212 34" marker-end="url(#${ok})"/>${tx(160, 92, 'vagus (afferent)', 'f40-ts f40-acc-t', 'start')}
-        <path class="f40-symp" data-p="sym" d="M300 54 C300 110 180 124 132 122" marker-end="url(#${okw})"/>${satir(220, 146, ['sempatik:', 'to the SA node only'], 14, 'f40-ts f40-warn-t', 'start')}
+        <path class="f40-symp" data-p="sym" d="M300 54 C300 110 180 124 132 122" marker-end="url(#${okw})"/>${satir(220, 146, ['sympathetic:', 'to the SA node only'], 14, 'f40-ts f40-warn-t', 'start')}
         <path class="f40-symp-x" d="M204 112 L186 126"/>${tx(195, 124, '✕', 'f40-ts f40-x')}
         <path class="f40-symp-x" d="M334 54 V186"/>${tx(334, 124, '✕', 'f40-ts f40-x')}
-        <rect class="f40-arteriol" x="290" y="188" width="60" height="14" rx="7"/>${tx(318, 220, 'arteriol', 'f40-ts f40-ink')}${tx(318, 234, 'unchanged', 'f40-ts')}
+        <rect class="f40-arteriol" x="290" y="188" width="60" height="14" rx="7"/>${tx(318, 220, 'arteriole', 'f40-ts f40-ink')}${tx(318, 234, 'unchanged', 'f40-ts')}
         ${mod === 'ute' ? `<ellipse class="f40-uterus" cx="100" cy="312" rx="${(34 * k).toFixed(1)}" ry="${(22 * k).toFixed(1)}"/>${tx(60, 317, 'uterus', 'f40-ts f40-crit-t f40-b', 'end')}${satir(146, 306, ['≈ 500 mL', 'uteroplacental blood'], 15, 'f40-ts f40-crit-t', 'start')}<path class="f40-gizli" data-p="dam" d="M100 292 V186"/>` : `<path class="f40-gizli" data-p="ust" d="M100 34 V118"/><path class="f40-gizli" data-p="alt" d="M100 272 V182"/>`}
       </svg>`;
     };
@@ -431,13 +431,13 @@
       const t1 = simdi();
       const X = (t) => x0 + ((t - (t1 - PEN)) / PEN) * (x1 - x0);
       if (yeni || !ekgK.firstChild) {
-        ekgK.innerHTML = `<svg class="f40-svg" viewBox="0 0 ${W} ${sol ? 112 : 84}" role="img" aria-label="Scrolling ECG strip${sol ? ' and respiratory trace' : ''}"><g class="f40-golge"></g><path class="f40-solc" d=""/><path class="f40-ekgc" d=""/>${sol ? tx(x0, 12, 'solunum', 'f40-ts', 'start') : ''}${tx(x0, sol ? 106 : 78, 'EKG', 'f40-ts', 'start')}<text class="f40-ts f40-warn-t f40-rr" x="${x1}" y="${sol ? 106 : 78}" text-anchor="end"></text></svg>`;
+        ekgK.innerHTML = `<svg class="f40-svg" viewBox="0 0 ${W} ${sol ? 112 : 84}" role="img" aria-label="Scrolling ECG strip${sol ? ' and respiratory trace' : ''}"><g class="f40-golge"></g><path class="f40-solc" d=""/><path class="f40-ekgc" d=""/>${sol ? tx(x0, 12, 'respiration', 'f40-ts', 'start') : ''}${tx(x0, sol ? 106 : 78, 'ECG', 'f40-ts', 'start')}<text class="f40-ts f40-warn-t f40-rr" x="${x1}" y="${sol ? 106 : 78}" text-anchor="end"></text></svg>`;
       }
       const svg = ekgK.querySelector('svg'), base = sol ? 84 : 56;
       if (sol) {
         let sh = '', p = [];
         for (let t = Math.floor((t1 - PEN) / 4) * 4; t < t1; t += 4) { const a = Math.max(x0, X(t)), b = Math.min(x1, X(t + 1.6)); if (b > a) sh += `<rect class="f40-ins" x="${a.toFixed(1)}" y="16" width="${(b - a).toFixed(1)}" height="40"/>`; }
-        if (!dar) { const tm = Math.floor((t1 - 1) / 4) * 4; const xi = X(tm + 0.8), xe = X(tm + 2.8); if (xi > x0 + 60 && xi < x1 - 50) sh += tx(xi, 52, 'insp.', 'f40-ts f40-bas-t'); if (xe > x0 + 60 && xe < x1 - 50) sh += tx(xe, 52, 'eksp.', 'f40-ts'); }
+        if (!dar) { const tm = Math.floor((t1 - 1) / 4) * 4; const xi = X(tm + 0.8), xe = X(tm + 2.8); if (xi > x0 + 60 && xi < x1 - 50) sh += tx(xi, 52, 'insp.', 'f40-ts f40-bas-t'); if (xe > x0 + 60 && xe < x1 - 50) sh += tx(xe, 52, 'exp.', 'f40-ts'); }
         svg.querySelector('.f40-golge').innerHTML = sh;
         for (let i = 0; i <= 120; i++) { const t = t1 - PEN + (i / 120) * PEN; p.push(`${X(t).toFixed(1)} ${(48 - 28 * vol(t)).toFixed(1)}`); }
         svg.querySelector('.f40-solc').setAttribute('d', 'M' + p.join(' L'));
@@ -449,13 +449,13 @@
       d += ` L${x1} ${base}`;
       svg.querySelector('.f40-ekgc').setAttribute('d', d);
       const rr = at.length > 1 ? at[at.length - 1] - at[at.length - 2] : 0;
-      svg.querySelector('.f40-rr').textContent = rr ? `RR ${rr < 0.8 ? 'short' : rr > 0.9 ? 'uzun' : 'orta'}` : '';
+      svg.querySelector('.f40-rr').textContent = rr ? `RR ${rr < 0.8 ? 'short' : rr > 0.9 ? 'long' : 'mid'}` : '';
     };
     const panel = (h) => {
       el.querySelector('[data-m="cvp"]').style.width = (h.cvp * 100).toFixed(1) + '%';
       el.querySelector('[data-m="hr"]').style.width = (((h.hr - 40) / 60) * 100).toFixed(1) + '%';
       let yon;
-      if (mod === 'sol') { const art = hal(T + 0.05).hr - h.hr; yon = RM ? 'insp. ↑ · eksp. ↓' : art > 0.02 ? '↑' : art < -0.02 ? '↓' : '–'; }
+      if (mod === 'sol') { const art = hal(T + 0.05).hr - h.hr; yon = RM ? 'insp. ↑ · exp. ↓' : art > 0.02 ? '↑' : art < -0.02 ? '↓' : '–'; }
       else yon = h.str > 0.1 ? '↑' : '–';
       el.querySelector('[data-o="hr"]').textContent = yon;
       el.querySelector('[data-o="cvp"]').textContent = mod === 'sol' ? (RM ? 'insp. ↑' : (h.ins ? '↑' : '↓')) : h.cvp > 0.4 ? '↑' : '–';
@@ -521,7 +521,7 @@
       <div class="f40-ikili"><div class="f40-sahne f40-cizim"></div>
       <div class="f40-yan f40-kart">${mtr('map', 'MAP', 'crit')}${mtr('hr', 'HR', 'warn')}
         <div class="f40-solk"><span>Respiration</span><svg class="f40-svg" viewBox="0 0 200 40" role="img" aria-label="Respiratory trace"><path class="f40-solc" d=""/></svg></div>
-        <div class="f40-uclu">${['hipertansiyon', 'bradikardi', 'irregular breathing'].map((s) => `<span class="f40-cip">${s}</span>`).join('')}</div></div></div>`;
+        <div class="f40-uclu">${['hypertension', 'bradycardia', 'irregular breathing'].map((s) => `<span class="f40-cip">${s}</span>`).join('')}</div></div></div>`;
     const kap = el.querySelector('.f40-cizim'), no = el.querySelector('.f40-adimno'), ikili = el.querySelector('.f40-ikili'), solc = el.querySelector('.f40-solk .f40-solc');
     const ciz = () => {
       const ok = yeniId('ok'), okw = yeniId('okw'), okb = yeniId('okb');
@@ -531,7 +531,7 @@
         <text class="f40-ts f40-b f40-bs-t" x="180" y="15" text-anchor="middle">brainstem</text>
         <rect class="f40-bs" x="58" y="20" width="244" height="84" rx="12"/>
         <rect class="f40-mrk" data-g="solm" x="64" y="26" width="120" height="56" rx="9"/>${satir(124, 43, ['respiratory centre', '(medulla, pons)'], 16, 'f40-ts f40-ink')}
-        <rect class="f40-mrk" data-g="vmc" x="198" y="26" width="98" height="56" rx="9"/>${satir(247, 50, ['vazomotor', 'merkez'], 16, 'f40-ts f40-ink f40-b')}
+        <rect class="f40-mrk" data-g="vmc" x="198" y="26" width="98" height="56" rx="9"/>${satir(247, 50, ['vasomotor', 'centre'], 16, 'f40-ts f40-ink f40-b')}
         <path class="f40-bag" data-g="bag" d="M185 54 H197" marker-start="url(#${ok})" marker-end="url(#${ok})"/>${tx(190, 98, 'neural connection', 'f40-ts')}
         <path class="f40-art" d="M40 320 C40 266 150 266 150 320"/><path class="f40-art f40-art-ince" d="M74 284 V200"/><path class="f40-art f40-art-ince" d="M74 200 C68 186 62 172 60 152"/><path class="f40-art f40-art-ince" d="M74 200 C80 186 86 172 90 152"/>
         <ellipse class="f40-sinus" data-g="sin" cx="66" cy="184" rx="6" ry="10"/><circle class="f40-cis" data-g="kc" cx="76" cy="200" r="6"/><circle class="f40-cis" data-g="ac" cx="112" cy="282" r="6"/>
@@ -547,7 +547,7 @@
         <path class="f40-symp" data-p="sa" d="M276 84 C268 180 292 238 304 262" marker-end="url(#${okw})"/>
         <path class="f40-vagal" data-p="vg" d="M296 76 C340 96 352 140 342 166" marker-end="url(#${okb})"/>
         <path class="f40-kalp" d="M330 176 C330 168 318 164 314 172 C310 164 298 168 298 176 C298 188 314 196 314 202 C314 196 330 188 330 176 Z" transform="translate(-0 0)"/>${tx(314, 222, 'kalp', 'f40-ts f40-ink')}
-        <rect class="f40-arteriol" data-g="art" x="282" y="266" width="70" height="14" rx="7"/>${tx(317, 298, 'arteriol', 'f40-ts f40-ink')}
+        <rect class="f40-arteriol" data-g="art" x="282" y="266" width="70" height="14" rx="7"/>${tx(317, 298, 'arteriole', 'f40-ts f40-ink')}
       </svg>`;
       const svg = kap.querySelector('svg'), q = (s) => svg.querySelector(s);
       const P = {}; ['kc', 'ac', 'bs', 'ba', 'sk', 'sa', 'vg'].forEach((k) => { P[k] = q(`[data-p="${k}"]`); });
@@ -642,7 +642,7 @@
     const fed = (t) => (t < 10 ? 1 : t < 40 ? 1 - 0.7 * ease((t - 10) / 30) : 0.3);
     const sym = (t) => clamp((t - 10) / 20, 0, 1);
     const ORG = [['Brain', 0], ['Heart', 0], ['Kidney', 0], ['Skin', 1], ['Gut', 1], ['Skeletal muscle', 1]];
-    const ZIN = ['anaerobic metabolism', 'lactic acid', 'arterial pH ↓', 'carotid bodies', 'takipne'];
+    const ZIN = ['anaerobic metabolism', 'lactic acid', 'arterial pH ↓', 'carotid bodies', 'tachypnoea'];
     let t = RM ? 100 : 0, oyn = false, ph = 0, capI = -1;
     el.innerHTML = `<div class="f40-ust"><label class="f40-rng f40-rng-gen"><span>After haemorrhage <b data-o="t">before</b></span><input type="range" min="0" max="100" step="1" value="${t}" aria-label="Time since haemorrhage (representative)"><span class="f40-olcek"><i>before</i><i>seconds</i><i>minutes</i></span></label>
       ${RM ? '' : '<button type="button" class="btn ghost f40-btn" data-a="oyn" aria-pressed="false">Play</button>'}</div>
@@ -650,21 +650,21 @@
       <div class="f40-ikili"><div class="f40-sahne"><svg class="f40-svg f40-buyuk" viewBox="0 0 360 262" role="img" aria-label="Blood flow to six organs as a percentage of resting flow (representative)">
           ${tx(8, 18, 'autoregulation · preserved', 'f40-ts f40-b f40-ok-t', 'start')}${tx(8, 142, 'falls markedly', 'f40-ts f40-b f40-clin-t', 'start')}
           ${ORG.map(([a, g], i) => { const y = g ? 152 + (i - 3) * 30 : 28 + i * 30; return `${tx(8, y + 14, a, 'f40-t', 'start')}<rect class="f40-cubuk-z" x="104" y="${y}" width="240" height="18" rx="5"/><rect class="f40-cubuk ${g ? 'f40-cubuk-f' : 'f40-cubuk-k'}" data-o="${i}" x="104" y="${y}" width="200" height="18" rx="5"/>`; }).join('')}
-          <line class="f40-dinl" x1="304" x2="304" y1="24" y2="236"/>${tx(304, 254, 'dinlenme', 'f40-ts')}
+          <line class="f40-dinl" x1="304" x2="304" y1="24" y2="236"/>${tx(304, 254, 'rest', 'f40-ts')}
         </svg></div>
         <div class="f40-yan"><svg class="f40-svg f40-buyuk" viewBox="0 0 300 176" role="img" aria-label="Capacitance vein and heart">
           ${tx(150, 18, 'capacitance veins', 'f40-t f40-b f40-bas-t')}
           <path class="f40-venk" d="M24 48 H262"/><path class="f40-venok" d="M262 30 L292 48 L262 66 Z"/>
           <text class="f40-ts f40-bas-t" data-o="vn" x="150" y="88" text-anchor="middle">compliance ↓ → venous return preserved</text>
           <path class="f40-kalp" d="M62 128 C62 118 48 112 42 122 C36 112 22 118 22 128 C22 142 42 152 42 160 C42 152 62 142 62 128 Z"/>
-          <g data-o="kl">${tx(80, 134, 'HR ↑ (proportional to loss)', 'f40-ts f40-warn-t', 'start')}${tx(80, 152, 'kontraktilite ↑', 'f40-ts f40-warn-t', 'start')}</g>
+          <g data-o="kl">${tx(80, 134, 'HR ↑ (proportional to loss)', 'f40-ts f40-warn-t', 'start')}${tx(80, 152, 'contractility ↑', 'f40-ts f40-warn-t', 'start')}</g>
         </svg></div></div>
       <div class="f40-zincir f40-zin">${ZIN.map((s, i) => `<span class="f40-cip" data-z="${i}">${s}</span>`).join('<span class="f40-ok">→</span>')}</div>`;
     const rng = el.querySelector('input[type=range]'), ven = el.querySelector('.f40-venk'), kalp = el.querySelector('.f40-kalp');
     const ciz = () => {
       const k = kor(t), f = fed(t), s = sym(t);
       el.querySelectorAll('.f40-cubuk').forEach((r) => { const i = +r.dataset.o; r.setAttribute('width', (200 * (ORG[i][1] ? f : k)).toFixed(1)); });
-      el.querySelector('[data-o="t"]').textContent = t < 10 ? 'before' : t < 30 ? 'saniyeler' : 'dakikalar';
+      el.querySelector('[data-o="t"]').textContent = t < 10 ? 'before' : t < 30 ? 'saniyeler' : 'minutes';
       el.querySelector('[data-o="sym"]').classList.toggle('on', t > 10);
       el.querySelectorAll('.f40-algi .f40-cip').forEach((c) => c.classList.toggle('acik', t > 10));
       ven.style.strokeWidth = (30 - 14 * s).toFixed(1);
@@ -694,13 +694,13 @@
      7 · f40_onarim — kanamadan sonra onarım zaman çizelgesi (K1 s. 172–173)
      ===================================================================== */
   VIZ.f40_onarim = (el) => {
-    const DUR = [['0', '30 dk', 0.5], ['1', 'saatler', 6], ['2', '2 days', 48], ['3', '4–6 days', 120], ['4', '8 hafta', 1344]];
+    const DUR = [['0', '30 dk', 0.5], ['1', 'hours', 6], ['2', '2 days', 48], ['3', '4–6 days', 120], ['4', '8 weeks', 1344]];
     const KART = [
       ['First 30 minutes', ['<b>Transcapillary refill:</b> arteriolar vasoconstriction → capillary hydrostatic pressure ↓ → interstitial fluid returns to the capillaries (≈ 500 mL / 30 min)', '<b>Glucose ↑</b> (sympathetically stimulated glycogenolysis and gluconeogenesis in the liver) → plasma osmotic pressure ↑ → water from the extracellular space; a volume equal to or greater than the refill'], 'starling'],
       ['Minutes–hours · kidney', ['RBF ↓ → GFR ↓ → urine output ↓', 'RAA ↑ (sympathetic ↑, RBF ↓, Na⁺ to macula densa ↓) → Na⁺ and water reabsorption, mainly DCT', 'Atrial and ventricular stretch ↓ → ANP, BNP ↓ → Na⁺ and water excretion ↓', 'ADH: vasopressor (potentiates the effect of noradrenaline), water reabsorption in the collecting duct, thirst', 'Cortisol ↑: small mineralocorticoid effect (DCT, collecting duct), gluconeogenesis'], 'bobrek'],
       ['2 days', ['Plasma volume normal: oral water intake + renal electrolyte reabsorption', 'Only water and electrolytes returned → haematocrit and plasma protein low']],
       ['4–6 days', ['Liver synthesises albumin quickly → plasma albumin normal']],
-      ['8 hafta', ['Haemoglobin normal (if iron is adequate)']],
+      ['8 weeks', ['Haemoglobin normal (if iron is adequate)']],
     ];
     const CAP = [
       '<b>First 30 minutes.</b> Transcapillary refill draws ≈ 500 mL of interstitial fluid into the vessels; the water drawn by glucose is equal to or greater than this. Move along the timeline. [[K1 s. 172]]',
@@ -738,7 +738,7 @@
     };
     const ciz = () => {
       const g = G();
-      const tik = [[0, '0', 0], [0.5, '30 dk', 0], [6, '6 sa', 0], [48, '2 days', 0], [120, '5 days', 1], [1344, '8 hafta', 0]];
+      const tik = [[0, '0', 0], [0.5, '30 dk', 0], [6, '6 sa', 0], [48, '2 days', 0], [120, '5 days', 1], [1344, '8 weeks', 0]];
       kap.innerHTML = `<svg class="f40-svg${dar ? ' f40-dar' : ''}" viewBox="0 0 ${g.W} 272" role="img" aria-label="Logarithmic timeline of plasma volume, haematocrit, albumin and haemoglobin after haemorrhage">
         <defs><clipPath id="${clipId}"><rect class="f40-cliprect" x="0" y="0" width="0" height="272"/></clipPath></defs>
         <path class="f40-eksen" d="M${g.X0} ${Yb + 8} H${g.X1}"/>
@@ -746,7 +746,7 @@
         ${tx(g.X1, Y(1) - 7, 'Hb: if iron is adequate', 'f40-ts f40-acc-t', 'end')}
         <line class="f40-kanama" x1="${g.Xb}" x2="${g.Xb}" y1="${Yt}" y2="${Yb + 8}"/>
         ${tik.map(([h, s, r]) => `<line class="f40-tik" x1="${X(h)}" x2="${X(h)}" y1="${Yb + 8}" y2="${Yb + 13}"/>${tx(X(h), Yb + 27 + r * 15, s, 'f40-ts', h === 1344 ? 'end' : 'middle')}`).join('')}
-        ${tx(g.Xb, Yb + 42, 'kanama', 'f40-ts f40-crit-t', 'start')}
+        ${tx(g.Xb, Yb + 42, 'haemorrhage', 'f40-ts f40-crit-t', 'start')}
         ${tx(g.X0, 16, '% of normal (relative) · time logarithmic →', 'f40-ts', 'start')}
         <g class="f40-soluk-e">${EG.map(([k, , p, d]) => `<path class="f40-e f40-e-${k}" d="${yol(p, d)}"/>`).join('')}</g>
         <g clip-path="url(#${clipId})">${EG.map(([k, , p, d]) => `<path class="f40-e f40-e-${k}" d="${yol(p, d)}"/>`).join('')}</g>
@@ -758,9 +758,9 @@
     };
     const yerles = () => { if (!refs) return; refs.cr.setAttribute('width', cx.toFixed(1)); refs.iml.setAttribute('x1', cx.toFixed(1)); refs.iml.setAttribute('x2', cx.toFixed(1)); };
     const sekil = (k) => k === 'starling'
-      ? `<svg class="f40-svg f40-mini" viewBox="0 0 240 70" role="img" aria-label="Fluid returning to the capillary across its wall"><rect class="f40-kap" x="10" y="24" width="220" height="22" rx="11"/>${tx(120, 39, 'kapiller', 'f40-ts f40-crit-t')}${[40, 90, 150, 200].map((x) => `<path class="f40-icok" d="M${x} 4 V20 M${x - 4} 15 L${x} 20 L${x + 4} 15 M${x} 66 V50 M${x - 4} 55 L${x} 50 L${x + 4} 55"/>`).join('')}${tx(232, 12, 'interstisyum', 'f40-ts f40-bas-t', 'end')}</svg>`
+      ? `<svg class="f40-svg f40-mini" viewBox="0 0 240 70" role="img" aria-label="Fluid returning to the capillary across its wall"><rect class="f40-kap" x="10" y="24" width="220" height="22" rx="11"/>${tx(120, 39, 'capillary', 'f40-ts f40-crit-t')}${[40, 90, 150, 200].map((x) => `<path class="f40-icok" d="M${x} 4 V20 M${x - 4} 15 L${x} 20 L${x + 4} 15 M${x} 66 V50 M${x - 4} 55 L${x} 50 L${x + 4} 55"/>`).join('')}${tx(232, 12, 'interstitium', 'f40-ts f40-bas-t', 'end')}</svg>`
       : k === 'bobrek'
-        ? `<svg class="f40-svg f40-mini" viewBox="0 0 240 70" role="img" aria-label="Kidney: Na⁺ and water retained"><path class="f40-bobrek" d="M50 8 C20 8 12 34 16 46 C20 62 44 66 56 58 C64 52 58 42 64 36 C70 30 74 20 66 12 C62 9 56 8 50 8 Z"/>${tx(96, 30, 'Na⁺ and water retained', 'f40-ts f40-ok-t', 'start')}${tx(96, 50, 'idrar ↓', 'f40-ts f40-crit-t', 'start')}</svg>`
+        ? `<svg class="f40-svg f40-mini" viewBox="0 0 240 70" role="img" aria-label="Kidney: Na⁺ and water retained"><path class="f40-bobrek" d="M50 8 C20 8 12 34 16 46 C20 62 44 66 56 58 C64 52 58 42 64 36 C70 30 74 20 66 12 C62 9 56 8 50 8 Z"/>${tx(96, 30, 'Na⁺ and water retained', 'f40-ts f40-ok-t', 'start')}${tx(96, 50, 'urine ↓', 'f40-ts f40-crit-t', 'start')}</svg>`
         : '';
     const goster = () => {
       const [b, m, s] = KART[sec];
@@ -819,7 +819,7 @@
       const bant = [[0, 15, 'Class 1', 'ok'], [15, 30, 'Class 2', 'ok'], [30, 40, 'Class 3', 'crit'], [40, 50, 'Class 4', 'crit']];
       kap.innerHTML = `<svg class="f40-svg${dar ? ' f40-dar' : ''}" viewBox="0 0 ${g.W} 270" role="img" aria-label="HR and SBP against blood loss (schematic), with shock class bands">
         ${bant.map(([a, b, s, c], i) => `<rect class="f40-bnt f40-bnt-${c}${i % 2 ? ' f40-bnt-2' : ''}" x="${X(a)}" y="${Yt - 8}" width="${X(b) - X(a)}" height="${Y0 - Yt + 8}"/>${tx((X(a) + X(b)) / 2, Y0 - 8, s, 'f40-ts f40-b f40-ink')}`).join('')}
-        ${tx((X(0) + X(30)) / 2, Yt - 16, 'kompanse', 'f40-ts f40-b f40-ok-t')}${tx((X(30) + X(50)) / 2, Yt - 16, 'dekompanse', 'f40-ts f40-b f40-crit-t')}
+        ${tx((X(0) + X(30)) / 2, Yt - 16, 'compensated', 'f40-ts f40-b f40-ok-t')}${tx((X(30) + X(50)) / 2, Yt - 16, 'decompensated', 'f40-ts f40-b f40-crit-t')}
         <path class="f40-eksen" d="M${g.X0} ${Yt - 8} V${Y0} H${g.X1}"/>
         ${[0, 15, 30, 40, 50].map((q) => `<line class="f40-tik" x1="${X(q)}" x2="${X(q)}" y1="${Y0}" y2="${Y0 + 5}"/>${tx(X(q), Y0 + 19, q, 'f40-ts')}`).join('')}
         ${tx((g.X0 + g.X1) / 2, Y0 + 38, 'Blood loss (%)', 'f40-ts f40-b')}
@@ -828,7 +828,7 @@
         ${tx(X(14), Y(0.75) - 8, 'SBP normal', 'f40-ts f40-crit-t')}${tx(X(37), Y(sbpF(37)) + 20, 'low', 'f40-ts f40-crit-t')}${tx(X(43), Y(sbpF(43)) + 24, 'very low', 'f40-ts f40-crit-t', 'end')}
         <path class="f40-hr" d=""/>${tx(X(2), Y(hrF(2)) - 10, 'HR', 'f40-ts f40-b f40-warn-t', 'start')}
         <g class="f40-hrn"></g>
-        <g class="f40-parT">${dar ? '' : satir(g.X1 + 4, Y(0.62), ['tachycardia', 'falls', '(paradoks)'], 14, 'f40-ts f40-warn-t', 'start')}</g>
+        <g class="f40-parT">${dar ? '' : satir(g.X1 + 4, Y(0.62), ['tachycardia', 'falls', '(paradox)'], 14, 'f40-ts f40-warn-t', 'start')}</g>
         <line class="f40-iml" y1="${Yt - 8}" y2="${Y0}"/><circle class="f40-imln f40-imln-w" r="5"/><circle class="f40-imln f40-imln-c" r="5"/>
       </svg>`;
       const svg = kap.querySelector('svg');
@@ -847,7 +847,7 @@
       const s = sinifi(p), d = TAB[s - 1], komp = s <= 2;
       el.querySelector('[data-o="p"]').textContent = `%${p} · ≈ ${p * 50} mL`;
       el.querySelector('[data-o="roz"]').className = `f40-rozet-b ${komp ? 'ok' : 'crit'}`;
-      el.querySelector('[data-o="roz"]').textContent = `Class ${s} · ${komp ? 'kompanse' : 'dekompanse'}`;
+      el.querySelector('[data-o="roz"]').textContent = `Class ${s} · ${komp ? 'compensated' : 'decompensated'}`;
       el.querySelector('[data-o="dl"]').innerHTML = [['HR', d.HR], ['SBP', d.SBP], ['DBP', d.DBP], ['Respiratory rate', d.RR], ['Urine output', d.U], ['Mental status', d.B]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
       if (refs) {
         refs.iml.setAttribute('x1', X(p)); refs.iml.setAttribute('x2', X(p));

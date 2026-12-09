@@ -21,8 +21,8 @@
     }).join('');
   }
 
-  const alkiller = ['metil', 'etil', 'propil', 'butyl', 'pentil', 'heksil',
-    'heptil', 'oktil', 'nonil', 'desil', 'undesil', 'duodesil'];
+  const alkiller = ['methyl', 'ethyl', 'propyl', 'butyl', 'pentyl', 'hexyl',
+    'heptyl', 'octyl', 'nonyl', 'decyl', 'undecyl', 'dodecyl'];
   const alt = sayi => String(sayi).replace(/\d/g, n => '₀₁₂₃₄₅₆₇₈₉'[n]);
   VIZ.a08b_zincir = el => SEKIL.sahne(el, {
     baslik: 'Alkyl chain attachment site and carbon skeleton', vb: [620, 196], vbDar: [360, 196],
@@ -65,16 +65,16 @@
       const formul = karbon === 1 ? 'R–CH₃' : karbon === 2 ? 'R–CH₂–CH₃'
         : 'R–(CH₂)' + alt(karbon - 1) + '–CH₃';
       return svg + grup(S, ...izd(bas, 95), 'R', 'muted')
-        + S.t(S.w / 2, 24, alkiller[karbon - 1] + ' · ' + karbon + ' karbon', ortada)
+        + S.t(S.w / 2, 24, alkiller[karbon - 1] + ' · ' + karbon + ' carbon', ortada)
         + grup(S, S.w / 2, 152, formul, 'basic');
     },
-    metin: ({ karbon }) => 'Selected group and carbon count: ' + alkiller[karbon - 1] + ' grubu ' + karbon
+    metin: ({ karbon }) => 'Selected group and carbon count: ' + alkiller[karbon - 1] + ' group ' + karbon
       + '. [[K3 s. 96]] As the chain lengthens, water solubility falls and lipid solubility rises. [[K3 s. 96]]',
   });
 
   const baglar = {
     'Ester': 'In the ester bond of remifentanil, the oxygen is adjacent to a carbonyl. [[K3 s. 97]]',
-    Eter: 'In an ether, the oxygen joins two carbon-based groups. [[K3 s. 97]]',
+    Ether: 'In an ether, the oxygen joins two carbon-based groups. [[K3 s. 97]]',
     'Amide': 'In a simple amide, the nitrogen is bonded directly to the carbonyl carbon. [[K3 s. 96]]',
     'Amine': 'In a primary amine, the nitrogen carries two hydrogens and one R group. [[K3 s. 96]]',
   };
@@ -107,10 +107,10 @@
   });
 
   const halkalar = {
-    İmidazol: { gruplar: ['NH','CH','N','CH','CH'], cift: [1,3], metin: 'Etomidate, enoximone and phentolamine contain an imidazole ring. [[K3 s. 98]]' },
-    Piperazin: { gruplar: ['NH','CH₂','CH₂','NH','CH₂','CH₂'], cift: [], metin: 'The two nitrogen atoms in piperazine occupy opposite positions, 1 and 4. [[K3 s. 100]]' },
-    Piperidin: { gruplar: ['NH','CH₂','CH₂','CH₂','CH₂','CH₂'], cift: [], metin: 'Fentanyl, alfentanil, remifentanil, bupivacaine and ropivacaine contain a piperidine ring. [[K3 s. 100]]' },
-    Pirazol: { gruplar: ['NH','N','CH','CH','CH'], cift: [1,3], metin: 'In the pyrazole core of celecoxib, the two nitrogens are adjacent. [[K3 s. 101]]' },
+    'Imidazole': { gruplar: ['NH','CH','N','CH','CH'], cift: [1,3], metin: 'Etomidate, enoximone and phentolamine contain an imidazole ring. [[K3 s. 98]]' },
+    Piperazine: { gruplar: ['NH','CH₂','CH₂','NH','CH₂','CH₂'], cift: [], metin: 'The two nitrogen atoms in piperazine occupy opposite positions, 1 and 4. [[K3 s. 100]]' },
+    Piperidine: { gruplar: ['NH','CH₂','CH₂','CH₂','CH₂','CH₂'], cift: [], metin: 'Fentanyl, alfentanil, remifentanil, bupivacaine and ropivacaine contain a piperidine ring. [[K3 s. 100]]' },
+    Pyrazole: { gruplar: ['NH','N','CH','CH','CH'], cift: [1,3], metin: 'In the pyrazole core of celecoxib, the two nitrogens are adjacent. [[K3 s. 101]]' },
   };
   VIZ.a08b_halka = el => SEKIL.sahne(el, {
     baslik: 'Bond structure of heterocyclic rings', vb: [620, 222], vbDar: [360, 222],
@@ -130,7 +130,7 @@
   const metil = {
     'Noradrenaline': ['Adrenaline', 'In the adrenal medulla, adrenaline is formed by adding a methyl group to noradrenaline. [[K3 s. 99]]'],
     'Diazepam': ['Nordiazepam', 'In the liver, diazepam loses a methyl group and becomes nordiazepam. [[K3 s. 99]]'],
-    Ketamin: ['Norketamine', 'Demethylation of ketamine produces norketamine. [[K3 s. 99]]'],
+    Ketamine: ['Norketamine', 'Demethylation of ketamine produces norketamine. [[K3 s. 99]]'],
   };
   VIZ.a08b_metil = el => SEKIL.sahne(el, {
     baslik: 'Addition and removal of a methyl group at nitrogen', vb: [620, 206], vbDar: [360, 350],

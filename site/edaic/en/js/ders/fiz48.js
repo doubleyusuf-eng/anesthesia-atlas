@@ -131,7 +131,7 @@
       el.querySelector('[data-s="2"]').innerHTML = `<span>CBF = CPP ÷ CVR</span> = ${cpp} ÷ ${fmt(k, 1)} ≈ <b class="${cc}">${cbf}</b> mL/100 g/min`;
       if (son === 'cvr' && cvr !== 'n') {
         const d = cvr === 'd';
-        capYaz(el, `<b>CVR ${d ? 'low' : 'high'}.</b> At the same CPP, when resistance ${d ? 'falls' : 'rises'}, flow ${d ? 'artar' : 'falls'}: CPP = CBF × CVR. [[K1 s. 202]]`);
+        capYaz(el, `<b>CVR ${d ? 'low' : 'high'}.</b> At the same CPP, when resistance ${d ? 'falls' : 'rises'}, flow ${d ? 'increases' : 'falls'}: CPP = CBF × CVR. [[K1 s. 202]]`);
       } else if (icp >= 25) {
         capYaz(el, `<b>ICP ${icp} mmHg.</b> As ICP rises, CPP falls at the same MAP: CPP = MAP − ICP. [[K1 s. 202]]`);
       } else {
@@ -355,7 +355,7 @@
      ===================================================================== */
   VIZ.f48_esles = (el) => {
     const GL = { n: ['Normal', 100], se: ['Status epilepticus', 160], at: ['Fever', 125], ga: ['General anaesthesia', 60], hi: ['Hypothermia', 65] };
-    const MET = ['CO₂', 'H⁺', 'K⁺', 'adenozin'];
+    const MET = ['CO₂', 'H⁺', 'K⁺', 'adenosine'];
     let yer = 'd', gl = 'n', oran = 100, oranT = 100, rozet = 0, zam = [];
     el.innerHTML = `<div class="f48-kont"><div><span class="f48-lbl">Local</span>${segHtml('Local', 'yr', [['d', 'Rest'], ['e', 'Region active']], yer)}</div>
         <div><span class="f48-lbl">Global</span>${segHtml('Global', 'gl', Object.keys(GL).map((k) => [k, GL[k][0]]), gl)}</div></div>
@@ -479,7 +479,7 @@
         <line class="f48-kesik" x1="${P.X(3.5)}" x2="${P.X(3.5)}" y1="${P.y0}" y2="${P.y1}"/><line class="f48-kesik" x1="${P.X(8)}" x2="${P.X(8)}" y1="${P.y0}" y2="${P.y1}"/>
         <line class="f48-kesik" x1="${P.x0}" x2="${P.x1}" y1="${P.Y(50)}" y2="${P.Y(50)}"/>${tx(P.x1, P.Y(50) - 5, 'normal CBF', 'f48-ts', 'end')}
         <path class="${k ? 'f48-soluk' : 'f48-egri'}" d="${yolD(P, (x) => co2F(x, 0), 0, 15)}"/>
-        ${k ? `<path class="f48-egri-k" d="${yolD(P, (x) => co2F(x, 2), 0, 15)}"/>${tx(P.X(10.6), P.Y(72), 'Chronic', 'f48-ts f48-c-warnt', 'start')}${tx(P.X(10.6), P.Y(72) + 13, 'hiperkapni', 'f48-ts f48-c-warnt', 'start')}` : ''}
+        ${k ? `<path class="f48-egri-k" d="${yolD(P, (x) => co2F(x, 2), 0, 15)}"/>${tx(P.X(10.6), P.Y(72), 'Chronic', 'f48-ts f48-c-warnt', 'start')}${tx(P.X(10.6), P.Y(72) + 13, 'hypercapnia', 'f48-ts f48-c-warnt', 'start')}` : ''}
         ${tx(P.X(5.75), P.Y(80), 'linear:', 'f48-ts f48-c-vt', 'end')}${tx(P.X(5.75), P.Y(80) + 13, '3,5–8 kPa', 'f48-ts f48-c-vt', 'end')}
         ${tx(P.X(11.5), P.Y(90) - 7, 'maximally dilated', 'f48-ts', 'middle')}${tx(P.X(1.75), P.Y(25) - 7, 'maximally constricted', 'f48-ts', 'middle')}
         ${imlec}</svg>`;
@@ -488,7 +488,7 @@
       ${eksen(P2, [0, 5, 8, 10, 15, 20], [0, 25, 50, 75, 100], 'PaO₂ (kPa)', 'CBF (mL/100 g/min)')}
       <line class="f48-kesik" x1="${P2.X(8)}" x2="${P2.X(8)}" y1="${P2.y0}" y2="${P2.y1}"/>
       <path class="f48-egri" d="${yolD(P2, o2F, 0, 20)}"/>
-      ${tx(P2.X(8) + 6, P2.Y(92), 'PaO₂ &lt; 8 kPa:', 'f48-ts f48-c-warnt', 'start')}${tx(P2.X(8) + 6, P2.Y(92) + 13, 'vazodilatasyon', 'f48-ts f48-c-warnt', 'start')}
+      ${tx(P2.X(8) + 6, P2.Y(92), 'PaO₂ &lt; 8 kPa:', 'f48-ts f48-c-warnt', 'start')}${tx(P2.X(8) + 6, P2.Y(92) + 13, 'vasodilation', 'f48-ts f48-c-warnt', 'start')}
       ${imlec}</svg>`;
     kA.innerHTML = `<svg class="f48-svg f48-gaz-asvg" viewBox="0 0 360 74" role="img" aria-label="Arteriole: diameter according to total CBF"><ellipse class="f48-hring" cx="110" cy="34" rx="104" ry="30"/></svg>`;
     const asv = kA.querySelector('svg');
@@ -552,7 +552,7 @@
     const kT = el.querySelector('.f48-hct-tup'), kG = el.querySelector('.f48-hct-gr');
     kT.innerHTML = `<svg class="f48-svg" viewBox="0 0 300 120" role="img" aria-label="Red cells in a vessel; their number changes with haematocrit, their speed with CBF">
       <rect class="f48-tup" x="8" y="12" width="284" height="56" rx="10"/><g data-e="rbc"></g>
-      ${tx(8, 96, 'viskozite', 'f48-ts')}<rect class="f48-o2-z" x="88" y="86" width="204" height="12" rx="5"/><rect class="f48-visk" data-e="vb" x="88" y="86" height="12" rx="5"/>
+      ${tx(8, 96, 'viscosity', 'f48-ts')}<rect class="f48-o2-z" x="88" y="86" width="204" height="12" rx="5"/><rect class="f48-visk" data-e="vb" x="88" y="86" height="12" rx="5"/>
     </svg>`;
     const rg = kT.querySelector('[data-e=rbc]'), vb = kT.querySelector('[data-e=vb]');
     const RBC = [];
@@ -610,12 +610,12 @@
       if (il === 'vol') {
         const s = vt === 's', ust = mac > 1;
         const h = 22 + 12 * Math.min(1, mac / (s ? 2.2 : 1.6));
-        return { cmr: [-1, ust ? 'falls (maximal reduction)' : 'falls'], ton: [h, 'vazodilatasyon'], net: ust ? [1, 'artar', 'warn'] : [0, 'unchanged', 'ok'] };
+        return { cmr: [-1, ust ? 'falls (maximal reduction)' : 'falls'], ton: [h, 'vasodilation'], net: ust ? [1, 'increases', 'warn'] : [0, 'unchanged', 'ok'] };
       }
       return {
         pro: { cmr: [-1, 'falls'], ton: [22, '—'], net: [-1, 'falls', 'v'] }, tiy: { cmr: [-1, 'falls'], ton: [22, '—'], net: [-1, 'falls', 'v'] },
-        eto: { cmr: [-1, 'falls'], ton: [22, '—'], net: [-1, 'falls', 'v'] }, ket: { cmr: [1, 'artar'], ton: [22, '—'], net: [1, 'artabilir', 'warn'] },
-        n2o: { cmr: [1, 'artar'], ton: [34, 'potent vasodilatation'], net: [2, 'increases markedly', 'crit'] }, opi: { cmr: [0, 'no significant effect'], ton: [22, 'no significant effect'], net: [0, 'unchanged', 'ok'] },
+        eto: { cmr: [-1, 'falls'], ton: [22, '—'], net: [-1, 'falls', 'v'] }, ket: { cmr: [1, 'increases'], ton: [22, '—'], net: [1, 'may increase', 'warn'] },
+        n2o: { cmr: [1, 'increases'], ton: [34, 'potent vasodilatation'], net: [2, 'increases markedly', 'crit'] }, opi: { cmr: [0, 'no significant effect'], ton: [22, 'no significant effect'], net: [0, 'unchanged', 'ok'] },
       }[il];
     };
     const ciz = () => {
@@ -666,7 +666,7 @@
         <path class="f48-egri-v" d="${yolD(P, fC, 0, 2)}"/><path class="f48-egri-w" d="${yolD(P, (m) => fV(m, s), 0, 2)}"/>
         <path class="f48-egri-acc" d="${yolD(P, (m) => fC(m) + fV(m, s), 0, 2)}"/>
         <line class="f48-imlec" data-e="l" y1="${P.y0}" y2="${P.y1}"/><circle class="f48-nokta" data-e="n" r="6"/>
-        ${dar ? '' : `${tx(lx, P.Y(fV(2, s)) + 4, 'vazodilatasyon', 'f48-ts f48-c-warnt')}${tx(lx, P.Y(fC(2) + fV(2, s)) + (s ? 14 : 4), 'toplam', 'f48-ts f48-c-acc')}${tx(lx, P.Y(-0.6) + 4, 'CMR effect', 'f48-ts f48-c-vt')}`}
+        ${dar ? '' : `${tx(lx, P.Y(fV(2, s)) + 4, 'vasodilation', 'f48-ts f48-c-warnt')}${tx(lx, P.Y(fC(2) + fV(2, s)) + (s ? 14 : 4), 'total', 'f48-ts f48-c-acc')}${tx(lx, P.Y(-0.6) + 4, 'CMR effect', 'f48-ts f48-c-vt')}`}
         ${s ? tx(dar ? P.x0 + 6 : P.X(1) + 8, P.y1 + 10, 'sevoflurane: lowest vasodilator tendency', 'f48-ts f48-halo f48-c-acc') : ''}
       </svg>${dar ? '<div class="legend"><span><i class="f48-lg-v"></i>CMR effect</span><span><i class="f48-lg-w"></i>vasodilatation</span><span><i class="f48-lg-acc"></i>total</span></div>' : ''}`;
     };
@@ -744,11 +744,11 @@
         <path class="f48-ven" d="M138 ${dar ? 240 : 266} L138 192 M182 ${dar ? 240 : 266} L182 192"/>
         <ellipse class="f48-bulb" cx="138" cy="186" rx="6" ry="8"/><ellipse class="f48-bulb" cx="182" cy="186" rx="6" ry="8"/>
         <g data-e="tcd"><polygon class="f48-koni" points="${cx - 100},${cy + 6} ${cx - 56},${cy - 18} ${cx - 50},${cy + 32}"/><rect class="f48-prob" x="${cx - 116}" y="${cy - 6}" width="14" height="24" rx="3"/>
-          <g data-e="td"></g>${tx(cx - 52, cy + 60, 'flow velocity (MCA)', 'f48-ts f48-c-acc', 'middle')}${tx(cx - 116, cy - 14, 'prob', 'f48-ts f48-c-acc', 'start')}</g>
+          <g data-e="td"></g>${tx(cx - 52, cy + 60, 'flow velocity (MCA)', 'f48-ts f48-c-acc', 'middle')}${tx(cx - 116, cy - 14, 'probe', 'f48-ts f48-c-acc', 'start')}</g>
         <g data-e="jb"><path class="f48-kat" d="M196 ${dar ? 246 : 280} L184 ${dar ? 230 : 250} L182 196" marker-end="url(#f48-uc-o)"/>
-          ${tx(206, 160, 'PO₂', 'f48-ts f48-rozet', 'start')}${tx(206, 176, 'SjO₂', 'f48-ts f48-rozet', 'start')}${tx(206, 190, '(Hb O₂ sat.)', 'f48-ts f48-rozet', 'start')}${tx(206, 206, 'laktat', 'f48-ts f48-rozet', 'start')}
+          ${tx(206, 160, 'PO₂', 'f48-ts f48-rozet', 'start')}${tx(206, 176, 'SjO₂', 'f48-ts f48-rozet', 'start')}${tx(206, 190, '(Hb O₂ sat.)', 'f48-ts f48-rozet', 'start')}${tx(206, 206, 'lactate', 'f48-ts f48-rozet', 'start')}
           ${tx(194, 238, '↖ jugular bulb', 'f48-ts', 'start')}</g>
-        <g data-e="ks"><circle class="f48-ornek" cx="${dar ? 44 : 44}" cy="${dar ? 246 : 284}" r="6"/>${tx(56, dar ? 232 : 276, 'arter (kol)', 'f48-ts', 'start')}
+        <g data-e="ks"><circle class="f48-ornek" cx="${dar ? 44 : 44}" cy="${dar ? 246 : 284}" r="6"/>${tx(56, dar ? 232 : 276, 'artery (arm)', 'f48-ts', 'start')}
           <circle class="f48-ornek" cx="182" cy="${dar ? 222 : 240}" r="6"/>${tx(194, dar ? 226 : 244, 'jugular vein', 'f48-ts', 'start')}
           ${tx(44, dar ? 222 : 262, 'N₂O', 'f48-ts f48-rozet', 'middle')}${tx(182, dar ? 208 : 226, 'N₂O', 'f48-ts f48-rozet', 'middle')}</g>
         <g data-e="xe"><path class="f48-gama" d="M${cx - 96} ${cy - 92} Q${cx} ${cy - 128} ${cx + 96} ${cy - 92}"/>${tx(cx, cy - 116, 'gamma camera', 'f48-ts f48-c-acc', 'middle')}

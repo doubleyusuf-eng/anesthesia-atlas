@@ -63,7 +63,7 @@
         svg += S.akis(rota,t,{renk:azot?'clin':'accent',n:5,hiz:0.16,r:3.6});
         if(azot) svg+=S.daire(...son,4,{dolgu:'clin',renk:'paper'});
       }
-      return svg + yazi(S, m, 39, 'Zeolite bed') + yazi(S, 49, 163, 'Hava') +
+      return svg + yazi(S, m, 39, 'Zeolite bed') + yazi(S, 49, 163, 'Air') +
         yazi(S, w-48, 163, '≈ %97 O₂') + yazi(S,m,220,azot?'N₂ retained on the surface':'O₂ passes through the bed');
     },
     metin: p => p.durum === 'Nitrogen' ? 'The zeolite surface adsorbs the nitrogen in the air. [[K3 s. 134]]' :
@@ -98,7 +98,7 @@
   });
 
   VIZ.a09f_helyum = el => SEKIL.sahne(el,{
-    ...yatay,baslik:'Turbulent gas flow through a narrowing',secenek:sec('Inspired gas',['Heliox','Hava']),
+    ...yatay,baslik:'Turbulent gas flow through a narrowing',secenek:sec('Inspired gas',['Heliox','Air']),
     ciz(S,t,p){
       const w=S.w, m=w/2, heliox=p.durum==='Heliox';
       const ust='M18 88 Q'+(m-67)+' 81 '+(m-43)+' 92 C'+(m-25)+' 96 '+(m-26)+' 124 '+m+' 129 C'+(m+25)+' 136 '+(m+25)+' 102 '+(m+55)+' 94 Q'+(w-72)+' 88 '+(w-18)+' 89';

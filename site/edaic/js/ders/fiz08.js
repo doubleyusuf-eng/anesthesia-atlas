@@ -451,7 +451,7 @@
       const oku = {}; kap.querySelectorAll('[data-o]').forEach((n) => { oku[n.dataset.o] = n; });
       const f = pay / 100, hb = 15, fhb = hb * (1 - f), ct = HUFNER * fhb * 0.97 + COZ * 13, deo = fhb * 0.03;
       oku.ad.textContent = NIC[tip].ad; oku.pay.textContent = '%' + pay;
-      oku.fhb.textContent = fmt(fhb) + ' g/dL (15 g/dL\'nin %' + Math.round((1 - f) * 100) + 'i)';
+      oku.fhb.textContent = document.documentElement.lang === 'tr' ? `${fmt(fhb)} g/dL (15 g/dL’nin %${Math.round((1 - f) * 100)}’i)` : `${fmt(fhb)} g/dL (${Math.round((1 - f) * 100)}% of 15 g/dL)`;
       oku.ct.textContent = fmt(ct) + ' mL/100 mL';
       oku.deo.textContent = fmt(deo, 2) + ' g/dL (eşik 5 g/dL)';
       oku.ox.textContent = NIC[tip].ox(pay);

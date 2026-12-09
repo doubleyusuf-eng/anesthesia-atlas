@@ -56,7 +56,7 @@
         + (bagli ? yol(S,`M${x+42} 165 v-39`,'clin','none',3) : '')
         + grup(gx,y,yol(S,'M0 0 l-20 -12 M-2 -2 v-18 M2 -2 v-18','clin')
           +S.t(0,-23,'O',orta)+S.t(-23,-17,karb?'(CH₃)₂N':'CH₃',{a:'end',c:'b'}))
-        + S.t(x,33,grupAdi+' grubu',orta)
+        + S.t(x,33,grupAdi+' group',orta)
         + S.t(x,243,bagli ? (karb?'Carbamylated AChE':'Acetylated AChE') : 'Free AChE',orta);
     },
     metin:p=>p.secim==='karb'
@@ -88,7 +88,7 @@
 
   VIZ.a12d_halka = el => SEKIL.sahne(el,{
     ...sahne, baslik:'Cyclodextrin cavity and encapsulation of the aminosteroid',
-    secenek:secenek('Ring',[ ['8','γ · Sugammadeks'],['7','β'],['6','α'] ]),
+    secenek:secenek('Ring',[ ['8','γ · Sugammadex'],['7','β'],['6','α'] ]),
     ciz:(S,t,p)=>{
       const n=Number(p.secim), x=S.w/2, y=125, r=n*9;
       const merkezler=Array.from({length:n},(_,i)=>[x+r*Math.sin(i*2*Math.PI/n),y-r*Math.cos(i*2*Math.PI/n)]);

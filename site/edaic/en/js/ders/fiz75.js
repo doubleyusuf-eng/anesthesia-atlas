@@ -107,7 +107,7 @@
     let out=''; const w=S.dar?312:192;
     ['Antigen','Hapten','Allergen'].forEach((a,i)=>{const x=S.dar?24:16+i*208,y=S.dar?16+i*210:25,c=x+w/2;
       out+=S.kutu(x,y,w,196)+S.t(c,y+26,a,{a:'middle',c:'b'});
-      if(i===0)out+=D75_star(S,c,y+84,30)+D75_Y(S,c-25,y+70)+D75_Y(S,c+25,y+70)+S.t(c,y+143,['Protein or','polisakkarit'],{a:'middle'});
+      if(i===0)out+=D75_star(S,c,y+84,30)+D75_Y(S,c-25,y+70)+D75_Y(S,c+25,y+70)+S.t(c,y+143,['Protein or','polysaccharide'],{a:'middle'});
       if(i===1)out+=D75_star(S,c-54,y+65,10,'warn')+S.t(c+10,y+70,'No response',{c:'m'})+D75_cell(S,c-35,y+117,'',23,'basic')+D75_star(S,c-17,y+107,10,'warn')+S.ok([[c,y+116],[c+28,y+116]])+D75_Y(S,c+48,y+116)+S.t(c,y+157,['Response with carrier','Also binds free hapten'],{a:'middle',c:'k'});
       if(i===2)out+=D75_star(S,c-40,y+82,20,'ok')+S.ok([[c-12,y+82],[c+12,y+82]],{renk:'warn'})+D75_star(S,c+45,y+82,28,'warn')+S.t(c,y+143,['Harmless but','severe response'],{a:'middle'});
     }); return out;
@@ -194,7 +194,7 @@
     if(i===2){out+=D75_cell(S,x-85,125,'APC',30)+S.ok([[x-48,125],[x-12,125]],{renk:'accent'})+D75_cell(S,x+25,125,'CD4+',32,'accent')+S.t(x,70,'MHC II ↔ CD4 · TCR ↔ antigen',{a:'middle'});for(let k=0;k<6;k++)out+=D75_cell(S,x-110+k*44,230,k===5?'mTh':'Th',19,'accent');out+=S.t(x,282,'Specific clone + memory Th',{a:'middle'});}
     if(i===3)out+=D75_cell(S,x,y,'B',36,'accent')+D75_Y(S,x-35,y-30)+D75_star(S,x-48,y-48,9)+D75_cell(S,x+100,y,'Th',28,'accent')+S.ok([[x+67,y],[x+40,y]],{renk:'accent'})+S.t(x,100,'BCR + antigen ✓',{a:'middle'})+S.t(x,265,'Matching Th help ✓',{a:'middle'});
     if(i===4){out+=D75_cell(S,x,110,'B',28,'accent');for(let k=0;k<4;k++){const xx=x-108+k*72;out+=S.ok([[x,143],[xx,194]],{renk:'accent'})+D75_cell(S,xx,230,k===3?'mB':'P',27,'accent');}out+=S.t(x,290,'P: plasma · mB: memory B',{a:'middle'});}
-    if(i===5){out+=D75_cell(S,x-85,y,'P',40,'accent')+S.ok([[x-40,y],[x+80,y]],{renk:'accent'});for(let k=0;k<4;k++)out+=D75_Y(S,x-25+((D75_RM?k/4:(t*.2+k/4)%1))*120,y,10);out+=D75_bug(S,x+110,y,17)+S.t(x,90,'≈ 2000 antikor/sn',{a:'middle',c:'b'})+S.t(x,270,'Plasma cell lifespan ≈ 1 week',{a:'middle'});}
+    if(i===5){out+=D75_cell(S,x-85,y,'P',40,'accent')+S.ok([[x-40,y],[x+80,y]],{renk:'accent'});for(let k=0;k<4;k++)out+=D75_Y(S,x-25+((D75_RM?k/4:(t*.2+k/4)%1))*120,y,10);out+=D75_bug(S,x+110,y,17)+S.t(x,90,'≈ 2000 antibodies/s',{a:'middle',c:'b'})+S.t(x,270,'Plasma cell lifespan ≈ 1 week',{a:'middle'});}
     out+=D75_box(S,24,340,S.w-48,[['APC: macrophage / dendritic cell','Phagocytosis → antigen presentation'],['Among different BCRs and TCRs,','the cells matching the antigen are selected'],['CD4: interacts with MHC II','TCR: recognises presented antigen'],['Matching in two separate cells','Safeguard for B cell activation'],['Daughter cells of the same specificity','Mostly plasma, some memory'],['Antibodies return to the focus in the circulation','Bind specifically to antigen']][i],'accent');return out;
   },{vb:[640,440],vbDar:[360,450]});
 
@@ -252,7 +252,7 @@
 
   D75_VIZ.f75_anestezi=el=>D75_scene(el,'anestezi',[['ale','Allergens (NAP6)'],['eng','Barriers'],['bas','Suppression']],(S,t,p)=>{
     const x=S.w/2;
-    if(p.d==='ale'){let out=S.t(x,26,['1/10 000 genel anestezi','4% of cases fatal'],{a:'middle',c:'b'});
+    if(p.d==='ale'){let out=S.t(x,26,['1 in 10 000 general anaesthetics','4% of cases fatal'],{a:'middle',c:'b'});
       [['Antibiotic',47,'Penicillin, teicoplanin'],['Muscle relaxant',33,'Suxamethonium'],['Antiseptic',9,'Chlorhexidine; impregnated central catheter']].forEach(([name,n,note],i)=>{const y=95+i*125,w=S.w-100;out+=S.t(25,y,name,{c:'b'})+S.kutu(25,y+14,w,18,{renk:'line',dolgu:'paper',r:3})+S.kutu(25,y+14,w*n/50,18,{renk:'clin',dolgu:'clin',r:3})+S.t(35+w*n/50,y+29,n+'\x25',{c:'b'})+S.t(25,y+60,D75_wrap(note,S.dar?34:65),{c:'k'});});
       out+=S.t(25,485,'Scale: 0–50%',{c:'m'})+D75_box(S,24,520,S.w-48,'Rare: latex, colloid, blood product, amide local anaesthetic, induction agent','clin');return out;
     }

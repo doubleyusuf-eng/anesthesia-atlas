@@ -32,7 +32,7 @@ VERI.sorular['far15a-3'] = {
 
 const A15A_NAV = [
   ['potansiyel','Action potential'], ['devre','Arrhythmias'], ['sinif','Classification'], ['digoksin','Digoxin'],
-  ['adenozin','Adenosine'], ['verapamil','Verapamil'], ['beta','β-blokerler'], ['kinidin','Quinidine'],
+  ['adenozin','Adenosine'], ['verapamil','Verapamil'], ['beta','β-blockers'], ['kinidin','Quinidine'],
   ['p1','Part I'], ['p2','Part II'], ['ozet','Summary'],
 ];
 

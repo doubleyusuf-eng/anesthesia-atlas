@@ -46,7 +46,7 @@
       s += S.cizgi(blood, { renk: 'crit-soft', w: 16 });
       s += D79_yol(S, nerve, t, 'basic', i === 1 || i === 4);
       s += D79_yol(S, blood, t, 'crit', i === 3 || i === 4);
-      if (i !== 4) s += S.t(left + 12, 113, ['Autonomic and', 'duysal', 'afferentler'], { lh: 19 });
+      if (i !== 4) s += S.t(left + 12, 113, ['Autonomic and', 'sensory', 'afferents'], { lh: 19 });
       s += S.t(right - 12, 195, ['Systemic', 'circulation', 'IL-6 · TNF', 'Interferons'], { a: 'end', lh: 19 });
       const labels = i === 2 ? ['Site of injury', 'Cytokine release', 'Complement activation', 'Leucocyte recruitment', 'Platelet activation', 'Coagulation cascade'] : ['Site of injury', 'Trauma · Burns', 'Surgery · Critical illness'];
       s += D79_kart(S, cx - 155, bottom, 310, labels.join('\n'), 'crit', i === 2 ? 154 : 90).s;
@@ -110,7 +110,7 @@
       vb: [640, 770], vbDar: [360, 930], hareket: true,
       param: [
         { id: 'a', ad: 'Severity of trauma', min: 1, max: 3, adim: 1, deger: D79_RM ? 3 : 2 },
-        { id: 'h', ad: 'After injury', min: 0, max: 48, adim: 1, deger: D79_RM ? 24 : 6, birim: 'saat' }
+        { id: 'h', ad: 'After injury', min: 0, max: 48, adim: 1, deger: D79_RM ? 24 : 6, birim: 'hour' }
       ],
       ciz: (S, t, p) => {
         const x = 20, w = S.w - 40, cx = S.w / 2;
@@ -119,7 +119,7 @@
         const bh = p.h > 0 ? p.a * 18 : 0;
         s += S.kutu(x + 12, 145, 35, 64, { renk: 'warn' });
         if (bh) s += S.kutu(x + 15, 206 - bh, 29, bh, { renk: 'warn', dolgu: 'warn', r: 2 });
-        s += S.t(x + 65, 165, ['Plasma glucose', 'Hyperglycaemia ∝ severity', D79_agirlik[p.a] + ' travma'], { lh: 21 });
+        s += S.t(x + 65, 165, ['Plasma glucose', 'Hyperglycaemia ∝ severity', D79_agirlik[p.a] + ' trauma'], { lh: 21 });
         s += D79_kart(S, x, 235, w, 'Protein', 'clin', 42).s;
         s += S.t(cx, 300, ['Cortisol: breakdown and gluconeogenesis ↑', 'GH: anabolic effect predominates;', 'may limit muscle breakdown'], { a: 'middle', lh: 21 });
         const active = p.h >= 12, shrink = active ? p.a * 6 : 0;
@@ -142,7 +142,7 @@
         s += D79_kart(S, S.w - 130, y + 100, 110, 'Lipolysis\nKetogenesis', 'accent', 54).s;
         return s;
       },
-      metin: p => p.h === 0 ? '<b>Moment of injury.</b> Advance the clock. [[K1 s. 387]]' : '<b>' + D79_agirlik[p.a] + ' travma, ' + p.h + '. saat.</b> ' + (p.h < 12 ? 'Glucose is raised; protein anabolism is suppressed and muscle breakdown has not yet started.' : p.h <= 14 ? 'The transition interval in which muscle breakdown begins; amino acid flux starts.' : 'Amino acids are used for gluconeogenesis and acute-phase protein synthesis. Nitrogen balance becomes more negative as trauma severity increases.') + ' [[K1 s. 387–388]]'
+      metin: p => p.h === 0 ? '<b>Moment of injury.</b> Advance the clock. [[K1 s. 387]]' : '<b>' + D79_agirlik[p.a] + ' trauma, hour ' + p.h + '.</b> ' + (p.h < 12 ? 'Glucose is raised; protein anabolism is suppressed and muscle breakdown has not yet started.' : p.h <= 14 ? 'The transition interval in which muscle breakdown begins; amino acid flux starts.' : 'Amino acids are used for gluconeogenesis and acute-phase protein synthesis. Nitrogen balance becomes more negative as trauma severity increases.') + ' [[K1 s. 387–388]]'
     });
     const label = () => { el.querySelector('[data-o="a"]').textContent = D79_agirlik[+el.querySelector('[data-k="a"]').value]; };
     el.addEventListener('input', label); label();

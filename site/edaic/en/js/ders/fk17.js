@@ -26,8 +26,8 @@
       return S.t(x, 20, 'Withdraw and report', ortada)
         + S.ok([ [x, 29], [x, 53]], { renk: 'muted' })
         + parca(S, `M${x} 55 l93 55 -93 55 -93 -55 Z`, 'basic-soft', 'basic')
-        + S.t(x, 98, ['Repair and', 'kontrol', 'check done?'], { a: 'middle', lh: 16 })
-        + dal(-1, sol, 'No', ['Out of use', 'tut'], i === 1, 'warn')
+        + S.t(x, 98, ['Repair and', 'check', 'check done?'], { a: 'middle', lh: 16 })
+        + dal(-1, sol, 'No', ['Out of use', 'keep'], i === 1, 'warn')
         + dal(1, sag, 'Yes', ['Return to', 'service'], i === 2, 'ok');
     },
   });

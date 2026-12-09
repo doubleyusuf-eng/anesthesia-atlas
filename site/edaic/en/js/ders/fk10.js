@@ -32,7 +32,7 @@
     param: [{ id: 'm', ad: 'Molecular weight relative to the reference', min: 1, max: 4, adim: 0.1, deger: 1 }],
     egriler: [{ f: x => 1 / Math.sqrt(x) }],
     noktalar: p => [{ x: p.m, y: 1 / Math.sqrt(p.m) }],
-    okuma: p => 'For a gas whose molecular weight is ' + sayi(p.m) + ' times the reference, the rate ratio is 1/√' + sayi(p.m) + ' ≈ ' + sayi(1 / Math.sqrt(p.m)) + ' olur. [[K6 s. 181–182]]',
+    okuma: p => 'For a gas whose molecular weight is ' + sayi(p.m) + ' times the reference, the rate ratio is 1/√' + sayi(p.m) + ' ≈ ' + sayi(1 / Math.sqrt(p.m)) + '. [[K6 s. 181–182]]',
   });
 
   // Eğrisel kesitler temanın renklerini kit ile aynı yoldan alır.
@@ -141,7 +141,7 @@
       return s + S.t(-106, 28, 'Left arm', orta) + S.t(106, 28, 'Right arm', orta)
         + S.t(0, 260, 'Selective membrane', orta) + '</g>';
     },
-    metin: p => (p.durum === 'Isotonic' ? 'Water crosses at equal rates in both directions. The fluid levels in the arms stay equal.' : 'The solute particles stay in their own arm. With net water movement the fluid in the ' + (p.durum === 'Hypertonic' ? 'right' : 'sol') + ' arm rises.') + ' [[K6 s. 186–187]]',
+    metin: p => (p.durum === 'Isotonic' ? 'Water crosses at equal rates in both directions. The fluid levels in the arms stay equal.' : 'The solute particles stay in their own arm. With net water movement the fluid in the ' + (p.durum === 'Hypertonic' ? 'right' : 'left') + ' arm rises.') + ' [[K6 s. 186–187]]',
   });
 
   VIZ.fk10_henry = el => SEKIL.grafik(el, {
@@ -150,7 +150,7 @@
     y: eksen('Dissolved N₂O (mL)', 47, [0, 23.5, 47]),
     param: [{ id: 'p', ad: 'N₂O partial pressure', min: 0, max: 101, adim: 0.5, deger: 101, birim: 'kPa' }],
     egriler: [{ f: x => 47 * x / 101 }], noktalar: p => [{ x: p.p, y: 47 * p.p / 101 }],
-    okuma: p => 'At 37 °C, the calculated volume of N₂O dissolved in 100 mL of blood at ' + sayi(p.p) + ' kPa is ' + sayi(47 * p.p / 101) + ' mL’dir. [[K6 s. 188]] [[K6 s. 191]]',
+    okuma: p => 'At 37 °C, the calculated volume of N₂O dissolved in 100 mL of blood at ' + sayi(p.p) + ' kPa is ' + sayi(47 * p.p / 101) + ' mL. [[K6 s. 188]] [[K6 s. 191]]',
   });
 
   VIZ.fk10_henry3b = el => {
@@ -228,7 +228,7 @@
     x: eksen('Concentration in gas (%)', 8, [0, 4, 8]), y: eksen('Concentration in blood (%)', 4, [0, 2, 4]),
     param: [{ id: 'c', ad: 'Concentration in gas', min: 0, max: 8, adim: 0.1, deger: 8, birim: '%' }],
     egriler: [{ f: x => 0.5 * x }], noktalar: p => [{ x: p.c, y: 0.5 * p.c }],
-    okuma: p => 'For an agent with a blood/gas coefficient of 0.5, the equilibrium blood concentration (expressed as a percentage) is ' + sayi(p.c) + ' × 0,5 = %' + sayi(p.c * 0.5) + ' olur. [[K6 s. 191]]',
+    okuma: p => 'For an agent with a blood/gas coefficient of 0.5, the equilibrium blood concentration (expressed as a percentage) is ' + sayi(p.c) + ' × 0,5 = %' + sayi(p.c * 0.5) + '. [[K6 s. 191]]',
   });
 
   VIZ.fk10_raoult = el => SEKIL.grafik(el, {

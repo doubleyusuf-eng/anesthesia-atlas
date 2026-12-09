@@ -62,7 +62,7 @@
       stagnan: { ad: 'Stagnant', roz: ['ok', 'ok', 'crit', 'etk'], cap: '<b>Stagnant hypoxia.</b> PaO₂ and Hb concentration are normal; circulatory failure reduces O₂ delivery to the tissue. Examples: cardiogenic shock and acute limb ischaemia after arterial embolism. [[K1 s. 63]]' },
       sitotoksik: { ad: 'Cytotoxic', roz: ['ok', 'ok', 'ok', 'crit'], cap: '<b>Cytotoxic hypoxia.</b> PaO₂, carrying capacity and O₂ delivery are normal; the mitochondria cannot use oxygen effectively. Examples: severe sepsis and cyanide poisoning. [[K1 s. 63]] Unused O₂ returns to the venous blood; this is why venous blood is bright red in cyanide poisoning (Chapter 8). [[K1 s. 36]]' },
     };
-    const ROZ = { ok: 'yeterli', crit: 'bozuk', etk: 'etkilenir', soru: '?' };
+    const ROZ = { ok: 'adequate', crit: 'impaired', etk: 'affected', soru: '?' };
     const ORNEK = [
       { ad: 'Severe anaemia', h: 1, tip: 'anemik', n: 'Anaemic hypoxia: PaO₂ normal, carrying capacity reduced. [[K1 s. 63]]' },
       { ad: 'Carbon monoxide poisoning', h: 1, tip: 'anemik', n: 'The book gives CO poisoning as an example of anaemic hypoxia: PaO₂ normal, carrying capacity reduced. [[K1 s. 63]]' },
@@ -426,7 +426,7 @@
     txt(gL, 295, 256, 'LA', 'f14-hr-oad', { 'text-anchor': 'middle' });
     txt(gL, 300, 362, 'LV', 'f14-hr-oad', { 'text-anchor': 'middle' });
     txt(gL, 100, 220, 'pulmonary artery', 'f14-hr-dl', { 'text-anchor': 'middle' });
-    txt(gL, 300, 214, 'aort', 'f14-hr-dl', { 'text-anchor': 'middle' });
+    txt(gL, 300, 214, 'aorta', 'f14-hr-dl', { 'text-anchor': 'middle' });
     // yer işaretleri
     const gM = mk('g', {}, svg);
     const isaret = YER.map((y) => {
@@ -528,17 +528,17 @@
     const cap = capOf(el);
     const FI = [21, 40, 60, 100];
     const B = {
-      yuksek: { ad: 'V̇/Q̇ > 1', V: 16, Q: 5, A: [0.45, 0.6, 0.75, 0.95], O: [1, 1, 1, 1], vent: 'fazla', yanit: '— (blood is already oxygenated)',
+      yuksek: { ad: 'V̇/Q̇ > 1', V: 16, Q: 5, A: [0.45, 0.6, 0.75, 0.95], O: [1, 1, 1, 1], vent: 'excess', yanit: '— (blood is already oxygenated)',
         cap: '<b>V̇/Q̇ > 1.</b> Blood passes a ventilated alveolus, gas exchange occurs and the blood leaving the unit has a normal PaO₂. Because ventilation is relatively excessive, part of it is wasted: alveolar dead space and the work of breathing increase. [[K1 s. 65]]' },
       esit: { ad: 'V̇/Q̇ ≈ 1', V: 10, Q: 10, A: [0.35, 0.55, 0.7, 0.95], O: [0.97, 1, 1, 1], vent: 'normal', yanit: '—',
         cap: '<b>V̇/Q̇ ≈ 1.</b> Ventilation and perfusion are matched; the blood leaving the unit is fully oxygenated. [[K1 s. 65]]' },
-      hafif: { ad: 'V̇/Q̇ < 1 mild', V: 5, Q: 14, A: [0.15, 0.35, 0.55, 0.85], O: [0.55, 0.8, 0.92, 1], vent: 'az', yanit: 'belirgin',
+      hafif: { ad: 'V̇/Q̇ < 1 mild', V: 5, Q: 14, A: [0.15, 0.35, 0.55, 0.85], O: [0.55, 0.8, 0.92, 1], vent: 'az', yanit: 'prominent',
         cap: '<b>V̇/Q̇ < 1, mild.</b> Part of the blood passes through poorly ventilated alveoli; the blood leaving is not fully oxygenated, venous blood mixes with arterial blood (venous admixture) and PaO₂ falls. [[K1 s. 65]]',
         ek: (fi) => (fi > 21 ? ' When FiO₂ rises, PAO₂ rises according to the alveolar gas equation, there is more O₂ available for diffusion in the poorly ventilated alveolus and PaO₂ increases: the hypoxaemia responds to O₂. [[K1 s. 65]]' : '') },
       agir: { ad: 'V̇/Q̇ → 0 severe', V: 1.5, Q: 14, A: [0.05, 0.1, 0.15, 0.25], O: [0.12, 0.18, 0.24, 0.3], vent: 'very little', yanit: 'poor', kesik: true,
         cap: '<b>V̇/Q̇ → 0, severe.</b> Ventilation is very low; the unit behaves like a right-to-left shunt and responds poorly to O₂. According to the book, the difference between severe V̇/Q̇ mismatch and shunt is largely academic. [[K1 s. 65]]',
         ek: (fi) => (fi === 100 ? ' (Atlas note: if 100% O₂ is given for a long time, alveolar PO₂ in these units may rise over time; but a high FiO₂ can also cause absorption atelectasis and convert these units into shunt units.)' : '') },
-      sant: { ad: 'Shunt (V̇/Q̇ = 0)', V: 0, Q: 14, A: [0, 0, 0, 0], O: [0, 0, 0, 0], vent: 'yok', yanit: 'very little (only the extra O₂ dissolved in blood from the other units)',
+      sant: { ad: 'Shunt (V̇/Q̇ = 0)', V: 0, Q: 14, A: [0, 0, 0, 0], O: [0, 0, 0, 0], vent: 'none', yanit: 'very little (only the extra O₂ dissolved in blood from the other units)',
         cap: '<b>Shunt, V̇/Q̇ = 0.</b> The alveolus is perfused but not ventilated at all; the blood bypasses aerated alveoli and is never exposed to the supplemental O₂. Whatever the FiO₂, the blood leaving this unit does not change. Arterial PaO₂ rises only very slightly, by the extra O₂ dissolved in the blood passing through the other, ventilated alveoli. [[K1 s. 65]]' },
     };
     const SIRA = ['yuksek', 'esit', 'hafif', 'agir', 'sant'];
@@ -572,14 +572,14 @@
     const olu = mk('g', { class: 'f14-vq-olu' }, svg);
     mk('path', { d: 'M184 44 C182 84 168 108 154 118 C138 128 124 116 122 96 L120 36', class: 'f14-vq-oluyol' }, olu);
     mk('path', { d: 'M113 44 L120 32 L127 44', class: 'f14-vq-oluok' }, olu);
-    txt(olu, 108, 22, 'alveoler', 'f14-vq-lb k', { 'text-anchor': 'end' });
+    txt(olu, 108, 22, 'alveolar', 'f14-vq-lb k', { 'text-anchor': 'end' });
     txt(olu, 108, 38, 'dead space', 'f14-vq-lb k', { 'text-anchor': 'end' });
     // alveol
     const alv = mk('circle', { cx: 190, cy: 125, r: 62, class: 'f14-vq-alv' }, svg);
     const sivi = mk('g', { class: 'f14-vq-sivi' }, svg);
     mk('circle', { cx: 190, cy: 125, r: 62, class: 'f14-vq-sivid' }, sivi);
     mk('path', { d: 'M150 110 q10 -7 20 0 t20 0 t20 0 t20 0 M144 128 q10 -7 20 0 t20 0 t20 0 t20 0 t12 0 M150 146 q10 -7 20 0 t20 0 t20 0 t20 0', class: 'f14-vq-dalga' }, sivi);
-    txt(svg, 258, 92, 'alveol', 'f14-vq-lb');
+    txt(svg, 258, 92, 'alveolus', 'f14-vq-lb');
     const gGaz = mk('g', {}, svg);
     // kapiller
     const kapV = mk('line', { x1: 20, y1: 205, x2: 352, y2: 205, class: 'f14-vq-kap' }, svg);
@@ -866,7 +866,7 @@
       <div class="f14-iz-pan">
         <label class="f14-rng"><span>Shunt fraction <b data-o="F"></b></span><input type="range" min="0" max="50" step="1" value="20" data-r="F" aria-label="Shunt fraction"></label>
         <label class="f14-rng"><span>FiO₂ <b data-o="FI"></b></span><input type="range" min="21" max="100" step="1" value="21" data-r="FI" aria-label="FiO₂"></label>
-        <div class="btn-row"><button type="button" class="btn ghost" data-oyna>${RM ? 'FiO₂ 100%' : '%21 → %100 oynat'}</button></div>
+        <div class="btn-row"><button type="button" class="btn ghost" data-oyna>${RM ? 'FiO₂ 100%' : 'play 21% → 100%'}</button></div>
         <dl class="f14-iz-oku">
           <div><dt>PAO₂</dt><dd data-o="PA"></dd></div>
           <div><dt>End-capillary O₂ (CcO₂)</dt><dd data-o="Cc"></dd><dd class="alt" data-o="Ccb"></dd></div>
@@ -931,7 +931,7 @@
             : 'Blood leaving ventilated alveoli is almost fully saturated even in room air; raising FiO₂ adds only a small amount of dissolved O₂ to it. When this small addition is diluted by the shunted venous blood, PaO₂ rises very little.';
       cap.yaz(`<b>Shunt ${F}%.</b> ${govde} ${ref}`);
     }
-    const oynaDur = () => { oyna = false; const b = $('[data-oyna]'); if (b && !RM) b.textContent = '%21 → %100 oynat'; };
+    const oynaDur = () => { oyna = false; const b = $('[data-oyna]'); if (b && !RM) b.textContent = 'play 21% → 100%'; };
     el.addEventListener('input', (e) => {
       const r = e.target.closest('[data-r]'); if (!r) return;
       if (r.dataset.r === 'F') { F = +r.value; guncelle(true); } else { oynaDur(); FI = +r.value; guncelle(false); }

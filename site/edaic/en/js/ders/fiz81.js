@@ -72,9 +72,9 @@
       let s=''; ['Capillary','Follicular cell','Follicular lumen'].forEach((label,j)=>{const [x,y,w,h]=boxes[j];s+=S.kutu(x,y,w,h,{renk:j===2?'warn':'line',dolgu:j===0?'crit-soft':j===2?'warn-soft':'paper'})+S.t(x+w/2,y+25,label,{a:'middle',c:'b'});});
       const a=S.dar?[[180,92],[180,145]]:[[156,160],[200,160]], b=S.dar?[[180,285],[180,350]]:[[390,160],[434,160]];
       if(i===0) s+=D81_flow(S,a,t)+D81_flow(S,b,t)+S.t(S.dar?25:218,S.dar?190:205,['Na⁺/I⁻ symporter','TSH +'],{c:'k'})+S.t(S.dar?200:394,S.dar?320:142,'I⁻',{c:'b'});
-      if(i===1) { s+=D81_card(S,S.dar?42:210,S.dar?195:115,S.dar?276:170,'I⁻ → I₂',['Peroxidase + H₂O₂','TSH +'],'accent'); s+=S.ok(S.dar?[[65,320],[65,280]]:[[260,295],[260,250]],{kesik:true,renk:'crit'})+S.t(S.dar?83:213,S.dar?326:315,'− karbimazol, PTU',{c:'k'}); }
+      if(i===1) { s+=D81_card(S,S.dar?42:210,S.dar?195:115,S.dar?276:170,'I⁻ → I₂',['Peroxidase + H₂O₂','TSH +'],'accent'); s+=S.ok(S.dar?[[65,320],[65,280]]:[[260,295],[260,250]],{kesik:true,renk:'crit'})+S.t(S.dar?83:213,S.dar?326:315,'− carbimazole, PTU',{c:'k'}); }
       const [lx,ly,lw]=boxes[2];
-      s+=S.t(lx+lw/2,ly+53,['Thyroglobulin','(kolloid)'],{a:'middle',c:'k'});
+      s+=S.t(lx+lw/2,ly+53,['Thyroglobulin','(colloid)'],{a:'middle',c:'k'});
       const pts=Array.from({length:6},(_,k)=>[lx+20+k*(lw-40)/5,ly+102+(k%2)*12]);s+=S.cizgi(pts,{renk:'warn'});
       pts.forEach(([x,y],k)=>{s+=S.daire(x,y,6,{renk:i===2?'accent':'warn',dolgu:i===2?'accent-soft':'paper'}); if(i===2)s+=S.t(x,y+28,k%2?'2 I':'1 I',{a:'middle',c:'k'});});
       if(i===2)s+=S.t(lx+lw/2,ly+162,'MIT (1 I) · DIT (2 I)',{a:'middle',c:'k'});
@@ -109,7 +109,7 @@
       let s=D81_card(S,20,10,S.w-40,'TSH receptor autoantibody','Two separate targets','crit',80)+S.ok([ [S.w/2,90],[S.w/2,104],[165,104],[165,120]],{renk:'crit'})+S.ok(S.dar?[[345,70],[345,435],[340,435]]:[[320,104],[480,104],[480,120]],{renk:'crit'});
       s+=D81_card(S,20,120,w,'Thyroid',['T3, T4 ↑ → hyperthyroidism'],'warn',270)+D81_thyroid(S,165,220,p.t==='cerrahi');
       if(p.t==='ilac')s+=S.t(36,285,['I⁻ → I₂ · peroxidase','Carbimazole / PTU'],{c:'k'})+D81_cross(S,170,275);
-      if(p.t==='rai')s+=S.t(36,280,['¹³¹I · Na⁺/I⁻ symporter','β-radyasyon','Damage → necrosis'],{c:'k'});
+      if(p.t==='rai')s+=S.t(36,280,['¹³¹I · Na⁺/I⁻ symporter','β-radiation','Damage → necrosis'],{c:'k'});
       if(p.t==='cerrahi')s+=D81_cross(S,165,220)+S.t(36,275,['Risk of recurrent laryngeal nerve injury','Parathyroid damage','Haematoma → airway'],{c:'k'});
       s+=D81_card(S,x,y,w,'Extraocular muscle fibroblasts',['Inflammation → proptosis,','exophthalmos, conjunctivitis','','Eye disease not affected','(by these three thyroid treatments)','','Eye treatment: corticosteroids,','surgical debulking'],'line',270);
       return s+D81_card(S,20,S.dar?710:425,S.w-40,'After treatment','Usually hypothyroidism → T4 replacement','basic');
@@ -125,7 +125,7 @@
       let s=S.t(cx,25,'ANTERIOR',{a:'middle',c:'b'})+S.kutu(cx-138,42,276,235,{r:70})+S.kutu(cx-83,75,166,98,{dolgu:post&&k===0?'crit-soft':'warn-soft',renk:'warn',r:34})+S.kutu(cx-30,113,60,65,{r:22,renk:'ink'})+S.kutu(cx-25,200,50,26,{r:13})+S.t(cx,246,'Oesophagus',{a:'middle',c:'k'});
       s+=D81_hit(post&&k===3?'3':'0','Trachea or bleeding',S.kutu(cx-23,123,46,42,{r:18,renk:'accent',dolgu:post&&k===0?'crit-soft':'paper'}));
       [-1,1].forEach(sign=>{const x=cx+sign*46;s+=D81_hit(post?'1':'3','Recurrent laryngeal nerve',S.daire(x,185,7,{dolgu:'warn-soft',renk:'warn'})); if(post&&k===1)s+=D81_cross(S,x,185);s+=S.daire(cx+sign*111,118,10,{renk:'crit'})+S.daire(cx+sign*111,145,12,{renk:'basic'});[0,1].forEach(j=>s+=D81_hit('2','Parathyroid or sympathetic chain',S.daire(cx+sign*71,165+j*18,5,{renk:'clin',soluk:post&&k===2})));[0,1,2].forEach(j=>s+=D81_hit('2','Sympathetic chain',S.daire(cx+sign*107,205+j*12,4,{renk:'accent'})));});
-      s+=S.t(cx,295,'ARKA',{a:'middle',c:'k'})+D81_hit('1','Superior vena cava',S.kutu(cx-65,315,130,42,{yazi:'SVC → chest',yc:'k',renk:'basic'}));
+      s+=S.t(cx,295,'POSTERIOR',{a:'middle',c:'k'})+D81_hit('1','Superior vena cava',S.kutu(cx-65,315,130,42,{yazi:'SVC → chest',yc:'k',renk:'basic'}));
       s+=S.t(20,383,['Yellow: recurrent laryngeal nerve · purple: parathyroid','Lateral vessels: carotid / jugular','Posterolateral points: sympathetic chain'],{c:'k'});
       const x=S.dar?20:350,y=S.dar?455:35,w=S.dar?320:270;
       s+=D81_card(S,x,y,w,(post?D81_post:D81_pre)[k][0],post?D81_post[k][1]:D81_pre[k][1],'accent');
@@ -181,7 +181,7 @@
     secenek:D81_sec('d','Condition',[['normal','Normal'],['kbh','Chronic kidney disease'],['alfa','CKD + alfacalcidol'],['kc','Severe liver disease']]),
     ciz:(S,t,p)=>{
       const w=S.dar?280:450,x=40;
-      const rows=[['Skin / diet',['7-dehidrokolesterol + UVB','→ kolekalsiferol (D3)']],['Liver',['25-hidroksilaz','→ kalsidiol (25-OH D3)']],['Kidney',['1-α-hidroksilaz · PTH +','→ kalsitriol (1,25-(OH)₂ D3)']]];
+      const rows=[['Skin / diet',['7-dehidrokolesterol + UVB','→ colecalciferol (D3)']],['Liver',['25-hydroxylase','→ calcidiol (25-OH D3)']],['Kidney',['1-α-hydroxylase · PTH +','→ calcitriol (1,25-(OH)₂ D3)']]];
       let s='';rows.forEach(([a,b],i)=>{const y=15+i*140;s+=D81_card(S,x,y,w,a,b,'line',105);if(i<2){const blocked=p.d==='kc'&&i===1;s+=blocked?S.ok([[180,y+105],[180,y+140]],{soluk:true}):D81_flow(S,[[180,y+105],[180,y+140]],t);}if((p.d==='kc'&&i===1)||((p.d==='kbh'||p.d==='alfa')&&i===2))s+=D81_cross(S,x+w-18,y+20);});
       const blocked=p.d==='kbh'||p.d==='kc';s+=blocked?S.ok([[180,400],[180,435]],{soluk:true}):D81_flow(S,[[180,400],[180,435]],t);
       if(p.d==='alfa')s+=S.ok([[x+w,200],[S.w-15,200],[S.w-15,450],[x+w,450]],{renk:'accent',w:3});
@@ -228,12 +228,12 @@
     adimlar:D81_cort.map(([ad,txt],i)=>({ad,metin:D81_ref(txt,'402'),ciz:(S,t)=>{
       const x=45,w=S.dar?270:230;let s='';
       ['Hypothalamus','Anterior pituitary','Zona fasciculata','Plasma cortisol'].forEach((a,j)=>{const y=15+j*95;s+=S.kutu(x,y,w,50,{yazi:a,renk:Math.min(i,3)===j?'accent':'line'});if(j<3)s+=D81_flow(S,[[x+w/2,y+50],[x+w/2,y+95]],t,'accent',i===4&&j===2?1:3)+S.t(x+5,y+78,['CRH','ACTH','Cortisol'][j],{c:'k'});});
-      s+=S.kutu(x,365,w*.9,22,{dolgu:'chip'})+S.kutu(x+w*.9,365,w*.1,22,{dolgu:'accent-soft',renk:'accent'})+S.t(x,412,['90% bound: CBG + albumin','%10 serbest: biyolojik etkin'],{c:'k'});
+      s+=S.kutu(x,365,w*.9,22,{dolgu:'chip'})+S.kutu(x+w*.9,365,w*.1,22,{dolgu:'accent-soft',renk:'accent'})+S.t(x,412,['90% bound: CBG + albumin','10% free: biologically active'],{c:'k'});
       if(i>=3){s+=S.ok([[45,375],[18,375],[18,40],[45,40]],{kesik:true,renk:'basic'})+S.ok([[18,180],[30,180],[30,135],[45,135]],{kesik:true,renk:'basic'})+S.t(30,31,'−',{c:'b'})+S.t(30,126,'−',{c:'b'});}
       const px=S.dar?20:325,py=S.dar?475:25,pw=S.dar?320:295;
-      if(i===0){s+=D81_card(S,px,py,pw,'Daily rhythm of CRH',['Early morning: peak','Pain / infection / surgery ↑'],'line',110);const pts=Array.from({length:25},(_,k)=>[px+20+k*(pw-40)/24,py+230-70*Math.exp(-Math.pow((k-6)/4,2))]);s+=S.cizgi([[px+20,py+145],[px+20,py+240],[px+pw-10,py+240]],{renk:'muted'})+S.cizgi(pts,{renk:'accent',w:3})+S.t(px+20,py+265,'00        12        24 saat',{c:'k'});}
+      if(i===0){s+=D81_card(S,px,py,pw,'Daily rhythm of CRH',['Early morning: peak','Pain / infection / surgery ↑'],'line',110);const pts=Array.from({length:25},(_,k)=>[px+20+k*(pw-40)/24,py+230-70*Math.exp(-Math.pow((k-6)/4,2))]);s+=S.cizgi([[px+20,py+145],[px+20,py+240],[px+pw-10,py+240]],{renk:'muted'})+S.cizgi(pts,{renk:'accent',w:3})+S.t(px+20,py+265,'00        12        24 h',{c:'k'});}
       if(i===3)s+=D81_card(S,px,py,pw,'Effects of cortisol',['Muscle: amino acid mobilisation','Lipolysis → fatty acids + glycerol','Peripheral glucose utilisation ↓','Gluconeogenesis ↑ → glucose ↑','Catecholamine sensitivity ↑','Plasma volume ↑'],'line');
-      if(i===4){s+=D81_card(S,px,py,pw,'Last step of synthesis',['11-deoksikortizol','↓ 11-β-hidroksilaz','Cortisol'],'line',150)+S.ok([[px+pw-25,py+60],[px+pw-25,py+90]],{kesik:true,renk:'crit'})+S.t(px+pw-44,py+80,'−',{c:'b'});s+=D81_card(S,px,py+175,pw,'Etomidate',['Reversible inhibition','Stress → risk of insufficiency','Single RSI dose: no increase in mortality shown','Continuous sedation in trauma patients: mortality ↑'],'crit');}
+      if(i===4){s+=D81_card(S,px,py,pw,'Last step of synthesis',['11-deoxycortisol','↓ 11-β-hydroxylase','Cortisol'],'line',150)+S.ok([[px+pw-25,py+60],[px+pw-25,py+90]],{kesik:true,renk:'crit'})+S.t(px+pw-44,py+80,'−',{c:'b'});s+=D81_card(S,px,py+175,pw,'Etomidate',['Reversible inhibition','Stress → risk of insufficiency','Single RSI dose: no increase in mortality shown','Continuous sedation in trauma patients: mortality ↑'],'crit');}
       return s;
     }}))
   });
@@ -266,7 +266,7 @@
       s+=S.kutu(45,320,S.w-90,45,{yazi:'Voltage-gated Ca²⁺ channel',yc:'k',renk:i===3?'accent':'line'});
       if(i===3)s+=D81_flow(S,[[20,340],[60,340],[60,395]],t)+S.t(80,395,'Ca²⁺ in',{c:'b'});
       for(let k=0;k<5;k++)s+=S.daire(75+k*(S.w-150)/4,445,12,{renk:k===4?'basic':'warn',dolgu:k===4?'basic-soft':'warn-soft'});
-      s+=D81_card(S,30,560,S.w-60,'Capillary / circulation',['≈ %80 adrenalin','≈ %20 noradrenalin'],'line',100);
+      s+=D81_card(S,30,560,S.w-60,'Capillary / circulation',['≈ 80% adrenaline','≈ 20% noradrenaline'],'line',100);
       if(i===4)s+=D81_flow(S,[[x-20,465],[x-20,555]],t,'warn',4)+D81_flow(S,[[x+20,465],[x+20,555]],t,'basic',1)+S.t(40,710,['No negative feedback','Widespread noradrenaline','release from nerve endings too'],{c:'k',lh:22});
       return s;
     }}))

@@ -255,8 +255,8 @@
       const G = grafik({ ...o, x: [1.0, 3.6], y: [0, 100], xt: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5], yt: [0, 25, 50, 75, 100], xf: (v) => fmt(v, 1), xl: 'Sarcomere length (μm)', yl: dar ? 'Tension (%)' : 'Tension (% of maximum)' });
       const { X, Y } = G;
       let s2 = Rc(X(1.9), o.t, X(2.2) - X(1.9), G.ph, 'f30-bant-ok') + G.s;
-      if (dar) s2 += T(X(1.87), Y(94), 'f30-sm f30-t-ok', 'normal kalpte', 'end') + T(X(1.87), Y(94) + 14, 'f30-sm f30-t-ok', 'sarcomere length', 'end');
-      else s2 += T(X(1.87), Y(90), 'f30-sm f30-t-ok', 'normal kalpte sarkomer boyu', 'end');
+      if (dar) s2 += T(X(1.87), Y(94), 'f30-sm f30-t-ok', 'in the normal heart', 'end') + T(X(1.87), Y(94) + 14, 'f30-sm f30-t-ok', 'sarcomere length', 'end');
+      else s2 += T(X(1.87), Y(90), 'f30-sm f30-t-ok', 'sarcomere length in the normal heart', 'end');
       if (dar) s2 += T(X(2.2), 15, 'f30-sm', 'maximum tension', 'middle') + T(X(2.2), 29, 'f30-sm', 'LVEDP ≈ 10–12 mmHg', 'middle');
       else s2 += T(X(2.2), 20, 'f30-sm', 'maximum tension · LVEDP ≈ 10–12 mmHg', 'middle');
       s2 += P(yol(Tn, 1.0, 3.6, X, Y, 104), 'f30-c-bsc f30-kalin');
@@ -367,7 +367,7 @@
       if (kan) { kan.setAttribute('y', r1(yl)); kan.setAttribute('height', r1(h)); }
       if (duz) { duz.setAttribute('y1', r1(yl)); duz.setAttribute('y2', r1(yl)); duz.style.opacity = s.A > 0.5 ? 1 : 0; }
       const et = el.querySelector('.f30-esl-et');
-      if (et) { et.textContent = s.A > 0.5 && f < 0.12 ? `birikim ≈ ${n0(s.A)} mL` : ''; et.setAttribute('y', r1(Math.min(py + ph - 10, yl - 6))); }
+      if (et) { et.textContent = s.A > 0.5 && f < 0.12 ? `accumulation ≈ ${n0(s.A)} mL` : ''; et.setAttribute('y', r1(Math.min(py + ph - 10, yl - 6))); }
       // atım
       const fr = s.faz % 1, kas = s.oyn && fr < 0.375 ? 1 - 0.08 * Math.sin((Math.PI * fr) / 0.375) : 1;
       const lvB = s.on ? 1 + (Math.min(s.A, 150) / 150) * 0.18 : 1;
@@ -464,7 +464,7 @@
         ['sis', 'sis', 'crt', 18, 250, 220, 70, ['Systolic', 'inadequate contraction · EF < 45%', 'annual mortality ≈ 20%']],
         ['dia', 'dia', 'cln', 322, 250, 220, 70, ['Diastolic', 'compliance ↓ · inadequate filling', 'annual mortality 8%']],
       ],
-      cips: [[24, 148, 'tirotoksikoz'], [118, 148, 'gebelik']],
+      cips: [[24, 148, 'thyrotoxicosis'], [118, 148, 'pregnancy']],
       baglar: [[[280, 54], [280, 68], [106, 68], [106, 82]], [[280, 68], [389, 68], [389, 82]], [[389, 130], [389, 139], [274, 139], [274, 148]], [[389, 139], [395, 139], [395, 148]], [[395, 139], [509, 139], [509, 148]]],
       solsag: [[322, 179], [342, 179]],
       serit: [280, 236, 'By type of pump dysfunction'], ciftOk: [[242, 285], [318, 285]], birlikte: [280, 270],
@@ -481,7 +481,7 @@
         ['sis', 'sis', 'crt', 4, 330, 352, 70, ['Systolic', 'inadequate contraction · EF < 45%', 'annual mortality ≈ 20%']],
         ['dia', 'dia', 'cln', 4, 436, 352, 70, ['Diastolic', 'compliance ↓ · inadequate filling', 'annual mortality 8%']],
       ],
-      cips: [[10, 158, 'tirotoksikoz'], [108, 158, 'gebelik']],
+      cips: [[10, 158, 'thyrotoxicosis'], [108, 158, 'pregnancy']],
       baglar: [[[180, 56], [180, 70], [89, 70], [89, 84]], [[180, 70], [271, 70], [271, 84]], [[271, 188], [271, 200], [58, 200], [58, 214]], [[182, 200], [182, 214]], [[271, 200], [304, 200], [304, 214]]],
       solsag: [[112, 249], [124, 249]],
       serit: [180, 318, 'By type of pump dysfunction'], ciftOk: [[180, 404], [180, 432]], birlikte: [250, 422],
@@ -623,20 +623,20 @@
     // [V, nokta eğrisi Smax, sempatik eğri Smax, HR, açık kutular, cap]
     const A = [
       { V: 120, S: 95, Ss: 82, hr: 70, on: [], c: null },
-      { V: 120, S: 70, Ss: 82, hr: 70, on: ['debi'], c: '<b>2 · Ventricular function is impaired.</b> At the same LVEDV (120 mL), SV falls to ≈ 52 mL and cardiac output decreases. The body responds with two mechanisms. [[K1 s. 133]]' },
+      { V: 120, S: 70, Ss: 82, hr: 70, on: ['output'], c: '<b>2 · Ventricular function is impaired.</b> At the same LVEDV (120 mL), SV falls to ≈ 52 mL and cardiac output decreases. The body responds with two mechanisms. [[K1 s. 133]]' },
       { V: 120, S: 82, Ss: 82, hr: 80, on: ['sem', 'kon', 'kor'], c: '<b>3 · Sympathetic stimulation.</b> Contractility increases (the curve shifts up) and heart rate rises; although SV is still slightly low, cardiac output is maintained. [[K1 s. 134]]' },
-      { V: 140, S: 82, Ss: 82, hr: 75, on: ['debi', 'rbf', 'raa', 'hac', 'onyuk', 'sv'], c: '<b>4 · Increased blood volume.</b> The falling output reduces RBF; the kidneys increase plasma volume through the RAA axis. Preload (LVEDV) rises and SV increases by Starling\'s law. LVEDV is slightly increased, but far less than the rise that would have been needed without sympathetic stimulation. [[K1 s. 133–134]]' },
+      { V: 140, S: 82, Ss: 82, hr: 75, on: ['output', 'rbf', 'raa', 'hac', 'onyuk', 'sv'], c: '<b>4 · Increased blood volume.</b> The falling output reduces RBF; the kidneys increase plasma volume through the RAA axis. Preload (LVEDV) rises and SV increases by Starling\'s law. LVEDV is slightly increased, but far less than the rise that would have been needed without sympathetic stimulation. [[K1 s. 133–134]]' },
       { V: 135, S: 82, Ss: 82, hr: 75, on: ['anp'], c: '<b>5 · ANP and BNP.</b> Atrial and brain natriuretic peptides, produced by the heart, cause natriuresis; they partly counterbalance the volume increase brought by the RAA axis. [[K1 s. 134]]' },
       { V: 135, S: 74, Ss: 74, hr: 75, on: ['beta'], c: '<b>6 · Over time.</b> The heart responds less to sympathetic activity because β-receptor numbers fall (downregulation). As the disease progresses compensation becomes inadequate: decompensated failure (next section). [[K1 s. 134]]' },
     ];
     let i = 0, dar = false, stop = null, oyn = false, birik = 0;
     const kutular = [ // [id, x, y, w, h, satırlar, ton]
       ['sem', 4, 8, 152, 30, ['Sympathetic stimulation'], 'cln'],
-      ['kon', 4, 56, 152, 44, ['kontraktilite ↑', 'heart rate ↑'], 'cln'],
+      ['kon', 4, 56, 152, 44, ['contractility ↑', 'heart rate ↑'], 'cln'],
       ['kor', 4, 118, 152, 30, ['output maintained'], 'cln'],
       ['anp', 4, 186, 152, 44, ['ANP, BNP →', 'natriuresis'], 'ok'],
       ['beta', 4, 270, 152, 44, ['over time β-receptor', 'downregulation'], 'cln'],
-      ['debi', 176, 8, 160, 30, ['debi ↓'], 'wrn'],
+      ['output', 176, 8, 160, 30, ['output ↓'], 'wrn'],
       ['rbf', 176, 52, 160, 30, ['RBF ↓'], 'wrn'],
       ['raa', 176, 96, 160, 30, ['RAA axis'], 'wrn'],
       ['hac', 176, 140, 160, 30, ['plasma volume ↑'], 'wrn'],
@@ -644,7 +644,7 @@
       ['sv', 176, 228, 160, 30, ['Starling: SV ↑'], 'wrn'],
     ];
     const KB = Object.fromEntries(kutular.map((k) => [k[0], k]));
-    const okSema = [['sem', 'kon'], ['kon', 'kor'], ['debi', 'rbf'], ['rbf', 'raa'], ['raa', 'hac'], ['hac', 'onyuk'], ['onyuk', 'sv']];
+    const okSema = [['sem', 'kon'], ['kon', 'kor'], ['output', 'rbf'], ['rbf', 'raa'], ['raa', 'hac'], ['hac', 'onyuk'], ['onyuk', 'sv']];
     const semaSvg = () => {
       let s2 = '';
       okSema.forEach(([a, b]) => { const A1 = KB[a], B1 = KB[b], x = A1[1] + A1[3] / 2; s2 += `<g data-ok="${b}">${ok([[x, A1[2] + A1[4]], [x, B1[2] - 2]], `f30-ok-${A1[6]}`, 7)}</g>`; });
@@ -824,11 +824,11 @@
     const ORG = {
       koroner: ['koroner', 'ileri', ['Coronary vessels', 'vicious circle ↻']],
       bobrek: ['bobrek', 'ileri', ['Kidney', 'RBF ↓ · RAA ↻']],
-      kas: ['kas', 'ileri', ['Skeletal muscle', 'egzersiz']],
+      kas: ['kas', 'ileri', ['Skeletal muscle', 'exercise']],
       venler: ['venler', 'geri', ['Systemic veins', 'CVP ↑']],
-      karaciger: ['karaciger', 'geri', ['Liver', 'hepatomegali']],
+      karaciger: ['karaciger', 'geri', ['Liver', 'hepatomegaly']],
       bagirsak: ['bagirsak', 'geri', ['Gut', 'wall oedema']],
-      karin: ['karaciger', 'geri', ['Abdomen', 'asit']],
+      karin: ['karaciger', 'geri', ['Abdomen', 'ascites']],
       ayak: ['venler', 'geri', ['Ankles and sacrum', 'dependent oedema']],
     };
     const ADLAR = { akciger: 'Lungs', rv: 'Right ventricle', koroner: 'Coronary', bobrek: 'Kidney', kas: 'Skeletal muscle', venler: 'Systemic veins', karaciger: 'Liver', bagirsak: 'Gut', karin: 'Abdomen (ascites)', ayak: 'Ankles, sacrum' };
@@ -873,7 +873,7 @@
         const rv = ad === 'RV';
         s2 += rv ? `<g class="f30-org f30-o-geri" data-o="rv" role="button" tabindex="0" aria-label="Right ventricle">` : '<g>';
         s2 += Rc(x, y, w, h, `f30-oda${ad === 'LV' ? ' f30-oda-lv' : ''}`, ' rx="10"') + T(x + w / 2, y + h / 2 + (ad === 'LV' ? 0 : 5), 'f30-kb', ad, 'middle');
-        if (ad === 'LV') s2 += T(x + w / 2, y + h / 2 + 15, 'f30-sm f30-t-crt', 'yetersiz', 'middle');
+        if (ad === 'LV') s2 += T(x + w / 2, y + h / 2 + 15, 'f30-sm f30-t-crt', 'insufficient', 'middle');
         s2 += '</g>';
       });
       // oklar

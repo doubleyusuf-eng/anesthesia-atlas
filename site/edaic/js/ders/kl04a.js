@@ -206,7 +206,7 @@
     noktalar: (p) => [{ x: p.T, y: gereksinim(p.T), renk: 'clin' }],
     okuma: (p) => {
       const v = Math.round(gereksinim(p.T)), a = ARALIK[+p.ar];
-      const ic = ARALIK.filter((z) => p.T >= z.a && p.T <= z.b).map((z) => z.ad.toLocaleLowerCase('tr'));
+      const ic = ARALIK.filter((z) => p.T >= z.a && p.T <= z.b).map((z) => z.ad.toLocaleLowerCase(document.documentElement.lang || 'tr'));
       let m = `${p.T} °C’de oksijen gereksinimi 37 °C’ye göre yaklaşık <b>%${v}</b>; gereksinim her 10 °C’lik düşüşte genellikle yarıya iner. [[K7 s. 816]] `;
       if (ic.length) m += `Bu sıcaklık ${ic.join(' ve ')} aralığındadır. `;
       return m + (a.d === '3'

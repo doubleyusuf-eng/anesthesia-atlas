@@ -216,13 +216,13 @@
   },ad=>(ad === 'Atracurium'?'In atracurium the orientation of the ester bonds favours Hofmann elimination.':
     'In mivacurium, the ester bonds are oriented in the opposite direction to those in atracurium. This prevents Hofmann elimination.')+' R is the side group; dashed lines show shortened chain segments. [[K3 s. 93]]');
 
-  VIZ.a08a_morfin = el => sahne(el,'Morphine glucuronides','Site of glucuronidation',['3 konumu','6 konumu'],(S,ad)=>{
-    const uc = ad === '3 konumu', idx = uc ? 10 : 15, [ox,oy] = morfin.atoms[idx];
+  VIZ.a08a_morfin = el => sahne(el,'Morphine glucuronides','Site of glucuronidation',['position 3','position 6'],(S,ad)=>{
+    const uc = ad === 'position 3', idx = uc ? 10 : 15, [ox,oy] = morfin.atoms[idx];
     const x = S.w/2+36,y = 155;
     return molekul(S,morfin,{x:36,y,adlar:{10:uc?'O':'HO',15:uc?'HO':'O'},vurgu:uc?[9,10]:[14,15]})
       + S.cizgi([ [x+ox-9,y+oy],[x+ox-25,y+oy] ],{renk:'clin'})
       + S.t(x+ox-29,y+oy+5,'GlcA',{a:'end',c:'b',renk:'clin'})
       + S.t(x+ox+3,y+oy-13,uc?'3':'6',{c:'k',renk:'clin'});
-  },ad=>(ad === '3 konumu'?'The glucuronyl group (GlcA) forms a covalent bond with the phenolic hydroxyl oxygen. Morphine-3-glucuronide is inactive.':
+  },ad=>(ad === 'position 3'?'The glucuronyl group (GlcA) forms a covalent bond with the phenolic hydroxyl oxygen. Morphine-3-glucuronide is inactive.':
     'The glucuronyl group (GlcA) forms a covalent bond with the alcoholic hydroxyl oxygen. Morphine-6-glucuronide is active.')+' [[K3 s. 94]]');
 })();

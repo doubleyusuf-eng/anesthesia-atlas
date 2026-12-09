@@ -24,7 +24,7 @@ VERI.sorular['far08a-3'] = {
   onermeler: [
     { t: 'The ester bonds of atracurium and mivacurium run in the same direction.', d: false, n: 'The ester bonds in atracurium are oriented in the opposite direction to those in mivacurium. [[K3 s. 93]]' },
     { t: 'Pancuronium is bisquaternary.', d: true, n: 'Pancuronium carries two quaternary nitrogens. [[K3 s. 94]]' },
-    { t: 'The 6-glucuronide metabolite of morphine is active.', d: true, n: '6-glukuronid aktivitesini korur, 3-glukuronid ise inaktiftir. [[K3 s. 94]]' },
+    { t: 'The 6-glucuronide metabolite of morphine is active.', d: true, n: '6-glucuronide retains activity, whereas 3-glucuronide is inactive. [[K3 s. 94]]' },
     { t: 'Methylation at position 3 in codeine increases lipid solubility.', d: true, n: 'This change increases the lipid solubility of codeine but reduces its activity. [[K3 s. 95]]' },
     { t: 'A change in the amine group of morphine can give an antagonist derivative.', d: true, n: 'In naloxone, the substitution is on the amine group involved in receptor binding. [[K3 s. 95]]' },
   ],

@@ -121,8 +121,8 @@
         S.akis(out.map(([x,y])=>[x+i*3,y]),t+i,{renk:color,n:impaired ? 1 : 3,hiz:impaired ? .08 : .26,r:3})).join('') +
       S.t(90,52,'Circulation',mid) + S.t(292,222,'Kidney',mid) +
       S.t(201,248,'Urine',label) +
-      S.daire(32,279,5,{renk:'clin',dolgu:'clin'}) + S.t(44,284,'3-glukuronid') +
-      S.daire(217,279,5,{renk:'accent',dolgu:'accent'}) + S.t(229,284,'6-glukuronid');
+      S.daire(32,279,5,{renk:'clin',dolgu:'clin'}) + S.t(44,284,'3-glucuronide') +
+      S.daire(217,279,5,{renk:'accent',dolgu:'accent'}) + S.t(229,284,'6-glucuronide');
   },state => state==='failure' ? 'In renal failure both main glucuronides of morphine accumulate. [[K3 s. 144]]' :
     'Morphine 3-glucuronide and morphine 6-glucuronide are excreted in the urine. [[K3 s. 144]]',300);
 })();

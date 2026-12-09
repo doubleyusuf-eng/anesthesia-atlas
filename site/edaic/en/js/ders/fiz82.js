@@ -19,7 +19,7 @@
     },
     x: { min: 0, max: 40, ad: 'Week of pregnancy', adimlar: [0, 10, 20, 30, 40] },
     y: { min: 0, max: 100, ad: 'Relative level (schematic)', adimlar: [0, 50, 100] },
-    dikey: () => [{ x: 10, ad: '10. hf: plasenta devri', renk: 'muted' }],
+    dikey: () => [{ x: 10, ad: 'wk 10: placenta takes over', renk: 'muted' }],
     egriler: [
       {
         renk: 'accent', w: 3, ad: 'β-hCG', adYer: 0.56,
@@ -192,7 +192,7 @@
       const utX = basi ? cx : cx + (S.dar ? 100 : 130); /* sola yer değiştirme: kesit ayaktan bakılır (hastanın solu ekranın sağı) */
       let s = '';
       s += S.daire(utX, 92, S.dar ? 48 : 54, { dolgu: 'warn-soft', renk: 'warn', w: 2 });
-      s += S.t(utX, 88, ['Gravid uterus', '(≥20. hafta)'], { a: 'middle', c: 'b k', lh: 16 });
+      s += S.t(utX, 88, ['Gravid uterus', '(≥ 20 weeks)'], { a: 'middle', c: 'b k', lh: 16 });
 
       const vy = 176;
       s += S.kutu(cx - (S.dar ? 92 : 120), vy - 18, S.dar ? 78 : 96, 36, { dolgu: basi ? 'crit-soft' : 'basic-soft', renk: basi ? 'crit' : 'basic', yazi: 'IVC', yc: 'b' });

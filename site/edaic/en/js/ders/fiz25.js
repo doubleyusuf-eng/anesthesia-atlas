@@ -92,7 +92,7 @@
       A: { ad: ['No failure'], adD: ['No failure'], ust: 'No failure on blood gas analysis', cum: 'Blood gas results do not indicate respiratory failure.' },
       B: { ad: ['Type 1'], adD: ['Type 1'], ust: 'Type 1 · oxygenation failure', cum: 'PaO₂ below 8 kPa, PaCO₂ not raised: type 1 respiratory failure.' },
       C: { ad: ['Type 2'], adD: ['Type 2'], ust: 'Type 2 · ventilatory failure', cum: 'PaO₂ below 8 kPa and PaCO₂ above 6 kPa: type 2 respiratory failure.' },
-      D: { ad: ['Hypercapnia,', 'PaO₂ ≥ 8 kPa'], adD: ['Masked', 'hipoventilasyon'], ust: 'PaCO₂ high, PaO₂ ≥ 8 kPa · hypoventilation masked', cum: 'PaCO₂ above 6 kPa but PaO₂ above 8 kPa: alveolar ventilation is inadequate, yet PaO₂ is above the failure threshold; this is how hypoventilation is masked in a patient receiving oxygen.' },
+      D: { ad: ['Hypercapnia,', 'PaO₂ ≥ 8 kPa'], adD: ['Masked', 'hypoventilation'], ust: 'PaCO₂ high, PaO₂ ≥ 8 kPa · hypoventilation masked', cum: 'PaCO₂ above 6 kPa but PaO₂ above 8 kPa: alveolar ventilation is inadequate, yet PaO₂ is above the failure threshold; this is how hypoventilation is masked in a patient receiving oxygen.' },
     };
     const LW = { W: 520, H: 400, x0: 64, x1: 500, y0: 350, y1: 24, xt: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12], yt: [0, 5, 10, 15, 20, 25, 30, 35], dar: false };
     const LN = { W: 360, H: 380, x0: 44, x1: 348, y0: 340, y1: 20, xt: [3, 6, 9, 12], yt: [0, 15, 25, 35], dar: true };
@@ -255,7 +255,7 @@
         cap: '<b>Opioid or general anaesthesia.</b> The respiratory centre is depressed: even as PaCO₂ rises, the centre provides little stimulation to the respiratory muscles. V̇<sub>A</sub> falls, PaCO₂ rises above 6 kPa; hypoventilation also lowers PAO₂. Opioids and anaesthetic agents shift the CO₂ response curve to the right. [[K1 s. 104]] [[K1 s. 96]]' },
       refleks: { ad: 'Reflex desensitisation', dug: 'N2', roz: 'high PaCO₂ accepted', durt: 0.3, il: 1, pc: 9, pa: 7.6, grup: G_MER, kg: 'PaCO₂ ↑ (chronic), PaO₂ ↓ → type 2', tip: 2,
         cap: '<b>Reflex desensitisation.</b> The loop is structurally intact, but the respiratory centre accepts a high PaCO₂: because the ventilation needed for a normal PaCO₂ would fatigue the respiratory muscles, the centre "chooses" hypoventilation. Seen in chronic hypercapnic COPD (below). [[K1 s. 104–105]]' },
-      yelken: { ad: 'Flail chest', dug: 'N5', roz: 'mekanik', durt: 0.9, il: 0.3, pc: 9, pa: 7.6, grup: G_GD, kg: KG_T2, tip: 2,
+      yelken: { ad: 'Flail chest', dug: 'N5', roz: 'mechanical', durt: 0.9, il: 0.3, pc: 9, pa: 7.6, grup: G_GD, kg: KG_T2, tip: 2,
         cap: '<b>Flail chest: a mechanical problem.</b> The drive from the respiratory centre is high and the nerves and muscles work; but because chest wall movement is disrupted, muscle contraction does not translate into an adequate volume change. V̇<sub>A</sub> falls and PaCO₂ rises. [[K1 s. 104]]' },
       gbs: { ad: 'Guillain–Barré', dug: 'N3', roz: 'neuropathic', durt: 0.9, il: 0.3, pc: 9, pa: 7.6, grup: G_GD, kg: KG_T2, tip: 2,
         cap: '<b>Guillain–Barré syndrome: a neuropathic problem.</b> The drive from the centre cannot be conducted to the respiratory muscles. Although the centre and muscles are intact, the chest wall does not move enough; V̇<sub>A</sub> falls and PaCO₂ rises. [[K1 s. 104]]' },
@@ -269,7 +269,7 @@
     const KSIRA = ['normal', 'opioid', 'refleks', 'yelken', 'gbs', 'miyo', 'yorg'];
     const YER = { N2: 'Respiratory centre', N3: 'Nerves', N4: 'Respiratory muscles', N5: 'Chest wall and pleura', G1: 'Alveolar–capillary units' };
     const NS = ['N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7'];
-    const BAS = { N1: ['Chemoreceptors', 'periferik + merkezi'], N2: ['Respiratory centre', 'medulla oblongata'], N3: ['Nerves'], N4: ['Respiratory muscles'], N5: ['Chest wall', 'and pleura'], N6: ['Airways'], N7: ['Alveolar', `ventilasyon (${VA()})`] };
+    const BAS = { N1: ['Chemoreceptors', 'peripheral + central'], N2: ['Respiratory centre', 'medulla oblongata'], N3: ['Nerves'], N4: ['Respiratory muscles'], N5: ['Chest wall', 'and pleura'], N6: ['Airways'], N7: ['Alveolar', `ventilation (${VA()})`] };
     const LW = {
       W: 760, H: 440, dar: false, nw: 140, nh: 56, fs: 14, fss: 11.5,
       bolK: [10, 10, 500, 420], bolG: [530, 10, 220, 420], tK: [26, 34], tG: [546, 34],
@@ -443,7 +443,7 @@
         at(rc, { x: x1, y: y1, width: bw });
         at(tx, { x: x1 + bw / 2, y: y1 + 14 });
       }
-      oYer.textContent = S.dug ? YER[S.dug] : 'yok';
+      oYer.textContent = S.dug ? YER[S.dug] : 'none';
       oGrup.textContent = S.grup;
       oKg.textContent = S.kg;
       oKg.className = S.tip === 2 ? 'f25-crit' : S.tip === 1 ? 'f25-basic' : '';
@@ -457,7 +457,7 @@
       E.fl.pc.classList.toggle('yuksek', dPC > 6);
       at(E.fl.pa, { width: clamp((dPA - g2.min) / (g2.max - g2.min), 0, 1) * g2.w });
       E.fl.pa.classList.toggle('yuksek', dPA < 8);
-      E.gs.pc.textContent = dPC > 6 ? 'hiperkapni' : 'normal';
+      E.gs.pc.textContent = dPC > 6 ? 'hypercapnia' : 'normal';
       E.gs.pc.classList.toggle('kotu', dPC > 6);
       E.gs.pa.textContent = dPA < 8 ? 'hipoksemi' : dPA < 10.5 ? 'low' : 'normal';
       E.gs.pa.classList.toggle('kotu', dPA < 8);
@@ -581,7 +581,7 @@
       for (let v = 23 / 14; v <= 8.0001; v += 0.05) d += (d ? ' L' : 'M') + r1(HX(v)) + ' ' + r1(HY(23 / v));
       h += `<path d="${d}" class="f25-y-egri"/>`;
       h += Ln(50, HY(6), 340, HY(6), 'f25-y-esik') + T(338, HY(6) - 5, 'f25-y-esikt', '6 kPa', 'end');
-      [[5.25, 'Hasta 1'], [3, 'Hasta 2']].forEach(([v, a]) => { h += `<circle cx="${r1(HX(v))}" cy="${r1(HY(23 / v))}" r="5" class="f25-y-sabit"/>` + T(HX(v) + 8, HY(23 / v) - 8, 'f25-y-hst f25-halo', a); });
+      [[5.25, 'Patient 1'], [3, 'Patient 2']].forEach(([v, a]) => { h += `<circle cx="${r1(HX(v))}" cy="${r1(HY(23 / v))}" r="5" class="f25-y-sabit"/>` + T(HX(v) + 8, HY(23 / v) - 8, 'f25-y-hst f25-halo', a); });
       h += '<line class="f25-y-dik"/><circle r="7" class="f25-y-nok"/>';
       sag.innerHTML = svgAc(360, 250, '', 'Hyperbolic relationship between alveolar ventilation and PaCO₂; the point at the selected respiratory rate', h);
       E.dik = sag.querySelector('.f25-y-dik'); E.nok = sag.querySelector('.f25-y-nok');
@@ -618,7 +618,7 @@
       h += '</g>';
       h += Ln(L.x0, L.yb - VD * K, L.x1, L.yb - VD * K, 'f25-y-vd');
       h += Ln(L.x0, L.yb, L.x1, L.yb, 'f25-eks');
-      h += T(L.x0, L.yb + 17, 'f25-tk', '0 s', 'start') + T(L.x1, L.yb + 17, 'f25-tk', '60 s', 'end') + T((L.x0 + L.x1) / 2, L.yb + 17, 'f25-tk', '1 dakika', 'middle');
+      h += T(L.x0, L.yb + 17, 'f25-tk', '0 s', 'start') + T(L.x1, L.yb + 17, 'f25-tk', '60 s', 'end') + T((L.x0 + L.x1) / 2, L.yb + 17, 'f25-tk', '1 minute', 'middle');
       h += Ln(L.x0, L.yb - 140, L.x0, L.yb + 2, 'f25-y-imlec', ' data-imlec');
       serit.innerHTML = svgAc(L.W, L.H, '', `${rr} breaths in one minute: the lower 150 mL of each breath stays in the dead space, the upper part reaches the alveoli`, h);
       E.cub = [...serit.querySelectorAll('[data-i]')].map((g) => ({ g, cx: +g.dataset.cx }));
@@ -641,7 +641,7 @@
       const pD = (H.vdm / VE) * 100;
       yD.style.width = pD.toFixed(2) + '%'; yA.style.width = (100 - pD).toFixed(2) + '%';
       yeD.textContent = `dead space ${fmt(H.vdm / 1000, 2)} L/min`;
-      yeA.textContent = `alveoler ${fmt(H.va / 1000, 2)} L/dk`;
+      yeA.textContent = `alveolar ${fmt(H.va / 1000, 2)} L/min`;
       const ust = H.pc > 6;
       oku.innerHTML = `<div><span>Respiratory rate</span><b>${rr} /min</b></div>
         <div><span>Tidal volume</span><b>${n0(H.vt)} mL</b></div>
@@ -727,7 +727,7 @@
       h += '<line class="f25-hi-P" data-p="0" marker-end="url(#f25-hiperinf-okb)"/><line class="f25-hi-P" data-p="1" marker-end="url(#f25-hiperinf-okb)"/>';
       h += '<text class="f25-hi-lb f25-hi-tt f25-halo" data-tt>T</text>';
       h += '<text class="f25-hi-lb f25-hi-pt f25-halo" data-pt text-anchor="middle">P (same)</text>';
-      h += '<text class="f25-hi-lb f25-halo" data-kub text-anchor="middle">kubbe</text>';
+      h += '<text class="f25-hi-lb f25-halo" data-kub text-anchor="middle">dome</text>';
       h += '<text class="f25-hi-lb f25-hi-apz f25-halo" data-apz text-anchor="end"><tspan x="296" dy="0">zone of</tspan><tspan x="296" dy="13">apposition</tspan></text>';
       h += '<text class="f25-hi-r" data-r x="352" y="292" text-anchor="end"></text>';
       if (!RM) h += '<text class="f25-hi-not" data-not x="8" y="292">diaphragm descent with the same effort</text>';
@@ -768,7 +768,7 @@
       const B = dar ? BN : BW;
       let h = `<defs>${okMarker('f25-hiperinf-oki', 'f25-mk-ink')}</defs>`;
       for (let i = 0; i < 8; i++) h += Rc(168, B.vy0 + i * B.vs, 14, B.vh, 'f25-hi-omur', ' rx="4"');
-      h += T(175, B.om, 'f25-hi-lbm', 'omurga', 'middle');
+      h += T(175, B.om, 'f25-hi-lbm', 'spine', 'middle');
       h += '<g data-kab></g><g data-tar></g>';
       h += '<line class="f25-hi-st" data-st/>';
       h += '<text class="f25-hi-lbm" data-stt text-anchor="middle">sternum</text>';
@@ -981,7 +981,7 @@
       [0, 300, 600, 900].forEach((v) => { const y = oy + V.yb - v * 0.14; h += Ln(V.x0, y, V.x1, y, 'f25-izg') + T(V.x0 - 6, y + 4, 'f25-tk', v, 'end'); });
       const pen = V.pen, xs = (V.x1 - V.x0) / pen;
       for (let s = 0; s <= pen; s += 4) { const x = V.x0 + s * xs; h += Ln(x, oy + V.yb, x, oy + V.yb + 4, 'f25-eks') + T(x, oy + V.tl, 'f25-tk', s === pen ? 'now' : '−' + (pen - s) + ' s', s === 0 ? 'start' : s === pen ? 'end' : 'middle'); }
-      h += T((V.x0 + V.x1) / 2, oy + V.ax, 'f25-ax', 'zaman (s)', 'middle');
+      h += T((V.x0 + V.x1) / 2, oy + V.ax, 'f25-ax', 'time (s)', 'middle');
       h += `<text class="f25-ax" text-anchor="middle" transform="translate(${V.x0 - 44} ${oy + 87}) rotate(-90)">volume above FRC (mL)</text>`;
       h += '<path class="f25-p-band" data-band/><path class="f25-p-eelv" data-eelv/>';
       h += Ln(V.x0, oy + V.yb, V.x1, oy + V.yb, 'f25-p-frk');
@@ -996,7 +996,7 @@
       h += Rc(X(0), Y(14), X(TI) - X(0), Y(-4) - Y(14), 'f25-p-insp');
       [-4, 0, 4, 8, 12].forEach((v) => { h += Ln(P.x0, Y(v), P.x1, Y(v), v === 0 ? 'f25-p-sifir' : 'f25-izg') + T(P.x0 - 6, Y(v) + 4, 'f25-tk', fmt(v, 0), 'end'); });
       h += `<text class="f25-ax" text-anchor="middle" transform="translate(${P.x0 - 40} ${r1((Y(14) + Y(-4)) / 2)}) rotate(-90)">alveolar pressure (cmH₂O)</text>`;
-      h += T(X(TI / 2), oy + P.ie, 'f25-tk', 'inspirasyon', 'middle') + T(X(TI + TE / 2), oy + P.ie, 'f25-tk', 'ekspirasyon', 'middle');
+      h += T(X(TI / 2), oy + P.ie, 'f25-tk', 'inspiration', 'middle') + T(X(TI + TE / 2), oy + P.ie, 'f25-tk', 'expiration', 'middle');
       h += '<g data-pg><path class="f25-p-esf" data-esf/><line class="f25-p-agiz" data-agiz/><path class="f25-p-iz" data-iz/><path class="f25-p-esz" data-esz/><circle r="4.5" class="f25-p-kal" data-kal/>';
       h += `<line class="f25-p-pi" data-pi marker-start="url(#f25-pepi-okc)" marker-end="url(#f25-pepi-okc)"/><text class="f25-p-lbc f25-halo" data-pit text-anchor="end">intrinsic PEEP 8</text>`;
       h += '<text class="f25-p-lbc f25-halo" data-est>threshold: no flow</text><text class="f25-p-lb f25-halo" data-akt text-anchor="middle">flow begins</text><circle r="3" class="f25-p-akn" data-akn/>';
@@ -1133,7 +1133,7 @@
       if (adim === 3) {
         h += Rc(B.bx[0], Y(g.top), B.bw, (g.top - PKAP) * B.k, 'f25-p-eksik', ' fill="url(#f25-pepi' + (L.dar ? '-b' : '') + '-tarama)"');
         const ym = Y((g.top + PKAP) / 2);
-        h += Rc(B.bx[0] + B.bw / 2 - 30, ym - 10, 60, 19, 'f25-p-pil', ' rx="9"') + T(B.bx[0] + B.bw / 2, ym + 4, 'f25-p-eksikt', 'eksik ' + n0(g.top - PKAP), 'middle');
+        h += Rc(B.bx[0] + B.bw / 2 - 30, ym - 10, 60, 19, 'f25-p-pil', ' rx="9"') + T(B.bx[0] + B.bw / 2, ym + 4, 'f25-p-eksikt', 'missing ' + n0(g.top - PKAP), 'middle');
       }
       E.cg.innerHTML = h;
     };
@@ -1224,11 +1224,11 @@
       W: 640, H: 270, x0: 70, xs: 190, xf: 440, x1: 620, bt: 26, bb: 250,
       t1: [[130, 18, 'Spontaneous breathing']], t2: [405, 18, 'Voluntary hyperventilation'],
       pY: [40, 140], esik: 100, nb: [100, 140], yH: 58, yN: 120, kx: 28,
-      axP: [60, 90], axK: [[60, 196, 'solunum'], [60, 210, 'muscles']],
+      axP: [60, 90], axK: [[60, 196, 'respiration'], [60, 210, 'muscles']],
       kron: [78, 50], norm: [78, 134], esT: [618, 94],
       g1: [246, [[92, 'Observation 1', ' · PaCO₂ falls to normal']]],
       g2: [448, [[157, 'Observation 2', ''], [172, '', 'respiratory muscle fatigue']]],
-      sy: [180, 216], kT: ['dinlenik', 'work increased', 'fatigue begins'],
+      sy: [180, 216], kT: ['resting', 'work increased', 'fatigue begins'],
       br: 224, brT: 248, ok: 258, zmn: [612, 253],
     };
     const AN = {
@@ -1239,7 +1239,7 @@
       kron: [60, 56], norm: [62, 141], esT: [348, 100],
       g1: [136, [[82, 'Observation 1', ''], [96, '', 'PaCO₂ falls to normal']]],
       g2: [268, [[160, 'Observation 2', ''], [173, '', 'respiratory muscle'], [186, '', 'fatigue']]],
-      sy: [196, 232], kT: ['dinlenik', 'work increased', 'yorgunluk'],
+      sy: [196, 232], kT: ['resting', 'work increased', 'yorgunluk'],
       br: 238, brT: 262, ok: 286, zmn: [342, 281],
     };
     /* B · merkezin seçimi */
@@ -1296,7 +1296,7 @@
       h += T(xm, A.brT, 'f25-s-lbm', 'a few minutes', 'middle');
       // zaman oku
       h += Ln(A.x0, A.ok, A.x1, A.ok, 'f25-s-zok', ' marker-end="url(#f25-secim-ok)"');
-      h += T(A.zmn[0], A.zmn[1], 'f25-s-zt', 'zaman', 'end');
+      h += T(A.zmn[0], A.zmn[1], 'f25-s-zt', 'time', 'end');
       pA.innerHTML = svgAc(A.W, A.H, 'f25-s-svgA', 'Patient with chronic hypercapnic COPD: with voluntary hyperventilation PaCO₂ falls to normal, and respiratory muscle fatigue begins after a few minutes', h);
     };
 
@@ -1312,7 +1312,7 @@
           + sat.map((s, i) => `<text x="${tx}" y="${y + B.ty[i + 1]}" class="f25-s-ks ${cls}-s">${s}</text>`).join('')
           + `<g class="f25-s-roz ${rozCls}" data-roz="${x + w - 10}" data-rozy="${y + 9}"><rect rx="9" height="18"/><text text-anchor="middle">${roz}</text></g></g>`;
       };
-      h += kart('sag', B.sag, 'f25-s-sec', 'High PaCO₂ is accepted', ['hipoventilasyon: kronik hiperkapni', 'muscles do not tire'], '✓ chosen', 'f25-s-roz-ok', 'Chosen: high PaCO₂ accepted, hypoventilation and chronic hypercapnia, muscles do not tire');
+      h += kart('sag', B.sag, 'f25-s-sec', 'High PaCO₂ is accepted', ['hypoventilation: chronic hypercapnia', 'muscles do not tire'], '✓ chosen', 'f25-s-roz-ok', 'Chosen: high PaCO₂ accepted, hypoventilation and chronic hypercapnia, muscles do not tire');
       h += kart('sol', B.sol, 'f25-s-red', 'Normal PaCO₂ (homeostasis)', ['ventilation ↑ for normal PaCO₂', 'price: risk of <tspan class="f25-s-krit">respiratory muscle fatigue</tspan>'], '× not chosen', 'f25-s-roz-no', 'Not chosen: increasing ventilation to normalise PaCO₂ risks respiratory muscle fatigue');
       const [ax, ay, aw, ah] = B.alt;
       h += Rc(ax, ay, aw, ah, 'f25-s-alt', ' rx="8"');

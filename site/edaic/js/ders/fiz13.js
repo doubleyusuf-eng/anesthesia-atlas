@@ -986,7 +986,7 @@
       n.isr.style.transform = `translateX(${xF.toFixed(1)}px)`;
       // değer etiketi cetvelin dışına taşmasın
       at(n.isrT, { x: clamp(xF, 34, 606) - xF }); n.isrT.textContent = `${L1(fev)} L`;
-      n.svg.setAttribute('aria-label', `FEV₁ ${L1(fev)} L, ${a.ad.toLocaleLowerCase('tr')} eşiği ${L1(a.esik)} L: ${uy ? 'uygun' : '2. basamak, ek ölçümler gerekir'}`);
+      n.svg.setAttribute('aria-label', `FEV₁ ${L1(fev)} L, ${a.ad.toLocaleLowerCase(document.documentElement.lang || 'tr')} eşiği ${L1(a.esik)} L: ${uy ? 'uygun' : '2. basamak, ek ölçümler gerekir'}`);
       y.soru.innerHTML = `FEV₁ &gt; ${L1(a.esik)} L ?`;
       y.uyT.textContent = a.e;
       y.fevT.textContent = `${L1(fev)} L`;

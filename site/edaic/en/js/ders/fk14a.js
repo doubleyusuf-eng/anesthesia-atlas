@@ -337,7 +337,7 @@
       const ileri=akim(giris,matGaz),geri=akim(donus,matDonus);
       const besleme=akim(tazeHat,matGaz,3),depo=akim(torbaHat,matDonus,3);
       A.etiket('Fresh gas',[x-.14,.83,-.17]);A.etiket('APL',[aplX,.84,aplZ]);
-      A.etiket('CO₂ absorber',[x,.10,0]);A.etiket('Hasta',[.70,.65,0]);
+      A.etiket('CO₂ absorber',[x,.10,0]);A.etiket('Patient',[.70,.65,0]);
       return {upd(dt,t,p) {
         const ins=p.kip==='Inspiration';
         inspirasyon.position.y=yi+(ins?.066:.022);

@@ -19,7 +19,7 @@
   /* ============ 1 · Bileşenden işleve ============ */
   VIZ.f62_islev = (el) => {
     const BIL = [
-      ['el', 'Electrolytes (HCO₃⁻)', 'ok', 'asit'], ['musin', 'Mucin', 'accent', 'kay'], ['amilaz', 'α-Amilaz', 'accent', 'sin'],
+      ['el', 'Electrolytes (HCO₃⁻)', 'ok', 'asit'], ['musin', 'Mucin', 'accent', 'kay'], ['amilaz', 'α-amylase', 'accent', 'sin'],
       ['lipaz', 'Lingual lipase', 'accent', 'sin'], ['hapto', 'Haptocorrin', 'accent', 'sin'], ['bakt', 'Bactericidal substances', 'c-clin', 'anti'],
     ];
     const ISL = [['asit', 'Acid neutralisation', 76, 34], ['kay', 'Lubrication', 118, 34], ['sin', 'Digestion', 190, 58], ['anti', 'Antibacterial action', 286, 34]];
@@ -116,7 +116,7 @@
     const ciz = () => {
       const o = deger();
       for (const k in o) { const b = svg.querySelector(`[data-bar=${k}]`), hh = o[k] * 2.2; b.setAttribute('y', 300 - hh); b.setAttribute('height', hh); }
-      hv.textContent = h < 34 ? 'low' : h < 67 ? 'orta' : 'high';
+      hv.textContent = h < 34 ? 'low' : h < 67 ? 'medium' : 'high';
       dk.textContent = h < 40 ? 'Dominant ions: high proportion of K⁺ and Cl⁻' : h >= 60 ? 'Dominant ions: rich in Na⁺ and HCO₃⁻' : 'Dominant ions: transitional';
       let t = h < 34 ? '<b>Low flow.</b> The duct reabsorbs Na⁺ and Cl⁻ and secretes K⁺ and HCO₃⁻; saliva reaching the mouth has a high proportion of K⁺ and Cl⁻. Increase the flow rate or switch on aldosterone. [[K1 s. 279]]'
         : h < 67 ? '<b>Medium flow.</b> Because reabsorption is faster than secretion, saliva becomes more hypotonic as it travels along the duct; the primary acinar secretion resembles plasma in composition. [[K1 s. 279]]'
@@ -301,7 +301,7 @@
     };
     const yaz = () => {
       setCap(el, ST[adim]);
-      $('[data-o=ev]').textContent = adim === 0 ? 'istemli' : 'istemsiz'; $('[data-o=ev]').classList.toggle('ist', adim === 0);
+      $('[data-o=ev]').textContent = adim === 0 ? 'voluntary' : 'involuntary'; $('[data-o=ev]').classList.toggle('ist', adim === 0);
       $('[data-o=bas]').textContent = BAS[adim]; $('[data-o=n]').textContent = `Step ${adim + 1}/6`; $('[data-o=sn]').textContent = '';
       const ap = adim >= 1 && adim <= 4, A = $('[data-o=ap]'); A.classList.toggle('apne', ap); $('[data-o=apt]').textContent = ap ? 'APNOEA 1–2 s' : 'breathing possible';
       $('[data-a=geri]').disabled = adim === 0; $('[data-a=ileri]').disabled = adim === 5;
@@ -356,7 +356,7 @@
       <p class="f62-dkn" data-o="du"></p>`;
     const $ = (s) => el.querySelector(s);
     const lum = $('.f62-lum'), ghost = $('.f62-ghost'), lok = $('.f62-lok'), bars = $('.f62-bars'), wv = $('.f62-wv'), wallT = $('.f62-wallT'), go = $('[data-o=go]');
-    const ST = [['upper', 108], ['orta', 215], ['alt', 318], ['LOS', 388]];
+    const ST = [['upper', 108], ['medium', 215], ['alt', 318], ['LOS', 388]];
     const bc = ST.map(([ad, y]) => {
       mk('text', { x: 232, y: y + 4, class: 'f62-s' }, bars).textContent = ad;
       return mk('rect', { x: 262, y: y - 6, height: 12, rx: 3, fill: ad === 'LOS' ? 'var(--warn)' : 'var(--accent)' }, bars);
@@ -536,7 +536,7 @@
   /* ============ 7 · Mendelson eşiği ve önlemler ============ */
   VIZ.f62_aspirasyon = (el) => {
     const OL = [
-      ['ac', 'Preoperative fasting', 'hacim ↓', -30, 0, 'x'], ['ng', 'NG tube (in obstruction)', 'hacim ↓', -20, 0, 'x'],
+      ['ac', 'Preoperative fasting', 'volume ↓', -30, 0, 'x'], ['ng', 'NG tube (in obstruction)', 'volume ↓', -20, 0, 'x'],
       ['h2', 'H₂ receptor antagonist', 'pH ↑', 0, 2.5, 'p'], ['na', 'Sodium citrate (non-particulate antacid)', 'pH ↑', 0, 2, 'p'],
       ['rsi', 'Rapid sequence induction with cricoid pressure', 'passage ↓', 0, 0, 'g'], ['oz', 'Induction in the semi-recumbent position', 'passage ↓', 0, 0, 'g'],
     ];

@@ -47,7 +47,7 @@
         s += DEK75_AK(S, [[c - 90, 271], [c - 90, 198]], t, 'warn');
         s += S.t(c - 78, 236, 'Attack', { c: 'k' });
         s += DEK75_BOX(S, c - 155, 275, 130, 62, ['Macrophage', 'IL-1'], 'warn');
-        s += DEK75_BOX(S, c + 25, 275, 130, 62, ['Helper T', 'lenfokin'], 'basic');
+        s += DEK75_BOX(S, c + 25, 275, 130, 62, ['Helper T', 'lymphokine'], 'basic');
         s += DEK75_AK(S, [[c + 23, 292], [c - 23, 292]], t, 'basic');
         s += DEK75_AK(S, [[c - 23, 326], [c + 23, 326]], t, 'warn');
         s += DEK75_AK(S, [[c + 90, 274], [c + 90, 198]], t, 'basic');
@@ -63,7 +63,7 @@
       } },
       { ad: 'Routes of rejection', metin: 'Tissue rejection can occur through cytotoxic lymphocytes, helper T cytokines, complement and NK cells. The arrows show the host\'s effector pathways directed at the graft. [[K2 s. 320]]', ciz: (S, t) => {
         const c = S.w / 2;
-        return [ ['1 · Cytotoxic', 'lenfosit', 'crit'], ['2 · Helper T', 'sitokinleri', 'basic'], ['3 · Complement', '', 'warn'], ['4 · NK cell', '', 'muted'] ].map((a, i) => {
+        return [ ['1 · Cytotoxic', 'lymphocyte', 'crit'], ['2 · Helper T', 'cytokines', 'basic'], ['3 · Complement', '', 'warn'], ['4 · NK cell', '', 'muted'] ].map((a, i) => {
           const x = c - 160, y = 24 + i * 98;
           return DEK75_BOX(S, x, y, 220, 64, a.slice(0, 2), a[2]) +
             DEK75_AK(S, [[x + 222, y + 32], [c + 91, y + 32]], t, a[2]);
@@ -74,7 +74,7 @@
 
   const DEK75_TIME = z => Math.pow(1576800, z / 100);
   const DEK75_FMT = m => {
-    const [n, u] = m < 60 ? [m, 'dk'] : m < 1440 ? [m / 60, 'saat'] : m < 10080 ? [m / 1440, 'days'] : m < 43200 ? [m / 10080, 'hafta'] : m < 525600 ? [m / 43200, 'ay'] : [m / 525600, 'years'];
+    const [n, u] = m < 60 ? [m, 'dk'] : m < 1440 ? [m / 60, 'hour'] : m < 10080 ? [m / 1440, 'days'] : m < 43200 ? [m / 10080, 'week'] : m < 525600 ? [m / 43200, 'ay'] : [m / 525600, 'years'];
     return n.toLocaleString('en-GB', { maximumFractionDigits: n < 10 ? 1 : 0 }) + ' ' + u;
   };
   const DEK75_BANDS = [
@@ -92,7 +92,7 @@
       ciz: (S, t, p) => {
         const m = DEK75_TIME(p.z), log = v => Math.log(v) / Math.log(1576800);
         let s = S.t(S.w / 2, 24, DEK75_FMT(m), { a: 'middle', c: 'b' });
-        const ticks = [[1, '1 dk'], [60, '1 sa'], [1440, '1 day'], [5760, '4 days'], [40320, '4 hafta'], [144000, '100 days'], [525600, '1 year']];
+        const ticks = [[1, '1 dk'], [60, '1 sa'], [1440, '1 day'], [5760, '4 days'], [40320, '4 weeks'], [144000, '100 days'], [525600, '1 year']];
         if (S.dar) {
           const Y = v => 88 + 440 * log(v);
           s += S.t(113, 52, 'HVGR', { c: 'b' }) + S.t(260, 52, 'GVHR', { c: 'b' });
@@ -185,7 +185,7 @@
       { ad: 'ELISA / RIA', metin: 'Immunodiffusion measures the precipitating antigen–antibody complex. In indirect ELISA, the patient\'s antibody binds to the antigen, then an enzyme-linked secondary antibody binds to the patient\'s antibody; the substrate gives a coloured product (peroxidase / alkaline phosphatase). In RIA, unlabelled sample antigen competes with radiolabelled antigen; the amount is found from a standard curve. [[K2 s. 321–322]]', ciz: (S, t) => {
         const c = S.w / 2;
         let s = S.t(c, 24, 'Indirect ELISA', { a: 'middle', c: 'b' });
-        s += DEK75_BOX(S, c - 155, 43, 310, 95, ['Plate antigen → patient antibody', '→ enzyme-linked secondary antibody', '→ substrat → renk'], 'accent');
+        s += DEK75_BOX(S, c - 155, 43, 310, 95, ['Plate antigen → patient antibody', '→ enzyme-linked secondary antibody', '→ substrate → colour'], 'accent');
         s += S.kutu(c - 130, 159, 62, 40, { dolgu: Math.sin(t) > 0 ? 'accent' : 'accent-soft', renk: 'accent' }) + S.t(c - 50, 183, 'Spectrophotometer', { c: 'k' });
         s += S.t(c, 237, 'RIA: competition for binding', { a: 'middle', c: 'b' });
         s += DEK75_BOX(S, c - 155, 253, 310, 60, ['Sample antigen + ✦ antigen', 'Binds to antibody on the solid matrix'], 'basic');
@@ -242,7 +242,7 @@
     bolgeler: () => [{ x1: 0, x2: 2, renk: 'clin-soft' }, { x1: 2, x2: 10, renk: 'paper' }],
     noktalar: p => [{ x: 1, y: DEK75_CURVES[1].f(1, p), renk: 'crit' }, { x: 4, y: DEK75_CURVES[1].f(4, p), renk: 'crit' }, { x: 4, y: DEK75_CURVES[0].f(4, p), renk: 'basic' }],
     ek: (S, p, X, Y) => {
-      let s = S.t(X(2.3), Y(140), ['0–2: anestezi / cerrahi', '2–10: postoperative'], { c: 'k' });
+      let s = S.t(X(2.3), Y(140), ['0–2: anaesthesia / surgery', '2–10: postoperative'], { c: 'k' });
       ['T cell count / function', 'NK activity', 'Phagocytosis', 'Ciliary activity / barriers'].forEach((ad, i) => {
         const y = Y(37 - i * 9);
         s += S.cizgi([[X(2.4), y - 4], [X(3.2), y - 4]], { renk: DEK75_CURVES[i].renk, kesik: i === 2, w: 3 }) + S.t(X(3.5), y, ad, { c: 'k' });
@@ -275,11 +275,11 @@
         let s = S.t(S.w / 2, 24, 'Common ← 1 / N cases → Rare', { a: 'middle', c: 'b' });
         [500, 1000, 5000, 10000, 25000].forEach((n, i) => {
           s += S.cizgi([[X(n), 42], [X(n), S.dar ? 705 : 420]], { renk: 'line', w: 1 });
-          s += S.t(X(n), 52 + (i % 2) * 19, String(n).replace('10000', '10 bin').replace('25000', '25 bin'), { a: 'middle', c: 'k' });
+          s += S.t(X(n), 52 + (i % 2) * 19, String(n).replace('10000', '10 thousand').replace('25000', '25 thousand'), { a: 'middle', c: 'k' });
         });
         DEK75_DRUGS.slice(0, 8).forEach((d, i) => {
           const y = (S.dar ? 117 : 112) + i * (S.dar ? 81 : 41), sel = +p.ilac === i;
-          const value = i === 3 ? '1/1200’e dek' : d[1] === d[2] ? `1/${d[1]}` : `1/${d[1]}–1/${d[2]}`;
+          const value = i === 3 ? 'up to 1 in 1200' : d[1] === d[2] ? `1/${d[1]}` : `1/${d[1]}–1/${d[2]}`;
           // Gerçek HTML düğmeleri klavyeyle seçim sağlar; geniş SVG satırı dokunma hedefidir.
           s += `<g data-i="${i}" style="cursor:pointer"><title>${d[0]}: ${value}</title>`;
           s += S.kutu(8, y - (S.dar ? 32 : 22), S.w - 16, S.dar ? 70 : 38, { dolgu: sel ? 'accent-soft' : 'paper', renk: sel ? 'accent' : 'line', w: sel ? 2 : 1 });

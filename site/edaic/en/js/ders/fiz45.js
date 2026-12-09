@@ -71,12 +71,12 @@
         <g class="f45-bol" ${btnAt('b', 'dien', 'Diencephalon')}><ellipse cx="214" cy="164" rx="42" ry="17"/></g>
         <path class="f45-brace" d="M180 184 L174 184 L174 292 L180 292"/>
         <g class="f45-nopt">
-          ${tx(206, 76, 'telensefalon', 'f45-t f45-halo', 'middle')}
+          ${tx(206, 76, 'telencephalon', 'f45-t f45-halo', 'middle')}
           ${tx(212, 116, 'corpus callosum', 'f45-ts f45-halo', 'middle')}
-          ${tx(214, 168, 'diensefalon', 'f45-t2', 'middle')}
+          ${tx(214, 168, 'diencephalon', 'f45-t2', 'middle')}
           ${tx(216, 232, 'pons', 'f45-t2', 'middle')}
-          ${tx(296, 252, 'serebellum', 'f45-t f45-halo', 'middle')}
-          ${tx(230, 320, 'omurilik', 'f45-ts')}
+          ${tx(296, 252, 'cerebellum', 'f45-t f45-halo', 'middle')}
+          ${tx(230, 320, 'spinal cord', 'f45-ts')}
           ${tx(168, 276, 'brainstem', 'f45-t f45-halo', 'end')}
         </g>
       </svg>`;
@@ -126,7 +126,7 @@
         h += L(398, 96, 'Parietal lobe', 'f45-t f45-halo' + on('pa'), 'middle') + L(398, 114, 'sensory integration', 'f45-ts f45-halo', 'middle') + L(398, 132, top, 'f45-ts f45-acc f45-halo', 'middle');
         h += L(306, 238, 'Temporal lobe', 'f45-t f45-halo' + on('te'), 'middle') + L(306, 256, 'hearing, language, memory', 'f45-ts f45-halo', 'middle');
         h += L(492, 168, 'Occipital lobe', 'f45-t f45-halo' + on('ok'), 'middle') + L(492, 186, 'vision', 'f45-ts f45-halo', 'middle');
-        h += L(316, 20, 'premotor + primary motor cortex', 'f45-ts f45-c-basic', 'end') + L(360, 20, 'postsantral girus:', 'f45-ts f45-c-clin', 'start') + L(360, 34, 'primary somatosensory cortex', 'f45-ts f45-c-clin', 'start');
+        h += L(316, 20, 'premotor + primary motor cortex', 'f45-ts f45-c-basic', 'end') + L(360, 20, 'postcentral gyrus:', 'f45-ts f45-c-clin', 'start') + L(360, 34, 'primary somatosensory cortex', 'f45-ts f45-c-clin', 'start');
         h += `<path class="f45-lead" d="M${X(300)} 24 L${X(318)} 58"/><path class="f45-lead" d="M${X(372)} 38 L${X(352)} 60"/>`;
         h += L(300, 334, 'primary auditory cortex', 'f45-ts', 'middle') + `<path class="f45-lead" d="M${X(318)} 322 L${X(338)} 208"/>`;
         if (hem === 'dom') h += L(500, 334, 'Wernicke\'s area (language comprehension)', 'f45-ts f45-c-warn', 'middle') + `<path class="f45-lead" d="M${X(470)} 322 L${X(424)} 212"/>`;
@@ -136,7 +136,7 @@
         h += L(300, 246, 'Temporal lobe', 'f45-t f45-halo' + on('te'), 'middle') + L(300, 274, 'hearing, language, memory', 'f45-ts f45-halo', 'middle');
         h += L(540, 200, 'Occipital', 'f45-t f45-halo' + on('ok'), 'middle') + L(540, 228, 'vision', 'f45-ts f45-halo', 'middle');
         if (lob === 'fr') h += tx(flip < 0 ? 330 : 50, 14, 'premotor + primary motor cortex', 'f45-ts f45-c-basic', flip < 0 ? 'end' : 'start');
-        if (lob === 'pa') h += tx(flip < 0 ? 330 : 50, 14, 'postsantral girus: somatosensoriyel', 'f45-ts f45-c-clin', flip < 0 ? 'end' : 'start');
+        if (lob === 'pa') h += tx(flip < 0 ? 330 : 50, 14, 'postcentral gyrus: somatosensory', 'f45-ts f45-c-clin', flip < 0 ? 'end' : 'start');
         if (lob === 'te') { h += L(330, 372, 'primary auditory cortex', 'f45-ts', 'middle'); if (hem === 'dom') h += L(330, 404, 'Wernicke\'s area (language comprehension)', 'f45-ts f45-c-warn', 'middle'); }
       }
       return h;
@@ -225,9 +225,9 @@
           isi: ['M70 224 C170 236 290 222 338 206', 'M434 198 C470 160 470 100 470 58'],
           kok: ['M70 290 C150 300 168 250 166 190 C164 140 150 112 134 100', ''],
         },
-        tl: [[300, 22, 'primary somatosensory cortex', 'middle'], [300, 36, '(postsantral girus)', 'middle'], [474, 30, 'primary auditory cortex', 'middle'], [600, 118, 'primary visual', 'middle'], [600, 132, 'korteksi (oksipital)', 'middle'], [132, 124, 'olfactory cortex', 'middle']],
+        tl: [[300, 22, 'primary somatosensory cortex', 'middle'], [300, 36, '(postcentral gyrus)', 'middle'], [474, 30, 'primary auditory cortex', 'middle'], [600, 118, 'primary visual', 'middle'], [600, 132, 'cortex (occipital)', 'middle'], [132, 124, 'olfactory cortex', 'middle']],
         nl: { lat: ['lateral thalamic', 'nuclei'], lgn: ['LGN', 'lateral geniculate'], mgn: ['MGN', 'medial geniculate'] },
-        sl: { gor: 'vision', dok: 'dokunma', isi: 'hearing', kok: 'koku' }, slPos: 'alt' },
+        sl: { gor: 'vision', dok: 'touch', isi: 'hearing', kok: 'smell' }, slPos: 'alt' },
       d: { vb: '0 0 360 318', arc: 'M22 84 Q180 4 340 84', tal: [184, 166, 128, 58],
         nuc: { lat: [66, 138, 98, 42], lgn: [186, 124, 96, 32], mgn: [186, 164, 96, 32] }, meta: [179, 117, 110, 86],
         hip: [96, 226, 34, 11], src: { dok: [52, 272], gor: [136, 272], isi: [220, 272], kok: [304, 272] },
@@ -238,9 +238,9 @@
           isi: ['M220 256 C222 236 226 220 234 196', 'M282 178 C300 150 240 90 228 56'],
           kok: ['M304 256 C300 300 40 300 22 240 C12 200 14 140 26 90', ''],
         },
-        tl: [[118, 24, 'somatosensoriyel', 'middle'], [228, 24, 'hearing', 'middle'], [352, 108, 'vision', 'end'], [32, 110, 'koku', 'start']],
+        tl: [[118, 24, 'somatosensoriyel', 'middle'], [228, 24, 'hearing', 'middle'], [352, 108, 'vision', 'end'], [32, 110, 'smell', 'start']],
         nl: { lat: ['lateral', 'talamik'], lgn: ['LGN', ''], mgn: ['MGN', ''] },
-        sl: { dok: 'dokunma', gor: 'vision', isi: 'hearing', kok: 'koku' }, slPos: 'alt' },
+        sl: { dok: 'touch', gor: 'vision', isi: 'hearing', kok: 'smell' }, slPos: 'alt' },
     };
     const simge = (k, x, y) => {
       if (k === 'dok') return `<g class="f45-simge" transform="translate(${x} ${y})"><path d="M-9 10 L-9 -2 M-4 8 L-4 -9 M1 8 L1 -11 M6 8 L6 -8 M-11 4 C-12 14 10 16 10 6 L10 -4"/></g>`;
@@ -252,7 +252,7 @@
       L = dar ? LAY.d : LAY.g;
       const [tx0, ty0, trx, try0] = L.tal;
       const nuc = Object.keys(L.nuc).map((k) => { const [x, y, w, h] = L.nuc[k]; const n = L.nl[k];
-        return `<g class="f45-nuc" data-n="${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/>${tx(x + w / 2, y + (n[1] ? h / 2 - 2 : h / 2 + 5), n[0], 'f45-t2', 'middle')}${n[1] ? tx(x + w / 2, y + h / 2 + 12, n[1], 'f45-ts2', 'middle') : ''}<text class="f45-sinaps" x="${x + w / 2}" y="${y - 5}" text-anchor="middle">sinaps</text></g>`; }).join('');
+        return `<g class="f45-nuc" data-n="${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/>${tx(x + w / 2, y + (n[1] ? h / 2 - 2 : h / 2 + 5), n[0], 'f45-t2', 'middle')}${n[1] ? tx(x + w / 2, y + h / 2 + 12, n[1], 'f45-ts2', 'middle') : ''}<text class="f45-sinaps" x="${x + w / 2}" y="${y - 5}" text-anchor="middle">synapse</text></g>`; }).join('');
       const [mx, my, mw, mh] = L.meta;
       const [hx, hy, hrx, hry] = L.hip;
       const yollar = Object.keys(L.yol).map((k) => L.yol[k].filter(Boolean).map((d, i) => `<path class="f45-yol" data-y="${k}" data-i="${i}" d="${d}"/>`).join('')).join('');
@@ -262,11 +262,11 @@
         ${Object.keys(L.tgt).map((k) => `<circle class="f45-hedef" data-h="${k}" cx="${L.tgt[k][0]}" cy="${L.tgt[k][1]}" r="${dar ? 9 : 11}"/>`).join('')}
         ${L.tl.map((a) => tx(a[0], a[1], a[2], 'f45-ts f45-halo', a[3])).join('')}
         <g class="f45-tal"><ellipse cx="${tx0}" cy="${ty0}" rx="${trx}" ry="${try0}"/>
-          ${tx(dar ? tx0 - 60 : tx0 - 70, ty0 + try0 - 12, 'talamus', 'f45-t', 'middle')}
-          <rect class="f45-meta" x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="9"/>${tx(mx + mw / 2, my + mh + 13, 'metatalamus', 'f45-ts', 'middle')}
+          ${tx(dar ? tx0 - 60 : tx0 - 70, ty0 + try0 - 12, 'thalamus', 'f45-t', 'middle')}
+          <rect class="f45-meta" x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="9"/>${tx(mx + mw / 2, my + mh + 13, 'metathalamus', 'f45-ts', 'middle')}
           ${nuc}<text class="f45-ugramaz" x="${tx0}" y="${ty0 - try0 - 6}" text-anchor="middle">bypasses the thalamus</text></g>
         <path class="f45-ctx-l" d="M${hx} ${hy + hry} L${hx} ${hy + hry + 14}"/><ellipse class="f45-ctx" cx="${hx}" cy="${hy}" rx="${hrx}" ry="${hry}"/><circle class="f45-ctx" cx="${hx}" cy="${hy + hry + 19}" r="5"/>
-        ${tx(hx + hrx + 5, hy + 4, 'hipotalamus', 'f45-ts')}${tx(hx + 9, hy + hry + 24, 'hipofiz', 'f45-ts')}
+        ${tx(hx + hrx + 5, hy + 4, 'hypothalamus', 'f45-ts')}${tx(hx + 9, hy + hry + 24, 'pituitary', 'f45-ts')}
         ${yollar}
         ${!dar ? tx(150, 104, 'optic nerve', 'f45-ts f45-optik', 'middle') : tx(176, 212, 'optic nerve', 'f45-ts f45-optik', 'start')}
         ${Object.keys(L.src).map((k) => simge(k, L.src[k][0] + (dar ? 0 : 0), L.src[k][1]) + tx(L.src[k][0] + (dar ? 0 : 0), L.src[k][1] + (dar ? 32 : 30), L.sl[k], 'f45-ts', 'middle')).join('')}
@@ -343,7 +343,7 @@
           <path class="f45-lead" d="M140 70 L160 70 M150 150 L160 150 M152 197 L160 197 M116 262 L160 262"/>
           ${tx(164, 74, 'midbrain', 'f45-t')}${tx(164, 154, 'pons', 'f45-t')}${tx(164, 201, 'pons–medulla junction', 'f45-t')}${tx(164, 266, 'medulla oblongata', 'f45-t')}
           ${tx(164, 300, 'motor ↓', 'f45-ts f45-c-basic f45-dek-t')}${tx(164, 316, 'sensory ↑ decussates', 'f45-ts f45-c-clin f45-dek-t')}
-          ${tx(120, 352, 'omurilik', 'f45-ts')}
+          ${tx(120, 352, 'spinal cord', 'f45-ts')}
         </g></svg></div><div class="f45-liste" aria-live="off"></div></div>
       <div class="f45-segkay">${segHtml('Level', 's', [['mez', 'Midbrain'], ['pons', 'Pons'], ['sin', 'Junction'], ['med', 'Medulla']], sec)}</div>`;
     const liste = el.querySelector('.f45-liste'), g = el.querySelector('.f45-sap-g');
@@ -385,18 +385,18 @@
       const ox = dar ? 0 : 0;
       const ped = dar
         ? `<g transform="translate(0 412)" class="f45-nopt">${tx(10, 12, 'Cerebellar peduncles', 'f45-t')}
-            <rect class="f45-pbox" x="10" y="26" width="92" height="72" rx="8"/>${tx(56, 66, 'serebellum', 'f45-ts', 'middle')}
-            ${[['midbrain', 'superior', 30], ['pons', 'orta', 54], ['medulla', 'inferior', 78]].map(([a, b, y]) => `<rect class="f45-pbox" x="250" y="${y - 10}" width="100" height="20" rx="6"/>${tx(300, y + 4, a, 'f45-ts', 'middle')}<path class="f45-ped" d="M102 ${62 + (y - 54) * 0.5} L250 ${y}"/>${tx(244, y - 4, b, 'f45-ts f45-c-clin f45-halo', 'end')}`).join('')}
+            <rect class="f45-pbox" x="10" y="26" width="92" height="72" rx="8"/>${tx(56, 66, 'cerebellum', 'f45-ts', 'middle')}
+            ${[['midbrain', 'superior', 30], ['pons', 'medium', 54], ['medulla', 'inferior', 78]].map(([a, b, y]) => `<rect class="f45-pbox" x="250" y="${y - 10}" width="100" height="20" rx="6"/>${tx(300, y + 4, a, 'f45-ts', 'middle')}<path class="f45-ped" d="M102 ${62 + (y - 54) * 0.5} L250 ${y}"/>${tx(244, y - 4, b, 'f45-ts f45-c-clin f45-halo', 'end')}`).join('')}
             ${tx(350, 116, 'book: superior and middle → pons', 'f45-ts', 'end')}</g>`
         : `<g transform="translate(400 40)" class="f45-nopt">${tx(0, 0, 'Cerebellar peduncles', 'f45-t')}
-            <rect class="f45-pbox" x="140" y="40" width="88" height="96" rx="8"/>${tx(184, 92, 'serebellum', 'f45-ts', 'middle')}
-            ${[['midbrain', 'superior', 40], ['pons', 'orta', 88], ['medulla', 'inferior', 136]].map(([a, b, y]) => `<rect class="f45-pbox" x="0" y="${y - 13}" width="86" height="26" rx="6"/>${tx(43, y + 4, a, 'f45-ts', 'middle')}<path class="f45-ped" d="M86 ${y} L140 ${60 + (y - 40) * 0.6}"/>${tx(90, y - 5, b, 'f45-ts f45-c-clin f45-halo', 'start')}`).join('')}
+            <rect class="f45-pbox" x="140" y="40" width="88" height="96" rx="8"/>${tx(184, 92, 'cerebellum', 'f45-ts', 'middle')}
+            ${[['midbrain', 'superior', 40], ['pons', 'medium', 88], ['medulla', 'inferior', 136]].map(([a, b, y]) => `<rect class="f45-pbox" x="0" y="${y - 13}" width="86" height="26" rx="6"/>${tx(43, y + 4, a, 'f45-ts', 'middle')}<path class="f45-ped" d="M86 ${y} L140 ${60 + (y - 40) * 0.6}"/>${tx(90, y - 5, b, 'f45-ts f45-c-clin f45-halo', 'start')}`).join('')}
             ${tx(0, 176, 'book: superior and middle → pons', 'f45-ts')}</g>`;
       kutu.innerHTML = `<svg class="f45-svg" viewBox="${dar ? '0 0 360 540' : '0 0 640 404'}" role="img" aria-label="Site of lesion and side of the signs: the pyramidal tract decussates, the cerebellar effect is on the same side">
         <defs>${okDef('f45-ok-c2', 'f45-okc')}${okDef('f45-ok-w', 'f45-okw')}</defs>
         <g transform="translate(${ox} 0)">
         ${tx(100, 22, 'RIGHT', 'f45-big', 'middle')}${tx(100, 38, 'patient\'s right', 'f45-ts', 'middle')}
-        ${tx(260, 22, 'SOL', 'f45-big', 'middle')}${tx(260, 38, 'patient\'s left', 'f45-ts', 'middle')}
+        ${tx(260, 22, 'LEFT', 'f45-big', 'middle')}${tx(260, 38, 'patient\'s left', 'f45-ts', 'middle')}
         <ellipse class="f45-hem" cx="122" cy="92" rx="56" ry="40"/><ellipse class="f45-hem" cx="238" cy="92" rx="56" ry="40"/>
         <path class="f45-mstrip" d="M82 72 C100 56 144 56 162 72"/><path class="f45-mstrip" d="M198 72 C216 56 260 56 278 72"/>
         ${tx(110, 106, 'motor cortex', 'f45-ts', 'middle')}${tx(250, 106, 'motor cortex', 'f45-ts', 'middle')}
@@ -533,13 +533,13 @@
           <path class="f45-kven${yirt ? ' kop' : ''}" d="M120 178 C120 140 140 ${(A(140) + 6).toFixed(1)} 170 ${(A(170)).toFixed(1)}"/>
           <path class="f45-kven${yirt ? ' kop' : ''}" d="${yirt ? 'M196 80' : `M170 ${A(170).toFixed(1)}`} C210 76 ${W - 150} 70 ${W - 108} 60"/>
           <g class="f45-nopt">
-            ${lab(8, 30, 'skull', 'f45-t3')}${lab(8, 60, 'dura: periostal kat')}${lab(8, 77, 'dura: meningeal kat')}
+            ${lab(8, 30, 'skull', 'f45-t3')}${lab(8, 60, 'dura: periosteal layer')}${lab(8, 77, 'dura: meningeal layer')}
                         ${lab(8, 140, 'subarachnoid space · CSF', 'f45-t3 f45-c-basic')}
-            ${lab(8, 216, 'korteks', 'f45-t3')}
+            ${lab(8, 216, 'cortex', 'f45-t3')}
             ${tx(W - 8, 28, 'dural venous sinus', 'f45-t3 f45-c-basic f45-halo', 'end')}
             ${tx(W - 8, 200, 'pia: highly vascular, adherent to the surface', 'f45-ts f45-halo', 'end')}
             ${tx(W - 8, 236, 'bridging vein: from cortex to sinus', 'f45-ts f45-c-basic f45-halo', 'end')}
-            ${k > 0.3 ? tx(W / 2, 108, 'subdural haematoma', 'f45-t3 f45-c-crit f45-halo', 'middle') : `${tx(8, 91, 'subdural space (potential)', 'f45-ts f45-halo')}${tx(8, 104, 'araknoid', 'f45-ts f45-halo')}`}
+            ${k > 0.3 ? tx(W / 2, 108, 'subdural haematoma', 'f45-t3 f45-c-crit f45-halo', 'middle') : `${tx(8, 91, 'subdural space (potential)', 'f45-ts f45-halo')}${tx(8, 104, 'arachnoid', 'f45-ts f45-halo')}`}
           </g></svg>`;
         yan.innerHTML = `<p class="f45-yan-bas">Dural folds</p><ul class="f45-kiv">
           <li><b>falx cerebri</b>between the hemispheres</li><li><b>tentorium cerebelli</b>between the occipital lobe and the cerebellum</li>
@@ -561,11 +561,11 @@
           <g class="f45-kat" ${btnAt('k', 'pia', 'Pia mater')}><rect class="f45-pia" x="0" y="204" width="${W}" height="8"/></g>
           <rect class="f45-kor" x="0" y="212" width="${W}" height="56"/>
           <g class="f45-nopt">
-            ${lab(8, 24, 'ligamenta flava / periost')}
+            ${lab(8, 24, 'ligamenta flava / periosteum')}
             ${lab(8, 52, 'epidural (extradural) space', 'f45-t3 f45-c-warn')}
-            ${tx(28, 84, 'venous plexus', 'f45-ts f45-halo')}${tx(98, 46, 'lenfatikler', 'f45-ts f45-halo')}${tx(150, 92, 'loose connective tissue', 'f45-ts f45-halo')}${tx(W - 62, 62, 'spinal nerve root', 'f45-ts f45-halo', 'end')}
-            ${lab(8, 135, 'spinal dura')}${tx(8, 186, 'subarachnoid space · CSF', 'f45-t3 f45-c-basic f45-halo')}${tx(W - 8, 147, 'subdural · araknoid', 'f45-ts f45-halo', 'end')}
-            ${tx(W - 8, 222, 'pia', 'f45-ts f45-halo', 'end')}${lab(8, 244, 'omurilik')}
+            ${tx(28, 84, 'venous plexus', 'f45-ts f45-halo')}${tx(98, 46, 'lymphatics', 'f45-ts f45-halo')}${tx(150, 92, 'loose connective tissue', 'f45-ts f45-halo')}${tx(W - 62, 62, 'spinal nerve root', 'f45-ts f45-halo', 'end')}
+            ${lab(8, 135, 'spinal dura')}${tx(8, 186, 'subarachnoid space · CSF', 'f45-t3 f45-c-basic f45-halo')}${tx(W - 8, 147, 'subdural · arachnoid', 'f45-ts f45-halo', 'end')}
+            ${tx(W - 8, 222, 'pia', 'f45-ts f45-halo', 'end')}${lab(8, 244, 'spinal cord')}
           </g></svg>`;
         const mini = dar
           ? `<svg class="f45-svg" viewBox="0 0 340 112" role="img" aria-label="The epidural space extends from the foramen magnum to the sacrococcygeal membrane; the filum terminale tethers the spinal cord to the coccyx">
@@ -573,14 +573,14 @@
               <path class="f45-om-c" d="M20 40 L320 40"/><path class="f45-om-k" d="M20 56 L190 56"/><path class="f45-om-f" d="M190 56 L318 56"/>
               <path class="f45-om-ok" d="M24 80 L316 80" marker-start="url(#f45-ok-m)" marker-end="url(#f45-ok-m)"/>
               ${tx(20, 26, 'foramen magnum', 'f45-ts')}${tx(320, 26, 'sacrococcygeal membrane', 'f45-ts', 'end')}
-              ${tx(170, 100, 'epidural space', 'f45-ts f45-c-warn', 'middle')}${tx(100, 70, 'omurilik', 'f45-ts', 'middle')}${tx(256, 70, 'filum terminale', 'f45-ts', 'middle')}</svg>`
+              ${tx(170, 100, 'epidural space', 'f45-ts f45-c-warn', 'middle')}${tx(100, 70, 'spinal cord', 'f45-ts', 'middle')}${tx(256, 70, 'filum terminale', 'f45-ts', 'middle')}</svg>`
           : `<svg class="f45-svg" viewBox="0 0 200 270" role="img" aria-label="The epidural space extends from the foramen magnum to the sacrococcygeal membrane; the filum terminale tethers the spinal cord to the coccyx">
               <defs>${okDef('f45-ok-m', 'f45-okm')}</defs>
               <path class="f45-om-c" d="M70 20 L70 250"/><path class="f45-om-k" d="M86 20 L86 150"/><path class="f45-om-f" d="M86 150 L86 248"/>
               <path class="f45-om-ok" d="M40 24 L40 246" marker-start="url(#f45-ok-m)" marker-end="url(#f45-ok-m)"/>
               ${tx(70, 12, 'foramen magnum', 'f45-ts', 'middle')}${tx(70, 266, 'sacrococcygeal membrane', 'f45-ts', 'middle')}
               ${tx(34, 140, 'epidural space', 'f45-ts f45-c-warn', 'middle', ' transform="rotate(-90 34 140)"')}
-              ${tx(94, 90, 'omurilik', 'f45-ts')}${tx(94, 190, 'filum terminale', 'f45-ts')}${tx(94, 205, '(pia + dura,', 'f45-ts')}${tx(94, 220, 'tethers cord to coccyx)', 'f45-ts')}</svg>`;
+              ${tx(94, 90, 'spinal cord', 'f45-ts')}${tx(94, 190, 'filum terminale', 'f45-ts')}${tx(94, 205, '(pia + dura,', 'f45-ts')}${tx(94, 220, 'tethers cord to coccyx)', 'f45-ts')}</svg>`;
         yan.innerHTML = `<p class="f45-yan-bas">Longitudinal</p>${mini}`;
       }
       el.querySelectorAll('[data-k]').forEach((p) => p.classList.toggle('on', p.dataset.k === sec));
@@ -631,17 +631,17 @@
         <g class="f45-hc" ${btnAt('gl', 'oli', 'Oligodendrocyte')}><g class="f45-oli"><path d="M330 104 C310 120 300 140 288 158 M334 104 C336 130 340 146 342 160 M338 102 C362 124 384 140 396 160"/>
           <rect x="262" y="157" width="46" height="13" rx="6.5"/><rect x="318" y="158" width="46" height="13" rx="6.5"/><rect x="374" y="160" width="46" height="13" rx="6.5"/><circle cx="334" cy="98" r="13"/></g>
           <circle class="f45-halka" cx="334" cy="98" r="22"/></g>
-        ${tx(352, 92, 'oligodendrosit', 'f45-tg f45-halo', 'start')}${tx(340, 192, l.my, 'f45-tg2 f45-c-basic f45-halo', 'middle')}
+        ${tx(352, 92, 'oligodendrocyte', 'f45-tg f45-halo', 'start')}${tx(340, 192, l.my, 'f45-tg2 f45-c-basic f45-halo', 'middle')}
         <rect class="f45-kap" x="0" y="262" width="250" height="26" rx="13"/>
         ${[30, 92, 150, 206].map((x) => `<ellipse class="f45-rbc" cx="${x}" cy="275" rx="11" ry="7"/>`).join('')}
         <g class="f45-hc" ${btnAt('gl', 'ast', 'Astrocyte')}><g class="f45-ast"><path d="M110 222 C130 200 160 186 182 176 M104 230 C80 240 60 250 50 262 M112 232 C114 244 118 252 124 262 M120 226 C150 236 170 248 190 262 M100 222 C86 210 74 200 60 196"/>
           <path class="f45-ayak" d="M38 262 L62 262 M112 262 L136 262 M178 262 L202 262"/><circle cx="108" cy="226" r="11"/></g>
           <circle class="f45-halka" cx="108" cy="226" r="22"/></g>
-        ${tx(74, 214, 'astrosit', 'f45-tg f45-halo', 'end')}${tx(125, 308, l.bbb, 'f45-tg2 f45-c-crit', 'middle')}
+        ${tx(74, 214, 'astrocyte', 'f45-tg f45-halo', 'end')}${tx(125, 308, l.bbb, 'f45-tg2 f45-c-crit', 'middle')}
         <g class="f45-hc" ${btnAt('gl', 'mik', 'Microglia')}><g class="f45-mik"><path d="M390 248 L372 234 M390 248 L380 268 M394 246 L404 228 M396 250 L418 256 M378 234 L366 238 M404 228 L412 222"/><circle cx="392" cy="248" r="9"/></g>
           <circle class="f45-halka" cx="392" cy="248" r="22"/></g>
         <circle class="f45-artik" cx="452" cy="286" r="5"/>
-        ${tx(392, 296, 'mikroglia', 'f45-tg', 'middle')}${tx(392, 313, l.mk, 'f45-tg2 f45-c-warn', 'middle')}
+        ${tx(392, 296, 'microglia', 'f45-tg', 'middle')}${tx(392, 313, l.mk, 'f45-tg2 f45-c-warn', 'middle')}
         ${tx(dar ? 476 : 476, 222, dar ? '' : '', 'f45-ts', 'end')}
       </svg>`;
       uygula();
@@ -683,7 +683,7 @@
     const TIK = { icaL: 'left ICA', mL: 'left MCA', a1L: 'left ACA', bas: 'basilar artery', p2L: 'left PCA', icaR: 'right ICA' };
     const ADI = { icaL: 'Left ICA', icaR: 'Right ICA', mL: 'Left MCA', a1L: 'Left ACA', bas: 'Basilar artery', p2L: 'Left PCA' };
     let tam = true, tik = '', dar = false, faz = 0;
-    el.innerHTML = `<div class="f45-kont"><div><span class="f45-lbl">Circle</span>${segHtml('Circle', 'pl', [['tam', 'Tam'], ['eks', 'Incomplete (no PCom or ACom)']], 'tam')}</div>
+    el.innerHTML = `<div class="f45-kont"><div><span class="f45-lbl">Circle</span>${segHtml('Circle', 'pl', [['tam', 'Complete'], ['eks', 'Incomplete (no PCom or ACom)']], 'tam')}</div>
       <div class="btn-row"><button type="button" class="btn ghost" data-a="bas">Restart</button></div></div>
       <div class="f45-g2 f45-wil-g"><div class="f45-svgk f45-wil-k"></div>
         <div class="f45-wil-yan"><p class="f45-sayac"><b>⅔</b> of the blood from the ICAs · <b>⅓</b> from the vertebral arteries</p>
@@ -720,8 +720,8 @@
         ${tx(180, 12, 'front', 'f45-ts', 'middle')}${tx(4, 420, 'patient\'s right', 'f45-ts')}${tx(356, 420, 'patient\'s left', 'f45-ts', 'end')}
         ${Object.keys(ROZ).map((k) => { const [x, y] = ROZ[k]; return `<circle class="f45-roz" data-r="${k}" cx="${x}" cy="${y}" r="${dar ? 12 : 12}"/>`; }).join('')}
         ${tx(132, 20, 'superior +', 'f45-ts', 'end')}${tx(132, 33, 'medial hemisphere', 'f45-ts', 'end')}
-        ${tx(26, 116, 'lateral', 'f45-ts', 'middle')}${tx(26, 130, 'hemisfer', 'f45-ts', 'middle')}${tx(334, 116, 'lateral', 'f45-ts', 'middle')}${tx(334, 130, 'hemisfer', 'f45-ts', 'middle')}
-        ${tx(52, 300, 'oksipital +', 'f45-ts', 'middle')}${tx(52, 312, 'medial temporal', 'f45-ts', 'middle')}${tx(308, 300, 'oksipital +', 'f45-ts', 'middle')}${tx(308, 312, 'medial temporal', 'f45-ts', 'middle')}
+        ${tx(26, 116, 'lateral', 'f45-ts', 'middle')}${tx(26, 130, 'hemisphere', 'f45-ts', 'middle')}${tx(334, 116, 'lateral', 'f45-ts', 'middle')}${tx(334, 130, 'hemisphere', 'f45-ts', 'middle')}
+        ${tx(52, 300, 'occipital +', 'f45-ts', 'middle')}${tx(52, 312, 'medial temporal', 'f45-ts', 'middle')}${tx(308, 300, 'occipital +', 'f45-ts', 'middle')}${tx(308, 312, 'medial temporal', 'f45-ts', 'middle')}
         ${tx(228, 338, 'brainstem', 'f45-ts')}
         <path class="f45-ctx-l" d="M150 388 C130 384 112 384 96 390 M210 388 C230 384 248 384 264 390 M166 368 C172 376 178 384 180 396 L180 428 M194 368 C188 376 182 384 180 396"/>
         ${tx(92, 384, 'PICA', 'f45-ts', 'end')}${tx(268, 384, 'PICA', 'f45-ts')}${tx(186, 428, 'anterior spinal artery', 'f45-ts')}
@@ -736,7 +736,7 @@
           ${tx(140, 112, 'ACA', 'f45-t2', 'end')}${tx(220, 112, 'ACA', 'f45-t2')}${tx(180, 114, 'ACom', 'f45-t2', 'middle')}
           ${tx(122, 210, 'PCom', 'f45-t2', 'end')}${tx(238, 210, 'PCom', 'f45-t2')}
           ${tx(100, 262, 'PCA', 'f45-t2', 'middle')}${tx(260, 262, 'PCA', 'f45-t2', 'middle')}
-          ${tx(200, 318, 'baziler', 'f45-t2', 'start', ' transform="rotate(-90 200 318)"')}
+          ${tx(200, 318, 'basilar', 'f45-t2', 'start', ' transform="rotate(-90 200 318)"')}
           ${tx(140, 372, 'vertebral', 'f45-t2', 'end')}${tx(220, 372, 'vertebral', 'f45-t2')}
           <text class="f45-yok" x="180" y="86" text-anchor="middle">absent</text><text class="f45-yok" x="118" y="224" text-anchor="end">absent</text><text class="f45-yok" x="242" y="224">absent</text>
         </g></svg>`;
@@ -845,7 +845,7 @@
           ${tx(226, 98, 'inferior sagittal sinus', 'f45-ts f45-c-basic f45-halo', 'middle')}
           ${tx(330, 114, 'straight sinus (Atlas note)', 'f45-ts f45-halo', 'middle')}
           ${tx(300, 168, 'Vein of Galen', 'f45-ts f45-c-clin f45-halo', 'middle')}${tx(196, 192, 'deep veins', 'f45-ts f45-c-clin f45-halo', 'end')}
-          ${tx(410, 188, 'transvers', 'f45-ts f45-c-basic', 'end')}${tx(346, 224, 'sigmoid sinus', 'f45-ts f45-c-basic')}
+          ${tx(410, 188, 'transverse', 'f45-ts f45-c-basic', 'end')}${tx(346, 224, 'sigmoid sinus', 'f45-ts f45-c-basic')}
           ${tx(308, 286, 'internal jugular vein (paired)', 'f45-ts f45-c-basic')}
           ${tx(186, 224, 'cavernous sinus', 'f45-ts f45-c-basic', 'middle')}
           ${tx(104, 70, 'superficial veins', 'f45-ts', 'middle')}
@@ -914,9 +914,9 @@
      ===================================================================== */
   VIZ.f45_bamford = (el) => {
     const T = {
-      aci: ['ACI', [['power', 'contralateral weakness (motor cortex)'], ['eye', 'homonim hemianopi (optik trakt)'], ['dil', 'higher cerebral dysfunction: dysphasia (dominant parietal) or visuospatial impairment (non-dominant parietal)']], 'anterior circulation, most often MCA',
+      aci: ['ACI', [['power', 'contralateral weakness (motor cortex)'], ['eye', 'homonymous hemianopia (optic tract)'], ['dil', 'higher cerebral dysfunction: dysphasia (dominant parietal) or visuospatial impairment (non-dominant parietal)']], 'anterior circulation, most often MCA',
         '<b>Anterior circulation infarct (ACI).</b> A thrombus or embolus occludes the anterior circulation and causes a large cortical infarct; the most commonly involved vessel is the MCA. [[K1 s. 195]]'],
-      poci: ['POCI', [['den', 'serebellar: ataksi, nistagmus'], ['sap', 'brainstem: cranial nerve palsies or loss of consciousness'], ['eye', 'oksipital: homonim hemianopi']], 'vertebrobasilar circulation',
+      poci: ['POCI', [['den', 'cerebellar: ataxia, nystagmus'], ['sap', 'brainstem: cranial nerve palsies or loss of consciousness'], ['eye', 'occipital: homonymous hemianopia']], 'vertebrobasilar circulation',
         '<b>Posterior circulation infarct (POCI).</b> A thrombus or embolus in the vertebrobasilar circulation causes infarction in the brain areas downstream. [[K1 s. 195–196]]'],
       laci: ['Lacunar', [['power', 'e.g. motor hemiparesis: out of proportion to the small infarct'], ['yok', 'no higher cerebral dysfunction'], ['iyi', 'much better prognosis than in ACI or POCI']], 'small subcortical vessel',
         '<b>Lacunar infarct (LACI).</b> A small subcortical vessel is occluded; because the lateral thalamus or the posterior limb of the internal capsule, where motor or sensory axons pass, is involved, the signs are out of proportion to the size of the infarct. [[K1 s. 196]]'],
@@ -1095,7 +1095,7 @@
       ${tx(30, 192, '0', 'f45-ts f45-scr-t', 'middle')}${tx(344, 192, '60', 'f45-ts f45-scr-t', 'middle')}${tx(187, 192, 'ms', 'f45-ts f45-scr-t', 'middle')}${tx(14, 100, 'µV', 'f45-ts f45-scr-t', 'middle', ' transform="rotate(-90 14 100)"')}
       <line class="f45-bazcz" x1="0" x2="0" y1="24" y2="176"/>
       <path class="f45-baz" d=""/><path class="f45-gun" d=""/>
-      ${tx(344, 30, 'bazal', 'f45-ts f45-scr-t f45-baz-t', 'end')}${tx(344, 46, 'current', 'f45-ts f45-gun-t', 'end')}</svg>`;
+      ${tx(344, 30, 'baseline', 'f45-ts f45-scr-t f45-baz-t', 'end')}${tx(344, 46, 'current', 'f45-ts f45-gun-t', 'end')}</svg>`;
     const yol = fig.querySelector('.f45-ssyol');
     const x = (ms) => 30 + (ms / 60) * 314;
     const dalga = (amp, lat) => { let d = ''; for (let i = 0; i <= 300; i++) { const ms = (i / 300) * 60; const v = amp * (-Math.exp(-Math.pow((ms - lat) / 2.6, 2)) + 0.85 * Math.exp(-Math.pow((ms - lat - 9) / 3.4, 2))) + 0.02 * Math.sin(ms * 2.1); d += (i ? 'L' : 'M') + x(ms).toFixed(1) + ' ' + (104 + v * 70).toFixed(1); } return d; };
@@ -1117,7 +1117,7 @@
       const zz = z / 100, amp = 100 * (1 - 0.7 * zz), lat = 8 * zz;
       el.querySelector('[data-o=z]').textContent = z + '\x25';
       el.querySelector('[data-o=g]').textContent = fmt(amp) + '\x25';
-      el.querySelector('[data-o=l]').textContent = lat < 0.05 ? 'bazal' : '+' + fmt(lat, 1) + ' ms';
+      el.querySelector('[data-o=l]').textContent = lat < 0.05 ? 'baseline' : '+' + fmt(lat, 1) + ' ms';
       const esik = amp < 50 || lat > 4;
       el.querySelector('.f45-uyari').classList.toggle('on', esik);
       const c = fig.querySelector('.f45-cerr'); c.classList.toggle('kr', esik); c.style.setProperty('--f45-z', String(0.25 + 0.75 * zz));
@@ -1183,9 +1183,9 @@
         <g class="f45-bim"><path class="f45-imlec" d="M-7 38 L7 38 L0 50 Z"/><text class="f45-bisno" x="0" y="32" text-anchor="middle">52</text></g></svg>`;
       cK.innerHTML = dar
         ? `<svg class="f45-svg" viewBox="0 0 360 56" role="img" aria-label="Clinical depth bar (representative)">${tx(0, 14, 'clinical depth (representative)', 'f45-ts')}
-            <rect class="f45-kd-z" x="0" y="22" width="360" height="16" rx="8"/><rect class="f45-kd" x="0" y="22" width="0" height="16" rx="8"/>${tx(0, 52, 'awake', 'f45-ts')}${tx(360, 52, 'derin', 'f45-ts', 'end')}</svg>`
-        : `<svg class="f45-svg" viewBox="0 0 160 236" role="img" aria-label="Clinical depth bar (representative)">${tx(80, 14, 'clinical depth', 'f45-ts', 'middle')}${tx(80, 28, '(temsilî)', 'f45-ts', 'middle')}
-            <rect class="f45-kd-z" x="62" y="40" width="36" height="170" rx="10"/><rect class="f45-kd" x="62" y="40" width="36" height="0" rx="10"/>${tx(108, 52, 'awake', 'f45-ts')}${tx(108, 208, 'derin', 'f45-ts')}</svg>`;
+            <rect class="f45-kd-z" x="0" y="22" width="360" height="16" rx="8"/><rect class="f45-kd" x="0" y="22" width="0" height="16" rx="8"/>${tx(0, 52, 'awake', 'f45-ts')}${tx(360, 52, 'deep', 'f45-ts', 'end')}</svg>`
+        : `<svg class="f45-svg" viewBox="0 0 160 236" role="img" aria-label="Clinical depth bar (representative)">${tx(80, 14, 'clinical depth', 'f45-ts', 'middle')}${tx(80, 28, '(representative)', 'f45-ts', 'middle')}
+            <rect class="f45-kd-z" x="62" y="40" width="36" height="170" rx="10"/><rect class="f45-kd" x="62" y="40" width="36" height="0" rx="10"/>${tx(108, 52, 'awake', 'f45-ts')}${tx(108, 208, 'deep', 'f45-ts')}</svg>`;
       cK.dataset.dar = dar ? '1' : '';
       kare();
     };

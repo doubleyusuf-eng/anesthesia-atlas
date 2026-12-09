@@ -265,7 +265,7 @@
       if (!B) return;
       const dik = poz === 'dik';
       B.b1.style.opacity = dik ? 1 : 0; B.b1h.style.opacity = dik ? 0 : 1;
-      B.b1t.textContent = dik ? '22 mmHg' : 'yok';
+      B.b1t.textContent = dik ? '22 mmHg' : 'Yok';
       B.b1t.classList.toggle('sonuk', !dik);
       const e = dik && egz;
       B.b2x.style.opacity = e ? 1 : 0; B.b2o.style.opacity = e ? 1 : 0;
@@ -739,7 +739,7 @@
           const renk = satRenk(s);
           e.stop.style.stopColor = renk; e.cikis.style.stroke = renk;
           e.alv.classList.toggle('kapali', k === 'B' && vq === 0);
-          if (k === 'B' && vq === 0) { e.t1.textContent = 'ventilasyon'; e.t2.textContent = 'yok'; }
+          if (k === 'B' && vq === 0) { e.t1.textContent = 'ventilasyon'; e.t2.textContent = 'Yok'; }
           else if (k === 'B' && inf) { e.t1.textContent = dar ? 'PAO₂=PIO₂' : 'PAO₂ = PIO₂'; e.t2.textContent = fmt(b.p, 1) + ' kPa'; }
           else { e.t1.textContent = 'PAO₂'; e.t2.textContent = fmt(b.p, 1) + ' kPa'; }
           e.so2.textContent = q === 0 ? 'kan yok' : 'SO₂ %' + fmt(s * 100, 1);

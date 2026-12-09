@@ -354,7 +354,7 @@
       const gx0 = ch.x0, gb = ch.base, topY = gb - 2.75 * ch.unit - 4;
       h += `<path d="M${gx0 - 6} ${gb} H${gx0 + 10 * ch.slot + 2} M${gx0 - 6} ${gb} V${topY}" style="stroke:var(--muted);stroke-width:1.5;fill:none"/>`;
       h += `<text transform="translate(${gx0 - 14} ${gb - 4}) rotate(-90)" class="fek60-t fek60-m" style="font-size:12.5px" text-anchor="start">postsynaptic response</text>`;
-      h += t(gx0 + 5 * ch.slot, gb + 20, 'uyaran 1 … 10', 'fek60-m', 'middle', 12.5);
+      h += t(gx0 + 5 * ch.slot, gb + 20, 'stimulus 1 … 10', 'fek60-m', 'middle', 12.5);
       h += `<rect x="${gx0}" y="${ch.legY - 10}" width="12" height="12" rx="2" style="fill:var(--c-basic)"/>${t(gx0 + 17, ch.legY, 'AMPA contribution', 'fek60-m', 'start', 12.5)}<rect x="${gx0 + 100}" y="${ch.legY - 10}" width="12" height="12" rx="2" style="fill:var(--accent)"/>${t(gx0 + 117, ch.legY, 'NMDA contribution', 'fek60-m', 'start', 12.5)}`;
       h += t(gx0 + 10 * ch.slot, ch.legY + (n ? 17 : 17), 'schematic · not to scale', 'fek60-m fek60-it', 'end', 12);
       for (let i = 0; i < 10; i++) { const x = gx0 + i * ch.slot + (ch.slot - ch.bw) / 2; h += `<rect class="m-ba" x="${x}" y="${gb}" width="${ch.bw}" height="0" style="fill:var(--c-basic)"/><rect class="m-bn" x="${x}" y="${gb}" width="${ch.bw}" height="0" style="fill:var(--accent)"/>`; }

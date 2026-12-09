@@ -154,7 +154,7 @@
       const gd = S('g', {}, svg); const nd = [];
       for (let i = 0; i < 30; i++) { const x = bx + 10 + rnd() * (bw - 20), y = by + 10 + rnd() * (bh - 20); nd.push([x, y, S('circle', { cx: x, cy: y, r: 3.4, class: 'f69-na-dot' }, gd)]); }
       S('path', { d: `M${bx} ${by} V${by + bh} H${bx + bw} V${by}`, class: 'f69-na-kova' }, svg);
-      T(svg, bx + bw / 2, by + bh / 2 + 4, 'HDS', 'f69-t f69-b f69-onsu', 'middle');
+      T(svg, bx + bw / 2, by + bh / 2 + 4, 'ECF', 'f69-t f69-b f69-onsu', 'middle');
       // oklar
       if (!dar) {
         arrow(svg, 70, 70, bx - 4, 70, 9, 'var(--muted)'); T(svg, 70, 54, 'Intake (diet, intravenous)', 'f69-s');
@@ -219,7 +219,7 @@
         else T(g, 10, 128, 'Osmolar gap = 0', 'f69-s');
         T(g, 10, 146, '2×' + st.na + ' + 2×' + fmt(st.k, 1) + ' + ' + st.glu + ' + ' + st.ure + ' = ' + fmt(calc, 0), 'f69-s f69-mono');
         const f = Math.round(calc * 10) / 10, sc = fmt(f, f % 1 ? 1 : 0);
-        if (st.ek !== 'yok') cap.set(`**Osmolar gap ${ek}.** Measured osmolality − calculated osmolarity; ${EK[st.ek][1].toLocaleLowerCase('tr')} adds osmotically active particles that are not in the formula. Causes: alcohol, hypertriglyceridaemia, methanol, ethylene glycol. [[K1 s. 319]]`);
+        if (st.ek !== 'yok') cap.set(`**Osmolar gap ${ek}.** Measured osmolality − calculated osmolarity; ${EK[st.ek][1].toLocaleLowerCase(document.documentElement.lang || 'tr')} adds osmotically active particles that are not in the formula. Causes: alcohol, hypertriglyceridaemia, methanol, ethylene glycol. [[K1 s. 319]]`);
         else if (st.na === 140 && st.k === 4 && st.glu === 5 && st.ure === 5) cap.reset();
         else cap.set(`**Calculated osmolarity ${sc} mOsmol/L.** Na⁺ and K⁺ are multiplied by two for their accompanying anions. Normal plasma 285–295 mOsmol/L. [[K1 s. 319–320]]`);
       };
@@ -283,13 +283,13 @@
         lab.setAttribute('class', 'f69-t f69-b' + (burst ? ' f69-crit' : ''));
         // ölçek işareti
         mrk.innerHTML = ''; const v = mode === 'dek' && stage === 2 ? 0 : OSM[mode]; const lbl = mode === 'izo' ? 'Same as plasma' : mode === 'dek' && stage === 2 ? 'free water' : '' + v;
-        if (!dar) { S('path', { d: `M${516} ${sc(v)} l12 -7 v14z`, class: 'f69-to-mk' }, mrk); T(mrk, 532, sc(v) + (mode === 'izo' ? 22 : 4), mode === 'izo' ? '≈ 290 (selected)' : (mode === 'su' ? '0 (steril su)' : mode === 'dek' ? '278' : '' + v), 'f69-s f69-b'); T(mrk, 532, sc(290) - 8, '', 'f69-s'); }
+        if (!dar) { S('path', { d: `M${516} ${sc(v)} l12 -7 v14z`, class: 'f69-to-mk' }, mrk); T(mrk, 532, sc(v) + (mode === 'izo' ? 22 : 4), mode === 'izo' ? '≈ 290 (selected)' : (mode === 'su' ? '0 (sterile water)' : mode === 'dek' ? '278' : '' + v), 'f69-s f69-b'); T(mrk, 532, sc(290) - 8, '', 'f69-s'); }
         else { S('path', { d: `M${sc(v)} 222 l-7 -12 h14z`, class: 'f69-to-mk' }, mrk); }
       };
       const ctl = div('f69-ctl', el);
       const setMode = (v) => { mode = v; stage = 1; t = 0; dRaw = v === 'su' ? 1 : target(); clearTimeout(auto); v === 'izo' ? cap.reset() : cap.set(CAP[v]); next.style.display = v === 'dek' ? '' : 'none'; if (RM && v === 'su') { t = 5; dRaw = 1.35; } if (v === 'dek' && !RM) auto = setTimeout(() => go2(), 2200); draw(); };
       const go2 = () => { if (mode !== 'dek' || stage === 2) return; stage = 2; cap.set('**Glucose has been metabolised.** 5% dextrose acts as if free water had been given; but because extracellular osmolarity did not fall acutely, the red cell does not haemolyse. [[K1 s. 320]]'); draw(); };
-      ctl.appendChild(seg('Solution', [['izo', 'Isotonic'], ['hiper', 'Hypertonic'], ['hipo', 'Hypotonic'], ['su', 'Sterile water (IV)'], ['dek', '%5 dekstroz']], mode, setMode));
+      ctl.appendChild(seg('Solution', [['izo', 'Isotonic'], ['hiper', 'Hypertonic'], ['hipo', 'Hypotonic'], ['su', 'Sterile water (IV)'], ['dek', '5% dextrose']], mode, setMode));
       const next = btn('Glucose metabolised →'); next.style.display = mode === 'dek' ? '' : 'none'; next.addEventListener('click', go2); ctl.appendChild(next);
       dRaw = target(); draw();
       const stop = RM ? () => {} : ticker(el, (dt) => { if (mode === 'su') t += dt; const tg = target(); if (Math.abs(dRaw - tg) > 0.001 || mode === 'su') { dRaw = mode === 'su' ? tg : dRaw + (tg - dRaw) * Math.min(1, dt * 4); draw(); } });
@@ -544,9 +544,9 @@
     };
     const TBL = {
       normal: { v: [['Plasma Na⁺', '–', 'normal'], ['Plasma osmolarity', '–', 'normal'], ['Urine osmolarity', '–', 'appropriate to need'], ['Urine volume', '–', 'normal']], k: 'The posterior pituitary secretes ADH as needed.' },
-      santral: { v: [['Plasma Na⁺', '↑', 'hipernatremi'], ['Plasma osmolarity', '↑', 'high'], ['Urine osmolarity', '↓', 'inappropriately low'], ['Urine volume', '↑↑', 'large']], k: 'Large volumes of excessively dilute urine · signs of hypovolaemia. Trigger: e.g. head trauma.' },
-      nefro: { v: [['Plasma Na⁺', '↑', 'hipernatremi'], ['Plasma osmolarity', '↑', 'high'], ['Urine osmolarity', '↓', 'inappropriately low'], ['Urine volume', '↑↑', 'large']], k: 'Same findings, different mechanism. Trigger: e.g. lithium.' },
-      siadh: { v: [['Plasma Na⁺', '↓', 'hiponatremi'], ['Plasma osmolarity', '↓', 'low'], ['Urine osmolarity', '↑', 'inappropriately high'], ['Urine volume', '↓', 'az']], k: 'Headache, nausea, confusion, seizures, coma · sometimes fluid overload.' },
+      santral: { v: [['Plasma Na⁺', '↑', 'hypernatraemia'], ['Plasma osmolarity', '↑', 'high'], ['Urine osmolarity', '↓', 'inappropriately low'], ['Urine volume', '↑↑', 'large']], k: 'Large volumes of excessively dilute urine · signs of hypovolaemia. Trigger: e.g. head trauma.' },
+      nefro: { v: [['Plasma Na⁺', '↑', 'hypernatraemia'], ['Plasma osmolarity', '↑', 'high'], ['Urine osmolarity', '↓', 'inappropriately low'], ['Urine volume', '↑↑', 'large']], k: 'Same findings, different mechanism. Trigger: e.g. lithium.' },
+      siadh: { v: [['Plasma Na⁺', '↓', 'hyponatraemia'], ['Plasma osmolarity', '↓', 'low'], ['Urine osmolarity', '↑', 'inappropriately high'], ['Urine volume', '↓', 'az']], k: 'Headache, nausea, confusion, seizures, coma · sometimes fluid overload.' },
     };
     return mount(el, (dar) => {
       const W = dar ? 360 : 640, H = dar ? 330 : 190;
@@ -763,8 +763,8 @@
   VIZ.f69_kbobrek = (el) => {
     const cap = mkCap(el); let mode = 'norm', nNorm = 1, anim = 1, prev = null;
     const SET = {
-      norm: { pkt: ['out', '%60 emilir'], kalin: ['out', '%30 emilir'], dkt: ['in', '10–50% secreted'], tk: ['in', '5–30% secreted'], at: 80, lab: "%80'e kadar" },
-      dus: { pkt: ['out', '%60 emilir'], kalin: ['out', '%30 emilir'], dkt: ['out', '≈ %2–3 emilir'], tk: ['out', '≈ %5–7 emilir'], at: 1, lab: '≈ 1% excreted' },
+      norm: { pkt: ['out', '60% absorbed'], kalin: ['out', '30% absorbed'], dkt: ['in', '10–50% secreted'], tk: ['in', '5–30% secreted'], at: 80, lab: 'up to 80%' },
+      dus: { pkt: ['out', '60% absorbed'], kalin: ['out', '30% absorbed'], dkt: ['out', '≈ 2–3% absorbed'], tk: ['out', '≈ 5–7% absorbed'], at: 1, lab: '≈ 1% excreted' },
     };
     return mount(el, (dar) => {
       const W = dar ? 360 : 640, H = dar ? 470 : 342;
@@ -791,7 +791,7 @@
           T(side, 470, 18, 'K⁺ excreted', 'f69-t f69-b', 'middle'); T(side, 470, 34, '(relative to the filtered load)', 'f69-s', 'middle');
           S('rect', { x: 456, y: 50, width: 28, height: 190, rx: 4, class: 'f69-nef-bar0' }, side); S('rect', { x: 456, y: 240 - 1.9 * Math.max(v, 0.8), width: 28, height: 1.9 * Math.max(v, 0.8), rx: 3, class: 'f69-kb-bar' }, side);
           T(side, 492, 240 - 1.9 * v - 6, S1.lab, 'f69-s f69-b'); T(side, 470, 258, '0', 'f69-s', 'middle');
-          if (mode === 'dus') { T(side, 446, 286, 'Total reabsorption', 'f69-s f69-b'); T(side, 446, 301, "%99'a kadar", 'f69-s f69-b'); }
+          if (mode === 'dus') { T(side, 446, 286, 'Total reabsorption', 'f69-s f69-b'); T(side, 446, 301, 'up to 99%', 'f69-s f69-b'); }
           else { S('circle', { cx: 458, cy: 286, r: 9, class: 'f69-kb-adr' }, side); T(side, 474, 282, 'Adrenal: K⁺ ↑ →', 'f69-s f69-b f69-clin'); T(side, 474, 297, 'aldosterone (direct)', 'f69-s f69-b f69-clin'); }
           wrapT(side, 446, 326, 'Reabsorption in the PCT and loop is independent of status (fixed).', 26, 'f69-s f69-acci', 14);
         } else {
@@ -825,7 +825,7 @@
     ];
     // id, adım, [x,y,w], başlık, alt, sınıf
     const BX = [
-      ['b1', 1, [160, 10, 320], 'Atrial and pulmonary vessel stretch receptors (low pressure)', 'gerilme ↓', ''],
+      ['b1', 1, [160, 10, 320], 'Atrial and pulmonary vessel stretch receptors (low pressure)', 'stretch ↓', ''],
       ['b2a', 2, [20, 84, 150], 'ANP, BNP ↓', '', 'clin'],
       ['b2b', 2, [230, 84, 380], 'Afferent impulses → medulla oblongata + hypothalamus', '', ''],
       ['na', 3, [10, 146, 150], 'Noradrenaline', '', 'clin'],
@@ -914,7 +914,7 @@
       function upd() {
         const oc = clamp(o, 0, 15), net = Math.max(o > 0 ? ozm(o) : 0, hac(v));
         d1.setAttribute('cx', X(oc)); d1.setAttribute('cy', Y(ozm(oc))); d1.classList.toggle('neg', o < 0); d2.setAttribute('cx', X(v)); d2.setAttribute('cy', Y(hac(v)));
-        nb.setAttribute('y', Y(net)); nb.setAttribute('height', net * ph); tag.textContent = salin ? 'hacim ↑' : '';
+        nb.setAttribute('y', Y(net)); nb.setAttribute('height', net * ph); tag.textContent = salin ? 'volume ↑' : '';
         let t = '', c = null;
         if (salin) { t = 'ADH is secreted despite the increase in volume'; c = '**Hypertonic saline.** Volume rises but so does osmolarity; ADH is secreted and water is retained to correct osmolarity. [[K1 s. 325]]'; }
         else if (v > 7) { t = 'Volume priority (risk of tissue ischaemia)'; c = '**Volume priority.** With a loss of more than 7%, volume regulation takes precedence because of the danger of tissue ischaemia; ADH is secreted even if osmolarity is low. [[K1 s. 325]]'; }
@@ -936,7 +936,7 @@
       afe: { aff: 26, eff: 6, mz: 1, prot: 1, cap: '**Afferent dilatation, efferent constriction.** Glomerular capillary hydrostatic pressure rises; GFR and Na⁺ excretion increase. [[K1 s. 326]]', not: 'glomerular capillary pressure ↑ → GFR ↑' },
       mez: { aff: 14, eff: 14, mz: 0.45, prot: 1, cap: '**Mesangial cell relaxation.** The filtration surface area grows; GFR and Na⁺ excretion increase. [[K1 s. 326]]', not: 'filtration surface area ↑ → GFR ↑' },
       kan: { aff: 14, eff: 14, mz: 1, prot: 1, cap: '**Inhibition of Na⁺ channels in the DCT and collecting duct.** Na⁺ reabsorption is directly reduced. [[K1 s. 326]]', not: 'Na⁺ reabsorption ↓', ch: 1 },
-      ren: { aff: 14, eff: 14, mz: 1, prot: 1, cap: '**Inhibition of renin and aldosterone.** Renin secretion from granular cells and aldosterone secretion from the adrenal are suppressed. [[K1 s. 326]]', not: 'renin ↓ · aldosteron ↓', rn: 1 },
+      ren: { aff: 14, eff: 14, mz: 1, prot: 1, cap: '**Inhibition of renin and aldosterone.** Renin secretion from granular cells and aldosterone secretion from the adrenal are suppressed. [[K1 s. 326]]', not: 'renin ↓ · aldosterone ↓', rn: 1 },
       onk: { aff: 14, eff: 14, mz: 1, prot: 0.35, cap: '**Oncotic pressure falls.** The volume increase relatively dilutes plasma proteins; Starling forces in the glomerulus change in the direction that increases the filtration fraction. [[K1 s. 325–326]]', not: 'πGC ↓ → filtration fraction ↑' },
     };
     const CAP0 = 'Touch an effect; its site in the glomerulus and nephron is highlighted. All of them increase Na⁺ excretion. [[K1 s. 326]]';
@@ -968,7 +968,7 @@
       const xs = S('g', {}, svg);
       // etiketler (ölçeksiz)
       let q = M(165, 196); T(svg, q[0], q[1] + 2, 'afferent', 'f69-s');
-      q = M(372, 246); T(svg, dar ? q[0] - 6 : q[0], q[1] + (dar ? 6 : 8), 'eferent', 'f69-s');
+      q = M(372, 246); T(svg, dar ? q[0] - 6 : q[0], q[1] + (dar ? 6 : 8), 'efferent', 'f69-s');
       q = M(236, 150); T(svg, dar ? q[0] - 36 : q[0] - 70, q[1] - (dar ? 18 : 6), 'granular cells', 'f69-s f69-clin');
       q = M2(575, 112); T(svg, q[0], q[1] - 6, 'DCT / collecting duct', 'f69-s', 'middle');
       q = M(300, 286); T(svg, q[0], q[1] + 8, 'glomerulus', 'f69-s', 'middle');
@@ -1042,7 +1042,7 @@
       };
       draw();
       const ctl = div('f69-ctl', el);
-      ctl.appendChild(seg('K⁺-shifting factor', [['dag', 'Distribution'], ['ins', 'Meal + insulin'], ['b2', 'β₂ (stres, salbutamol)'], ['a', 'α-adrenerjik'], ['asid', 'Metabolic acidosis'], ['alk', 'Metabolic alkalosis']], mode, (v) => { mode = v; v === 'dag' ? cap.reset() : cap.set(M[v].cap); if (RM) val = M[v].v; draw(); }));
+      ctl.appendChild(seg('K⁺-shifting factor', [['dag', 'Distribution'], ['ins', 'Meal + insulin'], ['b2', 'β₂ (stress, salbutamol)'], ['a', 'α-adrenergic'], ['asid', 'Metabolic acidosis'], ['alk', 'Metabolic alkalosis']], mode, (v) => { mode = v; v === 'dag' ? cap.reset() : cap.set(M[v].cap); if (RM) val = M[v].v; draw(); }));
       if (RM) return () => {};
       return ticker(el, (dt) => { const t = M[mode].v; if (Math.abs(val - t) > 0.01) { val += (t - val) * Math.min(1, dt * 3); draw(); } else if (val !== t) { val = t; draw(); } });
     });
@@ -1064,7 +1064,7 @@
       y += gs(t, 0.76, 0.03, 0.2 * vlo);
       return y;
     };
-    const LBL = (k) => { const a = []; if (k >= 5.5 && k < 7) a.push(['T', 'sivri T', 'up']); if (k >= 7) { a.push(['T', 'sivri T', 'up']); a.push(['Q', 'broad QRS', 'up']); } if (k < 3.5 && k >= 3) a.push(['T', 'flattening T', 'up']); if (k < 3) { a.push(['T', 'flat/inverted T', 'dn']); a.push(['P', 'long PR', 'up']); a.push(['U', 'U wave', 'up']); a.push(['S', 'ST depression', 'dn']); } return a; };
+    const LBL = (k) => { const a = []; if (k >= 5.5 && k < 7) a.push(['T', 'peaked T', 'up']); if (k >= 7) { a.push(['T', 'peaked T', 'up']); a.push(['Q', 'broad QRS', 'up']); } if (k < 3.5 && k >= 3) a.push(['T', 'flattening T', 'up']); if (k < 3) { a.push(['T', 'flat/inverted T', 'dn']); a.push(['P', 'long PR', 'up']); a.push(['U', 'U wave', 'up']); a.push(['S', 'ST depression', 'dn']); } return a; };
     const TED = {
       ca: { ad: 'Ca²⁺', cap: '**Calcium (10 mL of 10% CaCl₂).** Ca²⁺ binds to the outer surface of the membrane, the local density of positive charge makes the inside of the cell relatively more negative and the RMP is stabilised; K⁺ does not change. [[K1 s. 327]]', rozet: 'Cardioprotection: K⁺ unchanged · dose: 10 mL of 10% CaCl₂', d: 0, tip: 'ca' },
       ins: { ad: 'Insulin/dextrose', cap: '**Insulin/dextrose.** Increases cellular K⁺ uptake; total body K⁺ does not change. [[K1 s. 327]]', rozet: 'Total body K⁺ unchanged', d: 0.9, tip: 'kay' },
@@ -1090,7 +1090,7 @@
       };
       const zs = svgRoot(160, 130, 'Membrane potential: depolarisation in hyperkalaemia, hyperpolarisation in hypokalaemia', dar, row); zs.setAttribute('class', 'f69-svg f69-ek-zar');
       S('line', { x1: 14, x2: 150, y1: 38, y2: 38, class: 'f69-ek-th' }, zs); T(zs, 148, 32, 'threshold', 'f69-s', 'end'); const rmpL = S('line', { x1: 14, x2: 150, class: 'f69-ek-rmp' }, zs); const rmpT = T(zs, 14, 0, 'RMP', 'f69-s f69-b'); const zt = T(zs, 80, 122, '', 'f69-s f69-b', 'middle');
-      const zdraw = () => { const y = clamp(86 - (K - 4.5) * 10, 50, 108); rmpL.setAttribute('y1', y); rmpL.setAttribute('y2', y); rmpT.setAttribute('y', y - 6); zt.textContent = K > 6 ? 'depolarizasyon' : K < 3 ? 'hiperpolarizasyon' : ''; };
+      const zdraw = () => { const y = clamp(86 - (K - 4.5) * 10, 50, 108); rmpL.setAttribute('y1', y); rmpL.setAttribute('y2', y); rmpT.setAttribute('y', y - 6); zt.textContent = K > 6 ? 'depolarisation' : K < 3 ? 'hyperpolarisation' : ''; };
       const ctl = div('f69-ctl', el); const panel = div('f69-kk-panel', el);
       const body = (tip) => {
         const s = svgRoot(300, 110, 'K⁺ movement between cell and plasma', dar, panel); s.setAttribute('class', 'f69-svg f69-kk-body'); const m1 = 'f69-mkk' + (++UID); marker(s, 'var(--c-basic)', m1);

@@ -63,7 +63,7 @@
       let svg = S.ok([ [sol, 203], [son, 203] ]) + S.t(sol, 229, 'Before') + S.t(son, 229, 'After', sag);
       if (kesit) svg += cubuk(S, ortaX - 10, 46, 20, 140, 'basic-soft') + S.t(ortaX, 31, 'Time of measurement', orta);
       else {
-        svg += S.t(sol, 31, geri ? 'Exposure history' : atama ? 'Atama' : 'Exposure') +
+        svg += S.t(sol, 31, geri ? 'Exposure history' : atama ? 'Assignment' : 'Exposure') +
           S.t(son, 31, geri ? 'Case / control' : 'Outcome', sag);
       }
       for (let i = 0; i < 6; i++) {
@@ -275,9 +275,9 @@
   });
 
   VIZ.fk29_sprey = el => sahne(el, 'Two groups on the same risk axis', {
-    secenek: sec('Sample',['20 000 fok','100 fok']),
+    secenek: sec('Sample',['20 000 seals','100 seals']),
     ciz(S,t,p) {
-      const buyuk = p.kip === '20 000 fok', n = buyuk ? 10000 : 50;
+      const buyuk = p.kip === '20 000 seals', n = buyuk ? 10000 : 50;
       const sayilar = buyuk ? [680,600] : [4,2], x = v => 29 + v*(S.w-65)/8;
       let svg = '';
       const risk = sayilar.map(v => 100*v/n);
@@ -291,7 +291,7 @@
       return svg + ciz(S,x(0),194,x(8),194,'muted') +
         [0,2,4,6,8].map(v => ciz(S,x(v),191,x(v),198) + S.t(x(v),216,v+'\x25',orta)).join('') +
         S.t(S.w/2,234,'Risk difference · '+tr(risk[0]-risk[1])+' percentage points',orta);
-    }, metin: p => (p.kip === '20 000 fok' ? 'The risk of attack is 6.8% with placebo and 6.0% with spray (p = 0.02).' :
+    }, metin: p => (p.kip === '20 000 seals' ? 'The risk of attack is 6.8% with placebo and 6.0% with spray (p = 0.02).' :
       'The risk of attack is 8% with placebo and 4% with spray. In the small sample, p = 0.4.') + ' [[K6 s. 468–469]]',
   });
 
@@ -333,7 +333,7 @@
       const cells=[30,20,5,45], highlight={'Sensitivity':[0,2],'Specificity':[3,1],'PPV':[0,1],'NPV':[3,2]}[p.kip];
       const step=Math.min(13,(S.w-120)/21), start=S.w*.28, col=(S.w-start)/2;
       let svg=S.t(start+col*.5,27,'Removed',orta)+S.t(start+col*1.5,27,'Did not remove',orta)+
-        S.t(14,70,['Delirium','var'])+S.t(14,151,['Delirium','yok'])+
+        S.t(14,70,['Delirium','var'])+S.t(14,151,['Delirium','absent'])+
         ciz(S,14,113,S.w-16,113,'line')+ciz(S,start+col,36,start+col,190,'line');
       cells.forEach((count,k)=>{
         const left=start+col*((k%2)+.5)-4.5*step, top=k<2?52:132;

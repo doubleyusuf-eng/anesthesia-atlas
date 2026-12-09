@@ -1193,7 +1193,7 @@
       const dogru = SEN[bekle.yeni].ilk;
       kok.querySelectorAll('[data-cev]').forEach((b) => { b.disabled = true; const j = +b.dataset.cev; b.className = 'btn ghost f19-kucuk' + (j === dogru ? ' dogru' : j === i ? ' yanlis' : ''); });
       O.geri.className = 'f19-geri ' + (i === dogru ? 'iyi' : 'kotu');
-      yaz(O.geri, i === dogru ? 'Doğru.' : `Değil: ilk bozulan basamak ${BAS[dogru].toLocaleLowerCase('tr')}.`);
+      yaz(O.geri, i === dogru ? 'Doğru.' : `Değil: ilk bozulan basamak ${BAS[dogru].toLocaleLowerCase(document.documentElement.lang || 'tr')}.`);
       O.soru._cev = true; bekle = null;
       uygula();
     };

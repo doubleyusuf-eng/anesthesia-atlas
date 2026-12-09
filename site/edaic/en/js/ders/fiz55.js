@@ -272,7 +272,7 @@
     const ten = mk('rect', { y: P.st[0] - 14, width: 14, height: P.st[1] + P.sh - P.st[0] + 28, rx: 3, class: 'f55-ten' }, svg);
     const load = mk('rect', { y: P.cy - 22, width: P.ldw, height: 44, rx: 8, class: 'f55-load' }, svg), loadT = txt(svg, 0, P.cy + 5, 'load', 'f55-t', 'middle');
     const ig = igcik(svg, { cx: P.ig.cx, cy: P.cy, w: P.ig.w, h: P.ig.h, e0: P.ig.e0 });
-    const lblG = txt(svg, 0, P.cy - P.ig.h * 0.75 - 6, 'gergin', 'f55-t f55-tg', 'middle');
+    const lblG = txt(svg, 0, P.cy - P.ig.h * 0.75 - 6, 'tense', 'f55-t f55-tg', 'middle');
     // aksonlar
     const xrOf = (c) => P.x0 + P.L0 * (1 - 0.25 * c);
     const dA = (xr) => dar ? [`M${P.aS[0]} ${P.aS[1] + 15}V${P.st[0] + P.sh / 2}H${xr - 10}`, `M${P.aS[0]} ${P.st[0] + P.sh / 2}V${P.st[1] + P.sh / 2}H${xr - 10}`]
@@ -296,14 +296,14 @@
       const F0 = P.ig.w, F1 = F0 - 0.25 * P.L0 * c, uc = ag ? 1 - (0.25 * P.L0 * c) / (2 * P.ig.e0) : 1;
       ig.set({ len: F1 / F0, uc, slack: ag ? 0 : c });
       ig.g.setAttribute('transform', `translate(${(-(F0 - F1) / 2).toFixed(1)},0)`);
-      lblG.setAttribute('x', P.ig.cx - (F0 - F1) / 2); lblG.textContent = c > 0.5 ? (ag ? 'gergin' : 'slack') : '';
+      lblG.setAttribute('x', P.ig.cx - (F0 - F1) / 2); lblG.textContent = c > 0.5 ? (ag ? 'tense' : 'slack') : '';
       dA(xr).forEach((d, i) => axA[i].setAttribute('d', d)); dG(xr).forEach((d, i) => axG[i].setAttribute('d', d));
       const act = S.ph === 'up' || S.ph === 'hold' || (S.ph === 'done' && RM);
       axA.forEach((p) => p.classList.toggle('act', act)); axG.forEach((p) => { p.classList.toggle('act', act && ag); p.classList.toggle('off', !ag); });
       aS.classList.toggle('act', act); gS.classList.toggle('act', act && ag); gS.classList.toggle('off', !ag);
       // gerginlik yayı
       const gev = ag ? 0 : c; spr.setAttribute('d', coSpring(sprX[0], sprX[1], sprY, lerp(4, 14, gev), 9));
-      sprT.textContent = gev > 0.5 ? 'slack' : 'gergin';
+      sprT.textContent = gev > 0.5 ? 'slack' : 'tense';
       warn.textContent = !ag && c > 0.6 ? 'spindle insensitive' : '';
     }
     const rate = () => { const c = S.c; return S.mod === 'ag' ? 4 : 4 * clamp(1 - c * 1.6, 0, 1); };
@@ -363,7 +363,7 @@
     const iy = H - 40;
     const sx = P.ibX, px2 = P.spCx;
     mk('path', { d: `M${sx - 28} ${iy}H${sx - 4}M${sx + 4} ${iy}H${sx + 28}`, class: 'f55-ico' }, svg); txt(svg, sx, iy + 20, 'seri', 'f55-t', 'middle');
-    mk('path', { d: `M${px2 - 24} ${iy - 6}H${px2 + 24}M${px2 - 24} ${iy + 6}H${px2 + 24}`, class: 'f55-ico' }, svg); txt(svg, px2, iy + 20, 'paralel', 'f55-t', 'middle');
+    mk('path', { d: `M${px2 - 24} ${iy - 6}H${px2 + 24}M${px2 - 24} ${iy + 6}H${px2 + 24}`, class: 'f55-ico' }, svg); txt(svg, px2, iy + 20, 'parallel', 'f55-t', 'middle');
     function draw() {
       const s = S.s, iso = S.mod === 'iso', sh = iso ? 0 : P.shift * s, mE = P.mx1 + sh, T = s;
       strips.forEach((r, i) => { r.setAttribute('width', mE - P.mx0); const th = P.sh + (iso ? 5 * s : 0); r.setAttribute('height', th); r.setAttribute('y', P.st[i] - (i ? 0 : iso ? 5 * s : 0)); r.classList.toggle('kas', iso && s > 0.1); });
@@ -464,7 +464,7 @@
     mk('ellipse', { cx: 311, cy: 98, rx: 20, ry: 12, class: 'f55-drg' }, svg);
     txt(svg, dar ? 352 : 311, 72, 'Dorsal root ganglion', 'f55-t', dar ? 'end' : 'middle');
     const inen = mk('path', { d: 'M165 6V62', class: 'f55-inen' }, svg); mk('path', { d: 'M159 54L165 62L171 54', class: 'f55-inen f55-inen-h' }, svg);
-    txt(svg, 174, 22, 'inen girdiler (beyin)', 'f55-tm');
+    txt(svg, 174, 22, 'descending inputs (brain)', 'f55-tm');
     // yollar (altta)
     const paths = {
       ia: mk('path', { d: Pia, class: 'f55-ax f55-ax-ia' }, svg), br: mk('path', { d: Pbr, class: 'f55-ax f55-ax-ia' }, svg),
@@ -473,13 +473,13 @@
     // nöronlar
     const aq = mk('circle', { cx: 230, cy: 236, r: 14, class: 'f55-soma f55-soma-a' }, svg), ah = mk('circle', { cx: 125, cy: 236, r: 14, class: 'f55-soma f55-soma-a' }, svg);
     txt(svg, 230, 241, 'α', 'f55-t f55-sl', 'middle'); txt(svg, 125, 241, 'α', 'f55-t f55-sl', 'middle');
-    txt(svg, 238, 268, 'α · kuadriseps', 'f55-t'); txt(svg, 117, 268, 'α · hamstring', 'f55-t', 'end');
+    txt(svg, 238, 268, 'α · quadriceps', 'f55-t'); txt(svg, 117, 268, 'α · hamstring', 'f55-t', 'end');
     const inter = mk('circle', { cx: 180, cy: 182, r: 9, class: 'f55-soma f55-soma-i' }, svg); txt(svg, 180, 186, '−', 'f55-t f55-sl', 'middle'); txt(svg, 168, 176, 'interneuron', 'f55-tm', 'end');
     const gsoma = mk('circle', { cx: 178, cy: 248, r: 11, class: 'f55-soma f55-soma-g f55-jen' }, svg), gtx = txt(svg, 178, 252, 'γ', 'f55-t f55-sl f55-jen', 'middle');
     // sinapslar
-    const s1 = mk('g', { class: 'f55-syn' }, svg); mk('circle', { cx: 234, cy: 214, r: 8, class: 'f55-plus' }, s1); txt(s1, 234, 218, '+', 'f55-t f55-sl', 'middle'); const s1t = txt(s1, 246, 210, 'glutamat', 'f55-tm');
+    const s1 = mk('g', { class: 'f55-syn' }, svg); mk('circle', { cx: 234, cy: 214, r: 8, class: 'f55-plus' }, s1); txt(s1, 234, 218, '+', 'f55-t f55-sl', 'middle'); const s1t = txt(s1, 246, 210, 'glutamate', 'f55-tm');
     const s0 = mk('g', { class: 'f55-syn f55-s0' }, svg); mk('circle', { cx: 214, cy: 172, r: 7, class: 'f55-plus' }, s0); txt(s0, 214, 176, '+', 'f55-t f55-sl', 'middle');
-    const s2 = mk('g', { class: 'f55-syn' }, svg); mk('circle', { cx: 132, cy: 214, r: 8, class: 'f55-minus' }, s2); txt(s2, 132, 218, '−', 'f55-t f55-sl', 'middle'); txt(s2, 120, 208, 'glisin', 'f55-tm', 'end');
+    const s2 = mk('g', { class: 'f55-syn' }, svg); mk('circle', { cx: 132, cy: 214, r: 8, class: 'f55-minus' }, s2); txt(s2, 132, 218, '−', 'f55-t f55-sl', 'middle'); txt(s2, 120, 208, 'glycine', 'f55-tm', 'end');
     // terminal dallar (α-kuadriseps)
     const tq = dar ? [60, 358] : [372, 150];
     mk('path', { d: `M${tq[0]} ${tq[1]}l-9 -9M${tq[0]} ${tq[1]}v-9M${tq[0]} ${tq[1]}l9 -9`, class: 'f55-ax f55-ax-a f55-term' }, svg);
@@ -586,14 +586,14 @@
       pg: 'M90 215V248H318V150H372', pa: 'M200 215V268H336V196H356', pi: 'M467 128V70H200V185', syn: [200, 185], dmg: [60, 120, 100], dlab: [128, 104], bd: [[150, 248], [400, 112], [330, 70], [226, 190], [612, 150]],
       gau: [340, 262, 280], gy: 252, tl: [30, 610, 318], tx: [70, 280, 480], q: [112, 176],
     };
-    el.innerHTML = `<div class="f55-ctl">${seg('Stage', 'p', [['0', 'Normal'], ['1', dar ? 'Acute injury' : 'Acute spinal cord injury'], ['2', dar ? '≈ 2 hafta' : '≈ 2 weeks later']], String(S.ph))}<div class="btn-row"><button type="button" class="btn" data-a="oyn">Play</button></div></div>
+    el.innerHTML = `<div class="f55-ctl">${seg('Stage', 'p', [['0', 'Normal'], ['1', dar ? 'Acute injury' : 'Acute spinal cord injury'], ['2', dar ? '≈ 2 weeks' : '≈ 2 weeks later']], String(S.ph))}<div class="btn-row"><button type="button" class="btn" data-a="oyn">Play</button></div></div>
       <div class="f55-sv"></div>
       <ol class="f55-halka"><li><b>1</b> γ stimulation</li><li><b>2</b> ends shorten, middle region stretched</li><li><b>3</b> Ia firing ↑</li><li><b>4</b> α-motor neuron</li><li><b>5</b> extrafusal contraction = tone</li></ol>`;
     const svg = svgOf(el.querySelector('.f55-sv'), W, H, 'Descending supraspinal neurons, γ- and α-motor neurons, muscle spindle and extrafusal fibres; γ loop and muscle tone indicator');
     const [bx0, by0, bw, bh] = P.brain; mk('rect', { x: bx0, y: by0, width: bw, height: bh, rx: 10, class: 'f55-brain' }, svg); txt(svg, bx0 + bw / 2, by0 + bh / 2 + 4, 'descending extrapyramidal supraspinal neurons', 'f55-t', 'middle');
     mk('rect', { x: P.cord[0], y: P.cord[1], width: P.cord[2], height: P.cord[3], rx: 30, class: 'f55-cord' }, svg); txt(svg, P.cord[0] + P.cord[2] - 14, P.cord[1] + 22, 'Spinal cord', 'f55-tm', 'end');
     const inen = mk('path', { d: `M${P.bx} ${by0 + bh}V${P.g[1] - 16}`, class: 'f55-inen strong' }, svg); mk('path', { d: `M${P.bx - 6} ${P.g[1] - 24}L${P.bx} ${P.g[1] - 16}L${P.bx + 6} ${P.g[1] - 24}`, class: 'f55-inen f55-inen-h strong' }, svg);
-    const dmg = mk('g', {}, svg); mk('path', { d: `M${P.dmg[0]} ${P.dmg[2]}H${P.dmg[1]}`, class: 'f55-dmg' }, dmg); txt(dmg, P.dlab[0], P.dlab[1], 'hasar', 'f55-t f55-dtx');
+    const dmg = mk('g', {}, svg); mk('path', { d: `M${P.dmg[0]} ${P.dmg[2]}H${P.dmg[1]}`, class: 'f55-dmg' }, dmg); txt(dmg, P.dlab[0], P.dlab[1], 'damage', 'f55-t f55-dtx');
     // kas
     mk('rect', { x: P.wall[0], y: P.wall[1], width: P.wall[2], height: P.wall[3], rx: 3, class: 'f55-ten' }, svg);
     const strips = [0, 1].map(() => mk('rect', { x: P.mx0, width: P.mw, rx: 9, class: 'f55-ext' }, svg));
@@ -609,10 +609,10 @@
     const [gx, gy0, gw] = [P.gau[0], P.gau[1], P.gau[2]], gy = P.gy;
     txt(svg, gx, gy, 'Muscle tone', 'f55-t'); mk('rect', { x: gx, y: gy0 + (dar ? 0 : 4), width: gw, height: 12, rx: 6, class: 'f55-trk f55-trk3' }, svg);
     const ty = gy0 + (dar ? 6 : 10), mark = mk('circle', { cy: ty, r: 9, class: 'f55-mark' }, svg);
-    txt(svg, gx, ty + 26, 'flask', 'f55-tm'); txt(svg, gx + gw / 2, ty + 26, 'normal', 'f55-tm', 'middle'); txt(svg, gx + gw, ty + 26, 'spastik', 'f55-tm', 'end');
+    txt(svg, gx, ty + 26, 'flask', 'f55-tm'); txt(svg, gx + gw / 2, ty + 26, 'normal', 'f55-tm', 'middle'); txt(svg, gx + gw, ty + 26, 'spastic', 'f55-tm', 'end');
     // zaman çizelgesi
     mk('line', { x1: P.tl[0], x2: P.tl[1], y1: P.tl[2], y2: P.tl[2], class: 'f55-axis' }, svg);
-    ['normal', 'hasar', '≈ 2 hafta'].forEach((t, i) => { mk('line', { x1: P.tx[i], x2: P.tx[i], y1: P.tl[2] - 5, y2: P.tl[2] + 5, class: 'f55-axis' }, svg); txt(svg, P.tx[i], P.tl[2] + 22, t, 'f55-tm', 'middle'); });
+    ['normal', 'damage', '≈ 2 weeks'].forEach((t, i) => { mk('line', { x1: P.tx[i], x2: P.tx[i], y1: P.tl[2] - 5, y2: P.tl[2] + 5, class: 'f55-axis' }, svg); txt(svg, P.tx[i], P.tl[2] + 22, t, 'f55-tm', 'middle'); });
     const tdot = mk('circle', { cy: P.tl[2], r: 6, class: 'f55-mark' }, svg);
     function draw() {
       const L = S.lv, ph = S.ph;

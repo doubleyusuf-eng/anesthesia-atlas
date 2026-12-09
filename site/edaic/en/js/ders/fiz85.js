@@ -98,7 +98,7 @@
     baslik: 'Ageing of the CNS, kidney, liver and endocrine system',
     adimlar: [
       {
-        ad: 'SSS',
+        ad: 'CNS',
         metin: REF('With cell loss, brain weight and CMRO₂ fall (CBF −10–20%); hearing loss is very common, visual impairment affects ~1/3, and cognitive impairment affects 20% of those over 80 years of age. [[K1 s. 424]]'),
         ciz: (S) => {
           const cx = S.w / 2, bw = S.dar ? 340 : 500, bx = cx - bw / 2;

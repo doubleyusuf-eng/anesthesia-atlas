@@ -252,8 +252,8 @@
       const ic = (t) => t > t0 + 0.08 && t < T - 0.06;
       if (kos === 'normal' || kos === 'blok') ev.P.forEach((p, i) => { const ta = p + 0.1; if (!ic(ta)) return; const top = ev.top[i]; et.push(`<text class="f38-balon${top ? ' crit' : ''}" x="${X(ta).toFixed(1)}" y="${(YC(cvp(ta)) - 9).toFixed(1)}" text-anchor="middle">${top ? 'top a' : 'a'}</text>`); });
       if (kos === 'blok') ev.P.forEach((p) => { if (ic(p + 0.035)) et.push(`<text class="f38-balon-k" x="${X(p + 0.035).toFixed(1)}" y="${(YE(0.16) - 6).toFixed(1)}" text-anchor="middle">P</text>`); });
-      if (kos === 'af') ev.Q.forEach((q) => { const ta = q - 0.06; if (!ic(ta)) return; const x = X(ta).toFixed(1); et.push(`<line class="f38-ayok" x1="${x}" x2="${x}" y1="${YC(2.2)}" y2="${YC(6.4)}"/><text class="f38-balon-k" x="${x}" y="${YC(6.4) - 5}" text-anchor="middle">a yok</text>`); });
-      if (kos === 'tr') ev.Q.forEach((q) => { const ta = q + 0.25; if (!ic(ta)) return; et.push(`<text class="f38-balon crit" x="${X(ta).toFixed(1)}" y="${(YC(cvp(ta)) - 9).toFixed(1)}" text-anchor="middle">dev v</text>`); });
+      if (kos === 'af') ev.Q.forEach((q) => { const ta = q - 0.06; if (!ic(ta)) return; const x = X(ta).toFixed(1); et.push(`<line class="f38-ayok" x1="${x}" x2="${x}" y1="${YC(2.2)}" y2="${YC(6.4)}"/><text class="f38-balon-k" x="${x}" y="${YC(6.4) - 5}" text-anchor="middle">no a wave</text>`); });
+      if (kos === 'tr') ev.Q.forEach((q) => { const ta = q + 0.25; if (!ic(ta)) return; et.push(`<text class="f38-balon crit" x="${X(ta).toFixed(1)}" y="${(YC(cvp(ta)) - 9).toFixed(1)}" text-anchor="middle">giant v</text>`); });
       etk.innerHTML = et.join('');
     };
     const durumHtml = () => {
@@ -392,8 +392,8 @@
       }
       const dz = okunan > 8 ? ['High', 'yuk'] : okunan < 2 ? ['Low', 'dus'] : ['Normal', 'nor'];
       q('sayi').textContent = 'CVP ≈ ' + fmt(okunan) + ' mmHg';
-      const so = q('soz'); so.textContent = dz[0] + (h ? ' (okunan)' : ''); so.setAttribute('class', 'f38-t f38-soz-' + dz[1]);
-      hv.textContent = h === 0 ? '0 cm' : (h > 0 ? '+' : '−') + Math.abs(h) + ' cm · okuma ' + (h > 0 ? '−' : '+') + fmt(Math.abs(K * h)) + ' mmHg';
+      const so = q('soz'); so.textContent = dz[0] + (h ? ' (read)' : ''); so.setAttribute('class', 'f38-t f38-soz-' + dz[1]);
+      hv.textContent = h === 0 ? '0 cm' : (h > 0 ? '+' : '−') + Math.abs(h) + ' cm · reading ' + (h > 0 ? '−' : '+') + fmt(Math.abs(K * h)) + ' mmHg';
       if (yaz !== false) {
         const p = [];
         if (h < 0) p.push('<b>Transducer below RA level.</b> The displayed CVP is higher than the true value.');
@@ -445,7 +445,7 @@
 
     const ciz = () => {
       const kutular = [['CVP', ''], ['RAP', ''], ['RVEDP / RVEDV', '(RV preload)'], ['LVEDP / LVEDV', '(LV preload)'], ['CO', '']];
-      const okEt = ['good approximation', 'kabaca', 'kabaca', 'etkiler'];
+      const okEt = ['good approximation', 'roughly', 'roughly', 'affects'];
       let B, oklar = '', zayif, S, C, H;
       if (!dar) {
         H = 410;

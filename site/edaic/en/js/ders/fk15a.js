@@ -66,7 +66,7 @@
     param: [{ id: 'aci', ad: 'Angle of incidence', min: 0, max: 89, adim: 1, deger: 30, birim: '°' }],
     ciz: (S, t, p) => isinlar(S, t, p.aci, Math.asin(Math.sin(p.aci * rad) / 1.5) / rad, false, false),
     metin: p => 'Incidence ' + derece(p.aci) + ' · Refraction ' + derece(Math.asin(Math.sin(p.aci * rad) / 1.5) / rad) +
-      ' (hava ≈ 1, cam ≈ 1,5). [[K6 s. 261–262]]'
+      ' (air ≈ 1, glass ≈ 1.5). [[K6 s. 261–262]]'
   });
 
   const esikler = ['Below the critical angle', 'At the critical angle', 'Above the critical angle'];

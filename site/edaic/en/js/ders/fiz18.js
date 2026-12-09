@@ -138,7 +138,7 @@
       const [bx, by, bw, bh] = L.box, [ox, oy, ow, oh] = L.oranK;
       let h = taramaDef('f18-tarama-rq');
       h += `<rect class="f18-hucre" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="16"/>`;
-      h += T(L.boxT[0][0], L.boxT[0][1], 'f18-lbm', 'aerobik', 'middle') + T(L.boxT[1][0], L.boxT[1][1], 'f18-lbm', 'metabolizma', 'middle');
+      h += T(L.boxT[0][0], L.boxT[0][1], 'f18-lbm', 'aerobic', 'middle') + T(L.boxT[1][0], L.boxT[1][1], 'f18-lbm', 'metabolism', 'middle');
       h += T(L.sub[0], L.sub[1], 'f18-sub', S.et, 'middle');
       h += `<rect class="f18-oran-k" x="${ox}" y="${oy}" width="${ow}" height="${oh}" rx="10"/>`;
       if (dar) {
@@ -513,7 +513,7 @@
       h += `<line class="f18-eksen" x1="${L.ax}" x2="${L.ax}" y1="${L.y0}" y2="${L.yT}"/><line class="f18-eksen" x1="${L.ax}" x2="${L.kx}" y1="${L.y0}" y2="${L.y0}"/>`;
       h += `<rect class="f18-pill" data-k="ghR" rx="4" height="17"/>`;
       ['v0', 'v1', 'v2', 'ghT'].forEach((k) => { h += `<text data-k="${k}" text-anchor="middle"></text>`; });
-      [['PIO₂', 'inspire'], ['PAO₂', 'hesaplanan'], ['PaO₂', 'measured']].forEach(([a, b], i) => { h += T(L.bx[i] + w / 2, L.alt[0], 'f18-lb', a, 'middle') + T(L.bx[i] + w / 2, L.alt[1], 'f18-tk', b, 'middle'); });
+      [['PIO₂', 'inspire'], ['PAO₂', 'calculated'], ['PaO₂', 'measured']].forEach(([a, b], i) => { h += T(L.bx[i] + w / 2, L.alt[0], 'f18-lb', a, 'middle') + T(L.bx[i] + w / 2, L.alt[1], 'f18-tk', b, 'middle'); });
       h += `<g class="f18-aa-g" data-k="aaG"><line class="f18-aa-l" data-k="aaL"/><path class="f18-aa-b" data-k="aaB"/>${T(L.lx, 0, 'f18-aa-t1', 'A–a', 'start', ' data-k="aaT1"')}${T(L.lx, 0, 'f18-aa-t2', '', 'start', ' data-k="aaT2"')}</g>`;
       sahne.innerHTML = svgAc(L, 'Bar chart: inspired PIO₂, calculated PAO₂ and measured PaO₂; the difference between PAO₂ and PaO₂ is the A–a gradient', h);
       sahne.querySelectorAll('[data-k]').forEach((n) => { E[n.dataset.k] = n; });
@@ -936,7 +936,7 @@
       let h = defs;
       // panel 1 · FiO₂
       h += `<g class="f18-uc-p" data-p="fi">${kutu('fi', 10, 10, 226, 220)}`
-        + T(24, 36, 'f18-uc-bas fi', 'FiO₂') + T(24, 54, 'f18-uc-alt', 'inspire O₂ fraksiyonu')
+        + T(24, 36, 'f18-uc-bas fi', 'FiO₂') + T(24, 54, 'f18-uc-alt', 'inspired O₂ fraction')
         + T(123, 93, 'f18-uc-zin', 'FiO₂ ↑ → PAO₂ ↑', 'middle')
         + `<rect class="f18-uc-orn-k" x="24" y="108" width="198" height="50" rx="6"/>`
         + T(123, 128, 'f18-uc-orn', 'FiO₂ 0.21 → 0.3', 'middle') + T(123, 149, 'f18-uc-orn', `PAO₂ ${PA0} → ${PAFI} kPa`, 'middle')
@@ -950,7 +950,7 @@
           + eksen(gx0, gx1, top, base, 'PB', 'altitude →', 261)
           + `<path class="f18-uc-egri pb" d="${yol(gx0, gx1, top, base, pbY, 0)}"/>`
           + nokta(X(0), pbY(0, top, base), 'f18-uc-n pb') + nokta(X(uT), pbY(uT, top, base), 'f18-uc-n pb')
-          + T(X(0) + 9, 70, 'f18-uc-gl', 'deniz 101,3 kPa') + T(X(uT) + 8, pbY(uT, top, base) - 3, 'f18-uc-gl', 'Tibetan Plateau 65 kPa')
+          + T(X(0) + 9, 70, 'f18-uc-gl', 'sea level 101.3 kPa') + T(X(uT) + 8, pbY(uT, top, base) - 3, 'f18-uc-gl', 'Tibetan Plateau 65 kPa')
           + T(gx1, 72, 'f18-uc-kn', 'exponential fall', 'end') + T(gx1, 85, 'f18-uc-kn', '(Chapter 87)', 'end')
           + T(360, 187, 'f18-uc-zin k15', 'PB ↓ → PAO₂ ↓', 'middle')
           + T(360, 208, 'f18-uc-sat', `Tibet: PAO₂ ${PA0} → ${PATIB} kPa`, 'middle') + T(360, 223, 'f18-uc-kn', '(if PaCO₂ stays at 5.3 kPa)', 'middle') + '</g>';
@@ -963,7 +963,7 @@
           + eksen(gx0, gx1, top, base, 'PaCO₂', 'V̇A →', 496)
           + `<path class="f18-uc-egri va" d="${yol(gx0, gx1, top, base, pcY, 0.054)}"/>`
           + nokta(X(u1), pcY(u1, top, base), 'f18-uc-n va') + nokta(X(u2), pcY(u2, top, base), 'f18-uc-n va')
-          + T(X(u1) + 9, pcY(u1, top, base) - 2, 'f18-uc-gl', 'hipoventilasyon') + T(gx1, pcY(u2, top, base) - 11, 'f18-uc-gl', 'hiperventilasyon', 'end')
+          + T(X(u1) + 9, pcY(u1, top, base) - 2, 'f18-uc-gl', 'hypoventilation') + T(gx1, pcY(u2, top, base) - 11, 'f18-uc-gl', 'hyperventilation', 'end')
           + T(gx1, 100, 'f18-uc-kn', 'PaCO₂ ∝ 1/V̇A', 'end') + T(gx1, 113, 'f18-uc-kn', '(Chapter 11)', 'end')
           + T(597, 181, 'f18-uc-ok3', 'V̇A ↑ → PaCO₂ ↓ → PAO₂ ↑', 'middle') + T(597, 199, 'f18-uc-ok3', 'V̇A ↓ → PaCO₂ ↑ → PAO₂ ↓', 'middle')
           + T(597, 220, 'f18-uc-kn12', `opioid: PaCO₂ 9 → PAO₂ ${PAOP} kPa`, 'middle') + '</g>';
@@ -977,7 +977,7 @@
         + `<rect class="f18-uc-bar" x="340" y="262" width="12" height="90" rx="2"/>`
         + `<rect class="f18-uc-kap" x="362" y="262" width="248" height="90" rx="8"/>`
         + T(346, 256, 'f18-uc-kn', 'alveolar–capillary barrier', 'middle')
-        + T(122, 282, 'f18-uc-lb', 'alveol') + T(122, 301, 'f18-uc-orn', '', '', ' data-k="pa"')
+        + T(122, 282, 'f18-uc-lb', 'alveolus') + T(122, 301, 'f18-uc-orn', '', '', ' data-k="pa"')
         + T(374, 282, 'f18-uc-lb2', 'pulmonary capillary blood')
         + `<line class="f18-uc-o2" x1="230" y1="318" x2="478" y2="318" marker-end="url(#f18-uc-ok2)"/>`
         + T(416, 306, 'f18-uc-o2t', 'O₂ diffusion', 'middle')
@@ -992,7 +992,7 @@
       // panel 1
       {
         const y0 = P[0];
-        h += `<g class="f18-uc-p" data-p="fi">${kutu('fi', 8, y0, 324, PH)}` + baslik(y0, 'fi', 'FiO₂', 'inspire O₂ fraksiyonu')
+        h += `<g class="f18-uc-p" data-p="fi">${kutu('fi', 8, y0, 324, PH)}` + baslik(y0, 'fi', 'FiO₂', 'inspired O₂ fraction')
           + T(170, y0 + 74, 'f18-uc-zin', 'FiO₂ ↑ → PAO₂ ↑', 'middle')
           + `<rect class="f18-uc-orn-k" x="22" y="${y0 + 86}" width="296" height="46" rx="6"/>`
           + T(170, y0 + 105, 'f18-uc-orn', 'FiO₂ 0.21 → 0.3', 'middle') + T(170, y0 + 124, 'f18-uc-orn', `PAO₂ ${PA0} → ${PAFI} kPa`, 'middle')
@@ -1008,7 +1008,7 @@
           + eksen(gx0, gx1, top, base, 'PB', 'altitude →', gx0 - 7)
           + `<path class="f18-uc-egri pb" d="${yol(gx0, gx1, top, base, pbY, 0)}"/>`
           + nokta(X(0), pbY(0, top, base), 'f18-uc-n pb') + nokta(X(uT), pbY(uT, top, base), 'f18-uc-n pb')
-          + T(X(0) + 9, top + 4, 'f18-uc-gl', 'deniz 101,3 kPa') + T(X(uT) + 8, pbY(uT, top, base) - 4, 'f18-uc-gl', 'Tibet 65 kPa')
+          + T(X(0) + 9, top + 4, 'f18-uc-gl', 'sea level 101.3 kPa') + T(X(uT) + 8, pbY(uT, top, base) - 4, 'f18-uc-gl', 'Tibet 65 kPa')
           + T(22, y0 + 150, 'f18-uc-sat', `Tibet: PAO₂ ${PA0} → ${PATIB} kPa`) + T(22, y0 + 166, 'f18-uc-kn', '(if PaCO₂ stays at 5.3 kPa)') + '</g>';
       }
       // panel 3
@@ -1019,7 +1019,7 @@
           + eksen(gx0, gx1, top, base, 'PaCO₂', 'V̇A →', gx0 - 7)
           + `<path class="f18-uc-egri va" d="${yol(gx0, gx1, top, base, pcY, 0.054)}"/>`
           + nokta(X(u1), pcY(u1, top, base), 'f18-uc-n va') + nokta(X(u2), pcY(u2, top, base), 'f18-uc-n va')
-          + T(X(u1) + 8, pcY(u1, top, base) - 3, 'f18-uc-gl', 'hipoventilasyon') + T(gx1, pcY(u2, top, base) - 22, 'f18-uc-gl', 'hiperventilasyon', 'end')
+          + T(X(u1) + 8, pcY(u1, top, base) - 3, 'f18-uc-gl', 'hypoventilation') + T(gx1, pcY(u2, top, base) - 22, 'f18-uc-gl', 'hyperventilation', 'end')
           + T(22, y0 + 136, 'f18-uc-ok3', 'V̇A ↑ → PaCO₂ ↓ → PAO₂ ↑') + T(22, y0 + 152, 'f18-uc-ok3', 'V̇A ↓ → PaCO₂ ↑ → PAO₂ ↓')
           + T(22, y0 + 168, 'f18-uc-kn12', `opioid: PaCO₂ 9 → PAO₂ ${PAOP} kPa`) + '</g>';
       }
@@ -1028,7 +1028,7 @@
         + `<rect class="f18-uc-bar" x="156" y="596" width="10" height="84" rx="2"/>`
         + `<rect class="f18-uc-kap" x="172" y="596" width="154" height="84" rx="8"/>`
         + T(161, 588, 'f18-uc-kn', 'alveolar–capillary barrier', 'middle')
-        + T(24, 616, 'f18-uc-lb', 'alveol') + T(24, 635, 'f18-uc-orn', '', '', ' data-k="pa"')
+        + T(24, 616, 'f18-uc-lb', 'alveolus') + T(24, 635, 'f18-uc-orn', '', '', ' data-k="pa"')
         + T(182, 616, 'f18-uc-lb2', 'pulmonary capillary') + T(182, 632, 'f18-uc-lb2', 'kan')
         + `<line class="f18-uc-o2" x1="70" y1="660" x2="306" y2="660" marker-end="url(#f18-uc-ok2)"/>`
         + T(244, 651, 'f18-uc-o2t', 'O₂ diffusion', 'middle')

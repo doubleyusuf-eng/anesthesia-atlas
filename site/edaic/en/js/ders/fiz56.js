@@ -166,7 +166,7 @@
       for (let i = 0; i <= n; i++) g += `<circle class="f56-h-ac" cx="${cx - r + 2 + i * sp}" cy="${cy - 4}" r="3.2"/>`;
       g += `<path class="f56-h-tm" d="M${cx - r} ${cy + 3}Q${cx - r / 2} ${cy - 1} ${cx} ${cy + 3}T${cx + r} ${cy + 3}"/>`;
       if (tro) [-r * 0.6, 0, r * 0.6].forEach((dx) => { g += `<ellipse class="f56-h-tr" cx="${cx + dx}" cy="${cy + 11}" rx="5.5" ry="4.2"/>`; });
-      else g += `<circle class="f56-h-no" cx="${cx}" cy="${cy + 10}" r="6"/><text class="f56-h-tx" x="${cx}" y="${cy + 26}" text-anchor="middle">yok</text>`;
+      else g += `<circle class="f56-h-no" cx="${cx}" cy="${cy + 10}" r="6"/><text class="f56-h-tx" x="${cx}" y="${cy + 26}" text-anchor="middle">none</text>`;
       return g + '</g></g>';
     };
     el.innerHTML = `<div class="f56-ctl">${segHtml('Feature', 'f', FE, sel)}</div><div class="f56-box"></div>`;
@@ -293,7 +293,7 @@
       box.querySelector('.f56-uc-a').style.opacity = (0.6 * c).toFixed(2);
       box.querySelector('.f56-uc-t').style.opacity = (0.25 + 0.75 * c).toFixed(2);
       const bd = box.querySelector('.f56-badge');
-      if (gir === 'pace' && tip === 'tek') { bd.setAttribute('opacity', '1'); bd.querySelector('text').textContent = bol === 'duo' ? 'dakikada 12' : 'dakikada 3'; } else bd.setAttribute('opacity', '0');
+      if (gir === 'pace' && tip === 'tek') { bd.setAttribute('opacity', '1'); bd.querySelector('text').textContent = bol === 'duo' ? '12 per minute' : '3 per minute'; } else bd.setAttribute('opacity', '0');
     };
     const refreshIcon = () => { const g = box.querySelector('.f56-icon'); if (g) g.innerHTML = icon(); };
     const ctlSync = () => {
@@ -401,12 +401,12 @@
       const ya = zy(narrow ? 0.2 : 0.27), yt = zy(0.9);
       s += `<g data-g="zoom"><path class="f56-ek-act" d="M${zx(0.03)} ${ya}H${zx(0.97)}"/>`;
       for (let i = 0; i <= 26; i++) s += `<circle class="f56-ek-ab" cx="${zx(0.03) + i * (zm.w * 0.94 / 26)}" cy="${ya}" r="3.4"/>`;
-      s += `<text class="f56-lb" x="${zx(0.97)}" y="${ya - 9}" text-anchor="end">aktin</text></g>`;
+      s += `<text class="f56-lb" x="${zx(0.97)}" y="${ya - 9}" text-anchor="end">actin</text></g>`;
       s += `<g data-g="tm"><path class="f56-ek-tm" d="M${zx(0.03)} ${ya + 5}H${zx(0.97)}"/><g class="f56-ek-sites">`;
       [0.14, 0.34, 0.6, 0.85].forEach((f) => { s += `<rect class="f56-ek-site" x="${zx(f) - 4}" y="${ya + 2}" width="8" height="7" rx="1.5"/>`; });
       s += '</g></g>';
-      s += '<g data-g="ald">' + ald.map((p, i) => `<ellipse class="f56-ek-al" cx="${p[0]}" cy="${p[1] - 2}" rx="15" ry="6.5"/>${i === 1 ? `<text class="f56-lb f56-ek-alt" x="${p[0]}" y="${p[1] + 22}" text-anchor="middle">kaldesmon</text>` : ''}`).join('') + '</g>';
-      s += `<g data-g="head"><rect class="f56-ek-th" x="${zx(0.03)}" y="${yt - 5}" width="${zm.w * 0.94}" height="10" rx="5"/><text class="f56-lb" x="${zx(0.03) + 6}" y="${yt + 20}">miyozin</text></g>`;
+      s += '<g data-g="ald">' + ald.map((p, i) => `<ellipse class="f56-ek-al" cx="${p[0]}" cy="${p[1] - 2}" rx="15" ry="6.5"/>${i === 1 ? `<text class="f56-lb f56-ek-alt" x="${p[0]}" y="${p[1] + 22}" text-anchor="middle">caldesmon</text>` : ''}`).join('') + '</g>';
+      s += `<g data-g="head"><rect class="f56-ek-th" x="${zx(0.03)}" y="${yt - 5}" width="${zm.w * 0.94}" height="10" rx="5"/><text class="f56-lb" x="${zx(0.03) + 6}" y="${yt + 20}">myosin</text></g>`;
       const hx = [0.3, 0.52, 0.74].map(zx);
       s += '<g data-g="head">' + hx.map(() => '<g class="f56-ek-hd"><path class="f56-ek-st" d="M0 0"/><ellipse class="f56-ek-hh" cx="0" cy="0" rx="12" ry="6.5"/><circle class="f56-ek-lc" cx="0" cy="0" r="4.2"/><g class="f56-ek-p"><circle class="f56-ek-pc" cx="0" cy="0" r="8"/><text class="f56-ek-ptx" x="0" y="4" text-anchor="middle">P</text></g></g>').join('') + '</g>';
       s += `<g data-g="mlck"><rect class="f56-ek-en" x="${mlck[0] - 22}" y="${mlck[1] - 11}" width="44" height="22" rx="8"/><text class="f56-ek-ent" x="${mlck[0]}" y="${mlck[1] + 4}" text-anchor="middle">MLCK</text></g>`;
@@ -576,8 +576,8 @@
       const g = geo;
       let s = `<defs><marker id="f56-lt-m" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="f56-ek-mh"/></marker></defs>`;
       const ax0 = 20, ax1 = narrow ? 340 : 396;
-      s += `<g class="f56-lt-actin"></g><text class="f56-lb" x="${ax0}" y="${g.ya - 14}">aktin</text>`;
-      s += `<rect class="f56-ek-th" x="${ax0}" y="${g.yt - 6}" width="${ax1 - ax0}" height="12" rx="6"/><text class="f56-lb" x="${ax0}" y="${g.yt + 26}">miyozin</text>`;
+      s += `<g class="f56-lt-actin"></g><text class="f56-lb" x="${ax0}" y="${g.ya - 14}">actin</text>`;
+      s += `<rect class="f56-ek-th" x="${ax0}" y="${g.yt - 6}" width="${ax1 - ax0}" height="12" rx="6"/><text class="f56-lb" x="${ax0}" y="${g.yt + 26}">myosin</text>`;
       s += `<g class="f56-lt-heads">${g.hx.map(() => '<g class="f56-lt-h"><path class="f56-ek-st" d="M0 0"/><ellipse class="f56-ek-hh" cx="0" cy="0" rx="12" ry="6.5"/><g class="f56-lt-p"><circle class="f56-ek-pc" cx="0" cy="0" r="8"/><text class="f56-ek-ptx" x="0" y="4" text-anchor="middle">P</text></g><g class="f56-lt-atp"><rect class="f56-lt-ar" x="-17" y="-9" width="34" height="18" rx="6"/><text class="f56-lt-at" x="0" y="4" text-anchor="middle">ATP</text></g><g class="f56-lt-lock"><rect class="f56-lt-lk" x="-6" y="-4" width="12" height="9" rx="2"/><path class="f56-lt-lka" d="M-3.5 -4V-8a3.5 3.5 0 0 1 7 0V-4"/></g></g>').join('')}</g>`;
       s += `<text class="f56-lb f56-lt-mt" x="${(ax0 + ax1) / 2}" y="${g.ya + 38}" text-anchor="middle" opacity="0">latch bridge</text>`;
       const meters = [['Myosin phosphorylation', 'ok', 'f56-m-ok'], ['Tension', 'crit', 'f56-m-cr'], ['ATP consumption', 'warn', 'f56-m-wa']];

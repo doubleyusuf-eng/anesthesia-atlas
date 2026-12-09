@@ -41,12 +41,12 @@ VERI.sorular['far11a-3'] = {
   }
   // İkişerli sütunlar dar ekranda ajanları yan yana tutar.
   const drugs = [
-    ['Amethocaine','8','slow','uzun','—','8,5','7','75','200','80'],
-    ['Cocaine','—','orta','short','0,5','8,6','5','95','—','100'],
-    ['Lidocaine','2','fast','orta','>5','7,9','25','70','150','100'],
-    ['Prilocaine','2','fast','orta','>5','7,7','33','55','50','100'],
-    ['Bupivacaine','8','orta','uzun','>1,5','8,1','15','95','1000','160'],
-    ['Ropivacaine','8','orta','uzun','>4','8,1','15','94','300','120']
+    ['Amethocaine','8','slow','long','—','8.5','7','75','200','80'],
+    ['Cocaine','—','medium','short','0.5','8.6','5','95','—','100'],
+    ['Lidocaine','2','fast','medium','>5','7.9','25','70','150','100'],
+    ['Prilocaine','2','fast','medium','>5','7.7','33','55','50','100'],
+    ['Bupivacaine','8','medium','long','>1.5','8.1','15','95','1000','160'],
+    ['Ropivacaine','8','medium','long','>4','8.1','15','94','300','120']
   ];
   const labels = ['Relative potency','Onset','Duration of action','Toxic plasma level (µg/mL)','pKa','Unionised at pH 7.4 (%)','Protein-bound (%)','Relative lipid solubility','Elimination half-life (min)'];
   SAYFALAR['dersler/farmakoloji/11a'] = {

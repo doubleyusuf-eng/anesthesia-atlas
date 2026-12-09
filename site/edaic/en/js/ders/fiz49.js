@@ -116,7 +116,7 @@
           <rect class="f49-band f49-band-t" x="44" y="${my(15)}" width="300" height="${my(5) - my(15)}"/>
           ${tx(342, my(15) - 4, 'normal 5–15', 'f49-ts f49-c-ok', 'end')}
           <line class="f49-eks" x1="44" x2="44" y1="${my(60)}" y2="${my(0)}"/><line class="f49-eks" x1="44" x2="344" y1="${my(0)}" y2="${my(0)}"/>
-          ${tx(44, 18, 'ICP (mmHg)', 'f49-t')}${tx(344, 175, 'zaman →', 'f49-ts', 'end')}
+          ${tx(44, 18, 'ICP (mmHg)', 'f49-t')}${tx(344, 175, 'time →', 'f49-ts', 'end')}
           <text class="f49-mon-v" x="344" y="26" text-anchor="end">10</text>
           <path class="f49-iz"/>
           <text class="f49-oks-t" x="52" y="${my(50) - 6}">coughing/straining/sneezing: transient ≤ 50 mmHg</text>
@@ -232,7 +232,7 @@
           <svg class="f49-svg" viewBox="0 0 360 270" role="img" aria-label="Sagittal view of the skull: brain, CSF and blood compartments; compensation and herniation as the mass grows">
             <defs><pattern id="f49-od" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" class="f49-od-c"/></pattern></defs>
             ${kafa('sagittal', { alt: ijvHtml(), beyinUst: '<ellipse class="f49-od-u" data-p="od" cx="178" cy="106" rx="128" ry="80" opacity="0"/>', ic: `${damarHtml()}<g data-p="kitle"></g>
-              <g data-p="komp">${ok(226, 228, 226, 262, 'f49-c-basic', 8)}${ok(160, 222, 160, 262, 'f49-c-crit', 9)}${ok(160, 46, 160, 28, 'f49-c-basic', 7)}${tx(154, 16, 'emilim ↑', 'f49-ts f49-c-basic', 'end')}</g>
+              <g data-p="komp">${ok(226, 228, 226, 262, 'f49-c-basic', 8)}${ok(160, 222, 160, 262, 'f49-c-crit', 9)}${ok(160, 46, 160, 28, 'f49-c-basic', 7)}${tx(154, 16, 'absorption ↑', 'f49-ts f49-c-basic', 'end')}</g>
               <g data-p="hern">${ok(244, 184, 244, 226, 'f49-c-crit', 9)}</g>
               <g data-p="nokta"></g>` })}
             ${tx(152, 250, 'internal', 'f49-ts', 'end')}${tx(152, 264, 'jugular vein', 'f49-ts', 'end')}
@@ -302,7 +302,7 @@
       const pay = { kitle: r1 + r2 + r3 + r4, beyin: 80 - r4, csf: 10 - r1, ven: 5 - r2, art: 5 - r3 };
       el.querySelectorAll('.f49-bar i').forEach((i) => { i.style.width = pay[i.dataset.b].toFixed(2) + '%'; });
       el.querySelector('.f49-bar [data-b="kitle"]').className = 'f49-k-' + tur;
-      el.querySelector('[data-o="et"]').textContent = 'kitle: ' + TUR[tur].et;
+      el.querySelector('[data-o="et"]').textContent = 'mass: ' + TUR[tur].et;
       // eğri
       const p = Math.min(60, icpV(V));
       imlec.setAttribute('cx', GX(Math.min(V, VMAX)).toFixed(1)); imlec.setAttribute('cy', GY(p).toFixed(1));
@@ -399,7 +399,7 @@
       fon.setAttribute('d', sec === 'fon' ? 'M48 212 Q60 218 56 224 Q60 232 48 236 Q36 232 40 224 Q36 218 48 212 Z' : 'M48 216 L54 224 L48 232 L42 224 Z');
       fon.classList.toggle('on', sec === 'fon');
       svg.querySelector('.f49-bebek').classList.toggle('on', sec === 'fon');
-      el.querySelector('[data-o="roz"]').innerHTML = sec === 'cus' ? ['hipertansiyon', 'bradikardi', 'abnormal breathing'].map((s) => `<span class="tag crit">${s}</span>`).join('') : '';
+      el.querySelector('[data-o="roz"]').innerHTML = sec === 'cus' ? ['hypertension', 'bradycardia', 'abnormal breathing'].map((s) => `<span class="tag crit">${s}</span>`).join('') : '';
       basSec(el, 'b', sec);
     };
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (!b) return; sec = b.dataset.b; goster(); capYaz(el, CAP[sec]); });
@@ -418,8 +418,8 @@
       { map: 90, icp: 45, kh: 85, sol: 'normal', gcs: '9', ad: 'CPP < 50' },
       { map: 140, icp: 50, kh: 90, sol: 'normal', gcs: '8', ad: 'Sympathetic response' },
       { map: 140, icp: 50, kh: 45, sol: 'irregular', gcs: '7', ad: 'Baroreceptor reflex' },
-      { map: 60, icp: 80, kh: 45, sol: 'apne', gcs: '3–5', ad: 'Coning' },
-      { map: 50, icp: 80, kh: 0, sol: 'apne', gcs: '3', ad: 'Brainstem death' },
+      { map: 60, icp: 80, kh: 45, sol: 'apnoea', gcs: '3–5', ad: 'Coning' },
+      { map: 50, icp: 80, kh: 0, sol: 'apnoea', gcs: '3', ad: 'Brainstem death' },
     ];
     const CAP = [
       '<b>1 · Baseline.</b> ICP is normal, CPP = MAP − ICP is adequate; autoregulation keeps CBF constant. Step through. [[K1 s. 207]]',
@@ -450,16 +450,16 @@
           <rect class="f49-mon" x="198" y="4" width="158" height="222" rx="9"/>
           ${['MAP', 'ICP', 'CPP', 'CBF', 'HR (/min)', 'Respiration', 'GCS'].map((s, k) => tx(206, 26 + k * 19, s, 'f49-ts')).join('')}
           ${['map', 'icp', 'cpp', 'cbf', 'kh', 'sol', 'gcs'].map((s, k) => `<text class="f49-mv" data-m="${s}" x="348" y="${26 + k * 19}" text-anchor="end"></text>`).join('')}
-          <line class="f49-izgara" x1="206" x2="348" y1="160" y2="160"/>${tx(206, 176, 'EKG', 'f49-ts')}
+          <line class="f49-izgara" x1="206" x2="348" y1="160" y2="160"/>${tx(206, 176, 'ECG', 'f49-ts')}
           <path class="f49-ekg" d=""/>
         </svg>
         <svg class="f49-svg" viewBox="0 0 360 170" role="img" aria-label="Reflex diagram: brainstem vasomotor area, sympathetic outflow, systemic arterioles, baroreceptor, vagus and heart">
           <g class="f49-rf" data-r="sap"><rect class="f49-rf-k" x="14" y="12" width="122" height="52" rx="10"/>${tx(75, 34, 'brainstem', 'f49-t', 'middle')}${tx(75, 52, 'vasomotor area', 'f49-ts', 'middle')}</g>
-          <g class="f49-rf" data-r="isk">${tx(75, 80, 'iskemi', 'f49-t f49-c-crit', 'middle')}</g>
-          <g class="f49-rf" data-r="kon">${ok(75, -2, 75, 14, 'f49-c-crit', 9)}${tx(142, 10, 'konizasyon: ezilme', 'f49-ts f49-c-crit', 'start')}</g>
-          <g class="f49-rf" data-r="sem">${ok(138, 38, 232, 38, '', 9)}${tx(185, 30, 'sempatik ↑', 'f49-ts', 'middle')}</g>
+          <g class="f49-rf" data-r="isk">${tx(75, 80, 'ischaemia', 'f49-t f49-c-crit', 'middle')}</g>
+          <g class="f49-rf" data-r="kon">${ok(75, -2, 75, 14, 'f49-c-crit', 9)}${tx(142, 10, 'coning: compression', 'f49-ts f49-c-crit', 'start')}</g>
+          <g class="f49-rf" data-r="sem">${ok(138, 38, 232, 38, '', 9)}${tx(185, 30, 'sympathetic ↑', 'f49-ts', 'middle')}</g>
           <g class="f49-rf f49-rf-dmr" data-r="dmr"><path class="f49-dmr" data-p="d1" d="M238 26 L348 26"/><path class="f49-dmr" data-p="d2" d="M238 50 L348 50"/>${tx(350, 68, 'systemic arterioles', 'f49-ts', 'end')}</g>
-          <g class="f49-rf" data-r="baro"><circle class="f49-baro" cx="40" cy="128" r="9"/>${ok(40, 117, 40, 68, '', 8)}${tx(20, 154, 'baroreceptor', 'f49-ts', 'start')}${tx(20, 167, '(karotis/aort)', 'f49-ts', 'start')}</g>
+          <g class="f49-rf" data-r="baro"><circle class="f49-baro" cx="40" cy="128" r="9"/>${ok(40, 117, 40, 68, '', 8)}${tx(20, 154, 'baroreceptor', 'f49-ts', 'start')}${tx(20, 167, '(carotid/aortic)', 'f49-ts', 'start')}</g>
           <g class="f49-rf" data-r="vag">${okYol('M104 64 Q150 128 268 128', 274, 128, 262, 128, '', 9)}${tx(176, 112, 'vagus', 'f49-ts', 'middle')}</g>
           <g class="f49-rf" data-r="kalp"><path class="f49-kalp" data-p="kalp" d="M300 118 C300 106 316 104 316 116 C316 104 332 106 332 118 C332 132 316 140 316 146 C316 140 300 132 300 118 Z"/>${tx(316, 164, 'kalp', 'f49-ts', 'middle')}</g>
         </svg>
@@ -562,7 +562,7 @@
     const GRP = [['CSF', 'basic', ['evd']], ['Blood', 'crit', ['hem', 'ven', 'cmr', 'gaz']], ['Parenchyma', 'chip', ['ozm', 'dex', 'aps']], ['Last resort', 'warn', ['kra']]];
     const ROZ = {
       ven: ['neutral head', 'no neck collar or tight ETT ties', '30° head-up', 'lowest PEEP', 'muscle relaxant: no coughing/straining', 'No valves in the dural sinuses'],
-      cmr: ['flow–metabolism coupling: CMR ↓ → CBF ↓ → ICP ↓', 'seizure: CMR ↑↑ → benzodiazepine + antiepileptic', 'propofol · tiyopental · midazolam'],
+      cmr: ['flow–metabolism coupling: CMR ↓ → CBF ↓ → ICP ↓', 'seizure: CMR ↑↑ → benzodiazepine + antiepileptic', 'propofol · thiopental · midazolam'],
       gaz: ['PaO₂ > 10 kPa · PaCO₂ 4.5–5.0 kPa', 'hypoxaemia and hypercapnia → arteriolar dilatation → CBF ↑ → ICP ↑'],
     };
     const S = new Set();
@@ -584,7 +584,7 @@
         <path class="f49-bulge" data-p="bulge" d=""/>
         <path class="f49-deri" data-p="deri" d="${deriD}"/>
         <g data-p="flep"><path class="f49-flep" d="${flepD}"/></g>
-        ${tx(204, 112, 'tumour + oedema', 'f49-ts f49-halo', 'start')}${tx(62, 152, 'apse', 'f49-ts f49-halo', 'start')}${tx(46, 38, 'hematom', 'f49-ts f49-c-crit', 'end')}
+        ${tx(204, 112, 'tumour + oedema', 'f49-ts f49-halo', 'start')}${tx(62, 152, 'abscess', 'f49-ts f49-halo', 'start')}${tx(46, 38, 'haematoma', 'f49-ts f49-c-crit', 'end')}
         <g data-p="basinc">${ok(140, 222, 140, 268, 'f49-c-crit f49-basinc', 9)}</g>
         ${tx(130, 236, 'pressure difference', 'f49-ts', 'end')}${tx(130, 250, 'sinuses →', 'f49-ts', 'end')}${tx(130, 264, 'right atrium', 'f49-ts', 'end')}
         <path class="f49-kalp" d="M150 280 C150 270 162 268 162 278 C162 268 174 270 174 280 C174 290 162 296 162 300 C162 296 150 290 150 280 Z"/>
@@ -838,11 +838,11 @@
     const val = {}; SL.forEach((s) => (val[s.k] = s.v));
     /* bölgeler: [üst sınır, sınıf, etiket] artan sırada */
     const BOL = () => ({
-      po2: [[8, 'crit', 'hipoksemi'], [10, 'warn', 'borderline'], [99, 'ok', 'hedefte']],
-      map: mon ? [[70, 'crit', 'CPP < 50'], [80, 'warn', 'CPP < 60'], [110, 'ok', 'hedefte'], [999, 'warn', 'too high']] : [[80, 'crit', 'low'], [110, 'ok', 'hedefte'], [999, 'warn', 'too high']],
-      co2: [[4.5, 'crit', 'hipokapni'], [5.0001, 'ok', 'hedefte'], [99, 'crit', 'hiperkapni']],
-      glu: [[4, 'crit', 'hipoglisemi'], [11, 'ok', 'hedefte'], [99, 'warn', 'start insulin']],
-      isi: [[37.6001, 'ok', 'hedefte'], [99, 'crit', 'pyrexia']],
+      po2: [[8, 'crit', 'hypoxaemia'], [10, 'warn', 'borderline'], [99, 'ok', 'on target']],
+      map: mon ? [[70, 'crit', 'CPP < 50'], [80, 'warn', 'CPP < 60'], [110, 'ok', 'on target'], [999, 'warn', 'too high']] : [[80, 'crit', 'low'], [110, 'ok', 'on target'], [999, 'warn', 'too high']],
+      co2: [[4.5, 'crit', 'hypocapnia'], [5.0001, 'ok', 'on target'], [99, 'crit', 'hypercapnia']],
+      glu: [[4, 'crit', 'hypoglycaemia'], [11, 'ok', 'on target'], [99, 'warn', 'start insulin']],
+      isi: [[37.6001, 'ok', 'on target'], [99, 'crit', 'pyrexia']],
     });
     const bolge = (k) => { const B = BOL()[k], v = val[k]; for (const b of B) if (v < b[0]) return b; return B[B.length - 1]; };
     /* zincir yolları: ec (etken→CBF), ci (CBF→ICP), cs (CBF→iskemi), ih (ICP→hasar), sh (iskemi→hasar), eh (etken→hasar) */
@@ -855,8 +855,8 @@
       'map:too high': { e: 'MAP ↑↑', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'upper limit of autoregulation exceeded → CBF ↑ → ICP ↑', r: 'suppress the response to laryngoscopy: e.g. potent opioid' },
       'co2:hiperkapni': { e: 'PaCO₂ ↑', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'vazodilatasyon → CBF > 50 mL/100 g/dk → ICP ↑', r: '' },
       'co2:hipokapni': { e: 'PaCO₂ ↓', cbf: '↓', y: ['ec', 'cs', 'sh'], m: 'vazokonstriksiyon → CBF < 50 mL/100 g/dk → iskemi', r: '' },
-      'glu:start insulin': { e: 'glukoz ↑', y: ['eh'], m: 'stress hyperglycaemia → worse outcome → insulin', r: '' },
-      'glu:hipoglisemi': { e: 'glukoz ↓', y: ['eh'], m: 'cellular acidosis ↑; neuronal death if prolonged', r: 'may be the cause of the accident in an insulin-dependent diabetic' },
+      'glu:start insulin': { e: 'glucose ↑', y: ['eh'], m: 'stress hyperglycaemia → worse outcome → insulin', r: '' },
+      'glu:hipoglisemi': { e: 'glucose ↓', y: ['eh'], m: 'cellular acidosis ↑; neuronal death if prolonged', r: 'may be the cause of the accident in an insulin-dependent diabetic' },
       'isi:pyrexia': { e: 'pyrexia', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'CMR ↑ → CBF ↑ → ICP ↑', r: 'paracetamol + external cooling' },
     };
     const CAP = {

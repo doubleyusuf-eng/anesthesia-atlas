@@ -32,7 +32,7 @@ VERI.sorular['far26b-3'] = {
 };
 
 const A26B_NAV = [
-  ['t4', 'Thyroid replacement'], ['hiper', 'Hyperthyroidism'], ['ocp', 'OKS'],
+  ['t4', 'Thyroid replacement'], ['hiper', 'Hyperthyroidism'], ['ocp', 'OCPs'],
   ['hrt', 'HRT'], ['oksitosik', 'Oxytocics'], ['p1', 'Part I'], ['p2', 'Part II'], ['ozet', 'Summary'],
 ];
 

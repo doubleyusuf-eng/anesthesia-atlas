@@ -145,8 +145,8 @@
       for (let i = 0; i < 9; i++) { const y = (L.ky(i) + L.ky(i + 1)) / 2; for (let x = L.kx[0] + 16; x <= L.kx[1] - 12; x += L.alvA) h += `<circle cx="${x}" cy="${y}" r="${L.alvR}"/>`; }
       h += '</g>';
       h += `<rect class="f23-art" x="${ax}" y="${ay}" width="${aw}" height="${ah}" rx="${aw / 2}"/><rect class="f23-ven" x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="${vw / 2}"/>`;
-      h += dar ? T(ax - 4, L.etY, 'f23-tk', 'arteriyol', 'start') + T(vx + vw + 4, L.etY, 'f23-tk', 'venule', 'end')
-        : T(ax + aw / 2, L.etY, 'f23-tk', 'arteriyol', 'middle') + T(vx + vw / 2, L.etY, 'f23-tk', 'venule', 'middle');
+      h += dar ? T(ax - 4, L.etY, 'f23-tk', 'arteriole', 'start') + T(vx + vw + 4, L.etY, 'f23-tk', 'venule', 'end')
+        : T(ax + aw / 2, L.etY, 'f23-tk', 'arteriole', 'middle') + T(vx + vw / 2, L.etY, 'f23-tk', 'venule', 'middle');
       for (let i = 0; i < 10; i++) {
         const y = L.ky(i);
         h += `<line class="f23-kap-k" x1="${L.kx[0]}" x2="${L.kx[1]}" y1="${y}" y2="${y}"/><line class="f23-kap-a" data-k="${i}" x1="${L.kx[0] + 3}" x2="${L.kx[1] - 3}" y1="${y}" y2="${y}"/><g class="f23-eri" data-e="${i}">${'<circle r="2.4"/>'.repeat(K)}</g>`;
@@ -160,7 +160,7 @@
       const pa = [], pb = [];
       for (let c = 2.5; c <= 25.001; c += 0.25) { pa.push([xA(mpap(c)), yA(pvr(c))]); pb.push([xB(c), yB(mpap(c))]); }
       h += `<path class="f23-egri" d="${yol(pa)}"/>`;
-      h += `<circle class="f23-ist" cx="${r1(xA(15))}" cy="${r1(yA(160))}" r="3.5"/>` + T(xA(15) - 7, yA(160) + 16, 'f23-tk2', 'istirahat', 'end');
+      h += `<circle class="f23-ist" cx="${r1(xA(15))}" cy="${r1(yA(160))}" r="3.5"/>` + T(xA(15) - 7, yA(160) + 16, 'f23-tk2', 'rest', 'end');
       h += `<circle class="f23-nok" r="5" data-x="pA"/>` + T(0, 0, 'f23-nok-t', '', 'start', ' data-x="pAt"');
       // grafik B: MPAP – kalp debisi
       h += eksen(B, [0, 5, 10, 15, 20, 25], [0, 15, 30, 45, 60], xB, yB);
@@ -279,7 +279,7 @@
           : q <= 3.05 ? 'Lowest point of the curve: FRC. [[K1 s. 99]]' : 'Above FRC the rise comes from stretching of the alveolar capillaries. [[K1 s. 99]]');
     };
     const durum1 = (v) => (v < 2.6 ? ['wide,', 'low resistance'] : v <= 3.6 ? ['orta'] : ['stretched, flattened:', 'high resistance']);
-    const durum2 = (v) => (v < 2.6 ? ['dar:', 'high resistance'] : v <= 3.6 ? ['orta'] : ['held open by radial traction:', 'low resistance']);
+    const durum2 = (v) => (v < 2.6 ? ['narrow:', 'high resistance'] : v <= 3.6 ? ['orta'] : ['held open by radial traction:', 'low resistance']);
     const LW = {
       W: 720, H: 320, dar: false,
       b1: { x: 16, y: 10, w: 284, h: 146, t: [[28, 33, 'Alveolar vessel (capillary)']], cx: 158, cy: 92, sc: 1, st: [158, 150, 'middle'], tek: true },
@@ -295,7 +295,7 @@
     const capY = capYazici(el, CAP.frk);
     let v = 3, mod = 'frk', tidT = 0, tidal = false, L = LW, E = {}, son = '';
     const gc = Gecis(3);
-    el.innerHTML = `<div class="f23-ctl">${segHtml('Preset', 'h', [['rv', 'Residual volume'], ['sirt', 'Supine FRC'], ['frk', 'FRK'], ['tidal', 'Tidal breathing'], ['tlc', 'TLC']], 'frk')}</div>
+    el.innerHTML = `<div class="f23-ctl">${segHtml('Preset', 'h', [['rv', 'Residual volume'], ['sirt', 'Supine FRC'], ['frk', 'FRC'], ['tidal', 'Tidal breathing'], ['tlc', 'TLC']], 'frk')}</div>
       <label class="f23-rng"><span>Lung volume (L) <b data-o="v"></b></span><input type="range" min="1.5" max="6" step="0.1" value="3" aria-label="Lung volume"></label>
       <div class="f23-sahne"></div>
       <dl class="f23-oku f23-oku-4">
@@ -327,17 +327,17 @@
       h += `<line class="f23-sirt" x1="${r1(X(2))}" x2="${r1(X(2))}" y1="${g.y0}" y2="${g.y1}"/>`;
       h += `<text class="f23-tk2 f23-mut f23-hale" x="${r1(X(2) + 4)}" y="${g.y0 + 28}"><tspan x="${r1(X(2) + 4)}">supine</tspan><tspan x="${r1(X(2) + 4)}" dy="13">FRC</tspan></text>`;
       h += T(X(3.25), g.y0 + 11, 'f23-tk2 f23-okt f23-hale', 'tidal breathing', 'middle');
-      h += T(X(1.5), g.r2Y, 'f23-r2', 'RV', 'middle') + T(X(3), g.r2Y, 'f23-r2', 'FRK', 'middle') + T(X(6), g.r2Y, 'f23-r2', 'TLC', dar ? 'end' : 'middle');
+      h += T(X(1.5), g.r2Y, 'f23-r2', 'RV', 'middle') + T(X(3), g.r2Y, 'f23-r2', 'FRC', 'middle') + T(X(6), g.r2Y, 'f23-r2', 'TLC', dar ? 'end' : 'middle');
       h += T(X(4.5), g.r2Y, 'f23-tk', 'lung volume (L)', 'middle');
       h += T(g.x0, g.tY, 'f23-et', 'PVR (relative; FRC = 100)', 'start');
       const pa = [], pe = [], pt = [];
       for (let q = 1.5; q <= 6.0001; q += 0.05) { pa.push([X(q), Y(Ralv(q))]); pe.push([X(q), Y(Rext(q))]); pt.push([X(q), Y(Rtop(q))]); }
       h += `<path class="f23-c-ext" d="${yol(pe)}"/><path class="f23-c-alv" d="${yol(pa)}"/><path class="f23-c-top" d="${yol(pt)}"/>`;
       if (dar) {
-        const lg = [['f23-c-alv', 'alveoler', 50], ['f23-c-ext', 'ekstra-alveoler', 138], ['f23-c-top', 'total PVR', 262]];
+        const lg = [['f23-c-alv', 'alveolar', 50], ['f23-c-ext', 'extra-alveolar', 138], ['f23-c-top', 'total PVR', 262]];
         lg.forEach(([c, s, x]) => { h += `<line class="${c}" x1="${x}" x2="${x + 18}" y1="${g.ly - 4}" y2="${g.ly - 4}"/>` + T(x + 23, g.ly, 'f23-lej', s); });
       } else {
-        h += T(g.lx, Y(Rtop(6)) + 4, 'f23-ce f23-ce-top', 'total PVR') + T(g.lx, Y(Ralv(6)) + 4, 'f23-ce f23-ce-alv', 'alveoler') + T(g.lx, Y(Rext(6)) + 4, 'f23-ce f23-ce-ext', 'ekstra-alveoler');
+        h += T(g.lx, Y(Rtop(6)) + 4, 'f23-ce f23-ce-top', 'total PVR') + T(g.lx, Y(Ralv(6)) + 4, 'f23-ce f23-ce-alv', 'alveolar') + T(g.lx, Y(Rext(6)) + 4, 'f23-ce f23-ce-ext', 'extra-alveolar');
       }
       h += `<line class="f23-imlec" data-x="im" y1="${g.y0}" y2="${g.y1}"/><circle class="f23-n-ext" r="3.5" data-x="ne"/><circle class="f23-n-alv" r="3.5" data-x="na"/><circle class="f23-n-top" r="5" data-x="nt"/>`;
       sahne.innerHTML = `<svg class="f23-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Resistance of alveolar and extra-alveolar vessels according to lung volume; total PVR is lowest at FRC">${h}</svg>`;
@@ -373,7 +373,7 @@
       const ql = yv(v), A = Math.round(Ralv(v)), Ex = Math.round(Rext(v));
       o('v').textContent = `${fmt(v)} L`;
       o('kv').textContent = `${fmt(v)} L`; o('kt').textContent = `${Math.round(Rtop(v))} (relative)`; o('kae').textContent = `${A} · ${Ex}`;
-      o('kk').textContent = ql < 2.95 ? 'ekstra-alveoler damarlar' : ql <= 3.05 ? 'lowest point (FRC)' : 'alveolar vessels';
+      o('kk').textContent = ql < 2.95 ? 'extra-alveolar vessels' : ql <= 3.05 ? 'lowest point (FRC)' : 'alveolar vessels';
       if (!tidal && Math.abs(+rng.value - v) > 0.01) rng.value = v;
     };
 
@@ -695,7 +695,7 @@
       h += `<g clip-path="url(#f23-tak-clip)"><rect class="f23-atel" data-x="atel" x="${alt.cx - alt.rx}" width="${2 * alt.rx}"/><line class="f23-atel-c" data-x="atelc" x1="${alt.cx - alt.rx}" x2="${alt.cx + alt.rx}"/></g>`;
       h += `<path class="f23-hava-o" d="${L.hava}"/><path class="f23-hava-i" d="${L.hava}"/>`;
       // mediasten ve ağırlık oku
-      h += `<rect class="f23-med" x="${med.x}" y="${med.y}" width="${med.w}" height="${med.h}" rx="10"/>` + T(med.x + med.w / 2, med.y + med.h / 2 + 4, 'f23-tk2 f23-mut', 'mediasten', 'middle');
+      h += `<rect class="f23-med" x="${med.x}" y="${med.y}" width="${med.w}" height="${med.h}" rx="10"/>` + T(med.x + med.w / 2, med.y + med.h / 2 + 4, 'f23-tk2 f23-mut', 'mediastinum', 'middle');
       const [ax, ay0, ay1, atx, aty] = L.agir;
       h += `<g data-x="agir"><path class="f23-ok" d="M${ax} ${ay0} L${ax} ${ay1} M${ax - 4} ${ay1 - 6} L${ax} ${ay1} L${ax + 4} ${ay1 - 6}"/>${T(atx, aty, 'f23-tk2', 'weight', 'start')}</g>`;
       // kan akımı: gövde ve iki dal
@@ -725,7 +725,7 @@
       // lejant
       [['f23-bar-v', 'ventilated alveoli'], ['f23-bar-a', 'atelectasis (shunt)'], ['f23-bar-u', 'upper lung (shunt)']].forEach(([c, s], i) => {
         const [x, y] = L.lej[i];
-        h += `<rect class="${c}" x="${x}" y="${y - 10}" width="12" height="12" rx="3"/>` + T(x + 17, y, 'f23-tk2', dar ? s.replace(' (shunt)', '').replace(' alveoller', '') : s, 'start');
+        h += `<rect class="${c}" x="${x}" y="${y - 10}" width="12" height="12" rx="3"/>` + T(x + 17, y, 'f23-tk2', dar ? s.replace(' (shunt)', '').replace(' alveolar', '') : s, 'start');
       });
       // mini grafik
       h += T(mg.bas[0], mg.bas[1], 'f23-bas2', mg.bas[2], 'start');
@@ -823,7 +823,7 @@
       E.cp1.textContent = `CPAP ${st.peep} cmH₂O`;
       E.ve.textContent = `ventilated · PEEP ${st.peep} cmH₂O`;
       gor(E.ko, st.koah);
-      E.atelt.textContent = `atelektazi %${yz(a)}`;
+      E.atelt.textContent = `atelectasis ${yz(a)}%`;
       E.sa.textContent = `SaO₂ ${SaR}%`;
       E.sa.classList.toggle('f23-crt', SaR < 88); E.sa.classList.toggle('f23-wrn', SaR >= 88 && SaR < 92);
       E.pa.textContent = `PaO₂ ${fmt(P_O2(Sa))} kPa`;
@@ -891,7 +891,7 @@
     };
     const DALGA = {}; Object.keys(DUG).forEach((k) => { DALGA[k] = monoton(DUG[k]); });
     const TEPE = { RA: [['a', 0.16, 3.8], ['c', 0.28, 3.0], ['v', 0.64, 3.2]], PCWP: [['a', 0.27, 6.4], ['v', 0.70, 6.8]] };
-    const BASINC = { RA: 'mean ≈ 2 mmHg · a, c, v waves', RV: '25/0–2 mmHg', PA: '25/8 mmHg · ortalama 15', PCWP: 'ortalama ≈ 5 mmHg (PCWP)' };
+    const BASINC = { RA: 'mean ≈ 2 mmHg · a, c, v waves', RV: '25/0–2 mmHg', PA: '25/8 mmHg · mean 15', PCWP: 'mean ≈ 5 mmHg (PCWP)' };
     const ADIM = [
       { yer: 'Right atrium', d: 20, b: false, w: 'RA', n: 2,
         cap: '<b>Right atrium.</b> Low-pressure atrial waveform: a, c and v waves, mean about 2 mmHg. Inflate the balloon and advance the catheter step by step. [[K1 s. 98, 101, 166]]',
@@ -929,7 +929,7 @@
     let adim = 0, L = PW, E = {}, Tn = 0, seg = [{ t0: -100, w: 'RA' }], olay = [], son = -1;
     const uc = Gecis(0);
     el.innerHTML = `<div class="f23-pac-btn">
-        <button type="button" class="btn ghost" data-b="balon" aria-pressed="false">Inflate balloon</button>
+        <button type="button" class="btn ghost" data-b="bln" aria-pressed="false">Inflate balloon</button>
         <button type="button" class="btn" data-b="ileri">Advance ▸</button>
         <button type="button" class="btn ghost" data-b="geri">Back ◂</button>
         <button type="button" class="btn ghost" data-b="bas">Restart</button>
@@ -1069,7 +1069,7 @@
       o('bas').textContent = BASINC[A.w];
       o('ip').textContent = A.ip;
       // düğmeler
-      const bb = btn('balon'), ib = btn('ileri'), gb = btn('geri'), sb = btn('bas');
+      const bb = btn('bln'), ib = btn('ileri'), gb = btn('geri'), sb = btn('bas');
       bb.textContent = sisik ? 'Deflate balloon' : 'Inflate balloon';
       bb.setAttribute('aria-pressed', String(sisik));
       bb.disabled = adim === 2 || adim === 3;
@@ -1083,7 +1083,7 @@
     const git = (yeni) => {
       if (yeni === adim) return;
       const eski = ADIM[adim], A = ADIM[yeni];
-      if (eski.b !== A.b) olay.push({ t: Tn, s: A.b ? 'balon ↑' : 'balon ↓' });
+      if (eski.b !== A.b) olay.push({ t: Tn, s: A.b ? 'balloon ↑' : 'balloon ↓' });
       adim = yeni;
       // yeni dalga bir sonraki döngü başından başlar
       const t0 = Math.floor(Tn) + 1, sonS = seg[seg.length - 1];
@@ -1096,7 +1096,7 @@
     el.addEventListener('click', (e) => {
       const b = e.target.closest('[data-b]'); if (!b || b.disabled) return;
       const k = b.dataset.b;
-      if (k === 'balon') git(adim === 0 ? 1 : adim === 1 ? 0 : adim === 4 ? 5 : adim === 5 ? 4 : adim);
+      if (k === 'bln') git(adim === 0 ? 1 : adim === 1 ? 0 : adim === 4 ? 5 : adim === 5 ? 4 : adim);
       else if (k === 'ileri' && adim >= 1 && adim <= 3) git(adim + 1);
       else if (k === 'geri' && adim > 0) git(adim - 1);
       else if (k === 'bas') git(0);
@@ -1167,7 +1167,7 @@
       + `<ellipse class="f23-y-akc" cx="64" cy="108" rx="44" ry="64"/><ellipse class="f23-y-akc" cx="176" cy="108" rx="44" ry="64"/>`
       + agac(false) + agac(true)
       // trakea ve ana bronşlar
-      + `<path class="f23-y-trk" d="M120 30 L120 64 L92 90 M120 64 L148 90"/>` + T(126, 40, 'f23-y-k f23-mut', 'trakea')
+      + `<path class="f23-y-trk" d="M120 30 L120 64 L92 90 M120 64 L148 90"/>` + T(126, 40, 'f23-y-k f23-mut', 'trachea')
       // pulmoner gövde ve arterler (yukarı akış)
       + `<path class="f23-y-pa" d="M120 186 L120 138 L90 124 M120 138 L150 124"/>` + `<path class="f23-y-okA" d="M115.5 162 L120 156 L124.5 162"/>`
       // pulmoner venler (aşağı, sol atriyuma)
@@ -1227,7 +1227,7 @@
       + `<polygon class="f23-y-bron" points="16,54 150,66 150,94 16,82"/>` + halka
       // alveoller ve pulmoner ven
       + `<circle class="f23-y-alv" cx="186" cy="64" r="13"/><circle class="f23-y-alv" cx="212" cy="58" r="13"/><circle class="f23-y-alv" cx="200" cy="86" r="13"/><circle class="f23-y-alv" cx="224" cy="82" r="10"/>`
-      + T(198, 40, 'f23-y-k f23-mut', 'alveoller', 'middle')
+      + T(198, 40, 'f23-y-k f23-mut', 'alveoli', 'middle')
       + `<line class="f23-y-pvK" x1="204" x2="204" y1="98" y2="222"/>${ok(204, 228, 'd', 'f23-y-okV')}`
       + T(219, 112, 'f23-y-k f23-crt', 'pulmonary vein', 'start', ' transform="rotate(90 219 112)"')
       // bronşiyal arter, çeper kapiller ağı, bronşiyal ven
@@ -1277,7 +1277,7 @@
     };
     const capY = capYazici(el, CAP.iki);
     const DEV = {
-      sis: { ad: 'Systemic circuit', gir: ['MAP', '', '100 mmHg'], gPac: false, cik: ['Right atrium', '(ortalama)', '2 mmHg'], p0: 100, p1: 2, amp: 14, n: 10, boru: 'f23-d-boruS', f: ['SVR = 80 × 98 / 5', '= 1568 dyn·s·cm⁻⁵'], dp: 'ΔP = 98 mmHg' },
+      sis: { ad: 'Systemic circuit', gir: ['MAP', '', '100 mmHg'], gPac: false, cik: ['Right atrium', '(mean)', '2 mmHg'], p0: 100, p1: 2, amp: 14, n: 10, boru: 'f23-d-boruS', f: ['SVR = 80 × 98 / 5', '= 1568 dyn·s·cm⁻⁵'], dp: 'ΔP = 98 mmHg' },
       pul: { ad: 'Pulmonary circuit', gir: ['MPAP', '', '15 mmHg'], gPac: true, cik: ['PCWP', '', '5 mmHg'], p0: 15, p1: 5, amp: 4, n: 3, boru: 'f23-d-boruP', f: ['PVR = 80 × 10 / 5', '= 160 dyn·s·cm⁻⁵'], dp: 'ΔP = 10 mmHg' },
     };
     const zz = (x0, x1, y, amp, n) => { const p = [[x0, y]]; for (let i = 0; i < n; i++) p.push([x0 + ((i + 0.5) * (x1 - x0)) / n, y + (i % 2 ? amp : -amp)]); p.push([x1, y]); return yol(p); };
@@ -1413,7 +1413,7 @@
       <div class="f23-k-cubS"><span>after the first breath</span><i><b class="f23-k-cubC"></b></i><em>lung flow ↑</em></div></div>`;
     // RDS kısır döngüsü (beş kutu; saat yönünde oklar)
     const dongu = (() => {
-      const B = [[160, 28, ['HPV → PVR', 'high']], [258, 76, ['alveol', 'poor perfusion']], [220, 142, ['pneumocyte', 'death']], [100, 142, ['hiyalen', 'membran']], [62, 76, ['diffusion', 'bozulur']]];
+      const B = [[160, 28, ['HPV → PVR', 'high']], [258, 76, ['alveolus', 'poor perfusion']], [220, 142, ['pneumocyte', 'death']], [100, 142, ['hyaline', 'membrane']], [62, 76, ['diffusion', 'is disrupted']]];
       const bw = 100, bh = 34, C = [160, 86];
       const kes = (a, b) => { // a merkezinden b'ye: a kutusundan çıkış ve b kutusuna giriş noktaları
         const dx = b[0] - a[0], dy = b[1] - a[1];

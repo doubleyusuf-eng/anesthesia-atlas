@@ -306,19 +306,19 @@
   /* ---------- 3 · f59_yol: aksiyon potansiyeli omurilikten organa ---------- */
   const NTR = { ach: 'var(--c-basic)', na: 'var(--warn)' };
   const YOL = {
-    sem: { ad: 'Sympathetic', col: SYM, gx: 240, post: SYM, organ: 'Heart', ik: 'kalp', g: ['ach', 'nikotinik'], o: ['na', 'adrenerjik'], pre: 'short', pst: 'uzun',
+    sem: { ad: 'Sympathetic', col: SYM, gx: 240, post: SYM, organ: 'Heart', ik: 'kalp', g: ['ach', 'nicotinic'], o: ['na', 'adrenergic'], pre: 'short', pst: 'long',
       ozet: '<b>Typical sympathetic pathway.</b> Short preganglionic fibre → ACh in the ganglion, nicotinic receptor → long postganglionic fibre → noradrenaline in the organ, adrenergic receptor. Press "Play" or choose another pathway. [[K1 s. 268]]',
       s4: 'Noradrenaline is released and binds to the adrenergic receptor in the organ; the heart responds. [[K1 s. 268]]' },
-    par: { ad: 'Parasympathetic', col: PAR, gx: 550, post: PAR, organ: 'Salivary gland', ik: 'bez', g: ['ach', 'nikotinik'], o: ['ach', 'muskarinik'], pre: 'uzun', pst: 'short',
+    par: { ad: 'Parasympathetic', col: PAR, gx: 550, post: PAR, organ: 'Salivary gland', ik: 'bez', g: ['ach', 'nicotinic'], o: ['ach', 'muskarinik'], pre: 'long', pst: 'short',
       ozet: '<b>Parasympathetic pathway.</b> Long preganglionic fibre → ACh in a ganglion close to the organ, nicotinic → short postganglionic fibre → ACh in the organ, muscarinic. [[K1 s. 269–270]]',
       s4: 'ACh is released and binds to the muscarinic receptor in the organ; the gland secretes. [[K1 s. 269–270]]' },
-    adr: { ad: 'Adrenal medulla', col: SYM, gx: null, post: SYM, organ: 'Adrenal medulla', ik: 'adr', g: null, o: ['ach', 'medullary cell'], pre: 'uzun', pst: '',
+    adr: { ad: 'Adrenal medulla', col: SYM, gx: null, post: SYM, organ: 'Adrenal medulla', ik: 'adr', g: null, o: ['ach', 'medullary cell'], pre: 'long', pst: '',
       ozet: '<b>Adrenal medulla.</b> The preganglionic fibre stimulates the medulla directly with ACh; the gland is a modified sympathetic ganglion that releases its neurotransmitter into the blood. [[K1 s. 268]]',
       s4: 'ACh stimulates the medullary cell (the book does not give the receptor type). [[K1 s. 268]]' },
-    ter: { ad: 'Sweat gland', col: SYM, gx: 240, post: 'var(--c-basic)', organ: 'Sweat gland', ik: 'ter', g: ['ach', 'nikotinik'], o: ['ach', 'muskarinik'], pre: 'short', pst: 'uzun', kol: true,
+    ter: { ad: 'Sweat gland', col: SYM, gx: 240, post: 'var(--c-basic)', organ: 'Sweat gland', ik: 'ter', g: ['ach', 'nicotinic'], o: ['ach', 'muskarinik'], pre: 'short', pst: 'long', kol: true,
       ozet: '<b>Sweat gland.</b> Sympathetic cholinergic fibre: the postganglionic terminal releases ACh and acts through muscarinic receptors. [[K1 s. 268]]',
       s4: 'The postganglionic terminal releases ACh, which binds to the muscarinic receptor; the gland begins to secrete sweat. [[K1 s. 268]]' },
-    met: { ad: 'Muscle metarteriole', col: SYM, gx: 240, post: 'var(--c-basic)', organ: 'Muscle vessel', ik: 'met', g: ['ach', 'nikotinik'], o: ['ach', 'ACh'], pre: 'short', pst: 'uzun', kol: true,
+    met: { ad: 'Muscle metarteriole', col: SYM, gx: 240, post: 'var(--c-basic)', organ: 'Muscle vessel', ik: 'met', g: ['ach', 'nicotinic'], o: ['ach', 'ACh'], pre: 'short', pst: 'long', kol: true,
       ozet: '<b>Muscle metarteriole.</b> Innervated by sympathetic cholinergic fibres; it forms a functional arteriovenous shunt and prevents mean arterial pressure rising excessively at the start of exercise. [[K1 s. 268]]',
       s4: 'ACh is released (sympathetic cholinergic; the book does not give the receptor type); the functional arteriovenous shunt opens. [[K1 s. 268]]' },
   };
@@ -377,13 +377,13 @@
       const lab = (lines, x, yy, anc) => lines.map((l, i) => `<text class="f59-bd" x="${x}" y="${yy + i * 14}" text-anchor="${anc}">${esc(l)}</text>`).join('');
       const preMid = (x0 + preEnd) / 2;
       const ly = n ? 112 : 226;
-      s += lab([adrP ? 'preganglionik · uzun' : y.pre + ' preganglionik', 'miyelinli · tip B', 'white rami'].slice(0, adrP ? 2 : 3), preMid, ly, 'middle');
+      s += lab([adrP ? 'preganglionic · long' : y.pre + ' preganglionic', 'myelinated · type B', 'white rami'].slice(0, adrP ? 2 : 3), preMid, ly, 'middle');
       if (!adrP) {
         const pm = (postSt + ox) / 2;
-        const pl = [y.pst + ' postganglionik', 'miyelinsiz · tip C', 'grey rami'];
+        const pl = [y.pst + ' postganglionic', 'unmyelinated · type C', 'grey rami'];
         if (yk === 'par') s += lab(pl, n ? 354 : 690, n ? ly : 262, 'end'); else s += lab(pl, pm, ly, 'middle');
         s += lab(y.kol ? ['sympathetic cholinergic'] : [], pm, ly + 46, 'middle').replace('class="f59-bd"', 'class="f59-bd f59-kol"');
-        s += `<text class="f59-bd f59-gl-ad" x="${yk === 'par' && n ? 296 : gx}" y="${n ? 88 : fy + 28}" text-anchor="${yk === 'par' ? 'end' : 'middle'}" ${yk === 'par' ? `dx="${n ? 0 : 62}"` : ''}>${yk === 'par' ? 'ganglion close to the organ' : 'zincir / prevertebral'}</text>`;
+        s += `<text class="f59-bd f59-gl-ad" x="${yk === 'par' && n ? 296 : gx}" y="${n ? 88 : fy + 28}" text-anchor="${yk === 'par' ? 'end' : 'middle'}" ${yk === 'par' ? `dx="${n ? 0 : 62}"` : ''}>${yk === 'par' ? 'ganglion close to the organ' : 'chain / prevertebral'}</text>`;
       } else {
         s += `<text class="f59-bd" x="${preMid}" y="${ly + 28}" text-anchor="middle">modified sympathetic ganglion:</text><text class="f59-bd" x="${preMid}" y="${ly + 42}" text-anchor="middle">secretion directly into blood</text>`;
       }
@@ -394,7 +394,7 @@
       s += on.map((l, i) => `<text class="f59-bt f59-on" x="${ob[0] + ob[2] / 2}" y="${ob[1] + ob[3] - 6 - (on.length - 1 - i) * 13}" text-anchor="middle">${esc(l)}</text>`).join('');
       // sinaps büyüteçleri
       const hasG = !adrP;
-      const rk = (r) => (r === 'nikotinik' ? 'nik' : r === 'muskarinik' || r === 'adrenerjik' ? 'gpcr' : 'x');
+      const rk = (r) => (r === 'nicotinic' ? 'nik' : r === 'muskarinik' || r === 'adrenergic' ? 'gpcr' : 'x');
       if (!n) {
         if (hasG) { s += `<line class="f59-lead" x1="190" y1="114" x2="${gx}" y2="${fy - 10}"/>` + mag('g', 190, 68, 1, 'Ganglion', y.g[0], y.g[1], rk(y.g[1])); s += `<text class="f59-bt" x="190" y="12" text-anchor="middle">Ganglionic synapse</text><text class="f59-bd" x="190" y="130" text-anchor="middle" style="display:none"></text>`; }
         s += `<line class="f59-lead" x1="470" y1="114" x2="${ox - 2}" y2="${fy - 20}"/>` + mag('o', 470, 68, 1, 'Organ', y.o[0], y.o[1], rk(y.o[1]));

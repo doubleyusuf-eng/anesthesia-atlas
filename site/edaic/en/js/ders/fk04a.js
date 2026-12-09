@@ -194,6 +194,6 @@
     param:[{id:'t',ad:'Black body',min:0,max:5000,adim:1,deger:800,birim:'K'}],
     egriler:[{f:goreliGuc}], noktalar:(p)=>[{x:p.t,y:goreliGuc(p.t)}],
     okuma:(p)=> 'Relative to the power the same surface emits at 5000 K, <b><i>P</i>/<i>P</i><sub>5000</sub> = (' + p.t + '/5000)⁴ = ' +
-      (p.t > 0 && goreliGuc(p.t) < 0.00001 ? goreliGuc(p.t).toExponential(2) : sayi(goreliGuc(p.t), 6)) + '</b> olur. [[K6 s. 62–63]]',
+      (p.t > 0 && goreliGuc(p.t) < 0.00001 ? goreliGuc(p.t).toExponential(2) : sayi(goreliGuc(p.t), 6)) + '</b>. [[K6 s. 62–63]]',
   });
 })();

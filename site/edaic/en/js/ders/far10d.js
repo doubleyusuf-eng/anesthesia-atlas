@@ -44,7 +44,7 @@
       + yol(S, 'M4 -27Q-2 -21 -1 -9T-7 13', 'clin')
       + yol(S, 'M-9 13Q-7 5 -2 4Q4 6 1 14Q-2 23 -8 22Q-12 20 -9 13Z M0 5Q9 7 8 19L15 30', 'basic', 'basic-soft');
   }
-  const atilim = { 'Tenoxicam': [66, 33], Meloksikam: [50, 50] };
+  const atilim = { 'Tenoxicam': [66, 33], Meloxicam: [50, 50] };
   VIZ.a10d_atilim = el => SEKIL.sahne(el, {
     baslik: 'Distribution of inactive metabolites between the two excretion routes', vb: [640, 290], vbDar: [360, 290],
     hareket: true, secenek: secim('Oxicam', Object.keys(atilim)),
@@ -66,7 +66,7 @@
       : 'The inactive metabolites of meloxicam are excreted in equal shares in urine and bile (50% and 50%). [[K3 s. 163]]',
   });
 
-  const oran = { Selekoksib: 30, 'Parecoxib / valdecoxib': 61, Etorikoksib: 344 };
+  const oran = { Celecoxib: 30, 'Parecoxib / valdecoxib': 61, Etoricoxib: 344 };
   VIZ.a10d_oran = el => SEKIL.grafik(el, {
     baslik: 'COX-2 inhibition ratios relative to COX-1 inhibition', vb: [640, 281], vbDar: [360, 307],
     x: { min: 0, max: 360, ad: 'COX-2 / COX-1 inhibition ratio', adimlar: [0, 100, 200, 300] },
@@ -79,7 +79,7 @@
         + S.daire(X(deger), y, secili ? 7 : 5, { renk, dolgu: secili ? renk : 'paper' });
     }).join(''),
     okuma: p => p.secili + ': taking COX-1 inhibition as one unit, COX-2 inhibition is ' + oran[p.secili]
-      + ' birimdir. ' + ({ Selekoksib: '[[K3 s. 163]]', 'Parecoxib / valdecoxib': '[[K3 s. 164]]', Etorikoksib: '[[K3 s. 166]]' })[p.secili],
+      + ' units. ' + ({ Celecoxib: '[[K3 s. 163]]', 'Parecoxib / valdecoxib': '[[K3 s. 164]]', Etoricoxib: '[[K3 s. 166]]' })[p.secili],
   });
 
   // Bağ çizgilerini atom etiketlerinden ayır; tüm döngü boyunca ürün de görünür.
@@ -164,7 +164,7 @@
         svg += S.ok([ [x + (j ? 56 : -56), 149], [son, 174], [son, 218] ], { renk, w: j === i ? 3 : 1.5 })
           + S.t(son + (j ? -7 : 7), 201, ad, { a: j ? 'end' : 'start', c: 'k', renk })
           + S.kutu(son - 76, 222, 152, 49, { renk, dolgu: j === i ? renk + '-soft' : 'paper',
-            yazi: j ? ['On hold', 'tutulur'] : ['Can be', 'restarted'] });
+            yazi: j ? ['On hold', 'kept'] : ['Can be', 'restarted'] });
       });
       return svg;
     },

@@ -100,7 +100,7 @@
       return tx(350, 14, 'tract ≈ 9 m · small intestine 7 m', 'f64-m', 'end')
         + g('yard', `<ellipse cx="62" cy="38" rx="32" ry="17" class="f64-org"/>${tx(62, 42, 'Mouth')}<ellipse cx="124" cy="38" rx="30" ry="12" class="f64-org"/>${tx(124, 42, 'saliva')}`, 'Mouth and salivary glands')
         + `<path d="M62 56 V118" class="f64-tube" style="stroke-width:10"/>${tx(76, 92, 'oesophagus', 'f64-m', 'start')}`
-        + g('mide', `<ellipse cx="86" cy="152" rx="46" ry="30" class="f64-org"/>${tx(86, 156, 'Stomach')}`, 'Stomach')
+        + g('stomach', `<ellipse cx="86" cy="152" rx="46" ry="30" class="f64-org"/>${tx(86, 156, 'Stomach')}`, 'Stomach')
         + g('yard', `<ellipse cx="56" cy="228" rx="48" ry="21" class="f64-org"/>${tx(56, 232, 'Liver')}<ellipse cx="62" cy="274" rx="42" ry="13" class="f64-org"/>${tx(62, 278, 'Gallbladder')}<ellipse cx="62" cy="316" rx="42" ry="15" class="f64-org"/>${tx(62, 320, 'Pancreas')}`, 'Liver, gallbladder, pancreas')
         + `<path d="M312 326 H330 V112 H190 V372" class="f64-tube f64-kolon"/>${tx(262, 100, 'large intestine', 'f64-m')}${tx(262, 128, 'small intestine', 'f64-m')}${tx(190, 392, 'anus', 'f64-m')}`
         + ['duo', 'jej', 'ile'].map((k) => g(k, `<path d="${SI[k]}" class="f64-tube f64-si f64-si-${k}"/>`, { duo: 'Duodenum', jej: 'Jejunum', ile: 'Terminal ileum' }[k])).join('');
@@ -127,7 +127,7 @@
       s += V(24, 96, '') + V(264, 336, '') + V(140, 220, 'mid');
       s += [[96, 140], [220, 264]].map(([a, b]) => `<path d="M${a} 262 V292 Q${(a + b) / 2} 300 ${b} 292 V262" class="f64-kript"/>`).join('');
       s += g('gob', [[28, 120], [92, 150], [268, 130], [332, 170], [142, 150], [218, 120]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4.5" ry="6" class="f64-gob"/>`).join(''), 'Goblet cells');
-      s += `<polyline points="106,276 118,276" class="f64-lead"/>` + tx(122, 290, 'kript', '', 'start').replace('y="290"', 'y="279"');
+      s += `<polyline points="106,276 118,276" class="f64-lead"/>` + tx(122, 290, 'crypt', '', 'start').replace('y="290"', 'y="279"');
       s += `<path d="M156 262 V122" class="f64-damar f64-art"/><path d="M204 262 V122" class="f64-damar f64-ven"/><path d="M156 122 C156 100 204 100 204 122 M156 112 L204 112 M156 120 L204 120" class="f64-damar f64-kap-ag" fill="none"/><path d="M180 262 V146" class="f64-damar f64-lak"/><circle cx="180" cy="146" r="4" class="f64-lak-uc"/>`;
       s += tx(180, 70, 'capillary network', '', 'middle') + `<polyline points="180,74 180,96" class="f64-lead"/>`;
       s += lines(24, 332, ['red: arteriole (up), venule (down → portal vein → liver)', 'yellow: lacteal (down → thoracic duct)'], 'f64-m', 'start', 14).replace(/f64-t/g, 'f64-t f64-s');
@@ -143,11 +143,11 @@
       let s = tx(350, 14, 'surface area > 250 m²', 'f64-m', 'end');
       s += rc(6, 28, 348, 36, 'f64-lumen', 4) + tx(180, 50, 'Lumen', 'f64-m');
       for (let i = 0; i < 22; i++) { const x = 20 + i * 15.6; s += `<rect x="${n1(x - 3)}" y="70" width="6" height="42" rx="3" class="f64-mv"/>`; if (i % 3 === 1) s += `<rect x="${n1(x - 3)}" y="78" width="6" height="7" rx="2" class="f64-enz"/>`; }
-      s += g('mv', `<rect x="14" y="112" width="332" height="86" rx="10" class="f64-cell"/>`, 'Enterocyte') + tx(180, 156, 'enterosit', '') + tx(180, 172, 'brush border at top', 'f64-m');
+      s += g('mv', `<rect x="14" y="112" width="332" height="86" rx="10" class="f64-cell"/>`, 'Enterocyte') + tx(180, 156, 'enterocyte', '') + tx(180, 172, 'brush border at top', 'f64-m');
       s += `<polyline points="352,70 356,70 356,112 352,112" class="f64-lead"/>`;
       s += rc(14, 222, 348, 0, '', 0);
       s += tx(10, 224, 'absorptive surface', '', 'start');
-      const B = [['folds', 70], ['+ villus', 190], ['+ mikrovillus', 332]];
+      const B = [['folds', 70], ['+ villus', 190], ['+ microvillus', 332]];
       B.forEach(([l, w], i) => { s += rc(10, 234 + i * 36, w, 24, i === 2 ? 'f64-yz f64-yz3' : 'f64-yz', 4) + tx(16, 251 + i * 36, l, 'f64-yzt', 'start'); });
       s += tx(342, 251 + 72, '> 250 m²', 'f64-yzt', 'end');
       s += tx(10, 366, 'yet the intestine is only 7 m long', 'f64-m', 'start');
@@ -212,15 +212,15 @@
     const zincir = (x0, y, gr, gap) => { let s = '', x = x0; gr.forEach((n) => { for (let i = 0; i < n; i++) { if (i) s += ln(x - 17 + 10.5, y, x - 10.5, y, 'f64-bag'); s += hx(x, y, ''); x += 17; } x += gap; }); return s; };
     const stat = () => {
       let s = '';
-      const ST = [['Mouth', 'salivary amylase'], ['Duodenum', 'pancreatic amylase'], ['Brush border', 'sucrase, maltase,', 'laktaz']];
+      const ST = [['Mouth', 'salivary amylase'], ['Duodenum', 'pancreatic amylase'], ['Brush border', 'sucrase, maltase,', 'lactase']];
       ST.forEach((a, i) => { s += rc(4 + i * 120, 4, 112, 62, 'f64-st' + (step === i ? ' on' : ''), 8) + tx(60 + i * 120, 22, a[0], 'f64-b') + lines(60 + i * 120, 36, a.slice(1), 'f64-m', 'middle', 13); });
       s += rc(4, 76, 352, 120, 'f64-lumen', 0) + tx(12, 92, 'Lumen', 'f64-m', 'start');
       s += rc(4, 196, 352, 144, 'f64-cell', 0);
       for (let x = 10; x < 356; x += 9) s += ln(x, 187, x, 196, 'f64-mvt');
       s += ln(4, 196, 356, 196, 'f64-memb');
-      s += kap(70, 196, 54, 'SGLT1') + lines(70, 220, ['Na⁺ + glucose/', 'galaktoz', 'secondary active'], 'f64-m', 'middle')
-        + kap(180, 196, 62, 'fruktoz') + lines(180, 220, ['facilitated', 'diffusion'], 'f64-m', 'middle')
-        + `<rect x="270" y="193" width="40" height="6" class="f64-gap"/>` + lines(290, 220, ['pentoz', 'simple diffusion'], 'f64-m', 'middle');
+      s += kap(70, 196, 54, 'SGLT1') + lines(70, 220, ['Na⁺ + glucose/', 'galactose', 'secondary active'], 'f64-m', 'middle')
+        + kap(180, 196, 62, 'fructose') + lines(180, 220, ['facilitated', 'diffusion'], 'f64-m', 'middle')
+        + `<rect x="270" y="193" width="40" height="6" class="f64-gap"/>` + lines(290, 220, ['pentose', 'simple diffusion'], 'f64-m', 'middle');
       s += tx(180, 276, 'intracellular Na⁺ low' + (pompa ? ' → risen' : ''), pompa ? 'f64-bad-t' : 'f64-m');
       s += ln(4, 340, 356, 340, 'f64-memb');
       s += kap(90, 340, 56, 'GLUT-2') + lines(90, 304, ['facilitated', 'diffusion'], 'f64-m', 'middle');
@@ -241,7 +241,7 @@
         s += `<g class="f64-sel">${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${n1(cx + i * 22)}" y="176" width="18" height="7" rx="2"/>`).join('')}</g>` + tx(cx + 66, 172, 'cellulose: passes through unchanged', 'f64-m', 'middle');
       } else if (step === 2) {
         const d = e * 11, drop = e * 4;
-        const cx = [50, 165, 280], nm = ['sucrose', 'laktoz', 'maltoz'], en = ['sucrase', 'laktaz', 'maltaz'], A = ['G', 'G', 'G'], B = ['F', 'Ga', 'G'];
+        const cx = [50, 165, 280], nm = ['sucrose', 'lactose', 'maltose'], en = ['sucrase', 'lactase', 'maltase'], A = ['G', 'G', 'G'], B = ['F', 'Ga', 'G'];
         cx.forEach((x, i) => {
           const kes = !(i === 1 && laktaz), dd = kes ? d : 0, y = 126 + (kes ? drop : 0);
           s += tx(x, 100, nm[i]) + ln(x - dd, y, x + dd, y, 'f64-bag') + hx(x - 11 - dd, y, A[i]) + (i === 0 ? pg(x + 11 + dd, y, B[i], 11) : hx(x + 11 + dd, y, B[i]));
@@ -312,18 +312,18 @@
     const BC = ['var(--ok)', 'var(--ok)', 'var(--c-basic)', 'var(--ok)', 'var(--crit)', 'var(--ok)', 'var(--c-basic)', 'var(--ok)', 'var(--ok)', 'var(--crit)', 'var(--ok)', 'var(--c-basic)'];
     let step = 0, ts = 0;
     el.innerHTML = `<div class="f64-host"><svg class="f64-svg" viewBox="0 0 360 430" role="img" aria-label="Protein digestion in the stomach, duodenum and at the brush border, followed by uptake into the enterocyte and breakdown of short peptides into amino acids"></svg></div>
-      ${legend([['var(--ok)', 'neutral amino acid'], ['var(--c-basic)', 'bazik'], ['var(--crit)', 'asidik']])}${NAV}`;
+      ${legend([['var(--ok)', 'neutral amino acid'], ['var(--c-basic)', 'basic'], ['var(--crit)', 'acidic']])}${NAV}`;
     const svg = el.querySelector('svg');
     const posOf = (pi, i) => { const P = PIECES[pi]; for (let g = 0; g < P.length; g++) if (P[g].includes(i)) return [38 + i * 17 + g * 9, g, P[g].length]; return [0, 0, 1]; };
     const bead = (x, y, i, r = 6.5) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" fill="${BC[i]}" opacity=".9"/>`;
     const stat = () => {
       let s = '';
       ['Stomach', 'Duodenum', 'Brush|border', 'Enterocyte'].forEach((a, i) => { const L = a.split('|'); s += rc(4 + i * 89, 4, 85, 38, 'f64-st' + (step === i ? ' on' : ''), 8) + lines(46.5 + i * 89, L.length > 1 ? 20 : 27, L, 'f64-b', 'middle', 13); });
-      ['protein', 'polipeptit', 'di/tripeptit', 'amino acid'].forEach((a, i) => { s += rc(4 + i * 89, 50, 85, 22, 'f64-rb' + (i < REACH[step] ? ' on' : ''), 5) + tx(46.5 + i * 89, 65, a, i < REACH[step] ? 'f64-b' : 'f64-m'); });
+      ['protein', 'polypeptide', 'di/tripeptide', 'amino acid'].forEach((a, i) => { s += rc(4 + i * 89, 50, 85, 22, 'f64-rb' + (i < REACH[step] ? ' on' : ''), 5) + tx(46.5 + i * 89, 65, a, i < REACH[step] ? 'f64-b' : 'f64-m'); });
       if (step < 3) {
         s += rc(4, 84, 352, 190, 'f64-lumen', 0) + tx(12, 100, 'Lumen', 'f64-m', 'start');
         if (step === 2) { s += ln(4, 274, 356, 274, 'f64-memb'); for (let x = 10; x < 356; x += 9) s += ln(x, 265, x, 274, 'f64-mvt'); [64, 144, 224, 304].forEach((x) => { s += kap(x, 274, 62, 'peptidaz'); }); s += tx(12, 306, 'brush border', 'f64-m', 'start'); }
-        if (step === 0) s += tx(350, 112, 'mide', 'f64-m', 'end');
+        if (step === 0) s += tx(350, 112, 'stomach', 'f64-m', 'end');
       } else {
         s += rc(4, 84, 352, 116, 'f64-lumen', 0) + tx(12, 100, 'Lumen', 'f64-m', 'start') + rc(4, 200, 352, 140, 'f64-cell', 0) + ln(4, 200, 356, 200, 'f64-memb') + ln(4, 340, 356, 340, 'f64-memb');
         for (let x = 10; x < 356; x += 9) s += ln(x, 191, x, 200, 'f64-mvt');
@@ -351,11 +351,11 @@
           s += `<circle cx="60" cy="126" r="16" class="f64-hc"/>` + tx(60, 156, 'chief cell', 'f64-m');
           const dp = clamp(p / 0.45, 0, 1), dx = lerp(76, 200, dp), dy = lerp(126, 200, dp), pep = dp > 0.6;
           s += `<path d="M${n1(dx)} ${n1(dy - 8)} Q${n1(dx + 6)} ${n1(dy + 2)} ${n1(dx)} ${n1(dy + 6)} Q${n1(dx - 6)} ${n1(dy + 2)} ${n1(dx)} ${n1(dy - 8)} Z" fill="${pep ? 'var(--ok)' : 'var(--muted)'}"/>`;
-          s += tx(dx + 10, dy - 6, pep ? 'pepsin' : 'pepsinojen', pep ? 'f64-b' : 'f64-m', 'start');
+          s += tx(dx + 10, dy - 6, pep ? 'pepsin' : 'pepsinogen', pep ? 'f64-b' : 'f64-m', 'start');
           s += rc(150, 108, 74, 18, 'f64-bad', 9) + tx(187, 121, 'low pH', 'f64-bad-t');
           if (p > 0.5) s += tx(180, 220, '✂ pepsin cleaves', 'f64-b');
         } else if (step === 1) {
-          s += tx(300, 116, 'pankreastan', 'f64-m', 'middle') + `<path d="M300 122 V170" class="f64-fl" stroke="var(--ok)"/>`;
+          s += tx(300, 116, 'from pancreas', 'f64-m', 'middle') + `<path d="M300 122 V170" class="f64-fl" stroke="var(--ok)"/>`;
           s += kap(150, 192, 170, '✂ trypsin, chymotrypsin') + tx(180, 280, 'no single amino acids', 'f64-m');
         } else {
           s += tx(180, 128, '✂ peptidase: di/tripeptide → single amino acid', 'f64-b');
@@ -430,7 +430,7 @@
       const cu = cube(), rate = orl ? 0 : cu;
       const bar = (y, lab, v, txt, cl) => tx(10, y, lab, '', 'start') + rc(10, y + 6, 250, 12, 'f64-bt', 4) + rc(10, y + 6, Math.max(0.1, 250 * v / 5), 12, cl, 4) + tx(268, y + 16, txt, 'f64-b', 'start');
       s += bar(198, 'Total surface area', cu, cu + '×', 'f64-bf');
-      s += bar(232, 'Lipase rate', rate, orl ? 'inhibe' : rate + '×', orl ? 'f64-bf bad' : 'f64-bf ok');
+      s += bar(232, 'Lipase rate', rate, orl ? 'inhibits' : rate + '×', orl ? 'f64-bf bad' : 'f64-bf ok');
       s += tx(350, 276, 'Number of droplets: ' + N[lv], 'f64-m', 'end');
       return s;
     };
@@ -449,7 +449,7 @@
     const statB = () => {
       let s = rc(4, 4, 352, 116, 'f64-lumen', 0) + tx(12, 20, 'Lumen', 'f64-m', 'start') + rc(4, 120, 352, 100, 'f64-cell', 0) + ln(4, 120, 356, 120, 'f64-memb') + ln(4, 220, 356, 220, 'f64-memb');
       for (let x = 10; x < 356; x += 9) s += ln(x, 111, x, 120, 'f64-mvt');
-      s += tx(350, 136, 'enterosit', 'f64-m', 'end');
+      s += tx(350, 136, 'enterocyte', 'f64-m', 'end');
       s += rc(4, 240, 172, 50, 'f64-kan', 6) + tx(90, 270, 'Capillary → portal vein', 'f64-b f64-kant');
       s += rc(184, 240, 172, 50, 'f64-lak', 6) + tx(270, 270, 'Lacteal → thoracic duct', 'f64-b f64-lakt');
       return s;
@@ -459,17 +459,17 @@
       let s = '';
       if (step === 0) {
         if (orl) {
-          s += tg(60, 64, 0, 0) + tx(50, 98, 'trigliserit', '', 'start');
+          s += tg(60, 64, 0, 0) + tx(50, 98, 'triglyceride', '', 'start');
           s += `<path d="M290 36 V94" class="f64-fl" stroke="var(--crit)"/><polygon points="290,102 285,93 295,93" fill="var(--crit)"/>` + tx(290, 30, 'faeces → steatorrhoea', 'f64-bad-t');
           s += tx(180, 118, 'lipase inhibited: triglyceride not split', 'f64-bad-t');
         } else {
-          s += tg(60 + 40 * e, 64, 26 * e, 26 * e) + tx(30, 98, p < 0.5 ? 'trigliserit' : '2 free fatty acids + 1 2-monoglyceride', 'f64-b', 'start');
-          s += tx(300, 42, '✂ lipaz', 'f64-b');
+          s += tg(60 + 40 * e, 64, 26 * e, 26 * e) + tx(30, 98, p < 0.5 ? 'triglyceride' : '2 free fatty acids + 1 2-monoglyceride', 'f64-b', 'start');
+          s += tx(300, 42, '✂ lipase', 'f64-b');
         }
       } else if (step === 1) {
         if (orl) { s += tx(180, 64, 'triglyceride not split: no micelle forms', 'f64-bad-t'); return s; }
         const my = lerp(66, 100, e);
-        s += `<circle cx="100" cy="${n1(my)}" r="18" class="f64-mis"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map((k) => `<circle cx="${n1(100 + 21 * Math.cos(k * 0.785))}" cy="${n1(my + 21 * Math.sin(k * 0.785))}" r="2.4" class="f64-bs"/>`).join('') + tx(100, 38, 'misel');
+        s += `<circle cx="100" cy="${n1(my)}" r="18" class="f64-mis"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map((k) => `<circle cx="${n1(100 + 21 * Math.cos(k * 0.785))}" cy="${n1(my + 21 * Math.sin(k * 0.785))}" r="2.4" class="f64-bs"/>`).join('') + tx(100, 38, 'micelle');
         if (p > 0.6) s += flowStr([{ pts: [[100, 122], [100, 180]], col: ARC.yag, n: 3, spd: 0.4, r: 3 }], t);
         s += lines(172, 40, ['bile salt stays in the lumen;', 'absorbed in the terminal ileum', '→ liver → reuse'], 'f64-m', 'start', 14);
         s += `<polyline points="170,92 250,100 330,106" class="f64-fl" stroke="var(--c-basic)"/>`;
@@ -488,7 +488,7 @@
       }
       return s;
     };
-    const rA = () => { A.innerHTML = statA() + `<g class="f64-dynA">${dynA(0)}</g>`; el.querySelector('[data-o="lv"]').textContent = ['yok', 'az', 'orta', 'high', 'maximum'][lv]; };
+    const rA = () => { A.innerHTML = statA() + `<g class="f64-dynA">${dynA(0)}</g>`; el.querySelector('[data-o="lv"]').textContent = ['absent', 'az', 'medium', 'high', 'maximum'][lv]; };
     const rB = () => { B.innerHTML = statB() + `<g class="f64-dynB">${dynB(0)}</g>`; };
     const capSet = () => setCap(el, son === 'or' && orl ? CAPS.or : son === 'step' ? CAPS.a[step] : (lv === 0 ? CAPS.s0 : CAPS.s1));
     rng.addEventListener('input', () => { lv = +rng.value; son = 'slider'; rA(); capSet(); }, sig);
@@ -521,12 +521,12 @@
       let s = rc(0, 0, 360, P ? 575 : 480, P ? 'f64-bgp' : 'f64-bgd', 8) + tx(350, 16, P ? 'Inside the pancreas' : 'Duodenum', P ? 'f64-bad-t' : 'f64-m', 'end');
       s += box(120, 22, 120, 30, 'Trypsinogen') + box(120, 90, 120, 30, 'Trypsin', tau > 0 ? 'on' : '');
       s += `<path d="M180 52 V84" class="f64-fl" stroke="${P ? 'var(--crit)' : 'var(--accent-ink)'}"/><polygon points="180,90 175,81 185,81" fill="${P ? 'var(--crit)' : 'var(--accent-ink)'}"/>`;
-      s += P ? tx(188, 68, 'uygunsuz', 'f64-bad-t', 'start') + tx(188, 81, 'activation', 'f64-bad-t', 'start') : tx(188, 76, 'enterokinaz', 'f64-b', 'start');
-      s += `<path d="M240 105 H272 V37 H246" class="f64-fl" stroke="var(--accent-ink)" fill="none"/><polygon points="240,37 249,32 249,42" fill="var(--accent-ink)"/>` + tx(280, 70, 'otokataliz', 'f64-b', 'start');
-      const BR = [['Chymotrypsinogen', '→ kimotripsin'], ['Prophospholipase A2', '→ fosfolipaz A2'], ['Proelastase', '→ elastaz']];
+      s += P ? tx(188, 68, 'inappropriate', 'f64-bad-t', 'start') + tx(188, 81, 'activation', 'f64-bad-t', 'start') : tx(188, 76, 'enterokinase', 'f64-b', 'start');
+      s += `<path d="M240 105 H272 V37 H246" class="f64-fl" stroke="var(--accent-ink)" fill="none"/><polygon points="240,37 249,32 249,42" fill="var(--accent-ink)"/>` + tx(280, 70, 'autocatalysis', 'f64-b', 'start');
+      const BR = [['Chymotrypsinogen', '→ chymotrypsin'], ['Prophospholipase A2', '→ phospholipase A2'], ['Proelastase', '→ elastase']];
       s += `<path d="M180 120 V138 M60 138 H300 M60 138 V158 M180 138 V158 M300 138 V158" class="f64-fl" fill="none" stroke="var(--muted)"/>`;
       BR.forEach((b, i) => { s += box(6 + i * 120, 158, 108, 40, b, P ? 'bad' : (tau > 0.15 * (i + 1) ? 'on' : '')); });
-      s += `<path d="M40 218 V336 H340" class="f64-ax" fill="none"/>` + tx(40, 212, 'trypsin activity (dimensionless)', 'f64-m', 'start') + tx(340, 354, 'zaman →', 'f64-m', 'end');
+      s += `<path d="M40 218 V336 H340" class="f64-ax" fill="none"/>` + tx(40, 212, 'trypsin activity (dimensionless)', 'f64-m', 'start') + tx(340, 354, 'time →', 'f64-m', 'end');
       const f = (u) => (Math.exp(4 * u) - 1) / (Math.exp(4) - 1);
       let pts = '';
       for (let i = 0; i <= 40; i++) { const u = (i / 40) * tau; pts += `${n1(40 + u * 300)},${n1(336 - f(u) * 110)} `; }
@@ -534,12 +534,12 @@
       if (tau > 0.55) s += tx(70, 262, 'exponential rise', 'f64-b', 'start');
       if (!P) {
         const o = clamp((prog - 0.6) / 0.3, 0, 1);
-        s += `<g opacity="${n1(0.25 + 0.75 * o)}">` + rc(6, 372, 348, 96, 'f64-lumen', 8) + tx(180, 392, 'duodenal lumen', 'f64-m') + lines(180, 414, ['tripsin · kimotripsin · fosfolipaz A2 · elastaz', '✓ to digest protein and lipid'], 'f64-b', 'middle', 18) + '</g>';
+        s += `<g opacity="${n1(0.25 + 0.75 * o)}">` + rc(6, 372, 348, 96, 'f64-lumen', 8) + tx(180, 392, 'duodenal lumen', 'f64-m') + lines(180, 414, ['trypsin · chymotrypsin · phospholipase A2 · elastase', '✓ to digest protein and lipid'], 'f64-b', 'middle', 18) + '</g>';
       } else {
         const R = [['Phospholipase A2 → necrosis', 'cell membrane phospholipids are digested', 0.62], ['Elastase → bleeding', 'vessel wall is digested', 0.72], ['Digested cells → SIRS', 'TNF-α and IL-1 released', 0.82], ['Lipase → haemorrhagic necrosis', 'released into the interstitium; retroperitoneal fat is digested', 0.92]];
         R.forEach(([a, b, th], i) => { s += `<g opacity="${prog >= th ? 1 : 0.25}">` + rc(6, 372 + i * 42, 348, 36, 'f64-bx bad', 6) + tx(14, 388 + i * 42, a, 'f64-b f64-bad-t', 'start') + tx(14, 402 + i * 42, b, 'f64-m', 'start') + '</g>'; });
         const o = prog >= 0.95 ? 1 : 0.25;
-        s += `<g opacity="${o}"><rect x="140" y="544" width="80" height="26" rx="10" class="f64-govde"/><ellipse cx="146" cy="557" rx="8" ry="10" class="f64-leke"/><ellipse cx="214" cy="557" rx="8" ry="10" class="f64-leke"/><ellipse cx="180" cy="557" rx="9" ry="7" class="f64-leke"/>` + tx(134, 555, 'Grey Turner', 'f64-b', 'end') + tx(134, 568, '(yanlar)', 'f64-m', 'end') + tx(228, 555, 'Cullen', 'f64-b', 'start') + tx(228, 568, '(around the umbilicus)', 'f64-m', 'start') + '</g>';
+        s += `<g opacity="${o}"><rect x="140" y="544" width="80" height="26" rx="10" class="f64-govde"/><ellipse cx="146" cy="557" rx="8" ry="10" class="f64-leke"/><ellipse cx="214" cy="557" rx="8" ry="10" class="f64-leke"/><ellipse cx="180" cy="557" rx="9" ry="7" class="f64-leke"/>` + tx(134, 555, 'Grey Turner', 'f64-b', 'end') + tx(134, 568, '(sides)', 'f64-m', 'end') + tx(228, 555, 'Cullen', 'f64-b', 'start') + tx(228, 568, '(around the umbilicus)', 'f64-m', 'start') + '</g>';
       }
       svg.innerHTML = s;
     };
@@ -644,7 +644,7 @@
       s += rc(128, 12, 104, 50, 'f64-bx', 10) + tx(180, 34, 'Stomach') + tx(180, 50, 'G cells', 'f64-m');
       s += rc(246, 12, 108, 50, 'f64-bx', 10) + tx(300, 34, 'Duodenum') + tx(300, 50, 'mucosa', 'f64-m');
       s += rc(40, 150, 280, 84, 'f64-org', 14) + tx(180, 168, 'Pancreas', 'f64-b');
-      s += rc(52, 176, 120, 50, 'f64-bx' + (['sef', 'ger', 'yag'].includes(k) ? ' on' : ''), 8) + lines(112, 192, ['Acinar cells', '→ enzimler'], '', 'middle', 15);
+      s += rc(52, 176, 120, 50, 'f64-bx' + (['sef', 'ger', 'yag'].includes(k) ? ' on' : ''), 8) + lines(112, 192, ['Acinar cells', '→ enzymes'], '', 'middle', 15);
       s += rc(188, 176, 120, 50, 'f64-bx' + (k === 'asit' ? ' on' : ''), 8) + lines(248, 192, ['Duct cells', '→ HCO₃⁻ + water'], '', 'middle', 15);
       // göstergeler
       const bar = (x, lab, v, cl) => rc(x, 262, 36, 120, 'f64-bt', 4) + `<rect x="${x}" y="${n1(382 - 120 * v / 3)}" width="36" height="${n1(120 * v / 3)}" rx="4" class="${cl}"/>` + tx(x + 18, 402, lab, 'f64-b');
@@ -652,8 +652,8 @@
       s += rc(6, 414, 110, 30, 'f64-bx' + (k === 'yag' ? ' on' : ''), 8) + tx(61, 427, 'Liver') + tx(61, 440, k === 'yag' ? 'bile production ↑' : 'bile production', 'f64-m');
       s += rc(126, 414, 110, 30, 'f64-bx' + (k === 'yag' ? ' on' : ''), 8) + tx(181, 427, 'Gallbladder') + tx(181, 440, k === 'yag' ? 'contraction' : 'relaxed', 'f64-m');
       // mide notları
-      const mn = { ger: ['asit ↑', 'var(--crit)'], asit: ['emptying ↓', 'var(--ok)'], yag: ['emptying ↓', 'var(--ok)'] }[k];
-      if (mn) s += tx(180, 76, 'mide: ' + mn[0], 'f64-b', 'middle').replace('class="f64-t f64-b"', `class="f64-t f64-b" fill="${mn[1]}" style="fill:${mn[1]}"`);
+      const mn = { ger: ['acid ↑', 'var(--crit)'], asit: ['emptying ↓', 'var(--ok)'], yag: ['emptying ↓', 'var(--ok)'] }[k];
+      if (mn) s += tx(180, 76, 'stomach: ' + mn[0], 'f64-b', 'middle').replace('class="f64-t f64-b"', `class="f64-t f64-b" fill="${mn[1]}" style="fill:${mn[1]}"`);
       return s;
     };
     const dyn = (t) => {
@@ -692,7 +692,7 @@
     let mod = 'seg', play = true, T = 0;
     el.innerHTML = `<div class="f64-ctl">${segHtml('Contraction type', 'mo', [['seg', 'Segmental'], ['pro', 'Propulsive'], ['gmk', 'Fasting: MMC']], 'seg')}</div>
       <div class="f64-host"><svg class="f64-svg" viewBox="0 0 360 250" role="img" aria-label="Animation of segmental and propulsive contractions in an intestinal segment, and of the migrating motor complex in fasting"></svg></div>
-      ${legend([['var(--warn)', 'kimus'], ['var(--accent)', 'enzim'], ['var(--accent-soft)', 'circular muscle'], ['var(--muted)', 'longitudinal muscle']])}
+      ${legend([['var(--warn)', 'chyme'], ['var(--accent)', 'enzyme'], ['var(--accent-soft)', 'circular muscle'], ['var(--muted)', 'longitudinal muscle']])}
       ${RM ? '' : '<div class="btn-row f64-sw"><button type="button" class="btn ghost" data-pp="1" aria-pressed="false">Pause</button></div>'}`;
     const svg = el.querySelector('svg');
     const NP = 30;
@@ -753,7 +753,7 @@
       }
       if (mod === 'pro') s += tx(350, 66, '→ large intestine', 'f64-m', 'end') + tx(180, 214, 'each wave a few seconds · a few cm per second', 'f64-m');
       if (mod === 'gmk') {
-        s += rc(298, 96, 56, 64, 'f64-bx', 6) + tx(326, 90, 'kolon', 'f64-m') + ln(292, 98, 292, 158, 'f64-valv') + tx(292, 192, 'ileocaecal valve', 'f64-m') + tx(10, 192, 'duodenum', 'f64-m', 'start');
+        s += rc(298, 96, 56, 64, 'f64-bx', 6) + tx(326, 90, 'colon', 'f64-m') + ln(292, 98, 292, 158, 'f64-valv') + tx(292, 192, 'ileocaecal valve', 'f64-m') + tx(10, 192, 'duodenum', 'f64-m', 'start');
         s += kap(46, 66, 62, 'motilin', tm >= 10.2 ? '' : 'dim');
         if (RM) s += tx(150, 214, '→→→', 'f64-b');
       }

@@ -107,7 +107,7 @@
       }
       return s + S.t(x, 68, '0', { a:'middle' }) + S.t(x+w/3, 68, '10', { a:'middle' })
         + S.t(x+w, 68, '30 mL', { a:'middle' })
-        + S.t(S.w/2, 202, klor ? '10 mL · %10 CaCl₂' : '30 mL · %10 glukonat', ortala);
+        + S.t(S.w/2, 202, klor ? '10 mL · %10 CaCl₂' : '30 mL · 10% gluconate', ortala);
     },
     metin: p => p.secili === 'Calcium chloride'
       ? 'In acute hyperkalaemia, 10 mL of 10% calcium chloride is given via a central line to stabilise the myocardium. [[K3 s. 324]]'

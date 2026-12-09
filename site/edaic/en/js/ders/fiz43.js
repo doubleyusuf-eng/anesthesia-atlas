@@ -61,7 +61,7 @@
       kutu.innerHTML = `<svg class="f43-svg" viewBox="0 0 360 290" role="img" aria-label="Bars of required V̇O₂ and the O₂ delivery that can be achieved; the gap between them is the risk">
         <defs><pattern id="f43-tar" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="f43-tar-z"/><path d="M0 0V7" class="f43-tar-c"/></pattern></defs>
         <line class="f43-eks" x1="62" x2="310" y1="${B}" y2="${B}"/>
-        ${tx(58, B + 4, 'dinlenme', 'f43-ts', 'end')}
+        ${tx(58, B + 4, 'rest', 'f43-ts', 'end')}
         <rect class="f43-bar-v" data-b="g" x="80" width="90" y="${B}" height="0" rx="4"/>
         <rect class="f43-bar-s" data-b="s" x="200" width="90" y="${B}" height="0" rx="4"/>
         <rect class="f43-acik" x="200" width="90" y="${B}" height="0"/>
@@ -122,7 +122,7 @@
     el.innerHTML = `<div class="f43-kont">
         <div class="btn-row"><button type="button" class="btn" data-a="oyn" aria-pressed="false">Play</button><button type="button" class="btn ghost" data-a="bas">Restart</button>
           <button type="button" class="btn ghost" data-a="geri" aria-label="Previous level">‹ Level</button><button type="button" class="btn ghost" data-a="ileri" aria-label="Next level">Level ›</button></div>
-        <div><span class="f43-lbl">Where does the patient stop?</span>${segHtml('Where does the patient stop', 'bit', [[3, '3. basamak'], [5, '5. basamak'], [7, '7. basamak']], bitis)}</div></div>
+        <div><span class="f43-lbl">Where does the patient stop?</span>${segHtml('Where does the patient stop', 'bit', [[3, 'flight 3'], [5, 'flight 5'], [7, 'flight 7']], bitis)}</div></div>
       <div class="f43-sayac"><div><span>Level</span><b data-s="n">1</b></div><div><span>Shuttle time</span><b data-s="ms">20.0 s</b></div><div><span>Distance</span><b data-s="m">0 m</b></div></div>
       <div class="f43-mekik-svg"></div>`;
     const kutu = el.querySelector('.f43-mekik-svg');
@@ -223,7 +223,7 @@
   VIZ.f43_olcum = (el) => {
     const GR = [
       ['is', 'Work rate', 'watts (W); continuously increasing', '<b>Work rate.</b> The electromagnetically braked cycle ergometer increases resistance continuously; the work rate is recorded in watts (W). [[K1 s. 185]]'],
-      ['gaz', 'Metabolic gas exchange', 'V̇O₂ · V̇CO₂ · respiratory exchange ratio = V̇CO₂/V̇O₂', '<b>Metabolic gas exchange.</b> V̇O₂, CO₂ production (V̇CO₂) and the respiratory exchange ratio (V̇CO₂/V̇O₂) are calculated from the expired gases. [[K1 s. 186]]'],
+      ['gas', 'Metabolic gas exchange', 'V̇O₂ · V̇CO₂ · respiratory exchange ratio = V̇CO₂/V̇O₂', '<b>Metabolic gas exchange.</b> V̇O₂, CO₂ production (V̇CO₂) and the respiratory exchange ratio (V̇CO₂/V̇O₂) are calculated from the expired gases. [[K1 s. 186]]'],
       ['ven', 'Ventilatory', 'O₂ saturation · V̇E · VT · respiratory rate · V̇E/V̇O₂ · V̇E/V̇CO₂', '<b>Ventilatory measurements.</b> O₂ saturation, minute ventilation (V̇E), tidal volume (VT), respiratory rate and the ventilatory equivalents for O₂ and CO₂ (V̇E/V̇O₂, V̇E/V̇CO₂). [[K1 s. 186]]'],
       ['kv', 'Cardiovascular', 'heart rate · ECG ST segment · non-invasive blood pressure', '<b>Cardiovascular measurements.</b> Heart rate, ST-segment changes on the ECG and non-invasive blood pressure. [[K1 s. 186]]'],
     ];
@@ -254,9 +254,9 @@
         <g class="f43-p f43-p-ven"><rect class="f43-pulsox" x="233" y="97" width="11" height="10" rx="3"/></g>
         <g class="f43-akim"></g>
         <path id="f43-hp" d="${hp}" class="f43-gizli"/>
-        ${tx(317, 177, 'gaz', 'f43-ts', 'middle')}${tx(317, 191, 'analyser', 'f43-ts', 'middle')}
+        ${tx(317, 177, 'gas', 'f43-ts', 'middle')}${tx(317, 191, 'analyser', 'f43-ts', 'middle')}
         ${tx(105, 246, 'electromagnetic brake', 'f43-ts', 'middle')}
-        ${[['is', 1, 56, 178], ['gaz', 2, 272, 66], ['ven', 3, 258, 102], ['kv', 4, 160, 56]].map(([k, n, x, y]) => `<g class="f43-rozet" data-r="${k}"><circle cx="${x}" cy="${y}" r="9"/>${tx(x, y + 4, n, 'f43-rozet-t', 'middle')}</g>`).join('')}
+        ${[['is', 1, 56, 178], ['gas', 2, 272, 66], ['ven', 3, 258, 102], ['kv', 4, 160, 56]].map(([k, n, x, y]) => `<g class="f43-rozet" data-r="${k}"><circle cx="${x}" cy="${y}" r="9"/>${tx(x, y + 4, n, 'f43-rozet-t', 'middle')}</g>`).join('')}
       </svg></div>
       <div class="f43-olcum-k">${GR.map(([k, ad, ic], i) => `<button type="button" class="f43-okart" data-g="${k}" aria-pressed="${k === sec}"><span class="f43-onum">${i + 1}</span><b>${ad}</b><span class="f43-oic">${ic}</span></button>`).join('')}</div></div>
       <div class="f43-serit"><span>10 min · &gt; 5000 measurements → nine-panel plot</span><span class="f43-dokuz" aria-hidden="true">${'<i></i>'.repeat(9)}</span></div>`;
@@ -409,7 +409,7 @@
       anemi: { ad: 'Anaemia', k: [100, 90, 50, 70], pk: 50, cap: '<b>Anaemia.</b> The O₂-carrying capacity of the blood falls; O₂ delivery to the muscles and peak V̇O₂ decrease. [[K1 s. 186]]' },
       irtifa: { ad: 'Altitude training', k: [100, 90, 92, 82], pk: 80, cap: '<b>Altitude training.</b> Hypoxaemia is a powerful stimulus for VEGF: muscle vascularity and peak V̇O₂ increase. Hypoxaemia also stimulates erythropoietin secretion and the haematocrit rises. [[K1 s. 186]]' },
       kalp: { ad: 'Heart disease', k: [100, 45, 85, 70], pk: 45, cap: '<b>Cardiovascular disease.</b> If the heart cannot raise CO enough to meet the increased needs of the muscles, exercise capacity is limited. [[K1 s. 186]]' },
-      beta: { ad: 'β-bloker', k: [100, 55, 85, 70], pk: 55, cap: '<b>β-blocker.</b> In a patient taking a drug that limits CO, peak V̇O₂ is correspondingly reduced. [[K1 s. 186]]' },
+      beta: { ad: 'β-blocker', k: [100, 55, 85, 70], pk: 55, cap: '<b>β-blocker.</b> In a patient taking a drug that limits CO, peak V̇O₂ is correspondingly reduced. [[K1 s. 186]]' },
       akc: { ad: 'Severe lung disease', k: [40, 90, 85, 70], pk: 40, cap: '<b>Severe lung disease.</b> This is almost the only condition in which the respiratory system becomes limiting; normally the rise in V̇E far exceeds the rise in CO and O₂ transfer is not diffusion-limited (Chapter 10). [[K1 s. 186]]' },
     };
     let du = 'saglikli', K = D.saglikli.k.slice(), PK = 70, dar = false, tw = () => {}, svg, nokt = [], faz = 0;
@@ -530,7 +530,7 @@
         cet += tx(M.rx1, y + 44, 'MET', 'f43-t', 'end');
         cet += [0, 10, 20, 30].map((v) => tx(R(v), y - 18, v, 'f43-ts', 'middle')).join('');
         cet += tx(M.rx1, y - 34, 'V̇O₂ mL/kg/min', 'f43-t', 'end');
-        const isr2 = [[10.2, 'AT 10,2', 'f43-m-at', 'f43-ts f43-c-warn', 'end', -56], [15, 'peak 15', 'f43-m-pk', 'f43-ts f43-c-crit', 'start', -56], [14, 'DASI 4 METs', 'f43-m-dasi', 'f43-ts f43-c-acc', 'start', 58], [3.5, 'dinlenme', 'f43-m-din', 'f43-ts', 'start', 58]];
+        const isr2 = [[10.2, 'AT 10,2', 'f43-m-at', 'f43-ts f43-c-warn', 'end', -56], [15, 'peak 15', 'f43-m-pk', 'f43-ts f43-c-crit', 'start', -56], [14, 'DASI 4 METs', 'f43-m-dasi', 'f43-ts f43-c-acc', 'start', 58], [3.5, 'rest', 'f43-m-din', 'f43-ts', 'start', 58]];
         isr2.forEach(([v, s, c, tc, an, dy]) => { cet += `<line class="${c}" x1="${R(v)}" x2="${R(v)}" y1="${y - (dy < 0 ? 48 : 8)}" y2="${y + (dy > 0 ? 48 : 8)}"/>${tx(R(v) + (an === 'end' ? -3 : 3), y + dy, s, tc, an)}`; });
         cet += `<rect class="f43-dolu" x="${M.rx0}" y="${y - 5}" width="0" height="10" rx="2"/><rect class="f43-aral" x="${R(14)}" y="${y - 10}" width="${R(28) - R(14)}" height="20" rx="3"/>`;
         cet += `<path class="f43-imlec2" d=""/>`;
@@ -550,7 +550,7 @@
       svg.querySelector('.f43-fig-m').innerHTML = `<g transform="translate(${fx},${fy}) scale(${sk})">${insan('f43-insan', 0.5)}</g>`;
       const t1 = svg.querySelector('.f43-figt'), t2 = svg.querySelector('.f43-figt2');
       t1.setAttribute('x', dar ? 14 : 20); t1.setAttribute('y', dar ? 20 : 30); t2.setAttribute('x', dar ? 14 : 20); t2.setAttribute('y', dar ? 40 : 50);
-      t1.textContent = k.ara ? `${kat} flights: no value in the book` : `${kat === 0 ? 'Cannot climb 1 flight' : kat + ' kat'}: ${k.met} MET`;
+      t1.textContent = k.ara ? `${kat} flights: no value in the book` : `${kat === 0 ? 'Cannot climb 1 flight' : kat + ' flights'}: ${k.met} MET`;
       t2.textContent = k.ara ? '2 to 5 flights' : `V̇O₂ ${k.vo}`;
       const dolu = svg.querySelector('.f43-dolu'), aral = svg.querySelector('.f43-aral'), im = svg.querySelector('.f43-imlec2');
       aral.style.display = k.ara ? '' : 'none';

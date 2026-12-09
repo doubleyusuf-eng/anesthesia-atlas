@@ -464,7 +464,7 @@
           else bar.querySelector('.c').style.width = (100 * v / OL).toFixed(2) + '%';
           bar.querySelector('b').textContent = `${tam(v)}${k === 'dis' ? ' mmHg·mL' : ''}${sec === 'N' ? '' : ' · ' + yuzde(100 * (v / n - 1))}`;
         });
-        $('.f31-o2 b').textContent = sec === 'N' ? '—' : '↑ artar';
+        $('.f31-o2 b').textContent = sec === 'N' ? '—' : '↑ increases';
         $('.f31-o2').classList.toggle('up', sec !== 'N');
         segBas(el, sec); capYaz(I_DURUM[sec].cap);
       };

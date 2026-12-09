@@ -284,7 +284,7 @@
       const i=vakumYollari.indexOf(secili);
       g+=S.akis([aspirat,emme,egzoz][i],t,{renk:i?'basic':'clin',r:3.2,n:5});
       return g+S.t(32,61,'Tip',orta)+S.t(99,216,'Reservoir',orta)+
-        S.t(164,111,['Hat','filtresi'],orta)+S.t(260,153,'Pump',orta)+S.t(304,39,['Bacterial','filtresi'],orta);
+        S.t(164,111,['Line','filter'],orta)+S.t(260,153,'Pump',orta)+S.t(304,39,['Bacterial','filter'],orta);
     },
     metin:({secili})=>({
       'Aspirate':'Wide-bore tubing carries the aspirate to the collection container. [[K6 s. 234]]',

@@ -124,7 +124,7 @@
       o.push(`<path d="M${G.x0 - 7} ${k1 + 2} L${G.x0 + 7} ${k1 - 3} M${G.x0 - 7} ${k2 + 3} L${G.x0 + 7} ${k2 - 2}" class="fek22-ap-kopma"/>`);
       o.push(T(G.x0 + 11, (k1 + k2) / 2 + 5, '≈', 'fek22-k'));
       for (let i = 0; i <= 5; i++) o.push(Ln(X(i), G.yL0, X(i), G.yL0 + 5, 'fek22-tik'), T(X(i), G.tkY - (dar ? 0 : 0), i, 'fek22-mono', MID));
-      o.push(T((G.x0 + G.x1) / 2, G.axY, 'zaman (dakika)', 'fek22-k', MID));
+      o.push(T((G.x0 + G.x1) / 2, G.axY, 'time (minutes)', 'fek22-k', MID));
       o.push(T(dar ? 14 : 22, (G.yU1 + G.yL0) / 2, 'partial pressure (kPa)', 'fek22-k', DIK(dar ? 14 : 22, (G.yU1 + G.yL0) / 2)));
       // kırılma aralığı şeridi (1,8–3,5 dk)
       o.push(Rc(X(1.75), G.yL0 - 6, X(3.5) - X(1.75), 4, 'fek22-ap-kirs'));
@@ -217,7 +217,7 @@
       kap.innerHTML = `<svg class="fek22-svg fek22-ap-svg${dar ? ' dar' : ''}" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="Graph of alveolar PO₂ and PCO₂ against time during breath-holding, with a column showing the partial pressures of alveolar gas">${o.join('')}</svg>`;
       // okuma kutucukları
       out.textContent = fmt(t) + ' dk';
-      rng.setAttribute('aria-valuetext', fmt(t) + ' dakika');
+      rng.setAttribute('aria-valuetext', fmt(t) + ' minutes');
       dd('t').textContent = fmt(t) + ' dk';
       dd('o').textContent = fmt(v.o) + ' kPa';
       dd('c').textContent = fmt(v.c) + ' kPa'; dd('c').className = v.c >= 6.7 - 1e-9 ? 'fek22-warn' : '';
@@ -381,7 +381,7 @@
         <div><dt>after breathing air</dt><dd>${fmt(SEN.A.br, 2)} min${st.k === 'A' ? '' : ` · ×${fmt(kat)} in this condition`}</dd></div>
       </dl>`;
       out.textContent = fmt(t, 2) + ' dk';
-      rng.setAttribute('aria-valuetext', fmt(t, 2) + ' dakika');
+      rng.setAttribute('aria-valuetext', fmt(t, 2) + ' minutes');
       // açıklama
       const ti = fmt(br, 2), pc = fmt(b.c), po = fmt(b.p), sat = Math.round(b.sat);
       const H = {
@@ -489,7 +489,7 @@
       (dar ? [0, 2, 4] : [0, 1, 2, 3, 4]).forEach((v) => o.push(Ln(G.x1, YO(v), G.x1 + 4, YO(v), 'fek22-tik'), T(G.x1 + 7, YO(v) + 4, v, 'fek22-mono fek22-crit')));
       o.push(`<path d="M${G.x0} ${G.y1} V${G.y0} H${G.x1} V${G.y1}" class="fek22-eksen"/>`);
       [10, 35, 70].forEach((b) => o.push(Ln(X(b), G.y0, X(b), G.y0 + 6, 'fek22-tik')));
-      const BL = dar ? [[5, 'ist.'], [22.5, 'hafif'], [52.5, 'orta'], [85, 'intense']] : [[5, 'istirahat'], [22.5, 'hafif'], [52.5, 'orta'], [85, 'intense']];
+      const BL = dar ? [[5, 'ist.'], [22.5, 'mild'], [52.5, 'medium'], [85, 'intense']] : [[5, 'rest'], [22.5, 'mild'], [52.5, 'medium'], [85, 'intense']];
       BL.forEach(([b, s]) => o.push(T(X(b), G.bY, s, 'fek22-s', MID)));
       o.push(T((G.x0 + G.x1) / 2, G.bY + 15, 'exercise intensity (schematic)', 'fek22-k', MID));
       o.push(T(G.yt, (G.y0 + G.y1) / 2, 'V̇E (L/min)', 'fek22-k fek22-acc', DIK(G.yt, (G.y0 + G.y1) / 2)));
@@ -504,8 +504,8 @@
       const lx = G.x0 + 8, ly = G.y1 + 16, dy = dar ? 16 : 14;
       o.push(Ln(lx, ly - 4, lx + 20, ly - 4, 'fek22-eg-legv'), T(lx + 26, ly, dar ? 'V̇E (left)' : 'V̇E · left axis', 'fek22-s fek22-acc fek22-h'));
       o.push(Ln(lx, ly + dy - 4, lx + 20, ly + dy - 4, 'fek22-eg-lego'), T(lx + 26, ly + dy, dar ? 'V̇O₂ (right)' : 'V̇O₂ · right axis', 'fek22-s fek22-crit fek22-h'));
-      o.push(T(lx + 26, ly + 2 * dy, dar ? '250 mL/dk →' : 'istirahat 250 mL/dk', 'fek22-s fek22-crit fek22-h'));
-      o.push(T(lx + 26, ly + 3 * dy, dar ? '3–4 L/min (K2)' : 'sporcularda 3–4 L/dk (K2)', 'fek22-s fek22-crit fek22-h'));
+      o.push(T(lx + 26, ly + 2 * dy, dar ? '250 mL/dk →' : 'rest 250 mL/min', 'fek22-s fek22-crit fek22-h'));
+      o.push(T(lx + 26, ly + 3 * dy, dar ? '3–4 L/min (K2)' : 'athletes 3–4 L/min (K2)', 'fek22-s fek22-crit fek22-h'));
       // çapalar
       o.push(Ci(X(100), YV(120), 5, 'fek22-bos', 'style="stroke:var(--accent)"'), T(X(100) - 9, YV(127) + 2, dar ? 'K2 · 120' : 'K2: 120 L/min', 'fek22-s fek22-acc fek22-h', END));
       // K1 çapası: etiket eğrinin altındaki boş alanda, işaretten inen kılavuzla
@@ -556,7 +556,7 @@
         r.querySelector('i').style.width = (d * 100).toFixed(1) + '%';
         const em = r.querySelector('em');
         em.className = '';
-        if (i === 4 && d <= 0) { em.textContent = 'only above the anaerobic threshold'; em.className = 'uyari'; } else em.textContent = d <= 0 ? 'beklemede' : d < 1 ? 'rising' : 'tam';
+        if (i === 4 && d <= 0) { em.textContent = 'only above the anaerobic threshold'; em.className = 'uyari'; } else em.textContent = d <= 0 ? 'on standby' : d < 1 ? 'rising' : 'complete';
       });
       // okuma
       out.textContent = `${x} · ${bolge(x).toLowerCase()}`;
@@ -602,7 +602,7 @@
     const Hh = (P) => Math.exp((8 - P) / 2.2);
     const veH = (P, g) => 6 + g * Hh(P);
     const AD = { n: 'No agent', v: 'Volatile agent', o: 'Opioid' };
-    const dozAd = (d) => (d === 0 ? 'zero' : d <= 0.2 ? 'eser' : d <= 0.7 ? 'orta' : 'high');
+    const dozAd = (d) => (d === 0 ? 'zero' : d <= 0.2 ? 'trace' : d <= 0.7 ? 'medium' : 'high');
     const st = { g: 'co2', aj: 'n', doz: 50, p: { co2: 8.0, hip: 8.0 } };
     el.innerHTML = `<div class="fek22-kok">
       <div class="fek22-ust">
@@ -700,7 +700,7 @@
           const h = bh * kA / kN;
           o.push(Rc(bx + 4 + bw + ar, tab - bh, bw, bh, 'fek22-yn-kzt'), Rc(bx + 4 + bw + ar, tab - h, bw, h, 'fek22-yn-kz ' + cA));
           o.push(T(bx + 4 + bw * 1.5 + ar, tab + 14, '+' + fmt(kA), 'fek22-mono fek22-ink', MID));
-          o.push(T(bx + 4 + 2 * bw + ar + 6, tab - 4, dar ? `%${yuz}` : `normalin %${yuz}'si`, 'fek22-s fek22-ink'));
+          o.push(T(bx + 4 + 2 * bw + ar + 6, tab - 4, dar ? `${yuz}%` : `${yuz}% of normal`, 'fek22-s fek22-ink'));
         }
       }
       // çalışma noktası ve iki okunuş
@@ -723,7 +723,7 @@
       kD.classList.toggle('kapali', !var_); rD.disabled = !var_;
       oD.textContent = var_ ? `${st.doz} · ${dozAd(d)}` : '—';
       rD.setAttribute('aria-valuetext', `${st.doz}, ${dozAd(d)} doz`);
-      el.querySelectorAll('.fek22-doz span').forEach((s, i) => s.classList.toggle('on', var_ && dozAd(d) === ['eser', 'orta', 'high'][i]));
+      el.querySelectorAll('.fek22-doz span').forEach((s, i) => s.classList.toggle('on', var_ && dozAd(d) === ['trace', 'medium', 'high'][i]));
       lP.firstChild.nodeValue = co2 ? 'Operating point · PaCO₂ ' : 'Operating point · PaO₂ ';
       oP.textContent = fmt(P) + ' kPa';
       rP.setAttribute('aria-valuetext', fmt(P) + ' kilopaskal');
@@ -735,10 +735,10 @@
         pn += satir(`at the same PaCO₂`, var_ ? `${fark >= 0 ? '−' : '+'}${fmt(Math.abs(fark))} L/min` : '—');
         if (dar) pn += satir('above 10 kPa', 'animal studies');
       } else {
-        pn += satir('hypoxic gain', var_ ? `${fmt(kN)} → ${fmt(kA)} L/min` : `${fmt(kN)} L/min`) + satir('normalin', var_ ? `%${yuz}'si` : '%100');
-        pn += '<hr>' + satir('istirahat V̇<sub>E</sub>', 'held constant at 6 L/min for comparison');
+        pn += satir('hypoxic gain', var_ ? `${fmt(kN)} → ${fmt(kA)} L/min` : `${fmt(kN)} L/min`) + satir('of normal', var_ ? `${yuz}%` : '100%');
+        pn += '<hr>' + satir('resting V̇<sub>E</sub>', 'held constant at 6 L/min for comparison');
       }
-      pn += `</dl><div class="fek22-rozet">doz: ${['eser', 'orta', 'high'].map((z) => (var_ && dozAd(d) === z ? `<b>${z}</b>` : z)).join(' / ')}</div>`;
+      pn += `</dl><div class="fek22-rozet">dose: ${['trace', 'medium', 'high'].map((z) => (var_ && dozAd(d) === z ? `<b>${z}</b>` : z)).join(' / ')}</div>`;
       pano.innerHTML = pn;
       // açıklama
       const dz = dozAd(d), pp = fmt(P);

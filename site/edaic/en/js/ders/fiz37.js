@@ -77,7 +77,7 @@
       harita.innerHTML = `<svg class="f37-svg f37-rmap${dar ? ' f37-dar' : ''}" viewBox="${l.vb}" role="img" aria-label="Schematic map of the circulation: veins, arteries, heart, lung, portal systems, placenta and skin">
         <defs><pattern id="f37-izgara" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0V8M0 8H8" class="f37-izg-c"/></pattern></defs>
         <rect class="f37-deri" x="${l.deri[0]}" y="${l.deri[1]}" width="${l.deri[2]}" height="${l.deri[3]}" rx="18"/>${etk(l.deriT, 'Skin', 'f37-ts f37-deri-t', 'end')}
-        <g class="f37-gr f37-gr-pulm">${yolS(l.pa, 'f37-y-pa')}${yolS(l.pv, 'f37-y-pv')}${kutu(l.akc, 'f37-kap', 'Pulmonary capillaries')}${dar ? etk(l.paT, 'pulmonary artery', 'f37-ts', 'end') + etk(l.pvT, 'pulmonary vein') : etk([l.paT[0], l.paT[1] - 8], 'pulmoner', 'f37-ts', 'end') + etk([l.paT[0], l.paT[1] + 5], 'arter', 'f37-ts', 'end') + etk([l.pvT[0], l.pvT[1] - 8], 'pulmoner') + etk([l.pvT[0], l.pvT[1] + 5], 'ven')}</g>
+        <g class="f37-gr f37-gr-pulm">${yolS(l.pa, 'f37-y-pa')}${yolS(l.pv, 'f37-y-pv')}${kutu(l.akc, 'f37-kap', 'Pulmonary capillaries')}${dar ? etk(l.paT, 'pulmonary artery', 'f37-ts', 'end') + etk(l.pvT, 'pulmonary vein') : etk([l.paT[0], l.paT[1] - 8], 'pulmonary', 'f37-ts', 'end') + etk([l.paT[0], l.paT[1] + 5], 'artery', 'f37-ts', 'end') + etk([l.pvT[0], l.pvT[1] - 8], 'pulmonary') + etk([l.pvT[0], l.pvT[1] + 5], 'ven')}</g>
         <g class="f37-gr f37-gr-sis">${yolS(l.ven, 'f37-y-ven')}${yolS(l.art, 'f37-y-art')}${kutu(l.doku, 'f37-kap', 'Tissue capillaries')}${etk(l.venT, 'Veins', 'f37-ts f37-ven-t')}${etk(l.artT, 'Arteries', 'f37-ts f37-art-t', 'end')}</g>
         <g class="f37-gr f37-gr-kalp">${kutu(l.rh, 'f37-sag', 'Right|heart')}${kutu(l.lh, 'f37-sol', 'Left|heart')}</g>
         <g class="f37-gr f37-gr-hip">${yolS(l.uzun, 'f37-y-por', '2')}${yolS(l.kisa, 'f37-y-por', '3')}${kutu(l.hip, 'f37-org', 'Lower hypothalamus', '2', 1)}${kutu(l.on, 'f37-org', 'Anterior|pituitary', '2 3', 1)}${kutu(l.ark, 'f37-org', 'Posterior|pituitary', '3', 1)}${etk(l.uzunT, 'long portal veins')}${etk(l.kisaT, 'short portal veins', 'f37-ts', 'middle')}</g>
@@ -321,7 +321,7 @@
       $('.f37-oku').innerHTML = `<div><span>One heartbeat (ΔV 1)</span><b>Venous ΔP ${isr(-1 / Cv)} · Arterial ΔP ${isr(1 / CA, 1)}</b></div>
         <div><span>Added ΔV ${fmt(dv, 1)}</span><b>Venous ΔP ${isr(dv / Cv)} · Arterial ΔP ${isr(dv, 1)}</b></div>
         <div><span>Arterial ΔP / Venous ΔP</span><b>${Cv}-fold${vc ? ' (reduced venous compliance; illustrative)' : ''}</b></div>
-        <div><span>Venous flow resistance</span><b class="f37-mini"><i style="width:${vc ? 58 : 50}%"></i></b><em>${vc ? 'rises slightly' : 'temel'}</em></div>`;
+        <div><span>Venous flow resistance</span><b class="f37-mini"><i style="width:${vc ? 58 : 50}%"></i></b><em>${vc ? 'rises slightly' : 'baseline'}</em></div>`;
       $('[data-o="dv"]').textContent = fmt(dv, 1);
     };
     el.addEventListener('click', (e) => {
@@ -573,7 +573,7 @@
         const bi = pn.querySelector('[data-m="pms"]'), bv = pn.querySelector('[data-m="vd"]');
         bi.style.width = clamp(p / 1.4, 0, 1) * 100 + '%'; bv.style.width = r * 100 + '%';
         bv.classList.toggle('az', r < 0.45); bi.classList.toggle('az', p < 0.9);
-        const t = (x, b) => (x > b + 0.05 ? '↑' : x < b - 0.05 ? '↓' : 'temel');
+        const t = (x, b) => (x > b + 0.05 ? '↑' : x < b - 0.05 ? '↓' : 'baseline');
         pn.querySelector('[data-mv="pms"]').textContent = t(p, 1); pn.querySelector('[data-mv="vd"]').textContent = t(r, ret(1));
         dd.forEach((d) => { set(d.c, { cx: lerp(110 + rx, 276, d.u), cy: 165 }); if (RM) d.c.style.display = 'none'; });
       };
@@ -690,7 +690,7 @@
       const T = hedef(), v = T + osc;
       cur = cur == null ? v : cur;
       [0, 1, 2].forEach((i) => { const m = el.querySelector(`[data-m="${i}"]`); m.style.width = clamp(cur, 0, 110) / 1.1 + '%'; m.classList.toggle('az', T < 80); el.querySelector(`[data-mv="${i}"]`).textContent = Math.round(cur); });
-      $('[data-o="kb"]').textContent = T >= 95 ? '→ korunur' : T >= 75 ? '↓ falls' : '↓↓ falls markedly';
+      $('[data-o="kb"]').textContent = T >= 95 ? '→ preserved' : T >= 75 ? '↓ falls' : '↓↓ falls markedly';
       $('[data-o="kb"]').classList.toggle('az', T < 95);
       // İT basınç (göreli): spontan insp −1, eksp −0,3; PPV insp +1,2, eksp 0; PEEP insp +1,7, eksp +0,5
       const IT = { spon: [-1, -0.3], ppv: [1.2, 0], peep: [1.7, 0.5] }[ven], it = lerp(IT[1], IT[0], insp);
@@ -778,7 +778,7 @@
         <line class="f37-eks" x1="${G.ax0}" x2="${G.ax1}" y1="${G.ay}" y2="${G.ay}"/>
         ${[0, 5, 10, 15].map((q) => `<text class="f37-tk" x="${X(q).toFixed(1)}" y="${G.ay + 18}" text-anchor="middle">${q}</text>`).join('')}
         ${bant(0, 2, 'IVC 0–2', 'b-ivc')}${bant(4, 8, 'Veins 4–8', 'b-ven')}${bant(10, 15, 'Venules 10–15', 'b-vnl')}
-        ${esik(1, 'kollabe')}${esik(4, 'elips')}${esik(12, 'dairesel')}
+        ${esik(1, 'collapsed')}${esik(4, 'ellipse')}${esik(12, 'circular')}
         <text class="f37-ts" x="${G.ax1}" y="${G.ay + 52}" text-anchor="end">intraluminal pressure (mmHg)</text>
         <path class="f37-imlec" d=""/><text class="f37-t f37-imlec-t" text-anchor="middle"></text>
         <text class="f37-t" x="${G.ax0}" y="${G.ry - 12}">Resistance to flow (relative)</text>
@@ -796,7 +796,7 @@
     const guncelle = (ani) => {
       const q = pe(); [k, R] = bicim(q);
       if (ani || RM) { kh = k; Rh = R; }
-      el.querySelector('[data-o="p"]').textContent = fmt(p, 1).replace(',0', '') + ' mmHg' + (egz ? ` → ${fmt(q, 1).replace(',0', '')} (egzersiz)` : '');
+      el.querySelector('[data-o="p"]').textContent = fmt(p, 1).replace(',0', '') + ' mmHg' + (egz ? ` → ${fmt(q, 1).replace(',0', '')} (exercise)` : '');
       const X = (v) => G.ax0 + (v / 15) * (G.ax1 - G.ax0), x = X(q);
       harita.querySelector('.f37-imlec').setAttribute('d', `M${x.toFixed(1)} ${G.ay - 4} l-6 -8 h12 z M${x.toFixed(1)} ${G.ay} v${-30}`);
       const it = harita.querySelector('.f37-imlec-t'); it.setAttribute('x', clamp(x, G.ax0 + 18, G.ax1 - 18).toFixed(1)); it.setAttribute('y', G.ay - 46); it.textContent = fmt(q, 1).replace(',0', '');

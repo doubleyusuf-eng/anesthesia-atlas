@@ -38,8 +38,8 @@
       svg+=S.ok(pts,{renk:k===2?'accent':'basic',w:k===0?5:2})+stream(S,pts,t,k===2 ? (i?4:1) : (k===0?5:2),true)
         +label(S,282,pts[pts.length-1][1]-4,names[k]);
     });
-    return svg+label(S,282,69,'glukuronid')+label(S,282,141,'%10–20')
-      +label(S,282,211,'%15’e kadar')+S.t(98,217,'CYP2D6',{c:'b',renk:'accent'})
+    return svg+label(S,282,69,'glucuronide')+label(S,282,141,'%10–20')
+      +label(S,282,211,'up to 15%')+S.t(98,217,'CYP2D6',{c:'b',renk:'accent'})
       +path('M145 202 L155 184','accent');
   });
 
@@ -104,7 +104,7 @@
       +stream(S,[ [43,137],[82,128],[122,127],[151,123],[197,117] ],t,4)
       +stream(S,[ [197,117],[232,110],[265,112],[291,98],[314,84],[340,78] ],t,5,true)+label(S,70,48,'Maternal blood')+label(S,270,41,'Fetal side')
       +label(S,150,201,'Placental villus')+path('M148 182 L144 151','muted')
-      +label(S,262,209,['Fetal norpethidine','doruk ≈ 4 saat']);
+      +label(S,262,209,['Fetal norpethidine','peak ≈ 4 h']);
   });
 
   function membrane(y) {
@@ -151,7 +151,7 @@
     let svg=label(S,x,34,name)+receptor(x,100,!!type);
     if(!type) return svg+label(S,x,202,'—');
     svg+=drug(x,80-Math.max(0,Math.cos(t*1.26))*16);
-    const text={ant:['Antagonist'],ago:['Agonist'],pars:['Partial','agonist'],weak:['Very weak','parsiyel','agonist'],partAnt:['Partial','antagonist']};
+    const text={ant:['Antagonist'],ago:['Agonist'],pars:['Partial','agonist'],weak:['Very weak','partial','agonist'],partAnt:['Partial','antagonist']};
     if(type==='ant'||type==='partAnt') svg+=path('M'+x+' 127 v25 m-9 0 h18','clin','none',type==='ant'?4:2);
     else svg+=S.ok([ [x,127],[x,type==='ago'?176:type==='weak'?139:155] ],{renk:'accent',w:3});
     return svg+S.t(x,195,text[type],{a:'middle',c:'k',lh:16});

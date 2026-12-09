@@ -20,7 +20,7 @@
       ['NO + PGI₂; ADPase','Platelet activation ↓'],
       ['Heparan → antithrombin','Xa and thrombin inhibition'],
       ['Thrombomodulin → protein C/S','Va and VIIIa inhibition'],
-      ['t-PA → plazmin','Fibrin cleared from surface']
+      ['t-PA → plasmin','Fibrin cleared from surface']
     ] : [
       ['Collagen + vWF + TF','Local response begins'],
       ['Vasoconstriction','Flow and blood loss ↓'],
@@ -135,7 +135,7 @@
   const ilac={
     v:{s:[['Warfarin','Vitamin K antagonism'],['Functional II, VII, IX, X ↓','Protein C and S ↓'],['Reversal in severe bleeding','Vitamin K + PCC']],m:'Warfarin is monitored with PT/INR; the book lists it as the oral option for patients with mechanical heart valves. [[K1 s. 347]]'},
     d:{s:[['Dabigatran'],['Direct thrombin inhibition'],['Reversal options','Idarucizumab / haemodialysis']],m:'Dabigatran targets thrombin; idarucizumab is the specific reversal agent, and the book also mentions haemodialysis. [[K1 s. 347–348]]'},
-    x:{s:[['Rivaroxaban / apixaban','Edoxaban'],['Direct Xa inhibition'],['2019: andeksanet dipnotu','Rivaroxaban / apixaban']],m:'The andexanet footnote is historical; the update is below, and the book pairs no reversal agent with edoxaban. [[K1 s. 347–348]]'}
+    x:{s:[['Rivaroxaban / apixaban','Edoxaban'],['Direct Xa inhibition'],['2019: andexanet footnote','Rivaroxaban / apixaban']],m:'The andexanet footnote is historical; the update is below, and the book pairs no reversal agent with edoxaban. [[K1 s. 347–348]]'}
   };
   VIZ.f72_antikoagulan = (el) => SEKIL.sahne(el, {
     baslik:'Targets of oral anticoagulants and the reversal agents named in the book',vb:[640,302],vbDar:[360,302],secenek:sec([['v','Warfarin'],['d','Dabigatran'],['x','Xa inhibitors']]),
@@ -170,7 +170,7 @@
       const cx=S.w/2,w=S.dar?308:480,x=(S.w-w)/2;
       let s=S.kutu(x,15,w,62,{yazi:['Liver → plasminogen','Incorporated into the clot mesh'],dolgu:'basic-soft',renk:'basic'});
       s+=S.ok([[cx,82],[cx,162]],{renk:p.durum==='txa'?'line':'accent',kesik:p.durum==='txa'});
-      s+=S.t(cx+13,108,p.durum==='txa'?['TXA','inhibits']:p.durum==='tromboliz'?['Alteplase /','streptokinaz ↑']:['Endothelium','t-PA'],{c:'b'});
+      s+=S.t(cx+13,108,p.durum==='txa'?['TXA','inhibits']:p.durum==='tromboliz'?['Alteplase /','streptokinase ↑']:['Endothelium','t-PA'],{c:'b'});
       if(p.durum==='txa')s+=S.cizgi([[cx-12,124],[cx+12,124]],{renk:'crit',w:4});
       s+=S.kutu(x,172,w,55,{yazi:'Plasmin',dolgu:'accent-soft',renk:'accent'});
       s+=S.ok([[cx,232],[cx,267]],{renk:'accent'});

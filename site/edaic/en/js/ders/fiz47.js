@@ -84,10 +84,10 @@
           <path class="f47-sap" d="M${f(s1x)} ${f(s1y)}Q292 112 ${SALG0[0] + 8} ${SALG0[1] - 8}"/><path class="f47-sap" d="M${f(s2x)} ${f(s2y)}Q60 196 4 188"/>
           <path class="f47-sap-i" d="M${f(s1x)} ${f(s1y)}Q292 112 ${SALG0[0] + 8} ${SALG0[1] - 8}"/><path class="f47-sap-i" d="M${f(s2x)} ${f(s2y)}Q60 196 4 188"/>
           ${astroYay}<path class="f47-govde" d="${yildiz(318, 54, 19)}"/></g>
-        ${tx(294, 34, 'astrosit', 'f47-t f47-c-ok', 'end')}
+        ${tx(294, 34, 'astrocyte', 'f47-t f47-c-ok', 'end')}
         <line class="f47-salg-yol" x1="${SALG0[0]}" y1="${SALG0[1]}" x2="${f(SALG1[0])}" y2="${f(SALG1[1])}"/>
         <g class="f47-salg"><circle r="3.6"/><circle r="3.6"/><circle r="3.6"/></g>
-        ${tx(288, 112, 'permeability', 'f47-ts')}${tx(288, 127, 'azaltan', 'f47-ts')}${tx(288, 142, 'kimyasallar', 'f47-ts')}
+        ${tx(288, 112, 'permeability', 'f47-ts')}${tx(288, 127, 'reducing', 'f47-ts')}${tx(288, 142, 'chemicals', 'f47-ts')}
         <line class="f47-ok-c" x1="${f(ax)}" y1="${f(ay)}" x2="290" y2="262"/>${tx(292, 270, 'foot', 'f47-ts f47-c-ok')}${tx(292, 285, 'process', 'f47-ts f47-c-ok')}
       </g>
       <g data-k="bm" class="f47-bm" tabindex="0" role="button" aria-label="Basement membrane"><circle cx="${C[0]}" cy="${C[1]}" r="80"/><circle class="f47-bm-i" cx="${C[0]}" cy="${C[1]}" r="72"/></g>
@@ -98,8 +98,8 @@
       <ellipse class="f47-rbc" cx="${C[0]}" cy="${C[1] - 6}" rx="24" ry="10"/><ellipse class="f47-rbc-i" cx="${C[0]}" cy="${C[1] - 6}" rx="11" ry="3.6"/>
       ${tx(C[0], C[1] + 26, 'lumen (blood)', 'f47-ts f47-c-crit', 'middle')}
       <g class="f47-siz"><circle r="4"/><circle r="4"/><circle r="4"/><circle r="4"/><circle r="4"/></g>
-      <line class="f47-lead" x1="${f(mx)}" y1="${f(my)}" x2="80" y2="58"/>${tx(78, 52, 'mitokondri', 'f47-ts', 'end')}
-      <line class="f47-lead" x1="${f(ex)}" y1="${f(ey)}" x2="62" y2="136"/>${tx(58, 140, 'endotel', 'f47-t f47-c-basic', 'end')}
+      <line class="f47-lead" x1="${f(mx)}" y1="${f(my)}" x2="80" y2="58"/>${tx(78, 52, 'mitochondrion', 'f47-ts', 'end')}
+      <line class="f47-lead" x1="${f(ex)}" y1="${f(ey)}" x2="62" y2="136"/>${tx(58, 140, 'endothelium', 'f47-t f47-c-basic', 'end')}
       <line class="f47-lead" x1="${f(bx)}" y1="${f(by)}" x2="64" y2="252"/>${tx(6, 266, 'basement membrane', 'f47-ts')}
       <line class="f47-lead" x1="${C[0]}" y1="${C[1] + 74}" x2="${C[0]}" y2="${C[1] + 112}"/>${tx(C[0], C[1] + 126, 'tight junction', 'f47-ts f47-sj-et', 'middle')}
     </svg>`;
@@ -170,7 +170,7 @@
       iyon: { yol: 'B', cap: '<b>Ions · active transport.</b> The passage of Na⁺, K⁺, Mg²⁺, Ca²⁺, Cl⁻, HCO₃⁻ and H⁺ is controlled by the membrane and by transport processes; this is why the pH and ion concentrations of blood and CSF can differ. Abundant mitochondria support this high level of metabolic activity. [[K1 s. 200]]', tag: ['gold', 'controlled passage'], yolAd: 'membrane processes, including active transport', ek: 'Na⁺ · K⁺ · Mg²⁺ · Ca²⁺ · Cl⁻ · HCO₃⁻ · H⁺' },
       glk: { lab: 'Glc', yol: 'C', cap: '<b>Glucose · facilitated diffusion.</b> The GLUT1 transporter transports glucose down its concentration gradient; ATP is not required. [[K1 s. 200]]', tag: ['ok', 'crosses'], yolAd: 'facilitated diffusion (GLUT1)', ek: 'Down the gradient · no ATP required' },
       su: { lab: 'H₂O', yol: 'Q', cap: '<b>Water · aquaporin.</b> Water crosses by facilitated diffusion through pores called aquaporins. [[K1 s. 200]]', tag: ['ok', 'crosses'], yolAd: 'facilitated diffusion (aquaporin)' },
-      ins: { lab: 'Ins', yol: 'D', cap: '<b>Insulin · pinocytosis.</b> Some molecules, for example insulin, are thought to cross the BBB by pinocytosis (Chapter 4). [[K1 s. 200]]', tag: ['ok', 'thought to cross'], yolAd: 'pinositoz', ek: 'Possible route' },
+      ins: { lab: 'Ins', yol: 'D', cap: '<b>Insulin · pinocytosis.</b> Some molecules, for example insulin, are thought to cross the BBB by pinocytosis (Chapter 4). [[K1 s. 200]]', tag: ['ok', 'thought to cross'], yolAd: 'pinocytosis', ek: 'Possible route' },
       ldopa: { lab: 'L-D', yol: 'C', cap: '<b>L-DOPA · facilitated diffusion.</b> The precursor of dopamine is transported and converted to dopamine in the brain; this is why L-DOPA is given to patients with Parkinson\'s disease who have a dopamine deficiency in the substantia nigra. [[K1 s. 201]]', tag: ['ok', 'crosses'], yolAd: 'facilitated diffusion', ek: 'Converted to dopamine (DA) in the brain' },
       da: { lab: 'DA', yol: 'X', cap: KATE('Dopamine'), tag: ['warn', 'cannot cross'], yolAd: 'catecholamine: stays in the blood' },
       na: { lab: 'NA', yol: 'X', cap: KATE('Noradrenaline'), tag: ['warn', 'cannot cross'], yolAd: 'catecholamine: stays in the blood' },
@@ -240,7 +240,7 @@
         <rect class="f47-ecf-b" x="0" y="${yA}" width="${W}" height="${H - yA}"/>
         ${tx(8, 18, 'blood (capillary lumen)', 'f47-ts f47-c-crit')}${tx(8, H - 10, 'brain ECF', 'f47-ts f47-c-ok')}
         ${G.cells.map(([a, b]) => `<rect class="f47-hucre" x="${a}" y="${yB}" width="${b - a}" height="${yE - yB}"/>`).join('')}
-        ${tx(G.cells[G.cells.length - 1][1] - 8, dar ? yB + 64 : yE - 8, 'endotel', 'f47-ts f47-c-basic', 'end')}
+        ${tx(G.cells[G.cells.length - 1][1] - 8, dar ? yB + 64 : yE - 8, 'endothelium', 'f47-ts f47-c-basic', 'end')}
         ${G.tj.map((x) => `<line class="f47-tj" x1="${x}" y1="${yB}" x2="${x}" y2="${yE}"/>`).join('')}
         ${tx(G.tj[0] + 6, yE - 8, 'tight junction', 'f47-ts')}
         <rect class="f47-bm-s" x="0" y="${yE}" width="${W}" height="${yBM - yE}"/>
@@ -364,38 +364,38 @@
       let ek = '';
       const hap = (u, v, s, cls) => { const [x, y] = L.P(u, v); const w = s.length * 7 + 16; return `<g class="f47-hap ${cls || ''}" transform="translate(${f(x)} ${f(y)})"><rect x="${-w / 2}" y="-11" width="${w}" height="22" rx="11"/>${tx(0, 4.5, s, 'f47-hap-t', 'middle')}</g>`; };
       if (yol === 'lip') {
-        const ad = ['propofol', 'tiyopental', 'volatile anaesthetics', 'benzodiazepinler', 'fenitoin'];
+        const ad = ['propofol', 'thiopental', 'volatile anaesthetics', 'benzodiazepines', 'phenytoin'];
         ek = dar ? ad.map((s, i) => hap(i < 3 ? 0.11 : 0.21, i < 3 ? [0.17, 0.5, 0.83][i] : [0.27, 0.73][i - 3], s)).join('')
           : ad.map((s, i) => hap(0.17, [0.1, 0.27, 0.44, 0.61, 0.78][i], s)).join('');
       } else if (yol === 'atla') {
         const ig = dar ? [70, 236] : [400, 70], im = dar ? [262, 330] : [560, 196];
         ek = `<g class="f47-igne"><path d="M${ig[0]} ${ig[1] - 62}L${ig[0]} ${ig[1]}"/><path class="f47-igne-u" d="M${ig[0] - 5} ${ig[1] - 74}h10v14h-10z"/></g>
           <ellipse class="f47-bos" cx="${ig[0]}" cy="${ig[1] + 26}" rx="44" ry="18"/>${tx(ig[0], ig[1] + 31, 'BOS', 'f47-ts f47-c-acc', 'middle')}
-          ${tx(ig[0] + 14, ig[1] - 44, 'intratekal', 'f47-t f47-c-clin')}${tx(ig[0] + 14, ig[1] - 28, 'metotreksat', 'f47-t f47-c-clin')}
+          ${tx(ig[0] + 14, ig[1] - 44, 'intrathecal', 'f47-t f47-c-clin')}${tx(ig[0] + 14, ig[1] - 28, 'methotrexate', 'f47-t f47-c-clin')}
           <circle class="f47-implant" cx="${im[0]}" cy="${im[1]}" r="15"/>${tx(im[0], im[1] - 44, 'intracerebral implant:', 'f47-t f47-c-clin', 'middle')}${tx(im[0], im[1] - 28, 'polymer-bound chemotherapy', 'f47-ts', 'middle')}`;
         L.kaynak = [[ig[0], ig[1] + 4, 'bos'], [im[0], im[1], 'imp']];
       } else if (yol === 'tas') {
         const [gx, gy] = L.P((b1 + b2) / 2, TAS_V);
         ek = (dik ? `<rect class="f47-tasiyici" x="${gx - 40}" y="${gy - 13}" width="80" height="26" rx="10"/>` : `<rect class="f47-tasiyici" x="${gx - 13}" y="${gy - 20}" width="26" height="40" rx="10"/>`)
-          + hap(dar ? 0.1 : 0.15, dar ? 0.55 : 0.52, 'L-DOPA') + hap(dar ? 0.2 : 0.15, dar ? 0.3 : 0.18, 'dopamin', 'f47-hap-w')
+          + hap(dar ? 0.1 : 0.15, dar ? 0.55 : 0.52, 'L-DOPA') + hap(dar ? 0.2 : 0.15, dar ? 0.3 : 0.18, 'dopamine', 'f47-hap-w')
           + (dik ? `${tx(gx, gy + 38, 'neutral amino acid', 'f47-ts f47-c-basic', 'middle')}${tx(gx, gy + 52, 'transporter', 'f47-ts f47-c-basic', 'middle')}`
             : `${tx(gx + 20, gy + 40, 'neutral amino acid', 'f47-ts f47-c-basic')}${tx(gx + 20, gy + 54, 'transporter', 'f47-ts f47-c-basic')}`)
           + (() => { const [x, y] = L.P(dar ? 0.8 : 0.78, dar ? 0.6 : 0.36); return tx(x, y, 'L-DOPA → dopamine', 'f47-t f47-c-ok', 'middle'); })();
       } else if (yol === 'lipo') {
-        ek = hap(dar ? 0.11 : 0.15, 0.3, 'morfin') + hap(dar ? 0.11 : 0.15, 0.62, 'diamorfin');
+        ek = hap(dar ? 0.11 : 0.15, 0.3, 'morphine') + hap(dar ? 0.11 : 0.15, 0.62, 'diamorphine');
       }
-      const abHap = yol !== 'atla' ? hap(dar ? 0.22 : 0.15, dar ? 0.83 : 0.93, 'antibiyotik', 'f47-hap-ab') : '';
+      const abHap = yol !== 'atla' ? hap(dar ? 0.22 : 0.15, dar ? 0.83 : 0.93, 'antibiotic', 'f47-hap-ab') : '';
       kutu.innerHTML = `<svg class="f47-svg${yol === 'atla' ? ' f47-atla' : ''}${inf ? ' f47-inf-on' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Blood, BBB wall and CNS; selected drug route">
         ${rect(0, b1, 'f47-kan')}${rect(b2, 1, 'f47-ecf-b')}${rect(b1, b2, 'f47-duvar')}
         ${TJ.map((v) => cizgi(b1, b2, v, 'f47-tj f47-tj-i')).join('')}
-        ${tx(kx, ky + 14, 'kan', 'f47-t f47-c-crit')}${dar ? tx(8, H - 10, 'brain ECF / CNS', 'f47-t f47-c-ok') : tx(mx + 4, my + 14, 'brain ECF / CNS', 'f47-t f47-c-ok')}
+        ${tx(kx, ky + 14, 'blood', 'f47-t f47-c-crit')}${dar ? tx(8, H - 10, 'brain ECF / CNS', 'f47-t f47-c-ok') : tx(mx + 4, my + 14, 'brain ECF / CNS', 'f47-t f47-c-ok')}
         ${(() => { const [x, y] = L.P(b1, 0); return dar ? tx(W - 6, y + 25, 'BBB', 'f47-ts f47-c-basic', 'end') : tx(x + 40, y + H - 8, 'BBB', 'f47-ts f47-c-basic', 'middle'); })()}
         <g class="f47-ps"></g>${ek}${abHap}</svg>`;
       P = sahne();
       kutu.querySelector('.f47-ps').innerHTML = P.map((q) => `<circle class="${q.cls}" r="${q.kind === 'ab' ? 6 : 6.5}"/>`).join('') + (yol === 'atla' ? new Array(14).fill('<circle class="f47-p-ilac" r="6"/>').join('') : '');
       cub.hidden = yol !== 'lipo';
       leg.innerHTML = { lip: '<span><i style="background:var(--c-clin)"></i>lipid-soluble drug</span>', atla: '<span><i style="background:var(--c-clin)"></i>drug given directly into the CNS</span>', tas: '<span><i style="background:var(--c-clin)"></i>L-DOPA</span><span><i style="background:var(--ok)"></i>dopamine in the CNS</span><span><i style="background:var(--warn)"></i>dopamine in the blood: bounces back</span>', lipo: '<span><i style="background:var(--c-clin)"></i>morphine (upper) · diamorphine (lower)</span>' }[yol]
-        + (yol !== 'atla' ? `<span><i style="background:var(--accent)"></i>antibiyotik: ${inf ? 'passes through the gap' : 'bounces back'}</span>` : '');
+        + (yol !== 'atla' ? `<span><i style="background:var(--accent)"></i>antibiotic: ${inf ? 'passes through the gap' : 'bounces back'}</span>` : '');
       kare();
     };
     const kare = () => {
@@ -476,10 +476,10 @@
           <path class="f47-v4" d="M236 198L260 222L238 250Z"/>
           <path class="f47-kp-s" d="M178 120q4 -6 8 0t8 0 8 0 8 0M246 210q3 -5 6 0t6 0"/>
           <path class="f47-hfz-sap" d="M181 178L178 198"/><ellipse class="f47-hfz-l" cx="171" cy="205" rx="8" ry="7"/><ellipse class="f47-hfz-l f47-hfz-a" cx="186" cy="205" rx="7" ry="6.5"/>
-          ${tx(146, 212, 'anterior', 'f47-ts', 'end')}${tx(196, 226, 'arka', 'f47-ts')}<line class="f47-lead" x1="148" y1="209" x2="163" y2="206"/>
+          ${tx(146, 212, 'anterior', 'f47-ts', 'end')}${tx(196, 226, 'posterior', 'f47-ts')}<line class="f47-lead" x1="148" y1="209" x2="163" y2="206"/>
           <path class="f47-pin-b" d="M216 128q8 -6 12 2q-4 8 -12 -2z"/>
           ${tx(196, 152, '3. v.', 'f47-ts f47-c-acc', 'middle')}${tx(272, 246, '4. v.', 'f47-ts f47-c-acc')}
-          ${tx(250, 316, 'brainstem', 'f47-ts')}${tx(330, 278, 'beyincik', 'f47-ts', 'end')}
+          ${tx(250, 316, 'brainstem', 'f47-ts')}${tx(330, 278, 'cerebellum', 'f47-ts', 'end')}
           ${Y.map((y) => `<g class="f47-nok" data-y="${y.k}" tabindex="0" role="button" aria-label="${y.ad}"><circle cx="${y.p[0]}" cy="${y.p[1]}" r="9"/></g>`).join('')}
           <line class="f47-lead" x1="232" y1="258" x2="200" y2="282"/>${tx(196, 288, 'Area postrema', 'f47-t', 'end')}${tx(196, 303, 'floor of 4th ventricle', 'f47-ts f47-c-acc', 'end')}
           <line class="f47-lead" x1="172" y1="174" x2="132" y2="228"/>${tx(128, 236, 'Hypothalamus', 'f47-t', 'end')}

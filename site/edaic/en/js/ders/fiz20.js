@@ -315,7 +315,7 @@
         : `<rect class="f20-lp-cub0" x="32" y="160" width="16" height="140" rx="3"/><rect class="f20-lp-cub0" x="672" y="160" width="16" height="140" rx="3"/>
            <rect class="f20-lp-cub" data-t="c1" x="32" y="300" width="16" height="0" rx="3"/><rect class="f20-lp-cub" data-t="c2" x="672" y="300" width="16" height="0" rx="3"/>
            <text class="f20-mn f20-k" data-t="cv1" x="40" text-anchor="middle"></text><text class="f20-mn f20-k" data-t="cv2" x="680" text-anchor="middle"></text>
-           <text class="f20-sm" x="40" y="318" text-anchor="middle">gereken P</text><text class="f20-sm" x="680" y="318" text-anchor="middle">gereken P</text>`}
+           <text class="f20-sm" x="40" y="318" text-anchor="middle">required P</text><text class="f20-sm" x="680" y="318" text-anchor="middle">required P</text>`}
       <text class="f20-sm f20-c-ok" data-t="dl1" text-anchor="middle">crowded DPPC</text><text class="f20-sm f20-c-ok" data-t="dl2" text-anchor="middle">→ lower T</text>
       <text class="f20-lb f20-c-crit" data-t="kl" text-anchor="middle">collapse (atelectasis)</text>
     </svg>`;
@@ -607,7 +607,7 @@
       B.ileri.classList.toggle('f20-vurgu', adim === 1 && n === 8);
       gos(O.a1, adim === 1); gos(O.a3, adim === 3);
       B.ekle.disabled = n >= 8 || !!an;
-      yaz(O.nsay, `${n} / 8 nokta`);
+      yaz(O.nsay, `${n} / 8 points`);
       if (B.oyn) yaz(B.oyn, oyn ? 'Pause' : 'Play');
       yaz(O.vx, `${fmt(-x, 1)} cmH₂O`); IN.x.setAttribute('aria-valuetext', `${fmt(-x, 1)} cmH₂O`);
       bas(kok, 'q', [0, 5, 20].includes(x) ? x : '-');

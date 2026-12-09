@@ -138,7 +138,7 @@
         s += S.ok([ [x+yon*49, 83], [cx, 117], [cx, 155] ], { renk, w: aktif ? 3 : 1.5, kesik: !aktif })
           + S.t(cx+yon*12, 137, i ? 'No' : 'Yes', { a: i ? 'start' : 'end', renk })
           + S.kutu(cx-yarim, 159, yarim*2, 77, { renk, dolgu: aktif ? 'accent-soft' : 'paper',
-            yazi: i ? ['IV hydrocortisone', '200 mg / 24 saat'] : ['Oral hydrocortisone', 'Usual dose × 2'], lh: 23 });
+            yazi: i ? ['IV hydrocortisone', '200 mg / 24 h'] : ['Oral hydrocortisone', 'Usual dose × 2'], lh: 23 });
       }
       return s;
     },

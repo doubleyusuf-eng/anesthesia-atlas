@@ -83,7 +83,7 @@
     const ATM = atm(PB_DENIZ), KAR = karina(PB_DENIZ), ALV = pao2(PB_DENIZ, PACO2), ART = 13.0, VEN = 5.3, MIT = 1.0;
     const DEG = [ATM, KAR, ALV, ALV, ART, ART, MIT];
     const TUR = ['gaz', 'gaz', 'gaz', 'kan', 'kan', 'kan', 'hucre'];
-    const ADW = [['Atmosphere'], ['Trachea'], ['Alveolus'], ['Pulmonary', 'kapiller'], ['Artery'], ['Tissue', 'kapilleri'], ['Mitochondrion']];
+    const ADW = [['Atmosphere'], ['Trachea'], ['Alveolus'], ['Pulmonary', 'capillary'], ['Artery'], ['Tissue', 'capillaries'], ['Mitochondrion']];
     const ADD = ['Atmosphere', 'Trachea', 'Alveolus', 'Pulmonary cap.', 'Artery', 'Tissue cap.', 'Mitochondrion'];
     const ETK = {
       kpa: { v: ['21,2', '19,9', '13,3', '13,3', '13,0', '13,0', '&lt;5'], ven: '5,3', mitAlt: '≈1 in figure', past: '0,15–0,3 kPa', pastD: 'Pasteur 0.15–0.3 kPa' },
@@ -170,7 +170,7 @@
         { x: 283, y: 17, t: 'Diffusion ≈0', g: [283, 27, y(ALV) - 4] },
         { x: 360, y: 43, t: 'Physiological shunt −0.3', g: [353, 53, y(ALV) - 4] },
         { x: 500, y: 137, t: 'Tissue O₂ uptake', g: [478, 147, slopeY(478) - 5] },
-        { x: 568, y: 222, t: ['Diffusion →', 'mitokondri'], g: null },
+        { x: 568, y: 222, t: ['Diffusion →', 'mitochondrion'], g: null },
       ];
       H.forEach((h, k) => {
         if (!h) return;
@@ -411,7 +411,7 @@
       s += `<line class="f19-eksen" x1="${ex}" x2="${ex}" y1="${y(14) - 4}" y2="${g.base}"/><line class="f19-eksen" x1="${ex}" x2="${ex2}" y1="${g.base}" y2="${g.base}"/>
         <path class="f19-eksen" d="M${ex - 6} ${g.base + 7} l12 -4 M${ex - 6} ${g.base + 13} l12 -4" fill="none"/>`;
       s += dar ? `<text class="f19-k" x="336" y="${y(14) - 8}" text-anchor="end">axis starts at 10 kPa</text>` : `<text class="f19-k" x="76" y="300">axis starts at 10 kPa</text>`;
-      const ad = dar ? [['Alveolus', '(PAO₂)'], ['Capillary', 'sonu'], ['Artery', '(PaO₂)']] : [['Alveolus', '(PAO₂)'], ['Pulmonary', 'end-capillary'], ['Systemic', 'arter (PaO₂)']];
+      const ad = dar ? [['Alveolus', '(PAO₂)'], ['Capillary', 'sonu'], ['Artery', '(PaO₂)']] : [['Alveolus', '(PAO₂)'], ['Pulmonary', 'end-capillary'], ['Systemic', 'artery (PaO₂)']];
       [c0, c1, c2].forEach(([x0, x1], i) => {
         const cx = (x0 + x1) / 2;
         s += `<g data-o="kol${i}"><rect class="f19-hayalet" data-o="hay${i}" x="${x0}" width="${x1 - x0}" y="${y(i === 2 ? 13 : 13.3)}" height="${g.base - y(i === 2 ? 13 : 13.3)}"/>
@@ -841,7 +841,7 @@
       /* okuma kutuları */
       const kel = a < 0.3 ? 'normal' : a < 0.7 ? 'increased' : 'markedly increased';
       const dol = [0.5 * (1 - 0.55 * a), 0.4 + 0.6 * a, 0.4 + 0.6 * a, 0.4 + 0.6 * a]; // mitokondri: istirahatte yarım dolu ("düşük" okunsun), egzersizde daha az
-      const soz = [a < 0.7 ? 'low' : 'very low', kel, kel, a < 0.3 ? 'istirahat' : 'dilated'];
+      const soz = [a < 0.7 ? 'low' : 'very low', kel, kel, a < 0.3 ? 'rest' : 'dilated'];
       dol.forEach((v, i) => { O['ob' + i].style.width = (v * 100).toFixed(1) + '%'; yaz(O['ow' + i], soz[i]); });
       /* açıklama */
       if (mod === 'sf') cap(CAP.sf); else if (mod === 'av') cap(CAP.av); else cap(a >= 0.7 ? CAP.egz : a > 0 ? CAP.art : CAP.ist);
@@ -1016,7 +1016,7 @@
         <g data-o="ibre"><path class="f19-isaret" d="M636 -6 L648 0 L636 6 Z"/><line class="f19-isaret-c" x1="648" x2="752" y1="0" y2="0"/></g><text class="f19-k f19-yesil" data-o="ibreW" x="652">this condition</text>
         <line class="f19-past-kil" x1="694" x2="694" y1="${yb(0) + 5}" y2="${yb(0.15) + 1}"/>
         <text class="f19-past-t" x="694" y="326" text-anchor="middle">Pasteur point</text><text class="f19-past-t" x="694" y="339" text-anchor="middle">0.15–0.3 kPa</text>`;
-      const AD = [['Atmosphere'], ['Trachea'], ['Alveolus'], ['Artery'], ['Tissue', 'kapilleri'], ['Mitochondrion']];
+      const AD = [['Atmosphere'], ['Trachea'], ['Alveolus'], ['Artery'], ['Tissue', 'capillaries'], ['Mitochondrion']];
       C.forEach(([x0, x1], i) => { const cx = (x0 + x1) / 2; s += `<text class="f19-ad" x="${cx}" y="348" text-anchor="middle">${AD[i][0]}${AD[i][1] ? `<tspan x="${cx}" dy="14">${AD[i][1]}</tspan>` : ''}</text>`; });
       return s + '</svg>';
     };
@@ -1193,7 +1193,7 @@
       const dogru = SEN[bekle.yeni].ilk;
       kok.querySelectorAll('[data-cev]').forEach((b) => { b.disabled = true; const j = +b.dataset.cev; b.className = 'btn ghost f19-kucuk' + (j === dogru ? ' dogru' : j === i ? ' yanlis' : ''); });
       O.geri.className = 'f19-geri ' + (i === dogru ? 'iyi' : 'kotu');
-      yaz(O.geri, i === dogru ? 'Correct.' : `Not quite: the first affected step is ${BAS[dogru].toLocaleLowerCase('tr')}.`);
+      yaz(O.geri, i === dogru ? 'Correct.' : `Not quite: the first affected step is ${BAS[dogru].toLocaleLowerCase(document.documentElement.lang || 'tr')}.`);
       O.soru._cev = true; bekle = null;
       uygula();
     };
@@ -1287,7 +1287,7 @@
         ${hes(80, 0)}
 
         <text class="f19-pay-ad" x="10" y="110">Trachea · carina</text><text class="f19-pay-alt" x="10" y="124">37 °C, fully saturated</text>
-        ${hap(12, 141, '−1,3 · nemlendirme', { an: 'start' })}
+        ${hap(12, 141, '−1.3 · humidification', { an: 'start' })}
         ${su(150, xs, 96, h, '6,3')}
         ${dilim(xs, xk, 96, h, 'f19-pay-o2', `O₂ 19.9 kPa (20.93% × ${fmt(KURU)})`, 'O₂ 19,9')}
         ${dilim(xk, 730, 96, h, 'f19-pay-dig', 'Other dry gases', 'other dry gases', 'f19-pay-dt')}
@@ -1332,7 +1332,7 @@
         <text class="f19-pay-sut" x="10" y="196">H₂O 6.3</text>
         <text class="f19-pay-kt" x="350" y="196" text-anchor="end">dry gas ${fmt(KURU)} kPa · 20.93% O₂</text>
         ${hes(224, 1)}
-        ${hap(12, 264, '−1,3 · nemlendirme', { an: 'start' })}
+        ${hap(12, 264, '−1.3 · humidification', { an: 'start' })}
 
         <text class="f19-pay-ad" x="10" y="298">Alveolus · alveolar gas equation</text>
         ${su(10, xs, 306, h, '')}

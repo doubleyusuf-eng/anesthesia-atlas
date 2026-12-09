@@ -196,7 +196,7 @@
         S.t(14,179,'Intracellular',{c:'k m'})+S.t(c,219,blocked?'L-type channel · blocked':'L-type channel · open',mid);
     },metin:p=>p.mode==='Verapamil'?'When Ca²⁺ entry decreases, nodal automaticity falls and AV conduction slows. The effect on the myocyte plateau is weaker. Vascular smooth muscle may relax, and coronary and cerebral arteries may dilate. [[K3 s. 244]]':'Ca²⁺ entering through the slow L-type channels contributes to depolarisation in the node and to the phase 2 plateau in the contractile myocyte. [[K3 s. 238]]'});
 
-  VIZ.a15a_beta = el => graph(el,'Diastolic depolarisation under β-blockade',['β-blokaj','No drug'],(S,mode,X,Y)=>{
+  VIZ.a15a_beta = el => graph(el,'Diastolic depolarisation under β-blockade',['β-blockade','No drug'],(S,mode,X,Y)=>{
     function beats(slow,color,width){
       const rise = slow ? .27 : .15, cycle = rise + .17;
       let d=[ ['M',0,-65] ];
@@ -208,8 +208,8 @@
     }
     const id='a15a-beta-plot';
     return `<defs><clipPath id="${id}"><rect x="${X(0)}" y="${Y(38)}" width="${X(1)-X(0)}" height="${Y(-92)-Y(38)}"/></clipPath></defs><g clip-path="url(#${id})">`+
-      beats(false,mode==='No drug'?'basic':'muted',2)+(mode==='β-blokaj'?beats(true,'clin',3.5):'')+'</g>';
-  },{'β-blokaj':'The grey curve shows the rhythm without the drug. With β-blockade phase 4 lengthens, the threshold is reached later and beats become less frequent. AV conduction time also increases and contractile force decreases. [[K3 s. 245]]',
+      beats(false,mode==='No drug'?'basic':'muted',2)+(mode==='β-blockade'?beats(true,'clin',3.5):'')+'</g>';
+  },{'β-blockade':'The grey curve shows the rhythm without the drug. With β-blockade phase 4 lengthens, the threshold is reached later and beats become less frequent. AV conduction time also increases and contractile force decreases. [[K3 s. 245]]',
     'No drug':'When the pacemaker potential reaches threshold, a new action potential begins. [[K3 s. 238]]'});
 
   VIZ.a15a_kinidin = el => graph(el,'Effect of quinidine on phase 0 and the refractory period',['Quinidine','No drug'],(S,mode,X,Y)=>{

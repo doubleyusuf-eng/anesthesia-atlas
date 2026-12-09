@@ -36,7 +36,7 @@
     },
     noktalar: p => [{ x: p.lambda, y: enerjiYuzdesi(p.lambda), renk: 'clin' }],
     okuma: p => 'With the photon energy at 380 nm taken as 100%, at ' + p.lambda
-      + ' nm the relative transition energy (as a percentage) is ' + Math.round(enerjiYuzdesi(p.lambda)) + ' olur. [[K6 s. 395–396]]'
+      + ' nm the relative transition energy (as a percentage) is ' + Math.round(enerjiYuzdesi(p.lambda)) + '. [[K6 s. 395–396]]'
   });
 
   VIZ.fk24_emisyon = (el) => SEKIL.sahne(el, {

@@ -35,7 +35,7 @@
           s += S.t(478, 76, 'Postsynaptic membrane', { a: 'middle', c: 'b k' });
           s += S.t(478, 96, '(e.g. motor end-plate)', { a: 'middle', c: 'k m' });
           s += S.t(480, 132, ['Excitatory: glutamate (>90%),', 'NMJ nicotinic ACh'], { a: 'middle', c: 'k' });
-          s += S.t(480, 174, ['Inhibitory: GABA, glycine,', 'kardiyak M₂ ACh'], { a: 'middle', c: 'k m' });
+          s += S.t(480, 174, ['Inhibitory: GABA, glycine,', 'cardiac M₂ ACh'], { a: 'middle', c: 'k m' });
 
           s += S.rozet(185, 258, 'Unidirectional (pre → post)', { dolgu: 'basic-soft', renk: 'basic', w: 205 });
           s += S.rozet(450, 258, 'Synaptic delay present', { dolgu: 'warn-soft', renk: 'warn', w: 200 });

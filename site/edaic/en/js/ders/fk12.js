@@ -5,7 +5,7 @@
   const nokta = (x, y, ad, metin) => ({ x, y, ad, metin });
   const boyut = { vb: [360, 232], vbDar: [360, 232], hareket: true };
   const tr = v => v.toLocaleString('en-GB', { maximumFractionDigits: 1 });
-  const ajanlar = { Sevofluran: [21, 58.6], Halotan: [32, 50.2], İzofluran: [33, 48.5], 'Desflurane': [88.5, 22.8] };
+  const ajanlar = { 'Sevoflurane': [21, 58.6], 'Halothane': [32, 50.2], 'Isoflurane': [33, 48.5], 'Desflurane': [88.5, 22.8] };
   const oran = { id: 'oran', ad: 'Chamber flow / bypass flow', min: 0, max: 2, adim: 0.1, deger: 0.2 };
   const etiket = (S, x, y, ad) => S.t(x, y, ad, { a: 'middle', c: 'k b' });
   function bicim(S, d, dolgu = 'none', kenar = 'muted', w = 2) {
@@ -65,7 +65,7 @@
         bicim(S,'M-19 14 Q-9 11 2 14 T19 14 V25 Q19 28 15 28 H-15 Q-19 28 -19 25Z','warn-soft','warn') +
         bicim(S,'M-22 -2 H22 M-7 -14 V-19 H7 V-14','none','muted',3) +
         bicim(S,'M-11 -20 V-25 H11 V-20Z','muted') + '</g>';
-      return s + etiket(S,x,ic?y+48:y-32,ic?'OMV':'Plenum') + etiket(S,316,192,'Hasta') +
+      return s + etiket(S,x,ic?y+48:y-32,ic?'OMV':'Plenum') + etiket(S,316,192,'Patient') +
         bicim(S,'M106 144 V156','none','basic') + etiket(S,111,225,'Circuit boundary') +
         bicim(S,'M106 205 V211','none','basic');
     },
@@ -331,6 +331,6 @@
     y: { min: 50, max: 200, ad: 'Relative concentration (%)', adimlar: [50, 100, 200] },
     param: [{ id: 'oran', ad: 'Pressure relative to sea level', min: 50, max: 200, adim: 1, deger: 100, birim: '%' }],
     egriler: [{ f: bagil }], noktalar: (p) => [{ x: p.oran, y: bagil(p.oran) }],
-    okuma: (p) => 'At an ambient pressure of ' + tr(101.3 * p.oran / 100) + ' kPa, the relative concentration at the same partial pressure, expressed as a percentage of the sea-level value (100%), is ' + tr(bagil(p.oran)) + ' olur. [[K6 s. 219]]',
+    okuma: (p) => 'At an ambient pressure of ' + tr(101.3 * p.oran / 100) + ' kPa, the relative concentration at the same partial pressure, expressed as a percentage of the sea-level value (100%), is ' + tr(bagil(p.oran)) + '. [[K6 s. 219]]',
   });
 })();

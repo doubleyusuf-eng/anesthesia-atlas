@@ -157,12 +157,12 @@
       s += T(bx - 118, 20, 'Ureter', { c: 'f71-s f71-m', a: 'end' });
       // sinirler
       const sinir = (a, tx, ty, col, ad, lx, ly) => `<path d="M${x0 + w} ${a}C${f((x0 + w + tx) / 2)} ${a} ${f((x0 + w + tx) / 2)} ${ty} ${f(tx)} ${f(ty)}" fill="none" style="stroke:${cv(col)};stroke-width:3.4"/><circle cx="${f(tx)}" cy="${f(ty)}" r="4.5" style="fill:${cv(col)}"/>${T(lx, ly, ad, { c: 'f71-s', st: `fill:${cv(col)}` })}`;
-      const hip = (ty, tx) => sinir(yl, tx, ty, 'warn', 'hipogastrik', x0 + w + 6, yl - 8);
+      const hip = (ty, tx) => sinir(yl, tx, ty, 'warn', 'hypogastric', x0 + w + 6, yl - 8);
       if (sel === 'detr') {
         s += hip(m.cy - m.R * 0.35, bx - m.R * 0.93);
         s += sinir(ys, bx - m.R * 0.8, m.cy + m.R * 0.6, 'accent-ink', 'pelvic splanchnic', x0 + w + 6, ys - 8);
       } else if (sel === 'ius') {
-        s += `<path d="M${x0 + w} ${yl}C${n ? 70 : 90} ${yl} ${n ? 80 : 100} ${m.iy} ${f(bx - 14)} ${f(m.iy)}" fill="none" style="stroke:${cv('warn')};stroke-width:3.4"/><circle cx="${f(bx - 14)}" cy="${f(m.iy)}" r="4.5" style="fill:${cv('warn')}"/>${T(x0 + w + 6, yl - 8, 'hipogastrik', { c: 'f71-s', st: `fill:${cv('warn')}` })}`;
+        s += `<path d="M${x0 + w} ${yl}C${n ? 70 : 90} ${yl} ${n ? 80 : 100} ${m.iy} ${f(bx - 14)} ${f(m.iy)}" fill="none" style="stroke:${cv('warn')};stroke-width:3.4"/><circle cx="${f(bx - 14)}" cy="${f(m.iy)}" r="4.5" style="fill:${cv('warn')}"/>${T(x0 + w + 6, yl - 8, 'hypogastric', { c: 'f71-s', st: `fill:${cv('warn')}` })}`;
       } else if (sel === 'eus') {
         s += `<path d="M${x0 + w} ${ys}C${n ? 70 : 90} ${ys} ${n ? 70 : 90} ${m.ey} ${f(bx - 20)} ${f(m.ey)}" fill="none" style="stroke:${cv('ok')};stroke-width:3.4"/><circle cx="${f(bx - 20)}" cy="${f(m.ey)}" r="4.5" style="fill:${cv('ok')}"/>${T(x0 + w + 6, ys - 8, 'pudendal', { c: 'f71-s', st: `fill:${cv('ok')}` })}`;
       }
@@ -219,7 +219,7 @@
       const px = n ? 56 : 60, py = n ? 46 : 62;
       const A = [[px, py], [px, m.cy], [bx - m.R - 3, m.cy]], B = [[px, m.cy], [px, m.iy], [bx - 17, m.iy]];
       s += yol(A, 'warn', { on: sym, t: tA, hiz: 0.45 }) + yol(B, 'warn', { on: sym, t: tA, hiz: 0.45, dots: false, w: 3 });
-      s += T(px + 8, m.cy - 10, 'sempatik', { c: 'f71-s', st: `fill:${cv('warn')}`, a: 'start' });
+      s += T(px + 8, m.cy - 10, 'sympathetic', { c: 'f71-s', st: `fill:${cv('warn')}`, a: 'start' });
       s += m.s;
       // rozetler
       const rz = (x, y, t) => `<g style="opacity:${sym ? 1 : 0.3}"><rect x="${f(x - 20)}" y="${f(y - 12)}" width="40" height="24" rx="7" style="fill:${cv('warn-soft')};stroke:${cv('warn')};stroke-width:1.8"/>${T(x, y + 5, t, { c: 'f71-s f71-b', a: 'middle', st: `fill:${cv('warn')}` })}</g>`;
@@ -236,7 +236,7 @@
         s += T(653, base - he / 2 + 4, 'EUS', { c: 'f71-s f71-b', a: 'middle', st: `fill:${cv('ok')}` });
         if (hi > 26) s += T(653, base - he - hi / 2 + 4, 'IUS', { c: 'f71-s f71-b', a: 'middle', st: `fill:${cv('warn')}` });
         s += T(557, base + 20, 'Intravesical', { c: 'f71-s', a: 'middle' }) + T(557, base + 35, 'pressure', { c: 'f71-s', a: 'middle' });
-        s += T(653, base + 20, 'Outlet', { c: 'f71-s', a: 'middle' }) + T(653, base + 35, 'direnci', { c: 'f71-s', a: 'middle' });
+        s += T(653, base + 20, 'Outlet', { c: 'f71-s', a: 'middle' }) + T(653, base + 35, 'resistance', { c: 'f71-s', a: 'middle' });
         s += T(605, 170, sign, { a: 'middle', st: `font-size:34px;font-weight:800;fill:${cv(leak ? 'crit' : 'ink')}` });
       } else {
         const x0 = 108, ml = 216, bh = 24;
@@ -318,7 +318,7 @@
         if (act) s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(8 + 3 * ph)}" fill="none" style="stroke:${cv('c-basic')};stroke-width:1.6;opacity:${f(o * 0.7)}"/>`;
       }
       if (n) s += T(122, 36, 'Laplace: radius ↑', { c: 'f71-s f71-m' }) + T(122, 52, '→ wall tension ↑', { c: 'f71-s f71-m' }) + T(122, 76, 'Stretch receptors', { c: 'f71-s', st: `fill:${cv('c-basic')}` });
-      else s += T(20, 296, 'Laplace: radius ↑', { c: 'f71-s f71-m' }) + T(20, 312, '→ wall tension ↑', { c: 'f71-s f71-m' }) + T(150, 58, 'gerilme', { c: 'f71-s', st: `fill:${cv('c-basic')}` }) + T(150, 73, 'receptors', { c: 'f71-s', st: `fill:${cv('c-basic')}` });
+      else s += T(20, 296, 'Laplace: radius ↑', { c: 'f71-s f71-m' }) + T(20, 312, '→ wall tension ↑', { c: 'f71-s f71-m' }) + T(150, 58, 'stretch', { c: 'f71-s', st: `fill:${cv('c-basic')}` }) + T(150, 73, 'receptors', { c: 'f71-s', st: `fill:${cv('c-basic')}` });
       // eksenler
       s += `<line x1="${px0}" x2="${px1}" y1="${py0}" y2="${py0}" style="stroke:${cv('line')};stroke-width:2"/><line x1="${px0}" x2="${px0}" y1="${py0}" y2="${py1 - 6}" style="stroke:${cv('line')};stroke-width:2"/>`;
       [0, 200, 400, 700].forEach((v) => { s += `<line x1="${f(X(v))}" x2="${f(X(v))}" y1="${py0}" y2="${py0 + 5}" style="stroke:${cv('muted')};stroke-width:1.6"/>` + T(X(v), py0 + 20, String(v), { c: 'f71-s f71-m', a: 'middle' }); });
@@ -438,9 +438,9 @@
       // yol etiketleri
       const ae = along(aff, 0.55);
       s += n ? T(52, G.LA - 8, 'hypogastric nerve', { c: 'f71-s', st: `fill:${cv('c-basic')}` }) : T(214, G.LA - 8, 'hypogastric nerve', { c: 'f71-s', st: `fill:${cv('c-basic')}`, a: 'middle' });
-      s += n ? T(52, G.LP - 8, 'pelvik sinir (parasempatik)', { c: 'f71-s', st: `fill:${cv('accent-ink')}` }) : T(214, G.LP - 8, 'pelvik splanknik (parasempatik)', { c: 'f71-s', st: `fill:${cv('accent-ink')}`, a: 'middle' });
+      s += n ? T(52, G.LP - 8, 'pelvic nerve (parasympathetic)', { c: 'f71-s', st: `fill:${cv('accent-ink')}` }) : T(214, G.LP - 8, 'pelvic splanchnic (parasympathetic)', { c: 'f71-s', st: `fill:${cv('accent-ink')}`, a: 'middle' });
       s += n ? T(52, G.LO - 8, 'pudendal', { c: 'f71-s', st: `fill:${cv('ok')}` }) : T(214, G.LO - 8, 'pudendal', { c: 'f71-s', st: `fill:${cv('ok')}`, a: 'middle' });
-      s += n ? T(52, G.LS - 8, 'sempatik', { c: 'f71-s', st: `fill:${cv('warn')}` }) : T(214, G.LS - 8, 'sempatik (hipogastrik)', { c: 'f71-s', st: `fill:${cv('warn')}`, a: 'middle' });
+      s += n ? T(52, G.LS - 8, 'sympathetic', { c: 'f71-s', st: `fill:${cv('warn')}` }) : T(214, G.LS - 8, 'sympathetic (hypogastric)', { c: 'f71-s', st: `fill:${cv('warn')}`, a: 'middle' });
       // kortex + pons
       const [kx, ky, kw, kh] = G.kor, [pxx, pyy, pw, ph] = G.pons;
       const bebekO = c.bebek ? 0.45 : 1;
@@ -450,7 +450,7 @@
       s += `<rect x="${pxx}" y="${pyy}" width="${pw}" height="${ph}" rx="10" style="fill:${cv('paper')};stroke:${cv('line')};stroke-width:2"/>`;
       s += T(pxx + pw / 2, pyy + 20, c.bebek ? 'Pons · immature' : 'Pons', { c: cs, a: 'middle', st: c.bebek ? `fill:${cv('warn')}` : '' });
       const sub = (b, ad, on, col) => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="7" style="fill:${on ? cv(col + '-soft') : cv('chip')};stroke:${on ? cv(col) : cv('line')};stroke-width:${on ? 3 : 1.6}"/>` + T(b[0] + b[2] / 2, b[1] + b[3] / 2 - 1, ad, { c: 'f71-s', a: 'middle', lh: 14 });
-      s += sub(G.dep, ['depolama', 'merkezi'], c.ponsDep, 'warn') + sub(G.mik, ['miksiyon', 'merkezi'], c.ponsMik, 'accent') + '</g>';
+      s += sub(G.dep, ['storage', 'central'], c.ponsDep, 'warn') + sub(G.mik, ['micturition', 'central'], c.ponsMik, 'accent') + '</g>';
       // kortex → pons oku
       const kp = n ? [[kx + kw, ky + kh / 2], [pxx, ky + kh / 2]] : [[kx + kw, ky + kh / 2], [pxx, ky + kh / 2]];
       s += yol(kp, 'ok', { on: c.ctxPons, dots: false, w: 3.6 });
@@ -472,7 +472,7 @@
       s += m.s;
       if (c.inh) {
         const p = along(som, n ? 0.3 : 0.12);
-        s += `<line x1="${f(p[0])}" x2="${f(p[0])}" y1="${f(p[1] - 9)}" y2="${f(p[1] + 9)}" style="stroke:${cv('crit')};stroke-width:5"/>` + T(p[0] + 9, p[1] + 21, 'inhibisyon', { c: 'f71-s f71-b', st: `fill:${cv('crit')}` });
+        s += `<line x1="${f(p[0])}" x2="${f(p[0])}" y1="${f(p[1] - 9)}" y2="${f(p[1] + 9)}" style="stroke:${cv('crit')};stroke-width:5"/>` + T(p[0] + 9, p[1] + 21, 'inhibition', { c: 'f71-s f71-b', st: `fill:${cv('crit')}` });
       }
       el.querySelector('svg').innerHTML = s;
       const roz = (ad, v, ac) => `<span class="f71-ch ${ac ? 'on ' : ''}${ac === 2 ? 'crit' : ''}"><i>${ad}</i> ${v}</span>`;
@@ -491,10 +491,10 @@
      5 · f71_spinal · İki evre
      ==================================================================== */
   const SP = {
-    saglam: { ad: 'Intact', det: 'normal', eus: 'istemli', his: 'var', son: 'Continence and full emptying', cap: '<b>Intact spinal cord.</b> Sympathetic and parasympathetic inputs are active and the brain–pons connection is intact: the bladder fills without leaking and empties completely. Select the phases in turn. [[K1 s. 339]]' },
+    saglam: { ad: 'Intact', det: 'normal', eus: 'voluntary', his: 'var', son: 'Continence and full emptying', cap: '<b>Intact spinal cord.</b> Sympathetic and parasympathetic inputs are active and the brain–pons connection is intact: the bladder fills without leaking and empties completely. Select the phases in turn. [[K1 s. 339]]' },
     yara: { ad: 'Injury', det: '—', eus: '—', his: '—', son: '—', cap: '<b>Complete injury above the sacral level.</b> The autonomic pathways to the bladder and IUS are interrupted; continence and full emptying depend on these inputs. [[K1 s. 339]]' },
-    sok: { ad: 'Spinal shock', det: 'atonic (paralysed)', eus: 'markedly increased activity', his: 'yok', son: 'Acute retention + overflow incontinence', cap: '<b>Spinal shock (first weeks).</b> Flaccid paralysis and loss of reflexes below the level of injury. The bladder loses its sympathetic and parasympathetic input and becomes atonic; the perception of fullness is lost. EUS activity, however, is markedly increased: acute retention develops, and when pressure in the overfilled bladder exceeds outlet resistance, overflow incontinence occurs. [[K1 s. 339]]' },
-    hiper: { ad: 'Hyperreflexia', det: 'hiperrefleksik', eus: 'contracts reflexly (dyssynergia)', his: 'yok', son: 'Automatic bladder; incomplete emptying, infection risk ↑', cap: '<b>Hyperreflexia and spasticity.</b> After spinal shock, reflexes are abnormally strong: the detrusor responds to stretch with a strong reflex contraction, and the bladder fills and empties spontaneously (automatic bladder). The contractions are not sustained and the EUS contracts reflexly (detrusor–sphincter dyssynergia); emptying remains incomplete and the risk of urinary tract infection rises. [[K1 s. 339]]' },
+    sok: { ad: 'Spinal shock', det: 'atonic (paralysed)', eus: 'markedly increased activity', his: 'absent', son: 'Acute retention + overflow incontinence', cap: '<b>Spinal shock (first weeks).</b> Flaccid paralysis and loss of reflexes below the level of injury. The bladder loses its sympathetic and parasympathetic input and becomes atonic; the perception of fullness is lost. EUS activity, however, is markedly increased: acute retention develops, and when pressure in the overfilled bladder exceeds outlet resistance, overflow incontinence occurs. [[K1 s. 339]]' },
+    hiper: { ad: 'Hyperreflexia', det: 'hiperrefleksik', eus: 'contracts reflexly (dyssynergia)', his: 'absent', son: 'Automatic bladder; incomplete emptying, infection risk ↑', cap: '<b>Hyperreflexia and spasticity.</b> After spinal shock, reflexes are abnormally strong: the detrusor responds to stretch with a strong reflex contraction, and the bladder fills and empties spontaneously (automatic bladder). The contractions are not sustained and the EUS contracts reflexly (detrusor–sphincter dyssynergia); emptying remains incomplete and the risk of urinary tract infection rises. [[K1 s. 339]]' },
   };
   const KATETER = ' <b>A catheter</b> prevents acute kidney injury; this injury used to be the main cause of death after acute spinal cord injury. [[K1 s. 339]]';
   VIZ.f71_spinal = (el) => {
@@ -559,11 +559,11 @@
       s += m.s;
       if (c.cath) {
         const k = kat > 0 || RM ? 1 : 0;
-        s += `<path d="M${bx} ${m.ny + m.len + 30}V${f(m.ny - 20)}" style="stroke:${cv('ink')};stroke-width:3.4;stroke-linecap:round"/>` + T(bx + 10, m.ny + m.len + 26, 'kateter', { c: 'f71-s f71-b', st: `fill:${cv('ink')}` });
+        s += `<path d="M${bx} ${m.ny + m.len + 30}V${f(m.ny - 20)}" style="stroke:${cv('ink')};stroke-width:3.4;stroke-linecap:round"/>` + T(bx + 10, m.ny + m.len + 26, 'catheter', { c: 'f71-s f71-b', st: `fill:${cv('ink')}` });
       }
       if (c.kacak) s += T(bx + 18, m.ny + m.len + 16, 'overflow', { c: 'f71-s f71-b', st: `fill:${cv('crit')}` });
       if (c.rez) s += T(bx + m.R + 8, m.ny - 6, 'residual volume', { c: 'f71-s f71-b', st: `fill:${cv('crit')}` });
-      if (ev === 'sok') s += T(bx, m.top - 12, 'atonik', { c: 'f71-s f71-m', a: 'middle' });
+      if (ev === 'sok') s += T(bx, m.top - 12, 'atonic', { c: 'f71-s f71-m', a: 'middle' });
       el.querySelector('svg').innerHTML = s;
       const K = SP[ev];
       el.querySelector('.f71-tab').innerHTML = `<dt>Detrusor</dt><dd>${K.det}</dd><dt>EUS</dt><dd>${K.eus}</dd><dt>Sensation of fullness</dt><dd>${K.his}</dd><dt>Result</dt><dd><b>${K.son}</b></dd>`;
@@ -637,7 +637,7 @@
       const wc = V > 600 ? 'crit' : (V > 500 ? 'warn' : null);
       const m = mesane({ x: bx, ny, r, dolum: V / 900, iusKapali: true, eusKapali: true, wallC: wc, wall: wc ? 4.2 : 2.6, len: n ? 38 : 44, id: 'f71-cl-pour' });
       s += m.s;
-      if (V > 600) s += `<path d="M${bx} ${m.ny + m.len + 18}V${f(m.ny - 14)}" style="stroke:${cv('crit')};stroke-width:3.4;stroke-linecap:round"/>` + T(bx + 12, m.ny + m.len + 14, 'kateter', { c: 'f71-s f71-b', st: `fill:${cv('crit')}` });
+      if (V > 600) s += `<path d="M${bx} ${m.ny + m.len + 18}V${f(m.ny - 14)}" style="stroke:${cv('crit')};stroke-width:3.4;stroke-linecap:round"/>` + T(bx + 12, m.ny + m.len + 14, 'catheter', { c: 'f71-s f71-b', st: `fill:${cv('crit')}` });
       // ölçek
       s += `<rect x="${sx0}" y="${sy - 5}" width="${f(X(500) - sx0)}" height="10" style="fill:${cv('chip')}"/><rect x="${f(X(500))}" y="${sy - 5}" width="${f(X(600) - X(500))}" height="10" style="fill:${cv('warn-soft')};stroke:${cv('warn')};stroke-width:1.4"/><rect x="${f(X(600))}" y="${sy - 5}" width="${f(sx1 - X(600))}" height="10" style="fill:${cv('crit-soft')};stroke:${cv('crit')};stroke-width:1.4"/>`;
       s += `<line x1="${f(X(500))}" x2="${f(X(500))}" y1="${sy - 5}" y2="${n ? 92 : 70}" style="stroke:${cv('warn')};stroke-width:2.4"/><line x1="${f(X(600))}" x2="${f(X(600))}" y1="${sy - 5}" y2="${n ? 92 : 70}" style="stroke:${cv('crit')};stroke-width:2.4"/>`;

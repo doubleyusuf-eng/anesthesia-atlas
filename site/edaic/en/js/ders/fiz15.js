@@ -265,7 +265,7 @@
       if (!B) return;
       const dik = poz === 'dik';
       B.b1.style.opacity = dik ? 1 : 0; B.b1h.style.opacity = dik ? 0 : 1;
-      B.b1t.textContent = dik ? '22 mmHg' : 'yok';
+      B.b1t.textContent = dik ? '22 mmHg' : 'None';
       B.b1t.classList.toggle('sonuk', !dik);
       const e = dik && egz;
       B.b2x.style.opacity = e ? 1 : 0; B.b2o.style.opacity = e ? 1 : 0;
@@ -605,7 +605,7 @@
   VIZ.f15_o2 = (el) => {
     const cap = capOf(el), id = uid();
     const DUR = [0, 0.05, 0.1, 0.3, 0.6, 0.8, 3.3, Infinity];
-    const DAD = [['0', 'shunt'], ['0,05', ''], ['0,1', ''], ['0,3', ''], ['0,6', 'taban'], ['0,8', 'ortalama'], ['3,3', 'apeks'], ['∞', 'dead space']];
+    const DAD = [['0', 'shunt'], ['0,05', ''], ['0,1', ''], ['0,3', ''], ['0,6', 'base'], ['0,8', 'mean'], ['3,3', 'apex'], ['∞', 'dead space']];
     const CAPS = [
       '<b>Shunt (V̇/Q̇ = 0).</b> Region B is perfused but not ventilated at all; blood leaves the region as mixed venous blood. Extra O₂ cannot reach this blood. PaO₂ rises only slightly: blood from the rest of the lung is already almost fully saturated, and only a small amount of dissolved O₂ can be added to it. [[K1 s. 65]]',
       '<b>Very low V̇/Q̇.</b> Ventilation is so low that only a high FiO₂ can raise PAO₂ in this region. As V̇/Q̇ approaches zero, the mismatch behaves like a shunt. [[K1 s. 65]]',
@@ -739,10 +739,10 @@
           const renk = satRenk(s);
           e.stop.style.stopColor = renk; e.cikis.style.stroke = renk;
           e.alv.classList.toggle('kapali', k === 'B' && vq === 0);
-          if (k === 'B' && vq === 0) { e.t1.textContent = 'ventilasyon'; e.t2.textContent = 'yok'; }
+          if (k === 'B' && vq === 0) { e.t1.textContent = 'ventilation'; e.t2.textContent = 'None'; }
           else if (k === 'B' && inf) { e.t1.textContent = dar ? 'PAO₂=PIO₂' : 'PAO₂ = PIO₂'; e.t2.textContent = fmt(b.p, 1) + ' kPa'; }
           else { e.t1.textContent = 'PAO₂'; e.t2.textContent = fmt(b.p, 1) + ' kPa'; }
-          e.so2.textContent = q === 0 ? 'kan yok' : 'SO₂ %' + fmt(s * 100, 1);
+          e.so2.textContent = q === 0 ? 'no blood' : 'SO₂ %' + fmt(s * 100, 1);
           if (e.bvq) e.bvq.textContent = 'V̇/Q̇ ' + (inf ? '∞' : DAD[di][0]);
         });
         E.kutu.style.stroke = satRenk(sA);
@@ -752,7 +752,7 @@
       }
       // tablo
       const t = (k, v) => { $(`[data-t="${k}"]`).textContent = v; };
-      if (inf) { t('bp', 'PAO₂ ' + fmt(R.B.p, 1)); t('bs', 'kan yok'); t('bc', 'kan yok'); }
+      if (inf) { t('bp', 'PAO₂ ' + fmt(R.B.p, 1)); t('bs', 'no blood'); t('bc', 'no blood'); }
       else { t('bp', fmt(R.B.p, 1)); t('bs', fmt(SAT(R.B.p) * 100, 1)); t('bc', fmt(R.B.c, 2)); }
       t('np', fmt(R.N.p, 1)); t('ns', fmt(SAT(R.N.p) * 100, 1)); t('nc', fmt(R.N.c, 2));
       t('ap', fmt(R.pa, 1)); t('as', fmt(SAT(R.pa) * 100, 1)); t('ac', fmt(R.a, 2));
@@ -805,10 +805,10 @@
     const ADIM = [
       { ad: 'Baseline', g: [['=', 'normal', 'ok'], ['=', 'normal', 'ok'], ['=', 'normal', 'ok']], cap: '<b>Baseline.</b> In the three lung regions, ventilation and perfusion are matched; PaO₂, PaCO₂ and V̇E are normal. In the next step, an embolus will block a branch of the pulmonary artery. [[K1 s. 70]]' },
       { ad: 'Embolus', g: [['=', 'normal', 'ok'], ['=', 'normal', 'ok'], ['=', 'normal', 'ok']], cap: '<b>Embolus.</b> A clot (or gas, fat, amniotic fluid) blocks a branch of the pulmonary artery. In region B, distal to the obstruction, ventilation continues but perfusion stops: V̇/Q̇ rises greatly and alveolar dead space increases; in these alveoli PAO₂ rises and PACO₂ falls. [[K1 s. 70]]' },
-      { ad: 'Expected picture', g: [['=', 'normal', 'ok', 'beklenen'], ['=', 'normal', 'ok'], ['↑', 'increased', 'warn', 'beklenen']], cap: '<b>Expected picture.</b> Blood leaving regions A and C is still fully oxygenated. Because dead space has increased, V̇E should rise while PaO₂ should stay normal. Yet patients with PE are clinically hypoxaemic. [[K1 s. 70]]' },
+      { ad: 'Expected picture', g: [['=', 'normal', 'ok', 'expected'], ['=', 'normal', 'ok'], ['↑', 'increased', 'warn', 'expected']], cap: '<b>Expected picture.</b> Blood leaving regions A and C is still fully oxygenated. Because dead space has increased, V̇E should rise while PaO₂ should stay normal. Yet patients with PE are clinically hypoxaemic. [[K1 s. 70]]' },
       { ad: 'J receptors', g: [['=', 'normal', 'ok'], ['↓', 'decreased', 'warn'], ['↑', 'increased', 'warn']], cap: '<b>J receptors.</b> J receptors in the alveolar wall are stimulated by the embolus: a sensation of breathlessness arises and V̇E increases. This explains the low PaCO₂ in patients with PE. [[K1 s. 70]]' },
       { ad: 'Mediators', g: [['=', 'normal', 'ok'], ['↓', 'decreased', 'warn'], ['↑', 'increased', 'warn']], cap: '<b>Inflammatory mediators.</b> The embolus triggers local mediator release. These mediators cause bronchoconstriction in the small airways, alveolar–capillary barrier damage with pulmonary oedema, and reduced surfactant production with atelectasis. The ventilation of region C, which remains perfused, falls. [[K1 s. 70]]' },
-      { ad: 'Result: hypoxaemia', g: [['↓', 'hipoksemi', 'crit'], ['↓', 'decreased', 'warn'], ['↑', 'increased', 'warn']], cap: '<b>Result: hypoxaemia.</b> Each of the three effects of the mediators creates low-V̇/Q̇ regions. Blood that is not fully oxygenated from these regions mixes into arterial blood and PaO₂ falls; PaCO₂ stays low because of the increased V̇E. [[K1 s. 70]]' },
+      { ad: 'Result: hypoxaemia', g: [['↓', 'hypoxaemia', 'crit'], ['↓', 'decreased', 'warn'], ['↑', 'increased', 'warn']], cap: '<b>Result: hypoxaemia.</b> Each of the three effects of the mediators creates low-V̇/Q̇ regions. Blood that is not fully oxygenated from these regions mixes into arterial blood and PaO₂ falls; PaCO₂ stays low because of the increased V̇E. [[K1 s. 70]]' },
       { ad: 'Additional mechanisms', atlas: true, g: [['↓↓', 'hypoxaemia worsens', 'crit'], ['↓', 'decreased', 'warn'], ['↑', 'increased', 'warn']], cap: '<b>Atlas note · additional mechanisms.</b> Blood diverted from the blocked branch is directed to regions A and C and lowers their V̇/Q̇. In massive PE, cardiac output falls, mixed venous PO₂ decreases and the effect of the low-V̇/Q̇ regions grows. If right atrial pressure rises, a right-to-left shunt through a patent foramen ovale may be added. The book does not mention these mechanisms.' },
     ];
     const ROZ = (s) => [
@@ -826,7 +826,7 @@
         <div class="f15-pe-gov">
           <div class="f15-pe-sol"><div class="f15-pe-roz" aria-hidden="true"><span></span>${[0, 1, 2].map((i) => `<span class="tag" data-roz="${i}"></span>`).join('')}</div>
             <svg class="f15-svg f15-pe-svg" viewBox="0 0 400 350" role="img" aria-label="Three lung regions (A, B, C): bronchioles and alveoli from above, pulmonary artery branches and capillaries from below; the embolus blocks branch B"></svg></div>
-          <div class="f15-pe-gos">${GAD.map((a, i) => `<div class="f15-pe-g" data-g="${i}"><span class="f15-pe-gad">${a}</span><span class="f15-pe-gs"></span><span class="f15-pe-gk"></span><span class="f15-pe-gb">beklenen</span></div>`).join('')}
+          <div class="f15-pe-gos">${GAD.map((a, i) => `<div class="f15-pe-g" data-g="${i}"><span class="f15-pe-gad">${a}</span><span class="f15-pe-gs"></span><span class="f15-pe-gk"></span><span class="f15-pe-gb">expected</span></div>`).join('')}
             <p class="f15-pe-bk" hidden>Region B: PAO₂ ↑ · PACO₂ ↓</p></div>
         </div></div>`;
     const $ = (q) => el.querySelector(q);
@@ -871,7 +871,7 @@
     const gC = mk('g', { class: 'f15-pe-c4' }, svg);
     mk('circle', { cx: CX[2] - 34, cy: Y.alv + 6, r: 16, class: 'f15-pe-odem' }, gC);
     txt(gC, CX[2] - 22, Y.lbl, 'oedema', 'f15-sm f15-pe-ct', { 'text-anchor': 'end' });
-    txt(gC, 398, Y.lbl, 'atelektazi', 'f15-sm f15-pe-ct', { 'text-anchor': 'end' });
+    txt(gC, 398, Y.lbl, 'atelectasis', 'f15-sm f15-pe-ct', { 'text-anchor': 'end' });
     // mediyatörler
     const medYol = (t) => { const a = [172, 192], c = [262, 118], b = [CX[2] - 4, Y.alv + 18], u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; };
     const med = Array.from({ length: 7 }, (_, j) => ({ ph: j / 7, c: mk('circle', { r: 3, class: 'f15-pe-med' }, svg) }));
@@ -1105,7 +1105,7 @@
           mk('path', { d: okBasi(x - hw - 4, 220, 's', 4, 7), class: 'f15-es-dok' }, r.dar);
           mk('path', { d: okBasi(x - hw + 4, 220, 'l', 4, 7), class: 'f15-es-dok' }, r.dar);
           const [nx, ny, na] = dar ? [W - 4, 288, 'end'] : [x - hw + 16, 206, 'start'];
-          r.not = [txt(svg, nx, ny, 'vazokonstriksiyon', 'f15-sm f15-es-vk', { 'text-anchor': na }), txt(svg, nx, ny + 16, 'PAO₂ low', 'f15-sm f15-es-pn', { 'text-anchor': na }), txt(svg, nx, ny + 32, 'arteriole constricts', 'f15-sm f15-es-vk', { 'text-anchor': na })];
+          r.not = [txt(svg, nx, ny, 'vasoconstriction', 'f15-sm f15-es-vk', { 'text-anchor': na }), txt(svg, nx, ny + 16, 'PAO₂ low', 'f15-sm f15-es-pn', { 'text-anchor': na }), txt(svg, nx, ny + 32, 'arteriole constricts', 'f15-sm f15-es-vk', { 'text-anchor': na })];
         } else {
           r.not = [txt(svg, x, 200, 'recruitment +', 'f15-sm f15-es-ac', { 'text-anchor': 'middle' }), txt(svg, x, 216, 'distension', 'f15-sm f15-es-ac', { 'text-anchor': 'middle' })];
         }
@@ -1216,11 +1216,11 @@
     const KISA = {
       ua: [['upper airway narrows'], [230, 33], 'start'],
       yab: [['Foreign body', 'in the bronchus'], [110, 170], 'end'],
-      pno: [['fluid-filled', 'alveoller'], [318, 252], 'start'],
+      pno: [['fluid-filled', 'alveoli'], [318, 252], 'start'],
       ptx: [['in the pleural space', 'hava'], [398, 40], 'end', [352, 64, 318, 146]],
-      atl: [['kollabe', 'alveoller'], [24, 284], 'start', [86, 278, 128, 238]],
+      atl: [['collapsed', 'alveoli'], [24, 284], 'start', [86, 278, 128, 238]],
       ards: [['ARDS'], [332, 98], 'start'],
-      amf: [['amfizem'], [272, 70], 'start'],
+      amf: [['emphysema'], [272, 70], 'start'],
       tav: [['not ventilated,', 'perfusion continues'], [398, 40], 'end', [318, 64, 222, 110]],
       yas: [['small airways', 'close'], [24, 284], 'start'],
       pe: [['pulmonary artery', 'branch embolus'], [24, 50], 'start', [104, 70, 155, 151]],
@@ -1311,10 +1311,10 @@
       const et = (p, x, y, t, a, ok) => `<g class="f15-ne-etg" data-p="${p}">${ok ? `<line class="f15-ne-ok" x1="${ok[0]}" y1="${ok[1]}" x2="${ok[2]}" y2="${ok[3]}"/>` : ''}<text class="f15-ne-et f15-hale" x="${x}" y="${y}" text-anchor="${a}">${t}</text></g>`;
       s += et('ua', 174, 33, 'upper airway', 'end');
       s += et('br', 176, 66, 'bronchus', 'end', [178, 69, 189, 111]);
-      s += et('alv', 324, 136, 'alveoller', 'start', [321, 132, 299, 132]);
-      s += et('pl', 324, 196, 'plevra', 'start', [321, 192, 314, 190]);
+      s += et('alv', 324, 136, 'alveoli', 'start', [321, 132, 299, 132]);
+      s += et('pl', 324, 196, 'pleura', 'start', [321, 192, 314, 190]);
       s += et('kalp', 200, 298, 'right ventricle', 'middle', [186, 287, 186, 273]);
-      s += et('per', 246, 285, 'perikard', 'start', [244, 280, 233, 274]);
+      s += et('per', 246, 285, 'pericardium', 'start', [244, 280, 233, 274]);
       /* vurgu halkaları */
       const hl = (k, inner) => `<g class="f15-ne-hl" data-r="${k}">${inner}</g>`;
       const ci = (p, r) => `<circle cx="${p[0]}" cy="${p[1]}" r="${r}"/>`;
@@ -1420,7 +1420,7 @@
       v: ['V̇ ↓ · Q̇ normal', 'V̇/Q̇ ↓', 'not fully oxygenated', 'color-mix(in srgb, var(--crit) 40%, var(--c-basic))'],
       q: ['V̇ normal · Q̇ ↓', 'V̇/Q̇ ↑', 'oxygenated', 'var(--crit)'],
       s: ['V̇ absent · Q̇ normal', 'V̇/Q̇ = 0', 'not oxygenated', 'var(--c-basic)'],
-      o: ['V̇ normal · Q̇ absent', 'V̇/Q̇ → ∞', 'kan yok', 'var(--crit)'],
+      o: ['V̇ normal · Q̇ absent', 'V̇/Q̇ → ∞', 'no blood', 'var(--crit)'],
     };
     function pil(k) {
       const g = el.querySelector('.f15-ne-pil'); if (!g) return;

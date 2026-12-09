@@ -476,7 +476,7 @@
         const H3 = ['azami', 'normal', 'sifir'];
         graf = `${eksen([-4, 0, 4, 8, 12], [0, 5, 10, 15, 20, 25], 'Right atrial pressure (mmHg)', 'Cardiac output (L/min)')}
           <rect class="fek37-band" x="${sx(4)}" width="${G.X1 - sx(4)}" y="${sy(15)}" height="${sy(10) - sy(15)}"/>
-          <text class="fek37-tm fek37-tc" x="${sx(4) + 6}" y="${sy(15) + 13}">plato 10–15 L/dk</text>
+          <text class="fek37-tm fek37-tc" x="${sx(4) + 6}" y="${sy(15) + 13}">plateau 10–15 L/min</text>
           ${H3.map((h) => `<path class="fek37-kd" data-h="${h}" d="${egriYol((x) => kd(x, KALP[h]), -4, 12)}"/>`).join('')}
           ${dar ? '' : `<text class="fek37-tm fek37-tc" data-hl="azami" x="${G.X1}" y="${sy(25) + 16}" text-anchor="end">Maximal sympathetic tone · plateau 20–30 L/min</text>
           <text class="fek37-tm fek37-tc" data-hl="normal" x="${G.X1}" y="${sy(13) - 7}" text-anchor="end">Normal</text>

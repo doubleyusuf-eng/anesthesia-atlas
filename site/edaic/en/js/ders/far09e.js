@@ -69,7 +69,7 @@
     const ring = group('translate(172 106)',path(S,'M-26 -5 L-17 -20 L-4 -16 L9 -22 L23 -14 L21 0 L29 12 L14 23 L2 18 L-11 23 L-24 15 Z','paper',color) + label(S,0,5,active?'Co(I)':'Co(II)',color));
     const route = [ [17,77],[77,77],[136,65],[180,66],[223,70],[286,74],[335,74] ];
     return enzyme+ring+label(S,180,172,'Methionine synthetase')+
-      label(S,78,29,['Homocysteine','+ metil-THF'])+label(S,287,29,['Methionine','+ THF'])+
+      label(S,78,29,['Homocysteine','+ methyl-THF'])+label(S,287,29,['Methionine','+ THF'])+
       S.ok(route,{renk:color,kesik:!active})+
       S.akis(active?route:route.slice(0,3),t,{renk:color,n:active?4:2,r:3})+
       (!active?path(S,'M174 53 V77','none','clin',5):'')+
@@ -145,7 +145,7 @@
       medium='Glass surface'; product=['HF','Hydrofluoric acid'];
     } else if(state==='karaciger') {
       source=group('translate(0 43)',liver(S));
-      medium='Liver · CYP2E1'; product=['Hexafluoroisopropanol','+ inorganik F⁻'];
+      medium='Liver · CYP2E1'; product=['Hexafluoroisopropanol','+ inorganic F⁻'];
     } else {
       source=path(S,'M30 48 H118 V151 L109 166 H39 L30 151 Z','paper','basic',3)+
         path(S,'M25 49 V38 H50 V24 H63 V38 H94 V24 H107 V38 H124 V49 Z','basic-soft','basic')+
@@ -175,7 +175,7 @@
       svg+=S.ok(route.slice(0,3),{renk:'clin'})+
         S.akis(route.slice(0,3),t,{renk:'clin',n:3,r:3})+
         path(S,'M190 88 Q218 73 233 64 M190 88 Q213 102 231 119','none','clin')+
-        label(S,272,65,'F⁻','clin')+label(S,285,121,['Reduced','metabolitler'],'clin')+
+        label(S,272,65,'F⁻','clin')+label(S,285,121,['Reduced','metabolites'],'clin')+
         label(S,180,34,'Reductive metabolism');
     }
     return svg;

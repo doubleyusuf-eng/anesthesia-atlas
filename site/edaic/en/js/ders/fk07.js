@@ -49,7 +49,7 @@
       s+=dizi(5,i=>{const u=(t*.37+i/5)%1;return S.daire(147+Math.sin(u*8)*3,161-u*52,2+u*3,{dolgu:'paper',renk:'warn'});});
       s+=akis(S,[ [155,105],[149,82],[156,59],[151,29],[160,17] ],t,{n:4,renk:'warn'});
       if(ciy) s+=damla(S,213,132,6);
-      return s+S.t(24,19,'Hava')+S.t(67,138,'Ether',{a:'middle'})+yol(S,'M88 134h39','none','warn',1)+
+      return s+S.t(24,19,'Air')+S.t(67,138,'Ether',{a:'middle'})+yol(S,'M88 134h39','none','warn',1)+
         S.t(226,ciy?136:111,ciy?'First water droplet':'Silver surface')+S.t(180,226,'Regnault hygrometer',etiket);
     }
   });
@@ -100,7 +100,7 @@
         s+=akis(S,[ [18,y-4],[85,y-4],[119,y-4],[142,y+(y===108?-17:17)] ],t,{ters:!eksp,n:5,r:3.6});
       }
       s+=dizi(4,i=>damla(S,140+i*15,88+(i%2)*44,2.8+1.6*(eksp?1:-1)*Math.sin(t*2)));
-      return s+S.t(20,84,'Hasta')+S.t(340,84,'Circuit',{a:'end'})+
+      return s+S.t(20,84,'Patient')+S.t(340,84,'Circuit',{a:'end'})+
         S.ok(eksp?[ [85,34],[273,34] ]:[ [273,34],[85,34] ],{renk:'basic'})+
         S.t(132,195,'Hygroscopic element',etiket)+S.t(243,195,'Filter',{a:'middle'});
     }

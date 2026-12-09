@@ -124,7 +124,7 @@
     };
     const metin = () => {
       if (!duz) return '<b>Irregular rhythm.</b> Because successive R–R intervals differ, the 300 / large squares shortcut does not give a single rate; it is valid only for a regular rhythm. [[K1 s. 262]]';
-      const ek = n === 1.5 ? ' Short R–R interval, fast heart rate: 200 beats/min.' : n === 3 ? ' 100 vuru/dk.' : n === 6 ? ' 50 vuru/dk.' : '';
+      const ek = n === 1.5 ? ' Short R–R interval, fast heart rate: 200 beats/min.' : n === 3 ? ' 100 beats/min.' : n === 6 ? ' 50 beats/min.' : '';
       return `<b>${fx(n)} large squares.</b> R–R = ${fx(n)} × 0.2 s = ${fx(rr())} s; rate 300 / ${fx(n)} = ${hr(n)} beats/min.${ek} Change the R–R interval with the slider. [[K1 s. 262]]`;
     };
     const upd = () => {
@@ -260,7 +260,7 @@
       s += `<text x="${lx.toFixed(1)}" y="${by + 18}" class="f58-tx ${boz === 'n' ? 'f58-ac' : 'f58-cr'} f58-b" text-anchor="middle" style="font-size:12.5px">${lab}</text>`;
       el.querySelector('[data-o=sv]').innerHTML = s;
       /* bilgi kutusu */
-      const bu = boz === 'n' ? (part === 'ST' ? 'izoelektrik (' + msL(r[1] - r[0]) + ')' : part === 'T' ? msL(r[1] - r[0]) + ' (QRS 90 ms)' : msL(r[1] - r[0])) : lab;
+      const bu = boz === 'n' ? (part === 'ST' ? 'isoelectric (' + msL(r[1] - r[0]) + ')' : part === 'T' ? msL(r[1] - r[0]) + ' (QRS 90 ms)' : msL(r[1] - r[0])) : lab;
       el.querySelector('[data-o=kv]').innerHTML = `<dt>Shows</dt><dd>${DG[part][0]}</dd><dt>Normal</dt><dd>${DG[part][1]}</dd><dt>In this tracing</dt><dd>${bu}</dd>`;
       cap(DCAP[part + '.' + boz]);
     };
@@ -315,7 +315,7 @@
       s += T(sx, fy + 34, 'QTc = QT / √(R–R)', 'f58-tx f58-b', '', ' style="font-size:17px"');
       s += T(sx, fy + 62, `= ${ff(qt)} / √${ff(rr)} = <tspan class="f58-ac f58-b" style="font-size:20px">${ff(qtc)} s</tspan>`, 'f58-tx', '', ' style="font-size:16px"');
       const uzun = qtc >= 0.44;
-      s += T(sx, fy + 90, uzun ? 'uzun (≥ 0,44 s)' : 'normal (&lt; 0,44 s)', (uzun ? 'f58-cr' : 'f58-ok') + ' f58-b');
+      s += T(sx, fy + 90, uzun ? 'long (≥ 0.44 s)' : 'normal (&lt; 0,44 s)', (uzun ? 'f58-cr' : 'f58-ok') + ' f58-b');
       /* grafik */
       const c0 = dar ? 50 : 372, c1 = dar ? 258 : 560, y0 = dar ? 300 : 196, y1 = dar ? 424 : 288;
       const yv = (v) => y1 - (v - 0.2) / 0.45 * (y1 - y0), xh = (h) => c0 + (h - 40) / 110 * (c1 - c0);
@@ -331,7 +331,7 @@
       for (let i = 1; i < 3; i++) if (L[i][0] - L[i - 1][0] < 13) L[i][0] = L[i - 1][0] + 13;
       L.forEach((l) => { s += T(c1 + 6, l[0] + 4, l[1], l[2] + ' f58-s', 'start'); });
       el.querySelector('[data-o=sv]').innerHTML = s;
-      el.querySelector('[data-o=hr]').textContent = hr + ' vuru/dk';
+      el.querySelector('[data-o=hr]').textContent = hr + ' beats/min';
       let c;
       if (uz) c = `<b>Long QT.</b> QTc ${ff(qtc)} s is above the 0.44 s limit; a prolonged QTc is associated with a predisposition to ventricular tachyarrhythmias. [[K1 s. 263]]`;
       else if (hr === 60) c = '<b>60 beats/min.</b> R–R = 1 s, QT = 0.40 s → QTc = 0.40 / √1 = 0.40 s: normal (&lt; 0.44 s). Adjust the heart rate and QT interval. [[K1 s. 262–263]]';
@@ -435,14 +435,14 @@
         if (s >= 2) { for (const dx of [-24, 0, 24]) o += `<path class="f58-ak f58-akf" marker-end="url(#f58-ka)" d="M${fr + dx} 146V158"/>`; }
       }
       /* elektrot, deri */
-      o += `<path class="f58-sk" d="M${g.c0} 160H${g.W - 4}"/>` + T(g.c0, 176, 'deri', 'f58-mu f58-s');
+      o += `<path class="f58-sk" d="M${g.c0} 160H${g.W - 4}"/>` + T(g.c0, 176, 'skin', 'f58-mu f58-s');
       o += `<path class="f58-sk f58-skn" d="M${g.ex} 98V160"/><circle cx="${g.ex}" cy="90" r="8" class="f58-el"/>` + T(g.ex - 3, 94, '+', 'f58-ok f58-b', 'middle', ' style="font-size:12px"');
-      o += T(g.W - 4, 176, kip === 'dar' ? 'elektrot' : 'Exploring electrode', 'f58-tx f58-s', 'end');
+      o += T(g.W - 4, 176, kip === 'dar' ? 'electrode' : 'Exploring electrode', 'f58-tx f58-s', 'end');
       if (s === 2 && aktif) o += `<path class="f58-ak f58-akf" marker-end="url(#f58-ka)" d="M${fr + 30} 150C${fr + 90} 176 ${g.ex - 40} 168 ${g.ex} 104" style="stroke-dasharray:4 4"/>`;
       /* alt panel */
       const lw = g.c1 - g.c0, zy = g.z;
       o += `<rect x="${g.c0}" y="${g.ly0}" width="${lw}" height="${g.ly1 - g.ly0}" class="f58-fr"/><line class="f58-iz" x1="${g.c0}" x2="${g.c1}" y1="${zy}" y2="${zy}"/>`;
-      o += T(g.c0 + 4, g.ly0 + 14, 'elektrot izi: voltaj', 'f58-mu f58-s') + T(g.c1 - 2, g.ly1 - 6, 'zaman →', 'f58-mu f58-s', 'end');
+      o += T(g.c0 + 4, g.ly0 + 14, 'electrode trace: voltage', 'f58-mu f58-s') + T(g.c1 - 2, g.ly1 - 6, 'time →', 'f58-mu f58-s', 'end');
       const tr = (u1) => { let d = ''; for (let u = 0; u <= u1 + 1e-9; u += 0.01) d += (d ? 'L' : 'M') + (g.c0 + lw * u).toFixed(1) + ' ' + (zy - g.A * fd(u)).toFixed(1); return d; };
       if (s === 2) o += `<path class="f58-tr f58-tra" d="${tr(rm ? 1 : dFront)}"/>`;
       if (s === 3) o += `<path class="f58-tr f58-trm" d="${tr(1)}"/>` + T((g.c0 + g.c1) / 2, g.ly0 + 34, 'This section follows the depolarisation wave', 'f58-mu f58-s f58-b', 'middle');
@@ -485,7 +485,7 @@
     const E = { SagK: [60, 70, 'RA'], SolK: [280, 70, 'SolK'], SolB: [230, 300, 'SolB'] };
     const PAIR = { DI: ['SagK', 'SolK'], DII: ['SagK', 'SolB'], DIII: ['SolK', 'SolB'] };
     const AVH = { aVR: ['SagK', 'SolK', 'SolB'], aVL: ['SolK', 'SagK', 'SolB'], aVF: ['SolB', 'SagK', 'SolK'] };
-    const ELAD = { SagK: 'right arm', SolK: 'sol kol', SolB: 'left leg' };
+    const ELAD = { SagK: 'right arm', SolK: 'left arm', SolB: 'left leg' };
     const CAPS = {
       DI: '<b>Lead I.</b> The difference between the right arm and left arm electrodes; direction 0°. Touch a lead. [[K1 s. 263, 265]]',
       DII: '<b>Lead II.</b> The difference between the right arm and left leg electrodes; direction +60°. The normal ECG in the book was recorded in this lead. [[K1 s. 262–263, 265]]',
@@ -518,7 +518,7 @@
         const ex = ci[0] + dx * 98, ey = ci[1] + dy * 98, an = dx > 0.3 ? 'start' : dx < -0.3 ? 'end' : 'middle';
         L += `<text x="${(ex + (an === 'start' ? 4 : an === 'end' ? -4 : 0)).toFixed(1)}" y="${(ey + (an === 'middle' ? 12 : 4)).toFixed(1)}" class="f58-tx f58-s ${on ? 'f58-ac f58-b' : 'f58-mu'}" text-anchor="${an}" data-d="${k}" style="cursor:pointer">${k} ${aci(ANG[k])}</text>`;
       });
-      L += `<circle cx="${ci[0]}" cy="${ci[1]}" r="22" class="f58-hrt"/>` + T(ci[0], ci[1] + 4, 'kalp', 'f58-mu f58-s', 'middle');
+      L += `<circle cx="${ci[0]}" cy="${ci[1]}" r="22" class="f58-hrt"/>` + T(ci[0], ci[1] + 4, 'heart', 'f58-mu f58-s', 'middle');
       const mid = (a, b) => [(E[a][0] + E[b][0]) / 2, (E[a][1] + E[b][1]) / 2];
       let hi = '', rings = '';
       if (PAIR[sel]) {
@@ -542,9 +542,9 @@
       /* sağ: kesit */
       let R = T(485, 16, 'Cross-section (transverse, viewed from above)', 'f58-b', 'middle');
       R += `<ellipse cx="${VC[0]}" cy="${VC[1]}" rx="${VC[2]}" ry="${VC[3]}" class="f58-bd"/><circle cx="${VC[0]}" cy="${VC[1] + 70}" r="9" class="f58-bd"/><ellipse cx="${VC[0] + 18}" cy="${VC[1] - 5}" rx="46" ry="34" transform="rotate(25 ${VC[0] + 18} ${VC[1] - 5})" class="f58-hrt"/>`;
-      R += T(VC[0], VC[1] - VC[3] + 30, 'anterior', 'f58-mu f58-s', 'middle') + T(VC[0], VC[1] + VC[3] - 18, 'arka', 'f58-mu f58-s', 'middle');
+      R += T(VC[0], VC[1] - VC[3] + 30, 'anterior', 'f58-mu f58-s', 'middle') + T(VC[0], VC[1] + VC[3] - 18, 'posterior', 'f58-mu f58-s', 'middle');
       const hc = [VC[0] + 18, VC[1] - 5];
-      R += `<rect x="${hc[0] - 4}" y="${hc[1] - 4}" width="8" height="8" class="f58-sq"/>` + T(hc[0] + 8, hc[1] + 22, 'ortalama', 'f58-mu f58-s');
+      R += `<rect x="${hc[0] - 4}" y="${hc[1] - 4}" width="8" height="8" class="f58-sq"/>` + T(hc[0] + 8, hc[1] + 22, 'mean', 'f58-mu f58-s');
       for (let i = 0; i < 6; i++) {
         const [x, y] = vpos(i), on = sel === 'V' + (i + 1);
         if (on) R += `<line class="f58-av" x1="${hc[0]}" y1="${hc[1]}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" marker-end="url(#f58-dm)" style="stroke-dasharray:none"/>`;
@@ -644,7 +644,7 @@
     const D = [['DI', 0], ['DII', 60], ['DIII', 120], ['aVF', 90], ['aVL', -30], ['aVR', -150]];
     const EX = [['n', 'Normal +45°', 45], ['s', '−30° (limit)', -30], ['l', 'Left axis −60°', -60], ['r', 'Right axis +120°', 120]];
     const norm = (t) => { let v = ((t + 180) % 360 + 360) % 360 - 180; return v === -180 ? 180 : v; };
-    const sinif = (t) => (t >= -30 && t <= 90 ? 'normal aks' : t < -30 && t >= -90 ? 'left axis deviation' : t > 90 ? 'right axis deviation' : 'extreme axis deviation (−90° … ±180°)');
+    const sinif = (t) => (t >= -30 && t <= 90 ? 'normal axis' : t < -30 && t >= -90 ? 'left axis deviation' : t > 90 ? 'right axis deviation' : 'extreme axis deviation (−90° … ±180°)');
     const G = () => kip === 'dar'
       ? { W: 360, H: 600, cx: 180, cy: 150, r: 100, bw: 168, bh: 70, bx: [10, 182], by: [292, 368, 444], ty: 566, A: 28 }
       : { W: 640, H: 340, cx: 170, cy: 160, r: 110, bw: 142, bh: 84, bx: [340, 490], by: [10, 100, 190], ty: 312, A: 34 };
@@ -689,8 +689,8 @@
         if (!ar) {
           const x0 = x + g.bw - 76;
           o += `<path class="f58-tr ${iso ? 'f58-tra' : ''}" d="M${x0} ${zy}H${x0 + 12}L${x0 + 26} ${(zy - R).toFixed(1)}L${x0 + 40} ${(zy + Sd).toFixed(1)}L${x0 + 50} ${zy}H${x0 + 68}"/>`;
-          if (iso) o += T(x + 8, y + g.bh - 8, 'izoelektrik', 'f58-ac f58-s f58-b');
-          else o += T(x + 8, y + g.bh - 8, q.c > 0.17 ? 'pozitif' : 'negatif', 'f58-mu f58-s');
+          if (iso) o += T(x + 8, y + g.bh - 8, 'isoelectric', 'f58-ac f58-s f58-b');
+          else o += T(x + 8, y + g.bh - 8, q.c > 0.17 ? 'positive' : 'negative', 'f58-mu f58-s');
         }
         o += '</g>';
       });

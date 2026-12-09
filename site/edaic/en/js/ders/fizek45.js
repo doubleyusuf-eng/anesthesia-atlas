@@ -140,7 +140,7 @@
         ${tx(tcx, ty0 + 22, 'Thalamic nuclei', 'fek45-t fek45-c-b', 'middle')}${tx(tcx, ty0 + 38, 'pacemaker', 'fek45-tm', 'middle')}
         <circle class="fek45-nabiz" cx="${tcx}" cy="${ty0 + th - 18}" r="6"/>
         <g class="fek45-rfg"><rect class="fek45-rf" x="${rx0}" y="${ry0}" width="${rw}" height="${rh}" rx="12"/>
-          ${tx(rx0 + rw / 2, ry0 + (dar ? 30 : 34), 'Reticular', 'fek45-t fek45-c-w', 'middle')}${tx(rx0 + rw / 2, ry0 + (dar ? 48 : 52), 'formasyon', 'fek45-t fek45-c-w', 'middle')}
+          ${tx(rx0 + rw / 2, ry0 + (dar ? 30 : 34), 'Reticular', 'fek45-t fek45-c-w', 'middle')}${tx(rx0 + rw / 2, ry0 + (dar ? 48 : 52), 'formation', 'fek45-t fek45-c-w', 'middle')}
           <path class="fek45-rfok" d="${l.ok}" marker-end="url(#${ok})"/>
           <g class="fek45-rflab">${tx(l.okLab[0], l.okLab[1], 'input → rhythm disrupted', 'fek45-tm fek45-c-w', dar ? 'middle' : 'start')}</g></g>
         ${hucre}
@@ -327,7 +327,7 @@
       const l = L(), X = (v) => l.ax + (v / 60) * l.aw, y = l.ay, hb = uid('tar');
       const et = dar
         ? [['uyanik', 19, '18–20', 'awake', -1], ['izo', 10, '10', 'izo.', 1], ['halo', 18, '18', 'halo.', 1]]
-        : [['uyanik', 19, '18–20 · awake', '', -1], ['izo', 10, '10 · izofluran', '', 1], ['halo', 18, '18 · halotan', '', 1]];
+        : [['uyanik', 19, '18–20 · awake', '', -1], ['izo', 10, '10 · isoflurane', '', 1], ['halo', 18, '18 · halothane', '', 1]];
       const etH = et.map(([k, v, a, b, yon]) => {
         const anc = dar ? 'middle' : k === 'izo' ? 'end' : k === 'halo' ? 'start' : 'middle';
         const xx = dar ? X(v) : X(v) + (k === 'izo' ? 4 : k === 'halo' ? -4 : 0);
@@ -368,7 +368,7 @@
       el.querySelector('[data-o=cbfv]').textContent = `${cbf} mL/100 g/dk`;
       rng.setAttribute('aria-valuetext', `${cbf} mL/100 g/dk`);
       el.querySelector('[data-o=cbf]').textContent = `${cbf} mL/100 g/dk`;
-      el.querySelector('[data-o=es]').textContent = `${an === 'uyanik' ? '18–20 (modelde 19)' : es} mL/100 g/dk`;
+      el.querySelector('[data-o=es]').textContent = `${an === 'uyanik' ? '18–20 (19 in the model)' : es} mL/100 g/dk`;
       el.querySelector('[data-o=du]').textContent = DU[e];
       el.querySelector('[data-o=sure]').textContent = e === 'ust' ? '0 dk' : `${fmt(Math.min(m, 9.9), 1)} dk`;
       el.querySelector('[data-o=bar]').style.width = (clamp(m / 3, 0, 1) * 100) + '%';
@@ -432,7 +432,7 @@
         tep: [['', 0.28, 0.045, -3], ['', 0.46, 0.06, 3]], olc: null,
         cap: 'Somatosensory evoked potential: a peripheral nerve is stimulated, the active electrode is over the parietal area and the reference at the vertex. In spinal surgery, a loss of amplitude or a prolonged latency suggests neurological injury. [[K2 s. 65]] [[K1 s. 196]]' },
     };
-    const KAYN = [['I', 'auditory nerve'], ['II', 'auditory nucleus'], ['III', 'pontine pathway'], ['IV–V', 'mezensefalon']];
+    const KAYN = [['I', 'auditory nerve'], ['II', 'auditory nucleus'], ['III', 'pontine pathway'], ['IV–V', 'mesencephalon']];
     /* gürültü: her kayıt 6 sinüsün toplamı (RMS 15 μV); ortalamalar gerçekten toplanarak hesaplanır */
     const kayit = (i) => {
       const r = rnd(7000 + i), b = [];
@@ -473,7 +473,7 @@
       if (yol === 'ssep') uyar = `<path class="fek45-kol" d="M128 236 C110 262 96 290 70 318 L58 330"/><path class="fek45-sinir" d="M60 326 C92 292 112 262 140 226 C160 190 176 120 190 70"/>
         <path class="fek45-simsek" d="M46 314 l10 8 -7 3 10 9"/>${tx(dar ? 74 : 70, dar ? 352 : 350, 'Peripheral nerve', 'fek45-ht', 'start')}`;
       const elek = `<circle class="fek45-akt" cx="${el1[0]}" cy="${el1[1]}" r="7"/><circle class="fek45-ref" cx="${er[0]}" cy="${er[1]}" r="7"/>
-        ${yol === 'vep' ? tx(el1[0], el1[1] + 26, 'aktif', 'fek45-ht fek45-c-cl fek45-halo', 'middle') : tx(el1[0] - 12, el1[1] - 6, 'aktif', 'fek45-ht fek45-c-cl fek45-halo', 'end')}
+        ${yol === 'vep' ? tx(el1[0], el1[1] + 26, 'active', 'fek45-ht fek45-c-cl fek45-halo', 'middle') : tx(el1[0] - 12, el1[1] - 6, 'active', 'fek45-ht fek45-c-cl fek45-halo', 'end')}
         ${tx(er[0] + (yol === 'baep' ? 12 : -12), er[1] + (yol === 'baep' ? 20 : -8), 'ref.', 'fek45-ht fek45-halo', yol === 'baep' ? 'start' : 'end')}`;
       const P1 = l.P1, P2 = l.P2, xs = xT(l, 0);
       kutu.innerHTML = `<svg class="fek45-svg${dar ? ' fek45-dar' : ''}" viewBox="${l.vb}" role="img" aria-label="Diagram of the head with the stimulus and electrodes; single recordings and the stimulus-locked average trace">
@@ -610,14 +610,14 @@
         <ellipse class="fek45-hipo" cx="192" cy="208" rx="20" ry="11"/><path class="fek45-lider" d="M186 219 L162 251"/>${tx(150, 264, 'Hypothalamus', 'fek45-tk', 'middle')}
         <g class="fek45-yapi" data-y="pre" tabindex="0" role="button" aria-label="${YAPI.pre[0]}">
           <circle class="fek45-pre" cx="163" cy="206" r="9"/>
-          ${dar ? lab(150, 210, 'Preoptic', 'end') : lab(150, 198, 'Forebrain sleep zone', 'end') + lab(150, 213, '(preoptik alan)', 'end')}</g>
+          ${dar ? lab(150, 210, 'Preoptic', 'end') : lab(150, 198, 'Forebrain sleep zone', 'end') + lab(150, 213, '(preoptic area)', 'end')}</g>
         <rect class="fek45-bsap2" x="234" y="214" width="34" height="32" rx="8"/>
         <ellipse class="fek45-bsap2" cx="258" cy="266" rx="27" ry="23"/>
         <rect class="fek45-bsap2" x="246" y="286" width="24" height="50" rx="10"/>
         ${tx(272, 226, 'Midbrain', 'fek45-tk')}${tx(228, 270, 'Pons', 'fek45-tk', 'end')}${tx(240, 322, 'Medulla', 'fek45-tk', 'end')}
         <g class="fek45-yapi" data-y="rf" tabindex="0" role="button" aria-label="${YAPI.rf[0]}">
           <rect x="236" y="246" width="46" height="88" fill="url(#${ag})" class="fek45-rfag" rx="8"/>
-          <path class="fek45-lider" d="M282 312 L300 316"/>${dar ? lab(303, 320, 'RF', 'start', 'fek45-c-w') : lab(303, 314, 'Reticular', 'start', 'fek45-c-w') + lab(303, 329, 'formasyon', 'start', 'fek45-c-w')}</g>
+          <path class="fek45-lider" d="M282 312 L300 316"/>${dar ? lab(303, 320, 'RF', 'start', 'fek45-c-w') : lab(303, 314, 'Reticular', 'start', 'fek45-c-w') + lab(303, 329, 'formation', 'start', 'fek45-c-w')}</g>
         <g class="fek45-yapi" data-y="lc" tabindex="0" role="button" aria-label="${YAPI.lc[0]}">
           <circle class="fek45-lc" cx="274" cy="252" r="5"/><path class="fek45-lider" d="M279 253 L300 254"/>${dar ? lab(303, 258, 'LC', 'start') : lab(303, 254, 'Locus', 'start') + lab(303, 268, 'coeruleus', 'start')}</g>
         <g class="fek45-yapi" data-y="rafe" tabindex="0" role="button" aria-label="${YAPI.rafe[0]}">

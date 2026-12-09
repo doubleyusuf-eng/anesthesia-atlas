@@ -219,7 +219,7 @@
         else T(g, 10, 128, 'Ozmolar açık = 0', 'f69-s');
         T(g, 10, 146, '2×' + st.na + ' + 2×' + fmt(st.k, 1) + ' + ' + st.glu + ' + ' + st.ure + ' = ' + fmt(calc, 0), 'f69-s f69-mono');
         const f = Math.round(calc * 10) / 10, sc = fmt(f, f % 1 ? 1 : 0);
-        if (st.ek !== 'yok') cap.set(`**Ozmolar açık ${ek}.** Ölçülen ozmolalite − hesaplanan ozmolarite; ${EK[st.ek][1].toLocaleLowerCase('tr')} formüle girmeyen ozmotik etkin parçacık ekler. Nedenler: alkol, hipertrigliseridemi, metanol, etilen glikol. [[K1 s. 319]]`);
+        if (st.ek !== 'yok') cap.set(`**Ozmolar açık ${ek}.** Ölçülen ozmolalite − hesaplanan ozmolarite; ${EK[st.ek][1].toLocaleLowerCase(document.documentElement.lang || 'tr')} formüle girmeyen ozmotik etkin parçacık ekler. Nedenler: alkol, hipertrigliseridemi, metanol, etilen glikol. [[K1 s. 319]]`);
         else if (st.na === 140 && st.k === 4 && st.glu === 5 && st.ure === 5) cap.reset();
         else cap.set(`**Hesaplanan ozmolarite ${sc} mOsmol/L.** Na⁺ ve K⁺ eş anyonları için ikiyle çarpılır. Normal plazma 285–295 mOsmol/L. [[K1 s. 319–320]]`);
       };

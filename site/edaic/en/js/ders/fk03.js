@@ -42,7 +42,7 @@
       { a: 'middle', c: 'b k', renk: 'accent' }),
     okuma: ({ girdi, tur }) => {
       const [pay, ad, kaynak] = verim[tur], cikti = yararli(girdi, tur);
-      return `For ${n(girdi)} J of input, ${ad.toLocaleLowerCase('tr')} ≈ <b>${n(cikti)} J</b> (${pay}%), heat ≈ <b>${n(girdi - cikti)} J</b> (${100 - pay}%). ${kaynak}`;
+      return `For ${n(girdi)} J of input, ${ad.toLocaleLowerCase(document.documentElement.lang || 'tr')} ≈ <b>${n(cikti)} J</b> (${pay}%), heat ≈ <b>${n(girdi - cikti)} J</b> (${100 - pay}%). ${kaynak}`;
     },
   });
 

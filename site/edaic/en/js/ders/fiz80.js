@@ -110,8 +110,8 @@
     s += D80_txt(S, c - 38, 104, 'Pituitary stalk');
     s += S.cizgi([[c - 140, 163], [b - 14, 163]], { renk: 'line', w: 5 }) + S.cizgi([[b + 14, 163], [c + 142, 163]], { renk: 'line', w: 5 });
     s += D80_txt(S, c - 36, 151, 'Diaphragma sellae');
-    s += D80_box(S, c - 132, 211, 142, 78, ['Anterior', 'lob'], 'accent');
-    s += D80_box(S, c + 26, 211, 102, 78, ['Posterior', 'lob'], 'clin');
+    s += D80_box(S, c - 132, 211, 142, 78, ['Anterior', 'lobe'], 'accent');
+    s += D80_box(S, c + 26, 211, 102, 78, ['Posterior', 'lobe'], 'clin');
     s += S.kutu(c + 15, 218, 6, 63, { dolgu: 'warn', renk: 'warn' });
     s += S.cizgi([[c - 143, 220], [c - 143, 307], [c + 140, 307], [c + 140, 220]], { renk: 'line', w: 7 });
     s += D80_txt(S, c, 333, 'Sella turcica (sphenoid)');
@@ -127,7 +127,7 @@
       s += D80_txt(S, c, 575, ['Cavernous sinus on either side', 'Additional coronal diagram']);
     } else if (i === 2) {
       s += D80_flow(S, [[a, 420], [a, 293]], t, 'accent', 3);
-      s += D80_txt(S, c, 450, ['Roof of pharynx → Rathke\'s pouch', '(oral ektoderm)', 'Anterior lobe + pars intermedia']);
+      s += D80_txt(S, c, 450, ['Roof of pharynx → Rathke\'s pouch', '(oral ectoderm)', 'Anterior lobe + pars intermedia']);
       s += D80_flow(S, [[b, 72], [b, 202]], t, 'clin', 3);
       s += D80_txt(S, c, 533, ['Neural ectoderm → posterior lobe', 'Connection with the hypothalamus persists']);
     } else if (i >= 3) {
@@ -157,7 +157,7 @@
   D80_VIZ.f80_geri = el => D80_scene(el, {
     baslik: 'Short and long negative feedback loops', vb: [640, 540], vbDar: [360, 540], hareket: true, sure: 6,
     secenek: D80_sec('e', 'Endocrine axis', ['HPA', 'HPT', 'HPG']),
-    param: [{ id: 'p', ad: 'Peripheral hormone level (relative model)', min: 0.2, max: 2, adim: 0.1, deger: 1, birim: '× referans' }],
+    param: [{ id: 'p', ad: 'Peripheral hormone level (relative model)', min: 0.2, max: 2, adim: 0.1, deger: 1, birim: '× reference' }],
     metin: p => p.p > 1.05 ? '<b>Excess peripheral hormone.</b> Long-loop feedback lowers both hypothalamic and anterior pituitary hormone levels. In the short loop, the anterior pituitary hormone inhibits hypothalamic secretion. [[K1 s. 393]]' : p.p < 0.95 ? '<b>Low peripheral hormone level.</b> Long-loop inhibition weakens, so hypothalamic and anterior pituitary hormone levels rise. The short loop limits this hypothalamic response. [[K1 s. 393]]' : '<b>Balance.</b> The hypothalamic hormone stimulates the anterior lobe, the anterior lobe hormone stimulates the peripheral gland, and the peripheral hormone suppresses the two levels above it. Change the peripheral hormone level. [[K1 s. 393–394]]',
     ciz: (S, t, p) => {
       const c = S.w / 2, a = D80_axes[+p.e], levels = [2 / (1 + p.p), 2 / (1 + p.p), p.p];
@@ -187,7 +187,7 @@
     { ad: 'TSH', tip: 'Glycoprotein', up: ['TRH (+)'], down: ['T3 (−)', 'Somatostatin (moderate suppression)'], hedef: ['Thyroid → T3 (active), T4 (precursor)', 'Synthesis and release ↑'], extra: ['Stimulating: TSH, FSH, LH, ACTH'], metin: 'A glycoprotein; it increases the synthesis and release of active T3 and its precursor T4 in the thyroid. TRH stimulates TSH secretion. T3 inhibits it, and somatostatin also has a moderate inhibitory effect.', page: '393' },
     { ad: 'LH', tip: 'Glycoprotein', up: ['Pulsatile GnRH (+)'], down: ['Testosterone / oestrogen (−)'], hedef: ['Female: LH surge → ovulation', 'Then corpus luteum development', 'Male: Leydig cell → testosterone'], extra: ['Together with FSH: gonadotropin'], metin: 'In women, the LH surge triggers ovulation. LH then promotes development of the corpus luteum. In men, LH stimulates testosterone secretion by Leydig cells. Pulsatile GnRH stimulates it, and testosterone or oestrogen suppresses it.', page: '393' },
     { ad: 'FSH', tip: 'Glycoprotein', up: ['Pulsatile GnRH (+)'], down: ['Testosterone / oestrogen (−)'], hedef: ['Female: follicle development', 'and oestrogen synthesis', 'Male: sperm maturation'], extra: ['Together with LH: gonadotropin'], metin: 'It supports oestrogen synthesis and follicle development in women and sperm maturation in men. Pulsatile GnRH stimulates it, and testosterone or oestrogen suppresses it.', page: '393' },
-    { ad: 'ACTH', tip: 'Small peptide', up: ['CRH (+)'], down: ['Cortisol (−)'], hedef: ['Adrenal cortex: zona fasciculata', '→ kortizol'], extra: ['Atlas note: POMC → ACTH and α-MSH', 'Addison\'s: ACTH ↑ → pigmentation'], metin: 'CRH stimulates it and cortisol suppresses it; it makes the zona fasciculata secrete cortisol. [[K1 s. 393]] <b>Atlas note:</b> ACTH and α-MSH are cleaved from the common precursor POMC; increased ACTH is important in Addison pigmentation.', page: null },
+    { ad: 'ACTH', tip: 'Small peptide', up: ['CRH (+)'], down: ['Cortisol (−)'], hedef: ['Adrenal cortex: zona fasciculata', '→ cortisol'], extra: ['Atlas note: POMC → ACTH and α-MSH', 'Addison\'s: ACTH ↑ → pigmentation'], metin: 'CRH stimulates it and cortisol suppresses it; it makes the zona fasciculata secrete cortisol. [[K1 s. 393]] <b>Atlas note:</b> ACTH and α-MSH are cleaved from the common precursor POMC; increased ACTH is important in Addison pigmentation.', page: null },
     { ad: 'GH', tip: 'Protein · anabolic', up: ['GHRH (+)'], down: ['Somatostatin (−)', 'IGF-1 (−)'], hedef: ['Fat cell → lipolysis → fatty acids ↑', 'Liver → IGF-1 → cell growth', 'Most effects through IGF-1'], extra: ['Pulsatile; especially at night', '↑ stress, hypoglycaemia, exercise', 'Basal level very low'], metin: 'It causes lipolysis directly; most of its effects occur through IGF-1 released from the liver. GHRH stimulates it, and somatostatin and IGF-1 suppress it. It is released in pulses at night and rises with stress, hypoglycaemia and exercise.', page: '393–394' },
     { ad: 'PRL', tip: 'Protein', up: ['No stimulating', 'hypothalamic hormone'], down: ['Tonic inhibition by dopamine (−)'], hedef: ['Breast: development in pregnancy', 'Milk production after delivery'], extra: ['↑ Suckling, sexual intercourse, stress, seizure', '↑ Adenoma: secretion', '↑ Stalk compression: dopamine cannot get through'], metin: 'Dopamine tonically inhibits prolactin secretion. No hypothalamic hormone stimulates it. Suckling, sexual intercourse, stress, epileptic seizures and a tumour (secretion or stalk compression) increase it.', page: '394' },
     { ad: 'α-MSH', tip: 'Pars intermedia', up: ['Pars intermedia'], down: ['No control axis is defined', 'on this card'], hedef: ['Skin pigmentation'], extra: ['Atlas note: POMC is a common precursor', 'In the adult, the pars intermedia', 'is almost absent'], metin: 'The book gives it as an additional hormone of the pars intermedia and associates it with the pigmentation of pregnancy / Addison\'s disease. [[K1 s. 394]] <b>Atlas note:</b> In the adult the pars intermedia is almost absent; increased ACTH is the main factor in Addison pigmentation.', page: null }
@@ -249,7 +249,7 @@
       }
       if (i === 3) {
         s += D80_txt(S, c, 339, 'Collecting duct');
-        s += D80_box(S, c - 70, 363, 140, 150, ['Cell', '→ kana'], 'clin');
+        s += D80_box(S, c - 70, 363, 140, 150, ['Cell', '→ blood'], 'clin');
         s += D80_txt(S, c - 125, 390, 'Lumen');
         s += D80_txt(S, c + 116, 390, 'Blood');
         ['Aquaporin', 'UT-A1'].forEach((label, k) => {
@@ -312,7 +312,7 @@
       s += D80_txt(S, c, 295, 'Pituitary tissue / tumour');
       s += D80_txt(S, c, 325, p.s === '0' ? 'Secreting: hormone excess may persist' : 'Non-secreting: no hormone excess');
       if (p.b < 0.35) s += D80_txt(S, c, 365, p.s === '0' ? ['Hypersecretion', 'Example: PRL ↑ → galactorrhoea'] : ['May cause no symptoms', 'Incidental finding on CT / MRI']);
-      else s += D80_txt(S, c, 358, ['Tissue compression → risk of hyposecretion', 'Hypothyroidism / adrenal insufficiency', '/ infertilite']);
+      else s += D80_txt(S, c, 358, ['Tissue compression → risk of hyposecretion', 'Hypothyroidism / adrenal insufficiency', '/ infertility']);
       if (ch) {
         [c - 42, c + 42].forEach((x, k) => {
           s += S.daire(x, 420, 24, { renk: 'clin', dolgu: 'paper' });

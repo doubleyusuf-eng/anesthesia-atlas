@@ -63,8 +63,8 @@
       kar: 'Albumin is both a carrier and the main source of oncotic pressure.'
     };
     const kartlar = [
-      ['tas','Transport protein',['Transferrin → iron','Ceruloplasmin → copper','Lipoproteins → lipids','Thyroxine-binding globulin','→ tiroksin','α1-acid glycoprotein','→ basic and neutral drugs']],
-      ['enz','Enzyme inhibitor',['α1-antitripsin','(protease inhibitor)']],
+      ['tas','Transport protein',['Transferrin → iron','Ceruloplasmin → copper','Lipoproteins → lipids','Thyroxine-binding globulin','→ thyroxine','α1-acid glycoprotein','→ basic and neutral drugs']],
+      ['enz','Enzyme inhibitor',['α1-antitrypsin','(protease inhibitor)']],
       ['pih','Coagulation / anticoagulation',['Fibrinogen · Protein C','Antithrombin III']],
       ['end','Endocrine',['ADH · Angiotensin II']],
       ['imm','Immunological',['IgG · IgM']],

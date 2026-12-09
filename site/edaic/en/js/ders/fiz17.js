@@ -151,10 +151,10 @@
       }
       O.hbar.style.width = (clamp(dv / 2000, 0, 1) * 100).toFixed(1) + '%'; O.hbar.classList.toggle('dus', dv < 700);
       yaz(O.vco, `${fmt(co, 1)} L/min`); yaz(O.vhb, `${fmtY(hb)} g/dL`); yaz(O.vsa, `%${Math.round(sa)}`);
-      yaz(O.ca, `${fmt(ca, 1)} mL/100 mL`); yaz(O.do2, `${d} mL/dk`); yaz(O.oran, `%${oran}`);
+      yaz(O.ca, `${fmt(ca, 1)} mL/100 mL`); yaz(O.do2, `${d} mL/min`); yaz(O.oran, `%${oran}`);
       yazH(O.oer, fmt(oer, 2) + (oerR > OERMAX ? '<small>extraction limit (model)</small>' : ''));
       O.oer.classList.toggle('f17-uyar', oerR > 0.3 && oerR <= OERMAX); O.oer.classList.toggle('f17-krit', oerR > OERMAX);
-      yaz(O.denk, `${DO} = ${fmt(co, 1)} × ${fmt(ca, 1)} × 10 = ${d} mL/dk`);
+      yaz(O.denk, `${DO} = ${fmt(co, 1)} × ${fmt(ca, 1)} × 10 = ${d} mL/min`);
       if (ADIM[adim]) cap(ADIM[adim].c);
       else {
         let c = `${DO} = ${fmt(co, 1)} × ${fmt(ca, 1)} × 10 = ${d} mL/min (${oran}% of normal). [[K1 s. 74]]`;
@@ -233,7 +233,7 @@
       <div class="f17-sahne" data-o="sahne"></div></div>
       <div class="f17-alt">
         <div class="f17-rngs">
-          ${rng('d', `${DO} (sunum)`, 400, 1500, 10, 1000, 'Oxygen delivery, mL/min')}
+          ${rng('d', `${DO} (delivery)`, 400, 1500, 10, 1000, 'Oxygen delivery, mL/min')}
           ${rng('v', `${VO} (consumption)`, 150, 450, 5, 250, 'Oxygen consumption, mL/min')}
         </div>
         ${okuH([['do2', DO], ['vo2', VO], ['don', 'O₂ returning'], ['oer', 'OER'], ['sv', 'SvO₂ ≈']])}
@@ -296,9 +296,9 @@
       const s = SEC[mod], T = G.T;
       if (s && s.f) {
         const kalp = mod === 'kalp';
-        const sun = kalp ? 'sunum %100' : 'high delivery', tuk = kalp ? 'consumption 60%' : 'low consumption', don = kalp ? 'returning 40%' : 'returning: most of it';
+        const sun = kalp ? 'delivery 100%' : 'high delivery', tuk = kalp ? 'consumption 60%' : 'low consumption', don = kalp ? 'returning 40%' : 'returning: most of it';
         if (G.dar) {
-          yaz(T.inL2, 'sunum'); yaz(T.inL3, kalp ? '%100' : 'high');
+          yaz(T.inL2, 'delivery'); yaz(T.inL3, kalp ? '%100' : 'high');
           yaz(T.tkL1, 'consumption'); yaz(T.tkL2, kalp ? '%60' : 'low');
           yaz(T.outL3, kalp ? '%40' : 'most of it');
         } else {
@@ -310,11 +310,11 @@
       }
       const vv = Math.min(v, OERMAX * d), g = vv / d;
       if (G.dar) {
-        yaz(T.inL2, `${DO} ${d}`); yaz(T.inL3, 'mL/dk');
-        yaz(T.tkL1, 'Consumed'); yaz(T.tkL2, `${Math.round(vv)} mL/dk`);
-        yaz(T.outL3, `${Math.round(d - vv)} mL/dk`);
+        yaz(T.inL2, `${DO} ${d}`); yaz(T.inL3, 'mL/min');
+        yaz(T.tkL1, 'Consumed'); yaz(T.tkL2, `${Math.round(vv)} mL/min`);
+        yaz(T.outL3, `${Math.round(d - vv)} mL/min`);
       } else {
-        yaz(T.inL, `Arterial blood · ${DO} ${d} mL/min`); yaz(T.tkL, `Consumed · ${VO} ${Math.round(vv)} mL/min`); yaz(T.outL2, `${Math.round(d - vv)} mL/dk`);
+        yaz(T.inL, `Arterial blood · ${DO} ${d} mL/min`); yaz(T.tkL, `Consumed · ${VO} ${Math.round(vv)} mL/min`); yaz(T.outL2, `${Math.round(d - vv)} mL/min`);
       }
       yaz(T.oer, `OER ${fmt(g, 2)}`); T.oer.classList.remove('kucuk');
     };
@@ -351,22 +351,22 @@
       G.T.kutu.classList.toggle('lim', lim);
       O.rozet.classList.toggle('on', lim);
       IN.d.disabled = organ; IN.v.disabled = organ;
-      yaz(O.vd, `${d} mL/dk`); yaz(O.vv, `${v} mL/dk`);
+      yaz(O.vd, `${d} mL/min`); yaz(O.vv, `${v} mL/min`);
       if (organ) {
         const kalp = mod === 'kalp';
         yaz(O.do2, kalp ? '— (%100)' : '— (high)'); yazH(O.vo2, kalp ? '— (%60)' : '— (low)');
         yaz(O.don, kalp ? '— (%40)' : '— (most of it)'); yaz(O.oer, kalp ? '≈ 0,6' : 'low');
         yazH(O.sv, kalp ? '≈ 39%<small>coronary venous, approximation</small>' : '—');
       } else {
-        yaz(O.do2, `${d} mL/dk`);
-        yazH(O.vo2, `${Math.round(vv)} mL/dk` + (lim ? `<small>istenen ${v}</small>` : ''));
-        yaz(O.don, `${Math.round(d - vv)} mL/dk`); yaz(O.oer, fmt(g, 2)); yazH(O.sv, `%${svO2(g)}`);
+        yaz(O.do2, `${d} mL/min`);
+        yazH(O.vo2, `${Math.round(vv)} mL/min` + (lim ? `<small>required ${v}</small>` : ''));
+        yaz(O.don, `${Math.round(d - vv)} mL/min`); yaz(O.oer, fmt(g, 2)); yazH(O.sv, `%${svO2(g)}`);
       }
       const gr = Math.round(g * 100) / 100;
       O.oer.classList.toggle('f17-uyar', !organ && gr > 0.3 && !lim); O.oer.classList.toggle('f17-krit', lim || mod === 'kalp');
       if (s) cap(s.c);
       else {
-        let c = `${DO} ${d} mL/dk, ${VO} ${Math.round(vv)} mL/dk: OER ${fmt(g, 2)}, SvO₂ ≈ %${svO2(g)}. `;
+        let c = `${DO} ${d} mL/min, ${VO} ${Math.round(vv)} mL/min: OER ${fmt(g, 2)}, SvO₂ ≈ %${svO2(g)}. `;
         if (lim) c += 'Model limit (OER 0.7) exceeded: consumption is now supply-dependent; see the next graph. [[K1 s. 75]]';
         else if (gr < 0.2) c += 'OER is below the normal range (0.2–0.3): delivery is plentiful relative to consumption. [[K1 s. 75]]';
         else if (gr <= 0.3) c += 'Within the normal range (0.2–0.3). [[K1 s. 75]]';
@@ -418,7 +418,7 @@
     const HAZ = { ger: { G: 350, k: 0.7 }, eks: { G: 250, k: 0.35 }, iki: { G: 350, k: 0.35 } };
     const GEO = {
       gen: { dar: false, vb: '0 0 680 380', x0: 70, x1: 650, y0: 310, y1: 30, xt: [0, 200, 400, 600, 800, 1000, 1200], yt: [0, 100, 200, 300, 400], xAd: `Oxygen delivery, ${DO} (mL/min)`, yAd: `Oxygen consumption, ${VO} (mL/min)`, axy: 364, ayx: 22, lbA: 'supply-dependent · anaerobic', lbB: 'supply-independent', minB: 118, isin: 'slope = OER ', ekst: 'maximum OER (schematic)', uzun: 190 },
-      dar: { dar: true, vb: '0 0 360 300', x0: 46, x1: 346, y0: 240, y1: 22, xt: [0, 400, 800, 1200], yt: [0, 100, 250, 400], xAd: `${DO} (mL/dk)`, yAd: `${VO} (mL/dk)`, axy: 288, ayx: 12, lbA: 'dependent', lbB: 'independent', minB: 64, isin: 'slope = OER', ekst: 'maximum OER', uzun: 120 },
+      dar: { dar: true, vb: '0 0 360 300', x0: 46, x1: 346, y0: 240, y1: 22, xt: [0, 400, 800, 1200], yt: [0, 100, 250, 400], xAd: `${DO} (mL/min)`, yAd: `${VO} (mL/min)`, axy: 288, ayx: 12, lbA: 'dependent', lbB: 'independent', minB: 64, isin: 'slope = OER', ekst: 'maximum OER', uzun: 120 },
     };
     let mod = 'n', d = 1000, Gk = 250, kk = 0.35, haz = 'eks', oyn = false, sur = false, G = GEO.gen, sonAnah = '';
     const par = () => (mod === 'n' ? { g: VO2N, k: OERMAX } : { g: Gk, k: kk });
@@ -433,8 +433,8 @@
       <div class="f17-sahne" data-o="sahne"></div>
       <div class="f17-alt">
         <div class="f17-rngs">
-          ${rng('d', `${DO} (sunum)`, 0, 1200, 10, 1000, 'Oxygen delivery, mL/min')}
-          <span class="f17-kh2" data-o="kh2" hidden>${rng('g', `${VO} gereksinimi`, 250, 400, 10, 250, 'Oxygen demand, mL/min')}${rng('k', 'Maximum OER', 0.3, 0.7, 0.05, 0.35, 'Maximum oxygen extraction ratio')}</span>
+          ${rng('d', `${DO} (delivery)`, 0, 1200, 10, 1000, 'Oxygen delivery, mL/min')}
+          <span class="f17-kh2" data-o="kh2" hidden>${rng('g', `${VO} demand`, 250, 400, 10, 250, 'Oxygen demand, mL/min')}${rng('k', 'Maximum OER', 0.3, 0.7, 0.05, 0.35, 'Maximum oxygen extraction ratio')}</span>
         </div>
         ${okuH([['do2', DO], ['vo2', VO], ['oer', 'OER'], ['sv', 'SvO₂ ≈'], ['met', 'Metabolism'], ['kr', `Critical ${DO} ≈`]])}
       </div>
@@ -482,15 +482,15 @@
       const sy = (s) => (oyn ? '' : s);           // oynatırken sayılar donmasın: açıklama yalnız bölge değişince yazılır
       if (mod === 'n') {
         t = {
-          ist: `<b>Resting region.</b> ${sy(`${DO} ${dr} mL/dk, ${VO} 250 mL/dk; OER ${fmt(oer, 2)}. `)}Oxygen delivery far exceeds demand: the slope of the line drawn from the origin to the operating point is the OER. [[K1 s. 75]]`,
+          ist: `<b>Resting region.</b> ${sy(`${DO} ${dr} mL/min, ${VO} 250 mL/min; OER ${fmt(oer, 2)}. `)}Oxygen delivery far exceeds demand: the slope of the line drawn from the origin to the operating point is the OER. [[K1 s. 75]]`,
           bag: `<b>Independent of supply.</b> ${DO} ${oyn ? 'is falling' : `fell to ${dr} mL/min`} but ${VO} stays at 250 mL/min: the tissues extract more oxygen from the blood passing through, and the slope (OER) ${oyn ? 'is getting steeper' : `steepened to ${fmt(oer, 2)}`}. [[K1 s. 75]]`,
           kr: `<b>Critical ${DO} (anaerobic threshold).</b> Extraction is at its maximum (0.70 in the model). Any further fall in delivery will now reduce consumption too. [[K1 s. 75]]`,
-          dep: `<b>Supply-dependent.</b> ${VO} falls rapidly${sy(` (${Math.round(vv)} mL/dk)`)} as ${DO} falls; the tissues have to obtain their energy by anaerobic pathways. [[K1 s. 75]]`,
+          dep: `<b>Supply-dependent.</b> ${VO} falls rapidly${sy(` (${Math.round(vv)} mL/min)`)} as ${DO} falls; the tissues have to obtain their energy by anaerobic pathways. [[K1 s. 75]]`,
           yok: '<b>No delivery.</b> No aerobic consumption either. [[K1 s. 75]]',
         }[z];
       } else {
         t = `<b>Critical illness (severe sepsis, ARDS).</b> ${VO} becomes supply-dependent at a much higher ${DO}; according to the book the normal biphasic relationship is no longer seen, whereas this schematic model only shows the break point shifting to ≈ ${on10(c)} mL/min. According to the book the cause is unclear: has critical ${DO} risen, or has the ability of the tissues to extract oxygen decreased? Here the first is represented by increased demand and the second by a low maximum OER. [[K1 s. 75–76]] `
-          + (z === 'disi' ? 'The break point is off the axis: no plateau is seen at all in this range.' : z === 'kar' ? 'Oxygen delivery meets metabolic demand.' : `At this delivery, consumption is supply-dependent${sy(` (${Math.round(vv)} / ${p.g} mL/dk)`)}.`);
+          + (z === 'disi' ? 'The break point is off the axis: no plateau is seen at all in this range.' : z === 'kar' ? 'Oxygen delivery meets metabolic demand.' : `At this delivery, consumption is supply-dependent${sy(` (${Math.round(vv)} / ${p.g} mL/min)`)}.`);
       }
       cap(t);
     };
@@ -544,13 +544,13 @@
       }
       /* okuma */
       const dep = d < c - 1e-9;
-      yaz(O.vd, `${Math.round(d)} mL/dk`); yaz(O.vg, `${Gk} mL/dk`); yaz(O.vk, fmt(kk, 2));
-      yaz(O.do2, `${Math.round(d)} mL/dk`); yaz(O.vo2, `${Math.round(vv)} mL/dk`);
+      yaz(O.vd, `${Math.round(d)} mL/min`); yaz(O.vg, `${Gk} mL/min`); yaz(O.vk, fmt(kk, 2));
+      yaz(O.do2, `${Math.round(d)} mL/min`); yaz(O.vo2, `${Math.round(vv)} mL/min`);
       yaz(O.oer, d > 0 ? fmt(oer, 2) : '—'); yaz(O.sv, d > 0 ? `%${svO2(oer)}` : '—');
-      yaz(O.met, dep ? 'anaerobic contribution' : 'aerobik');
+      yaz(O.met, dep ? 'anaerobic contribution' : 'aerobic');
       O.met.classList.toggle('f17-krit', dep); O.met.classList.toggle('f17-iyi', !dep);
       krKutu.hidden = mod !== 'k';
-      yaz(O.kr, ic ? `${on10(c)} mL/dk` : '> 1200 (off axis)');
+      yaz(O.kr, ic ? `${on10(c)} mL/min` : '> 1200 (off axis)');
       capYaz(false);
     };
     const kur = (dar) => {

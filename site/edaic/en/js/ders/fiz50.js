@@ -118,7 +118,7 @@
     };
     ciz();
     const isaret = () => {
-      el.querySelectorAll('.f50-tk').forEach((t) => { const gi = +t.dataset.gr; const on = secili === 'S' || (secili && GR[gi][0] === secili); t.classList.toggle('on', !!on); t.classList.toggle('sol', !!secili && !on); });
+      el.querySelectorAll('.f50-tk').forEach((t) => { const gi = +t.dataset.gr; const on = secili === 'S' || (secili && GR[gi][0] === secili); t.classList.toggle('on', !!on); t.classList.toggle('f50-sol', !!secili && !on); });
       el.querySelectorAll('.f50-tab button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === secili)));
       let s = '';
       if (secili && secili !== 'S' && secili !== 'menin' && secili !== 'uc') { const gi = GR.findIndex((g) => g[0] === secili), a = sy(gi, 0) - 4, b = sy(gi, GR[gi][2] - 1) + 4; s = `<path d="M128,${a}V${b}" stroke="var(--accent)" stroke-width="3" fill="none"/><text x="134" y="${((a + b) / 2 + 4).toFixed(1)}" class="f50-lb" fill="var(--accent-ink)">${GR[gi][0] === 'Co' ? 'Co' : GR[gi][0] + '1–' + GR[gi][0] + GR[gi][2]}</text>`; }
@@ -446,10 +446,10 @@
     };
     const sh = (id, extra) => { const g = RG[id]; return g.t === 'p' ? `<path d="${g.d}" ${extra}/>` : `<rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="${g.r || 5}" ${extra}/>`; };
     const SG = {
-      bsl: { ad: 'Brown-Séquard (left)', lvl: 150, mot: ['lowL', 'legL'], dor: ['lowL', 'legL'], agr: ['lowR', 'legR'], oz: [['sol', 'crit'], ['sol', 'crit'], ['right', 'crit']], c: null },
-      bsr: { ad: 'Brown-Séquard (right)', lvl: 150, mot: ['lowR', 'legR'], dor: ['lowR', 'legR'], agr: ['lowL', 'legL'], oz: [['right', 'crit'], ['right', 'crit'], ['sol', 'crit']], c: '<b>Brown-Séquard syndrome (right hemisection).</b> Below the lesion there is motor weakness and loss of dorsal column sensations on the right, and loss of pain and temperature on the left. Causes: trauma (e.g. a gunshot wound), multiple sclerosis, or compression by a tumour or an infection such as tuberculosis. [[K1 s. 214]]' },
-      sir: { ad: 'Syringomyelia', lvl: 0, mot: [], dor: [], agr: ['upR', 'upL', 'armR', 'armL'], oz: [['korunur', 'ok'], ['korunur', 'ok'], ['her iki kol ve omuz (pelerin)', 'crit']], c: '<b>Syringomyelia.</b> The widening central canal first disrupts the spinothalamic axons crossing in the anterior commissure: pain and temperature are lost at the level of the syrinx, often in the upper limbs; two-point discrimination, proprioception and vibration are preserved. [[K1 s. 214–215]]' },
-      lat: { ad: 'Lateral medullary (left)', lvl: 0, mot: [], dor: [], agr: ['headL', 'upR', 'lowR', 'armR', 'legR'], oz: [['korunur', 'ok'], ['korunur', 'ok'], ['face: left · body: right', 'crit']], c: '<b>Lateral medullary syndrome (left PICA).</b> The lateral medulla contains the spinothalamic tract carrying signals from the opposite side of the body and the ipsilateral trigeminal nuclei. Pain and temperature sensation are lost on the right side of the body and the left side of the face. [[K1 s. 215]]' },
+      bsl: { ad: 'Brown-Séquard (left)', lvl: 150, mot: ['lowL', 'legL'], dor: ['lowL', 'legL'], agr: ['lowR', 'legR'], oz: [['left', 'crit'], ['left', 'crit'], ['right', 'crit']], c: null },
+      bsr: { ad: 'Brown-Séquard (right)', lvl: 150, mot: ['lowR', 'legR'], dor: ['lowR', 'legR'], agr: ['lowL', 'legL'], oz: [['right', 'crit'], ['right', 'crit'], ['left', 'crit']], c: '<b>Brown-Séquard syndrome (right hemisection).</b> Below the lesion there is motor weakness and loss of dorsal column sensations on the right, and loss of pain and temperature on the left. Causes: trauma (e.g. a gunshot wound), multiple sclerosis, or compression by a tumour or an infection such as tuberculosis. [[K1 s. 214]]' },
+      sir: { ad: 'Syringomyelia', lvl: 0, mot: [], dor: [], agr: ['upR', 'upL', 'armR', 'armL'], oz: [['preserved', 'ok'], ['preserved', 'ok'], ['both arms and shoulders (cape)', 'crit']], c: '<b>Syringomyelia.</b> The widening central canal first disrupts the spinothalamic axons crossing in the anterior commissure: pain and temperature are lost at the level of the syrinx, often in the upper limbs; two-point discrimination, proprioception and vibration are preserved. [[K1 s. 214–215]]' },
+      lat: { ad: 'Lateral medullary (left)', lvl: 0, mot: [], dor: [], agr: ['headL', 'upR', 'lowR', 'armR', 'legR'], oz: [['preserved', 'ok'], ['preserved', 'ok'], ['face: left · body: right', 'crit']], c: '<b>Lateral medullary syndrome (left PICA).</b> The lateral medulla contains the spinothalamic tract carrying signals from the opposite side of the body and the ipsilateral trigeminal nuclei. Pain and temperature sensation are lost on the right side of the body and the left side of the face. [[K1 s. 215]]' },
     };
     const KISA = { bsl: 'BS left', bsr: 'BS right', sir: 'Syrinx', lat: 'Lat. medullary' };
     const lesSvg = (k) => {
@@ -465,11 +465,11 @@
         ${kes(110, 96, 0.72, kesit({ kanal: false }) + '<circle cx="0" cy="-2" r="19" fill="var(--c-basic-soft)" stroke="var(--c-basic)" stroke-width="2"/><rect x="-24" y="12" width="48" height="12" rx="4" fill="var(--crit-soft)" stroke="var(--crit)" stroke-width="2.6"/>')}
         <text x="110" y="146" text-anchor="middle" class="f50-lb" fill="var(--crit)">anterior commissure</text><text x="110" y="90" text-anchor="middle" class="f50-lb" fill="var(--c-basic)">syrinx</text></svg>`;
       const sol = k === 'bsl';
-      return `<svg class="f50-svg" viewBox="0 0 220 190" role="img" aria-label="Mid-thoracic section: ${sol ? 'sol' : 'right'} hemisection"><defs>${PAT('f50-ah3', 'diag', 'var(--crit)', 'var(--crit-soft)')}<clipPath id="f50-ac"><rect x="${sol ? 0 : -140}" y="-110" width="140" height="220"/></clipPath></defs>
+      return `<svg class="f50-svg" viewBox="0 0 220 190" role="img" aria-label="Mid-thoracic section: ${sol ? 'left' : 'right'} hemisection"><defs>${PAT('f50-ah3', 'diag', 'var(--crit)', 'var(--crit-soft)')}<clipPath id="f50-ac"><rect x="${sol ? 0 : -140}" y="-110" width="140" height="220"/></clipPath></defs>
         <text x="110" y="14" text-anchor="middle" class="f50-l">posterior (dorsal)</text><text x="110" y="184" text-anchor="middle" class="f50-l">anterior (ventral)</text>
         <g transform="translate(110,98) scale(.7)"><ellipse rx="130" ry="100" fill="var(--paper)"/><ellipse rx="130" ry="100" fill="url(#f50-ah3)" clip-path="url(#f50-ac)" opacity=".9"/></g>
         ${kes(110, 98, 0.7, kesit({ lat: true, griOp: 0.9, zemin: false }))}
-        <text x="${sol ? 200 : 20}" y="102" text-anchor="${sol ? 'end' : 'start'}" class="f50-lb" fill="var(--crit)">${sol ? 'sol' : 'right'} half</text></svg>`;
+        <text x="${sol ? 200 : 20}" y="102" text-anchor="${sol ? 'end' : 'start'}" class="f50-lb" fill="var(--crit)">${sol ? 'left' : 'right'} half</text></svg>`;
     };
     const LST = ['nystagmus, vertigo (vestibular nuclei)', 'ataxia (inferior cerebellar peduncle)', 'dysphagia, hoarseness (nucleus ambiguus: IX, X)', 'left Horner’s syndrome (sympathetic chain)'];
     el.innerHTML = `<div class="f50-ay"><div class="f50-ac">${seg('Lesion', Object.keys(SG).map((k) => [k, `<span class="f50-u">${SG[k].ad}</span><span class="f50-k">${KISA[k]}</span>`]), 'bsl')}${seg('Show', [['m', 'Motor'], ['d', 'Dorsal column sensations'], ['a', 'Pain and temperature'], ['h', 'All']], 'h')}</div>
@@ -580,7 +580,7 @@
     const SP = [];
     for (let i = 0; i < 24; i++) SP.push(i);
     const bolge = (i) => (i < 7 ? 'C' : i < 19 ? 'T' : 'L');
-    el.innerHTML = `<div class="f50-si"><div class="f50-sc">${seg('Completeness', [['tam', 'Tam'], ['eks', 'Incomplete']], 'tam')}</div>
+    el.innerHTML = `<div class="f50-si"><div class="f50-sc">${seg('Completeness', [['tam', 'Complete'], ['eks', 'Incomplete']], 'tam')}</div>
       <div class="f50-sg"><div class="f50-sa"><svg class="f50-svg" viewBox="0 0 340 304" role="img" aria-label="Lateral view of two vertebrae: anterior, middle and posterior columns">
         <rect x="124" y="8" width="32" height="288" rx="6" fill="var(--chip)" stroke="var(--muted)"/>
         <g class="f50-kl">${Object.entries(KOL).map(([k, v]) => `<rect class="f50-kb" data-c="${k}" tabindex="0" role="button" aria-pressed="false" aria-label="${v.ad}" x="${v.x}" y="8" width="${v.w}" height="288" rx="8" fill="${v.s}" fill-opacity=".55" stroke="${v.c}" stroke-width="1.6" stroke-dasharray="5 3"/>`).join('')}</g>
@@ -692,8 +692,8 @@
       const sat = (a, b, c, ek) => `<div><dt>${a}</dt><dd><span class="tag ${c}">${b}</span>${ek ? `<small>${ek}</small>` : ''}</dd></div>`;
       q('.f50-dt').innerHTML = sat('Diaphragm', D.tum ? 'paralysed' : D.kis ? 'may be partly affected' : 'working', D.tum ? 'crit' : D.kis ? 'warn' : 'ok', '')
         + sat('Intercostals', D.ik ? 'paralysed (above T8)' : 'intact', D.ik ? 'crit' : 'ok', D.ik ? 'no bucket-handle movement · FRC ↓ · VC ↓ by up to 50%' : '')
-        + sat('Neurogenic shock (above T6)', D.sok ? 'var' : 'yok', D.sok ? 'crit' : 'ok', D.sok ? 'arteriolar + venous dilatation, venous pooling, risk of thromboembolism' : '')
-        + sat('Bradycardia (above T1)', D.brad ? 'var' : 'yok', D.brad ? 'crit' : 'ok', D.brad ? 'unopposed parasympathetic activity; a rise in heart rate cannot increase cardiac output → maintain preload' : '');
+        + sat('Neurogenic shock (above T6)', D.sok ? 'var' : 'absent', D.sok ? 'crit' : 'ok', D.sok ? 'arteriolar + venous dilatation, venous pooling, risk of thromboembolism' : '')
+        + sat('Bradycardia (above T1)', D.brad ? 'var' : 'absent', D.brad ? 'crit' : 'ok', D.brad ? 'unopposed parasympathetic activity; a rise in heart rate cannot increase cardiac output → maintain preload' : '');
       q('.f50-dn').innerHTML = D.tum ? '<b>All respiratory muscles paralysed:</b> immediate ventilatory support; long-term mechanical ventilation or phrenic nerve stimulation.' : D.ik ? '<b>Paradoxical movement:</b> on inspiration the chest wall is drawn inwards; no bucket-handle movement of the ribs.' : 'The ribs move up and out in a bucket-handle movement.';
     };
     const guncelle = () => {
@@ -712,8 +712,8 @@
     const kap = kapak(el);
     const ZAM = [
       { ad: 'First day', e: 'spinal shock', a: 0, ton: 6, x: 20, m: null },
-      { ad: '1. hafta', e: 'transition', a: 12, ton: 34, x: 120, m: '<b>Transition.</b> As spinal shock resolves, tone and reflexes below the level begin to increase. [[K1 s. 217]]' },
-      { ad: '2. hafta', e: 'transition', a: 28, ton: 62, x: 220, m: '<b>Transition.</b> As spinal shock resolves, tone and reflexes below the level begin to increase. [[K1 s. 217]]' },
+      { ad: 'week 1', e: 'transition', a: 12, ton: 34, x: 120, m: '<b>Transition.</b> As spinal shock resolves, tone and reflexes below the level begin to increase. [[K1 s. 217]]' },
+      { ad: 'week 2', e: 'transition', a: 28, ton: 62, x: 220, m: '<b>Transition.</b> As spinal shock resolves, tone and reflexes below the level begin to increase. [[K1 s. 217]]' },
       { ad: 'Week 3 and later', e: 'spastisite', a: 52, ton: 95, x: 320, m: '<b>Within 3 weeks.</b> Spastic paralysis and brisk reflexes develop; somatic and visceral sensation is still absent below the level. [[K1 s. 217]]' },
     ];
     const KART = {
@@ -727,7 +727,7 @@
         <defs><linearGradient id="f50-zg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--c-basic)"/><stop offset=".45" stop-color="var(--c-basic)" stop-opacity=".55"/><stop offset=".6" stop-color="var(--c-clin)" stop-opacity=".55"/><stop offset="1" stop-color="var(--c-clin)"/></linearGradient></defs>
         <text x="20" y="22" class="f50-lb" fill="var(--c-basic)">flaccid, no reflexes</text><text x="320" y="38" text-anchor="end" class="f50-lb" fill="var(--c-clin)">spastic, brisk reflexes</text>
         <rect x="20" y="46" width="300" height="20" rx="10" fill="url(#f50-zg)"/>
-        ${ZAM.map((z, i) => `<path d="M${z.x},66V74" stroke="var(--muted)"/><text x="${z.x}" y="88" text-anchor="${i === 0 ? 'start' : i === 3 ? 'end' : 'middle'}" class="f50-l">${i === 3 ? '3 hafta' : z.ad}</text>`).join('')}
+        ${ZAM.map((z, i) => `<path d="M${z.x},66V74" stroke="var(--muted)"/><text x="${z.x}" y="88" text-anchor="${i === 0 ? 'start' : i === 3 ? 'end' : 'middle'}" class="f50-l">${i === 3 ? '3 weeks' : z.ad}</text>`).join('')}
         <path class="f50-mk2" d="M0,44L-7,34H7Z" fill="var(--ink)"/>
         <g transform="translate(26,112)"><path d="M10,50H78" stroke="var(--muted)" stroke-width="9" stroke-linecap="round"/><circle cx="78" cy="50" r="5" fill="var(--paper)" stroke="var(--muted)" stroke-width="2"/>
           <g class="f50-sh"><path d="M0,0V72" transform="translate(78,50)" stroke="var(--muted)" stroke-width="8" stroke-linecap="round"/><path d="M-6,76H8" transform="translate(78,50)" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/></g>
@@ -783,8 +783,8 @@
     const P = {
       asa: { ad: 'Anterior spinal artery', kisa: 'ASA', kay: ['paraplegia (LMN at the level, UMN below)', 'pain and temperature', 'bladder and bowel function'], kor: ['proprioception and vibration'], not: 'Occlusion of the artery of Adamkiewicz / aortic clamp', m: null },
       mer: { ad: 'Central cord', kisa: 'Central cord', kay: ['arm and leg weakness below the level', 'variable sensory loss', 'autonomic (especially bladder)'], kor: ['some sensation'], not: 'most common incomplete injury; cervical spondylosis + neck hyperextension in the elderly, high-energy trauma in the young; selective axonal damage in the lateral columns, grey matter relatively spared', m: '<b>Central cord syndrome.</b> Selective axonal damage in the lateral columns, grey matter relatively spared: arm and leg weakness below the level, variable sensory loss, frequent bladder dysfunction. [[K1 s. 218–219]]' },
-      bs: { ad: 'Brown-Séquard', kisa: 'Brown-Séquard', kay: ['motor power on the same side', 'two-point discrimination, proprioception, vibration on the same side', 'pain and temperature on the opposite side'], kor: [], not: 'hemiseksiyon', m: '<b>Brown-Séquard syndrome.</b> Hemisection: motor weakness and loss of dorsal column sensations on the same side, loss of pain and temperature on the opposite side. [[K1 s. 219]]' },
-      kau: { ad: 'Cauda equina', kisa: 'Cauda equina', kay: ['severe leg weakness', 'saddle anaesthesia (anus, buttocks, perineum and genital region)', 'idrar retansiyonu (neredeyse her zaman)'], kor: ['sensation at least partly preserved'], not: 'most common cause acute central disc herniation: surgical emergency (lumbar discectomy); also metastasis, trauma, epidural abscess; with continuous spinal anaesthesia through a small-bore catheter, it is unclear whether hyperbaric 5% lidocaine or small amounts of neurotoxic chlorhexidine mixing into the CSF is responsible', m: '<b>Cauda equina syndrome.</b> A lesion at L2 and below compresses the L1–S5 roots, not the cord: severe leg weakness, saddle anaesthesia, urinary retention. [[K1 s. 219]]' },
+      bs: { ad: 'Brown-Séquard', kisa: 'Brown-Séquard', kay: ['motor power on the same side', 'two-point discrimination, proprioception, vibration on the same side', 'pain and temperature on the opposite side'], kor: [], not: 'hemisection', m: '<b>Brown-Séquard syndrome.</b> Hemisection: motor weakness and loss of dorsal column sensations on the same side, loss of pain and temperature on the opposite side. [[K1 s. 219]]' },
+      kau: { ad: 'Cauda equina', kisa: 'Cauda equina', kay: ['severe leg weakness', 'saddle anaesthesia (anus, buttocks, perineum and genital region)', 'urinary retention (almost always)'], kor: ['sensation at least partly preserved'], not: 'most common cause acute central disc herniation: surgical emergency (lumbar discectomy); also metastasis, trauma, epidural abscess; with continuous spinal anaesthesia through a small-bore catheter, it is unclear whether hyperbaric 5% lidocaine or small amounts of neurotoxic chlorhexidine mixing into the CSF is responsible', m: '<b>Cauda equina syndrome.</b> A lesion at L2 and below compresses the L1–S5 roots, not the cord: severe leg weakness, saddle anaesthesia, urinary retention. [[K1 s. 219]]' },
     };
     const NORM = [['1', 'Dorsal columns', 'proprioception and vibration'], ['2', 'Corticospinal tract', 'motor fibres'], ['3', 'Lateral horn', 'sympathetic fibres'], ['4', 'Spinothalamic tract', 'pain and temperature']];
     const rz = (n, x, y) => `<g pointer-events="none"><circle cx="${x}" cy="${y}" r="9" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/><text x="${x}" y="${y + 4}" text-anchor="middle" class="f50-rn">${n}</text></g>`;

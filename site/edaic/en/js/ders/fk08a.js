@@ -85,7 +85,7 @@
     baslik:'Relationship between tube radius and laminar flow', vb: boyut,
     x:{min:1,max:2,ad:'Radius / initial radius',adimlar:[1,1.5,2]},
     y:{min:0,max:16,ad:'Flow / initial flow',adimlar:[0,4,8,12,16]},
-    param:[param('r','Radius ratio',1,2,0.01,2,'kat'),param('l','Length ratio',1,16,1,1,'kat')],
+    param:[param('r','Radius ratio',1,2,0.01,2,'fold'),param('l','Length ratio',1,16,1,1,'fold')],
     egriler:[{f:(r,p) => r**4/p.l, renk:'accent'}],
     noktalar:p => [{x:p.r,y:p.r**4/p.l}],
     okuma:p => `With pressure difference and viscosity constant, the flow of the selected tube is ${yaz(p.r**4/p.l,3)} times the starting value and its resistance is ${yaz(p.l/p.r**4,3)} times the starting value. [[K6 s. 141–142]]`,
@@ -152,7 +152,7 @@
   VIZ.fk08a_poiseuille3b = el => SEKIL.uc(el,{
     baslik:'Laminar flow in tubes of equal length',
     gorus:{target:[0,.44,0],dist:2.2,theta:.32,phi:1.35,fitAspect:1.4},
-    param:[param('r','Radius ratio of the lower tube',1,2,.05,2,'kat')],
+    param:[param('r','Radius ratio of the lower tube',1,2,.05,2,'fold')],
     kur(K,G,A) {
       const {THREE,put,cylG,glass,lathe,MAT}=K;
       const R=.079, length=1.3;
@@ -266,7 +266,7 @@
     baslik:'Laminar and turbulent pressure–flow curves relative to starting values', vb:boyut,
     x:{min:0,max:2,ad:'Flow / reference flow',adimlar:[0,1,2]},
     y:{min:0,max:4,ad:'ΔP / reference ΔP',adimlar:[0,1,2,4]},
-    param:[param('q','Flow ratio',0,2,0.01,2,'kat')],
+    param:[param('q','Flow ratio',0,2,0.01,2,'fold')],
     egriler:[{f:q => q,renk:'basic',kesik:true},{f:q => q*q,renk:'accent'}],
     noktalar:({q}) => [{x:q,y:q,renk:'basic'},{x:q,y:q*q,renk:'accent'}],
     okuma:({q}) => `Each regime is shown relative to its own reference values. At ${yaz(q)} times the reference flow, the required pressure difference is ${yaz(q)} times its reference value for laminar flow (dashed line) and ${yaz(q*q,3)} times its reference value for turbulent flow (solid curve). [[K6 s. 140–141]] [[K6 s. 145]]`,

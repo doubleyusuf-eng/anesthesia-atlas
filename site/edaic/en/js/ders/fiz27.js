@@ -140,9 +140,9 @@
       ${pipe('M220 214 L220 52 L296 52', 'f27-kirmizi', 'ao')}
       <g class="f27-yp-dm" data-dm="org"><path d="M296 52 L314 52" class="f27-yp-org" marker-end="url(#f27-yp-ok)"/>${T(318, 40, 'f27-tk f27-hl', 'Organs', 'end')}</g>
       ${kapak(86, 190, 50, 'tri', 'v')}${kapak(274, 190, 50, 'mit', 'v')}${kapak(140, 204, 12, 'pul', 'h')}${kapak(220, 204, 12, 'aor', 'h')}
-      ${T(80, 28, 'f27-tk', 'VKS', 'middle')}${T(4, 156, 'f27-tk', 'IVC')}
+      ${T(80, 28, 'f27-tk', 'SVC', 'middle')}${T(4, 156, 'f27-tk', 'IVC')}
       ${T(330, 78, 'f27-tk f27-hl', '4 pulmonary veins', 'end')}${T(330, 90, 'f27-tk f27-hl', '(normal 3–5)', 'end')}
-      ${T(180, 75, 'f27-tk f27-hl', 'interatriyal', 'middle')}${T(180, 87, 'f27-tk f27-hl', 'septum', 'middle')}
+      ${T(180, 75, 'f27-tk f27-hl', 'interatrial', 'middle')}${T(180, 87, 'f27-tk f27-hl', 'septum', 'middle')}
       ${T(180, 349, 'f27-tk f27-hl', 'interventricular septum', 'middle')}
       ${T(94, 128, 'f27-lb f27-ns', 'Right atrium', 'middle')}${T(94, 143, 'f27-tk f27-ns', '(RA)', 'middle')}
       ${T(268, 128, 'f27-lb f27-ns', 'Left atrium', 'middle')}${T(268, 143, 'f27-tk f27-ns', '(LA)', 'middle')}
@@ -170,15 +170,15 @@
         ${T(60, 14, 'f27-lb', 'RV', 'middle')}
         <circle cx="78" cy="58" r="22" class="f27-yp-hayal"/>
         <path d="M64.3 20.4 A40 40 0 0 0 64.3 95.6 L69.1 82.4 A26 26 0 0 1 69.1 33.6 Z" class="f27-sag-d"/>
-        ${T(60, 112, 'f27-tk', 'transvers: hilal', 'middle')}
+        ${T(60, 112, 'f27-tk', 'transverse: crescent', 'middle')}
         <path d="M40 124 L80 124 L60 152 Z" class="f27-sag-d"/>
         ${T(60, 166, 'f27-tk', 'longitudinal: triangular', 'middle')}
-        ${T(60, 184, 'f27-tk2 f27-wr', 'eko: tahmin zor', 'middle')}
+        ${T(60, 184, 'f27-tk2 f27-wr', 'echo: hard to predict', 'middle')}
       </g>
       <g data-k="lv" tabindex="0" aria-label="Left ventricle section" class="f27-yp-ks f27-yp-klv">
         ${T(180, 14, 'f27-lb', 'LV', 'middle')}
         <circle cx="180" cy="58" r="30" class="f27-sol-h"/>
-        ${T(180, 112, 'f27-tk', 'transvers: daire', 'middle')}
+        ${T(180, 112, 'f27-tk', 'transverse: circle', 'middle')}
         <ellipse cx="180" cy="126" rx="22" ry="5" class="f27-sol-d"/><path d="M158 126 Q170 146 180 154 Q190 146 202 126 A22 5 0 0 1 158 126 Z" class="f27-sol-d"/>
         ${T(180, 166, 'f27-tk', 'longitudinal: conical', 'middle')}
         ${T(180, 184, 'f27-tk2 f27-okt', 'echo: accurate volume estimate', 'middle')}
@@ -295,7 +295,7 @@
       s += `<rect x="${r1(zx - 10)}" y="${yT - 2}" width="25" height="${hT + 4}" rx="4" class="f27-dk-bk"/>`;
       s += `<path d="M${r1(zx - 10)} ${yT + hT + 2} L${x0} ${yB - 4} M${r1(zx + 15)} ${yT + hT + 2} L${W - 14} ${yB - 4}" class="f27-dk-bkc"/>`;
       s += T(W / 2, yB - 12, 'f27-tk2 f27-hl', 'intercalated disc · magnified', 'middle');
-      const tur = [['gap', 'Gap junction', 'electrical synapse'], ['fas', 'Fascia adherens', 'aktin → zar'], ['mak', 'Macula adherens', '(desmosome) cell ↔ cell']];
+      const tur = [['gap', 'Gap junction', 'electrical synapse'], ['fas', 'Fascia adherens', 'actin → membrane'], ['mak', 'Macula adherens', '(desmosome) cell ↔ cell']];
       tur.forEach(([k, ad, alt], i) => {
         const px = x0 + i * (pw + 10), cx = px + pw / 2, yt = yB + 6, yb = yB + hB - (dar ? 46 : 40);
         let ic = '';
@@ -419,7 +419,7 @@
       pda: '<b>Occlusion: posterior descending artery occlusion.</b> The posterior part of the septum and the AV node are affected: AV block. [[K1 s. 113]]',
     };
     const AD = { lm: 'Left main', lad: 'LAD', cx: 'Circumflex', rca: 'Right coronary', pda: 'Posterior descending' };
-    const BOLGE_AD = { ant: 'anterolateral LV', apex: 'apeks', sepOn: 'anterior septum', post: 'posterolateral LV', rv: 'RV', sepArka: 'posterior septum', sa: 'SA node', av: 'AV node' };
+    const BOLGE_AD = { ant: 'anterolateral LV', apex: 'apex', sepOn: 'anterior septum', post: 'posterolateral LV', rv: 'RV', sepArka: 'posterior septum', sa: 'SA node', av: 'AV node' };
     let dom = 'sag', mod = 'bes', saK = 'rca', sec = null, dar = el.clientWidth < DAR, zaman = 0;
     const kaynak = (b) => {
       if (b === 'ant' || b === 'apex' || b === 'sepOn') return 'lad';
@@ -477,11 +477,11 @@
         <rect x="168" y="140" width="10" height="10" rx="2" class="f27-kr-dg" data-n="av"/>
         ${T(96, 82, 'f27-tk2 f27-hl', 'SA node', 'middle')}${T(182, 136, 'f27-tk2 f27-hl', 'AV node', 'start')}
         ${T(234, 98, 'f27-tk2 f27-hl', 'Left main')}${T(234, 110, 'f27-tk f27-hl', '< 2,5 cm')}
-        ${T(234, 296, 'f27-tk2 f27-hl', 'LAD')}${T(268, 196, 'f27-tk f27-hl', 'diyagonal')}${T(196, 176, 'f27-tk f27-hl', 'septal', 'end')}
+        ${T(234, 296, 'f27-tk2 f27-hl', 'LAD')}${T(268, 196, 'f27-tk f27-hl', 'diagonal')}${T(196, 176, 'f27-tk f27-hl', 'septal', 'end')}
         ${T(316, 150, 'f27-tk2 f27-hl', 'Circumflex', 'end')}${T(290, 256, 'f27-tk f27-hl', 'obtuse marginal', 'middle')}
         ${T(76, 146, 'f27-tk2 f27-hl', 'Right coronary')}${T(86, 262, 'f27-tk f27-hl', 'right marginal', 'end')}
-        ${T(164, 286, 'f27-tk2 f27-hl', 'Posterior descending', 'end')}${T(164, 298, 'f27-tk f27-hl', '(arkada)', 'end')}
-        ${T(214, 364, 'f27-tk f27-hl', 'anastomoz', 'middle')}
+        ${T(164, 286, 'f27-tk2 f27-hl', 'Posterior descending', 'end')}${T(164, 298, 'f27-tk f27-hl', '(posterior)', 'end')}
+        ${T(214, 364, 'f27-tk f27-hl', 'anastomosis', 'middle')}
         <g class="f27-kr-x"></g>
         <g class="f27-kr-hitg">${Object.keys(AD).map((a) => (a === 'pda' ? P.pda : a === 'cx' ? P.cx : a === 'rca' ? [...P.rca, ...P.rcaR] : P[a]).map(([d]) => `<path d="${d}" class="f27-hit-s f27-hit-k" data-a="${a}"/>`).join('')).join('')}</g>
       </svg>`;
@@ -504,16 +504,16 @@
         <circle cx="228" cy="196" r="17" class="f27-kr-b" data-b="apex"/>
         ${T(cx, cy + 5, 'f27-lb', 'LV', 'middle')}${T(62, cy + 4, 'f27-lb f27-hl', 'RV', 'middle')}
         ${T(200, 22, 'f27-tk f27-hl', 'anterolateral', 'middle')}${T(206, 186, 'f27-tk f27-hl', 'posterolateral', 'end')}
-        ${T(62, 14, 'f27-tk f27-hl', 'septum (anterior)', 'middle')}${T(56, 214, 'f27-tk f27-hl', 'septum (arka)', 'middle')}
+        ${T(62, 14, 'f27-tk f27-hl', 'septum (anterior)', 'middle')}${T(56, 214, 'f27-tk f27-hl', 'septum (posterior)', 'middle')}
         <path d="M78 20 L104 56 M76 204 L104 154" class="f27-kr-ok2"/>
-        ${T(228, 230, 'f27-tk f27-hl', 'apeks', 'middle')}
+        ${T(228, 230, 'f27-tk f27-hl', 'apex', 'middle')}
         <g class="f27-kr-nd" data-b="sa"><path d="M24 236 l3.5 6 6.5 1 -5 4.5 1.5 6.5 -6.5 -3 -6.5 3 1.5 -6.5 -5 -4.5 6.5 -1z" class="f27-kr-ndi"/>${T(40, 252, 'f27-tk2', 'SA node')}</g>
         <g class="f27-kr-nd" data-b="av"><rect x="118" y="238" width="13" height="13" rx="2.5" class="f27-kr-ndi"/>${T(137, 250, 'f27-tk2', 'AV node')}</g>
       </svg>`;
     };
     const kur = () => {
       dar = el.clientWidth < DAR;
-      el.innerHTML = `<div class="f27-ctl">${segHtml('Dominance', 'dom', [['sag', 'Right dominance (most people)'], ['sol', 'Left dominance (15%)']], dom)}${segHtml('Mode', 'mod', [['bes', 'Territory supplied'], ['tik', 'Occlude']], mod)}${segHtml('SA branch', 'sak', [['rca', 'from the right coronary (60%)'], ['cx', 'sirkumfleksten (%40)']], saK)}</div>
+      el.innerHTML = `<div class="f27-ctl">${segHtml('Dominance', 'dom', [['sag', 'Right dominance (most people)'], ['sol', 'Left dominance (15%)']], dom)}${segHtml('Mode', 'mod', [['bes', 'Territory supplied'], ['tik', 'Occlude']], mod)}${segHtml('SA branch', 'sak', [['rca', 'from the right coronary (60%)'], ['cx', 'from circumflex (40%)']], saK)}</div>
         <div class="f27-art" role="group" aria-label="Artery selection">${Object.keys(AD).map((a) => `<button type="button" class="f27-chip" data-a="${a}" aria-pressed="false"><i class="${RENK[a === 'lm' ? 'lad' : a === 'pda' ? (dom === 'sag' ? 'rca' : 'cx') : a] || ''}"></i>${AD[a]}</button>`).join('')}</div>
         <div class="f27-kr${dar ? ' f27-dar' : ''}"><div class="f27-kr-sol">${agacSvg()}</div><div class="f27-kr-sag">${kesitSvg()}
           <div class="legend"><span><i class="f27-li f27-kr-lad"></i>LAD</span><span><i class="f27-li f27-kr-cx"></i>Circumflex</span><span><i class="f27-li f27-kr-rca"></i>Right coronary</span><span><i class="f27-li f27-li-tik"></i>ischaemia</span></div>
@@ -619,9 +619,9 @@
         <circle cx="189" cy="76" r="5" class="f27-vn-agiz"/>
         ${T(128, 104, 'f27-tk2 f27-hl', 'coronary sinus', 'middle')}
         ${T(10, 78, 'f27-tk f27-hl', 'great cardiac v.', 'start')}
-        ${T(150, 152, 'f27-tk f27-hl', 'orta kv. ven', 'start')}${T(226, 112, 'f27-tk f27-hl', 'small cardiac v.', 'end')}
+        ${T(150, 152, 'f27-tk f27-hl', 'middle cardiac vein', 'start')}${T(226, 112, 'f27-tk f27-hl', 'small cardiac v.', 'end')}
         ${T(40, 30, 'f27-tk f27-hl', 'oblique vein', 'start')}
-        <rect x="24" y="112" width="96" height="32" rx="8" class="f27-vn-kutu"/>${T(72, 125, 'f27-tk2', 'LV venous blood', 'middle')}${T(72, 139, 'f27-tk', 'venin ≈ %85\'i', 'middle')}
+        <rect x="24" y="112" width="96" height="32" rx="8" class="f27-vn-kutu"/>${T(72, 125, 'f27-tk2', 'LV venous blood', 'middle')}${T(72, 139, 'f27-tk', '≈ 85% of the vein', 'middle')}
         ${T(196, 66, 'f27-tk f27-hl', 'ostium', 'start')}
       </g>
     </g>`;
@@ -634,7 +634,7 @@
       ${T(96, 176, 'f27-tk2 f27-ns', 'RV', 'middle')}${T(222, 150, 'f27-tk2 f27-ns', 'LV', 'middle')}
       <path d="M16 90 L248 92 M174 90 L192 192" class="f27-vn-oluk"/>
       <path d="M180 90 C184 130, 190 160, 196 190" class="f27-vn-art"/>
-      <g class="f27-vn-s" data-s="cs"><path d="${pd(V.gcvA)}" class="f27-vn-v"/>${T(196, 130, 'f27-tk f27-hl', 'great cardiac v.', 'start')}${T(256, 78, 'f27-tk f27-hl', '→ arkaya', 'end')}</g>
+      <g class="f27-vn-s" data-s="cs"><path d="${pd(V.gcvA)}" class="f27-vn-v"/>${T(196, 130, 'f27-tk f27-hl', 'great cardiac v.', 'start')}${T(256, 78, 'f27-tk f27-hl', '→ posteriorly', 'end')}</g>
       <g class="f27-vn-s" data-s="ant">${V.ant.map((p) => `<path d="${pd(p)}" class="f27-vn-v f27-vn-ince"/>`).join('')}${T(20, 192, 'f27-tk f27-hl', 'anterior cardiac veins → RA', 'start')}</g>
     </g>`;
     const NOK = { ra: [[34, 40], [56, 34], [80, 46], [104, 36], [44, 70], [70, 80], [96, 70]], rv: [[34, 120], [60, 112], [92, 126], [110, 150], [44, 160], [74, 176], [100, 178]], la: [[178, 50], [214, 68]], lv: [[172, 140], [210, 160]] };
@@ -656,13 +656,13 @@
     ].map(hat);
     const crtSvg = () => `<svg class="f27-svg" viewBox="0 0 360 352" aria-label="Cardiac resynchronisation therapy: the route of three leads from the subclavian vein to the heart">
       <path d="M356 28 L130 28 L130 100" class="f27-vn-bor"/>
-      ${T(352, 16, 'f27-tk f27-hl', 'subclavian vein', 'end')}${T(122, 62, 'f27-tk2 f27-hl', 'VKS', 'end')}
+      ${T(352, 16, 'f27-tk f27-hl', 'subclavian vein', 'end')}${T(122, 62, 'f27-tk2 f27-hl', 'SVC', 'end')}
       <g class="f27-crt-lv"><path d="M206 154 C250 136, 316 140, 332 186 C344 240, 318 312, 262 322 C226 326, 206 300, 204 260 Z" class="f27-sol-h f27-crt-lvd"/>${T(274, 290, 'f27-lb', 'LV', 'middle')}</g>
       <g class="f27-crt-rv"><path d="M70 196 C110 182, 190 184, 204 200 C210 250, 190 300, 150 316 C110 320, 74 300, 70 250 Z" class="f27-sag-h"/>${T(104, 262, 'f27-lb', 'RV', 'middle')}</g>
       <rect x="62" y="96" width="112" height="86" rx="20" class="f27-sag-h"/>${T(84, 128, 'f27-lb', 'RA', 'middle')}
       <path d="M162 170 C190 158, 220 150, 290 146 C312 150, 324 168, 324 188 L328 250" class="f27-vn-cs2"/>
       <ellipse cx="160" cy="172" rx="7" ry="5" class="f27-vn-agiz"/>
-      ${T(150, 158, 'f27-tk f27-hl', 'coronary sinus ostium', 'end')}${T(250, 138, 'f27-tk f27-hl', 'coronary sinus', 'middle')}${T(314, 206, 'f27-tk f27-hl', 'great', 'end')}${T(314, 218, 'f27-tk f27-hl', 'kv. ven', 'end')}
+      ${T(150, 158, 'f27-tk f27-hl', 'coronary sinus ostium', 'end')}${T(250, 138, 'f27-tk f27-hl', 'coronary sinus', 'middle')}${T(314, 206, 'f27-tk f27-hl', 'great', 'end')}${T(314, 218, 'f27-tk f27-hl', 'cardiac vein', 'end')}
       <g class="f27-crt-kab">${KB.map((h, i) => `<path d="${pd(h.pts)}" class="f27-kab" data-i="${i}" stroke-dasharray="${r1(h.top)}" stroke-dashoffset="${r1(h.top)}"/><circle r="4.5" class="f27-kab-uc" data-i="${i}" cx="${h.pts[h.pts.length - 1][0]}" cy="${h.pts[h.pts.length - 1][1]}"/>`).join('')}</g>
       <g class="f27-crt-dlg"></g>
       ${T(180, 346, 'f27-tk2 f27-wr f27-crt-not', '', 'middle')}
@@ -995,11 +995,11 @@
       s += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" class="f27-eks"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${B}" class="f27-eks"/>`;
       s += T((L + R) / 2, B + 36, 'f27-tk', 'Coronary perfusion pressure (mmHg)', 'middle');
       s += `<text class="f27-tk" transform="translate(12 ${r1((Tp + B) / 2)}) rotate(-90)" text-anchor="middle">Coronary flow (relative; 1 = rest)</text>`;
-      s += `<line x1="${r1(X(60))}" y1="${Tp + 22}" x2="${r1(X(60))}" y2="${B}" class="f27-or-60"/>` + T(X(60) + 4, Y(0.35), 'f27-tk f27-hl', 'arteriyoller', 'start') + T(X(60) + 4, Y(0.35) + 12, 'f27-tk f27-hl', 'maximally dilated', 'start');
+      s += `<line x1="${r1(X(60))}" y1="${Tp + 22}" x2="${r1(X(60))}" y2="${B}" class="f27-or-60"/>` + T(X(60) + 4, Y(0.35), 'f27-tk f27-hl', 'arterioles', 'start') + T(X(60) + 4, Y(0.35) + 12, 'f27-tk f27-hl', 'maximally dilated', 'start');
       const egri = (f) => { const p = []; for (let v = 0; v <= 220; v += 2) p.push([X(v), Y(f(v))]); return pd(p); };
       if (ex || ath) s += `<path d="${egri(qN)}" class="f27-or-e0"/>`;
       s += `<path d="${egri(Q)}" class="f27-or-e"/>`;
-      s += `<line x1="${L}" y1="${r1(Y(talep))}" x2="${R}" y2="${r1(Y(talep))}" class="f27-or-tal"/>` + T(R - 4, Y(talep) - 5, 'f27-tk2 f27-wr f27-hl', `O₂ demand (${ex ? 'egzersiz' : 'istirahat'})`, 'end');
+      s += `<line x1="${L}" y1="${r1(Y(talep))}" x2="${R}" y2="${r1(Y(talep))}" class="f27-or-tal"/>` + T(R - 4, Y(talep) - 5, 'f27-tk2 f27-wr f27-hl', `O₂ demand (${ex ? 'exercise' : 'rest'})`, 'end');
       s += `<line x1="${r1(X(Math.min(c, 220)))}" y1="${r1(Y(q))}" x2="${r1(X(Math.min(c, 220)))}" y2="${B}" class="f27-or-kes"/><circle cx="${r1(X(Math.min(c, 220)))}" cy="${r1(Y(q))}" r="6" class="f27-or-nok"/>`;
       E.gr.innerHTML = s;
       E.a.textContent = `${A} mmHg`; E.l.textContent = `${LV} mmHg`;
@@ -1015,8 +1015,8 @@
       if (ath) a += `<path d="M30 ${r1(yc - hw)} Q55 ${r1(yc - 4)} 80 ${r1(yc - hw)} Z M30 ${r1(yc + hw)} Q55 ${r1(yc + 4)} 80 ${r1(yc + hw)} Z" class="f27-or-ath"/>` + T(55, yc - hw - 12, 'f27-tk2 f27-wr', 'atheroma: cannot dilate', 'start');
       a += T(236, 18, 'f27-tk2', `arteriole · diameter ×${fmt(d, 2)}`, 'end');
       a += `<g class="f27-or-par"></g>`;
-      a += `<rect x="40" y="128" width="160" height="40" rx="10" class="f27-or-mio"/>` + T(120, 144, 'f27-tk2', 'miyosit', 'middle');
-      a += T(120, 160, 'f27-tk2 f27-ac', ex ? 'work ↑ · ATP ↓ AMP ↑ → adenosine' : 'istirahat', 'middle');
+      a += `<rect x="40" y="128" width="160" height="40" rx="10" class="f27-or-mio"/>` + T(120, 144, 'f27-tk2', 'myocyte', 'middle');
+      a += T(120, 160, 'f27-tk2 f27-ac', ex ? 'work ↑ · ATP ↓ AMP ↑ → adenosine' : 'rest', 'middle');
       a += T(120, 190, 'f27-tk', 'other possible mediators: K⁺, CO₂, H⁺, NO', 'middle');
       a += `<g class="f27-or-ado"></g>`;
       E.ar.innerHTML = a;
@@ -1025,7 +1025,7 @@
       mq.querySelector('.v').innerHTML = `${fmt(q, 2)}<small>×</small>`;
       mq.querySelector('.fl').style.width = `${clamp((q / 2.6) * 100, 0, 100)}%`; mq.classList.add('ok');
       mo.className = `meter ${ok ? 'ok' : 'f27-m-wr'}`;
-      mo.querySelector('.v').innerHTML = ok ? 'yeterli' : 'iskemi';
+      mo.querySelector('.v').innerHTML = ok ? 'adequate' : 'ischaemia';
       mo.querySelector('.fl').style.width = `${clamp((q / talep) * 100, 0, 100)}%`;
       basSec(el, 'ex', ex ? '1' : '0'); basSec(el, 'ath', ath ? '1' : '0');
       parc(0);
@@ -1047,7 +1047,7 @@
         const x = 70 + i * 20, y = lerp(126, E.yc + E.hw + 4, f);
         a += `<circle cx="${x}" cy="${r1(y)}" r="3.2" class="f27-or-adn"/>`;
       }
-      if (ex) a += T(206, 112, 'f27-tk2 f27-ac', 'adenozin', 'end');
+      if (ex) a += T(206, 112, 'f27-tk2 f27-ac', 'adenosine', 'end');
       E.ado.innerHTML = a;
     };
     el.addEventListener('input', (e) => { const r = e.target.dataset.r; if (!r) return; if (r === 'a') A = +e.target.value; else LV = +e.target.value; ciz(); cap2(); });
@@ -1072,10 +1072,10 @@
     const BEL = { sun: [['akim', 'Coronary flow'], ['dia', 'Duration of diastole'], ['acik', 'Vessel patency (thrombus/plaque)']], tal: [['hiz', 'Heart rate'], ['kon', 'Contractility'], ['on', 'Preload'], ['ard', 'Afterload']] };
     const IL = {
       yok: { ad: 'No drug', p: 0, o: {}, z: [], c: '<b>No drug.</b> On one pan of the balance is the O₂ supply delivered by coronary flow; on the other is the O₂ demand determined by heart rate, contractility, preload and afterload. Select a drug. [[K1 s. 114–115]]' },
-      nit: { ad: 'Nitrate', p: 2, o: { akim: ['↓', 'arteries dilate, but demand ↓ → total flow ↓'], on: ['↓', 'venodilatasyon'], ard: ['↓', 'peripheral vasodilatation'] }, z: ['Coronary + venous + peripheral vasodilatation', 'preload ↓, afterload ↓', 'O₂ demand ↓', 'total coronary flow ↓'], c: '<b>Nitrates.</b> Dilate the coronary arteries; in addition, venodilatation reduces preload and peripheral vasodilatation reduces afterload. Because O₂ demand falls, total coronary flow decreases. [[K1 s. 115]]' },
-      bb: { ad: 'β-bloker', p: 3, o: { hiz: ['↓', ''], dia: ['↑', 'HR ↓ → diastole lengthens'], akim: ['↑', 'LV coronary flow'], kon: ['↓', 'the catecholamine-driven rise is prevented'] }, z: ['HR ↓', 'diastole lengthens', 'LV coronary flow ↑', 'catecholamine-driven rise in contractility ↓', 'rise in demand is limited'], c: '<b>β-blockers.</b> As heart rate falls, diastole lengthens and LV coronary flow rises; the rise in contractility caused by catecholamines during exercise is prevented and the rise in demand is limited. [[K1 s. 115]]' },
-      cak: { ad: 'Ca²⁺ channel blocker', p: 2, o: { akim: ['↑', 'arteriolar vasodilatation'], ard: ['↓', 'peripheral vasodilatation'] }, z: ['Coronary arterioles dilate', 'flow ↑', 'peripheral vasodilatation → afterload ↓', 'talep ↓'], c: '<b>Ca²⁺ channel blockers.</b> Dilate the coronary arterioles and increase flow; through peripheral vasodilatation they reduce afterload and O₂ demand. [[K1 s. 115]]' },
-      nik: { ad: 'Nicorandil', p: 2, o: { akim: ['↑', 'normal and stenotic segments dilate'] }, z: ['K⁺ efflux ↑', 'hiperpolarizasyon', 'cytosolic Ca²⁺ ↓', 'smooth muscle relaxes', 'coronary arteriole dilates'], c: '<b>Nicorandil.</b> Increases K⁺ efflux from arteriolar smooth muscle; the cell hyperpolarises, cytosolic Ca²⁺ falls and smooth muscle relaxes. Dilates both normal and stenotic segments. [[K1 s. 115]]' },
+      nit: { ad: 'Nitrate', p: 2, o: { akim: ['↓', 'arteries dilate, but demand ↓ → total flow ↓'], on: ['↓', 'venodilatation'], ard: ['↓', 'peripheral vasodilatation'] }, z: ['Coronary + venous + peripheral vasodilatation', 'preload ↓, afterload ↓', 'O₂ demand ↓', 'total coronary flow ↓'], c: '<b>Nitrates.</b> Dilate the coronary arteries; in addition, venodilatation reduces preload and peripheral vasodilatation reduces afterload. Because O₂ demand falls, total coronary flow decreases. [[K1 s. 115]]' },
+      bb: { ad: 'β-blocker', p: 3, o: { hiz: ['↓', ''], dia: ['↑', 'HR ↓ → diastole lengthens'], akim: ['↑', 'LV coronary flow'], kon: ['↓', 'the catecholamine-driven rise is prevented'] }, z: ['HR ↓', 'diastole lengthens', 'LV coronary flow ↑', 'catecholamine-driven rise in contractility ↓', 'rise in demand is limited'], c: '<b>β-blockers.</b> As heart rate falls, diastole lengthens and LV coronary flow rises; the rise in contractility caused by catecholamines during exercise is prevented and the rise in demand is limited. [[K1 s. 115]]' },
+      cak: { ad: 'Ca²⁺ channel blocker', p: 2, o: { akim: ['↑', 'arteriolar vasodilatation'], ard: ['↓', 'peripheral vasodilatation'] }, z: ['Coronary arterioles dilate', 'flow ↑', 'peripheral vasodilatation → afterload ↓', 'demand ↓'], c: '<b>Ca²⁺ channel blockers.</b> Dilate the coronary arterioles and increase flow; through peripheral vasodilatation they reduce afterload and O₂ demand. [[K1 s. 115]]' },
+      nik: { ad: 'Nicorandil', p: 2, o: { akim: ['↑', 'normal and stenotic segments dilate'] }, z: ['K⁺ efflux ↑', 'hyperpolarisation', 'cytosolic Ca²⁺ ↓', 'smooth muscle relaxes', 'coronary arteriole dilates'], c: '<b>Nicorandil.</b> Increases K⁺ efflux from arteriolar smooth muscle; the cell hyperpolarises, cytosolic Ca²⁺ falls and smooth muscle relaxes. Dilates both normal and stenotic segments. [[K1 s. 115]]' },
       ran: { ad: 'Ranolazine', p: 2, o: { kon: ['↓', 'myocyte tension ↓, relaxation easier'] }, z: ['Late Na⁺ current inhibited', 'intracellular Na⁺ ↓', 'Ca²⁺ efflux via Na⁺/Ca²⁺ exchanger ↑', 'intracellular Ca²⁺ ↓', 'tension ↓, relaxation ↑ → demand ↓'], c: '<b>Ranolazine.</b> Inhibits the late Na⁺ current; as intracellular Na⁺ falls, the Na⁺/Ca²⁺ exchanger removes more Ca²⁺. Myocyte tension falls, relaxation is easier and O₂ demand decreases. [[K1 s. 115]]' },
       ant: { ad: 'Antiplatelet', p: 0, kal: true, o: { acik: ['✓', 'occlusive thrombus prevented'] }, z: ['Platelet aggregation ↓', 'no occlusive coronary thrombus forms', 'supply preserved'], c: '<b>Antiplatelet drugs.</b> Aspirin and clopidogrel prevent the formation of an occlusive thrombus in the coronary artery; acute occlusion can cause ischaemia even without an increase in demand. [[K1 s. 115]]' },
       sta: { ad: 'Statin', p: 1, o: { acik: ['✓', 'plaque stabilisation'] }, z: ['Cholesterol ↓ + anti-inflammatory, antithrombotic effect', 'acute plaque stabilisation', 'coronary flow improves after MI'], c: '<b>Statins.</b> Lower cholesterol, regarded as the driving force of atheroma formation; through anti-inflammatory and antithrombotic effects they also stabilise plaque acutely and improve coronary flow after myocardial infarction. [[K1 s. 115–116]]' },
@@ -1098,7 +1098,7 @@
       s += `<line x1="${r1(lx)}" y1="${r1(ly)}" x2="${r1(rx)}" y2="${r1(ry)}" class="f27-il-kol"/><circle cx="150" cy="44" r="5" class="f27-il-mil"/>`;
       s += kefe(lx, ly, 'f27-il-ks', 'O₂ supply') + kefe(rx, ry, 'f27-il-kt', 'O₂ demand');
       if (IL[sec].kal) s += `<path d="M${r1(lx - 50)} ${r1(ly + 22)} l-12 4 0 10 c0 8 6 13 12 16 c6 -3 12 -8 12 -16 l0 -10 z" class="f27-il-kalkan"/>`;
-      s += T(150, 194, 'f27-tk', a === 0 ? 'denge' : a < 0 ? 'in favour of supply' : 'in favour of demand', 'middle');
+      s += T(150, 194, 'f27-tk', a === 0 ? 'balance' : a < 0 ? 'in favour of supply' : 'in favour of demand', 'middle');
       svg.innerHTML = s;
     };
     const ciz = () => {

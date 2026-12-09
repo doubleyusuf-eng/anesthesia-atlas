@@ -67,9 +67,9 @@
   VIZ.f21_reynolds = (el) => {
     const cap = capOf(el);
     const GAZ = {
-      hava: { ad: 'Hava', rho: 1.2, eta: 1.8e-5, rT: '1,2', eT: '1,8×10⁻⁵' },
+      hava: { ad: 'Air', rho: 1.2, eta: 1.8e-5, rT: '1,2', eT: '1,8×10⁻⁵' },
       helioks: { ad: 'Heliox', rho: 0.41, eta: 2.0e-5, rT: '0,41', eT: '2,0×10⁻⁵' },
-      des: { ad: '%10 desfluran', rho: 1.78, eta: 1.8e-5, rT: '1,78', eT: '1,8×10⁻⁵' },
+      des: { ad: '10% desflurane', rho: 1.78, eta: 1.8e-5, rT: '1,78', eT: '1,8×10⁻⁵' },
       dalis: { ad: 'Diving (30 m)', rho: 4.8, eta: 1.8e-5, rT: '4,8', eT: '1,8×10⁻⁵' },
     };
     const HZ = [
@@ -79,10 +79,10 @@
       { id: 'obs', ad: 'Upper airway obstruction', gaz: 'hava', Q: 0.5, d: 6, c: 'Laryngeal oedema or foreign body: the increased gas velocity around the narrowing causes turbulence. [[K1 s. 89]]' },
       { id: 'obshe', ad: 'Obstruction + heliox', gaz: 'helioks', Q: 0.5, d: 6, c: 'The low density of heliox reduces Re to about one third of that of air under the same conditions and reduces turbulence. [[K1 s. 89]]' },
       { id: 'dalis', ad: 'Diving · main bronchus', gaz: 'dalis', Q: 0.25, d: 12, c: 'At depth gas density increases; Re predicts turbulence at a lower velocity, and even in normal tidal breathing flow in the bronchi becomes turbulent. This is why divers use a He–O₂ mixture. [[K1 s. 89]]' },
-      { id: 'des', ad: '%10 desfluran', gaz: 'des', Q: 0.5, d: 18, c: 'Volatile anaesthetics, especially at high concentration, markedly increase the density of the gas mixture; Re and turbulence increase. [[K1 s. 91]]' },
+      { id: 'des', ad: '10% desflurane', gaz: 'des', Q: 0.5, d: 18, c: 'Volatile anaesthetics, especially at high concentration, markedly increase the density of the gas mixture; Re and turbulence increase. [[K1 s. 91]]' },
     ];
     const BOLGE = {
-      lam: { ad: 'laminer', k: 'ok', c: 'Flow in orderly layers, low resistance. According to the book, at Re 200 the probability of laminar flow is 80%. [[K1 s. 89]]' },
+      lam: { ad: 'laminar', k: 'ok', c: 'Flow in orderly layers, low resistance. According to the book, at Re 200 the probability of laminar flow is 80%. [[K1 s. 89]]' },
       gec: { ad: 'transitional', k: 'warn', c: 'Between Re 200 and 2000 the book gives no sharp limit: as Re rises, the probability of turbulent flow increases. [[K1 s. 89]]' },
       tur: { ad: 'turbulent', k: 'crit', c: 'According to the book, at Re 2000 the probability of turbulent flow is 80%; turbulent flow means much higher resistance than laminar flow. [[K1 s. 88–89]]' },
     };
@@ -138,13 +138,13 @@
       // Re ölçeği (log, 100 → 100 000)
       const xr = (re) => G.x0 + (Math.log10(clamp(re, 100, 100000)) - 2) / 3 * (G.x1 - G.x0);
       E.xr = xr;
-      const bnd = [[100, 200, 'ok', 'laminer'], [200, 2000, 'warn', 'transitional'], [2000, 100000, 'crit', 'turbulent']];
+      const bnd = [[100, 200, 'ok', 'laminar'], [200, 2000, 'warn', 'transitional'], [2000, 100000, 'crit', 'turbulent']];
       bnd.forEach(([a, b, k, ad]) => {
         mk('rect', { x: xr(a), y: G.bY, width: xr(b) - xr(a), height: G.bH, class: 'f21-re-bnd ' + k }, svg);
         if (!dar) txt(svg, (xr(a) + xr(b)) / 2, G.bY + G.bH / 2 + 4, ad, 'f21-t f21-re-bndt', { 'text-anchor': 'middle' });
       });
       if (dar) {
-        txt(svg, G.x0, G.rgY, 'laminer', 'f21-t f21-re-rg ok');
+        txt(svg, G.x0, G.rgY, 'laminar', 'f21-t f21-re-rg ok');
         txt(svg, (xr(200) + xr(2000)) / 2, G.rgY, 'transitional', 'f21-t f21-re-rg warn', { 'text-anchor': 'middle' });
         txt(svg, (xr(2000) + xr(100000)) / 2, G.rgY, 'turbulent', 'f21-t f21-re-rg crit', { 'text-anchor': 'middle' });
       }
@@ -152,7 +152,7 @@
         const x = xr(t), kal = t === 200 || t === 2000;
         mk('line', { x1: x, x2: x, y1: G.bY - (kal ? 4 : 0), y2: G.bY + G.bH + (kal ? 4 : 2), class: kal ? 'f21-re-esik' : 'f21-re-tk' }, svg);
         txt(svg, x, G.tkY, binlik(t), 'f21-t f21-tk', { 'text-anchor': t === 100 ? 'start' : t === 100000 ? 'end' : 'middle' });
-        if (!dar && kal) txt(svg, x, G.tkY + 16, t === 200 ? 'kitap: %80 laminer' : 'book: 80% chance of turbulence', 'f21-t f21-re-kit', { 'text-anchor': 'middle' });
+        if (!dar && kal) txt(svg, x, G.tkY + 16, t === 200 ? 'book: 80% laminar' : 'book: 80% chance of turbulence', 'f21-t f21-re-kit', { 'text-anchor': 'middle' });
       });
       if (dar) [200, 2000].forEach((t) => mk('line', { x1: xr(t), x2: xr(t), y1: G.bY - 4, y2: G.bY + G.bH + 4, class: 'f21-re-esik' }, svg));
       E.hg = mk('g', { class: 'f21-re-gost hayal' }, svg);
@@ -395,7 +395,7 @@
         E.nl = txt(svg, dar ? 180 : (c.tx1 + c.fx1) / 2, c.nlY, '', 'f21-lb', { 'text-anchor': 'middle' });
         E.hc = txt(svg, dar ? 180 : (c.tx1 + c.fx1) / 2, c.hcY, '', 'f21-t', { 'text-anchor': 'middle' });
         E.carp = txt(svg, c.carpX, c.ty + 6, '', 'f21-mono f21-yr-carp');
-        const ad = ['main tube', 'tek dal (r/2)', ''];
+        const ad = ['main tube', 'single branch (r/2)', ''];
         E.bl = []; E.bb = []; E.bv = [];
         c.bys.forEach((y, i) => { E.bl.push(txt(svg, c.bx, y - 6, ad[i], 'f21-t')); E.bb.push(bar(svg, c.bx, y, 20)); E.bv.push(txt(svg, 0, y + 15, '', 'f21-mono f21-yr-bv')); });
         E.al1 = txt(svg, c.bx, c.alY, 'total cross-sectional area:', 'f21-t');
@@ -554,7 +554,7 @@
       if (!dar) {
         const gy0 = 100, gy1 = 340;
         G.gauge = { gy0, gy1 };
-        txt(svg, 38, gy0 - 10, 'hacim', 'f21-t', { 'text-anchor': 'middle' });
+        txt(svg, 38, gy0 - 10, 'volume', 'f21-t', { 'text-anchor': 'middle' });
         mk('rect', { x: 32, y: gy0, width: 12, height: gy1 - gy0, rx: 3, class: 'f21-ck-gz' }, svg);
         E.gDol = mk('rect', { x: 32, width: 12, rx: 3, class: 'f21-ck-gd' }, svg);
         const fy = gy1 - 0.4 * (gy1 - gy0);
@@ -764,10 +764,10 @@
       E.idl = ideal(0.1, -14, dar ? 'ideal · slope = C' : 'ideal lung · slope = C 0.2 L/cmH₂O', 'f21-t f21-idl f21-halo');
       // insp. etiketi: eğrinin sağında, alt bölümde (halkanın dışında)
       const yi = y(0.075), xi = x(PV.Pi(0.11, C, R)) + 6;
-      E.piL = txt(svg, xi, yi + 4, 'inspirasyon', 'f21-t f21-egrl f21-halo');
-      E.peL = txt(svg, x(PV.Pe(0.16, C, R)) - 8, y(0.16) + 4, 'ekspirasyon', 'f21-t f21-egrl f21-halo', { 'text-anchor': 'end' });
+      E.piL = txt(svg, xi, yi + 4, 'inspiration', 'f21-t f21-egrl f21-halo');
+      E.peL = txt(svg, x(PV.Pe(0.16, C, R)) - 8, y(0.16) + 4, 'expiration', 'f21-t f21-egrl f21-halo', { 'text-anchor': 'end' });
       const harf = (s, P, v, cls, alt) => { const g = mk('g', { class: 'f21-harf ' + cls }, svg); txt(g, x(P), y(v) + 7, s, 'f21-harfT f21-halo', { 'text-anchor': 'middle' }); if (alt && !dar) alt.forEach((a, i) => txt(g, x(P) + 14, y(v) - 4 + i * 13, a, 'f21-t f21-harfA f21-halo')); return g; };
-      E.hX = harf('X', -5.25, 0.44, 'x', ['elastik,', 'stored']);
+      E.hX = harf('X', -5.25, 0.44, 'x', ['elastic,', 'stored']);
       const vy = 0.28;
       E.hY = harf('Y', (PV.Pd(vy, C) + PV.Pi(vy, C, R)) / 2, vy, 'y');
       E.hZ = harf('Z', (PV.Pd(vy, C) + PV.Pe(vy, C, R)) / 2, vy, 'z');
@@ -920,7 +920,7 @@
       normal: { ad: 'Normal', C: 0.2, R: 1, c: '<b>Normal: X 61, Y 33, Z 22 mJ.</b> Elastic work is about 65% of inspiratory work; Z stays within X and expiration is passive. [[K1 s. 88, 90]]' },
       restriktif: { ad: 'Restrictive', C: 0.1, R: 1, c: '<b>Restrictive: compliance 0.10 L/cmH₂O.</b> The diagonal flattens; for a VT of 0.5 L intrapleural pressure falls to −10 cmH₂O. Elastic work (X) doubles (123 mJ), resistive work is unchanged; Z stays within X and expiration is passive. [[K1 s. 90]]' },
       obstruktif: { ad: 'Obstructive', C: 0.2, R: 1.8, c: '<b>Obstructive: resistance ×1.8.</b> Both Y and Z increase and the loop widens (muscle work 121 mJ). Z is still within X but at the limit: if resistance rises a little more, the expiratory curve extends further to the left. [[K1 s. 90–91]]' },
-      koah: { ad: 'KOAH', C: 0.3, R: 2, c: '<b>COPD: resistance ×2.0 and compliance 0.30 L/cmH₂O.</b> The high compliance reduces X (41 mJ), the increased resistance enlarges Z (44 mJ): the expiratory curve bulges to the left of the −5 cmH₂O line. Area A beyond the line (≈10 mJ) is the active work of the expiratory muscles. [[K1 s. 82, 90–91]]' },
+      koah: { ad: 'COPD', C: 0.3, R: 2, c: '<b>COPD: resistance ×2.0 and compliance 0.30 L/cmH₂O.</b> The high compliance reduces X (41 mJ), the increased resistance enlarges Z (44 mJ): the expiratory curve bulges to the left of the −5 cmH₂O line. Area A beyond the line (≈10 mJ) is the active work of the expiratory muscles. [[K1 s. 82, 90–91]]' },
     };
     const st = { tip: 'normal', C: 0.2, R: 1 };
     el.innerHTML = `<div class="f21-ust">
@@ -972,7 +972,7 @@
       txt(svg, lx - lw, ly, 'ideal (slope = C)', 'f21-t f21-hayalT');
       E.hayalL = mk('g', { class: 'f21-hayal' }, svg);
       mk('path', { d: `M${lx - lw - 30} ${ly + 14} h24` }, E.hayalL);
-      txt(E.hayalL, lx - lw, ly + 18, 'normal halka', 'f21-t f21-hayalT');
+      txt(E.hayalL, lx - lw, ly + 18, 'normal ring', 'f21-t f21-hayalT');
       E.X = mk('path', { class: 'f21-alan x' }, svg);
       E.Y = mk('path', { class: 'f21-alan y' }, svg);
       E.Z = mk('path', { class: 'f21-alan z' }, svg);
@@ -987,7 +987,7 @@
       const harf = (s, cls) => txt(svg, 0, 0, s, 'f21-harfT2 f21-halo ' + cls, { 'text-anchor': 'middle' });
       E.hX = harf('X', 'x'); E.hY = harf('Y', 'y'); E.hZ = harf('Z', 'z'); E.hA = harf('A', 'a');
       E.aL = dar ? null : mk('g', { class: 'f21-aL' }, svg);
-      if (E.aL) { mk('rect', { x: x(-2) + 8, y: y(0.47) - 10, width: 12, height: 12, class: 'f21-alan a' }, E.aL); mk('rect', { x: x(-2) + 8, y: y(0.47) - 10, width: 12, height: 12, fill: 'url(#f21-tarama-d)' }, E.aL); txt(E.aL, x(-2) + 26, y(0.47), 'A · active', 'f21-t f21-aLT'); txt(E.aL, x(-2) + 8, y(0.47) + 15, 'ekspirasyon', 'f21-t f21-aLT'); }
+      if (E.aL) { mk('rect', { x: x(-2) + 8, y: y(0.47) - 10, width: 12, height: 12, class: 'f21-alan a' }, E.aL); mk('rect', { x: x(-2) + 8, y: y(0.47) - 10, width: 12, height: 12, fill: 'url(#f21-tarama-d)' }, E.aL); txt(E.aL, x(-2) + 26, y(0.47), 'A · active', 'f21-t f21-aLT'); txt(E.aL, x(-2) + 8, y(0.47) + 15, 'expiration', 'f21-t f21-aLT'); }
       const c = yum.simdi();
       ciz(c ? c.C : st.C, c ? c.R : st.R);
     };
@@ -1045,7 +1045,7 @@
       if (E.hayal) { const nrm = st.tip === 'normal'; E.hayal.style.display = nrm ? 'none' : ''; E.hayalL.style.display = nrm ? 'none' : ''; }
       yum.set({ C, R }, ani);
       if (st.tip) cap.yaz(TIP[st.tip].c);
-      else cap.yaz(`<b>C ${fmt(C, 2)} L/cmH₂O, resistance ×${fmt(R, 1)}: expiration ${aktif ? 'aktif' : 'pasif'}.</b> X ${r0(X)}, Y ${r0(Y)}, Z ${r0(Z)}${aktif ? ', A ' + r0(A) : ''} mJ. ${aktif ? 'Z extends beyond X. The expiratory muscles supply the additional work represented by A.' : 'Z within X: the stored energy is enough for expiration.'} ${Rk > 3 ? 'At this compliance, expiration stays passive over the whole range of resistance.' : 'The highest resistance at which expiration stays passive at this compliance: ×' + fmt(Rk, 2) + '.'} [[K1 s. 90–91]]`);
+      else cap.yaz(`<b>C ${fmt(C, 2)} L/cmH₂O, resistance ×${fmt(R, 1)}: expiration ${aktif ? 'active' : 'pasif'}.</b> X ${r0(X)}, Y ${r0(Y)}, Z ${r0(Z)}${aktif ? ', A ' + r0(A) : ''} mJ. ${aktif ? 'Z extends beyond X. The expiratory muscles supply the additional work represented by A.' : 'Z within X: the stored energy is enough for expiration.'} ${Rk > 3 ? 'At this compliance, expiration stays passive over the whole range of resistance.' : 'The highest resistance at which expiration stays passive at this compliance: ×' + fmt(Rk, 2) + '.'} [[K1 s. 90–91]]`);
     };
     const eslesen = () => Object.keys(TIP).find((k) => Math.abs(TIP[k].C - st.C) < 1e-6 && Math.abs(TIP[k].R - st.R) < 1e-6) || null;
     el.addEventListener('click', (e) => {
@@ -1090,10 +1090,10 @@
     };
     const KUTU = [
       { k: 'gogus', t: 'e', ad: ['Chest wall'], yon: ['outward'], cip: ['Obesity'] },
-      { k: 'yuzey', t: 'e', ad: ['Alveolar surface', 'gerilimi'], yon: ['inward'], cip: ['Infant RDS', 'surfactant ↓'] },
-      { k: 'parankim', t: 'e', ad: ['Lung', 'parankimi'], yon: ['inward'], cip: ['Pulmonary fibrosis', 'kompliyans ↓'] },
+      { k: 'yuzey', t: 'e', ad: ['Alveolar surface', 'tension'], yon: ['inward'], cip: ['Infant RDS', 'surfactant ↓'] },
+      { k: 'parankim', t: 'e', ad: ['Lung', 'parenchyma'], yon: ['inward'], cip: ['Pulmonary fibrosis', 'compliance ↓'] },
       { k: 'doku', t: 'r', ad: ['Tissue resistance'], yon: ['tissues rub against', 'each other'], cip: ['Pulmonary fibrosis', 'interstitial tissue ↑'] },
-      { k: 'havayolu', t: 'r', ad: ['Airway', 'direnci'], yon: ['gaz–gaz, gaz–duvar', 'friction'], not: ['turbulence + radius', '→ following sections'] },
+      { k: 'havayolu', t: 'r', ad: ['Airway', 'resistance'], yon: ['gas–gas, gas–wall', 'friction'], not: ['turbulence + radius', '→ following sections'] },
     ];
     const ARIA = 'Components of the work of breathing: elastic work is done against three forces and is partly stored, resistive work is done against tissue and airway resistance and is dissipated as heat';
 
@@ -1191,7 +1191,7 @@
       mk('rect', { x: 463, y: 132, width: 23.7, height: 16, class: 'f21-bl-doku' }, sR);
       mk('rect', { x: 486.7, y: 132, width: 213.3, height: 16, class: 'f21-bl-hy' }, sR);
       yazi(sR, 593, 144, 'airway · remainder', 'f21-bl-k ink', mid);
-      yazi(sR, 450, 144, 'doku ≈ %10', 'f21-bl-k ink', son);
+      yazi(sR, 450, 144, 'tissue ≈ 10%', 'f21-bl-k ink', son);
       mk('line', { x1: 454, y1: 140, x2: 470, y2: 140, class: 'f21-bl-kk' }, sR);
       // kılavuz çizgiler
       const XS = [20, 157, 294, 436, 573], BW = 127, Y0 = 174, H = 168;
@@ -1257,7 +1257,7 @@
       const xD = xE + 1 + (X1 - xE - 1) * 0.1;
       mk('rect', { x: xE + 1, y: 211, width: xD - xE - 1, height: 13, class: 'f21-bl-doku' }, sR);
       mk('rect', { x: xD, y: 211, width: X1 - xD, height: 13, class: 'f21-bl-hy' }, sR);
-      yazi(sR, xE - 12, 222, 'doku ≈ %10', 'f21-bl-k ink', son);
+      yazi(sR, xE - 12, 222, 'tissue ≈ 10%', 'f21-bl-k ink', son);
       mk('line', { x1: xE - 9, y1: 218, x2: xE + 5, y2: 218, class: 'f21-bl-kk' }, sR);
       yazi(sR, X1, 240, 'airway · remainder', 'f21-bl-k ink', son);
       // satırlar

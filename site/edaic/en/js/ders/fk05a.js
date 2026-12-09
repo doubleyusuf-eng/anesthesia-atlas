@@ -13,9 +13,9 @@
 
   VIZ.fk05a_titresim = el => SEKIL.sahne(el, {
     ...olcu(208), baslik: 'Wave travelling to the right through air and along a rope', hareket: true, sure: 4,
-    secenek: secim('Medium', ['Hava', 'Taut rope']),
+    secenek: secim('Medium', ['Air', 'Taut rope']),
     ciz(S, t, p) {
-      const hava = p.tur === 'Hava', sol = 53, sag = S.w - 17, y = 106;
+      const hava = p.tur === 'Air', sol = 53, sag = S.w - 17, y = 106;
       const faz = u => tau * (1.6 * u - t / 4);
       let svg = S.t(16, 25, hava ? 'Compression and rarefaction in air' : 'Transverse wave on a taut rope', { c: 'b' }) +
         S.ok([ [sol, 47], [sag, 47]], { renk: 'muted', w: 1.4 });
@@ -42,7 +42,7 @@
       return svg + S.ok(hava ? [ [x - 22, 164], [x + 22, 164]] : [ [x, 151], [x, 177]], { renk: 'clin', cift: true }) +
         S.t(x, 200, hava ? 'Movement of the marked particle' : 'Movement of the mark on the rope', orta);
     },
-    metin: p => p.tur === 'Hava' ? 'As the particle oscillates to and fro, the compression travels to the right. [[K6 s. 76–79]]' :
+    metin: p => p.tur === 'Air' ? 'As the particle oscillates to and fro, the compression travels to the right. [[K6 s. 76–79]]' :
       'The mark on the rope oscillates perpendicular to the direction in which the wave travels. [[K6 s. 77]]',
   });
 
@@ -58,7 +58,7 @@
         S.t(X(dalgaBoyu / 2), Y(-1.18) - 5, 'λ', orta);
     },
     okuma: p => 'In dry air, sound travels at ≈ 340 m/s and its wavelength is ≈ ' + sayi(340 / p.f) +
-      ' m, and the duration of one oscillation is ≈ ' + sayi(1000 / p.f) + ' ms olur. [[K6 s. 77–80]]',
+      ' m, and the duration of one oscillation is ≈ ' + sayi(1000 / p.f) + ' ms. [[K6 s. 77–80]]',
   });
 
   VIZ.fk05a_periyot = el => SEKIL.grafik(el, {

@@ -35,7 +35,7 @@ VERI.sorular['fiz32-3'] = {
 
 const D32_NAV = [
   ['d32-oer', 'Oxygen balance'], ['d32-aks', 'ACS and diagnosis'], ['d32-belirti', 'Symptoms and pain'],
-  ['d32-tip', 'Types of MI'], ['d32-ekg', 'EKG'], ['d32-tedavi', 'Treatment and injury'],
+  ['d32-tip', 'Types of MI'], ['d32-ekg', 'ECG'], ['d32-tedavi', 'Treatment and injury'],
   ['d32-iri', 'Reperfusion injury'], ['d32-onkos', 'Preconditioning'],
   ['d32-p1', 'Part I'], ['d32-p2', 'Part II'], ['d32-ozet', 'Summary'],
 ];

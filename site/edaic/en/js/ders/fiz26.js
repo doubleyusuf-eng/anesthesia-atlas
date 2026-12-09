@@ -108,21 +108,21 @@
     };
     const IL = [
       { k: 'uyanik', ad: 'Awake', rr: 15, vt: 500, h: {}, cap: null },
-      { k: 'volatil', ad: 'Volatile agent', rr: 20, vt: 350, h: { 1: ['c', 'CO₂ response blunted'], 2: ['c', 'response reduced'], 4: ['o', 'bronkodilatasyon'], 8: ['c', 'HPV impaired'] },
+      { k: 'volatil', ad: 'Volatile agent', rr: 20, vt: 350, h: { 1: ['c', 'CO₂ response blunted'], 2: ['c', 'response reduced'], 4: ['o', 'bronchodilatation'], 8: ['c', 'HPV impaired'] },
         cap: '<b>Volatile agent.</b> The effect of inhalational agents is dose-dependent: respiratory rate increases and tidal volume decreases. The ventilatory response to hypercapnia is blunted; the blunting follows the order enflurane > desflurane > isoflurane > sevoflurane > halothane, and N₂O has no effect. With shallow breathing dead space accounts for a larger fraction of each breath, so alveolar ventilation falls even if minute ventilation stays the same. Volatile agents also dilate the small airways and impair hypoxic pulmonary vasoconstriction. [[K1 s. 107]] [[K1 s. 91, 100]]' },
       { k: 'propofol', ad: 'IV induction (propofol)', rr: 0, vt: 0, h: { 1: ['c', 'depression, apnoea'], 2: ['c', 'response to hypoxaemia abolished'], 3: ['c', 'reflexes suppressed (LMA)'] },
         cap: '<b>Intravenous induction.</b> Induction is followed by brief respiratory stimulation, then the respiratory centre is suddenly depressed: tidal volume falls and apnoea may develop, especially with propofol. Propofol suppresses the laryngeal reflexes (a laryngeal mask can be inserted) and is thought to abolish the response of the peripheral chemoreceptors to hypoxaemia. [[K1 s. 107]]' },
       { k: 'ketamin', ad: 'Ketamine', rr: 15, vt: 480, h: { 1: ['o', 'spontaneous ventilation preserved'], 3: ['o', 'reflexes preserved'] },
         cap: '<b>Ketamine.</b> It differs from the other intravenous agents: it maintains cardiovascular stability and preserves airway reflexes and spontaneous ventilation. [[K1 s. 107]]' },
-      { k: 'opioid', ad: 'Opioid', rr: 8, vt: 500, h: { 1: ['c', 'RR decreases, CO₂ response blunted; cough suppressed'], 4: ['w', 'morfin: histamin'], 6: ['c', 'wooden chest (rare)'] },
+      { k: 'opioid', ad: 'Opioid', rr: 8, vt: 500, h: { 1: ['c', 'RR decreases, CO₂ response blunted; cough suppressed'], 4: ['w', 'morphine: histamine'], 6: ['c', 'wooden chest (rare)'] },
         cap: '<b>Opioid.</b> The respiratory centre is depressed: respiratory rate decreases and the ventilatory response to hypercapnia is blunted. The cough reflex is suppressed; morphine can trigger bronchospasm in susceptible patients through histamine release; chest wall rigidity is rarely seen after rapid intravenous injection of potent opioids. According to Chapter 22, the effect lies in the respiratory centre in the medulla, not in the chemoreceptors. [[K1 s. 107]] [[K1 s. 96]]' },
       { k: 'benzo', ad: 'Benzodiazepine', rr: 10, vt: 450, h: { 1: ['c', 'RR decreases, CO₂ response blunted'] },
         cap: '<b>Benzodiazepine.</b> It depresses the respiratory centre: respiratory rate decreases and the ventilatory response to hypercapnia is blunted. [[K1 s. 107]]' },
-      { k: 'kas', ad: 'Muscle relaxant', rr: 0, vt: 0, h: { 5: ['c', 'paralysis; mechanical ventilation'], 4: ['w', 'atrakuryum: histamin'] },
+      { k: 'kas', ad: 'Muscle relaxant', rr: 0, vt: 0, h: { 5: ['c', 'paralysis; mechanical ventilation'], 4: ['w', 'atracurium: histamine'] },
         cap: '<b>Muscle relaxant.</b> The most prominent effect is respiratory muscle paralysis: mechanical ventilation is required, and the block must be adequately reversed to prevent postoperative respiratory failure. Atracurium can cause bronchospasm through histamine release; suxamethonium and mivacurium can cause prolonged weakness in patients with low plasma cholinesterase levels. [[K1 s. 107]]' },
       { k: 'nsaii', ad: 'NSAID', rr: 15, vt: 500, h: { 4: ['w', 'bronchospasm in susceptible asthmatics'] },
         cap: '<b>NSAID.</b> It has no effect on the respiratory centre or muscles; it can trigger bronchospasm in susceptible asthmatics. [[K1 s. 108]]' },
-      { k: 'spinal', ad: 'High spinal block', rr: 16, vt: 420, h: { 6: ['c', 'intercostal weakness'], 7: ['o', 'korunur (C3–5)'] },
+      { k: 'spinal', ad: 'High spinal block', rr: 16, vt: 420, h: { 6: ['c', 'intercostal weakness'], 7: ['o', 'preserved (C3–5)'] },
         cap: '<b>High spinal block.</b> Intrathecal local anaesthetic can rise high enough to cause weakness of the intercostal muscles; this is most common in obstetric anaesthesia, where the sensory level is typically T2–T4. Tidal volume may fall slightly, but because the diaphragm is innervated by the C3–5 roots it continues to work unless the block is exceptionally high. [[K1 s. 108]]' },
     ];
     const BY = Object.fromEntries(IL.map((d) => [d.k, d]));
@@ -290,7 +290,7 @@
         <p class="f26-formul" aria-live="polite"></p>
       </div>
       <div class="f26-tp-olu" hidden>
-        <div class="f26-ctl">${segHtml('Hasta', 'has', [['eris', 'Adult 70 kg'], ['cocuk', 'Child 16 kg']], s.hasta)}${segHtml('Strategy', 'str', [['ve', '<span class="f26-gvh">V̇<sub>E</sub></span> constant'], ['va', '<span class="f26-gvh">V̇<sub>A</sub></span> constant']], s.str)}</div>
+        <div class="f26-ctl">${segHtml('Patient', 'has', [['eris', 'Adult 70 kg'], ['cocuk', 'Child 16 kg']], s.hasta)}${segHtml('Strategy', 'str', [['ve', '<span class="f26-gvh">V̇<sub>E</sub></span> constant'], ['va', '<span class="f26-gvh">V̇<sub>A</sub></span> constant']], s.str)}</div>
         <label class="f26-rng"><span>Mechanical dead space <b data-o="m"></b></span><input type="range" min="0" max="150" step="5" value="50" aria-label="Mechanical dead space, mL" data-r="m"></label>
         <div class="f26-tp-bant"></div>
       </div>`;
@@ -307,7 +307,7 @@
       L = { K };
       let h = `<circle class="f26-tp-duvar" cx="${K.cx}" cy="${K.cy}" r="${K.ro}"/><circle class="f26-tp-lumen" cx="${K.cx}" cy="${K.cy}" r="10"/>`;
       h += `<circle class="f26-tp-ref" cx="${K.cx}" cy="${K.cy}" r="${r1(8 * K.k)}"/>`;
-      h += T(K.cx, K.cy - 8 * K.k - 5, 'f26-tp-reft f26-hale', 'referans 8,0 mm', 'middle');
+      h += T(K.cx, K.cy - 8 * K.k - 5, 'f26-tp-reft f26-hale', 'reference 8.0 mm', 'middle');
       h += T(K.cx, K.ty, 'f26-tp-cap', '', 'middle');
       kesK.innerHTML = svgAc(K.W, K.H, '', 'Tube cross-section: lumen radius is proportional to the selected internal diameter; the dashed circle is the 8.0 mm reference lumen', h);
       E.lumen = kesK.querySelector('.f26-tp-lumen'); E.capT = kesK.querySelector('.f26-tp-cap');
@@ -386,7 +386,7 @@
       h += T(P.vbx + P.vbw, 14, 'f26-ax', `${VD('A')} (mL/dk)`, 'end');
       const satir = (i, mek, vt, vaV) => {
         const y = P.rows[i];
-        const parca = [['anatomik', H.vda, 'w'], ['mekanik', mek, 'a'], ['alveoler', vt - H.vda - mek, 'o']].filter((p) => p[1] > 0);
+        const parca = [['anatomical', H.vda, 'w'], ['mechanical', mek, 'a'], ['alveolar', vt - H.vda - mek, 'o']].filter((p) => p[1] > 0);
         let x = P.bx, g = '';
         const segs = [];
         parca.forEach(([ad, v, c]) => {
@@ -491,7 +491,7 @@
     const frcDeg = (i) => FRC[i] + HAS[s.has].d;
 
     el.innerHTML = `${adimHtml(ADIM, 'Play')}
-      <div class="f26-ctl">${segHtml('Hasta', 'has', Object.entries(HAS).map(([k, h]) => [k, h.ad]), s.has)}${segHtml('Preoxygenation', 'o2', [['hava', 'Hava'], ['o2', '%100 O₂']], s.o2)}</div>
+      <div class="f26-ctl">${segHtml('Patient', 'has', Object.entries(HAS).map(([k, h]) => [k, h.ad]), s.has)}${segHtml('Preoxygenation', 'o2', [['hava', 'Air'], ['o2', '%100 O₂']], s.o2)}</div>
       <div class="f26-frc-ust"><span class="tag f26-durum"></span><span class="f26-frc-adim"></span></div>
       <div class="f26-frc-graf"></div>
       <div class="f26-frc-o2"><dl class="f26-oku f26-oku-2"></dl><p class="f26-not"></p></div>`;
@@ -971,7 +971,7 @@
       const r = v / q;
       if (r >= 1.6) return ['high V̇/Q̇', 'w'];
       if (r < 0.7) return ['low V̇/Q̇', 'w'];
-      return [fio2 ? 'uyumlu · PAO₂ ↑' : 'uyumlu', 'o'];
+      return [fio2 ? 'compatible · PAO₂ ↑' : 'compatible', 'o'];
     };
     const guncelle = (aninda) => {
       const d = D[s.i];

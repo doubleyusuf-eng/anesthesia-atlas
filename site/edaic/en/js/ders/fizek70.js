@@ -28,7 +28,7 @@
     el.innerHTML = `<div class="fek70-ctl"><label class="fek70-rng"><span>pH <b data-o="pH"></b></span><input type="range" min="6" max="8" step="0.05" value="7" aria-label="pH"></label>${seg('Quick select', 'h', [['7.00', 'Intracellular (7.0)'], ['7.40', 'Plasma (7.4)']], '7.00')}</div>
       <p class="fek70-oku" data-o="oku"></p><div class="fek70-gv"></div>`;
     const rng = el.querySelector('input'), gv = el.querySelector('.fek70-gv');
-    const nit = (B) => (B >= 0.8 ? 'strong' : B >= 0.4 ? 'orta' : 'weak');
+    const nit = (B) => (B >= 0.8 ? 'strong' : B >= 0.4 ? 'medium' : 'weak');
     function hucre(ox, oy, w, h, narrow, B) {
       let s = `<g transform="translate(${ox} ${oy})">`;
       const nb = Math.round(8 * B);
@@ -77,7 +77,7 @@
       else gv.innerHTML = svgA('0 0 360 195', 'Intracellular buffers: protein and phosphate') + hucre(0, 0, 360, 195, true, Bp) + '</svg>' + svgA('0 0 360 296', 'Change in buffer strength with pH: protein/phosphate and bicarbonate curves') + egri(0, 0, 360, 296, true) + '</svg>';
       el.querySelector('[data-o=pH]').textContent = fmt(pH, 2);
       rng.setAttribute('aria-valuetext', 'pH ' + fmt(pH, 2));
-      el.querySelector('[data-o=oku]').innerHTML = `<b>pH ${fmt(pH, 2)}</b> · protein/fosfat: <b class="fek70-pro">${nit(Bp)}</b> · bikarbonat: <b class="fek70-bik">${nit(Bb)}</b>`;
+      el.querySelector('[data-o=oku]').innerHTML = `<b>pH ${fmt(pH, 2)}</b> · protein/phosphate: <b class="fek70-pro">${nit(Bp)}</b> · bicarbonate: <b class="fek70-bik">${nit(Bb)}</b>`;
       kapAc(el, pH < 6.8 - 1e-6 ? 'Below the pKa, buffering again becomes weaker as pH moves further from the pKa. Buffering is strongest at pH = pKa. [[K2 s. 257]]'
         : pH <= 7.1 + 1e-6 ? 'Intracellular pH range: pH is close to the pKa of protein and phosphate (≈ 6.8), so both buffers are in their most effective range. [[K2 s. 257]]'
         : pH < 7.6 - 1e-6 ? 'As pH rises, it moves away from the pKa and the strength of the protein/phosphate buffer falls; at pH 7.4, the gap is even greater for the bicarbonate system, which has a pKa of 6.1. [[K2 s. 257]] [[K1 s. 332]]'
@@ -126,7 +126,7 @@
         for (let i = 0; i < 8; i++) { const b = rb[i % rb.length], x = b[0] + (cx + sp[i][0] - b[0]) * f, y = b[1] + (vy + 18 + sp[i][1] * (narrow ? 0.7 : 1) + (i % 2) * 50 - b[1]) * f; s += dot('hco', x, clamp(y, vy + 16, vb - tw / 2 - 4), 4.2); }
         if (step === 2 && f < 1) s += T(cx + tw / 2 + 8, vy + 30, 'Hb binds H⁺', 'fek70-not');
       }
-      s += T(cx + tw / 2 + 8, vy + 14, 'kan', 'fek70-not');
+      s += T(cx + tw / 2 + 8, vy + 14, 'blood', 'fek70-not');
       const ph = step === 1 ? '7,40' : step === 2 ? '…' : '7,19', hc = step === 1 ? '24,4' : step === 2 ? '…' : '30,6';
       s += okuma(narrow ? 10 : 20, h - (narrow ? 28 : 46), w - (narrow ? 20 : 40), ph, hc, false, narrow);
       return s;

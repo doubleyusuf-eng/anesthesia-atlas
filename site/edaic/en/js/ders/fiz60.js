@@ -114,7 +114,7 @@
       mk('rect', { x: rx0, y: 4, width: 120, height: 34, rx: 17, class: 'f60-bx' }, root); tx(root, W / 2, 26, 'Pain', 'f60-b', 'middle');
       clickable(root, 'Pain', () => pick(null)); rects.root = root.firstChild;
       let y1, y2;
-      const SUR = [['akut', 'Acute', [['old definition: < 12 weeks', 'f60-old']], { strip: 'var(--c-basic)' }], ['kronik', 'Chronic', [['eski: > 12 hafta', 'f60-old'], ['today: pain beyond the expected healing time', '']], { strip: 'var(--c-basic)' }]];
+      const SUR = [['akut', 'Acute', [['old definition: < 12 weeks', 'f60-old']], { strip: 'var(--c-basic)' }], ['kronik', 'Chronic', [['old definition: > 12 weeks', 'f60-old'], ['today: pain beyond the expected healing time', '']], { strip: 'var(--c-basic)' }]];
       const KAY = (x, w, y) => {
         y += box(x, y, w, 'nosi', 'Nociceptive', [['stimulation of nociceptors', '']], { strip: 'var(--c-clin)' }) + 8;
         y += box(x + 20, y, w - 20, 'yuz', 'Superficial (cutaneous)', [['skin damage · sharp, well localised', '']], { strip: 'var(--c-clin)', mark: 3.5 }) + 8;
@@ -153,7 +153,7 @@
       '<b>3 · First pain.</b> The signal travels at ≈ 20 m/s along the myelinated Aδ fibre, which is thicker than a C fibre. It arrives first and produces sharp, well localised pain. [[K1 s. 272]]',
       '<b>4 · Second pain.</b> The signal travels at 0.5–4.0 m/s along the thin, unmyelinated C fibre. It arrives much later and produces the dull, poorly localised pain that follows the first pain. [[K1 s. 272–273]]',
     ];
-    const MED = [['K⁺', 'damaged cell'], ['Histamine', 'mast cell'], ['Bradykinin ↑', 'inflamasyon'], ['Leukotrienes, prostaglandins (synthesis)', 'membrane damage'], ['Serotonin (vascular damage)', 'trombosit']];
+    const MED = [['K⁺', 'damaged cell'], ['Histamine', 'mast cell'], ['Bradykinin ↑', 'inflammation'], ['Leukotrienes, prostaglandins (synthesis)', 'membrane damage'], ['Serotonin (vascular damage)', 'platelet']];
     return mount(el, (N) => {
       const W = N ? 360 : 720, rowH = 58, hz = 30 + 5 * rowH + 8;
       const ex = N ? 330 : 205; // sinir ucu x
@@ -212,7 +212,7 @@
       const sx0 = N ? 14 : 255, sx1 = N ? 346 : 700, sy = stripY + (N ? 60 : 44);
       tx(svg, sx0, stripY - 4, 'Perception', 'f60-b');
       mk('line', { x1: sx0, y1: sy, x2: sx1, y2: sy, stroke: 'var(--line)', 'stroke-width': 2 }, svg);
-      tx(svg, sx1, sy + 18, 'zaman →', 'f60-s f60-m', 'end');
+      tx(svg, sx1, sy + 18, 'time →', 'f60-s f60-m', 'end');
       const sc = (sx1 - sx0) / 10.5; // saniye başına piksel (0..10 sn)
       const trace = mk('path', { d: '', fill: 'none', stroke: 'var(--crit)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, svg);
       const lab1 = tx(svg, sx0, sy - (N ? 46 : 36), 'First pain: sharp,\nwell localised', 'f60-s f60-b', 'start'); lab1.style.opacity = 0;
@@ -251,7 +251,7 @@
       const rng = H('input', '', null, rl); rng.type = 'range'; rng.min = 0.2; rng.max = 1; rng.step = 0.05; rng.value = S.d; rng.setAttribute('aria-label', 'Distance (nociceptor–spinal cord)');
       const scale = H('div', 'f60-scale', '<span>short</span><span>long</span>', ctl);
       const oran = H('p', 'f60-oran', 'C is ≈ 5–40 times slower than Aδ (20 / 4.0 and 20 / 0.5)', ctl);
-      const lbl = () => { rl.querySelector('b').textContent = S.d < 0.45 ? 'short' : S.d < 0.8 ? 'orta' : 'uzun'; };
+      const lbl = () => { rl.querySelector('b').textContent = S.d < 0.45 ? 'short' : S.d < 0.8 ? 'medium' : 'long'; };
       lbl();
       rng.addEventListener('input', () => { S.d = +rng.value; lbl(); if (RM || S.t >= TF + tC()) S.t = RM ? 99 : S.t; draw(); });
       play.addEventListener('click', () => { S.t = RM ? 99 : 0; S.run = !RM; play.textContent = '↺ Restart'; S.cap = -1; draw(); });
@@ -580,11 +580,11 @@
       tx(svg, px, gy, 'Second-order neuron membrane potential', 'f60-s f60-b');
       mk('rect', { x: px, y: gy + 8, width: pw, height: gh, rx: 8, fill: 'var(--paper)', stroke: 'var(--line)' }, svg);
       mk('line', { x1: px + 6, y1: g0, x2: px + pw - 6, y2: g0, stroke: 'var(--muted)', 'stroke-width': 1, 'stroke-dasharray': '2 3' }, svg);
-      tx(svg, px + pw - 8, g0 + 13, 'dinlenim', 'f60-s f60-m', 'end');
+      tx(svg, px + pw - 8, g0 + 13, 'resting', 'f60-s f60-m', 'end');
       mk('line', { x1: px + 6, y1: g0 - 0.5 * gk, x2: px + pw - 6, y2: g0 - 0.5 * gk, stroke: 'var(--crit)', 'stroke-width': 1, 'stroke-dasharray': '5 3' }, svg);
       tx(svg, px + 8, g0 - 0.5 * gk - 4, 'threshold', 'f60-s f60-crit');
       const trace = mk('path', { d: '', fill: 'none', stroke: 'var(--c-clin)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, svg);
-      const hyp = tx(svg, px + 8, g0 + 30, 'hiperpolarize', 'f60-s f60-b f60-clin'); hyp.style.opacity = 0;
+      const hyp = tx(svg, px + 8, g0 + 30, 'hyperpolarised', 'f60-s f60-b f60-clin'); hyp.style.opacity = 0;
       const atesle = tx(svg, px + pw - 8, gy + 28, '', 'f60-s f60-b f60-crit', 'end');
       // zaman → potansiyel
       const vOf = (tau, pre, post) => {
@@ -630,7 +630,7 @@
         apo.setAttribute('cy', 302);
       };
       const btn = H('div', 'btn-row', '<button type="button" class="btn" data-go="1">▶ Send stimulus</button>', el);
-      H('p', 'f60-leg', '<span class="f60-tri"></span> endojen opioidler: enkefalin, endorfin, dinorfin', el);
+      H('p', 'f60-leg', '<span class="f60-tri"></span> endogenous opioids: enkephalin, endorphin, dynorphin', el);
       const render = () => { if (RM) draw(1.45, T); else draw(Math.min(S.tau, T), Math.min(S.tau, T)); };
       const onClick = (e) => {
         const m = e.target.closest('[data-m]'), g = e.target.closest('[data-go]');
@@ -803,7 +803,7 @@
         pt.style.stroke = y > THR ? 'var(--crit)' : 'var(--ink)';
         mek.innerHTML = '<b>' + { hasar: 'Injured area', cevre: 'Surrounding tissue', sag: 'Healthy skin' }[S.z] + ':</b> ' + MEK[S.z];
         mt.querySelector('i').style.width = (y * 100).toFixed(0) + '%';
-        mt.querySelector('[data-o=s]').textContent = y < THR ? '· subthreshold, no pain' : y < 0.65 ? '· orta' : y < 0.85 ? '· belirgin' : '· severe';
+        mt.querySelector('[data-o=s]').textContent = y < THR ? '· subthreshold, no pain' : y < 0.65 ? '· medium' : y < 0.85 ? '· belirgin' : '· severe';
         tg.setAttribute('aria-pressed', String(S.n)); tg.classList.toggle('ghost', !S.n);
         press(ctl, '[data-z]', S.z, 'data-z'); press(ctl, '[data-u]', S.u, 'data-u');
         say();
@@ -842,7 +842,7 @@
       const strip = { x0: X(0.03), w: X(0.94), y: ay + (N ? 86 : 92) };
       tx(svg, strip.x0, strip.y - 8, 'firing trace', 'f60-s f60-b');
       mk('rect', { x: strip.x0, y: strip.y, width: strip.w, height: 34, rx: 6, fill: 'var(--paper)', stroke: 'var(--line)' }, svg);
-      tx(svg, strip.x0 + strip.w, strip.y + 50, 'zaman →', 'f60-s f60-m', 'end');
+      tx(svg, strip.x0 + strip.w, strip.y + 50, 'time →', 'f60-s f60-m', 'end');
       const ticks = TK[S.v].map((t) => mk('line', { x1: strip.x0 + (t / T) * strip.w, x2: strip.x0 + (t / T) * strip.w, y1: strip.y + 5, y2: strip.y + 29, stroke: 'var(--crit)', 'stroke-width': 2.5, opacity: 0 }, svg));
       const ectL = tx(svg, strip.x0, strip.y + 50, 'ectopic action potentials', 'f60-s f60-b f60-crit'); ectL.style.opacity = 0;
       let upd;
@@ -850,8 +850,8 @@
         const vx0 = X(0.1), vx1 = X(0.62);
         const ves = mk('rect', { x: vx0, y: 28, width: vx1 - vx0, height: 20, rx: 10, fill: 'var(--crit-soft)', stroke: 'var(--crit)', 'stroke-width': 2 }, svg);
         tx(svg, vx0, 22, 'blood vessel', 'f60-s f60-m');
-        const isk = tx(svg, (vx0 + vx1) / 2, 43, 'iskemi', 'f60-s f60-b f60-crit', 'middle'); isk.style.opacity = 0;
-        const demy = tx(svg, X(0.03) + 3.5 * L + 3, ay - 22, 'demiyelinizasyon', 'f60-s f60-b f60-crit', 'middle'); demy.style.opacity = 0;
+        const isk = tx(svg, (vx0 + vx1) / 2, 43, 'ischaemia', 'f60-s f60-b f60-crit', 'middle'); isk.style.opacity = 0;
+        const demy = tx(svg, X(0.03) + 3.5 * L + 3, ay - 22, 'demyelination', 'f60-s f60-b f60-crit', 'middle'); demy.style.opacity = 0;
         const bx0 = X(0.03) + 2 * L + 6, bx1 = X(0.03) + 5 * L - 6;
         const bubX = N ? 310 : X(0.89), bub = mk('g', {}, svg);
         mk('ellipse', { cx: bubX, cy: ay, rx: N ? 46 : 54, ry: 30, fill: 'var(--crit-soft)', stroke: 'var(--crit)', 'stroke-width': 2 }, bub); tx(bub, bubX, ay - 4, 'stabbing /\nburning pain', 'f60-s f60-b f60-crit', 'middle'); bub.style.opacity = 0;
@@ -922,7 +922,7 @@
       4: '<b>Osteoporosis.</b> Develops in the underlying bone. [[K1 s. 275]]',
       5: '<b>Neuropathic pain.</b> Hyperalgesia and allodynia are common. [[K1 s. 275]]',
     };
-    const LST = [['Vasomotor', 'warmer or colder than the opposite limb'], ['Sudomotor', 'sweating altered (decreased in the book)'], ['Hair and nails', 'growth decreased'], ['Bone', 'osteoporoz'], ['Neuropathic pain', 'hyperalgesia and allodynia common']];
+    const LST = [['Vasomotor', 'warmer or colder than the opposite limb'], ['Sudomotor', 'sweating altered (decreased in the book)'], ['Hair and nails', 'growth decreased'], ['Bone', 'osteoporosis'], ['Neuropathic pain', 'hyperalgesia and allodynia common']];
     return mount(el, () => {
       const wrapE = H('div', 'f60-kr', '', el);
       const svg = svgIn(wrapE, 340, 300, 'Comparison of the healthy and affected limbs: vasomotor, sudomotor, hair and nail, bone and neuropathic pain findings');

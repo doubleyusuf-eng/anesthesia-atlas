@@ -73,7 +73,7 @@
     const yt = Array.from({ length: 7 }, (_, v) => `<text class="f13-tk" x="45" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('');
     el.innerHTML = `
       <div class="f13-kont">
-        ${segHtml('Example', 'ornek', [['normal', 'Normal'], ['astim', 'Asthma'], ['koah', 'KOAH'], ['restr', 'Restrictive']], 'normal')}
+        ${segHtml('Example', 'ornek', [['normal', 'Normal'], ['astim', 'Asthma'], ['koah', 'COPD'], ['restr', 'Restrictive']], 'normal')}
         <div class="f13-dug">
           <button type="button" class="btn ghost f13-tog" data-bd aria-pressed="false" disabled>After bronchodilator (15 min)</button>
           <button type="button" class="btn" data-ufle>▶ Blow</button>
@@ -123,7 +123,7 @@
     const ak = () => (bd && O[ornek].bd ? Object.assign({ renk: O[ornek].renk }, O[ornek].bd) : O[ornek]);
     const yorum = (o) => {
       const r = o.fev / o.fvc, pf = (o.fev / BEK.fev) * 100, pv = (o.fvc / BEK.fvc) * 100;
-      if (r < 0.7 && pf < 80) return ['crit', `Obstructive · ${pf >= 50 ? 'hafif' : pf >= 30 ? 'orta' : 'severe'} (book)`];
+      if (r < 0.7 && pf < 80) return ['crit', `Obstructive · ${pf >= 50 ? 'mild' : pf >= 30 ? 'moderate' : 'severe'} (book)`];
       if (r >= 0.7 && pv < 80) return ['basic', 'Restrictive pattern'];
       return ['ok', 'Normal'];
     };
@@ -292,7 +292,7 @@
       // üstteki eşiğin etiketi sağda çizginin üstünde, alttakinin solda çizginin altında: ölçümler bu iki yere hiç düşmez
       const etiket = (t, v, ust) => at(t, ust ? { x: 402, y: Y(v) - 6, 'text-anchor': 'end' } : { x: 58, y: Y(v) + 16, 'text-anchor': 'start' });
       at(n.e20, { x1: 52, x2: 404, y1: Y(e20), y2: Y(e20) }); etiket(n.e20T, e20, e20 > e70); n.e20T.textContent = `20 mL/kg · ${fmt(e20, 2)} L`;
-      at(n.e70, { x1: 52, x2: 404, y1: Y(e70), y2: Y(e70) }); etiket(n.e70T, e70, e70 >= e20); n.e70T.textContent = `%30 azalma · ${fmt(e70, 2)} L`;
+      at(n.e70, { x1: 52, x2: 404, y1: Y(e70), y2: Y(e70) }); etiket(n.e70T, e70, e70 >= e20); n.e70T.textContent = `30% reduction · ${fmt(e70, 2)} L`;
       const M = Array.from({ length: sayi }, (_, i) => olc(i)), P = M.map((m) => [X(m.h), Y(m.x)]);
       const cz = P.slice();
       if (sayi > 1 && ilr < 1) { const a = P[sayi - 2], b = P[sayi - 1]; cz[sayi - 1] = [lerp(a[0], b[0], ilr), lerp(a[1], b[1], ilr)]; }
@@ -304,7 +304,7 @@
       const [rc, rt] = rozet(m);
       y.roz.className = 'f13-rozet ' + rc; y.roz.textContent = rt;
       y.W.textContent = `${W} kg`; y.F0.textContent = `${fmt(F0, 1)} L`;
-      y.saat.textContent = `${m.h}. saat`; y.fvc.textContent = `${fmt(m.x, 2)} L`; y.mk.textContent = `${mkYaz(m.mk)} mL/kg`;
+      y.saat.textContent = `hour ${m.h}`; y.fvc.textContent = `${fmt(m.x, 2)} L`; y.mk.textContent = `${mkYaz(m.mk)} mL/kg`;
       y.d.textContent = m.i === 0 ? '—' : `−%${m.d}`;
       ileri.textContent = sayi >= SEYIR.length ? '↺ Restart' : 'Next measurement (+6 h)';
       cap(capMetin(m));
@@ -921,7 +921,7 @@
   /* ---------- 7 · Rezeksiyon öncesi spirometri: iki basamak ---------- */
   VIZ.f13_rezeksiyon = (el) => {
     const AM = {
-      lob: { ad: 'Lobectomy', e: 'lobektomiye', esik: 15 },
+      lob: { ad: 'Lobectomy', e: 'lobectomy', esik: 15 },
       pno: { ad: 'Pneumonectomy', e: 'pneumonectomy', esik: 20 },
     };
     let am = 'lob', fev = 18, degisti = false; // FEV₁ desilitre cinsinden tamsayı (kayan nokta karşılaştırması yok)
@@ -986,7 +986,7 @@
       n.isr.style.transform = `translateX(${xF.toFixed(1)}px)`;
       // değer etiketi cetvelin dışına taşmasın
       at(n.isrT, { x: clamp(xF, 34, 606) - xF }); n.isrT.textContent = `${L1(fev)} L`;
-      n.svg.setAttribute('aria-label', `FEV₁ ${L1(fev)} L, threshold for ${a.ad.toLocaleLowerCase('tr')} ${L1(a.esik)} L: ${uy ? 'uygun' : 'Step 2, additional measurements needed'}`);
+      n.svg.setAttribute('aria-label', `FEV₁ ${L1(fev)} L, threshold for ${a.ad.toLocaleLowerCase(document.documentElement.lang || 'tr')} ${L1(a.esik)} L: ${uy ? 'uygun' : 'Step 2, additional measurements needed'}`);
       y.soru.innerHTML = `FEV₁ &gt; ${L1(a.esik)} L?`;
       y.uyT.textContent = a.e;
       y.fevT.textContent = `${L1(fev)} L`;

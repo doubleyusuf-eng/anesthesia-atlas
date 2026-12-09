@@ -153,7 +153,7 @@
         if (!N) {
           s = box(250, 60, 170, 150) +
             `<rect class="f65-va" x="20" y="${110 - tA / 2}" width="230" height="${tA}" rx="${tA / 2}"/><rect class="f65-vp" x="20" y="${180 - tP / 2}" width="230" height="${tP}" rx="${tP / 2}"/><rect class="f65-vh" x="420" y="${135 - tV / 2}" width="180" height="${tV}" rx="${tV / 2}"/>` +
-            ring(190, 110, false) + T(20, 62, 'Hepatic artery', { a: 'start', c: 'b' }) + ad + T(20, 80, 'adenozin → vazodilatasyon', { a: 'start', c: 'ok' }) + '</g>' +
+            ring(190, 110, false) + T(20, 62, 'Hepatic artery', { a: 'start', c: 'b' }) + ad + T(20, 80, 'adenosine → vasodilation', { a: 'start', c: 'ok' }) + '</g>' +
             T(20, 220, 'Portal vein', { a: 'start', c: 'b' }) + T(20, 236, 'very little smooth muscle → flow proportional to pressure gradient', { a: 'start', c: 'm' }) +
             `<circle class="f65-nokta" cx="266" cy="140" r="4"/>` + T(274, 144, ['Autoregulation: mean', 'arterial pressure > 60 mmHg'], { a: 'start', c: 'm' }) +
             T(510, 104, 'Hepatic vein', { c: 'b' }) + T(636, 30, 'Total flow: ' + Math.round(toplam) + ' mL/dk', { a: 'end', s: 16, c: toplam < 0.85 * 1500 ? 'crit b' : 'ok b' });
@@ -161,7 +161,7 @@
         } else {
           s = box(40, 170, 310, 100) +
             `<rect class="f65-va" x="${90 - tA / 2}" y="40" width="${tA}" height="130" rx="${tA / 2}"/><rect class="f65-vp" x="${300 - tP / 2}" y="40" width="${tP}" height="130" rx="${tP / 2}"/><rect class="f65-vh" x="${195 - tV / 2}" y="270" width="${tV}" height="90" rx="${tV / 2}"/>` +
-            ring(90, 105, true) + T(90, 20, 'Hepatic artery', { c: 'b' }) + T(300, 20, 'Portal vein', { c: 'b' }) + ad + T(116, 126, ['adenozin →', 'vazodilatasyon'], { a: 'start', c: 'ok' }) + '</g>' +
+            ring(90, 105, true) + T(90, 20, 'Hepatic artery', { c: 'b' }) + T(300, 20, 'Portal vein', { c: 'b' }) + ad + T(116, 126, ['adenosine →', 'vasodilation'], { a: 'start', c: 'ok' }) + '</g>' +
             T(278, 64, ['very little smooth muscle →', 'flow proportional', 'gradiyentiyle', 'to pressure'], { a: 'end', c: 'm' }) +
             `<circle class="f65-nokta" cx="56" cy="238" r="4"/>` + T(66, 242, 'Autoregulation: mean arterial pressure > 60 mmHg', { a: 'start', c: 'm', s: 11 }) +
             T(215, 300, 'Hepatic vein', { a: 'start', c: 'b' }) + T(215, 322, 'Total: ' + Math.round(toplam) + ' mL/dk', { a: 'start', s: 15, c: toplam < 0.85 * 1500 ? 'crit b' : 'ok b' });
@@ -206,9 +206,9 @@
       const chips = { a: [], p: [], v: [] };
       if (vol) { chips.a.push('volatile/vasopressor'); }
       if (nöro) { chips.a.push('neuraxial'); chips.p.push('neuraxial'); }
-      if (co2 === 'hipo') chips.p.push('hipokapni'); if (co2 === 'hiper') chips.p.push('hiperkapni');
+      if (co2 === 'hipo') chips.p.push('hypocapnia'); if (co2 === 'hiper') chips.p.push('hypercapnia');
       let v = (a + 2 * p) / 3 + thor * 0.9;
-      chips.v = [...chips.v, { insp: 'inspiryum', exp: 'ekspiryum', ppv: 'PPV', peep: 'PPV + PEEP' }[resp], ...(co2 !== 'norm' ? [co2 === 'hipo' ? 'hipokapni' : 'hiperkapni'] : []), ...(vol ? ['volatile/vasopressor'] : []), ...(nöro ? ['neuraxial'] : [])];
+      chips.v = [...chips.v, { insp: 'inspiration', exp: 'expiration', ppv: 'PPV', peep: 'PPV + PEEP' }[resp], ...(co2 !== 'norm' ? [co2 === 'hipo' ? 'hypocapnia' : 'hypercapnia'] : []), ...(vol ? ['volatile/vasopressor'] : []), ...(nöro ? ['neuraxial'] : [])];
       if (retr) { a = -3; p = -3; v = -3.4; chips.a = chips.p = chips.v = ['surgical retraction']; }
       return { a, p, v, thor, chips };
     };
@@ -237,7 +237,7 @@
           T(8, 34, 'Hepatic artery', { a: 'start', c: 'b' }) + T(8, 82, 'Portal vein', { a: 'start', c: 'b' }) + T(250, 56, 'Hepatic vein', { a: 'start', c: 'b' }) +
           '<rect class="f65-chip" x="300" y="12" width="82" height="116" rx="10"/>' + T(341, 34, ['intrathoracic', 'pressure'], { c: 'b' }) + '<g data-ok></g>';
       }
-      let bars = T(bX0, y0 - 24, '↓ decreases', { a: 'start', c: 'm' }) + T(cx, y0 - 24, 'baseline', { c: 'm' }) + T(bX0 + bW, y0 - 24, '↑ artar', { a: 'end', c: 'm' });
+      let bars = T(bX0, y0 - 24, '↓ decreases', { a: 'start', c: 'm' }) + T(cx, y0 - 24, 'baseline', { c: 'm' }) + T(bX0 + bW, y0 - 24, '↑ increases', { a: 'end', c: 'm' });
       rows.forEach((r, i) => {
         const y = y0 + i * pitch;
         bars += T(bX0, y, r, { a: 'start', c: 'b' }) + `<text class="f65-tx m" x="${bX0 + bW}" y="${y}" text-anchor="end" data-ch="${i}"></text>` +
@@ -312,8 +312,8 @@
         let g = `<defs><clipPath id="f65-mk-c"><path d="${OUT}"/></clipPath></defs><g transform="${tr}"><path class="f65-out" d="${OUT}"/>`;
         if (mode === 'mor') {
           g += `<line class="f65-fal" x1="330" y1="10" x2="330" y2="196"/>` +
-            T(130, 100, ['Right anatomical lobe', '(much larger)'], { s: fs(11), c: 'b', lh: 16 / S }) + T(412, 92, ['Left anatomical', 'lob'], { s: fs(11), c: 'b', lh: 16 / S }) +
-            `<rect class="f65-kes" x="205" y="92" width="115" height="44" rx="8"/>` + T(262, 110, ['Caudate lobe', '(arka)'], { s: fs(11), lh: 15 / S }) +
+            T(130, 100, ['Right anatomical lobe', '(much larger)'], { s: fs(11), c: 'b', lh: 16 / S }) + T(412, 92, ['Left anatomical', 'lobe'], { s: fs(11), c: 'b', lh: 16 / S }) +
+            `<rect class="f65-kes" x="205" y="92" width="115" height="44" rx="8"/>` + T(262, 110, ['Caudate lobe', '(posterior)'], { s: fs(11), lh: 15 / S }) +
             `<rect class="f65-kes" x="205" y="148" width="115" height="44" rx="8"/>` + T(262, 166, ['Quadrate lobe', '(alt)'], { s: fs(11), lh: 15 / S }) +
             T(330, 222, 'Falciform ligament', { s: fs(11), c: 'acc b' });
         } else {
@@ -322,7 +322,7 @@
           g += '</g>';
           g += `<path class="f65-out2" d="${OUT}"/><line class="f65-fal ghost" x1="330" y1="10" x2="330" y2="196"/>`;
           for (const n in SEG) g += `<text class="f65-nm ${sel === +n ? 'sel' : sel !== null ? 'dim' : ''}" x="${SEG[n].c[0]}" y="${SEG[n].c[1] + 6 / S}" text-anchor="middle" style="font-size:${fs(17)}px" pointer-events="none">${n}</text>`;
-          g += T(262, 80, 'kaudat', { s: fs(11), c: 'm' });
+          g += T(262, 80, 'caudate', { s: fs(11), c: 'm' });
           g += `<g class="f65-cn ${sel === 'can' ? 'sel' : ''}" data-s="can" role="button" tabindex="0" aria-label="Cantlie’s line"><line class="hit" x1="212" y1="222" x2="190" y2="12"/><line class="f65-cant" x1="212" y1="222" x2="190" y2="12"/></g>`;
           g += `<ellipse class="f65-gb" cx="212" cy="218" rx="9" ry="13"/><circle class="f65-vki" cx="190" cy="14" r="8"/>` + T(190, 18, 'IVC', { s: fs(11) - 1 });
           g += `<g class="f65-hl ${sel === 'hil' ? 'sel' : ''}" data-s="hil" role="button" tabindex="0" aria-label="Porta hepatis"><circle class="hit" cx="200" cy="130" r="22"/><path class="f65-br" d="M200 130 L150 142 M200 130 L255 142"/><path class="f65-hr" d="M200 130 L186 108"/><path class="f65-hp" d="M200 130 L200 104"/><path class="f65-hb" d="M200 130 L214 108"/><circle class="f65-hn" cx="200" cy="130" r="7"/></g>`;
@@ -362,7 +362,7 @@
       3: '<b>Zone 3.</b> The region closest to the terminal vein, with the lowest oxygen tension. The least energy-demanding processes occur here: glycolysis and drug metabolism. [[K1 s. 296–297]]',
       tri: '<b>Hepatic triad.</b> Portal venule, hepatic arteriole and bile duct. It lies at the six corners of the lobule and at the midpoints of the lateral borders of the acinus. [[K1 s. 296]]',
     };
-    const ISL = { 1: 'glukoneogenez · β-oksidasyon', 2: 'processes of both', 3: 'glycolysis · drug metabolism' };
+    const ISL = { 1: 'gluconeogenesis · β-oxidation', 2: 'processes of both', 3: 'glycolysis · drug metabolism' };
     const triad = (x, y, k) => `<g class="f65-tri" data-z="tri" role="button" tabindex="0" aria-label="Hepatic triad"><circle class="hit" cx="${x}" cy="${y}" r="16"/><circle class="a" cx="${x - 7}" cy="${y + 4}" r="6"/><circle class="p" cx="${x + 7}" cy="${y + 4}" r="6"/><circle class="s" cx="${x}" cy="${y - 7}" r="6"/></g>`;
     const mixc = (u) => `fill:color-mix(in srgb, var(--crit) ${Math.round(100 - u * 100)}%, var(--muted))`;
     return kur(el, (m) => {
@@ -490,7 +490,7 @@
       g += grp('hv', `<rect class="f65-hvv" ${R(HV0, 60, HV1, 240)} rx="6"/>`);
       g += grp('art', `<rect class="f65-ta" ${R(8, 64, 70, 78)} rx="5"/>`) + grp('pv', `<rect class="f65-tp" ${R(8, 222, 70, 236)} rx="5"/>`);
       g += grp('kup', kupU.map((u) => `<g class="f65-kp">${star(u, 82)}</g>`).join('') + `<g class="f65-kp">${star(CU0 + L * 0.5, 218)}</g>`);
-      g += TT(37, VT, 'arteriyol', { c: 'b' }) + TT(37, VB, 'portal venule', { c: 'b' }) + TT(CU0 + L * 0.25, VT - (N ? 0 : 0), 'Kupffer', { c: 'warn b' }) + TT(CU0 + L * 0.62, VT, 'fenestralar', { c: 'b' }) + TT(SU1 - 50, VT, 'sinusoid', { c: 'b' }) + TT(N ? CU1 + 20 : CU0 + L * 0.5, N ? 150 : 274, 'hepatocyte column', { c: 'b' }) + TT(N ? 40 : 62, 150, 'bile canaliculus', { c: 'ok b' }) + TT(N ? CU1 + 56 : CU1 + 37, N ? 144 : 144, ['perisinusoidal', 'space'], { c: 'm' }) + TT(N ? 480 : (HV0 + HV1) / 2, N ? 150 : VB, 'hepatic venule', { c: 'b' });
+      g += TT(37, VT, 'arteriole', { c: 'b' }) + TT(37, VB, 'portal venule', { c: 'b' }) + TT(CU0 + L * 0.25, VT - (N ? 0 : 0), 'Kupffer', { c: 'warn b' }) + TT(CU0 + L * 0.62, VT, 'fenestrations', { c: 'b' }) + TT(SU1 - 50, VT, 'sinusoid', { c: 'b' }) + TT(N ? CU1 + 20 : CU0 + L * 0.5, N ? 150 : 274, 'hepatocyte column', { c: 'b' }) + TT(N ? 40 : 62, 150, 'bile canaliculus', { c: 'ok b' }) + TT(N ? CU1 + 56 : CU1 + 37, N ? 144 : 144, ['perisinusoidal', 'space'], { c: 'm' }) + TT(N ? 480 : (HV0 + HV1) / 2, N ? 150 : VB, 'hepatic venule', { c: 'b' });
       g += '<g class="f65-pk"></g><g class="f65-pn"></g><g class="f65-pb"></g>';
       sv.innerHTML = svgW(N ? 390 : 640, N ? 510 : 258, 'Hepatocyte column with fenestrated sinusoids on either side; blood flows from the hepatic arteriole and portal venule to the hepatic venule, and bile flows from the canaliculus in the opposite direction', g, N ? 0 : 36);
       const vur = () => sv.querySelectorAll('.f65-e').forEach((e) => e.classList.toggle('dim', sel !== null && e.dataset.id !== sel));
@@ -554,7 +554,7 @@
       }, ar: [['b1', 'b2'], ['b2', 'b3']] },
       ilac: { n: 1, boxes: {
         d1: { t: ['drug'], s: 1, W: [300, 20, 120, 26], N: [135, 8, 120, 26] },
-        d2: { t: ['sitokrom P450', '(zon 3)'], s: 1, W: [280, 72, 160, 40], N: [115, 58, 160, 40] },
+        d2: { t: ['cytochrome P450', '(zone 3)'], s: 1, W: [280, 72, 160, 40], N: [115, 58, 160, 40] },
         d3: { t: ['harmless metabolite'], s: 1, st: 'ok', W: [260, 144, 170, 28], N: [10, 122, 180, 28] },
         d4: { t: ['toxic metabolite →', 'local hepatocyte injury'], s: 1, st: 'crit', W: [450, 144, 170, 40], N: [200, 122, 180, 40] },
         d5: { t: ['Paracetamol overdose →', 'NAPQI accumulates in zone 3'], s: 1, st: 'warn', W: [300, 216, 280, 40], N: [10, 184, 370, 40] },
@@ -569,7 +569,7 @@
         HH: { t: ['hepatocyte injury'], s: 3, st: 'crit', W: [450, 228, 180, 26], N: [105, 106, 180, 26] },
         T1: { t: ['Type I halothane hepatitis', 'mild, transient postoperative', 'rise in liver enzymes'], s: 3, st: 'critsoft', W: [450, 268, 180, 54], N: [10, 150, 370, 52] },
         M: { t: ['trifluoroacetyl metabolites'], s: 4, W: [250, 146, 180, 26], N: [105, 62, 180, 26] },
-        B: { t: ['zon 3 hepatosit', 'bind to proteins'], s: 4, W: [250, 188, 180, 38], N: [105, 106, 180, 38] },
+        B: { t: ['zone 3 hepatocyte', 'bind to proteins'], s: 4, W: [250, 188, 180, 38], N: [105, 106, 180, 38] },
         HP: { t: ['hapten complex'], s: 4, W: [250, 240, 180, 26], N: [105, 158, 180, 26] },
         IM: { t: ['immune system stimulated'], s: 4, k: [5], W: [250, 280, 180, 26], N: [105, 202, 180, 26], N5: [105, 8, 180, 26] },
         AB: { t: ['antibodies target hepatocyte–metabolite', 'complexes'], s: 5, W: [250, 320, 180, 38], N: [105, 62, 180, 38] },

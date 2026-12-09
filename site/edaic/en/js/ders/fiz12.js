@@ -334,12 +334,12 @@
   /* ================= 3 · Apnede FRC: O₂ deposu ================= */
   VIZ.f12_apne = (el) => {
     const cap = kapsiyon(el);
-    let gaz = 'hava', FRC = 2000, VO2 = 250, apox = false, mod = 'bos', tp = 0, ta = 0, bitti = false, dar = false;
+    let gaz = 'air', FRC = 2000, VO2 = 250, apox = false, mod = 'bos', tp = 0, ta = 0, bitti = false, dar = false;
     const n2 = (u) => (0.75 * (Math.exp(-4 * u) - Math.exp(-4))) / (1 - Math.exp(-4));
     const oran = () => (gaz === 'o2' ? 0.9 : 0.15);
     const dilim = () => (mod === 'preox' ? { o2: 0.9 - n2(tp), n2: n2(tp) } : gaz === 'o2' ? { o2: 0.9, n2: 0 } : { o2: 0.15, n2: 0.75 });
     const depo = () => FRC * dilim().o2, sure = () => depo() / VO2;
-    el.innerHTML = `<div class="f12-ust">${segHtml('Inspired gas', 'g', [['hava', 'Hava'], ['o2', '100% O₂ (pre-oxygenation)']], 'hava')}<div class="btn-row"><button type="button" class="btn" data-a="apne">Start apnoea</button><button type="button" class="btn ghost" data-a="preox">Play pre-oxygenation</button></div></div>
+    el.innerHTML = `<div class="f12-ust">${segHtml('Inspired gas', 'g', [['air', 'Air'], ['o2', '100% O₂ (pre-oxygenation)']], 'air')}<div class="btn-row"><button type="button" class="btn" data-a="apne">Start apnoea</button><button type="button" class="btn ghost" data-a="preox">Play pre-oxygenation</button></div></div>
       <div class="f12-ap-ctl">
         <div class="f12-rng"><span>FRC <b data-o="frc"></b></span><input type="range" min="800" max="3000" step="100" value="2000" data-r="frc" aria-label="FRC (mL)"><div class="f12-hazir"><button type="button" class="btn ghost f12-kucuk" data-h="3000">Standing 3000</button><button type="button" class="btn ghost f12-kucuk" data-h="2000">Supine 2000</button></div></div>
         <div class="f12-rng"><span>O₂ consumption <b data-o="vo2"></b></span><input type="range" min="150" max="500" step="10" value="250" data-r="vo2" aria-label="O₂ consumption (mL/min)"></div>
@@ -460,7 +460,7 @@
     };
     const capYaz = () => {
       if (mod === 'preox') { cap('<b>Pre-oxygenation.</b> The patient breathes 100% O₂ for a period (traditionally 3 minutes); the N₂ molecules in FRC are gradually replaced by O₂ molecules. [[K1 s. 52]]'); return; }
-      let c = gaz === 'hava'
+      let c = gaz === 'air'
         ? `<b>When breathing air</b> the O₂ store in the lung is small: ${FRC} mL × 0.15 ≈ ${tam(depo())} mL. At a consumption of ${VO2} mL/min it runs out in about ${fmt(sure())} minutes. According to the book, in a supine adult (FRC ≈ 2000 mL) this time is a little over 1 minute. [[K1 s. 52]]`
         : `<b>After pre-oxygenation</b> the N₂ in FRC has been replaced by O₂: ${FRC} mL × 0.9 ≈ ${tam(depo())} mL. The time is about ${fmt(sure())} minutes; the book gives about 8 minutes for a supine adult (1800 mL) (see the model note below for the difference). [[K1 s. 52]]`;
       if (FRC < 2000 || VO2 > 250) c += ' In a patient with reduced FRC or increased O₂ consumption, critical hypoxaemia develops even faster. [[K1 s. 52]]';
@@ -490,7 +490,7 @@
         else { if (bitti) { ta = 0; bitti = false; } if (RM) { ta = sure(); bitti = true; mod = 'bos'; } else mod = 'apne'; }
         hepsi();
       } else if (a.dataset.a === 'preox') {
-        sifirla(); gaz = 'hava';
+        sifirla(); gaz = 'air';
         if (RM) { gaz = 'o2'; } else { mod = 'preox'; tp = 0; }
         hepsi();
       }
@@ -803,14 +803,14 @@
       rsi: { yas: 65, poz: 'sirt', karin: true, anes: false, ad: 'RSI case: 65 years, supine, acute abdomen', kisa: 'RSI case', c: ' A 65-year-old supine patient with an acute abdomen: FRC is markedly reduced and CC is increased; even without comorbidity the small airways close during tidal breathing. [[K1 s. 55]]' },
       rsi45: { yas: 65, poz: 'otur', karin: true, anes: false, ad: 'Same case, 45° sitting', kisa: '45° oturt', c: ' The 45° sitting position increases FRC (in the model fewer airways remain closed); the patient can remain in this position for both pre-oxygenation before RSI and induction itself. [[K1 s. 55]]' },
     };
-    const POZAD = { ayak: 'ayakta', otur: '45° oturur', sirt: 'supine' };
+    const POZAD = { ayak: 'standing', otur: '45° sitting', sirt: 'supine' };
     let yas = 25, poz = 'ayak', karin = false, anes = false, hz = null, t = 0, dar = false, Lg, Ll, E = {};
     const frcH = () => r4(FRC0[poz] - (karin ? 0.06 : 0) - (anes ? 0.06 : 0));
     let frcA = frcH(), frc0 = frcA, frc1 = frcA, fa = 1;
     const durum = () => { const c = CC(yas), f = frcH(); return c < f ? 'acik' : c <= r4(f + VT) ? 'eks' : 'kapali'; };
     el.innerHTML = `<div class="f12-kp-ctl">
         <div class="f12-rng"><span>Age <b data-o="yas"></b></span><input type="range" min="20" max="80" step="1" value="25" data-r="yas" aria-label="Age (years)"></div>
-        <div class="f12-kp-sat">${segHtml('Position', 'p', [['ayak', 'Standing'], ['otur', '45° oturur'], ['sirt', 'Supine']], 'ayak')}
+        <div class="f12-kp-sat">${segHtml('Position', 'p', [['ayak', 'Standing'], ['otur', '45° sitting'], ['sirt', 'Supine']], 'ayak')}
           <label class="f12-chk"><input type="checkbox" data-c="karin"><span>Increased intra-abdominal pressure (acute abdomen, obesity, pregnancy, laparoscopy)</span></label>
           <label class="f12-chk"><input type="checkbox" data-c="anes"><span>General anaesthesia</span></label></div>
         <div class="f12-hazir">${Object.keys(HAZIR).map((k) => `<button type="button" class="btn ghost f12-kucuk" data-h="${k}"><span class="uzun">${HAZIR[k].ad}</span>${HAZIR[k].kisa ? `<span class="kisa">${HAZIR[k].kisa}</span>` : ''}</button>`).join('')}</div>
@@ -820,7 +820,7 @@
     const o = (k) => el.querySelector(`[data-o="${k}"]`);
     const kG = el.querySelector('.f12-kp-g'), kL = el.querySelector('.f12-kp-ls');
     const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
-    const KAT = [{ ad: 'apikal', y: 92, d: 0.24 }, { ad: 'orta', y: 168, d: 0.12 }, { ad: 'bazal', y: 246, d: 0 }];
+    const KAT = [{ ad: 'apical', y: 92, d: 0.24 }, { ad: 'mid', y: 168, d: 0.12 }, { ad: 'basal', y: 246, d: 0 }];
     const KUM = [[-10, -5], [10, -5], [0, 9]];
     const kur = (d) => {
       dar = d;
@@ -998,7 +998,7 @@
       });
       // alveol
       s += `<g class="f12-vt-alv"><path class="f12-vt-sap"/><circle class="f12-vt-a" cx="${G.ax}" cy="${G.ay}"/><g class="f12-vt-cat">${[30, 150, 210, 330].map((a) => '<line data-a="' + a + '"/>').join('')}</g>
-        ${tx(G.ax + 8, G.ust + 8, 'alveol')}
+        ${tx(G.ax + 8, G.ust + 8, 'alveolus')}
         <g class="f12-vt-hl">${tx(G.ax, G.ay + 58, 'overdistension:', 'f12-tk f12-vt-hz', 'middle')}${tx(G.ax, G.ay + 71, 'diffuse alveolar', 'f12-tk f12-vt-hz', 'middle')}${tx(G.ax, G.ay + 84, 'hasar', 'f12-tk f12-vt-hz', 'middle')}</g></g>`;
       return { s, G };
     };
@@ -1011,7 +1011,7 @@
       for (let p = 0; p <= 40; p += 10) s += `<line class="f12-ax" x1="${G.sx - 5}" x2="${G.sx}" y1="${q(Y(p))}" y2="${q(Y(p))}"/>${tx(G.sx - 8, Y(p) + 4, p, 'f12-tk', 'end')}`;
       const orta = (G.c[0] + G.c[1] + G.w) / 2;
       s += tx(orta, G.y1 - 20, 'above: barotrauma', 'f12-tk f12-vt-bt', 'middle') + tx(orta, G.y1 - 7, d ? '(high airway pressure)' : '(high airway pressure)', 'f12-tk', 'middle');
-      [['pp', 35, 'Ppeak', '(tepe)', 'Ppeak, peak pressure: below 35 cmH₂O'], ['pl', 30, 'Pplat', '(plato)', 'Pplat, plateau pressure: below 30 cmH₂O']].forEach(([k, lim, a1, a2, ad], i) => {
+      [['pp', 35, 'Ppeak', '(peak)', 'Ppeak, peak pressure: below 35 cmH₂O'], ['pl', 30, 'Pplat', '(plateau)', 'Pplat, plateau pressure: below 30 cmH₂O']].forEach(([k, lim, a1, a2, ad], i) => {
         const x = G.c[i], w = G.w, yl = Y(lim);
         let ic = `<rect class="f12-vt-ok" x="${x}" y="${q(yl)}" width="${w}" height="${q(G.y0 - yl)}"/><rect class="f12-vt-kr" x="${x}" y="${G.y1}" width="${w}" height="${q(yl - G.y1)}"/><rect class="f12-vt-kr2" x="${x}" y="${G.y1}" width="${w}" height="${q(yl - G.y1)}" fill="url(#f12-vt-tarama)"/>
           <rect class="f12-vt-cer" x="${x}" y="${G.y1}" width="${w}" height="${G.y0 - G.y1}"/>
@@ -1041,8 +1041,8 @@
         const xl = x0 + 70, xr = x0 + 202;
         s += ok(xl, 150, 166) + ok(xr, 150, 166);
         s += bx('sol1', x0, 166, 140, 40, ['Increase VT or inspiratory', 'pressure'], 'nt', 'Increase VT or inspiratory pressure') + ok(xl, 206, 218);
-        s += bx('sol2', x0, 218, 140, 54, ['volutrauma /', 'barotravma:', 'yeni hasar'], 'kt', 'Volutrauma and barotrauma: new injury', '✗');
-        s += bx('sag', x0 + 150, 166, 105, 106, ['Permissive', 'hiperkapni'], 'iyd', 'Permissive hypercapnia', '✓') + ok(xr, 272, 288);
+        s += bx('sol2', x0, 218, 140, 54, ['volutrauma /', 'barotrauma:', 'new damage'], 'kt', 'Volutrauma and barotrauma: new injury', '✗');
+        s += bx('sag', x0 + 150, 166, 105, 106, ['Permissive', 'hypercapnia'], 'iyd', 'Permissive hypercapnia', '✓') + ok(xr, 272, 288);
         s += bx('bant', x0, 288, W, 40, ['= lung-protective', 'ventilation strategy'], 'bnt', 'Lung-protective ventilation strategy');
       } else {
         s += bx('k1', x0, 28, W, 28, ['Very low compliance (e.g. ARDS)'], 'nt', 'Very low compliance, for example ARDS') + ok(cx, 56, 68);
@@ -1050,8 +1050,8 @@
         s += bx('k3', x0, 108, W, 42, ['V̇A may not be enough for normocapnia', '→ PaCO₂ ↑'], 'uy', 'Alveolar ventilation may not be enough for normocapnia, PaCO₂ rises');
         s += ok(87.5, 150, 166) + ok(252.5, 150, 166);
         s += bx('sol1', 10, 166, 155, 40, ['Increase VT or inspiratory', 'pressure'], 'nt', 'Increase VT or inspiratory pressure') + ok(87.5, 206, 218);
-        s += bx('sol2', 10, 218, 155, 54, ['volutrauma /', 'barotravma:', 'yeni hasar'], 'kt', 'Volutrauma and barotrauma: new injury', '✗');
-        s += bx('sag', 175, 166, 155, 106, ['Permissive', 'hiperkapni'], 'iyd', 'Permissive hypercapnia', '✓') + ok(252.5, 272, 286);
+        s += bx('sol2', 10, 218, 155, 54, ['volutrauma /', 'barotrauma:', 'new damage'], 'kt', 'Volutrauma and barotrauma: new injury', '✗');
+        s += bx('sag', 175, 166, 155, 106, ['Permissive', 'hypercapnia'], 'iyd', 'Permissive hypercapnia', '✓') + ok(252.5, 272, 286);
         s += bx('bant', x0, 286, W, 28, ['= lung-protective ventilation strategy'], 'bnt', 'Lung-protective ventilation strategy');
       }
       return s;
@@ -1146,7 +1146,7 @@
       sB += tx(B.X(0.75), B.py0 + 22, 'insp.', 'f12-tk', 'middle');
       for (let s = 0; s <= 12; s += 2) sB += `<line class="f12-ax" x1="${q(B.X(s))}" x2="${q(B.X(s))}" y1="${B.py0}" y2="${B.py0 + 4}"/>`;
       sB += `<line class="f12-ax" x1="${B.px0}" x2="${B.px1}" y1="${B.py0}" y2="${B.py0}"/><line class="f12-ax" x1="${B.px0}" x2="${B.px0}" y1="${B.py0}" y2="${B.py1}"/>`;
-      sB += tx((B.px0 + B.px1) / 2, B.py0 + 36, 'zaman', 'f12-tk', 'middle');
+      sB += tx((B.px0 + B.px1) / 2, B.py0 + 36, 'time', 'f12-tk', 'middle');
       sB += `<text class="f12-tk" transform="translate(${B.px0 - 12} ${q((B.py0 + B.py1) / 2)}) rotate(-90)" text-anchor="middle">PAO₂ (not to scale)</text>`;
       const yol = (f) => { let p = ''; for (let s = 0; s <= 12.0001; s += 0.05) p += (p ? 'L' : 'M') + q(B.X(s)) + ' ' + q(B.Y(pO2(vHac(s), f))); return p; };
       sB += `<path class="f12-on-pe" data-f="var" d="${yol(true)}"/><path class="f12-on-pe" data-f="yok" d="${yol(false)}"/>`;
@@ -1291,8 +1291,8 @@
       s += tx((g.px0 + g.px1) / 2, g.xl, 'Breath', 'f12-tk', 'middle');
       s += `<text class="f12-tk" transform="translate(${g.lt} ${q((g.py0 + g.py1) / 2)}) rotate(-90)" text-anchor="middle">Expired N₂ (%)</text>`;
       s += `<text class="f12-tk f12-n2-rt" transform="translate(${g.rt} ${q((g.py0 + g.py1) / 2)}) rotate(-90)" text-anchor="middle">${dar ? 'toplanan (mL)' : 'Collected N₂ (mL)'}</text>`;
-      s += `<line class="f12-n2-bir" x1="${g.px0}" x2="${g.px1}" y1="${q(g.Y(0.01))}" y2="${q(g.Y(0.01))}"/>${tx(g.px1 - 4, g.Y(0.01) - 6, 'test biter: &lt; %1', 'f12-lb f12-n2-birt f12-halo', 'end')}`;
-      s += `<rect class="f12-n2-ref" x="${q(g.X(0) - g.bw / 2)}" y="${q(g.Y(FI))}" width="${q(g.bw)}" height="${q(g.py0 - g.Y(FI))}"/>${tx(g.X(0) - g.bw / 2, g.Y(FI) - 6, 'hava', 'f12-tk')}`;
+      s += `<line class="f12-n2-bir" x1="${g.px0}" x2="${g.px1}" y1="${q(g.Y(0.01))}" y2="${q(g.Y(0.01))}"/>${tx(g.px1 - 4, g.Y(0.01) - 6, 'test ends: &lt; 1%', 'f12-lb f12-n2-birt f12-halo', 'end')}`;
+      s += `<rect class="f12-n2-ref" x="${q(g.X(0) - g.bw / 2)}" y="${q(g.Y(FI))}" width="${q(g.bw)}" height="${q(g.py0 - g.Y(FI))}"/>${tx(g.X(0) - g.bw / 2, g.Y(FI) - 6, 'air', 'f12-tk')}`;
       s += `<g class="f12-n2-bar"></g><path class="f12-n2-cum"/><circle class="f12-n2-cn" r="4"/><text class="f12-lb f12-n2-ct f12-halo"></text>`;
       kG.innerHTML = `<svg class="f12-svg${dar ? ' f12-dar' : ''}" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="Percentage of N₂ expired with each breath (bars) and collected N₂ volume (line)">${s}</svg>`;
       E.bar = kG.querySelector('.f12-n2-bar'); E.cum = kG.querySelector('.f12-n2-cum'); E.cn = kG.querySelector('.f12-n2-cn'); E.ct = kG.querySelector('.f12-n2-ct');
@@ -1308,7 +1308,7 @@
     const ciz = () => {
       const bitti = n >= S.N, Fn = S.F[n], V = S.V[n];
       // kaynak
-      E.kayt.textContent = o2 ? '%100 O₂' : 'hava'; sinifla(E.kay, 'o2', o2);
+      E.kayt.textContent = o2 ? '%100 O₂' : 'air'; sinifla(E.kay, 'o2', o2);
       // akciğer katmanları
       const ht = hap ? ((LB - LT) * HAP) / FRC : 0, bc = LB - ht, hn = (bc - LT) * (Fn / FI);
       set(E.ln2, { y: q(bc - hn), height: q(Math.max(0, hn)) });

@@ -106,7 +106,7 @@
         const t = (x, y, s, cls, anc) => { const e = mk('text', { x, y, class: 'f36-h ' + (cls || 'f36-t'), 'text-anchor': anc || 'start' }, gE); e.textContent = s; return e; };
         t(8, 18, 'Lumen (blood)');
         t(8, H - 10, 'Interstitium');
-        t(W - 8, BM + (T.ast ? 32 : 16), 'basement membrane' + (T.kesik ? ' (kesik)' : ''), 'f36-ts', 'end');
+        t(W - 8, BM + (T.ast ? 32 : 16), 'basement membrane' + (T.kesik ? ' (discontinuous)' : ''), 'f36-ts', 'end');
         if (T.ast) t(8, BM + 32, 'astrocyte foot processes', 'f36-ts f36-klin');
         if (T.gec[2] === 'tas') t(W * 0.125 + 26, LY - 7, 'carrier', 'f36-ts f36-vurgu');
         let fx = W * 0.5;
@@ -184,13 +184,13 @@
   /* ================= 2 · Değişim yolları ================= */
   const YOL = [
     { ad: '1 Diffusion', cap: '<b>Simple diffusion.</b> Small lipophilic molecules such as O₂, CO₂ and anaesthetics cross the cell membrane; small water-soluble molecules cross through pores or between cells. The rate is determined mainly by the concentration (partial pressure) difference across the wall: Fick\'s law. [[K1 s. 158]]',
-      lej: [['var(--crit)', 'O₂'], ['var(--ok)', 'anestezik'], ['var(--c-clin)', 'CO₂ (opposite direction)'], ['var(--c-basic)', 'small water-soluble']], not: 'Rate ∝ concentration (partial pressure) difference · Fick\'s law, Chapter 10', grad: 1 },
+      lej: [['var(--crit)', 'O₂'], ['var(--ok)', 'anaesthetic'], ['var(--c-clin)', 'CO₂ (opposite direction)'], ['var(--c-basic)', 'small water-soluble']], not: 'Rate ∝ concentration (partial pressure) difference · Fick\'s law, Chapter 10', grad: 1 },
     { ad: '2 Bulk flow', cap: '<b>Bulk flow.</b> Water is filtered through fluid-filled pores in the cell (fenestrae) or between cells and carries dissolved substances such as electrolytes with it. It is particularly important in fenestrated glomerular capillaries; its direction is determined by the Starling forces. [[K1 s. 158–159]]',
-      lej: [['var(--c-basic)', 'su'], ['var(--accent)', 'elektrolit (Na⁺, Cl⁻)']], not: 'water + dissolved substances · direction set by Starling forces' },
+      lej: [['var(--c-basic)', 'su'], ['var(--accent)', 'electrolyte (Na⁺, Cl⁻)']], not: 'water + dissolved substances · direction set by Starling forces' },
     { ad: '3 Pinocytosis', cap: '<b>Pinocytosis.</b> An energy-dependent form of endocytosis. The membrane encloses material from the lumen in a vesicle, which crosses the cell and releases its contents into the interstitium (Chapter 4). Its contribution to exchange is small. [[K1 s. 159]]',
       lej: [['var(--warn)', 'transported substance']], not: 'uses energy (ATP) · small contribution to exchange' },
     { ad: '4 Bolus flow', cap: '<b>Bolus flow.</b> The capillary is as narrow as a red cell (≈ 7 μm): the red cell fits by deforming, and flow is divided into successive boluses of red cells and plasma. Mixing within the boluses facilitates exchange, while the effective viscosity rises by only ≈ 30%. [[K1 s. 159]]',
-      lej: [['var(--crit)', 'eritrosit'], ['var(--c-basic)', 'mixing within the plasma bolus']], not: 'longitudinal section · flow left to right' },
+      lej: [['var(--crit)', 'erythrocyte'], ['var(--c-basic)', 'mixing within the plasma bolus']], not: 'longitudinal section · flow left to right' },
   ];
   VIZ.f36_yol = (el) => {
     let adimNo = 0, dur = false;
@@ -428,14 +428,14 @@
           <text class="f36-ts" x="${X0 - 6}" y="${YY(n0) + 4}" text-anchor="end">${isaret(Math.round(n0))}</text>
           <text class="f36-ts f36-h" x="${XX(1) - 4}" y="${YY(n1) + (n1 < 0 ? 15 : -6)}" text-anchor="end">${isaret(Math.round(n1))}</text>
           <text class="f36-ts" x="${X0 - 6}" y="${z + 4}" text-anchor="end">0</text>
-          ${dz ? `<line x1="${XX(xz)}" x2="${XX(xz)}" y1="${z - 5}" y2="${z + 5}" class="f36-netc"/><text class="f36-ts f36-h" x="${XX(xz)}" y="${z + 18}" text-anchor="middle">denge</text>` : ''}
+          ${dz ? `<line x1="${XX(xz)}" x2="${XX(xz)}" y1="${z - 5}" y2="${z + 5}" class="f36-netc"/><text class="f36-ts f36-h" x="${XX(xz)}" y="${z + 18}" text-anchor="middle">equilibrium</text>` : ''}
           <circle cx="${mx}" cy="${YY(net(D.pos))}" r="5.5" class="f36-st-nok"/>`;
         // kutu
         const sgT = D.sg < 1 ? ondalik(D.sg) + ' × ' : '';
         kok.querySelector('.f36-dk-f').innerHTML = `Net = (Pc − Pi) − ${D.sg < 1 ? '<b>σ</b>' : ''}(πc − πi)`;
         kok.querySelector('.f36-dk-s').textContent = `= (${pc} − 2) − ${sgT}(24 − 3) = ${isaret(n)} mmHg`;
         const rz = kok.querySelector('.f36-rozet');
-        rz.textContent = n > 0 ? `${isaret(n)} mmHg · filtrasyon` : n < 0 ? `${isaret(n)} mmHg · reabsorption` : '0 mmHg · denge';
+        rz.textContent = n > 0 ? `${isaret(n)} mmHg · filtration` : n < 0 ? `${isaret(n)} mmHg · reabsorption` : '0 mmHg · equilibrium';
         rz.className = 'f36-rozet ' + (n > 0 ? 'dis' : n < 0 ? 'ic' : 'den');
         kok.querySelector('[data-k=pc]').textContent = pc + ' mmHg';
         kok.querySelector('[data-k=pi2]').textContent = '3 mmHg';
@@ -572,7 +572,7 @@
         rz.textContent = d.rz[1]; rz.className = 'f36-rozet ' + d.rz[0];
         const ton = kok.querySelector('.f36-ton');
         ton.hidden = !d.ton;
-        if (d.ton) { ton.classList.toggle('dar', d.ton === 'dar'); ton.querySelector('span').textContent = d.ton === 'dar' ? 'arteriole: constricted (sympathetic)' : 'arteriol: normal tonus'; }
+        if (d.ton) { ton.classList.toggle('dar', d.ton === 'dar'); ton.querySelector('span').textContent = d.ton === 'dar' ? 'arteriole: constricted (sympathetic)' : 'arteriole: normal tone'; }
         const kn = kok.querySelector('.f36-kan'); kn.hidden = !d.kanama;
         if (kanT) { cancelAnimationFrame(kanT); kanT = null; }
         if (d.kanama) {
@@ -669,7 +669,7 @@
         kap.forEach((k, j) => { k.ac = j in elle ? elle[j] : acikSet.has(j); k.path.classList.toggle('kapali', !k.ac); k.ring.classList.toggle('kapali', !k.ac); k.dots.forEach((c) => { c.style.opacity = k.ac ? 1 : 0; }); });
         const acik = kap.filter((k) => k.ac).length;
         kok.querySelector('.f36-sayac b').textContent = acik + '/8';
-        kok.querySelector('[data-o=s]').textContent = s < 0.05 ? 'istirahat' : s > 0.95 ? 'egzersiz' : Math.round(s * 100) + '\x25';
+        kok.querySelector('[data-o=s]').textContent = s < 0.05 ? 'rest' : s > 0.95 ? 'exercise' : Math.round(s * 100) + '\x25';
         kok.querySelectorAll('.f36-uyaran li').forEach((li) => { li.style.opacity = (0.35 + 0.65 * s).toFixed(2); });
         kok.querySelector('.f36-uyaran').classList.toggle('etkin', s > 0.2);
         return acik;
@@ -752,13 +752,13 @@
           const lx = W * 0.27;
           t(G, lx, LB + 14, 'NOS', 'f36-ts', 'middle');
           t(G, lx, LB + 30, dar ? 'L-arginine → NO' : 'L-arginine  →  NO', 'f36-t', 'middle');
-          t(G, W * 0.73, LB + 24, 'endotelin (ET)', 'f36-t', 'middle');
+          t(G, W * 0.73, LB + 24, 'endothelin (ET)', 'f36-t', 'middle');
           ref.mol = [];
           for (let i = 0; i < 6; i++) ref.mol.push({ c: mk('circle', { r: 3.2, style: `fill:${i % 2 ? 'var(--ok)' : 'var(--c-clin)'}` }, G), x: W * 0.27 + (i - 2.5) * 12, sol: 1, f: i / 6 });
           for (let i = 0; i < 4; i++) ref.mol.push({ c: mk('circle', { r: 3.2, style: 'fill:var(--crit)' }, G), x: W * 0.73 + (i - 1.5) * 14, sol: 0, f: i / 4 });
           t(G, W * 0.27 + (dar ? 40 : 52), BMY + 40, 'NO, PGI₂', 'f36-t f36-klin', 'start');
           t(G, W * 0.73 + (dar ? 32 : 40), BMY + 40, 'ET', 'f36-t f36-kirmizi', 'start');
-          ref.e1 = t(G, W * 0.27, SMY - 18, 'vazodilatasyon', 'f36-t f36-klin', 'middle');
+          ref.e1 = t(G, W * 0.27, SMY - 18, 'vasodilatation', 'f36-t f36-klin', 'middle');
           ref.e2 = t(G, W * 0.73, SMY - 18, dar ? 'strong constriction' : 'strong vasoconstriction', 'f36-t f36-kirmizi', 'middle');
         } else if (k === 'saglam') {
           const tmx = W * 0.17, hsx = W * 0.64;
@@ -766,9 +766,9 @@
           ref.trm = [0, 1, 2].map(() => mk('ellipse', { rx: 7, ry: 2.8, class: 'f36-trm' }, G));
           // trombomodulin
           mk('path', { d: `M ${tmx} ${LB} L ${tmx} ${LB - 14} M ${tmx - 8} ${LB - 22} Q ${tmx} ${LB - 10} ${tmx + 8} ${LB - 22}`, class: 'f36-res' }, G);
-          t(G, dar ? 12 : tmx + 20, LB + 24, 'trombomodulin', 'f36-ts', 'start');
+          t(G, dar ? 12 : tmx + 20, LB + 24, 'thrombomodulin', 'f36-ts', 'start');
           ref.th = mk('g', {}, G); mk('circle', { r: 8, class: 'f36-trb' }, ref.th); t(ref.th, 0, 4, 'IIa', 'f36-mini', 'middle');
-          ref.thT = t(G, 0, 0, 'trombin', 'f36-ts', 'start');
+          ref.thT = t(G, 0, 0, 'thrombin', 'f36-ts', 'start');
           ref.pc = mk('g', {}, G); ref.pcC = mk('circle', { r: 8.5, class: 'f36-pc' }, ref.pc); ref.pcT = t(ref.pc, 0, 4, 'PC', 'f36-mini', 'middle');
           ref.apcT = [t(G, 0, 0, 'activated protein C', 'f36-ts f36-yesil', 'start'), t(G, 0, 0, '(potent anticoagulant)', 'f36-ts f36-yesil', 'start')];
           // heparan sülfat
@@ -780,7 +780,7 @@
           const ax = hsx, ay = LB - 44;
           mk('line', { x1: ax + 10, y1: ay - 6, x2: ax + 30, y2: ay - 26, class: 'f36-ince', 'marker-end': 'url(#f36-en-ok)' }, ref.inh);
           mk('line', { x1: ax + 12, y1: ay + 2, x2: ax + 32, y2: ay + 2, class: 'f36-ince', 'marker-end': 'url(#f36-en-ok)' }, ref.inh);
-          t(ref.inh, ax + 34, ay - 26, 'trombin ✕', 'f36-ts f36-kirmizi', 'start');
+          t(ref.inh, ax + 34, ay - 26, 'thrombin ✕', 'f36-ts f36-kirmizi', 'start');
           t(ref.inh, ax + 36, ay + 6, 'factor Xa ✕', 'f36-ts f36-kirmizi', 'start');
           ref.tmx = tmx; ref.hsx = hsx;
         } else if (k === 'hasarli') {
@@ -799,7 +799,7 @@
           [W * 0.32, W * 0.68].forEach((x) => mk('line', { x1: x, x2: x, y1: H - 70, y2: BMY + 14, class: 'f36-ince', 'marker-end': 'url(#f36-en-ok)' }, G));
           ref.notr = mk('g', {}, G); mk('circle', { r: 11, class: 'f36-lok' }, ref.notr); [[-4, -2], [1, -5], [3, 3], [-2, 5]].forEach(([x, y]) => mk('circle', { cx: x, cy: y, r: 2.8, style: 'fill:var(--accent)' }, ref.notr));
           ref.lenf = mk('g', {}, G); mk('circle', { r: 9.5, class: 'f36-lok f36-lenf' }, ref.lenf); mk('circle', { r: 6, style: 'fill:var(--c-clin)' }, ref.lenf);
-          ref.nT = t(G, 0, 0, 'neutrophil', 'f36-ts', 'middle'); ref.lT = t(G, 0, 0, 'lenfosit', 'f36-ts', 'middle');
+          ref.nT = t(G, 0, 0, 'neutrophil', 'f36-ts', 'middle'); ref.lT = t(G, 0, 0, 'lymphocyte', 'f36-ts', 'middle');
         }
         oynat(RM ? null : 0);
       }

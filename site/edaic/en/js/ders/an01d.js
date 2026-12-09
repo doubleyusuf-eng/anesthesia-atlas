@@ -92,10 +92,10 @@
         [401, 878, 'Diaphragmatic dome', 'The lower border of the parietal pleura does not extend to the line of attachment of the diaphragm to the chest wall. [[K5 s. 49]]'],
       ]),
       gorunum('Anterior', 'yansima', 428, [
-        [90, 316, '8. kaburga', 'Anteriorly the lower border of the pleura crosses the eighth rib in the mid-clavicular line. [[K5 s. 49]]'],
+        [90, 316, '8th rib', 'Anteriorly the lower border of the pleura crosses the eighth rib in the mid-clavicular line. [[K5 s. 49]]'],
       ], [0, 0, 350, 428]),
       gorunum('Lateral', 'yansima', 428, [
-        [500, 361, '10. kaburga', 'The lowest point of the lower border is at the level of the tenth rib in the mid-axillary line. [[K5 s. 49]]'],
+        [500, 361, '10th rib', 'The lowest point of the lower border is at the level of the tenth rib in the mid-axillary line. [[K5 s. 49]]'],
       ], [355, 0, 295, 428]),
       gorunum('Posterior', 'yansima', 428, [
         [832, 366, 'T12 spinous process', 'Posteriorly the lower border of the pleura reaches the T12 spinous process. At the costovertebral angle it extends slightly below the costal margin. [[K5 s. 49]]'],

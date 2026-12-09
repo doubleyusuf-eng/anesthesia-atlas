@@ -244,7 +244,7 @@
       o += rct(gx, gy, gw, gh, 'none', C.line, 6, 1.5);
       const thrY = kol ? gy + gh * 0.34 : gy + gh * 0.38;
       o += `<path d="M${gx + 4} ${f1(thrY)}H${gx + gw - 4}" stroke="${C.warn}" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>` + tx(gx + gw - 6, thrY - 4, 'threshold', { a: 'end', c: C.warn, s: 11 });
-      o += tx(gx + gw / 2, gy + gh + 15, 'zaman →', { c: C.mut, s: 11 });
+      o += tx(gx + gw / 2, gy + gh + 15, 'time →', { c: C.mut, s: 11 });
       if (trace && trace.length > 1) o += `<path d="${PD(trace)}" fill="none" stroke="${C.ink}" stroke-width="2" stroke-linejoin="round"/>`;
       return o;
     };
@@ -372,7 +372,7 @@
       }
       // etiketler
       if (!dar) {
-        o += tx2(100, 134, ['Agonist:', 'kuadriseps'], { a: 'end' }) + tx(100, 116, 'Synergist', { a: 'end' });
+        o += tx2(100, 134, ['Agonist:', 'quadriceps'], { a: 'end' }) + tx(100, 116, 'Synergist', { a: 'end' });
         o += tx2(100, 180, ['Antagonist:', 'hamstring'], { a: 'end', op: antOp });
         o += tx(154, 84, 'Muscle spindle', { a: 'end', c: C.ia });
         o += tx2(228, 100, ['Golgi', 'tendon organ'], { a: 'start', c: C.ib });
@@ -404,10 +404,10 @@
       o += soma(sn[0], sn[1], 11, c3 && !uz ? C.okS : C.paper, C.ok, c3 && !uz ? 1 : 0.55);
       o += soma(an[0], an[1], 11, c4 && !uz ? C.critS : C.paper, c4 && !uz ? C.crit : C.mut, 1);
       if (dar) {
-        o += tx2(ag[0], ag[1] + 24, ['agonist', 'α'], { s: 11 }) + tx2(sn[0], sn[1] + 24, ['sinerjist', 'α'], { s: 11 }) + tx2(an[0], an[1] + 24, ['antagonist', 'α'], { s: 11 });
+        o += tx2(ag[0], ag[1] + 24, ['agonist', 'α'], { s: 11 }) + tx2(sn[0], sn[1] + 24, ['synergist', 'α'], { s: 11 }) + tx2(an[0], an[1] + 24, ['antagonist', 'α'], { s: 11 });
         o += tx2(inh[0] + 40, inh[1] - 26, ['Inhibitory', 'interneurone'], { s: 11, a: 'end' });
       } else {
-        o += tx(ag[0], ag[1] + 30, 'agonist α') + tx(sn[0], sn[1] + 44, 'sinerjist α') + tx(an[0], an[1] + 30, 'antagonist α');
+        o += tx(ag[0], ag[1] + 30, 'agonist α') + tx(sn[0], sn[1] + 44, 'synergist α') + tx(an[0], an[1] + 30, 'antagonist α');
         o += tx2(inh[0] + 14, inh[1] - 2, ['Inhibitory', 'interneurone'], { a: 'start' });
         if (s >= 3 || uz) o += tx(ag[0] - 24, ag[1] + 56, s === 3 && !uz ? 'single synapse · short latency' : '', { a: 'start', c: C.ok, s: 12 });
       }
@@ -562,7 +562,7 @@
         o += `<rect x="${sx}" y="${y0 + 18}" width="${sw}" height="${g.sh - 28}" rx="5" fill="${C.chip}" opacity=".55"/>`;
         o += `<rect x="${sx + sw * 0.2 / TT}" y="${y0 + 18}" width="${f1(sw * 2.6 / TT)}" height="${g.sh - 28}" fill="${C.mut}" opacity=".28"/>`;
         o += sabitDik(tr, sx, y0 + 18 + (g.sh - 28) / 2, sw, TT, col);
-        if (i === 0) o += tx(sx + sw * 1.5 / TT, y0 + g.sh - 2, 'uyaran', { c: C.mut, s: 11 });
+        if (i === 0) o += tx(sx + sw * 1.5 / TT, y0 + g.sh - 2, 'stimulus', { c: C.mut, s: 11 });
       });
       if (S.bas) o += `<path d="M${f1(sx + sw * t / TT)} ${g.y1 + 16}V${g.y2 + g.sh - 8}" stroke="${C.al}" stroke-width="1.4" opacity=".8"/>`;
       const bx0 = sx + sw * 2.8 / TT, bx1 = sx + sw * 7.6 / TT, by = g.y2 + g.sh - 6;
@@ -668,7 +668,7 @@
     const sync = (ctl) => { api && api.setCap(S.bas ? (S.tp != null ? CAPM[S.mod] : CAPR) : null); };
     const r = iskele(el, {
       S, aria: 'Muscle segment: while the extrafusal fibres contract, the central region of the intrafusal fibres goes slack or stays taut; the effect of alpha activity alone and of alpha and gamma coactivation on muscle length and Ia discharge',
-      kontrol: `${segH('Motor activity', 'mod', [['a', 'Alpha only'], ['ag', 'α + γ (koaktivasyon)']], 'a')}<button type="button" class="btn ghost" data-a="kas">Contract</button><button type="button" class="btn ghost" data-a="bas">Restart</button>`,
+      kontrol: `${segH('Motor activity', 'mod', [['a', 'Alpha only'], ['ag', 'α + γ (co-activation)']], 'a')}<button type="button" class="btn ghost" data-a="kas">Contract</button><button type="button" class="btn ghost" data-a="bas">Restart</button>`,
       wide: [760, 340], dar: [380, 440], render, ctlSync: sync,
       degisti: () => { reset(); simule(7); },
       act: (a) => {
@@ -740,8 +740,8 @@
       o += tx(405, 125, 'Reticular formation', { op: none ? 0.9 : (rsOn ? 1 : 0.5) });
       o += ln([[312, 82], [312, 285]], C.ib, 4, { op: none ? 0.7 : vsOn ? 1 : 0.35, m: 'ib' });
       o += ln([[430, 142], [430, 285]], C.ib, 4, { op: none ? 0.7 : rsOn ? 1 : 0.35, m: 'ib' });
-      o += tx2(306, 196, ['Vestibulospinal', 'traktus'], { a: 'end', s: dar ? 12 : 13, op: none ? 0.9 : vsOn ? 1 : 0.5 });
-      o += tx2(438, 196, ['Reticulospinal', 'traktus'], { a: 'start', s: dar ? 12 : 13, op: none ? 0.9 : rsOn ? 1 : 0.5 });
+      o += tx2(306, 196, ['Vestibulospinal', 'tract'], { a: 'end', s: dar ? 12 : 13, op: none ? 0.9 : vsOn ? 1 : 0.5 });
+      o += tx2(438, 196, ['Reticulospinal', 'tract'], { a: 'start', s: dar ? 12 : 13, op: none ? 0.9 : rsOn ? 1 : 0.5 });
       const mnOn = !none && (lit('pt', 'vs') || lit('pt', 'rs') || lit('pt', 'seg') || vest);
       o += rct(300, 290, 180, 46, mnOn ? C.okS : C.paper, C.ok, 8, 2, none ? 0.8 : mnOn ? 1 : 0.4);
       o += tx2(390, 310, ['α ve γ', 'motor neurones'], { op: none ? 0.9 : mnOn ? 1 : 0.5 });

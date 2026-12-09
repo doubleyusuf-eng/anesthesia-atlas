@@ -31,7 +31,7 @@ VERI.sorular['far13b-3'] = {
 };
 
 const A13B_NAV = [
-  ['fen','Phenylephrine'], ['katekol','Synthetic catecholamines'], ['beta','β₂ agonistler'],
+  ['fen','Phenylephrine'], ['katekol','Synthetic catecholamines'], ['beta','β₂ agonists'],
   ['karma','Mixed agonists'], ['p1','Part I'], ['p2','Part II'], ['ozet','Summary'],
 ];
 SAYFALAR['dersler/farmakoloji/13b'] = {

@@ -56,7 +56,7 @@
       for (const [dx,dy] of [ [0,0],[-.52,0],[.52,0],[0,-.52],[0,.52] ]) {
         res+=S.daire(x+dx*r,213+dy*r,1.8,{dolgu:'basic',renk:'basic'});
       }
-      res+=S.t(x,258,ad+' kesiti',ortala);
+      res+=S.t(x,258,ad+' section',ortala);
     }
     return res+S.t(58,22,'Inlet',ortala)+S.t(180,22,'Throat',ortala)+
       S.t(335,47,'Wall',{a:'end'})+S.t(335,66,'pressure',{a:'end'})+
@@ -106,7 +106,7 @@
         [ [337,87],[241,88],[223,97],[209,111],[197,135],[181,178] ];
       return duvar+iz(S,yol,t,ileri?'basic':'clin',10)+S.ok(yol.slice(-2),{renk:ileri?'basic':'clin',w:2})+
         (ileri?'':iz(S,[ [18,97],[111,97],[150,102],[173,119] ],t,'basic',4))+
-        S.t(12,55,'Source')+S.t(347,40,'Hasta',{a:'end'})+S.t(239,194,'Open vent',ortala);
+        S.t(12,55,'Source')+S.t(347,40,'Patient',{a:'end'})+S.t(239,194,'Open vent',ortala);
     },
     metin:p=>({'Spoon':'When water meets the convex surface of the spoon tangentially, it is deflected towards the surface. [[K6 s. 149–150]]','Inspiration':'The supply jet follows the wall past the open vent and reaches the patient. [[K6 s. 150]]','Expiration':'The supply jet directs the gas returning from the patient to the opposite wall and the open vent. [[K6 s. 150]]'})[p.faz]
   });
