@@ -407,7 +407,7 @@
         + yol(S, `M${cx + 6} ${yy(21.5)} C${cx + 80} ${yy(22)} ${ux - 120} ${ay} ${ux - 70} ${ay}`, { renk: o.a, w: 1.8, kesik: o.a !== 'ok' })
         + S.rozet(ux, uy, 'Üst ekstremite', { dolgu: o.u + '-soft', renk: o.u }) + S.rozet(ux, ay, 'Alt ekstremite', { dolgu: o.a + '-soft', renk: o.a });
       const ry = S.dar ? 380 : 30, rx = S.dar ? 20 : dx;
-      s += S.t(rx, ry, `${o.ad} kesisi: <tspan style="fill:${S.renk('crit')}">${o.son}</tspan>`, { c: 'b' })
+      s += S.t(rx, ry, `${o.ad} ${document.documentElement.lang === 'tr' ? 'kesisi' : 'incision'}: <tspan style="fill:${S.renk('crit')}">${o.son}</tspan>`, { c: 'b' })
         + S.t(rx, ry + 22, 'En sık yerler: C5–6 ve T12–L1', { c: 'k m' });
       return s;
     },

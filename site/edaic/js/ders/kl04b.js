@@ -163,7 +163,7 @@
     s += P(S, 'M30 56C90 40 200 40 250 52C236 112 160 140 80 132C40 120 24 86 30 56Z', { dolgu: 'crit-soft', renk: 'crit', w: 2.5 });
     for (let x = 50; x <= 230; x += 18) s += P(S, `M${x} 38l4 6l-4 6l4 6`, { renk: 'warn', w: 1.8 });
     s += P(S, 'M120 48C150 60 176 80 190 112', { renk: 'crit', w: 4 });
-    s += S.t(140, 10, 'Sternum (eski teller)', { a: 'middle', c: 'k' }) + S.t(100, 100, 'Sağ ventrikül', { a: 'middle', c: 'k' }) + S.t(196, 128, 'greft', { c: 'k', renk: 'crit' });
+    s += S.t(140, 10, 'Sternum (eski teller)', { a: 'middle', c: 'k' }) + S.t(100, 100, 'Sağ ventrikül', { a: 'middle', c: 'k' }) + S.t(196, 128, 'Greft', { c: 'k', renk: 'crit' });
     s += S.t(258, 52, 'yapışıklık', { c: 'k b', renk: 'warn' });
     s += P(S, 'M226 150h24v6c3 0 5 3 5 6v34c0 6-5 10-11 10h-12c-6 0-11-4-11-10v-34c0-3 2-6 5-6Z', { dolgu: 'crit-soft', renk: 'crit', w: 1.6 });
     s += S.t(208, 186, 'kan hazır', { a: 'end', c: 'b k', renk: 'crit' });

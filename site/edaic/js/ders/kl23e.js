@@ -354,7 +354,7 @@
         const et = (x, y, ad, o = {}) => S.t(tx + x, ty + y, ad, {c:'k', ...o});
         let s = `<g transform="translate(${tx} ${ty})">${sinirAgaci(S, g, t)}</g>`;
         s += et(66, 8, 'Femoral sinir', {a:'end', c:'k b'}) + et(176, 150, 'Kuadriseps', {c:'k b', renk:'crit'})
-          + et(38, 158, ['Adduktor','kanal'], {a:'end', c:'k m'}) + et(70, 290, 'Safen sinir', {a:'end'})
+          + et(38, 158, ['Adduktor','kanalı'], {a:'end', c:'k m'}) + et(70, 290, 'Safen sinir', {a:'end'})
           + et(160, 262, 'Diz', {c:'k b'});
         if (g === 1) s += et(52, 50, 'Blok', {a:'end', c:'k b', renk:'basic'}) + et(176, 172, 'zayıf', {c:'k', renk:'warn'});
         if (g === 2) s += et(80, 128, 'Kateter', {c:'k b', renk:'basic'}) + et(176, 172, 'daha az etkilenir', {c:'k', renk:'ok'});

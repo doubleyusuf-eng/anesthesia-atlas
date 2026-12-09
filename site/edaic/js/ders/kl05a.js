@@ -171,7 +171,7 @@
     const Ti = 1.2, T = Ti + st.te, ph = t % T, insp = ph < Ti;
     const hx = cx + R + 10, hy = cy;
     if ((st.his === 1 && !insp) || st.his === 2) s += hisilti(S, hx, hy, t, insp ? 'accent' : 'crit');
-    if (st.sessiz) s += S.t(hx + 2, hy + 5, 'sessiz', kucuk({ renk: 'crit', c: 'b k' }));
+    if (st.sessiz) s += S.t(hx + 2, hy + 5, 'Sessiz', kucuk({ renk: 'crit', c: 'b k' }));
     const bx = dar ? 40 : 24, by = dar ? 256 : 262, bw = dar ? 300 : 210;
     const xi = bx + bw * (Ti / 5.1), xe = bx + bw * (T / 5.1);
     s += `<rect x="${bx}" y="${by}" width="${S.f(xi - bx)}" height="10" rx="3" style="fill:var(--accent-soft);stroke:var(--accent)"/>`;

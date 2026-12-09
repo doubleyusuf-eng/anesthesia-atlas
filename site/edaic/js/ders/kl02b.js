@@ -406,7 +406,7 @@
       } else {
         if (c.govde) g += yol(S, 'M30 60Q30 54 38 54L50 54Q58 54 58 60L58 90L30 90Z', 'basic-soft', 'basic', 1.2) + yol(S, 'M24 104Q24 88 42 88L78 88Q96 88 96 106L92 150Q90 164 74 164L40 164Q26 164 24 150Z', 'basic-soft', 'basic', 1.4);
         else g += yol(S, SAP, 'line', 'muted', 1.2) + [60, 80, 100, 120].map(y => S.cizgi([[32, y], [58, y]], { renk:'muted', w:1, soluk:true })).join('');
-        if (c.ust) g += yol(S, 'M14 6L76 6Q80 6 80 10L80 28Q80 32 76 32L14 32Q10 32 10 28L10 10Q10 6 14 6Z', 'paper', 'ink', 1.6) + S.t(45, 24, 'ekran', { a:'middle', c:'k m' });
+        if (c.ust) g += yol(S, 'M14 6L76 6Q80 6 80 10L80 28Q80 32 76 32L14 32Q10 32 10 28L10 10Q10 6 14 6Z', 'paper', 'ink', 1.6) + S.t(45, 24, 'Ekran', { a:'middle', c:'k m' });
         bl = yumusat(c.bleyd);
         if (c.kanal) { const kn = kaydir(bl, 11); g += S.cizgi(kn, { renk:'basic', w:10 }) + S.cizgi(kn, { renk:'paper', w:6 }); }
         g += S.cizgi(bl, { renk: c.metal ? 'muted' : 'basic', w:12 }) + S.cizgi(bl, { renk: c.metal ? 'line' : 'basic-soft', w:7.5 });

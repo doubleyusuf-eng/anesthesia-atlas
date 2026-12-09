@@ -10,7 +10,7 @@
   const hex = (S, x, y, r, renk) => P(S, 'M' + [0, 1, 2, 3, 4, 5].map(i => {
     const a = Math.PI / 3 * i + Math.PI / 6; return S.f(x + r * Math.cos(a)) + ' ' + S.f(y + r * Math.sin(a));
   }).join('L') + 'Z', renk, renk + '-soft', 1.6);
-  const tr = v => String(v).replace('.', ',');
+  const tr = v => document.documentElement.lang === 'tr' ? String(v).replace('.', ',') : String(v);
 
   /* 1) İnsülinin hedef hücredeki etkisi (K7 Tablo 35–1) */
   VIZ.kl14a_doku = el => SEKIL.sahne(el, {
@@ -347,7 +347,7 @@
     },
     metin:p => {
       const g = p.gun, liste = [['metformin', -1], ['sülfonilüre', -1], ['kana-, dapa- ve empagliflozin', -3], ['ertugliflozin', -4]].filter(([, d]) => g >= d).map(([ad]) => ad);
-      const gun = g < 0 ? 'Ameliyattan ' + tr(-g) + ' gün önce kesilmiş olması gerekenler: ' + (liste.length ? liste.join(', ') : 'henüz yok') + '. [[K7 s. 1414]] '
+      const gun = g < 0 ? `Ameliyattan ${tr(-g)} gün önce kesilmiş olması gerekenler: ${liste.length ? liste.join(', ') : 'henüz yok'}. [[K7 s. 1414]] `
         : 'Ameliyattan sonra ilaçlar olağan oral alım dönünce yeniden başlanır. [[K7 s. 1414]] ';
       return gun + KL14A_YOLLAR.ilac[+p.d][4];
     }
@@ -446,7 +446,7 @@
       },
       okuma:p => {
         const h = p.h;
-        return KL14A_ZAMAN[+p.tip].metin + ' Enjeksiyondan ' + tr(h) + ' saat sonra: ' + KL14A_ZAMAN.map(z => z.ad + ' ' + evre(z, h)).join(' · ') + '. Renkli bantlar seçili preparatın başlangıç, tepe ve bitiş aralıklarıdır.';
+        return KL14A_ZAMAN[+p.tip].metin + ' ' + `Enjeksiyondan ${tr(h)} saat sonra: ${KL14A_ZAMAN.map(z => z.ad + ' ' + evre(z, h)).join(' · ')}. Renkli bantlar seçili preparatın başlangıç, tepe ve bitiş aralıklarıdır.`;
       }
     });
   };

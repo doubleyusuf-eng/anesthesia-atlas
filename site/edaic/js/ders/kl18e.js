@@ -348,7 +348,7 @@
     s += S.ok([ [ax, cy - A], [ax, cy + A] ], { renk: 'muted', w: 1.2, cift: true }) + S.t(ax + 6, cy + 4, 'AP', { c: 'k b' })
       + S.cizgi([ [ax - 8, cy - A], [ax - 8, cy - A + (2 * A) / 3] ], { renk: 'crit', w: 3 }) + S.t(ax + 6, cy - A + 20, '1/3', { c: 'k b', renk: 'crit' });
     const qx = S.dar ? x + 270 : x + 20, qy = S.dar ? y + 36 : y + h - 22;
-    ['1', '2', '3', 'soluk'].forEach((e, i) => {
+    ['1', '2', '3', 'Soluk'].forEach((e, i) => {
       const on = i === faz, bx2 = S.dar ? qx : qx + i * 52, by2 = S.dar ? qy + i * 26 : qy;
       s += S.kutu(bx2, by2 - 11, 48, 22, { dolgu: on ? (i === 3 ? 'basic' : 'crit') : 'paper', renk: i === 3 ? 'basic' : 'crit', r: 11, w: 1.2 })
         + S.t(bx2 + 24, by2 + 5, e, { a: 'middle', c: 'k b', renk: on ? 'paper' : 'ink' });

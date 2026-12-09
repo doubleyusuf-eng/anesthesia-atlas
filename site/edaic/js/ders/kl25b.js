@@ -400,7 +400,7 @@
       }
       const satir = Math.ceil(p.n / sira), alt = uy + satir * (bh + 12) + 14;
       s += S.t(ux + uw / 2, alt, `her biri +${lo}–${hi} bin/µL`, {a: 'middle', c: 'k b', renk: 'accent'}) +
-        S.t(ux + uw / 2, alt + 22, `sonra ≈${a}–${b} bin/µL`, {a: 'middle', c: 'b', renk: 'accent'});
+        S.t(ux + uw / 2, alt + 22, `Sonra ≈${a}–${b} bin/µL`, {a: 'middle', c: 'b', renk: 'accent'});
       if (p.u === 'af') s += S.t(ux + uw / 2, alt + 44, '1 aferez = 6–8 tam kan ünitesi', {a: 'middle', c: 'k m'});
       return s;
     },

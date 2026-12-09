@@ -377,7 +377,7 @@
           s += S.cizgi(yd, { renk: 'crit', w: 2, kesik: true }) + S.t(gx + gw, gy + gh * 0.1 - 8, 'destek yok', { a: 'end', c: 'k', renk: 'crit' });
           const n = Math.max(2, Math.round(30 * yumusak(t / 4)) + 1);
           s += S.cizgi(pts.slice(0, n), { renk: 'ok', w: 3 }) + S.t(gx + gw, gy + gh - 8, 'destekle', { a: 'end', c: 'k', renk: 'ok' });
-          s += S.t(gx + gw / 2, gy + gh + 18, 'zaman', { a: 'middle', c: 'k m' });
+          s += S.t(gx + gw / 2, gy + gh + 18, 'Zaman', { a: 'middle', c: 'k m' });
         }
         return s;
       },

@@ -322,7 +322,8 @@
       const dp = q * (1 - cdf(e, MD, SD)), yn = q * cdf(e, MD, SD), yp = (1 - q) * (1 - cdf(e, MH, SD)), dn = (1 - q) * cdf(e, MH, SD);
       const v = [dp / (dp + yn), dn / (dn + yp), dp / (dp + yp), dn / (dn + yn)];
       const ad = ['Duyarlılık', 'Özgüllük', 'Pozitif öngörü', 'Negatif öngörü'];
-      return KL01A.lab[d][3] + ' Bu örnek dağılımda eşik ' + String(e.toFixed(1)).replace('.', ',') + ' iken ' + ad[d].toLowerCase() + ' ' + yuz(v[d]) + ' olur. Eşik sağa kayarsa özgüllük artar, duyarlılık düşer. [[K7 s. 553]]';
+      const es = document.documentElement.lang === 'tr' ? e.toFixed(1).replace('.', ',') : e.toFixed(1);
+      return `${KL01A.lab[d][3]} Bu örnek dağılımda eşik ${es} iken ${ad[d].toLowerCase()} ${yuz(v[d])} olur. Eşik sağa kayarsa özgüllük artar, duyarlılık düşer. [[K7 s. 553]]`;
     }
   });
 })();

@@ -621,7 +621,7 @@
       }
       // basınç merdiveni
       s += S.t(px, py + 8, 'Pasif akım: basınç farkı', { c: 'b k' });
-      const by = py + 196, bw = 46, gap = (pw - 3 * bw) / 2, H = [150, 104, 40], ad = [['Sistemik', 'ven'], ['Pulmoner', 'arter'], ['Sol', 'atriyum']], c = ['ok', 'basic', 'crit'];
+      const by = py + 196, bw = 46, gap = (pw - 3 * bw) / 2, H = [150, 104, 40], ad = [['Sistemik', 'venöz'], ['Pulmoner', 'arter'], ['Sol', 'atriyum']], c = ['ok', 'basic', 'crit'];
       H.forEach((h, j) => { const x = px + j * (bw + gap); s += S.kutu(x, by - h, bw, h, { dolgu: c[j] + '-soft', renk: c[j], r: 4 }) + S.t(x + bw / 2, by + 18, ad[j], { a: 'middle', c: 'k', lh: 15 }); });
       s += S.ok([[px + bw / 2, by - 150 - 8], [px + bw + gap + bw / 2, by - 104 - 8], [px + 2 * (bw + gap) + bw / 2, by - 40 - 8]], { renk: 'accent', w: 2.5 });
       s += S.t(px + bw / 2, by - 166, 'yüksek', { a: 'middle', c: 'k b', renk: 'ok' }) + S.t(px + 2 * (bw + gap) + bw / 2, by - 56 - 8, 'düşük', { a: 'middle', c: 'k b', renk: 'crit' });

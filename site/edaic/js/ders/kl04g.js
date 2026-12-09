@@ -111,7 +111,7 @@
           + `<circle cx="206" cy="236" r="6" style="fill:none;stroke:${S.renk('clin')};stroke-width:2.4"/>`
           + S.t(136, 104, 'çıkış', { a: 'end', c: 'k b', renk: 'clin' }) + S.t(178, 200, 'giriş', { a: 'end', c: 'k b', renk: 'clin' });
       }
-      if (c.pompa) ic += pompa(S, 195, 364, t) + S.t(226, 382, 'pompa', { c: 'k b', renk: 'clin' });
+      if (c.pompa) ic += pompa(S, 195, 364, t) + S.t(226, 382, 'Pompa', { c: 'k b', renk: 'clin' });
       if (p.dal === 'TandemHeart') ic += S.daire(139, 133, 4, { dolgu: 'warn', renk: 'paper' });
       ic += S.akis(c.akis, t, { renk: 'crit', n: 9, hiz: 0.16, r: 4 });
       const yerel = kalp(S, { yemek: ic });
@@ -412,7 +412,7 @@
       } else if (p.dal === 'Oksimetre') {
         const Y = (v) => py + 190 - v * 1.4, kl = px + 40 + (pw - 50) * 0.35;
         const iz = (ip) => { const pts = []; for (let k = 0; k <= 60; k++) { const x = px + 40 + (pw - 50) * k / 60, dus = ip && x > kl ? (1 - yeter) * 50 * Math.min(1, (x - kl) / 40) : 0; pts.push([x, Y(78 - dus + 1.2 * Math.sin(k * 0.9 + (ip ? 0 : 2)))]); } return pts; };
-        m += S.cizgi([[kl, py + 40], [kl, py + 196]], { renk: 'muted', w: 1.2, kesik: true }) + S.t(kl + 4, py + 52, 'klemp', { c: 'k m' });
+        m += S.cizgi([[kl, py + 40], [kl, py + 196]], { renk: 'muted', w: 1.2, kesik: true }) + S.t(kl + 4, py + 52, 'Klemp', { c: 'k m' });
         m += S.cizgi(iz(false), { renk: 'basic', w: 2.2 }) + S.cizgi(iz(true), { renk: 'crit', w: 2.6 });
         m += S.t(px + pw, Y(78) - 10, 'karşı hemisfer', { a: 'end', c: 'k', renk: 'basic' }) + S.t(px + pw, py + 210, 'ameliyat tarafı', { a: 'end', c: 'k', renk: 'crit' });
         m += S.t(px, py + 236, az ? 'Hemisferik desatürasyon: şant gereğini değerlendir' : 'Desatürasyon yok', { c: 'b k', renk: az ? 'crit' : 'clin' });
@@ -420,7 +420,7 @@
         const kan = (y, ip) => { const pts = []; for (let k = 0; k <= 160; k++) { const x = k / 160, yavas = ip && x > 0.35 ? 1 - yeter : 0; const v = (1 - yavas) * (Math.sin(k * 1.7 + t * 9) * 5 + Math.sin(k * 2.9 + 1) * 3) + yavas * 12 * Math.sin(k * 0.35 + t * 2); pts.push([px + 10 + (pw - 10) * x, y + v]); } return pts; };
         m += S.cizgi(kan(py + 70, false), { renk: 'basic', w: 1.6 }) + S.cizgi(kan(py + 140, true), { renk: 'crit', w: 1.8 });
         m += S.t(px + 10, py + 46, 'karşı hemisfer', { c: 'k', renk: 'basic' }) + S.t(px + 10, py + 114, 'ameliyat tarafı', { c: 'k', renk: 'crit' });
-        m += S.cizgi([[px + 10 + (pw - 10) * 0.35, py + 30], [px + 10 + (pw - 10) * 0.35, py + 170]], { renk: 'muted', w: 1.2, kesik: true }) + S.t(px + 14 + (pw - 10) * 0.35, py + 184, 'klemp', { c: 'k m' });
+        m += S.cizgi([[px + 10 + (pw - 10) * 0.35, py + 30], [px + 10 + (pw - 10) * 0.35, py + 170]], { renk: 'muted', w: 1.2, kesik: true }) + S.t(px + 14 + (pw - 10) * 0.35, py + 184, 'Klemp', { c: 'k m' });
         m += S.t(px, py + 212, az ? 'İskemi bulgusu: şant kullanılır' : 'İskemik değişiklik yok', { c: 'b k', renk: az ? 'crit' : 'clin' }) + S.t(px, py + 234, '> 10 dk süren değişiklik yeni defisitle ilişkili olabilir', { c: 'k m' });
       } else {
         const sat = [['Bilinç', 1 - (1 - yeter) * 0.5], ['Konuşma', yeter], ['Karşı el sıkma gücü', yeter * 0.9 + 0.1]];

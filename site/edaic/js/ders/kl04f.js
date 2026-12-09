@@ -306,7 +306,7 @@
       s += S.daire(venoz[0], venoz[1], 5, { dolgu: 'basic', renk: 'paper' }) + S.daire(arter[0], arter[1], 5, { dolgu: 'crit', renk: 'paper' });
       s += makine(S, L, t, akar);
       if (!fem) s += S.t(kT(G, [30, 300])[0], kT(G, [30, 300])[1], 'Sağ atriyum', { c: 'k m' });
-      if (i === 1) s += S.t(T([96, 150])[0], T([96, 150])[1], ['Greft +', 'kapak'], { c: 'k b', lh: 15, renk: 'accent' });
+      if (i === 1) s += S.t(T([96, 150])[0], T([96, 150])[1], ['Greft + kapak'], { c: 'k b', lh: 15, renk: 'accent' });
       if (fem) s += S.t(T([30, 96])[0], T([30, 96])[1], ['Anevrizma', 'sternuma', 'yakın'], { a: 'end', c: 'k b', lh: 15, renk: 'crit' });
       if (derin) {
         const tx = dar ? 300 : 380, ty = dar ? 40 : 40, th = 150, f = (isi - 10) / 30;

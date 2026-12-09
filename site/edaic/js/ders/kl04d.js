@@ -792,7 +792,7 @@
     s += P(S, `M${f(cx - w)} ${top} H${f(cx + w)} V${bot} H${f(cx - w)} Z`, 'paper', 'ink', 1.6, ';fill-opacity:.4');
     s += P(S, ag, 'none', 'ink', 1.3);
     if (ac > 0 && ac < 1) s += P(S, elips(S, cx, (top + bot) / 2, w - 3, 26), 'accent-soft', 'accent', 1.2, ';opacity:.7');
-    s += S.t(cx + 46, cy + 6, ['Stent', 'kapak'], { c: 'k b', lh: 15 });
+    s += S.t(cx + 46, cy + 6, ['Stent', 'Kapak'], { c: 'k b', lh: 15 });
     return { s, pace, ph };
   }
   function izPacing(S, x, y, w, t) {

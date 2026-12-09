@@ -299,7 +299,7 @@
     x: { min: 0, max: 20, ad: 'İlk dozdan geçen süre (dk)', adimlar: [0, 5, 10, 15, 20] },
     y: { min: 0, max: 11, ad: 'Toplam akut doz (mg/kg)', adimlar: [0, 2.5, 5, 7.5, 10] },
     param: [
-      { id: 'doz', ad: 'Yinelenen doz sayısı (2,5 mg/kg)', min: 1, max: 4, adim: 1, deger: 2, birim: 'doz' },
+      { id: 'doz', ad: 'Yinelenen doz sayısı (2,5 mg/kg)', min: 1, max: 4, adim: 1, deger: 2, birim: (document.documentElement.lang === 'tr' ? 'doz' : 'doses') },
       { id: 'kg', ad: 'Hasta ağırlığı', min: 20, max: 120, adim: 5, deger: 70, birim: 'kg' }
     ],
     yatay: () => [{ y: 10, ad: '', renk: 'crit' }],

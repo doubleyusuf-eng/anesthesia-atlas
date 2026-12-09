@@ -459,7 +459,7 @@
       s += S.daire(214, 206, 8, { dolgu: 'paper', renk: avc, w: 2 }) + S.t(228, 214, 'AV düğüm', { c: 'k' });
       if (m === 2) {
         s += S.cizgi([ [206, 198], [222, 214]], { renk: 'crit', w: 3.4 }) + S.cizgi([ [222, 198], [206, 214]], { renk: 'crit', w: 3.4 });
-        s += boru(S, 'M66 180L86 258', 'crit', 10) + S.t(8, 236, ['aksesuar', 'yol'], { c: 'b k', renk: 'crit', lh: LH(S) });
+        s += boru(S, 'M66 180L86 258', 'crit', 10) + S.t(8, 236, ['Aksesuar', 'Yol'], { c: 'b k', renk: 'crit', lh: LH(S) });
         s += S.akis([ [110, 130], [66, 180], [86, 258]], t, { n: 6, hiz: 1.4, renk: 'crit', r: 4 });
         s += S.t(8, 352, wrap('AV düğüm blokerleri (dijital, verapamil, diltiazem) aksesuar yolu yavaşlatmaz', S.dar ? 40 : 46), { c: 'k', renk: 'crit', lh: LH(S) });
       } else {
@@ -600,7 +600,7 @@
           s += S.t(300, 292, 'bipolar', { c: 'b k' });
         } else {
           s += yol(S, 'M229 301L303 261L297 251L223 291Z', 'line', 'muted', 1.4) + S.cizgi([T, [226, 296]], { renk: 'ink', w: 3 }) + S.cizgi([ [300, 256], [334, 238]], { renk: 'muted', w: 2 });
-          s += S.t(300, 286, 'koter', { c: 'b k' });
+          s += S.t(300, 286, 'Koter', { c: 'b k' });
           const pl = yakin ? [100, 142] : [44, 300];
           s += S.kutu(pl[0] - 24, pl[1] - 15, 48, 30, { dolgu: 'basic-soft', renk: 'basic', r: 6, w: 2 }) + S.t(pl[0], pl[1] + (yakin ? -22 : 34), 'plak', { a: 'middle', c: 'b k', renk: 'basic' });
           if (simdi) {
@@ -770,7 +770,7 @@
         s += S.t(30, 104, 'Mitral', { c: 'k m', a: 'end' });
         s += yol(S, 'M322 94C334 84 352 84 358 90L358 132C352 138 334 138 322 128Z', 'paper', 'basic', 1.8) + S.t(342, 116, 'Ao', { a: 'middle', c: 'b k' });
         if (sis && gap > 0) s += S.ok([ [tx + 18, sy(tx + 18) + 2], [tx + 18, Math.max(ty, sy(tx + 18) + 8)]], { renk: c, cift: true, w: 2.2 });
-        s += S.t(300, 180, 'LVOT ' + (!sis ? '' : pu === 0 ? 'açık' : pu === 1 ? 'kısmen dar' : 'dar'), { a: 'middle', c: 'b', renk: c });
+        s += S.t(300, 180, !sis ? 'LVOT ' : pu === 0 ? 'LVOT açık' : pu === 1 ? 'LVOT kısmen dar' : 'LVOT dar', { a: 'middle', c: 'b', renk: c });
         s += S.t(200, 14, sis ? 'Sistol' : 'Diyastol', { c: 'b k', renk: 'muted' });
         if (pu >= 2 && sis) s += S.rozet(272, 52, 'geç sistolik üfürüm', { dolgu: 'crit-soft', renk: 'crit' });
         const gw = 120; s += S.kutu(230, 214, gw, 12, { dolgu: 'paper', renk: 'line', r: 6 }) + `<rect x="230" y="214" width="${S.f(gw * S.clamp(gap / 46, 0, 1))}" height="12" rx="6" style="fill:${S.renk(c)}"/>` + S.t(230, 244, 'LVOT açıklığı', { c: 'k m' });

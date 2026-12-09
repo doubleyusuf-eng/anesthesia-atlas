@@ -528,7 +528,7 @@
     const hw = 1.4 + 2.6 * (1 - k);
     s += S.ok([ [292, 172], [250, 172] ], { renk: 'accent', w: hw }) + S.t(296, 162, 'ADH', { a: 'end', c: 'b k', renk: 'accent' });
     s += S.ok([ [292, 112], [250, 104] ], { renk: 'accent', w: hw }) + S.t(298, 84, ['Aldo-', 'steron'], { a: 'end', c: 'b k', renk: 'accent', lh: 15 });
-    s += S.ok([ [136, 82], [116, 104] ], { renk: 'clin', w: 1.4 + 2.4 * (1 - k) }) + S.t(112, 122, 'glukoz', { a: 'end', c: 'k', renk: 'clin' });
+    s += S.ok([ [136, 82], [116, 104] ], { renk: 'clin', w: 1.4 + 2.4 * (1 - k) }) + S.t(112, 122, 'Glukoz', { a: 'end', c: 'k', renk: 'clin' });
     s += S.t(132, 246, 'Na⁺ işleme', { a: 'end', c: 'k', renk: 'clin' });
     s += S.t(236, 266, 'toplayıcı kanal', { a: 'middle', c: 'k m' });
     return s;

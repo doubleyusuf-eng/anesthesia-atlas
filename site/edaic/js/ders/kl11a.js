@@ -177,7 +177,7 @@
     secenek: { id: 'rrt', ad: 'Böbrek replasman tedavisi', liste: [{ d: 'yok', ad: 'Replasman yok' }, { d: 'var', ad: 'Replasman başlandı' }] },
     param: [
       { id: 'baz', ad: 'Başlangıç kreatinini', min: 50, max: 200, adim: 5, deger: 80, birim: 'µmol/L' },
-      { id: 'oran', ad: 'Kreatinin / başlangıç', min: 1, max: 4, adim: 0.1, deger: 1.6, birim: 'kat' },
+      { id: 'oran', ad: 'Kreatinin / başlangıç', min: 1, max: 4, adim: 0.1, deger: 1.6, birim: (document.documentElement.lang === 'tr' ? 'kat' : '×') },
       { id: 'uo', ad: 'İdrar çıkışı', min: 0, max: 1, adim: 0.05, deger: 0.4, birim: 'mL/kg/sa' },
       { id: 'sure', ad: 'Bu düzeyde geçen süre', min: 0, max: 36, adim: 1, deger: 8, birim: 'saat' }
     ],
@@ -387,7 +387,7 @@
     baslik: 'Kararlı durumda kreatinin ile göreli GFR ilişkisi', vb: [600, 300], vbDar: [360, 320],
     x: { min: 1, max: 4, ad: 'Kreatinin / başlangıç kreatinini', adimlar: [1, 2, 3, 4] },
     y: { min: 0, max: 100, ad: 'Başlangıç GFR’si (%)', adimlar: [0, 25, 50, 75, 100] },
-    param: [{ id: 'kat', ad: 'Kreatininin başlangıca oranı', min: 1, max: 4, adim: 0.1, deger: 2, birim: 'kat' }],
+    param: [{ id: 'kat', ad: 'Kreatininin başlangıca oranı', min: 1, max: 4, adim: 0.1, deger: 2, birim: (document.documentElement.lang === 'tr' ? 'kat' : '×') }],
     egriler: [{ f: (x) => 100 / x, renk: 'basic' }],
     ek(S, p, X, Y) {
       const st = { renk: 'muted', w: 1.5, kesik: true };

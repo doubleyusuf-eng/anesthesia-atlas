@@ -249,7 +249,7 @@
     if (semp) {
       const tn = SEMP(t % 9).ton, gy = L.ty - 10, gh = L.th + 4;
       s += S.kutu(L.gx, gy, 14, gh, { dolgu: 'paper', renk: 'warn', r: 6, w: 1.4 }) + S.kutu(L.gx + 2, gy + gh - 2 - (gh - 4) * tn, 10, (gh - 4) * tn, { dolgu: 'warn', renk: 'warn', r: 4, w: 0.5 });
-      s += S.t(L.gx + 7, gy + gh + 18, 'sempatik', { a: 'middle', c: 'k' }) + S.t(L.gx + 7, gy + gh + 34, 'tonus', { a: 'middle', c: 'k' });
+      s += S.t(L.gx + 7, gy + gh + 18, 'Sempatik', { a: 'middle', c: 'k' }) + S.t(L.gx + 7, gy + gh + 34, 'tonus', { a: 'middle', c: 'k' });
       const an = t % 9 > 3.5;
       s += S.t(L.tx + L.tw, L.ty - 6, an ? (t % 9 > 5 ? 'anestezi → akut kollaps' : 'anestezi verildi') : 'tonus basıncı taşıyor', { a: 'end', c: 'b k', renk: an ? 'crit' : 'warn' });
     }

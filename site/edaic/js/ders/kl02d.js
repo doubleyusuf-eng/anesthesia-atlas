@@ -340,7 +340,7 @@
       const gap = 6;
       y += `<g opacity="${op(0)}"><rect x="-26" y="${40-gap/2-8}" width="52" height="${gap+16}" rx="8" style="fill:${S.renk('ink')};opacity:.85"/>`
         + `<rect x="-24" y="${40-gap/2-8}" width="48" height="6" rx="2" style="fill:${S.renk('paper')}"/><rect x="-24" y="${40+gap/2+2}" width="48" height="6" rx="2" style="fill:${S.renk('paper')}"/>`
-        + S.cizgi([[34,40-gap/2-8],[34,40+gap/2+8]],{renk:'accent',w:2,cift:true}) + S.t(36,46,'dar',{c:'b k',renk:'accent'}) + `</g>`;
+        + S.cizgi([[34,40-gap/2-8],[34,40+gap/2+8]],{renk:'accent',w:2,cift:true}) + S.t(36,46,'Dar',{c:'b k',renk:'accent'}) + `</g>`;
       y += `<g opacity="${op(1)}">` + [0,1,2].map(i=>`<path d="M-22 ${54+((t*30+i*14)%34)}q-5 8 0 12q5 -4 0 -12z" style="fill:${S.renk('warn')}"/>`).join('') + `</g>`;
       y += `<g opacity="${op(2)}"><ellipse cx="-54" cy="66" rx="36" ry="30" style="fill:${S.renk('crit-soft')};stroke:${S.renk('crit')};stroke-width:2"/></g>`;
       y += S.t(-70,-116,'Sağ',{a:'middle',c:'b k',renk:'muted'}) + S.t(70,-116,'Sol',{a:'middle',c:'b k',renk:'muted'});

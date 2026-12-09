@@ -405,7 +405,7 @@
         S.cizgi([ [sx + 58, sy + 8], [sx + 76, sy + 8] ], {renk: 'ink', w: 1.6}) + S.cizgi([ [sx - 12, sy + 8], [sx, sy + 8] ], {renk: 'ink', w: 3}) + S.cizgi([ [sx - 12, sy + 1], [sx - 12, sy + 15] ], {renk: 'ink', w: 2});
       s += S.t(sx + 90, sy + 6, ['Adrenalin:', 'azaltılmış doz'], {c: 'k b', lh: 16});
       s += S.t(px + pw / 2, py + (dar ? 118 : 120), 'Kaçının', {a: 'middle', c: 'b', renk: 'crit'});
-      const ilac = dar ? [ ['Lidokain'], ['β-bloker'], ['KKB'], ['Vazo-', 'pressin'] ] : [ ['Lidokain', '(antiaritmik)'], ['β-bloker'], ['Kalsiyum kanal', 'blokeri'], ['Vazopressin'] ];
+      const ilac = dar ? [ ['Lidokain'], ['β-bloker'], ['KKB'], ['Vazo-', 'pressin'] ] : [ ['Lidokain', '(antiaritmik)'], ['β-bloker'], ['Kalsiyum', 'kanal blokeri'], ['Vazopressin'] ];
       ilac.forEach((ad, j) => {
         const x = dar ? px + 44 + j * 86 : px + 62 + (j % 2) * 108, y = dar ? py + 160 : py + 168 + Math.floor(j / 2) * 102;
         s += S.kutu(x - 11, y - 14, 22, 36, {r: 5, renk: 'muted', dolgu: 'chip', w: 1.4}) + S.kutu(x - 6, y - 22, 12, 8, {r: 2, renk: 'muted', dolgu: 'line', w: 1.2}) +

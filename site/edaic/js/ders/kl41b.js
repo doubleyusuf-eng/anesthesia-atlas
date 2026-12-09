@@ -263,7 +263,7 @@
       const akar = R.ana || R.yan;
       const kap = dar ? [82, 404, 76, 54] : [556, 138, 76, 50];
       const dolu = akar ? 0.25 + 0.5 * Math.min(1, t / 8) : 0.04;
-      s += dik(S, kap[0] + 3, kap[1] + kap[3] * (1 - dolu), kap[2] - 6, kap[3] * dolu - 3, { r: 6, dolgu: 'basic-soft', renk: 'none', w: 0 });
+      s += dik(S, kap[0] + 3, kap[1] + kap[3] * (1 - dolu), kap[2] - 6, Math.max(0, kap[3] * dolu - 3), { r: 6, dolgu: 'basic-soft', renk: 'none', w: 0 });
       s += yol(S, `M${kap[0]} ${kap[1]}V${kap[1] + kap[3] - 8}q0 8 8 8H${kap[0] + kap[2] - 8}q8 0 8 -8V${kap[1]}`, { renk: 'muted', w: 2.4 });
       // Akış
       if (R.ana) s += S.akis(ana, t, { renk: 'basic', n: 9, hiz: 0.16, r: 4.2 });

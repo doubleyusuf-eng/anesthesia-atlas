@@ -153,7 +153,7 @@
       // etiketler
       const et = (x, sat) => S.t(x, L.etY, sat, { a: 'middle', c: 'k', lh: 16 });
       s += et(rx + rw / 2 - (S.dar ? 4 : 0), ['Venöz', 'rezervuar']) + et(rol ? ax : bx, ['Oksijenatör +', 'ısı değiştirici'])
-        + et(pompaX, [rol ? 'Roller' : 'Santrifüj', 'pompa']) + et(fcx, ['Arter', 'filtresi']);
+        + et(pompaX, [rol ? 'Roller' : 'Santrifüj', 'pompası']) + et(fcx, ['Arter', 'filtresi']);
       s += kk(S, L.artEt[0], L.artEt[1], 'Arter hattı → çıkan aorta', { a: 'middle', renk: 'crit' });
       if (L.venEt) s += kk(S, L.venEt[0], L.venEt[1], 'Venöz hat', { a: 'middle', renk: 'basic' });
       return s;

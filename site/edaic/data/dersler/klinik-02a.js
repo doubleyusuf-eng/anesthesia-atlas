@@ -128,7 +128,7 @@ const KL02A_RESIM = {
     'Destek baş tarafına doğru yükselir; kitap morbid obez hasta için yukarı eğimli 30° rampa önerir. [[K7 s. 577]]',
     'Sırtüstü yatış FRC’yi azaltır; ventilasyon kesilirse oksijen daha hızlı düşer. [[K7 s. 577]]']
 };
-const kl02aResim = (id) => `<div class="viz"><div class="viz-head"><h3>${KL02A_BASLIK[id]} · resim</h3></div><div data-viz="kl02a_${id}_res">${KL02A_RESIM[id].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite">${KL02A_RESIM[id][0]}</p></div>`;
+const kl02aResim = (id) => `<div class="viz"><div class="viz-head"><h3>${KL02A_BASLIK[id]}${typeof document !== 'undefined' && document.documentElement.lang === 'en' ? ' · image' : ' · resim'}</h3></div><div data-viz="kl02a_${id}_res">${KL02A_RESIM[id].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite">${KL02A_RESIM[id][0]}</p></div>`;
 const kl02aSekil = (id) => `<div class="viz"><div class="viz-head"><h3>${KL02A_BASLIK[id]}</h3></div><div data-viz="kl02a_${id}">${KL02A_SECIM[id].map(s => '<p><b>'+s[0]+'</b> · '+s[1]+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">${KL02A_DIP[id]}</p></div>`;
 const KL02A_NAV = [['plan','Hazırlık'],['anatomi','Anatomi'],['muayene','Değerlendirme'],['kanul','Kanüller'],['pozisyon','Pozisyon'],['oksijen','Oksijen rezervi'],['maske','Maske tekniği'],['sorun','Sorun giderme'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
 SAYFALAR['dersler/klinik/02a'] = {

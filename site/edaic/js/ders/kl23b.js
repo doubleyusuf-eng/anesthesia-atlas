@@ -173,8 +173,8 @@
   /* ================= 2) Blok seçimi: aynı harita üzerinde kapsam ve korunabilen dallar ================= */
   const EK = {
     c34: { uv: [[0, -0.07], [0.12, -0.1], [0.27, -0.12]], g: 'C3–C4 supraklaviküler', d: ['C3–C4', 'supra-', 'klaviküler'] },
-    t2: { uv: [[0, 0.93], [0.2, 0.97], [0.45, 0.99]], g: 'T2 interkostobrakiyal', d: ['T2 interkosto-', 'brakiyal'] },
-    ssk: { uv: [[0.28, 0.1], [0.37, 0.0], [0.46, -0.12]], g: 'Supraskapular', d: ['Supra-', 'skapular'] },
+    t2: { uv: [[0, 0.93], [0.2, 0.97], [0.45, 0.99]], g: 'T2 interkostobrakiyal', d: ['T2', 'İnterkostobrakiyal'] },
+    ssk: { uv: [[0.28, 0.1], [0.37, 0.0], [0.46, -0.12]], g: 'Supraskapular', d: ['Supraskapular'] },
     mbc: { uv: [[0.76, 0.62], [0.87, 0.84], [0.97, 1.02]], g: 'Kolun medial kutanözü', d: ['Medial', 'kutanöz'] }
   };
   function ekSinir(S, M, id, renk) {
