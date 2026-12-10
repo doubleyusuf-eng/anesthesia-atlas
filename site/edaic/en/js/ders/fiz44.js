@@ -114,6 +114,7 @@
     };
     const A = {};
     const guncelA = () => {
+      if (kip !== 'a') return; // adım düzeni yalnız 'Üç işlev' görünümünde vardır
       const s = sahne.querySelector('svg'); if (!s) return;
       s.querySelector('.f44-baslik').textContent = BASLIK[adim - 1];
       s.querySelectorAll('.f44-ist').forEach((r) => r.classList.toggle('on', +r.dataset.i === adim));
