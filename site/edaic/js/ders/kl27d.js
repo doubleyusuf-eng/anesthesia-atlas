@@ -31,10 +31,10 @@
     { k: 'A', ad: 'Önlem al', en: 'Act' }
   ];
   const PDSA_METIN = [
-    'Planla basamağında hedef belirlenir, bakım sürecindeki aksaklıklar ve bunları ölçecek kalite göstergeleri tanımlanır; meslektaş değerlendirme komiteleri olası sorunları önceden saptar. [[K7 s. 2362–2363]]',
-    'Uygula basamağında standartlaştırılmış iyileştirme adımı klinik işleyişte denenir; cihazların uygun çalışması, güncel politikalar ve klinik yetki standartları izlenir. [[K7 s. 2362–2363]]',
-    'İncele basamağında kalite iyileştirme sistemi komplikasyonları, standartlara uyumu ve göstergeleri tarafsız biçimde sürekli değerlendirir. [[K7 s. 2362–2363]]',
-    'Önlem al basamağında yalın yönetim ilkeleriyle değişkenlik ve israf azaltılır; en az giderle en yüksek sağlık hizmeti değeri hedeflenir ve yeni çevrime geçilir. [[K7 s. 2362–2363]]'
+    'Planla: döngü iyileştirmenin önce planlanmasıyla başlar [[K7 s. 2362–2363]]. Kitabın kalite bölümünde bu aşamaya yakın görev, meslektaş değerlendirme komitelerinin olası sorunları ortaya çıkmadan belirleyip önlemesidir (basamak eşlemesi şematiktir). [[K7 s. 2362]]',
+    'Uygula: planlanan iyileştirme sahada uygulanır [[K7 s. 2362–2363]]. Komitelerin görevleri arasında bölüm politikalarını oluşturmak, uygun çalışan anestezi ekipmanını sağlamak ve klinik yetki standartlarını uygulatmak vardır (eşleme şematiktir). [[K7 s. 2362]]',
+    'İncele: sonuçlar değerlendirilir [[K7 s. 2362–2363]]. Kalite iyileştirme sistemi komplikasyonları, standartlara uyumu ve kalite göstergelerini tarafsız ve sürekli gözden geçirir. [[K7 s. 2362]]',
+    'Önlem al: sonuç standartlaştırılır ve yeni çevrime geçilir [[K7 s. 2362–2363]]. PDSA sonuçları standartlaştırmak ve israfı azaltmak, yalın yönetim ise değişkenliği en aza indirerek en az israfla en iyi sonucu almak için kullanılır. [[K7 s. 2362–2363]]'
   ];
   const SAPMA = [0.6, -0.9, 0.3, 0.95, -0.4, -0.75, 0.8, -0.2, 0.5, -0.6, 0.15, -0.95, 0.7, -0.35];
 
@@ -245,7 +245,7 @@
     },
     metin: (p) => (p.mod === 'acik'
       ? 'APL valfinden çıkan gaz transfer hortumu ve arayüz üzerinden vakuma gider; oda havalandırması kalanı uzaklaştırır. OSHA üst sınırları azot protoksit için 25 ppm altı, halojenli ajanlar için 0,5 ppm (tek başına kullanılıyorsa 2 ppm) düzeyindedir; çalışanların çoğu volatil kokusunu 30 ppm altında algılayamaz. [[K7 s. 2364]]'
-      : 'Atık gaz uzaklaştırma sistemi çalışmadığında ameliyathanede azot protoksit 3000 ppm, volatil ajanlar ise 50 ppm düzeyine çıkabilir; bunlar OSHA sınırlarının yaklaşık 100 katıdır; çoğu kişi volatil ajan kokusunu 30 ppm’in altında algılayamaz. [[K7 s. 2364]]')
+      : 'Atık gaz uzaklaştırma sistemi çalışmadığında ameliyathanede azot protoksit 3000 ppm, volatil ajanlar ise 50 ppm düzeyine çıkabilir; bunlar OSHA sınırlarının (25 ve 0,5 ppm) çok üzerindedir; çoğu kişi volatil ajan kokusunu 30 ppm’in altında algılayamaz. [[K7 s. 2364]]')
   });
 
   /* ---------- 3) İğne batması: içi boş ve dolu iğne ---------- */
@@ -345,7 +345,7 @@
     },
     metin: (p) => (p.igne === 'bos'
       ? 'İçi boş (hipodermik) iğnenin lümeni kan taşır; olası inokülum daha büyük olduğundan dolu cerrahi iğneden daha risklidir. Tek iğne batması sonrası serokonversiyon %0,3–%30 arasındadır; organizmanın enfektivitesi, viremi derecesi, inokülum büyüklüğü ve çalışanın bağışıklığı belirler. [[K7 s. 2365]]'
-      : 'Dolu (cerrahi) iğne yalnız yüzeyindeki kan filmini taşır; inokülum daha küçüktür. Eldivenler ve iğnesiz ya da korumalı sistemler bazı yaralanma türlerini azaltır. Batmada ilk iş yarayı temizlemek ve kurumdaki yetkiliyi bilgilendirmektir. [[K7 s. 2365]]')
+      : 'Dolu (cerrahi) iğnede lümen yoktur; olası inokülum içi boş iğneden küçüktür. Eldivenler ve iğnesiz ya da korumalı sistemler bazı yaralanma türlerini azaltır. Batmada ilk iş yarayı temizlemek ve kurumdaki yetkiliyi bilgilendirmektir. [[K7 s. 2365]]')
   });
 
   /* ---------- 4) Madde kötüye kullanımı: ölüm riski ve rehabilitasyon ---------- */
@@ -503,7 +503,7 @@
       const y = 100 / (p.d * p.d);
       const dStr = p.d.toFixed(1).replace('.', ',');
       const yStr = y.toFixed(2).replace('.', ',');
-      return `Aynı ışın demeti ${dStr} m’de 1 m’dekinin ${(p.d * p.d).toFixed(2).replace('.', ',')} katı alana yayılır; göreli doz 1 m’dekinin %${yStr}’i kadardır. Ters kare yasasına göre 4 m’de maruziyet 1 m’dekinin on altıda birine (%6,25) düşer. Süreyi kısaltma, uzaklaşma ve tiroid koruyuculu kurşun önlük/bariyer ile yıllık 5 rem sınırının altında kalınır; doz dozimetreyle izlenir. [[K7 s. 2367–2368]]`;
+      return `Aynı ışın demeti ${dStr} m’de 1 m’dekinin ${(p.d * p.d).toFixed(2).replace('.', ',')} katı alana yayılır; göreli doz 1 m’dekinin %${yStr}’i kadardır. Ters kare yasasına göre 4 m’de maruziyet 1 m’dekinin on altıda birine (%6,25) düşer. Dozu azaltmanın üç ana yolu süreyi kısaltmak, bariyer kullanmak ve uzaklaşmaktır; önerilen en yüksek mesleki tüm vücut maruziyeti 5 rem/yıldır ve maruz kalma bir rozetle izlenir. [[K7 s. 2367–2368]]`;
     }
   });
 
@@ -555,14 +555,18 @@
     o += P(S, 'M100 12 V20', 'none', 'muted', 2);
     o += P(S, 'M74 22 H126 Q138 22 138 34 V96 Q138 112 114 116 H86 Q62 112 62 96 V34 Q62 22 74 22 Z', 'basic-soft', 'basic', 1.6);
     o += P(S, 'M66 46 H134 V96 Q134 108 112 112 H88 Q66 108 66 96 Z', 'paper', 'none', 0, ';opacity:.45');
-    o += S.kutu(68, 54, 64, 22, { dolgu: 'paper', renk: hata ? 'crit' : 'line', w: hata ? 2.4 : 1 });
-    o += S.t(100, 69, 'Epinefrin', { a: 'middle', c: 'k b', renk: hata ? 'crit' : 'muted' });
+    if (akar) {
+      o += S.kutu(68, 54, 64, 22, { dolgu: 'paper', renk: hata ? 'crit' : 'line', w: hata ? 2.4 : 1 });
+      o += S.t(100, 69, 'Epinefrin', { a: 'middle', c: 'k b', renk: hata ? 'crit' : 'muted' });
+    }
     o += S.kutu(94, 118, 12, 30, { dolgu: 'paper', renk: 'ink', w: 1.2, r: 4 });
     if (akar) { const dy = (t * 1.6) % 1; o += S.daire(100, 124 + dy * 16, 2.4, { dolgu: 'basic', renk: 'basic', w: 0.5 }); }
     o += boru(S, 'M100 148 V184', 'line', 6);
     o += S.cizgi([[100, 166], [96, 166]], { renk: hata ? 'crit' : 'muted', w: 1.2 });
-    o += S.kutu(6, 156, 90, 22, { dolgu: 'paper', renk: hata ? 'crit' : 'line', w: hata ? 2.4 : 1 });
-    o += S.t(51, 171, 'Nitrogliserin', { a: 'middle', c: 'k b', renk: hata ? 'crit' : 'ink' });
+    if (akar) {
+      o += S.kutu(6, 156, 90, 22, { dolgu: 'paper', renk: hata ? 'crit' : 'line', w: hata ? 2.4 : 1 });
+      o += S.t(51, 171, 'Nitrogliserin', { a: 'middle', c: 'k b', renk: hata ? 'crit' : 'ink' });
+    }
     if (hata) o += S.rozet(34, 132, '≠', { dolgu: 'crit-soft', renk: 'crit', w: 30 });
     o += S.kutu(40, 184, 110, 78, { dolgu: 'paper', renk: 'ink', w: 1.6, r: 8 });
     o += S.kutu(50, 194, 62, 30, { dolgu: akar ? 'ok-soft' : 'line', renk: akar ? 'ok' : 'muted', w: 1.1, r: 3 });
@@ -668,5 +672,50 @@
         ? G('scale(0.85)', infuzyon(S, i, t)) + G('translate(156 6)', monitor(S, i, t)) + G('translate(48 274) scale(1.1)', mekanizma(S, i, t))
         : infuzyon(S, i, t) + G('translate(180 0)', mekanizma(S, i, t)) + G('translate(432 30)', monitor(S, i, t)))
     }))
+  });
+
+  /* ---------- 7–9) Resimler ---------- */
+  VIZ.kl27d_floroskopi = (el) => SEKIL.cizim(el, {
+    baslik: 'Girişimsel skopide radyasyon korunması: zaman, uzaklık ve bariyer',
+    giris: 'Radyasyon dozunu azaltmanın üç yolu süre, bariyer ve uzaklıktır; kurşun cam bölme veya tiroid koruyuculu kurşun önlük zorunludur. [[K7 s. 2367]]',
+    gorunumler: [{ ad: 'Skopi odası düzeni', resim: 'img/klinik/27d-floroskopi.webp', en: 1024, boy: 683, noktalar: [
+      { x: 545, y: 488, ad: '1. Röntgen tüpü (radyasyon kaynağı)', metin: 'Radyasyon kaynağıdır; doz uzaklığın karesiyle ters orantılı azalır, 4 m’de 1 m’dekinin on altıda biridir. [[K7 s. 2367]]' },
+      { x: 536, y: 222, ad: '2. Görüntü yoğunlaştırıcı', metin: 'Floroskopi görüntüleme düzeneğinin parçasıdır; toplam maruziyet süresini sınırlamak dozu azaltır. [[K7 s. 2367]]' },
+      { x: 652, y: 240, ad: '3. Taşınabilir kurşun cam bariyer', metin: 'Kurşun cam bölmeler, radyasyona maruz kalan personel için zorunlu bariyerlerdendir. [[K7 s. 2367]]' },
+      { x: 125, y: 345, ad: '4. Kurşun önlük', metin: 'Tiroid koruyuculu kurşun önlük, radyasyona maruz kalan tüm personel için zorunludur. [[K7 s. 2367]]' },
+      { x: 196, y: 225, ad: '5. Tiroid koruyucu', metin: 'Kurşun önlük tiroid koruyucuyla birlikte giyilir. [[K7 s. 2367]]' },
+      { x: 252, y: 342, ad: '6. Kurşun koruyucu gözlük', metin: 'Floroskopi eşliğinde invaziv girişim yapanlar veya bu işlemlere rutin bakım verenler radyasyon korumalı gözlüğü düşünmelidir. [[K7 s. 2367]]' },
+      { x: 156, y: 290, ad: '7. Dozimetre rozeti', metin: 'Önerilen en yüksek mesleki tüm vücut maruziyeti 5 rem/yıldır ve bir maruziyet rozetiyle izlenir. [[K7 s. 2368]]' },
+      { x: 808, y: 255, ad: '8. Anestezi iş istasyonu (uzaklık)', metin: 'Kaynaktan uzaklaşmak en etkili yöntemlerden biridir; ters kare yasasına göre 4 m’de maruziyet 1 m’dekinin 1/16’sıdır. [[K7 s. 2367]]' }
+    ] }]
+  });
+
+  VIZ.kl27d_scavenging = (el) => SEKIL.cizim(el, {
+    baslik: 'Anestezi cihazında atık gaz uzaklaştırma (scavenging) ve oda havalandırması',
+    giris: 'Eser gaz düzeyini düşük tutmak etkin atık gaz toplama ekipmanına, yeterli ameliyathane havalandırmasına ve özenli anestezi tekniğine bağlıdır; şekil bu düzeneği şematik gösterir. [[K7 s. 2364]]',
+    gorunumler: [{ ad: 'Cihaz ve atık gaz hattı', resim: 'img/klinik/27d-atik-gaz.webp', en: 1024, boy: 683, noktalar: [
+      { x: 388, y: 305, ad: '1. APL valfi', metin: 'Solunum devresindeki fazla gaz ayarlanabilir basınç sınırlama (APL) valfinden atık gaz hattına yönlenir. [[K7 s. 2364]]' },
+      { x: 510, y: 326, ad: '2. Transfer hortumu', metin: 'Atık gazı cihazdan scavenging arayüzüne taşıyan hortumdur; etkin toplama ekipmanı eser gaz düzeyini düşük tutar. [[K7 s. 2364]]' },
+      { x: 644, y: 385, ad: '3. Atık gaz arayüzü', metin: 'Atık gaz, transfer hortumundan arayüze ve oradan vakuma geçer; etkin toplama eser gaz düzeyini OSHA sınırlarına yaklaştırır. [[K7 s. 2364]]' },
+      { x: 896, y: 315, ad: '4. Duvar vakum çıkışı', metin: 'Atık gaz sistemi duvar vakumuna bağlanır; vakum çalışmazsa eser gaz düzeyi 3000 ppm N₂O ve 50 ppm volatile çıkabilir. [[K7 s. 2364]]' },
+      { x: 390, y: 488, ad: '5. Rezervuar torba', metin: 'Solunum devresinin balonudur; fazla gaz APL valfinden atık gaz hattına çıkar. [[K7 s. 2364]]' },
+      { x: 556, y: 222, ad: '6. Vaporizatör', metin: 'Volatil ajanın kaynağıdır; atık gaz toplanmazsa volatil düzeyi 50 ppm’e çıkabilir (OSHA 0,5 ppm; koku eşiği 30 ppm). [[K7 s. 2364]]' },
+      { x: 495, y: 58, ad: '7. Tavan besleme difüzörü', metin: 'Yeterli ameliyathane havalandırması, eser gaz düzeyini düşük tutmanın üç koşulundan biridir. [[K7 s. 2364]]' },
+      { x: 888, y: 520, ad: '8. Alt duvar egzoz ızgarası', metin: 'Oda havalandırmasının egzoz ağzıdır; eser gazın uzaklaştırılmasına katkıda bulunur. [[K7 s. 2364]]' }
+    ] }]
+  });
+
+  VIZ.kl27d_igne = (el) => SEKIL.cizim(el, {
+    baslik: 'İğne batması yaralanmasında içi boş ve dolu iğne kesiti farkı',
+    giris: 'İçi boş (hipodermik) iğneler, olası daha büyük inokülum nedeniyle dolu (cerrahi) iğnelerden daha büyük risk taşır. [[K7 s. 2365]]',
+    gorunumler: [{ ad: 'İğne ve kesit karşılaştırması', resim: 'img/klinik/27d-igne.webp', en: 1024, boy: 683, noktalar: [
+      { x: 398, y: 374, ad: '1. Eğimli uç (bevel)', metin: 'İçi boş (hipodermik) iğnenin ucudur; lümen kan taşıyabildiğinden olası inokülum dolu iğneden büyüktür. [[K7 s. 2365]]' },
+      { x: 434, y: 388, ad: '2. Kanlı lümen', metin: 'İçi boş iğne, olası daha büyük inokülum nedeniyle dolu (cerrahi) iğneden daha büyük risk taşır. [[K7 s. 2365]]' },
+      { x: 138, y: 254, ad: '3. İğne göbeği (hub)', metin: 'İçi boş iğnenin arka ucudur; eldiven ve iğnesiz ya da korumalı iğne sistemleri bazı (hepsi değil) yaralanmaları azaltır. [[K7 s. 2365]]' },
+      { x: 680, y: 376, ad: '4. Dolu kıvrık sütür iğnesi', metin: 'Dolu (cerrahi) iğnenin olası inokülumu daha küçüktür; batma sonrası ilk iş yarayı temizlemek ve kurumdaki yetkiliyi bilgilendirmektir. [[K7 s. 2365]]' },
+      { x: 842, y: 224, ad: '5. İplik bağlantısı', metin: 'Dolu cerrahi iğnenin ipliğe bağlandığı ucu. [[K7 s. 2365]]' },
+      { x: 265, y: 515, ad: '6. İçi boş iğne kesiti', metin: 'Lümen kan taşıyabilir; bu yüzden olası inokülum daha büyüktür. [[K7 s. 2365]]' },
+      { x: 745, y: 515, ad: '7. Dolu sütür iğnesi kesiti', metin: 'Dolu kesitte lümen yoktur; olası inokülum içi boş iğneden küçüktür. [[K7 s. 2365]]' }
+    ] }]
   });
 })();

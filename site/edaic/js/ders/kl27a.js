@@ -384,7 +384,7 @@
   const SUR_AD = ['Tebligat', 'Delil toplama', 'Yeminli ifade', 'Değerleme', 'Yargılama'];
   const SUR_METIN = [
     'Süreç mahkeme çağrı kâğıdının tebliğiyle başlar; sigortacı veya risk yönetimi hukuk danışmanı atar. Davacı ve savunma ücretli “bağımsız uzman danışmanlar” seçer; aynı dosyayı birbirinden çok farklı değerlendirebilirler. [[K7 s. 2324]]',
-    'Delil toplamada (discovery) davacı avukatları tıbbi kayıtlara erişir ve yeminli ifade alır; gerçeğe aykırı beyan ceza davası doğurur. Yalnız risk yöneticisi, sigortacı ve avukatla yapılan görüşmeler korunur; meslektaş sohbeti korunmaz. [[K7 s. 2324]]',
+    'Delil toplamada (discovery) davacı avukatları tıbbi kayıtlara erişir ve yeminli ifade alır; gerçeğe aykırı beyan yalan yere yemin (ceza) suçlamasına yol açabilir. Yalnız risk yöneticisi, sigortacı ve avukatla yapılan görüşmeler korunur; meslektaş sohbeti korunmaz. [[K7 s. 2324]]',
     'Duruşma öncesi sorguda (deposition) hâkim yoktur; masada avukatlar, ifade veren, zabıt görevlisi ve bazen video kayıt görevlisi bulunur. Kendi avukatı hazırlar ve itiraz eder; sorular yorum eklemeden sade ve sözcüğü sözcüğüne yanıtlanır. [[K7 s. 2324–2325]]',
     'Delil toplamadan sonra zarar parasallaştırılır (acı ve ıstırap, eş birlikteliğinden yoksunluk, ücret kaybı). Malpraktis kanıtı yoksa özet hüküm istenebilir; jüri öngörülemez olduğundan neredeyse her dosyada uzlaşma görüşülür. Poliçe üst sınırını aşan karar (yargı çevresine göre) kişisel varlıkları riske sokabilir. [[K7 s. 2325]]',
     'Voir dire (“görmek, söylemek”) ile jüri seçilir; hekim ve hemşireler genellikle elenir. Jüri kararı aşırı yüksekse hâkim indirebilir; temyizler tıbbi içerikten çok yargılama süreci kusurlarına dayanır. [[K7 s. 2325–2326]]'
@@ -831,5 +831,34 @@
   VIZ.kl27a_farkindalik = (el) => SEKIL.adim(el, {
     baslik: 'Durumsal farkındalık ve dava verileri', vb: [640, 300], vbDar: [360, 400], oto: false, hareket: true,
     adimlar: FRK_AD.map((ad, i) => ({ ad, metin: FRK_METIN[i], ciz: (S, t) => frkCiz(S, i, t) }))
+  });
+
+  /* ---------- 9–10) Resimler ---------- */
+  VIZ.kl27a_radyasyon = (el) => SEKIL.cizim(el, {
+    baslik: 'Ameliyathanede skopi sırasında radyasyon korunması',
+    giris: 'Kitaba göre dozu azaltmanın üç yolu maruziyet süresini sınırlamak, uygun bariyer kullanmak ve kaynaktan uzak durmaktır; numaralı parçalar bu üç ilkeyi şematik olarak gösterir. [[K7 s. 2321]]',
+    gorunumler: [{ ad: 'Skopi düzeni', resim: 'img/klinik/27a-radyasyon.webp', en: 1024, boy: 683, noktalar: [
+      { x: 524, y: 505, ad: '1. Röntgen tüpü (kaynak)', metin: 'Radyasyon kaynağı röntgen tüpüdür; dozu azaltmanın yollarından biri kaynaktan uzak durmaktır. [[K7 s. 2321]]' },
+      { x: 515, y: 226, ad: '2. Görüntü yoğunlaştırıcı', metin: 'Görüntü alıcı C-kolun karşı ucundadır; kaynak ve kolun yeri, kişinin uzak durması gereken alanı belirler (şematik). [[K7 s. 2321]]' },
+      { x: 302, y: 275, ad: '3. Kurşun cam bariyer', metin: 'Uygun bariyer kullanımı dozu azaltmanın üç yolundan biridir; resimdeki kurşun cam bariyer kaynak ile anestezi çalışma alanı arasında durur. [[K7 s. 2321]]' },
+      { x: 135, y: 345, ad: '4. Anestezi cihazı (mesafe)', metin: 'Kişinin kaynaktan uzaklığını en üst düzeye çıkarması dozu azaltmanın üç yolundan biridir. [[K7 s. 2321]]' },
+      { x: 878, y: 282, ad: '5. Kurşun önlük ve tiroid koruyucu', metin: 'Kurşun önlük ve tiroid koruyucu kişisel bariyer örneğidir; kitap bariyerleri ayrıntılandırmaz, parça şematik gösterimdir. [[K7 s. 2321]]' },
+      { x: 914, y: 326, ad: '6. Dozimetre', metin: 'Dozimetre kitapta anılmaz; resimde kişisel korunma donanımının parçası olarak şematik gösterilmiştir. [[K7 s. 2321]]' }
+    ] }]
+  });
+
+  VIZ.kl27a_ekipman = (el) => SEKIL.cizim(el, {
+    baslik: 'Önlenebilir kazalar: devre ayrılması, IV hat ve izlem öğeleri',
+    giris: 'Tablo 54–1’deki insan hatalarından devre ve IV hat ayrılmasını, Tablo 54–2’deki cihaz arızası başlıklarını resim üstünde inceleyin. [[K7 s. 2330–2331]]',
+    gorunumler: [{ ad: 'İstasyon ve hasta', resim: 'img/klinik/27a-ekipman.webp', en: 1024, boy: 683, noktalar: [
+      { x: 350, y: 224, ad: '1. Solunum devresi Y-parçası ayrılmış', metin: 'Fark edilmeyen solunum devresi ayrılması önlenebilir insan hataları arasında sayılır (Tablo 54–1). [[K7 s. 2330–2331]]' },
+      { x: 644, y: 290, ad: '2. Ventilatör körüğü', metin: 'Ventilatör, Tablo 54–2’de önlenebilir cihaz arızaları arasında sayılır. [[K7 s. 2331]]' },
+      { x: 790, y: 232, ad: '3. Anestezi cihazı (akış ölçer / vaporizatör)', metin: 'Anestezi cihazı hem cihaz arızası (Tablo 54–2) hem de yanlış kullanımı (Tablo 54–1) başlığında geçer. [[K7 s. 2330–2331]]' },
+      { x: 568, y: 128, ad: '4. Monitör (izlem cihazı)', metin: 'Solunumsal olaylara bağlı ölümlerdeki göreli azalma puls oksimetri ve kapnometri kullanımının artmasına bağlanır. [[K7 s. 2320]]' },
+      { x: 442, y: 168, ad: '5. Kapnografi örnek hattı', metin: 'Kapnografi hattı şematik gösterilmiştir; kapnometri kullanımı solunumsal ölümlerin göreli azalmasına bağlanır. [[K7 s. 2320]]' },
+      { x: 752, y: 514, ad: '6. Puls oksimetre probu', metin: 'Puls oksimetri kullanımının artması solunumsal ölümlerin göreli azalmasına bağlanır. [[K7 s. 2320]]' },
+      { x: 512, y: 488, ad: '7. Ayrılmış IV hat', metin: 'İntravenöz hat ayrılması önlenebilir insan hataları arasında sayılır (Tablo 54–1). [[K7 s. 2330]]' },
+      { x: 795, y: 378, ad: '8. Laringoskop', metin: 'Laringoskop, Tablo 54–2’de önlenebilir cihaz arızaları arasında sayılır. [[K7 s. 2331]]' }
+    ] }]
   });
 })();

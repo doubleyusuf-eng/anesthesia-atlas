@@ -498,4 +498,55 @@
     },
     metin: yazi('pdsa'),
   });
+
+  /* ---------- 8–10) Resimler (Gemini) ---------- */
+  VIZ.kl29_duraklama_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Bölgesel anestezi öncesi zaman aşımı (time-out) duraklaması',
+    giris: 'İşleme başlamadan tüm ekip duraklar; doğru hasta, taraf ve girişim, onam, gereken donanım ve görüntüler doğrulanır; ikinci blok için pozisyon değişirse yeniden duraklanır. [[K7 s. 2552]][[K7 s. 2554–2555]][[K7 s. 2557]]',
+    gorunumler: [{
+      ad: 'Blok odası duraklaması', resim: 'img/klinik/29-duraklama.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 414, y: 368, ad: '1. Hasta kimlik bilekliği (doğru hasta)', metin: 'Evrensel protokol, girişimin doğru hastaya yapıldığını güvence altına alır. [[K7 s. 2552]]' },
+        { x: 574, y: 368, ad: '2. İşaretlenmiş taraf / bölge', metin: 'Doğru taraf ve doğru girişim yeri ekipçe görülerek doğrulanır. [[K7 s. 2552]]' },
+        { x: 440, y: 330, ad: '3. Lateral pozisyon (yeniden duraklama)', metin: 'İkinci blok için hasta pozisyonu değiştiğinde (en sık alt ekstremite cerrahisinde) ek bir duraklama yapılır. [[K7 s. 2554–2555]]' },
+        { x: 745, y: 282, ad: '4. Kontrol listesini kaydeden ekip üyesi', metin: 'Liste sonucunu kaydeden kişi çoğunlukla hekim değildir ve listeye uyumu sağlama yetkisini taşır. [[K7 s. 2557]]' },
+        { x: 255, y: 438, ad: '5. Blok tepsisi / donanım', metin: 'Duraklamada gereken tüm donanımın hazır olduğu doğrulanır. [[K7 s. 2552]]' },
+        { x: 176, y: 206, ad: '6. Ultrason (gereken donanım)', metin: 'Gereken donanım ve görüntülerin hazır olduğu doğrulanır; ultrason bu sahnedeki örnek donanımdır. [[K7 s. 2552]]' },
+        { x: 552, y: 224, ad: '7. Duraklayan ekip', metin: 'Duraklama ekibin birlikte doğrulamasıdır; kontrol listesi hekimi ekiple konuşmaya yöneltir. [[K7 s. 2552]][[K7 s. 2557]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl29_kateter_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Santral venöz kateterizasyonda enfeksiyon önleme demeti',
+    giris: 'El hijyeni, tam steril bariyer (bone, maske, önlük, eldiven, yeterli büyüklükte örtü) ve klorheksidin cilt hazırlığı kateter ilişkili kan dolaşımı enfeksiyonu sıklığını azaltabilir. [[K7 s. 2552–2553]]',
+    gorunumler: [{
+      ad: 'Tam steril bariyer önlemleri', resim: 'img/klinik/29-kateter-demeti.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 538, y: 152, ad: '1. El dezenfektanı (el hijyeni)', metin: 'Kateteri takacak kişi işlem öncesi ellerini yeterince temizler ve dezenfekte eder. [[K7 s. 2552]]' },
+        { x: 205, y: 130, ad: '2. Bone ve maske', metin: 'Tam steril bariyer önlemlerinin parçası olarak cerrahi bone ve maske takılır. [[K7 s. 2552]]' },
+        { x: 152, y: 290, ad: '3. Steril önlük', metin: 'Steril önlük tam steril bariyerin parçasıdır. [[K7 s. 2552]]' },
+        { x: 322, y: 240, ad: '4. Steril eldiven', metin: 'Uygulayıcı steril eldiven giyer. [[K7 s. 2552]]' },
+        { x: 452, y: 303, ad: '5. Klorheksidin ile hazırlanan giriş yeri', metin: 'Cilt antisepsisinde povidon iyot yerine klorheksidin kullanılır. [[K7 s. 2552]]' },
+        { x: 610, y: 380, ad: '6. Geniş steril örtü', metin: 'Steril alanı korumaya yetecek genişlikte steril örtü kullanılır. [[K7 s. 2552]]' },
+        { x: 315, y: 452, ad: '7. Kateter ve kılavuz tel (steril tepsi)', metin: 'Resimde steril tepside kateter ve kılavuz tel gibi gereçler hazırdır; demetin kendisi kontrol listesiyle her işlemde eksiksiz uygulanır. [[K7 s. 2552–2553]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl29_cpb_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Kardiyopulmoner baypas sonunda protamin ve pompa aspiratörü iletişimi',
+    giris: 'Anestezistin protamin başladığını açıkça duyurması, cerrah ile perfüzyonistin pompa aspiratörü kullanmasını ve heparinsiz perfüzyona dönmesini önler. [[K7 s. 2557]]',
+    gorunumler: [{
+      ad: 'Kalp ameliyathanesi düzeni', resim: 'img/klinik/29-pompa-aspirator.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 655, y: 158, ad: '1. Şırınga pompası (protamin)', metin: 'Anestezist protamin infüzyonunun başladığını açıkça duyurur. [[K7 s. 2557]]' },
+        { x: 485, y: 292, ad: '2. Pompa aspiratörü hattı', metin: 'Protamin başlayınca cerrah ve perfüzyonist bu aspiratörle kan çekmemelidir; duyuru bu hatayı önler. [[K7 s. 2557]]' },
+        { x: 350, y: 175, ad: '3. Venöz rezervuar', metin: 'Ekstrakorporeal perfüzyon devresinin parçasıdır; perfüzyon durdurulduktan sonra heparinsiz yeniden başlatılmamalıdır. [[K7 s. 2557]]' },
+        { x: 245, y: 410, ad: '4. Roller pompalar', metin: 'Perfüzyon sonlandıktan sonra ek heparin olmadan pompa yeniden çalıştırılmamalıdır. [[K7 s. 2557]]' },
+        { x: 350, y: 310, ad: '5. Oksijenatör', metin: 'Ekstrakorporeal devrenin parçasıdır; ayrıntısı kitapta bu bölümde anlatılmaz. [[K7 s. 2557]]' },
+        { x: 520, y: 480, ad: '6. Arter hattı', metin: 'Ekstrakorporeal perfüzyon hattıdır; protamin başladıktan sonra ek heparin olmadan perfüzyona dönülmez. [[K7 s. 2557]]' }
+      ]
+    }]
+  });
 })();

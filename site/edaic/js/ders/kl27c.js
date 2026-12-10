@@ -54,7 +54,7 @@
   /* ---------- 1) Farkındalık: hipnotik etki ve kas gevşemesinin zaman ilişkisi ---------- */
   const FARK = {
     dogru: { hyp: (x) => Lg(x, 0.1) - Lg(x, 0.9), nmb: (x) => Lg(x, 0.22) - Lg(x, 0.8), olay: [[0.1, 'Hipnotik'], [0.22, 'Kas gevşetici']],
-      metin: 'Hipnotik önce bilinç kaybı sağlar, kas gevşetici ondan sonra etkiler; hipnotik etki eşiğin altına inmedikçe paralizi farkındalıkla çakışmaz. Volatil ajanı amnezi sağlayacak düzeyde verin, ekspirasyon sonu gaz konsantrasyonunu ve amnezik ilaç dozlarını kaydedin. [[K7 s. 2347–2348]] Eğriler şematiktir.' },
+      metin: 'Hipnotik önce bilinç kaybı sağlar, kas gevşetici ondan sonra etkiler; hipnotik etki eşiğin altına inmedikçe paralizi farkındalıkla çakışmaz (çıkarım). Volatil ajanı amnezi sağlayacak düzeyde verin, ekspirasyon sonu gaz konsantrasyonunu ve amnezik ilaç dozlarını kaydedin. [[K7 s. 2347–2348]] Eğriler şematiktir.' },
     ters: { hyp: (x) => Lg(x, 0.38) - Lg(x, 0.9), nmb: (x) => Lg(x, 0.1) - Lg(x, 0.8), olay: [[0.1, 'Kas gevşetici'], [0.38, 'Hipnotik']], pencere: 'Uyanık paralizi',
       metin: 'Kas gevşetici indüksiyondan önce verilirse hasta uyanıkken paralize olur. Uyanık paralizisi dosyalarının çoğu yanlış etiketleme veya uygulama sırası hatasına bağlanmıştır. [[K7 s. 2347]]' },
     vap: { hyp: (x) => Lg(x, 0.1) - 0.62 * Lg(x, 0.45) + 0.62 * Lg(x, 0.72) - Lg(x, 0.9), nmb: (x) => Lg(x, 0.2) - Lg(x, 0.8), olay: [[0.1, 'Hipnotik'], [0.45, 'Vaporizatör arızası']], pencere: 'Farkındalık',
@@ -88,7 +88,7 @@
       };
       s += S.cizgi([[x0, a1 + h1], [x1, a1 + h1]], { renk: 'line', w: 1.4 }) + S.cizgi([[x0, a2 + h2], [x1, a2 + h2]], { renk: 'line', w: 1.4 });
       s += iz(K.hyp, Y1, a1 + h1, 'basic') + iz(K.nmb, Y2, a2 + h2, 'clin');
-      s += S.cizgi([[x0, Y1(thr)], [x1, Y1(thr)]], { renk: 'muted', w: 1.4, kesik: true }) + S.t(x0 + 4, Y1(thr) - 6, 'bilinç kaybı eşiği', { c: 'k m' });
+      s += S.cizgi([[x0, Y1(thr)], [x1, Y1(thr)]], { renk: 'muted', w: 1.4, kesik: true }) + S.t(X(S.dar ? 0.5 : 0.3), Y1(thr) - 6, 'bilinç kaybı eşiği', { a: 'middle', c: 'k m' });
       s += S.t(x0, a1 - 14, 'Hipnotik etki', { c: 'b', renk: 'basic' }) + S.t(x0, a2 - 12, 'Kas gevşemesi', { c: 'b', renk: 'clin' });
       // olaylar
       K.olay.forEach(([u, ad], i) => {
@@ -169,7 +169,7 @@
     metin: (p, t) => {
       const m = cl(t / 12, 0, 1) * 40;
       if (m < 12) return 'Blok T4 düzeyine yükselir; geniş sempatik blok altında vagal tonus karşılıksız kalır ve kalp hızı ile kan basıncı birlikte, giderek düşer. Kapanmış 14 dosyanın hepsinde arrestten önce bu seyir vardı. [[K7 s. 2350]]';
-      if (p.m === 'erken') return 'Erken atropin ve efedrin, epinefrin ya da diğer vazoaktif ilaçların kademeli dozları bradikardi ve hipotansiyonu hızla düzeltir; bu, ağır bradikardi, tam kalp bloğu veya arreste ilerleme olasılığını azaltabilir. Zamanlar şematiktir. [[K7 s. 2350]]';
+      if (p.m === 'erken') return 'Bradikardi ve hipotansiyonun hızlı, uygun tedavisi ağır bradikardi, tam kalp bloğu veya arrest olasılığını azaltmalıdır; erken atropin kötüye gidişi önleyebilir, hipotansiyonda efedrin, epinefrin ve diğer vazoaktif ilaçlar kademeli dozlarla verilir. Zamanlar şematiktir. [[K7 s. 2350]]';
       if (m < 36) return 'Müdahale gecikirse bradikardi ve hipotansiyon ağırlaşır; arrestin hemen öncesinde en sık bradikardi, hipotansiyon ve siyanoz görüldü. [[K7 s. 2350]]';
       return 'Seride arrest, spinal indüksiyondan ortalama 36 dakika sonra gelişti. Ventilasyon desteği, efedrin, atropin, KPR ve epinefrin uygulandı; resüsitasyon ortalama 10,9 dakika sürdü, 10 hasta komada kaldı. [[K7 s. 2350]]';
     }
@@ -332,7 +332,7 @@
     t3: { ciz: tip3, ad: 'Tip III · İmmün kompleks', sat: [['Aracı', 'IgG veya IgM–antijen kompleksi'], ['Efektör', 'Kompleman, kemotaksis, nötrofil'], ['Örnek', 'Arthus reaksiyonu, serum hastalığı, akut aşırı duyarlılık pnömonisi']],
       metin: 'Dokuda biriken immün kompleksler komplemanı etkinleştirir; kemotaktik etmenlerin çektiği nötrofiller lizozomal enzimler ve toksik ürünlerle dokuyu zedeler. [[K7 s. 2351–2352]]' },
     t4: { ciz: tip4, ad: 'Tip IV · Gecikmiş', sat: [['Aracı', 'Önceden duyarlanmış CD4+ T lenfositi'], ['Sonuç', 'Hücresel yanıt'], ['Örnek', 'Kontakt dermatit, tüberkülin tipi, kronik aşırı duyarlılık pnömonisi']],
-      metin: 'Önceki karşılaşmada duyarlanmış CD4+ T lenfositleri gecikmiş, hücre aracılı yanıtı yönetir; tüberküloz, histoplazmoz ve şistozomiyazda da görülür. [[K7 s. 2352]]' }
+      metin: 'Önceki karşılaşmada duyarlanmış CD4+ T lenfositleri gecikmiş, hücre aracılı yanıtı yönetir; tüberküloz, histoplazmoz ve şistozomiyazda da görülür. [[K7 s. 2352]] Antijen sunan hücre, lenfokin ve makrofaj ayrıntısı şematik genel immünolojidir (K7’de yok).' }
   };
   function bilgi(S, T, gen) {
     const n = Math.floor(gen / (S.dar ? 8.4 : 7.2));
@@ -600,7 +600,7 @@
   const TET = {
     kaynak: { metin: 'Anafilaktik ve anafilaktoid 789 reaksiyonda en sık kaynaklar nöromüsküler blokerler (%58), lateks (%17) ve antibiyotiklerdir (%15); kalan %10 diğer kaynaklardır. [[K7 s. 2356]] Kas gevşeticiyi ilk kez alan kişide bile başka ürünlerdeki amonyum iyonlarıyla duyarlanma öne sürülmüştür. [[K7 s. 2359]]' },
     siklik: { metin: 'Anestezide anafilaksi 3.500–20.000 anestezide birdir. [[K7 s. 2356]] Kas gevşeticilere alerjik reaksiyon yaklaşık 6.500 hastada bir, propofolde 60.000’de bir, tiyopentalde 30.000’de bir; çocuklarda lateks anafilaksisi yaklaşık 10.000’de birdir. [[K7 s. 2359–2360]] Ölçek logaritmiktir, sağa gidildikçe olay seyrekleşir.' },
-    blak: { metin: 'β-laktam uygulamalarının %1–4’ünde alerjik reaksiyon, %0,004–0,015’inde anafilaksi bildirilir; toplumda penisilin alerjisi %2’ye kadardır. Sefalosporine çapraz duyarlılık %2–7, penisilin anafilaksisi öyküsünde %50’ye kadar bildirilmiş, ancak bu oranlar muhtemelen abartılıdır. [[K7 s. 2360–2361]]' },
+    blak: { metin: 'β-laktam uygulamalarının %1–4’ü alerjik reaksiyonla sonuçlanır; kaynak bu reaksiyonların %0,004–0,015’inin anafilaksi olduğunu yazar (payda reaksiyondur, uygulama değil). Toplumda penisilin alerjisi %2’ye kadardır. Sefalosporine çapraz duyarlılık %2–7, penisilin anafilaksisi öyküsünde %50’ye kadar bildirilmiş, ancak bu oranlar muhtemelen abartılıdır. [[K7 s. 2360–2361]]' },
     zaman: { metin: 'Anafilaksi duyarlı kişide maruziyetten dakikalar sonra başlar. [[K7 s. 2356]] Lateks reaksiyonu ilk temastan bir saatten uzun süre sonra başlayabilir ve bu yüzden ilaca veya kan ürününe yanlış bağlanabilir; akut tedavisi aynıdır. [[K7 s. 2360]]' }
   };
   VIZ.kl27c_tetik = (el) => SEKIL.sahne(el, {
@@ -621,16 +621,16 @@
           : { x0: 200, x1: 520, y0: 30, y1: 260, ara: 48, d0: 3, d1: 5, etX: 186, et: (d) => '1/' + ['1.000', '10.000', '100.000'][d - 3] });
       }
       if (p.g === 'blak') {
-        const sat = [{ ad: 'β-laktamla anafilaksi', a: 0.004, b: 0.015, renk: 'crit', yaz: '%0,004–0,015' }, { ad: 'Penisilinle anafilaksi', a: 0.01, renk: 'crit', yaz: '%0,01' },
-          { ad: 'β-laktamla alerjik reaksiyon', a: 1, b: 4, renk: 'clin', yaz: '%1–4' }, { ad: 'Toplumda penisilin alerjisi', a: 0.1, b: 2, renk: 'basic', yaz: '≤ %2' },
-          { ad: 'Sefalosporine çapraz', a: 2, b: 7, renk: 'accent', yaz: '%2–7' }, { ad: 'Anafilaksi öyküsünde çapraz', a: 2, b: 50, renk: 'warn', yaz: '≤ %50' }];
+        const sat = [{ ad: 'β-laktam reaksiyonunda anafilaksi', a: 0.004, b: 0.015, renk: 'crit', yaz: '%0,004–0,015' }, { ad: 'Penisilinle anafilaksi', a: 0.01, renk: 'crit', yaz: '%0,01' },
+          { ad: 'β-laktamla alerjik reaksiyon', a: 1, b: 4, renk: 'clin', yaz: '%1–4' }, { ad: 'Toplumda penisilin alerjisi', a: 2, renk: 'basic', yaz: '≤ %2' },
+          { ad: 'Sefalosporine çapraz', a: 2, b: 7, renk: 'accent', yaz: '%2–7' }, { ad: 'Anafilaksi öyküsünde çapraz', a: 50, renk: 'warn', yaz: '≤ %50' }];
         const et = (d) => '%' + ['0,001', '0,01', '0,1', '1', '10', '100'][d + 3];
         return logSatir(S, sat, 'Oran (%, log)', D ? { x0: 16, x1: 290, y0: 40, y1: 420, ara: 62, d0: -3, d1: 2, etX: 16, et } : { x0: 220, x1: 540, y0: 26, y1: 262, ara: 40, d0: -3, d1: 2, etX: 206, et });
       }
       const x0 = D ? 20 : 150, x1 = D ? 340 : 610, X = (m) => x0 + (m / 120) * (x1 - x0), y1 = D ? 300 : 240;
       let s = '';
       [0, 30, 60, 90, 120].forEach((m) => { s += `<line x1="${f(X(m))}" x2="${f(X(m))}" y1="40" y2="${y1}" class="sk-izgara"/>` + S.t(X(m), y1 + 18, String(m), { a: 'middle', c: 'k m' }); });
-      s += `<path d="M${x0} ${y1}H${x1}" class="sk-eksen"/>` + S.t((x0 + x1) / 2, y1 + 40, 'İlk maruziyetten sonra (dk)', { a: 'middle', c: 'k' });
+      s += `<path d="M${x0} ${y1}H${x1}" class="sk-eksen"/>` + S.t((x0 + x1) / 2, y1 + 40, 'İlk maruziyetten sonra (dk, şematik)', { a: 'middle', c: 'k' });
       const r1 = D ? 100 : 100, r2 = D ? 210 : 180;
       s += S.t(D ? x0 : x0 - 14, D ? r1 - 30 : r1 + 5, 'IV ilaç', { a: D ? undefined : 'end', c: 'b' }) + P(S, rr(X(0), r1 - 14, X(10) - X(0), 28, 8), 'crit-soft', 'crit', 1.6) + S.t(X(10) + 10, r1 + 5, 'dakikalar içinde', { c: 'k b', renk: 'crit' });
       s += S.t(D ? x0 : x0 - 14, D ? r2 - 30 : r2 + 5, 'Lateks', { a: D ? undefined : 'end', c: 'b' }) + P(S, rr(X(60), r2 - 14, X(120) - X(60), 28, 8), 'warn-soft', 'warn', 1.6, 1, true) + S.ok([[X(60), r2], [X(118), r2]], { renk: 'warn', w: 2 });
@@ -658,6 +658,38 @@
         { x: 94, y: 287, ad: 'Göz çevresi', metin: 'Göz üzerinde doğrudan bası bulunmasa da iskemik optik nöropati gelişebilir. [[K7 s. 2349]]' },
         { x: 411, y: 293, ad: 'Karın alt yüzü', metin: 'Karnın sıkışması venöz çıkışı bozabilir ve uzayan omurga ameliyatında İON riskine katkıda bulunabilir. [[K7 s. 2349]]' },
         { x: 415, y: 195, ad: 'Omurga cerrahisi alanı', metin: 'Enstrümantasyon cerrahisinde sürenin 6 saati ve kan kaybının 1 L’yi aşması İON ile ilişkilendirilmiştir. [[K7 s. 2349]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl27c_odem_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Üst hava yolu anjiyoödeminde anatomik daralma noktaları',
+    giris: 'Dil, yumuşak damak, epiglot ve glottik aralıktaki ödem üst hava yolunu hızla tıkayabilir. [[K7 s. 2355]]',
+    gorunumler: [{
+      ad: 'Sagittal kesit · üst hava yolu', resim: 'img/klinik/27c-anjiyoodem-hava-yolu.webp', en: 1024, boy: 768,
+      noktalar: [
+        { x: 380, y: 445, ad: '1. Şiş dil', metin: 'Dil, deri altı dokuya benzer şekilde anjiyoödem yeri olabilir; K7 hava yolu için farenks ve larenks mukozasını anar (dil ayrıntısı çıkarım). [[K7 s. 2355]]' },
+        { x: 478, y: 405, ad: '2. Yumuşak damak ve uvula', metin: 'Farenks mukozasındaki ödem hava yolunu hızla tehlikeye atabilir; yumuşak damak ve uvula ayrıntısı şematiktir. [[K7 s. 2355]]' },
+        { x: 488, y: 520, ad: '3. Epiglot ve ariepiglottik plikalar', metin: 'Larenks mukozasındaki ödem hava yolunu hızla tehlikeye atabilir; ölüm asfiksiye bağlı olabilir. [[K7 s. 2355–2356]]' },
+        { x: 474, y: 598, ad: '4. Glottik aralık (daralmış)', metin: 'Larenkste ödem üst hava yolu obstrüksiyonu yapar; tedavide önce hava yolu yönetimi gelir. [[K7 s. 2355–2357]]' },
+        { x: 490, y: 682, ad: '5. Trakea mukozası', metin: 'Trakeadaki anjiyoödem de üst hava yolu obstrüksiyonu yapar. [[K7 s. 2357]]' },
+        { x: 282, y: 412, ad: '6. Dudak', metin: 'Anjiyoödem deri altı dokuyu tutan derin, gode bırakmayan şişliktir; dudak ve yüzde görülebilir, hava yolu tutulumu ayrıca değerlendirilir (çıkarım). [[K7 s. 2355]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl27c_tedavi_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Anafilakside akut ameliyathane müdahalesi',
+    giris: 'Olası tetikleyiciyi hemen kapatın, %100 oksijen verin, epinefrin uygulayın ve basınçlı kristaloid infüzyonunu başlatın. [[K7 s. 2358–2359]]',
+    gorunumler: [{
+      ad: 'Ameliyathane düzeni', resim: 'img/klinik/27c-anafilaksi-tedavi.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 790, y: 295, ad: '1. Kapatılmış antibiyotik hattı (rulo klemp)', metin: 'Sorumlu olası ilaç veya antibiyotik infüzyonu şüphe duyulduğu anda durdurulur. [[K7 s. 2358]]' },
+        { x: 162, y: 232, ad: '2. O₂ akım ölçer şamandırası', metin: 'Bronkospazm ve hipoksi riskine karşı hemen %100 oksijen uygulanır. [[K7 s. 2358]]' },
+        { x: 368, y: 286, ad: '3. Endotrakeal tüp', metin: 'Hava yolu açıklığı ve entübasyon gereksinimi değerlendirilir; üst hava yolu ödemi hızla ilerleyebilir. [[K7 s. 2357–2358]]' },
+        { x: 670, y: 148, ad: '4. Basınçlı infüzyon torbası', metin: 'Kapiller kaçış ve vazodilatasyona bağlı hipovolemiyi düzeltmek için hızlı IV sıvı bolusu verilir. [[K7 s. 2357–2358]]' },
+        { x: 345, y: 578, ad: '5. Epinefrin enjektörü', metin: 'K7 tablosunda üçüncü sıradadır; tablo şiddete göre 0,01–0,5 mg IV/IM ve gerekirse 1–5 µg/dk infüzyon verir. [[K7 s. 2358–2359]]' },
+        { x: 408, y: 560, ad: '6. Yardımcı ilaç flakonları', metin: 'H1/H2 blokeri ve kortikosteroidler epinefrin, %100 O₂ ve sıvı resüsitasyonunun ardından eklenir. [[K7 s. 2358–2359]]' }
       ]
     }]
   });

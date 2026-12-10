@@ -150,6 +150,7 @@ SAYFALAR['dersler/klinik/27c'] = {
 <div data-viz="kl27c_odem"><p><b>Mast hücresi bulguları.</b> Hava yolunu gerekiyorsa güvenceye alın ve mast hücresi bulgularında olası uyaranı uzaklaştırarak epinefrin ve sıvı desteğini değerlendirin. [[K7 s. 2356]]</p>
 <p><b>C1-INH eksikliği.</b> Yetersiz C1 inhibitörü düşünüldüğünde C1-INH replasmanı, bradikinin reseptörü veya kallikreine yönelik seçenekler öne çıkar. [[K7 s. 2355–2356]]</p>
 <p><b>ACE inhibitörü / ARB.</b> ACE inhibitörü veya anjiyotensin reseptör blokeri (ARB) ile ilişkili atakta sorumlu ilaç kesilir ve hava yolu gereksinimine göre yönetilir. [[K7 s. 2356]]</p></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Anjiyoödemde üst hava yolu kesiti</h3></div><div data-viz="kl27c_odem_resim"></div><p class="viz-cap" aria-live="polite">Şiş dil, yumuşak damak, epiglot ve daralan glottik aralık. [[K7 s. 2355]]</p></div>
 <p>Atopik tip I yanıt çoğunlukla deri veya solunum yolunu tutar, örnekleri alerjik rinit, atopik dermatit ve alerjik astımdır. [[K7 s. 2354]] Atopik olmayan hafif reaksiyon deride ürtiker, orta şiddetteki reaksiyon deri altında anjiyoödem, ağır ve yaygın reaksiyon yaşamı tehdit eden anafilaksi şeklinde görülebilir. [[K7 s. 2354–2355]]</p>
 <p>Ürtiker plağı keskin sınırlı, yoğun kaşıntılıdır, kenarı kızarık ve kabarık, ortası soluktur. [[K7 s. 2355]] Anjiyoödemde deri altı damarların genişlemesi ve geçirgenlik artışı derin, gode bırakmayan şişlik oluşturur. [[K7 s. 2355]] Yaygın tutulumda önemli miktarda sıvı damar dışına geçebilir. [[K7 s. 2355]]</p>
 <ul>
@@ -184,6 +185,7 @@ SAYFALAR['dersler/klinik/27c'] = {
 <p><b>Epinefrin.</b> Kitap doz ve uygulama yolu seçimini reaksiyonun şiddetine bağlar, erişkinde epinefrin infüzyonu gerekebilir. [[K7 s. 2358–2359]]</p>
 <p><b>Destek.</b> Kitabın akut tedavi tablosunda hava yolunun değerlendirilmesiyle birlikte intravenöz sıvı bolusu yer alır. [[K7 s. 2358]]</p>
 <p><b>Yardımcı tedavi.</b> K7, antihistaminikleri ve kortikosteroidleri epinefrin, oksijen, hava yolu ve sıvı desteğinden sonra listeler. [[K7 s. 2358–2359]]</p></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><div class="viz-head"><h3>Anafilaksi akut tedavisinde ekipman düzeni</h3></div><div data-viz="kl27c_tedavi_resim"></div><p class="viz-cap" aria-live="polite">Tetikleyicinin kesilmesi, %100 oksijen, basınçlı sıvı, epinefrin ve yardımcı ilaçlar. [[K7 s. 2358–2359]]</p></div>
 <p>Tedaviye hemen başlanır, epinefrinin yolu ve dozu reaksiyonun şiddetine göre seçilir. [[K7 s. 2358–2359]]</p>
 <ul>
 <li><b>Maruziyet ve oksijen.</b> Sorumlu ilacın verilmesini durdurun ve %100 oksijen verin. [[K7 s. 2358]]</li>

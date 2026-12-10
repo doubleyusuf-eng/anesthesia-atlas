@@ -502,10 +502,28 @@
         { x: 293, y: 123, ad: 'Oral yol: dudak flanşı', metin: 'Oral hava yolu dilin geriye düşmesine bağlı tıkanmayı giderebilir; laringospazm sonrasında da ses tellerine kadar açıklığı korumaya yardım eder. [[K7 s. 2440]]' },
         { x: 350, y: 167, ad: 'Isırma bloğu', metin: 'Uyanan hasta oral yolu ısırabilir; kitaba göre nazal yol, hasta ısırdığında diş travması olasılığını azaltabilir. [[K7 s. 2440]]' },
         { x: 344, y: 278, ad: 'Oral yol: kavisli gövde', metin: 'Çene itme ve baş geriye eğme dili öne çeker; oral ya da nazal yol yerleştirmek çoğu kez tıkanmayı giderir. [[K7 s. 2440]]' },
-        { x: 168, y: 468, ad: 'Oral yol: distal açıklık', metin: 'Distal uç dil kökünün arkasında kalarak hava yolunu ses tellerine kadar açık tutmaya yardım eder; hipofarinksteki sekresyon ve kan ayrıca aspire edilir. [[K7 s. 2440]]' },
+        { x: 168, y: 468, ad: 'Oral yol: distal açıklık', metin: 'Oral ya da nazal hava yolu ses tellerinin düzeyine kadar açık yol sağlamaya yardım eder; hipofarinksteki sekresyon ve kan ayrıca aspire edilir. [[K7 s. 2440]]' },
         { x: 749, y: 39, ad: 'Nazal yol: genişlemiş ağız', metin: 'Uyanmakta olan hasta nazal yolu oral yoldan daha iyi tolere edebilir, özellikle lidokainli kaydırıcı kullanıldığında. [[K7 s. 2440]]' },
         { x: 740, y: 275, ad: 'Nazal yol: yumuşak tüp', metin: 'Önce fenilefrin veya oksimetazolin gibi vazokonstriktör sprey verilirse yerleştirme kolaylaşır ve önemli burun kanaması riski azalır. [[K7 s. 2440]]' },
         { x: 590, y: 622, ad: 'Nazal yol: eğimli uç', metin: 'Koagülopatide nazal yol ya hiç kullanılmaz ya da çok dikkatli yerleştirilir. [[K7 s. 2440]]' },
       ] }],
+  });
+
+  /* ---------- Resim: üst hava yolu obstrüksiyonu ve çene itme / oral yol kesiti ---------- */
+  VIZ.kl28c_hava_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Üst hava yolu tıkanması, çene itme ve oral hava yolu (sagittal kesit)',
+    giris: 'Bilinçsiz supin hastada dil kökü arka farinkse dayanır; baş geriye–çene öne manevrası ve Guedel oral hava yolu orofaringeal geçişi açar. [[K7 s. 2439–2440]]',
+    gorunumler: [{
+      ad: 'Tıkanma vs açık hava yolu', resim: 'img/klinik/28c-hava-yolu-kesit.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 228, y: 405, ad: '1. Dil kökü (geriye düşmüş)', metin: 'Bilinçsiz hastada üst hava yolu tıkanmasının en sık nedeni dil kökünün arka farinks duvarına yaslanmasıdır. [[K7 s. 2439]]' },
+        { x: 818, y: 365, ad: '2. Arka farinks duvarı (açık pasaj)', metin: 'Çeneyi öne alma ve başı geriye eğme dil kökünü arka farinks duvarından uzaklaştırır. [[K7 s. 2439–2440]]' },
+        { x: 264, y: 344, ad: '3. Yumuşak damak', metin: 'Kısmi tıkanma genellikle horlama benzeri solunum sesi, tama yakın tıkanma hava akımının ve solunum seslerinin kesilmesi olarak görülür. [[K7 s. 2439]]' },
+        { x: 274, y: 464, ad: '4. Epiglot', metin: 'Kitap epiglotu ayrıca anlatmaz; resimde yön bulmak için gösterilir. Tıkanma nedenleri arasında laringospazm ve glottik ödem sayılır. [[K7 s. 2439]]' },
+        { x: 270, y: 540, ad: '5. Ses telleri', metin: 'Manevrada açıklık sağlanamıyorsa veya tiz ötme duyuluyorsa glottik düzeyde laringospazm düşünülür. [[K7 s. 2440]]' },
+        { x: 674, y: 444, ad: '6. Mandibula (öne alınmış)', metin: 'Birleşik çene itme ve baş geriye eğme manevrası dili öne çekerek hava yolunu açar. [[K7 s. 2440]]' },
+        { x: 776, y: 396, ad: '7. Oral hava yolu ucu', metin: 'Oral ya da nazal hava yolu takılması tıkanmayı çoğu kez giderir; ses tellerinin düzeyine kadar açık yolu sağlamaya yardım eder. [[K7 s. 2440]]' }
+      ]
+    }]
   });
 })();

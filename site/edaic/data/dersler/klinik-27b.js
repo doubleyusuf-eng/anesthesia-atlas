@@ -131,6 +131,7 @@ ${kl27bSekil('perforasyon','Girişimden sonra bulguların seyrini izleyin','Evre
 <li><b>Belirti 24 saati aşarsa.</b> Perioperatif sinir hasarını bilen bir nörolog, fizik tedavi ve rehabilitasyon uzmanı veya el cerrahından değerlendirme isteyin. [[K7 s. 2344]]</li>
 <li><b>İletim çalışması ve EMG.</b> Hasarın yeni mi kronik mi olduğunu belgelemeye yardımcı olabilir. [[K7 s. 2344–2345]] Kronik denervasyonda fibrilasyonlar görülür, akut hasarın ilk günlerinde bunlar beklenmez. [[K7 s. 2345]]</li></ul>
 ${kl27bSekil('noropati','Kübital tünelde ulnar sinir','Önkolu çevirin: pronasyonda tünel kol tahtasına bakar, supinasyonda basıdan uzaklaşır. [[K7 s. 2343]]','Dirsek kesiti şematiktir. [[K7 s. 2343]]')}
+${kl27bSekil('dirsek','Kol tahtasında pronasyon ve supinasyon görünümleri','Pronasyonda ulnar oluk pede yaslanır; supinasyonda dirsek olekranona oturur. [[K7 s. 2343]]')}
 <p>Bir milyondan fazla hastanın geriye dönük incelemesinde üç aydan uzun süren ulnar nöropati yaklaşık 2.700 hastada bir görüldü. [[K7 s. 2343]] Erkek cinsiyet, 14 günden uzun yatış, çok zayıf veya obez vücut yapısı riskle ilişkiliydi. [[K7 s. 2343]] Hastaların yarısından fazlası bir yıl içinde duyu ve motor işlevlerini tamamen geri kazandı. [[K7 s. 2343]]</p>
 <ul><li><b>Teknik.</b> Anestezi tekniği risk etkeni olarak saptanmadı; olguların %25’i monitörize bakım veya alt ekstremiteye yönelik rejyonal anestezi almıştı. [[K7 s. 2343]]</li>
 <li><b>Dirsek.</b> Önkol pronasyondayken ulnar sinir kübital tünelde dış basıya uğrayabilir; supinasyon bu basıyı önler. [[K7 s. 2343]] Dirseğe ek ped konduğu belgelenen çok sayıda hastada da ulnar nöropati bildirilmiştir. [[K7 s. 2343]]</li>
@@ -146,6 +147,7 @@ ${kl27bSekil('pozisyon','Yan yatan hastada göğüs rulosunun yeri','Lateral dek
 <li><b>Temas noktaları.</b> Sinirlerin, kemik çıkıntılarının, masa ve eklentileriyle temas edebilecek bölgelerin altını yastıklayın. [[K7 s. 2344–2345]] Diz, ayak bileği ve topuğa sürekli dış bası olmamalıdır. [[K7 s. 2344]] Pozisyon ve kullanılan pedler kayda geçirilmelidir. [[K7 s. 2344]]</li>
 <li><b>Yeniden pozisyon verirken.</b> Monitörlerin bağlantısı sıkça geçici olarak ayrılır; bu sırada hemodinamik bozulma veya hipoventilasyon fark edilmeyebilir. [[K7 s. 2345]]</li></ul>
 ${kl27bSekil('temas','Basıya açık üç yapı','Yapı seçin: fibula başındaki sinir, kapalı kompartman ve göz küresi. [[K7 s. 2346]]','Kesitler ve basınç göstergesi şematiktir. Oturur pozisyonda venöz hava embolisini önlemek için venöz basıncı yeterli tutmak ve açık venleri bağlamak gerekir. [[K7 s. 2346]]')}
+${kl27bSekil('litotomi','Yüksek litotomide bacak tutucu direği ve fibula başı','Ortak peroneal sinirin fibula boynundaki bası noktası ve kompartman riski. [[K7 s. 2344]][[K7 s. 2346]]')}
 <h3>Pozisyona göre komplikasyon ve korunma</h3>
 <div class="kl27b-tablo"><table><thead><tr><th scope="col">Risk ve pozisyon</th><th scope="col">Kontrol edilecek nokta</th></tr></thead><tbody>
 <tr><th scope="row">Venöz hava embolisi · oturur, pron, ters Trendelenburg</th><td>Yeterli venöz basıncı koruyun, açık venleri bağlayın. [[K7 s. 2346]]</td></tr>

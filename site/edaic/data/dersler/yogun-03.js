@@ -150,6 +150,7 @@ ${yb03Sekil('risk','Sorunun hangi yoldan geliştiğini izleyin','Mide distansiyo
 <p class="intro">EN veya PN alan çoğu hastada kullanıma hazır, standart bir formül güvenle kullanılabilir. [[K7 s. 2316]]</p>
 <table class="tbl"><thead><tr><th>Hasta</th><th>Formül kararı</th></tr></thead><tbody><tr><td>Çoğu EN veya PN hastası</td><td>Kullanıma hazır standart ürün; hazırlıkta kontaminasyon riski daha az. [[K7 s. 2316–2317]]</td></tr><tr><td>Ağır kalp yetmezliği</td><td>Sodyum yükü tolere edilemiyorsa bileşim bireyselleştirilir. [[K7 s. 2316]]</td></tr><tr><td>Renal replasman, karaciğer hastalığı</td><td>Çoğu kez ayar gerekmez; hepatik ensefalopati öyküsü istisnadır. [[K7 s. 2316]]</td></tr></tbody></table>
 ${yb03Sekil('formul','Hastanın özelliğine göre formülü değerlendirin','TPN bileşimini her hasta için yeniden düzenlemeyi destekleyen kanıt azdır. [[K7 s. 2316]]')}
+${yb03Sekil('formul_resim','Üç bölmeli parenteral beslenme torbası','Glukoz, amino asit ve lipit bölmeleri; hazır biçim hazırlığı kısaltır. [[K7 s. 2316–2317]]')}
 <p>Eskiden TPN karışımını her hasta için ayrı hazırlamak yaygındı. [[K7 s. 2316]] Seçimi belirleyen sorular arasında hastanın sodyum yükünü kaldırıp kaldıramadığı ve karaciğer hastalığına ensefalopatinin eşlik edip etmediği vardır. [[K7 s. 2316]]</p>
 <h3>İmmün yanıtı etkileyen besinler</h3>
 <p>Cerrahi ve anestezi inflamasyonu tetikler, yara çevresinde ve plazmada nörohormon, sitokin ve diğer aracıların derişimleri değişir. [[K7 s. 2316]] Özgül besinlerle bu yanıtların istenmeyen etkilerini hafifletmek araştırılmıştır. [[K7 s. 2316]]</p>
@@ -162,6 +163,7 @@ ${yb03Sekil('formul','Hastanın özelliğine göre formülü değerlendirin','TP
 ${yb03Sekil('glukoz','TPN kararı glukoz riskini nasıl değiştirir?','Kısa süreli küçük girişimler dışında her TPN stratejisinde kan glukozu izlenir. [[K7 s. 2318]]')}
 <h3>Enteral infüzyon ve ağızdan alım</h3>
 ${yb03Sekil('ameliyat','Ameliyata giderken besinin verildiği yolu seçin','Perioperatif karar, besinin mideye mi yoksa pilorun ötesine mi verildiğine göre değerlendirilir. [[K7 s. 2317]]')}
+${yb03Sekil('ameliyat_resim','Ameliyathanede enteral tüp ve beslenme pompası','Doğru konumlu pilor ötesi tüpte enteral infüzyon sürdürülebilir. [[K7 s. 2317]]')}
 <p>Elektif cerrahiden önce geceden itibaren aç bırakma alışkanlığı, aspirasyon pnömonitinin tanımlanmasından önceye dayanır. [[K7 s. 2317]] Katı gıda için uygulanan açlık süresi özellikle bebeklerde ve küçük çocuklarda zamanla kısalmıştır. [[K7 s. 2317]]</p>
 <ul><li><b>Tüple beslenme.</b> Kritik hastada EN’yi kesmek insülin infüzyonu ve intravenöz idame sıvısı hızlarında riskli ayarlamalar gerektirebilir. [[K7 s. 2309–2310]] Doğru konumlu gastrointestinal tüpten verilen EN’nin aspirasyon pnömonitini artırdığına ilişkin kanıt azdır. [[K7 s. 2317]]</li>
 <li><b>Mide içeriği.</b> Anesteziden hemen önce nazogastrik tüpten 5–10 dakika aralıklı aspirasyonla mide boşaltılabilir. [[K7 s. 2317]] Kitabın değerlendirdiği kanıtlar ve kılavuzlar, özellikle pilor distalinden verilen EN’nin ameliyat çevresinde ve ameliyat sırasında sürdürülmesini destekler. [[K7 s. 2317]]</li>

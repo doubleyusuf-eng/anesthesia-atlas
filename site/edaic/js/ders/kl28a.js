@@ -350,7 +350,7 @@
       const ek = p.h === 'ins' ? P(S, 'M-16 -20H-2V-11H-16Z', { d: 'paper', c: 'ok', w: 1.4 }) + P(S, 'M-14 -15h3l1 -3 2 5 1 -2h3', { c: 'ok', w: 1 }) + P(S, 'M2 -18H14', { c: 'basic', w: 5 }) : (p.h === 'o2' ? P(S, 'M-6 -16H12', { c: 'basic', w: 5 }) : '');
       a += S.cizgi(yol, { renk: 'accent', w: 1.6, kesik: true }) + sedye(S, q[0], q[1], aci, ek)
         + S.t(155, 22, p.h === 'ins' ? 'portatif monitör + O₂ + hava yolu seti' : p.h === 'o2' ? 'O₂ tüpü · maske/kanül' : 'yalnız oda havası', { a: 'middle', c: 'k b', renk: p.h === 'oda' ? 'crit' : 'basic' });
-      if (p.h === 'ins' && g === 3) a += S.rozet(215, 238, 'tüp yerinden çıkabilir', { dolgu: 'warn-soft', renk: 'warn' });
+      if (p.h === 'ins') a += S.rozet(g === 3 ? 215 : 155, g === 3 ? 238 : 190, 'tüp yerinden çıkabilir', { dolgu: 'warn-soft', renk: 'warn' });
       const x0 = 46, x1 = 300, Y = (v) => 210 - (v - 80) / 20 * 180, dip = [9, 10, 11][g - 1];
       const sp = (x) => p.h === 'oda' ? 97 - dip * Math.exp(-Math.pow((x - 0.55) / 0.18, 2)) + 0.6 * Math.sin(x * 40) : 98.4 + 0.4 * Math.sin(x * 37);
       const iz = dalga(0, u, sp, 0.005).map(([x, v]) => [x0 + x * (x1 - x0), Y(v)]);
@@ -395,6 +395,38 @@
         {x:218,y:180,ad:'Baş aşağı · Trendelenburg',metin:'Baş ucunun ayaklardan aşağıda olduğu bu pozisyon hipovoleminin yönetiminde yararlıdır. [[K7 s. 2428]]'},
         {x:254,y:527,ad:'Sırt desteği yükseltilmiş',metin:'Altta yatan pulmoner işlev bozukluğunda hastanın sırtını yükselterek taşımak yararlıdır. [[K7 s. 2428]]'},
         {x:327,y:850,ad:'Lateral · yan yatış',metin:'Kusma veya üst hava yolu kanaması riski yüksekse yan yatış drenajı kolaylaştırır ve obstrüksiyonu önlemeye yardımcı olur. [[K7 s. 2428]]'}
+      ]
+    }]
+  });
+
+  VIZ.kl28a_uyanma = el => SEKIL.cizim(el, {
+    baslik: 'Gecikmiş uyanmada hasta başı kontrol noktaları',
+    giris: 'Ventilatörde yetersiz spontan tidal hacimde sinir stimülatörüyle nöromüsküler bloku, sıcak hava battaniyesiyle hipotermiyi (<33 °C) ve monitörden gaz değişimini değerlendirin. [[K7 s. 2427]]',
+    gorunumler: [{
+      ad: 'Uyanma odası düzeni', resim: 'img/klinik/28a-uyanma.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 358, y: 260, ad: '1. Endotrakeal tüp / ventilatör', metin: 'Spontan tidal hacmi küçükse rezidüel nöromüsküler blok, opioid/sedatif etkisi ve gaz değişimi (hipoksemi, hiperkarbi) araştırılır. [[K7 s. 2427]]' },
+        { x: 556, y: 398, ad: '2. Sinir stimülatörü + bilek elektrotları', metin: 'Mekanik ventilasyondaki az yanıtlı hastada rezidüel nöromüsküler bloku dışlamak için sinir stimülatörü kullanılır. [[K7 s. 2427]]' },
+        { x: 620, y: 340, ad: '3. Sıcak hava battaniyesi', metin: 'Çekirdek sıcaklığı <33 °C kendi başına anestezik etki gösterir; vücut sıcaklığını yükseltmede en etkili araç sıcak hava üfleyen ısıtıcıdır. [[K7 s. 2427]]' },
+        { x: 920, y: 560, ad: '4. Üfleyici ünite', metin: 'Sıcak hava üfleyen ısıtıcı, vücut sıcaklığını yükseltmede en etkili araçtır. [[K7 s. 2427]]' },
+        { x: 748, y: 178, ad: '5. Monitör (SpO₂, kapnografi)', metin: 'Hipoksemi ve hiperkarbi puls oksimetri, kapnografi ve/veya kan gazı analiziyle araştırılır. [[K7 s. 2427]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl28a_nakiltum = el => SEKIL.cizim(el, {
+    baslik: 'İnstabil ve entübe hastanın ameliyathaneden PACU’ya nakli',
+    giris: 'Entübe hasta portatif EKG, SpO₂ ve KB monitörü, ek oksijen, acil ilaçlar ve hava yolu setiyle nakledilir; yetkin anestezi personeli eşlik eder. [[K7 s. 2427–2428]]',
+    gorunumler: [{
+      ad: 'Transport sedyesi ve donanım', resim: 'img/klinik/28a-nakil.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 340, y: 224, ad: '1. Endotrakeal tüp (yerinden çıkma riski)', metin: 'Entübe hastanın nakli, tüpün kazara yerinden çıkma riskini her zaman taşır. [[K7 s. 2428]]' },
+        { x: 242, y: 172, ad: '2. Kendiliğinden şişen balon', metin: 'İnstabil entübe hastada nakil boyunca yeterli ventilasyon ve oksijenasyon sürdürülür. [[K7 s. 2428]]' },
+        { x: 495, y: 495, ad: '3. Oksijen tüpü', metin: 'Oda havasında taşınan normal hastaların %30–50’sinde SpO₂ <%90 gelişebilir; ek oksijen önerilir. [[K7 s. 2428]]' },
+        { x: 862, y: 342, ad: '4. Portatif monitör (EKG, SpO₂, KB)', metin: 'Nakilde kısıtlanan izlemi sürdürmek için taşınabilir EKG, puls oksimetre ve kan basıncı monitörü gereklidir. [[K7 s. 2427–2428]]' },
+        { x: 612, y: 360, ad: '5. Hava yolu seti', metin: 'Tüp çıkması olasılığına karşı uygun hava yolu ekipmanı sedye üzerinde hastayla birlikte taşınır. [[K7 s. 2428]]' },
+        { x: 702, y: 366, ad: '6. Acil ilaçlar', metin: 'Kısa nakilde bile resüsitasyon ve acil müdahale ilaçları anında ulaşılabilir olmalıdır. [[K7 s. 2427–2428]]' },
+        { x: 960, y: 295, ad: '7. Asansör', metin: 'Özellikle uzun güzergâhta veya asansör yolculuğunda hava yolu ekipmanı ve oksijen hazırlığı tam olmalıdır. [[K7 s. 2428]]' }
       ]
     }]
   });

@@ -56,6 +56,7 @@
       const yag = fed ? 15 : erken ? 11 : 6;
       const akislar = fed ? [
         {ad:'Glukoz', c:'accent', yol:[[30,156],[110,156],[110,100]]},
+        {ad:'Glukoz', c:'accent', yol:[[30,156],[60,156],[60,204]]},
         {ad:'Yağ (trigliserit)', c:'clin', yol:[[150,100],[150,156],[372,156],[372,202]]}
       ] : erken ? [
         {ad:'Glukoz', c:'accent', yol:[[150,100],[150,156],[395,156],[395,106]]},
@@ -389,5 +390,36 @@
     baslik:'Vena kava süperiorda TPN kateteri',
     giris:'Saydam damar modelinde kateterin ucunu ve içinde bulunduğu vena kava süperioru bulun. [[K7 s. 2314]]',
     gorunumler:[{ad:'Santral ven lümeni',resim:'img/yogun/03-kava.webp',en:1024,boy:1024,kirp:[200,80,624,780],noktalar:YB03_NOKTA.kateter}]
+  });
+
+  /* ---------- Resimler (Gemini) ---------- */
+  VIZ.yb03_formul_resim = el => SEKIL.cizim(el, {
+    baslik: 'Üç bölmeli parenteral beslenme torbası',
+    giris: 'Şekil, hazır kullanıma uygun bir PN torbasını örnek bölmelerle gösterir; çözelti santral venöz yola, ucu vena kava süperiorda olan kateterle verilir. [[K7 s. 2314]][[K7 s. 2316–2317]]',
+    gorunumler: [{
+      ad: 'Ön görünüm · üç bölme', resim: 'img/yogun/03-beslenme-torba.webp', en: 683, boy: 1024,
+      noktalar: [
+        { x: 341, y: 272, ad: '1. Glukoz bölmesi', metin: 'Karbonhidrat çözeltisi enerji sağlar; fazlası CO₂ üretimini artırabildiği için gereksinim aşılmaz, hiperglisemiye karşı kan glukozu izlenir. [[K7 s. 2316]][[K7 s. 2318]]' },
+        { x: 341, y: 412, ad: '2. Amino asit bölmesi', metin: 'Protein sentezini destekleyen standart amino asit bölmesi çoğu hastada bireysel ayar gerektirmeden güvenle kullanılır. [[K7 s. 2316]]' },
+        { x: 341, y: 560, ad: '3. Lipit bölmesi', metin: 'Esansiyel yağ asidi eksikliği TPN komplikasyonlarındandır; n-3, zeytinyağı veya orta zincirli yağ asitli çözeltilerin soya kaynaklı n-6 ağırlıklı çözeltilere tercih edilebileceğine dair bazı kanıtlar vardır. [[K7 s. 2315–2316]]' },
+        { x: 440, y: 336, ad: '4. Soyulabilir mühür', metin: 'Bölmeleri ayıran mühür şekle özgü bir çizimdir; kitap yalnızca kullanıma hazır formülün hazırlık süresini ve kontaminasyon riskini azalttığını bildirir. [[K7 s. 2316–2317]]' },
+        { x: 341, y: 706, ad: '5. Çıkış portu ve hat', metin: 'Karışım tek çıkış portundan santral venöz kateter yoluyla genellikle vena kava süperiora infüze edilir. [[K7 s. 2314]]' }
+      ]
+    }]
+  });
+
+  VIZ.yb03_ameliyat_resim = el => SEKIL.cizim(el, {
+    baslik: 'Ameliyathanede enteral beslenme pompası ve nazoenteral tüp',
+    giris: 'Doğru konumlu gastrointestinal tüpten özellikle pilor distalinden verilen enteral beslenme ameliyat çevresinde sürdürülebilir. [[K7 s. 2317]]',
+    gorunumler: [{
+      ad: 'Ameliyathane düzeni', resim: 'img/yogun/03-enteral-pompa.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 592, y: 138, ad: '1. Nazal tüp girişi', metin: 'Tüp burundan girer; ucu midedeyse mide, anesteziden hemen önce 5–10 dk aralıklı aspirasyonla boşaltılabilir. [[K7 s. 2317]]' },
+        { x: 715, y: 345, ad: '2. Enteral pompa', metin: 'Kritik hastada enteral infüzyonun gereksiz kesilmesi insülin ve IV sıvı hızlarında riskli dalgalanmalar doğurabilir. [[K7 s. 2309–2310]][[K7 s. 2317]]' },
+        { x: 805, y: 195, ad: '3. Besin torbası', metin: 'Güncel rehberler ve kanıtlar, özellikle pilor ötesine verilen EN’nin perioperatif ve intraoperatif sürdürülmesini destekler. [[K7 s. 2317]]' },
+        { x: 450, y: 340, ad: '4. Hasta', metin: 'Doğru konumlu tüpten verilen EN’nin aspirasyon pnömonitini artırdığına ilişkin kanıt azdır. [[K7 s. 2317]]' },
+        { x: 512, y: 62, ad: '5. Anestezi makinesi', metin: 'Anestezi öncesinde tüpün ucunun mide içinde mi pilor ötesinde mi olduğu, aspirasyonla boşaltma ve infüzyonu sürdürme kararını belirler. [[K7 s. 2317]]' }
+      ]
+    }]
   });
 })();

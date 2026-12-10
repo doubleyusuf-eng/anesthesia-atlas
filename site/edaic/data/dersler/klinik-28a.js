@@ -110,6 +110,7 @@ SAYFALAR['dersler/klinik/28a'] = {
 <section class="wrap blk ders-sec" id="kl28a-gecikme"><h2>Hasta beklenen sürede bilincini kazanmadıysa</h2>
 <p class="intro">Gecikmiş uyanma, genel anestezi sonrasında beklenen sürede bilincin geri dönmemesidir; en sık neden rezidüel ilaç etkisidir. [[K7 s. 2427]]</p>
 <div class="viz"><div class="viz-head"><h3>Nedeni seçip ayırt edici incelemeyi görün</h3></div><div data-viz="kl28a_tani"></div><p class="viz-cap"></p><p class="viz-foot">Dozlar ve 33 °C eşiği K7 s. 2427’den; nalokson eğrisi ve TOF çubukları şematiktir. [[K7 s. 2427]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Gecikmiş uyanmada yatak başı düzenekler</h3></div><div data-viz="kl28a_uyanma"></div><p class="viz-cap">Sinir stimülatörü, sıcak hava ısıtıcısı, ventilatör ve monitör. [[K7 s. 2427]]</p></div>
 <p>Mutlak ya da hastaya göre göreceli doz fazlalığı gecikmeye neden olabilir. [[K7 s. 2427]] Ameliyat öncesi uykusuzluk, alkol veya sedatif alımı anestezik etkisine eklenerek uyanmayı uzatabilir. [[K7 s. 2427]]</p>
 <div class="kl28a-dozlar">
 <div class="card"><h3>Opioid</h3><p>Erişkinde nalokson intravenöz 80 mikrogramlık artışlarla opioid etkisini geri çevirir. [[K7 s. 2427]] Birçok opioid naloksondan uzun etkilidir; solunum depresyonunun tekrarlaması (renarkotizasyon) açısından hasta yakından gözlenmelidir. [[K7 s. 2421]]</p></div>
@@ -131,6 +132,7 @@ SAYFALAR['dersler/klinik/28a'] = {
 <li><b>Hemodinami</b> stabil olmalı; nakle yetkin anestezi personeli eşlik eder. [[K7 s. 2428]]</li>
 </ul>
 <div class="viz"><div class="viz-head"><h3>Güzergâhı ve hastayı değiştirip SpO₂’yi izleyin</h3></div><div data-viz="kl28a_nakil"></div><p class="viz-cap"></p><p class="viz-foot">%30–50 ve SpO₂ &lt;%90 K7 s. 2428’den; iz şematiktir. [[K7 s. 2428]]</p></div>
+<div class="viz"><div class="viz-head"><h3>İnstabil hastada nakil sedyesi donanımı</h3></div><div data-viz="kl28a_nakiltum"></div><p class="viz-cap">Balon, oksijen tüpü, portatif monitör, hava yolu seti ve acil ilaçlar. [[K7 s. 2428]]</p></div>
 <p>Kısa bir nakilde bile monitörizasyon kısıtlanabilir; ilaçlara, hava yolu ve resüsitasyon malzemesine erişim güçleşebilir. [[K7 s. 2427]] Nakle yetkin anestezi personeli eşlik eder; oksijen nazal kanül veya maskeyle verilir ve SpO₂ puls oksimetreyle izlenir. [[K7 s. 2423]]</p>
 <p>Oda havasında taşınan, diğer yönlerden normal görünen hastaların %30–50 kadarında geçici hipoksemi (SpO₂ &lt;%90) gelişebilir. [[K7 s. 2428]] Kitap, özellikle PACU ameliyathanenin hemen yanında değilse, nakledilen tüm hastalara ek oksijen önerir. [[K7 s. 2428]]</p>
 <p>İnstabil hasta entübe tutulur; nakli portatif EKG, SpO₂ ve kan basıncı monitörüyle, acil ilaçlar eşliğinde yapılır. [[K7 s. 2428]] Entübe hastada tüp her nakilde kazara yerinden çıkabilir; özellikle uzun güzergâhta veya asansör yolculuğunda uygun hava yolu malzemesi hastayla birlikte götürülür. [[K7 s. 2428]]</p>

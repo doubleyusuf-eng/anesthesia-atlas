@@ -56,6 +56,7 @@
       const yag = fed ? 15 : erken ? 11 : 6;
       const akislar = fed ? [
         {ad:'Glucose', c:'accent', yol:[[30,156],[110,156],[110,100]]},
+        {ad:'Glucose', c:'accent', yol:[[30,156],[60,156],[60,204]]},
         {ad:'Fat (triglyceride)', c:'clin', yol:[[150,100],[150,156],[372,156],[372,202]]}
       ] : erken ? [
         {ad:'Glucose', c:'accent', yol:[[150,100],[150,156],[395,156],[395,106]]},
@@ -389,5 +390,36 @@
     baslik:'TPN catheter in the superior vena cava',
     giris:'In the transparent vessel model, find the catheter tip and the superior vena cava in which it lies. [[K7 s. 2314]]',
     gorunumler:[{ad:'Central vein lumen',resim:'../img/yogun/03-kava.webp',en:1024,boy:1024,kirp:[200,80,624,780],noktalar:YB03_NOKTA.kateter}]
+  });
+
+  /* ---------- Resimler (Gemini) ---------- */
+  VIZ.yb03_formul_resim = el => SEKIL.cizim(el, {
+    baslik: 'Three-chamber parenteral nutrition bag',
+    giris: 'The figure shows a ready-to-use PN bag with example chambers; the solution is given into a central vein through a catheter whose tip lies in the superior vena cava. [[K7 s. 2314]][[K7 s. 2316–2317]]',
+    gorunumler: [{
+      ad: 'Front view · three chambers', resim: '../img/yogun/03-beslenme-torba.webp', en: 683, boy: 1024,
+      noktalar: [
+        { x: 341, y: 272, ad: '1. Glucose chamber', metin: 'The carbohydrate solution provides energy; because an excess can increase CO₂ production, requirements are not exceeded, and blood glucose is monitored for hyperglycaemia. [[K7 s. 2316]][[K7 s. 2318]]' },
+        { x: 341, y: 412, ad: '2. Amino acid chamber', metin: 'A standard amino acid chamber supporting protein synthesis can be used safely in most patients without individual adjustment. [[K7 s. 2316]]' },
+        { x: 341, y: 560, ad: '3. Lipid chamber', metin: 'Essential fatty acid deficiency is a complication of TPN; there is some evidence that solutions with n-3, olive oil or medium-chain fatty acids may be preferred to soya-based, n-6-rich solutions. [[K7 s. 2315–2316]]' },
+        { x: 440, y: 336, ad: '4. Peelable seal', metin: 'The seal separating the chambers is specific to this drawing; the book states only that a ready-to-use formula reduces preparation time and the risk of contamination. [[K7 s. 2316–2317]]' },
+        { x: 341, y: 706, ad: '5. Outlet port and line', metin: 'The mixture is infused from a single outlet port through a central venous catheter, usually into the superior vena cava. [[K7 s. 2314]]' }
+      ]
+    }]
+  });
+
+  VIZ.yb03_ameliyat_resim = el => SEKIL.cizim(el, {
+    baslik: 'Enteral feeding pump and nasoenteral tube in the operating theatre',
+    giris: 'Enteral feeding through a correctly placed gastrointestinal tube, especially distal to the pylorus, can be continued around the time of surgery. [[K7 s. 2317]]',
+    gorunumler: [{
+      ad: 'Operating theatre set-up', resim: '../img/yogun/03-enteral-pompa.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 592, y: 138, ad: '1. Nasal tube entry', metin: 'The tube enters through the nose; if its tip is in the stomach, the stomach can be emptied just before anaesthesia by intermittent aspiration over 5–10 min. [[K7 s. 2317]]' },
+        { x: 715, y: 345, ad: '2. Enteral pump', metin: 'In a critically ill patient, unnecessary interruption of enteral infusion can cause risky swings in insulin and IV fluid rates. [[K7 s. 2309–2310]][[K7 s. 2317]]' },
+        { x: 805, y: 195, ad: '3. Feed bag', metin: 'Current guidelines and evidence support continuing EN perioperatively and intraoperatively, especially when given beyond the pylorus. [[K7 s. 2317]]' },
+        { x: 450, y: 340, ad: '4. Patient', metin: 'There is little evidence that EN given through a correctly placed tube increases aspiration pneumonitis. [[K7 s. 2317]]' },
+        { x: 512, y: 62, ad: '5. Anaesthesia machine', metin: 'Before anaesthesia, whether the tube tip lies in the stomach or beyond the pylorus determines the decision to empty by aspiration or to continue the infusion. [[K7 s. 2317]]' }
+      ]
+    }]
   });
 })();

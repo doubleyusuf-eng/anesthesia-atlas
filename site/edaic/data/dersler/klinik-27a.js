@@ -65,6 +65,7 @@ ${kl27aSekil('zincir', 'Kaza zinciri ve bölümün temel güvenlik ilkeleri', '�
 <tr><td>Madde kötüye kullanımı</td><td>Anesteziyoloji madde kötüye kullanımı açısından yüksek riskli bir tıp uzmanlık dalıdır. [[K7 s. 2321]]</td></tr>
 <tr><td>Radyasyon korunması</td><td>Radyasyon dozunu en aza indirmenin en önemli üç yöntemi işlemlerde toplam maruziyet süresini sınırlamak, uygun bariyerler kullanmak ve kaynaktan olabildiğince uzak durmaktır. [[K7 s. 2321]]</td></tr>
 </tbody></table></div>
+${kl27aSekil('radyasyon', 'Skopi altında mesafe, bariyer ve kişisel korunma', 'Kaynak, bariyer ve anestezi cihazı konumu bileşenlerini inceleyin; dozu azaltmanın üç yolu süre, bariyer ve mesafedir. [[K7 s. 2321]]', '')}
 <div class="note plain"><b>Atlas notu.</b> Kitap eser gaz sınırlarını OSHA’ya bağlar; doğrusu bu değerlerin (N₂O 25 ppm, halojenli ajan 2 ppm, N₂O ile birlikte 0,5 ppm) NIOSH önerisi olmasıdır. OSHA’nın bu gazlar için bağlayıcı bir sınırı yoktur.</div></section>
 
 <section class="wrap blk ders-sec" id="kl27a-malpraktis"><h2>Malpraktisin dört koşulu, onam ve eşzamanlı kayıt</h2>
@@ -161,6 +162,7 @@ ${kl27aSekil('farkindalik', 'Durumsal farkındalık ve dava verileri', 'Aynı mo
 <tr><td>Sıvı yönetiminin hatalı olması [[K7 s. 2330]]</td><td>Laringoskop [[K7 s. 2331]]</td></tr>
 <tr><td>İntravenöz hattın ayrılması [[K7 s. 2330]]</td><td>—</td></tr>
 </tbody></table></div>
+${kl27aSekil('ekipman', 'Anestezi iş istasyonu, devre ayrılması ve önlenebilir hatalar', 'Ayrılmış Y-parçası, sarkan IV hat, kapnografi ve monitör bileşenlerini inceleyin. [[K7 s. 2330–2331]]', '')}
 <h3>Durumsal farkındalığın üç unsuru</h3>
 <p>Durumsal farkındalık hatalarının hasta hasarına önemli ölçüde katkıda bulunduğu düşünülmektedir. [[K7 s. 2331]] Şekilde sıralanan üç unsur birlikte çalışır: [[K7 s. 2331]]</p>
 <ul><li><b>Algılama:</b> İlgili klinik veya monitör bilgisinin zamanında saptanmasıdır. [[K7 s. 2331]]</li>

@@ -106,6 +106,7 @@ ${kl29Sekil('sistem','Aynı hataya iki bakış')}
 <section class="wrap blk ders-sec" id="kl29-protokol"><h2>Girişime başlamadan ekip neyi doğrular?</h2>
 <p class="intro">Evrensel protokol, invaziv girişim öncesindeki kritik doğrulamaları işin olağan akışına yerleştiren bir sistem değişikliğidir. [[K7 s. 2552]]</p>
 ${kl29Sekil('protokol','İşlemi seçin, gereken doğrulamayı görün')}
+<figure class="viz kl29-sekil"><h3>Bölgesel anestezi öncesi zaman aşımı duraklaması</h3><div data-viz="kl29_duraklama_resim"></div><p class="viz-cap">Doğru hasta, işaretli bölge, dokunulmamış tepsi ve kontrol listesi. [[K7 s. 2552]][[K7 s. 2554–2557]]</p></figure>
 <p>Profilaktik antibiyotik gerekiyorsa ekip doğru ilacın doğru zamanda verildiğini de doğrular. [[K7 s. 2552]] Atul Gawande’nin geniş okur kitlesine tanıttığı standart kontrol listesi bir bilişsel yardımcıdır. [[K7 s. 2552]] Liste, işlem öncesi duraklamada hangi konuların ekipçe dile getirileceğini belirler. [[K7 s. 2552]]</p>
 <p>İkinci blok için pozisyon değiştirme gereksinimi en sık alt ekstremite cerrahisinde ortaya çıkar. [[K7 s. 2555]] Kitaptaki kurum iki duraklamayı aynı forma kaydeder ve kullanım kolaylığı için listeyi anestezi onam belgesinin arkasına basar. [[K7 s. 2554–2555]]</p>
 <h3>Santral venöz kateter için enfeksiyonu önleme demeti</h3>
@@ -113,11 +114,13 @@ ${kl29Sekil('protokol','İşlemi seçin, gereken doğrulamayı görün')}
 <li><b>Bariyerler.</b> Uygulayıcı cerrahi bone ve maske takar, steril önlük ve steril eldiven giyer. [[K7 s. 2552]]</li>
 <li><b>Cilt hazırlığı.</b> Giriş yerinin antisepsisinde çalışmalarda kullanılan ajan povidon iyot yerine klorheksidindir. [[K7 s. 2552]]</li>
 <li><b>Örtü.</b> Steril alanı işlem boyunca koruyacak genişlikte steril örtüler kullanılır. [[K7 s. 2552]]</li></ul>
+<figure class="viz kl29-sekil"><h3>Santral venöz kateter enfeksiyon önleme demeti</h3><div data-viz="kl29_kateter_resim"></div><p class="viz-cap">El hijyeni, tam steril bariyer ve klorheksidin hazırlığı. [[K7 s. 2552–2553]]</p></figure>
 <p>Çalışmalarda bu uygulamalarla kateter ilişkili kan dolaşımı enfeksiyonlarının sıklığının azaltılabildiği gösterilmiştir. [[K7 s. 2552]] Virginia Commonwealth University örneğindeki zorunlu form, o sırada anestezi ve cerrahi uygulanmayan hastalara kateter yerleştirilirken kullanılır. [[K7 s. 2556]] Anestezi bilgi yönetim sisteminde santral kateterler için benzer bir elektronik belge yer alır. [[K7 s. 2556–2557]]</p></section>
 
 <section class="wrap blk ders-sec" id="kl29-iletisim"><h2>Hangi bilgi kime ulaşmalı?</h2>
 <p class="intro">Kontrol listesinin doğru kullanımı hekimi ekiple konuşmaya yöneltir ve her üyenin hasta güvenliği ile cerrahi sonuçta payı olduğunu hatırlatır. [[K7 s. 2557]]</p>
 ${kl29Sekil('iletisim','Bir ekip durumunu seçin')}
+<figure class="viz kl29-sekil"><h3>Kardiyopulmoner baypasta protamin ve pompa aspiratörü</h3><div data-viz="kl29_cpb_resim"></div><p class="viz-cap">Protamin infüzyonundan önce pompa aspiratörünün durdurulması ekip iletişimine bağlıdır. [[K7 s. 2557]]</p></figure>
 <p>Yazarlar, hem protamin hem de ameliyat kaydı örneğini bu bilgilerin aktarılmaması sonucunda zarar gören hastaları bildikleri için seçmiştir. [[K7 s. 2557]]</p>
 <p>İyi iletişim ekipte hataları önler, kaliteyi artırır ve çalışma ortamından duyulan memnuniyeti yükseltir. [[K7 s. 2557]] Liste sonucunu kaydeden kişi çoğunlukla hekim değildir ve görevi, listeye uyulmasını sağlama yetkisini de içerir. [[K7 s. 2557]]</p>
 <p>Kötü işleyen ve otoriteye aşırı boyun eğilen ekiplerde çalışanlar görüşlerine değer verilmediğini düşünebilir, bir güvenlik kaygısını dile getirirlerse olumsuz karşılık görmekten çekinebilir. [[K7 s. 2557]] Toyota’daki uygulamada, bir sorundan şüphelenen herhangi bir çalışan üretim hattını durdurabilir. [[K7 s. 2557]]</p></section>

@@ -520,14 +520,23 @@
 
   /* ---------- 8) Resim: ünite ve set filtresi ---------- */
   VIZ.kl25b_set = el => SEKIL.cizim(el, {
-    baslik: 'Eritrosit ünitesi ve transfüzyon setinin filtresi',
-    giris: 'Üniteyi hastayla eşleştirin, filtreyi ve ısıtılacak hattı bulun. [[K7 s. 2266]]',
-    gorunumler: [{ad: 'Transfüzyon seti', resim: 'img/klinik/25b-transfuzyon-seti.webp', en: 1024, boy: 1024,
-      noktalar: [
-        {x: 510, y: 254, ad: 'Eritrosit ünitesi', metin: KL25B_OKUMA.set[0]},
-        {x: 511, y: 721, ad: 'Set içi filtre', metin: KL25B_OKUMA.set[1]},
-        {x: 462, y: 950, ad: 'Hastaya giden hat', metin: 'İntraoperatif transfüzyonda kan infüzyon sırasında 37 °C’ye ısıtılmalıdır. [[K7 s. 2266]] Özellikle 2–3 üniteden fazlası verilecekse ısıtmanın ihmali derin hipotermiye yol açabilir. [[K7 s. 2266]]'}
-      ]}]
+    baslik: 'Eritrosit ünitesi, transfüzyon seti filtresi ve ısıtma hattı',
+    giris: 'Üniteyi hastayla eşleştirin, 170 µm filtreyi, 37 °C kan ısıtıcısını ve damar yolunu bulun. [[K7 s. 2266]]',
+    gorunumler: [
+      {ad: 'Transfüzyon seti', resim: 'img/klinik/25b-transfuzyon-seti.webp', en: 1024, boy: 1024,
+        noktalar: [
+          {x: 510, y: 254, ad: 'Eritrosit ünitesi', metin: KL25B_OKUMA.set[0]},
+          {x: 511, y: 721, ad: 'Set içi filtre', metin: KL25B_OKUMA.set[1]},
+          {x: 462, y: 950, ad: 'Hastaya giden hat', metin: 'İntraoperatif transfüzyonda kan infüzyon sırasında 37 °C’ye ısıtılmalıdır. [[K7 s. 2266]] Özellikle 2–3 üniteden fazlası verilecekse ısıtmanın ihmali derin hipotermiye yol açabilir. [[K7 s. 2266]]'}
+        ]},
+      {ad: 'Isıtma hattı', resim: 'img/klinik/25b-isitici-hat.webp', en: 683, boy: 1024,
+        noktalar: [
+          {x: 341, y: 200, ad: 'Eritrosit ünitesi', metin: KL25B_OKUMA.set[0]},
+          {x: 341, y: 450, ad: '170 µm filtre', metin: KL25B_OKUMA.set[1]},
+          {x: 341, y: 740, ad: 'Isıtıcı (37 °C)', metin: 'İntraoperatif transfüzyonda kan infüzyon sırasında 37 °C’ye ısıtılır, özellikle 2–3 üniteden fazlası verilecekse; aksi halde derin hipotermi gelişebilir. [[K7 s. 2266]] Hipotermi ile saklanmış kandaki düşük 2,3-DPG birlikte hemoglobin–oksijen eğrisini belirgin sola kaydırabilir. [[K7 s. 2266]]'},
+          {x: 416, y: 968, ad: 'Damar yolu', metin: 'Ameliyat hastası eritrositle birlikte hacme de gereksinim duyar; ek hacim için ikinci bir damar yolundan eşzamanlı kristalloid veya kolloid verilebilir. [[K7 s. 2266]]'}
+        ]}
+    ]
   });
 
   /* ---------- 9) Resim: kan bankası bileşenleri ---------- */

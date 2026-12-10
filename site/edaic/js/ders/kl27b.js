@@ -346,9 +346,9 @@
     }
     const M = {
       yer: 'Uzak yerlerde verilen anestezi davaları ölümle ameliyathanedekilerden daha sık ilişkiliydi (%54’e karşı %29). [[K7 s. 2339]]',
-      sed1: 'Ameliyathane dışı uygulamalarda aşırı sedasyon ve yetersiz ventilasyon hastayı tehlikeye sokar. [[K7 s. 2339]] İz şematiktir, kitap bir solunum örüntüsü vermez.',
+      sed1: 'Düzenli soluk izi karşılaştırma içindir; kitap uygun sedasyon için bir solunum örüntüsü vermez (şematik). Ameliyathane dışı uygulamalarda risk hipoventilasyon ve aşırı sedasyondur. [[K7 s. 2339]]',
       sed2: 'Monitörize anestezi bakımı (MAC) davaları ayrıca incelendiğinde aşırı sedasyon ve solunum arresti sık nedenlerdi. [[K7 s. 2339]] Çizimde soluklar sığlaşıp durur; bu seyir şematiktir.',
-      yangin: 'Ek oksijen, ameliyat örtüleri, birikmiş yanıcı antiseptik solüsyon ve koter bir araya geldiğinde cerrahi yangın çıkabilir. [[K7 s. 2339]] MAC dosyalarında yangına bağlı yanıklar da vardı. [[K7 s. 2339]]',
+      yangin: 'Ek oksijen, ameliyat örtüleri, birikmiş yanıcı antiseptik solüsyon ve koter bir araya geldiğinde cerrahi yangın çıkabilir. [[K7 s. 2339]] ASA veri tabanında ameliyathane yangınlarında oluşan yanık davaları da bulunur. [[K7 s. 2339]]',
     };
     return SEKIL.sahne(el, {
       baslik: 'Ameliyathane dışı anestezi ve monitörize bakım', vb: [600, 290], vbDar: [360, 420], hareket: true, sure: 7,
@@ -617,5 +617,49 @@
       { x: 313, y: 370, ad: 'Altta kalan omuz', metin: 'Destek, yatağın alttaki omuza yaptığı basıyı giderecek büyüklükte seçilir. [[K7 s. 2344]] Örtüler yerleştirilmeden önce son pozisyon kontrol edilir. [[K7 s. 2344]]' },
       { x: 235, y: 233, ad: 'Baş ve boyun', metin: 'Çoğu hastada baş ve boyun nötr konumda tutulmalıdır. [[K7 s. 2344]] Boyun, omuz veya aksillada gerilme ve doğrudan bası brakiyal pleksus açısından önemlidir. [[K7 s. 2346]]' },
     ] }],
+  });
+
+  /* 13–14) Resimler: Dirsek pronasyon/supinasyon & Litotomi (Gemini) */
+  VIZ.kl27b_dirsek = (el) => SEKIL.cizim(el, {
+    baslik: 'Kol tahtasında önkol pronasyonu ve supinasyonunda ulnar sinir',
+    giris: 'Önkol pronasyonunda kübital tünel pedle doğrudan temas eder; supinasyonda ise dirsek olekranon üzerine dayanır ve sinir basıdan uzaklaşır. [[K7 s. 2343]]',
+    gorunumler: [
+      {
+        ad: 'Pronasyon · bası altında', resim: 'img/klinik/27b-dirsek-pron.webp', en: 1024, boy: 683,
+        noktalar: [
+          { x: 332, y: 345, ad: '1. Medial epikondil', metin: 'Ulnar sinir kübital tünelde, medial epikondilin arkasından geçer; kitap şekli sinirin bu tünelde dıştan bası aldığını gösterir. [[K7 s. 2343]]' },
+          { x: 318, y: 396, ad: '2. Ulnar sinir (kübital tünel)', metin: 'Önkol pronasyonundayken tünel kol tahtasına doğru döner ve sinir dış basıya açık kalır. [[K7 s. 2343]]' },
+          { x: 272, y: 362, ad: '3. Olekranon', metin: 'Olekranon medial epikondil ile birlikte kübital tüneli sınırlar; pronasyonda tünel kol tahtasına bakar. [[K7 s. 2343]]' },
+          { x: 560, y: 445, ad: '4. Kol tahtası pedi', metin: 'Yastıklama tek başına yeterli değildir; dirseğe ek ped konduğu belgelenen hastalarda da ulnar nöropati görülmüştür. [[K7 s. 2343]]' },
+          { x: 775, y: 385, ad: '5. Avuç içi yönü (pronasyon)', metin: 'Avuç içi aşağı bakarken (pronasyon) kübital tünel kol tahtasına bakar ve ulnar sinir dış basıya açıktır. [[K7 s. 2343]]' }
+        ]
+      },
+      {
+        ad: 'Supinasyon · basıdan uzak', resim: 'img/klinik/27b-dirsek-sup.webp', en: 1024, boy: 683,
+        noktalar: [
+          { x: 298, y: 382, ad: '1. Medial epikondil', metin: 'Supinasyonda kübital tünel kol tahtasından uzaklaşır; kitap bu pozisyonun sorunu önlediğini bildirir. [[K7 s. 2343]]' },
+          { x: 300, y: 355, ad: '2. Ulnar sinir (kübital tünel)', metin: 'Supinasyon pozisyonu kübital tüneldeki ulnar sinire doğrudan dış basıyı önlemeye yardım eder. [[K7 s. 2343]]' },
+          { x: 254, y: 424, ad: '3. Olekranon', metin: 'Supinasyonda dirsek olekranon üzerine oturur ve ulnar sinir dış basıdan uzak kalır (şematik). [[K7 s. 2343]]' },
+          { x: 560, y: 438, ad: '4. Kol tahtası pedi', metin: 'Kol tahtası abduksiyonu 90°’yi geçmemeli ve önkol supinasyonda rahatça desteklenmelidir. [[K7 s. 2343–2344]]' },
+          { x: 732, y: 345, ad: '5. Avuç içi yönü (supinasyon)', metin: 'Avuç içinin yukarı bakması kol tahtası pozisyonunda ulnar nöropatiye karşı koruyucudur. [[K7 s. 2343]]' }
+        ]
+      }
+    ]
+  });
+
+  VIZ.kl27b_litotomi = (el) => SEKIL.cizim(el, {
+    baslik: 'Yüksek litotomide fibula başı ve ortak peroneal sinir',
+    giris: 'Bacak tutucu direğine veya sert kenara uzun süreli temas ortak peroneal siniri fibula boynunda sıkıştırabilir. [[K7 s. 2344]][[K7 s. 2346]]',
+    gorunumler: [{
+      ad: 'Yan görünüm · litotomi', resim: 'img/klinik/27b-litotomi.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 374, y: 348, ad: '1. Fibula başı', metin: 'Dizin proksimal dış yüzündeki fibula başı ve boynu dış basıya karşı yastıklanmalıdır. [[K7 s. 2344]][[K7 s. 2346]]' },
+        { x: 422, y: 326, ad: '2. Ortak peroneal sinir', metin: 'Fibula boynunu yüzeyel saran sinir kemik ile bacak tutucu direği arasında kolayca sıkışır; >2 saat litotomide risk artar. [[K7 s. 2344]]' },
+        { x: 405, y: 535, ad: '3. Bacak tutucu direği', metin: 'Son pozisyon örtülmeden önce değerlendirilir; diz, ayak bileği ve topukta sürekli dış bası olmamalıdır. [[K7 s. 2344]]' },
+        { x: 278, y: 282, ad: '4. Diz (sürekli bası olmamalı)', metin: 'Diz, ayak bileği ve topukta sürekli dış basınçtan kaçınılmalıdır. [[K7 s. 2344]]' },
+        { x: 738, y: 372, ad: '5. Topuk / ayak bileği', metin: 'Ayak bileği ve topukta sürekli dış basınçtan kaçınılmalı, bu bölgeler gerekirse ek pedle korunmalıdır. [[K7 s. 2344]]' },
+        { x: 568, y: 386, ad: '6. Baldır kompartmanı', metin: 'Kompartman sendromunda perfüzyon basıncının korunması ve dış basının giderilmesi gerekir; kitap özellikle litotomiyi anar. [[K7 s. 2346]]' }
+      ]
+    }]
   });
 })();

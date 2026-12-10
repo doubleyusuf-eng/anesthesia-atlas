@@ -520,14 +520,23 @@
 
   /* ---------- 8) Resim: ünite ve set filtresi ---------- */
   VIZ.kl25b_set = el => SEKIL.cizim(el, {
-    baslik: 'Red cell unit and the filter of the transfusion set',
-    giris: 'Match the unit to the patient, and find the filter and the line to be warmed. [[K7 s. 2266]]',
-    gorunumler: [{ad: 'Transfusion set', resim: '../img/klinik/25b-transfuzyon-seti.webp', en: 1024, boy: 1024,
-      noktalar: [
-        {x: 510, y: 254, ad: 'Red cell unit', metin: KL25B_OKUMA.set[0]},
-        {x: 511, y: 721, ad: 'In-line filter', metin: KL25B_OKUMA.set[1]},
-        {x: 462, y: 950, ad: 'Line to the patient', metin: 'In intraoperative transfusion, the blood should be warmed to 37 °C during infusion. [[K7 s. 2266]] Omitting warming, particularly when more than 2–3 units are to be given, can lead to profound hypothermia. [[K7 s. 2266]]'}
-      ]}]
+    baslik: 'Red cell unit, transfusion set filter and warming line',
+    giris: 'Match the unit to the patient, then find the 170 µm filter, the 37 °C blood warmer and the venous access. [[K7 s. 2266]]',
+    gorunumler: [
+      {ad: 'Transfusion set', resim: '../img/klinik/25b-transfuzyon-seti.webp', en: 1024, boy: 1024,
+        noktalar: [
+          {x: 510, y: 254, ad: 'Red cell unit', metin: KL25B_OKUMA.set[0]},
+          {x: 511, y: 721, ad: 'In-line filter', metin: KL25B_OKUMA.set[1]},
+          {x: 462, y: 950, ad: 'Line to the patient', metin: 'In intraoperative transfusion, the blood should be warmed to 37 °C during infusion. [[K7 s. 2266]] Omitting warming, particularly when more than 2–3 units are to be given, can lead to profound hypothermia. [[K7 s. 2266]]'}
+        ]},
+      {ad: 'Warming line', resim: '../img/klinik/25b-isitici-hat.webp', en: 683, boy: 1024,
+        noktalar: [
+          {x: 341, y: 200, ad: 'Red cell unit', metin: KL25B_OKUMA.set[0]},
+          {x: 341, y: 450, ad: '170 µm filter', metin: KL25B_OKUMA.set[1]},
+          {x: 341, y: 740, ad: 'Warmer (37 °C)', metin: 'In intraoperative transfusion, blood is warmed to 37 °C during infusion, especially when more than 2–3 units are to be given; otherwise profound hypothermia can develop. [[K7 s. 2266]] Hypothermia together with the low 2,3-DPG of stored blood can shift the haemoglobin–oxygen curve markedly to the left. [[K7 s. 2266]]'},
+          {x: 416, y: 968, ad: 'Venous access', metin: 'The surgical patient needs volume as well as red cells; for extra volume, crystalloid or colloid can be given at the same time through a second venous line. [[K7 s. 2266]]'}
+        ]}
+    ]
   });
 
   /* ---------- 9) Resim: kan bankası bileşenleri ---------- */

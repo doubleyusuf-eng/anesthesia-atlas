@@ -919,4 +919,45 @@
     ac(0);
     return () => { if (typeof temiz === 'function') temiz(); };
   };
+
+  /* ---------- 7–9) Resimler ---------- */
+  VIZ.kl25c_hemoliz_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Yatak başı transfüzyon düzeni ve hemolitik reaksiyon denetimi',
+    giris: 'Reaksiyon kuşkusu doğduğunda rulo klempi hemen kapatın; torbayı hasta bilekliğiyle yeniden eşleştirin ve idrar rengini (hemoglobinüri) izleyin. [[K7 s. 2269]]',
+    gorunumler: [{ ad: 'Yatak başı düzen', resim: 'img/klinik/25c-transfuzyon-yatak.webp', en: 1024, boy: 683, noktalar: [
+      { x: 240, y: 178, ad: '1. Kan ünitesi (etiket cebi)', metin: 'Ünite kan fişi ve hasta kimlik bilekliğiyle yeniden karşılaştırılır; kuşkuda kan bankasına bildirilir. [[K7 s. 2269]]' },
+      { x: 240, y: 385, ad: '2. Damla odası', metin: 'Akışı görünür kılar; hemolitik reaksiyon kuşkusunda akış durdurulur ve kan bankasına haber verilir. [[K7 s. 2269]]' },
+      { x: 253, y: 478, ad: '3. Rulo klemp', metin: 'Hemolitik reaksiyon kuşkusu doğduğu anda klemp hemen kapatılıp transfüzyon durdurulur. [[K7 s. 2269]]' },
+      { x: 615, y: 330, ad: '4. İntravenöz kanül', metin: 'Zorlu diürez mannitol ve intravenöz sıvıyla, gerekirse loop diüretikle başlatılır. [[K7 s. 2269]]' },
+      { x: 755, y: 325, ad: '5. Kimlik bilekliği', metin: 'Akut ABO hemolizinin en sık nedeni hasta, örnek veya torba kimlik hatasıdır; otolog kanda bile kontrol şarttır. [[K7 s. 2269]]' },
+      { x: 692, y: 588, ad: '6. İdrar torbası (hemoglobinüri)', metin: 'Mesane sondası takılır ve idrar hemoglobin için test edilir; hemoglobinüri hemolizin bulgularındandır. [[K7 s. 2269]]' }
+    ] }]
+  });
+
+  VIZ.kl25c_koruma_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'İntraoperatif hücre kurtarma cihazı ve devre bileşenleri',
+    giris: 'Dökülen kan rezervuara aspire edilip heparinle karıştırılır, eritrositler konsantre edilip yıkanarak Hct %50–60 konsantre olarak geri verilir. [[K7 s. 2277]]',
+    gorunumler: [{ ad: 'Cihaz ve akış yolu', resim: 'img/klinik/25c-hucre-kurtarma.webp', en: 1024, boy: 683, noktalar: [
+      { x: 310, y: 290, ad: '1. Aspirasyon ucu ve hortumu', metin: 'Dökülen kan ameliyat sırasında rezervuara aspire edilir; yöntem 1000–1500 mL’den fazla kayıpta etkindir. [[K7 s. 2277]]' },
+      { x: 498, y: 422, ad: '2. Heparin kaynağı (serum torbası)', metin: 'Aspire edilen kan heparinle karıştırılır. [[K7 s. 2277]]' },
+      { x: 548, y: 428, ad: '3. Toplama rezervuarı', metin: 'Aspire kan burada toplanır; yeterli hacim birikince eritrositler konsantre edilir. Yaranın septik kontaminasyonu kontrendikasyondur. [[K7 s. 2277]]' },
+      { x: 612, y: 326, ad: '4. Rulo pompa', metin: 'Pompa kanı cihazın içinde santrifüj kabına iletir; cihaz ayrıntısı şematiktir, kitapta yalnız konsantre etme–yıkama–geri verme sırası vardır. [[K7 s. 2277]]' },
+      { x: 695, y: 342, ad: '5. Santrifüj kabı', metin: 'Eritrositler burada konsantre edilir (yeni basit sistemler santrifüjsüz de olabilir). [[K7 s. 2277]]' },
+      { x: 650, y: 95, ad: '6. Yıkama sıvısı', metin: 'Konsantre eritrositler debris ve antikoagülanı uzaklaştırmak için yıkanır. [[K7 s. 2277]]' },
+      { x: 692, y: 540, ad: '7. Atık torbası', metin: 'Yıkamayla ayrılan debris ve antikoagülan atık torbasına gider. [[K7 s. 2277]]' },
+      { x: 782, y: 228, ad: '8. Geri verme torbası', metin: 'Yıkanmış eritrositler tipik olarak %50–60 hematokrit düzeyinde hastaya yeniden infüze edilir. [[K7 s. 2277]]' }
+    ] }]
+  });
+
+  VIZ.kl25c_orak_resim = (el) => SEKIL.cizim(el, {
+    baslik: 'Kapiller düzeyde orak hücre tıkacı (vazooklüzyon)',
+    giris: 'Hipoksi, asidoz veya dehidratasyonda HbS polimerleşir; sert ve yapışkan hilal hücreler kümelenerek kapilleri tıkar ve doku iskemisine yol açar. [[K7 s. 2278–2279]]',
+    gorunumler: [{ ad: 'Mikroskopik kesit', resim: 'img/klinik/25c-orak-kapiller.webp', en: 1024, boy: 683, noktalar: [
+      { x: 212, y: 342, ad: '1. Normal bikonkav eritrosit', metin: 'Oksijenli durumda esnek disk biçimli hücre tek sıra hâlinde kapillerden rahatça geçer. [[K7 s. 2278]]' },
+      { x: 545, y: 378, ad: '2. Orak hücre', metin: 'Deoksi-HbS polimerleşince eritrosit sertleşir ve uzamış hilal şeklini alır (P50 = 31 mmHg). [[K7 s. 2278–2279]]' },
+      { x: 700, y: 425, ad: '3. Kapiller tıkacı', metin: 'Orak hücre kümeleri kapillerde mikrosirkülasyonu tıkar; staz lokal hipoksiye, o da daha fazla oraklaşmaya yol açan kısır döngü kurar. [[K7 s. 2278–2279]]' },
+      { x: 420, y: 286, ad: '4. Endotel duvarı', metin: 'HbS polimerleşmesi hücreleri sert ve “yapışkan” yapar; kan viskozitesi artar. [[K7 s. 2278]]' },
+      { x: 835, y: 365, ad: '5. İskemik doku', metin: 'Tıkanmanın ötesindeki doku iskemik kalır; bu, ağrılı vazooklüzif krizin zeminidir. [[K7 s. 2279–2280]]' }
+    ] }]
+  });
 })();
