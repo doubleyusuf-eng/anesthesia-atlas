@@ -559,7 +559,7 @@
         R.co.setAttribute('y', R.cy0 + R.ch - H); R.co.setAttribute('height', H);
         R.cok.setAttribute('y', R.cy0 + R.ch - Hk); R.cok.setAttribute('height', Hk);
         R.coT.textContent = v === 0 ? 'CO 5 L/min' : v === 100 ? 'CO 25 L/min (×5)' : `CO ≈ ${fmt(co)} L/min`;
-        R.coK.textContent = v === 0 ? 'muscle 20%' : v === 100 ? 'muscle 80%' : `kas ≈ %${Math.round(kp * 100)}`;
+        R.coK.textContent = v === 0 ? 'muscle 20%' : v === 100 ? 'muscle 80%' : `muscle ≈ ${Math.round(kp * 100)}%`;
         R.coK2.textContent = v === 0 ? '(1000 mL/dk)' : '';
       }
       const lit = v > 10;

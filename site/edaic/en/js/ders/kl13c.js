@@ -282,7 +282,7 @@
   function dolasimEt(S, C, d) {
     let s = et(S, C, 178, 12, 'Right heart', { a: 'end' }) + et(S, C, 187, 296, 'Vena cava', { a: 'end' }) + et(S, C, 240, 300, 'Portal vein') + et(S, C, 394, 242, 'Bowel', { a: 'end' });
     s += et(S, C, 96, 150, d.kc === 'yok' ? 'No liver' : d.kc === 'greft' ? 'Graft' : 'Liver', { c: 'b k', renk: d.kc === 'yok' ? 'muted' : 'ink' });
-    if (d.baypas) s += et(S, C, 60, 248, ['Venovenous', 'baypas']);
+    if (d.baypas) s += et(S, C, 60, 248, ['Venovenous', 'bypass']);
     if (d.torba) s += et(S, C, 76, 34, 'Blood product', { a: 'end' });
     if (d.kavaKlemp) s += et(S, C, 178, 86, 'Caval clamp', { a: 'end' });
     if (d.portKlemp) s += et(S, C, 250, 222, 'Portal clamp');

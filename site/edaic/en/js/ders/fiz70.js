@@ -130,9 +130,9 @@
         T(lx, ly - 7 - lh, fm(hco, 0), 'f70-b', 'middle') + T(rx, ry - 7 - rh, fm(co * 10, 1), 'f70-b', 'middle') +
         T(10, 196, 'HCO₃⁻', 'f70-b f70-tc-acc') + T(10, 211, '(metabolic)', 'f70-m') +
         T(350, 196, '0.23 × PaCO₂ (× 10 scale)', 'f70-b f70-tc-co2', 'end') + T(350, 211, '(respiratory)', 'f70-m', 'end') +
-        T(180, 232, 'oran = ' + fm(r, 1) + ' : 1', 'f70-big', 'middle') +
+        T(180, 232, 'ratio = ' + fm(r, 1) + ' : 1', 'f70-big', 'middle') +
         R(10, 246, 340, 62, 'f70-box', 8) +
-        T(20, 266, `pH = 6,1 + log₁₀ ( ${fm(hco, 0)} / (0,23 × ${fm(pco, 1)}) )`, 'f70-eq') +
+        T(20, 266, `pH = 6.1 + log₁₀ ( ${fm(hco, 0)} / (0.23 × ${fm(pco, 1)}) )`, 'f70-eq') +
         T(20, 290, `   = 6,1 + log₁₀ ( ${fm(r, 1)} ) = <tspan class="f70-b f70-tc-${hCls(ph)}">${fm(ph, 2)}</tspan>${hco === 24 && pco === 5.3 ? ' ≈ 7,4' : ''}`, 'f70-eq') +
         phBand(20, 340, 340, 14, 7, 7.8).replace(/class="f70-k-/g, 'class="f70-k-') + phMark(X(ph), 340, ph, 14) +
         [7, 7.2, 7.4, 7.6, 7.8].map((p) => T(X(p), 372, fm(p, 1), 'f70-tk', 'middle')).join('') +

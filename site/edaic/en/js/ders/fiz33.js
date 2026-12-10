@@ -52,7 +52,7 @@
       ['o2', 'O₂', ['akc'], ['doku'], ['O₂'], '<b>O₂ transport.</b> O₂ taken up in the lung is carried to the tissues. [[K1 s. 145]]'],
       ['co2', 'CO₂', ['doku'], ['akc'], ['CO₂'], '<b>CO₂ transport.</b> CO₂ produced in the tissues is carried to the lung and exhaled. [[K1 s. 145]]'],
       ['atik', 'Waste', ['doku'], ['kc', 'bob'], ['waste'], '<b>Metabolic waste.</b> Waste products of the tissues are carried to the liver and kidney for elimination. [[K1 s. 145]]'],
-      ['besin', 'Nutrients', ['bag', 'kc'], ['doku'], ['besin'], '<b>Nutrients.</b> Distributed to the tissues from where they are absorbed (gut) or produced (liver). [[K1 s. 145]]'],
+      ['besin', 'Nutrients', ['bag', 'kc'], ['doku'], ['nutrients'], '<b>Nutrients.</b> Distributed to the tissues from where they are absorbed (gut) or produced (liver). [[K1 s. 145]]'],
       ['su', 'Water and electrolytes', [], [], ['H₂O', 'Na⁺'], '<b>Water and electrolytes.</b> Body water and electrolytes are distributed between the intracellular, interstitial and intravascular compartments. [[K1 s. 145]]'],
       ['bgk', 'Immunity', [], [], ['Ab', 'leucocyte', 'C'], '<b>Immune components.</b> Antibodies, leucocytes and complement are carried in the blood. [[K1 s. 145]]'],
       ['hor', 'Hormone transport', ['pt'], ['bob'], ['PTH'], '<b>Hormone transport.</b> Hormones are carried from where they are produced (e.g. parathyroid gland) to their targets (e.g. kidney). [[K1 s. 145]]'],

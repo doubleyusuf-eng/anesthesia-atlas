@@ -593,8 +593,8 @@
             <text class="f44-ins-blok" x="72" y="80" text-anchor="middle">block</text>
             <text class="f44-ts" x="10" y="16">single fibre, enlarged</text>
             <line class="f44-lider" x1="146" y1="40" x2="118" y2="44"/>${tx(150, 44, 'endoneurium', 'f44-ts f44-ink', 'start')}
-            <line class="f44-lider" x1="146" y1="76" x2="112" y2="76"/>${tx(150, 72, 'miyelin', 'f44-ts f44-ink', 'start')}${tx(150, 87, '(Schwann)', 'f44-ts', 'start')}
-            <line class="f44-lider" x1="146" y1="118" x2="86" y2="90"/>${tx(150, 122, 'akson', 'f44-ts f44-ink', 'start')}</svg></div></div></div>`;
+            <line class="f44-lider" x1="146" y1="76" x2="112" y2="76"/>${tx(150, 72, 'myelin', 'f44-ts f44-ink', 'start')}${tx(150, 87, '(Schwann)', 'f44-ts', 'start')}
+            <line class="f44-lider" x1="146" y1="118" x2="86" y2="90"/>${tx(150, 122, 'axon', 'f44-ts f44-ink', 'start')}</svg></div></div></div>`;
     const kesit = el.querySelector('.f44-kesit'), gr = el.querySelector('.f44-kat-g');
     let K = null;
     const ciz = () => {

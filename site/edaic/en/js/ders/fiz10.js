@@ -557,7 +557,7 @@
       const D = durum(), P = o2Egri(D.PA, 5.3, D.A / D.T), pe = degerAt(P, 0.75), te = dengeZ(P, D.PA);
       o('A').textContent = fmt(D.A, 2); o('T').textContent = '×' + fmt(D.T, 1); o('G').textContent = `${fmt(D.G)} kPa`; o('R').textContent = '×' + fmt(D.R, 2);
       bar('A').style.width = D.A * 100 + '%'; bar('T').style.width = (D.T / 3) * 100 + '%'; bar('G').style.width = clamp(D.G / 30, 0, 1) * 100 + '%'; bar('R').style.width = clamp(D.R / 3.5, 0, 1) * 100 + '%';
-      o('P').textContent = `${fmt(pe)} kPa (alveoler ${fmt(D.PA)})`;
+      o('P').textContent = `${fmt(pe)} kPa (alveolar ${fmt(D.PA)})`;
       const tg = o('tag'), ok = te !== null && te <= 0.75; tg.className = 'tag ' + (ok ? 'ok' : 'crit'); tg.textContent = ok ? 'equilibrium present' : 'diffusion-limited';
       // çizim
       const ic = $('.f10-od-int'), kal = 5 + (D.T - 1) * 14;

@@ -400,7 +400,7 @@
       h += T(srt[0] + (dar ? -14 : 0), srt[1] + (dar ? 12 : 4), 'f32-tk', 'back', 'middle');
       h += T(L.plx[0], L.plx[1], 'f32-lb', 'cardiac plexus', 'middle') + T(L.horn[0], L.horn[1], 'f32-lb', 'dorsal horn', L.horn[2]) + T(L.seg[0], L.seg[1], 'f32-tk', 'same spinal segment', 'middle');
       h += Ln(L.horn[2] === 'start' ? L.horn[0] - 3 : L.horn[0] - 72, L.horn[1] + 3, cx + 30, cy - 34, 'f32-kilavuz');
-      h += `<text x="${L.beyne[0]}" y="${L.beyne[1]}" class="f32-lb" text-anchor="${L.beyne[2]}" data-r="bt">beyne</text>`;
+      h += `<text x="${L.beyne[0]}" y="${L.beyne[1]}" class="f32-lb" text-anchor="${L.beyne[2]}" data-r="bt">brain</text>`;
       if (L.etk) h += `<text class="f32-lb f32-bsc" text-anchor="middle">${tsp(['unmyelinated afferent', 'sympathetic neurone'], 400, 106, 15)}</text>` + T(400, 290, 'f32-lb f32-acc', 'skin (dermatome) afferent', 'middle');
       // nakil: kopuk yol işareti
       h += `<g data-r="kes" class="f32-kes"></g><g data-r="nok"></g>`;
@@ -744,7 +744,7 @@
       const cy = y + ry + 2;
       const s2 = `<g class="f32-yk" data-k="venn"><ellipse cx="${cx - dx}" cy="${cy}" rx="${rx}" ry="${ry}" class="f32-venn"/><ellipse cx="${cx + dx}" cy="${cy}" rx="${rx}" ry="${ry}" class="f32-venn"/>
         <text class="f32-yt f32-yt-b" text-anchor="middle">${tsp(['Type 2', 'MI'], cx - dx - rx / 2 - 4, cy - 3, 15)}</text><text class="f32-yt f32-yt-b" text-anchor="middle">${tsp(['Myocardial', 'injury'], cx + dx + rx / 2 + 4, cy - 3, 15)}</text>
-        <text class="f32-yt f32-tk" text-anchor="middle">${tsp(['no clear distinction', 'yok'], cx, cy - 3, 15)}</text></g>`;
+        <text class="f32-yt f32-tk" text-anchor="middle">${tsp(['no clear', 'distinction'], cx, cy - 3, 15)}</text></g>`;
       return { b: { x: cx - dx - rx, y, w: 2 * (dx + rx), h: 2 * ry + 4 }, s: s2 };
     };
     const kur = () => {
@@ -868,7 +868,7 @@
       h += T(4, 22, 'f32-tk', 'coronary');
       // kılcal damar: duvarlar (endotel hücreleri) değişken çizilir
       h += `<rect data-r="lum" x="${vx0}" width="${vx1 - vx0}" class="f32-alum"/><g data-r="end"></g><g data-r="lok"></g><g data-r="kt"></g><g data-r="nok"></g><g data-r="no"></g>`;
-      h += `<text data-r="noT" x="${vx0}" y="${vt - 20}" class="f32-lb f32-okt"></text><text data-r="infT" x="${vx1}" y="${vt - 20}" class="f32-lb f32-wrn" text-anchor="end">inflamasyon</text>`;
+      h += `<text data-r="noT" x="${vx0}" y="${vt - 20}" class="f32-lb f32-okt"></text><text data-r="infT" x="${vx1}" y="${vt - 20}" class="f32-lb f32-wrn" text-anchor="end">inflammation</text>`;
       // metabolizma çubuğu ve temizleyiciler çipi
       const tw0 = dar ? 214 : 210, myM = dar ? my + 26 : my;
       h += `<g data-r="tem" class="f32-tem"><rect x="${vx0}" y="${my - 14}" width="${tw0}" height="23" rx="11.5"/><text x="${vx0 + tw0 / 2}" y="${my + 2}" text-anchor="middle">free radical scavengers</text></g>`;

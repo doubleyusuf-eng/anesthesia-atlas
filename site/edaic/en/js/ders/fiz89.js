@@ -172,7 +172,7 @@
         : p.saat <= 2.7
           ? 'Linear phase (2–3 hours, 1 °C fall): radiation, convection and evaporation (highest in open abdominal surgery).'
           : 'Plateau phase: with GA alone, vasoconstriction reduces heat loss until it matches basal metabolic heat production; with combined GA + neuraxial block, vasoconstriction is ineffective, so the fall continues.';
-      return REF(`<b>${h} saat.</b> ${faz} [[K1 s. 436–437]]`);
+      return REF(`<b>${h} h.</b> ${faz} [[K1 s. 436–437]]`);
     },
   });
 

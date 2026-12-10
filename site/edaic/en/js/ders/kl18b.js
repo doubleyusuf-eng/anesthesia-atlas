@@ -160,9 +160,9 @@
           s += R(S, X(0), by, X(r.bekle[0]) - X(0), bh, { dolgu: 'crit-soft', renk: 'crit' });
           s += R(S, X(r.bekle[0]), by, X(r.bekle[1]) - X(r.bekle[0]), bh, { dolgu: 'warn-soft', renk: 'warn', kesik: true });
           s += R(S, X(r.bekle[1]), by, X(24) - X(r.bekle[1]), bh, { dolgu: 'ok-soft', renk: 'ok' });
-          s += S.t((X(0) + X(r.bekle[0])) / 2, m + 5, 'bekle', { a: 'middle', c: 'k b' });
+          s += S.t((X(0) + X(r.bekle[0])) / 2, m + 5, 'wait', { a: 'middle', c: 'k b' });
           s += S.t((X(r.bekle[1]) + X(24)) / 2, m + 5, 'block can be performed', { a: 'middle', c: 'k b' });
-          s += S.t((X(r.bekle[0]) + X(r.bekle[1])) / 2, by + bh + 16, `${r.bekle[0]}–${r.bekle[1]} sa`, { a: 'middle', c: 'k b', renk: 'warn' });
+          s += S.t((X(r.bekle[0]) + X(r.bekle[1])) / 2, by + bh + 16, `${r.bekle[0]}–${r.bekle[1]} h`, { a: 'middle', c: 'k b', renk: 'warn' });
           return;
         }
         const bas = r.on ? r.on[1] : 0;

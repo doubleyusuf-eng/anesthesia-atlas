@@ -482,7 +482,7 @@
     const cap = capOf(el);
     let sel = 'DI', kip = 'genis';
     const ANG = { DI: 0, DII: 60, DIII: 120, aVF: 90, aVL: -30, aVR: -150 };
-    const E = { SagK: [60, 70, 'RA'], SolK: [280, 70, 'SolK'], SolB: [230, 300, 'SolB'] };
+    const E = { SagK: [60, 70, 'RA'], SolK: [280, 70, 'LA'], SolB: [230, 300, 'LL'] };
     const PAIR = { DI: ['SagK', 'SolK'], DII: ['SagK', 'SolB'], DIII: ['SolK', 'SolB'] };
     const AVH = { aVR: ['SagK', 'SolK', 'SolB'], aVL: ['SolK', 'SagK', 'SolB'], aVF: ['SolB', 'SagK', 'SolK'] };
     const ELAD = { SagK: 'right arm', SolK: 'left arm', SolB: 'left leg' };
@@ -499,7 +499,7 @@
     const html = () => {
       const dar = kip === 'dar';
       return `<div class="f58-ctl f58-gruplar">
-        <div class="f58-bz"><span class="f58-lb">Limb</span>${seg('Limb leads', 'd', ['DI', 'DII', 'DIII'].map((x) => [x, x]), sel)}</div>
+        <div class="f58-bz"><span class="f58-lb">Limb</span>${seg('Limb leads', 'd', ['DI', 'DII', 'DIII'].map((x) => [x, x.slice(1)]), sel)}</div>
         <div class="f58-bz"><span class="f58-lb">Augmented</span>${seg('Augmented leads', 'd', ['aVR', 'aVL', 'aVF'].map((x) => [x, x]), sel)}</div>
         <div class="f58-bz"><span class="f58-lb">Chest</span>${seg('Chest leads', 'd', [1, 2, 3, 4, 5, 6].map((x) => ['V' + x, 'V' + x]), sel)}</div></div>
         <svg class="f58-svg" viewBox="0 0 360 ${dar ? 610 : 340}" role="img" aria-label="Three limb electrodes and six axes in the coronal plane; six chest electrodes in cross-section"><g data-o="sv"></g></svg>
@@ -516,7 +516,7 @@
         const a = ANG[k] * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a), on = sel === k;
         L += `<line class="${on ? 'f58-hx on' : 'f58-hx'}" x1="${(ci[0] - dx * 92).toFixed(1)}" y1="${(ci[1] - dy * 92).toFixed(1)}" x2="${(ci[0] + dx * 92).toFixed(1)}" y2="${(ci[1] + dy * 92).toFixed(1)}"/>`;
         const ex = ci[0] + dx * 98, ey = ci[1] + dy * 98, an = dx > 0.3 ? 'start' : dx < -0.3 ? 'end' : 'middle';
-        L += `<text x="${(ex + (an === 'start' ? 4 : an === 'end' ? -4 : 0)).toFixed(1)}" y="${(ey + (an === 'middle' ? 12 : 4)).toFixed(1)}" class="f58-tx f58-s ${on ? 'f58-ac f58-b' : 'f58-mu'}" text-anchor="${an}" data-d="${k}" style="cursor:pointer">${k} ${aci(ANG[k])}</text>`;
+        L += `<text x="${(ex + (an === 'start' ? 4 : an === 'end' ? -4 : 0)).toFixed(1)}" y="${(ey + (an === 'middle' ? 12 : 4)).toFixed(1)}" class="f58-tx f58-s ${on ? 'f58-ac f58-b' : 'f58-mu'}" text-anchor="${an}" data-d="${k}" style="cursor:pointer">${k.replace(/^D/, '')} ${aci(ANG[k])}</text>`;
       });
       L += `<circle cx="${ci[0]}" cy="${ci[1]}" r="22" class="f58-hrt"/>` + T(ci[0], ci[1] + 4, 'heart', 'f58-mu f58-s', 'middle');
       const mid = (a, b) => [(E[a][0] + E[b][0]) / 2, (E[a][1] + E[b][1]) / 2];
@@ -671,7 +671,7 @@
         const a = f * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a), on = (mod && st === 1 && n === 'DII');
         o += `<line class="f58-hx${on ? ' on' : ''}" x1="${(g.cx - dx * g.r).toFixed(1)}" y1="${(g.cy - dy * g.r).toFixed(1)}" x2="${(g.cx + dx * g.r).toFixed(1)}" y2="${(g.cy + dy * g.r).toFixed(1)}"/>`;
         const ex = g.cx + dx * (g.r + 6), ey = g.cy + dy * (g.r + 6), an = dx > 0.3 ? 'start' : dx < -0.3 ? 'end' : 'middle';
-        o += `<text x="${ex.toFixed(1)}" y="${(ey + (an === 'middle' ? 13 : 4)).toFixed(1)}" class="f58-tx f58-s f58-mu" text-anchor="${an}">${n} ${aci(f)}</text>`;
+        o += `<text x="${ex.toFixed(1)}" y="${(ey + (an === 'middle' ? 13 : 4)).toFixed(1)}" class="f58-tx f58-s f58-mu" text-anchor="${an}">${n.replace(/^D/, '')} ${aci(f)}</text>`;
       });
       if (mod && st === 1) [-30, 150].forEach((a) => { const p = kose(a, g.r - 4, g); o += `<line class="f58-lim" x1="${g.cx}" y1="${g.cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" style="stroke:var(--accent)"/>` + `<text x="${kose(a, g.r * 0.62, g)[0].toFixed(1)}" y="${(kose(a, g.r * 0.62, g)[1] - 5).toFixed(1)}" class="f58-ac f58-s f58-b" text-anchor="middle">${aci(a)}?</text>`; });
       if (mod && st === 2) o += `<line class="f58-lim" x1="${g.cx}" y1="${g.cy}" x2="${kose(150, g.r - 4, g)[0].toFixed(1)}" y2="${kose(150, g.r - 4, g)[1].toFixed(1)}" style="opacity:.35"/>`;
@@ -685,7 +685,7 @@
         const R = tt === null ? g.A / 2 : g.A * (1 + q.c) / 2, Sd = tt === null ? g.A / 2 : g.A * (1 - q.c) / 2;
         const frm = q.n === mn && !ar;
         o += `<g opacity="${ar ? 0.3 : 1}"><rect x="${x}" y="${y}" width="${g.bw}" height="${g.bh}" rx="8" class="f58-bx${frm ? ' on' : ''}"/>` +
-          T(x + 8, y + 16, `${q.n} ${aci(q.f)}`, 'f58-tx f58-s f58-b') + `<line class="f58-iz" x1="${x + 6}" x2="${x + g.bw - 6}" y1="${zy}" y2="${zy}"/>`;
+          T(x + 8, y + 16, `${q.n.replace(/^D/, '')} ${aci(q.f)}`, 'f58-tx f58-s f58-b') + `<line class="f58-iz" x1="${x + 6}" x2="${x + g.bw - 6}" y1="${zy}" y2="${zy}"/>`;
         if (!ar) {
           const x0 = x + g.bw - 76;
           o += `<path class="f58-tr ${iso ? 'f58-tra' : ''}" d="M${x0} ${zy}H${x0 + 12}L${x0 + 26} ${(zy - R).toFixed(1)}L${x0 + 40} ${(zy + Sd).toFixed(1)}L${x0 + 50} ${zy}H${x0 + 68}"/>`;

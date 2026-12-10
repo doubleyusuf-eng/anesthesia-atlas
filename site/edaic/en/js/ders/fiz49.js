@@ -143,7 +143,7 @@
           ${tx(245, 30, kl ? 'tap: closed' : 'tap: open', 'f49-ts', 'middle')}
           <rect class="f49-torba" x="290" y="56" width="48" height="70" rx="7"/><rect class="f49-torba-s" x="293" y="${acik() ? 96 : 104}" width="42" height="${acik() ? 27 : 19}" rx="4"/>
           <g class="f49-damla">${acik() ? '<circle cx="314" cy="66" r="3"/><circle cx="314" cy="80" r="3"/>' : ''}</g>
-          ${tx(314, 142, 'dren', 'f49-ts', 'middle')}${tx(314, 156, 'bag', 'f49-ts', 'middle')}
+          ${tx(314, 142, 'drain', 'f49-ts', 'middle')}${tx(314, 156, 'bag', 'f49-ts', 'middle')}
           ${tx(cx, cy + 54, 'lateral ventricle', 'f49-t f49-halo', 'middle')}`;
       } else if (yon === 'par') {
         h = `<path class="f49-kat-c" d="M212 74 L205 40 L205 24 Q205 12 218 12 L300 12"/>
@@ -909,7 +909,7 @@
     mini.querySelector('[data-p="cl"]').setAttribute('d', Array.from({ length: 51 }, (_, i) => { const p = 3 + i * 0.1; return (i ? 'L' : 'M') + MX(p).toFixed(1) + ' ' + MY(cbfC(p)).toFixed(1); }).join(' '));
     const cb = mini.querySelector('[data-p="cb"]'); cb.setAttribute('x', MX(4.5)); cb.setAttribute('width', MX(5) - MX(4.5));
     const c50 = mini.querySelector('[data-p="c50"]'); c50.setAttribute('y1', MY(50)); c50.setAttribute('y2', MY(50));
-    mini.querySelector('[data-p="ctk"]').innerHTML = [3, 4, 4.5, 5, 6, 7, 8].map((p) => tx(MX(p).toFixed(1), 120, fmt(p, p % 1 ? 1 : 0), 'f49-ts', 'middle')).join('') + tx(44, MY(50) + 4, '50', 'f49-ts', 'end') + tx(MX(4.75).toFixed(1), 30, 'hedef', 'f49-ts f49-c-ok', 'middle');
+    mini.querySelector('[data-p="ctk"]').innerHTML = [3, 4, 4.5, 5, 6, 7, 8].map((p) => tx(MX(p).toFixed(1), 120, fmt(p, p % 1 ? 1 : 0), 'f49-ts', 'middle')).join('') + tx(44, MY(50) + 4, '50', 'f49-ts', 'end') + tx(MX(4.75).toFixed(1), 30, 'target', 'f49-ts f49-c-ok', 'middle');
     const zonCiz = (s) => {
       const B = BOL()[s.k], z = el.querySelector(`[data-zb="${s.k}"]`);
       let a = s.min;

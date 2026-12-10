@@ -798,7 +798,7 @@
     let svg = null;
 
     // --- ortak parçalar ---
-    const kompleks = (ad = true) => `<rect class="f24-kutu" x="-46" y="-44" width="92" height="84" rx="11"/>${ad ? '<text class="f24-t" y="-27" text-anchor="middle">bleomisin</text>' : ''}${yer(0, 8, METAL('Fe', 15))}<circle class="f24-sel" cy="8" r="25"/>`;
+    const kompleks = (ad = true) => `<rect class="f24-kutu" x="-46" y="-44" width="92" height="84" rx="11"/>${ad ? '<text class="f24-t" y="-27" text-anchor="middle">bleomycin</text>' : ''}${yer(0, 8, METAL('Fe', 15))}<circle class="f24-sel" cy="8" r="25"/>`;
     const yildiz = (x, y, r = 9) => `<polygon class="f24-kiv" points="${Array.from({ length: 8 }, (_, k) => { const a = (Math.PI / 4) * k, rr = k % 2 ? r * 0.38 : r; return `${(x + rr * Math.cos(a)).toFixed(1)},${(y + rr * Math.sin(a)).toFixed(1)}`; }).join(' ')}"/>`;
     const dna = (x0, x1, yc, A, kirik, d0) => {
       const P = (x1 - x0) / 2.5, yol = (ters) => { const p = []; for (let x = x0; x <= x1 + 0.1; x += 3) p.push(`${x.toFixed(1)} ${(yc + (ters ? -1 : 1) * A * Math.sin((2 * Math.PI * (x - x0)) / P)).toFixed(1)}`); return 'M' + p.join(' L'); };
@@ -830,7 +830,7 @@
         + `<line class="f24-ince" x1="300" y1="168" x2="268" y2="168"/><text class="f24-t" x="98" y="138">most serious side effect</text>`
         + anim('f24-kay', '--dx:-24px;--o0:0;--d:550ms', tag(183, 153, 170, 'Pulmonary fibrosis', 'kirmizi')),
       // 2
-      yer(360, 166, anim('f24-kay', '--dx:-180px;--d:0ms', '<rect class="f24-kutu" x="-46" y="-44" width="92" height="84" rx="11"/><text class="f24-t" y="-27" text-anchor="middle">bleomisin</text>')
+      yer(360, 166, anim('f24-kay', '--dx:-180px;--d:0ms', '<rect class="f24-kutu" x="-46" y="-44" width="92" height="84" rx="11"/><text class="f24-t" y="-27" text-anchor="middle">bleomycin</text>')
         + anim('f24-kay', '--dx:110px;--o0:0;--d:0ms', yer(0, 8, METAL('Fe', 15)))
         + anim('f24-gir', '--d:520ms', '<circle class="f24-sel" cy="8" r="25"/>'))
         + anim('f24-gir', '--d:560ms', '<text class="f24-lb" x="360" y="236" text-anchor="middle">bleomycin–iron complex</text><text class="f24-t" x="424" y="150">chelation</text><path class="f24-ince" d="M422 154 Q 404 158 392 166"/>'),
@@ -872,7 +872,7 @@
         + '<text class="f24-t" x="180" y="346" text-anchor="middle">most serious side effect</text>'
         + anim('f24-kay', '--dy:16px;--o0:0;--d:550ms', tag(180, 354, 200, 'Pulmonary fibrosis', 'kirmizi')),
       // 2
-      yer(180, 210, anim('f24-kay', '--dy:-100px;--d:0ms', '<rect class="f24-kutu" x="-46" y="-44" width="92" height="84" rx="11"/><text class="f24-t" y="-27" text-anchor="middle">bleomisin</text>')
+      yer(180, 210, anim('f24-kay', '--dy:-100px;--d:0ms', '<rect class="f24-kutu" x="-46" y="-44" width="92" height="84" rx="11"/><text class="f24-t" y="-27" text-anchor="middle">bleomycin</text>')
         + anim('f24-kay', '--dy:130px;--o0:0;--d:0ms', yer(0, 8, METAL('Fe', 15)))
         + anim('f24-gir', '--d:520ms', '<circle class="f24-sel" cy="8" r="25"/>'))
         + anim('f24-gir', '--d:560ms', '<text class="f24-lb" x="180" y="290" text-anchor="middle">bleomycin–iron complex</text><text class="f24-t" x="240" y="168">chelation</text><path class="f24-ince" d="M238 172 Q 226 178 214 190"/>'),

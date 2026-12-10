@@ -362,7 +362,7 @@
     // seri / paralel simgeleri
     const iy = H - 40;
     const sx = P.ibX, px2 = P.spCx;
-    mk('path', { d: `M${sx - 28} ${iy}H${sx - 4}M${sx + 4} ${iy}H${sx + 28}`, class: 'f55-ico' }, svg); txt(svg, sx, iy + 20, 'seri', 'f55-t', 'middle');
+    mk('path', { d: `M${sx - 28} ${iy}H${sx - 4}M${sx + 4} ${iy}H${sx + 28}`, class: 'f55-ico' }, svg); txt(svg, sx, iy + 20, 'series', 'f55-t', 'middle');
     mk('path', { d: `M${px2 - 24} ${iy - 6}H${px2 + 24}M${px2 - 24} ${iy + 6}H${px2 + 24}`, class: 'f55-ico' }, svg); txt(svg, px2, iy + 20, 'parallel', 'f55-t', 'middle');
     function draw() {
       const s = S.s, iso = S.mod === 'iso', sh = iso ? 0 : P.shift * s, mE = P.mx1 + sh, T = s;

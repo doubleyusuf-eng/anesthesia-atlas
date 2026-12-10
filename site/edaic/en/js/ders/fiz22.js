@@ -82,7 +82,7 @@
       5: { ad: '5 · Pneumotaxic', A: 8, T: 2.2, a: 0.42, k: 0, bolge: 'pno', efe: 'dia', c: '<b>Pneumotaxic centre.</b> Modifies DRG impulses to decrease the depth of inspiration and fine-tune the respiratory pattern; it can also increase the respiratory rate. [[K1 s. 93]]' },
     };
     const BOLGE_ADIM = { drg: 2, vrg: 3, apn: 4, pno: 5 };
-    const SENS = [['merkezi', 'chemoreceptors'], ['periferik', 'chemoreceptors'], ['pulmonary stretch', 'receptors'], ['J-receptors'], ['irritant', 'receptors'], ['joint', 'proprioceptors']];
+    const SENS = [['central', 'chemoreceptors'], ['peripheral', 'chemoreceptors'], ['pulmonary stretch', 'receptors'], ['J-receptors'], ['irritant', 'receptors'], ['joint', 'proprioceptors']];
     const st = { s: 1 };
     el.innerHTML = `<div class="f22-ust">${segHtml('Step', 'adim', Object.keys(ADIM).map((k) => [k, ADIM[k].ad]), st.s)}</div><div class="f22-svgk"></div>`;
     const kap = el.querySelector('.f22-svgk');
@@ -163,7 +163,7 @@
         <line class="f22-dv-ok" x1="${g.ok1[0]}" y1="${g.ok1[1]}" x2="${g.ok1[2]}" y2="${g.ok1[3]}" marker-end="url(#f22-dv-m)"/>
         <line class="f22-dv-ok" x1="${g.ok2[0]}" y1="${g.ok2[1]}" x2="${g.ok2[2]}" y2="${g.ok2[3]}" marker-end="url(#f22-dv-m)"/>
         <g class="f22-dv-vag"><path d="${g.vagus}" marker-end="url(#f22-dv-b)"/>${T(g.vagusL[0], g.vagusL[1], 'vagus', 'f22-t f22-vagt', MID)}</g>
-        <g class="f22-dv-rit"><line x1="${g.ritim[0]}" y1="${g.ritim[1]}" x2="${g.ritim[2]}" y2="${g.ritim[3]}"/>${T(g.ritimL[0], g.ritimL[1], 'ritim', 'f22-t f22-ritt', g.ritimL[2])}</g>
+        <g class="f22-dv-rit"><line x1="${g.ritim[0]}" y1="${g.ritim[1]}" x2="${g.ritim[2]}" y2="${g.ritim[3]}"/>${T(g.ritimL[0], g.ritimL[1], 'rhythm', 'f22-t f22-ritt', g.ritimL[2])}</g>
         <g class="f22-dv-cipg"><rect class="f22-dv-cipr" x="${g.cip[0]}" y="${g.cip[1]}" width="${g.cip[2]}" height="${g.cip[3]}" rx="8"/><text class="f22-dv-cipt"></text></g>
         ${R(px, py, pw, ph, 10, 'f22-dv-pan')}
         ${T(g.pl[0][0], g.pl[0][1], 'Tidal volume', 'f22-t')}${T(g.pl[1][0], g.pl[1][1], 'time →', 'f22-t')}

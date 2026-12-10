@@ -398,7 +398,7 @@
           R.vc.setAttribute('r', r); R.kh.setAttribute('r', r + 4);
           R.kh.style.strokeWidth = 1.5 + 5 * s; R.kh.style.opacity = 0.25 + 0.75 * s;
           R.kp.setAttribute('width', 110 * (r * r) / (70 * 70));
-          R.ms.textContent = s > 0.5 ? '≈ 17 mmHg (azami)' : '7 mmHg';
+          R.ms.textContent = s > 0.5 ? '≈ 17 mmHg (maximal)' : '7 mmHg';
           R.kl.textContent = s > 0.5 ? 'smooth muscle contracts' : 'thin wall, low tone';
           // daralan kesitten taşan parçacıklar kalbe doğru akar
           const sigan = (r - 6) / 70, akis = faz === 1 && s < 0.98;

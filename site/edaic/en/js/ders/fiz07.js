@@ -564,7 +564,7 @@
       pll.textContent = ptx ? 'air in the pleural space' : '';
       // okumalar
       const akT = Math.abs(PA) < 0.05 ? 'yok' : PA < 0 ? 'inwards ↓' : 'outwards ↑';
-      oku.innerHTML = [['PA', 'alveol', sg(PA)], ['Ppl', 'intrapleural', sg(Ppl)], ['Pel', 'inward recoil', sg(pe)], ['ΔV', 'above FRC, mL', sg(V, 0)], ['Flow', '', akT], ['PB', 'atmosphere', '0']]
+      oku.innerHTML = [['PA', 'alveolar', sg(PA)], ['Ppl', 'intrapleural', sg(Ppl)], ['Pel', 'inward recoil', sg(pe)], ['ΔV', 'above FRC, mL', sg(V, 0)], ['Flow', '', akT], ['PB', 'atmosphere', '0']]
         .map(([k, a, v]) => `<span><i>${k}</i><b>${v}</b><em>${a}</em></span>`).join('');
       // grafik
       $('.m-ppl').setAttribute('points', H.map((h, i) => xg(i).toFixed(1) + ',' + Yp(clamp(h.p, -10, 6)).toFixed(1)).join(' '));

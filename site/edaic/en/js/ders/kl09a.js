@@ -212,7 +212,7 @@
       if (e && k > 0.05) a += yol(S, `M${S.f(e[0] - 5 * k)} ${S.f(e[1])}C${S.f(e[0] - 5 * k)} ${S.f(e[1] - 6 * k)} ${S.f(e[0] + 6 * k)} ${S.f(e[1] - 5 * k)} ${S.f(e[0] + 5 * k)} ${S.f(e[1] + 1)}C${S.f(e[0] + 4 * k)} ${S.f(e[1] + 6 * k)} ${S.f(e[0] - 4 * k)} ${S.f(e[1] + 5 * k)} ${S.f(e[0] - 5 * k)} ${S.f(e[1])}Z`, { dolgu: 'ink', renk: 'paper', w: 1 });
       a += S.t(200, 296, 'Aortic arch', { a: 'middle', c: 'k b' }) + S.t(kar ? 108 : 80, kar ? 104 : 180, kar ? 'ICA' : 'Vertebral', { a: kar ? 'middle' : 'end', c: 'k b', renk: 'crit' })
         + S.t(200, 132, 'Basilar', { a: 'middle', c: 'k m' }) + S.t(108, 16, 'Anterior circulation', { a: 'middle', c: 'k m' }) + S.t(200, 24, 'Posterior', { a: 'middle', c: 'k m' })
-        + S.t(kar ? 108 : 80, kar ? 170 : 208, 'plak', { a: 'end', c: 'k b', renk: 'warn' });
+        + S.t(kar ? 108 : 80, kar ? 170 : 208, 'plaque', { a: 'end', c: 'k b', renk: 'warn' });
       if (kar) a += S.t(74, 128, 'ECA', { a: 'end', c: 'k m' });
       // panel
       const W = S.dar ? 396 : 224;

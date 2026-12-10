@@ -717,12 +717,12 @@
       if (var_) o.push(Ci(xP, yA, 6, 'fek22-nok', `style="fill:var(${cA === 'v' ? '--c-clin' : '--accent'})"`));
       kap.innerHTML = `<svg class="fek22-svg fek22-yn-svg${dar ? ' dar' : ''}" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="${co2 ? 'Arterial PCO₂ and minute ventilation: curves with and without the agent, showing the slope and apnoeic threshold' : 'Arterial PO₂ and minute ventilation: hypoxic response curves with and without the agent'}">${o.join('')}</svg>`;
       // gösterge
-      const ajL = var_ ? `<span class="${cA === 'v' ? 'clin' : 'acc'}"><i></i><b>${AD[aj].toLowerCase()} · ${dozAd(d)} doz</b></span>` : '';
+      const ajL = var_ ? `<span class="${cA === 'v' ? 'clin' : 'acc'}"><i></i><b>${AD[aj].toLowerCase()} · ${dozAd(d)} dose</b></span>` : '';
       leg.innerHTML = `<span class="ink"><i></i><b>normal</b></span>${ajL}${co2 ? '<span class="mut"><i class="kes"></i><b>above 10 kPa: animal studies</b></span>' : ''}`;
       // kontroller
       kD.classList.toggle('kapali', !var_); rD.disabled = !var_;
       oD.textContent = var_ ? `${st.doz} · ${dozAd(d)}` : '—';
-      rD.setAttribute('aria-valuetext', `${st.doz}, ${dozAd(d)} doz`);
+      rD.setAttribute('aria-valuetext', `${st.doz}, ${dozAd(d)} dose`);
       el.querySelectorAll('.fek22-doz span').forEach((s, i) => s.classList.toggle('on', var_ && dozAd(d) === ['trace', 'medium', 'high'][i]));
       lP.firstChild.nodeValue = co2 ? 'Operating point · PaCO₂ ' : 'Operating point · PaO₂ ';
       oP.textContent = fmt(P) + ' kPa';

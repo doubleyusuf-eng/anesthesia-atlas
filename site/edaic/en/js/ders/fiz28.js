@@ -692,7 +692,7 @@
         const afk = q('.f28-hz-afk'); const wK = wD * 0.1;
         afk.setAttribute('x', f1(xe - Math.max(wK, 6))); afk.setAttribute('width', f1(Math.max(wK, 6))); afk.style.display = st.af ? '' : 'none';
         const sk = q('.f28-hz-sk');
-        const skT = `siklus ${vir(g.T, 2)} s`;
+        const skT = `cycle ${vir(g.T, 2)} s`;
         if (xe + 112 < G.x1) { sk.setAttribute('x', f1(xe + 8)); sk.setAttribute('text-anchor', 'start'); sk.setAttribute('y', (G.bar[0] + G.bar[1]) / 2 + 5); }
         else { sk.setAttribute('x', G.x1); sk.setAttribute('text-anchor', 'end'); sk.setAttribute('y', G.bar[0] - 8); }
         sk.textContent = skT;
@@ -869,7 +869,7 @@
       const L = LEZ[st.lz];
       el.querySelectorAll('[data-l]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === st.lz)));
       const b = q('.f28-hd-olc .bnd'); b.style.left = hrX(L.hr[0]) + '%'; b.style.width = hrX(L.hr[1]) - hrX(L.hr[0]) + '%';
-      q('[data-o="hr"]').innerHTML = `<b>hedef ${L.hr[0]}–${L.hr[1]}/dk.</b> ${L.hrN}`;
+      q('[data-o="hr"]').innerHTML = `<b>target ${L.hr[0]}–${L.hr[1]}/min</b> ${L.hrN}`;
       q('[data-o="ritim"]').innerHTML = L.ritim ? `<span class="f28-roz">${L.ritim}</span>` : '<span class="f28-roz soluk">— no specific target in the book</span>';
       el.querySelectorAll('.f28-hd-svr span').forEach((s) => s.classList.toggle('on', s.dataset.v === L.svr));
       q('[data-o="svr"]').textContent = L.svrN;

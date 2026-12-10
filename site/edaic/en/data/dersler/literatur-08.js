@@ -31,7 +31,7 @@ VERI.sorular = VERI.sorular || {};
     ['kaynak','Scope'], ['risk','Risk'], ['koruma','Prophylaxis'], ['bakim','Care bundle'],
     ['eeg','EEG'], ['tedavi','Treatment'], ['p1','Part I'], ['p2','Part II'], ['ozet','Summary']
   ];
-  const kart = (no, baslik, guc, kanit, metin) => `<article class="lt08-oneri" id="lt08-oneri-${no.replace('.', '-')}"><h3>Recommendation ${no} · ${baslik}</h3><p><strong>${guc} recommendation · ${kanit}-quality evidence.</strong> ${metin}</p></article>`;
+  const kart = (no, baslik, guc, kanit, metin) => `<article class="lt08-oneri" id="lt08-oneri-${no.replace('.', '-')}"><h3>Recommendation ${no} · ${baslik}</h3><p><strong>${guc} recommendation · ${kanit === 'orta' ? 'moderate' : kanit}-quality evidence.</strong> ${metin}</p></article>`;
   const sekil = (id, ad) => `<div class="viz"><div class="viz-head"><h3>${ad}</h3></div><div data-viz="lt08_${id}"></div><p class="viz-cap"></p></div>`;
 
   SAYFALAR['dersler/literatur/08'] = {

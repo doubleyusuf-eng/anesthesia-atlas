@@ -680,7 +680,7 @@
       L = dar ? { W: 360, H: 470, ox: 70, oy: 6, k: 0.7, gx0: 14, gx1: 346, gy: 262 } : { W: 760, H: 345, ox: 20, oy: 8, k: 1, gx0: 380, gx1: 730, gy: 30 };
       let s = `<g class="f29-k">${kalp(m)}</g>`;
       const lab = (x, y, t, a = 'start', st = '') => { const [qx, qy] = P(x, y); return T(qx, qy, t, 'f29-s f29-hale', a, st); };
-      s += lab(100, 100, 'left atrium', 'middle') + lab(165, 236, 'left ventricle', 'middle') + lab(286, 40, 'aort') + lab(244, 126, 'aortic valve') + lab(98, 322, 'coronary artery', 'middle');
+      s += lab(100, 100, 'left atrium', 'middle') + lab(165, 236, 'left ventricle', 'middle') + lab(286, 40, 'aorta') + lab(244, 126, 'aortic valve') + lab(98, 322, 'coronary artery', 'middle');
       const [wx, wy] = P(240, 250), [wx2, wy2] = P(290, 262);
       s += Ln(wx, wy, wx2, wy2, `stroke:${MUTED}`) + T(wx2 + 3, wy2 + 4, 'wall', 'f29-s') + T(wx2 + 3, wy2 + 20, `× ${fmt(m.duvar, 1)}`, 'f29-n');
       // göstergeler
@@ -777,7 +777,7 @@
       <path d="M150,80 L148,240" style="fill:none;stroke:var(--line);stroke-width:7;stroke-linecap:round"/>
       <path d="M158,168 C158,120 128,116 136,150 L138,256" style="fill:none;stroke:var(--crit);stroke-width:5;opacity:.55"/>
       <ellipse cx="162" cy="178" rx="22" ry="17" style="fill:var(--crit-soft);stroke:var(--crit);stroke-width:1.5"/>
-      ${T(120, 108, 'lung', 'f29-ax', 'middle')}${T(112, 262, 'aort', 'f29-ax', 'end')}`;
+      ${T(120, 108, 'lung', 'f29-ax', 'middle')}${T(112, 262, 'aorta', 'f29-ax', 'end')}`;
     el.innerHTML = `<div class="f29-yw">${agac}<div class="f29-govde">${svgAc(300, 400, govde + Object.entries(LY).map(([kk, v]) => `<g class="f29-ly" data-ly="${kk}">${v}</g>`).join(''), 'Body diagram: catheters and probes')}</div></div>`;
     const sec = (kk) => {
       basSec(el, 'y', kk);

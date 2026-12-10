@@ -540,12 +540,12 @@
     gorunumler: [{
       ad: 'Kalp ameliyathanesi düzeni', resim: 'img/klinik/29-pompa-aspirator.webp', en: 1024, boy: 683,
       noktalar: [
-        { x: 655, y: 158, ad: '1. Şırınga pompası (protamin)', metin: 'Anestezist protamin infüzyonunun başladığını açıkça duyurur. [[K7 s. 2557]]' },
-        { x: 485, y: 292, ad: '2. Pompa aspiratörü hattı', metin: 'Protamin başlayınca cerrah ve perfüzyonist bu aspiratörle kan çekmemelidir; duyuru bu hatayı önler. [[K7 s. 2557]]' },
-        { x: 350, y: 175, ad: '3. Venöz rezervuar', metin: 'Ekstrakorporeal perfüzyon devresinin parçasıdır; perfüzyon durdurulduktan sonra heparinsiz yeniden başlatılmamalıdır. [[K7 s. 2557]]' },
-        { x: 245, y: 410, ad: '4. Roller pompalar', metin: 'Perfüzyon sonlandıktan sonra ek heparin olmadan pompa yeniden çalıştırılmamalıdır. [[K7 s. 2557]]' },
-        { x: 350, y: 310, ad: '5. Oksijenatör', metin: 'Ekstrakorporeal devrenin parçasıdır; ayrıntısı kitapta bu bölümde anlatılmaz. [[K7 s. 2557]]' },
-        { x: 520, y: 480, ad: '6. Arter hattı', metin: 'Ekstrakorporeal perfüzyon hattıdır; protamin başladıktan sonra ek heparin olmadan perfüzyona dönülmez. [[K7 s. 2557]]' }
+        { x: 871, y: 153, ad: '1. Şırınga pompası (protamin)', metin: 'Anestezist protamin infüzyonunun başladığını açıkça duyurur. [[K7 s. 2557]]' },
+        { x: 506, y: 43, ad: '2. Pompa aspiratörü hattı', metin: 'Protamin başlayınca cerrah ve perfüzyonist bu aspiratörle kan çekmemelidir; duyuru bu hatayı önler. [[K7 s. 2557]]' },
+        { x: 411, y: 193, ad: '3. Venöz rezervuar', metin: 'Ekstrakorporeal perfüzyon devresinin parçasıdır; perfüzyon durdurulduktan sonra heparinsiz yeniden başlatılmamalıdır. [[K7 s. 2557]]' },
+        { x: 240, y: 430, ad: '4. Roller pompalar', metin: 'Perfüzyon sonlandıktan sonra ek heparin olmadan pompa yeniden çalıştırılmamalıdır. [[K7 s. 2557]]' },
+        { x: 414, y: 335, ad: '5. Oksijenatör', metin: 'Ekstrakorporeal devrenin parçasıdır; ayrıntısı kitapta bu bölümde anlatılmaz. [[K7 s. 2557]]' },
+        { x: 532, y: 484, ad: '6. Arter hattı', metin: 'Ekstrakorporeal perfüzyon hattıdır; protamin başladıktan sonra ek heparin olmadan perfüzyona dönülmez. [[K7 s. 2557]]' }
       ]
     }]
   });

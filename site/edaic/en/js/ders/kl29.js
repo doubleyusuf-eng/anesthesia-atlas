@@ -540,12 +540,12 @@
     gorunumler: [{
       ad: 'Cardiac operating theatre layout', resim: '../img/klinik/29-pompa-aspirator.webp', en: 1024, boy: 683,
       noktalar: [
-        { x: 655, y: 158, ad: '1. Syringe pump (protamine)', metin: 'The anaesthetist clearly announces that the protamine infusion has started. [[K7 s. 2557]]' },
-        { x: 485, y: 292, ad: '2. Pump sucker line', metin: 'Once protamine has started, the surgeon and the perfusionist must not aspirate blood with this sucker; the announcement prevents this error. [[K7 s. 2557]]' },
-        { x: 350, y: 175, ad: '3. Venous reservoir', metin: 'It is part of the extracorporeal perfusion circuit; after perfusion is stopped it must not be restarted without heparin. [[K7 s. 2557]]' },
-        { x: 245, y: 410, ad: '4. Roller pumps', metin: 'After perfusion has ended, the pump must not be restarted without additional heparin. [[K7 s. 2557]]' },
-        { x: 350, y: 310, ad: '5. Oxygenator', metin: 'It is part of the extracorporeal circuit; its details are not described in this chapter of the book. [[K7 s. 2557]]' },
-        { x: 520, y: 480, ad: '6. Arterial line', metin: 'It is the extracorporeal perfusion line; after protamine has started, perfusion is not resumed without additional heparin. [[K7 s. 2557]]' }
+        { x: 871, y: 153, ad: '1. Syringe pump (protamine)', metin: 'The anaesthetist clearly announces that the protamine infusion has started. [[K7 s. 2557]]' },
+        { x: 506, y: 43, ad: '2. Pump sucker line', metin: 'Once protamine has started, the surgeon and the perfusionist must not aspirate blood with this sucker; the announcement prevents this error. [[K7 s. 2557]]' },
+        { x: 411, y: 193, ad: '3. Venous reservoir', metin: 'It is part of the extracorporeal perfusion circuit; after perfusion is stopped it must not be restarted without heparin. [[K7 s. 2557]]' },
+        { x: 240, y: 430, ad: '4. Roller pumps', metin: 'After perfusion has ended, the pump must not be restarted without additional heparin. [[K7 s. 2557]]' },
+        { x: 414, y: 335, ad: '5. Oxygenator', metin: 'It is part of the extracorporeal circuit; its details are not described in this chapter of the book. [[K7 s. 2557]]' },
+        { x: 532, y: 484, ad: '6. Arterial line', metin: 'It is the extracorporeal perfusion line; after protamine has started, perfusion is not resumed without additional heparin. [[K7 s. 2557]]' }
       ]
     }]
   });

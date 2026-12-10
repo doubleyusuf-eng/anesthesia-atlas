@@ -278,8 +278,8 @@
         + (q < 2.95 ? 'Below FRC the rise comes from narrowing of the extra-alveolar vessels. [[K1 s. 99]]'
           : q <= 3.05 ? 'Lowest point of the curve: FRC. [[K1 s. 99]]' : 'Above FRC the rise comes from stretching of the alveolar capillaries. [[K1 s. 99]]');
     };
-    const durum1 = (v) => (v < 2.6 ? ['wide,', 'low resistance'] : v <= 3.6 ? ['orta'] : ['stretched, flattened:', 'high resistance']);
-    const durum2 = (v) => (v < 2.6 ? ['narrow:', 'high resistance'] : v <= 3.6 ? ['orta'] : ['held open by radial traction:', 'low resistance']);
+    const durum1 = (v) => (v < 2.6 ? ['wide,', 'low resistance'] : v <= 3.6 ? ['intermediate'] : ['stretched, flattened:', 'high resistance']);
+    const durum2 = (v) => (v < 2.6 ? ['narrow:', 'high resistance'] : v <= 3.6 ? ['intermediate'] : ['held open by radial traction:', 'low resistance']);
     const LW = {
       W: 720, H: 320, dar: false,
       b1: { x: 16, y: 10, w: 284, h: 146, t: [[28, 33, 'Alveolar vessel (capillary)']], cx: 158, cy: 92, sc: 1, st: [158, 150, 'middle'], tek: true },
@@ -288,8 +288,8 @@
     };
     const LN = {
       W: 360, H: 566, dar: true,
-      b1: { x: 6, y: 8, w: 172, h: 200, t: [[14, 27, 'Alveolar vessel'], [14, 43, '(kapiller)']], cx: 92, cy: 106, sc: 0.6, st: [92, 172, 'middle'] },
-      b2: { x: 182, y: 8, w: 172, h: 200, t: [[190, 27, 'Extra-alveolar'], [190, 43, 'damar']], cx: 268, cy: 116, R: 50, st: [268, 184, 'middle'] },
+      b1: { x: 6, y: 8, w: 172, h: 200, t: [[14, 27, 'Alveolar vessel'], [14, 43, '(capillary)']], cx: 92, cy: 106, sc: 0.6, st: [92, 172, 'middle'] },
+      b2: { x: 182, y: 8, w: 172, h: 200, t: [[190, 27, 'Extra-alveolar'], [190, 43, 'vessel']], cx: 268, cy: 116, R: 50, st: [268, 184, 'middle'] },
       g: { x0: 50, x1: 346, y0: 264, y1: 516, tY: 252, tkY: 534, r2Y: 552, ly: 232 },
     };
     const capY = capYazici(el, CAP.frk);

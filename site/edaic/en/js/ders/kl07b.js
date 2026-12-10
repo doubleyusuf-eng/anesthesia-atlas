@@ -567,7 +567,7 @@
       const son = Math.min(1, (t % 8) / 6), pts = [];
       for (let u = 0; u <= son; u += 0.01) pts.push([GX(u), GY(u < 0.35 ? 0 : dus * sm((u - 0.35) / 0.3))]);
       if (pts.length > 1) s += S.cizgi(pts, { renk: dus >= 10 ? 'crit' : 'ok', w: 2.6 });
-      s += S.cizgi([ [GX(0.35), gy], [GX(0.35), gy + gh] ], { renk: 'ink', w: 1.4 }) + S.t(GX(0.35) + 4, gy + gh - 6, 'klemp', { c: 'k b' });
+      s += S.cizgi([ [GX(0.35), gy], [GX(0.35), gy + gh] ], { renk: 'ink', w: 1.4 }) + S.t(GX(0.35) + 4, gy + gh - 6, 'clamp', { c: 'k b' });
       s += hap(S, px, gy + gh + 14, pw, dus >= 10 ? `−${Math.round(dus)}%: consider a shunt` : `−${Math.round(dus)}%: below the threshold`, true, dus >= 10 ? 'crit' : 'ok');
     } else if (yon === 'e') {
       s += S.t(px, py, 'EEG: before and after clamping', { c: 'k b' });
@@ -579,7 +579,7 @@
         return o + S.cizgi(once, { renk: 'clin', w: 1.5 }) + S.cizgi(sonra, { renk: ipsi && c < 0.4 ? 'crit' : 'clin', w: 1.5 });
       };
       s += iz(py + 50, 'Left hemisphere', false) + iz(py + 124, 'Right hemisphere (clamped side)', true);
-      s += S.cizgi([ [kx, py + 24], [kx, py + 152] ], { renk: 'ink', w: 1.6 }) + S.t(kx + 4, py + 166, 'klemp', { c: 'k b' });
+      s += S.cizgi([ [kx, py + 24], [kx, py + 152] ], { renk: 'ink', w: 1.6 }) + S.t(kx + 4, py + 166, 'clamp', { c: 'k b' });
       s += hap(S, px, py + 180, pw, c < 0.4 ? 'Marked slowing: consider a shunt' : 'No marked change', true, c < 0.4 ? 'crit' : 'ok');
     } else if (yon === 'u') {
       s += S.t(px, py, 'Awake patient: regional anaesthesia', { c: 'k b' });

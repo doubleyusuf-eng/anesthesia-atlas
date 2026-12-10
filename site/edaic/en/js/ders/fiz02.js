@@ -553,7 +553,7 @@
     const TIP = {
       plazma: { ad: 'Plasma cell', d: { cek: ['v', 'single'], ger: ['b', 'prominent'], der: v, mito: v, lizo: v },
         cap: '<b>Plasma cell: antibody production.</b> Because it makes large amounts of protein (antibody), the rough ER, the site of protein synthesis, is especially prominent. Nucleoli are also more abundant in cells that synthesise a lot of protein. [[K1 s. 7–8]]' },
-      adrenal: { ad: 'Adrenal cortical cell', d: { cek: ['v', 'single'], ger: v, der: ['b', 'bol'], mito: v, lizo: v },
+      adrenal: { ad: 'Adrenal cortical cell', d: { cek: ['v', 'single'], ger: v, der: ['b', 'abundant'], mito: v, lizo: v },
         cap: '<b>Adrenal cortical cell: steroid production.</b> In cells that synthesise steroid hormones, the smooth ER, the site of steroid and lipid synthesis, is abundant. [[K1 s. 8]]' },
       kas: { ad: 'Red skeletal muscle fibre', d: { cek: ['b', 'multinucleate'], ger: v, der: ['v', 'sarcoplasmic reticulum'], mito: ['b', 'large and numerous'], lizo: v },
         cap: '<b>Red skeletal muscle fibre.</b> It is multinucleate. Because its metabolic activity is high, its mitochondria are both large and numerous. Smooth ER here is the sarcoplasmic reticulum: the intracellular store that releases Ca²⁺ when the membrane is depolarised. [[K1 s. 7–8]]' },

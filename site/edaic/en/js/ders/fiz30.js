@@ -504,7 +504,7 @@
       s2 += ok(L.solsag, 'f30-ok-crt', 6);
       s2 += ok(L.ciftOk, 'f30-ok-mut', 7) + ok([L.ciftOk[1], L.ciftOk[0]], 'f30-ok-mut', 7);
       if (dar) s2 += T(L.birlikte[0] - 50, L.birlikte[1], 'f30-sm', 'often coexist', 'start');
-      else s2 += T(L.birlikte[0], L.birlikte[1], 'f30-sm', 'often', 'middle') + T(L.birlikte[0], L.birlikte[1] + 30, 'f30-sm', 'birlikte', 'middle');
+      else s2 += T(L.birlikte[0], L.birlikte[1], 'f30-sm', 'often', 'middle') + T(L.birlikte[0], L.birlikte[1] + 30, 'f30-sm', 'coexist', 'middle');
       el.innerHTML = svgAc(L.W, L.H, 'f30-agac', 'Heart failure classification tree; tap a box for details', s2);
       sec_(sec);
     };

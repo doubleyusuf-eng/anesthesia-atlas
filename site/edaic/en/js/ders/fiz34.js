@@ -432,7 +432,7 @@
       g += T(L.vx1, vy1 + 16, 'flow →', 'f34-ts', 'end');
       // göstergeler
       const v = visk(), ref = REFV[sek], ok = v > ref + 0.02 ? '↑' : v < ref - 0.02 ? '↓' : '–';
-      const ad = sek === 'cap' ? 'apparent viscosity' : 'viskozite';
+      const ad = sek === 'cap' ? 'apparent viscosity' : 'viscosity';
       const d = cap(), dExp = sek === 'cap' ? clamp(Math.log10(Math.pow(1000 / d, 4)) / Math.log10(Math.pow(20, 4)), 0, 1) * 0.9 + 0.08 : v;
       const dReal = sek === 'cap' ? dExp * (d < 300 ? 1 - 0.35 * (300 - d) / 250 : 1) : v;
       if (!dar) {
