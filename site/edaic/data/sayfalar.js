@@ -12,32 +12,78 @@ window.SAYFALAR = {};
 SAYFALAR['giris'] = {
   baslik: 'EDAIC’e Hazırlık Atlası',
   html: `
-<section class="wrap hero">
-  <div>
+<section class="wrap ev-hero">
+  <div class="ev-hero-txt">
     <p class="eyebrow" lang="en">European Diploma in Anaesthesiology and Intensive Care</p>
     <h1>EDAIC’e Hazırlık Atlası</h1>
-    <p class="lede">EDAIC, uzman anesteziyoloğun bilmesi gereken temel bilimleri ve klinik konuları kapsayan, çok dilli, iki aşamalı bir eğitim sonu sınavıdır. Part I yazılı, Part II sözlüdür. [[S6 s. 3]] Bu atlas iki sınavı tanıtır, ESAIC'in resmi hazırlık rehberine göre nasıl çalışılacağını anlatır ve sınav konularını animasyonlu derslerle işler.</p>
-    <ul class="facts">
-      <li><b>Part I</b> · 2 × 60 MTF</li>
-      <li><b>Part II</b> · 4 sözlü (SOE)</li>
-      <li><b>TR</b> · Türkçe sınav dili</li>
-      <li><b>Türkiye</b> · resmi tanınma</li>
+    <p class="lede">Sınavın konuları kısa, şekilli ve animasyonlu derslerle. Her ders bir kaynak kitabın bölümünü sırasıyla işler, her bilgiyi sayfa numarasıyla kaynağına bağlar ve Part I ile Part II tarzı sorularla biter.</p>
+    <div class="ev-sayilar">
+      <div><b data-sayi="toplam">365</b><span>ders</span></div>
+      <div><b>9</b><span>modül</span></div>
+      <div><b>MTF</b><span>her derste soru</span></div>
+      <div><b>SOE</b><span>sözlü hazırlık</span></div>
+    </div>
+    <div class="ev-cta">
+      <a class="btn" href="#/dersler">Derslere başla <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#/sinav/genel">Sınavı tanı</a>
+    </div>
+  </div>
+  <div class="ev-kolaj" aria-label="Derslerden şekiller">
+    <a class="k1" href="#/dersler/klinik"><img src="img/klinik/02c-laringoskopi.webp" alt="Laringoskopi sırasında baş, boyun ve hava yolunun kesiti" fetchpriority="high"><span>Klinik anesteziyoloji</span></a>
+    <a class="k2" href="#/dersler/anatomi"><img src="img/anatomi/01c-glottis.webp" alt="Yukarıdan görülen glottis ve ses telleri"><span>Anatomi</span></a>
+    <a class="k3" href="#/dersler/farmakoloji"><img src="img/farmakoloji/09a-beyin.webp" alt="Beynin orta hat kesiti"><span>Farmakoloji</span></a>
+    <a class="k4" href="#/dersler/resus"><img src="img/resus/02a-basi.webp" alt="Mankende göğüs basısı"><span>Resüsitasyon</span></a>
+    <a class="k5" href="#/dersler/fizik"><img src="img/fizik/06a-regulator.webp" alt="Basınç regülatörünün kesiti"><span>Fizik</span></a>
+  </div>
+</section>
+
+<section class="wrap blk" id="moduller">
+  <div class="ev-bas"><h2>Ders modülleri</h2><a class="ev-tum" href="#/dersler">Tüm içindekiler →</a></div>
+  <p class="intro">Modüller sınavda sorulduğu yere göre iki grupta. Kartın altındaki etiket konunun hangi kâğıtta ve hangi sözlü sınavda geçtiğini gösterir. [[S6 s. 4–9]]</p>
+
+  <h3 class="ev-grup basic"><span>Paper A</span>Temel bilimler</h3>
+  <div class="ev-moduller">
+    <a class="ev-mod basic" href="#/dersler/fizyoloji"><span class="ev-gorsel"><img src="img/anatomi/01d-brons.webp" alt="Akciğerler, bronş ağacı ve damarlar" loading="lazy"></span><span class="ev-sayi"><b data-sayi="FIZ_HAZIR">97</b> ders</span><h3>Fizyoloji</h3><p>Solunum, kalp-damar, sinir sistemi, böbrek, karaciğer, endokrin; gebelik, çocukluk, yaşlanma; koagülasyon, asit–baz.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 1</span></span></a>
+    <a class="ev-mod basic" href="#/dersler/farmakoloji"><span class="ev-gorsel"><img src="img/farmakoloji/10a-ilk-gecis.webp" alt="Karaciğer, mide ve barsaklar: ilk geçiş etkisi" loading="lazy"></span><span class="ev-sayi"><b data-sayi="FAR_HAZIR">62</b> ders</span><h3>Farmakoloji</h3><p>Farmakokinetik ve farmakodinamik; anestezikler, analjezikler, kas gevşeticiler, kalp-damar ilaçları, sıvılar, antimikrobiyaller.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 2</span></span></a>
+    <a class="ev-mod basic" href="#/dersler/fizik"><span class="ev-gorsel"><img src="img/fizik/08b-rotametre.webp" alt="Akış ölçer (rotametre)" loading="lazy"></span><span class="ev-sayi"><b data-sayi="FK_HAZIR">38</b> ders</span><h3>Fizik ve klinik ölçüm</h3><p>Gazlar, buharlar, akım ve basınç; monitörler, vaporizatör, ventilatör; ultrason, elektrik güvenliği; istatistik.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 2</span></span></a>
+    <a class="ev-mod basic" href="#/dersler/anatomi"><span class="ev-gorsel"><img src="img/anatomi/01c-on.webp" alt="Önden görülen larinks kıkırdakları" loading="lazy"></span><span class="ev-sayi"><b data-sayi="AN_HAZIR">27</b> ders</span><h3>Anatomi</h3><p>Hava yolu, toraks ve kalp; omurga ve vertebral kanal; periferik, otonom ve kraniyal sinirler; ağrı yolları.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 1</span></span></a>
+  </div>
+
+  <h3 class="ev-grup clin"><span>Paper B</span>Klinik</h3>
+  <div class="ev-moduller">
+    <a class="ev-mod clin genis" href="#/dersler/klinik"><span class="ev-gorsel"><img src="img/klinik/02b-video-laringoskoplar.webp" alt="Video laringoskoplar ve bleydleri" loading="lazy"></span><span class="ev-sayi"><b data-sayi="KL_HAZIR">101</b> ders</span><h3>Klinik anesteziyoloji</h3><p>Preoperatif değerlendirme, hava yolu, genel ve rejyonel anestezi, obstetrik, yan dallar, komplikasyonlar.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 3</span></span></a>
+    <a class="ev-mod clin" href="#/dersler/yogun"><span class="ev-gorsel"><img src="img/yogun/01c-acil-basucu.webp" alt="Yatak başında infüzyon ve diyaliz düzeni" loading="lazy"></span><span class="ev-sayi"><b data-sayi="YB_HAZIR">14</b> ders</span><h3>Yoğun bakım</h3><p>Dolaşım ve solunum yetmezliği, sepsis, sıvı-elektrolit, böbrek yetmezliği, travma, etik.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></a>
+    <a class="ev-mod clin" href="#/dersler/resus"><span class="ev-gorsel"><img src="img/resus/02c-defibrilator.webp" alt="Defibrilatör ve elektrot pedleri" loading="lazy"></span><span class="ev-sayi"><b data-sayi="RS_HAZIR">6</b> ders</span><h3>Resüsitasyon ve acil tıp</h3><p>Temel ve ileri yaşam desteği, hastane öncesi bakım, travma, transport.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></a>
+    <a class="ev-mod clin genis" href="#/dersler/agri"><span class="ev-gorsel"><img src="img/agri/01h-scs.webp" alt="Epidural aralıkta spinal kord uyarı elektrotları" loading="lazy"></span><span class="ev-sayi"><b data-sayi="AG_HAZIR">10</b> ders</span><h3>Ağrı</h3><p>Ağrı fizyolojisi, akut ve kronik ağrı tedavisi, girişimsel yöntemler, terminal dönem.</p><span class="where"><span class="tag clin">Paper B</span></span></a>
+    <a class="ev-mod clin genis" href="#/dersler/literatur"><span class="ev-gorsel"><img src="img/literatur/04-pron.webp" alt="Yüzüstü (pron) pozisyonda yatan hasta" loading="lazy"></span><span class="ev-sayi"><b data-sayi="LT_HAZIR">10</b> ders</span><h3>Güncel literatür</h3><p>Açık erişimli Avrupa ve uluslararası kılavuzlar: resüsitasyon, sepsis, ARDS, kanama, deliryum, PONV, akut ağrı.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 3–4</span></span></a>
+  </div>
+</section>
+
+<section class="wrap blk">
+  <h2>Bir ders nasıl ilerler?</h2>
+  <ol class="ev-akis">
+    <li><b>Kısa metin</b><span>Bölümün bütün tanımları, sayıları ve klinik noktaları; kitaptan uzun değil.</span></li>
+    <li><b>Şekil ve animasyon</b><span>Her bölümde bir şekil; kaydırıcılar ve adımlarla kendiniz deneyin.</span></li>
+    <li><b>Part I soruları</b><span>Beşer önermeli MTF soruları, her önermenin açıklamasıyla.</span></li>
+    <li><b>Part II hazırlığı</b><span>Sözlü sınavda sorulabilecek noktalar ve kısa özet.</span></li>
+  </ol>
+</section>
+
+<section class="wrap blk ev-sinav">
+  <div>
+    <h2>Sınava giden yol</h2>
+    <p class="intro">EDAIC iki aşamalı bir eğitim sonu sınavıdır: Part I yazılı (2 × 60 MTF), Part II sözlüdür (4 SOE). Türkçe sınav dilleri arasındadır. [[S6 s. 3]]</p>
+    <ul class="ev-linkler">
+      <li><a href="#/sinav/genel"><b>Sınavlar</b><span>Part I ve Part II nasıl yapılır, nasıl puanlanır; deneme sınavları.</span></a></li>
+      <li><a href="#/hazirlik/bilgi"><b>Hazırlık</b><span>ESAIC'in resmi rehberine göre strateji, sınav günü, araçlar.</span></a></li>
+      <li><a href="#/rehber/genel"><b>Kitap rehberi</b><span>Önerilen kitap bölüm bölüm, deneme sorularıyla.</span></a></li>
+      <li><a href="#/kaynaklar"><b>Kaynaklar</b><span>Her bilginin dayandığı ESAIC belgesi ve kitap.</span></a></li>
     </ul>
   </div>
   <div class="viz">
     <div class="viz-head"><h3>Tıp diplomasından EDAIC'e</h3><button class="btn ghost play" data-yol-play>Duraklat</button></div>
     <div data-viz="yol"></div>
   </div>
-</section>
-
-<section class="wrap blk">
-  <h2>Atlasın bölümleri</h2>
-  <ol class="steps" style="margin-top:16px">
-    <li><a href="#/sinav/genel"><span class="n">01</span><b>Sınavlar</b><span>Part I ve Part II nasıl yapılır, nasıl puanlanır; kimler girebilir, Türkiye'den adaylar için neler geçerli, deneme sınavları.</span></a></li>
-    <li><a href="#/hazirlik/bilgi"><span class="n">02</span><b>Hazırlık</b><span>ESAIC'in "How to prepare for the EDAIC" rehberine göre: beklenen bilgi, iki sınavın stratejisi, sınav günü, araçlar.</span></a></li>
-    <li><a href="#/dersler"><span class="n">03</span><b>Dersler</b><span>Sınav konuları, bir kaynak kitabın bölümleri sırasıyla ve animasyonlarla. İlk modül fizyoloji.</span></a></li>
-    <li><a href="#/kaynaklar"><span class="n">04</span><b>Kaynaklar</b><span>Her bilginin dayandığı resmi ESAIC belgesi, sayfa numarasıyla.</span></a></li>
-  </ol>
 </section>
 
 <section class="wrap blk">
@@ -560,7 +606,7 @@ SAYFALAR['hazirlik/liste'] = {
 /* ================= DERSLER ================= */
 SAYFALAR['dersler'] = {
   grup: 'dersler', eyebrow: 'Dersler', baslik: 'Ders bölümleri',
-  lede: 'Sınav konuları, bir kaynak kitabın bölümleri sırasıyla ve her bölüm kendi animasyonlarıyla işlenecek. İlk modül fizyoloji; diğer modüller sırayla eklenecek.',
+  lede: 'Sınav konuları, kaynak kitapların bölümleri sırasıyla ve her ders kendi şekil ve animasyonlarıyla işlenir. Dokuz modülde 365 ders.',
   html: `
 <section class="wrap blk">
   <div class="modul">

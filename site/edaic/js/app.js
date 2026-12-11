@@ -75,6 +75,11 @@
       if (!f) { el.textContent = 'Bileşen bulunamadı: ' + el.dataset.viz; return; }
       try { temizle.push(f(el) || (() => {})); } catch (e) { console.error('[EDAIC] ' + el.dataset.viz, e); el.textContent = 'Bu bileşen yüklenemedi.'; }
     });
+    /* ders sayıları (ana sayfa): data/dersler/hazir.js listelerinden */
+    view.querySelectorAll('[data-sayi]').forEach((el) => {
+      const ad = el.dataset.sayi, n = ad === 'toplam' ? Object.values(MODUL).reduce((t, m) => t + m.hazir().length, 0) : (window[ad] || []).length;
+      if (n) el.textContent = n;
+    });
     document.querySelectorAll('.topnav a[data-tab]').forEach((a) => { if (a.dataset.tab === S.grup) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = k === 'giris' ? SITE : S.baslik + ' · ' + SITE;
     window.scrollTo(0, 0);

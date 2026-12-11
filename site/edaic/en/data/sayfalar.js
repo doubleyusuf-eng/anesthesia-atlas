@@ -12,32 +12,78 @@ window.SAYFALAR = {};
 SAYFALAR['giris'] = {
   baslik: 'EDAIC Preparation Atlas',
   html: `
-<section class="wrap hero">
-  <div>
+<section class="wrap ev-hero">
+  <div class="ev-hero-txt">
     <p class="eyebrow" lang="en">European Diploma in Anaesthesiology and Intensive Care</p>
     <h1>EDAIC Preparation Atlas</h1>
-    <p class="lede">The EDAIC is a multilingual, two-part end-of-training examination covering the basic sciences and clinical topics a specialist anaesthesiologist needs to know. Part I is written and Part II is oral. [[S6 s. 3]] This atlas introduces both exams, explains how to study following ESAIC's official preparation guide, and works through the exam topics with animated lessons.</p>
-    <ul class="facts">
-      <li><b>Part I</b> · 2 × 60 MTF</li>
-      <li><b>Part II</b> · 4 structured oral examinations (SOEs)</li>
-      <li><b>TR</b> · Turkish is an exam language</li>
-      <li><b>Turkey</b> · official recognition</li>
+    <p class="lede">The exam topics in short, illustrated, animated lessons. Each lesson follows a chapter of a source textbook in order, links every fact to its source by page number and ends with Part I and Part II style questions.</p>
+    <div class="ev-sayilar">
+      <div><b data-sayi="toplam">365</b><span>lessons</span></div>
+      <div><b>9</b><span>modules</span></div>
+      <div><b>MTF</b><span>questions in every lesson</span></div>
+      <div><b>SOE</b><span>oral exam practice</span></div>
+    </div>
+    <div class="ev-cta">
+      <a class="btn" href="#/dersler">Start the lessons <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#/sinav/genel">About the exam</a>
+    </div>
+  </div>
+  <div class="ev-kolaj" aria-label="Figures from the lessons">
+    <a class="k1" href="#/dersler/klinik"><img src="../img/klinik/02c-laringoskopi.webp" alt="Section through the head, neck and airway during laryngoscopy" fetchpriority="high"><span>Clinical anaesthesiology</span></a>
+    <a class="k2" href="#/dersler/anatomi"><img src="../img/anatomi/01c-glottis.webp" alt="The glottis and vocal cords seen from above"><span>Anatomy</span></a>
+    <a class="k3" href="#/dersler/farmakoloji"><img src="../img/farmakoloji/09a-beyin.webp" alt="Midline section of the brain"><span>Pharmacology</span></a>
+    <a class="k4" href="#/dersler/resus"><img src="../img/resus/02a-basi.webp" alt="Chest compressions on a manikin"><span>Resuscitation</span></a>
+    <a class="k5" href="#/dersler/fizik"><img src="../img/fizik/06a-regulator.webp" alt="Cutaway of a pressure regulator"><span>Physics</span></a>
+  </div>
+</section>
+
+<section class="wrap blk" id="moduller">
+  <div class="ev-bas"><h2>Lesson modules</h2><a class="ev-tum" href="#/dersler">Full contents →</a></div>
+  <p class="intro">The modules are grouped by where they are examined. The tags on each card show which paper and which oral exam cover the topic. [[S6 s. 4–9]]</p>
+
+  <h3 class="ev-grup basic"><span>Paper A</span>Basic sciences</h3>
+  <div class="ev-moduller">
+    <a class="ev-mod basic" href="#/dersler/fizyoloji"><span class="ev-gorsel"><img src="../img/anatomi/01d-brons.webp" alt="The lungs, bronchial tree and vessels" loading="lazy"></span><span class="ev-sayi"><b data-sayi="FIZ_HAZIR">97</b> lessons</span><h3>Physiology</h3><p>Respiratory, cardiovascular, nervous system, kidney, liver, endocrine; pregnancy, childhood, ageing; coagulation, acid–base.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 1</span></span></a>
+    <a class="ev-mod basic" href="#/dersler/farmakoloji"><span class="ev-gorsel"><img src="../img/farmakoloji/10a-ilk-gecis.webp" alt="Liver, stomach and intestine: first-pass effect" loading="lazy"></span><span class="ev-sayi"><b data-sayi="FAR_HAZIR">62</b> lessons</span><h3>Pharmacology</h3><p>Pharmacokinetics and pharmacodynamics; anaesthetics, analgesics, muscle relaxants, cardiovascular drugs, fluids, antimicrobials.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 2</span></span></a>
+    <a class="ev-mod basic" href="#/dersler/fizik"><span class="ev-gorsel"><img src="../img/fizik/08b-rotametre.webp" alt="Flowmeter (rotameter)" loading="lazy"></span><span class="ev-sayi"><b data-sayi="FK_HAZIR">38</b> lessons</span><h3>Physics and clinical measurement</h3><p>Gases, vapours, flow and pressure; monitors, vaporisers, ventilators; ultrasound, electrical safety; statistics.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 2</span></span></a>
+    <a class="ev-mod basic" href="#/dersler/anatomi"><span class="ev-gorsel"><img src="../img/anatomi/01c-on.webp" alt="Laryngeal cartilages seen from the front" loading="lazy"></span><span class="ev-sayi"><b data-sayi="AN_HAZIR">27</b> lessons</span><h3>Anatomy</h3><p>Airway, thorax and heart; spine and vertebral canal; peripheral, autonomic and cranial nerves; pain pathways.</p><span class="where"><span class="tag basic">Paper A</span><span class="tag basic">SOE 1</span></span></a>
+  </div>
+
+  <h3 class="ev-grup clin"><span>Paper B</span>Clinical</h3>
+  <div class="ev-moduller">
+    <a class="ev-mod clin genis" href="#/dersler/klinik"><span class="ev-gorsel"><img src="../img/klinik/02b-video-laringoskoplar.webp" alt="Videolaryngoscopes and their blades" loading="lazy"></span><span class="ev-sayi"><b data-sayi="KL_HAZIR">101</b> lessons</span><h3>Clinical anaesthesiology</h3><p>Preoperative assessment, airway, general and regional anaesthesia, obstetrics, subspecialties, complications.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 3</span></span></a>
+    <a class="ev-mod clin" href="#/dersler/yogun"><span class="ev-gorsel"><img src="../img/yogun/01c-acil-basucu.webp" alt="Bedside infusion and dialysis set-up" loading="lazy"></span><span class="ev-sayi"><b data-sayi="YB_HAZIR">14</b> lessons</span><h3>Intensive care</h3><p>Circulatory and respiratory failure, sepsis, fluids and electrolytes, kidney failure, trauma, ethics.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></a>
+    <a class="ev-mod clin" href="#/dersler/resus"><span class="ev-gorsel"><img src="../img/resus/02c-defibrilator.webp" alt="Defibrillator and electrode pads" loading="lazy"></span><span class="ev-sayi"><b data-sayi="RS_HAZIR">6</b> lessons</span><h3>Resuscitation and emergency medicine</h3><p>Basic and advanced life support, prehospital care, trauma, transport.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 4</span></span></a>
+    <a class="ev-mod clin genis" href="#/dersler/agri"><span class="ev-gorsel"><img src="../img/agri/01h-scs.webp" alt="Spinal cord stimulator leads in the epidural space" loading="lazy"></span><span class="ev-sayi"><b data-sayi="AG_HAZIR">10</b> lessons</span><h3>Pain</h3><p>Pain physiology, acute and chronic pain management, interventional techniques, end-of-life care.</p><span class="where"><span class="tag clin">Paper B</span></span></a>
+    <a class="ev-mod clin genis" href="#/dersler/literatur"><span class="ev-gorsel"><img src="../img/literatur/04-pron.webp" alt="Patient lying in the prone position" loading="lazy"></span><span class="ev-sayi"><b data-sayi="LT_HAZIR">10</b> lessons</span><h3>Current literature</h3><p>Open-access European and international guidelines: resuscitation, sepsis, ARDS, bleeding, delirium, PONV, acute pain.</p><span class="where"><span class="tag clin">Paper B</span><span class="tag clin">SOE 3–4</span></span></a>
+  </div>
+</section>
+
+<section class="wrap blk">
+  <h2>How a lesson works</h2>
+  <ol class="ev-akis">
+    <li><b>Short text</b><span>Every definition, number and clinical point of the chapter, never longer than the book.</span></li>
+    <li><b>Figures and animation</b><span>A figure in every section; try it yourself with sliders and steps.</span></li>
+    <li><b>Part I questions</b><span>MTF questions with five statements, each statement explained.</span></li>
+    <li><b>Part II practice</b><span>Points that may come up in the oral exam, and a short summary.</span></li>
+  </ol>
+</section>
+
+<section class="wrap blk ev-sinav">
+  <div>
+    <h2>The road to the exam</h2>
+    <p class="intro">The EDAIC is a two-part end-of-training examination: Part I is written (2 × 60 MTF) and Part II is oral (4 SOEs). Turkish is one of the exam languages. [[S6 s. 3]]</p>
+    <ul class="ev-linkler">
+      <li><a href="#/sinav/genel"><b>Exams</b><span>How Part I and Part II are run and marked; mock exams.</span></a></li>
+      <li><a href="#/hazirlik/bilgi"><b>Preparation</b><span>Strategy, exam day and tools, following ESAIC's official guide.</span></a></li>
+      <li><a href="#/rehber/genel"><b>Book guide</b><span>The recommended book chapter by chapter, with practice questions.</span></a></li>
+      <li><a href="#/kaynaklar"><b>Sources</b><span>The ESAIC document or book behind every fact.</span></a></li>
     </ul>
   </div>
   <div class="viz">
     <div class="viz-head"><h3>From medical degree to the EDAIC</h3><button class="btn ghost play" data-yol-play>Pause</button></div>
     <div data-viz="yol"></div>
   </div>
-</section>
-
-<section class="wrap blk">
-  <h2>Sections of the atlas</h2>
-  <ol class="steps" style="margin-top:16px">
-    <li><a href="#/sinav/genel"><span class="n">01</span><b>Exams</b><span>How Part I and Part II are run and scored; who can sit them, what applies to candidates from Turkey, mock exams.</span></a></li>
-    <li><a href="#/hazirlik/bilgi"><span class="n">02</span><b>Preparation</b><span>Following ESAIC's "How to prepare for the EDAIC" guide: expected knowledge, strategy for the two exams, exam day, tools.</span></a></li>
-    <li><a href="#/dersler"><span class="n">03</span><b>Lessons</b><span>Exam topics, in the order of the chapters of a source book, with animations. The first module is physiology.</span></a></li>
-    <li><a href="#/kaynaklar"><span class="n">04</span><b>Sources</b><span>The official ESAIC document behind each piece of information, with page numbers.</span></a></li>
-  </ol>
 </section>
 
 <section class="wrap blk">
@@ -51,7 +97,7 @@ SAYFALAR['giris'] = {
 </section>
 
 <section class="wrap blk">
-  <div class="note plain"><b>Independent educational resource.</b> This atlas is not affiliated with ESAIC; it is not organised or endorsed by ESAIC. The exam information is summarised in Turkish from ESAIC's publicly available documents. For definitive information, ESAIC's current documents always take precedence. No real exam questions are published in the atlas.</div>
+  <div class="note plain"><b>Independent educational resource.</b> This atlas is not affiliated with ESAIC; it is not organised or endorsed by ESAIC. The exam information is summarised from ESAIC's publicly available documents. For definitive information, ESAIC's current documents always take precedence. No real exam questions are published in the atlas.</div>
 </section>`,
 };
 
@@ -560,7 +606,7 @@ SAYFALAR['hazirlik/liste'] = {
 /* ================= DERSLER ================= */
 SAYFALAR['dersler'] = {
   grup: 'dersler', eyebrow: 'Lessons', baslik: 'Lesson chapters',
-  lede: 'The exam topics will be covered in the order of the chapters of a source book, with each chapter having its own animations. The first module is physiology; the other modules will be added in turn.',
+  lede: 'The exam topics are taught following the chapters of the source textbooks in order, each lesson with its own figures and animations. 365 lessons in nine modules.',
   html: `
 <section class="wrap blk">
   <div class="modul">
