@@ -17,8 +17,8 @@ const ATLASES = [
   { id: 'blood-gas', status: 'live', svg: 'gas', tone: 'wine' },
   // Turkish only for now: live in TR; the EN/ES cards say "coming soon" until the atlas is translated
   { id: 'nerve-block', status: 'live', langs: ['tr'], img: 'img/nerve-block.jpg', w: 800, h: 800, tone: 'violet' },
-  // Turkish only for now, like the Nerve Block Atlas
-  { id: 'edaic', status: 'live', langs: ['tr'], svg: 'exam', tone: 'gold' },
+  // Turkish and English live; the ES card says "coming soon" until the Spanish edition exists
+  { id: 'edaic', status: 'live', langs: ['tr', 'en'], svg: 'exam', tone: 'gold' },
 ];
 
 const T = {
@@ -117,7 +117,7 @@ const T = {
       },
       'edaic': {
         name: 'EDAIC Preparation Atlas',
-        text: 'Preparing for the European Diploma in Anaesthesiology and Intensive Care: how Part I and Part II work and are marked, and how to prepare following the official ESAIC guide. Lessons start with physiology. English edition in preparation.',
+        text: 'Preparing for the European Diploma in Anaesthesiology and Intensive Care: how Part I and Part II work and are marked, and how to prepare following the official ESAIC guide; animated lessons in physiology, pharmacology, anatomy, physics, clinical anaesthesia and intensive care.',
         facts: [['Part I', 'written'], ['Part II', 'oral'], ['MTF', '2 × 60'], ['SOE', '4 × 25 min']],
         alt: 'Exam screen: a Part I answer sheet and a summary of the two written papers and four structured oral examinations',
       },
