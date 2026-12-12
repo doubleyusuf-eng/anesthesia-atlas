@@ -13,6 +13,24 @@ export const RENK = {
   PEMBE: '#ff4fd8', CAMGOBEGI: '#3ff0ff', KAS: '#e07a5f', PROB: '#35e07a', KESIT: '#9fd8ff', KEMIK: '#f3ead6', ORGAN: '#f0a3b4',
 };
 
+/**
+ * İçi boş elipsoit kabuk (dış küre + ters sarımlı iç küre; yarıçap 1, iç = ic). LA halkası için: ölçeklenince
+ * sinirin çevresini sarar, sinir ortada görünür kalır; sanal USG'de anekoik halka ("donut") oluşturur.
+ */
+export function halkaGeometri(ic = 0.6) {
+  const dis = new THREE.SphereGeometry(1, 32, 20);
+  const icg = new THREE.SphereGeometry(ic, 32, 20);
+  const o = dis.attributes.position.count;
+  const ia = icg.index.array, i2 = [];
+  for (let i = 0; i < ia.length; i += 3) i2.push(ia[i] + o, ia[i + 2] + o, ia[i + 1] + o);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([...dis.attributes.position.array, ...icg.attributes.position.array], 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute([...dis.attributes.normal.array, ...Array.from(icg.attributes.normal.array, (x) => -x)], 3));
+  g.setIndex([...dis.index.array, ...i2]);
+  g.computeBoundingSphere();
+  return g;
+}
+
 export function centroid(pts) {
   if (!pts.length) return null;
   const c = new THREE.Vector3();
@@ -41,6 +59,72 @@ export class Arac {
     if (!this.anat.parts.has(name)) return [];
     if (!this._v.has(name)) this._v.set(name, partVertices(this.anat.parts.get(name)));
     return this._v.get(name);
+  }
+
+  /**
+   * Kaynak verideki bir yapıyı blok seviyesinde ders kitabındaki konumuna taşır (türetilmiş konum).
+   * Kayma = hedef − mevcut; eksen boyunca |s| ≤ tam içinde tam uygulanır, son'a kadar yumuşakça söner.
+   * Geometri yerinde değişir ve bir kez yapılır (aynı bölgeyi kullanan bloklar etkilenmez: kayma yerel).
+   */
+  konumKaydir(name, mevcut, hedef, eksen, { tam = 0.02, son = 0.06, yaricap = null } = {}) {
+    const m = this.anat.parts.get(name);
+    if (!m || !mevcut || !hedef || m.userData.kaydirildi) return;
+    const d = hedef.clone().sub(mevcut);
+    const pos = m.geometry.attributes.position;
+    const v = new THREE.Vector3();
+    const r = new THREE.Vector3();
+    // İsteğe bağlı kalınlık: blok seviyesinde yapının kesit yarıçapı ≈ yaricap olacak biçimde merkez çizgisinden ölçekle
+    let k = 1;
+    if (yaricap) {
+      let top = 0, say = 0;
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).sub(mevcut);
+        const s = v.dot(eksen);
+        if (Math.abs(s) > 0.004) continue;
+        r.copy(v).addScaledVector(eksen, -s);
+        if (r.length() > 0.01) continue;
+        top += r.length(); say++;
+      }
+      if (say) k = THREE.MathUtils.clamp(yaricap / (top / say), 1, 4);
+    }
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      const s = v.clone().sub(mevcut).dot(eksen);
+      const w = 1 - THREE.MathUtils.smoothstep(Math.abs(s), tam, son);
+      if (w <= 0) continue;
+      if (k !== 1) {
+        r.copy(v).sub(mevcut).addScaledVector(eksen, -s); // merkez çizgisinden radyal uzaklık
+        if (r.length() < 0.012) v.addScaledVector(r, (k - 1) * w);
+      }
+      v.addScaledVector(d, w);
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    pos.needsUpdate = true;
+    m.geometry.computeVertexNormals();
+    m.geometry.computeBoundingBox();
+    m.geometry.computeBoundingSphere();
+    m.userData.kaydirildi = true;
+    m.userData.konumTuretilmis = true;
+    this._v.delete(name);
+  }
+
+  /** Bölgenin tüm geometrisini bir kez döndür (ör. kolu abdüksiyon + dış rotasyona getirmek). */
+  bolgeyiDondur(mat) {
+    if (this.anat.userData?.donduruldu) return false;
+    for (const m of this.anat.parts.values()) {
+      m.geometry.applyMatrix4(mat);
+      m.geometry.computeBoundingBox();
+      m.geometry.computeBoundingSphere();
+    }
+    for (const m of this.deriler) {
+      if (this.anat.parts.has(m.name)) continue;
+      m.geometry.applyMatrix4(mat);
+      m.geometry.computeBoundingBox();
+      m.geometry.computeBoundingSphere();
+    }
+    (this.anat.userData ||= {}).donduruldu = true;
+    this._v.clear();
+    return true;
   }
 
   /** Birden çok parçanın, süzgeçten geçen köşelerinin merkezi */

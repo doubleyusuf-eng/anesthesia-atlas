@@ -207,7 +207,7 @@ export default {
   Costal_cartilage_of_sixth_ribr: ['6th costal cartilage', ''],
   Body_of_sternum: ['Body of the sternum', ''],
 
-  // ---- Arm (axillary block) ----
+  // ---- Arm (axillary brachial plexus block) ----
   Median_nerver: ['Median nerve', 'Formed by the lateral and medial cords. In the axilla often anterolateral to the artery, on the superficial side; its position varies between individuals.'],
   Ulnar_nerver: ['Ulnar nerve', 'From the medial cord. In the axilla often medial to the artery, between the artery and the vein; its position varies between individuals.'],
   Radial_nerver: ['Radial nerve', 'From the posterior cord. In the axilla often deep and posterior to the artery, on the conjoint tendon of the latissimus dorsi and teres major; then passes behind the humerus.'],
@@ -242,7 +242,7 @@ export default {
   Superficial_head_of_pronator_teresr: ['Pronator teres', ''],
   Anconeus_muscler: ['Anconeus', ''],
   Brachial_fasciar: ['Brachial fascia', 'Deep fascia of the arm; envelops the muscles and the neurovascular bundle.'],
-  Humerusr: ['Humerus', 'Hyperechoic bone deep in the axillary block image.'],
+  Humerusr: ['Humerus', 'Hyperechoic bone deep in the axillary brachial plexus block image.'],
   Ulnar: ['Ulna', ''],
   Radiusr: ['Radius', ''],
 

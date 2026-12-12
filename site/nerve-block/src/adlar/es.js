@@ -207,7 +207,7 @@ export default {
   Costal_cartilage_of_sixth_ribr: ['6.º cartílago costal', ''],
   Body_of_sternum: ['Cuerpo del esternón', ''],
 
-  // ---- Brazo (bloqueo axilar) ----
+  // ---- Brazo (bloqueo axilar del plexo braquial) ----
   Median_nerver: ['Nervio mediano', 'Formado por los fascículos lateral y medial. En la axila suele estar anterolateral a la arteria, en el lado superficial; su posición varía entre individuos.'],
   Ulnar_nerver: ['Nervio cubital (ulnar)', 'Del fascículo medial. En la axila suele estar medial a la arteria, entre la arteria y la vena; su posición varía entre individuos.'],
   Radial_nerver: ['Nervio radial', 'Del fascículo posterior. En la axila suele estar profundo y posterior a la arteria, sobre el tendón conjunto del dorsal ancho y el redondo mayor; luego pasa por detrás del húmero.'],
@@ -242,7 +242,7 @@ export default {
   Superficial_head_of_pronator_teresr: ['Pronador redondo', ''],
   Anconeus_muscler: ['Ancóneo', ''],
   Brachial_fasciar: ['Fascia braquial', 'Fascia profunda del brazo; envuelve los músculos y el paquete neurovascular.'],
-  Humerusr: ['Húmero', 'Hueso hiperecoico en la profundidad de la imagen del bloqueo axilar.'],
+  Humerusr: ['Húmero', 'Hueso hiperecoico en la profundidad de la imagen del bloqueo axilar del plexo braquial.'],
   Ulnar: ['Cúbito (ulna)', ''],
   Radiusr: ['Radio', ''],
 

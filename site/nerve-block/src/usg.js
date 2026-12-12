@@ -802,7 +802,8 @@ export class SanalUSG {
     const blok = this.app.blok;
     const liste = [];
     const gor = new Set();
-    for (const i of [this.app.adim, 2]) {
+    // Adım kendi USG etiketleriyle yetiniyorsa (usgYalniz) sono-anatomi adımının etiketleri eklenmez
+    for (const i of blok.steps[this.app.adim]?.usgYalniz ? [this.app.adim] : [this.app.adim, 2]) {
       for (const [metin, p, , renk] of blok.steps[i]?.etiket || []) {
         if (!p || metin.startsWith('≈')) continue;
         const ilk = metin.split('\n')[0].replace(/\s*\(.*?\)\s*/g, ' ').replace(/:\s*$/, '').trim();

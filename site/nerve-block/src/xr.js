@@ -7,7 +7,8 @@ export const YATIS = {
   sirtustu: [-Math.PI / 2, 0, 0], // ön yüz yukarı
   yuzustu: [Math.PI / 2, 0, 0], // arka yüz yukarı
   solYan: [0, 0, -Math.PI / 2], // hasta sol yanına yatar: sağ yan yukarı, baş +x'e
-  kolAcik: [0, 0, Math.PI / 2], // yalnız kol modeli: kolun iç (medial) yüzü yukarı (abdüksiyondaki kol gibi)
+  kolAcik: [0, 0, Math.PI / 2],
+  yatay: [0, 0, 0], // model zaten masada yatar pozisyonda (ör. abdüksiyondaki kol: iç yüzü yukarı) // yalnız kol modeli: kolun iç (medial) yüzü yukarı (abdüksiyondaki kol gibi)
 };
 
 const PW = 1024;

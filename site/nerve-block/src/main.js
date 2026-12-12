@@ -211,7 +211,9 @@ function yapiSec(m) {
   kart.hidden = false;
   $('secili-ad').textContent = m.userData.ad;
   $('secili-metin').textContent = m.userData.aciklama || '';
-  $('secili-kaynak').textContent = m.userData.source === 'türetilmiş'
+  $('secili-kaynak').textContent = m.userData.konumTuretilmis
+    ? L({ tr: 'Kaynak: Z-Anatomy; blok seviyesindeki konumu ders kitabı düzenine göre düzeltildi (türetilmiş konum).', en: 'Source: Z-Anatomy; its position at the block level was corrected to the textbook arrangement (derived position).', es: 'Fuente: Z-Anatomy; su posición a la altura del bloqueo se corrigió según la disposición de los libros de texto (posición derivada).' })
+    : m.userData.source === 'türetilmiş'
     ? L({ tr: 'Türetilmiş yapı: kaynak veride ayrı model yok.', en: 'Derived structure: no separate model in the source data.', es: 'Estructura derivada: no hay un modelo propio en los datos de origen.' })
     : L({ tr: 'Kaynak: Z-Anatomy (BodyParts3D tabanlı)', en: 'Source: Z-Anatomy (based on BodyParts3D)', es: 'Fuente: Z-Anatomy (basado en BodyParts3D)' });
   yayinla();

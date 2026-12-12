@@ -39,7 +39,7 @@ export default {
   Superficial_head_of_pronator_teresr: ['Pronator teres', ''],
   Anconeus_muscler: ['Ankoneus', ''],
   Brachial_fasciar: ['Brakiyal fasya', 'Kolun derin fasyası; kasları ve nörovasküler demeti sarar.'],
-  Humerusr: ['Humerus', 'Aksiller blok görüntüsünün derinindeki hiperekoik kemik.'],
+  Humerusr: ['Humerus', 'Aksiller brakiyal pleksus bloğu görüntüsünün derinindeki hiperekoik kemik.'],
   Ulnar: ['Ulna', ''],
   Radiusr: ['Radius', ''],
 };
