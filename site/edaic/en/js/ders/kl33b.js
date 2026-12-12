@@ -384,7 +384,7 @@
         if (asp) s += k < yeni ? trom(x, y, 12, { r: i * 40 }) : trom(x, y, 12, { gri: 1, kilit: 1 });
         else s += (ac < 1 ? trom(x, y, 12, { gri: 1, kilit: ac < 0.5 }) : '') + (ac > 0 ? trom(x, y, 12, { o: ac }) : '');
       }
-      s += S.t(14, 25, asp ? `${yeni} / 24 trombosit yenilendi` : ac >= 1 ? 'same platelets, lock open' : ac > 0 ? 'lock opening' : 'same platelets, function locked', { c: 'b k', renk: hazir ? 'ok' : 'ink' });
+      s += S.t(14, 25, asp ? `${yeni} / 24 platelets renewed` : ac >= 1 ? 'same platelets, lock open' : ac > 0 ? 'lock opening' : 'same platelets, function locked', { c: 'b k', renk: hazir ? 'ok' : 'ink' });
       /* gün ekseni */
       const ex0 = dar ? 26 : 40, ex1 = dar ? 354 : 440, ey = dar ? 274 : 270, X = (g) => lp(ex0, ex1, g / 10);
       s += R(X(0), ey - 16, X(son) - X(0), 16, 4, mx('crit', 28)) + R(X(son), ey - 16, X(10) - X(son), 16, 4, mx('ok', 38));

@@ -507,7 +507,7 @@
       s += kutu(cx - dw / 2 + 4, Y[0], dw - 8, 40, D ? ['Patient at risk has woken up'] : ['High-risk patient has woken up'], 'accent', ad === 0);
       s += kar(Y[1], ['Visual loss', 'suspected?'], ad === 0) + kutu(cx - dw / 2 + 4, Y[2], dw - 8, 40, D ? ['Urgent ophthalmic review'] : ['Urgent ophthalmology consultation'], 'crit', ad === 1);
       s += kar(Y[3], ['Compartment', 'syndrome?'], ad === 2) + kar(Y[4], ['RAO findings', 'present?'], ad === 3) + kar(Y[5], ['Pupillary response and', 'fundus normal?'], ad === 4) + kar(Y[6], ['ION likely', '?'], ad === 5);
-      s += kutu(bx, Y[1], bw, 36, 'Follow-up', 'ok', ad === 0) + kutu(bx, Y[3], bw, 62, D ? ['Urgent', 'decompression', '(canthotomy)'] : ['Urgent decompression', '(lateral kantotomi)'], 'crit', ad === 2);
+      s += kutu(bx, Y[1], bw, 36, 'Follow-up', 'ok', ad === 0) + kutu(bx, Y[3], bw, 62, D ? ['Urgent', 'decompression', '(canthotomy)'] : ['Urgent decompression', '(lateral canthotomy)'], 'crit', ad === 2);
       s += kutu(bx, Y[4], bw, D ? 102 : 84, ['RAO suspected', 'Urgent search for', 'the cause'], 'clin', ad === 3);
       s += kutu(bx, Y[5], bw, 50, ['Cortical cause', 'likely'], 'basic', ad === 4) + kutu(bx, Y[6], bw, 60, D ? ['Hypotension?', 'Anaemia?'] : ['Assess for marked', 'hypotension or anaemia'], 'warn', ad === 5);
       s += kutu(cx - dw / 2 + 4, Y[6] + dh / 2 + 54, D ? 346 : 602, 44, 'Look for other causes', 'warn', ad === 5);

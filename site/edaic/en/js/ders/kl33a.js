@@ -131,7 +131,7 @@
       s += g(X[1] - (D ? 6 : 24), yb + (D ? 34 : 40), noron, { s: D ? 0.88 : 1 });
       const sir = `<rect x="-26" y="-9" width="46" height="18" rx="2" style="fill:${mx('white', 60, c('paper'))};stroke:${c('muted')};stroke-width:1.8"/>` + `<rect x="-8" y="-7.5" width="27" height="15" style="fill:${H.evet ? c('crit') : c('ok')};opacity:.75"/>` + yol('M20 0H28M28 0H48M-8 -8V8M-8 0H-42M-42 -9V9M-26 -13V13', { s: c('muted'), w: 2 }) + yol('M2 -8V-3M9 -8V-3M16 -8V-3', { s: c('ink'), w: 1.2 });
       s += g(X[2], yb + (D ? 34 : 40), sir, { r: -28, s: D ? 0.95 : 1 });
-      const ren = H.evet ? 'crit' : 'ok', cv = H.evet ? 'evet' : 'no';
+      const ren = H.evet ? 'crit' : 'ok', cv = H.evet ? 'yes' : 'no';
       if (D) s += S.t(60, 634, ['In urine', H.idrar], { a: 'middle', c: 'b k' }) + S.t(180, 634, ['Neurological sequelae', `<tspan style="fill:${c(ren)}">${cv}</tspan>`], { a: 'middle', c: 'b k' }) + S.t(300, 634, ['Drug sensitivity', `<tspan style="fill:${c(ren)}">${cv}</tspan>`], { a: 'middle', c: 'b k' });
       else s += S.t(110, 356, 'In urine', { c: 'k m' }) + S.t(110, 375, H.idrar, { c: 'b' }) + S.t(438, 356, 'Neurological sequelae', { c: 'k m' }) + S.t(438, 375, cv, { c: 'b', renk: ren }) + S.t(658, 356, 'Drug sensitivity', { c: 'k m' }) + S.t(658, 375, cv, { c: 'b', renk: ren });
       return s;
