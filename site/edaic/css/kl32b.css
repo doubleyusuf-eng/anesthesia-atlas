@@ -1,0 +1,21 @@
+/* Klinik 32b: oturur ve robotik pozisyon, sinir hasarı, bası (önek: kl32b-) */
+[data-viz^="kl32b_"] {
+  --kl32b-deri: #F0D3BE; --kl32b-deri-k: #B98E72; --kl32b-kas: #C98478; --kl32b-kemik: #F3E9CF; --kl32b-kemik-k: #A8946A;
+  --kl32b-akc: #EDB9B0; --kl32b-akc-k: #B4746B; --kl32b-atel: #8B4A55; --kl32b-hava: #DDEBF2; --kl32b-hava-k: #6E93A6;
+  --kl32b-art: #D9625A; --kl32b-art-k: #93302C; --kl32b-ven: #7D9CCB; --kl32b-ven-k: #3E5C8E; --kl32b-kalp: #C0564F; --kl32b-kalp-k: #7C2B28;
+  --kl32b-beyin: #E9C3BD; --kl32b-beyin-k: #A8736E; --kl32b-sinir: #F2CB45; --kl32b-sinir-k: #9C7612;
+  --kl32b-kc: #A4584A; --kl32b-kc-k: #6C3328; --kl32b-brs: #E7AE97; --kl32b-brs-k: #AE6F57;
+  --kl32b-mtl: #C9D0D6; --kl32b-mtl-k: #6B7680; --kl32b-mtl-d: #939EA8; --kl32b-ped: #56707F; --kl32b-ped-k: #33464F; --kl32b-ortu: #9DC3C0; --kl32b-ortu-k: #4F807D;
+  --kl32b-kas-k: #8F4A41; --kl32b-ven-d: #4A6FA8; --kl32b-kabar: #FFFFFF; --kl32b-kabar-k: #4E86A3; --kl32b-gaz: #D6ECE6; --kl32b-salin: #BFE0EE; --kl32b-mum: #E8DDB8; --kl32b-kat: #F4F6F7; --kl32b-kat-k: #4F6B7A; --kl32b-kapak: #FBF3E2; --kl32b-dil: #D98C88; --kl32b-tup: #EAF4F8; --kl32b-prob: #3F4B54; --kl32b-kol: #E8EBED; --kl32b-su: #A9CFE2; --kl32b-epi: #F1E3CE; --kl32b-epi-k: #A98F68; --kl32b-peri: #D8BE93; --kl32b-peri-k: #8D7345; --kl32b-endo: #FBF4E2; --kl32b-mye: #F6DC83; --kl32b-mye-k: #A9861F; --kl32b-aks: #8A5A12; --kl32b-yag: #F8E6A8; --kl32b-yag-k: #C9A84E; --kl32b-dis: #FFFDF6; --kl32b-nek: #4A1226; --kl32b-blok: #BFE3D6; --kl32b-mukoza: #B4605A; --kl32b-cih: #EEF1F3;
+}
+:root[data-theme="dark"] [data-viz^="kl32b_"] {
+  --kl32b-deri: #6E5344; --kl32b-deri-k: #B08A72; --kl32b-kas: #8B4F47; --kl32b-kemik: #CFC3A2; --kl32b-kemik-k: #7D6E4C;
+  --kl32b-akc: #A9756E; --kl32b-akc-k: #DDA69D; --kl32b-atel: #4D2029; --kl32b-hava: #37505C; --kl32b-hava-k: #8FB6C9;
+  --kl32b-art: #C9514A; --kl32b-art-k: #F0938B; --kl32b-ven: #5576AB; --kl32b-ven-k: #A5C0EA; --kl32b-kalp: #A0443E; --kl32b-kalp-k: #E0938D;
+  --kl32b-beyin: #A67E79; --kl32b-beyin-k: #DDB3AD; --kl32b-sinir: #DDB63A; --kl32b-sinir-k: #F5DD8E;
+  --kl32b-kc: #7F4034; --kl32b-kc-k: #C0806F; --kl32b-brs: #A06E5B; --kl32b-brs-k: #D7A58F;
+  --kl32b-mtl: #66727C; --kl32b-mtl-k: #B5C0C9; --kl32b-mtl-d: #4A555E; --kl32b-ped: #3F5663; --kl32b-ped-k: #8FA9B7; --kl32b-ortu: #42706D; --kl32b-ortu-k: #8DBDB9;
+  --kl32b-kas-k: #D7978B; --kl32b-ven-d: #31558C; --kl32b-kabar: #EAF6FB; --kl32b-kabar-k: #9FD0E6; --kl32b-gaz: #35564F; --kl32b-salin: #3F7186; --kl32b-mum: #A99C6E; --kl32b-kat: #DCE5EA; --kl32b-kat-k: #8FA9B7; --kl32b-kapak: #F4E6C8; --kl32b-dil: #A65F5C; --kl32b-tup: #B9D2DC; --kl32b-prob: #93A3AE; --kl32b-kol: #8B979F; --kl32b-su: #33596B; --kl32b-epi: #5E5140; --kl32b-epi-k: #BFA67D; --kl32b-peri: #8A7248; --kl32b-peri-k: #D9C08B; --kl32b-endo: #4A4231; --kl32b-mye: #D9B94E; --kl32b-mye-k: #F3DE97; --kl32b-aks: #4A2F06; --kl32b-yag: #9A8238; --kl32b-yag-k: #E0C673; --kl32b-dis: #EFE9D8; --kl32b-nek: #2A0713; --kl32b-blok: #3F7F6B; --kl32b-mukoza: #6E3431; --kl32b-cih: #55616A;
+}
+[data-viz^="kl32b_"] .sk-svg .sk-t { font-size: 14px; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl32b_"] .sk-svg .kl32b-rz .sk-t { stroke: none; }

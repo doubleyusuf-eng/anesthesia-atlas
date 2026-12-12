@@ -1,0 +1,13 @@
+/* Klinik 33a: yalnız bu derse özgü stiller (önek kl33a-) */
+[data-viz^="kl33a_"] {
+  --kl33a-ten: #ECC7A8; --kl33a-ten-k: #B98662; --kl33a-kemik: #EBE0C6; --kl33a-kemik-k: #A48E63;
+  --kl33a-mukoza: #E6A099; --kl33a-mukoza-k: #B4605D; --kl33a-kan: #B4262F; --kl33a-kan-k: #7C1620;
+  --kl33a-su: #78B6DE; --kl33a-mukus: #B7B04E; --kl33a-mukus-k: #7C7627; --kl33a-sinir: #F1DA8E; --kl33a-sinir-k: #A98628;
+  --kl33a-damar: #D98A86; --kl33a-mor: #7C86B8; --kl33a-solgun: #F3ECE2; --kl33a-idrar: #E9CC5A; --kl33a-koyu: #2B2A33;
+  min-width: 0;
+}
+[data-viz^="kl33a_"] .seg { max-width: 100%; flex-wrap: wrap; }
+[data-viz^="kl33a_"] .seg button { white-space: normal; line-height: 1.25; }
+[data-viz^="kl33a_"] .sk-svg .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl33a_"] .sk-svg .kl33a-rz .sk-t { stroke: none; }
+[data-viz="kl33a_ssk"] .sk-cz-svg, [data-viz="kl33a_marfan"] .sk-cz-svg { max-height: 44rem; }

@@ -1,0 +1,26 @@
+/* Klinik 32c · Perioperatif görme kaybı: kl32c- önekli bileşen stilleri */
+[data-viz^="kl32c_"] {
+  --kl32c-art: #C93A43; --kl32c-art-k: #8A1E29; --kl32c-ven: #4F74BC; --kl32c-ven-k: #2B447E;
+  --kl32c-ret: #EBB08A; --kl32c-ret-k: #B9744C; --kl32c-kor: #A94A3B; --kl32c-kor-k: #77291F;
+  --kl32c-skl: #F3EEE1; --kl32c-skl-k: #A79D86; --kl32c-sin: #F5E2AE; --kl32c-sin-k: #B98F3F;
+  --kl32c-lam: #6C5A45; --kl32c-dur: #CDBBA5; --kl32c-dur-k: #8F7B63; --kl32c-bos: #CFE4EE;
+  --kl32c-vit: #E9F2F5; --kl32c-kno: #BBD9E6; --kl32c-kno-k: #6F98AB; --kl32c-len: #F7F3DC; --kl32c-iri: #7B5C3E; --kl32c-iri-k: #4A3522;
+  --kl32c-isk: #57505C; --kl32c-sol: #F3EBE0; --kl32c-hc: #8F6BB0; --kl32c-hc-k: #5B3C7C; --kl32c-kop: #B9C0C6; --kl32c-kop-k: #6E7880; --kl32c-mtl: #66727C; --kl32c-mtl-k: #3F4951; --kl32c-gaz: #FFFFFF; --kl32c-gaz-k: #5E8CA6;
+}
+:root[data-theme="dark"] [data-viz^="kl32c_"] {
+  --kl32c-art: #D84A54; --kl32c-art-k: #F29AA0; --kl32c-ven: #5E86D4; --kl32c-ven-k: #A9C2F2;
+  --kl32c-ret: #A8684A; --kl32c-ret-k: #DDA07C; --kl32c-kor: #7E2F25; --kl32c-kor-k: #C9776A;
+  --kl32c-skl: #A79F8E; --kl32c-skl-k: #DAD2C0; --kl32c-sin: #A58A4C; --kl32c-sin-k: #E4C883;
+  --kl32c-lam: #2E241A; --kl32c-dur: #7E6E5B; --kl32c-dur-k: #BCA98F; --kl32c-bos: #2F4C5B;
+  --kl32c-vit: #1D2D35; --kl32c-kno: #31505E; --kl32c-kno-k: #8FB8CA; --kl32c-len: #8E8A70; --kl32c-iri: #8A6845; --kl32c-iri-k: #C9A67E;
+  --kl32c-isk: #17131B; --kl32c-sol: #D9CFC1; --kl32c-hc: #8E6AB2; --kl32c-hc-k: #CDB2E8; --kl32c-kop: #5C666E; --kl32c-kop-k: #A7B2BA; --kl32c-mtl: #7E8B95; --kl32c-mtl-k: #C0CAD2; --kl32c-gaz: #3D5C6B; --kl32c-gaz-k: #A9D2E5;
+}
+[data-viz^="kl32c_"] .sk-svg .sk-t { font-size: 14px; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl32c_"] .sk-svg .kl32c-rz .sk-t { stroke: none; }
+[data-viz^="kl32c_"] .sk-ust .seg { flex-wrap: wrap; }
+[data-viz^="kl32c_"] .kl32c-sec { cursor: pointer; }
+:root[data-theme="dark"] [data-viz^="kl32c_"] .sk-cz-p text { fill: var(--paper); }
+@media (max-width: 560px) {
+  [data-viz^="kl32c_"] .sk-cz-p circle { r: 34px; }
+  [data-viz^="kl32c_"] .sk-cz-p text { font-size: 42px !important; }
+}
