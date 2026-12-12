@@ -1,0 +1,9 @@
+/* Klinik 34b: ders biçemleri */
+[data-viz^="kl34b_"] .sk-h { paint-order: stroke; stroke: var(--paper); stroke-width: 3.2px; stroke-linejoin: round; }
+[data-viz^="kl34b_"] .seg { flex-wrap: wrap; }
+[data-viz="kl34b_mtp"] .sk-svg { display: block; max-width: 620px; margin-inline: auto; }
+.kl34b-ek { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.kl34b-sekme { margin-bottom: .75rem; }
+.kl34b-sb { align-self: center; padding: 0 .35rem 0 .6rem; font-size: .82rem; color: var(--muted); }
+.kl34b-dug:empty { display: none; }
+[data-viz^="kl34b_"] .sk-svg { overflow: hidden; }

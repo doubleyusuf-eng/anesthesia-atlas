@@ -1,0 +1,16 @@
+/* Klinik 34a · Hasta kan yönetimi: yalnız kl34a- önekli stiller. Nesne renkleri (kan, plazma, plastik) iki temada da gerçeğine yakın kalır. */
+[data-viz^="kl34a_"] {
+  --kl34a-kan: #B3202F; --kl34a-kank: #7C1421; --kl34a-kana: #E58A90;
+  --kl34a-plz: #E9BC4A; --kl34a-plzk: #A87A14; --kl34a-trm: #F3E2AE; --kl34a-trmk: #A98A3C;
+  --kl34a-siv: #B9D8F0; --kl34a-sivk: #5B8FBF;
+  --kl34a-cam: #EEF3F7; --kl34a-camk: #8C9DAC; --kl34a-met: #C9D0D6; --kl34a-metk: #75818C;
+  --kl34a-kem: #F1E6CB; --kl34a-kemk: #B29A66; --kl34a-ilik: #D9848A;
+  --kl34a-doku: #F2CDB9; --kl34a-dokuk: #C28A70; --kl34a-dmr: #E3A29B; --kl34a-dmrk: #A94A52; --kl34a-lum: #FBE9DF;
+  --kl34a-ven: #5C7FB8; --kl34a-cek: #5A4A8C; --kl34a-fe: #C4631A;
+  --kl34a-ekr: #101B1E; --kl34a-yes: #63E08B; --kl34a-yesk: #2E8B62; --kl34a-sar: #F6CF57; --kl34a-cam2: #7FD3F2; --kl34a-byz: #F4F6F7; --kl34a-koy: #2A2A2A;
+}
+:root[data-theme="dark"] [data-viz^="kl34a_"] { --kl34a-cam: #39434C; --kl34a-lum: #4A2A2B; --kl34a-camk: #9DB0C0; }
+[data-viz="kl34a_anemi"] input[data-k="g"] { direction: rtl; }
+[data-viz^="kl34a_"] > .kl34a-gor { margin-bottom: 12px; }
+[data-viz^="kl34a_"] .kl34a-ek { margin-top: 8px; }
+[data-viz="kl34a_plazma"].kl34a-gizli .sk-param { display: none; }
