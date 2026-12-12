@@ -1,0 +1,15 @@
+/* Klinik 33c: yalnız bu derse özgü stiller (kl33c- önekli). */
+[data-viz^="kl33c_"] .sk-svg { display: block; max-width: 720px; margin-inline: auto; }
+[data-viz^="kl33c_"] .sk-svg .sk-t { font-size: 15px; }
+[data-viz^="kl33c_"] .sk-svg .sk-t.sk-k { font-size: 14px; }
+[data-viz^="kl33c_"] .seg { flex-wrap: wrap; }
+.kl33c-ust { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-bottom: .75rem; }
+.kl33c-grup { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font-size: .9rem; }
+.kl33c-grup[hidden] { display: none; }
+.kl33c-grup > span { color: var(--muted); }
+.kl33c-hale text { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+[data-viz="kl33c_nf"] .sk-cz-svg { max-height: 36rem; }
+@media (max-width: 560px) {
+  [data-viz^="kl33c_"] .sk-cz-p text { font-size: 40px !important; }
+  [data-viz^="kl33c_"] .sk-cz-p circle { r: 32px; }
+}
