@@ -606,7 +606,7 @@ SAYFALAR['hazirlik/liste'] = {
 /* ================= DERSLER ================= */
 SAYFALAR['dersler'] = {
   grup: 'dersler', eyebrow: 'Lessons', baslik: 'Lesson chapters',
-  lede: 'The exam topics are taught following the chapters of the source textbooks in order, each lesson with its own figures and animations. 365 lessons in nine modules.',
+  lede: 'The exam topics are taught following the chapters of the source textbooks in order, each lesson with its own figures and animations. <span data-sayi="toplam">365</span> lessons in nine modules.',
   html: `
 <section class="wrap blk">
   <div class="modul">
