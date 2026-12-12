@@ -1,0 +1,9 @@
+/* Klinik 30b · Obezite ve bariatrik cerrahide anestezi (sınıflar kl30b- önekli) */
+[data-viz^="kl30b_"] .sk-svg { display: block; overflow: hidden; max-width: 740px; margin-inline: auto; }
+[data-viz^="kl30b_"] .sk-svg .sk-t { font-size: 15px; }
+[data-viz^="kl30b_"] .sk-svg .sk-k { font-size: 14px; }
+[data-viz^="kl30b_"] .sk-svg .kl30b-buyuk .sk-t { font-size: 26px; }
+/* kaynakta sayı yok: bu kaydırıcıların sayısal değeri gizlenir */
+[data-viz="kl30b_epidural"] .sk-rng b,
+[data-viz="kl30b_albumin"] .sk-rng b,
+[data-viz="kl30b_monitor"] .sk-rng b { display: none; }

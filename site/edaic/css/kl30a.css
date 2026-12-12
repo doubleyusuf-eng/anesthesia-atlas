@@ -1,0 +1,24 @@
+/* Klinik 30a · Obezite sınıflaması, metabolik sendrom, uyku apnesi ve bariatrik teknikler */
+[data-viz^="kl30a_"] {
+  --kl30a-doku: color-mix(in srgb, var(--crit) 30%, var(--paper));
+  --kl30a-duvar: color-mix(in srgb, var(--crit) 62%, var(--ink));
+  --kl30a-bag: color-mix(in srgb, color-mix(in srgb, var(--crit) 45%, var(--warn)) 34%, var(--paper));
+  --kl30a-yag: color-mix(in srgb, var(--warn) 36%, var(--paper));
+  --kl30a-kas: color-mix(in srgb, var(--crit) 52%, var(--paper));
+  --kl30a-kemik: color-mix(in srgb, var(--ink) 16%, var(--paper));
+  --kl30a-metal: color-mix(in srgb, var(--ink) 34%, var(--paper));
+  --kl30a-isik: color-mix(in srgb, white 70%, transparent);
+  --kl30a-bosluk: color-mix(in srgb, var(--crit) 16%, black);
+  min-width: 0;
+}
+[data-viz^="kl30a_"] .sk-svg { overflow: hidden; }
+[data-viz^="kl30a_"] .kl30a-h .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.kl30a-gor { display: grid; gap: 12px; }
+.kl30a-gor > .seg { justify-self: start; }
+.kl30a-ank { display: flex; flex-wrap: wrap; gap: 8px; }
+.kl30a-ank button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+[data-viz^="kl30a_"] .sk-rng[hidden] { display: none; }
+@media (max-width: 560px) {
+  [data-viz^="kl30a_"] .sk-t { font-size: 15.5px; }
+  [data-viz^="kl30a_"] .sk-t.sk-k { font-size: 14px; }
+}

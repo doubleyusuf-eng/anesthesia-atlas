@@ -606,7 +606,7 @@ SAYFALAR['hazirlik/liste'] = {
 /* ================= DERSLER ================= */
 SAYFALAR['dersler'] = {
   grup: 'dersler', eyebrow: 'Dersler', baslik: 'Ders bölümleri',
-  lede: 'Sınav konuları, kaynak kitapların bölümleri sırasıyla ve her ders kendi şekil ve animasyonlarıyla işlenir. Dokuz modülde 365 ders.',
+  lede: 'Sınav konuları, kaynak kitapların bölümleri sırasıyla ve her ders kendi şekil ve animasyonlarıyla işlenir. Dokuz modülde <span data-sayi="toplam">365</span> ders.',
   html: `
 <section class="wrap blk">
   <div class="modul">

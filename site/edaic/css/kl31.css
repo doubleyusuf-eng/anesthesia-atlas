@@ -1,0 +1,5 @@
+/* Klinik 31 · Robotik cerrahide anestezi */
+[data-viz^="kl31_"] .sk-svg { display: block; max-width: 720px; margin-inline: auto; }
+[data-viz^="kl31_"] .sk-cz-svg { max-width: 100%; }
+[data-viz="kl31_tors"] .sk-cz-svg { display: block; max-height: 36rem; margin-inline: auto; }
+.kl31-trend-g { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--line); }

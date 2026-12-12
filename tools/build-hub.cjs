@@ -9,6 +9,9 @@ const path = require('path');
 const SITE = path.join(__dirname, '..', 'site');
 const ORIGIN = 'https://atlas.anesthesiabriefs.com';
 const YEAR = 2026;
+/* EDAIC lesson count = published lessons listed in the synced atlas */
+const edaicCount = (dir) => String([...fs.readFileSync(path.join(SITE, 'edaic', dir, 'data/dersler/hazir.js'), 'utf8').matchAll(/_HAZIR = \[([\s\S]*?)\];/g)]
+  .reduce((n, m) => n + (m[1].match(/'[^']+'/g) || []).length, 0));
 
 const ATLASES = [
   { id: 'anesthesia-machine', status: 'live', img: 'img/anesthesia-machine.jpg', w: 1200, h: 786, tone: 'blue' },
@@ -64,7 +67,7 @@ const T = {
       'edaic': {
         name: 'EDAIC’e Hazırlık Atlası',
         text: 'Avrupa Anesteziyoloji ve Yoğun Bakım Diploması sınavına hazırlık: Part I ve Part II nasıl yapılır ve puanlanır, ESAIC’in resmi rehberine göre nasıl çalışılır; fizyoloji, farmakoloji, anatomi, fizik, klinik anestezi ve yoğun bakımda animasyonlu dersler.',
-        facts: [['365', 'ders'], ['9', 'modül'], ['Part I', 'yazılı'], ['Part II', 'sözlü']],
+        facts: [[edaicCount(''), 'ders'], ['9', 'modül'], ['Part I', 'yazılı'], ['Part II', 'sözlü']],
         alt: 'Sınav ekranı: Part I optik cevap formu ve iki yazılı kâğıt ile dört sözlü sınavın özeti',
       },
     },
@@ -117,7 +120,7 @@ const T = {
       'edaic': {
         name: 'EDAIC Preparation Atlas',
         text: 'Preparing for the European Diploma in Anaesthesiology and Intensive Care: how Part I and Part II work and are marked, and how to prepare following the official ESAIC guide; animated lessons in physiology, pharmacology, anatomy, physics, clinical anaesthesia and intensive care.',
-        facts: [['365', 'lessons'], ['9', 'modules'], ['Part I', 'written'], ['Part II', 'oral']],
+        facts: [[edaicCount('en'), 'lessons'], ['9', 'modules'], ['Part I', 'written'], ['Part II', 'oral']],
         alt: 'Exam screen: a Part I answer sheet and a summary of the two written papers and four structured oral examinations',
       },
     },

@@ -1,0 +1,19 @@
+/* Klinik 32a: cerrahi pozisyonlar (önek: kl32a-) */
+[data-viz^="kl32a_"] {
+  --kl32a-deri: #F0D3BE; --kl32a-deri-k: #B98E72; --kl32a-kas: #C98478; --kl32a-kemik: #F3E9CF; --kl32a-kemik-k: #A8946A;
+  --kl32a-akc: #EDB9B0; --kl32a-akc-k: #B4746B; --kl32a-atel: #8B4A55; --kl32a-hava: #DDEBF2; --kl32a-hava-k: #6E93A6;
+  --kl32a-art: #D9625A; --kl32a-art-k: #93302C; --kl32a-ven: #7D9CCB; --kl32a-ven-k: #3E5C8E; --kl32a-kalp: #C0564F; --kl32a-kalp-k: #7C2B28;
+  --kl32a-beyin: #E9C3BD; --kl32a-beyin-k: #A8736E; --kl32a-sinir: #F2CB45; --kl32a-sinir-k: #9C7612;
+  --kl32a-kc: #A4584A; --kl32a-kc-k: #6C3328; --kl32a-brs: #E7AE97; --kl32a-brs-k: #AE6F57;
+  --kl32a-mtl: #C9D0D6; --kl32a-mtl-k: #6B7680; --kl32a-mtl-d: #939EA8; --kl32a-ped: #56707F; --kl32a-ped-k: #33464F; --kl32a-ortu: #9DC3C0; --kl32a-ortu-k: #4F807D;
+}
+:root[data-theme="dark"] [data-viz^="kl32a_"] {
+  --kl32a-deri: #6E5344; --kl32a-deri-k: #B08A72; --kl32a-kas: #8B4F47; --kl32a-kemik: #CFC3A2; --kl32a-kemik-k: #7D6E4C;
+  --kl32a-akc: #A9756E; --kl32a-akc-k: #DDA69D; --kl32a-atel: #4D2029; --kl32a-hava: #37505C; --kl32a-hava-k: #8FB6C9;
+  --kl32a-art: #C9514A; --kl32a-art-k: #F0938B; --kl32a-ven: #5576AB; --kl32a-ven-k: #A5C0EA; --kl32a-kalp: #A0443E; --kl32a-kalp-k: #E0938D;
+  --kl32a-beyin: #A67E79; --kl32a-beyin-k: #DDB3AD; --kl32a-sinir: #DDB63A; --kl32a-sinir-k: #F5DD8E;
+  --kl32a-kc: #7F4034; --kl32a-kc-k: #C0806F; --kl32a-brs: #A06E5B; --kl32a-brs-k: #D7A58F;
+  --kl32a-mtl: #66727C; --kl32a-mtl-k: #B5C0C9; --kl32a-mtl-d: #4A555E; --kl32a-ped: #3F5663; --kl32a-ped-k: #8FA9B7; --kl32a-ortu: #42706D; --kl32a-ortu-k: #8DBDB9;
+}
+[data-viz^="kl32a_"] .sk-svg .sk-t { font-size: 14px; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl32a_"] .sk-svg .kl32a-rz .sk-t { stroke: none; }
