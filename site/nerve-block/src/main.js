@@ -6,6 +6,7 @@ import { BLOKLAR } from './bloklar/index.js';
 import { setupXR } from './xr.js';
 import { SanalUSG } from './usg.js';
 import { ProbSurucu } from './prob.js';
+import { L, KOK } from './dil.js';
 
 const $ = (id) => document.getElementById(id);
 const host = $('sahne');
@@ -154,7 +155,7 @@ function arayuz() {
   const { blok, adim } = app;
   if (!blok) return;
   const st = blok.steps[adim];
-  $('adim-no').textContent = `Adım ${adim + 1} / ${blok.steps.length}`;
+  $('adim-no').textContent = `${L({ tr: 'Adım', en: 'Step', es: 'Paso' })} ${adim + 1} / ${blok.steps.length}`;
   $('adim-baslik').textContent = st.baslik;
   $('adim-metin').textContent = st.metin;
   $('onceki').disabled = adim === 0;
@@ -183,7 +184,7 @@ function katmanKutulari() {
     box.appendChild(l);
   }
   const l = document.createElement('label');
-  l.innerHTML = '<input type="checkbox" id="k-etiket"><span class="renk" style="background:#ffd84a"></span>Etiketler';
+  l.innerHTML = '<input type="checkbox" id="k-etiket"><span class="renk" style="background:#ffd84a"></span>' + L({ tr: 'Etiketler', en: 'Labels', es: 'Etiquetas' });
   l.querySelector('input').onchange = () => app.etiketDegistir();
   box.appendChild(l);
 }
@@ -211,8 +212,8 @@ function yapiSec(m) {
   $('secili-ad').textContent = m.userData.ad;
   $('secili-metin').textContent = m.userData.aciklama || '';
   $('secili-kaynak').textContent = m.userData.source === 'türetilmiş'
-    ? 'Türetilmiş yapı: kaynak veride ayrı model yok.'
-    : 'Kaynak: Z-Anatomy (BodyParts3D tabanlı)';
+    ? L({ tr: 'Türetilmiş yapı: kaynak veride ayrı model yok.', en: 'Derived structure: no separate model in the source data.', es: 'Estructura derivada: no hay un modelo propio en los datos de origen.' })
+    : L({ tr: 'Kaynak: Z-Anatomy (BodyParts3D tabanlı)', en: 'Source: Z-Anatomy (based on BodyParts3D)', es: 'Fuente: Z-Anatomy (basado en BodyParts3D)' });
   yayinla();
 }
 
@@ -286,8 +287,8 @@ const kurulu = new Map(); // blok id → blok
 function modelYukle(bolge) {
   if (!modeller.has(bolge)) {
     modeller.set(bolge, Promise.all([
-      loadAnatomy(`models/${bolge}.glb`),
-      fetch(`models/${bolge}-isaretler.json`).then((r) => r.json()),
+      loadAnatomy(`${KOK}models/${bolge}.glb`),
+      fetch(`${KOK}models/${bolge}-isaretler.json`).then((r) => r.json()),
     ]).then(([anat, isaretler]) => ({ anat, isaretler: isaretler.isaretler })));
   }
   return modeller.get(bolge);
@@ -297,7 +298,7 @@ let yukleniyor = null;
 async function blokYukle(id, ilkAdim = 0) {
   const tanim = BLOKLAR.find((b) => b.id === id) || BLOKLAR[0];
   yukleniyor = tanim.id;
-  $('durum').textContent = 'Model yükleniyor…';
+  $('durum').textContent = L({ tr: 'Model yükleniyor…', en: 'Loading model…', es: 'Cargando modelo…' });
   const { anat, isaretler } = await modelYukle(tanim.bolge);
   if (yukleniyor !== tanim.id) return;
   if (!kurulu.has(tanim.id)) kurulu.set(tanim.id, tanim.kur(anat, isaretler));
@@ -315,12 +316,14 @@ async function blokYukle(id, ilkAdim = 0) {
   katmanKutulari();
   $('blok-ad').textContent = tanim.ad;
   $('blok-sec').value = tanim.id;
-  document.title = `${tanim.ad} — AR Anatomi`;
-  $('olcum').textContent = `Modelde ölçülen: ${blok.olcum.metin}.`;
+  document.title = `${tanim.ad} — ${L({ tr: 'Sinir Bloğu Atlası', en: 'Nerve Block Atlas', es: 'Atlas de Bloqueos Nerviosos' })}`;
+  $('olcum').textContent = `${L({ tr: 'Modelde ölçülen', en: 'Measured in the model', es: 'Medido en el modelo' })}: ${blok.olcum.metin}.`;
   const q = new URLSearchParams(location.search);
   q.set('blok', tanim.id);
   q.delete('adim');
   history.replaceState(null, '', '?' + q.toString());
+  // Dil seçici aynı bloğa geçsin
+  for (const a of document.querySelectorAll('.lang-switch a')) a.search = '?blok=' + tanim.id;
   const ilk = Math.max(0, Math.min(blok.steps.length - 1, ilkAdim));
   if (!renderer.xr.isPresenting) {
     const k = blok.steps[ilk].kamera;
@@ -344,10 +347,16 @@ app.blokKaydir = (d) => {
 };
 
 // ---- Anesthesia Briefs uygulamasındaki çizimler (yapay zekâ ile oluşturulmuş eğitim görselleri) ----
-const GORSEL_NOT = 'Anesthesia Briefs uygulamasından; yapay zekâ ile oluşturulmuş açıklayıcı eğitim çizimleridir (İngilizce etiketli). '
-  + 'Gerçek hasta veya gerçek ultrason görüntüsü değildir; anatomik yönelim içindir.';
+const GORSEL_NOT = L({
+  tr: 'Anesthesia Briefs uygulamasından; yapay zekâ ile oluşturulmuş açıklayıcı eğitim çizimleridir (İngilizce etiketli). '
+    + 'Gerçek hasta veya gerçek ultrason görüntüsü değildir; anatomik yönelim içindir.',
+  en: 'From the Anesthesia Briefs app: AI-generated explanatory teaching illustrations (labelled in English). '
+    + 'They are not images of a real patient or real ultrasound images; they are meant for anatomical orientation.',
+  es: 'De la aplicación Anesthesia Briefs: ilustraciones didácticas explicativas generadas con inteligencia artificial (rotuladas en inglés). '
+    + 'No son imágenes de un paciente real ni imágenes ecográficas reales; sirven para la orientación anatómica.',
+});
 const GORSEL_EK = {
-  fasyailiaka: 'Not: uygulamadaki çizim infrainguinal yaklaşımı gösterir; bu atlastaki blok suprainguinaldir.',
+  fasyailiaka: L({ tr: 'Not: uygulamadaki çizim infrainguinal yaklaşımı gösterir; bu atlastaki blok suprainguinaldir.', en: 'Note: the app illustration shows the infrainguinal approach; the block in this atlas is suprainguinal.', es: 'Nota: la ilustración de la aplicación muestra el abordaje infrainguinal; el bloqueo de este atlas es suprainguinal.' }),
 };
 let gorselSira = 0;
 const GORSEL_YOK = new Set(['subgluteal']); // uygulamada çizimi olmayan bloklar (boşuna istek atılmasın)
@@ -359,14 +368,14 @@ function gorselleriGoster(tanim) {
   bolum.hidden = true;
   if (GORSEL_YOK.has(tanim.id)) return;
   $('gorsel-not').textContent = GORSEL_NOT + (GORSEL_EK[tanim.id] ? ' ' + GORSEL_EK[tanim.id] : '');
-  const turler = [['sono', 'Sono-anatomi'], ['anatomi', 'Anatomi']];
+  const turler = [['sono', L({ tr: 'Sono-anatomi', en: 'Sonoanatomy', es: 'Sonoanatomía' })], ['anatomi', L({ tr: 'Anatomi', en: 'Anatomy', es: 'Anatomía' })]];
   for (const [dosya, ad] of turler) {
-    const src = `gorseller/${tanim.id}/${dosya}.webp`;
+    const src = `${KOK}gorseller/${tanim.id}/${dosya}.webp`;
     const b = document.createElement('button');
     b.className = 'gorsel';
     b.hidden = true;
-    b.innerHTML = `<img alt="${tanim.kisa || tanim.ad}: ${ad} çizimi" decoding="async"><span>${ad}</span>`;
-    b.onclick = () => buyukAc(src, `${tanim.ad} · ${ad} (Anesthesia Briefs çizimi; yapay zekâ ile oluşturulmuştur, gerçek görüntü değildir)`);
+    b.innerHTML = `<img alt="${tanim.kisa || tanim.ad}: ${L({ tr: `${ad} çizimi`, en: `${ad} illustration`, es: `ilustración: ${ad}` })}" decoding="async"><span>${ad}</span>`;
+    b.onclick = () => buyukAc(src, `${tanim.ad} · ${ad} (${L({ tr: 'Anesthesia Briefs çizimi; yapay zekâ ile oluşturulmuştur, gerçek görüntü değildir', en: 'Anesthesia Briefs illustration; AI-generated, not a real image', es: 'ilustración de Anesthesia Briefs; generada con inteligencia artificial, no es una imagen real' })})`);
     liste.appendChild(b);
     // Ayrı ön yükleme: gizli (display:none) bölümdeki <img> en düşük öncelikte kalır ve
     // sürekli çizim döngüsü varken yavaş bağlantıda hiç inmeyebilir (canlı sitede görüldü).
@@ -425,7 +434,7 @@ async function basla2() {
 }
 basla2().catch((e) => {
   console.error(e);
-  $('durum').textContent = 'Yükleme hatası: ' + e.message;
+  $('durum').textContent = L({ tr: 'Yükleme hatası: ', en: 'Loading error: ', es: 'Error de carga: ' }) + e.message;
 });
 
 window.addEventListener('keydown', (e) => {

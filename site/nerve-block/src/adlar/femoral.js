@@ -1,7 +1,7 @@
 // Ek Türkçe adlar: { MeshAdı: ['Türkçe ad', 'kısa açıklama'] } — anatomy.js NAMES'e eklenir
 // Femoral bölge: suprainguinal fasya iliaka ve PENG blokları için eklenen yapılar
 export default {
-  Articular_capsule_of_hip_jointr: ['Kalça eklemi kapsülü', 'Ön kapsül femoral, obturator ve aksesuar obturator sinirlerin eklem dallarıyla innerve edilir; PENG bloğunun hedefi bu dallardır (dallar modelde yok).'],
+  Articular_capsule_of_hip_jointr: ['Kalça eklemi kapsülü', 'Ön kapsül femoral ve obturator sinirlerin, varsa aksesuar obturator sinirin eklem dallarıyla innerve edilir; PENG bloğunun hedefi bu dallardır (dallar modelde yok).'],
   Transverse_part_of_iliofemoral_ligamentr: ['İliofemoral ligament (transvers kısım)', 'Kapsülün önünü güçlendirir; AİİS\'tan başlar.'],
   Descending_part_of_iliofemoral_ligamentr: ['İliofemoral ligament (inen kısım)', 'Kapsülün önünü güçlendirir; AİİS\'tan intertrokanterik çizgiye uzanır.'],
   Pubofemoral_ligamentr: ['Pubofemoral ligament', 'Kapsülün ön-alt kısmı; pubik ramustan başlar.'],

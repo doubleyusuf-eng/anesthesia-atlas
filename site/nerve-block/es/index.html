@@ -1,0 +1,130 @@
+<!-- Otomatik üretildi: node tools/build-pages.mjs — site/index.html düzenlenir -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atlas de Bloqueos Nerviosos</title>
+<meta name="description" content="18 bloqueos ecoguiados de nervios periféricos y de planos fasciales: anatomía 3D relevante a partir de datos anatómicos reales, sonoanatomía, colocación de la sonda, trayectoria de la aguja y difusión del anestésico local. Realidad mixta en Meta Quest 3. Solo con fines educativos.">
+<link rel="canonical" href="https://atlas.anesthesiabriefs.com/nerve-block/es/">
+<link rel="alternate" hreflang="tr" href="https://atlas.anesthesiabriefs.com/nerve-block/">
+<link rel="alternate" hreflang="en" href="https://atlas.anesthesiabriefs.com/nerve-block/en/">
+<link rel="alternate" hreflang="es" href="https://atlas.anesthesiabriefs.com/nerve-block/es/">
+<link rel="alternate" hreflang="x-default" href="https://atlas.anesthesiabriefs.com/nerve-block/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlas de Anestesia">
+<meta property="og:title" content="Atlas de Bloqueos Nerviosos">
+<meta property="og:description" content="18 bloqueos ecoguiados: anatomía 3D, colocación de la sonda, trayectoria de la aguja y difusión del anestésico local. Realidad mixta en Meta Quest 3.">
+<meta property="og:url" content="https://atlas.anesthesiabriefs.com/nerve-block/es/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="../theme.js"></script>
+<script type="importmap">
+  { "imports": { "three": "../vendor/three.module.min.js", "three/addons/": "../vendor/addons/" } }
+</script>
+<link rel="stylesheet" href="../src/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h8v4h-8z"/><path d="M5.5 7.5v2h4v-2"/><path d="M14.5 3l5 11.5"/><path d="M2.5 19.5c3-2.6 6 .9 9.5-1.6s6.5.9 9.5-1.6"/></svg>
+      <span>Atlas de Bloqueos Nerviosos</span>
+    </a>
+    <nav class="topnav" aria-label="Navegación">
+      <a class="nav-hub" href="https://atlas.anesthesiabriefs.com/es/" title="Todos los atlas">Todos los atlas</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Idioma"><a href="../" lang="tr" hreflang="tr">TR</a><a href="../en/" lang="en" hreflang="en">EN</a><a href="../es/" lang="es" hreflang="es" aria-current="true">ES</a></div>
+  </div>
+</header>
+
+<main class="uygulama">
+  <div id="sahne"><div id="durum"></div></div>
+  <aside>
+    <div class="blok-ust">
+      <label class="blok-sec"><span>Bloqueo</span><select id="blok-sec" aria-label="Selección del bloqueo"></select></label>
+      <h1 id="blok-ad">Bloqueo nervioso</h1>
+    </div>
+
+    <section class="adim">
+      <div class="adim-ust">
+        <span id="adim-no"></span>
+        <div id="noktalar"></div>
+      </div>
+      <h2 id="adim-baslik"></h2>
+      <p id="adim-metin"></p>
+      <div class="gezinti">
+        <button id="onceki">◀ Anterior</button>
+        <button id="sonraki">Siguiente ▶</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>Capas</h3>
+      <div id="katmanlar"></div>
+    </section>
+
+    <section id="gorseller" hidden>
+      <h3>Ilustraciones · Anesthesia Briefs</h3>
+      <div class="gorsel-liste"></div>
+      <p class="kucuk" id="gorsel-not"></p>
+    </section>
+
+    <section id="secili" hidden>
+      <h3>Estructura seleccionada</h3>
+      <p id="secili-ad" class="kalin"></p>
+      <p id="secili-metin"></p>
+      <p id="secili-kaynak" class="kucuk"></p>
+    </section>
+
+    <section>
+      <h3>Meta Quest 3</h3>
+      <button id="ar-dugme" class="ar" disabled>Abrir en realidad mixta</button>
+      <p id="ar-durum" class="kucuk"></p>
+    </section>
+
+    <div class="aside-alt">
+      <p id="olcum" class="kucuk"></p>
+      <p class="kucuk"><b>Solo con fines educativos;</b> no es una guía para la práctica clínica. La anatomía procede de un único cuerpo modelo; existen variaciones individuales. Haga clic en una estructura para ver su nombre, su descripción y su fuente.</p>
+    </div>
+  </aside>
+</main>
+
+<div id="buyuk" class="buyuk" hidden role="dialog" aria-modal="true" aria-label="Ilustración">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="buyuk-kapat" aria-label="Cerrar">✕</button>
+</div>
+
+<footer>
+  <div class="wrap foot-brand">
+    <div class="foot-name">
+      <span class="foot-title">Atlas de Bloqueos Nerviosos</span>
+      <span class="foot-partners">
+        <span class="foot-by">
+          <a class="ab-logo-link" href="https://www.anesthesiabriefs.com/"><img class="ab-logo ab-light" src="../brand/ab-logo.png" alt="Anesthesia Briefs" width="917" height="309" loading="lazy" decoding="async"><img class="ab-logo ab-dark" src="../brand/ab-logo-white.png" alt="Anesthesia Briefs" width="917" height="309" loading="lazy" decoding="async"></a>
+          <span class="partner-divider" aria-hidden="true"></span>
+          <img class="ar-logo ab-light" src="../brand/anestezi-rehberi.png" alt="Anestezi Rehberi" width="291" height="320" loading="lazy" decoding="async"><img class="ar-logo ab-dark" src="../brand/anestezi-rehberi-white.png" alt="Anestezi Rehberi" width="291" height="320" loading="lazy" decoding="async">
+        </span>
+        <span class="foot-credit">Elaborado por Anesthesia Briefs y Anestezi Rehberi.</span>
+      </span>
+    </div>
+  </div>
+  <div class="wrap foot-txt">
+    <span>Este atlas tiene fines exclusivamente educativos; no sustituye el juicio clínico, los protocolos institucionales ni la formación práctica. Las profundidades y los ángulos se midieron en un único cuerpo modelo.</span>
+    <span>Anatomía 3D: <a href="https://github.com/LluisV/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (Lluís Vinent), <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a> (DBCLS). Los modelos anatómicos 3D de este sitio (<code>models/</code>) están adaptados de estos datos y tienen licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Algunas estructuras que no existen en la fuente se derivaron o se dibujaron de forma esquemática y están rotuladas como tales.</span>
+    <span>La imagen ecográfica virtual se genera en el navegador a partir del corte del modelo 3D en el plano de la sonda; no es una imagen ecográfica real. El modelo de sonda es un Clarius L7 HD3 (del modelo del Atlas de Monitorización Avanzada); la sonda puede tomarse en la escena y deslizarse sobre la piel. Las ilustraciones de sonoanatomía y anatomía del panel lateral proceden de la aplicación Anesthesia Briefs y son imágenes didácticas explicativas generadas con inteligencia artificial.</span>
+    <span>Atlas hermanos: <a href="https://atlas.anesthesiabriefs.com/anesthesia-machine/es/">Atlas de la Máquina de Anestesia</a> · <a href="https://atlas.anesthesiabriefs.com/advanced-monitoring/es/">Atlas de Monitorización Avanzada</a> · <a href="https://atlas.anesthesiabriefs.com/mechanical-ventilation/es/">Atlas de Ventilación Mecánica</a> · <a href="https://atlas.anesthesiabriefs.com/blood-gas/es/">Atlas de Gasometría</a></span>
+    <span>Contacto: <a href="mailto:support@anesthesiabriefs.com">support@anesthesiabriefs.com</a></span>
+    <span>© 2026 Anesthesia Briefs y Anestezi Rehberi. Todos los derechos reservados sobre la aplicación y los textos; modelos anatómicos 3D CC BY-SA 4.0.</span>
+    <div class="visitor-stats" id="visitor-stats" data-site="atlas" hidden><span data-k="active"><i class="live" aria-hidden="true"></i><b class="v">–</b> activos ahora</span><span data-k="today">Hoy <b class="v">–</b></span><span data-k="month">Este mes <b class="v">–</b></span></div>
+  </div>
+</footer>
+<script>/* Visitor counter only on the live site */
+if (location.hostname === 'atlas.anesthesiabriefs.com') { const s = document.createElement('script'); s.src = '../visitors.js'; s.defer = true; document.head.appendChild(s); }</script>
+<script type="module" src="../src/main.js"></script>
+</body>
+</html>

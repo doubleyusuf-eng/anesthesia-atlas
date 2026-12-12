@@ -15,8 +15,7 @@ const ATLASES = [
   { id: 'advanced-monitoring', status: 'live', img: 'img/advanced-monitoring.jpg', w: 900, h: 846, tone: 'teal' },
   { id: 'mechanical-ventilation', status: 'live', svg: 'vent', tone: 'orange' },
   { id: 'blood-gas', status: 'live', svg: 'gas', tone: 'wine' },
-  // Turkish only for now: live in TR; the EN/ES cards say "coming soon" until the atlas is translated
-  { id: 'nerve-block', status: 'live', langs: ['tr'], img: 'img/nerve-block.jpg', w: 800, h: 800, tone: 'violet' },
+  { id: 'nerve-block', status: 'live', langs: ['tr', 'en', 'es'], img: 'img/nerve-block.jpg', w: 800, h: 800, tone: 'violet' },
   // Turkish and English live; the ES card says "coming soon" until the Spanish edition exists
   { id: 'edaic', status: 'live', langs: ['tr', 'en'], svg: 'exam', tone: 'gold' },
 ];
@@ -111,7 +110,7 @@ const T = {
       },
       'nerve-block': {
         name: 'Nerve Block Atlas',
-        text: '18 ultrasound-guided peripheral nerve and fascial plane blocks on real anatomical data: relevant anatomy, sono-anatomy, probe placement, needle path and local anaesthetic spread, also in mixed reality on Meta Quest 3. English edition in preparation.',
+        text: '18 ultrasound-guided peripheral nerve and fascial plane blocks on real anatomical data: relevant anatomy, sono-anatomy, probe placement, needle path and local anaesthetic spread, also in mixed reality on Meta Quest 3.',
         facts: [['18', 'blocks'], ['8', 'body regions'], ['6', 'steps'], ['AR', 'Quest 3']],
         alt: '3D anatomy of the neck and shoulder: brachial plexus, vessels, ultrasound probe and a needle advancing for an interscalene block',
       },
@@ -164,7 +163,7 @@ const T = {
       },
       'nerve-block': {
         name: 'Atlas de Bloqueos Nerviosos',
-        text: '18 bloqueos ecoguiados de nervio periférico y de plano fascial sobre datos anatómicos reales: anatomía relevante, sonoanatomía, colocación de la sonda, trayecto de la aguja y difusión del anestésico local, también en realidad mixta con Meta Quest 3. Edición en español en preparación.',
+        text: '18 bloqueos ecoguiados de nervio periférico y de plano fascial sobre datos anatómicos reales: anatomía relevante, sonoanatomía, colocación de la sonda, trayecto de la aguja y difusión del anestésico local, también en realidad mixta con Meta Quest 3.',
         facts: [['18', 'bloqueos'], ['8', 'regiones'], ['6', 'pasos'], ['RA', 'Quest 3']],
         alt: 'Anatomía 3D del cuello y el hombro: plexo braquial, vasos, sonda ecográfica y una aguja que avanza para un bloqueo interescalénico',
       },

@@ -7,6 +7,9 @@ import adSirt from './adlar/sirt.js';
 import adKarin from './adlar/karin.js';
 import adFemoral from './adlar/femoral.js';
 import adAlt from './adlar/alt.js';
+import adEn from './adlar/en.js';
+import adEs from './adlar/es.js';
+import { DIL, L } from './dil.js';
 
 export const LAYERS = {
   deri: { renk: 0xe9b79c, opak: 0.34 },
@@ -22,13 +25,13 @@ export const LAYERS = {
 
 // Kullanıcının açıp kapattığı gruplar → model katmanları
 export const TOGGLES = [
-  ['deri', 'Deri', ['deri']],
-  ['kas', 'Kaslar', ['kas']],
-  ['fasya', 'Fasya iliaka', ['fasya']],
-  ['damar', 'Damarlar', ['arter', 'ven']],
-  ['sinir', 'Sinirler', ['sinir']],
-  ['kemik', 'Kemik ve bağ', ['kemik', 'bag']],
-  ['organ', 'Organlar', ['organ']],
+  ['deri', L({ tr: 'Deri', en: 'Skin', es: 'Piel' }), ['deri']],
+  ['kas', L({ tr: 'Kaslar', en: 'Muscles', es: 'Músculos' }), ['kas']],
+  ['fasya', L({ tr: 'Fasya iliaka', en: 'Fascia iliaca', es: 'Fascia ilíaca' }), ['fasya']],
+  ['damar', L({ tr: 'Damarlar', en: 'Vessels', es: 'Vasos' }), ['arter', 'ven']],
+  ['sinir', L({ tr: 'Sinirler', en: 'Nerves', es: 'Nervios' }), ['sinir']],
+  ['kemik', L({ tr: 'Kemik ve bağ', en: 'Bone and ligament', es: 'Hueso y ligamento' }), ['kemik', 'bag']],
+  ['organ', L({ tr: 'Organlar', en: 'Organs', es: 'Órganos' }), ['organ']],
 ];
 
 // [Türkçe ad, kısa açıklama]
@@ -78,7 +81,7 @@ export const NAMES = {
   Posterior_cord_of_brachial_plexusr: ['Posterior kord', ''],
   Suprascapular_nerver: ['Supraskapular sinir', 'Üst trunkustan ayrılır; omuz ekleminin duyusunun önemli bir kısmını taşır.'],
   Dorsal_scapular_nerver: ['Dorsal skapular sinir', 'Orta skalen kasın içinden geçer; posterior interskalen yaklaşımda iğne yolunda olabilir.'],
-  Long_thoracic_nerver: ['Uzun torasik sinir', 'C5–C7; orta skalen kasın içinden geçer, serratus anterioru innerve eder.'],
+  Long_thoracic_nerver: ['Uzun torasik sinir', 'C5–C7; üst kökleri (C5–C6) çoğunlukla orta skalen kasın içinden geçer, C7 kökü genellikle önünden. Serratus anterioru innerve eder.'],
   'Vagus_nerve_(X)r': ['Vagus siniri', 'Karotis kılıfında, karotis arter ile internal juguler venin arasında ve arkasında.'],
   'Accessory_nerve_(XI)r': ['Aksesuar sinir', 'Posterior servikal üçgeni çaprazlar.'],
   Right_subclavian_artery: ['Subklavyen arter', 'Ön ve orta skalen arasından geçip 1. kaburganın üzerinden aşar; supraklaviküler blokta pleksus bunun lateralindedir.'],
@@ -102,12 +105,12 @@ export const NAMES = {
   Suprascapular_veinr: ['Supraskapular ven', ''],
   Axillary_veinr: ['Aksiller ven', ''],
   Scalenus_anterior_muscler: ['Ön skalen kas', 'Pleksus kökleri bunun arkasından (lateralinden) çıkar; frenik sinir ön yüzünde iner.'],
-  Scalenus_medius_muscler: ['Orta skalen kas', 'İnterskalen oluğun arka duvarı; dorsal skapular ve uzun torasik sinirler içinden geçer.'],
+  Scalenus_medius_muscler: ['Orta skalen kas', 'İnterskalen oluğun arka duvarı; dorsal skapular sinir ve uzun torasik sinirin üst kökleri içinden geçer.'],
   Scalenus_posterior_muscler: ['Arka skalen kas', ''],
   Sternocleidomastoid_muscler: ['Sternokleidomastoid (SKM)', 'İnterskalen oluk bu kasın lateral (arka) kenarının arkasındadır.'],
   Omohyoid_muscler: ['Omohiyoid', 'Alt karnı posterior servikal üçgeni çaprazlar; supraklaviküler görüntüde pleksusun üzerinde görülebilir.'],
   Levator_scapulaer: ['Levator skapula', ''],
-  Ascending_part_of_trapezius_muscler: ['Trapezius (üst lifler)', ''],
+  Ascending_part_of_trapezius_muscler: ['Trapezius (alt lifler)', ''],
   Subclavius_muscler: ['Subklavius', ''],
   Sternohyoid_muscler: ['Sternohiyoid', ''],
   Sternothyroid_muscler: ['Sternotiroid', ''],
@@ -135,7 +138,7 @@ export const NAMES = {
   Thyroid_gland: ['Tiroid bezi', ''],
   Trachea: ['Trakea', ''],
   // ---- Uyluk / diz ----
-  Sciatic_nerver: ['Siyatik sinir', 'Popliteal fossanın üst köşesinde tibial ve ortak peroneal sinirlere ayrılır.'],
+  Sciatic_nerver: ['Siyatik sinir', 'Genellikle popliteal fossanın üst köşesi yakınında tibial ve ortak peroneal sinirlere ayrılır; ayrılma seviyesi değişkendir.'],
   Tibial_nerver: ['Tibial sinir', 'Siyatiğin medial dalı; popliteal damarların yüzeyelinde.'],
   Common_fibular_nerver: ['Ortak peroneal (fibular) sinir', 'Siyatiğin lateral dalı; biseps femoris tendonu boyunca fibula başına uzanır.'],
   Posterior_femoral_cutaneous_nerver: ['Posterior femoral kutanöz sinir', ''],
@@ -148,7 +151,7 @@ export const NAMES = {
   Popliteal_veinr: ['Popliteal ven', 'Arterin yüzeyelinde ve lateralinde; basıyla kollabe olur.'],
   Small_saphenous_veinr: ['Küçük safen ven', ''],
   Vastus_intermedius_muscler: ['Vastus intermedius', ''],
-  Adductor_magnusr: ['Adduktor magnus', 'Adduktor kanalın posterior duvarı; hiatusu bu kasın tendonu oluşturur.'],
+  Adductor_magnusr: ['Adduktor magnus', 'Adduktor kanalın distal posterior duvarı; adduktor hiatus, bu kasın adduktor ve hamstring kısımlarının tutunmaları arasındaki açıklıktır.'],
   Adductor_brevisr: ['Adduktor brevis', ''],
   Gracilis_muscler: ['Grasilis', ''],
   Semitendinosus_muscler: ['Semitendinozus', 'Popliteal fossanın üst-medial sınırı.'],
@@ -162,9 +165,9 @@ export const NAMES = {
   Fibular: ['Fibula', ''],
   // ---- Karın duvarı ----
   Intercostal_nervesr: ['İnterkostal sinirler (torasik ön dallar)', 'Kaburgaların alt kenarı boyunca, internal ve en içteki interkostal kaslar arasında seyreder; lateral ve ön deri dalları göğüs ve karın duvarını innerve eder. T7–T11 ön dalları karında internal oblik ile transversus abdominis arasındaki planda (TAP) ilerler.'],
-  Iliohypogastric_nerver: ['İliyohipogastrik sinir (L1)', 'Krestin önünde TAP planına girer.'],
+  Iliohypogastric_nerver: ['İliyohipogastrik sinir (L1)', 'İliak krestin ön kısmının üzerinde transversus abdominisi delerek TAP planına girer.'],
   'Ilio-inguinal_nerver': ['İlioinguinal sinir (L1)', ''],
-  Inferior_epigastric_arteryr: ['İnferior epigastrik arter', 'Rektus kılıfının arkasında.'],
+  Inferior_epigastric_arteryr: ['İnferior epigastrik arter', 'Rektus kılıfına girer ve rektus abdominisin arka yüzü boyunca yükselir; rektus kılıfı bloğunda Doppler ile aranır.'],
   Superior_epigastric_arteryr: ['Süperior epigastrik arter', ''],
   Subcostal_arteryr: ['Subkostal arter', ''],
   Lumbar_arteriesr: ['Lomber arterler', ''],
@@ -228,7 +231,7 @@ export async function loadAnatomy(url) {
     if (layer === 'deri') rontgenDeri(o.material);
     o.userData.baseColor = renk;
     o.userData.baseOpacity = def.opak;
-    const [ad, aciklama] = NAMES[o.name] || [o.name.replace(/_/g, ' '), ''];
+    const [ad, aciklama] = (DIL === 'en' ? adEn : DIL === 'es' ? adEs : {})[o.name] || NAMES[o.name] || [o.name.replace(/_/g, ' '), ''];
     o.userData.ad = ad;
     o.userData.aciklama = aciklama;
     parts.set(o.name, o);

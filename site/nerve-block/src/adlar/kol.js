@@ -13,7 +13,7 @@ export default {
   Median_nerver: ['Median sinir', 'Lateral ve medial kordlardan oluşur. Aksillada sıklıkla arterin anterolateralinde, yüzeyel tarafta; konumu kişiden kişiye değişir.'],
   Ulnar_nerver: ['Ulnar sinir', 'Medial korddan. Aksillada sıklıkla arterin medialinde, arter ile ven arasında; konumu kişiden kişiye değişir.'],
   Radial_nerver: ['Radial sinir', 'Posterior korddan. Aksillada sıklıkla arterin derin-arka tarafında, latissimus dorsi–teres majör ortak tendonu üzerinde; sonra humerusun arkasına geçer.'],
-  Musculocutaneous_nerver: ['Muskulokutan sinir', 'Lateral korddan. Aksillada erken ayrılır, korakobrakiyalisi deler ve biseps ile korakobrakiyalis arasında ilerler; aksiller blokta ayrıca bloklanır.'],
+  Musculocutaneous_nerver: ['Muskulokutan sinir', 'Lateral korddan. Aksillada erken ayrılır ve biseps ile korakobrakiyalis arasında görülür; genellikle korakobrakiyalisi deler, distalde biseps ile brakiyalis arasında ilerler. Aksiller blokta ayrıca bloklanır.'],
   Medial_brachial_cutaneous_nerver: ['Medial brakiyal kutanöz sinir', 'Kolun iç yüzünün derisi. İnterkostobrakiyal sinirle birlikte turnike ağrısında önemlidir; aksiller kılıfın dışında kalabilir.'],
   Medial_antebrachial_cutaneous_nerver: ['Medial antebrakiyal kutanöz sinir', 'Medial korddan; ön kolun iç yüzünün derisi.'],
   Lateral_antebrachial_cutaneous_nerver: ['Lateral antebrakiyal kutanöz sinir', 'Muskulokutan sinirin duyusal devamı; ön kolun dış yüzünün derisi.'],

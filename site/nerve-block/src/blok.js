@@ -4,9 +4,10 @@ import * as THREE from 'three';
 import { partVertices } from './anatomy.js';
 import { makeLabel } from './labels.js';
 import { clariusL7 } from './clarius.js';
+import { ondalik } from './dil.js';
 
 export const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
-export const fmt = (x) => x.toFixed(1).replace('.', ',');
+export const fmt = (x) => ondalik(x.toFixed(1));
 export const RENK = {
   SARI: '#f5d02f', KIRMIZI: '#ff5a4d', MAVI: '#5b8cff', YESIL: '#4fd1b8', BEYAZ: '#e8e8e8',
   PEMBE: '#ff4fd8', CAMGOBEGI: '#3ff0ff', KAS: '#e07a5f', PROB: '#35e07a', KESIT: '#9fd8ff', KEMIK: '#f3ead6', ORGAN: '#f0a3b4',

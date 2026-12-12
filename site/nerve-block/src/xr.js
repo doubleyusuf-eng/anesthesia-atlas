@@ -1,5 +1,6 @@
 // Quest 3 karma gerçeklik (WebXR immersive-ar): yerleştirme, tutup taşıma, iki elle büyütme, 3D menü paneli.
 import * as THREE from 'three';
+import { L } from './dil.js';
 
 // "Masaya yatır" pozisyonları: modelin Euler dönüşü (x, y, z). Model koordinatı: +x hastanın solu, +y kraniyal, +z anterior.
 export const YATIS = {
@@ -41,24 +42,24 @@ class Panel3D {
       ogeler.forEach((o, i) => d.push({ ...o, x: 36 + i * (gw + bos), y, w: gw, h }));
     };
     satir(570, 92, [
-      { id: 'onceki', metin: '◀  Önceki', pasif: app.adim === 0 },
-      { id: 'sonraki', metin: 'Sonraki  ▶', pasif: app.adim === app.blok.steps.length - 1 },
+      { id: 'onceki', metin: L({ tr: '◀  Önceki', en: '◀  Previous', es: '◀  Anterior' }), pasif: app.adim === 0 },
+      { id: 'sonraki', metin: L({ tr: 'Sonraki  ▶', en: 'Next  ▶', es: 'Siguiente  ▶' }), pasif: app.adim === app.blok.steps.length - 1 },
     ]);
     const tg = app.mevcutGruplar().map(([key, ad]) => ({ id: 'k:' + key, metin: ad, acik: app.grupAcik(key) }));
     const yarim = Math.ceil(tg.length / 2);
     satir(682, 80, tg.slice(0, yarim));
     if (tg.length > yarim) satir(774, 80, tg.slice(yarim));
     satir(870, 80, [
-      { id: 'etiket', metin: 'Etiketler', acik: app.etiketler },
-      { id: 'yatir', metin: app.model.rotation.x !== 0 ? 'Ayağa kaldır' : 'Masaya yatır' },
-      { id: 'buyut', metin: 'Büyüt +' },
-      { id: 'kucult', metin: 'Küçült −' },
+      { id: 'etiket', metin: L({ tr: 'Etiketler', en: 'Labels', es: 'Etiquetas' }), acik: app.etiketler },
+      { id: 'yatir', metin: app.model.rotation.x !== 0 ? L({ tr: 'Ayağa kaldır', en: 'Stand upright', es: 'Poner de pie' }) : L({ tr: 'Masaya yatır', en: 'Lay on table', es: 'Tumbar en la mesa' }) },
+      { id: 'buyut', metin: L({ tr: 'Büyüt +', en: 'Enlarge +', es: 'Ampliar +' }) },
+      { id: 'kucult', metin: L({ tr: 'Küçült −', en: 'Shrink −', es: 'Reducir −' }) },
     ]);
     satir(966, 80, [
-      { id: 'blok-', metin: '◀ Blok' },
-      { id: 'sifirla', metin: 'Önüme getir' },
-      { id: 'blok+', metin: 'Blok ▶' },
-      { id: 'cik', metin: 'AR\'dan çık' },
+      { id: 'blok-', metin: L({ tr: '◀ Blok', en: '◀ Block', es: '◀ Bloqueo' }) },
+      { id: 'sifirla', metin: L({ tr: 'Önüme getir', en: 'Bring in front of me', es: 'Traer delante de mí' }) },
+      { id: 'blok+', metin: L({ tr: 'Blok ▶', en: 'Block ▶', es: 'Bloqueo ▶' }) },
+      { id: 'cik', metin: L({ tr: 'AR\'dan çık', en: 'Exit AR', es: 'Salir de RA' }) },
     ]);
     this.dugmeler = d;
   }
@@ -76,7 +77,7 @@ class Panel3D {
     ctx.fillStyle = '#8fb8ff';
     ctx.font = '600 30px system-ui, sans-serif';
     ctx.textBaseline = 'top';
-    ctx.fillText(`${app.blokTanim.ad} · Adım ${app.adim + 1}/${app.blok.steps.length}`, 36, 30);
+    ctx.fillText(`${app.blokTanim.ad} · ${L({ tr: 'Adım', en: 'Step', es: 'Paso' })} ${app.adim + 1}/${app.blok.steps.length}`, 36, 30);
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 46px system-ui, sans-serif';
     ctx.fillText(st.baslik, 36, 72);
@@ -208,12 +209,12 @@ export async function setupXR(app, dugme, durum) {
   if (!destek) {
     dugme.disabled = true;
     durum.textContent = window.isSecureContext
-      ? 'Bu tarayıcı karma gerçekliği (WebXR AR) desteklemiyor. Sayfayı Meta Quest 3 tarayıcısında açın.'
-      : 'AR için sayfa HTTPS (veya localhost) üzerinden açılmalı.';
+      ? L({ tr: 'Bu tarayıcı karma gerçekliği (WebXR AR) desteklemiyor. Sayfayı Meta Quest 3 tarayıcısında açın.', en: 'This browser does not support mixed reality (WebXR AR). Open the page in the Meta Quest 3 browser.', es: 'Este navegador no admite realidad mixta (WebXR AR). Abra la página en el navegador de Meta Quest 3.' })
+      : L({ tr: 'AR için sayfa HTTPS (veya localhost) üzerinden açılmalı.', en: 'For AR, the page must be opened over HTTPS (or localhost).', es: 'Para RA, la página debe abrirse mediante HTTPS (o localhost).' });
     return { guncelle() {} };
   }
   dugme.disabled = false;
-  durum.textContent = 'Düğmeye basın; model önünüzde gerçek boyutta belirir. Tetik ya da çimdik: seç/tut (probu tutup deriye koyabilirsiniz), iki elle: büyüt-küçült.';
+  durum.textContent = L({ tr: 'Düğmeye basın; model önünüzde gerçek boyutta belirir. Tetik ya da çimdik: seç/tut (probu tutup deriye koyabilirsiniz), iki elle: büyüt-küçült.', en: 'Press the button; the model appears in front of you at real size. Trigger or pinch: select/grab (you can pick up the probe and place it on the skin); two hands: enlarge/shrink.', es: 'Pulse el botón; el modelo aparece delante de usted a tamaño real. Gatillo o pellizco: seleccionar/agarrar (puede tomar la sonda y colocarla sobre la piel); con dos manos: ampliar/reducir.' });
 
 
   // ---- Kumandalar / eller ----
@@ -325,7 +326,7 @@ export async function setupXR(app, dugme, durum) {
       await renderer.xr.setSession(session);
       basladi(session);
     } catch (e) {
-      durum.textContent = 'AR başlatılamadı: ' + e.message;
+      durum.textContent = L({ tr: 'AR başlatılamadı: ', en: 'Could not start AR: ', es: 'No se pudo iniciar la RA: ' }) + e.message;
     }
   };
 

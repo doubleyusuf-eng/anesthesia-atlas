@@ -13,7 +13,45 @@
 //  4. Nokta yayılım işlevi (yanal geniş, eksenel dar; derinlikle genişler) ile karmaşık bulanıklaştırma → zarf →
 //     logaritmik sıkıştırma (kazanç, dinamik aralık).
 import * as THREE from 'three';
+import { L, ondalik } from './dil.js';
 import { L7 } from './clarius.js';
+
+// Arayüz metinleri (tr | en | es)
+const T = {
+  usg: L({ tr: 'USG', en: 'US', es: 'US' }),
+  baslik: L({ tr: 'Clarius L7 · sanal', en: 'Clarius L7 · virtual', es: 'Clarius L7 · virtual' }),
+  gorunum: L({ tr: 'Görünüm', en: 'View', es: 'Vista' }),
+  ikisi: L({ tr: 'İkisi', en: 'Both', es: 'Ambos' }),
+  anat: L({ tr: 'Anatomi', en: 'Anatomy', es: 'Anatomía' }),
+  usgEt: L({ tr: 'USG etiketleri', en: 'US labels', es: 'Etiquetas de ecografía' }),
+  etiket: L({ tr: 'Etiket', en: 'Labels', es: 'Etiquetas' }),
+  gizleT: L({ tr: 'Sanal USG\'yi gizle', en: 'Hide virtual US', es: 'Ocultar ecografía virtual' }),
+  gizle: L({ tr: 'Gizle', en: 'Hide', es: 'Ocultar' }),
+  prob: L({ tr: 'Prob', en: 'Probe', es: 'Sonda' }),
+  dondurQ: L({ tr: 'Döndür (Q / tekerlek)', en: 'Rotate (Q / wheel)', es: 'Rotar (Q / rueda)' }),
+  dondurE: L({ tr: 'Döndür (E / tekerlek)', en: 'Rotate (E / wheel)', es: 'Rotar (E / rueda)' }),
+  solaD: L({ tr: 'Sola döndür', en: 'Rotate left', es: 'Rotar a la izquierda' }),
+  sagaD: L({ tr: 'Sağa döndür', en: 'Rotate right', es: 'Rotar a la derecha' }),
+  egW: L({ tr: 'Eğ (W / Shift+tekerlek)', en: 'Tilt (W / Shift+wheel)', es: 'Inclinar (W / Mayús+rueda)' }),
+  egS: L({ tr: 'Eğ (S / Shift+tekerlek)', en: 'Tilt (S / Shift+wheel)', es: 'Inclinar (S / Mayús+rueda)' }),
+  eg: L({ tr: 'Eğ', en: 'Tilt', es: 'Inclinar' }),
+  obur: L({ tr: 'Öbür yana eğ', en: 'Tilt the other way', es: 'Inclinar hacia el otro lado' }),
+  derinlik: L({ tr: 'Derinlik', en: 'Depth', es: 'Profundidad' }),
+  dAz: L({ tr: 'Derinliği azalt', en: 'Decrease depth', es: 'Reducir profundidad' }),
+  dArt: L({ tr: 'Derinliği artır', en: 'Increase depth', es: 'Aumentar profundidad' }),
+  kazanc: L({ tr: 'Kazanç', en: 'Gain', es: 'Ganancia' }),
+  oneriT: L({ tr: 'Probu bu adımın önerilen konumuna getir', en: 'Move the probe to this step\'s suggested position', es: 'Llevar la sonda a la posición sugerida para este paso' }),
+  oneri: L({ tr: 'Önerilen konum', en: 'Suggested position', es: 'Posición sugerida' }),
+  ipucu: L({ tr: 'Probu sahnede tutup deride gezdirin · tekerlek: döndür · Shift+tekerlek: eğ · çift tık: probu oraya koy · klavye: Q/E, W/S, A/D, oklar', en: 'Grab the probe in the scene and slide it over the skin · wheel: rotate · Shift+wheel: tilt · double-click: place the probe there · keyboard: Q/E, W/S, A/D, arrows', es: 'Tome la sonda en la escena y deslícela sobre la piel · rueda: rotar · Mayús+rueda: inclinar · doble clic: colocar la sonda ahí · teclado: Q/E, W/S, A/D, flechas' }),
+  not: L({ tr: '3B modelin prob düzlemindeki kesitinden üretilen benzetim; gerçek USG görüntüsü değildir. Sol üstteki ● prob işaretinin (yeşil üçgen) tarafıdır.', en: 'A simulation generated from the 3D model cut in the probe plane; it is not a real ultrasound image. The ● at the top left marks the side of the probe marker (green triangle).', es: 'Simulación generada a partir del corte del modelo 3D en el plano de la sonda; no es una imagen ecográfica real. El ● de la esquina superior izquierda indica el lado de la marca de la sonda (triángulo verde).' }),
+  dokunma: L({ tr: 'Probu sahnede parmakla tutup deride gezdirin · döndürmek ve eğmek için düğmeler (basılı tutun)', en: 'Hold the probe in the scene with a finger and slide it over the skin · use the buttons to rotate and tilt (press and hold)', es: 'Sujete la sonda en la escena con el dedo y deslícela sobre la piel · use los botones para rotar e inclinar (mantenga pulsado)' }),
+  sanal: L({ tr: 'Sanal USG', en: 'Virtual US', es: 'Ecografía virtual' }),
+  igne: L({ tr: 'İğne', en: 'Needle', es: 'Aguja' }),
+  la: L({ tr: 'Lokal anestezik', en: 'Local anesthetic', es: 'Anestésico local' }),
+  bag: L({ tr: 'Bağ', en: 'Ligament', es: 'Ligamento' }),
+  ayni: L({ tr: 'Aynı kesit · anatomi', en: 'Same section · anatomy', es: 'Mismo corte · anatomía' }),
+  degmiyor: L({ tr: 'Prob deriye değmiyor', en: 'Probe is not touching the skin', es: 'La sonda no toca la piel' }),
+};
 
 // Sınıflar ve öncelik (aynı noktada birden çok yapı varsa yüksek öncelik görünür)
 const S = { DERI: 0, KAS: 1, FASYA: 2, ARTER: 3, VEN: 4, SINIR: 5, KOK: 6, KEMIK: 7, KIKIRDAK: 8, BAG: 9,
@@ -154,28 +192,28 @@ export class SanalUSG {
     kap.hidden = true;
     kap.innerHTML = `
       <div class="usg-ust">
-        <span class="usg-baslik">Clarius L7 · sanal</span>
-        <div class="usg-mod" role="group" aria-label="Görünüm">
-          <button data-mod="usg" aria-pressed="true">USG</button><button data-mod="anatomi" aria-pressed="false">Anatomi</button><button data-mod="ikisi" aria-pressed="false">İkisi</button>
+        <span class="usg-baslik">${T.baslik}</span>
+        <div class="usg-mod" role="group" aria-label="${T.gorunum}">
+          <button data-mod="usg" aria-pressed="true">${T.usg}</button><button data-mod="anatomi" aria-pressed="false">${T.anat}</button><button data-mod="ikisi" aria-pressed="false">${T.ikisi}</button>
         </div>
-        <button class="usg-etiket" aria-pressed="true" title="USG etiketleri">Etiket</button>
-        <button class="usg-kapat" title="Sanal USG'yi gizle" aria-label="Gizle">✕</button>
+        <button class="usg-etiket" aria-pressed="true" title="${T.usgEt}">${T.etiket}</button>
+        <button class="usg-kapat" title="${T.gizleT}" aria-label="${T.gizle}">✕</button>
       </div>
       <div class="usg-tuval"></div>
       <div class="usg-ayar">
-        <div class="usg-grup" role="group" aria-label="Prob">
-          <button data-is="sol" title="Döndür (Q / tekerlek)" aria-label="Sola döndür">↺</button><button data-is="sag" title="Döndür (E / tekerlek)" aria-label="Sağa döndür">↻</button><button data-is="eg-" title="Eğ (W / Shift+tekerlek)" aria-label="Eğ">⤺</button><button data-is="eg+" title="Eğ (S / Shift+tekerlek)" aria-label="Öbür yana eğ">⤻</button>
+        <div class="usg-grup" role="group" aria-label="${T.prob}">
+          <button data-is="sol" title="${T.dondurQ}" aria-label="${T.solaD}">↺</button><button data-is="sag" title="${T.dondurE}" aria-label="${T.sagaD}">↻</button><button data-is="eg-" title="${T.egW}" aria-label="${T.eg}">⤺</button><button data-is="eg+" title="${T.egS}" aria-label="${T.obur}">⤻</button>
         </div>
-        <div class="usg-grup" role="group" aria-label="Derinlik">
-          <button data-is="d-" title="Derinliği azalt" aria-label="Derinliği azalt">−</button><output class="usg-d">5,0 cm</output><button data-is="d+" title="Derinliği artır" aria-label="Derinliği artır">+</button>
+        <div class="usg-grup" role="group" aria-label="${T.derinlik}">
+          <button data-is="d-" title="${T.dAz}" aria-label="${T.dAz}">−</button><output class="usg-d">${ondalik('5.0')} cm</output><button data-is="d+" title="${T.dArt}" aria-label="${T.dArt}">+</button>
         </div>
-        <label class="usg-kazanc" title="Kazanç"><span>Kazanç</span><input type="range" min="-15" max="15" step="1" value="0" aria-label="Kazanç"></label>
-        <button data-is="oneri" class="usg-oneri" title="Probu bu adımın önerilen konumuna getir">Önerilen konum</button>
+        <label class="usg-kazanc" title="${T.kazanc}"><span>${T.kazanc}</span><input type="range" min="-15" max="15" step="1" value="0" aria-label="${T.kazanc}"></label>
+        <button data-is="oneri" class="usg-oneri" title="${T.oneriT}">${T.oneri}</button>
       </div>
-      <p class="usg-ipucu">Probu sahnede tutup deride gezdirin · tekerlek: döndür · Shift+tekerlek: eğ · çift tık: probu oraya koy · klavye: Q/E, W/S, A/D, oklar</p>
-      <p class="usg-not">3B modelin prob düzlemindeki kesitinden üretilen benzetim; gerçek USG görüntüsü değildir. Sol üstteki ● prob işaretinin (yeşil üçgen) tarafıdır.</p>`;
+      <p class="usg-ipucu">${T.ipucu}</p>
+      <p class="usg-not">${T.not}</p>`;
     kap.querySelector('.usg-tuval').appendChild(this.tuval);
-    if (window.matchMedia?.('(pointer: coarse)').matches) kap.querySelector('.usg-ipucu').textContent = 'Probu sahnede parmakla tutup deride gezdirin · döndürmek ve eğmek için düğmeler (basılı tutun)';
+    if (window.matchMedia?.('(pointer: coarse)').matches) kap.querySelector('.usg-ipucu').textContent = T.dokunma;
     for (const b of kap.querySelectorAll('[data-mod]')) b.onclick = () => this.modSec(b.dataset.mod);
     kap.querySelector('.usg-etiket').onclick = (e) => {
       this.etiketAcik = !this.etiketAcik;
@@ -208,7 +246,7 @@ export class SanalUSG {
     const ac = document.createElement('button');
     ac.className = 'usg-ac';
     ac.hidden = true;
-    ac.innerHTML = '<span aria-hidden="true">▣</span> Sanal USG';
+    ac.innerHTML = `<span aria-hidden="true">▣</span> ${T.sanal}`;
     ac.onclick = () => { this.kullaniciKapatti = false; this.gorunurluk(); };
     const yer = document.querySelector('.uygulama') || document.body;
     yer.appendChild(kap);
@@ -353,7 +391,7 @@ export class SanalUSG {
       c.scale.set(W / c.userData.taban.w0, D / c.userData.taban.h0, 1);
       c.position.y = -D / 2;
     }
-    if (this.dCikti) this.dCikti.textContent = `${(D * 100).toFixed(1).replace('.', ',')} cm`;
+    if (this.dCikti) this.dCikti.textContent = `${ondalik((D * 100).toFixed(1))} cm`;
     this.son = 0;
   }
 
@@ -459,7 +497,7 @@ export class SanalUSG {
         const c = eks.dot(b);
         parlak = Math.pow(Math.max(0, 1 - c * c), 1.3);
       }
-      this.nesneParca.push({ sinif: n.sinif, ad: n.sinif === S.IGNE ? 'İğne' : n.sinif === S.LA ? 'Lokal anestezik' : 'Bağ', parlak });
+      this.nesneParca.push({ sinif: n.sinif, ad: n.sinif === S.IGNE ? T.igne : n.sinif === S.LA ? T.la : T.bag, parlak });
       kes(this.olayN, n.pos, n.mesh.geometry.index ? n.mesh.geometry.index.array : null, n.d, n.x, n.y, p);
     }
     const NP = this.parcalar.length;
@@ -824,12 +862,12 @@ export class SanalUSG {
       c.fillStyle = '#c4d1dc';
       c.font = yazi(600, 12);
       if (tur === 'usg') {
-        c.fillText(`L7 · 10 MHz · ${(D * 100).toFixed(1).replace('.', ',')} cm`, x0 + 8 * f, ust / 2);
+        c.fillText(`L7 · 10 MHz · ${ondalik((D * 100).toFixed(1))} cm`, x0 + 8 * f, ust / 2);
         c.textAlign = 'right';
         c.fillStyle = '#8fa3b5';
         c.fillText(`G ${this.kazanc > 0 ? '+' : ''}${this.kazanc} dB`, x0 + pw - 8 * f, ust / 2);
         c.textAlign = 'left';
-      } else c.fillText('Aynı kesit · anatomi', x0 + 8 * f, ust / 2);
+      } else c.fillText(T.ayni, x0 + 8 * f, ust / 2);
       // prob işareti tarafı
       c.fillStyle = '#35e07a';
       c.beginPath(); c.arc(x0 + 10 * f, ust + 10 * f, 4 * f, 0, Math.PI * 2); c.fill();
@@ -844,7 +882,7 @@ export class SanalUSG {
       c.textAlign = 'left';
       if (tur === 'usg' && !temas) {
         c.fillStyle = 'rgba(220,230,240,.85)'; c.font = yazi(600, 13); c.textAlign = 'center';
-        c.fillText('Prob deriye değmiyor', x0 + pw / 2, ust + ph / 2);
+        c.fillText(T.degmiyor, x0 + pw / 2, ust + ph / 2);
         c.textAlign = 'left';
       }
       const ekran = (x, y) => [x0 + (W / 2 - x) / W * pw, ust + y / D * ph];

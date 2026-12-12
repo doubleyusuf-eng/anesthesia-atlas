@@ -1,0 +1,130 @@
+<!-- Otomatik üretildi: node tools/build-pages.mjs — site/index.html düzenlenir -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nerve Block Atlas</title>
+<meta name="description" content="18 ultrasound-guided peripheral nerve and fascial plane blocks: relevant 3D anatomy from real anatomical data, sonoanatomy, probe placement, needle path and local anesthetic spread. Mixed reality on Meta Quest 3. For education only.">
+<link rel="canonical" href="https://atlas.anesthesiabriefs.com/nerve-block/en/">
+<link rel="alternate" hreflang="tr" href="https://atlas.anesthesiabriefs.com/nerve-block/">
+<link rel="alternate" hreflang="en" href="https://atlas.anesthesiabriefs.com/nerve-block/en/">
+<link rel="alternate" hreflang="es" href="https://atlas.anesthesiabriefs.com/nerve-block/es/">
+<link rel="alternate" hreflang="x-default" href="https://atlas.anesthesiabriefs.com/nerve-block/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anesthesia Atlas">
+<meta property="og:title" content="Nerve Block Atlas">
+<meta property="og:description" content="18 ultrasound-guided blocks: 3D anatomy, probe placement, needle path and local anesthetic spread. Mixed reality on Meta Quest 3.">
+<meta property="og:url" content="https://atlas.anesthesiabriefs.com/nerve-block/en/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="../theme.js"></script>
+<script type="importmap">
+  { "imports": { "three": "../vendor/three.module.min.js", "three/addons/": "../vendor/addons/" } }
+</script>
+<link rel="stylesheet" href="../src/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h8v4h-8z"/><path d="M5.5 7.5v2h4v-2"/><path d="M14.5 3l5 11.5"/><path d="M2.5 19.5c3-2.6 6 .9 9.5-1.6s6.5.9 9.5-1.6"/></svg>
+      <span>Nerve Block Atlas</span>
+    </a>
+    <nav class="topnav" aria-label="Navigation">
+      <a class="nav-hub" href="https://atlas.anesthesiabriefs.com/en/" title="All atlases">All atlases</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><a href="../" lang="tr" hreflang="tr">TR</a><a href="../en/" lang="en" hreflang="en" aria-current="true">EN</a><a href="../es/" lang="es" hreflang="es">ES</a></div>
+  </div>
+</header>
+
+<main class="uygulama">
+  <div id="sahne"><div id="durum"></div></div>
+  <aside>
+    <div class="blok-ust">
+      <label class="blok-sec"><span>Block</span><select id="blok-sec" aria-label="Block selection"></select></label>
+      <h1 id="blok-ad">Nerve block</h1>
+    </div>
+
+    <section class="adim">
+      <div class="adim-ust">
+        <span id="adim-no"></span>
+        <div id="noktalar"></div>
+      </div>
+      <h2 id="adim-baslik"></h2>
+      <p id="adim-metin"></p>
+      <div class="gezinti">
+        <button id="onceki">◀ Previous</button>
+        <button id="sonraki">Next ▶</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>Layers</h3>
+      <div id="katmanlar"></div>
+    </section>
+
+    <section id="gorseller" hidden>
+      <h3>Illustrations · Anesthesia Briefs</h3>
+      <div class="gorsel-liste"></div>
+      <p class="kucuk" id="gorsel-not"></p>
+    </section>
+
+    <section id="secili" hidden>
+      <h3>Selected structure</h3>
+      <p id="secili-ad" class="kalin"></p>
+      <p id="secili-metin"></p>
+      <p id="secili-kaynak" class="kucuk"></p>
+    </section>
+
+    <section>
+      <h3>Meta Quest 3</h3>
+      <button id="ar-dugme" class="ar" disabled>Open in mixed reality</button>
+      <p id="ar-durum" class="kucuk"></p>
+    </section>
+
+    <div class="aside-alt">
+      <p id="olcum" class="kucuk"></p>
+      <p class="kucuk"><b>For education only;</b> not a guide for clinical practice. The anatomy comes from a single model body; individual variation exists. Click a structure to see its name, description and source.</p>
+    </div>
+  </aside>
+</main>
+
+<div id="buyuk" class="buyuk" hidden role="dialog" aria-modal="true" aria-label="Illustration">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="buyuk-kapat" aria-label="Close">✕</button>
+</div>
+
+<footer>
+  <div class="wrap foot-brand">
+    <div class="foot-name">
+      <span class="foot-title">Nerve Block Atlas</span>
+      <span class="foot-partners">
+        <span class="foot-by">
+          <a class="ab-logo-link" href="https://www.anesthesiabriefs.com/"><img class="ab-logo ab-light" src="../brand/ab-logo.png" alt="Anesthesia Briefs" width="917" height="309" loading="lazy" decoding="async"><img class="ab-logo ab-dark" src="../brand/ab-logo-white.png" alt="Anesthesia Briefs" width="917" height="309" loading="lazy" decoding="async"></a>
+          <span class="partner-divider" aria-hidden="true"></span>
+          <img class="ar-logo ab-light" src="../brand/anestezi-rehberi.png" alt="Anestezi Rehberi" width="291" height="320" loading="lazy" decoding="async"><img class="ar-logo ab-dark" src="../brand/anestezi-rehberi-white.png" alt="Anestezi Rehberi" width="291" height="320" loading="lazy" decoding="async">
+        </span>
+        <span class="foot-credit">Prepared by Anesthesia Briefs and Anestezi Rehberi.</span>
+      </span>
+    </div>
+  </div>
+  <div class="wrap foot-txt">
+    <span>This atlas is for education only; it does not replace clinical judgement, institutional protocols or hands-on training. Depths and angles were measured on a single model body.</span>
+    <span>3D anatomy: <a href="https://github.com/LluisV/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (Lluís Vinent), <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a> (DBCLS). The 3D anatomy models on this site (<code>models/</code>) are adapted from these data and are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" target="_blank" rel="noopener">CC BY-SA 4.0</a>. A few structures absent from the source were derived or drawn schematically and are labelled as such.</span>
+    <span>The virtual ultrasound image is generated in the browser from the section of the 3D model in the probe plane; it is not a real ultrasound image. The probe model is a Clarius L7 HD3 (from the model in the Advanced Monitoring Atlas); the probe can be grabbed in the scene and slid over the skin. The sonoanatomy and anatomy illustrations in the side panel come from the Anesthesia Briefs app and are AI-generated explanatory teaching images.</span>
+    <span>Sister atlases: <a href="https://atlas.anesthesiabriefs.com/anesthesia-machine/en/">Anesthesia Machine Atlas</a> · <a href="https://atlas.anesthesiabriefs.com/advanced-monitoring/en/">Advanced Monitoring Atlas</a> · <a href="https://atlas.anesthesiabriefs.com/mechanical-ventilation/en/">Mechanical Ventilation Atlas</a> · <a href="https://atlas.anesthesiabriefs.com/blood-gas/en/">Blood Gas Atlas</a></span>
+    <span>Contact: <a href="mailto:support@anesthesiabriefs.com">support@anesthesiabriefs.com</a></span>
+    <span>© 2026 Anesthesia Briefs and Anestezi Rehberi. All rights reserved for the application and texts; 3D anatomy models CC BY-SA 4.0.</span>
+    <div class="visitor-stats" id="visitor-stats" data-site="atlas" hidden><span data-k="active"><i class="live" aria-hidden="true"></i><b class="v">–</b> active now</span><span data-k="today">Today <b class="v">–</b></span><span data-k="month">This month <b class="v">–</b></span></div>
+  </div>
+</footer>
+<script>/* Visitor counter only on the live site */
+if (location.hostname === 'atlas.anesthesiabriefs.com') { const s = document.createElement('script'); s.src = '../visitors.js'; s.defer = true; document.head.appendChild(s); }</script>
+<script type="module" src="../src/main.js"></script>
+</body>
+</html>
