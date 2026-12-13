@@ -1,0 +1,9 @@
+/* Ders 37b: Pediatrik kardiyak anestezide değerlendirme, izlem ve ilaçlar (stiller kl37b- önekli) */
+[data-viz^="kl37b_"] .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl37b_"] .kl37b-koyu .sk-t { stroke: #10171b; }
+[data-viz^="kl37b_"] .sk-svg { overflow: hidden; }
+[data-viz^="kl37b_"] .sk-ust { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[data-viz^="kl37b_"] .seg { flex-wrap: wrap; }
+[data-viz^="kl37b_"] .seg[hidden], .kl37b-ek [hidden] { display: none !important; }
+.kl37b-ek button[aria-pressed="true"] { background: var(--accent); }
+[data-viz="kl37b_monitor"] .sk-cz-svg { max-height: 44rem; }

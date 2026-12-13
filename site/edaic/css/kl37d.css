@@ -1,0 +1,7 @@
+/* Klinik 37d: yalnız bu derse özgü stiller (kl37d- önekli) */
+[data-viz^="kl37d_"] .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl37d_"] .sk-svg { overflow: hidden; }
+[data-viz^="kl37d_"] .sk-ust { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kl37d-ek[hidden], .kl37d-kes[hidden] { display: none; }
+.kl37d-ek button[aria-pressed="true"] { background: var(--accent); }
+.kl37d-su { cursor: pointer; }

@@ -1,0 +1,4 @@
+/* Klinik 37e: bölüme özgü stiller (kl37e- önekli) */
+.kl37e-ek { margin-top: 8px; }
+.kl37e-ek[hidden] { display: none; }
+.kl37e-ek button[aria-pressed="true"] { background: var(--accent); }

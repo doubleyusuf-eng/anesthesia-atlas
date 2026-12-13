@@ -1,0 +1,9 @@
+/* Ders 37c: Pediatrik KPB (stiller kl37c- önekli) */
+[data-viz^="kl37c_"] .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl37c_"] .sk-svg { overflow: hidden; }
+[data-viz^="kl37c_"] .sk-ust { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[data-viz^="kl37c_"] .sk-t.kl37c-ters { fill: var(--paper); stroke: none; }
+[data-viz^="kl37c_"] .sk-t.kl37c-eko { fill: white; stroke: black; font-weight: 700; }
+[data-viz^="kl37c_"] [data-r]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.kl37c-lj { white-space: nowrap; }
+.kl37c-lj i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 4px 0 8px; vertical-align: -1px; }
