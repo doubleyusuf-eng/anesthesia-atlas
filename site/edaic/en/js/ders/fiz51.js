@@ -159,7 +159,7 @@
         <text x="4" y="10" class="f51-tk" style="font-weight:800">Relative permeability (log, relative to K⁺)</text>
         ${prow(34, 'K', 'P<tspan dy="3" style="font-size:10px">K</tspan><tspan dy="-3"> = 1</tspan>', 1)}${prow(66, 'Na', 'P<tspan dy="3" style="font-size:10px">Na</tspan><tspan dy="-3"> ≈ P</tspan><tspan dy="3" style="font-size:10px">K</tspan><tspan dy="-3">/100</tspan>', 0.01)}
         <g data-i="Cl"><text class="f51-cplab" x="40" y="94" class="f51-tk" style="fill:var(--ink)"></text><rect class="f51-cpbar" x="40" y="100" width="4" height="13" rx="3" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.5"/></g>
-        ${[1, 0.1, 0.01, 0.001].map((p, i) => `<line x1="${PX(p)}" x2="${PX(p)}" y1="118" y2="123" stroke="var(--muted)"/><text x="${PX(p)}" y="136" text-anchor="${i === 3 ? 'start' : i === 0 ? 'end' : 'middle'}" class="f51-tk">${['1', '0,1', '0,01', '0,001'][i]}</text>`).join('')}</svg></div></div>
+        ${[1, 0.1, 0.01, 0.001].map((p, i) => `<line x1="${PX(p)}" x2="${PX(p)}" y1="118" y2="123" stroke="var(--muted)"/><text x="${PX(p)}" y="136" text-anchor="${i === 3 ? 'start' : i === 0 ? 'end' : 'middle'}" class="f51-tk">${['1', '0.1', '0.01', '0.001'][i]}</text>`).join('')}</svg></div></div>
       <p class="f51-st" aria-live="polite"></p></div>`;
     const q = (s) => el.querySelector(s), st = { k: '' };
     let ion = 'K', cl = 'nor', state = 'ist', t = 0;

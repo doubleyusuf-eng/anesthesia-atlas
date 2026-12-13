@@ -86,7 +86,7 @@
     const ADW = [['Atmosphere'], ['Trachea'], ['Alveolus'], ['Pulmonary', 'capillary'], ['Artery'], ['Tissue', 'capillaries'], ['Mitochondrion']];
     const ADD = ['Atmosphere', 'Trachea', 'Alveolus', 'Pulmonary cap.', 'Artery', 'Tissue cap.', 'Mitochondrion'];
     const ETK = {
-      kpa: { v: ['21,2', '19,9', '13,3', '13,3', '13,0', '13,0', '&lt;5'], ven: '5,3', mitAlt: '≈1 in figure', past: '0,15–0,3 kPa', pastD: 'Pasteur 0.15–0.3 kPa' },
+      kpa: { v: ['21.2', '19.9', '13.3', '13.3', '13.0', '13.0', '&lt;5'], ven: '5.3', mitAlt: '≈1 in figure', past: '0.15–0.3 kPa', pastD: 'Pasteur 0.15–0.3 kPa' },
       mmhg: { v: ['159', '149', '100', '100', '98', '98', '&lt;38'], ven: '40', mitAlt: '≈8 in figure', past: '≈1–2 mmHg', pastD: 'Pasteur ≈1–2 mmHg' },
     };
     const CAP = {
@@ -107,9 +107,9 @@
       5: 'PaO₂ = 13.0 kPa (physiological shunt 2–5%)',
       6: 'Arterial end 13.0 kPa → venous end ≈5.3 kPa',
       7: 'Mitochondrion &lt; 5 kPa · Pasteur point 0.15–0.3 kPa',
-      8: '21,2 → 19,9 → 13,3 → 13,3 → 13,0 → 5,3 → &lt; 5 kPa',
+      8: '21.2 → 19.9 → 13.3 → 13.3 → 13.0 → 5.3 → &lt; 5 kPa',
     };
-    const TOP = { 2: '−1,3 kPa', 3: '−7,9 kPa', 4: '−7,9 kPa', 5: '−8,2 kPa', 6: '−15.9 kPa (down to the venous end)', 7: '≈ −20 kPa' };
+    const TOP = { 2: '−1.3 kPa', 3: '−7.9 kPa', 4: '−7.9 kPa', 5: '−8.2 kPa', 6: '−15.9 kPa (down to the venous end)', 7: '≈ −20 kPa' };
 
     /* geniş yerleşim: 1 kPa = 11,8 px, taban y 330 */
     const C = [[76, 140], [146, 210], [216, 280], [286, 350], [356, 420], [426, 530], [536, 596]];
@@ -562,7 +562,7 @@
       const yeni = hedef();
       if (yeni.some((v, i) => Math.abs(v - to[i]) > 1e-6)) { from = cur.slice(); to = yeni; tw = RM || ilk ? 1 : 0; if (tw >= 1) cur = to.slice(); }
       sinif(O.kol2, 'f19-gizli', adim === 1);
-      degYaz(O.v0, '13,3'); degYaz(O.v1, to[1] < 13.29 ? '↓' : '13,3'); degYaz(O.v2, to[2] < 12.99 ? '↓' : '13,0');
+      degYaz(O.v0, '13.3'); degYaz(O.v1, to[1] < 13.29 ? '↓' : '13.3'); degYaz(O.v2, to[2] < 12.99 ? '↓' : '13.0');
       sinif(O.hay1, 'on', to[1] < 13.29); sinif(O.hay2, 'on', adim > 1 && to[2] < 12.99);
       const h1 = O.hap1, h2 = O.hap2;
       const ht1 = k4 && kal ? (dar ? 'diffusion-limited ↓' : 'diffusion-limited ↓') : (dar ? 'diffusion ≈0' : 'diffusion: normally ≈0');
@@ -832,7 +832,7 @@
       /* PO₂ etiketleri: en üstteki açık kapillerde */
       const ilk = sf.indexOf(true), yk = G.caps[ilk] - (ilk === 0 ? (dar ? 10 : 11) : (dar ? 7 : 8)); // alttaki kapillerlerde etiket hücrelerle tüp arasındaki boşluğa
       at(O.poG, 'y', yk); at(O.poC, 'y', yk);
-      yaz(O.poC, a > 0.1 ? (dar ? 'venous ↓' : 'venous end ↓') : (dar ? '≈5,3' : '≈5,3 kPa'));
+      yaz(O.poC, a > 0.1 ? (dar ? 'venous ↓' : 'venous end ↓') : (dar ? '≈5.3' : '≈5.3 kPa'));
       /* mitokondri göstergesi */
       const m = mito();
       if (dar) at(O.ibre, 'transform', `translate(${(24 + 62.4 * m).toFixed(1)} 0)`);
@@ -943,9 +943,9 @@
     const cap = capci(el);
     const SEN = {
       deniz: { ad: 'Sea level', pb: PB_DENIZ, pc: 5.3, ilk: -1 },
-      irtifa: { ad: 'High altitude', pb: 65, pc: 5.3, ilk: 0, neden: 'PB 65 kPa (same FiO₂)', nedenD: 'PB 65 kPa', nk: 0, artE: '&lt; 5,7', paO2: '&lt; 5,7' },
-      hv: { ad: 'Altitude + hyperventilation', pb: 65, pc: 3.0, ilk: 0, telafi: 2, neden: 'PaCO₂/R = 3.0/0.8 = 3.8', nedenD: 'PaCO₂/R 3.8', nk: 2, artE: '&lt; 8,5', paO2: '&lt; 8,5' },
-      hipo: { ad: 'Hypoventilation', pb: PB_DENIZ, pc: 9, ilk: 2, neden: 'PaCO₂/R = 9/0.8 = 11.3', nedenD: 'PaCO₂/R 11.3', nk: 2, artE: '&lt; 8,6', paO2: '&lt; 8.6 (A–a normal)' },
+      irtifa: { ad: 'High altitude', pb: 65, pc: 5.3, ilk: 0, neden: 'PB 65 kPa (same FiO₂)', nedenD: 'PB 65 kPa', nk: 0, artE: '&lt; 5.7', paO2: '&lt; 5.7' },
+      hv: { ad: 'Altitude + hyperventilation', pb: 65, pc: 3.0, ilk: 0, telafi: 2, neden: 'PaCO₂/R = 3.0/0.8 = 3.8', nedenD: 'PaCO₂/R 3.8', nk: 2, artE: '&lt; 8.5', paO2: '&lt; 8.5' },
+      hipo: { ad: 'Hypoventilation', pb: PB_DENIZ, pc: 9, ilk: 2, neden: 'PaCO₂/R = 9/0.8 = 11.3', nedenD: 'PaCO₂/R 11.3', nk: 2, artE: '&lt; 8.6', paO2: '&lt; 8.6 (A–a normal)' },
       pn: { ad: 'Pneumonia', pb: PB_DENIZ, pc: 5.3, ilk: 3, neden: 'V̇/Q̇ mismatch: A–a ↑', nedenD: 'V̇/Q̇ ↑', nk: 3, pnomoni: true, artE: '↓', paO2: 'falls (A–a widens)' },
     };
     const CAP = {
@@ -1080,7 +1080,7 @@
 
     const tabloDoldur = (k) => {
       const s = SEN[k], A = atm(s.pb), K = karina(s.pb), P = pao2(s.pb, s.pc);
-      const sat = [['Atmosphere', fmt(A), '21,2'], ['Carina', fmt(K), '19,9'], ['PAO₂', fmt(P), '13,3'], ['PaO₂', k === 'deniz' ? '13,0' : s.paO2, '13,0']];
+      const sat = [['Atmosphere', fmt(A), '21.2'], ['Carina', fmt(K), '19.9'], ['PAO₂', fmt(P), '13.3'], ['PaO₂', k === 'deniz' ? '13.0' : s.paO2, '13.0']];
       if (dar) yazH(O.tbl, sat.map(([a, b, c]) => `<div><dt>${a}</dt><dd><b>${b}</b> <span>(normal ${c})</span></dd></div>`).join(''));
       else yazH(O.tbl, sat.map(([a, b, c]) => `<tr><th>${a}</th><td class="num"><b>${b}</b></td><td class="num">${c}</td></tr>`).join(''));
     };
@@ -1104,7 +1104,7 @@
       O.rozet.hidden = !(ag && !bekle);
       /* etiketler (gösterilen senaryo) */
       const vals = deger(gos, agir && gos !== 'deniz'), sn = gos === 'deniz';
-      const etk = [fmt(vals[0]), fmt(vals[1]), fmt(vals[2]), sn ? '13,0' : sg.artE, sn ? '5,3' : '↓', sn ? '&lt;5' : '↓'];
+      const etk = [fmt(vals[0]), fmt(vals[1]), fmt(vals[2]), sn ? '13.0' : sg.artE, sn ? '5.3' : '↓', sn ? '&lt;5' : '↓'];
       etk.forEach((e, i) => degYaz(O['v' + i], e));
       sinif(O.hay, 'f19-gizli', sn);
       for (let i = 0; i < 4; i++) { const fark = Math.abs(vals[i] - NOR[i]) > 0.05 && !sn; sinif(O['ht' + i], 'f19-gizli', !fark); sinif(O['hr' + i], 'f19-gizli', !fark); }
@@ -1242,12 +1242,12 @@
     /* hesap satırı parçaları: vurgulanabilen değişkenler ayrı tspan */
     const v = (k, s) => `<tspan class="f19-pv f19-pv-${k}">${s}</tspan>`;
     const svp = (fs) => `P<tspan font-size="${fs}" dy="3">SVP</tspan><tspan dy="-3"> water</tspan>`;
-    const FI = v('fio2', 'FiO₂'), YZ = v('fio2', '%20,93'), PBt = v('pb', 'PB'), PBs = v('pb', '101,325');
-    const PCR = v('va', 'PaCO₂/R'), PCRs = v('va', '5,3/0,8');
+    const FI = v('fio2', 'FiO₂'), YZ = v('fio2', '20.93%'), PBt = v('pb', 'PB'), PBs = v('pb', '101,325');
+    const PCR = v('va', 'PaCO₂/R'), PCRs = v('va', '5.3/0.8');
     const HES = (fs) => [
-      [`PO₂ = ${PBt} × ${FI}`, `= ${PBs} × ${YZ} = 21,2 kPa`],
-      [`PO₂ = (${PBt} − ${svp(fs)}) × ${FI}`, `= (${PBs} − 6,3) × ${YZ} = 19,9 kPa`],
-      [`PAO₂ = ${FI} × (${PBt} − ${svp(fs)}) − ${PCR}`, `= 19,9 − ${PCRs} = 13,3 kPa`],
+      [`PO₂ = ${PBt} × ${FI}`, `= ${PBs} × ${YZ} = 21.2 kPa`],
+      [`PO₂ = (${PBt} − ${svp(fs)}) × ${FI}`, `= (${PBs} − 6.3) × ${YZ} = 19.9 kPa`],
+      [`PAO₂ = ${FI} × (${PBt} − ${svp(fs)}) − ${PCR}`, `= 19.9 − ${PCRs} = 13.3 kPa`],
     ];
     const defs = `<defs><pattern id="f19-su" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--warn)" stroke-width="1.2" stroke-opacity="0.5"/></pattern></defs>`;
     /* tek dilim: dikdörtgen + ipucu + isteğe bağlı orta yazı */
@@ -1281,15 +1281,15 @@
         <text class="f19-pay-kt f19-pay-kis-t" x="440" y="14" text-anchor="middle">PB = 101.325 kPa (total pressure)</text>
 
         <text class="f19-pay-ad" x="10" y="42">Atmosphere</text><text class="f19-pay-alt" x="10" y="56">dry air</text>
-        ${dilim(150, xa, 28, h, 'f19-pay-o2', 'O₂ 21.2 kPa (20.93% × 101.325)', 'O₂ 21,2')}
+        ${dilim(150, xa, 28, h, 'f19-pay-o2', 'O₂ 21.2 kPa (20.93% × 101.325)', 'O₂ 21.2')}
         ${dilim(xa, 730, 28, h, 'f19-pay-dig', 'Other gases (dry air)', 'other gases (dry)', 'f19-pay-dt')}
         ${dis(150, 730, 28, h)}
         ${hes(80, 0)}
 
         <text class="f19-pay-ad" x="10" y="110">Trachea · carina</text><text class="f19-pay-alt" x="10" y="124">37 °C, fully saturated</text>
         ${hap(12, 141, '−1.3 · humidification', { an: 'start' })}
-        ${su(150, xs, 96, h, '6,3')}
-        ${dilim(xs, xk, 96, h, 'f19-pay-o2', `O₂ 19.9 kPa (20.93% × ${fmt(KURU)})`, 'O₂ 19,9')}
+        ${su(150, xs, 96, h, '6.3')}
+        ${dilim(xs, xk, 96, h, 'f19-pay-o2', `O₂ 19.9 kPa (20.93% × ${fmt(KURU)})`, 'O₂ 19.9')}
         ${dilim(xk, 730, 96, h, 'f19-pay-dig', 'Other dry gases', 'other dry gases', 'f19-pay-dt')}
         ${dis(150, 730, 96, h)}
         <text class="f19-pay-sut" x="150" y="146">water vapour</text>
@@ -1299,9 +1299,9 @@
 
         <text class="f19-pay-ad" x="10" y="196">Alveolus</text><text class="f19-pay-alt" x="10" y="210">gas equation</text>
         ${hap(12, 227, '−6.6 · AGE', { an: 'start' })}
-        ${su(150, xs, 182, h, '6,3')}
-        ${dilim(xs, xl, 182, h, 'f19-pay-o2', 'O₂ 13.3 kPa', 'O₂ 13,3')}
-        ${dilim(xl, xk, 182, h, 'f19-pay-hay', `Subtracted term PaCO₂/R = 5.3/0.8 = ${fmt(CIK)} kPa`, '−6,6', 'f19-pay-dv f19-pay-dv-k f19-pay-cik')}
+        ${su(150, xs, 182, h, '6.3')}
+        ${dilim(xs, xl, 182, h, 'f19-pay-o2', 'O₂ 13.3 kPa', 'O₂ 13.3')}
+        ${dilim(xl, xk, 182, h, 'f19-pay-hay', `Subtracted term PaCO₂/R = 5.3/0.8 = ${fmt(CIK)} kPa`, '−6.6', 'f19-pay-dv f19-pay-dv-k f19-pay-cik')}
         ${dilim(xk, 730, 182, h, 'f19-pay-bos', 'Other alveolar gases not drawn', 'other alveolar gases not drawn', 'f19-pay-dt f19-pay-dt-k')}
         ${dis(150, 730, 182, h)}
         <text class="f19-pay-kt f19-pay-cik-t" x="${((xl + xk) / 2).toFixed(1)}" y="228" text-anchor="middle">PaCO₂/R = ${PCRs}</text>
@@ -1318,14 +1318,14 @@
         <text class="f19-pay-ad" x="10" y="16">Atmosphere · dry air</text>
         ${kiskac(10, 350, 31, 5)}
         <text class="f19-pay-kt f19-pay-kis-t" x="350" y="25" text-anchor="end">PB 101.325 kPa</text>
-        ${dilim(10, xa, 38, h, 'f19-pay-o2', 'O₂ 21.2 kPa (20.93% × 101.325)', '21,2')}
+        ${dilim(10, xa, 38, h, 'f19-pay-o2', 'O₂ 21.2 kPa (20.93% × 101.325)', '21.2')}
         ${dilim(xa, 350, 38, h, 'f19-pay-dig', 'Other gases (dry air)', 'other gases', 'f19-pay-dt')}
         ${dis(10, 350, 38, h)}
         ${hes(88, 0)}
 
         <text class="f19-pay-ad" x="10" y="136">Trachea · carina (37 °C, fully saturated)</text>
         ${su(10, xs, 146, h, '')}
-        ${dilim(xs, xk, 146, h, 'f19-pay-o2', `O₂ 19.9 kPa (20.93% × ${fmt(KURU)})`, '19,9')}
+        ${dilim(xs, xk, 146, h, 'f19-pay-o2', `O₂ 19.9 kPa (20.93% × ${fmt(KURU)})`, '19.9')}
         ${dilim(xk, 350, 146, h, 'f19-pay-dig', 'Other dry gases', 'other dry gases', 'f19-pay-dt')}
         ${dis(10, 350, 146, h)}
         ${kiskac(xs, 350, 181, -5, 'f19-pay-kuru')}
@@ -1336,7 +1336,7 @@
 
         <text class="f19-pay-ad" x="10" y="298">Alveolus · alveolar gas equation</text>
         ${su(10, xs, 306, h, '')}
-        ${dilim(xs, xl, 306, h, 'f19-pay-o2', 'O₂ 13.3 kPa', '13,3')}
+        ${dilim(xs, xl, 306, h, 'f19-pay-o2', 'O₂ 13.3 kPa', '13.3')}
         ${dilim(xl, xk, 306, h, 'f19-pay-hay', `Subtracted term PaCO₂/R = 5.3/0.8 = ${fmt(CIK)} kPa`)}
         ${dilim(xk, 350, 306, h, 'f19-pay-bos', 'Other alveolar gases not drawn', 'not drawn', 'f19-pay-dt f19-pay-dt-k')}
         ${dis(10, 350, 306, h)}

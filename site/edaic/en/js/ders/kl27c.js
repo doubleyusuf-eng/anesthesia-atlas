@@ -530,7 +530,7 @@
     e += P(S, rr(216, 166, 40, 5, 2), 'paper', 'ink', 1.3);
     for (let k = 0; k < 7; k++) e += P(S, `M240 ${178 + k * 10}H246`, 'none', 'muted', 1);
     e += P(S, 'M236 248V262', 'none', 'ink', 2.4) + P(S, 'M236 262V268', 'none', 'muted', 3);
-    e += S.t(258, 186, 'Adrenaline', { c: 'k b', renk: 'clin' }) + S.t(258, 206, ['0,01–0,5 mg', 'IV or IM', 'Infusion', '1–5 µg/dk'], { c: 'k', lh: 16 });
+    e += S.t(258, 186, 'Adrenaline', { c: 'k b', renk: 'clin' }) + S.t(258, 206, ['0.01–0.5 mg', 'IV or IM', 'Infusion', '1–5 µg/min'], { c: 'k', lh: 16 });
     s += yer(0, 0, e, op(2));
     return s;
   }
@@ -544,7 +544,7 @@
     const cik = [[42, 26], [42, 12], [80, 8], [110, 30], [118, 80]];
     o += S.cizgi(cik, { renk: 'muted', w: 6 }) + S.cizgi(cik, { renk: 'paper', w: 2.6 });
     if (i === 1) o += S.akis(cik, t, { renk: 'ok', n: 5, hiz: 0.8, r: 3 });
-    o += S.t(118, 100, '→ circuit', { a: 'middle', c: 'k m' }) + S.t(42, 228, '%100 O₂', { a: 'middle', c: 'k b', renk: 'ok' });
+    o += S.t(118, 100, '→ circuit', { a: 'middle', c: 'k m' }) + S.t(42, 228, '100% O₂', { a: 'middle', c: 'k b', renk: 'ok' });
     s += yer(0, 0, o, op(1));
     let tb = P(S, rr(170, 30, 16, 16, 3), 'paper', 'ink', 1.4);
     const ett = 'M178 46C178 120 200 182 262 212';
@@ -621,10 +621,10 @@
           : { x0: 200, x1: 520, y0: 30, y1: 260, ara: 48, d0: 3, d1: 5, etX: 186, et: (d) => '1/' + ['1.000', '10.000', '100.000'][d - 3] });
       }
       if (p.g === 'blak') {
-        const sat = [{ ad: 'Anaphylaxis in a β-lactam reaction', a: 0.004, b: 0.015, renk: 'crit', yaz: '%0,004–0,015' }, { ad: 'Anaphylaxis with penicillin', a: 0.01, renk: 'crit', yaz: '%0,01' },
-          { ad: 'Allergic reaction to a β-lactam', a: 1, b: 4, renk: 'clin', yaz: '%1–4' }, { ad: 'Penicillin allergy in the population', a: 2, renk: 'basic', yaz: '≤ %2' },
-          { ad: 'Cross-sensitivity to cephalosporins', a: 2, b: 7, renk: 'accent', yaz: '%2–7' }, { ad: 'Cross-sensitivity after previous anaphylaxis', a: 50, renk: 'warn', yaz: '≤ %50' }];
-        const et = (d) => ['0,001', '0,01', '0,1', '1', '10', '100'][d + 3] + '\x25';
+        const sat = [{ ad: 'Anaphylaxis in a β-lactam reaction', a: 0.004, b: 0.015, renk: 'crit', yaz: '0.004–0.015%' }, { ad: 'Anaphylaxis with penicillin', a: 0.01, renk: 'crit', yaz: '0.01%' },
+          { ad: 'Allergic reaction to a β-lactam', a: 1, b: 4, renk: 'clin', yaz: '1–4%' }, { ad: 'Penicillin allergy in the population', a: 2, renk: 'basic', yaz: '≤ 2%' },
+          { ad: 'Cross-sensitivity to cephalosporins', a: 2, b: 7, renk: 'accent', yaz: '2–7%' }, { ad: 'Cross-sensitivity after previous anaphylaxis', a: 50, renk: 'warn', yaz: '≤ 50%' }];
+        const et = (d) => ['0.001', '0.01', '0.1', '1', '10', '100'][d + 3] + '\x25';
         return logSatir(S, sat, 'Rate (%, log)', D ? { x0: 16, x1: 290, y0: 40, y1: 420, ara: 62, d0: -3, d1: 2, etX: 16, et } : { x0: 220, x1: 540, y0: 26, y1: 262, ara: 40, d0: -3, d1: 2, etX: 206, et });
       }
       const x0 = D ? 20 : 150, x1 = D ? 340 : 610, X = (m) => x0 + (m / 120) * (x1 - x0), y1 = D ? 300 : 240;

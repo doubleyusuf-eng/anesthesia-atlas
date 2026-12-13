@@ -111,7 +111,7 @@ const KL02D_SEMALAR = {
   ],
   cikis:[
     ['Readiness','Muscle strength and depth of anaesthesia','Suction the pharynx','Show that the effect of the neuromuscular blocker has worn off sufficiently. [[K7 s. 620]] In both deep and awake extubation, the pharynx is cleared to reduce the risk of aspirating blood and secretions. [[K7 s. 621]]'],
-    ['Oxygen','While the tube is in place','%100 oksijen','After the tube is out, it may not be possible to re-establish the airway. [[K7 s. 621]] As a precaution, the patient is ventilated with 100% oxygen while the tube is still in the trachea. [[K7 s. 621]]'],
+    ['Oxygen','While the tube is in place','100% oksijen','After the tube is out, it may not be possible to re-establish the airway. [[K7 s. 621]] As a precaution, the patient is ventilated with 100% oxygen while the tube is still in the trachea. [[K7 s. 621]]'],
     ['Removing the tube','Release the tie · deflate the cuff','One smooth movement','Release the tape or tie securing the tube immediately before extubation and deflate the cuff. [[K7 s. 621]] After removing the tube in a single smooth movement, place an oxygen mask on the face. [[K7 s. 621]]'],
     ['Transfer','Face mask','Move to the recovery area','After the tube is removed, the route by which oxygen is given changes. [[K7 s. 621]] Oxygen by face mask continues during transfer to the post-anaesthesia care area. [[K7 s. 621]]']
   ],

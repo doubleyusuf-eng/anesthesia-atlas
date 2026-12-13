@@ -131,7 +131,7 @@
     bolgeler: p => p.mod === zaman ? [{ x1:0,x2:.5, renk:'basic-soft', ad:'Above MIC' }] : [],
     noktalar: p => p.mod === zaman ? [{ x:.5,y:mik }] : [{ x:0,y:1.65 }],
     ek: (S,p,X,Y) => p.mod === zaman
-      ? S.t(X(.5),Y(0)+20,'%50',{a:'middle',c:'b'})
+      ? S.t(X(.5),Y(0)+20,'50%',{a:'middle',c:'b'})
       : S.t(X(.08),Y(1.65),'Peak',{c:'b'}),
     okuma: p => p.mod === zaman
       ? 'For time-dependent drugs such as penicillin, the level must stay above the MIC for at least 50% of the dosing interval. The coloured area shows the time in the example. [[K3 s. 341]]'

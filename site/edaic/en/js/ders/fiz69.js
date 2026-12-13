@@ -661,12 +661,12 @@
       if (!dar) {
         T(bar, 301, 150, 'Remaining Na⁺', 'f69-s f69-b', 'middle');
         S('rect', { x: 292, y: 155, width: 18, height: 150, rx: 3, class: 'f69-nef-bar0' }, bar); fillR = S('rect', { x: 292, width: 18, class: 'f69-nef-bar1' }, bar);
-        [[100, '%100'], [40, '%40'], [10, '%10']].forEach(([v, t]) => { const y = 305 - 1.5 * v; S('line', { x1: 288, x2: 292, y1: y, y2: y, class: 'f69-ax' }, bar); T(bar, 286, y + 4, t, 'f69-s', 'end'); });
-        T(bar, 314, 301, '≈ %5', 'f69-s'); S('rect', { x: 292, y: 296, width: 18, height: 8, class: 'f69-nef-var' }, bar); T(bar, 314, 318, 'then variable', 'f69-s');
+        [[100, '100%'], [40, '40%'], [10, '10%']].forEach(([v, t]) => { const y = 305 - 1.5 * v; S('line', { x1: 288, x2: 292, y1: y, y2: y, class: 'f69-ax' }, bar); T(bar, 286, y + 4, t, 'f69-s', 'end'); });
+        T(bar, 314, 301, '≈ 5%', 'f69-s'); S('rect', { x: 292, y: 296, width: 18, height: 8, class: 'f69-nef-var' }, bar); T(bar, 314, 318, 'then variable', 'f69-s');
         setBar = (v) => { fillR.setAttribute('y', 305 - 1.5 * v); fillR.setAttribute('height', 1.5 * v); };
       } else {
         T(bar, 20, 316, 'Remaining Na⁺', 'f69-s f69-b'); S('rect', { x: 20, y: 322, width: 310, height: 16, rx: 3, class: 'f69-nef-bar0' }, bar); fillR = S('rect', { x: 20, y: 322, height: 16, class: 'f69-nef-bar1' }, bar);
-        [[100, '%100', 0], [40, '%40', 0], [10, '%10', 0], [5, '≈ %5', 1]].forEach(([v, t, up]) => { const x = 20 + 3.1 * v; S('line', { x1: x, x2: x, y1: 338, y2: 344, class: 'f69-ax' }, bar); T(bar, x, 356 + up * 14, t, 'f69-s', 'middle'); });
+        [[100, '100%', 0], [40, '40%', 0], [10, '10%', 0], [5, '≈ 5%', 1]].forEach(([v, t, up]) => { const x = 20 + 3.1 * v; S('line', { x1: x, x2: x, y1: 338, y2: 344, class: 'f69-ax' }, bar); T(bar, x, 356 + up * 14, t, 'f69-s', 'middle'); });
         S('rect', { x: 20, y: 322, width: 3.1 * 5, height: 16, class: 'f69-nef-var' }, bar);
         setBar = (v) => { fillR.setAttribute('width', 3.1 * v); };
       }
@@ -1014,7 +1014,7 @@
       for (let i = 0; i < 34; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * (R - 14); S('circle', { cx: cx + Math.cos(a) * r, cy: cy + Math.sin(a) * r, r: 3.4, class: 'f69-kk-k' }, svg); }
       const hx = dar ? 236 : 300; for (let i = 0; i < 9; i++) S('circle', { cx: hx + rnd() * (dar ? 100 : 230), cy: (dar ? 74 : 60) + rnd() * (dar ? 80 : 150), r: 3.4, class: 'f69-kk-k' }, svg);
       T(svg, cx, cy + R + 20, 'ICF · 98% · 150 mmol/L', 'f69-t f69-b', 'middle');
-      T(svg, hx - 4, dar ? 22 : 24, 'ECF · 2%', 'f69-t f69-b'); T(svg, hx - 4, dar ? 38 : 42, '3,5–5,5 mmol/L', 'f69-s');
+      T(svg, hx - 4, dar ? 22 : 24, 'ECF · 2%', 'f69-t f69-b'); T(svg, hx - 4, dar ? 38 : 42, '3.5–5.5 mmol/L', 'f69-s');
       const pa = cx + R; const pump = S('g', {}, svg); S('circle', { cx: pa, cy: cy, r: 13, class: 'f69-hs-pump' }, pump);
       T(svg, pa + 8, cy + 4, 'Na⁺/K⁺-ATPase', 'f69-s f69-b', 'start').setAttribute('x', pa + 18);
       const ov = S('g', {}, svg), mt = S('g', {}, svg), tx = S('g', {}, svg);

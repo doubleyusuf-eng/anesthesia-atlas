@@ -491,7 +491,7 @@
     const K = {
       'n1>r1': [[sag('n1'), sol('r1')], 'Yes'], 'n1>n2': [[alt('n1'), ust('n2')], 'No'],
       'n2>r2': [[sag('n2'), sol('r2')], 'Yes'], 'n2>n3': [[alt('n2'), ust('n3')], 'No'],
-      'n3>r4': [[sag('n3'), sol('r4')], '<%1'], 'n3>n5': [[alt('n3'), ust('n5')], 'Increased'],
+      'n3>r4': [[sag('n3'), sol('r4')], '<1%'], 'n3>n5': [[alt('n3'), ust('n5')], 'Increased'],
       'n5>r10': [[sag('n5'), [jx, N.n5.y], [jx, N.r10.y], sol('r10')], '>10'], 'n5>r410': [[sag('n5'), [jx, N.n5.y], [jx, N.r410.y], sol('r410')], '4–10'],
       'n5>n6': [[alt('n5'), ust('n6')], '<4 / unknown'], 'n6>rf': [[sag('n6'), sol('rf')], 'Yes'], 'n6>n7': [[alt('n6'), [N.n6.x, N.n7.y - N.n7.h / 2]], 'No'],
       'rf>ns': [[ [N.ns.x, N.rf.y + N.rf.h / 2], ust('ns')], null]
@@ -631,7 +631,7 @@
       ['wait ≥60 days (MI not treated with intervention)', aktif2, [[0, 60, 'warn', false]]],
       ['within 6 months: perioperative mortality ↑', aktif3, [[0, 180, 'warn-soft', false]]]];
     const bot = top + seritler.length * (lh + 34) + 6;
-    [[7, '7 g'], [30, '30 g'], [60, '60 g'], [180, '6 ay']].forEach(([d, l]) => { s += S.cizgi([ [X(d), top - 8], [X(d), bot] ], { renk: 'muted', kesik: true, w: 1.1 }) + S.t(X(d), bot + 18, l, { a: 'middle', c: 'k m' }); });
+    [[7, '7 g'], [30, '30 g'], [60, '60 g'], [180, '6 months']].forEach(([d, l]) => { s += S.cizgi([ [X(d), top - 8], [X(d), bot] ], { renk: 'muted', kesik: true, w: 1.1 }) + S.t(X(d), bot + 18, l, { a: 'middle', c: 'k m' }); });
     s += S.cizgi([ [x0, bot], [x0 + w, bot] ], { renk: 'muted', w: 1.4 }) + S.t(x0, bot + 18, '0', { a: 'middle', c: 'k m' }) + S.t(x0 + w, bot + 36, 'Days after MI', { a: 'end', c: 'k m' });
     seritler.forEach(([ad, act, segs], i) => {
       const yL = top + i * (lh + 34);

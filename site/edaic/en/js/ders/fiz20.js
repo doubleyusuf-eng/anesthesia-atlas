@@ -762,7 +762,7 @@
         ${xl.map((p) => `<text class="f20-tk" x="${n2(X(p))}" y="${g.y0 + 18}" text-anchor="middle">${fmt(p, 0)}</text>`).join('')}
         ${d ? `<text class="f20-sm" x="${(g.x0 + g.x1) / 2}" y="${g.y0 + 36}" text-anchor="middle">Intrapleural pressure (cmH₂O) → more negative</text>`
           : `<text class="f20-sm" x="390" y="${g.y0 + 38}" text-anchor="middle">Intrapleural pressure (cmH₂O)</text><text class="f20-sm" x="${g.x1}" y="${g.y0 + 38}" text-anchor="end">→ more negative</text>`}
-        ${[[3, '3,0', 'FRC'], [3.5, '3,5', 'FRC + VT']].map(([v, l, k]) => `<line class="f20-st-ref" x1="${g.x0}" x2="${g.x1}" y1="${n2(Y(v))}" y2="${n2(Y(v))}"/><line class="f20-tik" x1="${g.x0 - 5}" x2="${g.x0}" y1="${n2(Y(v))}" y2="${n2(Y(v))}"/><text class="f20-tk" x="${g.x0 - 8}" y="${n2(Y(v) + 4)}" text-anchor="end">${l}</text><text class="f20-sm" x="${d ? g.x0 + 4 : g.x1 - 4}" y="${n2(Y(v) - 5)}" text-anchor="${d ? 'start' : 'end'}">${k}</text>`).join('')}
+        ${[[3, '3.0', 'FRC'], [3.5, '3.5', 'FRC + VT']].map(([v, l, k]) => `<line class="f20-st-ref" x1="${g.x0}" x2="${g.x1}" y1="${n2(Y(v))}" y2="${n2(Y(v))}"/><line class="f20-tik" x1="${g.x0 - 5}" x2="${g.x0}" y1="${n2(Y(v))}" y2="${n2(Y(v))}"/><text class="f20-tk" x="${g.x0 - 8}" y="${n2(Y(v) + 4)}" text-anchor="end">${l}</text><text class="f20-sm" x="${d ? g.x0 + 4 : g.x1 - 4}" y="${n2(Y(v) - 5)}" text-anchor="${d ? 'start' : 'end'}">${k}</text>`).join('')}
         <line class="f20-ax" x1="${g.x0}" y1="${g.y0}" x2="${g.x1}" y2="${g.y0}"/><line class="f20-ax" x1="${g.x0}" y1="${g.y1}" x2="${g.x0}" y2="${g.y0}"/>
         <text class="f20-sm" transform="translate(${d ? 12 : 22} ${(g.y0 + g.y1) / 2}) rotate(-90)" text-anchor="middle">Lung volume (L)</text>
         <g clip-path="url(#${id})">
@@ -835,7 +835,7 @@
     };
     const yeni = () => {
       H = hesap(yolK, RR); bas(kok, 'y', yolK);
-      IN.rr.value = RR; yaz(O.vrr, `${RR} /dk`); IN.rr.setAttribute('aria-valuetext', `${RR} soluk/dakika`);
+      IN.rr.value = RR; yaz(O.vrr, `${RR} /dk`); IN.rr.setAttribute('aria-valuetext', `${RR} soluk/min`);
       kirli = true; ciz();
     };
     kok.addEventListener('click', (e) => {

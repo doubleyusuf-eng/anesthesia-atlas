@@ -86,11 +86,11 @@ const KL22D_DALLAR = {
 };
 
 const KL22D_ILAC = [
-  ['Chloroprocaine','Rapid',[['%2','Analgesia','Mild–moderate'],['%3','Dense','Dense']]],
-  ['Lidocaine','Moderate',[['≤ %1','Analgesia','Minimal'],['%1,5','Dense','Mild–moderate'],['%2','Dense','Dense']]],
-  ['Mepivacaine','Moderate',[['%1','Analgesia','Minimal'],['%2–3','Dense','Dense']]],
-  ['Bupivacaine','Slow',[['≤ %0,25','Analgesia','Minimal'],['%0,5','Dense','Mild–moderate'],['%0,75','Dense','Moderate–dense']]],
-  ['Ropivacaine','Slow',[['%0,2','Analgesia','Minimal'],['%0,5','Dense','Mild–moderate'],['%0,75–1,0','Dense','Moderate–dense']]]
+  ['Chloroprocaine','Rapid',[['2%','Analgesia','Mild–moderate'],['3%','Dense','Dense']]],
+  ['Lidocaine','Moderate',[['≤ 1%','Analgesia','Minimal'],['1.5%','Dense','Mild–moderate'],['2%','Dense','Dense']]],
+  ['Mepivacaine','Moderate',[['1%','Analgesia','Minimal'],['2–3%','Dense','Dense']]],
+  ['Bupivacaine','Slow',[['≤ 0.25%','Analgesia','Minimal'],['0.5%','Dense','Mild–moderate'],['0.75%','Dense','Moderate–dense']]],
+  ['Ropivacaine','Slow',[['0.2%','Analgesia','Minimal'],['0.5%','Dense','Mild–moderate'],['0.75–1.0%','Dense','Moderate–dense']]]
 ];
 
 const kl22dSekil = (id, baslik, giris, foot) => `<figure class="viz kl22d-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl22d_${id}">${(KL22D_DALLAR[id] || []).map(([ad,,m])=>`<p><b>${ad}</b> · ${m}</p>`).join('')}</div><figcaption class="viz-cap" aria-live="polite">${giris || ''}</figcaption>${foot ? `<p class="viz-foot">${foot}</p>` : ''}</figure>`;
@@ -148,7 +148,7 @@ ${kl22dSekil('yayilim','From L4–L5 entry to a T4 sensory level','','Volume = n
 <section class="wrap blk ders-sec" id="kl22d-ilac"><h2>Choice of drug and concentration</h2>
 <p class="intro">The choice is determined first by the goal: surgical anaesthesia, supplementation of general anaesthesia or analgesia. [[K7 s. 1838]] The expected duration of the procedure allows a choice between a single dose of a short- or long-acting drug and a catheter. [[K7 s. 1838]]</p>
 ${kl22dSekil('ilac','Compare different concentrations of the same agent','','The motor block steps are the verbal grades in the table. [[K7 s. 1839]]')}
-<div class="kl22d-ilaclar">${KL22D_ILAC.map(([ad,hiz,satirlar])=>`<div class="card"><h3>${ad}</h3><p>Block onset: ${hiz.toLocaleLowerCase('tr')}. [[K7 s. 1839]]</p><table><thead><tr><th scope="col">Solution</th><th scope="col">Sensory effect</th><th scope="col">Motor block</th></tr></thead><tbody>${satirlar.map(([oran,duyu,motor])=>`<tr><th scope="row">${oran}</th><td>${duyu}</td><td>${motor} [[K7 s. 1839]]</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
+<div class="kl22d-ilaclar">${KL22D_ILAC.map(([ad,hiz,satirlar])=>`<div class="card"><h3>${ad}</h3><p>Block onset: ${hiz.toLocaleLowerCase('en')}. [[K7 s. 1839]]</p><table><thead><tr><th scope="col">Solution</th><th scope="col">Sensory effect</th><th scope="col">Motor block</th></tr></thead><tbody>${satirlar.map(([oran,duyu,motor])=>`<tr><th scope="row">${oran}</th><td>${duyu}</td><td>${motor} [[K7 s. 1839]]</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
 <details class="card"><summary>Read the table according to the clinical goal</summary>
 <p><b>Analgesia and motor function.</b> Is the motor effect the same at all the analgesic concentrations in the table? In the rows providing analgesia for lidocaine, mepivacaine, bupivacaine and ropivacaine, the motor effect is stated as minimal. [[K7 s. 1839]] With the 2% solution of chloroprocaine, the effect on sensation is at an analgesic level while motor block is mild to moderate. [[K7 s. 1839]]</p>
 <p><b>Dense sensory block.</b> Compare the 1.5% and 2% rows for lidocaine: sensory block is dense in both, but motor block is mild–moderate in the first and dense in the second. [[K7 s. 1839]] For mepivacaine, when moving from the 1% solution to 2–3%, analgesia is replaced by dense sensory block and motor block also becomes more intense. [[K7 s. 1839]]</p>

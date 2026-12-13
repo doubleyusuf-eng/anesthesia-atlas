@@ -365,7 +365,7 @@
             const bx = px + (dar ? 10 : 10) + k * (bw + (dar ? 30 : 24));
             s += S.kutu(bx, taban - yuk * h, bw, yuk * h, { dolgu: r === 'ok' ? 'ok-soft' : 'chip', renk: r, r: 4 }) + S.t(bx + bw / 2, taban + 18, ad, { a: 'middle', c: 'k' }) + S.t(bx + bw / 2, taban - yuk * h - 8, String(Math.round(100 * h)), { a: 'middle', c: 'b k' });
           });
-          s += S.rozet(px + (dar ? 240 : 150), taban - yuk * (dar ? 0.9 : 0.8), '−%41', { dolgu: 'ok-soft', renk: 'ok' });
+          s += S.rozet(px + (dar ? 240 : 150), taban - yuk * (dar ? 0.9 : 0.8), '−41%', { dolgu: 'ok-soft', renk: 'ok' });
           const iy = dar ? py + 26 : py + ph + 30;
           s += dar ? yara(S, px + 210, taban - 24) + akc(S, px + 280, taban - 28) : yara(S, px + 30, iy) + S.t(px + 62, iy + 5, 'wound', { c: 'k m' }) + akc(S, px + 118, iy - 4) + S.t(px + 146, iy + 5, 'pulmonary', { c: 'k m' });
         } else {
@@ -490,14 +490,14 @@
           s += S.t(x0, y - 10, ad, { c: 'b k' });
           parca.forEach(([a, b, r]) => {
             s += yol(S, `M${X(a) + 4} ${y}H${X(b) - 4}a4 4 0 0 1 4 4V${y + 18}a4 4 0 0 1-4 4H${X(a) + 4}a4 4 0 0 1-4-4V${y + 4}a4 4 0 0 1 4-4Z`, r + '-soft', r, 1.4);
-            if (r === 'crit' && b - a >= 2) s += S.t((X(a) + X(b)) / 2, y + 16, k ? '2 sa' : `${p.ind} h without food or fluids`, { a: 'middle', c: 'b k' });
+            if (r === 'crit' && b - a >= 2) s += S.t((X(a) + X(b)) / 2, y + 16, k ? '2 h' : `${p.ind} h without food or fluids`, { a: 'middle', c: 'b k' });
             if (r === 'ok' && k === 1 && b - a > 8) s += S.t((X(a) + X(b)) / 2, y + 16, 'clear fluids allowed', { a: 'middle', c: 'b k' });
           });
         });
         // 50 g maltodekstrin bardağı ve notu
         const m1 = X(ind - 3), m2 = X(ind - 2), cyb = ys[1] + 30;
         s += yol(S, `M${(m1 + m2) / 2 - 9} ${cyb}l3 22h12l3-22Z`, 'clin-soft', 'clin', 1.6);
-        s += dar ? S.t(x0, cyb + 14, ['50 g maltodextrin', '−3 ile −2 sa'], { c: 'k', renk: 'clin' }) : S.t(x0, cyb + 16, '50 g maltodextrin, −3 to −2 h', { c: 'k', renk: 'clin' });
+        s += dar ? S.t(x0, cyb + 14, ['50 g maltodextrin', '−3 ile −2 h'], { c: 'k', renk: 'clin' }) : S.t(x0, cyb + 16, '50 g maltodextrin, −3 to −2 h', { c: 'k', renk: 'clin' });
         // indüksiyon çizgisi
         s += S.cizgi([[X(ind), ys[0] - 26], [X(ind), ay]], { renk: 'accent', w: 2.4 }) + S.rozet(Math.min(X(ind), x1 - 46), ys[0] - 36, 'Induction', { dolgu: 'accent-soft', renk: 'accent' });
         return s;
@@ -533,7 +533,7 @@
         // saat
         const sx = dar ? 84 : 50, sy = dar ? 50 : 60, aci = -90 + 360 * (dk ?? 0) / 60;
         g += S.daire(sx, sy, 24, { dolgu: 'paper', renk: 'ink', w: 1.8 }) + S.cizgi([[sx, sy], pol(sx, sy, 17, aci)], { renk: 'accent', w: 2.4 }) + S.cizgi([[sx, sy], pol(sx, sy, 11, -90 + 30 * (dk ?? 0) / 60)], { renk: 'ink', w: 2.4 });
-        g += S.t(sx, sy + 44, icecek ? (dk == null ? 'being drunk' : `${dk} dk`) : 'overnight', { a: 'middle', c: 'b k' });
+        g += S.t(sx, sy + 44, icecek ? (dk == null ? 'being drunk' : `${dk} min`) : 'overnight', { a: 'middle', c: 'b k' });
         const durum = !icecek ? 'After fasting, mean 21 mL' : t < 1.2 ? '400 mL 12.5% maltodextrin' : dk >= 120 ? '2 h: similar to the fasting volume' : 'Emptying through the pylorus';
         let s = dar ? `<g transform="translate(-40 6)">${g}</g>` : `<g transform="translate(0 12)">${g}</g>`;
         s += S.t(dar ? 180 : 240, dar ? 316 : 316, durum, { a: 'middle', c: 'b k', renk: icecek ? 'clin' : 'basic' });

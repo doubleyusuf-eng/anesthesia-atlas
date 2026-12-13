@@ -21,7 +21,7 @@
 
   const etkiler = {
     renk: ['4 G', 'Retina', 'Loss of colour and detail', 'During headward acceleration at 4 G, it becomes difficult to distinguish colours and fine detail (grey-out). [[K2 s. 445]]'],
-    gorme: ['4,5–5 G', 'Retina', 'Loss of vision', 'At 4.5–5 G, the reduction in retinal perfusion leads to loss of vision (blackout). [[K2 s. 445]]'],
+    gorme: ['4.5–5 G', 'Retina', 'Loss of vision', 'At 4.5–5 G, the reduction in retinal perfusion leads to loss of vision (blackout). [[K2 s. 445]]'],
     bilinc: ['Above 5 G', 'Brain', 'Loss of consciousness', 'Above 5 G, consciousness is lost when cerebral blood flow falls. [[K2 s. 445]]']
   };
   VIZ.fek88_ivme = el => SEKIL.sahne(el, {

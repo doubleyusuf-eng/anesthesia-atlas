@@ -355,7 +355,7 @@
         <g class="f22-pf-pay">
           ${T(p.x, p.y - 6, 'share of the hypercapnic response', 'f22-t')}
           ${R(p.x, p.y, p.w * 0.2, 22, 4, 'f22-pf-pay1')}${R(p.x + p.w * 0.2, p.y, p.w * 0.8, 22, 4, 'f22-pf-pay2')}
-          ${T(p.x + p.w * 0.1, p.y + 15, '%20', 'f22-t f22-onacc f22-b', MID)}${T(p.x + p.w * 0.6, p.y + 15, 'central 80%', 'f22-t f22-ink', MID)}
+          ${T(p.x + p.w * 0.1, p.y + 15, '20%', 'f22-t f22-onacc f22-b', MID)}${T(p.x + p.w * 0.6, p.y + 15, 'central 80%', 'f22-t f22-ink', MID)}
           ${T(p.x, p.y + 38, 'peripheral', 'f22-t f22-acc')}
         </g>
       </svg>`;
@@ -519,7 +519,7 @@
       const ga = g.gauge;
       const gp = (v) => lerp(ga.a, ga.b, ga.yatay ? (v - 7.10) / 0.35 : (7.45 - v) / 0.35);
       const gauge = ga.yatay
-        ? `<line class="f22-eksen f22-mz-gl" x1="${ga.a}" x2="${ga.b}" y1="${ga.y}" y2="${ga.y}"/>${[7.1, 7.2, 7.3, 7.4].map((v) => `<line class="f22-eksen" x1="${gp(v)}" x2="${gp(v)}" y1="${ga.y - 4}" y2="${ga.y + 4}"/>` + T(gp(v), ga.y + 18, fmt(v, 2), 'f22-t f22-kucuk', MID)).join('')}<line class="f22-mz-norm" x1="${gp(7.32)}" x2="${gp(7.32)}" y1="${ga.y - 10}" y2="${ga.y + 6}"/>${T(gp(7.32), ga.y - 13, 'normal 7,32', 'f22-t f22-ok f22-kucuk', MID)}<polygon class="f22-mz-ptr" points="-7,-15 7,-15 0,-3"/>`
+        ? `<line class="f22-eksen f22-mz-gl" x1="${ga.a}" x2="${ga.b}" y1="${ga.y}" y2="${ga.y}"/>${[7.1, 7.2, 7.3, 7.4].map((v) => `<line class="f22-eksen" x1="${gp(v)}" x2="${gp(v)}" y1="${ga.y - 4}" y2="${ga.y + 4}"/>` + T(gp(v), ga.y + 18, fmt(v, 2), 'f22-t f22-kucuk', MID)).join('')}<line class="f22-mz-norm" x1="${gp(7.32)}" x2="${gp(7.32)}" y1="${ga.y - 10}" y2="${ga.y + 6}"/>${T(gp(7.32), ga.y - 13, 'normal 7.32', 'f22-t f22-ok f22-kucuk', MID)}<polygon class="f22-mz-ptr" points="-7,-15 7,-15 0,-3"/>`
         : `<line class="f22-eksen f22-mz-gl" x1="${ga.x}" x2="${ga.x}" y1="${ga.a}" y2="${ga.b}"/>${[7.1, 7.2, 7.3, 7.4].map((v) => `<line class="f22-eksen" x1="${ga.x - 4}" x2="${ga.x + 4}" y1="${gp(v)}" y2="${gp(v)}"/>` + T(ga.x + 9, gp(v) + 3.5, fmt(v, 2), 'f22-t f22-kucuk')).join('')}<line class="f22-mz-norm" x1="${ga.x - 14}" x2="${ga.x + 4}" y1="${gp(7.32)}" y2="${gp(7.32)}"/>${T(ga.x - 17, gp(7.32) + 3.5, 'normal', 'f22-t f22-ok f22-kucuk', END)}<polygon class="f22-mz-ptr" points="-16,-6 -16,6 -3,0"/>`;
       const veX = (v) => g.ve[0] + clamp(v, 0, 24) / 24 * g.ve[2];
       const yl = g.yanL;

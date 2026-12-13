@@ -449,7 +449,7 @@
         const by = S.dar ? 440 : 290, bx = S.dar ? 10 : 20, bw = S.dar ? 340 : 600;
         let bar = S.t(bx, by, 'In Cushing\'s disease, glucose', { c: 'b k' })
           + S.kutu(bx, by + 10, bw * 0.2, 26, { dolgu: 'crit-soft', renk: 'crit', r: 4 }) + S.kutu(bx + bw * 0.2, by + 10, bw * 0.8, 26, { dolgu: 'warn-soft', renk: 'warn', r: 4 })
-          + S.t(bx + bw * 0.1, by + 28, '<%20', { a: 'middle', c: 'k b' }) + S.t(bx + bw * 0.6, by + 28, 'tolerance is usually impaired', { a: 'middle', c: 'k' })
+          + S.t(bx + bw * 0.1, by + 28, '<20%', { a: 'middle', c: 'k b' }) + S.t(bx + bw * 0.6, by + 28, 'tolerance is usually impaired', { a: 'middle', c: 'k' })
           + S.t(bx, by + 54, 'Overt diabetes in under 20% of patients', { c: 'k m' });
         if (S.dar) return G(10, 0, 1, s) + etiket(S, items.map((it) => ({ ...it, x: it.x + 10 })), { dy: 304 }) + bar;
         return s + etiket(S, items, { lx: 330, y0: 40, y1: 210 }) + bar;

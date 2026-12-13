@@ -429,7 +429,7 @@
       q.push([x0 + per * 0.6, b]);
       s += S.cizgi(q, { renk: 'paper', dolgu: 'paper', w: 1.5 });
     }
-    s += S.cizgi([[x + 6, sk(409)], [x + w - 70, sk(409)]], { renk: 'accent', w: 1.2, kesik: true }) + S.t(x + 8, sk(409) + 18, '409 cm/s → 66,9 mmHg', { c: 'k b', renk: 'accent' });
+    s += S.cizgi([[x + 6, sk(409)], [x + w - 70, sk(409)]], { renk: 'accent', w: 1.2, kesik: true }) + S.t(x + 8, sk(409) + 18, '409 cm/s → 66.9 mmHg', { c: 'k b', renk: 'accent' });
     return s + S.cizgi([[x + 10 + u * (w - 60), y + 4], [x + 10 + u * (w - 60), y + h - 4]], { renk: 'ok', w: 1.2 });
   }
   function kesitCiz(S, t, p) {
@@ -704,7 +704,7 @@
     isaret.forEach((x) => { if (x - son > 20) { s += P(S, `M${x - 6} ${cy + 34}h12l-6 -10Z`, { dolgu: 'ok', renk: 'ok', w: 1 }); son = x; } });
     if (p.p === 'isl') s += S.t(x1, cy + 48, '▲ recognised as pump artefact', { a: 'end', c: 'k', renk: 'ok' });
     if (p.p === 'ham') s += S.t(x1, cy + 48, 'spikes are not from the brain', { a: 'end', c: 'k', renk: 'warn' });
-    s += S.cizgi([[x0, cy + 40], [x0 + v, cy + 40]], { renk: 'muted', w: 2 }) + S.t(x0, cy + 48 + 4, '1 sn', { c: 'k m' });
+    s += S.cizgi([[x0, cy + 40], [x0 + v, cy + 40]], { renk: 'muted', w: 2 }) + S.t(x0, cy + 48 + 4, '1 s', { c: 'k m' });
     /* basamak çubuğu */
     const by = dar ? 362 : 214, bx0 = dar ? 16 : 236, bw = (x1 - bx0) / 4;
     EEG_AD.forEach((ad, j) => {

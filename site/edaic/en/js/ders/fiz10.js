@@ -127,7 +127,7 @@
       $('.f10-log-fl').style.width = (pos * 100).toFixed(1) + '%';
       $('.f10-log-n').style.left = '33.33%';
       const vur = (k, s) => `<span class="${son === k ? 'on' : ''}">${s}</span>`;
-      o('denk').innerHTML = `rate ∝ ${vur('A', `area ${fmt(A / 70, 2)}`)} × ${vur('G', `gradient ${fmt(G / 8, 2)}`)} × ${vur('gaz', `solubility ${gaz === 'o2' ? '1' : '23,45'}`)} ÷ (${vur('T', `thickness ${fmt(T)}`)} × ${vur('gaz', `√MW ${fmt(Math.sqrt(g.mw / 32), 2)}`)}) = <b>${R < 0.005 ? '0' : fmt(R, 2)}</b>`;
+      o('denk').innerHTML = `rate ∝ ${vur('A', `area ${fmt(A / 70, 2)}`)} × ${vur('G', `gradient ${fmt(G / 8, 2)}`)} × ${vur('gaz', `solubility ${gaz === 'o2' ? '1' : '23.45'}`)} ÷ (${vur('T', `thickness ${fmt(T)}`)} × ${vur('gaz', `√MW ${fmt(Math.sqrt(g.mw / 32), 2)}`)}) = <b>${R < 0.005 ? '0' : fmt(R, 2)}</b>`;
       $('.f10-fk-yon').textContent = gaz === 'o2' ? 'O₂: alveolus → blood' : 'CO₂: blood → alveolus';
       const C = {
         bas: '<b>Model.</b> See the effect of the barrier and the gradient with the sliders, and of the gas with the buttons above. The rate is given relative to the O₂ rate under normal conditions (×1). [[K1 s. 40]]',
@@ -298,7 +298,7 @@
           <div class="f10-sat"><span>Barrier</span>${segHtml('Barrier', 'b', Object.entries(BAR).map(([k, v]) => [k, v[1]]), 'n')}</div>
           <div class="f10-sat"><span>Transit time</span>${segHtml('Red cell transit time', 't', Object.entries(TR), '0.75')}</div>
           <div class="f10-sat"><span>Environment</span>${segHtml('Environment', 'ortam', Object.entries(ORT).map(([k, v]) => [k, v[2]]), 'deniz')}</div>
-          <div class="f10-sat"><span>FiO₂</span>${segHtml('FiO₂', 'f', [['0.21', '0,21'], ['0.3', '0,30']], '0.21')}</div>
+          <div class="f10-sat"><span>FiO₂</span>${segHtml('FiO₂', 'f', [['0.21', '0.21'], ['0.3', '0.30']], '0.21')}</div>
           <dl class="f10-oku">
             <div><dt>Alveolar PO₂</dt><dd data-o="pa"></dd></div>
             <div><dt>End-capillary PO₂</dt><dd data-o="pe"></dd></div>
@@ -745,7 +745,7 @@
             ${kutu('risk', 640, 146, 112, 56, 'yuk')}${T(696, 179, ['High risk'], 'f10-rz-bt2', 'middle')}
             ${T(696, 222, ['death and', 'postoperative pulmonary', 'complications'], 'f10-rz-tk', 'middle')}</g>
           <g class="f10-rz-g" data-k="mort" tabindex="0" role="button" aria-label="Mortality"><rect x="2" y="244" width="600" height="56" rx="8" class="f10-rz-sb" data-k="mort"/>
-            ${s.yap('Pneumonectomy mortality', 8, 252, 'var(--crit)', 'up to 8%')}${s.yap('Lobectomy mortality', 2, 278, 'var(--warn)', '≈ %2')}</g>
+            ${s.yap('Pneumonectomy mortality', 8, 252, 'var(--crit)', 'up to 8%')}${s.yap('Lobectomy mortality', 2, 278, 'var(--warn)', '≈ 2%')}</g>
         </svg>`;
       } else {
         const s = seritYap(12, 0, 0, 27, false);
@@ -765,7 +765,7 @@
             ${kutu('risk', 184, 358, 170, 44, 'yuk')}${T(269, 385, ['High risk'], 'f10-rz-bt2', 'middle')}
             ${T(180, 422, ['death and postoperative pulmonary complications'], 'f10-rz-tk', 'middle')}</g>
           <g class="f10-rz-g" data-k="mort" tabindex="0" role="button" aria-label="Mortality"><rect x="2" y="436" width="356" height="120" rx="8" class="f10-rz-sb" data-k="mort"/>
-            ${s.yap('Pneumonectomy mortality', 8, 458, 'var(--crit)', 'up to 8%')}${s.yap('Lobectomy mortality', 2, 506, 'var(--warn)', '≈ %2')}</g>
+            ${s.yap('Pneumonectomy mortality', 8, 458, 'var(--crit)', 'up to 8%')}${s.yap('Lobectomy mortality', 2, 506, 'var(--warn)', '≈ 2%')}</g>
         </svg>`;
       }
       el.innerHTML = `<div class="f10-rz">${svg}</div>`;

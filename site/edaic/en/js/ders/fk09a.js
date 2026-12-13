@@ -61,7 +61,7 @@
   const cloud = [ [-.43,-.39], [.09,-.5], [.48,-.2], [-.05,-.12], [-.52,.04], [.34,.19], [-.24,.4], [.09,.55] ];
   VIZ.fk09a_balon = (el) => SEKIL.sahne(el, {
     ...frame, baslik: 'Three balloons under the same conditions', hareket: true,
-    secenek: options('amount', 'In each balloon', [ ['1','1 mol'], ['0.5','0,5 mol'] ]),
+    secenek: options('amount', 'In each balloon', [ ['1','1 mol'], ['0.5','0.5 mol'] ]),
     ciz(S, t, p) {
       return ['He', 'O₂', 'Xe'].map((gas, i) => {
         const cx = S.w * (i + .5) / 3, scale = (S.dar ? .77 : 1) * Math.cbrt(+p.amount);

@@ -123,7 +123,7 @@ ${kl02bSekil('yerlestir','From preparation to the return of airway reflexes','Mi
 <div class="viz"><div class="viz-head"><h3>Directing the LMA tip towards the hard palate</h3></div><div data-viz="kl02b_yerlestir_res"></div><p class="viz-cap" aria-live="polite"></p></div>
 <h3>Patient size and cuff volume</h3>
 <table class="tbl kl02b-tablo"><thead><tr><th>Patient and weight</th><th>LMA size</th><th>Air in the cuff</th></tr></thead><tbody>
-${[['Infant, &lt;6.5 kg','1','2–4 mL'],['Child, 6.5–20 kg','2','Up to 10 mL'],['Child, 20–30 kg','2,5','Up to 15 mL'],['Small adult, &gt;30 kg','3','Up to 20 mL'],['Medium-sized adult, &lt;70 kg','4','Up to 30 mL'],['Large adult, &gt;70 kg','5','Up to 30 mL']].map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c} [[K7 s. 584]]</td></tr>`).join('')}
+${[['Infant, &lt;6.5 kg','1','2–4 mL'],['Child, 6.5–20 kg','2','Up to 10 mL'],['Child, 20–30 kg','2.5','Up to 15 mL'],['Small adult, &gt;30 kg','3','Up to 20 mL'],['Medium-sized adult, &lt;70 kg','4','Up to 30 mL'],['Large adult, &gt;70 kg','5','Up to 30 mL']].map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c} [[K7 s. 584]]</td></tr>`).join('')}
 </tbody></table>
 <p>First consider the patient's build and weight together, then look at the cuff volume for the size you have chosen. [[K7 s. 584]] For example, the maximum cuff volume for a size 3 LMA in a small adult is 20 mL. For sizes 4 and 5, the maximum is 30 mL. [[K7 s. 584]]</p>
 <p>After insertion, common causes of obstruction are the epiglottis folding downwards and transient laryngospasm. [[K7 s. 583]] Anatomical differences can prevent the mask from seating. [[K7 s. 581]] When attempts to correct the position fail, most practitioners try one size larger or one size smaller. [[K7 s. 581]]</p>
@@ -172,7 +172,7 @@ ${kl02bSekil('ett','Airway and cuff inflation line in the Murphy tube')}
 <h3>Read the internal diameter and the cut length separately</h3>
 <p>Diameter is the main determinant of resistance to flow, and the length and curvature of the tube also contribute. [[K7 s. 588]] A wider tube gives an advantage for flow, whereas a smaller diameter may limit airway trauma. [[K7 s. 588]] The size usually denotes the internal diameter in millimetres, whereas the less commonly used French size is three times the external diameter in millimetres. [[K7 s. 588]]</p>
 <table class="tbl kl02b-tablo"><thead><tr><th>Oral ETT</th><th>Internal diameter (mm)</th><th>Cut length (cm)</th></tr></thead><tbody>
-${[['Term infant','3,5','12'],['Child (age, years)','4 + age/4','12 + age/2'],['Adult woman','7,0–7,5','24'],['Adult man','7,5–9,0','24']].map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c} [[K7 s. 589]]</td></tr>`).join('')}
+${[['Term infant','3.5','12'],['Child (age, years)','4 + age/4','12 + age/2'],['Adult woman','7.0–7.5','24'],['Adult man','7.5–9.0','24']].map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c} [[K7 s. 589]]</td></tr>`).join('')}
 </tbody></table>
 ${kl02bSekil('olcu','Use the table to find oral tube sizes by age','Table 19–5. The book gives no age limit for the child equation; the line is drawn for ages 1–12 years. [[K7 s. 589]]')}
 <h3>The cuff inflation system</h3>

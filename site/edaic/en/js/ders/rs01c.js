@@ -47,11 +47,11 @@
 
   VIZ.rs01c_alan = el => {
     const sites = [
-      [266,61,'Head · front','%4,5'], [755,61,'Head · back','%4,5'],
-      [183,192,'Arm · front','%4,5'], [836,192,'Arm · back','%4,5'],
-      [266,202,'Trunk · front','%18'], [754,202,'Trunk · back','%18'],
-      [229,391,'Leg · front','%9'], [791,393,'Leg · back','%9'],
-      [266,330,'Perineum','%1'],
+      [266,61,'Head · front','4.5%'], [755,61,'Head · back','4.5%'],
+      [183,192,'Arm · front','4.5%'], [836,192,'Arm · back','4.5%'],
+      [266,202,'Trunk · front','18%'], [754,202,'Trunk · back','18%'],
+      [229,391,'Leg · front','9%'], [791,393,'Leg · back','9%'],
+      [266,330,'Perineum','1%'],
     ];
     return SEKIL.cizim(el, { baslik: 'Rule of Nines · adult',
       giris: 'Select a region on either the front or the back of the adult figure. Each arm or leg percentage refers to the selected surface of one limb. [[K7 s. 1558]]',

@@ -76,9 +76,9 @@ const YB01B_DALLAR = {
     {ad:'Vomiting', yol:['Na⁺ excreted with bicarbonate','Urinary Na⁺ may be high','Urinary Cl⁻ usually &lt;10 mEq/L'], metin:'Interpreting the urinary Na⁺ of a vomiting patient alone may give the impression that the source is the kidney. [[K7 s. 2155]] In this case, a low urinary chloride is consistent with gastrointestinal loss. [[K7 s. 2155]]'}
   ],
   hiz: [
-    {ad:'Mild', yol:['Mild symptoms','Recommended upper rate','0,5 mEq/L/saat'], metin:'For mild symptoms the book cites a recommended rate of rise in plasma sodium of 0.5 mEq/L per hour or less. [[K7 s. 2160]]'},
-    {ad:'Moderate', yol:['Moderate symptoms','Recommended upper rate','1 mEq/L/saat'], metin:'For moderate symptoms, the recommendation cited in the book is a rise of at most 1 mEq/L per hour. [[K7 s. 2160]]'},
-    {ad:'Severe', yol:['Severe symptoms','Recommended upper rate','1,5 mEq/L/saat'], metin:'The book states that for severe symptoms a rate of 1.5 mEq/L per hour or less is recommended. [[K7 s. 2160]] Overly rapid correction is associated with transient or permanent neurological sequelae. [[K7 s. 2160]]'}
+    {ad:'Mild', yol:['Mild symptoms','Recommended upper rate','0.5 mEq/L/h'], metin:'For mild symptoms the book cites a recommended rate of rise in plasma sodium of 0.5 mEq/L per hour or less. [[K7 s. 2160]]'},
+    {ad:'Moderate', yol:['Moderate symptoms','Recommended upper rate','1 mEq/L/h'], metin:'For moderate symptoms, the recommendation cited in the book is a rise of at most 1 mEq/L per hour. [[K7 s. 2160]]'},
+    {ad:'Severe', yol:['Severe symptoms','Recommended upper rate','1.5 mEq/L/h'], metin:'The book states that for severe symptoms a rate of 1.5 mEq/L per hour or less is recommended. [[K7 s. 2160]] Overly rapid correction is associated with transient or permanent neurological sequelae. [[K7 s. 2160]]'}
   ]
 };
 const yb01bSekil = (id, baslik, okuma = '') => `<figure class="viz yb01b-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="yb01b_${id}">${(['hiper','di','osmol'].includes(id) ? [] : YB01B_DALLAR[id] || []).map(d => '<p><b>'+d.ad+'</b> · '+d.yol.join(' → ')+' '+[...new Set(d.metin.match(/\[\[K7 s\. [^\]]+\]\]/g))].join(' ')+'</p><p>'+d.metin+'</p>').join('') || okuma}</div><figcaption class="viz-cap" aria-live="polite"></figcaption></figure>`;

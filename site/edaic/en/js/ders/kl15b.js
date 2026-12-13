@@ -119,7 +119,7 @@
         const x0 = S.dar ? 26 : 150, x1 = S.w - (S.dar ? 26 : 150), X = m => x0 + (x1 - x0) * m / 60, y = by + (S.dar ? 4 : 0);
         s += `<rect x="${S.f(X(0))}" y="${y - 6}" width="${S.f(X(20) - X(0))}" height="12" rx="4" style="fill:${S.renk('warn-soft')};stroke:${S.renk('warn')}"/>`;
         s += S.cizgi([ [x0, y], [x1, y] ], {renk: 'muted', w: 1.5});
-        [[0, '0'], [20, '20 dk'], [60, '60 dk']].forEach(([m, ad]) => { s += S.cizgi([ [X(m), y - 9], [X(m), y + 9] ], {renk: 'muted', w: 1.5}) + S.t(X(m), y + 28, ad, {a: 'middle', c: 'k m'}); });
+        [[0, '0'], [20, '20 min'], [60, '60 min']].forEach(([m, ad]) => { s += S.cizgi([ [X(m), y - 9], [X(m), y + 9] ], {renk: 'muted', w: 1.5}) + S.t(X(m), y + 28, ad, {a: 'middle', c: 'k m'}); });
         s += S.t(X(10), y - 14, 'apnoea begins', {a: 'middle', c: 'k'}) + S.t(X(45), y - 14, 'resolves in ≤ 1 h', {a: 'middle', c: 'k'});
         s += S.daire(X(u * 60), y, 7, {dolgu: 'accent', renk: 'paper', w: 2});
       }
@@ -187,7 +187,7 @@
         s += S.cizgi([ [X(e), y - 7], [X(e), y + 7] ], {renk: 'muted', w: 1.5}) + S.t(X(e), y + 26, e ? String(e) : '0', {a: 'middle', c: 'k m'});
         s += i < n ? damla(S, X(e), y - 26, 1.4) : P(S, `M${X(e)} ${y - 37} C${X(e) + 8} ${y - 27} ${X(e) + 8} ${y - 19} ${X(e)} ${y - 19} C${X(e) - 8} ${y - 19} ${X(e) - 8} ${y - 27} ${X(e)} ${y - 37} Z`, 'paper', 'accent', 1.4);
       });
-      s += S.t(X(23.2), y + 26, 'gel', {a: 'middle', c: 'k m'}) + S.t(x1, y + 46, 'dk', {a: 'end', c: 'k m'});
+      s += S.t(X(23.2), y + 26, 'gel', {a: 'middle', c: 'k m'}) + S.t(x1, y + 46, 'min', {a: 'end', c: 'k m'});
       s += P(S, `M${X(Math.min(m, 25))} ${y + 9} l-6 10 h12 Z`, 'accent', 'accent', 1);
       if (!S.dar) {
         s += S.t(x0, y + 82, 'Interval 5 min · 5 drops in total', {c: 'k'}) + S.t(x0, y + 104, 'Gel into both sacs with a cotton-tipped applicator', {c: 'k'});

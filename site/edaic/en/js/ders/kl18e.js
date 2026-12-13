@@ -86,7 +86,7 @@
       s += S.t(R - 4, Y(110) + 16, '110–160', { a: 'end', c: 'k b', renk: 'ok' });
       s += S.t(d ? 14 : 18, (fy0 + fy1) / 2, 'FHR (beats/min)', { a: 'middle', c: 'k', r: -90 });
       s += S.t(d ? 14 : 18, (ty0 + ty1) / 2, 'Contraction', { a: 'middle', c: 'k', r: -90 });
-      s += S.t(L - 6, ty1 + 18, 'dk', { a: 'end', c: 'k m' });
+      s += S.t(L - 6, ty1 + 18, 'min', { a: 'end', c: 'k m' });
       s += S.t(L + 8, fy0 + 18, FKH_NEDEN[p.tip], { c: 'k b', renk: 'clin' });
       /* işaretler */
       if (p.tip === 'erken') KASILMA.forEach((c, i) => {
@@ -102,7 +102,7 @@
       });
       if (p.tip === 'degisken') {
         s += S.cizgi([ [L, Y(60)], [R, Y(60)] ], { renk: 'crit', w: 1.4, kesik: true }) + S.t(R - 4, Y(60) - 6, '60', { a: 'end', c: 'k b', renk: 'crit' });
-        if (mp > 6.15) s += S.ok([ [X(5.0), Y(60) + 14], [X(6.15), Y(60) + 14] ], { renk: 'crit', w: 1.6, cift: true }) + S.t(X(5.58), Y(60) + 32, '&gt;60 sn', { a: 'middle', c: 'k b', renk: 'crit' });
+        if (mp > 6.15) s += S.ok([ [X(5.0), Y(60) + 14], [X(6.15), Y(60) + 14] ], { renk: 'crit', w: 1.6, cift: true }) + S.t(X(5.58), Y(60) + 32, '&gt;60 s', { a: 'middle', c: 'k b', renk: 'crit' });
       }
       if (p.tip === 'normal' && mp > 1.3) s += S.t(X(1.0), Y(p.baz) + 26, '≥15 beats · &gt;15 s', { a: 'middle', c: 'k b', renk: 'ok' });
       if (p.tip === 'sinus' && mp > 3) s += S.t(X(3.4), Y(p.baz + 10) - 12, 'smooth sine wave, no variability', { c: 'k b', renk: 'crit' });
@@ -293,7 +293,7 @@
   function miniZaman(S, x, y, w) {
     const X = (s) => x + 12 + (s / 90) * (w - 30);
     let s = S.t(x + 6, y + 18, 'Normal transition', { c: 'b k' }) + S.cizgi([ [X(0), y + 66], [X(90), y + 66] ], { renk: 'ink', w: 2 });
-    [0, 30, 60, 90].forEach((v) => { s += S.cizgi([ [X(v), y + 60], [X(v), y + 72] ], { renk: 'ink', w: 1.5 }) + S.t(X(v), y + 90, v + ' sn', { a: 'middle', c: 'k m' }); });
+    [0, 30, 60, 90].forEach((v) => { s += S.cizgi([ [X(v), y + 60], [X(v), y + 72] ], { renk: 'ink', w: 1.5 }) + S.t(X(v), y + 90, v + ' s', { a: 'middle', c: 'k m' }); });
     s += S.rozet(X(30), y + 40, 'breathing starts', { dolgu: 'ok-soft', renk: 'ok' }) + S.rozet(X(78), y + 112, 'regular', { dolgu: 'ok-soft', renk: 'ok' })
       + S.cizgi([ [X(90), y + 72], [X(90), y + 100] ], { renk: 'ok', w: 1.4, kesik: true })
       + S.t(x + 6, y + 146, ['Respiratory rate 30–60/min', 'HR 120–160/min'], { c: 'k', lh: 17 });
@@ -360,9 +360,9 @@
   function miniEpi(S, x, y, w) {
     const X = (m) => x + 14 + (m / 15) * (w - 28);
     let s = S.t(x + 6, y + 16, 'Adrenaline 1:10 000', { c: 'b k' }) + S.cizgi([ [X(0), y + 70], [X(15), y + 70] ], { renk: 'ink', w: 2 });
-    [0, 5, 10, 15].forEach((m) => { s += S.cizgi([ [X(m), y + 66], [X(m), y + 74] ], { renk: 'ink', w: 1.4 }) + S.t(X(m), y + 92, m + ' dk', { a: 'middle', c: 'k m' }); });
+    [0, 5, 10, 15].forEach((m) => { s += S.cizgi([ [X(m), y + 66], [X(m), y + 74] ], { renk: 'ink', w: 1.4 }) + S.t(X(m), y + 92, m + ' min', { a: 'middle', c: 'k m' }); });
     [0, 4, 8, 12].forEach((m) => { s += P(S, `M${X(m) - 5} ${y + 64}V${y + 36}h10V${y + 64}Z`, 'crit-soft', 'crit', 1.4) + P(S, `M${X(m)} ${y + 36}v-8`, 'none', 'crit', 1.6); });
-    s += S.t(x + 6, y + 122, ['0.01–0.03 mg/kg IV, every 3–5 min', '(0,1–0,3 mL/kg)', 'if venous access is unavailable: via ETT in 1 mL normal saline'], { c: 'k', lh: 17 });
+    s += S.t(x + 6, y + 122, ['0.01–0.03 mg/kg IV, every 3–5 min', '(0.1–0.3 mL/kg)', 'if venous access is unavailable: via ETT in 1 mL normal saline'], { c: 'k', lh: 17 });
     return s;
   }
 
@@ -471,7 +471,7 @@
     const sat = [
       { ad: 'Adrenaline 1:10 000, 0.1–0.3 mL/kg', v: epH, a: epL, r: 'crit', s: `${ond(epL, 2)}–${ond(epH, 2)} mL` },
       { ad: 'Volume 10 mL/kg: Ringer’s lactate, normal saline, O Rh– blood', v: hac, r: 'basic', s: `${ond(hac, 0)} mL` },
-      { ad: 'Bicarbonate 4.2%: 2 mEq/kg = 4 mL/kg', v: bik, r: 'warn', s: `${ond(bik, 1)} mL · ≥2 dk` }
+      { ad: 'Bicarbonate 4.2%: 2 mEq/kg = 4 mL/kg', v: bik, r: 'warn', s: `${ond(bik, 1)} mL · ≥2 min` }
     ];
     let s = '';
     sat.forEach((k, i) => {

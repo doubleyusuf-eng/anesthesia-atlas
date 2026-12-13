@@ -121,7 +121,7 @@
       /* zaman ekseni */
       const a = 24, b = S.w - 34, ty = S.h - 44, zX = (g) => b - (g / 56) * (b - a);
       s += R(zX(56), ty - 9, zX(21) - zX(56), 18, 9, { f: 'var(--ok-soft)', s: 'var(--ok)' }) + Y(p`M${a} ${ty}H${b}`, { s: 'var(--ink)', w: 2 });
-      [[56, '8 hf'], [21, '3 hf'], [0, 'Surgery']].forEach(([g, ad]) => { s += Y(p`M${zX(g)} ${ty - 9}v18`, { s: 'var(--ink)', w: 2 }) + S.t(g === 0 ? zX(g) + 30 : zX(g), ty + 28, ad, { a: g === 0 ? 'end' : 'middle', c: 'k' }); });
+      [[56, '8 wk'], [21, '3 wk'], [0, 'Surgery']].forEach(([g, ad]) => { s += Y(p`M${zX(g)} ${ty - 9}v18`, { s: 'var(--ink)', w: 2 }) + S.t(g === 0 ? zX(g) + 30 : zX(g), ty + 28, ad, { a: g === 0 ? 'end' : 'middle', c: 'k' }); });
       s += S.t((zX(56) + zX(21)) / 2, ty + 28, 'measurement and treatment', { a: 'middle', c: 'k b', renk: 'ok' });
       return s + damla(zX(q.g), ty - 14, 9, T('kan'), 'var(--paper)');
     },
@@ -257,7 +257,7 @@
       s += S.t(mx + 18, my + mh - 16, `Respiratory rate ${c.ss} /min`, { c: 'k b', renk: T('cam2') });
       /* idrar torbası */
       const ix = S.dar ? 30 : 384, iy = S.dar ? 530 : 218;
-      s += torba(ix, iy, 60, S.dar ? 56 : 84, { f: T('plz'), ust: T('trm'), k: T('camk'), dol: c.iu, etiket: false }) + S.t(ix + 76, iy + 18, 'Urine', { c: 'b k' }) + S.t(ix + 76, iy + 38, c.id === 'Negligible' ? c.id : c.id + ' mL/sa', {}) ;
+      s += torba(ix, iy, 60, S.dar ? 56 : 84, { f: T('plz'), ust: T('trm'), k: T('camk'), dol: c.iu, etiket: false }) + S.t(ix + 76, iy + 18, 'Urine', { c: 'b k' }) + S.t(ix + 76, iy + 38, c.id === 'Negligible' ? c.id : c.id + ' mL/h', {}) ;
       s += S.t(S.dar ? 222 : ix + 76, S.dar ? iy + 18 : iy + 64, 'Mental status', { c: 'b k' }) + S.t(S.dar ? 222 : ix + 76, S.dar ? iy + 38 : iy + 84, c.bl, { c: 'k' });
       /* sınıf çubuğu */
       const a = 22, b = S.w - 22, ry = S.h - 28, X = (v) => a + (v / 50) * (b - a), rr = ['ok', 'warn', 'crit', 'crit'];
@@ -265,7 +265,7 @@
       [15, 30, 40].forEach((v) => { s += S.t(X(v), ry + 26, v + '\x25', { a: 'middle', c: 'k m' }); });
       return s + Y(p`M${X(q.k) - 8} ${ry - 24}L${X(q.k) + 8} ${ry - 24}L${X(q.k)} ${ry - 12}Z`, { f: 'var(--ink)' });
     },
-    metin: (q) => { const c = SINIF[sinifi(q.k)]; return `<b>${q.k}% loss, class ${c.ad}.</b> Pulse ${c.nb}/min, blood pressure ${c.kb.toLowerCase()}, respiratory rate ${c.ss}/min, urine output ${c.id === 'Negligible' ? 'negligible' : c.id + ' mL/sa'}. Fluid: ${c.sv} (3:1 rule). ${K8(1596)}`; }
+    metin: (q) => { const c = SINIF[sinifi(q.k)]; return `<b>${q.k}% loss, class ${c.ad}.</b> Pulse ${c.nb}/min, blood pressure ${c.kb.toLowerCase()}, respiratory rate ${c.ss}/min, urine output ${c.id === 'Negligible' ? 'negligible' : c.id + ' mL/h'}. Fluid: ${c.sv} (3:1 rule). ${K8(1596)}`; }
   });
   const tahminSahne = (el) => SEKIL.sahne(el, {
     baslik: 'Estimated and actual blood loss', vb: [640, 330], vbDar: [370, 340],
@@ -304,7 +304,7 @@
         if (blok) s += Y(p`M${fx + 14} ${fy - 14}L${fx + 34} ${fy + 48}`, { s: T('metk'), w: 2.4 }) + R(fx - 2, fy - 44, 18, 30, 3, { f: T('cam'), s: T('camk') }).replace('/>', ` transform="rotate(-18 ${fx + 8} ${fy - 14})"/>`) + E(fx + 36, fy + 54, 13, 9, { f: T('siv'), s: T('sivk'), o: 0.85 });
         s += S.t(fx + 86, fy + 152, `PI ${vir(pi)}%${blok ? ' (with digital block)' : ''}`, { a: 'middle', c: 'b' });
         const px = fx + 14, pw = 144, pX = (v) => px + (v / 8) * pw;
-        s += R(px, fy + 164, pw, 12, 6, { f: T('cam'), s: T('camk') }) + R(px, fy + 164, pX(pi) - px, 12, 6, { f: pi > 5 ? 'var(--ok)' : pi >= 4 ? 'var(--warn)' : 'var(--crit)' }) + R(pX(4), fy + 160, pX(5) - pX(4), 20, 2, { s: 'var(--ink)', w: 1.8 }) + S.t(pX(4.5), fy + 196, '%4–5', { a: 'middle', c: 'k m' });
+        s += R(px, fy + 164, pw, 12, 6, { f: T('cam'), s: T('camk') }) + R(px, fy + 164, pX(pi) - px, 12, 6, { f: pi > 5 ? 'var(--ok)' : pi >= 4 ? 'var(--warn)' : 'var(--crit)' }) + R(pX(4), fy + 160, pX(5) - pX(4), 20, 2, { s: 'var(--ink)', w: 1.8 }) + S.t(pX(4.5), fy + 196, '4–5%', { a: 'middle', c: 'k m' });
         /* monitör */
         const mx = S.dar ? 6 : 206, my = S.dar ? 266 : 14, mw = S.dar ? 358 : 428, mh = S.dar ? 258 : 302, gx = mx + 46, gw = mw - 64, gy = my + 62, gh = mh - 102;
         const kab = S.dar ? [[fx + 187, fy + 68], [290, fy + 68], [290, my]] : [[fx + 187, fy + 68], [mx, fy + 68]];
@@ -416,10 +416,10 @@
         }
       } else {
         const ty = S.dar ? 60 : 70, th = 176, ar = S.dar ? 46 : 128, x0 = S.dar ? 276 : 400;
-        [['f5', 'Factor V', q.u === 'pf' ? 0.93 : 1, 'mild ↓'], ['f8', 'Factor VIII', q.u === 'pf' ? 0.75 : 1, '≈%25 ↓']].forEach(([id, ad, u, az], i) => {
+        [['f5', 'Factor V', q.u === 'pf' ? 0.93 : 1, 'mild ↓'], ['f8', 'Factor VIII', q.u === 'pf' ? 0.75 : 1, '≈25% ↓']].forEach(([id, ad, u, az], i) => {
           const x = x0 + i * ar, w = S.dar ? 28 : 40, d = p`M${x} ${ty}V${ty + th - w / 2}A${w / 2} ${w / 2} 0 0 0 ${x + w} ${ty + th - w / 2}V${ty}Z`, [c, def] = kirp(d), yy = ty + 14 + (th - 14) * (1 - u);
           s += def + Y(d, { f: T('cam') }) + R(x, yy, w, th, 0, { f: id === 'f8' ? T('sivk') : T('yesk'), c, o: 0.8 }) + Y(d, { s: T('camk'), w: 2.2 }) + R(x - 4, ty - 8, w + 8, 9, 4, { f: T('met'), s: T('metk') }) + Y(p`M${x - 5} ${ty + 14}h${w + 10}`, { s: 'var(--ink)', w: 1.4, d: '4 3' });
-          s += S.t(x + w / 2, ty + th + 24, S.dar ? (i ? 'VIII' : 'V') : ad, { a: 'middle', c: 'b k' }) + S.t(x + w / 2 + (S.dar ? (i ? 6 : -6) : 0), ty + th + 44, q.u === 'pf' ? (S.dar ? (i ? '%25 ↓' : 'mild↓') : az) : 'tam', { a: 'middle', c: 'k', renk: q.u === 'pf' ? 'crit' : 'ok' });
+          s += S.t(x + w / 2, ty + th + 24, S.dar ? (i ? 'VIII' : 'V') : ad, { a: 'middle', c: 'b k' }) + S.t(x + w / 2 + (S.dar ? (i ? 6 : -6) : 0), ty + th + 44, q.u === 'pf' ? (S.dar ? (i ? '25% ↓' : 'mild↓') : az) : 'tam', { a: 'middle', c: 'k', renk: q.u === 'pf' ? 'crit' : 'ok' });
         });
         s += S.t(S.dar ? 312 : 484, 36, S.dar ? 'Factor' : 'Factor level (dashed line: FFP)', { a: 'middle', c: 'k m' });
       }

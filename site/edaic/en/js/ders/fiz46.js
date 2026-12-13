@@ -562,13 +562,13 @@
           ${tx(20, 286, 'absorption rate (schematic)', 'f46-kucuk')}
           <rect class="f46-mtrk" x="20" y="294" width="320" height="16" rx="6"/><rect class="f46-mfl-b" data-em x="20" y="294" width="0" height="16" rx="6"/>
           <rect class="f46-p90" x="20" y="336" width="288" height="16" rx="4"/><rect class="f46-p10" x="310" y="336" width="30" height="16" rx="4"/>
-          ${tx(164, 348, '%90', 'f46-kucuk f46-on-dk', 'middle')}
+          ${tx(164, 348, '90%', 'f46-kucuk f46-on-dk', 'middle')}
           ${tx(20, 374, '90% intracranial (sagittal and sigmoid sinuses)', 'f46-kucuk')}${tx(20, 394, '10% spinal arachnoid villi', 'f46-kucuk')}`
         : `
           ${tx(540, 30, 'absorption rate', 'f46-kucuk', 'middle')}${tx(540, 46, '(schematic)', 'f46-kucuk', 'middle')}
           <rect class="f46-mtrk" x="520" y="56" width="40" height="176" rx="6"/><rect class="f46-mfl-b" data-em x="520" y="232" width="40" height="0" rx="6"/>
           <rect class="f46-p90" x="470" y="254" width="144" height="18" rx="4"/><rect class="f46-p10" x="616" y="254" width="16" height="18" rx="4"/>
-          ${tx(542, 267, '%90', 'f46-kucuk f46-on-dk', 'middle')}
+          ${tx(542, 267, '90%', 'f46-kucuk f46-on-dk', 'middle')}
           ${tx(470, 292, '90% intracranial sinuses', 'f46-kucuk')}${tx(470, 308, '(sagittal, sigmoid)', 'f46-kucuk')}${tx(470, 326, '10% spinal villi', 'f46-kucuk')}`;
       kap.innerHTML = `<svg class="f46-svg${d ? ' f46-n' : ''}" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="Arachnoid villus; CSF pressure and absorption">
         <defs>${okDef('f46-ok-hb', 'f46-mk-b')}${okDef('f46-ok-hk', 'f46-mk-k')}${okDef('f46-ok-hv', 'f46-mk-b')}</defs>
@@ -656,8 +656,8 @@
       ['Glucose', 'mmol/L', 4, 6, null, null, (v) => v / 6, '↓', '4', '6', '<b>Glucose.</b> CSF ≈ 4, plasma ≈ 6 mmol/L: lower in CSF. [[K1 s. 199]]'],
       ['Cl⁻', 'mmol/L', 120, 110, null, null, (v) => v / 120, '↑', '120', '110', '<b>Cl⁻.</b> CSF ≈ 120, plasma ≈ 110 mmol/L: higher in CSF. [[K1 s. 199]]'],
       ['HCO₃⁻', 'mmol/L', 24, 24, null, null, (v) => v / 24, '=', '24', '24', '<b>HCO₃⁻.</b> ≈ 24 mmol/L in both. [[K1 s. 199]]'],
-      ['pH', 'axis from 7.0', 7.32, 7.4, null, null, (v) => (v - 7) / 0.4, '↓', '7,32', '7,4', '<b>pH.</b> CSF 7.32, plasma 7.4: CSF is slightly more acidic. Because its buffering capacity is low, it is very sensitive to changes in PCO₂. [[K1 s. 198–199]]'],
-      ['Protein', 'g/L · log', 0.3, 70, [0.2, 0.4], null, (v) => lg(v, 0.1, 100), '↓↓', '0,2–0,4', '70', '<b>Protein.</b> CSF 0.2–0.4 g/L, plasma 70 g/L. Hence the oncotic pressure of CSF is very low and its buffering capacity small. [[K1 s. 199]]'],
+      ['pH', 'axis from 7.0', 7.32, 7.4, null, null, (v) => (v - 7) / 0.4, '↓', '7.32', '7.4', '<b>pH.</b> CSF 7.32, plasma 7.4: CSF is slightly more acidic. Because its buffering capacity is low, it is very sensitive to changes in PCO₂. [[K1 s. 198–199]]'],
+      ['Protein', 'g/L · log', 0.3, 70, [0.2, 0.4], null, (v) => lg(v, 0.1, 100), '↓↓', '0.2–0.4', '70', '<b>Protein.</b> CSF 0.2–0.4 g/L, plasma 70 g/L. Hence the oncotic pressure of CSF is very low and its buffering capacity small. [[K1 s. 199]]'],
       ['Leucocytes', 'cells/mm³ · log', 2.5, 7500, [0, 5], [4000, 11000], (v) => lg(v, 1, 20000), '↓↓', '0–5', '4000–11.000', '<b>Leucocytes.</b> CSF 0–5, blood 4000–11,000 cells/mm³: CSF contains almost no cellular elements. [[K1 s. 199]]'],
     ];
     let sec = 0, dar = false, svg = null, kk = 1, durTw = () => {};

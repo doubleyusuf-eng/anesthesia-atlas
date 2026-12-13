@@ -368,7 +368,7 @@
         {t: 'Pleura', x: 376, y: 40, ax: 244, ay: 36},
         {t: 'Lung', x: 376, y: 280, ax: 300, ay: 290}
       ];
-      if (i >= 1) etk.push({t: '≈0,25 cm', x: 207, y: 176, a: 'middle', c: 'k b', r: 'accent', gizle: i === 1 && f3 < 0.5});
+      if (i >= 1) etk.push({t: '≈0.25 cm', x: 207, y: 176, a: 'middle', c: 'k b', r: 'accent', gizle: i === 1 && f3 < 0.5});
       if (i === 2) etk.push({t: '3–5 mL/level · aspirate for blood/air first', x: 632, y: 318, a: 'end', c: 'k b', r: 'clin', gizle: true});
       return {art: a, etk};
     }});

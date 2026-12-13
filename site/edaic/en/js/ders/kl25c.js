@@ -542,7 +542,7 @@
       return q + S.t(x, gy + gh + 28, not, { c: 'k', renk: risk ? 'crit' : 'muted' });
     };
     s += bar(gx[0], 'Ionised Ca²⁺', d.ca, d.caRisk, d.caRisk ? 'hypocalcaemia' : 'adequate');
-    s += bar(gx[1], 'Serum K⁺', d.k, d.kRisk, d.kRisk ? '>100 mL/dk: ↑' : '<4 mEq/unit');
+    s += bar(gx[1], 'Serum K⁺', d.k, d.kRisk, d.kRisk ? '>100 mL/min: ↑' : '<4 mEq/unit');
     s += bar(gx[2], 'Body temperature', d.soguk ? 0.3 : 0.9, d.soguk, d.soguk ? '≈30 °C' : 'normothermia');
     /* EKG: sinüs ya da VF */
     const ex0 = dar ? 14 : 420, ex1 = dar ? 346 : 626, ey = dar ? 278 : 290, kay = t * 60;
@@ -593,7 +593,7 @@
       if (a !== b) s += S.cizgi([ [a, y - 14], [b, y - 14] ], { renk: c, w: on ? 5 : 3 });
       else s += S.daire(a, y - 14, on ? 6 : 4, { dolgu: c, renk: c });
     });
-    s += S.t(X(4.5), y - 22, '4–5 hf', { a: 'middle', c: 'k', renk: ak === 0 ? 'accent' : 'muted' });
+    s += S.t(X(4.5), y - 22, '4–5 wk', { a: 'middle', c: 'k', renk: ak === 0 ? 'accent' : 'muted' });
     s += S.t(X(1), y - 22, '≥7 days', { a: 'middle', c: 'k', renk: ak === 1 ? 'accent' : 'muted' });
     return s;
   }
@@ -610,7 +610,7 @@
       if (X(w) > x0 + ilerle * wk) return;
       const bx = X(w) - 12, by = yB + 12;
       s += torba(S, bx + (dar ? 4 : 0), by, dar ? 18 : 24, dar ? 28 : 34, { dolgu: 'crit', seviye: 0.8 });
-      if (k < 3) s += S.t((X(w) + X(w - 1)) / 2, Y(41.6), '≥72 sa', { a: 'middle', c: 'k m' });
+      if (k < 3) s += S.t((X(w) + X(w - 1)) / 2, Y(41.6), '≥72 h', { a: 'middle', c: 'k m' });
     });
     s += S.t(x0 + 4, yT - 14, 'Hct (schematic)', { c: 'k m' });
     if (!dar) {
@@ -850,7 +850,7 @@
         s += S.kutu(H(0), y2, H(50) - H(0), 22, { r: 11, dolgu: 'paper', renk: 'line' });
         s += `<rect x="${f(H(18))}" y="${y2}" width="${f(H(30) - H(18))}" height="22" style="fill:${S.renk('warn-soft')}"/><rect x="${f(H(35))}" y="${y2}" width="${f(H(40) - H(35))}" height="22" style="fill:${S.renk('ok-soft')};stroke:${S.renk('ok')}"/>`;
         s += S.daire(H(hct), y2 + 11, 8, { dolgu: 'accent', renk: 'paper', w: 2 });
-        s += S.t(H(24), y2 + 44, 'HbSS 18–30%', { a: 'middle', c: 'k', renk: 'warn' }) + S.t(H(37.5), y2 + 44, '%35–40', { a: 'middle', c: 'b k', renk: 'ok' });
+        s += S.t(H(24), y2 + 44, 'HbSS 18–30%', { a: 'middle', c: 'k', renk: 'warn' }) + S.t(H(37.5), y2 + 44, '35–40%', { a: 'middle', c: 'b k', renk: 'ok' });
         [0, 25, 50].forEach((v) => { s += S.t(H(v), y2 - 6, `%${v}`, { a: 'middle', c: 'k m' }); });
         /* perioperatif şerit */
         const y3 = dar ? 248 : 222, w3 = (x1 - x0) / 3;

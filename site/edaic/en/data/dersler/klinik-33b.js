@@ -24,7 +24,7 @@ VERI.sorular = VERI.sorular || {};
 
   SAYFALAR['dersler/klinik/33b'] = {
     grup: 'dersler',
-    eyebrow: 'Clinical · Chapter 33 · Lesson 33b · Miller additions',
+    eyebrow: 'Clinical · Chapter 33 · Lesson 33b · Miller supplement',
     baslik: 'Rare haematological disorders (haemolytic anaemias, ITP/TTP/HIT, haemophilia/vWD) and toxicities of oncological chemotherapy and radiotherapy',
     lede: `The anaesthetic plan depends on temperature and antibody type in haemolysis, the deficient component in bleeding disorders, and the drug received and radiation dose in patients with cancer. ${K8('1095–1098')}`,
     html: `

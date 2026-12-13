@@ -476,7 +476,7 @@
         <path d="M92 90 l3 5 5 1 -4 4 1 5 -5 -2 -5 2 1 -5 -4 -4 5 -1z" class="f27-kr-dg" data-n="sa"/>
         <rect x="168" y="140" width="10" height="10" rx="2" class="f27-kr-dg" data-n="av"/>
         ${T(96, 82, 'f27-tk2 f27-hl', 'SA node', 'middle')}${T(182, 136, 'f27-tk2 f27-hl', 'AV node', 'start')}
-        ${T(234, 98, 'f27-tk2 f27-hl', 'Left main')}${T(234, 110, 'f27-tk f27-hl', '< 2,5 cm')}
+        ${T(234, 98, 'f27-tk2 f27-hl', 'Left main')}${T(234, 110, 'f27-tk f27-hl', '< 2.5 cm')}
         ${T(234, 296, 'f27-tk2 f27-hl', 'LAD')}${T(268, 196, 'f27-tk f27-hl', 'diagonal')}${T(196, 176, 'f27-tk f27-hl', 'septal', 'end')}
         ${T(316, 150, 'f27-tk2 f27-hl', 'Circumflex', 'end')}${T(290, 256, 'f27-tk f27-hl', 'obtuse marginal', 'middle')}
         ${T(76, 146, 'f27-tk2 f27-hl', 'Right coronary')}${T(86, 262, 'f27-tk f27-hl', 'right marginal', 'end')}

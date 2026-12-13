@@ -253,10 +253,10 @@
       <div class="f42-isaret" aria-hidden="true">${isaret(1.4, '1–2 s')}${isaret(7, '≈ 7 s')}${isaret(180, 'minutes')}${isaret(5400, 'hours')}</div>
       <div class="f42-oku" aria-live="off"></div><div class="f42-sahne f42-gen-m"></div><div class="legend f42-lej"></div>`;
     const sahne = el.querySelector('.f42-sahne'), inp = el.querySelector('input'), out = el.querySelector('[data-o]'), okuEl = el.querySelector('.f42-oku'), lej = el.querySelector('.f42-lej'), oyn = el.querySelector('[data-a="oyn"]');
-    const zYaz = (t) => (t < 60 ? fmt(t, t < 10 ? 1 : 0) + ' s' : t < 3600 ? fmt(t / 60, t < 600 ? 1 : 0) + ' dk' : fmt(t / 3600, 1) + ' sa');
+    const zYaz = (t) => (t < 60 ? fmt(t, t < 10 ? 1 : 0) + ' s' : t < 3600 ? fmt(t / 60, t < 600 ? 1 : 0) + ' min' : fmt(t / 3600, 1) + ' sa');
     const ciz = () => {
       const G = dar ? { x0: 44, x1: 344, y0: 26, y1: 220 } : { x0: 56, x1: 470, y0: 26, y1: 240 };
-      const lts = [[1, '1 s'], [10, '10 s'], [60, '1 dk'], [600, '10 dk'], [3600, '1 sa'], [10800, '3 sa']];
+      const lts = [[1, '1 s'], [10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [10800, '3 h']];
       const g = grafik({ ...G, ymin: 0, ymax: 100, grid: [50, 100], ylab: 'Contribution (%)', xt: [] });
       const U = (t) => Math.log(t / 0.5) / Math.log(TMAX);
       let s = svgAc(dar ? '0 0 360 300' : '0 0 560 290', 'Contributions of ATP sources and the glycogen store on a logarithmic time axis', dar);
@@ -560,7 +560,7 @@
         R.cok.setAttribute('y', R.cy0 + R.ch - Hk); R.cok.setAttribute('height', Hk);
         R.coT.textContent = v === 0 ? 'CO 5 L/min' : v === 100 ? 'CO 25 L/min (×5)' : `CO ≈ ${fmt(co)} L/min`;
         R.coK.textContent = v === 0 ? 'muscle 20%' : v === 100 ? 'muscle 80%' : `muscle ≈ ${Math.round(kp * 100)}%`;
-        R.coK2.textContent = v === 0 ? '(1000 mL/dk)' : '';
+        R.coK2.textContent = v === 0 ? '(1000 mL/min)' : '';
       }
       const lit = v > 10;
       dort.innerHTML = [
@@ -606,8 +606,8 @@
       egz: '<b>Heavy exercise: CO 25 L/min.</b> The muscle share rises to 80%; coronary flow increases fivefold (1250 mL/min) and skin flow increases for heat loss. Splanchnic flow falls markedly and renal flow falls to a lesser extent; cerebral flow is unchanged. [[K1 s. 180–181]]',
     };
     const ORG = [
-      ['Skeletal muscle', 1, 40, 'f42-f-ok', '%20 · 1000 mL/dk', '80% · ≈ 20 L/min'],
-      ['Coronary', 1, 26, 'f42-f-crit', '250 mL/dk', '1250 mL/dk (×5)'],
+      ['Skeletal muscle', 1, 40, 'f42-f-ok', '20% · 1000 mL/min', '80% · ≈ 20 L/min'],
+      ['Coronary', 1, 26, 'f42-f-crit', '250 mL/min', '1250 mL/min (×5)'],
       ['Skin', 1, 22, 'f42-f-crit', 'rest', 'markedly ↑ · heat loss'],
       ['Splanchnic', -1, 32, 'f42-f-warn', 'rest', 'belirgin ↓'],
       ['Kidney', -1, 16, 'f42-f-warn', 'rest', '↓ · stronger autoregulation'],
@@ -725,7 +725,7 @@
       }
       const vq = 0.8 + 0.2 * x;
       kv.innerHTML = [
-        ['V̇O₂', v === 0 ? '250 mL/min (basal)' : v === 100 ? '5000 mL/dk' : 'rises from 250 to 5000 mL/min'],
+        ['V̇O₂', v === 0 ? '250 mL/min (basal)' : v === 100 ? '5000 mL/min' : 'rises from 250 to 5000 mL/min'],
         ['V̇E', v === 0 ? '5 L/min' : v === 100 ? '100 L/min (×20)' : `≈ ${Math.round(ve(x))} L/min`],
         ['CO', '×5 (for comparison)'],
         ['V̇/Q̇', (v === 0 || v === 100 ? '' : '≈ ') + fmt(vq, 2).replace(/0$/, '')],

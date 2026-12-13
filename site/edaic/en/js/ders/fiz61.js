@@ -520,10 +520,10 @@
     // pompa ve ultrafiltrasyon simgeleri
     const pump = mk('g', { transform: 'translate(272 124)' }, sg);
     mk('circle', { class: 'f61-pump', r: 8 }, pump); const pArr = mk('path', { class: 'f61-pumpa', d: 'M-4 -2 A4.5 4.5 0 0 1 4 -2 M4 2 A4.5 4.5 0 0 1 -4 2' }, pump);
-    txt(sg, 285, 129, '%80', 'f61-ts f61-bold'); 
+    txt(sg, 285, 129, '80%', 'f61-ts f61-bold'); 
     const uf = mk('g', { transform: 'translate(318 124)' }, sg);
     mk('path', { class: 'f61-ufc', d: 'M-5 -8 L-5 8 M5 -8 L5 8' }, uf); mk('path', { class: 'f61-uf', d: 'M-3 -4 L3 -2 M-3 0 L3 2 M-3 4 L3 6' }, uf);
-    txt(sg, 328, 129, '%20', 'f61-ts f61-bold');
+    txt(sg, 328, 129, '20%', 'f61-ts f61-bold');
     // etiketler
     txt(sg, 20, 22, 'Canal of Schlemm', 'f61-sl'); mk('path', { class: 'f61-lead', d: 'M108 20 L225 69' }, sg);
     txt(sg, 20, 48, 'Trabecular meshwork', 'f61-sl'); mk('path', { class: 'f61-lead', d: 'M98 46 L215 94' }, sg);

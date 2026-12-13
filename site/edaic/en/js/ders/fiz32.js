@@ -128,8 +128,8 @@
     const TAVAN = { yok: 5, orta: 2.5, ciddi: 1.5 }, DARL = { yok: 0, orta: 0.5, ciddi: 0.75 };
     const ORG = [
       { ad: 'Heart', a: 60, b: 60, et: '60% · close to maximal', k: 'kalp' },
-      { ad: 'Liver', a: 50, b: 50, et: '≈ %50' },
-      { ad: 'Kidney', a: 15, b: 15, et: '≈ %15' },
+      { ad: 'Liver', a: 50, b: 50, et: '≈ 50%' },
+      { ad: 'Kidney', a: 15, b: 15, et: '≈ 15%' },
       { ad: 'Skeletal muscle', a: 10, b: 100, et: '10–100% · depends on activity', k: 'aralik' },
     ];
     const s = { x: 1, d: 'yok' };

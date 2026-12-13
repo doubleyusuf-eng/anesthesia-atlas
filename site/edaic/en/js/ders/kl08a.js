@@ -285,7 +285,7 @@
       const [kx,ky,kw,kh]=L.K, X=u=>kx+u*kw, Y=v=>ky+kh-v*kh;
       s += S.t(kx-14,ky-14,'End-tidal volatile agent (MAC)',{c:'k b'});
       s += S.cizgi([ [kx,ky],[kx,ky+kh],[kx+kw,ky+kh] ],{renk:'muted',w:1.2}) + S.cizgi([ [kx,Y(.2)],[kx+kw,Y(.2)] ],{renk:'crit',w:1.2,kesik:true})
-        + S.t(kx-4,Y(.2)+4,'0,2',{a:'end',c:'k',renk:'crit'}) + S.t(kx-4,Y(1)+4,'1',{a:'end',c:'k'}) + S.t(kx+kw,ky+kh+16,'time (schematic) →',{a:'end',c:'k m'});
+        + S.t(kx-4,Y(.2)+4,'0.2',{a:'end',c:'k',renk:'crit'}) + S.t(kx-4,Y(1)+4,'1',{a:'end',c:'k'}) + S.t(kx+kw,ky+kh+16,'time (schematic) →',{a:'end',c:'k m'});
       const h=[], y=[];
       for (let j=0;j<=40;j++) { const u=j/40; h.push([X(u),Y(.9*Math.exp(-u*6))]); y.push([X(u),Y(.3+.6*Math.exp(-u*3))]); }
       s += S.cizgi(h,{renk:'ok',w:ev?3:1.8,soluk:ha}) + S.cizgi(y,{renk:'crit',w:ha?3:1.8,soluk:ev});

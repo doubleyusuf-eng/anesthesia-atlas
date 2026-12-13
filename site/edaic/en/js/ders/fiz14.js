@@ -790,10 +790,10 @@
       const hbS = fmt(hb, hb % 1 ? 1 : 0), sat = (s) => fmt(s / 100, 2);
       const satir = (ad, denk, son, b) => `<div class="f14-dk-cs"><span class="ad">${ad}</span><span class="dn">${denk} = <b>${son}</b>${b ? ' ' + b : ''}</span></div>`;
       $('.f14-dk-cik').innerHTML = [
-        satir('PAO₂', `${fmt(fi, 2)} × (101 − 6,3) − ${fmt(pc)} / 0,8`, fmt(PA), 'kPa'),
-        satir('CaO₂', `${hbS} × 1,34 × ${sat(sa)} + ${fmt(pa)} × 0,023`, fmt(Ca), 'mL/100 mL'),
-        satir('CvO₂', `${hbS} × 1,34 × ${sat(sv)} + ${fmt(pv)} × 0,023`, fmt(Cv), 'mL/100 mL'),
-        satir('CcO₂', `${hbS} × 1,34 × 1,00 + ${fmt(PA)} × 0,023`, fmt(Cc), 'mL/100 mL'),
+        satir('PAO₂', `${fmt(fi, 2)} × (101 − 6.3) − ${fmt(pc)} / 0.8`, fmt(PA), 'kPa'),
+        satir('CaO₂', `${hbS} × 1.34 × ${sat(sa)} + ${fmt(pa)} × 0.023`, fmt(Ca), 'mL/100 mL'),
+        satir('CvO₂', `${hbS} × 1.34 × ${sat(sv)} + ${fmt(pv)} × 0.023`, fmt(Cv), 'mL/100 mL'),
+        satir('CcO₂', `${hbS} × 1.34 × 1.00 + ${fmt(PA)} × 0.023`, fmt(Cc), 'mL/100 mL'),
         satir('Q̇S/Q̇T', `(${fmt(Cc)} − ${fmt(Ca)}) / (${fmt(Cc)} − ${fmt(Cv)})`, F === null ? '—' : fmt(F, 3), ''),
       ].join('');
       const yz = F === null ? null : F * 100;
@@ -802,7 +802,7 @@
       isr.style.display = yz === null ? 'none' : '';
       isr.style.left = clamp((yz || 0) / 50 * 100, 0, 100).toFixed(1) + '%';
       isr.classList.toggle('tas', yz !== null && yz > 50);
-      isr.setAttribute('data-t', yz !== null && yz > 50 ? '> %50' : '');
+      isr.setAttribute('data-t', yz !== null && yz > 50 ? '> 50%' : '');
       if (uyari) cap.yaz('<b>Cannot be calculated.</b> ' + uyari);
       else cap.yaz('Shunt fraction = (CcO₂ − CaO₂) / (CcO₂ − CvO₂). CcO₂ cannot be measured: saturation is assumed to be 100% and PO₂ = PAO₂; PAO₂ is calculated from the alveolar gas equation with PaCO₂. For CvO₂ the sample ideally comes from a pulmonary artery catheter. [[K1 s. 65–66]]'
         + (kitapMi() ? ' The book\'s example: ≈ 4%, typical for a healthy lung. [[K1 s. 66]]' : '')

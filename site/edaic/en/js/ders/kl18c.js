@@ -35,7 +35,7 @@
     s += S.t(o.x1, o.y + o.h + 36, 'minute', { a: 'end', c: 'k m' });
     s += S.cizgi([[X(0) + 4, o.y + o.h / 2], [X(v), o.y + o.h / 2]], { renk: zon, w: 4 });
     s += bebek(S, X(v), o.y + o.h / 2, zon);
-    s += S.t(X(v), o.y - 12, S.f(o.deger * Math.min(o.u, 1)) + ' dk', { a: 'middle', c: 'b k', renk: zon });
+    s += S.t(X(v), o.y - 12, S.f(o.deger * Math.min(o.u, 1)) + ' min', { a: 'middle', c: 'b k', renk: zon });
     return s + '</g>';
   }
 
@@ -252,11 +252,11 @@
 
   /* ---------- 5) 10 adımlık GA: anestezi kaydı çizelgesi ---------- */
   const FAZ = [
-    { k: '1–3', ad: 'Preparation', o2: '%100 O2', vol: 0, vl: '', n2o: 0, nl: '', ilac: ['LUD wedge', 'Na citrate'], dr: ['LUD wedge, Na citrate'] },
+    { k: '1–3', ad: 'Preparation', o2: '100% O2', vol: 0, vl: '', n2o: 0, nl: '', ilac: ['LUD wedge', 'Na citrate'], dr: ['LUD wedge, Na citrate'] },
     { k: '4–5', ad: 'Induction', o2: '', vol: 0.5, vl: '', ramp: true, n2o: 0, nl: '', ilac: ['Propofol 2 mg/kg', '(or ketamine 1–2)', 'Suxamethonium 1.5 mg/kg'], dr: ['Propofol 2 mg/kg', 'Suxamethonium 1.5 mg/kg'] },
     { k: '6', ad: 'Until delivery', o2: '50% air', vol: 1, vl: '≤1 MAC', n2o: 0, nl: '', ilac: ['PaCO2 ≥25', 'intermediate-acting', 'relaxant'], dr: ['keep PaCO2 ≥25', 'intermediate-acting relaxant'] },
-    { k: '6–7', ad: 'After delivery', o2: '50% air', vol: 0.75, vl: '0,75 MAC', n2o: 0.7, nl: '≤%70', ilac: ['Oxytocin 0.3–1 IU', '(1 dk) → 5–10 IU/sa', '× 4 h'], dr: ['Oxytocin 0.3–1 IU', '→ 5–10 IU/h × 4 h'] },
-    { k: '8', ad: 'Atony', o2: '', vol: 0.75, vl: '0,75 MAC', n2o: 0, nl: '', ilac: ['if no atony', 'skipped'], dr: ['skipped if no atony'], at: ['opioid +', 'methylergometrine', '0.2 mg or', 'PGF2α 0.25 mg'], atd: ['opioid + methylergometrine', '0,2 mg / PGF2α 0,25 mg'] },
+    { k: '6–7', ad: 'After delivery', o2: '50% air', vol: 0.75, vl: '0,75 MAC', n2o: 0.7, nl: '≤70%', ilac: ['Oxytocin 0.3–1 IU', '(1 min) → 5–10 IU/h', '× 4 h'], dr: ['Oxytocin 0.3–1 IU', '→ 5–10 IU/h × 4 h'] },
+    { k: '8', ad: 'Atony', o2: '', vol: 0.75, vl: '0,75 MAC', n2o: 0, nl: '', ilac: ['if no atony', 'skipped'], dr: ['skipped if no atony'], at: ['opioid +', 'methylergometrine', '0.2 mg or', 'PGF2α 0.25 mg'], atd: ['opioid + methylergometrine', '0.2 mg / PGF2α 0.25 mg'] },
     { k: '9–10', ad: 'Emergence', o2: '', vol: 0, vl: '', n2o: 0, nl: '', ilac: ['aspiration', 'full reversal', 'awake', 'extubation'], dr: ['gastric suction', 'awake extubation'] }
   ];
   VIZ.kl18c_rsi = (el) => SEKIL.sahne(el, {
@@ -355,7 +355,7 @@
         + dal(S, [ [110, 48], [110, 64] ], true)
         + karar(S, 110, 100, 104, 36, ['Immediate', 'danger?'], true)
         + dal(S, [ [214, 100], [232, 100] ], i === 0, 'crit') + etk(200, 88, 'Yes', i === 0)
-        + eylem(S, 232, 60, 126, 128, ['Rapid GA (RSI)', '4 maximal breaths', '%100 O2', 'ketamine 1 mg/kg', '(hipovolemide)', 'VL ready'], 'crit', GA, 16)
+        + eylem(S, 232, 60, 126, 128, ['Rapid GA (RSI)', '4 maximal breaths', '100% O2', 'ketamine 1 mg/kg', '(hipovolemide)', 'VL ready'], 'crit', GA, 16)
         + dal(S, [ [110, 136], [110, 170] ], i !== 0, 'accent') + etk(134, 158, 'No', i !== 0)
         + karar(S, 110, 206, 104, 36, ['Extra time', 'present?'], i !== 0)
         + dal(S, [ [214, 206], [290, 206], [290, 190] ], i === 2, 'crit') + etk(252, 226, 'No', i === 2)

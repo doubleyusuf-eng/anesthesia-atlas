@@ -371,7 +371,7 @@
       for (let v = 0; v <= 2800; v += Lf.dy) g += `<line class="f12-grid" x1="${Lf.px0}" x2="${Lf.px1}" y1="${q(Y(v))}" y2="${q(Y(v))}"/><text class="f12-tk" x="${Lf.px0 - 6}" y="${q(Y(v) + 4)}" text-anchor="end">${v}</text>`;
       for (let m = 0; m <= 20; m += Lf.dx) g += `<line class="f12-ax" x1="${q(X(m))}" x2="${q(X(m))}" y1="${Lf.py0}" y2="${Lf.py0 + 5}"/><text class="f12-tk" x="${q(X(m))}" y="${Lf.py0 + 18}" text-anchor="middle">${m}</text>`;
       const kitap = (m, y, t) => `<line class="f12-ap-kk" x1="${q(X(m))}" x2="${q(X(m))}" y1="${y + 4}" y2="${Lf.py0}"/><path class="f12-ap-ku" d="M${q(X(m) - 5)} ${Lf.py0 - 9}L${q(X(m) + 5)} ${Lf.py0 - 9}L${q(X(m))} ${Lf.py0 - 1}Z"/><text class="f12-tk f12-ap-kt" x="${q(X(m) - 3)}" y="${y}">${t}</text>`;
-      g += kitap(1.2, Lf.r1, d ? 'kitap ≈1 dk' : 'book: air, supine · a little over 1 min') + kitap(8, Lf.r2, d ? 'kitap ≈8 dk' : 'book: pre-oxygenation, supine · ≈ 8 min');
+      g += kitap(1.2, Lf.r1, d ? 'kitap ≈1 min' : 'book: air, supine · a little over 1 min') + kitap(8, Lf.r2, d ? 'kitap ≈8 min' : 'book: pre-oxygenation, supine · ≈ 8 min');
       kF.innerHTML = `<svg class="f12-svg${d ? ' f12-dar' : ''}" viewBox="0 0 ${Lf.W} ${Lf.H}" role="img" aria-label="Amount of O₂ in the lung against apnoea time; point of depletion marked">
         ${g}
         <line class="f12-ax" x1="${Lf.px0}" x2="${Lf.px1}" y1="${Lf.py0}" y2="${Lf.py0}"/><line class="f12-ax" x1="${Lf.px0}" x2="${Lf.px0}" y1="${Lf.py0}" y2="${Lf.py1}"/>
@@ -468,7 +468,7 @@
       cap(c);
     };
     const yaz = () => {
-      o('frc').textContent = `${FRC} mL`; o('vo2').textContent = `${VO2} mL/dk`;
+      o('frc').textContent = `${FRC} mL`; o('vo2').textContent = `${VO2} mL/min`;
       const f = mod === 'preox' ? 0.9 - n2(tp) : oran(), dp = FRC * f;
       o('oku').innerHTML = `O₂ store = ${FRC} mL × ${fmt(f, 2).replace(/0$/, '')} ≈ <b>${tam(dp)} mL</b> · Consumption ${VO2} mL/min · Time ≈ ${tam(dp)} ÷ ${VO2} ≈ <b>${fmt(dp / VO2)} min</b>`;
       o('saat').textContent = mod === 'preox' ? `Pre-oxygenation: ${fmt(tp * 3)} / 3 min` : `Apnoea: ${fmt(mod === 'apne' || bitti ? Math.min(ta, sure()) : 0)} min`;
@@ -1308,7 +1308,7 @@
     const ciz = () => {
       const bitti = n >= S.N, Fn = S.F[n], V = S.V[n];
       // kaynak
-      E.kayt.textContent = o2 ? '%100 O₂' : 'air'; sinifla(E.kay, 'o2', o2);
+      E.kayt.textContent = o2 ? '100% O₂' : 'air'; sinifla(E.kay, 'o2', o2);
       // akciğer katmanları
       const ht = hap ? ((LB - LT) * HAP) / FRC : 0, bc = LB - ht, hn = (bc - LT) * (Fn / FI);
       set(E.ln2, { y: q(bc - hn), height: q(Math.max(0, hn)) });

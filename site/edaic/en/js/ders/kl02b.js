@@ -274,7 +274,7 @@
     secenek: secenek('Row', ['Term infant','Child','Adult woman','Adult man']),
     param:[{ id:'yas', ad:'Child\'s age', min:1, max:12, adim:1, deger:5, birim:'years' }],
     egriler:[{ f:x => x >= 1 && x <= 12 ? 4 + x / 4 : NaN, renk:'basic', ad:'4 + age/4' }],
-    noktalar:p => { const k = +p.kip; return k === 0 ? [{ x:0, y:3.5, ad:'3,5' }] : k === 1 ? [{ x:p.yas, y:4 + p.yas / 4, ad:S0(4 + p.yas / 4) }] : []; },
+    noktalar:p => { const k = +p.kip; return k === 0 ? [{ x:0, y:3.5, ad:'3.5' }] : k === 1 ? [{ x:p.yas, y:4 + p.yas / 4, ad:S0(4 + p.yas / 4) }] : []; },
     ek:(S, p, X, Y) => {
       const k = +p.kip, d = olcuDeger(p);
       let s = `<rect x="${S.f(X(13.6))}" y="${S.f(Y(10))}" width="${S.f(X(16) - X(13.6))}" height="${S.f(Y(0) - Y(10))}" style="fill:${S.renk('line')};opacity:.35"/>` + S.t((X(13.6) + X(16)) / 2, Y(0.5), 'Adult', { a:'middle', c:'b k' });

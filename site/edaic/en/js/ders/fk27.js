@@ -40,7 +40,7 @@
       }
       return out;
     },
-    metin:p=>'One third lies inside the highlighted interval. '+['0,3','0,33','0,333'][p.k-1]+
+    metin:p=>'One third lies inside the highlighted interval. '+['0.3','0.33','0.333'][p.k-1]+
       ' shows the decimal expansion to this many places: '+p.k+'. The next digit is also 3. [[K6 s. 428]]'
   });
 

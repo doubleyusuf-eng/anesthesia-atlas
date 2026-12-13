@@ -385,7 +385,7 @@
         const [x, y] = nokta(lp, (s.faz * 0.16 + i / 10) % 1);
         c.setAttribute('cx', r1(x)); c.setAttribute('cy', r1(y));
       });
-      okuYaz(el, 't', n0(Math.floor(s.t + 1e-6)) + ' <small>dk</small>');
+      okuYaz(el, 't', n0(Math.floor(s.t + 1e-6)) + ' <small>min</small>');
       okuYaz(el, 'a', hacim(s.A).replace(/ (mL|L)$/, ' <small>$1</small>'), s.A > 1000 ? 'f30-kt-crt' : '');
       okuYaz(el, 'r', SAG + ' <small>mL</small>');
       okuYaz(el, 'l', fmtK(Math.round(sl * 10) / 10) + ' <small>mL</small>', Math.abs(sl - SAG) < 0.05 ? 'f30-kt-ok' : '');

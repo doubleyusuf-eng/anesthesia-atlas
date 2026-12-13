@@ -228,7 +228,7 @@
     x: eksen('Concentration in gas (%)', 8, [0, 4, 8]), y: eksen('Concentration in blood (%)', 4, [0, 2, 4]),
     param: [{ id: 'c', ad: 'Concentration in gas', min: 0, max: 8, adim: 0.1, deger: 8, birim: '%' }],
     egriler: [{ f: x => 0.5 * x }], noktalar: p => [{ x: p.c, y: 0.5 * p.c }],
-    okuma: p => 'For an agent with a blood/gas coefficient of 0.5, the equilibrium blood concentration (expressed as a percentage) is ' + sayi(p.c) + ' × 0,5 = %' + sayi(p.c * 0.5) + '. [[K6 s. 191]]',
+    okuma: p => 'For an agent with a blood/gas coefficient of 0.5, the equilibrium blood concentration (expressed as a percentage) is ' + sayi(p.c) + ' × 0.5 = %' + sayi(p.c * 0.5) + '. [[K6 s. 191]]',
   });
 
   VIZ.fk10_raoult = el => SEKIL.grafik(el, {

@@ -12,7 +12,7 @@
     egriler: [{ f: hacim, renk: 'clin' }],
     dikey: p => [{ x: p.hafta }],
     noktalar: p => [{ x: p.hafta, y: hacim(p.hafta), renk: 'clin' }],
-    okuma: p => p.hafta + ' weeks: estimated fetal blood volume 11.2 × ' + p.hafta + ' − 209,4 = <strong>' +
+    okuma: p => p.hafta + ' weeks: estimated fetal blood volume 11.2 × ' + p.hafta + ' − 209.4 = <strong>' +
       hacim(p.hafta).toLocaleString('en-GB', {maximumFractionDigits: 1}) + ' mL</strong>. [[K8 C2 s. 499]]'
   });
 

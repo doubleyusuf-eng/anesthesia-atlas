@@ -64,7 +64,7 @@
         + yol('M140 30H167') + S.t(172,35,'Vacuum')
         + S.ok([ [85,152],[85,185] ],{renk:'accent'}) + S.t(78,143,'Atmosphere',merkez);
     },
-    metin: p => `One atmosphere acting on the open reservoir is balanced by ${p.durum === 'su' ? '10,3 m su' : '760 mm of mercury'}. [[K6 s. 102–103]]`,
+    metin: p => `One atmosphere acting on the open reservoir is balanced by ${p.durum === 'su' ? '10.3 m su' : '760 mm of mercury'}. [[K6 s. 102–103]]`,
   });
   function cihaz(dosya, baslik, boy, giris, noktalar) {
     const tam = { ad: 'Whole device', en: 1024, boy, resim: '../img/fizik/06a-' + dosya + '.webp',

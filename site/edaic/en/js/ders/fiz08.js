@@ -138,7 +138,7 @@
       });
       const dk = SEN[sen].tuk;
       q('.f08-dk').innerHTML = Array.from({ length: Math.floor(top0 / dk) }, (_, i) => [i + 1, (top0 - (i + 1) * dk) / TOP])
-        .filter(([, o]) => o >= 0.05).map(([n, o]) => `<i style="left:${o * 100}%"><span>${n} dk</span></i>`).join('');
+        .filter(([, o]) => o >= 0.05).map(([n, o]) => `<i style="left:${o * 100}%"><span>${n} min</span></i>`).join('');
       mt.t.textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0');
       mt.tuk.textContent = Math.round(kullanilan) + ' mL';
       mt.kal.textContent = Math.round(top0 - kullanilan) + ' mL';
@@ -413,8 +413,8 @@
       { id: 'cnhb', ad: 'CyanoHb', tur: 'pat', z: 'CN⁻ bound', t: 'Formed when Hb is exposed to cyanide ions. [[K1 s. 34]]' },
     ];
     const NIC = {
-      cohb: { ad: 'COHb', ox: (p) => (p ? 'falsely high' : '≈%97'), not: 'In CO poisoning the curve shifts to the left; this reduces the release of O₂ to the tissues and worsens tissue hypoxia. Treatment is to displace CO competitively from Hb with a high PaO₂ (high FiO₂ or a hyperbaric chamber). [[K1 s. 35–36]]' },
-      methb: { ad: 'MetHb', ox: (p) => (p ? 'drifts towards 85%' : '≈%97'), not: 'MetHb cannot bind O₂ ("functional anaemia") and alters the affinity of the remaining normal Hb: the curve shifts to the left and less O₂ is released to the tissues. The pulse oximeter misreads MetHb; according to the book it reads ≈85% irrespective of the concentration (Atlas note: this applies at high MetHb levels; at low levels the reading falls towards 85%); the correct measurement is made with a CO-oximeter. Treatment is supplemental O₂ in mild cases and methylene blue in severe cases. [[K1 s. 35]]' },
+      cohb: { ad: 'COHb', ox: (p) => (p ? 'falsely high' : '≈97%'), not: 'In CO poisoning the curve shifts to the left; this reduces the release of O₂ to the tissues and worsens tissue hypoxia. Treatment is to displace CO competitively from Hb with a high PaO₂ (high FiO₂ or a hyperbaric chamber). [[K1 s. 35–36]]' },
+      methb: { ad: 'MetHb', ox: (p) => (p ? 'drifts towards 85%' : '≈97%'), not: 'MetHb cannot bind O₂ ("functional anaemia") and alters the affinity of the remaining normal Hb: the curve shifts to the left and less O₂ is released to the tissues. The pulse oximeter misreads MetHb; according to the book it reads ≈85% irrespective of the concentration (Atlas note: this applies at high MetHb levels; at low levels the reading falls towards 85%); the correct measurement is made with a CO-oximeter. Treatment is supplemental O₂ in mild cases and methylene blue in severe cases. [[K1 s. 35]]' },
     };
     el.innerHTML = `<div class="viz-head"><div class="seg" role="group" aria-label="View"><button type="button" data-g="harita" aria-pressed="true">Hb forms</button><button type="button" data-g="nicel" aria-pressed="false">Carrying capacity</button></div></div>
       <div class="f08-dh"></div>
@@ -719,7 +719,7 @@
   /* ---------- 9 · MetHb, CO, siyanür: üç duraklama noktası ---------- */
   VIZ.f08_zehir = (el) => {
     const Z = {
-      normal: { ad: 'Normal', dur: [], kap: 'normal', egri: 'normal, P50 ≈ 3,5 kPa', ox: '≈%97', kay: false, cap: '<b>Normal pathway.</b> O₂ passes from the alveolus into the blood, binds to haemoglobin, is released in the tissue capillaries and is used in the mitochondrion by cytochrome c oxidase. [[K1 s. 30, 36]]' },
+      normal: { ad: 'Normal', dur: [], kap: 'normal', egri: 'normal, P50 ≈ 3.5 kPa', ox: '≈97%', kay: false, cap: '<b>Normal pathway.</b> O₂ passes from the alveolus into the blood, binds to haemoglobin, is released in the tissue capillaries and is used in the mitochondrion by cytochrome c oxidase. [[K1 s. 30, 36]]' },
       methb: { ad: 'MetHb', dur: [1, 2], kap: 'falls ("functional anaemia")', egri: 'shifts to the left', ox: '≈85% at high MetHb levels', kay: true, cap: '<b>MetHb · Fe³⁺.</b> Ferric iron cannot bind O₂: total content falls ("functional anaemia") and the curve of the remaining normal haemoglobin shifts to the left, so less O₂ is released to the tissue. According to the book the pulse oximeter reads ≈85% at high MetHb levels; the correct measurement is with a CO-oximeter. Treatment is supplemental O₂ in mild cases and methylene blue in severe cases. [[K1 s. 35]]' },
       cohb: { ad: 'COHb', dur: [1, 2], kap: 'falls', egri: 'shifts to the left', ox: 'falsely high (COHb is counted as O₂Hb)', kay: true, cap: '<b>COHb.</b> Carbon monoxide binds to Fe²⁺ reversibly like O₂ but with a 250-fold higher affinity: haemoglobin preferentially forms COHb, capacity falls and the curve shifts to the left. Treatment is competitive displacement of CO with a high PaO₂ (high FiO₂ or a hyperbaric chamber). [[K1 s. 35–36]]' },
       cn: { ad: 'Cyanide', dur: [1, 3], asil: 3, kap: 'falls (irreversible binding)', egri: '—', ox: '—', kay: false, cap: '<b>Cyanide.</b> According to the book it binds irreversibly to haemoglobin and causes a functional anaemia that does not respond to O₂; the main toxic effect, however, is inhibition of mitochondrial cytochrome c oxidase (Complex IV). Because blood passes through the tissue without releasing O₂, venous blood is bright red (high mixed venous saturation) and lactic acidosis develops. [[K1 s. 36]]' },

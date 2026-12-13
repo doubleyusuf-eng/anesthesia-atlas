@@ -343,7 +343,7 @@
       s += S.kutu(B(0), byy, B(0.2) - B(0), 14, {r: 3, renk: 'crit', dolgu: 'crit-soft', w: 1}) +
         S.kutu(B(0.2), byy, B(0.5) - B(0.2), 14, {r: 3, renk: 'ok', dolgu: 'ok-soft', w: 1}) +
         S.kutu(B(0.5), byy, B(1) - B(0.5), 14, {r: 3, renk: 'warn', dolgu: 'warn-soft', w: 1});
-      [ [0, '0'], [0.2, '0,2'], [0.5, '0,5'], [1, '1,0 mA'] ].forEach(([v, a]) => { s += S.t(B(v), byy + 32, a, {a: v === 1 ? 'end' : v === 0 ? 'start' : 'middle', c: 'k'}); });
+      [ [0, '0'], [0.2, '0.2'], [0.5, '0.5'], [1, '1,0 mA'] ].forEach(([v, a]) => { s += S.t(B(v), byy + 32, a, {a: v === 1 ? 'end' : v === 0 ? 'start' : 'middle', c: 'k'}); });
       const cap = dar ? [ [0.1, 'little evidence', 0], [0.35, 'most inject', 1], [0.75, 'direct', 0] ] : [ [0.1, 'little evidence', 0], [0.35, 'most inject', 0], [0.75, 'direct the needle', 0] ];
       cap.forEach(([v, a, sira]) => { s += S.t(B(v), byy + 52 + sira * 20, a, {a: 'middle', c: 'k b', renk: v < 0.2 ? 'crit' : v < 0.5 ? 'ok' : 'warn'}); });
       s += P(S, `M${r1(B(I))} ${byy - 2}l-7 -11h14Z`, {f: 'ink', s: 'ink', w: 1}) + S.cizgi([ [B(I), byy - 2], [B(I), byy + 16] ], {renk: 'ink', w: 2.4});

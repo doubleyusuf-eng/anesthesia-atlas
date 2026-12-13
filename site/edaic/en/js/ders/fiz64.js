@@ -714,7 +714,7 @@
         wave = tm >= 10.4 && tm <= 11.8 ? f : null;
         con = wave !== null ? [{ c: f, A: 19, w: 13 }] : [{ c: 70 + 150 * (0.5 + 0.5 * Math.sin(t * 0.9)), A: 4, w: 10 }, { c: 200 - 100 * (0.5 + 0.5 * Math.sin(t * 0.55 + 1)), A: 3, w: 8 }];
         const fill = tm / 12 * 340;
-        strip = rc(10, 12, 340, 14, 'f64-bt', 5) + rc(10, 12, Math.max(2, fill), 14, 'f64-bf', 5) + tx(10, 42, '0 dk', 'f64-m', 'start') + tx(350, 42, '90 dk', 'f64-m', 'end') + tx(clamp(10 + fill, 40, 320), 42, Math.round(tm / 12 * 90) + ' dk', 'f64-b');
+        strip = rc(10, 12, 340, 14, 'f64-bt', 5) + rc(10, 12, Math.max(2, fill), 14, 'f64-bf', 5) + tx(10, 42, '0 min', 'f64-m', 'start') + tx(350, 42, '90 min', 'f64-m', 'end') + tx(clamp(10 + fill, 40, 320), 42, Math.round(tm / 12 * 90) + ' min', 'f64-b');
         op = tm < 1.5 ? tm / 1.5 : 1;
       }
       const d = (x) => con.reduce((s, k) => s + k.A * Math.exp(-Math.pow((x - k.c) / k.w, 2)), 0);

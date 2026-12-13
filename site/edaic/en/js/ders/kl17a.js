@@ -244,7 +244,7 @@
     s += S.kutu(ux + 10, uy + 10, uw - 20, 32, { dolgu: sisik ? 'clin-soft' : 'chip', renk: 'line', r: 5 });
     s += S.t(ux + uw / 2, uy + 32, sisik ? 'SBP + 100' : '0 mmHg', { a: 'middle', c: 'b', renk: sisik ? 'clin' : 'muted' });
     s += S.daire(ux + 22, uy + 58, 7, { dolgu: 'chip', renk: 'muted' }) + S.daire(ux + 44, uy + 58, 7, { dolgu: 'chip', renk: 'muted' });
-    s += S.t(ux + 60, uy + 63, f === 'ind' ? 'lowered' : dk + ' dk', { c: 'b k', renk: dk > 120 && f !== 'ind' ? 'crit' : 'ink' });
+    s += S.t(ux + 60, uy + 63, f === 'ind' ? 'lowered' : dk + ' min', { c: 'b k', renk: dk > 120 && f !== 'ind' ? 'crit' : 'ink' });
     s += P(S, `M${ux + uw} ${uy + 40} C${cx0 - 20} ${uy + 40} ${(cx0 + cx1) / 2} ${uy + 30} ${(cx0 + cx1) / 2} ${cy0 - 6 * kal}`, { s: 'muted', w: 4 });
     // etiketler
     s += S.t(x0 + 4, cy1 + 22, 'proximal', { c: 'k m' }) + S.t(x1 - 4, cy1 + 22, 'distal', { a: 'end', c: 'k m' });
@@ -263,8 +263,8 @@
     s += S.cizgi([[gx, gy], [gx, gy + gh], [gx + gw, gy + gh]], { renk: 'muted', w: 1.4 });
     [0, 30, 60, 90, 120, 150].forEach((m) => { s += S.cizgi([[X(m), gy + gh], [X(m), gy + gh + 5]], { renk: 'muted', w: 1 }) + S.t(X(m), gy + gh + 20, String(m), { a: 'middle', c: 'k m' }); });
     s += S.t(gx + gw, gy + gh + 38, 'inflation time (min)', { a: 'end', c: 'k m' });
-    s += S.cizgi([[X(60), gy], [X(60), gy + gh]], { renk: 'warn', w: 1.4, kesik: true }) + S.t(X(60) + 4, gy + 12, '~1 sa', { c: 'b k', renk: 'warn' });
-    s += S.t(X(120) + 4, gy + 12, '>2 sa', { c: 'b k', renk: 'crit' });
+    s += S.cizgi([[X(60), gy], [X(60), gy + gh]], { renk: 'warn', w: 1.4, kesik: true }) + S.t(X(60) + 4, gy + 12, '~1 h', { c: 'b k', renk: 'warn' });
+    s += S.t(X(120) + 4, gy + 12, '>2 h', { c: 'b k', renk: 'crit' });
     const egri = (fn, rk, o = {}) => { const a = []; for (let m = 0; m <= 150; m += 1.5) { const v = fn(m); if (v != null) a.push([X(m), Y(v)]); } return a.length > 1 ? P(S, pl(a), { s: rk, w: o.w || 2.6, kesik: o.kesik }) : ''; };
     const oab = (m) => 0.32 + 0.42 * sm(55, 140, m);
     if (f === 'sis') {
@@ -387,7 +387,7 @@
       s += S.t((X(24) + X(72)) / 2, gy - 10, '1–3 days', { a: 'middle', c: 'b k', renk: 'accent' });
       s += S.cizgi([[gx, gy], [gx + gw, gy]], { renk: 'muted', w: 1.6 });
       [0, 24, 48, 72, 96].forEach((h) => { s += S.cizgi([[X(h), gy], [X(h), gy + 6]], { renk: 'muted', w: 1 }) + S.t(X(h), gy + 22, h + ' sa', { a: 'middle', c: 'k m' }); });
-      s += S.cizgi([[X(72), gy - 44], [X(72), gy]], { renk: 'crit', w: 2, kesik: true }) + S.t(X(72) + 6, gy - 10, '≤72 sa', { c: 'b k', renk: 'crit' });
+      s += S.cizgi([[X(72), gy - 44], [X(72), gy]], { renk: 'crit', w: 2, kesik: true }) + S.t(X(72) + 6, gy - 10, '≤72 h', { c: 'b k', renk: 'crit' });
       s += P(S, `M${X(0)} ${gy} l-6 -18 l12 0 Z`, { f: 'ink', s: 'ink', w: 1 }) + S.t(X(0), gy - 26, 'fracture', { a: 'middle', c: 'b k' });
       // üçlü
       const kol = dar ? [[20, 8], [20, 106], [20, 206]] : [[24, 10], [234, 10], [444, 10]];
@@ -404,7 +404,7 @@
       s += S.kutu(mx, my, mw, 14, { dolgu: 'chip', renk: 'line', r: 7 });
       s += S.kutu(mx + mw * 0.1, my, mw * 0.1, 14, { dolgu: 'crit', renk: 'crit', r: 3 });
       s += S.kutu(mx, my, mw * 0.1, 14, { dolgu: 'crit-soft', renk: 'crit', r: 3 });
-      s += S.t(mx, my + 34, 'Mortality 10–20%', { c: 'b k', renk: 'crit' }) + S.t(mx + mw, my + 34, '%100', { a: 'end', c: 'k m' });
+      s += S.t(mx, my + 34, 'Mortality 10–20%', { c: 'b k', renk: 'crit' }) + S.t(mx + mw, my + 34, '100%', { a: 'end', c: 'k m' });
     } else if (i === 2) {
       const mw = dar ? W - 20 : 380;
       s += monitor(S, 10, 8, mw, [
@@ -450,13 +450,13 @@
 
   /* ---------- 4) Antikoagülan ve nöroaksiyel zamanlama: saat ekseni ---------- */
   const ASRA = {
-    lufh: { ad: 'LUFH 5000 U SC (2–3 times daily)', rk: 'ok', dozlar: [-22, -14, -6], kat: 1, ayrac: [[-6, 0, '4–6 sa'], [0, 1, '1 sa']], sonra: [1],
+    lufh: { ad: 'LUFH 5000 U SC (2–3 times daily)', rk: 'ok', dozlar: [-22, -14, -6], kat: 1, ayrac: [[-6, 0, '4–6 h'], [0, 1, '1 h']], sonra: [1],
       metin: 'In a patient receiving 5000 U of LUFH 2–3 times daily, neuraxial block or catheter removal is done 4–6 hours after the previous dose; the next dose can be given 1 hour after the catheter is removed. It also applies to deep peripheral nerve and plexus blocks. [[K7 s. 1505]]' },
-    lmwh1: { ad: 'Prophylactic LMWH, 1 dose daily', rk: 'basic', dozlar: [-12], kat: 1, ayrac: [[-12, 0, '≥12 sa'], [0, 4, '4 sa']], sonra: [4],
+    lmwh1: { ad: 'Prophylactic LMWH, 1 dose daily', rk: 'basic', dozlar: [-12], kat: 1, ayrac: [[-12, 0, '≥12 h'], [0, 4, '4 h']], sonra: [4],
       metin: 'After a preoperative prophylactic LMWH dose, wait at least 12 hours for a block. With 1 prophylactic dose daily after surgery, the catheter may stay in place; it is removed at least 12 hours after the previous dose and the next dose is given 4 hours later. [[K7 s. 1498]][[K7 s. 1505]]' },
-    lmwh2: { ad: 'Prophylactic LMWH, 2 doses daily', rk: 'warn', dozlar: [], kat: 2, ayrac: [[0, 4, '≥4 sa']], sonra: [4],
+    lmwh2: { ad: 'Prophylactic LMWH, 2 doses daily', rk: 'warn', dozlar: [], kat: 2, ayrac: [[0, 4, '≥4 h']], sonra: [4],
       metin: 'In a patient scheduled to receive 2 prophylactic doses of LMWH daily after surgery, the neuraxial catheter is not left in place; it is removed at least 4 hours before the first LMWH dose. [[K7 s. 1498]][[K7 s. 1505]]' },
-    lmwht: { ad: 'LMWH therapeutic dose', rk: 'crit', dozlar: [-24], kat: 0, ayrac: [[-24, 0, '24 sa']], sonra: [],
+    lmwht: { ad: 'LMWH therapeutic dose', rk: 'crit', dozlar: [-24], kat: 0, ayrac: [[-24, 0, '24 h']], sonra: [],
       metin: 'In a patient receiving therapeutic-dose LMWH, wait 24 hours after the last dose before any neuraxial technique; neuraxial anaesthesia is not recommended in a patient who continues to receive therapeutic LMWH. [[K7 s. 1498]][[K7 s. 1505]]' },
     varf: { ad: 'Warfarin', rk: 'warn',
       metin: 'In a patient taking warfarin, no neuraxial block is performed unless the INR is normal; the catheter is removed when the INR is 1.5 or below. [[K7 s. 1505]]' },

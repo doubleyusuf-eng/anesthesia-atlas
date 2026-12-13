@@ -269,7 +269,7 @@
         /* süre çubuğu */
         const bx = dar ? 30 : 40, bw = dar ? 280 : 200, by = dar ? 500 : 302;
         s += S.cizgi([ [bx, by], [bx + bw, by] ], { renk: 'line', w: 6 }) + S.cizgi([ [bx, by], [bx + bw * Math.max(0.01, u), by] ], { renk: 'clin', w: 6 })
-          + S.t(bx + bw + 8, by + 5, i === 1 ? 'immediately' : (i === 0 ? '3–5 dk' : '≈5 dk'), { c: 'k m' });
+          + S.t(bx + bw + 8, by + 5, i === 1 ? 'immediately' : (i === 0 ? '3–5 min' : '≈5 min'), { c: 'k m' });
         if (i === 2) {
           /* aksiyel kesit: dural kese ve kauda ekuina, alt taraf ameliyat tarafı */
           const cx = dar ? 180 : 320, cy = dar ? 250 : 158, r = dar ? 110 : 88;

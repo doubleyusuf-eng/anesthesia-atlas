@@ -362,7 +362,7 @@
         const u = S.clamp((t % 9 - 1) / 3, 0, 1);
         s += yatak(S, 60 * u) + `<rect x="236" y="30" width="150" height="72" rx="8" style="fill:${S.renk('paper')};stroke:${S.renk('muted')};stroke-width:2"/>` + pleth(S, 244, 84, 134, 32 - 10 * u, t);
         s += lab(S, 244, 24, 'Pulse oximetry', { c: 'k b' }) + lab(S, 40, 140, u < 0.5 ? 'Supine' : 'Seated', { c: 'b' });
-        m += metre(S, pn.x, pn.y + 14, pn.w, 'SpO₂ (room air)', 0.78 - 0.3 * u, { renk: u > 0.6 ? 'crit' : 'ok', esik: 0.6, esikAd: '%96' });
+        m += metre(S, pn.x, pn.y + 14, pn.w, 'SpO₂ (room air)', 0.78 - 0.3 * u, { renk: u > 0.6 ? 'crit' : 'ok', esik: 0.6, esikAd: '96%' });
         m += S.rozet(pn.x + 100, pn.y + 80, 'Seated <96% → investigate', { w: 200 });
       } else if (i === 1) {
         s += P(S, 'M60 70 C40 20 140 10 150 60 C160 100 70 120 60 70 Z', 'accent-soft', 'accent', 2) + lab(S, 70, 24, 'Alveolus', { c: 'k m' });
@@ -385,7 +385,7 @@
         m += lab(S, pn.x, pn.y + 88, 'Agitated saline: right heart first', { c: 'k m' });
       } else {
         s += akcigerler(S, t);
-        m += metre(S, pn.x, pn.y + 14, pn.w, 'Brain uptake (Tc-99m MAA)', 0.6, { renk: 'clin', esik: 0.4, esikAd: '%6', uclar: ['%0', '%15'] });
+        m += metre(S, pn.x, pn.y + 14, pn.w, 'Brain uptake (Tc-99m MAA)', 0.6, { renk: 'clin', esik: 0.4, esikAd: '6%', uclar: ['0%', '15%'] });
         m += S.rozet(pn.x + 100, pn.y + 80, '>6% → AV communication', { w: 200 });
       }
       return s + m;
@@ -445,7 +445,7 @@
     noktalar: (p) => [{ x: 7, y: Math.min(8, 7 * p.hiz), renk: 'clin' }],
     okuma(p) {
       const sinir = p.d === 'asit' ? 0.5 : 1, a = p.hiz > sinir + 1e-9;
-      return `<b>${String(p.hiz.toFixed(1))} kg/day ${a ? 'exceeds the upper limit' : 'is within the limit'} (maximum ${p.d === 'asit' ? '0,5' : '1'} kg/day).</b> ${YL.diurez[p.d === 'asit' ? 0 : 1][3]}${p.na < 130 ? ' ' + YL.diurez[2][3] : ''}`;
+      return `<b>${String(p.hiz.toFixed(1))} kg/day ${a ? 'exceeds the upper limit' : 'is within the limit'} (maximum ${p.d === 'asit' ? '0.5' : '1'} kg/day).</b> ${YL.diurez[p.d === 'asit' ? 0 : 1][3]}${p.na < 130 ? ' ' + YL.diurez[2][3] : ''}`;
     },
   });
 

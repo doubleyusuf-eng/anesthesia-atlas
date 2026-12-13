@@ -73,10 +73,10 @@
       let s = '';
       if (p.s === 'vent') {
         const satir = [
-          ['Minute ventilation (V̇E)', '+%50', 0.85, 'ok'],
-          ['Tidal volume (VT)', '+%40', 0.68, 'accent'],
-          ['Respiratory rate (RR)', '+%10', 0.17, 'basic'],
-          ['O₂ consumption (at term)', '+%20', 0.34, 'warn'],
+          ['Minute ventilation (V̇E)', '+50%', 0.85, 'ok'],
+          ['Tidal volume (VT)', '+40%', 0.68, 'accent'],
+          ['Respiratory rate (RR)', '+10%', 0.17, 'basic'],
+          ['O₂ consumption (at term)', '+20%', 0.34, 'warn'],
         ];
         const barW = S.dar ? 120 : 210, xBar = S.dar ? 196 : 290;
         satir.forEach(([ad, val, fr, col], i) => {
@@ -90,9 +90,9 @@
       } else if (p.s === 'frc') {
         const barW = S.dar ? 150 : 240, xBar = S.dar ? 168 : 260;
         const rows = [
-          ['Non-pregnant FRC', '%100', 1.0, 'muted'],
-          ['Pregnant · upright', '−%20', 0.8, 'warn'],
-          ['Pregnant · supine', 'ek −%30', 0.56, 'crit'],
+          ['Non-pregnant FRC', '100%', 1.0, 'muted'],
+          ['Pregnant · upright', '−20%', 0.8, 'warn'],
+          ['Pregnant · supine', 'ek −30%', 0.56, 'crit'],
           ['Vital capacity', 'Unchanged', 1.0, 'ok'],
         ];
         rows.forEach(([ad, val, fr, col], i) => {

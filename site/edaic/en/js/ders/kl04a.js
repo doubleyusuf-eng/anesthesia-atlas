@@ -373,7 +373,7 @@
     y: { min: 0, max: 100, ad: 'Perfusion pressure (mmHg)', adimlar: [0, 40, 70, 100] },
     secenek: { id: 'e', ad: 'Stage', liste: O('donus').map(([ad], i) => ({ d: String(i), ad })) },
     egriler: [{ f: (x) => donusP(x), renk: 'crit', w: 3.5 }],
-    bolgeler: (p) => { const [a, b] = DONUS[+p.e]; return [{ x1: a, x2: b, renk: 'accent-soft', ad: p.e === '3' ? '5–10 dk' : '' }]; },
+    bolgeler: (p) => { const [a, b] = DONUS[+p.e]; return [{ x1: a, x2: b, renk: 'accent-soft', ad: p.e === '3' ? '5–10 min' : '' }]; },
     dikey: () => [{ x: 6, ad: 'Clamp opened', renk: 'clin' }, { x: 26, ad: 'Separation', renk: 'muted' }],
     yatay: () => [{ y: 40, ad: '≈40' }, { y: 70, ad: '≈70' }],
     ek: (S, p, X, Y) => p.e === '0' ? S.ok([ [X(3), Y(78)], [X(5.4), Y(46)] ], { renk: 'accent', w: 2 }) + S.t(X(3), Y(82), 'lower', { a: 'middle', c: 'k b', renk: 'accent' }) : '',

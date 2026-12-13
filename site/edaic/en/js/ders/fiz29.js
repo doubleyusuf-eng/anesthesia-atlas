@@ -576,7 +576,7 @@
           + Rc(L.ix0, y + 9, L.ix1 - L.ix0, 16, `fill:var(--chip);stroke:${LINE}`, ' rx="4"') + Rc(X(nlo), y + 9, X(nhi) - X(nlo), 16, 'fill:var(--ok-soft);stroke:var(--ok)')
           + Ln(X(val), y + 4, X(val), y + 30, `stroke:${INK};stroke-width:3`) + T(L.ix0, y + 46, metin, 'f29-n');
       };
-      s += gost(L.iy, 'Cardiac index (CI)', '3,0–3,5', 1, 6, 3, 3.5, m.ci, `CI = ${fmt(S.co, 2)} / ${fmt(S.bsa, 1)} = ${fmt(m.ci, 1)} L min⁻¹ m⁻²`);
+      s += gost(L.iy, 'Cardiac index (CI)', '3.0–3.5', 1, 6, 3, 3.5, m.ci, `CI = ${fmt(S.co, 2)} / ${fmt(S.bsa, 1)} = ${fmt(m.ci, 1)} L min⁻¹ m⁻²`);
       s += gost(L.iy + 72, 'Stroke volume index (SVI)', '33–47', 15, 75, 33, 47, m.svi, `SVI = ${n0(m.sv)} / ${fmt(S.bsa, 1)} = ${n0(m.svi)} mL m⁻² beat⁻¹`);
       // siluet
       const k = 0.8 + (0.35 * (S.bsa - 1)) / 1.2, sx = dar ? 40 : 70, sb = dar ? 424 : 318, hh = (dar ? 62 : 120) * k;
@@ -834,14 +834,14 @@
         s += T(x0, y1 + 24, 'Mixed venous blood (PAC)', 'f29-s', 'start', ' style="fill:var(--c-basic)"') + T(x0, y1 + 42, `CvO₂ ${cv}`, 'f29-n', 'start');
         s += T(x1, y1 + 24, 'Arterial blood (peripheral)', 'f29-s', 'end', ' style="fill:var(--crit)"') + T(x1, y1 + 42, `CaO₂ ${ca}`, 'f29-n', 'end');
         s += T(180, y1 + 60, 'mL O₂/mL blood · flow →', 'f29-ax', 'middle');
-        s += T(10, 290, 'CO = V̇O₂ / (CaO₂ − CvO₂)', 'f29-tb') + T(10, 314, `= ${S.vo2} / (${ca} − ${cv}) = ${S.vo2} / ${fk}`, 'f29-n') + T(10, 340, `= ${m.co} mL/dk`, 'f29-big', '', ' style="fill:var(--ok);font-size:20px"');
+        s += T(10, 290, 'CO = V̇O₂ / (CaO₂ − CvO₂)', 'f29-tb') + T(10, 314, `= ${S.vo2} / (${ca} − ${cv}) = ${S.vo2} / ${fk}`, 'f29-n') + T(10, 340, `= ${m.co} mL/min`, 'f29-big', '', ' style="fill:var(--ok);font-size:20px"');
         const bx0 = 200, bx1 = 350, X = (c) => bx0 + ((bx1 - bx0) * clamp(c, 0, 15000)) / 15000;
         s += Rc(bx0, 350, bx1 - bx0, 12, `fill:var(--chip);stroke:${LINE}`, ' rx="4"') + Rc(bx0, 350, X(m.co) - bx0, 12, 'fill:var(--ok)', ' rx="4"') + T(bx1, 378, '0–15 L/min', 'f29-ax', 'end');
       } else {
         s += cokSatir(x0 - 12, y0 + 10, 'Mixed venous blood (PAC)', 14, 16, 'f29-s', 'end') + T(x0 - 12, y0 + 52, `CvO₂ ${cv}`, 'f29-n', 'end') + T(x0 - 12, y0 + 70, 'mL O₂/mL', 'f29-ax', 'end');
         s += cokSatir(x1 + 12, y0 + 10, 'Arterial blood (peripheral artery)', 17, 16, 'f29-s') + T(x1 + 12, y0 + 52, `CaO₂ ${ca}`, 'f29-n') + T(x1 + 12, y0 + 70, 'mL O₂/mL', 'f29-ax');
         s += T(x0, 236, 'flow →', 'f29-ax');
-        s += T(20, 282, `CO = V̇O₂ / (CaO₂ − CvO₂) = ${S.vo2} / (${ca} − ${cv}) = ${S.vo2} / ${fk} =`, 'f29-tb', '', ' style="font-size:16px"') + T(20, 314, `${m.co} mL/dk`, 'f29-big', '', ' style="fill:var(--ok)"');
+        s += T(20, 282, `CO = V̇O₂ / (CaO₂ − CvO₂) = ${S.vo2} / (${ca} − ${cv}) = ${S.vo2} / ${fk} =`, 'f29-tb', '', ' style="font-size:16px"') + T(20, 314, `${m.co} mL/min`, 'f29-big', '', ' style="fill:var(--ok)"');
         // bölünme çubukları
         const bb = 244, bt = 96;
         const Hf = (f) => ((bb - bt) * clamp(f, 0, 0.14)) / 0.14, Hc = (c) => ((bb - bt) * clamp(c, 0, 15000)) / 15000;
@@ -851,7 +851,7 @@
       }
       fig.innerHTML = svgAc(L.W, L.H, s, 'O₂ loading in the lung capillaries and the Fick calculation');
       gE = fig.querySelector('.f29-e');
-      el.querySelector('[data-o="vo2"]').textContent = `${S.vo2} mL/dk`;
+      el.querySelector('[data-o="vo2"]').textContent = `${S.vo2} mL/min`;
       el.querySelector('[data-o="ca"]').textContent = `${ca} mL O₂/mL`;
       el.querySelector('[data-o="cv"]').textContent = `${cv} mL O₂/mL`;
     };
@@ -960,11 +960,11 @@
       s += T((gx0 + gx1) / 2, gy0 + 38, 'time (s)', 'f29-s', 'middle');
       if (S.log) {
         const yLog = (v) => gy0 - ((gy0 - gy1) * (Math.log10(v) + 2.2)) / 2.4;
-        [[1, '1'], [0.1, '0,1'], [0.01, '0,01']].forEach(([v, l]) => { s += Ln(gx0, yLog(v), gx1, yLog(v), `stroke:${LINE}`) + T(gx0 - 6, yLog(v) + 4, l, 'f29-ax', 'end'); });
+        [[1, '1'], [0.1, '0.1'], [0.01, '0.01']].forEach(([v, l]) => { s += Ln(gx0, yLog(v), gx1, yLog(v), `stroke:${LINE}`) + T(gx0 - 6, yLog(v) + 4, l, 'f29-ax', 'end'); });
         s += T(gx0 + 6, gy1 - 8, termo ? 'log₁₀ (temperature change)' : 'log₁₀ (konsantrasyon)', 'f29-s');
       } else if (termo) {
         const yLin = (v) => gy1 + ((gy0 - gy1) * v) / 1.4;
-        [[0, '0'], [0.5, '−0,5'], [1, '−1,0']].forEach(([v, l]) => { s += Ln(gx0, yLin(v), gx1, yLin(v), `stroke:${LINE}`) + T(gx0 - 6, yLin(v) + 4, l, 'f29-ax', 'end'); });
+        [[0, '0'], [0.5, '−0.5'], [1, '−1.0']].forEach(([v, l]) => { s += Ln(gx0, yLin(v), gx1, yLin(v), `stroke:${LINE}`) + T(gx0 - 6, yLin(v) + 4, l, 'f29-ax', 'end'); });
         s += T(gx0 + 6, gy0 - 8, 'Temperature change (°C)', 'f29-s');
       } else s += T(gx0 + 6, gy1 - 8, 'Concentration (dimensionless)', 'f29-s');
       s += `<g class="f29-g">${grafik()}</g>`;
@@ -1239,13 +1239,13 @@
         const lb = (x, y, t, a = 'start', st = '') => { const [qx, qy] = P(x, y); return T(qx, qy, t, 'f29-s f29-hale', a, st); };
         if (dar) {
           s += T(10, 30, '30% of SV', 'f29-s') + T(10, 46, '→ upper body', 'f29-s');
-          const [q1, q2] = P(120, 330); s += T(q1 - 16, q2, '%70 →', 'f29-tb f29-hale', 'end', ' style="fill:var(--crit)"') + T(q1 - 16, q2 + 16, 'descending aorta', 'f29-s', 'end');
+          const [q1, q2] = P(120, 330); s += T(q1 - 16, q2, '70% →', 'f29-tb f29-hale', 'end', ' style="fill:var(--crit)"') + T(q1 - 16, q2 + 16, 'descending aorta', 'f29-s', 'end');
           const [a1, a2] = P(120, 238); s += T(a1 - 18, a2 - 14, 'θ = 45°', 'f29-tb f29-hale', 'end');
           const [p1, p2] = P(168, 300); s += T(p1 + 6, p2, 'prob', 'f29-s f29-hale') + T(p1 + 6, p2 + 16, '(oesophagus)', 'f29-s f29-hale');
           const [k1, k2] = P(222, 236); s += T(k1 + 32, k2 + 4, 'heart', 'f29-s');
           s += T(10, 270, `cross-sectional area ${fmt(ALAN, 1)} cm²`, 'f29-n');
         } else {
-          s += lb(196, 40, '30% of SV') + lb(196, 56, '→ upper body') + lb(112, 330, '%70', 'end', ' style="fill:var(--crit);font-weight:750"') + lb(112, 312, 'descending aorta', 'end');
+          s += lb(196, 40, '30% of SV') + lb(196, 56, '→ upper body') + lb(112, 330, '70%', 'end', ' style="fill:var(--crit);font-weight:750"') + lb(112, 312, 'descending aorta', 'end');
           s += lb(100, 214, 'θ = 45°', 'end', ' style="font-weight:750;fill:var(--ink)"') + lb(176, 300, 'probe (oesophagus)') + lb(222, 240, 'heart', 'middle');
           s += lb(163, 12, 'oesophagus', 'middle');
           s += T(20, 392, `cross-sectional area ${fmt(ALAN, 1)} cm² (nomogram; M-mode in newer devices)`, 'f29-s');

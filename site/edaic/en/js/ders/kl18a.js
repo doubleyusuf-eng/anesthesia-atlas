@@ -43,9 +43,9 @@
   const RISK = [
     {g:'1', ad:'Severe obstetric morbidity', alt:'United Kingdom', v:1200, orj:'12 / 1000 births', renk:'warn'},
     {g:'0', ad:'Maternal death', alt:'World average · 2017', v:211, orj:'211 / 100.000', renk:'crit'},
-    {g:'0', ad:'Maternal death', alt:'USA · 2018', v:17.4, orj:'17,4 / 100.000', renk:'crit'},
+    {g:'0', ad:'Maternal death', alt:'USA · 2018', v:17.4, orj:'17.4 / 100.000', renk:'crit'},
     {g:'2', ad:'Anaesthesia-related death', alt:'General anaesthesia · 1985–1990', v:3.2, orj:'32 / 1.000.000', renk:'clin'},
-    {g:'2', ad:'Anaesthesia-related death', alt:'Regional anaesthesia · 1985–1990', v:0.19, orj:'1,9 / 1.000.000', renk:'basic'}
+    {g:'2', ad:'Anaesthesia-related death', alt:'Regional anaesthesia · 1985–1990', v:0.19, orj:'1.9 / 1.000.000', renk:'basic'}
   ];
   const RISK_NOT = {'0':[1,'Down ≈100-fold since 1900'], '1':[0,'≈100 times more common than death'], '2':[3,'Share due to anaesthesia: 0.9% → 0.4%']};
   VIZ.kl18a_risk = el => SEKIL.sahne(el, {vb:[640,346], vbDar:[380,540], baslik:'Obstetric outcome measures per 100,000 births',
@@ -56,7 +56,7 @@
       const satir = i => d ? 34 + i * 96 : 34 + i * 52;
       const ust = 12, eks = d ? 480 : 292;
       let s = '';
-      [[0.1,'0,1'],[1,'1'],[10,'10'],[100,'100'],[1000,'1000'],[10000,'10.000']].forEach(([v, ad]) => {
+      [[0.1,'0.1'],[1,'1'],[10,'10'],[100,'100'],[1000,'1000'],[10000,'10.000']].forEach(([v, ad]) => {
         s += `<line x1="${S.f(X(v))}" x2="${S.f(X(v))}" y1="${ust}" y2="${eks}" class="sk-izgara"/>` + S.t(X(v), eks + 20, ad, {a:'middle', c:'k m'});
       });
       s += P(S, `M${x0} ${eks}H${x1}`, null, 'ink', 1.6) + S.t((x0 + x1) / 2, eks + 42, 'Events / 100,000 births (log scale)', kucuk);
@@ -213,7 +213,7 @@
     dikey:p => [{x:Math.log10(p.dogum), ad:'Delivery', renk:'accent'}],
     ek:(S, p, X, Y) => [1,3,10,20,60,120,240].map(m =>
       `<line x1="${S.f(X(Math.log10(m)))}" x2="${S.f(X(Math.log10(m)))}" y1="${S.f(Y(100))}" y2="${S.f(Y(0))}" class="sk-izgara"/>` + S.t(X(Math.log10(m)), Y(0) + 18, String(m), {a:'middle', c:'k m'})).join('')
-      + (p.kip !== '2' ? S.cizgi([ [X(Math.log10(240)), Y(118)], [X(Math.log10(240)), Y(0)] ], {renk:'muted', w:1.5, kesik:true}) + S.t(X(Math.log10(240)) - 5, Y(60), '4 sa', {a:'end', c:'k m'}) : ''),
+      + (p.kip !== '2' ? S.cizgi([ [X(Math.log10(240)), Y(118)], [X(Math.log10(240)), Y(0)] ], {renk:'muted', w:1.5, kesik:true}) + S.t(X(Math.log10(240)) - 5, Y(60), '4 h', {a:'end', c:'k m'}) : ''),
     okuma:p => {
       const m = p.dogum, k = p.kip;
       let ek;

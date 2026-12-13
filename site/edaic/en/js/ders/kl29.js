@@ -426,7 +426,7 @@
       let s = `<rect x="${R(X(2013))}" y="${yP - 34}" width="${R(X(2017) - X(2013))}" height="${yN - yP + 52}" style="fill:${S.renk('warn-soft')};opacity:.6"/>`
         + S.t(X(2013) + 6, yP - 18, D ? 'Mandatory' : 'Reporting mandatory (all anaesthetists)', { c: 'k b', renk: 'warn' });
       s += S.cizgi([ [x0, yP - 30], [x0, yN + 16] ], { renk: 'line', w: 1.2 }) + S.cizgi([ [x0, y0], [x1, y0] ], { renk: 'muted', w: 1.2 });
-      s += S.t(x0 - 8, yP + 5, 'Bonus', { a: 'end', c: 'k' }) + S.t(x0 - 8, y0 + 5, '0', { a: 'end', c: 'k' }) + S.t(x0 - 8, yN + 5, '−%0,5', { a: 'end', c: 'k' });
+      s += S.t(x0 - 8, yP + 5, 'Bonus', { a: 'end', c: 'k' }) + S.t(x0 - 8, y0 + 5, '0', { a: 'end', c: 'k' }) + S.t(x0 - 8, yN + 5, '−0.5%', { a: 'end', c: 'k' });
       [2006, 2013, 2015].forEach((y) => { s += S.cizgi([ [X(y), yN + 16], [X(y), yN + 22] ], { renk: 'muted', w: 1.2 }) + S.t(X(y), yN + 40, String(y), { a: 'middle', c: 'k' + (y <= yil ? ' b' : ' m') }); });
       const bil = [ [X(2006), yP], [X(2015), yP], [X(2015), y0], [X(2017), y0] ];
       const bilme = [ [X(2006), y0 + 3], [X(2015), y0 + 3], [X(2015), yN], [X(2017), yN] ];

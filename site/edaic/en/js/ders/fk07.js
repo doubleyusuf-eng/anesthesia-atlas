@@ -55,7 +55,7 @@
   });
 
   VIZ.fk07_ter = el => sahne(el,{
-    baslik:'Sweat evaporating on the skin surface',secenek:secim('Relative humidity at 24 °C',['%0','%100']),
+    baslik:'Sweat evaporating on the skin surface',secenek:secim('Relative humidity at 24 °C',['0%','100%']),
     metin:p=>p.durum==='0'?'Sweat takes heat from the skin as it evaporates. [[K6 s. 127]] In the book’s 24 °C example the perceived temperature is 21 °C. [[K6 s. 127]]':'In saturated air, evaporative cooling by sweat stops. [[K6 s. 127]] The same 24 °C environment feels like 27 °C. [[K6 s. 127]]',
     ciz:(S,t,p)=>{
       const kuru=p.durum==='0';

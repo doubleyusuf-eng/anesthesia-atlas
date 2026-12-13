@@ -38,16 +38,16 @@ VERI.sorular['far10c-3'] = {
   // Her ilacın kinetik ve klinik satırları aynı kayıttan okunur.
   const ilaclar = [
     ['Aspirin','4 g','Variable','85','+++','–','–'],
-    ['Paracetamol','4 g','2 sa','10','0','0','0'],
-    ['Ibuprofen','1.2 g / 2.4 g','2–3 sa','99','++/++++','+/+++','+'],
-    ['Naproxen','1 g','12–17 sa','99','++++','0','0'],
-    ['Ketorolac','40 mg','5 sa','99','++++','?','+'],
-    ['Diclofenac','150 mg','1–2 sa','99','++','+++','+'],
-    ['Tenoxicam','20 mg','72 sa','99','+','?','0'],
-    ['Meloxicam','15 mg','20 sa','99','+','?','0'],
-    ['Celecoxib','400 mg','11 sa','97','+','+++','0'],
-    ['Etoricoxib','120 mg','22 sa','92','+','+++','0'],
-    ['Parecoxib','80 mg','22 dk','98','+','+++','0']
+    ['Paracetamol','4 g','2 h','10','0','0','0'],
+    ['Ibuprofen','1.2 g / 2.4 g','2–3 h','99','++/++++','+/+++','+'],
+    ['Naproxen','1 g','12–17 h','99','++++','0','0'],
+    ['Ketorolac','40 mg','5 h','99','++++','?','+'],
+    ['Diclofenac','150 mg','1–2 h','99','++','+++','+'],
+    ['Tenoxicam','20 mg','72 h','99','+','?','0'],
+    ['Meloxicam','15 mg','20 h','99','+','?','0'],
+    ['Celecoxib','400 mg','11 h','97','+','+++','0'],
+    ['Etoricoxib','120 mg','22 h','92','+','+++','0'],
+    ['Parecoxib','80 mg','22 min','98','+','+++','0']
   ];
   function tablo(ad, basliklar, ilk) {
     return '<table class="tbl"><caption>' + ad + ' [[K3 s. 155]]</caption><thead><tr><th scope="col">Drug</th>' +

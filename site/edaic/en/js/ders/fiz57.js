@@ -278,7 +278,7 @@
       if (ap.length > 1) s += pa(P(ap), '--accent', 4.5);
       s += num(4, X(-12), ya(-72), ph === 0) + num(0, X(0) - 15, ya(-35), ph === 1) + num(1, X(5), ya(5) - 17, ph === 2) + num(2, X(10 + (g.e - 10) / 2), ya(3) - 17, ph === 3) + num(3, X(g.e + g.f3 / 2) + 15, ya(-45), ph === 4) + num(4, X(g.e + g.f3 + 58), ya(-40), ph === 5);
       // ---- orta şerit: geçirgenlik (log)
-      [[1.9, '100'], [1, '10'], [0, '1'], [-1, '0,1']].forEach(([v, l]) => { s += ln(x0, yb(v), x1, yb(v), '--line', 1) + tx(x0 - 5, yb(v) + 4, l, { a: 'end' }); });
+      [[1.9, '100'], [1, '10'], [0, '1'], [-1, '0.1']].forEach(([v, l]) => { s += ln(x0, yb(v), x1, yb(v), '--line', 1) + tx(x0 - 5, yb(v) + 4, l, { a: 'end' }); });
       s += tx(x0, sB[0] - 4, 'Relative permeability (log)');
       const cols = ['--c-basic', '--warn', '--ok'];
       const sam = sample((t) => permLog(t, g), T0, T1, 1);
@@ -758,7 +758,7 @@
       if (!n) {
         out += lab('Cytoplasmic Ca²⁺', 528, 40, { a: 'middle', c: '--ink', b: 1 }) + lab('Tension', 640, 40, { a: 'middle', c: '--ink', b: 1 });
         [[513, gc, '--warn'], [625, gt, '--crit']].forEach(([x, v, c]) => { out += rc(x, 56, 30, 270, '--chip', '--line', 4) + rc(x, 56 + 270 * (1 - v), 30, 270 * v, c, null, 4); });
-        out += ln(543, 56 + 270 * 0.9, 556, 56 + 270 * 0.9, '--muted', 1.5) + lab('diastole', 560, 56 + 270 * 0.9 - 14, { c: '--muted' }) + lab('≈ 0,1', 560, 56 + 270 * 0.9 + 2, { c: '--muted' }) + lab('μmol/L', 560, 56 + 270 * 0.9 + 18, { c: '--muted' });
+        out += ln(543, 56 + 270 * 0.9, 556, 56 + 270 * 0.9, '--muted', 1.5) + lab('diastole', 560, 56 + 270 * 0.9 - 14, { c: '--muted' }) + lab('≈ 0.1', 560, 56 + 270 * 0.9 + 2, { c: '--muted' }) + lab('μmol/L', 560, 56 + 270 * 0.9 + 18, { c: '--muted' });
       } else {
         const by = 336;
         out += lab('Cytoplasmic Ca²⁺', 8, by + 15, { c: '--ink', b: 1 }) + lab('Tension', 8, by + 52, { c: '--ink', b: 1 });
@@ -794,8 +794,8 @@
      ===================================================================== */
   VIZ.f57_ots = (el) => {
     const ST = {
-      ic: { ad: 'No vagal input (intrinsic)', vs: -60, C: 0.571, p3: 0.1, c: '--ink', hr: '90–120/dk', es: 'slope ↑' },
-      rest: { ad: 'Rest (vagal tone)', vs: -60, C: 0.857, p3: 0.1, c: '--ink', hr: '60–80/dk', es: 'slope' },
+      ic: { ad: 'No vagal input (intrinsic)', vs: -60, C: 0.571, p3: 0.1, c: '--ink', hr: '90–120/min', es: 'slope ↑' },
+      rest: { ad: 'Rest (vagal tone)', vs: -60, C: 0.857, p3: 0.1, c: '--ink', hr: '60–80/min', es: 'slope' },
       vag: { ad: 'Strong vagal stimulation', vs: -70, C: 1.333, p3: 0.1, c: '--accent', hr: 'HR ↓', es: 'slope ↓' },
       sym: { ad: 'Sympathetic', vs: -60, C: 0.5, p3: 0.08, c: '--c-clin', hr: 'HR ↑', es: 'slope ↑↑' },
     };
@@ -1020,7 +1020,7 @@
       for (let t = 0; t <= 10; t += 2) s += ln(X(t), cy1, X(t), cy1 + 4, '--muted') + tx(X(t), cy1 + 18, String(t), { a: 'middle' });
       s += tx(cx1, cy1 + 34, 'minutes (representative)', { a: 'end' });
       s += ln(cx0, Y(100), cx1, Y(100), '--line', 1, '5 4');
-      if (sel === 'din') s += tx(cx1, Y(100) - 6, '≈ 100/dk', { a: 'end', c: '--accent-ink', b: 1 });
+      if (sel === 'din') s += tx(cx1, Y(100) - 6, '≈ 100/min', { a: 'end', c: '--accent-ink', b: 1 });
       const lim = prog * 10;
       const crv = (fn, col, w) => pa(P(sample(fn, 0, lim, 0.05).map(([t, v]) => [X(t), Y(clamp(v, 40, 160))])), col, w);
       s += crv(c.N, '--ink', 2.8) + crv(c.T, '--accent', 2.8);

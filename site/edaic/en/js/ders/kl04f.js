@@ -191,7 +191,7 @@
       s += S.t(X(3.5), yy + 58, 'Aortic diameter (cm)', { a: 'middle', c: 'k m' });
       s += S.t(X(2.5), yy - 58, ['Normal', '2–3 cm'], { a: 'middle', c: 'k b', lh: 16 });
       s += S.t(X(5.5), yy - 58, ['Elective', '≥5 cm'], { a: 'middle', c: 'k b', lh: 16 });
-      s += S.t(X(7), yy - 96, ['Rupture: within 1 year', '%50 · ≥6 cm'], { a: 'end', c: 'k b', lh: 16, renk: 'crit' });
+      s += S.t(X(7), yy - 96, ['Rupture: within 1 year', '50% · ≥6 cm'], { a: 'end', c: 'k b', lh: 16, renk: 'crit' });
       s += S.cizgi([[X(c), yy - 22], [X(c), yy + 16]], { renk: 'accent', w: 3.4 }) + yol(S, `M${P(S, [X(c), yy - 22])}l-7 -10h14Z`, { dolgu: 'accent', renk: 'accent', w: 1 });
       return s;
     },

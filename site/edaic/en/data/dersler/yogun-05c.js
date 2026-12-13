@@ -8,7 +8,7 @@ const YB05C_SEMA = {
   ],
   frekans: [
     ['Positive pressure','Small mechanical breath','60–120 breaths/min','Small tidal volume','Small conventional mechanical breaths are delivered at a higher rate, without the back-and-forth piston movement of oscillation. [[K7 s. 2534]]'],
-    ['Jet','Pulse of high-pressure gas','120–600 darbe/dk','Entrainment of surrounding gas','Gas drawn in from the surroundings by the jet leaving the cannula can also add to the delivered volume, so pressure measured near the injector can be misleading. [[K7 s. 2534–2535]]'],
+    ['Jet','Pulse of high-pressure gas','120–600 darbe/min','Entrainment of surrounding gas','Gas drawn in from the surroundings by the jet leaving the cannula can also add to the delivered volume, so pressure measured near the injector can be misleading. [[K7 s. 2534–2535]]'],
     ['Oscillation','Piston movement','180–3000 cycles/min','Gas moves back and forth','In high-frequency oscillation, gas moves in two directions, and with this method too the tidal volume may not exceed the anatomical dead space. [[K7 s. 2534]]']
   ],
   havayolu: [
@@ -17,7 +17,7 @@ const YB05C_SEMA = {
     ['Prolonged support','Expected duration >2 weeks','Consider early tracheostomy','Long-term support with a cuffed tube','If the need for a long-term tube is clear from the outset, tracheostomy can be considered without waiting for subglottic stenosis to develop. [[K7 s. 2536]]']
   ],
   destek: [
-    ['Tam','CMV / AC / PCV','6 mL/kg · 10–14/dk','PEEP 5–10 cmH₂O','When all of the support comes from the device, the initial volume and rate are chosen so as to reduce the likelihood of high peak pressure and lung overdistension. [[K7 s. 2536]]'],
+    ['Tam','CMV / AC / PCV','6 mL/kg · 10–14/min','PEEP 5–10 cmH₂O','When all of the support comes from the device, the initial volume and rate are chosen so as to reduce the likelihood of high peak pressure and lung overdistension. [[K7 s. 2536]]'],
     ['Partial','SIMV <8 mandatory breaths/min','Extra resistance in spontaneous breathing','Pressure support if needed','When mandatory breaths are fewer, the work the patient does against the tube and demand valve becomes important, and additional inspiratory pressure can offset this load. [[K7 s. 2537]]']
   ],
   alarm: [

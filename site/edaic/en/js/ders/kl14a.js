@@ -185,7 +185,7 @@
     y:{min:115, max:145, ad:'Measured Na⁺ (mEq/L)', adimlar:[115,125,135,145]},
     param:[{id:'artis', ad:'Glucose rise', min:0, max:600, adim:10, deger:300, birim:'mg/dL'},
       {id:'na', ad:'Na⁺ before hyperglycaemia', min:130, max:145, adim:1, deger:140, birim:'mEq/L'}],
-    egriler:[{f:(x, p) => p.na - 1.6 * x / 100, ad:'−1,6 / 100 mg/dL', adYer:.86, renk:'clin'}],
+    egriler:[{f:(x, p) => p.na - 1.6 * x / 100, ad:'−1.6 / 100 mg/dL', adYer:.86, renk:'clin'}],
     yatay:p => [{y:p.na, ad:'Starting Na⁺', renk:'muted'}],
     ek:(S, p, X, Y) => {
       const d = 1.6 * p.artis / 100, x = X(p.artis);
@@ -209,8 +209,8 @@
     param:[{id:'g0', ad:'Starting glucose', min:300, max:700, adim:10, deger:600, birim:'mg/dL'},
       {id:'kg', ad:'Weight', min:40, max:120, adim:5, deger:70, birim:'kg'}],
     egriler:[
-      {f:(x, p) => { const y = p.g0 - 100 * x; return y >= 0 ? y : NaN; }, ad:'−100 mg/dL/sa', adYer:.3, renk:'muted', kesik:true, w:2},
-      {f:(x, p) => p.g0 * Math.pow(.9, x), ad:'−%10/sa', adYer:.45, renk:'clin', w:3, goster:p => p.yanit === 'n'},
+      {f:(x, p) => { const y = p.g0 - 100 * x; return y >= 0 ? y : NaN; }, ad:'−100 mg/dL/h', adYer:.3, renk:'muted', kesik:true, w:2},
+      {f:(x, p) => p.g0 * Math.pow(.9, x), ad:'−10%/sa', adYer:.45, renk:'clin', w:3, goster:p => p.yanit === 'n'},
       {f:(x, p) => p.g0 * Math.pow(.9, x), renk:'muted', kesik:true, w:2, goster:p => p.yanit === 'd'},
       {f:(x, p) => p.g0 * Math.pow(.985, x), ad:'Not falling', adYer:.8, renk:'crit', w:3, goster:p => p.yanit === 'd'}
     ],
@@ -251,7 +251,7 @@
         s += S.t(x0, 18, dar ? 'Heart rate on deep breathing' : 'Heart rate on deep breathing (6 breaths per minute)', {c:'k b'});
         s += P(S, `M${x0} ${y0} V${y1} H${x1}`, 'line', 'none', 1.5);
         [70, 80, 90].forEach(v => { s += S.t(x0 - 6, Yh(v) + 5, String(v), {a:'end', c:'k m'}); });
-        [0, 30, 60].forEach(v => { s += S.t(X(v), y1 + 18, v + (v === 60 ? ' sn' : ''), midK); });
+        [0, 30, 60].forEach(v => { s += S.t(X(v), y1 + 18, v + (v === 60 ? ' s' : ''), midK); });
         for (let j = 0; j < 6; j++) s += P(S, `M${X(j * 10)} ${y1 - 4} Q${X(j * 10 + 5)} ${y1 - 18} ${X(j * 10 + 10)} ${y1 - 4}`, 'muted', 'none', 1.4, .6, '3 3');
         s += S.cizgi([ [x0, Yh(78 + A / 2)], [x1, Yh(78 + A / 2)] ], {renk:'muted', w:1, kesik:true}) + S.cizgi([ [x0, Yh(78 - A / 2)], [x1, Yh(78 - A / 2)] ], {renk:'muted', w:1, kesik:true});
         s += S.cizgi(pts, {renk:'crit', w:3});
@@ -332,7 +332,7 @@
         s += S.t(px + 22, py + (Array.isArray(r.ad) ? -3 : 5), r.ad, {c:'k b'});
         const son = r.k2 ?? r.k;
         s += S.kutu(X(-6), y - 8, X(r.k) - X(-6), 16, {r:8, renk:'clin', dolgu:'clin-soft'});
-        if (r.k2) s += S.kutu(X(r.k), y - 8, X(r.k2) - X(r.k), 16, {r:3, renk:'warn', dolgu:'warn-soft'}) + S.t((X(r.k) + X(r.k2)) / 2, y - 13, '24–48 sa', midK);
+        if (r.k2) s += S.kutu(X(r.k), y - 8, X(r.k2) - X(r.k), 16, {r:3, renk:'warn', dolgu:'warn-soft'}) + S.t((X(r.k) + X(r.k2)) / 2, y - 13, '24–48 h', midK);
         else s += S.t(X(r.k), dar ? y + 25 : y - 13, 'at least ' + -r.k + ' days', midK);
         s += S.kutu(X(son), y - 8, X(0) - X(son), 16, {r:3, renk:'muted', dolgu:'paper', kesik:true});
         s += P(S, `M${X(.6)} ${y} H${X(3) - 6}`, 'ok', 'none', 2, 1, '6 5') + P(S, `M${X(3) - 12} ${y - 6} L${X(3) - 4} ${y} L${X(3) - 12} ${y + 6}`, 'ok', 'none', 2);

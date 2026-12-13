@@ -75,7 +75,7 @@
         ${ekgEt.map(([tt, l]) => `<text class="f38-ts" x="${X(tt)}" y="${G.ey}" text-anchor="middle">${l}</text>`).join('')}
         ${[0, 2, 4, 6].map((p) => `<line class="f38-izg" x1="${G.x0}" x2="${G.x1}" y1="${Y(p)}" y2="${Y(p)}"/><text class="f38-tk" x="${G.x0 - 6}" y="${Y(p) + 4}" text-anchor="end">${p}</text>`).join('')}
         <text class="f38-ts" transform="translate(${dar ? 11 : 12} ${(G.c0 + G.c1) / 2}) rotate(-90)" text-anchor="middle">Pressure (mmHg)</text>
-        ${[[0, '0'], [0.5, '0,5'], [1, '1']].map(([tt, l]) => `<text class="f38-tk" x="${X(tt)}" y="${G.c0 + 16}" text-anchor="middle">${l}</text>`).join('')}
+        ${[[0, '0'], [0.5, '0.5'], [1, '1']].map(([tt, l]) => `<text class="f38-tk" x="${X(tt)}" y="${G.c0 + 16}" text-anchor="middle">${l}</text>`).join('')}
         <text class="f38-ts" x="${(G.x0 + G.x1) / 2}" y="${G.ax + 2}" text-anchor="middle">Time (s)</text>
         <path class="f38-iz-k" d="${yol(cvp1, 0, 1, 200, Y)}"/>
         ${ADIM.map((s, i) => `<path class="f38-iz-v" data-h="${i}" d="${yol(cvp1, s.h[0], s.h[1], 50, Y)}"/>`).join('')}

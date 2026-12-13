@@ -483,8 +483,8 @@
      ===================================================================== */
   VIZ.f43_merdiven = (el) => {
     const K = [
-      { met: '< 3', vo: '< 10,5', v: 10.5, rz: ['High risk of perioperative mortality', 'crit'], cap: '<b>Cannot climb one flight of stairs.</b> One flight is an activity of ≈ 3 METs; a patient who cannot do it has a high risk of perioperative mortality. [[K1 s. 186]]' },
-      { met: '≈ 3', vo: '≈ 10,5', v: 10.5, rz: ['1 flight ≈ 3 METs: risk high if unable to climb', 'warn'], cap: '<b>One flight of stairs.</b> ≈ 3 METs, V̇O₂ ≈ 10.5 mL kg⁻¹ min⁻¹ (9.5 in the book). A patient who falls below this level is at high risk. [[K1 s. 186]]' },
+      { met: '< 3', vo: '< 10.5', v: 10.5, rz: ['High risk of perioperative mortality', 'crit'], cap: '<b>Cannot climb one flight of stairs.</b> One flight is an activity of ≈ 3 METs; a patient who cannot do it has a high risk of perioperative mortality. [[K1 s. 186]]' },
+      { met: '≈ 3', vo: '≈ 10.5', v: 10.5, rz: ['1 flight ≈ 3 METs: risk high if unable to climb', 'warn'], cap: '<b>One flight of stairs.</b> ≈ 3 METs, V̇O₂ ≈ 10.5 mL kg⁻¹ min⁻¹ (9.5 in the book). A patient who falls below this level is at high risk. [[K1 s. 186]]' },
       { met: '≈ 4', vo: '≈ 14', v: 14, rz: ['Low risk of perioperative mortality', 'ok'], cap: '<b>Two flights of stairs.</b> ≈ 4 METs, V̇O₂ ≈ 14 mL kg⁻¹ min⁻¹: a patient who can climb two flights without stopping has a low risk of perioperative mortality. 4 METs is also the DASI threshold. [[K1 s. 185–186]]' },
       { ara: 1, rz: ['No value in the book', ''], cap: '<b>3 flights.</b> The book gives values only for 1, 2 and 5 flights. [[K1 s. 186]]' },
       { ara: 1, rz: ['No value in the book', ''], cap: '<b>4 flights.</b> The book gives values only for 1, 2 and 5 flights. [[K1 s. 186]]' },

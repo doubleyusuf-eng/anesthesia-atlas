@@ -298,9 +298,9 @@
         const kalp = mod === 'kalp';
         const sun = kalp ? 'delivery 100%' : 'high delivery', tuk = kalp ? 'consumption 60%' : 'low consumption', don = kalp ? 'returning 40%' : 'returning: most of it';
         if (G.dar) {
-          yaz(T.inL2, 'delivery'); yaz(T.inL3, kalp ? '%100' : 'high');
-          yaz(T.tkL1, 'consumption'); yaz(T.tkL2, kalp ? '%60' : 'low');
-          yaz(T.outL3, kalp ? '%40' : 'most of it');
+          yaz(T.inL2, 'delivery'); yaz(T.inL3, kalp ? '100%' : 'high');
+          yaz(T.tkL1, 'consumption'); yaz(T.tkL2, kalp ? '60%' : 'low');
+          yaz(T.outL3, kalp ? '40%' : 'most of it');
         } else {
           yaz(T.inL, `Arterial blood · ${sun}`); yaz(T.tkL, `Consumed · ${tuk}`); yaz(T.outL2, don);
         }
@@ -354,8 +354,8 @@
       yaz(O.vd, `${d} mL/min`); yaz(O.vv, `${v} mL/min`);
       if (organ) {
         const kalp = mod === 'kalp';
-        yaz(O.do2, kalp ? '— (%100)' : '— (high)'); yazH(O.vo2, kalp ? '— (%60)' : '— (low)');
-        yaz(O.don, kalp ? '— (%40)' : '— (most of it)'); yaz(O.oer, kalp ? '≈ 0,6' : 'low');
+        yaz(O.do2, kalp ? '— (100%)' : '— (high)'); yazH(O.vo2, kalp ? '— (60%)' : '— (low)');
+        yaz(O.don, kalp ? '— (40%)' : '— (most of it)'); yaz(O.oer, kalp ? '≈ 0.6' : 'low');
         yazH(O.sv, kalp ? '≈ 39%<small>coronary venous, approximation</small>' : '—');
       } else {
         yaz(O.do2, `${d} mL/min`);

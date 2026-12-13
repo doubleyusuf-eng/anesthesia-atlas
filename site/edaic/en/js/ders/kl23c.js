@@ -449,7 +449,7 @@
       [15, 20].forEach((m) => { s += S.cizgi([[X(m), yA], [X(m), yE]], { renk: 'crit', w: 1.4, kesik: true }); });
       s += S.t(X(17.5), yE + 40, S.dar ? 'at least 15–20' : 'Inflated at least 15–20 min', { a: 'middle', c: 'k b', renk: 'crit' });
       for (let m = 0; m <= 60; m += 10) s += `<line x1="${f(X(m))}" x2="${f(X(m))}" y1="${yE}" y2="${yE + 5}" class="sk-eksen"/>` + S.t(X(m), yE + 20, String(m), { a: 'middle', c: 'k m' });
-      s += `<path d="M${x0} ${yE}H${x1}" class="sk-eksen"/>` + S.t(x0 - 8, yE + 20, 'dk', { a: 'end', c: 'k m' });
+      s += `<path d="M${x0} ${yE}H${x1}" class="sk-eksen"/>` + S.t(x0 - 8, yE + 20, 'min', { a: 'end', c: 'k m' });
       const serit = (y, a, b, inis) => {
         if (b <= a) return '';
         let d = `M${f(X(a))} ${y}H${f(X(b))}`;

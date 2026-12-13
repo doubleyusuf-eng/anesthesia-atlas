@@ -180,12 +180,12 @@
 
   /* 3) Hücre zarı boyunca K⁺ kayması [[K7 s. 2166–2168]] */
   const DAGILIM = [
-    { yol: 'x', K: 1, ek: ['accent', -1, 'H⁺'], deger: 4.6, ad: 'pH 0,1 ↓ → ≈ +0,6 (0,2–1,2)' },
-    { yol: 'x', K: -1, ek: ['accent', 1, 'H⁺'], deger: 3.4, ad: 'pH 0,1 ↑ → ≈ −0,6 (0,2–1,2)' },
+    { yol: 'x', K: 1, ek: ['accent', -1, 'H⁺'], deger: 4.6, ad: 'pH 0.1 ↓ → ≈ +0.6 (0.2–1.2)' },
+    { yol: 'x', K: -1, ek: ['accent', 1, 'H⁺'], deger: 3.4, ad: 'pH 0.1 ↑ → ≈ −0.6 (0.2–1.2)' },
     { yol: 'p', K: -1, ek: ['basic', 1, 'Na⁺'], deger: 3.5, ad: 'direction' },
-    { yol: 's', K: 1, ek: ['basic', 1, 'H₂O'], deger: 4.6, ad: '+10 mOsm/L → ≈ +0,6' },
+    { yol: 's', K: 1, ek: ['basic', 1, 'H₂O'], deger: 4.6, ad: '+10 mOsm/L → ≈ +0.6' },
     { yol: 'k', K: -1, deger: 3.6, ad: 'direction' },
-    { yol: 'k', K: 1, deger: [4.3, 6], ad: '+0,3–2 mEq/L' },
+    { yol: 'k', K: 1, deger: [4.3, 6], ad: '+0.3–2 mEq/L' },
     { yol: 'k', K: 1, deger: 4.4, ad: 'direction' }
   ];
   VIZ.yb01c_dagilim = el => SEKIL.sahne(el, {
@@ -435,7 +435,7 @@
       const g0 = dar ? 40 : 240, g1 = dar ? 300 : 400, gy = L.gy, gx = v => g0 + (v - 3) / 4 * (g1 - g0);
       s += `<rect x="${gx(5.5)}" y="${gy - 7}" width="${gx(7) - gx(5.5)}" height="14" rx="7" style="fill:${S.renk('crit-soft')}"/>` +
         S.cizgi([ [g0, gy], [g1, gy] ], { renk: 'line', w: 4 }) + S.cizgi([ [gx(5.5), gy - 10], [gx(5.5), gy + 10] ], { renk: 'crit', w: 2 }) +
-        S.t(gx(5.5), gy + 26, '5,5', midk) + S.t(g0, gy - 14, 'Plasma K⁺', bk);
+        S.t(gx(5.5), gy + 26, '5.5', midk) + S.t(g0, gy - 14, 'Plasma K⁺', bk);
       const u = (t % 6) / 6, hasta = i === 0 ? 4.4 : 4.4 + 1.9 * u;
       s += S.daire(gx(hasta), gy, 7, { renk: 'paper', dolgu: 'clin', w: 2 });
       if (i === 0) s += S.daire(gx(6.3), gy, 7, { renk: 'paper', dolgu: 'warn', w: 2 }) + S.t(gx(6.3), gy + 26, 'tube', { a: 'middle', c: 'k', renk: 'warn' }) + S.t(gx(4.4), gy + 26, 'patient', { a: 'middle', c: 'k', renk: 'clin' });
@@ -448,10 +448,10 @@
   /* 8) Acil hiperkalemi tedavisinin üç hedefi ve başlangıç zamanı [[K7 s. 2179–2180]] */
   const ACIL = [
     { panel: 0, doz: '10% calcium gluconate 5–10 mL · 10% CaCl₂ 3–5 mL', zaman: 0.04, zad: 'rapid, short-lived' },
-    { panel: 1, doz: '10 units insulin + 30–50 g glucose IV', zaman: 0.62, zad: '≤ 1 sa' },
+    { panel: 1, doz: '10 units insulin + 30–50 g glucose IV', zaman: 0.62, zad: '≤ 1 h' },
     { panel: 2, doz: 'Loop diuretic', zaman: null },
     { panel: 2, doz: 'Dialysis', zaman: null },
-    { panel: 1, doz: 'IV sodium bicarbonate', zaman: 0.36, zad: '15 dk' },
+    { panel: 1, doz: 'IV sodium bicarbonate', zaman: 0.36, zad: '15 min' },
     { panel: 1, doz: 'Low-dose adrenaline infusion', zaman: 0.1, zad: 'rapid' }
   ];
   VIZ.yb01c_acil = el => SEKIL.sahne(el, {
@@ -497,7 +497,7 @@
       // Başlangıç zamanı ekseni (sıra ölçeği, doğrusal değil)
       const ty = dar ? 590 : 290, t0 = dar ? 20 : 60, t1 = W - (dar ? 20 : 60), tx = v => t0 + v * (t1 - t0);
       s += S.t(t0, ty - 34, 'Onset of action', bk) + S.ok([ [t0, ty], [t1, ty] ], { renk: 'line', w: 3 });
-      [[0, 'minutes'], [.36, '15 dk'], [.62, '1 sa'], [.9, 'hours']].forEach(([v, ad]) => { s += S.cizgi([ [tx(v), ty - 5], [tx(v), ty + 5] ], { renk: 'muted', w: 1.5 }) + S.t(tx(v), ty + 22, ad, { a: v ? 'middle' : 'start', c: 'k m' }); });
+      [[0, 'minutes'], [.36, '15 min'], [.62, '1 h'], [.9, 'hours']].forEach(([v, ad]) => { s += S.cizgi([ [tx(v), ty - 5], [tx(v), ty + 5] ], { renk: 'muted', w: 1.5 }) + S.t(tx(v), ty + 22, ad, { a: v ? 'middle' : 'start', c: 'k m' }); });
       s += S.daire(tx(.9), ty, 6, { renk: 'crit', dolgu: 'crit-soft', w: 1.6 }) + S.t(tx(.9), ty + 42, dar ? 'SPS / patiromer' : 'SPS / patiromer: no role in emergencies', { a: dar ? 'end' : 'middle', c: 'k', renk: 'crit' });
       if (a.zaman != null) s += S.daire(tx(a.zaman), ty, 8, { renk: 'paper', dolgu: 'accent', w: 2 }) + S.t(tx(a.zaman), ty - 12, a.zad, { a: a.zaman < .1 ? 'start' : 'middle', c: 'b k', renk: 'accent' });
       return s;

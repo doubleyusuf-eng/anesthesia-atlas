@@ -653,7 +653,7 @@
       serit();
       el.querySelector('[data-r="q"]').textContent = sayi(Q) + ' mL/s';
       el.querySelector('[data-r="a"]').textContent = (i === 3 ? '≈ ' : '') + sayi(A[i]) + ' cm²' + ([0, 3, 6].includes(i) ? '' : ' (representative)');
-      el.querySelector('[data-r="v"]').textContent = i === 3 ? `${sayi(Q / 4000)} cm/s = ${sayi(Q / 400)} mm/s` : (i === 6 && Q === 80 ? '12 cm/s (80/7 ≈ 11,4)' : sayi(Vh(i)) + ' cm/s');
+      el.querySelector('[data-r="v"]').textContent = i === 3 ? `${sayi(Q / 4000)} cm/s = ${sayi(Q / 400)} mm/s` : (i === 6 && Q === 80 ? '12 cm/s (80/7 ≈ 11.4)' : sayi(Vh(i)) + ' cm/s');
       el.querySelector('[data-qo]').textContent = Q + ' mL/s'; el.querySelector('[data-sv]').textContent = Q + ' mL';
       capYaz(el, capMetin());
     };

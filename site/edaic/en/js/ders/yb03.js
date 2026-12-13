@@ -312,7 +312,7 @@
           akis(S, yolu, t, 'accent', {n:3, hiz:.18, r:3.6, ters:true}) +
           // şırınga
           `<rect x="128" y="-4" width="58" height="16" rx="4" style="fill:${S.renk('paper')};stroke:${S.renk('ink')};stroke-width:1.6"/>`;
-        y = K.t(372,58,['5–10 dk','intermittent','aspiration'],{c:'b k',lh:15}) + K.t(372,150,['Stomach','emptied'],{c:'b',lh:18});
+        y = K.t(372,58,['5–10 min','intermittent','aspiration'],{c:'b k',lh:15}) + K.t(372,150,['Stomach','emptied'],{c:'b',lh:18});
       } else if (d === 'Postpyloric EN') {
         const yolu = [[157,-6],[157,56],[250,104],[300,150],[260,222],[160,222],[100,224],[58,252],[58,296]];
         s = mide(S, {sis:.96, dolgu:190, renk:'paper', cizgi:'basic'}) +

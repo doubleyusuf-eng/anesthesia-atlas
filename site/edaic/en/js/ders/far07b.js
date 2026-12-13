@@ -72,7 +72,7 @@
         + S.t(X(101), Y(.228 * 101) - 12, 'Marsh', { ...merkez, renk: 'basic' })
         + S.t(X(105), Y(4.27) - 10, 'Schnider', { ...merkez, renk: 'clin' });
     },
-    okuma: p => `At ${p.secim} kg, V₁ is ${p.secim === '70' ? '15,96' : '31,92'} L for Marsh (0.228 L/kg) and 4.27 L for Schnider. [[K3 s. 82–83]]`,
+    okuma: p => `At ${p.secim} kg, V₁ is ${p.secim === '70' ? '15.96' : '31.92'} L for Marsh (0.228 L/kg) and 4.27 L for Schnider. [[K3 s. 82–83]]`,
   });
 
   const sinerji = x => (1 - x) / (1 + 4 * x);

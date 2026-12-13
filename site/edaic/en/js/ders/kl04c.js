@@ -22,7 +22,7 @@
         + edge([ [x+84,42],[right,42],[right,125] ], i!==0)
         + S.t(left+5,88,'Yes') + S.t(right-5,88,'No',{a:'end'})
         + action(left,104,['Give extra anaesthetic,','reassess'],i===0)
-        + decision(right,160,['BP fall','>%20 mi?'],i!==0)
+        + decision(right,160,['BP fall','>20% mi?'],i!==0)
         + edge([ [right,193],[right,254] ],i===1)
         + edge([ [right-84,160],[left,160],[left,254] ],i===2)
         + S.t(right-5,235,'Yes',{a:'end'}) + S.t(left+5,235,'No')
@@ -149,7 +149,7 @@
       if(extra) s+=S.akis([ [bx+bw/2,57],[bx+bw/2,134] ],t,{renk:'basic',n:4,r:3,hiz:.28});
       s+=S.t(bx+bw/2,172,'Oxygenator',{a:'middle',c:'k'});
       return s+S.t(14,36,extra?'Gas + CO₂':'Gas inlet',{c:'b'})+S.t(w-16,37,'Cerebral circulation',{a:'end',c:'b'})
-        +S.t(x,196,`PaCO₂ ${cold?'≈23':'40'} mmHg   ·   pH ${cold?'7,60':'7,40'}`,mid);
+        +S.t(x,196,`PaCO₂ ${cold?'≈23':'40'} mmHg   ·   pH ${cold?'7.60':'7.40'}`,mid);
     },
     metin:p=>p.mod==='baz'?'In the starting example the patient temperature is 37°C, PaCO₂ 40 mmHg and pH 7.40. [[K7 s. 853]]':p.mod==='alfa'?'At 25°C, with total CO₂ content unchanged, PaCO₂ falls to about 23 mmHg. Cerebral blood flow falls in line with reduced metabolic demand and autoregulation appears preserved. [[K7 s. 852–854]]':'At 25°C, CO₂ can be added to maintain temperature-corrected targets. Cerebral blood flow exceeds the level needed to meet cerebral oxygen demand and may allow the brain to cool more evenly before arrest. [[K7 s. 853]]'
   });

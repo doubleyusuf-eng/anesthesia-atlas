@@ -159,7 +159,7 @@
       const bx = px, by = py + 104, bw = S.dar ? 330 : 196, ol = bw / 1.5;
       s += S.t(bx, by - 8, 'Cell volume (%): ' + Math.round(hacim * 100), { c: 'b k' });
       s += S.kutu(bx, by, bw, 14, { dolgu: 'paper', renk: 'line', r: 7 }) + S.kutu(bx, by, ol * hacim, 14, { dolgu: 'basic', renk: 'basic', r: 7 });
-      s += P(S, `M${S_f(bx + ol)} ${by - 5}V${by + 19}`, 'none', 'ink', 2) + S.t(bx + ol, by + 34, '%100', { a: 'middle', c: 'k m' });
+      s += P(S, `M${S_f(bx + ol)} ${by - 5}V${by + 19}`, 'none', 'ink', 2) + S.t(bx + ol, by + 34, '100%', { a: 'middle', c: 'k m' });
       if (!S.dar) s += S.t(px, by + 66, ['● internal particle (K⁺)', '● external particle (Na⁺)'], { c: 'k m', lh: 19 })
         + S.daire(px + 4, by + 61, 4, { dolgu: 'clin', renk: 'paper' }) + S.daire(px + 4, by + 80, 4, { dolgu: 'accent', renk: 'paper' });
       return s;
@@ -477,12 +477,12 @@
         s += P(S, `M${tx} ${ty}V${ty + th - 20}A20 20 0 0 0 ${tx + tw} ${ty + th - 20}V${ty}`, 'none', 'muted', 2.4);
         s += P(S, `M${tx + 2} ${S_f(ty + th * 0.07)}H${tx + tw - 2}V${ty + th - 20}A18 18 0 0 1 ${tx + 2} ${ty + th - 20}Z`, 'basic-soft', 'none', 0);
         s += P(S, `M${tx + 2} ${ty + 2}H${tx + tw - 2}V${S_f(ty + th * 0.07)}H${tx + 2}Z`, 'warn', 'none', 0, ';opacity:.6');
-        s += S.t(tx + tw + 6, ty + 12, ['%7 lipid', '+ protein'], { c: 'k', lh: 15 }) + S.t(tx + tw + 6, ty + th / 2, ['%93', 'su'], { c: 'k b', renk: 'basic', lh: 16 });
+        s += S.t(tx + tw + 6, ty + 12, ['7% lipid', '+ protein'], { c: 'k', lh: 15 }) + S.t(tx + tw + 6, ty + th / 2, ['93%', 'su'], { c: 'k b', renk: 'basic', lh: 16 });
         s += S.t(tx + tw / 2, ty + th + 20, 'Plasma', { a: 'middle', c: 'b k' });
       } else {
         s += P(S, `M${tx} ${ty}H${tx + 120}A12 12 0 0 1 ${tx + 120} ${ty + 24}H${tx}Z`, 'basic-soft', 'muted', 2);
         s += P(S, `M${tx} ${ty}h9v24h-9Z`, 'warn', 'none', 0, ';opacity:.6');
-        s += S.t(tx, ty + 44, ['Plasma: 93% water', '%7 lipid+protein'], { c: 'k', lh: 18 });
+        s += S.t(tx, ty + 44, ['Plasma: 93% water', '7% lipid+protein'], { c: 'k', lh: 18 });
       }
       return s;
     },

@@ -123,7 +123,7 @@
       g+=S.cizgi([ [119,72],[161,72],[177,85] ],{renk:'muted',w:1})+
         S.t(184,88,sivi?'O₂-rich gas':i?'O₂-poor vapour':'O₂ + N₂O', {c:'b'});
       g+=S.cizgi([ [108,202],[160,202],[177,183] ],{renk:'muted',w:1})+
-        S.t(184,181,sivi?['Liquid N₂O','≈ %20 O₂']:['To the dip tube','gas enters']);
+        S.t(184,181,sivi?['Liquid N₂O','≈ 20% O₂']:['To the dip tube','gas enters']);
       return g;
     },
     metin:({secili})=>[
@@ -155,7 +155,7 @@
     metin:({secili})=>{const [p,sivi,s]=gazlar[secili];return secili+' is stored at room temperature at '+p+' bar as '+(sivi?'liquid and vapour':'a gas')+'. [[K6 s. '+s+']]';}
   });
 
-  const sicakliklar=['20 °C','36,6 °C','40 °C'];
+  const sicakliklar=['20 °C','36.6 °C','40 °C'];
   const izotermMetni=[
     'At 20 °C, as volume falls, vapour condenses on the 52 bar plateau. Once everything has liquefied, pressure rises rapidly. [[K6 s. 226]]',
     'The critical point is 36.6 °C and 72 bar. [[K6 s. 225]]',
@@ -243,7 +243,7 @@
     y:{min:0,max:227.42,ad:'Design (bar)',adimlar:[0,137]},
     param:[{id:'basinc',ad:'Filling pressure',min:44,max:137,adim:1,deger:137,birim:'bar'}],
     egriler:[{f:x=>1.66*x}],noktalar:p=>[{x:p.basinc,y:p.basinc*1.66}],
-    okuma:p=>tr(p.basinc)+' bar × 1,66 = '+tr(1.66*p.basinc)+' bar design pressure. [[K6 s. 221]]'
+    okuma:p=>tr(p.basinc)+' bar × 1.66 = '+tr(1.66*p.basinc)+' bar design pressure. [[K6 s. 221]]'
   });
   const oran = p => p.secili==='Hot climate' ? 0.67 : 0.75;
   VIZ.fk13_dolum = el => SEKIL.grafik(el,{

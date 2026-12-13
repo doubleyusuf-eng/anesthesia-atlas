@@ -67,7 +67,7 @@
         + S.t(X(0.4), alt - ust > 45 ? (ust + alt) / 2 : ust - 12, `W = ${n(0.8 * v / 1000)} J`, { a: 'middle', c: 'b' })
         + (alt - ust > 25 ? S.ok([ [X(0.8), alt - 2], [X(0.8), (alt + ust) / 2] ], { renk: 'accent' }) : '');
     },
-    okuma: ({ v }) => `0,8 kPa × ${n(v / 1000)} L = <b>${n(0.8 * v / 1000)} J</b>. [[K6 s. 46–48]]`,
+    okuma: ({ v }) => `0.8 kPa × ${n(v / 1000)} L = <b>${n(0.8 * v / 1000)} J</b>. [[K6 s. 46–48]]`,
   });
 
   // Ortak uçları olan iki nitel dal. Eğriler hastaya ait örneklenmiş veri değildir.

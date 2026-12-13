@@ -57,7 +57,7 @@
         + kontur(S, emla ? 'M0 -45 A45 45 0 1 1 -0.1 -45' : 'M0 -45 A45 45 0 0 1 0 45', 'none', 'clin', 7)
         + kontur(S, emla ? 'M0 0 V-34' : 'M0 0 V34', 'none', 'clin', 3)
         + oval(S, 0, 0, 4, 4, 'clin', 'clin')
-        + S.t(0, 80, emla ? 'At least 60 min' : '30 dk', ortada);
+        + S.t(0, 80, emla ? 'At least 60 min' : '30 min', ortada);
       return grup(S.dar ? 51 : 38, S.dar ? 8 : 32, deri(S, emla), S.dar ? 1.09 : 1.22)
         + grup(S.dar ? 180 : 483, S.dar ? 218 : 87, kadran);
     },

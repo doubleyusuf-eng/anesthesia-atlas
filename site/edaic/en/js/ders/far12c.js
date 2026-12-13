@@ -80,7 +80,7 @@
   VIZ.a12c_doz = el => SEKIL.grafik(el, {
     baslik: 'Time to intubating conditions by rocuronium dose',
     vb: [640, 245], vbDar: [360, 245],
-    secenek: sec('Rocuronium dose', [ ['standart', '0,6 mg/kg'], ['yuksek', '0,9–1,2 mg/kg'] ]),
+    secenek: sec('Rocuronium dose', [ ['standart', '0.6 mg/kg'], ['yuksek', '0.9–1.2 mg/kg'] ]),
     x: { min: 0, max: 126, ad: 'Time to intubating conditions (s)', adimlar: [0, 60, 100, 120] },
     y: { min: 0, max: 3, ad: '' },
     ek(S, p, X, Y) {
@@ -92,7 +92,7 @@
           (standart ? S.cizgi([ [X(100), Y(y)], [X(120), Y(y)] ], { renk, w: 9 }) :
             S.daire(X(60), Y(y), 6, { renk, dolgu: renk }));
       };
-      return satir(2, '0,6 mg/kg', true) + satir(.65, '0,9–1,2 mg/kg', false);
+      return satir(2, '0.6 mg/kg', true) + satir(.65, '0.9–1.2 mg/kg', false);
     },
     okuma: p => p.kip === 'standart' ? 'With 0.6 mg/kg, intubating conditions are reached in 100–120 seconds. The duration of action is similar to that of vecuronium. [[K3 s. 195]]' :
       'With 0.9–1.2 mg/kg the time can fall to 60 seconds, but the duration of action of the drug is markedly prolonged. [[K3 s. 195]] At high doses the heart rate may increase. [[K3 s. 196]]'

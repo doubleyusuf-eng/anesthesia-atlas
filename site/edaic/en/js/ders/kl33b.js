@@ -535,7 +535,7 @@
         s += R(fx - fw / 2 + 1, fy + fh * 0.5, fw - 2, 30, 0, 'var(--paper)', mx('muted', 50), 1) + S.t(fx, fy + fh * 0.5 + 20, A ? 'FVIII' : 'FIX', { a: 'middle', c: 'b' });
         const yx = dar ? 132 : fx, yy = dar ? 52 : fy + fh + 34, an = dar ? undefined : 'middle';
         s += S.t(yx, yy, `${bin(doz)} units`, { a: an, c: 'b a' }) + S.t(yx, yy + 22, `${vir(doz / p.kg, (doz / p.kg) % 1 ? 1 : 0)} units/kg`, { a: an, c: 'b k' });
-        s += S.t(yx, yy + 46, dar ? `${p.kg} × ${A ? '0,5 × ' : ''}${Math.max(0, p.h - p.b)}` : `${p.kg} × ${A ? '0,5 × ' : ''}${Math.max(0, p.h - p.b)}`, { a: an, c: 'k m' });
+        s += S.t(yx, yy + 46, dar ? `${p.kg} × ${A ? '0.5 × ' : ''}${Math.max(0, p.h - p.b)}` : `${p.kg} × ${A ? '0.5 × ' : ''}${Math.max(0, p.h - p.b)}`, { a: an, c: 'k m' });
         /* eksen ve bantlar */
         const hb = A ? [80, 100] : [60, 80];
         s += R(x0, Y(hb[1]), x1 - x0, Y(hb[0]) - Y(hb[1]), 0, mx('ok', 22));
@@ -553,14 +553,14 @@
         s += S.daire(X(0), Y(Math.max(p.h, p.b)), 6, { dolgu: A ? 'clin' : 'basic', renk: 'paper', w: 2 });
         const et = (y, yz, k) => `<g class="kl33b-hale">${S.t(x1 - 5, y, yz, { a: 'end', c: 'b k', renk: k })}</g>`;
         s += et(Y((hb[0] + hb[1]) / 2) + 5, dar ? `major surgery ${hb[0]}–${hb[1]}%` : `major surgery target ${hb[0]}–${hb[1]}%`, 'ok');
-        s += et(Y(50) - 6, dar ? '50% until the wound heals' : '50% until the wound heals', 'ink') + et(Y(40) - 6, dar ? 'B32: %40' : 'Miller B32: 40%', 'crit');
+        s += et(Y(50) - 6, dar ? '50% until the wound heals' : '50% until the wound heals', 'ink') + et(Y(40) - 6, dar ? 'B32: 40%' : 'Miller B32: 40%', 'crit');
         return s;
       },
       metin: (p) => {
         const doz = dz(p), f = A && p.i === 'i' ? inf : yuk; let t50 = null;
         for (let i = 0; i <= 480; i++) if (f(p, i / 10) < 50) { t50 = i / 10; break; }
         const ust = Math.max(p.h, p.b);
-        return `<b>${bin(doz)} units of ${A ? 'FVIII' : 'FIX'}</b> = ${p.kg} kg × ${A ? '0,5 × ' : ''}${Math.max(0, p.h - p.b)}.${K(A ? 1007 : 1008)} ` +
+        return `<b>${bin(doz)} units of ${A ? 'FVIII' : 'FIX'}</b> = ${p.kg} kg × ${A ? '0.5 × ' : ''}${Math.max(0, p.h - p.b)}.${K(A ? 1007 : 1008)} ` +
           (ust < 50 ? 'This target is below the 50% required until the wound heals.' : t50 == null ? 'In this model the level does not fall below 50% for 48 hours.' : `In this model the level falls below 50% within the first ${vir(t50, 1)} hours${A && p.i === 'y' ? '; turn on the infusion and compare' : ''}.`) +
           ` Half-life ${A ? '6–10' : '8–16'} hours; maintenance ${A ? '1.5 units/kg/hour' : '1.5 units/kg per 2 hours'}. The measured activity determines the rate.${K(1097)}`;
       }

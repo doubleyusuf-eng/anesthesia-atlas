@@ -36,7 +36,7 @@
         s += `<rect class="fek70-hucre" x="0" y="22" width="${w}" height="${h - 70}" rx="28"/>` + T(w / 2, 14, 'Intracellular', 'fek70-lb', 'text-anchor="middle"');
         s += `<rect class="fek70-kutu" x="14" y="38" width="${w - 28}" height="30" rx="6"/>` + T(w / 2, 58, 'Protein ≈ 6 mmol/L', 'fek70-t', 'text-anchor="middle"');
         s += `<rect class="fek70-kutu" x="14" y="76" width="${w - 28}" height="46" rx="6"/>` + T(w / 2, 95, 'Phosphate (H₂PO₄⁻/HPO₄²⁻)', 'fek70-t', 'text-anchor="middle"') + T(w / 2, 113, '≈ 6 mmol/L', 'fek70-t', 'text-anchor="middle"');
-        s += T(w / 2, 144, 'pKa ≈ 6,8', 'fek70-t2', 'text-anchor="middle"') + T(w / 2, 162, 'intracellular pH 6.8–7.1', 'fek70-t2', 'text-anchor="middle"');
+        s += T(w / 2, 144, 'pKa ≈ 6.8', 'fek70-t2', 'text-anchor="middle"') + T(w / 2, 162, 'intracellular pH 6.8–7.1', 'fek70-t2', 'text-anchor="middle"');
         for (let i = 0; i < 8; i++) { if (i < nb) s += `<circle class="fek70-h" cx="${30 + i * 24}" cy="73" r="4.5"/>`; else s += `<circle class="fek70-h fek70-serbest" cx="${26 + ((i * 53) % 170)}" cy="${182 + ((i * 29) % 36)}" r="4.5"/>`; }
         s += T(w / 2, h - 34, 'Carbonic and non-carbonic', 'fek70-not', 'text-anchor="middle"') + T(w / 2, h - 18, 'acids are buffered', 'fek70-not', 'text-anchor="middle"');
       } else {
@@ -111,7 +111,7 @@
       return s + T((x0 + x1) / 2, y - 4, 'CO₂ input · PaCO₂ ' + pa, 'fek70-t2', 'text-anchor="middle"');
     }
     function tup(w, h, narrow) {
-      const hi = step >= 2, pa = hi ? '10,7 kPa' : '5,3 kPa';
+      const hi = step >= 2, pa = hi ? '10.7 kPa' : '5.3 kPa';
       const vy = narrow ? 58 : 66, vb = h - (narrow ? 48 : 70), cx = w / 2, tw = narrow ? 90 : 76;
       let s = T(w / 2, 18, 'In vitro · test tube', 'fek70-lb fek70-lb-v', 'text-anchor="middle"');
       s += giris(cx - 34, cx + 34, narrow ? 30 : 34, pa).replace(/(<text[^>]*>)CO₂ girişi · /, '$1');
@@ -127,12 +127,12 @@
         if (step === 2 && f < 1) s += T(cx + tw / 2 + 8, vy + 30, 'Hb binds H⁺', 'fek70-not');
       }
       s += T(cx + tw / 2 + 8, vy + 14, 'blood', 'fek70-not');
-      const ph = step === 1 ? '7,40' : step === 2 ? '…' : '7,19', hc = step === 1 ? '24,4' : step === 2 ? '…' : '30,6';
+      const ph = step === 1 ? '7.40' : step === 2 ? '…' : '7.19', hc = step === 1 ? '24.4' : step === 2 ? '…' : '30.6';
       s += okuma(narrow ? 10 : 20, h - (narrow ? 28 : 46), w - (narrow ? 20 : 40), ph, hc, false, narrow);
       return s;
     }
     function govde(w, h, narrow) {
-      const hi = step >= 2, pa = hi ? '10,7 kPa' : '5,3 kPa';
+      const hi = step >= 2, pa = hi ? '10.7 kPa' : '5.3 kPa';
       const vy = narrow ? 58 : 66, vb = h - (narrow ? 48 : 70);
       const px0 = narrow ? 8 : 10, px1 = Math.round(w * (narrow ? 0.44 : 0.4)), ix0 = px1 + (narrow ? 26 : 22), ix1 = w - 8;
       let s = T(w / 2, 18, 'In vivo · body', 'fek70-lb fek70-lb-i', 'text-anchor="middle"');
@@ -155,8 +155,8 @@
           s += dot('hco', x, y, 4.2);
         }
       }
-      if (step === 4) s += `<rect class="fek70-zb0" x="${ix0 + 8}" y="${vb - 22}" width="${ix1 - ix0 - 16}" height="7" rx="3.5"/><rect class="fek70-zb1" x="${ix0 + 8}" y="${vb - 22}" width="${(ix1 - ix0 - 16) * q()}" height="7" rx="3.5"/>` + T(ix0 + 8, vb - 28, '0 → 10–20 dk', 'fek70-not');
-      const ph = step === 1 ? '7,40' : step === 2 ? '…' : step === 3 ? '7,19' : '7,14', hc = step === 1 ? '24,4' : step === 2 ? '…' : step === 3 ? '30,6' : '27,0';
+      if (step === 4) s += `<rect class="fek70-zb0" x="${ix0 + 8}" y="${vb - 22}" width="${ix1 - ix0 - 16}" height="7" rx="3.5"/><rect class="fek70-zb1" x="${ix0 + 8}" y="${vb - 22}" width="${(ix1 - ix0 - 16) * q()}" height="7" rx="3.5"/>` + T(ix0 + 8, vb - 28, '0 → 10–20 min', 'fek70-not');
+      const ph = step === 1 ? '7.40' : step === 2 ? '…' : step === 3 ? '7.19' : '7.14', hc = step === 1 ? '24.4' : step === 2 ? '…' : step === 3 ? '30.6' : '27.0';
       s += okuma(narrow ? 10 : 10, h - (narrow ? 28 : 46), w - (narrow ? 20 : 20), ph, hc, step === 4, narrow);
       return s;
     }

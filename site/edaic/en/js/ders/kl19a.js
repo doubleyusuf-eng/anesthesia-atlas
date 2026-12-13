@@ -205,9 +205,9 @@
   };
   const MAC_METIN = {
     des: ['8–9', '9–10', '7–8', '6'],
-    sevo: ['3,2', '3,2', '2,5', '2'],
-    izo: ['1,6', '1,8–1,9', '1,3–1,6', '1,2'],
-    hal: ['0,90', '1,1–1,2', '0,9', '0,75']
+    sevo: ['3.2', '3.2', '2.5', '2'],
+    izo: ['1.6', '1.8–1.9', '1.3–1.6', '1.2'],
+    hal: ['0.90', '1.1–1.2', '0.9', '0.75']
   };
   const interp = (arr, x) => {
     const i = Math.min(2, Math.max(0, Math.floor(x))), u = x - i;
@@ -320,7 +320,7 @@
         const alx = 396, arx = 556;
         s += S.ok([ [rx - hw, 120], [alx, 120], [alx, 184] ], { renk: i === 2 ? 'clin' : 'muted', w: i === 2 ? 2.6 : 1.5 });
         s += S.t(alx + 6, 158, 'Yes', { c: 'k' });
-        s += kutu(alx, 186, 142, 64, ['Roc 0.9–1.2 (≤90 min)', 'or ≥0.1 atropine + Sux', '(2–3 / 1–1,5 mg/kg)'], 'clin', i === 2);
+        s += kutu(alx, 186, 142, 64, ['Roc 0.9–1.2 (≤90 min)', 'or ≥0.1 atropine + Sux', '(2–3 / 1–1.5 mg/kg)'], 'clin', i === 2);
         s += S.ok([ [rx, 148], [rx, 170], [arx, 170], [arx, 184] ], { renk: i === 2 ? 'warn' : 'muted', w: i === 2 ? 2.6 : 1.5 });
         s += S.t(arx - 4, 164, 'No', { a: 'end', c: 'k' });
         s += kutu(arx, 186, 144, 64, ['Sux 4–6 IM + atr 0.02', '/ 2 intralingual ya da', 'Roc 1.0–1.5 IM (3–4 min)'], 'warn', i === 2);

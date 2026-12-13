@@ -45,7 +45,7 @@
       if (iv) svg += S.cizgi([ [konum(5),y-8], [konum(5),y+8] ], {renk:'ink'});
       svg += S.daire(bas,y,5,{dolgu:'paper',renk:'clin'});
       svg += S.t(x, y+30, 'Administration', {c:'k'});
-      svg += S.t(iv ? x : son, y-15, iv ? '5–10 dk' : 'Up to 1 hour', {a: iv ? 'start' : 'end', renk:'clin', c:'b'});
+      svg += S.t(iv ? x : son, y-15, iv ? '5–10 min' : 'Up to 1 hour', {a: iv ? 'start' : 'end', renk:'clin', c:'b'});
       return svg;
     },
     metin: p => p.durum === 'IV bolus'

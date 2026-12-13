@@ -296,7 +296,7 @@
       }
       if (i === 3 && imlec > 45) {
         const xa = X(40), xb = X(45), by = Y(178);
-        g += S.ok([ [xa, by], [xb, by] ], {renk: 'accent', cift: true, w: 2}) + S.t((xa + xb) / 2, by - 8, '≤ 5 dk', {a: 'middle', c: 'k b', renk: 'accent'});
+        g += S.ok([ [xa, by], [xb, by] ], {renk: 'accent', cift: true, w: 2}) + S.t((xa + xb) / 2, by - 8, '≤ 5 min', {a: 'middle', c: 'k b', renk: 'accent'});
       }
       s += G(i === 0 || odak.includes('g') ? 1 : 0.35, g);
       if (!dar) s += S.t(x0 - 6, gy0 + 14, ['mmHg', '/dk'], {a: 'end', c: 'k m', lh: 15});

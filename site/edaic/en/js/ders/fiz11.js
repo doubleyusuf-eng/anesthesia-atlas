@@ -395,8 +395,8 @@
       bar('s-an').style.width = 150 / 700 * 100 + '%'; bar('s-va').style.width = (vt - 150) / 700 * 100 + '%';
       bar('d-an').style.width = vd / 25000 * 100 + '%'; bar('d-va').style.width = va / 25000 * 100 + '%';
       o('s-an').innerHTML = `dead space 150 mL (${x}%)`; o('s-va').innerHTML = `V<sub>A</sub> ${vt - 150} mL`;
-      o('d-an').innerHTML = `${Vn('D')} ${vd}`; o('d-va').innerHTML = `${Vn('A')} ${va} · ${Vn('E')} ${ve} mL/dk`;
-      o('ve').textContent = ve + ' mL/dk'; o('va').textContent = va + ' mL/dk'; o('vd').textContent = vd + ' mL/dk';
+      o('d-an').innerHTML = `${Vn('D')} ${vd}`; o('d-va').innerHTML = `${Vn('A')} ${va} · ${Vn('E')} ${ve} mL/min`;
+      o('ve').textContent = ve + ' mL/min'; o('va').textContent = va + ' mL/min'; o('vd').textContent = vd + ' mL/min';
       o('or').textContent = Math.round(vd / ve * 100) + '\x25';
       o('pa').innerHTML = `${fmt(p)} kPa <small>(${tam(p * 7.5)} mmHg)</small>`;
       x2.style.display = hz === 'x2' ? '' : 'none';
@@ -569,7 +569,7 @@
       o('S').textContent = S + ' mL';
       o('ys').textContent = Math.min(S, 350) + ' mL/breath';
       o('tz').textContent = Math.max(0, 350 - S) + ' mL/breath';
-      o('gv').innerHTML = `${500 + S} mL <small>(RR 15'te ${V}<sub>E</sub> ${(500 + S) * 15} mL/dk)</small>`;
+      o('gv').innerHTML = `${500 + S} mL <small>(RR 15'te ${V}<sub>E</sub> ${(500 + S) * 15} mL/min)</small>`;
       const uy = o('uy');
       uy.hidden = S < 350;
       uy.textContent = S >= 500 ? 'Atmospheric air does not even reach the mouth: all the inspired gas comes from the snorkel and only used gas enters the alveoli. Progressive hypoxaemia.' : 'Fresh gas enters through the mouth but only fills the airway: no fresh gas reaches the alveoli.';
@@ -667,7 +667,7 @@
     const ORN = []; for (let i = 0; i <= 200; i++) ORN.push(i * 0.002); for (let i = 1; i <= 410; i++) ORN.push(+(0.4 + i * 0.01).toFixed(3));
     const alan = (xl) => { const h = 0.001; let a = 0, b = 0; const na = Math.round(xl / h), nb = Math.round((0.25 - xl) / h); for (let i = 0; i < na; i++) a += N((i + 0.5) * h) * h; for (let i = 0; i < nb; i++) { const x = xl + (i + 0.5) * h; b += (Pl(x) - N(x)) * h; } return [a, b]; };
     // grafik ızgarası
-    const TK = [[0, '0'], [0.1, '0,1'], [0.2, '0,2'], [0.3, '0,3'], [0.4, '0,4'], [1, '1'], [2, '2'], [3, '3'], [4, '4'], [4.5, '4,5']];
+    const TK = [[0, '0'], [0.1, '0.1'], [0.2, '0.2'], [0.3, '0.3'], [0.4, '0.4'], [1, '1'], [2, '2'], [3, '3'], [4, '4'], [4.5, '4.5']];
     const BANT = [[0, 0.1, '1'], [0.1, 0.2, '2'], [0.2, 4.05, '3'], [4.05, 4.5, '4']];
     el.innerHTML = `<div class="f11-fw">
       <div class="f11-adimlar f11-fw-adim" role="group" aria-label="Steps">${ADIM.map((a, i) => `<button type="button" data-i="${i}">${a}</button>`).join('')}</div>
@@ -750,7 +750,7 @@
       };
       const trOk = (yukari, cls, x = 166) => (yukari ? okCiz(gOk, x, 96, x, 50, 2.4, cls) : okCiz(gOk, x, 50, x, 96, 2.4, cls));
       if (i === 0) { okCiz(gOk, 166, 74, 166, 48, 2, 'ink'); okCiz(gOk, 166, 74, 166, 100, 2, 'ink'); T(156, 132, 'tidal breathing'); T(156, 148, 'room air'); }
-      else if (i === 1) { trOk(false, 'o2'); dalOk('p', true, 1.5, 'o2'); dalOk('b', true, 4.5, 'o2'); T(156, 132, '%100 O₂'); T(156, 148, 'vital capacity breath'); }
+      else if (i === 1) { trOk(false, 'o2'); dalOk('p', true, 1.5, 'o2'); dalOk('b', true, 4.5, 'o2'); T(156, 132, '100% O₂'); T(156, 148, 'vital capacity breath'); }
       else if (i === 2) { trOk(true, 'o2'); T(156, 132, 'gas expired: O₂'); }
       else if (i === 3) { trOk(true, 'o2', 163); trOk(true, 'n2', 170); T(156, 132, 'gas expired: O₂ + N₂'); }
       else if (i === 4) { trOk(true, 'n2'); dalOk('p', false, 1.6, 'n2'); dalOk('b', false, 4, 'n2'); T(156, 132, 'gas expired: alveolar'); }

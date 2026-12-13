@@ -257,7 +257,7 @@
       const bx = dar ? X(9.0) : X(11.0), ky = Y(10.7), bw = dar ? 170 : 230;
       let s = S.t(X(1), Y(10.3), dar ? 'Prodr.' : 'Prodrome', { a: 'middle', c: 'k m' });
       s += S.t(X(6.5), Y(10.3), 'Jaundice (2–12 wk)', { a: 'middle', c: 'k m' });
-      s += S.t(X(16) + 5, Y(2.8), dar ? '~4 ay' : 'Recovery by ~4 months', { a: 'start', c: 'k b', renk: 'ok' });
+      s += S.t(X(16) + 5, Y(2.8), dar ? '~4 months' : 'Recovery by ~4 months', { a: 'start', c: 'k b', renk: 'ok' });
       s += S.t(X(p.hf) + (p.hf > 15 ? -6 : 6), Y(9.4), `${p.hf}. hf`, { a: p.hf > 15 ? 'end' : 'start', c: 'k b', renk: 'accent' });
       s += S.t(X(3.3), Y(VIR_X(3.3, p.v)) + 16, 'Transaminase', { c: 'k b', renk: 'crit' });
       s += S.t(X(9.2), Y(VIR_BIL(9.2, p.v)) - 10, 'Jaundice', { c: 'k b', renk: 'warn' });

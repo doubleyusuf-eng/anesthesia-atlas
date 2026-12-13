@@ -49,8 +49,8 @@ const KL03C_OKUMA = {
     ['Silent','Both non-exertional ischaemia and silent ischaemia are fairly common, particularly after surgery, and are more frequent in patients with diabetes. [[K7 s. 726]]']
   ],
   darlik: [
-    ['%50–75','Symptoms usually do not appear until lesions cause 50–75% obstruction of the coronary circulation. [[K7 s. 726]]'],
-    ['%70','When the stenosis reaches 70%, the distal bed is usually at maximal compensatory dilatation: flow is adequate at rest but inadequate when demand rises. [[K7 s. 726]]'],
+    ['50–75%','Symptoms usually do not appear until lesions cause 50–75% obstruction of the coronary circulation. [[K7 s. 726]]'],
+    ['70%','When the stenosis reaches 70%, the distal bed is usually at maximal compensatory dilatation: flow is adequate at rest but inadequate when demand rises. [[K7 s. 726]]'],
     ['Collateral','Extensive collateral circulation keeps some patients relatively asymptomatic despite severe disease. [[K7 s. 726]]']
   ],
   ilac: [

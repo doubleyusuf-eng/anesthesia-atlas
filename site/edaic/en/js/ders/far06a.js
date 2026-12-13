@@ -85,9 +85,9 @@
   });
 
   const logOrnek = {
-    bir: [1, '10⁰ = 1', 'log 1 = 0'], bes: [5, '10<tspan baseline-shift="super" font-size="75%">0,699</tspan> ≈ 5', 'log 5 ≈ 0,699'],
+    bir: [1, '10⁰ = 1', 'log 1 = 0'], bes: [5, '10<tspan baseline-shift="super" font-size="75%">0.699</tspan> ≈ 5', 'log 5 ≈ 0.699'],
     on: [10, '10¹ = 10', 'log 10 = 1'], bin: [1000, '10³ = 1000', 'log 1000 = 3'],
-    dogal: [2, 'e<tspan baseline-shift="super" font-size="75%">0,693</tspan> ≈ 2', 'ln 2 ≈ 0,693'],
+    dogal: [2, 'e<tspan baseline-shift="super" font-size="75%">0.693</tspan> ≈ 2', 'ln 2 ≈ 0.693'],
   };
   VIZ.a06a_log = el => SEKIL.grafik(el, {
     ...boyut, baslik: 'Logarithm and projection of the selected number onto the curve',

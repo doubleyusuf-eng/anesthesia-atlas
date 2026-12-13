@@ -577,9 +577,9 @@
         if (kanT) { cancelAnimationFrame(kanT); kanT = null; }
         if (d.kanama) {
           const b = kn.querySelector('b'), em = kn.querySelector('em');
-          if (RM) { b.style.width = '100%'; em.textContent = '500 mL · 30 dk'; } else {
+          if (RM) { b.style.width = '100%'; em.textContent = '500 mL · 30 min'; } else {
             const t0 = performance.now();
-            const f = (t) => { const u = clamp((t - t0) / 1500, 0, 1); b.style.width = u * 100 + '%'; em.textContent = Math.round(u * 500) + ' mL · ' + Math.round(u * 30) + ' dk'; if (u < 1) kanT = requestAnimationFrame(f); };
+            const f = (t) => { const u = clamp((t - t0) / 1500, 0, 1); b.style.width = u * 100 + '%'; em.textContent = Math.round(u * 500) + ' mL · ' + Math.round(u * 30) + ' min'; if (u < 1) kanT = requestAnimationFrame(f); };
             kanT = requestAnimationFrame(f);
           }
         }

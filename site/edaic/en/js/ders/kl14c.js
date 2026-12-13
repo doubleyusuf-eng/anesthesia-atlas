@@ -158,7 +158,7 @@
       });
       if (p.r !== 'gel') {
         s += S.t(X(0) + 7, Y(25) - 8, S.dar ? '25 low dose' : 'Low dose: 25 mg at induction', { c: 'k b', renk: 'ok' });
-        s += S.t(X(S.dar ? 15 : 17), Y(dus(17)) + (S.dar ? 26 : -12), S.dar ? '+100/24 sa' : '+100 mg / 24 h infusion', { c: 'k b', renk: 'ok', a: 'middle' });
+        s += S.t(X(S.dar ? 15 : 17), Y(dus(17)) + (S.dar ? 26 : -12), S.dar ? '+100/24 h' : '+100 mg / 24 h infusion', { c: 'k b', renk: 'ok', a: 'middle' });
       }
       s += S.t(X(23.6), Y(endo(23.6)) - 8, S.dar ? '≈20 mg/day' : 'basal endogenous production ≈20 mg/day', { c: 'k', renk: 'muted', a: 'end' });
       return s;

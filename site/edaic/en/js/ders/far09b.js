@@ -135,8 +135,8 @@
     a += path(S,'M118 92 Q116 76 130 74 Q142 72 148 82 L141 88 Q138 96 148 99 L155 96 Q160 112 146 117 Q134 122 128 113 Q116 111 118 100Z','basic-soft','basic');
     const exchange = (1-Math.cos(t*1.4))/2;
     a += dot(S,146+29*exchange,92-8*exchange,4.5,'clin');
-    const rows=detail?[ [ 'basic','Protein bound','%80'],['warn','Free, ionised','%8'],['clin','Free, non-ionised','%12']]:
-      [ ['basic','Protein bound','%80'],['clin','Free','%20'] ];
+    const rows=detail?[ [ 'basic','Protein bound','80%'],['warn','Free, ionised','8%'],['clin','Free, non-ionised','12%']]:
+      [ ['basic','Protein bound','80%'],['clin','Free','20%'] ];
     let b='';
     rows.forEach(([color,label,value],i)=>{
       const y=55+i*43;

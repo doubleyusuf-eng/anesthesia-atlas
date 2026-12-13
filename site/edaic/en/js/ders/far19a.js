@@ -132,7 +132,7 @@
       const span = S.w - 76, start = 38;
       svg += path(`M${start} 245 h${span}`, 'line', 'none', 12)
         + path(`M${start} 245 h${span * fraction}`, 'clin', 'none', 12)
-        + label(S, start + span * fraction, 277, high ? '%90' : '%30', 'clin');
+        + label(S, start + span * fraction, 277, high ? '90%' : '30%', 'clin');
       return svg;
     },
     metin: ({ mode }) => `Oral bioavailability is 30–90% because first-pass metabolism varies. At the selected end of the range, ${mode === 'Upper end · 90%' ? '90%' : '30%'} of the oral dose reaches the systemic circulation. [[K3 s. 299–300]]`,

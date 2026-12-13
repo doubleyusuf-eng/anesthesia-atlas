@@ -100,14 +100,14 @@
     if (!S.dar) {
       const lx = [85,240,400,555];
       s += kenar(S, [ [235,36],[165,36],[165,92] ], sol, t) + kenar(S, [ [405,36],[475,36],[475,92] ], !sol, t);
-      s += S.t(200, 28, 'pH < 7,35', {a:'middle', c:'b k', renk:sol ? 'clin' : 'muted'}) + S.t(440, 28, 'pH > 7,45', {a:'middle', c:'b k', renk:!sol ? 'clin' : 'muted'});
+      s += S.t(200, 28, 'pH < 7.35', {a:'middle', c:'b k', renk:sol ? 'clin' : 'muted'}) + S.t(440, 28, 'pH > 7.45', {a:'middle', c:'b k', renk:!sol ? 'clin' : 'muted'});
       lx.forEach((x, j) => { const px = j < 2 ? 165 : 475; s += kenar(S, [ [px,151],[px,166],[x,166],[x,180] ], j === i, t); });
       s += karo(S, 320, 36, 170, 58, ['Arterial','pH?'], true) + karo(S, 165, 122, 160, 58, ['Acidaemia','primary?'], sol) + karo(S, 475, 122, 160, 58, ['Alkalaemia','primary?'], !sol);
       lx.forEach((x, j) => { s += yaprak(S, x, 182, 146, 70, j, j === i); });
       return s;
     }
     s += kenar(S, [ [105,34],[96,34],[96,94] ], sol, t) + kenar(S, [ [255,34],[264,34],[264,94] ], !sol, t);
-    s += S.t(40, 26, '< 7,35', {a:'middle', c:'b k', renk:sol ? 'clin' : 'muted'}) + S.t(320, 26, '> 7,45', {a:'middle', c:'b k', renk:!sol ? 'clin' : 'muted'});
+    s += S.t(40, 26, '< 7.35', {a:'middle', c:'b k', renk:sol ? 'clin' : 'muted'}) + S.t(320, 26, '> 7.45', {a:'middle', c:'b k', renk:!sol ? 'clin' : 'muted'});
     s += kenar(S, [ [96,150],[96,172] ], i === 0, t) + kenar(S, [ [21,122],[5,122],[5,292],[16,292] ], i === 1, t);
     s += kenar(S, [ [264,150],[264,172] ], i === 2, t) + kenar(S, [ [339,122],[355,122],[355,292],[344,292] ], i === 3, t);
     s += karo(S, 180, 34, 150, 56, ['Arterial','pH?'], true) + karo(S, 96, 122, 150, 56, ['Acidaemia','primary?'], sol) + karo(S, 264, 122, 150, 56, ['Alkalaemia','primary?'], !sol);
@@ -153,7 +153,7 @@
     const bx = logx(L, 1080);
     s += `<rect x="${S.f(bx)}" y="${ey - 7}" width="${S.f(x1 - bx)}" height="14" rx="7" style="fill:${S.renk('ok-soft')};stroke:${S.renk('ok')};stroke-width:1;opacity:.8"/>` +
       S.t((bx + x1) / 2, ey - 13, 'kidney', {a:'middle', c:'k', renk:'ok'});
-    const cent = [[0,'immediate','start'],[17.5,'15–20 dk','middle'],[180,'2–4 sa','middle'],[1080,'12–24 sa','middle'],[7200,'5 days','end']];
+    const cent = [[0,'immediate','start'],[17.5,'15–20 min','middle'],[180,'2–4 h','middle'],[1080,'12–24 h','middle'],[7200,'5 days','end']];
     cent.forEach(([dk,ad,a], k) => {
       const x = logx(L, dk);
       s += P(S, `M${x} ${ey - 5} V${ey + 5}`, 'ink', 'none', 1.4) + S.t(x, ey + 21 + (S.dar && k % 2 ? 17 : 0), ad, {a, c:'k m'});
@@ -185,9 +185,9 @@
 
   /* ---------- 5. HCl ve CO₂ yükü: kapiller–alveol modeli + ölçülen değerler ---------- */
   const YUK = {
-    '0':{pa:40, hc:24, h:40, ph:'7,40', hc_s:'24', den:'24 × 40 / 24 = 40 nEq/L · pH 7,40', tep:'CO₂ + H₂O ⇌ H⁺ + HCO₃⁻'},
-    '1':{pa:40, hc:21, h:45.7, ph:'7,34', hc_s:'21', den:'24 × 40 / 21 = 45,7 nEq/L · pH 7,34', tep:'H⁺ + HCO₃⁻ → H₂O + CO₂ ↑'},
-    '2':{pa:80, hc:24.00004, h:80, ph:'7,10', hc_s:'24,00004', den:'24 × 80 / 24 = 80 nEq/L · pH 7,10', tep:'CO₂ + H₂O → H⁺ + HCO₃⁻ (1:1)'}
+    '0':{pa:40, hc:24, h:40, ph:'7.40', hc_s:'24', den:'24 × 40 / 24 = 40 nEq/L · pH 7.40', tep:'CO₂ + H₂O ⇌ H⁺ + HCO₃⁻'},
+    '1':{pa:40, hc:21, h:45.7, ph:'7.34', hc_s:'21', den:'24 × 40 / 21 = 45.7 nEq/L · pH 7.34', tep:'H⁺ + HCO₃⁻ → H₂O + CO₂ ↑'},
+    '2':{pa:80, hc:24.00004, h:80, ph:'7.10', hc_s:'24,00004', den:'24 × 80 / 24 = 80 nEq/L · pH 7.10', tep:'CO₂ + H₂O → H⁺ + HCO₃⁻ (1:1)'}
   };
   function reaksiyon(S, d, t) {
     let s = P(S, 'M112 66 C82 66 70 34 98 20 C116 4 156 2 178 10 C204 0 248 6 252 30 C272 46 252 68 228 66 Z', 'basic', 'basic-soft', 1.6) +
@@ -385,7 +385,7 @@
     s += `<rect x="282" y="36" width="16" height="114" rx="4" style="fill:${S.renk('basic-soft')};stroke:${S.renk('basic')};stroke-width:1"/>` +
       `<rect x="282" y="150" width="16" height="114" rx="4" style="fill:${S.renk('crit-soft')};stroke:${S.renk('crit')};stroke-width:1"/>` +
       P(S, 'M276 150 H304', 'ink', 'none', 2) + S.t(290, 28, 'alkali', {a:'middle', c:'k m'}) + S.t(290, 282, 'acidic', {a:'middle', c:'k m'}) +
-      P(S, `M300 ${S.f(yph)} l12 -7 v14 Z`, 'ink', 'accent', 1.4) + C(S, S.dar ? 276 : 316, S.dar ? 140 : 145, 'pH 7,40', 'ink', S.dar ? 'end' : 'start');
+      P(S, `M300 ${S.f(yph)} l12 -7 v14 Z`, 'ink', 'accent', 1.4) + C(S, S.dar ? 276 : 316, S.dar ? 140 : 145, 'pH 7.40', 'ink', S.dar ? 'end' : 'start');
     return s;
   }
   function bePanel(S, be) {

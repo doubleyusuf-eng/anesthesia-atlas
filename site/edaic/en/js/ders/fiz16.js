@@ -606,7 +606,7 @@
       if (!artti) { o('o15').textContent = '—'; o('deg').textContent = '—'; const r = o('roz'); r.className = 'tag'; r.textContent = 'Test by increasing PEEP'; return; }
       const d = degisim(h);
       o('o15').textContent = `${fmt(oku(h, 15))} mmHg`;
-      o('deg').textContent = d === 0 ? '%0' : `${d}% rise`;
+      o('deg').textContent = d === 0 ? '0%' : `${d}% rise`;
       const r = o('roz');
       if (d > 25) { r.className = 'tag warn'; r.textContent = '> 25% · not zone 3'; } else { r.className = 'tag ok'; r.textContent = '< 25% · probably zone 3'; }
     };

@@ -215,7 +215,7 @@
     'TIA': { a: 70, b: 100, ad: 'same side, > 70%', sonuc: 'Indication for surgical intervention' },
     'Minor stroke': { a: 70, b: 100, ad: 'ipsilateral severe stenosis', sonuc: 'Indication for surgical intervention' },
     'Symptomatic moderate stenosis': { a: 30, b: 70, ad: 'ipsilateral 30–70%', sonuc: 'Indication for surgical intervention' },
-    'Asymptomatic stenosis': { a: 60, b: 100, ad: '> %60', sonuc: 'K7: stent (formerly endarterectomy)' }
+    'Asymptomatic stenosis': { a: 60, b: 100, ad: '> 60%', sonuc: 'K7: stent (formerly endarterectomy)' }
   };
   /* merkez hattı boyunca yukarı doğru normal (SVG'de y aşağı) */
   function normaller(pts) {

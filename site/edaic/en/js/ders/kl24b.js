@@ -78,7 +78,7 @@
         s += S.ok([ [K.X(0) - 6, K.yA], [S.w - 8, K.yA] ], { renk: 'ink', w: 1.8 });
         s += `<rect x="${S.f(K.X(0.17) - 9)}" y="${K.yA - 3}" width="18" height="6" style="fill:${S.renk('paper')}"/>` + kir(K.X(0.17));
         s += `<rect x="${S.f(K.X(0.79) - 9)}" y="${K.yA - 3}" width="18" height="6" style="fill:${S.renk('paper')}"/>` + kir(K.X(0.79));
-        const etik = S.dar ? ['−24 sa', '−1 sa', '0', null, '+24', '+48'] : ['−24 sa', '−1 sa', '0', null, '+24 sa', '+48 sa'];
+        const etik = S.dar ? ['−24 h', '−1 h', '0', null, '+24', '+48'] : ['−24 h', '−1 h', '0', null, '+24 h', '+48 h'];
         ux.forEach((u, k) => {
           if (!etik[k]) return;
           const son = false;
@@ -100,7 +100,7 @@
           const K = yer(S);
           return `<rect x="${S.f(K.X(ux[1]))}" y="${K.y1 - 10}" width="${S.f(K.X(ux[2]) - K.X(ux[1]))}" height="${S.f(K.yA - K.y1 + 10)}" style="fill:${S.renk('accent-soft')};opacity:.75"/>` +
             egriCiz(S, K, false, 1) + enjektor(S, K.xd, K.Yl(0.02) - 2, 'accent') +
-            S.t((K.X(ux[1]) + K.X(ux[2])) / 2, K.yA + 46, '≤ 1 sa', { a: 'middle', c: 'b', renk: 'accent' }) +
+            S.t((K.X(ux[1]) + K.X(ux[2])) / 2, K.yA + 46, '≤ 1 h', { a: 'middle', c: 'b', renk: 'accent' }) +
             S.t(K.xd - 14, K.Yl(0.02) - 44, S.dar ? 'IV' : 'IV dose', { a: 'end', c: 'b k', renk: 'accent' });
         } },
         { ad: Z[2].ad, metin: Z[2].metin + ' The curve is schematic; the timing of the repeat dose is determined by the half-life and blood loss. [[K7 s. 2103]]', ciz: S => {
@@ -117,7 +117,7 @@
             `<rect x="${S.f(K.xE)}" y="${K.y1}" width="${S.f(x4 - K.xE)}" height="${S.f(K.yA - K.y1)}" style="fill:${S.renk('ok-soft')};opacity:.85"/>` +
             `<rect x="${S.f(x4)}" y="${K.y1 + 40}" width="${S.f(x5 - x4)}" height="${S.f(K.yA - K.y1 - 40)}" style="fill:${S.renk('warn-soft')};opacity:.85"/>` +
             S.cizgi([ [x4, K.y1], [x4, K.yA] ], { renk: 'ok', w: 2.4 }) + S.cizgi([ [x5, K.y1 + 40], [x5, K.yA] ], { renk: 'warn', w: 2.4, kesik: true }) +
-            S.t((K.xE + x4) / 2, K.y1 + 30, S.dar ? ['Stop:', '≤ 24 sa'] : ['Stop prophylaxis', '≤ 24 sa'], { a: 'middle', c: 'b k', renk: 'ok', lh: 16 }) +
+            S.t((K.xE + x4) / 2, K.y1 + 30, S.dar ? ['Stop:', '≤ 24 h'] : ['Stop prophylaxis', '≤ 24 h'], { a: 'middle', c: 'b k', renk: 'ok', lh: 16 }) +
             S.t(x5 - 2, K.y1 + 28, S.dar ? 'Cardiothoracic ≤48' : 'Cardiothoracic ≤ 48 h', { a: 'end', c: 'b k', renk: 'warn' });
         } }
       ]
@@ -290,7 +290,7 @@
     function pompa(S, ox, oy, kg) {
       let s = `<rect x="${ox}" y="${oy + 40}" width="200" height="104" rx="10" style="fill:${S.renk('paper')};stroke:${S.renk('ink')};stroke-width:1.6"/>`;
       s += `<rect x="${ox + 14}" y="${oy + 56}" width="104" height="44" rx="4" style="fill:${S.renk('accent-soft')};stroke:${S.renk('accent')}"/>`;
-      s += S.t(ox + 66, oy + 84, `${sayi(1.5 * kg, 0)}–${sayi(3 * kg, 0)}`, { a: 'middle', c: 'b' }) + S.t(ox + 66, oy + 118, 'mg/sa', { a: 'middle', c: 'k m' });
+      s += S.t(ox + 66, oy + 84, `${sayi(1.5 * kg, 0)}–${sayi(3 * kg, 0)}`, { a: 'middle', c: 'b' }) + S.t(ox + 66, oy + 118, 'mg/h', { a: 'middle', c: 'k m' });
       [0, 1, 2].forEach(k => { s += `<circle cx="${ox + 146 + k * 0}" cy="${oy + 62 + k * 24}" r="8" style="fill:${S.renk('line')};stroke:${S.renk('muted')}"/>`; });
       s += `<rect x="${ox + 20}" y="${oy + 12}" width="128" height="24" rx="4" style="fill:${S.renk('clin-soft')};stroke:${S.renk('clin')};stroke-width:1.6"/>`;
       s += S.cizgi([ [ox + 148, oy + 24], [ox + 178, oy + 24] ], { renk: 'clin', w: 3 }) + S.cizgi([ [ox + 178, oy + 14], [ox + 178, oy + 34] ], { renk: 'clin', w: 3 });
@@ -302,7 +302,7 @@
       const ymax = Math.max(3 * kg, 180) * 1.25, X = u => ox + 52 + u * (w - 60), Y = v => oy + h - (v / ymax) * h;
       let s = `<path d="M${ox + 52} ${oy}V${oy + h}H${ox + w}" class="sk-eksen"/>`;
       s += S.t(ox + 52 + (w - 52) / 2, oy + h + 26, 'Time (during surgery)', { a: 'middle', c: 'k' });
-      s += S.t(ox + 12, oy + h / 2, 'mg/sa', { a: 'middle', c: 'k', r: -90 });
+      s += S.t(ox + 12, oy + h / 2, 'mg/h', { a: 'middle', c: 'k', r: -90 });
       [0, 100, 200, 300].filter(v => v < ymax).forEach(v => { s += S.t(ox + 44, Y(v) + 5, String(v), { a: 'end', c: 'k m' }) + `<line x1="${ox + 52}" x2="${ox + w}" y1="${S.f(Y(v))}" y2="${S.f(Y(v))}" class="sk-izgara"/>`; });
       s += `<rect x="${S.f(X(0.08))}" y="${S.f(Y(3 * kg))}" width="${S.f(X(0.98) - X(0.08))}" height="${S.f(Y(1.5 * kg) - Y(3 * kg))}" style="fill:${S.renk('clin-soft')};opacity:.85"/>`;
       s += S.cizgi([ [X(0.08), Y(2.25 * kg)], [X(0.98), Y(2.25 * kg)] ], { renk: 'clin', w: 2.6 });
@@ -310,7 +310,7 @@
       s += S.ok([ [X(0.04), oy + h], [X(0.04), oy + 6] ], { renk: 'accent', w: 3 });
       s += S.t(X(0.07), oy + 14, `Bolus ${sayi(1.5 * kg, 0)}–${sayi(2 * kg, 0)} mg or 100 mg`, { c: 'b k', renk: 'accent' });
       s += S.t(X(0.98), Y(3 * kg) - 8, `Infusion 1.5–3 mg/kg/h`, { a: 'end', c: 'b k', renk: 'clin' });
-      s += S.t(X(0.98), Y(120) + 18, '2–3 mg/dk = 120–180 mg/sa', { a: 'end', c: 'k m' });
+      s += S.t(X(0.98), Y(120) + 18, '2–3 mg/min = 120–180 mg/h', { a: 'end', c: 'k m' });
       return s;
     }
     function sinaps(S, cx, oy, sec, t) {
@@ -443,7 +443,7 @@
         s += `<rect x="${tx - 4}" y="${S.f(seviye)}" width="8" height="${S.f(ty2 - seviye)}" rx="4" style="fill:${S.renk(u > 0.5 ? 'basic' : 'crit')}"/>`;
         s += `<circle cx="${tx}" cy="${ty2 + 8}" r="16" style="fill:${S.renk(u > 0.5 ? 'basic' : 'crit')};stroke:${S.renk('ink')};stroke-width:1.6"/>`;
         s += S.cizgi([ [tx + 10, ty1 + 26], [tx + 20, ty1 + 26] ], { renk: 'ink', w: 1.4 }) + S.cizgi([ [tx + 10, ty1 + 116], [tx + 20, ty1 + 116] ], { renk: 'ink', w: 1.4 });
-        if (!dar) s += S.t(tx + 22, ty1 + 31, '0', { c: 'k m' }) + S.t(tx + 22, ty1 + 121, '−1,9', { c: 'k m' });
+        if (!dar) s += S.t(tx + 22, ty1 + 31, '0', { c: 'k m' }) + S.t(tx + 22, ty1 + 121, '−1.9', { c: 'k m' });
         // doku ve yara
         const dy0 = yc + 34, dy1 = S.h - 20, wx = x0 + (x1 - x0) * 0.78;
         s += `<rect x="${x0}" y="${dy0}" width="${x1 - x0}" height="${dy1 - dy0}" rx="8" style="fill:${S.renk('clin-soft')};opacity:.55"/>`;
@@ -492,8 +492,8 @@
     y: { min: 0, max: 8, ad: 'Crystalloid given (L)', adimlar: [0, 2, 4, 6, 8] },
     param: [{ id: 'kg', ad: 'Weight', min: 50, max: 120, adim: 5, deger: 70, birim: 'kg' },
       { id: 'sa', ad: 'Duration', min: 1, max: 8, adim: 0.5, deger: 4, birim: 'h' }],
-    egriler: [{ f: (x, p) => 5 * p.kg * x / 1000, renk: 'basic', ad: '≤5 mL/kg/sa', adYer: 0.92 },
-      { f: (x, p) => 8 * p.kg * x / 1000, renk: 'clin', ad: '8 mL/kg/sa', adYer: 0.7 }],
+    egriler: [{ f: (x, p) => 5 * p.kg * x / 1000, renk: 'basic', ad: '≤5 mL/kg/h', adYer: 0.92 },
+      { f: (x, p) => 8 * p.kg * x / 1000, renk: 'clin', ad: '8 mL/kg/h', adYer: 0.7 }],
     dikey: p => [{ x: p.sa }],
     noktalar: p => [{ x: p.sa, y: 5 * p.kg * p.sa / 1000, renk: 'basic' }, { x: p.sa, y: 8 * p.kg * p.sa / 1000, renk: 'clin' }],
     ek: (S, p, X, Y) => {

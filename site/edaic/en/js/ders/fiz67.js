@@ -274,7 +274,7 @@
       s += `<g class="f67-gl" data-f="0" data-b="1"><circle class="bow" cx="${gx}" cy="95" r="${n ? 25 : 31}"/><circle class="co" cx="${gx - 8}" cy="91" r="9"/><circle class="co" cx="${gx + 8}" cy="93" r="9"/><circle class="co" cx="${gx}" cy="104" r="9"/></g>`;
       s += `<circle class="f67-jga" cx="${(140 * sx).toFixed(1)}" cy="78" r="4.5"/>`;
       // sonuç kutusu (kan yolu 4)
-      s += `<g class="f67-sonuc" data-show="b3"><rect class="f67-box" x="6" y="${n ? 244 : 236}" width="${n ? 112 : 184}" height="${n ? 118 : 84}" rx="8"/>${txt(14, (n ? 244 : 236) + 17, 'mL/100 g/dk', 'm s')}`;
+      s += `<g class="f67-sonuc" data-show="b3"><rect class="f67-box" x="6" y="${n ? 244 : 236}" width="${n ? 112 : 184}" height="${n ? 118 : 84}" rx="8"/>${txt(14, (n ? 244 : 236) + 17, 'mL/100 g/min', 'm s')}`;
       [['Glomerulus', 500], ['Outer medulla', 100], ['Inner medulla', 20]].forEach((r, i) => { const y0 = (n ? 244 : 236) + 22 + i * (n ? 31 : 20), bw = (n ? 96 : 110) * r[1] / 500; s += n ? `${txt(14, y0 + 11, r[0] + ' ' + r[1], 's')}<rect class="f67-bar" x="14" y="${y0 + 15}" width="${Math.max(3, bw).toFixed(1)}" height="7" rx="3"/>` : `${txt(14, y0 + 11, r[0], 's')}<rect class="f67-bar" x="82" y="${y0 + 2}" width="${Math.max(3, bw).toFixed(1)}" height="10" rx="3"/>${txt(86 + Math.max(3, bw), y0 + 11, r[1], 's')}`; });
       s += '</g>';
       // etiketler
@@ -923,7 +923,7 @@
       s += '<g class="f67-parts"></g>';
       return s + '</svg>';
     };
-    const info = () => { const r = calc(); el.querySelector('[data-q=rpf]').textContent = Math.round(r.rpf) + ' mL/dk'; el.querySelector('[data-q=rbf]').textContent = Math.round(r.rbf) + ' mL/dk'; IN.forEach((x) => { el.querySelector(`[data-o=${x[0]}]`).textContent = fm(V[x[0]], x[0] === 'u' ? 0 : x[0] === 'h' ? 2 : 1); }); return r; };
+    const info = () => { const r = calc(); el.querySelector('[data-q=rpf]').textContent = Math.round(r.rpf) + ' mL/min'; el.querySelector('[data-q=rbf]').textContent = Math.round(r.rbf) + ' mL/min'; IN.forEach((x) => { el.querySelector(`[data-o=${x[0]}]`).textContent = fm(V[x[0]], x[0] === 'u' ? 0 : x[0] === 'h' ? 2 : 1); }); return r; };
     const stageUpd = () => { const g = stage.querySelector('[data-low-g]'); if (g) g.classList.toggle('on', low); el.querySelector('[data-low]').setAttribute('aria-pressed', String(low)); };
     const mkP = () => {
       const svg = stage.querySelector('svg'); const pg = svg.querySelector('.f67-parts'); parts = [];

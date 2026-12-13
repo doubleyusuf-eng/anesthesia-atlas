@@ -339,7 +339,7 @@
         ciz: (S) => {
           const cx = S.w / 2;
           let s = '';
-          s += S.kutu(cx - (S.dar ? 156 : 220), 28, S.dar ? 102 : 132, 46, { dolgu: 'paper', renk: 'muted', yazi: ['Stationary store', '≈%20'], yc: 'k m', lh: 15 });
+          s += S.kutu(cx - (S.dar ? 156 : 220), 28, S.dar ? 102 : 132, 46, { dolgu: 'paper', renk: 'muted', yazi: ['Stationary store', '≈20%'], yc: 'k m', lh: 15 });
           s += S.kutu(cx - (S.dar ? 46 : 72), 28, S.dar ? 202 : 292, 46, { dolgu: 'paper', renk: 'basic', yazi: ['Reserve pool ≈80%', '(replenishes the active zone)'], yc: 'b k', lh: 15 });
           s += S.rozet(cx, 122, 'Active zone 1% · 1 quantum ≈ 5000 ACh', { dolgu: 'warn-soft', renk: 'warn', w: S.dar ? 310 : 320 });
           s += S.t(cx, 206, 'Crests: >1,000,000 nicotinic AChRs', { a: 'middle', c: 'b k', renk: 'accent' });

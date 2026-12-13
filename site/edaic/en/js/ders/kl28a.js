@@ -176,7 +176,7 @@
           + S.t(cx, cy + 26, 'Respiratory drive', { a: 'middle', c: 'b' })
           + S.t(cx, cy + 46, k > 0.5 ? 'residual drug + sleep apnoea' : 'residual anaesthetic / analgesic', { a: 'middle', c: 'k m' })
           + S.t(30, 180, 'Arterial pH', { c: 'b' }) + P(S, 'M30 196H290', { c: 'line', w: 12 }) + P(S, 'M92 196H30', { c: 'crit', w: 12, op: 0.55 })
-          + P(S, 'M92 186V206', { c: 'crit', w: 2 }) + S.t(92, 224, '7,15', { a: 'middle', c: 'k b', renk: 'crit' })
+          + P(S, 'M92 186V206', { c: 'crit', w: 2 }) + S.t(92, 224, '7.15', { a: 'middle', c: 'k b', renk: 'crit' })
           + S.t(290, 224, 'acidosis ←', { a: 'end', c: 'k m' })
           + P(S, `M${ph} 184L${ph - 7} 174H${ph + 7}Z`, { d: acil ? 'crit' : 'ink', c: 'none' })
           + (acil ? S.rozet(155, 248, 'Ventilatory + circulatory support', { dolgu: 'crit-soft', renk: 'crit' }) : '');

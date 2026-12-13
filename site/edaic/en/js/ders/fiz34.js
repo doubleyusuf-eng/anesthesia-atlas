@@ -672,7 +672,7 @@
       g += T(c0, ay - 16, 'artery', 'f34-ts') + T(v1, ay - 16, 'vein', 'f34-ts', 'end');
       const html = `<svg class="f34-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Two-organ circuit: organ A's share of flow ${Math.round(pay * 100)}%, SVR ${svrS(svr)}"><defs>${okMarker('f34-ag-ok', 'f34-uc-basic', 5)}</defs>${g}</svg>`;
       kut.innerHTML = html;
-      el.querySelector('[data-o="ton"]').textContent = `r = ${vir(rA, 2).replace(/^(\d)$/, '$1,0')} (relative)`;
+      el.querySelector('[data-o="ton"]').textContent = `r = ${vir(rA, 2).replace(/^(\d)$/, '$1.0')} (relative)`;
       L.QA = QA; L.QB = QB;
     };
     const svrS = (v) => { const s = v.toFixed(2); return s; };
@@ -865,7 +865,7 @@
       if (!oyn) { cr.setAttribute('width', L.x1 - L.x0); ln.style.display = 'none'; return; }
       const x = L.X(sw); cr.setAttribute('width', r1(Math.max(0, x - L.x0))); ln.style.display = ''; ln.setAttribute('x1', r1(x)); ln.setAttribute('x2', r1(x));
     };
-    const capG = () => (HR <= 75 ? '<b>Heart rate 60/min.</b> At rest diastole lasts about twice as long as systole; MAP from DBP + 1/3 PP and MAP from the area under the curve roughly coincide. Increase the heart rate. [[K1 s. 152]]'.replace('60/dk', HR + '/dk')
+    const capG = () => (HR <= 75 ? '<b>Heart rate 60/min.</b> At rest diastole lasts about twice as long as systole; MAP from DBP + 1/3 PP and MAP from the area under the curve roughly coincide. Increase the heart rate. [[K1 s. 152]]'.replace('60/min', HR + '/dk')
       : HR <= 110 ? `<b>Heart rate ${HR}/min.</b> Diastole shortens and systole takes a larger share of the cycle: MAP calculated from the area under the curve begins to exceed the formula estimate. [[K1 s. 152]]`
         : '<b>Tachycardia.</b> The assumption that systole occupies one third of the cycle no longer holds; DBP + 1/3 PP underestimates the true MAP. The invasive calculation, which divides the area under the curve by the cycle time, is correct at any heart rate; the DBP calculated by an oscillometric device may also be wrong in tachycardia. [[K1 s. 152–153]]');
     el.addEventListener('input', (e) => { if (e.target.dataset.k === 'hr') { HR = +e.target.value; ciz(); capYaz(el, capG()); } });

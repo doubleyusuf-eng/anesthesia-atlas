@@ -109,7 +109,7 @@ SAYFALAR['dersler/farmakoloji/12b'] = {
 </ul>
 <div class="tbl-wrap"><table class="tbl a12b-gen"><caption>Frequency by genotype, prolongation of block (+ signs) and dibucaine number. [[K3 s. 191]]</caption>
 <thead><tr><th>Genotype</th><th>Frequency</th><th>Block</th><th>Dibucaine number</th></tr></thead><tbody>
-${[['Eu:Eu','%96','Normal','80'],['Eu:Ea','1:25','+','60'],['Eu:Es','1:90','+','80'],['Eu:Ef','1:200','+','75'],['Ea:Ea','1:2800','++++','20'],['Ea:Ef','1:20000','++','50'],['Es:Ea','1:29000','++++','20'],['Es:Es','1:100000','++++','−'],['Ef:Es','1:150000','++','60'],['Ef:Ef','1:154000','++','70']].map(([g,f,b,d])=>`<tr><th scope="row">${g}</th><td>${f}</td><td>${b}</td><td>${d}</td></tr>`).join('')}
+${[['Eu:Eu','96%','Normal','80'],['Eu:Ea','1:25','+','60'],['Eu:Es','1:90','+','80'],['Eu:Ef','1:200','+','75'],['Ea:Ea','1:2800','++++','20'],['Ea:Ef','1:20000','++','50'],['Es:Ea','1:29000','++++','20'],['Es:Es','1:100000','++++','−'],['Ef:Es','1:150000','++','60'],['Ef:Ef','1:154000','++','70']].map(([g,f,b,d])=>`<tr><th scope="row">${g}</th><td>${f}</td><td>${b}</td><td>${d}</td></tr>`).join('')}
 </tbody></table></div>
 <h3>Acquired factors that can reduce activity</h3><ul class="ozet">
 <li>Pregnancy, liver disease, renal or cardiac failure, thyrotoxicosis and cancer. [[K3 s. 191]]</li>

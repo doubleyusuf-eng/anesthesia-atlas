@@ -515,7 +515,7 @@
       { f: () => 0.02, renk: 'accent', ad: 'Ionised Ca', kesik: true, adYer: 0.8 }
     ],
     ek: (S, p, X, Y) => S.cizgi([ [X(p.azalma), Y(0)], [X(p.azalma), Y(0.8 * p.azalma)], [X(0), Y(0.8 * p.azalma)] ], { renk: 'clin', kesik: true, w: 1.4 })
-      + S.t(X(1) + 6, Y(0.8) - 8, '1 g/dL → 0,8 mg/dL', { c: 'k b', renk: 'clin' }),
+      + S.t(X(1) + 6, Y(0.8) - 8, '1 g/dL → 0.8 mg/dL', { c: 'k b', renk: 'clin' }),
     noktalar: (p) => [{ x: p.azalma, y: 0.8 * p.azalma, renk: 'clin' }, { x: p.azalma, y: 0.02, renk: 'accent' }],
     okuma: (p) => `If albumin decreases by ${p.azalma.toLocaleString('en-GB')} g/dL, the calculated fall in total calcium is <b>${(0.8 * p.azalma).toLocaleString('en-GB', { maximumFractionDigits: 2 })} mg/dL</b>, and the effective ionised calcium does not change. [[K7 s. 1425]]`
   });

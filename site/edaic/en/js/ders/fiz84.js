@@ -69,8 +69,8 @@
       if (p.m === 'o2') {
         const barW = S.dar ? 130 : 210, xBar = S.dar ? 170 : 270;
         const rows = [
-          ['Neonatal O₂ consumption', '6 mL/kg/dk', 1.0, 'crit'],
-          ['Adult O₂ consumption', '3 mL/kg/dk', 0.5, 'basic'],
+          ['Neonatal O₂ consumption', '6 mL/kg/min', 1.0, 'crit'],
+          ['Adult O₂ consumption', '3 mL/kg/min', 0.5, 'basic'],
           ['Tidal volume (both)', '6–8 mL/kg', 0.65, 'ok'],
         ];
         rows.forEach(([ad, val, fr, col], i) => {
@@ -188,10 +188,10 @@
       if (p.m === 'sivi') {
         const barW = S.dar ? 130 : 210, xBar = S.dar ? 170 : 265;
         const rows = [
-          ['Preterm TBW', '%85', 0.85, 'accent'],
-          ['Term neonate TBW', '%75', 0.75, 'basic'],
-          ['Adult TBW', '%60', 0.60, 'muted'],
-          ['Neonate / Adult ECF', '%40 / %20', 0.40, 'warn'],
+          ['Preterm TBW', '85%', 0.85, 'accent'],
+          ['Term neonate TBW', '75%', 0.75, 'basic'],
+          ['Adult TBW', '60%', 0.60, 'muted'],
+          ['Neonate / Adult ECF', '40% / 20%', 0.40, 'warn'],
         ];
         rows.forEach(([ad, val, fr, col], i) => {
           const y = 24 + i * 50;

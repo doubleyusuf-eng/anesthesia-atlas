@@ -481,7 +481,7 @@
           ${dar ? '' : `<text class="fek37-tm fek37-tc" data-hl="azami" x="${G.X1}" y="${sy(25) + 16}" text-anchor="end">Maximal sympathetic tone · plateau 20–30 L/min</text>
           <text class="fek37-tm fek37-tc" data-hl="normal" x="${G.X1}" y="${sy(13) - 7}" text-anchor="end">Normal</text>
           <text class="fek37-tm fek37-tc" data-hl="sifir" x="${G.X1}" y="${sy(8) - 7}" text-anchor="end">Zero sympathetic tone</text>`}
-          <circle class="fek37-nok-k" cx="${sx(0)}" cy="${sy(5)}" r="3.5"/><text class="fek37-tm" x="${sx(0) - 7}" y="${sy(5) - 6}" text-anchor="end">5 L/dk</text>
+          <circle class="fek37-nok-k" cx="${sx(0)}" cy="${sy(5)}" r="3.5"/><text class="fek37-tm" x="${sx(0) - 7}" y="${sy(5) - 6}" text-anchor="end">5 L/min</text>
           <path class="fek37-kil" data-r="kil"/><circle class="fek37-nok" data-r="nk" r="6"/>`;
       } else {
         // sağ kalp baypas düzeneği
@@ -596,7 +596,7 @@
   /* ================= 4 · Guyton diyagramı: denge noktası ================= */
   VIZ.fek37_denge = (el) => {
     const RV = { '0.5': 0.7, '1': 1.4, '1.2': 1.7, '2': 2.8 };
-    const RAD = { '0.5': '½R', '1': 'R', '1.2': '1,2R', '2': '2R' };
+    const RAD = { '0.5': '½R', '1': 'R', '1.2': '1.2R', '2': '2R' };
     const HAZ = {
       normal: { ad: 'Normal', k: 'normal', dv: 0, ton: 'normal', r: '1', cap: 'The normal curves intersect at RAP 0 mmHg and 5 L/min. Venous return and cardiac output cannot differ for longer than a few beats. [[K2 s. 159–160]]' },
       hiper: { ad: 'Hypervolaemia', k: 'normal', dv: 15, ton: 'normal', r: '1', cap: 'When blood volume increases by 15%, MSFP rises from 7 to 14 mmHg; the VR curve shifts to the right in parallel, and equilibrium is at a higher RAP and a higher output. [[K2 s. 159]]' },
@@ -624,7 +624,7 @@
           <details class="fek37-ayr"${dar ? '' : ' open'}><summary>Detailed settings</summary><div class="fek37-ayr-i">
             <label class="fek37-rng"><span>Blood volume <b data-o="dv"></b></span><input type="range" min="-15" max="15" step="1" value="${S.dv}" data-r="dv" aria-label="Change in blood volume"></label>
             ${grp('Venomotor tone', seg('Venomotor tone', 'ton', [['dil', 'Venodilatation'], ['normal', 'Normal'], ['azami', 'Maximal']], S.ton))}
-            ${grp('Resistance to venous return', seg('Resistance to venous return', 'rr', [['0.5', '½R'], ['1', 'R'], ['1.2', '1,2R'], ['2', '2R']], S.r))}
+            ${grp('Resistance to venous return', seg('Resistance to venous return', 'rr', [['0.5', '½R'], ['1', 'R'], ['1.2', '1.2R'], ['2', '2R']], S.r))}
             ${grp('Cardiac function', seg('Cardiac function', 'k', [['sifir', 'No sympathetic tone'], ['normal', 'Normal'], ['azami', 'Maximal sympathetic stimulation']], S.k))}
             <button type="button" class="btn ghost fek37-yalniz" data-a="yalniz">Strengthen the heart only</button>
           </div></details>

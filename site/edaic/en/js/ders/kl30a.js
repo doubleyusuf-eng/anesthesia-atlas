@@ -305,7 +305,7 @@
         s += E(S, X(0) + 4, Y[2] - 8 + (d ? 28 : 26), '96', { c: 'k', renk: 'clin' });
         if (dus) s += E(S, clamp(X(dip), 40, S.w - 26), Y[2] - (28 * (spo(dip) - 92)) / 6 + 18, String(96 - dus), { a: 'middle', c: 'k b', renk: 'clin' });
         if (k.uy) s += E(S, X(son) + 4, Y[3] + 33, 'Arousal', { c: 'k b', renk: 'warn' });
-        s += S.ok([[X(T0), 10], [X(son), 10]], { renk: 'ink', w: 1.6, cift: true }) + E(S, X(son) + 8, 15, sure + ' sn', { c: 'k b' });
+        s += S.ok([[X(T0), 10], [X(son), 10]], { renk: 'ink', w: 1.6, cift: true }) + E(S, X(son) + 8, 15, sure + ' s', { c: 'k b' });
         const by = S.h - 17, roz = (x, ad, on, w) => S.rozet(x, by, `${on ? '✓' : '–'} ${ad}`, { w, renk: on ? 'crit' : 'muted', dolgu: on ? 'crit-soft' : 'paper' });
         if (p.o === 'a') s += roz(S.w / 2, k.ap ? 'Obstructive apnoea' : 'No apnoea (&lt;10 s)', k.ap, 190);
         else if (p.o === 'h') s += roz(S.w / 2 - 92, 'CMS hypopnoea', k.cms, 160) + roz(S.w / 2 + 92, 'AASM hypopnoea', k.aasm, 166);
@@ -677,7 +677,7 @@
           /* besin: balonun çevresinden ağır geçer; tıkanınca durur */
           const tt = tik ? 8.4 : t; for (let i = 0; i < 5; i++) { const u = (tt * 0.06 + i / 5) % 1, q = yerinde(bes, Lb, u * Lb[Lb.length - 1]), i2 = Math.max(0, Math.round(u * bes.length) - 2), z = i2 < 61 ? ara(i2, 0.12) : q; ic += tane(u < 0.18 ? q[0] : z[0], u < 0.18 ? q[1] : z[1], 4, 'warn'); }
           if (A.ko) { koy(d ? 236 : 130, 20, t < 5 ? 'Saline-filled balloon' : t < 6.4 ? 'Rupture' : t < 8.4 ? 'Migration' : 'Obstruction', { renk: t < 5 ? 'basic' : 'crit', a: d ? 'start' : 'start' }); } else { koy(d ? 236 : 130, 20, 'Saline-filled balloon', { renk: 'basic' }); }
-          koy(d ? 330 : 330, 60, '≤6 ay', {}); koy(150, 150, 'Pylorus', { a: 'end' }); koy(322, 300, ['Small', 'bowel'], { lh: 16 });
+          koy(d ? 330 : 330, 60, '≤6 months', {}); koy(150, 150, 'Pylorus', { a: 'end' }); koy(322, 300, ['Small', 'bowel'], { lh: 16 });
         } else if (p.c === 'g') {
           const tp = yumusa([[282, 150], [312, 152], [356, 152], [388, 154], [396, 176], [392, 222]]);
           ic += boru(tp, 11, { dolgu: 'paper', duvar: 'basic' }) + el_(284, 150, 7, 14, { dolgu: 'basic', renk: 'ink', w: 1.4 }) + dik(377, 136, 7, 32, { r: 3, dolgu: 'basic', renk: 'ink', w: 1.4 });

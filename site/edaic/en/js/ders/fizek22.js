@@ -134,10 +134,10 @@
         o.push(T(G.x1 - 2, YL(6.7) + 14, 'break point 6.7 kPa', 'fek22-s fek22-warn fek22-h', END));
         o.push(T(G.x1 - 2, G.yL0 - 27, 'PO₂ < 8 kPa', 'fek22-s fek22-crit fek22-h', END));
       } else {
-        o.push(T(G.x1 - 2, YL(6.7) + 14, 'break point', 'fek22-s fek22-warn fek22-h', END), T(G.x1 - 2, YL(6.7) + 27, '≈ 6,7 kPa (50 mmHg)', 'fek22-s fek22-warn fek22-h', END));
+        o.push(T(G.x1 - 2, YL(6.7) + 14, 'break point', 'fek22-s fek22-warn fek22-h', END), T(G.x1 - 2, YL(6.7) + 27, '≈ 6.7 kPa (50 mmHg)', 'fek22-s fek22-warn fek22-h', END));
         o.push(T(G.x1 - 2, G.yL0 - 8, 'PO₂ below 8 kPa (hypoxaemia)', 'fek22-s fek22-crit fek22-h', END));
         const bt = s === 1 ? 5 : 2.95, bx = s === 1 ? X(5) - 2 : X(2.95);
-        o.push(T(bx, YL(5.3 + 0.8 * bt) - 21, 'PACO₂', 'fek22-acc fek22-b fek22-h', END), T(bx, YL(5.3 + 0.8 * bt) - 8, '0,4–0,8 kPa/dk', 'fek22-s fek22-acc fek22-h', END));
+        o.push(T(bx, YL(5.3 + 0.8 * bt) - 21, 'PACO₂', 'fek22-acc fek22-b fek22-h', END), T(bx, YL(5.3 + 0.8 * bt) - 8, '0.4–0.8 kPa/min', 'fek22-s fek22-acc fek22-h', END));
       }
       if (s === 1) o.push(T(G.x0 + 4, YL(5.3) + 14, dar ? 'mixed venous PO₂ 5.3' : 'mixed venous PO₂ 5.3 kPa', 'fek22-s fek22-h'));
       // PO₂ eğrisi: geçmiş düz, gelecek soluk
@@ -189,7 +189,7 @@
         });
         if (s === 2) {
           const y0 = Yc(n0), y1 = Yc(n1);
-          o.push(Ln(530, y0, cx1, y0, 'fek22-ap-n0'), T(562, y0 - 5, 't = 0: 76,1 kPa', 'fek22-s', END));
+          o.push(Ln(530, y0, cx1, y0, 'fek22-ap-n0'), T(562, y0 - 5, 't = 0: 76.1 kPa', 'fek22-s', END));
           if (dN > 0.15) o.push(ciftOk(568, y0, 568, y1, 'fek22-ap-ok', 'fek22-ap-okb', 5));
           if (dN > 0.05) o.push(T(562, Math.max(y1, y0 + 6) + 13, `+${fmt(dN)} kPa nitrogen`, 'fek22-s fek22-warn', END));
         }
@@ -211,14 +211,14 @@
           const x0 = Xb(n0), x1 = Xb(n1);
           o.push(Ln(x0, 336, x0, by1, 'fek22-ap-n0'));
           if (dN > 0.15) o.push(ciftOk(x0, 345, x1, 345, 'fek22-ap-ok', 'fek22-ap-okb', 5));
-          o.push(T(x0 + 6, 340, dN > 0.05 ? `t = 0: N₂ 76.1 · +${fmt(dN)} kPa nitrogen` : 't = 0: N₂ 76,1 kPa', 'fek22-s fek22-warn'));
+          o.push(T(x0 + 6, 340, dN > 0.05 ? `t = 0: N₂ 76.1 · +${fmt(dN)} kPa nitrogen` : 't = 0: N₂ 76.1 kPa', 'fek22-s fek22-warn'));
         }
       }
       kap.innerHTML = `<svg class="fek22-svg fek22-ap-svg${dar ? ' dar' : ''}" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="Graph of alveolar PO₂ and PCO₂ against time during breath-holding, with a column showing the partial pressures of alveolar gas">${o.join('')}</svg>`;
       // okuma kutucukları
-      out.textContent = fmt(t) + ' dk';
+      out.textContent = fmt(t) + ' min';
       rng.setAttribute('aria-valuetext', fmt(t) + ' minutes');
-      dd('t').textContent = fmt(t) + ' dk';
+      dd('t').textContent = fmt(t) + ' min';
       dd('o').textContent = fmt(v.o) + ' kPa';
       dd('c').textContent = fmt(v.c) + ' kPa'; dd('c').className = v.c >= 6.7 - 1e-9 ? 'fek22-warn' : '';
       const sat = Math.round(v.sat);
@@ -380,7 +380,7 @@
         <hr>
         <div><dt>after breathing air</dt><dd>${fmt(SEN.A.br, 2)} min${st.k === 'A' ? '' : ` · ×${fmt(kat)} in this condition`}</dd></div>
       </dl>`;
-      out.textContent = fmt(t, 2) + ' dk';
+      out.textContent = fmt(t, 2) + ' min';
       rng.setAttribute('aria-valuetext', fmt(t, 2) + ' minutes');
       // açıklama
       const ti = fmt(br, 2), pc = fmt(b.c), po = fmt(b.p), sat = Math.round(b.sat);
@@ -504,7 +504,7 @@
       const lx = G.x0 + 8, ly = G.y1 + 16, dy = dar ? 16 : 14;
       o.push(Ln(lx, ly - 4, lx + 20, ly - 4, 'fek22-eg-legv'), T(lx + 26, ly, dar ? 'V̇E (left)' : 'V̇E · left axis', 'fek22-s fek22-acc fek22-h'));
       o.push(Ln(lx, ly + dy - 4, lx + 20, ly + dy - 4, 'fek22-eg-lego'), T(lx + 26, ly + dy, dar ? 'V̇O₂ (right)' : 'V̇O₂ · right axis', 'fek22-s fek22-crit fek22-h'));
-      o.push(T(lx + 26, ly + 2 * dy, dar ? '250 mL/dk →' : 'rest 250 mL/min', 'fek22-s fek22-crit fek22-h'));
+      o.push(T(lx + 26, ly + 2 * dy, dar ? '250 mL/min →' : 'rest 250 mL/min', 'fek22-s fek22-crit fek22-h'));
       o.push(T(lx + 26, ly + 3 * dy, dar ? '3–4 L/min (K2)' : 'athletes 3–4 L/min (K2)', 'fek22-s fek22-crit fek22-h'));
       // çapalar
       o.push(Ci(X(100), YV(120), 5, 'fek22-bos', 'style="stroke:var(--accent)"'), T(X(100) - 9, YV(127) + 2, dar ? 'K2 · 120' : 'K2: 120 L/min', 'fek22-s fek22-acc fek22-h', END));
@@ -685,7 +685,7 @@
           o.push(tri(X(Ta), 'fek22-yn-t' + cA));
           o.push(Ln(X(Tn), G.y0 + 8, X(Tn), G.apY - 10, 'fek22-kil'), Ln(X(Ta), G.y0 + 8, X(Ta), G.apY - 10, 'fek22-kil'));
           o.push(ciftOk(X(Tn), G.apY - 4, X(Ta), G.apY - 4, 'fek22-yn-ok', 'fek22-yn-okb', 5));
-          o.push(T(X(Tn) - 6, G.apY, '4,0 kPa', 'fek22-s fek22-ink', END));
+          o.push(T(X(Tn) - 6, G.apY, '4.0 kPa', 'fek22-s fek22-ink', END));
           o.push(T(X(Ta) + 6, G.apY, dar ? `${fmt(Ta)} kPa · +${fmt(p.s)}` : `${fmt(Ta)} kPa · apnoeic threshold +${fmt(p.s)} kPa`, 'fek22-s fek22-warn'));
         } else o.push(T(X(Tn) - 6, G.apY, 'apnoeic threshold ≈ 4.0 kPa', 'fek22-s fek22-ink'));
       }
@@ -731,7 +731,7 @@
       const satir = (dt, ddv, cls) => `<div><dt>${dt}</dt><dd${cls ? ` class="${cls}"` : ''}>${ddv}</dd></div>`;
       let pn = `<h4>Reading</h4><dl>${satir(co2 ? 'PaCO₂' : 'PaO₂', fmt(P) + ' kPa')}${satir('V̇<sub>E</sub> · normal', fmt(vN) + ' L/min')}${satir('V̇<sub>E</sub> · with agent', var_ ? fmt(vA) + ' L/min' : '—', var_ ? (cA === 'v' ? '' : 'fek22-acc') : '')}<hr>`;
       if (co2) {
-        pn += satir('slope (L·min⁻¹·kPa⁻¹)', var_ ? `4,5 → ${fmt(p.k)}` : '4,5') + satir('apnoeic threshold', var_ ? `4,0 → ${fmt(3.97 + p.s)} kPa` : '4,0 kPa', var_ && p.s > 0.05 ? 'fek22-warn' : '');
+        pn += satir('slope (L·min⁻¹·kPa⁻¹)', var_ ? `4.5 → ${fmt(p.k)}` : '4.5') + satir('apnoeic threshold', var_ ? `4.0 → ${fmt(3.97 + p.s)} kPa` : '4.0 kPa', var_ && p.s > 0.05 ? 'fek22-warn' : '');
         pn += satir(`at the same PaCO₂`, var_ ? `${fark >= 0 ? '−' : '+'}${fmt(Math.abs(fark))} L/min` : '—');
         if (dar) pn += satir('above 10 kPa', 'animal studies');
       } else {

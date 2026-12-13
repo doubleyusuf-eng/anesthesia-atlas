@@ -145,8 +145,8 @@
     s += `<rect x="78" y="${S.f(kup)}" width="46" height="${S.f(232 - kup)}" rx="5" style="fill:${S.renk('accent')};opacity:.85"/>`
       + S.t(101, kup - 7, Math.round(p.baz * p.oran) + ' µmol/L', { ...mid, c: 'b k' });
     const r3 = 353.6 / p.baz, r1 = 1 + 26.5 / p.baz;
-    if (r3 <= 4) s += P(S, `M56 ${S.f(Y(r3))}L256 ${S.f(Y(r3))}`, 'none', 'crit', 2, ';stroke-dasharray:6 4') + S.t(132, Y(r3) - 5, '≥353,6', { c: 'b k', renk: 'crit' });
-    if (r1 <= 4) s += P(S, `M56 ${S.f(Y(r1))}L256 ${S.f(Y(r1))}`, 'none', 'warn', 2, ';stroke-dasharray:6 4') + S.t(132, Y(r1) + 15, '+26,5 (48 sa)', { c: 'b k' });
+    if (r3 <= 4) s += P(S, `M56 ${S.f(Y(r3))}L256 ${S.f(Y(r3))}`, 'none', 'crit', 2, ';stroke-dasharray:6 4') + S.t(132, Y(r3) - 5, '≥353.6', { c: 'b k', renk: 'crit' });
+    if (r1 <= 4) s += P(S, `M56 ${S.f(Y(r1))}L256 ${S.f(Y(r1))}`, 'none', 'warn', 2, ';stroke-dasharray:6 4') + S.t(132, Y(r1) + 15, '+26.5 (48 h)', { c: 'b k' });
     if (p.rrt === 'var') s += S.rozet(156, 256, 'RRT → Stage III', { dolgu: 'crit-soft', renk: 'crit' });
     return s;
   }
@@ -163,7 +163,7 @@
     [0, 6, 12, 24, 36].forEach((h) => { s += S.t(X(h), 252, String(h), { ...mid, c: 'k m' }); });
     [0, 0.3, 0.5, 1].forEach((v) => { s += S.t(46, Y(v) + 5, sayi(v), { a: 'end', c: 'k m' }); });
     s += P(S, `M${X(0)} ${Y(1.05)}L${X(0)} ${Y(0)}L${X(36)} ${Y(0)}`, 'none', 'ink', 1.5);
-    s += S.t(X(36), 270, 'hour', { a: 'end', c: 'k m' }) + S.t(X(0) + 6, Y(1) - 4, 'mL/kg/sa', { c: 'k m' });
+    s += S.t(X(36), 270, 'hour', { a: 'end', c: 'k m' }) + S.t(X(0) + 6, Y(1) - 4, 'mL/kg/h', { c: 'k m' });
     if (p.sure > 0) {
       const y = Y(p.uo);
       s += `<rect x="${X(0)}" y="${S.f(y)}" width="${S.f(X(p.sure) - X(0))}" height="${S.f(Y(0) - y)}" style="fill:${S.renk('basic')};opacity:.22"/>`
@@ -393,7 +393,7 @@
       const st = { renk: 'muted', w: 1.5, kesik: true };
       return S.cizgi([[X(1), Y(100)], [X(2), Y(100)]], st) + S.ok([[X(2), Y(100)], [X(2), Y(52)]], { renk: 'accent', w: 2 })
         + S.cizgi([[X(2), Y(50)], [X(4), Y(50)]], st) + S.ok([[X(4), Y(50)], [X(4), Y(27)]], { renk: 'accent', w: 2 })
-        + S.t(X(2) + 8, Y(76), '×2 → %50', { c: 'b k', renk: 'accent' }) + S.t(X(4) - 8, Y(38), '×4 → %25', { a: 'end', c: 'b k', renk: 'accent' });
+        + S.t(X(2) + 8, Y(76), '×2 → 50%', { c: 'b k', renk: 'accent' }) + S.t(X(4) - 8, Y(38), '×4 → 25%', { a: 'end', c: 'b k', renk: 'accent' });
     },
     noktalar: (p) => [{ x: 1, y: 100 }, { x: 2, y: 50 }, { x: 4, y: 25 }].map((q) => ({ ...q, renk: 'muted' })).concat([{ x: p.kat, y: 100 / p.kat, renk: 'clin' }]),
     dikey: (p) => [{ x: p.kat }], yatay: (p) => [{ y: 100 / p.kat }],

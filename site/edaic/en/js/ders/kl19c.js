@@ -48,13 +48,13 @@
 
         if (dar) {
           return [
-            S.kutu(14, 14, 332, 84, { dolgu: 'basic-soft', renk: 'basic', yazi: ['4-2-1 Maintenance and Fasting Deficit', 'Maintenance: ' + idame + ' mL/h · Total deficit: ' + acik + ' mL', '1. sa: ' + s1 + ' mL/sa · 2–3. sa: ' + s2 + ' mL/sa'] }),
+            S.kutu(14, 14, 332, 84, { dolgu: 'basic-soft', renk: 'basic', yazi: ['4-2-1 Maintenance and Fasting Deficit', 'Maintenance: ' + idame + ' mL/h · Total deficit: ' + acik + ' mL', '1. sa: ' + s1 + ' mL/h · 2–3. sa: ' + s2 + ' mL/h'] }),
             S.kutu(14, 112, 332, 82, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Fluid Choice and Dextrose Warning', siviOneri, 'No dextrose bolus! Hyperglycaemia↑'] }),
             S.kutu(14, 208, 332, 80, { dolgu: 'crit-soft', renk: 'crit', yazi: ['EBV (~' + ebv + ' mL) & Massive Loss', 'Target Hct: ' + hctHedef, 'FFP/Plt: ' + tdpDoz + ' · Plt/Cryo: ' + plkUnite] })
           ].join('');
         }
         return [
-          S.kutu(18, 22, 292, 102, { dolgu: 'basic-soft', renk: 'basic', yazi: ['4:2:1 Maintenance & 50–25–25% Deficit', 'Hourly maintenance: ' + idame + ' mL/sa', acik + ' mL deficit → 1st h: ' + s1 + ' | 2–3. sa: ' + s2 + ' mL/sa', 'Hypotension without tachycardia in dehydration!'] }),
+          S.kutu(18, 22, 292, 102, { dolgu: 'basic-soft', renk: 'basic', yazi: ['4:2:1 Maintenance & 50–25–25% Deficit', 'Hourly maintenance: ' + idame + ' mL/h', acik + ' mL deficit → 1st h: ' + s1 + ' | 2–3. sa: ' + s2 + ' mL/h', 'Hypotension without tachycardia in dehydration!'] }),
           S.kutu(330, 22, 292, 102, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Blood Volume & Transfusion (' + kg + ' kg)', 'EBV (' + ebvAd + ' mL/kg): ~' + ebv + ' mL', 'Target Hct: ' + hctHedef, 'FFP/Plt: ' + tdpDoz + ' · Plt/Cryo: ' + plkUnite] }),
           S.kutu(60, 146, 520, 78, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Fluid Type and Third-Space Losses (Atraumatic 0–2 vs Traumatic 6–10 mL/kg/h LR)', siviOneri + ' · Overload: eyelid folds disappear, Na↓'] })
         ].join('');

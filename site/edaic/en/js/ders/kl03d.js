@@ -270,7 +270,7 @@
       const bant = des ? [[0, 2, 'crit', 'III'], [2, 3, 'warn', 'IIb'], [3, 4, 'ok', 'I']] : [[0, 1, 'crit', 'III'], [1, 4, 'ok', 'I']];
       let s = '';
       bant.forEach(([a, b, c, ad]) => { s += `<rect x="${S.f(kon(a))}" y="${by}" width="${S.f(kon(b) - kon(a))}" height="${bh}" style="fill:${S.renk(c + '-soft')};stroke:${S.renk(c)};stroke-width:1.4"/>` + S.t((kon(a) + kon(b)) / 2, by + 17, ad, { a: 'middle', c: 'b k', renk: c }); });
-      ['0', '30 days', '3 ay', '6 ay', '12 ay'].forEach((z, i) => { s += S.cizgi([ [kon(i), by + bh], [kon(i), by + bh + 6]], { renk: 'muted', w: 1.4 }) + S.t(kon(i), by + bh + 22, z, { a: 'middle', c: 'k' }); });
+      ['0', '30 days', '3 months', '6 months', '12 months'].forEach((z, i) => { s += S.cizgi([ [kon(i), by + bh], [kon(i), by + bh + 6]], { renk: 'muted', w: 1.4 }) + S.t(kon(i), by + bh + 22, z, { a: 'middle', c: 'k' }); });
       const mx = kon(stentKonum(p.ay));
       s += S.cizgi([ [mx, by - 6], [mx, by + bh + 6]], { renk: 'ink', w: 3 }) + S.t(mx, by - 12, S.f(p.ay) + ' ay', { a: 'middle', c: 'b k' });
       /* algoritma */
@@ -281,12 +281,12 @@
         const Y1 = dar ? 178 : 248, Y2 = Y1 + 76, Y3 = Y2 + 70, isD = tip === 'des';
         const r = isD ? (p.ay >= 6 ? 'L1' : p.ay >= 3 ? 'L2' : 'L3') : (p.ay >= 1 ? 'L1' : 'L3');
         const a = (k) => on && r === k;
-        let z = karar(S, dx, Y1, hw, hh, isD ? '≥ 6 ay?' : '≥ 30 days?', on);
+        let z = karar(S, dx, Y1, hw, hh, isD ? '≥ 6 months?' : '≥ 30 days?', on);
         z += kenar(S, [ [dx + hw, Y1], [lc - lw / 2, Y1]], a('L1'), 'ok', 'Yes', ex, Y1 - 8, 'middle');
         z += son(S, lc, Y1, lw, 44, ['Proceed with surgery', 'Class I'], 'ok', a('L1'));
         if (isD) {
           z += kenar(S, [ [dx, Y1 + hh], [dx, Y2 - hh]], on && p.ay < 6, 'accent', 'No', dx + 8, (Y1 + Y2) / 2 + 4);
-          z += karar(S, dx, Y2, hw, hh, '≥ 3 ay?', on && p.ay < 6);
+          z += karar(S, dx, Y2, hw, hh, '≥ 3 months?', on && p.ay < 6);
           z += kenar(S, [ [dx + hw, Y2], [lc - lw / 2, Y2]], a('L2'), 'warn', 'Yes', ex, Y2 - 8, 'middle');
           z += son(S, lc, Y2, lw, 44, ['May be considered', 'Class IIb'], 'warn', a('L2'));
           z += kenar(S, [ [dx, Y2 + hh], [dx, Y3 - 22]], a('L3'), 'crit', 'No', dx + 8, (Y2 + Y3) / 2 + 2);

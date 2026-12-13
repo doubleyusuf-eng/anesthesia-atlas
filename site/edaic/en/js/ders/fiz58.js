@@ -160,8 +160,8 @@
   };
   const DG = {
     P: ['Atrial depolarisation', '&lt; 100 ms (&lt; 2.5 sq); smaller than the QRS'],
-    PR: ['AV nodal delay (start of P to start of Q)', '0,12–0,2 s (3–5 kk)'],
-    QRS: ['Ventricular depolarisation and its spread', '&lt; 0,12 s (3 kk)'],
+    PR: ['AV nodal delay (start of P to start of Q)', '0.12–0.2 s (3–5 kk)'],
+    QRS: ['Ventricular depolarisation and its spread', '&lt; 0.12 s (3 kk)'],
     ST: ['Isoelectric segment; plateau phase of the action potential', 'Isoelectric'],
     T: ['Ventricular repolarisation', 'Wider than the QRS'],
     QT: ['From the start of depolarisation to the end of repolarisation: duration of the action potential', 'QTc &lt; 0.44 s (11 sq)'],
@@ -237,7 +237,7 @@
       let s = grid('f58-dg', g.X0, g.Y0, gw, gh, g.S);
       s += `<rect x="${g.X0}" y="${g.Y0}" width="${gw}" height="${gh}" class="f58-fr"/><line class="f58-iz" x1="${g.X0}" x2="${g.X0 + gw}" y1="${Y(0)}" y2="${Y(0)}"/>`;
       if (g.two) {
-        s += `<text x="8" y="${Y(1) + 4}" class="f58-tx f58-mu f58-s">1 mV</text><text x="8" y="${Y(0) + 4}" class="f58-tx f58-mu f58-s">0</text><text x="8" y="${Y(-0.5) + 4}" class="f58-tx f58-mu f58-s">−0,5</text>`;
+        s += `<text x="8" y="${Y(1) + 4}" class="f58-tx f58-mu f58-s">1 mV</text><text x="8" y="${Y(0) + 4}" class="f58-tx f58-mu f58-s">0</text><text x="8" y="${Y(-0.5) + 4}" class="f58-tx f58-mu f58-s">−0.5</text>`;
       }
       const r = dRng(part, o, boz);
       s += `<rect x="${X(r[0]).toFixed(1)}" y="${g.Y0}" width="${(X(r[1]) - X(r[0])).toFixed(1)}" height="${gh}" class="f58-band"/>`;
@@ -315,7 +315,7 @@
       s += T(sx, fy + 34, 'QTc = QT / √(R–R)', 'f58-tx f58-b', '', ' style="font-size:17px"');
       s += T(sx, fy + 62, `= ${ff(qt)} / √${ff(rr)} = <tspan class="f58-ac f58-b" style="font-size:20px">${ff(qtc)} s</tspan>`, 'f58-tx', '', ' style="font-size:16px"');
       const uzun = qtc >= 0.44;
-      s += T(sx, fy + 90, uzun ? 'long (≥ 0.44 s)' : 'normal (&lt; 0,44 s)', (uzun ? 'f58-cr' : 'f58-ok') + ' f58-b');
+      s += T(sx, fy + 90, uzun ? 'long (≥ 0.44 s)' : 'normal (&lt; 0.44 s)', (uzun ? 'f58-cr' : 'f58-ok') + ' f58-b');
       /* grafik */
       const c0 = dar ? 50 : 372, c1 = dar ? 258 : 560, y0 = dar ? 300 : 196, y1 = dar ? 424 : 288;
       const yv = (v) => y1 - (v - 0.2) / 0.45 * (y1 - y0), xh = (h) => c0 + (h - 40) / 110 * (c1 - c0);

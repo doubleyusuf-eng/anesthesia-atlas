@@ -67,7 +67,7 @@
         + S.t(d ? 8 : (L.cx - L.hw2 + L.hx) / 2, L.y2 - 9, 'No', { a: d ? undefined : 'middle', c: 'k b', renk: i === 0 ? 'accent' : 'muted' })
         + S.t(d ? 352 : (L.cx + L.hw2 + L.ex) / 2, L.y2 - 9, 'Yes', { a: d ? 'end' : 'middle', c: 'k b', renk: i > 0 ? 'accent' : 'muted' });
       const kutu = (x, y, w, h, yazi, a) => S.kutu(x, y, w, h, { yazi, yc: 'k b', lh: d ? 17 : 15, renk: a ? 'accent' : 'line', dolgu: a ? 'accent-soft' : 'paper', w: a ? 2.4 : 1.6 });
-      s += kutu(L.sk[0], L.sy, L.sk[1] - L.sk[0], d ? 60 : 64, ['Suxamethonium', '1,5 mg/kg'], i === 0);
+      s += kutu(L.sk[0], L.sy, L.sk[1] - L.sk[0], d ? 60 : 64, ['Suxamethonium', '1.5 mg/kg'], i === 0);
       s += S.kutu(L.kap[0], L.kap[2], L.kap[1] - L.kap[0], L.kap[3] - L.kap[2], { renk: 'muted', dolgu: 'none', kesik: true });
       const ilac = ['Rocuronium 1', 'Vecuronium 0.1', 'Cisatracurium 0.15', '(mg/kg)'];
       if (d) {
@@ -270,7 +270,7 @@
       for (let k = 0; k < 12; k++) s += glomerul(S, X(70) + (k % 4) * (X(116) - X(70)) / 3, Y(28) + Math.floor(k / 4) * (Y(6) - Y(28)) / 2, r, k < calisan);
       return s;
     },
-    okuma: (p) => `<b>${p.k} mL/dk.</b> ` + OK_().rezerv[p.k >= 60 ? 0 : p.k > 40 ? 1 : 2]
+    okuma: (p) => `<b>${p.k} mL/min.</b> ` + OK_().rezerv[p.k >= 60 ? 0 : p.k > 40 ? 1 : 2]
   });
 
   /* ---------- 5) Renal perfüzyon: zaman çizgisi + böbrek modeli [ [K7 s. 1288]] ---------- */

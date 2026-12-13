@@ -60,18 +60,18 @@
   /* ---------- 1) sıklık ---------- */
   VIZ.kl32c_siklik = (el) => {
     const D = [
-      { g: 'h', ad: 'All surgery', x1: 0.08, x2: 0.17, et: '0,08–0,17', m: `<b>All operations.</b> In two large studies perioperative ION occurred about once in 60,000–125,000 anaesthetics; that is 0.08–0.17 per 10,000. ${K8(1141)}` },
-      { g: 'o', ad: 'Rubin', x: 1.02, et: '1,02', m: `<b>Rubin, spinal fusion.</b> ION 1.02 per 10,000 in more than 2.5 million discharges; it fell over time. ${K8(1147)}` },
-      { g: 'o', ad: 'Chang–Miller', x: 2.8, et: '2,8', m: `<b>Chang and Miller, spine.</b> 4 cases of ION in 14,102 procedures (0.028%). ${K8(1141)}` },
-      { g: 'o', ad: 'Shen', bos: true, x: 3.09, et: '3,09', m: `<b>Shen, spine.</b> POVL 3.09 per 10,000 in the US Nationwide Inpatient Sample. ${K8(1141)}` },
-      { g: 'o', ad: 'Patil', x: 9.4, et: '9,4', bos: true, m: `<b>Patil, spine.</b> 0.094%. This is the overall rate of visual loss, not ION alone, so the dot is hollow. ${K8(1141)}` },
-      { g: 'o', ad: 'Stevens', x: 11.6, et: '11,6', m: `<b>Stevens, spine.</b> 4 cases of ION in 3450 procedures (0.1%). ${K8(1141)}` },
-      { g: 'k', ad: 'Rubin', x: 1.43, et: '1,43', m: `<b>Rubin, cardiac.</b> 794 cases of ION in more than 5 million discharges; mean 1.43 per 10,000 per year. ${K8(1148)}` },
+      { g: 'h', ad: 'All surgery', x1: 0.08, x2: 0.17, et: '0.08–0.17', m: `<b>All operations.</b> In two large studies perioperative ION occurred about once in 60,000–125,000 anaesthetics; that is 0.08–0.17 per 10,000. ${K8(1141)}` },
+      { g: 'o', ad: 'Rubin', x: 1.02, et: '1.02', m: `<b>Rubin, spinal fusion.</b> ION 1.02 per 10,000 in more than 2.5 million discharges; it fell over time. ${K8(1147)}` },
+      { g: 'o', ad: 'Chang–Miller', x: 2.8, et: '2.8', m: `<b>Chang and Miller, spine.</b> 4 cases of ION in 14,102 procedures (0.028%). ${K8(1141)}` },
+      { g: 'o', ad: 'Shen', bos: true, x: 3.09, et: '3.09', m: `<b>Shen, spine.</b> POVL 3.09 per 10,000 in the US Nationwide Inpatient Sample. ${K8(1141)}` },
+      { g: 'o', ad: 'Patil', x: 9.4, et: '9.4', bos: true, m: `<b>Patil, spine.</b> 0.094%. This is the overall rate of visual loss, not ION alone, so the dot is hollow. ${K8(1141)}` },
+      { g: 'o', ad: 'Stevens', x: 11.6, et: '11.6', m: `<b>Stevens, spine.</b> 4 cases of ION in 3450 procedures (0.1%). ${K8(1141)}` },
+      { g: 'k', ad: 'Rubin', x: 1.43, et: '1.43', m: `<b>Rubin, cardiac.</b> 794 cases of ION in more than 5 million discharges; mean 1.43 per 10,000 per year. ${K8(1148)}` },
       { g: 'k', ad: 'Nuttall', x: 6, et: '6', m: `<b>Nuttall, cardiac.</b> 17 cases of ION in about 28,000 operations (0.06%). ${K8(1148)}` },
-      { g: 'k', ad: 'Shen', bos: true, x: 8.64, et: '8,64', m: `<b>Shen, cardiac.</b> POVL 8.64 per 10,000. ${K8(1141)}` },
-      { g: 'k', ad: 'Kalyani', x: 11.3, et: '11,3', m: `<b>Kalyani, cardiac.</b> 11 cases of ION in 9701 operations over 9 years (0.11%). ${K8(1148)}` },
+      { g: 'k', ad: 'Shen', bos: true, x: 8.64, et: '8.64', m: `<b>Shen, cardiac.</b> POVL 8.64 per 10,000. ${K8(1141)}` },
+      { g: 'k', ad: 'Kalyani', x: 11.3, et: '11.3', m: `<b>Kalyani, cardiac.</b> 11 cases of ION in 9701 operations over 9 years (0.11%). ${K8(1148)}` },
       { g: 'k', ad: 'Shapira', x: 133, et: '133', m: `<b>Shapira, cardiac.</b> 8 cases of AION in a series of only 602 patients (about 1.3%). ${K8('1141, 1147–1148')}` },
-      { g: 'r', ad: 'RAO (cardiac)', x: 7.8, et: '7,8', m: `<b>Retinal artery occlusion, cardiac.</b> 4564 cases in more than 5.8 million procedures: 7.8 per 10,000. ${K8(1143)}` }
+      { g: 'r', ad: 'RAO (cardiac)', x: 7.8, et: '7.8', m: `<b>Retinal artery occlusion, cardiac.</b> 4564 cases in more than 5.8 million procedures: 7.8 per 10,000. ${K8(1143)}` }
     ];
     const RN = { h: 'muted', o: 'basic', k: 'crit', r: 'warn' };
     let sec = -1;
@@ -230,7 +230,7 @@
       s += S.cizgi([[X(p.dk), ty - 10], [X(p.dk), yb]], { renk: 'accent', w: 2.6 }) + S.daire(X(p.dk), ty - 12, 5, { dolgu: 'accent', renk: 'paper', w: 1.5 });
       R.forEach((q, i) => { const y = ty + rh * (bas ? i + 0.5 : i * 1.6 + 0.8);
         s += S.t(6, y + 5, q[0]);
-        if (q[0] === 'Monkey') s += `<defs><linearGradient id="kl32c-isk-g"><stop offset="0" style="stop-color:var(--warn)"/><stop offset="1" style="stop-color:var(--crit)"/></linearGradient></defs>` + dik(X(100), y - 8, X(240) - X(100), 16, 5, 'url(#kl32c-isk-g)') + S.t(X(170), y - 14, '&gt;100–240 dk', { a: 'middle', c: 'b' });
+        if (q[0] === 'Monkey') s += `<defs><linearGradient id="kl32c-isk-g"><stop offset="0" style="stop-color:var(--warn)"/><stop offset="1" style="stop-color:var(--crit)"/></linearGradient></defs>` + dik(X(100), y - 8, X(240) - X(100), 16, 5, 'url(#kl32c-isk-g)') + S.t(X(170), y - 14, '&gt;100–240 min', { a: 'middle', c: 'b' });
         q[1].forEach((d) => { const ok = d === 97; s += S.daire(X(d), y, 6, { dolgu: ok ? 'ok' : 'crit', renk: 'paper', w: 2 }) + (ok ? S.t(X(d) - 14, y + 5, '97: very little', { a: 'end', renk: 'ok', c: 'b' }) : ''); }); });
       return s;
     },
@@ -373,12 +373,12 @@
 
   /* ---------- 7) risk etkenleri ---------- */
   const RISK = [
-    { d: 'e', ad: 'Male', oo: 2.53, a: 1.35, b: 4.91, p: '0,005' },
-    { d: 'o', ad: 'Obesity', oo: 2.83, a: 1.52, b: 5.39, p: '0,001' },
-    { d: 'w', ad: 'Wilson frame', oo: 4.3, a: 2.13, b: 8.75, p: '&lt;0,001' },
-    { d: 's', ad: 'Anaesthesia, per hour', k: 'Duration (hours)', oo: 1.39, a: 1.22, b: 1.58, p: '&lt;0,001' },
-    { d: 'k', ad: 'Blood loss, per 1 L', k: 'Blood loss (L)', oo: 1.34, a: 1.13, b: 1.61, p: '0,001' },
-    { d: 'l', ad: 'Colloid fraction, per 5%', k: 'Colloid fraction', oo: 0.67, a: 0.52, b: 0.82, p: '&lt;0,001' }
+    { d: 'e', ad: 'Male', oo: 2.53, a: 1.35, b: 4.91, p: '0.005' },
+    { d: 'o', ad: 'Obesity', oo: 2.83, a: 1.52, b: 5.39, p: '0.001' },
+    { d: 'w', ad: 'Wilson frame', oo: 4.3, a: 2.13, b: 8.75, p: '&lt;0.001' },
+    { d: 's', ad: 'Anaesthesia, per hour', k: 'Duration (hours)', oo: 1.39, a: 1.22, b: 1.58, p: '&lt;0.001' },
+    { d: 'k', ad: 'Blood loss, per 1 L', k: 'Blood loss (L)', oo: 1.34, a: 1.13, b: 1.61, p: '0.001' },
+    { d: 'l', ad: 'Colloid fraction, per 5%', k: 'Colloid fraction', oo: 0.67, a: 0.52, b: 0.82, p: '&lt;0.001' }
   ];
   const IKON = {
     e: () => `<circle cx="-3" cy="4" r="9" style="fill:${'var(--c-basic-soft)'};stroke:var(--c-basic);stroke-width:3"/>` + yol('M4 -3L13 -12M5 -12L13 -12L13 -4', 'none', 'var(--c-basic)', 3),
@@ -527,7 +527,7 @@
   };
 
   /* ---------- 12) vitreus gazı ---------- */
-  VIZ.kl32c_gaz = (el) => { const G = { o2: { v: 1.35, et: '+%35', ad: 'O₂' }, hava: { v: 1.5, et: '+%50', ad: 'Hava' }, n2o: { v: 3, et: '&gt;3-fold', ad: 'N₂O + O₂' } };
+  VIZ.kl32c_gaz = (el) => { const G = { o2: { v: 1.35, et: '+35%', ad: 'O₂' }, hava: { v: 1.5, et: '+50%', ad: 'Hava' }, n2o: { v: 3, et: '&gt;3-fold', ad: 'N₂O + O₂' } };
     return SEKIL.sahne(el, { vb: [640, 380], vbDar: [360, 560], hareket: true, sure: 9, baslik: 'Intraocular gas bubble by inhaled gas',
       secenek: { id: 'g', ad: 'Inhaled gas', liste: [{ d: 'o2', ad: 'O₂' }, { d: 'hava', ad: 'Hava' }, { d: 'n2o', ad: 'N₂O + O₂' }] },
       ciz: (S, t, p) => {
@@ -540,7 +540,7 @@
         /* hacim karşılaştırması */
         const hx = S.dar ? 12 : 382, hw = S.dar ? 336 : 244, hy = S.dar ? 290 : 40, rh = S.dar ? 33 : 44, bw = hw - 130;
         s += S.t(hx, hy, 'Volume of the SF₆ bubble', { c: 'b' });
-        [['Baseline', 1, '1', ''], ['O₂', 1.35, '+%35', 'o2'], ['Hava', 1.5, '+%50', 'hava'], ['N₂O + O₂', 3, '&gt;3-fold', 'n2o']].forEach((z, i) => { const y = hy + 12 + i * rh, on = z[3] === p.g, w = bw * z[1] / 3, c = z[3] === 'n2o' ? 'crit' : on ? 'accent' : 'muted', gw = on ? bw * hac / 3 : w;
+        [['Baseline', 1, '1', ''], ['O₂', 1.35, '+35%', 'o2'], ['Hava', 1.5, '+50%', 'hava'], ['N₂O + O₂', 3, '&gt;3-fold', 'n2o']].forEach((z, i) => { const y = hy + 12 + i * rh, on = z[3] === p.g, w = bw * z[1] / 3, c = z[3] === 'n2o' ? 'crit' : on ? 'accent' : 'muted', gw = on ? bw * hac / 3 : w;
           s += S.t(hx, y + 20, z[0], { c: on ? 'b' : '' }) + `<g style="opacity:${on || !i ? 1 : 0.5}">` + dik(hx + 72, y + 5, gw, rh - 14, 5, SEKIL.renk(c), '', 0) + '</g>' + (z[3] === 'n2o' ? yol(`M${n1(hx + 72 + gw)} ${y + 5}l7 ${n1((rh - 14) / 4)}l-7 ${n1((rh - 14) / 4)}l7 ${n1((rh - 14) / 4)}l-7 ${n1((rh - 14) / 4)}Z`, SEKIL.renk(c), '', 0, `opacity:${on ? 1 : 0.5}`) : '') + S.t(hx + 72 + Math.max(gw, w) + 11, y + 20, z[2], { c: 'b', renk: z[3] === 'n2o' ? 'crit' : undefined }); });
         s += S.cizgi([[hx + 72 + bw / 3, hy + 10], [hx + 72 + bw / 3, hy + 12 + rh * 4]], { renk: 'ink', w: 1.2, kesik: true });
         /* gün çizgisi */

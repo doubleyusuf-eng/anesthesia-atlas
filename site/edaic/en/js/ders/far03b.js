@@ -90,7 +90,7 @@
       }
       const x = dogru ? 1/12 : ters(1);
       return s + izdusus(S,X,Y,x,.5) + nokta(S,X(x),Y(.5),'basic') +
-        S.t(X(0)+4,Y(.5)-9,'%50',{c:'k'}) + S.t(X(x),Y(0)+20,'ED₅₀',{a:'middle',c:'k'});
+        S.t(X(0)+4,Y(.5)-9,'50%',{c:'k'}) + S.t(X(x),Y(0)+20,'ED₅₀',{a:'middle',c:'k'});
     },{
       abc:'A and B reach the same ceiling. The arrow shows that B needs a higher dose than A for the same response. The lower maximum response of C reflects its lower efficacy. [[K3 s. 34–35]]',
       dogru:'On a linear axis the response rises hyperbolically. ED₅₀ is the dose that produces half of the maximum response. [[K3 s. 34–35]]',

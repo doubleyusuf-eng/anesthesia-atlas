@@ -310,11 +310,11 @@
         };
         if (p.d === 'hekim') {
           return dar
-            ? izgara(32, 30, 76, 'warn', '%76', ['admitted to a serious', 'error they had not disclosed']) + izgara(200, 30, 22, 'crit', '%22', ['would not disclose', 'a fatal error'])
+            ? izgara(32, 30, 76, 'warn', '76%', ['admitted to a serious', 'error they had not disclosed']) + izgara(200, 30, 22, 'crit', '22%', ['would not disclose', 'a fatal error'])
             : izgara(115, 34, 76, 'warn', '76% doctors', 'admitted to a serious error they had not disclosed') + izgara(430, 34, 22, 'crit', '22% doctors', 'would not disclose an error that led to death');
         }
         s += dar
-          ? izgara(32, 30, 40, 'warn', '> %40', 'appear preventable') + izgara(200, 30, 15, 'crit', '> %15', 'result in death')
+          ? izgara(32, 30, 40, 'warn', '> 40%', 'appear preventable') + izgara(200, 30, 15, 'crit', '> 15%', 'result in death')
           : izgara(150, 34, 40, 'warn', '> 40% appear preventable', 'at least 40 errors / 100') + izgara(400, 34, 15, 'crit', '> 15% result in death', 'at least 15 errors / 100');
         if (dar) s += S.t(S.w / 2, 245, ['Percentages are of all errors;', 'the two groups may overlap.'], { ...orta, c: 'k m' });
         else s += S.t(S.w / 2, 278, 'Percentages are of all errors; the two groups may overlap.', { ...orta, c: 'k m' });

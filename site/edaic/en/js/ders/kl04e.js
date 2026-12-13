@@ -208,7 +208,7 @@
     egriler: [{ f: (x, p) => isi(x, p.A), renk: 'basic', w: 3.5 }],
     bolgeler: (p) => [{ x1: 15, x2: 45, ad: 'Cooling', renk: 'basic-soft' }, { x1: 45, x2: 45 + p.A, ad: 'Arrest', renk: p.A > 60 ? 'crit-soft' : 'accent-soft' }, { x1: 45 + p.A, x2: 95 + p.A, ad: 'Rewarming', renk: 'warn-soft' }],
     yatay: () => [{ y: 15, ad: '15 °C', renk: 'basic' }],
-    dikey: () => [{ x: 105, ad: '60 dk', renk: 'crit' }],
+    dikey: () => [{ x: 105, ad: '60 min', renk: 'crit' }],
     ek: (S, p, X, Y) => {
       const y0 = Y(37.9), h = Math.max(6, Y(36.9) - Y(37.9));
       const seg = (a, b, on) => `<rect x="${yuvar(X(a))}" y="${yuvar(y0)}" width="${yuvar(X(b) - X(a))}" height="${yuvar(h)}" rx="3" style="fill:${on ? S.renk('clin') : 'none'};stroke:${S.renk(on ? 'clin' : 'crit')};${on ? '' : 'stroke-dasharray:4 3'}"/>`;

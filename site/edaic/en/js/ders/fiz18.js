@@ -211,13 +211,13 @@
   /* ---------- 2 · Denklemi basamak basamak çözün ---------- */
   VIZ.f18_basamak = (el) => {
     const EX = {
-      deniz: { ad: 'Sea level', pb: PB_DENIZ, pbT: '101,325', pc: 5.3, pcT: '5,3', yer: 'sea level',
+      deniz: { ad: 'Sea level', pb: PB_DENIZ, pbT: '101,325', pc: 5.3, pcT: '5.3', yer: 'sea level',
         son: '<b>Result: PAO₂ 13.3 kPa.</b> Alveolar O₂ pressure of a typical patient breathing room air at sea level (≈100 mmHg). [[K1 s. 78]]' },
       opioid: { ad: 'Opioid overdose', pb: PB_DENIZ, pbT: '101,325', pc: 9, pcT: '9', yer: 'sea level',
         son: '<b>Result: PAO₂ 8.6 kPa.</b> The opioid depresses the respiratory centre, V̇A falls and PaCO₂ rises to 9 kPa; this PAO₂ corresponds to an SaO₂ of about 91%. This can occur without lung disease, with a normal A–a gradient. [[K1 s. 78]]' },
-      tibet: { ad: 'Tibet, no hyperventilation', pb: 65, pbT: '65', pc: 5.3, pcT: '5,3', yer: 'Tibetan Plateau',
+      tibet: { ad: 'Tibet, no hyperventilation', pb: 65, pbT: '65', pc: 5.3, pcT: '5.3', yer: 'Tibetan Plateau',
         son: '<b>Result: PAO₂ 5.7 kPa.</b> FiO₂ is the same, PB is low. Physiological shunt lowers PaO₂ even below this: marked hypoxaemia. [[K1 s. 78]]' },
-      tibetHV: { ad: 'Tibet, with hyperventilation', pb: 65, pbT: '65', pc: 3.0, pcT: '3,0', yer: 'Tibetan Plateau',
+      tibetHV: { ad: 'Tibet, with hyperventilation', pb: 65, pbT: '65', pc: 3.0, pcT: '3.0', yer: 'Tibetan Plateau',
         son: '<b>Result: PAO₂ 8.5 kPa.</b> Hyperventilation lowers PaCO₂ to 3.0 kPa and reduces the term subtracted. PAO₂ then rises enough to sustain life at altitude, at the cost of chronic respiratory alkalosis. [[K1 s. 78–79]]' },
     };
     const SIRA = ['deniz', 'opioid', 'tibet', 'tibetHV'];
@@ -264,8 +264,8 @@
       const on = (s, k) => `<span class="f18-dt${adim === k ? ' on' : ''}">${s}</span>`;
       if (adim === 5) denkEl.innerHTML = `<span class="f18-dg">PAO₂ = ${fmt(pio)} − ${fmt(sub)} = <span class="f18-dt on">${fmt(pa)} kPa</span></span>`;
       else {
-        const fi = adim >= 3 ? on('0,2093', 3) : 'FiO₂', sv = adim >= 2 ? on('6,3', 2) : 'PSVP water';
-        const pc = adim >= 4 ? on(e.pcT, 4) : 'PaCO₂', r = adim >= 4 ? on('0,8', 4) : 'R';
+        const fi = adim >= 3 ? on('0.2093', 3) : 'FiO₂', sv = adim >= 2 ? on('6.3', 2) : 'PSVP water';
+        const pc = adim >= 4 ? on(e.pcT, 4) : 'PaCO₂', r = adim >= 4 ? on('0.8', 4) : 'R';
         denkEl.innerHTML = `<span class="f18-dg">PAO₂ = ${fi} × (${on(e.pbT, 1)} − ${sv})</span> <span class="f18-dg">− ${pc} / ${r}</span>`;
       }
       adimEl.textContent = `Step ${adim} / 5`;
@@ -332,7 +332,7 @@
       gor(E.pbBas, adim >= 2); gor(E.suT, adim >= 2);
       if (adim >= 2) {
         yaz1('pbBas', 'f18-mn', cx, y1(pb) - lift - 8, 'middle', dar ? `PB ${e.pbT}` : `PB ${e.pbT} kPa`);
-        if (dar) yaz1('suT', 'f18-lb f18-sut', L.sx, y1(pb) - lift + 5, 'start', ['water vapour', '6,3'], 14);
+        if (dar) yaz1('suT', 'f18-lb f18-sut', L.sx, y1(pb) - lift + 5, 'start', ['water vapour', '6.3'], 14);
         else yaz1('suT', 'f18-lb f18-sut', L.sx, y1(pb) - lift + 14, 'start', 'water vapour 6.3');
       }
       gor(E.kuruT, adim === 2);
@@ -347,10 +347,10 @@
         if (dar) {
           yaz1('n2T', 'f18-lb f18-mutt', cx, y1(kuru) + 18, 'middle', ['N₂ +', 'other', n2], 15);
           yaz1('o2T', 'f18-lb f18-papt', cx, mo - 3, 'middle', ['O₂', fmt(t.pio)], 14);
-          yaz1('o2bT', 'f18-tk', L.sx, L.y0 - 8, 'start', '× %20,93');
+          yaz1('o2bT', 'f18-tk', L.sx, L.y0 - 8, 'start', '× 20.93%');
         } else {
           yaz1('n2T', 'f18-lb f18-mutt', L.sx, y1(kuru) + 18, 'start', `N₂ and other gases ${n2}`);
-          yaz1('o2T', 'f18-lb f18-o2t', L.sx, mo + 4, 'start', `O₂ %20,93 = ${fmt(t.pio)}`);
+          yaz1('o2T', 'f18-lb f18-o2t', L.sx, mo + 4, 'start', `O₂ 20.93% = ${fmt(t.pio)}`);
         }
         [E.n2T, E.o2T, E.o2bT].forEach((n) => opak(n, a3));
       }
@@ -367,10 +367,10 @@
         const ry = y2(13.3);
         if (dar) {
           if (c > ry - 24 && c < ry + 24) c = c < ry ? ry - 26 : ry + 26; // kesik "normal" çizgisi yazının içinden geçmesin
-          yaz1('tarT', 'f18-lb f18-co2t f18-halo', L.lx, c - 10, 'start', ['−PaCO₂/R', `${e.pcT}/0,8`, `= ${fmt(t.sub)}`], 14);
+          yaz1('tarT', 'f18-lb f18-co2t f18-halo', L.lx, c - 10, 'start', ['−PaCO₂/R', `${e.pcT}/0.8`, `= ${fmt(t.sub)}`], 14);
         } else {
           if (c > ry - 28 && c < ry + 17) c = c < ry - 5 ? ry - 32 : ry + 22; // "normal" etiketinin üstüne binmesin
-          yaz1('tarT', 'f18-lb f18-co2t', L.lx, c - 4, 'start', ['− PaCO₂/R', `${e.pcT}/0,8 = ${fmt(t.sub)}`], 17);
+          yaz1('tarT', 'f18-lb f18-co2t', L.lx, c - 4, 'start', ['− PaCO₂/R', `${e.pcT}/0.8 = ${fmt(t.sub)}`], 17);
         }
         opak(E.tarT, dol);
       }
@@ -561,7 +561,7 @@
 
     const yazDeger = () => {
       const d = hesap();
-      $('[data-v="fi"]').textContent = Math.abs(fi - 0.21) < 0.001 ? '0,21' : fmt(fi, 2);
+      $('[data-v="fi"]').textContent = Math.abs(fi - 0.21) < 0.001 ? '0.21' : fmt(fi, 2);
       $('[data-v="pc"]').textContent = `${fmt(pc)} kPa`;
       $('[data-v="pa"]').textContent = `${fmt(pa)} kPa`;
       const c = (k) => $(`[data-c="${k}"]`);
@@ -600,7 +600,7 @@
         if (d.yuksekPc) ek += ' PaCO₂ is also high: hypoventilation contributes as well.';
       }
       if (d.yuksekFi) ek += ' FiO₂ above 0.21: interpretation with the 1.5 kPa limit is restricted (Atlas note).';
-      const fiT = Math.abs(fi - 0.21) < 0.001 ? '0,2093' : fmt(fi, 2);
+      const fiT = Math.abs(fi - 0.21) < 0.001 ? '0.2093' : fmt(fi, 2);
       return `<b>A–a ${fmt(d.aa)} kPa: ${d.durum === 'n' ? 'normal' : 'raised'}.</b> PAO₂ = ${fiT} × (101.325 − 6.3) − ${fmt(pc)}/0.8 = ${fmt(d.PA)} kPa; measured PaO₂ ${fmt(pa)} kPa. ${ek} [[K1 s. 77–78]]`;
     };
     const kaydiriciYaz = () => { $('[data-r="fi"]').value = fi; $('[data-r="pc"]').value = pc; $('[data-r="pa"]').value = pa; };
@@ -704,7 +704,7 @@
       h += `<line class="f18-ref" x1="${L.x0}" x2="${xE}" y1="${Yc(5.3)}" y2="${Yc(5.3)}"/>` + T(L.x0 - 6, Yc(5.3) + 4, 'f18-tk', '5,3', 'end');
       [0, 10, 20, 30, 40].forEach((v) => { h += T(L.x0 - 6, Ya(v) + 4, 'f18-tk', v, 'end'); });
       h += `<line class="f18-ref" x1="${L.x0}" x2="${xE}" y1="${Ya(13.3)}" y2="${Ya(13.3)}"/>`;
-      h += dar ? T(L.x0 - 6, Ya(13.3) + 4, 'f18-tk f18-acct', '13,3', 'end') : T(L.x0 + 6, Ya(13.3) - 5, 'f18-tk f18-halo', 'normal 13,3');
+      h += dar ? T(L.x0 - 6, Ya(13.3) + 4, 'f18-tk f18-acct', '13,3', 'end') : T(L.x0 + 6, Ya(13.3) - 5, 'f18-tk f18-halo', 'normal 13.3');
       [0, 5, 10, 15].forEach((v) => { h += `<line class="f18-eksen" x1="${X(v)}" x2="${X(v)}" y1="${L.aB}" y2="${L.aB + 4}"/>` + T(X(v), L.tkY, 'f18-tk', v, 'middle'); });
       h += T((L.x0 + xE) / 2, L.axY, 'f18-lb', 'Alveolar ventilation V̇A (L/min)', 'middle');
       // PaCO₂ hiperbolü (sabit)

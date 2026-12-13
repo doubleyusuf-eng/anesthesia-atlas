@@ -349,8 +349,8 @@
         S.t(t2+tw/2+6,taban-nor*sc+Math.max(14,acik*sc/2+5),'deficit',{c:'k',renk:'crit'})+
         S.t(t1,taban+24,'Normal',kucuk)+S.t(t2,taban+24,'Current',kucuk)+
         S.t((t1+t2)/2,taban+44,'Total body water',{a:'middle',c:'k',renk:'muted'});
-      if (d) svg += S.t(306,taban-80,['over 48 h','≈ '+Math.round(acik*1000/48),'mL/sa'],{a:'middle',c:'b',lh:20});
-      else svg += S.t(t1-tw/2-10,taban-hmax-8,'over 48 h ≈ '+Math.round(acik*1000/48)+' mL/sa',{c:'b'});
+      if (d) svg += S.t(306,taban-80,['over 48 h','≈ '+Math.round(acik*1000/48),'mL/h'],{a:'middle',c:'b',lh:20});
+      else svg += S.t(t1-tw/2-10,taban-hmax-8,'over 48 h ≈ '+Math.round(acik*1000/48)+' mL/h',{c:'b'});
       return svg;
     },
     metin:p=>{
@@ -436,8 +436,8 @@
       svg += S.t(zx,zy,'Infusion time',{c:'k',renk:'muted'})+
         '<rect x="'+zx+'" y="'+(zy+10)+'" width="'+zw+'" height="14" rx="7" fill="'+S.renk('line')+'" opacity=".45"/>'+
         '<rect x="'+zx+'" y="'+(zy+10)+'" width="'+n1(Math.min(1,sure/zmax)*zw)+'" height="14" rx="7" fill="'+S.renk('basic')+'"/>'+
-        S.t(zx,zy+44,'0',{c:'k m'})+S.t(zx+zw,zy+44,'48 sa',{a:'end',c:'k m'})+
-        S.t(zx,zy+(d?68:70),fark>0?tr(sure,1)+' sa · '+Math.round(L*1000/sure)+' mL/sa':'Target must be higher than current',{c:'b'});
+        S.t(zx,zy+44,'0',{c:'k m'})+S.t(zx+zw,zy+44,'48 h',{a:'end',c:'k m'})+
+        S.t(zx,zy+(d?68:70),fark>0?tr(sure,1)+' sa · '+Math.round(L*1000/sure)+' mL/h':'Target must be higher than current',{c:'b'});
       return svg;
     },
     metin:p=>{
@@ -462,7 +462,7 @@
         {f,renk:'clin',w:4,goster:p=>+p.dal===i}];
     }),
     yatay:()=>[{y:125,ad:'125 · symptoms decrease',renk:'ok'},{y:130,ad:'130 · elective anaesthesia',renk:'basic'}],
-    ek:(S,p,X,Y)=>{ const h=(+p.dal+1)*.5, x=Math.min(4,(134-p.b)/h); return S.t(X(x)+8,Y(p.b+h*x)+22,String(h)+' mEq/L/sa',{c:'b k',renk:'clin'}); },
+    ek:(S,p,X,Y)=>{ const h=(+p.dal+1)*.5, x=Math.min(4,(134-p.b)/h); return S.t(X(x)+8,Y(p.b+h*x)+22,String(h)+' mEq/L/h',{c:'b k',renk:'clin'}); },
     noktalar:p=>{ const h=(+p.dal+1)*.5, x=(125-p.b)/h; return x>0&&x<=24?[{x,y:125,renk:'clin'}]:[]; },
     okuma:p=>{
       const h=(+p.dal+1)*.5, a=(125-p.b)/h, c=(130-p.b)/h, s=v=>v<=0?'zaten':tr(v,1)+' per hour';

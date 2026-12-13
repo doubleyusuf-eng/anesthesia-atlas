@@ -33,9 +33,9 @@ VERI.sorular = VERI.sorular || {};
       '</tr></thead><tbody>' + satirlar.map(([ad, bilgi, s]) => '<tr><th scope="row">'+ad+'</th><td>'+bilgi+' [[K6 s. '+(s || sayfa)+']]</td></tr>').join('') + '</tbody></table>';
   }
   const sabitler = tablo(['Constant and symbol','Value used in this chapter'], [
-    ['Pi · π','3,1415927'], ['Planck’s constant · h','6,626 × 10⁻³⁴ J·s'], ['Speed of light · c','2,998 × 10⁸ m·s⁻¹'],
-    ['Acceleration due to gravity · g','9,81 m·s⁻²'], ['Magnitude of the electron charge · e','1,602 × 10⁻¹⁹ C'],
-    ['Stefan–Boltzmann constant · σ','5,670 × 10⁻⁸ W·m⁻²·K⁻⁴'], ['Avogadro’s number · N<sub>A</sub>','6,022 × 10²³ mol⁻¹'],
+    ['Pi · π','3,1415927'], ['Planck’s constant · h','6.626 × 10⁻³⁴ J·s'], ['Speed of light · c','2.998 × 10⁸ m·s⁻¹'],
+    ['Acceleration due to gravity · g','9.81 m·s⁻²'], ['Magnitude of the electron charge · e','1.602 × 10⁻¹⁹ C'],
+    ['Stefan–Boltzmann constant · σ','5.670 × 10⁻⁸ W·m⁻²·K⁻⁴'], ['Avogadro’s number · N<sub>A</sub>','6.022 × 10²³ mol⁻¹'],
     ['Universal gas constant · R','8.314 J·mol⁻¹·K⁻¹'],
   ], 445);
   const temel = tablo(['Base quantity','Unit and symbol'], [

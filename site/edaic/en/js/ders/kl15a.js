@@ -387,7 +387,7 @@
       { f: (x) => sf6Hacim(x, 'yok'), renk: 'ok', ad: 'No N₂O', kesik: true, adYer: 0.3 },
       { f: (x, p) => sf6Hacim(x, p.mod), renk: 'crit', ad: 'Volume', goster: (p) => p.mod === 'n2o', adYer: 0.22 }
     ],
-    dikey: (p) => [{ x: p.dk, ad: p.dk + ' dk', renk: 'accent' }],
+    dikey: (p) => [{ x: p.dk, ad: p.dk + ' min', renk: 'accent' }],
     yatay: () => [{ y: 1, ad: '1 mL', renk: 'muted' }],
     noktalar: (p) => [{ x: p.dk, y: sf6Hacim(p.dk, p.mod), renk: p.mod === 'n2o' ? 'crit' : 'ok'}],
     ek: (S, p, X, Y) => {
@@ -463,7 +463,7 @@
         b += ic ? S.t(son - 6, oy + y + 14, yazi, { a: 'end', c: 'k b' }) : S.t(son + 6, oy + y + 14, yazi, { c: 'k b' });
         return b;
       };
-      s += bar(56, 'IV bolus (adult hypotension)', X(0.1), 'basic', '0,05–0,1 mg', false, X(0.05));
+      s += bar(56, 'IV bolus (adult hypotension)', X(0.1), 'basic', '0.05–0.1 mg', false, X(0.05));
       s += bar(108, '2.5% drop (upper limit for children and older adults)', X(1.25), 'warn', '≈1.25 mg (calculated)', true);
       s += bar(160, '10% drops', X(5), 'crit', '≈5 mg', true);
       s += S.cizgi([ [X(0.01), oy + 196], [X(10), oy + 196] ], { renk: 'muted', w: 1.4 });

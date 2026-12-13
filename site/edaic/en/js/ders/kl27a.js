@@ -183,7 +183,7 @@
 ;
     s += S.t(X0, Y.h, 'Halogenated agent (0–3 ppm)', { c: 'k' }) + olcek(Y.hs, 3, [[0, 0.5, 'ok-soft'], [0.5, 2, 'warn-soft'], [2, 3, 'crit-soft']])
       + S.cizgi([[sx(0.5, 3), Y.hs - 4], [sx(0.5, 3), Y.hs + 16]], { renk: 'warn', w: 2.4 }) + S.cizgi([[sx(2, 3), Y.hs - 4], [sx(2, 3), Y.hs + 16]], { renk: 'crit', w: 2.4 })
-      + S.t(sx(0.5, 3), Y.ht, '0,5', { a: 'middle', c: 'k b', renk: 'warn' }) + S.t(sx(2, 3), Y.ht, '2 (if used alone)', { a: 'middle', c: 'k b', renk: 'crit' })
+      + S.t(sx(0.5, 3), Y.ht, '0.5', { a: 'middle', c: 'k b', renk: 'warn' }) + S.t(sx(2, 3), Y.ht, '2 (if used alone)', { a: 'middle', c: 'k b', renk: 'crit' })
 ;
     // iğneler
     const N = dar ? { tit: 174, y: 192, x0: 16, x1: 262, lab: 222, ay: 246, ax0: 20, ax1: 150, alab: [168, 250] } : { tit: 182, y: 204, x0: 20, x1: 250, lab: 236, ay: 268, ax0: 30, ax1: 190, alab: [20, 294] };
@@ -626,11 +626,11 @@
     ['va', '2008 VA study (815,077 patients)', 'Among ASA 1–3 patients undergoing elective surgery, mortality on the day of surgery was 0.08% and was most strongly associated with the type of surgery. Of the 88 patients who died that day, 13 might have benefited from better anaesthetic care. An estimated 1 death per 13,900 cases could have been prevented. [[K7 s. 2328]]']
   ];
   const INS_SATIR = [
-    ['1948–1952 · population', 3.3, 'n', '3,3/100.000', ['tarih']],
-    ['1999–2005 · population', 0.11, 'n', '1,1/1.000.000', ['tarih']],
+    ['1948–1952 · population', 3.3, 'n', '3.3/100.000', ['tarih']],
+    ['1999–2005 · population', 0.11, 'n', '1.1/1.000.000', ['tarih']],
     ['1999–2005 · procedure', 1, 'i', '1/100.000', ['tarih', 'yirmiiki']],
     ['2002 · anestezi', 100000 / 13000 / 1000, 'i', '1/13.000', ['yirmiiki']],
-    ['VA · day of surgery', 80, 'i', '%0,08', ['va']],
+    ['VA · day of surgery', 80, 'i', '0.08%', ['va']],
     ['VA · preventable', 100000 / 13900 / 1000, 'i', '1/13.900', ['va']]
   ];
   INS_SATIR[3][1] = 100000 / 13000; INS_SATIR[5][1] = 100000 / 13900;
@@ -656,7 +656,7 @@
     });
     if (m === 'tarih') {
       const [ax, ay] = pos[0], [bx, by] = pos[1];
-      s += (dar ? '' : S.ok([[ax - 10, ay + 6], [bx + 12, by - 6]], { renk: 'ok', w: 2.4 })) + S.t(ax + 14, ay + 22, '%97 ↓', { c: 'b', renk: 'ok' });
+      s += (dar ? '' : S.ok([[ax - 10, ay + 6], [bx + 12, by - 6]], { renk: 'ok', w: 2.4 })) + S.t(ax + 14, ay + 22, '97% ↓', { c: 'b', renk: 'ok' });
     }
     // lejant
     const ly = dar ? 382 : 258;

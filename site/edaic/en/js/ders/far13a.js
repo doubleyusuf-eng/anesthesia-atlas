@@ -165,8 +165,8 @@
   });
 
   VIZ.a13a_dopamin = el => sahne(el,'Dopamine infusion rate',{
-    dusuk:['≤ 10 µg/kg/dk','Up to 10 µg/kg/min, the β₁ effect predominates. Contractility, heart rate, cardiac output and coronary flow increase. The response varies between patients. [[K3 s. 213]]'],
-    yuksek:['> 10 µg/kg/dk','Above 10 µg/kg/min, α effects tend to predominate. Systemic vascular resistance and venous return increase. [[K3 s. 213]]']
+    dusuk:['≤ 10 µg/kg/min','Up to 10 µg/kg/min, the β₁ effect predominates. Contractility, heart rate, cardiac output and coronary flow increase. The response varies between patients. [[K3 s. 213]]'],
+    yuksek:['> 10 µg/kg/min','Above 10 µg/kg/min, α effects tend to predominate. Systemic vascular resistance and venous return increase. [[K3 s. 213]]']
   },(S,t,k)=>{
     const x=S.w*0.25, sag=S.w*0.75;
     if(k==='yuksek') return etiket(S,x,33,'Arteriole')+etiket(S,sag,33,'Vein')

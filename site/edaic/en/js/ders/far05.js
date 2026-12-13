@@ -15,7 +15,7 @@
   VIZ.a05_ph = el => SEKIL.sahne(el, {
     baslik: 'Open- and closed-ring forms of midazolam',
     vb: [640, 310], vbDar: [360, 310],
-    secenek: secim('Medium', [ ['asit', 'pH 4'], ['fizyolojik', 'pH 7,4'] ]),
+    secenek: secim('Medium', [ ['asit', 'pH 4'], ['fizyolojik', 'pH 7.4'] ]),
     ciz(S, t, p) {
       const kapali = p.durum === 'fizyolojik';
       // Merkezdeki diazepin, solda benzen ve üstte imidazol ile birer kenar paylaşır.

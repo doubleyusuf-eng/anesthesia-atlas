@@ -223,7 +223,7 @@
         s += buyutme(S, zx, zy, zr, T.zoom, t);
         s += S.t(zx, D ? zy + zr + 30 : 22, 'magnified view', {a: 'middle', c: 'k m'});
         s += S.t(zx, D ? zy + zr + 56 : zy + zr + 32, T.sonuc, {a: 'middle', c: 'b', renk: 'accent'});
-        if (i === 3) s += S.rozet(D ? 180 : 168, D ? 104 : 268, '45 dk');
+        if (i === 3) s += S.rozet(D ? 180 : 168, D ? 104 : 268, '45 min');
         return s;
       }
     }))
@@ -231,7 +231,7 @@
 
   /* ---------- 3) Hazırlık süresi: gerçek karar ağacı ---------- */
   const YAPRAK = [ ['Group + screen,', 'ABO/Rh-compatible'], ['Full', 'crossmatch'], ['Abbreviated', 'crossmatch'], ['O Rh-negative', 'red cells'] ];
-  const SURE = ['45 dk', '45 min + cost', '&lt; 5 dk', 'without waiting'];
+  const SURE = ['45 min', '45 min + cost', '&lt; 5 min', 'without waiting'];
   VIZ.kl25b_karar = el => SEKIL.adim(el, {
     baslik: 'Choosing red cells by preparation time', vb: [640, 340], vbDar: [360, 420], oto: false,
     ortak(S, i) {

@@ -20,7 +20,7 @@
       metin: 'A very small group enter surgery already on a declining trajectory and never fully recover. Their slope is assumed to be steeper than the one they would have followed without surgery.' }
   ];
   const donem = [ { a: 0, b: 0.28, ad: 'Baseline', kisa: 'Baseline' }, { a: 0.28, b: 0.42, ad: 'Perioperative', kisa: 'Periop.', bant: 'POD', renk: 'warn-soft' },
-    { a: 0.42, b: 0.68, ad: '1–3 ay', kisa: '1–3 ay', bant: 'DNR', renk: 'basic-soft' }, { a: 0.68, b: 1, ad: '1–5 years', kisa: '1–5 years', bant: 'NCD', renk: 'clin-soft' } ];
+    { a: 0.42, b: 0.68, ad: '1–3 months', kisa: '1–3 months', bant: 'DNR', renk: 'basic-soft' }, { a: 0.68, b: 1, ad: '1–5 years', kisa: '1–5 years', bant: 'NCD', renk: 'clin-soft' } ];
   VIZ.kl41c_zaman = el => SEKIL.sahne(el, {
     baslik: 'Course of relative cognitive ability around surgery', vb: [640, 290], vbDar: [360, 300], hareket: true, sure: 6,
     secenek: { id: 'tip', ad: 'Trajectory to follow', liste: seyir.map((s, i) => ({ d: String(i), ad: s.ad })) },

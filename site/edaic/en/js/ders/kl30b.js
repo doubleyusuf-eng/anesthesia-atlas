@@ -131,11 +131,11 @@
 
   /* ---------- 3 · güvenli apne ---------- */
   const APNE = {
-    a: { esik: '%90', alt: 'End point: SpO₂ 90%', kol: [{ ad: 'Obese', T: 3, belirsiz: true, yaz: 'less than 3 min', w: 62 }, { ad: 'Normal BMI', T: 6, yaz: '6 dk', w: 84 }],
+    a: { esik: '90%', alt: 'End point: SpO₂ 90%', kol: [{ ad: 'Obese', T: 3, belirsiz: true, yaz: 'less than 3 min', w: 62 }, { ad: 'Normal BMI', T: 6, yaz: '6 min', w: 84 }],
       m: `After denitrogenation with 100% oxygen, SpO₂ falls to 90% in less than 3 minutes in patients with obesity and in 6 minutes in those with a normal BMI ${K(362)}. The exact time for patients with obesity is unspecified, so the bar has no precise end point.` },
-    b: { esik: 'hipoksemi', alt: 'End point: end of apnoea without hypoxaemia', kol: [{ ad: 'Control', T: 2, yaz: '2 dk', w: 66 }, { ad: 'CPAP + PEEP', T: 3, yaz: '3 dk', w: 78, bas: true }],
+    b: { esik: 'hipoksemi', alt: 'End point: end of apnoea without hypoxaemia', kol: [{ ad: 'Control', T: 2, yaz: '2 min', w: 66 }, { ad: 'CPAP + PEEP', T: 3, yaz: '3 min', w: 78, bas: true }],
       m: `CPAP during preoxygenation, then PEEP by mask and mechanical ventilation after induction: apnoea without hypoxaemia lengthens from 2 minutes to 3 minutes ${K(362)}. By contrast, 3 minutes of CPAP at 7.5 cmH₂O in the supine position did not change the time for SpO₂ to fall to 90% ${K(362)}.` },
-    c: { esik: '%92', alt: 'End point: SpO₂ 92%', kol: [{ ad: 'Supine', T: 2, yaz: '2 dk', poz: 0 }, { ad: 'Back raised 30°', T: 2.5, yaz: '2,5 dk', poz: 1 }, { ad: '30° reverse Trendelenburg', T: 3, yaz: '3 dk', poz: 2 }],
+    c: { esik: '92%', alt: 'End point: SpO₂ 92%', kol: [{ ad: 'Supine', T: 2, yaz: '2 min', poz: 0 }, { ad: 'Back raised 30°', T: 2.5, yaz: '2.5 min', poz: 1 }, { ad: '30° reverse Trendelenburg', T: 3, yaz: '3 min', poz: 2 }],
       m: `After intubation, 50% oxygen/50% air is given for 5 minutes before the circuit is disconnected. The fall to 92% takes 2 minutes supine; it is 30 seconds longer with the back raised 30° and 1 minute longer in 30° reverse Trendelenburg ${K(363)}.` }
   };
   /* ameliyat masası: baş solda; poz 0 düz, 1 sırt yukarıda, 2 tümü eğik. Üstünde yandan akciğer */
@@ -168,7 +168,7 @@
         s += P(`M${f(X(k.T))} ${f(sy - 18)}v36`, { s: R('crit'), w: 3, da: k.belirsiz ? '4 4' : '' });
       });
       const cx = X(p.t), r = clamp(cx, 34, S.w - 40);
-      s += S.cizgi([[cx, 34], [cx, taban]], { renk: 'ink', w: 2 }) + Q(r - 34, 6, 68, 28, 14, { f: R('ink') }) + S.t(r, 25, virgul(p.t) + ' dk', { a: 'middle', c: 'b k', renk: 'paper' });
+      s += S.cizgi([[cx, 34], [cx, taban]], { renk: 'ink', w: 2 }) + Q(r - 34, 6, 68, 28, 14, { f: R('ink') }) + S.t(r, 25, virgul(p.t) + ' min', { a: 'middle', c: 'b k', renk: 'paper' });
       return s + S.t(S.dar ? S.w / 2 : (x0 + x1) / 2, taban + 42, c.alt, { a: 'middle', c: 'k' });
     },
     metin: (p) => `${APNE[p.c].m} The blue fill in the lung shows the oxygen reserve schematically; it is not a measurement.`
@@ -229,7 +229,7 @@
       if (d.sn) b += `<circle cx="462" cy="300" r="62" pathLength="100" transform="rotate(-90 462 300)" style="fill:none;stroke:${R('accent')};stroke-width:6;stroke-dasharray:${f(d.sn * 100)} 100"/>`;
       const bi = d.sonra ? 'PEEP' : `${p.m === 'l15' ? '15 ± 1' : Math.round(d.b)}`;
       b += S.t(462, 336, bi, { a: 'middle', c: 'b k' }) + S.t(540, 258, 'cmH₂O', { c: 'k m' });
-      if (d.sn) b += S.t(540, 282, Math.floor(d.sn * 10) + ' sn', { c: 'b', renk: 'accent' });
+      if (d.sn) b += S.t(540, 282, Math.floor(d.sn * 10) + ' s', { c: 'b', renk: 'accent' });
       const iyi = { p10: 'PaO₂ ↑', r55: 'atelektazi ↓', l50: 'PaO₂ ↑', l15: 'normal FRC' }[p.m];
       if (iyi && d.o > 0.5) b += S.t(540, 308, iyi, { c: 'b', renk: 'ok' });
       if (p.m === 'l50' && d.o > 0.5) b += S.t(540, 332, ['arter', 'pressure ↓'], { c: 'b', renk: 'crit' });

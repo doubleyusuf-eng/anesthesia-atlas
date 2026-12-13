@@ -173,7 +173,7 @@
           +yol('M57 87H279V99H57Z','muted','line'))
         +yol(cl?'M99 85V53H145M186 53H220V85':'M65 87V53H145M186 53H301V148H282','muted')
         + (cl?yol('M154 43V64M163 48V59M145 53H154M163 53H186','muted'):S.daire(166,53,19,{renk:'accent',dolgu:'paper'})+et(S,166,59,'A'))
-        +(cl?et(S,213,43,'≈ 0,6 V'):'')
+        +(cl?et(S,213,43,'≈ 0.6 V'):'')
         +et(S,cl?99:165,cl?144:139,cl?'Ag/AgCl':'Lead anode')+et(S,cl?251:250,cl?131:78,cl?'Pt':'Gold mesh')
         +et(S,164,115,cl?'KCl':'KOH')
         +tekrar(adet,i=>{const xx=cl?206+(i%4)*7:81+i*24;const yy=cl?181-((t*12+i*6)%34):73+((t*10+i*5)%12);return S.daire(xx,yy,3,{dolgu:'basic',renk:'basic'});})

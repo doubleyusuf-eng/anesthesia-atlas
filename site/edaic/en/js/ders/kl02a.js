@@ -469,7 +469,7 @@
     ciz: (S, t, p) => {
       const gx = S.dar ? 58 : 62, gy = 24, gw = S.dar ? 284 : 330, gh = S.dar ? 210 : 240;
       const X = (m) => gx + (m / 12) * gw, Y = (l) => gy + gh - (l / 2.5) * gh;
-      let s = P(S, duz([[X(5), gy], [X(8), gy], [X(8), gy + gh], [X(5), gy + gh]]), 'ok-soft', 'none', 0, ';opacity:.8') + S.t((X(5) + X(8)) / 2, gy + 18, '5–8 dk', { a: 'middle', c: 'k b', renk: 'ok' });
+      let s = P(S, duz([[X(5), gy], [X(8), gy], [X(8), gy + gh], [X(5), gy + gh]]), 'ok-soft', 'none', 0, ';opacity:.8') + S.t((X(5) + X(8)) / 2, gy + 18, '5–8 min', { a: 'middle', c: 'k b', renk: 'ok' });
       [0, 2, 4, 6, 8, 10, 12].forEach((m) => { s += S.cizgi([[X(m), gy], [X(m), gy + gh]], { renk: 'line', w: 1 }) + S.t(X(m), gy + gh + 18, String(m), { a: 'middle', c: 'k m' }); });
       [0, 0.5, 1, 1.5, 2, 2.5].forEach((l) => { s += S.cizgi([[gx, Y(l)], [gx + gw, Y(l)]], { renk: 'line', w: 1 }) + S.t(gx - 8, Y(l) + 5, String(l), { a: 'end', c: 'k m' }); });
       s += S.cizgi([[gx, gy], [gx, gy + gh], [gx + gw, gy + gh]], { renk: 'ink', w: 1.6 });
@@ -479,7 +479,7 @@
       s += S.cizgi([[X(0), Y(hava)], [X(Math.min(12, hs)), Y(Math.max(0, hava - v * Math.min(12, hs)))]], { renk: 'muted', w: 2, kesik: true });
       s += S.cizgi([[X(0), Y(dep)], [X(Math.min(12, son)), Y(Math.max(0, dep - v * Math.min(12, son)))]], { renk: 'basic', w: 3.2 });
       s += `<circle cx="${f(X(0))}" cy="${f(Y(dep))}" r="5" style="fill:${S.renk('basic')}"/>` + S.t(X(0) + 10, Y(dep) - 8, S2(dep, 2) + ' L', { c: 'b k', renk: 'basic' });
-      if (son <= 12) s += `<circle cx="${f(X(son))}" cy="${f(Y(0))}" r="5" style="fill:${S.renk('crit')}"/>` + S.t(X(son), Y(0) - 10, '≈' + S2(son, 1) + ' dk', { a: 'middle', c: 'b k', renk: 'crit' });
+      if (son <= 12) s += `<circle cx="${f(X(son))}" cy="${f(Y(0))}" r="5" style="fill:${S.renk('crit')}"/>` + S.t(X(son), Y(0) - 10, '≈' + S2(son, 1) + ' min', { a: 'middle', c: 'b k', renk: 'crit' });
       s += S.t(X(Math.min(hs, 11)) + 6, Y(hava * 0.5) - 4, 'room air', { c: 'k m' });
       // alveol paneli
       const ax = S.dar ? 180 : 520, ay = S.dar ? 450 : 150;

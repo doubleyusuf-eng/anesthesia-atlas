@@ -64,9 +64,9 @@ const YB01C_DALLAR = {
     ['Above 20 mEq/L', 'Hypokalaemia and increased loss', 'Urine K⁺ > 20 mEq/L', 'Look for renal potassium loss', 'A high urinary concentration when plasma potassium is low suggests renal loss. [[K7 s. 2171]] In the drug history, ask about diuretics and consider increased mineralocorticoid activity among the possible causes. [[K7 s. 2171]]']
   ],
   dusukekg: [
-    ['3,9 mEq/L', 'T and U', 'In the initial example, first find the T wave after the QRS, then the smaller U wave. [[K7 s. 2173]] In the other examples, compare the heights of the same two waves relative to each other. [[K7 s. 2173]]'],
-    ['2,7 mEq/L', 'T flattens, U becomes prominent', 'As potassium falls, repolarisation is delayed and the T wave looks flatter. [[K7 s. 2172–2173]] In this example, the prominence of the U wave that follows helps to distinguish the two waves. [[K7 s. 2173]]'],
-    ['1,3 mEq/L', 'T very flat, U prominent', 'In the severe hypokalaemia example, a very flattened T wave is followed by a prominent U wave. [[K7 s. 2172–2173]] On assessment, also look for ST depression, increased P-wave amplitude and PR prolongation. [[K7 s. 2172–2173]]']
+    ['3.9 mEq/L', 'T and U', 'In the initial example, first find the T wave after the QRS, then the smaller U wave. [[K7 s. 2173]] In the other examples, compare the heights of the same two waves relative to each other. [[K7 s. 2173]]'],
+    ['2.7 mEq/L', 'T flattens, U becomes prominent', 'As potassium falls, repolarisation is delayed and the T wave looks flatter. [[K7 s. 2172–2173]] In this example, the prominence of the U wave that follows helps to distinguish the two waves. [[K7 s. 2173]]'],
+    ['1.3 mEq/L', 'T very flat, U prominent', 'In the severe hypokalaemia example, a very flattened T wave is followed by a prominent U wave. [[K7 s. 2172–2173]] On assessment, also look for ST depression, increased P-wave amplitude and PR prolongation. [[K7 s. 2172–2173]]']
   ],
   damar: [
     ['Peripheral venous route', 'Irritation of the peripheral vein limits the infusion rate. [[K7 s. 2174]] The upper limit the book gives for this route is 8 mEq of potassium per hour. [[K7 s. 2174]]'],

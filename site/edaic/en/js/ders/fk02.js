@@ -229,7 +229,7 @@
       let svg=gecis(S,'kese',['paper','basic-soft','clin-soft'],true);
       const hava=`M${c-ara} 128 V81 Q${c-ara} 64 ${c-ara+18} 64 H${c+ara-18} Q${c+ara} 64 ${c+ara} 81 V112`;
       svg+=yol(hava,'none',S.renk('clin'),18)+yol(hava,'none',S.renk('basic-soft'),13);
-      for(const [x,rad,etiket,olcu] of [ [c-ara,r,varMi?'1':'15','0,005 mm'],[c+ara,2*r,varMi?'1':'7,5','0,01 mm'] ]) {
+      for(const [x,rad,etiket,olcu] of [ [c-ara,r,varMi?'1':'15','0,005 mm'],[c+ara,2*r,varMi?'1':'7.5','0,01 mm'] ]) {
         const d=`M-7 ${-rad-9} Q-6 ${-rad+1} -13 ${-rad+3} A${rad} ${rad} 0 1 0 13 ${-rad+3} Q6 ${-rad+1} 7 ${-rad-9}`;
         svg+=tasima(x,154,yol(d,boya('kese'),S.renk('clin'),3));
         if(varMi) for(let i=0;i<(rad===r?14:19);i++){

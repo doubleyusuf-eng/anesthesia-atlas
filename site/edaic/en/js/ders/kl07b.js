@@ -562,7 +562,7 @@
       const GY = (v) => gy + 14 + v / 30 * (gh - 28), GX = (u) => gx + u * gw;
       s += S.t(px, py, 'Cerebral saturation (relative to baseline)', { c: 'k b' });
       s += `<path d="M${f(gx)} ${f(gy)}V${f(gy + gh)}H${f(gx + gw)}" class="sk-eksen"/>`;
-      [ [0, 'baseline'], [10, '−%10'], [20, '−%20'] ].forEach(([v, ad]) => { s += S.cizgi([ [gx, GY(v)], [gx + gw, GY(v)] ], { renk: v ? 'warn' : 'muted', w: 1.2, kesik: true }) + S.t(gx - 4, GY(v) + 5, ad, { a: 'end', c: 'k m' }); });
+      [ [0, 'baseline'], [10, '−10%'], [20, '−20%'] ].forEach(([v, ad]) => { s += S.cizgi([ [gx, GY(v)], [gx + gw, GY(v)] ], { renk: v ? 'warn' : 'muted', w: 1.2, kesik: true }) + S.t(gx - 4, GY(v) + 5, ad, { a: 'end', c: 'k m' }); });
       s += dikd(S, gx, GY(10), gw, GY(20) - GY(10), { r: 0, dolgu: 'warn-soft', op: 0.6 });
       const son = Math.min(1, (t % 8) / 6), pts = [];
       for (let u = 0; u <= son; u += 0.01) pts.push([GX(u), GY(u < 0.35 ? 0 : dus * sm((u - 0.35) / 0.3))]);
@@ -586,7 +586,7 @@
       const cx = px + 34, cy = py + 56, u = (t % 6) / 6;
       s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="24" style="fill:none;stroke:${S.renk('line')};stroke-width:6"/>`;
       s += `<path d="M${f(cx)} ${f(cy - 24)}A24 24 0 ${u > 0.5 ? 1 : 0} 1 ${f(cx + 24 * Math.sin(u * 6.283))} ${f(cy - 24 * Math.cos(u * 6.283))}" style="fill:none;stroke:${S.renk('accent')};stroke-width:6;stroke-linecap:round"/>`;
-      s += S.t(cx, cy + 5, '2–5 dk', { ...ORTA, c: 'k b' }) + S.t(cx + 36, cy - 4, 'Frequent', { c: 'k b' }) + S.t(cx + 36, cy + 16, 'examination', { c: 'k' });
+      s += S.t(cx, cy + 5, '2–5 min', { ...ORTA, c: 'k b' }) + S.t(cx + 36, cy - 4, 'Frequent', { c: 'k b' }) + S.t(cx + 36, cy + 16, 'examination', { c: 'k' });
       const gucy = py + 104, guc = cl(0.15 + c * 1.1, 0, 1);
       s += cubuk(S, px, gucy, pw, guc, guc < 0.5 ? 'crit' : 'ok', 'Contralateral hand grip strength');
       s += P(S, `M${f(px)} ${f(gucy + 40)}h${f(pw * 0.62)}a10 10 0 0 1 10 10v20a10 10 0 0 1 -10 10h-${f(pw * 0.62 - 22)}l-10 10v-10a10 10 0 0 1 -10 -10v-20a10 10 0 0 1 10 -10z`, { dolgu: 'accent-soft', renk: 'accent', w: 1.6 });

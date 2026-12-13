@@ -217,7 +217,7 @@
     }, okuma: p => 'Between the chosen limits lie approximately ' + normalAlan(p.kip)[1] + '% of observations. [[K6 s. 460–461]]',
   });
   function normalAlan(kip) {
-    return {'±1 SD':[1,'68'], '±1.96 SD':[1.96,'95'], '±2 SD':[2,'95'], '±3 SD':[3,'99,7']}[kip];
+    return {'±1 SD':[1,'68'], '±1.96 SD':[1.96,'95'], '±2 SD':[2,'95'], '±3 SD':[3,'99.7']}[kip];
   }
 
   VIZ.fk29_karar = el => grafik(el, 'Decision threshold and the two error areas', {
@@ -315,7 +315,7 @@
     ek(S,p,X,Y) {
       const bulut = yas.map((x,i) => nokta(S,X(x),Y(.6*x+.8*kalan[i]*olcek),2.1,'basic')).join('');
       return bulut + (p.kip==='Points only' ? '' : ciz(S,X(-1.7),Y(-1.02),X(1.7),Y(1.02),'clin',3)) +
-        S.t(X(-1.7),Y(3.5),'r = 0,6',{c:'b'});
+        S.t(X(-1.7),Y(3.5),'r = 0.6',{c:'b'});
     }, okuma: () => 'Height-adjusted ear length tends to increase with age. The study reported r = 0.6. [[K6 s. 469–470]]',
   });
 

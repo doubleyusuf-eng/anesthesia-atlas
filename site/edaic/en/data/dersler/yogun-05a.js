@@ -39,11 +39,11 @@ const YB05A = {
     ['Stable breathing','Predictable breaths','Low flow may be considered','If the breathing pattern is stable and other ventilation criteria are met, a fixed oxygen flow that supplies only part of the inspired volume may be sufficient. [[K7 s. 2506–2507]]']
   ],
   venturi: [
-    ['0,24',4,97],['0,28',6,68],['0,30',6,54],['0,35',8,45],['0,40',12,50],
-    ['0,50',12,33],['0,70',12,19],['0,80',12,16],['1,00',12,12]
+    ['0.24',4,97],['0.28',6,68],['0.30',6,54],['0.35',8,45],['0.40',12,50],
+    ['0.50',12,33],['0.70',12,19],['0.80',12,16],['1.00',12,12]
   ],
   bebek: [
-    ['0,25','0,35'],['0,50','0,45'],['0,75','0,60'],['1,00','0,68']
+    ['0.25','0.35'],['0.50','0.45'],['0.75','0.60'],['1.00','0.68']
   ],
   maske: [
     [608,375,'Exhalation valve','In a non-rebreather mask, at least one exhalation port has a thin flap valve. [[K7 s. 2510]]'],
@@ -139,9 +139,9 @@ ${figure('maske','Trace the gas pathway in the non-rebreather mask','Find the co
 <li><b>Non-rebreather mask.</b> Valves are added between the bag and the mask and to at least one exhalation port. [[K7 s. 2510]] With rapid inspiration, room air can enter from the edge even while the bag is still full; the small reservoir and the leak at the face limit FiO₂. [[K7 s. 2510]]</li></ul>
 <p>Both reservoir masks can be used in a patient with marked hypoxaemia whose spontaneous minute ventilation is relatively normal. [[K7 s. 2510]] At the bedside, watch the bag especially during inspiration, and keep the flow high enough to prevent the bag from collapsing completely. [[K7 s. 2510]] With a well-fitting partial rebreather mask, FiO₂ can be 0.35–0.60 up to 10 L/min, and with ≥15 L/min under ideal breathing conditions it can approach 1.0. [[K7 s. 2510]]</p>
 ${table('Flow–FiO₂ pairings reported for each device (Table 58–2)',['Device','O₂ inflow (L/min)','FiO₂ range'],[
-    ['Cannula','1','0,21–0,24'],['Cannula','2','0,23–0,28'],['Cannula','3','0,27–0,34'],['Cannula','4','0,31–0,38'],['Cannula','5–6','0,32–0,44'],
-    ['Simple mask','5–6','0,30–0,45'],['Simple mask','7–8','0,40–0,60'],['Reservoir mask','5','0,35–0,50'],
-    ['Partial rebreather','7','0,35–0,75'],['Partial rebreather','15','0,65–1,00'],['Non-rebreather','7–15','0,40–1,00']
+    ['Cannula','1','0.21–0.24'],['Cannula','2','0.23–0.28'],['Cannula','3','0.27–0.34'],['Cannula','4','0.31–0.38'],['Cannula','5–6','0.32–0.44'],
+    ['Simple mask','5–6','0.30–0.45'],['Simple mask','7–8','0.40–0.60'],['Reservoir mask','5','0.35–0.50'],
+    ['Partial rebreather','7','0.35–0.75'],['Partial rebreather','15','0.65–1.00'],['Non-rebreather','7–15','0.40–1.00']
   ],2508)}
 <p>Interpret the measurement ranges in this table together with the patient's inspiratory demand and the mask leak. [[K7 s. 2508–2510]]</p></section>
 
@@ -171,7 +171,7 @@ ${figure('sis','Watch the distal end of the T-piece during inspiration','Disappe
 <p>High-output large-volume nebulisers are used to deliver aerosol while providing some control over FiO₂, especially after extubation. [[K7 s. 2513]] The pneumatic jet and the adjustable opening determine how much room air enters the mixture. [[K7 s. 2513]] In many of these devices, the maximum oxygen flow at a source pressure of 50 psi is 15 L/min. [[K7 s. 2513]]</p>
 <p>At the 100% setting no air is added and the output is only 15 L/min, so only a patient breathing slowly with a small tidal volume can receive pure oxygen. [[K7 s. 2513]] High-flow, high-FiO₂ nebulisers were developed to overcome this limitation. [[K7 s. 2513]] At the more commonly used settings of 0.30–0.50, the entrained air lowers FiO₂ while raising the total output to 40–50 L/min. [[K7 s. 2513]]</p>
 ${table('Examples from the device table for the Venturi mask and jet nebuliser (Table 58–2)',['FiO₂','O₂ inflow (L/min)','Total (L/min)'],[
-    ['0,24','4–6',15],['0,28','4–6',45],['0,35','8–10',45],['0,40','8–10',33],['0,50','8–12',33]
+    ['0.24','4–6',15],['0.28','4–6',45],['0.35','8–10',45],['0.40','8–10',33],['0.50','8–12',33]
   ],2508)}
 <p>If the oxygen inflow and the air/oxygen ratio are known, the total output can be calculated. [[K7 s. 2513]] The nebuliser can be connected with wide-bore tubing to a tracheostomy dome or collar, a face tent or a T-piece. [[K7 s. 2513]] In an open system the gas escapes freely around the patient's face or from the distal opening of the T-piece. [[K7 s. 2513]]</p>
 <ul><li><b>Secondary air entrainment.</b> Because there is no valve, the patient may additionally draw in room air. [[K7 s. 2513]] Using a reservoir bag before the T-piece, or a reservoir tube distal to it, keeps a larger volume of gas ready than the nebuliser is delivering at that moment. [[K7 s. 2513]]</li>

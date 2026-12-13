@@ -536,7 +536,7 @@
         s += Y(S, (a0 + a1) / 2, y1 + (siz ? 82 : 48), siz ? 'leaking blood' : 'plug', { a: 'middle', renk: siz ? 'crit' : 'ok', c: 'b' });
         if (ila) { s += p.s === 'd' ? [0, 1, 2, 3, 4].map((i) => { const u = mod(i / 5 + t * 0.25, 1), x = a1 + 10 + i * 13; return P(`M${f(x - u * 40)} ${f(y1 - 6 - Math.sin(u * 3.1) * 26)}q5 -6 10 0t10 0`, 'none', 'clin', 2.2); }).join('') : [0, 1, 2, 3, 4, 5].map((i) => { const u = mod(i / 6 + t * 0.12, 1); return P(`M${f(u * a0)} ${f(M + 30 + u * 50 + (i % 2) * 10)}q5 -6 10 0t10 0`, 'none', 'clin', 2.2); }).join(''); }
         s += Y(S, W / 2, 22, h === 0 ? 'anaemia: platelets stay in the middle of the flow' : h === 1 ? 'intermediate' : 'red cells push platelets towards the wall', { a: 'middle', c: 'b' });
-        const lx = d ? 246 : 474; if (p.s === 'd') s += Y(S, d ? W - 6 : W - 10, d ? y1 + 88 : y1 + 88, '0,3 µg/kg', { a: 'end', renk: 'clin' });
+        const lx = d ? 246 : 474; if (p.s === 'd') s += Y(S, d ? W - 6 : W - 10, d ? y1 + 88 : y1 + 88, '0.3 µg/kg', { a: 'end', renk: 'clin' });
         s += D(d ? 14 : 66, y1 + 86, 0, 'accent') + P(`M${d ? 12 : 62} ${y1 + 80}h12`, 'none', 'accent', 3.4) + Y(S, d ? 30 : 80, y1 + 85, 'GpIIb/IIIa', { renk: 'accent' });
         return s;
       },

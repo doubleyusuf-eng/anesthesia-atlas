@@ -80,7 +80,7 @@
         s += iz(gogus, sat[0], 'basic', 'Chest', k === 1 ? 'Moves in the opposite direction to the abdomen' : '')
           + iz(karin, sat[1], 'basic', 'Abdomen', '')
           + iz(akim, sat[2], 'accent', 'Airflow', ['Coarse vibration', 'No flow', 'High-pitched vibration'][k]);
-        s += S.t(x1, sat[2] + 40, '← 8 sn →', { a: 'end', c: 'k m' });
+        s += S.t(x1, sat[2] + 40, '← 8 s →', { a: 'end', c: 'k m' });
         return s;
       },
       metin: (p) => D[+p.d].metin,
@@ -181,7 +181,7 @@
       dikey: () => [{ x: 50 }],
       ek: (S, p, X, Y) => `<rect x="${X(20)}" y="${Y(60)}" width="${X(100) - X(20)}" height="${Y(50) - Y(60)}" style="fill:${S.renk('warn-soft')};opacity:.8"/>`
         + S.t(X(99), Y(50) + 17, 'PaO₂ 50–60 mmHg', { a: 'end', c: 'k', renk: 'warn' })
-        + S.t(X(45), Y(478), 'Routine 30–60%', { a: 'middle', c: 'k b', renk: 'ok' }) + S.t(X(51), Y(150), '%50', { c: 'k b' })
+        + S.t(X(45), Y(478), 'Routine 30–60%', { a: 'middle', c: 'k b', renk: 'ok' }) + S.t(X(51), Y(150), '50%', { c: 'k b' })
         + (+p.d === 0 ? S.rozet(X(S.dar ? 60 : 76), Y(150), 'SpO₂ maintained, PaCO₂ remains high', { dolgu: 'warn-soft', renk: 'warn' }) : ''),
       noktalar: (p) => [{ x: p.fio2, y: pao2(p.fio2 / 100, MOD[+p.d]), renk: 'clin' }],
       okuma: (p) => `${D[+p.d].metin} <br><b>Model:</b> PaO₂ ≈ ${Math.round(pao2(p.fio2 / 100, MOD[+p.d]))} mmHg at ${p.fio2}% oxygen. The curves are schematic; the shunt fraction and PaCO₂ are example values, while 30–60%, 50%, 100% and 50–60 mmHg are taken from the book. [[K7 s. 2443–2445]]`,
@@ -257,7 +257,7 @@
             + `<rect x="${gx}" y="${Y(80)}" width="30" height="${Y(70) - Y(80)}" style="fill:${S.renk('warn-soft')}"/>`
             + `<rect x="${gx + 6}" y="${Y(basinc)}" width="18" height="${Y(40) - Y(basinc)}" rx="4" style="fill:${S.renk(basinc >= 80 ? 'ok' : 'crit')};opacity:.75"/>`;
           s += P(S, `M${gx - 6} ${Y(100)}H${gx + 36}`, null, 'ink', 2) + S.t(gx + 42, Y(100) + 5, 'Baseline', { c: 'k b' })
-            + S.t(gx + 42, Y(75) + 5, '−%20–30', { c: 'k b', renk: 'warn' })
+            + S.t(gx + 42, Y(75) + 5, '−20–30%', { c: 'k b', renk: 'warn' })
             + S.t(gx + 15, 30, 'Arterial pressure', { a: 'middle', c: 'k b' })
             + S.t(gx - 8, Y(basinc) + 5, Math.round(basinc) + '\x25', { a: 'end', c: 'b', renk: basinc >= 80 ? 'ok' : 'crit' });
         } else {
@@ -266,7 +266,7 @@
             + `<rect x="${X(70)}" y="${gy}" width="${X(80) - X(70)}" height="26" style="fill:${S.renk('warn-soft')}"/>`
             + `<rect x="${X(40)}" y="${gy + 6}" width="${X(basinc) - X(40)}" height="14" rx="4" style="fill:${S.renk(basinc >= 80 ? 'ok' : 'crit')};opacity:.75"/>`;
           s += P(S, `M${X(100)} ${gy - 6}V${gy + 32}`, null, 'ink', 2) + S.t(X(100), gy + 50, 'Baseline', { a: 'middle', c: 'k b' })
-            + S.t(X(75), gy + 50, '−%20–30', { a: 'middle', c: 'k b', renk: 'warn' })
+            + S.t(X(75), gy + 50, '−20–30%', { a: 'middle', c: 'k b', renk: 'warn' })
             + S.t(20, gy - 12, 'Arterial pressure (relative to baseline)', { c: 'k b' })
             + S.t(X(basinc), gy + 74, Math.round(basinc) + '\x25', { a: 'middle', c: 'b', renk: basinc >= 80 ? 'ok' : 'crit' });
         }
@@ -296,9 +296,9 @@
       param: [{ id: 'baz', ad: 'Patient\'s baseline systolic pressure', min: 100, max: 180, adim: 5, deger: 130, birim: 'mmHg' }],
       egriler: [{ f: egri, renk: 'clin', w: 3.5 }],
       bolgeler: () => [{ x1: 0, x2: 30, ad: 'First 30 min', renk: 'accent-soft' }],
-      yatay: (p) => [{ y: p.baz, ad: 'Baseline', renk: 'ok' }, { y: p.baz * 1.3, ad: '+%30', renk: 'crit' }],
+      yatay: (p) => [{ y: p.baz, ad: 'Baseline', renk: 'ok' }, { y: p.baz * 1.3, ad: '+30%', renk: 'crit' }],
       ek: (S, p, X, Y) => `<rect x="${X(0)}" y="${Y(p.baz * 1.3)}" width="${X(60) - X(0)}" height="${Y(p.baz * 1.2) - Y(p.baz * 1.3)}" style="fill:${S.renk('crit-soft')};opacity:.7"/>`
-        + S.t(X(59), Y(p.baz * 1.2) + 16, '+%20', { a: 'end', c: 'k', renk: 'crit' })
+        + S.t(X(59), Y(p.baz * 1.2) + 16, '+20%', { a: 'end', c: 'k', renk: 'crit' })
         + S.ok([[X(31), Y(egri(30, p)) - 30], [X(33), Y(egri(33, p)) - 6]], { renk: 'clin', w: 2 })
         + S.t(X(31), Y(egri(30, p)) - 36, ['Remove the cause', 'Treat to baseline', 'Infusion titration'][+p.d], { a: 'middle', c: 'k b', renk: 'clin' })
         + (+p.d === 2 ? S.rozet(X(48), S.dar ? Y(96) : Y(p.baz * 1.3) - 40, 'Arterial catheter', { dolgu: 'clin-soft', renk: 'clin' }) : ''),
@@ -439,7 +439,7 @@
     const AS = [['Traction', '3 days'], ['Before', 'surgery'], ['Sedation', '+ albumin'], ['Esmolol', 'given slowly'], ['PACU', '']];
     const NAB = [[100, 126], 150, 144, 120, 124];
     const SIS = [[150, 170], 160, null, null, 105], DIA = [[70, 90], 95, null, null, 40];
-    const ISI = ['37,5–38,7', '38,1', '–', '–', '38,8 R'], ESM = [0, 0, 0, 300, 500];
+    const ISI = ['37.5–38.7', '38.1', '–', '–', '38.8 R'], ESM = [0, 0, 0, 300, 500];
     const GOR = [1, 2, 4, 5];
     return SEKIL.adim(el, {
       baslik: 'Femoral fracture case: pulse, blood pressure, temperature and esmolol', vb: [640, 360], vbDar: [360, 420], oto: false,

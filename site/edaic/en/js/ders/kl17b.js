@@ -191,8 +191,8 @@
       + R(S, x0, y + 6, v * sc, 20, { f: sec ? 'crit' : 'muted', op: sec ? 0.85 : 0.45 })
       + S.t(x0 + v * sc + 8, y + 21, deg, { c: 'k b', renk: sec ? 'crit' : 'muted' });
     let s = S.t(x0, 24, 'Incidence of prosthetic hip dislocation', { c: 'b' });
-    s += bar(48, 'After primary THA', 3, '%3', p.tip === 'primer');
-    s += bar(96, 'After revision', 20, '%20', p.tip === 'rev');
+    s += bar(48, 'After primary THA', 3, '3%', p.tip === 'primer');
+    s += bar(96, 'After revision', 20, '20%', p.tip === 'rev');
     s += S.t(x0, 158, 'Likelihood of revision (relative)', { c: 'b' });
     const bar2 = (y, ad, v, deg, sec) => S.t(x0, y, ad, { c: 'k' })
       + R(S, x0, y + 6, v * 90, 20, { f: sec ? 'accent' : 'muted', op: sec ? 0.85 : 0.45 })

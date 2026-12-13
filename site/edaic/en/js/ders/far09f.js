@@ -64,7 +64,7 @@
         if(azot) svg+=S.daire(...son,4,{dolgu:'clin',renk:'paper'});
       }
       return svg + yazi(S, m, 39, 'Zeolite bed') + yazi(S, 49, 163, 'Air') +
-        yazi(S, w-48, 163, '≈ %97 O₂') + yazi(S,m,220,azot?'N₂ retained on the surface':'O₂ passes through the bed');
+        yazi(S, w-48, 163, '≈ 97% O₂') + yazi(S,m,220,azot?'N₂ retained on the surface':'O₂ passes through the bed');
     },
     metin: p => p.durum === 'Nitrogen' ? 'The zeolite surface adsorbs the nitrogen in the air. [[K3 s. 134]]' :
       'As nitrogen is retained, the oxygen fraction in the outlet gas reaches about 97%. [[K3 s. 134]]'

@@ -120,7 +120,7 @@
       // kategori ölçeği
       const by = dar ? 452 : 182, X = (v) => gx0 + ((v - 0.5) / 3) * (gx1 - gx0);
       s += S.kutu(X(0.5), by, X(0.7) - X(0.5), 12, { dolgu: 'crit', renk: 'crit', r: 2, w: 1 }) + S.kutu(X(0.7), by, X(2.5) - X(0.7), 12, { dolgu: 'warn-soft', renk: 'warn', r: 2, w: 1 }) + S.kutu(X(2.5), by, X(3.5) - X(2.5), 12, { dolgu: 'ok-soft', renk: 'ok', r: 2, w: 1 });
-      s += S.t(X(0.5), by + 30, 'Critical 0.5–0.7', { c: 'k', renk: 'crit' }) + S.t(X(2.5), by + 30, '2,5', { a: 'middle', c: 'k m' }) + S.t(X(3.5), by + 30, '3,5 cm²', { a: 'end', c: 'k m' });
+      s += S.t(X(0.5), by + 30, 'Critical 0.5–0.7', { c: 'k', renk: 'crit' }) + S.t(X(2.5), by + 30, '2.5', { a: 'middle', c: 'k m' }) + S.t(X(3.5), by + 30, '3.5 cm²', { a: 'end', c: 'k m' });
       s += S.cizgi([[X(a) - 7, by - 10], [X(a) + 7, by - 10], [X(a), by - 1]], { dolgu: 'ink', renk: 'ink', w: 1 }) + S.t(cl(X(a), gx0 + 26, gx1 - 26), by - 14, virg(a) + ' cm²', { a: 'middle', c: 'b k' });
       // kısa eksen görüntüsü
       const kx = dar ? 92 : 424, ky = dar ? 532 : 276;
@@ -272,7 +272,7 @@
         s += S.kutu(q(40), P0 + 146, q(60) - q(40), 22, { dolgu: 'warn-soft', renk: 'warn', r: 2, w: 1 });
         s += S.kutu(q(60), P0 + 146, q(80) - q(60), 22, { dolgu: 'crit-soft', renk: 'crit', r: 2, w: 1, yazi: 'Severe', yc: 'b k' });
         s += S.cizgi([[q(rf) - 7, P0 + 135], [q(rf) + 7, P0 + 135], [q(rf), P0 + 145]], { dolgu: 'ink', renk: 'ink', w: 1 });
-        s += S.t(q(40), P0 + 188, '%40', { a: 'middle', c: 'k m' }) + S.t(q(60), P0 + 188, '%60', { a: 'middle', c: 'k m' });
+        s += S.t(q(40), P0 + 188, '40%', { a: 'middle', c: 'k m' }) + S.t(q(60), P0 + 188, '60%', { a: 'middle', c: 'k m' });
       } else {
         s += S.rozet(px + W / 2, P0 + 92, 'LVEDP abruptly ↑', { dolgu: 'crit-soft', renk: 'crit' });
         s += S.rozet(px + W / 2, P0 + 126, 'Pulmonary venous congestion', { dolgu: 'crit-soft', renk: 'crit' });
@@ -569,7 +569,7 @@
       const xt = lerp(x0, x1, (t % 10) / 10);
       s += S.cizgi([[xt, gy0], [xt, gy1]], { renk: 'muted', w: 1 }) + S.daire(xt, Yi(inr(xt)), 5.5, { dolgu: 'accent', renk: 'paper', w: 1.6 });
       // zaman etiketleri
-      const lab = [['stop', '−72/−48 sa', r !== 'ac'], ['inr2', 'INR < 2.0', r === 'yu'], ['h46', '−6/−4 sa', r === 'yu'], ['surg', 'Surgery', true], ['kan', dar ? 'Bleeding allows' : 'When bleeding allows', r !== 'ac' || true], ['varf', 'Warfarin', true]];
+      const lab = [['stop', '−72/−48 h', r !== 'ac'], ['inr2', 'INR < 2.0', r === 'yu'], ['h46', '−6/−4 h', r === 'yu'], ['surg', 'Surgery', true], ['kan', dar ? 'Bleeding allows' : 'When bleeding allows', r !== 'ac' || true], ['varf', 'Warfarin', true]];
       lab.forEach(([kk, tx, on], i) => {
         const x = X[kk], cr = kk === 'surg', ly = gy1 + 20 + (i % 2) * 18;
         s += S.cizgi([[x, yv - 2], [x, gy1 + 4 + (i % 2) * 18]], { renk: cr ? 'ink' : 'muted', w: cr ? 2.4 : 1, kesik: !cr, soluk: !cr && !on });

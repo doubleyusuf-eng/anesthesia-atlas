@@ -92,7 +92,7 @@
       ciz: (S, t, p) => {
         const m = DEK75_TIME(p.z), log = v => Math.log(v) / Math.log(1576800);
         let s = S.t(S.w / 2, 24, DEK75_FMT(m), { a: 'middle', c: 'b' });
-        const ticks = [[1, '1 dk'], [60, '1 sa'], [1440, '1 day'], [5760, '4 days'], [40320, '4 weeks'], [144000, '100 days'], [525600, '1 year']];
+        const ticks = [[1, '1 min'], [60, '1 h'], [1440, '1 day'], [5760, '4 days'], [40320, '4 weeks'], [144000, '100 days'], [525600, '1 year']];
         if (S.dar) {
           const Y = v => 88 + 440 * log(v);
           s += S.t(113, 52, 'HVGR', { c: 'b' }) + S.t(260, 52, 'GVHR', { c: 'b' });

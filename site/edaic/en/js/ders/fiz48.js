@@ -214,7 +214,7 @@
       if (cpp <= L) { h = 34; et = 'maximally dilated: cannot dilate further'; cv = 'CVR lowest'; }
       else if (cpp >= U) { h = 10; et = 'maximally constricted: pressure overcomes resistance'; cv = 'CVR highest'; }
       else { h = 34 - (24 * (cpp - L)) / (U - L); const m = Math.abs(cpp - mid) < (U - L) * 0.08; et = m ? 'intermediate diameter' : cpp > mid ? 'wall tension ↑ → constricts' : 'wall tension ↓ → dilates'; cv = m ? 'CVR intermediate' : cpp > mid ? 'CVR ↑' : 'CVR ↓'; }
-      if (R.e) { R.e.textContent = et; R.c.textContent = cv; R.f.textContent = 'CBF ' + Math.round(v) + ' mL/100 g/dk'; }
+      if (R.e) { R.e.textContent = et; R.c.textContent = cv; R.f.textContent = 'CBF ' + Math.round(v) + ' mL/100 g/min'; }
       if (art) art.set(h, v);
       if (grCap) { capYaz(el, grCap); return; }
       if (cpp < L) capYaz(el, `<b>CPP ${Math.round(cpp)} mmHg: below the lower limit.</b> The arterioles are maximally dilated; CBF falls below 50 mL/100 g/min and cerebral ischaemia develops. [[K1 s. 202]]`);
@@ -291,7 +291,7 @@
     };
     const guncelle = () => {
       const vi = Math.round(v);
-      el.querySelector('[data-v=cbf]').textContent = vi + ' mL/100 g/dk';
+      el.querySelector('[data-v=cbf]').textContent = vi + ' mL/100 g/min';
       const { Ty, T1 } = R;
       R.d.setAttribute('y', Ty(vi)); R.d.setAttribute('height', Math.max(0, T1 - Ty(vi) + 8));
       const renk = vi < 20 ? 'crit' : vi < 50 ? 'warn' : 'v';
@@ -382,7 +382,7 @@
         <g data-e="dg"></g><g data-e="dw"></g><g data-e="dl"></g>
         <g data-e="ma" transform="translate(${ax.toFixed(0)} ${ay.toFixed(0)})"><rect class="f48-mini-w" x="-16" y="-9" width="32" height="18" rx="3"/><rect class="f48-mini-l" data-e="mal" x="-16" width="32"/></g>
         ${rz}
-        ${tx(cx + 10, cy + 6, 'White matter 20', 'f48-t f48-halo2', 'middle')}${tx(cx + 10, cy + 23, 'mL/100 g/dk', 'f48-ts f48-halo2', 'middle')}
+        ${tx(cx + 10, cy + 6, 'White matter 20', 'f48-t f48-halo2', 'middle')}${tx(cx + 10, cy + 23, 'mL/100 g/min', 'f48-ts f48-halo2', 'middle')}
         ${tx(cx + rx, cy + ry + 22, 'Grey matter (cortex) 70 mL/100 g/min', 'f48-t f48-c-vt', 'end')}
         ${tx(4, dar ? 12 : 16, 'local flow ↑, O₂ delivery ↑', 'f48-t f48-c-acc', 'start', ' data-e="yt"')}
       </svg>`;
@@ -420,7 +420,7 @@
       if (!R.b1) return;
       if (R.dar) { const w = 1.4 * oran; R.b1.setAttribute('width', w); R.b2.setAttribute('width', w); }
       else { const h = 1.2 * oran; [R.b1, R.b2].forEach((b) => { b.setAttribute('y', 250 - h); b.setAttribute('height', h); }); R.n50.setAttribute('y', 250 - h - 24); }
-      R.n50.textContent = gl === 'n' ? '≈ 50 mL/100 g/dk' : '';
+      R.n50.textContent = gl === 'n' ? '≈ 50 mL/100 g/min' : '';
       if (R.dar) R.n50.textContent = '';
     };
     const noktalar = (dt) => {
@@ -480,7 +480,7 @@
         <line class="f48-kesik" x1="${P.x0}" x2="${P.x1}" y1="${P.Y(50)}" y2="${P.Y(50)}"/>${tx(P.x1, P.Y(50) - 5, 'normal CBF', 'f48-ts', 'end')}
         <path class="${k ? 'f48-soluk' : 'f48-egri'}" d="${yolD(P, (x) => co2F(x, 0), 0, 15)}"/>
         ${k ? `<path class="f48-egri-k" d="${yolD(P, (x) => co2F(x, 2), 0, 15)}"/>${tx(P.X(10.6), P.Y(72), 'Chronic', 'f48-ts f48-c-warnt', 'start')}${tx(P.X(10.6), P.Y(72) + 13, 'hypercapnia', 'f48-ts f48-c-warnt', 'start')}` : ''}
-        ${tx(P.X(5.75), P.Y(80), 'linear:', 'f48-ts f48-c-vt', 'end')}${tx(P.X(5.75), P.Y(80) + 13, '3,5–8 kPa', 'f48-ts f48-c-vt', 'end')}
+        ${tx(P.X(5.75), P.Y(80), 'linear:', 'f48-ts f48-c-vt', 'end')}${tx(P.X(5.75), P.Y(80) + 13, '3.5–8 kPa', 'f48-ts f48-c-vt', 'end')}
         ${tx(P.X(11.5), P.Y(90) - 7, 'maximally dilated', 'f48-ts', 'middle')}${tx(P.X(1.75), P.Y(25) - 7, 'maximally constricted', 'f48-ts', 'middle')}
         ${imlec}</svg>`;
     };
@@ -503,7 +503,7 @@
       yer(kC, P1, co2, c1); yer(kO, P2, o2, c2);
       const h = top <= 50 ? 10 + (12 * (top - 25)) / 25 : 22 + (12 * (top - 50)) / 50;
       art.set(clamp(h, 10, 34), top);
-      tC.textContent = 'CBF ≈ ' + Math.round(top); tC2.textContent = 'mL/100 g/dk';
+      tC.textContent = 'CBF ≈ ' + Math.round(top); tC2.textContent = 'mL/100 g/min';
       const alkY = co2 < 3.5;
       hring.style.display = alkY ? '' : 'none';
       if (alkY !== alkOn) {
@@ -561,7 +561,7 @@
     kG.innerHTML = `<svg class="f48-svg" viewBox="0 0 380 240" role="img" aria-label="CBF, O₂ content and O₂ delivery to the brain against haematocrit">
       ${eksen(P, [0.2, 0.3, 0.4, 0.5], [], 'Haematocrit', '', (v) => fmt(v, 1))}
       ${tx(P.x0 - 5, P.y1 + 8, 'high', 'f48-ts', 'end')}${tx(P.x0 - 5, P.y0 - 2, 'low', 'f48-ts', 'end')}
-      <line class="f48-kesik" x1="${P.X(0.3)}" x2="${P.X(0.3)}" y1="${P.y0}" y2="${P.y1}"/>${tx(P.X(0.3) + 5, P.y0 - 8, 'optimum 0,3', 'f48-ts f48-c-acc', 'start')}
+      <line class="f48-kesik" x1="${P.X(0.3)}" x2="${P.X(0.3)}" y1="${P.y0}" y2="${P.y1}"/>${tx(P.X(0.3) + 5, P.y0 - 8, 'optimum 0.3', 'f48-ts f48-c-acc', 'start')}
       <path class="f48-egri" d="${yolD(P, (x) => cbf(x) / cMax, 0.15, 0.55)}"/>
       <path class="f48-egri-ok" d="${yolD(P, (x) => ic(x) / iMax, 0.15, 0.55)}"/>
       <path class="f48-egri-acc" d="${yolD(P, sun, 0.15, 0.55)}"/>

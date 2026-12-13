@@ -60,7 +60,7 @@
       const x = dalgaKonumu[p.secim];
       return [{ x, y: safTepe(x), renk: 'basic' }, { x, y: karisimTepe(x), renk: 'clin' }];
     },
-    ek: (S, p, X, Y) => S.t(X(0.46), Y(0) + 20, '4,28', ortada)
+    ek: (S, p, X, Y) => S.t(X(0.46), Y(0) + 20, '4.28', ortada)
       + S.t(X(0.21), Y(1.01), 'CO₂', { renk: 'basic', c: 'b' })
       + S.t(X(0.61), Y(0.82), 'Mixture', { renk: 'clin', c: 'b' }),
     okuma: p => (p.secim === 'CO₂ peak'

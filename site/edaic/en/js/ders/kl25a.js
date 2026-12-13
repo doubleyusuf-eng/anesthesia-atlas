@@ -271,11 +271,11 @@
   /* ---------- 3) Kristalloid / kolloid: kapiller → interstisyum → hücre ---------- */
   const KR_VERI = {
     dengeli: {
-      ad: 'Balanced crystalloid', renk: 'accent', ivsOran: 0.25, issOran: 0.75, icsOran: 0, t12: 't½ 20–30 dk', cl: [98, 112], clAd: 'PlasmaLyte 98 · LR 109 · Ringer\'s acetate 112',
+      ad: 'Balanced crystalloid', renk: 'accent', ivsOran: 0.25, issOran: 0.75, icsOran: 0, t12: 't½ 20–30 min', cl: [98, 112], clAd: 'PlasmaLyte 98 · LR 109 · Ringer\'s acetate 112',
       metin: 'Balanced electrolyte solutions distribute through the whole extracellular space (intravascular t½ 20–30 min); because they contain lactate, acetate or gluconate in place of chloride, they reduce the risk of hyperchloraemic acidosis in large volumes. [[K7 s. 2246]][[K7 s. 2251–2253]]'
     },
     salin: {
-      ad: '0.9% NaCl', renk: 'warn', ivsOran: 0.25, issOran: 0.75, icsOran: 0, t12: 't½ 20–30 dk', cl: [154, 154], clAd: '0.9% NaCl 154 · no HCO₃⁻',
+      ad: '0.9% NaCl', renk: 'warn', ivsOran: 0.25, issOran: 0.75, icsOran: 0, t12: 't½ 20–30 min', cl: [154, 154], clAd: '0.9% NaCl 154 · no HCO₃⁻',
       metin: 'Normal saline also distributes through the extracellular space; in large volumes its high chloride and lack of bicarbonate may contribute to hyperchloraemic metabolic acidosis and perioperative AKI; it is preferred in hypochloraemic alkalosis and for diluting PRBC. [[K7 s. 2252]]'
     },
     d5w: {
@@ -283,7 +283,7 @@
       metin: 'D5W is used to replace pure water deficits and as maintenance fluid in sodium-restricted patients; hypotonic solutions are given slowly to prevent haemolysis (the proportions distributed into cells are schematic, not given in the book). [[K7 s. 2252]]'
     },
     kolloid: {
-      ad: 'Colloid', renk: 'clin', ivsOran: 0.85, issOran: 0.15, icsOran: 0, t12: 't½ 3–6 sa', cl: [145, 154], clAd: 'Saline carrier: Cl⁻ 145–154',
+      ad: 'Colloid', renk: 'clin', ivsOran: 0.85, issOran: 0.15, icsOran: 0, t12: 't½ 3–6 h', cl: [145, 154], clAd: 'Saline carrier: Cl⁻ 145–154',
       metin: 'Colloids stay largely in the vessels by preserving oncotic pressure (t½ 3–6 h); they close an intravascular deficit with 1/3–1/4 of the crystalloid volume, but because most are supplied in normal saline they too can cause hyperchloraemic acidosis. [[K7 s. 2246]][[K7 s. 2251]][[K7 s. 2253–2254]]'
     }
   };
@@ -440,7 +440,7 @@
         s += P(S, `M81 52 H103 V62 H81 Z`, 'clin', 'none', 0);
         s += P(S, `M214 36 V150`, 'none', 'muted', 10) + P(S, `M214 36 V150`, 'none', 'paper', 6) + P(S, `M214 ${150 - 92} V150`, 'none', 'crit', 4);
         s += S.daire(214, 160, 9, { dolgu: 'crit', renk: 'muted' });
-        s += S.t(230, 64, '60°C', { c: 'b', renk: 'crit' }) + S.t(230, 86, '≥10 sa', { c: 'k b' });
+        s += S.t(230, 64, '60°C', { c: 'b', renk: 'crit' }) + S.t(230, 86, '≥10 h', { c: 'k b' });
         s += S.t(92, 196, 'Risk of hepatitis/viral transmission ↓', { a: 'middle', c: 'k' });
         return s;
       },
@@ -610,10 +610,10 @@
     egriler: [
       { f: (x) => (x <= 10 ? 4 * x : NaN), renk: 'accent', w: 4 },
       { f: (x) => (x >= 10 && x <= 20 ? idameF(x) : NaN), renk: 'basic', w: 4 },
-      { f: (x) => (x >= 20 ? idameF(x) : NaN), ad: '+1 mL/kg/sa (>20 kg)', adYer: 0.22, renk: 'clin', w: 4 }
+      { f: (x) => (x >= 20 ? idameF(x) : NaN), ad: '+1 mL/kg/h (>20 kg)', adYer: 0.22, renk: 'clin', w: 4 }
     ],
     dikey: (p) => [{ x: p.kg, ad: p.kg + ' kg', renk: 'muted' }],
-    yatay: (p) => [{ y: idameF(p.kg), ad: idameF(p.kg) + ' mL/sa', renk: 'accent' }],
+    yatay: (p) => [{ y: idameF(p.kg), ad: idameF(p.kg) + ' mL/h', renk: 'accent' }],
     noktalar: (p) => [
       { x: 25, y: 65, renk: 'basic' },
       { x: 70, y: 110, renk: 'basic' },
@@ -741,7 +741,7 @@
       }
       s += S.t(14, 18, 'Hct', { c: 'k b' });
       s += hctTup(S, 30, 32, 210, p.h0, ['Preop', p.h0 + '\x25']) + hctTup(S, 74, 32, 210, ht, ['Target', ht + '\x25']);
-      s += S.t(104, 270, '— %24', { c: 'k', renk: 'warn' });
+      s += S.t(104, 270, '— 24%', { c: 'k', renk: 'warn' });
       s += S.t(112, 18, 'Blood volume', { c: 'k b' });
       s += sutun(118, 32, 40, 210);
       s += S.ok([[268, 178], [306, 178]], { renk: 'crit', w: 2.4 });

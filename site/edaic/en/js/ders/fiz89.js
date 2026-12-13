@@ -258,12 +258,12 @@
         ciz: (S) => {
           const cx = S.w / 2;
           if (S.dar) {
-            return S.kutu(20, 20, 340, 74, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Mild perioperative hypothermia', '(34,0–36,5 °C)'], lh: 22 })
+            return S.kutu(20, 20, 340, 74, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Mild perioperative hypothermia', '(34.0–36.5 °C)'], lh: 22 })
               + S.ok([[cx, 94], [cx, 134]], { renk: 'crit' })
               + S.kutu(20, 136, 340, 108, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Myocardial ischaemia and infarction', 'Arrhythmias', 'Viscosity ↑ · HbO₂ curve shifts left · LV work ↑'], yc: 'k', lh: 24 })
               + S.rozet(cx, 290, 'Perioperative cardiac morbidity ↑', { dolgu: 'crit-soft', renk: 'crit', w: 280 });
           }
-          return S.kutu(28, 72, 196, 108, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Mild perioperative', 'hypothermia', '(34,0–36,5 °C)'], lh: 22 })
+          return S.kutu(28, 72, 196, 108, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Mild perioperative', 'hypothermia', '(34.0–36.5 °C)'], lh: 22 })
             + S.ok([[224, 126], [278, 126]], { renk: 'crit' })
             + S.kutu(280, 52, 332, 148, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Myocardial ischaemia and infarction', 'Arrhythmias', 'HbO₂ curve shifts left · viscosity ↑ → LV work ↑'], yc: 'k', lh: 26 });
         },
@@ -306,7 +306,7 @@
               + S.kutu(20, 172, 340, 62, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Humidification of inspired gases'], yc: 'k' })
               + S.ok([[cx, 234], [cx, 276]], { renk: 'ok' })
               + S.akis([[cx, 234], [cx, 276]], t, { renk: 'ok', n: 2, hiz: 0.6 })
-              + S.kutu(40, 278, 300, 60, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Normothermia maintained', '36,5–37,5 °C'], lh: 22 });
+              + S.kutu(40, 278, 300, 60, { dolgu: 'accent-soft', renk: 'accent', yazi: ['Normothermia maintained', '36.5–37.5 °C'], lh: 22 });
           }
           return S.kutu(22, 24, 274, 62, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Active warming: forced-air', 'warmers and heated mattresses'], yc: 'k', lh: 20 })
             + S.kutu(22, 102, 274, 62, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Warming of intravenous fluids and', 'blood products'], yc: 'k', lh: 20 })

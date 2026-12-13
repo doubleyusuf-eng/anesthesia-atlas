@@ -163,12 +163,12 @@ ${ag01eSekil('steroid','If a suspension particle reaches an arterial branch')}
 <p>Each card first lists the routes of administration, followed by relative glucocorticoid and mineralocorticoid potency, equivalent dose and half-life. [[K7 s. 2034]]</p>
 <div class="ag01e-kartlar">${[
   ['Hydrocortisone','Oral, injection, topical','1','1','20','8–12'],
-  ['Prednisone','Oral','4','0,8','5','12–36'],
-  ['Prednisolone','Oral, injection','4','0,8','5','12–36'],
-  ['Methylprednisolone','Oral, injection, topical','5','0,5','4','12–36'],
-  ['Triamcinolone','Oral, injection, topical','5','0,5','4','12–36'],
-  ['Betamethasone','Oral, injection, topical','25','0','0,75','36–72'],
-  ['Dexamethasone','Oral, injection, topical','25','0','0,75','36–72'],
+  ['Prednisone','Oral','4','0.8','5','12–36'],
+  ['Prednisolone','Oral, injection','4','0.8','5','12–36'],
+  ['Methylprednisolone','Oral, injection, topical','5','0.5','4','12–36'],
+  ['Triamcinolone','Oral, injection, topical','5','0.5','4','12–36'],
+  ['Betamethasone','Oral, injection, topical','25','0','0.75','36–72'],
+  ['Dexamethasone','Oral, injection, topical','25','0','0.75','36–72'],
 ].map(([ad,yol,g,m,doz,saat]) => '<div class="card"><h4>'+ad+'</h4><p>'+yol+'<br>Glucocorticoid potency '+g+' · Mineralocorticoid potency '+m+'<br>Equivalent dose '+doz+' mg · Half-life '+saat+' h. [[K7 s. 2034]]</p></div>').join('')}</div>
 </section>
 <section class="wrap blk ders-sec" id="ag01e-lokal">

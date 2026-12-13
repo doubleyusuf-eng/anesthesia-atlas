@@ -183,7 +183,7 @@
     secenek: { id: 'b', ad: 'Symptoms of hyperviscosity', liste: [{ d: '0', ad: 'No symptoms' }, { d: '1', ad: 'Symptoms present' }] },
     egriler: [{ f: eKap, ad: 'Oxygen-carrying capacity', renk: 'ok' }, { f: eVis, ad: 'Blood viscosity', renk: 'warn' }, { f: eSun, ad: 'Oxygen delivery', renk: 'accent', w: 4 }],
     noktalar: (p) => [{ x: p.h, y: eSun(p.h), ad: 'Selected' }],
-    dikey: () => [{ x: 65, ad: '%65' }],
+    dikey: () => [{ x: 65, ad: '65%' }],
     okuma: (p) => {
       const rz2 = (a, c) => `<b style="color:var(--${c})">${a}.</b> `;
       const not = '<br><small>Erythropoietin ↑ (kidney) → red cell mass ↑ [[K7 s. 780]]</small>';
@@ -513,7 +513,7 @@
       const gx = px + 52, gy = py + 14, gw = pw - 60, gh = S.dar ? 150 : 170;
       const X = (o) => gx + (o - 0.5) / 2.5 * gw, Y = (v) => gy + gh - v * gh;
       s += S.cizgi([[gx, gy], [gx, gy + gh], [gx + gw, gy + gh]], { renk: 'muted', w: 1.4 });
-      s += S.t(gx - 8, gy + 10, ['Right-to-left', 'to the left', 'shunt'], { a: 'end', c: 'k m', lh: 14 }) + S.t(gx + gw, gy + gh + 30, 'SVR/PVR →', { a: 'end', c: 'k m' }) + S.t(gx, gy + gh + 16, '0,5', { a: 'middle', c: 'k' }) + S.t(gx + gw, gy + gh + 16, '3', { a: 'middle', c: 'k' });
+      s += S.t(gx - 8, gy + 10, ['Right-to-left', 'to the left', 'shunt'], { a: 'end', c: 'k m', lh: 14 }) + S.t(gx + gw, gy + gh + 30, 'SVR/PVR →', { a: 'end', c: 'k m' }) + S.t(gx, gy + gh + 16, '0.5', { a: 'middle', c: 'k' }) + S.t(gx + gw, gy + gh + 16, '3', { a: 'middle', c: 'k' });
       [0, 50, 100].forEach((o2) => { const pts = []; for (let o = 0.5; o <= 3.001; o += 0.25) pts.push([X(o), Y(kmsSant(o2, o))]); s += S.cizgi(pts, { renk: 'muted', w: 1, kesik: true }); });
       const cur = []; for (let o = 0.5; o <= 3.001; o += 0.1) cur.push([X(o), Y(kmsSant(ob, o))]);
       s += S.kutu(gx + 1, Y(ob / 100), gw - 1, gh - (Y(ob / 100) - gy), { dolgu: 'warn-soft', renk: 'none', r: 0 });

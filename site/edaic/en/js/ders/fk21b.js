@@ -144,7 +144,7 @@
     baslik: 'EEG frequency bands and depth of anaesthesia (burst suppression)',
     vb: [640, 240], vbDar: [360, 260],
     secenek: sec('bant', 'Band / State', [
-      ['delta', 'δ (0,5–4 Hz)'],
+      ['delta', 'δ (0.5–4 Hz)'],
       ['theta', 'θ (4–8 Hz)'],
       ['alpha', 'α (8–13 Hz)'],
       ['beta', 'β (13–22 Hz)'],

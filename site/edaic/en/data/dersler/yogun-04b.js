@@ -111,7 +111,7 @@ ${yb04bSekil('fena','How do oliguria and a drug history change the interpretatio
 <p><b>The renal failure index</b> is found by dividing urinary sodium by the urine/plasma creatinine ratio and is a sensitive indicator of failure. [[K7 s. 2477]]</p>
 <table class="yb04b-tablo"><caption>Prerenal and renal patterns in a urine sample · K7 Table 57–2</caption><thead><tr><th scope="col">Measurement</th><th scope="col">Prerenal</th><th scope="col">Renal</th></tr></thead><tbody>
 ${[
-  ['Specific gravity','>1,018','<0.012* in print'],['Osmolality (mmol/kg)','>500','<350'],['Urine/plasma urea nitrogen','>8','<3'],
+  ['Specific gravity','>1.018','<0.012* in print'],['Osmolality (mmol/kg)','>500','<350'],['Urine/plasma urea nitrogen','>8','<3'],
   ['Urine/plasma creatinine','>40','<20'],['Urinary sodium (mEq/L)','<10','>40'],['FENa (%)','<1','>3'],['Renal failure index','<1','>1']
 ].map(([ad,pre,ren])=>`<tr><th scope="row">${ad}</th><td>${yb04bGuvenli(pre)}</td><td>${yb04bGuvenli(ren)} [[K7 s. 2477]]</td></tr>`).join('')}
 </tbody></table>

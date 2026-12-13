@@ -427,7 +427,7 @@
       // şerit 1
       s += `<rect x="${x0}" y="${by(0)}" width="${S.f(X(1) - x0 - 2)}" height="${hh}" rx="6" style="fill:${S.renk('ok-soft')};stroke:${S.renk('ok')};stroke-width:1.4"/>`
         + `<rect x="${S.f(X(1))}" y="${by(0)}" width="${S.f(x1 - X(1))}" height="${hh}" rx="6" style="fill:${S.renk('crit-soft')};stroke:${S.renk('crit')};stroke-width:1.4"/>`
-        + S.t((x0 + X(1)) / 2, by(0) + 21, '24 sa', { a: 'middle', c: 'k b' }) + S.t((X(1) + x1) / 2, by(0) + 21, 'Avoid: hyperkalaemia', { a: 'middle', c: 'k b' });
+        + S.t((x0 + X(1)) / 2, by(0) + 21, '24 h', { a: 'middle', c: 'k b' }) + S.t((X(1) + x1) / 2, by(0) + 21, 'Avoid: hyperkalaemia', { a: 'middle', c: 'k b' });
       // şerit 2: K salınımı (şematik)
       const kp = []; for (let d = 1; d <= 42; d += 0.5) kp.push([X(d), by(1) + hh - (hh - 4) * sst(1, 7, d)]);
       s += S.cizgi([ [X(1), by(1) + hh], ...kp, [x1, by(1) + hh]], { renk: 'crit', w: 1.8, dolgu: 'crit-soft' }) + S.cizgi([ [x0, by(1) + hh], [x1, by(1) + hh]], { renk: 'line', w: 1 })

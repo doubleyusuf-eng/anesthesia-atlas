@@ -96,7 +96,7 @@
     vb:[600,285],vbDar:[360,305],baslik:'Ionisation of lidocaine as a function of pH',
     x:{min:7.1,max:7.9,ad:'Tissue pH',adimlar:[7.1,7.4,7.9]},
     y:{min:0,max:100,ad:'Lidocaine (%)',adimlar:[0,25,50,75,100]},
-    secenek:choice('ph','Example in the book',[ ['7.4','pH 7,4'],['7.1','pH 7,1'] ]),
+    secenek:choice('ph','Example in the book',[ ['7.4','pH 7.4'],['7.1','pH 7.1'] ]),
     egriler:[{f:basePercent,ad:'B',adYer:.65,renk:'basic'},
       {f:x=>100-basePercent(x),ad:'BH⁺',adYer:.65,renk:'clin',kesik:true}],
     dikey:p=>[{x:+p.ph}],

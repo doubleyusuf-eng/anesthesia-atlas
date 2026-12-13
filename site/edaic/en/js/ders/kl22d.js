@@ -420,7 +420,7 @@
     const ph = [0.18, 0.18, 0.55, 0.68][i], by = L.sy + 74;
     c += P(S, `M${L.sx} ${by}h${L.sw * 0.4}v10h-${L.sw * 0.4}z`, 'crit-soft', 'none', 0) + P(S, `M${L.sx + L.sw * 0.4} ${by}h${L.sw * 0.6}v10h-${L.sw * 0.6}z`, 'basic-soft', 'none', 0);
     c += P(S, `M${r1(L.sx + L.sw * ph)} ${by - 6}l-6 -8h12z`, 'ink', 'ink', 1) + S.t(L.sx, by + 28, 'acidic', { c: 'k', renk: 'muted' }) + S.t(L.sx + L.sw, by + 28, 'pH ↑', { a: 'end', c: 'k', renk: 'muted' });
-    if (i === 3) c += P(S, `M${r1(L.sx + L.sw * 0.6)} ${by - 4}v18`, 'none', 'crit', 2.4) + S.t(L.sx + L.sw * 0.6, by + 48, '6,8', { a: 'middle', c: 'b', renk: 'crit' });
+    if (i === 3) c += P(S, `M${r1(L.sx + L.sw * 0.6)} ${by - 4}v18`, 'none', 'crit', 2.4) + S.t(L.sx + L.sw * 0.6, by + 48, '6.8', { a: 'middle', c: 'b', renk: 'crit' });
     if (i === 2) c += P(S, `M${L.sx + L.sw * 0.5 - 7} ${L.sy - 40}q7 -14 14 0a7 7 0 1 1 -14 0z`, 'accent-soft', 'accent', 1.6) + S.ok([ [L.sx + L.sw * 0.5, L.sy - 24], [L.sx + L.sw * 0.5, L.sy - 4] ], { renk: 'accent', w: 1.8 }) + S.t(L.sx + L.sw * 0.5 + 14, L.sy - 30, 'HCO₃⁻ 1 mEq / 10 mL', { c: 'b k', renk: 'accent' });
     if (i === 3) c += S.rozet(L.sx + L.sw / 2, L.sy - 22, 'Bupivacaine precipitates', { dolgu: 'crit-soft', renk: 'crit' });
     c += S.t(L.mx + 17, 270, 'Lipid barrier', { a: 'middle', c: 'k b' }) + S.t(L.nx + L.nw / 2, 214, 'Nerve fibre', { a: 'middle', c: 'k b', renk: 'basic' });

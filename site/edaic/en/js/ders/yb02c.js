@@ -130,7 +130,7 @@
     secenek:secim('evre','Sample time',ornekler),
     dikey:p=>[{x:+p.evre}],
     ek:(S,p,X,Y)=>{
-      let s=ornekler.map((ad,i)=>S.t(X(i),Y(0)+20,['First','Diuresis','≤24 sa'][i],{a:'middle'})).join('');
+      let s=ornekler.map((ad,i)=>S.t(X(i),Y(0)+20,['First','Diuresis','≤24 h'][i],{a:'middle'})).join('');
       seriler.forEach(({ad,renk,veri},j)=>{
         const yol=veri.map((v,i)=>[X(i),Y(v)]);
         s+=S.cizgi(yol,{renk,w:3,kesik:!!j}) +

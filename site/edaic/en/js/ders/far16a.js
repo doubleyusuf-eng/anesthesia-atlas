@@ -131,7 +131,7 @@
     const direct = S.dar ? [ [x[0],y[0]+58],[x[0],y[2]],[x[2]-40,y[2]] ] :
       [ [x[0],y[0]+56],[x[0],167],[x[2],167],[x[2],y[2]+55] ];
     const flow = pts => S.ok(pts,{renk:'accent'}) + S.akis(pts,t,{renk:'accent',n:2,hiz:0.35});
-    const out = sub ? 'Within 3 min' : ismn ? '%100' : isdn ? 'Mononitrates' : '&lt; %5';
+    const out = sub ? 'Within 3 min' : ismn ? '100%' : isdn ? 'Mononitrates' : '&lt; 5%';
     return place(x[0],y[0],absorption(S,sub)) + S.t(x[0],y[0]-47,sub?'Sublingual':'Gut',mid)
       + `<g opacity="${sub ? 0.45 : 1}">` + place(x[1],y[1],liver(S)) + S.t(x[1],y[1]-47,'Liver',mid) + '</g>'
       + S.t(x[1],y[1]+53,sub?'First pass bypassed':ismn?'No conversion':'First pass',note)

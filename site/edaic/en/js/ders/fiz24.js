@@ -716,7 +716,7 @@
       o('fio2').textContent = fmt(fio2, 2); o('der').textContent = `${der} m`; o('sure').textContent = `${st} h`;
       o('ort').textContent = `${fmt(on)} kPa`; o('fi').textContent = fmt(F, 2); o('pi').textContent = `${fmt(p)} kPa`; o('su').textContent = `${st} h`;
       if (yerS === 'deniz') { h('o1').textContent = 'ambient pressure'; h('o2').textContent = `${fmt(on)} kPa`; }
-      else { h('o1').textContent = `101,3 + 10 × ${der} m`; h('o2').textContent = `${fmt(on)} kPa`; h('e').textContent = `${fmt(esikDer())} m`; }
+      else { h('o1').textContent = `101.3 + 10 × ${der} m`; h('o2').textContent = `${fmt(on)} kPa`; h('e').textContent = `${fmt(esikDer())} m`; }
       h('f').textContent = fmt(F, 2); h('p').textContent = `${fmt(p)} kPa`;
       $('.f24-hesap .son').setAttribute('data-c', c);
       if (dokundu) cap.yaz(metin(p, F, on, st));
@@ -852,7 +852,7 @@
           + anim('f24-gir', '--d:1250ms', '<text class="f24-lb f24-kirmizi" x="565" y="250" text-anchor="middle">DNA breaks</text>');
       })(),
       // 5
-      `<line class="f24-zc" x1="40" x2="230" y1="150" y2="150"/><rect class="f24-zb" x="40" y="143" width="95" height="14" rx="3"/>${[[40, '0'], [135, '6 ay'], [230, '12 ay']].map(([x, t]) => `<line class="f24-tik" x1="${x}" x2="${x}" y1="143" y2="157"/><text class="f24-t" x="${x}" y="172" text-anchor="middle">${t}</text>`).join('')}
+      `<line class="f24-zc" x1="40" x2="230" y1="150" y2="150"/><rect class="f24-zb" x="40" y="143" width="95" height="14" rx="3"/>${[[40, '0'], [135, '6 months'], [230, '12 months']].map(([x, t]) => `<line class="f24-tik" x1="${x}" x2="${x}" y1="143" y2="157"/><text class="f24-t" x="${x}" y="172" text-anchor="middle">${t}</text>`).join('')}
         <text class="f24-k f24-kirmizi" x="88" y="134" text-anchor="middle">usually the first 6 months</text><text class="f24-t" x="135" y="190" text-anchor="middle">from the start of treatment</text>`
         + akciger(360, 80, 1)
         + '<text class="f24-lb f24-kirmizi" x="360" y="312" text-anchor="middle">pulmonary fibrosis</text>'
@@ -893,7 +893,7 @@
           + anim('f24-gir', '--d:1250ms', '<text class="f24-lb f24-kirmizi" x="180" y="404" text-anchor="middle">DNA breaks</text>');
       })(),
       // 5
-      `<line class="f24-zc" x1="40" x2="320" y1="96" y2="96"/><rect class="f24-zb" x="40" y="89" width="140" height="14" rx="3"/>${[[40, '0', 'start'], [180, '6 ay', 'middle'], [320, '12 ay', 'end']].map(([x, t, a]) => `<line class="f24-tik" x1="${x}" x2="${x}" y1="89" y2="103"/><text class="f24-t" x="${x}" y="117" text-anchor="${a}">${t}</text>`).join('')}
+      `<line class="f24-zc" x1="40" x2="320" y1="96" y2="96"/><rect class="f24-zb" x="40" y="89" width="140" height="14" rx="3"/>${[[40, '0', 'start'], [180, '6 months', 'middle'], [320, '12 months', 'end']].map(([x, t, a]) => `<line class="f24-tik" x1="${x}" x2="${x}" y1="89" y2="103"/><text class="f24-t" x="${x}" y="117" text-anchor="${a}">${t}</text>`).join('')}
         <text class="f24-k f24-kirmizi" x="110" y="82" text-anchor="middle">usually the first 6 months</text>`
         + akciger(180, 130, 0.84)
         + anim('f24-kay', '--dy:30px;--o0:0;--d:300ms', '<rect class="f24-o2k" x="50" y="344" width="260" height="54" rx="10"/><text class="f24-lb f24-mavi" x="180" y="366" text-anchor="middle">later supplemental O₂</text><text class="f24-t" x="180" y="386" text-anchor="middle">e.g. pneumonia, general anaesthesia</text><text class="f24-k f24-sari" x="180" y="418" text-anchor="middle">possible mechanism</text>')

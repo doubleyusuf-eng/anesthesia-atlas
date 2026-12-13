@@ -15,7 +15,7 @@ VERI.sorular['fk09a-2'] = {
     { t: 'Equal volumes of helium and xenon at the same temperature and pressure contain equal numbers of particles.', d: true, n: 'By Avogadro\'s law, under these conditions the number of particles is independent of the type of gas. [[K6 s. 160]]' },
     { t: 'At STP one mole of ideal gas occupies 22.4 L.', d: true, n: 'Under the book\'s standard conditions the molar volume is 22.4 L/mol. [[K6 s. 160]]' },
     { t: 'An 11 g sample of nitrous oxide contains one mole of the gas.', d: false, n: 'Dividing 11 g by the molar mass of 44 g/mol gives 0.25 mol. [[K6 s. 161–162]]' },
-    { t: '0.2 mol of isoflurane has a mass of 36.9 g.', d: true, n: '0,2 mol × 184,5 g/mol = 36,9 g. [[K6 s. 162]]' },
+    { t: '0.2 mol of isoflurane has a mass of 36.9 g.', d: true, n: '0.2 mol × 184.5 g/mol = 36.9 g. [[K6 s. 162]]' },
     { t: 'At equal temperature and pressure, humid air is denser than dry air.', d: false, n: 'For equal volumes the number of particles stays the same, while water vapour lowers the average molar mass. [[K6 s. 162–163]]' }
   ]
 };

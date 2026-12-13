@@ -198,7 +198,7 @@
     const X = (v) => x0 + (v / 100) * (x1 - x0), v = p.fev;
     let s = '';
     [[0, 25, 'crit'], [25, 50, 'warn'], [50, 80, 'clin'], [80, 100, 'ok']].forEach(([a, b, c]) => { s += S.kutu(X(a), by, X(b) - X(a), bh, { dolgu: c + '-soft', renk: c, r: 0, w: 1 }); });
-    s += S.t(x0, by + bh + 20, '0', { a: 'middle', c: 'k m' }) + S.t(x1, by + bh + 20, '%100', { a: 'middle', c: 'k m' });
+    s += S.t(x0, by + bh + 20, '0', { a: 'middle', c: 'k m' }) + S.t(x1, by + bh + 20, '100%', { a: 'middle', c: 'k m' });
     [25, 50, 80].forEach((k) => { s += S.cizgi([[X(k), by - 4], [X(k), by + bh + 4]], { renk: 'ink', w: 1.6 }) + S.t(X(k), by + bh + 20, k + '\x25', { a: 'middle', c: 'k b' }); });
     s += S.t((x0 + x1) / 2, by + bh + 42, 'FEV₁ (% of predicted)', { a: 'middle', c: 'k' });
     const z = v < 25 ? ['crit', 'FEV₁ < 25% (< 1 L in men)', 'dyspnoea on minimal activity'] : v < 50 ? ['warn', 'FEV₁ < 50% (1.2–1.5 L)', 'exertional dyspnoea · highest risk'] : v <= 80 ? ['clin', 'FEV₁ 50–80%', 'above the high-risk threshold'] : ['ok', 'FEV₁ > 80%', 'short-acting bronchodilator for exacerbations'];
@@ -217,8 +217,8 @@
     const dar = S.dar, xL = dar ? 50 : 76, xR = dar ? 360 : 610, yT = dar ? 44 : 40, yB = dar ? 390 : 236;
     const X = (d) => xL + Math.sqrt(d / 60) * (xR - xL), Y = (v) => yB - (v / 100) * (yB - yT);
     let s = S.kutu(X(42), yT, X(56) - X(42), yB - yT, { dolgu: 'ok-soft', renk: 'ok-soft', r: 0, w: 0.5 });
-    s += S.t((X(42) + X(56)) / 2, yT + 16, '6–8 hf', { a: 'middle', c: 'b k', renk: 'ok' });
-    [[0, '0'], [1, '24 sa'], [7, '1 hf'], [14, '2 hf'], [28, '4 hf'], [42, '6 hf'], [56, '8 hf']].forEach(([d, a]) => {
+    s += S.t((X(42) + X(56)) / 2, yT + 16, '6–8 wk', { a: 'middle', c: 'b k', renk: 'ok' });
+    [[0, '0'], [1, '24 h'], [7, '1 wk'], [14, '2 wk'], [28, '4 wk'], [42, '6 wk'], [56, '8 wk']].forEach(([d, a]) => {
       s += S.cizgi([[X(d), yT], [X(d), yB]], { renk: 'line', w: 1, soluk: true }) + S.t(X(d), yB + 17, a, { a: 'middle', c: 'k m' });
     });
     s += S.cizgi([[xL, yT], [xL, yB], [xR, yB]], { renk: 'ink', w: 1.8 });

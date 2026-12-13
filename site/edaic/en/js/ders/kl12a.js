@@ -111,7 +111,7 @@
     [0, 10, 20, 30].forEach((m) => { s += S.cizgi([ [X(m), y], [X(m), y + 5] ], { renk: 'muted', w: 1.2 }) + S.t(X(m), y + 20, String(m), orta('k m')); });
     s += S.t(X(17.5), y - 20, 'most procedures 15–20 min', orta('k b'));
     const m = Math.min(20, (t % 8) * 4);
-    s += S.daire(X(m), y, 5, { dolgu: 'ink', renk: 'paper', w: 1.5 }) + S.t(X(30) + 12, y + 20, 'dk', { a: 'start', c: 'k m' });
+    s += S.daire(X(m), y, 5, { dolgu: 'ink', renk: 'paper', w: 1.5 }) + S.t(X(30) + 12, y + 20, 'min', { a: 'start', c: 'k m' });
     return s + S.t(X(0), y - 20, 'day case', { c: 'k m' });
   }
   VIZ.kl12a_secim = (el) => SEKIL.sahne(el, {

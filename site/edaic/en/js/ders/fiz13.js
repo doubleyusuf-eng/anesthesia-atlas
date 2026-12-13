@@ -431,7 +431,7 @@
         n.fazT.setAttribute('class', 'f13-lb2 f13-hl ' + (bag ? 'f13-w' : 'f13-k'));
       }
       y.pefr.textContent = `${fmt(fp, 1)} L/s`; y.vc.textContent = `${fmt(d.vc, 1)} L`;
-      y.efor.textContent = dort ? '%40–100' : `%${ef}`; y.ef.textContent = dort ? '—' : `%${ef}`;
+      y.efor.textContent = dort ? '40–100%' : `%${ef}`; y.ef.textContent = dort ? '—' : `%${ef}`;
       y.dortLej.hidden = !dort;
       rng.disabled = dort;
       el.querySelector('[data-dort]').setAttribute('aria-pressed', String(dort));

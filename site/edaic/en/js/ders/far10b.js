@@ -38,7 +38,7 @@
       svg+=S.ok(pts,{renk:k===2?'accent':'basic',w:k===0?5:2})+stream(S,pts,t,k===2 ? (i?4:1) : (k===0?5:2),true)
         +label(S,282,pts[pts.length-1][1]-4,names[k]);
     });
-    return svg+label(S,282,69,'glucuronide')+label(S,282,141,'%10–20')
+    return svg+label(S,282,69,'glucuronide')+label(S,282,141,'10–20%')
       +label(S,282,211,'up to 15%')+S.t(98,217,'CYP2D6',{c:'b',renk:'accent'})
       +path('M145 202 L155 184','accent');
   });
@@ -85,7 +85,7 @@
       +stream(S,portal,t,3)+stream(S,[ [48,145],[62,143],[83,139] ],t,i?4:2)
       +(i?path('M170 76 l8 8 m-1 -9 l-7 10 M199 68 l6 6 m0 -7 l-6 8','accent')
         :stream(S,[ [218,89],[261,106],[295,115],[341,115] ],t,5))
-      +label(S,i?177:289,i?220:82,i?'Extensive first-pass metabolism':'%85');
+      +label(S,i?177:289,i?220:82,i?'Extensive first-pass metabolism':'85%');
   });
 
   VIZ.a10b_birikim = el => scene(el,'Site of accumulation',['Fetus','Renal failure'],[

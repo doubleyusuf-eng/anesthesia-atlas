@@ -81,7 +81,7 @@
     let mod = 'rez', x = 0, reg = 0, regRun = false, wk = 0, wkRun = false;
     el.innerHTML = `${segHtml('Mode', 'm', [['rez', 'Resection'], ['don', 'Living-donor transplant']], 'rez')}
       <div class="f66-svgw"></div>
-      <div class="f66-c f66-c-rez">${rng('Liver removed', 'x', 0, 90, 5, 0, '%0')}<div class="btn-row"><button type="button" class="btn" data-a="reg" disabled>Play: regeneration</button></div></div>
+      <div class="f66-c f66-c-rez">${rng('Liver removed', 'x', 0, 90, 5, 0, '0%')}<div class="btn-row"><button type="button" class="btn" data-a="reg" disabled>Play: regeneration</button></div></div>
       <div class="f66-c f66-c-don" hidden>${rng('Time (weeks)', 'w', 0, 12, 0.1, 0, '0')}<div class="btn-row"><button type="button" class="btn" data-a="wk">Play</button></div></div>`;
     const svg = svgRoot(262, 'Liver resection and regrowth, or growth of two livers in living-donor transplantation');
     el.querySelector('.f66-svgw').appendChild(svg);
@@ -99,7 +99,7 @@
     const kalan = T(gR, 340, 16, '', 'b', 'end');
     T(gR, 20, 165, 'Function', 'b');
     const fb = R(gR, 20, 172, 320, 14, 'f66-n f66-ok', 5);
-    S('line', { x1: 304.4, x2: 304.4, y1: 166, y2: 192, class: 'f66-tick' }, gR); T(gR, 304.4, 163, '%80', 'm', 'middle');
+    S('line', { x1: 304.4, x2: 304.4, y1: 166, y2: 192, class: 'f66-tick' }, gR); T(gR, 304.4, 163, '80%', 'm', 'middle');
     const mk1 = S('path', { d: 'M0 196 l-5 8 h10z', class: 'f66-mk' }, gR);
     const fl = T(gR, 20, 218, '', ''); 
     T(gR, 20, 238, 'Regeneration', 'b');
@@ -731,7 +731,7 @@
     const alb = (d) => 100 * Math.pow(0.5, d / 30), pt = (d) => 100 * Math.pow(0.5, d / 0.75);
     const egri = (fn, a, b, xf, yf) => { const pts = []; for (let i = 0; i <= 80; i++) { const d = a + ((b - a) * i) / 80; pts.push([xf(d), yf(fn(d))]); } return poly(pts); };
     S('path', { d: egri(alb, 0, 30, x, y), class: 'f66-eg f66-ealb', fill: 'none' }, svg); S('path', { d: egri(pt, 0, 30, x, y), class: 'f66-eg f66-ept', fill: 'none' }, svg);
-    T(svg, x(15), y(alb(15)) - 10, 'Albumin (t½ 30 days)', 'f66-ta', 'middle'); T(svg, x(1.3), y(70), 'PT factors', 'f66-tc'); T(svg, x(1.3), y(70) + 14, '(t½ < 24 sa)', 'f66-tc');
+    T(svg, x(15), y(alb(15)) - 10, 'Albumin (t½ 30 days)', 'f66-ta', 'middle'); T(svg, x(1.3), y(70), 'PT factors', 'f66-tc'); T(svg, x(1.3), y(70) + 14, '(t½ < 24 h)', 'f66-tc');
     // büyüteç: ilk 3 gün
     const bx = 130, by = 112, bw = 190, bh = 86;
     R(svg, bx, by, bw, bh, 'f66-n f66-chip f66-buy', 6); T(svg, bx + 6, by + 14, 'First 3 days', 'b');
@@ -762,11 +762,11 @@
   VIZ.f66_kcc = (el) => {
     const cap = capOf(el), cap0 = cap.innerHTML;
     let ph = 7.38, pt = 14, cr = 90, en = 0;
-    el.innerHTML = `<div class="f66-in">${rng('Arterial pH', 'ph', 6.9, 7.45, 0.01, 7.38, '7,38')}${rng('PT (s) <small>(&gt; 100 s ≈ INR &gt; 6.5)</small>', 'pt', 10, 150, 1, 14, '14')}${rng('Serum creatinine (µmol/L)', 'cr', 50, 600, 10, 90, '90')}
+    el.innerHTML = `<div class="f66-in">${rng('Arterial pH', 'ph', 6.9, 7.45, 0.01, 7.38, '7.38')}${rng('PT (s) <small>(&gt; 100 s ≈ INR &gt; 6.5)</small>', 'pt', 10, 150, 1, 14, '14')}${rng('Serum creatinine (µmol/L)', 'cr', 50, 600, 10, 90, '90')}
       <div class="f66-rng"><span>Grade of hepatic encephalopathy</span>${segHtml('Encephalopathy grade', 'en', [[0, '0'], [1, 'I'], [2, 'II'], [3, 'III'], [4, 'IV']], 0)}</div></div><div class="f66-svgw"></div>`;
     const svg = svgRoot(250, 'King’s College criteria decision flowchart: pH below 7.3, or all three of the PT, creatinine and encephalopathy criteria'); el.querySelector('.f66-svgw').appendChild(svg);
     const kut = (x, y, w, h, t) => { const g = S('g', {}, svg); R(g, x, y, w, h, 'f66-n f66-chip', 10); const ls = t.split('\n'); const ts = ls.map((s, i) => T(g, x + w / 2, y + h / 2 - ((ls.length - 1) * 7) + 4 + i * 14, s, 'b', 'middle')); const ck = T(g, x + w - 8, y + 16, '✓', 'f66-ck', 'end'); return { g, r: g.firstChild, ck }; };
-    const k0 = kut(80, 8, 200, 44, 'pH < 7,3');
+    const k0 = kut(80, 8, 200, 44, 'pH < 7.3');
     T(svg, 180, 76, 'OR', 'f66-ve', 'middle');
     const k1 = kut(4, 92, 104, 62, 'PT\n> 100 s'), k2 = kut(128, 92, 104, 62, 'Creatinine\n> 300 µmol/L'), k3 = kut(252, 92, 104, 62, 'Encephalopathy\nIII–IV');
     T(svg, 118, 128, 'VE', 'f66-ve', 'middle'); T(svg, 242, 128, 'VE', 'f66-ve', 'middle');

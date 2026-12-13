@@ -35,7 +35,7 @@
         const x = X(1 / 3), y = Y(1 / Math.E);
         svg += S.cizgi([ [X(0), Y(1)], [x, Y(0)]], { renk: 'clin', kesik: true })
           + S.cizgi([ [X(0), y], [x, y], [x, Y(0)]], { renk: 'muted', kesik: true })
-          + S.t(x + 10, y - 10, '%37', { c: 'b', renk: 'accent' })
+          + S.t(x + 10, y - 10, '37%', { c: 'b', renk: 'accent' })
           + S.daire(x, y, 4, { dolgu: 'accent' }) + S.t(x, 218, 'τ', orta)
           + S.t(X(0) - 5, y + 4, 'C₀/e', { a: 'end' });
       }

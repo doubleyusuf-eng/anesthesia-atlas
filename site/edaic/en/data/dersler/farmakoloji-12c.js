@@ -52,9 +52,9 @@ VERI.sorular['far12c-3'] = {
 <div class="cols"><div class="card"><h3>Aminosteroids</h3><p>Vecuronium, rocuronium and pancuronium belong to this group. [[K3 s. 192]]</p></div><div class="card"><h3>Benzylisoquinoliniums</h3><p>Atracurium, mivacurium and tubocurarine belong to this group. [[K3 s. 192]] Cisatracurium is one of the stereoisomers of atracurium. [[K3 s. 197]]</p></div></div>
 <p>Because they are relatively polar, they cannot cross lipid membranes and their volumes of distribution are small. [[K3 s. 192]] Atracurium and mivacurium are hydrolysed in plasma, whereas pancuronium and vecuronium are partly metabolised in the liver. [[K3 s. 192]] Drug that remains unchanged is excreted in urine or bile. [[K3 s. 192]]</p>
 ${tablo('Intubating dose, time profile and systemic effects', ['Drug','Dose (mg/kg)','Onset / duration','Cardiovascular effect / histamine release'], [
-  ['Rocuronium','0,6','Rapid / intermediate','None / rare'], ['Vecuronium','0,1','Intermediate / intermediate','None or bradycardia / rare'],
-  ['Pancuronium','0,1','Intermediate / long','Tachycardia / rare'], ['Atracurium','0,5','Intermediate / intermediate','None / mild'],
-  ['Cisatracurium','0,2','Intermediate / intermediate','None / rare'], ['Mivacurium','0,2','Intermediate / short','None / mild']
+  ['Rocuronium','0.6','Rapid / intermediate','None / rare'], ['Vecuronium','0.1','Intermediate / intermediate','None or bradycardia / rare'],
+  ['Pancuronium','0.1','Intermediate / long','Tachycardia / rare'], ['Atracurium','0.5','Intermediate / intermediate','None / mild'],
+  ['Cisatracurium','0.2','Intermediate / intermediate','None / rare'], ['Mivacurium','0.2','Intermediate / short','None / mild']
 ], '195')}
 </section>
 
@@ -127,9 +127,9 @@ ${tablo('Drug interactions', ['Agent','Block','Mechanism'], [
 <li><b>Reversal.</b> Because of rapid enzymatic breakdown, routine neostigmine may not be needed. [[K3 s. 198]] Moreover, neostigmine inhibits plasma cholinesterase and may therefore impair mivacurium metabolism. [[K3 s. 198]] If the block is to be reversed, edrophonium may be more suitable. [[K3 s. 198]]</li></ul>
 ${tablo('Kinetics of six drugs · K3 Table 12.5', ['Drug','Protein-bound (%)','Volume of distribution (L/kg)','Metabolised (%)','Bile / urine (%)'], [
   ['Mivacurium','10','0.21–0.32 (isomer-specific)','90','0 / 5'],
-  ['Atracurium','15','0,15','90','0 / 10'], ['Cisatracurium','15','0,15','95','0 / 5'],
-  ['Rocuronium','10','0,20','&lt;5','60 / 40'], ['Vecuronium','10','0,23','20','70 / 30'],
-  ['Pancuronium','20–60','0,27','30','20 / 80']
+  ['Atracurium','15','0.15','90','0 / 10'], ['Cisatracurium','15','0.15','95','0 / 5'],
+  ['Rocuronium','10','0.20','&lt;5','60 / 40'], ['Vecuronium','10','0.23','20','70 / 30'],
+  ['Pancuronium','20–60','0.27','30','20 / 80']
 ], '198')}
 <p>The kinetics table in K3 gives protein binding for pancuronium as 20–60% and the fraction metabolised as 30%. [[K3 s. 198]] The corresponding figures in the drug account are 10–40% and about 35%, respectively. [[K3 s. 196]]</p>
 </section>

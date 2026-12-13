@@ -381,7 +381,7 @@
       const cl = $('.f09-eg-cozl'); cl.setAttribute('x', X(14.6)); cl.setAttribute('y', Y(CZ * 14.6) - 6); cl.setAttribute('opacity', gor === 'tum' ? 1 : 0);
       const av = $('.f09-eg-av'); av.setAttribute('x1', X(5.3)); av.setAttribute('y1', Y(48)); av.setAttribute('x2', X(6.1)); av.setAttribute('y2', Y(52)); av.setAttribute('opacity', gor === 'fiz' ? 1 : 0);
       // nokta etiketleri eğrilerin boş bıraktığı köşelere, kılavuz çizgiyle
-      const lab = gor === 'tum' ? [[5.3, 48, 'a · 5,3 kPa / 48', 9.2, 30], [6.1, 52, 'v̄ · 6,1 kPa / 52', 0.6, 72]] : [[5.3, 48, 'a · 5,3 kPa / 48', 6.5, 42.5], [6.1, 52, 'v̄ · 6,1 kPa / 52', 4.1, 58.4]];
+      const lab = gor === 'tum' ? [[5.3, 48, 'a · 5.3 kPa / 48', 9.2, 30], [6.1, 52, 'v̄ · 6.1 kPa / 52', 0.6, 72]] : [[5.3, 48, 'a · 5.3 kPa / 48', 6.5, 42.5], [6.1, 52, 'v̄ · 6.1 kPa / 52', 4.1, 58.4]];
       $('.f09-eg-pt').innerHTML = lab.map(([p, c, t, lx, ly]) => `<line class="f09-eg-kl" x1="${X(p)}" y1="${Y(c)}" x2="${X(lx) + (lx > p ? -4 : 60)}" y2="${Y(ly) + (ly > c ? 4 : -12)}"/><circle cx="${X(p)}" cy="${Y(c)}" r="4.5"/><text x="${X(lx)}" y="${Y(ly)}">${t}</text>`).join('')
         + (gor === 'tum'
           ? `<text class="f09-eg-cl" x="${X(13.6)}" y="${Y(icerik(13.6, 0)) - 8}" text-anchor="end" style="fill:var(--c-basic)">fully deoxygenated</text><text class="f09-eg-cl" x="${X(14.8)}" y="${Y(icerik(7.6, 0.97)) + 16}" text-anchor="end" style="fill:var(--crit)">arterial (oxygenated)</text>`
@@ -458,7 +458,7 @@
       $('.f09-ap-l').setAttribute('points', [0, t].map((x) => `${X(x).toFixed(1)},${Y(PA0 + r * x).toFixed(1)}`).join(' '));
       const d = $('.f09-ap-dot'); d.setAttribute('cx', X(t)); d.setAttribute('cy', Y(pa));
       $('.f09-ap-kit').setAttribute('opacity', pre ? 1 : 0);
-      $('.f09-ap-hv').textContent = fmt(r, 2) + ' kPa/dk'; $('.f09-ap-sv').textContent = mmss(t);
+      $('.f09-ap-hv').textContent = fmt(r, 2) + ' kPa/min'; $('.f09-ap-sv').textContent = mmss(t);
       sure.value = t;
       $('.f09-ap-oku').innerHTML = `<span><b>${mmss(t)}</b> apnoea</span><span><b>${fmt(pa)}</b> kPa PaCO₂</span><span><b>${Math.round(250 * t)}</b> mL O₂ consumed</span><span><b>${Math.round(200 * t)}</b> mL CO₂ produced</span>`;
       $('.f09-ap-depo i').style.width = clamp((kalan / 3200) * 100, 0, 100).toFixed(1) + '%';
@@ -492,7 +492,7 @@
     const M = (s, c) => `<span class="f09-m" style="--k:${c}">${s}</span>`;
     const OP = (s) => `<span class="f09-op">${s}</span>`;
     const OK = (ust, alt) => `<span class="f09-bc-ok">${ust ? `<small>${ust}</small>` : '<small>&nbsp;</small>'}<b>⇌</b>${alt ? `<em>${alt}</em>` : '<em>&nbsp;</em>'}</span>`;
-    const HIZ = [['Basal O₂ consumption', 250, R.o2, '250 mL/dk', ''], ['Basal CO₂ production', 200, R.co2, '200 mL/dk', ''], ['CO₂ production during vigorous exercise', 4000, R.co2, 'up to 4000 mL/min', ' kesik']];
+    const HIZ = [['Basal O₂ consumption', 250, R.o2, '250 mL/min', ''], ['Basal CO₂ production', 200, R.co2, '200 mL/min', ''], ['CO₂ production during vigorous exercise', 4000, R.co2, 'up to 4000 mL/min', ' kesik']];
     const ACIK = {
       coz: 'The amount of CO₂ dissolved in plasma is proportional to PCO₂ (Henry\'s law); its solubility is 20 times that of O₂. [[K1 s. 37]]',
       karb: 'CO₂ binds to terminal amine groups on Hb and other proteins; the compound formed with Hb is carbaminohaemoglobin, not COHb. [[K1 s. 37]]',

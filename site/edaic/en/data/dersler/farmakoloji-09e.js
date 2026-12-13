@@ -35,8 +35,8 @@ VERI.sorular['far09e-3'] = {
   // Kit, şekli kurmadan önce bu erişilebilir açıklamaları okur.
   const aciklamalar = {
     alveol: [
-      ['yuksek','%70 N₂O','When 70% N₂O is given at the start, the final alveolar fraction is 59.5%; the alveolar fraction of the second agent rises from 2% to 2.7%. [[K3 s. 124–125]]'],
-      ['dusuk','%20 N₂O','When 20% N₂O is given at the start, FA/FI at the same time point is only 0.60; the alveolar fraction of the second agent reaches 2.2%. [[K3 s. 124–125]]'],
+      ['yuksek','70% N₂O','When 70% N₂O is given at the start, the final alveolar fraction is 59.5%; the alveolar fraction of the second agent rises from 2% to 2.7%. [[K3 s. 124–125]]'],
+      ['dusuk','20% N₂O','When 20% N₂O is given at the start, FA/FI at the same time point is only 0.60; the alveolar fraction of the second agent reaches 2.2%. [[K3 s. 124–125]]'],
     ],
     kobalt: [
       ['0','Normal pathway','B₁₂ containing active cobalt supports the conversion of homocysteine and methyltetrahydrofolate to methionine and tetrahydrofolate (THF). [[K3 s. 126]]'],
@@ -144,13 +144,13 @@ ${tablo('Cardiovascular effects · Table 9.9', ['Agent','Contractility','Heart r
 ${sekil('dolasim','Ventricular contraction and arteriolar calibre','Schematic/qualitative. The animation shows how the heartbeat and vessel diameter change in the directions indicated in the table. [[K3 s. 130]]')}
 <p>For minimum alveolar concentration (MAC) and partition coefficients, return to <a href="#/dersler/farmakoloji/09d">lesson 09d</a>. When moving from one agent to another, monitor contractility, heart rate and systemic vascular resistance as well as blood pressure. Then read the physical properties and the effects on other systems of the same agent in the tables below. In the respiratory table, the direction of the arrows shows the direction of change and their number shows the relative magnitude given in the book. [[K3 s. 129]]</p>
 ${tablo('Physical properties and potency', ['Agent','Molecular weight','Boiling point (°C)','Saturated vapour pressure at 20 °C (kPa)','MAC (%)','Blood:gas','Oil:gas','Smell'], [
-['Halothane','197,0','50,2','32,3','0,75','2,40','224','Sweet, non-irritant [[K3 s. 128]]'],
-['Isoflurane','184,5','48,5','33,2','1,17','1,40','98','Irritant [[K3 s. 128]]'],
-['Enflurane','184,5','56,5','23,3','1,68','1,80','98','Non-irritant [[K3 s. 128]]'],
-['Desflurane','168,0','23,5','89,2','6,60','0,42','29','Pungent [[K3 s. 129]]'],
-['Sevoflurane','200,1','58,5','22,7','1,80','0,70','80','Non-irritant [[K3 s. 129]]'],
-['N₂O','44,0','−88,0','5200','105','0,47','1,4','Odourless [[K3 s. 129]]'],
-['Xenon','131,0','−108','Not given','71,0','0,14','1,9','Odourless [[K3 s. 129]]']
+['Halothane','197.0','50.2','32.3','0.75','2.40','224','Sweet, non-irritant [[K3 s. 128]]'],
+['Isoflurane','184.5','48.5','33.2','1.17','1.40','98','Irritant [[K3 s. 128]]'],
+['Enflurane','184.5','56.5','23.3','1.68','1.80','98','Non-irritant [[K3 s. 128]]'],
+['Desflurane','168.0','23.5','89.2','6.60','0.42','29','Pungent [[K3 s. 129]]'],
+['Sevoflurane','200.1','58.5','22.7','1.80','0.70','80','Non-irritant [[K3 s. 129]]'],
+['N₂O','44.0','−88.0','5200','105','0.47','1.4','Odourless [[K3 s. 129]]'],
+['Xenon','131.0','−108','Not given','71.0','0.14','1.9','Odourless [[K3 s. 129]]']
 ])}
 ${tablo('Respiratory and cerebral effects', ['Agent','Respiratory rate','Tidal volume','PaCO₂','Cerebral blood flow','EEG'], [
 ['Halothane','↑','↓','Unchanged [[K3 s. 129]]','↑↑↑','Burst suppression [[K3 s. 130]]'],

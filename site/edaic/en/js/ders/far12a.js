@@ -104,10 +104,10 @@
   });
 
   const esikler = [
-    {d:'erken',ad:'>%70',h:[1,.98,.96,.93],metin:'T4 begins to decrease. [[K3 s. 186]]'},
-    {d:'orta',ad:'%75–80',h:[1,.92,.84,.75],metin:'T4 height is 25% below baseline. At this level, T1 also begins to decrease. [[K3 s. 186]]'},
-    {d:'derin',ad:'>%90',h:[.25,.16,.08,0],metin:'As T4 disappears, T1 is about 25% of its baseline height. [[K3 s. 186]]'},
-    {d:'tek',ad:'%95',h:[.12,0,0,0],metin:'Only T1 is detectable in response to the four stimuli. The TOF count is one. [[K3 s. 186]]'}
+    {d:'erken',ad:'>70%',h:[1,.98,.96,.93],metin:'T4 begins to decrease. [[K3 s. 186]]'},
+    {d:'orta',ad:'75–80%',h:[1,.92,.84,.75],metin:'T4 height is 25% below baseline. At this level, T1 also begins to decrease. [[K3 s. 186]]'},
+    {d:'derin',ad:'>90%',h:[.25,.16,.08,0],metin:'As T4 disappears, T1 is about 25% of its baseline height. [[K3 s. 186]]'},
+    {d:'tek',ad:'95%',h:[.12,0,0,0],metin:'Only T1 is detectable in response to the four stimuli. The TOF count is one. [[K3 s. 186]]'}
   ];
   VIZ.a12a_tof = el => SEKIL.grafik(el,{
     vb:[620,280],vbDar:[376,265],baslik:'Twitch responses to the same four stimuli at different levels of receptor occupancy',

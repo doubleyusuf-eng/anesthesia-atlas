@@ -270,7 +270,7 @@
         r += S.t(S.dar ? 180 : 528, S.dar ? 576 : 318, gazli ? 'Compliance ↓   FRC ↓   V/Q mismatch' : 'No CO₂ given', { a: 'middle', c: 'k b', renk: gazli ? 'crit' : 'muted' });
       }
       if (p.m === 'ka') {
-        const L = [['%0,43–2,3', ['subcutaneous emphysema,', 'pneumomediastinum']], ['%0,03', ['pneumothorax: gas', 'via a diaphragmatic channel']]];
+        const L = [['0.43–2.3%', ['subcutaneous emphysema,', 'pneumomediastinum']], ['0.03%', ['pneumothorax: gas', 'via a diaphragmatic channel']]];
         L.forEach(([a, c], i) => { const x = S.dar ? 14 + i * 176 : 440, y = S.dar ? 440 : 70 + i * 112; r += E(x + 8, y - 6, 7, 7, { f: 'var(--paper)', s: C('crit', 85), w: 2.4 }) + S.t(x + 24, y, a, { c: 'b' }) + S.t(x, y + 24, c, { c: 'k' }); });
         r += S.t(S.dar ? 14 : 440, S.dar ? 520 : 286, S.dar ? ['Red trocar: a loose or wide trocar', 'increases the leak.'] : ['A loose or wide', 'trocar increases the leak.'], { c: 'k', renk: 'crit' });
       }

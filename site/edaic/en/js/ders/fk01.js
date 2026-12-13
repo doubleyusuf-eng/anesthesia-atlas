@@ -116,7 +116,7 @@
     y: { min: 0, max: 4.18, ad: 'Q (J)', adimlar: [0] },
     param: [{ id: 'dt', ad: 'Temperature rise', min: 0, max: 1, adim: 0.01, deger: 1, birim: '°C' }],
     egriler: [{ f: enerji }], yatay: () => [{ y: 4.18 }],
-    ek: (S, p, X, Y) => S.t(X(0) + 7, Y(4.18) + 20, '4,18 J'), noktalar: ({ dt }) => [{ x: dt, y: enerji(dt) }],
+    ek: (S, p, X, Y) => S.t(X(0) + 7, Y(4.18) + 20, '4.18 J'), noktalar: ({ dt }) => [{ x: dt, y: enerji(dt) }],
     okuma: ({ dt }) => 'For 1 g of water ΔT = ' + dt.toLocaleString('en-GB') + ' °C and Q = ' + enerji(dt).toLocaleString('en-GB', { maximumFractionDigits: 4 }) + ' J. [[K6 s. 23]]',
   });
 

@@ -238,10 +238,10 @@
     s += S.ok([ [c2, yD2 - 31], [c2, yD1 + 18] ], on(r.yolu === 'sct')) + lab(c2 + 8, (yD1 + yD2) / 2 + 5, 'Yes', r.yolu === 'sct', 'start');
     s += S.ok([ [c1, yD2 + 31], [c1, yC - 18] ], on(r.yolu === 'cpet30')) + lab(c1 + 8, (yD2 + yC) / 2 + 5, 'Yes', r.yolu === 'cpet30', 'start');
     s += S.ok([ [c2, yD2 + 31], [c2, yC], [c1 + 72, yC] ], on(r.yolu === 'cpet')) + lab(c2 + 8, (yD2 + yC) / 2 + 5, 'No', r.yolu === 'cpet', 'start');
-    s += dia(c1, yD1, ['Are both ppo values', '> 60%?'], true) + dia(c1, yD2, ['Is either', '< %30 mu?'], d2on) + dia(c2, yD2, ['SCT > 22 m /', 'SWT > 400 m?'], d3on);
+    s += dia(c1, yD1, ['Are both ppo values', '> 60%?'], true) + dia(c1, yD2, ['Is either', '< 30% mu?'], d2on) + dia(c2, yD2, ['SCT > 22 m /', 'SWT > 400 m?'], d3on);
     s += kutu(c2, yD1, 124, 'Low risk', 'ok', r.yolu === 'd1' || r.yolu === 'sct');
     s += kutu(c1, yC, 144, 'CPET: V̇O₂max', 'accent', r.cpet);
-    const outs = [ ['dusuk', ['> 20 mL/kg/dk', 'Low risk'], 'ok'], ['orta', ['10–20', 'Moderate risk'], 'warn'], ['yuksek', ['< 10', 'High risk'], 'crit'] ];
+    const outs = [ ['dusuk', ['> 20 mL/kg/min', 'Low risk'], 'ok'], ['orta', ['10–20', 'Moderate risk'], 'warn'], ['yuksek', ['< 10', 'High risk'], 'crit'] ];
     s += S.cizgi([ [c1, yC + 18], [c1, yC + 34] ], on(r.cpet));
     outs.forEach(([id, yazi, renk], j) => {
       const b = r.cpet && r.risk === id;

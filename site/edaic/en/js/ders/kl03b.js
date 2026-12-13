@@ -354,7 +354,7 @@
       [50, 100, 150].forEach((v) => { s += S.cizgi([[G.ml, G.Y(v)], [G.ml + G.W, G.Y(v)]], { renk: 'line', w: 1 }) + S.t(G.ml - 7, G.Y(v) + 5, String(v), { a: 'end', c: 'k m' }); });
       s += `<path d="M${G.ml} ${G.mt}V${G.mt + G.H}H${G.ml + G.W}" style="fill:none;stroke:${S.renk('muted')};stroke-width:1.5"/>`;
       s += S.t(S.dar ? 12 : 15, G.mt + G.H / 2, S.dar ? 'Pressure (% preop)' : 'Arterial pressure (% preop)', { a: 'middle', c: 'k', r: -90 });
-      s += S.t(G.ml + G.W - 4, G.Y(80) - 6, 'preop ± %20', { a: 'end', c: 'k b', renk: 'ok' });
+      s += S.t(G.ml + G.W - 4, G.Y(80) - 6, 'preop ± 20%', { a: 'end', c: 'k b', renk: 'ok' });
       [[0.18, 'Induction'], [0.56, 'Laryngoscopy']].forEach(([u, ad]) => {
         s += S.cizgi([[G.X(u), G.mt - 4], [G.X(u), G.mt + G.H]], { renk: 'muted', w: 1.2, kesik: true });
         s += S.rozet(G.X(u), G.mt - 20, ad, { dolgu: 'paper', renk: 'muted' });
@@ -379,10 +379,10 @@
 
   /* ============ 6. Parenteral ajanlar: başlangıç ve süre (Tablo 21–5) ============ */
   const AJ = [
-    ['Nitroprusside', 30, 60, 60, 300, '30–60 sn', '1–5 dk'], ['Glyceryl trinitrate', 60, 60, 180, 300, '1 dk', '3–5 dk'], ['Fenoldopam', 300, 300, 300, 300, '5 dk', '5 dk'],
-    ['Clevidipine', 60, 180, 300, 900, '1–3 dk', '5–15 dk'], ['Esmolol', 60, 60, 720, 1200, '1 dk', '12–20 dk'], ['Nicardipine', 60, 300, 10800, 14400, '1–5 dk', '3–4 sa'],
-    ['Enalaprilat', 360, 900, 14400, 21600, '6–15 dk', '4–6 sa'], ['Labetalol', 60, 120, 14400, 28800, '1–2 dk', '4–8 sa'], ['Metoprolol', 60, 300, 18000, 28800, '1–5 dk', '5–8 sa'],
-    ['Hydralazine', 300, 1200, 14400, 28800, '5–20 dk', '4–8 sa']
+    ['Nitroprusside', 30, 60, 60, 300, '30–60 s', '1–5 min'], ['Glyceryl trinitrate', 60, 60, 180, 300, '1 min', '3–5 min'], ['Fenoldopam', 300, 300, 300, 300, '5 min', '5 min'],
+    ['Clevidipine', 60, 180, 300, 900, '1–3 min', '5–15 min'], ['Esmolol', 60, 60, 720, 1200, '1 min', '12–20 min'], ['Nicardipine', 60, 300, 10800, 14400, '1–5 min', '3–4 h'],
+    ['Enalaprilat', 360, 900, 14400, 21600, '6–15 min', '4–6 h'], ['Labetalol', 60, 120, 14400, 28800, '1–2 min', '4–8 h'], ['Metoprolol', 60, 300, 18000, 28800, '1–5 min', '5–8 h'],
+    ['Hydralazine', 300, 1200, 14400, 28800, '5–20 min', '4–8 h']
   ];
   const PROF = {
     z: { ad: 'All', on: [], kac: [], o: 'The bar extends from the onset to the end of the effect (logarithmic time). Nitroprusside starts within seconds and ends within minutes; labetalol, metoprolol and hydralazine last for hours. [[K7 s. 723]]' },
@@ -402,7 +402,7 @@
       const x0 = D ? 12 : 118, x1 = D ? 348 : 500, y0 = D ? 50 : 44, rh = D ? 46 : 34;
       const X = (sn) => x0 + (Math.log(sn / 10) / Math.log(43200 / 10)) * (x1 - x0);
       let s = '';
-      const tk = D ? [[10, '10 sn'], [60, '1 dk'], [600, '10 dk'], [3600, '1 sa'], [43200, '12 sa']] : [[10, '10 sn'], [60, '1 dk'], [600, '10 dk'], [3600, '1 sa'], [14400, '4 sa'], [43200, '12 sa']];
+      const tk = D ? [[10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [43200, '12 h']] : [[10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [14400, '4 h'], [43200, '12 h']];
       const yb = y0 + AJ.length * rh;
       tk.forEach(([sn, ad], i) => {
         s += S.cizgi([[X(sn), y0 - 8], [X(sn), yb - 6]], { renk: 'line', w: 1, kesik: true });

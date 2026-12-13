@@ -65,7 +65,7 @@
       el.innerHTML = `<div class="btn-row f65-ctl">${seg('Feeding state', 'd', [['ac', 'Fasting'], ['tok', 'Fed']], tok ? 'tok' : 'ac')}<button type="button" class="btn ghost" data-ak aria-pressed="${akis}">${akis ? 'Stop flow' : 'Start flow'}</button></div><div class="f65-sv"></div>`;
       const sv = el.querySelector('.f65-sv');
       const render = () => {
-        const sat = tok ? '%70' : '%85';
+        const sat = tok ? '70%' : '85%';
         const badge = (x, y, w, h) => `<rect class="f65-rozet ${tok ? 'tok' : ''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>` + T(x + w / 2, y + h / 2 + 6, 'SaO₂ ' + sat, { s: 18, c: 'b' });
         let s, defs;
         if (!N) {
@@ -73,7 +73,7 @@
             `<rect class="f65-va" x="20" y="103" width="230" height="14" rx="7"/><rect class="f65-vp" x="100" y="192" width="150" height="26" rx="13"/><rect class="f65-vh" x="420" y="130" width="180" height="30" rx="15"/>` +
             T(20, 80, ['Hepatic arteries', '500 mL/min · ⅓ of flow'], { a: 'start', c: 'b' }) +
             T(425, 96, ['Hepatic vein · 1500 mL/min', '25% of cardiac output'], { a: 'start', c: 'b' }) +
-            T(110, 238, ['Portal vein', '1000 mL/dk'], { a: 'start', c: 'b' }) +
+            T(110, 238, ['Portal vein', '1000 mL/min'], { a: 'start', c: 'b' }) +
             [150, 178, 206, 234].map((y, i) => `<rect class="f65-chip" x="4" y="${y}" width="92" height="22" rx="6"/>` + T(50, y + 15, ['Intestines', 'Stomach', 'Spleen', 'Pancreas'][i]) + `<path class="f65-ok" d="M96 ${y + 11} L108 205"/>`).join('') +
             T(4, 276, 'connects two capillary systems', { a: 'start', c: 'm' }) +
             `<rect class="f65-rozet" x="130" y="122" width="100" height="19" rx="6"/>` + T(180, 135, 'high SaO₂') + badge(130, 146, 112, 38) +
@@ -90,7 +90,7 @@
             `<rect class="f65-va" x="93" y="70" width="14" height="110" rx="7"/><rect class="f65-vp" x="277" y="62" width="26" height="118" rx="13"/><rect class="f65-vh" x="180" y="280" width="30" height="70" rx="15"/>` +
             `<rect class="f65-chip" x="200" y="6" width="180" height="22" rx="6"/>` + T(290, 21, 'Intestines · Stomach') + `<rect class="f65-chip" x="200" y="32" width="180" height="22" rx="6"/>` + T(290, 47, 'Spleen · Pancreas') +
             `<path class="f65-ok" d="M290 54 L290 62"/>` + T(8, 22, ['connects two', 'capillary systems'], { a: 'start', c: 'm' }) +
-            T(112, 90, ['Hepatic arteries', '500 mL/dk', '⅓ of flow'], { a: 'start', c: 'b' }) + T(268, 90, ['Portal vein', '1000 mL/dk'], { a: 'end', c: 'b' }) +
+            T(112, 90, ['Hepatic arteries', '500 mL/min', '⅓ of flow'], { a: 'start', c: 'b' }) + T(268, 90, ['Portal vein', '1000 mL/min'], { a: 'end', c: 'b' }) +
             `<rect class="f65-rozet" x="8" y="124" width="84" height="19" rx="6"/>` + T(50, 137, 'high SaO₂') + badge(150, 128, 112, 38) +
             T(218, 308, ['Hepatic vein · 1500 mL/min', '25% of cardiac output'], { a: 'start', c: 'b' }) +
             `<rect class="f65-ob a" x="20" y="378" width="175" height="26" rx="4"/><rect class="f65-ob p" x="195" y="378" width="175" height="26" rx="4"/>` + T(107, 395, 'artery: half of the oxygen') + T(282, 395, 'portal: half of the oxygen') +
@@ -156,7 +156,7 @@
             ring(190, 110, false) + T(20, 62, 'Hepatic artery', { a: 'start', c: 'b' }) + ad + T(20, 80, 'adenosine → vasodilation', { a: 'start', c: 'ok' }) + '</g>' +
             T(20, 220, 'Portal vein', { a: 'start', c: 'b' }) + T(20, 236, 'very little smooth muscle → flow proportional to pressure gradient', { a: 'start', c: 'm' }) +
             `<circle class="f65-nokta" cx="266" cy="140" r="4"/>` + T(274, 144, ['Autoregulation: mean', 'arterial pressure > 60 mmHg'], { a: 'start', c: 'm' }) +
-            T(510, 104, 'Hepatic vein', { c: 'b' }) + T(636, 30, 'Total flow: ' + Math.round(toplam) + ' mL/dk', { a: 'end', s: 16, c: toplam < 0.85 * 1500 ? 'crit b' : 'ok b' });
+            T(510, 104, 'Hepatic vein', { c: 'b' }) + T(636, 30, 'Total flow: ' + Math.round(toplam) + ' mL/min', { a: 'end', s: 16, c: toplam < 0.85 * 1500 ? 'crit b' : 'ok b' });
           sv.innerHTML = svgW(640, 236, 'The hepatic artery and portal vein enter the liver; the artery dilates when portal flow falls', s, 14);
         } else {
           s = box(40, 170, 310, 100) +
@@ -164,12 +164,12 @@
             ring(90, 105, true) + T(90, 20, 'Hepatic artery', { c: 'b' }) + T(300, 20, 'Portal vein', { c: 'b' }) + ad + T(116, 126, ['adenosine →', 'vasodilation'], { a: 'start', c: 'ok' }) + '</g>' +
             T(278, 64, ['very little smooth muscle →', 'flow proportional', 'gradiyentiyle', 'to pressure'], { a: 'end', c: 'm' }) +
             `<circle class="f65-nokta" cx="56" cy="238" r="4"/>` + T(66, 242, 'Autoregulation: mean arterial pressure > 60 mmHg', { a: 'start', c: 'm', s: 11 }) +
-            T(215, 300, 'Hepatic vein', { a: 'start', c: 'b' }) + T(215, 322, 'Total: ' + Math.round(toplam) + ' mL/dk', { a: 'start', s: 15, c: toplam < 0.85 * 1500 ? 'crit b' : 'ok b' });
+            T(215, 300, 'Hepatic vein', { a: 'start', c: 'b' }) + T(215, 322, 'Total: ' + Math.round(toplam) + ' mL/min', { a: 'start', s: 15, c: toplam < 0.85 * 1500 ? 'crit b' : 'ok b' });
           sv.innerHTML = svgW(390, 380, 'The hepatic artery and portal vein enter the liver; the artery dilates when portal flow falls', s);
         }
-        o('A').textContent = A + ' mL/dk'; o('B').textContent = B + ' mL/dk';
-        o('a').textContent = Math.round(arter) + ' mL/dk'; o('p').textContent = A + ' mL/dk';
-        const tt = o('t'); tt.textContent = Math.round(toplam) + ' mL/dk'; tt.className = toplam < 0.85 * 1500 ? 'f65-bad' : 'f65-good';
+        o('A').textContent = A + ' mL/min'; o('B').textContent = B + ' mL/min';
+        o('a').textContent = Math.round(arter) + ' mL/min'; o('p').textContent = A + ' mL/min';
+        const tt = o('t'); tt.textContent = Math.round(toplam) + ' mL/min'; tt.className = toplam < 0.85 * 1500 ? 'f65-bad' : 'f65-good';
       };
       const durum = () => { say(el, B < 500 ? CAP.b : A < 1000 ? CAP.a : CAP.r); };
       sA.oninput = () => { A = +sA.value; draw(); durum(); };

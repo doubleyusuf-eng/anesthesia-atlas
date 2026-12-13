@@ -85,7 +85,7 @@
         : `<rect x="${S.f(X(a))}" y="${y + 6}" width="${S.f(X(b) - X(a))}" height="10" rx="5" style="fill:${S.renk(r)}"/>`;
     });
     const ya = y0 + 24 + 3 * 34 - 4;
-    [ [0.1, '0,1'], [1, '1'], [10, '10']].forEach(([v, l]) => { s += S.cizgi([ [X(v), ya - 8], [X(v), ya - 2] ], { renk: 'muted', w: 1 }) + S.t(X(v), ya + 12, l, { a: v === 10 ? 'end' : 'middle', c: 'k m' }); });
+    [ [0.1, '0.1'], [1, '1'], [10, '10']].forEach(([v, l]) => { s += S.cizgi([ [X(v), ya - 8], [X(v), ya - 2] ], { renk: 'muted', w: 1 }) + S.t(X(v), ya + 12, l, { a: v === 10 ? 'end' : 'middle', c: 'k m' }); });
     return s + S.t(x0, ya + 32, '* adverse neurological outcome', { c: 'k m' });
   };
   VIZ.kl09a_risk = (el) => SEKIL.sahne(el, {

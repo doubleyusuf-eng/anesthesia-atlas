@@ -660,7 +660,7 @@
       dur.forEach((x) => {
         const u = x.k === 'spin' && doz === 'dusuk' ? 1.2 : x.u, w = u * unit;
         s += `<rect x="${f(cx)}" y="${ry}" width="${f(w)}" height="${rh}" style="fill:${cv(x.col)};fill-opacity:0.78;stroke:${cv('paper')};stroke-width:2.4"/>`;
-        if (x.k === 'opi') s += T(cx + w / 2, ry + rh / 2 + 5, '×1,5', { c: 'f71-s f71-b', a: 'middle', st: `fill:${cv('paper')}` });
+        if (x.k === 'opi') s += T(cx + w / 2, ry + rh / 2 + 5, '×1.5', { c: 'f71-s f71-b', a: 'middle', st: `fill:${cv('paper')}` });
         if (x.k === 'spin' && w > 44) s += T(cx + w / 2, ry + rh / 2 + 5, 'Spinal', { c: 'f71-s f71-b', a: 'middle', st: `fill:${cv('paper')}` });
         cx += w;
       });

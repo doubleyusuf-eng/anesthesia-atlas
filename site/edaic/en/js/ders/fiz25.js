@@ -77,8 +77,8 @@
     const capY = capYazici(el);
     const PBH = 101.325 - 6.3; // P_B − PH₂O = 95,025 kPa; R 0,8 (K1 s. 77)
     const FI = { '0.21': 0.2093, '0.30': 0.3, '0.40': 0.4 };
-    const FI_ET = { '0.21': '0,21', '0.30': '0,30', '0.40': '0,40' };
-    const FI_F = { '0.21': '0,2093', '0.30': '0,30', '0.40': '0,40' };
+    const FI_ET = { '0.21': '0.21', '0.30': '0.30', '0.40': '0.40' };
+    const FI_F = { '0.21': '0.2093', '0.30': '0.30', '0.40': '0.40' };
     const FSIRA = ['0.21', '0.30', '0.40'];
     const ORN = {
       normal: { ad: 'Normal', fi: '0.21', pc: 5.3, aa: 1, cap: null },
@@ -197,7 +197,7 @@
       const sinir = H.paHam < 0;
       formul.innerHTML = [
         'PAO₂ = FiO₂ × (P<sub>B</sub> − PH₂O) − PaCO₂ / R',
-        `     = ${FI_F[s.fi]} × (101,3 − 6,3) − ${fmt(s.pc)} / 0,8`,
+        `     = ${FI_F[s.fi]} × (101.3 − 6.3) − ${fmt(s.pc)} / 0.8`,
         `     = ${fmt(H.pio, 2)} − ${fmt(s.pc / 0.8, 2)} = ${fmt(H.pA)} kPa`,
         `PaO₂ = PAO₂ − A–a = ${fmt(H.pA)} − ${fmt(s.aa)} = ${sinir ? '0 (model limit)' : fmt(H.pa) + ' kPa'}`,
       ].map((t) => `<div>${t}</div>`).join('');
@@ -1275,7 +1275,7 @@
       h += Ln(A.x0, A.pY[0], A.x0, A.pY[1], 'f25-s-eks');
       h += T(A.axP[0], A.axP[1], 'f25-s-ax', 'PaCO₂', 'end');
       h += Ln(A.x0, A.esik, A.x1, A.esik, 'f25-s-esik');
-      h += T(A.esT[0], A.esT[1], 'f25-s-est f25-halo', '6,0 kPa', 'end');
+      h += T(A.esT[0], A.esT[1], 'f25-s-est f25-halo', '6.0 kPa', 'end');
       h += `<path d="${d}" class="f25-s-egri"/>`;
       h += T(A.kron[0], A.kron[1], 'f25-s-kron f25-halo', 'chronic hypercapnia');
       const etiket = (g, cls) => `<text class="${cls} f25-halo">${g[1].map(([y, b, s]) => `<tspan x="${g[0]}" y="${y}">${b ? `<tspan class="f25-s-kalin">${b}</tspan>` : ''}${s}</tspan>`).join('')}</text>`;

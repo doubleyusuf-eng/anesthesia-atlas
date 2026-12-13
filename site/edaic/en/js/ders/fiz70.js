@@ -71,7 +71,7 @@
     let ph = 7.4;
     el.innerHTML = wrapHTML(`<div class="f70-stage"></div>
       <label class="f70-rng"><span>pH <b data-o="p"></b></span><input type="range" min="6.8" max="7.8" step="0.01" value="7.4" aria-label="pH"></label>
-      <div class="f70-chips">${[['7.40', '7,40'], ['7.35', '7,35'], ['7.45', '7,45'], ['7.00', '7,00']].map(([v, l]) => `<button type="button" class="btn ghost" data-v="${v}">${l}</button>`).join('')}</div>`);
+      <div class="f70-chips">${[['7.40', '7.40'], ['7.35', '7.35'], ['7.45', '7.45'], ['7.00', '7.00']].map(([v, l]) => `<button type="button" class="btn ghost" data-v="${v}">${l}</button>`).join('')}</div>`);
     const stage = el.querySelector('.f70-stage'), rng = el.querySelector('input'), out = el.querySelector('[data-o=p]');
     const X0 = 20, X1 = 340, XP = (p) => X0 + (p - 6.8) * 320;
     const draw = () => {
@@ -84,7 +84,7 @@
         T(20, 108, 'Acidaemia < 7.35', 'f70-m f70-tc-crit') + T(340, 108, 'Alkalaemia > 7.45', 'f70-m f70-tc-acc', 'end') +
         T(20, 140, '[H⁺] bar (linear, nmol/L)', 'f70-m') +
         R(20, 150, 320, 22, 'f70-bar-bg', 4) + R(20, 150, Math.max(1, h * 2), 22, 'f70-k-crit', 4) +
-        L(100, 144, 100, 180, 'f70-ref') + T(104, 194, 'pH 7,4 = 40 nmol/L', 'f70-m') +
+        L(100, 144, 100, 180, 'f70-ref') + T(104, 194, 'pH 7.4 = 40 nmol/L', 'f70-m') +
         T(20, 224, '[H⁺] = ' + h + ' nmol/L', 'f70-big') + T(340, 224, 'Relative to 7.4: × ' + fm(oran, 1), 'f70-b', 'end') + '</svg>';
       out.textContent = fm(ph, 2);
       rng.value = ph;
@@ -133,7 +133,7 @@
         T(180, 232, 'ratio = ' + fm(r, 1) + ' : 1', 'f70-big', 'middle') +
         R(10, 246, 340, 62, 'f70-box', 8) +
         T(20, 266, `pH = 6.1 + log₁₀ ( ${fm(hco, 0)} / (0.23 × ${fm(pco, 1)}) )`, 'f70-eq') +
-        T(20, 290, `   = 6,1 + log₁₀ ( ${fm(r, 1)} ) = <tspan class="f70-b f70-tc-${hCls(ph)}">${fm(ph, 2)}</tspan>${hco === 24 && pco === 5.3 ? ' ≈ 7,4' : ''}`, 'f70-eq') +
+        T(20, 290, `   = 6.1 + log₁₀ ( ${fm(r, 1)} ) = <tspan class="f70-b f70-tc-${hCls(ph)}">${fm(ph, 2)}</tspan>${hco === 24 && pco === 5.3 ? ' ≈ 7.4' : ''}`, 'f70-eq') +
         phBand(20, 340, 340, 14, 7, 7.8).replace(/class="f70-k-/g, 'class="f70-k-') + phMark(X(ph), 340, ph, 14) +
         [7, 7.2, 7.4, 7.6, 7.8].map((p) => T(X(p), 372, fm(p, 1), 'f70-tk', 'middle')).join('') +
         T(20, 330, 'pH', 'f70-m') + T(340, 396, hBand(ph).replace(/^./, (c) => c.toUpperCase()), 'f70-b f70-tc-' + hCls(ph), 'end') + '</svg>';
@@ -309,7 +309,7 @@
         T(10, 14, 'HCO₃⁻ fraction (%)', 'f70-m') + L(44, 30, 44, 190, 'f70-axis') + L(44, 190, 340, 190, 'f70-axis') +
         [0, 50, 100].map((v) => T(38, Y(v) + 4, v, 'f70-tk', 'end')).join('') + [5, 6, 7, 8].map((p) => T(X(p), 206, fm(p, 0), 'f70-tk', 'middle')).join('') + T(340, 222, 'pH', 'f70-m', 'end') +
         L(X(6.1), 30, X(6.1), 190, 'f70-ref') + L(X(7.4), 30, X(7.4), 190, 'f70-ref') +
-        T(X(6.1) + 4, 44, 'pKa 6,1', 'f70-b') + T(X(6.1) + 4, 58, 'strongest buffering', 'f70-m') + T(X(7.4) - 4, 78, 'pH 7,4', 'f70-b', 'end') + T(X(7.4) - 4, 92, '≈ %95', 'f70-m', 'end') +
+        T(X(6.1) + 4, 44, 'pKa 6.1', 'f70-b') + T(X(6.1) + 4, 58, 'strongest buffering', 'f70-m') + T(X(7.4) - 4, 78, 'pH 7.4', 'f70-b', 'end') + T(X(7.4) - 4, 92, '≈ 95%', 'f70-m', 'end') +
         `<path d="${pts}" class="f70-curve"/>` + C(X(ph), Y(r), 7, 'f70-dot') +
         T(12, 262, 'mmol/L', 'f70-m') +
         R(60, 372 - H * k, 56, H * k, 'f70-k-acc', 2) + R(190, 372 - Math.max(C2 * k, 2), 56, Math.max(C2 * k, 2), 'f70-k-crit', 2) + L(40, 372, 340, 372, 'f70-axis') +
@@ -565,7 +565,7 @@
       const pi = Math.round(ph * 100), asid = pi < 740, alk = pi > 740;
       let h = svgOpen('kc', 360, 520, 'Plasma K⁺ and albumin-bound Ca²⁺ according to pH') +
         T(10, 16, 'Plasma K⁺', 'f70-b') + R(20, 30, 320, 24, 'f70-frame', 4) + R(20, 30, Math.max(2, KX(k) - 20), 24, k > 5 || k < 3.5 ? 'f70-kfill' : 'f70-kok', 4) + R(KX(3.5), 26, KX(5) - KX(3.5), 32, 'f70-bant', 0) + T(KX(4.25), 22, 'normal band', 'f70-m', 'middle') + [2, 3, 4, 5, 6, 7].map((v) => T(KX(v), 70, v, 'f70-tk', 'middle')).join('') +
-        T(10, 104, 'K⁺ ' + fm(k, 1) + ' mmol/L', 'f70-big') + T(350, 104, '+0.6 mmol/L for each 0.1 fall in pH', 'f70-m', 'end').replace('+0.6 mmol/L for each 0.1 fall in pH', '0,1 pH ↓ → +0,6') +
+        T(10, 104, 'K⁺ ' + fm(k, 1) + ' mmol/L', 'f70-big') + T(350, 104, '+0.6 mmol/L for each 0.1 fall in pH', 'f70-m', 'end').replace('+0.6 mmol/L for each 0.1 fall in pH', '0.1 pH ↓ → +0.6') +
         // hücre ve pompa
         R(20, 120, 150, 92, 'f70-k-warn', 12) + T(30, 138, 'Cell', 'f70-m') + C(95, 210, 19, 'f70-tr') + T(95, 214, 'Na⁺/K⁺', 'f70-trl', 'middle') + (asid ? T(95, 192, '✕', 'f70-x', 'middle') : '') +
         T(95, 166, 'ATPase', 'f70-m', 'middle') + C(52, 180, 10, 'f70-k-chip') + T(52, 184, 'K⁺', 'f70-mol', 'middle') +
@@ -607,8 +607,8 @@
     const draw = () => {
       const hs = hasta(), th = (Tm - 20) / 17, d = 37 - Tm;
       const fis = (x, ad, ph, co, ek, yon) => R(x, 14, 150, 170, 'f70-k-chip', 10) + T(x + 75, 34, ad, 'f70-b', 'middle') +
-        T(x + 12, 66, 'pH', 'f70-m') + T(x + 138, 68, yon ? 'pH < 7,40' : fm(ph, 2), 'f70-big f70-tc-' + (yon ? 'crit' : hCls(ph)), 'end').replace('f70-big', 'f70-b2') +
-        T(x + 12, 118, 'PaCO₂', 'f70-m') + T(x + 138, 120, yon ? '>5,3 kPa' : fm(co, 1) + ' kPa', 'f70-b2', 'end') +
+        T(x + 12, 66, 'pH', 'f70-m') + T(x + 138, 68, yon ? 'pH < 7.40' : fm(ph, 2), 'f70-big f70-tc-' + (yon ? 'crit' : hCls(ph)), 'end').replace('f70-big', 'f70-b2') +
+        T(x + 12, 118, 'PaCO₂', 'f70-m') + T(x + 138, 120, yon ? '>5.3 kPa' : fm(co, 1) + ' kPa', 'f70-b2', 'end') +
         (yon ? '' : (ph < 7.35 ? '' : '')) + (ek ? R(x + 40, 140, 70, 26, 'f70-k-co2', 13) + T(x + 75, 157, '+ CO₂', 'f70-b', 'middle') : '');
       stage.innerHTML = svgOpen('is', 360, 250, 'Temperature-corrected blood gas: the value measured in the analyser and the true value in the patient') +
         R(16, 14, 22, 170, 'f70-frame', 11) + R(16, 14 + 170 * (1 - th), 22, 170 * th + 0, 'f70-k-crit', 11) + C(27, 194, 14, 'f70-k-crit') + T(27, 226, fm(Tm, 0) + ' °C', 'f70-b', 'middle') +

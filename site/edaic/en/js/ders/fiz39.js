@@ -46,7 +46,7 @@
     const SEC = [['tor', 'Thoracic duct'], ['sag', 'Right lymphatic duct'], ['pri', 'Primary lymphoid organs'], ['sek', 'Secondary lymphoid organs']];
     const KART = {
       tor: ['Thoracic duct (left lymphatic duct)', [['Size', 'Much larger'], ['Drains into', 'Left brachiocephalic vein'], ['Drainage', 'Everywhere except the right arm, right chest and right side of the head and neck']]],
-      sag: ['Right lymphatic duct', [['Length', '≈ 1,5 cm'], ['Drains into', 'Right subclavian vein'], ['Drainage', 'Right arm, right chest, right half of the head and neck']]],
+      sag: ['Right lymphatic duct', [['Length', '≈ 1.5 cm'], ['Drains into', 'Right subclavian vein'], ['Drainage', 'Right arm, right chest, right half of the head and neck']]],
       pri: ['Primary lymphoid organs', [['Organs', 'Thymus, bone marrow'], ['Function', 'Production of lymphocytes from progenitor cells']]],
       sek: ['Secondary lymphoid organs', [['Organs', 'Lymph nodes; follicles in the tonsils, spleen, Peyer\'s patches and other mucosa-associated lymphoid tissue (MALT)'], ['Function', 'Mature lymphocytes; foreign antigens trigger the adaptive immune response here (Chapter 75)']]],
     };
@@ -100,7 +100,7 @@
       <line class="f39-lid" x1="84" y1="74" x2="110" y2="97"/>${h(4, 70, 'Right subclavian vein')}
       <line class="f39-lid" x1="226" y1="80" x2="158" y2="110"/>${h(298, 76, 'Left brachiocephalic vein', '', 'end')}
       ${h(134, 176, 'Superior vena cava', '', 'end')}
-      <line class="f39-lid f39-olcu-l" x1="112" y1="114" x2="122" y2="106"/>${h(112, 124, '≈ 1,5 cm', 'f39-ts f39-olcu', 'end')}
+      <line class="f39-lid f39-olcu-l" x1="112" y1="114" x2="122" y2="106"/>${h(112, 124, '≈ 1.5 cm', 'f39-ts f39-olcu', 'end')}
       ${h(158, 210, 'Thoracic duct', 'f39-ts f39-tk-t')}
     </svg>`;
     let sel = 'tor', t = 0;

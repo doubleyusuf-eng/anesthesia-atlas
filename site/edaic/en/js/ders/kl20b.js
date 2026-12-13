@@ -34,9 +34,9 @@
         const Y = v => B - (B - T) * v / 40, bw = d ? 56 : 84, g = Math.min(1, t / 1.4);
         [0, 10, 20, 30, 40].forEach(v => { s += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" class="sk-izgara"/>` + S.t(L - 8, Y(v) + 5, v + '\x25', {a:'end', c:'k m'}); });
         const bar = [
-          {v:20, renk:'basic', yazi:'%20', grup:d ? ['Elective','artroplasti'] : ['Elective total joint','arthroplasty']},
-          {v:30, renk:'accent', yazi:'≤ %30', grup:d ? ['Elderly','surgical patients'] : ['Older patients','undergoing surgery']},
-          {v:10, v2:15, renk:'clin', yazi:'%10–15', grup:d ? ['> 60 years,','major surgery'] : ['> 60 years,','major surgery']}
+          {v:20, renk:'basic', yazi:'20%', grup:d ? ['Elective','artroplasti'] : ['Elective total joint','arthroplasty']},
+          {v:30, renk:'accent', yazi:'≤ 30%', grup:d ? ['Elderly','surgical patients'] : ['Older patients','undergoing surgery']},
+          {v:10, v2:15, renk:'clin', yazi:'10–15%', grup:d ? ['> 60 years,','major surgery'] : ['> 60 years,','major surgery']}
         ];
         bar.forEach((b, i) => {
           const x = xs[i] - bw / 2, h = (B - Y(b.v)) * g;

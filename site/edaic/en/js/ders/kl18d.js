@@ -97,9 +97,9 @@
     const hp = hasta.map((q) => [X(q[0]), Y(q[1])]);
     s += P(S, `M${X(0)} ${Y(4)} L${X(3)} ${Y(7)} L${X(3)} ${Y(7.6)} Z`, 'crit-soft', 'none', 0, ';opacity:.9');
     s += S.cizgi(hp, { renk: 'crit', w: 3 });
-    s += S.t(X(1.7) + 8, Y(5.7) + 26, d ? '<1,2 cm/sa' : 'slow: <1.2 cm/h', { c: 'k b', renk: 'crit' });
+    s += S.t(X(1.7) + 8, Y(5.7) + 26, d ? '<1.2 cm/h' : 'slow: <1.2 cm/h', { c: 'k b', renk: 'crit' });
     s += S.ok([ [X(3), Y(7) + 16], [X(5), Y(7) + 16] ], { renk: 'crit', w: 1.6, cift: true });
-    s += S.t(X(5) - 8, Y(7) + 34, d ? '2 sa: arrest' : 'no change for 2 h: arrest', { a: 'end', c: 'k b', renk: 'crit' });
+    s += S.t(X(5) - 8, Y(7) + 34, d ? '2 h: arrest' : 'no change for 2 h: arrest', { a: 'end', c: 'k b', renk: 'crit' });
     s += S.cizgi([ [X(5), Y(7)], [X(5), A.y1] ], { renk: 'clin', w: 1.2, kesik: true });
     s += S.t(X(5) + 6, Y(5) + 4, 'oxytocin', { c: 'k b', renk: 'clin' });
     const u = (t % 10) / 8;
@@ -172,7 +172,7 @@
     const u = ease(t / 5);
     let s = S.t(x0, y0 + 12, 'Incidence (% of deliveries)', { c: 'k b' });
     const bx = x0 + 92, bw = w - 92 - 70, B = (v) => bx + (v / 2) * bw;
-    const satir = [ ['previa', 'Praevia', 0.5, 0.5, '~%0,5'], ['abrupsiyo', 'Abruption', 1, 2, '%1–2'], ['ruptur', 'Rupture', 0.033, 0.1, '1:1000–3000'] ];
+    const satir = [ ['previa', 'Praevia', 0.5, 0.5, '~0.5%'], ['abrupsiyo', 'Abruption', 1, 2, '1–2%'], ['ruptur', 'Rupture', 0.033, 0.1, '1:1000–3000'] ];
     satir.forEach((r, i) => {
       const y = y0 + 30 + i * 30, on = r[0] === n;
       s += S.t(x0, y + 12, r[1], { c: on ? 'k b' : 'k m' });
@@ -234,8 +234,8 @@
      3) PROM ve preterm eylem: gebelik haftası çizelgesi + nitrazin pH testi
      ===================================================================== */
   const SATIR = [
-    { ad: 'Preterm labour', p: [ [20, 37, 'basic', '20–37 hf', '20–37'], [37, 40, 'ok', 'term', 'term'] ] },
-    { ad: 'Neonatal risk', p: [ [20, 30, 'crit', '<30 hf / <1500 g', '<30 hf'] ] },
+    { ad: 'Preterm labour', p: [ [20, 37, 'basic', '20–37 wk', '20–37'], [37, 40, 'ok', 'term', 'term'] ] },
+    { ad: 'Neonatal risk', p: [ [20, 30, 'crit', '<30 wk / <1500 g', '<30 wk'] ] },
     { ad: 'PROM', p: [ [20, 34, 'warn', 'wait: antibiotics + tocolytic + 2 steroid doses', 'bekle'], [34, 40, 'clin', 'delivery', 'delivery'] ] },
     { ad: 'Tocolysis', p: [ [20, 35, 'warn', '<35 wk: 48 h for betamethasone', '48 h gained'] ] },
     { ad: 'Indometacin', p: [ [32, 37, 'crit', 'ductus ↓', 'ductus ↓'] ] },
@@ -347,7 +347,7 @@
       [0, 2, 4, 6, 8, 10].forEach((m) => { s += S.cizgi([ [x - 8, Y(m)], [x, Y(m)] ], { renk: 'muted', w: 1 }) + S.t(x - 12, Y(m) + 5, String(m), { a: 'end', c: 'k' }); });
       s += S.t(x + w + 14, Y(5) - 4, 'therapeutic', { c: 'k b', renk: 'ok' }) + S.t(x + w + 14, Y(5) + 12, '4–6', { c: 'k b', renk: 'ok' });
       s += rz(S, 540, 296, durum, { dolgu: renkMg + '-soft', renk: renkMg });
-      if (mg > 6) s += S.t(x + w + 10, Y(8.6), 'Ca gluconate', { c: 'k b', renk: 'crit' }) + S.t(x + w + 10, Y(8.6) + 16, '1 g / 10 dk', { c: 'k b', renk: 'crit' });
+      if (mg > 6) s += S.t(x + w + 10, Y(8.6), 'Ca gluconate', { c: 'k b', renk: 'crit' }) + S.t(x + w + 10, Y(8.6) + 16, '1 g / 10 min', { c: 'k b', renk: 'crit' });
       return s;
     }
     const y = 318, X = (m) => 30 + m * 30;

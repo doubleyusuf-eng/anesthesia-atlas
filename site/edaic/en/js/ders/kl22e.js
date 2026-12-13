@@ -341,7 +341,7 @@
         s += sol(S.t(cx0, y - 10, q.ad + ' · ' + iglik[j][0], { c: on ? 'k b' : 'k' }), on ? 1 : 0.55);
         const x2 = Math.max(X(q.ust), X(q.alt) + 6);
         s += sol(`<rect x="${S.f(X(q.alt))}" y="${y}" width="${S.f(x2 - X(q.alt))}" height="14" rx="7" fill="${S.renk(on ? 'clin-soft' : 'chip')}" stroke="${S.renk(rr)}" stroke-width="2"${q.alt === 0 ? ' stroke-dasharray="4 3"' : ''}/>`, on ? 1 : 0.6);
-        s += sol(S.t(x2 + 8, y + 12, ['%20–50', '%3–4', 'Below 1%'][j], { c: 'k b', renk: on ? 'clin' : undefined }), on ? 1 : 0.6);
+        s += sol(S.t(x2 + 8, y + 12, ['20–50%', '3–4%', 'Below 1%'][j], { c: 'k b', renk: on ? 'clin' : undefined }), on ? 1 : 0.6);
         const dx = S.dar ? S.w - 14 : cx1 - 10;
         s += sol(elips(S, dx, S.dar ? y - 14 : y + 7, iglik[j][1], iglik[j][1] * 0.55, 'basic-soft', 'accent', 1.6), on ? 1 : 0.5);
       });

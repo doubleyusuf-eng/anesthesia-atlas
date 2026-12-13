@@ -123,9 +123,9 @@ ${yb01aSekil('hacim','Select a compartment in a 70 kg man','The cell membrane se
 <p>The selective permeability of membranes retains different substances on the two sides, and their osmotic effect determines the water volume of the compartment. [[K7 s. 2136]] In the comparison below, ions are in mEq/L, protein in g/dL and molar mass in g/mol. [[K7 s. 2136]]</p>
 <table class="yb01a-tablo"><caption>Concentrations and molar masses by compartment [[K7 s. 2136]]</caption><thead><tr><th>Substance</th><th>Intracellular</th><th>Plasma</th><th>Interstitium</th><th>Molar mass</th></tr></thead><tbody>
 ${[
-  ['Sodium','10','145','142','23,0'], ['Potassium','140','4','4','39,1'], ['Calcium','&lt;1','3','3','40,1'],
-  ['Magnesium','50','2','2','24,3'], ['Chloride','4','105','110','35,5'], ['Bicarbonate','10','24','28','61,0'],
-  ['Phosphorus','75','2','2','31,0'], ['Protein','16','7','2','—']
+  ['Sodium','10','145','142','23.0'], ['Potassium','140','4','4','39.1'], ['Calcium','&lt;1','3','3','40.1'],
+  ['Magnesium','50','2','2','24.3'], ['Chloride','4','105','110','35.5'], ['Bicarbonate','10','24','28','61.0'],
+  ['Phosphorus','75','2','2','31.0'], ['Protein','16','7','2','—']
 ].map(([ad,...hucre])=>`<tr><th scope="row">${ad}</th>${hucre.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}
 </tbody></table>
 <p>The 31 g/mol in the phosphorus row refers to the element; the molar mass of phosphate (PO₄³⁻) is 95 g/mol. [[K7 s. 2136]]</p>

@@ -401,7 +401,7 @@
       });
       const s = LN.s, sy = (v) => s.y + ((100 - clamp(v, 60, 100)) / 40) * s.h;
       const HT = y + 12;
-      const ax = dar ? [[X0, '−60 sn', 'start'], [(X0 + X1) / 2, '−30 sn', 'middle'], [X1, 'now', 'end']] : [[X0, '−90 sn', 'start'], [X0 + (X1 - X0) / 3, '−60', 'middle'], [X0 + (2 * (X1 - X0)) / 3, '−30', 'middle'], [X1, 'now', 'end']];
+      const ax = dar ? [[X0, '−60 s', 'start'], [(X0 + X1) / 2, '−30 s', 'middle'], [X1, 'now', 'end']] : [[X0, '−90 s', 'start'], [X0 + (X1 - X0) / 3, '−60', 'middle'], [X0 + (2 * (X1 - X0)) / 3, '−30', 'middle'], [X1, 'now', 'end']];
       iz.innerHTML = `<svg class="f06-osa-svg" viewBox="0 0 ${W} ${HT}" role="img" aria-label="OSA cycle: sleep, pharyngeal tone, airflow, diaphragmatic effort and SpO₂ over time">
         ${par}<g class="f06-o-ap"></g>${yaz}
         <line class="f06-o-gr" x1="${X0}" x2="${X1}" y1="${sy(90)}" y2="${sy(90)}"/>
@@ -439,7 +439,7 @@
       G.ap.innerHTML = ap; G.uy.innerHTML = uy;
       const fa = faz === 'apne' ? 'Apnoea' : faz === 'uyanma' ? 'Arousal' : cpap ? 'Sleep (nCPAP)' : 'Sleep';
       o('faz').textContent = fa; o('faz').className = 'f06-faz ' + faz;
-      o('apne').textContent = sonApne ? sonApne + ' sn' : '—';
+      o('apne').textContent = sonApne ? sonApne + ' s' : '—';
       o('minA').textContent = cpap ? 'SpO₂, now' : 'Lowest SpO₂, last cycle';
       o('min').textContent = cpap ? Math.round(spo2) + '\x25' : sonMin ? Math.round(sonMin) + '\x25' : '—';
       o('uy').textContent = String(say);

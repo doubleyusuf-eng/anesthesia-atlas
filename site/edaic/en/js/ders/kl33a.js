@@ -580,7 +580,7 @@
     metin: (p) => {
       const H = rayHal(p.z, p.i === 'k');
       const m = { 'onset': 'Cold or emotional stress triggers an exaggerated vascular response' + K(1018), solukluk: 'The artery contracts and the finger turns white' + K(1018) + '. Vasospasm can make it difficult to obtain a pulse oximetry reading' + K(1017), siyanoz: 'Pallor is followed by cyanosis; the finger turns purple' + K(1018) + '. Vasospasm can make the reading difficult' + K(1017), 'redness': 'In the final phase blood flow returns and the finger turns red' + K(1018) }[H.et];
-      return `<b>${H.et[0].toLocaleUpperCase('tr') + H.et.slice(1)}.</b> ${m}.${p.i === 'k' ? ' Calcium channel blockers are helpful in many patients and are continued in the perioperative period' + K(1018) + '; the reduction in the figure is schematic.' : ''}`;
+      return `<b>${H.et[0].toLocaleUpperCase('en') + H.et.slice(1)}.</b> ${m}.${p.i === 'k' ? ' Calcium channel blockers are helpful in many patients and are continued in the perioperative period' + K(1018) + '; the reduction in the figure is schematic.' : ''}`;
     }
   });
 

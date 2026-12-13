@@ -93,10 +93,10 @@
   });
 
   const profiles = {
-    'Intermediate-acting': { rows: [ [1, 2, '1–2 sa'], [3, 12, '3–12 sa'], [11, 24, '11–24 sa'] ], note: 'Intermediate-acting insulin begins in 1–2 hours, peaks at 3–12 hours and lasts 11–24 hours. [[K3 s. 391]]' },
-    'Rapid-acting analogue': { rows: [ [0, 0.25, '≤15 dk'], null, [5, 5, '≤5 sa'] ], note: 'Rapid-acting analogues take effect within 15 minutes and lasts up to 5 hours. [[K3 s. 391]]' },
-    'Soluble human insulin': { rows: [ [0.5, 0.5, '30 dk'], null, null ], note: 'Soluble human insulin takes effect 30 minutes after subcutaneous injection. No values are given for time to peak or duration of action for this route. [[K3 s. 391]]' },
-    'Long-acting': { rows: [null, null, [36, 36, '≤36 sa']], note: 'Long-acting insulin has a slow onset and lasts up to 36 hours. At steady state any peaks and troughs are small. [[K3 s. 392]]' },
+    'Intermediate-acting': { rows: [ [1, 2, '1–2 h'], [3, 12, '3–12 h'], [11, 24, '11–24 h'] ], note: 'Intermediate-acting insulin begins in 1–2 hours, peaks at 3–12 hours and lasts 11–24 hours. [[K3 s. 391]]' },
+    'Rapid-acting analogue': { rows: [ [0, 0.25, '≤15 min'], null, [5, 5, '≤5 h'] ], note: 'Rapid-acting analogues take effect within 15 minutes and lasts up to 5 hours. [[K3 s. 391]]' },
+    'Soluble human insulin': { rows: [ [0.5, 0.5, '30 min'], null, null ], note: 'Soluble human insulin takes effect 30 minutes after subcutaneous injection. No values are given for time to peak or duration of action for this route. [[K3 s. 391]]' },
+    'Long-acting': { rows: [null, null, [36, 36, '≤36 h']], note: 'Long-acting insulin has a slow onset and lasts up to 36 hours. At steady state any peaks and troughs are small. [[K3 s. 392]]' },
   };
   VIZ.a25a_preparat = el => SEKIL.grafik(el, {
     baslik: 'Onset, peak and duration ranges of subcutaneous insulins',

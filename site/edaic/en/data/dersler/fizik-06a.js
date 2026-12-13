@@ -73,9 +73,9 @@ ${sekil('referans', 'Read the systolic pressure on two scales')}
 <p>The SI unit of pressure is the pascal (Pa), and in practice the kilopascal is often more convenient (1 kPa = 1000 Pa). [[K6 s. 98]] At sea level, atmospheric pressure is 101.3 kPa = 760 mmHg = 1033 cmH₂O = 1 atm. [[K6 s. 98]]</p>
 <table class="fk06a-birim"><thead><tr><th>Unit</th><th>How many kPa is 1 unit?</th><th>Example of use</th></tr></thead><tbody>
 ${[
-  ['Kilopascal (kPa)','1','Gas partial pressure'],['Millimetre of mercury (mmHg)','0,1333','Blood pressure'],
-  ['Atmosphere (atm)','101,3','Diving cylinder'],['Bar (bar)','100','Gas cylinder'],['Millibar (mbar)','0,1','Meteorology'],
-  ['Centimetre of water (cmH₂O)','0,09807','Airway pressure'],['Pound per square inch (psi)','6,895','Tyre pressure'],
+  ['Kilopascal (kPa)','1','Gas partial pressure'],['Millimetre of mercury (mmHg)','0.1333','Blood pressure'],
+  ['Atmosphere (atm)','101.3','Diving cylinder'],['Bar (bar)','100','Gas cylinder'],['Millibar (mbar)','0.1','Meteorology'],
+  ['Centimetre of water (cmH₂O)','0,09807','Airway pressure'],['Pound per square inch (psi)','6.895','Tyre pressure'],
 ].map(([ad,kpa,ornek]) => `<tr><th scope="row">${ad}</th><td>${kpa}</td><td>${ornek} [[K6 s. 98]]</td></tr>`).join('')}
 </tbody></table>
 <details><summary>Do I multiply or divide when converting?</summary>

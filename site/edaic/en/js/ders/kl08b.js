@@ -115,7 +115,7 @@
       izle: { tur: 's', x: L.B, y: 52, w: L.wB, h: 48, yazi: ['Monitor for', 'deterioration'], renk: 'basic' },
       hazir: { tur: 'k', x: L.A, y: 150, w: L.wA, h: 62, yazi: ['Full-stomach precautions,', 'in-line', 'stabilisation'] },
       kirik: { tur: 'e', x: L.B, y: 150, w: L.eB, h: 84, yazi: ['Skull base', 'fracture?'], renk: 'warn' },
-      ilac: { tur: 'k', x: L.A, y: 240, w: L.wA, h: 62, yazi: ['Preoxygenation,', 'propofol 1,5–3,0 mg/kg', 'rapid NMB (rocuronium)'] },
+      ilac: { tur: 'k', x: L.A, y: 240, w: L.wA, h: 62, yazi: ['Preoxygenation,', 'propofol 1.5–3.0 mg/kg', 'rapid NMB (rocuronium)'] },
       nazal: { tur: 's', x: L.B, y: 240, w: L.wB, h: 48, yazi: ['Avoid blind insertion', 'of nasal or NG tubes'], renk: 'crit' },
       vl: { tur: 'k', x: L.A, y: 322, w: L.wA, h: 48, yazi: ['Videolaryngoscope,', 'bougie ready'] },
       d2: { tur: 'e', x: L.A, y: 408, w: L.eA, h: 84, yazi: ['Intubation', 'difficult?'] },
@@ -467,7 +467,7 @@
       s += S.cizgi(zarf, { renk: 'accent', w: 2 });
       // ölçüm çubukları
       const sat = [
-        { ad: 'MCA velocity', v: V, max: 300, esik: 200, kotu: V > 200, yaz: Math.round(V) + ' cm/sn' },
+        { ad: 'MCA velocity', v: V, max: 300, esik: 200, kotu: V > 200, yaz: Math.round(V) + ' cm/s' },
         { ad: 'Lindegaard (MCA/ICA)', v: LR, max: 6, esik: 3, kotu: LR > 3, yaz: LR.toFixed(1) },
         { ad: 'Brain tissue PO₂', v: PO, max: 40, esik: 20, kotu: PO < 20, yaz: Math.round(PO) + ' mmHg' }
       ];

@@ -404,7 +404,7 @@
         const pts = []; for (let k = 0; k <= 40; k++) { const z = n.b + (k / 40) * (dur + 0.6); pts.push([A.X(z), A.Y(amp * tepe(z, n.b, dur * 0.55, dur * 0.45))]); }
         s += `<path d="${S.d(pts)}Z" style="fill:${S.renk(n.z ? 'clin-soft' : 'basic-soft')};stroke:${S.renk(n.z ? 'clin' : 'basic')};stroke-width:2;opacity:${n.b <= (t % 30) ? 1 : 0.35}"/>`;
       });
-      [0, 10, 20, 30].forEach((v) => { s += S.t(A.X(v), 46 + (d ? 110 : 120) + 18, v + ' sn', { a: v ? (v === 30 ? 'end' : 'middle') : 'start', c: 'k m' }); });
+      [0, 10, 20, 30].forEach((v) => { s += S.t(A.X(v), 46 + (d ? 110 : 120) + 18, v + ' s', { a: v ? (v === 30 ? 'end' : 'middle') : 'start', c: 'k m' }); });
       s += imlec(S, A.X(t % 30), 40, 46 + (d ? 110 : 120) + 4);
       const by = d ? 238 : 226, bw = w, mak = p.r / gerek, has = Math.max(0, hasta) / gerek;
       s += S.t(x, by - 10, 'Minute ventilation requirement', { c: 'b k' })
@@ -488,7 +488,7 @@
         if (n.tip === 'S') {
           const xc = B.X(n.b + n.uc);
           s += P(S, `M${S.f(B.X(n.b))} ${S.f(B.Y(0.25 * n.Fp))}H${S.f(xc + 10)}`, { renk: 'crit', w: 1.3, kesik: true }) + nokta(S, xc, B.Y(0.25 * n.Fp), 'crit');
-          if (k === 1 || (p.dal === '0' && k === 0)) s += S.t(xc + 12, B.Y(0.25 * n.Fp) + 4, '%25', { c: 'b k', renk: 'crit' });
+          if (k === 1 || (p.dal === '0' && k === 0)) s += S.t(xc + 12, B.Y(0.25 * n.Fp) + 4, '25%', { c: 'b k', renk: 'crit' });
         }
       });
       const s0 = ns.find((n) => n.tip === 'S'), ax = A.X(s0.b + s0.uc + 0.35);
@@ -561,7 +561,7 @@
         const yI = 30, e = sim.per;
         s += P(S, `M${S.f(A.X(0))} ${yI + 6}v-6H${S.f(A.X(sim.Ti))}v6`, { renk: 'accent', w: 1.6 }) + S.t(A.X(sim.Ti / 2), yI - 4, 'İ', { a: 'middle', c: 'b k', renk: 'accent' })
           + P(S, `M${S.f(A.X(sim.Ti) + 3)} ${yI + 6}v-6H${S.f(A.X(e))}v6`, { renk: 'clin', w: 1.6 }) + S.t(A.X((sim.Ti + e) / 2), yI - 4, 'E', { a: 'middle', c: 'b k', renk: 'clin' })
-          + S.t(x + w, yI - 4, i === 0 ? 'İ:E = 1:3' : 'İ:E = 1,5:1', { a: 'end', c: 'b k' });
+          + S.t(x + w, yI - 4, i === 0 ? 'İ:E = 1:3' : 'İ:E = 1.5:1', { a: 'end', c: 'b k' });
         const sonlar = [1, 2, 3].map((k) => [C.X(k * e - 0.01), C.Y(irvAl(sim, k * e - 0.01, 3))]);
         s += S.cizgi([ [C.X(0), C.Y(0)], ...sonlar ], { renk: i ? 'crit' : 'muted', w: 1.6, kesik: true });
         if (i === 1) {

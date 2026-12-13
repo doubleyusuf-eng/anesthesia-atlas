@@ -119,9 +119,9 @@
   VIZ.kl22b_oral = el => sahne(el,'oral','Oral factor Xa inhibitors',266,(S,i)=>{
     const [a,b]=[ [22,26],[26,30],[20,28],[72,72] ][i], son=i===3?5:6;
     return araliklar(S,'Start and end events',72,[0,24,48,72],[
-      ['Last dose → block',72,72,i===3?'3 days':'72 sa'],
+      ['Last dose → block',72,72,i===3?'3 days':'72 h'],
       ['Removal → first dose',son,son,son+' sa'],
-      ['Accidental dose → removal',a,b,a===b?'72 sa':a+'–'+b+' sa']
+      ['Accidental dose → removal',a,b,a===b?'72 h':a+'–'+b+' sa']
     ]);
   });
   VIZ.kl22b_klirens = el => {
@@ -140,17 +140,17 @@
   };
   VIZ.kl22b_trombosit = el => sahne(el,'trombosit','Return to antiplatelet therapy',205,(S,i)=>{
     if(i===2) return araliklar(S,'Dipyridamole',24,[0,6,12,24],[
-      ['Last dose → block',24,24,'24 sa'],['Removal → dose',6,6,'6 sa']
+      ['Last dose → block',24,24,'24 h'],['Removal → dose',6,6,'6 h']
     ]);
     return araliklar(S,'From the moment of catheter removal',6,[0,6],[
       [i===0?'● Maintenance dose':'Maintenance dose',0,0,'Time of removal'],
-      [i===1?'● Loading dose':'Loading dose',6,6,'6 sa']
+      [i===1?'● Loading dose':'Loading dose',6,6,'6 h']
     ]);
   });
   VIZ.kl22b_heparin = el => sahne(el,'heparin','Timing of the procedure in relation to UFH',205,(S,i)=>{
     if(i!==2) return araliklar(S,i?'Systemic UFH during surgery':'Subcutaneous UFH · 5000 units',6,[0,1,2,4,6],i?[
-      ['Block → heparin',1,1,'≥1 sa']
-    ]:[['Dose → block',4,6,'4–6 sa'],['Dose → removal',4,6,'4–6 sa']]);
+      ['Block → heparin',1,1,'≥1 h']
+    ]:[['Dose → block',4,6,'4–6 h'],['Dose → removal',4,6,'4–6 h']]);
     const set=yol(S,'M-28 -60 Q-30 -70 -18 -70 H15 Q26 -69 27 -57 L24 -9 Q23 -3 7 0 L4 9 H-4 L-6 0 Q-22 -2 -25 -11Z','basic-soft')+
       yol(S,'M-19 -35 Q-8 -41 0 -36 T20 -35 L17 -11 Q0 -6 -18 -13Z','basic','basic')+
       yol(S,'M0 9 V42 Q0 64 30 56 T72 50','none','basic',4)+yol(S,'M-9 24 L10 15 L12 21 L-8 31Z','clin-soft','clin');
@@ -158,9 +158,9 @@
   });
   VIZ.kl22b_dmah = el => sahne(el,'dmah','LMWH dosing intervals',205,(S,i)=>{
     const satirlar=[
-      [ ['Block → first dose',12,12,'≥12 sa'],['Removal → first dose',4,4,'≥4 sa'] ],
-      [ ['Needle placement → first dose',12,12,'≥12 sa'],['First dose → second dose',24,24,'≥24 sa'] ],
-      [ ['Last dose → removal',12,12,'12 sa'],['Removal → dose',4,4,'≥4 sa'] ]
+      [ ['Block → first dose',12,12,'≥12 h'],['Removal → first dose',4,4,'≥4 h'] ],
+      [ ['Needle placement → first dose',12,12,'≥12 h'],['First dose → second dose',24,24,'≥24 h'] ],
+      [ ['Last dose → removal',12,12,'12 h'],['Removal → dose',4,4,'≥4 h'] ]
     ];
     return araliklar(S,'Each interval starts with the event on the left',24,[0,4,12,24],satirlar[i]);
   });
@@ -224,7 +224,7 @@
       const i=Number(sec.value);
       if(i===4) {
         kapat=SEKIL.sahne(kok,{vb:[520,155],vbDar:[360,155],baslik:'Uncertainty range for intermediate-dose LMWH',
-          ciz:S=>araliklar(S,'Intermediate-dose LMWH',24,[0,12,24],[['Uncertain range',12,24,'12–24 sa']]),
+          ciz:S=>araliklar(S,'Intermediate-dose LMWH',24,[0,12,24],[['Uncertain range',12,24,'12–24 h']]),
           metin:()=> 'There is insufficient data to recommend a specific delay in this range. [[K7 s. 1814]]'});
         return;
       }

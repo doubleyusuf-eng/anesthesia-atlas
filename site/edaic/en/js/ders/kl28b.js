@@ -129,7 +129,7 @@
     for (let m = 0; m <= 60; m += 5) {
       const buyuk = m % 15 === 0;
       s += S.cizgi([[X(m), yh - (buyuk ? 6 : 3)], [X(m), yh + (buyuk ? 6 : 3)]], { renk: 'muted', w: 1.2 });
-      if (buyuk) s += S.t(X(m), yh - 10, m + (m === 60 ? ' dk' : ''), { a: m === 60 ? 'end' : 'middle', c: 'k m' });
+      if (buyuk) s += S.t(X(m), yh - 10, m + (m === 60 ? ' min' : ''), { a: m === 60 ? 'end' : 'middle', c: 'k m' });
       if (buyuk) s += S.cizgi([[X(m), yh + 8], [X(m), rows.nm + 12]], { renk: 'line', w: 1, kesik: true });
     }
     const etiket = (y, a) => (dar ? S.t(xa, y - 22, a, { c: 'b k' }) : S.t(20, y + 5, a, { c: 'b k' }));
@@ -172,7 +172,7 @@
     if (!dar) s += S.t(X(8), rows.nm - 10, 'on waking: head lift and grip strength', { c: 'k', renk: 'clin' });
     /* imleç */
     s += S.cizgi([[X(cur), yh + 4], [X(cur), rows.nm + 14]], { renk: 'crit', w: 2 });
-    s += S.rozet(X(cur), rows.nm + 30, Math.round(cur) + ' dk', { w: 58, dolgu: 'crit-soft', renk: 'crit' });
+    s += S.rozet(X(cur), rows.nm + 30, Math.round(cur) + ' min', { w: 58, dolgu: 'crit-soft', renk: 'crit' });
     return s;
   }
 
@@ -522,7 +522,7 @@
       D = [
         { x: 180, y: 22, w: 320, tip: 'b', yazi: 'Systemic causes and pain excluded', renk: 'accent' },
         { x: 98, y: 108, w: 176, h: 100, tip: 'k', yazi: ['Atropine /', 'skopolamin', 'deliryumu?'], renk: 'clin' },
-        { x: 290, y: 108, w: 124, h: 84, tip: 'e', yazi: ['Physostigmine', '1–2 mg IV', '(child', '0,05 mg/kg)'], renk: 'clin' },
+        { x: 290, y: 108, w: 124, h: 84, tip: 'e', yazi: ['Physostigmine', '1–2 mg IV', '(child', '0.05 mg/kg)'], renk: 'clin' },
         { x: 98, y: 238, w: 176, h: 90, tip: 'k', yazi: ['Child', 'hasta?'], renk: 'ok' },
         { x: 290, y: 238, w: 124, h: 68, tip: 'e', yazi: ['Parent:', 'hug,', 'loving words'], renk: 'ok' },
         { x: 180, y: 346, w: 330, h: 56, tip: 'e', yazi: ['Persistent agitation: midazolam', '0.5–1 mg IV (child 0.05 mg/kg)'], renk: 'basic' },

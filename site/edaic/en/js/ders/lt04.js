@@ -100,7 +100,7 @@
       return S.cizgi([ [X(0), Y(pressure)], [X(end), Y(pressure)] ], { renk: color, w: 5 })
         + S.daire(X(end), Y(pressure), 5, { dolgu: color, renk: color })
         + S.t(X(end / 2), Y(pressure) - 12, end + ' s', middle)
-        + S.t(X(60) + 6, Y(9), '1 dk', { c: 'k m' });
+        + S.t(X(60) + 6, Y(9), '1 min', { c: 'k m' });
     },
     okuma: p => p.view === 'lovs'
       ? 'In LOVS, airway pressure was held at 40 cmH₂O for 40 seconds. The guideline gives a weak recommendation against routine use of brief manoeuvres. [[L09 s. 15]]'

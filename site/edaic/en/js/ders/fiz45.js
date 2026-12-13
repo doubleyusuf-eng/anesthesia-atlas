@@ -1211,7 +1211,7 @@
     const inp = el.querySelector('input');
     let son = '';
     const capG = () => { const h = capH(); if (h !== son) { son = h; capYaz(el, h); } };
-    secimDinle(el, 'aj', (v) => { aj = v; doz = 60; inp.value = 60; el.querySelector('[data-o=d]').textContent = '%60'; basSec(el, 'aj', v); ilk = false; capG(); if (RM) { uret(N); kare(); } });
+    secimDinle(el, 'aj', (v) => { aj = v; doz = 60; inp.value = 60; el.querySelector('[data-o=d]').textContent = '60%'; basSec(el, 'aj', v); ilk = false; capG(); if (RM) { uret(N); kare(); } });
     inp.addEventListener('input', () => { doz = +inp.value; el.querySelector('[data-o=d]').textContent = doz + '\x25'; ilk = false; capG(); if (RM) { uret(N); } kare(); });
     void ilk;
     uret(N);

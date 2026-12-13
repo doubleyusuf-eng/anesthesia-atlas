@@ -26,7 +26,7 @@
   const r1 = (v) => Math.round(v * 10) / 10;
   const yuzdeFark = (yeni, eski) => {
     const p = Math.round(((yeni - eski) / eski) * 100);
-    return { p, s: p === 0 ? '%0' : (p < 0 ? '−%' : '+%') + Math.abs(p) };
+    return { p, s: p === 0 ? '0%' : (p < 0 ? '−%' : '+%') + Math.abs(p) };
   };
   const segHtml = (ad, key, opts, cur) => `<div class="f26-segk"><span>${ad}</span><div class="seg" role="group" aria-label="${ad}">${opts.map(([v, l]) => `<button type="button" data-${key}="${v}" aria-pressed="${String(String(v) === String(cur))}">${l}</button>`).join('')}</div></div>`;
   const basSec = (el, key, v) => el.querySelectorAll(`[data-${key}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === String(v))));
@@ -345,7 +345,7 @@
       if (E.capT) E.capT.textContent = `Internal diameter ${ds} mm`;
       if (E.big) E.big.textContent = '×' + oranS(o);
       if (E.sdT) E.sdT.textContent = ds + ' mm';
-      formul.innerHTML = `R ∝ 1 / r⁴  →  (8,0 / ${ds})⁴ = <b>×${oranS(o)}</b>`;
+      formul.innerHTML = `R ∝ 1 / r⁴  →  (8.0 / ${ds})⁴ = <b>×${oranS(o)}</b>`;
       twD({ d });
       if (d === 8) { capY(null); return; }
       const ek = d >= 9 ? 'The large internal radius of the LMA makes it suitable for spontaneous ventilation.'
@@ -383,7 +383,7 @@
       const maxVT = H.vt + H.max + 2;
       const k = P.bmax / maxVT;
       let h = `<defs><marker id="f26-tup-ok" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1 L9 5 L0 9 z" class="f26-mk"/></marker></defs>`;
-      h += T(P.vbx + P.vbw, 14, 'f26-ax', `${VD('A')} (mL/dk)`, 'end');
+      h += T(P.vbx + P.vbw, 14, 'f26-ax', `${VD('A')} (mL/min)`, 'end');
       const satir = (i, mek, vt, vaV) => {
         const y = P.rows[i];
         const parca = [['anatomical', H.vda, 'w'], ['mechanical', mek, 'a'], ['alveolar', vt - H.vda - mek, 'o']].filter((p) => p[1] > 0);
@@ -408,7 +408,7 @@
         g += Ln(son + 6, cy, P.vbx - 6, cy, 'f26-tp-ok', ' marker-end="url(#f26-tup-ok)"');
         g += T((son + P.vbx) / 2, cy - 7, 'f26-tp-rr', `× ${H.rr}/dk`, 'middle');
         g += `<rect class="f26-tp-vak" x="${P.vbx}" y="${y - 3}" width="${P.vbw}" height="${P.bh + 6}" rx="8"/>`;
-        g += T(P.vbx + P.vbw / 2, cy + 3, 'f26-tp-van', n0(vaV), 'middle') + T(P.vbx + P.vbw / 2, cy + 17, 'f26-tp-vab', 'mL/dk', 'middle');
+        g += T(P.vbx + P.vbw / 2, cy + 3, 'f26-tp-van', n0(vaV), 'middle') + T(P.vbx + P.vbw / 2, cy + 17, 'f26-tp-vab', 'mL/min', 'middle');
         return g;
       };
       const vt2 = s.str === 'va' ? R.vt2 : H.vt;
@@ -491,7 +491,7 @@
     const frcDeg = (i) => FRC[i] + HAS[s.has].d;
 
     el.innerHTML = `${adimHtml(ADIM, 'Play')}
-      <div class="f26-ctl">${segHtml('Patient', 'has', Object.entries(HAS).map(([k, h]) => [k, h.ad]), s.has)}${segHtml('Preoxygenation', 'o2', [['hava', 'Air'], ['o2', '%100 O₂']], s.o2)}</div>
+      <div class="f26-ctl">${segHtml('Patient', 'has', Object.entries(HAS).map(([k, h]) => [k, h.ad]), s.has)}${segHtml('Preoxygenation', 'o2', [['hava', 'Air'], ['o2', '100% O₂']], s.o2)}</div>
       <div class="f26-frc-ust"><span class="tag f26-durum"></span><span class="f26-frc-adim"></span></div>
       <div class="f26-frc-graf"></div>
       <div class="f26-frc-o2"><dl class="f26-oku f26-oku-2"></dl><p class="f26-not"></p></div>`;
@@ -623,7 +623,7 @@
     const GAZ = {
       hava: { ad: 'Room air', d: 0.21, n: 0.79, dAd: 'O₂', tau: 0.85, cap: '<b>Room air.</b> Most of the alveolar gas is N₂; O₂ passes into the blood, but because very little N₂ diffuses across the alveolar–capillary barrier it stays in the alveolus and keeps it open. [[K1 s. 108]]' },
       fi80: { ad: 'FiO₂ 0.8 + 20% N₂', d: 0.8, n: 0.2, dAd: 'O₂', tau: 0.85, cap: '<b>FiO₂ 0.8, 20% nitrogen in the fresh gas.</b> O₂ is absorbed, but the nitrogen stays in the alveolus and maintains about one fifth of the original alveolar volume. The book also states that adding 20% nitrogen to the fresh gas flow helps prevent absorption atelectasis. [[K1 s. 109]]' },
-      o2: { ad: '%100 O₂', d: 1, n: 0, dAd: 'O₂', tau: 0.85, cap: '<b>100% O₂.</b> No nitrogen remains in the alveolus: all the gas behind the closed airway can diffuse into the blood and the alveolus collapses. This is why 100% O₂ is avoided during maintenance of anaesthesia. [[K1 s. 108–109]]' },
+      o2: { ad: '100% O₂', d: 1, n: 0, dAd: 'O₂', tau: 0.85, cap: '<b>100% O₂.</b> No nitrogen remains in the alveolus: all the gas behind the closed airway can diffuse into the blood and the alveolus collapses. This is why 100% O₂ is avoided during maintenance of anaesthesia. [[K1 s. 108–109]]' },
       n2o: { ad: 'O₂ + N₂O', d: 1, n: 0, dAd: 'O₂ + N₂O', tau: 0.85, cap: '<b>O₂ and N₂O.</b> Both gases diffuse readily across the alveolar–capillary barrier; again there is no nitrogen support. The book describes the condition for absorption atelectasis during anaesthesia in exactly this way: readily diffusible gases and closing small airways coincide. [[K1 s. 108]]' },
     };
     const SIRA = ['hava', 'fi80', 'o2', 'n2o'];
@@ -932,7 +932,7 @@
       h += Rc(SX(2), L.sy, SX(5) - SX(2), 12, 'f26-vq-norm');
       h += Ln(sx0, L.sy + 12, sx1, L.sy + 12, 'f26-eks');
       [0, 5, 10, 15, 20].forEach((p) => { h += Ln(SX(p), L.sy + 12, SX(p), L.sy + 16, 'f26-eks') + T(SX(p), L.sy + 28, 'f26-tk', p + '\x25', 'middle'); });
-      h += T(SX(3.5), L.sy - 4, 'f26-vq-normt', 'normal %2–5', 'middle');
+      h += T(SX(3.5), L.sy - 4, 'f26-vq-normt', 'normal 2–5%', 'middle');
       h += `<path class="f26-vq-im"/>`;
       h += T(sx0, L.sy - 22, 'f26-vq-st', '', 'start');
       graf.innerHTML = svgAc(L.W, L.H, 'f26-vq-svg', 'Lateral section of the lung of a supine patient: alveoli and vessels in the anterior, middle and posterior regions; ventilation, perfusion and shunt fraction on the right', h);

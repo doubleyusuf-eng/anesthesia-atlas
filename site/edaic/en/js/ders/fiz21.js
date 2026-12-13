@@ -67,10 +67,10 @@
   VIZ.f21_reynolds = (el) => {
     const cap = capOf(el);
     const GAZ = {
-      hava: { ad: 'Air', rho: 1.2, eta: 1.8e-5, rT: '1,2', eT: '1,8×10⁻⁵' },
-      helioks: { ad: 'Heliox', rho: 0.41, eta: 2.0e-5, rT: '0,41', eT: '2,0×10⁻⁵' },
-      des: { ad: '10% desflurane', rho: 1.78, eta: 1.8e-5, rT: '1,78', eT: '1,8×10⁻⁵' },
-      dalis: { ad: 'Diving (30 m)', rho: 4.8, eta: 1.8e-5, rT: '4,8', eT: '1,8×10⁻⁵' },
+      hava: { ad: 'Air', rho: 1.2, eta: 1.8e-5, rT: '1.2', eT: '1.8×10⁻⁵' },
+      helioks: { ad: 'Heliox', rho: 0.41, eta: 2.0e-5, rT: '0.41', eT: '2.0×10⁻⁵' },
+      des: { ad: '10% desflurane', rho: 1.78, eta: 1.8e-5, rT: '1.78', eT: '1.8×10⁻⁵' },
+      dalis: { ad: 'Diving (30 m)', rho: 4.8, eta: 1.8e-5, rT: '4.8', eT: '1.8×10⁻⁵' },
     };
     const HZ = [
       { id: 'trakea', ad: 'Quiet · trachea', gaz: 'hava', Q: 0.5, d: 18, c: 'In normal tidal breathing flow is usually turbulent only in the trachea. [[K1 s. 88]]' },
@@ -430,7 +430,7 @@
         $('[data-o="p"]').textContent = st.p + '\x25';
         E.kesL.textContent = 'cross-section · radius (% of baseline): ' + st.p;
         E.num.textContent = `(1 / ${fmt(f, 2)})⁴ = ${fmt(R, R >= 9.995 ? 1 : 2)}`;
-        E.b0v.textContent = '×1,00'; E.b1v.textContent = kat(R);
+        E.b0v.textContent = '×1.00'; E.b1v.textContent = kat(R);
         E.b1.setAttribute('class', 'f21-yr-bar ' + k);
         E.dp.textContent = 'the ΔP needed for the same flow is also ' + kat(R);
         yum.set({ f, R }, ani);
@@ -450,7 +450,7 @@
           t.children[3].textContent = b === T.ref ? 'reference' : '';
         });
         E.l0.textContent = `reference · ${mm(T.ref)} mm`; E.l1.textContent = `selected · ${mm(x)} mm`;
-        E.b0v.textContent = '×1,00'; E.b1v.textContent = kat(R);
+        E.b0v.textContent = '×1.00'; E.b1v.textContent = kat(R);
         E.b1.setAttribute('class', 'f21-yr-bar ' + k);
         yum.set({ R }, ani);
         const son = st.grup === 'cocuk'
@@ -1177,7 +1177,7 @@
       mk('rect', { x: px(0), y: 31, width: px(2) - px(0), height: 10, rx: 2, class: 'f21-bl-sakin' }, o);
       mk('line', { x1: px(30), y1: 29, x2: px(30), y2: 43, class: 'f21-bl-centik' }, o);
       yazi(o, px(0), 54, '0', 'f21-bl-k', mid);
-      yazi(o, px(30), 54, '%30', 'f21-bl-k', mid);
+      yazi(o, px(30), 54, '30%', 'f21-bl-k', mid);
       yazi(o, 684, 54, 'up to 30% in lung disease', 'f21-bl-k crit', son);
       yazi(o, 684, 67, '→ muscle fatigue, respiratory failure', 'f21-bl-k crit', son);
       // 2 · toplam iş çubuğu
@@ -1242,7 +1242,7 @@
       mk('rect', { x: px(0), y: 101, width: px(2) - px(0), height: 10, rx: 2, class: 'f21-bl-sakin' }, o);
       mk('line', { x1: px(30), y1: 99, x2: px(30), y2: 113, class: 'f21-bl-centik' }, o);
       yazi(o, px(0), 126, '0', 'f21-bl-k', mid);
-      yazi(o, px(30), 97, '%30', 'f21-bl-k', son);
+      yazi(o, px(30), 97, '30%', 'f21-bl-k', son);
       yazi(o, px(30), 126, 'up to 30% in lung disease', 'f21-bl-k crit', son, 300);
       yazi(o, px(30), 141, '→ muscle fatigue, respiratory failure', 'f21-bl-k crit', son, 320);
       // toplam iş çubuğu
@@ -1250,7 +1250,7 @@
       yazi(svg, X0, 163, 'Total work of breathing · normal lung', 'f21-bl-bas', {}, Wd);
       const sE = pasif(svg, 'segE');
       mk('rect', { x: X0, y: 169, width: xE - X0 - 1, height: 38, rx: 6, class: 'f21-bl-e f21-bl-cer' }, sE);
-      yazi(sE, (X0 + xE) / 2, 185, 'Elastic', 'f21-bl-segt', mid); yazi(sE, (X0 + xE) / 2, 200, '≈ %65', 'f21-bl-segt', mid);
+      yazi(sE, (X0 + xE) / 2, 185, 'Elastic', 'f21-bl-segt', mid); yazi(sE, (X0 + xE) / 2, 200, '≈ 65%', 'f21-bl-segt', mid);
       const sR = pasif(svg, 'segR');
       mk('rect', { x: xE + 1, y: 169, width: X1 - xE - 1, height: 38, rx: 6, class: 'f21-bl-r f21-bl-cer' }, sR);
       yazi(sR, (xE + X1) / 2, 185, 'Resistive', 'f21-bl-segt', mid); yazi(sR, (xE + X1) / 2, 200, 'remainder', 'f21-bl-segt', mid);

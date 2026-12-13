@@ -523,7 +523,7 @@
       mk('line', { x1: svx(1), x2: svx(1), y1: vq.y0 - 4, y2: vq.y1, class: 'f15-eg-r1' }, svg);
       mk('line', { x1: svx(0.8), x2: svx(0.8), y1: vq.y0 - 4, y2: vq.y1, class: 'f15-eg-r8' }, svg);
       txt(svg, svx(1) + 4, vq.y0 - 7, '1', 'f15-tk');
-      txt(svg, svx(0.8) - 4, vq.y0 - 7, 'ort. 0,8', 'f15-tk', { 'text-anchor': 'end' });
+      txt(svg, svx(0.8) - 4, vq.y0 - 7, 'ort. 0.8', 'f15-tk', { 'text-anchor': 'end' });
       S.lVQ = mk('path', { class: 'f15-eg-lvq', d: yolD(D.map((d, i) => [svx(d.vq), yc(vq, i)])) }, svg);
       D.forEach((d, i) => {
         const x = svx(d.vq), y = yc(vq, i), sag = d.vq > 2.6;
@@ -605,7 +605,7 @@
   VIZ.f15_o2 = (el) => {
     const cap = capOf(el), id = uid();
     const DUR = [0, 0.05, 0.1, 0.3, 0.6, 0.8, 3.3, Infinity];
-    const DAD = [['0', 'shunt'], ['0,05', ''], ['0,1', ''], ['0,3', ''], ['0,6', 'base'], ['0,8', 'mean'], ['3,3', 'apex'], ['∞', 'dead space']];
+    const DAD = [['0', 'shunt'], ['0.05', ''], ['0.1', ''], ['0.3', ''], ['0.6', 'base'], ['0.8', 'mean'], ['3.3', 'apex'], ['∞', 'dead space']];
     const CAPS = [
       '<b>Shunt (V̇/Q̇ = 0).</b> Region B is perfused but not ventilated at all; blood leaves the region as mixed venous blood. Extra O₂ cannot reach this blood. PaO₂ rises only slightly: blood from the rest of the lung is already almost fully saturated, and only a small amount of dissolved O₂ can be added to it. [[K1 s. 65]]',
       '<b>Very low V̇/Q̇.</b> Ventilation is so low that only a high FiO₂ can raise PAO₂ in this region. As V̇/Q̇ approaches zero, the mismatch behaves like a shunt. [[K1 s. 65]]',
@@ -682,11 +682,11 @@
           e.bvq = txt(svg, bx, by + 18, '', 'f15-tk f15-o2-bvq', { 'text-anchor': ba });
         } else if (dar) {
           const t = txt(svg, bx, by, 'Rest of the lung · ', 'f15-lb', { 'text-anchor': ba });
-          mk('tspan', { class: 'f15-o2-bvq f15-mono' }, t).textContent = 'V̇/Q̇ 0,8';
+          mk('tspan', { class: 'f15-o2-bvq f15-mono' }, t).textContent = 'V̇/Q̇ 0.8';
         } else {
           txt(svg, bx, by, 'Rest of the', 'f15-lb', { 'text-anchor': ba });
           txt(svg, bx, by + 17, 'lung', 'f15-lb', { 'text-anchor': ba });
-          txt(svg, bx, by + 35, 'V̇/Q̇ 0,8', 'f15-tk f15-o2-bvq', { 'text-anchor': ba });
+          txt(svg, bx, by + 35, 'V̇/Q̇ 0.8', 'f15-tk f15-o2-bvq', { 'text-anchor': ba });
         }
         e.o = o;
         E[k] = e;
@@ -812,9 +812,9 @@
       { ad: 'Additional mechanisms', atlas: true, g: [['↓↓', 'hypoxaemia worsens', 'crit'], ['↓', 'decreased', 'warn'], ['↑', 'increased', 'warn']], cap: '<b>Atlas note · additional mechanisms.</b> Blood diverted from the blocked branch is directed to regions A and C and lowers their V̇/Q̇. In massive PE, cardiac output falls, mixed venous PO₂ decreases and the effect of the low-V̇/Q̇ regions grows. If right atrial pressure rises, a right-to-left shunt through a patent foramen ovale may be added. The book does not mention these mechanisms.' },
     ];
     const ROZ = (s) => [
-      s >= 6 ? ['A · Q̇ ↑ → V̇/Q̇ ↓', 'warn'] : ['A · V̇/Q̇ ≈ 0,8', 'ok'],
-      s >= 1 ? ['B · V̇/Q̇ ↑↑<br>dead space<br>PAO₂ ↑ · PACO₂ ↓', 'clin'] : ['B · V̇/Q̇ ≈ 0,8', 'ok'],
-      s >= 4 ? ['C · V̇/Q̇ ↓<br>broncho­constriction', 'warn'] : ['C · V̇/Q̇ ≈ 0,8', 'ok'],
+      s >= 6 ? ['A · Q̇ ↑ → V̇/Q̇ ↓', 'warn'] : ['A · V̇/Q̇ ≈ 0.8', 'ok'],
+      s >= 1 ? ['B · V̇/Q̇ ↑↑<br>dead space<br>PAO₂ ↑ · PACO₂ ↓', 'clin'] : ['B · V̇/Q̇ ≈ 0.8', 'ok'],
+      s >= 4 ? ['C · V̇/Q̇ ↓<br>broncho­constriction', 'warn'] : ['C · V̇/Q̇ ≈ 0.8', 'ok'],
     ];
     const GAD = ['PaO₂', 'PaCO₂', 'V̇E'];
     let s = 0, oyn = false, tA = 0, pihti = 1, zaman = 0;
@@ -1416,7 +1416,7 @@
       return D;
     };
     const ZMET = {
-      n: ['V̇ normal · Q̇ normal', 'V̇/Q̇ ≈ 0,8', 'oxygenated', 'var(--crit)'],
+      n: ['V̇ normal · Q̇ normal', 'V̇/Q̇ ≈ 0.8', 'oxygenated', 'var(--crit)'],
       v: ['V̇ ↓ · Q̇ normal', 'V̇/Q̇ ↓', 'not fully oxygenated', 'color-mix(in srgb, var(--crit) 40%, var(--c-basic))'],
       q: ['V̇ normal · Q̇ ↓', 'V̇/Q̇ ↑', 'oxygenated', 'var(--crit)'],
       s: ['V̇ absent · Q̇ normal', 'V̇/Q̇ = 0', 'not oxygenated', 'var(--c-basic)'],

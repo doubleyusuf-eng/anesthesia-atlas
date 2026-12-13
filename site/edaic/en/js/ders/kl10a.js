@@ -291,7 +291,7 @@
         if (i === 0) s += S.kutu(x0 + 2, Y(100) - 2, w - 2, 26, { dolgu: 'accent-soft', renk: 'accent-soft', r: 3 }) + S.t(x0 + 10, Y(100) + 16, 'Relaxation from volatile agent', { c: 'k b' });
         else s += S.cizgi([ [X(.1), y0], [X(.1), y0 + h] ], { renk: 'clin', kesik: true, w: 1.2 }) + S.t(X(.1) + 5, y0 + 12, 'blocker', { c: 'k', renk: 'clin' });
         EG[i].forEach(e => { const pts = []; for (let q = 0; q <= 1.0001; q += .01) pts.push([X(q), Y(e.f(q))]); s += S.cizgi(pts, { renk: e.renk, w: e.kesik ? 1.8 : 2.8, kesik: !!e.kesik }); });
-        if (i === 1) { const yy = Y(50); s += S.ok([ [X(.38), yy], [X(.6), yy] ], { renk: 'accent', cift: true, w: 1.6 }) + S.t(X(.49), yy - 8, '+5–10 dk', { a: 'middle', c: 'k b', renk: 'accent' }); }
+        if (i === 1) { const yy = Y(50); s += S.ok([ [X(.38), yy], [X(.6), yy] ], { renk: 'accent', cift: true, w: 1.6 }) + S.t(X(.49), yy - 8, '+5–10 min', { a: 'middle', c: 'k b', renk: 'accent' }); }
         const ana = EG[i][EG[i].length - 1], v = ana.f(u);
         s += S.cizgi([ [X(u), y0], [X(u), y0 + h] ], { renk: 'line', w: 1 }) + S.daire(X(u), Y(v), 5, { dolgu: 'accent', renk: 'paper' });
         // lejant
@@ -342,7 +342,7 @@
       const ya = dar ? [100, 190] : [72, 150], yb = dar ? [262, 340] : [172, 222], ax = dar ? 380 : 240;
       let s = `<defs><linearGradient id="kl10a-yd" x1="0" x2="1"><stop offset="0" style="stop-color:var(--c-clin);stop-opacity:.75"/><stop offset=".33" style="stop-color:var(--c-clin);stop-opacity:.6"/><stop offset="1" style="stop-color:var(--c-clin);stop-opacity:0"/></linearGradient></defs>`;
       // eksen
-      const T = [[0, dar ? 'T1' : '1. trim.'], [.18, dar ? 'T2' : '2. trim.'], [.36, dar ? 'T3' : '3. trim.'], [.56, 'Delivery'], [.7, '1 hf'], [.84, '2 hf'], [.98, '3 hf']];
+      const T = [[0, dar ? 'T1' : '1. trim.'], [.18, dar ? 'T2' : '2. trim.'], [.36, dar ? 'T3' : '3. trim.'], [.56, 'Delivery'], [.7, '1 wk'], [.84, '2 wk'], [.98, '3 wk']];
       s += S.cizgi([ [x0, ax], [x1, ax] ], { renk: 'muted', w: 1.4 });
       T.forEach(([u, ad], k) => { s += S.cizgi([ [X(u), ax - 4], [X(u), ax + 4] ], { renk: 'muted', w: 1.2 }) + S.t(k < 3 ? X(u + .09) : X(u), ax + 18, ad, { a: 'middle', c: 'k' + (k === 3 ? ' b' : '') }); });
       s += S.cizgi([ [X(.56), ya[0] - 6], [X(.56), ax] ], { renk: 'ink', kesik: true, w: 1.2 });

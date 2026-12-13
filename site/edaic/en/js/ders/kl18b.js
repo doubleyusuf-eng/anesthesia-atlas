@@ -17,7 +17,7 @@
     return o;
   };
   const sozde = (i) => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
-  const zaman = (h) => (h < 2 ? `${Math.round(h * 60)} dk` : `${(Math.round(h * 10) / 10).toString()} sa`);
+  const zaman = (h) => (h < 2 ? `${Math.round(h * 60)} min` : `${(Math.round(h * 10) / 10).toString()} sa`);
 
   /* ---------- 1) Doğum ağrısının yolları ve blok düzeyleri ---------- */
   const SEG = ['T10', 'T11', 'T12', 'L1', 'L2', 'L3', 'L4', 'L5'];
@@ -120,7 +120,7 @@
   const OPI = {
     it: { eksen: 'Time after injection (square-root scale)', sat: [
       { ad: 'Intrathecal morphine 0.1–0.3 mg', on: [0.75, 1], sur: [4, 6], renk: 'clin' },
-      { ad: 'Intrathecal morphine 0.1–0.25 mg + fentanyl 12.5 mcg (or sufentanil 5 mcg)', adDar: ['IT morphine 0.1–0.25 mg + fentanyl', '12,5 mcg (ya da sufentanil 5 mcg)'], on: [5 / 60, 5 / 60], sur: null, renk: 'ok' }
+      { ad: 'Intrathecal morphine 0.1–0.25 mg + fentanyl 12.5 mcg (or sufentanil 5 mcg)', adDar: ['IT morphine 0.1–0.25 mg + fentanyl', '12.5 mcg (ya da sufentanil 5 mcg)'], on: [5 / 60, 5 / 60], sur: null, renk: 'ok' }
     ] },
     ep: { eksen: 'Time after injection (square-root scale)', sat: [
       { ad: 'Epidural morphine ≥7.5 mg (not recommended)', ek: 'risk of delayed respiratory depression', on: [0.5, 1], sur: [12, 24], renk: 'crit' },
@@ -133,7 +133,7 @@
       { ad: 'Low-molecular-weight heparin (LMWH)', bekle: [10, 12] }
     ] }
   };
-  const TIK = [ [5 / 60, '5 dk'], [1, '1 sa'], [2, '2'], [4, '4'], [6, '6'], [12, '12'], [24, '24 sa'] ];
+  const TIK = [ [5 / 60, '5 min'], [1, '1 h'], [2, '2'], [4, '4'], [6, '6'], [12, '12'], [24, '24 h'] ];
   VIZ.kl18b_opioid = (el) => SEKIL.sahne(el, {
     baslik: 'Onset and duration of spinal opioids; waiting time after heparin',
     vb: [640, 330], vbDar: [360, 386],
@@ -154,7 +154,7 @@
       veri.sat.forEach((r, i) => {
         const y = top + i * rh, ad = d && r.adDar ? r.adDar : [r.ad];
         s += S.t(x0, y + 12, ad, { c: 'k b', lh: 16 });
-        if (r.ek) s += d ? S.t(x0, y + 12 + ad.length * 16, r.ek, { c: 'k', renk: 'crit' }) : S.t(x1, y + 12, r.ek + ' 12–24 sa', { a: 'end', c: 'k', renk: 'crit' });
+        if (r.ek) s += d ? S.t(x0, y + 12 + ad.length * 16, r.ek, { c: 'k', renk: 'crit' }) : S.t(x1, y + 12, r.ek + ' 12–24 h', { a: 'end', c: 'k', renk: 'crit' });
         const by = y + 12 + (ad.length + (d && r.ek ? 1 : 0)) * 16 - 6, bh = d ? 18 : 16, m = by + bh / 2;
         if (r.bekle) {
           s += R(S, X(0), by, X(r.bekle[0]) - X(0), bh, { dolgu: 'crit-soft', renk: 'crit' });
@@ -277,10 +277,10 @@
       s += S.t(X(1.15), Y(30) - 5, '+20–30 (intravascular criterion)', { c: 'k', renk: 'warn' });
       [0, 10, 20, 30, 40].forEach((v) => { s += S.t(x0 - 6, Y(v) + 5, v ? '+' + v : '0', { a: 'end', c: 'k' }); });
       s += S.cizgi([ [x0, Y(0)], [x1, Y(0)] ], { renk: 'muted', w: 1, kesik: true });
-      for (let m = 0; m <= 6; m++) s += S.t(X(m), yB1 + 20, m === 6 ? '6 dk' : String(m), { a: 'middle', c: 'k' });
+      for (let m = 0; m <= 6; m++) s += S.t(X(m), yB1 + 20, m === 6 ? '6 min' : String(m), { a: 'middle', c: 'k' });
       s += S.cizgi([ [x0, yA0], [x0, yB1], [x1, yB1] ], { renk: 'muted', w: 1.6 });
       s += S.cizgi([ [X(0.5), yA0], [X(0.5), yA1] ], { renk: 'muted', w: 1, kesik: true }) + S.cizgi([ [X(1), yA0], [X(1), yA1] ], { renk: 'muted', w: 1, kesik: true });
-      s += S.t(X(0.75), yA0 + 14, '30–60 sn', { a: 'middle', c: 'k m' });
+      s += S.t(X(0.75), yA0 + 14, '30–60 s', { a: 'middle', c: 'k m' });
       s += S.cizgi([ [X(5), yA0], [X(5), yB1] ], { renk: 'accent', w: 1.6, kesik: true }) + S.t(X(5), yA0 + 14, '5. dk', { a: 'middle', c: 'k b', renk: 'accent' });
       const pts = []; for (let m = 0; m <= mm + 1e-6; m += 0.05) pts.push([X(m), Y(T.f(m))]);
       if (pts.length > 1) s += S.cizgi(pts, { renk: T.renk, w: 3 });
@@ -337,9 +337,9 @@
         const X = (m) => x0 + (x1 - x0) * m / 30, Y = (v) => y1 - (v - 60) / 90 * (y1 - y0);
         s += S.t(x0, y0 - 16, 'Systolic BP (mm Hg)', { c: 'k m' });
         [60, 80, 100, 120, 140].forEach((v) => { s += S.cizgi([ [x0, Y(v)], [x1, Y(v)] ], { renk: 'line', w: 1 }) + S.t(x0 - 6, Y(v) + 5, String(v), { a: 'end', c: 'k' }); });
-        [0, 5, 10, 15, 20, 25, 30].forEach((m) => { s += S.t(X(m), y1 + 20, m === 30 ? '30 dk' : String(m), { a: 'middle', c: 'k' }); });
+        [0, 5, 10, 15, 20, 25, 30].forEach((m) => { s += S.t(X(m), y1 + 20, m === 30 ? '30 min' : String(m), { a: 'middle', c: 'k' }); });
         s += R(S, x0, Y(104), x1 - x0, y1 - Y(104), { dolgu: 'crit-soft', op: 0.5, r: 0 });
-        s += S.cizgi([ [x0, Y(104)], [x1, Y(104)] ], { renk: 'crit', w: 1.6, kesik: true }) + S.t(x1 - 4, Y(104) - 6, d ? '%80 × 130 = 104' : '80% of baseline (130 → 104)', { a: 'end', c: 'k b', renk: 'crit' });
+        s += S.cizgi([ [x0, Y(104)], [x1, Y(104)] ], { renk: 'crit', w: 1.6, kesik: true }) + S.t(x1 - 4, Y(104) - 6, d ? '80% × 130 = 104' : '80% of baseline (130 → 104)', { a: 'end', c: 'k b', renk: 'crit' });
         s += S.cizgi([ [x0, Y(100)], [x1, Y(100)] ], { renk: 'muted', w: 1.4, kesik: true }) + S.t(x1 - 4, Y(100) + 18, '100 mm Hg', { a: 'end', c: 'k', renk: 'muted' });
         s += S.t(X(d ? 18 : 16), y1 - 12, 'Hypotension zone', { a: 'middle', c: 'k b', renk: 'crit' });
         s += S.cizgi([ [x0, y0], [x0, y1], [x1, y1] ], { renk: 'muted', w: 1.6 });
@@ -447,7 +447,7 @@
       // zaman şeridi
       const z0 = d ? 24 : 432, z1 = d ? 336 : 624, zy = d ? 440 : 300, Z = (f) => S.lerp(z0, z1, f);
       s += S.cizgi([ [z0, zy], [z1, zy] ], { renk: 'muted', w: 1.6 });
-      [ [0, ['puncture'], 'basic'], [0.45, ['24 h: patch efficacy ↑'], 'ok'], [1, ['1–6 hf:', 'subdural haematoma'], 'crit'] ].forEach(([f, sat, r]) => {
+      [ [0, ['puncture'], 'basic'], [0.45, ['24 h: patch efficacy ↑'], 'ok'], [1, ['1–6 wk:', 'subdural haematoma'], 'crit'] ].forEach(([f, sat, r]) => {
         const ust = f > 0 && f < 1;
         s += S.daire(Z(f), zy, 5, { dolgu: r, renk: r }) + S.t(Z(f), ust ? zy - 12 : zy + 22, sat, { a: f === 0 ? 'start' : f === 1 ? 'end' : 'middle', c: 'k', renk: r, lh: 16 });
       });
@@ -511,7 +511,7 @@
           const ilerle = sm(7, 11, t), cx = d ? 278 : 495, cy = L.ny + (d ? 70 : 54), rr = 24, cev = 2 * Math.PI * rr;
           s += `<circle cx="${cx}" cy="${cy}" r="${rr}" style="fill:${S.renk('paper')};stroke:${S.renk('line')};stroke-width:6"/>`;
           s += `<circle cx="${cx}" cy="${cy}" r="${rr}" transform="rotate(-90 ${cx} ${cy})" style="fill:none;stroke:${S.renk('accent')};stroke-width:6;stroke-dasharray:${r1(cev * ilerle)} ${r1(cev)}"/>`;
-          s += S.t(cx, cy + 5, '3 dk', { a: 'middle', c: 'k b' });
+          s += S.t(cx, cy + 5, '3 min', { a: 'middle', c: 'k b' });
           if (t > 11) s += S.rozet(cx, cy + 44, 'lithotomy + left uterine displacement', { dolgu: 'ok-soft', renk: 'ok' });
         }
         return s;

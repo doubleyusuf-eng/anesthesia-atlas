@@ -296,7 +296,7 @@
       /* kalp debisi grafiği */
       const A = eksen(S, S.dar ? 44 : 432, S.dar ? 408 : 70, S.dar ? 316 : 230, S.dar ? 160 : 210, { x: [0, 15], y: [0, 12], xt: [0, 5, 10, 15], yt: [0, 3, 6, 9, 12], xad: 'time head down (min)', yad: 'change in cardiac output (%)' });
       const op = e > 0 ? 1 : 0;
-      s += A.s + `<g style="opacity:${op}">` + S.cizgi([[A.X(10), A.Y(0)], [A.X(10), A.Y(12)]], { renk: 'muted', w: 1.5, kesik: true }) + S.cizgi(cizgiF(KD, 0, 0.8, A, 20), { renk: 'clin', w: 3.4 }) + S.cizgi(cizgiF(KD, 0.8, 15, A), { renk: 'clin', w: 3, kesik: true }) + S.t(A.X(1), A.Y(9) - 10, '≈ +%9', { c: 'b', renk: 'clin' }) + S.t(A.X(10) + 4, A.Y(11), '≈ 10 dk', { c: 'k' }) + '</g>';
+      s += A.s + `<g style="opacity:${op}">` + S.cizgi([[A.X(10), A.Y(0)], [A.X(10), A.Y(12)]], { renk: 'muted', w: 1.5, kesik: true }) + S.cizgi(cizgiF(KD, 0, 0.8, A, 20), { renk: 'clin', w: 3.4 }) + S.cizgi(cizgiF(KD, 0.8, 15, A), { renk: 'clin', w: 3, kesik: true }) + S.t(A.X(1), A.Y(9) - 10, '≈ +9%', { c: 'b', renk: 'clin' }) + S.t(A.X(10) + 4, A.Y(11), '≈ 10 min', { c: 'k' }) + '</g>';
       return s + (e > 0 ? S.daire(A.X(p.s), A.Y(KD(p.s)), 6, { dolgu: 'accent', renk: 'paper', w: 2 }) : S.t(A.X(7.5), A.Y(4.5), 'head down only', { a: 'middle', c: 'b' }));
     },
     metin: (p) => p.e > 0

@@ -129,7 +129,7 @@
         + S.t(a, 152, 'Desmethyldiazepam', merkez) + S.t(b, 152, 'Temazepam', merkez)
         + dal([ [a, 161], [a, 180], [x, 213], [x, 224] ], tum)
         + dal([ [b, 161], [b, 180], [x, 213], [x, 224] ], true)
-        + S.t(b + 2, 203, '< %5', { a: 'middle', renk: 'clin', c: 'b' })
+        + S.t(b + 2, 203, '< 5%', { a: 'middle', renk: 'clin', c: 'b' })
         + S.t(x, 248, 'Oxazepam', merkez);
       return svg;
     },

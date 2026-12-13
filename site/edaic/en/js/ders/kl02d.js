@@ -209,7 +209,7 @@
         loc += tupCiz(120,toplam,172,false) + P(S,'M-120 17h-40','none','clin',9);
         loc += `<path d="M-120 17L-150 17Q-176 17 -176 -14" style="fill:none;stroke:${S.renk('muted')};stroke-width:6;stroke-linecap:round"/>` + `<ellipse cx="-176" cy="-34" rx="22" ry="24" style="fill:${S.renk('basic-soft')};stroke:${S.renk('basic')};stroke-width:1.6"/>`;
         loc += S.akis([[-150,17],[88,17],[112,38],[114,100],[114,200],[100,290]],t,{n:6,hiz:.35,r:3.6,renk:'basic'});
-        lab = S.rozet(x0-110,y0-30,'%100 O₂',{dolgu:'basic-soft',renk:'basic'}) + S.t(x0-70,y0+100,['Tube in place','ventilate'],{a:'end',c:'b k'});
+        lab = S.rozet(x0-110,y0-30,'100% O₂',{dolgu:'basic-soft',renk:'basic'}) + S.t(x0-70,y0+100,['Tube in place','ventilate'],{a:'end',c:'b k'});
       } else if (i===2) {
         const v = ez(t/2.4), kay = v*130;
         loc += S.cizgi([[0,12],[0,26]],{renk:'crit',w:3,kesik:true}) + tupCiz(120-kay,toplam-kay,null,true)

@@ -86,8 +86,8 @@
       const left=22, unit=(S.w-48)/16;
       let svg = S.t(left,26,clearance?'Equivalent volume cleared in one minute':'Central compartment volume',{c:'b'});
       const drugs = [
-        {name:'Propofol',v:16,k:.12,volume:'16 L',rate:'0,12',cl:'≈ 2 L'},
-        {name:'Remifentanil',v:5.1,k:.5,volume:'5,1 L',rate:'0,5',cl:'≈ 2,5 L'}
+        {name:'Propofol',v:16,k:.12,volume:'16 L',rate:'0.12',cl:'≈ 2 L'},
+        {name:'Remifentanil',v:5.1,k:.5,volume:'5,1 L',rate:'0.5',cl:'≈ 2.5 L'}
       ];
       drugs.forEach((d,i) => {
         const y=78+i*95;
@@ -163,7 +163,7 @@
         const x=X(i/10);
         svg+=line(S,x,y,x,y+(i%10===0?10:4),'muted');
       }
-      for (const [v,label] of [ [0,'0'],[first,'1,1139'],[result,multiply?'3,5239':'−1,2961'] ]) {
+      for (const [v,label] of [ [0,'0'],[first,'1.1139'],[result,multiply?'3.5239':'−1.2961'] ]) {
         svg+=line(S,X(v),v===0?76:109,X(v),y,'muted',true) + S.t(X(v),170,label,middle);
       }
       svg+=line(S,X(-1.55),190,X(3.85),190);
@@ -187,7 +187,7 @@
       const fn=u=>linear ? .9*Math.exp(exponent(u)-2) : .1+.4*exponent(u)*(natural?1:Math.LOG10E);
       const t1=.22, t2=t1+Math.LN2/2;
       let svg=ordinateLabel(S,Y,p.mode) + S.cizgi(trace(X,Y,fn),{renk:'basic',w:3})
-        + S.t(X(.98),Y(.94),linear?'C₀ e⁻ᵏᵗ':natural?'ln C₀ − kt':'log C₀ − 0,434kt',end);
+        + S.t(X(.98),Y(.94),linear?'C₀ e⁻ᵏᵗ':natural?'ln C₀ − kt':'log C₀ − 0.434kt',end);
       for(const [u,label] of [ [t1,'t₁'],[t2,'t₂'] ]) {
         svg+=line(S,X(u),Y(fn(u)),X(u),Y(0),'muted',true) + S.t(X(u),Y(0)+18,label,middle);
       }

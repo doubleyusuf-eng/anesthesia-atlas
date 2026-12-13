@@ -692,7 +692,7 @@
     const gcsCiz = () => {
       const W = dar ? 360 : 640, H = dar ? 132 : 128, x0 = 14, bw = (W - 28) / 13, y0 = 26, bh = 32;
       const grp = (g) => (g <= 8 ? 'c' : g <= 12 ? 'w' : 'o');
-      const MORT = [['c', 3, 50, '≈ %50'], ['w', 9, 10, '≈ %10'], ['o', 13, 0.1, '%0,1']];
+      const MORT = [['c', 3, 50, '≈ 50%'], ['w', 9, 10, '≈ 10%'], ['o', 13, 0.1, '0.1%']];
       const L = 6 * bw; // %50 = ağır grubun genişliği (doğrusal ölçek)
       kutu.innerHTML = `<svg class="f49-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="GCS 3–15 strip: severe 3–8, moderate 9–12, mild 13–15 and mortality bars">
         ${tx(x0, 16, 'post-resuscitation GCS (on arrival at hospital)', 'f49-ts')}
@@ -853,8 +853,8 @@
       'map:CPP < 50': { e: 'CPP < 50', cbf: '↓', y: ['ec', 'cs', 'sh'], m: 'CPP ↓ → autoregulation fails → CBF ↓ → ischaemia', r: 'even a single episode of systolic blood pressure < 90 mmHg worsens outcome · fluid first, blood if bleeding' },
       'map:CPP < 60': { e: 'CPP < 60', cbf: '↓', y: ['ec', 'cs', 'sh'], m: 'CPP is below target (> 60 mmHg); below 50 autoregulation fails', r: 'fluid first, blood if bleeding' },
       'map:too high': { e: 'MAP ↑↑', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'upper limit of autoregulation exceeded → CBF ↑ → ICP ↑', r: 'suppress the response to laryngoscopy: e.g. potent opioid' },
-      'co2:hiperkapni': { e: 'PaCO₂ ↑', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'vazodilatasyon → CBF > 50 mL/100 g/dk → ICP ↑', r: '' },
-      'co2:hipokapni': { e: 'PaCO₂ ↓', cbf: '↓', y: ['ec', 'cs', 'sh'], m: 'vazokonstriksiyon → CBF < 50 mL/100 g/dk → iskemi', r: '' },
+      'co2:hiperkapni': { e: 'PaCO₂ ↑', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'vazodilatasyon → CBF > 50 mL/100 g/min → ICP ↑', r: '' },
+      'co2:hipokapni': { e: 'PaCO₂ ↓', cbf: '↓', y: ['ec', 'cs', 'sh'], m: 'vazokonstriksiyon → CBF < 50 mL/100 g/min → iskemi', r: '' },
       'glu:start insulin': { e: 'glucose ↑', y: ['eh'], m: 'stress hyperglycaemia → worse outcome → insulin', r: '' },
       'glu:hipoglisemi': { e: 'glucose ↓', y: ['eh'], m: 'cellular acidosis ↑; neuronal death if prolonged', r: 'may be the cause of the accident in an insulin-dependent diabetic' },
       'isi:pyrexia': { e: 'pyrexia', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'CMR ↑ → CBF ↑ → ICP ↑', r: 'paracetamol + external cooling' },

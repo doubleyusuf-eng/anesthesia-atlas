@@ -149,7 +149,7 @@
       const k = S.w / 640, X = x => x * k, e = +p.e, dar = S.dar;
       const sinirlar = [30, 150, 250, 620];
       let s = alan(S, X(sinirlar[e]), 30, X(sinirlar[e + 1]) - X(sinirlar[e]), 266, 'accent-soft', 0.5);
-      const basliklar = dar ? [ [30,'Before'],[150,'Intubation'],[400,'2 hf'],[500,'2–3 hf'] ] : [ [30,'Before'],[150,'Intubation'],[290,'Days'],[400,'2 weeks'],[500,'2–3 weeks'] ];
+      const basliklar = dar ? [ [30,'Before'],[150,'Intubation'],[400,'2 wk'],[500,'2–3 wk'] ] : [ [30,'Before'],[150,'Intubation'],[290,'Days'],[400,'2 weeks'],[500,'2–3 weeks'] ];
       basliklar.forEach(([x, ad]) => { s += S.t(X(x) + 3, 22, ad, {c:'k b'}) + S.cizgi([ [X(x), 28],[X(x), 296] ], {renk:'line', w:1, kesik:true}); });
       /* kan basıncı izi */
       const bp = x => {
@@ -346,7 +346,7 @@
         deneme.forEach(([a, d]) => { yolu.push([a, 1.5], [a + d, 1.5], [a + d, 0.5]); const sonraki = deneme.find(z => z[0] > a); if (sonraki) yolu.push([sonraki[0], 0.5]); });
         yolu.push([T, 0.5]);
         s += S.cizgi(yolu.map(([m, v]) => [X(m), Y(v)]), {renk:'accent', w:3});
-        deneme.forEach(([a, d]) => { s += S.t(X(a + d / 2), Y(1.5) - 12, `${d} dk`, {a:'middle', c:'k b'}); });
+        deneme.forEach(([a, d]) => { s += S.t(X(a + d / 2), Y(1.5) - 12, `${d} min`, {a:'middle', c:'k b'}); });
         s += S.rozet(x0 + (dar ? 120 : 150), 26, '+5–10 min with each trial', {dolgu:'ok-soft', renk:'ok'});
       } else {
         const simv = p.y === 's', ust = simv ? 12 : 20, basamak = simv ? [10, 8, 6, 4] : [15, 12, 9, 6];
@@ -364,7 +364,7 @@
         s += S.t(X(30) + 10, y1 - 20, dar ? 'blood gas' : 'blood gas (after ≥15–30 min)', {c:'k', renk:'crit'});
         s += S.ok([ [X(120), Y(basamak[3])],[X(120), Y(0) - 2] ], {renk:'ok', w:2.4});
         s += dar ? S.t(x1, Y(1.2 * ust / 12), simv ? 'kesilir' : 'weaned', {a:'end', c:'k b', renk:'ok'}) : S.t(X(120) + 8, Y(1.2 * ust / 12), simv ? 'ventilation discontinued' : 'considered weaned', {c:'k b', renk:'ok'});
-        s += S.rozet(x0 + (dar ? 128 : 160), 26, simv ? 'f <30/dk · PaCO₂ <45–50' : 'Vₜ 4–6 mL/kg · f <30/min', {dolgu:'accent-soft', renk:'accent'});
+        s += S.rozet(x0 + (dar ? 128 : 160), 26, simv ? 'f <30/min · PaCO₂ <45–50' : 'Vₜ 4–6 mL/kg · f <30/min', {dolgu:'accent-soft', renk:'accent'});
       }
       s += S.cizgi([ [x0, y1],[x1, y1] ], {renk:'muted', w:1.4});
       [0, 60, 120, 180].forEach(v => { s += S.t(X(v), y1 + 18, String(v), {a:'middle', c:'k m'}); });

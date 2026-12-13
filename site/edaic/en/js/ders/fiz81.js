@@ -140,13 +140,13 @@
     baslik:'Albumin, total and ionised calcium',vb:[640,510],vbDar:[360,800],param:[{id:'alb',ad:'Serum albumin',min:15,max:50,adim:1,deger:40,birim:'g/L'}],
     ciz:(S,t,p)=>{
       let s=D81_card(S,20,15,S.dar?320:280,'Body Ca²⁺ ≈ 1 kg',['Bone ≈ 99%','Cannot be mobilised rapidly'],'line',105);
-      s+=D81_card(S,35,135,S.dar?290:250,'Teeth and soft tissue','≈ %1','line',85)+D81_card(S,50,235,S.dar?260:220,'Extracellular fluid',['≈ %0,1','1/3 of this is in plasma'],'accent',115);
+      s+=D81_card(S,35,135,S.dar?290:250,'Teeth and soft tissue','≈ 1%','line',85)+D81_card(S,50,235,S.dar?260:220,'Extracellular fluid',['≈ 0.1%','1/3 of this is in plasma'],'accent',115);
       const x=S.dar?20:330,y=S.dar?400:25,w=S.dar?320:290,scale=(w-16)/3,total=2.4-.02*(40-p.alb);
       s+=S.t(x,y,'Plasma Ca²⁺ (mmol/L)',{c:'b'})+S.kutu(x+2.2*scale,y+22,.4*scale,68,{dolgu:'ok-soft',renk:'ok'})+S.kutu(x+1.1*scale,y+105,.3*scale,12,{dolgu:'basic-soft',renk:'basic'});
       s+=S.kutu(x,y+43,1.1*scale,30,{dolgu:'accent-soft',renk:'accent'})+S.kutu(x+1.1*scale,y+43,(total-1.1)*scale,30,{dolgu:'chip',renk:'muted'});
       [0,1,2,3].forEach(n=>s+=S.t(x+n*scale,y+140,String(n),{a:n===0?'start':'middle',c:'k'}));
       s+=S.t(x,y+175,['Ionised: 1.1 (constant)','Bound: '+(total-1.1).toFixed(2),'Total: '+total.toFixed(2)+' mmol/L','Total normal: 2.2–2.6','Ionised normal: 1.1–1.4'],{c:'k',lh:23});
-      s+=S.t(x,y+305,['Corrected = total +','0.02 × (40 − albumin)','= 2,40 mmol/L'],{c:'b',lh:22});
+      s+=S.t(x,y+305,['Corrected = total +','0.02 × (40 − albumin)','= 2.40 mmol/L'],{c:'b',lh:22});
       return s;
     },metin:p=>D81_ref(`<b>Albumin ${p.alb} g/L.</b> Measured total ${(2.4-.02*(40-p.alb)).toFixed(2)} mmol/L; ionised Ca²⁺ is constant at 1.1 mmol/L. In the model, the ionised fraction is ${(110/(2.4-.02*(40-p.alb))).toFixed(1)}%. Its normal value is approximately 45%. The bound fraction includes Ca²⁺ associated with proteins and with HCO₃⁻, citrate and phosphate.`,'399')
   });

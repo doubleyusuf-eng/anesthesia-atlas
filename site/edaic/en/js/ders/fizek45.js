@@ -365,12 +365,12 @@
       const ev = svg.querySelector('.fek45-evre');
       ev.textContent = e === 'ust' ? (an === 'uyanik' ? 'Normal EEG' : 'Normal anaesthetic trace (slow)') : DU[e];
       ev.classList.toggle('fek45-c-cr', e !== 'ust');
-      el.querySelector('[data-o=cbfv]').textContent = `${cbf} mL/100 g/dk`;
-      rng.setAttribute('aria-valuetext', `${cbf} mL/100 g/dk`);
-      el.querySelector('[data-o=cbf]').textContent = `${cbf} mL/100 g/dk`;
-      el.querySelector('[data-o=es]').textContent = `${an === 'uyanik' ? '18–20 (19 in the model)' : es} mL/100 g/dk`;
+      el.querySelector('[data-o=cbfv]').textContent = `${cbf} mL/100 g/min`;
+      rng.setAttribute('aria-valuetext', `${cbf} mL/100 g/min`);
+      el.querySelector('[data-o=cbf]').textContent = `${cbf} mL/100 g/min`;
+      el.querySelector('[data-o=es]').textContent = `${an === 'uyanik' ? '18–20 (19 in the model)' : es} mL/100 g/min`;
       el.querySelector('[data-o=du]').textContent = DU[e];
-      el.querySelector('[data-o=sure]').textContent = e === 'ust' ? '0 dk' : `${fmt(Math.min(m, 9.9), 1)} dk`;
+      el.querySelector('[data-o=sure]').textContent = e === 'ust' ? '0 min' : `${fmt(Math.min(m, 9.9), 1)} min`;
       el.querySelector('[data-o=bar]').style.width = (clamp(m / 3, 0, 1) * 100) + '%';
       el.querySelector('[data-o=roz]').style.visibility = m >= 3 ? 'visible' : 'hidden';
       sur.disabled = e === 'ust' || e === 'C';
@@ -417,7 +417,7 @@
      ===================================================================== */
   VIZ.fek45_ortalama = (el) => {
     const NL = [1, 4, 16, 64, 256, 1024];
-    const GUR = ['15', '7,5', '3,75', '1,9', '0,94', '0,47'];
+    const GUR = ['15', '7.5', '3.75', '1.9', '0.94', '0.47'];
     const NS_ = 220, TA = -0.03, TB = 1;
     const tau = (j) => TA + (j / (NS_ - 1)) * (TB - TA);
     const gs = (t, c, w, a) => a * Math.exp(-((t - c) * (t - c)) / (2 * w * w));

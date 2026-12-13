@@ -694,7 +694,7 @@
      7 · f40_onarim — kanamadan sonra onarım zaman çizelgesi (K1 s. 172–173)
      ===================================================================== */
   VIZ.f40_onarim = (el) => {
-    const DUR = [['0', '30 dk', 0.5], ['1', 'hours', 6], ['2', '2 days', 48], ['3', '4–6 days', 120], ['4', '8 weeks', 1344]];
+    const DUR = [['0', '30 min', 0.5], ['1', 'hours', 6], ['2', '2 days', 48], ['3', '4–6 days', 120], ['4', '8 weeks', 1344]];
     const KART = [
       ['First 30 minutes', ['<b>Transcapillary refill:</b> arteriolar vasoconstriction → capillary hydrostatic pressure ↓ → interstitial fluid returns to the capillaries (≈ 500 mL / 30 min)', '<b>Glucose ↑</b> (sympathetically stimulated glycogenolysis and gluconeogenesis in the liver) → plasma osmotic pressure ↑ → water from the extracellular space; a volume equal to or greater than the refill'], 'starling'],
       ['Minutes–hours · kidney', ['RBF ↓ → GFR ↓ → urine output ↓', 'RAA ↑ (sympathetic ↑, RBF ↓, Na⁺ to macula densa ↓) → Na⁺ and water reabsorption, mainly DCT', 'Atrial and ventricular stretch ↓ → ANP, BNP ↓ → Na⁺ and water excretion ↓', 'ADH: vasopressor (potentiates the effect of noradrenaline), water reabsorption in the collecting duct, thirst', 'Cortisol ↑: small mineralocorticoid effect (DCT, collecting duct), gluconeogenesis'], 'bobrek'],
@@ -738,7 +738,7 @@
     };
     const ciz = () => {
       const g = G();
-      const tik = [[0, '0', 0], [0.5, '30 dk', 0], [6, '6 sa', 0], [48, '2 days', 0], [120, '5 days', 1], [1344, '8 weeks', 0]];
+      const tik = [[0, '0', 0], [0.5, '30 min', 0], [6, '6 h', 0], [48, '2 days', 0], [120, '5 days', 1], [1344, '8 weeks', 0]];
       kap.innerHTML = `<svg class="f40-svg${dar ? ' f40-dar' : ''}" viewBox="0 0 ${g.W} 272" role="img" aria-label="Logarithmic timeline of plasma volume, haematocrit, albumin and haemoglobin after haemorrhage">
         <defs><clipPath id="${clipId}"><rect class="f40-cliprect" x="0" y="0" width="0" height="272"/></clipPath></defs>
         <path class="f40-eksen" d="M${g.X0} ${Yb + 8} H${g.X1}"/>
@@ -784,10 +784,10 @@
      ===================================================================== */
   VIZ.f40_sok = (el) => {
     const TAB = [
-      { HR: '< 100/dk', SBP: 'normal', DBP: 'normal', RR: '< 20/dk', U: '> 30 mL/sa', B: 'normal' },
-      { HR: '> 100/dk', SBP: 'normal', DBP: 'high', RR: '20–30/dk', U: '20–30 mL/sa', B: 'anxious' },
-      { HR: '> 120/dk', SBP: 'low', DBP: 'low', RR: '30–40/dk', U: '5–15 mL/sa', B: 'confused' },
-      { HR: '> 140/dk', SBP: 'very low', DBP: 'very low', RR: '> 35/dk', U: 'negligible', B: 'drowsy or unconscious' },
+      { HR: '< 100/min', SBP: 'normal', DBP: 'normal', RR: '< 20/min', U: '> 30 mL/h', B: 'normal' },
+      { HR: '> 100/min', SBP: 'normal', DBP: 'high', RR: '20–30/min', U: '20–30 mL/h', B: 'anxious' },
+      { HR: '> 120/min', SBP: 'low', DBP: 'low', RR: '30–40/min', U: '5–15 mL/h', B: 'confused' },
+      { HR: '> 140/min', SBP: 'very low', DBP: 'very low', RR: '> 35/min', U: 'negligible', B: 'drowsy or unconscious' },
     ];
     const sinifi = (p) => (p < 15 ? 1 : p < 30 ? 2 : p <= 40 ? 3 : 4);
     const capM = (p, s, hizli) => [

@@ -318,14 +318,14 @@
 
         var kafsizTxt, kafliTxt, derinlikTxt, ventTxt, lmaTxt, yedekTxt;
         if (grup === 'prem') {
-          kafsizTxt = '2,5–3,0 mm';
+          kafsizTxt = '2.5–3.0 mm';
           kafliTxt = 'Smaller size if aspiration risk is high';
           yedekTxt = '2.0 and 3.5 mm ready';
           derinlikTxt = '6–9 cm · glottis + 1–2 cm';
           ventTxt = 'PCV (PIP 15–18 cm H2O) · 1 L bag';
           lmaTxt = 'LMA: not in table (—)';
         } else if (grup === 'term') {
-          kafsizTxt = '3,0–3,5 mm';
+          kafsizTxt = '3.0–3.5 mm';
           kafliTxt = 'Smaller size if aspiration risk is high';
           yedekTxt = '2.5 and 4.0 mm ready';
           derinlikTxt = '9–10 cm · glottis + 1–2 cm';

@@ -296,7 +296,7 @@
       /* kan lityum düzeyi göstergesi */
       const gx = dar ? 20 : 392, gy = dar ? 344 : 150, gw = dar ? 320 : 230, zw = gw / 3, b = litBolge(p), u = litPos(p);
       s += S.t(gx, gy - 40, 'Blood lithium level', { c: 'b' });
-      const ad = [ ['0,8–1,0', 'mEq/L'], ['Toxic'], ['Higher', 'levels'] ], rk = ['ok', 'warn', 'crit'];
+      const ad = [ ['0.8–1.0', 'mEq/L'], ['Toxic'], ['Higher', 'levels'] ], rk = ['ok', 'warn', 'crit'];
       rk.forEach((r, k) => {
         s += S.kutu(gx + k * zw + 1, gy, zw - 2, 22, { r: 5, dolgu: k === b ? r : r + '-soft', renk: r, w: k === b ? 2.4 : 1.2 });
         s += S.t(gx + k * zw + zw / 2, gy + 42, ad[k], { a: 'middle', c: k === b ? 'b k' : 'k', renk: k === b ? r : 'muted', lh: 15 });
@@ -503,7 +503,7 @@
       { f: (x) => khEgri(x, EKT_KH.yok), renk: 'muted', kesik: true, w: 2, goster: (p) => p.o !== 'yok' },
       { f: (x, p) => khEgri(x, EKT_KH[p.o]), renk: 'crit', w: 3 }
     ],
-    yatay: () => [{ y: 30, ad: '30/dk', renk: 'basic' }],
+    yatay: () => [{ y: 30, ad: '30/min', renk: 'basic' }],
     dikey: () => [{ x: 20, ad: 'Stimulus', renk: 'accent' }],
     ek: (S, p, X, Y) => {
       const o = EKT_KH[p.o];

@@ -167,7 +167,7 @@
       ],
       yatay: () => [{ y: 30, ad: 'Resting demand', renk: 'muted' }, { y: 80, ad: 'Exercise demand', renk: 'warn' }],
       bolgeler: () => [{ x1: 50, x2: 75, ad: 'Symptom threshold 50–75%', renk: 'warn-soft' }],
-      dikey: () => [{ x: 70, ad: '%70' }],
+      dikey: () => [{ x: 70, ad: '70%' }],
       noktalar: (p) => [{ x: p.d, y: rest(p.d), renk: 'accent' }, { x: p.d, y: mx(p.d, p.k), renk: 'warn' }],
       ek: (S, p, X, Y) => {
         // Uzunlamasına koroner kesiti: darlık + genişleyen distal yatak
@@ -460,7 +460,7 @@
         if (e === 'y') s += isaret(X(b1.j + 0.06), Y(0.25), 'Persistent ST elevation');
         if (e === 'i') s += kal(X(bs[0].q0 - 0.3), X(bs[0].q0), bot + 12, 'PR ' + fm(0.3) + ' s') + kal(X(bs[2].q0), X(bs[2].j), bot + 12, 'QRS ' + fm(0.14) + ' s');
         if (e === 'u') s += kal(X(b1.q0), X(b1.te), bot + 12, 'QT ' + fm(b1.te - b1.q0) + ' s') + T(S, X(2.95), top - 6, 'Torsades de pointes', { a: 'middle', c: 'b', fs: d ? 12.5 : 14, renk: 'crit' });
-        s += T(S, x0 + 100 * k, top - 6, '25 mm/sn · 10 mm/mV', { a: 'end', c: 'm', fs: 12 });
+        s += T(S, x0 + 100 * k, top - 6, '25 mm/s · 10 mm/mV', { a: 'end', c: 'm', fs: 12 });
         if (e !== 'u') s += T(S, x0, top - 6, 'RR 1.00 s · 60/min', { c: 'm', fs: 12 });
         const alt = {
           n: d ? ['In patients with CAD and no prior MI,', 'baseline ECG is normal in 25–50%'] : ['In 25–50% of patients with CAD who have not had an MI, the baseline ECG is normal;', 'ischaemia often appears only during angina.'],

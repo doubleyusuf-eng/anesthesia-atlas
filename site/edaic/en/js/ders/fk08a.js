@@ -50,7 +50,7 @@
         svg += S.ok([ [x(u),100],[x(u+.12*k),100] ],{renk:'accent',w:3});
       }
       return svg+S.t(x(.2),28,'Inlet',ortala)+S.t(x(.8),28,'Outlet',ortala)
-        +S.t(x(.2),182,'r = 1,5 cm',ortala)+S.t(x(.8),182,'r = '+yaz(r)+' cm',ortala);
+        +S.t(x(.2),182,'r = 1.5 cm',ortala)+S.t(x(.8),182,'r = '+yaz(r)+' cm',ortala);
     },
     metin:({r})=>`At a flow of 6 L/min the outlet area is ${yaz(Math.PI*r*r)} cm² and the mean velocity is ${yaz(100/(Math.PI*r*r),1)} cm/s. In the narrow section the tracers travel further in the same time. [[K6 s. 137–138]]`
   });
