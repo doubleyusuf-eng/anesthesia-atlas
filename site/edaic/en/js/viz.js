@@ -624,7 +624,7 @@
 
   /* ---------- yıllık takvim ---------- */
   VIZ.takvim = (el) => {
-    const AY = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Haz', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Break'];
+    const AY = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const E = VERI.takvim;
     el.innerHTML = `<div class="takvim">${AY.map((a, m) => `<div class="ay"><h4>${a}</h4>${E.map((e, i) => (e.ay === m ? `<button type="button" class="ev ${e.c}" data-i="${i}" aria-pressed="false">${esc(e.k)}</button>` : '')).join('')}</div>`).join('')}</div>
       <div class="legend"><span><i style="background:var(--c-basic)"></i>Part I</span><span><i style="background:var(--c-clin)"></i>Part II</span><span><i style="background:var(--accent)"></i>OLA/HOLA</span><span><i style="border:1.5px dashed var(--muted)"></i>registration</span></div>
