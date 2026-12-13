@@ -999,7 +999,7 @@
       // alveol
       s += `<g class="f12-vt-alv"><path class="f12-vt-sap"/><circle class="f12-vt-a" cx="${G.ax}" cy="${G.ay}"/><g class="f12-vt-cat">${[30, 150, 210, 330].map((a) => '<line data-a="' + a + '"/>').join('')}</g>
         ${tx(G.ax + 8, G.ust + 8, 'alveolus')}
-        <g class="f12-vt-hl">${tx(G.ax, G.ay + 58, 'overdistension:', 'f12-tk f12-vt-hz', 'middle')}${tx(G.ax, G.ay + 71, 'diffuse alveolar', 'f12-tk f12-vt-hz', 'middle')}${tx(G.ax, G.ay + 84, 'hasar', 'f12-tk f12-vt-hz', 'middle')}</g></g>`;
+        <g class="f12-vt-hl">${tx(G.ax, G.ay + 58, 'overdistension:', 'f12-tk f12-vt-hz', 'middle')}${tx(G.ax, G.ay + 71, 'diffuse alveolar', 'f12-tk f12-vt-hz', 'middle')}${tx(G.ax, G.ay + 84, 'damage', 'f12-tk f12-vt-hz', 'middle')}</g></g>`;
       return { s, G };
     };
     /* B · basınç sütunları */

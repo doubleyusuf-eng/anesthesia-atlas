@@ -137,7 +137,7 @@
       s += S.t(B.x + 26, B.y + 40, 'Operating theatre', { c: 'b k' }) + S.t(B.x + 28, kat + 32, 'Emergency department', { c: 'b k' }) + S.t(X(0.6), kat + 32, 'Intensive care', { c: 'b k' });
       s += D ? S.t(tx, by + 16, 'O₂', { a: 'middle', c: 'k' }) + S.t(gx, by + 16, 'Generator', { a: 'middle', c: 'k' }) + S.t(px, by + 16, 'Hat', { a: 'middle', c: 'k' }) + S.t(40, by + 50, 'Water', { c: 'k', a: 'middle' })
         : S.t(tx, by + 17, 'O₂', { a: 'middle', c: 'k' }) + S.t(gx, by + 17, 'Generator', { a: 'middle', c: 'k' }) + S.t(px, by + 17, 'Hat', { a: 'middle', c: 'k' }) + S.t(30, by + 36, 'Water', { c: 'k', a: 'middle' });
-      return s + isaret(D ? 236 : 14, 16, 0.7) + S.t(D ? 250 : 28, 21, 'anestezist', { c: 'k' });
+      return s + isaret(D ? 236 : 14, 16, 0.7) + S.t(D ? 250 : 28, 21, 'anaesthetist', { c: 'k' });
     },
     metin: (p) => ({
       hic: '<b>All lines open.</b> Cut one line and see what stops in the building.',
@@ -494,7 +494,7 @@
       const V = F ? [0.94, 0.94] : [0.3, 0.22], bu = gec(0, 0.6, t);
       if (!D) { const x = 538; s += S.t(x + 34, 46, F ? 'Rifle' : 'Handgun', { a: 'middle', c: 'b' }) + gr(x + 34, 70, mermi(F), 1.7);
         V.forEach((d, i) => { const X = x + i * 54, h = 130; s += dk(X, 100, 18, h, 9, kr('var(--muted)', 20, PA), 'var(--line)', 1.2) + dk(X + 2, 100 + h - 2 - (h - 4) * d * bu, 14, (h - 4) * d * bu, 7, i ? 'var(--crit)' : 'var(--accent)'); });
-        s += S.t(x + 9, 250, 'Velocity', { a: 'middle', c: 'b k' }) + S.t(x + 63, 250, ['Transferred', 'enerji'], { a: 'middle', c: 'b k', lh: 16 }) + S.t(ox + 20, 284, F ? 'Crushed, fragmented tissue over a wide area' : 'Track roughly the width of the bullet', { c: 'b k' });
+        s += S.t(x + 9, 250, 'Velocity', { a: 'middle', c: 'b k' }) + S.t(x + 63, 250, ['Transferred', 'energy'], { a: 'middle', c: 'b k', lh: 16 }) + S.t(ox + 20, 284, F ? 'Crushed, fragmented tissue over a wide area' : 'Track roughly the width of the bullet', { c: 'b k' });
       } else { s += S.t(190, 250, F ? 'Crushed, fragmented tissue over a wide area' : 'Track roughly the width of the bullet', { a: 'middle', c: 'b k' }) + gr(46, 314, mermi(F), 1.5) + S.t(46, 348, F ? 'Rifle' : 'Handgun', { a: 'middle', c: 'k' });
         V.forEach((d, i) => { const y = 296 + i * 42; s += S.t(104, y - 6, i ? 'Energy transferred' : 'Velocity', { c: 'b k' }) + dk(104, y, 256, 14, 7, kr('var(--muted)', 20, PA), 'var(--line)', 1.2) + dk(106, y + 2, 252 * d * bu, 10, 5, i ? 'var(--crit)' : 'var(--accent)'); }); }
       return s;

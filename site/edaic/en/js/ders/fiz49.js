@@ -847,29 +847,29 @@
     const bolge = (k) => { const B = BOL()[k], v = val[k]; for (const b of B) if (v < b[0]) return b; return B[B.length - 1]; };
     /* zincir yolları: ec (etken→CBF), ci (CBF→ICP), cs (CBF→iskemi), ih (ICP→hasar), sh (iskemi→hasar), eh (etken→hasar) */
     const YOL = {
-      'po2:hipoksemi': { e: 'PaO₂ ↓', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'arteriolar dilatation → CBF ↑ → ICP ↑', r: 'causes: airway obstruction, chest injury, aspiration pneumonia · high-flow O₂, early intubation if GCS is low' },
+      'po2:hypoxaemia': { e: 'PaO₂ ↓', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'arteriolar dilatation → CBF ↑ → ICP ↑', r: 'causes: airway obstruction, chest injury, aspiration pneumonia · high-flow O₂, early intubation if GCS is low' },
       'po2:borderline': { e: 'PaO₂ 8–10', y: [], m: 'With raised ICP, maintain PaO₂ > 10 kPa', r: '' },
       'map:low': { e: 'MAP ↓', cbf: '↓', y: ['ec', 'cs', 'sh'], m: 'CPP ↓ → autoregulation fails → CBF ↓ → ischaemia', r: 'even a single episode of systolic blood pressure < 90 mmHg worsens outcome · fluid first, blood if bleeding' },
       'map:CPP < 50': { e: 'CPP < 50', cbf: '↓', y: ['ec', 'cs', 'sh'], m: 'CPP ↓ → autoregulation fails → CBF ↓ → ischaemia', r: 'even a single episode of systolic blood pressure < 90 mmHg worsens outcome · fluid first, blood if bleeding' },
       'map:CPP < 60': { e: 'CPP < 60', cbf: '↓', y: ['ec', 'cs', 'sh'], m: 'CPP is below target (> 60 mmHg); below 50 autoregulation fails', r: 'fluid first, blood if bleeding' },
       'map:too high': { e: 'MAP ↑↑', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'upper limit of autoregulation exceeded → CBF ↑ → ICP ↑', r: 'suppress the response to laryngoscopy: e.g. potent opioid' },
-      'co2:hiperkapni': { e: 'PaCO₂ ↑', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'vazodilatasyon → CBF > 50 mL/100 g/min → ICP ↑', r: '' },
-      'co2:hipokapni': { e: 'PaCO₂ ↓', cbf: '↓', y: ['ec', 'cs', 'sh'], m: 'vazokonstriksiyon → CBF < 50 mL/100 g/min → iskemi', r: '' },
+      'co2:hypercapnia': { e: 'PaCO₂ ↑', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'vasodilatation → CBF > 50 mL/100 g/min → ICP ↑', r: '' },
+      'co2:hypocapnia': { e: 'PaCO₂ ↓', cbf: '↓', y: ['ec', 'cs', 'sh'], m: 'vasoconstriction → CBF < 50 mL/100 g/min → ischaemia', r: '' },
       'glu:start insulin': { e: 'glucose ↑', y: ['eh'], m: 'stress hyperglycaemia → worse outcome → insulin', r: '' },
-      'glu:hipoglisemi': { e: 'glucose ↓', y: ['eh'], m: 'cellular acidosis ↑; neuronal death if prolonged', r: 'may be the cause of the accident in an insulin-dependent diabetic' },
+      'glu:hypoglycaemia': { e: 'glucose ↓', y: ['eh'], m: 'cellular acidosis ↑; neuronal death if prolonged', r: 'may be the cause of the accident in an insulin-dependent diabetic' },
       'isi:pyrexia': { e: 'pyrexia', cbf: '↑', y: ['ec', 'ci', 'ih'], m: 'CMR ↑ → CBF ↑ → ICP ↑', r: 'paracetamol + external cooling' },
     };
     const CAP = {
       ok: '<b>All values on target.</b> To prevent secondary brain injury and lower ICP, medical management maintains normoxia, normotension, normocapnia, normoglycaemia and normothermia. Move a slider. [[K1 s. 210]]',
-      'po2:hipoksemi': '<b>Hypoxaemia (PaO₂ < 8 kPa).</b> Increases CBF and therefore ICP, and worsens outcome. High-flow O₂ for every trauma patient; a patient at risk of hypoxaemia is intubated early. [[K1 s. 210]]',
+      'po2:hypoxaemia': '<b>Hypoxaemia (PaO₂ < 8 kPa).</b> Increases CBF and therefore ICP, and worsens outcome. High-flow O₂ for every trauma patient; a patient at risk of hypoxaemia is intubated early. [[K1 s. 210]]',
       'po2:borderline': '<b>PaO₂ 8–10 kPa.</b> In raised ICP, PaO₂ is kept above 10 kPa. [[K1 s. 208]]',
       'map:low': '<b>MAP below 80 mmHg.</b> Because ICP is unknown on arrival, the AAGBI recommends MAP > 80 mmHg; fluid first, blood if haemorrhage is suspected. Even a single episode of systolic blood pressure < 90 mmHg worsens outcome. [[K1 s. 210]]',
       cpp: (c) => `<b>CPP ${c} mmHg.</b> In intensive care, where ICP is measured, CPP is kept above 60 mmHg; below 50 autoregulation fails, CBF falls and ischaemia develops. [[K1 s. 210]]`,
       'map:too high': '<b>Hypertension is also harmful.</b> The response to laryngoscopy can raise MAP above the upper limit of autoregulation; CBF and ICP rise. The sympathetic response to intubation is suppressed, e.g. by pretreatment with a potent opioid. [[K1 s. 210]]',
-      'co2:hiperkapni': '<b>Hypercapnia.</b> Arteriolar dilatation raises CBF above 50 mL/100 g/min and ICP rises. The AAGBI recommends a PaCO₂ of 4.5–5.0 kPa. [[K1 s. 210]]',
-      'co2:hipokapni': '<b>Hypocapnia.</b> Vasoconstriction lowers CBF below 50 mL/100 g/min and causes cellular ischaemia. [[K1 s. 210]]',
+      'co2:hypercapnia': '<b>Hypercapnia.</b> Arteriolar dilatation raises CBF above 50 mL/100 g/min and ICP rises. The AAGBI recommends a PaCO₂ of 4.5–5.0 kPa. [[K1 s. 210]]',
+      'co2:hypocapnia': '<b>Hypocapnia.</b> Vasoconstriction lowers CBF below 50 mL/100 g/min and causes cellular ischaemia. [[K1 s. 210]]',
       'glu:start insulin': '<b>Hyperglycaemia.</b> Common with the stress response to trauma and associated with a worse outcome; insulin is typically started at 11 mmol/L. The brain normally uses only glucose. [[K1 s. 210]]',
-      'glu:hipoglisemi': '<b>Hypoglycaemia.</b> Rarely a direct result of TBI; in an insulin-dependent diabetic it may be the cause of the accident. It increases cellular acidosis in the brain and, if prolonged, causes neuronal death. [[K1 s. 210]]',
+      'glu:hypoglycaemia': '<b>Hypoglycaemia.</b> Rarely a direct result of TBI; in an insulin-dependent diabetic it may be the cause of the accident. It increases cellular acidosis in the brain and, if prolonged, causes neuronal death. [[K1 s. 210]]',
       'isi:pyrexia': '<b>Pyrexia (> 37.6 °C).</b> Increases CMR; CBF and ICP rise. Treated immediately with an antipyretic (paracetamol) and external cooling. [[K1 s. 210]]',
     };
     const fv = (s) => (s.d ? fmt(val[s.k], s.d) : String(val[s.k]));
