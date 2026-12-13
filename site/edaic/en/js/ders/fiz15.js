@@ -389,7 +389,7 @@
         o.dv.setAttribute('y1', Y(v0).toFixed(1)); o.dv.setAttribute('y2', y.toFixed(1));
         o.lb.setAttribute('x', (i === 0 ? x - 11 : x + 12).toFixed(1)); o.lb.setAttribute('y', (i === 0 ? y - 10 : y + 5).toFixed(1));
         o.gx0.style.opacity = o.gy0.style.opacity = o.hay.style.opacity = o.dp.style.opacity = o.dv.style.opacity = f > 0.02 ? 1 : 0;
-        if (A) { A[i].c.setAttribute('r', (34 * Math.sqrt(v / 100)).toFixed(2)); A[i].t.textContent = `${fmt(-D, 0)} cmH₂O · %${Math.round(v)}`; }
+        if (A) { A[i].c.setAttribute('r', (34 * Math.sqrt(v / 100)).toFixed(2)); A[i].t.textContent = `${fmt(-D, 0)} cmH₂O · ${Math.round(v)}%`; }
         const dv = v - v0;
         el.querySelector(`.f15-al-sat.${n.k} i`).style.width = ((dv / 30) * 100).toFixed(1) + '%';
         el.querySelector(`[data-dv="${n.k}"]`).textContent = '+' + fmt(dv, 1);

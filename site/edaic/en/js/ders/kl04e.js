@@ -107,9 +107,9 @@
       s += `<rect x="${sx}" y="${sy}" width="${sw}" height="22" style="fill:none;stroke:${S.renk('line')}"/>`;
       s += S.t(sx, sy + 40, '■ systole', { c: 'k', renk: 'crit' }) + S.t(sx + 84, sy + 40, '■ diastole (filling)', { c: 'k', renk: 'basic' });
       const bx = sx, bw = sw, by = dar ? 380 : 150, ar = dar ? 52 : 50;
-      s += cubuk(S, bx, by, bw, 'Heart rate', p.h / 200, 'muted', `%${p.h}`);
-      s += cubuk(S, bx, by + ar, bw, 'Stroke volume', m.sv / 2, 'basic', `%${Math.round(m.sv * 100)}`);
-      s += cubuk(S, bx, by + 2 * ar, bw, 'Output = rate × stroke volume', m.co / 2, 'accent', `%${Math.round(m.co * 100)}`);
+      s += cubuk(S, bx, by, bw, 'Heart rate', p.h / 200, 'muted', `${p.h}%`);
+      s += cubuk(S, bx, by + ar, bw, 'Stroke volume', m.sv / 2, 'basic', `${Math.round(m.sv * 100)}%`);
+      s += cubuk(S, bx, by + 2 * ar, bw, 'Output = rate × stroke volume', m.co / 2, 'accent', `${Math.round(m.co * 100)}%`);
       s += S.t(bx, by + 2 * ar + 36, 'Values relative to baseline, schematic', { c: 'k m' });
       return s;
     },

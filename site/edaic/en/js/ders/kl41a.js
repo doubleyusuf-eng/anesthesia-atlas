@@ -268,7 +268,7 @@
       const by = dar ? y + 8 : y;
       s += S.kutu(bx, by, bw, 18, { renk: 'line', dolgu: 'paper', r: 4, w: 1 })
         + (w > 0.5 ? S.kutu(bx, by, w, 18, { renk, dolgu: renk + '-soft', r: 4, w: 1.6 }) : '')
-        + S.t(bx + w + 6, by + 14, `%${Math.round(v * u)}`, { c: 'k b', renk });
+        + S.t(bx + w + 6, by + 14, `${Math.round(v * u)}%`, { c: 'k b', renk });
     });
     return s;
   }

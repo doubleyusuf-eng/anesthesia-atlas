@@ -307,8 +307,8 @@
       el.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === sec)));
       const seg = (k, c, w, ek) => `<span class="f09-or-s${sec && sec !== k ? ' sol' : ''}" data-k="${k}" style="--c:${c};width:${w.toFixed(2)}%">${ek ? `<em style="width:${ek.toFixed(1)}%"></em>` : ''}</span>`;
       if (g === 'yuzde') {
-        kap.innerHTML = satir('Arterial blood', 'total CO₂ = 100%', B.map(([k, , c], i) => seg(k, c, ART[i])).join(''), B.map(([, a], i) => `${a} %${ART[i]}`).join(' · '))
-          + satir('Additional CO₂ of venous blood', 'a–v̄ difference = 100%', B.map(([k, , c], i) => seg(k, c, ILV[i])).join(''), B.map(([, a], i) => `${a} %${ILV[i]}`).join(' · '));
+        kap.innerHTML = satir('Arterial blood', 'total CO₂ = 100%', B.map(([k, , c], i) => seg(k, c, ART[i])).join(''), B.map(([, a], i) => `${a} ${ART[i]}%`).join(' · '))
+          + satir('Additional CO₂ of venous blood', 'a–v̄ difference = 100%', B.map(([k, , c], i) => seg(k, c, ILV[i])).join(''), B.map(([, a], i) => `${a} ${ILV[i]}%`).join(' · '));
       } else {
         const V = mlA.map((v, i) => v + mlI[i]);
         kap.innerHTML = satir('Arterial blood', `${TA} mL/100 mL`, B.map(([k, , c], i) => seg(k, c, (mlA[i] / TV) * 100)).join(''), B.map(([, a], i) => `${a} ${fmt(mlA[i])}`).join(' · '))
@@ -359,7 +359,7 @@
         <div class="f09-eg-pan">
           <div class="f09-eg-oku"></div>
           <label class="f09-eg-r"><span>PCO₂</span><input type="range" step="0.1" aria-label="PCO₂ (kPa)"><b class="f09-eg-pv"></b></label>
-          <div class="seg" role="group" aria-label="Blood">${KAN.map(([k, a, s]) => `<button type="button" data-kan="${k}" aria-pressed="false">${a} · %${Math.round(s * 100)}</button>`).join('')}</div>
+          <div class="seg" role="group" aria-label="Blood">${KAN.map(([k, a, s]) => `<button type="button" data-kan="${k}" aria-pressed="false">${a} · ${Math.round(s * 100)}%</button>`).join('')}</div>
           <div class="seg" role="group" aria-label="View"><button type="button" data-gor="tum" aria-pressed="true">Whole curve</button><button type="button" data-gor="fiz" aria-pressed="false">Physiological range</button></div>
           <div class="btn-row"><button type="button" class="btn ghost" data-nok="a">Point a</button><button type="button" class="btn ghost" data-nok="v">Point v̄</button></div>
         </div>

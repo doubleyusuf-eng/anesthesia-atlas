@@ -634,7 +634,7 @@
     };
     const guncelle = (aninda) => {
       const H = hesap(rr);
-      oRR.textContent = rr + ' /dk';
+      oRR.textContent = rr + ' /min';
       basSec(el, 'hz', rr === 15 ? '15' : rr === 30 ? '30' : '');
       pnB.setAttribute('aria-pressed', String(pn));
       tnot.hidden = !pn;

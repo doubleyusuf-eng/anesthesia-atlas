@@ -494,7 +494,7 @@
     yatay: (p) => [{ y: 100 / (p.d * p.d), renk: 'accent' }],
     noktalar: (p) => {
       const y = 100 / (p.d * p.d);
-      const pts = [{ x: p.d, y, ad: `%${y.toFixed(1)}`, renk: 'accent' }];
+      const pts = [{ x: p.d, y, ad: `${y.toFixed(1)}%`, renk: 'accent' }];
       if (p.d < 3.9) pts.push({ x: 4, y: 6.25, renk: 'ok' });
       return pts;
     },

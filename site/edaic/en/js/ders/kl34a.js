@@ -346,7 +346,7 @@
         const x = X(a) + 2, w = X(b) - X(a) - 4, o = k / n * 100, y = Yy(o);
         if (k) { s += R(x, y, w, Yy(0) - y, 3, { f: 'var(--crit)', s: 'var(--crit)', w: i === on ? 3 : 1, o: i === on ? 0.85 : 0.35 }); }
         else s += Y(p`M${x} ${Yy(0)}h${w}`, { s: 'var(--ok)', w: 5 });
-        s += S.t(!i && (q.d === 'k' || q.d === 'l') ? X(38) : x + w / 2, y - (S.dar ? 24 : 10), S.dar ? [`${k}/${n}`, `%${Math.round(o)}`] : `${k}/${n} (%${Math.round(o)})`, { a: 'middle', c: 'b k', lh: 16 });
+        s += S.t(!i && (q.d === 'k' || q.d === 'l') ? X(38) : x + w / 2, y - (S.dar ? 24 : 10), S.dar ? [`${k}/${n}`, `${Math.round(o)}%`] : `${k}/${n} (${Math.round(o)}%)`, { a: 'middle', c: 'b k', lh: 16 });
       });
       if (q.d === 'c') s += S.t(X(75), Yy(S.dar ? 100 : 98), 'depending on bleeding risk', { a: 'middle', c: 'b k', renk: 'accent-ink' });
       else if (q.d === 'b') s += S.t(X(100) - 6, Yy(S.dar ? 100 : 98), 'target 100', { a: 'end', c: 'b k', renk: 'accent-ink' });

@@ -363,7 +363,7 @@
         const [fe, ce] = r(m.EDV, 120), [fs, cs] = r(m.ESV, 50), [fv, cv] = r(m.SV, 70), [fp, cp] = r(m.LVEDP, MN.LVEDP);
         const efD = Math.round(m.EF * 100), [ff, cf] = r(efD, 58);
         $('.f31-oku').innerHTML = okuSatir('LVEDV', `${tam(m.EDV)} mL`, 'normal 120', fe, ce) + okuSatir('LVESV', `${tam(m.ESV)} mL`, 'normal 50', fs, cs)
-          + okuSatir('SV', `${tam(m.SV)} mL`, 'normal 70', fv, cv) + okuSatir('EF', `%${efD}`, 'normal 58%', ff === '≈' ? '' : ff, cf)
+          + okuSatir('SV', `${tam(m.SV)} mL`, 'normal 70', fv, cv) + okuSatir('EF', `${efD}%`, 'normal 58%', ff === '≈' ? '' : ff, cf)
           + okuSatir('Diastolic / systolic BP', `${tam(m.Pd)} / ${tam(m.tepe)} mmHg`, 'normal 80 / 121', '', '') + okuSatir('LVEDP', `${tam(m.LVEDP)} mmHg`, 'normal 8', fp, cp);
         // kaydırıcılar
         rng.F.value = q.F; rng.Ea.value = q.Ea / EA0; rng.Ees.value = q.Ees;

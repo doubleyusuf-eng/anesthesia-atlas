@@ -835,7 +835,7 @@
     };
     const yeni = () => {
       H = hesap(yolK, RR); bas(kok, 'y', yolK);
-      IN.rr.value = RR; yaz(O.vrr, `${RR} /dk`); IN.rr.setAttribute('aria-valuetext', `${RR} soluk/min`);
+      IN.rr.value = RR; yaz(O.vrr, `${RR} /min`); IN.rr.setAttribute('aria-valuetext', `${RR} breaths/min`);
       kirli = true; ciz();
     };
     kok.addEventListener('click', (e) => {

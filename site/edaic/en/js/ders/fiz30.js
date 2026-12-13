@@ -340,7 +340,7 @@
       });
       s2 += '<g class="f30-pkler">' + Array.from({ length: 10 }, () => C(-20, -20, 4, 'f30-pk')).join('') + '</g>';
       el.innerHTML = `<div class="f30-ctl">${segHtml('The left ventricle ejects … less per beat than the right', 'd', [[0, '0 mL'], [0.5, '0,5 mL'], [1, '1 mL'], [2, '2 mL']], s.d)}
-        ${rngHtml('Heart rate', 'hr', 50, 100, 5, s.hr, `${s.hr} beats/min`, s.hr + ' /dk')}
+        ${rngHtml('Heart rate', 'hr', 50, 100, 5, s.hr, `${s.hr} beats/min`, s.hr + ' /min')}
         <div class="btn-row"><button type="button" class="btn ghost f30-anah" data-a="st" aria-pressed="${s.on}">Starling mechanism: ${s.on ? 'on' : 'off'}</button>
         ${RM ? '' : `<button type="button" class="btn" data-a="oyn" aria-pressed="${s.oyn}">${s.oyn ? '❚❚ Pause' : '▶ Play'}</button><button type="button" class="btn ghost" data-a="bas">↺ Restart</button>`}</div></div>
         <div class="f30-esl-g">${svgAc(L.W, L.H, '', 'Right ventricle, pulmonary circulation and left ventricle; blood accumulating in the lungs', s2)}</div>
@@ -416,7 +416,7 @@
     el.addEventListener('input', (e) => {
       const r = e.target.closest('[data-r="hr"]');
       if (!r) return;
-      s.hr = +r.value; rngYaz(el, 'hr', s.hr + ' /dk', `${s.hr} beats/min`);
+      s.hr = +r.value; rngYaz(el, 'hr', s.hr + ' /min', `${s.hr} beats/min`);
       if (RM) sonuc();
       ciz();
     });
@@ -535,7 +535,7 @@
       return { V: 68 * f + (s.af ? 0 : 22), S: 95, pas: 68 * f };
     };
     el.innerHTML = `<div class="f30-ctl">${segHtml('Ventricle', 'm', [['nor', 'Normal'], ['sis', 'Systolic failure'], ['dia', 'Diastolic failure']], s.m)}
-      <div class="f30-dia-ctl">${rngHtml('Heart rate', 'hr', 60, 150, 10, s.hr, `${s.hr} beats/min`, s.hr + ' /dk')}
+      <div class="f30-dia-ctl">${rngHtml('Heart rate', 'hr', 60, 150, 10, s.hr, `${s.hr} beats/min`, s.hr + ' /min')}
       <button type="button" class="btn ghost f30-anah" data-a="af" aria-pressed="false">Atrial fibrillation: off</button></div></div>
       <div class="f30-iki"><div class="f30-g1"></div><div><div class="f30-g2"></div><div class="f30-dolum"></div></div></div>
       <dl class="f30-oku f30-oku-3">${okuHtml([['v', 'LVEDV'], ['sv', 'SV'], ['ef', 'EF']])}</dl>`;
@@ -601,7 +601,7 @@
       } else tw({ V: h.V, S: h.S, op, st });
       yaz();
     };
-    el.addEventListener('input', (e) => { const r = e.target.closest('[data-r="hr"]'); if (r) { s.hr = +r.value; rngYaz(el, 'hr', s.hr + ' /dk', `${s.hr} beats/min`); guncelle(); } });
+    el.addEventListener('input', (e) => { const r = e.target.closest('[data-r="hr"]'); if (r) { s.hr = +r.value; rngYaz(el, 'hr', s.hr + ' /min', `${s.hr} beats/min`); guncelle(); } });
     el.addEventListener('click', (e) => {
       const m = e.target.closest('[data-m]');
       if (m) { if (m.dataset.m !== s.m) { s.m = m.dataset.m; basSec(el, 'm', s.m); guncelle(); } return; }
@@ -866,7 +866,7 @@
       s2 += `<g clip-path="url(#f30-akc)"><rect class="f30-akc-sivi" x="0" y="${L.ak[0][1] + L.akr[1]}" width="${L.W}" height="0"/></g>`;
       L.ak.forEach(([x, y]) => { s2 += Ln(x - L.akr[0] * 0.7, y + L.akr[1] * 0.62, x + L.akr[0] * 0.7, y + L.akr[1] * 0.62, 'f30-taban'); });
       s2 += T(L.ak[0][0], L.ak[0][1] + 4, 'f30-kb', 'lungs', 'middle') + T(L.ak[1][0], L.ak[1][1] + 4, 'f30-kb', 'lungs', 'middle');
-      s2 += T(L.akEt[0], L.akEt[1] + 4, 'f30-sm', 'tabanlar', 'middle');
+      s2 += T(L.akEt[0], L.akEt[1] + 4, 'f30-sm', 'bases', 'middle');
       s2 += '</g>';
       // kalp
       Object.entries(L.oda).forEach(([ad, [x, y, w, h]]) => {

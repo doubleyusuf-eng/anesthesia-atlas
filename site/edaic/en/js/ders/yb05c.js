@@ -125,7 +125,7 @@
         const etkin = d === y, ly = dar ? 132 + i * 38 : 196 + i * 24;
         const by = dar ? ly + 6 : ly - 11;
         s += alan(S, LX(a), by, Math.max(4, LX(b) - LX(a)), 13, etkin ? 'accent' : d === '-' ? 'line' : 'accent-soft', etkin ? 1 : 0.9);
-        const yazi = `${ad} · ${a}–${b}/dk`;
+        const yazi = `${ad} · ${a}–${b}/min`;
         s += dar ? S.t(xa, ly, yazi, {c:etkin ? 'k b' : 'k m'}) : S.t(xa - 10, ly, yazi, {a:'end', c:etkin ? 'k b' : 'k m'});
       });
       const ty = dar ? 290 : 286;

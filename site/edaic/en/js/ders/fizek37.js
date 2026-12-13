@@ -100,7 +100,7 @@
       const vy = (ac + vc) / 2;
       el.innerHTML = `<div class="fek37-ctl">
           <button type="button" class="btn" data-a="kalp">Stop the heart</button>
-          <label class="fek37-rng"><span>Blood volume <b data-o="dv">0%</b></span><input type="range" min="-15" max="15" step="5" value="${S.dv}" data-r="dv" aria-label="Change in blood volume" aria-valuetext="%${isaret(S.dv)}"></label>
+          <label class="fek37-rng"><span>Blood volume <b data-o="dv">0%</b></span><input type="range" min="-15" max="15" step="5" value="${S.dv}" data-r="dv" aria-label="Change in blood volume" aria-valuetext="${isaret(S.dv)}%"></label>
           ${grp('Venomotor tone', seg('Venomotor tone', 'ton', [['dil', 'Venodilatation'], ['normal', 'Normal'], ['azami', 'Maximal venoconstriction']], S.ton))}
           ${grp('Total peripheral resistance', seg('Total peripheral resistance', 'dir', [['dusuk', 'Low'], ['normal', 'Normal'], ['yuksek', 'High']], S.dir))}
         </div>
@@ -688,7 +688,7 @@
         R.dT.setAttribute('y', py < G.Y1 + 30 ? py + 22 : py - 12);
         R.o_x.textContent = `${fmt(D.x, 2)} mmHg`; R.o_y.textContent = `${fmt(D.y, 2)} L/min`;
         const oran = D.y / 5;
-        R.o_n.textContent = Math.abs(oran - 1) < 0.005 ? 'same' : oran >= 1.5 ? `×${fmt(oran, 1)}` : `%${oran > 1 ? '+' : '−'}${Math.round(Math.abs(oran - 1) * 100)}`;
+        R.o_n.textContent = Math.abs(oran - 1) < 0.005 ? 'same' : oran >= 1.5 ? `×${fmt(oran, 1)}` : `${oran > 1 ? '+' : '−'}%${Math.round(Math.abs(oran - 1) * 100)}`;
       } else {
         R.dn.style.opacity = 0; R.kil.setAttribute('d', '');
         R.dT.textContent = 'Circulation stopped'; R.dT.setAttribute('x', sx(2)); R.dT.setAttribute('y', sy(3)); R.dT.setAttribute('text-anchor', 'start');

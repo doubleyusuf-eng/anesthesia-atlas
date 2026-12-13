@@ -568,16 +568,16 @@
       if (k === son) return;
       son = k;
       E.paA.textContent = 'PAO₂ 13.0 kPa'; E.paB.textContent = `PAO₂ ${fmt(pa)} kPa`;
-      E.sa.textContent = `%${Sa}`;
+      E.sa.textContent = `${Sa}%`;
       E.sa.classList.toggle('f23-crt', Sa < 90); E.sa.classList.toggle('f23-wrn', Sa >= 90 && Sa < 95);
       E.pa.textContent = `PaO₂ ${fmt(Pa)} kPa`;
       o('pa').textContent = `${fmt(pa)} kPa`;
       if (Math.abs(+rng.value - pa) > 0.01) rng.value = pa;
       o('ba').style.width = `${100 - fp}%`; o('bb').style.width = `${fp}%`;
-      o('ba').textContent = `A %${100 - fp}`; o('bb').textContent = `B %${fp}`;
+      o('ba').textContent = `A ${100 - fp}%`; o('bb').textContent = `B ${fp}%`;
       const nrm = Math.round(fBd * 200);
       o('bnot').textContent = `Flow to B: ${nrm}${ekIyelik(nrm)}% of normal`;
-      o('kpa').textContent = `${fmt(pa)} kPa`; o('kfb').textContent = `%${fp}`; o('ksb').textContent = `%${Math.round(M.SB)}`; o('ksa').textContent = `%${Sa} · ${fmt(Pa)} kPa`;
+      o('kpa').textContent = `${fmt(pa)} kPa`; o('kfb').textContent = `${fp}%`; o('ksb').textContent = `${Math.round(M.SB)}%`; o('ksa').textContent = `${Sa}% · ${fmt(Pa)} kPa`;
       o('kipnot').textContent = `${KIP[kip].ad}: ${KIP[kip].not}`;
     };
 
@@ -791,7 +791,7 @@
       if (B.dik) {
         const y2 = B.y + B.h, hv = B.h * pv, ha = B.h * pA, hu = B.h * pu;
         at(E.bv, { x: B.x, width: B.w, y: y2 - hv, height: hv }); at(E.ba, { x: B.x, width: B.w, y: y2 - hv - ha, height: ha }); at(E.bu, { x: B.x, width: B.w, y: B.y, height: hu });
-        const yaz = (e, y, hh, p) => { at(e, { x: B.x + B.w / 2, y: y + hh / 2 + 4.5 }); e.textContent = `%${yz(p)}`; gor(e, hh >= 16); };
+        const yaz = (e, y, hh, p) => { at(e, { x: B.x + B.w / 2, y: y + hh / 2 + 4.5 }); e.textContent = `${yz(p)}%`; gor(e, hh >= 16); };
         yaz(E.tv, y2 - hv, hv, pv); yaz(E.ta, y2 - hv - ha, ha, pA); yaz(E.tu, B.y, hu, pu);
         const sy0 = B.y, sy1 = y2 - hv, sx = L.sb;
         at(E.par, { d: `M${sx - 4} ${r1(sy0 + 1)} L${sx} ${r1(sy0 + 1)} L${sx} ${r1(sy1 - 1)} L${sx - 4} ${r1(sy1 - 1)}` });
@@ -800,7 +800,7 @@
       } else {
         const wv = B.w * pv, wa = B.w * pA, wu2 = B.w * pu;
         at(E.bv, { y: B.y, height: B.h, x: B.x, width: wv }); at(E.ba, { y: B.y, height: B.h, x: B.x + wv, width: wa }); at(E.bu, { y: B.y, height: B.h, x: B.x + wv + wa, width: wu2 });
-        const yaz = (e, x, ww, p) => { at(e, { x: x + ww / 2, y: B.y + B.h / 2 + 4.5 }); e.textContent = `%${yz(p)}`; gor(e, ww >= 34); };
+        const yaz = (e, x, ww, p) => { at(e, { x: x + ww / 2, y: B.y + B.h / 2 + 4.5 }); e.textContent = `${yz(p)}%`; gor(e, ww >= 34); };
         yaz(E.tv, B.x, wv, pv); yaz(E.ta, B.x + wv, wa, pA); yaz(E.tu, B.x + wv + wa, wu2, pu);
         const sx0 = B.x + wv, sx1 = B.x + B.w, sy = L.sb;
         at(E.par, { d: `M${r1(sx0 + 1)} ${sy - 4} L${r1(sx0 + 1)} ${sy} L${r1(sx1 - 1)} ${sy} L${r1(sx1 - 1)} ${sy - 4}` });
@@ -819,7 +819,7 @@
       const SaR = Math.round(Sa), k = `${yz(fU)}|${yz(fL)}|${SaR}|${fmt(P_O2(Sa))}|${st.peep}|${st.cpap}|${st.koah}|${yz(a)}`;
       if (k === son) return;
       son = k;
-      E.pU.textContent = `%${yz(fU)}`; E.pL.textContent = `%${yz(fL)}`;
+      E.pU.textContent = `${yz(fU)}%`; E.pL.textContent = `${yz(fL)}%`;
       E.cp1.textContent = `CPAP ${st.peep} cmH₂O`;
       E.ve.textContent = `ventilated · PEEP ${st.peep} cmH₂O`;
       gor(E.ko, st.koah);

@@ -563,7 +563,7 @@
       <path class="cv l fade" data-s="4" d="${curve(20)}"/>
       <path class="cv n" data-s="1" d="${curve(26.8)}"/>
       <g class="fade" data-s="2">
-        ${[[26.8, 50, 'P50'], [40, hill(40, 26.8), 'venous'], [100, hill(100, 26.8), 'arteriyel']].map(([p, s, l]) => `<line class="gd" x1="${X(p)}" x2="${X(p)}" y1="${Y(s)}" y2="${Y0}"/><line class="gd" x1="${X0}" x2="${X(p)}" y1="${Y(s)}" y2="${Y(s)}"/><circle class="pt" cx="${X(p)}" cy="${Y(s)}" r="5.5"/><text class="lb" x="${X(p) + (p > 90 ? -8 : 10)}" y="${Y(s) + (p > 90 ? 22 : 18)}" text-anchor="${p > 90 ? 'end' : 'start'}">${l} · %${Math.round(s)}</text>`).join('')}
+        ${[[26.8, 50, 'P50'], [40, hill(40, 26.8), 'venous'], [100, hill(100, 26.8), 'arteriyel']].map(([p, s, l]) => `<line class="gd" x1="${X(p)}" x2="${X(p)}" y1="${Y(s)}" y2="${Y0}"/><line class="gd" x1="${X0}" x2="${X(p)}" y1="${Y(s)}" y2="${Y(s)}"/><circle class="pt" cx="${X(p)}" cy="${Y(s)}" r="5.5"/><text class="lb" x="${X(p) + (p > 90 ? -8 : 10)}" y="${Y(s) + (p > 90 ? 22 : 18)}" text-anchor="${p > 90 ? 'end' : 'start'}">${l} · ${Math.round(s)}%</text>`).join('')}
       </g>
       <g class="fade" data-s="3"><text class="lb" x="${X(50)}" y="${Y(52)}" style="fill:var(--crit)">right shift: P50 ↑</text></g>
       <g class="fade" data-s="4"><text class="lb" x="${X(6)}" y="${Y(88)}" style="fill:var(--c-basic)">left shift: P50 ↓</text></g>

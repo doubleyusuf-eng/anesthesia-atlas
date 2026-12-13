@@ -84,7 +84,7 @@
       const by1 = ry + 84, bw = rw - 10;
       const bar = (yy, ad, val, maxV, renk) => {
         const wFill = S.clamp(val / maxV, 0.05, 1) * bw;
-        let b = S.t(rx, yy, `${ad}: %${Math.round(val)}`, { c: 'k b', renk });
+        let b = S.t(rx, yy, `${ad}: ${Math.round(val)}%`, { c: 'k b', renk });
         b += `<rect x="${rx}" y="${yy + 6}" width="${bw}" height="12" rx="6" style="fill:${S.renk('chip')};stroke:${S.renk('line')};stroke-width:1"/>`;
         b += `<rect x="${rx}" y="${yy + 6}" width="${f(wFill)}" height="12" rx="6" style="fill:${S.renk(renk)}"/>`;
         b += S.cizgi([ [rx + (100 / maxV) * bw, yy + 4], [rx + (100 / maxV) * bw, yy + 20] ], { renk: 'ink', w: 1.4, kesik: true });

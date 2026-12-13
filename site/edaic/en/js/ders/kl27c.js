@@ -611,7 +611,7 @@
       if (p.g === 'kaynak') {
         const dl = [[58, 'clin'], [17, 'accent'], [15, 'basic'], [10, 'line']], ad = ['Neuromuscular blocker', 'Latex', 'Antibiotic', 'Other'];
         let s = D ? halka(S, 180, 150, 120, 66, dl) : halka(S, 170, 160, 128, 70, dl);
-        ad.forEach((a, k) => { const x = D ? 40 : 348, y = D ? 306 + k * 36 : 104 + k * 40, r = dl[k][1]; s += C(S, x, y - 5, 9, r === 'line' ? 'line' : r + '-soft', r === 'line' ? 'muted' : r, 1.6) + S.t(x + 18, y, `${a} · %${dl[k][0]}`, { c: 'b' }); });
+        ad.forEach((a, k) => { const x = D ? 40 : 348, y = D ? 306 + k * 36 : 104 + k * 40, r = dl[k][1]; s += C(S, x, y - 5, 9, r === 'line' ? 'line' : r + '-soft', r === 'line' ? 'muted' : r, 1.6) + S.t(x + 18, y, `${a} · ${dl[k][0]}%`, { c: 'b' }); });
         return s;
       }
       if (p.g === 'siklik') {

@@ -450,7 +450,7 @@
         const orta = (v) => (Array.isArray(v) ? (v[0] + v[1]) / 2 : v);
         let s = '';
         [40, 80, 120, 160, 200].forEach((v) => { s += P(S, `M${x0 - 20} ${Y(v)}H${x1 + 16}`, null, 'line', 1) + S.t(x0 - 26, Y(v) + 5, String(v), { a: 'end', c: 'k m' }); });
-        s += S.t(14, (yt + yb) / 2, '/dk · mmHg', { a: 'middle', c: 'k', r: -90 });
+        s += S.t(14, (yt + yb) / 2, '/min · mmHg', { a: 'middle', c: 'k', r: -90 });
         AS.forEach((ad, j) => {
           const on = j < n;
           s += S.t(X(j), yb + (dar ? 22 + (j % 2) * 34 : 24), dar ? ad.filter(Boolean) : [ad.join(' ')], { a: 'middle', c: on ? 'k b' : 'k m', lh: 15 });

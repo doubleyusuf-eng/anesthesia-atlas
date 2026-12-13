@@ -660,7 +660,7 @@
         // akım çubuğu
         const share = ad === 'A' ? pay : 1 - pay;
         if (L.bar === 'yan') { const bx = 412, bw = 110; g += `<rect class="f34-bar-z" x="${bx}" y="${y - 7}" width="${bw}" height="14" rx="7"/><rect class="f34-bar-d" x="${bx}" y="${y - 7}" width="${r1(bw * share)}" height="14" rx="7"/>` + T(bx, y - 13, `flow ${ad} ${Math.round(share * 100)}%`, 'f34-ts f34-ink-t'); }
-        else { const bx = 76, bw = 200, by = y + (i ? 30 : 26); g += `<rect class="f34-bar-z" x="${bx}" y="${by}" width="${bw}" height="12" rx="6"/><rect class="f34-bar-d" x="${bx}" y="${by}" width="${r1(bw * share)}" height="12" rx="6"/>` + T(bx + bw + 6, by + 11, `%${Math.round(share * 100)}`, 'f34-ts f34-ink-t') + T(bx - 4, by + 11, 'flow', 'f34-ts', 'end'); }
+        else { const bx = 76, bw = 200, by = y + (i ? 30 : 26); g += `<rect class="f34-bar-z" x="${bx}" y="${by}" width="${bw}" height="12" rx="6"/><rect class="f34-bar-d" x="${bx}" y="${by}" width="${r1(bw * share)}" height="12" rx="6"/>` + T(bx + bw + 6, by + 11, `${Math.round(share * 100)}%`, 'f34-ts f34-ink-t') + T(bx - 4, by + 11, 'flow', 'f34-ts', 'end'); }
       });
       g += T(L.bar === 'yan' ? 196 : 152, L.Ay - 40, L.bar === 'yan' ? 'capillary pressure · fluid filtration' : 'fluid filtration', 'f34-ts f34-basic-t');
       [[parA, yolA], [parB, yolB]].forEach(([ps, pth]) => { ps.forEach((p) => { const [x, y] = polyAt(pth, p.u); g += `<circle class="f34-rbc" cx="${r1(x)}" cy="${r1(y + p.y * 5)}" r="2.6"/>`; }); });
@@ -865,7 +865,7 @@
       if (!oyn) { cr.setAttribute('width', L.x1 - L.x0); ln.style.display = 'none'; return; }
       const x = L.X(sw); cr.setAttribute('width', r1(Math.max(0, x - L.x0))); ln.style.display = ''; ln.setAttribute('x1', r1(x)); ln.setAttribute('x2', r1(x));
     };
-    const capG = () => (HR <= 75 ? '<b>Heart rate 60/min.</b> At rest diastole lasts about twice as long as systole; MAP from DBP + 1/3 PP and MAP from the area under the curve roughly coincide. Increase the heart rate. [[K1 s. 152]]'.replace('60/min', HR + '/dk')
+    const capG = () => (HR <= 75 ? '<b>Heart rate 60/min.</b> At rest diastole lasts about twice as long as systole; MAP from DBP + 1/3 PP and MAP from the area under the curve roughly coincide. Increase the heart rate. [[K1 s. 152]]'.replace('60/min', HR + '/min')
       : HR <= 110 ? `<b>Heart rate ${HR}/min.</b> Diastole shortens and systole takes a larger share of the cycle: MAP calculated from the area under the curve begins to exceed the formula estimate. [[K1 s. 152]]`
         : '<b>Tachycardia.</b> The assumption that systole occupies one third of the cycle no longer holds; DBP + 1/3 PP underestimates the true MAP. The invasive calculation, which divides the area under the curve by the cycle time, is correct at any heart rate; the DBP calculated by an oscillometric device may also be wrong in tachycardia. [[K1 s. 152–153]]');
     el.addEventListener('input', (e) => { if (e.target.dataset.k === 'hr') { HR = +e.target.value; ciz(); capYaz(el, capG()); } });

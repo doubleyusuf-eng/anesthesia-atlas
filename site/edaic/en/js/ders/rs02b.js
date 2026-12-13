@@ -14,7 +14,7 @@
     x:{min:0,max:15,ad:'Time to shock (min)',adimlar:[0,5,10,15]},
     y:{min:0,max:100,ad:'Chance of success (%, schematic)',adimlar:[0,50,100]},
     param:[{id:'dk',ad:'Delay',min:0,max:15,adim:1,deger:5,birim:'min'}],
-    egriler:[{f:e7,ad:'7%/dk',adYer:0.45},{f:e10,ad:'10%/dk',adYer:0.69,renk:'basic',kesik:true}],noktalar:p=>[{x:p.dk,y:e7(p.dk)},{x:p.dk,y:e10(p.dk),renk:'basic'}],
+    egriler:[{f:e7,ad:'7%/min',adYer:0.45},{f:e10,ad:'10%/min',adYer:0.69,renk:'basic',kesik:true}],noktalar:p=>[{x:p.dk,y:e7(p.dk)},{x:p.dk,y:e10(p.dk),renk:'basic'}],
     dikey:p=>[{x:p.dk}],okuma:p=>`Selected delay: ${p.dk} min. With a fall of 7–10% per minute, the remaining chance is about ${e10(p.dk)}–${e7(p.dk)}%; the lines are schematic. [[K7 s. 2392–2393]]`
   });
   VIZ.rs02b_tibia = el => resim(el,'Section of the proximal tibia','../img/resus/02b-tibia.webp',1121,'Watch the needle move away from the growth plate as it advances from the entry point to the marrow cavity. [[K7 s. 2398–2399]]',[

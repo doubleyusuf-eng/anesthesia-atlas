@@ -845,7 +845,7 @@
     };
     const guncelle = () => {
       const s = sinifi(p), d = TAB[s - 1], komp = s <= 2;
-      el.querySelector('[data-o="p"]').textContent = `%${p} · ≈ ${p * 50} mL`;
+      el.querySelector('[data-o="p"]').textContent = `${p}% · ≈ ${p * 50} mL`;
       el.querySelector('[data-o="roz"]').className = `f40-rozet-b ${komp ? 'ok' : 'crit'}`;
       el.querySelector('[data-o="roz"]').textContent = `Class ${s} · ${komp ? 'compensated' : 'decompensated'}`;
       el.querySelector('[data-o="dl"]').innerHTML = [['HR', d.HR], ['SBP', d.SBP], ['DBP', d.DBP], ['Respiratory rate', d.RR], ['Urine output', d.U], ['Mental status', d.B]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');

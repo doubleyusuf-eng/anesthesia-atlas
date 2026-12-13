@@ -129,7 +129,7 @@
     const px = X(g), py = Y(frc);
     s += S.cizgi([[px, gy], [px, gy + gh]], { renk: 'accent', w: 1.4, kesik: true });
     s += S.daire(px, py, 6, { dolgu: rej ? 'accent' : 'crit', renk: 'paper', w: 2 });
-    s += S.rozet(S.clamp(px, gx + 30, gx + gw - 30), py - 20, `%${Math.round(frc)}`, { dolgu: rej ? 'accent-soft' : 'crit-soft', renk: rej ? 'accent' : 'crit' });
+    s += S.rozet(S.clamp(px, gx + 30, gx + gw - 30), py - 20, `${Math.round(frc)}%`, { dolgu: rej ? 'accent-soft' : 'crit-soft', renk: rej ? 'accent' : 'crit' });
     return s;
   }
   VIZ.kl05a_frc = (el) => SEKIL.sahne(el, {

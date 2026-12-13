@@ -576,7 +576,7 @@
       sv = st.edv - st.esv; ef = sv / st.edv;
       q('[data-o="edv"]').textContent = `${st.edv} mL`; q('[data-o="esv"]').textContent = `${st.esv} mL`;
       q('[data-o="sv"]').textContent = `= ${st.edv} − ${st.esv} = ${sv} mL`;
-      q('[data-o="ef"]').textContent = `= ${sv} / ${st.edv} = %${Math.round(ef * 100)}`;
+      q('[data-o="ef"]').textContent = `= ${sv} / ${st.edv} = ${Math.round(ef * 100)}%`;
       const svN = sv >= 55 && sv <= 100, efP = Math.round(ef * 100), efN = efP >= 55 && efP <= 70;
       isr('osv', sv / 200, svN); isr('oef', ef, efN);
       if (!RM) { duv.setAttribute('d', LVd(sE)); }
@@ -709,7 +709,7 @@
         const hb = q('[data-o="hrb"]'); hb.style.display = clamp(x, G.x0 + 34, G.x1 - 34) - 40 < G.x0 + (dar ? 124 : 112) ? 'none' : '';
         const ml = q('.f28-hz-mx'); ml.setAttribute('x1', f1(xm)); ml.setAttribute('x2', f1(xm));
         const mt = q('.f28-hz-mxt'); mt.setAttribute('x', f1(clamp(xm, G.x0 + 50, G.x1 - 50))); mt.textContent = `HRmax ${mx}/min`; mt.classList.toggle('as', st.hr > mx);
-        q('[data-o="hr"]').textContent = `${st.hr}/dk`; q('[data-o="yas"]').textContent = `${st.yas}`;
+        q('[data-o="hr"]').textContent = `${st.hr}/min`; q('[data-o="yas"]').textContent = `${st.yas}`;
         q('[data-o="f"]').innerHTML = `HRmax = 208 − (0.7 × ${st.yas}) = <b>${mx}/min</b> ${REF('[[K1 s. 120]]')}`;
         el.querySelectorAll('.f28-hz-k').forEach((k) => k.classList.toggle('on', st.yas >= 60));
         q('[data-a="af"]').setAttribute('aria-pressed', String(st.af));
@@ -869,7 +869,7 @@
       const L = LEZ[st.lz];
       el.querySelectorAll('[data-l]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === st.lz)));
       const b = q('.f28-hd-olc .bnd'); b.style.left = hrX(L.hr[0]) + '%'; b.style.width = hrX(L.hr[1]) - hrX(L.hr[0]) + '%';
-      q('[data-o="hr"]').innerHTML = `<b>target ${L.hr[0]}–${L.hr[1]}/min</b> ${L.hrN}`;
+      q('[data-o="hr"]').innerHTML = `<b>hedef ${L.hr[0]}–${L.hr[1]}/min.</b> ${L.hrN}`;
       q('[data-o="ritim"]').innerHTML = L.ritim ? `<span class="f28-roz">${L.ritim}</span>` : '<span class="f28-roz soluk">— no specific target in the book</span>';
       el.querySelectorAll('.f28-hd-svr span').forEach((s) => s.classList.toggle('on', s.dataset.v === L.svr));
       q('[data-o="svr"]').textContent = L.svrN;

@@ -452,7 +452,7 @@
       SAV.forEach((d) => q(`.f24-suz[data-s="${d.k}"]`).classList.toggle('kapali', !acik[d.k]));
       const dm = q('[data-v="durum"]'); dm.textContent = DURUM[m.d]; dm.setAttribute('class', 'f24-durum ' + m.d);
       q('[data-v="Uv"]').textContent = fmt(m.U); q('[data-v="Tv"]').textContent = fmt(m.T);
-      q('[data-v="yak"]').textContent = `${fmt(Math.min(m.U, m.T))} /sn`;
+      q('[data-v="yak"]').textContent = `${fmt(Math.min(m.U, m.T))} /s`;
       q('[data-v="tas"]').textContent = `overflow ${fmt(m.K)} /s`;
       q('[data-v="tas"]').classList.toggle('f24-kirmizi', m.K > 0);
       if (RM) { hasar = Math.min(100, m.K * 10); R.sonH = -1; R.dU = m.U; R.dT = m.T; R.dW = k3.slice(); durgunJeton(m); }
@@ -927,11 +927,11 @@
     const satCiz = () => {
       const g = svg.querySelector('.f24-sim'), x0 = +g.dataset.x0, k = +g.dataset.k, x = x0 + (sat - 80) * k;
       g.querySelector('.f24-simc').setAttribute('x1', x); g.querySelector('.f24-simc').setAttribute('x2', x);
-      g.querySelector('.f24-simk').setAttribute('x', x - 23); const t = g.querySelector('.f24-simt'); t.setAttribute('x', x); t.textContent = `%${sat}`;
+      g.querySelector('.f24-simk').setAttribute('x', x - 23); const t = g.querySelector('.f24-simt'); t.setAttribute('x', x); t.textContent = `${sat}%`;
       const d = svg.querySelector('.f24-durt'), ic = sat >= 88 && sat <= 92;
       d.textContent = ic ? 'on target' : sat < 88 ? 'below the target' : 'above the target: more O₂ than necessary';
       d.setAttribute('class', 'f24-durt ' + (ic ? 'ok' : 'warn'));
-      $('[data-o="sat"]').textContent = `%${sat}`;
+      $('[data-o="sat"]').textContent = `${sat}%`;
     };
     const ciz = () => {
       svg.querySelectorAll('.f24-bs').forEach((g) => g.classList.toggle('on', +g.dataset.s === adim));

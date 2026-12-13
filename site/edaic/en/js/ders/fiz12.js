@@ -635,7 +635,7 @@
       const h = hesap(), tl = mod === 'tlc', ad = tl ? 'TLC' : 'FRC';
       o('frc').textContent = `${FRC} mL${tl ? ` · TLC ${FRC + 3000} mL` : ''}`;
       const c = adim < 3 ? C1 : adim === 3 ? lerp(C1, h.C2, yum(ta)) : h.C2;
-      E.c.textContent = `%${fmt(c, 2)}`; sinifla(E.c, 'on', adim === 4);
+      E.c.textContent = `${fmt(c, 2)}%`; sinifla(E.c, 'on', adim === 4);
       E.akl.textContent = adim === 5 ? `Lung · calculated ${ad} = ${tam(h.olc)} mL` : `Lung · ${ad} unknown`;
       const acik = adim >= 2; sinifla(E.kap, 'acik', acik); E.kc.setAttribute('transform', acik ? (dar ? 'rotate(0)' : 'rotate(90)') : (dar ? 'rotate(90)' : 'rotate(0)'));
       const r2 = Math.round(h.C2 * 100) / 100, yak = Math.abs((V1 * (C1 - r2)) / r2 - h.Vb) > 1;

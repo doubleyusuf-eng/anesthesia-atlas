@@ -848,7 +848,7 @@
       E.gr.innerHTML = s;
       E.G = G; E.X = X; E.m = m;
       E.imc = E.gr.querySelector('.f27-ak-imc');
-      E.hr.textContent = `${HR} /dk`;
+      E.hr.textContent = `${HR} /min`;
       const Dm = m.D * HR, rel = (Dm / (0.7 * 60)) * 100, rr = 100 - (5 * (HR - 60)) / 90;
       E.oku.innerHTML = `<div><dt>Cycle length</dt><dd>${fmt(m.T, 2)} s</dd></div><div><dt>Systole</dt><dd>${fmt(m.S, 2)} s</dd></div><div><dt>Diastole</dt><dd>${fmt(m.D, 2)} s</dd></div><div><dt>Diastolic fraction</dt><dd>${Math.round((m.D / m.T) * 100)}%</dd></div>
         <div><dt>Left coronary flow (per minute, relative)</dt><dd class="${HR > 110 ? 'f27-wr-t' : ''}">${Math.round(rel)}%</dd></div><div><dt>Right coronary flow (relative)</dt><dd>${Math.round(rr)}%</dd></div>`;

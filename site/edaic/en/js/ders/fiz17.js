@@ -150,8 +150,8 @@
         at(T.bar, 'width', clamp(dv / 2000, 0, 1) * G.bw); T.bar.classList.toggle('dus', dv < 700);
       }
       O.hbar.style.width = (clamp(dv / 2000, 0, 1) * 100).toFixed(1) + '%'; O.hbar.classList.toggle('dus', dv < 700);
-      yaz(O.vco, `${fmt(co, 1)} L/min`); yaz(O.vhb, `${fmtY(hb)} g/dL`); yaz(O.vsa, `%${Math.round(sa)}`);
-      yaz(O.ca, `${fmt(ca, 1)} mL/100 mL`); yaz(O.do2, `${d} mL/min`); yaz(O.oran, `%${oran}`);
+      yaz(O.vco, `${fmt(co, 1)} L/min`); yaz(O.vhb, `${fmtY(hb)} g/dL`); yaz(O.vsa, `${Math.round(sa)}%`);
+      yaz(O.ca, `${fmt(ca, 1)} mL/100 mL`); yaz(O.do2, `${d} mL/min`); yaz(O.oran, `${oran}%`);
       yazH(O.oer, fmt(oer, 2) + (oerR > OERMAX ? '<small>extraction limit (model)</small>' : ''));
       O.oer.classList.toggle('f17-uyar', oerR > 0.3 && oerR <= OERMAX); O.oer.classList.toggle('f17-krit', oerR > OERMAX);
       yaz(O.denk, `${DO} = ${fmt(co, 1)} × ${fmt(ca, 1)} × 10 = ${d} mL/min`);
@@ -360,13 +360,13 @@
       } else {
         yaz(O.do2, `${d} mL/min`);
         yazH(O.vo2, `${Math.round(vv)} mL/min` + (lim ? `<small>required ${v}</small>` : ''));
-        yaz(O.don, `${Math.round(d - vv)} mL/min`); yaz(O.oer, fmt(g, 2)); yazH(O.sv, `%${svO2(g)}`);
+        yaz(O.don, `${Math.round(d - vv)} mL/min`); yaz(O.oer, fmt(g, 2)); yazH(O.sv, `${svO2(g)}%`);
       }
       const gr = Math.round(g * 100) / 100;
       O.oer.classList.toggle('f17-uyar', !organ && gr > 0.3 && !lim); O.oer.classList.toggle('f17-krit', lim || mod === 'kalp');
       if (s) cap(s.c);
       else {
-        let c = `${DO} ${d} mL/min, ${VO} ${Math.round(vv)} mL/min: OER ${fmt(g, 2)}, SvO₂ ≈ %${svO2(g)}. `;
+        let c = `${DO} ${d} mL/min, ${VO} ${Math.round(vv)} mL/min: OER ${fmt(g, 2)}, SvO₂ ≈ ${svO2(g)}%. `;
         if (lim) c += 'Model limit (OER 0.7) exceeded: consumption is now supply-dependent; see the next graph. [[K1 s. 75]]';
         else if (gr < 0.2) c += 'OER is below the normal range (0.2–0.3): delivery is plentiful relative to consumption. [[K1 s. 75]]';
         else if (gr <= 0.3) c += 'Within the normal range (0.2–0.3). [[K1 s. 75]]';
@@ -546,7 +546,7 @@
       const dep = d < c - 1e-9;
       yaz(O.vd, `${Math.round(d)} mL/min`); yaz(O.vg, `${Gk} mL/min`); yaz(O.vk, fmt(kk, 2));
       yaz(O.do2, `${Math.round(d)} mL/min`); yaz(O.vo2, `${Math.round(vv)} mL/min`);
-      yaz(O.oer, d > 0 ? fmt(oer, 2) : '—'); yaz(O.sv, d > 0 ? `%${svO2(oer)}` : '—');
+      yaz(O.oer, d > 0 ? fmt(oer, 2) : '—'); yaz(O.sv, d > 0 ? `${svO2(oer)}%` : '—');
       yaz(O.met, dep ? 'anaerobic contribution' : 'aerobic');
       O.met.classList.toggle('f17-krit', dep); O.met.classList.toggle('f17-iyi', !dep);
       krKutu.hidden = mod !== 'k';

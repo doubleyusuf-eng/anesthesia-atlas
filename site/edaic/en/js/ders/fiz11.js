@@ -391,7 +391,7 @@
     };
     const guncelle = () => {
       const ve = vt * rr, va = (vt - 150) * rr, vd = 150 * rr, x = Math.round(150 / vt * 100), p = K * co2 / (va / 1000);
-      o('vt').textContent = vt + ' mL'; o('rr').textContent = rr + '/dk';
+      o('vt').textContent = vt + ' mL'; o('rr').textContent = rr + '/min';
       bar('s-an').style.width = 150 / 700 * 100 + '%'; bar('s-va').style.width = (vt - 150) / 700 * 100 + '%';
       bar('d-an').style.width = vd / 25000 * 100 + '%'; bar('d-va').style.width = va / 25000 * 100 + '%';
       o('s-an').innerHTML = `dead space 150 mL (${x}%)`; o('s-va').innerHTML = `V<sub>A</sub> ${vt - 150} mL`;
@@ -590,9 +590,9 @@
         el.querySelector(`[data-b="${id}-an"]`).style.width = h.an / h.vt * 100 + '%';
         el.querySelector(`[data-b="${id}-mk"]`).style.width = Math.min(M, t0) / h.vt * 100 + '%';
         el.querySelector(`[data-b="${id}-tz"]`).style.width = tz / h.vt * 100 + '%';
-        o(id + '-tz').innerHTML = M ? `${tz} mL <small>(−%${az})</small>` : `${tz} mL`;
+        o(id + '-tz').innerHTML = M ? `${tz} mL <small>(−${az}%)</small>` : `${tz} mL`;
         o(id + '-py').textContent = py + '\x25';
-        o(id + '-gv').innerHTML = M ? `${h.vt + M} mL <small>(+%${art})</small>` : `${h.vt} mL`;
+        o(id + '-gv').innerHTML = M ? `${h.vt + M} mL <small>(+${art}%)</small>` : `${h.vt} mL`;
         const u = o(id + '-uy'); u.hidden = tz > 0; u.textContent = 'No fresh gas reaches the alveoli.';
         sonuc[id] = { py, az };
       });

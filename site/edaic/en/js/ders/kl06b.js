@@ -196,7 +196,7 @@
   function ppoMetin(p) {
     const r = ppoHesap(p);
     let s = r.pn ? `${OPAD[p.op]}: by Q scan, ppo = preop × (1 − ${String(p.q / 100)}). ` : `${OPAD[p.op]} lobectomy: by segment count, ppo = preop × (1 − ${r.y}/19). `;
-    s += `<b>ppoFEV₁ %${r.ppoFev}, ppoDLCO %${r.ppoDlco}.</b> `;
+    s += `<b>ppoFEV₁ ${r.ppoFev}%, ppoDLCO ${r.ppoDlco}%.</b> `;
     if (r.yolu === 'd1') return s + 'Both above 60%: low risk; expected mortality < 1%, and major anatomical resection can be performed safely. [[K7 s. 1038–1040]]';
     if (r.yolu === 'sct') return s + 'Because the value is in the 30–60% range, an exercise test is performed; SCT > 22 m (or SWT > 400 m) means low risk. [[K7 s. 1038–1040]]';
     s += r.yolu === 'cpet30' ? 'At least one below 30%: CPET is required. ' : 'In the 30–60% range and performance on the simple exercise test is poor: CPET is required. ';
@@ -207,7 +207,7 @@
   }
   function gosterge(S, x, y, w, ad, val) {
     const col = val > 60 ? 'ok' : val >= 30 ? 'warn' : 'crit', X = (v) => x + (Math.max(0, Math.min(100, v)) / 100) * w;
-    let s = S.t(x, y, `${ad} %${val}`, { c: 'b k', renk: col });
+    let s = S.t(x, y, `${ad} ${val}%`, { c: 'b k', renk: col });
     s += S.kutu(x, y + 7, w, 12, { r: 6, dolgu: 'chip', renk: 'line' }) + S.kutu(x, y + 7, X(val) - x, 12, { r: 6, dolgu: col + '-soft', renk: col });
     return s;
   }

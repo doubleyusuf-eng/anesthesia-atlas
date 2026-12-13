@@ -380,7 +380,7 @@
         ser.forEach(([ad, d, r, ly]) => {
           if (d[0] != null) s += S.cizgi([[X[0], Y(d[0])], [X[1], Y(d[1])]], { renk: r, w: 4 });
           d.forEach((q, i) => { if (q == null) return; s += S.daire(X[i], Y(q), 6.5, { dolgu: r, renk: 'paper', w: 2 }); if (i < 2) s += S.t(X[i], Y(q) - 12, q + '\x25', { a: 'middle', c: 'b', renk: r }); });
-          s += S.cizgi([[X[2] + 8, Y(d[2])], [X[2] + 14, Y(ly)]], { renk: r, w: 1.2 }) + S.t(X[2] + 17, Y(ly) + 5, dr ? `%${d[2]} ${ad}` : `%${d[2]} ${ad}`, { c: 'b k', renk: r === 'muted' ? 'ink' : r });
+          s += S.cizgi([[X[2] + 8, Y(d[2])], [X[2] + 14, Y(ly)]], { renk: r, w: 1.2 }) + S.t(X[2] + 17, Y(ly) + 5, dr ? `${d[2]}% ${ad}` : `${d[2]}% ${ad}`, { c: 'b k', renk: r === 'muted' ? 'ink' : r });
         });
         if (dr) s = s.replace(/Brakiyal pleksus/, 'Br. plexus').replace(/Lumbosakral kök/, 'L/S root').replace(/Siyatik\/peroneal/, 'Sciatic, per.');
       } else if (p.d === 'b') {
@@ -620,7 +620,7 @@
       q += dik(-6, 258, 240, 92, 8, VAR('paper'), VAR('line'), 1.4) + S.cizgi(iz(1), { renk: 'muted', w: 1.8, kesik: true }) + S.cizgi(iz(g), { renk: p.r ? 'ok' : 'crit', w: 2.8 }) + S.t(228, 278, p.r ? 'recovered' : 'amplitude fell', { a: 'end', c: 'b k', renk: p.r ? 'ok' : 'crit' }) + S.t(0, 368, 'dashed: baseline trace (schematic)', { c: 'k m' });
       return s + yan(S, 376 - 56, S.dar ? grp('translate(36 50)', q) : q, 400);
     },
-    metin: (p) => { const P = POZ[p.d]; return `<b>${P[0]}.</b> Upper limb SSEP change ${P[1] ? `%${tr(P[1])}.` : 'Within the range 1.8–3.2% (the source gives a single range for the three positions).'} ${p.r ? 'Changing the position of the arm reversed 92% of the changes.' : 'If the trace deteriorates, reposition the arm.'} ${K8(1139)}`; }
+    metin: (p) => { const P = POZ[p.d]; return `<b>${P[0]}.</b> Upper limb SSEP change ${P[1] ? `${tr(P[1])}%.` : 'Within the range 1.8–3.2% (the source gives a single range for the three positions).'} ${p.r ? 'Changing the position of the arm reversed 92% of the changes.' : 'If the trace deteriorates, reposition the arm.'} ${K8(1139)}`; }
   });
 
   /* ---------- 13) peroneal sinir (resim) ---------- */

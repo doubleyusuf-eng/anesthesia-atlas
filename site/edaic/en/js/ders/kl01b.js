@@ -299,7 +299,7 @@
         g += S.ok([ [xa, by], [xb, by] ], {renk: 'accent', cift: true, w: 2}) + S.t((xa + xb) / 2, by - 8, '≤ 5 min', {a: 'middle', c: 'k b', renk: 'accent'});
       }
       s += G(i === 0 || odak.includes('g') ? 1 : 0.35, g);
-      if (!dar) s += S.t(x0 - 6, gy0 + 14, ['mmHg', '/dk'], {a: 'end', c: 'k m', lh: 15});
+      if (!dar) s += S.t(x0 - 6, gy0 + 14, ['mmHg', '/min'], {a: 'end', c: 'k m', lh: 15});
       // zaman ekseni ve imleç
       for (let m = 0; m <= 90; m += dar ? 30 : 15) s += S.t(X(m), gy1 + 18, String(m), {a: 'middle', c: 'k m'});
       s += S.t(x1, gy1 + 36, 'minute', {a: 'end', c: 'k m'});

@@ -514,8 +514,8 @@
         const yuz = (arr, k) => Math.round((arr.filter((c) => c.st[0] === k).length / arr.length) * 100);
         cins = `<p class="small"><b>Daughters:</b> ${yuz(kz, 'affected')}% affected, ${yuz(kz, 'carrier')}% carriers, ${yuz(kz, 'healthy')}% healthy<br><b>Sons:</b> ${yuz(og, 'affected')}% affected, ${yuz(og, 'healthy')}% healthy</p>`;
       }
-      oran.innerHTML = `<span class="small muted">Probability for each child</span><div class="f03-cubuk">${seg.map(([k, c]) => `<i class="${c}" style="flex:${say[k]}">%${say[k] * 25}</i>`).join('')}</div>
-        <div class="f03-cubuk-l">${seg.map(([k, c]) => `<span><i class="${c}"></i>${k} %${say[k] * 25}</span>`).join('')}</div>${cins}`;
+      oran.innerHTML = `<span class="small muted">Probability for each child</span><div class="f03-cubuk">${seg.map(([k, c]) => `<i class="${c}" style="flex:${say[k]}">${say[k] * 25}%</i>`).join('')}</div>
+        <div class="f03-cubuk-l">${seg.map(([k, c]) => `<span><i class="${c}"></i>${k} ${say[k] * 25}%</span>`).join('')}</div>${cins}`;
       // açıklama
       const k = `${anne}|${baba}`;
       let c;

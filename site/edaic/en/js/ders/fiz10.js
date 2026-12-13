@@ -233,7 +233,7 @@
       const tr = 0.75 / akim, G = GZ[gaz];
       o('d').textContent = G.denge === null ? 'not reached' : `${fmt(G.denge, G.denge < 0.1 ? 3 : 2)} s${gaz === 'vol' ? ' (schematic)' : ''}`;
       const fs = G.f(tr);
-      o('s').textContent = `%${Math.round(fs * 100)}` + (fs > 0.99 ? ' · equal to the alveolar partial pressure' : ' · large difference persists');
+      o('s').textContent = `${Math.round(fs * 100)}%` + (fs > 0.99 ? ' · equal to the alveolar partial pressure' : ' · large difference persists');
       o('l').textContent = G.denge === null ? 'diffusion' : 'perfusion';
       o('x').textContent = '×' + fmt(oran(gaz), 1);
       sonc.setAttribute('x1', X(tr)); sonc.setAttribute('x2', X(tr));
@@ -338,7 +338,7 @@
       cik.setAttribute('x', X(tr)); cik.setAttribute('width', X1 - X(tr));
       const pe = degerAt(P, tr), te = dengeZ(P, PA), ok = te !== null && te <= tr + 1e-9, fark = PA - pe;
       o('pa').textContent = `${fmt(PA)} kPa`;
-      o('pe').textContent = `${fmt(pe)} kPa · SO₂ %${Math.round(sat(pe) * 100)}`;
+      o('pe').textContent = `${fmt(pe)} kPa · SO₂ ${Math.round(sat(pe) * 100)}%`;
       o('d').textContent = ok ? `${fmt(te, 2)} s'de` : te === null ? 'not reached' : `at ${fmt(te, 2)} s (late)`;
       o('g').textContent = ok ? '×' + fmt(tr / te, 1) : 'none';
       const tag = o('tag');

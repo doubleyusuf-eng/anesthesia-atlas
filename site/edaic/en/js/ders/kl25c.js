@@ -602,7 +602,7 @@
     const seg = [ [5, 42], [5, 39], [4, 40.5], [4, 37.5], [3, 39], [3, 36], [2, 37.5], [2, 34.6], [0, 37] ];
     const ilerle = fr(t, 8) * 5.4;
     let s = S.cizgi([ [x0, yT - 8], [x0, yB], [X(0), yB] ], { renk: 'muted', w: 1.4 });
-    [34, 40].forEach((h) => { s += dar ? S.t(x0 + 4, Y(h) - 5, `%${h}`, { c: 'k m' }) : S.t(x0 - 6, Y(h) + 5, `%${h}`, { a: 'end', c: 'k m' }); });
+    [34, 40].forEach((h) => { s += dar ? S.t(x0 + 4, Y(h) - 5, `${h}%`, { c: 'k m' }) : S.t(x0 - 6, Y(h) + 5, `${h}%`, { a: 'end', c: 'k m' }); });
     s += S.cizgi([ [x0, Y(34)], [X(0), Y(34)] ], { renk: 'crit', kesik: true, w: 1.6 }) + S.t(X(0), Y(34) + 18, dar ? 'Hct ≥34%' : 'Hct ≥34% (or Hb ≥11 g/dL)', { a: 'end', c: 'b k', renk: 'crit' });
     const pts = seg.map(([w, h]) => [X(w), Y(h)]).filter((p) => p[0] <= x0 + ilerle * wk + 0.1);
     s += S.cizgi(pts, { renk: 'basic', w: 3 });
@@ -851,7 +851,7 @@
         s += `<rect x="${f(H(18))}" y="${y2}" width="${f(H(30) - H(18))}" height="22" style="fill:${S.renk('warn-soft')}"/><rect x="${f(H(35))}" y="${y2}" width="${f(H(40) - H(35))}" height="22" style="fill:${S.renk('ok-soft')};stroke:${S.renk('ok')}"/>`;
         s += S.daire(H(hct), y2 + 11, 8, { dolgu: 'accent', renk: 'paper', w: 2 });
         s += S.t(H(24), y2 + 44, 'HbSS 18–30%', { a: 'middle', c: 'k', renk: 'warn' }) + S.t(H(37.5), y2 + 44, '35–40%', { a: 'middle', c: 'b k', renk: 'ok' });
-        [0, 25, 50].forEach((v) => { s += S.t(H(v), y2 - 6, `%${v}`, { a: 'middle', c: 'k m' }); });
+        [0, 25, 50].forEach((v) => { s += S.t(H(v), y2 - 6, `${v}%`, { a: 'middle', c: 'k m' }); });
         /* perioperatif şerit */
         const y3 = dar ? 248 : 222, w3 = (x1 - x0) / 3;
         ['Preop', 'Intraop', 'Postop'].forEach((ad, q) => {

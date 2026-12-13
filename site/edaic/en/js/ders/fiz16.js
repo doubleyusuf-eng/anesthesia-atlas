@@ -447,9 +447,9 @@
         mk('circle', { cx: x.toFixed(1), cy: 0, r: 3.6, class: 'f16-zh-insd', style: `fill:${c}` }, insN);
       });
       // okuma paneli
-      o('z1').textContent = `${fmt(m.L1)} cm (%${m.z1})`;
+      o('z1').textContent = `${fmt(m.L1)} cm (${m.z1}%)`;
       o('z2').textContent = `${fmt(m.L2)} cm (${m.z2}%) · intermittent ${fmt(m.Li)} cm`;
-      o('z3').textContent = `${fmt(m.L3)} cm (%${m.z3})`;
+      o('z3').textContent = `${fmt(m.L3)} cm (${m.z3}%)`;
       const son = zi.z === 1 ? 'Zone 1: capillary closed, no flow.' : zi.z === 3 ? 'Zone 3: flow is determined by Pa − Pv and is continuous.'
         : zi.kes ? 'Zone 2, intermittent: flow is determined by Pa − PA and blood passes only in systole.' : 'Zone 2: flow is determined by Pa − PA; flow is continuous but the venous end is compressed.';
       o('ins').innerHTML = `<b>${yuk(hp)} cm:</b> Pa ${tam(zi.sys)}/${tam(zi.dia)} · Pv ${tam(zi.pv)} · PA ${tam(m.PA)} cmH₂O → <span class="f16-zt z${zi.z}">${son}</span>`;

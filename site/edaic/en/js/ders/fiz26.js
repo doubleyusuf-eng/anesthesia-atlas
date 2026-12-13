@@ -406,7 +406,7 @@
         // ok ve V̇A kutusu
         const cy = y + P.bh / 2;
         g += Ln(son + 6, cy, P.vbx - 6, cy, 'f26-tp-ok', ' marker-end="url(#f26-tup-ok)"');
-        g += T((son + P.vbx) / 2, cy - 7, 'f26-tp-rr', `× ${H.rr}/dk`, 'middle');
+        g += T((son + P.vbx) / 2, cy - 7, 'f26-tp-rr', `× ${H.rr}/min`, 'middle');
         g += `<rect class="f26-tp-vak" x="${P.vbx}" y="${y - 3}" width="${P.vbw}" height="${P.bh + 6}" rx="8"/>`;
         g += T(P.vbx + P.vbw / 2, cy + 3, 'f26-tp-van', n0(vaV), 'middle') + T(P.vbx + P.vbw / 2, cy + 17, 'f26-tp-vab', 'mL/min', 'middle');
         return g;
@@ -728,9 +728,9 @@
       const pN = V > 0 ? 100 - pD : 0;
       const ustH = yb - (cy - r);
       gor(E.gtd, !cokuk && ustH >= 20 && pD > 0);
-      at(E.gtd, { x: cx, y: (cy - r + yb) / 2 + 5 }); E.gtd.textContent = `${g.dAd} %${pD}`;
+      at(E.gtd, { x: cx, y: (cy - r + yb) / 2 + 5 }); E.gtd.textContent = `${g.dAd} ${pD}%`;
       gor(E.gtn, !cokuk && hN >= 20 && g.n > 0);
-      at(E.gtn, { x: cx, y: (yb + cy + r) / 2 + 5 }); E.gtn.textContent = `N₂ %${pN}`;
+      at(E.gtn, { x: cx, y: (yb + cy + r) / 2 + 5 }); E.gtn.textContent = `N₂ ${pN}%`;
       // moleküller (alveol içinde)
       let m = '';
       if (!cokuk) NOKTA.forEach(([px, py]) => { const x = cx + px * r, y = cy + py * r; m += `<circle cx="${r1(x)}" cy="${r1(y)}" r="2.6" class="${y > yb ? 'f26-at-mn' : 'f26-at-md'}"/>`; });

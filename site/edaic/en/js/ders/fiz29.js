@@ -123,7 +123,7 @@
       let s = '';
       if (!dar) {
         s += kutu(30, 14, 200, 82, 'var(--c-basic)', 'Stroke volume (SV)', `${S.sv} mL`, 24) + T(265, 64, '×', 'f29-big', 'middle')
-          + kutu(300, 14, 200, 82, 'var(--accent)', 'Heart rate (HR)', `${S.hr} /dk`, 24) + T(535, 64, '=', 'f29-big', 'middle')
+          + kutu(300, 14, 200, 82, 'var(--accent)', 'Heart rate (HR)', `${S.hr} /min`, 24) + T(535, 64, '=', 'f29-big', 'middle')
           + kutu(570, 14, 170, 82, 'var(--ok)', 'Cardiac output (CO)', `${fmt(co, 2)} L/min`, 24);
         // ağaç
         s += Ln(130, 96, 130, 126, `stroke:var(--c-basic);stroke-width:2`) + Ln(90, 126, 394, 126, `stroke:var(--c-basic);stroke-width:2`);
@@ -140,7 +140,7 @@
         fig.innerHTML = svgAc(760, 290, s, 'SV times HR equals CO; the three determinants of SV');
       } else {
         s += kutu(2, 8, 106, 74, 'var(--c-basic)', 'SV', `${S.sv} mL`, 18) + T(118, 54, '×', 'f29-tb', 'middle')
-          + kutu(128, 8, 104, 74, 'var(--accent)', 'HR', `${S.hr} /dk`, 18) + T(242, 54, '=', 'f29-tb', 'middle')
+          + kutu(128, 8, 104, 74, 'var(--accent)', 'HR', `${S.hr} /min`, 18) + T(242, 54, '=', 'f29-tb', 'middle')
           + kutu(252, 8, 106, 74, 'var(--ok)', 'CO', `${fmt(co, 2)}`, 19) + T(305, 77, 'L/min', 'f29-ax', 'middle');
         s += Ln(55, 82, 55, 100, 'stroke:var(--c-basic);stroke-width:2') + Ln(60, 100, 300, 100, 'stroke:var(--c-basic);stroke-width:2') + Ln(55, 100, 60, 100, 'stroke:var(--c-basic);stroke-width:2');
         [60, 180, 300].forEach((x) => { s += Ln(x, 100, x, 112, 'stroke:var(--c-basic);stroke-width:2'); });
@@ -154,7 +154,7 @@
         fig.innerHTML = svgAc(360, 318, s, 'SV times HR equals CO; the three determinants of SV');
       }
       el.querySelector('[data-o="sv"]').textContent = `${S.sv} mL`;
-      el.querySelector('[data-o="hr"]').textContent = `${S.hr} /dk`;
+      el.querySelector('[data-o="hr"]').textContent = `${S.hr} /min`;
       if (S.sec < 0) pan.innerHTML = 'Select a determinant to see its definition and clinical surrogate measure here.';
       else { const t = TL[S.sec]; pan.innerHTML = `<b>${t.ad}</b> · ${t.alt}. <span class="f29-s">${t.vt}:</span> ${t.vek.map((v) => `<span class="f29-chip">${v}</span>`).join('')}`; }
     };
@@ -247,7 +247,7 @@
       s += T(hx, hy + 46 * k + 4, d === 2 ? 'no autonomic influence' : d >= 3 ? 'vagal withdrawal + β1' : 'tonic vagal activity', 'f29-s', 'middle');
       fig.innerHTML = svgAc(L.W, L.H, s, 'Cycle bar, CO–heart rate curve and autonomic limbs');
       imlec = fig.querySelector('.f29-iml'); sinirler = [...fig.querySelectorAll('.f29-sinir[data-on="1"]')];
-      el.querySelector('[data-o="hr"]').textContent = `${S.hr} /dk`;
+      el.querySelector('[data-o="hr"]').textContent = `${S.hr} /min`;
       oku.textContent = `HR ${S.hr}/min · cycle ${fmt(m.T0, 2)} s · systole ${fmt(m.ts, 2)} s · diastole ${fmt(m.td, 2)} s · SV ${n0(m.sv)} mL · CO ${fmt(m.co, 1)} L/min`;
       basSec(el, 'hz', S.hr);
     };
@@ -688,7 +688,7 @@
         + Rc(L.gx0, y + 8, L.gx1 - L.gx0, 14, `fill:var(--chip);stroke:${LINE}`, ' rx="4"') + Rc(L.gx0, y + 8, (L.gx1 - L.gx0) * clamp(f, 0, 1), 14, `fill:${renk}`, ' rx="4"');
       const y0 = L.gy, d = dar ? 50 : 56;
       s += G(y0, 'SV / CO', 1, 'var(--ok)', m.ciddi ? 'fixed output' : 'preserved', m.ciddi ? 'var(--crit)' : 'var(--ok)');
-      s += G(y0 + d, 'Atrial contribution (LVEDV)', m.atr / 50, 'var(--accent)', `%${n0(m.atr)}`);
+      s += G(y0 + d, 'Atrial contribution (LVEDV)', m.atr / 50, 'var(--accent)', `${n0(m.atr)}%`);
       const x40 = L.gx0 + (L.gx1 - L.gx0) * 0.8;
       s += Ln(x40, y0 + d + 4, x40, y0 + d + 26, `stroke:${INK};stroke-width:1.5;stroke-dasharray:3 3`) + T(x40, y0 + d + 40, 'up to 40%', 'f29-ax', 'middle');
       s += G(y0 + 2 * d + 8, 'Myocardial O₂ requirement', m.ihtiyac, 'var(--warn)', '');
@@ -1121,7 +1121,7 @@
       const { gx0, gx1, gy } = L, X = (v) => gx0 + ((gx1 - gx0) * clamp(v, 0, 30)) / 30;
       let s = T(gx0, gy - 10, 'SVV (stroke volume variation)', 'f29-t');
       s += Rc(X(0), gy, X(10) - X(0), 18, 'fill:var(--muted);opacity:.25') + Rc(X(10), gy, X(15) - X(10), 18, 'fill:var(--chip)') + Rc(X(15), gy, X(30) - X(15), 18, 'fill:var(--ok-soft);stroke:var(--ok)');
-      [0, 10, 15, 30].forEach((v) => { s += T(X(v), gy + 32, `%${v}`, 'f29-ax', 'middle'); });
+      [0, 10, 15, 30].forEach((v) => { s += T(X(v), gy + 32, `${v}%`, 'f29-ax', 'middle'); });
       s += T(X(5), gy + 50, 'response unlikely', 'f29-s', 'middle') + T(X(12.5), gy + 50, 'intermediate', 'f29-s', 'middle') + T(X(22.5), gy + 50, 'CO ↑ likely with fluid', 'f29-s', 'middle', ' style="fill:var(--ok)"');
       s += `<path d="M${r1(X(m.svv))},${gy + 20} l-7,-12 l14,0Z" style="fill:${INK}"/>` + Ln(X(m.svv), gy - 4, X(m.svv), gy + 20, `stroke:${INK};stroke-width:2.5`);
       return s;

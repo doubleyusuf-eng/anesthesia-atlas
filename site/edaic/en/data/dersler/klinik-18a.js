@@ -96,7 +96,7 @@ ${kl18aSekil('risk','Which outcome, which denominator? Five measures on one scal
 <div class="kl18a-kartlar"><article class="card"><h3>Pregnancy-related deaths in the USA</h3>
 <p>The rates below show the share of pregnancy-related deaths in the USA in 2017 by cause. [[K7 s. 1600]]</p>
 <ul class="kl18a-nedenler">
-${[ ['Cardiovascular disease','14'],['Infection or sepsis','13'],['Cardiomyopathy','12'],['Haemorrhage','11'],['Embolism','10'],['Stroke','8'],['Hypertensive disorders of pregnancy','7'],['Amniotic fluid embolism','6'],['Homicide','3'],['Unintentional injury','3'],['Autoimmune disease','2'] ].map(([ad,pay])=>`<li><span>${ad}</span><span>%${pay} [[K7 s. 1600]]</span></li>`).join('')}</ul>
+${[ ['Cardiovascular disease','14'],['Infection or sepsis','13'],['Cardiomyopathy','12'],['Haemorrhage','11'],['Embolism','10'],['Stroke','8'],['Hypertensive disorders of pregnancy','7'],['Amniotic fluid embolism','6'],['Homicide','3'],['Unintentional injury','3'],['Autoimmune disease','2'] ].map(([ad,pay])=>`<li><span>${ad}</span><span>${pay}% [[K7 s. 1600]]</span></li>`).join('')}</ul>
 <p>The remainder is made up of miscellaneous causes; only 0.4% of deaths are related to anaesthesia. [[K7 s. 1603]]</p></article>
 <article class="card"><h3>Which patient characteristics change the risk?</h3>
 <p>In the USA, the risk of death is higher in women over 40, in Black women and in those who receive no antenatal care. [[K7 s. 1603]] Among pregnancy-related deaths, the share due to pre-eclampsia/eclampsia is 12% and 5% in Black and White women respectively, and the share due to mental health conditions is 1% and 11%. [[K7 s. 1603]]</p>

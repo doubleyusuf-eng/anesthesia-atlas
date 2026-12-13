@@ -305,7 +305,7 @@
       y.roz.className = 'f13-rozet ' + rc; y.roz.textContent = rt;
       y.W.textContent = `${W} kg`; y.F0.textContent = `${fmt(F0, 1)} L`;
       y.saat.textContent = `hour ${m.h}`; y.fvc.textContent = `${fmt(m.x, 2)} L`; y.mk.textContent = `${mkYaz(m.mk)} mL/kg`;
-      y.d.textContent = m.i === 0 ? '—' : `−%${m.d}`;
+      y.d.textContent = m.i === 0 ? '—' : `−${m.d}%`;
       ileri.textContent = sayi >= SEYIR.length ? '↺ Restart' : 'Next measurement (+6 h)';
       cap(capMetin(m));
     };
@@ -431,7 +431,7 @@
         n.fazT.setAttribute('class', 'f13-lb2 f13-hl ' + (bag ? 'f13-w' : 'f13-k'));
       }
       y.pefr.textContent = `${fmt(fp, 1)} L/s`; y.vc.textContent = `${fmt(d.vc, 1)} L`;
-      y.efor.textContent = dort ? '40–100%' : `%${ef}`; y.ef.textContent = dort ? '—' : `%${ef}`;
+      y.efor.textContent = dort ? '40–100%' : `${ef}%`; y.ef.textContent = dort ? '—' : `${ef}%`;
       y.dortLej.hidden = !dort;
       rng.disabled = dort;
       el.querySelector('[data-dort]').setAttribute('aria-pressed', String(dort));

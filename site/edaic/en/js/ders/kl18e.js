@@ -354,7 +354,7 @@
         + S.t(bx2 + 24, by2 + 5, e, { a: 'middle', c: 'k b', renk: on ? 'paper' : 'ink' });
     });
     if (S.dar) s += S.t(qx, qy + 118, ['90 compressions', '+ 30 breaths/min'], { c: 'k', lh: 17 });
-    else s += S.t(x + w - 4, y + 16, '90 + 30 /dk', { a: 'end', c: 'k b' });
+    else s += S.t(x + w - 4, y + 16, '90 + 30 /min', { a: 'end', c: 'k b' });
     return s;
   }
   function miniEpi(S, x, y, w) {

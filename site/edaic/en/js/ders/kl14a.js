@@ -210,7 +210,7 @@
       {id:'kg', ad:'Weight', min:40, max:120, adim:5, deger:70, birim:'kg'}],
     egriler:[
       {f:(x, p) => { const y = p.g0 - 100 * x; return y >= 0 ? y : NaN; }, ad:'−100 mg/dL/h', adYer:.3, renk:'muted', kesik:true, w:2},
-      {f:(x, p) => p.g0 * Math.pow(.9, x), ad:'−10%/sa', adYer:.45, renk:'clin', w:3, goster:p => p.yanit === 'n'},
+      {f:(x, p) => p.g0 * Math.pow(.9, x), ad:'−10%/h', adYer:.45, renk:'clin', w:3, goster:p => p.yanit === 'n'},
       {f:(x, p) => p.g0 * Math.pow(.9, x), renk:'muted', kesik:true, w:2, goster:p => p.yanit === 'd'},
       {f:(x, p) => p.g0 * Math.pow(.985, x), ad:'Not falling', adYer:.8, renk:'crit', w:3, goster:p => p.yanit === 'd'}
     ],
