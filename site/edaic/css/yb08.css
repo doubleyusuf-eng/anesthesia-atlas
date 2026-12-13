@@ -1,0 +1,22 @@
+/* yb08 · Organ donörü yönetimi: bu derse özgü stiller (yb08- önekli) */
+[data-viz^="yb08_"]:not(.sk-cz) .sk-svg { max-width: 780px; margin-inline: auto; overflow: hidden; }
+[data-viz^="yb08_"]:not(.sk-cz) .sk-svg path { stroke-linejoin: round; stroke-linecap: round; }
+[data-viz^="yb08_"]:not(.sk-cz) .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="yb08_"] .yb08-y .sk-t { stroke: none; fill: white; }
+[data-viz^="yb08_"] .yb08-buyuk .sk-t { font-size: 26px; fill: var(--yb08-r, white); }
+[data-viz^="yb08_"] .yb08-hdf .sk-t { fill: color-mix(in srgb, var(--ok) 45%, white); }
+[data-viz^="yb08_"] .yb08-renk .sk-t { fill: var(--yb08-r); }
+[data-viz^="yb08_"] .yb08-iyon .sk-t { font-size: 11.5px; fill: var(--paper); }
+[data-viz^="yb08_"] .yb08-seg .sk-t { font-size: 21px; }
+[data-viz^="yb08_"] .yb08-puan .sk-t { font-size: 44px; }
+.yb08-gor { margin-bottom: 12px; }
+.yb08-ic > .sk { display: grid; gap: 12px; }
+.yb08-wi { display: grid; gap: 14px; }
+.yb08-wi-k { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 18px; }
+.yb08-wi-s { display: grid; gap: 5px; align-content: start; }
+.yb08-wi-s > span { font: 600 14px/1.25 var(--f-display); color: var(--muted); }
+.yb08-wi-s.kapali { opacity: .45; }
+@media (max-width: 560px) { .yb08-wi-k { grid-template-columns: 1fr; } [data-viz^="yb08_"] .yb08-iyon .sk-t { font-size: 13px; } }
+@media (max-width: 560px) {
+  :is([data-viz="yb08_alim"], [data-viz="yb08_bobrek"]) .sk-cz-p text { font-size: 36px !important; }
+}
