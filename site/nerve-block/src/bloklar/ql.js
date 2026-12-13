@@ -75,7 +75,9 @@ function kur(anat, isaretler) {
   let en = null;
   for (let th = 0; th <= 40; th += 5) {
     const r = THREE.MathUtils.degToRad(th);
-    const Pd = duzlemeAl(a.probYerlestir(T, new THREE.Vector3(-Math.cos(r), 0, -Math.sin(r)), new THREE.Vector3(0, 0, -1), { bas: 0.2, enCokDer: 12, alan: 0.012 }), T);
+    const yerlestir = (h) => duzlemeAl(a.probYerlestir(h, new THREE.Vector3(-Math.cos(r), 0, -Math.sin(r)), new THREE.Vector3(0, 0, -1), { bas: 0.2, enCokDer: 12, alan: 0.012 }), T);
+    const P0 = yerlestir(T);
+    const Pd = yerlestir(T.clone().addScaledVector(P0.u, T.clone().sub(P0.S).dot(P0.u))); // hedef görüntünün ortasına yakın olsun
     for (let ia = 45; ia <= 75; ia += 5) {
       const igd = a.igneYolu(Pd, T, { aci: ia, enCok: 0.03 });
       const y = { kl: yoldan(igd.E, YV.kl), es: yoldan(igd.E, YV.es, 0.9), ps: yoldan(igd.E, YV.ps, 0.85), kemik: yoldan(igd.E, YV.kemik, 0.9) };
@@ -109,11 +111,15 @@ function kur(anat, isaretler) {
   const kaburgaDeri = deriyeDogru(kaburgaUcu);
   const bobrek = a.merkez('Kidneyr', (v) => v.y < a.merkez('Kidneyr').y);
 
+  // Yayılım KL'nin ön yüzüne paralel: plan normali, KL ile psoasın en yakın noktaları arasındaki doğrultu
+  const nrm = cift ? cift[1].clone().sub(cift[0]) : b.clone();
+  nrm.addScaledVector(mz, -nrm.dot(mz)).normalize();
+  const eksenler = [mz.clone().cross(nrm).normalize(), nrm, mz];
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.1,
     kesitGenislik: 0.06,
-    la: { merkez: T.clone(), boyut: new THREE.Vector3(0.012, 0.005, 0.03) },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.028, 0.0055, 0.03), kas: 4, eksenler },
     isaretler: [[krestDeri, 0xffe14d], [kaburgaDeri, 0xffe14d], [S, 0x35e07a]],
   });
 

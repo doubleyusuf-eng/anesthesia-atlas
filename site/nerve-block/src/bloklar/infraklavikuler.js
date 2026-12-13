@@ -97,7 +97,7 @@ function kur(anat, isaretler) {
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.065,
-    la: { merkez: T.clone().lerp(Ak, 0.35), boyut: new THREE.Vector3(0.012, 0.009, 0.011) },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.014, 0.0105, 0.014), kas: 5 },
     isaretler: [[korDeri, 0xffe14d], [klavDeri, 0xffe14d], [S, 0x35e07a]],
   });
 

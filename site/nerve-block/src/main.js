@@ -263,7 +263,11 @@ renderer.setAnimationLoop((t, frame) => {
       const faz = ((t / 1000) % 5) / 3.5;
       const s = Math.max(0.06, Math.min(1, faz));
       const k = s * s * (3 - 2 * s);
-      o.la.scale.copy(o.la.userData.tam).multiplyScalar(window.__laSabit ? 1 : Math.max(0.06, k));
+      // Sıvı cephesi büyür: her cep kendi büyüme karelerini gösterir (küre gibi ölçeklenmez)
+      for (const [ad, m] of Object.entries(o)) {
+        const kr = ad.startsWith('la') && m.userData.kareler;
+        if (kr) m.geometry = kr[window.__laSabit ? kr.length - 1 : Math.min(kr.length - 1, Math.floor(k * kr.length))];
+      }
     }
   }
   // İğne adımında iğne deriden hedefe ilerler (3 s), bekler (2,5 s), yeniden başlar

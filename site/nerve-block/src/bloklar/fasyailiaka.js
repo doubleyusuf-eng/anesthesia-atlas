@@ -87,10 +87,15 @@ function kur(anat, isaretler) {
   })();
 
   // ---- Nesneler; prob işareti kraniyale (sagital kesit geleneği): işaret −u ucunda ----
+  // Yayılım fasyanın eğimini izler: kesitte fasya boyunca, fasyaya dik ve kesite dik eksenler
+  const uTk = T.clone().sub(S).dot(u);
+  const egim = [-0.008, 0.008].map((s) => a.isinDerinlik(P, FAS, uTk + s)[0]);
+  const eF = u.clone().multiplyScalar(0.016).addScaledVector(b, egim.includes(undefined) ? 0 : egim[1] - egim[0]).normalize();
+  const eksenler = [eF, P.mz.clone().cross(eF).normalize(), P.mz];
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.07,
-    la: { merkez: T.clone().addScaledVector(u, -0.009).addScaledVector(b, 0.001), boyut: new THREE.Vector3(0.024, 0.0032, 0.016) },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.032, 0.0065, 0.022), kas: 0.6, plan: [FAS], eksenler },
     isaretler: [[sias, 0xffe14d], [pt, 0xffe14d], [S, 0x35e07a]],
   });
   // L7'nin işaret üçgenini −u (kraniyal) yanına çevir; sanal USG görüntüsü de buna göre aynalanır (sol = işaret)

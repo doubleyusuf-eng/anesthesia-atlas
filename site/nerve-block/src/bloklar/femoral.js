@@ -32,7 +32,10 @@ function kur(anat, isaretler) {
   const A1 = arterAltinda(0.004, 0.012) || A2;
 
   // Prob: arterin üzerindeki deri; ekseni ligamente paralel, işaret laterale
-  const P = a.probYerlestir(A2, new THREE.Vector3(0, 0, 1), ligDir);
+  let P = a.probYerlestir(A2, new THREE.Vector3(0, 0, 1), ligDir);
+  // Sinir arterin ~2 cm lateralinde: ikisi de görüntüde kalsın diye prob arter ile sinirin arasına kaydırılır
+  const N0 = a.kesitci(P)('Femoral_nerver');
+  if (N0) P = a.probYerlestir(A2.clone().addScaledVector(P.u, N0.clone().sub(A2).dot(P.u) * 0.6), new THREE.Vector3(0, 0, 1), ligDir);
   const { S, n, b, u } = P;
   const kesit = a.kesitci(P);
   const N = kesit('Femoral_nerver');
@@ -46,7 +49,10 @@ function kur(anat, isaretler) {
     if (h) F = h.point.clone();
   }
 
-  const T = N.clone().add(u.clone().multiplyScalar(0.005)); // sinirin 5 mm lateralı
+  // Hedef: sinirin 5 mm lateralı, fasya iliakanın hemen derini (iliopsoas ile arası)
+  const uT = N.clone().sub(S).dot(u) + 0.005;
+  const fasD = a.isinDerinlik(P, 'Fascia_iliaca_turetilmis', uT)[0];
+  const T = S.clone().addScaledVector(u, uT).addScaledVector(b, fasD !== undefined ? fasD + 0.0017 : N.clone().sub(S).dot(b));
   const ig = a.igneYolu(P, T);
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
   const sinirDerinlikCm = N.clone().sub(S).dot(b) * 100;
@@ -56,7 +62,7 @@ function kur(anat, isaretler) {
   const nabiz = nabizSk ? nabizSk.p : A1;
   const { grup, objects } = a.nesneler(P, {
     E, T,
-    la: { merkez: N.clone().add(b.clone().multiplyScalar(0.001)), boyut: new THREE.Vector3(0.016, 0.005, 0.024) },
+    la: { tohum: [T, ...(F ? [F.clone().addScaledVector(b, 0.0009)] : [])], boyut: new THREE.Vector3(0.018, 0.008, 0.024), kas: 2, plan: ['Fascia_iliaca_turetilmis'] },
     isaretler: [[sias, 0xffe14d], [pt, 0xffe14d], [nabiz, 0xff5a4d]],
   });
 

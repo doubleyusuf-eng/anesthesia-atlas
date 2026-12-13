@@ -122,7 +122,7 @@ function kur(anat) {
     E, T,
     kesitDerinlik: 0.07,
     kesitGenislik: 0.038,
-    la: { merkez: T.clone(), boyut: new THREE.Vector3(0.02, 0.004, 0.009) },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.019, 0.0085, 0.016), kas: 4 },
     isaretler: [[c7Deri, 0xffe14d], [t4Deri, 0xffe14d], [S, 0x35e07a]],
   });
 

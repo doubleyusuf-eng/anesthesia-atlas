@@ -84,6 +84,7 @@ function kur(anat) {
     if (h && h.distance < 0.05) T = h.point.clone().addScaledVector(b, -0.002);
   }
   if (!T) T = Ak.clone().addScaledVector(u, 0.006).addScaledVector(b, 0.003);
+  T.addScaledVector(P.mz, -T.clone().sub(S).dot(P.mz)); // tam kesit düzleminde: iğnenin ucu USG'de görünsün
   const ig = a.igneYolu(P, T, { aci: 35, enCok: 0.025 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
   const pleksusDerinlikCm = Pk.clone().sub(S).dot(b) * 100;
@@ -95,7 +96,7 @@ function kur(anat) {
 
   const { grup, objects } = a.nesneler(P, {
     E, T,
-    la: { merkez: T.clone().lerp(Pk, 0.45), boyut: new THREE.Vector3(0.011, 0.007, 0.011) },
+    la: { tohum: [T, T.clone().lerp(Pk, 0.6)], boyut: new THREE.Vector3(0.011, 0.007, 0.013), kas: 5 },
     isaretler: [[klavDeri, 0xffe14d], [skmDeri, 0xffe14d]],
   });
 

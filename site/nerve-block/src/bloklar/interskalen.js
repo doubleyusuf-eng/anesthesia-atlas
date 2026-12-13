@@ -60,7 +60,7 @@ function kur(anat) {
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.045,
-    la: { merkez: K.clone().addScaledVector(u, 0.001), boyut: new THREE.Vector3(0.007, 0.005, 0.016) },
+    la: { tohum: [T, T.clone().addScaledVector(b, -0.006)], boyut: new THREE.Vector3(0.0045, 0.0095, 0.019), kas: 5 },
     isaretler: [[krikoidDeri, 0xffe14d], [skmKenarDeri, 0xffe14d]],
   });
 

@@ -24,17 +24,11 @@ const PDAL = 'Pectoral_branches_of_thoraco-acromial_arteryr';
 const SINIRLER = [LPN, MPN, 'Long_thoracic_nerver', 'Thoracodorsal_nerver', 'Intercostal_nervesr'];
 
 /** İkinci hedef küresi ve ikinci (sabit boyutlu) LA elipsoidi */
-function ikinciHedef(P, T2, boyut) {
+function ikinciHedef(a, P, T2, boyut) {
   const hedef2 = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffb03f, depthTest: false, transparent: true }));
   hedef2.position.copy(T2);
   hedef2.renderOrder = 18;
-  const la2 = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.MeshStandardMaterial({
-    color: 0xffd27f, transparent: true, opacity: 0.45, depthWrite: false, roughness: 0.2,
-  }));
-  la2.applyMatrix4(new THREE.Matrix4().makeBasis(P.u, P.b, P.mz));
-  la2.position.copy(T2);
-  la2.scale.copy(boyut);
-  la2.renderOrder = 4;
+  const la2 = a.laCebi(P, { tohum: [T2], boyut, kas: 9, renk: 0xffd27f });
   return { hedef2, la2 };
 }
 
@@ -95,10 +89,10 @@ function kur(anat, isaretler) {
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.05,
-    la: { merkez: T.clone(), boyut: new THREE.Vector3(0.018, 0.0028, 0.016) },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.026, 0.0042, 0.021), kas: 9 },
     isaretler: [[klavDeri, 0xffe14d], [korDeri, 0xffe14d], [S, 0x35e07a]],
   });
-  const { hedef2, la2 } = ikinciHedef(P, T2, new THREE.Vector3(0.016, 0.0024, 0.014));
+  const { hedef2, la2 } = ikinciHedef(a, P, T2, new THREE.Vector3(0.022, 0.0045, 0.019));
   grup.add(hedef2, la2);
   objects.hedef2 = hedef2;
   objects.la2 = la2;

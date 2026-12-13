@@ -1,6 +1,6 @@
 // Adduktor kanal bloğu (safen sinir; uyluk ortası, sartorius altında femoral arterin lateralı)
 import * as THREE from 'three';
-import { Arac, fmt, RENK, etiketKurucu, etiketler, halkaGeometri, kamera } from '../blok.js';
+import { Arac, fmt, RENK, etiketKurucu, etiketler, kamera } from '../blok.js';
 import { L } from '../dil.js';
 
 export default {
@@ -61,7 +61,8 @@ function kur(anat) {
   const Fm = kesit('Femurr', 0.004);
 
   // Hedef: safen sinirin hemen lateralı, sartoriusun altında (arterin anterolateralı)
-  const T = Sf ? Sf.clone().addScaledVector(u, 0.0028) : Ak.clone().addScaledVector(u, 0.0075).addScaledVector(b, -0.002);
+  const T = Sf ? Sf.clone().addScaledVector(u, 0.0024).addScaledVector(b, -0.001) : Ak.clone().addScaledVector(u, 0.0075).addScaledVector(b, -0.002);
+  T.addScaledVector(P.mz, -T.clone().sub(S).dot(P.mz)); // tam kesit düzleminde: uç USG'de görünsün
   const ig = a.igneYolu(P, T, { enCok: 0.03 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
   const arterDerinlikCm = Ak.clone().sub(S).dot(b) * 100;
@@ -76,10 +77,9 @@ function kur(anat) {
     E, T,
     kesitDerinlik: 0.055,
     // LA safen sinirin çevresinde, sartoriusun altında; arterin yalnız anterolateral kenarına değer
-    la: { merkez: (Sf || T).clone().addScaledVector(u, 0.0004), boyut: new THREE.Vector3(0.0036, 0.0027, 0.024) },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.013, 0.011, 0.024), kas: 1, plan: [ART, SAF] },
     isaretler: [[patDeri, 0xffe14d], [apeksDeri, 0xffe14d], [S, 0x35e07a]],
   });
-  objects.la.geometry = halkaGeometri(0.5); // halka: safen sinir LA'nın ortasında görünür kalır
 
   // ---- Kameralar: önden-medialden ----
   const genel = kamera(S.clone().add(new THREE.Vector3(-0.02, 0.0, 0)), new THREE.Vector3(0.25, 0.25, 1), 0.65);

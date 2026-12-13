@@ -5,6 +5,7 @@ import { partVertices } from './anatomy.js';
 import { makeLabel } from './labels.js';
 import { clariusL7 } from './clarius.js';
 import { ondalik } from './dil.js';
+import { laYayilim } from './yayilim.js';
 
 export const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 export const fmt = (x) => ondalik(x.toFixed(1));
@@ -12,24 +13,6 @@ export const RENK = {
   SARI: '#f5d02f', KIRMIZI: '#ff5a4d', MAVI: '#5b8cff', YESIL: '#4fd1b8', BEYAZ: '#e8e8e8',
   PEMBE: '#ff4fd8', CAMGOBEGI: '#3ff0ff', KAS: '#e07a5f', PROB: '#35e07a', KESIT: '#9fd8ff', KEMIK: '#f3ead6', ORGAN: '#f0a3b4',
 };
-
-/**
- * İçi boş elipsoit kabuk (dış küre + ters sarımlı iç küre; yarıçap 1, iç = ic). LA halkası için: ölçeklenince
- * sinirin çevresini sarar, sinir ortada görünür kalır; sanal USG'de anekoik halka ("donut") oluşturur.
- */
-export function halkaGeometri(ic = 0.6) {
-  const dis = new THREE.SphereGeometry(1, 32, 20);
-  const icg = new THREE.SphereGeometry(ic, 32, 20);
-  const o = dis.attributes.position.count;
-  const ia = icg.index.array, i2 = [];
-  for (let i = 0; i < ia.length; i += 3) i2.push(ia[i] + o, ia[i + 2] + o, ia[i + 1] + o);
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute([...dis.attributes.position.array, ...icg.attributes.position.array], 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute([...dis.attributes.normal.array, ...Array.from(icg.attributes.normal.array, (x) => -x)], 3));
-  g.setIndex([...dis.index.array, ...i2]);
-  g.computeBoundingSphere();
-  return g;
-}
 
 export function centroid(pts) {
   if (!pts.length) return null;
@@ -248,6 +231,31 @@ export class Arac {
     };
   }
 
+  /** Prob düzleminde u konumunda (m) derine inen ışının bir parçayı kestiği kesin derinlikler (m, sıralı) */
+  isinDerinlik(P, name, u = 0) {
+    const m = this.anat.parts.get(name);
+    if (!m) return [];
+    const yan = m.material.side;
+    m.material.side = THREE.DoubleSide;
+    this.ray.set(P.S.clone().addScaledVector(P.u, u).addScaledVector(P.n, 0.05), P.b);
+    const d = this.ray.intersectObject(m, false).map((h) => h.distance - 0.05);
+    m.material.side = yan;
+    return d.sort((x, y) => x - y);
+  }
+
+  /** Lokal anestezik cebi: { tohum: [Vector3…], boyut, kas, yoksay, engel, sinir, renk } → mesh (userData.kareler = büyüme kareleri) */
+  laCebi(P, { renk = 0x7fe3ff, eksenler, ...ayar }) {
+    const { merkez, kareler } = laYayilim(this.anat, { eksenler: eksenler || [P.u, P.b, P.mz], ...ayar });
+    const m = new THREE.Mesh(kareler[kareler.length - 1], new THREE.MeshStandardMaterial({
+      color: renk, transparent: true, opacity: 0.5, depthWrite: false, roughness: 0.2,
+    }));
+    m.position.copy(merkez);
+    m.renderOrder = 4;
+    m.userData.tam = new THREE.Vector3(1, 1, 1);
+    m.userData.kareler = kareler;
+    return m;
+  }
+
   /** Prob, kesit düzlemi, iğne, giriş halkası, hedef, LA ve yüzey işaretleri */
   nesneler(P, { E, T, la, isaretler = [], kesitDerinlik = 0.05, kesitGenislik = 0.038 }) {
     const { S, u, n, b, mz } = P;
@@ -301,16 +309,8 @@ export class Arac {
     hedef.renderOrder = 18;
     objects.hedef = hedef;
 
-    // LA: elipsoit; eksenler [u, b, mz] boyunca yarıçaplar
-    const laMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.MeshStandardMaterial({
-      color: 0x7fe3ff, transparent: true, opacity: 0.45, depthWrite: false, roughness: 0.2,
-    }));
-    const [e1, e2, e3] = la.eksenler || [u, b, mz];
-    laMesh.applyMatrix4(new THREE.Matrix4().makeBasis(e1, e2, e3));
-    laMesh.position.copy(la.merkez);
-    laMesh.userData.tam = la.boyut.clone();
-    laMesh.scale.copy(la.boyut);
-    laMesh.renderOrder = 4;
+    // LA: tohum noktasından dokular arasında yayılan sıvı (yayilim.js); yarıçaplar prob eksenleri [u, b, mz] boyunca
+    const laMesh = this.laCebi(P, la);
     objects.la = laMesh;
 
     const isaretGrup = new THREE.Group();

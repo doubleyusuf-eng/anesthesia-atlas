@@ -67,9 +67,11 @@ function kur(anat) {
   const Tda = kesit(TDA, 0.008);
 
   // Hedef (derin SAP): serratus anteriorun derin yüzü ile 5. kaburga arası
-  const tDerin = dSa && dK5 ? (dK5.ust > dSa.alt ? (dSa.alt + dK5.ust) / 2 : dK5.ust - 0.0015) : dK5 ? dK5.ust - 0.0015 : 0.015;
+  const saD = a.isinDerinlik(P, SA), k5D = a.isinDerinlik(P, K5); // prob ortasında kesin yüzeyler
+  const tDerin = saD.length && k5D.length ? Math.min((saD[saD.length - 1] + k5D[0]) / 2, k5D[0] - 0.0005) : dK5 ? dK5.ust - 0.0015 : 0.015;
   // Yüzeyel SAP: serratusun yüzeyi (latissimus varsa onunla arası)
-  const tYuz = dSa ? (dLd && dLd.alt < dSa.ust ? (dLd.alt + dSa.ust) / 2 : dSa.ust - 0.0015) : tDerin - 0.006;
+  const saUst = saD[0] ?? dSa?.ust;
+  const tYuz = saUst !== undefined ? (dLd && dLd.alt < saUst ? (dLd.alt + saUst) / 2 : saUst - 0.001) : tDerin - 0.006;
   const T = derin(tDerin);
   const T2 = derin(tYuz);
   const ig = a.igneYolu(P, T, { aci: 45, enCok: 0.03 });
@@ -86,10 +88,12 @@ function kur(anat) {
   const k5On = k5.filter((v) => Math.abs(v.z - (H0.z + 0.04)) < 0.004);
   const k5Nokta = k5On.length ? k5On.reduce((m, v) => (v.x < m.x ? v : m)) : H0;
 
+  // Derin plan: serratusun altı, kaburgalar ve interkostal kasların üstü
+  const KABUK = [...anat.parts.keys()].filter((ad) => /_ribr$|External_intercostal/.test(ad));
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.045,
-    la: { merkez: T.clone(), boyut: new THREE.Vector3(0.022, 0.0026, 0.02) },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.028, 0.0042, 0.023), kas: 0, plan: KABUK },
     isaretler: [[S, 0x35e07a]],
   });
   grup.add(hedef2);

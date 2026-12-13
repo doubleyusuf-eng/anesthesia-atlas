@@ -486,7 +486,8 @@ export class SanalUSG {
     for (const n of this.nesneler) {
       if (!n.kok.visible || !n.mesh.visible) continue;
       const rel = new THREE.Matrix4().multiplyMatrices(mTers, n.mesh.matrixWorld);
-      const src = n.src || (n.src = konumlar(n.mesh.geometry.attributes.position));
+      if (n.geo !== n.mesh.geometry) { n.geo = n.mesh.geometry; n.src = konumlar(n.geo.attributes.position); } // LA büyürken geometri değişir
+      const src = n.src;
       if (!n.pos || n.pos.length !== src.length) { n.pos = new Float32Array(src.length); n.d = new Float32Array(src.length / 3); n.x = new Float32Array(src.length / 3); n.y = new Float32Array(src.length / 3); }
       for (let i = 0; i < src.length; i += 3) { v.set(src[i], src[i + 1], src[i + 2]).applyMatrix4(rel); n.pos[i] = v.x; n.pos[i + 1] = v.y; n.pos[i + 2] = v.z; }
       const p = this.parcalar.length + this.nesneParca.length;

@@ -68,7 +68,7 @@ function kur(anat, isaretler) {
     E, T,
     kesitDerinlik: 0.115,
     kesitGenislik: 0.07,
-    la: { merkez: Sy.clone().addScaledVector(b, -0.001), boyut: new THREE.Vector3(0.012, 0.007, 0.03) },
+    la: { tohum: [T, Sy.clone().addScaledVector(u, -0.008)], boyut: new THREE.Vector3(0.014, 0.0085, 0.03), kas: 6 },
     isaretler: [[gtDeri, 0xffe14d], [itDeri, 0xffe14d], [kivrim, 0xffe14d], [S, 0x35e07a]],
   });
 

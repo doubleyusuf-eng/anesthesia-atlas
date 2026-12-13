@@ -45,9 +45,10 @@ function kur(anat, isaretler) {
   const kesit = a.kesitci(P, { derinlik: 0.06 });
   const dRA = a.derinlikler(P, RA), dTA = a.derinlikler(P, TA), dIO = a.derinlikler(P, IO), dEO = a.derinlikler(P, EO);
   const derin = (d) => S.clone().addScaledVector(b, d);
-  // Hedef: kasın arka yüzünün ~1 mm derini (arka kılıfın hemen üstü)
-  const raAlt = dRA ? dRA.alt : 0.03;
-  const kilifUst = dTA && dTA.ust > raAlt ? dTA.ust : raAlt + 0.004;
+  // Hedef: kasın arka yüzü ile arka kılıf (modelde internal oblik aponevrozunun arka yaprağı) arası, prob ortasında
+  const raD = a.isinDerinlik(P, RA);
+  const raAlt = raD.length ? raD[raD.length - 1] : dRA ? dRA.alt : 0.03;
+  const kilifUst = a.isinDerinlik(P, IO).find((x) => x > raAlt - 0.0005) ?? (dTA && dTA.ust > raAlt ? dTA.ust : raAlt + 0.004);
   const tD = Math.min(raAlt + 0.0012, (raAlt + kilifUst) / 2);
   const T = derin(tD);
   const ig = a.igneYolu(P, T, { aci: 45, enCok: 0.02 });
@@ -83,7 +84,7 @@ function kur(anat, isaretler) {
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.05,
-    la: { merkez: T.clone(), boyut: new THREE.Vector3(0.016, 0.0024, 0.022) },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.022, 0.0055, 0.026), kas: 1.5, engel: [IO, TA], plan: [IO] }, // arka kılıfı geçmez, kası öne kaldırır
     isaretler: [[gobekDeri, 0xffe14d], [albaDeri, 0xffe14d], [semiDeri, 0xffe14d], [S, 0x35e07a]],
   });
 

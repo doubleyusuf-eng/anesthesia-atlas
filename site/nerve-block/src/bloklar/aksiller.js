@@ -1,7 +1,7 @@
 // Aksiller brakiyal pleksus bloğu: kol 90° abdüksiyon + dış rotasyonda; aksiller kıvrımda arter çevresindeki
 // terminal sinirler (median, ulnar, radial) ve biseps–korakobrakiyalis arasındaki muskulokutan sinir.
 import * as THREE from 'three';
-import { Arac, fmt, RENK, etiketKurucu, etiketler, halkaGeometri, kamera, V } from '../blok.js';
+import { Arac, fmt, RENK, etiketKurucu, etiketler, kamera, V } from '../blok.js';
 import { L } from '../dil.js';
 
 export default {
@@ -135,6 +135,7 @@ function kur(anat, isaretler) {
   const T2 = Mc ? Mc.clone().addScaledVector(u, 0.0006).addScaledVector(b, -0.0028) : Ak.clone().addScaledVector(u, 0.012).addScaledVector(b, 0.008);
   // Hedef 2 (yüzeyel yönlendirme): arterin anterior-yüzeyel kenarı, median sinirin derininde (sinire ve artere değmez)
   const T3 = saat(9.8, rA + 0.0008);
+  for (const p of [T, T2, T3]) p.addScaledVector(mz, -p.clone().sub(S).dot(mz)); // tam kesit düzleminde: uç USG'de görünsün
   const { E, derinlikCm, aciDer, girisProbKenariCm } = a.igneYolu(P, T, { aci: 30, enCok: 0.03 });
   const mcYolCm = T2.distanceTo(E) * 100;
   const mcAciDer = THREE.MathUtils.radToDeg(Math.asin(THREE.MathUtils.clamp(T2.clone().sub(E).normalize().dot(b), -1, 1)));
@@ -143,33 +144,20 @@ function kur(anat, isaretler) {
     E, T,
     kesitDerinlik: 0.035,
     // Ana LA cebi: arterin derininde, radial sinirin çevresinde
-    la: { merkez: Ra ? Ra.clone().addScaledVector(u, 0.0004) : T.clone(), boyut: new THREE.Vector3(0.0032, 0.003, 0.02) },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.011, 0.0055, 0.02), kas: 6 },
     isaretler: [[S, 0x35e07a]],
   });
 
-  // ---- LA halkaları (içi boş kabuk): sinir ortada görünür kalır. Ana cep radial sinirin çevresinde ----
-  const IC = 0.6; // iç/dış oran: sinir (≈ 1,9 mm) halkanın içinde kalır
-  objects.la.geometry = halkaGeometri(IC);
-  const cep = (anahtar, merkez, boyut) => {
-    if (!merkez) return;
-    const m = new THREE.Mesh(halkaGeometri(IC), objects.la.material);
-    m.applyMatrix4(new THREE.Matrix4().makeBasis(u, b, mz));
-    m.position.copy(merkez);
-    m.userData.tam = boyut;
-    m.scale.copy(boyut);
-    m.renderOrder = 4;
-    m.onBeforeRender = () => {
-      const k = objects.la.scale.x / objects.la.userData.tam.x;
-      m.scale.copy(m.userData.tam).multiplyScalar(k);
-    };
+  // ---- Ek LA cepleri: arterin yüzeyelinde median–ulnar çevresi ve muskulokutan sinirin planı ----
+  for (const [anahtar, tohum, boyut] of [
+    ['la2', [T3, saat(0.2, rA + 0.002)], new THREE.Vector3(0.0075, 0.0055, 0.018)],
+    ['la3', [T2], new THREE.Vector3(0.007, 0.0055, 0.016)],
+  ]) {
+    const m = a.laCebi(P, { tohum, boyut, kas: 6 });
     objects[anahtar] = m;
     grup.add(m);
-  };
-  const disa = (p, uzak) => (p ? p.clone().add(p.clone().sub(Ak).setLength(uzak)) : null); // arterden dışa doğru biraz
-  cep('la2', disa(Me, 0.0003), new THREE.Vector3(0.0031, 0.0029, 0.018));
-  cep('la3', disa(Ul, 0.0003), new THREE.Vector3(0.0031, 0.0029, 0.018));
-  cep('la4', Mc, new THREE.Vector3(0.0031, 0.0029, 0.016));
-  const LA = ['la', 'la2', 'la3', 'la4'];
+  }
+  const LA = ['la', 'la2', 'la3'];
 
   // ---- İkinci iğne yönü: aynı girişten muskulokutan sinire (soluk) ----
   const dir2 = T2.clone().sub(E).normalize();
@@ -356,9 +344,9 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Lokal anestezik yayılımı', en: 'Local anesthetic spread', es: 'Distribución del anestésico local' }),
       metin: L({
-        tr: 'Amaç, her sinirin çevresinde yeterli, görünür perinöral yayılımdır: önce arterin derininde radial sinir, sonra median ve ulnar sinir, en son muskulokutan sinir (buradaki halkalar idealize edilmiştir; kusursuz halka için iğneyi gereksiz yere oynatmayın). Perivasküler enjeksiyon alternatiftir; ancak median, ulnar ve radial siniri hedefler, kılıfın dışındaki muskulokutan sinire genellikle ayrı enjeksiyon gerekir. Küçük fraksiyonlarla, tekrarlanan aspirasyonla verin; kan aspirasyonu, enjeksiyon ağrısı, parestezi, beklenmeyen direnç, sinirde şişme ya da yayılımın görülmemesi hâlinde durun ve yeniden değerlendirin. Toplam LA dozu sınırını aşmayın; monitörizasyon ve LAST (lokal anestezik sistemik toksisitesi) hazırlığı şarttır. Blok ağırlıkla ön kol, el bileği ve el cerrahisi içindir; kolun üst-iç yüzünün derisi (interkostobrakiyal ve medial brakiyal kutanöz sinirler) güvenilir biçimde kapsanmaz. İlaç ve hacim kurum protokolüne göre belirlenir.',
-        en: 'The aim is adequate, visible perineural spread around each nerve: first the radial nerve deep to the artery, then the median and ulnar nerves, and finally the musculocutaneous nerve (the rings shown here are idealised; do not manipulate the needle needlessly to obtain a perfect ring). Perivascular injection is an alternative, but it targets the median, ulnar and radial nerves; the musculocutaneous nerve, lying outside the sheath, usually needs a separate injection. Inject in small aliquots with repeated aspiration; stop and reassess if there is blood on aspiration, pain on injection, paresthesia, unexpected resistance, nerve swelling or no visible spread. Stay within the total LA dose limit; monitoring and preparedness for LAST (local anesthetic systemic toxicity) are mandatory. The block is mainly suited to forearm, wrist and hand surgery; the skin of the upper inner arm (intercostobrachial and medial brachial cutaneous nerves) is not reliably covered. Drug and volume follow institutional protocol.',
-        es: 'El objetivo es una difusión perineural suficiente y visible alrededor de cada nervio: primero el nervio radial, profundo a la arteria; después los nervios mediano y cubital; y por último el nervio musculocutáneo (los anillos mostrados aquí están idealizados; no movilice la aguja innecesariamente para lograr un anillo perfecto). La inyección perivascular es una alternativa, pero se dirige a los nervios mediano, cubital y radial; el nervio musculocutáneo, situado fuera de la vaina, suele requerir una inyección aparte. Inyecte en pequeñas alícuotas con aspiración repetida; deténgase y reevalúe ante aspiración de sangre, dolor a la inyección, parestesias, resistencia inesperada, aumento de tamaño del nervio o ausencia de difusión visible. No supere la dosis total máxima de AL; la monitorización y la preparación para la LAST (toxicidad sistémica por anestésicos locales) son imprescindibles. El bloqueo está indicado sobre todo para la cirugía de antebrazo, muñeca y mano; la piel de la cara interna proximal del brazo (nervios intercostobraquial y cutáneo medial del brazo) no queda cubierta de forma fiable. El fármaco y el volumen se ajustan al protocolo institucional.',
+        tr: 'Amaç, her sinirin çevresinde yeterli, görünür perinöral yayılımdır: önce arterin derininde radial sinir, sonra median ve ulnar sinir, en son muskulokutan sinir (yayılımın biçimi hastadan hastaya değişir; kusursuz halka için iğneyi gereksiz yere oynatmayın). Perivasküler enjeksiyon alternatiftir; ancak median, ulnar ve radial siniri hedefler, kılıfın dışındaki muskulokutan sinire genellikle ayrı enjeksiyon gerekir. Küçük fraksiyonlarla, tekrarlanan aspirasyonla verin; kan aspirasyonu, enjeksiyon ağrısı, parestezi, beklenmeyen direnç, sinirde şişme ya da yayılımın görülmemesi hâlinde durun ve yeniden değerlendirin. Toplam LA dozu sınırını aşmayın; monitörizasyon ve LAST (lokal anestezik sistemik toksisitesi) hazırlığı şarttır. Blok ağırlıkla ön kol, el bileği ve el cerrahisi içindir; kolun üst-iç yüzünün derisi (interkostobrakiyal ve medial brakiyal kutanöz sinirler) güvenilir biçimde kapsanmaz. İlaç ve hacim kurum protokolüne göre belirlenir.',
+        en: 'The aim is adequate, visible perineural spread around each nerve: first the radial nerve deep to the artery, then the median and ulnar nerves, and finally the musculocutaneous nerve (the shape of the spread varies between patients; do not manipulate the needle needlessly to obtain a perfect ring). Perivascular injection is an alternative, but it targets the median, ulnar and radial nerves; the musculocutaneous nerve, lying outside the sheath, usually needs a separate injection. Inject in small aliquots with repeated aspiration; stop and reassess if there is blood on aspiration, pain on injection, paresthesia, unexpected resistance, nerve swelling or no visible spread. Stay within the total LA dose limit; monitoring and preparedness for LAST (local anesthetic systemic toxicity) are mandatory. The block is mainly suited to forearm, wrist and hand surgery; the skin of the upper inner arm (intercostobrachial and medial brachial cutaneous nerves) is not reliably covered. Drug and volume follow institutional protocol.',
+        es: 'El objetivo es una difusión perineural suficiente y visible alrededor de cada nervio: primero el nervio radial, profundo a la arteria; después los nervios mediano y cubital; y por último el nervio musculocutáneo (la forma de la difusión varía entre pacientes; no movilice la aguja innecesariamente para lograr un anillo perfecto). La inyección perivascular es una alternativa, pero se dirige a los nervios mediano, cubital y radial; el nervio musculocutáneo, situado fuera de la vaina, suele requerir una inyección aparte. Inyecte en pequeñas alícuotas con aspiración repetida; deténgase y reevalúe ante aspiración de sangre, dolor a la inyección, parestesias, resistencia inesperada, aumento de tamaño del nervio o ausencia de difusión visible. No supere la dosis total máxima de AL; la monitorización y la preparación para la LAST (toxicidad sistémica por anestésicos locales) son imprescindibles. El bloqueo está indicado sobre todo para la cirugía de antebrazo, muñeca y mano; la piel de la cara interna proximal del brazo (nervios intercostobraquial y cutáneo medial del brazo) no queda cubierta de forma fiable. El fármaco y el volumen se ajustan al protocolo institucional.',
       }),
       katman: katmanYakin,
       vurgu: SINIRLER,
@@ -367,7 +355,7 @@ function kur(anat, isaretler) {
       usgYalniz: true,
       probSaydam: true,
       etiket: etiketler(yakin, [
-        [L({ tr: 'Lokal anestezik:\nher sinirin çevresinde (idealize)', en: 'Local anesthetic:\naround each nerve (idealised)', es: 'Anestésico local:\nalrededor de cada nervio (idealizado)' }), objects.la2?.position || Me, CAMGOBEGI],
+        [L({ tr: 'Lokal anestezik:\nsinirlerin çevresinde', en: 'Local anesthetic:\naround the nerves', es: 'Anestésico local:\nalrededor de los nervios' }), objects.la2?.position || Me, CAMGOBEGI],
         [L({ tr: 'Radial', en: 'Radial', es: 'Radial' }), Ra, SARI],
         [L({ tr: 'Median', en: 'Median', es: 'Mediano' }), Me, SARI],
         [L({ tr: 'Ulnar', en: 'Ulnar', es: 'Cubital' }), Ul, SARI],
