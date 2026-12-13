@@ -1,0 +1,21 @@
+.rs06b-ders .tbl {table-layout:fixed;margin-block:1rem 1.6rem}
+.rs06b-ders .tbl :is(th,td) {white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.rs06b-ders .tbl th:first-child {width:28%}
+.rs06b-ders .sk-svg {width:100%;max-width:none}
+.rs06b-ders .rs06b-y {font-family:var(--f-display)}
+.rs06b-ders .sk {
+  --rs06b-metal:color-mix(in srgb,var(--muted) 68%,var(--c-basic));
+  --rs06b-iz:color-mix(in srgb,var(--crit) 52%,white);
+  --rs06b-sinyal:color-mix(in srgb,var(--c-clin) 52%,white);
+}
+.rs06b-ders .seg {max-width:100%;justify-content:center}
+.rs06b-ders .seg button {white-space:normal}
+.rs06b-ders .sk-cz-p text {font-weight:700}
+@media(max-width:600px){
+  .rs06b-ders .tbl :is(th,td) {padding:9px 5px}
+  .rs06b-ders .sk-t.sk-k {font-size:15px}
+  .rs06b-ders .sk-cz-p text {font-size:35px!important}
+  .rs06b-ders .sk-cz-p circle {r:29px}
+  #rs06b-opioid .tbl:has(th:nth-child(3)) tr {display:grid;grid-template-columns:1fr 1fr}
+  #rs06b-opioid .tbl:has(th:nth-child(3)) tr th:first-child {grid-column:1/-1;width:auto;background:var(--chip)}
+}
