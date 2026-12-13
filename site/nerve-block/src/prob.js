@@ -167,6 +167,10 @@ export class ProbSurucu {
     const P = this.blok?.P;
     if (!P) return;
     this.S.copy(P.S); this.ex.copy(P.u); this.ey.copy(P.n); this.nDeri.copy(P.n);
+    // Önerilen prob eğik olabilir. İlk kaydırmada probu yüzey normaline
+    // aniden döndürmemek için başlangıçtaki deri normalini ayrı ölç.
+    const yuzey = this.izgara()?.vur(P.S.clone().addScaledVector(P.n, 0.006), P.b, 0.012);
+    if (yuzey) this.nDeri.copy(yuzey.n);
     this.dikle();
     this.serbest = false;
     this.temas = true;

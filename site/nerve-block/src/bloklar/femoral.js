@@ -28,15 +28,46 @@ function kur(anat, isaretler) {
     const dy = yLig(v.x) - v.y;
     return dy > d1 && dy < d2;
   }));
-  const A2 = arterAltinda(0.015, 0.025);
+  const A2 = arterAltinda(0.005, 0.015);
   const A1 = arterAltinda(0.004, 0.012) || A2;
 
-  // Prob: arterin üzerindeki deri; ekseni ligamente paralel, işaret laterale
-  let P = a.probYerlestir(A2, new THREE.Vector3(0, 0, 1), ligDir);
-  // Sinir arterin ~2 cm lateralinde: ikisi de görüntüde kalsın diye prob arter ile sinirin arasına kaydırılır
-  const N0 = a.kesitci(P)('Femoral_nerver');
-  if (N0) P = a.probYerlestir(A2.clone().addScaledVector(P.u, N0.clone().sub(A2).dot(P.u) * 0.6), new THREE.Vector3(0, 0, 1), ligDir);
+  // Kaynak modelde ligament oblik. Kısa eksen için probu transvers
+  // doğrultuya döndür ve damarlarla sinirin orta noktasına kaydır.
+  const on = new THREE.Vector3(0, 0, 1);
+  const eksen = ligDir.clone().applyAxisAngle(on, THREE.MathUtils.degToRad(40));
+  const P = a.probYerlestir(A2, on, eksen, { enCokDer: 20 });
+  const bul = a.kesitci(P, { yariGenislik: 0.05 });
+  const N0 = bul('Femoral_nerver', 0.002), V0 = bul('Femoral_veinr', 0.002);
+  if (N0 && V0) {
+    const dx = N0.clone().lerp(V0, 0.5).sub(P.S).dot(P.u);
+    const bas = P.S.clone().addScaledVector(P.u, dx).addScaledVector(P.n, 0.025);
+    P.S = a.deriVur(bas, P.b)?.p || P.S;
+  }
   const { S, n, b, u } = P;
+  // Türetilmiş fasya 5 mm örnekleme aralığı yüzünden siniri yer yer
+  // kesiyor. Sinirin seyri boyunca yüzeyel sınırı yumuşat (prob eksenleri, mm).
+  const yumusak = THREE.MathUtils.smoothstep;
+  a.kesitUyarla(P, 'Fascia_iliaca_turetilmis', (x,y,z) => {
+    const uzak = Math.abs(x - (11.9 + 0.43*z));
+    const w = (1-yumusak(uzak, 2, 8)) * (1-yumusak(Math.abs(z), 13, 25));
+    const sinir = 37.3 + 0.66*z;
+    return [0, -w*Math.max(0, y-sinir)];
+  }, 0.0015);
+
+  // Komşu damarların kaynak yüzeyleri birbirine giriyor. Kısa eksendeki
+  // konturu düzenle, merkezden uzakta kaynak çapına geri dön.
+  const agirlik = z => 1-yumusak(Math.abs(z), 7, 18);
+  a.kesitUyarla(P, 'Femoral_arteryr', (x,y,z) => {
+    const w = agirlik(z);
+    return [w*(-0.15*(x+2-0.43*z)), w*(-0.26*(y-38-1.05*z)-4.2*yumusak(z,0,9))];
+  }, 0.002);
+  a.kesitUyarla(P, 'Femoral_veinr', (x,y,z) => [-0.7*agirlik(z),0]);
+  // Yüzeyel duyu dallarının damar lümenlerinden geçmesini önle.
+  const dal = (ad, dx, dy, yuzey = 0) => a.kesitUyarla(P, ad, (x,y,z) => [
+    dx * yumusak(z,-16,-9) * (1-yumusak(z,-8,0)), -(dy+yuzey*(1-yumusak(z,-16,-10))) * yumusak(z,-31,-18) * (1-yumusak(z,3,12))
+  ],0.002);
+  dal('Femoral_branch_of_genitofemoral_nerver', 3, 8.5);
+  dal('Ilio-inguinal_nerver', -3, 5.5, 6);
   const kesit = a.kesitci(P);
   const N = kesit('Femoral_nerver');
   const Ak = kesit('Femoral_arteryr') || A2;
@@ -127,9 +158,9 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Femoral üçgen', en: 'Femoral triangle', es: 'Triángulo femoral' }),
       metin: L({
-        tr: 'Femoral üçgenin sınırları: yukarıda inguinal ligament, lateralde sartorius, medialde adduktor longus. Tabanı lateralde iliopsoas, medialde pektineus. Femoral sinir, arter ve ven bu üçgenin içinden uyluğa iner.',
-        en: 'Borders of the femoral triangle: superiorly the inguinal ligament, laterally the sartorius, medially the adductor longus. Its floor is the iliopsoas laterally and the pectineus medially. The femoral nerve, artery and vein descend through this triangle into the thigh.',
-        es: 'Límites del triángulo femoral: por arriba el ligamento inguinal, lateralmente el sartorio, medialmente el aductor largo. Su suelo lo forman el iliopsoas lateralmente y el pectíneo medialmente. El nervio, la arteria y la vena femorales descienden por este triángulo hacia el muslo.',
+        tr: 'Femoral üçgeni yukarıda inguinal ligament, lateralde sartorius ve medialde adduktor longus sınırlar. Tabanı lateralde iliopsoas, medialde pektineus. Femoral sinir, arter ve ven bu üçgenin içinden uyluğa iner. Bu kesitte fasya, damar konturları ve iki yüzeyel duyu dalının seyri şematik olarak uyarlanmıştır.',
+        en: 'The inguinal ligament bounds the femoral triangle superiorly, sartorius laterally and adductor longus medially. Its floor is the iliopsoas laterally and the pectineus medially. The femoral nerve, artery and vein descend through this triangle into the thigh. The fascia, vessel contours and course of two superficial sensory branches are schematic in this view.',
+        es: 'El ligamento inguinal limita el triángulo femoral por arriba, el sartorio lateralmente y el aductor largo medialmente. Su suelo lo forman el iliopsoas lateralmente y el pectíneo medialmente. El nervio, la arteria y la vena femorales descienden por este triángulo hacia el muslo. La fascia, los contornos vasculares y el trayecto de dos ramas sensitivas superficiales son esquemáticos en este corte.',
       }),
       katman: { deri: 0.4, kas: 1, kemik: 1, bag: 1 },
       vurgu: ['Sartorius_muscler', 'Adductor_longusr'],
@@ -166,9 +197,9 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Prob yerleşimi', en: 'Probe placement', es: 'Colocación de la sonda' }),
       metin: L({
-        tr: 'Yüksek frekanslı lineer prob inguinal kıvrımda, ligamente paralel ve transvers yerleştirilir; prob işareti hastanın lateraline bakar. Önce femoral arteri ekranın ortasına al. Sinir arterin lateralinde, iliopsoasın üzerinde ve fasya iliakanın altında hiperekoik oval/üçgen bir yapıdır. Derin femoral arter ayrılıyorsa probu biraz kraniyale kaydır.',
-        en: 'A high-frequency linear probe is placed transversely at the inguinal crease, parallel to the ligament; the probe marker faces the patient\'s lateral side. First centre the femoral artery on the screen. The nerve is a hyperechoic oval/triangular structure lateral to the artery, on the iliopsoas and beneath the fascia iliaca. If the deep femoral artery is branching off, slide the probe slightly cranially.',
-        es: 'Se coloca una sonda lineal de alta frecuencia en transversal en el pliegue inguinal, paralela al ligamento; la marca de la sonda mira hacia el lado lateral del paciente. Primero centre la arteria femoral en la pantalla. El nervio es una estructura hiperecoica oval/triangular lateral a la arteria, sobre el iliopsoas y bajo la fascia ilíaca. Si se ve la salida de la arteria femoral profunda, deslice la sonda ligeramente en sentido craneal.',
+        tr: 'Yüksek frekanslı lineer prob inguinal kıvrımda, arteri kısa eksende gösterecek şekilde yerleştirilir. Prob işareti hastanın lateraline bakar. Önce femoral arteri ekranın ortasına al. Sinir arterin lateralinde, iliopsoasın üzerinde ve fasya iliakanın altında hiperekoik oval/üçgen bir yapıdır. Derin femoral arter ayrılıyorsa probu biraz kraniyale kaydır.',
+        en: 'A high-frequency linear probe is placed transversely at the inguinal crease, to show the artery in short axis. The probe marker faces the patient\'s lateral side. First centre the femoral artery on the screen. The nerve is a hyperechoic oval/triangular structure lateral to the artery, on the iliopsoas and beneath the fascia iliaca. If the deep femoral artery is branching off, slide the probe slightly cranially.',
+        es: 'Se coloca una sonda lineal de alta frecuencia en transversal en el pliegue inguinal, para ver la arteria en eje corto. La marca de la sonda mira hacia el lado lateral del paciente. Primero centre la arteria femoral en la pantalla. El nervio es una estructura hiperecoica oval/triangular lateral a la arteria, sobre el iliopsoas y bajo la fascia ilíaca. Si se ve la salida de la arteria femoral profunda, deslice la sonda ligeramente en sentido craneal.',
       }),
       katman: { deri: 0.35, kas: 0.3, fasya: 0.8, arter: 1, ven: 1, sinir: 1, kemik: 0.5, bag: 1 },
       vurgu: [],
@@ -236,5 +267,6 @@ function kur(anat, isaretler) {
     }),
     kesitBulundu: { sinir: !!N, arter: !!Ak, ven: !!Vk, fasya: !!F },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, N, Ak, Vk, F, sias, pt, nabiz } };
+  const usgYapilar = new Map([[N, 'Femoral_nerver'], [Ak, 'Femoral_arteryr'], [Vk, 'Femoral_veinr'], [F, 'Fascia_iliaca_turetilmis']]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, N, Ak, Vk, F, sias, pt, nabiz } };
 }

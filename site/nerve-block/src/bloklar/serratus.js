@@ -259,5 +259,6 @@ function kur(anat) {
     }),
     kesitBulundu: { serratus: !!dSa, kaburga: !!dK5, interkostal: !!Ic, plevra: !!Pl },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, T2, H0, Lm, Sa, Ld, Kb, Ic, Pl, Tda, k5Nokta } };
+  const usgYapilar = new Map([[Sa, SA], [Kb, K5], [Ic, ICK], [Pl, 'Pleura'], [Tda, TDA]]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, T2, H0, Lm, Sa, Ld, Kb, Ic, Pl, Tda, k5Nokta } };
 }

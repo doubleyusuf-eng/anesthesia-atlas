@@ -270,5 +270,6 @@ function kur(anat, isaretler) {
     }),
     kesitBulundu: { iliakus: !!Il, fasya: !!Fk, sartorius: !!Sa, ioBlik: !!Io, dcia: !!Dc, kemik: !!Ke },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Fk, Il, Sa, Io, Ta, Dc, Ke, sias, aiis } };
+  const usgYapilar = new Map([[Il, IL], [Fk, FAS], [Sa, SA], [Io, IO], [Ta, TA], [Dc, DCIA], [Ke, KEMIK]]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Fk, Il, Sa, Io, Ta, Dc, Ke, sias, aiis } };
 }

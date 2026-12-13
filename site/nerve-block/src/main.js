@@ -271,8 +271,8 @@ renderer.setAnimationLoop((t, frame) => {
 const modeller = new Map(); // bölge → Promise<{anat, isaretler}>
 const kurulu = new Map(); // blok id → blok
 function modelYukle(bolge, id) {
-  // Türetilmiş skalen oluğu, psoas tendonu ve safen sinir konumu diğer derslere taşınmasın.
-  const anahtar = ['interskalen', 'peng', 'adduktor'].includes(id) ? id : bolge;
+  // Derse özgü anatomi uyarlamaları diğer derslere taşınmasın.
+  const anahtar = ['interskalen', 'supraklavikuler', 'infraklavikuler', 'ql', 'femoral', 'peng', 'adduktor'].includes(id) ? 'ders/' + id : bolge;
   if (!modeller.has(anahtar)) {
     modeller.set(anahtar, Promise.all([
       loadAnatomy(`${KOK}models/${bolge}.glb`),

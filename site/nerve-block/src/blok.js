@@ -29,6 +29,38 @@ function tegetler(n) {
   return [t1, t2];
 }
 
+// GLB sadeleştirilirken bazı kas üçgenleri birkaç cm'ye kadar uzuyor.
+// Yerel eğrileri uygulamadan önce uzun kenarları ikiye böl. Komşu yüzler
+// aynı orta noktayı kullanır, yüzeyde yarık oluşmaz. Birimler metre.
+function kesitAginiSiklastir(g, S, mz, aralik) {
+  const v = g.attributes.position;
+  const pts = Array.from({ length: v.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(v, i));
+  const c = S.dot(mz), orta = new Map(), index = [];
+  function boy(i, j) {
+    const a = pts[i].dot(mz)-c, b = pts[j].dot(mz)-c;
+    if (Math.min(a,b) > 0.04 || Math.max(a,b) < -0.04) return 0;
+    return pts[i].distanceToSquared(pts[j]);
+  }
+  function bol(i, j, k) {
+    const a = boy(i,j), b = boy(j,k), d = boy(k,i);
+    if (Math.max(a,b,d) <= aralik * aralik) { index.push(i,j,k); return; }
+    if (b > a && b >= d) [i,j,k] = [j,k,i];
+    else if (d > a && d > b) [i,j,k] = [k,i,j];
+    const key = Math.min(i,j) + '/' + Math.max(i,j);
+    if (!orta.has(key)) orta.set(key, pts.push(pts[i].clone().lerp(pts[j],0.5)) - 1);
+    const p = orta.get(key);
+    bol(i,p,k);
+    bol(p,j,k);
+  }
+  const t = g.index.array;
+  for (let i = 0; i < t.length; i += 3) bol(t[i],t[i+1],t[i+2]);
+  g.setIndex(index);
+  const yeni = new THREE.Float32BufferAttribute(new Float32Array(3 * pts.length), 3);
+  pts.forEach((p,i) => yeni.setXYZ(i,p.x,p.y,p.z));
+  g.setAttribute('position', yeni);
+  g.deleteAttribute('normal');
+}
+
 export class Arac {
   constructor(anat) {
     this.anat = anat;
@@ -42,6 +74,34 @@ export class Arac {
     if (!this.anat.parts.has(name)) return [];
     if (!this._v.has(name)) this._v.set(name, partVertices(this.anat.parts.get(name)));
     return this._v.get(name);
+  }
+
+  /** Yalnız bu derse ayrılmış ağda prob eksenleri boyunca yerel düzeltme.
+   * Girdi (yatay, derinlik, düzlem dışı) ve dönen ötelemeler mm cinsindendir.
+   * Prob hareketinde yeniden uygulanmaz. USG ve animasyon aynı 3B yüzeyi kullanır. */
+  kesitUyarla({ S, u, b, mz }, adlar, kayma, aralik = 0) {
+    const p = new THREE.Vector3(), r = new THREE.Vector3();
+    for (const ad of [].concat(adlar)) {
+      const m = this.anat.parts.get(ad);
+      const g = m.geometry;
+      if (aralik) kesitAginiSiklastir(g, S, mz, aralik);
+      const pos = g.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        p.fromBufferAttribute(pos, i);
+        r.subVectors(p, S).multiplyScalar(1000);
+        const d = kayma(r.dot(u), r.dot(b), r.dot(mz));
+        if (!d) continue;
+        p.addScaledVector(u, d[0] / 1000).addScaledVector(b, d[1] / 1000);
+        if (d[2]) p.addScaledVector(mz, d[2] / 1000);
+        pos.setXYZ(i, p.x, p.y, p.z);
+      }
+      pos.needsUpdate = true;
+      g.computeVertexNormals();
+      g.computeBoundingBox();
+      g.computeBoundingSphere();
+      m.userData.konumTuretilmis = true;
+      this._v.delete(ad);
+    }
   }
 
   /**

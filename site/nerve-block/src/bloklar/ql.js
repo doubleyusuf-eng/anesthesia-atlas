@@ -56,7 +56,7 @@ function kur(anat, isaretler) {
   // Hedef: TP ucunun lateralinde, KL'nin ön yüzü ile psoas majör arasındaki plan (kemiğe değil, fasyal plana)
   const dilim = (nm) => a.verts(nm).filter((v) => Math.abs(v.y - yL) < 0.004 && v.x < tpUcu.x - 0.006 && v.distanceTo(tpUcu) < 0.04);
   const cift = enYakin(dilim(QL), dilim(PS));
-  // Modelde aralık geniş; orta noktası transversalis fasyasına dayanıyor. KL'nin ön yüzünden
+  // Kaynakta aralık geniş. KL'nin ön yüzünden
   // psoasa doğru en çok 3 mm ilerle, dar bir aralıkta orta noktayı geçme.
   const T = cift
     ? cift[0].clone().lerp(cift[1], Math.min(0.5, 0.003 / cift[0].distanceTo(cift[1])))
@@ -98,6 +98,27 @@ function kur(anat, isaretler) {
   }
   const P = en.P;
   const { S, n, b, u, mz } = P;
+  // L4 düzeyinde psoasın posterolateral yüzü kaynak ağda çok önde.
+  // Transvers çıkıntıdaki tutunmayı koruyarak yalnız dış kenarını KL'ye yaklaştır.
+  const yumusak = THREE.MathUtils.smoothstep;
+  a.kesitUyarla(P, PS, (x, y, z) => {
+    const w = yumusak(x,-15,-3) * (1 - yumusak(x,0.5,3))
+      * (1 - yumusak(Math.abs(z),2,12)) * (1 - yumusak(y,75,101));
+    return [0, -17.2*w];
+  }, 0.0025);
+  // L4 transvers çıkıntısına komşu kas yüzünde ağın küçük taşmasını gider.
+  a.kesitUyarla(P, PS, (x,y,z) => {
+    const w = (1-yumusak(Math.abs(x-5),1,4)) * (1-yumusak(Math.abs(z+6),1,4))
+      * (1-yumusak(Math.abs(y-70),2,6));
+    const govde = yumusak(x,-3,5) * yumusak(y,86,98) * (1-yumusak(Math.abs(z+5),8,15));
+    return [-1.3*govde, 0.8*w];
+  });
+
+  // Boyunca seyrettiği kas yüzeyiyle birlikte fasyayı da uyumla.
+  a.kesitUyarla(P, 'Transversalis_fascia', (x,y,z) => {
+    const w = yumusak(x,-9,-3) * (1 - yumusak(x,1,5.5)) * (1 - yumusak(Math.abs(z),4,20));
+    return [0, -Math.max(0,y-54.1) * w];
+  }, 0.002);
   const kesit = a.kesitci(P, { yariGenislik: 0.05, derinlik: 0.12 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = en.ig;
   const hedefDerinlikCm = T.clone().sub(S).dot(b) * 100;
@@ -105,7 +126,8 @@ function kur(anat, isaretler) {
 
   // Kesitteki yonca yaprakları ve diğer yapılar
   const qlK = kesit(QL);
-  const psK = kesit(PS);
+  const psX = -0.004;
+  const psK = S.clone().addScaledVector(u,psX).addScaledVector(b,a.isinDerinlik(P,PS,psX)[0]+0.006);
   const esD = a.isinDerinlik(P, ICL, 0.010);
   const esK = esD.length >= 2
     ? S.clone().addScaledVector(u, 0.010).addScaledVector(b, (esD[0] + esD[1]) / 2)
@@ -134,7 +156,7 @@ function kur(anat, isaretler) {
     kesitDerinlik: 0.1,
     kesitGenislik: 0.06,
     // KL'nin önünde açılan cep; kasların içine ve TP arkasına uzanmasın.
-    la: { tohum: [T], boyut: new THREE.Vector3(0.014, 0.007, 0.03), kas: 4, engel: [QL, PS], eksenler },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.011, 0.0055, 0.026), pay: 0.00058, kas: 4, engel: [QL, PS], eksenler },
     isaretler: [[krestDeri, 0xffe14d], [kaburgaDeri, 0xffe14d], [S, 0x35e07a]],
   });
 
@@ -256,14 +278,15 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Lokal anestezik yayılımı', en: 'Local anesthetic spread', es: 'Distribución del anestésico local' }),
       metin: L({
-        tr: 'Bu modelde KL ile psoas arasındaki mesafe geniştir. Sıvı KL’nin ön yüzünde gösterilir ve psoasa ulaşmaz. Klinik olarak ilaç KL ile psoas arasında yayılır ve kraniyokaudal ilerler. Torasik paravertebral alana ve lomber pleksusa ulaşması değişkendir; analjezi alanı (T10–L1 çevresi) hastadan hastaya farklıdır. Lomber pleksusa yayılımla kuadriseps güçsüzlüğü olabilir: düşme riskine dikkat. Hacim gerektiren bir plan bloğu olduğundan toplam lokal anestezik dozu hesaplanmalıdır.',
-        en: 'The gap between QL and psoas is wide in this model. Fluid is shown along the anterior surface of QL and does not reach psoas. Clinically, the drug spreads between the QL and psoas and travels cranio-caudally. Its reach to the thoracic paravertebral space and the lumbar plexus is variable; the area of analgesia (around T10–L1) differs from patient to patient. Spread to the lumbar plexus may cause quadriceps weakness: beware of fall risk. As a volume-dependent plane block, calculate the total local anesthetic dose.',
-        es: 'En este modelo, la separación entre el QL y el psoas es amplia. El líquido se muestra en la cara anterior del QL sin alcanzar el psoas. En la práctica clínica, el fármaco se distribuye entre el QL y el psoas y avanza en sentido craneocaudal. Su llegada al espacio paravertebral torácico y al plexo lumbar es variable; el área de analgesia (alrededor de T10–L1) difiere de un paciente a otro. La difusión al plexo lumbar puede causar debilidad del cuádriceps: atención al riesgo de caídas. Al ser un bloqueo de plano dependiente de volumen, debe calcularse la dosis total de anestésico local.',
+        tr: 'Psoas ve fasya yüzeyleri L4 kesitinde şematik olarak uyarlanmıştır. Sıvı KL ile psoas arasındaki planda gösterilir. Kasların yer değiştirmesi simüle edilmez. Klinik olarak ilaç KL ile psoas arasında yayılır ve kraniyokaudal ilerler. Torasik paravertebral alana ve lomber pleksusa ulaşması değişkendir; analjezi alanı (T10–L1 çevresi) hastadan hastaya farklıdır. Lomber pleksusa yayılımla kuadriseps güçsüzlüğü olabilir: düşme riskine dikkat. Hacim gerektiren bir plan bloğu olduğundan toplam lokal anestezik dozu hesaplanmalıdır.',
+        en: 'The psoas and fascial surfaces are adapted schematically at L4. Fluid is shown in the plane between QL and psoas. Muscle displacement is not simulated. Clinically, the drug spreads between the QL and psoas and travels cranio-caudally. Its reach to the thoracic paravertebral space and the lumbar plexus is variable; the area of analgesia (around T10–L1) differs from patient to patient. Spread to the lumbar plexus may cause quadriceps weakness: beware of fall risk. As a volume-dependent plane block, calculate the total local anesthetic dose.',
+        es: 'Las superficies del psoas y de la fascia se adaptaron de forma esquemática en L4. El líquido se muestra entre el QL y el psoas. No se simula el desplazamiento muscular. En la práctica clínica, el fármaco se distribuye entre el QL y el psoas y avanza en sentido craneocaudal. Su llegada al espacio paravertebral torácico y al plexo lumbar es variable; el área de analgesia (alrededor de T10–L1) difiere de un paciente a otro. La difusión al plexo lumbar puede causar debilidad del cuádriceps: atención al riesgo de caídas. Al ser un bloqueo de plano dependiente de volumen, debe calcularse la dosis total de anestésico local.',
       }),
       katman: katmanIgne,
       vurgu: [QL, PS],
       odak: odakYakin,
       goster: ['prob', 'kesit', 'igne', 'hedef', 'la'],
+      usgYalniz: true,
       probSaydam: true,
       etiket: etiketler(yakin, [
         [L({ tr: 'Lokal anestezik\nKL ile psoas arasında', en: 'Local anesthetic\nbetween QL and psoas', es: 'Anestésico local\nentre QL y psoas' }), T, CAMGOBEGI],
@@ -284,5 +307,7 @@ function kur(anat, isaretler) {
     }),
     kesitBulundu: { kl: !!qlK, psoas: !!psK, erektor: !!esK, tp: !!tpK, tlf: !!tlfK, kolon: !!kolonK },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, tpUcu, qlK, psK, esK } };
+  const usgSol = new Map([[qlK,true], [psK,false], [esK,false], [T,false]]);
+  const usgYapilar = new Map([[qlK, QL], [psK, PS], [esK, ES], [tpK, L4]]);
+  return { grup, objects, steps, usgYapilar, usgSol, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, tpUcu, qlK, psK, esK } };
 }

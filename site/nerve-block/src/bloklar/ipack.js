@@ -280,5 +280,6 @@ function kur(anat) {
     }),
     kesitBulundu: { arter: !!kesit(ART, 0.004), ven: !!Vk, femur: !!Fm, tibial: !!Tb },
   };
-  return { grup, objects, geriCek: arterHizasi, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, A, Ak, Tb, Fm } };
+  const usgYapilar = new Map([[Fm, FEM], [Ak, ART], [Vk, VEN], [Tb, TIB], [Pr, PER], [Sm, [SM, ST]], [Sr, [SAR, GR]], [Vm, VM]]);
+  return { grup, objects, usgYapilar, geriCek: arterHizasi, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, A, Ak, Tb, Fm } };
 }

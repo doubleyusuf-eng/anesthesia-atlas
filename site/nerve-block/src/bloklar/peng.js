@@ -264,5 +264,6 @@ function kur(anat, isaretler) {
     }),
     kesitBulundu: { psoas: !!Ps, iliakus: !!Il, arter: !!Fa, sinir: !!Fn, kemik: !!Ke },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Ps, Il, Fa, Fv, Fn, Ke, aiis, ipe, aiisK, ipeK } };
+  const usgYapilar = new Map([[aiisK, KEMIK], [ipeYuzey, KEMIK], [Ps, 'Psoas_tendon_schematic'], [Il, IL], [Fa, [FA, EIA]], [Fv, [FV, EIV]], [Fn, FN]]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Ps, Il, Fa, Fv, Fn, Ke, aiis, ipe, aiisK, ipeK } };
 }

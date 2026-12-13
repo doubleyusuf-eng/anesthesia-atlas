@@ -24,6 +24,33 @@ const KAB = 'First_ribr';
 const ASM = 'Scalenus_anterior_muscler';
 const MSM = 'Scalenus_medius_muscler';
 
+// Kaynakta üst ve orta trunkus görüntünün lateralinde kalıyor, alt trunkus
+// trapez ile kesişiyor. Trunkusları ve devam eden divizyonları birlikte taşı.
+// Kesit çevresinde üç trunkus kısa eksende, arterin lateralinde görülür.
+function trunkuslariAyarla(a, P) {
+  const yumusak = THREE.MathUtils.smoothstep;
+  const bolge = z => yumusak(z, -34, -8) * (1 - yumusak(z, 4, 21));
+  const fark = [[-20.5, -6.1, 0.54], [-13.1, -5.1, 0.1], [-8, 0.3, 0.5]];
+  for (const [i, [dx, dy, egim]] of fark.entries()) {
+    a.kesitUyarla(P, [PLEKSUS[i], PLEKSUS[3+2*i], PLEKSUS[4+2*i]], (x, y, z) => {
+      const w = bolge(z);
+      return [w * (dx + egim * THREE.MathUtils.clamp(z, -6, 7)), w * dy];
+    });
+  }
+  // Omohyoid ve trapez demetlerini pleksusun yüzeyelinde tut.
+  a.kesitUyarla(P, ['Omohyoid_muscler', 'Ascending_part_of_trapezius_muscler'], (x,y,z) => {
+    const w = (1 - yumusak(Math.abs(z),7,22)) * yumusak(x,-6,1) * (1 - yumusak(x,10,29));
+    return [0, -10*w];
+  });
+  // Kraniyale kaydırıldığında üst trunkus trapezin derininde kalır.
+  a.kesitUyarla(P, 'Ascending_part_of_trapezius_muscler', (x,y,z) => {
+    const w = yumusak(z, 2, 16) * (1-yumusak(z,23,34))
+      * yumusak(x,0,9) * (1-yumusak(x,16,29)) * yumusak(y,0,16);
+    return [0, -9.6*w];
+  }, 0.002);
+
+}
+
 function kur(anat) {
   const a = new Arac(anat);
   const { SARI, KIRMIZI, MAVI, BEYAZ, PEMBE, CAMGOBEGI, KAS, KEMIK, PROB, KESIT, ORGAN } = RENK;
@@ -64,15 +91,18 @@ function kur(anat) {
     if (aci > enCok) uk = u0.clone().applyAxisAngle(u0.clone().cross(uk).normalize(), enCok);
     P = a.eksenAyarla(P, uk);
   }
-  // Kesiti alt trunkusun merkezinin trapezin derininde kaldığı seviyeye kaydır.
+  // Arterle birinci kaburgayı aynı düzleme al.
   const merkez = P.S.clone().addScaledVector(P.mz, -0.005);
   P.S = a.deriVur(merkez.clone().addScaledVector(P.n, 0.06), P.b)?.p || merkez;
   const probKlavAci = Math.round(THREE.MathUtils.radToDeg(P.u.angleTo(klavYon.clone().sub(P.n.clone().multiplyScalar(klavYon.dot(P.n))).normalize())));
   const { S, n, b, u } = P;
+  trunkuslariAyarla(a, P);
   const kesit = a.kesitci(P, { derinlik: 0.05, yariGenislik: 0.03 });
   const yakinA = (r) => (v) => v.distanceTo(A) < r;
   const Ak = kesit(ART, 0.004, yakinA(0.012)) || A;
   const Pk = a.kesitIci(P, 'Inferior_trunk_of_brachial_plexusr', Ak.clone().addScaledVector(u, 0.010), { derinlik: 0.05 });
+  const ust = a.kesitIci(P, PLEKSUS[0], Pk);
+  const ortaTr = a.kesitIci(P, PLEKSUS[1], Pk);
   const Kb = kesit(KAB, 0.004);
   // Kaburganın arkasındaki akustik gölgeye etiket koyma.
   let Pl = null;
@@ -90,7 +120,7 @@ function kur(anat) {
   const [kabUst] = a.isinDerinlik(P, KAB, yan);
   const derinlik = kabUst != null ? kabUst - 0.0012 : Ak.clone().sub(S).dot(b);
   const T = S.clone().addScaledVector(u, yan).addScaledVector(b, derinlik);
-  const ig = a.igneYolu(P, T, { aci: 35, enCok: 0.025 });
+  const ig = a.igneYolu(P, T, { aci: 54, enAz: 0.002, enCok: 0.025 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
   const pleksusDerinlikCm = Pk.clone().sub(S).dot(b) * 100;
   const arterDerinlikCm = Ak.clone().sub(S).dot(b) * 100;
@@ -103,8 +133,8 @@ function kur(anat) {
     E, T,
     la: {
       // Yayılımı köşeden prob ekseni boyunca alt trunkusun derin yüzüne yönlendir.
-      tohum: [T], boyut: new THREE.Vector3(0.023, 0.007, 0.013),
-      kas: 4, plan: [KAB, ...PLEKSUS],
+      tohum: [T], boyut: new THREE.Vector3(0.016, 0.009, 0.008),
+      kas: 4, pay: 0.0005, plan: [KAB, ...PLEKSUS],
     },
     isaretler: [[klavDeri, 0xffe14d], [skmDeri, 0xffe14d]],
   });
@@ -161,15 +191,17 @@ function kur(anat) {
     {
       baslik: L({ tr: 'Sono-anatomi', en: 'Sonoanatomy', es: 'Sonoanatomía' }),
       metin: L({
-        tr: 'Bu kesitte pleksustan yalnız alt trunkus seçiliyor. Model tam üzüm salkımını ve solunum hareketini göstermiyor. Ultrasonda arter yuvarlak, anekoik ve pulsatildir; pleksus onun lateral-yüzeyelinde "üzüm salkımı" gibi hipoekoik yuvarlaklardır. Altta 1. kaburga parlak bir çizgi ve akustik gölge verir; hemen yanında plevra solunumla kayan parlak bir hattır. Pleksusun içinden dorsal skapular / transvers servikal arter geçebilir: renkli Doppler kullan.',
-        en: 'Only the inferior trunk is apparent in this section. The full cluster and respiratory motion are not reproduced. On ultrasound the artery is round, anechoic and pulsatile; the plexus appears lateral and superficial to it as hypoechoic circles like a "bunch of grapes". Below, the 1st rib gives a bright line with an acoustic shadow; right next to it the pleura is a bright line sliding with respiration. The dorsal scapular / transverse cervical artery may run through the plexus: use color Doppler.',
-        es: 'En este corte solo se distingue el tronco inferior. El modelo no reproduce el racimo completo ni el movimiento respiratorio. En la ecografía la arteria es redonda, anecoica y pulsátil; el plexo aparece lateral y superficial a ella como círculos hipoecoicos en "racimo de uvas". Por debajo, la 1.ª costilla da una línea brillante con sombra acústica; justo al lado, la pleura es una línea brillante que se desliza con la respiración. La arteria dorsal de la escápula / cervical transversa puede atravesar el plexo: utilice Doppler color.',
+        tr: `Bu kesitte subklavyen arterin lateralindeki üç koyu odak üst, orta ve alt trunkusları gösterir. Üzüm salkımı görünümünü öğretmek için trunkuslar ve komşu kaslar şematik olarak konumlandırılmıştır. Birinci kaburga parlak bir hat ve arkasında akustik gölge oluşturur. Komşu plevra çizgisi sabittir. Solunum hareketleri simüle edilmez.`,
+        en: `The three dark structures lateral to the subclavian artery represent the upper, middle and lower trunks. The trunks and adjacent muscles are positioned schematically to illustrate the cluster. The bright first rib casts an acoustic shadow. The adjacent pleural line is static. Respiratory motion is not simulated.`,
+        es: `Las tres estructuras oscuras laterales a la arteria subclavia representan los troncos superior, medio e inferior. Los troncos y los músculos adyacentes se han adaptado de forma esquemática para ilustrar el racimo. La primera costilla brillante produce una sombra acústica. La pleura vecina permanece fija. No se simula la respiración.`,
       }),
       katman: { deri: 0.25, kas: 0.35, sinir: 1, arter: 1, ven: 0.7, kemik: 0.55, organ: 0.6 },
       vurgu: PLEKSUS,
       odak,
       goster: ['kesit'],
       etiket: etiketler(yakin, [
+        [L({ tr: 'Üst trunkus', en: 'Superior trunk', es: 'Tronco superior' }), ust, SARI],
+        [L({ tr: 'Orta trunkus', en: 'Middle trunk', es: 'Tronco medio' }), ortaTr, SARI],
         [L({ tr: 'Alt trunkus', en: 'Inferior trunk', es: 'Tronco inferior' }), Pk, SARI],
         [L({ tr: 'Subklavyen arter', en: 'Subclavian artery', es: 'Arteria subclavia' }), Ak, KIRMIZI],
         [L({ tr: '1. kaburga', en: '1st rib', es: '1.ª costilla' }), Kb, KEMIK],
@@ -256,5 +288,7 @@ function kur(anat) {
     probKlavAci,
     kesitBulundu: { pleksus: !!kesit(PLEKSUS, 0.004, yakinA(0.03)), arter: !!kesit(ART, 0.004, yakinA(0.012)), kaburga: !!Kb, plevra: !!Pl },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, A, Ak, Pk, Kb, Pl } };
+  const usgYapilar = new Map([[Ak, ART], [Pl, "Pleura"], [Kb, KAB], [ust, PLEKSUS[0]], [ortaTr, PLEKSUS[1]], [Pk, PLEKSUS[2]]]);
+  const usgSol = new Map([[ust,true], [ortaTr,true], [Pk,true], [Ak,false], [Kb,false]]);
+  return { grup, objects, steps, usgYapilar, usgSol, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, A, Ak, Pk, ust, ortaTr, Kb, Pl } };
 }

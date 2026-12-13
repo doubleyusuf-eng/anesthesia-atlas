@@ -215,5 +215,6 @@ function kur(anat) {
     }),
     kesitBulundu: { eo: !!dEO, io: !!dIO, ta: !!dTA },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Eo, Io, Ta, krest, kostaAlt } };
+  const usgYapilar = new Map([[Eo, EO], [Io, IO], [Ta, TA]]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Eo, Io, Ta, krest, kostaAlt } };
 }

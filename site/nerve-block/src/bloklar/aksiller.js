@@ -375,5 +375,6 @@ function kur(anat, isaretler) {
     }),
     kesitBulundu: { arter: !!Ak, median: !!Me, ulnar: !!Ul, radial: !!Ra, muskulokutan: !!Mc, ven: !!Ve, biseps: !!Bi, korakobrakiyalis: !!Cb, ortakTendon: !!Ko, humerus: !!Hu },
   };
-  return { grup, objects, yonlendir: true, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, T2, Ak, Me, Ul, Ra, Mc, Ve, Bi, Cb, Ko, Tr, Hu } };
+  const usgYapilar = new Map([[Ak, ART], [Ve, [BAZ, BRV]], [Me, MED], [Ul, ULN], [Ra, RAD], [Mc, MC], [biNokta, BIC], [cbNokta, CB], [Ko2, 'ktb']]);
+  return { grup, objects, usgYapilar, yonlendir: true, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, T2, Ak, Me, Ul, Ra, Mc, Ve, Bi, Cb, Ko, Tr, Hu } };
 }

@@ -223,5 +223,6 @@ function kur(anat) {
     }),
     kesitBulundu: { tibial: !!Tb, peroneal: !!Pr, arter: !!Ar, ven: !!Vn, biseps: !!Bf },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, N, Tb, Pr, Ar, Vn, ayrilma } };
+  const usgYapilar = new Map([[Tb, TIB], [Pr, PER], [Ar, ART], [Vn, VEN], [Bf, [BFL, BFS]], [Sm, [ST, SM]], [Fm, 'Femurr']]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, N, Tb, Pr, Ar, Vn, ayrilma } };
 }

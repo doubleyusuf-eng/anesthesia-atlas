@@ -274,5 +274,6 @@ function kur(anat, isaretler) {
     }),
     kesitBulundu: { pektoralisMajor: !!dPmj, pektoralisMinor: !!dPmi, serratus: !!dSa, kaburga: !!Kb, plevra: !!Pl },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, T2, H0, R4, Pmj, Pmi, Sa, Kb, Pl, Pdal, Lpn } };
+  const usgYapilar = new Map([[Pmj, PMJ], [Pmi, PMI], [Sa, SA], [Kb, [K3, K4]], [Pl, 'Pleura'], [Pdal, PDAL], [Lpn, LPN]]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, T2, H0, R4, Pmj, Pmi, Sa, Kb, Pl, Pdal, Lpn } };
 }

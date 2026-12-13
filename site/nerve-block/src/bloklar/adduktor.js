@@ -235,5 +235,6 @@ function kur(anat) {
     }),
     kesitBulundu: { arter: !!kesit(ART), ven: !!Vk, safen: !!Sf, sartorius: !!Sr, vastus: !!Vm },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Ak, Vk, Sf, Sr, apeks: new THREE.Vector3(0, apeks, 0), hiatus: new THREE.Vector3(0, hiatus, 0) } };
+  const usgYapilar = new Map([[Ak, ART], [Vk, VEN], [Sf, SAF], [Sr, SAR], [Vm, VM], [Al, [AL, AM]], [Fm, 'Femurr']]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Ak, Vk, Sf, Sr, apeks: new THREE.Vector3(0, apeks, 0), hiatus: new THREE.Vector3(0, hiatus, 0) } };
 }

@@ -23,32 +23,24 @@ const SKM = 'Sternocleidomastoid_muscler';
 // Bu ders için klasik oluk varyantını 3B ağda türet. Tüm ölçüler referans
 // probunun u (posterior), b (derin), mz (kraniyal) eksenlerinde mm.
 // Kas ve sinirlerin uzak bağlantılarını korumak için değişim kademeli söner.
-function olukKur(anat, ref) {
-  const { S, u, b, mz } = ref;
+function olukKur(a, ref) {
   const yumusak = THREE.MathUtils.smoothstep;
-  const ayarla = (ad, donustur) => {
-    const m = anat.parts.get(ad);
-    const g = m.geometry, pos = g.attributes.position;
-    const p = new THREE.Vector3(), r = new THREE.Vector3();
-    for (let i = 0; i < pos.count; i++) {
-      p.fromBufferAttribute(pos, i);
-      r.subVectors(p, S).multiplyScalar(1000);
-      const x = r.dot(u), y = r.dot(b), z = r.dot(mz);
-      const w = yumusak(z, -14, -3) * (1 - yumusak(z, 15, 29));
-      if (!w) continue;
-      const [dx, dy] = donustur(x, y, z);
-      p.addScaledVector(u, w * dx / 1000).addScaledVector(b, w * dy / 1000);
-      pos.setXYZ(i, p.x, p.y, p.z);
-    }
-    pos.needsUpdate = true;
-    g.computeVertexNormals();
-    g.computeBoundingSphere();
-    g.computeBoundingBox();
-    m.userData.konumTuretilmis = true;
-  };
+  const ayarla = (ad, donustur) => a.kesitUyarla(ref, ad, (x, y, z) => {
+    const w = yumusak(z, -14, -3) * (1 - yumusak(z, 15, 29));
+    if (!w) return;
+    const [dx, dy] = donustur(x, y, z);
+    return [w * dx, w * dy];
+  }, ad === MSM ? 0.0025 : 0);
   ayarla(ASM, (x, y, z) => [-2 - 0.52 * (z - 6) + 0.22 * (x + 18), -9 + 0.32 * (y - 28)]);
   ayarla(MSM, (x, y, z) => [3.4 - 0.16 * x, -8 + 0.33 * (y - 31) - 0.62 * (z - 6)]);
   ayarla('Scalenus_posterior_muscler', () => [9, -3]);
+
+  // Köklerin oluğa giriş ve çıkışındaki kas kenarlarını da ayır.
+  a.kesitUyarla(ref, MSM, (x, y, z) => {
+    const alt = yumusak(z, -22, -7) * (1 - yumusak(z, -1, 4));
+    const ust = yumusak(z, 18, 25) * (1 - yumusak(z, 32, 43));
+    return [alt * (9.3 + 1.5 * yumusak(y, 23, 30)) + 5.5 * ust, -1.8 * alt * yumusak(y, 20, 30)];
+  });
 
   // Eksternal juguler ven bu kesitte SKM yüzeyinde seyreder.
   ayarla('External_jugular_veinr', (x, y, z) => [-10, -9 - 2 * yumusak(z, 12, 17)]);
@@ -79,15 +71,27 @@ function kur(anat) {
 
   // Prob: lateral boyunda, transvers (aksiyel); işaret/iğne ucu posteriorda
   const ref = a.probYerlestir(kok0, new THREE.Vector3(-1, 0, 0.3), new THREE.Vector3(0, 0, -1), { bas: 0.07, enCokDer: 25 });
-  olukKur(anat, ref);
-  const aKesit = new Arac(anat);
+  olukKur(a, ref);
   const merkez = ref.S.clone().addScaledVector(ref.mz, 0.006).addScaledVector(ref.u, -0.011);
   const S = a.deriVur(merkez.clone().addScaledVector(ref.n, 0.05), ref.b)?.p || merkez;
   const P = { ...ref, S };
+  // Alt kökleri olukta tut. Kök ve trunkus uçları aynı yerel dönüşümü
+  // paylaşır. Kesitten uzaklaştıkça kaynak seyre kademeli olarak dön.
+  const yumusak = THREE.MathUtils.smoothstep;
+  a.kesitUyarla(P, [KOK, 'Middle_trunk_of_brachial_plexusr', 'Inferior_trunk_of_brachial_plexusr'], (x,y,z) => {
+    const alt = yumusak(-z, 10, 18.5) * (1 - yumusak(-z, 24, 39));
+    const derin = yumusak(y, 29, 38);
+    const ust = yumusak(z, 13, 18) * (1 - yumusak(z, 24, 30));
+    return [-alt * (10 + 0.52*x - 4.5*derin + 10*yumusak(y,42,49)) - 3.2*ust, 0];
+  },0.002);
+  a.kesitUyarla(P, MSM, (x,y,z) => [
+    5.5 * yumusak(-z,17,23) * (1-yumusak(-z,25,32)) * (1-yumusak(x,0,12)), 0
+  ]);
+
   const { n, b, u } = P;
-  const kesit = aKesit.kesitci(P, { derinlik: 0.04 });
+  const kesit = a.kesitci(P, { derinlik: 0.04 });
   const nokta = (x, d) => S.clone().addScaledVector(u, x).addScaledVector(b, d);
-  const kokler = aKesit.isinDerinlik(P, KOK);
+  const kokler = a.isinDerinlik(P, KOK);
   if (kokler.length < 4) throw new Error('C5/C6 kesiti bulunamadı');
   const C5 = nokta(0, (kokler[0] + kokler[1]) / 2);
   const C6Kok = nokta(0, (kokler[2] + kokler[3]) / 2);
@@ -100,7 +104,7 @@ function kur(anat) {
   };
   const K = C5.clone().lerp(C6Kok, 0.45);
   const kasIci = (ad, x) => {
-    const [ust, alt] = aKesit.isinDerinlik(P, ad, x);
+    const [ust, alt] = a.isinDerinlik(P, ad, x);
     return alt > ust ? nokta(x, (ust + alt) / 2) : kesit(ad);
   };
   const As = kasIci(ASM, -0.009);
@@ -286,5 +290,7 @@ function kur(anat) {
     }),
     kesitBulundu: { kok: !!kesit([KOK, UST_TRUNKUS]), asm: !!As, msm: !!Ms, karotis: !!Kar, ijv: !!Ij, vertebral: !!Va },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, K, C5, C6Kok, As, Ms, Kar, Ij, krikoid } };
+  const usgYapilar = new Map([[C5, KOK], [C6Kok, KOK], [Ms, MSM], [As, ASM]]);
+  const usgSol = new Map([[C5,true], [C6Kok,true], [Ms,true], [As,false]]);
+  return { grup, objects, steps, usgYapilar, usgSol, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, K, C5, C6Kok, As, Ms, Kar, Ij, krikoid } };
 }

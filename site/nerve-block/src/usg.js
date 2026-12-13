@@ -341,6 +341,7 @@ export class SanalUSG {
     this.Ny = Math.round(Nx * D / W);
     const n = Nx * this.Ny;
     this.etiketHarita = new Int16Array(n);
+    this.sonYanki = new Int32Array(Nx);
     this.cizgiHarita = new Int16Array(n);
     this.kosHarita = new Float32Array(n);
     this.scR = new Float32Array(n); this.scI = new Float32Array(n);
@@ -500,7 +501,7 @@ export class SanalUSG {
         const c = eks.dot(b);
         parlak = Math.pow(Math.max(0, 1 - c * c), 1.3);
       }
-      this.nesneParca.push({ sinif: n.sinif, ad: n.sinif === S.IGNE ? T.igne : n.sinif === S.LA ? T.la : T.bag, parlak });
+      this.nesneParca.push({ isim: n.anahtar, sinif: n.sinif, ad: n.sinif === S.IGNE ? T.igne : n.sinif === S.LA ? T.la : T.bag, parlak });
       kes(this.olayN, n.pos, n.mesh.geometry.index ? n.mesh.geometry.index.array : null, n.d, n.x, n.y, p);
     }
     const NP = this.parcalar.length;
@@ -595,9 +596,15 @@ export class SanalUSG {
       }
       case S.SINIR: {
         // sinir: hipoekoik fasiküller, aralarında hiperekoik perinöryum/epinöryum (bal peteği); lif yönünde uzar
-        const n = vn(p1 / 0.62 + tohum, p2 / 0.62, a / 5);
-        const fas = yumusak(0.5, 0.6, n);
-        return (0.62 - 0.52 * fas) * this.aniz[e];
+        // Liflere bağlı, hafif düzensiz fasikül kesitleri. Doku probla
+        // kaymaz. Proksimal kökler (S.KOK) ayrı yankılılıklarını korur.
+        const x = p1/1.12 + tohum + 0.46*vn(p1/2.2, p2/2.2, a/6);
+        const y = p2/1.12 + 0.46*vn(p1/2.2+tohum, p2/2.2, a/7);
+        const sy = y*1.1547, j = Math.round(sy);
+        const dx = x - (j & 1)*0.5;
+        const r2 = (dx - Math.round(dx))**2 + 0.75*(sy-j)**2;
+        const bag = yumusak(0.055, 0.18, r2);
+        return (0.075 + 1.05*bag) * (0.25 + 0.75*this.aniz[e]);
       }
       case S.KOK: return 0.035 + 0.03 * vn(p1 / 0.8, p2 / 0.8, a / 4);
       case S.BAG: {
@@ -680,6 +687,7 @@ export class SanalUSG {
     const jelPx = 10 / dyMm; // probla deri arasında ≤ 10 mm jel (anekoik bant) kabul edilir; ötesi hava (görüntü yok)
     const igneAralik = 0.6 / dyMm; // iğne yankılanma aralığı ≈ iğne çapı
     for (let i = 0; i < Nx; i++) {
+      this.sonYanki[i] = Ny - 1;
       let T = 1, deriBas = -1, onceki = DIS, oncekiS = DIS;
       let mod = 0, modJ = 0, modA = 0, igneCik = -1, igneP = 0;
       for (let j = 0; j < Ny; j++) {
@@ -690,17 +698,19 @@ export class SanalUSG {
         const pr = 0.8 + 0.4 * h3(q, 3, 9); // sınır parlaklığında küçük düzensizlik
         let coh = 0, sc = 1;
         if (mod === 0) {
-          if (e === DIS && deriBas < 0 && j > jelPx) T = 0; // temas yok: havaya ses geçmez
+          if (e === DIS && deriBas < 0 && j > jelPx) { T = 0; this.sonYanki[i] = -1; } // temas yok: havaya ses geçmez
           if (e !== onceki || C[q] >= 0) {
             const k2 = kosR * kosR;
             if (onceki === DIS && e !== DIS && deriBas < 0) { deriBas = j; coh += 1.4 * k2 * T; }
             else if (e !== onceki) coh += Math.max(ARAYUZ[s + 2], ARAYUZ[oncekiS + 2]) * k2 * pr * T;
             if (e !== onceki && (s === S.KOK || oncekiS === S.KOK)) coh += 0.23 * pr * T;
+            if (e !== onceki && (s === S.SINIR || oncekiS === S.SINIR)) coh += 0.19 * pr * T;
             if (C[q] >= 0) coh += ARAYUZ[S.FASYA + 2] * k2 * pr * T;
             if (s === S.KEMIK) { mod = 1; modJ = j; modA = 3.4 * k2 * T; coh += modA; }
             else if (s === S.PLEVRA) { mod = 2; modJ = j; modA = 2.8 * Math.max(0.35, k2) * T; coh += modA; }
             else if (s === S.HAVA) { mod = 3; modJ = j; modA = 3.0 * k2 * T; coh += modA; }
             else if (s === S.BAGIRSAK && oncekiS !== S.BAGIRSAK) { mod = 3; modJ = j + Math.round(1.2 / dyMm); modA = 1.6 * T; }
+            if (mod && T > 0) this.sonYanki[i] = modJ;
             if (s === S.IGNE && oncekiS !== S.IGNE) coh += 6 * this.nesneParca[e - NP].parlak * T;
             if (oncekiS === S.IGNE && s !== S.IGNE) { igneCik = j; igneP = this.nesneParca[onceki - NP].parlak * T; }
           }
@@ -817,6 +827,34 @@ export class SanalUSG {
     this.anat.getContext('2d').putImageData(this.imgA, 0, 0);
   }
 
+  kesittekiYapi(q) {
+    const id = this.cizgiHarita[q] >= 0 ? this.cizgiHarita[q] : this.etiketHarita[q];
+    return (id < this.parcalar.length ? this.parcalar[id] : this.nesneParca[id - this.parcalar.length])?.isim;
+  }
+
+  // Prob oynatıldığında sabit bir ders noktası farklı bir yapıya düşebilir.
+  // Yalnız adlandırılan yüzeyin pikseline bağlan. Komşu kesitte o yapı
+  // bulunamıyorsa etiketi kaldır. Dünya koordinatları ve 3B etiket değişmez.
+  yapidaBul(x, y, adlar, sinir) {
+    const { Nx, Ny, W, D } = this;
+    const ad = [].concat(adlar);
+    const i0 = (0.5 - x/W)*Nx - 0.5, j0 = y/D*Ny - 0.5;
+    const dx = sinir*Nx/W, dy = sinir*Ny/D;
+    let sonuc = null, min = sinir*sinir;
+    for (let j = Math.max(0, Math.ceil(j0-dy)); j <= Math.min(Ny-1,j0+dy); j++) {
+      for (let i = Math.max(0, Math.ceil(i0-dx)); i <= Math.min(Nx-1,i0+dx); i++) {
+        const d = ((i-i0)*W/Nx)**2 + ((j-j0)*D/Ny)**2;
+        if (d >= min) continue;
+        if (!ad.includes(this.kesittekiYapi(j*Nx+i))) continue;
+        const satir = Math.min(j, this.sonYanki[i]);
+        if (satir < 0 || !ad.includes(this.kesittekiYapi(satir*Nx+i))) continue;
+        min = d;
+        sonuc = { x: W*(0.5-(i+0.5)/Nx), y: D*(satir+0.5)/Ny };
+      }
+    }
+    return sonuc;
+  }
+
   /** Etiketler: sono-anatomi adımı (3.) ve o anki adımın etiketlerinden düzlemde ve alanda kalanlar */
   etiketler(pz) {
     const blok = this.app.blok;
@@ -830,10 +868,23 @@ export class SanalUSG {
         if (gor.has(ilk)) continue;
         const r = p.clone().sub(pz.S);
         if (Math.abs(r.dot(pz.mz)) > 0.006) continue;
-        const x = r.dot(pz.u), y = r.dot(pz.b);
+        let x = r.dot(pz.u), y = r.dot(pz.b);
+        const ad = blok.usgYapilar?.get(p);
+        if (ad) {
+          const kok = ad === 'Roots_of_brachial_plexusr';
+          if (kok && Math.abs(r.dot(pz.mz)) > 0.0025) continue;
+          // Kemik merkezini gölgede işaretlemek yerine korteksin ilk
+          // yankısını bul. Plevrayı yalnız açık bir akustik pencerede göster.
+          const yer = this.yapidaBul(x,y,ad, kok ? 0.001 : ad === 'Pleura' ? 0.012 : 0.003);
+          if (!yer) continue;
+          ({x,y} = yer);
+        } else if (blok.usgYapilar && Math.abs(r.dot(pz.mz)) > 0.0015) continue;
         if (Math.abs(x) > this.W / 2 || y < 0.001 || y > this.D) continue;
+        const sutun = Math.min(this.Nx-1, Math.floor((0.5-x/this.W)*this.Nx));
+        if (Math.floor(y/this.D*this.Ny) > this.sonYanki[sutun]) continue;
         gor.add(ilk);
-        liste.push({ metin: ilk.length > 28 ? ilk.slice(0, 27) + '…' : ilk, x, y, renk });
+        const sol = this.app.prob.serbest ? undefined : blok.usgSol?.get(p);
+        liste.push({ sol, metin: ilk.length > 28 ? ilk.slice(0, 27) + '…' : ilk, x, y, renk });
       }
     }
     return liste;
@@ -911,7 +962,7 @@ export class SanalUSG {
       // hedef (yalnız düzleme yakınsa)
       for (const hedef of hedefler) {
         const r = hedef.position.clone().sub(pz.S);
-        if (Math.abs(r.dot(pz.mz)) < 0.005) {
+        if (Math.abs(r.dot(pz.mz)) < 0.0015) {
           const [hx, hy] = ekran(r.dot(pz.u), r.dot(pz.b));
           c.strokeStyle = '#' + hedef.material.color.getHexString(); c.lineWidth = 2 * f;
           c.beginPath(); c.arc(hx, hy, 6 * f, 0, Math.PI * 2); c.stroke(); c.lineWidth = f;
@@ -922,12 +973,9 @@ export class SanalUSG {
       const sirali = etk.map((e) => ({ ...e, p: ekran(e.x, e.y) })).sort((a, b2) => a.p[1] - b2.p[1]);
       c.font = yazi(600, 11.5);
       const KH = 18 * f;
+      const bos = 5*f;
       for (const e of sirali) {
         let [ax, ay] = e.p;
-        // Ölçeğe göre C5/C6 işaretini hipoekoik merkezin dışında bırak.
-        if (this.app.blokTanim.id === 'interskalen' && /^(C5|C6)$/.test(e.metin)) {
-          ax += 0.0024 / W * pw * (ax > x0 + pw / 2 ? 1 : -1);
-        }
         const tw2 = Math.min(pw - 6*f, c.measureText(e.metin).width + 10*f);
         // İki kenarda da en yakın boş satırı ara. Kutular anatomik işaretleri örtmesin.
         let bx, by, sola, en = Infinity;
@@ -938,14 +986,29 @@ export class SanalUSG {
             for (const yon of j === 0 ? [1] : [-1, 1]) {
               const y = Math.max(ust + 2*f, Math.min(ust + ph - KH - 2*f, ay - KH/2 + yon*j*(KH + 2*f)));
               const cakisma = yerlesik.some(o => x < o.x + o.w + f && x + tw2 + f > o.x && y < o.y + KH + f && y + KH + f > o.y);
-              const kapali = sirali.some(({p: [px, py]}) => px >= x-5*f && px <= x+tw2+5*f && py >= y-5*f && py <= y+KH+5*f);
+              const kapali = sirali.some(({p: [px, py]}) => px >= x-bos && px <= x+tw2+bos && py >= y-bos && py <= y+KH+bos);
               const ters = sol ? ax < uc : ax > uc;
-              const puan = Math.hypot(ax - uc, 1.5*(ay - y - KH/2)) + f*((cakisma ? 5000 : 0) + (kapali ? 1000 : 0) + (ters ? 60 : 0));
+              // Aynı kenardaki işaretlerin düşey sırasını koru.
+              const capraz = e.sol !== undefined && yerlesik.some(o => sol === o.sol && y < o.y);
+              const tercih = e.sol !== undefined && e.sol !== sol;
+              const puan = Math.hypot(ax - uc, 1.5*(ay - y - KH/2)) +
+                f*((cakisma ? 5000 : 0) + (kapali ? 1000 : 0) + (ters ? 60 : 0) +
+                  (tercih ? 220 : 0) + (capraz ? 130 : 0));
               if (puan < en) { en = puan; bx = x; by = y; sola = sol; }
             }
           }
         }
-        yerlesik.push({ x: bx, y: by, w: tw2 });
+        if (this.app.blokTanim.id === 'interskalen' && /^(C5|C6)$/.test(e.metin)) {
+          // Koyu odağı açıkta bırakırken uç daima aynı kök üzerinde kalsın.
+          const yon = sola ? -1 : 1;
+          const i = Math.floor((0.5 - e.x/W)*Nx), j = Math.floor(e.y/D*Ny);
+          for (let d = 1; d*W/Nx <= 0.0017; d++) {
+            const k = i + yon*d;
+            if (k < 0 || k >= Nx || this.kesittekiYapi(j*Nx+k) !== 'Roots_of_brachial_plexusr') break;
+            ax = x0 + (k+0.5)*pw/Nx;
+          }
+        }
+        yerlesik.push({ x: bx, y: by, w: tw2, sol: sola });
         c.strokeStyle = e.renk; c.globalAlpha = 0.9;
         c.beginPath(); c.moveTo(ax, ay); c.lineTo(sola ? bx + tw2 : bx, by + KH / 2); c.stroke();
         c.globalAlpha = 1;

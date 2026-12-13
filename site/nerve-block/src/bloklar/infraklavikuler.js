@@ -18,13 +18,89 @@ const VEN = 'Axillary_veinr';
 const PK = 'Posterior_cord_of_brachial_plexusr';
 const MED = 'Median_nerver';
 const ULN = 'Ulnar_nerver';
-const KORDLAR = [PK, MED, ULN, 'Radial_nerver', 'Axillary_nerver',
-  'Anterior_division_of_superior_trunk_of_brachial_plexusr', 'Posterior_division_of_superior_trunk_of_brachial_plexusr',
-  'Anterior_division_of_middle_trunk_of_brachial_plexusr', 'Posterior_division_of_middle_trunk_of_brachial_plexusr',
-  'Anterior_division_of_inferior_trunk_of_brachial_plexusr', 'Posterior_division_of_inferior_trunk_of_brachial_plexusr'];
+const LK = 'Lateral_cord_schematic', MK = 'Medial_cord_schematic';
+const KORDLAR = [LK, MK, PK];
+const on = ['superior','middle','inferior'].map(t => 'Anterior_division_of_' + t + '_trunk_of_brachial_plexusr');
+const arka = on.map(ad => ad.replace('Anterior','Posterior'));
+const lateral = L({ tr: 'Lateral kord', en: 'Lateral cord', es: 'Fascículo lateral' });
+const medial = L({ tr: 'Medial kord', en: 'Medial cord', es: 'Fascículo medial' });
 const PMJ = ['Clavicular_head_of_pectoralis_major_muscler', 'Sternocostal_head_of_pectoralis_major_muscler'];
 const PMI = 'Pectoralis_minor_muscler';
 const KLAV = 'Clavicler';
+
+// Kaynakta arterin önünü deltoid örtüyor. Bu dersin şematik kesitinde
+// pektoral katmanları göğüs duvarına, kordları arter çevresine uyarla.
+// Kaynak probunun kraniyal, derin ve medial eksenleri ile çalışılır.
+function aksilla(a, ref) {
+  const yumusak = THREE.MathUtils.smoothstep;
+  const agirlik = z => 1 - yumusak(Math.abs(z), 5, 28);
+  const kas = (ad, dx, derinlik) => a.kesitUyarla(ref, ad, (x,y,z) => {
+    const w = agirlik(z) * yumusak(x,-52,-15) * (1 - yumusak(x,28,75));
+    return [w * dx, w * (derinlik(x+dx,y)-y)];
+  }, 0.003);
+  kas('Clavicular_part_of_deltoid_muscler', 22, (x,y) => y + 9);
+  kas(PMJ[0], 20, (x,y) => 11.5 + 0.45*x + 0.4*(y-10));
+  kas(PMI, 15, (x,y) => 18.1 + 0.42*x + 0.5*(y-24));
+  // Kordların devamındaki sinirleri birlikte taşı, uçlarda kaymayı söndür.
+  const kaydir = (adlar, dx, dy) => a.kesitUyarla(ref, adlar, (x,y,z) => {
+    const w = agirlik(z) * (1 - yumusak(Math.hypot(x,y),63,100));
+    return [w*dx, w*dy];
+  });
+  kaydir([PK, 'Radial_nerver', 'Superior_subscapular_nerver', 'Inferior_subscapular_nerver',
+    'Thoracodorsal_nerver', ...arka.slice(0,2)], -6.9, -10.7);
+  kaydir([on[0], on[1], 'Lateral_pectoral_nerver'], -4.1, -7.1);
+  kaydir(on[2], 0.6, 1.5);
+  kaydir(arka[2], -9, 4.5);
+  kaydir('Cephalic_veinr', -2, 5.4);
+  const S = ref.S.clone().addScaledVector(ref.u,0.003);
+  const u = ref.u.clone().addScaledVector(ref.b,0.25).normalize();
+  const b = ref.b.clone().addScaledVector(ref.u,-0.25).normalize();
+  const deri = a.deriVur(S.clone().addScaledVector(b,-0.05),b);
+  return { ...ref, S: deri.p, u, b, n: b.clone().negate() };
+}
+
+// Kaynakta ayrı lateral ve medial kordlar yok. Kordları kısa, kapalı
+// hacimler olarak kur. Bu uyarlama yalnız infraklaviküler derse aittir.
+function kordlariKur(a, P) {
+  const anat = a.anat;
+  const nokta = ([x,y,z]) => P.S.clone().addScaledVector(P.u,x/1000)
+    .addScaledVector(P.b,y/1000).addScaledVector(P.mz,z/1000);
+  function kord(ad, isim, yol) {
+    const merkez = new THREE.CatmullRomCurve3(yol.map(nokta));
+    const g = new THREE.CylinderGeometry(0.00145,0.00145,0.002,20,40);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const p = merkez.getPoint(THREE.MathUtils.clamp((pos.getY(i)*1000+1)/2,0,1));
+      p.addScaledVector(P.u,pos.getX(i)).addScaledVector(P.b,pos.getZ(i));
+      pos.setXYZ(i,p.x,p.y,p.z);
+    }
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g,anat.parts.get(PK).material.clone());
+    m.name = ad;
+    m.userData = { layer: 'sinir', ad: isim, aciklama: '', baseColor: anat.parts.get(PK).userData.baseColor,
+      baseOpacity: 1, source: 'türetilmiş' };
+    anat.parts.set(ad,m);
+    anat.byLayer.sinir.push(m);
+    anat.root.add(m);
+  }
+  // Distal dalların kaynakta kord olarak kullanılan proksimal bölümlerini
+  // geriye al. Uzak seyri koruyup kesitte çift sinir görüntüsünü önle.
+  function dal(ad, son) {
+    const uc = a.uc(ad, P.mz, () => true, 0.018);
+    const v = nokta(son).sub(uc).multiplyScalar(1000);
+    const duzey = uc.clone().sub(P.S).dot(P.mz)*1000;
+    a.kesitUyarla(P, ad, (x,y,z) => {
+      const w = THREE.MathUtils.clamp((z+37)/(duzey+37),0,1);
+      return [w*v.dot(P.u), w*v.dot(P.b), w*v.dot(P.mz)];
+    });
+  }
+  const latSon = [4.8,27.1,-8], medSon = [-5,36.5,-8];
+  dal(MED, latSon);
+  dal(ULN, medSon);
+  dal('Axillary_nerver', [1.5,39,-7]);
+  kord(LK, lateral, [latSon, [8,25,-4], [10.5,24,0], [14.4,23.25,4], [17.5,22.8,7]]);
+  kord(MK, medial, [medSon, [-1,35,-4], [2.5,32.8,0], [7,31,5], [13,30,10], [20,27,16]]);
+}
 
 function kur(anat, isaretler) {
   const a = new Arac(anat);
@@ -47,40 +123,37 @@ function kur(anat, isaretler) {
   };
   const kayma = 0.021 - (klavKenar(P) - 0.004);
   if (kayma > 0) P = a.probYerlestir(A0.clone().addScaledVector(P.u, -kayma), P.n, yukari, { bas: 0.12, enCokDer: 3 });
+  P = aksilla(a,P);
+  kordlariKur(a,P);
+  // Serratus anteriorun yüzeyel kenarını kordlardan ayır. İkinci
+  // kaburgaya tutunan uçları ve kasın derin yüzünü yerinde bırak.
+  const yumusak = THREE.MathUtils.smoothstep;
+  a.kesitUyarla(P, 'Serratus_anterior_muscler', (x,y,z) => {
+    const w = yumusak(z, 1, 9) * (1-yumusak(z,14,18.5))
+      * yumusak(x,2,10) * (1-yumusak(x,23,34)) * (1-yumusak(y,33,44));
+    return [0, 5.6*w];
+  }, 0.002);
+
   const { S, n, b, u } = P;
   const kesit = a.kesitci(P, { derinlik: 0.07, yariGenislik: 0.03 });
   const yakinA = (r) => (v) => v.distanceTo(A0) < r;
-  const Ak = kesit(ART, 0.004) || A0;
+  const Ak = a.kesitIci(P, ART, kesit(ART, 0.004) || A0);
   const Vk = a.kesitIci(P, VEN, kesit(VEN, 0.004, yakinA(0.03)));
   const Pmj = a.kesitIci(P, PMJ, kesit(PMJ, 0.004));
   const Pmi = a.kesitIci(P, PMI, kesit(PMI, 0.004));
   const Pkk = a.kesitIci(P, PK, kesit(PK, 0.005, yakinA(0.03)));
-  const Mk = kesit(MED, 0.005, yakinA(0.03));
-  const Uk = kesit(ULN, 0.005, yakinA(0.03));
-  const Pl = kesit('Pleura', 0.004);
+  const Lk = a.kesitIci(P, LK, Ak.clone().addScaledVector(u,0.005));
+  const MedK = a.kesitIci(P, MK, Ak.clone().addScaledVector(u,-0.005));
+  const Pl = a.kesitIci(P, 'Pleura', kesit('Pleura', 0.004), {levha:true, derinlik:0.055});
   const Kb = kesit(['Second_ribr', 'Third_ribr'], 0.004);
 
-  // Hedef: arterin derin (posterior) kenarının ~2,5 mm ötesi ("saat 6")
+  // Arterin arka duvarının kraniyal tarafı.
   // Arka duvarı doğrudan kesit ışınında bul; komşu kesitlerin en derin noktasını alma.
   const yan = Ak.clone().sub(S).dot(u);
   const artDerin = a.isinDerinlik(P, ART, yan)[1] ?? Ak.clone().sub(S).dot(b) + 0.004;
-  const T = S.clone().addScaledVector(u, yan).addScaledVector(b, artDerin + 0.0025);
+  const T = S.clone().addScaledVector(u, yan + 0.0025).addScaledVector(b, artDerin + 0.002);
 
-  // İğne: kraniyalden in-plane; klavikulaya çarpmayan en yatık açı
-  const klavMesh = anat.parts.get(KLAV);
-  const klavCarpar = (E) => {
-    if (!klavMesh) return false;
-    const yon = T.clone().sub(E);
-    const L = yon.length();
-    a.ray.set(E, yon.normalize());
-    const h = a.ray.intersectObject(klavMesh, false)[0];
-    return !!h && h.distance < L;
-  };
-  let ig = null;
-  for (const aci of [50, 55, 60, 65, 70, 75]) {
-    ig = a.igneYolu(P, T, { aci, enAz: 0.003, enCok: 0.015 });
-    if (!klavCarpar(ig.E)) break;
-  }
+  const ig = a.igneYolu(P, T, { aci: 60, enAz: 0.002, enCok: 0.005 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
   const arterDerinlikCm = Ak.clone().sub(S).dot(b) * 100;
   const hedefDerinlikCm = T.clone().sub(S).dot(b) * 100;
@@ -94,9 +167,9 @@ function kur(anat, isaretler) {
 
   const { grup, objects } = a.nesneler(P, {
     E, T,
-    kesitDerinlik: 0.065,
-    // U'nun kaudal kolu, venin altında medial kordu temsil eden ulnar sinir başlangıcını izler.
-    la: { tohum: [T], boyut: new THREE.Vector3(0.014, 0.0105, 0.014), kas: 5, plan: [ART, ULN] },
+    kesitDerinlik: 0.05,
+    // Yayılımda üç kord ve arter aynı düzlemde sınır oluşturur.
+    la: { tohum: [T], boyut: new THREE.Vector3(0.014, 0.0105, 0.014), kas: 5, pay: 0.00048, plan: [ART, ...KORDLAR], engel: [PMI] },
     isaretler: [[korDeri, 0xffe14d], [klavDeri, 0xffe14d], [S, 0x35e07a]],
   });
 
@@ -108,7 +181,7 @@ function kur(anat, isaretler) {
   const probUst = S.clone().addScaledVector(n, 0.1);
   const isaretNokta = S.clone().addScaledVector(u, 0.0215).addScaledVector(n, 0.011);
   const kesitNokta = S.clone().addScaledVector(b, 0.055).addScaledVector(u, -0.019);
-  const odak = [ART, VEN, ...KORDLAR, ...PMJ, PMI, 'Cephalic_veinr', 'Thoraco-acromial_arteryr',
+  const odak = [ART, VEN, ...KORDLAR, ...on, ...arka, ...PMJ, PMI, 'Cephalic_veinr', 'Thoraco-acromial_arteryr',
     'Lateral_pectoral_nerver', 'Medial_pectoral_nerver'];
   const katmanYakin = { deri: 0.25, kas: 0.35, sinir: 1, arter: 1, ven: 0.8, kemik: 0.3, organ: 0.15 };
 
@@ -133,19 +206,19 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Kordlar ve aksiller arter', en: 'Cords and axillary artery', es: 'Fascículos y arteria axilar' }),
       metin: L({
-        tr: 'İnfraklaviküler bölgede pleksus kordlar düzeyindedir. Lateral, medial ve posterior kordlar aksiller arterin 2. kısmını çevreler ve pektoralis minörün derininde yer alır; adlarını artere göre konumlarından alırlar. Aksiller ven arterin kaudal-medialindedir. Derinde kaburgalar ve plevra vardır. Bu modelde lateral ve medial kord ayrı çizilmemiştir: median ve ulnar sinirlerin başlangıç kısımları onların yerini gösterir; posterior kord modelde vardır.',
-        en: 'In the infraclavicular region the plexus is at the level of the cords. The lateral, medial and posterior cords surround the second part of the axillary artery and lie deep to pectoralis minor; they are named for their position relative to the artery. The axillary vein lies caudal and medial to the artery. Deeper lie the ribs and pleura. In this model the lateral and medial cords are not drawn separately: the initial segments of the median and ulnar nerves mark their positions; the posterior cord is present in the model.',
-        es: 'En la región infraclavicular el plexo está a nivel de los fascículos. Los fascículos lateral, medial y posterior rodean la segunda porción de la arteria axilar y se sitúan profundos al pectoral menor; deben su nombre a su posición respecto a la arteria. La vena axilar se sitúa caudal y medial a la arteria. En profundidad están las costillas y la pleura. En este modelo los fascículos lateral y medial no están dibujados por separado: los segmentos iniciales de los nervios mediano y cubital indican su posición; el fascículo posterior sí está en el modelo.',
+        tr: `Pektoralis minörün derininde lateral, medial ve posterior kordlar aksiller arterin ikinci kısmı çevresinde yer alır. Aksiller ven arterin kaudal ve medialindedir. Bu derste lateral ve medial kordlar şematik olarak eklenmiş, posterior kord ve çevre dokuların konumu uyarlanmıştır. Distal dallanmanın tamamı gösterilmez.`,
+        en: `The lateral, medial and posterior cords surround the second part of the axillary artery deep to pectoralis minor. The axillary vein lies caudal and medial to the artery. The lateral and medial cords are schematic additions. The posterior cord and surrounding tissues have been repositioned. Distal branching is incomplete.`,
+        es: `Los fascículos lateral, medial y posterior rodean la segunda porción de la arteria axilar, en profundidad al pectoral menor. La vena axilar es caudal y medial a la arteria. Se añadieron los fascículos lateral y medial de forma esquemática y se adaptó la posición del posterior y los tejidos vecinos. La ramificación distal es incompleta.`,
       }),
       katman: { deri: 0.3, kas: 0.5, sinir: 1, arter: 1, ven: 0.8, kemik: 0.9, organ: 0.2 },
-      vurgu: [PK, MED, ULN],
+      vurgu: KORDLAR,
       odak,
       goster: [],
       etiket: etiketler(orta, [
         [L({ tr: 'Aksiller arter', en: 'Axillary artery', es: 'Arteria axilar' }), Ak, KIRMIZI],
         [L({ tr: 'Aksiller ven', en: 'Axillary vein', es: 'Vena axilar' }), Vk || a.merkez(VEN), MAVI],
-        [L({ tr: 'Posterior kord', en: 'Posterior cord', es: 'Fascículo posterior' }), a.merkez(PK), SARI],
-        [L({ tr: 'Median sinir başlangıcı\n(lateral + medial kord yerine)', en: 'Origin of median nerve\n(in place of lateral + medial cord)', es: 'Origen del nervio mediano\n(en lugar de fascículos lateral + medial)' }), a.merkez(MED, yakinA(0.03)), SARI],
+        [L({ tr: 'Posterior kord', en: 'Posterior cord', es: 'Fascículo posterior' }), Pkk, SARI],
+        [lateral, Lk, SARI], [medial, MedK, SARI],
         [L({ tr: 'Pektoralis minör', en: 'Pectoralis minor', es: 'Pectoral menor' }), a.merkez(PMI, (v) => Math.abs(v.x - xP) < 0.012), KAS],
         [L({ tr: 'Korakoid', en: 'Coracoid', es: 'Coracoides' }), kor, KEMIK],
       ], { olcek: 0.6, uzaklik: 0.05 }),
@@ -155,12 +228,12 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Sono-anatomi', en: 'Sonoanatomy', es: 'Sonoanatomía' }),
       metin: L({
-        tr: 'Parasagital kesitte yüzeyelden derine pektoralis majör ve pektoralis minör görülür. Minörün altında aksiller arter kısa eksende yuvarlak ve pulsatildir; ven arterin kaudalinde, basıyla kollabe olur. Kordlar arterin çevresinde hiperekoik yapılardır: klasik olarak lateral kord arterin kraniyalinde, posterior kord derininde, medial kord arter ile ven arasındadır; bireysel farklılık sıktır. En derinde plevra solunumla kayan parlak bir hattır.',
-        en: 'In the parasagittal view, pectoralis major and pectoralis minor are seen from superficial to deep. Beneath the minor, the axillary artery is round and pulsatile in short axis; the vein lies caudal to the artery and collapses with pressure. The cords are hyperechoic structures around the artery: classically the lateral cord is cranial to the artery, the posterior cord deep to it, and the medial cord between artery and vein; individual variation is common. Deepest, the pleura is a bright line sliding with respiration.',
-        es: 'En el corte parasagital se ven, de superficial a profundo, el pectoral mayor y el pectoral menor. Bajo el menor, la arteria axilar es redonda y pulsátil en eje corto; la vena es caudal a la arteria y se colapsa con la presión. Los fascículos son estructuras hiperecoicas alrededor de la arteria: clásicamente el fascículo lateral es craneal a la arteria, el posterior profundo a ella y el medial entre la arteria y la vena; la variabilidad individual es frecuente. En lo más profundo, la pleura es una línea brillante que se desliza con la respiración.',
+        tr: `Solda kraniyal, sağda kaudal taraf yer alır. Pektoralis majör ve minörün derininde aksiller arter ve ven seçilir. Bu örnekte lateral kord arterin kraniyalinde, posterior kord arkasında, medial kord ise kaudal ve derinindedir. Kordların konumu kişiden kişiye değişir. Venin basıyla kapanması simüle edilmez.`,
+        en: `Cranial is on the left and caudal on the right. The axillary vessels lie deep to pectoralis major and minor. In this example the lateral cord is cranial to the artery, the posterior cord behind it and the medial cord caudal and deep to it. Positions vary. Venous compression is not simulated.`,
+        es: `La izquierda es craneal y la derecha caudal. Los vasos axilares están profundos a los pectorales mayor y menor. En este ejemplo el fascículo lateral está craneal a la arteria, el posterior detrás y el medial caudal y profundo a ella. Las posiciones varían. No se simula la compresión venosa.`,
       }),
       katman: katmanYakin,
-      vurgu: [PK, MED, ULN],
+      vurgu: KORDLAR,
       odak,
       goster: ['kesit'],
       etiket: etiketler(yakin, [
@@ -169,7 +242,7 @@ function kur(anat, isaretler) {
         [L({ tr: 'Aksiller arter', en: 'Axillary artery', es: 'Arteria axilar' }), Ak, KIRMIZI],
         [L({ tr: 'Aksiller ven', en: 'Axillary vein', es: 'Vena axilar' }), Vk, MAVI],
         [L({ tr: 'Posterior kord', en: 'Posterior cord', es: 'Fascículo posterior' }), Pkk, SARI],
-        [L({ tr: 'Ulnar sinir başlangıcı\n(medial kord yerine)', en: 'Origin of ulnar nerve\n(in place of medial cord)', es: 'Origen del nervio cubital\n(en lugar del fascículo medial)' }), Uk, SARI],
+        [lateral, Lk, SARI], [medial, MedK, SARI],
         [L({ tr: 'Plevra', en: 'Pleura', es: 'Pleura' }), Pl, ORGAN],
       ], { olcek: 0.45, uzaklik: 0.04 }),
       etiketOlcek: 0.45,
@@ -198,17 +271,21 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Arterin arkasındaki hedef', en: 'Target behind the artery', es: 'Objetivo detrás de la arteria' }),
       metin: L({
-        tr: 'Klasik parasagital yaklaşımda iğne pektoralis majör ve minörden geçer. Bu modelde hesaplanan yol her iki kası da atladığı için iğne, giriş noktası ve açı gösterilmiyor. İşaret, aksiller arterin arkasındaki hedefi (saat 6) gösterir.',
-        en: 'The classic parasagittal approach traverses pectoralis major and minor. The computed path misses both muscles in this model, so the needle, entry point and angle are omitted. The marker shows the target behind the axillary artery (6 o’clock).',
-        es: 'El abordaje parasagital clásico atraviesa los pectorales mayor y menor. En este modelo, la trayectoria calculada no atraviesa ninguno de los dos, por lo que se omiten la aguja, la entrada y el ángulo. El marcador indica el objetivo detrás de la arteria axilar (las 6).',
+        tr: `Şematik iğne çizgisi kraniyalden kaudale, pektoralis majör ve minör içinden geçerek aksiller arterin arka duvarı ile posterior kord arasındaki hedefe uzanır. Giriş yeri ve açı yalnızca bu modele aittir.`,
+        en: `The schematic needle runs from cranial to caudal through pectoralis major and minor towards the space between the posterior arterial wall and the posterior cord. The entry point and angle are specific to this model.`,
+        es: `La aguja esquemática pasa de craneal a caudal a través de los pectorales mayor y menor hacia el espacio entre la pared posterior de la arteria y el fascículo posterior. La entrada y el ángulo son específicos de este modelo.`,
       }),
       katman: katmanYakin,
       vurgu: [],
       odak,
-      goster: ['prob', 'kesit', 'hedef'],
+      goster: ['prob', 'kesit', 'igne', 'giris', 'hedef'],
+      usgYalniz: true,
       probSaydam: true,
       etiket: etiketler(yakin, [
-        [L({ tr: 'Hedef: arterin arkası\n("saat 6")', en: 'Target: behind the artery\n("6 o\'clock")', es: 'Objetivo: detrás de la arteria\n("las 6")' }), T, CAMGOBEGI],
+        [L({ tr: 'Pektoralis majör', en: 'Pectoralis major', es: 'Pectoral mayor' }), Pmj, KAS],
+        [L({ tr: 'Pektoralis minör', en: 'Pectoralis minor', es: 'Pectoral menor' }), Pmi, KAS],
+        [L({ tr: 'Posterior kord', en: 'Posterior cord', es: 'Fascículo posterior' }), Pkk, SARI],
+        [L({ tr: 'Hedef\narterin arkasında', en: 'Target\nbehind artery', es: 'Objetivo\ndetrás de la arteria' }), T, CAMGOBEGI],
         [L({ tr: 'Aksiller arter', en: 'Axillary artery', es: 'Arteria axilar' }), Ak, KIRMIZI],
         [L({ tr: 'Plevra', en: 'Pleura', es: 'Pleura' }), Pl, ORGAN],
       ], { olcek: 0.45, uzaklik: 0.04 }),
@@ -218,18 +295,20 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Lokal anestezik yayılımı', en: 'Local anesthetic spread', es: 'Distribución del anestésico local' }),
       metin: L({
-        tr: 'Arterin arkasına yapılan tek enjeksiyonla ilaç çoğu zaman arterin çevresinde "U" biçiminde yayılır ve üç kordu birlikte sarar. Bu modelde posterior kord normalden derinde durduğu için gösterilen yayılımın dışında kalır. Yayılım yetersizse iğne lateral ve medial kord çevresine yeniden yönlendirilebilir. Aspirasyon ve küçük bölünmüş dozlarla enjeksiyon; damar içi enjeksiyon ve (düşük de olsa) pnömotoraks riski unutulmamalı. Diyafram felci interskalen ve supraklavikülere göre daha seyrektir. İlaç ve hacim kurum protokolüne göre belirlenir.',
-        en: 'With a single injection behind the artery, the LA often spreads around the artery in a "U" shape and surrounds all three cords together. In this model the posterior cord sits deeper than usual, so it lies outside the illustrated spread. If spread is insufficient, the needle can be redirected around the lateral and medial cords. Aspirate and inject in small divided doses; keep in mind the risk of intravascular injection and (albeit low) pneumothorax. Diaphragmatic paralysis is less frequent than with interscalene and supraclavicular blocks. Drug and volume follow institutional protocol.',
-        es: 'Con una única inyección por detrás de la arteria, el AL suele distribuirse alrededor de la arteria en forma de "U" y rodea los tres fascículos a la vez. En este modelo, el fascículo posterior está más profundo de lo habitual y queda fuera de la distribución ilustrada. Si la distribución es insuficiente, la aguja puede redirigirse alrededor de los fascículos lateral y medial. Aspiración e inyección en pequeñas dosis fraccionadas; no olvide el riesgo de inyección intravascular y (aunque bajo) de neumotórax. La parálisis diafragmática es menos frecuente que en los bloqueos interescalénico y supraclavicular. El fármaco y el volumen se ajustan al protocolo del centro.',
+        tr: `Lokal anestezik, aksiller arterin arkasından başlayarak iki yanına doğru yayılır. Renkli kesitte mavi alanı üç kordun konumuyla karşılaştırın. Yayılım şematiktir. Tek enjeksiyonla tüm kordların çevrelenmesi garanti edilemez. Damar içi enjeksiyon ve pnömotoraks riski vardır.`,
+        en: `The simulated injectate spreads from behind the axillary artery towards both sides. Compare the blue area with the three cords. A single injection does not guarantee coverage of all cords. Risks include intravascular injection and pneumothorax.`,
+        es: `El líquido simulado se distribuye desde detrás de la arteria axilar hacia ambos lados. Compare la zona azul con los tres fascículos. Una inyección única no garantiza cubrir los tres. Existen riesgos de inyección intravascular y de neumotórax.`,
       }),
       katman: katmanYakin,
-      vurgu: [PK, MED, ULN],
+      vurgu: KORDLAR,
       odak,
-      goster: ['prob', 'kesit', 'hedef', 'la'],
+      goster: ['prob', 'kesit', 'igne', 'hedef', 'la'],
+      usgYalniz: true,
       probSaydam: true,
       etiket: etiketler(yakin, [
         [L({ tr: 'Lokal anestezik\narterin arkasında "U" biçiminde', en: 'Local anesthetic\nbehind the artery, "U" shape', es: 'Anestésico local\ndetrás de la arteria, en "U"' }), T, CAMGOBEGI],
         [L({ tr: 'Aksiller arter', en: 'Axillary artery', es: 'Arteria axilar' }), Ak, KIRMIZI],
+        [lateral, Lk, SARI], [medial, MedK, SARI],
         [L({ tr: 'Posterior kord', en: 'Posterior cord', es: 'Fascículo posterior' }), Pkk, SARI],
       ], { olcek: 0.45, uzaklik: 0.04 }),
       etiketOlcek: 0.45,
@@ -245,7 +324,9 @@ function kur(anat, isaretler) {
       en: `axillary artery depth ≈ ${fmt(arterDerinlikCm)} cm, target (behind the artery) ≈ ${fmt(hedefDerinlikCm)} cm`,
       es: `profundidad de la arteria axilar ≈ ${fmt(arterDerinlikCm)} cm, objetivo (detrás de la arteria) ≈ ${fmt(hedefDerinlikCm)} cm`,
     }),
-    kesitBulundu: { arter: !!kesit(ART, 0.004), ven: !!Vk, posteriorKord: !!Pkk, ulnar: !!Uk, pektoralisMajor: !!Pmj, pektoralisMinor: !!Pmi, plevra: !!Pl },
+    kesitBulundu: { arter: !!kesit(ART, 0.004), ven: !!Vk, posteriorKord: !!Pkk, lateralKord: !!Lk, medialKord: !!MedK, pektoralisMajor: !!Pmj, pektoralisMinor: !!Pmi, plevra: !!Pl },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, A0, Ak, Vk, Pkk, Mk, Uk, Pmj, Pmi, Pl, Kb, kor } };
+  const usgYapilar = new Map([[Ak, ART], [Vk, VEN], [Lk, LK], [MedK, MK], [Pkk, PK], [Pmj, PMJ], [Pmi, PMI]]);
+  const usgSol = new Map([[Pmj,false], [Pmi,false], [Ak,false], [Lk,true], [Pkk,true], [MedK,false], [T,false], [Vk,false]]);
+  return { grup, objects, steps, usgYapilar, usgSol, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, A0, Ak, Vk, Pkk, Lk, MedK, Pmj, Pmi, Pl, Kb, kor } };
 }

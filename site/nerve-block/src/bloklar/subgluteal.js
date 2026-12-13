@@ -225,5 +225,6 @@ function kur(anat, isaretler) {
     }),
     kesitBulundu: { sinir: !!kesit(SIY, 0.004), gluteus: !!Gm, kuadratus: !!Qf, tuberosite: !!It },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Sy, GT, IT } };
+  const usgYapilar = new Map([[Sy, SIY], [Gm, GM], [Qf, QF], [Hm, [BF, ST, SM]], [It, 'Hip_boner'], [Pf, PFK], [Fm, 'Femurr']]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Sy, GT, IT } };
 }

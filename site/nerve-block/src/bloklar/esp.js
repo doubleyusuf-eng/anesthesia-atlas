@@ -261,5 +261,6 @@ function kur(anat) {
     }),
     kesitBulundu: { trapez: !!Tr, rhomboid: !!Rh, erektorSpina: !!dEs, transvers: !!dTp },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Tr, Rh, Es, Tp, tp5: tp5.merkez } };
+  const usgYapilar = new Map([[Tr, TRAP], [Rh, [RMA, RMI]], [Es, ES], [Tp, T5], [Tp6, T6], [Pl, 'Pleura']]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Tr, Rh, Es, Tp, tp5: tp5.merkez } };
 }

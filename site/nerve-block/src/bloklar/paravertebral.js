@@ -17,7 +17,6 @@ export default {
 
 const T4 = 'Vertebra_T4';
 const T5 = 'Vertebra_T5';
-const KTB = 'Costotransverse_ligamentr';
 const PL = 'Pleura';
 const ICN = 'Intercostal_nervesr';
 const SMP = ['Sympathetic_trunkr', 'Ganglia_of_sympathetic_trunkr'];
@@ -296,5 +295,6 @@ function kur(anat) {
     }),
     kesitBulundu: { tp4: !!tp4K, tp5: !!tp5K, kostotransversBag: !!Ktb, plevra: !!plD },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Tp4, Tp5, Ktb, Pl } };
+  const usgYapilar = new Map([[Tp4, T4], [Tp5, T5], [Ktb, 'ktb'], [Pl, PL], [Es, ES]]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Tp4, Tp5, Ktb, Pl } };
 }

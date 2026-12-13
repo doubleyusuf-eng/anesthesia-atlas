@@ -239,5 +239,6 @@ function kur(anat, isaretler) {
     }),
     kesitBulundu: { rektus: !!dRA, arkaKilif: !!dTA && dTA.ust > raAlt - 0.002, sinir: !!sinirK, arter: !!arterK, bagirsak: !!bagirsakK },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, gobek, raK } };
+  const usgYapilar = new Map([[raK, RA], [arterK, IEA], [bagirsakK, 'Jejunum']]);
+  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, gobek, raK } };
 }
