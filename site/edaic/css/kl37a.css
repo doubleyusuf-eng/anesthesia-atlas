@@ -1,0 +1,6 @@
+/* Ders 37a: Pediatrik kalp fizyolojisi ve KKH (stiller kl37a- önekli) */
+[data-viz^="kl37a_"] .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl37a_"] .sk-svg { overflow: hidden; }
+[data-viz^="kl37a_"] .sk-ust { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kl37a-ek[hidden] { display: none; }
+.kl37a-ek button[aria-pressed="true"] { background: var(--accent); }

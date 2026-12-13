@@ -1,0 +1,7 @@
+/* Ders 36e: yalnız bu derse özgü stiller (kl36e- önekli) */
+.kl36e-et { font-weight: 600; fill: var(--ink); }
+.kl36e-tik { cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .kl36e-ak { animation: kl36e-ak 1.6s linear infinite; }
+}
+@keyframes kl36e-ak { to { stroke-dashoffset: -36; } }

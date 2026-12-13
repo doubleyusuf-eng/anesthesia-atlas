@@ -1,0 +1,40 @@
+/* kl36c: yalnız bu derse özgü stiller (kl36c- önekli) */
+[data-viz^="kl36c_"] {
+  --kl36c-deri: color-mix(in srgb, burlywood 78%, var(--paper));
+  --kl36c-yag: color-mix(in srgb, khaki 58%, var(--paper));
+  --kl36c-bag: color-mix(in srgb, tan 42%, var(--paper));
+  --kl36c-kemik: color-mix(in srgb, wheat 62%, var(--paper));
+  --kl36c-kemikkenar: color-mix(in srgb, peru 60%, var(--ink));
+  --kl36c-disk: color-mix(in srgb, lightsteelblue 60%, var(--paper));
+  --kl36c-bos: color-mix(in srgb, skyblue 42%, var(--paper));
+  --kl36c-dura: color-mix(in srgb, steelblue 78%, var(--ink));
+  --kl36c-sinir: color-mix(in srgb, gold 62%, var(--paper));
+  --kl36c-sinirkenar: color-mix(in srgb, darkgoldenrod 80%, var(--ink));
+  --kl36c-arter: color-mix(in srgb, firebrick 85%, var(--paper));
+  --kl36c-ven: color-mix(in srgb, royalblue 72%, var(--paper));
+  --kl36c-metal: color-mix(in srgb, lightslategray 35%, white);
+  --kl36c-metalkenar: color-mix(in srgb, slategray 80%, var(--ink));
+  --kl36c-cam: color-mix(in srgb, lightcyan 35%, var(--paper));
+  --kl36c-govde: color-mix(in srgb, slategray 28%, var(--paper));
+  --kl36c-ekran: color-mix(in srgb, darkslategray 35%, black);
+  --kl36c-izgara: color-mix(in srgb, mediumaquamarine 22%, black);
+  --kl36c-iz: springgreen;
+  --kl36c-isik: whitesmoke;
+  --kl36c-us1: dimgray;
+  --kl36c-us2: gainsboro;
+  --kl36c-sivi: deepskyblue;
+  --kl36c-beyin: color-mix(in srgb, rosybrown 48%, var(--paper));
+  --kl36c-beyinkenar: color-mix(in srgb, rosybrown 60%, var(--ink));
+  --kl36c-bosk: color-mix(in srgb, dodgerblue 62%, var(--paper));
+  --kl36c-bant: color-mix(in srgb, gold 55%, var(--paper));
+}
+[data-viz^="kl36c_"] .sk-t { font-size: 15px; }
+[data-viz^="kl36c_"] .sk-t.sk-k { font-size: 14px; }
+[data-viz^="kl36c_"] .sk-svg { display: block; max-width: 760px; margin-inline: auto; }
+[data-viz^="kl36c_"] .kl36c-h .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl36c_"] .kl36c-e .sk-t { fill: var(--kl36c-isik); paint-order: stroke; stroke: black; stroke-width: 3px; stroke-linejoin: round; }
+[data-viz^="kl36c_"] .kl36c-buyuk .sk-t { font-size: 24px; }
+.kl36c-ek { margin-bottom: .5rem; }
+.kl36c-gizli .btn-row { display: none; }
+.kl36c-hong .sk-param { display: none; }
+[data-viz="kl36c_secim"] [data-yon] { cursor: pointer; }

@@ -1,0 +1,26 @@
+/* Ders 36d: Pediatrik ekstremite blokları (stiller kl36d- önekli) */
+[data-viz^="kl36d_"] {
+  --kl36d-kas: #dc9a8f; --kl36d-kask: #a3554c; --kl36d-lif: #b86d63;
+  --kl36d-kemik: #f3e8cf; --kl36d-kemikk: #9c8a62;
+  --kl36d-sinir: #f2c83f; --kl36d-sinirk: #8f6b0e;
+  --kl36d-arter: #cf4740; --kl36d-ven: #4f7dbd; --kl36d-ciger: #efb3b0; --kl36d-cigerk: #b8625f;
+  --kl36d-deri: #f3d9c4; --kl36d-derik: #b58a6b; --kl36d-yag: #f8ebc4;
+  --kl36d-metal: #cfd5da; --kl36d-metalk: #59636b; --kl36d-govde: #e4e7ea; --kl36d-tendon: #fbf7ec;
+  /* ultrason ekranı iki temada da koyudur */
+  --kl36d-usb: #0d1316; --kl36d-usu: #4b5658; --kl36d-usk: #262f32; --kl36d-uslif: #56625f; --kl36d-usf: #c4cfcb;
+  --kl36d-usy: #f3f5ef; --kl36d-usig: #ffffff; --kl36d-usil: #49a7ea; --kl36d-usa: #ff8078; --kl36d-usv: #86b4f2; --kl36d-uss: #d9c274; --kl36d-uscrit: #ff5a4e; --kl36d-uswarn: #ffc052; --kl36d-usok: #7fd99a;
+}
+:root[data-theme="dark"] [data-viz^="kl36d_"] {
+  --kl36d-kas: #8f504a; --kl36d-kask: #d2958c; --kl36d-lif: #b4736b;
+  --kl36d-kemik: #cfc2a2; --kl36d-kemikk: #7b6d4c;
+  --kl36d-sinir: #eac04a; --kl36d-sinirk: #5d4507;
+  --kl36d-ciger: #a3625f; --kl36d-cigerk: #e3a5a1;
+  --kl36d-deri: #54443a; --kl36d-derik: #b8957c; --kl36d-yag: #5f5539;
+  --kl36d-metal: #aab3ba; --kl36d-metalk: #e3e8ec; --kl36d-govde: #39434a; --kl36d-tendon: #ddd6c6;
+}
+.kl36d-h text { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.kl36d-u text { paint-order: stroke; stroke: var(--kl36d-usb); stroke-width: 4px; stroke-linejoin: round; fill: var(--kl36d-usy); }
+.kl36d-ek { margin-bottom: 8px; }
+/* boyun resminde iki giriş izdüşümü (3, 4) ilaç renginde */
+[data-viz="kl36d_boyun"] .sk-cz-p:is([data-p="2"], [data-p="3"]) circle { fill: var(--c-clin); }
+[data-viz="kl36d_boyun"] .sk-cz-p:is([data-p="2"], [data-p="3"]) text { fill: var(--paper); }
