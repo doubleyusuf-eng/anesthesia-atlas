@@ -1,0 +1,41 @@
+/* Dar yerleşimde tablolar satır başlığını ve sonucu birlikte tutar. */
+[id^="ag03b-"] .tbl {table-layout:fixed;margin:1rem 0 1.4rem}
+[id^="ag03b-"] .tbl th,[id^="ag03b-"] .tbl td {white-space:normal;overflow-wrap:anywhere}
+[id^="ag03b-"] .tbl th:first-child {width:38%}
+#ag03b-rejim .tbl th:first-child {width:54%}
+/* Doku kesitleri ve cihaz yüzeyleri sabit, dış etiketler temaya bağlıdır. */
+[data-viz^="ag03b_"] {
+  --ag03b-bone:rgb(248,236,209); --ag03b-rim:rgb(152,112,72);
+  --ag03b-fat:rgb(252,214,135); --ag03b-nerve:rgb(232,164,47);
+  --ag03b-skin:rgb(239,180,142); --ag03b-peach:rgb(252,217,189);
+  --ag03b-muscle:rgb(202,90,86); --ag03b-deep:rgb(143,56,54);
+  --ag03b-pink:rgb(245,183,182); --ag03b-rose:rgb(226,132,133);
+  --ag03b-red:rgb(190,40,59); --ag03b-blue:rgb(44,92,163);
+  --ag03b-vein:rgb(145,179,226); --ag03b-glass:rgb(203,227,241);
+  --ag03b-teal:rgb(0,112,110); --ag03b-fluid:rgb(143,217,208);
+  --ag03b-steel:rgb(80,99,119); --ag03b-grey:rgb(153,171,188);
+  --ag03b-metal:rgb(203,213,221); --ag03b-white:rgb(249,251,250);
+  --ag03b-case:rgb(48,62,78); --ag03b-screen:rgb(13,24,38);
+  --ag03b-grid:rgb(44,61,77); --ag03b-mint:rgb(93,231,179);
+  --ag03b-amber:rgb(255,205,107); --ag03b-alert:rgb(255,128,124);
+}
+[data-viz^="ag03b_"] .sk-svg {width:100%;max-width:none}
+[data-viz^="ag03b_"] .sk-ust .seg {display:flex;flex-wrap:wrap}
+[data-viz^="ag03b_"] .sk-svg .sk-t {font-size:15px;font-variant-numeric:tabular-nums}
+[data-viz^="ag03b_"] .sk-svg .sk-k {font-size:14px}
+[data-viz^="ag03b_"] .sk-svg .sk-buyuk {font-size:17px;font-weight:750}
+[id^="ag03b-"] .sk-ust,[id^="ag03b-"] .sk-alt {min-width:0;overflow-wrap:anywhere}
+[id^="ag03b-"] .sk-ust button {max-width:100%;white-space:normal}
+#ag03b-ozet .ders-gec a {min-width:0;overflow-wrap:anywhere}
+@media(max-width:540px){
+  [id^="ag03b-"] .tbl th,[id^="ag03b-"] .tbl td {padding:9px 6px}
+  [id^="ag03b-"] .tbl thead {display:block}
+  [id^="ag03b-"] .tbl thead tr {display:flex;flex-wrap:wrap}
+  [id^="ag03b-"] .tbl thead th {display:block;flex:1 1 8rem}
+  [id^="ag03b-"] .tbl,[id^="ag03b-"] .tbl tbody,[id^="ag03b-"] .tbl tr,
+  [id^="ag03b-"] .tbl th:first-child,[id^="ag03b-"] .tbl td {display:block;width:100%;box-sizing:border-box}
+  [id^="ag03b-"] .tbl tbody th {border:0;background:var(--chip)}
+  #ag03b-donusum .tbl td::before {content:"Oral / parenteral (mg)";display:block;color:var(--muted);font-size:13px}
+  #ag03b-rejim .tbl td::before {content:"Bazal / talep / kilit";display:block;color:var(--muted);font-size:13px}
+  #ag03b-ozet .ders-gec {display:grid;grid-template-columns:minmax(0,1fr)}
+}
