@@ -569,7 +569,7 @@
         // göstergeler
         const f = pay(), fio = f + (1 - f) * 0.21;
         o('pay').textContent = Math.round(f * 100) + '\x25';
-        o('fio').textContent = '≈ %' + Math.round(fio * 100);
+        o('fio').textContent = '≈ ' + Math.round(fio * 100)+'\x25';
         o('peep').textContent = c === 'hfno' ? '≈ +' + fmt((Qd / 60) * (kapali ? 7 : 3), 1) + ' cmH₂O' : '≈ 0';
         o('gaz').textContent = c === 'hfno' ? '37 °C, fully humidified' : 'cold, dry';
         o('Q').textContent = Qd + ' L/min'; o('PIF').textContent = PIF + ' L/min';

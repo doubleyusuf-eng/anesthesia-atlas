@@ -628,7 +628,7 @@
         const n = { us: 20, kl: 10, mr: 50 }[p.y], a = dar ? 30 : 29, x0 = dar ? 30 : 34, y0 = 34, gor = Math.min(n, Math.floor(t * 28));
         s += S.t(x0, 18, p.y === 'us' ? 'All abnormalities' : 'New injury after surgery', { c: 'b k' });
         for (let i = 0; i < 100; i++) { const x = x0 + (i % 10) * a + a / 2, y = y0 + Math.floor(i / 10) * a + a / 2, on = i < gor, c = on ? (p.y === 'us' && i < 10 ? 'var(--c-basic)' : 'var(--warn)') : 'var(--chip)'; s += `<circle cx="${N(x)}" cy="${N(y)}" r="10" style="fill:${c};stroke:${on ? koyu(c) : 'var(--muted)'};stroke-width:1.5;opacity:${on ? 1 : 0.6}"/>`; }
-        const bx = dar ? 30 : 380, by = dar ? 386 : 120; s += `<text x="${bx}" y="${by}" style="font:800 ${dar ? 40 : 54}px/1 var(--f-display);fill:var(--ink)">${p.y === 'us' ? '5’te 1' : '> %' + n}</text>`;
+        const bx = dar ? 30 : 380, by = dar ? 386 : 120; s += `<text x="${bx}" y="${by}" style="font:800 ${dar ? 40 : 54}px/1 var(--f-display);fill:var(--ink)">${p.y === 'us' ? '1 in 5' : '> ' + n+'\x25'}</text>`;
         if (p.y === 'us') { const yy = by + (dar ? 28 : 44); s += nokta(bx + 9, yy, 8, 'var(--c-basic)') + S.t(bx + 26, yy + 5, 'half were present before surgery too', { c: 'b k' }) + nokta(bx + 9, yy + 28, 8, 'var(--warn)') + S.t(bx + 26, yy + 33, 'the other half', { c: 'b k' }); }
         else s += nokta(bx + 9, by + (dar ? 28 : 44), 8, 'var(--warn)') + S.t(bx + 26, by + (dar ? 33 : 49), p.y === 'kl' ? 'detected clinically' : 'detected by sensitive imaging', { c: 'b k' });
         return s;

@@ -131,7 +131,7 @@
         const rem = x * (1 - reg), cut = 40 + 2.8 * rem;
         cutR.setAttribute('x', cut); cutR.setAttribute('width', 320 - cut + 5);
         lbSag.style.display = cut > 100 - 30 ? 'none' : ''; lbSol.style.display = cut > 280 - 30 ? 'none' : '';
-        kalan.textContent = 'Remaining mass %' + Math.round(100 - rem);
+        kalan.textContent = 'Remaining mass ' + Math.round(100 - rem)+'\x25';
         const asti = x > 80; fb.setAttribute('class', 'f66-n ' + (asti ? 'f66-crit' : 'f66-ok'));
         mk1.setAttribute('transform', `translate(${20 + 320 * x / 90} 0)`);
         fl.textContent = asti ? 'Reserve exceeded (the book does not describe what happens beyond this threshold)' : 'All physiological functions maintained'; fl.setAttribute('class', 'f66-t ' + (asti ? 'f66-tc' : 'f66-to'));
@@ -143,7 +143,7 @@
       } else {
         const md = massD(wk), mr = massR(wk);
         lv2[0].r.setAttribute('width', 280 * md / 100); lv2[1].r.setAttribute('width', 280 * mr / 100);
-        lv2[0].tx.textContent = 'Donor · %' + Math.round(md); lv2[1].tx.textContent = 'Recipient · %' + Math.round(mr);
+        lv2[0].tx.textContent = 'Donor · ' + Math.round(md)+'\x25'; lv2[1].tx.textContent = 'Recipient · ' + Math.round(mr)+'\x25';
         mk2.setAttribute('transform', `translate(${20 + (320 / 12) * wk} 0)`);
         el.querySelector('[data-o=w]').textContent = fmt(wk, 1);
         el.querySelector('[data-a=wk]').textContent = wkRun ? 'Pause' : 'Play';

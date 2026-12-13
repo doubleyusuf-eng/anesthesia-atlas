@@ -291,7 +291,7 @@
       const d = DY.find((q) => q[0] === p.u) || DY[3], n = Math.round(d[1] / 10), g = S.dar ? 21 : 30, x0 = X(0) + (S.dar ? 24 : 40), y0 = YY(110) + (S.dar ? 46 : 50);
       s += Y(S, x0 - 10, y0 - (S.dar ? 22 : 28), S.dar ? 'in 10 patients' : 'clinical bleeding in 10 patients', { c: 'b' });
       for (let i = 0; i < 10; i++) s += damla(x0 + (i % 5) * g, y0 + (i > 4 ? g * 1.25 : 0), g * 0.3, i < n ? 'crit' : 'paper', i < n ? 1 : 0.6);
-      return s + Y(S, x0 - 10, y0 + g * 1.25 + (S.dar ? 28 : 32), '≈%' + d[1], { renk: 'crit', c: 'b' });
+      return s + Y(S, x0 - 10, y0 + g * 1.25 + (S.dar ? 28 : 32), '≈' + d[1]+'\x25', { renk: 'crit', c: 'b' });
     },
     okuma: (p) => { const d = DY.find((q) => q[0] === p.u) || DY[3]; return `<b>${p.u} units: ${d[1] === 0 ? 'no bleeding' : `about ${d[1]}%`} (n = ${d[2]}).</b> In this series there was no clinical bleeding at 5, 10 and 15 units; about 30% at 20 units, 90% at 25 and 100% at 30. The number of patients falls towards the right, so the percentages are rough. ${K(1612)}`; }
   });

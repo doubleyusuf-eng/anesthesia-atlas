@@ -74,7 +74,7 @@
       return halka(S, sol, p.durum !== 'tt') + halka(S, sag, p.durum === 'cc') +
         S.t(sol, 28, z.ad.split('-')[0], orta) + S.t(sag, 28, z.ad.split('-')[1], orta) +
         S.t(S.w / 2, 237, 'Share of the mixture', orta) + serit +
-        S.t(S.w / 2, 285, z.ad + ' · %' + z.pay, { ...orta, renk: 'accent' });
+        S.t(S.w / 2, 285, z.ad + ' · ' + z.pay+'\x25', { ...orta, renk: 'accent' });
     },
     metin: p => ({
       tt: 'In both rings, A and B lie on opposite faces. [[K3 s. 47]]',

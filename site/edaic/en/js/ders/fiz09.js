@@ -269,7 +269,7 @@
       sts.forEach((n, i) => n.classList.toggle('on', i === durak));
       lis.forEach((b, i) => b.classList.toggle('on', i === (durak >= 0 ? durak : p.i)));
       $('.kan').textContent = durak < 0 && p.i === 2 ? 'arterial, going to the tissues' : durak < 0 && p.i === 5 ? 'venous, returning to the lung' : p.i < 3 ? 'in the lung capillaries' : 'in the tissue capillaries';
-      $('.so2').textContent = '≈ %' + so2;
+      $('.so2').textContent = '≈ ' + so2+'\x25';
       playB.textContent = run ? 'Pause' : 'Play';
       const c = durak >= 0 ? CAP[durak] : p.i === 2 ? '<b>Arterial blood goes to the tissues.</b> Hb is largely oxygenated (saturation about 97%). [[K1 s. 30]]' : p.i === 5 ? '<b>Venous blood returns to the lung.</b> Deoxyhaemoglobin carries H⁺ and CO₂. [[K1 s. 38]]' : null;
       if (c && c !== last) { cap.innerHTML = REF(c); last = c; }

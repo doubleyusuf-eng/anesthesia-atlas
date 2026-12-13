@@ -312,7 +312,7 @@
 
   /* ================= 6. oran ================= */
   const ORAN = [
-    { d: 'ing', ad: 'UK audit', n: '10.633 epidural', s: 818, r: [['Placement / maintenance', 53, '56 events', 'clin'], ['Infusion, mostly pressure sores', 38, '40 events', 'warn']] },
+    { d: 'ing', ad: 'UK audit', n: '10,633 epidural', s: 818, r: [['Placement / maintenance', 53, '56 events', 'clin'], ['Infusion, mostly pressure sores', 38, '40 events', 'warn']] },
     { d: 'fra', ad: 'French study', n: '31,132 blocks', s: 819, r: [['All blocks', 12, '0.12%', 'clin'], ['First 6 months', 40, '0.4%', 'crit'], ['After the first 6 months', 10, '0.1%', 'basic']] },
     { d: 'pran', ad: 'PRAN', n: '100,000 blocks', s: 819, r: [['Transient deficit', 2.4, '', 'warn'], ['Systemic toxicity', 0.76, '', 'crit'], ['Permanent deficit', 0, 'none reported', 'ok']] }
   ];

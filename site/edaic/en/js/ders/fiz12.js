@@ -639,7 +639,7 @@
       E.akl.textContent = adim === 5 ? `Lung · calculated ${ad} = ${tam(h.olc)} mL` : `Lung · ${ad} unknown`;
       const acik = adim >= 2; sinifla(E.kap, 'acik', acik); E.kc.setAttribute('transform', acik ? (dar ? 'rotate(0)' : 'rotate(90)') : (dar ? 'rotate(90)' : 'rotate(0)'));
       const r2 = Math.round(h.C2 * 100) / 100, yak = Math.abs((V1 * (C1 - r2)) / r2 - h.Vb) > 1;
-      o('dk').innerHTML = adim === 5 ? `${ad} = V₁ × (C₁ − C₂) / C₂ = 3000 × (10 − ${fmt(h.C2, 2)}) / ${fmt(h.C2, 2)} ${yak ? '≈' : '='} <b>${tam(h.olc)} mL</b>` : `C₁V₁ = C₂(V₁ + ${ad}) <span>· C₂ ${adim >= 4 ? '= %' + fmt(h.C2, 2) : 'not yet measured'}</span>`;
+      o('dk').innerHTML = adim === 5 ? `${ad} = V₁ × (C₁ − C₂) / C₂ = 3000 × (10 − ${fmt(h.C2, 2)}) / ${fmt(h.C2, 2)} ${yak ? '≈' : '='} <b>${tam(h.olc)} mL</b>` : `C₁V₁ = C₂(V₁ + ${ad}) <span>· C₂ ${adim >= 4 ? '= ' + fmt(h.C2, 2)+'\x25' : 'not yet measured'}</span>`;
       const W = (v) => `${((v / 7500) * 100).toFixed(1)}%`;
       o('bger').style.width = W(h.VA); o('vger').textContent = `${tam(h.VA)} mL`;
       const son = adim === 5;

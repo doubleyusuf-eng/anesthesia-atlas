@@ -381,11 +381,11 @@
   const ENF = [
     ['Platelet culture (+)', 'Plt culture (+)', 1 / 2000, '1:2000', 'crit'],
     ['RBC culture (+)', 'RBC culture (+)', 1 / 7000, '1:7000', 'crit'],
-    ['Sepsis after platelet transfusion', 'Sepsis (Plt)', 1 / 25000, '1:25.000', 'crit'],
-    ['Hepatitis B', 'HBV', 1 / 200000, '1:200.000', 'basic'],
-    ['Sepsis (RBC)', 'Sepsis (RBC)', 1 / 250000, '1:250.000', 'crit'],
-    ['Hepatitis C', 'HCV', 1 / 1900000, '1:1.900.000', 'basic'],
-    ['HIV', 'HIV', 1 / 1900000, '1:1.900.000', 'basic']
+    ['Sepsis after platelet transfusion', 'Sepsis (Plt)', 1 / 25000, '1:25,000', 'crit'],
+    ['Hepatitis B', 'HBV', 1 / 200000, '1:200,000', 'basic'],
+    ['Sepsis (RBC)', 'Sepsis (RBC)', 1 / 250000, '1:250,000', 'crit'],
+    ['Hepatitis C', 'HCV', 1 / 1900000, '1:1,900,000', 'basic'],
+    ['HIV', 'HIV', 1 / 1900000, '1:1,900,000', 'basic']
   ];
   const ENF_METIN = {
     risk: 'On a logarithmic scale, bacterial culture positivity (platelets 1:2000, red cells 1:7000) appears 100–1000 times more frequent than the viral risks; culture positivity is 1:2000 for platelets and 1:7000 for red cells; sepsis is 1:25,000 for platelets and 1:250,000 for red cells. Hepatitis B is ~1:200,000, and hepatitis C and (with mandatory screening) HIV ~1:1,900,000. Bacterial contamination is the second most common cause of transfusion-related deaths. [[K7 s. 2273–2274]]',
@@ -472,13 +472,13 @@
     s += C.L(240, 16, 'Leucocyte filter', { a: 'middle', c: 'b k', renk: 'basic' });
     if (!S.dar) {
       s += C.L(300, 70, ['Leucocyte + CMV/EBV', '→ retained in the filter'], { c: 'b k', renk: 'clin' });
-      s += C.L(300, 140, ['HBV, HCV, HIV', '→ risk: ~1:200.000–1:1.900.000'], { c: 'k', renk: 'warn' });
+      s += C.L(300, 140, ['HBV, HCV, HIV', '→ risk: ~1:200,000–1:1,900,000'], { c: 'k', renk: 'warn' });
       s += C.L(585, 230, 'To the patient', { a: 'end', c: 'k m' });
       s += S.t(20, 290, 'Leucoreduced product ≈ CMV-negative unit (equivalent transmission risk)', { c: 'b k', renk: 'ok' });
     } else {
       s += S.t(12, 170, '● Leucocyte + CMV/EBV: retained in the filter', { c: 'k', renk: 'clin' });
       s += S.t(12, 194, '● HBV, HCV, HIV: non-leucocyte route', { c: 'k', renk: 'warn' });
-      s += S.t(12, 216, '   → risk ~1:200.000–1:1.900.000', { c: 'k' });
+      s += S.t(12, 216, '   → risk ~1:200,000–1:1,900,000', { c: 'k' });
       s += S.t(12, 246, 'Leucoreduction ≈ CMV-negative unit', { c: 'b k', renk: 'ok' });
     }
     return s;

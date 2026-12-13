@@ -102,7 +102,7 @@
     ek:(S,p,X,Y)=>S.t(X(0)+6,Y(2590),'Loss (mL)',{c:'k'}),
     param:[{id:'oran',ad:'Blood loss',min:0,max:50,adim:1,deger:30,birim:'%'}],
     egriler:[{f:x=>56*x,renk:'basic'}],noktalar:p=>[{x:p.oran,y:56*p.oran}],
-    dikey:p=>[{x:p.oran}],okuma:p=>'5.600 mL × %'+p.oran+' = <b>'+(p.oran*56).toLocaleString('en-GB')+' mL</b> blood loss. [[K7 s. 1536–1537]]'
+    dikey:p=>[{x:p.oran}],okuma:p=>'5,600 mL × '+p.oran+'\x25'+' = <b>'+(p.oran*56).toLocaleString('en-GB')+' mL</b> blood loss. [[K7 s. 1536–1537]]'
   });
 
   VIZ.rs01a_baz = el=>sahne(el,'baz','Coagulopathy in two base deficit groups',(S,t,i)=>{

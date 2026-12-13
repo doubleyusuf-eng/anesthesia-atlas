@@ -340,7 +340,7 @@
         const ink=k===highlight[0]?'clin':k===highlight[1]?'basic':'line';
         for(let i=0;i<count;i++) svg+=S.daire(left+(i%10)*step,top+Math.floor(i/10)*12,step*.32,{renk:ink,dolgu:k===highlight[0]?ink:'paper',w:1.6});
       });
-      return svg+S.t(S.w/2,222,grup+' · '+a+' / '+(a+b)+' ≈ %'+tr(100*a/(a+b)),orta);
+      return svg+S.t(S.w/2,222,grup+' · '+a+' / '+(a+b)+' ≈ '+tr(100*a/(a+b))+'\x25',orta);
     }, metin: p => 'The filled dots show the numerator. Adding the coloured rings to them gives the denominator. Each marker is one patient. [[K6 s. 471–472]]',
   });
 })();

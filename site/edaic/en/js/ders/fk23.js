@@ -183,7 +183,7 @@
         fronts(x-u*(x-left-16),r,'clin',-1)+fronts(x+u*(right-x-16),1-r,'basic',1);
       const bar=right-left;
       drawing+=path(S,`M${left} 187h${bar}v9h-${bar}Z`,'basic')+path(S,`M${left} 187h${bar*r}v9h-${bar*r}Z`,'clin');
-      return drawing+S.t(left,222,'← Reflected %'+sayi(r*100,3),{c:'b',renk:'clin'})+S.t(right,222,'Transmitted %'+sayi((1-r)*100,3)+' →',{a:'end',c:'b',renk:'basic'});
+      return drawing+S.t(left,222,'← Reflected '+sayi(r*100,3)+'\x25',{c:'b',renk:'clin'})+S.t(right,222,'Transmitted '+sayi((1-r)*100,3)+'\x25'+' →',{a:'end',c:'b',renk:'basic'});
     },metin:p=>`The impedance of muscle is 1.70 MRayl and that of the second medium is ${sayi(z[p.kip],4)} MRayl. The lower bar shows the reflected and transmitted fractions of the incident intensity. [[K6 s. 386–387]]`
   });
 

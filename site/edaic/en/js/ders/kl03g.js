@@ -519,7 +519,7 @@
       s += S.kutu(gx + 1, Y(ob / 100), gw - 1, gh - (Y(ob / 100) - gy), { dolgu: 'warn-soft', renk: 'none', r: 0 });
       s += S.cizgi(cur, { renk: 'basic', w: 3.5 }) + S.daire(X(p.o), Y(sh), 6, { dolgu: 'accent', renk: 'paper', w: 2 });
       s += S.t(gx + 6, Y(ob / 100) + 16 > gy + gh ? gy + gh - 4 : Y(ob / 100) + 16, ob > 8 ? 'fixed part' : '', { c: 'k', renk: 'warn' });
-      s += S.t(px, gy + gh + 56, 'Obstruction %' + ob + ' · SVR/PVR ' + S.f(p.o), { c: 'b k' });
+      s += S.t(px, gy + gh + 56, 'Obstruction ' + ob+'\x25' + ' · SVR/PVR ' + S.f(p.o), { c: 'b k' });
       if (at) s += rozet(S, px, gy + gh + 86, 'Survival depends on the distal shunt (PDA)', 'warn');
       return s;
     },

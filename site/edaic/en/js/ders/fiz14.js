@@ -607,7 +607,7 @@
       kapV.setAttribute('stroke-width', Qw); kapA.setAttribute('stroke-width', Qw);
       const kw = Qw / 2 + 5;
       kapOk.setAttribute('d', `M352 ${205 - kw} L366 205 L352 ${205 + kw} Z`);
-      fiL.textContent = 'FiO₂ %' + fi;
+      fiL.textContent = 'FiO₂ ' + fi+'\x25';
       $('[data-o="v"]').textContent = b.vent;
       $('[data-o="y"]').textContent = b.yanit;
       basSec(el, 'br', br); basSec(el, 'fi', fi);

@@ -46,7 +46,7 @@
         svg += path(S,`M${x} ${y+43}h${n*2.44}`,'none',gasColors[j],8);
         x+=n*2.44;
       });
-      svg += S.t(99,y+70,row.map((n,j)=>['N₂O','O₂','Agent'][j]+' %'+String(n)).join(' · '),{c:'k'});
+      svg += S.t(99,y+70,row.map((n,j)=>['N₂O','O₂','Agent'][j]+' '+String(n)+'\x25').join(' · '),{c:'k'});
     });
     return svg+label(S,180,320,high?'FA/FI = 59.5 / 70 = 0.85':'FA/FI = 12 / 20 = 0.60','accent');
   });

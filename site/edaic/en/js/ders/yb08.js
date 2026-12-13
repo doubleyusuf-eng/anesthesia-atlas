@@ -133,11 +133,11 @@
         s += S.t(A.X(1996.4), A.Y(S.dar ? 66 : 64), 'Waiting', { a: 'end', c: 'b k', renk: 'crit' }) + S.t(A.X(1997.5), A.Y(26), 'Transplants', { a: 'middle', c: 'b k', renk: 'accent-ink' }) + S.t(A.X(1997.5), A.Y(3), 'Donors', { a: 'middle', c: 'b k', renk: 'ok' });
         s += P(`M${f(A.X(2013))} ${f(A.Y(122) - 8)}l-5 -9h10Z`, R('ok'));
         s += S.cizgi([[x, A.u], [x, A.b]], { renk: 'ink', w: 1.4, kesik: true }) + S.ok([[x, A.Y(n) - 4], [x, A.Y(l) + 5]], { renk: 'crit', w: 2.6, cift: true });
-        s += S.t(A.X(1991) + 7, A.Y(23.2) - 12, '23.198', { c: 'k' }) + S.t(A.X(2015) - 4, A.Y(119.4) + 24, '119.362', { a: 'end', c: 'k' }) + S.t(A.X(2015) - 4, A.Y(33.6) - 9, '33.612', { a: 'end', c: 'k' }) + S.t(A.X(2015) - 4, A.Y(15.9) + 18, '15.947', { a: 'end', c: 'k' });
+        s += S.t(A.X(1991) + 7, A.Y(23.2) - 12, '23,198', { c: 'k' }) + S.t(A.X(2015) - 4, A.Y(119.4) + 24, '119,362', { a: 'end', c: 'k' }) + S.t(A.X(2015) - 4, A.Y(33.6) - 9, '33,612', { a: 'end', c: 'k' }) + S.t(A.X(2015) - 4, A.Y(15.9) + 18, '15,947', { a: 'end', c: 'k' });
         return s + [[l, 'crit'], [n, 'accent'], [d, 'ok']].map(([v, r]) => C(x, A.Y(v), 5.5, R(r), 'var(--paper)', 2)).join('');
       },
       metin: (p) => { const l = ara(LIS, p.y), n = ara(NAK, p.y), d = ara(DON, p.y), kesin = p.y === 1991 || p.y === 2015;
-        return `<b>${p.y}.</b> ${kesin ? 'Values stated in the book' : 'Approximate reading'}: ${kesin ? (p.y === 1991 ? '23.198' : '119.362') : bin(Math.round(l))} waiting, ${kesin ? (p.y === 1991 ? '15.756' : '33.612') : bin(Math.round(n))} transplants, ${kesin ? (p.y === 1991 ? '6.953' : '15.947') : bin(Math.round(d))} donors. For each transplant, about <b>${vir(l / n)}</b> people are on the list.${p.y >= 2013 ? ' The gap narrowed over the period 2013–2015.' : ''} ${K(434)}`; } } },
+        return `<b>${p.y}.</b> ${kesin ? 'Values stated in the book' : 'Approximate reading'}: ${kesin ? (p.y === 1991 ? '23,198' : '119,362') : bin(Math.round(l))} waiting, ${kesin ? (p.y === 1991 ? '15,756' : '33,612') : bin(Math.round(n))} transplants, ${kesin ? (p.y === 1991 ? '6,953' : '15,947') : bin(Math.round(d))} donors. For each transplant, about <b>${vir(l / n)}</b> people are on the list.${p.y >= 2013 ? ' The gap narrowed over the period 2013–2015.' : ''} ${K(434)}`; } } },
     { ad: 'Deceased donor type', cfg: { baslik: 'Donors after brain death and circulatory death, 2005–2016', vb: [640, 340], vbDar: [360, 360],
       param: [{ id: 'y', ad: 'Year', min: 2005, max: 2016, adim: 1, deger: 2016 }],
       ciz: (S, t, p) => {

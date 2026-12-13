@@ -742,12 +742,12 @@
           if (k === 'B' && vq === 0) { e.t1.textContent = 'ventilation'; e.t2.textContent = 'None'; }
           else if (k === 'B' && inf) { e.t1.textContent = dar ? 'PAO₂=PIO₂' : 'PAO₂ = PIO₂'; e.t2.textContent = fmt(b.p, 1) + ' kPa'; }
           else { e.t1.textContent = 'PAO₂'; e.t2.textContent = fmt(b.p, 1) + ' kPa'; }
-          e.so2.textContent = q === 0 ? 'no blood' : 'SO₂ %' + fmt(s * 100, 1);
+          e.so2.textContent = q === 0 ? 'no blood' : 'SO₂ ' + fmt(s * 100, 1)+'\x25';
           if (e.bvq) e.bvq.textContent = 'V̇/Q̇ ' + (inf ? '∞' : DAD[di][0]);
         });
         E.kutu.style.stroke = satRenk(sA);
         E.ka.textContent = 'PaO₂ ' + fmt(R.pa, 1) + ' kPa';
-        E.ks.textContent = 'SaO₂ %' + fmt(sA * 100, 1);
+        E.ks.textContent = 'SaO₂ ' + fmt(sA * 100, 1)+'\x25';
         E.kc.textContent = 'CaO₂ ' + fmt(R.a, 2);
       }
       // tablo

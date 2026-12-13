@@ -48,7 +48,7 @@
       if(!ab.length) s+=S.t(px+(S.dar?160:140),py+90,['anti-A ve','no anti-B'],{a:'middle'});
       const fy=S.dar?530:325;
       s+=S.t(S.w/2,fy,'Frequency in the UK population',{a:'middle',c:'b'});
-      D73_GRUP.forEach((g,i)=>{const x=25+i*(S.w-50)/4,w=(S.w-50)/4-10,n=[44,42,10,4][i];s+=S.kutu(x,fy+18,w,65,{renk:p.g===g?'accent':'line',dolgu:p.g===g?'accent-soft':'paper'})+S.kutu(x+6,fy+53,(w-12)*n/44,20,{dolgu:'accent',renk:'accent',r:2})+S.t(x+w/2,fy+41,g+' %'+n,{a:'middle',c:'k b'});});
+      D73_GRUP.forEach((g,i)=>{const x=25+i*(S.w-50)/4,w=(S.w-50)/4-10,n=[44,42,10,4][i];s+=S.kutu(x,fy+18,w,65,{renk:p.g===g?'accent':'line',dolgu:p.g===g?'accent-soft':'paper'})+S.kutu(x+6,fy+53,(w-12)*n/44,20,{dolgu:'accent',renk:'accent',r:2})+S.t(x+w/2,fy+41,g+' '+n+'\x25',{a:'middle',c:'k b'});});
       return s+S.t(S.w/2,fy+115,['IgM · does not cross the placenta','Absent at birth · present from ≈6 months of age'],{a:'middle',c:'k'});
     }
   });

@@ -57,7 +57,7 @@
         const pts = [ [x, 75], [son, 132], [son, 153] ];
         svg += S.cizgi(pts, { renk, w: pay * 0.45 }) + S.akis(pts, t, { renk: 'paper', r: 2.5, n: 4, hiz: 0.25 })
           + grup(son, 191, i ? karaciger(S) : bobrek(S))
-          + S.t(son, 259, (i ? 'Bile' : 'Urine') + ' · %' + pay, { ...mid, renk });
+          + S.t(son, 259, (i ? 'Bile' : 'Urine') + ' · ' + pay+'\x25', { ...mid, renk });
       });
       return svg;
     },

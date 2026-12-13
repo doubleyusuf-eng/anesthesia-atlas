@@ -658,7 +658,7 @@
       ['HCO₃⁻', 'mmol/L', 24, 24, null, null, (v) => v / 24, '=', '24', '24', '<b>HCO₃⁻.</b> ≈ 24 mmol/L in both. [[K1 s. 199]]'],
       ['pH', 'axis from 7.0', 7.32, 7.4, null, null, (v) => (v - 7) / 0.4, '↓', '7.32', '7.4', '<b>pH.</b> CSF 7.32, plasma 7.4: CSF is slightly more acidic. Because its buffering capacity is low, it is very sensitive to changes in PCO₂. [[K1 s. 198–199]]'],
       ['Protein', 'g/L · log', 0.3, 70, [0.2, 0.4], null, (v) => lg(v, 0.1, 100), '↓↓', '0.2–0.4', '70', '<b>Protein.</b> CSF 0.2–0.4 g/L, plasma 70 g/L. Hence the oncotic pressure of CSF is very low and its buffering capacity small. [[K1 s. 199]]'],
-      ['Leucocytes', 'cells/mm³ · log', 2.5, 7500, [0, 5], [4000, 11000], (v) => lg(v, 1, 20000), '↓↓', '0–5', '4000–11.000', '<b>Leucocytes.</b> CSF 0–5, blood 4000–11,000 cells/mm³: CSF contains almost no cellular elements. [[K1 s. 199]]'],
+      ['Leucocytes', 'cells/mm³ · log', 2.5, 7500, [0, 5], [4000, 11000], (v) => lg(v, 1, 20000), '↓↓', '0–5', '4000–11,000', '<b>Leucocytes.</b> CSF 0–5, blood 4000–11,000 cells/mm³: CSF contains almost no cellular elements. [[K1 s. 199]]'],
     ];
     let sec = 0, dar = false, svg = null, kk = 1, durTw = () => {};
     el.innerHTML = `<div class="legend f46-leg"><span><i style="background:var(--c-basic)"></i>CSF</span><span><i style="background:var(--crit)"></i>plasma (blood for leucocytes)</span><span><b class="f46-c-w">↓</b> lower in CSF</span><span><b class="f46-c-c">↑</b> higher in CSF</span><span><b>=</b> equal</span></div>

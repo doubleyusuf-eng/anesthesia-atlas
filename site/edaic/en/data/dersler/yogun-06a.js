@@ -197,18 +197,18 @@ VERI.sorular = VERI.sorular || {};
     <thead><tr><th scope="col">Group</th><th scope="col">Total</th><th scope="col">Weaned from ECMO alive</th><th scope="col">Discharged / transferred</th></tr></thead>
     <tbody>
       ${grup('Neonatal', 4)}
-      ${satir('Pulmonary', '30.934', '25.990 (84%)', '22.662 (73%)')}
-      ${satir('Cardiac', '7.794', '5.063 (64%)', '3.281 (42%)')}
-      ${satir('ECPR', '1.718', '1.140 (66%)', '708 (41%)')}
+      ${satir('Pulmonary', '30,934', '25,990 (84%)', '22,662 (73%)')}
+      ${satir('Cardiac', '7,794', '5,063 (64%)', '3,281 (42%)')}
+      ${satir('ECPR', '1,718', '1,140 (66%)', '708 (41%)')}
       ${grup('Paediatric', 4)}
-      ${satir('Pulmonary', '8.820', '5.953 (67%)', '5.131 (58%)')}
-      ${satir('Cardiac', '10.462', '7.177 (68%)', '5.447 (52%)')}
-      ${satir('ECPR', '3.946', '2.262 (57%)', '1.675 (42%)')}
+      ${satir('Pulmonary', '8,820', '5,953 (67%)', '5,131 (58%)')}
+      ${satir('Cardiac', '10,462', '7,177 (68%)', '5,447 (52%)')}
+      ${satir('ECPR', '3,946', '2,262 (57%)', '1,675 (42%)')}
       ${grup('Adult', 4)}
-      ${satir('Pulmonary', '16.337', '10.857 (66%)', '9.649 (59%)')}
-      ${satir('Cardiac', '15.942', '8.865 (55%)', '6.747 (42%)')}
-      ${satir('ECPR', '4.952', '1.896 (38%)', '1.443 (29%)')}
-      ${satir('<b>All</b>', '<b>100.905</b>', '<b>69.203 (68%)</b>', '<b>56.743 (56%)</b>')}
+      ${satir('Pulmonary', '16,337', '10,857 (66%)', '9,649 (59%)')}
+      ${satir('Cardiac', '15,942', '8,865 (55%)', '6,747 (42%)')}
+      ${satir('ECPR', '4,952', '1,896 (38%)', '1,443 (29%)')}
+      ${satir('<b>All</b>', '<b>100,905</b>', '<b>69,203 (68%)</b>', '<b>56,743 (56%)</b>')}
     </tbody></table></div>
   <ul>
     <li>Over the 15-year period cited in the book, survival with adult respiratory support remained relatively constant. ${K8('1136')} In cardiac support, a slight increase was seen over the last 10 years examined. ${K8('1137')}</li>

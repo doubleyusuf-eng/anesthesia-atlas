@@ -97,7 +97,7 @@
       const yuzey = kabarcik ? [ [119,166],[129,144] ] : [ [162,123],[175,113] ];
       s += akis(S,[ ...yuzey,[254,115],[274,104],[298,83],[345,83] ],t,'warn',Math.ceil(8*pay));
     }
-    return s + akis(S,[ [298,83],[345,83] ],t,'basic',4) + etiket(S,180,34,'Bypass %'+tr(100*(1-pay))) + etiket(S,179,226,'Chamber %'+tr(100*pay));
+    return s + akis(S,[ [298,83],[345,83] ],t,'basic',4) + etiket(S,180,34,'Bypass '+tr(100*(1-pay))+'\x25') + etiket(S,179,226,'Chamber '+tr(100*pay)+'\x25');
   }
   VIZ.fk12_bolunme = el => SEKIL.sahne(el, {
     ...boyut, baslik: 'Division of the fresh gas into two branches', param: [oran],

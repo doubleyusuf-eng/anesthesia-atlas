@@ -300,7 +300,7 @@
       const nt = Math.round(1 + p.tr / 150000 * 44); for (let i = 0; i < nt; i++) { const a = i * 2.4, d = r * 0.9 * Math.sqrt((i + 0.5) / 45), x = cx + cos(a) * d, y = cy + sin(a) * d; w += el2(x, y, 6.2, 5, { f: mix('clin', 48), s: 'clin', w: 1.2 }) + el2(x - 1.5, y, 1.1, 1.1, { f: 'clin' }) + el2(x + 1.8, y + 1, 1.1, 1.1, { f: 'clin' }); }
       s += kirp('pih', `<circle cx="${cx}" cy="${cy}" r="${r}"/>`, w) + el2(cx, cy, r, r, { f: 'none', s: agir ? 'crit' : gec ? 'ok' : 'muted', w: agir ? 5 : 3 });
       const olc = (x, y, ad, a, b2, esik, v, ust, ey) => { const L = S.dar ? 150 : 190, X = (z) => x + kis((z - a) / (b2 - a)) * L, iyi = ust ? v >= esik : v <= esik; return S.t(x, y - 12, ad, { c: 'k' }) + yol(`M${x} ${y}H${x + L}`, { s: mix('crit', 30), w: 10 }) + yol(ust ? `M${n1(X(esik))} ${y}H${x + L}` : `M${x} ${y}H${n1(X(esik))}`, { s: mix('ok', 60), w: 10 }) + yol(`M${n1(X(esik))} ${y - 9}V${y + 9}`, { s: 'ink', w: 2 }) + S.t(X(esik), y + 23, ey, { a: 'middle', c: 'k m' }) + el2(X(v), y, 7, 7, { f: iyi ? 'ok' : 'crit', s: 'paper', w: 2 }); };
-      const [ox, oy, od] = S.dar ? [188, 388, 66] : [24, 236, 62]; s += olc(ox, oy, 'Platelets (/mm³)', 0, 150000, 50000, p.tr, true, '≥ 50.000') + olc(ox, oy + od, 'INR', 1, 8, 1.5, p.inr, false, '≤ 1.5');
+      const [ox, oy, od] = S.dar ? [188, 388, 66] : [24, 236, 62]; s += olc(ox, oy, 'Platelets (/mm³)', 0, 150000, 50000, p.tr, true, '≥ 50,000') + olc(ox, oy + od, 'INR', 1, 8, 1.5, p.inr, false, '≤ 1.5');
       if (p.hac && p.inr > 1.5) { const [fx, fy] = S.dar ? [214, 506] : [238, 62]; s += flakon(fx, fy, 'accent', S.dar ? 0.8 : 1.05) + (S.dar ? S.t(fx + 24, fy + 8, 'rFVIIa', { c: 'b k' }) : S.t(fx, fy + 54, 'rFVIIa', { a: 'middle', c: 'b k' })); }
       return s;
     },

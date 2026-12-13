@@ -211,7 +211,7 @@
       // etkinlik çubuğu ve grafik
       let et, etTxt;
       if (mod === 'oz') { et = yerde ? (uydu ? 1 : 0) : 0; etTxt = yerde ? (uydu ? 'bound · reaction proceeds' : `${m}/3 groups in their pockets${m === 3 ? ' · H inside' : ''} · cannot bind`) : 'not yet placed'; }
-      else { et = etkin(); etTxt = 'activity %' + pct(et) + (mod === 'T' ? ' · optimum ≈ ' + Math.round(TOPT) + ' °C (model)' : ' · optimum 7.4 (model)'); }
+      else { et = etkin(); etTxt = 'activity ' + pct(et)+'\x25' + (mod === 'T' ? ' · optimum ≈ ' + Math.round(TOPT) + ' °C (model)' : ' · optimum 7.4 (model)'); }
       fl.style.width = (et * 100).toFixed(1) + '%'; etO.textContent = etTxt;
       if (mod !== 'oz') {
         const x0 = mod === 'T' ? 0 : 4, x1 = mod === 'T' ? 60 : 10.6, X = (v) => 44 + ((v - x0) / (x1 - x0)) * 300, Y = (v) => 116 - v * 100;

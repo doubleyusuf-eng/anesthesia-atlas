@@ -35,7 +35,7 @@
         + S.cizgi([ [X(1975), Y(56)], [X(2000), Y(27)] ], { renk: 'clin', w: 3, kesik: true });
       s += S.daire(X(1975), Y(56), 7, { dolgu: 'clin', renk: 'paper', w: 2 }) + S.daire(X(2000), Y(27), 7, { dolgu: 'clin', renk: 'paper', w: 2 });
       s += S.t(X(1975) + 12, Y(56) - 8, '1975 · 56%', { c: 'b', renk: 'clin' }) + S.t(X(2000) - (S.dar ? 4 : 0), Y(27) + (S.dar ? 30 : -14), '2000 · 27%', { a: S.dar ? 'end' : 'middle', c: 'b', renk: 'clin' });
-      s += cip(S, l + W - (S.dar ? 74 : 128), Y(S.dar ? 8 : 7), S.dar ? '2.613 / 6.750' : '6,750 claims · 2,613 severe outcomes', 'paper', 'line');
+      s += cip(S, l + W - (S.dar ? 74 : 128), Y(S.dar ? 8 : 7), S.dar ? '2,613 / 6,750' : '6,750 claims · 2,613 severe outcomes', 'paper', 'line');
       if (!S.dar) s += S.t(X(1993), Y(28), 'intervening years: trend only', { a: 'middle', c: 'k m' });
       return s;
     }
@@ -145,7 +145,7 @@
       s += S.ok([ [bx + bw - 4, base - 2.9 * sc - 4], [bx + bw + 46, base - 1.2 * sc - 22] ], { renk: 'muted', w: 1.6 });
       const cx = S.dar ? 180 : 460, cy = S.dar ? 340 : 160, r1 = S.dar ? 74 : 92, r0 = S.dar ? 46 : 58, a = 86 / 5946;
       s += P(S, dilim(cx, cy, r0, r1, a, 1), 'basic-soft', 'basic', 1.5) + P(S, dilim(cx, cy, r0, r1 + 12, 0, a), 'crit', 'crit', 1.5);
-      s += S.t(cx, cy - 2, '5.946', { a: 'middle', c: 'b' }) + S.t(cx, cy + 17, S.dar ? 'death' : 'pregnancy-related death', { a: 'middle', c: 'k m' });
+      s += S.t(cx, cy - 2, '5,946', { a: 'middle', c: 'b' }) + S.t(cx, cy + 17, S.dar ? 'death' : 'pregnancy-related death', { a: 'middle', c: 'k m' });
       s += etiket(S, cx + 3, cy - r1 - 10, cx + (S.dar ? 40 : 46), cy - r1 - (S.dar ? 28 : 34), S.dar ? '86 · 1.6%' : '86 anaesthesia-related · 1.6%', { renk: 'crit', yrenk: 'crit' });
       return s;
     }

@@ -615,10 +615,10 @@
         return s;
       }
       if (p.g === 'siklik') {
-        const sat = [{ ad: 'Anaphylaxis during anaesthesia', a: 3500, b: 20000, renk: 'crit', yaz: '1/3.500–20.000' }, { ad: 'Muscle relaxant', a: 6500, renk: 'clin', yaz: '1/6.500' },
-          { ad: 'Latex (children)', a: 10000, renk: 'accent', yaz: '1/10.000' }, { ad: 'Thiopental', a: 30000, renk: 'basic', yaz: '1/30.000' }, { ad: 'Propofol', a: 60000, renk: 'basic', yaz: '1/60.000' }];
-        return logSatir(S, sat, '1 in N anaesthetics (log) · rarer to the right', D ? { x0: 16, x1: 300, y0: 40, y1: 400, ara: 72, d0: 3, d1: 5, etX: 16, et: (d) => '1/' + ['1.000', '10.000', '100.000'][d - 3] }
-          : { x0: 200, x1: 520, y0: 30, y1: 260, ara: 48, d0: 3, d1: 5, etX: 186, et: (d) => '1/' + ['1.000', '10.000', '100.000'][d - 3] });
+        const sat = [{ ad: 'Anaphylaxis during anaesthesia', a: 3500, b: 20000, renk: 'crit', yaz: '1/3,500–20,000' }, { ad: 'Muscle relaxant', a: 6500, renk: 'clin', yaz: '1/6,500' },
+          { ad: 'Latex (children)', a: 10000, renk: 'accent', yaz: '1/10,000' }, { ad: 'Thiopental', a: 30000, renk: 'basic', yaz: '1/30,000' }, { ad: 'Propofol', a: 60000, renk: 'basic', yaz: '1/60,000' }];
+        return logSatir(S, sat, '1 in N anaesthetics (log) · rarer to the right', D ? { x0: 16, x1: 300, y0: 40, y1: 400, ara: 72, d0: 3, d1: 5, etX: 16, et: (d) => '1/' + ['1,000', '10,000', '100,000'][d - 3] }
+          : { x0: 200, x1: 520, y0: 30, y1: 260, ara: 48, d0: 3, d1: 5, etX: 186, et: (d) => '1/' + ['1,000', '10,000', '100,000'][d - 3] });
       }
       if (p.g === 'blak') {
         const sat = [{ ad: 'Anaphylaxis in a β-lactam reaction', a: 0.004, b: 0.015, renk: 'crit', yaz: '0.004–0.015%' }, { ad: 'Anaphylaxis with penicillin', a: 0.01, renk: 'crit', yaz: '0.01%' },

@@ -99,7 +99,7 @@
       if (x===null) return svg+S.t(X(3),Y(90),'Esmolol · IV only',{c:'b'});
       return svg+S.cizgi([ [X(x),Y(x)],[X(x),Y(y)] ],{renk:'clin',w:3})
         +S.daire(X(x),Y(y),6,{dolgu:'clin',renk:'paper'})
-        +S.t(X(3),Y(90),secili+' · %'+x+' / %'+y,{c:'b'});
+        +S.t(X(3),Y(90),secili+' · '+x+'\x25'+' / '+y+'\x25',{c:'b'});
     },
     okuma:({secili})=>{
       const [x,y,b]=kinetik[secili];

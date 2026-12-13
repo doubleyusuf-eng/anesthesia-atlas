@@ -55,7 +55,7 @@
       oku.hb.textContent = fmt(hb, hb % 1 ? 1 : 0); oku.po2.textContent = fmt(po2);
       oku.sat.textContent = fmt(s, 1) + '\x25';
       oku.bag.textContent = fmt(bag, 2) + ' mL';
-      oku.coz.textContent = fmt(coz, 2) + ' mL (%' + fmt((coz / tot) * 100, 1) + ')';
+      oku.coz.textContent = fmt(coz, 2) + ' mL (' + fmt((coz / tot) * 100, 1)+'\x25' + ')';
       oku.tot.textContent = fmt(tot, 1) + ' mL';
       const xb = SX(bag), xt = SX(tot);
       q('.b-bag').setAttribute('x', X0); q('.b-bag').setAttribute('width', Math.max(2, xb - X0));
@@ -386,7 +386,7 @@
       q('.b-rbc').setAttribute('cx', px); q('.b-rbc').setAttribute('cy', py);
       q('.b-rbct').setAttribute('x', px); q('.b-rbct').setAttribute('y', py + 4); q('.b-rbct').textContent = Math.round(s) + '\x25';
       q('.b-ad').textContent = (i + 1) + ' · ' + A.k;
-      q('.b-off').textContent = 'PO₂ ' + fmt(A.po2) + ' kPa · P50 ' + fmt(A.p50) + ' kPa · SaO₂ %' + Math.round(s);
+      q('.b-off').textContent = 'PO₂ ' + fmt(A.po2) + ' kPa · P50 ' + fmt(A.p50) + ' kPa · SaO₂ ' + Math.round(s)+'\x25';
       el.querySelectorAll('.seg [data-i]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
       if (A.t !== lastCap) { q('.viz-cap').innerHTML = REF(A.t); lastCap = A.t; }
     };

@@ -164,7 +164,7 @@
       {f:x=>3.5*x,ad:'First 50%',renk:'clin',kesik:true,adYer:0.72},
     ],
     dikey:p=>[{x:p.pay}],noktalar:p=>[{x:p.pay,y:7*p.pay,renk:'basic'},{x:p.pay,y:3.5*p.pay,renk:'clin'}],
-    okuma:p=>'70 kg × %'+p.pay+' = '+sayi(0.7*p.pay)+' L. With a base deficit of 10 mEq/L, the total is <b>'+
+    okuma:p=>'70 kg × '+p.pay+'\x25'+' = '+sayi(0.7*p.pay)+' L. With a base deficit of 10 mEq/L, the total is <b>'+
       sayi(7*p.pay)+' mEq</b> and the first half is <b>'+sayi(3.5*p.pay)+' mEq</b>. Further requirements are assessed with blood gases. [[K7 s. 2232]]',
   });
 

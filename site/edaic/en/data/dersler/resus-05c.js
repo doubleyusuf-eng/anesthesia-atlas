@@ -103,7 +103,7 @@ VERI.sorular = VERI.sorular || {};
     <thead><tr><th scope="col">Treatment</th><th scope="col">Dose</th><th scope="col">Repetition and limit</th></tr></thead>
     <tbody>
       ${satir('Defibrillation', 'First shock 2 J/kg, second 4 J/kg', 'Subsequent shocks ≥4 J/kg; do not exceed 10 J/kg or the adult dose')}
-      ${satir('Adrenaline, IO/IV', '0.01 mg/kg = 0.1 mL/kg (1:10.000)', 'Every 3–5 minutes')}
+      ${satir('Adrenaline, IO/IV', '0.01 mg/kg = 0.1 mL/kg (1:10,000)', 'Every 3–5 minutes')}
       ${satir('Adrenaline, tracheal', '0.1 mg/kg = 0.1 mL/kg (1:1000)', 'If there is no IO/IV access and the tube is in place')}
       ${satir('Amiodarone, IO/IV', '5 mg/kg bolus', 'May be repeated twice in refractory VF/pulseless VT')}
       ${satir('Lidocaine, IO/IV', '1 mg/kg loading dose; 20–50 µg/kg/min infusion', 'If the infusion was started more than 15 minutes after the first bolus, repeat the bolus')}

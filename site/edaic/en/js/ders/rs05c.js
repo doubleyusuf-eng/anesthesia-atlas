@@ -490,7 +490,7 @@
         +link(lx+6,ly-35*lz,d?303:562,ly-62*lz,count?'Trachea':'Tube')
         +(d?link(lx-47*lz,ly+33*lz,152,ly+69,'Bronchus','end'):link(lx+47*lz,ly+33*lz,576,ly+57*lz,'Bronchus'));
       out+=txt(d?68:156,d?215:224,pressing?'Compression · '+p.v+'/min':'Pause in compressions',pressing?'accent':'muted','middle',16)
-        +txt(d?79:476,d?276:224,count?'2 soluk':'6 s’de 1 soluk','basic','middle',16);
+        +txt(d?79:476,d?276:224,count?'2 breaths':'1 breath every 6 s','basic','middle',16);
       if(d)out+=txt(79,303,count?count+':2':'Continuous compressions','muted');
       if(blowing){
         for(const sign of [-1,1]){
@@ -562,7 +562,7 @@
       return out;
     },
     metin:({v})=>'<b>'+v+' kg</b> · First shock '+2*v+' J, second '+4*v+' J, subsequent ≥'+4*v+' J (hatched area), at most '+10*v+' J and not exceeding the adult dose.'+K(1179)+
-      '<br>IV/IO adrenaline '+fmt(v/100)+' mg = '+fmt(v/10)+' mL (1:10.000).'+K(1179)+'<br>For refractory VF/pulseless VT, amiodarone '+5*v+' mg or lidocaine '+v+' mg.'+K(1179)
+      '<br>IV/IO adrenaline '+fmt(v/100)+' mg = '+fmt(v/10)+' mL (1:10,000).'+K(1179)+'<br>For refractory VF/pulseless VT, amiodarone '+5*v+' mg or lidocaine '+v+' mg.'+K(1179)
   });
 
 
@@ -968,7 +968,7 @@
         const yy=top+35+i*45;
         out+=line(pos(0),yy,pos(25),yy,'chip',6)+line(pos(lo),yy,pos(hi),yy,c,9)
           +oval(pos(lo),yy,5,5,'paper',c,2)+oval(pos(hi),yy,5,5,'paper',c,2)
-          +txt(d?180:pos((lo+hi)/2),yy-12,name+' · %'+lo+'–'+hi,c,'middle',14);
+          +txt(d?180:pos((lo+hi)/2),yy-12,name+' · '+lo+'–'+hi+'\x25',c,'middle',14);
       });
       return out+[0,5,10,15,20,25].map(v=>txt(pos(v),top+108,v+'\x25','muted','middle',14)).join('');
     },
