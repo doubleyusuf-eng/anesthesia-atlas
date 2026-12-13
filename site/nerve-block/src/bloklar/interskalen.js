@@ -35,7 +35,11 @@ function kur(anat) {
   const P = a.probYerlestir(kok0, new THREE.Vector3(-1, 0, 0.3), new THREE.Vector3(0, 0, -1), { bas: 0.07, enCokDer: 25 });
   const { S, n, b, u } = P;
   const kesit = a.kesitci(P, { derinlik: 0.045 });
-  const K = kesit([KOK, UST_TRUNKUS]) || kok0;
+  // Aynı ağdaki derin kökler ortalamayı aşağı çekiyor. Kesitteki yüzeyel çifti ayır.
+  const demet = kesit([KOK, UST_TRUNKUS]) || kok0;
+  const ortaDerinlik = demet.clone().sub(S).dot(b);
+  const K = kesit(KOK, 0.0015, (v, d) => d.dot(b) < ortaDerinlik) || demet;
+  K.addScaledVector(P.mz, -K.clone().sub(S).dot(P.mz));
   const As = kesit(ASM);
   const Ms = kesit(MSM);
   const Sk = kesit(SKM);
@@ -45,7 +49,7 @@ function kur(anat) {
   const C6 = kesit('Vertebra_C6', 0.004);
 
   // Hedef: köklerin posterolateral kenarı, interskalen olukta
-  const T = K.clone().addScaledVector(u, 0.004);
+  const T = K.clone().addScaledVector(u, 0.0032);
   const ig = a.igneYolu(P, T, { enCok: 0.02 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
   const kokDerinlikCm = K.clone().sub(S).dot(b) * 100;
@@ -60,7 +64,11 @@ function kur(anat) {
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.045,
-    la: { tohum: [T, T.clone().addScaledVector(b, -0.006)], boyut: new THREE.Vector3(0.0045, 0.0095, 0.019), kas: 5 },
+    // Köklerin lateralinden derine uzanan cep, bu kesitte arka skalenin kenarına yaslanır.
+    la: {
+      tohum: [T], boyut: new THREE.Vector3(0.005, 0.012, 0.019), kas: 10,
+      plan: [KOK, UST_TRUNKUS, 'Scalenus_posterior_muscler'], pay: 0.0005,
+    },
     isaretler: [[krikoidDeri, 0xffe14d], [skmKenarDeri, 0xffe14d]],
   });
 
@@ -186,9 +194,9 @@ function kur(anat) {
     {
       baslik: L({ tr: 'Lokal anestezik yayılımı', en: 'Local anesthetic spread', es: 'Distribución del anestésico local' }),
       metin: L({
-        tr: 'Negatif aspirasyondan sonra küçük fraksiyonlarla enjekte et; ilaç ön ve orta skalen arasında kökleri sarmalı. Frenik sinir tutulumuna bağlı ipsilateral hemidiyafram parezisi çok sıktır; solunum rezervi kısıtlı hastada dikkat. Horner sendromu ve ses kısıklığı görülebilir. İlaç ve hacim kurum protokolüne göre belirlenir.',
-        en: 'After negative aspiration, inject in small increments; the LA should surround the roots between the anterior and middle scalene. Ipsilateral hemidiaphragmatic paresis due to phrenic nerve involvement is very common; use caution in patients with limited respiratory reserve. Horner syndrome and hoarseness may occur. Drug and volume follow institutional protocol.',
-        es: 'Tras aspiración negativa, inyecte en pequeñas fracciones; el AL debe rodear las raíces entre el escaleno anterior y el medio. La paresia hemidiafragmática ipsilateral por afectación del nervio frénico es muy frecuente; precaución en pacientes con reserva respiratoria limitada. Pueden aparecer síndrome de Horner y disfonía. El fármaco y el volumen se ajustan al protocolo del centro.',
+        tr: 'Negatif aspirasyondan sonra küçük fraksiyonlarla enjekte et. Modelde ilaç C5–C6 köklerinin lateral kenarı boyunca yayılır. Frenik sinir tutulumuna bağlı ipsilateral hemidiyafram parezisi çok sıktır; solunum rezervi kısıtlı hastada dikkat. Horner sendromu ve ses kısıklığı görülebilir. İlaç ve hacim kurum protokolüne göre belirlenir.',
+        en: 'After negative aspiration, inject in small increments. The model shows LA spreading along the lateral border of the C5–C6 roots. Ipsilateral hemidiaphragmatic paresis due to phrenic nerve involvement is very common; use caution in patients with limited respiratory reserve. Horner syndrome and hoarseness may occur. Drug and volume follow institutional protocol.',
+        es: 'Tras aspiración negativa, inyecte en pequeñas fracciones. El modelo muestra cómo el AL se extiende por el borde lateral de las raíces C5–C6. La paresia hemidiafragmática ipsilateral por afectación del nervio frénico es muy frecuente; precaución en pacientes con reserva respiratoria limitada. Pueden aparecer síndrome de Horner y disfonía. El fármaco y el volumen se ajustan al protocolo del centro.',
       }),
       katman: { deri: 0.25, kas: 0.35, sinir: 1, arter: 1, ven: 1, kemik: 0.6 },
       vurgu: [KOK, UST_TRUNKUS],
@@ -196,7 +204,7 @@ function kur(anat) {
       goster: ['prob', 'kesit', 'igne', 'hedef', 'la'],
       probSaydam: true,
       etiket: etiketler(yakin, [
-        [L({ tr: 'Lokal anestezik\ninterskalen olukta', en: 'Local anesthetic\nin the interscalene groove', es: 'Anestésico local\nen el surco interescalénico' }), K, CAMGOBEGI],
+        [L({ tr: 'Lokal anestezik\ninterskalen olukta', en: 'Local anesthetic\nin the interscalene groove', es: 'Anestésico local\nen el surco interescalénico' }), T, CAMGOBEGI],
         [L({ tr: 'Ön skalen', en: 'Anterior scalene', es: 'Escaleno anterior' }), As, KAS],
         [L({ tr: 'Orta skalen', en: 'Middle scalene', es: 'Escaleno medio' }), Ms, KAS],
       ], { olcek: 0.5, uzaklik: 0.035 }),

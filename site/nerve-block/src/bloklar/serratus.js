@@ -90,10 +90,20 @@ function kur(anat) {
 
   // Derin plan: serratusun altı, kaburgalar ve interkostal kasların üstü
   const KABUK = [...anat.parts.keys()].filter((ad) => /_ribr$|External_intercostal/.test(ad));
+  // İki yandaki dış interkostal yüzeylerden göğüs duvarının kesitteki eğimini bul.
+  const aralik = 0.012;
+  const [on] = a.isinDerinlik(P, ICK[0], aralik);
+  const [arka] = a.isinDerinlik(P, ICK[0], -aralik);
+  const boyunca = u.clone();
+  if (on != null && arka != null) boyunca.addScaledVector(b, (on - arka) / (2 * aralik)).normalize();
+  const dik = boyunca.clone().cross(mz).normalize();
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.045,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.028, 0.0042, 0.023), kas: 0, plan: KABUK },
+    la: {
+      tohum: [T], eksenler: [boyunca, dik, mz], boyut: new THREE.Vector3(0.021, 0.0036, 0.023),
+      kas: 2, plan: KABUK, engel: ICK,
+    },
     isaretler: [[S, 0x35e07a]],
   });
   grup.add(hedef2);

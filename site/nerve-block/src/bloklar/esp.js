@@ -59,7 +59,8 @@ function kur(anat) {
   const hedef0 = new THREE.Vector3(tp5.uc.x + 0.006, tp5.arka.y, tpYuzey.z);
 
   // Prob: parasagital, işaret (ve iğne) kraniyalde
-  const P = a.probYerlestir(hedef0, new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), { bas: 0.12, enCokDer: 15 });
+  // Deri normalini fazla izleyince merkez ışını transvers çıkıntının lateralinden kaburgaya kaçıyor.
+  const P = a.probYerlestir(hedef0, new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), { bas: 0.12, enCokDer: 7 });
   const { S, n, b, u, mz } = P;
   const kesit = a.kesitci(P, { derinlik: 0.07, yariGenislik: 0.035 });
   const derin = (names) => {
@@ -73,13 +74,20 @@ function kur(anat) {
   };
   const dTrap = derin(TRAP), dRh = derin([RMA, RMI]), dEs = derin(ES);
   const dTp = a.derinlikler(P, T5, { genislik: 0.008, tol: 0.006 });
-  const tpD = dTp ? dTp.ust : hedef0.clone().sub(S).dot(b);
+  const tpIsin = a.isinDerinlik(P, T5);
+  const tpD = tpIsin[0] ?? dTp?.ust ?? hedef0.clone().sub(S).dot(b);
   const nokta = (d) => S.clone().addScaledVector(b, d);
   const T = nokta(tpD - 0.002);
-  const Tr = dTrap ? nokta((dTrap.ust + dTrap.alt) / 2) : kesit(TRAP);
-  const Rh = dRh ? nokta((dRh.ust + dRh.alt) / 2) : kesit([RMA, RMI]);
-  const Es = dEs ? nokta((dEs.ust + Math.min(dEs.alt, tpD)) / 2) : kesit(ES);
-  const Tp = nokta(tpD + 0.003);
+  // Yeni kesitte longissimus iki demet halinde; etiketi demetlerin arasına düşürme.
+  const kasNoktasi = (adlar, d) => {
+    const ds = a.isinDerinlik(P, adlar[0]);
+    if (ds.length >= 2) return nokta((ds[0] + ds[1]) / 2);
+    return d ? nokta((d.ust + Math.min(d.alt, tpD)) / 2) : kesit(adlar);
+  };
+  const Tr = kasNoktasi(TRAP, dTrap);
+  const Rh = kasNoktasi([RMA, RMI], dRh);
+  const Es = kasNoktasi(ES, dEs);
+  const Tp = nokta((tpD + (tpIsin[1] ?? tpD + 0.006)) / 2);
   const Tp6 = kesit(T6, 0.004, (v) => v.y < tp5.merkez.y - 0.01);
   const Pl = kesit('Pleura', 0.004);
 
@@ -101,7 +109,8 @@ function kur(anat) {
     E, T,
     kesitDerinlik: 0.06,
     kesitGenislik: 0.038,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.034, 0.006, 0.014), kas: 8 },
+    // Korteks üzerinde ince bir şerit; kraniyo-kaudal uzanım korunur.
+    la: { tohum: [T], boyut: new THREE.Vector3(0.034, 0.003, 0.014), kas: 8 },
     isaretler: [[c7Deri, 0xffe14d], [t5Deri, 0xffe14d], [altAciDeri, 0xffe14d], [S, 0x35e07a]],
   });
 

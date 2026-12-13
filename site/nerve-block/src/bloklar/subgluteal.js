@@ -68,7 +68,9 @@ function kur(anat, isaretler) {
     E, T,
     kesitDerinlik: 0.115,
     kesitGenislik: 0.07,
-    la: { tohum: [T, Sy.clone().addScaledVector(u, -0.008)], boyut: new THREE.Vector3(0.014, 0.0085, 0.03), kas: 6 },
+    // Tek cephe lateralden sinirin çevresine ve gluteus maksimusun alt yüzü boyunca ilerler.
+    // Derin uzantının ince alt gluteal damarları kesmemesi için yüzey payını artır.
+    la: { tohum: [T], boyut: new THREE.Vector3(0.023, 0.011, 0.03), kas: 6, pay: 0.00045, plan: [GM, SIY] },
     isaretler: [[gtDeri, 0xffe14d], [itDeri, 0xffe14d], [kivrim, 0xffe14d], [S, 0x35e07a]],
   });
 

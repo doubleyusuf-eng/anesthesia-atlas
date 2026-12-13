@@ -42,11 +42,16 @@ function kur(anat, isaretler) {
   const Ak = kesit('Femoral_arteryr') || A2;
   const Vk = kesit('Femoral_veinr');
   const fasyaMesh = anat.parts.get('Fascia_iliaca_turetilmis');
-  let F = null;
+  let F = null, fasYon = u;
   if (fasyaMesh && N) {
     a.ray.set(N.clone().add(n.clone().multiplyScalar(0.06)), b);
     const h = a.ray.intersectObject(fasyaMesh, false)[0];
-    if (h) F = h.point.clone();
+    if (h) {
+      F = h.point.clone();
+      // Sinirin üzerindeki dar aralıkta yayılım ekseni fasyanın kesitteki teğeti
+      fasYon = h.face.normal.clone().cross(P.mz).normalize();
+      if (fasYon.dot(u) < 0) fasYon.negate();
+    }
   }
 
   // Hedef: sinirin 5 mm lateralı, fasya iliakanın hemen derini (iliopsoas ile arası)
@@ -62,7 +67,11 @@ function kur(anat, isaretler) {
   const nabiz = nabizSk ? nabizSk.p : A1;
   const { grup, objects } = a.nesneler(P, {
     E, T,
-    la: { tohum: [T, ...(F ? [F.clone().addScaledVector(b, 0.0009)] : [])], boyut: new THREE.Vector3(0.018, 0.008, 0.024), kas: 2, plan: ['Fascia_iliaca_turetilmis'] },
+    la: {
+      tohum: [T], eksenler: [fasYon, fasYon.clone().cross(P.mz), P.mz],
+      boyut: new THREE.Vector3(0.016, 0.005, 0.024), kas: 3, pay: 0.0002,
+      plan: ['Fascia_iliaca_turetilmis', 'Femoral_nerver'],
+    },
     isaretler: [[sias, 0xffe14d], [pt, 0xffe14d], [nabiz, 0xff5a4d]],
   });
 

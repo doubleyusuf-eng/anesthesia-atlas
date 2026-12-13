@@ -61,10 +61,10 @@ function kur(anat, isaretler) {
   const Fn = kesit(FN);
   const Ke = kesit(KEMIK, 0.003);
 
-  // Hedef: psoas tendonunun altında, kemik yüzeyinin 2–3 mm önünde (AİİS ile İPE arasında, İPE'ye yakın)
-  const tabanNokta = aiisK.clone().lerp(ipeK, 0.8);
+  // AİİS–İPE oluğunun ortasından biraz mediale; uç ramus korteksinin hemen önünde
+  const tabanNokta = aiisK.clone().lerp(ipeK, 0.6);
   const kemikT = kemikVur(tabanNokta.clone().addScaledVector(n, 0.06), b) || ipeK;
-  const T = kemikT.clone().addScaledVector(n, 0.0025);
+  const T = kemikT.clone().addScaledVector(n, 0.0015);
   const ig = a.igneYolu(P, T, { aci: 40, enCok: 0.03 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
   const hedefDerinlikCm = T.clone().sub(S).dot(b) * 100;
@@ -79,7 +79,7 @@ function kur(anat, isaretler) {
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.065,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.018, 0.006, 0.013), kas: 7 },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.018, 0.006, 0.013), kas: 7, plan: [KEMIK] },
     isaretler: [[siasDeri, 0xffe14d], [pt, 0xffe14d], [nabizSk?.p, 0xff5a4d], [S, 0x35e07a]],
   });
 

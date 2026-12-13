@@ -47,7 +47,7 @@ function kur(anat, isaretler) {
   };
   const kayma = 0.021 - (klavKenar(P) - 0.004);
   if (kayma > 0) P = a.probYerlestir(A0.clone().addScaledVector(P.u, -kayma), P.n, yukari, { bas: 0.12, enCokDer: 3 });
-  const { S, n, b, u, mz } = P;
+  const { S, n, b, u } = P;
   const kesit = a.kesitci(P, { derinlik: 0.07, yariGenislik: 0.03 });
   const yakinA = (r) => (v) => v.distanceTo(A0) < r;
   const Ak = kesit(ART, 0.004) || A0;
@@ -61,12 +61,10 @@ function kur(anat, isaretler) {
   const Kb = kesit(['Second_ribr', 'Third_ribr'], 0.004);
 
   // Hedef: arterin derin (posterior) kenarının ~2,5 mm ötesi ("saat 6")
-  const artKesit = a.verts(ART).filter((v) => {
-    const d = v.clone().sub(S);
-    return Math.abs(d.dot(mz)) < 0.004 && v.distanceTo(Ak) < 0.015;
-  });
-  const artDerin = artKesit.length ? Math.max(...artKesit.map((v) => v.clone().sub(Ak).dot(b))) : 0.004;
-  const T = Ak.clone().addScaledVector(b, artDerin + 0.0025);
+  // Arka duvarı doğrudan kesit ışınında bul; komşu kesitlerin en derin noktasını alma.
+  const yan = Ak.clone().sub(S).dot(u);
+  const artDerin = a.isinDerinlik(P, ART, yan)[1] ?? Ak.clone().sub(S).dot(b) + 0.004;
+  const T = S.clone().addScaledVector(u, yan).addScaledVector(b, artDerin + 0.0025);
 
   // İğne: kraniyalden in-plane; klavikulaya çarpmayan en yatık açı
   const klavMesh = anat.parts.get(KLAV);
@@ -97,7 +95,8 @@ function kur(anat, isaretler) {
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.065,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.014, 0.0105, 0.014), kas: 5 },
+    // U'nun kaudal kolu, venin altında medial kordu temsil eden ulnar sinir başlangıcını izler.
+    la: { tohum: [T], boyut: new THREE.Vector3(0.014, 0.0105, 0.014), kas: 5, plan: [ART, ULN] },
     isaretler: [[korDeri, 0xffe14d], [klavDeri, 0xffe14d], [S, 0x35e07a]],
   });
 
@@ -225,9 +224,9 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Lokal anestezik yayılımı', en: 'Local anesthetic spread', es: 'Distribución del anestésico local' }),
       metin: L({
-        tr: 'Arterin arkasına yapılan tek enjeksiyonla ilaç çoğu zaman arterin çevresinde "U" biçiminde yayılır ve üç kordu birlikte sarar. Yayılım yetersizse iğne lateral ve medial kord çevresine yeniden yönlendirilebilir. Aspirasyon ve küçük bölünmüş dozlarla enjeksiyon; damar içi enjeksiyon ve (düşük de olsa) pnömotoraks riski unutulmamalı. Diyafram felci interskalen ve supraklavikülere göre daha seyrektir. İlaç ve hacim kurum protokolüne göre belirlenir.',
-        en: 'With a single injection behind the artery, the LA often spreads around the artery in a "U" shape and surrounds all three cords together. If spread is insufficient, the needle can be redirected around the lateral and medial cords. Aspirate and inject in small divided doses; keep in mind the risk of intravascular injection and (albeit low) pneumothorax. Diaphragmatic paralysis is less frequent than with interscalene and supraclavicular blocks. Drug and volume follow institutional protocol.',
-        es: 'Con una única inyección por detrás de la arteria, el AL suele distribuirse alrededor de la arteria en forma de "U" y rodea los tres fascículos a la vez. Si la distribución es insuficiente, la aguja puede redirigirse alrededor de los fascículos lateral y medial. Aspiración e inyección en pequeñas dosis fraccionadas; no olvide el riesgo de inyección intravascular y (aunque bajo) de neumotórax. La parálisis diafragmática es menos frecuente que en los bloqueos interescalénico y supraclavicular. El fármaco y el volumen se ajustan al protocolo del centro.',
+        tr: 'Arterin arkasına yapılan tek enjeksiyonla ilaç çoğu zaman arterin çevresinde "U" biçiminde yayılır ve üç kordu birlikte sarar. Bu modelde posterior kord normalden derinde durduğu için gösterilen yayılımın dışında kalır. Yayılım yetersizse iğne lateral ve medial kord çevresine yeniden yönlendirilebilir. Aspirasyon ve küçük bölünmüş dozlarla enjeksiyon; damar içi enjeksiyon ve (düşük de olsa) pnömotoraks riski unutulmamalı. Diyafram felci interskalen ve supraklavikülere göre daha seyrektir. İlaç ve hacim kurum protokolüne göre belirlenir.',
+        en: 'With a single injection behind the artery, the LA often spreads around the artery in a "U" shape and surrounds all three cords together. In this model the posterior cord sits deeper than usual, so it lies outside the illustrated spread. If spread is insufficient, the needle can be redirected around the lateral and medial cords. Aspirate and inject in small divided doses; keep in mind the risk of intravascular injection and (albeit low) pneumothorax. Diaphragmatic paralysis is less frequent than with interscalene and supraclavicular blocks. Drug and volume follow institutional protocol.',
+        es: 'Con una única inyección por detrás de la arteria, el AL suele distribuirse alrededor de la arteria en forma de "U" y rodea los tres fascículos a la vez. En este modelo, el fascículo posterior está más profundo de lo habitual y queda fuera de la distribución ilustrada. Si la distribución es insuficiente, la aguja puede redirigirse alrededor de los fascículos lateral y medial. Aspiración e inyección en pequeñas dosis fraccionadas; no olvide el riesgo de inyección intravascular y (aunque bajo) de neumotórax. La parálisis diafragmática es menos frecuente que en los bloqueos interescalénico y supraclavicular. El fármaco y el volumen se ajustan al protocolo del centro.',
       }),
       katman: katmanYakin,
       vurgu: [PK, MED, ULN],

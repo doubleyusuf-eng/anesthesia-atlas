@@ -113,11 +113,18 @@ function kur(anat) {
   const medKon = a.uc(FEM, new THREE.Vector3(1, 0, 0), (v) => Math.abs(v.y - (yKon + 0.01)) < 0.006, 0.05);
   const konDeri = medKon && a.deriVur(medKon.clone().add(new THREE.Vector3(0.03, 0, 0)), new THREE.Vector3(-1, 0, 0))?.p;
 
+  // Medial probda aralık ışına eğik: uzun eksen iğnenin femur boyunca geri çekilme yönü.
+  const geri = E.clone().sub(T).normalize();
+  // Geri çekilirken bırakılan sıvıyı uçtan arterin iğne üzerindeki izdüşümüne kadar tek şerit olarak göster.
+  const arterHizasi = new THREE.Line3(T, E).closestPointToPoint(Ak, true, new THREE.Vector3());
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.085,
     kesitGenislik: 0.06,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.006, 0.02, 0.014), kas: 5 },
+    la: {
+      tohum: [T, T.clone().lerp(arterHizasi, 0.5), arterHizasi], eksenler: [geri, mz.clone().cross(geri), mz],
+      boyut: new THREE.Vector3(0.012, 0.0055, 0.014), kas: 5,
+    },
     isaretler: [[patDeri, 0xffe14d], [konDeri, 0xffe14d], [S, 0x35e07a]],
   });
 

@@ -23,12 +23,12 @@ const MPN = 'Medial_pectoral_nerver';
 const PDAL = 'Pectoral_branches_of_thoraco-acromial_arteryr';
 const SINIRLER = [LPN, MPN, 'Long_thoracic_nerver', 'Thoracodorsal_nerver', 'Intercostal_nervesr'];
 
-/** İkinci hedef küresi ve ikinci (sabit boyutlu) LA elipsoidi */
+/** İkinci hedef küresi ve pektoraller arasındaki LA cebi */
 function ikinciHedef(a, P, T2, boyut) {
   const hedef2 = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffb03f, depthTest: false, transparent: true }));
   hedef2.position.copy(T2);
   hedef2.renderOrder = 18;
-  const la2 = a.laCebi(P, { tohum: [T2], boyut, kas: 9, renk: 0xffd27f });
+  const la2 = a.laCebi(P, { tohum: [T2], boyut, kas: 9, plan: [PMI], renk: 0xffd27f });
   return { hedef2, la2 };
 }
 
@@ -50,19 +50,39 @@ function kur(anat, isaretler) {
   const uIpucu = new THREE.Vector3(0.4, 1, 0).normalize();
   const P1 = a.probYerlestir(H0, new THREE.Vector3(-0.45, 0.1, 1), uIpucu, { bas: 0.12, enCokDer: 25 });
   const P = a.probYerlestir(H0, P1.n, uIpucu, { bas: 0.12, enCokDer: 3 });
+  // Merkez kesit serratusun iki dişi arasından geçiyor. Komşu kesitte minör, serratus ve
+  // 4. kaburganın aynı ışında üst üste geldiği yeri bul; iki hedef de ekranda kalsın.
+  let yan = 0;
+  const komsu = { ...P, S: P.S.clone().addScaledVector(P.mz, 0.008) };
+  for (let i = 16; i >= 10; i--) {
+    const kayma = -i * 0.001;
+    const [, alt] = a.isinDerinlik(komsu, PMI, kayma);
+    const [ust] = a.isinDerinlik(komsu, SA, kayma);
+    const [kabUst] = a.isinDerinlik(komsu, K4, kayma);
+    if (!(alt < ust && ust < kabUst)) continue;
+    const deri = a.deriVur(komsu.S.clone().addScaledVector(P.u, kayma / 2).addScaledVector(P.n, 0.05), P.b);
+    if (!deri) continue;
+    P.S = deri.p;
+    yan = kayma / 2;
+    break;
+  }
   const { S, n, b, u } = P;
   const kesit = a.kesitci(P, { derinlik: 0.07, yariGenislik: 0.03 });
 
-  // Merkez çizgisi boyunca katman derinlikleri
-  const dPmj = a.derinlikler(P, PMJ[1], { genislik: 0.006 }) || a.derinlikler(P, PMJ[0], { genislik: 0.006 });
-  const dPmi = a.derinlikler(P, PMI, { genislik: 0.006 });
-  const dSa = a.derinlikler(P, SA, { genislik: 0.006 }) || a.derinlikler(P, SA, { genislik: 0.012, tol: 0.007 });
-  const dK4 = a.derinlikler(P, K4, { genislik: 0.01 }) || a.derinlikler(P, K3, { genislik: 0.01 });
-  const derin = (d) => S.clone().addScaledVector(b, d);
+  // Geniş bir banttaki uç değerler farklı ışınlara ait olabilir.
+  const katman = (ad) => {
+    const [ust, alt] = a.isinDerinlik(P, ad, yan);
+    return alt != null ? { ust, alt } : a.derinlikler(P, ad, { genislik: 0.006 });
+  };
+  const dPmj = katman(PMJ[1]) || katman(PMJ[0]);
+  const dPmi = katman(PMI);
+  const dSa = katman(SA) || a.derinlikler(P, SA, { genislik: 0.012, tol: 0.007 });
+  const dK4 = katman(K4) || katman(K3);
+  const derin = (d) => S.clone().addScaledVector(u, yan).addScaledVector(b, d);
   const Pmj = dPmj ? derin((dPmj.ust + dPmj.alt) / 2) : kesit(PMJ);
   const Pmi = dPmi ? derin((dPmi.ust + dPmi.alt) / 2) : kesit(PMI);
   const Sa = dSa ? derin((dSa.ust + dSa.alt) / 2) : kesit(SA);
-  const Kb = kesit([K3, K4], 0.004);
+  const Kb = dK4 ? derin((dK4.ust + dK4.alt) / 2) : kesit([K3, K4], 0.004);
   const Pl = kesit('Pleura', 0.004);
   const Pdal = kesit(PDAL, 0.006);
   const Lpn = kesit(LPN, 0.006);
@@ -70,13 +90,19 @@ function kur(anat, isaretler) {
   // Hedefler: 1) derin — pektoralis minör ile serratus anterior arası (4. kaburga üzerinde)
   //           2) yüzeyel — pektoralis majör ile pektoralis minör arası (PECS I planı)
   const tDerin = dPmi && dSa ? (dPmi.alt + dSa.ust) / 2 : dPmi ? dPmi.alt + 0.002 : dK4 ? dK4.ust - 0.006 : 0.025;
-  const tYuz = dPmj && dPmi ? (dPmj.alt + dPmi.ust) / 2 : dPmj ? dPmj.alt + 0.001 : tDerin - 0.01;
   const T = derin(tDerin);
-  const T2 = derin(tYuz);
   const ig = a.igneYolu(P, T, { aci: 45, enCok: 0.03 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
+  // Geri çekilirken iğne hattının majörden çıktığı ve minöre girdiği noktaların arası.
+  const yon = T.clone().sub(E).normalize();
+  const yol = { S: E, u, b: yon, n: yon.clone().negate() };
+  const [, majorAlt] = a.isinDerinlik(yol, PMJ[1]);
+  const [minorUst] = a.isinDerinlik(yol, PMI);
+  const T2 = majorAlt < minorUst
+    ? E.clone().addScaledVector(yon, (majorAlt + minorUst) / 2)
+    : derin(dPmj && dPmi ? (dPmj.alt + dPmi.ust) / 2 : tDerin - 0.01);
   const derinCm = tDerin * 100;
-  const yuzCm = tYuz * 100;
+  const yuzCm = T2.clone().sub(S).dot(b) * 100;
 
   // Yüzey işaretleri: klavikula lateral üçte biri ve korakoid (taramanın başladığı infraklaviküler bölge)
   const klav = a.verts('Clavicler');
@@ -89,10 +115,10 @@ function kur(anat, isaretler) {
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.05,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.026, 0.0042, 0.021), kas: 9 },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.019, 0.0032, 0.021), kas: 9, plan: [PMI, SA] },
     isaretler: [[klavDeri, 0xffe14d], [korDeri, 0xffe14d], [S, 0x35e07a]],
   });
-  const { hedef2, la2 } = ikinciHedef(a, P, T2, new THREE.Vector3(0.022, 0.0045, 0.019));
+  const { hedef2, la2 } = ikinciHedef(a, P, T2, new THREE.Vector3(0.013, 0.0023, 0.019));
   grup.add(hedef2, la2);
   objects.hedef2 = hedef2;
   objects.la2 = la2;

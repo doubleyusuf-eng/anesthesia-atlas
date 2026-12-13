@@ -42,7 +42,8 @@ function kur(anat) {
   const xProb = xMid - 0.025;
   const tpZ = Math.min(tp4.arka.z, tp5.arka.z);
   const hedef0 = new THREE.Vector3(xProb, yAra, tpZ);
-  const P = a.probYerlestir(hedef0, new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, -1, 0), { bas: 0.12, enCokDer: 15 });
+  // Her iki transvers çıkıntı da kesitte kalsın; fazla lateral eğim aralığı kaburgaya kaydırır.
+  const P = a.probYerlestir(hedef0, new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, -1, 0), { bas: 0.12, enCokDer: 9 });
   const { S, n, b, u, mz } = P;
   const kesit = a.kesitci(P, { derinlik: 0.08, yariGenislik: 0.035 });
   const nokta = (d) => S.clone().addScaledVector(b, d);
@@ -118,26 +119,32 @@ function kur(anat) {
   const c7Deri = arkadan(dikenUcu(a, 'Vertebra_C7'));
   const t4Deri = arkadan(diken4);
 
-  const { grup, objects } = a.nesneler(P, {
-    E, T,
-    kesitDerinlik: 0.07,
-    kesitGenislik: 0.038,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.019, 0.0085, 0.016), kas: 4 },
-    isaretler: [[c7Deri, 0xffe14d], [t4Deri, 0xffe14d], [S, 0x35e07a]],
-  });
-
-  // Şematik süperior kostotransvers bağ (türetilmiş): kesit düzleminde A→B bandı
+  // A→B bandı aynı zamanda cebin arka sınırı. Yayılım motoru köşeleri bölge koordinatında okur.
+  // Bağı yalnız bu bloğun parça listesine ekle; ortak sırt modeli değişmesin.
+  const parts = new Map(anat.parts);
+  let bant = null;
   if (Ap && Bp) {
     const eks = Bp.clone().sub(Ap);
     eks.addScaledVector(mz, -eks.dot(mz)).normalize();
     const dik = mz.clone().cross(eks).normalize();
-    const bant = new THREE.Mesh(
+    bant = new THREE.Mesh(
       new THREE.BoxGeometry(Ap.distanceTo(Bp), 0.0018, 0.016),
       new THREE.MeshBasicMaterial({ color: 0xf4f1e6, transparent: true, opacity: 0.85, depthTest: false }),
     );
-    bant.applyMatrix4(new THREE.Matrix4().makeBasis(eks, dik, mz));
-    bant.position.copy(Ap.clone().lerp(Bp, 0.5));
+    bant.geometry.applyMatrix4(new THREE.Matrix4().makeBasis(eks, dik, mz).setPosition(Ktb));
+    bant.name = 'Superior_costotransverse_ligament_turetilmis';
+    bant.userData.layer = 'bag';
+    parts.set(bant.name, bant);
     bant.renderOrder = 16; // şematik: her zaman görünür
+  }
+  const { grup, objects } = new Arac({ ...anat, parts }).nesneler(P, {
+    E, T,
+    kesitDerinlik: 0.07,
+    kesitGenislik: 0.038,
+    la: { tohum: [T], boyut: new THREE.Vector3(0.014, 0.006, 0.016), kas: 4, engel: bant ? [bant.name] : [] },
+    isaretler: [[c7Deri, 0xffe14d], [t4Deri, 0xffe14d], [S, 0x35e07a]],
+  });
+  if (bant) {
     objects.ktb = bant;
     grup.add(bant);
   }
@@ -270,7 +277,7 @@ function kur(anat) {
       goster: ['prob', 'kesit', 'ktb', 'igne', 'hedef', 'la'],
       probSaydam: true,
       etiket: etiketler(yakin, [
-        [L({ tr: 'Lokal anestezik:\nparavertebral alanda', en: 'Local anesthetic:\nin paravertebral space', es: 'Anestésico local:\nen el espacio paravertebral' }), T.clone().addScaledVector(u, 0.008), CAMGOBEGI],
+        [L({ tr: 'Lokal anestezik:\nparavertebral alanda', en: 'Local anesthetic:\nin paravertebral space', es: 'Anestésico local:\nen el espacio paravertebral' }), T.clone().addScaledVector(u, -0.003), CAMGOBEGI],
         [L({ tr: 'Plevra öne itilir', en: 'Pleura pushed anteriorly', es: 'Pleura desplazada hacia delante' }), Pl, ORGAN],
         [L({ tr: 'Süp. kostotransvers bağ', en: 'Sup. costotransverse lig.', es: 'Lig. costotransverso sup.' }), Ktb, BEYAZ],
       ], { olcek: 0.5, uzaklik: 0.035 }),

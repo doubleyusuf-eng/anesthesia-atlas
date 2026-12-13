@@ -73,11 +73,16 @@ function kur(anat) {
   const apeksNokta = a.merkez(SAR, (v) => Math.abs(v.y - apeks) < 0.005);
   const apeksDeri = apeksNokta && a.deriVur(apeksNokta.clone().addScaledVector(n, 0.12), b)?.p;
 
+  // Safen sinirden uca doğru yükselen planı izle; lateral uzantı vastus medialis üzerinde incelsin.
+  const planYon = Sf ? T.clone().sub(Sf).projectOnPlane(P.mz).normalize() : u;
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.055,
-    // LA safen sinirin çevresinde, sartoriusun altında; arterin yalnız anterolateral kenarına değer
-    la: { tohum: [T], boyut: new THREE.Vector3(0.013, 0.011, 0.024), kas: 1, plan: [ART, SAF] },
+    // Safen sinirden vastus medialis yüzeyine doğru incelen subsartoryal yayılım
+    la: {
+      tohum: [T], eksenler: [planYon, P.mz.clone().cross(planYon), P.mz],
+      boyut: new THREE.Vector3(0.013, 0.0045, 0.024), kas: 1, plan: [SAF, VM],
+    },
     isaretler: [[patDeri, 0xffe14d], [apeksDeri, 0xffe14d], [S, 0x35e07a]],
   });
 

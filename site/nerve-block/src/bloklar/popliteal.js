@@ -31,8 +31,8 @@ function kur(anat) {
   const siy = a.verts(SIY);
   const yMin = Math.min(...siy.map((v) => v.y));
   const ayrilma = centroid(siy.filter((v) => v.y < yMin + 0.008));
-  // Kesit, ayrılmanın ~2 cm distalinde: iki dal ayrı ama hâlâ ortak paranöral kılıf içinde ve yan yana
-  const yL = ayrilma.y - 0.02;
+  // Bu modelde 2 cm'de dalların orta noktası tibial sinirin içinde; aralığın açıldığı kesiti al.
+  const yL = ayrilma.y - 0.028;
   // Eklem çizgisi ≈ femur kondillerinin alt ucu
   const eklemY = Math.min(...a.verts('Femurr').map((v) => v.y));
 
@@ -53,6 +53,7 @@ function kur(anat) {
 
   // Hedef: iki dalın arası, ortak paranöral kılıfın içi
   const T = N.clone();
+  T.addScaledVector(P.mz, -T.clone().sub(S).dot(P.mz));
   const ig = a.igneYolu(P, T, { enCok: 0.035, aci: 40 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
   const sinirDerinlikCm = N.clone().sub(S).dot(b) * 100;
@@ -70,7 +71,7 @@ function kur(anat) {
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.06,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.0095, 0.0085, 0.028), kas: 5 },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.0095, 0.0085, 0.028), kas: 5, plan: [TIB, PER] },
     isaretler: [[kivrim, 0xffe14d], [bfDeri, 0xffe14d], [stDeri, 0xffe14d]],
   });
 

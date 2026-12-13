@@ -76,15 +76,10 @@ function kur(anat) {
   const As = kesit(ASM, 0.004);
 
   // Hedef: "köşe cebi" — arterin lateralı ile 1. kaburganın birleştiği köşe
-  let T = null;
-  const kabMesh = anat.parts.get(KAB);
-  if (kabMesh) {
-    a.ray.set(Ak.clone().addScaledVector(u, 0.006).addScaledVector(b, -0.02), b);
-    const h = a.ray.intersectObject(kabMesh, false)[0];
-    if (h && h.distance < 0.05) T = h.point.clone().addScaledVector(b, -0.002);
-  }
-  if (!T) T = Ak.clone().addScaledVector(u, 0.006).addScaledVector(b, 0.003);
-  T.addScaledVector(P.mz, -T.clone().sub(S).dot(P.mz)); // tam kesit düzleminde: iğnenin ucu USG'de görünsün
+  const yan = Ak.clone().sub(S).dot(u) + 0.0045;
+  const [kabUst] = a.isinDerinlik(P, KAB, yan);
+  const derinlik = kabUst != null ? kabUst - 0.0012 : Ak.clone().sub(S).dot(b);
+  const T = S.clone().addScaledVector(u, yan).addScaledVector(b, derinlik);
   const ig = a.igneYolu(P, T, { aci: 35, enCok: 0.025 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
   const pleksusDerinlikCm = Pk.clone().sub(S).dot(b) * 100;
@@ -96,7 +91,11 @@ function kur(anat) {
 
   const { grup, objects } = a.nesneler(P, {
     E, T,
-    la: { tohum: [T, T.clone().lerp(Pk, 0.6)], boyut: new THREE.Vector3(0.011, 0.007, 0.013), kas: 5 },
+    la: {
+      // Yayılımı köşeden prob ekseni boyunca alt trunkusun derin yüzüne yönlendir.
+      tohum: [T], boyut: new THREE.Vector3(0.023, 0.007, 0.013),
+      kas: 4, plan: [KAB, ...PLEKSUS],
+    },
     isaretler: [[klavDeri, 0xffe14d], [skmDeri, 0xffe14d]],
   });
 
@@ -229,7 +228,7 @@ function kur(anat) {
       goster: ['prob', 'kesit', 'igne', 'hedef', 'la'],
       probSaydam: true,
       etiket: etiketler(yakin, [
-        [L({ tr: 'Lokal anestezik\npleksus kümesi çevresinde', en: 'Local anesthetic\naround the plexus cluster', es: 'Anestésico local\nalrededor del racimo del plexo' }), Pk, CAMGOBEGI],
+        [L({ tr: 'Lokal anestezik\nköşe cebinden alt trunkusa', en: 'Local anesthetic\nfrom the corner pocket toward the inferior trunk', es: 'Anestésico local\ndesde el receso hacia el tronco inferior' }), T, CAMGOBEGI],
         [L({ tr: 'Subklavyen arter', en: 'Subclavian artery', es: 'Arteria subclavia' }), Ak, KIRMIZI],
       ], { olcek: 0.5, uzaklik: 0.035 }),
       etiketOlcek: 0.5,

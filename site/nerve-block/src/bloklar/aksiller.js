@@ -130,11 +130,11 @@ function kur(anat, isaretler) {
   const artCm = derin(Ak);
   const mcDerinCm = derin(Mc);
 
-  // Hedef 1: arterin derin (6 saat) yüzü, radial sinirin anteriorunda; hedef 2: muskulokutan sinirin yanı
-  const T = saat(6.4, rA + 0.0012);
-  const T2 = Mc ? Mc.clone().addScaledVector(u, 0.0006).addScaledVector(b, -0.0028) : Ak.clone().addScaledVector(u, 0.012).addScaledVector(b, 0.008);
-  // Hedef 2 (yüzeyel yönlendirme): arterin anterior-yüzeyel kenarı, median sinirin derininde (sinire ve artere değmez)
-  const T3 = saat(9.8, rA + 0.0008);
+  // Önce arterin derin yüzü (T), sonra medianın derininde arterin ön kenarı (T3).
+  const T = saat(6.4, rA + 0.0009);
+  const T3 = saat(9.6, rA + 0.0013);
+  // Ayrı yönlendirme (T2): muskulokutan sinirin biseps tarafındaki kas aralığı.
+  const T2 = Mc ? Mc.clone().addScaledVector(u, 0.0013).addScaledVector(b, -0.0028) : Ak.clone().addScaledVector(u, 0.012).addScaledVector(b, 0.008);
   for (const p of [T, T2, T3]) p.addScaledVector(mz, -p.clone().sub(S).dot(mz)); // tam kesit düzleminde: uç USG'de görünsün
   const { E, derinlikCm, aciDer, girisProbKenariCm } = a.igneYolu(P, T, { aci: 30, enCok: 0.03 });
   const mcYolCm = T2.distanceTo(E) * 100;
@@ -144,16 +144,16 @@ function kur(anat, isaretler) {
     E, T,
     kesitDerinlik: 0.035,
     // Ana LA cebi: arterin derininde, radial sinirin çevresinde
-    la: { tohum: [T], boyut: new THREE.Vector3(0.011, 0.0055, 0.02), kas: 6 },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.0075, 0.005, 0.02), kas: 6, plan: [ART, RAD] },
     isaretler: [[S, 0x35e07a]],
   });
 
   // ---- Ek LA cepleri: arterin yüzeyelinde median–ulnar çevresi ve muskulokutan sinirin planı ----
-  for (const [anahtar, tohum, boyut] of [
-    ['la2', [T3, saat(0.2, rA + 0.002)], new THREE.Vector3(0.0075, 0.0055, 0.018)],
-    ['la3', [T2], new THREE.Vector3(0.007, 0.0055, 0.016)],
+  for (const [anahtar, uc, boyut, kas, plan] of [
+    ['la2', T3, new THREE.Vector3(0.012, 0.008, 0.018), 6, [ART, MED, ULN]],
+    ['la3', T2, new THREE.Vector3(0.0045, 0.006, 0.016), 2, [MC]],
   ]) {
-    const m = a.laCebi(P, { tohum, boyut, kas: 6 });
+    const m = a.laCebi(P, { tohum: [uc], boyut, kas, plan });
     objects[anahtar] = m;
     grup.add(m);
   }

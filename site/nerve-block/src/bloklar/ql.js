@@ -56,7 +56,11 @@ function kur(anat, isaretler) {
   // Hedef: TP ucunun lateralinde, KL'nin ön yüzü ile psoas majör arasındaki plan (kemiğe değil, fasyal plana)
   const dilim = (nm) => a.verts(nm).filter((v) => Math.abs(v.y - yL) < 0.004 && v.x < tpUcu.x - 0.006 && v.distanceTo(tpUcu) < 0.04);
   const cift = enYakin(dilim(QL), dilim(PS));
-  const T = cift ? cift[0].clone().lerp(cift[1], 0.5) : tpUcu.clone().add(new THREE.Vector3(-0.008, 0, -0.004));
+  // Modelde aralık geniş; orta noktası transversalis fasyasına dayanıyor. KL'nin ön yüzünden
+  // psoasa doğru en çok 3 mm ilerle, dar bir aralıkta orta noktayı geçme.
+  const T = cift
+    ? cift[0].clone().lerp(cift[1], Math.min(0.5, 0.003 / cift[0].distanceTo(cift[1])))
+    : tpUcu.clone().add(new THREE.Vector3(-0.008, 0, -0.004));
 
   // İğne yolunun geçtiği yapılar: yol boyunca örneklerin 3 mm yakınında köşe sayısı
   const yakinda = (names) => [].concat(...[].concat(names).map((nm) => a.verts(nm))).filter((v) => v.distanceTo(T) < 0.12);
@@ -73,15 +77,22 @@ function kur(anat, isaretler) {
   // Prob eğimi (laterale göre arkaya doğru) ve iğne açısı: iğne KL'yi geçsin; erektör spinaya olabildiğince az,
   // psoas ve kemiğe hiç değmesin. Her adayda prob hedef tam kesit düzleminde olacak şekilde hafifçe eğilir.
   let en = null;
-  for (let th = 0; th <= 40; th += 5) {
+  for (let th = 0; th <= 55; th += 5) {
     const r = THREE.MathUtils.degToRad(th);
     const yerlestir = (h) => duzlemeAl(a.probYerlestir(h, new THREE.Vector3(-Math.cos(r), 0, -Math.sin(r)), new THREE.Vector3(0, 0, -1), { bas: 0.2, enCokDer: 12, alan: 0.012 }), T);
     const P0 = yerlestir(T);
     const Pd = yerlestir(T.clone().addScaledVector(P0.u, T.clone().sub(P0.S).dot(P0.u))); // hedef görüntünün ortasına yakın olsun
+    // Ucun hizasında KL yüzeyelde, psoas derinde ve USG'nin ilk 9 cm'sinde seçilebilsin.
+    const d = T.clone().sub(Pd.S);
+    const uT = d.dot(Pd.u), der = d.dot(Pd.b);
+    const kl = a.isinDerinlik(Pd, QL, uT);
+    const klAlt = kl[kl.length - 1];
+    const psUst = a.isinDerinlik(Pd, PS, uT)[0];
+    const birlikte = klAlt < der && psUst > der && psUst < 0.09;
     for (let ia = 45; ia <= 75; ia += 5) {
       const igd = a.igneYolu(Pd, T, { aci: ia, enCok: 0.03 });
       const y = { kl: yoldan(igd.E, YV.kl), es: yoldan(igd.E, YV.es, 0.9), ps: yoldan(igd.E, YV.ps, 0.85), kemik: yoldan(igd.E, YV.kemik, 0.9) };
-      const puan = y.kl - 1.5 * y.es - 3 * (y.ps + y.kemik) - igd.derinlikCm * 0.05 - Math.abs(th - 30) * 0.02; // arka aksiller çizgiye (~30°) yakın olan yeğlenir
+      const puan = (birlikte ? 5 : 0) + y.kl - 1.5 * y.es - 3 * (y.ps + y.kemik) - igd.derinlikCm * 0.05 - Math.abs(th - 30) * 0.02;
       if (!en || puan > en.puan) en = { puan, P: Pd, ig: igd, y, th, ia };
     }
   }
@@ -119,7 +130,8 @@ function kur(anat, isaretler) {
     E, T,
     kesitDerinlik: 0.1,
     kesitGenislik: 0.06,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.028, 0.0055, 0.03), kas: 4, eksenler },
+    // KL'nin önünde açılan cep; kasların içine ve TP arkasına uzanmasın.
+    la: { tohum: [T], boyut: new THREE.Vector3(0.014, 0.007, 0.03), kas: 4, engel: [QL, PS], eksenler },
     isaretler: [[krestDeri, 0xffe14d], [kaburgaDeri, 0xffe14d], [S, 0x35e07a]],
   });
 

@@ -42,7 +42,7 @@ function kur(anat, isaretler) {
   // Prob sütunu: SİAS'ın ~1,2 cm medialı; prob ortası inguinal ligament hizasında, parasagital (kaudal yarıda sartorius,
   // kraniyal yarıda internal oblik ve iliak fossa)
   const x0 = sias.x + 0.012;
-  const yHedef = yLig(x0) + 0.016; // hedef: ligamentin kraniyalinde, fasya altında
+  const yHedef = yLig(x0) + 0.006; // kraniyale açılan planın başlangıcı
   const F0 = vur(fasya, new THREE.Vector3(x0, yHedef, 0.3), new THREE.Vector3(0, 0, -1));
   const P = a.probYerlestir(new THREE.Vector3(x0, yLig(x0) + 0.004, F0.z), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, -1, 0), { enCokDer: 10, bas: 0.15 });
   const { S, n, b, u } = P;
@@ -55,10 +55,14 @@ function kur(anat, isaretler) {
     if (h && (!Fk || Math.abs(h.y - yHedef) < Math.abs(Fk.y - yHedef))) Fk = h;
   }
   Fk = Fk || F0;
-  const T = Fk.clone().addScaledVector(b, 0.0025); // fasyanın 2–3 mm derini, iliakusun üzerinde
+  // Aynı ışında fasyayla iliakusun yüzeyel sınırı arasını bul; sabit derinlik kas içine düşebiliyor.
+  const uTk = Fk.clone().sub(S).dot(u);
+  const fasyaD = Fk.clone().sub(S).dot(b);
+  const ilD = a.isinDerinlik(P, IL, uTk).find((d) => d > fasyaD);
+  const T = Fk.clone().addScaledVector(b, ilD ? (ilD - fasyaD) / 2 : 0.0015);
   const ig = a.igneYolu(P, T, { aci: 45, enCok: 0.03 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
-  const fasyaDerinlikCm = Fk.clone().sub(S).dot(b) * 100;
+  const fasyaDerinlikCm = fasyaD * 100;
   // İğne yolunun derin sirkumfleks iliak artere (kesitteki merkezi) en yakın uzaklığı ve arterin hangi tarafından geçtiği
   const DcK = kesit(DCIA, 0.004);
   let dciaMm = null, dciaDerininden = null;
@@ -88,14 +92,14 @@ function kur(anat, isaretler) {
 
   // ---- Nesneler; prob işareti kraniyale (sagital kesit geleneği): işaret −u ucunda ----
   // Yayılım fasyanın eğimini izler: kesitte fasya boyunca, fasyaya dik ve kesite dik eksenler
-  const uTk = T.clone().sub(S).dot(u);
-  const egim = [-0.008, 0.008].map((s) => a.isinDerinlik(P, FAS, uTk + s)[0]);
-  const eF = u.clone().multiplyScalar(0.016).addScaledVector(b, egim.includes(undefined) ? 0 : egim[1] - egim[0]).normalize();
+  // Uçtan kraniyale doğru fasyanın eğimini al; kaudaldeki kıvrım doğrultuyu değiştirmesin.
+  const kraniyalD = a.isinDerinlik(P, FAS, uTk - 0.016)[0] ?? fasyaD;
+  const eF = u.clone().multiplyScalar(0.016).addScaledVector(b, fasyaD - kraniyalD).normalize();
   const eksenler = [eF, P.mz.clone().cross(eF).normalize(), P.mz];
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.07,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.032, 0.0065, 0.022), kas: 0.6, plan: [FAS], eksenler },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.032, 0.0045, 0.022), kas: 0.6, plan: [FAS], eksenler },
     isaretler: [[sias, 0xffe14d], [pt, 0xffe14d], [S, 0x35e07a]],
   });
   // L7'nin işaret üçgenini −u (kraniyal) yanına çevir; sanal USG görüntüsü de buna göre aynalanır (sol = işaret)
@@ -247,7 +251,7 @@ function kur(anat, isaretler) {
       goster: ['prob', 'kesit', 'igne', 'hedef', 'la'],
       probSaydam: true,
       etiket: etiketler(yakin, [
-        [L({ tr: 'Lokal anestezik\nfasya iliaka altında, kraniyale', en: 'Local anesthetic\ndeep to fascia iliaca, cranially', es: 'Anestésico local\nbajo la fascia ilíaca, hacia craneal' }), T.clone().addScaledVector(u, -0.012), CAMGOBEGI],
+        [L({ tr: 'Lokal anestezik\nfasya iliaka altında, kraniyale', en: 'Local anesthetic\ndeep to fascia iliaca, cranially', es: 'Anestésico local\nbajo la fascia ilíaca, hacia craneal' }), T.clone().addScaledVector(eF, -0.012).addScaledVector(b, 0.002), CAMGOBEGI],
         [L({ tr: 'Fasya iliaka', en: 'Fascia iliaca', es: 'Fascia ilíaca' }), Fk, YESIL],
         [L({ tr: 'İliak kas', en: 'Iliacus muscle', es: 'Músculo ilíaco' }), Il, KAS],
       ], { olcek: 0.5, uzaklik: 0.035 }),

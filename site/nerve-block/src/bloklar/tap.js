@@ -57,10 +57,19 @@ function kur(anat) {
   const krestDeri = a.deriVur(krest.clone().add(new THREE.Vector3(-0.1, 0.0, 0)), new THREE.Vector3(1, 0, 0))?.p;
   const kostaDeri = a.deriVur(kostaAlt.clone().add(new THREE.Vector3(-0.1, 0.0, 0)), new THREE.Vector3(1, 0, 0))?.p;
 
+  // Uçtan posteriora doğru TA'nın üst yüzü derinleşir. Yayılımın uzun eksenini
+  // bu eğime yatır; ince İO tabakası cebin yüzeyel sınırı olarak kalsın.
+  const arkaU = -0.016;
+  const taOrta = a.isinDerinlik(P, TA)[0];
+  const taArka = a.isinDerinlik(P, TA, arkaU)[0];
+  const ePlan = u.clone();
+  if (taOrta != null && taArka != null) ePlan.addScaledVector(b, (taArka - taOrta) / arkaU).normalize();
+  const eksenler = [ePlan, ePlan.clone().cross(P.mz).normalize(), P.mz];
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.045,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.026, 0.005, 0.022), kas: 9 },
+    // Kesit dışında da iliohipogastrik sinirin çevresinde pay bırak.
+    la: { tohum: [T], boyut: new THREE.Vector3(0.026, 0.005, 0.022), kas: 9, plan: [TA], engel: [IO], eksenler, pay: 0.0004 },
     isaretler: [[krestDeri, 0xffe14d], [kostaDeri, 0xffe14d], [S, 0x35e07a]],
   });
 
