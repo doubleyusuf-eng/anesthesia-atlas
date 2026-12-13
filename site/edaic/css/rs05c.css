@@ -1,0 +1,32 @@
+.rs05c-controls, [data-viz^="rs05c_"] .seg {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:.4rem;
+}
+[data-viz^="rs05c_"] button {
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+[data-viz^="rs05c_"] .sk-svg {
+  display:block;
+  width:100%;
+  max-width:none;
+  height:auto;
+}
+.rs05c-t {font-family:var(--f-display);font-variant-numeric:tabular-nums}
+.rs05c-tree {margin:.5rem auto}
+.rs05c-option {cursor:pointer}
+.rs05c-option:hover rect {fill:var(--accent-soft);stroke-width:2.5}
+.rs05c-track {color:var(--accent-ink);font-size:.9rem;text-align:center;margin:.65rem auto;overflow-wrap:anywhere}
+.rs05c-track:empty {display:none}
+.rs05c-controls+.rs05c-track:empty+.rs05c-controls {margin-top:.7rem}
+[data-viz="rs05c_eeg"] .sk-alt {display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap}
+[data-viz^="rs05c_"] .sk-cz-p text {font-size:35px!important}
+[id^="rs05c-"] .tbl {min-width:0;width:100%;table-layout:fixed}
+[id^="rs05c-"] :is(th,td) {overflow-wrap:anywhere;hyphens:auto;white-space:normal}
+@media(max-width:480px){
+  [id^="rs05c-"] :is(th,td){padding:.5rem .3rem;font-size:.86rem}
+}
