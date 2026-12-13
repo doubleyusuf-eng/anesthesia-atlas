@@ -1,0 +1,38 @@
+/* Ders 36b: Pediatrik rejyonal güvenlik (stiller kl36b- önekli) */
+[data-viz^="kl36b_"] {
+  --kl36b-deri: color-mix(in srgb, burlywood 78%, var(--paper));
+  --kl36b-yag: color-mix(in srgb, khaki 58%, var(--paper));
+  --kl36b-kas: color-mix(in srgb, indianred 52%, var(--paper));
+  --kl36b-kaskoyu: color-mix(in srgb, indianred 78%, var(--ink));
+  --kl36b-bag: color-mix(in srgb, tan 42%, var(--paper));
+  --kl36b-kemik: color-mix(in srgb, wheat 62%, var(--paper));
+  --kl36b-kemikkenar: color-mix(in srgb, peru 60%, var(--ink));
+  --kl36b-disk: color-mix(in srgb, lightsteelblue 60%, var(--paper));
+  --kl36b-bos: color-mix(in srgb, skyblue 42%, var(--paper));
+  --kl36b-dura: color-mix(in srgb, steelblue 78%, var(--ink));
+  --kl36b-sinir: color-mix(in srgb, gold 62%, var(--paper));
+  --kl36b-sinirkenar: color-mix(in srgb, darkgoldenrod 80%, var(--ink));
+  --kl36b-arter: color-mix(in srgb, firebrick 85%, var(--paper));
+  --kl36b-ven: color-mix(in srgb, royalblue 72%, var(--paper));
+  --kl36b-metal: color-mix(in srgb, lightslategray 35%, white);
+  --kl36b-metalkenar: color-mix(in srgb, slategray 80%, var(--ink));
+  --kl36b-cam: color-mix(in srgb, lightcyan 35%, var(--paper));
+  --kl36b-govde: color-mix(in srgb, slategray 28%, var(--paper));
+  --kl36b-alci: color-mix(in srgb, lightgray 70%, var(--paper));
+  --kl36b-lipid: color-mix(in srgb, ivory 94%, goldenrod);
+  --kl36b-ekran: color-mix(in srgb, darkslategray 35%, black);
+  --kl36b-izgara: color-mix(in srgb, mediumaquamarine 22%, black);
+  --kl36b-iz: springgreen;
+  --kl36b-izkir: tomato;
+  --kl36b-isik: whitesmoke;
+  --kl36b-us1: dimgray;
+  --kl36b-us2: gainsboro;
+  --kl36b-sivi: deepskyblue;
+}
+[data-viz^="kl36b_"] .sk-t { font-size: 15px; }
+[data-viz^="kl36b_"] .sk-t.sk-k { font-size: 14px; }
+[data-viz^="kl36b_"] .sk-svg { display: block; max-width: 760px; margin-inline: auto; }
+[data-viz^="kl36b_"] .kl36b-h .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl36b_"] .kl36b-e .sk-t { fill: var(--kl36b-isik); paint-order: stroke; stroke: black; stroke-width: 3px; stroke-linejoin: round; }
+[data-viz^="kl36b_"] .kl36b-buyuk .sk-t { font-size: 20px; }
+.kl36b-ek { margin-bottom: .5rem; }

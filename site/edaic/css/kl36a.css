@@ -1,0 +1,4 @@
+/* kl36a: pediatrik rejyonal anatomi ve lokal anestezik farmakokinetiği */
+[data-viz^="kl36a_"] .sk-svg { overflow: hidden; }
+[data-viz="kl36a_infuzyon"] .sk-t, [data-viz="kl36a_serbest"] .sk-t, [data-viz="kl36a_emilim"] .sk-t, [data-viz="kl36a_tekrar"] .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+[data-viz="kl36a_cyp"] .sk-t { paint-order: stroke; stroke: var(--chip); stroke-width: 3px; stroke-linejoin: round; }

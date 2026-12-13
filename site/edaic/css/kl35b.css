@@ -1,0 +1,22 @@
+/* Klinik 35b: derse özgü stiller (kl35b- önekli) */
+[data-viz^="kl35b_"] {
+  --kl-myo: color-mix(in srgb, var(--crit) 42%, color-mix(in srgb, var(--muted) 45%, var(--paper)));
+  --kl-kenar: color-mix(in srgb, var(--crit) 45%, var(--ink));
+  --kl-sol: color-mix(in srgb, var(--crit) 17%, var(--paper));
+  --kl-sag: color-mix(in srgb, var(--c-basic) 24%, var(--paper));
+  --kl-sagk: color-mix(in srgb, var(--c-basic) 65%, var(--ink));
+  --kl-sivi: color-mix(in srgb, var(--c-basic) 38%, black);
+  --kl-gece: color-mix(in srgb, var(--c-basic) 12%, black);
+  --kl-doku: color-mix(in srgb, white 24%, black);
+  --kl-gri: color-mix(in srgb, white 62%, black);
+  --kl-ak: white;
+  --kl-akc: color-mix(in srgb, var(--c-clin) 20%, var(--paper));
+  --kl-kc: color-mix(in srgb, var(--crit) 38%, color-mix(in srgb, var(--warn) 40%, var(--muted)));
+  --kl-kcs: color-mix(in srgb, var(--muted) 45%, var(--paper));
+  --kl-kup: color-mix(in srgb, var(--warn) 55%, var(--paper));
+  --kl-celik: color-mix(in srgb, var(--muted) 55%, var(--paper));
+}
+[data-viz^="kl35b_"] .sk-h { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.kl35b-ek { display: flex; flex-wrap: wrap; gap: 8px; }
+.kl35b-eko { display: grid; gap: 8px; margin-top: 6px; }
+.kl35b-eko .btn-row { justify-content: flex-start; }

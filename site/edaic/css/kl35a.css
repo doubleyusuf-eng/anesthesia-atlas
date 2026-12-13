@@ -1,0 +1,17 @@
+/* kl35a: ders 35a şekillerine özgü stiller. Ekokardiyografi ekranı iki temada da koyudur. */
+:root{--kl35a-zemin:#0b1013;--kl35a-doku:#2b3439;--kl35a-kas:#87949a;--kl35a-bos:#0d1418;--kl35a-parlak:#eef4f5;--kl35a-yazi:#ffe9a8;--kl35a-ekran:#10171b;--kl35a-karaciger:#a0614f}
+[data-viz^="kl35a_"] .sk-h{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+[data-viz^="kl35a_"] .sk-e{fill:var(--kl35a-yazi);paint-order:stroke;stroke:var(--kl35a-zemin);stroke-width:3.5px;stroke-linejoin:round;font-weight:700}
+.kl35a-p [hidden]{display:none!important}
+.kl35a-p .sk-ust{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.kl35a-p .sk-alt{display:grid;gap:12px}
+.kl35a-p .btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.kl35a-sec{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font:600 14px/1.2 var(--f-display);color:var(--muted);max-width:100%}
+.kl35a-sec select{font:650 14px/1.2 var(--f-display);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:9px 10px;max-width:100%}
+.kl35a-p .btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.kl35a-p [data-seg]{cursor:pointer}
+.kl35a-gec{margin-bottom:12px}
+.kl35a-iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.kl35a-iki .sk-cz-ic{grid-template-columns:1fr}
+.kl35a-iki .sk-cz-l{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.kl35a-iki{grid-template-columns:1fr}}
