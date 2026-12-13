@@ -869,7 +869,7 @@
       const L = LEZ[st.lz];
       el.querySelectorAll('[data-l]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === st.lz)));
       const b = q('.f28-hd-olc .bnd'); b.style.left = hrX(L.hr[0]) + '%'; b.style.width = hrX(L.hr[1]) - hrX(L.hr[0]) + '%';
-      q('[data-o="hr"]').innerHTML = `<b>hedef ${L.hr[0]}–${L.hr[1]}/min.</b> ${L.hrN}`;
+      q('[data-o="hr"]').innerHTML = `<b>target ${L.hr[0]}–${L.hr[1]}/min</b> ${L.hrN}`;
       q('[data-o="ritim"]').innerHTML = L.ritim ? `<span class="f28-roz">${L.ritim}</span>` : '<span class="f28-roz soluk">— no specific target in the book</span>';
       el.querySelectorAll('.f28-hd-svr span').forEach((s) => s.classList.toggle('on', s.dataset.v === L.svr));
       q('[data-o="svr"]').textContent = L.svrN;

@@ -530,7 +530,7 @@
     ciz: (S, t, p) => {
       yaz(el, 'k', p.k < 0.4 ? 'risky' : p.k > 0.7 ? 'recommended' : 'being corrected');
       const [sv, g] = YERCIZ[p.d](S, t, p.k), B = BOLGE[p.d], iyi = p.k > 0.7;
-      const q = S.t(112, 34, B[1], { a: 'middle', c: 'b', renk: 'accent' }) + grp('translate(112 140)', sinirKesit({ id: 'on', ez: B[2] === 'ez' ? g : 0, ger: B[2] === 'ger' ? g : 0 })) + S.t(112, 246, g < 0.35 ? 'comfortable' : B[2] === 'ez' ? 'eziliyor' : 'being stretched', { a: 'middle', c: 'b', renk: g < 0.35 ? 'ok' : 'crit' }) + rozet(S, 112, 284, iyi ? 'recommended position' : p.k < 0.4 ? 'risky position' : 'being corrected', { dolgu: iyi ? 'ok-soft' : 'crit-soft', renk: iyi ? 'ok' : 'crit', yazi: 'ink' }) + S.t(112, 318, 'nerve section, schematic', { a: 'middle', c: 'k m' });
+      const q = S.t(112, 34, B[1], { a: 'middle', c: 'b', renk: 'accent' }) + grp('translate(112 140)', sinirKesit({ id: 'on', ez: B[2] === 'ez' ? g : 0, ger: B[2] === 'ger' ? g : 0 })) + S.t(112, 246, g < 0.35 ? 'comfortable' : B[2] === 'ez' ? 'compressed' : 'being stretched', { a: 'middle', c: 'b', renk: g < 0.35 ? 'ok' : 'crit' }) + rozet(S, 112, 284, iyi ? 'recommended position' : p.k < 0.4 ? 'risky position' : 'being corrected', { dolgu: iyi ? 'ok-soft' : 'crit-soft', renk: iyi ? 'ok' : 'crit', yazi: 'ink' }) + S.t(112, 318, 'nerve section, schematic', { a: 'middle', c: 'k m' });
       return `<clipPath id="kl32b-onk"><rect x="0" y="0" width="360" height="358" rx="10"/></clipPath><g clip-path="url(#kl32b-onk)">${sv}</g>` + (S.dar ? grp('translate(68 350)', q) : yan(S, 0, q, 412));
     },
     metin: (p) => { const B = BOLGE[p.d]; return `<b>${B[0]}.</b> ${B[3][p.k > 0.7 ? 1 : 0]} ${K8(B[4])}`; }
