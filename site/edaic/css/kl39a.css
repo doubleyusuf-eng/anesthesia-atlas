@@ -1,0 +1,9 @@
+/* Klinik 39a · Böbrek ve pankreas nakli: derse özgü stiller (kl39a- önekli) */
+[data-viz^="kl39a_"] .seg { flex-wrap: wrap; }
+[data-viz^="kl39a_"] .sk-ust { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.kl39a-an { display: flex; flex-wrap: wrap; gap: 6px; }
+.kl39a-an button { font-family: var(--f-ui, system-ui, sans-serif); font-size: 13.5px; font-weight: 600; line-height: 1.2; min-height: 36px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.kl39a-an button::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; border: 1.5px solid var(--muted); vertical-align: 0; }
+.kl39a-an button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.kl39a-an button[aria-pressed="true"]::before { background: var(--accent); border-color: var(--accent); }
+.kl39a-an button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

@@ -1,0 +1,19 @@
+/* Klinik 38b: derse özgü stiller (kl38b- önekli). Kalp, damar ve cihaz renkleri iki temada ayrı */
+[data-viz^="kl38b_"] {
+  --kb-kas: #D8928A; --kb-kenar: #9C4A46; --kb-ven: #C9D7EC; --kb-art: #F7D9D3; --kb-kan: #B3202F;
+  --kb-metal: #AEB4BA; --kb-metal2: #6E767E; --kb-skar: #CFC6AE; --kb-akc: #EBC3BE; --kb-kilif: #E3E7EA;
+}
+:root[data-theme="dark"] [data-viz^="kl38b_"] {
+  --kb-kas: #8E4A46; --kb-kenar: #D98C84; --kb-ven: #24344F; --kb-art: #4C2526; --kb-kan: #E0475A;
+  --kb-metal: #8D959D; --kb-metal2: #C9D0D6; --kb-skar: #A99F84; --kb-akc: #6B3F3E; --kb-kilif: #59626A;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-viz^="kl38b_"] {
+    --kb-kas: #8E4A46; --kb-kenar: #D98C84; --kb-ven: #24344F; --kb-art: #4C2526; --kb-kan: #E0475A;
+    --kb-metal: #8D959D; --kb-metal2: #C9D0D6; --kb-skar: #A99F84; --kb-akc: #6B3F3E; --kb-kilif: #59626A;
+  }
+}
+[data-viz^="kl38b_"] .sk-svg { overflow: hidden; }
+[data-viz^="kl38b_"] .sk-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="kl38b_"] .kl38b-yalin .sk-t { stroke: none; }
+[data-viz^="kl38b_"] .sk-ust .seg { flex-wrap: wrap; }
