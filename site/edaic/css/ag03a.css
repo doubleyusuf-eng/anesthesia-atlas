@@ -1,0 +1,24 @@
+[data-viz^="ag03a_"] .sk-svg {max-width:none;width:100%;height:auto}
+[data-viz^="ag03a_"] .ag03a-t {font-family:var(--f-display);font-variant-numeric:tabular-nums}
+[data-viz^="ag03a_"] .seg {flex-wrap:wrap;max-width:100%}
+[data-viz^="ag03a_"] .seg button {white-space:normal;line-height:1.3}
+.ag03a-switch {display:flex;align-items:center;gap:.6rem;margin:8px 0;font-weight:600}
+.ag03a-switch input {accent-color:var(--accent);width:20px;height:20px}
+[data-viz="ag03a_duyarli"] [data-o] {display:none}
+[data-viz="ag03a_nnt"] select {display:block;width:100%;min-width:0;padding:.5rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;font:600 16px/1.3 var(--f-display)}
+.ag03a-orman {margin-top:.8rem}
+.ag03a-satir {cursor:pointer}
+.ag03a-satir:hover > g {opacity:.65}
+.ag03a-satir:hover > g rect {fill:var(--accent-soft)}
+.ag03a-read {margin-top:.5rem;color:var(--muted);font-size:15px}
+[id^="ag03a-"] .tbl-wrap {max-width:100%}
+@media(max-width:560px){
+ [id^="ag03a-"] .tbl {table-layout:fixed;min-width:0;width:100%}
+ [id^="ag03a-"] .tbl :is(td,th) {white-space:normal;overflow-wrap:anywhere;padding:6px 4px;font-size:13px}
+ #ag03a-hka .tbl:has(th:nth-child(4)) th:nth-child(3) {width:16%}
+}
+@media(max-width:640px){
+ [data-viz^="ag03a_"] .sk-cz-p text {font-size:45px!important}
+ [data-viz="ag03a_pompa"] .sk-cz-p circle {r:33px}
+ [data-viz^="ag03a_"] .sk-cz-l button {overflow-wrap:anywhere}
+}

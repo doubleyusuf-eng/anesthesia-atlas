@@ -17,6 +17,6 @@ window.YB_HAZIR = ['01a', '01b', '01c', '01d', '02a', '02b', '02c', '03', '04a',
 /* Resüsitasyon: kimlik 'NNa'… (data/dersler/resus.js içindekiler). Dosyalar: css/rsX.css, data/dersler/resus-X.js, js/ders/rsX.js. */
 window.RS_HAZIR = ['01a', '01b', '01c', '02a', '02b', '02c', '03', '04a', '05a', '05b', '06a', '06b'];
 /* Ağrı: kimlik 'NNa'… (data/dersler/agri.js içindekiler). Dosyalar: css/agX.css, data/dersler/agri-X.js, js/ders/agX.js. */
-window.AG_HAZIR = ['01a', '01b', '01c', '01d', '01e', '01f', '01g', '01h', '02a', '02b'];
+window.AG_HAZIR = ['01a', '01b', '01c', '01d', '01e', '01f', '01g', '01h', '02a', '02b', '03a'];
 /* Güncel literatür: kimlik 'NN' (data/dersler/literatur.js içindekiler). Dosyalar: css/ltX.css, data/dersler/literatur-X.js, js/ders/ltX.js. */
 window.LT_HAZIR = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'];
