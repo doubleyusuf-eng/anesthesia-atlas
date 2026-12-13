@@ -6,6 +6,7 @@ import { BLOKLAR } from './bloklar/index.js';
 import { setupXR } from './xr.js';
 import { SanalUSG } from './usg.js';
 import { ProbSurucu } from './prob.js';
+import { canlandir } from './animasyon.js';
 import { L, KOK } from './dil.js';
 
 const $ = (id) => document.getElementById(id);
@@ -259,28 +260,7 @@ renderer.setAnimationLoop((t, frame) => {
   const o = app.blok?.objects;
   if (o) {
     if (o.hedef.visible) o.hedef.scale.setScalar(1 + 0.35 * Math.sin(t / 220));
-    if (o.la.visible) {
-      const faz = ((t / 1000) % 5) / 3.5;
-      const s = Math.max(0.06, Math.min(1, faz));
-      const k = s * s * (3 - 2 * s);
-      // Sıvı cephesi büyür: her cep kendi büyüme karelerini gösterir (küre gibi ölçeklenmez)
-      for (const [ad, m] of Object.entries(o)) {
-        const kr = ad.startsWith('la') && m.userData.kareler;
-        if (kr) m.geometry = kr[window.__laSabit ? kr.length - 1 : Math.min(kr.length - 1, Math.floor(k * kr.length))];
-      }
-    }
-  }
-  // İğne adımında iğne deriden hedefe ilerler (3 s), bekler (2,5 s), yeniden başlar
-  if (o?.igne?.visible && o.igne.userData.yon) {
-    const st = app.blok.steps[app.adim];
-    const L = o.igne.userData.ilerleme;
-    let k = 1;
-    if (!window.__laSabit && !st.goster.includes('la')) {
-      const f = ((performance.now() - (app.igneBas || 0)) / 1000) % 5.5;
-      k = f < 3 ? f / 3 : 1;
-      k = k * k * (3 - 2 * k);
-    }
-    o.igne.position.copy(o.igne.userData.yon).multiplyScalar(-(1 - k) * L);
+    canlandir(app.blok, app.blok.steps[app.adim], (performance.now() - app.igneBas) / 1000, window.__laSabit);
   }
   app.usg.guncelle(t);
   xr?.guncelle(frame);
@@ -290,14 +270,16 @@ renderer.setAnimationLoop((t, frame) => {
 // ---- Yükleme ve blok değiştirme ----
 const modeller = new Map(); // bölge → Promise<{anat, isaretler}>
 const kurulu = new Map(); // blok id → blok
-function modelYukle(bolge) {
-  if (!modeller.has(bolge)) {
-    modeller.set(bolge, Promise.all([
+function modelYukle(bolge, id) {
+  // Türetilmiş skalen oluğu, psoas tendonu ve safen sinir konumu diğer derslere taşınmasın.
+  const anahtar = ['interskalen', 'peng', 'adduktor'].includes(id) ? id : bolge;
+  if (!modeller.has(anahtar)) {
+    modeller.set(anahtar, Promise.all([
       loadAnatomy(`${KOK}models/${bolge}.glb`),
       fetch(`${KOK}models/${bolge}-isaretler.json`).then((r) => r.json()),
     ]).then(([anat, isaretler]) => ({ anat, isaretler: isaretler.isaretler })));
   }
-  return modeller.get(bolge);
+  return modeller.get(anahtar);
 }
 
 let yukleniyor = null;
@@ -305,10 +287,11 @@ async function blokYukle(id, ilkAdim = 0) {
   const tanim = BLOKLAR.find((b) => b.id === id) || BLOKLAR[0];
   yukleniyor = tanim.id;
   $('durum').textContent = L({ tr: 'Model yükleniyor…', en: 'Loading model…', es: 'Cargando modelo…' });
-  const { anat, isaretler } = await modelYukle(tanim.bolge);
+  const { anat, isaretler } = await modelYukle(tanim.bolge, tanim.id);
   if (yukleniyor !== tanim.id) return;
   if (!kurulu.has(tanim.id)) kurulu.set(tanim.id, tanim.kur(anat, isaretler));
   const blok = kurulu.get(tanim.id);
+  blok.cepler ??= Object.values(blok.objects).filter(m => m.userData.kareler);
   if (app.anat) merkez.remove(app.anat.root);
   if (app.blok) merkez.remove(app.blok.grup);
   if (app.etiketGrup) { merkez.remove(app.etiketGrup); app.etiketGrup = null; }

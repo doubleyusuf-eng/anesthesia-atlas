@@ -64,15 +64,25 @@ function kur(anat) {
     if (aci > enCok) uk = u0.clone().applyAxisAngle(u0.clone().cross(uk).normalize(), enCok);
     P = a.eksenAyarla(P, uk);
   }
+  // Kesiti alt trunkusun merkezinin trapezin derininde kaldığı seviyeye kaydır.
+  const merkez = P.S.clone().addScaledVector(P.mz, -0.005);
+  P.S = a.deriVur(merkez.clone().addScaledVector(P.n, 0.06), P.b)?.p || merkez;
   const probKlavAci = Math.round(THREE.MathUtils.radToDeg(P.u.angleTo(klavYon.clone().sub(P.n.clone().multiplyScalar(klavYon.dot(P.n))).normalize())));
   const { S, n, b, u } = P;
   const kesit = a.kesitci(P, { derinlik: 0.05, yariGenislik: 0.03 });
   const yakinA = (r) => (v) => v.distanceTo(A) < r;
   const Ak = kesit(ART, 0.004, yakinA(0.012)) || A;
-  const Pk = kesit(PLEKSUS, 0.004, yakinA(0.03)) || plek;
+  const Pk = a.kesitIci(P, 'Inferior_trunk_of_brachial_plexusr', Ak.clone().addScaledVector(u, 0.010), { derinlik: 0.05 });
   const Kb = kesit(KAB, 0.004);
-  const Pl = kesit('Pleura', 0.004);
-  const Ms = kesit(MSM, 0.004);
+  // Kaburganın arkasındaki akustik gölgeye etiket koyma.
+  let Pl = null;
+  for (let x = 0.006; x <= 0.018; x += 0.001) {
+    const [d] = a.isinDerinlik(P, 'Pleura', x);
+    if (!d || a.isinDerinlik(P, KAB, x).some(k => k < d)) continue;
+    Pl = S.clone().addScaledVector(u, x).addScaledVector(b, d);
+    break;
+  }
+  const Ms = a.kesitIci(P, MSM, kesit(MSM, 0.004), { derinlik: 0.05 });
   const As = kesit(ASM, 0.004);
 
   // Hedef: "köşe cebi" — arterin lateralı ile 1. kaburganın birleştiği köşe
@@ -151,16 +161,16 @@ function kur(anat) {
     {
       baslik: L({ tr: 'Sono-anatomi', en: 'Sonoanatomy', es: 'Sonoanatomía' }),
       metin: L({
-        tr: 'Ultrasonda arter yuvarlak, anekoik ve pulsatildir; pleksus onun lateral-yüzeyelinde "üzüm salkımı" gibi hipoekoik yuvarlaklardır. Altta 1. kaburga parlak bir çizgi ve akustik gölge verir; hemen yanında plevra solunumla kayan parlak bir hattır. Pleksusun içinden dorsal skapular / transvers servikal arter geçebilir: renkli Doppler kullan.',
-        en: 'On ultrasound the artery is round, anechoic and pulsatile; the plexus appears lateral and superficial to it as hypoechoic circles like a "bunch of grapes". Below, the 1st rib gives a bright line with an acoustic shadow; right next to it the pleura is a bright line sliding with respiration. The dorsal scapular / transverse cervical artery may run through the plexus: use color Doppler.',
-        es: 'En la ecografía la arteria es redonda, anecoica y pulsátil; el plexo aparece lateral y superficial a ella como círculos hipoecoicos en "racimo de uvas". Por debajo, la 1.ª costilla da una línea brillante con sombra acústica; justo al lado, la pleura es una línea brillante que se desliza con la respiración. La arteria dorsal de la escápula / cervical transversa puede atravesar el plexo: utilice Doppler color.',
+        tr: 'Bu kesitte pleksustan yalnız alt trunkus seçiliyor. Model tam üzüm salkımını ve solunum hareketini göstermiyor. Ultrasonda arter yuvarlak, anekoik ve pulsatildir; pleksus onun lateral-yüzeyelinde "üzüm salkımı" gibi hipoekoik yuvarlaklardır. Altta 1. kaburga parlak bir çizgi ve akustik gölge verir; hemen yanında plevra solunumla kayan parlak bir hattır. Pleksusun içinden dorsal skapular / transvers servikal arter geçebilir: renkli Doppler kullan.',
+        en: 'Only the inferior trunk is apparent in this section. The full cluster and respiratory motion are not reproduced. On ultrasound the artery is round, anechoic and pulsatile; the plexus appears lateral and superficial to it as hypoechoic circles like a "bunch of grapes". Below, the 1st rib gives a bright line with an acoustic shadow; right next to it the pleura is a bright line sliding with respiration. The dorsal scapular / transverse cervical artery may run through the plexus: use color Doppler.',
+        es: 'En este corte solo se distingue el tronco inferior. El modelo no reproduce el racimo completo ni el movimiento respiratorio. En la ecografía la arteria es redonda, anecoica y pulsátil; el plexo aparece lateral y superficial a ella como círculos hipoecoicos en "racimo de uvas". Por debajo, la 1.ª costilla da una línea brillante con sombra acústica; justo al lado, la pleura es una línea brillante que se desliza con la respiración. La arteria dorsal de la escápula / cervical transversa puede atravesar el plexo: utilice Doppler color.',
       }),
       katman: { deri: 0.25, kas: 0.35, sinir: 1, arter: 1, ven: 0.7, kemik: 0.55, organ: 0.6 },
       vurgu: PLEKSUS,
       odak,
       goster: ['kesit'],
       etiket: etiketler(yakin, [
-        [L({ tr: 'Pleksus', en: 'Plexus', es: 'Plexo' }), Pk, SARI],
+        [L({ tr: 'Alt trunkus', en: 'Inferior trunk', es: 'Tronco inferior' }), Pk, SARI],
         [L({ tr: 'Subklavyen arter', en: 'Subclavian artery', es: 'Arteria subclavia' }), Ak, KIRMIZI],
         [L({ tr: '1. kaburga', en: '1st rib', es: '1.ª costilla' }), Kb, KEMIK],
         [L({ tr: 'Plevra', en: 'Pleura', es: 'Pleura' }), Pl, ORGAN],
@@ -184,7 +194,7 @@ function kur(anat) {
         [L({ tr: 'Lineer prob', en: 'Linear probe', es: 'Sonda lineal' }), probUst, BEYAZ],
         [L({ tr: 'Prob işareti → lateral', en: 'Probe marker → lateral', es: 'Marca de la sonda → lateral' }), isaretNokta, PROB],
         [L({ tr: 'USG kesit düzlemi', en: 'US scan plane', es: 'Plano de corte ecográfico' }), kesitNokta, KESIT],
-        [L({ tr: 'Pleksus', en: 'Plexus', es: 'Plexo' }), Pk, SARI],
+        [L({ tr: 'Alt trunkus', en: 'Inferior trunk', es: 'Tronco inferior' }), Pk, SARI],
       ], { olcek: 0.5, uzaklik: 0.035 }),
       etiketOlcek: 0.5,
       kamera: yakin,

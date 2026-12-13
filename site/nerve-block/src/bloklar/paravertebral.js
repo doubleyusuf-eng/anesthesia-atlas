@@ -89,7 +89,7 @@ function kur(anat) {
   const Tp5 = tp5K ? centroid(t5D.map((x) => x[0])) : tp5.merkez;
   const Ktb = Ap && Bp ? Ap.clone().lerp(Bp, 0.5) : null;
   const Pl = plD ? nokta(plD + 0.001).addScaledVector(u, uG) : null;
-  const Es = kesit(ES);
+  const Es = a.kesitIci(P, ES, kesit(ES));
   const Smp = a.merkez(SMP, (v) => Math.abs(v.y - yAra) < 0.008);
   const kok = a.merkez(KOK, (v) => Math.abs(v.y - yAra) < 0.01);
   const icnPv = a.merkez(ICN, (v) => Math.abs(v.y - yAra) < 0.012 && v.x < xMid - 0.015 && v.x > xMid - 0.035);

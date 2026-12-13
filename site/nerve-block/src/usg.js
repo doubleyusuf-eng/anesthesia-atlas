@@ -91,7 +91,8 @@ function sinifBul(m) {
   const ad = m.name, k = m.userData.layer;
   if (k === 'deri') return S.DERI;
   if (k === 'kas') return S.KAS;
-  if (k === 'fasya') return S.FASYA;
+  // Torakolomber yapraklar açık yüzeylerdir. Tek kesişimi derine doğru doldurma.
+  if (k === 'fasya' || ad.includes('_layer_of_thoracolumbar_fascia')) return S.FASYA;
   if (k === 'arter') return S.ARTER;
   if (k === 'ven') return S.VEN;
   if (k === 'sinir') return /Roots|trunk|division/i.test(ad) ? S.KOK : S.SINIR;
@@ -311,7 +312,7 @@ export class SanalUSG {
       const lifli = sinif === S.KAS || sinif === S.SINIR || sinif === S.KOK || sinif === S.BAG;
       this.parcalar.push({ ad: m.userData.ad || m.name, isim: m.name, sinif, pos, idx: g.index ? g.index.array : null,
         merkez: bs.center, r: bs.radius, d: new Float32Array(pos.length / 3), x: new Float32Array(pos.length / 3), y: new Float32Array(pos.length / 3),
-        renk: m.userData.baseColor ?? null, eksen: lifli ? anaEksen(pos) : null });
+        septum: m.userData.septum, renk: m.userData.baseColor ?? null, eksen: lifli ? anaEksen(pos) : null });
     }
     // Blok nesneleri: iğne(ler), LA, şematik bağ (ör. paravertebral süperior kostotransvers bağ)
     this.nesneler = [];
@@ -329,7 +330,7 @@ export class SanalUSG {
     blok.objects.kesit?.traverse((m) => { if (m.isMesh && m.geometry.parameters?.height) D = m.geometry.parameters.height; });
     const P = blok.P;
     if (P && blok.noktalar?.T) D = Math.max(D, (blok.noktalar.T.clone().sub(P.S).dot(P.b)) + 0.012);
-    this.D = Math.min(0.09, Math.ceil(D * 200) / 200);
+    this.D = Math.min(0.09, Math.ceil(D * 200 - 1e-8) / 200);
     this.alanKur();
     this.gorunurluk();
   }
@@ -344,6 +345,7 @@ export class SanalUSG {
     this.kosHarita = new Float32Array(n);
     this.scR = new Float32Array(n); this.scI = new Float32Array(n);
     this.PX = new Float32Array(n); this.PY = new Float32Array(n); this.PZ = new Float32Array(n);
+    this.septum = new Float32Array(n);
     this.ech = new Float32Array(n); this.echE = new Int16Array(n);
     this.re = new Float32Array(n); this.im = new Float32Array(n);
     this.tR = new Float32Array(n); this.tI = new Float32Array(n);
@@ -502,6 +504,8 @@ export class SanalUSG {
       kes(this.olayN, n.pos, n.mesh.geometry.index ? n.mesh.geometry.index.array : null, n.d, n.x, n.y, p);
     }
     const NP = this.parcalar.length;
+    // Birleşen iki sıvı cebinin sınırı yeni bir doku arayüzü değildir.
+    const ilkCep = this.nesneParca.findIndex(p => p.sinif === S.LA);
     const sinifOf = (p) => (p < NP ? this.parcalar[p].sinif : this.nesneParca[p - NP].sinif);
     this.sinifOf = sinifOf;
     // Atım: arter aralıkları sistolde derinlikte genişler (duvar hareketi); venler solunumla hafifçe
@@ -551,7 +555,7 @@ export class SanalUSG {
         for (const p of icerde) { const o2 = ONCELIK[sinifOf(p)]; if (o2 > eo) { eo = o2; en = p; } }
         // deri dışındaki kapalı yapı (ör. kesik kenar) yalnız deri içindeyse sayılır; iğne ve LA her zaman
         if (!deriIci && en >= 0 && sinifOf(en) !== S.IGNE && sinifOf(en) !== S.LA) en = DIS;
-        E[q] = en;
+        E[q] = en >= NP && sinifOf(en) === S.LA ? NP + ilkCep : en;
         C[q] = cizgi;
         K[q] = kos;
       }
@@ -565,8 +569,8 @@ export class SanalUSG {
       // ciltaltı yağ: koyu lobüller, deriye kabaca paralel ince parlak septalar (desen derinlik yönünde sık, yanda seyrek)
       const P = this.pozEks, dz = X * P[3] + Y * P[4] + Z * P[5];
       const n = vn((X * P[0] + Y * P[1] + Z * P[2]) / 9 + 11.3, (X * P[6] + Y * P[7] + Z * P[8]) / 9, dz / 1.6);
-      const sept = 1 - yumusak(0.003, 0.012, Math.abs(n - 0.5));
-      return 0.1 + 0.04 * vn(X / 9, Y / 9 + 5, Z / 9) + 0.7 * sept;
+      const sept = 1 - yumusak(0.008, 0.03, Math.abs(n - 0.5));
+      return 0.22 + 0.08 * vn(X / 9, Y / 9 + 5, Z / 9) + 0.85 * sept;
     }
     const NP = this.parcalar.length;
     if (e >= NP) {
@@ -586,8 +590,8 @@ export class SanalUSG {
         // kas: hipoekoik zemin + lif boyunca uzanan perimizyum: kesitte parlak noktalar ("yıldızlı gece"),
         // uzun eksende ince paralel çizgiler (tüy deseni)
         const n = vn(p1 / 0.75 + tohum, p2 / 0.75, a / 8);
-        const per = yumusak(0.73, 0.86, n);
-        return (0.19 + 0.07 * vn(X / 7 + tohum, Y / 7, Z / 7)) + 0.6 * per * this.aniz[e];
+        const per = yumusak(0.67, 0.81, n);
+        return (0.13 + 0.06 * vn(X / 7 + tohum, Y / 7, Z / 7)) + 0.6 * per * this.aniz[e];
       }
       case S.SINIR: {
         // sinir: hipoekoik fasiküller, aralarında hiperekoik perinöryum/epinöryum (bal peteği); lif yönünde uzar
@@ -595,7 +599,7 @@ export class SanalUSG {
         const fas = yumusak(0.5, 0.6, n);
         return (0.62 - 0.52 * fas) * this.aniz[e];
       }
-      case S.KOK: return 0.05 + 0.04 * vn(p1 / 0.8, p2 / 0.8, a / 4);
+      case S.KOK: return 0.035 + 0.03 * vn(p1 / 0.8, p2 / 0.8, a / 4);
       case S.BAG: {
         const n = vn(p1 / 0.45 + tohum, p2 / 0.45, a / 7);
         return (0.45 + 0.45 * (1 - yumusak(0.01, 0.06, Math.abs(n - 0.5)))) * this.aniz[e];
@@ -615,7 +619,7 @@ export class SanalUSG {
     const sinifOf = this.sinifOf;
     const NP = this.parcalar.length;
     // 1) dokuya sabit saçıcılar ve piksel dünya konumları (poz değişince)
-    const scAnahtar = `${pz.surum}|${D}`;
+    const scAnahtar = `${this.app.blokTanim.id}|${pz.surum}|${D}`;
     if (scAnahtar !== this.scAnahtar) {
       this.scAnahtar = scAnahtar;
       const Om = pz.S.clone().multiplyScalar(1000), u = pz.u, b = pz.b, mz = pz.mz;
@@ -653,7 +657,19 @@ export class SanalUSG {
     const ech = this.ech, echE = this.echE;
     for (let q = 0; q < Nx * Ny; q++) {
       const e = E[q];
-      if (echE[q] !== e) { ech[q] = this.dokuGenlik(e, this.PX[q], this.PY[q], this.PZ[q]); echE[q] = e; }
+      if (echE[q] === e) continue;
+      ech[q] = this.dokuGenlik(e, this.PX[q], this.PY[q], this.PZ[q]);
+      echE[q] = e;
+      this.septum[q] = 0;
+      const ara = this.parcalar[e]?.septum;
+      if (ara) {
+        const { merkez: m, normal: n, en } = ara;
+        const x = this.PX[q] - m.x, y = this.PY[q] - m.y, z = this.PZ[q] - m.z;
+        const d = x*n.x + y*n.y + z*n.z;
+        const yan = x*en.x + y*en.y + z*en.z;
+        // İki fasikül grubunun arasında ince, kenarlara doğru genişleyen septum.
+        this.septum[q] = Math.exp(-d*d / (0.025 + 0.014 * yan**4)) * (1 - yumusak(4, 7, Math.hypot(x, y, z)));
+      }
     }
     // 3) sütun sütun: zayıflama, gölge, speküler sınırlar, artefaktlar
     const re = this.re, im = this.im, scR = this.scR, scI = this.scI;
@@ -662,7 +678,7 @@ export class SanalUSG {
     for (let s = 0; s < SN; s++) ZAYK[s] = Math.exp(-ZAY[s] * dyCm * 0.1151);
     const kare = this.kare;
     const jelPx = 10 / dyMm; // probla deri arasında ≤ 10 mm jel (anekoik bant) kabul edilir; ötesi hava (görüntü yok)
-    const igneAralik = 0.8 / dyMm; // iğne yankılanma aralığı ≈ iğne çapı
+    const igneAralik = 0.6 / dyMm; // iğne yankılanma aralığı ≈ iğne çapı
     for (let i = 0; i < Nx; i++) {
       let T = 1, deriBas = -1, onceki = DIS, oncekiS = DIS;
       let mod = 0, modJ = 0, modA = 0, igneCik = -1, igneP = 0;
@@ -679,6 +695,7 @@ export class SanalUSG {
             const k2 = kosR * kosR;
             if (onceki === DIS && e !== DIS && deriBas < 0) { deriBas = j; coh += 1.4 * k2 * T; }
             else if (e !== onceki) coh += Math.max(ARAYUZ[s + 2], ARAYUZ[oncekiS + 2]) * k2 * pr * T;
+            if (e !== onceki && (s === S.KOK || oncekiS === S.KOK)) coh += 0.23 * pr * T;
             if (C[q] >= 0) coh += ARAYUZ[S.FASYA + 2] * k2 * pr * T;
             if (s === S.KEMIK) { mod = 1; modJ = j; modA = 3.4 * k2 * T; coh += modA; }
             else if (s === S.PLEVRA) { mod = 2; modJ = j; modA = 2.8 * Math.max(0.35, k2) * T; coh += modA; }
@@ -687,6 +704,7 @@ export class SanalUSG {
             if (s === S.IGNE && oncekiS !== S.IGNE) coh += 6 * this.nesneParca[e - NP].parlak * T;
             if (oncekiS === S.IGNE && s !== S.IGNE) { igneCik = j; igneP = this.nesneParca[onceki - NP].parlak * T; }
           }
+          if (s === S.KOK) coh += 0.16 * this.septum[q] * T;
           let ek = ech[q];
           if (deriBas >= 0 && (j - deriBas) * dyMm < 1.7 && s !== S.IGNE && s !== S.LA) ek = Math.max(ek, 0.85); // dermis
           if (igneCik >= 0) {
@@ -784,6 +802,7 @@ export class SanalUSG {
           const c = pr?.renk != null ? [(pr.renk >> 16) & 255, (pr.renk >> 8) & 255, pr.renk & 255] : RENK_ANAT[s] || [200, 200, 200];
           [r, gg, bb] = c;
         }
+        if (this.septum[q] > 0.5) [r, gg, bb] = [146, 104, 22];
         if (C[q] >= 0) [r, gg, bb] = RENK_ANAT[S.FASYA];
         if (e !== onceki && e !== DIS && onceki !== DIS) { r *= 0.55; gg *= 0.55; bb *= 0.55; }
         const o4 = q * 4;
@@ -807,7 +826,7 @@ export class SanalUSG {
     for (const i of blok.steps[this.app.adim]?.usgYalniz ? [this.app.adim] : [this.app.adim, 2]) {
       for (const [metin, p, , renk] of blok.steps[i]?.etiket || []) {
         if (!p || metin.startsWith('≈')) continue;
-        const ilk = metin.split('\n')[0].replace(/\s*\(.*?\)\s*/g, ' ').replace(/:\s*$/, '').trim();
+        const ilk = metin.split('\n')[0].replace(/\s*\/$/, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/:\s*$/, '').trim();
         if (gor.has(ilk)) continue;
         const r = p.clone().sub(pz.S);
         if (Math.abs(r.dot(pz.mz)) > 0.006) continue;
@@ -849,7 +868,8 @@ export class SanalUSG {
     c.fillRect(0, 0, tw, th);
     const paneller = this.mod === 'usg' ? [['usg', 0]] : this.mod === 'anatomi' ? [['anatomi', 0]] : [['usg', 0], ['anatomi', pw + bosluk]];
     const etk = this.etiketAcik ? this.etiketler(pz) : [];
-    const hedef = this.app.blok.objects.hedef;
+    const hedefler = Object.entries(this.app.blok.objects)
+      .filter(([ad, nesne]) => ad.startsWith('hedef') && nesne.visible).map(([, nesne]) => nesne);
     // temas: sütunların çoğunda deri birkaç mm içinde mi
     let temasli = 0;
     const E = this.etiketHarita, jel = Math.min(Ny - 1, Math.round(10 / (D / Ny * 1000)));
@@ -889,11 +909,11 @@ export class SanalUSG {
       }
       const ekran = (x, y) => [x0 + (W / 2 - x) / W * pw, ust + y / D * ph];
       // hedef (yalnız düzleme yakınsa)
-      if (hedef?.visible) {
+      for (const hedef of hedefler) {
         const r = hedef.position.clone().sub(pz.S);
         if (Math.abs(r.dot(pz.mz)) < 0.005) {
           const [hx, hy] = ekran(r.dot(pz.u), r.dot(pz.b));
-          c.strokeStyle = '#3ff0ff'; c.lineWidth = 2 * f;
+          c.strokeStyle = '#' + hedef.material.color.getHexString(); c.lineWidth = 2 * f;
           c.beginPath(); c.arc(hx, hy, 6 * f, 0, Math.PI * 2); c.stroke(); c.lineWidth = f;
         }
       }
@@ -903,14 +923,28 @@ export class SanalUSG {
       c.font = yazi(600, 11.5);
       const KH = 18 * f;
       for (const e of sirali) {
-        const [ax, ay] = e.p;
-        const sola = ax > x0 + pw / 2;
-        const tw2 = c.measureText(e.metin).width + 10 * f;
-        let bx = sola ? ax - 14 * f - tw2 : ax + 14 * f;
-        bx = Math.max(x0 + 2 * f, Math.min(x0 + pw - tw2 - 14 * f, bx));
-        let by = ay - KH / 2;
-        for (const o of yerlesik) if (by < o.y + KH + f && by + KH > o.y && bx < o.x + o.w && bx + tw2 > o.x) by = o.y + KH + 2 * f;
-        by = Math.min(ust + ph - KH - 2 * f, Math.max(ust + 2 * f, by));
+        let [ax, ay] = e.p;
+        // Ölçeğe göre C5/C6 işaretini hipoekoik merkezin dışında bırak.
+        if (this.app.blokTanim.id === 'interskalen' && /^(C5|C6)$/.test(e.metin)) {
+          ax += 0.0024 / W * pw * (ax > x0 + pw / 2 ? 1 : -1);
+        }
+        const tw2 = Math.min(pw - 6*f, c.measureText(e.metin).width + 10*f);
+        // İki kenarda da en yakın boş satırı ara. Kutular anatomik işaretleri örtmesin.
+        let bx, by, sola, en = Infinity;
+        for (const sol of [true, false]) {
+          const x = sol ? x0 + 2*f : x0 + pw - tw2 - 2*f;
+          const uc = sol ? x + tw2 : x;
+          for (let j = 0; j < ph / KH; j++) {
+            for (const yon of j === 0 ? [1] : [-1, 1]) {
+              const y = Math.max(ust + 2*f, Math.min(ust + ph - KH - 2*f, ay - KH/2 + yon*j*(KH + 2*f)));
+              const cakisma = yerlesik.some(o => x < o.x + o.w + f && x + tw2 + f > o.x && y < o.y + KH + f && y + KH + f > o.y);
+              const kapali = sirali.some(({p: [px, py]}) => px >= x-5*f && px <= x+tw2+5*f && py >= y-5*f && py <= y+KH+5*f);
+              const ters = sol ? ax < uc : ax > uc;
+              const puan = Math.hypot(ax - uc, 1.5*(ay - y - KH/2)) + f*((cakisma ? 5000 : 0) + (kapali ? 1000 : 0) + (ters ? 60 : 0));
+              if (puan < en) { en = puan; bx = x; by = y; sola = sol; }
+            }
+          }
+        }
         yerlesik.push({ x: bx, y: by, w: tw2 });
         c.strokeStyle = e.renk; c.globalAlpha = 0.9;
         c.beginPath(); c.moveTo(ax, ay); c.lineTo(sola ? bx + tw2 : bx, by + KH / 2); c.stroke();
@@ -919,7 +953,7 @@ export class SanalUSG {
         c.fillStyle = 'rgba(8,12,16,.82)';
         c.fillRect(bx, by, tw2, KH);
         c.fillStyle = e.renk; c.fillRect(bx, by, 3 * f, KH);
-        c.fillStyle = '#ffffff'; c.fillText(e.metin, bx + 7 * f, by + KH / 2 + 0.5 * f);
+        c.fillStyle = '#ffffff'; c.fillText(e.metin, bx + 7 * f, by + KH / 2 + 0.5 * f, tw2 - 9*f);
       }
     }
   }

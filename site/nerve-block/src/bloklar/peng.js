@@ -54,7 +54,7 @@ function kur(anat, isaretler) {
   const duzlemde = (p) => p.clone().addScaledVector(mz, -p.clone().sub(S).dot(mz));
   const aiisK = duzlemde(aiis);
   const ipeK = duzlemde(ipe);
-  const Ps = kesit(PS, 0.003, (v) => v.distanceTo(ipe) < 0.02);
+  const ipeYuzey = kemikVur(ipeK.clone().addScaledVector(n, 0.06), b) || ipeK;
   const Il = kesit(IL, 0.003, (v) => v.distanceTo(aiis) < 0.025);
   const Fa = kesit([FA, EIA]);
   const Fv = kesit([FV, EIV]);
@@ -65,6 +65,21 @@ function kur(anat, isaretler) {
   const tabanNokta = aiisK.clone().lerp(ipeK, 0.6);
   const kemikT = kemikVur(tabanNokta.clone().addScaledVector(n, 0.06), b) || ipeK;
   const T = kemikT.clone().addScaledVector(n, 0.0015);
+  // Kaynak GLB ayrı bir tendon içermiyor. Yalnız bu derste, İPE'nin
+  // lateralindeki olukta kısa bir tendon segmentini şematik olarak göster.
+  const Ps = T.clone().addScaledVector(u, -0.0035).addScaledVector(n, 0.0068);
+  const tendon = new THREE.SphereGeometry(1, 32, 20);
+  tendon.scale(0.005, 0.0024, 0.011);
+  tendon.applyMatrix4(new THREE.Matrix4().makeBasis(u, n, mz).setPosition(Ps));
+  const parca = new THREE.Mesh(tendon, new THREE.MeshStandardMaterial({ color: 0xf1d9ae }));
+  parca.name = 'Psoas_tendon_schematic';
+  parca.userData = {
+    layer: 'bag', baseColor: 0xf1d9ae, baseOpacity: 1, konumTuretilmis: true,
+    ad: L({ tr: 'Psoas tendonu (şematik)', en: 'Psoas tendon (schematic)', es: 'Tendón del psoas (esquemático)' }),
+  };
+  anat.parts.set(parca.name, parca);
+  anat.byLayer.bag.push(parca);
+  anat.root.add(parca);
   const ig = a.igneYolu(P, T, { aci: 40, enCok: 0.03 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
   const hedefDerinlikCm = T.clone().sub(S).dot(b) * 100;
@@ -79,13 +94,13 @@ function kur(anat, isaretler) {
   const { grup, objects } = a.nesneler(P, {
     E, T,
     kesitDerinlik: 0.065,
-    la: { tohum: [T], boyut: new THREE.Vector3(0.018, 0.006, 0.013), kas: 7, plan: [KEMIK] },
+    la: { tohum: [T], boyut: new THREE.Vector3(0.018, 0.006, 0.013), kas: 7, pay: 0.00036, plan: [KEMIK], engel: [parca.name] },
     isaretler: [[siasDeri, 0xffe14d], [pt, 0xffe14d], [nabizSk?.p, 0xff5a4d], [S, 0x35e07a]],
   });
 
   // ---- Etiket noktaları ----
   const kapsulOn = a.uc(KAPSUL, new THREE.Vector3(0, 0, 1), () => true, 0.15);
-  const psoasTendon = a.merkez(PS, (v) => v.distanceTo(ipe) < 0.015 && v.y < ipe.y + 0.01);
+  const psoasTendon = Ps;
   const ilOn = a.uc(IL, new THREE.Vector3(0, 0, 1), (v) => v.distanceTo(aiis) < 0.03, 0.2);
   const fnYer = a.merkez(FN, (v) => Math.abs(v.y - ipe.y) < 0.006);
   const faYer = a.merkez([FA, EIA], (v) => Math.abs(v.y - ipe.y) < 0.006);
@@ -103,7 +118,7 @@ function kur(anat, isaretler) {
   const yakin = kamera(yakinHedef, kaudal.multiplyScalar(0.7).add(n.clone().multiplyScalar(0.7)).add(new THREE.Vector3(-0.15, 0, 0)), 0.24);
 
   const odak = [PS, IL, FN, FA, EIA, FV, EIV, OBT, KAPSUL, ...BAGLAR];
-  const katmanYakin = { deri: 0.25, kas: 0.4, fasya: 0, arter: 1, ven: 0.8, sinir: 1, kemik: 0.85, bag: 0 };
+  const katmanYakin = { deri: 0.25, kas: 0.4, fasya: 0, arter: 1, ven: 0.8, sinir: 1, kemik: 0.85, bag: 0.8 };
 
   const steps = [
     {
@@ -128,9 +143,9 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Kalça ön kapsülü ve komşuları', en: 'Anterior hip capsule and neighbours', es: 'Cápsula anterior de la cadera y estructuras vecinas' }),
       metin: L({
-        tr: 'Kalça ekleminin ön kapsülü femoral, obturator ve aksesuar obturator sinirlerin eklem dallarıyla innerve edilir. Femoral ve aksesuar obturator sinirlerin yüksek eklem dalları AİİS ile iliopubik eminens (İPE) arasındaki olukta, psoas tendonunun derininde kapsüle ulaşır; obturator sinirin dalları daha inferomedialden gelir (eklem dalları kaynak veride ayrı model olarak yok). Psoas tendonu İPE\'nin üzerinden geçer; lateralinde iliak kas bulunur. Yüzeyelde femoral sinir iliopsoasın üzerindedir; femoral arter ve ven onun medialindedir.',
-        en: 'The anterior hip capsule is innervated by articular branches of the femoral, obturator and accessory obturator nerves. The high articular branches of the femoral and accessory obturator nerves reach the capsule in the groove between the AIIS and the iliopubic eminence (IPE), deep to the psoas tendon; the obturator branches arrive more inferomedially (the articular branches are not modelled separately in the source data). The psoas tendon passes over the IPE; lateral to it lies the iliacus muscle. Superficially, the femoral nerve lies on the iliopsoas, with the femoral artery and vein medial to it.',
-        es: 'La cápsula anterior de la cadera está inervada por ramas articulares de los nervios femoral, obturador y obturador accesorio. Las ramas articulares altas de los nervios femoral y obturador accesorio llegan a la cápsula en el surco entre la EIAI y la eminencia iliopúbica (EIP), profundas al tendón del psoas; las ramas del obturador llegan desde una posición más inferomedial (las ramas articulares no están modeladas por separado en los datos de origen). El tendón del psoas pasa sobre la EIP; lateral a él está el músculo ilíaco. En superficie, el nervio femoral descansa sobre el iliopsoas, y la arteria y la vena femorales están mediales a él.',
+        tr: 'Kalça ekleminin ön kapsülü femoral, obturator ve aksesuar obturator sinirlerin eklem dallarıyla innerve edilir. Femoral ve aksesuar obturator sinirlerin yüksek eklem dalları AİİS ile iliopubik eminens (İPE) arasındaki olukta, psoas tendonunun derininde kapsüle ulaşır; obturator sinirin dalları daha inferomedialden gelir (eklem dalları kaynak veride ayrı model olarak yok). Psoas tendonu İPE’nin hemen lateralinden geçer; lateralinde iliak kas bulunur. Yüzeyelde femoral sinir iliopsoasın üzerindedir; femoral arter ve ven onun medialindedir.',
+        en: 'The anterior hip capsule is innervated by articular branches of the femoral, obturator and accessory obturator nerves. The high articular branches of the femoral and accessory obturator nerves reach the capsule in the groove between the AIIS and the iliopubic eminence (IPE), deep to the psoas tendon; the obturator branches arrive more inferomedially (the articular branches are not modelled separately in the source data). The psoas tendon passes just lateral to the IPE; lateral to it lies the iliacus muscle. Superficially, the femoral nerve lies on the iliopsoas, with the femoral artery and vein medial to it.',
+        es: 'La cápsula anterior de la cadera está inervada por ramas articulares de los nervios femoral, obturador y obturador accesorio. Las ramas articulares altas de los nervios femoral y obturador accesorio llegan a la cápsula en el surco entre la EIAI y la eminencia iliopúbica (EIP), profundas al tendón del psoas; las ramas del obturador llegan desde una posición más inferomedial (las ramas articulares no están modeladas por separado en los datos de origen). El tendón del psoas pasa justo lateral a la EIP; lateral a él está el músculo ilíaco. En superficie, el nervio femoral descansa sobre el iliopsoas, y la arteria y la vena femorales están mediales a él.',
       }),
       katman: { deri: 0.2, kas: 0.55, fasya: 0, arter: 1, ven: 0.8, sinir: 1, kemik: 1, bag: 0.4 },
       vurgu: [KAPSUL, ...BAGLAR],
@@ -152,17 +167,17 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Sono-anatomi', en: 'Sonoanatomy', es: 'Sonoanatomía' }),
       metin: L({
-        tr: 'Kesitte derinde parlak kemik çizgisi: lateralde AİİS, medialde iliopubik eminens. İPE\'nin üzerinde ve medialinde psoas tendonu hiperekoik oval bir yapı olarak, lateralde AİİS üzerinde iliak kas görülür. Femoral arter daha yüzeyelde ve medialdedir, Doppler ile doğrulanır; femoral sinir arterin lateralinde, iliopsoasın üzerindedir.',
-        en: 'Deep in the image lies the bright bony line: AIIS laterally, iliopubic eminence medially. Over and medial to the IPE the psoas tendon appears as a hyperechoic oval structure; laterally, the iliacus muscle lies over the AIIS. The femoral artery is more superficial and medial and is confirmed with Doppler; the femoral nerve lies lateral to the artery, on the iliopsoas.',
-        es: 'En profundidad se ve la línea ósea brillante: EIAI lateral y eminencia iliopúbica medial. Sobre la EIP y medial a ella, el tendón del psoas aparece como una estructura oval hiperecoica; lateralmente, sobre la EIAI, se ve el músculo ilíaco. La arteria femoral está más superficial y medial y se confirma con Doppler; el nervio femoral está lateral a la arteria, sobre el iliopsoas.',
+        tr: 'Kesitte derinde parlak kemik çizgisi: lateralde AİİS, medialde iliopubik eminens. Psoas tendonu İPE’nin hemen lateralinde hiperekoik ve oval görünür. Modelde tendonun bu bölümü şematiktir. İliak kas AİİS üzerindedir. Femoral arter daha yüzeyelde ve medialdedir, Doppler ile doğrulanır; femoral sinir arterin lateralinde, iliopsoasın üzerindedir.',
+        en: 'Deep in the image lies the bright bony line: AIIS laterally, iliopubic eminence medially. Just lateral to the IPE, the psoas tendon appears as a hyperechoic oval. This segment is schematic in the model. Iliacus lies over the AIIS. The femoral artery is more superficial and medial and is confirmed with Doppler; the femoral nerve lies lateral to the artery, on the iliopsoas.',
+        es: 'En profundidad se ve la línea ósea brillante: EIAI lateral y eminencia iliopúbica medial. El tendón del psoas se ve como un óvalo hiperecoico justo lateral a la EIP. Este segmento es esquemático en el modelo. Lateralmente, sobre la EIAI, se ve el músculo ilíaco. La arteria femoral está más superficial y medial y se confirma con Doppler; el nervio femoral está lateral a la arteria, sobre el iliopsoas.',
       }),
       katman: katmanYakin,
-      vurgu: [PS],
+      vurgu: [parca.name],
       odak,
       goster: ['kesit'],
       etiket: etiketler(yakin, [
         [L({ tr: 'AİİS', en: 'AIIS', es: 'EIAI' }), aiisK, BEYAZ],
-        [L({ tr: 'İliopubik eminens', en: 'Iliopubic eminence', es: 'Eminencia iliopúbica' }), ipeK, BEYAZ],
+        [L({ tr: 'İliopubik eminens', en: 'Iliopubic eminence', es: 'Eminencia iliopúbica' }), ipeYuzey, BEYAZ],
         [L({ tr: 'Psoas tendonu', en: 'Psoas tendon', es: 'Tendón del psoas' }), Ps, KAS],
         [L({ tr: 'İliak kas', en: 'Iliacus muscle', es: 'Músculo ilíaco' }), Il, KAS],
         [L({ tr: 'Femoral arter', en: 'Femoral artery', es: 'Arteria femoral' }), Fa, KIRMIZI],
@@ -225,14 +240,14 @@ function kur(anat, isaretler) {
         es: 'Tras aspiración negativa, la inyección separa el tendón del psoas del hueso; el AL se distribuye bajo el tendón, por delante de la cápsula, con el objetivo de alcanzar las ramas articulares. El objetivo es una analgesia con preservación motora; sin embargo, con volúmenes altos se ha descrito que el AL alcanza el nervio femoral y produce debilidad del cuádriceps. El fármaco y el volumen se ajustan al protocolo institucional.',
       }),
       katman: katmanYakin,
-      vurgu: [PS],
+      vurgu: [parca.name],
       odak,
       goster: ['prob', 'kesit', 'igne', 'hedef', 'la'],
       probSaydam: true,
       etiket: etiketler(yakin, [
         [L({ tr: 'Lokal anestezik\npsoas tendonu altında', en: 'Local anesthetic\nbeneath psoas tendon', es: 'Anestésico local\nbajo el tendón del psoas' }), T, CAMGOBEGI],
         [L({ tr: 'Psoas tendonu', en: 'Psoas tendon', es: 'Tendón del psoas' }), Ps, KAS],
-        [L({ tr: 'İliopubik eminens', en: 'Iliopubic eminence', es: 'Eminencia iliopúbica' }), ipeK, BEYAZ],
+        [L({ tr: 'İliopubik eminens', en: 'Iliopubic eminence', es: 'Eminencia iliopúbica' }), ipeYuzey, BEYAZ],
       ], { olcek: 0.5, uzaklik: 0.035 }),
       etiketOlcek: 0.5,
       kamera: yakin,

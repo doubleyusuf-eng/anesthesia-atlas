@@ -61,8 +61,8 @@ function kur(anat) {
   const derin = (d) => S.clone().addScaledVector(b, d);
   const Sa = dSa ? derin((dSa.ust + dSa.alt) / 2) : kesit(SA);
   const Ld = dLd ? derin((dLd.ust + dLd.alt) / 2) : kesit(LD, 0.004);
-  const Kb = dK5 ? derin(dK5.ust + 0.003) : kesit(K5);
-  const Ic = kesit(ICK, 0.004, (v, d) => Math.abs(d.dot(u)) > 0.008);
+  const Kb = a.kesitIci(P, K5, dK5 ? derin(dK5.ust + 0.003) : kesit(K5));
+  const Ic = a.kesitIci(P, ICK, kesit(ICK, 0.004, (v, d) => Math.abs(d.dot(u)) > 0.008));
   const Pl = kesit('Pleura', 0.004);
   const Tda = kesit(TDA, 0.008);
 

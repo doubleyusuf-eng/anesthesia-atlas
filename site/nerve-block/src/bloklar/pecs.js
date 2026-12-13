@@ -255,8 +255,8 @@ function kur(anat, isaretler) {
       goster: ['prob', 'kesit', 'igne', 'hedef', 'la', 'la2'],
       probSaydam: true,
       etiket: etiketler(yakin, [
-        [L({ tr: 'Derin: minör ile serratus arası', en: 'Deep: between minor and serratus', es: 'Profunda: entre menor y serrato' }), T, CAMGOBEGI],
-        [L({ tr: 'Yüzeyel: majör ile minör arası', en: 'Superficial: between major and minor', es: 'Superficial: entre mayor y menor' }), T2, TURUNCU],
+        [L({ tr: 'Derin · minör–serratus', en: 'Deep · minor–serratus', es: 'Profunda · menor–serrato' }), T, CAMGOBEGI],
+        [L({ tr: 'Yüzeyel · majör–minör', en: 'Superficial · major–minor', es: 'Superficial · mayor–menor' }), T2, TURUNCU],
         [L({ tr: 'Serratus anterior', en: 'Serratus anterior', es: 'Serrato anterior' }), Sa, KAS],
       ], { olcek: 0.45, uzaklik: 0.04 }),
       etiketOlcek: 0.45,

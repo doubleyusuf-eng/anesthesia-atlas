@@ -51,10 +51,10 @@ function kur(anat, isaretler) {
   const kesit = a.kesitci(P, { derinlik: 0.07, yariGenislik: 0.03 });
   const yakinA = (r) => (v) => v.distanceTo(A0) < r;
   const Ak = kesit(ART, 0.004) || A0;
-  const Vk = kesit(VEN, 0.004, yakinA(0.03));
-  const Pmj = kesit(PMJ, 0.004);
-  const Pmi = kesit(PMI, 0.004);
-  const Pkk = kesit(PK, 0.005, yakinA(0.03));
+  const Vk = a.kesitIci(P, VEN, kesit(VEN, 0.004, yakinA(0.03)));
+  const Pmj = a.kesitIci(P, PMJ, kesit(PMJ, 0.004));
+  const Pmi = a.kesitIci(P, PMI, kesit(PMI, 0.004));
+  const Pkk = a.kesitIci(P, PK, kesit(PK, 0.005, yakinA(0.03)));
   const Mk = kesit(MED, 0.005, yakinA(0.03));
   const Uk = kesit(ULN, 0.005, yakinA(0.03));
   const Pl = kesit('Pleura', 0.004);
@@ -196,24 +196,18 @@ function kur(anat, isaretler) {
       kamera: yakin,
     },
     {
-      baslik: L({ tr: 'İğne giriş noktası ve yolu', en: 'Needle entry point and trajectory', es: 'Punto de entrada y trayectoria de la aguja' }),
+      baslik: L({ tr: 'Arterin arkasındaki hedef', en: 'Target behind the artery', es: 'Objetivo detrás de la arteria' }),
       metin: L({
-        tr: `In-plane, kraniyalden kaudale: iğne klavikulanın hemen altından, probun kraniyal ucundan girer; derin hedef nedeniyle açı yüzeyel bloklardakinden diktir. Pektoralis majör ve minör geçilir; uç arterin arkasına ("saat 6" yönü) ilerletilir. Hedef derin olduğundan iğne ucu her an görülmeli; plevraya doğru ilerletilmez. Bu modelde giriş–hedef ≈ ${fmt(derinlikCm)} cm, deriyle açı ≈ ${Math.round(aciDer)}°, arter derinliği ≈ ${fmt(arterDerinlikCm)} cm.`,
-        en: `In-plane, cranial to caudal: the needle enters just below the clavicle at the cranial end of the probe; because the target is deep, the angle is steeper than in superficial blocks. Pass through pectoralis major and minor; advance the tip behind the artery (the "6 o\'clock" position). As the target is deep, the needle tip must be visible at all times; do not advance toward the pleura. In this model, entry-to-target ≈ ${fmt(derinlikCm)} cm, angle to skin ≈ ${Math.round(aciDer)}°, artery depth ≈ ${fmt(arterDerinlikCm)} cm.`,
-        es: `En plano, de craneal a caudal: la aguja entra justo por debajo de la clavícula, por el extremo craneal de la sonda; al ser profundo el objetivo, el ángulo es más pronunciado que en los bloqueos superficiales. Se atraviesan el pectoral mayor y el menor; la punta se avanza por detrás de la arteria (posición de "las 6"). Como el objetivo es profundo, la punta de la aguja debe verse en todo momento; no se avanza hacia la pleura. En este modelo, entrada–objetivo ≈ ${fmt(derinlikCm)} cm, ángulo con la piel ≈ ${Math.round(aciDer)}°, profundidad de la arteria ≈ ${fmt(arterDerinlikCm)} cm.`,
+        tr: 'Klasik parasagital yaklaşımda iğne pektoralis majör ve minörden geçer. Bu modelde hesaplanan yol her iki kası da atladığı için iğne, giriş noktası ve açı gösterilmiyor. İşaret, aksiller arterin arkasındaki hedefi (saat 6) gösterir.',
+        en: 'The classic parasagittal approach traverses pectoralis major and minor. The computed path misses both muscles in this model, so the needle, entry point and angle are omitted. The marker shows the target behind the axillary artery (6 o’clock).',
+        es: 'El abordaje parasagital clásico atraviesa los pectorales mayor y menor. En este modelo, la trayectoria calculada no atraviesa ninguno de los dos, por lo que se omiten la aguja, la entrada y el ángulo. El marcador indica el objetivo detrás de la arteria axilar (las 6).',
       }),
       katman: katmanYakin,
       vurgu: [],
       odak,
-      goster: ['prob', 'kesit', 'igne', 'giris', 'hedef'],
+      goster: ['prob', 'kesit', 'hedef'],
       probSaydam: true,
       etiket: etiketler(yakin, [
-        [L({
-          tr: `İğne giriş noktası\nprob kenarının ~${fmt(girisProbKenariCm)} cm kraniyali`,
-          en: `Needle entry point\n~${fmt(girisProbKenariCm)} cm cranial to probe edge`,
-          es: `Punto de entrada de la aguja\n~${fmt(girisProbKenariCm)} cm craneal al borde de la sonda`,
-        }), E, PEMBE],
-        [L({ tr: `≈ ${fmt(derinlikCm)} cm · ${Math.round(aciDer)}°`, en: `≈ ${fmt(derinlikCm)} cm · ${Math.round(aciDer)}°`, es: `≈ ${fmt(derinlikCm)} cm · ${Math.round(aciDer)}°` }), E.clone().lerp(T, 0.5), BEYAZ],
         [L({ tr: 'Hedef: arterin arkası\n("saat 6")', en: 'Target: behind the artery\n("6 o\'clock")', es: 'Objetivo: detrás de la arteria\n("las 6")' }), T, CAMGOBEGI],
         [L({ tr: 'Aksiller arter', en: 'Axillary artery', es: 'Arteria axilar' }), Ak, KIRMIZI],
         [L({ tr: 'Plevra', en: 'Pleura', es: 'Pleura' }), Pl, ORGAN],
@@ -231,7 +225,7 @@ function kur(anat, isaretler) {
       katman: katmanYakin,
       vurgu: [PK, MED, ULN],
       odak,
-      goster: ['prob', 'kesit', 'igne', 'hedef', 'la'],
+      goster: ['prob', 'kesit', 'hedef', 'la'],
       probSaydam: true,
       etiket: etiketler(yakin, [
         [L({ tr: 'Lokal anestezik\narterin arkasında "U" biçiminde', en: 'Local anesthetic\nbehind the artery, "U" shape', es: 'Anestésico local\ndetrás de la arteria, en "U"' }), T, CAMGOBEGI],
@@ -247,9 +241,9 @@ function kur(anat, isaretler) {
     kaymaCm: Math.max(0, kayma) * 100,
     derinlikCm, aciDer, arterDerinlikCm, hedefDerinlikCm, plevraDerinlikCm, girisProbKenariCm,
     metin: L({
-      tr: `aksiller arter derinliği ≈ ${fmt(arterDerinlikCm)} cm, hedef (arterin arkası) ≈ ${fmt(hedefDerinlikCm)} cm, giriş–hedef ≈ ${fmt(derinlikCm)} cm, iğne–deri açısı ≈ ${Math.round(aciDer)}°`,
-      en: `axillary artery depth ≈ ${fmt(arterDerinlikCm)} cm, target (behind the artery) ≈ ${fmt(hedefDerinlikCm)} cm, entry-to-target ≈ ${fmt(derinlikCm)} cm, needle–skin angle ≈ ${Math.round(aciDer)}°`,
-      es: `profundidad de la arteria axilar ≈ ${fmt(arterDerinlikCm)} cm, objetivo (detrás de la arteria) ≈ ${fmt(hedefDerinlikCm)} cm, entrada–objetivo ≈ ${fmt(derinlikCm)} cm, ángulo aguja–piel ≈ ${Math.round(aciDer)}°`,
+      tr: `aksiller arter derinliği ≈ ${fmt(arterDerinlikCm)} cm, hedef (arterin arkası) ≈ ${fmt(hedefDerinlikCm)} cm`,
+      en: `axillary artery depth ≈ ${fmt(arterDerinlikCm)} cm, target (behind the artery) ≈ ${fmt(hedefDerinlikCm)} cm`,
+      es: `profundidad de la arteria axilar ≈ ${fmt(arterDerinlikCm)} cm, objetivo (detrás de la arteria) ≈ ${fmt(hedefDerinlikCm)} cm`,
     }),
     kesitBulundu: { arter: !!kesit(ART, 0.004), ven: !!Vk, posteriorKord: !!Pkk, ulnar: !!Uk, pektoralisMajor: !!Pmj, pektoralisMinor: !!Pmi, plevra: !!Pl },
   };

@@ -19,6 +19,52 @@ const ASM = 'Scalenus_anterior_muscler';
 const MSM = 'Scalenus_medius_muscler';
 const SKM = 'Sternocleidomastoid_muscler';
 
+// Boyun GLB'sinde üst kökler orta skalenin posterolateralinden geçiyor.
+// Bu ders için klasik oluk varyantını 3B ağda türet. Tüm ölçüler referans
+// probunun u (posterior), b (derin), mz (kraniyal) eksenlerinde mm.
+// Kas ve sinirlerin uzak bağlantılarını korumak için değişim kademeli söner.
+function olukKur(anat, ref) {
+  const { S, u, b, mz } = ref;
+  const yumusak = THREE.MathUtils.smoothstep;
+  const ayarla = (ad, donustur) => {
+    const m = anat.parts.get(ad);
+    const g = m.geometry, pos = g.attributes.position;
+    const p = new THREE.Vector3(), r = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      p.fromBufferAttribute(pos, i);
+      r.subVectors(p, S).multiplyScalar(1000);
+      const x = r.dot(u), y = r.dot(b), z = r.dot(mz);
+      const w = yumusak(z, -14, -3) * (1 - yumusak(z, 15, 29));
+      if (!w) continue;
+      const [dx, dy] = donustur(x, y, z);
+      p.addScaledVector(u, w * dx / 1000).addScaledVector(b, w * dy / 1000);
+      pos.setXYZ(i, p.x, p.y, p.z);
+    }
+    pos.needsUpdate = true;
+    g.computeVertexNormals();
+    g.computeBoundingSphere();
+    g.computeBoundingBox();
+    m.userData.konumTuretilmis = true;
+  };
+  ayarla(ASM, (x, y, z) => [-2 - 0.52 * (z - 6) + 0.22 * (x + 18), -9 + 0.32 * (y - 28)]);
+  ayarla(MSM, (x, y, z) => [3.4 - 0.16 * x, -8 + 0.33 * (y - 31) - 0.62 * (z - 6)]);
+  ayarla('Scalenus_posterior_muscler', () => [9, -3]);
+
+  // Eksternal juguler ven bu kesitte SKM yüzeyinde seyreder.
+  ayarla('External_jugular_veinr', (x, y, z) => [-10, -9 - 2 * yumusak(z, 12, 17)]);
+  // Üst trunkusla birleşme yerinde her iki köke aynı ötelemeyi uygula.
+  ayarla(UST_TRUNKUS, () => [-10, 0]);
+  ayarla(KOK, (x, y, z) => {
+    const ust = (1 - yumusak(y, 29, 40)) * yumusak(z, -10, -4);
+    const ayir = yumusak(z, 0, 5) * (1 - yumusak(z, 10, 19));
+    const alt = yumusak(y - 0.50 * (z - 6), 19, 20.7);
+    const xc = -0.15 - 0.15 * (z - 6) - 1.4 * alt;
+    const yc = 17.5 + 0.26 * (z - 6) + alt * (5.3 + 0.58 * (z - 6));
+    return [ust * (-10 + ayir * (-1 - xc + (0.65 + 0.05 * alt) * (x - xc))),
+      ust * ayir * (-1.2 + 0.7 * alt + (0.8 + 0.65 * alt) * (y - yc))];
+  });
+}
+
 function kur(anat) {
   const a = new Arac(anat);
   const { SARI, KIRMIZI, MAVI, BEYAZ, PEMBE, CAMGOBEGI, KAS, KEMIK, PROB, KESIT } = RENK;
@@ -32,27 +78,43 @@ function kur(anat) {
   const kok0 = a.merkez([KOK, UST_TRUNKUS], (v) => Math.abs(v.y - yC6) < 0.008 && v.x < asm0.x + 0.004) || a.merkez(KOK);
 
   // Prob: lateral boyunda, transvers (aksiyel); işaret/iğne ucu posteriorda
-  const P = a.probYerlestir(kok0, new THREE.Vector3(-1, 0, 0.3), new THREE.Vector3(0, 0, -1), { bas: 0.07, enCokDer: 25 });
-  const { S, n, b, u } = P;
-  const kesit = a.kesitci(P, { derinlik: 0.045 });
-  // Aynı ağdaki derin kökler ortalamayı aşağı çekiyor. Kesitteki yüzeyel çifti ayır.
-  const demet = kesit([KOK, UST_TRUNKUS]) || kok0;
-  const ortaDerinlik = demet.clone().sub(S).dot(b);
-  const K = kesit(KOK, 0.0015, (v, d) => d.dot(b) < ortaDerinlik) || demet;
-  K.addScaledVector(P.mz, -K.clone().sub(S).dot(P.mz));
-  const As = kesit(ASM);
-  const Ms = kesit(MSM);
-  const Sk = kesit(SKM);
+  const ref = a.probYerlestir(kok0, new THREE.Vector3(-1, 0, 0.3), new THREE.Vector3(0, 0, -1), { bas: 0.07, enCokDer: 25 });
+  olukKur(anat, ref);
+  const aKesit = new Arac(anat);
+  const merkez = ref.S.clone().addScaledVector(ref.mz, 0.006).addScaledVector(ref.u, -0.011);
+  const S = a.deriVur(merkez.clone().addScaledVector(ref.n, 0.05), ref.b)?.p || merkez;
+  const P = { ...ref, S };
+  const { n, b, u } = P;
+  const kesit = aKesit.kesitci(P, { derinlik: 0.04 });
+  const nokta = (x, d) => S.clone().addScaledVector(u, x).addScaledVector(b, d);
+  const kokler = aKesit.isinDerinlik(P, KOK);
+  if (kokler.length < 4) throw new Error('C5/C6 kesiti bulunamadı');
+  const C5 = nokta(0, (kokler[0] + kokler[1]) / 2);
+  const C6Kok = nokta(0, (kokler[2] + kokler[3]) / 2);
+  // Tek C6 kökü içindeki iki fasikül grubunun bağ dokusu sınırı.
+  // Yerel 3B düzlem yalnız kök hacminde yankı verir, probla birlikte hareket etmez.
+  anat.parts.get(KOK).userData.septum = {
+    merkez: C6Kok.clone().multiplyScalar(1000),
+    normal: b.clone().addScaledVector(P.mz, -0.79).normalize(),
+    en: u.clone(),
+  };
+  const K = C5.clone().lerp(C6Kok, 0.45);
+  const kasIci = (ad, x) => {
+    const [ust, alt] = aKesit.isinDerinlik(P, ad, x);
+    return alt > ust ? nokta(x, (ust + alt) / 2) : kesit(ad);
+  };
+  const As = kasIci(ASM, -0.009);
+  const Ms = kasIci(MSM, 0.009);
   const Kar = kesit('Right_common_carotid_artery');
   const Ij = kesit('Internal_jugular_veinr');
   const Va = kesit('Vertebral_arteryr', 0.004);
   const C6 = kesit('Vertebra_C6', 0.004);
 
   // Hedef: köklerin posterolateral kenarı, interskalen olukta
-  const T = K.clone().addScaledVector(u, 0.0032);
+  const T = K.clone().addScaledVector(u, 0.0037);
   const ig = a.igneYolu(P, T, { enCok: 0.02 });
   const { E, derinlikCm, aciDer, girisProbKenariCm } = ig;
-  const kokDerinlikCm = K.clone().sub(S).dot(b) * 100;
+  const kokDerinlikCm = C5.clone().sub(S).dot(b) * 100;
 
   // Yüzey işaretleri
   const krikoidDeri = a.deriVur(krikoid.clone().add(new THREE.Vector3(0, 0, 0.1)), new THREE.Vector3(0, 0, -1))?.p;
@@ -63,11 +125,11 @@ function kur(anat) {
 
   const { grup, objects } = a.nesneler(P, {
     E, T,
-    kesitDerinlik: 0.045,
-    // Köklerin lateralinden derine uzanan cep, bu kesitte arka skalenin kenarına yaslanır.
+    kesitDerinlik: 0.035,
+    // Köklerin lateralinden derine uzanan cep, orta skalenin ön yüzüne yaslanır.
     la: {
-      tohum: [T], boyut: new THREE.Vector3(0.005, 0.012, 0.019), kas: 10,
-      plan: [KOK, UST_TRUNKUS, 'Scalenus_posterior_muscler'], pay: 0.0005,
+      tohum: [T], boyut: new THREE.Vector3(0.0036, 0.009, 0.014), kas: 10,
+      plan: [KOK, UST_TRUNKUS], engel: [ASM, MSM], pay: 0.0004,
     },
     isaretler: [[krikoidDeri, 0xffe14d], [skmKenarDeri, 0xffe14d]],
   });
@@ -75,14 +137,14 @@ function kur(anat) {
   // ---- Kameralar ----
   // Kesit düzlemi aksiyel: iğne yolu en iyi kraniyal-lateralden (baş tarafından) görülür
   const genel = kamera(S.clone().add(new THREE.Vector3(0.02, 0.0, 0.0)), new THREE.Vector3(-0.45, 0.2, 1), 0.55);
-  const orta = kamera(K.clone(), new THREE.Vector3(-0.8, 0.25, 0.55), 0.3);
+  const orta = kamera(K.clone(), n.clone().addScaledVector(P.mz, -0.52), 0.17);
   // Lateral-ön-üstten bakış; prob bu adımlarda yarı saydam gösterilir (sapı görüşü kapatmasın)
-  const yakin = kamera(K.clone().lerp(S, 0.45), new THREE.Vector3(-0.55, 0.5, 0.67), 0.26);
+  const yakin = kamera(K.clone().lerp(S, 0.18), n.clone().addScaledVector(P.mz, 0.85), 0.18);
 
   const probUst = S.clone().addScaledVector(n, 0.1);
   const isaretNokta = S.clone().addScaledVector(u, 0.0215).addScaledVector(n, 0.011);
-  const kesitNokta = S.clone().addScaledVector(b, 0.035).addScaledVector(u, -0.019);
-  const odak = [KOK, UST_TRUNKUS, ASM, MSM, SKM, 'Right_common_carotid_artery', 'Internal_jugular_veinr', 'Vertebral_arteryr',
+  const kesitNokta = S.clone().addScaledVector(b, 0.031).addScaledVector(u, -0.019);
+  const odak = [KOK, UST_TRUNKUS, ASM, MSM, 'Right_common_carotid_artery', 'Internal_jugular_veinr', 'Vertebral_arteryr',
     'Middle_trunk_of_brachial_plexusr', 'Inferior_trunk_of_brachial_plexusr'];
 
   const steps = [
@@ -106,36 +168,37 @@ function kur(anat) {
     {
       baslik: L({ tr: 'Skalen kaslar ve kökler', en: 'Scalene muscles and roots', es: 'Músculos escalenos y raíces' }),
       metin: L({
-        tr: 'Brakiyal pleksusun C5–C7 kökleri, ön skalen ile orta skalen arasındaki oluktan çıkar. Ön skalen kasın ön yüzünde frenik sinir iner (bu modelde frenik sinir yok). Dorsal skapular sinir ve uzun torasik sinirin üst kökleri (C5–C6) çoğunlukla orta skalen kasın içinden geçer.',
-        en: 'The C5–C7 roots of the brachial plexus emerge through the groove between the anterior and middle scalene. The phrenic nerve descends on the anterior surface of the anterior scalene (the phrenic nerve is not included in this model). The dorsal scapular nerve and the upper roots (C5–C6) of the long thoracic nerve usually pass through the middle scalene muscle.',
-        es: 'Las raíces C5–C7 del plexo braquial emergen por el surco entre el escaleno anterior y el escaleno medio. El nervio frénico desciende por la cara anterior del escaleno anterior (este modelo no incluye el nervio frénico). El nervio dorsal de la escápula y las raíces superiores (C5–C6) del nervio torácico largo suelen atravesar el músculo escaleno medio.',
+        tr: 'Modelde kökler, eksternal juguler ven ve skalen kaslar tipik oluk anatomisini göstermek için şematik olarak uyarlanmıştır. Brakiyal pleksusun C5–C7 kökleri, ön skalen ile orta skalen arasındaki oluktan çıkar. Ön skalen kasın ön yüzünde frenik sinir iner (bu modelde frenik sinir yok). Dorsal skapular sinir ve uzun torasik sinirin üst kökleri (C5–C6) çoğunlukla orta skalen kasın içinden geçer.',
+        en: 'The roots, external jugular vein and scalene muscles have been adapted to illustrate typical groove anatomy. The C5–C7 roots of the brachial plexus emerge through the groove between the anterior and middle scalene. The phrenic nerve descends on the anterior surface of the anterior scalene (the phrenic nerve is not included in this model). The dorsal scapular nerve and the upper roots (C5–C6) of the long thoracic nerve usually pass through the middle scalene muscle.',
+        es: 'Las raíces, la vena yugular externa y los escalenos se han adaptado para ilustrar la anatomía típica del surco. Las raíces C5–C7 del plexo braquial emergen por el surco entre el escaleno anterior y el escaleno medio. El nervio frénico desciende por la cara anterior del escaleno anterior (este modelo no incluye el nervio frénico). El nervio dorsal de la escápula y las raíces superiores (C5–C6) del nervio torácico largo suelen atravesar el músculo escaleno medio.',
       }),
-      katman: { deri: 0.35, kas: 1, sinir: 1, kemik: 0.8, arter: 0.5, ven: 0.5 },
+      katman: { deri: 0.06, kas: 0.78, sinir: 1, kemik: 0.25, arter: 0.26, ven: 0.21 },
       vurgu: [KOK, UST_TRUNKUS],
       odak,
       goster: [],
       etiket: etiketler(orta, [
         [L({ tr: 'Ön skalen', en: 'Anterior scalene', es: 'Escaleno anterior' }), As || a.merkez(ASM, seviye(0.01)), KAS],
         [L({ tr: 'Orta skalen', en: 'Middle scalene', es: 'Escaleno medio' }), Ms || a.merkez(MSM, seviye(0.01)), KAS],
-        [L({ tr: 'C5–C6 kökleri', en: 'C5–C6 roots', es: 'Raíces C5–C6' }), K, SARI],
-        [L({ tr: 'SKM', en: 'SCM', es: 'ECM' }), Sk, KAS],
-      ], { olcek: 0.75, uzaklik: 0.05 }),
-      etiketOlcek: 0.75,
+        [L({ tr: 'C5', en: 'C5', es: 'C5' }), C5, SARI],
+        [L({ tr: 'C6', en: 'C6', es: 'C6' }), C6Kok, SARI],
+      ], { olcek: 0.52, uzaklik: 0.034 }),
+      etiketOlcek: 0.52,
       kamera: orta,
     },
     {
       baslik: L({ tr: 'Sono-anatomi', en: 'Sonoanatomy', es: 'Sonoanatomía' }),
       metin: L({
-        tr: 'Ultrasonda kökler, iki skalen kas arasında üst üste dizilmiş yuvarlak hipoekoik yapılardır ("trafik ışığı"). Medialde karotis arter ve internal juguler ven, derinde C6 transvers çıkıntısı ve vertebral arter bulunur. Kökleri karotisle karıştırmamak için renkli Doppler kullan.',
-        en: 'On ultrasound the roots are round hypoechoic structures stacked between the two scalene muscles ("traffic light"). Medially lie the carotid artery and internal jugular vein; deep lie the C6 transverse process and the vertebral artery. Use color Doppler so as not to confuse the roots with the carotid.',
-        es: 'En la ecografía, las raíces son estructuras redondeadas hipoecoicas apiladas entre los dos músculos escalenos ("semáforo"). Medialmente se encuentran la arteria carótida y la vena yugular interna; en profundidad, la apófisis transversa de C6 y la arteria vertebral. Utilice Doppler color para no confundir las raíces con la carótida.',
+        tr: 'Bu kesitte solda orta skalen, sağda ön skalen görülür. Aradaki üç hipoekoik odağın en yüzeyeli C5, diğer ikisi C6 içindeki fasikül gruplarıdır. Bu “trafik lambası” görünümü herkeste seçilmez. Damarları ayırt etmek için renkli Doppler kullanılır.',
+        en: 'In this view the middle scalene is on the left and the anterior scalene on the right. The three hypoechoic profiles between them represent C5 superficially and two fascicular groups within C6 deeper down. This “traffic light” sign is variable. Color Doppler helps distinguish vessels.',
+        es: 'En este corte, el escaleno medio está a la izquierda y el anterior a la derecha. Entre ambos se observan tres imágenes hipoecoicas. La superficial corresponde a C5 y las otras dos a grupos fasciculares de C6. El signo del semáforo es variable. El Doppler color ayuda a distinguir los vasos.',
       }),
       katman: { deri: 0.25, kas: 0.35, sinir: 1, arter: 1, ven: 1, kemik: 0.6 },
       vurgu: [KOK, UST_TRUNKUS],
       odak,
       goster: ['kesit'],
       etiket: etiketler(yakin, [
-        [L({ tr: 'C5–C6 kökleri', en: 'C5–C6 roots', es: 'Raíces C5–C6' }), K, SARI],
+        [L({ tr: 'C5', en: 'C5', es: 'C5' }), C5, SARI],
+        [L({ tr: 'C6', en: 'C6', es: 'C6' }), C6Kok, SARI],
         [L({ tr: 'Ön skalen', en: 'Anterior scalene', es: 'Escaleno anterior' }), As, KAS],
         [L({ tr: 'Orta skalen', en: 'Middle scalene', es: 'Escaleno medio' }), Ms, KAS],
         [L({ tr: 'Karotis arter', en: 'Carotid artery', es: 'Arteria carótida' }), Kar, KIRMIZI],
@@ -161,7 +224,8 @@ function kur(anat) {
         [L({ tr: 'Lineer prob', en: 'Linear probe', es: 'Sonda lineal' }), probUst, BEYAZ],
         [L({ tr: 'Prob işareti → posterior', en: 'Probe marker → posterior', es: 'Marca de la sonda → posterior' }), isaretNokta, PROB],
         [L({ tr: 'USG kesit düzlemi', en: 'US scan plane', es: 'Plano de corte ecográfico' }), kesitNokta, KESIT],
-        [L({ tr: 'C5–C6 kökleri', en: 'C5–C6 roots', es: 'Raíces C5–C6' }), K, SARI],
+        [L({ tr: 'C5', en: 'C5', es: 'C5' }), C5, SARI],
+        [L({ tr: 'C6', en: 'C6', es: 'C6' }), C6Kok, SARI],
       ], { olcek: 0.5, uzaklik: 0.035 }),
       etiketOlcek: 0.5,
       kamera: yakin,
@@ -169,9 +233,9 @@ function kur(anat) {
     {
       baslik: L({ tr: 'İğne giriş noktası ve yolu', en: 'Needle entry point and trajectory', es: 'Punto de entrada y trayectoria de la aguja' }),
       metin: L({
-        tr: `In-plane, posteriordan: iğne probun posterior ucundan girer, orta skalen kası geçerek interskalen oluğa ilerler; uç C5–C6 köklerinin hemen lateraline yerleştirilir. Köke değme ya da yüksek enjeksiyon basıncında dur. Bu modelde giriş–hedef ≈ ${fmt(derinlikCm)} cm, deriyle açı ≈ ${Math.round(aciDer)}°, kök derinliği ≈ ${fmt(kokDerinlikCm)} cm.`,
-        en: `In-plane, from posterior: the needle enters at the posterior end of the probe, passes through the middle scalene and advances into the interscalene groove; the tip is placed just lateral to the C5–C6 roots. Stop on root contact or high injection pressure. In this model, entry-to-target ≈ ${fmt(derinlikCm)} cm, angle to skin ≈ ${Math.round(aciDer)}°, root depth ≈ ${fmt(kokDerinlikCm)} cm.`,
-        es: `En plano, desde posterior: la aguja entra por el extremo posterior de la sonda, atraviesa el escaleno medio y avanza hasta el surco interescalénico; la punta se sitúa justo lateral a las raíces C5–C6. Deténgase ante contacto con la raíz o presión de inyección elevada. En este modelo, entrada–objetivo ≈ ${fmt(derinlikCm)} cm, ángulo con la piel ≈ ${Math.round(aciDer)}°, profundidad de las raíces ≈ ${fmt(kokDerinlikCm)} cm.`,
+        tr: `In-plane, posteriordan: iğne probun posterior ucundan girer, orta skalen kası geçerek interskalen oluğa ilerler; uç C5–C6 köklerinin hemen lateraline yerleştirilir. Köke değme ya da yüksek enjeksiyon basıncında dur. Bu modelde giriş–hedef ≈ ${fmt(derinlikCm)} cm, deriyle açı ≈ ${Math.round(aciDer)}°, C5 derinliği ≈ ${fmt(kokDerinlikCm)} cm.`,
+        en: `In-plane, from posterior: the needle enters at the posterior end of the probe, passes through the middle scalene and advances into the interscalene groove; the tip is placed just lateral to the C5–C6 roots. Stop on root contact or high injection pressure. In this model, entry-to-target ≈ ${fmt(derinlikCm)} cm, angle to skin ≈ ${Math.round(aciDer)}°, C5 depth ≈ ${fmt(kokDerinlikCm)} cm.`,
+        es: `En plano, desde posterior: la aguja entra por el extremo posterior de la sonda, atraviesa el escaleno medio y avanza hasta el surco interescalénico; la punta se sitúa justo lateral a las raíces C5–C6. Deténgase ante contacto con la raíz o presión de inyección elevada. En este modelo, entrada–objetivo ≈ ${fmt(derinlikCm)} cm, ángulo con la piel ≈ ${Math.round(aciDer)}°, profundidad de C5 ≈ ${fmt(kokDerinlikCm)} cm.`,
       }),
       katman: { deri: 0.3, kas: 0.35, sinir: 1, arter: 1, ven: 1, kemik: 0.6 },
       vurgu: [],
@@ -216,11 +280,11 @@ function kur(anat) {
   const olcum = {
     derinlikCm, aciDer, kokDerinlikCm, girisProbKenariCm,
     metin: L({
-      tr: `kök derinliği ≈ ${fmt(kokDerinlikCm)} cm, giriş–hedef ≈ ${fmt(derinlikCm)} cm, iğne–deri açısı ≈ ${Math.round(aciDer)}°`,
-      en: `root depth ≈ ${fmt(kokDerinlikCm)} cm, entry-to-target ≈ ${fmt(derinlikCm)} cm, needle–skin angle ≈ ${Math.round(aciDer)}°`,
-      es: `profundidad de las raíces ≈ ${fmt(kokDerinlikCm)} cm, entrada–objetivo ≈ ${fmt(derinlikCm)} cm, ángulo aguja–piel ≈ ${Math.round(aciDer)}°`,
+      tr: `C5 derinliği ≈ ${fmt(kokDerinlikCm)} cm, giriş–hedef ≈ ${fmt(derinlikCm)} cm, iğne–deri açısı ≈ ${Math.round(aciDer)}°`,
+      en: `C5 depth ≈ ${fmt(kokDerinlikCm)} cm, entry-to-target ≈ ${fmt(derinlikCm)} cm, needle–skin angle ≈ ${Math.round(aciDer)}°`,
+      es: `profundidad de C5 ≈ ${fmt(kokDerinlikCm)} cm, entrada–objetivo ≈ ${fmt(derinlikCm)} cm, ángulo aguja–piel ≈ ${Math.round(aciDer)}°`,
     }),
     kesitBulundu: { kok: !!kesit([KOK, UST_TRUNKUS]), asm: !!As, msm: !!Ms, karotis: !!Kar, ijv: !!Ij, vertebral: !!Va },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, K, As, Ms, Kar, Ij, krikoid } };
+  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, K, C5, C6Kok, As, Ms, Kar, Ij, krikoid } };
 }

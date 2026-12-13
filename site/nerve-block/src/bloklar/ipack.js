@@ -93,7 +93,7 @@ function kur(anat) {
   const Vk = kesit(VEN, 0.004);
   const Tb = kesit(TIB, 0.004);
   const Pr = kesit(PER, 0.004);
-  const Fm = kesit(FEM, 0.004, (v) => v.z < femZ + 0.012);
+  const Fm = a.kesitIci(P, FEM, kesit(FEM, 0.004, (v) => v.z < femZ + 0.012), { levha: true });
   const Sm = kesit([SM, ST], 0.004);
   const Sr = kesit([SAR, GR], 0.004);
   const Vm = kesit(VM, 0.004);
@@ -280,5 +280,5 @@ function kur(anat) {
     }),
     kesitBulundu: { arter: !!kesit(ART, 0.004), ven: !!Vk, femur: !!Fm, tibial: !!Tb },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, A, Ak, Tb, Fm } };
+  return { grup, objects, geriCek: arterHizasi, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, A, Ak, Tb, Fm } };
 }

@@ -153,11 +153,11 @@ function kur(anat, isaretler) {
       katman: { deri: 0.2, kas: 0.3, fasya: 1, arter: 1, ven: 1, sinir: 1, kemik: 0.6, bag: 1 },
       vurgu: ['Femoral_nerver'],
       odak,
-      goster: [],
+      goster: ['kesit'],
       etiket: [
         [L({ tr: 'Femoral sinir', en: 'Femoral nerve', es: 'Nervio femoral' }), N, ek(N, -0.055, 0.035), SARI],
         [L({ tr: 'Femoral arter', en: 'Femoral artery', es: 'Arteria femoral' }), Ak, ek(Ak, 0.01, 0.06), KIRMIZI],
-        [L({ tr: 'Femoral ven', en: 'Femoral vein', es: 'Vena femoral' }), Vk || Ak, ek(Vk || Ak, 0.055, 0.0), MAVI],
+        ...(Vk ? [[L({ tr: 'Femoral ven', en: 'Femoral vein', es: 'Vena femoral' }), Vk, ek(Vk, 0.055, 0.0), MAVI]] : []),
         ...(F ? [[L({ tr: 'Fasya iliaka (türetilmiş)', en: 'Fascia iliaca (derived)', es: 'Fascia ilíaca (derivada)' }), F, ek(F, -0.06, -0.035), YESIL]] : []),
       ],
       etiketOlcek: 0.6,

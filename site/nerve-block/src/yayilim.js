@@ -223,11 +223,18 @@ export function laYayilim(anat, { tohum, eksenler, boyut, kas = 4, yoksay = [], 
       G0[q] = en;
     }
   }
+  // iPACK: sıralı tohumlar geri çekilme ekseninde. Son hacmi değiştirmeden
+  // erken karelerde cepheyi hareket eden uca göre sınırla.
+  const yol = T.length > 1 ? T.at(-1)[0] : 0;
   const kareler = [];
   const G = new Float32Array(N);
   for (let s = 1; s <= kareSayisi; s++) {
     const tau = Math.cbrt(s / kareSayisi); // hacim zamanla doğrusal büyür
     for (let i = 0; i < N; i++) G[i] = Math.min((tau - G0[i]) * olc, sert[i] - pay);
+    if (yol > 0 && s < kareSayisi) {
+      const sinir = yol * s / kareSayisi + r[0] * tau;
+      for (let i = 0; i < N; i++) G[i] = Math.min(G[i], sinir - (o[0] + i % nx * h));
+    }
     kareler.push(yuzey(G, n, h, o, eksenler));
   }
   return { merkez: M, kareler };

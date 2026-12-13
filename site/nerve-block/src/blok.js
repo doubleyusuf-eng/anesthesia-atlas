@@ -243,6 +243,29 @@ export class Arac {
     return d.sort((x, y) => x - y);
   }
 
+  /** Etiketi belirtilen yapının gerçek kesitinde, yüzeylerden uzakta tut.
+   * İnce levha için ilk yüzeyi seç. Görüş alanında kesişim yoksa etiket gösterme. */
+  kesitIci(P, adlar, tahmin, { levha = false, en = 0.018, derinlik = 0.09 } = {}) {
+    if (!tahmin) return null;
+    let secim = null, puan = Infinity;
+    for (const ad of [].concat(adlar)) {
+      for (let i = -18; i <= 18; i++) {
+        const x = i * en / 18;
+        const ds = this.isinDerinlik(P, ad, x);
+        for (let k = 0; k < ds.length; k += levha ? 1 : 2) {
+          const kalinlik = levha ? 0 : ds[k+1] - ds[k];
+          if (!levha && !(kalinlik > 0.00015)) continue;
+          const y = ds[k] + kalinlik / 2;
+          if (y < 0 || y > derinlik) continue;
+          const p = P.S.clone().addScaledVector(P.u, x).addScaledVector(P.b, y);
+          const skor = p.distanceTo(tahmin) - 0.8 * Math.min(0.006, kalinlik);
+          if (skor < puan) { puan = skor; secim = p; }
+        }
+      }
+    }
+    return secim;
+  }
+
   /** Lokal anestezik cebi: { tohum: [Vector3…], boyut, kas, yoksay, engel, sinir, renk } → mesh (userData.kareler = büyüme kareleri) */
   laCebi(P, { renk = 0x7fe3ff, eksenler, ...ayar }) {
     const { merkez, kareler } = laYayilim(this.anat, { eksenler: eksenler || [P.u, P.b, P.mz], ...ayar });
@@ -286,7 +309,7 @@ export class Arac {
     const bas = E.clone().sub(dir.clone().multiplyScalar(0.03));
     const L = T.distanceTo(bas);
     const igne = new THREE.Group();
-    const saft = new THREE.Mesh(new THREE.CylinderGeometry(0.0007, 0.0007, L, 10), new THREE.MeshStandardMaterial({ color: 0xc8ccd2, metalness: 0.8, roughness: 0.25 }));
+    const saft = new THREE.Mesh(new THREE.CylinderGeometry(0.0003, 0.0003, L, 12), new THREE.MeshStandardMaterial({ color: 0xc8ccd2, metalness: 0.8, roughness: 0.25 }));
     saft.position.copy(bas.clone().add(T).multiplyScalar(0.5));
     saft.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
     const gobek = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.018, 16), new THREE.MeshStandardMaterial({ color: 0x3fa7ff, roughness: 0.4 }));

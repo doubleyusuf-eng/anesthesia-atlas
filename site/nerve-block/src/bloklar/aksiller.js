@@ -163,7 +163,7 @@ function kur(anat, isaretler) {
   const dir2 = T2.clone().sub(E).normalize();
   const bas2 = E.clone().addScaledVector(dir2, -0.03);
   const L2 = T2.distanceTo(bas2);
-  const igne2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0007, 0.0007, L2, 10),
+  const igne2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0003, 0.0003, L2, 10),
     new THREE.MeshStandardMaterial({ color: 0xc8ccd2, metalness: 0.6, roughness: 0.3, transparent: true, opacity: 0.3, depthWrite: false }));
   igne2.position.copy(bas2.clone().add(T2).multiplyScalar(0.5));
   igne2.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir2);
@@ -171,7 +171,7 @@ function kur(anat, isaretler) {
   const hayalet = (hedef) => {
     const dir = hedef.clone().sub(E).normalize();
     const bas = E.clone().addScaledVector(dir, -0.03);
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0006, hedef.distanceTo(bas), 10), igne2.material);
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0003, 0.0003, hedef.distanceTo(bas), 10), igne2.material);
     m.position.copy(bas.clone().add(hedef).multiplyScalar(0.5));
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
     return m;
@@ -351,11 +351,11 @@ function kur(anat, isaretler) {
       katman: katmanYakin,
       vurgu: SINIRLER,
       odak,
-      goster: ['prob', 'kesit', 'ktb', ...LA],
+      goster: ['prob', 'kesit', 'ktb', 'igne', ...LA],
       usgYalniz: true,
       probSaydam: true,
       etiket: etiketler(yakin, [
-        [L({ tr: 'Lokal anestezik:\nsinirlerin çevresinde', en: 'Local anesthetic:\naround the nerves', es: 'Anestésico local:\nalrededor de los nervios' }), objects.la2?.position || Me, CAMGOBEGI],
+        [L({ tr: 'Lokal anestezik:\nsinirlerin çevresinde', en: 'Local anesthetic:\naround the nerves', es: 'Anestésico local:\nalrededor de los nervios' }), T, CAMGOBEGI],
         [L({ tr: 'Radial', en: 'Radial', es: 'Radial' }), Ra, SARI],
         [L({ tr: 'Median', en: 'Median', es: 'Mediano' }), Me, SARI],
         [L({ tr: 'Ulnar', en: 'Ulnar', es: 'Cubital' }), Ul, SARI],
@@ -375,5 +375,5 @@ function kur(anat, isaretler) {
     }),
     kesitBulundu: { arter: !!Ak, median: !!Me, ulnar: !!Ul, radial: !!Ra, muskulokutan: !!Mc, ven: !!Ve, biseps: !!Bi, korakobrakiyalis: !!Cb, ortakTendon: !!Ko, humerus: !!Hu },
   };
-  return { grup, objects, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, T2, Ak, Me, Ul, Ra, Mc, Ve, Bi, Cb, Ko, Tr, Hu } };
+  return { grup, objects, yonlendir: true, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, T2, Ak, Me, Ul, Ra, Mc, Ve, Bi, Cb, Ko, Tr, Hu } };
 }

@@ -78,7 +78,7 @@ function kur(anat, isaretler) {
   // Kesitteki yapılar
   const Il = kesit(IL, 0.003, (v, d) => d.dot(b) > fasyaDerinlikCm / 100);
   const Sa = kesit(SA);
-  const Io = kesit(IO);
+  const Io = a.kesitIci(P, IO, kesit(IO));
   const Ta = kesit(TA);
   const Dc = DcK;
   const Ke = kesit(KEMIK, 0.003);

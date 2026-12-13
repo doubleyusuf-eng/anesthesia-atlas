@@ -106,7 +106,10 @@ function kur(anat, isaretler) {
   // Kesitteki yonca yaprakları ve diğer yapılar
   const qlK = kesit(QL);
   const psK = kesit(PS);
-  const esK = kesit(ES);
+  const esD = a.isinDerinlik(P, ICL, 0.010);
+  const esK = esD.length >= 2
+    ? S.clone().addScaledVector(u, 0.010).addScaledVector(b, (esD[0] + esD[1]) / 2)
+    : kesit(ES);
   const tpK = kesit(L4, 0.004, (v) => v.distanceTo(tpUcu) < 0.015);
   const tlfK = kesit(TLF_ON, 0.006);
   const karinK = kesit([TA, IO, EO], 0.003, (v, d) => d.dot(u) < -0.01);
@@ -253,9 +256,9 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Lokal anestezik yayılımı', en: 'Local anesthetic spread', es: 'Distribución del anestésico local' }),
       metin: L({
-        tr: 'İlaç KL ile psoas arasında yayılır ve kraniyokaudal ilerler. Torasik paravertebral alana ve lomber pleksusa ulaşması değişkendir; analjezi alanı (T10–L1 çevresi) hastadan hastaya farklıdır. Lomber pleksusa yayılımla kuadriseps güçsüzlüğü olabilir: düşme riskine dikkat. Hacim gerektiren bir plan bloğu olduğundan toplam lokal anestezik dozu hesaplanmalıdır.',
-        en: 'The drug spreads between the QL and psoas and travels cranio-caudally. Its reach to the thoracic paravertebral space and the lumbar plexus is variable; the area of analgesia (around T10–L1) differs from patient to patient. Spread to the lumbar plexus may cause quadriceps weakness: beware of fall risk. As a volume-dependent plane block, calculate the total local anesthetic dose.',
-        es: 'El fármaco se distribuye entre el QL y el psoas y avanza en sentido craneocaudal. Su llegada al espacio paravertebral torácico y al plexo lumbar es variable; el área de analgesia (alrededor de T10–L1) difiere de un paciente a otro. La difusión al plexo lumbar puede causar debilidad del cuádriceps: atención al riesgo de caídas. Al ser un bloqueo de plano dependiente de volumen, debe calcularse la dosis total de anestésico local.',
+        tr: 'Bu modelde KL ile psoas arasındaki mesafe geniştir. Sıvı KL’nin ön yüzünde gösterilir ve psoasa ulaşmaz. Klinik olarak ilaç KL ile psoas arasında yayılır ve kraniyokaudal ilerler. Torasik paravertebral alana ve lomber pleksusa ulaşması değişkendir; analjezi alanı (T10–L1 çevresi) hastadan hastaya farklıdır. Lomber pleksusa yayılımla kuadriseps güçsüzlüğü olabilir: düşme riskine dikkat. Hacim gerektiren bir plan bloğu olduğundan toplam lokal anestezik dozu hesaplanmalıdır.',
+        en: 'The gap between QL and psoas is wide in this model. Fluid is shown along the anterior surface of QL and does not reach psoas. Clinically, the drug spreads between the QL and psoas and travels cranio-caudally. Its reach to the thoracic paravertebral space and the lumbar plexus is variable; the area of analgesia (around T10–L1) differs from patient to patient. Spread to the lumbar plexus may cause quadriceps weakness: beware of fall risk. As a volume-dependent plane block, calculate the total local anesthetic dose.',
+        es: 'En este modelo, la separación entre el QL y el psoas es amplia. El líquido se muestra en la cara anterior del QL sin alcanzar el psoas. En la práctica clínica, el fármaco se distribuye entre el QL y el psoas y avanza en sentido craneocaudal. Su llegada al espacio paravertebral torácico y al plexo lumbar es variable; el área de analgesia (alrededor de T10–L1) difiere de un paciente a otro. La difusión al plexo lumbar puede causar debilidad del cuádriceps: atención al riesgo de caídas. Al ser un bloqueo de plano dependiente de volumen, debe calcularse la dosis total de anestésico local.',
       }),
       katman: katmanIgne,
       vurgu: [QL, PS],
