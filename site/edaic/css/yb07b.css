@@ -1,0 +1,56 @@
+/* yb07b: SAK, İSK, status, GBS/MG, SSS enfeksiyonu ve beyin ölümü dersine özgü stiller */
+[data-viz^="yb07b_"] .sk-svg { display: block; max-width: 780px; margin-inline: auto; overflow: hidden; }
+[data-viz^="yb07b_"]:not(.sk-cz) .sk-t { font-size: 14.5px; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="yb07b_"]:not(.sk-cz) .sk-t.sk-k { font-size: 13px; }
+[data-viz^="yb07b_"] .yb07b-y .sk-t { stroke: none; }
+[data-viz^="yb07b_"] .yb07b-buyuk .sk-t { font-size: 30px; font-weight: 700; }
+[data-viz^="yb07b_"] {
+  --yb07b-doku: color-mix(in srgb, var(--crit) 55%, var(--warn));
+}
+.yb07b-kemik { fill: color-mix(in srgb, var(--warn) 16%, color-mix(in srgb, var(--muted) 26%, var(--paper))); stroke: var(--muted); stroke-width: 1.2; stroke-linejoin: round; }
+.yb07b-bos { fill: color-mix(in srgb, var(--c-basic) 34%, var(--paper)); stroke: none; }
+.yb07b-bosc { fill: none; stroke: color-mix(in srgb, var(--c-basic) 50%, var(--paper)); stroke-linecap: round; }
+.yb07b-vent { fill: color-mix(in srgb, var(--c-basic) 62%, var(--paper)); stroke: var(--c-basic); stroke-width: 1; }
+.yb07b-gri { fill: color-mix(in srgb, var(--yb07b-doku) 42%, var(--paper)); stroke: color-mix(in srgb, var(--yb07b-doku) 70%, var(--ink)); stroke-width: 1; stroke-linejoin: round; }
+.yb07b-ak { fill: color-mix(in srgb, var(--yb07b-doku) 15%, var(--paper)); stroke: none; }
+.yb07b-kok { fill: color-mix(in srgb, var(--yb07b-doku) 28%, var(--paper)); stroke: color-mix(in srgb, var(--yb07b-doku) 65%, var(--ink)); stroke-width: 1; }
+.yb07b-folya { fill: none; stroke: color-mix(in srgb, var(--yb07b-doku) 62%, var(--paper)); stroke-width: 1.1; }
+.yb07b-kitle { fill: color-mix(in srgb, var(--crit) 72%, var(--ink)); stroke: color-mix(in srgb, var(--crit) 50%, var(--ink)); stroke-width: 1.5; }
+.yb07b-dura { fill: none; stroke: var(--ink); stroke-linecap: round; }
+.yb07b-duvar { fill: color-mix(in srgb, var(--crit) 45%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 75%, var(--ink)); stroke-width: 1.2; }
+.yb07b-lumen { fill: color-mix(in srgb, var(--crit) 16%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 55%, var(--paper)); stroke-width: 1; }
+.yb07b-duz { fill: color-mix(in srgb, var(--crit) 72%, var(--ink)); opacity: .7; }
+.yb07b-eri { fill: var(--crit); stroke: color-mix(in srgb, var(--crit) 60%, var(--ink)); stroke-width: .8; }
+.yb07b-venb { fill: color-mix(in srgb, var(--c-clin) 50%, var(--paper)); stroke: var(--c-clin); stroke-width: 1.2; }
+.yb07b-ven { fill: none; stroke: var(--c-clin); stroke-linecap: round; }
+.yb07b-akc { fill: color-mix(in srgb, var(--crit) 28%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 55%, var(--ink)); stroke-width: 1.2; }
+.yb07b-kas { fill: color-mix(in srgb, var(--crit) 62%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 60%, var(--ink)); stroke-width: 1; }
+.yb07b-cihaz { fill: color-mix(in srgb, var(--muted) 18%, var(--paper)); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.yb07b-cam { fill: color-mix(in srgb, var(--c-basic) 8%, var(--paper)); stroke: var(--ink); stroke-width: 1.6; }
+.yb07b-cek { fill: color-mix(in srgb, var(--c-clin) 65%, var(--paper)); stroke: var(--c-clin); stroke-width: 1; }
+.yb07b-sklera { fill: color-mix(in srgb, var(--paper) 60%, white); stroke: var(--ink); stroke-width: 1.6; }
+.yb07b-iris { fill: color-mix(in srgb, var(--c-basic) 65%, var(--warn)); stroke: color-mix(in srgb, var(--c-basic) 50%, black); stroke-width: 1.3; }
+.yb07b-pupil { fill: black; }
+.yb07b-deri { fill: color-mix(in srgb, var(--warn) 32%, var(--paper)); stroke: color-mix(in srgb, var(--warn) 60%, var(--ink)); stroke-width: 1.3; }
+.yb07b-ince { fill: none; stroke: var(--muted); stroke-width: 1; }
+.yb07b-yuva { fill: var(--chip); stroke: var(--line); stroke-width: 1.4; }
+
+.yb07b-kan { fill: color-mix(in srgb, var(--crit) 78%, var(--ink)); stroke: color-mix(in srgb, var(--crit) 50%, var(--ink)); stroke-width: 1; }
+.yb07b-ekran { fill: #11181d; stroke: var(--muted); stroke-width: 2; }
+.yb07b-zar { fill: color-mix(in srgb, var(--crit) 34%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 65%, var(--ink)); stroke-width: 1.8; stroke-linejoin: round; }
+.yb07b-sinir { fill: color-mix(in srgb, var(--warn) 34%, var(--paper)); stroke: color-mix(in srgb, var(--warn) 75%, var(--ink)); stroke-width: 1.8; stroke-linejoin: round; }
+.yb07b-miyelin { fill: color-mix(in srgb, var(--warn) 22%, var(--paper)); stroke: color-mix(in srgb, var(--warn) 75%, var(--ink)); stroke-width: 1.3; }
+.yb07b-kagit { fill: color-mix(in srgb, var(--crit) 5%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 30%, var(--paper)); stroke-width: 1.2; }
+.yb07b-izg { stroke: color-mix(in srgb, var(--crit) 26%, var(--paper)); stroke-width: .8; }
+.yb07b-izg.k { stroke: color-mix(in srgb, var(--crit) 42%, var(--paper)); stroke-width: 1.2; }
+.yb07b-dug { cursor: pointer; }
+.yb07b-s .sk-ust { display: grid; gap: 8px; }
+.yb07b-gr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.yb07b-gr[hidden] { display: none; }
+.yb07b-gr > span { font-size: 13px; color: var(--muted); min-width: 5.5em; }
+.yb07b-gr .seg { flex-wrap: wrap; max-width: 100%; }
+.yb07b-gr .seg button { white-space: normal; }
+.yb07b-s .sk-rng[hidden] { display: none; }
+@media (max-width: 560px) {
+  [data-viz^="yb07b_"] .sk-cz-p text { font-size: 36px !important; transform: translateY(3px); }
+}
