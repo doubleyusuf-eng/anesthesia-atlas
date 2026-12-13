@@ -88,10 +88,10 @@ SAYFALAR['dersler/farmakoloji/03a'] = {
 <section class="wrap blk ders-sec" id="a03a-dongu">
 <h2>How does the G protein switch the signal on and off?</h2>
 <p>G protein-coupled receptors (GPCRs) are the most common means by which extracellular ligand binding triggers an intracellular messenger response. [[K3 s. 29]]</p>
-<div class="viz"><div class="viz-head"><h3>Follow the nucleotide on the α subunit</h3></div><template data-aciklama="Dinlenme">In the G protein on the inner leaflet of the membrane, α, β and γ are together, and GDP is bound to α. [[K3 s. 29]]</template>
-<template data-aciklama="Değişim">When a ligand binds outside, the GPCR changes shape and is more likely to couple with the G protein. [[K3 s. 29]] When GTP replaces GDP, the α-GTP–βγ complex forms. [[K3 s. 29]]</template>
-<template data-aciklama="Ayrılma">α-GTP separates from the βγ dimer and alters the activity of an effector enzyme or channel. [[K3 s. 29]]</template>
-<template data-aciklama="Birleşme">α breaks down the bound GTP with its own GTPase activity. [[K3 s. 29]] When α-GDP recombines with a βγ dimer, the inactive complex is re-formed. [[K3 s. 29–30]]</template>
+<div class="viz"><div class="viz-head"><h3>Follow the nucleotide on the α subunit</h3></div><template data-aciklama="Resting">In the G protein on the inner leaflet of the membrane, α, β and γ are together, and GDP is bound to α. [[K3 s. 29]]</template>
+<template data-aciklama="Exchange">When a ligand binds outside, the GPCR changes shape and is more likely to couple with the G protein. [[K3 s. 29]] When GTP replaces GDP, the α-GTP–βγ complex forms. [[K3 s. 29]]</template>
+<template data-aciklama="Dissociation">α-GTP separates from the βγ dimer and alters the activity of an effector enzyme or channel. [[K3 s. 29]]</template>
+<template data-aciklama="Reassociation">α breaks down the bound GTP with its own GTPase activity. [[K3 s. 29]] When α-GDP recombines with a βγ dimer, the inactive complex is re-formed. [[K3 s. 29–30]]</template>
 <div data-viz="a03a_dongu"></div><p class="viz-cap"></p><p class="viz-foot">Schematic/qualitative. [[K3 s. 29–30]]</p></div>
 <p>A GPCR has seven membrane-spanning helices. [[K3 s. 29]] The signal-transducing heterotrimeric G protein on the inner leaflet takes its name from the GDP and GTP it binds. [[K3 s. 29]] α, β and γ are the three different subunits of this protein. [[K3 s. 29]] In this metabotropic system, signal transduction is coupled to GTP hydrolysis. [[K3 s. 29]]</p>
 <ul><li><b>Choice of effector.</b> The dissociated α-GTP can stimulate or suppress an enzyme (such as adenylyl cyclase or phospholipase C) or an ion channel. [[K3 s. 29]] In some systems the βγ dimer also transmits the signal. [[K3 s. 29]]</li>
@@ -132,9 +132,9 @@ SAYFALAR['dersler/farmakoloji/03a'] = {
 <section class="wrap blk ders-sec" id="a03a-gen">
 <h2>From hormone binding to protein production</h2>
 <p>Steroids and thyroid hormones regulate gene expression through intracellular receptors, and because they change protein production indirectly, their effects develop slowly. [[K3 s. 32]]</p>
-<div class="viz"><div class="viz-head"><h3>Steps of transcription</h3></div><template data-aciklama="Bekleme">The cytoplasmic steroid receptor is a transcription factor that stays inactive while bound to an inhibitory protein. [[K3 s. 32]]</template>
-<template data-aciklama="Bağlanma">Binding of the appropriate hormone changes the shape of the receptor and allows it to translocate. [[K3 s. 32]]</template>
-<template data-aciklama="Transkripsiyon">The active receptor binds to specific DNA promoter sequences, altering mRNA production and then cellular protein production. [[K3 s. 32]]</template>
+<div class="viz"><div class="viz-head"><h3>Steps of transcription</h3></div><template data-aciklama="Resting">The cytoplasmic steroid receptor is a transcription factor that stays inactive while bound to an inhibitory protein. [[K3 s. 32]]</template>
+<template data-aciklama="Binding">Binding of the appropriate hormone changes the shape of the receptor and allows it to translocate. [[K3 s. 32]]</template>
+<template data-aciklama="Transcription">The active receptor binds to specific DNA promoter sequences, altering mRNA production and then cellular protein production. [[K3 s. 32]]</template>
 <div data-viz="a03a_gen"></div><p class="viz-cap"></p><p class="viz-foot">Schematic/qualitative. [[K3 s. 32]]</p></div>
 <aside class="note plain"><b>Atlas note.</b> The book says the active steroid receptor moves into the nucleolus. The correct statement is that it moves into the nucleus.</aside>
 <dl class="a03a-karsilastirma">
