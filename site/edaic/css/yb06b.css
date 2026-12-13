@@ -1,0 +1,8 @@
+/* yb06b: ECMO mekaniği dersi */
+[id^="yb06b-"] .sk-svg .sk-t { font-size: 14.5px; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[id^="yb06b-"] .sk-svg .sk-k { font-size: 13.5px; }
+[id^="yb06b-"] .yb06b-grup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; }
+[id^="yb06b-"] .yb06b-grup > span { font-size: 13px; font-weight: 650; color: var(--muted); min-width: 92px; }
+[id^="yb06b-"] .yb06b-cubuk { cursor: pointer; }
+[id^="yb06b-"] .yb06b-cubuk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[id^="yb06b-"] .sk-rng.yb06b-kilit { opacity: .55; }

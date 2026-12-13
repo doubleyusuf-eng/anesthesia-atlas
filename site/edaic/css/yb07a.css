@@ -1,0 +1,49 @@
+/* yb07a: Nöroyoğun bakım dersine özgü stiller */
+[data-viz^="yb07a_"] .sk-svg { display: block; max-width: 780px; margin-inline: auto; overflow: hidden; }
+[data-viz="yb07a_ska"] .sk-svg, [data-viz="yb07a_sistolik"] .sk-svg { max-width: 680px; }
+[data-viz^="yb07a_"]:not(.sk-cz) .sk-t { font-size: 14.5px; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+[data-viz^="yb07a_"]:not(.sk-cz) .sk-t.sk-k { font-size: 13px; }
+[data-viz^="yb07a_"] .yb07a-y .sk-t { stroke: none; }
+[data-viz^="yb07a_"] .yb07a-buyuk .sk-t { font-size: 30px; font-weight: 700; }
+[data-viz^="yb07a_"] {
+  --yb07a-doku: color-mix(in srgb, var(--crit) 55%, var(--warn));
+}
+.yb07a-kemik { fill: color-mix(in srgb, var(--warn) 16%, color-mix(in srgb, var(--muted) 26%, var(--paper))); stroke: var(--muted); stroke-width: 1.2; stroke-linejoin: round; }
+.yb07a-bos { fill: color-mix(in srgb, var(--c-basic) 34%, var(--paper)); stroke: none; }
+.yb07a-bosc { fill: none; stroke: color-mix(in srgb, var(--c-basic) 50%, var(--paper)); stroke-linecap: round; }
+.yb07a-vent { fill: color-mix(in srgb, var(--c-basic) 62%, var(--paper)); stroke: var(--c-basic); stroke-width: 1; }
+.yb07a-gri { fill: color-mix(in srgb, var(--yb07a-doku) 42%, var(--paper)); stroke: color-mix(in srgb, var(--yb07a-doku) 70%, var(--ink)); stroke-width: 1; stroke-linejoin: round; }
+.yb07a-ak { fill: color-mix(in srgb, var(--yb07a-doku) 15%, var(--paper)); stroke: none; }
+.yb07a-kok { fill: color-mix(in srgb, var(--yb07a-doku) 28%, var(--paper)); stroke: color-mix(in srgb, var(--yb07a-doku) 65%, var(--ink)); stroke-width: 1; }
+.yb07a-folya { fill: none; stroke: color-mix(in srgb, var(--yb07a-doku) 62%, var(--paper)); stroke-width: 1.1; }
+.yb07a-soluk { fill: color-mix(in srgb, var(--c-clin) 46%, var(--paper)); }
+.yb07a-dolgun { fill: color-mix(in srgb, var(--crit) 62%, var(--paper)); }
+.yb07a-kitle { fill: color-mix(in srgb, var(--crit) 72%, var(--ink)); stroke: color-mix(in srgb, var(--crit) 50%, var(--ink)); stroke-width: 1.5; }
+.yb07a-dura { fill: none; stroke: var(--ink); stroke-linecap: round; }
+.yb07a-duvar { fill: color-mix(in srgb, var(--crit) 45%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 75%, var(--ink)); stroke-width: 1.2; }
+.yb07a-lumen { fill: color-mix(in srgb, var(--crit) 16%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 55%, var(--paper)); stroke-width: 1; }
+.yb07a-duz { fill: color-mix(in srgb, var(--crit) 72%, var(--ink)); opacity: .7; }
+.yb07a-eri { fill: var(--crit); stroke: color-mix(in srgb, var(--crit) 60%, var(--ink)); stroke-width: .8; }
+.yb07a-venb { fill: color-mix(in srgb, var(--c-clin) 50%, var(--paper)); stroke: var(--c-clin); stroke-width: 1.2; }
+.yb07a-ven { fill: none; stroke: var(--c-clin); stroke-linecap: round; }
+.yb07a-akc { fill: color-mix(in srgb, var(--crit) 28%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 55%, var(--ink)); stroke-width: 1.2; }
+.yb07a-kas { fill: color-mix(in srgb, var(--crit) 62%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 60%, var(--ink)); stroke-width: 1; }
+.yb07a-felc { fill: color-mix(in srgb, var(--muted) 30%, var(--paper)); stroke: var(--muted); stroke-width: 1; }
+.yb07a-cihaz { fill: color-mix(in srgb, var(--muted) 18%, var(--paper)); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.yb07a-cam { fill: color-mix(in srgb, var(--c-basic) 8%, var(--paper)); stroke: var(--ink); stroke-width: 1.6; }
+.yb07a-endo { fill: color-mix(in srgb, var(--crit) 30%, var(--paper)); stroke: color-mix(in srgb, var(--crit) 65%, var(--ink)); stroke-width: 1.1; }
+.yb07a-cek { fill: color-mix(in srgb, var(--c-clin) 65%, var(--paper)); stroke: var(--c-clin); stroke-width: 1; }
+.yb07a-hucre { fill: color-mix(in srgb, var(--warn) 30%, var(--paper)); stroke: color-mix(in srgb, var(--warn) 75%, var(--ink)); stroke-width: 1.3; stroke-linejoin: round; }
+.yb07a-sklera { fill: color-mix(in srgb, var(--paper) 60%, white); stroke: var(--ink); stroke-width: 1.6; }
+.yb07a-iris { fill: color-mix(in srgb, var(--c-basic) 65%, var(--warn)); stroke: color-mix(in srgb, var(--c-basic) 50%, black); stroke-width: 1.3; }
+.yb07a-pupil { fill: black; }
+.yb07a-deri { fill: color-mix(in srgb, var(--warn) 32%, var(--paper)); stroke: color-mix(in srgb, var(--warn) 60%, var(--ink)); stroke-width: 1.3; }
+.yb07a-ince { fill: none; stroke: var(--muted); stroke-width: 1; }
+.yb07a-yuva { fill: var(--chip); stroke: var(--line); stroke-width: 1.4; }
+/* BT penceresi: iki temada da koyu kalır */
+[data-viz="yb07a_marshall"] { --bt0: #0a0d10; --bt1: #24292e; --bt2: #777d82; --bt3: #8f959a; --bt4: #f2f1ec; --bt5: #d9d7cf; }
+.yb07a-bt0 { fill: var(--bt0); } .yb07a-bt1 { fill: var(--bt1); stroke: var(--bt1); }
+.yb07a-bt2 { fill: var(--bt2); } .yb07a-bt3 { fill: var(--bt3); }
+.yb07a-bt4 { fill: var(--bt4); } .yb07a-bt5 { fill: var(--bt5); }
+.yb07a-btc { fill: none; stroke: var(--bt1); stroke-linecap: round; }
+.yb07a-bth { fill: none; stroke: var(--bt5); }

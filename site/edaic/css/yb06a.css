@@ -1,0 +1,15 @@
+/* Yoğun bakım 06a: ECMO ilkeleri, endikasyonlar, köprü ve skorlar. Sınıf öneki yb06a- */
+.yb06a-ust { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-end; }
+.yb06a-alt { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 20px; align-items: end; }
+.yb06a-ks { display: grid; gap: 5px; justify-items: start; min-width: 0; }
+.yb06a-ks > span { font: 600 14px/1.25 var(--f-display); color: var(--muted); }
+.yb06a-alt .yb06a-ks { grid-column: 1 / -1; }
+.yb06a-ks[hidden], .yb06a-chk[hidden], .sk-rng[hidden] { display: none; }
+.yb06a-chk { display: flex; gap: 10px; align-items: center; min-height: 34px; font: 600 14.5px/1.25 var(--f-display); color: var(--ink); cursor: pointer; }
+.yb06a-chk input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); }
+@media (max-width: 560px) {
+  .yb06a-alt { grid-template-columns: 1fr; gap: 8px; }
+  .yb06a-ks .seg button { padding: 9px 8px; }
+}
+/* parlama, kabarcık ve pompa kanadı: iki temada da açık renk */
+[data-viz^="yb06a_"] { --yb06a-isik: white; }

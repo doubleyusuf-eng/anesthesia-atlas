@@ -1,0 +1,18 @@
+/* Klinik 39c: yalnız bu derse özgü stiller (kl39c- önekli) */
+[data-viz^="kl39c_"] .sk-svg { display: block; width: 100%; max-width: 780px; margin-inline: auto; overflow: hidden; }
+[data-viz^="kl39c_"] .sk-svg .sk-t { font-size: 15px; }
+[data-viz^="kl39c_"] .sk-svg .sk-k { font-size: 13px; }
+[data-viz^="kl39c_"] .sk-svg .kl39c-y.sk-k { font-size: 17px; }
+[data-viz^="kl39c_"] .sk-svg .sk-kl39c-b { font-size: 30px; }
+[data-viz^="kl39c_"] .sk-ust { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+[data-viz^="kl39c_"] .seg { flex-wrap: wrap; }
+.kl39c-sg { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
+.kl39c-sg > span { font-size: .85rem; color: var(--muted); }
+[data-viz^="kl39c_"] .btn-row [hidden] { display: none; }
+@media (max-width: 700px) {
+  [data-viz^="kl39c_"] .sk-cz-p text { font-size: 40px !important; }
+  [data-viz^="kl39c_"] .sk-cz-p circle { r: 30px; }
+}
+[data-viz^="kl39c_"] .btn[data-ka][aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+[data-viz^="kl39c_"] .sk-rng[hidden] { display: none; }
+.kl39c-h text { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
