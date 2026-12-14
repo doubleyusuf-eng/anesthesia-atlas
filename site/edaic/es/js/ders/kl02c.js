@@ -443,7 +443,7 @@
   const NAZAL = [ [0, 92], [150, 90], [232, 100], [252, 160], [248, 230], [246, 316] ];
   const ORAL = [ [0, 152], [110, 150], [200, 160], [244, 200], [248, 260], [246, 316] ];
   const SECIM = [
-    { bilinc: 'Intubación con', yol: 'Oral o nasal', tumor: 1 },
+    { bilinc: 'Despierto', yol: 'Oral o nasal', tumor: 1 },
     { bilinc: 'Bajo anestesia', yol: 'Oral o nasal' },
     { bilinc: 'Despierto · si se niega, bajo anestesia', yol: 'Oral o nasal', boyun: 1 },
     { bilinc: 'Según la situación', yol: 'Oral', kirik: 1 },
@@ -472,7 +472,7 @@
     s += S.cizgi(ORAL, { renk: oralOn ? 'ink' : 'crit', w: oralOn ? 4 : 2, kesik: !oralOn, soluk: !oralOn });
     if (!nazalOn) s += P(S, 'M96 80 L116 100 M116 80 L96 100', { s: 'crit', w: 3.4 });
     if (!oralOn) s += P(S, 'M96 140 L116 160 M116 140 L96 160', { s: 'crit', w: 3.4 });
-    if (d.bilinc.startsWith('Intubación con')) s += S.akis([ [251, 336], [251, 240], [251, 336] ], t, { renk: 'ok', n: 4, hiz: 0.18, r: 3.6 });
+    if (d.bilinc.startsWith('Despierto')) s += S.akis([ [251, 336], [251, 240], [251, 336] ], t, { renk: 'ok', n: 4, hiz: 0.18, r: 3.6 });
     s += S.t(40, 84, 'Nariz', { c: 'k m' }) + S.t(40, 146, 'Boca', { c: 'k m' }) + S.t(309, 50, 'Columna', { a: 'middle', c: 'k m' });
     if (d.kirik) s += cip(S, 110, 14, 'Fractura', { s: 'crit', y: 'crit' });
     if (d.tumor) s += cip(S, 196, 176, 'Masa', { s: 'crit', y: 'crit' });
@@ -482,7 +482,7 @@
   }
   function secimKart(S, d, w) {
     const sat = (y, ad, deger, renk) => S.t(0, y, ad, { c: 'k m' }) + cip(S, w / 2, y + 26, deger, { s: renk, f: renk + '-soft' });
-    return sat(0, 'Consciencia', d.bilinc, d.bilinc.startsWith('Intubación con') ? 'ok' : 'basic') + sat(70, 'Vía de entrada', d.yol, 'accent');
+    return sat(0, 'Consciencia', d.bilinc, d.bilinc.startsWith('Despierto') ? 'ok' : 'basic') + sat(70, 'Vía de entrada', d.yol, 'accent');
   }
   VIZ.kl02c_secim = el => SEKIL.sahne(el, {
     baslik: 'Consciencia y vía de entrada en la intubación con fibroscopio', vb: [640, 360], vbDar: [360, 520], hareket: true, sure: 6,
@@ -542,7 +542,7 @@
     s += `<circle cx="150" cy="${S2(fobY)}" r="4.5" style="fill:${S.renk('accent')}"/>`;
     if (i === 0) s += S.akis([ [150, fobY], [150, fobY + 46] ], u * 10, { renk: 'ok', n: 4, hiz: 0.5, r: 3.4 }) + cip(S, 228, 46, 'Flujo de O₂', { s: 'ok' });
     if (i === 4) s += S.ok([ [226, 244], [226, 304] ], { renk: 'accent', w: 1.6, cift: true }) + P(S, 'M166 244 L232 244 M166 304 L232 304', { s: 'accent', w: 1, k: true }) + cip(S, 264, 274, '3 cm', { s: 'accent', f: 'accent-soft' });
-    s += cip(S, 66, 30, 'ETT', { s: 'basic' }) + cip(S, 66, 140, 'Broncoscopio');
+    s += cip(S, 66, 30, 'TET', { s: 'basic' }) + cip(S, 66, 140, 'Broncoscopio');
     return s;
   }
   function fobSag(S, i, u) {
