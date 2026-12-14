@@ -135,8 +135,8 @@
       if (!O) s += carpi(tx, by - 44); if (!su) s += D ? carpi(160, by + 34) : carpi(90, by + 42); if (!ile) s += carpi(B.x + 44, B.y - 30, 7);
       /* yazılar */
       s += S.t(B.x + 26, B.y + 40, 'Operating theatre', { c: 'b k' }) + S.t(B.x + 28, kat + 32, 'Emergency department', { c: 'b k' }) + S.t(X(0.6), kat + 32, 'Intensive care', { c: 'b k' });
-      s += D ? S.t(tx, by + 16, 'O₂', { a: 'middle', c: 'k' }) + S.t(gx, by + 16, 'Generator', { a: 'middle', c: 'k' }) + S.t(px, by + 16, 'Hat', { a: 'middle', c: 'k' }) + S.t(40, by + 50, 'Water', { c: 'k', a: 'middle' })
-        : S.t(tx, by + 17, 'O₂', { a: 'middle', c: 'k' }) + S.t(gx, by + 17, 'Generator', { a: 'middle', c: 'k' }) + S.t(px, by + 17, 'Hat', { a: 'middle', c: 'k' }) + S.t(30, by + 36, 'Water', { c: 'k', a: 'middle' });
+      s += D ? S.t(tx, by + 16, 'O₂', { a: 'middle', c: 'k' }) + S.t(gx, by + 16, 'Generator', { a: 'middle', c: 'k' }) + S.t(px, by + 16, 'Mains', { a: 'middle', c: 'k' }) + S.t(40, by + 50, 'Water', { c: 'k', a: 'middle' })
+        : S.t(tx, by + 17, 'O₂', { a: 'middle', c: 'k' }) + S.t(gx, by + 17, 'Generator', { a: 'middle', c: 'k' }) + S.t(px, by + 17, 'Mains', { a: 'middle', c: 'k' }) + S.t(30, by + 36, 'Water', { c: 'k', a: 'middle' });
       return s + isaret(D ? 236 : 14, 16, 0.7) + S.t(D ? 250 : 28, 21, 'anaesthetist', { c: 'k' });
     },
     metin: (p) => ({

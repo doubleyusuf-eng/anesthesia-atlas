@@ -37,7 +37,7 @@
     };
     const baseKey = () => (tip === 'tek' ? 'tek0' : dal === '1' ? 'cok1' : 'cokH');
     const capSet = (k) => { if (k !== capKey) { capKey = k; setCap(el, CAP[k]); } };
-    el.innerHTML = `<div class="f56-ctl">${segHtml('Type', 'tip', [['tek', 'Single-unit'], ['cok', 'Multi-unit']], tip)}<span class="f56-dalw" hidden>${segHtml('Stimulated branch', 'dal', [['1', '1 dal'], ['h', 'All branches']], dal)}</span><button type="button" class="btn f56-go">Stimulate</button></div><div class="f56-box"></div><p class="f56-yer"></p>`;
+    el.innerHTML = `<div class="f56-ctl">${segHtml('Type', 'tip', [['tek', 'Single-unit'], ['cok', 'Multi-unit']], tip)}<span class="f56-dalw" hidden>${segHtml('Stimulated branch', 'dal', [['1', '1 branch'], ['h', 'All branches']], dal)}</span><button type="button" class="btn f56-go">Stimulate</button></div><div class="f56-box"></div><p class="f56-yer"></p>`;
     const box = el.querySelector('.f56-box'), go = el.querySelector('.f56-go'), yer = el.querySelector('.f56-yer'), dalw = el.querySelector('.f56-dalw');
     const reset = () => { t = -1; final = false; sch = null; sel = []; capKey = ''; };
     const build = (narrow) => {

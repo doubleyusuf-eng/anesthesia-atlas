@@ -127,8 +127,8 @@
         tx(gK, kx + kw / 4, ky + kh / 2 + 5, 'Right heart', 'f33-t', 'middle');
         tx(gK, kx + kw * 0.75, ky + kh / 2 + 5, 'Left heart', 'f33-t', 'middle');
       } else {
-        tx(gK, kx + kw / 4, ky + kh / 2 + 4, 'Right', 'f33-t', 'middle'); tx(gK, kx + kw / 4, ky + kh / 2 + 17, 'kalp', 'f33-ts', 'middle');
-        tx(gK, kx + kw * 0.75, ky + kh / 2 + 4, 'Left', 'f33-t', 'middle'); tx(gK, kx + kw * 0.75, ky + kh / 2 + 17, 'kalp', 'f33-ts', 'middle');
+        tx(gK, kx + kw / 4, ky + kh / 2 + 4, 'Right', 'f33-t', 'middle'); tx(gK, kx + kw / 4, ky + kh / 2 + 17, 'heart', 'f33-ts', 'middle');
+        tx(gK, kx + kw * 0.75, ky + kh / 2 + 4, 'Left', 'f33-t', 'middle'); tx(gK, kx + kw * 0.75, ky + kh / 2 + 17, 'heart', 'f33-ts', 'middle');
       }
       const at = tx(svg, L.atr[0], L.atr[1], 'atrium', 'f33-atr-t', L.atr[2]); at.setAttribute('data-atrt', '1');
       // organlar

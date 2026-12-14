@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const VIZ = window.VIZ;
-  const sec = (ad, liste) => ({id:'kip', ad, liste:liste.map(d => ({d, ad:d}))});
+  const sec = (ad, liste) => ({id:'kip', ad, liste:liste.map(d => ({d, ad:({Hava:'Air',Su:'Water'})[d]||d}))});
   const sayi = (n,hane=2) => n.toLocaleString('en-GB',{maximumFractionDigits:hane});
   const hiz = {'Average tissue':1540, Hava:330, Su:1480, 'Blood':1570, 'Bone':4000};
   const derinlik = (sure, ortam) => hiz[ortam]*sure/2000; // µs ve m/s → mm; gidiş-dönüş.
@@ -14,7 +14,7 @@
     egriler:[{f:(t,p)=>derinlik(t,p.kip),renk:'accent'}],
     noktalar:p=>[{x:p.sure,y:derinlik(p.sure,p.kip)}],
     dikey:p=>[{x:p.sure}],
-    okuma:p=>`<b>${p.kip}</b>: with a speed of sound of ${sayi(hiz[p.kip])} m/s, your chosen ${sayi(p.sure)} µs corresponds to a depth of ${sayi(derinlik(p.sure,p.kip),3)} mm. [[K6 s. 378]] [[K6 s. 387]]`
+    okuma:p=>`<b>${({Hava:'Air',Su:'Water'})[p.kip]||p.kip}</b>: with a speed of sound of ${sayi(hiz[p.kip])} m/s, your chosen ${sayi(p.sure)} µs corresponds to a depth of ${sayi(derinlik(p.sure,p.kip),3)} mm. [[K6 s. 378]] [[K6 s. 387]]`
   });
 
   VIZ.fk23_prob = el => SEKIL.cizim(el,{
@@ -169,7 +169,7 @@
         if(p.kip==='Blood') mark=path(S,'M-9 2Q-6 -6 5 -5Q14 -3 6 3Q-4 8 -9 2Z','clin','clin',1);
         drawing+=group(`translate(${a} ${b})`,faded(mark,.48));
       }
-      drawing+=label(S,(left+x)/2,35,'Muscle')+label(S,(right+x)/2,35,p.kip)+path(S,`M${x} 48v123`,'none','ink',2);
+      drawing+=label(S,(left+x)/2,35,'Muscle')+label(S,(right+x)/2,35,({Hava:'Air',Su:'Water'})[p.kip]||p.kip)+path(S,`M${x} 48v123`,'none','ink',2);
       const phase=(t/4+.66)%1, u=phase<.5?phase*2:phase*2-1;
       const incident=x-(1-u)*(x-left-18);
       function fronts(cx,energy,color,dir){

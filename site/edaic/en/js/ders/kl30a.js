@@ -301,7 +301,7 @@
         const eeg = (z) => { const u = k.uy ? yum((z - son + 0.8) / 0.8) * (1 - yum((z - son - 5) / 1.5)) : 0; const yv = 0.42 * Math.sin(z * 5.1) + 0.3 * Math.sin(z * 8.3 + 1) + 0.2 * Math.sin(z * 2.2); const hz = 0.5 * Math.sin(z * 41) + 0.45 * Math.sin(z * 57 + 2) + 0.4 * Math.sin(z * 33 + 1); return lerp(yv * 0.75, hz, u); };
         const iz = (fn, y, h, renk, st = 0.2) => { const q = []; for (let z = 0; z <= 60; z += st) q.push([X(z), y - h * fn(z)]); return P(q, { renk, w: 2 }); };
         s += iz(akim, Y[0], 24, p.o === 'r' ? 'basic' : 'crit') + iz(caba, Y[1], 25, 'basic') + iz((z) => (spo(z) - 92) / 6, Y[2], 28, 'clin') + iz(eeg, Y[3], 17, k.uy ? 'warn' : 'muted', 0.04);
-        ['Airflow', 'Thoraco-abdominal effort', 'SpO₂ (%)', 'EEG: cortical arousal'].forEach((a, i) => { s += d ? E(S, x0, Y[i] - 33, a, { c: 'k b' }) : S.t(6, Y[i] - (i % 2 ? 6 : 0), i === 1 ? ['Thoraco-abdominal', 'effort'] : i === 3 ? ['EEG: cortical', 'uyanma'] : a, { c: 'k b' }); });
+        ['Airflow', 'Thoraco-abdominal effort', 'SpO₂ (%)', 'EEG: cortical arousal'].forEach((a, i) => { s += d ? E(S, x0, Y[i] - 33, a, { c: 'k b' }) : S.t(6, Y[i] - (i % 2 ? 6 : 0), i === 1 ? ['Thoraco-abdominal', 'effort'] : i === 3 ? ['EEG: cortical', 'arousal'] : a, { c: 'k b' }); });
         s += E(S, X(0) + 4, Y[2] - 8 + (d ? 28 : 26), '96', { c: 'k', renk: 'clin' });
         if (dus) s += E(S, clamp(X(dip), 40, S.w - 26), Y[2] - (28 * (spo(dip) - 92)) / 6 + 18, String(96 - dus), { a: 'middle', c: 'k b', renk: 'clin' });
         if (k.uy) s += E(S, X(son) + 4, Y[3] + 33, 'Arousal', { c: 'k b', renk: 'warn' });

@@ -513,7 +513,7 @@
       h += `<line class="f18-eksen" x1="${L.ax}" x2="${L.ax}" y1="${L.y0}" y2="${L.yT}"/><line class="f18-eksen" x1="${L.ax}" x2="${L.kx}" y1="${L.y0}" y2="${L.y0}"/>`;
       h += `<rect class="f18-pill" data-k="ghR" rx="4" height="17"/>`;
       ['v0', 'v1', 'v2', 'ghT'].forEach((k) => { h += `<text data-k="${k}" text-anchor="middle"></text>`; });
-      [['PIO₂', 'inspire'], ['PAO₂', 'calculated'], ['PaO₂', 'measured']].forEach(([a, b], i) => { h += T(L.bx[i] + w / 2, L.alt[0], 'f18-lb', a, 'middle') + T(L.bx[i] + w / 2, L.alt[1], 'f18-tk', b, 'middle'); });
+      [['PIO₂', 'inspired'], ['PAO₂', 'calculated'], ['PaO₂', 'measured']].forEach(([a, b], i) => { h += T(L.bx[i] + w / 2, L.alt[0], 'f18-lb', a, 'middle') + T(L.bx[i] + w / 2, L.alt[1], 'f18-tk', b, 'middle'); });
       h += `<g class="f18-aa-g" data-k="aaG"><line class="f18-aa-l" data-k="aaL"/><path class="f18-aa-b" data-k="aaB"/>${T(L.lx, 0, 'f18-aa-t1', 'A–a', 'start', ' data-k="aaT1"')}${T(L.lx, 0, 'f18-aa-t2', '', 'start', ' data-k="aaT2"')}</g>`;
       sahne.innerHTML = svgAc(L, 'Bar chart: inspired PIO₂, calculated PAO₂ and measured PaO₂; the difference between PAO₂ and PaO₂ is the A–a gradient', h);
       sahne.querySelectorAll('[data-k]').forEach((n) => { E[n.dataset.k] = n; });

@@ -267,7 +267,7 @@
       const i = a.ani ? 1 : 0, b = a.ani || a, nb = nefesler[i];
       s += S.t(X(nb + 1), Y(b.tepe) - 8, `peak ${b.tepe}`, {a:'middle', c:'k b'});
       s += S.t(X(nb + 1.45) + 4, Y(b.plato) - 7, `plateau ${b.plato}`, {c:'k b', renk:'basic'});
-      if (a.oto) s += S.cizgi([ [X(6.6), Y(a.oto)],[X(7.3), Y(a.oto)] ], {renk:'warn', w:3}) + S.t(X(7.3), Y(a.oto) - 8, `oto-PEEP ≈${a.oto}`, {a:'end', c:'k b', renk:'warn'});
+      if (a.oto) s += S.cizgi([ [X(6.6), Y(a.oto)],[X(7.3), Y(a.oto)] ], {renk:'warn', w:3}) + S.t(X(7.3), Y(a.oto) - 8, `auto-PEEP ≈${a.oto}`, {a:'end', c:'k b', renk:'warn'});
       if (p.d === 'm') s += S.ok([ [X(nb + 1.2), Y(b.plato)],[X(nb + 1.2), Y(b.tepe)] ], {renk:'warn', w:1.8, cift:true});
       if (p.d !== 'n') s += S.t(x1, y1 + 18, 'intermittent: normal trace', {a:'end', c:'k m'});
       /* sağ / alt panel: arter basıncı + ekshale Vt */

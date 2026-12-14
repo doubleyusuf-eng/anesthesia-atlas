@@ -164,7 +164,7 @@
       const bR = bant.map(([y0, y1]) => mk('rect', { x: 0, y: y0, width: 360, height: y1 - y0, class: 'f15-kan-bant' }, gBant));
       bant.slice(1).forEach(([, y1]) => mk('line', { x1: 0, x2: 360, y1, y2: y1, class: 'f15-kan-bcz' }, gBant));
       lob.forEach((L) => mk('path', { d: polyD(L), class: 'f15-kan-ana' }, svgL));
-      if (kalp) { mk('circle', { cx: kalp[0], cy: kalp[1], r: kalp[2], class: 'f15-kan-kalp' }, svgL); txt(svgL, kalp[0], kalp[1] + 4, 'kalp', 'f15-tk', { 'text-anchor': 'middle' }); }
+      if (kalp) { mk('circle', { cx: kalp[0], cy: kalp[1], r: kalp[2], class: 'f15-kan-kalp' }, svgL); txt(svgL, kalp[0], kalp[1] + 4, 'heart', 'f15-tk', { 'text-anchor': 'middle' }); }
       // yerçekimi
       mk('line', { x1: 24, y1: 70, x2: 24, y2: 262, class: 'f15-kan-g' }, svgL);
       mk('path', { d: okBasi(24, 274, 'a', 6, 12), class: 'f15-kan-gb' }, svgL);
@@ -1217,7 +1217,7 @@
       ua: [['upper airway narrows'], [230, 33], 'start'],
       yab: [['Foreign body', 'in the bronchus'], [110, 170], 'end'],
       pno: [['fluid-filled', 'alveoli'], [318, 252], 'start'],
-      ptx: [['in the pleural space', 'hava'], [398, 40], 'end', [352, 64, 318, 146]],
+      ptx: [['air in the', 'pleural space'], [398, 40], 'end', [352, 64, 318, 146]],
       atl: [['collapsed', 'alveoli'], [24, 284], 'start', [86, 278, 128, 238]],
       ards: [['ARDS'], [332, 98], 'start'],
       amf: [['emphysema'], [272, 70], 'start'],

@@ -252,7 +252,7 @@
         <path class="f17-oer-yayn" d="${yay(cx, cy, r, 0.2, 0.3)}"/>
         <line class="f17-oer-cent" x1="${a1.toFixed(1)}" y1="${b1.toFixed(1)}" x2="${a2.toFixed(1)}" y2="${b2.toFixed(1)}"/>
         <text class="f17-sm f17-c-yes" x="${nx.toFixed(1)}" y="${(ny + 2).toFixed(1)}" text-anchor="middle">normal</text>
-        <text class="f17-sm" x="${kx.toFixed(1)}" y="${(ky + 2).toFixed(1)}" text-anchor="start">kalp</text>
+        <text class="f17-sm" x="${kx.toFixed(1)}" y="${(ky + 2).toFixed(1)}" text-anchor="start">heart</text>
         ${dar ? '' : `<text class="f17-tk" x="${cx - r}" y="${cy + 17}" text-anchor="middle">0</text><text class="f17-tk" x="${cx + r}" y="${cy + 17}" text-anchor="middle">1</text>`}
         <line data-t="ibre" class="f17-oer-ibre" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - r + 8}"/>
         <circle class="f17-oer-gobek" cx="${cx}" cy="${cy}" r="5"/>`;

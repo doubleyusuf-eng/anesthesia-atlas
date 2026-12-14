@@ -609,7 +609,7 @@
     const [gx, gy0, gw] = [P.gau[0], P.gau[1], P.gau[2]], gy = P.gy;
     txt(svg, gx, gy, 'Muscle tone', 'f55-t'); mk('rect', { x: gx, y: gy0 + (dar ? 0 : 4), width: gw, height: 12, rx: 6, class: 'f55-trk f55-trk3' }, svg);
     const ty = gy0 + (dar ? 6 : 10), mark = mk('circle', { cy: ty, r: 9, class: 'f55-mark' }, svg);
-    txt(svg, gx, ty + 26, 'flask', 'f55-tm'); txt(svg, gx + gw / 2, ty + 26, 'normal', 'f55-tm', 'middle'); txt(svg, gx + gw, ty + 26, 'spastic', 'f55-tm', 'end');
+    txt(svg, gx, ty + 26, 'flaccid', 'f55-tm'); txt(svg, gx + gw / 2, ty + 26, 'normal', 'f55-tm', 'middle'); txt(svg, gx + gw, ty + 26, 'spastic', 'f55-tm', 'end');
     // zaman çizelgesi
     mk('line', { x1: P.tl[0], x2: P.tl[1], y1: P.tl[2], y2: P.tl[2], class: 'f55-axis' }, svg);
     ['normal', 'damage', '≈ 2 weeks'].forEach((t, i) => { mk('line', { x1: P.tx[i], x2: P.tx[i], y1: P.tl[2] - 5, y2: P.tl[2] + 5, class: 'f55-axis' }, svg); txt(svg, P.tx[i], P.tl[2] + 22, t, 'f55-tm', 'middle'); });

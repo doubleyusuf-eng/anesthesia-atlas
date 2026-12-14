@@ -398,7 +398,7 @@
     secenek: { id: 'h', ad: 'Rate of accumulation', liste: (R().birikim || [['Sudden'], ['Very slow']]).map(([ad], i) => ({ d: i ? 'yavas' : 'ani', ad })) },
     param: [{ id: 'v', ad: 'Accumulated volume', min: 0, max: 1200, adim: 10, deger: 150, birim: 'mL' }],
     egriler: [
-      { f: (x) => pAni(x), renk: 'crit', ad: 'ani', adYer: 0.95, w: 3.2 },
+      { f: (x) => pAni(x), renk: 'crit', ad: 'sudden', adYer: 0.95, w: 3.2 },
       { f: (x) => pYavas(x), renk: 'basic', ad: 'very slow', adYer: 0.8, w: 3.2 },
     ],
     bolgeler: () => [{ x1: 100, x2: 200, ad: '100–200', renk: 'crit-soft' }],

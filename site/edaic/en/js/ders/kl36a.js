@@ -434,7 +434,7 @@
         + S.t(X(30) - 4, Y(1) - 9, S.dar ? '≈ 10 ng/mL' : 'minimum effective concentration ≈ 10 ng/mL', { a: 'end', c: 'b k' })
         + P(`M${f(X(p.e))} ${f(Y(1))}V${f(Y(0))}`, { renk: 'basic', w: 1.6, kesik: '4 4' })
         + S.t(X(18), Y(3.45), S.dar ? ['Time to fall', 'below the threshold'] : 'Time to fall below the threshold', { a: 'middle', c: 'k' })
-        + S.t(X(4.4), Y(3.3 - egim(p) * 3) - 8, 'BOS', { c: 'b', renk: 'basic' })
+        + S.t(X(4.4), Y(3.3 - egim(p) * 3) - 8, 'CSF', { c: 'b', renk: 'basic' })
         + S.t(X(dorukSaat) + 12, Y(0.72) - 2, 'Plasma, peak at 10 min', { c: 'b k', renk: 'crit' });
     },
     okuma: (p) => `<b>In the model the CSF level falls to the threshold at ${p.e} hours.</b> The plasma peak comes at 10 minutes but is far too low for analgesia; it takes 12–24 hours for the CSF level to fall below the effective threshold. With morphine overdose the respiratory depression is delayed and progressive: watch for generalised itching, sedation and bradypnoea. ${K(814)}`

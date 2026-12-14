@@ -364,7 +364,7 @@
           svg.querySelectorAll('.f28-w-bant,.f28-w-bl').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
           el.querySelectorAll('.f28-nok button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
           q('.f28-w-ead').textContent = dar ? `${i + 1} · ${EV[i].ad}` : EV[i].ad;
-          q('.f28-w-efaz').textContent = `${i + 1}. evre · ${EV[i].sis ? 'systole' : 'diastole'}`;
+          q('.f28-w-efaz').textContent = `Stage ${i + 1} · ${EV[i].sis ? 'systole' : 'diastole'}`;
           q('.f28-w-efaz').classList.toggle('s', EV[i].sis);
         }
       };

@@ -354,7 +354,7 @@
         if (!kp) b += S.akis([[g[0] - 30, 150], [g[0] - 6, 128], [g[0], g[1]], [g[0] - 8, 74]], t + i, { renk: 'basic', n: p.s === 't' ? 1 : 4, r: 3.6, hiz: p.s === 't' ? 0.08 : 0.3 });
         else { dizi(8).forEach((k) => { b += eri(g[0] - 17 + (k % 4) * 11, 98 + Math.floor(k / 4) * 9 - (k % 4 === 1 || k % 4 === 2 ? 7 : 0), 5.5, k * 40); }); b += S.akis([[g[0] - 34, 154], [g[0] - 14, 134], [g[0] + 12, 126], [g[0] + 34, 150], [g[0] - 34, 154]], t + i, { renk: 'basic', n: 5, r: 3.6, hiz: 0.08 }); }
       });
-      b += Y(S.t(24, 56, 'Skull', { c: 'k' })) + S.t(340, 124, 'Venous sinus ↑', { a: 'end', c: 'b k', renk: 'clin' }) + S.t(20, 146, 'BOS', { c: 'b k', renk: 'basic' }) + S.t(336, 216, 'Brain', { a: 'end', c: 'b k' });
+      b += Y(S.t(24, 56, 'Skull', { c: 'k' })) + S.t(340, 124, 'Venous sinus ↑', { a: 'end', c: 'b k', renk: 'clin' }) + S.t(20, 146, 'CSF', { c: 'b k', renk: 'basic' }) + S.t(336, 216, 'Brain', { a: 'end', c: 'b k' });
       b += S.t(180, 250, { n: 'CSF enters the sinus', t: 'Less CSF reaches the granulation', e: 'Blood products block absorption' }[p.s], { a: 'middle', c: 'b k', renk: p.s === 'e' ? 'crit' : 'ink' });
       return iki(S, 374, a, S.dar ? b : G(0, 44, b));
     },
@@ -748,7 +748,7 @@
         const x0 = 192, yu = lerp(44, 196, ig); a += `<g>${yol(`M${x0 + 1} ${f(yu)}L${x0 - 2} ${f(yu - 5)}V${f(yu - 128)}H${x0 + 2}V${f(yu - 4)}Z`, 'device')}${kutuR(x0 - 8, yu - 144, 16, 17, 'device', 'fill:var(--accent)', 3)}</g>`;
         if (ak) a += S.akis([[x0, 196], [x0, 70]], t, { renk: 'basic', n: 5, r: 3, hiz: 0.5 });
         a = `<svg x="0" y="0" width="360" height="316" viewBox="0 -14 360 330">${a}</svg>`;
-        a += S.t(8, 250, '') + S.t(6, 158, 'Conus', { c: 'b k' }) + S.t(354, 160, 'Cauda equina', { a: 'end', c: 'b k' }) + S.t(268, 220, 'BOS', { c: 'b k', renk: 'basic' }) + S.t(354, 20, bt ? 'Needle waiting' : ak ? 'Reached the CSF' : 'Needle advancing', { a: 'end', c: 'b k', renk: bt ? 'crit' : 'ok' });
+        a += S.t(8, 250, '') + S.t(6, 158, 'Conus', { c: 'b k' }) + S.t(354, 160, 'Cauda equina', { a: 'end', c: 'b k' }) + S.t(268, 220, 'CSF', { c: 'b k', renk: 'basic' }) + S.t(354, 20, bt ? 'Needle waiting' : ak ? 'Reached the CSF' : 'Needle advancing', { a: 'end', c: 'b k', renk: bt ? 'crit' : 'ok' });
         // sağ: BOS tüpleri + manometre ya da BT
         let b = S.t(180, 20, bt ? 'CT first' : 'Lumbar puncture', { a: 'middle', c: 'b', renk: bt ? 'crit' : 'ok' });
         if (bt) { b += G(104, 150, `${kutuR(-86, -92, 172, 176, 'device', '', 40)}${cember(0, -14, 56, 'cam')}${cember(0, -14, 66, 'ince', 'stroke:var(--line);stroke-width:8')}${G(66 * Math.cos(t * 2), -14 + 66 * Math.sin(t * 2), kutuR(-9, -9, 18, 18, 'duz', 'fill:var(--accent);opacity:1', 4))}${yol('M-34 20H34L42 34H-42Z', 'device', 'fill:var(--c-basic-soft)')}${kutuR(-18, 34, 36, 62, 'device', '', 3)}${kutuR(-30, -82, 60, 9, 'ekran', 'stroke-width:1', 3)}`) + kutuR(212, 50, 136, 168, 'ekran', '', 8) + `<g opacity=".92">${G(280, 134, aksiyel(), 0.43)}</g>`;

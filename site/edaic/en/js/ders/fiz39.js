@@ -434,7 +434,7 @@
         <g class="f39-sar"></g>
         <circle class="f39-met" r="11"/>
         <g class="f39-cr"><line class="f39-akok f39-cr-l" x1="${c1[0]}" y1="${c1[1]}" x2="${c2[0]}" y2="${c2[1]}" marker-end="url(#f39-m-yk)"/><path class="f39-cr-x" d="M${c1[0] - 7} ${(c1[1] + c2[1]) / 2 - 7} l14 14 m0 -14 l-14 14"/></g>
-        ${tx('node', 'Lymph node', 'f39-t')}${tx('duct', 'Thoracic duct', 'f39-t')}${tx('vein1', g.tx.vein2 ? 'Left brachiocephalic' : 'Left brachiocephalic vein', 'f39-ts f39-ink')}${tx('vein2', 'ven', 'f39-ts f39-ink')}
+        ${tx('node', 'Lymph node', 'f39-t')}${tx('duct', 'Thoracic duct', 'f39-t')}${tx('vein1', g.tx.vein2 ? 'Left brachiocephalic' : 'Left brachiocephalic vein', 'f39-ts f39-ink')}${tx('vein2', 'vein', 'f39-ts f39-ink')}
         ${tx('sis1', g.tx.sis2 ? 'Systemic' : '← Systemic circulation', 'f39-ts f39-ven-t')}${tx('sis2', 'circulation', 'f39-ts f39-ven-t')}
         <g class="f39-pg"></g>
         <g class="f39-et-im">${tx('im', 'immune response', 'f39-t f39-clin-t')}</g><g class="f39-et-me">${tx('me', 'metastasis', 'f39-t f39-warn-t')}</g>

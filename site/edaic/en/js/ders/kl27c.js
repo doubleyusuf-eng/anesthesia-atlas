@@ -188,7 +188,7 @@
     s += P(S, 'M246 140H150', 'none', 'ink', 1.4, 0.6, true);
     if (p.y === 'dp') s += S.akis([[151, 140], [160, 150], [163, 200], [163, 260]], t, { renk: 'basic', n: 5, hiz: 0.45, r: 3.6 }) + S.t(196, 290, 'CSF leak', { a: 'middle', c: 'b k', renk: 'basic' });
     if (p.y === 'kan') s += P(S, hucre(163, 140, 11, 34, 0.08, 1), 'crit-soft', 'crit', 1.6) + S.t(160, 196, ['Blood', 'patch'], { c: 'b k', renk: 'crit', lh: 15 });
-    s += S.t(129, 66, 'BOS', { a: 'middle', c: 'b' }) + S.t(52, 80, 'L3', { a: 'middle', c: 'k m' }) + S.t(52, 208, 'L4', { a: 'middle', c: 'k m' });
+    s += S.t(129, 66, 'CSF', { a: 'middle', c: 'b' }) + S.t(52, 80, 'L3', { a: 'middle', c: 'k m' }) + S.t(52, 208, 'L4', { a: 'middle', c: 'k m' });
     s += bag(S, 151, 140, 180, 140) + S.t(182, 136, ['Dural', 'hole'], { c: 'k b', lh: 15 });
     return s;
   }

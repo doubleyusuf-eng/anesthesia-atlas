@@ -370,7 +370,7 @@
       } else if (yol === 'atla') {
         const ig = dar ? [70, 236] : [400, 70], im = dar ? [262, 330] : [560, 196];
         ek = `<g class="f47-igne"><path d="M${ig[0]} ${ig[1] - 62}L${ig[0]} ${ig[1]}"/><path class="f47-igne-u" d="M${ig[0] - 5} ${ig[1] - 74}h10v14h-10z"/></g>
-          <ellipse class="f47-bos" cx="${ig[0]}" cy="${ig[1] + 26}" rx="44" ry="18"/>${tx(ig[0], ig[1] + 31, 'BOS', 'f47-ts f47-c-acc', 'middle')}
+          <ellipse class="f47-bos" cx="${ig[0]}" cy="${ig[1] + 26}" rx="44" ry="18"/>${tx(ig[0], ig[1] + 31, 'CSF', 'f47-ts f47-c-acc', 'middle')}
           ${tx(ig[0] + 14, ig[1] - 44, 'intrathecal', 'f47-t f47-c-clin')}${tx(ig[0] + 14, ig[1] - 28, 'methotrexate', 'f47-t f47-c-clin')}
           <circle class="f47-implant" cx="${im[0]}" cy="${im[1]}" r="15"/>${tx(im[0], im[1] - 44, 'intracerebral implant:', 'f47-t f47-c-clin', 'middle')}${tx(im[0], im[1] - 28, 'polymer-bound chemotherapy', 'f47-ts', 'middle')}`;
         L.kaynak = [[ig[0], ig[1] + 4, 'bos'], [im[0], im[1], 'imp']];

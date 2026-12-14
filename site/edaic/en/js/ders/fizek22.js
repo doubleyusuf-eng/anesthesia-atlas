@@ -264,7 +264,7 @@
     const cap = capOf(el), uid = ++SAYAC;
     const poA = (t) => (t <= 2 ? 13.3 - 4.15 * t : 5.0 - 1.2 * (t - 2));
     const SEN = {
-      A: { ad: 'Air · normal volume', k: 'Hava', c0: 5.3, po: poA },
+      A: { ad: 'Air · normal volume', k: 'Air', c0: 5.3, po: poA },
       B: { ad: 'Preoxygenation', k: 'Preoxy.', c0: 5.3, po: (t) => 89.4 - 0.8 * t },
       C: { ad: 'Small lung volume', k: 'Small volume', c0: 5.3, po: (t) => Math.max(4.0, 13.3 - 6.2 * t) },
       D: { ad: 'After hyperventilation', k: 'After hyperv.', c0: 4.0, po: poA },

@@ -274,7 +274,7 @@
         s += akan(S, jet, t, { n: 3 + qe * 2.4, hiz: 0.2, c: KIRMIZI, r: 5, yay: 3 });
         if (g > 0.001) s += P(D(geri), { s: KIRMIZI, w: 2 + g * 5, o: 0.35 }) + akan(S, geri, t, { n: 1 + g * 4, hiz: 0.5, c: KIRMIZI, r: 4.4 }) + okBas(geri[geri.length - 4], geri[geri.length - 1], KIRMIZI, 3, 11);
         s += akan(S, av ? [[106, 280], [106, 4]] : [[106, 254], [104, 408]], t, { n: 8, hiz: 0.1 * p.e, c: (k) => (k % 8 < Math.round(g / p.e * 8) ? KIRMIZI : MAVI), r: 3.6 }) + akan(S, av ? [[119, 4], [121, 190]] : [[122, 4], [122, 148]], t, { n: 6, hiz: 0.13 * p.e, c: KIRMIZI, r: 3.6 });
-        s += S.t(80, 24, 'VKS', { a: 'end', c: 'b k' }) + S.t(80, 398, 'IVC', { a: 'end', c: 'b k' }) + S.t(4, 184, ['Right', 'atrium'], { c: 'b k' }) + S.t(216, 378, 'Right ventricle', { a: 'middle', c: 'b k' }) + S.t(194, 120, ['Pulmonary', 'artery'], { a: 'middle', c: 'b k' }) + S.t(254, 172, 'Tricuspid', { c: 'k' }) + S.t(296, 14, 'Lung', { a: 'middle', c: 'b k' });
+        s += S.t(80, 24, 'SVC', { a: 'end', c: 'b k' }) + S.t(80, 398, 'IVC', { a: 'end', c: 'b k' }) + S.t(4, 184, ['Right', 'atrium'], { c: 'b k' }) + S.t(216, 378, 'Right ventricle', { a: 'middle', c: 'b k' }) + S.t(194, 120, ['Pulmonary', 'artery'], { a: 'middle', c: 'b k' }) + S.t(254, 172, 'Tricuspid', { c: 'k' }) + S.t(296, 14, 'Lung', { a: 'middle', c: 'b k' });
         s += av ? S.t(142, 24, 'Avalon cannula', { c: 'k' }) : S.t(142, 24, 'Return (right IJV)', { c: 'k' }) + S.t(144, 400, 'Drainage (femoral)', { c: 'k' });
         s += P('M256 176L200 206', { s: SOLUK, w: 1 });
         /* pulmoner artere giden kanın büyütülmüş kesiti */

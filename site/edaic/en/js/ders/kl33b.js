@@ -651,7 +651,7 @@
         for (let i = 0; i < 16; i++) { const x = xm - g * 0.9 + (i / 15) * 1.8 * g, h = yk(x), x2 = x + (i % 2 ? 34 : -34), h2 = yk(x2); if (h > 8) a += P(`M${n1(x)} ${n1(y0 + H - 2)}Q${n1((x + x2) / 2 + 9)} ${n1(y0 + H - h * 0.5)} ${n1(x2)} ${n1(y0 + H - h2 * 0.92)}`, 'none', mx('warn', 45, 'white'), 1.6); }
       }
       s += kirp('lit', 6, y0 + 1, W - 12, H - 2, a);
-      s += S.t(W - 10, 22, p.i === 'f' ? (kes ? 'drug stopped' : occ <= 0.02 ? 'dissolved, flow restored' : 'eriyor') : p.i === 'h' ? 'not growing, not dissolving' : occ > 0.97 ? 'occluded' : 'growing', { a: 'end', c: 'b k', renk: p.i === 't' ? 'crit' : p.i === 'f' ? 'ok' : 'ink' });
+      s += S.t(W - 10, 22, p.i === 'f' ? (kes ? 'drug stopped' : occ <= 0.02 ? 'dissolved, flow restored' : 'dissolving') : p.i === 'h' ? 'not growing, not dissolving' : occ > 0.97 ? 'occluded' : 'growing', { a: 'end', c: 'b k', renk: p.i === 't' ? 'crit' : p.i === 'f' ? 'ok' : 'ink' });
       /* cerrahi alan: kesik küçük damar, ucunda tıkaç */
       const by = 206, bh = 176;
       s += R(6, by, W - 12, bh, 12, mx('warn', 16), c('line'), 1.4) + S.t(16, by + 22, 'surgical site', { c: 'b k' });

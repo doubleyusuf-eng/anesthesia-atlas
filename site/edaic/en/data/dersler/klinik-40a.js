@@ -378,7 +378,7 @@ VERI.sorular = VERI.sorular || {};
   </ul>
   <div data-viz="tamam" data-modul="klinik" data-bolum="40a"></div>
   <nav class="ders-gec" aria-label="Between lessons">
-    <a href="#/dersler/klinik/39c">← Acute liver failure, living-donor/paediatric liver transplantation, intestinal/multivisceral transplantation and post-transplant complications (TSLB)</a>
+    <a href="#/dersler/klinik/39c">← Acute liver failure, living-donor/paediatric liver transplantation, intestinal/multivisceral transplantation and post-transplant complications (PTLD)</a>
     <a href="#/dersler/klinik/40b">Next: Sacrococcygeal teratoma, CPAM, direct fetal anaesthesia, open fetal surgery and the EXIT procedure →</a>
   </nav>
 </section>`

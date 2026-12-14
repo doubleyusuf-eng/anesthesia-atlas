@@ -801,7 +801,7 @@
       p45: { yas: 45, poz: 'sirt', karin: false, anes: false, ad: '45 years · supine', c: ' According to the book CC reaches FRC at age 45 in the supine position. [[K1 s. 55]]' },
       p60: { yas: 60, poz: 'ayak', karin: false, anes: false, ad: '60 years · standing', c: ' According to the book CC reaches FRC at age 60 when standing. [[K1 s. 55]]' },
       rsi: { yas: 65, poz: 'sirt', karin: true, anes: false, ad: 'RSI case: 65 years, supine, acute abdomen', kisa: 'RSI case', c: ' A 65-year-old supine patient with an acute abdomen: FRC is markedly reduced and CC is increased; even without comorbidity the small airways close during tidal breathing. [[K1 s. 55]]' },
-      rsi45: { yas: 65, poz: 'otur', karin: true, anes: false, ad: 'Same case, 45° sitting', kisa: '45° oturt', c: ' The 45° sitting position increases FRC (in the model fewer airways remain closed); the patient can remain in this position for both pre-oxygenation before RSI and induction itself. [[K1 s. 55]]' },
+      rsi45: { yas: 65, poz: 'otur', karin: true, anes: false, ad: 'Same case, 45° sitting', kisa: 'Sit up 45°', c: ' The 45° sitting position increases FRC (in the model fewer airways remain closed); the patient can remain in this position for both pre-oxygenation before RSI and induction itself. [[K1 s. 55]]' },
     };
     const POZAD = { ayak: 'standing', otur: '45° sitting', sirt: 'supine' };
     let yas = 25, poz = 'ayak', karin = false, anes = false, hz = null, t = 0, dar = false, Lg, Ll, E = {};

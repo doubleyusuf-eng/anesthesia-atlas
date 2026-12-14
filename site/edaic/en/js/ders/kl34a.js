@@ -419,7 +419,7 @@
         [['f5', 'Factor V', q.u === 'pf' ? 0.93 : 1, 'mild ↓'], ['f8', 'Factor VIII', q.u === 'pf' ? 0.75 : 1, '≈25% ↓']].forEach(([id, ad, u, az], i) => {
           const x = x0 + i * ar, w = S.dar ? 28 : 40, d = p`M${x} ${ty}V${ty + th - w / 2}A${w / 2} ${w / 2} 0 0 0 ${x + w} ${ty + th - w / 2}V${ty}Z`, [c, def] = kirp(d), yy = ty + 14 + (th - 14) * (1 - u);
           s += def + Y(d, { f: T('cam') }) + R(x, yy, w, th, 0, { f: id === 'f8' ? T('sivk') : T('yesk'), c, o: 0.8 }) + Y(d, { s: T('camk'), w: 2.2 }) + R(x - 4, ty - 8, w + 8, 9, 4, { f: T('met'), s: T('metk') }) + Y(p`M${x - 5} ${ty + 14}h${w + 10}`, { s: 'var(--ink)', w: 1.4, d: '4 3' });
-          s += S.t(x + w / 2, ty + th + 24, S.dar ? (i ? 'VIII' : 'V') : ad, { a: 'middle', c: 'b k' }) + S.t(x + w / 2 + (S.dar ? (i ? 6 : -6) : 0), ty + th + 44, q.u === 'pf' ? (S.dar ? (i ? '25% ↓' : 'mild↓') : az) : 'tam', { a: 'middle', c: 'k', renk: q.u === 'pf' ? 'crit' : 'ok' });
+          s += S.t(x + w / 2, ty + th + 24, S.dar ? (i ? 'VIII' : 'V') : ad, { a: 'middle', c: 'b k' }) + S.t(x + w / 2 + (S.dar ? (i ? 6 : -6) : 0), ty + th + 44, q.u === 'pf' ? (S.dar ? (i ? '25% ↓' : 'mild↓') : az) : 'full', { a: 'middle', c: 'k', renk: q.u === 'pf' ? 'crit' : 'ok' });
         });
         s += S.t(S.dar ? 312 : 484, 36, S.dar ? 'Factor' : 'Factor level (dashed line: FFP)', { a: 'middle', c: 'k m' });
       }

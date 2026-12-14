@@ -354,7 +354,7 @@
       s += S.t(X0, yk(rows[1]), 'Arterial pressure', { c: 'b k' }) + rz(S, X0 + (dar ? 166 : 150), yk(rows[1]) - 5, a.kb > 0 ? 'BP ↑' : 'BP ↓', a.kb > 0 ? 'warn' : 'crit');
       s += iz(S, tx0, tx1, rows[1] + 4, 44, (u) => (a.kb > 0 ? art(u) : 0.1 + 0.5 * art(u)), 3, t, per, { renk: a.kb > 0 ? 'crit' : 'crit', w: 2.2 });
       s += S.t(X0, yk(rows[2]) + 8, 'PCWP', { c: 'b k' });
-      if (a.pc) s += rz(S, X0 + (dar ? 92 : 84), yk(rows[2]) + 3, 'ani ↑', 'warn') + S.cizgi([ [tx0, rows[2] - 6], [tx1, rows[2] - 6]], { renk: 'muted', w: 1, kesik: true });
+      if (a.pc) s += rz(S, X0 + (dar ? 92 : 84), yk(rows[2]) + 3, 'sudden ↑', 'warn') + S.cizgi([ [tx0, rows[2] - 6], [tx1, rows[2] - 6]], { renk: 'muted', w: 1, kesik: true });
       s += iz(S, tx0, tx1, rows[2] - (a.pc ? 26 : 6), 9, (u) => 0.9 * g(u - 0.15, 0.06) + 1.1 * g(u - 0.72, 0.08), 3, t, per, { renk: 'basic', w: 2 });
       return s;
     },

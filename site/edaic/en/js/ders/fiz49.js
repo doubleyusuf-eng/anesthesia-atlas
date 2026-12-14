@@ -461,7 +461,7 @@
           <g class="f49-rf f49-rf-dmr" data-r="dmr"><path class="f49-dmr" data-p="d1" d="M238 26 L348 26"/><path class="f49-dmr" data-p="d2" d="M238 50 L348 50"/>${tx(350, 68, 'systemic arterioles', 'f49-ts', 'end')}</g>
           <g class="f49-rf" data-r="baro"><circle class="f49-baro" cx="40" cy="128" r="9"/>${ok(40, 117, 40, 68, '', 8)}${tx(20, 154, 'baroreceptor', 'f49-ts', 'start')}${tx(20, 167, '(carotid/aortic)', 'f49-ts', 'start')}</g>
           <g class="f49-rf" data-r="vag">${okYol('M104 64 Q150 128 268 128', 274, 128, 262, 128, '', 9)}${tx(176, 112, 'vagus', 'f49-ts', 'middle')}</g>
-          <g class="f49-rf" data-r="kalp"><path class="f49-kalp" data-p="kalp" d="M300 118 C300 106 316 104 316 116 C316 104 332 106 332 118 C332 132 316 140 316 146 C316 140 300 132 300 118 Z"/>${tx(316, 164, 'kalp', 'f49-ts', 'middle')}</g>
+          <g class="f49-rf" data-r="kalp"><path class="f49-kalp" data-p="kalp" d="M300 118 C300 106 316 104 316 116 C316 104 332 106 332 118 C332 132 316 140 316 146 C316 140 300 132 300 118 Z"/>${tx(316, 164, 'heart', 'f49-ts', 'middle')}</g>
         </svg>
       </div>
       <div class="f49-rozetler" data-o="roz"></div>`;

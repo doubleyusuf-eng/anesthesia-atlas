@@ -36,7 +36,7 @@
     const on = MODUL[modul].on, anah = on + id;
     if (yuklenen[anah]) return yuklenen[anah];
     /* çeviri sürümü (site/en/): ortak dosyalar bir üst klasörde; çevrilmemiş bölüm Türkçe dosyalarla açılır */
-    const kok = window.EDAIC_KOK || '', tr = window.CEVRILEN && !window.CEVRILEN.includes(anah) ? kok : '';
+    const kok = window.EDAIC_KOK || '', tr = window.CEVRILEN && !window.CEVRILEN.includes(anah) ? (window.EDAIC_YEDEK ? window.EDAIC_YEDEK.yol : kok) : '';
     const ekle = (tag, a) => new Promise((ok, no) => {
       const e = document.createElement(tag); if (tag === 'script') e.async = false; Object.assign(e, a);
       e.onload = ok; e.onerror = () => no(new Error(a.src || a.href)); document.head.appendChild(e);
@@ -69,7 +69,10 @@
     const bas = S.grup
       ? `<header class="wrap page-head"><p class="eyebrow">${S.eyebrow || ''}</p><h1>${S.baslik}</h1>${S.lede ? `<p class="lede">${REF(S.lede)}</p>` : ''}${sekmeler(S.grup, S.sekme || k)}</header>`
       : '';
-    view.innerHTML = `<div class="page">${bas}${REF(S.html)}</div>`;
+    /* çeviri sürümünde henüz çevrilmemiş ders yedek dilde açılır (EDAIC_YEDEK): kısa not */
+    const Y = window.EDAIC_YEDEK, cevrilmedi = Y && m && window.CEVRILEN && !window.CEVRILEN.includes(MODUL[m[1]].on + m[2])
+      ? `<p class="wrap cev-not" role="note">${Y.not}</p>` : '';
+    view.innerHTML = `<div class="page">${cevrilmedi}${bas}${REF(S.html)}</div>`;
     view.querySelectorAll('[data-viz]').forEach((el) => {
       const f = VIZ[el.dataset.viz];
       if (!f) { el.textContent = 'Bileşen bulunamadı: ' + el.dataset.viz; return; }

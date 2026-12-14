@@ -462,7 +462,7 @@
       if (sp) for (let i = 0; i < 7; i++) { const u = (((t || 0) / T) * 0.5 + i * 0.07) % 1, q = S.boyunca(egri(yolu), Math.min(1, u * 1.15)); a += `<circle cx="${N(q[0])}" cy="${N(q[1])}" r="${N(2.4 + 2.6 * dr)}" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"/>`; }
       if (sp) a += hale(286, 150, 13, t);
       const kS = S.dar ? 0.86 : 1, o = S.dar ? HY(8, 4, 0.86) : HY(4, 0, 1); let s = g(...o(0, 0), kS, a);
-      s += S.t(...o(180, S.dar ? 382 : 380), 'Sheath (femoral vein)', { c: 'b k' }) + (sp ? S.t(...o(76, 338), 'Hava', { c: 'b k' }) : '') + (sp ? et(S, ...o(296, 158), ...o(316, 302), S.dar ? 'Embolus' : 'Air embolism', { a: 'middle', alt: 1, renk: 'warn' }) : '');
+      s += S.t(...o(180, S.dar ? 382 : 380), 'Sheath (femoral vein)', { c: 'b k' }) + (sp ? S.t(...o(76, 338), 'Air', { c: 'b k' }) : '') + (sp ? et(S, ...o(296, 158), ...o(316, 302), S.dar ? 'Embolus' : 'Air embolism', { a: 'middle', alt: 1, renk: 'warn' }) : '');
       // intratorasik basınç izi
       const gx = S.dar ? 14 : 410, gy = S.dar ? 374 : 60, gw = S.dar ? 334 : 218, gh = 152, sf = gy + (sp ? 46 : 112);
       const fn = (x) => (sp ? -0.1 - 0.85 * soluk(x) * dr : 0.12 + 0.82 * soluk(x) * dr), olc = (z) => sf - z * 86;

@@ -114,7 +114,7 @@
         s = `<g transform="translate(16 42) scale(.82)">${s}</g>`;
       } else if (g === 2) {
         s = bos([[92, 50], [150, 36], [212, 50], [204, 80], [150, 88], [98, 84]], 'LA', 150, 68, S) + bos([[30, 148], [98, 116], [104, 142], [44, 178]], '', 0, 0, S) + bos([[204, 106], [262, 110], [264, 136], [206, 138]], '', 0, 0, S)
-          + bos(kucult([[96, 108], [150, 103], [204, 103], [212, 138], [160, 168], [102, 150]], 1 - 0.07 * k), 'RA', 152, 138, S) + `<path d="M92 118L108 142M208 110L206 134" style="stroke:${C('gece')};stroke-width:11"/>` + S.t(68, 156, 'IVC', ak({ a: 'middle' })) + S.t(238, 128, 'VKS', ak({ a: 'middle' }));
+          + bos(kucult([[96, 108], [150, 103], [204, 103], [212, 138], [160, 168], [102, 150]], 1 - 0.07 * k), 'RA', 152, 138, S) + `<path d="M92 118L108 142M208 110L206 134" style="stroke:${C('gece')};stroke-width:11"/>` + S.t(68, 156, 'IVC', ak({ a: 'middle' })) + S.t(238, 128, 'SVC', ak({ a: 'middle' }));
       } else if (g === 3) {
         const r = 40 - 12 * k;
         s = bos([[118, 66], [80, 84], [62, 120], [76, 158], [108, 182], [112, 124]], 'RV', 82, 124, S) + `<circle cx="162" cy="124" r="${n1(Math.sqrt(r * r + 2300))}" style="fill:${C('grey')}"/><circle cx="162" cy="124" r="${n1(r)}" style="fill:${C('gece')}"/><circle cx="${n1(162 + r * 0.72)}" cy="${n1(124 + r * 0.55)}" r="8" style="fill:${C('grey')}"/><circle cx="${n1(162 - r * 0.2)}" cy="${n1(124 - r * 0.85)}" r="8" style="fill:${C('grey')}"/>` + S.t(162, 130, 'LV', ak({ a: 'middle' }));
@@ -491,7 +491,7 @@
       }
       if (m === 'g') s += yol('M208 118C190 124 188 158 208 166', 'none', V('ink'), 8) + yol('M208 118C190 124 188 158 208 166', 'none', C('celik'), 5) + yol('M206 118L252 92L270 84M208 166L256 112L274 102', 'none', V('ink'), 5) + yol('M206 118L252 92L270 84M208 166L256 112L274 102', 'none', C('celik'), 3) + `<circle cx="280" cy="79" r="8" style="fill:none;stroke:${V('ink')};stroke-width:3"/><circle cx="284" cy="99" r="8" style="fill:none;stroke:${V('ink')};stroke-width:3"/>` + klempCiz(238, 312, 1, 14);
       let r = Y.g(s);
-      r += Y.t(S, 184, 66, 'RA', { a: 'middle', c: 'b k' }) + Y.t(S, 84, 246, anh ? 'graft' : 'liver', { a: 'middle', c: 'b k h' }) + Y.t(S, 168, 366, 'IVC', { a: 'end', c: 'b k h' }) + Y.t(S, m === 'p' || m === 'r' ? 268 : 228, m === 'p' || m === 'r' ? 300 : 256, 'portal vein', { c: 'b k h' }) + Y.t(S, 170, 18, 'VKS', { a: 'end', c: 'k h' });
+      r += Y.t(S, 184, 66, 'RA', { a: 'middle', c: 'b k' }) + Y.t(S, 84, 246, anh ? 'graft' : 'liver', { a: 'middle', c: 'b k h' }) + Y.t(S, 168, 366, 'IVC', { a: 'end', c: 'b k h' }) + Y.t(S, m === 'p' || m === 'r' ? 268 : 228, m === 'p' || m === 'r' ? 300 : 256, 'portal vein', { c: 'b k h' }) + Y.t(S, 170, 18, 'SVC', { a: 'end', c: 'k h' });
       if (by) r += Y.t(S, S.dar ? 318 : 378, S.dar ? 234 : 235, S.dar ? 'pompa' : 'bypass pump', { c: 'k h', a: S.dar ? 'end' : 'start' });
       /* ön yük: atriyuma dönüş */
       const gx = S.dar ? 20 : 420, gy = S.dar ? 494 : 330, gw = S.dar ? 320 : 196;
@@ -549,14 +549,14 @@
         s += yol(yum([[128, 160], [160, 156], [186, 178], [184, 216], [158, 242], [126, 236], [110, 206], [112, 176]], true), C('sag'), C('myo'), 6);
         s += S.akis([[142, 408], [142, 320], [142, 210]], t, { renk: 'basic', n: 4, hiz: 0.18 + 0.2 * (1 - n), r: 4 }) + S.akis([[142, 76], [142, 200]], t, { renk: 'basic', n: 3, hiz: 0.18 + 0.2 * (1 - n), r: 3.6 });
         if (n > 0.3) s += S.ok([[88, 132], [88 + 26 * n, 132]], { renk: 'crit', w: 2.6 }) + S.ok([[206, 132], [206 - 30 * n, 132]], { renk: 'crit', w: 2.6 });
-        let r = Y.g(s) + Y.t(S, 148, 203, 'RA', { a: 'middle', c: 'b k' }) + Y.t(S, 188, 92, 'VKS', { c: 'b k h' }) + Y.t(S, 178, 398, 'IVC', { c: 'b k h' }) + Y.t(S, 62, 222, 'lung', { a: 'middle', c: 'k h' }) + Y.t(S, 76, 340, 'liver', { a: 'middle', c: 'k h' }) + Y.t(S, 268, 292, 'diaphragm', { a: 'end', c: 'k h' });
+        let r = Y.g(s) + Y.t(S, 148, 203, 'RA', { a: 'middle', c: 'b k' }) + Y.t(S, 188, 92, 'SVC', { c: 'b k h' }) + Y.t(S, 178, 398, 'IVC', { c: 'b k h' }) + Y.t(S, 62, 222, 'lung', { a: 'middle', c: 'k h' }) + Y.t(S, 76, 340, 'liver', { a: 'middle', c: 'k h' }) + Y.t(S, 268, 292, 'diaphragm', { a: 'end', c: 'k h' });
         r += Y.t(S, 148, 458, f < 0.34 ? 'inspiration: pressure ↑' : 'expiration', { a: 'middle', c: 'b', renk: f < 0.34 ? 'crit' : 'muted' });
         /* sağ: hava yolu basıncı + M-mod */
         const L = S.dar ? 12 : 320, W = S.dar ? 336 : 312, oy = S.dar ? 474 : 8, X = (u) => L + (u / 2) * W, uc = f + (RM ? 1 : Math.floor(t / T) % 2), d0 = p.max, bb = [], a1 = [], a2 = [];
         for (let i = 0; i <= 160; i++) { const u = i / 80, q = nef(u % 1), D = ivc ? ara(p.min, p.max, q) : ara(p.max, p.min, q); bb.push([X(u), oy + 46 - q * 26]); a1.push([X(u), oy + 124 - D * 2.2]); a2.push([X(u), oy + 124 + D * 2.2]); }
         r += S.t(L, oy + 10, 'airway pressure', { c: 'k m' }) + S.cizgi(bb, { renk: 'crit', w: 2.4 }) + panel(L, oy + 56, W, 136) + yol(S.d(a1) + S.d(a2.slice().reverse()).replace('M', 'L') + 'Z', C('gece'), 'none') + S.cizgi(a1, { renk: 'var(--kl-ak)', w: 4 }) + S.cizgi(a2, { renk: 'var(--kl-ak)', w: 4 });
         const olc = (u, D, ad) => { const y = D * 2.2 - 3; return S.ok([[X(u), oy + 124 - y], [X(u), oy + 124 + y]], { renk: 'warn', w: 2.2, cift: true }) + S.t(X(u) + 7, oy + 129, ad, ak({ c: 'b k' })); };
-        r += olc(0.34, ivc ? p.max : p.min, ivc ? 'Dmax' : 'Dmin') + olc(0.98, ivc ? p.min : p.max, ivc ? 'Dmin' : 'Dmax') + S.t(L + W - 6, oy + 72, (ivc ? 'IVC' : 'VKS') + ' M-mode', ak({ a: 'end' })) + S.cizgi([[X(uc), oy + 14], [X(uc), oy + 190]], { renk: 'accent', w: 2 });
+        r += olc(0.34, ivc ? p.max : p.min, ivc ? 'Dmax' : 'Dmin') + olc(0.98, ivc ? p.min : p.max, ivc ? 'Dmin' : 'Dmax') + S.t(L + W - 6, oy + 72, (ivc ? 'IVC' : 'SVC') + ' M-mode', ak({ a: 'end' })) + S.cizgi([[X(uc), oy + 14], [X(uc), oy + 190]], { renk: 'accent', w: 2 });
         /* kesirli hesap + gösterge */
         const h = hes(p), y1 = oy + 222, kesir = (x, y, ust, alt, w) => S.t(x + w / 2, y - 7, ust, { a: 'middle', c: 'k' }) + S.cizgi([[x, y], [x + w, y]], { w: 1.5 }) + S.t(x + w / 2, y + 16, alt, { a: 'middle', c: 'k' });
         const satir = (y, ad, alt, v, es, isr, eks, im2) => {

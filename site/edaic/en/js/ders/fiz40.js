@@ -150,7 +150,7 @@
       g: { vb: '0 0 700 356', arch: 'M50 326 C50 258 190 258 190 326', cc: 'M120 278 V150', ica: 'M120 150 C112 130 104 110 100 40', eca: 'M120 150 C130 130 140 110 146 40',
         sin: [107, 128, 9, 15], sinT: tx(94, 132, 'carotid sinus', 'f40-ts', 'end'), archT: tx(120, 348, 'aortic arch (less important)', 'f40-ts'),
         ix: 'M110 116 C150 70 220 68 298 76', ixT: tx(196, 60, 'IX · glossopharyngeal', 'f40-ts f40-acc-t'), x: 'M168 286 C232 250 252 150 298 112', xT: tx(250, 214, 'X · vagus', 'f40-ts f40-acc-t', 'start'), key: '',
-        med: [290, 14, 210, 150], medT: [395, 32], pres: [298, 42, 104, 88], presL: [['Vasoconstrictor', '(pressor,', 'defence)', 'alan'], 350, 64, 16], dep: [410, 42, 82, 88], depL: [['Vasodilator', '(depressor)', 'alan'], 451, 72, 16],
+        med: [290, 14, 210, 150], medT: [395, 32], pres: [298, 42, 104, 88], presL: [['Vasoconstrictor', '(pressor,', 'defence)', 'area'], 350, 64, 16], dep: [410, 42, 82, 88], depL: [['Vasodilator', '(depressor)', 'area'], 451, 72, 16],
         inh: 'M451 130 C451 152 352 152 352 134', inhBar: 'M344 134 H360', inhT: [401, 160], eff: 'M320 130 V180 H508', bus: 'M508 41 V203', busX: 508,
         effT: tx(414, 174, 'sympathetic efferents', 'f40-ts f40-warn-t'), efx: 520, efw: 172, efy: [18, 72, 126, 180], efh: 46,
         eksi: [330, 206], eksiT: tx(348, 211, 'negative feedback', 'f40-ts', 'start'),
@@ -159,7 +159,7 @@
         sin: [82, 220, 7, 12], sinT: tx(118, 222, 'karotis', 'f40-ts', 'start') + tx(118, 237, 'sinus', 'f40-ts', 'start'), archT: tx(90, 404, 'aortic arch', 'f40-ts') + tx(90, 419, '(less important)', 'f40-ts'),
         ix: 'M80 210 C44 200 34 186 40 160', ixT: tx(30, 196, 'IX', 'f40-ts f40-acc-t f40-b', 'end'), x: 'M118 338 C146 296 146 210 104 160', xT: tx(146, 280, 'X', 'f40-ts f40-acc-t f40-b', 'start'),
         key: tx(10, 442, 'IX glossopharyngeal · X vagus (afferent)', 'f40-ts f40-acc-t', 'start'),
-        med: [10, 10, 340, 150], medT: [180, 28], pres: [20, 38, 158, 86], presL: [['Vasoconstrictor', '(pressor, defence)', 'alan'], 99, 62, 17], dep: [186, 38, 154, 86], depL: [['Vasodilator', '(depressor)', 'alan'], 263, 62, 17],
+        med: [10, 10, 340, 150], medT: [180, 28], pres: [20, 38, 158, 86], presL: [['Vasoconstrictor', '(pressor, defence)', 'area'], 99, 62, 17], dep: [186, 38, 154, 86], depL: [['Vasodilator', '(depressor)', 'area'], 263, 62, 17],
         inh: 'M263 124 C263 144 99 144 99 128', inhBar: 'M91 128 H107', inhT: [181, 154], eff: 'M150 124 V166 H178', bus: 'M178 166 V356', busX: 178,
         effT: tx(190, 175, 'sympathetic efferents', 'f40-ts f40-warn-t', 'start'), efx: 190, efw: 160, efy: [180, 230, 280, 330], efh: 44,
         eksi: [334, 400], eksiT: tx(316, 405, 'negative feedback', 'f40-ts', 'end'),
@@ -546,7 +546,7 @@
         <path class="f40-symp" data-p="sk" d="M280 84 C296 120 312 146 316 166" marker-end="url(#${okw})"/>
         <path class="f40-symp" data-p="sa" d="M276 84 C268 180 292 238 304 262" marker-end="url(#${okw})"/>
         <path class="f40-vagal" data-p="vg" d="M296 76 C340 96 352 140 342 166" marker-end="url(#${okb})"/>
-        <path class="f40-kalp" d="M330 176 C330 168 318 164 314 172 C310 164 298 168 298 176 C298 188 314 196 314 202 C314 196 330 188 330 176 Z" transform="translate(-0 0)"/>${tx(314, 222, 'kalp', 'f40-ts f40-ink')}
+        <path class="f40-kalp" d="M330 176 C330 168 318 164 314 172 C310 164 298 168 298 176 C298 188 314 196 314 202 C314 196 330 188 330 176 Z" transform="translate(-0 0)"/>${tx(314, 222, 'heart', 'f40-ts f40-ink')}
         <rect class="f40-arteriol" data-g="art" x="282" y="266" width="70" height="14" rx="7"/>${tx(317, 298, 'arteriole', 'f40-ts f40-ink')}
       </svg>`;
       const svg = kap.querySelector('svg'), q = (s) => svg.querySelector(s);

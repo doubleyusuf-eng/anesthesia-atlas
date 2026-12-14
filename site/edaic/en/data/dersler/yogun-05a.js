@@ -92,7 +92,7 @@ const YB05A = {
 <p class="intro">The aim of oxygen therapy is to prevent or correct hypoxaemia or tissue hypoxia. [[K7 s. 2505]] Increasing the inspired oxygen fraction (FiO₂) alone may not solve either problem. [[K7 s. 2505]]</p>
 <table class="tbl yb05a-tablo"><caption>Type of hypoxia and the step that fails [[K7 s. 2505]]</caption><tbody>${YB05A.hipoksi.map(([ad,basamak])=>`<tr><th scope="row">${ad}</th><td>${basamak}</td></tr>`).join('')}</tbody></table>
 ${figure('hipoksi','Find the step in the oxygen pathway that is failing',YB05A.hipoksi[0][2])}
-<details><summary>Compare the five types of hypoxia with clinical examples</summary><ul>${YB05A.hipoksi.map(([ad,,metin])=>`<li><b>${ad} hipoksi.</b> ${metin}</li>`).join('')}</ul></details>
+<details><summary>Compare the five types of hypoxia with clinical examples</summary><ul>${YB05A.hipoksi.map(([ad,,metin])=>`<li><b>${ad} hypoxia.</b> ${metin}</li>`).join('')}</ul></details>
 <p>Continuous positive airway pressure (CPAP) or positive end-expiratory pressure (PEEP) may be needed to reopen collapsed alveoli. [[K7 s. 2505]] Marked hypercapnia may require ventilatory support. [[K7 s. 2505]] To remove gases trapped in vessels or body cavities, such as nitrogen, high-concentration oxygen, sometimes at hyperbaric pressure, may be considered. [[K7 s. 2505]]</p>
 <h3>Decision based on values measured on room air</h3>
 ${table('Alternative thresholds for supplemental oxygen given in the book',['Patient','Oxygen pressure','Saturation'],[

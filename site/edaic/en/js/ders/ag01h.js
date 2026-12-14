@@ -81,7 +81,7 @@
       const x=142+46*u*u+Math.sin(i*3)*4;
       plume+=S.daire(x,104+sign*(56*u),2.6,{dolgu:'clin',renk:'clin'});
     }
-    return svg+plume+label(S,204,55,'BOS')+S.ok([ [85,65],[85,144] ],{renk:'muted'})+
+    return svg+plume+label(S,204,55,'CSF')+S.ok([ [85,65],[85,144] ],{renk:'muted'})+
       label(S,68,171,'Gravity')+label(S,202,206,mode?'Hyperbaric · downward':'Hypobaric · upward');
   },i=>['Alcohol is hypobaric relative to CSF and tends towards the uppermost side. [[K7 s. 2078]]','Phenol in glycerin is hyperbaric relative to CSF and tends towards the dependent side. [[K7 s. 2078]]'][i]);
 

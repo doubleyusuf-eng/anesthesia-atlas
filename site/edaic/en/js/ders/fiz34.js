@@ -784,7 +784,7 @@
       g += `<path class="f34-sv-bas" d="M${rx - 30} ${yt + 6}H${rx + 30}M${rx - 30} ${yb - 6}H${rx + 30}"/>`;
       g += `<rect class="f34-sv-lv" x="${lx0}" y="${yt - 22}" width="${lx1 - lx0}" height="46" rx="10"/>` + T((lx0 + lx1) / 2, yt + 6, 'LV', 'f34-t', 'middle');
       g += `<rect class="f34-sv-ra" x="${lx0}" y="${yb - 24}" width="${lx1 - lx0}" height="46" rx="10"/>` + T((lx0 + lx1) / 2, yb + 4, 'RA', 'f34-t', 'middle');
-      g += `<path class="f34-sv-kalp" d="M${(lx0 + lx1) / 2} ${yb - 24}V${yt + 24}"/>` + T((lx0 + lx1) / 2 + 6, (yt + yb) / 2 + 4, dar ? '' : 'kalp', 'f34-ts');
+      g += `<path class="f34-sv-kalp" d="M${(lx0 + lx1) / 2} ${yb - 24}V${yt + 24}"/>` + T((lx0 + lx1) / 2 + 6, (yt + yb) / 2 + 4, dar ? '' : 'heart', 'f34-ts');
       g += T((lx1 + mx) / 2, yt - 10, 'MAP', 'f34-t f34-crit-t', 'middle') + T((lx1 + mx) / 2, yb + 22, 'RAP', 'f34-t f34-basic-t', 'middle');
       g += T(lx1 + 10, yt + 22, 'CO (flow) →', 'f34-ts f34-q');
       g += dar ? T(rx, yt - 10, 'SVR', 'f34-t f34-acc-t', 'middle') : T(rx + 36, (yt + yb) / 2 + 4, 'SVR', 'f34-t f34-acc-t');

@@ -559,7 +559,7 @@
     };
     const P = [
       { k: 'rbc', ad: 'Red cell', art: artA, sat: [['Red cell', 't'], ['6–8 µm · biconcave', 's'], ['capillary ≈ 3 µm', 'n']] },
-      { k: 'hba', ad: 'HbA molecule', art: artB, sat: [['HbA · α₂β₂', 't'], ['4 hem, 4 O₂', 's'], ['dashed line: weak', 'n'], ['electrostatic forces', 'n']] },
+      { k: 'hba', ad: 'HbA molecule', art: artB, sat: [['HbA · α₂β₂', 't'], ['4 haem groups, 4 O₂', 's'], ['dashed line: weak', 'n'], ['electrostatic forces', 'n']] },
       { k: 'hem', ad: 'Haem group', art: artC, sat: [['Haem', 't'], ['iron-containing', 's'], ['porphyrin ring', 's'], ['↕ reversible', 'n kr'], ['coordinate bond', 'n kr']] },
     ];
     const OKLAR = ['inside', 'close-up'];

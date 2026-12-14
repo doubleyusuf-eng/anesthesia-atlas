@@ -495,7 +495,7 @@
       if (kop > 0.02) { const m = S.boyunca([[198, 118], [306, 106], [346, 104], [366, 128], [376, 142]], kop), m2 = S.boyunca([[198, 296], [306, 288], [340, 278], [366, 256]], kop); h += [m, m2].map((q) => g(q[0], q[1], yol('M-9 2Q-7 -8 2 -7T9 2Q4 8 -3 7T-9 2Z', { f: v('kan-k'), s: c('crit'), w: 1.4 }))).join(''); }
       s += g(ox, oy, h, { s: k });
       const L = (x, y, q, o) => S.t(ox + x * k, oy + y * k, q, o);
-      s += L(0, 62, 'ven', { c: 'b k', renk: 'basic' }) + L(0, 248, 'artery', { c: 'b k', renk: 'crit' });
+      s += L(0, 62, 'vein', { c: 'b k', renk: 'basic' }) + L(0, 248, 'artery', { c: 'b k', renk: 'crit' });
       s += L(150, 166, tr > 0.5 ? 'venous thrombosis' : 'flow unobstructed', { a: 'middle', c: 'b k', renk: tr > 0.5 ? 'crit' : 'ok' }) + L(150, 348, tr > 0.5 ? 'arterial thrombosis' : 'flow unobstructed', { a: 'middle', c: 'b k', renk: tr > 0.5 ? 'crit' : 'ok' });
       s += L(D ? 362 : 358, 190, kop > 0.95 ? 'pulmonary embolism' : 'lung', { a: 'middle', c: 'b k', renk: kop > 0.95 ? 'crit' : null }) + L(356, 364, kop > 0.95 ? 'stroke' : 'brain', { a: 'middle', c: 'b k', renk: kop > 0.95 ? 'crit' : null });
       if (!D) s += S.t(412, 34, 'in the vessel', { a: 'middle', c: 'b' }); else s += S.t(150, 320, 'in the vessel', { a: 'middle', c: 'b' });

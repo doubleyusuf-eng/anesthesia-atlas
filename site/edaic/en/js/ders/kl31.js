@@ -532,7 +532,7 @@
         const lx = clamp(c[0] - dr[0] * (p.m === 'm' ? 40 : 48) + q.yan * 8, 20, 320), ly = c[1] - dr[1] * (p.m === 'm' ? 40 : 48) + 5;
         g += S.t(lx, ly, i + '.', { a: q.yan < 0 ? 'end' : 'start', c: 'b' });
       });
-      g += S.t(6, 60, 'RIGHT', { c: 'k m' }) + S.t(334, 60, 'SOL', { c: 'k m', a: 'end' });
+      g += S.t(6, 60, 'RIGHT', { c: 'k m' }) + S.t(334, 60, 'LEFT', { c: 'k m', a: 'end' });
       let r = G(`translate(${S.dar ? 10 : 8} ${S.dar ? 8 : 4}) scale(1)`, g) + S.t(S.dar ? 180 : 178, S.dar ? 414 : 418, q.ad, { a: 'middle', c: 'b' });
       /* enine kesit: ayak ucundan bakış */
       const ex = S.dar ? 180 : 506, ey = S.dar ? 540 : 180, bl = q.yan;
@@ -546,7 +546,7 @@
       /* yükselten yastık: kalkan tarafın altında */
       const kk = q.aci > 0 ? -1 : 1; r += P(`M${ex + kk * 14} ${ey + 92}L${ex + kk * 104} ${ey + 92}L${ex + kk * 96} ${ey + 30}Z`, { f: C('clin', 28), s: C('clin', 75, KOYU), w: 1.8 });
       r += G(`translate(${ex} ${ey}) rotate(${q.aci})`, e);
-      r += S.t(ex - 136, ey - 92, 'RIGHT', { c: 'k m' }) + S.t(ex + 136, ey - 92, 'SOL', { c: 'k m', a: 'end' }) + S.t(ex, ey - 92, '30°', { a: 'middle', c: 'b' });
+      r += S.t(ex - 136, ey - 92, 'RIGHT', { c: 'k m' }) + S.t(ex + 136, ey - 92, 'LEFT', { c: 'k m', a: 'end' }) + S.t(ex, ey - 92, '30°', { a: 'middle', c: 'b' });
       r += S.t(ex, ey + 128, p.m === 'm' ? ['Right shoulder raised 30°,', 'pelvis remains supine'] : ['30° tilt to the right from supine', 'blue-green: defibrillator pads'].slice(0, 1), { a: 'middle', c: 'k b' });
       if (p.m !== 'm') r += `<rect x="${ex - 92}" y="${ey + 142}" width="22" height="9" rx="3" style="fill:${C('accent', 65)};stroke:${C('accent', 90, KOYU)}"/>` + S.t(ex - 64, ey + 151, 'defibrillation pads', { c: 'k' });
       if (!S.dar) r += S.t(ex, 372, 'Transverse section, viewed from the feet', { a: 'middle', c: 'k m' });

@@ -641,7 +641,7 @@
       const A = diskler(x1, y0, p.d, 'basic', i), B = diskler(x2, y0, p.s, 'clin', i), m = (x1 + x2) / 2;
       let s = A.s + B.s + S.t(x1, 22, S.dar ? 'End-diastole' : `End-diastole · ${n(p.d, p.d % 1 ? 1 : 0)} mL`, { a: 'middle', c: 'b' }) + S.t(x2, 22, S.dar ? 'End-systole' : `End-systole · ${n(p.s, p.s % 1 ? 1 : 0)} mL`, { a: 'middle', c: 'b' });
       s += S.ok([[m - 18, 120], [m + 18, 120]], { renk: 'accent', w: 4 });
-      if (!S.dar) s += T(S, m, 148, `SV ${n(p.d - p.s, (p.d - p.s) % 1 ? 1 : 0)} mL`, { a: 'middle', c: 'b' }) + T(S, 560, 120, ['20 disk,', 'base → apex'], { a: 'middle', c: 'm' });
+      if (!S.dar) s += T(S, m, 148, `SV ${n(p.d - p.s, (p.d - p.s) % 1 ? 1 : 0)} mL`, { a: 'middle', c: 'b' }) + T(S, 560, 120, ['20 discs,', 'base → apex'], { a: 'middle', c: 'm' });
       const X = S.dar ? 18 : 60, W = S.dar ? 324 : 520, Y = S.dar ? 322 : 326, x = (v) => X + (cl(v, 0, 100) / 100) * W, z = EFS[p.c];
       [[0, 30, 'crit', 'Severe'], [30, 41, 'warn', 'Moderate'], [41, z[0], 'accent', 'Mild'], [z[0], z[1], 'ok', 'Normal']].forEach((q) => { s += DK(x(q[0]), Y, x(q[1]) - x(q[0]), 24, 0, mix(q[2], 45), 'paper', 1.6) + T(S, (x(q[0]) + x(q[1])) / 2, Y + 17, q[3], { a: 'middle', c: 'b' }); });
       s += DK(x(z[1]), Y, x(80) - x(z[1]), 24, 0, 'chip', 'paper', 1.6);
@@ -772,7 +772,7 @@
       s += P(`M${PX} ${PY}V${PY + PH}H${PX + PW}`, 'none', 'ink', 1.5) + [50, 100, 150].map((v) => P(`M${PX} ${f(py(v))}H${PX + PW}`, 'none', 'line', 1) + T(S, PX - 6, py(v) + 5, v, { a: 'end', c: 'm' })).join('') + [2, 4, 6].map((v) => T(S, px(v), PY + PH + 17, v, { a: 'middle', c: 'm' })).join('')
         + P(yolD(egri(0, 6, (v) => 4 * v * v, 0.1).map((q) => [px(q[0]), py(q[1])])), 'none', 'basic', 3) + P(`M${f(px(p.b))} ${PY + PH}V${f(py(ba))}H${PX}`, 'none', g[1], 1.5, 1, 'stroke-dasharray:4 4') + D(px(p.b), py(ba), 6.5, g[1], 'paper', 2) + T(S, PX + 8, PY + (S.dar ? 6 : 8), S.dar ? '4V²' : 'ΔP = 4V² (mmHg)', { c: 'b' }) + T(S, PX + PW / 2, PY + PH + 35, 'V₂ (m/s)', { a: 'middle', c: 'm' });
       /* basit–tam sütunları */
-      const [BX, BY, BH] = S.dar ? [244, 560, 108] : [40, 372, 130]; [['Simplified', ba, g[1]], ['Tam', ta, 'basic'], ...(p.k ? [['Mean', 53, 'clin']] : [])].forEach((q, i) => { const bw = S.dar ? 26 : 40, x = BX + i * (S.dar ? 40 : 84), h = (q[1] / 150) * BH; s += cubuk(x, BY - h, bw, h, q[2]) + T(S, x + bw / 2, BY - h - 7, n(q[1], 0), { a: 'middle', c: 'b' }) + (S.dar ? T(S, x + bw / 2, BY + 17, q[0].length > 5 ? 'Mean' : q[0], { a: 'middle', c: 'm' }) : T(S, x + bw / 2, BY + 18, q[0], { a: 'middle', c: 'm' })); });
+      const [BX, BY, BH] = S.dar ? [244, 560, 108] : [40, 372, 130]; [['Simplified', ba, g[1]], ['Full', ta, 'basic'], ...(p.k ? [['Mean', 53, 'clin']] : [])].forEach((q, i) => { const bw = S.dar ? 26 : 40, x = BX + i * (S.dar ? 40 : 84), h = (q[1] / 150) * BH; s += cubuk(x, BY - h, bw, h, q[2]) + T(S, x + bw / 2, BY - h - 7, n(q[1], 0), { a: 'middle', c: 'b' }) + (S.dar ? T(S, x + bw / 2, BY + 17, q[0].length > 5 ? 'Mean' : q[0], { a: 'middle', c: 'm' }) : T(S, x + bw / 2, BY + 18, q[0], { a: 'middle', c: 'm' })); });
       s += P(`M${BX - 8} ${BY}h${S.dar ? 124 : 226}`, 'none', 'ink', 1.4) + (S.dar ? '' : T(S, BX - 8, 406, 'Gradient (mmHg)', { c: 'm' }));
       return s;
     },

@@ -232,7 +232,7 @@
         let s = G(ox, oy, k, h);
         const et = (a, b, yz, q) => P(L([ [X(q[0]), Y(q[1])], [X(a), Y(b)]]), '', T.ink, 1.2) + S.t(X(a) - 4, Y(b) + 5, yz, { a: 'end', c: 'b k' });
         s += et(dar ? 20 : 22, 88, dar ? ['SA', 'node'] : 'SA node', [66, 104]) + et(dar ? 12 : 18, 196, dar ? ['AV', 'node'] : 'AV node', [106, 156]) + et(58, 262, 'His–Purkinje', [150, 211]) + S.t(X(24), Y(dar ? 22 : 16), 'Vagus', { a: 'end', c: 'k m' });
-        if (nk) s += S.t(X(dar ? 2 : 4), Y(50), dar ? 'kesik' : 'kesik', { a: 'middle', c: 'b k', renk: 'crit' });
+        if (nk) s += S.t(X(dar ? 2 : 4), Y(50), dar ? 'cut' : 'cut', { a: 'middle', c: 'b k', renk: 'crit' });
         const ex = dar ? 10 : 362, ey = dar ? 352 : 110, ew = dar ? 360 : 268, eh = dar ? 124 : 112;
         const ol = []; B.forEach((b) => { if (b.p != null) ol.push({ k: 'P', t: b.p }); if (b.q != null) ol.push({ k: b.g ? 'G' : 'Q', t: b.q, T: 0.22 }); });
         s += serit(S, ex, ey, ew, eh, 5, t, ol) + olcek(S, ex + 4, ey + eh + 18, ew, 5);

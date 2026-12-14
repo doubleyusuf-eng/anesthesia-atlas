@@ -192,7 +192,7 @@ VERI.sorular = VERI.sorular || {};
     ['Ropivacaine', '0.2%; the same in mL/kg as bupivacaine', '0.15% or 0.2%, 0.1–0.3 mL/kg, every 6–12 hours'],
     ['Adjuvant', 'Avoid under 6 months<br>Fentanyl 1–2 µg/kg or sufentanil 0.1–0.6 µg/kg or clonidine 1–2 µg/kg', 'Preservative-free morphine 25–30 µg/kg, every 8 hours']
   ])}
-  ${tablo(`Maximum rate in continuous infusion: bupivacaine, levobupivacaine ${K8(828)}`, ['Age', 'mg/kg/h', '0.125% ile', '0.0625% ile'], [
+  ${tablo(`Maximum rate in continuous infusion: bupivacaine, levobupivacaine ${K8(828)}`, ['Age', 'mg/kg/h', 'At 0.125%', 'At 0.0625%'], [
     ['&lt; 4 months', '0.2', '0.15 mL/kg/h', '0.3 mL/kg/h'],
     ['4–18 months', '0.25', '0.2 mL/kg/h', '0.4 mL/kg/h'],
     ['&gt; 18 months', '0.3–0.375', '0.3 mL/kg/h', '0.6 mL/kg/h']

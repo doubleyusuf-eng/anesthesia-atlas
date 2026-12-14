@@ -982,7 +982,7 @@
       const [kx, ky, kw, kh] = K.kilif;
       h += `<rect class="f23-kilif" x="${kx}" y="${ky}" width="${kw}" height="${kh}" rx="3"/>` + T(K.kilifEt[0], K.kilifEt[1], 'f23-tk2', 'right IJV · sheath', 'start');
       K.tri.concat(K.pk).forEach((d) => { h += `<path class="f23-kapak" d="${d}"/>`; });
-      h += T(K.raEt[0], K.raEt[1], 'f23-bas', 'RA', 'middle') + T(K.rvEt[0], K.rvEt[1], 'f23-bas', 'RV', 'middle') + T(K.paEt[0], K.paEt[1], 'f23-bas', 'PA', 'start') + T(K.dalEt[0], K.dalEt[1], 'f23-tk2', 'dal', 'start');
+      h += T(K.raEt[0], K.raEt[1], 'f23-bas', 'RA', 'middle') + T(K.rvEt[0], K.rvEt[1], 'f23-bas', 'RV', 'middle') + T(K.paEt[0], K.paEt[1], 'f23-bas', 'PA', 'start') + T(K.dalEt[0], K.dalEt[1], 'f23-tk2', 'branch', 'start');
       h += '<polyline class="f23-kateter" data-x="kat"/><circle class="f23-balon" data-x="bal"/></g>';
       // monitör
       h += `<rect class="f23-mon" x="${mon.x}" y="${mon.y}" width="${mon.w}" height="${mon.h}" rx="12"/>`;
@@ -1065,7 +1065,7 @@
       son = adim;
       o('yer').textContent = A.yer;
       o('der').innerHTML = `${A.d} cm <small>(right IJV, approximate)</small>`;
-      o('bal').textContent = sisik ? 'inflated' : 'inik';
+      o('bal').textContent = sisik ? 'inflated' : 'deflated';
       o('bas').textContent = BASINC[A.w];
       o('ip').textContent = A.ip;
       // düğmeler

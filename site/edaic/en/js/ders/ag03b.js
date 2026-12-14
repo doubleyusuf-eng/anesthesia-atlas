@@ -296,7 +296,7 @@
       boru('M22 212H90Q112 212 121 198T141 190',6,'blue','white')+
       kutu(17,201,28,22,4,'glass','steel')+dizi(4,j=>hat(21+5*j,203,21+5*j,221,'steel'))+
       S.akis([ [142,190],[141,149],[141,122],[148,111],[150,93] ].slice(0,uzak?5:2),t,{n:uzak?9:4,hiz:uzak ? .19 : .4,r:3.5,renk:'clin'})+
-      kilavuz(S,6,107,'Brainstem',152,105)+kilavuz(S,309,149,'BOS',171,163,'end')+
+      kilavuz(S,6,107,'Brainstem',152,105)+kilavuz(S,309,149,'CSF',171,163,'end')+
       kilavuz(S,4,181,'Catheter',76,211,'start','basic');
     if(uzak)s+=S.ok([ [94,176],[94,127] ],{renk:'clin',w:3})+daire(151,102,18,'none','teal',2.5);
     return s;

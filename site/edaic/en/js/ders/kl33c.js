@@ -541,7 +541,7 @@
       });
       g += boru('M0 130H316', 'crit') + boru('M0 272H316', 'basic');
       g += S.akis(art, t, { n: 9, hiz: p.d === 'st' ? 0.14 + ef * 0.25 : 0.05 + a.ec * 0.18, r: 3.6, renk: 'crit' }) + S.akis(ven, t, { n: 9, hiz: p.d === 'st' ? 0.14 + ef * 0.25 : 0.05 + a.ec * 0.18, r: 3.6, renk: 'basic' });
-      g += H(S.t(4, 157, 'artery', { c: 'k' }) + S.t(4, 259, 'ven', { c: 'k' }));
+      g += H(S.t(4, 157, 'artery', { c: 'k' }) + S.t(4, 259, 'vein', { c: 'k' }));
       if (a.ec > 0.02) {
         const q1 = [[70, 272], [70, 210], [104, 210]], q2 = [[140, 210], [202, 210]], q3 = [[248, 210], [290, 210], [290, 130]];
         g += `<g style="opacity:${n1(a.ec * 10) / 10}">` + boru(S.d(q1), 'basic', 9) + boru(S.d(q2), 'basic', 9) + boru(S.d(q3), 'crit', 9) +

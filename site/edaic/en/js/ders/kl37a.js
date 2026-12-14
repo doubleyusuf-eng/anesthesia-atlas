@@ -351,9 +351,9 @@
       if (!L.o.tek) s += S.t(...H(p.g === 'rg' ? 116 : 92, p.g === 'rg' ? 300 : 258), 'RV', { a: 'middle', c: 'b k' }) + S.t(...H(214, 288), 'LV', { a: 'middle', c: 'b k' });
       const a = H(...L.ok); s += S.dar ? yol(`M${N(a[0])} ${N(a[1])} L180 318`, { renk: 'var(--ink)', w: 1.2, op: 0.7 }) + `<circle cx="${N(a[0])}" cy="${N(a[1])}" r="3" style="fill:var(--ink)"/>` + S.t(180, 334, L.an, { a: 'middle', c: 'b k' }) : et(S, a[0], a[1], 350, 300, L.an);
       const x0 = S.dar ? 46 : 414, y0 = S.dar ? 376 : 64, h = S.dar ? 130 : 180, ar = S.dar ? 108 : 78, c = ['var(--c-basic)', 'var(--crit)', 'var(--warn)'];
-      [['Volume', 'load'], ['Pressure', 'load'], ['Hypox-', 'semi']].forEach((ad, i) => {
+      [['Volume', 'load'], ['Pressure', 'load'], ['Hypox-', 'aemia']].forEach((ad, i) => {
         const x = x0 + i * ar, v = L.y[i];
-        s += olcer(S, x, y0, 30, h, v === 0 ? 0 : v === 1 ? 0.94 : v, c[i]) + S.t(x + 15, y0 - 10, v === 0 ? '—' : v === 1 ? 'var' : p.g === 'ob' ? 'kritikse' : i === 2 ? 'often' : 'varies', { a: 'middle', c: 'k m' }) + (S.dar ? S.t(x + 15, y0 + h + 22, ['Volume load', 'Pressure load', 'Hypoxaemia'][i], { a: 'middle', c: 'b k' }) : S.t(x + 15, y0 + h + 22, i === 2 ? 'Hypoxaemia' : ad, { a: 'middle', c: 'b k' }));
+        s += olcer(S, x, y0, 30, h, v === 0 ? 0 : v === 1 ? 0.94 : v, c[i]) + S.t(x + 15, y0 - 10, v === 0 ? '—' : v === 1 ? 'present' : p.g === 'ob' ? 'if critical' : i === 2 ? 'often' : 'varies', { a: 'middle', c: 'k m' }) + (S.dar ? S.t(x + 15, y0 + h + 22, ['Volume load', 'Pressure load', 'Hypoxaemia'][i], { a: 'middle', c: 'b k' }) : S.t(x + 15, y0 + h + 22, i === 2 ? 'Hypoxaemia' : ad, { a: 'middle', c: 'b k' }));
       });
       return s;
     },

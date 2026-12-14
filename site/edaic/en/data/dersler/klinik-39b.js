@@ -354,7 +354,7 @@ VERI.sorular = VERI.sorular || {};
   <div data-viz="tamam" data-modul="klinik" data-bolum="39b"></div>
   <nav class="ders-gec" aria-label="Between lessons">
     <a href="#/dersler/klinik/39a">← Kidney transplant in depth (DGF, non-transplant surgery) and pancreas / simultaneous pancreas–kidney (SPK) transplantation</a>
-    <a href="#/dersler/klinik/39c">Next: Acute liver failure, living-donor/paediatric liver transplantation, intestinal/multivisceral transplantation and post-transplant complications (TSLB) →</a>
+    <a href="#/dersler/klinik/39c">Next: Acute liver failure, living-donor/paediatric liver transplantation, intestinal/multivisceral transplantation and post-transplant complications (PTLD) →</a>
   </nav>
 </section>`
   };

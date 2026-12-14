@@ -113,7 +113,7 @@
     const govde = `<clipPath id="kl36b-bel"><rect x="40" y="0" width="272" height="240" rx="12"/></clipPath><g clip-path="url(#kl36b-bel)">${s}</g>` + dik(40, 0, 272, 240, 'none', 'ink', 12, 1.4);
     let u = igne(14, 94, 157, 84, 5);
     if (d === 'alerji') u += capraz(60, 90, 17);
-    return govde + u + etk(S, 98, 262, 'spinous process', [104, 212]) + etk(S, 168, 282, 'epidural space', [157, 222, -11]) + etk(S, 206, 262, 'BOS', [203, 228]) + etk(S, 292, 262, 'aorta', [301, 226, 4]);
+    return govde + u + etk(S, 98, 262, 'spinous process', [104, 212]) + etk(S, 168, 282, 'epidural space', [157, 222, -11]) + etk(S, 206, 262, 'CSF', [203, 228]) + etk(S, 292, 262, 'aorta', [301, 226, 4]);
   };
   const kolKesit = (S, t, d) => {
     let s = elp(175, 122, 130, 106, V('deri'), 'ink', 1.6) + elp(175, 122, 122, 98, V('yag'), V('kemikkenar'), 0.8) + elp(178, 122, 108, 84, V('muscle'), V('kemikkenar'), 1.6);
@@ -405,7 +405,7 @@
       const cerceve = `<clipPath id="kl36b-ig"><rect x="${x0 + 2}" y="${ust}" width="${vw - 4}" height="${alt - ust}" rx="12"/></clipPath><g clip-path="url(#kl36b-ig)">${s}</g>` + dik(x0 + 2, ust, vw - 4, alt - ust, 'none', 'ink', 12, 1.5);
       let e = '';
       if (!S.dar) e += S.t(95, 20, kau ? 'subcutaneous' : 'connective tissue', { a: 'middle', c: 'k' });
-      e += etk(S, S.dar ? 180 : 202, 296, kau ? 'sacrococcygeal membrane' : 'ligamentum flavum', [202, 254, S.dar ? 22 : 0], S.dar ? 'start' : 'middle') + S.t(258, 20, kau ? 'caudal space' : 'epidural space', { a: 'middle', c: 'k' }) + etk(S, S.dar ? 398 : 340, 296, 'dura', [305, 254, -10]) + etk(S, 372, 320, 'subdural space', [312, 254, -40]) + S.t(450, 20, kau ? 'dural sac' : 'BOS', { a: 'middle', c: 'k' });
+      e += etk(S, S.dar ? 180 : 202, 296, kau ? 'sacrococcygeal membrane' : 'ligamentum flavum', [202, 254, S.dar ? 22 : 0], S.dar ? 'start' : 'middle') + S.t(258, 20, kau ? 'caudal space' : 'epidural space', { a: 'middle', c: 'k' }) + etk(S, S.dar ? 398 : 340, 296, 'dura', [305, 254, -10]) + etk(S, 372, 320, 'subdural space', [312, 254, -40]) + S.t(450, 20, kau ? 'dural sac' : 'CSF', { a: 'middle', c: 'k' });
       return gr(-x0, 0, cerceve + e);
     },
     metin: (p) => {
@@ -453,7 +453,7 @@
         const GX = (v) => g.l + v / 80 * (g.r - g.l), GY = (v) => g.b - v / tepe * (g.b - g.t), ad = tepe > 600 ? 200 : tepe > 280 ? 100 : 50;
         for (let v = 0; v <= tepe; v += ad) s += yol(`M${g.l} ${n1(GY(v))}H${g.r}`, 'none', 'line', 1) + S.t(g.l - 7, GY(v) + 5, String(v), { a: 'end', c: 'k m' });
         for (let v = 0; v <= 80; v += 20) s += S.t(GX(v), g.b + 18, String(v), { a: 'middle', c: 'k m' });
-        s += yol(`M${g.l} ${g.t - 4}V${g.b}H${g.r}`, 'none', 'ink', 1.6) + S.t(g.l + 8, g.t + 4, 'maximum dose (mg)', { c: 'k' }) + S.t((g.l + g.r) / 2, S.h - 6, 'kilo (kg)', { a: 'middle', c: 'k' });
+        s += yol(`M${g.l} ${g.t - 4}V${g.b}H${g.r}`, 'none', 'ink', 1.6) + S.t(g.l + 8, g.t + 4, 'maximum dose (mg)', { c: 'k' }) + S.t((g.l + g.r) / 2, S.h - 6, 'weight (kg)', { a: 'middle', c: 'k' });
         const egri = (q, r, sec, yz) => { const kk = q[1] ? Math.min(80, q[1] / q[0]) : 80, P = [[GX(0), GY(0)], [GX(kk), GY(q[0] * kk)]]; if (kk < 80) P.push([GX(80), GY(q[1])]); const orta = kk * 0.6; return S.cizgi(P, { renk: r, w: sec ? 4 : 2.4, kesik: !sec, soluk: false }) + hale(S.t(GX(orta) + (yz ? 10 : -10), GY(q[0] * orta) + (yz ? 16 : -6), `${q[0]} mg/kg`, { a: yz ? 'start' : 'end', c: sec ? 'b k' : 'k m' })) + (kk < 80 && sec ? hale(S.t(GX(80), GY(q[1]) - 9, `upper limit ${q[1]} mg`, { a: 'end', c: 'b k', renk: 'crit' })) : ''); };
         if (I.e) s += egri(I.e, epi ? 'clin' : 'muted', epi, false);
         s += egri(I.s, epi ? 'muted' : 'clin', !epi, true);
@@ -571,7 +571,7 @@
       /* etiketler */
       const et = (x, y, ad, hx, hy, a = 'middle', dx = 0) => { const h = N(hx, hy); return yol(`M${n1(x + dx)} ${y - 13}L${n1(h[0])} ${n1(h[1])}`, 'none', 'ink', 1.1) + elp(h[0], h[1], 3, 3, 'accent', 'ink', 1) + S.t(x, y, ad, { a, c: 'k' }); };
       const alt = oy + 250 * sy;
-      o += isik(S.t(ox + 8, oy + 42 * sy, 'subcutaneous', { c: 'k' }) + S.t(ox + 8, oy + 158 * sy + k * 0.6, 'dural sac', { c: 'k' }) + S.t(N(528, 236)[0], N(528, 236)[1], 'kaudal', { a: 'end', c: 'k' }) + S.t(ox + 8, N(0, 236)[1], 'cranial', { c: 'k' }));
+      o += isik(S.t(ox + 8, oy + 42 * sy, 'subcutaneous', { c: 'k' }) + S.t(ox + 8, oy + 158 * sy + k * 0.6, 'dural sac', { c: 'k' }) + S.t(N(528, 236)[0], N(528, 236)[1], 'caudal', { a: 'end', c: 'k' }) + S.t(ox + 8, N(0, 236)[1], 'cranial', { c: 'k' }));
       o += S.dar ? et(76, alt + 24, 'posterior dura', 140, 117 + k * 0.79) + et(196, alt + 50, 'epidural space', 340, 166) + et(260, alt + 74, 'sacrococcygeal membrane', 430, 139, 'middle', 50)
         : et(150, alt + 26, 'posterior dura', 140, 117 + k * 0.79) + et(330, alt + 26, 'epidural space', 344, 166) + et(530, alt + 26, 'sacrococcygeal membrane', 430, 139);
       return o;
@@ -609,7 +609,7 @@
       if (sn < 14) d += S.akis([[0, 96], [tx - 22, 96]], t, { renk: 'clin-soft', n: 6, hiz: 0.5, r: 3 });
       if (ic && sn < 14) d += S.akis([[232, 82], [214, 40], [222, -6]], t, { renk: 'clin', n: 7, hiz: 0.45, r: 4.6 });
       const gx = S.dar ? 4 : 4, gy = S.dar ? 312 : 180, gs = S.dar ? 0.942 : 1;
-      s += gr(gx, gy, `<clipPath id="kl36b-tc"><rect width="380" height="170" rx="10"/></clipPath><g clip-path="url(#kl36b-tc)">${d}</g>` + dik(0, 0, 380, 170, 'none', 'ink', 10, 1.4) + etk(S, 150, 192, 'epidural space', [140, 150]) + etk(S, 250, 192, 'vein', [238, 152, -4]) + etk(S, 326, 192, 'BOS', [308, 156, -6]), gs);
+      s += gr(gx, gy, `<clipPath id="kl36b-tc"><rect width="380" height="170" rx="10"/></clipPath><g clip-path="url(#kl36b-tc)">${d}</g>` + dik(0, 0, 380, 170, 'none', 'ink', 10, 1.4) + etk(S, 150, 192, 'epidural space', [140, 150]) + etk(S, 250, 192, 'vein', [238, 152, -4]) + etk(S, 326, 192, 'CSF', [308, 156, -6]), gs);
       /* enjektör ve dozlar */
       const ex = S.dar ? 150 : 420, ey = S.dar ? 190 : 196, bw = S.dar ? 130 : 160, dol = D.mL / 3 * (bw - 14) * (1 - Math.min(1, sn / 14));
       const pis = ex + 4 + dol, kol = ex + bw + 12 + dol * 0.35;

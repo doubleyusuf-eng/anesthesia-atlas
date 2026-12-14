@@ -245,7 +245,7 @@
       }
       o += yo('M194 364l5 4l-3 5l7 3', '', v('arter2'), 2.2);
       const et = (x, y, ad, q, a) => S.cizgi([[x + (a === 'end' ? 3 : -3), y - 4], q], { renk: 'muted', w: 1.2 }) + S.t(x, y, ad, { c: 'b k', a });
-      o += et(64, 92, 'kalp', [114, 106], 'end') + et(58, 206, 'kidney', [80, 210], 'end') + et(228, 262, 'balloon', [176, 262]) + et(262, 400, 'bleeding', [210, 374]) + et(66, 402, 'sheath', [88, 408], 'end') + et(236, 86, 'aorta', [192, 92]);
+      o += et(64, 92, 'heart', [114, 106], 'end') + et(58, 206, 'kidney', [80, 210], 'end') + et(228, 262, 'balloon', [176, 262]) + et(262, 400, 'bleeding', [210, 374]) + et(66, 402, 'sheath', [88, 408], 'end') + et(236, 86, 'aorta', [192, 92]);
       /* büyütülmüş aort kesiti */
       const zx = 0, zh = D ? 190 : 330; let z = '';
       const y0 = 26, orta = y0 + zh / 2, bw = ara(5, 48, k), bh = zh * 0.2, rx = 110;

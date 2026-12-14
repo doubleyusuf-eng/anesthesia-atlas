@@ -441,7 +441,7 @@
       r += S.t(14, 24, 'head', { c: 'k m' }) + S.t(346, 24, 'feet', { a: 'end', c: 'k m' }) + S.t(p.d === 'b' ? 150 : 160, p.d === 'b' ? 24 : 24, tek ? 'upper lung collapsed' : 'upper lung', { a: 'middle', c: 'b k' }) + S.t(180, 338, 'lower lung (dependent)', { a: 'middle', c: 'b k' });
       /* hava/kan sütunları: iki akciğer */
       const gx = S.dar ? 12 : 384, gy = S.dar ? 366 : 44, bw = S.dar ? 200 : 262;
-      const sut = (y, ad, hv, kn) => { const w = (bw - 46) / 7; return S.t(gx, y, ad, { c: 'b k' }) + S.t(gx, y + 22, 'hava', { c: 'k m' }) + dik(gx + 40, y + 11, hv * w, 14, 4, 'var(--c-basic)', 'none') + S.t(gx, y + 44, 'kan', { c: 'k m' }) + dik(gx + 40, y + 33, kn * w, 14, 4, v('art'), 'none'); };
+      const sut = (y, ad, hv, kn) => { const w = (bw - 46) / 7; return S.t(gx, y, ad, { c: 'b k' }) + S.t(gx, y + 22, 'air', { c: 'k m' }) + dik(gx + 40, y + 11, hv * w, 14, 4, 'var(--c-basic)', 'none') + S.t(gx, y + 44, 'blood', { c: 'k m' }) + dik(gx + 40, y + 33, kn * w, 14, 4, v('art'), 'none'); };
       r += sut(gy, 'Upper lung', o.hu, o.ku) + sut(gy + 74, 'Lower lung', o.ha, o.ka);
       if (p.d === 'b') r += rozet(S, gx + (S.dar ? 124 : 196), gy + 69, 'shunt ↑', { dolgu: 'crit-soft', renk: 'crit', w: 70 });
       /* hava yolu manometresi */

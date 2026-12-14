@@ -478,7 +478,7 @@
     o += S.daire(sx, ym, 6, { dolgu: 'crit', renk: 'paper', w: 1.4 });
     o += S.t(sx, ym - 12, 'Source', { a: 'middle', c: 'k m' });
     o += S.t(sx + k, ym + c / 2 + 16, '1 m', { a: 'middle', c: 'k b' });
-    if (d > 1.05) o += S.t(uzak, yu - 8, `${String(d)} m: ${(d * d).toFixed(2).replace(/,00$/, '')}× alan`, { a: 'middle', c: 'k b', renk: 'crit' });
+    if (d > 1.05) o += S.t(uzak, yu - 8, `${String(d)} m: ${(d * d).toFixed(2).replace(/,00$/, '')}× area`, { a: 'middle', c: 'k b', renk: 'crit' });
     return o;
   }
 

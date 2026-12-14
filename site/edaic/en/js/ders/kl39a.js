@@ -431,7 +431,7 @@
       const ap = S.boyunca(egri(L.ar), 0.3);
       s += S.t(S.dar ? 352 : 512, S.dar ? 40 : 66, 'Renal artery', { a: S.dar ? 'end' : 'start', c: 'b k' }) + (S.dar ? yol(`M${N(ap[0])} ${N(ap[1])}L318 46`, { renk: INK, w: 1.2, op: 0.6 }) : S.t(512, 128, 'Renal vein', { c: 'b k' }));
       s += S.t(S.dar ? 308 : ur[2][0] + 20 + 6 * q.ge, S.dar ? 202 : ur[2][1] - 8, 'Ureter', { c: 'b k' }) + S.t(mx + 4, my - 11, 'Bladder', { a: 'middle', c: 'b k' }) + S.t(L.T[0], L.T[1] + 106, 'Urine', { a: 'middle', c: 'b k' });
-      const no = { pre: [S.dar ? 330 : 478, S.dar ? 136 : 98, 'low flow'], dam: [0, 0, ''], tub: [lx, ly - lr + 4, 'hasar'], ure: [ug[0] - (S.dar ? 76 : 92), ug[1] + (S.dar ? -14 : 24), 'technical problem'] }[p.d];
+      const no = { pre: [S.dar ? 330 : 478, S.dar ? 136 : 98, 'low flow'], dam: [0, 0, ''], tub: [lx, ly - lr + 4, 'injury'], ure: [ug[0] - (S.dar ? 76 : 92), ug[1] + (S.dar ? -14 : 24), 'technical problem'] }[p.d];
       if (no && no[2] && !(p.d === 'pre' && p.hac)) s += p.d === 'pre' ? S.t(S.dar ? 352 : 512, S.dar ? 140 : 86, 'flow reduced', { a: S.dar ? 'end' : 'start', c: 'b k', renk: 'crit' }) : S.rozet(no[0], no[1], no[2], { dolgu: 'warn-soft', renk: 'warn' });
       if (p.d === 'dam') s += S.t(S.dar ? 352 : 512, S.dar ? 140 : 86, 'clot', { a: S.dar ? 'end' : 'start', c: 'b k', renk: 'crit' });
       return s;

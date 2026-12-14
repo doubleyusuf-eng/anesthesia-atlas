@@ -960,7 +960,7 @@
     return spinalKanal() + igne(uc, 293) + dagilim(S, t, p)
       + B(3, 34, 'Brainstem') + kil(89, 31, 139, 53)
       + T(3, 121, 'Spinal cord', 'start', 'ink', 500, 14) + kil(63, 117, 151, 115)
-      + T(3, 183, 'BOS', 'start', 'basic', 700) + kil(37, 179, 127, 176, 'basic')
+      + T(3, 183, 'CSF', 'start', 'basic', 700) + kil(37, 179, 127, 176, 'basic')
       + T(3, 243, 'Dura') + kil(44, 239, 112, 238)
       + T(351, 29, 'Epidural space', 'end', 'warn', 650) + kil(260, 35, 211, 108, 'warn')
       + T(351, 157, 'Vein', 'end', 'basic', 700) + kil(314, 153, 234, 153, 'basic')

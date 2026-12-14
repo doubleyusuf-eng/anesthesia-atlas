@@ -412,7 +412,7 @@
 
       const targets=advanced?
         {shock:shocks===0?'Shock 2 J/kg':shocks===1?'Shock 4 J/kg':'Shock ≥4 J/kg',nea:'CPR + drug',cause:'Look for the cause',check:'Rhythm check',pulse:'Check pulse',post:'ROSC'}:
-        {watch:'Monitoring',breath:'Give a breath',pulse:'Check pulse',seen:'Witnessed?',first:'CPR first',cpr:'CPR 30:2',call:'AED first',callAfter:'Call for help',team:'CPR 15:2',aed:'Check rhythm',shock:'Shock + CPR',direct:'KPR',end:'End of cycle'};
+        {watch:'Monitoring',breath:'Give a breath',pulse:'Check pulse',seen:'Witnessed?',first:'CPR first',cpr:'CPR 30:2',call:'AED first',callAfter:'Call for help',team:'CPR 15:2',aed:'Check rhythm',shock:'Shock + CPR',direct:'CPR',end:'End of cycle'};
       const action=advanced?({start:'CPR · O₂ · monitor and defibrillator',shock:afterNea?'CPR · check drug timing':shocks===1?'CPR · IO/IV access':shocks%2===0?'CPR · adrenaline':'CPR · amiodarone or lidocaine',nea:'CPR · IO/IV · adrenaline',cause:'Reversible causes',post:'Post-arrest care'}[node]||'Rhythm and circulation check'):
         ({start:'Breathing and pulse · 10 s at most',breath:'Breath every 3–5 s',pulse:'Check every 2 min',first:'2 min CPR · 30:2',shock:'1 shock → 2 min CPR immediately',direct:'2 min CPR immediately',team:'Second rescuer beside you',cpr:'One rescuer starts compressions'}[node]||'Basic life support');
       // Şok bir eylemdir. Sonraki soru ancak KPR döngüsünden sonra gelir.
@@ -582,7 +582,7 @@
         const start=i?g(0,-5,lungs(.78),.41):g(0,0,chest(.66),.42);
         const ratio=i?'15:2':'30:2 or 15:2';
         out+=txt(d?x:12,d?94:y-51,name,c,d?'middle':'start',16)
-          +event(d?x:77,d?138:y,start,i?'5 soluk':'Compression',c,51)
+          +event(d?x:77,d?138:y,start,i?'5 breaths':'Compression',c,51)
           +txt(d?x:77,d?209:y+71,ratio,'ink','middle',14);
         if(shock){
           const labels=i?['4 J/kg','4 J/kg','4 J/kg']:['2 J/kg','4 J/kg','≥4 J/kg'];
@@ -708,7 +708,7 @@
         +txt(d?257:125,d?171:301,arrest?'No pulse':good?'Good perfusion':'Poor perfusion',good?'clin':'crit')
         +txt(d?257:125,d?282:393,arrest?'No flow':'Relative flow','muted','middle',14);
       const question=arrest?['Organised rhythm','Is there a pulse?']:['Poor perfusion','and rate &lt;60/min?'];
-      const left=arrest?['Check','perfusion']:['KPR',ongoing?'Adrenaline':'Reassess'];
+      const left=arrest?['Check','perfusion']:['CPR',ongoing?'Adrenaline':'Reassess'];
       const right=arrest?['Arrest','algorithm']:good?['Support and monitoring','Oxygen']:['Respiratory support',ongoing?'Adrenaline':'Treat the cause'];
       const x=d?180:441,y=d?363:219;
       return out+txt(x,y-64,arrest?'Pulse check':'After O₂ and ventilation','basic')
@@ -896,7 +896,7 @@
       out+=txt(tx,ty,'Laryngoscopy','muted')
         +txt(tx,ty+28,open?'Air passes':m===4?'Below the cords':m===3?'Above the cords':'No air passes',open?'clin':'warn','middle',16);
       if(m===2)out+=g(tx-52,ty+80,chest(.5-.5*cos(t*10)),.34)
-        +txt(tx+40,ty+67,['30 compressions','Inspect the airway','2 soluk'],'crit','middle',14);
+        +txt(tx+40,ty+67,['30 compressions','Inspect the airway','2 breaths'],'crit','middle',14);
       else if(m===3)out+=g(tx+42,ty+111,forceps(),.93);
       else{
         const width=d?140:187,half=width/2;

@@ -345,7 +345,7 @@
       const dar = r * 0.26, gen = r * 0.62, anormal = d !== 'kort', hed = (h) => (h && anormal ? gen : dar), pr = ara(hed(!hasta), hed(hasta), u);
       const x1 = px - ay, x2 = px + ay, lx = ara(hasta ? x1 : x2, hasta ? x2 : x1, sinir01((c % 3) / 0.35));
       s += S.t(px, S.dar ? 290 : 20, 'Pupil', { a: 'middle', c: 'b' }) + iris(x1, py, r, pr) + iris(x2, py, r, pr) + fener(lx, py - r - L, r + 4);
-      s += S.t(x1, py + r + 18, anormal ? 'intact' : 'right', { a: 'middle', c: 'm' }) + S.t(x2, py + r + 18, anormal ? 'affected' : 'sol', { a: 'middle', c: 'm', renk: anormal ? 'crit' : undefined });
+      s += S.t(x1, py + r + 18, anormal ? 'intact' : 'right', { a: 'middle', c: 'm' }) + S.t(x2, py + r + 18, anormal ? 'affected' : 'left', { a: 'middle', c: 'm', renk: anormal ? 'crit' : undefined });
       const py2 = { aion: 'RAPD or no response', pion: 'RAPD or no response', kort: 'normal response', srao: 'RAPD or no response', rado: 'normal or RAPD' }[d];
       s += S.t(px, S.dar ? 458 : 278, py2, { a: 'middle', c: 'b', renk: d === 'kort' ? 'ok' : 'crit' });
       /* görme alanı */
@@ -358,7 +358,7 @@
         [0.33, 0.66].forEach((z) => { q += `<circle cx="${x}" cy="${y}" r="${n1(rr * z)}" style="fill:none;stroke:var(--muted);stroke-width:1;opacity:.6"/>`; });
         return q + S.cizgi([[x - rr, y], [x + rr, y]], { renk: 'muted', w: 1 }) + S.cizgi([[x, y - rr], [x, y + rr]], { renk: 'muted', w: 1 }); };
       s += S.t(gx, S.dar ? 290 : 20, 'Visual field', { a: 'middle', c: 'b' });
-      if (d === 'kort') s += alan(gx - gr - 3, gy, gr, 'kl32c-al1') + alan(gx + gr + 3, gy, gr, 'kl32c-al2') + S.t(gx - gr - 3, gy + gr + 18, 'sol', { a: 'middle', c: 'm' }) + S.t(gx + gr + 3, gy + gr + 18, 'right', { a: 'middle', c: 'm' });
+      if (d === 'kort') s += alan(gx - gr - 3, gy, gr, 'kl32c-al1') + alan(gx + gr + 3, gy, gr, 'kl32c-al2') + S.t(gx - gr - 3, gy + gr + 18, 'left', { a: 'middle', c: 'm' }) + S.t(gx + gr + 3, gy + gr + 18, 'right', { a: 'middle', c: 'm' });
       else s += alan(gx, gy, gr, 'kl32c-al1');
       s += S.t(gx, S.dar ? 458 : 278, { aion: 'altitudinal loss', pion: 'often no light perception', kort: 'hemianopia', srao: 'usually blind', rado: 'scotoma' }[d], { a: 'middle', c: 'b' });
       return s;
@@ -527,9 +527,9 @@
   };
 
   /* ---------- 12) vitreus gazı ---------- */
-  VIZ.kl32c_gaz = (el) => { const G = { o2: { v: 1.35, et: '+35%', ad: 'O₂' }, hava: { v: 1.5, et: '+50%', ad: 'Hava' }, n2o: { v: 3, et: '&gt;3-fold', ad: 'N₂O + O₂' } };
+  VIZ.kl32c_gaz = (el) => { const G = { o2: { v: 1.35, et: '+35%', ad: 'O₂' }, hava: { v: 1.5, et: '+50%', ad: 'Air' }, n2o: { v: 3, et: '&gt;3-fold', ad: 'N₂O + O₂' } };
     return SEKIL.sahne(el, { vb: [640, 380], vbDar: [360, 560], hareket: true, sure: 9, baslik: 'Intraocular gas bubble by inhaled gas',
-      secenek: { id: 'g', ad: 'Inhaled gas', liste: [{ d: 'o2', ad: 'O₂' }, { d: 'hava', ad: 'Hava' }, { d: 'n2o', ad: 'N₂O + O₂' }] },
+      secenek: { id: 'g', ad: 'Inhaled gas', liste: [{ d: 'o2', ad: 'O₂' }, { d: 'hava', ad: 'Air' }, { d: 'n2o', ad: 'N₂O + O₂' }] },
       ciz: (S, t, p) => {
         const q = G[p.g], u = sinir01((t - 0.6) / 4), hac = ara(1, q.v, u), r0 = 24, r = r0 * Math.cbrt(hac), n2o = p.g === 'n2o', tik = n2o && u > 0.75;
         const ex = S.dar ? 150 : 140, ey = S.dar ? 134 : 142, k = S.dar ? 1.15 : 1.3, kab = (rr) => -61 + rr;
@@ -540,7 +540,7 @@
         /* hacim karşılaştırması */
         const hx = S.dar ? 12 : 382, hw = S.dar ? 336 : 244, hy = S.dar ? 290 : 40, rh = S.dar ? 33 : 44, bw = hw - 130;
         s += S.t(hx, hy, 'Volume of the SF₆ bubble', { c: 'b' });
-        [['Baseline', 1, '1', ''], ['O₂', 1.35, '+35%', 'o2'], ['Hava', 1.5, '+50%', 'hava'], ['N₂O + O₂', 3, '&gt;3-fold', 'n2o']].forEach((z, i) => { const y = hy + 12 + i * rh, on = z[3] === p.g, w = bw * z[1] / 3, c = z[3] === 'n2o' ? 'crit' : on ? 'accent' : 'muted', gw = on ? bw * hac / 3 : w;
+        [['Baseline', 1, '1', ''], ['O₂', 1.35, '+35%', 'o2'], ['Air', 1.5, '+50%', 'hava'], ['N₂O + O₂', 3, '&gt;3-fold', 'n2o']].forEach((z, i) => { const y = hy + 12 + i * rh, on = z[3] === p.g, w = bw * z[1] / 3, c = z[3] === 'n2o' ? 'crit' : on ? 'accent' : 'muted', gw = on ? bw * hac / 3 : w;
           s += S.t(hx, y + 20, z[0], { c: on ? 'b' : '' }) + `<g style="opacity:${on || !i ? 1 : 0.5}">` + dik(hx + 72, y + 5, gw, rh - 14, 5, SEKIL.renk(c), '', 0) + '</g>' + (z[3] === 'n2o' ? yol(`M${n1(hx + 72 + gw)} ${y + 5}l7 ${n1((rh - 14) / 4)}l-7 ${n1((rh - 14) / 4)}l7 ${n1((rh - 14) / 4)}l-7 ${n1((rh - 14) / 4)}Z`, SEKIL.renk(c), '', 0, `opacity:${on ? 1 : 0.5}`) : '') + S.t(hx + 72 + Math.max(gw, w) + 11, y + 20, z[2], { c: 'b', renk: z[3] === 'n2o' ? 'crit' : undefined }); });
         s += S.cizgi([[hx + 72 + bw / 3, hy + 10], [hx + 72 + bw / 3, hy + 12 + rh * 4]], { renk: 'ink', w: 1.2, kesik: true });
         /* gün çizgisi */

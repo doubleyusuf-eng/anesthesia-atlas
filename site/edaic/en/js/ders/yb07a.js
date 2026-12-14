@@ -617,7 +617,7 @@
         const nk = { b: 'Swollen brain, mass and rigid skull', a: 'ICP and MAP may fall', d: 'Ventricle shrinks', h: 'Arterioles constrict', m: 'Water is drawn from tissue into the vessel', s: 'MAP may fall with a barbiturate', k: 'The skull is no longer a closed box' }[k];
         a += S.t(180, 366, nk, { a: 'middle', c: 'b' });
         // hacimler kabı
-        const AD = ['Brain tissue', 'Arterial blood', 'Venous blood', 'BOS'], H = [96, 22, 30, 26], C = ['warn', 'crit', 'clin', 'basic']; let y = 220;
+        const AD = ['Brain tissue', 'Arterial blood', 'Venous blood', 'CSF'], H = [96, 22, 30, 26], C = ['warn', 'crit', 'clin', 'basic']; let y = 220;
         let b = `<path d="M14 18V214Q14 226 26 226H88Q100 226 100 214V18" class="yb07a-cam"/>`;
         d.slice(0, 4).forEach((v, i) => { const h = H[i] * v; y -= h; b += `<rect x="17" y="${f(y)}" width="80" height="${f(Math.max(1, h - 1.5))}" rx="3" style="fill:${S.renk(C[i])};opacity:${i ? 0.8 : 0.45}"/>` + S.t(107, y + h / 2 + 5, AD[i], { c: Math.abs(D[k][i] - 1) > 0.07 ? 'b k' : 'k m' }); });
         b += S.cizgi([[6, 46], [100, 46]], { w: 1.6, kesik: true, renk: 'muted' });

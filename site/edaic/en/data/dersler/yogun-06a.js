@@ -305,8 +305,8 @@ VERI.sorular = VERI.sorular || {};
     <tbody>
       ${satir('I', '≥6', '92%', '>5', '75%')}
       ${satir('II', '3–5', '76%', '1–5', '58%')}
-      ${satir('III', '−1 ile 2', '57%', '−4 ile 0', '42%')}
-      ${satir('IV', '−5 ile −2', '33%', '−9 ile −5', '30%')}
+      ${satir('III', '−1 to 2', '57%', '−4 to 0', '42%')}
+      ${satir('IV', '−5 to −2', '33%', '−9 to −5', '30%')}
       ${satir('V', '≤−6', '18%', '≤−10', '18%')}
     </tbody></table></div>
   <div class="note plain"><b>Atlas note.</b> The book's weight ranges overlap at 65 kg. In ELSO's SAVE calculator the first weight group is &lt;65 kg, and 65 kg falls in the second group, scoring 2 points.</div>
