@@ -720,3 +720,6 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 .page p, .page li, .page dd { overflow-wrap: break-word; }
 
 .cev-not { margin: 20px auto 0; width: calc(100% - 32px); padding: 10px 14px; border-radius: 10px; background: var(--warn-soft, var(--accent-soft)); color: var(--ink); font-size: 15px; }
+
+/* İspanyolca uzun sözcükler: dar ekranda tabloda hecele */
+@media (max-width: 480px) { :lang(es) .tbl :is(td, th) { hyphens: auto; overflow-wrap: anywhere; } }

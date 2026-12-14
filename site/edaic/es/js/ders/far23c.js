@@ -186,7 +186,7 @@
         }
       }
       art += helix(S, 18, 182 - Math.round(split * 7)) + at(split * 5, split * 5, helix(S, 182 + Math.round(split * 7), 316));
-      return art + label(S, 27, 189, 'DNA', 'start') + path(S, 'M50 174 l10 -18', 'muted', 'none', 1)
+      return art + label(S, 27, 189, 'ADN', 'start') + path(S, 'M50 174 l10 -18', 'muted', 'none', 1)
         + (split ? label(S, 205, 193, 'Rotura de cadena') + path(S, 'M198 176 l-12 -22', 'crit', 'none', 1) : '');
     });
 })();

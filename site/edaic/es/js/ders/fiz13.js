@@ -766,8 +766,8 @@
         const et = (V, t) => `<text class="f13-lb2" x="${ax}" y="${(yv(V) + 4).toFixed(1)}" text-anchor="${an}" style="fill:${d.renk}">${t}</text>`;
         let h = `<rect class="f13-vrv" x="${x}" y="${yv(d.rv).toFixed(1)}" width="${w}" height="${(yv(0) - yv(d.rv)).toFixed(1)}" rx="3"/>`;
         h += `<rect x="${x}" y="${yv(d.tlc).toFixed(1)}" width="${w}" height="${(yv(d.rv) - yv(d.tlc)).toFixed(1)}" rx="3" style="fill:${d.soft};stroke:${d.renk};stroke-width:1.6"/>`;
-        h += et(d.tlc, 'TLC') + et(d.rv, 'RV');
-        if (d.frc) h += `<line class="f13-frcc" x1="${x - 3}" x2="${x + w + 3}" y1="${yv(d.frc).toFixed(1)}" y2="${yv(d.frc).toFixed(1)}" style="stroke:${d.renk}"/>` + et(d.frc, 'FRC');
+        h += et(d.tlc, 'CPT') + et(d.rv, 'VR');
+        if (d.frc) h += `<line class="f13-frcc" x1="${x - 3}" x2="${x + w + 3}" y1="${yv(d.frc).toFixed(1)}" y2="${yv(d.frc).toFixed(1)}" style="stroke:${d.renk}"/>` + et(d.frc, 'CRF');
         h += `<text class="f13-ax" x="${x + w / 2}" y="226" text-anchor="middle">${d === H.normal ? 'Normal' : d.kisa}</text>`;
         return h;
       };

@@ -170,7 +170,7 @@
       const cx=S.w/2,w=S.dar?308:480,x=(S.w-w)/2;
       let s=S.kutu(x,15,w,62,{yazi:['Hígado → plasminógeno','Se une a la red del coágulo'],dolgu:'basic-soft',renk:'basic'});
       s+=S.ok([[cx,82],[cx,162]],{renk:p.durum==='txa'?'line':'accent',kesik:p.durum==='txa'});
-      s+=S.t(cx+13,108,p.durum==='txa'?['TXA','inhibe']:p.durum==='tromboliz'?['Alteplasa /','estreptoquinasa ↑']:['Endotelio','t-PA'],{c:'b'});
+      s+=S.t(cx+13,108,p.durum==='txa'?['ATX','inhibe']:p.durum==='tromboliz'?['Alteplasa /','estreptoquinasa ↑']:['Endotelio','t-PA'],{c:'b'});
       if(p.durum==='txa')s+=S.cizgi([[cx-12,124],[cx+12,124]],{renk:'crit',w:4});
       s+=S.kutu(x,172,w,55,{yazi:'Plasmina',dolgu:'accent-soft',renk:'accent'});
       s+=S.ok([[cx,232],[cx,267]],{renk:'accent'});

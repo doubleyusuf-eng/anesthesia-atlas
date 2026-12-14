@@ -484,7 +484,7 @@
       <div class="f20-st-alt">
         <div data-o="a1" class="f20-st-k"><button type="button" class="btn" data-a="ekle">Añadir 500 mL</button><span class="f20-not" data-o="nsay"></span></div>
         <div data-o="a3" class="f20-st-k f20-st-k3">
-          ${segH('Selec. rápida', 'q', [['0', 'Volumen bajo'], ['5', 'FRC'], ['20', 'Volumen alto']])}
+          ${segH('Selec. rápida', 'q', [['0', 'Volumen bajo'], ['5', 'CRF'], ['20', 'Volumen alto']])}
           <div class="f20-rngs">${rng('x', 'Presión intrapleural (más negativa hacia la derecha)', -5, 35, 0.5, 5, 'Presión intrapleural, cmH₂O; más negativa hacia la derecha')}</div>
         </div>
       </div>
@@ -528,7 +528,7 @@
           ${bant(5, 0, 'f20-st-bk')}${bant(-5, -10, 'f20-st-by')}${bant(-20, -35, 'f20-st-bk')}
         </g>
         <g data-t="bantAd">${bAd(5, 0, d ? 'plana' : 'volumen bajo', 'plana')}${bAd(-5, -10, d ? 'pend. máx.' : 'rango normal', 'pend. máx.')}${bAd(-20, -35, d ? 'plana' : 'volumen alto', 'plana')}</g>
-        ${[[1.5, 'VR 1,5'], [3, 'CRF 3,0'], [6, 'TLC 6,0']].map(([v, l]) => `<line class="f20-st-ref" x1="${g.x0}" x2="${g.x1}" y1="${n2(Y(v))}" y2="${n2(Y(v))}"/><text class="f20-sm" x="${g.x1 - 4}" y="${n2(Y(v) - 5)}" text-anchor="end">${l}</text>`).join('')}
+        ${[[1.5, 'VR 1,5'], [3, 'CRF 3,0'], [6, 'CPT 6,0']].map(([v, l]) => `<line class="f20-st-ref" x1="${g.x0}" x2="${g.x1}" y1="${n2(Y(v))}" y2="${n2(Y(v))}"/><text class="f20-sm" x="${g.x1 - 4}" y="${n2(Y(v) - 5)}" text-anchor="end">${l}</text>`).join('')}
         <line class="f20-ax" x1="${g.x0}" y1="${g.y0}" x2="${g.x1}" y2="${g.y0}"/><line class="f20-ax" x1="${g.x0}" y1="${g.y1}" x2="${g.x0}" y2="${g.y0}"/>
         ${[5, 0, -5, -10, -15, -20, -25, -30, -35].map((p) => `<line class="f20-tik" x1="${n2(X(p))}" x2="${n2(X(p))}" y1="${g.y0}" y2="${g.y0 + 5}"/>`).join('')}
         ${xt.map((p) => `<text class="f20-tk" x="${n2(X(p))}" y="${g.y0 + 18}" text-anchor="middle">${p > 0 ? '+' + p : fmt(p, 0)}</text>`).join('')}
@@ -762,7 +762,7 @@
         ${xl.map((p) => `<text class="f20-tk" x="${n2(X(p))}" y="${g.y0 + 18}" text-anchor="middle">${fmt(p, 0)}</text>`).join('')}
         ${d ? `<text class="f20-sm" x="${(g.x0 + g.x1) / 2}" y="${g.y0 + 36}" text-anchor="middle">Presión intrapleural (cmH₂O) → más negativa</text>`
           : `<text class="f20-sm" x="390" y="${g.y0 + 38}" text-anchor="middle">Presión intrapleural (cmH₂O)</text><text class="f20-sm" x="${g.x1}" y="${g.y0 + 38}" text-anchor="end">→ más negativa</text>`}
-        ${[[3, '3,0', 'FRC'], [3.5, '3,5', 'CRF + VT']].map(([v, l, k]) => `<line class="f20-st-ref" x1="${g.x0}" x2="${g.x1}" y1="${n2(Y(v))}" y2="${n2(Y(v))}"/><line class="f20-tik" x1="${g.x0 - 5}" x2="${g.x0}" y1="${n2(Y(v))}" y2="${n2(Y(v))}"/><text class="f20-tk" x="${g.x0 - 8}" y="${n2(Y(v) + 4)}" text-anchor="end">${l}</text><text class="f20-sm" x="${d ? g.x0 + 4 : g.x1 - 4}" y="${n2(Y(v) - 5)}" text-anchor="${d ? 'start' : 'end'}">${k}</text>`).join('')}
+        ${[[3, '3,0', 'CRF'], [3.5, '3,5', 'CRF + VT']].map(([v, l, k]) => `<line class="f20-st-ref" x1="${g.x0}" x2="${g.x1}" y1="${n2(Y(v))}" y2="${n2(Y(v))}"/><line class="f20-tik" x1="${g.x0 - 5}" x2="${g.x0}" y1="${n2(Y(v))}" y2="${n2(Y(v))}"/><text class="f20-tk" x="${g.x0 - 8}" y="${n2(Y(v) + 4)}" text-anchor="end">${l}</text><text class="f20-sm" x="${d ? g.x0 + 4 : g.x1 - 4}" y="${n2(Y(v) - 5)}" text-anchor="${d ? 'start' : 'end'}">${k}</text>`).join('')}
         <line class="f20-ax" x1="${g.x0}" y1="${g.y0}" x2="${g.x1}" y2="${g.y0}"/><line class="f20-ax" x1="${g.x0}" y1="${g.y1}" x2="${g.x0}" y2="${g.y0}"/>
         <text class="f20-sm" transform="translate(${d ? 12 : 22} ${(g.y0 + g.y1) / 2}) rotate(-90)" text-anchor="middle">Volumen pulmonar (L)</text>
         <g clip-path="url(#${id})">

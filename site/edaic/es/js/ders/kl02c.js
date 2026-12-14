@@ -367,7 +367,7 @@
     for (let i = 0; i < 6; i++) s += `<rect x="64" y="${212 + i * 24}" width="18" height="14" rx="6" style="fill:${S.renk('basic-soft')};stroke:${S.renk('basic')};stroke-width:1.4"/>`;
     s += P(S, 'M176 0 C174 40 172 80 170 118 M184 204 L184 360', { s: 'crit', w: 2 });
     s += P(S, 'M196 204 L226 204 L226 360 L196 360 Z', { f: 'crit-soft', s: 'crit', w: 1.2, op: 0.8 });
-    s += S.t(130, 300, 'Tráquea', { a: 'middle', c: 'k m' }) + S.t(230, 300, ['Eso-', 'fagus'], { c: 'k m' });
+    s += S.t(130, 300, 'Tráquea', { a: 'middle', c: 'k m' }) + S.t(230, 300, ['Esó-', 'fago'], { c: 'k m' });
     s += S.t(90, 112, 'Tiroides', { c: 'k m' }) + S.t(200, 160, 'Cricoides', { c: 'k m' });
     return s;
   }

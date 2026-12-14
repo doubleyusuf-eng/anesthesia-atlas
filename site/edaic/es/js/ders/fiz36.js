@@ -186,7 +186,7 @@
     { ad: '1 Difusión', cap: '<b>Difusión simple.</b> Las moléculas liposolubles pequeñas, como el O₂, el CO₂ y los anestésicos, atraviesan la membrana celular; las moléculas hidrosolubles pequeñas pasan por los poros o por los espacios intercelulares. La velocidad depende sobre todo de la diferencia de concentración (presión parcial) a ambos lados de la pared: ley de Fick. [[K1 s. 158]]',
       lej: [['var(--crit)', 'O₂'], ['var(--ok)', 'anestésico'], ['var(--c-clin)', 'CO₂ (sentido opuesto)'], ['var(--c-basic)', 'hidrosoluble pequeña']], not: 'Velocidad ∝ diferencia de concentración (presión parcial) · ley de Fick, Capítulo 10', grad: 1 },
     { ad: '2 Flujo masivo', cap: '<b>Flujo masivo.</b> El agua se filtra por los poros llenos de líquido de la célula (fenestraciones) o entre las células y arrastra sustancias disueltas, como los electrolitos. Es especialmente importante en los capilares fenestrados del glomérulo; su sentido lo determinan las fuerzas de Starling. [[K1 s. 158–159]]',
-      lej: [['var(--c-basic)', 'su'], ['var(--accent)', 'electrolito (Na⁺, Cl⁻)']], not: 'agua + sustancias disueltas · sentido según las fuerzas de Starling' },
+      lej: [['var(--c-basic)', 'agua'], ['var(--accent)', 'electrolito (Na⁺, Cl⁻)']], not: 'agua + sustancias disueltas · sentido según las fuerzas de Starling' },
     { ad: '3 Pinocitosis', cap: '<b>Pinocitosis.</b> Una endocitosis que consume energía: la membrana envuelve la sustancia presente en la luz y forma una vesícula que atraviesa la célula y libera su contenido en el intersticio (Capítulo 4). Su contribución al intercambio es pequeña. [[K1 s. 159]]',
       lej: [['var(--warn)', 'sustancia transportada']], not: 'consume energía (ATP) · contribución pequeña al intercambio' },
     { ad: '4 Flujo en bolo', cap: '<b>Flujo en bolo.</b> El capilar es tan estrecho como un eritrocito (≈ 7 μm): el eritrocito cabe deformándose y el flujo se divide en bolos sucesivos de eritrocitos y de plasma. La mezcla dentro de los bolos facilita el intercambio, y la viscosidad efectiva aumenta solo ≈ 30%. [[K1 s. 159]]',
@@ -833,7 +833,7 @@
           const pcx = c2 > 0 ? lerp(tmx + 14, tmx + (dar ? 34 : 60), c2) : lerp(tmx + (dar ? 56 : 110), tmx + 14, b), pcy = c2 > 0 ? lerp(LB - 28, LB - 70, c2) : lerp(50, LB - 28, b);
           yer(ref.pc, pcx, pcy);
           const etkin = u >= 0.55;
-          ref.pcC.setAttribute('class', etkin ? 'f36-pc etkin' : 'f36-pc'); ref.pcT.textContent = etkin ? 'APC' : 'PC';
+          ref.pcC.setAttribute('class', etkin ? 'f36-pc etkin' : 'f36-pc'); ref.pcT.textContent = etkin ? 'PCA' : 'PC';
           ref.apcT.forEach((e2, i) => { txt(e2, pcx + 13, pcy - 2 + i * 14); e2.style.opacity = seg01(u, 0.7, 0.85); });
           const at = ease(seg01(u, 0, 0.35));
           const atx = lerp(hsx + (dar ? 40 : 70), hsx, at), aty = lerp(46, LB - 44, at);

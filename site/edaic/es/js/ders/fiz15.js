@@ -436,7 +436,7 @@
   /* ================= 3 · Apeksten tabana: V̇, Q̇ ve V̇/Q̇ ================= */
   VIZ.f15_egim = (el) => {
     const cap = capOf(el);
-    const AD = ['Base', 'Alt', 'Medioinferior', 'Mediosuperior', 'Superior', 'Vértice'], W8 = [1.3, 1.25, 1.15, 1, 0.8, 0.5];
+    const AD = ['Base', 'Inferior', 'Medioinferior', 'Mediosuperior', 'Superior', 'Vértice'], W8 = [1.3, 1.25, 1.15, 1, 0.8, 0.5];
     const D = AD.map((ad, i) => ({ ad, q: 0.12 - 0.021 * i, v: 0.072 - 0.0045 * i, w: W8[i] }));
     const sq = D.reduce((a, d) => a + d.w * d.q, 0), sv = D.reduce((a, d) => a + d.w * d.v, 0);
     D.forEach((d) => { d.vq = d.v / d.q; d.pq = (100 * d.w * d.q) / sq; d.pv = (100 * d.w * d.v) / sv; });
@@ -1215,10 +1215,10 @@
     /* kısa etiket: satırlar, konum [x, ilk satır y], hiza, (isteğe bağlı) gösterge çizgisi */
     const KISA = {
       ua: [['vía aérea sup. estrechada'], [230, 33], 'start'],
-      yab: [['en el bronquio', 'cuerpo extraño'], [110, 170], 'end'],
-      pno: [['llenos de líquido', 'alvéolos'], [318, 252], 'start'],
+      yab: [['cuerpo extraño', 'en el bronquio'], [110, 170], 'end'],
+      pno: [['alvéolos', 'llenos de líquido'], [318, 252], 'start'],
       ptx: [['aire', 'en el espacio pleural'], [398, 40], 'end', [352, 64, 318, 146]],
-      atl: [['colapsado', 'alvéolos'], [24, 284], 'start', [86, 278, 128, 238]],
+      atl: [['alvéolos', 'colapsados'], [24, 284], 'start', [86, 278, 128, 238]],
       ards: [['SDRA'], [332, 98], 'start'],
       amf: [['enfisema'], [272, 70], 'start'],
       tav: [['no se ventila,', 'la perfusión continúa'], [398, 40], 'end', [318, 64, 222, 110]],
@@ -1305,7 +1305,7 @@
       s += `<g data-p="kalp"><g class="f15-ne-kalp" style="transform-origin:200px 247px"><ellipse class="f15-ne-kalp-z" cx="200" cy="247" rx="35" ry="29"/>
         <path class="f15-ne-sv" d="M200 218 A35 29 0 0 0 200 276 Z" style="transform-origin:200px 247px"/>
         <ellipse class="f15-ne-mod f15-ne-enf" data-m="sve" cx="171" cy="247" rx="6" ry="16" style="fill:url(#f15-ne-tar-${id})"/>
-        <text class="f15-ne-et f15-ne-svt" x="186" y="252" text-anchor="middle">SV</text></g></g>`;
+        <text class="f15-ne-et f15-ne-svt" x="186" y="252" text-anchor="middle">VD</text></g></g>`;
       s += `<g data-p="pa"><path class="f15-ne-pa" d="M189 226 L196 207 L200 194" style="--w:8"/></g>`;
       /* genel etiketler */
       const et = (p, x, y, t, a, ok) => `<g class="f15-ne-etg" data-p="${p}">${ok ? `<line class="f15-ne-ok" x1="${ok[0]}" y1="${ok[1]}" x2="${ok[2]}" y2="${ok[3]}"/>` : ''}<text class="f15-ne-et f15-hale" x="${x}" y="${y}" text-anchor="${a}">${t}</text></g>`;

@@ -344,7 +344,7 @@
         const yN = dar ? 22 : 20, yC = dar ? 46 : 40;
         const svN = $('.f31-svN'), svC = $('.f31-svC'), tN = $('.f31-svNt'), tC = $('.f31-svCt');
         svN.style.display = tN.style.display = fark ? '' : 'none';
-        [[svN, tN, MN, yN, 'VS 70'], [svC, tC, m, yC, `SV ${tam(m.SV)}`]].forEach(([l, t, mm, yp, txt]) => {
+        [[svN, tN, MN, yN, 'VS 70'], [svC, tC, m, yC, `VS ${tam(m.SV)}`]].forEach(([l, t, mm, yp, txt]) => {
           l.setAttribute('x1', X(mm.ESV) + 3); l.setAttribute('x2', X(mm.EDV) - 3); l.setAttribute('y1', svY(yp)); l.setAttribute('y2', svY(yp));
           t.setAttribute('x', (X(mm.ESV) + X(mm.EDV)) / 2); t.setAttribute('y', svY(yp) - 6); t.textContent = txt;
         });
@@ -623,7 +623,7 @@
         const svy = Y(dar ? 40 : 30), sl = $('.f31-svC'), st = $('.f31-svCt');
         sl.setAttribute('x1', X(m.ESV) + 3); sl.setAttribute('x2', X(m.EDV) - 3); sl.setAttribute('y1', svy); sl.setAttribute('y2', svy);
         st.setAttribute('x', (X(m.ESV) + X(m.EDV)) / 2); st.setAttribute('y', svy - 6);
-        st.textContent = sec === 'N' ? `SV ${tam(m.SV)} mL` : `VS ${tam(m.SV)} · disminuye`;
+        st.textContent = sec === 'N' ? `VS ${tam(m.SV)} mL` : `VS ${tam(m.SV)} · disminuye`;
         // notlar
         let n = [];
         if (sec === 'sis') {

@@ -156,7 +156,7 @@
       let s = '';
       if (p.tur === 'hepsi') {
         s += S.t(X(2.96), Y(35.55), S.dar ? 'Neuroaxial' : 'Solo bloqueo neuroaxial', { a: 'end', c: 'b k', renk: 'ok' });
-        s += S.t(X(2.96), Y(34.48), S.dar ? 'GA' : 'Anestesia general (AG)', { a: 'end', c: 'b k', renk: 'accent' });
+        s += S.t(X(2.96), Y(34.48), S.dar ? 'AG' : 'Anestesia general (AG)', { a: 'end', c: 'b k', renk: 'accent' });
         s += S.t(X(2.96), Y(32.25), S.dar ? 'AG + neuroaxial' : 'AG + neuroaxial combinadas', { a: 'end', c: 'b k', renk: 'crit' });
       } else if (p.tur === 'ga') {
         s += S.t(X(2.96), Y(34.48), 'AG · hay meseta', { a: 'end', c: 'b k', renk: 'accent' });

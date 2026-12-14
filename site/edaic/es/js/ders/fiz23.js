@@ -403,7 +403,7 @@
     const SA = S_O2(13);
     const KIP = {
       normal: { ad: 'Normal', m: 1, not: 'TIVA, N₂O, volátiles ≤ 1 CAM' },
-      azal: { ad: 'Reducida', m: 0.5, not: 'volatil > 1 CAM, alcalosis, hipocapnia, vasodilatadores (nitratos, nitroprusiato sódico, NO), broncodilatadores' },
+      azal: { ad: 'Reducida', m: 0.5, not: 'volátil > 1 CAM, alcalosis, hipocapnia, vasodilatadores (nitratos, nitroprusiato sódico, NO), broncodilatadores' },
       guc: { ad: 'Potenciada', m: 1.2, not: 'acidosis, hipercapnia' },
       yok: { ad: 'Ausente (teórico)', m: 0, not: 'a modo de comparación' },
     };
@@ -1030,7 +1030,7 @@
         if (s.t0 > Tn || son2 < t0) continue;
         let x = X(s.t0);
         if (x < pl.x0 + 4) { if (X(son2) < pl.x0 + 60) continue; x = pl.x0 + 4; }
-        h += T(x + 4, pl.y0 + 14, 'f23-iz-et on', s.w, 'start');
+        h += T(x + 4, pl.y0 + 14, 'f23-iz-et on', ({RA:'AD',RV:'VD',PA:'AP',PCWP:'PCP'})[s.w], 'start');
         if (s.t0 > t0 && i > 0) h += `<line class="f23-ayrac" x1="${r1(X(s.t0))}" x2="${r1(X(s.t0))}" y1="${pl.y0}" y2="${pl.y1}"/>`;
       }
       E.et.innerHTML = h;

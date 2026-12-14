@@ -356,9 +356,9 @@
       <p class="f62-dkn" data-o="du"></p>`;
     const $ = (s) => el.querySelector(s);
     const lum = $('.f62-lum'), ghost = $('.f62-ghost'), lok = $('.f62-lok'), bars = $('.f62-bars'), wv = $('.f62-wv'), wallT = $('.f62-wallT'), go = $('[data-o=go]');
-    const ST = [['superior', 108], ['medio', 215], ['alt', 318], ['LOS', 388]];
+    const ST = [['superior', 108], ['medio', 215], ['inferior', 318], ['LOS', 388]];
     const bc = ST.map(([ad, y]) => {
-      mk('text', { x: 232, y: y + 4, class: 'f62-s' }, bars).textContent = ad;
+      mk('text', { x: 232, y: y + 4, class: 'f62-s' }, bars).textContent = ad === 'LOS' ? 'EEI' : ad;
       return mk('rect', { x: 262, y: y - 6, height: 12, rx: 3, fill: ad === 'LOS' ? 'var(--warn)' : 'var(--accent)' }, bars);
     });
     // zaman çizelgesi: dalga y, lokma y, LOS gevşeme (0 kapalı..1 açık), ÜÖS açık, gerilme

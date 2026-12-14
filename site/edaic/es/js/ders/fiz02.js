@@ -549,7 +549,7 @@
   /* ---------- 5. Hücre tipleri: yapı işlevi izler ---------- */
   VIZ.f02_tip = (el) => {
     const SAT = [['cek', 'Núcleo'], ['ger', 'RE rugoso'], ['der', 'RE liso'], ['mito', 'Mitocondria'], ['lizo', 'Lisosoma']];
-    const v = ['v', 'var'];
+    const v = ['v', 'presente'];
     const TIP = {
       plazma: { ad: 'Célula plasmática', d: { cek: ['v', 'uno'], ger: ['b', 'evidente'], der: v, mito: v, lizo: v },
         cap: '<b>Célula plasmática: producción de anticuerpos.</b> La célula plasmática produce gran cantidad de proteínas (anticuerpos). Por eso destaca en ella el RE rugoso, donde se sintetizan las proteínas. En las células que sintetizan muchas proteínas los nucléolos también son más abundantes. [[K1 s. 7–8]]' },
@@ -647,7 +647,7 @@
     const [mx1, my1] = pt(146, -35), [mx2, my2] = pt(80, -35);
     /* etiketler: [parça, satırlar, y, hedef x, hedef y] */
     const LB = [['por', ['Poros nucleares'], 45, ...pt(R1 + 2, 255)], ['zarf', ['Envoltura nuclear', '(doble membrana)'], 95, ...pt(R1, 188)],
-      ['dna', ['DNA'], 150, 268, 150], ['nukleol', ['Nucléolo'], 205, 348, 192], ['nukleo', ['Nucleoplasma'], 252, 300, 232]];
+      ['dna', ['ADN'], 150, 268, 150], ['nukleol', ['Nucléolo'], 205, 348, 192], ['nukleo', ['Nucleoplasma'], 252, 300, 232]];
     const lbl = LB.map(([k, sat, y, tx, ty]) => `<g class="f02-ckl" data-p="${k}" role="button" tabindex="0" aria-pressed="false">
         <rect x="0" y="${y - 22 - (sat.length - 1) * 9}" width="${tx - 0}" height="${30 + (sat.length - 1) * 18}" class="f02-hit-f"/>
         ${sat.map((t, i) => `<text x="170" y="${y + 5 - (sat.length - 1) * 9 + i * 18}" text-anchor="end">${t}</text>`).join('')}

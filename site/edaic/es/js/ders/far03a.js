@@ -196,7 +196,7 @@
       const boundary=`M${edge+29} 24Q${edge-2} 49 ${edge-5} 91M${edge-8} 144Q${edge-12} 210 ${edge+23} 249`;
       let s=path(S,boundary,'none','basic',6)+group(8,0,path(S,boundary,'none','basic',2))
         +label(S,cyt,33,'Citoplasma')+label(S,promoter+8,33,'Núcleo')
-        +dna(S,promoter-40,174)+label(S,promoter,211,trans?'Promotor del ADN':'DNA')
+        +dna(S,promoter-40,174)+label(S,promoter,211,trans?'Promotor del ADN':'ADN')
         +protein(S,x,y,'basic',rest?1.05:.92);
       if(!trans) s+=protein(S,cyt-27-(rest?0:20*u),130+(rest?0:36*u),'accent',.68)
         +label(S,cyt,210,'Proteína inhibidora');

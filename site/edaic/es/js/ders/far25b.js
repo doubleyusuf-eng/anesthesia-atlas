@@ -97,7 +97,7 @@
     'La inhibición de SGLT-2 reduce la reabsorción de glucosa en el túbulo proximal. Más glucosa permanece en el líquido tubular. [[K3 s. 396]]',
   ], (S, t, renal) => {
     if (!renal) return membrane(S, [62, 174, 288]) + channel(S, 62, true) + channel(S, 174, false)
-      + label(S, 64, 52, ['Dependiente de ATP', 'Canal de K⁺']) + label(S, 172, 70, 'Ca²⁺')
+      + label(S, 64, 52, ['Canal de K⁺', 'dependiente de ATP']) + label(S, 172, 70, 'Ca²⁺')
       + flow(S, [ [173, 82], [174, 134], [174, 183] ], t, 'clin', 4)
       + label(S, 285, 62, 'Insulina') + secretion(S, t, 288)
       + label(S, 61, 189, 'Cerrado', 'clin') + label(S, 176, 216, 'Célula β');
@@ -137,7 +137,7 @@
       + receptor(S, 217, 125) + label(S, 270, 112, 'PPARγ')
       + label(S, 175, 27, 'Pioglitazona', 'clin')
       + S.ok([ [183, 37], [215, 101] ], { renk: 'clin' }) + peptide(S, 183 + u * 32, 38 + u * 62, 'clin')
-      + label(S, 202, 179, 'DNA') + label(S, 182, 228, 'Sensibilidad a la insulina ↑', 'basic');
+      + label(S, 202, 179, 'ADN') + label(S, 182, 228, 'Sensibilidad a la insulina ↑', 'basic');
   });
 
   function decision(S, longer) {

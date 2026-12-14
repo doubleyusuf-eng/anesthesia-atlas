@@ -32,7 +32,7 @@ VERI.sorular['fiz06-3'] = {
   ],
 };
 
-const D6_NAV = [['d06-yapi', 'Estructuras y funciones'], ['d06-aciklik', 'Faringe y sueño'], ['d06-osa', 'OSA'], ['d06-anestezi', 'AOS y anestesia'], ['d06-hfno', 'HFNO'], ['d06-p1', 'Part I'], ['d06-p2', 'Part II'], ['d06-ozet', 'Resumen']];
+const D6_NAV = [['d06-yapi', 'Estructuras y funciones'], ['d06-aciklik', 'Faringe y sueño'], ['d06-osa', 'AOS'], ['d06-anestezi', 'AOS y anestesia'], ['d06-hfno', 'OAF'], ['d06-p1', 'Part I'], ['d06-p2', 'Part II'], ['d06-ozet', 'Resumen']];
 
 SAYFALAR['dersler/fizyoloji/06'] = {
   grup: 'dersler', eyebrow: 'Fisiología · Parte 2 · Fisiología respiratoria · Capítulo 6', baslik: 'Vía aérea superior',

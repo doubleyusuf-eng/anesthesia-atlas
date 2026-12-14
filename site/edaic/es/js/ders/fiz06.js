@@ -431,8 +431,8 @@
       for (let i = 1; i <= n; i++) {
         if (i === n || D[i].f !== D[bas].f) {
           const x1 = +X(bas), x2 = +X(i - 1), w = Math.max(0, x2 - x1);
-          if (D[bas].f === 'apne') ap += `<rect x="${x1}" y="${G.top - 2}" width="${w}" height="${G.bot - G.top + 4}" rx="3"/>${w > 34 ? `<text x="${(x1 + x2) / 2}" y="${LN.ak.y + 13}" text-anchor="middle">apne</text>` : ''}`;
-          if (D[bas].f === 'uyanma') { uy += `<rect x="${x1}" y="${LN.f.y + 2}" width="${w}" height="${LN.f.h - 4}" rx="3"/>${w > 40 ? `<text x="${(x1 + x2) / 2}" y="${LN.f.y + LN.f.h / 2 + 4}" text-anchor="middle">uyanma</text>` : ''}`; say++; }
+          if (D[bas].f === 'apne') ap += `<rect x="${x1}" y="${G.top - 2}" width="${w}" height="${G.bot - G.top + 4}" rx="3"/>${w > 34 ? `<text x="${(x1 + x2) / 2}" y="${LN.ak.y + 13}" text-anchor="middle">apnea</text>` : ''}`;
+          if (D[bas].f === 'uyanma') { uy += `<rect x="${x1}" y="${LN.f.y + 2}" width="${w}" height="${LN.f.h - 4}" rx="3"/>${w > 40 ? `<text x="${(x1 + x2) / 2}" y="${LN.f.y + LN.f.h / 2 + 4}" text-anchor="middle">despertar</text>` : ''}`; say++; }
           bas = i;
         }
       }
@@ -504,7 +504,7 @@
     const CIH = {
       kanul: { ad: 'Cánula nasal', min: 1, max: 6, nazal: true },
       maske: { ad: 'Mascarilla sin reinhalación', min: 10, max: 15, nazal: false },
-      hfno: { ad: 'HFNO', min: 10, max: 60, nazal: true },
+      hfno: { ad: 'OAF', min: 10, max: 60, nazal: true },
     };
     const Q = { kanul: 4, maske: 15, hfno: 50 };
     const TI = 1, TE = 2, TT = TI + TE;

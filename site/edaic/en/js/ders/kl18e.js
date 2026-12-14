@@ -519,7 +519,7 @@
     for (let hf = 2; hf <= 24; hf += 0.1) { e1.push([X(hf), Y(yapisal(hf))]); e2.push([X(hf), Y(fizyolojik(hf))]); }
     s += S.cizgi(e1, { renk: 'crit', w: 3 }) + S.cizgi(e2, { renk: 'warn', w: 3, kesik: true });
     s += S.t(X(9), Y(84), 'major structural anomaly', { c: 'k b', renk: 'crit' }) + S.t(X(23.6), Y(66), ['physiological impairment,', 'growth restriction'], { a: 'end', c: 'k b', renk: 'warn', lh: 15 })
-      + S.t((X(0) + X(2)) / 2, Y(78), ['ya', 'all', 'ya', 'none'], { a: 'middle', c: 'k', lh: 15 });
+      + S.t((X(0) + X(2)) / 2, Y(78), ['all', 'or', 'none'], { a: 'middle', c: 'k', lh: 15 });
     s += S.cizgi([ [X(hafta), T], [X(hafta), B] ], { renk: 'accent', w: 2 });
     if (hafta >= 2) s += S.daire(X(hafta), Y(yapisal(hafta)), 5, { dolgu: 'crit', renk: 'paper' }) + S.daire(X(hafta), Y(fizyolojik(hafta)), 5, { dolgu: 'warn', renk: 'paper' });
     s += S.rozet(S.clamp(X(hafta), L + 40, R - 40), B - 14, hafta + '. week', { dolgu: 'accent-soft', renk: 'accent' });
