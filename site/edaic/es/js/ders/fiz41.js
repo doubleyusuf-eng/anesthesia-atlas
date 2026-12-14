@@ -183,7 +183,7 @@
         g.innerHTML = s;
       });
       const hedefOk = mod !== 'lma' && sure >= 10;
-      set('say', (n) => { n.textContent = mod === 'lma' && faz !== 'bekle' ? 'Tiempo: — / 10 s' : hedefOk ? '10 s tamam' : `Tiempo: ${Math.floor(sure)} / 10 s`; n.classList.toggle('f41-sayac-ok', hedefOk); });
+      set('say', (n) => { n.textContent = mod === 'lma' && faz !== 'bekle' ? 'Tiempo: — / 10 s' : hedefOk ? '10 s cumplidos' : `Tiempo: ${Math.floor(sure)} / 10 s`; n.classList.toggle('f41-sayac-ok', hedefOk); });
       set('dur', (n) => { n.textContent = mod === 'lma' && faz !== 'bekle' ? 'Objetivo inalcanzable' : ''; });
       btn.textContent = faz === 'bekle' ? 'Iniciar maniobra' : faz === 'bitti' ? 'Repetir' : 'Detener';
       capYaz(el, mod === 'lma' ? CAP.lma : hedefOk ? CAP.tamam : CAP[mod]);

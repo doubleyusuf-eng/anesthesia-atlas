@@ -269,7 +269,7 @@
             <path class="f46-isaret" data-phm d="M432 0 l10 -6 v12 Z"/>${tx(445, 218, 'pH ↓', 'f46-kucuk f46-c-w', 'middle')}
             ${star(505, 112, 15)}${tx(505, 146, 'quimiorreceptor|central', 'f46-kucuk', 'middle')}
             <path class="f46-oka" data-okv d="M526 112 L556 112" marker-end="url(#f46-ok-isa)"/>
-            ${tx(600, 98, 'solunum|merkezi|→ V̇E ↑', 'f46-lbl', 'middle')}
+            ${tx(600, 98, 'centro|respiratorio|→ V̇E ↑', 'f46-lbl', 'middle')}
             ${tx(634, 288, 'Capítulo 22', 'f46-kucuk', 'end')}`;
         } else {
           ph = { x: 0, h: true, x0: 120, x1: 24, y: 276 };

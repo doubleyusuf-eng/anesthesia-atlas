@@ -253,7 +253,7 @@
       <div class="f42-isaret" aria-hidden="true">${isaret(1.4, '1–2 s')}${isaret(7, '≈ 7 s')}${isaret(180, 'minutes')}${isaret(5400, 'hours')}</div>
       <div class="f42-oku" aria-live="off"></div><div class="f42-sahne f42-gen-m"></div><div class="legend f42-lej"></div>`;
     const sahne = el.querySelector('.f42-sahne'), inp = el.querySelector('input'), out = el.querySelector('[data-o]'), okuEl = el.querySelector('.f42-oku'), lej = el.querySelector('.f42-lej'), oyn = el.querySelector('[data-a="oyn"]');
-    const zYaz = (t) => (t < 60 ? fmt(t, t < 10 ? 1 : 0) + ' s' : t < 3600 ? fmt(t / 60, t < 600 ? 1 : 0) + ' min' : fmt(t / 3600, 1) + ' sa');
+    const zYaz = (t) => (t < 60 ? fmt(t, t < 10 ? 1 : 0) + ' s' : t < 3600 ? fmt(t / 60, t < 600 ? 1 : 0) + ' min' : fmt(t / 3600, 1) + ' h');
     const ciz = () => {
       const G = dar ? { x0: 44, x1: 344, y0: 26, y1: 220 } : { x0: 56, x1: 470, y0: 26, y1: 240 };
       const lts = [[1, '1 s'], [10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [10800, '3 h']];
@@ -609,7 +609,7 @@
       ['Skeletal muscle', 1, 40, 'f42-f-ok', '20% · 1000 mL/min', '80% · ≈ 20 L/min'],
       ['Coronary', 1, 26, 'f42-f-crit', '250 mL/min', '1250 mL/min (×5)'],
       ['Skin', 1, 22, 'f42-f-crit', 'rest', 'markedly ↑ · heat loss'],
-      ['Splanchnic', -1, 32, 'f42-f-warn', 'rest', 'belirgin ↓'],
+      ['Splanchnic', -1, 32, 'f42-f-warn', 'rest', 'marked ↓'],
       ['Kidney', -1, 16, 'f42-f-warn', 'rest', '↓ · stronger autoregulation'],
       ['Brain', 0, 0, 'f42-f-ok', 'rest', 'unchanged'],
     ];
@@ -837,7 +837,7 @@
       ['Rest', ['V̇O₂ at resting level.']],
       ['O₂ deficit', ['Difference between ideal and actual O₂ uptake', 'first neural respiratory drive ↑', 'then chemical respiratory drive']],
       ['Steady state', ['O₂ uptake meets the requirement']],
-      ['Alactacid phase (rapid)', ['phosphocreatine and ATP', 'miyoglobin O₂\'si', 'muscle and liver glycogen']],
+      ['Alactacid phase (rapid)', ['phosphocreatine and ATP', 'myoglobin O₂', 'muscle and liver glycogen']],
       ['Lactacid phase (slow)', ['lactate → pyruvate (mostly in the liver)', 'Repayment time: short walk → a few minutes · marathon → more than a day', 'Longer term: catecholamines + temperature → metabolism ↑; days–weeks: repair, hypertrophy']],
     ];
     const SON = [1, 3, 6, 7.5, 10];

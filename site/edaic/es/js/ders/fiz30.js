@@ -473,7 +473,7 @@
       W: 360, H: 512, fs: 13, cfs: 12, lh: 16,
       kutular: [
         ['kok', 'kok', 'ink', 10, 6, 340, 50, ['Insuficiencia cardíaca', 'el gasto no cubre la necesidad tisular']],
-        ['yuk', 'yuk', 'wrn', 4, 84, 170, 104, ['Gasto alto', 'gasto normal ·', 'gereksinim ↑']],
+        ['yuk', 'yuk', 'wrn', 4, 84, 170, 104, ['Gasto alto', 'gasto normal ·', 'demanda ↑']],
         ['dus', 'dus', 'crt', 186, 84, 170, 104, ['Gasto bajo', 'necesidad normal ·', 'GC insuficiente']],
         ['sol', 'tek', 'crt', 4, 214, 108, 70, ['Ventrículo izquierdo', 'insuficiencia']],
         ['sag', 'tek', 'crt', 126, 214, 112, 70, ['Ventrículo derecho', 'insuficiencia', '(IVD)']],

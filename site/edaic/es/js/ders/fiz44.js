@@ -141,8 +141,8 @@
     const LB = (d) => (d ? {
       W: 340, H: 346, beyin: [4, 40, 52, 222], hedef: [284, 40, 52, 222], hedefT: ['Diana'],
       ny: 104, soma: 70, a1: 230, gap: [236, 284], ey: 212, ex: [56, 284],
-      lb: [[62, 54, 'Nerviosa', 'tb', 'start'], [150, 76, 'conducción axonal:', 'ts', 'middle'], [150, 90, '120 m/s\'ye kadar', 'ts', 'middle'],
-        [280, 128, 'kimyasal sinaps:', 'ts', 'end'], [280, 142, 'más lenta', 'ts', 'end'], [280, 157, '(elektriksel ya da kimyasal)', 'ts', 'end'],
+      lb: [[62, 54, 'Nerviosa', 'tb', 'start'], [150, 76, 'conducción axonal:', 'ts', 'middle'], [150, 90, 'hasta 120 m/s', 'ts', 'middle'],
+        [280, 128, 'sinapsis química:', 'ts', 'end'], [280, 142, 'más lenta', 'ts', 'end'], [280, 157, '(eléctrica o química)', 'ts', 'end'],
         [170, 338, 'diana: neurona, célula muscular o glandular', 'ts', 'middle'],
         [62, 182, 'Endocrina', 'tb', 'start'], [170, 252, 'hormona → circulación → órgano diana', 'ts', 'middle']],
       bar: [4, 336, 278, 306],

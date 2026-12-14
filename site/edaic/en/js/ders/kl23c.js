@@ -341,7 +341,7 @@
         const cx = M(0, 0)[0], cy = M(0, 0)[1], w = B.w * 0.56, h = B.h * 0.8;
         const pk = parmakKesit(S, id, cx, cy, w, h, lu, ig, false, nab);
         s += pk.s;
-        if (lu > 0.3) s += S.rozet(cx, cy + h / 2 + 18, '2–3 mL · mediyal + lateral', { dolgu: 'ok-soft', renk: 'ok' });
+        if (lu > 0.3) s += S.rozet(cx, cy + h / 2 + 18, '2–3 mL · medial + lateral', { dolgu: 'ok-soft', renk: 'ok' });
         s += S.t(cx, cy - h / 2 - 8, 'Dorsal', { a: 'middle', c: 'k m' });
         const rn = lu > 0.8 ? 'ok' : 'crit';
         it = [{ p: pk.pd[0], ad: 'Dorsal digital nerves', renk: rn }, { p: pk.pn[0], ad: 'Palmar digital nerves', renk: rn }, { p: pk.pa[1], ad: 'Palmar digital artery', renk: 'crit' },

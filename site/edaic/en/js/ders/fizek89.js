@@ -35,7 +35,7 @@
     ek: (S, p, X, Y) => {
       let s = '';
       s += S.t(X(15.6), Y(94), S.dar ? 'Metabolism' : 'Metabolic rate', { c: 'b k', renk: 'accent' });
-      s += S.t(X(15.6), Y(35), S.dar ? ['Radiation / conv.', '/ iletim'] : 'Radiation, convection, conduction', { c: 'b k', renk: 'basic', lh: 15 });
+      s += S.t(X(15.6), Y(35), S.dar ? ['Radiation / conv.', '/ conduction'] : 'Radiation, convection, conduction', { c: 'b k', renk: 'basic', lh: 15 });
       s += S.t(X(39.4), Y(94), 'Evaporation', { a: 'end', c: 'b k', renk: 'crit' });
       s += S.t(X(26.5), Y(4), S.dar ? 'Critical' : 'Critical (27 °C)', { a: 'end', c: 'k', renk: 'ok' });
       return s;

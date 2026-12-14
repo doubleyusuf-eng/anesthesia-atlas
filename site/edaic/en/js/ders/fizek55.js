@@ -744,7 +744,7 @@
       o += tx2(438, 196, ['Reticulospinal', 'tract'], { a: 'start', s: dar ? 12 : 13, op: none ? 0.9 : rsOn ? 1 : 0.5 });
       const mnOn = !none && (lit('pt', 'vs') || lit('pt', 'rs') || lit('pt', 'seg') || vest);
       o += rct(300, 290, 180, 46, mnOn ? C.okS : C.paper, C.ok, 8, 2, none ? 0.8 : mnOn ? 1 : 0.4);
-      o += tx2(390, 310, ['α ve γ', 'motor neurones'], { op: none ? 0.9 : mnOn ? 1 : 0.5 });
+      o += tx2(390, 310, ['α and γ', 'motor neurones'], { op: none ? 0.9 : mnOn ? 1 : 0.5 });
       if (!dar) {
         // girdi → sütun çizgileri
         o += ln([[116, 80], [210, 96], [296, 66]], C.al, 1.8, { op: lit('in', 'lab') ? 1 : 0.2 });

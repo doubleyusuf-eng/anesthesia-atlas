@@ -148,7 +148,7 @@
         const x0 = 10, x1 = 350, y = 262, X = (v) => x0 + ((x1 - x0) * v) / 40;
         s += T(x0, 252, 'Escala de GC (L/min)', 'f29-s');
         s += Rc(x0, y, x1 - x0, 12, `fill:var(--chip);stroke:${LINE}`, ' rx="4"') + Rc(x0, y, X(co) - x0, 12, 'fill:var(--ok)', ' rx="4"');
-        [[5.25, '5,25 en reposo', 290, 'start'], [26, '≈ 26 ejercicio máx.', 308, 'middle'], [40, '40 sporcu', 290, 'end']].forEach(([v, l, ly, a]) => {
+        [[5.25, '5,25 en reposo', 290, 'start'], [26, '≈ 26 ejercicio máx.', 308, 'middle'], [40, '40 deportista', 290, 'end']].forEach(([v, l, ly, a]) => {
           s += Ln(X(v), y - 3, X(v), y + 16, `stroke:${INK};stroke-width:1.5`) + T(a === 'start' ? X(v) - 4 : a === 'end' ? X(v) : X(v), ly, l, 'f29-s', a);
         });
         fig.innerHTML = svgAc(360, 318, s, 'VS por FC es igual a GC; los tres determinantes del VS');
@@ -624,7 +624,7 @@
         cap: '<b>Síncope de esfuerzo.</b> El ejercicio reduce la RVS; normalmente el aumento del GC mantiene la PAM. Aquí ese aumento no llega: la PAM y el flujo sanguíneo cerebral descienden. [[K1 s. 124]]' },
       blok: { ad: 'Bloqueo neuroaxial central (estenosis grave)', svr: 0.25, co: 0.5, map: 0.16, coT: 'no cambia', mapT: 'caída devastadora ↓↓', ek: 'Caída grave de la PAM',
         cap: '<b>Bloqueo neuroaxial central.</b> La caída de la RVS que produce el bloqueo simpático no se compensa con un aumento del gasto; la PAM cae de forma devastadora. [[K1 s. 124]]' },
-      norm: { ad: 'Válvula normal, si la RVS baja', svr: 0.3, co: 0.74, map: 0.48, coT: 'artar ↑', mapT: 'se mantiene', ek: '',
+      norm: { ad: 'Válvula normal, si la RVS baja', svr: 0.3, co: 0.74, map: 0.48, coT: 'aumenta ↑', mapT: 'se mantiene', ek: '',
         cap: '<b>Válvula normal.</b> Al bajar la RVS, el GC aumenta y se mantiene la PAM. [[K1 s. 124]]' },
     };
     el.innerHTML = `<div class="f29-sls f29-as-r" style="grid-template-columns:minmax(0,1fr)"><label class="f29-sl"><span><span>Área de la válvula aórtica (se estrecha hacia la derecha)</span><b data-o="A"></b></span><input type="range" data-k="A" min="0.6" max="3" step="0.1" value="3"><div class="f29-asol" aria-hidden="true"><i class="n" style="left:0;width:16.7%"></i><i class="c" style="left:83.3%;right:0"></i><span style="left:0">normal 2,6–3,5</span><span style="right:0">grave &lt; 1,0</span></div></label></div>
@@ -961,7 +961,7 @@
       if (S.log) {
         const yLog = (v) => gy0 - ((gy0 - gy1) * (Math.log10(v) + 2.2)) / 2.4;
         [[1, '1'], [0.1, '0,1'], [0.01, '0,01']].forEach(([v, l]) => { s += Ln(gx0, yLog(v), gx1, yLog(v), `stroke:${LINE}`) + T(gx0 - 6, yLog(v) + 4, l, 'f29-ax', 'end'); });
-        s += T(gx0 + 6, gy1 - 8, termo ? 'log₁₀ (cambio de temperatura)' : 'log₁₀ (konsantrasyon)', 'f29-s');
+        s += T(gx0 + 6, gy1 - 8, termo ? 'log₁₀ (cambio de temperatura)' : 'log₁₀ (concentración)', 'f29-s');
       } else if (termo) {
         const yLin = (v) => gy1 + ((gy0 - gy1) * v) / 1.4;
         [[0, '0'], [0.5, '−0,5'], [1, '−1,0']].forEach(([v, l]) => { s += Ln(gx0, yLin(v), gx1, yLin(v), `stroke:${LINE}`) + T(gx0 - 6, yLin(v) + 4, l, 'f29-ax', 'end'); });

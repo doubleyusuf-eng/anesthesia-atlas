@@ -402,7 +402,7 @@
       x2.style.display = hz === 'x2' ? '' : 'none';
       if (ilk) return;
       if (hz) { yaz(cap, CAPS[hz]); return; }
-      let t = `<b>V<sub>T</sub> ${vt} mL × ${rr}/min.</b> ${V}<sub>E</sub> ${ve}, ${V}<sub>A</sub> ${va} mL/min; el ${x}${ekI(x)}% de cada respiración permanece en el espacio muerto. `;
+      let t = `<b>V<sub>T</sub> ${vt} mL × ${rr}/min.</b> ${V}<sub>E</sub> ${ve}, ${V}<sub>A</sub> ${va} mL/min; el ${x}% de cada respiración permanece en el espacio muerto. `;
       if (vt <= 250) t += `A medida que el volumen corriente se acerca al espacio muerto, ${V}<sub>A</sub> cae rápidamente aunque ${V}<sub>E</sub> sea alta. [[K1 s. 46–47]]`;
       else if (co2 > 200) t += `Ha aumentado la producción de CO₂: con la misma ${V}<sub>A</sub>, la PaCO₂ sube en proporción a la producción. [[K1 s. 47]]`;
       else t += `La PaCO₂ es inversamente proporcional a ${V}<sub>A</sub>: duplicar ${V}<sub>A</sub> reduce la PaCO₂ a la mitad. [[K1 s. 46–47]]`;
@@ -569,7 +569,7 @@
       o('S').textContent = S + ' mL';
       o('ys').textContent = Math.min(S, 350) + ' mL/respiración';
       o('tz').textContent = Math.max(0, 350 - S) + ' mL/respiración';
-      o('gv').innerHTML = `${500 + S} mL <small>(RR 15'te ${V}<sub>E</sub> ${(500 + S) * 15} mL/min)</small>`;
+      o('gv').innerHTML = `${500 + S} mL <small>(con FR 15, ${V}<sub>E</sub> ${(500 + S) * 15} mL/min)</small>`;
       const uy = o('uy');
       uy.hidden = S < 350;
       uy.textContent = S >= 500 ? 'El aire atmosférico no llega siquiera a la boca: todo el gas inhalado procede del tubo y a los alvéolos solo entra gas usado. Hipoxemia progresiva.' : 'Por la boca entra gas fresco, pero solo llena la vía aérea: no llega gas fresco a los alvéolos.';

@@ -230,7 +230,7 @@
       const bi = d.sonra ? 'PEEP' : `${p.m === 'l15' ? '15 ± 1' : Math.round(d.b)}`;
       b += S.t(462, 336, bi, { a: 'middle', c: 'b k' }) + S.t(540, 258, 'cmH₂O', { c: 'k m' });
       if (d.sn) b += S.t(540, 282, Math.floor(d.sn * 10) + ' s', { c: 'b', renk: 'accent' });
-      const iyi = { p10: 'PaO₂ ↑', r55: 'atelektazi ↓', l50: 'PaO₂ ↑', l15: 'normal FRC' }[p.m];
+      const iyi = { p10: 'PaO₂ ↑', r55: 'atelectasis ↓', l50: 'PaO₂ ↑', l15: 'normal FRC' }[p.m];
       if (iyi && d.o > 0.5) b += S.t(540, 308, iyi, { c: 'b', renk: 'ok' });
       if (p.m === 'l50' && d.o > 0.5) b += S.t(540, 332, ['arter', 'pressure ↓'], { c: 'b', renk: 'crit' });
       if (p.m === 'l15') b += S.t(540, 332, ['fluid', 'requirement'], { c: 'b k', renk: 'warn' });

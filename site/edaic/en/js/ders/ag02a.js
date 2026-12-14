@@ -90,8 +90,8 @@
   ]);
 
   const gruplar = {
-    sagkalim: { ad: 'Survival', hemsire: [45, 38, 17], hekim: [14, 57, 29], n: '26 ve 7', sekil: '52.8' },
-    kalite: { ad: 'Quality of life', hemsire: [41, 44, 15], hekim: [32, 59, 9], n: '45 ve 26', sekil: '52.9' }
+    sagkalim: { ad: 'Survival', hemsire: [45, 38, 17], hekim: [14, 57, 29], n: '26 and 7', sekil: '52.8' },
+    kalite: { ad: 'Quality of life', hemsire: [41, 44, 15], hekim: [32, 59, 9], n: '45 and 26', sekil: '52.9' }
   };
   VIZ.ag02a_prognoz = (el) => SEKIL.grafik(el, {
     baslik: 'Self-assessment of patients alive at six months', vb: [640, 328], vbDar: [360, 325],

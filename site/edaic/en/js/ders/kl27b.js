@@ -30,7 +30,7 @@
       s += S.t(l + W / 2, Y(0) + (S.dar ? 50 : 46), 'Year of injury', { a: 'middle', c: 'k b' });
       s += S.t(16, tp + H / 2, 'Proportion of claims involving death or brain damage', { a: 'middle', c: 'k b', r: -90 });
       s += S.cizgi([ [X(1985), Y(60)], [X(1985), Y(0)] ], { renk: 'muted', w: 1.4, kesik: true })
-        + S.t(X(1985) + 6, Y(56) + 4, S.dar ? ['Retrospective', 'veri: 1985→'] : ['Retrospective data', 'collection starts in 1985'], { c: 'k m', lh: 15 });
+        + S.t(X(1985) + 6, Y(56) + 4, S.dar ? ['Retrospective', 'data: 1985→'] : ['Retrospective data', 'collection starts in 1985'], { c: 'k m', lh: 15 });
       s += P(S, `M${X(1975)} ${Y(56)} L${X(2000)} ${Y(27)} L${X(2000)} ${Y(0)} L${X(1975)} ${Y(0)} Z`, 'clin-soft', 'none', 0, ';opacity:.55')
         + S.cizgi([ [X(1975), Y(56)], [X(2000), Y(27)] ], { renk: 'clin', w: 3, kesik: true });
       s += S.daire(X(1975), Y(56), 7, { dolgu: 'clin', renk: 'paper', w: 2 }) + S.daire(X(2000), Y(27), 7, { dolgu: 'clin', renk: 'paper', w: 2 });
@@ -159,7 +159,7 @@
       s += P(S, `M${x1 - sw} ${y + 30} L${bx0} ${by} H${x1} L${x1} ${y + 30} Z`, 'crit-soft', 'none', 0, ';opacity:.6');
       s += P(S, `M${bx0} ${by} H${x1} V${by + 40} H${bx0} Z`, 'crit-soft', 'crit', 1.6) + S.t((bx0 + x1) / 2, by + 26, '4,438 complications · 0.5%', { a: 'middle', c: 'b', renk: 'crit' });
       const ly = by + (S.dar ? 74 : 70), lx = S.dar ? 20 : 330, lh = S.dar ? 46 : 28;
-      [['1', S.dar ? ['Neuraxial', '(e.g. post-dural puncture headache)'] : 'Neuraxial (e.g. post-dural puncture headache)'], ['2', S.dar ? ['Systemic', '(aspirasyon, kardiyak olay)'] : 'Systemic (aspiration, cardiac event)'], ['+', S.dar ? ['Dosing error,', 'inadvertent overdose'] : 'Dosing error, inadvertent overdose']]
+      [['1', S.dar ? ['Neuraxial', '(e.g. post-dural puncture headache)'] : 'Neuraxial (e.g. post-dural puncture headache)'], ['2', S.dar ? ['Systemic', '(aspiration, cardiac event)'] : 'Systemic (aspiration, cardiac event)'], ['+', S.dar ? ['Dosing error,', 'inadvertent overdose'] : 'Dosing error, inadvertent overdose']]
         .forEach(([n, ad], i) => { s += S.daire(lx + 10, ly + i * lh - 5, 10, { dolgu: 'crit-soft', renk: 'crit' }) + S.t(lx + 10, ly + i * lh, n, { a: 'middle', c: 'k b' }) + S.t(lx + 28, ly + i * lh, ad, { c: 'k', lh: 17 }); });
       const cy = S.dar ? S.h - 30 : by + 8;
       s += S.t(S.dar ? 20 : 30, S.dar ? cy - 30 : cy, 'More common in:', { c: 'k b' });

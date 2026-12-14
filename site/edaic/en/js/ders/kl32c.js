@@ -221,7 +221,7 @@
       s += `<defs><clipPath id="kl32c-isk-k"><rect x="${kx}" y="${ky}" width="${kw}" height="${kh}" rx="8"/></clipPath></defs><g clip-path="url(#kl32c-isk-k)">${r}</g>` + dik(kx, ky, kw, kh, 8, 'none', v('ret-k'), 1.6);
       if (!bas) [0.2, 0.5, 0.8].forEach((u) => { s += S.ok([[kx + kw * u, Y(158)], [kx + kw * u, Y(124)]], { renk: 'ok', w: 2.6 }); });
       const lx = kx + kw + 10;
-      s += S.t(lx, Y(14), 'Vitreous', { c: 'm' }) + S.t(lx, Y(40), 'Ganglion cell', { c: 'b' }) + S.t(lx, Y(58), bas ? '30–50 mmHg’de' : 'affected first', { renk: 'crit', c: 'b' }) + (bas ? S.t(lx, Y(75), 'impaired', { renk: 'crit', c: 'b' }) : '') + S.t(lx, Y(98), 'Inner nuclear layer', {}) + S.t(lx, Y(130), 'Photoreceptor', {}) + S.t(lx, Y(156), bas ? '' : 'O₂ ↑ from the choroid', { renk: 'ok', c: 'b' }) + S.t(lx, Y(180), bas ? 'Choroidal flow ↓' : 'Choroidal flow preserved', { renk: bas ? 'crit' : undefined });
+      s += S.t(lx, Y(14), 'Vitreous', { c: 'm' }) + S.t(lx, Y(40), 'Ganglion cell', { c: 'b' }) + S.t(lx, Y(58), bas ? 'at 30–50 mmHg' : 'affected first', { renk: 'crit', c: 'b' }) + (bas ? S.t(lx, Y(75), 'impaired', { renk: 'crit', c: 'b' }) : '') + S.t(lx, Y(98), 'Inner nuclear layer', {}) + S.t(lx, Y(130), 'Photoreceptor', {}) + S.t(lx, Y(156), bas ? '' : 'O₂ ↑ from the choroid', { renk: 'ok', c: 'b' }) + S.t(lx, Y(180), bas ? 'Choroidal flow ↓' : 'Choroidal flow preserved', { renk: bas ? 'crit' : undefined });
       /* zaman ekseni */
       const R = bas ? [['Rat (BN)', [20, 40]], ['Mouse', [30, 45, 60]], ['Rat (S-D)', [45, 60]], ['Monkey + BP ↓', [60]]] : [['Rat (S-D)', [45, 60]], ['Monkey', [97]]];
       const tx = S.dar ? 112 : 150, tw = (S.dar ? 344 : 616) - tx, ty = S.dar ? 462 : 284, rh = 23, X = (d) => tx + d / 240 * tw, yb = ty + 4 * rh;

@@ -38,7 +38,7 @@ const KL12A_NAV = [
 // Aynı kaynaklı açıklama etkileşimli dalda ve açılabilir metin karşılığında okunur.
 const KL12A_DALLAR = {
   secim: [
-    ['Short cystoscopy','Day-case cystoscopy','15–20 dakika','Often general anaesthesia',
+    ['Short cystoscopy','Day-case cystoscopy','15–20 min','Often general anaesthesia',
       'The duration of the procedure and the planned same-day discharge influence the choice of anaesthesia. [[K7 s. 1300]] The laryngeal mask is a commonly used airway option for short cystoscopy. [[K7 s. 1300]]'],
     ['Operative procedure','Biopsy or stent procedure','Interventional cystoscopy','Regional or general',
       'Using the cystoscope to place a catheter in the ureter, to move the catheter, to take a biopsy or to apply diathermy changes the anaesthetic requirement. [[K7 s. 1297]] General anaesthesia is usually necessary in children. [[K7 s. 1297]]'],

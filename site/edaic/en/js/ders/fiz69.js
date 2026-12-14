@@ -263,7 +263,7 @@
         T(sg, 466, 20, 'mOsmol/L', 'f69-s', 'start').setAttribute('x', 462);
       } else {
         S('rect', { x: sc(285), y: 224, width: sc(295) - sc(285), height: 14, class: 'f69-bant' }, sg); S('line', { x1: sc(0), x2: sc(400), y1: 231, y2: 231, class: 'f69-ax' }, sg);
-        [0, 100, 200, 300, 400].forEach((v) => T(sg, sc(v), 258, v, 'f69-s', 'middle')); T(sg, 20, 276, 'mOsmol/L · bant: plazma 285–295', 'f69-s');
+        [0, 100, 200, 300, 400].forEach((v) => T(sg, sc(v), 258, v, 'f69-s', 'middle')); T(sg, 20, 276, 'mOsmol/L · band: plasma 285–295', 'f69-s');
       }
       const pathCell = (d) => { const sp = SPK[mode] || 0, R = R0 * d, pts = []; for (let i = 0; i < 90; i++) { const th = i / 90 * 6.2832, r = R * (1 + (mode === 'hiper' ? sp * Math.cos(18 * th) : 0)); pts.push((cx + Math.cos(th) * r).toFixed(1) + ' ' + (cy + Math.sin(th) * r).toFixed(1)); } return 'M' + pts.join('L') + 'Z'; };
       const draw = () => {

@@ -780,7 +780,7 @@
       s += Y(S, 8, y1 + 46, 'heparan sulphate', { renk: 'ok', c: 'b' }) + Y(S, W - 8, my + 48, d ? 'monocyte' : 'monocyte/macrophage', { a: 'end', renk: 'accent' });
       if (e4 > 0.4) s += Y(S, W - 8, y1 + 46, 'tissue factor', { a: 'end', renk: 'crit', c: 'b' }) + Y(S, fx + (d ? -62 : 78), fy - (d ? 52 : 52), dti ? (d ? 'thrombin suppressed' : 'thrombin suppressed') : 'thrombin', { a: d ? 'end' : 'end', renk: dti ? 'ok' : 'clin', c: 'b' }).replace(d ? '§' : `x="${f(fx + 78)}"`, d ? '§' : `x="${f(W - 8)}"`).replace(d ? '§' : `x="${f(fx + 78)}"`, d ? '§' : `x="${f(W - 8)}"`);
       /* protein C/S */
-      const cy = y1 + (d ? 64 : 64), nc = vf ? 1 : 5; s += Y(S, d ? 8 : 190, d ? cy + 6 : y1 + 46, vf ? 'protein C ve S ↓' : 'protein C ve S', { renk: 'basic' }); for (let i = 0; i < 5; i++) s += D((d ? 130 : 306) + i * 15, (d ? cy + 1 : y1 + 41), 5, i < nc ? 'basic' : 'paper', 'basic', 1.4);
+      const cy = y1 + (d ? 64 : 64), nc = vf ? 1 : 5; s += Y(S, d ? 8 : 190, d ? cy + 6 : y1 + 46, vf ? 'proteins C and S ↓' : 'proteins C and S', { renk: 'basic' }); for (let i = 0; i < 5; i++) s += D((d ? 130 : 306) + i * 15, (d ? cy + 1 : y1 + 41), 5, i < nc ? 'basic' : 'paper', 'basic', 1.4);
       /* gün şeridi */
       const zx = d ? 18 : 30, zw = d ? 324 : 580, zy = d ? 494 : 384, Z = (g2) => zx + (g2 / 14) * zw;
       s += DK(Z(5), zy - 9, Z(14) - Z(5), 18, 4, mix('accent', 45), 'accent', 1.4) + P(`M${zx} ${zy}H${zx + zw}`, 'none', 'ink', 2) + [0, 1, 5, 14].map((z) => P(`M${f(Z(z))} ${zy - 6}v12`, 'none', 'ink', 2) + Y(S, Z(z), zy + 27, z === 14 ? 'day 14' : z, { a: z === 14 ? 'end' : 'middle' })).join('');

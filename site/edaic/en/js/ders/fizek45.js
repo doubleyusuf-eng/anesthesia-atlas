@@ -279,10 +279,10 @@
       const u = svg.querySelector('.fek45-ucgen');
       u.setAttribute('transform', `translate(${l.cet.x + (fr / 30) * l.cet.w} ${l.cet.y - 2})`);
       u.classList.toggle('fek45-soluk', acikA);
-      svg.querySelector('.fek45-not').textContent = bant === 'b' && goz === 'acik' ? 'β is not affected by eye closure' : acikA ? 'α bozuldu' : bant === 'b' ? 'β is not affected by eye closure' : '';
+      svg.querySelector('.fek45-not').textContent = bant === 'b' && goz === 'acik' ? 'β is not affected by eye closure' : acikA ? 'α blocked' : bant === 'b' ? 'β is not affected by eye closure' : '';
       el.querySelector('[data-goz-grp]').style.display = bant === 'a' || bant === 'b' ? '' : 'none';
       el.querySelector('[data-o=f]').textContent = b.hz;
-      el.querySelector('[data-o=g]').textContent = acikA ? 'α bozuldu' : b.gen;
+      el.querySelector('[data-o=g]').textContent = acikA ? 'α blocked' : b.gen;
       el.querySelector('[data-o=b]').textContent = b.bol;
       el.querySelector('[data-o=n]').textContent = acikA ? 'Activity or mental arousal disrupts α' : b.ne;
       S.set(acikA ? aAcik : b.sig, aninda);

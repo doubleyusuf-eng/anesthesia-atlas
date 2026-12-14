@@ -407,7 +407,7 @@
     },
     metin:p => {
       const k = +p.d, q = p.perf;
-      const ek = k === 0 ? ' Perfusion (%): ' + q + ': depodan emilim ' + (q < 50 ? 'slows' : 'speeds up') + '; this variability makes absorption unpredictable during surgery. [[K7 s. 1412]]'
+      const ek = k === 0 ? ' Perfusion (%): ' + q + ': absorption from the depot ' + (q < 50 ? 'slows' : 'speeds up') + '; this variability makes absorption unpredictable during surgery. [[K7 s. 1412]]'
         : k === 1 ? ' Even if perfusion changes, insulin reaches the vein directly at the set rate: 1 unit/mL solution, starting at 0.1 units/kg/h or less. [[K7 s. 1413]]' : '';
       return KL14A_YOLLAR.yol[k][4] + ek;
     }

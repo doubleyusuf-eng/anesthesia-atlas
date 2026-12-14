@@ -179,7 +179,7 @@
         const dis = Math.abs(zDeger(i, mod)) > SINIR;
         s += S.daire(x, y, dis ? 4.5 : 3.6, { dolgu: dis ? 'crit' : i < 24 ? 'basic' : renk, renk: 'paper', w: 1 }) + (dis ? halka(S, x, y, 8.5, 'crit', 1.6) : '');
       });
-      s += S.t(x0, D ? 300 : 290, `Outside control limits (errors): before ${once}${n > 24 ? ` · sonra ${sonra}` : ''}`, { c: 'b' });
+      s += S.t(x0, D ? 300 : 290, `Outside control limits (errors): before ${once}${n > 24 ? ` · after ${sonra}` : ''}`, { c: 'b' });
       if (!D) {
         const hx = 548;
         s += S.t(hx, 36, 'Distribution', { c: 'b' }) + gauss(S, hx, yc, k, 1, 'muted', true);
@@ -443,7 +443,7 @@
   });
 
   /* ---------- 7) PDSA: rampada tekerlek ve kayma ---------- */
-  const HARF = ['P', 'U', 'İ', 'H'];
+  const HARF = ['P', 'D', 'S', 'A'];
   VIZ.kl29_pdsa = (el) => SEKIL.sahne(el, {
     vb: [640, 320], vbDar: [360, 470], hareket: true, sure: 12, baslik: 'Active step in the PDSA cycle',
     secenek: sec('pdsa', 'Step'),

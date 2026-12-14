@@ -535,7 +535,7 @@
         const alan = dar ? [[0, L.W, ...yb(sil, i)], [0, L.W, ...yb(bar, i)]] : [[0, L.W, ...yb(sil, i)]];
         alan.forEach(([x0, x1, a, b], j) => {
           const r = mk('rect', { x: x0, y: a, width: x1 - x0, height: b - a, class: 'f15-eg-hit', 'data-i': i }, svg);
-          if (j === 0) { r.setAttribute('role', 'button'); r.setAttribute('tabindex', '0'); r.setAttribute('aria-label', `${d.ad} dilimi · V̇/Q̇ ${fmt(d.vq, 2)}`); }
+          if (j === 0) { r.setAttribute('role', 'button'); r.setAttribute('tabindex', '0'); r.setAttribute('aria-label', `${d.ad} slice · V̇/Q̇ ${fmt(d.vq, 2)}`); }
           else r.setAttribute('aria-hidden', 'true');
         });
       });

@@ -625,7 +625,7 @@
       s += H(S.t(0, 196, yon, { a: 'middle', c: 'b', renk: basta ? 'ok' : 'ink' }));
       /* 100 noktalık diziler */
       const dizi = (n, yarim, k, b) => { let g = ''; for (let i = 0; i < 100; i++) { const x = (i % 10) * b, y = Math.floor(i / 10) * b; g += E(x, y, b * 0.36, b * 0.36, i < n ? c(k) : i < yarim ? mx(k, 45) : mx('muted', 22), i < yarim ? c(k) : 'none', 1); } return g; };
-      if (S.dar) return G(180, 182, s, { s: 0.88 }) + G(22, 396, dizi(3, 4, 'crit', 14)) + S.t(85, 554, ['of 100 term fetuses,', '3–4 are breech'], { a: 'middle', c: 'k' }) + G(212, 396, dizi(60, 60, 'ok', 14)) + S.t(275, 554, ['100 versiyonun', 'about 60 succeed'], { a: 'middle', c: 'k' });
+      if (S.dar) return G(180, 182, s, { s: 0.88 }) + G(22, 396, dizi(3, 4, 'crit', 14)) + S.t(85, 554, ['of 100 term fetuses,', '3–4 are breech'], { a: 'middle', c: 'k' }) + G(212, 396, dizi(60, 60, 'ok', 14)) + S.t(275, 554, ['Of 100 versions,', 'about 60 succeed'], { a: 'middle', c: 'k' });
       return G(216, 190, s) + G(474, 22, dizi(3, 4, 'crit', 14)) + S.t(537, 180, '3–4 in 100 at term are breech', { a: 'middle', c: 'k' }) + G(474, 222, dizi(60, 60, 'ok', 14)) + S.t(537, 380, '≈60% of versions succeed', { a: 'middle', c: 'k' });
     },
     metin: (p) => (p.k === 'ger' ? '<b>Tense wall.</b> Turning is possible even without relaxation. The slider shows the turning angle.' : (p.d === 100 ? '<b>Head down.</b> The version is complete.' : '<b>Relaxed wall.</b> An anaesthetic concentration relaxes the abdominal wall and improves the success rate.')) + ` Overall success is about 60%. Abruption, fetal bradycardia, membrane rupture and emergency delivery may occur; an anaesthetist should be on hand.${K(472)}`

@@ -87,8 +87,8 @@
           ${kip === 'dar' ? T(p.x0 + 4, p.yb + 14, '1 mV', 'f58-mu f58-s') : T(p.x0 + 4, p.yb + 16, '1 mV = 10 mm', 'f58-mu f58-s')}
           <rect x="${p.x0}" y="${p.y0}" width="${p.x1 - p.x0}" height="${p.y1 - p.y0}" class="f58-fr"/>
           ${kip === 'dar'
-            ? `<rect x="12" y="262" width="15" height="15" class="f58-sm"/>${T(32, 274, 'cuadrado grande = 5 mm = 0,2 s', 'f58-mu f58-s')}<rect x="12" y="285" width="3" height="3" class="f58-sm"/>${T(32, 290, '1 kk = 1 mm = 40 ms', 'f58-mu f58-s')}${T(350, 290, '25 mm/s', 'f58-mu f58-s', 'end')}`
-            : `<rect x="24" y="268" width="20" height="20" class="f58-sm"/>${T(50, 283, 'cuadrado grande = 5 mm = 0,2 s', 'f58-mu f58-s')}<rect x="244" y="276" width="4" height="4" class="f58-sm"/>${T(254, 283, '1 kk = 1 mm = 40 ms', 'f58-mu f58-s')}${T(620, 283, '25 mm/s', 'f58-mu f58-s', 'end')}`}
+            ? `<rect x="12" y="262" width="15" height="15" class="f58-sm"/>${T(32, 274, 'cuadrado grande = 5 mm = 0,2 s', 'f58-mu f58-s')}<rect x="12" y="285" width="3" height="3" class="f58-sm"/>${T(32, 290, '1 cuadrito = 1 mm = 40 ms', 'f58-mu f58-s')}${T(350, 290, '25 mm/s', 'f58-mu f58-s', 'end')}`
+            : `<rect x="24" y="268" width="20" height="20" class="f58-sm"/>${T(50, 283, 'cuadrado grande = 5 mm = 0,2 s', 'f58-mu f58-s')}<rect x="244" y="276" width="4" height="4" class="f58-sm"/>${T(254, 283, '1 cuadrito = 1 mm = 40 ms', 'f58-mu f58-s')}${T(620, 283, '25 mm/s', 'f58-mu f58-s', 'end')}`}
         </svg>`;
     };
     const dyn = () => {
@@ -160,8 +160,8 @@
   };
   const DG = {
     P: ['Despolarización auricular', '&lt; 100 ms (&lt; 2,5 cp); menor que el QRS'],
-    PR: ['Retraso del nodo AV (del inicio de P al inicio de Q)', '0,12–0,2 s (3–5 kk)'],
-    QRS: ['Despolarización ventricular y su propagación', '&lt; 0,12 s (3 kk)'],
+    PR: ['Retraso del nodo AV (del inicio de P al inicio de Q)', '0,12–0,2 s (3–5 cuadritos)'],
+    QRS: ['Despolarización ventricular y su propagación', '&lt; 0,12 s (3 cuadritos)'],
     ST: ['Segmento isoeléctrico; fase de meseta del potencial de acción', 'Isoeléctrico'],
     T: ['Repolarización ventricular', 'Más ancha que QRS'],
     QT: ['Del inicio de la despolarización al final de la repolarización: duración del potencial de acción', 'QTc &lt; 0,44 s (11 cp)'],
@@ -203,7 +203,7 @@
     if (part === 'T') return [o.ts, o.ts + o.td];
     return [o.qs, o.ts + o.td];
   }
-  const msL = (d) => `${d} ms · ${fx(d / 40)} kk`;
+  const msL = (d) => `${d} ms · ${fx(d / 40)} cuad.`;
   function dEtiket(part, b, o) {
     const r = dRng(part, o, b), d = r[1] - r[0];
     if (b === 'af') return 'Sin onda P';

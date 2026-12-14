@@ -372,7 +372,7 @@
       s += S.t(bx, by - 8, 'Placental perfusion', { c: 'k b' });
       s += R(S, bx, by, bw, 14, 'chip', 'line', 7) + R(S, bx, by, bw * perf, 14, pe ? 'crit' : 'ok', 'none', 7);
       if (!d) s += S.t(210, 32, pe ? 'vasoconstriction + platelet aggregation' : 'vasodilatation, inhibition of aggregation', { a: 'middle', c: 'k b', renk: pe ? 'crit' : 'ok' });
-      else s += S.t(180, 24, pe ? 'vazokonstriksiyon + agregasyon' : 'vazodilatasyon', { a: 'middle', c: 'k b', renk: pe ? 'crit' : 'ok' });
+      else s += S.t(180, 24, pe ? 'vasoconstriction + aggregation' : 'vasodilatation', { a: 'middle', c: 'k b', renk: pe ? 'crit' : 'ok' });
       return s + mgGosterge(S, p.mg, d);
     },
     metin: (p) => {

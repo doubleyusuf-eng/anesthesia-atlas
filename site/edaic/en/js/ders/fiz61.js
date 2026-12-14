@@ -310,7 +310,7 @@
       txt(kl, 14, 322, 'vorteks v.', 'f61-ts', { 'text-anchor': 'start' });
       txt(kl, 14, 512, 'ophthalmic artery ↗', 'f61-ts', { 'text-anchor': 'start' });
       txt(kl, 336, 308, 'central retinal', 'f61-ts', { 'text-anchor': 'end' });
-      txt(kl, 14, 440, 'anterior / posterior siliyer a.', 'f61-ts', { 'text-anchor': 'start' });
+      txt(kl, 14, 440, 'anterior / posterior ciliary aa.', 'f61-ts', { 'text-anchor': 'start' });
     }
     const dl = node('duyu', mk('g', { class: 'f61-lbls' }, main));
     if (!narrow) { txt(dl, 132, 50, 'lacrimal → conjunctiva', 'f61-ts'); txt(dl, 232, 84, 'nasociliary →', 'f61-ts'); txt(dl, 232, 98, 'cornea, sclera, iris, ciliary body', 'f61-ts'); }
@@ -463,7 +463,7 @@
       pup.setAttribute('r', (15 * (1 - 0.4 * pu)).toFixed(2));
       const cy = 80 + 38 * ld; lid.setAttribute('d', `M370 50 L580 50 L580 150 L540 150 Q470 ${cy} 400 150 L380 150 Z`); lide.setAttribute('d', `M400 150 Q470 ${cy} 540 150`);
       drops.forEach((d, i) => { d.style.opacity = (1 - sw).toFixed(2); });
-      rows.pup.innerHTML = pu > 0.5 ? 'normal → <b>Miyozis</b>' : 'normal'; rows.lid.innerHTML = ld > 0.5 ? 'normal → <b>Partial ptosis</b>' : 'normal'; rows.ter.innerHTML = sw > 0.5 ? 'var → <b>Anhidroz</b>' : 'var';
+      rows.pup.innerHTML = pu > 0.5 ? 'normal → <b>miosis</b>' : 'normal'; rows.lid.innerHTML = ld > 0.5 ? 'normal → <b>Partial ptosis</b>' : 'normal'; rows.ter.innerHTML = sw > 0.5 ? 'present → <b>anhidrosis</b>' : 'present';
       rows.pup.classList.toggle('hl', pu > 0 && pu < 1); rows.lid.classList.toggle('hl', ld > 0 && ld < 1); rows.ter.classList.toggle('hl', sw > 0 && sw < 1);
       rows.pup.classList.toggle('done', pu >= 1); rows.lid.classList.toggle('done', ld >= 1); rows.ter.classList.toggle('done', sw >= 1);
     };

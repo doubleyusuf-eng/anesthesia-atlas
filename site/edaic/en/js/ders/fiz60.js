@@ -803,7 +803,7 @@
         pt.style.stroke = y > THR ? 'var(--crit)' : 'var(--ink)';
         mek.innerHTML = '<b>' + { hasar: 'Injured area', cevre: 'Surrounding tissue', sag: 'Healthy skin' }[S.z] + ':</b> ' + MEK[S.z];
         mt.querySelector('i').style.width = (y * 100).toFixed(0) + '%';
-        mt.querySelector('[data-o=s]').textContent = y < THR ? '· subthreshold, no pain' : y < 0.65 ? '· medium' : y < 0.85 ? '· belirgin' : '· severe';
+        mt.querySelector('[data-o=s]').textContent = y < THR ? '· subthreshold, no pain' : y < 0.65 ? '· medium' : y < 0.85 ? '· marked' : '· severe';
         tg.setAttribute('aria-pressed', String(S.n)); tg.classList.toggle('ghost', !S.n);
         press(ctl, '[data-z]', S.z, 'data-z'); press(ctl, '[data-u]', S.u, 'data-u');
         say();

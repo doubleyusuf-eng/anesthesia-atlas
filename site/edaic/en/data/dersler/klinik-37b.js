@@ -330,7 +330,7 @@ VERI.sorular = VERI.sorular || {};
   <h2>Sufentanil: the same infant, a different clearance three weeks later</h2>
   <p class="intro">Sufentanil clearance in the neonate is low and rises rapidly within the first month. ${K8(917)} The dose is therefore titrated to response and cannot be based on age alone. ${K8(917)}</p>
   ${sekil('klirens', 'Serial sufentanil clearance in three neonates', `Points were read from the printed graph (approximate); the horizontal line is the mean shown in the table for the 12–18 age group. ${K8(917)} Intermediate days and the time of ductal closure are schematic. ${K8(917)}`)}
-  ${tablo(['Age', 't<sub>½</sub>α (dk)', 't<sub>½</sub>β (dk)', 'Clearance (mL/kg/min)', 'Vdss (L/kg)'], [
+  ${tablo(['Age', 't<sub>½</sub>α (min)', 't<sub>½</sub>β (min)', 'Clearance (mL/kg/min)', 'Vdss (L/kg)'], [
     ['1–30 days', '23 ± 17', '737 ± 346', '6.7 ± 6.1', '4.2 ± 1.0'],
     ['1–24 months', '16 ± 5', '214 ± 41', '18.1 ± 2.7', '3.1 ± 1.0'],
     ['2–12 years', '20 ± 6', '140 ± 30', '16.9 ± 2.2', '2.7 ± 0.5'],

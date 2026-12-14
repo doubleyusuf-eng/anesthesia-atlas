@@ -203,7 +203,7 @@
         + S.t(9,199,'A few hundred V',{c:'k'})+S.t(w-9,199,yuk==='ev'?'240 V':'415 V',{a:'end',c:'k'})
         + S.t(ortaX,233,'Step-up transformer → Line → Step-down transformer',kucuk);
     },
-    metin:({yuk})=>`When the voltage is raised at the power-station end, the same power is carried with a lower current and the line loss falls. [[K6 s. 324]] The step-down transformer supplies ${yuk==='ev'?'evi 240 V ile':'some high-power hospital equipment at 415 V'}. [[K6 s. 324–325]]`,
+    metin:({yuk})=>`When the voltage is raised at the power-station end, the same power is carried with a lower current and the line loss falls. [[K6 s. 324]] The step-down transformer supplies ${yuk==='ev'?'the home at 240 V':'some high-power hospital equipment at 415 V'}. [[K6 s. 324–325]]`,
   });
   VIZ.fk19_kayip = (el) => SEKIL.grafik(el, {
     baslik: 'Current and heat loss in the same cable', vb: [640, 260], vbDar: [360, 260],

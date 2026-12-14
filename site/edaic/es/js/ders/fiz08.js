@@ -167,7 +167,7 @@
 
   /* ---------- 3 · kooperatif bağlanma ---------- */
   VIZ.f08_koop = (el) => {
-    const KOLAY = ['primera: unión difícil', 'ikinci: daha kolay', 'tercera: aún más fácilmente', 'cuarta: ≈300 veces más fácil que la primera'];
+    const KOLAY = ['primera: unión difícil', 'segunda: más fácil', 'tercera: aún más fácilmente', 'cuarta: ≈300 veces más fácil que la primera'];
     const ALT = [[132, 182], [268, 182]], UST = [[132, 78], [268, 78]];
     el.innerHTML = `<div class="viz-head"><h3>Unión cooperativa: tensa → relajada</h3>
       <div class="btn-row"><button type="button" class="btn" data-a="ekle">Unir O₂</button><button type="button" class="btn ghost" data-a="dpg" aria-pressed="false">Añadir 2,3-DPG</button><button type="button" class="btn ghost" data-a="sif">Reiniciar</button></div></div>

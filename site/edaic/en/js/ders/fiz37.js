@@ -461,9 +461,9 @@
         if (fz !== faz) {
           faz = fz; const i2 = d > 0.5;
           pn.querySelector('[data-o="faz"]').textContent = fz;
-          pn.querySelector('[data-o="it"]').textContent = i2 ? 'negatif (↓)' : 'less negative';
-          pn.querySelector('[data-o="ia"]').textContent = i2 ? 'artar (↑)' : 'decreases';
-          pn.querySelector('[data-o="vd"]').innerHTML = i2 ? '<b class="f37-acc-t">↑ artar</b>' : 'decreases';
+          pn.querySelector('[data-o="it"]').textContent = i2 ? 'negative (↓)' : 'less negative';
+          pn.querySelector('[data-o="ia"]').textContent = i2 ? 'rises (↑)' : 'decreases';
+          pn.querySelector('[data-o="vd"]').innerHTML = i2 ? '<b class="f37-acc-t">↑ rises</b>' : 'decreases';
         }
         dd.forEach((q) => set(q.c, { cx: 180, cy: q.y })); if (RM) dd.forEach((q) => (q.c.style.display = 'none'));
       };

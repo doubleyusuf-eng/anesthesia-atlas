@@ -128,7 +128,7 @@ const KL02A_RESIM = {
     'The support rises towards the head end; for the morbidly obese patient the book recommends a ramp inclined upwards at 30°. [[K7 s. 577]]',
     'Lying supine reduces FRC; if ventilation stops, oxygen falls faster. [[K7 s. 577]]']
 };
-const kl02aResim = (id) => `<div class="viz"><div class="viz-head"><h3>${KL02A_BASLIK[id]}${typeof document !== 'undefined' && document.documentElement.lang === 'en' ? ' · image' : ' · resim'}</h3></div><div data-viz="kl02a_${id}_res">${KL02A_RESIM[id].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite">${KL02A_RESIM[id][0]}</p></div>`;
+const kl02aResim = (id) => `<div class="viz"><div class="viz-head"><h3>${KL02A_BASLIK[id]}${typeof document !== 'undefined' && document.documentElement.lang === 'en' ? ' · image' : ' · image'}</h3></div><div data-viz="kl02a_${id}_res">${KL02A_RESIM[id].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite">${KL02A_RESIM[id][0]}</p></div>`;
 const kl02aSekil = (id) => `<div class="viz"><div class="viz-head"><h3>${KL02A_BASLIK[id]}</h3></div><div data-viz="kl02a_${id}">${KL02A_SECIM[id].map(s => '<p><b>'+s[0]+'</b> · '+s[1]+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">${KL02A_DIP[id]}</p></div>`;
 const KL02A_NAV = [['plan','Preparation'],['anatomi','Anatomy'],['muayene','Assessment'],['kanul','Airways'],['pozisyon','Position'],['oksijen','Oxygen reserve'],['maske','Mask technique'],['sorun','Troubleshooting'],['p1','Part I'],['p2','Part II'],['ozet','Summary']];
 SAYFALAR['dersler/klinik/02a'] = {

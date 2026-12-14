@@ -264,7 +264,7 @@
       });
       const cx = d ? 180 : 523, cy = d ? 308 : 49;
       return a + grup(d ? 46 : 415, cy, b, d ? 1.24 : 1, 1)
-        + txt(S, cx, cy + 17, p.dk + ' dk  ·  ≈ ' + Math.round(v) + ' mmHg', c[i])
+        + txt(S, cx, cy + 17, p.dk + ' min  ·  ≈ ' + Math.round(v) + ' mmHg', c[i])
         + txt(S, cx, cy + 209, 'Interstitium')
         + txt(S, cx, cy + 233, v < 0 ? 'Negative pressure' : 'Pressure ≥ 0', 'basic');
     },

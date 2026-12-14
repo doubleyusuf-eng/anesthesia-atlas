@@ -154,7 +154,7 @@
       s += S.t(X(0.4), Y(300) - 8, S.dar ? 'Max. stress >300 mg/day' : 'Daily cortisol >300 mg at maximal stress', { c: 'k', renk: 'crit' });
       if (p.r !== 'dus') [0, 8, 16].forEach((h, i) => {
         s += S.ok([ [X(h) + 1, Y(100 * i) - 2], [X(h) + 1, Y(100 * (i + 1)) + 6]], { renk: 'clin', w: 2.4 });
-        s += S.t(X(h) + 7, Y(100 * (i + 1)) + 16, i ? (S.dar ? '100' : '100 mg IV') : (S.dar ? '100 geleneksel' : 'Conventional: 100 mg IV'), { c: 'k b', renk: 'clin' });
+        s += S.t(X(h) + 7, Y(100 * (i + 1)) + 16, i ? (S.dar ? '100' : '100 mg IV') : (S.dar ? '100 conventional' : 'Conventional: 100 mg IV'), { c: 'k b', renk: 'clin' });
       });
       if (p.r !== 'gel') {
         s += S.t(X(0) + 7, Y(25) - 8, S.dar ? '25 low dose' : 'Low dose: 25 mg at induction', { c: 'k b', renk: 'ok' });
@@ -191,9 +191,9 @@
     yanlis: { cat: 1, a: 0, b: 1, r: 7, kb: 'cok', kh: 1.15,
       d: 'Beta-blockade without alpha-blockade → devastating hypertension', dd: ['Beta-blockade without alpha-blockade →', 'devastating hypertension'] },
     manip: { cat: 2.2, a: 1, b: 1, r: 18, kb: 'dalga', kh: 1.5,
-      d: 'Phentolamine · nitroprusside · nicardipine · clevidipine', dd: ['Phentolamine · nitroprusside ·', 'nikardipin · klevidipin'] },
+      d: 'Phentolamine · nitroprusside · nicardipine · clevidipine', dd: ['Phentolamine · nitroprusside ·', 'nicardipine · clevidipine'] },
     lig: { cat: 0, a: 1, b: 1, r: 24, kb: 'dusuk', kh: 1.2, lig: 1, vp: 1,
-      d: 'Hypotension → volume + phenylephrine / noradrenaline', dd: ['Hypotension → volume +', 'fenilefrin / norepinefrin'] }
+      d: 'Hypotension → volume + phenylephrine / noradrenaline', dd: ['Hypotension → volume +', 'phenylephrine / noradrenaline'] }
   };
   const FEO_METIN = {
     yok: 'Catecholamines released from the tumour stimulate arteriolar α₁ receptors: vessels constrict and the heart rate rises. Paroxysmal hypertension, headache, sweating and palpitations are the main findings; an undiagnosed tumour may present with unexpected hypertension and tachycardia during abdominal manipulation. [[K7 s. 1431]]',
@@ -446,8 +446,8 @@
     men2b: { muk: ['Multiple mucosal neuromas', ['Mucosal neuromas']], tir: ['Medullary thyroid carcinoma', ['Medullary thyroid Ca']], adr: ['Phaeochromocytoma'] },
     vaka: { tir: [ ['Nodule + calcitonin ↑ → medullary thyroid Ca', 'Diarrhoea: calcitonin or other peptides'], ['Nodule + calcitonin ↑']],
       par: ['Hypercalcaemia → primary hyperparathyroidism', ['Hypercalcaemia → HPT']],
-      adr: [ ['Headache + 240/140 mmHg at induction,', '140/min, PVCs → undiagnosed phaeochromocytoma?'], ['Crisis: 240/140 mmHg', '→ feokromositoma?']] },
-    sira: { adr: [ ['First: control the phaeochromocytoma medically', 'and remove it at the first operation'], ['Phaeo first: medical', 'kontrol + rezeksiyon']],
+      adr: [ ['Headache + 240/140 mmHg at induction,', '140/min, PVCs → undiagnosed phaeochromocytoma?'], ['Crisis: 240/140 mmHg', '→ phaeochromocytoma?']] },
+    sira: { adr: [ ['First: control the phaeochromocytoma medically', 'and remove it at the first operation'], ['Phaeo first: medical', 'control + resection']],
       tir: [ ['Then: thyroidectomy / parathyroid surgery'], ['Then thyroid surgery']] }
   };
   const MEN_METIN = {

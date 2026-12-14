@@ -691,7 +691,7 @@
       const vs = g.vt.map((v) => `<line class="f22-eksen" x1="${g.x0 - 5}" x2="${g.x0}" y1="${Yv(v)}" y2="${Yv(v)}"/><line class="f22-izgara" x1="${g.x0}" x2="${g.x1}" y1="${Yv(v)}" y2="${Yv(v)}"/>` + T(g.x0 - 9, Yv(v) + 4, String(v), 'f22-t', END)).join('');
       const etk = dar ? '' : Object.keys(EG).map((k) => { const v = EG[k].f(19.5); return T(656, Yv(v) + (k === 'p' ? 18 : -10), EG[k].ad, 'f22-lb2 f22-eg-l ' + k, END + ` data-g="${k}"`); }).join('');
       const bx = dar ? [60, 226, 190, 66] : [78, 222, 218, 68];
-      const blines = dar ? ['severe and prolonged', 'hipoksemi → solunum', 'centre depressed, apnoea'] : ['severe and prolonged hypoxaemia', '→ respiratory centre depressed, apnoea'];
+      const blines = dar ? ['severe and prolonged', 'hypoxaemia → respiratory', 'centre depressed, apnoea'] : ['severe and prolonged hypoxaemia', '→ respiratory centre depressed, apnoea'];
       kap.innerHTML = `<svg class="f22-svg f22-graf${dar ? ' dar' : ''}" viewBox="0 0 ${g.w} ${g.h}" role="img" aria-label="Change in minute ventilation with PaO₂: steep rise below 8 kPa; in hypercapnia the curve shifts upwards">
         <defs>${okMarker('f22-hk-c', 'f22-mk-c')}</defs>
         ${vs}

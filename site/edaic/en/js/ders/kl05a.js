@@ -383,7 +383,7 @@
       e1: { k: 'kutu', x: 240, y: 50, w: 114, h: 72, yazi: ['O₂ + aerosol', 'β₂ + IV', 'glukokortikoid'], renk: 'crit' },
       e2: { k: 'kutu', x: 240, y: 136, w: 114, h: 72, yazi: ['ABG: severity', 'and response;', 'hypercapnia!'], renk: 'crit' },
       d2: { k: 'elmas', x: 108, y: 262, hw: 96, hh: 40, yazi: ['Controlled?', 'no wheeze/dyspnoea'] },
-      o1: { k: 'kutu', x: 240, y: 226, w: 114, h: 72, yazi: ['Bronchodilator', 'optimize;', 'grafi + PFT'], renk: 'warn' },
+      o1: { k: 'kutu', x: 240, y: 226, w: 114, h: 72, yazi: ['Bronchodilator', 'optimize;', 'CXR + PFTs'], renk: 'warn' },
       d3: { k: 'elmas', x: 108, y: 370, hw: 96, hh: 40, yazi: ['Prednisone', '>5 mg/day?'] },
       s1: { k: 'kutu', x: 240, y: 334, w: 114, h: 72, yazi: ['Supplemental gluco-', 'kortikoid;', 'taper over 1–2 days'], renk: 'warn' },
       son: { k: 'kutu', x: 8, y: 440, w: 346, h: 34, yazi: 'Continue bronchodilator → surgery', renk: 'ok' }

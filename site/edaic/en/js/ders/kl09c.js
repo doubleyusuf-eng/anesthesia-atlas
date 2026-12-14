@@ -451,7 +451,7 @@
       let s = S.kutu(x0, top - 8, cx - x0, S.h - top - 26, { r: 8, dolgu: 'basic-soft', renk: 'basic-soft', w: 1 });
       s += S.kutu(cx, top - 8, x1 - cx, S.h - top - 26, { r: 8, dolgu: 'warn-soft', renk: 'warn-soft', w: 1 });
       s += S.t(x0 + 8, top - 18, dar ? '↓ decreases' : '↓ Requirement decreases', { c: 'b k', renk: 'basic' });
-      s += S.t(x1 - 8, top - 18, dar ? 'artar ↑' : 'Requirement increases ↑', { a: 'end', c: 'b k', renk: 'warn' });
+      s += S.t(x1 - 8, top - 18, dar ? 'rises ↑' : 'Requirement increases ↑', { a: 'end', c: 'b k', renk: 'warn' });
       s += S.cizgi([ [cx, top - 8], [cx, S.h - 34] ], { renk: 'muted', w: 1.5, kesik: true });
       if (!dar) s += S.t(cx, S.h - 16, '0 = no change', { a: 'middle', c: 'k m' });
       MADDE.forEach(([ad, ak, kr, sem], k) => {
@@ -472,7 +472,7 @@
       const ly = S.h - 16;
       s += S.daire(lx + 6, ly - 4, 6, { dolgu: 'clin', renk: 'paper' }) + S.t(lx + 16, ly, 'Acute', { c: 'k' });
       s += S.daire(lx + 66, ly - 4, 6, { dolgu: 'paper', renk: 'basic', w: 2.4 }) + S.t(lx + 76, ly, 'Chronic', { c: 'k' });
-      s += S.t(x1, ly, dar ? '* sempatik' : '* sympathetic stimulation', { a: 'end', c: 'k', renk: 'crit' });
+      s += S.t(x1, ly, dar ? '* sympathetic' : '* sympathetic stimulation', { a: 'end', c: 'k', renk: 'crit' });
       return s;
     },
     metin: (p) => MAD_METIN[p.m]

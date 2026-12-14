@@ -689,7 +689,7 @@
       const ok = tahmin && cur.s.includes(tahmin);
       if (tahmin && !gorulen.has(cur.id)) { deneme++; if (ok) dogru++; gorulen.add(cur.id); }
       const b = el.querySelector(`.f07-mb[data-id="${cur.id}"] .f07-mi`);
-      b.textContent = KAT[cur.s[0]] + (cur.s.length > 1 ? ' · tutulur' : '');
+      b.textContent = KAT[cur.s[0]] + (cur.s.length > 1 ? ' · captación' : '');
       const bas = tahmin ? (ok ? '<b>Correcto.</b> ' : `<b>Su predicción: ${KAT[tahmin].toLocaleLowerCase(document.documentElement.lang || 'tr')}.</b> La respuesta correcta: ${KAT[cur.s[0]].toLocaleLowerCase(document.documentElement.lang || 'tr')}. `) : '';
       cap(bas + (ace && cur.tA ? cur.tA : cur.t));
       tah.hidden = true; T = RM ? 3.4 : 0;

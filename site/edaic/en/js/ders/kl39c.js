@@ -541,13 +541,13 @@
     ['vir', 'Viral and fungal', 'ok', (x) => x > lg(7) ? 0.5 : 0, `Viral and fungal infections are more likely after the first week ${K(429)}.`],
     ['rej', 'Acute cellular rejection', 'basic', (x) => x <= lg(365) ? 0.5 : 0, `Acute cellular rejection is an important cause of graft dysfunction in the first year ${K(429)}.`],
     ['mal', 'Malignancy', 'warn', (x) => x >= lg(1095) && x <= lg(1825) ? 0.5 : 0, `The mean time to onset for all cancers is 3–5 years; it varies by type ${K(430)}.`]];
-  const gunAd = (x) => { const d = 10 ** x; return d < 7 ? `Day ${max(1, Math.round(d))}` : d < 29 ? `${Math.round(d / 7)}. hafta` : d < 350 ? `${max(1, Math.round(d / 30.4))}. ay` : `Year ${vir(d / 365, d < 1000 && Math.round(d / 36.5) % 10 ? 1 : 0)}`; };
+  const gunAd = (x) => { const d = 10 ** x; return d < 7 ? `Day ${max(1, Math.round(d))}` : d < 29 ? `week ${Math.round(d / 7)}` : d < 350 ? `month ${max(1, Math.round(d / 30.4))}` : `Year ${vir(d / 365, d < 1000 && Math.round(d / 36.5) % 10 ? 1 : 0)}`; };
   const goster = (x) => ZM.filter((satir) => satir[3](x) > 0);
   VIZ.kl39c_zaman = (el) => model(el, { baslik: 'Time distribution of post-transplant complications', vb: [640, 410], vbDar: [360, 530], p: { x: 0.5 },
     param: [{ id: 'x', ad: 'After transplantation', min: 0, max: 3.4, adim: 0.02, fmt: gunAd }],
     ciz: (S, t, p) => {
       const L = S.dar ? 54 : 70, W = S.dar ? 294 : 550, X = (v) => L + v / 3.45 * W, ar = S.dar ? 88 : 68, h = S.dar ? 50 : 52, yA = 24 + 5 * ar; let s = '';
-      [[lg(7), S.dar ? '1. hf' : 'Week 1'], [lg(30.4), '1. ay'], [lg(365), 'Year 1']].forEach(([v, a]) => { s += yol(`M${n1(X(v))} 14V${yA}`, { s: 'line', w: 1.3 }) + S.t(X(v), yA + 20, a, { a: 'middle', c: 'k m' }); });
+      [[lg(7), S.dar ? 'week 1' : 'Week 1'], [lg(30.4), 'month 1'], [lg(365), 'Year 1']].forEach(([v, a]) => { s += yol(`M${n1(X(v))} 14V${yA}`, { s: 'line', w: 1.3 }) + S.t(X(v), yA + 20, a, { a: 'middle', c: 'k m' }); });
       s += yol(`M${n1(X(lg(1095)))} 14H${n1(X(lg(1825)))}V${yA}H${n1(X(lg(1095)))}Z`, { f: mix('warn', 12) }) + S.t(X(3.15), yA + 20, '3–5 years', { a: 'middle', c: 'k m' });
       s += yol(`M${n1(X(p.x))} 10V${yA}`, { s: 'ink', w: 2 });
       ZM.forEach(([id, ad, r, f], i) => { const yb = 24 + i * ar + ar - 8, on = f(p.x) > 0, P = [[X(0), yb]]; for (let j = 0; j <= 100; j++) { const v = 3.45 * j / 100; P.push([X(v), yb - h * f(v)]); } P.push([X(3.45), yb]);

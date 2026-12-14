@@ -183,7 +183,7 @@
         g.innerHTML = s;
       });
       const hedefOk = mod !== 'lma' && sure >= 10;
-      set('say', (n) => { n.textContent = mod === 'lma' && faz !== 'bekle' ? 'Time: — / 10 s' : hedefOk ? '10 s tamam' : `Time: ${Math.floor(sure)} / 10 s`; n.classList.toggle('f41-sayac-ok', hedefOk); });
+      set('say', (n) => { n.textContent = mod === 'lma' && faz !== 'bekle' ? 'Time: — / 10 s' : hedefOk ? '10 s complete' : `Time: ${Math.floor(sure)} / 10 s`; n.classList.toggle('f41-sayac-ok', hedefOk); });
       set('dur', (n) => { n.textContent = mod === 'lma' && faz !== 'bekle' ? 'Target cannot be reached' : ''; });
       btn.textContent = faz === 'bekle' ? 'Start the manoeuvre' : faz === 'bitti' ? 'Restart' : 'Stop';
       capYaz(el, mod === 'lma' ? CAP.lma : hedefOk ? CAP.tamam : CAP[mod]);

@@ -311,7 +311,7 @@
         if (faz >= 4 && c > 2.2) { const xb = XA + (c - 1) * SW; s += `<path d="M${xb + 14} 112 H${xb - 46} V60 H${xb + 14}" stroke="var(--accent)" stroke-width="2" fill="none" opacity=".3"/><text class="f52-b" x="${xb - 16}" y="92" text-anchor="middle" style="font:800 22px var(--f-display);fill:var(--crit)">×</text>`; }
       }
       $('.f52-dyn').innerHTML = s;
-      $('.f52-lg').innerHTML = faz >= 4 ? '<tspan style="fill:var(--warn)">depolarizasyon →</tspan> <tspan style="fill:var(--c-basic)">repolarizasyon →</tspan>' : '';
+      $('.f52-lg').innerHTML = faz >= 4 ? '<tspan style="fill:var(--warn)">depolarisation →</tspan> <tspan style="fill:var(--c-basic)">repolarisation →</tspan>' : '';
       // akım azalması paneli
       const dc = $('.f52-dec');
       const sv = el.querySelector('svg'); sv.setAttribute('viewBox', '0 0 420 ' + (azal && faz >= 2 ? 292 : 176));

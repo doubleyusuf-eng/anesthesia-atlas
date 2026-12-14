@@ -315,7 +315,7 @@
       oy.textContent = playing ? 'Pause' : 'Play';
     }
     let lastPh = -1;
-    const capFor = () => { const ph = phaseOf(tcur, G()); if (ph !== lastPh) { lastPh = ph; step = ph; if (ph === 0) K.defCap(); else K.setCap(hr === 200 && ph === 3 ? AC[3].replace('plato (≈ 200 ms)', 'plateau (shortened)') : hr === 200 && ph === 4 ? AC[4].replace('(≈ 50 ms)', '(shortened)') : AC[ph]); } };
+    const capFor = () => { const ph = phaseOf(tcur, G()); if (ph !== lastPh) { lastPh = ph; step = ph; if (ph === 0) K.defCap(); else K.setCap(hr === 200 && ph === 3 ? AC[3].replace('plateau (≈ 200 ms)', 'plateau (shortened)') : hr === 200 && ph === 4 ? AC[4].replace('(≈ 50 ms)', '(shortened)') : AC[ph]); } };
     const goStep = (i) => { step = clamp(i, 0, 5); tcur = repT(step, G()); lastPh = -1; capFor(); draw(); };
     el.querySelector('[data-a=geri]').addEventListener('click', () => { playing = false; goStep(step - 1); });
     el.querySelector('[data-a=ileri]').addEventListener('click', () => { playing = false; goStep(step + 1); });

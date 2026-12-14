@@ -195,7 +195,7 @@
       EPIZOT.forEach(([a, b]) => { o += S.t(X((a + b) / 2), (dar ? 26 : 22) + 30, dar ? 'L' : 'Laryngoscopy', {a:'middle', c:'k b'}); });
       if (p.sec === '1') {
         EPIZOT.forEach(([a, b]) => { o += S.ok([ [X((a + b) / 2),iz[1].y - 2],[X((a + b) / 2),iz[1].y + 14] ], {renk:'accent', w:2}); });
-        o += S.t(X(8), iz[1].y + iz[1].h - 8, dar ? 'ek: propofol/remifentanil, esmolol' : 'short-acting supplement: propofol / remifentanil, esmolol', {a:'middle', c:'k', renk:'accent'});
+        o += S.t(X(8), iz[1].y + iz[1].h - 8, dar ? 'adjuncts: propofol/remifentanil, esmolol' : 'short-acting supplement: propofol / remifentanil, esmolol', {a:'middle', c:'k', renk:'accent'});
       }
       o += S.cizgi([ [X(t),14],[X(t),S.h - 8] ], {renk:'muted', w:1.2, kesik:true});
       return o;

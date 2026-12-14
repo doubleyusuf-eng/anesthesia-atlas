@@ -984,9 +984,9 @@
       s += `<line class="f12-ax" x1="${G.sx}" x2="${G.sx}" y1="${G.y0}" y2="${G.y1}"/>`;
       for (let v = 0; v <= 14; v += 2) s += `<line class="f12-ax" x1="${G.sx - 5}" x2="${G.sx}" y1="${q(Y(v))}" y2="${q(Y(v))}"/>${tx(G.sx - 8, Y(v) + 4, v, 'f12-tk', 'end')}`;
       const M = [
-        [6, 'ok', d ? 8 : 14, d ? '6 · koruyucu' : '6 mL/kg', 'lung-protective (low VT)', '6 mL/kg, lung-protective low tidal volume'],
+        [6, 'ok', d ? 8 : 14, d ? '6 · protective' : '6 mL/kg', 'lung-protective (low VT)', '6 mL/kg, lung-protective low tidal volume'],
         [7, 'nor', d ? -8 : -14, d ? '7 · normal' : '7 mL/kg', 'normal ≈ 500 mL (70 kg)', '7 mL/kg, normal tidal volume'],
-        [12, 'crit', 0, d ? '12 · geleneksel' : '12 mL/kg', 'conventional → volutrauma', '12 mL/kg, conventional strategy'],
+        [12, 'crit', 0, d ? '12 · conventional' : '12 mL/kg', 'conventional → volutrauma', '12 mL/kg, conventional strategy'],
       ];
       M.forEach(([v, c, off, t1, t2, ad]) => {
         const y = Y(v), ly = y + off, lc = d ? ly : ly - 5;
@@ -1193,7 +1193,7 @@
       E.br.setAttribute('d', `M${A.ax - 4} ${A.bt}L${A.ax - 4} ${q(A.ay - r + 1)}M${A.ax + 4} ${A.bt}L${A.ax + 4} ${q(A.ay - r + 1)}`);
       const kol = !frc && r < 14, ac = !frc && c < 1.0 && !RM, parla = !frc && c < 0.4 && !RM;
       sinifla(E.alv, 'kol', kol); sinifla(E.alv, 'parla', parla);
-      E.col.textContent = kol && !ac ? (dar ? 'kollaps' : 'kollaps (atelektazi)') : '';
+      E.col.textContent = kol && !ac ? (dar ? 'collapse' : 'collapse (atelectasis)') : '';
       E.ac.textContent = ac ? (dar ? 'reopening → work ↑' : 'reopening with every breath') : '';
       E.ac2.textContent = ac && !dar ? '→ work of breathing ↑' : '';
       E.kl.textContent = frc ? (dar ? 'capillary: continuous O₂' : 'capillary: continuous oxygenation') : (dar ? 'capillary: intermittent O₂' : 'capillary: intermittent oxygenation');
@@ -1290,7 +1290,7 @@
       s += `<line class="f12-ax" x1="${g.px0}" x2="${g.px1}" y1="${g.py0}" y2="${g.py0}"/><line class="f12-ax" x1="${g.px0}" x2="${g.px0}" y1="${g.py0}" y2="${g.py1}"/><line class="f12-ax f12-n2-rax" x1="${g.px1}" x2="${g.px1}" y1="${g.py0}" y2="${g.py1}"/>`;
       s += tx((g.px0 + g.px1) / 2, g.xl, 'Breath', 'f12-tk', 'middle');
       s += `<text class="f12-tk" transform="translate(${g.lt} ${q((g.py0 + g.py1) / 2)}) rotate(-90)" text-anchor="middle">Expired N₂ (%)</text>`;
-      s += `<text class="f12-tk f12-n2-rt" transform="translate(${g.rt} ${q((g.py0 + g.py1) / 2)}) rotate(-90)" text-anchor="middle">${dar ? 'toplanan (mL)' : 'Collected N₂ (mL)'}</text>`;
+      s += `<text class="f12-tk f12-n2-rt" transform="translate(${g.rt} ${q((g.py0 + g.py1) / 2)}) rotate(-90)" text-anchor="middle">${dar ? 'collected (mL)' : 'Collected N₂ (mL)'}</text>`;
       s += `<line class="f12-n2-bir" x1="${g.px0}" x2="${g.px1}" y1="${q(g.Y(0.01))}" y2="${q(g.Y(0.01))}"/>${tx(g.px1 - 4, g.Y(0.01) - 6, 'test ends: &lt; 1%', 'f12-lb f12-n2-birt f12-halo', 'end')}`;
       s += `<rect class="f12-n2-ref" x="${q(g.X(0) - g.bw / 2)}" y="${q(g.Y(FI))}" width="${q(g.bw)}" height="${q(g.py0 - g.Y(FI))}"/>${tx(g.X(0) - g.bw / 2, g.Y(FI) - 6, 'air', 'f12-tk')}`;
       s += `<g class="f12-n2-bar"></g><path class="f12-n2-cum"/><circle class="f12-n2-cn" r="4"/><text class="f12-lb f12-n2-ct f12-halo"></text>`;

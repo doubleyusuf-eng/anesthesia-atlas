@@ -416,7 +416,7 @@
     noktalar: (p) => [{ x: p.co, y: Math.min(70, p.paop + p.pvr * p.co / 80), renk: 'clin' }],
     okuma(p) {
       const mpap = p.paop + p.pvr * p.co / 80, tpg = mpap - p.paop;
-      const sinif = mpap <= 25 ? 'below the POPH pressure criterion' : mpap <= 35 ? 'hafif (25–35 mmHg)' : mpap <= 45 ? 'orta (35–45 mmHg)' : 'severe (>45 mmHg)';
+      const sinif = mpap <= 25 ? 'below the POPH pressure criterion' : mpap <= 35 ? 'mild (25–35 mmHg)' : mpap <= 45 ? 'moderate (35–45 mmHg)' : 'severe (>45 mmHg)';
       return `<b>mPAP ≈ ${S0f(mpap)} mmHg: ${sinif}; transpulmonary gradient ${S0f(tpg)} mmHg${tpg > 12 ? ' (>12: obstruction to flow)' : ''}.</b> The lines are drawn from the relation PVR = 80 × (mPAP − PAOP) / output. The book's criteria are mPAP >25 mmHg, PVR >240 dyn·s·cm⁻⁵ and a normal wedge pressure; a transpulmonary gradient >12 mmHg reflects an obstruction to flow. [[K7 s. 1383–1384]] Raise the output: when output rises with reperfusion of the new graft, pressure rises too at the same resistance. ${YL.poph[mpap <= 35 ? 0 : mpap <= 45 ? 1 : 2][3]}`;
     },
   });

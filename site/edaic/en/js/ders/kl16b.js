@@ -35,7 +35,7 @@
         eT: [ [310, 128], [340, 128], [340, 184] ], T: [196, 186, 156, 64, ['Elective under LA', 'trakeostomi', '→ general anaesthesia']],
         eH: [ [180, 166], [180, 262] ], d1: [180, 300, 130, 36],
         eA: [ [50, 300], [30, 300], [30, 350] ], A: [10, 352, 166, 80, ['Awake direct', 'or fibreoptic', 'laryngoscopy']],
-        eB: [ [310, 300], [330, 300], [330, 350] ], B: [184, 352, 166, 80, ['Spontaneous ventilation', 'inhalation ind. →', 'direkt / fiberoptik', 'intubation']],
+        eB: [ [310, 300], [330, 300], [330, 350] ], B: [184, 352, 166, 80, ['Spontaneous ventilation', 'inhalation ind. →', 'direct / fibreoptic', 'intubation']],
         eAb: [ [92, 432], [92, 442] ], eBb: [266, 432], bar: [10, 444, 340, 52, ['If no tracheostomy: emergency', 'tracheostomy set + team ready']],
         ev: [318, 118], hy: [172, 206], ev1: [24, 290], hy1: [336, 290]
       } : {
@@ -599,7 +599,7 @@
         eD2: i === 3, d2: i === 3, eA3: i === 3, A3: i === 3 || i === 4, eA4: i === 4, A4: i === 4
       };
       const L = dar ? {
-        n0: [10, 8, 222, 62, ['PACU: cough', '→ stridor', '→ hemoptizi']], gl: [296, 40, 0.95],
+        n0: [10, 8, 222, 62, ['PACU: cough', '→ stridor', '→ haemoptysis']], gl: [296, 40, 0.95],
         cips: [ [10, 78], [186, 78], [10, 112], [186, 112]], cw: 164,
         e1: [ [180, 70], [180, 152] ], d1: [180, 190, 130, 36],
         eA1: [ [50, 190], [30, 190], [30, 240] ], A1: [10, 242, 162, 82, ['Secure the airway', 'immediately:', 'awake', 'intubation / RSI']],

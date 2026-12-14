@@ -403,7 +403,7 @@
       s += ok([[cx-(dar?100:115),dy+dh/2],[lx,dy+dh/2],[lx,by]],i===1) + ok([[cx+(dar?100:115),dy+dh/2],[rx,dy+dh/2],[rx,by]],i===2);
       s += S.t(lx+8,dy+dh/2-8,'Yes',{c:'b k',renk:i===1?'accent':'muted'}) + S.t(rx-8,dy+dh/2-8,'No',{a:'end',c:'b k',renk:i===2?'accent':'muted'});
       s += kutu(lx,by,bw2,bh,dar?['FOB loaded with ETT,','pass through the mask,','see the carina']:['FOB loaded with ETT is','passed through the mask; the carina is seen'],i===1);
-      s += kutu(rx,by,bw2,bh,dar?['Cannot intubate and','oksijenasyon yok:','front-of-neck access']:['Cannot intubate, cannot oxygenate:','front-of-neck access'],i===2);
+      s += kutu(rx,by,bw2,bh,dar?['Cannot intubate and','cannot oxygenate:','front-of-neck access']:['Cannot intubate, cannot oxygenate:','front-of-neck access'],i===2);
       return s;
     }}))
   });

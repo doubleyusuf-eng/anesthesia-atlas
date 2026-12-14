@@ -473,7 +473,7 @@
       W: 360, H: 512, fs: 13, cfs: 12, lh: 16,
       kutular: [
         ['kok', 'kok', 'ink', 10, 6, 340, 50, ['Heart failure', 'cardiac output cannot meet tissue demand']],
-        ['yuk', 'yuk', 'wrn', 4, 84, 170, 104, ['High-output', 'output normal ·', 'gereksinim ↑']],
+        ['yuk', 'yuk', 'wrn', 4, 84, 170, 104, ['High-output', 'output normal ·', 'demand ↑']],
         ['dus', 'dus', 'crt', 186, 84, 170, 104, ['Low-output', 'demand normal ·', 'output inadequate']],
         ['sol', 'tek', 'crt', 4, 214, 108, 70, ['Left ventricle', 'failure']],
         ['sag', 'tek', 'crt', 126, 214, 112, 70, ['Right ventricle', 'failure', '(RVF)']],

@@ -257,7 +257,7 @@
         const top = `<rect class="f46-damar" x="${v[0]}" y="${y0}" width="${v[1] - v[0]}" height="${y1 - y0}" rx="10"/>
           <rect class="f46-hale" x="${b[0]}" y="${y0}" width="${b[1] - b[0]}" height="${y1 - y0}" rx="10"/>
           <line class="f46-sinir" x1="${bx}" x2="${bx}" y1="${y0 - 6}" y2="${y1 + 6}"/>
-          ${tx((v[0] + v[1]) / 2, 30, 'kan (plazma)', 'f46-lbl f46-c-k', 'middle')}${tx((b[0] + b[1]) / 2, 30, 'BOS', 'f46-lbl f46-c-b', 'middle')}
+          ${tx((v[0] + v[1]) / 2, 30, 'blood (plasma)', 'f46-lbl f46-c-k', 'middle')}${tx((b[0] + b[1]) / 2, 30, 'BOS', 'f46-lbl f46-c-b', 'middle')}
           ${pP.map((p) => prot(pxx(v, p[0]), pyy(p[1]))).join('')}${pB.map((p) => prot(pxx(b, p[0]), pyy(p[1]) - 6)).join('')}
           ${tx((b[0] + b[1]) / 2, y1 - 26, 'little protein →|low buffering capacity', 'f46-kucuk f46-c-b', 'middle')}
           ${tx(pxx(v, 0.5), y1 - 10, 'high protein concentration', 'f46-kucuk f46-c-k', 'middle')}
@@ -269,7 +269,7 @@
             <path class="f46-isaret" data-phm d="M432 0 l10 -6 v12 Z"/>${tx(445, 218, 'pH ↓', 'f46-kucuk f46-c-w', 'middle')}
             ${star(505, 112, 15)}${tx(505, 146, 'central|chemoreceptor', 'f46-kucuk', 'middle')}
             <path class="f46-oka" data-okv d="M526 112 L556 112" marker-end="url(#f46-ok-isa)"/>
-            ${tx(600, 98, 'solunum|merkezi|→ V̇E ↑', 'f46-lbl', 'middle')}
+            ${tx(600, 98, 'respiratory|centre|→ V̇E ↑', 'f46-lbl', 'middle')}
             ${tx(634, 288, 'Chapter 22', 'f46-kucuk', 'end')}`;
         } else {
           ph = { x: 0, h: true, x0: 120, x1: 24, y: 276 };

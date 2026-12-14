@@ -87,8 +87,8 @@
           ${kip === 'dar' ? T(p.x0 + 4, p.yb + 14, '1 mV', 'f58-mu f58-s') : T(p.x0 + 4, p.yb + 16, '1 mV = 10 mm', 'f58-mu f58-s')}
           <rect x="${p.x0}" y="${p.y0}" width="${p.x1 - p.x0}" height="${p.y1 - p.y0}" class="f58-fr"/>
           ${kip === 'dar'
-            ? `<rect x="12" y="262" width="15" height="15" class="f58-sm"/>${T(32, 274, 'large square = 5 mm = 0.2 s', 'f58-mu f58-s')}<rect x="12" y="285" width="3" height="3" class="f58-sm"/>${T(32, 290, '1 kk = 1 mm = 40 ms', 'f58-mu f58-s')}${T(350, 290, '25 mm/s', 'f58-mu f58-s', 'end')}`
-            : `<rect x="24" y="268" width="20" height="20" class="f58-sm"/>${T(50, 283, 'large square = 5 mm = 0.2 s', 'f58-mu f58-s')}<rect x="244" y="276" width="4" height="4" class="f58-sm"/>${T(254, 283, '1 kk = 1 mm = 40 ms', 'f58-mu f58-s')}${T(620, 283, '25 mm/s', 'f58-mu f58-s', 'end')}`}
+            ? `<rect x="12" y="262" width="15" height="15" class="f58-sm"/>${T(32, 274, 'large square = 5 mm = 0.2 s', 'f58-mu f58-s')}<rect x="12" y="285" width="3" height="3" class="f58-sm"/>${T(32, 290, '1 small square = 1 mm = 40 ms', 'f58-mu f58-s')}${T(350, 290, '25 mm/s', 'f58-mu f58-s', 'end')}`
+            : `<rect x="24" y="268" width="20" height="20" class="f58-sm"/>${T(50, 283, 'large square = 5 mm = 0.2 s', 'f58-mu f58-s')}<rect x="244" y="276" width="4" height="4" class="f58-sm"/>${T(254, 283, '1 small square = 1 mm = 40 ms', 'f58-mu f58-s')}${T(620, 283, '25 mm/s', 'f58-mu f58-s', 'end')}`}
         </svg>`;
     };
     const dyn = () => {
@@ -160,8 +160,8 @@
   };
   const DG = {
     P: ['Atrial depolarisation', '&lt; 100 ms (&lt; 2.5 sq); smaller than the QRS'],
-    PR: ['AV nodal delay (start of P to start of Q)', '0.12–0.2 s (3–5 kk)'],
-    QRS: ['Ventricular depolarisation and its spread', '&lt; 0.12 s (3 kk)'],
+    PR: ['AV nodal delay (start of P to start of Q)', '0.12–0.2 s (3–5 small squares)'],
+    QRS: ['Ventricular depolarisation and its spread', '&lt; 0.12 s (3 small squares)'],
     ST: ['Isoelectric segment; plateau phase of the action potential', 'Isoelectric'],
     T: ['Ventricular repolarisation', 'Wider than the QRS'],
     QT: ['From the start of depolarisation to the end of repolarisation: duration of the action potential', 'QTc &lt; 0.44 s (11 sq)'],
@@ -203,7 +203,7 @@
     if (part === 'T') return [o.ts, o.ts + o.td];
     return [o.qs, o.ts + o.td];
   }
-  const msL = (d) => `${d} ms · ${fx(d / 40)} kk`;
+  const msL = (d) => `${d} ms · ${fx(d / 40)} small sq.`;
   function dEtiket(part, b, o) {
     const r = dRng(part, o, b), d = r[1] - r[0];
     if (b === 'af') return 'No P wave';

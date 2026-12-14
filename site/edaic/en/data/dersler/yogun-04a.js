@@ -34,7 +34,7 @@ VERI.sorular['yb04a-3'] = {
 const YB04A_DALLAR = {
   co: [
     ['Room air','While breathing room air','About 5 hours','COHb dissociates slowly','CO, which reduces the amount of oxygen carried in the blood, dissociates slowly from haemoglobin. [[K7 s. 2470]] In a person breathing room air, the half-life is about 5 hours. [[K7 s. 2470]]'],
-    ['Pure oxygen','While breathing 100% oxygen','72 dakika','COHb dissociates faster','Breathing 100% oxygen shortens the half-life of carboxyhaemoglobin to 72 minutes. [[K7 s. 2470]] For a patient who does not respond to this treatment, the book describes hyperbaric oxygen as a useful option. [[K7 s. 2471]]'],
+    ['Pure oxygen','While breathing 100% oxygen','72 min','COHb dissociates faster','Breathing 100% oxygen shortens the half-life of carboxyhaemoglobin to 72 minutes. [[K7 s. 2470]] For a patient who does not respond to this treatment, the book describes hyperbaric oxygen as a useful option. [[K7 s. 2471]]'],
   ],
   kurtarma: [
     ['First response','Person pulled out of the water','Open airway, oxygen and CPR','Do not wait to drain the water','The type of fluid that enters the lungs does not change the first priority. [[K7 s. 2467–2468]] Although salt water causes fluid to accumulate in the alveoli, attempting to drain it must not delay the measures to restore ventilation and circulation. [[K7 s. 2467–2468]]'],

@@ -154,7 +154,7 @@
       ['ok', 'olu', 'dusuk'].forEach((d, j) => {
         const y = 490 + j * 30, st = PE_DURUM[d];
         s += halka(S, 26, y - 5, 9, { dolgu: st.dolgu, renk: st.renk, kesik: st.kesik });
-        s += S.t(44, y, st.ad + (d === 'olu' ? ': ventilated, not perfused' : d === 'dusuk' ? ': bronkokonstriksiyon' : ''), { c: 'k' });
+        s += S.t(44, y, st.ad + (d === 'olu' ? ': ventilated, not perfused' : d === 'dusuk' ? ': bronchoconstriction' : ''), { c: 'k' });
       });
     }
     return s;

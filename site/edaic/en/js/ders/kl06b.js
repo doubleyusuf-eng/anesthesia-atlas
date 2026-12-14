@@ -328,7 +328,7 @@
     const kx = dar ? 50 : 360, ky = dar ? 436 : 150;
     s += yol(S, `M${kx} ${ky} L${kx + 70} ${ky}`, { renk: 'muted', w: 3 }) + yol(S, `M${kx + 70} ${ky} L${kx + 84} ${ky}`, { renk: 'ink', w: 1.4 });
     s += yol(S, `M${kx - 30} ${ky - 9} L${kx} ${ky - 6} L${kx} ${ky + 6} L${kx - 30} ${ky + 9} Z`, { dolgu: 'warn-soft', renk: 'warn', w: 1.6 }) + yol(S, `M${kx - 20} ${ky - 8} L${kx - 14} ${ky - 20} L${kx - 6} ${ky - 7}`, { dolgu: 'warn-soft', renk: 'warn', w: 1.4 });
-    s += S.t(kx + 96, ky + 5, dar ? '≥ 1 adet 14–16 G' : '≥ 1 large-bore IV line (14–16 G)', { c: 'b k' });
+    s += S.t(kx + 96, ky + 5, dar ? '≥ 1 IV line 14–16 G' : '≥ 1 large-bore IV line (14–16 G)', { c: 'b k' });
     if (!dar) {
       const ax = 330, aw = 290, ay = 250, u = faz(t, 4, 1);
       let d = '';

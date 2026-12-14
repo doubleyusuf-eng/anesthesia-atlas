@@ -380,7 +380,7 @@
       hookT.setAttribute('x', dar ? 356 : 636); hookT.setAttribute('y', cy - (iso ? 58 : 38)); hookT.textContent = iso ? 'longitud fija' : (s > 0 ? 'tracción externa' : '');
       wallG.innerHTML = ''; if (iso) { mk('rect', { x: P.wall, y: cy - 52, width: dar ? 20 : 26, height: 104, rx: 4, class: 'f55-bone' }, wallG); mk('path', { d: `M${xe} ${cy}H${P.wall}`, class: 'f55-ico' }, wallG); const lx = P.wall + (dar ? 10 : 13); mk('rect', { x: lx - 6, y: cy - 4, width: 12, height: 10, rx: 2, class: 'f55-lock' }, wallG); mk('path', { d: `M${lx - 3.5} ${cy - 4}v-3a3.5 3.5 0 0 1 7 0v3`, class: 'f55-lockp' }, wallG); }
       iaP.setAttribute('d', P.iaPath(P.spCx + (wM - W0) / 2));
-      ikT.textContent = iso ? 'Huso · Ia · longitud fija' : 'Huso · Ia'; gerT.textContent = iso && s > 0.3 ? 'gerim ↑' : '';
+      ikT.textContent = iso ? 'Huso · Ia · longitud fija' : 'Huso · Ia'; gerT.textContent = iso && s > 0.3 ? 'tensión ↑' : '';
     }
     const rIb_ = () => (S.mod === 'iso' ? lerp(1.5, 7, S.s) : lerp(1.5, 4, S.s)), rIa_ = () => (S.mod === 'iso' ? 2 : lerp(2, 7, S.s));
     const btn = el.querySelector('[data-a=oyn]');

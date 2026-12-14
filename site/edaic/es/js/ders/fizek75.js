@@ -74,7 +74,7 @@
 
   const DEK75_TIME = z => Math.pow(1576800, z / 100);
   const DEK75_FMT = m => {
-    const [n, u] = m < 60 ? [m, 'dk'] : m < 1440 ? [m / 60, 'h'] : m < 10080 ? [m / 1440, 'días'] : m < 43200 ? [m / 10080, 'semana'] : m < 525600 ? [m / 43200, 'ay'] : [m / 525600, 'años'];
+    const [n, u] = m < 60 ? [m, 'min'] : m < 1440 ? [m / 60, 'h'] : m < 10080 ? [m / 1440, 'días'] : m < 43200 ? [m / 10080, 'semana'] : m < 525600 ? [m / 43200, 'meses'] : [m / 525600, 'años'];
     return n.toLocaleString('es-ES', { maximumFractionDigits: n < 10 ? 1 : 0 }) + ' ' + u;
   };
   const DEK75_BANDS = [
@@ -96,7 +96,7 @@
         if (S.dar) {
           const Y = v => 88 + 440 * log(v);
           s += S.t(113, 52, 'HVGR', { c: 'b' }) + S.t(260, 52, 'GVHR', { c: 'b' });
-          s += S.t(170, 70, ['Huésped', '↓ greft'], { a: 'middle', c: 'k' }) + S.t(294, 70, ['Injerto', '↓ konak'], { a: 'middle', c: 'k' });
+          s += S.t(170, 70, ['Huésped', '↓ injerto'], { a: 'middle', c: 'k' }) + S.t(294, 70, ['Injerto', '↓ receptor'], { a: 'middle', c: 'k' });
           s += S.cizgi([[91, 88], [91, 528]], { renk: 'line' });
           ticks.forEach(([v, ad]) => { s += S.t(83, Y(v) + 5, ad, { a: 'end', c: 'k' }) + S.cizgi([[88, Y(v)], [340, Y(v)]], { renk: 'line', w: 1 }); });
           DEK75_BANDS.forEach((b, i) => {

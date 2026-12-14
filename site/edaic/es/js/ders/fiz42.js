@@ -253,7 +253,7 @@
       <div class="f42-isaret" aria-hidden="true">${isaret(1.4, '1–2 s')}${isaret(7, '≈ 7 s')}${isaret(180, 'minutos')}${isaret(5400, 'horas')}</div>
       <div class="f42-oku" aria-live="off"></div><div class="f42-sahne f42-gen-m"></div><div class="legend f42-lej"></div>`;
     const sahne = el.querySelector('.f42-sahne'), inp = el.querySelector('input'), out = el.querySelector('[data-o]'), okuEl = el.querySelector('.f42-oku'), lej = el.querySelector('.f42-lej'), oyn = el.querySelector('[data-a="oyn"]');
-    const zYaz = (t) => (t < 60 ? fmt(t, t < 10 ? 1 : 0) + ' s' : t < 3600 ? fmt(t / 60, t < 600 ? 1 : 0) + ' min' : fmt(t / 3600, 1) + ' sa');
+    const zYaz = (t) => (t < 60 ? fmt(t, t < 10 ? 1 : 0) + ' s' : t < 3600 ? fmt(t / 60, t < 600 ? 1 : 0) + ' min' : fmt(t / 3600, 1) + ' h');
     const ciz = () => {
       const G = dar ? { x0: 44, x1: 344, y0: 26, y1: 220 } : { x0: 56, x1: 470, y0: 26, y1: 240 };
       const lts = [[1, '1 s'], [10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [10800, '3 h']];
@@ -609,7 +609,7 @@
       ['Músculo esquelético', 1, 40, 'f42-f-ok', '20% · 1000 mL/min', '80% · ≈ 20 L/min'],
       ['Coronario', 1, 26, 'f42-f-crit', '250 mL/min', '1250 mL/min (×5)'],
       ['Piel', 1, 22, 'f42-f-crit', 'reposo', '↑ marcado · disipación de calor'],
-      ['Esplácnico', -1, 32, 'f42-f-warn', 'reposo', 'belirgin ↓'],
+      ['Esplácnico', -1, 32, 'f42-f-warn', 'reposo', '↓ marcada'],
       ['Riñón', -1, 16, 'f42-f-warn', 'reposo', '↓ · autorregulación más potente'],
       ['Encéfalo', 0, 0, 'f42-f-ok', 'reposo', 'sin cambios'],
     ];
@@ -837,7 +837,7 @@
       ['Reposo', ['V̇O₂ en el nivel de reposo.']],
       ['Déficit de O₂', ['Diferencia entre el consumo ideal y el real de O₂', 'primero estímulo respiratorio nervioso ↑', 'después estímulo respiratorio químico']],
       ['Fase estable', ['El consumo de O₂ cubre la necesidad']],
-      ['Fase aláctica (rápida)', ['fosfocreatina y ATP', 'miyoglobin O₂\'si', 'glucógeno muscular y hepático']],
+      ['Fase aláctica (rápida)', ['fosfocreatina y ATP', 'O₂ de mioglobina', 'glucógeno muscular y hepático']],
       ['Fase láctica (lenta)', ['lactato → piruvato (sobre todo en el hígado)', 'Tiempo de pago: paseo corto → unos minutos · maratón → más de un día', 'A largo plazo: catecolaminas + temperatura → metabolismo ↑; días–semanas: reparación, hipertrofia']],
     ];
     const SON = [1, 3, 6, 7.5, 10];

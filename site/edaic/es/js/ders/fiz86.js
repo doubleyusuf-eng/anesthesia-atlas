@@ -163,7 +163,7 @@
         metin: REF('En los bolos lipófilos (midazolam, fentanilo, propofol, tiopental) se usa PCI/MCM, en los no despolarizantes hidrófilos MCM; la succinilcolina se dosifica con PCT y la farmacocinética del remifentanilo es similar. [[K1 s. 428–429]]'),
         ciz: (S) => {
           const cx = S.w / 2, bw = S.dar ? 340 : 520, bx = cx - bw / 2;
-          return S.kutu(bx, 20, bw, 64, { dolgu: 'basic-soft', renk: 'basic', yazi: S.dar ? ['Bolo lipófilo → PCI o MCM', '(propofol, fentanil, midazolam)'] : ['Bolo lipófilo (propofol, fentanilo, midazolam, tiopental)', 'Vd ↑ → PCI o MCM en lugar de PCT'], yc: 'b k', lh: 19 })
+          return S.kutu(bx, 20, bw, 64, { dolgu: 'basic-soft', renk: 'basic', yazi: S.dar ? ['Bolo lipófilo → PCI o MCM', '(propofol, fentanilo, midazolam)'] : ['Bolo lipófilo (propofol, fentanilo, midazolam, tiopental)', 'Vd ↑ → PCI o MCM en lugar de PCT'], yc: 'b k', lh: 19 })
             + S.kutu(bx, 102, bw, 68, { dolgu: 'ok-soft', renk: 'ok', yazi: S.dar ? ['No despolarizante (hidrófilo) → MCM', 'Succinilcolina: PCT · remifentanilo similar'] : ['No despolarizante hidrófilo → MCM', 'Excepción: succinilcolina PCT · farmacocinética del remifentanilo similar'], yc: 'b k', lh: 19 });
         },
       },

@@ -361,7 +361,7 @@
       const cxm = clamp(bx, G.x0 + 92, G.x1 - 92), sw = dar ? 150 : 180, cy = G.cy;
       o.push(Ln(bx, cy + 52, bx, byy - 8, 'fek22-kr-kil'));
       if (dar) o.push(T(cxm, cy, `ruptura · ${fmt(br, 2)} min · ${fmt(b.c)} kPa`, 'fek22-warn fek22-b fek22-h', MID));
-      else o.push(T(cxm, cy, 'punto de ruptura', 'fek22-warn fek22-b', MID), T(cxm, cy + 15, `${fmt(br, 2)} dk · PCO₂ ${fmt(b.c)} kPa`, 'fek22-warn', MID));
+      else o.push(T(cxm, cy, 'punto de ruptura', 'fek22-warn fek22-b', MID), T(cxm, cy + 15, `${fmt(br, 2)} min · PCO₂ ${fmt(b.c)} kPa`, 'fek22-warn', MID));
       const sy = dar ? cy + 9 : cy + 23, sx = cxm - sw / 2, wa = sw * pa / 100;
       o.push(Rc(sx, sy, wa, 9, 'fek22-kr-sco2'), Rc(sx + wa, sy, sw - wa, 9, 'fek22-kr-ship'), Rc(sx, sy, sw, 9, 'fek22-kr-scer'));
       o.push(T(cxm, sy + 23, `${pa}% PCO₂ · ${pb}% hipoxia`, 'fek22-s fek22-ink', MID));

@@ -519,7 +519,7 @@
       const P = []; for (let i = 0; i <= 160; i++) P.push([X(i * 0.075), Y(pvrEgri(i * 0.075))]);
       s += yol(S.d([...P, [X(12), y0], [X(0), y0]]) + 'Z', { dolgu: ac('var(--c-basic)', 22), op: 0.7 }) + S.cizgi(P, { renk: 'basic', w: 4 });
       s += S.cizgi([[X(p.y), Y(v)], [X(p.y), y0]], { renk: 'ink', w: 1.6, kesik: true }) + S.daire(X(p.y), Y(v), 7, { dolgu: 'accent', renk: 'paper', w: 2 });
-      s += S.t(X(0), y0 + 19, 'Birth', { c: 'k m', a: dar ? 'middle' : 'middle' }) + S.t(X(dar ? 3.9 : 2.6), y0 + 19, 'first few weeks', { a: 'middle', c: 'k m' }) + yol(`M${N(X(8.7))} ${N(y0)} v6`, { renk: 'var(--ink)', w: 2 }) + S.t(X(8.7), y0 + 19, '2. ay', { a: 'middle', c: 'k m' });
+      s += S.t(X(0), y0 + 19, 'Birth', { c: 'k m', a: dar ? 'middle' : 'middle' }) + S.t(X(dar ? 3.9 : 2.6), y0 + 19, 'first few weeks', { a: 'middle', c: 'k m' }) + yol(`M${N(X(8.7))} ${N(y0)} v6`, { renk: 'var(--ink)', w: 2 }) + S.t(X(8.7), y0 + 19, 'month 2', { a: 'middle', c: 'k m' });
       // arteriyol ve sol ventrikül kesitleri
       const ay = Y(dar ? 78 : 76), R = dar ? 32 : 42, k = S.clamp((v - 20) / 78, 0, 1), ax = X(dar ? 5.4 : 5.6), lx = X(dar ? 9.6 : 9.4);
       s += arteriyol(S, ax, ay, R, 0.08 + 0.86 * k, null) + S.t(ax, ay + R + 18, 'Arteriole', { a: 'middle', c: 'b k' });

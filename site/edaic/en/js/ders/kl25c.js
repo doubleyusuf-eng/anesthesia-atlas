@@ -531,7 +531,7 @@
     for (let k = 0; k < nK; k++) { const u = (t * 0.12 + k / nK + 0.05) % 1; g += S.daire(S.lerp(160, 430, u), 154 + (k % 2 ? 16 : -16), 2.4, { dolgu: 'clin', renk: 'clin', w: 0.3 }); }
     let s = C.g(g);
     s += C.L(75, 212, warm ? 'Warmer on' : 'No warmer', { a: 'middle', c: 'b k', renk: warm ? 'warn' : 'basic' });
-    s += C.L(300, 196, dar ? '♦ sitrat ● Ca²⁺' : '♦ citrate binds ● ionised Ca²⁺   · K⁺', { a: 'middle', c: 'k' });
+    s += C.L(300, 196, dar ? '♦ citrate ● Ca²⁺' : '♦ citrate binds ● ionised Ca²⁺   · K⁺', { a: 'middle', c: 'k' });
     s += C.L(520, 40, 'HCO₃⁻', { a: 'middle', c: 'b k', renk: 'ok' });
     s += C.L(510, 200, d.bozuk ? 'Clearance ↓' : 'Liver', { a: 'middle', c: 'b k', renk: d.bozuk ? 'crit' : 'clin' });
     /* göstergeler */
@@ -586,7 +586,7 @@
     const dar = S.dar, x0 = dar ? 22 : 50, wk = dar ? 52 : 82, X = (w) => x0 + (5 - w) * wk, x0p = X(0), xe = dar ? 344 : 620, y = 34;
     let s = S.cizgi([ [x0 - 10, y], [x0p, y] ], { renk: 'muted', w: 3 }) + `<rect x="${f(x0p + 6)}" y="${y - 8}" width="${f(xe - x0p - 6)}" height="16" rx="8" style="fill:${S.renk(ak === 3 ? 'accent-soft' : 'chip')};stroke:${S.renk(ak === 3 ? 'accent' : 'line')}"/>`;
     [5, 4, 3, 2, 1, 0].forEach((w) => { s += S.cizgi([ [X(w), y - 5], [X(w), y + 5] ], { renk: 'muted', w: 1.6 }) + S.t(X(w), y + 24, w ? `−${w}` : '0', { a: 'middle', c: 'k m' }); });
-    s += S.t(x0 - 12, y + 24, dar ? '' : 'hf', { a: 'end', c: 'k m' }) + S.t((x0p + xe) / 2 + 3, y + 5, dar ? 'Op' : 'Surgery', { a: 'middle', c: 'b k' });
+    s += S.t(x0 - 12, y + 24, dar ? '' : 'wk', { a: 'end', c: 'k m' }) + S.t((x0p + xe) / 2 + 3, y + 5, dar ? 'Op' : 'Surgery', { a: 'middle', c: 'b k' });
     const im = [ [X(5), X(4)], [X(1), X(1)], [x0p - 8, x0p - 8], [(x0p + xe) / 2, (x0p + xe) / 2] ];
     im.forEach(([a, b], k) => {
       const on = k === ak, c = on ? 'accent' : 'muted';

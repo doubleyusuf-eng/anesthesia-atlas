@@ -102,7 +102,7 @@
         + S.t(224, 52, '10–25°', { c: 'k b', renk: 'accent' });
       s += igne(S, giris, ara(giris, temas, yum(u / 0.42)));
       if (u >= 0.42) s += S.daire(temas[0], temas[1], 7 + 2 * Math.sin(u * 40), { dolgu: 'crit-soft', renk: 'crit', w: 2 })
-        + S.t(i === 2 ? 98 : 232, i === 2 ? 98 : 128, i === 2 ? 'medial · superficial' : 'lateral · derin', { a: 'middle', c: 'k b', renk: 'crit' });
+        + S.t(i === 2 ? 98 : 232, i === 2 ? 98 : 128, i === 2 ? 'medial · superficial' : 'lateral · deep', { a: 'middle', c: 'k b', renk: 'crit' });
       if (u >= 0.6) {
         const v = yum((u - 0.6) / 0.3), yon = i === 2 ? 1 : -1;
         s += S.ok([ [temas[0], temas[1] - 12], [temas[0] + yon * 26 * v + 0.01, temas[1] - 12 - 4 * v] ], { renk: 'ok', w: 3 });
@@ -229,8 +229,8 @@
           const on = n === k, x = X(r.doz);
           s += `<rect x="${S.f(x - gen / 2)}" y="${S.f(Y(r.ust))}" width="${gen}" height="${S.f(Y(r.alt) - Y(r.ust))}" rx="8" style="fill:${S.renk(on ? 'accent' : 'accent-soft')};stroke:${S.renk('accent')};stroke-width:1.6;opacity:${on ? 0.9 : 0.7}"/>`
             + S.rozet(x, Y(r.ust) - 18, r.duzey, { dolgu: on ? 'clin-soft' : 'paper', renk: on ? 'clin' : 'line' });
-          if (on) s += S.t(x + gen / 2 + 6, Y(r.ust) + 5, String(r.ust) + ' sa', { c: 'k b' })
-            + S.t(x + gen / 2 + 6, Y(r.alt) + 5, String(r.alt) + ' sa', { c: 'k b' });
+          if (on) s += S.t(x + gen / 2 + 6, Y(r.ust) + 5, String(r.ust) + ' h', { c: 'k b' })
+            + S.t(x + gen / 2 + 6, Y(r.alt) + 5, String(r.alt) + ' h', { c: 'k b' });
         });
         /* her 15 mg: derlenme basamakları ≈20–30 dk kayar */
         const yy = Y(0.45);

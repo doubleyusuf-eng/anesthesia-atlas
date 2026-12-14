@@ -354,7 +354,7 @@
         const ax = X(wAT), ay = Y(P.at);
         is += `<line class="f43-at-c" x1="${ax}" x2="${ax}" y1="${G.y0}" y2="${ay}"/><circle class="f43-at-n" cx="${ax}" cy="${ay}" r="5"/>${tx(ax + 8, ay + 18, 'UA', 'f43-t f43-hale f43-c-warn', 'start')}`;
         if (ax - G.x0 > 56) is += tx((G.x0 + ax) / 2, G.y0 - 8, 'aerobik', 'f43-ts', 'middle');
-        if (X(wE) - ax > (dar ? 100 : 130)) is += tx((ax + X(wE)) / 2, G.y0 - 8, 'aerobik + anaerobik', 'f43-ts f43-c-warn', 'middle');
+        if (X(wE) - ax > (dar ? 100 : 130)) is += tx((ax + X(wE)) / 2, G.y0 - 8, 'aeróbico + anaeróbico', 'f43-ts f43-c-warn', 'middle');
       } else if (p > 0.04) is += tx((G.x0 + X(wE)) / 2, G.y0 - 8, 'aerobik', 'f43-ts', 'middle');
       const v = P.f(wE);
       if (bitti) {

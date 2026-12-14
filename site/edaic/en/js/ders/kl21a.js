@@ -203,7 +203,7 @@
     const tier = p.sb >= 5 ? '5–8: probable moderate-to-severe OSA' : p.sb >= 3 ? '≥3: high OSA risk' : '<3: low OSA risk';
     let s = '';
     if (dar) {
-      s += S.t(16, 20, 'STOP-Bang', { c: 'b' }) + S.t(364, 20, p.sb + ' / 8 pozitif', { a: 'end', c: 'b' });
+      s += S.t(16, 20, 'STOP-Bang', { c: 'b' }) + S.t(364, 20, p.sb + ' / 8 positive', { a: 'end', c: 'b' });
       s += sbGosterge(S, 190, 168, 118, p.sb);
       s += S.rozet(190, 204, tier, { dolgu: z + '-soft', renk: z, w: 270 });
       s += S.t(190, 236, 'Figure 44–1 · SAMBA decision tree', { a: 'middle', c: 'b k m' });
@@ -618,7 +618,7 @@
     ['a', 'Activity', ['unable to walk', 'needs assistance', 'steady gait'], 'accent'],
     ['n', 'Nausea / vomiting', ['severe', 'moderate (IM)', 'minimal (PO)'], 'clin'],
     ['p', 'Pain acceptable', ['', 'no', 'yes'], 'warn'],
-    ['k', 'Surgical bleeding', ['>3 pansuman', '≤2 pansuman', 'minimal'], 'ok']
+    ['k', 'Surgical bleeding', ['>3 dressings', '≤2 dressings', 'minimal'], 'ok']
   ];
   function padsYay(S, cx, cy, r, p) {
     const th = 30, nk = (a, rr) => [cx + rr * Math.cos(a), cy + rr * Math.sin(a)];

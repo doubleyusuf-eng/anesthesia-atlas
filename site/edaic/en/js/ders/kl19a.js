@@ -315,7 +315,7 @@
         s += S.ok([ [rx - 30, 148], [88, 258] ], { renk: i === 2 ? 'clin' : 'muted', w: i === 2 ? 2.4 : 1.4 });
         s += kutu(88, 260, 156, 62, ['IV: Roc 0.9–1.2', 'or ≥0.1 mg atropine +', 'Sux 2–3 / 1–1.5 mg/kg'], 'clin', i === 2);
         s += S.ok([ [rx + 30, 148], [268, 258] ], { renk: i === 2 ? 'warn' : 'muted', w: i === 2 ? 2.4 : 1.4 });
-        s += kutu(268, 260, 156, 62, ['IM: Sux 4–6 (+atr 0.02)', '/ 2 intralingual ya da', 'Roc 1.0–1.5 mg/kg IM'], 'warn', i === 2);
+        s += kutu(268, 260, 156, 62, ['IM: Sux 4–6 (+atr 0.02)', '/ 2 intralingual or', 'Roc 1.0–1.5 mg/kg IM'], 'warn', i === 2);
       } else {
         const alx = 396, arx = 556;
         s += S.ok([ [rx - hw, 120], [alx, 120], [alx, 184] ], { renk: i === 2 ? 'clin' : 'muted', w: i === 2 ? 2.6 : 1.5 });
@@ -323,7 +323,7 @@
         s += kutu(alx, 186, 142, 64, ['Roc 0.9–1.2 (≤90 min)', 'or ≥0.1 atropine + Sux', '(2–3 / 1–1.5 mg/kg)'], 'clin', i === 2);
         s += S.ok([ [rx, 148], [rx, 170], [arx, 170], [arx, 184] ], { renk: i === 2 ? 'warn' : 'muted', w: i === 2 ? 2.6 : 1.5 });
         s += S.t(arx - 4, 164, 'No', { a: 'end', c: 'k' });
-        s += kutu(arx, 186, 144, 64, ['Sux 4–6 IM + atr 0.02', '/ 2 intralingual ya da', 'Roc 1.0–1.5 IM (3–4 min)'], 'warn', i === 2);
+        s += kutu(arx, 186, 144, 64, ['Sux 4–6 IM + atr 0.02', '/ 2 intralingual or', 'Roc 1.0–1.5 IM (3–4 min)'], 'warn', i === 2);
       }
       /* Alt güvenlik bandı: Hiperkalemik arrest + Geri döndürme */
       const ay = dar ? 344 : 272, ah = dar ? 138 : 82;

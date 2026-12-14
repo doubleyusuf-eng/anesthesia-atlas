@@ -167,7 +167,7 @@
 
   /* ---------- 3 · kooperatif bağlanma ---------- */
   VIZ.f08_koop = (el) => {
-    const KOLAY = ['first molecule: binds with difficulty', 'ikinci: daha kolay', 'third: even more easily', 'fourth: ≈300 times easier than the first'];
+    const KOLAY = ['first molecule: binds with difficulty', 'second: more easily', 'third: even more easily', 'fourth: ≈300 times easier than the first'];
     const ALT = [[132, 182], [268, 182]], UST = [[132, 78], [268, 78]];
     el.innerHTML = `<div class="viz-head"><h3>Cooperative binding: tense → relaxed</h3>
       <div class="btn-row"><button type="button" class="btn" data-a="ekle">Bind O₂</button><button type="button" class="btn ghost" data-a="dpg" aria-pressed="false">Add 2,3-DPG</button><button type="button" class="btn ghost" data-a="sif">Restart</button></div></div>

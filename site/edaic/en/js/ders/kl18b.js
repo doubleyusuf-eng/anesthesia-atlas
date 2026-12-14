@@ -281,7 +281,7 @@
       s += S.cizgi([ [x0, yA0], [x0, yB1], [x1, yB1] ], { renk: 'muted', w: 1.6 });
       s += S.cizgi([ [X(0.5), yA0], [X(0.5), yA1] ], { renk: 'muted', w: 1, kesik: true }) + S.cizgi([ [X(1), yA0], [X(1), yA1] ], { renk: 'muted', w: 1, kesik: true });
       s += S.t(X(0.75), yA0 + 14, '30–60 s', { a: 'middle', c: 'k m' });
-      s += S.cizgi([ [X(5), yA0], [X(5), yB1] ], { renk: 'accent', w: 1.6, kesik: true }) + S.t(X(5), yA0 + 14, '5. dk', { a: 'middle', c: 'k b', renk: 'accent' });
+      s += S.cizgi([ [X(5), yA0], [X(5), yB1] ], { renk: 'accent', w: 1.6, kesik: true }) + S.t(X(5), yA0 + 14, 'min 5', { a: 'middle', c: 'k b', renk: 'accent' });
       const pts = []; for (let m = 0; m <= mm + 1e-6; m += 0.05) pts.push([X(m), Y(T.f(m))]);
       if (pts.length > 1) s += S.cizgi(pts, { renk: T.renk, w: 3 });
       s += S.daire(X(mm), Y(T.f(mm)), 5, { dolgu: T.renk, renk: 'paper' });
@@ -370,13 +370,13 @@
         s += kutu(L.rx, L.b1[0], L.bw, L.b1[1], d ? ['Bupivacaine', '→ seizure + rapid', 'CV collapse'] : ['Bupivacaine', '→ seizure + rapid CV collapse'], { renk: 'crit', dolgu: 'crit-soft' });
         s += S.ok([ [L.lx, L.b1[0] + L.b1[1]], [L.lx, L.b2[0]] ], { renk: 'muted' }) + S.ok([ [L.rx, L.b1[0] + L.b1[1]], [L.rx, L.b2[0]] ], { renk: 'muted' });
         s += kutu(L.lx, L.b2[0], L.bw, L.b2[1], d ? ['Propofol 20–50 mg', 'airway + O₂', '(intubation rarely needed)'] : ['Propofol 20–50 mg · airway + O₂', 'suxamethonium/intubation rarely'], { renk: 'ok', dolgu: 'ok-soft' });
-        s += kutu(L.rx, L.b2[0], L.bw, L.b2[1], d ? ['20% Intralipid', '+ kademeli', 'epinefrin'] : ['20% Intralipid immediately', '+ graded adrenaline doses'], { renk: 'ok', dolgu: 'ok-soft' });
+        s += kutu(L.rx, L.b2[0], L.bw, L.b2[1], d ? ['20% Intralipid', '+ graded', 'adrenaline'] : ['20% Intralipid immediately', '+ graded adrenaline doses'], { renk: 'ok', dolgu: 'ok-soft' });
         s += S.ok([ [L.rx, L.b2[0] + L.b2[1]], [L.rx, L.d2 - 26] ], { renk: 'muted' });
         s += elmas(L.rx, L.d2, d ? 80 : 92, 26, ['Ventricular', 'arrhythmia?'], 'accent');
         if (d) {
           s += S.ok([ [L.rx, L.d2 + 26], [L.rx, L.am[0]] ], { renk: 'accent', w: 2 }) + S.t(L.rx + 8, L.d2 + 46, 'Yes', { c: 'k b', renk: 'accent' });
           s += kutu(L.rx, L.am[0], L.bw, L.am[1], ['Amiodarone'], { renk: 'accent', dolgu: 'accent-soft' });
-          s += kutu(L.lx, L.on[0], L.bw, L.on[1], ['Prevention:', 'small ≤5 mL', 'dozlar → erken', 'diagnosis'], { kesik: true, yc: 'k' });
+          s += kutu(L.lx, L.on[0], L.bw, L.on[1], ['Prevention:', 'small ≤5 mL', 'doses → early', 'diagnosis'], { kesik: true, yc: 'k' });
         } else {
           s += S.ok([ [L.rx - 92, L.d2], [L.rx - 150, L.d2] ], { renk: 'accent', w: 2 }) + S.t(L.rx - 121, L.d2 - 8, 'Yes', { a: 'middle', c: 'k b', renk: 'accent' });
           s += kutu(L.rx - 210, L.am[0], 118, L.am[1], ['Amiodarone'], { renk: 'accent', dolgu: 'accent-soft' });
@@ -546,7 +546,7 @@
           s += S.rozet(sxHedef, L.ny + (d ? 70 : 64), 'LA + opioid', { dolgu: 'clin-soft', renk: 'clin' });
         } else s += S.rozet(sxHedef, L.ny + (d ? 70 : 64), 'hole only, no drug', { dolgu: 'paper', renk: 'muted' });
       }
-      if (t > 7.2 && t < 9.6) s += S.rozet(L.du - (d ? 34 : 50), L.ny + 40, d ? 'delik ≤25G' : 'dural puncture (25G or finer needle)', { dolgu: 'basic-soft', renk: 'basic' });
+      if (t > 7.2 && t < 9.6) s += S.rozet(L.du - (d ? 34 : 50), L.ny + 40, d ? 'puncture ≤25G' : 'dural puncture (25G or finer needle)', { dolgu: 'basic-soft', renk: 'basic' });
       return s;
     },
     metin: (p, t) => {

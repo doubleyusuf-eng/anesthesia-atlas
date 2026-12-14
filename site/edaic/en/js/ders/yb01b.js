@@ -420,7 +420,7 @@
         '<rect x="'+(gx-8)+'" y="'+n1(Y(p.m))+'" width="16" height="'+n1(ya+8-Y(p.m))+'" rx="6" fill="'+S.renk('clin-soft')+'"/>';
       const ust=p.m+fark*u;
       if (fark>0) svg += '<rect x="'+(gx-8)+'" y="'+n1(Y(ust))+'" width="16" height="'+n1(Y(p.m)-Y(ust))+'" fill="'+S.renk('clin')+'"/>';
-      const esik=[ [110,d?'<110 3% NaCl':'<110 · 3% NaCl may be considered'],[120,d?'<120 severe':'<120 · severe findings'],[125,d?'>125 semptom':'>125 · symptoms decrease'],[130,d?'>130 elektif':'>130 · elective anaesthesia'] ];
+      const esik=[ [110,d?'<110 3% NaCl':'<110 · 3% NaCl may be considered'],[120,d?'<120 severe':'<120 · severe findings'],[125,d?'>125 symptoms ↓':'>125 · symptoms decrease'],[130,d?'>130 elective':'>130 · elective anaesthesia'] ];
       esik.forEach(([v,ad]) => { svg += '<path d="M'+(gx-14)+' '+n1(Y(v))+' H'+(gx+16)+'" stroke="'+S.renk('ink')+'" stroke-width="1.6"/>'+S.t(gx+22,Y(v)+5,ad,{c:'k'}); });
       [105,140].forEach(v => { svg += S.t(gx-18,Y(v)+5,String(v),{a:'end',c:'k m'}); });
       svg += S.t(gx-18,Y(p.m)+5,String(p.m),{a:'end',c:'b',renk:'clin'})+S.t(gx-18,Y(p.h)+5,String(p.h),{a:'end',c:'b',renk:'clin'});
@@ -437,7 +437,7 @@
         '<rect x="'+zx+'" y="'+(zy+10)+'" width="'+zw+'" height="14" rx="7" fill="'+S.renk('line')+'" opacity=".45"/>'+
         '<rect x="'+zx+'" y="'+(zy+10)+'" width="'+n1(Math.min(1,sure/zmax)*zw)+'" height="14" rx="7" fill="'+S.renk('basic')+'"/>'+
         S.t(zx,zy+44,'0',{c:'k m'})+S.t(zx+zw,zy+44,'48 h',{a:'end',c:'k m'})+
-        S.t(zx,zy+(d?68:70),fark>0?tr(sure,1)+' sa · '+Math.round(L*1000/sure)+' mL/h':'Target must be higher than current',{c:'b'});
+        S.t(zx,zy+(d?68:70),fark>0?tr(sure,1)+' h · '+Math.round(L*1000/sure)+' mL/h':'Target must be higher than current',{c:'b'});
       return svg;
     },
     metin:p=>{
@@ -466,7 +466,7 @@
     noktalar:p=>{ const h=(+p.dal+1)*.5, x=(125-p.b)/h; return x>0&&x<=24?[{x,y:125,renk:'clin'}]:[]; },
     okuma:p=>{
       const h=(+p.dal+1)*.5, a=(125-p.b)/h, c=(130-p.b)/h, s=v=>v<=0?'zaten':tr(v,1)+' per hour';
-      return yorum('hiz',p)+' Starting from '+p.b+' mEq/L and at this upper rate, 125 mEq/L is reached at the earliest in '+s(a)+', 130 mEq/L’ye '+s(c)+'. Above 125 mEq/L is generally sufficient to relieve symptoms. [[K7 s. 2160]] For elective anaesthesia, the target is above 130 mEq/L. [[K7 s. 2161]]';
+      return yorum('hiz',p)+' Starting from '+p.b+' mEq/L and at this upper rate, 125 mEq/L is reached at the earliest in '+s(a)+', 130 mEq/L in '+s(c)+'. Above 125 mEq/L is generally sufficient to relieve symptoms. [[K7 s. 2160]] For elective anaesthesia, the target is above 130 mEq/L. [[K7 s. 2161]]';
     }
   });
 })();

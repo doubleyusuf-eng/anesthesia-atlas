@@ -45,7 +45,7 @@ const YB02A_GORUNUM = {
   ],
   zaman:[
     {ad:'Plasma', yol:['Acid load','Plasma bicarbonate','Immediate'], metin:'Bicarbonate is the main extracellular buffer. In plasma, it reacts with an acid load almost immediately. [[K7 s. 2210]] Within the vascular space, the haemoglobin of the erythrocytes also takes part in this defence. [[K7 s. 2210]]'},
-    {ad:'Interstitium', yol:['Acid load','Interstitial bicarbonate','15–20 dakika'], metin:'The same buffer pair is present in the tissue space, but the buffering effect of this compartment takes 15–20 min to appear. [[K7 s. 2210]] The concentration of a buffer in the fluid it occupies determines its effectiveness in that compartment. [[K7 s. 2210]]'},
+    {ad:'Interstitium', yol:['Acid load','Interstitial bicarbonate','15–20 min'], metin:'The same buffer pair is present in the tissue space, but the buffering effect of this compartment takes 15–20 min to appear. [[K7 s. 2210]] The concentration of a buffer in the fluid it occupies determines its effectiveness in that compartment. [[K7 s. 2210]]'},
     {ad:'Cells and bone', yol:['Acid load','Proteins and bone','2–4 h'], metin:'The contribution of intracellular proteins and bone appears within 2–4 h. [[K7 s. 2210]] Eventually, up to 50–60% of the acid load can be buffered by these two routes. [[K7 s. 2210]]'}
   ],
   yuk:[

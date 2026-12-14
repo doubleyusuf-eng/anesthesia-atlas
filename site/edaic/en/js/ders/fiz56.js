@@ -525,7 +525,7 @@
         a += `<path class="f56-ld" d="M${X(0.3)} ${yp - 4}V42"/><text class="f56-lb f56-lw" x="${X(0.3) + 5}" y="40">skeletal muscle</text>`;
         if (tc >= 3) a += `<circle class="f56-pm f56-pm-s" cx="${X(3)}" cy="${yp}" r="4"/><path class="f56-ar f56-ar-w" d="M${X(0.3) + 1} ${yp - 10}H${X(3) - 1}" marker-start="url(#f56-zm-a)" marker-end="url(#f56-zm-a)"/><text class="f56-lb" x="${X(3) + 8}" y="${yp - 14}">${narrow ? '≤10× slower' : 'up to 10× slower'}</text>`;
         if (tc >= 12) a += `<text class="f56-lb f56-lc" x="${X(6)}" y="${yb - 110}">smooth muscle</text>`;
-        if (tc >= 29.5) a += `<path class="f56-ar f56-ar-w" d="M${X(1)} ${yb + 14}H${X(30)}" marker-start="url(#f56-zm-a)" marker-end="url(#f56-zm-a)"/><text class="f56-lb" x="${(X(1) + X(30)) / 2}" y="${yb + 33}" text-anchor="middle">${narrow ? '≤30× uzun' : 'up to 30× longer'}</text>`;
+        if (tc >= 29.5) a += `<path class="f56-ar f56-ar-w" d="M${X(1)} ${yb + 14}H${X(30)}" marker-start="url(#f56-zm-a)" marker-end="url(#f56-zm-a)"/><text class="f56-lb" x="${(X(1) + X(30)) / 2}" y="${yb + 33}" text-anchor="middle">${narrow ? '≤30× as long' : 'up to 30× longer'}</text>`;
         a += `<circle class="f56-pm f56-pm-k" cx="${X(0.3)}" cy="${yp}" r="4"/>`;
       } else {
         a += `<text class="f56-lb f56-lw" x="${X(0.3) + 6}" y="${yp - 12}">skeletal muscle</text>`;

@@ -53,7 +53,7 @@
   function odalar(S, t) {
     const dar = S.dar, x0 = dar ? 6 : 14, g = dar ? 8 : 18, y = 12, h = dar ? 96 : 92;
     const w = (S.w - 2 * x0 - 2 * g) / 3;
-    const ad = dar ? [['Ward', '/ ev'], ['Holding', 'area'], ['Operating', 'salonu']] : [['Ward / home'], ['Holding area'], ['Operating theatre']];
+    const ad = dar ? [['Ward', '/ home'], ['Holding', 'area'], ['Operating', 'theatre']] : [['Ward / home'], ['Holding area'], ['Operating theatre']];
     let s = P(S, `M${x0 + w} ${y + h - 20}H${x0 + 2 * w + 2 * g}`, {r: 'line', w: 10, op: 0.7});
     for (let k = 0; k < 3; k++) {
       const x = x0 + k * (w + g);
@@ -306,7 +306,7 @@
       if (cur < 90 && (i === 3 || i === 4)) {
         const sv = sab(cur, arrest), hv = kh(cur, arrest), sag = cur > (dar ? 45 : 60);
         s += P(S, `M${X(cur)} ${gy0}V${gy1}`, {r: 'accent', w: 1.6, op: 0.8});
-        s += S.t(X(cur) + (sag ? -6 : 6), gy1 - 10, sv > 0 ? `${cur}. dk · ${sv}/${Math.round(sv * 0.58)} · ${hv}` : `${cur}. dk · arrest`, {a: sag ? 'end' : undefined, c: 'k b', renk: 'accent'});
+        s += S.t(X(cur) + (sag ? -6 : 6), gy1 - 10, sv > 0 ? `min ${cur} · ${sv}/${Math.round(sv * 0.58)} · ${hv}` : `min ${cur} · arrest`, {a: sag ? 'end' : undefined, c: 'k b', renk: 'accent'});
       }
       // seçime özgü işaretler
       if (i === 0) {
@@ -348,7 +348,7 @@
     s += P(S, `M${seg[1][1] + 1} ${ay - 7}l4 14M${seg[1][1] + 6} ${ay - 7}l4 14`, {r: 'muted', w: 1.6});
     if (i === 2) s += R(S, H(0), ay - 9, H(48) - H(0), 18, {d: 'clin-soft', r: 'clin', rx: 4, w: 1.4});
     [0, 12, 24, 36, 48].forEach((h) => { if (dar && (h === 12 || h === 36)) return; s += P(S, `M${H(h)} ${ay - 4}v8`, {r: 'muted', w: 1.4}) + S.t(H(h), ay + 24, String(h), {a: 'middle', c: 'k m'}); });
-    s += S.t(H(48) + (dar ? 4 : 8), ay + 24, 'sa', {c: 'k m'});
+    s += S.t(H(48) + (dar ? 4 : 8), ay + 24, 'h', {c: 'k m'});
     // sedye
     const sw = dar ? 50 : 70;
     const sx = i === 0 ? S.lerp(seg[0][0] + 6, seg[1][0] + 14, ease(t / 2.5)) : i === 1 ? seg[1][0] + 14 : S.lerp(seg[2][0] + 8, seg[2][0] + 8 + (dar ? 40 : 90), ease(t / 3));

@@ -245,7 +245,7 @@ VERI.sorular = VERI.sorular || {};
     ['Edwards', 'Trisomy 18', `VSD, ASD, PDA ${K8(907)}`],
     ['Patau', 'Trisomy 13', `VSD, PDA, ASD ${K8(907)}`],
     ['Turner', 'Monosomy X', `Left ventricular outflow obstruction, aortic stenosis, HLHS, coarctation ${K8(907)}`],
-    ['3p ve 8p', 'Deletion 3p, 8p', `Complete AV canal ${K8(907)}`],
+    ['3p and 8p', 'Deletion 3p, 8p', `Complete AV canal ${K8(907)}`],
     ['Cri du chat', '5p deletion (see the correction below)', `Variable ${K8(907)}`],
     ['9p', 'Deletion 9p', `VSD, PDA, PS ${K8(907)}`],
     ['Williams', '7q11 microdeletion', `Supravalvular aortic and pulmonary stenosis, branch pulmonary artery stenosis ${K8(907)}`],

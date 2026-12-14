@@ -121,7 +121,7 @@
       let s = '';
       s += rc(10, 8, 300, 44, { f: 'crit-soft', rx: 8, op: n(0.55 + 0.45 * acid) });
       s += tx(20, 34, 'Gastric lumen', { a: 'start', c: 'crit', b: 1 });
-      if (ph >= 2) s += tx(300, 34, 'asit ↑', { a: 'end', c: 'crit', b: 1 });
+      if (ph >= 2) s += tx(300, 34, 'acid ↑', { a: 'end', c: 'crit', b: 1 });
       s += rc(110, 52, 120, 6, { f: 'accent-soft', s: 'accent', sw: 1, rx: 3 });
       s += rc(110, 58, 120, 246, { f: 'paper', s: 'ink', rx: 8 });
       s += rc(160, 58, 20, 246, { f: 'crit-soft', rx: 0, op: n(0.5 + 0.4 * acid) });

@@ -99,7 +99,7 @@
       const ex = D ? 88 : 105, ey = D ? 118 : 138, er = D ? 50 : 60;
       s += S.t(ex, 24, 'Recipient red cell', orta) + antijenli(S, ex, ey, er, G.ag, 10, 1.15);
       s += S.t(ex, ey + er + (D ? 34 : 38), G.d + ' group', orta) +
-        S.t(ex, ey + er + (D ? 54 : 58), G.ag.length ? 'on the surface ' + G.ag.join(' ve ') + ' antigen' : 'no A or B antigen', {a: 'middle', c: 'k m'});
+        S.t(ex, ey + er + (D ? 54 : 58), G.ag.length ? 'on the surface ' + G.ag.join(' and ') + ' antigen' : 'no A or B antigen', {a: 'middle', c: 'k m'});
       // Serum (plazma) ve IgM antikorları
       const sx = D ? 190 : 210, sw = D ? 160 : 190, sy = 42, sh = D ? 170 : 200;
       s += S.t(sx + sw / 2, 24, 'Recipient serum', orta) +
@@ -382,7 +382,7 @@
       // Eşik etiketleri
       const lx = gx + gw + (D ? 46 : 58);
       const etiket = D ?
-        [ [Yv(12), ['&lt; 10–20 thousand:', 'spontaneous bleeding', '→ profilaksi'], 'crit'], [Yv(33), ['&lt; 50 thousand: at surgery', 'blood loss increases'], 'warn'], [Yv(110), ['&gt; 50 thousand, normal function:', 'minor surgery,', 'vaginal delivery'], 'ok'] ] :
+        [ [Yv(12), ['&lt; 10–20 thousand:', 'spontaneous bleeding', '→ prophylaxis'], 'crit'], [Yv(33), ['&lt; 50 thousand: at surgery', 'blood loss increases'], 'warn'], [Yv(110), ['&gt; 50 thousand, normal function:', 'minor surgery,', 'vaginal delivery'], 'ok'] ] :
         [ [Yv(11), ['&lt; 10–20 thousand: spontaneous bleeding risk', '→ prophylactic platelets'], 'crit'], [Yv(34), ['&lt; 50 thousand: blood loss at operation increases', '→ prophylaxis before procedure'], 'warn'], [Yv(110), ['&gt; 50 thousand and normal function:', 'minor surgery, vaginal delivery'], 'ok'] ];
       etiket.forEach(([y, l, r]) => { s += S.cizgi([ [gx + gw + 4, y], [lx - 6, y] ], {renk: r, w: 1.2}) + S.t(lx, y - (l.length - 1) * 8 + 5, l, {c: 'k', lh: 16, renk: 'ink'}); });
       // Önce işareti ve sonrası aralığı

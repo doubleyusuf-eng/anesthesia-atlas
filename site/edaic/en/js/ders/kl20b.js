@@ -27,7 +27,7 @@
     ciz(S, t, p) {
       const d = S.dar, L = d ? 50 : 72, R = S.w - (d ? 12 : 22), T = 34, B = d ? 292 : 250;
       const xs = [0.14, 0.5, 0.86].map(u => L + (R - L) * u);
-      const zad = d ? ['Before', '1. hafta', '3. ay'] : ['Preoperative', 'First week', 'Up to three months'];
+      const zad = d ? ['Before', 'week 1', 'month 3'] : ['Preoperative', 'First week', 'Up to three months'];
       let s = `<path d="M${L} ${T-6}V${B}H${R}" class="sk-eksen"/>`;
       xs.forEach((x, i) => { s += S.t(x, B + 22, zad[i], mid); });
       if (p.g === 'oran') {
@@ -201,7 +201,7 @@
       {f:(x, p) => vol(x, p, true), renk:'muted', kesik:true, w:2, ad:'Reference', adYer:0.9},
       {f:(x, p) => vol(x, p, false), renk:'clin', w:3.2}
     ],
-    dikey:p => [{x:p.ev === 'ind' ? 5 : 10, ad:p.ev === 'ind' ? '5. dk' : '10. dk'}],
+    dikey:p => [{x:p.ev === 'ind' ? 5 : 10, ad:p.ev === 'ind' ? 'min 5' : 'min 10'}],
     noktalar:p => { const x = p.ev === 'ind' ? 5 : 10; return [{x, y:vol(x, p, true), renk:'muted'}, {x, y:vol(x, p, false), renk:'clin'}]; },
     okuma:p => {
       const x = p.ev === 'ind' ? 5 : 10, a = vol(x, p, false), r = vol(x, p, true), f = v => v.toFixed(2);

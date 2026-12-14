@@ -803,7 +803,7 @@
         pt.style.stroke = y > THR ? 'var(--crit)' : 'var(--ink)';
         mek.innerHTML = '<b>' + { hasar: 'Zona lesionada', cevre: 'Tejido circundante', sag: 'Piel sana' }[S.z] + ':</b> ' + MEK[S.z];
         mt.querySelector('i').style.width = (y * 100).toFixed(0) + '%';
-        mt.querySelector('[data-o=s]').textContent = y < THR ? '· subumbral, sin dolor' : y < 0.65 ? '· moderado' : y < 0.85 ? '· belirgin' : '· intenso';
+        mt.querySelector('[data-o=s]').textContent = y < THR ? '· subumbral, sin dolor' : y < 0.65 ? '· moderado' : y < 0.85 ? '· marcado' : '· intenso';
         tg.setAttribute('aria-pressed', String(S.n)); tg.classList.toggle('ghost', !S.n);
         press(ctl, '[data-z]', S.z, 'data-z'); press(ctl, '[data-u]', S.u, 'data-u');
         say();

@@ -163,7 +163,7 @@
         metin: REF('IBW/LBM is used for lipophilic boluses (midazolam, fentanyl, propofol, thiopental) and LBM for hydrophilic non-depolarising agents; suxamethonium is dosed by TBW and remifentanil PK is similar. [[K1 s. 428–429]]'),
         ciz: (S) => {
           const cx = S.w / 2, bw = S.dar ? 340 : 520, bx = cx - bw / 2;
-          return S.kutu(bx, 20, bw, 64, { dolgu: 'basic-soft', renk: 'basic', yazi: S.dar ? ['Lipophilic bolus → IBW or LBM', '(propofol, fentanil, midazolam)'] : ['Lipophilic bolus (propofol, fentanyl, midazolam, thiopental)', 'Vd ↑ → IBW or LBM instead of TBW'], yc: 'b k', lh: 19 })
+          return S.kutu(bx, 20, bw, 64, { dolgu: 'basic-soft', renk: 'basic', yazi: S.dar ? ['Lipophilic bolus → IBW or LBM', '(propofol, fentanyl, midazolam)'] : ['Lipophilic bolus (propofol, fentanyl, midazolam, thiopental)', 'Vd ↑ → IBW or LBM instead of TBW'], yc: 'b k', lh: 19 })
             + S.kutu(bx, 102, bw, 68, { dolgu: 'ok-soft', renk: 'ok', yazi: S.dar ? ['Non-depolarising agents (hydrophilic) → LBM', 'Suxamethonium: TBW · similar remifentanil kinetics'] : ['Hydrophilic non-depolarising agents → LBM', 'Exception: suxamethonium TBW · remifentanil PK similar'], yc: 'b k', lh: 19 });
         },
       },

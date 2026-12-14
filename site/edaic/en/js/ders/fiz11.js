@@ -402,7 +402,7 @@
       x2.style.display = hz === 'x2' ? '' : 'none';
       if (ilk) return;
       if (hz) { yaz(cap, CAPS[hz]); return; }
-      let t = `<b>V<sub>T</sub> ${vt} mL × ${rr}/min.</b> ${V}<sub>E</sub> ${ve}, ${V}<sub>A</sub> ${va} mL/min; ${x}%${ekI(x)} of every breath remains in the dead space. `;
+      let t = `<b>V<sub>T</sub> ${vt} mL × ${rr}/min.</b> ${V}<sub>E</sub> ${ve}, ${V}<sub>A</sub> ${va} mL/min; ${x}% of every breath remains in the dead space. `;
       if (vt <= 250) t += `As tidal volume approaches the dead space, even a high ${V}<sub>E</sub> cannot prevent a rapid fall in ${V}<sub>A</sub>. [[K1 s. 46–47]]`;
       else if (co2 > 200) t += `CO₂ production has increased: at the same ${V}<sub>A</sub>, PaCO₂ rises in proportion to production. [[K1 s. 47]]`;
       else t += `PaCO₂ is inversely proportional to ${V}<sub>A</sub>: doubling ${V}<sub>A</sub> halves PaCO₂. [[K1 s. 46–47]]`;
@@ -569,7 +569,7 @@
       o('S').textContent = S + ' mL';
       o('ys').textContent = Math.min(S, 350) + ' mL/breath';
       o('tz').textContent = Math.max(0, 350 - S) + ' mL/breath';
-      o('gv').innerHTML = `${500 + S} mL <small>(RR 15'te ${V}<sub>E</sub> ${(500 + S) * 15} mL/min)</small>`;
+      o('gv').innerHTML = `${500 + S} mL <small>(at RR 15, ${V}<sub>E</sub> ${(500 + S) * 15} mL/min)</small>`;
       const uy = o('uy');
       uy.hidden = S < 350;
       uy.textContent = S >= 500 ? 'Atmospheric air does not even reach the mouth: all the inspired gas comes from the snorkel and only used gas enters the alveoli. Progressive hypoxaemia.' : 'Fresh gas enters through the mouth but only fills the airway: no fresh gas reaches the alveoli.';

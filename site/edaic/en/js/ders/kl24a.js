@@ -291,7 +291,7 @@
             }
           });
           if (dar) {
-            s += S.t(184, 286, 'gri: ham oran', { c: 'k m' }) + S.t(184, 306, 'blue: risk-adjusted', { c: 'k', renk: 'clin' });
+            s += S.t(184, 286, 'grey: crude rate', { c: 'k m' }) + S.t(184, 306, 'blue: risk-adjusted', { c: 'k', renk: 'clin' });
             s += S.daire(30, 350, 6, { dolgu: 'ok', renk: 'paper' }) + S.t(44, 355, 'low-risk patient', { c: 'k' }) + S.daire(30, 378, 6, { dolgu: 'crit', renk: 'paper' }) + S.t(44, 383, 'high-risk patient', { c: 'k' });
             s += S.t(20, 420, 'NSQIP and the STS National Database', { c: 'b k', renk: 'accent' });
           } else {
@@ -497,7 +497,7 @@
         // 50 g maltodekstrin bardağı ve notu
         const m1 = X(ind - 3), m2 = X(ind - 2), cyb = ys[1] + 30;
         s += yol(S, `M${(m1 + m2) / 2 - 9} ${cyb}l3 22h12l3-22Z`, 'clin-soft', 'clin', 1.6);
-        s += dar ? S.t(x0, cyb + 14, ['50 g maltodextrin', '−3 ile −2 h'], { c: 'k', renk: 'clin' }) : S.t(x0, cyb + 16, '50 g maltodextrin, −3 to −2 h', { c: 'k', renk: 'clin' });
+        s += dar ? S.t(x0, cyb + 14, ['50 g maltodextrin', '−3 to −2 h'], { c: 'k', renk: 'clin' }) : S.t(x0, cyb + 16, '50 g maltodextrin, −3 to −2 h', { c: 'k', renk: 'clin' });
         // indüksiyon çizgisi
         s += S.cizgi([[X(ind), ys[0] - 26], [X(ind), ay]], { renk: 'accent', w: 2.4 }) + S.rozet(Math.min(X(ind), x1 - 46), ys[0] - 36, 'Induction', { dolgu: 'accent-soft', renk: 'accent' });
         return s;

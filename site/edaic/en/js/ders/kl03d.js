@@ -272,7 +272,7 @@
       bant.forEach(([a, b, c, ad]) => { s += `<rect x="${S.f(kon(a))}" y="${by}" width="${S.f(kon(b) - kon(a))}" height="${bh}" style="fill:${S.renk(c + '-soft')};stroke:${S.renk(c)};stroke-width:1.4"/>` + S.t((kon(a) + kon(b)) / 2, by + 17, ad, { a: 'middle', c: 'b k', renk: c }); });
       ['0', '30 days', '3 months', '6 months', '12 months'].forEach((z, i) => { s += S.cizgi([ [kon(i), by + bh], [kon(i), by + bh + 6]], { renk: 'muted', w: 1.4 }) + S.t(kon(i), by + bh + 22, z, { a: 'middle', c: 'k' }); });
       const mx = kon(stentKonum(p.ay));
-      s += S.cizgi([ [mx, by - 6], [mx, by + bh + 6]], { renk: 'ink', w: 3 }) + S.t(mx, by - 12, S.f(p.ay) + ' ay', { a: 'middle', c: 'b k' });
+      s += S.cizgi([ [mx, by - 6], [mx, by + bh + 6]], { renk: 'ink', w: 3 }) + S.t(mx, by - 12, S.f(p.ay) + ' mo', { a: 'middle', c: 'b k' });
       /* algoritma */
       const ry = 104, rw = dar ? 330 : 330;
       s += son(S, S.w / 2, ry, rw, 30, 'Elective surgery · DAPT to be stopped', 'basic', true);

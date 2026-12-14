@@ -255,14 +255,14 @@
     }
     /* sağ panel: faz + mediasten konumu izi */
     const px = dar ? 20 : 494, pw = dar ? 340 : 140, py = dar ? 318 : 40;
-    const faz = (ad, on, xx, yy) => S.rozet(xx, yy, ad, { dolgu: on ? (ad[0] === 'İ' ? 'crit-soft' : 'warn-soft') : 'paper', renk: on ? (ad[0] === 'İ' ? 'crit' : 'warn') : 'line', yazi: on ? 'ink' : 'muted' });
+    const faz = (ad, on, xx, yy) => S.rozet(xx, yy, ad, { dolgu: on ? (ad[0] === 'I' ? 'crit-soft' : 'warn-soft') : 'paper', renk: on ? (ad[0] === 'I' ? 'crit' : 'warn') : 'line', yazi: on ? 'ink' : 'muted' });
     if (dar) s += faz('Inspiration', ins, 104, py) + faz('Expiration', !ins, 276, py);
     else s += faz('Inspiration', ins, px + pw / 2, py) + faz('Expiration', !ins, px + pw / 2, py + 30);
     const gy = dar ? py + 44 : py + 96, gh = dar ? 56 : 80;
     s += S.t(px + pw / 2, gy - 10, 'Mediastinal position', { a: 'middle', c: 'b k' });
     s += S.kutu(px, gy, pw, gh, { dolgu: 'paper', renk: 'line', r: 6 });
     s += S.cizgi([ [px, gy + gh / 2], [px + pw, gy + gh / 2] ], { renk: 'line', w: 1, kesik: true });
-    s += S.t(px + 4, gy + 13, '↑ upper', { c: 'k m' }) + S.t(px + 4, gy + gh - 5, '↓ alt', { c: 'k m' });
+    s += S.t(px + 4, gy + 13, '↑ upper', { c: 'k m' }) + S.t(px + 4, gy + gh - 5, '↓ lower', { c: 'k m' });
     const iz = []; for (let k = 0; k <= 40; k++) iz.push([px + 40 + (pw - 48) * k / 40, gy + gh / 2 + kayF(nefes(T4 * k / 40, T4)) * (gh / 32)]);
     s += S.cizgi(iz, { renk: 'crit', w: 2 });
     const ip = [px + 40 + (pw - 48) * ph, gy + gh / 2 + kayF(b) * (gh / 32)];

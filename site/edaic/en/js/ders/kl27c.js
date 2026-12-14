@@ -149,7 +149,7 @@
     s += iz(dusH, 12, 0.97, 'clin') + iz(dusB, 14, 0.92, 'basic');
     s += S.cizgi([[l + 8, 14], [l + 30, 14]], { renk: 'clin', w: 3 }) + S.t(l + 36, 19, 'Heart rate', { c: 'k b' }) + S.cizgi([[l + 128, 14], [l + 150, 14]], { renk: 'basic', w: 3 }) + S.t(l + 156, 19, 'Blood pressure', { c: 'k b' });
     if (yok) {
-      if (m >= 36) s += S.cizgi([[X(36), top], [X(36), bot]], { renk: 'crit', w: 2, kesik: true }) + S.t(X(36) - 6, top + 40, ['Arrest', 'ort. 36. dk'], { a: 'end', c: 'b k', renk: 'crit' }) + S.t((X(36) + X(40)) / 2, bot - 10, 'KPR', { a: 'middle', c: 'b k', renk: 'crit' });
+      if (m >= 36) s += S.cizgi([[X(36), top], [X(36), bot]], { renk: 'crit', w: 2, kesik: true }) + S.t(X(36) - 6, top + 40, ['Arrest', 'mean: min 36'], { a: 'end', c: 'b k', renk: 'crit' }) + S.t((X(36) + X(40)) / 2, bot - 10, 'KPR', { a: 'middle', c: 'b k', renk: 'crit' });
     } else {
       if (m >= 12) s += S.ok([[X(12), top + 8], [X(12), Y(egilim(dusH, 12, 12, 0.97, false)) - 8]], { renk: 'clin', w: 1.6 }) + S.t(X(12), top + 2, 'Atropine', { a: 'middle', c: 'b k', renk: 'clin' });
       if (m >= 14) s += S.ok([[X(14) + 40, Y(0.5)], [X(14) + 4, Y(egilim(dusB, 14, 14, 0.92, false)) + 6]], { renk: 'basic', w: 1.6 }) + S.t(X(14) + 44, Y(0.5) + 5, 'Ephedrine / adrenaline', { c: 'b k', renk: 'basic' });
@@ -392,7 +392,7 @@
       s += carpi(S, 306, 176, 14) + ilac(234, 124, 'ACE-I / ARB: stop', '', 'crit');
       s += S.ok([[262, 204], [290, 188]], { renk: 'ok', w: 2 }) + ilac(226, 214, 'FFP → ACE ↑', '', 'ok');
     }
-    if (mast) s += S.t(14, 318, S.dar ? ['Remove trigger · adrenaline · IV fluid', 'salbutamol · antihistaminik · steroid'] : 'Remove trigger · adrenaline · IV fluid · salbutamol · antihistamine · steroid', { c: 'k b', renk: 'clin', lh: 18 });
+    if (mast) s += S.t(14, 318, S.dar ? ['Remove trigger · adrenaline · IV fluid', 'salbutamol · antihistamine · steroid'] : 'Remove trigger · adrenaline · IV fluid · salbutamol · antihistamine · steroid', { c: 'k b', renk: 'clin', lh: 18 });
     return s;
   }
   function deri(S, p, u, t) { // yerel ≈ 270 × 320
