@@ -13,7 +13,7 @@ VERI.sorular['far11a-1'] = {
 VERI.sorular['far11a-2'] = {
   no: 2, kok:'En relación con los efectos sistémicos y la distribución:', kagit:'Paper A · farmacología', kaynak:'[[K3 s. 174–175]]',
   onermeler:[
-    {t:'La bupivacaína se disocia del canal de Na⁺ cardíaco más lentamente que la lidocaína.', d:true, n:'La disociación de la bupivacaína es diez veces más lenta y la depresión miocárdica persiste. [[K3 s. 174]]'},
+    {t:'La bupivacaína se disocia del canal de Na⁺ cardiaco más lentamente que la lidocaína.', d:true, n:'La disociación de la bupivacaína es diez veces más lenta y la depresión miocárdica persiste. [[K3 s. 174]]'},
     {t:'La ropivacaína se prepara como un único enantiómero S.', d:true, n:'La ropivacaína es un único enantiómero S y lleva un grupo propilo en lugar del butilo de la bupivacaína. [[K3 s. 174]]'},
     {t:'La fase excitadora de la toxicidad en el SNC se explica por el bloqueo de las interneuronas inhibidoras.', d:true, n:'Las primeras en afectarse son las interneuronas inhibidoras y este bloqueo produce síntomas excitadores. [[K3 s. 174–175]]'},
     {t:'Con la inyección subcutánea, la concentración sistémica es mayor que con la inyección intercostal.', d:false, n:'En el orden indicado, la vía intercostal corresponde al nivel más alto y la subcutánea al más bajo. [[K3 s. 175]]'},
@@ -88,9 +88,9 @@ ${figure('ph','¿Qué parte de la lidocaína puede pasar al nervio?','Las curvas
 <p>El bloqueo del canal de Na⁺ enlentece el ascenso de la fase 0 en el corazón; en el cerebro, como las primeras afectadas son las interneuronas inhibidoras, al principio se observa excitación. [[K3 s. 174–175]]</p>
 <ul><li>Los primeros síntomas son hormigueo perioral, alteraciones visuales, temblor y mareo. [[K3 s. 174–175]]</li><li>A la excitación le siguen convulsiones. [[K3 s. 175]]</li><li>En la depresión generalizada pueden aparecer coma y apnea. [[K3 s. 175]]</li></ul>
 ${figure('sss','¿Cómo cambia la actividad neuronal al perderse la inhibición?','Esquemático/cualitativo. [[K3 s. 174–175]]')}
-<div class="cols"><div class="card"><h3>Lidocaína y bupivacaína</h3><p>Ambas reducen la velocidad máxima de ascenso de la fase 0 y prolongan el PR, el QRS y el período refractario. [[K3 s. 174]] En las arritmias ventriculares puede usarse lidocaína; la bupivacaína no se usa con este fin. [[K3 s. 174]]</p></div>
+<div class="cols"><div class="card"><h3>Lidocaína y bupivacaína</h3><p>Ambas reducen la velocidad máxima de ascenso de la fase 0 y prolongan el PR, el QRS y el periodo refractario. [[K3 s. 174]] En las arritmias ventriculares puede usarse lidocaína; la bupivacaína no se usa con este fin. [[K3 s. 174]]</p></div>
 <div class="card"><h3>¿Por qué es más tóxica la bupivacaína?</h3><p>Su depresión miocárdica directa es más intensa que la de la lidocaína y su disociación del canal, diez veces más lenta, mantiene la depresión. [[K3 s. 174]] Pueden aparecer arritmia por reentrada y fibrilación ventricular. [[K3 s. 174]] La taquicardia puede aumentar el bloqueo dependiente de la frecuencia, y las alteraciones de los canales de Ca²⁺ y K⁺ también pueden contribuir a las arritmias potencialmente mortales. [[K3 s. 174]]</p></div>
-<div class="card"><h3>¿En qué se diferencia la ropivacaína de la bupivacaína?</h3><p>Lleva un grupo propilo en lugar de butilo y se prepara como un único enantiómero S. [[K3 s. 174]] Se disocia del canal de Na⁺ cardíaco más rápido que la bupivacaína, deprime menos el miocardio y su toxicidad es menor. [[K3 s. 174]] Como su efecto es algo más corto y su potencia algo menor, para un bloqueo equivalente se necesita una dosis algo mayor. [[K3 s. 174]]</p></div></div></section>
+<div class="card"><h3>¿En qué se diferencia la ropivacaína de la bupivacaína?</h3><p>Lleva un grupo propilo en lugar de butilo y se prepara como un único enantiómero S. [[K3 s. 174]] Se disocia del canal de Na⁺ cardiaco más rápido que la bupivacaína, deprime menos el miocardio y su toxicidad es menor. [[K3 s. 174]] Como su efecto es algo más corto y su potencia algo menor, para un bloqueo equivalente se necesita una dosis algo mayor. [[K3 s. 174]]</p></div></div></section>
 
 <section class="wrap blk ders-sec" id="a11a-kinetik"><h2>Del sitio de inyección a la eliminación</h2>
 <p>La absorción sistémica depende conjuntamente de las propiedades del agente, del vasoconstrictor añadido y de la zona de inyección. [[K3 s. 175]]</p>
@@ -98,7 +98,7 @@ ${figure('sss','¿Cómo cambia la actividad neuronal al perderse la inhibición?
 ${figure('emilim','Paso del depósito tisular a la circulación','Esquemático/cualitativo. Los puntos representan el anestésico local absorbido. [[K3 s. 171]] [[K3 s. 175]]')}
 <p>La inyección accidental en una vena o arteria puede causar toxicidad en el SNC o cardiovascular por niveles sistémicos muy altos. [[K3 s. 175]] En el ejemplo del libro, incluso menos de 10 mg de lidocaína administrados por error en la arteria carótida o vertebral elevan rápidamente el nivel en el SNC y provocan coma, y probablemente apnea y parada. [[K3 s. 175]]</p>
 <ul><li><b>Plasma.</b> Los ésteres, como grupo, se unen poco; el orden de unión de las amidas es bupivacaína &gt; ropivacaína &gt; lidocaína &gt; prilocaína. [[K3 s. 175]] La α₁-glucoproteína ácida tiene una afinidad alta, mientras que la albúmina, más abundante, se une a una mayor cantidad de fármaco. [[K3 s. 175]]</li>
-<li><b>Fracción libre.</b> Cuando aumenta la unión, disminuye la parte libre. [[K3 s. 175]] Como ejemplos, el libro cita el embarazo, el infarto de miocardio, la insuficiencia renal, el período postoperatorio y la etapa de lactante. [[K3 s. 175]]</li></ul>
+<li><b>Fracción libre.</b> Cuando aumenta la unión, disminuye la parte libre. [[K3 s. 175]] Como ejemplos, el libro cita el embarazo, el infarto de miocardio, la insuficiencia renal, el periodo postoperatorio y la etapa de lactante. [[K3 s. 175]]</li></ul>
 <aside class="note plain"><b>Nota del Atlas.</b> El libro afirma que la unión a proteínas aumenta durante el embarazo y en los lactantes. En estas dos situaciones los niveles de proteínas transportadoras pueden estar disminuidos y la fracción libre puede aumentar.</aside>
 <ul><li><b>Placenta.</b> La bupivacaína, al unirse más a proteínas que la lidocaína, atraviesa menos la placenta. [[K3 s. 175]] La acidosis fetal aumenta la fracción ionizada y provoca acumulación en el feto por atrapamiento iónico. [[K3 s. 175]] El paso placentario de los ésteres, que se metabolizan rápidamente, no alcanza un nivel significativo. [[K3 s. 175]]</li>
 <li><b>Ésteres.</b> Las colinesterasas plasmáticas y otras esterasas los hidrolizan rápidamente a productos inactivos, por lo que su semivida de eliminación es corta. [[K3 s. 175]] Entre los metabolitos principales, el paraaminobenzoato se asocia con hipersensibilidad, especialmente en pacientes atópicos. [[K3 s. 175]] La cocaína, que es la excepción, se hidroliza en el hígado y sus metabolitos hidrosolubles se eliminan por la orina. [[K3 s. 175]]</li>
@@ -124,10 +124,10 @@ ${figure('lipit','¿Cómo afecta el reservorio lipídico al fármaco en el órga
 <li><b>Infusión.</b> La velocidad que da el libro es de 0,25 mL/kg/min. [[K3 s. 176]] En los casos resistentes puede repetirse el bolo y duplicarse la velocidad de infusión. [[K3 s. 176]]</li>
 <li><b>Total.</b> Según el libro, el límite máximo es de 10 mL/kg en los primeros 30 min. [[K3 s. 176]]</li></ul>
 <h3>Efectos adversos de la infusión aguda</h3><p>El riesgo parece relacionarse tanto con la velocidad de infusión como con la dosis total. [[K3 s. 177]]</p>
-<ul><li>Lesión renal aguda, parada cardíaca, desajuste ventilación-perfusión y lesión pulmonar aguda. [[K3 s. 177]]</li>
+<ul><li>Lesión renal aguda, parada cardiaca, desajuste ventilación-perfusión y lesión pulmonar aguda. [[K3 s. 177]]</li>
 <li>Tromboembolia venosa, embolia grasa y síndrome de sobrecarga grasa. [[K3 s. 177]]</li>
 <li>Hipersensibilidad, reacción alérgica, pancreatitis y mayor predisposición a la infección. [[K3 s. 177]]</li></ul>
-<h3>Anestesia regional intravenosa</h3><p>En esta técnica se abandonó el uso de bupivacaína tras las muertes atribuidas a toxicidad cardíaca. [[K3 s. 177]] La opción habitual es la prilocaína al 0,5%; también puede usarse lidocaína. [[K3 s. 177]]</p></section>
+<h3>Anestesia regional intravenosa</h3><p>En esta técnica se abandonó el uso de bupivacaína tras las muertes atribuidas a toxicidad cardiaca. [[K3 s. 177]] La opción habitual es la prilocaína al 0,5%; también puede usarse lidocaína. [[K3 s. 177]]</p></section>
 
 <section class="wrap blk ders-sec" id="a11a-p1"><h2>Part I · MTF</h2><p>Marque cada afirmación como verdadera o falsa de forma independiente.</p>
 <div data-viz="mtf" data-q="far11a-1"></div><div data-viz="mtf" data-q="far11a-2"></div><div data-viz="mtf" data-q="far11a-3"></div></section>
@@ -139,14 +139,14 @@ ${figure('lipit','¿Cómo afecta el reservorio lipídico al fármaco en el órga
 <li>En la infección, la acidez reduce la fracción sin carga. El posible aumento de la vascularización favorece la salida del fármaco de la zona. [[K3 s. 173]]</li>
 <li>El nivel sistémico depende de las propiedades del agente, de la zona de inyección y del vasoconstrictor. [[K3 s. 175]]</li>
 <li>El bloqueo de las interneuronas inhibidoras provoca primero excitación, seguida de convulsiones y después de depresión generalizada, coma y apnea. [[K3 s. 174–175]]</li>
-<li>Aparecen depresión cardíaca y enlentecimiento de la conducción, y la disociación lenta de la bupivacaína puede favorecer la arritmia por reentrada y la fibrilación. [[K3 s. 174]]</li></ol>
+<li>Aparecen depresión cardiaca y enlentecimiento de la conducción, y la disociación lenta de la bupivacaína puede favorecer la arritmia por reentrada y la fibrilación. [[K3 s. 174]]</li></ol>
 <div class="note"><b>Dibuje.</b> Sitúe el canal de Na⁺, la B que atraviesa la membrana y la BH⁺ que se une en el interior. [[K3 s. 171–172]] Al lado, añada la fracción sin carga de la lidocaína a pH 7,4 y 7,1 y, después, la secuencia de los hallazgos en el SNC y el corazón. [[K3 s. 174–176]]</div>
-<h3>Posibles preguntas adicionales</h3><ul><li>¿Cómo se produce el atrapamiento iónico en la acidosis fetal?</li><li>¿En qué se diferencian los efectos cardíacos de la ropivacaína y la bupivacaína?</li><li>¿Qué papel desempeña el reservorio lipídico en la toxicidad?</li></ul></section>
+<h3>Posibles preguntas adicionales</h3><ul><li>¿Cómo se produce el atrapamiento iónico en la acidosis fetal?</li><li>¿En qué se diferencian los efectos cardiacos de la ropivacaína y la bupivacaína?</li><li>¿Qué papel desempeña el reservorio lipídico en la toxicidad?</li></ul></section>
 <section class="wrap blk ders-sec" id="a11a-ozet"><h2>Resumen</h2><ul class="ozet">
 <li>El potencial de reposo depende del equilibrio del K⁺ y el ascenso rápido, de la apertura de los canales de Na⁺ dependientes de voltaje. [[K3 s. 170]]</li>
 <li>El fármaco sin carga atraviesa la membrana y la forma protonada bloquea el canal de Na⁺ desde el interior. [[K3 s. 171]]</li>
 <li>El pKa predice el inicio de acción, la unión a proteínas predice la duración y la liposolubilidad predice la potencia in vitro. [[K3 s. 172]]</li>
-<li>La disociación lenta de la bupivacaína del canal de Na⁺ cardíaco prolonga la depresión. [[K3 s. 174]]</li>
+<li>La disociación lenta de la bupivacaína del canal de Na⁺ cardiaco prolonga la depresión. [[K3 s. 174]]</li>
 <li>El sitio de inyección influye en el nivel sistémico y la unión a proteínas en el paso placentario. [[K3 s. 175]]</li>
 <li>La toxicidad en el SNC precede a la cardiovascular y la emulsión lipídica aleja el fármaco del órgano diana. [[K3 s. 176]]</li></ul>
 <div data-viz="tamam" data-modul="farmakoloji" data-bolum="11a"></div>

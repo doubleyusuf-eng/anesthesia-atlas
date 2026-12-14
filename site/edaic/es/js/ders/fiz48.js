@@ -76,8 +76,8 @@
         <div><span class="f48-lbl">Resistencia (RVC)</span>${segHtml('Resistencia (RVC)', 'cvr', CVR.map((c) => [c[0], c[1]]), cvr)}</div></div>
       <div class="f48-g2 f48-cpp-g"><div class="f48-cpp-svg"></div>
         <div class="f48-cpp-sag"><div class="f48-denk"><div data-s="1"></div><div data-s="2"></div></div>
-          <div class="f48-kose"><svg viewBox="0 0 60 60" class="f48-halka" role="img" aria-label="El 15% del gasto cardíaco va al cerebro"><circle cx="30" cy="30" r="22" class="f48-halka-z"/><circle cx="30" cy="30" r="22" class="f48-halka-d" stroke-dasharray="20.7 200" transform="rotate(-90 30 30)"/><text x="30" y="34" text-anchor="middle" class="f48-halka-t">15%</text></svg>
-            <p>FSC del adulto ≈ <b>15%</b> del gasto cardíaco ≈ <b>750 mL/min</b><br>normal <b>50 mL/100 g/min</b></p></div>
+          <div class="f48-kose"><svg viewBox="0 0 60 60" class="f48-halka" role="img" aria-label="El 15% del gasto cardiaco va al cerebro"><circle cx="30" cy="30" r="22" class="f48-halka-z"/><circle cx="30" cy="30" r="22" class="f48-halka-d" stroke-dasharray="20.7 200" transform="rotate(-90 30 30)"/><text x="30" y="34" text-anchor="middle" class="f48-halka-t">15%</text></svg>
+            <p>FSC del adulto ≈ <b>15%</b> del gasto cardiaco ≈ <b>750 mL/min</b><br>normal <b>50 mL/100 g/min</b></p></div>
           <div class="legend"><span><i class="f48-lg-cpp"></i>PPC</span><span><i class="f48-lg-icp"></i>Presión perdida por la PIC</span></div></div></div>`;
     const kutu = el.querySelector('.f48-cpp-svg');
     let R = {};

@@ -135,8 +135,8 @@
   });
 
   VIZ.a13a_adrenalin = el => sahne(el,'Dosis de adrenalina',{
-    dusuk:['Dosis baja','Por el efecto β aumentan el gasto cardíaco y el consumo miocárdico de oxígeno, y el umbral de arritmia desciende. Las arterias coronarias se dilatan. Con la relajación vascular periférica pueden descender la resistencia y la presión diastólica. [[K3 s. 210–211]]'],
-    yuksek:['Dosis alta','Con una infusión a dosis alta o con un bolo de 1 mg durante la parada cardíaca predomina el efecto α₁. La vasoconstricción aumenta la resistencia vascular sistémica. [[K3 s. 211]]']
+    dusuk:['Dosis baja','Por el efecto β aumentan el gasto cardiaco y el consumo miocárdico de oxígeno, y el umbral de arritmia desciende. Las arterias coronarias se dilatan. Con la relajación vascular periférica pueden descender la resistencia y la presión diastólica. [[K3 s. 210–211]]'],
+    yuksek:['Dosis alta','Con una infusión a dosis alta o con un bolo de 1 mg durante la parada cardiaca predomina el efecto α₁. La vasoconstricción aumenta la resistencia vascular sistémica. [[K3 s. 211]]']
   },(S,t,k)=>{
     const dusuk=k==='dusuk', x=S.w*0.23, y=S.w*0.73;
     return etiket(S,x,32,'Corazón')+etiket(S,y,32,'Arteriola periférica')
@@ -146,8 +146,8 @@
   });
 
   VIZ.a13a_noradrenalin = el => sahne(el,'Origen de la noradrenalina',{
-    endojen:['Liberación endógena','La noradrenalina liberada desde la terminación nerviosa causa taquicardia y aumento del gasto cardíaco. [[K3 s. 212]]'],
-    infuzyon:['Infusión sistémica','La vasoconstricción periférica aumenta las presiones sistólica y diastólica. Puede aparecer bradicardia refleja y el gasto cardíaco puede disminuir. [[K3 s. 212]]']
+    endojen:['Liberación endógena','La noradrenalina liberada desde la terminación nerviosa causa taquicardia y aumento del gasto cardiaco. [[K3 s. 212]]'],
+    infuzyon:['Infusión sistémica','La vasoconstricción periférica aumenta las presiones sistólica y diastólica. Puede aparecer bradicardia refleja y el gasto cardiaco puede disminuir. [[K3 s. 212]]']
   },(S,t,k)=>{
     const yerel=k==='endojen', x=S.w*0.25, h=S.w*0.75;
     let d=kalp(S,h,111,t,yerel?7:3,0.28)
@@ -165,7 +165,7 @@
   });
 
   VIZ.a13a_dopamin = el => sahne(el,'Ritmo de infusión de dopamina',{
-    dusuk:['≤ 10 µg/kg/min','Hasta 10 µg/kg/min predomina el efecto β₁. Aumentan la fuerza de contracción, la frecuencia cardíaca, el gasto cardíaco y el flujo coronario. La respuesta varía entre pacientes. [[K3 s. 213]]'],
+    dusuk:['≤ 10 µg/kg/min','Hasta 10 µg/kg/min predomina el efecto β₁. Aumentan la fuerza de contracción, la frecuencia cardiaca, el gasto cardiaco y el flujo coronario. La respuesta varía entre pacientes. [[K3 s. 213]]'],
     yuksek:['> 10 µg/kg/min','Por encima de 10 µg/kg/min tienden a predominar los efectos α. Aumentan la resistencia vascular sistémica y el retorno venoso. [[K3 s. 213]]']
   },(S,t,k)=>{
     const x=S.w*0.25, sag=S.w*0.75;

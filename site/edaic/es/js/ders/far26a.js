@@ -121,7 +121,7 @@
   });
 
   const cerrahiDallar = [
-    { ad: 'Con ingesta oral', metin: 'Cuando se reanuda la ingesta oral, la dosis de hidrocortisona se duplica durante 24–48 h. Tras cirugía mayor, este período puede prolongarse hasta una semana. [[K3 s. 404]]' },
+    { ad: 'Con ingesta oral', metin: 'Cuando se reanuda la ingesta oral, la dosis de hidrocortisona se duplica durante 24–48 h. Tras cirugía mayor, este periodo puede prolongarse hasta una semana. [[K3 s. 404]]' },
     { ad: 'Sin ingesta oral', metin: 'Si hay náuseas y vómitos posoperatorios o dieta absoluta, se mantienen 200 mg de hidrocortisona IV en 24 h. La alternativa es hidrocortisona 50 mg IM cuatro veces al día. [[K3 s. 404]]' },
   ];
   VIZ.a26a_periop = el => SEKIL.adim(el, {

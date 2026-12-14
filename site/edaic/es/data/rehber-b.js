@@ -141,8 +141,8 @@ VERI.sorular['htp-12-2'] = {
   onermeler: [
     { t: 'Es adecuado ajustar 10–20 J para la primera cardioversión sincronizada y 40 J para el segundo intento si falla.', d: true, n: 'En el niño, la energía inicial es de 0,5–1 J/kg (10–20 J) y la segunda dosis de 2 J/kg (40 J). [[K4 s. 257]]' },
     { t: 'Si en el primer intento se usaron 20 J, repetir la misma energía aporta la energía por kilogramo del segundo escalón de la pauta.', d: false, n: 'En este niño, 20 J equivalen a 1 J/kg. Para los 2 J/kg del segundo escalón se necesitan 40 J. [[K4 s. 257]]' },
-    { t: 'Si más tarde el ritmo pasa a TV sin pulso resistente a tres descargas, la cantidad de amiodarona calculada según el peso es de 100 mg.', d: true, n: 'En este otro supuesto de parada cardíaca, se multiplican 5 mg/kg por 20 kg. [[K4 s. 257]] [[K4 s. 372]]' },
-    { t: 'Cuando desaparece el pulso en una TV polimórfica, debe mantenerse el ajuste de sincronización de la TSV con pulso.', d: false, n: 'La TV polimórfica sin pulso es un ritmo de parada cardíaca desfibrilable y requiere desfibrilación sin esperar la sincronización. [[K4 s. 257]] [[K4 s. 372]]' },
+    { t: 'Si más tarde el ritmo pasa a TV sin pulso resistente a tres descargas, la cantidad de amiodarona calculada según el peso es de 100 mg.', d: true, n: 'En este otro supuesto de parada cardiaca, se multiplican 5 mg/kg por 20 kg. [[K4 s. 257]] [[K4 s. 372]]' },
+    { t: 'Cuando desaparece el pulso en una TV polimórfica, debe mantenerse el ajuste de sincronización de la TSV con pulso.', d: false, n: 'La TV polimórfica sin pulso es un ritmo de parada cardiaca desfibrilable y requiere desfibrilación sin esperar la sincronización. [[K4 s. 257]] [[K4 s. 372]]' },
     { t: 'Con un tubo traqueal colocado que garantiza una ventilación eficaz, hay que interrumpir las compresiones para dar cada insuflación.', d: false, n: 'Con la vía aérea avanzada, las insuflaciones pueden darse durante las compresiones continuas. [[K4 s. 257]]' },
   ],
 };
@@ -155,7 +155,7 @@ VERI.sorular['htp-12-3'] = {
     { t: 'Para limitar la hipoxemia durante la VUP, la RVP debe mantenerse alta en el pulmón no ventilado y baja en el pulmón ventilado.', d: true, n: 'Esta diferencia de resistencia es lo que dirige el flujo sanguíneo hacia el pulmón que realiza el intercambio gaseoso. [[K4 s. 260]]' },
     { t: 'Hiperinsuflar el pulmón ventilado reduce de forma sostenida la resistencia vascular.', d: false, n: 'El estiramiento de los capilares alveolares puede aumentar la resistencia. La resistencia vascular pulmonar es mínima en torno a la capacidad residual funcional. [[K4 s. 260]]' },
     { t: 'Eliminar el nitrógeno con oxígeno al 100% durante la preoxigenación evita la formación de atelectasias.', d: false, n: 'Cuando el nitrógeno, poco soluble, es sustituido por oxígeno que se absorbe rápidamente, se facilita la atelectasia por absorción. [[K4 s. 264]]' },
-    { t: 'Cuando se vuelve a abrir el pulmón no ventilado puede producirse una lesión por reperfusión.', d: true, n: 'La perfusión y la ventilación posteriores al período de colapso también pueden dañar el pulmón operado. [[K4 s. 260]]' },
+    { t: 'Cuando se vuelve a abrir el pulmón no ventilado puede producirse una lesión por reperfusión.', d: true, n: 'La perfusión y la ventilación posteriores al periodo de colapso también pueden dañar el pulmón operado. [[K4 s. 260]]' },
   ],
 };
 
@@ -199,9 +199,9 @@ VERI.sorular['htp-13-2'] = {
   no: 2, kagit: 'Paper B · Cuidados intensivos',
   kok: 'En un paciente con embolia pulmonar bilateral detectada mediante angio-TC pulmonar, la presión arterial sistólica ha descendido de 135 mmHg a 85 mmHg y no se recupera desde hace 20 minutos. No hay arritmia nueva, sepsis ni hipovolemia asociadas. La presión venosa central (PVC) sigue aumentando.', kaynak: '[[K4 s. 300–301]]',
   onermeler: [
-    { t: 'En este paciente puede concluirse que, mientras sube la PVC, también aumenta el gasto cardíaco.', d: false, n: 'La insuficiencia del ventrículo derecho debida a la embolia puede elevar la presión de llenado y reducir el flujo anterógrado. [[K4 s. 300]]' },
+    { t: 'En este paciente puede concluirse que, mientras sube la PVC, también aumenta el gasto cardiaco.', d: false, n: 'La insuficiencia del ventrículo derecho debida a la embolia puede elevar la presión de llenado y reducir el flujo anterógrado. [[K4 s. 300]]' },
     { t: 'Tanto el último valor de 85 mmHg como la caída de 50 mmHg, junto con el tiempo indicado y las exclusiones, cumplen el criterio de hipotensión mantenida.', d: true, n: 'Una vez descartadas otras causas, la hipotensión sistólica de más de 15 minutos sitúa la embolia confirmada en el grupo de alto riesgo. [[K4 s. 300]]' },
-    { t: 'Cuando el ventrículo derecho se descompensa, la presión arterial pulmonar puede bajar mientras la PVC sigue subiendo.', d: true, n: 'Cuando la RVP supera el umbral de compensación, el gasto cardíaco y la PAP bajan y la PVC sigue aumentando. [[K4 s. 300]]' },
+    { t: 'Cuando el ventrículo derecho se descompensa, la presión arterial pulmonar puede bajar mientras la PVC sigue subiendo.', d: true, n: 'Cuando la RVP supera el umbral de compensación, el gasto cardiaco y la PAP bajan y la PVC sigue aumentando. [[K4 s. 300]]' },
     { t: 'Si el resultado de la troponina es normal, el paciente se considera de bajo riesgo a pesar de la hipotensión persistente.', d: false, n: 'La imagen ha confirmado el diagnóstico. Con deterioro hemodinámico, un biomarcador normal no cambia la clase de alto riesgo. [[K4 s. 300–301]]' },
     { t: 'Si la caída de presión continuara durante el mismo tiempo pero se debiera a pérdida de sangre, esa observación por sí sola no bastaría para considerar la embolia de alto riesgo.', d: true, n: 'La hipovolemia es una de las causas que deben descartarse para poder atribuir la hipotensión mantenida al TEP. [[K4 s. 300]]' },
   ],
@@ -271,7 +271,7 @@ VERI.sorular['htp-14-3'] = {
   no: 3, kagit: 'Paper B · Medicina interna',
   kok: 'En urgencias, en un paciente con fibrilación auricular (FA) de inicio reciente de 72 horas de evolución se discuten la cardioversión y la elección del fármaco. El equipo también analiza cómo cambiaría la estrategia si el ECG mostrara preexcitación.', kaynak: '[[K4 s. 336]]',
   onermeler: [
-    { t: 'En este paciente estable, si no se va a descartar el trombo auricular mediante imagen, una vía adecuada es la cardioversión programada tras tres semanas de anticoagulación terapéutica y después anticoagulación durante al menos cuatro semanas.', d: true, n: 'En un episodio de 72 horas, tanto el período previo como el posterior al procedimiento forman parte del plan de prevención de la tromboembolia. La necesidad de un tratamiento más prolongado se valora aparte. [[K4 s. 336]]' },
+    { t: 'En este paciente estable, si no se va a descartar el trombo auricular mediante imagen, una vía adecuada es la cardioversión programada tras tres semanas de anticoagulación terapéutica y después anticoagulación durante al menos cuatro semanas.', d: true, n: 'En un episodio de 72 horas, tanto el periodo previo como el posterior al procedimiento forman parte del plan de prevención de la tromboembolia. La necesidad de un tratamiento más prolongado se valora aparte. [[K4 s. 336]]' },
     { t: 'Si se detecta FA preexcitada, la digoxina o el verapamilo son la primera opción para reducir la frecuencia ventricular.', d: false, n: 'En la FA con WPW, la digoxina, el verapamilo y la adenosina están contraindicados porque pueden acelerar peligrosamente la respuesta ventricular. [[K4 s. 336]]' },
     { t: 'La estenosis mitral y los trastornos de la función tiroidea están entre las causas que deben investigarse en la FA de inicio reciente.', d: true, n: 'Las valvulopatías que dilatan la aurícula, así como el hipotiroidismo y el hipertiroidismo, pueden causar FA. [[K4 s. 336]]' },
     { t: 'En la FA con síndrome de WPW, la procainamida, un agente de clase Ia, no debe usarse nunca.', d: false, n: 'En la FA preexcitada hemodinámicamente estable, la procainamida es una opción. [[K4 s. 336]]' },
@@ -308,7 +308,7 @@ VERI.sorular['htp-15-1'] = {
   kok: 'En urgencias, un paciente con potasio sérico de 5,7 mmol/L presenta ondas T picudas en el ECG. El equipo valora los preparados de gluconato de calcio al 10% (2,3 mmol de Ca²⁺ en 10 mL) y de cloruro de calcio al 10% (6,8 mmol de Ca²⁺ en 10 mL), así como otros tratamientos.', kaynak: '[[K4 s. 371]]',
   onermeler: [
     { t: 'Para obtener una cantidad de calcio elemental similar a la que aportan 10 mL de cloruro de calcio al 10% se necesitan unos 30 mL de gluconato de calcio al 10%.', d: true, n: 'Como 6,8 / 2,3 ≈ 2,96, para aportar la misma cantidad de calcio se necesita aproximadamente el triple de volumen de gluconato de calcio. [[K4 s. 371]]' },
-    { t: 'En este paciente, solo porque el valor analítico corresponda a una hiperpotasemia leve, puede pasarse por alto el nuevo cambio del ECG.', d: false, n: 'Las ondas T picudas sugieren afectación cardíaca. La valoración no puede limitarse a un intervalo numérico de potasio. [[K4 s. 371]]' },
+    { t: 'En este paciente, solo porque el valor analítico corresponda a una hiperpotasemia leve, puede pasarse por alto el nuevo cambio del ECG.', d: false, n: 'Las ondas T picudas sugieren afectación cardiaca. La valoración no puede limitarse a un intervalo numérico de potasio. [[K4 s. 371]]' },
     { t: 'Si se extrae el mismo volumen de ambos preparados, la jeringa de cloruro contiene aproximadamente el triple de calcio elemental.', d: true, n: 'A igual volumen, la relación entre las cantidades de calcio elemental es de 6,8/2,3. Que ambas etiquetas indiquen el mismo porcentaje no implica que contengan la misma cantidad de calcio elemental. [[K4 s. 371]]' },
     { t: 'Al convertir el volumen entre estas dos ampollas, también queda calculado cuántos mmol/L bajará el potasio sérico del paciente.', d: false, n: 'La conversión solo compara el calcio administrado. Los tratamientos que introducen el potasio en la célula o lo eliminan del organismo se planifican aparte. [[K4 s. 371]]' },
     { t: 'En la hiperpotasemia grave (potasio ≥6,5 mmol/L), además del salbutamol y del protocolo de insulina-glucosa puede añadirse ciclosilicato de sodio y circonio como captador oral de potasio.', d: true, n: 'Con potasio ≥6,5 mmol/L, entre los captadores orales que se añaden a la insulina-glucosa y al salbutamol se cuentan el ciclosilicato de sodio y circonio y el patiromer. [[K4 s. 371]]' },
@@ -331,7 +331,7 @@ VERI.sorular['htp-15-3'] = {
   no: 3, kagit: 'Paper B · Medicina de urgencias',
   kok: 'En el cambio de guardia se informa de que, en los ECG seriados de un paciente que ha tomado amitriptilina, la duración del QRS ha aumentado de 90 ms a 120 ms. Un segundo paciente presenta acúfenos, respiración rápida y un trastorno ácido-base. ¿Qué deducciones son correctas?', kaynak: '[[K4 s. 370]]',
   onermeler: [
-    { t: 'El segundo ECG del primer paciente es más preocupante que el primer registro en cuanto a trastorno tóxico de la conducción.', d: true, n: 'Los tricíclicos inhiben los canales de sodio. Una duración superior a 100 ms señala riesgo de complicaciones neurológicas y cardíacas. [[K4 s. 370]]' },
+    { t: 'El segundo ECG del primer paciente es más preocupante que el primer registro en cuanto a trastorno tóxico de la conducción.', d: true, n: 'Los tricíclicos inhiben los canales de sodio. Una duración superior a 100 ms señala riesgo de complicaciones neurológicas y cardiacas. [[K4 s. 370]]' },
     { t: 'Que en el segundo ECG del primer paciente se indique una duración de 120 ms demuestra que también se ha medido el QTc.', d: false, n: 'El QRS y el QT corregido son intervalos distintos. En la toxicidad por tricíclicos estas mediciones se valoran por separado. [[K4 s. 370]]' },
     { t: 'En el segundo paciente, la presencia de alcalosis respiratoria descarta la posibilidad de intoxicación por salicilatos si coexiste acidosis metabólica.', d: false, n: 'Los salicilatos también pueden causar acidosis metabólica junto con hiperventilación. Ambos trastornos pueden verse en el mismo cuadro. [[K4 s. 370]]' },
     { t: 'Las molestias auditivas y la taquipnea del segundo paciente pueden explicarse por una causa tóxica común.', d: true, n: 'En la toxicidad por salicilatos pueden aparecer juntos acúfenos e hiperventilación. [[K4 s. 370]]' },
@@ -527,7 +527,7 @@ SAYFALAR['rehber/sorular/21'] = {
 <ol>
 <li>Para un paciente de 70 kg, ¿cómo calcula el volumen del primer bolo de emulsión lipídica al 20%, la velocidad de perfusión y la dosis máxima? ¿En qué condiciones repetiría el bolo?</li>
 <li>Si la taquiarritmia persiste, ¿qué antiarrítmico elige en lugar de lidocaína?</li>
-<li>Si se produce una parada cardíaca, ¿qué se espera en cuanto a la duración de la reanimación y a la monitorización en cuidados intensivos?</li>
+<li>Si se produce una parada cardiaca, ¿qué se espera en cuanto a la duración de la reanimación y a la monitorización en cuidados intensivos?</li>
 </ol>
 <details><summary>Puntos de la respuesta esperada</summary>
 <ul class="iskelet">

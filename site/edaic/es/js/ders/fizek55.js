@@ -94,7 +94,7 @@
     const CAP = [
       '1/5 · El receptor detecta el estímulo. El reflejo es la respuesta automática, involuntaria y estereotipada a un estímulo a través de un receptor, una vía aferente y un efector. [[K2 s. 62]]',
       '2/5 · La neurona aferente lleva el impulso a la médula por la raíz posterior. [[K2 s. 62]]',
-      '3/5 · La información se integra en la médula con las interneuronas. Cada sinapsis añade un retraso: de ahí viene el período latente del reflejo. Las interneuronas son muy excitables y su frecuencia de descarga espontánea puede ser alta. [[K2 s. 62]]',
+      '3/5 · La información se integra en la médula con las interneuronas. Cada sinapsis añade un retraso: de ahí viene el periodo latente del reflejo. Las interneuronas son muy excitables y su frecuencia de descarga espontánea puede ser alta. [[K2 s. 62]]',
       '4/5 · La motoneurona es la vía eferente final común. Las motoneuronas α miden ≈ 14 μm de diámetro y son rápidas; las motoneuronas γ miden ≈ 5 μm y son más lentas. [[K2 s. 62]]',
       '5/5 · El músculo efector se contrae. La respuesta es específica del estímulo y estereotipada. [[K2 s. 62]]'];
     const CAPR = 'La célula de Renshaw recibe la colateral del axón de la motoneurona y, a través de su propio axón, inhibe a esa misma motoneurona o a las vecinas. [[K2 s. 62]]';

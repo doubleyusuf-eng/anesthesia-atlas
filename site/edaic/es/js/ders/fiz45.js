@@ -86,7 +86,7 @@
       el.querySelectorAll('.f45-bol').forEach((p) => p.classList.toggle('on', p.dataset.b === sec));
       const b = B[sec];
       kart.innerHTML = `<h4>${b[1]}</h4><dl class="kv"><dt>Ubicación</dt><dd>${b[2]}</dd><dt>Contiene</dt><dd>${b[3]}</dd></dl>
-        <p class="f45-not">En reposo, el encéfalo recibe el 15% del gasto cardíaco.</p>`;
+        <p class="f45-not">En reposo, el encéfalo recibe el 15% del gasto cardiaco.</p>`;
       basSec(el, 'b', sec);
     };
     secimDinle(el, 'b', (v) => { sec = v; uygula(); capYaz(el, B[v][4]); });

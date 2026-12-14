@@ -149,7 +149,7 @@
   }
   VIZ.a16a_kanal = el => scene(el, 'Canal de potasio sensible al ATP', {
     'Isquemia': 'Cuando disminuye el ATP intracelular, se abre el canal de K⁺. La salida de K⁺ hiperpolariza la membrana, los canales de Ca²⁺ se cierran y queda menos Ca²⁺ para la contracción. [[K3 s. 261]]',
-    'Ciclo normal': 'En el ciclo cardíaco normal, el canal de K⁺ sensible al ATP está cerrado. [[K3 s. 261]]',
+    'Ciclo normal': 'En el ciclo cardiaco normal, el canal de K⁺ sensible al ATP está cerrado. [[K3 s. 261]]',
     'Nicorandil · K⁺': 'El nicorandil abre los canales de K⁺ sensibles al ATP en el corazón y las arteriolas y provoca la salida de K⁺. La hiperpolarización cierra los canales de Ca²⁺. [[K3 s. 261]]',
     'Nicorandil · nitrato': 'El grupo nitrato del nicorandil estimula la guanilato ciclasa en el músculo liso venoso. El GMPc aumenta y los vasos venosos de capacitancia se relajan. [[K3 s. 261]]',
   }, (S,t,mode) => {

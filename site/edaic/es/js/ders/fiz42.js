@@ -489,10 +489,10 @@
       const st = mod === 'sta';
       const gx0 = dar ? 46 : 46, gx1 = dar ? 318 : 318;
       const P = dar ? [[22, 122], [154, 250], [282, 380]] : [[22, 118], [146, 238], [266, 358]];
-      let s = svgAc(dar ? '0 0 360 660' : '0 0 560 420', 'Presión arterial, volumen sistólico y frecuencia cardíaca según la intensidad del ejercicio; esfínteres precapilares musculares y gasto cardíaco', dar);
+      let s = svgAc(dar ? '0 0 360 660' : '0 0 560 420', 'Presión arterial, volumen sistólico y frecuencia cardiaca según la intensidad del ejercicio; esfínteres precapilares musculares y gasto cardiaco', dar);
       const g1 = grafik({ x0: gx0, x1: gx1, y0: P[0][0], y1: P[0][1], ymin: 0, ymax: 180, grid: [60, 120, 180], ylab: 'Presión arterial (mmHg)' });
       const g2 = grafik({ x0: gx0, x1: gx1, y0: P[1][0], y1: P[1][1], ymin: 60, ymax: 140, grid: [60, 100, 140], ylab: 'Volumen sistólico (mL)' });
-      const g3 = grafik({ x0: gx0, x1: gx1, y0: P[2][0], y1: P[2][1], ymin: 0, ymax: 200, grid: [100, 200], ylab: 'Frecuencia cardíaca (lpm)', xt: YOG });
+      const g3 = grafik({ x0: gx0, x1: gx1, y0: P[2][0], y1: P[2][1], ymin: 0, ymax: 200, grid: [100, 200], ylab: 'Frecuencia cardiaca (lpm)', xt: YOG });
       s += g1.s + `<path class="f42-tarama"/>` +
         `<path class="f42-hayal f42-s-crit" d="${yolF(F[mod].sbp, 0, 1, g1.X, g1.Y, 20)}"/><path class="f42-hayal f42-s-basic" d="${yolF(F[mod].dbp, 0, 1, g1.X, g1.Y, 20)}"/><path class="f42-hayal f42-s-acc" d="${yolF((x) => map(mod, x), 0, 1, g1.X, g1.Y, 20)}"/>` +
         `<path class="f42-egri f42-s-crit" data-c="sbp"/><path class="f42-egri f42-s-basic" data-c="dbp"/><path class="f42-egri f42-s-acc f42-kesik" data-c="map"/>` +
@@ -514,7 +514,7 @@
       s += T(0, 172, '', 'f42-ts f42-ink f42-akim') + '</g>';
       /* CO çubuğu */
       const cx0 = dar ? 236 : 404, cy0 = dar ? 452 : 236, ch = dar ? 168 : 150;
-      s += `<g class="${st ? 'f42-soluk' : ''}">` + T(cx0 - (dar ? 0 : 32), cy0 - 10, 'Gasto cardíaco', 'f42-t f42-gb') + `<rect class="f42-bar-z" x="${cx0}" y="${cy0}" width="36" height="${ch}" rx="6"/><rect class="f42-co" x="${cx0}" width="36" rx="6"/><rect class="f42-co-kas" x="${cx0}" width="36" rx="6"/>`;
+      s += `<g class="${st ? 'f42-soluk' : ''}">` + T(cx0 - (dar ? 0 : 32), cy0 - 10, 'Gasto cardiaco', 'f42-t f42-gb') + `<rect class="f42-bar-z" x="${cx0}" y="${cy0}" width="36" height="${ch}" rx="6"/><rect class="f42-co" x="${cx0}" width="36" rx="6"/><rect class="f42-co-kas" x="${cx0}" width="36" rx="6"/>`;
       s += T(cx0 + 44, cy0 + 14, '', 'f42-ts f42-ink f42-co-t') + T(cx0 + 44, cy0 + 30, '', 'f42-ts f42-clin-t f42-co-k') + T(cx0 + 44, cy0 + 46, '', 'f42-ts f42-co-k2') + T(cx0 + 44, cy0 + ch, 'al músculo', 'f42-tk f42-clin-t') + (st ? T(cx0 + 44, cy0 + ch - 20, 'no se muestra para el estático', 'f42-tk') : '') + '</g>';
       sahne.innerHTML = s + '</svg>';
       const svg = sahne.querySelector('svg');
@@ -617,9 +617,9 @@
     el.innerHTML = `<div class="f42-ust">${segHtml('Situación', 'a', [['ist', 'Reposo'], ['egz', 'Ejercicio intenso']], 'ist')}</div><div class="f42-sahne f42-gen-m"></div>`;
     const sahne = el.querySelector('.f42-sahne');
     const ciz = () => {
-      let s = svgAc(dar ? '0 0 360 470' : '0 0 560 320', 'Gasto cardíaco y su reparto entre órganos: reposo y ejercicio intenso', dar);
-      if (dar) s += T(16, 20, 'Gasto cardíaco (GC)', 'f42-t f42-gb') + `<rect class="f42-bar-z" x="16" y="30" width="328" height="28" rx="8"/><rect class="f42-co" x="16" y="30" height="28" rx="8"/><rect class="f42-co-kas" x="16" y="30" height="28" rx="8"/>` + T(16, 78, '', 'f42-ts f42-ink f42-co-t') + T(344, 78, '', 'f42-ts f42-clin-t f42-co-k', 'end');
-      else s += T(30, 22, 'Gasto cardíaco', 'f42-t f42-gb') + `<rect class="f42-bar-z" x="40" y="34" width="54" height="250" rx="8"/><rect class="f42-co" x="40" width="54" rx="8"/><rect class="f42-co-kas" x="40" width="54" rx="8"/>` + T(67, 302, '', 'f42-ts f42-ink f42-co-t', 'middle') + T(104, 0, '', 'f42-ts f42-clin-t f42-co-k');
+      let s = svgAc(dar ? '0 0 360 470' : '0 0 560 320', 'Gasto cardiaco y su reparto entre órganos: reposo y ejercicio intenso', dar);
+      if (dar) s += T(16, 20, 'Gasto cardiaco (GC)', 'f42-t f42-gb') + `<rect class="f42-bar-z" x="16" y="30" width="328" height="28" rx="8"/><rect class="f42-co" x="16" y="30" height="28" rx="8"/><rect class="f42-co-kas" x="16" y="30" height="28" rx="8"/>` + T(16, 78, '', 'f42-ts f42-ink f42-co-t') + T(344, 78, '', 'f42-ts f42-clin-t f42-co-k', 'end');
+      else s += T(30, 22, 'Gasto cardiaco', 'f42-t f42-gb') + `<rect class="f42-bar-z" x="40" y="34" width="54" height="250" rx="8"/><rect class="f42-co" x="40" width="54" rx="8"/><rect class="f42-co-kas" x="40" width="54" rx="8"/>` + T(67, 302, '', 'f42-ts f42-ink f42-co-t', 'middle') + T(104, 0, '', 'f42-ts f42-clin-t f42-co-k');
       ORG.forEach(([ad, dir, boy, cls], i) => {
         const y = dar ? 106 + i * 60 : 30 + i * 48;
         const x = dar ? 16 : 180;
@@ -936,7 +936,7 @@
   VIZ.f42_sporcu = (el) => {
     const CAP = {
       sed: '<b>Persona sedentaria.</b> Seleccione al deportista entrenado para ver las diferencias; el GC en reposo no cambia. [[K1 s. 183]]',
-      sp: '<b>Deportista entrenado.</b> Con la hipertrofia cardíaca el volumen sistólico aumenta hasta un 40%; el tono vagal reduce la FC en reposo y la FC máxima no cambia. El GC en reposo es el mismo y el GC máximo aumenta; el V̇O₂ máx puede aumentar hasta un 25%. [[K1 s. 183]]',
+      sp: '<b>Deportista entrenado.</b> Con la hipertrofia cardiaca el volumen sistólico aumenta hasta un 40%; el tono vagal reduce la FC en reposo y la FC máxima no cambia. El GC en reposo es el mismo y el GC máximo aumenta; el V̇O₂ máx puede aumentar hasta un 25%. [[K1 s. 183]]',
       day: '<b>Entrenamiento de resistencia aeróbica.</b> Aumentan el diámetro de las fibras de tipo I, la formación de capilares musculares, la densidad mitocondrial y la actividad de las enzimas oxidativas. [[K1 s. 184]]',
       tek: '<b>Esfuerzos intensos repetidos.</b> Aumentan el diámetro de las fibras de tipo IIb y la actividad de las enzimas anaerobias. [[K1 s. 184]]',
       dir: '<b>Trabajo de fuerza.</b> La hipertrofia muscular es resultado del trabajo de fuerza que realizan los músculos, no del entrenamiento aerobio. El ejercicio con carga aumenta la densidad mineral ósea. [[K1 s. 184]]',
@@ -947,7 +947,7 @@
     const satir = (ad, deg, cls) => `<li><span>${ad}</span><b class="${mod === 'sp' ? cls || '' : ''}">${mod === 'sp' ? deg : 'referencia'}</b></li>`;
     const ciz = () => {
       const sp = mod === 'sp', dw = sp ? 16 : 9;
-      const kalp = `<svg class="f42-mini" viewBox="0 0 160 110" role="img" aria-label="${sp ? 'Pared del ventrículo izquierdo engrosada (hipertrofia fisiológica)' : 'Pared cardíaca normal'}"><ellipse class="f42-kalp-d" cx="80" cy="56" rx="${44 + dw / 2}" ry="${40 + dw / 2}" stroke-width="${dw}"/><ellipse class="f42-kalp-b" cx="80" cy="56" rx="${44 - dw / 2}" ry="${40 - dw / 2}"/><text class="f42-ts f42-ink" x="80" y="60" text-anchor="middle">${sp ? 'pared gruesa' : 'ventrículo izquierdo'}</text></svg>`;
+      const kalp = `<svg class="f42-mini" viewBox="0 0 160 110" role="img" aria-label="${sp ? 'Pared del ventrículo izquierdo engrosada (hipertrofia fisiológica)' : 'Pared cardiaca normal'}"><ellipse class="f42-kalp-d" cx="80" cy="56" rx="${44 + dw / 2}" ry="${40 + dw / 2}" stroke-width="${dw}"/><ellipse class="f42-kalp-b" cx="80" cy="56" rx="${44 - dw / 2}" ry="${40 - dw / 2}"/><text class="f42-ts f42-ink" x="80" y="60" text-anchor="middle">${sp ? 'pared gruesa' : 'ventrículo izquierdo'}</text></svg>`;
       const vb = (h, cls, l) => `<div class="f42-vbar"><i class="${cls}" style="height:${h}%"></i><span>${l}</span></div>`;
       const lifN = sp && alt === 'day' ? 'I' : sp && alt === 'tek' ? 'IIb' : sp && alt === 'dir' ? 'hip' : '';
       const kas = `<svg class="f42-mini" viewBox="0 0 160 110" role="img" aria-label="Corte muscular">${Array.from({ length: 12 }, (_, i) => { const c = i % 4, r = Math.floor(i / 4), tip = i % 3 === 0 ? 'I' : i % 3 === 1 ? 'IIa' : 'IIb'; let rr = 14; if (lifN === 'I' && tip === 'I') rr = 18; if (lifN === 'IIb' && tip === 'IIb') rr = 18; if (lifN === 'hip') rr = 17.5; return `<circle class="${tip === 'I' ? 'f42-lif-1' : tip === 'IIa' ? 'f42-lif-2' : 'f42-lif-3'}" cx="${26 + c * 36}" cy="${20 + r * 34}" r="${rr}"/>`; }).join('')}${lifN === 'I' ? Array.from({ length: 8 }, (_, i) => `<circle class="f42-kapd" cx="${44 + (i % 4) * 36}" cy="${37 + Math.floor(i / 4) * 34}" r="3.5"/>`).join('') : ''}</svg>`;

@@ -5,11 +5,11 @@ VERI.sorular = VERI.sorular || {};
 VERI.sorular['fiz17-1'] = {
   no: 1, kok: 'Respecto al consumo y al aporte globales de oxígeno:', kagit: 'Paper A · fisiología, Capítulo 17', kaynak: '[[K1 s. 74–75]]',
   onermeler: [
-    { t: 'El coeficiente 10 de la ecuación del flujo de oxígeno se añade para tener en cuenta el oxígeno disuelto en el plasma.', d: false, n: 'Falso. El 10 es un coeficiente de conversión de unidades: el gasto cardíaco se expresa en litros/minuto y el CaO₂ por cada 100 mL de sangre. El oxígeno disuelto ya está incluido en el término 0,023 × PaO₂ del CaO₂. [[K1 s. 74]]' },
-    { t: 'Según el principio de Fick inverso, el V̇O₂ se calcula multiplicando el gasto cardíaco por la diferencia entre los contenidos arterial y venoso de oxígeno (con el factor de conversión de unidades).', d: true, n: 'Verdadero. V̇O₂ = GC × (CaO₂ − CvO₂) × 10. El oxígeno consumido es el oxígeno «extraído» de la sangre arterial y se refleja en la diferencia arteriovenosa de contenido de oxígeno. [[K1 s. 74]]' },
+    { t: 'El coeficiente 10 de la ecuación del flujo de oxígeno se añade para tener en cuenta el oxígeno disuelto en el plasma.', d: false, n: 'Falso. El 10 es un coeficiente de conversión de unidades: el gasto cardiaco se expresa en litros/minuto y el CaO₂ por cada 100 mL de sangre. El oxígeno disuelto ya está incluido en el término 0,023 × PaO₂ del CaO₂. [[K1 s. 74]]' },
+    { t: 'Según el principio de Fick inverso, el V̇O₂ se calcula multiplicando el gasto cardiaco por la diferencia entre los contenidos arterial y venoso de oxígeno (con el factor de conversión de unidades).', d: true, n: 'Verdadero. V̇O₂ = GC × (CaO₂ − CvO₂) × 10. El oxígeno consumido es el oxígeno «extraído» de la sangre arterial y se refleja en la diferencia arteriovenosa de contenido de oxígeno. [[K1 s. 74]]' },
     { t: 'Para el cálculo de Fick inverso, el contenido venoso de oxígeno se mide idealmente en sangre venosa mixta obtenida con un catéter de arteria pulmonar.', d: true, n: 'Verdadero. El GC y el CvO₂ pueden medirse con un catéter de arteria pulmonar; el CvO₂ debe medirse realmente en sangre venosa mixta. El CaO₂ se calcula a partir de la gasometría arterial periférica. [[K1 s. 74]]' },
-    { t: 'En un paciente con GC de 5 L/min, SaO₂ del 98% y PaO₂ de 13 kPa, si la [Hb] baja de 15 a 8 g/dL, el ḊO₂ cae de unos 1000 a 540 mL/min mientras el gasto cardíaco no cambie.', d: true, n: 'Verdadero. El CaO₂ baja de 20,0 a 10,8 mL/100 mL y el ḊO₂ de 1000 a 540 mL/min; el aporte se acerca a la mitad de lo normal. [[K1 s. 74–75]]' },
-    { t: 'La disminución de la viscosidad de la sangre contribuye al aumento compensatorio del gasto cardíaco en la anemia.', d: true, n: 'Verdadero. La anemia aumenta el gasto cardíaco para mantener el ḊO₂; parte del aumento se debe a la baja viscosidad de la sangre anémica. [[K1 s. 75]]' },
+    { t: 'En un paciente con GC de 5 L/min, SaO₂ del 98% y PaO₂ de 13 kPa, si la [Hb] baja de 15 a 8 g/dL, el ḊO₂ cae de unos 1000 a 540 mL/min mientras el gasto cardiaco no cambie.', d: true, n: 'Verdadero. El CaO₂ baja de 20,0 a 10,8 mL/100 mL y el ḊO₂ de 1000 a 540 mL/min; el aporte se acerca a la mitad de lo normal. [[K1 s. 74–75]]' },
+    { t: 'La disminución de la viscosidad de la sangre contribuye al aumento compensatorio del gasto cardiaco en la anemia.', d: true, n: 'Verdadero. La anemia aumenta el gasto cardiaco para mantener el ḊO₂; parte del aumento se debe a la baja viscosidad de la sangre anémica. [[K1 s. 75]]' },
   ],
 };
 VERI.sorular['fiz17-2'] = {
@@ -47,7 +47,7 @@ SAYFALAR['dersler/fizyoloji/17'] = {
 
 <section class="wrap blk ders-sec" id="d17-vo2">
   <h2>Consumo (V̇O₂) y aporte (ḊO₂) de oxígeno</h2>
-  <p class="intro">El oxígeno que llega a los tejidos por minuto es el <b>ḊO₂</b> y el oxígeno que utilizan los tejidos es el <b>V̇O₂</b>; ambos se calculan a partir del gasto cardíaco y del contenido de oxígeno de la sangre. [[K1 s. 74]]</p>
+  <p class="intro">El oxígeno que llega a los tejidos por minuto es el <b>ḊO₂</b> y el oxígeno que utilizan los tejidos es el <b>V̇O₂</b>; ambos se calculan a partir del gasto cardiaco y del contenido de oxígeno de la sangre. [[K1 s. 74]]</p>
   <div class="viz">
     <div class="viz-head"><h3>Una circulación, dos ecuaciones: ¿qué se aporta y qué se extrae?</h3></div>
     <div data-viz="f17_fick"></div>
@@ -65,16 +65,16 @@ SAYFALAR['dersler/fizyoloji/17'] = {
 
 <section class="wrap blk ders-sec" id="d17-anemi">
   <h2>Cálculo del aporte e importancia clínica: anemia</h2>
-  <p class="intro">Como el ḊO₂ es un producto, si baja el gasto cardíaco o el contenido arterial el aporte baja casi en la misma proporción; en la anemia el gasto cardíaco aumenta para intentar compensarlo. [[K1 s. 74–75]]</p>
+  <p class="intro">Como el ḊO₂ es un producto, si baja el gasto cardiaco o el contenido arterial el aporte baja casi en la misma proporción; en la anemia el gasto cardiaco aumenta para intentar compensarlo. [[K1 s. 74–75]]</p>
   <div class="viz">
-    <div class="viz-head"><h3>Flujo de oxígeno: gasto cardíaco × contenido arterial</h3></div>
+    <div class="viz-head"><h3>Flujo de oxígeno: gasto cardiaco × contenido arterial</h3></div>
     <div data-viz="f17_aki"></div>
-    <p class="viz-cap" aria-live="polite"><b>Normal.</b> GC 5 L/min, [Hb] 15 g/dL, SaO₂ 98%, PaO₂ 13 kPa: CaO₂ ≈ 20,0 mL/100 mL, ḊO₂ = 5 × 20,0 × 10 ≈ 1000 mL/min. Cada punto representa oxígeno unido a la hemoglobina y la velocidad del flujo representa el gasto cardíaco. [[K1 s. 74]]</p>
+    <p class="viz-cap" aria-live="polite"><b>Normal.</b> GC 5 L/min, [Hb] 15 g/dL, SaO₂ 98%, PaO₂ 13 kPa: CaO₂ ≈ 20,0 mL/100 mL, ḊO₂ = 5 × 20,0 × 10 ≈ 1000 mL/min. Cada punto representa oxígeno unido a la hemoglobina y la velocidad del flujo representa el gasto cardiaco. [[K1 s. 74]]</p>
     <p class="viz-foot">PaO₂ constante en 13 kPa (término disuelto 0,30 mL/100 mL). Los ≈9,3 L/min del paso de compensación y el indicador de TEO (con V̇O₂ de 250 mL/min) son cálculos del Atlas; los puntos en movimiento son esquemáticos. [[K1 s. 74–75]]</p>
   </div>
   <div class="blk-body">
     <p>El paso 1 de la figura muestra al paciente del ejemplo del libro, en reposo y respirando aire ambiente. Si la [Hb] baja a 8 g/dL, el CaO₂ = (1,34 × 8 × 98/100) + 0,023 × 13 ≈ <b>10,8 mL/100 mL</b> y el ḊO₂ = 5 × 10,8 × 10 ≈ <b>540 mL/min</b>: el aporte cae a casi la mitad de lo normal (paso 2). [[K1 s. 75]]</p>
-    <p>El cálculo tiene un defecto: el gasto cardíaco del paciente anémico no se queda en el valor normal de 5 L/min. La anemia aumenta el gasto cardíaco de forma compensatoria para mantener el ḊO₂; parte del aumento se debe a la baja viscosidad de la sangre anémica (paso 3). [[K1 s. 75]]</p>
+    <p>El cálculo tiene un defecto: el gasto cardiaco del paciente anémico no se queda en el valor normal de 5 L/min. La anemia aumenta el gasto cardiaco de forma compensatoria para mantener el ḊO₂; parte del aumento se debe a la baja viscosidad de la sangre anémica (paso 3). [[K1 s. 75]]</p>
   </div>
 </section>
 
@@ -122,7 +122,7 @@ SAYFALAR['dersler/fizyoloji/17'] = {
     <div class="viz-head"><h3>V̇O₂ perioperatorio y ḊO₂ necesario</h3></div>
     <div data-viz="f17_periop"></div>
     <p class="viz-cap" aria-live="polite"><b>Antes de la operación.</b> V̇O₂ en reposo 250 mL/min, ḊO₂ 1000 mL/min, TEO 0,25. [[K1 s. 74–75]]</p>
-    <p class="viz-foot">El libro no da la magnitud de los aumentos y descensos durante la operación; ese tramo solo indica la dirección. El aumento del 50% procede del libro [[K1 s. 76]]; el ḊO₂ y el gasto cardíaco necesarios, si la TEO se mantiene en 0,25, son un cálculo del Atlas.</p>
+    <p class="viz-foot">El libro no da la magnitud de los aumentos y descensos durante la operación; ese tramo solo indica la dirección. El aumento del 50% procede del libro [[K1 s. 76]]; el ḊO₂ y el gasto cardiaco necesarios, si la TEO se mantiene en 0,25, son un cálculo del Atlas.</p>
   </div>
   <div class="cols" style="margin-top:14px">
     <div class="card clin"><span class="tag clin">Factores que aumentan el V̇O₂</span><ul style="margin-top:8px"><li>Cirugía</li><li>Dolor y ansiedad</li><li>Inflamación, sepsis y fiebre</li><li>Escalofríos posoperatorios [[K1 s. 75]]</li></ul></div>
@@ -156,7 +156,7 @@ SAYFALAR['dersler/fizyoloji/17'] = {
   </ol>
   <div class="cols" style="margin-top:16px">
     <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. Aquí el esquema más útil es el gráfico V̇O₂–ḊO₂: eje x, ḊO₂; eje y, V̇O₂ (mL/min); una meseta horizontal en 250 mL/min y, a su izquierda, una recta que desciende hasta el origen. Nombre el punto de cambio de pendiente «ḊO₂ crítico = umbral anaerobio» y las dos zonas «dependiente del aporte» e «independiente del aporte». Marque el punto de trabajo normal en un ḊO₂ de 1000 mL/min; la pendiente de la recta trazada desde el origen hasta este punto es la TEO. Encima, añada la curva de la enfermedad crítica, que depende del aporte con un ḊO₂ mucho más alto.</div>
-    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Cómo mide el V̇O₂ en la clínica y por qué se necesita sangre venosa mixta? ¿Por qué aumenta el gasto cardíaco en el paciente anémico? ¿Por qué el corazón es tan sensible a la isquemia? Si baja la SvO₂, ¿qué indica sobre el aporte y el consumo? ¿De qué formas reduce la anestesia general el V̇O₂? ¿Cómo evalúa la reserva cardiopulmonar antes de la operación? Todas las respuestas están en los apartados anteriores. [[K1 s. 74–76]]</div>
+    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Cómo mide el V̇O₂ en la clínica y por qué se necesita sangre venosa mixta? ¿Por qué aumenta el gasto cardiaco en el paciente anémico? ¿Por qué el corazón es tan sensible a la isquemia? Si baja la SvO₂, ¿qué indica sobre el aporte y el consumo? ¿De qué formas reduce la anestesia general el V̇O₂? ¿Cómo evalúa la reserva cardiopulmonar antes de la operación? Todas las respuestas están en los apartados anteriores. [[K1 s. 74–76]]</div>
   </div>
 </section>
 

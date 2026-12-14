@@ -7,7 +7,7 @@ VERI.sorular['fiz85-1'] = {
   onermeler: [
     { t: 'En el envejecimiento, la pérdida de fibras elásticas alveolares aumenta la distensibilidad (compliancia) pulmonar, pero la rigidez de la pared torácica reduce la distensibilidad respiratoria total.', d: true, n: 'Verdadero. La calcificación del cartílago costal reduce la distensibilidad de la pared torácica y la cifosis altera la mecánica respiratoria; aumentan el VR, la CRF y, sobre todo, la capacidad de cierre (CC). [[K1 s. 422–423]]' },
     { t: 'En decúbito supino, la capacidad de cierre (CC) supera la CRF hacia los 45 años.', d: true, n: 'Verdadero. El cierre de las vías aéreas pequeñas en la espiración es la causa principal del desajuste V̇/Q̇ y de la hipoxemia en el anciano. [[K1 s. 422–423]]' },
-    { t: 'En los ancianos la frecuencia cardíaca en reposo disminuye de forma notable, mientras que la frecuencia cardíaca máxima en el ejercicio se mantiene.', d: false, n: 'Falso. Es justo al revés: como la respuesta β-adrenérgica disminuye, la frecuencia cardíaca máxima en el ejercicio baja, mientras que la frecuencia cardíaca en reposo no cambia. [[K1 s. 424]]' },
+    { t: 'En los ancianos la frecuencia cardiaca en reposo disminuye de forma notable, mientras que la frecuencia cardiaca máxima en el ejercicio se mantiene.', d: false, n: 'Falso. Es justo al revés: como la respuesta β-adrenérgica disminuye, la frecuencia cardiaca máxima en el ejercicio baja, mientras que la frecuencia cardiaca en reposo no cambia. [[K1 s. 424]]' },
     { t: 'En las arterias endurecidas por la edad, la onda de presión reflejada vuelve al corazón en la sístole tardía y aumenta aún más la poscarga del ventrículo izquierdo.', d: true, n: 'Verdadero. La hipertrofia del VI que se desarrolla altera la relajación diastólica y hace que el llenado dependa de la contracción auricular; por eso la FA provoca con facilidad insuficiencia del ventrículo izquierdo. [[K1 s. 424]]' },
     { t: 'En los ancianos, como la distensibilidad venosa aumenta, se obtiene un fuerte efecto amortiguador frente a la hipovolemia leve.', d: false, n: 'Falso. Las venas se endurecen con la edad y su distensibilidad disminuye; como se debilita la capacidad de amortiguar las variaciones de la precarga del ventrículo derecho, aparece con facilidad hipotensión ante una hipovolemia leve. [[K1 s. 424]]' },
   ],
@@ -29,7 +29,7 @@ VERI.sorular['fiz85-3'] = {
     { t: 'En los ancianos, como el tiempo de circulación brazo–cerebro se alarga, los agentes de inducción IV deben administrarse a dosis altas y rápidamente.', d: false, n: 'Falso. El menor volumen de distribución y la menor concentración de proteínas plasmáticas aumentan la concentración de fármaco libre. Por ello debe reducirse la dosis. Dado que se prolonga el tiempo de circulación brazo–cerebro, el fármaco debe administrarse lentamente para evitar la sobredosis y la hipotensión. [[K1 s. 425–426]]' },
     { t: 'La CAM de los anestésicos inhalatorios disminuye hasta un 30% en los ancianos.', d: true, n: 'Verdadero. Por otro lado, la menor difusión alveolar y el mayor desajuste V̇/Q̇ pueden prolongar la inducción inhalatoria. [[K1 s. 426]]' },
     { t: 'La duración de acción del atracurio se prolonga de forma notable en el anciano porque el aclaramiento hepático y renal está disminuido.', d: false, n: 'Falso. El atracurio se degrada por las esterasas plasmáticas y la eliminación de Hofmann, con independencia de la función de los órganos, por lo que su duración de acción no cambia (la de los aminoesteroides, en cambio, puede prolongarse). [[K1 s. 426]]' },
-    { t: 'Por la disminución del gasto cardíaco se alarga el tiempo para alcanzar las condiciones de intubación con los relajantes musculares no despolarizantes, pero la dosis no cambia.', d: true, n: 'Verdadero. La caída de la colinesterasa plasmática prolonga la acción del mivacurio y de la succinilcolina (en el caso de esta última, la prolongación carece de relevancia clínica). [[K1 s. 426]]' },
+    { t: 'Por la disminución del gasto cardiaco se alarga el tiempo para alcanzar las condiciones de intubación con los relajantes musculares no despolarizantes, pero la dosis no cambia.', d: true, n: 'Verdadero. La caída de la colinesterasa plasmática prolonga la acción del mivacurio y de la succinilcolina (en el caso de esta última, la prolongación carece de relevancia clínica). [[K1 s. 426]]' },
   ],
 };
 
@@ -89,7 +89,7 @@ SAYFALAR['dersler/fizyoloji/85'] = {
     <div class="card"><h3>Respuesta β, gasto, conducción y válvulas</h3>
       <ul>
         <li><b>Menor respuesta β-adrenérgica:</b> la FC máxima en el ejercicio disminuye (<b>la FC en reposo no cambia</b>); como la respuesta cronotrópica barorrefleja se debilita, la <b>hipotensión postural</b> es frecuente. [[K1 s. 424]]</li>
-        <li><b>Gasto cardíaco:</b> disminuye alrededor de un <b>1% al año</b> por la menor respuesta β y la peor función de los miocitos. [[K1 s. 424]]</li>
+        <li><b>Gasto cardiaco:</b> disminuye alrededor de un <b>1% al año</b> por la menor respuesta β y la peor función de los miocitos. [[K1 s. 424]]</li>
         <li><b>Conducción y válvulas:</b> son más frecuentes la <b>FA</b> y los latidos ectópicos, que se atribuyen a la fibrosis auricular/del nodo SA y a la pérdida de células marcapasos; la calcificación de la válvula aórtica progresa a esclerosis aórtica y a <b>estenosis aórtica</b>. [[K1 s. 424]]</li>
       </ul>
     </div>
@@ -208,7 +208,7 @@ SAYFALAR['dersler/fizyoloji/85'] = {
   </ol>
   <div class="cols" style="margin-top:16px">
     <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. Trace un gráfico con la edad de 20–80 años en el eje horizontal y el volumen pulmonar (0–6 L) en el vertical: CPT constante, VR y CRF ligeramente al alza, y la CC con un ascenso pronunciado que corta la CRF supina a los 45 años. Anote al lado cómo disminuyen con la edad el GC (−1%/año) y la CAM (−30%). [[K1 s. 423–426]]</div>
-    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué la FA provoca con facilidad insuficiencia cardíaca en el anciano? ¿Por qué la efedrina es menos eficaz que la fenilefrina? ¿Qué ocurre si se administra rápido el fármaco de inducción en el anciano? ¿Cuáles son las tres teorías del envejecimiento? Todas las respuestas están más arriba. [[K1 s. 424–426]]</div>
+    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué la FA provoca con facilidad insuficiencia cardiaca en el anciano? ¿Por qué la efedrina es menos eficaz que la fenilefrina? ¿Qué ocurre si se administra rápido el fármaco de inducción en el anciano? ¿Cuáles son las tres teorías del envejecimiento? Todas las respuestas están más arriba. [[K1 s. 424–426]]</div>
   </div>
 </section>
 

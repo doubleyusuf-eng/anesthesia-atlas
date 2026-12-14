@@ -14,7 +14,7 @@ VERI.sorular['fiz87-2'] = {
   no: 2, kok:'Circulación y transporte de oxígeno', kagit:'Paper A · fisiología', kaynak:'[[K1 s. 432]]',
   onermeler:[
     {t:'La disminución del volumen plasmático eleva el hematocrito.', d:true, n:'Verdadero. Cuando el volumen plasmático disminuye un 20%, aumenta la proporción de eritrocitos en el volumen sanguíneo. [[K1 s. 432]]'},
-    {t:'El volumen sistólico aumenta cuando disminuye la precarga.', d:false, n:'Falso. El volumen sistólico desciende y el aumento de la frecuencia cardíaca mantiene el gasto cardíaco. [[K1 s. 432]]'},
+    {t:'El volumen sistólico aumenta cuando disminuye la precarga.', d:false, n:'Falso. El volumen sistólico desciende y el aumento de la frecuencia cardiaca mantiene el gasto cardiaco. [[K1 s. 432]]'},
     {t:'La activación plaquetaria debida a la hipoxemia contribuye al riesgo de trombosis.', d:true, n:'Verdadero. El aumento de la viscosidad sanguínea también contribuye a este riesgo. [[K1 s. 432]]'},
     {t:'El aumento de la producción de 2,3-DPG por los eritrocitos facilita la liberación de O₂ a los tejidos.', d:true, n:'Verdadero. El desplazamiento de la curva hacia la derecha compensa el desplazamiento hacia la izquierda causado por la alcalosis. [[K1 s. 432]]'},
     {t:'La hipoxia generalizada en altitud reduce la resistencia vascular pulmonar.', d:false, n:'Falso. La constricción arteriolar generalizada aumenta la resistencia vascular pulmonar un 50–300%. [[K1 s. 432]]'}
@@ -42,7 +42,7 @@ const D87_OKUMA = {
     fren: 'Los quimiorreceptores centrales detectan la hipocapnia y los cuerpos carotídeos, el aumento del pH arterial. [[K1 s. 432]] Ambas señales frenan el aumento de la ventilación. [[K1 s. 432]]',
   },
   dolasim: {
-    sistem: 'La pérdida de plasma reduce la precarga, pero la respuesta simpática desencadenada por los quimiorreceptores periféricos aumenta la frecuencia cardíaca. [[K1 s. 432]] El corazón envía menos sangre en cada latido, pero, al latir con más frecuencia, mantiene la cantidad total de sangre que envía por minuto. [[K1 s. 432]]',
+    sistem: 'La pérdida de plasma reduce la precarga, pero la respuesta simpática desencadenada por los quimiorreceptores periféricos aumenta la frecuencia cardiaca. [[K1 s. 432]] El corazón envía menos sangre en cada latido, pero, al latir con más frecuencia, mantiene la cantidad total de sangre que envía por minuto. [[K1 s. 432]]',
     akciger: 'Si aumenta la presión hidrostática capilar pulmonar, el líquido puede salir del vaso y desarrollarse un edema pulmonar de gran altitud. [[K1 s. 432]] Siga las flechas hacia atrás. Lo que facilita la salida del líquido del vaso es el aumento de la presión hidrostática capilar, mientras que el primer estímulo que contrae la arteriola es la baja presión alveolar de O₂. [[K1 s. 432]]',
   },
   egri: {
@@ -92,10 +92,10 @@ SAYFALAR['dersler/fizyoloji/87'] = {
 </section>
 <section class="wrap blk ders-sec" id="d87-dolasim">
 <h2>Dos consecuencias distintas en la circulación</h2>
-<p class="intro">Mientras el aumento de la frecuencia cardíaca mantiene el gasto sistémico, la constricción arteriolar generalizada en el pulmón eleva la presión pulmonar. [[K1 s. 432]]</p>
-<div class="viz"><div class="viz-head"><h3>Del volumen sistólico al gasto cardíaco, de la arteriola al edema</h3></div><div data-viz="f87_dolasim"></div><div class="viz-cap" aria-live="polite">${D87_aciklamalar('dolasim')}</div><p class="viz-foot">Vías circulatorias esquemáticas y cualitativas. [[K1 s. 432]]</p></div>
+<p class="intro">Mientras el aumento de la frecuencia cardiaca mantiene el gasto sistémico, la constricción arteriolar generalizada en el pulmón eleva la presión pulmonar. [[K1 s. 432]]</p>
+<div class="viz"><div class="viz-head"><h3>Del volumen sistólico al gasto cardiaco, de la arteriola al edema</h3></div><div data-viz="f87_dolasim"></div><div class="viz-cap" aria-live="polite">${D87_aciklamalar('dolasim')}</div><p class="viz-foot">Vías circulatorias esquemáticas y cualitativas. [[K1 s. 432]]</p></div>
 <div class="cols"><div class="card"><h3>¿Por qué disminuye un 20% el volumen plasmático? [[K1 s. 432]]</h3><ul><li>K1 explica la diuresis por presión mediante el aumento de la perfusión renal asociado a una mayor actividad simpática. [[K1 s. 432]]</li><li>La hiperventilación y la baja humedad aumentan la pérdida de líquido. [[K1 s. 432]]</li><li>La anorexia reduce la ingesta oral de líquido. [[K1 s. 432]]</li></ul></div>
-<div class="card"><h3>Distribución de la hipoxia</h3><p>En la hipoxia regional, como en la neumonía lobar, la vasoconstricción pulmonar hipóxica (VPH) mejora la concordancia entre ventilación y perfusión. [[K1 s. 432]] En altitud, como la baja presión alveolar de O₂ se extiende a todo el pulmón, la misma respuesta puede resultar perjudicial. [[K1 s. 432]] </p><p>En la vía pulmonar de la figura, distinga las dos consecuencias del mismo aumento de presión. El aumento de presión en el capilar puede causar acumulación de líquido en el pulmón, mientras que la consecuencia cardíaca de la hipertensión pulmonar súbita puede ser insuficiencia cardíaca derecha en personas predispuestas. [[K1 s. 432]]</p></div></div>
+<div class="card"><h3>Distribución de la hipoxia</h3><p>En la hipoxia regional, como en la neumonía lobar, la vasoconstricción pulmonar hipóxica (VPH) mejora la concordancia entre ventilación y perfusión. [[K1 s. 432]] En altitud, como la baja presión alveolar de O₂ se extiende a todo el pulmón, la misma respuesta puede resultar perjudicial. [[K1 s. 432]] </p><p>En la vía pulmonar de la figura, distinga las dos consecuencias del mismo aumento de presión. El aumento de presión en el capilar puede causar acumulación de líquido en el pulmón, mientras que la consecuencia cardiaca de la hipertensión pulmonar súbita puede ser insuficiencia cardiaca derecha en personas predispuestas. [[K1 s. 432]]</p></div></div>
 </section>
 <section class="wrap blk ders-sec" id="d87-kan">
 <h2>¿Dónde retiene la hemoglobina el oxígeno y dónde lo libera?</h2>
@@ -140,7 +140,7 @@ SAYFALAR['dersler/fizyoloji/87'] = {
 <section class="wrap blk ders-sec" id="d87-ozet"><h2>Resumen</h2><ul class="ozet">
 <li>Como la presión del vapor de agua se mantiene constante, a gran altitud representa una proporción mayor de la presión total. [[K1 s. 431]]</li>
 <li>El aumento de la ventilación sostiene la PaO₂, y la hipocapnia y la alcalosis limitan ese aumento. [[K1 s. 431–432]]</li>
-<li>Aunque el gasto cardíaco puede mantenerse, el aumento de la presión capilar pulmonar puede favorecer la aparición de edema. [[K1 s. 432]]</li>
+<li>Aunque el gasto cardiaco puede mantenerse, el aumento de la presión capilar pulmonar puede favorecer la aparición de edema. [[K1 s. 432]]</li>
 <li>El 2,3-DPG modifica la posición de la curva y la eritropoyetina, la producción de eritrocitos. [[K1 s. 432]]</li>
 <li>En las enfermedades agudas de altitud, el O₂ suplementario y el tratamiento hiperbárico ganan tiempo, y el descenso es el tratamiento definitivo. [[K1 s. 433]]</li>
 <li>En el vaporizador de plenum, la presión parcial alveolar determina el efecto clínico. [[K1 s. 433]]</li></ul>

@@ -3,54 +3,54 @@
    Her olgusal bilgi K1 sayfa işaretiyle İngilizce özgün sayfaya bağlıdır. */
 VERI.sorular = VERI.sorular || {};
 VERI.sorular['fiz29-1'] = {
-  no: 1, kok: 'Sobre los determinantes y la regulación del gasto cardíaco:', kagit: 'Paper A · fisiología, capítulo 29', kaynak: '[[K1 s. 121–123]]',
+  no: 1, kok: 'Sobre los determinantes y la regulación del gasto cardiaco:', kagit: 'Paper A · fisiología, capítulo 29', kaynak: '[[K1 s. 121–123]]',
   onermeler: [
     { t: 'La frecuencia basal del corazón denervado es de unos 60–70/min.', d: false, n: 'Falso. La frecuencia basal del corazón denervado es de 100–120/min. Los 60–70/min en reposo son el resultado de la actividad vagal tónica (acetilcolina, receptores muscarínicos M2), que enlentece el nodo sinusal. [[K1 s. 122]]' },
     { t: 'En reposo, la rama autónoma con actividad tónica sobre el corazón es el sistema parasimpático.', d: true, n: 'Verdadero. Es una excepción dentro del sistema autónomo: en otros tejidos, el sistema con actividad tónica es el simpático. Al empezar el ejercicio, lo primero que se retira es el tono vagal. [[K1 s. 122]]' },
-    { t: 'En condiciones normales, el factor que más modifica el gasto cardíaco es el volumen sistólico.', d: false, n: 'Falso. La frecuencia cardíaca puede triplicarse (de 60 a 180/min), mientras que el volumen sistólico aumenta solo un 50% aproximadamente (de 70 a 105 mL); por eso el factor principal es la frecuencia cardíaca. [[K1 s. 122]]' },
+    { t: 'En condiciones normales, el factor que más modifica el gasto cardiaco es el volumen sistólico.', d: false, n: 'Falso. La frecuencia cardiaca puede triplicarse (de 60 a 180/min), mientras que el volumen sistólico aumenta solo un 50% aproximadamente (de 70 a 105 mL); por eso el factor principal es la frecuencia cardiaca. [[K1 s. 122]]' },
     { t: 'Cuando la poscarga aumenta de forma brusca, el volumen sistólico cae al principio; el mayor volumen telediastólico del ventrículo izquierdo lo normaliza poco a poco mediante el mecanismo de Starling.', d: true, n: 'Verdadero. Como se expulsa menos sangre, la que queda en el ventrículo al final de la sístole aumenta el VTDVI tras el llenado. Además, el efecto Anrep incrementa la inotropía y reduce la caída. [[K1 s. 122–123]]' },
-    { t: 'En el embarazo, el gasto cardíaco en reposo aumenta hasta un 50% a término.', d: true, n: 'Verdadero. Tras una comida el gasto aumenta alrededor de un 25%, y con el ejercicio hasta cinco veces; en los niños es mayor que en el adulto si se tiene en cuenta su superficie corporal proporcionalmente grande. [[K1 s. 122]]' },
+    { t: 'En el embarazo, el gasto cardiaco en reposo aumenta hasta un 50% a término.', d: true, n: 'Verdadero. Tras una comida el gasto aumenta alrededor de un 25%, y con el ejercicio hasta cinco veces; en los niños es mayor que en el adulto si se tiene en cuenta su superficie corporal proporcionalmente grande. [[K1 s. 122]]' },
   ],
 };
 VERI.sorular['fiz29-2'] = {
-  no: 2, kok: 'Sobre el efecto Bowditch, el índice cardíaco y la presión arterial media:', kagit: 'Paper A · fisiología, capítulo 29', kaynak: '[[K1 s. 123–124]]',
+  no: 2, kok: 'Sobre el efecto Bowditch, el índice cardiaco y la presión arterial media:', kagit: 'Paper A · fisiología, capítulo 29', kaynak: '[[K1 s. 123–124]]',
   onermeler: [
     { t: 'En el efecto Bowditch, la taquicardia aumenta la contractilidad miocárdica por acumulación de Ca²⁺ intracelular.', d: true, n: 'Verdadero. A frecuencias altas aumenta la entrada sistólica de Ca²⁺ por los canales de tipo L; la Na⁺/K⁺-ATPasa no alcanza a compensar la entrada sistólica de Na⁺; el aumento del Na⁺ y del Ca²⁺ citosólicos impide que el intercambiador Na⁺/Ca²⁺ mantenga bajo el Ca²⁺. [[K1 s. 123]]' },
-    { t: 'Al aumentar la frecuencia cardíaca, el intervalo sistólico se acorta más que el diastólico.', d: false, n: 'Falso. Es al revés: al acortarse la duración del ciclo, el intervalo diastólico se acorta más que el sistólico. Por encima de 150/min, el tiempo de llenado diastólico baja a unos 0,15 s. [[K1 s. 122–123]]' },
-    { t: 'El índice cardíaco normal en reposo es de 5–6 L min⁻¹ m⁻².', d: false, n: 'Falso. Los 5–6 L/min son el gasto cardíaco en reposo de un adulto de 70 kg. El índice cardíaco (GC/SC) normal es de 3,0–3,5 L min⁻¹ m⁻². [[K1 s. 123]]' },
-    { t: 'En la policitemia vera, el aumento de la viscosidad sanguínea reduce la presión arterial media con el mismo gasto cardíaco.', d: false, n: 'Falso. El aumento de la viscosidad eleva la RVS y, por tanto, la PAM con el mismo gasto; por eso los pacientes con policitemia vera y paraproteinemia son con frecuencia hipertensos. [[K1 s. 123]]' },
-    { t: 'En la estenosis aórtica grave, la caída de la RVS que produce un bloqueo neuroaxial central no se compensa con un aumento del gasto y la PAM cae de forma pronunciada.', d: true, n: 'Verdadero. Con un área valvular inferior a 1,0 cm², el gasto cardíaco es prácticamente fijo. La misma causa provoca síncope de esfuerzo cuando la RVS baja durante el ejercicio. [[K1 s. 124]]' },
+    { t: 'Al aumentar la frecuencia cardiaca, el intervalo sistólico se acorta más que el diastólico.', d: false, n: 'Falso. Es al revés: al acortarse la duración del ciclo, el intervalo diastólico se acorta más que el sistólico. Por encima de 150/min, el tiempo de llenado diastólico baja a unos 0,15 s. [[K1 s. 122–123]]' },
+    { t: 'El índice cardiaco normal en reposo es de 5–6 L min⁻¹ m⁻².', d: false, n: 'Falso. Los 5–6 L/min son el gasto cardiaco en reposo de un adulto de 70 kg. El índice cardiaco (GC/SC) normal es de 3,0–3,5 L min⁻¹ m⁻². [[K1 s. 123]]' },
+    { t: 'En la policitemia vera, el aumento de la viscosidad sanguínea reduce la presión arterial media con el mismo gasto cardiaco.', d: false, n: 'Falso. El aumento de la viscosidad eleva la RVS y, por tanto, la PAM con el mismo gasto; por eso los pacientes con policitemia vera y paraproteinemia son con frecuencia hipertensos. [[K1 s. 123]]' },
+    { t: 'En la estenosis aórtica grave, la caída de la RVS que produce un bloqueo neuroaxial central no se compensa con un aumento del gasto y la PAM cae de forma pronunciada.', d: true, n: 'Verdadero. Con un área valvular inferior a 1,0 cm², el gasto cardiaco es prácticamente fijo. La misma causa provoca síncope de esfuerzo cuando la RVS baja durante el ejercicio. [[K1 s. 124]]' },
   ],
 };
 VERI.sorular['fiz29-3'] = {
-  no: 3, kok: 'Sobre los métodos de medición del gasto cardíaco:', kagit: 'Paper A · fisiología, capítulo 29', kaynak: '[[K1 s. 125–129]]',
+  no: 3, kok: 'Sobre los métodos de medición del gasto cardiaco:', kagit: 'Paper A · fisiología, capítulo 29', kaynak: '[[K1 s. 125–129]]',
   onermeler: [
     { t: 'En la curva de termodilución, como en la dilución con colorante, aparece un segundo pico de recirculación.', d: false, n: 'Falso. Una de las ventajas de la termodilución es la ausencia del pico de recirculación, la principal fuente de error de la dilución con colorante. Tampoco requiere muestras de sangre. [[K1 s. 126]]' },
-    { t: 'Según la ecuación de Stewart–Hamilton, con la misma cantidad de indicador, cuanto menor es el área bajo la curva concentración–tiempo, mayor es el gasto cardíaco calculado.', d: true, n: 'Verdadero. GC = cantidad de indicador / área bajo la curva. Un gasto alto diluye el indicador en más sangre y en menos tiempo. [[K1 s. 125]]' },
+    { t: 'Según la ecuación de Stewart–Hamilton, con la misma cantidad de indicador, cuanto menor es el área bajo la curva concentración–tiempo, mayor es el gasto cardiaco calculado.', d: true, n: 'Verdadero. GC = cantidad de indicador / área bajo la curva. Un gasto alto diluye el indicador en más sangre y en menos tiempo. [[K1 s. 125]]' },
     { t: 'El PiCCO se calibra con termodilución transpulmonar; como el inyectado frío pierde calor al atravesar el pulmón, conlleva un margen de error frente a la termodilución con CAP.', d: true, n: 'Verdadero. El suero frío se administra por un catéter central y el cambio de temperatura se mide con un catéter arterial con termistor en la arteria femoral, braquial o axilar. La calibración del LiDCO con litio evita este error por pérdida de calor. [[K1 s. 127–128]]' },
-    { t: 'Es muy probable que el gasto cardíaco de un paciente con una variación del volumen sistólico del 15% o más aumente al administrar líquidos.', d: true, n: 'Verdadero. La VVS es la diferencia entre el mayor y el menor volumen sistólico de un ciclo respiratorio; si es inferior al 10%, es improbable que haya respuesta a más líquidos. [[K1 s. 127]]' },
-    { t: 'En el Doppler esofágico, un tiempo de flujo corregido (FTc) bajo sugiere hipovolemia o una poscarga aumentada.', d: true, n: 'Verdadero. El FTc refleja la precarga y su valor normal es de 330–360 ms; un FTc alto sugiere vasodilatación. El gasto cardíaco se calcula suponiendo que el 70% del VS pasa por la aorta descendente. [[K1 s. 128–129]]' },
+    { t: 'Es muy probable que el gasto cardiaco de un paciente con una variación del volumen sistólico del 15% o más aumente al administrar líquidos.', d: true, n: 'Verdadero. La VVS es la diferencia entre el mayor y el menor volumen sistólico de un ciclo respiratorio; si es inferior al 10%, es improbable que haya respuesta a más líquidos. [[K1 s. 127]]' },
+    { t: 'En el Doppler esofágico, un tiempo de flujo corregido (FTc) bajo sugiere hipovolemia o una poscarga aumentada.', d: true, n: 'Verdadero. El FTc refleja la precarga y su valor normal es de 330–360 ms; un FTc alto sugiere vasodilatación. El gasto cardiaco se calcula suponiendo que el 70% del VS pasa por la aorta descendente. [[K1 s. 128–129]]' },
   ],
 };
 
 const D29_NAV = [
-  ['d29-belirleyen', 'Determinantes'], ['d29-hiz', 'Frecuencia cardíaca'], ['d29-sv', 'Volumen sistólico'], ['d29-bowditch', 'Efecto Bowditch'],
+  ['d29-belirleyen', 'Determinantes'], ['d29-hiz', 'Frecuencia cardiaca'], ['d29-sv', 'Volumen sistólico'], ['d29-bowditch', 'Efecto Bowditch'],
   ['d29-indeks', 'Índice y PAM'], ['d29-as', 'Estenosis aórtica'], ['d29-siniflama', 'Métodos de medición'], ['d29-fick', 'Principio de Fick'],
   ['d29-dilusyon', 'Dilución'], ['d29-kontur', 'Contorno del pulso'], ['d29-doppler', 'Doppler y ETE'],
   ['d29-p1', 'Part I'], ['d29-p2', 'Part II'], ['d29-ozet', 'Resumen'],
 ];
 
 SAYFALAR['dersler/fizyoloji/29'] = {
-  grup: 'dersler', eyebrow: 'Fisiología · Parte 3 · Fisiología cardiovascular · Capítulo 29', baslik: 'Gasto cardíaco y su medición',
-  lede: 'El gasto cardíaco es el producto de la frecuencia cardíaca por el volumen sistólico; el volumen sistólico lo determinan la precarga, la contractilidad y la poscarga. Medir un flujo es más difícil que medir una presión, y cada método de medición tiene sus propios límites. [[K1 s. 121, 124]]',
+  grup: 'dersler', eyebrow: 'Fisiología · Parte 3 · Fisiología cardiovascular · Capítulo 29', baslik: 'Gasto cardiaco y su medición',
+  lede: 'El gasto cardiaco es el producto de la frecuencia cardiaca por el volumen sistólico; el volumen sistólico lo determinan la precarga, la contractilidad y la poscarga. Medir un flujo es más difícil que medir una presión, y cada método de medición tiene sus propios límites. [[K1 s. 121, 124]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D29_NAV.map(([id, ad], i) => `<button type="button" data-scroll="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
 <section class="wrap blk ders-sec" id="d29-belirleyen">
-  <h2>¿Qué determina el gasto cardíaco?</h2>
-  <p class="intro">El gasto cardíaco (GC) es el volumen de sangre que expulsa el ventrículo izquierdo o el derecho en un minuto; depende directamente de dos factores: la frecuencia cardíaca (FC) y el volumen sistólico (VS). [[K1 s. 121]]</p>
+  <h2>¿Qué determina el gasto cardiaco?</h2>
+  <p class="intro">El gasto cardiaco (GC) es el volumen de sangre que expulsa el ventrículo izquierdo o el derecho en un minuto; depende directamente de dos factores: la frecuencia cardiaca (FC) y el volumen sistólico (VS). [[K1 s. 121]]</p>
   <div class="viz" style="margin-top:14px">
-    <div class="viz-head"><h3>Los factores que componen el gasto cardíaco</h3></div>
+    <div class="viz-head"><h3>Los factores que componen el gasto cardiaco</h3></div>
     <div data-viz="f29_belirleyen"></div>
     <p class="viz-cap" aria-live="polite"><b>Reposo.</b> VS 70 mL × FC 75/min = GC 5,25 L/min. Modifique los deslizadores o pulse uno de los tres determinantes del volumen sistólico: se muestran su definición y la medida que se usa en la clínica en su lugar. [[K1 s. 121]]</p>
     <p class="viz-foot">En el ejercicio máximo el GC puede multiplicarse por cinco; en deportistas de élite el GC máximo puede alcanzar los 40 L/min [[K1 s. 121]]. Los rangos de los deslizadores son ilustrativos.</p>
@@ -64,8 +64,8 @@ SAYFALAR['dersler/fizyoloji/29'] = {
 </section>
 
 <section class="wrap blk ders-sec" id="d29-hiz">
-  <h2>Cómo ajusta el organismo el gasto: la frecuencia cardíaca</h2>
-  <p class="intro">El gasto cardíaco cambia según las necesidades y, normalmente, lo que más lo modifica es la frecuencia cardíaca: la FC puede triplicarse (de 60 a 180/min), mientras que el VS solo aumenta alrededor de un 50% (de 70 a 105 mL). [[K1 s. 122]]</p>
+  <h2>Cómo ajusta el organismo el gasto: la frecuencia cardiaca</h2>
+  <p class="intro">El gasto cardiaco cambia según las necesidades y, normalmente, lo que más lo modifica es la frecuencia cardiaca: la FC puede triplicarse (de 60 a 180/min), mientras que el VS solo aumenta alrededor de un 50% (de 70 a 105 mL). [[K1 s. 122]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Al aumentar la frecuencia, la diástole se acorta: el gasto primero sube y luego baja</h3></div>
     <div data-viz="f29_hiz"></div>
@@ -96,7 +96,7 @@ SAYFALAR['dersler/fizyoloji/29'] = {
     <table class="tbl">
       <thead><tr><th>Factores que modifican la contractilidad</th><th>Cómo</th></tr></thead>
       <tbody>
-        <tr><td><b>Sistema simpático</b></td><td>La noradrenalina de las neuronas simpáticas cardíacas (y, en menor medida, la noradrenalina y la adrenalina circulantes) la aumenta a través de los receptores β1-adrenérgicos. [[K1 s. 122]]</td></tr>
+        <tr><td><b>Sistema simpático</b></td><td>La noradrenalina de las neuronas simpáticas cardiacas (y, en menor medida, la noradrenalina y la adrenalina circulantes) la aumenta a través de los receptores β1-adrenérgicos. [[K1 s. 122]]</td></tr>
         <tr><td><b>Taquicardia</b></td><td>A frecuencias altas aumenta la contractilidad intrínseca: efecto Bowditch (véase más abajo). [[K1 s. 122]]</td></tr>
         <tr><td><b>Fármacos</b></td><td>Inotrópicos positivos: dobutamina, isoprenalina, glucagón, enoximona, digoxina. Inotrópicos negativos: β-bloqueantes, bloqueantes de los canales de Ca²⁺, agentes anestésicos. [[K1 s. 122]]</td></tr>
         <tr><td><b>Enfermedades</b></td><td>La reducen: sepsis, miocarditis, cardiopatía isquémica, alteraciones electrolíticas y del equilibrio ácido–base. [[K1 s. 122]]</td></tr>
@@ -107,7 +107,7 @@ SAYFALAR['dersler/fizyoloji/29'] = {
 </section>
 
 <section class="wrap blk ders-sec" id="d29-bowditch">
-  <h2>Efecto Bowditch: ¿por qué aumenta la contractilidad al subir la frecuencia cardíaca?</h2>
+  <h2>Efecto Bowditch: ¿por qué aumenta la contractilidad al subir la frecuencia cardiaca?</h2>
   <p class="intro">El efecto Bowditch (efecto Treppe o de escalera) es un fenómeno de autorregulación intrínseca por el que la taquicardia aumenta la contractilidad miocárdica; se cree que su mecanismo es la acumulación de Ca²⁺ intracelular. [[K1 s. 123]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Acumulación de Na⁺ y Ca²⁺ en el corazón acelerado, paso a paso</h3></div>
@@ -120,7 +120,7 @@ SAYFALAR['dersler/fizyoloji/29'] = {
 </section>
 
 <section class="wrap blk ders-sec" id="d29-indeks">
-  <h2>Índice cardíaco y presión arterial media</h2>
+  <h2>Índice cardiaco y presión arterial media</h2>
   <p class="intro">Para comparar el gasto con independencia del tamaño corporal lo dividimos por la SC; su relación con la presión la establece la relación flujo × resistencia. [[K1 s. 123]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Índices y PAM ≈ GC × RVS</h3></div>
@@ -129,15 +129,15 @@ SAYFALAR['dersler/fizyoloji/29'] = {
     <p class="viz-foot">Modelo: PAM ≈ GC × RVS [[K1 s. 123]]; la RVS cambia en términos relativos con la viscosidad / r⁴ (Hagen–Poiseuille [[K1 s. 89]]). Una SC de 1,6 m² y una PAM inicial de 90 mmHg son valores de ejemplo; los rangos normales proceden del libro.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>En un adulto de 70 kg se acepta un GC en reposo de 5–6 L/min, pero varía con el tamaño corporal. El <b>índice cardíaco</b> (IC = GC / SC) lo estandariza; su valor normal en reposo es de 3,0–3,5 L min⁻¹ m⁻². El <b>índice de volumen sistólico</b> (IVS = VS / SC) sigue la misma lógica; su valor normal es de 33–47 mL m⁻² latido⁻¹. [[K1 s. 123]]</p>
-    <p>La PAM es la presión arterial media durante un único ciclo cardíaco. La ley de Darcy relaciona la presión con el flujo (presión = flujo × resistencia): PAM ≈ GC × RVS. Esto es válido si la presión de la aurícula derecha se considera muy pequeña frente a la PAM, y es una simplificación: como las circulaciones arterial y venosa generan la presión mediante mecanismos distintos, en realidad deberían tratarse por separado. [[K1 s. 123]]</p>
+    <p>En un adulto de 70 kg se acepta un GC en reposo de 5–6 L/min, pero varía con el tamaño corporal. El <b>índice cardiaco</b> (IC = GC / SC) lo estandariza; su valor normal en reposo es de 3,0–3,5 L min⁻¹ m⁻². El <b>índice de volumen sistólico</b> (IVS = VS / SC) sigue la misma lógica; su valor normal es de 33–47 mL m⁻² latido⁻¹. [[K1 s. 123]]</p>
+    <p>La PAM es la presión arterial media durante un único ciclo cardiaco. La ley de Darcy relaciona la presión con el flujo (presión = flujo × resistencia): PAM ≈ GC × RVS. Esto es válido si la presión de la aurícula derecha se considera muy pequeña frente a la PAM, y es una simplificación: como las circulaciones arterial y venosa generan la presión mediante mecanismos distintos, en realidad deberían tratarse por separado. [[K1 s. 123]]</p>
     <p>La RVS depende principalmente del radio de las arteriolas y, en mucha menor medida, de la viscosidad de la sangre. Con el mismo GC, la PAM la elevan la vasoconstricción (p. ej., la liberación de catecolaminas) y el aumento de la viscosidad (paraproteinemia, policitemia vera; estos pacientes suelen ser hipertensos); la reducen la vasodilatación (shock séptico, anestesia general) y la disminución de la viscosidad. [[K1 s. 123]]</p>
   </div>
 </section>
 
 <section class="wrap blk ders-sec" id="d29-as">
   <h2>Importancia clínica: la estenosis aórtica</h2>
-  <p class="intro">En la estenosis aórtica grave el gasto cardíaco queda prácticamente fijo: si la RVS baja, no llega el aumento del gasto que mantendría la PAM. [[K1 s. 124]]</p>
+  <p class="intro">En la estenosis aórtica grave el gasto cardiaco queda prácticamente fijo: si la RVS baja, no llega el aumento del gasto que mantendría la PAM. [[K1 s. 124]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>El ventrículo izquierdo ante el estrechamiento valvular: compensación y coste</h3></div>
     <div data-viz="f29_as"></div>
@@ -152,7 +152,7 @@ SAYFALAR['dersler/fizyoloji/29'] = {
 </section>
 
 <section class="wrap blk ders-sec" id="d29-siniflama">
-  <h2>Métodos de medición del gasto cardíaco: clasificación</h2>
+  <h2>Métodos de medición del gasto cardiaco: clasificación</h2>
   <p class="intro">Como el GC refleja el flujo de toda la circulación, es uno de los parámetros cardiovasculares más importantes, pero medir un flujo es mucho más difícil que medir una presión. [[K1 s. 124]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Mapa de métodos: ¿cuán invasivo es y desde dónde mide?</h3></div>
@@ -170,7 +170,7 @@ SAYFALAR['dersler/fizyoloji/29'] = {
   <h2>El principio de Fick y el método de Fick directo</h2>
   <p class="intro">Según el principio de Fick, la velocidad a la que un órgano capta o elimina una sustancia es igual a la diferencia entre las cantidades de sustancia que entran y salen del órgano; el flujo sanguíneo del órgano es esa velocidad dividida por la diferencia arteriovenosa de concentración. [[K1 s. 124]]</p>
   <div class="viz" style="margin-top:14px">
-    <div class="viz-head"><h3>Gasto cardíaco a partir de la captación de O₂ del pulmón</h3></div>
+    <div class="viz-head"><h3>Gasto cardiaco a partir de la captación de O₂ del pulmón</h3></div>
     <div data-viz="f29_fick"></div>
     <p class="viz-cap" aria-live="polite"><b>Reposo.</b> V̇O₂ 250 mL/min ÷ (0,20 − 0,15) mL de O₂/mL de sangre = GC 5000 mL/min. Modifique el V̇O₂ o el contenido venoso: con la misma captación de O₂, cuanto menor es la diferencia AV, mayor es el gasto. [[K1 s. 125]]</p>
     <p class="viz-foot">El cálculo se hace con la ecuación y el ejemplo del libro [[K1 s. 125]]; los rangos de los deslizadores son ilustrativos.</p>
@@ -201,7 +201,7 @@ SAYFALAR['dersler/fizyoloji/29'] = {
     <p>La termodilución se convirtió en el patrón oro con el que se comparan los demás métodos; las razones de su difusión: no requiere muestras de sangre; no hay pico de recirculación; se puede usar con precisión con un balón de contrapulsación intraaórtico y en las arritmias; los errores, como la variabilidad en la velocidad de inyección, se reducen promediando 3–4 mediciones. [[K1 s. 126]]</p>
     <p>El CAP tiene complicaciones graves: arritmias, infección, daño de las válvulas tricúspide y pulmonar, rotura de la arteria pulmonar. El estudio PAC-Man de 2005, que examinó el uso del CAP en cuidados intensivos, no mostró un beneficio ni un perjuicio claros; desde entonces, el uso del CAP ha disminuido de forma notable en todo el mundo. Los intensivistas han pasado a otros métodos (posiblemente menos exactos, aunque esto se debate) o han abandonado por completo la monitorización del gasto. [[K1 s. 127]]</p>
   </div>
-  <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> La insuficiencia tricuspídea grave y los cortocircuitos intracardíacos (shunt) alteran la medición por termodilución porque modifican el recorrido del inyectado frío.</div>
+  <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> La insuficiencia tricuspídea grave y los cortocircuitos intracardiacos (shunt) alteran la medición por termodilución porque modifican el recorrido del inyectado frío.</div>
 </section>
 
 <section class="wrap blk ders-sec" id="d29-kontur">
@@ -249,7 +249,7 @@ SAYFALAR['dersler/fizyoloji/29'] = {
     <div class="card"><span class="tag crit">Doppler esofágico: inconvenientes</span><ul style="margin-top:8px"><li>El paciente despierto lo tolera mal.</li><li>El movimiento de la sonda y la diatermia quirúrgica alteran el trazado.</li><li>Las estimaciones del área de sección de la aorta y de la proporción del VS que pasa por la aorta descendente pueden ser erróneas.</li><li>Está contraindicado en la patología faringoesofágica (p. ej., varices esofágicas). [[K1 s. 129]]</li></ul></div>
   </div>
   <div class="blk-body" style="margin-top:14px">
-    <p>La <b>ecocardiografía transesofágica (ETE)</b> es hoy una práctica estándar en la anestesia para cirugía cardíaca y en los cuidados intensivos cardíacos: el gran transductor multiplano situado en el esófago del paciente anestesiado proporciona imágenes bidimensionales detalladas del corazón y de los grandes vasos. El GC se calcula de dos maneras: el VTD y el VTS del ventrículo izquierdo, que se supone cónico, se estiman con una exactitud razonable a partir de los diámetros longitudinal y transversal en sístole y diástole, VTD − VTS = VS y VS × FC = GC; o bien el flujo en el tracto de salida del ventrículo izquierdo se obtiene con el principio Doppler y el área de sección medida. La ETE muestra también la disfunción valvular y las alteraciones regionales de la motilidad de la pared; pero el tamaño del equipo, su coste y la amplia formación necesaria limitan su uso generalizado. [[K1 s. 129]]</p>
+    <p>La <b>ecocardiografía transesofágica (ETE)</b> es hoy una práctica estándar en la anestesia para cirugía cardiaca y en los cuidados intensivos cardiacos: el gran transductor multiplano situado en el esófago del paciente anestesiado proporciona imágenes bidimensionales detalladas del corazón y de los grandes vasos. El GC se calcula de dos maneras: el VTD y el VTS del ventrículo izquierdo, que se supone cónico, se estiman con una exactitud razonable a partir de los diámetros longitudinal y transversal en sístole y diástole, VTD − VTS = VS y VS × FC = GC; o bien el flujo en el tracto de salida del ventrículo izquierdo se obtiene con el principio Doppler y el área de sección medida. La ETE muestra también la disfunción valvular y las alteraciones regionales de la motilidad de la pared; pero el tamaño del equipo, su coste y la amplia formación necesaria limitan su uso generalizado. [[K1 s. 129]]</p>
   </div>
 </section>
 
@@ -263,11 +263,11 @@ SAYFALAR['dersler/fizyoloji/29'] = {
 
 <section class="wrap blk ders-sec" id="d29-p2">
   <h2>En Part II (SOE 1)</h2>
-  <div class="card soe-soru"><span class="tag basic">Pregunta inicial · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«¿Qué es el gasto cardíaco y de qué depende? ¿Con qué métodos puede medir el gasto cardíaco en el quirófano y en cuidados intensivos? Explique el principio y los límites de la termodilución.»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de un SOE 1. Tiempo de preparación: 10 minutos.</p></div>
+  <div class="card soe-soru"><span class="tag basic">Pregunta inicial · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«¿Qué es el gasto cardiaco y de qué depende? ¿Con qué métodos puede medir el gasto cardiaco en el quirófano y en cuidados intensivos? Explique el principio y los límites de la termodilución.»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de un SOE 1. Tiempo de preparación: 10 minutos.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
     <li><b>Empiece por la definición.</b> El GC es el volumen de sangre que expulsa un ventrículo por minuto: GC = VS × FC = 70 mL × 75/min = 5,25 L/min; en el ejercicio puede multiplicarse por cinco. Según el tamaño corporal: IC 3,0–3,5 L min⁻¹ m⁻², IVS 33–47 mL m⁻² latido⁻¹. [[K1 s. 121, 123]]</li>
-    <li><b>Frecuencia cardíaca.</b> Es el regulador principal (FC ×3, VS +50%). Nodo SA; corazón denervado 100–120/min; el tono vagal (M2) la reduce a 60–70/min; en el ejercicio, retirada vagal y estimulación β1. Hasta 140/min el gasto aumenta; por encima de 150/min la diástole es de ~0,15 s y el gasto cae. [[K1 s. 122]]</li>
+    <li><b>Frecuencia cardiaca.</b> Es el regulador principal (FC ×3, VS +50%). Nodo SA; corazón denervado 100–120/min; el tono vagal (M2) la reduce a 60–70/min; en el ejercicio, retirada vagal y estimulación β1. Hasta 140/min el gasto aumenta; por encima de 150/min la diástole es de ~0,15 s y el gasto cae. [[K1 s. 122]]</li>
     <li><b>Volumen sistólico.</b> Precarga (Starling; sustitutos VTDVI, PTDVI, PVC, PCP; retorno venoso), contractilidad (β1 simpático, Bowditch, fármacos, enfermedad; dP/dt), poscarga (RVS, PAM; ante un aumento brusco, el VS cae de forma transitoria y el efecto Anrep reduce la caída). [[K1 s. 121–123]]</li>
     <li><b>Relación con la presión.</b> PAM ≈ GC × RVS (si la presión de la aurícula derecha es pequeña); la RVS depende del radio de las arteriolas y de la viscosidad. Ejemplo: gasto fijo en la estenosis aórtica grave, síncope de esfuerzo e hipotensión grave en el bloqueo neuroaxial. [[K1 s. 123–124]]</li>
     <li><b>Clasifique.</b> Invasivos (basados en Fick: Fick directo, dilución con colorante o litio, termodilución; contorno del pulso), mínimamente invasivos (Doppler esofágico, ETE), no invasivos (Doppler transtorácico, bioimpedancia, RM). [[K1 s. 124]]</li>
@@ -294,8 +294,8 @@ SAYFALAR['dersler/fizyoloji/29'] = {
   </ul>
   <div data-viz="tamam" data-bolum="29"></div>
   <nav class="ders-gec" aria-label="Entre capítulos">
-    <a href="#/dersler/fizyoloji/28">← Capítulo 28 · Ciclo cardíaco</a>
-    <a href="#/dersler/fizyoloji/30">Siguiente: Capítulo 30 · Ley de Starling y disfunción cardíaca →</a>
+    <a href="#/dersler/fizyoloji/28">← Capítulo 28 · Ciclo cardiaco</a>
+    <a href="#/dersler/fizyoloji/30">Siguiente: Capítulo 30 · Ley de Starling y disfunción cardiaca →</a>
   </nav>
 </section>`,
 };

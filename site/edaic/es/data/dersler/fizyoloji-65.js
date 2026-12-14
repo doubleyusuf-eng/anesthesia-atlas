@@ -5,7 +5,7 @@ VERI.sorular = VERI.sorular || {};
 VERI.sorular['fiz65-1'] = {
   no: 1, kok: 'Sobre la irrigación del hígado:', kagit: 'Paper A · fisiología, capítulo 65', kaynak: '[[K1 s. 295]]',
   onermeler: [
-    { t: 'En reposo, al hígado llega alrededor del 25% del gasto cardíaco, es decir, unos 1500 mL/min de sangre.', d: true, n: 'Verdadero. El hígado es el órgano sólido más grande del cuerpo y recibe este gran volumen. [[K1 s. 295]]' },
+    { t: 'En reposo, al hígado llega alrededor del 25% del gasto cardiaco, es decir, unos 1500 mL/min de sangre.', d: true, n: 'Verdadero. El hígado es el órgano sólido más grande del cuerpo y recibe este gran volumen. [[K1 s. 295]]' },
     { t: 'Las arterias hepáticas aportan alrededor de un tercio del flujo sanguíneo hepático y cerca de la mitad de las necesidades de oxígeno.', d: true, n: 'Verdadero. El flujo de la arteria hepática es de unos 500 mL/min; la otra mitad del oxígeno procede de la vena porta. [[K1 s. 295]]' },
     { t: 'El flujo sanguíneo de la vena porta es de unos 500 mL/min y representa la menor parte del flujo sanguíneo hepático.', d: false, n: 'Falso. El flujo de la vena porta es de unos 1000 mL/min y constituye la mayor parte de la sangre que llega al hígado. [[K1 s. 295]]' },
     { t: 'La saturación de oxígeno de la sangre portal es menor en el estado posprandial que en ayunas.', d: true, n: 'Verdadero. En ayunas es de alrededor del 85% y, tras comer, de alrededor del 70%; la saturación es baja porque la sangre ha atravesado los órganos abdominales. [[K1 s. 295]]' },
@@ -41,7 +41,7 @@ const D65_NAV = [
 
 SAYFALAR['dersler/fizyoloji/65'] = {
   grup: 'dersler', eyebrow: 'Fisiología · Parte 5 · Capítulo 65', baslik: 'Hígado: anatomía y vascularización',
-  lede: 'El hígado recibe un cuarto del gasto cardíaco por dos vasos distintos; esta doble irrigación determina tanto la regulación del flujo como el lugar donde aparece la lesión. Al microscopio, el mismo órgano se describe con dos unidades distintas: el lobulillo y el ácino. [[K1 s. 295–298]]',
+  lede: 'El hígado recibe un cuarto del gasto cardiaco por dos vasos distintos; esta doble irrigación determina tanto la regulación del flujo como el lugar donde aparece la lesión. Al microscopio, el mismo órgano se describe con dos unidades distintas: el lobulillo y el ácino. [[K1 s. 295–298]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D65_NAV.map(([id, ad], i) => `<button type="button" data-scroll="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
@@ -55,7 +55,7 @@ SAYFALAR['dersler/fizyoloji/65'] = {
     <p class="viz-foot">Los valores de flujo y saturación proceden del libro; el grosor de los vasos y la velocidad de las partículas son esquemáticos.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>El hígado es el órgano sólido más grande del cuerpo; el mayor de todos los órganos es la piel. En reposo recibe alrededor del 25% del gasto cardíaco, es decir, unos 1500 mL/min de sangre. Las arterias hepáticas derecha e izquierda aportan un tercio de este flujo (500 mL/min), pero cubren la mitad de las necesidades de oxígeno. [[K1 s. 295]]</p>
+    <p>El hígado es el órgano sólido más grande del cuerpo; el mayor de todos los órganos es la piel. En reposo recibe alrededor del 25% del gasto cardiaco, es decir, unos 1500 mL/min de sangre. Las arterias hepáticas derecha e izquierda aportan un tercio de este flujo (500 mL/min), pero cubren la mitad de las necesidades de oxígeno. [[K1 s. 295]]</p>
     <p>El nombre <b>porta</b> describe una vena que conecta dos sistemas capilares: la sangre de la vena porta fluye desde las redes capilares de los órganos abdominales (intestinos, estómago, bazo, páncreas) hasta la red capilar del hígado. Como ha atravesado estos órganos, su saturación es baja. [[K1 s. 295]]</p>
   </div>
 </section>
@@ -172,7 +172,7 @@ SAYFALAR['dersler/fizyoloji/65'] = {
 
 <section class="wrap blk ders-sec" id="d65-p1">
   <h2>En Part I</h2>
-  <p class="intro">Lo que se pregunta en MTF: la proporción del gasto cardíaco y los flujos de los dos vasos, la diferencia de saturación portal entre el ayuno y el estado posprandial, el umbral de autorregulación, la respuesta amortiguadora de la arteria hepática y la adenosina, los volúmenes de los vasos de capacitancia, el efecto de la ventilación y del dióxido de carbono, Couinaud y Cantlie, la disposición centro-periferia del lobulillo y del ácino, los procesos de las tres zonas, las proporciones de hepatocitos y células de Kupffer, la lesión de la zona 3 y los dos tipos de hepatitis por halotano. Las preguntas siguientes se han escrito para este atlas.</p>
+  <p class="intro">Lo que se pregunta en MTF: la proporción del gasto cardiaco y los flujos de los dos vasos, la diferencia de saturación portal entre el ayuno y el estado posprandial, el umbral de autorregulación, la respuesta amortiguadora de la arteria hepática y la adenosina, los volúmenes de los vasos de capacitancia, el efecto de la ventilación y del dióxido de carbono, Couinaud y Cantlie, la disposición centro-periferia del lobulillo y del ácino, los procesos de las tres zonas, las proporciones de hepatocitos y células de Kupffer, la lesión de la zona 3 y los dos tipos de hepatitis por halotano. Las preguntas siguientes se han escrito para este atlas.</p>
   <div class="viz"><div data-viz="mtf" data-q="fiz65-1"></div></div>
   <div class="viz"><div data-viz="mtf" data-q="fiz65-2"></div></div>
   <div class="viz"><div data-viz="mtf" data-q="fiz65-3"></div></div>
@@ -183,7 +183,7 @@ SAYFALAR['dersler/fizyoloji/65'] = {
   <div class="card soe-soru"><span class="tag basic">Pregunta de apertura · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«Explique la irrigación del hígado. En un paciente sometido a resección hepática, ¿cómo influye su manejo anestésico en el flujo sanguíneo hepático?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de un SOE 1. Tiempo de preparación: 10 minutos.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
-    <li><b>Tamaño.</b> Es el órgano sólido más grande; en reposo recibe el 25% del gasto cardíaco, unos 1500 mL/min. [[K1 s. 295]]</li>
+    <li><b>Tamaño.</b> Es el órgano sólido más grande; en reposo recibe el 25% del gasto cardiaco, unos 1500 mL/min. [[K1 s. 295]]</li>
     <li><b>Dos fuentes.</b> Arterias hepáticas 500 mL/min (un tercio del flujo, la mitad del oxígeno); vena porta 1000 mL/min, con una saturación del 85% en ayunas y del 70% tras comer; la vena porta conecta dos sistemas capilares. [[K1 s. 295]]</li>
     <li><b>Regulación intrínseca.</b> Autorregulación en la arteria hepática, que fracasa por debajo de una presión arterial media de 60 mmHg; la vena porta tiene muy poco músculo liso y su flujo es proporcional al gradiente de presión; la respuesta amortiguadora de la arteria hepática está mediada por la adenosina y es semirrecíproca. [[K1 s. 295]]</li>
     <li><b>Regulación extrínseca.</b> Estimulación simpática: vasoconstricción en la arteria hepática; de los 500 mL de los vasos de capacitancia, 250 mL vuelven a la circulación, y 1000 mL junto con los vasos esplácnicos. [[K1 s. 295]]</li>
@@ -200,7 +200,7 @@ SAYFALAR['dersler/fizyoloji/65'] = {
 <section class="wrap blk ders-sec" id="d65-ozet">
   <h2>Resumen</h2>
   <ul class="ozet">
-    <li>En reposo, 25% del gasto cardíaco (≈1500 mL/min): arterias hepáticas 500 mL/min y la mitad del oxígeno; vena porta 1000 mL/min, con una saturación del 85% en ayunas y del 70% tras comer. [[K1 s. 295]]</li>
+    <li>En reposo, 25% del gasto cardiaco (≈1500 mL/min): arterias hepáticas 500 mL/min y la mitad del oxígeno; vena porta 1000 mL/min, con una saturación del 85% en ayunas y del 70% tras comer. [[K1 s. 295]]</li>
     <li>La autorregulación de la arteria hepática se pierde por debajo de una presión arterial media de 60 mmHg; la vena porta tiene muy poco músculo liso y su flujo es proporcional al gradiente de presión. [[K1 s. 295]]</li>
     <li>La respuesta amortiguadora de la arteria hepática es semirrecíproca: cuando disminuye el flujo portal, la arteria se dilata por la adenosina; lo contrario no ocurre. [[K1 s. 295]]</li>
     <li>La estimulación simpática devuelve a la circulación unos 250 mL de los 500 mL de los vasos de capacitancia; junto con los vasos esplácnicos se movilizan 1000 mL. [[K1 s. 295]]</li>

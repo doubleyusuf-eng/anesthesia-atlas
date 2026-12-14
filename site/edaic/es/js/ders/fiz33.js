@@ -223,7 +223,7 @@
       cap: '<b>Capilares · 5%.</b> El 5% de la sangre circulante está en los capilares. [[K1 s. 145]]',
       ven: '<b>Sistema venoso · 65%.</b> Formado por vénulas y venas; por ser el compartimento de mayor distensibilidad, contiene la mayor parte de la sangre (65%). [[K1 s. 145]]',
       pulm: '<b>Circulación pulmonar · 10%.</b> El 10% de la sangre circulante está en la circulación pulmonar; las venas pulmonares retienen unos 500 mL. [[K1 s. 145–146]]',
-      kalp: '<b>Cavidades cardíacas · 5%.</b> Las cuatro cavidades cardíacas contienen el 5% de la sangre. [[K1 s. 145]]',
+      kalp: '<b>Cavidades cardiacas · 5%.</b> Las cuatro cavidades cardiacas contienen el 5% de la sangre. [[K1 s. 145]]',
     };
     const DIL = [['ven', 'Venas'], ['art', 'Arterias'], ['pulm', 'Pulmonar'], ['kalp', 'Corazón'], ['cap', 'Capilares']];
     const RENK = { art: 'crit', cap: 'ok', ven: 'basic', pulm: 'clin', kalp: 'chip' };
@@ -517,7 +517,7 @@
         `<b>Capilares.</b> Sección total ≈ 4000 cm²: V = ${q}/4000 = ${sayi(Q / 4000)} cm/s = ${sayi(Q / 400)} mm/s. Lo bastante lenta para el intercambio entre capilar y tejido. [[K1 s. 146–147]]`,
         '<b>Vénulas.</b> Los capilares confluyen: la sección de cada vaso aumenta y la sección total empieza a disminuir; la sangre vuelve a acelerarse. [[K1 s. 147]]',
         '<b>Venas.</b> La confluencia continúa, la sección total disminuye y la velocidad aumenta. Las venas de la parte inferior del cuerpo confluyen en la vena cava inferior y las de la parte superior en la vena cava superior. [[K1 s. 147]]',
-        `<b>Venas cavas.</b> Sección total de 7 cm², velocidad de ${Q === 80 ? '12' : sayi(Q / 7)} cm/s. El flujo que entra en la aurícula derecha es igual al gasto cardíaco, salvo una pequeña cantidad que se filtra al intersticio y se transporta por los linfáticos. [[K1 s. 147]]`,
+        `<b>Venas cavas.</b> Sección total de 7 cm², velocidad de ${Q === 80 ? '12' : sayi(Q / 7)} cm/s. El flujo que entra en la aurícula derecha es igual al gasto cardiaco, salvo una pequeña cantidad que se filtra al intersticio y se transporta por los linfáticos. [[K1 s. 147]]`,
       ];
       let s = C[i];
       if (Q !== 80) s += ` <span class="f33-q">Q̇</span> = ${q} mL/s: en este nivel V = ${q}/${sayi(A[i])} = ${v} cm/s. [[K1 s. 146]]`;
@@ -527,8 +527,8 @@
         <div class="btn-row"><button type="button" class="btn ghost" data-adim="-1">← Anterior</button><button type="button" class="btn ghost" data-adim="1">Siguiente →</button></div></div>
       <div class="f33-svgk"></div>
       <div class="f33-alt">
-        <label class="f33-rng"><span><span>Gasto cardíaco (<span class="f33-q">Q̇</span>)</span> <b data-qo>80 mL/s</b></span><input type="range" min="40" max="160" step="10" value="80" aria-label="Flujo" data-q></label>
-        <p class="f33-qnot">Con una frecuencia cardíaca de 60/min, el volumen sistólico = <span class="f33-q">Q̇</span> × 1 s = <b data-sv>80 mL</b></p>
+        <label class="f33-rng"><span><span>Gasto cardiaco (<span class="f33-q">Q̇</span>)</span> <b data-qo>80 mL/s</b></span><input type="range" min="40" max="160" step="10" value="80" aria-label="Flujo" data-q></label>
+        <p class="f33-qnot">Con una frecuencia cardiaca de 60/min, el volumen sistólico = <span class="f33-q">Q̇</span> × 1 s = <b data-sv>80 mL</b></p>
         <dl class="f33-oku"><div><dt>Flujo (<span class="f33-q">Q̇</span>)</dt><dd data-r="q"></dd></div><div><dt>Sección total (A)</dt><dd data-r="a"></dd></div><div><dt>Velocidad media (V)</dt><dd data-r="v"></dd></div></dl>
       </div>`;
     const kut = el.querySelector('.f33-svgk');

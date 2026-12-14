@@ -36,7 +36,7 @@
 
   VIZ.f88_su = el => sahne(el, 'Distribución de la sangre en tierra y en el agua con la cabeza fuera', 'Medio', [
     { ad: 'En tierra', metin: 'En tierra, la gravedad hace que la sangre se acumule en las venas de las piernas. [[K1 s. 434]]' },
-    { ad: 'En agua', metin: 'El agua ejerce presión externa sobre las piernas, la sangre estancada regresa al corazón y las paredes cardíacas se distienden. [[K1 s. 434]]' },
+    { ad: 'En agua', metin: 'El agua ejerce presión externa sobre las piernas, la sangre estancada regresa al corazón y las paredes cardiacas se distienden. [[K1 s. 434]]' },
   ], (S, suda) => {
     const x = S.w / 2, yon = suda ? [[x, 153], [x, 70]] : [[x, 70], [x, 153]];
     return dugum(S, 16, 'Corazón', 'clin') + dugum(S, 162, 'Venas de las piernas', 'basic')

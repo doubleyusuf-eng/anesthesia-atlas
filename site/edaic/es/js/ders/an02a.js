@@ -33,7 +33,7 @@
         nokta(777,135,'Vena cava superior','Entra en la aurícula derecha por su parte superoposterior. [[K5 s. 84–85]]'),
         nokta(836,372,'Aurícula dcha.','La aurícula derecha, que recibe las cavas, forma la parte más pequeña de la base. [[K5 s. 83–85]]'),
         nokta(809,644,'Vena cava inferior','El seno coronario desemboca justo a la izquierda del orificio de esta cava en la aurícula derecha. [[K5 s. 90]]'),
-        nokta(498,577,'Seno coronario','En el surco auriculoventricular posterior recoge la sangre de las venas cardíacas magna, media y parva y de la vena oblicua. [[K5 s. 90]]'),
+        nokta(498,577,'Seno coronario','En el surco auriculoventricular posterior recoge la sangre de las venas cardiacas magna, media y parva y de la vena oblicua. [[K5 s. 90]]'),
       ] }],
   });
 
@@ -77,7 +77,7 @@
   });
 
   VIZ.an02a_ileti = el => SEKIL.cizim(el, {
-    baslik: 'Conducción del impulso cardíaco',
+    baslik: 'Conducción del impulso cardiaco',
     giris: 'Siga la propagación del impulso a partir de la aurícula derecha. [[K5 s. 88]]',
     gorunumler: [{ ad: 'Corazón por dentro', resim: '../img/anatomi/02a-ileti.webp', en: 1024, boy: 1048,
       noktalar: [
@@ -90,13 +90,13 @@
   });
 
   VIZ.an02a_ven = el => SEKIL.cizim(el, {
-    baslik: 'Desembocadura de las venas pequeñas en la cavidad cardíaca',
-    giris: 'En el corte, siga la vena pequeña desde el interior del músculo hasta la cavidad cardíaca. [[K5 s. 89]]',
+    baslik: 'Desembocadura de las venas pequeñas en la cavidad cardiaca',
+    giris: 'En el corte, siga la vena pequeña desde el interior del músculo hasta la cavidad cardiaca. [[K5 s. 89]]',
     gorunumler: [{ ad: 'Pared ventricular', resim: '../img/anatomi/02a-kucuk-ven.webp', en: 1024, boy: 1024,
       noktalar: [
         nokta(242,395,'Vena pequeña dentro del miocardio','Una parte de la sangre venosa del miocardio pasa a venas pequeñas. [[K5 s. 89]]'),
-        nokta(529,490,'Orificio venoso','La vena pequeña desemboca directamente en la cavidad cardíaca por este orificio. [[K5 s. 89]]'),
-        nokta(748,549,'Cavidad cardíaca','La sangre que vuelve por las venas pequeñas se vierte directamente en la cavidad cardíaca. [[K5 s. 89]]'),
+        nokta(529,490,'Orificio venoso','La vena pequeña desemboca directamente en la cavidad cardiaca por este orificio. [[K5 s. 89]]'),
+        nokta(748,549,'Cavidad cardiaca','La sangre que vuelve por las venas pequeñas se vierte directamente en la cavidad cardiaca. [[K5 s. 89]]'),
       ] }],
   });
 

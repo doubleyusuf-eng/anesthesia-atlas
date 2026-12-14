@@ -118,7 +118,7 @@
       S.ok([ [16,145],[284,145] ],{renk:'muted',w:1})+S.t(277,166,'Tiempo',{a:'end',c:'k'})+
       S.t(150,192,fast?'Puede aparecer taquicardia':'Bradicardia, sobre todo con opioide',mid)];
   },{
-    'Tiopental':'El volumen sistólico, el gasto cardíaco y la resistencia vascular sistémica disminuyen según la dosis. Si aparece taquicardia compensadora, se acorta el intervalo entre pulsos. [[K3 s. 111]]',
+    'Tiopental':'El volumen sistólico, el gasto cardiaco y la resistencia vascular sistémica disminuyen según la dosis. Si aparece taquicardia compensadora, se acorta el intervalo entre pulsos. [[K3 s. 111]]',
     'Propofol':'La resistencia vascular sistémica y la presión arterial descienden. La taquicardia refleja es poco frecuente y, sobre todo junto con un opioide, puede aparecer bradicardia. [[K3 s. 113]]'
   });
 

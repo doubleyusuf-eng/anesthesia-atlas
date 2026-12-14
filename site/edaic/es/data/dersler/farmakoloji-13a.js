@@ -12,7 +12,7 @@ VERI.sorular['far13a-1'] = {
 VERI.sorular['far13a-2'] = {
   no: 2, kok: 'Adrenalina y noradrenalina', kagit: 'Paper A · Farmacología', kaynak: '[[K3 s. 210–212]]',
   onermeler: [
-    { t: 'En una infusión de adrenalina a dosis bajas predominan los efectos β.', d: true, n: 'A dosis bajas aumentan el gasto cardíaco y el consumo miocárdico de oxígeno. [[K3 s. 210–211]]' },
+    { t: 'En una infusión de adrenalina a dosis bajas predominan los efectos β.', d: true, n: 'A dosis bajas aumentan el gasto cardiaco y el consumo miocárdico de oxígeno. [[K3 s. 210–211]]' },
     { t: 'La adrenalina se absorbe más rápido por vía subcutánea que por vía intramuscular.', d: false, n: 'La absorción intramuscular es más rápida que la subcutánea. [[K3 s. 211]]' },
     { t: 'La adrenalina reduce la resistencia vascular pulmonar.', d: false, n: 'Mientras los bronquios se dilatan, la resistencia vascular pulmonar aumenta. [[K3 s. 211]]' },
     { t: 'La infusión de noradrenalina puede causar bradicardia refleja.', d: true, n: 'Con la vasoconstricción periférica, las presiones sistólica y diastólica suben y el pulso puede enlentecerse. [[K3 s. 212]]' },
@@ -34,7 +34,7 @@ const A13A_NAV = [['otonom','Vías autónomas'],['reseptor','Receptores'],['adre
 SAYFALAR['dersler/farmakoloji/13a'] = {
   grup: 'dersler', eyebrow: 'Farmacología · Parte 3 · Capítulo 13 · Lección 13a',
   baslik: 'Fisiología adrenérgica y catecolaminas naturales',
-  lede: 'La noradrenalina liberada por una terminación nerviosa aumenta la frecuencia cardíaca, mientras que durante la infusión sistémica el pulso puede enlentecerse. [[K3 s. 212]]',
+  lede: 'La noradrenalina liberada por una terminación nerviosa aumenta la frecuencia cardiaca, mientras que durante la infusión sistémica el pulso puede enlentecerse. [[K3 s. 212]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En esta lección">${A13A_NAV.map(([id, ad], i) => `<button type="button" data-scroll="a13a-${id}"><span>${String(i+1).padStart(2,'0')}</span>${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="a13a-otonom">
@@ -98,7 +98,7 @@ SAYFALAR['dersler/farmakoloji/13a'] = {
 <p>En el hígado, el riñón y la sangre, la monoaminooxidasa (MAO) mitocondrial y la catecol-O-metiltransferasa (COMT) metabolizan rápidamente la adrenalina, con una semivida de unos 2 min. [[K3 s. 211]] Se eliminan por la orina el ácido 3-metoxi-4-hidroximandélico (ácido vanilmandélico, AVM), inactivo, y la metanefrina, conjugada con ácido glucurónico o sulfato. [[K3 s. 211]]</p>
 </section>
 <section class="wrap blk ders-sec" id="a13a-noradrenalin">
-<h2>Noradrenalina</h2><p class="intro">La noradrenalina estimula sobre todo α₁ y también los receptores β, pero la respuesta de la frecuencia cardíaca y del gasto cardíaco difiere entre la liberación endógena y la infusión sistémica. [[K3 s. 212]]</p>
+<h2>Noradrenalina</h2><p class="intro">La noradrenalina estimula sobre todo α₁ y también los receptores β, pero la respuesta de la frecuencia cardiaca y del gasto cardiaco difiere entre la liberación endógena y la infusión sistémica. [[K3 s. 212]]</p>
 <div class="viz"><div class="viz-head"><h3>¿Liberación desde la terminación nerviosa o infusión?</h3></div><div data-viz="a13a_noradrenalin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Esquemático/cualitativo. [[K3 s. 212]]</p></div>
 <div class="cols"><div class="card"><h3>Durante la infusión</h3><ul>
 <li>Aumenta el consumo miocárdico de oxígeno y, con la vasodilatación coronaria, el flujo coronario. [[K3 s. 212]]</li>
@@ -120,7 +120,7 @@ SAYFALAR['dersler/farmakoloji/13a'] = {
 <p>Algunas células cerebrales y las interneuronas de los ganglios autónomos liberan dopamina como transmisor, sin convertirla en noradrenalina. [[K3 s. 212]] Como fármaco, además de su efecto directo sobre los receptores, la dopamina estimula la liberación de noradrenalina endógena. [[K3 s. 213]]</p>
 <ul><li><b>Circulación.</b> Como con otros inótropos, se necesita una precarga suficiente para limitar la taquicardia. [[K3 s. 213]] La dopamina es menos arritmogénica que la adrenalina, y su extravasación puede causar necrosis tisular. [[K3 s. 213]]</li>
 <li><b>Aparato respiratorio.</b> Disminuye la respuesta del cuerpo carotídeo a la hipoxemia y aumenta la resistencia vascular pulmonar. [[K3 s. 213]]</li>
-<li><b>Circulación esplácnica y diuresis.</b> Se ha demostrado vasodilatación mesentérica mediada por D₁. [[K3 s. 213]] La mejora de la diuresis puede deberse por completo a la inhibición de la reabsorción de Na⁺ en el túbulo proximal y a la mejora del gasto cardíaco y de la presión arterial. [[K3 s. 213]]</li>
+<li><b>Circulación esplácnica y diuresis.</b> Se ha demostrado vasodilatación mesentérica mediada por D₁. [[K3 s. 213]] La mejora de la diuresis puede deberse por completo a la inhibición de la reabsorción de Na⁺ en el túbulo proximal y a la mejora del gasto cardiaco y de la presión arterial. [[K3 s. 213]]</li>
 <li><b>Efectos centrales.</b> La dopamina regula los movimientos extrapiramidales y suprime la secreción de prolactina. [[K3 s. 213]] Su precursor, la L-dopa, atraviesa la barrera hematoencefálica; la dopamina no. [[K3 s. 213]]</li>
 <li><b>Aparato digestivo.</b> La estimulación de la zona gatillo quimiorreceptora produce náuseas y vómitos, y el tiempo de tránsito gástrico se alarga. [[K3 s. 213]]</li>
 <li><b>Interacción.</b> Los efectos de esta amina de acción directa pueden potenciarse y prolongarse de forma marcada con inhibidores de la MAO. [[K3 s. 213]]</li></ul>
@@ -136,7 +136,7 @@ SAYFALAR['dersler/farmakoloji/13a'] = {
 <h3>Esquema de respuesta</h3><ol class="iskelet">
 <li>La estimulación α₁ aumenta la cantidad de Ca²⁺ intracelular en el músculo liso y produce vasoconstricción. [[K3 s. 210]]</li>
 <li>β₁ aumenta la frecuencia y la fuerza de contracción del corazón, y β₂ relaja el músculo liso vascular. [[K3 s. 210]]</li>
-<li>Con adrenalina a dosis bajas aumenta el gasto cardíaco y puede descender la presión diastólica; a dosis altas, α₁ eleva la resistencia sistémica. [[K3 s. 210–211]]</li>
+<li>Con adrenalina a dosis bajas aumenta el gasto cardiaco y puede descender la presión diastólica; a dosis altas, α₁ eleva la resistencia sistémica. [[K3 s. 210–211]]</li>
 <li>En la infusión de noradrenalina, la vasoconstricción y el aumento de la presión pueden acompañarse de bradicardia refleja, mientras que la liberación endógena produce taquicardia. [[K3 s. 212]]</li>
 <li>Con dopamina predomina la respuesta β₁ a velocidades bajas y, en su mayor parte, la respuesta α a velocidades más altas; además se libera noradrenalina endógena. [[K3 s. 213]]</li></ol>
 <div class="cols"><div class="note"><b>Dibuje.</b> Trace flechas hacia la respuesta circulatoria correspondiente: desde las dosis baja y alta para la adrenalina, desde la terminación nerviosa y la infusión para la noradrenalina, y desde dos velocidades de infusión para la dopamina. [[K3 s. 210–213]]</div>
@@ -145,7 +145,7 @@ SAYFALAR['dersler/farmakoloji/13a'] = {
 <li>En el ganglio autónomo, la fibra preganglionar mielínica libera ACh y se estimula el receptor nicotínico. [[K3 s. 208]]</li>
 <li>En la señal α₁ aumentan el IP₃ y el Ca²⁺; en la señal β, el AMPc; en las señales α₂ y D₂, el AMPc disminuye. [[K3 s. 210]]</li>
 <li>Con adrenalina, al aumentar la dosis predomina el efecto α₁, que eleva la resistencia vascular. [[K3 s. 210–211]]</li>
-<li>La infusión de noradrenalina eleva la presión arterial, pero el gasto cardíaco puede disminuir. [[K3 s. 212]]</li>
+<li>La infusión de noradrenalina eleva la presión arterial, pero el gasto cardiaco puede disminuir. [[K3 s. 212]]</li>
 <li>Con dopamina predominan los efectos β₁ hasta 10 µg.kg⁻¹.min⁻¹; a velocidades mayores tienden a predominar los efectos α. [[K3 s. 213]]</li></ul>
 <div data-viz="tamam" data-modul="farmakoloji" data-bolum="13a"></div>
 <nav class="ders-gec" aria-label="Entre lecciones"><a href="#/dersler/farmakoloji/12d">← 12d · Agentes de reversión</a><a href="#/dersler/farmakoloji/13b">Siguiente: 13b · Simpaticomiméticos sintéticos →</a></nav></section>`

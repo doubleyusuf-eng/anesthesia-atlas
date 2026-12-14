@@ -15,7 +15,7 @@ VERI.sorular['fiz84-1'] = {
 VERI.sorular['fiz84-2'] = {
   no: 2, kok: 'Para la fisiología cardiovascular, neurológica, renal y hematológica pediátrica:', kagit: 'Paper A · fisiología, Capítulo 84', kaynak: '[[K1 s. 419–420]]',
   onermeler: [
-    { t: 'En los niños, la arritmia sinusal, en la que la frecuencia cardíaca varía con la respiración, es patológica y requiere un estudio cardíaco avanzado.', d: false, n: 'Falso. La arritmia sinusal no es patológica; se piensa que se debe a que la inspiración suprime el tono vagal y aumenta la frecuencia cardíaca, y es frecuente en niños prepúberes. [[K1 s. 419]]' },
+    { t: 'En los niños, la arritmia sinusal, en la que la frecuencia cardiaca varía con la respiración, es patológica y requiere un estudio cardiaco avanzado.', d: false, n: 'Falso. La arritmia sinusal no es patológica; se piensa que se debe a que la inspiración suprime el tono vagal y aumenta la frecuencia cardiaca, y es frecuente en niños prepúberes. [[K1 s. 419]]' },
     { t: 'En la bradicardia por hipoxia del recién nacido, el primer tratamiento es oxígeno y ventilación, no atropina.', d: true, n: 'Verdadero. Como el sistema parasimpático es maduro y el simpático inmaduro, el estrés produce bradicardia; con un volumen sistólico fijo, una FC <60 lpm es indicación de RCP. [[K1 s. 419–420]]' },
     { t: 'La médula espinal termina a nivel de L3 en el recién nacido y alcanza el nivel adulto L1/2 a los 8 años aproximadamente.', d: true, n: 'Verdadero. Con 1 año se encuentra a nivel de L2/3; por la inmadurez del sistema simpático, la hipotensión es poco frecuente en los bloqueos neuroaxiales centrales. [[K1 s. 420]]' },
     { t: 'La volemia del recién nacido es de unos 70 mL/kg y asciende a 90 mL/kg al cumplir 1 año.', d: false, n: 'Falso. Es al revés: en el recién nacido es de ~90 mL/kg, a los 6 meses de 80 mL/kg y al cumplir 1 año, de 70 mL/kg, el valor adulto. [[K1 s. 420]]' },
@@ -41,7 +41,7 @@ const D84_NAV = [
 
 SAYFALAR['dersler/fizyoloji/84'] = {
   grup: 'dersler', eyebrow: 'Fisiología · Parte 10 · Capítulo 84', baslik: 'Fisiología pediátrica',
-  lede: 'Los niños no son simplemente «adultos pequeños»; las diferencias anatómicas y fisiológicas son especialmente marcadas por debajo de 1 año. El elevado consumo de O₂, la CRF baja, el gasto cardíaco dependiente de la frecuencia cardíaca, la pérdida de calor y el gran volumen de LEC condicionan directamente el manejo anestésico. [[K1 s. 418–421]]',
+  lede: 'Los niños no son simplemente «adultos pequeños»; las diferencias anatómicas y fisiológicas son especialmente marcadas por debajo de 1 año. El elevado consumo de O₂, la CRF baja, el gasto cardiaco dependiente de la frecuencia cardiaca, la pérdida de calor y el gran volumen de LEC condicionan directamente el manejo anestésico. [[K1 s. 418–421]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D84_NAV.map(([id, ad], i) => `<button type="button" data-scroll="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
@@ -93,16 +93,16 @@ SAYFALAR['dersler/fizyoloji/84'] = {
 
 <section class="wrap blk ders-sec" id="d84-kardiyo">
   <h2>Sistema cardiovascular y reflejos autónomos</h2>
-  <p class="intro">En el recién nacido, por la respuesta limitada de Frank–Starling, el gasto cardíaco depende de la frecuencia cardíaca; el sistema parasimpático maduro favorece la bradicardia durante la hipoxia. [[K1 s. 419–420]]</p>
+  <p class="intro">En el recién nacido, por la respuesta limitada de Frank–Starling, el gasto cardiaco depende de la frecuencia cardiaca; el sistema parasimpático maduro favorece la bradicardia durante la hipoxia. [[K1 s. 419–420]]</p>
   <div class="viz" style="margin-top:14px">
-    <div class="viz-head"><h3>Frecuencia cardíaca y presión sistólica según la edad</h3></div>
+    <div class="viz-head"><h3>Frecuencia cardiaca y presión sistólica según la edad</h3></div>
     <div data-viz="f84_kardiyo"></div>
-    <p class="viz-cap" aria-live="polite"><b>FC y PAS según la edad.</b> La frecuencia cardíaca típica baja de 120 lpm en el recién nacido a 75 lpm en el adulto, mientras que la presión sistólica sube de 70 mmHg a 120 mmHg; en el recién nacido, una FC <60 lpm es indicación de RCP. [[K1 s. 419–420]]</p>
-    <p class="viz-foot">Perfil esquemático por edad; 120→75 lpm, 70→120 mmHg, aumento del índice cardíaco del 30–60% y el umbral de <60 lpm proceden del libro [[K1 s. 419–420]].</p>
+    <p class="viz-cap" aria-live="polite"><b>FC y PAS según la edad.</b> La frecuencia cardiaca típica baja de 120 lpm en el recién nacido a 75 lpm en el adulto, mientras que la presión sistólica sube de 70 mmHg a 120 mmHg; en el recién nacido, una FC <60 lpm es indicación de RCP. [[K1 s. 419–420]]</p>
+    <p class="viz-foot">Perfil esquemático por edad; 120→75 lpm, 70→120 mmHg, aumento del índice cardiaco del 30–60% y el umbral de <60 lpm proceden del libro [[K1 s. 419–420]].</p>
   </div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><h3>Gasto, frecuencia y presión arterial</h3>
-      <p>Para cubrir la elevada demanda metabólica, el <b>índice cardíaco del recién nacido es un 30–60% mayor</b>. Como la proporción de proteínas contráctiles es baja, la respuesta de Frank–Starling es limitada y el volumen sistólico es relativamente fijo, de modo que el gasto depende de la FC; por eso la bradicardia se tolera mal y <b>en el recién nacido una FC &lt;60 lpm es indicación de RCP</b>. [[K1 s. 419]]</p>
+      <p>Para cubrir la elevada demanda metabólica, el <b>índice cardiaco del recién nacido es un 30–60% mayor</b>. Como la proporción de proteínas contráctiles es baja, la respuesta de Frank–Starling es limitada y el volumen sistólico es relativamente fijo, de modo que el gasto depende de la FC; por eso la bradicardia se tolera mal y <b>en el recién nacido una FC &lt;60 lpm es indicación de RCP</b>. [[K1 s. 419]]</p>
       <p>Con la edad, la FC típica disminuye (<b>120 → 75 lpm</b>) y la presión sistólica aumenta (<b>70 → 120 mmHg</b>). [[K1 s. 419–420]]</p>
     </div>
     <div class="card"><h3>Reflejos autónomos y arritmia sinusal</h3>
@@ -196,7 +196,7 @@ SAYFALAR['dersler/fizyoloji/84'] = {
   <ol class="iskelet">
     <li><b>Vía aérea y TET.</b> Occipucio grande (posición neutra), lengua grande, respiración nasal obligatoria (&lt;4 meses), epiglotis en U, laringe en C3, tráquea de 4 cm (≥1 cm por encima de la carina, fijación al maxilar), zona más estrecha en el anillo cricoideo (R ∝ 1/r⁴); sin balón (edad/4)+4 vs con balón de baja presión (edad/4)+3,5. [[K1 s. 418–419]]</li>
     <li><b>Reserva respiratoria.</b> Consumo de O₂ de 6 mL/kg/min (2×), VT de 6–8 mL/kg, aumento de V̇A con la FR; costillas blandas y horizontales (retracción intercostal), CRF baja, CC &gt; CRF (desajuste V̇/Q̇), escasez de fibras de tipo I → desaturación rápida. [[K1 s. 419]]</li>
-    <li><b>Cardiovascular.</b> Índice cardíaco +30–60%, Frank–Starling limitado → VS fijo, GC dependiente de la FC (FC 120 lpm, PAS 70 mmHg; FC &lt;60 lpm = RCP); parasimpático maduro / simpático inmaduro → en la bradicardia hipóxica, el primer tratamiento es O₂ + ventilación. [[K1 s. 419–420]]</li>
+    <li><b>Cardiovascular.</b> Índice cardiaco +30–60%, Frank–Starling limitado → VS fijo, GC dependiente de la FC (FC 120 lpm, PAS 70 mmHg; FC &lt;60 lpm = RCP); parasimpático maduro / simpático inmaduro → en la bradicardia hipóxica, el primer tratamiento es O₂ + ventilación. [[K1 s. 419–420]]</li>
     <li><b>Líquidos, calor y metabolismo.</b> TMB de 50 kcal/kg/día, riesgo de hipoglucemia; ACT 75% (pretérmino 85%), LEC 40%, volemia de 90 mL/kg; pérdida de calor por radiación y termogénesis sin temblor en la grasa parda (consumo de O₂ ↑). [[K1 s. 420–421]]</li>
     <li><b>Farmacocinética.</b> Diferencias marcadas en niños de &lt;6 meses: dosis de succinilcolina ↑ (Vd amplio), no despolarizantes ≈ igual (poca ACh), efecto prolongado del tiopental (poca grasa), fracción libre ↑ (proteínas bajas), CAM +50% en el lactante, inducción rápida con gases (CRF pequeña, elevado FSC y V̇A). [[K1 s. 421]]</li>
   </ol>
@@ -211,7 +211,7 @@ SAYFALAR['dersler/fizyoloji/84'] = {
   <ul class="ozet">
     <li>Recién nacido &lt;28 días (&lt;44 sem posconcepcionales); posición neutra, respiración nasal obligatoria (&lt;4 meses), laringe en C3, tráquea de 4 cm y zona más estrecha en el anillo cricoideo; TET sin balón (edad/4)+4, con balón (edad/4)+3,5. [[K1 s. 418–419]]</li>
     <li>Consumo de O₂ del recién nacido de 6 mL/kg/min (2× el adulto), VT de 6–8 mL/kg (aumento de V̇A con la FR), CRF baja y CC &gt; CRF → desatura rápidamente y se fatiga pronto por la escasez de fibras de tipo I. [[K1 s. 419]]</li>
-    <li>Índice cardíaco +30–60%, Frank–Starling limitado (VS fijo → GC dependiente de la FC; FC &lt;60 lpm = RCP); en la bradicardia hipóxica, el primer tratamiento es O₂ y ventilación, no atropina. [[K1 s. 419–420]]</li>
+    <li>Índice cardiaco +30–60%, Frank–Starling limitado (VS fijo → GC dependiente de la FC; FC &lt;60 lpm = RCP); en la bradicardia hipóxica, el primer tratamiento es O₂ y ventilación, no atropina. [[K1 s. 419–420]]</li>
     <li>La BHE inmadura aumenta la sensibilidad a opioides y barbitúricos; médula espinal L3 (recién nacido) → L2/3 (1 año) → L1/2 (~8 años); la hipotensión es poco frecuente en el bloqueo neuroaxial. [[K1 s. 420]]</li>
     <li>El riñón madura a los 2 años; volemia 90→80→70 mL/kg; se administra vitamina K de forma rutinaria (F II, VII, IX, X); la glucuronosiltransferasa insuficiente conlleva riesgo de kernicterus. [[K1 s. 420]]</li>
     <li>TMB de 50 kcal/kg/día (riesgo de hipoglucemia); la termogénesis sin temblor en la grasa parda aumenta el consumo de O₂; en la anestesia, la principal pérdida de calor es la radiación; ACT 75% (pretérmino 85%), LEC 40%. [[K1 s. 420–421]]</li>

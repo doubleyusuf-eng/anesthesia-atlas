@@ -14,7 +14,7 @@
       { x: 377, y: 842, ad: 'Lób. inf.', metin: 'El lóbulo inferior se sitúa por detrás y por debajo de la cisura oblicua. [[K5 s. 58]]' }
     ] }, { ad: 'Anterolat. izq.', resim: '../img/anatomi/01e-lingula.webp', en: 1024, boy: 1366, noktalar: [
       { x: 500, y: 375, ad: 'Lób. sup.', metin: 'La língula pertenece a la parte anteroinferior del lóbulo superior izquierdo. [[K5 s. 65–66]]' },
-      { x: 241, y: 795, ad: 'Escotadura cardíaca', metin: 'La escotadura del borde anterior izquierdo queda por detrás de los cartílagos costales quinto y sexto. [[K5 s. 61]]' },
+      { x: 241, y: 795, ad: 'Escotadura cardiaca', metin: 'La escotadura del borde anterior izquierdo queda por detrás de los cartílagos costales quinto y sexto. [[K5 s. 61]]' },
       { x: 179, y: 968, ad: 'Língula', metin: 'La parte inferior del bronquio del lóbulo superior se distribuye hacia esta prominencia en forma de lengua. [[K5 s. 65–66]]' },
       { x: 552, y: 845, ad: 'Cisura oblicua', metin: 'La cisura oblicua izquierda es el límite entre los lóbulos superior e inferior. [[K5 s. 61]]' },
       { x: 661, y: 1056, ad: 'Lób. inf.', metin: 'El lóbulo inferior queda posteroinferior a la cisura oblicua. [[K5 s. 58]]' }

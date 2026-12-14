@@ -548,7 +548,7 @@
       const roz = $('[data-roz]');
       roz.className = 'fek22-kg-roz ' + (x > 70 ? 'warn' : 'ok');
       roz.innerHTML = x > 70 ? 'por encima del umbral:<br>PaCO₂ ↓, H⁺ ↑' : 'valores arteriales<br>casi sin cambios';
-      $('[data-alt]').innerHTML = `gasto cardíaco <b>${fmt(m.co)} L/min</b> (×${fmt(m.co / 5)}) · V̇<sub>E</sub> <b>×${fmt(m.ve / 5)}</b>`;
+      $('[data-alt]').innerHTML = `gasto cardiaco <b>${fmt(m.co)} L/min</b> (×${fmt(m.co / 5)}) · V̇<sub>E</sub> <b>×${fmt(m.ve / 5)}</b>`;
       // sinyaller
       SIN.forEach((s, i) => {
         const d = clamp((x - s.a) / (s.b - s.a), 0, 1), r = el.querySelector(`[data-sn="${i}"]`);
@@ -571,7 +571,7 @@
       if (x <= 10) h += 'En reposo el consumo de oxígeno es de 250 mL/min y la ventilación minuto, ≈ 5 L/min. [[K2 s. 109]] [[K1 s. 181]]';
       else if (x <= 70) h += 'Durante el ejercicio de intensidad moderada o inferior, la ventilación aumenta junto con la demanda metabólica tisular, pero la PCO₂ arterial, la PO₂ y la concentración de iones hidrógeno no cambian de forma significativa. En la sangre venosa, en cambio, aumenta la PCO₂ y disminuye la PO₂. No está claro qué aumenta la ventilación en esta fase: los impulsos descendentes de la corteza motora y los receptores articulares y musculares que detectan el movimiento de las extremidades son los dos primeros mecanismos propuestos. [[K2 s. 109]]';
       else h += 'Por encima del umbral anaeróbico el músculo esquelético obtiene parte de su energía por metabolismo anaeróbico; el ácido láctico y los iones hidrógeno liberados estimulan los quimiorreceptores periféricos, la ventilación sobrepasa la demanda metabólica y la PCO₂ arterial desciende. [[K2 s. 109]] [[K1 s. 182]]';
-      if (x === 100) h += ' A la máxima intensidad la ventilación minuto llega a 120 L/min; K1 da la misma reserva en proporción: V̇<sub>E</sub> aumenta 20 veces mientras que el gasto cardíaco aumenta solo 5 veces. [[K2 s. 109]] [[K1 s. 181]]';
+      if (x === 100) h += ' A la máxima intensidad la ventilación minuto llega a 120 L/min; K1 da la misma reserva en proporción: V̇<sub>E</sub> aumenta 20 veces mientras que el gasto cardiaco aumenta solo 5 veces. [[K2 s. 109]] [[K1 s. 181]]';
       cap.yaz(h);
     };
     const oynat = (on) => { st.oyn = on; if (oyna) { oyna.textContent = on ? 'Detener' : 'Reproducir'; oyna.setAttribute('aria-pressed', String(on)); } };

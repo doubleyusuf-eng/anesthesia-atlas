@@ -44,7 +44,7 @@
   }
   function karsilastir(el, adlar, ayar, metin, ia) {
     return SEKIL.grafik(el, {
-      vb: [640, 315], vbDar: [370, 315], baslik: 'Potencial de acción y período refractario',
+      vb: [640, 315], vbDar: [370, 315], baslik: 'Potencial de acción y periodo refractario',
       secenek: sec('Fármaco', adlar),
       x: {min: 0, max: 1, ad: 'Tiempo →'}, y: {min: -.42, max: 1.26, ad: 'Pot. de membrana'},
       egriler: [
@@ -61,7 +61,7 @@
         };
         return ornek(S,X(.01),Y(1.16),'Estado basal',true)
           + ornek(S,X(.51),Y(1.16),p.durum,false)
-          + S.t(X(.12),Y(-.04),'Período refractario',{c:'k'})
+          + S.t(X(.12),Y(-.04),'Periodo refractario',{c:'k'})
           + aralik(.61,Y(-.16),true) + aralik(uzar ? .82 : .61,Y(-.29),false);
       },
       okuma: p => metin[p.durum]
@@ -69,13 +69,13 @@
   }
   VIZ.a15b_iletim = el => karsilastir(el, ['Flecainida','Propafenona'],
     {'Flecainida': [.115,.42,.72], 'Propafenona': [.115,.57,.9]}, {
-      'Flecainida': 'La fase 0 asciende más despacio. La duración del potencial de acción y del período refractario no cambia. [[K3 s. 250]]',
-      'Propafenona': 'La fase 0 se enlentece. Sobre todo en el tejido de conducción se alargan tanto el potencial de acción como el período refractario. [[K3 s. 252]]'
+      'Flecainida': 'La fase 0 asciende más despacio. La duración del potencial de acción y del periodo refractario no cambia. [[K3 s. 250]]',
+      'Propafenona': 'La fase 0 se enlentece. Sobre todo en el tejido de conducción se alargan tanto el potencial de acción como el periodo refractario. [[K3 s. 252]]'
     }, false);
   VIZ.a15b_ia = el => karsilastir(el, ['Procainamida','Disopiramida'],
     {'Procainamida': [.105,.42,.72], 'Disopiramida': [.105,.54,.89]}, {
-      'Procainamida': 'Según el libro, la duración del potencial de acción se mantiene mientras el período refractario se alarga. [[K3 s. 251]]',
-      'Disopiramida': 'La prolongación del período refractario se acompaña de alargamiento del potencial de acción. [[K3 s. 251–252]]'
+      'Procainamida': 'Según el libro, la duración del potencial de acción se mantiene mientras el periodo refractario se alarga. [[K3 s. 251]]',
+      'Disopiramida': 'La prolongación del periodo refractario se acompaña de alargamiento del potencial de acción. [[K3 s. 251–252]]'
     }, true);
 
   // Çift tabakanın her yaprağında kutupsal başlar sıvıya, kuyruklar içe bakar.
@@ -157,10 +157,10 @@
   }
   VIZ.a15b_amio = el => mekanizma(el,'Canal de K⁺',['Estado basal','Amiodarona'],[
     'La corriente de K⁺ contribuye a la repolarización. [[K3 s. 249]]',
-    'Con el bloqueo de los canales de K⁺ la repolarización se enlentece. Se alargan el potencial de acción y el período refractario. [[K3 s. 249]]'
+    'Con el bloqueo de los canales de K⁺ la repolarización se enlentece. Se alargan el potencial de acción y el periodo refractario. [[K3 s. 249]]'
   ]);
   VIZ.a15b_sotalol = el => mekanizma(el,'Receptor β',['Isómero D','Isómero L'],[
-    'El efecto de clase III del isómero D alarga el potencial de acción y el período refractario efectivo. [[K3 s. 253]]',
+    'El efecto de clase III del isómero D alarga el potencial de acción y el periodo refractario efectivo. [[K3 s. 253]]',
     'En el isómero L se añade al mismo efecto de clase III un bloqueo β no selectivo. [[K3 s. 253]]'
   ]);
   VIZ.a15b_dugum = el => mekanizma(el,'HCN',['Estado basal','Ivabradina'],[

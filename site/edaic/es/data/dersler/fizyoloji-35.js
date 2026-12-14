@@ -29,7 +29,7 @@ VERI.sorular['fiz35-3'] = {
     { t: 'En la estenosis aórtica la pendiente del ascenso puede estar reducida y la presión de pulso disminuye.', d: true, n: 'Verdadero. En la estenosis aórtica la pendiente del ascenso a veces disminuye; en la onda, la presión de pulso es baja. [[K1 s. 156–157]]' },
     { t: 'En la insuficiencia aórtica la onda puede tener aspecto bisferiens (de doble pico) y la presión de pulso está aumentada.', d: true, n: 'Verdadero. En la insuficiencia aórtica la contractilidad suele ser normal; la onda puede tener doble pico y la presión de pulso es amplia. [[K1 s. 156–157]]' },
     { t: 'En un paciente ventilado con presión positiva, la variación respiratoria de la presión sistólica de un latido a otro es un indicador de hipovolemia.', d: true, n: 'Verdadero. La variación se debe a que la precarga cambia a lo largo del ciclo respiratorio. [[K1 s. 156]]' },
-    { t: 'El volumen sistólico es proporcional al área bajo la parte diastólica de la onda.', d: false, n: 'Falso. El volumen sistólico es proporcional al área bajo la parte sistólica; el análisis del contorno del pulso calcula el gasto cardíaco a partir de ella. [[K1 s. 156]]' },
+    { t: 'El volumen sistólico es proporcional al área bajo la parte diastólica de la onda.', d: false, n: 'Falso. El volumen sistólico es proporcional al área bajo la parte sistólica; el análisis del contorno del pulso calcula el gasto cardiaco a partir de ella. [[K1 s. 156]]' },
   ],
 };
 
@@ -54,7 +54,7 @@ SAYFALAR['dersler/fizyoloji/35'] = {
     <p class="viz-foot">Modelo esquemático. Los 70 mL, los 120/80 mmHg y la hipertensión sistólica con la edad proceden del libro [[K1 s. 155]]; los valores de presión en la aorta rígida son representativos.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>La sangre expulsada transporta energía cinética; en la pared aórtica distendida, en cambio, se almacena energía potencial. En la diástole, el retroceso de la pared convierte de nuevo esa energía potencial en energía cinética: se mantienen el flujo anterógrado y la presión arterial diastólica (PAD). Junto con las válvulas cardíacas, este efecto convierte la onda de presión sinusoidal del corazón en una presión positiva y constante en los tejidos, como la conversión de corriente alterna en corriente continua. [[K1 s. 155]]</p>
+    <p>La sangre expulsada transporta energía cinética; en la pared aórtica distendida, en cambio, se almacena energía potencial. En la diástole, el retroceso de la pared convierte de nuevo esa energía potencial en energía cinética: se mantienen el flujo anterógrado y la presión arterial diastólica (PAD). Junto con las válvulas cardiacas, este efecto convierte la onda de presión sinusoidal del corazón en una presión positiva y constante en los tejidos, como la conversión de corriente alterna en corriente continua. [[K1 s. 155]]</p>
     <p>Con la edad, la elastina de la pared aórtica se degenera y la distensibilidad disminuye. Una aorta rígida no puede acomodar el volumen sistólico sin un gran aumento de presión; esta es la causa de la hipertensión sistólica en el anciano. [[K1 s. 155]]</p>
   </div>
 </section>
@@ -77,7 +77,7 @@ SAYFALAR['dersler/fizyoloji/35'] = {
   <h2>Onda en la aorta: ascenso, pico, incisura dicrota</h2>
   <p class="intro">La onda aórtica se lee a partir del final de la diástole: cuando el VI expulsa la sangre, la presión asciende hasta el pico sistólico y luego desciende hasta el valle diastólico; el descenso lo interrumpe el cierre de la válvula aórtica. [[K1 s. 155]]</p>
   <div class="viz" style="margin-top:14px">
-    <div class="viz-head"><h3>Presión aórtica en un ciclo cardíaco</h3></div>
+    <div class="viz-head"><h3>Presión aórtica en un ciclo cardiaco</h3></div>
     <div data-viz="f35_aort"></div>
     <p class="viz-cap" aria-live="polite"><b>1 · Final de la diástole.</b> La presión está en el valle, PAD 80 mmHg. La válvula aórtica está a punto de abrirse. Siga el ciclo paso a paso con el botón Siguiente. [[K1 s. 155]]</p>
     <p class="viz-foot">Las presiones (120/80 mmHg) proceden del libro [[K1 s. 155]]; la forma de la curva y los tiempos son esquemáticos.</p>
@@ -104,7 +104,7 @@ SAYFALAR['dersler/fizyoloji/35'] = {
 
 <section class="wrap blk ders-sec" id="d35-bilgi">
   <h2>¿Qué más se puede leer en la onda?</h2>
-  <p class="intro">La línea arterial se usa a menudo solo para la PAS, la PAD, la PAM y la frecuencia cardíaca; sin embargo, el ascenso, el descenso, la oscilación respiratoria y el área de la onda aportan información sobre la contractilidad, la RVS, el estado volémico y el volumen sistólico. [[K1 s. 156]]</p>
+  <p class="intro">La línea arterial se usa a menudo solo para la PAS, la PAD, la PAM y la frecuencia cardiaca; sin embargo, el ascenso, el descenso, la oscilación respiratoria y el área de la onda aportan información sobre la contractilidad, la RVS, el estado volémico y el volumen sistólico. [[K1 s. 156]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Ondas características</h3></div>
     <div data-viz="f35_morfoloji"></div>
@@ -123,7 +123,7 @@ SAYFALAR['dersler/fizyoloji/35'] = {
   </div>
   <div class="blk-body" style="margin-top:16px">
     <p><b>Hipovolemia.</b> En un paciente ventilado con presión positiva, la oscilación respiratoria de la onda arterial es un indicador de hipovolemia: como la precarga cambia a lo largo del ciclo respiratorio, la presión sistólica varía de un latido a otro. [[K1 s. 156]]</p>
-    <p><b>Análisis del contorno del pulso.</b> El volumen sistólico es proporcional al área bajo la parte sistólica de la onda; el análisis del contorno del pulso calcula el gasto cardíaco a partir de ella (Capítulo 29). La variación del volumen sistólico (VVS) se obtiene a partir del menor (área 2) y del mayor (área 1) volumen sistólico. [[K1 s. 156]]</p>
+    <p><b>Análisis del contorno del pulso.</b> El volumen sistólico es proporcional al área bajo la parte sistólica de la onda; el análisis del contorno del pulso calcula el gasto cardiaco a partir de ella (Capítulo 29). La variación del volumen sistólico (VVS) se obtiene a partir del menor (área 2) y del mayor (área 1) volumen sistólico. [[K1 s. 156]]</p>
   </div>
   <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> El libro define la VVS como «el menor volumen sistólico dividido por el mayor»; eso es un cociente, no una variación. Los monitores clínicos calculan la VVS como (VSmáx − VSmín) / VSmedio × 100%.</div>
 </section>
@@ -146,7 +146,7 @@ SAYFALAR['dersler/fizyoloji/35'] = {
     <li><b>Onda aórtica.</b> Final de la diástole → se abre la válvula, ascenso → PAS → descenso → se cierra la válvula aórtica: incisura dicrota → descenso hasta la PAD en la diástole. [[K1 s. 155]]</li>
     <li><b>Diferencia en la periferia.</b> Ascenso más pronunciado, PAS más alta, PAD más baja, PAM relativamente constante; la incisura dicrota baja y se convierte en onda dicrota, porque se origina por reflexiones. [[K1 s. 156]]</li>
     <li><b>Información adicional.</b> La pendiente del ascenso indica la contractilidad (en la EAo disminuye, con presión de pulso baja; en la IAo, bisferiens, con presión de pulso amplia); el descenso y la incisura dicrota indican la RVS (incisura baja, RVS baja; incisura alta, RVS alta). [[K1 s. 156–157]]</li>
-    <li><b>Volumen y gasto.</b> En la VPP, la oscilación respiratoria de la presión sistólica indica hipovolemia (variación de la precarga); el área sistólica es proporcional al volumen sistólico → gasto cardíaco por análisis del contorno del pulso y VVS (área 1 la mayor, área 2 la menor). [[K1 s. 156–157]]</li>
+    <li><b>Volumen y gasto.</b> En la VPP, la oscilación respiratoria de la presión sistólica indica hipovolemia (variación de la precarga); el área sistólica es proporcional al volumen sistólico → gasto cardiaco por análisis del contorno del pulso y VVS (área 1 la mayor, área 2 la menor). [[K1 s. 156–157]]</li>
   </ol>
   <div class="cols" style="margin-top:16px">
     <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. Eje y: 60–120 mmHg; eje x: tiempo (s). Dibuje una onda aórtica: PAS 120, PAD 80, con una incisura dicrota nítida rotulada «se cierra la válvula aórtica». Añada al lado la onda radial: pico más pronunciado y alto, valle más bajo y una onda dicrota suave por debajo; y una línea horizontal de PAM que atraviese ambas.</div>
@@ -163,7 +163,7 @@ SAYFALAR['dersler/fizyoloji/35'] = {
     <li>En la aorta, la incisura dicrota se debe al cierre de la válvula aórtica; en la periferia baja y se convierte en una onda dicrota originada por reflexiones. [[K1 s. 155–156]]</li>
     <li>Hacia la periferia: el ascenso se hace más pronunciado, la PAS aumenta, la PAD disminuye y la PAM permanece relativamente constante. [[K1 s. 156]]</li>
     <li>La pendiente del ascenso indica la contractilidad (en la EAo disminuye; en la IAo, bisferiens y presión de pulso amplia); el descenso y la altura de la incisura indican la RVS. [[K1 s. 156–157]]</li>
-    <li>En la VPP, la oscilación respiratoria indica hipovolemia; el área sistólica es proporcional al volumen sistólico: análisis del contorno del pulso, gasto cardíaco, VVS. [[K1 s. 156–157]]</li>
+    <li>En la VPP, la oscilación respiratoria indica hipovolemia; el área sistólica es proporcional al volumen sistólico: análisis del contorno del pulso, gasto cardiaco, VVS. [[K1 s. 156–157]]</li>
   </ul>
   <div data-viz="tamam" data-bolum="35"></div>
   <nav class="ders-gec" aria-label="Entre capítulos">

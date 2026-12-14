@@ -159,7 +159,7 @@
           ${evre}
           <g class="f31-sv">
             <line class="f31-svok" x1="${X(50) + 3}" x2="${X(120) - 3}" y1="${Y(svYk)}" y2="${Y(svYk)}" marker-start="url(#${okId})" marker-end="url(#${okId})"/>
-            ${yazi(X(85), Y(svYk) - 7, 'SV 70 mL', 'f31-svlb', 'middle')}
+            ${yazi(X(85), Y(svYk) - 7, 'VS 70 mL', 'f31-svlb', 'middle')}
           </g>
           ${kose.map(([v, p, t, dx, dy, an]) => `<circle class="f31-kose" cx="${X(v)}" cy="${Y(p)}" r="4"/>` + yazi(X(v) + dx, Y(p) + dy, t, 'f31-ks', an)).join('')}
           <circle class="f31-nokta" r="6"/>
@@ -268,7 +268,7 @@
   /* ================= 2 · f31_yuk ================= */
   const Y_DURUM = {
     N: { ad: 'Normal', q: { F: 120, Ea: EA0, Ees: 2.5 }, cap: '<b>Normal.</b> VTDVI 120 mL, VTSVI 50 mL, VS 70 mL. Seleccione una situación o modifique con los deslizadores la precarga, la poscarga y la contractilidad; el bucle tenue representa la situación normal. [[K1 s. 136–138]]' },
-    on: { ad: 'Precarga ↑', q: { F: 135, Ea: EA0, Ees: 2.5 }, cap: '<b>Precarga ↑.</b> El vértice telediastólico se desplaza a la derecha a lo largo de la EDPVR: los sarcómeros más estirados se contraen con más fuerza, el bucle se ensancha y el VS aumenta (Starling). Como el aumento del gasto cardíaco eleva la presión aórtica, el VTSVI también aumenta ligeramente. [[K1 s. 136–137]]' },
+    on: { ad: 'Precarga ↑', q: { F: 135, Ea: EA0, Ees: 2.5 }, cap: '<b>Precarga ↑.</b> El vértice telediastólico se desplaza a la derecha a lo largo de la EDPVR: los sarcómeros más estirados se contraen con más fuerza, el bucle se ensancha y el VS aumenta (Starling). Como el aumento del gasto cardiaco eleva la presión aórtica, el VTSVI también aumenta ligeramente. [[K1 s. 136–137]]' },
     ard: { ad: 'Poscarga ↑', q: { F: 120, Ea: EA0 * 1.3, Ees: 2.5 }, cap: '<b>Poscarga ↑.</b> La eyección termina a una presión más alta; los sarcómeros se acortan más lentamente y en menor medida, y el VTSVI aumenta. Al añadirse el retorno venoso a la sangre residual, el VTDVI también aumenta, pero menos: el VS baja ligeramente y el bucle es alto y estrecho. [[K1 s. 137]]' },
     kon: { ad: 'Contractilidad ↑', q: { F: 120, Ea: EA0, Ees: 3.5 }, cap: '<b>Contractilidad ↑.</b> La ESPVR se hace más empinada; una contracción más fuerte expulsa sangre adicional y el VTSVI disminuye. Al añadirse el retorno venoso, el VTDVI disminuye ligeramente; el VS aumenta porque el VTSVI disminuye más. [[K1 s. 137–138]]' },
   };
@@ -344,7 +344,7 @@
         const yN = dar ? 22 : 20, yC = dar ? 46 : 40;
         const svN = $('.f31-svN'), svC = $('.f31-svC'), tN = $('.f31-svNt'), tC = $('.f31-svCt');
         svN.style.display = tN.style.display = fark ? '' : 'none';
-        [[svN, tN, MN, yN, 'SV 70'], [svC, tC, m, yC, `SV ${tam(m.SV)}`]].forEach(([l, t, mm, yp, txt]) => {
+        [[svN, tN, MN, yN, 'VS 70'], [svC, tC, m, yC, `SV ${tam(m.SV)}`]].forEach(([l, t, mm, yp, txt]) => {
           l.setAttribute('x1', X(mm.ESV) + 3); l.setAttribute('x2', X(mm.EDV) - 3); l.setAttribute('y1', svY(yp)); l.setAttribute('y2', svY(yp));
           t.setAttribute('x', (X(mm.ESV) + X(mm.EDV)) / 2); t.setAttribute('y', svY(yp) - 6); t.textContent = txt;
         });

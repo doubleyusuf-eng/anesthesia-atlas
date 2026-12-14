@@ -9,7 +9,7 @@ VERI.sorular['fiz34-1'] = {
     { t: 'La túnica íntima es la capa más externa, formada por tejido conectivo laxo con fibras de colágeno.', d: false, n: 'Falso. La capa más externa es la túnica externa (antes llamada adventicia); la íntima es la capa más interna, formada por una sola capa de células endoteliales. [[K1 s. 148]]' },
     { t: 'Según la ecuación de Hagen–Poiseuille, si el resto de las variables permanece constante, duplicar el radio aumenta el flujo 16 veces.', d: true, n: 'Verdadero. El flujo es proporcional a la cuarta potencia del radio: 2⁴ = 16. [[K1 s. 149]]' },
     { t: 'El efecto Fahraeus–Lindqvist reduce la resistencia al flujo en vasos de menos de 300 μm.', d: true, n: 'Verdadero. Los eritrocitos circulan por el centro del vaso y junto a la pared queda plasma de menor viscosidad; la resistencia disminuye. [[K1 s. 149]]' },
-    { t: 'El descenso de la temperatura corporal reduce la viscosidad de la sangre.', d: false, n: 'Falso. La viscosidad aumenta al bajar la temperatura; por eso disminuía el flujo en los pacientes enfriados tras una parada cardíaca. [[K1 s. 149]]' },
+    { t: 'El descenso de la temperatura corporal reduce la viscosidad de la sangre.', d: false, n: 'Falso. La viscosidad aumenta al bajar la temperatura; por eso disminuía el flujo en los pacientes enfriados tras una parada cardiaca. [[K1 s. 149]]' },
   ],
 };
 VERI.sorular['fiz34-2'] = {
@@ -25,11 +25,11 @@ VERI.sorular['fiz34-2'] = {
 VERI.sorular['fiz34-3'] = {
   no: 3, kok: 'Sobre la medición de la resistencia vascular sistémica y de la presión arterial:', kagit: 'Paper A · fisiología, Capítulo 34', kaynak: '[[K1 s. 151–153]]',
   onermeler: [
-    { t: 'Con una PAM de 100 mmHg, una PAD (presión auricular derecha) de 2 mmHg y un gasto cardíaco de 5 L/min, la RVS es de aproximadamente 2000 dyn·s·cm⁻⁵.', d: false, n: 'Falso. RVS = 80 × (100 − 2)/5 = 1568 dyn·s·cm⁻⁵. [[K1 s. 152]]' },
-    { t: 'Con la frecuencia cardíaca en reposo, la PAM puede calcularse sumando a la PAD un tercio de la presión de pulso.', d: true, n: 'Verdadero. En reposo la diástole dura el doble que la sístole: PAM = PAD + 1/3 PP. [[K1 s. 152]]' },
+    { t: 'Con una PAM de 100 mmHg, una PAD (presión auricular derecha) de 2 mmHg y un gasto cardiaco de 5 L/min, la RVS es de aproximadamente 2000 dyn·s·cm⁻⁵.', d: false, n: 'Falso. RVS = 80 × (100 − 2)/5 = 1568 dyn·s·cm⁻⁵. [[K1 s. 152]]' },
+    { t: 'Con la frecuencia cardiaca en reposo, la PAM puede calcularse sumando a la PAD un tercio de la presión de pulso.', d: true, n: 'Verdadero. En reposo la diástole dura el doble que la sístole: PAM = PAD + 1/3 PP. [[K1 s. 152]]' },
     { t: 'En el método oscilométrico automático, la PAM es la presión a la que las oscilaciones son máximas.', d: true, n: 'Verdadero. El dispositivo oscilométrico mide la PAM en el punto de máxima oscilación. [[K1 s. 152]]' },
     { t: 'En el método de manguito y manómetro, la PAD es la presión a la que empieza el primer ruido de Korotkoff.', d: false, n: 'Falso. El primer ruido de Korotkoff da la PAS y el quinto da la PAD. [[K1 s. 152]]' },
-    { t: 'En la medición invasiva, calcular la PAM a partir del área bajo la curva da un resultado correcto también en la taquicardia.', d: true, n: 'Verdadero. Dividir el área por la duración del ciclo es correcto a cualquier frecuencia cardíaca; en cambio, la fórmula PAD + 1/3 PP falla en la taquicardia. [[K1 s. 152–153]]' },
+    { t: 'En la medición invasiva, calcular la PAM a partir del área bajo la curva da un resultado correcto también en la taquicardia.', d: true, n: 'Verdadero. Dividir el área por la duración del ciclo es correcto a cualquier frecuencia cardiaca; en cambio, la fórmula PAD + 1/3 PP falla en la taquicardia. [[K1 s. 152–153]]' },
   ],
 };
 
@@ -42,7 +42,7 @@ const D34_NAV = [
 
 SAYFALAR['dersler/fizyoloji/34'] = {
   grup: 'dersler', eyebrow: 'Fisiología · Parte 3 · Fisiología cardiovascular · Capítulo 34', baslik: 'Sistema arterial',
-  lede: 'El sistema arterial es la parte de alta presión de la circulación sistémica: la aorta se ramifica en arterias grandes, luego en arterias pequeñas y arteriolas, y estas se conectan con las redes capilares. La resistencia reside en las arteriolas; la presión arterial depende del gasto cardíaco y de la RVS. [[K1 s. 148]] [[K1 s. 153]]',
+  lede: 'El sistema arterial es la parte de alta presión de la circulación sistémica: la aorta se ramifica en arterias grandes, luego en arterias pequeñas y arteriolas, y estas se conectan con las redes capilares. La resistencia reside en las arteriolas; la presión arterial depende del gasto cardiaco y de la RVS. [[K1 s. 148]] [[K1 s. 153]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D34_NAV.map(([id, ad], i) => `<button type="button" data-scroll="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
@@ -106,7 +106,7 @@ SAYFALAR['dersler/fizyoloji/34'] = {
   <div class="blk-body" style="margin-top:16px">
     <p><b>Velocidad del flujo.</b> Con flujo bajo, los eritrocitos interactúan más entre sí y forman rouleaux (pilas de monedas); la viscosidad y la resistencia al flujo aumentan. Con flujo normal, los residuos de ácido siálico de carga negativa de la superficie del eritrocito repelen las células entre sí y evitan la agregación. [[K1 s. 149]]</p>
     <p><b>Hematocrito.</b> Por la interacción entre eritrocitos, un hematocrito alto aumenta la viscosidad; en la anemia, un hematocrito bajo aumenta el flujo. Se considera que el mejor equilibrio entre el flujo y la capacidad de transporte de O₂ se alcanza con un hematocrito de ≈ 0,3. [[K1 s. 149]]</p>
-    <p><b>Temperatura.</b> La viscosidad aumenta al bajar la temperatura. Hasta hace poco, en los pacientes enfriados tras una parada cardíaca la viscosidad subía y reducía aún más un flujo que ya podía ser bajo por el shock cardiogénico. [[K1 s. 149]]</p>
+    <p><b>Temperatura.</b> La viscosidad aumenta al bajar la temperatura. Hasta hace poco, en los pacientes enfriados tras una parada cardiaca la viscosidad subía y reducía aún más un flujo que ya podía ser bajo por el shock cardiogénico. [[K1 s. 149]]</p>
     <p><b>Efecto Fahraeus–Lindqvist.</b> En los vasos de menos de 300 μm de calibre (arteriolas) los eritrocitos circulan por el centro del vaso y junto a la pared queda plasma. Como la viscosidad del plasma es menor que la de la sangre total, la resistencia disminuye; esto contrarresta la tendencia de la resistencia a aumentar al reducirse el radio, sobre todo en arteriolas y capilares. [[K1 s. 149]]</p>
   </div>
 </section>
@@ -185,7 +185,7 @@ SAYFALAR['dersler/fizyoloji/34'] = {
     <p class="viz-foot">80 es el factor que convierte mmHg·min/L en dyn·s·cm⁻⁵ [[K1 s. 152]]. Los ejemplos predefinidos son para practicar el cálculo.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>La diferencia de presión es la diferencia de presión hidráulica entre la circulación arterial y la venosa; el flujo es el gasto cardíaco (GC, L/min) y la resistencia es la RVS (dyn·s·cm⁻⁵). La PAM es la presión arterial media y, en esta ecuación, la PAD es la presión auricular derecha (mmHg). La ecuación es una simplificación que trata la circulación como un todo, sin separar sus partes arterial y venosa. [[K1 s. 151–152]]</p>
+    <p>La diferencia de presión es la diferencia de presión hidráulica entre la circulación arterial y la venosa; el flujo es el gasto cardiaco (GC, L/min) y la resistencia es la RVS (dyn·s·cm⁻⁵). La PAM es la presión arterial media y, en esta ecuación, la PAD es la presión auricular derecha (mmHg). La ecuación es una simplificación que trata la circulación como un todo, sin separar sus partes arterial y venosa. [[K1 s. 151–152]]</p>
   </div>
 </section>
 
@@ -195,7 +195,7 @@ SAYFALAR['dersler/fizyoloji/34'] = {
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Onda de presión arterial: ¿por qué la PAM no es un simple promedio?</h3></div>
     <div data-viz="f34_dalga"></div>
-    <p class="viz-cap" aria-live="polite"><b>Frecuencia cardíaca 60 lpm.</b> En reposo la diástole dura aproximadamente el doble que la sístole; la PAM calculada con PAD + 1/3 PP y la obtenida del área bajo la curva casi coinciden. Aumente la frecuencia cardíaca. [[K1 s. 152]]</p>
+    <p class="viz-cap" aria-live="polite"><b>Frecuencia cardiaca 60 lpm.</b> En reposo la diástole dura aproximadamente el doble que la sístole; la PAM calculada con PAD + 1/3 PP y la obtenida del área bajo la curva casi coinciden. Aumente la frecuencia cardiaca. [[K1 s. 152]]</p>
     <p class="viz-foot">Onda esquemática (120/80 mmHg; el rango de la Figura 34.2 del libro). La magnitud de la desviación de la fórmula en la taquicardia procede del modelo [[K1 s. 152]].</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
@@ -207,7 +207,7 @@ SAYFALAR['dersler/fizyoloji/34'] = {
       <tbody>
         <tr><td><b>Manguito y manómetro</b> (no invasivo)</td><td>Presión a la que empieza el primer ruido de Korotkoff</td><td>Quinto ruido de Korotkoff</td><td>Se calcula con la fórmula</td></tr>
         <tr><td><b>Oscilométrico automático</b> (DINAMAP; no invasivo)</td><td>Cuando el transductor detecta las primeras oscilaciones</td><td>Se calcula con la fórmula; como no se mide, puede ser errónea en la taquicardia</td><td>Presión a la que las oscilaciones son máximas</td></tr>
-        <tr><td><b>Invasivo</b></td><td>Pico de la onda</td><td>Valle de la onda</td><td>Área bajo la curva ÷ duración del ciclo; correcta a cualquier frecuencia cardíaca</td></tr>
+        <tr><td><b>Invasivo</b></td><td>Pico de la onda</td><td>Valle de la onda</td><td>Área bajo la curva ÷ duración del ciclo; correcta a cualquier frecuencia cardiaca</td></tr>
       </tbody>
     </table>
   </div>
@@ -253,7 +253,7 @@ SAYFALAR['dersler/fizyoloji/34'] = {
     <li><b>Resistencia.</b> Hagen–Poiseuille: R = 8ηl/πr⁴; el radio es determinante, radio doble = flujo 16 veces mayor. Limitaciones: flujo pulsátil, sangre no newtoniana (velocidad del flujo y rouleaux, hematocrito ≈ 0,3, temperatura, Fahraeus–Lindqvist &lt; 300 μm), vasos irregulares y distensibles. [[K1 s. 149]]</li>
     <li><b>Funciones de las arteriolas.</b> Resistencia principal y amortiguación del pulso; control de la distribución a los órganos, de la RVS y de la presión hidrostática capilar (intercambio de líquido). [[K1 s. 150]]</li>
     <li><b>Control local.</b> Autorregulación miogénica (canales activados por estiramiento → canales de Ca²⁺ dependientes de voltaje → contracción; cerebro, corazón, riñón; ausente en la piel); metabolitos e hiperemia reactiva. [[K1 s. 150]]</li>
-    <li><b>Control humoral y nervioso.</b> Dilatadores: cininas, histamina, NO, PNA, β2 (adrenalina). Constrictores: serotonina, TXA₂, ADH, angiotensina II, α1. La noradrenalina liberada por el simpático contrae las arteriolas de la piel, el riñón y el intestino y preserva la perfusión cerebral y cardíaca; el parasimpático solo en el pene; en el músculo esquelético, dilatación simpática colinérgica. [[K1 s. 150–151]]</li>
+    <li><b>Control humoral y nervioso.</b> Dilatadores: cininas, histamina, NO, PNA, β2 (adrenalina). Constrictores: serotonina, TXA₂, ADH, angiotensina II, α1. La noradrenalina liberada por el simpático contrae las arteriolas de la piel, el riñón y el intestino y preserva la perfusión cerebral y cardiaca; el parasimpático solo en el pene; en el músculo esquelético, dilatación simpática colinérgica. [[K1 s. 150–151]]</li>
     <li><b>Conecte con la clínica.</b> RVS = 80 × (PAM − PAD)/GC (típica 1568 dyn·s·cm⁻⁵); PAM ≈ GC × RVS. En el bloqueo neuroaxial y en la sepsis la RVS baja: fenilefrina, metaraminol, noradrenalina, vasopresina. [[K1 s. 151–153]]</li>
   </ol>
   <div class="cols" style="margin-top:16px">
@@ -270,7 +270,7 @@ SAYFALAR['dersler/fizyoloji/34'] = {
     <li>R = 8ηl/πr⁴: al duplicar el radio, el flujo aumenta 16 veces. La sangre no es newtoniana: los rouleaux con flujo bajo, el hematocrito alto y el frío aumentan la viscosidad (mejor equilibrio ≈ 0,3 de hematocrito); por debajo de 300 μm el efecto Fahraeus–Lindqvist reduce la resistencia. [[K1 s. 149]]</li>
     <li>En un vaso distensible, la resistencia baja al subir la presión y el vaso se colapsa con presión cercana a cero; la autorregulación miogénica mantiene constante el flujo en el cerebro, el corazón y el riñón, y no existe en la piel. [[K1 s. 149–150]]</li>
     <li>Las arteriolas son el principal sitio de resistencia: controlan el flujo de los órganos, la RVS y la presión hidrostática capilar; su tono lo determinan factores locales, humorales y nerviosos. [[K1 s. 150–151]]</li>
-    <li>RVS = 80 × (PAM − PAD)/GC ≈ 1568 dyn·s·cm⁻⁵; PAM = PAD (diastólica) + 1/3 PP. Esta fórmula falla en la taquicardia. En la medición invasiva, la PAM obtenida a partir del área bajo la curva es correcta a cualquier frecuencia cardíaca. [[K1 s. 152–153]]</li>
+    <li>RVS = 80 × (PAM − PAD)/GC ≈ 1568 dyn·s·cm⁻⁵; PAM = PAD (diastólica) + 1/3 PP. Esta fórmula falla en la taquicardia. En la medición invasiva, la PAM obtenida a partir del área bajo la curva es correcta a cualquier frecuencia cardiaca. [[K1 s. 152–153]]</li>
     <li>PAM ≈ GC × RVS: el anestesiólogo maneja la presión mediante la precarga, la contractilidad, la poscarga, la FC y la RVS (bloqueo neuroaxial, shock séptico y cardiogénico, anestesia hipotensora). [[K1 s. 153]]</li>
   </ul>
   <div data-viz="tamam" data-bolum="34"></div>

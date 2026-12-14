@@ -103,7 +103,7 @@ VERI.sorular['fiz05-3'] = {
         <tr><th>Pseudocolinesterasa (colinesterasa plasmática, butirilcolinesterasa)</th><td>Degrada en el plasma la succinilcolina y el mivacurio.</td><td>En el paciente sin la enzima o con actividad reducida, la parálisis muscular se prolonga tras estos fármacos: «apnea por succinilcolina». [[K1 s. 20]]</td></tr>
         <tr><th>Acetilcolinesterasa (AChE)</th><td>Hidroliza la ACh en el espacio sináptico de la unión neuromuscular y pone fin a la transmisión.</td><td>Su inhibidor reversible, la neostigmina, aumenta la ACh en el espacio; la ACh desplaza competitivamente de sus receptores a los relajantes musculares no despolarizantes. [[K1 s. 20]]</td></tr>
         <tr><th>Esterasas inespecíficas de tejidos y plasma</th><td>Hidrolizan con rapidez el remifentanilo, un opioide de acción ultracorta.</td><td>No se acumula; la semivida sensible al contexto se mantiene en 4 min incluso tras una perfusión prolongada. [[K1 s. 20]]</td></tr>
-        <tr><th>Esterasas de los eritrocitos</th><td>Degradan con rapidez el esmolol, antagonista β₁ «cardioselectivo».</td><td>Al suspenderlo, su efecto termina enseguida; en anestesia se usa en las taquiarritmias y para controlar la frecuencia cardíaca y la presión arterial en la cirugía cardíaca. [[K1 s. 20]]</td></tr>
+        <tr><th>Esterasas de los eritrocitos</th><td>Degradan con rapidez el esmolol, antagonista β₁ «cardioselectivo».</td><td>Al suspenderlo, su efecto termina enseguida; en anestesia se usa en las taquiarritmias y para controlar la frecuencia cardiaca y la presión arterial en la cirugía cardiaca. [[K1 s. 20]]</td></tr>
       </tbody>
     </table>
   </div>

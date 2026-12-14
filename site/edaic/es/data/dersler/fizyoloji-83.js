@@ -9,7 +9,7 @@ VERI.sorular['fiz83-1'] = {
     { t: 'A término, el flujo sanguíneo uterino alcanza 10 veces el valor previo a la gestación (750 mL/min) y cerca del 85% va a la placenta.', d: true, n: 'Verdadero. A medida que crece la placenta aumenta el flujo uterino; a término, aproximadamente el 85% de los 750 mL/min corresponde al flujo placentario. [[K1 s. 411]]' },
     { t: 'El glicopirrolato es una sal de amonio cuaternario con carga y no atraviesa la placenta, mientras que la atropina, sin carga, la atraviesa con facilidad.', d: true, n: 'Verdadero. Los relajantes musculares, también con carga, tampoco atraviesan la placenta. [[K1 s. 413]]' },
     { t: 'En el feto acidémico, el pH bajo ioniza el anestésico local e impide su difusión de vuelta a la madre (atrapamiento iónico).', d: true, n: 'Verdadero. Además, los anestésicos locales con menor unión a proteínas (p. ej., lidocaína) atraviesan la placenta con más facilidad. [[K1 s. 413]]' },
-    { t: 'La placenta transfiere al feto únicamente anticuerpos IgM mediante receptores del sincitiotrofoblasto.', d: false, n: 'Falso. Solo los anticuerpos IgG atraviesan la placenta por endocitosis/transcitosis; esto puede causar también la enfermedad hemolítica del recién nacido, la miastenia neonatal transitoria y el bloqueo cardíaco congénito asociado a anti-Ro. [[K1 s. 412–413]]' },
+    { t: 'La placenta transfiere al feto únicamente anticuerpos IgM mediante receptores del sincitiotrofoblasto.', d: false, n: 'Falso. Solo los anticuerpos IgG atraviesan la placenta por endocitosis/transcitosis; esto puede causar también la enfermedad hemolítica del recién nacido, la miastenia neonatal transitoria y el bloqueo cardiaco congénito asociado a anti-Ro. [[K1 s. 412–413]]' },
   ],
 };
 VERI.sorular['fiz83-2'] = {
@@ -19,7 +19,7 @@ VERI.sorular['fiz83-2'] = {
     { t: 'En el doble efecto Bohr, el paso de CO₂ del feto a la madre desplaza la curva de la HbF a la izquierda y la de la HbA materna a la derecha, lo que facilita la transferencia de O₂.', d: true, n: 'Verdadero. La PaCO₂ de la arteria umbilical suele ser de ~6,7 kPa y la del espacio intervelloso, de ~4,9 kPa. [[K1 s. 414]]' },
     { t: 'El 60% de la sangre que regresa por la vena umbilical entra en el hígado fetal y el 40% pasa a la VCI por el conducto venoso.', d: false, n: 'Falso. Las proporciones son inversas: el 40% entra en el hígado y el 60% evita el hígado por el conducto venoso y fluye a la VCI. [[K1 s. 415–416]]' },
     { t: 'Alrededor del 90% de la sangre que el ventrículo derecho fetal expulsa a la arteria pulmonar pasa a la aorta descendente por el conducto arterioso.', d: true, n: 'Verdadero. Por la vasoconstricción pulmonar hipóxica (VPH) la RVP es alta y solo el 10% de la sangre va a la circulación pulmonar. [[K1 s. 415–416]]' },
-    { t: 'El miocardio fetal responde a una mayor precarga con un fuerte aumento de la tensión de la pared, por lo que el gasto cardíaco depende sobre todo del volumen sistólico.', d: false, n: 'Falso. El miocardio fetal inmaduro tiene una proporción alta de proteínas no contráctiles; el volumen sistólico es fijo y el gasto cardíaco depende de la frecuencia cardíaca (FC normal a término 110–160 lpm). [[K1 s. 416]]' },
+    { t: 'El miocardio fetal responde a una mayor precarga con un fuerte aumento de la tensión de la pared, por lo que el gasto cardiaco depende sobre todo del volumen sistólico.', d: false, n: 'Falso. El miocardio fetal inmaduro tiene una proporción alta de proteínas no contráctiles; el volumen sistólico es fijo y el gasto cardiaco depende de la frecuencia cardiaca (FC normal a término 110–160 lpm). [[K1 s. 416]]' },
   ],
 };
 VERI.sorular['fiz83-3'] = {
@@ -73,7 +73,7 @@ SAYFALAR['dersler/fizyoloji/83'] = {
       <ul>
         <li><b>Enfermedad hemolítica del recién nacido:</b> la IgG anti-RhD de una madre RhD negativa previamente sensibilizada hemoliza los eritrocitos fetales RhD positivos. [[K1 s. 412]]</li>
         <li><b>Miastenia neonatal transitoria:</b> la IgG anti-RACh materna causa debilidad transitoria, dificultad respiratoria, llanto débil y dificultad para alimentarse. [[K1 s. 412]]</li>
-        <li><b>Bloqueo cardíaco congénito:</b> los anticuerpos <b>IgG anti-Ro</b> de una madre con LES pueden causar bloqueo cardíaco y lupus neonatal. [[K1 s. 412]]</li>
+        <li><b>Bloqueo cardiaco congénito:</b> los anticuerpos <b>IgG anti-Ro</b> de una madre con LES pueden causar bloqueo cardiaco y lupus neonatal. [[K1 s. 412]]</li>
       </ul>
     </div>
   </div>
@@ -148,17 +148,17 @@ SAYFALAR['dersler/fizyoloji/83'] = {
 
 <section class="wrap blk ders-sec" id="d83-kalp">
   <h2>El corazón fetal y los reflejos en la CTG durante el parto</h2>
-  <p class="intro">Como el volumen sistólico del miocardio fetal inmaduro es fijo, el gasto cardíaco depende de la frecuencia cardíaca; durante el parto, las deceleraciones de la CTG son un indicador reflejo de la oxigenación fetal. [[K1 s. 416]]</p>
+  <p class="intro">Como el volumen sistólico del miocardio fetal inmaduro es fijo, el gasto cardiaco depende de la frecuencia cardiaca; durante el parto, las deceleraciones de la CTG son un indicador reflejo de la oxigenación fetal. [[K1 s. 416]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Deceleración precoz y tardía en la CTG</h3></div>
     <div data-viz="f83_kalp"></div>
-    <p class="viz-cap" aria-live="polite"><b>Deceleración precoz.</b> Descenso de la frecuencia cardíaca de origen parasimpático, justo después del inicio de la contracción, por hipoxemia leve o compresión de la cabeza; puede verse en un feto sano. Pase a la deceleración tardía. [[K1 s. 416]]</p>
+    <p class="viz-cap" aria-live="polite"><b>Deceleración precoz.</b> Descenso de la frecuencia cardiaca de origen parasimpático, justo después del inicio de la contracción, por hipoxemia leve o compresión de la cabeza; puede verse en un feto sano. Pase a la deceleración tardía. [[K1 s. 416]]</p>
     <p class="viz-foot">Trazado esquemático de CTG; la FC fetal normal a término de 110–160 lpm procede del libro [[K1 s. 416]].</p>
   </div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><h3>Características del corazón fetal</h3>
       <p>El ventrículo izquierdo bombea la mitad del retorno venoso a la mitad superior del cuerpo y el ventrículo derecho el resto a la mitad inferior; como ambos trabajan a alta presión, su tamaño y el grosor de sus paredes son similares. [[K1 s. 416]]</p>
-      <p>Como la proporción de proteínas no contráctiles es alta, la tensión de la pared no puede aumentar con la precarga: <b>el volumen sistólico es fijo</b> y el gasto cardíaco depende de la frecuencia cardíaca (FC normal a término <b>110–160 lpm</b>). El <b>sistema parasimpático</b> determina la variabilidad basal y el <b>sistema simpático</b> las aceleraciones con el movimiento. [[K1 s. 416]]</p>
+      <p>Como la proporción de proteínas no contráctiles es alta, la tensión de la pared no puede aumentar con la precarga: <b>el volumen sistólico es fijo</b> y el gasto cardiaco depende de la frecuencia cardiaca (FC normal a término <b>110–160 lpm</b>). El <b>sistema parasimpático</b> determina la variabilidad basal y el <b>sistema simpático</b> las aceleraciones con el movimiento. [[K1 s. 416]]</p>
     </div>
     <div class="card"><h3>Importancia clínica: deceleraciones en la CTG</h3>
       <p><b>Deceleración precoz:</b> descenso parasimpático de la frecuencia, provocado por una hipoxemia leve debida a la compresión de las arterias espirales durante la contracción o por la compresión de la cabeza fetal; se ve justo después del inicio de la contracción. [[K1 s. 416]]</p>
@@ -206,7 +206,7 @@ SAYFALAR['dersler/fizyoloji/83'] = {
   <ol class="iskelet">
     <li><b>Placenta y vasos umbilicales.</b> 2 arterias umbilicales a la placenta, 1 vena umbilical al feto (PO₂ 4,0–5,0 kPa, SaO₂ ~80–90%); HbF desplazada a la izquierda (el 2,3-DPG se une débilmente a la cadena γ), doble Bohr y doble Haldane. [[K1 s. 411, 413–415]]</li>
     <li><b>Tres cortocircuitos.</b> CV (60% evita el hígado, 40% al hígado) → válvula de Eustaquio y FO → AI/VI/aorta ascendente (~3,5 kPa, 65% → corazón, cerebro); VCS/segmento inferior de la VCI (~2,5 kPa, 40%) → VD → 90% por el CA a la aorta descendente (10% a los pulmones, RVP alta/VPH). [[K1 s. 415–416]]</li>
-    <li><b>Corazón fetal.</b> VD y VI de grosor similar; miocardio inmaduro → VS fijo, GC dependiente de la frecuencia cardíaca (110–160 lpm). [[K1 s. 416]]</li>
+    <li><b>Corazón fetal.</b> VD y VI de grosor similar; miocardio inmaduro → VS fijo, GC dependiente de la frecuencia cardiaca (110–160 lpm). [[K1 s. 416]]</li>
     <li><b>Respiración al nacer.</b> Estímulos sensoriales + quimiorreceptores → primera respiración → el O₂ alveolar elimina la VPH y la RVP cae rápidamente. [[K1 s. 416–417]]</li>
     <li><b>Cierre de los cortocircuitos.</b> Contracción de la arteria umbilical (pinzamiento tardío de 40–60 s) y separación de la placenta → RVS ↑, retorno a la AD ↓ → el CV se cierra en 1–3 h; el FO se cierra cuando la presión de la AI &gt; la de la AD; el CA se cierra en 10 h (PaO₂ ↑, prostaglandinas ↓, bradicinina). [[K1 s. 417]]</li>
     <li><b>Circulación de transición.</b> Hipoxia, hipercapnia, acidosis, hipotermia → RVP ↑ por VPH → se abre el FO y el CA permanece abierto → círculo vicioso del cortocircuito de derecha a izquierda; tratamiento: surfactante, O₂, CPAP/VM y NO inhalado. [[K1 s. 417]]</li>
@@ -221,10 +221,10 @@ SAYFALAR['dersler/fizyoloji/83'] = {
   <h2>Resumen</h2>
   <ul class="ozet">
     <li>La placenta asegura el intercambio de sustancias (a término, flujo uterino de 750 mL/min, ~85% a la placenta; 2 AU, 1 VU), la síntesis hormonal y la protección inmunitaria; el único tratamiento definitivo de la preeclampsia es el alumbramiento de la placenta. [[K1 s. 411–412]]</li>
-    <li>Solo la IgG atraviesa la placenta (enfermedad hemolítica, miastenia neonatal transitoria, bloqueo cardíaco por anti-Ro); la inmunidad fetal se completa 6 meses después del nacimiento. [[K1 s. 412]]</li>
+    <li>Solo la IgG atraviesa la placenta (enfermedad hemolítica, miastenia neonatal transitoria, bloqueo cardiaco por anti-Ro); la inmunidad fetal se completa 6 meses después del nacimiento. [[K1 s. 412]]</li>
     <li>La glucosa pasa por GLUT-1/3, los aminoácidos por transporte activo dependiente de Na⁺ y los gases por difusión simple; los relajantes musculares con carga y el glicopirrolato no pasan, la norpetidina puede acumularse y la acidemia fetal produce atrapamiento iónico de los anestésicos locales. [[K1 s. 412–413]]</li>
     <li>La curva de la HbF está desplazada a la izquierda (el 2,3-DPG se une débilmente a la cadena γ); el gradiente de PO₂ de 6,7 → 2,7 kPa, la Hb de ~18 g/dL, el doble Bohr y el doble Haldane refuerzan el intercambio gaseoso. [[K1 s. 413–414]]</li>
-    <li>En la circulación fetal existen el CV (60%), el FO (válvula de Eustaquio → cerebro/corazón, 3,5 kPa) y el CA (90%, RVP alta/VPH); por el volumen sistólico fijo, el gasto cardíaco depende de la frecuencia cardíaca (110–160 lpm). [[K1 s. 415–416]]</li>
+    <li>En la circulación fetal existen el CV (60%), el FO (válvula de Eustaquio → cerebro/corazón, 3,5 kPa) y el CA (90%, RVP alta/VPH); por el volumen sistólico fijo, el gasto cardiaco depende de la frecuencia cardiaca (110–160 lpm). [[K1 s. 415–416]]</li>
     <li>En la CTG, la deceleración precoz es vagal; la tardía es vasoconstricción por quimiorreceptores en la hipoxemia grave + bradicardia por barorreceptores. [[K1 s. 416]]</li>
     <li>Al nacer, la primera respiración reduce la RVP (el CV se cierra en 1–3 h, el FO con AI&gt;AD y el CA en 10 h); la hipoxia, la hipercapnia, la acidosis y la hipotermia pueden restablecer la circulación de transición con cortocircuito de derecha a izquierda (tratamiento: surfactante, O₂, CPAP/VM, NO inhalado). [[K1 s. 416–417]]</li>
   </ul>

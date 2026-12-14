@@ -144,7 +144,7 @@
     const LV = { az: 0.84, denge: 0.6, cok: 0.36 }, TH = { az: 2, denge: 9, cok: 20 };
     const CAP = {
       az: '**Ganancia renal neta de Na⁺ → el LEC se expande.** El exceso de volumen distiende el miocardio (insuficiencia ventricular izquierda) y causa hipertensión que daña el riñón, el corazón y la retina. [[K1 s. 318–319]]',
-      cok: '**Pérdida renal neta de Na⁺ → el LEC se reduce.** Disminuyen el retorno venoso, la precarga y el gasto cardíaco; aparecen hipotensión e isquemia de órganos. [[K1 s. 318–319]]',
+      cok: '**Pérdida renal neta de Na⁺ → el LEC se reduce.** Disminuyen el retorno venoso, la precarga y el gasto cardiaco; aparecen hipotensión e isquemia de órganos. [[K1 s. 318–319]]',
     };
     return mount(el, (dar) => {
       const W = dar ? 360 : 640, H = dar ? 372 : 262;
@@ -175,7 +175,7 @@
         if (mode !== 'denge') {
           const up = mode === 'az';
           T(res, x0, y0, up ? 'Vol. del LEC ↑' : 'Vol. del LEC ↓', 'f69-t f69-b ' + (up ? 'f69-warn' : 'f69-crit'));
-          wrapT(res, x0, y0 + 16, up ? 'precarga ↑ → hipertensión, riesgo de insuficiencia ventricular izquierda' : 'retorno venoso ↓ → gasto cardíaco ↓ → hipotensión, isquemia de órganos', mx, 'f69-s', 15);
+          wrapT(res, x0, y0 + 16, up ? 'precarga ↑ → hipertensión, riesgo de insuficiencia ventricular izquierda' : 'retorno venoso ↓ → gasto cardiaco ↓ → hipotensión, isquemia de órganos', mx, 'f69-s', 15);
         }
       };
       draw();

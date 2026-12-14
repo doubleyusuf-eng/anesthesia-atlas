@@ -43,7 +43,7 @@
     ['Metabolismo','TMB ↑; lipólisis y gluconeogénesis ↑; ácidos grasos y glucosa ↑','TMB ↓; efectos metabólicos invertidos.'],
     ['Crecimiento / SNC','La T3 estimula la mielinización y el crecimiento axonal.','Retraso del crecimiento en el niño.'],
     ['Respiración','Consumo de O₂ ↑; producción de CO₂ ↑; ventilación ↑','Consumo de O₂, producción de CO₂ y ventilación ↓'],
-    ['Corazón','Receptores β ↑; frecuencia y contractilidad ↑; GC ↑','Frecuencia cardíaca, contractilidad y GC ↓'],
+    ['Corazón','Receptores β ↑; frecuencia y contractilidad ↑; GC ↑','Frecuencia cardiaca, contractilidad y GC ↓'],
     ['Ánimo','Ansiedad','Depresión, psicosis'],
     ['Ap. locomotor','Catabolismo proteico → miopatía proximal','— (el libro no da este dato)']
   ];

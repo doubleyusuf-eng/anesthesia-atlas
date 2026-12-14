@@ -215,7 +215,7 @@
 
   const D78_systems = [
     ['sol', 'Respiración', 'Alcalosis · bradipnea', 'La purga puede producir alcalosis metabólica; el centro respiratorio la compensa parcialmente con bradipnea.', '[[K1 s. 385]]', 0, 105],
-    ['kalp', 'Cardiovascular', 'Presión ↓ · arritmia', 'La actividad simpática eferente disminuye: hipotensión y bradicardia. Los electrolitos afectan al ECG; pueden aparecer arritmia perioperatoria y contractilidad alterada. El exceso de líquidos puede causar insuficiencia cardíaca.', '[[K1 s. 385]]', 12, 123],
+    ['kalp', 'Cardiovascular', 'Presión ↓ · arritmia', 'La actividad simpática eferente disminuye: hipotensión y bradicardia. Los electrolitos afectan al ECG; pueden aparecer arritmia perioperatoria y contractilidad alterada. El exceso de líquidos puede causar insuficiencia cardiaca.', '[[K1 s. 385]]', 12, 123],
     ['sin', 'Digestivo', 'Estómago lleno', 'El vómito puede producir hiperplasia de las glándulas salivales, caries, estenosis esofágica y desgarro de Mallory–Weiss. El vaciamiento gástrico se prolonga: estómago lleno, inducción de secuencia rápida. El libro señala que el síndrome de realimentación es casi la regla.', '[[K1 s. 385]]', 10, 158],
     ['bob', 'Renal', 'Electrolitos · TFG ↓', 'Alteraciones de K⁺, Mg²⁺, Ca²⁺ y Cl⁻, sobre todo en el abuso de diuréticos y laxantes; la filtración glomerular suele estar alterada.', '[[K1 s. 385–386]]', -18, 176],
     ['isi', 'Temperatura', 'Hipotermia', 'La poca grasa subcutánea y el escalofrío insuficiente predisponen a la hipotermia. Además del calentamiento habitual, puede ser necesario aumentar la temperatura del quirófano.', '[[K1 s. 386]]', 38, 90],

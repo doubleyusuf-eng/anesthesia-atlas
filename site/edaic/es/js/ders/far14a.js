@@ -89,7 +89,7 @@
     [ ['ilac','Con fentolamina'], ['once','Antes del bloqueo'] ],
     (S,t,key) => pair(S, ['Sección del vaso · α₁', vessel(key === 'ilac' ? 54 : 32,t)],
       ['Term. nerviosa · α₂', terminal(t,key === 'ilac' ? 15 : 4)]), {
-      ilac:'La luz se dilata y la presión desciende. Se facilita la liberación de noradrenalina desde la terminación nerviosa, y aumentan la frecuencia cardíaca y el gasto cardíaco. [[K3 s. 226]]',
+      ilac:'La luz se dilata y la presión desciende. Se facilita la liberación de noradrenalina desde la terminación nerviosa, y aumentan la frecuencia cardiaca y el gasto cardiaco. [[K3 s. 226]]',
       once:'Para comparar los dos efectos de la fentolamina, observe la luz del vaso y la liberación de noradrenalina antes del bloqueo. [[K3 s. 226]]'
     });
 
@@ -160,6 +160,6 @@
       return pair(S, ['Arteria dilatada',vessel(dilated,t)], ['Vena dilatada',vessel(dilated+4,t,true)]);
     }, {
       p:'Se dilatan arterias y venas. La presión diastólica es la que más desciende; la taquicardia refleja es mínima o no aparece. [[K3 s. 228]]',
-      y:'La frecuencia cardíaca y la presión pueden aumentar. La respuesta circulatoria es variable y puede aparecer hipotensión ortostática. [[K3 s. 229]]'
+      y:'La frecuencia cardiaca y la presión pueden aumentar. La respuesta circulatoria es variable y puede aparecer hipotensión ortostática. [[K3 s. 229]]'
     });
 })();

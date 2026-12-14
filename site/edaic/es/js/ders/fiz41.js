@@ -218,15 +218,15 @@
       { ad: 'Inicio', t: 3, P: 0, dam: 1, lv: 1, vk: 1, hav: 3, bar: 0, vag: 0, sem: 0, sv: '=', ref: '—', vh: 1, ah: 1,
         cap: '<b>Inicio.</b> PAM y FC en reposo. Aplique la presión y observe las fases por orden. [[K1 s. 175]]' },
       { ad: 'Fase 1', t: 5, P: 40, dam: 0.45, lv: 1.25, vk: 0.8, hav: 3, bar: 1, vag: 1, sem: 0, sv: '↑', ref: 'FC ↓', vh: 0.9, ah: 2.2,
-        cap: '<b>Fase 1.</b> El aumento de la presión intratorácica comprime los vasos pulmonares e impulsa la sangre hacia el corazón izquierdo: el volumen sistólico y la PAM aumentan de forma transitoria; el reflejo barorreceptor reduce de forma transitoria la frecuencia cardíaca. [[K1 s. 176]]' },
+        cap: '<b>Fase 1.</b> El aumento de la presión intratorácica comprime los vasos pulmonares e impulsa la sangre hacia el corazón izquierdo: el volumen sistólico y la PAM aumentan de forma transitoria; el reflejo barorreceptor reduce de forma transitoria la frecuencia cardiaca. [[K1 s. 176]]' },
       { ad: 'Fase 2', t: 13, P: 40, dam: 0.45, lv: 0.72, vk: 0.3, hav: 10, bar: 1, vag: 0, sem: 1, sv: '↓', ref: 'FC ↑', vh: 0.25, ah: 0.45,
-        cap: '<b>Fase 2.</b> La presión intratorácica elevada dificulta el retorno venoso; el volumen sistólico disminuye y la PAM cae de forma progresiva. El reflejo barorreceptor aumenta la frecuencia cardíaca y la PAM se aproxima a la normalidad. [[K1 s. 176]]' },
+        cap: '<b>Fase 2.</b> La presión intratorácica elevada dificulta el retorno venoso; el volumen sistólico disminuye y la PAM cae de forma progresiva. El reflejo barorreceptor aumenta la frecuencia cardiaca y la PAM se aproxima a la normalidad. [[K1 s. 176]]' },
       { ad: 'Fase 3', t: 15, P: 0, dam: 1.5, lv: 0.68, vk: 1.35, hav: 6, bar: 1, vag: 0, sem: 1, sv: '↓', ref: 'FC ↑', vh: 2.2, ah: 0.4,
-        cap: '<b>Fase 3.</b> Tras 10 s se libera la presión. La sangre venosa llena los vasos intratorácicos vacíos; el volumen sistólico disminuye, la PAM cae todavía más y la frecuencia cardíaca vuelve a aumentar de forma refleja. [[K1 s. 176]]' },
+        cap: '<b>Fase 3.</b> Tras 10 s se libera la presión. La sangre venosa llena los vasos intratorácicos vacíos; el volumen sistólico disminuye, la PAM cae todavía más y la frecuencia cardiaca vuelve a aumentar de forma refleja. [[K1 s. 176]]' },
       { ad: 'Fase 4', t: 23, P: 0, dam: 1, lv: 1.22, vk: 1, hav: 3, bar: 1, vag: 2, sem: 0, sv: '↑', ref: 'FC ↓', vh: 1, ah: 1.4,
-        cap: '<b>Fase 4.</b> Cuando se restablece la precarga del ventrículo izquierdo, la PAM aumenta; como la frecuencia cardíaca sigue elevada, la PAM supera su valor normal. El reflejo barorreceptor lo corrige con rapidez mediante estímulo vagal, con una bradicardia refleja. [[K1 s. 176]]' },
+        cap: '<b>Fase 4.</b> Cuando se restablece la precarga del ventrículo izquierdo, la PAM aumenta; como la frecuencia cardiaca sigue elevada, la PAM supera su valor normal. El reflejo barorreceptor lo corrige con rapidez mediante estímulo vagal, con una bradicardia refleja. [[K1 s. 176]]' },
       { ad: 'Normalización', t: 30, P: 0, dam: 1, lv: 1, vk: 1, hav: 3, bar: 0, vag: 0, sem: 0, sv: '=', ref: '—', vh: 1, ah: 1,
-        cap: '<b>Normalización.</b> La PAM y la frecuencia cardíaca regresan a los valores de reposo. Las fases 2 y 4 son obra del reflejo barorreceptor; más abajo se ve cómo es un reflejo alterado. [[K1 s. 176–177]]' },
+        cap: '<b>Normalización.</b> La PAM y la frecuencia cardiaca regresan a los valores de reposo. Las fases 2 y 4 son obra del reflejo barorreceptor; más abajo se ve cómo es un reflejo alterado. [[K1 s. 176–177]]' },
     ];
     let adim = 0, tUc = 3, tHedef = 3, oyna = false;
     const S = { P: 0, dam: 1, lv: 1, vk: 1, hav: 3, bar: 0, vag: 0, sem: 0 };
@@ -249,7 +249,7 @@
       const H = dar ? 492 : 420, Wd = dar ? 360 : 560;
       G = dar ? grafik({ x0: 40, x1: 352, mT: 246, mB: 344, hT: 364, hB: 460 }) : grafik({ x0: 44, x1: 548, mT: 250, mB: 312, hT: 330, hB: 392 });
       const ox = dar ? 0 : 100;
-      kutu.innerHTML = `<svg class="f41-svg" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Esquema del tórax con las curvas de PAM y frecuencia cardíaca; las cuatro fases de la maniobra de Valsalva">
+      kutu.innerHTML = `<svg class="f41-svg" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Esquema del tórax con las curvas de PAM y frecuencia cardiaca; las cuatro fases de la maniobra de Valsalva">
         <defs><marker id="f41-uc2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="f41-uc-a"/></marker></defs>
         <g transform="translate(${ox},0)">
           <rect class="f41-ven-k" x="2" y="126" width="74" height="54" rx="8"/>
@@ -587,7 +587,7 @@
         et: [['h', 9.6, 87, 'taquicardia refleja', 'end'], ['m', 19.6, 107, 'Rebote PAM', 'start'], ['h', 18.7, 54, 'bradicardia refleja', 'end']] },
       otonom: { yer: 'Neuropatía autonómica diabética, lesión medular', cap: '<b>Disfunción autonómica.</b> El reflejo barorreceptor está alterado: en la fase 2 no hay taquicardia compensadora y la PAM cae hasta que se libera la presión; en la fase 4 no hay rebote de la PAM ni bradicardia compensadora. [[K1 s. 177]]',
         et: [['h', 8.5, 77, 'Sin taquicardia refleja', 'middle'], ['m', 5.6, 76, 'La PAM cae hasta la liberación', 'start'], ['m', 21, 94, 'PAM sin rebote', 'start'], ['h', 21, 63, 'Sin bradicardia refleja', 'start']] },
-      kare: { yer: 'Presión venosa elevada: insuficiencia cardíaca congestiva, pericarditis constrictiva', cap: '<b>Respuesta en onda cuadrada.</b> El ventrículo izquierdo trabaja en la meseta de la curva de Starling y la actividad simpática crónicamente elevada mantiene los vasos en un estado de constricción casi máxima. Mientras la presión se mantiene, la PAM permanece alta, la FC cambia poco y no hay rebote en la fase 4. [[K1 s. 177]]',
+      kare: { yer: 'Presión venosa elevada: insuficiencia cardiaca congestiva, pericarditis constrictiva', cap: '<b>Respuesta en onda cuadrada.</b> El ventrículo izquierdo trabaja en la meseta de la curva de Starling y la actividad simpática crónicamente elevada mantiene los vasos en un estado de constricción casi máxima. Mientras la presión se mantiene, la PAM permanece alta, la FC cambia poco y no hay rebote en la fase 4. [[K1 s. 177]]',
         et: [['m', 8, 107, 'Onda cuadrada', 'middle'], ['h', 8, 77, 'La FC cambia poco', 'middle'], ['m', 19, 94, 'PAM sin rebote', 'start']] },
     };
     let sec = 'normal', onceki = 'normal', mf = 1, tCiz = 30;
@@ -615,7 +615,7 @@
     function ciz() {
       dar = W.dar();
       G = dar ? grafik({ x0: 40, x1: 350, mT: 54, mB: 154, hT: 176, hB: 270 }) : grafik({ x0: 44, x1: 410, mT: 54, mB: 148, hT: 170, hB: 262 });
-      kutu.innerHTML = `<svg class="f41-svg" viewBox="0 0 ${dar ? 360 : 420} ${dar ? 300 : 290}" role="img" aria-label="Respuesta de la PAM y la frecuencia cardíaca a la maniobra de Valsalva; comparación con la normal">
+      kutu.innerHTML = `<svg class="f41-svg" viewBox="0 0 ${dar ? 360 : 420} ${dar ? 300 : 290}" role="img" aria-label="Respuesta de la PAM y la frecuencia cardiaca a la maniobra de Valsalva; comparación con la normal">
         ${G.s}<path class="f41-normk" data-o="nm"/><path class="f41-normk" data-o="nh"/>
         <path class="f41-cmap" data-o="cm"/><path class="f41-chr" data-o="ch"/><g data-o="et"></g></svg>`;
       ['nm', 'nh', 'cm', 'ch', 'et'].forEach((k) => { E[k] = kutu.querySelector(`[data-o="${k}"]`); });

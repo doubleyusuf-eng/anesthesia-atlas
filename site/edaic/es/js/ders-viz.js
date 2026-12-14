@@ -103,7 +103,7 @@
       ['sol', 'Respiratorio', 'Pulmones y vías respiratorias.'],
       ['kv', 'Cardiovascular', 'Corazón y vasos sanguíneos: arterias, arteriolas, capilares, vénulas y venas. La circulación se divide en dos circuitos: sistémico y pulmonar.'],
       ['sin', 'Nervioso', 'Neuronas que conducen señales eléctricas y células de soporte (glía). Anatómicamente, sistema nervioso central (cerebro, médula espinal) y periférico (nervios periféricos, ganglios, receptores sensitivos). El sistema periférico se divide funcionalmente en una rama aferente (lleva la sensibilidad al cerebro) y otra eferente (lleva los estímulos motores desde el cerebro). El sistema somático comprende los componentes bajo control consciente; el sistema autónomo regula las vísceras y se divide en simpático y parasimpático; el sistema entérico es una red semiautónoma que dirige la digestión.'],
-      ['kas', 'Músculo', 'Tres tipos de músculo: esquelético, cardíaco y liso.'],
+      ['kas', 'Músculo', 'Tres tipos de músculo: esquelético, cardiaco y liso.'],
       ['isk', 'Esquelético', 'El armazón del cuerpo: hueso, ligamento y cartílago.'],
       ['deri', 'Piel (tegumento)', 'La piel y sus anejos: pelos, uñas, glándulas sebáceas y sudoríparas. Es una barrera importante frente a los microorganismos y la pérdida de agua; también participa en la termorregulación y en la sensibilidad.'],
       ['sind', 'Digestivo', 'El tubo digestivo desde la boca hasta el ano y los órganos accesorios: glándulas salivales, hígado, páncreas y vesícula biliar.'],

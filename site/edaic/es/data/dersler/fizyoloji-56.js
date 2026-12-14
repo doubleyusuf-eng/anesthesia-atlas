@@ -194,7 +194,7 @@ SAYFALAR['dersler/fizyoloji/56'] = {
   <div data-viz="tamam" data-bolum="56"></div>
   <nav class="ders-gec" aria-label="Entre capítulos">
     <a href="#/dersler/fizyoloji/ek55">← Lección complementaria · Reflejos medulares, tono muscular y postura</a>
-    <a href="#/dersler/fizyoloji/57">Siguiente: Capítulo 57 · Músculo cardíaco →</a>
+    <a href="#/dersler/fizyoloji/57">Siguiente: Capítulo 57 · Músculo cardiaco →</a>
   </nav>
 </section>`,
 };

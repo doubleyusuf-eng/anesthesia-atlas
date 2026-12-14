@@ -50,7 +50,7 @@
         + S.t(x+w, y+31, 'Tiempo →', { a: 'end', c: 'm' });
     },
     metin: p => p.yanit === 'net'
-      ? 'La estimulación simpática aumenta la adrenalina y la noradrenalina circulantes. Esta respuesta enmascara la leve depresión miocárdica directa. El pulso se acelera y aumentan el gasto cardíaco y la presión arterial. [[K3 s. 117]]'
+      ? 'La estimulación simpática aumenta la adrenalina y la noradrenalina circulantes. Esta respuesta enmascara la leve depresión miocárdica directa. El pulso se acelera y aumentan el gasto cardiaco y la presión arterial. [[K3 s. 117]]'
       : 'Compare el intervalo entre latidos y la presión arterial antes y después de administrar ketamina. [[K3 s. 117]]',
   });
 

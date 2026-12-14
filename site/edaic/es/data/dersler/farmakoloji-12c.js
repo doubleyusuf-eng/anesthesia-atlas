@@ -13,9 +13,9 @@ VERI.sorular['far12c-2'] = {
   no: 2, kok: 'Inicio, efectos circulatorios y excreción de los aminoesteroides', kagit: 'Paper A · Farmacología', kaynak: '[[K3 s. 193–196]]',
   onermeler: [
     { t: 'El inicio rápido del rocuronio se debe a su alta potencia.', d: false, n: 'Una potencia baja exige una dosis mayor, y el mayor gradiente de concentración acelera la difusión hacia la unión. [[K3 s. 195]]' },
-    { t: 'El vecuronio puede no contrarrestar la bradicardia asociada al fentanilo.', d: true, n: 'El vecuronio no tiene efecto cardíaco directo. [[K3 s. 193]]' },
+    { t: 'El vecuronio puede no contrarrestar la bradicardia asociada al fentanilo.', d: true, n: 'El vecuronio no tiene efecto cardiaco directo. [[K3 s. 193]]' },
     { t: 'La principal vía de excreción del pancuronio sin cambios es la bilis.', d: false, n: 'El fármaco original pasa sobre todo a la orina y sus metabolitos a la bilis. [[K3 s. 196]]' },
-    { t: 'El pancuronio provoca taquicardia al bloquear los receptores muscarínicos cardíacos.', d: true, n: 'El aumento de la frecuencia cardíaca se explica por el bloqueo muscarínico cardíaco. [[K3 s. 196]]' },
+    { t: 'El pancuronio provoca taquicardia al bloquear los receptores muscarínicos cardiacos.', d: true, n: 'El aumento de la frecuencia cardiaca se explica por el bloqueo muscarínico cardiaco. [[K3 s. 196]]' },
     { t: 'Al aumentar la dosis de rocuronio, se acorta la duración del efecto.', d: false, n: 'Con dosis altas el inicio se acelera, pero el efecto se prolonga de forma notable. [[K3 s. 195]]' }
   ]
 };
@@ -90,7 +90,7 @@ ${tablo('Interacciones con fármacos', ['Agente','Bloqueo','Mecanismo'], [
 <article class="card a12c-kart"><h3>Rocuronio</h3><ul class="a12c-liste">
 <li><b>Estructura y presentación.</b> Se desarrolló a partir del vecuronio y su estructura difiere en cuatro posiciones. [[K3 s. 195]] Cada 5 ml de la solución incolora contienen 50 mg. [[K3 s. 195]]</li>
 <li><b>Dosis y duración.</b> Con 0,6 mg/kg se logran condiciones de intubación en 100–120 segundos. [[K3 s. 195]] Con 0,9–1,2 mg/kg el tiempo puede bajar a 60 segundos, pero la relajación se prolonga de forma notable. [[K3 s. 195]]</li>
-<li><b>Circulación y reversión.</b> Al igual que el vecuronio, el rocuronio tiene efectos circulatorios mínimos, aunque con dosis altas puede aumentar la frecuencia cardíaca. [[K3 s. 196]] El bloqueo puede revertirse con anticolinesterásicos o con sugammadex. [[K3 s. 195]]</li>
+<li><b>Circulación y reversión.</b> Al igual que el vecuronio, el rocuronio tiene efectos circulatorios mínimos, aunque con dosis altas puede aumentar la frecuencia cardiaca. [[K3 s. 196]] El bloqueo puede revertirse con anticolinesterásicos o con sugammadex. [[K3 s. 195]]</li>
 <li><b>Excreción.</b> Aunque pueden formarse algunos metabolitos desacetilados, la mayor parte pasa sin cambios a la bilis y una proporción menor a la orina. [[K3 s. 196]] En la insuficiencia hepática y renal el efecto puede prolongarse. [[K3 s. 196]]</li></ul></article>
 <article class="card a12c-kart"><h3>Pancuronio</h3><ul class="a12c-liste">
 <li><b>Presentación y perfil temporal.</b> La solución incolora de este aminoesteroide bicuaternario contiene 4 mg en 2 ml y se conserva a 4 °C. [[K3 s. 196]] Con 0,1 mg/kg las condiciones de intubación se logran en 90–150 segundos y el efecto dura unos 45 minutos. [[K3 s. 196]]</li>

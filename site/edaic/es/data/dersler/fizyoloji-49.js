@@ -6,7 +6,7 @@ VERI.sorular['fiz49-1'] = {
   no: 1, kok: 'Sobre la presión intracraneal (PIC) y su medición:', kagit: 'Paper A · fisiología, capítulo 49', kaynak: '[[K1 s. 206]]',
   onermeler: [
     { t: 'El drenaje ventricular externo (DVE) mide con exactitud la PIC mientras drena LCR.', d: false, n: 'Falso. Para medir la PIC hay que pinzar el DVE; durante la medición no se puede drenar LCR. [[K1 s. 206]]' },
-    { t: 'En un adulto normal en reposo y en decúbito supino, la PIC es de 5–15 mmHg.', d: true, n: 'Verdadero. La PIC también fluctúa con los ciclos cardíaco y respiratorio. [[K1 s. 206]]' },
+    { t: 'En un adulto normal en reposo y en decúbito supino, la PIC es de 5–15 mmHg.', d: true, n: 'Verdadero. La PIC también fluctúa con los ciclos cardiaco y respiratorio. [[K1 s. 206]]' },
     { t: 'Las sondas subaracnoideas y subdurales miden con más exactitud que el DVE, pero sus tasas de infección son altas.', d: false, n: 'Falso. Las tasas de infección son bajas, pero son menos exactas, tienden a obstruirse, requieren lavados regulares y hoy están en gran parte abandonadas. [[K1 s. 206]]' },
     { t: 'En el cerebro normal, toser, hacer esfuerzo y estornudar pueden elevar la PIC de forma transitoria hasta 50 mmHg.', d: true, n: 'Verdadero. Estas elevaciones son transitorias. [[K1 s. 206]]' },
     { t: 'Si se produce una deriva en la medición de la sonda intraparenquimatosa con el uso prolongado, puede ponerse a cero de nuevo in situ.', d: false, n: 'Falso. La sonda se pone a cero al colocarla y no puede recalibrarse in situ; solo mide la presión del tejido donde está. [[K1 s. 206]]' },
@@ -55,7 +55,7 @@ SAYFALAR['dersler/fizyoloji/49'] = {
     <p class="viz-foot">Corte coronal esquemático; la forma de la curva es representativa. Los valores de 5–15 y 50 mmHg proceden del libro [[K1 s. 206]].</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>La PIC fluctúa con los ciclos cardíaco y respiratorio; incluso en el cerebro normal, toser, hacer esfuerzo y estornudar la elevan de forma transitoria hasta 50 mmHg. [[K1 s. 206]]</p>
+    <p>La PIC fluctúa con los ciclos cardiaco y respiratorio; incluso en el cerebro normal, toser, hacer esfuerzo y estornudar la elevan de forma transitoria hasta 50 mmHg. [[K1 s. 206]]</p>
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>Método</th><th>Ventaja</th><th>Inconveniente</th></tr></thead>
       <tbody>
@@ -102,10 +102,10 @@ SAYFALAR['dersler/fizyoloji/49'] = {
   <h2>Tríada de Cushing y enclavamiento</h2>
   <p class="intro">La respuesta de Cushing es una respuesta tardía al aumento de la PIC: como PPC = PAM − PIC, mientras la PIC sube la única manera de perfundir el tronco encefálico es elevar la PAM. [[K1 s. 207]]</p>
   <div class="viz" style="margin-top:14px">
-    <div class="viz-head"><h3>PAM, PPC y frecuencia cardíaca mientras sube la PIC</h3></div>
+    <div class="viz-head"><h3>PAM, PPC y frecuencia cardiaca mientras sube la PIC</h3></div>
     <div data-viz="f49_cushing"></div>
     <p class="viz-cap" aria-live="polite"><b>1 · Inicio.</b> PIC normal, PPC = PAM − PIC suficiente; la autorregulación mantiene constante el FSC. Avance paso a paso. [[K1 s. 207]]</p>
-    <p class="viz-foot">Modelo: los valores de PAM, PIC y frecuencia cardíaca son representativos; el umbral de PPC de 50 mmHg y el FSC de 50 mL/100 g/min proceden del libro [[K1 s. 207]].</p>
+    <p class="viz-foot">Modelo: los valores de PAM, PIC y frecuencia cardiaca son representativos; el umbral de PPC de 50 mmHg y el FSC de 50 mL/100 g/min proceden del libro [[K1 s. 207]].</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
     <p>Cuando la PPC desciende por debajo de 50 mmHg, las arteriolas cerebrales están al máximo de su dilatación, falla la autorregulación y el FSC cae por debajo del valor «normal» de 50 mL/100 g/min (capítulo 48). Cuando el tronco encefálico entra en isquemia, el área vasomotora aumenta mucho la salida simpática; la intensa vasoconstricción de las arteriolas sistémicas produce hipertensión y restablece el flujo del tronco encefálico. Los barorreceptores arteriales responden a esta hipertensión con una bradicardia refleja. [[K1 s. 207]]</p>

@@ -33,19 +33,19 @@ VERI.sorular['far09c-3'] = {
 const A09C_NAV = [['ketamin','Ketamina'], ['etomidat','Etomidato'], ['kinetik','Cinética'], ['p1','Part I'], ['p2','Part II'], ['ozet','Resumen']];
 SAYFALAR['dersler/farmakoloji/09c'] = {
   grup: 'dersler', eyebrow: 'Farmacología · Parte 2 · Capítulo 9 · Lección 09c', baslik: 'Ketamina y etomidato',
-  lede: 'Durante la inducción con ketamina aumentan la frecuencia cardíaca y la presión arterial, mientras que con etomidato la circulación se conserva en gran medida. [[K3 s. 117–118]]',
+  lede: 'Durante la inducción con ketamina aumentan la frecuencia cardiaca y la presión arterial, mientras que con etomidato la circulación se conserva en gran medida. [[K3 s. 117–118]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En esta lección">${A09C_NAV.map(([id,ad], i) => `<button type="button" data-scroll="a09c-${id}"><span>${String(i+1).padStart(2,'0')}</span>${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="a09c-ketamin">
   <h2>Ketamina</h2>
   <p class="intro">El efecto directo de la ketamina sobre el corazón y la respuesta circulatoria observada en el paciente van en direcciones opuestas. [[K3 s. 117]]</p>
-  <div class="viz"><div class="viz-head"><h3>¿Cómo aumenta la ketamina la frecuencia cardíaca y el gasto cardíaco?</h3></div><div data-viz="a09c_kalp"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Esquemático/cualitativo. [[K3 s. 117]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>¿Cómo aumenta la ketamina la frecuencia cardiaca y el gasto cardiaco?</h3></div><div data-viz="a09c_kalp"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Esquemático/cualitativo. [[K3 s. 117]]</p></div>
   <p>Con esta estimulación indirecta aumenta también la demanda de oxígeno del miocardio, pero la ketamina no parece desencadenar arritmias. [[K3 s. 117]]</p>
   <div class="cols">
     <div class="card"><h3>Formulación e isómeros</h3><ul>
       <li>Es un derivado de la fenciclidina. [[K3 s. 116]] Forma una solución ácida en agua (pH 3,5–5,5). [[K3 s. 116]] Sus concentraciones son de 10, 50 y 100 mg/ml. [[K3 s. 116]]</li>
       <li>Se presenta como mezcla racémica o como enantiómero S(+) puro. [[K3 s. 116]] La S(+) es de dos a tres veces más potente que la forma R(−). [[K3 s. 116]]</li>
-      <li>In vitro, la S(+) produce menos depresión cardíaca directa que la R(−). [[K3 s. 117]] La ketamina racémica bloquea los canales de potasio sensibles al ATP, que desempeñan un papel fundamental en el precondicionamiento isquémico. [[K3 s. 117]] Como la S(+) no bloquea estos canales, se considera ventajosa en la cardiopatía isquémica. [[K3 s. 117]]</li>
+      <li>In vitro, la S(+) produce menos depresión cardiaca directa que la R(−). [[K3 s. 117]] La ketamina racémica bloquea los canales de potasio sensibles al ATP, que desempeñan un papel fundamental en el precondicionamiento isquémico. [[K3 s. 117]] Como la S(+) no bloquea estos canales, se considera ventajosa en la cardiopatía isquémica. [[K3 s. 117]]</li>
     </ul></div>
     <div class="card"><h3>Vía de administración y finalidad</h3><ul>
       <li><b>Inducción.</b> Intravenosa (IV) 1–2 mg/kg o intramuscular 5–10 mg/kg. [[K3 s. 116]]</li>
@@ -80,8 +80,8 @@ SAYFALAR['dersler/farmakoloji/09c'] = {
   <h3>Compare los agentes de inducción</h3>
   <div class="tbl-wrap a09c-tablo"><table class="tbl"><caption>Tendencias típicas de la Tabla 9.3. La flecha doble indica un cambio más marcado y → indica que se conserva en gran medida. [[K3 s. 117]]</caption>
   <thead><tr><th scope="col">Característica</th><th scope="col">Ketamina</th><th scope="col">Etomidato</th><th scope="col">Tiopental</th><th scope="col">Propofol</th></tr></thead><tbody>
-  <tr><th scope="row">Presión arterial y gasto cardíaco</th><td data-ilac="Ketamin">↑</td><td data-ilac="Etomidat">→</td><td data-ilac="Tiyopental">↓</td><td data-ilac="Propofol">↓↓</td></tr>
-  <tr><th scope="row">Frecuencia cardíaca</th><td data-ilac="Ketamin">↑</td><td data-ilac="Etomidat">→</td><td data-ilac="Tiyopental">↑</td><td data-ilac="Propofol">↓ o →</td></tr>
+  <tr><th scope="row">Presión arterial y gasto cardiaco</th><td data-ilac="Ketamin">↑</td><td data-ilac="Etomidat">→</td><td data-ilac="Tiyopental">↓</td><td data-ilac="Propofol">↓↓</td></tr>
+  <tr><th scope="row">Frecuencia cardiaca</th><td data-ilac="Ketamin">↑</td><td data-ilac="Etomidat">→</td><td data-ilac="Tiyopental">↑</td><td data-ilac="Propofol">↓ o →</td></tr>
   <tr><th scope="row">Resistencia vascular sistémica</th><td data-ilac="Ketamin">→</td><td data-ilac="Etomidat">→</td><td data-ilac="Tiyopental">↑ o ↓</td><td data-ilac="Propofol">↓↓</td></tr>
   <tr><th scope="row">Frecuencia respiratoria</th><td data-ilac="Ketamin">↑</td><td data-ilac="Etomidat">↓</td><td data-ilac="Tiyopental">↓</td><td data-ilac="Propofol">↓</td></tr>
   <tr><th scope="row">Presión intracraneal e intraocular</th><td data-ilac="Ketamin">↑</td><td data-ilac="Etomidat">→</td><td data-ilac="Tiyopental">↓</td><td data-ilac="Propofol">↓</td></tr>
@@ -112,12 +112,12 @@ SAYFALAR['dersler/farmakoloji/09c'] = {
   <div class="card soe-soru"><span class="tag basic">Pregunta inicial</span><p><b>Compare la ketamina y el etomidato en cuanto a sus dosis de inducción IV y sus respuestas circulatorias. ¿Por qué el perfil circulatorio del etomidato no basta para decidir en un paciente en mal estado general?</b></p></div>
   <h3>Esquema de respuesta</h3><ol class="iskelet">
     <li>La dosis de inducción IV es de 1–2 mg/kg para la ketamina y de 0,3 mg/kg para el etomidato. [[K3 s. 116]] [[K3 s. 118]]</li>
-    <li>Con la ketamina, la estimulación simpática enmascara la leve depresión miocárdica directa y aumentan la frecuencia cardíaca y el gasto cardíaco. [[K3 s. 117]]</li>
+    <li>Con la ketamina, la estimulación simpática enmascara la leve depresión miocárdica directa y aumentan la frecuencia cardiaca y el gasto cardiaco. [[K3 s. 117]]</li>
     <li>Con el etomidato se conservan en gran medida la presión arterial, la contractilidad miocárdica y el aporte de oxígeno al miocardio. [[K3 s. 118]]</li>
     <li>El etomidato inhibe dos hidroxilasas y reduce la síntesis de cortisol y de aldosterona. [[K3 s. 118]]</li>
     <li>El perjuicio de la supresión de esteroides puede ser más importante en el paciente en mal estado general. [[K3 s. 119]] En pacientes sépticos de cuidados intensivos, la infusión para sedación se ha asociado a un aumento de la mortalidad. [[K3 s. 118]]</li>
   </ol>
-  <div class="cols"><div class="note"><b>Dibuje.</b> Dibuje las vías que van de la estimulación simpática al aumento del gasto cardíaco con la ketamina y de la inhibición de las hidroxilasas a la disminución de la síntesis de esteroides con el etomidato. [[K3 s. 117–118]]</div><div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Cómo modifica la ketamina S(+) los fenómenos del despertar? [[K3 s. 117]] ¿Qué proceso pone fin al efecto del etomidato? [[K3 s. 119]]</div></div>
+  <div class="cols"><div class="note"><b>Dibuje.</b> Dibuje las vías que van de la estimulación simpática al aumento del gasto cardiaco con la ketamina y de la inhibición de las hidroxilasas a la disminución de la síntesis de esteroides con el etomidato. [[K3 s. 117–118]]</div><div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Cómo modifica la ketamina S(+) los fenómenos del despertar? [[K3 s. 117]] ¿Qué proceso pone fin al efecto del etomidato? [[K3 s. 119]]</div></div>
 </section>
 <section class="wrap blk ders-sec" id="a09c-ozet">
   <h2>Resumen</h2><ul class="ozet">

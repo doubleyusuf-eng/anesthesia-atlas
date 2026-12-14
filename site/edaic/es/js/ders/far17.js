@@ -153,7 +153,7 @@
   });
 
   VIZ.a17_metil = el => scene(el, 'Retroalimentación presináptica', [
-    ['on', 'Con metildopa', 'La metildopa atraviesa la barrera hematoencefálica. La α-metilnoradrenalina formada en el cerebro (cociente α₂:α₁ de 10:1) estimula el receptor α₂ presináptico en el núcleo del tracto solitario. Disminuyen la liberación de noradrenalina y el tono simpático; baja la resistencia vascular sistémica y el gasto cardíaco no cambia pese a la bradicardia relativa. [[K3 s. 275]]'],
+    ['on', 'Con metildopa', 'La metildopa atraviesa la barrera hematoencefálica. La α-metilnoradrenalina formada en el cerebro (cociente α₂:α₁ de 10:1) estimula el receptor α₂ presináptico en el núcleo del tracto solitario. Disminuyen la liberación de noradrenalina y el tono simpático; baja la resistencia vascular sistémica y el gasto cardiaco no cambia pese a la bradicardia relativa. [[K3 s. 275]]'],
     ['off', 'Sin fármaco', 'Las vesículas de la terminal presináptica liberan noradrenalina. [[K3 s. 273]]'],
   ], (S, t, mode) => {
     const on = mode === 'on';

@@ -15,7 +15,7 @@ VERI.sorular['fiz40-1'] = {
 VERI.sorular['fiz40-2'] = {
   no: 2, kok: 'Sobre los reflejos de Bainbridge, quimiorreceptor y de Cushing:', kagit: 'Paper A · fisiología, Capítulo 40', kaynak: '[[K1 s. 171–172]]',
   onermeler: [
-    { t: 'En la arritmia sinusal respiratoria la frecuencia cardíaca aumenta en la inspiración y disminuye en la espiración.', d: true, n: 'Verdadero. En la inspiración, la presión intratorácica negativa aumenta transitoriamente el retorno venoso a la aurícula derecha y estimula los mecanorreceptores de baja presión. [[K1 s. 171]]' },
+    { t: 'En la arritmia sinusal respiratoria la frecuencia cardiaca aumenta en la inspiración y disminuye en la espiración.', d: true, n: 'Verdadero. En la inspiración, la presión intratorácica negativa aumenta transitoriamente el retorno venoso a la aurícula derecha y estimula los mecanorreceptores de baja presión. [[K1 s. 171]]' },
     { t: 'En el reflejo de Bainbridge, la mayor salida simpática también llega a los ventrículos y a los vasos periféricos.', d: false, n: 'Falso. La salida simpática aumenta solo hacia el nodo sinoauricular; no llega a los ventrículos ni a los vasos periféricos, y el resultado es una taquicardia aislada. [[K1 s. 171]]' },
     { t: 'Los cuerpos aórticos detectan el pH arterial bajo igual que los cuerpos carotídeos.', d: false, n: 'Falso. La PaO₂ baja y la PaCO₂ alta estimulan ambos cuerpos; el pH bajo estimula solo los cuerpos carotídeos. [[K1 s. 171]]' },
     { t: 'La contracción uterina que persiste tras el parto devuelve a la circulación materna unos 500 mL de sangre.', d: true, n: 'Verdadero. El aumento de la PVC distiende la pared de la aurícula derecha y produce taquicardia por el reflejo de Bainbridge (autotransfusión uterina). [[K1 s. 171]]' },
@@ -92,13 +92,13 @@ SAYFALAR['dersler/fizyoloji/40'] = {
 </section>
 
 <section class="wrap blk ders-sec" id="d40-bainbridge">
-  <h2>Reflejo de Bainbridge: al aumentar la PVC, solo aumenta la frecuencia cardíaca</h2>
+  <h2>Reflejo de Bainbridge: al aumentar la PVC, solo aumenta la frecuencia cardiaca</h2>
   <p class="intro">Cuando se estiran los mecanorreceptores de baja presión de las grandes venas y de la pared de la aurícula derecha (AD) donde desembocan las venas cavas superior e inferior, aparece una taquicardia aislada. [[K1 s. 171]]</p>
   <div class="viz" style="margin-top:14px">
-    <div class="viz-head"><h3>Retorno venoso, estiramiento auricular y frecuencia cardíaca</h3></div>
+    <div class="viz-head"><h3>Retorno venoso, estiramiento auricular y frecuencia cardiaca</h3></div>
     <div data-viz="f40_bainbridge"></div>
     <p class="viz-cap" aria-live="polite"><b>Arritmia sinusal respiratoria.</b> En la inspiración, la presión intratorácica negativa aumenta transitoriamente el retorno venoso a la AD; la AD se estira y la FC aumenta. En la espiración la FC disminuye. [[K1 s. 171]]</p>
-    <p class="viz-foot">Esquemático; los cambios de la frecuencia cardíaca y de la PVC son representativos. La cifra de ≈ 500 mL de sangre uteroplacentaria procede del libro [[K1 s. 171]].</p>
+    <p class="viz-foot">Esquemático; los cambios de la frecuencia cardiaca y de la PVC son representativos. La cifra de ≈ 500 mL de sangre uteroplacentaria procede del libro [[K1 s. 171]].</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
     <p>El aumento de la PVC eleva la frecuencia de PA de los receptores; la señal llega al SNC por el vago. El centro vasomotor aumenta la salida simpática solo hacia el nodo sinoauricular, no hacia los ventrículos ni los vasos periféricos: la contractilidad y la RVS no cambian y solo sube la FC. [[K1 s. 171]]</p>
@@ -127,7 +127,7 @@ SAYFALAR['dersler/fizyoloji/40'] = {
 
 <section class="wrap blk ders-sec" id="d40-ani">
   <h2>Hemorragia: la respuesta refleja de los primeros segundos</h2>
-  <p class="intro">En la hemorragia disminuye el volumen circulante, bajan la presión media de llenado sistémico y el retorno venoso, y a continuación descienden el gasto cardíaco y la PAM; los reflejos redirigen en segundos la sangre hacia los órganos vitales. [[K1 s. 172]]</p>
+  <p class="intro">En la hemorragia disminuye el volumen circulante, bajan la presión media de llenado sistémico y el retorno venoso, y a continuación descienden el gasto cardiaco y la PAM; los reflejos redirigen en segundos la sangre hacia los órganos vitales. [[K1 s. 172]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Flujo de los órganos durante la vasoconstricción simpática</h3></div>
     <div data-viz="f40_dagilim"></div>
@@ -174,7 +174,7 @@ SAYFALAR['dersler/fizyoloji/40'] = {
     <p class="viz-foot">Las curvas de FC y PAS son esquemáticas; los límites de las clases y los indicadores proceden de la Tabla 40.1 [[K1 s. 173]].</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>Una pérdida de este nivel indica el paso del volumen estresado (stressed volume: la parte que distiende la pared del vaso) al volumen no estresado (unstressed volume: la parte que solo llena la luz). En el shock descompensado se producen vasodilatación paradójica y disminución de la taquicardia, probablemente por la señal de opioides endógenos. El resultado es isquemia miocárdica, depresión cardíaca y un descenso rápido de la PAM. [[K1 s. 173]]</p>
+    <p>Una pérdida de este nivel indica el paso del volumen estresado (stressed volume: la parte que distiende la pared del vaso) al volumen no estresado (unstressed volume: la parte que solo llena la luz). En el shock descompensado se producen vasodilatación paradójica y disminución de la taquicardia, probablemente por la señal de opioides endógenos. El resultado es isquemia miocárdica, depresión cardiaca y un descenso rápido de la PAM. [[K1 s. 173]]</p>
   </div>
   <div class="tbl-wrap" style="margin-top:14px">
     <table class="tbl">
@@ -210,7 +210,7 @@ SAYFALAR['dersler/fizyoloji/40'] = {
   <div class="card soe-soru"><span class="tag basic">Pregunta inicial · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«Un paciente de 70 kg pierde con rapidez 1 L de sangre. Explique la respuesta fisiológica del organismo a esta pérdida, desde los primeros segundos hasta las semanas siguientes».</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de un SOE 1. Tiempo de preparación: 10 minutos.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
-    <li><b>Defina el problema.</b> Volumen ↓ → presión media de llenado sistémico y retorno venoso ↓ → gasto cardíaco y PAM ↓ → presión de perfusión de los órganos ↓. 1 L (intervalo de 750–1500 mL): clase 2, shock compensado (PAS normal, PAD alta, FC &gt; 100/min). [[K1 s. 172–173]]</li>
+    <li><b>Defina el problema.</b> Volumen ↓ → presión media de llenado sistémico y retorno venoso ↓ → gasto cardiaco y PAM ↓ → presión de perfusión de los órganos ↓. 1 L (intervalo de 750–1500 mL): clase 2, shock compensado (PAS normal, PAD alta, FC &gt; 100/min). [[K1 s. 172–173]]</li>
     <li><b>Detección.</b> Barorreceptores del seno carotídeo (IX) y del arco aórtico (X) y mecanorreceptores de baja presión de la AD; en el centro vasomotor predomina el área presora. [[K1 s. 170, 172]]</li>
     <li><b>Respuesta inmediata (segundos).</b> Taquicardia proporcional a la pérdida, contractilidad ↑, vasoconstricción arteriolar (flujo de piel, intestino y músculo ↓; cerebro, corazón y riñón protegidos por autorregulación; lactato → pH ↓ → taquipnea), venoconstricción de las venas de capacitancia. [[K1 s. 172]]</li>
     <li><b>Respuesta temprana (minutos–horas).</b> Relleno transcapilar ≈ 500 mL/30 min; efecto osmótico de la glucosa; FSR y TFG ↓; SRAA ↑, PNA/BNP ↓, ADH (vasopresora, conducto colector, sed), cortisol. [[K1 s. 172–173]]</li>

@@ -72,7 +72,7 @@
         + yol(S,`M${x} 48 H${son} V82 H${x}Z`,'clin-soft','clin')
         + yol(S,`M${x} ${65-r} H${son} V${65+r} H${x}Z`,'paper','clin',1)
         + '<g opacity="'+(faz < sistol ? .2 : 1)+'">'+S.akis(arter,t,{renk:'accent',n:5,hiz:.3})+'</g>'
-        + S.t(x,119,'Ciclo cardíaco',{c:'b'})
+        + S.t(x,119,'Ciclo cardiaco',{c:'b'})
         + yol(S,`M${x} 139 H${sinir}`,'none','clin',10)
         + yol(S,`M${sinir} 139 H${son}`,'none','basic',10)
         + S.daire(x+(son-x)*faz,139,6,{renk:'ink',dolgu:'paper'})

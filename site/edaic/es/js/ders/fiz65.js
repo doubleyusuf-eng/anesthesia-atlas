@@ -72,7 +72,7 @@
           s = box(250, 70, 170, 150) +
             `<rect class="f65-va" x="20" y="103" width="230" height="14" rx="7"/><rect class="f65-vp" x="100" y="192" width="150" height="26" rx="13"/><rect class="f65-vh" x="420" y="130" width="180" height="30" rx="15"/>` +
             T(20, 80, ['Arterias hepáticas', '500 mL/min · ⅓ del flujo'], { a: 'start', c: 'b' }) +
-            T(425, 96, ['Vena hepática · 1500 mL/min', '25% del gasto cardíaco'], { a: 'start', c: 'b' }) +
+            T(425, 96, ['Vena hepática · 1500 mL/min', '25% del gasto cardiaco'], { a: 'start', c: 'b' }) +
             T(110, 238, ['Vena porta', '1000 mL/min'], { a: 'start', c: 'b' }) +
             [150, 178, 206, 234].map((y, i) => `<rect class="f65-chip" x="4" y="${y}" width="92" height="22" rx="6"/>` + T(50, y + 15, ['Intestinos', 'Estómago', 'Bazo', 'Páncreas'][i]) + `<path class="f65-ok" d="M96 ${y + 11} L108 205"/>`).join('') +
             T(4, 276, 'conecta dos sistemas capilares', { a: 'start', c: 'm' }) +
@@ -92,7 +92,7 @@
             `<path class="f65-ok" d="M290 54 L290 62"/>` + T(8, 22, ['conecta dos', 'sistemas capilares'], { a: 'start', c: 'm' }) +
             T(112, 90, ['Arterias hepáticas', '500 mL/min', '⅓ del flujo'], { a: 'start', c: 'b' }) + T(268, 90, ['Vena porta', '1000 mL/min'], { a: 'end', c: 'b' }) +
             `<rect class="f65-rozet" x="8" y="124" width="84" height="19" rx="6"/>` + T(50, 137, 'SaO₂ alta') + badge(150, 128, 112, 38) +
-            T(218, 308, ['Vena hepática · 1500 mL/min', '25% del gasto cardíaco'], { a: 'start', c: 'b' }) +
+            T(218, 308, ['Vena hepática · 1500 mL/min', '25% del gasto cardiaco'], { a: 'start', c: 'b' }) +
             `<rect class="f65-ob a" x="20" y="378" width="175" height="26" rx="4"/><rect class="f65-ob p" x="195" y="378" width="175" height="26" rx="4"/>` + T(107, 395, 'arteria: mitad del oxígeno') + T(282, 395, 'porta: mitad del oxígeno') +
             '<g class="f65-p"></g>';
           defs = [

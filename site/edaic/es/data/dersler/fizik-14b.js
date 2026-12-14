@@ -32,7 +32,7 @@ VERI.sorular['fk14b-3'] = {
 
 const FK14B_NAV = [
   ['uretec', 'Suministro de gas'], ['koruk', 'Máquina de anestesia'], ['akim', 'Flujo y PEEP'],
-  ['soluk', 'Obligatoria y espontánea'], ['hedef', 'Modos avanzados'], ['osilasyon', 'HFOV'], ['niv', 'Mascarilla y cánula'],
+  ['soluk', 'Obligatoria y espontánea'], ['hedef', 'Modos avanzados'], ['osilasyon', 'VAFO'], ['niv', 'Mascarilla y cánula'],
   ['zirh', 'Presión negativa'], ['p1', 'Part I'], ['p2', 'Part II'], ['ozet', 'Resumen'],
 ];
 SAYFALAR['dersler/fizik/14b'] = {
@@ -127,7 +127,7 @@ SAYFALAR['dersler/fizik/14b'] = {
 <p>Tras una ventilación prolongada, la cicatrización y la fibrosis del pulmón pueden deberse en parte a los mediadores inflamatorios liberados por la insuflación repetida de los alvéolos. [[K6 s. 257]] El libro denomina volutrauma a este daño por volumen. [[K6 s. 257]]</p>
 <ol class="iskelet"><li>En la VAFO, los alvéolos se abren primero con una presión relativamente alta. [[K6 s. 257]] Después se administran hasta 900 respiraciones de pequeño volumen por minuto sobre una presión media elevada en la vía aérea. [[K6 s. 257]]</li>
 <li>El volumen corriente suele ser incluso menor que el volumen del espacio muerto y, pese a ello, la eliminación de dióxido de carbono es suficiente en la mayoría de los pacientes. [[K6 s. 257]] Una presión media elevada y sostenida en la vía aérea puede mejorar la oxigenación. [[K6 s. 257]]</li>
-<li>El intercambio de gases no se ha explicado por completo; pueden intervenir a la vez el efecto Pendelluft, el flujo másico directo y la mezcla de gases debida al movimiento cardíaco. [[K6 s. 257–258]]</li></ol>
+<li>El intercambio de gases no se ha explicado por completo; pueden intervenir a la vez el efecto Pendelluft, el flujo másico directo y la mezcla de gases debida al movimiento cardiaco. [[K6 s. 257–258]]</li></ol>
 <details class="fk14b-sinama"><summary>¿Cómo puede explicarse el intercambio de gases con un volumen corriente inferior al volumen del espacio muerto?</summary>
 <p>Explique por separado la oxigenación y la eliminación de dióxido de carbono. [[K6 s. 257–258]] El mantenimiento de una presión media elevada en la vía aérea se asocia con una mejor oxigenación. [[K6 s. 257]] Aunque un solo volumen corriente no baste para ventilar el espacio muerto, el dióxido de carbono suele poder eliminarse. [[K6 s. 257]] Ninguno de los mecanismos propuestos de movimiento y mezcla de gases se presenta en el libro como explicación definitiva por sí solo. [[K6 s. 257–258]]</p></details>
 <p>El libro describe el uso de la VAFO sobre todo en cuidados intensivos pediátricos y en la hipoxemia por neumonía grave o SDRA. [[K6 s. 257–258]] En la evaluación de la evidencia del libro, salvo el beneficio de los volúmenes corrientes pequeños en el SDRA, no hay pruebas convincentes de que un modo de ventilación sea superior a otro. [[K6 s. 258]] En la elección influyen tanto la patología del paciente como la preferencia del médico y su familiaridad con el aparato. [[K6 s. 258]]</p>
@@ -152,7 +152,7 @@ SAYFALAR['dersler/fizik/14b'] = {
 <li><b>Coraza torácica (cuirass).</b> En dispositivos como el Hayek MRTX se usa una placa que se ajusta herméticamente sobre la pared torácica anterior. [[K6 s. 259]] No se necesita una vía aérea artificial para ventilar, aunque puede hacer falta aparte para proteger la vía aérea. [[K6 s. 259]]</li></ul>
 <details class="fk14b-sinama"><summary>¿Cómo cambia la coraza el problema del acceso?</summary>
 <p>En el pulmón de acero, para obtener la diferencia de presión que genere el volumen corriente, se rodea con la cámara el cuerpo del paciente, salvo la cabeza. [[K6 s. 259]] En la coraza, el área donde se aplica la presión se limita a la pared torácica anterior y el sellado se logra alrededor de esa zona. [[K6 s. 259]] Que el paciente pueda o no proteger su vía aérea es una cuestión distinta de que la coraza pueda producir el movimiento torácico. [[K6 s. 259]]</p></details>
-<p>El llenado y el vaciado del corazón normal se adaptan a la respiración espontánea con presión negativa. [[K6 s. 259]] El paso brusco a la presión positiva, sobre todo al aplicar PEEP, puede reducir el retorno venoso y el llenado del ventrículo derecho. [[K6 s. 259]] La depresión cardiovascular de los anestésicos administrados para la ventilación invasiva puede acentuar la caída del gasto cardíaco. [[K6 s. 259]]</p>
+<p>El llenado y el vaciado del corazón normal se adaptan a la respiración espontánea con presión negativa. [[K6 s. 259]] El paso brusco a la presión positiva, sobre todo al aplicar PEEP, puede reducir el retorno venoso y el llenado del ventrículo derecho. [[K6 s. 259]] La depresión cardiovascular de los anestésicos administrados para la ventilación invasiva puede acentuar la caída del gasto cardiaco. [[K6 s. 259]]</p>
 <div class="note plain"><b>Nota del Atlas.</b> El libro afirma que la presión positiva aumenta la poscarga y dificulta la eyección de ambos ventrículos. [[K6 s. 259]] Mientras la poscarga del ventrículo derecho puede aumentar, la poscarga transmural del ventrículo izquierdo puede disminuir. [[K6 s. 259]]</div>
 <p>A pesar de sus inconvenientes hemodinámicos, la ventilación con presión positiva se ha generalizado por su facilidad de aplicación. [[K6 s. 259]]</p>
 </section>

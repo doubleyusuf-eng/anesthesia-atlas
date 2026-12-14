@@ -26,7 +26,7 @@ VERI.sorular['far16b-3'] = {
     { t: 'Con el uso continuado de bosentán, la concentración plasmática disminuye.', d: true, n: 'Verdadero. Al inducir su propio metabolismo, reduce la concentración un 50%. [[K3 s. 267]]' },
     { t: 'El metabolito N-desmetilado del sildenafilo es activo.', d: true, n: 'Verdadero. Su contribución al efecto total es de aproximadamente el 35%. [[K3 s. 267]]' },
     { t: 'El volumen de distribución del sildenafilo es de 100 litros.', d: true, n: 'Verdadero. El volumen de distribución del sildenafilo es de 100 litros y su unión a proteínas plasmáticas es del 95%. [[K3 s. 267]]' },
-    { t: 'El bosentán también reduce la resistencia vascular sistémica.', d: true, n: 'Verdadero. Las resistencias pulmonar y sistémica disminuyen sin que aumente la frecuencia cardíaca. [[K3 s. 267]]' }
+    { t: 'El bosentán también reduce la resistencia vascular sistémica.', d: true, n: 'Verdadero. Las resistencias pulmonar y sistémica disminuyen sin que aumente la frecuencia cardiaca. [[K3 s. 267]]' }
   ]
 };
 
@@ -34,7 +34,7 @@ const A16B_NAV = [['kanal','Canales'],['kalp','Corazón y vasos'],['arter','Arte
 SAYFALAR['dersler/farmakoloji/16b'] = {
   grup: 'dersler', eyebrow: 'Farmacología · Parte 3 · Capítulo 16 · Lección 16b',
   baslik: 'Antagonistas de los canales de calcio y otros vasodilatadores',
-  lede: 'De los fármacos que bloquean el mismo canal de tipo L, uno puede reducir la frecuencia cardíaca y otro provocar taquicardia refleja. [[K3 s. 262–263]]',
+  lede: 'De los fármacos que bloquean el mismo canal de tipo L, uno puede reducir la frecuencia cardiaca y otro provocar taquicardia refleja. [[K3 s. 262–263]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En esta lección">${A16B_NAV.map(([id, ad]) => `<button type="button" data-scroll="a16b-${id}">${ad}</button>`).join('')}</nav>
 <section class="wrap blk ders-sec" id="a16b-kanal">
@@ -55,7 +55,7 @@ SAYFALAR['dersler/farmakoloji/16b'] = {
 <table class="tbl a16b-etkiler"><caption>Efectos cardiovasculares · Tabla 16.2 [[K3 s. 263]]</caption>
 <thead><tr><th>Efecto</th><th>Verapamilo</th><th>Nifedipino</th><th>Diltiazem</th></tr></thead><tbody>
 <tr><th>Presión arterial</th><td>↓</td><td>↓</td><td>↓</td></tr>
-<tr><th>Frecuencia cardíaca</th><td>↓</td><td>→ / ↑</td><td>↓</td></tr>
+<tr><th>Frecuencia cardiaca</th><td>↓</td><td>→ / ↑</td><td>↓</td></tr>
 <tr><th>Tiempo de conducción AV</th><td>↑</td><td>→ / ↑</td><td>↑</td></tr>
 <tr><th>Contractilidad miocárdica</th><td>↓↓</td><td>→ / ↑</td><td>↓</td></tr>
 <tr><th>Dilatación de arterias periféricas y coronarias</th><td>↑</td><td>↑↑↑</td><td>↑↑</td></tr>
@@ -67,13 +67,13 @@ SAYFALAR['dersler/farmakoloji/16b'] = {
 <li>Es un derivado sintético racémico de la papaverina. [[K3 s. 262]] El isómero L bloquea los canales de Ca²⁺ especialmente en los nódulos SA y AV, mientras que el isómero D muestra cierto efecto anestésico local a través de los canales rápidos de Na⁺. [[K3 s. 262]]</li>
 <li>Comprimidos de 20–240 mg (también hay formas de liberación modificada), suspensión oral de 40 mg/5 ml y preparado intravenoso incoloro de 2,5 mg.ml⁻¹. [[K3 s. 262]]</li>
 <li>Se usa en la angina y en determinadas arritmias supraventriculares, pero no en la fibrilación auricular asociada al síndrome de Wolff–Parkinson–White (WPW). [[K3 s. 262]] La inotropía negativa limita su uso en la hipertensión. [[K3 s. 262]]</li>
-<li>Si la función ventricular está alterada, puede aparecer bloqueo cardíaco de grado variable o insuficiencia cardíaca. En el síndrome de WPW puede aparecer fibrilación ventricular. [[K3 s. 263]]</li>
+<li>Si la función ventricular está alterada, puede aparecer bloqueo cardiaco de grado variable o insuficiencia cardiaca. En el síndrome de WPW puede aparecer fibrilación ventricular. [[K3 s. 263]]</li>
 <li>Dilata los vasos cerebrales. [[K3 s. 263]] Con el uso crónico puede potenciar el efecto de los relajantes musculares despolarizantes y no despolarizantes. [[K3 s. 263]]</li></ul></div>
 <div class="card"><h3>Nifedipino</h3><ul>
 <li>Cápsulas de 5–10 mg, comprimidos de 10–60 mg (algunos de liberación sostenida). [[K3 s. 263]]</li>
 <li>El efecto comienza a los 15–20 min por vía oral y a los 5–10 min cuando el contenido de la cápsula se administra por vía sublingual. [[K3 s. 263]] Tragar el contenido de una cápsula abierta puede acortar aún más el tiempo. [[K3 s. 263]]</li>
 <li>Se usa en la profilaxis y el tratamiento de la angina, en la hipertensión y en el síndrome de Raynaud. [[K3 s. 263]]</li>
-<li>La resistencia periférica disminuye y el flujo coronario y el gasto cardíaco aumentan. [[K3 s. 263]] El aumento reflejo de la frecuencia y de la contractilidad a veces empeora la relación entre aporte y demanda de oxígeno. [[K3 s. 263]]</li></ul></div>
+<li>La resistencia periférica disminuye y el flujo coronario y el gasto cardiaco aumentan. [[K3 s. 263]] El aumento reflejo de la frecuencia y de la contractilidad a veces empeora la relación entre aporte y demanda de oxígeno. [[K3 s. 263]]</li></ul></div>
 <div class="card"><h3>Nimodipino</h3><ul>
 <li>Es un análogo del nifedipino con mayor liposolubilidad y puede atravesar la barrera hematoencefálica. [[K3 s. 264]]</li>
 <li>Se usa para prevenir o tratar el vasoespasmo cerebral tras una hemorragia subaracnoidea y en la migraña; puede administrarse por vía oral o intravenosa. [[K3 s. 264]]</li>
@@ -94,12 +94,12 @@ SAYFALAR['dersler/farmakoloji/16b'] = {
 <section class="wrap blk ders-sec" id="a16b-arter">
 <h2>Tono arteriolar y respuesta refleja</h2>
 <p class="intro">La hidralazina y el diazóxido dilatan principalmente las arteriolas y afectan poco a los vasos de capacitancia. [[K3 s. 265–266]]</p>
-<div class="viz"><div class="viz-head"><h3>Arteriola y respuesta cardíaca refleja con hidralazina</h3></div><div data-viz="a16b_refleks"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Esquemático/cualitativo. [[K3 s. 265]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Arteriola y respuesta cardiaca refleja con hidralazina</h3></div><div data-viz="a16b_refleks"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Esquemático/cualitativo. [[K3 s. 265]]</p></div>
 <p>Con la hidralazina, como los vasos de capacitancia se afectan menos, la hipotensión postural no suele ser un problema. [[K3 s. 265]] En la figura, observe la opción «Hidralazina + bloqueo β»: la taquicardia refleja y el aumento del gasto que produce la hidralazina pueden limitarse con el bloqueo β. [[K3 s. 265]]</p>
 <h3>Hidralazina</h3>
 <ul class="ozet">
 <li><b>Preparación.</b> Los comprimidos son de 25–50 mg. [[K3 s. 265]] Para uso intravenoso, 20 mg de polvo se reconstituyen con agua; no se usa dextrosa al 5% porque acelera la degradación. [[K3 s. 265]]</li>
-<li><b>Uso.</b> Se administra por vía oral junto con otros fármacos en la hipertensión crónica y en la insuficiencia cardíaca crónica grave. [[K3 s. 265]] En la hipertensión aguda por preeclampsia, la dosis intravenosa es de 10–20 mg; el efecto puede tardar hasta 20 min y puede ser necesaria una nueva dosis. [[K3 s. 265]]</li>
+<li><b>Uso.</b> Se administra por vía oral junto con otros fármacos en la hipertensión crónica y en la insuficiencia cardiaca crónica grave. [[K3 s. 265]] En la hipertensión aguda por preeclampsia, la dosis intravenosa es de 10–20 mg; el efecto puede tardar hasta 20 min y puede ser necesaria una nueva dosis. [[K3 s. 265]]</li>
 <li><b>Respuesta orgánica.</b> Las arterias cerebrales se dilatan y el flujo cerebral aumenta. [[K3 s. 265]] Aunque el flujo sanguíneo renal aumente, son frecuentes la retención de líquidos, el edema y la disminución de la diuresis, que un diurético concomitante puede corregir. [[K3 s. 265]]</li>
 <li><b>Efectos adversos.</b> Son frecuentes las náuseas y los vómitos, y pueden aparecer neuropatía periférica y discrasias sanguíneas. [[K3 s. 265]] El síndrome lupoide, que a veces aparece con el uso prolongado, puede ser más frecuente en mujeres y en acetiladores lentos, y puede requerir corticoides durante un tiempo prolongado. [[K3 s. 265]]</li>
 <li><b>Cinética.</b> Se absorbe bien en el intestino; la biodisponibilidad oral es del 25–55% por el fenotipo acetilador y la variabilidad del metabolismo de primer paso. [[K3 s. 265]] La unión a proteínas es del 90%. La semivida plasmática es de 2–3 h y puede reducirse a 45 min en los acetiladores rápidos. [[K3 s. 265]]</li>
@@ -114,7 +114,7 @@ SAYFALAR['dersler/farmakoloji/16b'] = {
 <h3>Diazóxido</h3>
 <ul class="ozet">
 <li><b>Presentación y uso.</b> Está químicamente relacionado con los diuréticos tiazídicos y se presenta en comprimidos de 50 mg y en solución intravenosa de 15 mg.ml⁻¹. [[K3 s. 266]] En la emergencia hipertensiva por enfermedad renal se administran 1–3 mg.kg⁻¹ por vía intravenosa (máximo 150 mg), que pueden repetirse a los 15 min. [[K3 s. 266]] También se ha usado en la hipoglucemia refractaria y en los tumores malignos de células de los islotes. [[K3 s. 266]]</li>
-<li><b>Respuesta vascular.</b> El cambio del nivel de AMPc en las arteriolas produce vasodilatación; la menor entrada de Ca²⁺ también puede contribuir. [[K3 s. 266]] La presión baja, la frecuencia cardíaca y el gasto cardíaco aumentan y la hipotensión postural no supone un problema. [[K3 s. 266]]</li>
+<li><b>Respuesta vascular.</b> El cambio del nivel de AMPc en las arteriolas produce vasodilatación; la menor entrada de Ca²⁺ también puede contribuir. [[K3 s. 266]] La presión baja, la frecuencia cardiaca y el gasto cardiaco aumentan y la hipotensión postural no supone un problema. [[K3 s. 266]]</li>
 <li><b>Efectos metabólicos.</b> Se suprime la secreción de insulina y aumenta la liberación de catecolaminas. [[K3 s. 266]] Aumentan los niveles de glucosa, catecolaminas, renina y aldosterona, y la retención de líquidos puede requerir un diurético de asa. [[K3 s. 266]]</li>
 <li><b>Efectos secundarios.</b> Pueden aparecer náuseas, sobre todo al inicio, así como efectos extrapiramidales, incluida la crisis oculógira, trombocitopenia e hiperuricemia. [[K3 s. 266]]</li>
 <li><b>Cinética.</b> Se absorbe bien en el intestino, su biodisponibilidad oral es del 80% y su unión a proteínas plasmáticas es de aproximadamente el 90%. [[K3 s. 267]] El efecto hiperglucemiante dura unas 8 h y el hipotensor unas 5 h; la semivida plasmática puede prolongarse hasta 36 h. [[K3 s. 267]] Se metaboliza en parte en el hígado y en la orina se encuentran fármaco inalterado y metabolitos inactivos. [[K3 s. 267]]</li>
@@ -139,14 +139,14 @@ SAYFALAR['dersler/farmakoloji/16b'] = {
 <div class="viz"><div data-viz="mtf" data-q="far16b-2"></div></div>
 <div class="viz"><div data-viz="mtf" data-q="far16b-3"></div></div></section>
 <section class="wrap blk ders-sec" id="a16b-p2"><h2>Part II · SOE 2 (Farmacología)</h2>
-<div class="card soe-soru"><span class="tag basic">Pregunta inicial</span><p><b>Con el verapamilo, el nifedipino y el diltiazem, ¿cómo cambian la frecuencia cardíaca y la conducción AV mientras baja la presión arterial? ¿Cómo influye esta diferencia en la elección del fármaco?</b></p></div>
+<div class="card soe-soru"><span class="tag basic">Pregunta inicial</span><p><b>Con el verapamilo, el nifedipino y el diltiazem, ¿cómo cambian la frecuencia cardiaca y la conducción AV mientras baja la presión arterial? ¿Cómo influye esta diferencia en la elección del fármaco?</b></p></div>
 <h3>Esquema de respuesta</h3><ol class="iskelet">
 <li>La diana común es el canal de tipo L; la afinidad por el tejido nodal, el miocardio y el músculo liso vascular varía. [[K3 s. 262]]</li>
 <li>El verapamilo enlentece la conducción SA y AV y reduce la frecuencia; se usa en determinadas arritmias supraventriculares. [[K3 s. 262]] En la fibrilación auricular asociada al WPW existe riesgo de fibrilación ventricular. [[K3 s. 262–263]]</li>
 <li>Con el nifedipino el efecto predominante es la dilatación arterial; la frecuencia puede aumentar de forma refleja y el tiempo de conducción AV puede mantenerse o alargarse. [[K3 s. 263]] Sus indicaciones son la angina, la hipertensión y el síndrome de Raynaud. [[K3 s. 263]]</li>
-<li>El diltiazem reduce la frecuencia cardíaca y alarga el tiempo de conducción AV; el flujo coronario aumenta. [[K3 s. 263–264]] Se usa en la angina y en la hipertensión. [[K3 s. 264]]</li>
-<li>Si la función ventricular está alterada, el verapamilo puede causar bloqueo cardíaco o insuficiencia cardíaca. [[K3 s. 263]]</li></ol>
-<div class="note"><b>Dibuje.</b> Represente con flechas contiguas la dilatación arterial, la frecuencia cardíaca y el tiempo de conducción AV de los tres fármacos. [[K3 s. 263]]</div>
+<li>El diltiazem reduce la frecuencia cardiaca y alarga el tiempo de conducción AV; el flujo coronario aumenta. [[K3 s. 263–264]] Se usa en la angina y en la hipertensión. [[K3 s. 264]]</li>
+<li>Si la función ventricular está alterada, el verapamilo puede causar bloqueo cardiaco o insuficiencia cardiaca. [[K3 s. 263]]</li></ol>
+<div class="note"><b>Dibuje.</b> Represente con flechas contiguas la dilatación arterial, la frecuencia cardiaca y el tiempo de conducción AV de los tres fármacos. [[K3 s. 263]]</div>
 <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Qué respuesta refleja limita el bloqueo β con la hidralazina? ¿Por qué disminuye el nivel plasmático con el uso continuado de bosentán? [[K3 s. 265]] [[K3 s. 267]]</div></section>
 <section class="wrap blk ders-sec" id="a16b-ozet"><h2>Resumen</h2><ul class="ozet">
 <li>El verapamilo enlentece la conducción nodal; con el nifedipino, la dilatación arterial puede acompañarse de taquicardia refleja. [[K3 s. 262–263]]</li>

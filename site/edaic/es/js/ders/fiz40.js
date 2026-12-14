@@ -59,7 +59,7 @@
       baro: { ad: 'Reflejo barorreceptor', u: 'Cambio de la PAM', a: 'mecanorreceptores del arco aórtico y del seno carotídeo', y: 'La salida simpática del SNC cambia con rapidez → FC y RVS → la PAM vuelve al punto de ajuste',
         c: '<b>Reflejo barorreceptor arterial.</b> El arco aórtico y el seno carotídeo detectan el cambio de la PAM; la salida simpática varía, y la FC y la RVS devuelven la PAM al punto de ajuste. Es el reflejo principal del control de la PAM a corto plazo. Seleccione un reflejo. [[K1 s. 170]]' },
       bain: { ad: 'Reflejo de Bainbridge', u: 'PVC ↑', a: 'mecanorreceptores de baja presión de las grandes venas y de la AD', y: 'taquicardia aislada',
-        c: '<b>Reflejo de Bainbridge.</b> Cuando aumenta la presión venosa central (PVC), solo aumenta la frecuencia cardíaca: taquicardia aislada. [[K1 s. 170]]' },
+        c: '<b>Reflejo de Bainbridge.</b> Cuando aumenta la presión venosa central (PVC), solo aumenta la frecuencia cardiaca: taquicardia aislada. [[K1 s. 170]]' },
       kemo: { ad: 'Reflejo quimiorreceptor', u: 'hipotensión grave, colapso cardiovascular', a: 'quimiorreceptores periféricos', y: 'actividad simpática ↑ → FC ↑, PAM ↑',
         c: '<b>Reflejo quimiorreceptor.</b> La estimulación de los quimiorreceptores periféricos aumenta la actividad simpática, y la FC y la PAM suben. Suele cobrar importancia solo en la hipotensión grave, como en la hemorragia o la sepsis. [[K1 s. 170]]' },
       sss: { ad: 'Respuesta isquémica del SNC', u: 'Isquemia del SNC', a: 'tronco encefálico (centro vasomotor)', y: 'actividad simpática ↑ → FC ↑, PAM ↑',
@@ -794,7 +794,7 @@
       `<b>${p}% de pérdida · clase 1.</b> FC &lt; 100/min, presión sistólica y diastólica normales. Aumente la pérdida con el control deslizante. [[K1 s. 173]]`,
       `<b>${p}% de pérdida · clase 2 · compensado.</b> FC &gt; 100/min; PAS normal, PAD alta; paciente ansioso. Como la presión arterial se conserva, es un shock compensado. [[K1 s. 173]]`,
       `<b>${p}% de pérdida · clase 3 · descompensado.</b> Con una pérdida rápida &gt; 30%, la compensación no puede mantener la PAM: la PAS y la PAD descienden y el paciente está confuso. Se ha pasado del volumen estresado al no estresado. [[K1 s. 173]]`,
-      hizli ? `<b>${p}% de pérdida · clase 4 · descompensado.</b> Vasodilatación paradójica y disminución de la taquicardia (probablemente por opioides endógenos) → isquemia miocárdica, depresión cardíaca, descenso rápido de la PAM. Mortalidad en el shock descompensado &gt; 50%. [[K1 s. 173]]`
+      hizli ? `<b>${p}% de pérdida · clase 4 · descompensado.</b> Vasodilatación paradójica y disminución de la taquicardia (probablemente por opioides endógenos) → isquemia miocárdica, depresión cardiaca, descenso rápido de la PAM. Mortalidad en el shock descompensado &gt; 50%. [[K1 s. 173]]`
         : `<b>${p}% de pérdida · clase 4.</b> FC &gt; 140/min, PAS muy baja, diuresis insignificante, paciente somnoliento o inconsciente. Mortalidad en el shock descompensado &gt; 50%. [[K1 s. 173]]`,
     ][s - 1];
     const hrF = (p, hizli) => { const b = 0.15 + 0.016 * p; return hizli && p > 40 ? 0.79 + 0.01 * (p - 40) - 0.0045 * (p - 40) * (p - 40) : b; };

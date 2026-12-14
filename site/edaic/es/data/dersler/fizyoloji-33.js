@@ -7,7 +7,7 @@ VERI.sorular['fiz33-1'] = {
   onermeler: [
     { t: 'Más de la mitad del volumen sanguíneo circulante se encuentra en el sistema arterial (arterias y arteriolas).', d: false, n: 'Falso. El sistema arterial contiene solo el 15% de la sangre circulante; la mayor parte (65%) está en el sistema venoso. [[K1 s. 145]]' },
     { t: 'La mayor parte de la sangre circulante se encuentra en el sistema venoso porque su distensibilidad es mayor.', d: true, n: 'Verdadero. El sistema venoso contiene el 65% de la sangre circulante y es un importante reservorio de sangre. [[K1 s. 145]]' },
-    { t: 'Los capilares contienen aproximadamente el 20% del volumen sanguíneo circulante.', d: false, n: 'Falso. Los capilares contienen cerca del 5% de la sangre; el volumen restante se reparte entre la circulación pulmonar (10%) y las cavidades cardíacas (5%). [[K1 s. 145]]' },
+    { t: 'Los capilares contienen aproximadamente el 20% del volumen sanguíneo circulante.', d: false, n: 'Falso. Los capilares contienen cerca del 5% de la sangre; el volumen restante se reparte entre la circulación pulmonar (10%) y las cavidades cardiacas (5%). [[K1 s. 145]]' },
     { t: 'La producción de péptido natriurético auricular figura entre las funciones de la circulación.', d: true, n: 'Verdadero. La circulación no solo transporta hormonas: produce algunas por sí misma (p. ej., el péptido natriurético auricular). [[K1 s. 145]]' },
     { t: 'El tono venoso es el responsable de mantener el retorno venoso a la aurícula derecha.', d: true, n: 'Verdadero. Las venas actúan como reservorio de sangre; el tono venoso mantiene el retorno venoso a la aurícula derecha. [[K1 s. 145]]' },
   ],
@@ -27,7 +27,7 @@ VERI.sorular['fiz33-3'] = {
   onermeler: [
     { t: 'A medida que las arterias se ramifican en arteriolas y capilares, el área de sección transversal total de los vasos de ese nivel disminuye.', d: false, n: 'Falso. La sección de cada vaso se reduce, pero el área de sección transversal total aumenta de forma drástica; en los capilares alcanza ≈ 4000 cm². [[K1 s. 146]]' },
     { t: 'Si la sección de la aorta es de 4 cm² y la velocidad media de la sangre es de 20 cm/s, el flujo aórtico es de 80 mL/s.', d: true, n: 'Verdadero. Q̇ = V × A = 20 cm/s × 4 cm² = 80 cm³/s = 80 mL/s. [[K1 s. 146]]' },
-    { t: 'Si el flujo aórtico es de 80 mL/s y la frecuencia cardíaca de 60/min, el volumen sistólico es de 80 mL.', d: true, n: 'Verdadero. Con una frecuencia cardíaca de 60/min hay un ciclo cardíaco cada segundo; los 80 mL que pasan en un segundo son el volumen de un latido. [[K1 s. 146]]' },
+    { t: 'Si el flujo aórtico es de 80 mL/s y la frecuencia cardiaca de 60/min, el volumen sistólico es de 80 mL.', d: true, n: 'Verdadero. Con una frecuencia cardiaca de 60/min hay un ciclo cardiaco cada segundo; los 80 mL que pasan en un segundo son el volumen de un latido. [[K1 s. 146]]' },
     { t: 'La velocidad media de la sangre en los capilares es de aproximadamente 0,2 mm/s.', d: true, n: 'Verdadero. V = Q̇/A = 80/4000 = 0,02 cm/s = 0,2 mm/s; es lo bastante lenta para el intercambio entre capilar y tejido. [[K1 s. 146–147]]' },
     { t: 'De las vénulas hacia las venas cavas, la sección de cada vaso aumenta, pero el área de sección transversal total disminuye y la sangre se acelera.', d: true, n: 'Verdadero. La sección total de las venas cavas es de 7 cm²; la velocidad sube a 12 cm/s. [[K1 s. 147]]' },
   ],
@@ -70,7 +70,7 @@ SAYFALAR['dersler/fizyoloji/33'] = {
   </div>
   <div class="blk-body" style="margin-top:16px">
     <p>La bomba es el ventrículo izquierdo (VI): impulsa la sangre a través de los vasos. Los compartimentos vasculares son el sistema arterial (arterias, arteriolas), los capilares y el sistema venoso (vénulas, venas). [[K1 s. 145]]</p>
-    <p>El sistema arterial contiene solo el 15% de la sangre circulante y el sistema venoso el 65%; el resto se reparte entre la circulación pulmonar (10%), las cavidades cardíacas (5%) y los capilares (5%). Por ello las venas son un importante reservorio de sangre; el tono venoso mantiene el retorno venoso a la aurícula derecha. [[K1 s. 145]]</p>
+    <p>El sistema arterial contiene solo el 15% de la sangre circulante y el sistema venoso el 65%; el resto se reparte entre la circulación pulmonar (10%), las cavidades cardiacas (5%) y los capilares (5%). Por ello las venas son un importante reservorio de sangre; el tono venoso mantiene el retorno venoso a la aurícula derecha. [[K1 s. 145]]</p>
   </div>
 </section>
 
@@ -115,11 +115,11 @@ SAYFALAR['dersler/fizyoloji/33'] = {
     <p class="viz-foot">Área de sección en eje logarítmico. Los valores de aorta, capilares y venas cavas proceden del libro [[K1 s. 146–147]]; los niveles intermedios son valores representativos que muestran la forma de la curva.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>En la ecuación, V es la velocidad (cm/s, distancia recorrida por unidad de tiempo), Q̇ es el flujo (mL/s, volumen de sangre que pasa por un punto por unidad de tiempo) y A es la sección del vaso (cm²). En el adulto, el flujo aórtico es de 80 mL/s; con una frecuencia cardíaca de 60/min hay un ciclo cada segundo, por lo que el volumen sistólico es de 80 mL. [[K1 s. 146]]</p>
+    <p>En la ecuación, V es la velocidad (cm/s, distancia recorrida por unidad de tiempo), Q̇ es el flujo (mL/s, volumen de sangre que pasa por un punto por unidad de tiempo) y A es la sección del vaso (cm²). En el adulto, el flujo aórtico es de 80 mL/s; con una frecuencia cardiaca de 60/min hay un ciclo cada segundo, por lo que el volumen sistólico es de 80 mL. [[K1 s. 146]]</p>
     <p>A medida que las arterias se ramifican, la sección de cada vaso se reduce, pero la sección total de todos los vasos del mismo nivel aumenta de forma drástica. En los capilares la sección total es ≈ 4000 cm² y la velocidad es 80/4000 = 0,02 cm/s = 0,2 mm/s: lo bastante lenta para el intercambio entre capilar y tejido. [[K1 s. 146–147]]</p>
-    <p>De las vénulas a las venas, la sección de cada vaso aumenta y la sección total del sistema disminuye. Las venas de la parte inferior del cuerpo confluyen en la vena cava inferior y las de la parte superior en la vena cava superior. El flujo que entra en la aurícula derecha es igual al gasto cardíaco, salvo una pequeña cantidad que se filtra al intersticio y se transporta por los linfáticos; la sección de las venas cavas es de 7 cm² y la velocidad de 12 cm/s. [[K1 s. 147]]</p>
+    <p>De las vénulas a las venas, la sección de cada vaso aumenta y la sección total del sistema disminuye. Las venas de la parte inferior del cuerpo confluyen en la vena cava inferior y las de la parte superior en la vena cava superior. El flujo que entra en la aurícula derecha es igual al gasto cardiaco, salvo una pequeña cantidad que se filtra al intersticio y se transporta por los linfáticos; la sección de las venas cavas es de 7 cm² y la velocidad de 12 cm/s. [[K1 s. 147]]</p>
   </div>
-  <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> 80/7 ≈ 11,4 cm/s; los 12 cm/s del libro son un valor redondeado. El libro se refiere a la tabla comparativa como «Tabla 31.1»; esa tabla es la de este capítulo. Como el líquido filtrado vuelve con la linfa a la vena cava por las venas subclavias, el flujo que entra en la aurícula derecha equivale en la práctica al gasto cardíaco.</div>
+  <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> 80/7 ≈ 11,4 cm/s; los 12 cm/s del libro son un valor redondeado. El libro se refiere a la tabla comparativa como «Tabla 31.1»; esa tabla es la de este capítulo. Como el líquido filtrado vuelve con la linfa a la vena cava por las venas subclavias, el flujo que entra en la aurícula derecha equivale en la práctica al gasto cardiaco.</div>
 </section>
 
 <section class="wrap blk ders-sec" id="d33-p1">
@@ -137,14 +137,14 @@ SAYFALAR['dersler/fizyoloji/33'] = {
   <ol class="iskelet">
     <li><b>Empiece por la definición.</b> La circulación distribuye la sangre por el organismo; la circulación sistémica es un sistema de «presión constante y flujo variable». Enumere sus funciones: transporte de O₂, CO₂, residuos, nutrientes, agua y electrolitos, elementos inmunitarios y hormonas, producción de PNA y regulación de la temperatura. [[K1 s. 145]]</li>
     <li><b>Partes.</b> Bomba (VI), sistema arterial (arterias, arteriolas), capilares, sistema venoso (vénulas, venas). [[K1 s. 145]]</li>
-    <li><b>Volumen sanguíneo.</b> 15% arterias, 65% venas (mayor distensibilidad: reservorio, el tono venoso mantiene el retorno venoso), 10% pulmonar, 5% cavidades cardíacas, 5% capilares. [[K1 s. 145]]</li>
+    <li><b>Volumen sanguíneo.</b> 15% arterias, 65% venas (mayor distensibilidad: reservorio, el tono venoso mantiene el retorno venoso), 10% pulmonar, 5% cavidades cardiacas, 5% capilares. [[K1 s. 145]]</li>
     <li><b>Velocidad.</b> V = Q̇/A. Aorta 4 cm² × 20 cm/s = 80 mL/s; a 60/min, volumen sistólico de 80 mL. En los capilares, sección total ≈ 4000 cm² y velocidad de 0,2 mm/s: queda tiempo para el intercambio. En las venas cavas, 7 cm² y 12 cm/s. [[K1 s. 146–147]]</li>
     <li><b>Diferencia con la circulación pulmonar.</b> El VI genera presión y el VD genera flujo. Presiones de 140/80 (100) y 25/8 (15) mmHg; RVS 1600, RVP 160 dyn·s·cm⁻⁵; la hipoxia dilata las arteriolas sistémicas y contrae las pulmonares; flujo pulsátil en los capilares pulmonares; reservorio venoso &gt; 1000 mL y ≈ 500 mL. [[K1 s. 145–146]]</li>
     <li><b>Relacione lo anterior con la anestesia.</b> Los fármacos, los líquidos, la nutrición y el calor se administran a través de este sistema de distribución; el reservorio venoso puede devolver sangre a la circulación cuando hace falta. [[K1 s. 145–146]]</li>
   </ol>
   <div class="cols" style="margin-top:16px">
     <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. En el eje x, siete niveles vasculares de la aorta a las venas cavas; en el eje y izquierdo, el área de sección transversal total en escala logarítmica (4 → 4000 → 7 cm²) y, en el eje y derecho, la velocidad media (20 → 0,02 → 12 cm/s). Muestre que el área de sección alcanza su pico en los capilares mientras la velocidad toca fondo, y que las curvas siguen trayectorias inversas; escriba V = Q̇/A debajo.</div>
-    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué la mayor parte de la sangre está en las venas y para qué sirve durante una hemorragia? ¿Cómo se calcula el volumen sistólico a partir de la sección y la velocidad aórticas? ¿Por qué el flujo es pulsátil en los capilares pulmonares? ¿Por qué los vasos sistémicos y pulmonares responden de forma opuesta a la hipoxia? ¿Cómo se compara el flujo que entra en la aurícula derecha con el gasto cardíaco? Todas las respuestas están en los apartados anteriores. [[K1 s. 145–147]]</div>
+    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué la mayor parte de la sangre está en las venas y para qué sirve durante una hemorragia? ¿Cómo se calcula el volumen sistólico a partir de la sección y la velocidad aórticas? ¿Por qué el flujo es pulsátil en los capilares pulmonares? ¿Por qué los vasos sistémicos y pulmonares responden de forma opuesta a la hipoxia? ¿Cómo se compara el flujo que entra en la aurícula derecha con el gasto cardiaco? Todas las respuestas están en los apartados anteriores. [[K1 s. 145–147]]</div>
   </div>
 </section>
 
@@ -153,14 +153,14 @@ SAYFALAR['dersler/fizyoloji/33'] = {
   <ul class="ozet">
     <li>La circulación transporta gases, residuos, nutrientes, agua y electrolitos, elementos inmunitarios y hormonas, produce PNA y ayuda a regular la temperatura; el anestesiólogo la utiliza para administrar fármacos, líquidos, nutrición y calor. [[K1 s. 145]]</li>
     <li>Circulación sistémica: VI (bomba), sistema arterial, capilares, sistema venoso; «presión constante y flujo variable». [[K1 s. 145]]</li>
-    <li>Volumen sanguíneo: 65% venas, 15% arterias, 10% circulación pulmonar, 5% cavidades cardíacas, 5% capilares. Las venas son un reservorio; el tono venoso mantiene el retorno venoso. [[K1 s. 145]]</li>
+    <li>Volumen sanguíneo: 65% venas, 15% arterias, 10% circulación pulmonar, 5% cavidades cardiacas, 5% capilares. Las venas son un reservorio; el tono venoso mantiene el retorno venoso. [[K1 s. 145]]</li>
     <li>El VI es un generador de presión y el VD un generador de flujo; las diferencias entre la circulación sistémica y la pulmonar se derivan de esta diferencia de presión. [[K1 s. 145]]</li>
     <li>Sistémica / pulmonar: 140/80 (100) / 25/8 (15) mmHg; RVS 1600 / RVP 160 dyn·s·cm⁻⁵; dilatación / constricción ante la hipoxia; flujo capilar continuo / pulsátil; presión venosa 2 / 5 mmHg; reservorio &gt; 1000 / ≈ 500 mL. [[K1 s. 146]]</li>
     <li>V = Q̇/A: en la aorta 4 cm², 20 cm/s, 80 mL/s (a 60/min, volumen sistólico de 80 mL); en los capilares ≈ 4000 cm², 0,2 mm/s; en las venas cavas 7 cm², 12 cm/s. [[K1 s. 146–147]]</li>
   </ul>
   <div data-viz="tamam" data-bolum="33"></div>
   <nav class="ders-gec" aria-label="Entre capítulos">
-    <a href="#/dersler/fizyoloji/32">← Capítulo 32 · Isquemia cardíaca</a>
+    <a href="#/dersler/fizyoloji/32">← Capítulo 32 · Isquemia cardiaca</a>
     <a href="#/dersler/fizyoloji/34">Siguiente: Capítulo 34 · Sistema arterial →</a>
   </nav>
 </section>`,

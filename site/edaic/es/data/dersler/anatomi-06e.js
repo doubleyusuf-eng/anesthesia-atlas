@@ -5,7 +5,7 @@ VERI.sorular['an06e-1'] = {
     { t: 'Las fibras motoras del estilofaríngeo salen del núcleo salival inferior.', d: false, n: 'Las fibras motoras de este músculo salen de la parte rostral del núcleo ambiguo. [[K5 s. 281]]' },
     { t: 'La rama timpánica se separa dentro del agujero yugular.', d: true, n: 'El IX da su rama timpánica sin haber salido de la base del cráneo. [[K5 s. 282]]' },
     { t: 'El cuerpo carotídeo es la dilatación del origen de la carótida interna.', d: false, n: 'La dilatación es el seno; el cuerpo es el quimiorreceptor situado en la profundidad de la bifurcación. [[K5 s. 283]]' },
-    { t: 'La estimulación del seno carotídeo reduce la frecuencia cardíaca.', d: true, n: 'El reflejo barorreceptor reduce la frecuencia cardíaca y la presión arterial. [[K5 s. 283]]' },
+    { t: 'La estimulación del seno carotídeo reduce la frecuencia cardiaca.', d: true, n: 'El reflejo barorreceptor reduce la frecuencia cardiaca y la presión arterial. [[K5 s. 283]]' },
     { t: 'Si tras un bloqueo unilateral del IX aparece disfonía, el vago ha quedado indemne.', d: false, n: 'La disfonía y la taquicardia pueden sugerir un bloqueo del vago. [[K5 s. 283]]' },
   ],
 };
@@ -15,7 +15,7 @@ VERI.sorular['an06e-2'] = {
   onermeler: [
     { t: 'La rama laríngea recurrente izquierda se origina en el borde inferior del cayado aórtico.', d: true, n: 'El vago izquierdo da su rama recurrente en el borde inferior del cayado. [[K5 s. 286]]' },
     { t: 'El ganglio vagal superior se encuentra dentro del agujero yugular.', d: true, n: 'El ganglio inferior, en cambio, está en la salida. [[K5 s. 285]]' },
-    { t: 'La rama cardíaca cervical inferior izquierda se une al plexo cardíaco profundo.', d: false, n: 'Pasa por delante del cayado y llega al plexo cardíaco superficial. [[K5 s. 288]]' },
+    { t: 'La rama cardiaca cervical inferior izquierda se une al plexo cardiaco profundo.', d: false, n: 'Pasa por delante del cayado y llega al plexo cardiaco superficial. [[K5 s. 288]]' },
     { t: 'El tronco vagal posterior transporta solo fibras del vago derecho.', d: false, n: 'Al plexo esofágico posterior también se incorporan fibras del lado izquierdo. [[K5 s. 286]]' },
     { t: 'Las fibras gustativas de la epiglotis discurren por la rama interna del nervio laríngeo superior.', d: true, n: 'Esta vía llega a la parte posterior del núcleo del tracto solitario. [[K5 s. 285]]' },
   ],
@@ -80,7 +80,7 @@ SAYFALAR['dersler/anatomi/06e'] = {
   <p>Aborde la bifurcación desde abajo. El seno es la dilatación de la propia pared de la carótida interna. [[K5 s. 283]] El cuerpo, en cambio, es la pequeña estructura ovalada que se distingue en la profundidad, donde se separan los dos vasos. [[K5 s. 283]] En la vista ósea, trace la línea superficial con la apófisis mastoides y el ángulo de la mandíbula, y luego localice la apófisis estiloides. [[K5 s. 283]]</p>
   <h3>¿Presión o química sanguínea?</h3>
   <dl class="an06e-liste">
-    <dt>Seno carotídeo</dt><dd>La dilatación de pared fina al inicio de la carótida interna recibe abundantes fibras del IX y es el principal receptor de presión del organismo. [[K5 s. 283]] Al estimularse, la señal aferente viaja por el IX y la presión arterial y la frecuencia cardíaca descienden por reflejo. [[K5 s. 283]]</dd>
+    <dt>Seno carotídeo</dt><dd>La dilatación de pared fina al inicio de la carótida interna recibe abundantes fibras del IX y es el principal receptor de presión del organismo. [[K5 s. 283]] Al estimularse, la señal aferente viaja por el IX y la presión arterial y la frecuencia cardiaca descienden por reflejo. [[K5 s. 283]]</dd>
     <dt>Cuerpo carotídeo</dt><dd>El cuerpo ovalado, de color pardo rojizo y unos 5 mm, situado en la profundidad de la bifurcación de la carótida común, es un quimiorreceptor. [[K5 s. 283]] Junto con el cuerpo aórtico, es sensible sobre todo a los cambios de las presiones parciales de O₂ y CO₂ y al aumento de H⁺. [[K5 s. 283]]</dd>
     <dt>Microestructura</dt><dd>Entre células poliédricas hay células cromafines dispersas, abundantes sinusoides y una densa ramificación del IX. [[K5 s. 283]] El flujo sanguíneo por gramo de tejido es el más alto de todos los órganos, de modo que se pueden vigilar los cambios de H⁺ y O₂. [[K5 s. 283]]</dd>
   </dl>
@@ -99,7 +99,7 @@ SAYFALAR['dersler/anatomi/06e'] = {
   <p>Localice primero las secciones de la vena y de la arteria. Entre ambas, cerca de la parte posterior, la pequeña sección amarilla es el vago. [[K5 s. 285]] Al avanzar hacia atrás encontrará un segundo nervio. [[K5 s. 285]] Es la cadena simpática, y lo que la distingue del vago es que queda fuera de la vaina carotídea. [[K5 s. 285]]</p>
   <h3>¿Qué fibra va adónde?</h3>
   <dl class="an06e-liste">
-    <dt>Motor</dt><dd>Da fibras a la laringe, al músculo bronquial y al tubo digestivo hasta el ángulo esplénico. [[K5 s. 284]] Reduce la frecuencia cardíaca. [[K5 s. 284]]</dd>
+    <dt>Motor</dt><dd>Da fibras a la laringe, al músculo bronquial y al tubo digestivo hasta el ángulo esplénico. [[K5 s. 284]] Reduce la frecuencia cardiaca. [[K5 s. 284]]</dd>
     <dt>Sensitivo</dt><dd>Recibe sensibilidad de la duramadre, del conducto auditivo externo, de las vías respiratorias, del corazón y del tubo digestivo hasta el colon ascendente, y el gusto de la epiglotis. [[K5 s. 284]]</dd>
     <dt>Secretomotor</dt><dd>Va a las glándulas mucosas bronquiales, al tubo digestivo y a los órganos asociados. [[K5 s. 284]]</dd>
   </dl>
@@ -141,11 +141,11 @@ SAYFALAR['dersler/anatomi/06e'] = {
   </dl>
   <h3>Ramas que llegan al corazón y al pulmón</h3>
   <dl class="an06e-liste">
-    <dt>Ramas cervicales</dt><dd>A las ramas faríngea y laríngea superior se añaden el nervio laríngeo recurrente derecho y las ramas cardíacas cervicales. [[K5 s. 287]] De las ramas cardíacas, una suele salir de la porción superior del vago y otra, de la raíz del cuello. [[K5 s. 288]]</dd>
-    <dt>Plexo cardíaco profundo</dt><dd>Las ramas cervicales derechas descienden por detrás de la subclavia a lo largo de la tráquea. [[K5 s. 288]] A la izquierda, las ramas entran en el tórax con el vago y la rama superior sigue la tráquea hasta el plexo profundo. [[K5 s. 288]] En el mediastino, todas las demás ramas cardíacas que salen del vago y de los dos nervios recurrentes también van al plexo profundo. [[K5 s. 289]]</dd>
-    <dt>Plexo cardíaco superficial</dt><dd>La rama cardíaca cervical inferior izquierda pasa por delante del cayado aórtico y se une al plexo superficial. [[K5 s. 288]]</dd>
+    <dt>Ramas cervicales</dt><dd>A las ramas faríngea y laríngea superior se añaden el nervio laríngeo recurrente derecho y las ramas cardiacas cervicales. [[K5 s. 287]] De las ramas cardiacas, una suele salir de la porción superior del vago y otra, de la raíz del cuello. [[K5 s. 288]]</dd>
+    <dt>Plexo cardiaco profundo</dt><dd>Las ramas cervicales derechas descienden por detrás de la subclavia a lo largo de la tráquea. [[K5 s. 288]] A la izquierda, las ramas entran en el tórax con el vago y la rama superior sigue la tráquea hasta el plexo profundo. [[K5 s. 288]] En el mediastino, todas las demás ramas cardiacas que salen del vago y de los dos nervios recurrentes también van al plexo profundo. [[K5 s. 289]]</dd>
+    <dt>Plexo cardiaco superficial</dt><dd>La rama cardiaca cervical inferior izquierda pasa por delante del cayado aórtico y se une al plexo superficial. [[K5 s. 288]]</dd>
     <dt>Plexos pulmonares</dt><dd>Cada vago se ramifica por detrás de la raíz de su pulmón y se une al plexo pulmonar posterior; las ramas entran en el pulmón por el hilio. [[K5 s. 285–286]] Dos o tres ramas anteriores, que salen justo por encima del hilio, van al plexo anterior, y las ramas posteriores, más gruesas y numerosas, al plexo posterior. [[K5 s. 289]] Ambos plexos contienen fibras simpáticas. [[K5 s. 289]]</dd>
-    <dt>Otras ramas torácicas</dt><dd>Además de la rama recurrente izquierda y de las ramas cardíacas y pulmonares, en el tórax salen ramas pericárdicas y esofágicas. [[K5 s. 287–288]]</dd>
+    <dt>Otras ramas torácicas</dt><dd>Además de la rama recurrente izquierda y de las ramas cardiacas y pulmonares, en el tórax salen ramas pericárdicas y esofágicas. [[K5 s. 287–288]]</dd>
   </dl>
   <h3>Estructuras en el mismo plano de la raíz del cuello</h3>
   <p>En la vista de la raíz del cuello del libro se distinguen la carótida común, la arteria y la vena subclavias y la arteria vertebral. [[K5 s. 286]] El escaleno anterior, el nervio frénico, el plexo braquial, la cúpula pleural y el conducto torácico también son referencias de esta región. [[K5 s. 286]] En la línea media se muestran la tráquea por delante del esófago y el esternohioideo por delante del esternotiroideo. [[K5 s. 286]]</p>
@@ -165,7 +165,7 @@ SAYFALAR['dersler/anatomi/06e'] = {
   <dl class="an06e-liste">
     <dt>Tronco posterior</dt><dd>En el hiato esofágico del diafragma está a la derecha del esófago y claramente por detrás. [[K5 s. 286]] En la parte superior del cuerpo gástrico da ramas a ambas caras. [[K5 s. 286]] La mayoría de las fibras forman la rama celíaca, siguen la arteria gástrica izquierda y llegan a los ganglios celíacos. [[K5 s. 286]] De allí se distribuyen al intestino, a los órganos asociados, a los riñones y a las glándulas suprarrenales. [[K5 s. 286]]</dd>
     <dt>Tronco anterior</dt><dd>En el hiato pasa muy cerca de la cara anterior del esófago y da ramas al cardias y a la curvatura menor. [[K5 s. 286–287]] La rama pilórica (nervio de Latarjet), que sale de su gran rama hepática, llega al borde superior del píloro y al antro. [[K5 s. 287]]</dd>
-    <dt>Reúna las conexiones</dt><dd>El libro enumera, entre las conexiones del tronco y de los ganglios del vago, el IX, el XI, el XII, el ganglio simpático cervical superior, C1 y C2. [[K5 s. 289]] La rama auricular se conecta con el VII, y el plexo faríngeo, con el IX y con el ganglio cervical superior. [[K5 s. 289]] Las ramas cardíacas, pulmonares, esofágicas y gástricas se conectan con las fibras simpáticas que van a las vísceras. [[K5 s. 289]]</dd>
+    <dt>Reúna las conexiones</dt><dd>El libro enumera, entre las conexiones del tronco y de los ganglios del vago, el IX, el XI, el XII, el ganglio simpático cervical superior, C1 y C2. [[K5 s. 289]] La rama auricular se conecta con el VII, y el plexo faríngeo, con el IX y con el ganglio cervical superior. [[K5 s. 289]] Las ramas cardiacas, pulmonares, esofágicas y gástricas se conectan con las fibras simpáticas que van a las vísceras. [[K5 s. 289]]</dd>
   </dl>
 </section>
 <section class="wrap blk ders-sec" id="an06e-aksesuar">

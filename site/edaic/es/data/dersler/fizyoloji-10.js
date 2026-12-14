@@ -18,7 +18,7 @@ VERI.sorular['fiz10-2'] = {
     { t: 'En reposo, el hematíe atraviesa el capilar pulmonar en una media de 0,75 s; en el pulmón normal, la difusión del O₂ se completa en unos 0,25 s.', d: true, n: 'Verdadero. Esto supone un margen de seguridad de aproximadamente el triple en reposo. [[K1 s. 40]]' },
     { t: 'Como el N₂O se une a la Hb, su presión parcial en el plasma tarda en alcanzar el valor alveolar.', d: false, n: 'Falso. El N₂O no se une a la Hb y se transporta en el plasma solo disuelto; su presión parcial plasmática alcanza el valor alveolar en 0,075 s. [[K1 s. 41]]' },
     { t: 'Lo que limita la transferencia de CO es la velocidad de difusión, no la cantidad de sangre que llega al capilar.', d: true, n: 'Verdadero. Como el CO se une con mucha fuerza a la Hb, la PCO plasmática se mantiene baja y no se alcanza el equilibrio ni siquiera al final del capilar: la transferencia está limitada por la difusión. [[K1 s. 41]]' },
-    { t: 'En el ejercicio extremo, el tiempo que el hematíe pasa en el capilar pulmonar puede acortarse hasta 0,25 s.', d: true, n: 'Verdadero. El aumento del gasto cardíaco acorta el tiempo de tránsito; con una barrera normal, la PO₂ alveolar y la plasmática apenas logran equilibrarse en ese tiempo. [[K1 s. 42]]' },
+    { t: 'En el ejercicio extremo, el tiempo que el hematíe pasa en el capilar pulmonar puede acortarse hasta 0,25 s.', d: true, n: 'Verdadero. El aumento del gasto cardiaco acorta el tiempo de tránsito; con una barrera normal, la PO₂ alveolar y la plasmática apenas logran equilibrarse en ese tiempo. [[K1 s. 42]]' },
   ],
 };
 VERI.sorular['fiz10-3'] = {
@@ -110,7 +110,7 @@ SAYFALAR['dersler/fizyoloji/10'] = {
   <div class="viz"><div data-viz="f10_sinir"></div></div>
   <div class="cols cols-3" style="margin-top:14px">
     <div class="card"><span class="tag crit">1 · Barrera</span><h3>Barrera engrosada</h3><p>En la fibrosis pulmonar disminuye la velocidad de difusión; no se alcanza el equilibrio ni siquiera al final del capilar. [[K1 s. 42]]</p></div>
-    <div class="card"><span class="tag warn">2 · Tiempo</span><h3>Ejercicio</h3><p>El aumento del gasto cardíaco acorta el tiempo de tránsito, hasta 0,25 s en el ejercicio extremo. Con una barrera normal, apenas da tiempo a alcanzar el equilibrio; en un paciente con enfermedad de la barrera, cualquier acortamiento produce hipoxemia. [[K1 s. 42]]</p></div>
+    <div class="card"><span class="tag warn">2 · Tiempo</span><h3>Ejercicio</h3><p>El aumento del gasto cardiaco acorta el tiempo de tránsito, hasta 0,25 s en el ejercicio extremo. Con una barrera normal, apenas da tiempo a alcanzar el equilibrio; en un paciente con enfermedad de la barrera, cualquier acortamiento produce hipoxemia. [[K1 s. 42]]</p></div>
     <div class="card"><span class="tag basic">3 · Gradiente</span><h3>Altitud</h3><p>Una PB baja reduce la PO₂ alveolar (Capítulos 18 y 87); la limitación comienza en un umbral más bajo. Un paciente con enfermedad leve que a nivel del mar apenas alcanza el equilibrio desarrolla una alteración de la difusión en altitud; incluso en un pulmón normal, el ejercicio intenso puede causar hipoxemia. [[K1 s. 42]]</p></div>
   </div>
   <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> El texto del libro dice que en la enfermedad leve el equilibrio en reposo se alcanza «apenas», mientras que la curva de barrera gruesa de la Figura 10.2 muestra la PO₂ algo más baja al final del capilar. El engrosamiento «leve» y el «marcado» del modelo muestran por separado estos dos grados.</div>

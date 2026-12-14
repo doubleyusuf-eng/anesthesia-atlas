@@ -35,7 +35,7 @@
           s += S.t(478, 76, 'Memb. postsináptica', { a: 'middle', c: 'b k' });
           s += S.t(478, 96, '(p. ej., placa motora)', { a: 'middle', c: 'k m' });
           s += S.t(480, 132, ['Excitador: glutamato (>90%),', 'ACh (R. nicot., UNM)'], { a: 'middle', c: 'k' });
-          s += S.t(480, 174, ['Inhibidor: GABA, glicina,', 'ACh (M₂ cardíaco)'], { a: 'middle', c: 'k m' });
+          s += S.t(480, 174, ['Inhibidor: GABA, glicina,', 'ACh (M₂ cardiaco)'], { a: 'middle', c: 'k m' });
 
           s += S.rozet(185, 258, 'Unidireccional (pre → post)', { dolgu: 'basic-soft', renk: 'basic', w: 205 });
           s += S.rozet(450, 258, 'Con retraso sináptico', { dolgu: 'warn-soft', renk: 'warn', w: 200 });
@@ -55,7 +55,7 @@
           s += S.kutu(278, 179, 24, 14, { dolgu: 'paper', renk: 'accent', r: 4 });
           s += S.t(190, 214, 'Membrana postsináptica (p. ej., placa motora)', { a: 'middle', c: 'b k' });
           s += S.t(190, 240, 'Excitador: glutamato (>90%), ACh de la UNM', { a: 'middle', c: 'k' });
-          s += S.t(190, 264, 'Inhibidor: GABA, glicina, M₂ cardíaco', { a: 'middle', c: 'k m' });
+          s += S.t(190, 264, 'Inhibidor: GABA, glicina, M₂ cardiaco', { a: 'middle', c: 'k m' });
 
           s += S.rozet(190, 326, 'Unidireccional (pre → post)', { dolgu: 'basic-soft', renk: 'basic', w: 230 });
           s += S.rozet(190, 360, 'Con retraso sináptico', { dolgu: 'warn-soft', renk: 'warn', w: 230 });
@@ -73,7 +73,7 @@
           s += S.akis([[100, 97], [540, 97]], t, { renk: 'ok', n: 4, hiz: 0.85, r: 4.5 });
           s += S.akis([[100, 173], [540, 173]], t, { renk: 'ok', n: 4, hiz: 0.85, r: 4.5, ters: true });
           s += S.t(171, 138, 'Corriente local directa', { a: 'middle', c: 'k m' });
-          s += S.t(469, 138, 'Ej. músculo cardíaco', { a: 'middle', c: 'k m' });
+          s += S.t(469, 138, 'Ej. músculo cardiaco', { a: 'middle', c: 'k m' });
 
           s += S.rozet(185, 258, 'Bidireccional (pre ↔ post)', { dolgu: 'ok-soft', renk: 'ok', w: 210 });
           s += S.rozet(450, 258, 'Sin retraso sináptico', { dolgu: 'accent-soft', renk: 'accent', w: 205 });
@@ -87,7 +87,7 @@
           });
           s += S.akis([[100, 88], [100, 210]], t, { renk: 'ok', n: 3, hiz: 0.85, r: 4 });
           s += S.akis([[280, 88], [280, 210]], t, { renk: 'ok', n: 3, hiz: 0.85, r: 4, ters: true });
-          s += S.t(190, 232, 'Célula postsináptica (p. ej., músculo cardíaco)', { a: 'middle', c: 'b k' });
+          s += S.t(190, 232, 'Célula postsináptica (p. ej., músculo cardiaco)', { a: 'middle', c: 'b k' });
           s += S.t(190, 256, 'Conducción rápida por uniones comunicantes', { a: 'middle', c: 'k m' });
 
           s += S.rozet(190, 314, 'Bidireccional (pre ↔ post)', { dolgu: 'ok-soft', renk: 'ok', w: 235 });
@@ -98,7 +98,7 @@
     },
     metin: (p) => REF(p.tip === 'kim'
       ? '<b>Sinapsis química.</b> El potencial de acción libera el neurotransmisor en la hendidura sináptica, de 20–50 nm de anchura; como la liberación, la difusión y la unión al receptor requieren tiempo, hay retraso sináptico y la transmisión es unidireccional. Pase a la sinapsis eléctrica. [[K1 s. 231]]'
-      : '<b>Sinapsis eléctrica.</b> Las uniones comunicantes (gap junction) unen las células; el potencial de acción presináptico genera directamente una corriente local en la célula postsináptica. No hay retraso sináptico, es más rápida y conduce en ambos sentidos (p. ej., músculo cardíaco). [[K1 s. 231]]'),
+      : '<b>Sinapsis eléctrica.</b> Las uniones comunicantes (gap junction) unen las células; el potencial de acción presináptico genera directamente una corriente local en la célula postsináptica. No hay retraso sináptico, es más rápida y conduce en ambos sentidos (p. ej., músculo cardiaco). [[K1 s. 231]]'),
   });
 
   /* 2) Kimyasal sinapsta salınım ve sonlandırma (4 adım) */

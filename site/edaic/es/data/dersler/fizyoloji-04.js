@@ -108,7 +108,7 @@
     </ul>
   </div>
   <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> En el mismo párrafo, el libro también indica que la Na⁺/K⁺-ATPasa solo puede transportar Na⁺ hacia el interior y K⁺ hacia el exterior; las direcciones están invertidas. Lo correcto es la definición anterior: el Na⁺ solo sale (LIC → LEC) y el K⁺ solo entra (LEC → LIC).</div>
-  <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> En la célula principal no existe un único antiportador Na⁺/K⁺: el Na⁺ entra por el canal apical ENaC, el K⁺ sale por el canal apical ROMK y los dos gradientes los establece la Na⁺/K⁺-ATPasa basolateral. Los ejemplos clásicos de contratransporte activo secundario son el intercambiador Na⁺/H⁺ (NHE3) del túbulo proximal y el intercambiador Na⁺/Ca²⁺ del músculo cardíaco, que se utiliza en la figura (3 Na⁺ hacia el interior, 1 Ca²⁺ hacia el exterior).</div>
+  <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> En la célula principal no existe un único antiportador Na⁺/K⁺: el Na⁺ entra por el canal apical ENaC, el K⁺ sale por el canal apical ROMK y los dos gradientes los establece la Na⁺/K⁺-ATPasa basolateral. Los ejemplos clásicos de contratransporte activo secundario son el intercambiador Na⁺/H⁺ (NHE3) del túbulo proximal y el intercambiador Na⁺/Ca²⁺ del músculo cardiaco, que se utiliza en la figura (3 Na⁺ hacia el interior, 1 Ca²⁺ hacia el exterior).</div>
 </section>
 
 <section class="wrap blk ders-sec" id="d04-vezikul">

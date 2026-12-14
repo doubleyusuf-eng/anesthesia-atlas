@@ -13,7 +13,7 @@
       S.t(S.w-18,199,'Tiempo',{a:'end'});
   }
 
-  VIZ.fk06b_dalga = el => SEKIL.sahne(el, { ...boyut, baslik:'Presión arterial en un ciclo cardíaco',
+  VIZ.fk06b_dalga = el => SEKIL.sahne(el, { ...boyut, baslik:'Presión arterial en un ciclo cardiaco',
     secenek:secim('Mostrar en la onda',['Pico y valle','Media temporal','Ascenso','Área']),
     ciz(S,t,p) {
       const yol = iz(S, ornekle(u => nabiz(u), 180));

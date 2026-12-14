@@ -95,12 +95,12 @@
     const SIRA = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9];
     const HAZIR = { dusuk: 2.5, ist: 5, orta: 15, agir: 25 };
     const CAP = {
-      ist: '<b>Reposo.</b> Gasto cardíaco de 5 L/min, PAPm de 15 mmHg, PCP de 5 mmHg: RVP = 80 × (15 − 5) / 5 = 160 dyn·s·cm⁻⁵. Una parte de los capilares está cerrada. Aumente el gasto cardíaco: primero se abren los capilares cerrados y, cuando todos están abiertos, se dilatan los abiertos; como la RVP desciende, la PAPm solo sube de forma moderada. [[K1 s. 98]]',
-      dusuk: '<b>Gasto bajo, presión baja.</b> Con un gasto cardíaco de 2,5 L/min, en el modelo la PAPm es ≈ 11,8 mmHg; como la mitad de los capilares está cerrada, la RVP es alta (≈ 219 dyn·s·cm⁻⁵). Con presión baja, el mecanismo que más modifica la RVP es la apertura de los capilares cerrados. [[K1 s. 98]]',
-      orta: '<b>Ejercicio moderado.</b> El gasto cardíaco se triplicó (15 L/min), pero la PAPm solo subió a ≈ 23 mmHg: todos los capilares se abrieron y empezaron a dilatarse, y la RVP descendió a ≈ 98 dyn·s·cm⁻⁵. Si la resistencia hubiera permanecido constante, la PAPm habría sido de 35 mmHg. [[K1 s. 98]]',
-      agir: '<b>Ejercicio intenso.</b> Gasto cardíaco 25 L/min: como el reclutamiento ya se ha completado, solo la distensión reduce ahora la RVP (≈ 78 dyn·s·cm⁻⁵); PAPm ≈ 29 mmHg. Esta reserva tiene un límite: en los caballos de carreras se alcanza con ejercicio moderado y el ejercicio intenso puede causar hemorragia pulmonar; en el ser humano esto no es frecuente. [[K1 s. 98–99]]',
+      ist: '<b>Reposo.</b> Gasto cardiaco de 5 L/min, PAPm de 15 mmHg, PCP de 5 mmHg: RVP = 80 × (15 − 5) / 5 = 160 dyn·s·cm⁻⁵. Una parte de los capilares está cerrada. Aumente el gasto cardiaco: primero se abren los capilares cerrados y, cuando todos están abiertos, se dilatan los abiertos; como la RVP desciende, la PAPm solo sube de forma moderada. [[K1 s. 98]]',
+      dusuk: '<b>Gasto bajo, presión baja.</b> Con un gasto cardiaco de 2,5 L/min, en el modelo la PAPm es ≈ 11,8 mmHg; como la mitad de los capilares está cerrada, la RVP es alta (≈ 219 dyn·s·cm⁻⁵). Con presión baja, el mecanismo que más modifica la RVP es la apertura de los capilares cerrados. [[K1 s. 98]]',
+      orta: '<b>Ejercicio moderado.</b> El gasto cardiaco se triplicó (15 L/min), pero la PAPm solo subió a ≈ 23 mmHg: todos los capilares se abrieron y empezaron a dilatarse, y la RVP descendió a ≈ 98 dyn·s·cm⁻⁵. Si la resistencia hubiera permanecido constante, la PAPm habría sido de 35 mmHg. [[K1 s. 98]]',
+      agir: '<b>Ejercicio intenso.</b> Gasto cardiaco 25 L/min: como el reclutamiento ya se ha completado, solo la distensión reduce ahora la RVP (≈ 78 dyn·s·cm⁻⁵); PAPm ≈ 29 mmHg. Esta reserva tiene un límite: en los caballos de carreras se alcanza con ejercicio moderado y el ejercicio intenso puede causar hemorragia pulmonar; en el ser humano esto no es frecuente. [[K1 s. 98–99]]',
     };
-    const serbest = (co) => `Gasto cardíaco ${fmt(co)} L/min: PAPm ${fmt(mpap(co))} mmHg, RVP ${Math.round(pvr(co))} dyn·s·cm⁻⁵ (con resistencia constante, la PAPm sería ${fmt(sabit(co))} mmHg). `
+    const serbest = (co) => `Gasto cardiaco ${fmt(co)} L/min: PAPm ${fmt(mpap(co))} mmHg, RVP ${Math.round(pvr(co))} dyn·s·cm⁻⁵ (con resistencia constante, la PAPm sería ${fmt(sabit(co))} mmHg). `
       + (co < CO_ESIK ? 'Se abren los capilares cerrados (reclutamiento): es el mecanismo más importante con presión baja. [[K1 s. 98]]'
         : 'Todos los capilares están abiertos; ahora lo que reduce la RVP es la dilatación de los capilares abiertos (distensión): es el mecanismo más importante con presión alta. [[K1 s. 98]]');
     const LW = {
@@ -121,11 +121,11 @@
 
     el.innerHTML = `<div class="f23-ctl">${segHtml('Preajuste', 'h', [['dusuk', 'Gasto bajo · 2,5'], ['ist', 'Reposo · 5'], ['orta', 'Ejercicio moderado · 15'], ['agir', 'Ejercicio intenso · 25']], 'ist')}
         <button type="button" class="btn ghost f23-oyna">Reproducir: del reposo al ejercicio intenso</button></div>
-      <label class="f23-rng"><span>Gasto cardíaco (L/min) <b data-o="co"></b></span><input type="range" min="2.5" max="25" step="0.5" value="5" aria-label="Gasto cardíaco"></label>
+      <label class="f23-rng"><span>Gasto cardiaco (L/min) <b data-o="co"></b></span><input type="range" min="2.5" max="25" step="0.5" value="5" aria-label="Gasto cardiaco"></label>
       <div class="f23-sahne"></div>
       <p class="f23-denk" data-o="denk"></p>
       <dl class="f23-oku f23-oku-4">
-        <div><dt>Gasto cardíaco</dt><dd data-o="kco"></dd></div><div><dt>PAPm</dt><dd data-o="kmp"></dd></div>
+        <div><dt>Gasto cardiaco</dt><dd data-o="kco"></dd></div><div><dt>PAPm</dt><dd data-o="kmp"></dd></div>
         <div><dt>RVP</dt><dd data-o="kpvr"></dd></div><div><dt>Mecanismo predominante</dt><dd data-o="kmek"></dd></div>
       </dl>`;
     const sahne = el.querySelector('.f23-sahne'), rng = el.querySelector('input[type=range]'), oyB = el.querySelector('.f23-oyna');
@@ -164,11 +164,11 @@
       h += `<circle class="f23-nok" r="5" data-x="pA"/>` + T(0, 0, 'f23-nok-t', '', 'start', ' data-x="pAt"');
       // grafik B: MPAP – kalp debisi
       h += eksen(B, [0, 5, 10, 15, 20, 25], [0, 15, 30, 45, 60], xB, yB);
-      h += T(B.x0, B.tY, 'f23-et', 'PAPm (mmHg)', 'start') + T(B.x1, B.xtY, 'f23-et', 'Gasto cardíaco (L/min)', 'end');
+      h += T(B.x0, B.tY, 'f23-et', 'PAPm (mmHg)', 'start') + T(B.x1, B.xtY, 'f23-et', 'Gasto cardiaco (L/min)', 'end');
       h += `<line class="f23-sabit" x1="${r1(xB(2.5))}" y1="${r1(yB(sabit(2.5)))}" x2="${r1(xB(25))}" y2="${r1(yB(sabit(25)))}"/><path class="f23-egri-b" d="${yol(pb)}"/>`;
       h += T(xB(25), yB(55) - 9, 'f23-tk2 f23-mut', 'con RVP constante', 'end') + T(xB(25), yB(mpap(25)) + L.gAlt, 'f23-tk2 f23-acc', 'real: la RVP desciende', 'end');
       h += '<line class="f23-fark" data-x="fark"/><circle class="f23-nok-s" r="4" data-x="pS"/><circle class="f23-nok" r="5" data-x="pB"/>';
-      sahne.innerHTML = `<svg class="f23-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Lecho capilar pulmonar y gráficos RVP–PAPm y PAPm–gasto cardíaco: al aumentar el gasto cardíaco los capilares cerrados se abren y después los abiertos se dilatan">${h}</svg>`;
+      sahne.innerHTML = `<svg class="f23-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Lecho capilar pulmonar y gráficos RVP–PAPm y PAPm–gasto cardiaco: al aumentar el gasto cardiaco los capilares cerrados se abren y después los abiertos se dilatan">${h}</svg>`;
       E = { kapA: [...sahne.querySelectorAll('.f23-kap-a')], kapK: [...sahne.querySelectorAll('.f23-kap-k')], eri: [...sahne.querySelectorAll('.f23-eri')].map((g) => [...g.children]) };
       ['alt', 'pA', 'pAt', 'fark', 'pS', 'pB'].forEach((k) => { E[k] = sahne.querySelector(`[data-x="${k}"]`); });
       sonYaz = '';
@@ -717,7 +717,7 @@
       h += T(L.sik.et[0], L.sik.et[1], 'f23-tk2', 'capilares comprimidos', 'middle') + '</g>';
       // sonuç paneli: yığılmış çubuk
       const B = L.bar;
-      h += L.barBas[2] ? `<text class="f23-bas2" x="${L.barBas[0]}" y="${L.barBas[1]}"><tspan x="${L.barBas[0]}">Adónde va el</tspan><tspan x="${L.barBas[0]}" dy="14">gasto cardíaco</tspan></text>` : T(L.barBas[0], L.barBas[1], 'f23-bas2', 'Adónde va el gasto cardíaco', 'start');
+      h += L.barBas[2] ? `<text class="f23-bas2" x="${L.barBas[0]}" y="${L.barBas[1]}"><tspan x="${L.barBas[0]}">Adónde va el</tspan><tspan x="${L.barBas[0]}" dy="14">gasto cardiaco</tspan></text>` : T(L.barBas[0], L.barBas[1], 'f23-bas2', 'Adónde va el gasto cardiaco', 'start');
       h += `<rect class="f23-bar-z" x="${B.x}" y="${B.y}" width="${B.w}" height="${B.h}" rx="6"/>`;
       h += '<rect class="f23-bar-v" data-x="bv"/><rect class="f23-bar-a" data-x="ba"/><rect class="f23-bar-u" data-x="bu"/>';
       h += T(0, 0, 'f23-yuz2', '', 'middle', ' data-x="tv"') + T(0, 0, 'f23-yuz2', '', 'middle', ' data-x="ta"') + T(0, 0, 'f23-yuz2', '', 'middle', ' data-x="tu"');
@@ -735,7 +735,7 @@
       // SaO₂ kutusu
       const [kx, ky, kw, kh] = L.kutu;
       h += `<rect class="f23-sonuc" x="${kx}" y="${ky}" width="${kw}" height="${kh}" rx="10"/>` + T(L.sa[0], L.sa[1], 'f23-buyuk2', '', 'middle', ' data-x="sa"') + T(L.paK[0], L.paK[1], 'f23-lb', '', 'middle', ' data-x="pa"');
-      sahne.innerHTML = `<svg class="f23-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Ventilación unipulmonar en decúbito lateral: PEEP en el pulmón declive, CPAP en el pulmón superior; distribución del gasto cardíaco, fracción de cortocircuito y SaO₂">${h}</svg>`;
+      sahne.innerHTML = `<svg class="f23-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Ventilación unipulmonar en decúbito lateral: PEEP en el pulmón declive, CPAP en el pulmón superior; distribución del gasto cardiaco, fracción de cortocircuito y SaO₂">${h}</svg>`;
       const q = (k) => sahne.querySelector(`[data-x="${k}"]`);
       E = {};
       ['ust', 'ustc', 'atel', 'atelc', 'agir', 'duo', 'dui', 'dlo', 'dli', 'nok', 'pU', 'pL', 'cp1', 'cp2', 've', 'ko', 'atelt', 'sik', 'bv', 'ba', 'bu', 'tv', 'ta', 'tu', 'par', 'st', 'mgs', 'mgc', 'mgn', 'mgsec', 'sa', 'pa'].forEach((k) => { E[k] = q(k); });
@@ -1142,7 +1142,7 @@
     const CAP = [
       '<b>Ramificación.</b> A cada pulmón llega una arteria pulmonar y de cada pulmón salen dos venas pulmonares, al menos cuatro en total. Arteria, vena y bronquio discurren al principio juntos y se ramifican en los mismos puntos; en la periferia se separan: la arteria y el bronquio van al centro del lobulillo y la vena pasa entre los lobulillos. Toque los otros dos paneles. [[K1 s. 97]]',
       '<b>Capilar.</b> El capilar pulmonar está rodeado casi por completo de gas alveolar; mide 7–10 µm de diámetro y el hematíe solo pasa deformándose. Como tiene poco tejido conjuntivo y es frágil, se dilata o colapsa con facilidad. La diferencia de presión entre el capilar y el alvéolo (presión transmural) empuja el líquido hacia el alvéolo; como la presión alveolar es muy baja, la presión capilar también debe serlo. El surfactante también contribuye a impedir el paso de líquido. [[K1 s. 97]]',
-      '<b>Circulación bronquial.</b> Las arterias bronquiales nutren las vías aéreas de conducción (3–5% del gasto cardíaco). Una parte de la sangre bronquial con menos oxígeno drena en las venas pulmonares, se mezcla con la sangre oxigenada y pasa a la circulación sistémica: una de las causas del cortocircuito anatómico. Cuando en el trasplante no se reconecta la arteria bronquial del donante, algunos pacientes desarrollan una bronquiolitis obliterante isquémica; hoy existe una tendencia hacia la revascularización directa. [[K1 s. 97]]',
+      '<b>Circulación bronquial.</b> Las arterias bronquiales nutren las vías aéreas de conducción (3–5% del gasto cardiaco). Una parte de la sangre bronquial con menos oxígeno drena en las venas pulmonares, se mezcla con la sangre oxigenada y pasa a la circulación sistémica: una de las causas del cortocircuito anatómico. Cuando en el trasplante no se reconecta la arteria bronquial del donante, algunos pacientes desarrollan una bronquiolitis obliterante isquémica; hoy existe una tendencia hacia la revascularización directa. [[K1 s. 97]]',
     ];
     const capY = capYazici(el, CAP[0]);
     const W = 240, H = 390;
@@ -1235,7 +1235,7 @@
       + `<path class="f23-y-bkap" d="M98 97 q6 -9 12 -1 t12 0 t12 1 t8 4 M98 97 q6 8 12 2 t12 1 t12 0 t8 1"/>`
       + `<path class="f23-y-bven" d="M142 101 C170 108 198 140 202 166"/>`
       + `<path class="f23-y-kar-a" d="M204 163 A7 7 0 0 0 204 177 Z"/><path class="f23-y-kar-o" d="M204 163 A7 7 0 0 1 204 177 Z"/>`
-      + T(12, 118, 'f23-y-k2 f23-crt', 'arteria bronquial') + T(12, 131, 'f23-y-k', '3–5% del gasto cardíaco')
+      + T(12, 118, 'f23-y-k2 f23-crt', 'arteria bronquial') + T(12, 131, 'f23-y-k', '3–5% del gasto cardiaco')
       + T(182, 150, 'f23-y-k f23-acc', 'vena bronquial', 'end')
       + TS(194, 192, 'f23-y-k', ['una parte drena en una', 'vena pulmonar'], 'end', 13)
       + T(228, 246, 'f23-y-k', 'corazón izquierdo → circulación sistémica', 'end')
@@ -1272,8 +1272,8 @@
   VIZ.f23_direnc = (el) => {
     const CAP = {
       iki: '<b>RVP = 80 × (PAPm − PCP) / GC</b> = 80 × (15 − 5) / 5 = 160 dyn·s·cm⁻⁵. <b>RVS ≈ 80 × (PAM − presión media de la aurícula derecha) / GC</b> = 80 × (100 − 2) / 5 = 1568 dyn·s·cm⁻⁵. Presiones en mmHg, GC en L/min; 80 es la constante de conversión de unidades. [[K1 s. 98]]',
-      sis: '<b>Circuito sistémico.</b> PAM 100 mmHg, presión media de la aurícula derecha 2 mmHg, gasto cardíaco 5 L/min: RVS = 80 × (100 − 2) / 5 = 1568 dyn·s·cm⁻⁵. De los valores del cálculo, solo la PAM no se mide con el catéter de arteria pulmonar. [[K1 s. 98]]',
-      pul: '<b>Circuito pulmonar.</b> PAPm 15 mmHg, PCP 5 mmHg, gasto cardíaco 5 L/min: RVP = 80 × (15 − 5) / 5 = 160 dyn·s·cm⁻⁵; todos los valores se miden con el catéter de arteria pulmonar. Como con el mismo flujo la caída de presión es una décima parte, la RVP es aproximadamente una décima parte de la RVS. [[K1 s. 98]]',
+      sis: '<b>Circuito sistémico.</b> PAM 100 mmHg, presión media de la aurícula derecha 2 mmHg, gasto cardiaco 5 L/min: RVS = 80 × (100 − 2) / 5 = 1568 dyn·s·cm⁻⁵. De los valores del cálculo, solo la PAM no se mide con el catéter de arteria pulmonar. [[K1 s. 98]]',
+      pul: '<b>Circuito pulmonar.</b> PAPm 15 mmHg, PCP 5 mmHg, gasto cardiaco 5 L/min: RVP = 80 × (15 − 5) / 5 = 160 dyn·s·cm⁻⁵; todos los valores se miden con el catéter de arteria pulmonar. Como con el mismo flujo la caída de presión es una décima parte, la RVP es aproximadamente una décima parte de la RVS. [[K1 s. 98]]',
     };
     const capY = capYazici(el, CAP.iki);
     const DEV = {
@@ -1388,7 +1388,7 @@
       1: '<b>Neumonía.</b> La VPH aumenta la resistencia de las arteriolas próximas a los alvéolos hipóxicos, dirige la sangre a los alvéolos mejor ventilados y reduce el desajuste V̇/Q̇. Si se inhibe durante la operación con un agente volátil, pueden aparecer un cortocircuito notable e hipoxemia. [[K1 s. 100]]',
       2: '<b>Anestesia con ventilación unipulmonar.</b> Sin VPH, la ventilación unipulmonar crearía un desajuste V̇/Q̇ notable; la VPH dirige la sangre del pulmón no ventilado al ventilado y minimiza la hipoxemia. [[K1 s. 100]]',
       3: '<b>Desvío hacia los lóbulos superiores.</b> En la insuficiencia ventricular izquierda aumentan la presión telediastólica del ventrículo izquierdo y la presión venosa pulmonar. Por las zonas de West, la presión venosa es mayor en las bases y allí produce edema; desde los alvéolos basales hipóxicos la VPH dirige la sangre a los vértices. [[K1 s. 100]]',
-      4: '<b>Circulación fetal.</b> Los pulmones no están expandidos (PAO₂ cero): la VPH generalizada eleva la RVP, solo el 10% del gasto cardíaco fetal pasa por los pulmones y la sangre se dirige al conducto arterioso. Con la primera respiración el O₂ entra en los alvéolos, la RVP desciende de forma drástica y el flujo pulmonar aumenta. [[K1 s. 99]]',
+      4: '<b>Circulación fetal.</b> Los pulmones no están expandidos (PAO₂ cero): la VPH generalizada eleva la RVP, solo el 10% del gasto cardiaco fetal pasa por los pulmones y la sangre se dirige al conducto arterioso. Con la primera respiración el O₂ entra en los alvéolos, la RVP desciende de forma drástica y el flujo pulmonar aumenta. [[K1 s. 99]]',
       5: '<b>Síndrome de dificultad respiratoria del recién nacido.</b> El déficit de surfactante aumenta la tensión superficial y causa atelectasia generalizada; la RVP, que la VPH mantiene alta, perjudica la perfusión alveolar y los neumocitos mueren. La membrana hialina formada por los neumocitos necróticos altera la difusión y aumenta aún más la VPH: círculo vicioso. [[K1 s. 99–100]]',
       6: '<b>Gran altitud.</b> La baja presión barométrica produce hipoxia alveolar en todo el pulmón: vasoconstricción y venoconstricción generalizadas. La venoconstricción interviene en el edema pulmonar de las grandes alturas (capítulo 87). [[K1 s. 100]]',
       7: '<b>Hipoxemia crónica.</b> Parte de la VPH es una respuesta a la hipoxemia arterial. En algunos pacientes con hipoxemia arterial por fibrosis pulmonar o EPOC se desarrollan hipertensión arterial pulmonar e insuficiencia ventricular derecha (cor pulmonale) atribuidas a la VPH generalizada. [[K1 s. 100]]',
@@ -1443,7 +1443,7 @@
       </div>
       <div class="f23-k-kol">
         <div class="f23-k-bas">${simYaygin}<div><b>Hipoxia generalizada</b><span>los vasos de todo el pulmón se contraen, la RVP sube</span></div></div>
-        ${kart(4, 'Feto y primera respiración', 'PAO₂ = 0 → VPH generalizada → RVP alta → solo el 10% del gasto cardíaco fetal pasa por el pulmón, la sangre va al conducto arterioso · primera respiración: entra O₂ → RVP desciende de forma drástica → flujo pulmonar ↑', fetusCub)}
+        ${kart(4, 'Feto y primera respiración', 'PAO₂ = 0 → VPH generalizada → RVP alta → solo el 10% del gasto cardiaco fetal pasa por el pulmón, la sangre va al conducto arterioso · primera respiración: entra O₂ → RVP desciende de forma drástica → flujo pulmonar ↑', fetusCub)}
         ${kart(5, 'Síndrome de dificultad respiratoria del recién nacido: círculo vicioso', 'sin surfactante → tensión superficial ↑ → atelectasia generalizada, primera respiración muy difícil', dongu)}
         ${kart(6, 'Gran altitud', 'baja presión barométrica → hipoxia alveolar en todo el pulmón → vaso- y venoconstricción generalizadas → venoconstricción: edema pulmonar de las grandes alturas (capítulo 87)')}
         ${kart(7, 'Hipoxemia crónica (fibrosis pulmonar, EPOC)', 'hipoxemia arterial → VPH generalizada → hipertensión arterial pulmonar → insuficiencia ventricular derecha (cor pulmonale)', '<span class="f23-k-not">Parte de la VPH es una respuesta a la hipoxemia arterial</span>')}

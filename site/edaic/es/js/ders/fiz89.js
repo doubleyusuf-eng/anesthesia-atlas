@@ -240,7 +240,7 @@
       const tStr = T.toFixed(1).replace('.', ',');
       if (T >= 36.5) return REF(`<b>${tStr} °C (normal).</b> La temperatura central está en el rango de 36,5–37,5 °C; arrastre el control deslizante a la izquierda para ver los cambios sistémicos en los umbrales de 34 °C, 28 °C y 20 °C. [[K1 s. 436–437]]`);
       if (T >= 34) return REF(`<b>${tStr} °C (hipotermia leve).</b> Aparecen confusión/irritabilidad, descenso de la TMB (6%/°C), hiperglucemia, ralentización enzimática (se prolonga el efecto de los relajantes musculares), diuresis por frío, desplazamiento de la curva de HbO₂ a la izquierda y aumento de la viscosidad. [[K1 s. 437–438]]`);
-      if (T > 28) return REF(`<b>${tStr} °C.</b> Descienden la frecuencia cardíaca y la presión arterial, las arritmias se vuelven más frecuentes, pueden aparecer ondas J en el ECG; la TMB disminuye un 6% por cada 1 °C. Reduzca la temperatura a menos de 28 °C. [[K1 s. 437]]`);
+      if (T > 28) return REF(`<b>${tStr} °C.</b> Descienden la frecuencia cardiaca y la presión arterial, las arritmias se vuelven más frecuentes, pueden aparecer ondas J en el ECG; la TMB disminuye un 6% por cada 1 °C. Reduzca la temperatura a menos de 28 °C. [[K1 s. 437]]`);
       if (T > 20.5) return REF(`<b>${tStr} °C (umbral ≤28 °C).</b> La bradicardia grave (&lt;30 lpm) es muy frecuente y puede aparecer fibrilación ventricular (FV) espontánea. [[K1 s. 437]]`);
       return REF(`<b>${tStr} °C (umbral de 20 °C).</b> Con esta temperatura central el electroencefalograma (EEG) puede ser compatible con muerte cerebral. [[K1 s. 437]]`);
     },
@@ -253,7 +253,7 @@
     hareket: true, oto: false,
     adimlar: [
       {
-        ad: 'Riesgo cardíaco',
+        ad: 'Riesgo cardiaco',
         metin: REF('La hipotermia perioperatoria leve se asocia a isquemia de miocardio, infarto y arritmias. [[K1 s. 438]]'),
         ciz: (S) => {
           const cx = S.w / 2;
@@ -261,7 +261,7 @@
             return S.kutu(20, 20, 340, 74, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Hipotermia perioperatoria leve', '(34,0–36,5 °C)'], lh: 22 })
               + S.ok([[cx, 94], [cx, 134]], { renk: 'crit' })
               + S.kutu(20, 136, 340, 108, { dolgu: 'crit-soft', renk: 'crit', yazi: ['Isquemia e infarto de miocardio', 'Arritmias', 'Viscosidad ↑ · HbO₂ a la izquierda · trabajo del VI ↑'], yc: 'k', lh: 24 })
-              + S.rozet(cx, 290, 'Morbilidad cardíaca perioperatoria ↑', { dolgu: 'crit-soft', renk: 'crit', w: 280 });
+              + S.rozet(cx, 290, 'Morbilidad cardiaca perioperatoria ↑', { dolgu: 'crit-soft', renk: 'crit', w: 280 });
           }
           return S.kutu(28, 72, 196, 108, { dolgu: 'warn-soft', renk: 'warn', yazi: ['Hipotermia perioperatoria', 'leve', '(34,0–36,5 °C)'], lh: 22 })
             + S.ok([[224, 126], [278, 126]], { renk: 'crit' })

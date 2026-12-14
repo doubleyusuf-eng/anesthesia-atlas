@@ -118,7 +118,7 @@ VERI.sorular['fiz07-3'] = {
 
 <section class="wrap blk ders-sec" id="d07-metab">
   <h2>Funciones no respiratorias del pulmón</h2>
-  <p class="intro">Como casi todo el gasto cardíaco pasa por el pulmón, este es un filtro que procesa las sustancias circulantes; su gran superficie abierta al exterior lo convierte además en un órgano de defensa. [[K1 s. 29]]</p>
+  <p class="intro">Como casi todo el gasto cardiaco pasa por el pulmón, este es un filtro que procesa las sustancias circulantes; su gran superficie abierta al exterior lo convierte además en un órgano de defensa. [[K1 s. 29]]</p>
   <div class="viz"><div data-viz="f07_filtre"></div></div>
   <p>El pulmón inactiva la noradrenalina, la serotonina, las prostaglandinas, la bradicinina y la acetilcolina; la adrenalina, la hormona antidiurética y la angiotensina II lo atraviesan sin cambios. La enzima convertidora de angiotensina (ECA) transforma la angiotensina I en II y es una de las tres enzimas que degradan la bradicinina: la bradicinina que se acumula con los inhibidores de la ECA puede causar tos persistente y se ha relacionado con el angioedema por inhibidores de la ECA. La lidocaína, el fentanilo y la noradrenalina sufren en el pulmón una captación importante y metabolismo de primer paso. [[K1 s. 29]]</p>
   <p>El pulmón también sintetiza surfactante, óxido nítrico y heparinas; sintetiza, almacena y libera mediadores proinflamatorios como la histamina, los eicosanoides, la endotelina, el factor de agregación plaquetaria y la adenosina. [[K1 s. 29]]</p>

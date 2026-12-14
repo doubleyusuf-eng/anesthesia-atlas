@@ -666,7 +666,7 @@
     const tok = $('.p-tok'), tc = tok.querySelector('circle'), tt = tok.querySelector('text'), parG = $('.p-par'), tah = $('.f07-tahmin'), skor = $('.f07-skor'), aceB = $('[data-a="ace"]'), cap = yazici($('.viz-cap'));
     let cur = null, T = -1, ace = false, dogru = 0, deneme = 0;
     const gorulen = new Set();
-    cap('<b>El pulmón es un filtro.</b> Como casi todo el gasto cardíaco pasa por el pulmón, este inactiva muchas sustancias circulantes, transforma algunas y deja otras intactas. Seleccione una sustancia. [[K1 s. 29]]');
+    cap('<b>El pulmón es un filtro.</b> Como casi todo el gasto cardiaco pasa por el pulmón, este inactiva muchas sustancias circulantes, transforma algunas y deja otras intactas. Seleccione una sustancia. [[K1 s. 29]]');
     const anim = () => (cur ? (ace && cur.ace ? cur.ace : cur.a) : 'gec');
     const draw = () => {
       if (!cur || T < 0) { tok.style.display = 'none'; parG.innerHTML = ''; return; }
@@ -777,7 +777,7 @@
       ['ph', 'Equilibrio acidobásico', '<b>Equilibrio acidobásico.</b> El libro lo cuenta entre las funciones no respiratorias; no se trata por separado en este capítulo. [[K1 s. 24]]'],
       ['kal', 'Defensa inmunitaria y defensa del pulmón', '<b>Defensa.</b> La superficie alveolar que hay que proteger es de 70 m² (según el libro, la piel 2 m² y el intestino 300 m²; para el valor del intestino, vea la Nota del Atlas al final del capítulo). Mecanismos: filtración del aire inspirado, transporte mucociliar, macrófagos alveolares, secreción de IgA; reflejos de la tos y del estornudo. Detalles al final del capítulo. [[K1 s. 29]]'],
       ['dam', 'Funciones vasculares', '<b>Funciones vasculares.</b> La circulación pulmonar se trata en el capítulo 23. [[K1 s. 24, 29]]'],
-      ['sur', 'Funciones metabólicas y endocrinas', '<b>Metabólicas y endocrinas.</b> Casi todo el gasto cardíaco pasa por el pulmón: este inactiva, convierte (ECA), sintetiza y libera sustancias. Detalles y filtro interactivo al final del capítulo. [[K1 s. 29]]'],
+      ['sur', 'Funciones metabólicas y endocrinas', '<b>Metabólicas y endocrinas.</b> Casi todo el gasto cardiaco pasa por el pulmón: este inactiva, convierte (ECA), sintetiza y libera sustancias. Detalles y filtro interactivo al final del capítulo. [[K1 s. 29]]'],
     ];
     const CAP = Object.fromEntries([...SOL, ...DIS].map(([k, , t]) => [k, t]));
     const kart = ([k, ad]) => `<div class="f07-ik f07-dim" data-p="${k}">

@@ -34,8 +34,8 @@
     'Nodo SA': 'En el prepotencial aumenta la conductancia al Ca²⁺. A −40 mV se abren los canales L y la conductancia al Na⁺ casi no cambia. Cuando los canales de Ca²⁺ se cierran y aumenta la conductancia al K⁺, comienza la repolarización. [[K3 s. 238]]',
     'Fase 0': 'Cuando se abren los canales de Na⁺ dependientes de voltaje, el ascenso rápido dura menos de 1 ms. El Ca²⁺ también puede contribuir. [[K3 s. 238]]',
     'Fase 1': 'Tras el ascenso rápido sigue un breve descenso. Los canales de Na⁺ se cierran. El libro describe en esta fase una salida de Cl⁻. [[K3 s. 238]]',
-    'Fase 2': 'La entrada de Ca²⁺ por los canales L mantiene la meseta hasta 150 ms. Durante el período refractario absoluto no puede producirse una nueva despolarización, lo que evita la tetanización del miocardio. [[K3 s. 238]]',
-    'Fase 3': 'Los canales de Ca²⁺ se inactivan y aumenta la conductancia al K⁺. En el período refractario relativo se necesita un estímulo más fuerte para la contracción. [[K3 s. 238]]',
+    'Fase 2': 'La entrada de Ca²⁺ por los canales L mantiene la meseta hasta 150 ms. Durante el periodo refractario absoluto no puede producirse una nueva despolarización, lo que evita la tetanización del miocardio. [[K3 s. 238]]',
+    'Fase 3': 'Los canales de Ca²⁺ se inactivan y aumenta la conductancia al K⁺. En el periodo refractario relativo se necesita un estímulo más fuerte para la contracción. [[K3 s. 238]]',
     'Fase 4': 'La Na⁺/K⁺ ATPasa mantiene los gradientes iónicos. El miocito permanece en torno a −80 mV; el nivel de la despolarización diastólica espontánea puede variar. [[K3 s. 238]]'
   };
   VIZ.a15a_potansiyel = el => graph(el, 'Potencial del nodo y del miocito', Object.keys(phaseText), (S, mode, X, Y) => {
@@ -93,7 +93,7 @@
   function interval(S,x,end,y,color) {
     return line(S,x,y,end,y,color,5)+line(S,x,y-7,x,y+7,color,2)+line(S,end,y-7,end,y+7,color,2);
   }
-  VIZ.a15a_sinif = el => SEKIL.sahne(el,{...size,baslik:'Fin del período refractario',secenek:options('Subclase',Object.keys(classEffect)),
+  VIZ.a15a_sinif = el => SEKIL.sahne(el,{...size,baslik:'Fin del periodo refractario',secenek:options('Subclase',Object.keys(classEffect)),
     ciz:(S,t,p)=>{
       const x=30, span=S.w-66, ref=x+span*.62, end=x+span*({Ia:.92,Ib:.39,Ic:.62}[p.mode]);
       const row=(y,stop,label,color)=>S.t(x,y-33,label,{c:'b'})+
@@ -101,7 +101,7 @@
       return row(73,ref,'Sin fármaco','basic')+row(164,end,'Clase '+p.mode,'clin')+
         line(S,ref,83,ref,194,'muted',1,true)+S.t(x,218,'Estímulo',{c:'k'})+
         S.t(S.w-24,218,'Tiempo →',{a:'end',c:'k'});
-    },metin:p=>'La barra muestra el tiempo que el músculo cardíaco permanece refractario tras el estímulo. Con la clase '+p.mode+', este período '+classEffect[p.mode]+'. [[K3 s. 241]]'});
+    },metin:p=>'La barra muestra el tiempo que el músculo cardiaco permanece refractario tras el estímulo. Con la clase '+p.mode+', este periodo '+classEffect[p.mode]+'. [[K3 s. 241]]'});
 
   // Fosfolipit çift tabakası. Protein kesiti için ortada bir açıklık bırakılır.
   function membrane(S) {
@@ -157,7 +157,7 @@
       });
       return svg+S.t(14,30,'Extracelular',{c:'k m'})+S.t(c,57,'Na⁺/K⁺ ATPasa',mid)+
         S.t(14,163,'Miocito',{c:'k m'});
-    },metin:p=>p.mode==='Digoxina'?'Al inhibirse la bomba, en el interior de la célula aumentan el Na⁺ y el Ca²⁺ disponible y disminuye el K⁺. La contracción se hace más fuerte. En el nodo AV y el haz de His, el efecto directo y el aumento de la liberación vagal de ACh enlentecen la conducción y prolongan el período refractario. [[K3 s. 241]]':'La Na⁺/K⁺ ATPasa mantiene los gradientes iónicos en el miocito. [[K3 s. 238]]'});
+    },metin:p=>p.mode==='Digoxina'?'Al inhibirse la bomba, en el interior de la célula aumentan el Na⁺ y el Ca²⁺ disponible y disminuye el K⁺. La contracción se hace más fuerte. En el nodo AV y el haz de His, el efecto directo y el aumento de la liberación vagal de ACh enlentecen la conducción y prolongan el periodo refractario. [[K3 s. 241]]':'La Na⁺/K⁺ ATPasa mantiene los gradientes iónicos en el miocito. [[K3 s. 238]]'});
 
   // Nitel ritim şeritlerinde iki pencere aynı zaman aralığını temsil eder.
   VIZ.a15a_adenozin = el => {
@@ -212,15 +212,15 @@
   },{'Bloqueo β':'La curva gris muestra el ritmo sin fármaco. Con el bloqueo β se alarga la fase 4, el umbral se supera más tarde y los latidos se espacian. También se prolonga el tiempo de conducción AV y la fuerza de contracción disminuye. [[K3 s. 245]]',
     'Sin fármaco':'Cuando el prepotencial alcanza el umbral, comienza un nuevo potencial de acción. [[K3 s. 238]]'});
 
-  VIZ.a15a_kinidin = el => graph(el,'Efecto de la quinidina sobre la fase 0 y el período refractario',['Quinidina','Sin fármaco'],(S,mode,X,Y)=>{
+  VIZ.a15a_kinidin = el => graph(el,'Efecto de la quinidina sobre la fase 0 y el periodo refractario',['Quinidina','Sin fármaco'],(S,mode,X,Y)=>{
     const drug=mode==='Quinidina', altered=muscle.map(s=>s.slice());
     altered[2]=['C',.19,-65,.23,14,.28,20];
     altered[3]=['C',.29,20,.30,5,.33,6];
     altered[4]=['C',.40,9,.51,3,.58,-2];
     const x=X(.16),end=X(drug ? .82 : .66);
     return curve(S,X,Y,muscle,drug?'muted':'basic',2.4)+(drug?curve(S,X,Y,altered,'clin',3.2):'')+
-      interval(S,x,end,Y(31),drug?'clin':'basic')+S.t(X(.51),Y(-45),'Período refractario',{a:'middle',c:'k m'})+
+      interval(S,x,end,Y(31),drug?'clin':'basic')+S.t(X(.51),Y(-45),'Periodo refractario',{a:'middle',c:'k m'})+
       line(S,X(.51),Y(-33),X(.51),Y(29),'muted',1,true);
-  },{'Quinidina':'La curva gris muestra el miocito sin fármaco. Con el bloqueo de los canales de Na⁺, el ascenso de la fase 0 se enlentece y el umbral se eleva. En la descripción del libro, el período refractario se prolonga mientras se conserva la duración del potencial de acción. [[K3 s. 246]]',
-    'Sin fármaco':'La entrada rápida de Na⁺ en el miocito genera el ascenso brusco de la fase 0. [[K3 s. 238]] La barra superior muestra el período refractario que se mantiene durante la meseta. [[K3 s. 238]]'});
+  },{'Quinidina':'La curva gris muestra el miocito sin fármaco. Con el bloqueo de los canales de Na⁺, el ascenso de la fase 0 se enlentece y el umbral se eleva. En la descripción del libro, el periodo refractario se prolonga mientras se conserva la duración del potencial de acción. [[K3 s. 246]]',
+    'Sin fármaco':'La entrada rápida de Na⁺ en el miocito genera el ascenso brusco de la fase 0. [[K3 s. 238]] La barra superior muestra el periodo refractario que se mantiene durante la meseta. [[K3 s. 238]]'});
 })();

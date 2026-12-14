@@ -6,9 +6,9 @@ VERI.sorular['fiz16-1'] = {
   no: 1, kok: 'Sobre las zonas de West del pulmón en posición erguida:', kagit: 'Paper A · fisiología, Capítulo 16', kaynak: '[[K1 s. 71]]',
   onermeler: [
     { t: 'La zona 1 se sitúa en la base del pulmón.', d: false, n: 'Falso. Las zonas se numeran de arriba abajo: la zona 1 está en el vértice y la zona 3 en la base. [[K1 s. 71]]' },
-    { t: 'En la zona 3, tanto la presión arterial pulmonar como la presión venosa pulmonar son mayores que la presión alveolar.', d: true, n: 'Verdadero. En la zona 3, Pa > Pv > PA; el capilar permanece abierto durante todo el ciclo cardíaco. [[K1 s. 71]]' },
+    { t: 'En la zona 3, tanto la presión arterial pulmonar como la presión venosa pulmonar son mayores que la presión alveolar.', d: true, n: 'Verdadero. En la zona 3, Pa > Pv > PA; el capilar permanece abierto durante todo el ciclo cardiaco. [[K1 s. 71]]' },
     { t: 'En la zona 2, el flujo sanguíneo capilar viene determinado por la diferencia de presión arteriovenosa.', d: false, n: 'Falso. En la zona 2, la presión alveolar supera a la venosa y comprime el extremo venoso del capilar; el flujo lo determina la diferencia de presión arterial–alveolar. La diferencia arteriovenosa es la determinante en la zona 3. [[K1 s. 71]]' },
-    { t: 'En la zona 3, el flujo sanguíneo capilar es continuo durante todo el ciclo cardíaco.', d: true, n: 'Verdadero. Como las presiones arterial y venosa se mantienen por encima de la alveolar, el flujo continúa tanto en la sístole como en la diástole. [[K1 s. 71–72]]' },
+    { t: 'En la zona 3, el flujo sanguíneo capilar es continuo durante todo el ciclo cardiaco.', d: true, n: 'Verdadero. Como las presiones arterial y venosa se mantienen por encima de la alveolar, el flujo continúa tanto en la sístole como en la diástole. [[K1 s. 71–72]]' },
     { t: 'En el pulmón sano, la región entre el vértice y el hilio se comporta como zona 2.', d: true, n: 'Verdadero. En el pulmón sano, la región situada por debajo del hilio se comporta como la zona 3 y la comprendida entre el vértice y el hilio, como la zona 2; la zona 1 no existe en el pulmón normal. [[K1 s. 71]]' },
   ],
 };
@@ -49,7 +49,7 @@ SAYFALAR['dersler/fizyoloji/16'] = {
   <p class="intro">West dividió el pulmón erguido en tres zonas verticales, de la 1 en el vértice a la 3 en la base; en cada zona el orden de las presiones arterial pulmonar (Pa), venosa pulmonar (Pv) y alveolar (PA, A mayúscula) es distinto y, por tanto, también lo es el flujo capilar. [[K1 s. 71]]</p>
 
   <div class="viz">
-    <div class="viz-head"><h3>Un capilar, tres zonas: flujo a lo largo del ciclo cardíaco</h3></div>
+    <div class="viz-head"><h3>Un capilar, tres zonas: flujo a lo largo del ciclo cardiaco</h3></div>
     <div data-viz="f16_kapiller"></div>
     <p class="viz-cap"><b>Empiece por la base, la zona 3:</b> la presión en ambos extremos del capilar supera la presión alveolar. El capilar permanece abierto y el flujo continúa durante todo el ciclo; después elija las demás zonas. [[K1 s. 71]]</p>
     <p class="viz-foot">Modelo esquemático; los valores proceden del modelo de West del mapa de zonas que figura más abajo. El ciclo se ha ralentizado y la presión alveolar de la zona 1 (22 cmH₂O) es un ejemplo.</p>

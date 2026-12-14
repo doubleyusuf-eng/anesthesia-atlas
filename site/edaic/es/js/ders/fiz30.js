@@ -336,7 +336,7 @@
       [['rv', 'Ventrículo derecho'], ['lv', 'Ventrículo izquierdo']].forEach(([k, ad]) => {
         const [cx, cy] = L[k];
         s2 += `<g class="f30-esl-${k}" transform="translate(${cx} ${cy})"><ellipse class="f30-vent" rx="${L.rx}" ry="${L.ry}"/></g>`;
-        s2 += T(cx, cy - 4, 'f30-lb', ad, 'middle') + T(cx, cy + 14, 'f30-sm f30-esl-sv-' + k, 'SV 70 mL', 'middle');
+        s2 += T(cx, cy - 4, 'f30-lb', ad, 'middle') + T(cx, cy + 14, 'f30-sm f30-esl-sv-' + k, 'VS 70 mL', 'middle');
       });
       s2 += '<g class="f30-pkler">' + Array.from({ length: 10 }, () => C(-20, -20, 4, 'f30-pk')).join('') + '</g>';
       el.innerHTML = `<div class="f30-ctl">${segHtml('El VI eyecta … menos que el VD por latido', 'd', [[0, '0 mL'], [0.5, '0,5 mL'], [1, '1 mL'], [2, '2 mL']], s.d)}
@@ -446,7 +446,7 @@
       yuk: '<b>Insuficiencia de gasto alto.</b> El gasto es normal, pero la necesidad tisular de O₂ es alta; ejemplos: tirotoxicosis y embarazo. [[K1 s. 132]]',
       dus: '<b>Insuficiencia de gasto bajo.</b> La necesidad tisular de O₂ es normal y el gasto no basta para cubrirla. Puede afectarse un solo ventrículo, el derecho o el izquierdo. [[K1 s. 132]]',
       tek: '<b>Insuficiencia del ventrículo izquierdo o del derecho.</b> En la insuficiencia de gasto bajo puede fallar un solo ventrículo: insuficiencia ventricular izquierda o IVD. [[K1 s. 132]]',
-      kon: '<b>Insuficiencia cardíaca congestiva.</b> El deterioro progresivo de la función de bomba del ventrículo izquierdo provoca también insuficiencia ventricular derecha. [[K1 s. 132]]',
+      kon: '<b>Insuficiencia cardiaca congestiva.</b> El deterioro progresivo de la función de bomba del ventrículo izquierdo provoca también insuficiencia ventricular derecha. [[K1 s. 132]]',
       sis: '<b>Insuficiencia sistólica.</b> Función de bomba alterada, FE inferior al 45%. Mortalidad anual ≈ 20%, superior a la de muchos cánceres; la morbilidad también es notable. Causas: disfunción del miocito y poscarga crónicamente elevada. [[K1 s. 132]]',
       dia: '<b>Insuficiencia diastólica.</b> Distensibilidad ventricular disminuida: el llenado se deteriora y el VS desciende. Se reconoce cada vez con más frecuencia y a menudo coexiste con la sistólica; mortalidad anual del 8%, morbilidad notable. [[K1 s. 132–133]]',
     };
@@ -455,7 +455,7 @@
     const GEN = {
       W: 560, H: 334, fs: 12, cfs: 11, lh: 15,
       kutular: [
-        ['kok', 'kok', 'ink', 140, 6, 280, 48, ['Insuficiencia cardíaca', 'el gasto no cubre la necesidad tisular']],
+        ['kok', 'kok', 'ink', 140, 6, 280, 48, ['Insuficiencia cardiaca', 'el gasto no cubre la necesidad tisular']],
         ['yuk', 'yuk', 'wrn', 8, 82, 196, 92, ['Gasto alto', 'gasto normal · necesidad ↑']],
         ['dus', 'dus', 'crt', 226, 82, 326, 48, ['Gasto bajo', 'necesidad normal · gasto insuficiente']],
         ['sol', 'tek', 'crt', 226, 148, 96, 62, ['Ventrículo izquierdo', 'insuficiencia']],
@@ -472,7 +472,7 @@
     const NAR = {
       W: 360, H: 512, fs: 13, cfs: 12, lh: 16,
       kutular: [
-        ['kok', 'kok', 'ink', 10, 6, 340, 50, ['Insuficiencia cardíaca', 'el gasto no cubre la necesidad tisular']],
+        ['kok', 'kok', 'ink', 10, 6, 340, 50, ['Insuficiencia cardiaca', 'el gasto no cubre la necesidad tisular']],
         ['yuk', 'yuk', 'wrn', 4, 84, 170, 104, ['Gasto alto', 'gasto normal ·', 'demanda ↑']],
         ['dus', 'dus', 'crt', 186, 84, 170, 104, ['Gasto bajo', 'necesidad normal ·', 'GC insuficiente']],
         ['sol', 'tek', 'crt', 4, 214, 108, 70, ['Ventrículo izquierdo', 'insuficiencia']],
@@ -505,7 +505,7 @@
       s2 += ok(L.ciftOk, 'f30-ok-mut', 7) + ok([L.ciftOk[1], L.ciftOk[0]], 'f30-ok-mut', 7);
       if (dar) s2 += T(L.birlikte[0] - 50, L.birlikte[1], 'f30-sm', 'a menudo juntas', 'start');
       else s2 += T(L.birlikte[0], L.birlikte[1], 'f30-sm', 'a menudo', 'middle') + T(L.birlikte[0], L.birlikte[1] + 30, 'f30-sm', 'coexisten', 'middle');
-      el.innerHTML = svgAc(L.W, L.H, 'f30-agac', 'Árbol de clasificación de la insuficiencia cardíaca; toque un recuadro para ver el detalle', s2);
+      el.innerHTML = svgAc(L.W, L.H, 'f30-agac', 'Árbol de clasificación de la insuficiencia cardiaca; toque un recuadro para ver el detalle', s2);
       sec_(sec);
     };
     const sec_ = (k) => {
@@ -582,13 +582,13 @@
       if (dia) {
         const pw = (h.pas / 90) * 100, aw = (22 / 90) * 100;
         d.innerHTML = `<div class="f30-dol-b">Llenado</div><div class="f30-cubuk" role="img" aria-label="Llenado: pasivo ${n0(h.pas)} mL, auricular ${s.af ? '0' : '22'} mL"><span class="f30-pas" style="width:${r1(pw)}%"></span><span class="${s.af ? 'f30-atr f30-kayip' : 'f30-atr'}" style="width:${r1(aw)}%">${s.af ? 'FA: perdida' : ''}</span></div>
-          <div class="f30-dol-a"><span><i class="f30-li-pas"></i>llenado pasivo ${n0(h.pas)} mL${s.hr >= 100 ? ' · tiempo diastólico ↓' : ''}</span><span><i class="f30-li-atr${s.af ? ' f30-li-kayip' : ''}"></i>contracción auricular ${s.af ? '0 mL (AF)' : '22 mL'}</span></div>`;
+          <div class="f30-dol-a"><span><i class="f30-li-pas"></i>llenado pasivo ${n0(h.pas)} mL${s.hr >= 100 ? ' · tiempo diastólico ↓' : ''}</span><span><i class="f30-li-atr${s.af ? ' f30-li-kayip' : ''}"></i>contracción auricular ${s.af ? '0 mL (FA)' : '22 mL'}</span></div>`;
       } else d.innerHTML = '';
       let c = null;
       if (s.m === 'sis') c = '<b>Insuficiencia sistólica.</b> El miocardio no puede contraerse con suficiente fuerza: con el mismo VTDVI el VS disminuye. La caída del VS aumenta el VTDVI y el corazón crece (cardiomegalia); la FE desciende por debajo del 45%. Causas: isquemia, miocarditis, distrofia muscular de Duchenne, cicatriz posinfarto o poscarga crónicamente elevada (hipertensión, estenosis aórtica; primero hipertrofia concéntrica). [[K1 s. 132–133]]';
       else if (dia && s.af) c = '<b>Fibrilación auricular.</b> Se pierde la contribución de la contracción auricular; en la insuficiencia diastólica el llenado disminuye de forma notable. Si además la frecuencia es alta, el tiempo de llenado se acorta y el VTDVI baja aún más; ayuda el control de la frecuencia (betabloqueante, bloqueante de los canales de Ca²⁺). [[K1 s. 133]]';
-      else if (dia && s.hr >= 100) c = '<b>Taquicardia.</b> La frecuencia cardíaca alta acorta el tiempo de llenado diastólico y el VTDVI baja aún más. El control de la frecuencia con un betabloqueante o un bloqueante de los canales de Ca²⁺ ayuda a evitarlo. [[K1 s. 133]]';
-      else if (dia) c = '<b>Insuficiencia diastólica.</b> La contracción se conserva y la curva sigue en su sitio; pero un ventrículo con la distensibilidad disminuida se llena menos con la misma presión: el VTDVI y el VS descienden y la FE se conserva. La contribución de la contracción auricular al llenado es grande; puede oírse un cuarto ruido cardíaco. [[K1 s. 132–133]]';
+      else if (dia && s.hr >= 100) c = '<b>Taquicardia.</b> La frecuencia cardiaca alta acorta el tiempo de llenado diastólico y el VTDVI baja aún más. El control de la frecuencia con un betabloqueante o un bloqueante de los canales de Ca²⁺ ayuda a evitarlo. [[K1 s. 133]]';
+      else if (dia) c = '<b>Insuficiencia diastólica.</b> La contracción se conserva y la curva sigue en su sitio; pero un ventrículo con la distensibilidad disminuida se llena menos con la misma presión: el VTDVI y el VS descienden y la FE se conserva. La contribución de la contracción auricular al llenado es grande; puede oírse un cuarto ruido cardiaco. [[K1 s. 132–133]]';
       capY(c);
     };
     const guncelle = (ilk) => {
@@ -624,7 +624,7 @@
     const A = [
       { V: 120, S: 95, Ss: 82, hr: 70, on: [], c: null },
       { V: 120, S: 70, Ss: 82, hr: 70, on: ['gasto'], c: '<b>2 · La función ventricular se altera.</b> Con el mismo VTDVI (120 mL) el VS cae a ≈ 52 mL y el gasto disminuye. El organismo responde con dos mecanismos. [[K1 s. 133]]' },
-      { V: 120, S: 82, Ss: 82, hr: 80, on: ['sem', 'kon', 'kor'], c: '<b>3 · Estimulación simpática.</b> La contractilidad aumenta (la curva se desplaza hacia arriba) y la frecuencia cardíaca sube; aunque el VS siga algo bajo, el gasto se mantiene. [[K1 s. 134]]' },
+      { V: 120, S: 82, Ss: 82, hr: 80, on: ['sem', 'kon', 'kor'], c: '<b>3 · Estimulación simpática.</b> La contractilidad aumenta (la curva se desplaza hacia arriba) y la frecuencia cardiaca sube; aunque el VS siga algo bajo, el gasto se mantiene. [[K1 s. 134]]' },
       { V: 140, S: 82, Ss: 82, hr: 75, on: ['gasto', 'rbf', 'raa', 'hac', 'onyuk', 'sv'], c: '<b>4 · Aumento del volumen sanguíneo.</b> La caída del gasto reduce el FSR; los riñones aumentan el volumen plasmático mediante el SRAA. La precarga (VTDVI) sube y, según la ley de Starling, el VS aumenta. El VTDVI ha aumentado algo, pero mucho menos de lo que haría falta sin estimulación simpática. [[K1 s. 133–134]]' },
       { V: 135, S: 82, Ss: 82, hr: 75, on: ['anp'], c: '<b>5 · PNA y BNP.</b> El péptido natriurético auricular y el cerebral, producidos por el corazón, causan natriuresis; compensan en parte el aumento de volumen que aporta el SRAA. [[K1 s. 134]]' },
       { V: 135, S: 74, Ss: 74, hr: 75, on: ['beta'], c: '<b>6 · Con el tiempo.</b> El corazón responde menos a la actividad simpática porque los receptores β disminuyen (regulación a la baja). A medida que la enfermedad progresa, la compensación no basta: insuficiencia descompensada (sección siguiente). [[K1 s. 134]]' },
@@ -688,7 +688,7 @@
       if (i < 2) s2 += T(px + 12, py + 24, 'f30-lb f30-hale', `VS ≈ ${n0(sv)} mL`);
       g.innerHTML = svgAc(o.W, o.H, '', `Gráfico de Starling, paso ${i + 1}: VTDVI ${n0(cur.V)} mL, VS ${n0(sv)} mL`, s2);
       const co = (sv * cur.hr) / 1000, coEl = el.querySelector('.f30-co');
-      if (coEl) coEl.innerHTML = `VS ${n0(sv)} mL × frecuencia cardíaca ${n0(cur.hr)} lpm = <b class="${co < 4.5 ? 'f30-t-crt' : 'f30-t-ok'}">GC ${fmt(co, 1)} L/min</b>`;
+      if (coEl) coEl.innerHTML = `VS ${n0(sv)} mL × frecuencia cardiaca ${n0(cur.hr)} lpm = <b class="${co < 4.5 ? 'f30-t-crt' : 'f30-t-ok'}">GC ${fmt(co, 1)} L/min</b>`;
     };
     const tw = tween(ciz, 500);
     const git = (k, aninda) => {
@@ -753,7 +753,7 @@
       s2 += Ln(X(130), o.t, X(130), Y(0), 'f30-kes');
       s2 += T(X(200), o.t - 26, 'f30-sm f30-t-crt', 'sarcómeros excesivamente estirados:', 'end') + T(X(200), o.t - 11, 'f30-sm f30-t-crt', 'VTDVI ↑ → VS ↓', 'end');
       s2 += P(yol(SVd, 0, 200, X, Y), 'f30-c-crt f30-kalin');
-      s2 += T(X(4), Y(8), 'f30-sm f30-t-crt', 'insuficiencia cardíaca descompensada', 'start');
+      s2 += T(X(4), Y(8), 'f30-sm f30-t-crt', 'insuficiencia cardiaca descompensada', 'start');
       const px = X(V), py = Y(SVd(V));
       s2 += Ln(px, py, px, Y(0), 'f30-kil') + Ln(X(0), py, px, py, 'f30-kil') + C(px, py, 6, 'f30-nok');
       const lab = `VS ≈ ${n0(SVd(V))} mL`;
@@ -792,7 +792,7 @@
       okuYaz(el, 'p', n0(p) + '\x25', p < 100 ? 'f30-kt-crt' : '');
       let c = null;
       if (s.V >= 180) c = `<b>VTDVI ${s.V} mL · ventrículo dilatado.</b> Según la ley de Laplace, con la misma tensión activa de pared un ventrículo de radio grande genera una presión más baja (aquí, ${n0(p)}%). El miocardio tiene que trabajar más para producir la misma presión. [[K1 s. 83, 134]]`;
-      else if (s.V > 130) c = `<b>VTDVI ${s.V} mL · rama descendente.</b> Los sarcómeros se han estirado más allá de la longitud óptima; la tensión que se genera en la contracción disminuye y una precarga adicional ya reduce el VS. El gasto cae: insuficiencia cardíaca descompensada. [[K1 s. 134]]`;
+      else if (s.V > 130) c = `<b>VTDVI ${s.V} mL · rama descendente.</b> Los sarcómeros se han estirado más allá de la longitud óptima; la tensión que se genera en la contracción disminuye y una precarga adicional ya reduce el VS. El gasto cae: insuficiencia cardiaca descompensada. [[K1 s. 134]]`;
       else if (s.V !== 120) c = `<b>VTDVI ${s.V} mL.</b> Sarcómeros próximos al óptimo. Aumente el VTDVI: pasado el máximo, los sarcómeros se estiran en exceso y cada llenado adicional reduce el VS; a igual tensión de pared, el ventrículo dilatado genera menos presión. [[K1 s. 134]]`;
       capY(c);
     };
@@ -818,7 +818,7 @@
       pnd: '<b>Disnea paroxística nocturna.</b> Por la noche, en decúbito supino, la sangre procedente de las piernas aumenta el retorno venoso; como el ventrículo izquierdo no puede aumentar su gasto, esa sangre se acumula en el pulmón y el edema empeora. [[K1 s. 135]]',
       venler: '<b>Edema periférico.</b> Cuando aumenta la presión de la aurícula derecha, sube la presión venosa central; las fuerzas de Starling provocan la extravasación de líquido primero en las zonas declives: edema de tobillos y sacro. [[K1 s. 135]]',
       karaciger: '<b>IVD avanzada.</b> Aparecen ascitis y hepatomegalia; también puede aparecer disfunción hepática (p. ej., coagulopatía). [[K1 s. 135]]',
-      bagirsak: '<b>Edema de la pared intestinal.</b> Disminuye la absorción de nutrientes (caquexia cardíaca) y también la de fármacos. Se facilita la translocación bacteriana; las citocinas vasodilatadoras resultantes pueden descompensar aún más la insuficiencia. [[K1 s. 135]]',
+      bagirsak: '<b>Edema de la pared intestinal.</b> Disminuye la absorción de nutrientes (caquexia cardiaca) y también la de fármacos. Se facilita la translocación bacteriana; las citocinas vasodilatadoras resultantes pueden descompensar aún más la insuficiencia. [[K1 s. 135]]',
     };
     // organ: [id, cap, yön, satırlar]
     const ORG = {

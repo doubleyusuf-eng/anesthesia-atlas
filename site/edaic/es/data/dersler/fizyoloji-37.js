@@ -25,7 +25,7 @@ VERI.sorular['fiz37-2'] = {
 VERI.sorular['fiz37-3'] = {
   no: 3, kok: 'Sobre el retorno venoso y la resistencia al flujo venoso durante la anestesia:', kagit: 'Paper A · fisiología, Capítulo 37', kaynak: '[[K1 s. 164–165]]',
   onermeler: [
-    { t: 'La PEEP aumenta la presión intratorácica y agrava el efecto reductor de la ventilación con presión positiva sobre el retorno venoso.', d: true, n: 'Verdadero. La VPP (ventilación con presión positiva) aumenta la presión intratorácica en la inspiración y reduce el retorno venoso, la precarga del ventrículo derecho y el gasto cardíaco; la PEEP acentúa este efecto. [[K1 s. 164]]' },
+    { t: 'La PEEP aumenta la presión intratorácica y agrava el efecto reductor de la ventilación con presión positiva sobre el retorno venoso.', d: true, n: 'Verdadero. La VPP (ventilación con presión positiva) aumenta la presión intratorácica en la inspiración y reduce el retorno venoso, la precarga del ventrículo derecho y el gasto cardiaco; la PEEP acentúa este efecto. [[K1 s. 164]]' },
     { t: 'A una presión intraluminal de 4 mmHg, la luz de la vena es circular y la resistencia al flujo es baja.', d: false, n: 'Falso. Por encima de 12 mmHg la luz es circular; a 4 mmHg tiene forma elíptica y la resistencia está aumentada. [[K1 s. 165]]' },
     { t: 'La presión típica de la VCI es de 10–15 mmHg.', d: false, n: 'Falso. 10–15 mmHg es la presión típica de las vénulas; en las venas es de 4–8 y en la VCI de 0–2 mmHg. [[K1 s. 165]]' },
     { t: 'El aumento de la descarga simpática durante el ejercicio hace que la luz venosa adopte una forma circular y reduce la resistencia al flujo venoso.', d: true, n: 'Verdadero. Aumentan el tono venomotor y la presión intraluminal, y la luz se vuelve circular. [[K1 s. 165]]' },
@@ -40,13 +40,13 @@ const D37_NAV = [
 
 SAYFALAR['dersler/fizyoloji/37'] = {
   grup: 'dersler', eyebrow: 'Fisiología · Parte 3 · Fisiología cardiovascular · Capítulo 37', baslik: 'Sistema venoso',
-  lede: 'Las venas devuelven la sangre al corazón, almacenan el 65% de la sangre circulante y determinan el gasto cardíaco mediante el retorno venoso; lo deben a su distensibilidad (compliancia), unas 30 veces mayor que la de las arterias. [[K1 s. 163]]',
+  lede: 'Las venas devuelven la sangre al corazón, almacenan el 65% de la sangre circulante y determinan el gasto cardiaco mediante el retorno venoso; lo deben a su distensibilidad (compliancia), unas 30 veces mayor que la de las arterias. [[K1 s. 163]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D37_NAV.map(([id, ad], i) => `<button type="button" data-scroll="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
 <section class="wrap blk ders-sec" id="d37-rol">
   <h2>Funciones del sistema venoso</h2>
-  <p class="intro">El sistema venoso tiene cuatro funciones: devolver la sangre al corazón, almacenarla, determinar el gasto cardíaco mediante el retorno venoso y participar en la regulación térmica. [[K1 s. 163]]</p>
+  <p class="intro">El sistema venoso tiene cuatro funciones: devolver la sangre al corazón, almacenarla, determinar el gasto cardiaco mediante el retorno venoso y participar en la regulación térmica. [[K1 s. 163]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Cuatro funciones y excepciones a la regla del transporte</h3></div>
     <div data-viz="f37_rol"></div>
@@ -55,7 +55,7 @@ SAYFALAR['dersler/fizyoloji/37'] = {
   </div>
   <div class="blk-body" style="margin-top:16px">
     <p>Excepciones a la regla: las venas pulmonares llevan sangre oxigenada desde los capilares pulmonares al corazón izquierdo (Capítulo 23); la vena umbilical la lleva desde la placenta al feto (Capítulo 83). La vena porta conecta dos redes capilares: la vena porta hepática lleva sangre desoxigenada del intestino al hígado (Capítulo 65); las venas porta hipofisarias largas conectan el hipotálamo inferior, y las cortas la hipófisis posterior, con la red capilar de la hipófisis anterior (Capítulo 80). [[K1 s. 163]]</p>
-    <p>La velocidad con que la sangre vuelve a la aurícula derecha determina la precarga del corazón; por eso el retorno venoso es uno de los principales determinantes del gasto cardíaco (GC). Las anastomosis arteriovenosas son canales cortos que conectan las arteriolas con las vénulas sin pasar por la red capilar; abundan en la piel, se abren cuando aumenta la temperatura corporal y la abundante sangre que pasa por la piel cede calor al ambiente. [[K1 s. 163]]</p>
+    <p>La velocidad con que la sangre vuelve a la aurícula derecha determina la precarga del corazón; por eso el retorno venoso es uno de los principales determinantes del gasto cardiaco (GC). Las anastomosis arteriovenosas son canales cortos que conectan las arteriolas con las vénulas sin pasar por la red capilar; abundan en la piel, se abren cuando aumenta la temperatura corporal y la abundante sangre que pasa por la piel cede calor al ambiente. [[K1 s. 163]]</p>
   </div>
 </section>
 
@@ -100,12 +100,12 @@ SAYFALAR['dersler/fizyoloji/37'] = {
     <p class="viz-foot">Esquemático; las flechas de presión y flujo son ilustrativas.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>Además de la gravedad, las fluctuaciones de la presión abdominal y torácica y enfermedades como la insuficiencia cardíaca congestiva dificultan el retorno venoso. Lo favorecen: [[K1 s. 164]]</p>
+    <p>Además de la gravedad, las fluctuaciones de la presión abdominal y torácica y enfermedades como la insuficiencia cardiaca congestiva dificultan el retorno venoso. Lo favorecen: [[K1 s. 164]]</p>
     <ul>
       <li><b>Válvulas:</b> válvulas unidireccionales situadas cada pocos centímetros; con un sistema valvular íntegro, la sangre solo puede avanzar. [[K1 s. 164]]</li>
       <li><b>Presión venosa</b> (en rigor, presión media de llenado sistémico): aumenta a medida que se llenan los vasos de capacitancia y favorece el retorno. Sube cuando aumentan el volumen sanguíneo o el tono venoso simpático; baja con la hemorragia o con la pérdida del tono simpático tras un bloqueo neuroaxial central. [[K1 s. 164]]</li>
       <li><b>Bomba respiratoria (abdominotorácica):</b> en la inspiración espontánea, la presión intratorácica negativa abre las venas cavas distensibles por tracción radial y reduce su resistencia, y el aumento de la presión intraabdominal empuja la sangre hacia el corazón; el retorno aumenta en la inspiración. En el ejercicio, el efecto crece al aumentar la frecuencia respiratoria. [[K1 s. 164]]</li>
-      <li><b>Bomba cardíaca:</b> durante la contracción ventricular, los anillos fibrosos auriculoventriculares descienden, la aurícula se expande y su presión a veces cae por debajo de cero; el flujo desde las venas cavas y las venas pulmonares se facilita, pero el colapso venoso lo limita. [[K1 s. 164]]</li>
+      <li><b>Bomba cardiaca:</b> durante la contracción ventricular, los anillos fibrosos auriculoventriculares descienden, la aurícula se expande y su presión a veces cae por debajo de cero; el flujo desde las venas cavas y las venas pulmonares se facilita, pero el colapso venoso lo limita. [[K1 s. 164]]</li>
       <li><b>Bomba del músculo esquelético:</b> la contracción y relajación rítmicas, sobre todo de la pantorrilla, hacen avanzar la sangre por las venas profundas; en el ejercicio aumenta el retorno. [[K1 s. 164]]</li>
       <li><b>Posición del cuerpo:</b> de pie, la sangre se acumula en las extremidades inferiores; en decúbito supino aumentan la presión venosa y el retorno, y la posición de Trendelenburg (cabeza abajo) aumenta aún más el retorno venoso. [[K1 s. 164]]</li>
     </ul>
@@ -161,13 +161,13 @@ SAYFALAR['dersler/fizyoloji/37'] = {
     <li><b>Funciones.</b> Transporte de sangre desoxigenada al corazón derecho (excepciones: venas pulmonares, umbilical y porta), almacenamiento del 65% de la sangre, retorno venoso que determina la precarga y el GC, pérdida de calor mediante anastomosis AV. [[K1 s. 163]]</li>
     <li><b>Estructura.</b> Pared fina, luz ancha, poco músculo liso y mucha elastina en la media, capa más gruesa la túnica externa; distensibles, con frecuencia colapsadas; válvulas de la íntima (ausentes en las venas cavas, porta y cerebrales). [[K1 s. 163]]</li>
     <li><b>Distensibilidad.</b> C = ΔV/ΔP; las venas son ≈ 30 veces más distensibles que las arterias. El VI traslada el volumen sistólico de las venas a las arterias: ΔP = ΔV/C. El estímulo simpático α1 reduce la distensibilidad y aumenta poco la resistencia. [[K1 s. 163–164]]</li>
-    <li><b>Retorno venoso.</b> La gravedad, las fluctuaciones de presión y la insuficiencia cardíaca lo dificultan; lo favorecen las válvulas, la presión media de llenado sistémico (volumen, tono), las bombas respiratoria, cardíaca y del músculo esquelético, y la posición. [[K1 s. 164]]</li>
+    <li><b>Retorno venoso.</b> La gravedad, las fluctuaciones de presión y la insuficiencia cardiaca lo dificultan; lo favorecen las válvulas, la presión media de llenado sistémico (volumen, tono), las bombas respiratoria, cardiaca y del músculo esquelético, y la posición. [[K1 s. 164]]</li>
     <li><b>Anestesia.</b> La VPP y la PEEP aumentan la presión intratorácica y reducen el retorno venoso y el GC; hipotensión de la inducción = vasodilatación arteriolar + VPP. El bloqueo neuroaxial y la hemorragia reducen la presión de llenado. Compresión de la VCI en la gestante y en las grandes masas abdominales: inclinación lateral, sobre todo en la reanimación. [[K1 s. 164–165]]</li>
     <li><b>Resistencia.</b> R = 8ηl/πr⁴, pero la forma de la luz depende de la presión: &gt; 12 mmHg circular, 4 mmHg elíptica, 1 mmHg colapsada. Vénulas 10–15, venas 4–8, VCI 0–2 mmHg. En el ejercicio, el tono y las bombas reducen la resistencia efectiva. [[K1 s. 165]]</li>
   </ol>
   <div class="cols" style="margin-top:16px">
     <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. Dibuje dos rectas en un gráfico de volumen y presión: una pronunciada para la vena (pendiente ≈ 30 veces) y otra más tendida para la arteria; muestre que el mismo ΔV crea una ΔP mucho mayor en la arteria. A su lado, dibuje una vena profunda con válvulas y el músculo de la pantorrilla alrededor, y marque el sentido de las válvulas durante la contracción. [[K1 s. 163–164]]</div>
-    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué el retorno venoso determina el gasto cardíaco? ¿Por qué aparece hipotensión tras la anestesia espinal? ¿Por qué el retorno venoso aumenta en la inspiración y disminuye con la VPP? ¿Por qué se coloca a la gestante sobre el lado izquierdo? ¿Por qué aumenta la resistencia de la vena a baja presión? Todas las respuestas están en las secciones anteriores. [[K1 s. 163–165]]</div>
+    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué el retorno venoso determina el gasto cardiaco? ¿Por qué aparece hipotensión tras la anestesia espinal? ¿Por qué el retorno venoso aumenta en la inspiración y disminuye con la VPP? ¿Por qué se coloca a la gestante sobre el lado izquierdo? ¿Por qué aumenta la resistencia de la vena a baja presión? Todas las respuestas están en las secciones anteriores. [[K1 s. 163–165]]</div>
   </div>
 </section>
 
@@ -178,14 +178,14 @@ SAYFALAR['dersler/fizyoloji/37'] = {
     <li>Vena: pared fina, luz ancha, poco músculo liso, capa más gruesa la túnica externa; las válvulas de la íntima no existen en las venas cavas, porta y cerebrales. [[K1 s. 163]]</li>
     <li>Las venas son ≈ 30 veces más distensibles que las arterias; contienen el 65% de la sangre frente al 15%. El VI genera presión al trasladar el volumen de las venas a las arterias, según ΔP = ΔV/C. [[K1 s. 163–164]]</li>
     <li>El estímulo simpático α1 reduce la distensibilidad mediante la venoconstricción y aumenta la presión de llenado; la hemorragia y el bloqueo neuroaxial la reducen. [[K1 s. 164]]</li>
-    <li>Las válvulas, las bombas respiratoria, cardíaca y del músculo esquelético, y la posición en decúbito supino o de Trendelenburg aumentan el retorno venoso; la bipedestación hace que la sangre se acumule en las piernas. [[K1 s. 164]]</li>
+    <li>Las válvulas, las bombas respiratoria, cardiaca y del músculo esquelético, y la posición en decúbito supino o de Trendelenburg aumentan el retorno venoso; la bipedestación hace que la sangre se acumule en las piernas. [[K1 s. 164]]</li>
     <li>La VPP y la PEEP reducen el retorno venoso y el GC; ante la compresión de la VCI en el embarazo y en las grandes masas abdominales, inclinación lateral o posición lateral. [[K1 s. 164–165]]</li>
     <li>Luz &gt; 12 mmHg circular, 4 mmHg elíptica, 1 mmHg colapsada; vénula 10–15, vena 4–8, VCI 0–2 mmHg. [[K1 s. 165]]</li>
   </ul>
   <div data-viz="tamam" data-bolum="37"></div>
   <nav class="ders-gec" aria-label="Entre capítulos">
     <a href="#/dersler/fizyoloji/36">← Capítulo 36 · Capilares y endotelio</a>
-    <a href="#/dersler/fizyoloji/ek37">Siguiente: Lección complementaria · Retorno venoso, presión media de llenado sistémico y su relación con el gasto cardíaco →</a>
+    <a href="#/dersler/fizyoloji/ek37">Siguiente: Lección complementaria · Retorno venoso, presión media de llenado sistémico y su relación con el gasto cardiaco →</a>
   </nav>
 </section>`,
 };

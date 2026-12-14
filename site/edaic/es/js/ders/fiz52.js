@@ -284,7 +284,7 @@
       '<b>Comienza el potencial de acción.</b> La cara interna del segmento estimulado se ha vuelto positiva; el potencial de acción se limita a un pequeño segmento de la membrana y los vecinos están en reposo. [[K1 s. 226]]',
       '<b>Corrientes locales.</b> El movimiento de iones en el borde de la zona despolarizada genera una corriente que despolariza la membrana vecina en reposo. La corriente decrece de forma exponencial con una constante de longitud de pocos mm: parte se acumula como carga en la membrana y parte se fuga al LEC. [[K1 s. 226]]',
       '<b>Propagación.</b> La despolarización de la membrana vecina alcanzó el umbral: allí se genera un nuevo potencial de acción y el ciclo continúa hasta llegar al destino. [[K1 s. 226]]',
-      '<b>Onda de repolarización.</b> La membrana que queda atrás se repolariza; como el segmento inmediatamente posterior está refractario, la corriente no puede generar un nuevo potencial de acción hacia atrás: la propagación es unidireccional (véase Período refractario). [[K1 s. 227, 230]]',
+      '<b>Onda de repolarización.</b> La membrana que queda atrás se repolariza; como el segmento inmediatamente posterior está refractario, la corriente no puede generar un nuevo potencial de acción hacia atrás: la propagación es unidireccional (véase Periodo refractario). [[K1 s. 227, 230]]',
     ];
     const CP = [null, 0.5, 0.5, 2.5, 6.5]; // evre başına AP merkezi (parça)
     let faz = 0, c = 0, oyn = false, tm = 0, azal = true;
@@ -555,7 +555,7 @@
       '<b>2 · Solo pasa la forma no ionizada.</b> Solo B difunde a través de la bicapa de fosfolípidos; BH⁺ no puede atravesarla porque tiene carga. [[K1 s. 229]]',
       '<b>3 · Protonación.</b> El pH del axoplasma es más bajo: la molécula que entra se protona de inmediato y no puede volver a difundir al LEC. [[K1 s. 229]]',
       '<b>4 · Bloqueo del canal de Na⁺.</b> La molécula ionizada se une a la cara interna del canal de Na⁺ dependiente de voltaje cuando este se encuentra inactivo. [[K1 s. 229]]',
-      '<b>5 · Resultado.</b> El período refractario absoluto se prolonga indefinidamente; no se genera ni se propaga un nuevo potencial de acción. [[K1 s. 229]]',
+      '<b>5 · Resultado.</b> El periodo refractario absoluto se prolonga indefinidamente; no se genera ni se propaga un nuevo potencial de acción. [[K1 s. 229]]',
       '<b>6 · ¿Qué fibra se bloquea primero?</b> Las fibras pequeñas son más sensibles que las grandes y las mielínicas más que las amielínicas del mismo diámetro. Se bloquean con más facilidad las Aδ y B, después las Aα, Aβ y Aγ; las fibras C son las más resistentes. [[K1 s. 229]]',
     ];
     const mem = (() => { let s = ''; for (let x = 12; x < 410; x += 13) { if (x > 296 && x < 362) continue; s += `<circle cx="${x}" cy="123" r="5" fill="var(--line)"/><circle cx="${x}" cy="137" r="5" fill="var(--line)"/>`; } return s; })();
@@ -636,7 +636,7 @@
     let dc = 'M' + f1(gx(1.55)) + ' ' + f1(TY0 + 6); for (let t = 1.55; t <= 6.001; t += 0.05) dc += 'L' + f1(gx(t)) + ' ' + f1(mY(mOf(t) === Infinity ? 4.4 : mOf(t)));
     thr += `<path class="f52-ln" stroke="var(--crit)" stroke-width="3" d="${dc}"/><line x1="${X0}" x2="${f1(gx(1.55))}" y1="${TY0 + 6}" y2="${TY0 + 6}" stroke="var(--crit)" stroke-width="3"/>`;
     thr += `<text class="f52-mu" x="${X0 + 4}" y="${TY0 + 34}">estímulo necesario</text><text class="f52-mu" x="${X0 + 4}" y="${TY0 + 51}">(× umbral)</text>`;
-    el.innerHTML = `<svg class="f52-svg" viewBox="0 0 420 452" role="img" aria-label="Respuesta a un segundo estímulo tras el primer potencial de acción según su retraso y su magnitud; período refractario absoluto y relativo">
+    el.innerHTML = `<svg class="f52-svg" viewBox="0 0 420 452" role="img" aria-label="Respuesta a un segundo estímulo tras el primer potencial de acción según su retraso y su magnitud; periodo refractario absoluto y relativo">
       <defs>${mrk('f52-rf-a', 'f52-rfm')}</defs><style>.f52-rfm{fill:var(--accent)}</style>
       <rect x="${f1(gx(0.55))}" y="14" width="${f1(gx(1.55) - gx(0.55))}" height="22" fill="var(--crit-soft)" stroke="var(--crit)"/><text class="f52-tx f52-b" x="${f1((gx(0.55) + gx(1.55)) / 2)}" y="30" text-anchor="middle" style="fill:var(--crit)">PRA</text>
       <rect x="${f1(gx(1.55))}" y="14" width="${f1(gx(4.05) - gx(1.55))}" height="22" fill="var(--warn-soft)" stroke="var(--warn)"/><text class="f52-tx f52-b" x="${f1((gx(1.55) + gx(4.05)) / 2)}" y="30" text-anchor="middle" style="fill:var(--warn)">PRR</text>
@@ -685,7 +685,7 @@
       const ds = fmt(d), bs = fmt(b), ms = m === Infinity ? '' : fmt(m);
       if (d < 0.55) kp = `<b>Segundo estímulo a ${ds} ms.</b> El ascenso del primer potencial de acción continúa; los canales de Na⁺ se han abierto y ha comenzado el PRA: no hay nueva respuesta. [[K1 s. 229]]`;
       else if (d < 1.55) kp = `<b>Segundo estímulo a ${ds} ms: PRA.</b> Los canales de Na⁺ están refractarios; por grande que sea el estímulo, no se genera un nuevo potencial de acción. Cambie el retraso y la magnitud del estímulo. [[K1 s. 229–230]]`;
-      else if (d >= 4.05) kp = `<b>Segundo estímulo a ${ds} ms.</b> El período refractario ha terminado; basta con que el estímulo alcance el umbral normal. [[K1 s. 230]]`;
+      else if (d >= 4.05) kp = `<b>Segundo estímulo a ${ds} ms.</b> El periodo refractario ha terminado; basta con que el estímulo alcance el umbral normal. [[K1 s. 230]]`;
       else if (b < m) kp = `<b>Segundo estímulo a ${ds} ms: PRR.</b> Un estímulo ${bs}× no bastó; en este momento hace falta ≈ ${ms}×. Aún no se han recuperado suficientes canales de Na⁺ y la permeabilidad al K⁺ es máxima: el umbral está elevado. [[K1 s. 230]]`;
       else kp = `<b>Segundo estímulo a ${ds} ms: PRR.</b> Un estímulo ${bs}× es lo bastante grande para vencer la mayor salida de K⁺: se generó el segundo potencial de acción. [[K1 s. 230]]`;
       setCap(el, kp);

@@ -95,7 +95,7 @@
       return satir(2, '0,6 mg/kg', true) + satir(.65, '0,9–1,2 mg/kg', false);
     },
     okuma: p => p.kip === 'standart' ? 'Con 0,6 mg/kg se alcanzan condiciones de intubación en 100–120 segundos. La duración del efecto es similar a la del vecuronio. [[K3 s. 195]]' :
-      'Con 0,9–1,2 mg/kg el tiempo puede bajar a 60 segundos, pero la duración del efecto del fármaco se prolonga de forma notable. [[K3 s. 195]] Con dosis altas puede aumentar la frecuencia cardíaca. [[K3 s. 196]]'
+      'Con 0,9–1,2 mg/kg el tiempo puede bajar a 60 segundos, pero la duración del efecto del fármaco se prolonga de forma notable. [[K3 s. 195]] Con dosis altas puede aumentar la frecuencia cardiaca. [[K3 s. 196]]'
   });
 
   VIZ.a12c_yikim = el => SEKIL.sahne(el, {

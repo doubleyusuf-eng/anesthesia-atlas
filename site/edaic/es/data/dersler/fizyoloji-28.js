@@ -3,17 +3,17 @@
    Her olgusal bilgi K1 sayfa işaretiyle İngilizce özgün sayfaya bağlıdır. Bileşen tarifleri: docs/tasarim/fiz28.md */
 VERI.sorular = VERI.sorular || {};
 VERI.sorular['fiz28-1'] = {
-  no: 1, kok: 'Sobre las etapas y los eventos del ciclo cardíaco:', kagit: 'Paper A · fisiología, Capítulo 28', kaynak: '[[K1 s. 117]]',
+  no: 1, kok: 'Sobre las etapas y los eventos del ciclo cardiaco:', kagit: 'Paper A · fisiología, Capítulo 28', kaynak: '[[K1 s. 117]]',
   onermeler: [
     { t: 'La diástole consta de cuatro etapas: relajación isovolumétrica, llenado ventricular rápido, llenado ventricular lento y contracción auricular.', d: true, n: 'Verdadero. La sístole, por su parte, consta de dos etapas: contracción isovolumétrica y eyección. [[K1 s. 117]]' },
     { t: 'En el ejercicio, con la diástole acortada, la contracción auricular puede aportar hasta el 40% del llenado ventricular.', d: true, n: 'Verdadero. En reposo la «patada» auricular aporta solo el 10% del llenado y el 90% fluye de forma pasiva; en el ejercicio su aportación llega hasta el 40%. [[K1 s. 117]]' },
-    { t: 'El primer ruido cardíaco (S1) se oye cuando la presión ventricular supera la presión aórtica y se abren las válvulas semilunares.', d: false, n: 'Falso. S1 se produce por el cierre de las válvulas AV cuando la presión ventricular supera la auricular; como la válvula mitral se cierra algo antes que la tricúspide, S1 se desdobla. El cierre de las válvulas semilunares origina S2. [[K1 s. 117–118]]' },
+    { t: 'El primer ruido cardiaco (S1) se oye cuando la presión ventricular supera la presión aórtica y se abren las válvulas semilunares.', d: false, n: 'Falso. S1 se produce por el cierre de las válvulas AV cuando la presión ventricular supera la auricular; como la válvula mitral se cierra algo antes que la tricúspide, S1 se desdobla. El cierre de las válvulas semilunares origina S2. [[K1 s. 117–118]]' },
     { t: 'La contracción isovolumétrica es la etapa, desde el cierre de las válvulas AV hasta la apertura de las semilunares, en la que la presión ventricular aumenta sin cambio de volumen.', d: true, n: 'Verdadero. Esta fase sigue al complejo QRS en el ECG; el impulso ha atravesado el nodo AV y se ha propagado a los ventrículos por el sistema de His–Purkinje. [[K1 s. 117]]' },
     { t: 'La presión generada por la contracción auricular se transmite de vuelta a las venas cavas y a las venas pulmonares, porque estas no tienen válvulas.', d: true, n: 'Verdadero. Esta presión se ve como la onda a en la curva de presión auricular. El volumen ventricular al final de la contracción auricular es el volumen telediastólico. [[K1 s. 117]]' },
   ],
 };
 VERI.sorular['fiz28-2'] = {
-  no: 2, kok: 'Sobre la onda de presión auricular y los ruidos cardíacos:', kagit: 'Paper A · fisiología, Capítulo 28', kaynak: '[[K1 s. 118–119]]',
+  no: 2, kok: 'Sobre la onda de presión auricular y los ruidos cardiacos:', kagit: 'Paper A · fisiología, Capítulo 28', kaynak: '[[K1 s. 118–119]]',
   onermeler: [
     { t: 'El descenso x es la caída de la presión auricular cuando, al abrirse las válvulas AV, la sangre pasa de la aurícula al ventrículo.', d: false, n: 'Falso. Ese es el descenso y. El descenso x se produce en la eyección: la contracción del ventrículo derecho tira de la válvula tricúspide hacia abajo, la aurícula derecha se alarga, su presión cae a cero y la aurícula se llena con rapidez. [[K1 s. 118–119]]' },
     { t: 'La onda c corresponde al abombamiento de la válvula tricúspide hacia la aurícula derecha por el aumento de la presión ventricular durante la contracción isovolumétrica.', d: true, n: 'Verdadero. En el lado izquierdo, el aumento de la presión del ventrículo izquierdo también abomba la válvula mitral hacia la aurícula izquierda. [[K1 s. 118]]' },
@@ -23,25 +23,25 @@ VERI.sorular['fiz28-2'] = {
   ],
 };
 VERI.sorular['fiz28-3'] = {
-  no: 3, kok: 'Sobre el volumen sistólico, la frecuencia cardíaca y la valvulopatía:', kagit: 'Paper A · fisiología, Capítulo 28', kaynak: '[[K1 s. 119–120]]',
+  no: 3, kok: 'Sobre el volumen sistólico, la frecuencia cardiaca y la valvulopatía:', kagit: 'Paper A · fisiología, Capítulo 28', kaynak: '[[K1 s. 119–120]]',
   onermeler: [
     { t: 'En una persona con VTDVI de 120 mL y VTSVI de 50 mL, la fracción de eyección es de aproximadamente 42%.', d: false, n: 'Falso. VS = 120 − 50 = 70 mL; FE = VS / VTDVI = 70 / 120 ≈ 58%. El intervalo normal de la FE es 55–70%. [[K1 s. 119]]' },
-    { t: 'Con una frecuencia cardíaca de 200 lpm, un ciclo cardíaco dura aproximadamente 0,3 s y la diástole se acorta a unos 0,15 s.', d: true, n: 'Verdadero. La sístole también dura 0,15 s. En reposo (FC 75 lpm) el ciclo dura 0,8 s, la sístole 0,3 s y la diástole 0,5 s; una diástole tan corta limita el llenado. [[K1 s. 119]]' },
-    { t: 'Según la fórmula FCmáx = 208 − (0,7 × edad), la frecuencia cardíaca máxima de una persona de 80 años es de 152 lpm.', d: true, n: 'Verdadero. A los 20 años es de 194 lpm. Con la edad disminuye la distensibilidad del VI, por lo que la velocidad de llenado en la fase de llenado rápido cae y la frecuencia máxima se reduce. [[K1 s. 120]]' },
-    { t: 'En la estenosis aórtica la frecuencia cardíaca objetivo es de 90–110 lpm; una diástole corta facilita la eyección a través de la válvula estenótica.', d: false, n: 'Falso. En la estenosis aórtica el objetivo es una frecuencia baja/normal (50–70 lpm): da tiempo para la eyección sistólica a través de la válvula estenótica. El objetivo de 90–110 lpm corresponde a la insuficiencia aórtica y mitral. [[K1 s. 120]]' },
+    { t: 'Con una frecuencia cardiaca de 200 lpm, un ciclo cardiaco dura aproximadamente 0,3 s y la diástole se acorta a unos 0,15 s.', d: true, n: 'Verdadero. La sístole también dura 0,15 s. En reposo (FC 75 lpm) el ciclo dura 0,8 s, la sístole 0,3 s y la diástole 0,5 s; una diástole tan corta limita el llenado. [[K1 s. 119]]' },
+    { t: 'Según la fórmula FCmáx = 208 − (0,7 × edad), la frecuencia cardiaca máxima de una persona de 80 años es de 152 lpm.', d: true, n: 'Verdadero. A los 20 años es de 194 lpm. Con la edad disminuye la distensibilidad del VI, por lo que la velocidad de llenado en la fase de llenado rápido cae y la frecuencia máxima se reduce. [[K1 s. 120]]' },
+    { t: 'En la estenosis aórtica la frecuencia cardiaca objetivo es de 90–110 lpm; una diástole corta facilita la eyección a través de la válvula estenótica.', d: false, n: 'Falso. En la estenosis aórtica el objetivo es una frecuencia baja/normal (50–70 lpm): da tiempo para la eyección sistólica a través de la válvula estenótica. El objetivo de 90–110 lpm corresponde a la insuficiencia aórtica y mitral. [[K1 s. 120]]' },
     { t: 'Si aparece FA durante la cirugía en un paciente con estenosis mitral, está indicada la cardioversión urgente.', d: true, n: 'Verdadero. En la estenosis mitral debe mantenerse el ritmo sinusal; una frecuencia baja/normal (50–70 lpm) da tiempo para el llenado del VI a través de la válvula estenótica. [[K1 s. 120]]' },
   ],
 };
 
 const D28_NAV = [
   ['d28-tanim', 'Etapas'], ['d28-olaylar', 'Eventos'], ['d28-dalga', 'Ondas y ruidos'],
-  ['d28-hacim', 'VS y FE'], ['d28-hiz', 'Frecuencia cardíaca y edad'], ['d28-kapak', 'Valvulopatía'],
+  ['d28-hacim', 'VS y FE'], ['d28-hiz', 'Frecuencia cardiaca y edad'], ['d28-kapak', 'Valvulopatía'],
   ['d28-p1', 'Part I'], ['d28-p2', 'Part II'], ['d28-ozet', 'Resumen'],
 ];
 
 SAYFALAR['dersler/fizyoloji/28'] = {
-  grup: 'dersler', eyebrow: 'Fisiología · Parte 3 · Fisiología cardiovascular · Capítulo 28', baslik: 'Ciclo cardíaco',
-  lede: 'El ciclo cardíaco es toda la secuencia de eventos fisiológicos que ocurren en el corazón desde el inicio de un latido hasta el inicio del siguiente. Este capítulo trata las fases, las curvas de presión y los ruidos cardíacos, el volumen sistólico y la fracción de eyección, el efecto de la frecuencia cardíaca y de la edad sobre el llenado, y los objetivos hemodinámicos en la valvulopatía. [[K1 s. 117–120]]',
+  grup: 'dersler', eyebrow: 'Fisiología · Parte 3 · Fisiología cardiovascular · Capítulo 28', baslik: 'Ciclo cardiaco',
+  lede: 'El ciclo cardiaco es toda la secuencia de eventos fisiológicos que ocurren en el corazón desde el inicio de un latido hasta el inicio del siguiente. Este capítulo trata las fases, las curvas de presión y los ruidos cardiacos, el volumen sistólico y la fracción de eyección, el efecto de la frecuencia cardiaca y de la edad sobre el llenado, y los objetivos hemodinámicos en la valvulopatía. [[K1 s. 117–120]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D28_NAV.map(([id, ad], i) => `<button type="button" data-scroll="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
@@ -63,7 +63,7 @@ SAYFALAR['dersler/fizyoloji/28'] = {
   <h2>Los eventos paso a paso: presiones, válvulas, ECG</h2>
   <p class="intro">El ciclo se describe tradicionalmente a partir de la diástole tardía, con aurículas y ventrículos relajados y las válvulas auriculoventriculares (AV) abiertas; cada válvula se abre o se cierra en el momento en que se invierte el gradiente de presión entre sus dos lados. [[K1 s. 117–119]]</p>
   <div class="viz">
-    <div class="viz-head"><h3>Diagrama del ciclo cardíaco: siga las seis etapas</h3></div>
+    <div class="viz-head"><h3>Diagrama del ciclo cardiaco: siga las seis etapas</h3></div>
     <div data-viz="f28_wiggers"></div>
     <p class="viz-cap" aria-live="polite"><b>1 · Llenado ventricular lento.</b> La presión auricular es algo mayor que la ventricular; las válvulas AV están abiertas y la sangre pasa lentamente de la aurícula al ventrículo. Siga las etapas con el botón Siguiente. [[K1 s. 117]]</p>
     <p class="viz-foot">Modelo esquemático: ciclo de 0,8 s (FC 75 lpm) [[K1 s. 119]]; la escala de presión se parece a la de la figura del libro y la curva auricular es la de la aurícula derecha [[K1 s. 118]]; volúmenes: VTDVI 120 mL, VTSVI 50 mL [[K1 s. 119]].</p>
@@ -88,8 +88,8 @@ SAYFALAR['dersler/fizyoloji/28'] = {
 </section>
 
 <section class="wrap blk ders-sec" id="d28-dalga">
-  <h2>Onda de presión auricular y ruidos cardíacos</h2>
-  <p class="intro">Las tres ondas (a, c, v) y los dos descensos (x, y) de la curva de presión auricular, junto con los ruidos cardíacos, se corresponden exactamente con los eventos mecánicos de las válvulas y del ventrículo. [[K1 s. 117–119]]</p>
+  <h2>Onda de presión auricular y ruidos cardiacos</h2>
+  <p class="intro">Las tres ondas (a, c, v) y los dos descensos (x, y) de la curva de presión auricular, junto con los ruidos cardiacos, se corresponden exactamente con los eventos mecánicos de las válvulas y del ventrículo. [[K1 s. 117–119]]</p>
   <div class="viz">
     <div class="viz-head"><h3>¿A qué eventos corresponden a, c, x, v, y, S1, S2 y S3?</h3></div>
     <div data-viz="f28_dalga"></div>
@@ -119,18 +119,18 @@ SAYFALAR['dersler/fizyoloji/28'] = {
 </section>
 
 <section class="wrap blk ders-sec" id="d28-hiz">
-  <h2>Importancia clínica: frecuencia cardíaca, edad y llenado</h2>
-  <p class="intro">Dado que el gasto cardíaco se calcula como GC = FC × VS (Capítulo 29), cabe esperar que aumente al subir la frecuencia cardíaca. Sin embargo, este aumento de frecuencia acorta la diástole, y el VI se llena solo en diástole, con la presión baja y la válvula mitral abierta. [[K1 s. 119]]</p>
+  <h2>Importancia clínica: frecuencia cardiaca, edad y llenado</h2>
+  <p class="intro">Dado que el gasto cardiaco se calcula como GC = FC × VS (Capítulo 29), cabe esperar que aumente al subir la frecuencia cardiaca. Sin embargo, este aumento de frecuencia acorta la diástole, y el VI se llena solo en diástole, con la presión baja y la válvula mitral abierta. [[K1 s. 119]]</p>
   <div class="viz">
-    <div class="viz-head"><h3>Frecuencia cardíaca y edad: ¿cuánto tiempo queda para la diástole?</h3></div>
+    <div class="viz-head"><h3>Frecuencia cardiaca y edad: ¿cuánto tiempo queda para la diástole?</h3></div>
     <div data-viz="f28_hiz"></div>
     <p class="viz-cap" aria-live="polite"><b>Reposo, FC 75 lpm.</b> Ciclo de 0,8 s: sístole 0,3 s, diástole 0,5 s. Aumente la frecuencia, cambie la edad o active la FA. [[K1 s. 119]]</p>
-    <p class="viz-foot">Las duraciones de la sístole y de la diástole se trazan por interpolación lineal entre los dos puntos del libro (FC 75 y 200); la contribución auricular y la banda del gasto cardíaco son esquemáticas/cualitativas [[K1 s. 119–120]].</p>
+    <p class="viz-foot">Las duraciones de la sístole y de la diástole se trazan por interpolación lineal entre los dos puntos del libro (FC 75 y 200); la contribución auricular y la banda del gasto cardiaco son esquemáticas/cualitativas [[K1 s. 119–120]].</p>
   </div>
   <div class="blk-body" style="margin-top:14px">
     <p>En un deportista joven en ejercicio máximo la FC puede ser de 200 lpm: el ciclo dura 0,3 s, y la sístole y la diástole 0,15 s cada una. Una diástole tan corta limita el llenado y disminuyen el VS y el GC. Cuando la FC cae por debajo de 40 lpm, el GC también disminuye, aunque el VS aumente moderadamente (hasta 80–90 mL) por el mayor tiempo de llenado. En la mayoría de las personas lo óptimo es el ritmo sinusal a 50–150 lpm. [[K1 s. 119]]</p>
     <p>Con la edad disminuye la distensibilidad de la aorta y aumenta la poscarga; el VI responde con hipertrofia y su distensibilidad disminuye. La relajación diastólica también pierde eficacia, la distensibilidad baja aún más y la velocidad de llenado en la fase de llenado rápido se reduce. Por eso la frecuencia máxima baja con la edad: FC<sub>máx</sub> = 208 − (0,7 × edad); 194 lpm a los 20 años y 152 lpm a los 80. [[K1 s. 119–120]]</p>
-    <p>La fibrosis auricular predispone a la fibrilación auricular (FA). Al avanzar la edad, la contracción auricular aporta hasta el 40% del VTDVI; cuando aparece una FA, en la que no hay contracción auricular, el GC puede caer de forma notable y una insuficiencia cardíaca previamente bien tolerada puede descompensarse. [[K1 s. 119–120]]</p>
+    <p>La fibrosis auricular predispone a la fibrilación auricular (FA). Al avanzar la edad, la contracción auricular aporta hasta el 40% del VTDVI; cuando aparece una FA, en la que no hay contracción auricular, el GC puede caer de forma notable y una insuficiencia cardiaca previamente bien tolerada puede descompensarse. [[K1 s. 119–120]]</p>
   </div>
 </section>
 
@@ -145,7 +145,7 @@ SAYFALAR['dersler/fizyoloji/28'] = {
   </div>
   <div class="tbl-wrap" style="margin:14px 0">
     <table class="tbl">
-      <thead><tr><th></th><th>Frecuencia cardíaca</th><th>Ritmo</th><th>RVS</th><th>Además</th></tr></thead>
+      <thead><tr><th></th><th>Frecuencia cardiaca</th><th>Ritmo</th><th>RVS</th><th>Además</th></tr></thead>
       <tbody>
         <tr><th>Estenosis aórtica</th><td>baja/normal, 50–70 lpm: tiempo para la eyección sistólica a través de la válvula estenótica</td><td>sinusal: la FA altera gravemente el llenado del VI y se tolera mal</td><td>evitar descensos bruscos: el GC es relativamente fijo y la hipotensión puede comprometer la perfusión coronaria</td><td>según el libro, el bloqueo neuroaxial está contraindicado; los fármacos se titulan con cuidado</td></tr>
         <tr><th>Estenosis mitral</th><td>baja/normal, 50–70 lpm: tiempo para el llenado del VI a través de la válvula estenótica</td><td>sinusal: cardioversión urgente si aparece FA intraoperatoria</td><td>mantener: el GC es relativamente fijo</td><td>evitar hipercapnia, acidosis e hipoxia (hipertensión pulmonar)</td></tr>
@@ -168,7 +168,7 @@ SAYFALAR['dersler/fizyoloji/28'] = {
 
 <section class="wrap blk ders-sec" id="d28-p2">
   <h2>En la Part II (SOE 1)</h2>
-  <div class="card soe-soru"><span class="tag basic">Pregunta de apertura · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«Explique el ciclo cardíaco dibujando un diagrama. ¿Cuándo se abren y se cierran las válvulas y de dónde proceden los ruidos cardíacos y las ondas de presión auricular? ¿Qué le ocurre al llenado ventricular cuando aumenta la frecuencia cardíaca?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a una apertura de SOE 1. Tiempo de preparación: 10 minutos.</p></div>
+  <div class="card soe-soru"><span class="tag basic">Pregunta de apertura · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«Explique el ciclo cardiaco dibujando un diagrama. ¿Cuándo se abren y se cierran las válvulas y de dónde proceden los ruidos cardiacos y las ondas de presión auricular? ¿Qué le ocurre al llenado ventricular cuando aumenta la frecuencia cardiaca?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a una apertura de SOE 1. Tiempo de preparación: 10 minutos.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
     <li><b>Definición.</b> Toda la secuencia de eventos desde el inicio de un latido hasta el inicio del siguiente; diástole (relajación isovolumétrica, llenado rápido, llenado lento, contracción auricular) y sístole (contracción isovolumétrica, eyección). En reposo dura 0,8 s: sístole 0,3 s, diástole 0,5 s. [[K1 s. 117, 119]]</li>
@@ -176,19 +176,19 @@ SAYFALAR['dersler/fizyoloji/28'] = {
     <li><b>Sístole.</b> QRS, la presión ventricular supera la auricular: se cierran las válvulas AV (S1, la mitral primero), contracción isovolumétrica (onda c; la pendiente del ascenso refleja la contractilidad). Cuando la presión supera la de la aorta y la arteria pulmonar se abren las válvulas semilunares: eyección, descenso x; con la repolarización la fuerza disminuye. [[K1 s. 117–118]]</li>
     <li><b>Final de la sístole y diástole.</b> Cuando la presión ventricular baja por debajo de la aórtica se cierran las válvulas semilunares (S2, la aórtica primero; desdoblamiento fisiológico en la inspiración; muesca dicrótica), volumen telesistólico. Relajación isovolumétrica y onda v; al abrirse las válvulas AV, llenado rápido y descenso y; causas de S3. [[K1 s. 118–119]]</li>
     <li><b>Volúmenes.</b> VS = VTDVI − VTSVI = 120 − 50 = 70 mL (normal 55–100); FE = VS / VTDVI ≈ 58% (normal 55–70%). [[K1 s. 119]]</li>
-    <li><b>Frecuencia cardíaca y edad.</b> Con FC 200 el ciclo dura 0,3 s y la diástole 0,15 s: el llenado se limita y disminuyen el VS y el GC; con FC &lt; 40 el GC también disminuye, aunque el VS suba a 80–90 mL; lo óptimo es el ritmo sinusal a 50–150 lpm. Con la edad disminuye la distensibilidad, FC<sub>máx</sub> = 208 − 0,7 × edad, la contribución de la contracción auricular aumenta hasta el 40% y la FA reduce el gasto. [[K1 s. 119–120]]</li>
+    <li><b>Frecuencia cardiaca y edad.</b> Con FC 200 el ciclo dura 0,3 s y la diástole 0,15 s: el llenado se limita y disminuyen el VS y el GC; con FC &lt; 40 el GC también disminuye, aunque el VS suba a 80–90 mL; lo óptimo es el ritmo sinusal a 50–150 lpm. Con la edad disminuye la distensibilidad, FC<sub>máx</sub> = 208 − 0,7 × edad, la contribución de la contracción auricular aumenta hasta el 40% y la FA reduce el gasto. [[K1 s. 119–120]]</li>
     <li><b>Vínculo clínico.</b> En las estenosis, frecuencia baja/normal y ritmo sinusal (en la estenosis aórtica, mantener la RVS; en la estenosis mitral, evitar lo que desencadene hipertensión pulmonar); en las insuficiencias, frecuencia alta/normal y RVS baja. [[K1 s. 120]]</li>
   </ol>
   <div class="cols" style="margin-top:16px">
-    <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. Aquí el dibujo esperado es el diagrama del ciclo cardíaco: presión aórtica, ventricular izquierda y auricular sobre un eje de tiempo común, y debajo el ECG y los ruidos cardíacos. Marque los cuatro puntos de cruce en los que se abren y se cierran las válvulas, sombree las dos etapas isovolumétricas y nombre las ondas a, c, x, v, y en la curva auricular y la muesca dicrótica en la curva aórtica.</div>
-    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Qué válvulas están abiertas en la contracción isovolumétrica? ¿Por qué se desdobla S2 en la inspiración? ¿Cómo se produce el descenso x? ¿Cómo se calcula la FE y cuál es su valor normal? ¿Por qué cae el GC con FC 200? ¿Por qué la FA descompensa la insuficiencia cardíaca en un paciente de edad avanzada? ¿Por qué son opuestos los objetivos de frecuencia en la estenosis aórtica y en la insuficiencia aórtica? Todas las respuestas están en las secciones anteriores. [[K1 s. 117–120]]</div>
+    <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. Aquí el dibujo esperado es el diagrama del ciclo cardiaco: presión aórtica, ventricular izquierda y auricular sobre un eje de tiempo común, y debajo el ECG y los ruidos cardiacos. Marque los cuatro puntos de cruce en los que se abren y se cierran las válvulas, sombree las dos etapas isovolumétricas y nombre las ondas a, c, x, v, y en la curva auricular y la muesca dicrótica en la curva aórtica.</div>
+    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Qué válvulas están abiertas en la contracción isovolumétrica? ¿Por qué se desdobla S2 en la inspiración? ¿Cómo se produce el descenso x? ¿Cómo se calcula la FE y cuál es su valor normal? ¿Por qué cae el GC con FC 200? ¿Por qué la FA descompensa la insuficiencia cardiaca en un paciente de edad avanzada? ¿Por qué son opuestos los objetivos de frecuencia en la estenosis aórtica y en la insuficiencia aórtica? Todas las respuestas están en las secciones anteriores. [[K1 s. 117–120]]</div>
   </div>
 </section>
 
 <section class="wrap blk ders-sec" id="d28-ozet">
   <h2>Resumen</h2>
   <ul class="ozet">
-    <li>El ciclo cardíaco comprende los eventos desde el inicio de un latido hasta el inicio del siguiente: la diástole tiene cuatro etapas (relajación isovolumétrica, llenado rápido, llenado lento, contracción auricular) y la sístole dos (contracción isovolumétrica, eyección). [[K1 s. 117]]</li>
+    <li>El ciclo cardiaco comprende los eventos desde el inicio de un latido hasta el inicio del siguiente: la diástole tiene cuatro etapas (relajación isovolumétrica, llenado rápido, llenado lento, contracción auricular) y la sístole dos (contracción isovolumétrica, eyección). [[K1 s. 117]]</li>
     <li>Las válvulas se abren y se cierran cuando cambia el orden de las presiones: el cierre de las válvulas AV es S1; el cierre de las semilunares es S2 y la muesca dicrótica; en las dos etapas isovolumétricas intermedias el volumen es constante. [[K1 s. 117–118]]</li>
     <li>La contracción auricular aporta el 10% del llenado en reposo y hasta el 40% en el ejercicio y en edades avanzadas; la FA elimina esta aportación. [[K1 s. 117, 120]]</li>
     <li>Curva auricular: a es la contracción auricular, c el abombamiento de la tricúspide, x la tracción de la válvula hacia abajo durante la eyección, v el llenado por el retorno venoso, «y» corresponde a la apertura de las válvulas AV. S3 se oye cuando un mayor volumen auricular llega a un VI de baja distensibilidad. [[K1 s. 117–119]]</li>
@@ -199,7 +199,7 @@ SAYFALAR['dersler/fizyoloji/28'] = {
   <div data-viz="tamam" data-bolum="28"></div>
   <nav class="ders-gec" aria-label="Entre capítulos">
     <a href="#/dersler/fizyoloji/27">← Capítulo 27 · Anatomía y función del corazón</a>
-    <a href="#/dersler/fizyoloji/29">Siguiente: Capítulo 29 · Gasto cardíaco y su medición →</a>
+    <a href="#/dersler/fizyoloji/29">Siguiente: Capítulo 29 · Gasto cardiaco y su medición →</a>
   </nav>
 </section>`,
 };

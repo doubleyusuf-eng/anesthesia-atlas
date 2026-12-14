@@ -146,7 +146,7 @@ SAYFALAR['dersler/farmakoloji/18a'] = {
     <li>La dexmedetomidina produce una sedación cercana al sueño fisiológico y analgesia; provoca una respuesta bifásica de la presión arterial y no parece afectar a la respiración. Su t½ es de ~2 h y solo se reduce la dosis en la disfunción hepática. [[K3 s. 283–284]]</li>
     <li>El flumazenilo se administra por vía IV en incrementos de 100 μg y empieza a actuar en un plazo de 2 min; por su corta t½ (~1 h) pueden ser necesarias dosis adicionales o una infusión; en la sobredosis de varios fármacos o en la epilepsia puede desencadenar convulsiones. [[K3 s. 282–283]]</li>
   </ol>
-  <div class="cols"><div class="note"><b>Dibuje.</b> El esquema de equilibrio del midazolam a pH 3,5 (abierto, ionizado) y a pH 7,4 (cerrado, lipofílico), junto con la curva de presión arterial–frecuencia cardíaca de la carga y el mantenimiento de la dexmedetomidina, y la titulación con incrementos de 100 μg para el flumazenilo. [[K3 s. 280]] [[K3 s. 282]] [[K3 s. 284]]</div>
+  <div class="cols"><div class="note"><b>Dibuje.</b> El esquema de equilibrio del midazolam a pH 3,5 (abierto, ionizado) y a pH 7,4 (cerrado, lipofílico), junto con la curva de presión arterial–frecuencia cardiaca de la carga y el mantenimiento de la dexmedetomidina, y la titulación con incrementos de 100 μg para el flumazenilo. [[K3 s. 280]] [[K3 s. 282]] [[K3 s. 284]]</div>
   <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué se prolonga la semivida en la infusión de diazepam? ¿Cuál es la dosis de lorazepam en el estatus epiléptico? ¿Cuándo se cambia a los fármacos Z? [[K3 s. 281–282]] [[K3 s. 284]]</div></div>
 </section>
 <section class="wrap blk ders-sec" id="a18a-ozet">

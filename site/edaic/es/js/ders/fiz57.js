@@ -94,7 +94,7 @@
     function draw() {
       const n = K.narrow, hl = sel === 'miyosit' || sel === 'pace' || sel === 'purk' ? sel : '';
       const W = n ? 360 : 680, H = n ? 610 : 330;
-      let s = svgOpen(W, H, 'Tipos de células cardíacas y rasgos que el músculo cardíaco comparte con el músculo esquelético y el liso; los elementos son interactivos', n);
+      let s = svgOpen(W, H, 'Tipos de células cardiacas y rasgos que el músculo cardiaco comparte con el músculo esquelético y el liso; los elementos son interactivos', n);
       const hs = n ? 0.78 : 0.78;
       s += `<g transform="translate(8 ${n ? 8 : 20}) scale(${hs})">${heart(hl)}</g>`;
       const bx = n ? 196 : 188, bw = n ? 156 : 142;
@@ -246,7 +246,7 @@
     };
     const phaseOf = (t, g) => (t < 0 ? 0 : t < 1 ? 1 : t < 10 ? 2 : t < g.e ? 3 : t < g.e + g.f3 ? 4 : 5);
     const repT = (i, g) => [-12, 0.5, 5, 105, g.e + g.f3 / 2, g.e + g.f3 + 45][i];
-    el.innerHTML = `<div class="f57-ctl">${seg('Frecuencia cardíaca', 'h', [[75, 'FC 75 lpm'], [200, 'FC 200 lpm']], hr)}<output class="f57-chip" aria-live="off">DPA ≈ 250 ms</output></div>
+    el.innerHTML = `<div class="f57-ctl">${seg('Frecuencia cardiaca', 'h', [[75, 'FC 75 lpm'], [200, 'FC 200 lpm']], hr)}<output class="f57-chip" aria-live="off">DPA ≈ 250 ms</output></div>
       <div class="f57-host"></div>
       <ul class="f57-ev" aria-label="Eventos de los canales en la fase activa"></ul>
       <div class="f57-ctl"><button type="button" class="btn ghost f57-bt" data-a="geri">Anterior</button><span class="f57-sayac" data-o="n"></span><button type="button" class="btn ghost f57-bt" data-a="ileri">Siguiente</button><button type="button" class="btn f57-bt" data-a="oynat"></button></div>`;
@@ -350,7 +350,7 @@
       const n = K.narrow, W = n ? 360 : 680, H = n ? 360 : 340, x0 = n ? 40 : 58, x1 = n ? 346 : 626;
       const X = lin(0, 450, x0, x1), Y = lin(30, -100, 18, n ? 190 : 205), YK = lin(0, 100, n ? 190 : 205, 18);
       const yb = (n ? 190 : 205) + 8, r = sonuc();
-      let s = svgOpen(W, H, 'Potencial de acción ventricular, tensión de la contracción y bandas de los períodos refractarios absoluto y relativo; el segundo estímulo se puede arrastrar', n, 'style="touch-action:pan-y"');
+      let s = svgOpen(W, H, 'Potencial de acción ventricular, tensión de la contracción y bandas de los periodos refractarios absoluto y relativo; el segundo estímulo se puede arrastrar', n, 'style="touch-action:pan-y"');
       [20, 0, -90].forEach((v) => { s += ln(x0, Y(v), x1, Y(v), '--line', 1) + tx(x0 - 5, Y(v) + 4, String(v).replace('-', '−'), { a: 'end' }); });
       s += tx(x0 - 5, 12, 'mV', { a: 'end' }) + tx(x1, 12, '% tensión', { a: 'end', c: '--crit' });
       s += rc(X(0), yb, X(200) - X(0), 26, '--crit-soft', '--crit', 3) + tx((X(0) + X(200)) / 2, yb + 18, 'PRA ≈ 200 ms', { a: 'middle', c: '--ink', b: 1 });
@@ -383,9 +383,9 @@
     }
     function cap() {
       const r = sonuc(), key = r + ':' + ts;
-      if (r === 0) { if (ts === 100) K.defCap(); else K.setCap(`<b>Estímulo a los ${ts} ms: período refractario absoluto.</b> Por fuerte que sea el estímulo, no surge un nuevo potencial de acción. Arrastre el estímulo. [[K1 s. 255]]`); }
-      else if (r === 2) K.setCap(`<b>Estímulo a los ${ts} ms: período refractario relativo.</b> El estímulo normal no basta; pruebe el estímulo fuerte. [[K1 s. 255]]`);
-      else if (r === 1) K.setCap(`<b>Estímulo a los ${ts} ms: período refractario relativo.</b> Un estímulo más fuerte de lo normal puede iniciar un nuevo potencial de acción. [[K1 s. 255]]`);
+      if (r === 0) { if (ts === 100) K.defCap(); else K.setCap(`<b>Estímulo a los ${ts} ms: periodo refractario absoluto.</b> Por fuerte que sea el estímulo, no surge un nuevo potencial de acción. Arrastre el estímulo. [[K1 s. 255]]`); }
+      else if (r === 2) K.setCap(`<b>Estímulo a los ${ts} ms: periodo refractario relativo.</b> El estímulo normal no basta; pruebe el estímulo fuerte. [[K1 s. 255]]`);
+      else if (r === 1) K.setCap(`<b>Estímulo a los ${ts} ms: periodo refractario relativo.</b> Un estímulo más fuerte de lo normal puede iniciar un nuevo potencial de acción. [[K1 s. 255]]`);
       else K.setCap(`<b>Estímulo a los ${ts} ms.</b> El estímulo normal inicia un nuevo potencial de acción; para entonces la primera contracción casi ha terminado. Un PRA corto causaría tetania y alteraría el llenado diastólico. [[K1 s. 255]]`);
       lastKey = key;
     }
@@ -883,15 +883,15 @@
       bup: { m: [[25, 50], [50, 75]], k: [[20, 55], [55, 100]] },
       lev: { m: [[32, 57], [57, 82]], k: [[65, 85], [85, 100]] },
     };
-    const RANK = [['Excitación SNC', 1], ['Depresión SNC', 2], ['depresión cardíaca', 3], ['FV', 4]];
+    const RANK = [['Excitación SNC', 1], ['Depresión SNC', 2], ['depresión cardiaca', 3], ['FV', 4]];
     const AC = {
       1: '<b>Fase excitatoria.</b> Se bloquean los canales de Na⁺ de las interneuronas inhibidoras: acúfenos, entumecimiento perioral, convulsiones. Aumente la concentración. [[K1 s. 260]]',
       2: '<b>Fase depresiva.</b> También se bloquean las interneuronas excitadoras: depresión global del SNC, coma, depresión respiratoria. [[K1 s. 260]]',
-      3: '<b>Toxicidad cardíaca.</b> Se bloquean los canales de Na⁺ y también los de K⁺ y Ca²⁺; los primeros signos son depresión miocárdica directa y bradicardia. [[K1 s. 260]]',
+      3: '<b>Toxicidad cardiaca.</b> Se bloquean los canales de Na⁺ y también los de K⁺ y Ca²⁺; los primeros signos son depresión miocárdica directa y bradicardia. [[K1 s. 260]]',
       4: '<b>Fibrilación ventricular refractaria.</b> Es consecuencia de una concentración aún mayor. [[K1 s. 260]]',
     };
-    const BUP = ' Con la bupivacaína los signos cardíacos pueden preceder a los del SNC: alta afinidad por los canales de Na⁺ del corazón y unión a los canales de Ca²⁺ con inhibición de la liberación de Ca²⁺ desde el RS. [[K1 s. 261]]';
-    const LEV = '<b>Levobupivacaína.</b> Es el enantiómero S puro de la bupivacaína; como los canales iónicos son estereoespecíficos, su toxicidad cardíaca y en el SNC es menor que la de la bupivacaína racémica. [[K1 s. 261]]';
+    const BUP = ' Con la bupivacaína los signos cardiacos pueden preceder a los del SNC: alta afinidad por los canales de Na⁺ del corazón y unión a los canales de Ca²⁺ con inhibición de la liberación de Ca²⁺ desde el RS. [[K1 s. 261]]';
+    const LEV = '<b>Levobupivacaína.</b> Es el enantiómero S puro de la bupivacaína; como los canales iónicos son estereoespecíficos, su toxicidad cardiaca y en el SNC es menor que la de la bupivacaína racémica. [[K1 s. 261]]';
     const LIP = '<b>Intralipid®.</b> Tratamiento específico además del soporte. Se piensa que actúa como un sumidero lipídico que atrae la bupivacaína liposoluble desde el plasma y desde los canales iónicos del corazón; el mecanismo es controvertido. [[K1 s. 261]]';
     let drug = 'tip', val = 30, lipid = false, lq = 0, v0 = 0, lipRun = false, showLipCap = false;
     el.innerHTML = `${seg('Anestésico local', 'd', Object.keys(DR).map((k) => [k, DR[k]]), drug)}<div class="f57-host"></div><label class="f57-rng f57-lrng"><span>Concentración plasmática (relativa) →</span><input type="range" min="0" max="100" step="1" value="30" aria-label="Concentración plasmática (relativa)"></label><div class="f57-host2"></div><div class="f57-ctl">${btnHtml('Intralipid®', 'data-a="lip"')}<span class="f57-not">Sumidero lipídico (mecanismo controvertido)</span></div><ul class="f57-sem"></ul>`;
@@ -922,7 +922,7 @@
       s += row(mY, B.m, ['Fase excitatoria', 'Fase depresiva'], ['--warn-soft', '--crit-soft']);
       s += row(kY, B.k, n ? ['Depresión', 'FV'] : ['Depresión miocárdica', 'FV refractaria'], ['--warn-soft', '--crit-soft']);
       if (drug === 'bup') s += tx(X(20), kY + rh + 16, '↑ Puede no haber aviso', { c: '--crit', b: 1 });
-      if (drug === 'lev') s += tx(x0, kY + rh + 16, 'Enantiómero S: toxicidad cardíaca y en el SNC menor que la de la bupivacaína racémica', { c: '--ink', s: n ? 11.5 : 12.5 }).replace('<text', '<text');
+      if (drug === 'lev') s += tx(x0, kY + rh + 16, 'Enantiómero S: toxicidad cardiaca y en el SNC menor que la de la bupivacaína racémica', { c: '--ink', s: n ? 11.5 : 12.5 }).replace('<text', '<text');
       s += `<line x1="${f1(X(val))}" y1="${mY - 8}" x2="${f1(X(val))}" y2="${kY + rh + 6}" style="stroke:var(--accent);stroke-width:2.5"/>`;
       host.innerHTML = s + '</svg>';
       // plazma + lipit havuzu
@@ -1007,7 +1007,7 @@
       const n = K.narrow, W = n ? 360 : 680, H = n ? 390 : 330, c = S[sel];
       const cx0 = n ? 40 : 232, cx1 = n ? 346 : 664, cy0 = n ? 214 : 24, cy1 = n ? 340 : 268;
       const X = lin(0, 10, cx0, cx1), Y = lin(40, 160, cy1, cy0);
-      let s = svgOpen(W, H, 'Respuesta de la frecuencia cardíaca del corazón normal y del trasplantado: en el escenario seleccionado se comparan las dos curvas a lo largo del tiempo', n);
+      let s = svgOpen(W, H, 'Respuesta de la frecuencia cardiaca del corazón normal y del trasplantado: en el escenario seleccionado se comparan las dos curvas a lo largo del tiempo', n);
       if (n) {
         s += heartG(24, 8, 0, false) + heartG(200, 8, 0, true) + tx(80, 142, 'Corazón normal', { a: 'middle', c: '--ink', b: 1 }) + tx(256, 142, 'Corazón trasplantado', { a: 'middle', c: '--ink', b: 1 });
         s += tx(8, 166, 'vago', { c: '--accent', b: 1 }) + tx(62, 166, 'simpático', { c: '--c-clin', b: 1 });

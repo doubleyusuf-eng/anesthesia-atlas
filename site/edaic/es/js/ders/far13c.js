@@ -106,7 +106,7 @@
       s += etiket(S, 175, 53, 'Entrada lenta de Ca²⁺') + etiket(S, 223, 153, 'Depósito') + etiket(S, 145, 179, 'Ca²⁺ intracelular ↑');
       return panolar(S, s, lif(S, t, 28));
     }, {
-      kalp: 'Con la enoximona aumenta el AMPc. La entrada lenta de Ca²⁺ incrementa la liberación desde los depósitos y la contracción se refuerza. En la insuficiencia cardíaca, el gasto cardíaco aumenta aproximadamente un 30% y las presiones de llenado telediastólicas descienden aproximadamente un 35%. [[K3 s. 222]]',
+      kalp: 'Con la enoximona aumenta el AMPc. La entrada lenta de Ca²⁺ incrementa la liberación desde los depósitos y la contracción se refuerza. En la insuficiencia cardiaca, el gasto cardiaco aumenta aproximadamente un 30% y las presiones de llenado telediastólicas descienden aproximadamente un 35%. [[K3 s. 222]]',
       damar: 'La enoximona modifica el flujo de Ca²⁺ hacia el músculo liso y el vaso se dilata. [[K3 s. 222]]'
     });
 

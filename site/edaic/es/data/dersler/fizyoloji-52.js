@@ -3,13 +3,13 @@
    Her olgusal bilgi K1 sayfa işaretiyle İngilizce özgün sayfaya bağlıdır. */
 VERI.sorular = VERI.sorular || {};
 VERI.sorular['fiz52-1'] = {
-  no: 1, kok: 'Sobre la generación del potencial de acción nervioso y el período refractario:', kagit: 'Paper A · fisiología, Capítulo 52', kaynak: '[[K1 s. 225–230]]',
+  no: 1, kok: 'Sobre la generación del potencial de acción nervioso y el periodo refractario:', kagit: 'Paper A · fisiología, Capítulo 52', kaynak: '[[K1 s. 225–230]]',
   onermeler: [
     { t: 'Cuanto mayor es el estímulo por encima del umbral, mayor es la amplitud del potencial de acción.', d: false, n: 'Falso. El potencial de acción es un fenómeno de todo o nada: una vez desencadenado, su amplitud y su duración están fijadas. [[K1 s. 225]]' },
     { t: 'En el potencial umbral (≈ −55 mV), la apertura marcada de los canales de Na⁺ dependientes de voltaje hace que la entrada de Na⁺ supere la salida de K⁺.', d: true, n: 'Verdadero. Con un estímulo subumbral, en cambio, predomina la salida de K⁺ por los canales de fuga y la membrana vuelve a −70 mV. [[K1 s. 225]]' },
     { t: 'El pico del potencial de acción no alcanza el potencial de equilibrio del Na⁺ (≈ +50 mV), porque los canales de Na⁺ se inactivan y los canales de K⁺ dependientes de voltaje se abren con retraso.', d: true, n: 'Verdadero. El pico se queda en ≈ +30 mV. [[K1 s. 225–226]]' },
     { t: 'La causa de la hiperpolarización posterior es la aceleración transitoria de la bomba Na⁺/K⁺.', d: false, n: 'Falso. La causa es el cierre lento de los canales de K⁺ dependientes de voltaje: durante un breve tiempo la membrana es más permeable al K⁺ que en reposo y el potencial se acerca a E_K. [[K1 s. 225]]' },
-    { t: 'En el período refractario relativo el potencial umbral está elevado, porque la permeabilidad de la membrana al K⁺ es máxima.', d: true, n: 'Verdadero. Están abiertos tanto los canales de fuga de K⁺ como los de K⁺ dependientes de voltaje; para vencer la mayor salida de K⁺ hace falta un estímulo más grande. [[K1 s. 230]]' },
+    { t: 'En el periodo refractario relativo el potencial umbral está elevado, porque la permeabilidad de la membrana al K⁺ es máxima.', d: true, n: 'Verdadero. Están abiertos tanto los canales de fuga de K⁺ como los de K⁺ dependientes de voltaje; para vencer la mayor salida de K⁺ hace falta un estímulo más grande. [[K1 s. 230]]' },
   ],
 };
 VERI.sorular['fiz52-2'] = {
@@ -29,13 +29,13 @@ VERI.sorular['fiz52-3'] = {
     { t: 'Los axones de las fibras C son delgados (0,4–1,2 μm) y mielínicos.', d: false, n: 'Falso. Las fibras C son amielínicas; su velocidad de conducción es de 0,5–4,0 m/s. [[K1 s. 229]]' },
     { t: 'Las neuronas preganglionares del sistema nervioso autónomo son fibras B y conducen a 4–30 m/s.', d: true, n: 'Verdadero. Las fibras B son fibras estrechas (< 3 μm) y mielínicas. [[K1 s. 229]]' },
     { t: 'La molécula de anestésico local atraviesa la membrana neuronal en su forma ionizada.', d: false, n: 'Falso. Los anestésicos locales son bases débiles; solo la forma no ionizada puede atravesar la bicapa de fosfolípidos. [[K1 s. 229]]' },
-    { t: 'El anestésico local, protonado en el axoplasma, se une al canal de Na⁺ dependiente de voltaje por su cara interna y prolonga indefinidamente el período refractario absoluto.', d: true, n: 'Verdadero. La molécula ionizada no puede volver a difundir al LEC; bloquea el canal cuando está inactivo y no se genera un nuevo potencial de acción. [[K1 s. 229]]' },
+    { t: 'El anestésico local, protonado en el axoplasma, se une al canal de Na⁺ dependiente de voltaje por su cara interna y prolonga indefinidamente el periodo refractario absoluto.', d: true, n: 'Verdadero. La molécula ionizada no puede volver a difundir al LEC; bloquea el canal cuando está inactivo y no se genera un nuevo potencial de acción. [[K1 s. 229]]' },
   ],
 };
 
 const D52_NAV = [
   ['d52-tanim', 'Todo o nada'], ['d52-olay', 'Canales y fases'], ['d52-yayilim', 'Circuitos locales'], ['d52-hiz', 'Velocidad de conducción'],
-  ['d52-miyelin', 'Mielina, desmielinización'], ['d52-lif', 'Clasificación de las fibras'], ['d52-la', 'Anestésicos locales'], ['d52-refrakter', 'Período refractario'],
+  ['d52-miyelin', 'Mielina, desmielinización'], ['d52-lif', 'Clasificación de las fibras'], ['d52-la', 'Anestésicos locales'], ['d52-refrakter', 'Periodo refractario'],
   ['d52-p1', 'Part I'], ['d52-p2', 'Part II'], ['d52-ozet', 'Resumen'],
 ];
 
@@ -161,15 +161,15 @@ SAYFALAR['dersler/fizyoloji/52'] = {
     <p class="viz-foot">Esquemático; el número de moléculas y la proporción de las dos formas son representativos.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>Los anestésicos locales son bases débiles y solo sus formas no ionizadas atraviesan la bicapa de fosfolípidos. Como el pH del axoplasma es más bajo, la molécula que entra se protona de inmediato y no puede volver a difundir al LEC. La molécula ionizada se une a la cara interna del canal de Na⁺ dependiente de voltaje cuando este se encuentra inactivo: el período refractario absoluto se prolonga indefinidamente y no se genera un nuevo potencial de acción. [[K1 s. 229]]</p>
+    <p>Los anestésicos locales son bases débiles y solo sus formas no ionizadas atraviesan la bicapa de fosfolípidos. Como el pH del axoplasma es más bajo, la molécula que entra se protona de inmediato y no puede volver a difundir al LEC. La molécula ionizada se une a la cara interna del canal de Na⁺ dependiente de voltaje cuando este se encuentra inactivo: el periodo refractario absoluto se prolonga indefinidamente y no se genera un nuevo potencial de acción. [[K1 s. 229]]</p>
     <p>Como regla general, las fibras pequeñas son más sensibles que las grandes, y las fibras mielínicas más que las amielínicas del mismo diámetro; esto último se debe probablemente a que, en la fibra mielínica, la membrana expuesta se reduce a pequeñas zonas (los nódulos) densamente pobladas de canales de Na⁺. Consecuencia clínica: se bloquean con más facilidad las fibras mielínicas de calibre medio Aδ (nociceptivas rápidas) y B (autónomas preganglionares); después las fibras más grandes Aα, Aβ y Aγ (tacto, presión, propiocepción); las fibras C amielínicas son las más resistentes. [[K1 s. 229]]</p>
   </div>
   <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> Los anestésicos locales se unen al canal de Na⁺ sobre todo en los estados abierto e inactivado; por eso un nervio estimulado con frecuencia se bloquea más rápido (bloqueo dependiente del uso). El libro menciona únicamente el estado inactivo.</div>
 </section>
 
 <section class="wrap blk ders-sec" id="d52-refrakter">
-  <h2>Período refractario</h2>
-  <p class="intro">El período refractario es el tiempo posterior a un potencial de acción durante el cual no puede desencadenarse ninguno nuevo (período refractario absoluto, PRA) o solo puede desencadenarse con un estímulo mayor (período refractario relativo, PRR). [[K1 s. 229]]</p>
+  <h2>Periodo refractario</h2>
+  <p class="intro">El periodo refractario es el tiempo posterior a un potencial de acción durante el cual no puede desencadenarse ninguno nuevo (periodo refractario absoluto, PRA) o solo puede desencadenarse con un estímulo mayor (periodo refractario relativo, PRR). [[K1 s. 229]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Segundo estímulo: momento y magnitud</h3></div>
     <div data-viz="f52_refrakter"></div>
@@ -179,7 +179,7 @@ SAYFALAR['dersler/fizyoloji/52'] = {
   <div class="blk-body" style="margin-top:16px">
     <p>El <b>PRA</b> comienza en el momento en que se abren los canales de Na⁺ dependientes de voltaje y dura típicamente ≈ 1 ms: poco después de abrirse, los canales quedan refractarios y no pueden volver a abrirse hasta que la membrana recupera su potencial negativo. [[K1 s. 229–230]]</p>
     <p>El <b>PRR</b> dura 2–3 ms una vez terminado el PRA. Como aún no se han recuperado suficientes canales de Na⁺, el estímulo no genera una corriente entrante significativa; durante la repolarización, los canales de fuga de K⁺ y los de K⁺ dependientes de voltaje están abiertos a la vez, por lo que la permeabilidad al K⁺ es máxima. Para vencer la mayor salida de K⁺ hace falta un estímulo más grande: el umbral está elevado. [[K1 s. 230]]</p>
-    <p>El período refractario tiene dos funciones. Como la membrana situada detrás del segmento despolarizado está refractaria y la de delante está en reposo, la propagación es unidireccional. Además, limita el número de potenciales de acción que pueden generarse en un tiempo dado, es decir, la frecuencia. [[K1 s. 230]]</p>
+    <p>El periodo refractario tiene dos funciones. Como la membrana situada detrás del segmento despolarizado está refractaria y la de delante está en reposo, la propagación es unidireccional. Además, limita el número de potenciales de acción que pueden generarse en un tiempo dado, es decir, la frecuencia. [[K1 s. 230]]</p>
   </div>
 </section>
 
@@ -200,7 +200,7 @@ SAYFALAR['dersler/fizyoloji/52'] = {
     <li><b>Umbral.</b> PMR ≈ −70 mV (E<sub>K</sub> ≈ −90 mV); con un estímulo subumbral predomina la fuga de K⁺; a ≈ −55 mV (entre −55 y −40) la entrada de Na⁺ supera la salida de K⁺. [[K1 s. 225]]</li>
     <li><b>Ascenso y pico.</b> Apertura de los canales de Na⁺ con retroalimentación positiva; no se alcanza E<sub>Na</sub> ≈ +50 mV, el pico es ≈ +30 mV: inactivación de los canales de Na⁺ y apertura tardía de los canales de K⁺. [[K1 s. 225–226]]</li>
     <li><b>Repolarización e hiperpolarización posterior.</b> Salida de K⁺; por el cierre lento de los canales de K⁺, el potencial desciende brevemente por debajo del PMR. [[K1 s. 225]]</li>
-    <li><b>Período refractario.</b> PRA ≈ 1 ms (canales de Na⁺ refractarios); PRR 2–3 ms (canales parcialmente recuperados, permeabilidad al K⁺ máxima, umbral elevado); propagación unidireccional y límite de frecuencia. [[K1 s. 229–230]]</li>
+    <li><b>Periodo refractario.</b> PRA ≈ 1 ms (canales de Na⁺ refractarios); PRR 2–3 ms (canales parcialmente recuperados, permeabilidad al K⁺ máxima, umbral elevado); propagación unidireccional y límite de frecuencia. [[K1 s. 229–230]]</li>
     <li><b>Propagación y velocidad.</b> Circuitos locales, constante de longitud de pocos mm; diámetro, resistencia transmembrana, capacitancia (τ = RC), temperatura (×3–4 por cada 10 °C). [[K1 s. 226–227]]</li>
     <li><b>Mielina y clínica.</b> Célula de Schwann / oligodendrocito, agrupación de canales de Na⁺ en los nódulos, conducción saltatoria (2 → 120 m/s); EM y SGB; anestésico local: base débil, entra la forma no ionizada, se protona en el interior, bloquea el canal de Na⁺ desde dentro; Aδ/B &gt; Aα/Aβ/Aγ &gt; C. [[K1 s. 228–229]]</li>
   </ol>
@@ -220,7 +220,7 @@ SAYFALAR['dersler/fizyoloji/52'] = {
     <li>La mielina (células de Schwann en el SNP, oligodendrocitos en el SNC) permite la conducción saltatoria: de 2 m/s a 120 m/s; se destruye en la EM y el SGB, y la membrana expuesta tiene canales de Na⁺ insuficientes. [[K1 s. 227–229]]</li>
     <li>A (12–20 μm, 70–120 m/s) y B (&lt; 3 μm, 4–30 m/s) son mielínicas; C (0,4–1,2 μm, 0,5–4,0 m/s) es amielínica. [[K1 s. 229]]</li>
     <li>El anestésico local entra en forma no ionizada, se protona en el interior, bloquea el canal de Na⁺ desde dentro y prolonga indefinidamente el PRA; las más sensibles son las fibras Aδ y B, y las más resistentes, las fibras C. [[K1 s. 229]]</li>
-    <li>PRA ≈ 1 ms, PRR los 2–3 ms siguientes; el período refractario hace la propagación unidireccional y limita la frecuencia. [[K1 s. 229–230]]</li>
+    <li>PRA ≈ 1 ms, PRR los 2–3 ms siguientes; el periodo refractario hace la propagación unidireccional y limita la frecuencia. [[K1 s. 229–230]]</li>
   </ul>
   <div data-viz="tamam" data-bolum="52"></div>
   <nav class="ders-gec" aria-label="Entre capítulos">

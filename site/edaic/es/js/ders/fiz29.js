@@ -107,7 +107,7 @@
       { ad: 'Poscarga', alt: 'tensión de la pared frente a la eyección', is: '↑ → VS ↓', ar: false, vt: 'Medidas sustitutas', vek: ['PAM (izda.)', 'RVS (izda.)', 'RVP (dcha.)'],
         cap: '<b>Poscarga.</b> Tensión que se desarrolla en la pared del ventrículo izquierdo durante la eyección; cuanto mayor es, menores son la velocidad y la magnitud del acortamiento del sarcómero y, por tanto, el VS. Sustitutos: PAM y RVS en el lado izquierdo, RVP en el derecho. [[K1 s. 121]]' },
     ];
-    el.innerHTML = `<div class="f29-sls">${sl('sv', 'Vol. sistólico (VS)', 30, 120, 5, 70)}${sl('hr', 'Frec. cardíaca (FC)', 40, 190, 5, 75)}</div><div class="f29-fig"></div><div class="f29-panel" aria-live="polite"></div>`;
+    el.innerHTML = `<div class="f29-sls">${sl('sv', 'Vol. sistólico (VS)', 30, 120, 5, 70)}${sl('hr', 'Frec. cardiaca (FC)', 40, 190, 5, 75)}</div><div class="f29-fig"></div><div class="f29-panel" aria-live="polite"></div>`;
     const fig = el.querySelector('.f29-fig'), pan = el.querySelector('.f29-panel');
     const kutu = (x, y, w, h, renk, ust, deger, fsD) => `${Rc(x, y, w, h, `fill:var(--paper);stroke:${renk};stroke-width:3`, ' rx="12"')}${T(x + w / 2, y + 24, ust, 'f29-s', 'middle')}${T(x + w / 2, y + h - 18, deger, 'f29-big', 'middle', ` style="font-size:${fsD}px"`)}`;
     const tile = (i, x, y, w, h, fsA, fsS, n) => {
@@ -123,8 +123,8 @@
       let s = '';
       if (!dar) {
         s += kutu(30, 14, 200, 82, 'var(--c-basic)', 'Vol. sistólico (VS)', `${S.sv} mL`, 24) + T(265, 64, '×', 'f29-big', 'middle')
-          + kutu(300, 14, 200, 82, 'var(--accent)', 'Frec. cardíaca (FC)', `${S.hr} /min`, 24) + T(535, 64, '=', 'f29-big', 'middle')
-          + kutu(570, 14, 170, 82, 'var(--ok)', 'Gasto cardíaco (GC)', `${fmt(co, 2)} L/min`, 24);
+          + kutu(300, 14, 200, 82, 'var(--accent)', 'Frec. cardiaca (FC)', `${S.hr} /min`, 24) + T(535, 64, '=', 'f29-big', 'middle')
+          + kutu(570, 14, 170, 82, 'var(--ok)', 'Gasto cardiaco (GC)', `${fmt(co, 2)} L/min`, 24);
         // ağaç
         s += Ln(130, 96, 130, 126, `stroke:var(--c-basic);stroke-width:2`) + Ln(90, 126, 394, 126, `stroke:var(--c-basic);stroke-width:2`);
         [90, 242, 394].forEach((x) => { s += Ln(x, 126, x, 142, 'stroke:var(--c-basic);stroke-width:2'); });
@@ -187,7 +187,7 @@
       (h) => `<b>Ejercicio, ${h}/min.</b> Se retira el tono vagal; la noradrenalina de las terminaciones simpáticas y la adrenalina de la médula suprarrenal aumentan la frecuencia a través de los receptores β1. El GC aumenta hasta que la FC alcanza unos 140/min. [[K1 s. 122]]`,
       (h) => `<b>Taquicardia, ${h}/min.</b> El tiempo de llenado diastólico baja a ~0,15 s o menos; como el ventrículo solo se llena en la diástole, el VS y el GC caen. En la taquicardia ventricular esto puede causar isquemia y la contractilidad disminuye aún más: círculo vicioso. [[K1 s. 122]]`,
     ];
-    el.innerHTML = `<div class="f29-sls">${sl('hr', 'Frecuencia cardíaca', 40, 200, 5, 70)}</div><div class="f29-ctl f29-seg">${dugmeler([[70, 'Reposo 70'], [110, 'Denervado 110'], [140, 'Ejercicio 140'], [180, 'Taquicardia 180']], 'hz')}</div><div class="f29-fig"></div><p class="f29-oku" aria-live="off"></p>`;
+    el.innerHTML = `<div class="f29-sls">${sl('hr', 'Frecuencia cardiaca', 40, 200, 5, 70)}</div><div class="f29-ctl f29-seg">${dugmeler([[70, 'Reposo 70'], [110, 'Denervado 110'], [140, 'Ejercicio 140'], [180, 'Taquicardia 180']], 'hz')}</div><div class="f29-fig"></div><p class="f29-oku" aria-live="off"></p>`;
     const fig = el.querySelector('.f29-fig'), oku = el.querySelector('.f29-oku'), inp = el.querySelector('input');
     let L = null, tc = 0, off = 0, imlec = null, sinirler = [];
     const ciz = () => {
@@ -245,7 +245,7 @@
       if (S.hr >= 170) s += `<ellipse cx="${r1(hx - 6 * k)}" cy="${r1(hy + 6 * k)}" rx="${r1(13 * k)}" ry="${r1(10 * k)}" style="fill:var(--crit);opacity:.55"/>` + T(hx - 6 * k, hy + 6 * k + 4, 'isquemia', 'f29-s f29-hale', 'middle', ' style="fill:var(--ink)"');
       s += Ci(sax, say, 6.5, 'fill:var(--accent);stroke:var(--paper);stroke-width:2') + T(sax + 10, say - 10, 'Nodo SA', 'f29-s f29-hale');
       s += T(hx, hy + 46 * k + 4, d === 2 ? 'sin influencia autónoma' : d >= 3 ? 'retirada vagal + β1' : 'tono vagal', 'f29-s', 'middle');
-      fig.innerHTML = svgAc(L.W, L.H, s, 'Barra del ciclo, curva GC–frecuencia cardíaca y ramas autónomas');
+      fig.innerHTML = svgAc(L.W, L.H, s, 'Barra del ciclo, curva GC–frecuencia cardiaca y ramas autónomas');
       imlec = fig.querySelector('.f29-iml'); sinirler = [...fig.querySelectorAll('.f29-sinir[data-on="1"]')];
       el.querySelector('[data-o="hr"]').textContent = `${S.hr} /min`;
       oku.textContent = `FC ${S.hr}/min · ciclo ${fmt(m.T0, 2)} s · sístole ${fmt(m.ts, 2)} s · diástole ${fmt(m.td, 2)} s · VS ${n0(m.sv)} mL · GC ${fmt(m.co, 1)} L/min`;
@@ -519,7 +519,7 @@
       vd: { co: 5.25, r: 1.12, v: 1, cap: '<b>Vasodilatación.</b> En el shock séptico o tras la anestesia general las arteriolas se dilatan; con el mismo GC, la PAM baja. [[K1 s. 123]]' },
       an: { co: 5.25, r: 1, v: 0.75, cap: '<b>Disminución de la viscosidad.</b> Con el mismo GC, la RVS y la PAM bajan. [[K1 s. 123]]' },
     };
-    el.innerHTML = `<div class="f29-sls">${sl('bsa', 'Superficie corporal (SC)', 1, 2.2, 0.1, 1.6)}${sl('co', 'Gasto cardíaco (GC)', 3, 8, 0.25, 5.25)}${sl('r', 'Radio de las arteriolas (relativo)', 0.85, 1.15, 0.01, 1)}${sl('v', 'Viscosidad sanguínea (relativa)', 0.7, 1.5, 0.05, 1)}</div>
+    el.innerHTML = `<div class="f29-sls">${sl('bsa', 'Superficie corporal (SC)', 1, 2.2, 0.1, 1.6)}${sl('co', 'Gasto cardiaco (GC)', 3, 8, 0.25, 5.25)}${sl('r', 'Radio de las arteriolas (relativo)', 0.85, 1.15, 0.01, 1)}${sl('v', 'Viscosidad sanguínea (relativa)', 0.7, 1.5, 0.05, 1)}</div>
       <div class="f29-ctl f29-seg">${dugmeler([['ist', 'Reposo'], ['vk', 'Vasoconstricción (catecolamina)'], ['pol', 'Policitemia / paraproteinemia'], ['vd', 'Vasodilatación (shock séptico, anestesia general)'], ['an', 'Viscosidad baja']], 'hz')}</div>
       <div class="f29-fig"></div><p class="f29-oku"></p><p class="f29-not">Para que sea válido, la presión de la aurícula derecha se considera muy pequeña frente a la PAM. [[K1 s. 123]]</p>`;
     el.querySelector('.f29-not').innerHTML = REF(el.querySelector('.f29-not').innerHTML);
@@ -576,13 +576,13 @@
           + Rc(L.ix0, y + 9, L.ix1 - L.ix0, 16, `fill:var(--chip);stroke:${LINE}`, ' rx="4"') + Rc(X(nlo), y + 9, X(nhi) - X(nlo), 16, 'fill:var(--ok-soft);stroke:var(--ok)')
           + Ln(X(val), y + 4, X(val), y + 30, `stroke:${INK};stroke-width:3`) + T(L.ix0, y + 46, metin, 'f29-n');
       };
-      s += gost(L.iy, 'Índice cardíaco (IC)', '3,0–3,5', 1, 6, 3, 3.5, m.ci, `IC = ${fmt(S.co, 2)} / ${fmt(S.bsa, 1)} = ${fmt(m.ci, 1)} L min⁻¹ m⁻²`);
+      s += gost(L.iy, 'Índice cardiaco (IC)', '3,0–3,5', 1, 6, 3, 3.5, m.ci, `IC = ${fmt(S.co, 2)} / ${fmt(S.bsa, 1)} = ${fmt(m.ci, 1)} L min⁻¹ m⁻²`);
       s += gost(L.iy + 72, 'Índice de VS (IVS)', '33–47', 15, 75, 33, 47, m.svi, `IVS = ${n0(m.sv)} / ${fmt(S.bsa, 1)} = ${n0(m.svi)} mL m⁻² latido⁻¹`);
       // siluet
       const k = 0.8 + (0.35 * (S.bsa - 1)) / 1.2, sx = dar ? 40 : 70, sb = dar ? 424 : 318, hh = (dar ? 62 : 120) * k;
       s += Ci(sx, sb - hh + hh * 0.09, hh * 0.09, 'fill:var(--muted)') + `<path d="M${r1(sx - hh * 0.13)},${r1(sb - hh * 0.8)} L${r1(sx + hh * 0.13)},${r1(sb - hh * 0.8)} L${r1(sx + hh * 0.1)},${r1(sb - hh * 0.42)} L${r1(sx + hh * 0.09)},${sb} L${r1(sx - hh * 0.09)},${sb} L${r1(sx - hh * 0.1)},${r1(sb - hh * 0.42)}Z" style="fill:var(--muted)"/>`;
       s += T(sx + 34, sb - (dar ? 26 : 50), `SC ${fmt(S.bsa, 1)} m²`, 'f29-tb') + T(sx + 34, sb - (dar ? 6 : 28), `VS ${n0(m.sv)} mL (FC fija en 75)`, 'f29-s');
-      fig.innerHTML = svgAc(L.W, L.H, s, 'Índice cardíaco, índice de volumen sistólico y circuito de la PAM');
+      fig.innerHTML = svgAc(L.W, L.H, s, 'Índice cardiaco, índice de volumen sistólico y circuito de la PAM');
       gN = fig.querySelector('.f29-nk');
       ['bsa', 'co', 'r', 'v'].forEach((key) => { el.querySelector(`[data-o="${key}"]`).textContent = key === 'bsa' ? `${fmt(S.bsa, 1)} m²` : key === 'co' ? `${fmt(S.co, 2)} L/min` : `× ${fmt(S[key], 2)}`; el.querySelector(`[data-k="${key}"]`).value = S[key]; });
       oku.textContent = `PAM ≈ GC × RVS: ${fmt(S.co, 2)} L/min × RVS (relativa ${fmt(m.svr, 2)}) → ${n0(m.map)} mmHg`;
@@ -747,7 +747,7 @@
     };
     const NONCAP = '<b>Métodos no invasivos.</b> Ecocardiografía Doppler transtorácica, bioimpedancia eléctrica transtorácica y resonancia magnética. [[K1 s. 124]]';
     const hap = (ks) => `<div class="f29-hap">${ks.map((k) => `<button type="button" data-y="${k}" aria-pressed="false">${Y[k].ad}</button>`).join('')}</div>`;
-    const agac = `<div class="f29-agac"><div class="f29-kok">Medición del gasto cardíaco</div>
+    const agac = `<div class="f29-agac"><div class="f29-kok">Medición del gasto cardiaco</div>
       <div class="f29-grp inv"><h4>Invasivos <small>CAP, catéter central o arterial</small></h4>
         <div class="f29-alt"><span>Principio de Fick</span>${hap(['fick', 'boya', 'termo'])}</div>
         <div class="f29-alt"><span>Análisis del contorno del pulso · calibrado</span>${hap(['picco', 'lidco'])}<span>no calibrado</span>${hap(['flo'])}</div></div>
@@ -891,7 +891,7 @@
     const ADIM = ['AD', 'VD', 'Arteria pulmonar', 'Pulmón', 'Corazón izdo.', 'Arteria periférica'];
     el.innerHTML = `<div class="f29-ctl"><div class="seg" role="group" aria-label="Método"><button type="button" data-tab="boya" aria-pressed="true">Dilución con colorante / litio</button><button type="button" data-tab="termo" aria-pressed="false">Termodilución</button></div>
       <div class="seg" role="group" aria-label="Vista"><button type="button" data-lg="0" aria-pressed="true">lineal</button><button type="button" data-lg="1" aria-pressed="false">log₁₀</button></div></div>
-      <div class="f29-sls">${sl('co', 'Gasto cardíaco', 2.5, 10, 0.5, 5)}</div>
+      <div class="f29-sls">${sl('co', 'Gasto cardiaco', 2.5, 10, 0.5, 5)}</div>
       <div class="f29-ctl"><button type="button" class="btn" data-a="enj">Inyectar ▶</button><button type="button" class="btn ghost" data-a="ort">Promediar 3–4 mediciones</button></div>
       <div class="f29-fig"></div><p class="f29-oku"></p><p class="f29-not f29-yer"></p>`;
     const fig = el.querySelector('.f29-fig'), oku = el.querySelector('.f29-oku'), yer = el.querySelector('.f29-yer');
@@ -1323,10 +1323,10 @@
     };
     el.addEventListener('click', (e) => {
       const tb = e.target.closest('[data-tab]'), dd = e.target.closest('[data-dd]'), ys = e.target.closest('[data-yas]'), yl = e.target.closest('[data-yl]');
-      if (tb) { S.tab = tb.dataset.tab; ciz(); if (S.tab === 'toe') cap(S.yol === 'hac' ? '<b>ETE · volúmenes.</b> El VTD y el VTS del ventrículo izquierdo cónico se estiman con una exactitud razonable a partir de los diámetros longitudinal y transversal en sístole y diástole; VTD − VTS = VS, VS × FC = GC. [[K1 s. 129]]' : '<b>ETE · Doppler.</b> El flujo en el tracto de salida del ventrículo izquierdo se obtiene con el principio Doppler y el área de sección medida. La ETE es estándar en la anestesia para cirugía cardíaca y en los cuidados intensivos cardíacos. [[K1 s. 129]]'); else cap(D[S.d].cap); }
+      if (tb) { S.tab = tb.dataset.tab; ciz(); if (S.tab === 'toe') cap(S.yol === 'hac' ? '<b>ETE · volúmenes.</b> El VTD y el VTS del ventrículo izquierdo cónico se estiman con una exactitud razonable a partir de los diámetros longitudinal y transversal en sístole y diástole; VTD − VTS = VS, VS × FC = GC. [[K1 s. 129]]' : '<b>ETE · Doppler.</b> El flujo en el tracto de salida del ventrículo izquierdo se obtiene con el principio Doppler y el área de sección medida. La ETE es estándar en la anestesia para cirugía cardiaca y en los cuidados intensivos cardiacos. [[K1 s. 129]]'); else cap(D[S.d].cap); }
       else if (dd) { S.d = dd.dataset.dd; ciz(); cap(D[S.d].cap); }
       else if (ys) { S.yas = +ys.dataset.yas; ciz(); cap(`<b>${S.yas} años.</b> Rango normal de la VP: ${S.yas === 20 ? '90–120' : '50–80'} cm/s.${S.d === 'norm' && S.yas === 70 ? ' En condiciones normales, aquí se muestra una VP de 65 cm/s.' : ''} [[K1 s. 128]]`); }
-      else if (yl) { S.yol = yl.dataset.yl; ciz(); cap(S.yol === 'hac' ? '<b>ETE · volúmenes.</b> El VTD y el VTS del ventrículo izquierdo cónico se estiman con una exactitud razonable a partir de los diámetros longitudinal y transversal en sístole y diástole; VTD − VTS = VS, VS × FC = GC. [[K1 s. 129]]' : '<b>ETE · Doppler.</b> El flujo en el tracto de salida del ventrículo izquierdo se obtiene con el principio Doppler y el área de sección medida. La ETE es estándar en la anestesia para cirugía cardíaca y en los cuidados intensivos cardíacos. [[K1 s. 129]]'); }
+      else if (yl) { S.yol = yl.dataset.yl; ciz(); cap(S.yol === 'hac' ? '<b>ETE · volúmenes.</b> El VTD y el VTS del ventrículo izquierdo cónico se estiman con una exactitud razonable a partir de los diámetros longitudinal y transversal en sístole y diástole; VTD − VTS = VS, VS × FC = GC. [[K1 s. 129]]' : '<b>ETE · Doppler.</b> El flujo en el tracto de salida del ventrículo izquierdo se obtiene con el principio Doppler y el área de sección medida. La ETE es estándar en la anestesia para cirugía cardiaca y en los cuidados intensivos cardiacos. [[K1 s. 129]]'); }
     });
     const dur = RM ? () => {} : ticker(el, (dt) => { S.t += dt; anim(); });
     const dW = izle(el, ciz);

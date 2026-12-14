@@ -5,7 +5,7 @@ VERI.sorular = VERI.sorular || {};
 VERI.sorular['fiz45-1'] = {
   no: 1, kok: 'Para la anatomía macroscópica del encéfalo:', kagit: 'Paper A · fisiología, Capítulo 45', kaynak: '[[K1 s. 192–193]]',
   onermeler: [
-    { t: 'En reposo, el encéfalo recibe aproximadamente el 5% del gasto cardíaco.', d: false, n: 'Falso. En reposo, el encéfalo recibe el 15% del gasto cardíaco, mucho más de lo esperable por su peso. [[K1 s. 192]]' },
+    { t: 'En reposo, el encéfalo recibe aproximadamente el 5% del gasto cardiaco.', d: false, n: 'Falso. En reposo, el encéfalo recibe el 15% del gasto cardiaco, mucho más de lo esperable por su peso. [[K1 s. 192]]' },
     { t: 'Aunque el cerebelo representa aproximadamente el 10% del volumen encefálico, contiene más de la mitad de las neuronas del encéfalo.', d: true, n: 'Verdadero. Esto refleja su papel central en el refinamiento del movimiento. [[K1 s. 193]]' },
     { t: 'Las aferencias sensitivas, salvo las neuronas olfatorias, hacen sinapsis en los núcleos talámicos laterales antes de llegar a la corteza.', d: true, n: 'Verdadero. El tálamo es la estación de relevo de la información sensitiva; la vía olfatoria queda fuera de ella. [[K1 s. 192]]' },
     { t: 'La lesión del hemisferio cerebeloso derecho causa ataxia en las extremidades izquierdas.', d: false, n: 'Falso. La lesión cerebelosa causa ataxia del mismo lado (ipsilateral); la hemiplejía izquierda aparece con la lesión de la corteza motora derecha. [[K1 s. 193]]' },
@@ -48,7 +48,7 @@ SAYFALAR['dersler/fizyoloji/45'] = {
 
 <section class="wrap blk ders-sec" id="d45-bolge">
   <h2>Las cinco regiones del encéfalo</h2>
-  <p class="intro">El encéfalo lleva a cabo las funciones sensitivas, motoras y superiores y coordina los demás sistemas; su metabolismo es alto y, en reposo, recibe el 15% del gasto cardíaco, mucho más de lo esperable por su peso. [[K1 s. 192]]</p>
+  <p class="intro">El encéfalo lleva a cabo las funciones sensitivas, motoras y superiores y coordina los demás sistemas; su metabolismo es alto y, en reposo, recibe el 15% del gasto cardiaco, mucho más de lo esperable por su peso. [[K1 s. 192]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Cinco regiones en el corte medio</h3></div>
     <div data-viz="f45_bolgeler"></div>
@@ -242,7 +242,7 @@ SAYFALAR['dersler/fizyoloji/45'] = {
 
 <section class="wrap blk ders-sec" id="d45-p1">
   <h2>En la Part I</h2>
-  <p class="intro">Lo que se pregunta en MTF: el 15% del gasto cardíaco, las cinco regiones, la función de los lóbulos y el hemisferio dominante (izquierdo en el 97%), el relevo talámico y la excepción del olfato, las funciones del hipotálamo, los núcleos del tronco del encéfalo y la decusación en el bulbo, el 10%/50% del cerebelo y la ataxia ipsilateral, los pliegues de la duramadre y los espacios, los tipos de glía, el polígono de Willis y las circulaciones, las propiedades de los senos, los tipos de Bamford, las bandas del EEG y sus usos, los PESS, el BIS y sus estudios. Las preguntas siguientes se han escrito para este atlas.</p>
+  <p class="intro">Lo que se pregunta en MTF: el 15% del gasto cardiaco, las cinco regiones, la función de los lóbulos y el hemisferio dominante (izquierdo en el 97%), el relevo talámico y la excepción del olfato, las funciones del hipotálamo, los núcleos del tronco del encéfalo y la decusación en el bulbo, el 10%/50% del cerebelo y la ataxia ipsilateral, los pliegues de la duramadre y los espacios, los tipos de glía, el polígono de Willis y las circulaciones, las propiedades de los senos, los tipos de Bamford, las bandas del EEG y sus usos, los PESS, el BIS y sus estudios. Las preguntas siguientes se han escrito para este atlas.</p>
   <div class="viz"><div data-viz="mtf" data-q="fiz45-1"></div></div>
   <div class="viz"><div data-viz="mtf" data-q="fiz45-2"></div></div>
   <div class="viz"><div data-viz="mtf" data-q="fiz45-3"></div></div>
@@ -253,7 +253,7 @@ SAYFALAR['dersler/fizyoloji/45'] = {
   <div class="card soe-soru"><span class="tag basic">Pregunta de apertura · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«¿Puede dibujar y explicar el polígono de Willis? ¿Qué ocurre si se ocluye un vaso y cuáles son los tipos de ictus isquémico y sus signos según la clasificación de Bamford?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a una apertura de SOE 1. Tiempo de preparación: 10 minutos.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
-    <li><b>Introducción.</b> El encéfalo recibe el 15% del gasto cardíaco en reposo; se nutre de cuatro arterias: las dos ACI (dos tercios de la sangre) y las dos arterias vertebrales. [[K1 s. 192, 194]]</li>
+    <li><b>Introducción.</b> El encéfalo recibe el 15% del gasto cardiaco en reposo; se nutre de cuatro arterias: las dos ACI (dos tercios de la sangre) y las dos arterias vertebrales. [[K1 s. 192, 194]]</li>
     <li><b>Vasos del polígono.</b> ACA (rama de la ACI; parte superior y medial del hemisferio), ACoA, ACM (cara lateral), arteria basilar (unión de las dos vertebrales; tronco del encéfalo), ACP (bifurcación de la basilar; occipital y temporal medial), ACoP (ACP–ACI). [[K1 s. 194]]</li>
     <li><b>Circulación anterior y posterior.</b> ACA, ACoA y ACM son anteriores; basilar, ACP y ACoP, posteriores. [[K1 s. 195]]</li>
     <li><b>Colateral.</b> En teoría, el polígono aporta flujo colateral en la oclusión, pero con frecuencia es incompleto; el ictus es la tercera causa de muerte en el Reino Unido. [[K1 s. 196]]</li>
@@ -269,7 +269,7 @@ SAYFALAR['dersler/fizyoloji/45'] = {
 <section class="wrap blk ders-sec" id="d45-ozet">
   <h2>Resumen</h2>
   <ul class="ozet">
-    <li>El encéfalo recibe el 15% del gasto cardíaco; sus cinco regiones son telencéfalo, diencéfalo, mesencéfalo, cerebelo y rombencéfalo; el mesencéfalo, la protuberancia y el bulbo forman el tronco del encéfalo. [[K1 s. 192–193]]</li>
+    <li>El encéfalo recibe el 15% del gasto cardiaco; sus cinco regiones son telencéfalo, diencéfalo, mesencéfalo, cerebelo y rombencéfalo; el mesencéfalo, la protuberancia y el bulbo forman el tronco del encéfalo. [[K1 s. 192–193]]</li>
     <li>Lóbulo frontal: planificación y movimiento; parietal: integración sensitiva; temporal: audición, lenguaje y memoria; occipital: visión; hemisferio dominante (izquierdo en el 97%): estructura y orden; hemisferio no dominante: conciencia espacial. [[K1 s. 192]]</li>
     <li>El tálamo es la estación de relevo de los sentidos salvo el olfato, y el hipotálamo ejerce el control autónomo y endocrino; en el bulbo están la decusación piramidal, los centros vitales y los reflejos estereotipados. [[K1 s. 192–193]]</li>
     <li>El cerebelo corrige los movimientos y participa en el aprendizaje motor; su lesión causa ataxia del mismo lado, mientras que la lesión de la corteza motora causa hemiplejía del lado contrario. [[K1 s. 193]]</li>

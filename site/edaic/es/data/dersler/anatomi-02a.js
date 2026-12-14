@@ -22,10 +22,10 @@ VERI.sorular['an02a-2'] = {
 VERI.sorular['an02a-3'] = {
   no: 3, kok: 'Circulación coronaria y anatomía de superficie', kagit: 'Paper A · Anatomía', kaynak: '[[K5 s. 89–92]]',
   onermeler: [
-    { t: 'La vena cardíaca magna discurre por el surco interventricular inferior.', d: false, n: 'La vena magna sigue el surco interventricular anterior y la vena media, el inferior. [[K5 s. 90]]' },
+    { t: 'La vena cardiaca magna discurre por el surco interventricular inferior.', d: false, n: 'La vena magna sigue el surco interventricular anterior y la vena media, el inferior. [[K5 s. 90]]' },
     { t: 'La arteria coronaria derecha nace del seno aórtico anterior.', d: true, n: 'Desde este seno avanza hacia delante, entre el tronco pulmonar y la aurícula derecha. [[K5 s. 89]]' },
     { t: 'El latido de la punta se halla en el quinto espacio intercostal izquierdo, a 9 cm de la línea media.', d: true, n: 'Este punto es el vértice inferior izquierdo del cuadrilátero que delimita la proyección del corazón en la pared torácica. [[K5 s. 90]]' },
-    { t: 'La vena cardíaca anterior desemboca en el seno coronario.', d: false, n: 'La vena cardíaca anterior drena directamente en la aurícula derecha. [[K5 s. 90]]' },
+    { t: 'La vena cardiaca anterior desemboca en el seno coronario.', d: false, n: 'La vena cardiaca anterior drena directamente en la aurícula derecha. [[K5 s. 90]]' },
     { t: 'En la radiografía PA, el botón aórtico corresponde al cayado aórtico visto en la dirección de su eje.', d: true, n: 'Este abultamiento está justo encima del corazón, en el borde izquierdo del mediastino. [[K5 s. 92]]' },
   ],
 };
@@ -56,7 +56,7 @@ SAYFALAR['dersler/anatomi/02a'] = {
 <li><b>Posterior.</b> Esófago, aorta descendente, bronquios y cuerpos vertebrales T5–T8. [[K5 s. 81]]</li></ul></div></div>
 <p>En la inspiración profunda el corazón desciende junto con el diafragma. [[K5 s. 81]] Durante el embarazo, en caso de distensión abdominal y en personas bajas y corpulentas, un diafragma elevado se asocia a una posición más transversal del corazón. [[K5 s. 81]] El corazón está más alto en decúbito y más bajo en bipedestación. [[K5 s. 81]]</p>
 <p>Cuando el órgano empuja hacia dentro el saco seroso fetal, se forman dos hojas. [[K5 s. 81]] Esta disposición, que también se observa en la pleura, el peritoneo y la túnica vaginal, explica que las hojas del pericardio se continúen entre sí en las raíces de los grandes vasos. [[K5 s. 81]]</p>
-<div class="cols"><div class="card"><h3>Seno transverso · paso</h3><p>El límite anterior lo forman la aorta y el tronco pulmonar, y el posterior, la vena cava superior y la aurícula izquierda. [[K5 s. 81]] Cuando el tubo cardíaco fetal adopta forma de S, el ventrículo y el tronco pasan por delante de la aurícula y de la cava, y entre ellos queda el seno transverso. [[K5 s. 81–82]] En el esquema del plegamiento se ven también, junto con la aurícula y el ventrículo, el seno venoso, el bulbo cardíaco y el tronco arterioso. [[K5 s. 82]]</p></div>
+<div class="cols"><div class="card"><h3>Seno transverso · paso</h3><p>El límite anterior lo forman la aorta y el tronco pulmonar, y el posterior, la vena cava superior y la aurícula izquierda. [[K5 s. 81]] Cuando el tubo cardiaco fetal adopta forma de S, el ventrículo y el tronco pasan por delante de la aurícula y de la cava, y entre ellos queda el seno transverso. [[K5 s. 81–82]] En el esquema del plegamiento se ven también, junto con la aurícula y el ventrículo, el seno venoso, el bulbo cardiaco y el tronco arterioso. [[K5 s. 82]]</p></div>
 <div class="card"><h3>Seno oblicuo · receso</h3><p>El receso entre la parte posterior de la aurícula izquierda y el pericardio está limitado a cada lado por dos venas pulmonares. [[K5 s. 81]] La vena cava inferior participa en el límite derecho e inferior. [[K5 s. 81]]</p><p>Al principio, una única vena pulmonar atraviesa el mesocardio dorsal y lleva a la aurícula izquierda la sangre recogida de ambos pulmones. [[K5 s. 81]] Cuando el tronco venoso se incorpora a la aurícula, cuatro venas atraviesan la cavidad pericárdica y entre ellas queda el receso. [[K5 s. 81]] Si se extrae el corazón y se mira el saco desde delante, se distinguen las venas pulmonares superior e inferior derechas e izquierdas, la arteria pulmonar izquierda y el bronquio izquierdo. [[K5 s. 82]]</p></div></div></section>
 
 <section class="wrap blk ders-sec" id="an02a-yuzler"><h2>Bordes y caras del corazón</h2>
@@ -76,7 +76,7 @@ SAYFALAR['dersler/anatomi/02a'] = {
 <p class="intro">En los ventrículos, las cuerdas tendinosas unen las valvas de las válvulas auriculoventriculares con los músculos papilares. [[K5 s. 85]]</p>
 <div class="viz"><h3>De la valva mitral al músculo papilar</h3><div data-viz="an02a_mitral"></div><p class="viz-cap" aria-live="polite"></p></div>
 <div class="cols"><div class="card"><h3>Aurícula derecha</h3>
-<p>La vena cava superior desemboca en la parte superoposterior, y la vena cava inferior y el seno coronario, en la parte inferior. [[K5 s. 84–85]] La parte anterior recibe la vena cardíaca anterior, que drena la mayor parte de la cara anterior del corazón. [[K5 s. 85]]</p>
+<p>La vena cava superior desemboca en la parte superoposterior, y la vena cava inferior y el seno coronario, en la parte inferior. [[K5 s. 84–85]] La parte anterior recibe la vena cardiaca anterior, que drena la mayor parte de la cara anterior del corazón. [[K5 s. 85]]</p>
 <p>El relieve interno casi vertical entre las cavas, la <b>cresta terminal</b>, corresponde al surco terminal poco profundo de la cara externa. [[K5 s. 85]] La pared lisa situada detrás se desarrolla a partir del seno venoso, y la pared rugosa de delante procede de la aurícula fetal y se extiende hasta la orejuela. [[K5 s. 85]]</p>
 <p>Los orificios de la vena cava inferior y del seno coronario tienen válvulas rudimentarias. [[K5 s. 85]] La válvula de la cava se continúa con el anillo oval que rodea la fosa oval, una depresión poco profunda del tabique. [[K5 s. 85]] La depresión señala el lugar del foramen oval fetal. [[K5 s. 85]]</p></div>
 <div class="card"><h3>Aurícula izquierda</h3><p>Es algo menor que la derecha y tiene la pared algo más gruesa. [[K5 s. 85]] Las cuatro venas pulmonares desembocan en la parte superior de la pared posterior. [[K5 s. 85]] La depresión poco profunda del tabique se encuentra frente a la fosa oval del lado derecho. [[K5 s. 85]]</p><p>La pared de la cavidad principal es lisa, mientras que dentro de la orejuela los músculos pectíneos subyacentes forman relieves. [[K5 s. 85]]</p></div></div>
@@ -92,16 +92,16 @@ SAYFALAR['dersler/anatomi/02a'] = {
 <section class="wrap blk ders-sec" id="an02a-klinik"><h2>Evaluar el corazón desde el esófago y desde el interior de los vasos</h2>
 <p class="intro">La ecocardiografía transesofágica (ETE) muestra en tiempo real la estructura, el tamaño y el movimiento de las paredes del corazón. [[K5 s. 86]]</p>
 <div class="viz"><h3>Recorrido del catéter de arteria pulmonar</h3><div data-viz="an02a_kateter"></div><p class="viz-cap" aria-live="polite"></p></div>
-<p>La ETE, cada vez más utilizada en quirófano y en cuidados intensivos, informa sobre todas las estructuras y funciones cardíacas. [[K5 s. 86]] Es muy sensible para detectar un trombo en la aurícula izquierda y también puede ayudar a evaluar el estado funcional de la aorta y de las arterias pulmonares. [[K5 s. 86]]</p>
+<p>La ETE, cada vez más utilizada en quirófano y en cuidados intensivos, informa sobre todas las estructuras y funciones cardiacas. [[K5 s. 86]] Es muy sensible para detectar un trombo en la aurícula izquierda y también puede ayudar a evaluar el estado funcional de la aorta y de las arterias pulmonares. [[K5 s. 86]]</p>
 <p>En pacientes de alto riesgo, la ETE se utiliza con frecuencia en la cirugía de derivación coronaria, la sustitución valvular y la cirugía del aneurisma toracoabdominal. [[K5 s. 86]] En el ejemplo de ETE del libro se distinguen la aorta y los dos ventrículos, y se muestra la posición de la sonda respecto al corazón. [[K5 s. 87]]</p>
 <p>Aunque el catéter de arteria pulmonar se utiliza menos que antes, conserva su lugar en pacientes seleccionados en quirófano y en cuidados intensivos. [[K5 s. 86]] En el ejemplo del libro, el catéter colocado se ve en la radiografía de tórax anteroposterior. [[K5 s. 88]]</p></section>
 
 <section class="wrap blk ders-sec" id="an02a-ileti"><h2>¿Cómo llega el impulso desde la aurícula derecha al músculo ventricular?</h2>
-<p class="intro">Los nodos del sistema de conducción y el haz auriculoventricular están formados por músculo cardíaco especializado. [[K5 s. 88]]</p>
+<p class="intro">Los nodos del sistema de conducción y el haz auriculoventricular están formados por músculo cardiaco especializado. [[K5 s. 88]]</p>
 <div class="viz"><h3>Siga el recorrido del impulso</h3><div data-viz="an02a_ileti"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>El surco auriculoventricular fibroadiposo separa el miocardio auricular del miocardio ventricular. [[K5 s. 84]] En el esquema de conducción, el haz y sus ramas se representan aislados, y las fibras de Purkinje excitan el músculo ventricular. [[K5 s. 84]]</p>
 <div class="cols"><div class="card"><h3>Arterias de los nodos</h3><p>La sangre del nodo sinoauricular procede de la arteria coronaria derecha en aproximadamente el 65% de los casos y, en el resto, generalmente de la rama circunfleja de la arteria coronaria izquierda. [[K5 s. 89]] La arteria coronaria derecha irriga el nodo auriculoventricular en el 80% de las personas. [[K5 s. 89]]</p></div>
-<div class="card"><h3>Inervación autónoma</h3><p>Las fibras procedentes del vago (cardioinhibidoras) y de los ganglios simpáticos cervicales y torácicos superiores (cardioaceleradoras) llegan al corazón a través de los plexos cardíacos superficial y profundo. [[K5 s. 90]]</p></div></div></section>
+<div class="card"><h3>Inervación autónoma</h3><p>Las fibras procedentes del vago (cardioinhibidoras) y de los ganglios simpáticos cervicales y torácicos superiores (cardioaceleradoras) llegan al corazón a través de los plexos cardiacos superficial y profundo. [[K5 s. 90]]</p></div></div></section>
 
 <section class="wrap blk ders-sec" id="an02a-koroner"><h2>Arterias coronarias</h2>
 <p class="intro">Las dos arterias coronarias que irrigan el miocardio nacen de distintos senos aórticos y sus ramas se encuentran en los surcos del corazón. [[K5 s. 86]] [[K5 s. 89]]</p>
@@ -120,10 +120,10 @@ SAYFALAR['dersler/anatomi/02a'] = {
 <section class="wrap blk ders-sec" id="an02a-donus"><h2>Retorno venoso del miocardio</h2>
 <ul>
 <li><b>Seno coronario.</b> La mayor parte de la sangre venosa del corazón llega a la aurícula derecha por las venas que acompañan a las arterias coronarias. [[K5 s. 89]] El seno coronario discurre por el surco auriculoventricular posterior y desemboca justo a la izquierda del orificio de la vena cava inferior. [[K5 s. 90]]</li>
-<li><b>Vena cardíaca anterior.</b> La vena que drena la mayor parte de la cara anterior cruza el surco auriculoventricular anterior y la arteria coronaria derecha, y desemboca directamente en la aurícula derecha. [[K5 s. 90]]</li>
-<li><b>Retorno directo.</b> El resto de la sangre vuelve directamente a la cavidad cardíaca por venas pequeñas. [[K5 s. 89]]</li>
+<li><b>Vena cardiaca anterior.</b> La vena que drena la mayor parte de la cara anterior cruza el surco auriculoventricular anterior y la arteria coronaria derecha, y desemboca directamente en la aurícula derecha. [[K5 s. 90]]</li>
+<li><b>Retorno directo.</b> El resto de la sangre vuelve directamente a la cavidad cardiaca por venas pequeñas. [[K5 s. 89]]</li>
 </ul>
-<div class="viz"><h3>¿Por dónde desemboca una vena pequeña en la cavidad cardíaca?</h3><div data-viz="an02a_ven"></div><p class="viz-cap" aria-live="polite"></p></div>
+<div class="viz"><h3>¿Por dónde desemboca una vena pequeña en la cavidad cardiaca?</h3><div data-viz="an02a_ven"></div><p class="viz-cap" aria-live="polite"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="an02a-sinus"><h2>Seno coronario y sus afluentes</h2>
@@ -131,9 +131,9 @@ SAYFALAR['dersler/anatomi/02a'] = {
 <p>En la cara posterior, las dos cavas, que convergen en dirección vertical, desembocan en la aurícula derecha. [[K5 s. 83–85]] Si sigue el trayecto transversal bajo la aurícula izquierda, encontrará el seno coronario, que discurre por el surco auriculoventricular posterior. [[K5 s. 83]] [[K5 s. 90]]</p>
 <h3>Las cuatro venas que se unen al seno coronario</h3>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Vena</th><th>Trayecto</th></tr></thead><tbody>
-<tr><th>Vena cardíaca magna</th><td>Surco interventricular anterior. [[K5 s. 90]]</td></tr>
-<tr><th>Vena cardíaca media</th><td>Surco interventricular inferior. [[K5 s. 90]]</td></tr>
-<tr><th>Vena cardíaca parva</th><td>En el borde inferior, junto con la arteria marginal. [[K5 s. 90]]</td></tr>
+<tr><th>Vena cardiaca magna</th><td>Surco interventricular anterior. [[K5 s. 90]]</td></tr>
+<tr><th>Vena cardiaca media</th><td>Surco interventricular inferior. [[K5 s. 90]]</td></tr>
+<tr><th>Vena cardiaca parva</th><td>En el borde inferior, junto con la arteria marginal. [[K5 s. 90]]</td></tr>
 <tr><th>Vena oblicua</th><td>Desciende oblicuamente por detrás de la aurícula izquierda y desemboca cerca del extremo izquierdo del seno. [[K5 s. 90]]</td></tr>
 </tbody></table></div></section>
 
@@ -141,7 +141,7 @@ SAYFALAR['dersler/anatomi/02a'] = {
 <p class="intro">El límite externo del corazón en la pared torácica se traza uniendo cuatro puntos. [[K5 s. 90–91]]</p>
 <div class="viz"><h3>Sitúe los cuatro vértices</h3><div data-viz="an02a_yuzey"></div><p class="viz-cap" aria-live="polite"></p></div>
 <p>El borde derecho del cuadrilátero lo forma la aurícula derecha y casi todo el borde izquierdo, el ventrículo izquierdo. [[K5 s. 90]] A lo largo del borde inferior se identifican principalmente el ventrículo derecho y la parte apical del ventrículo izquierdo. [[K5 s. 90]]</p>
-<h3>Silueta cardíaca en la radiografía posteroanterior (PA)</h3>
+<h3>Silueta cardiaca en la radiografía posteroanterior (PA)</h3>
 <p>El corazón y los grandes vasos forman la mayor parte de la sombra mediastínica. [[K5 s. 91]] Normalmente, el diámetro transversal del corazón no debe superar la mitad de la anchura del tórax, pero la constitución corporal y la posición del corazón influyen notablemente en este diámetro. [[K5 s. 91–92]] La silueta de un corazón vertical es larga y estrecha, y la de un corazón horizontal, ancha y redondeada. [[K5 s. 92]]</p>
 <ul><li><b>Contorno derecho, de arriba abajo.</b> Vena braquiocefálica derecha, vena cava superior, aurícula derecha. [[K5 s. 91–92]]</li>
 <li><b>Contorno izquierdo, de arriba abajo.</b> El cayado aórtico visto en la dirección de su eje forma el botón aórtico, justo por encima del corazón. [[K5 s. 92]] Debajo se distinguen sucesivamente el tronco pulmonar (o el infundíbulo del ventrículo derecho), la orejuela izquierda y el ventrículo izquierdo. [[K5 s. 92]]</li>
@@ -152,7 +152,7 @@ SAYFALAR['dersler/anatomi/02a'] = {
 <div class="viz"><div data-viz="mtf" data-q="an02a-2"></div></div>
 <div class="viz"><div data-viz="mtf" data-q="an02a-3"></div></div></section>
 <section class="wrap blk ders-sec" id="an02a-p2"><h2>Part II · SOE 1 · Anatomía aplicada</h2>
-<div class="card soe-soru"><span class="tag basic">Pregunta inicial</span><p>Durante una intervención cardíaca, sigue mediante ETE el trayecto de un catéter de arteria pulmonar situado en la vena cava superior. Explique qué cavidades, válvulas y estructuras distintivas encontrará hasta llegar al tronco pulmonar.</p></div>
+<div class="card soe-soru"><span class="tag basic">Pregunta inicial</span><p>Durante una intervención cardiaca, sigue mediante ETE el trayecto de un catéter de arteria pulmonar situado en la vena cava superior. Explique qué cavidades, válvulas y estructuras distintivas encontrará hasta llegar al tronco pulmonar.</p></div>
 <h3>Esquema de respuesta</h3><ol class="iskelet">
 <li>La vena cava superior desemboca en la parte superoposterior de la aurícula derecha. [[K5 s. 84–85]]</li>
 <li>Describa la cresta terminal entre las cavas y la fosa oval en el tabique. [[K5 s. 85]]</li>
@@ -168,7 +168,7 @@ SAYFALAR['dersler/anatomi/02a'] = {
 <li>La cresta infundibuloventricular separa las trabéculas de la entrada del ventrículo derecho del infundíbulo liso de su salida. [[K5 s. 85]]</li>
 <li>El impulso pasa del nodo del tabique interauricular al haz de His y, después, al músculo ventricular por las dos ramas. [[K5 s. 88]]</li>
 <li>La arteria coronaria derecha irriga el nodo sinoauricular en aproximadamente el 65% de los casos y el nodo auriculoventricular, en el 80%. [[K5 s. 89]]</li>
-<li>El destino común del seno coronario y de la vena cardíaca anterior es la aurícula derecha. [[K5 s. 90]]</li>
+<li>El destino común del seno coronario y de la vena cardiaca anterior es la aurícula derecha. [[K5 s. 90]]</li>
 <li>Marque el latido de la punta en el quinto espacio intercostal izquierdo, a 9 cm de la línea media. [[K5 s. 90]]</li></ul>
 <div data-viz="tamam" data-modul="anatomi" data-bolum="02a"></div>
 <nav class="ders-gec" aria-label="Entre lecciones"><a href="#/dersler/anatomi/01f">← Diafragma</a><a href="#/dersler/anatomi/02b">Siguiente: Desarrollo del corazón, circulación fetal y grandes venas del cuello →</a></nav></section>`,

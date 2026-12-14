@@ -53,7 +53,7 @@ SAYFALAR['dersler/fizyoloji/81'] = {
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Efectos del descenso y del aumento de la T3 en los órganos</h3></div>
     <div data-viz="f81_etki"></div>
-    <p class="viz-cap" aria-live="polite"><b>Hipertiroidismo.</b> Aumentan la tasa metabólica basal, el consumo de O₂ y la producción de CO₂; en el corazón aumenta el número de receptores β y sube el gasto cardíaco. Seleccione el hipotiroidismo y compare. [[K1 s. 396]]</p>
+    <p class="viz-cap" aria-live="polite"><b>Hipertiroidismo.</b> Aumentan la tasa metabólica basal, el consumo de O₂ y la producción de CO₂; en el corazón aumenta el número de receptores β y sube el gasto cardiaco. Seleccione el hipotiroidismo y compare. [[K1 s. 396]]</p>
     <p class="viz-foot">Mapa esquemático de órganos; las flechas indican solo la dirección y la magnitud es cualitativa.</p>
   </div>
   <div class="tbl-wrap" style="margin-top:16px"><table class="tbl">

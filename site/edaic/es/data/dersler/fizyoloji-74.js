@@ -104,7 +104,7 @@ SAYFALAR['dersler/fizyoloji/74'] = {
     <p class="viz-foot">Cuerpo esquemático; los hallazgos se muestran tal como los enumera el libro.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>En la anemia crónica los hallazgos dependen de la gravedad. Si es leve, hay cansancio y disnea de esfuerzo. Si es grave, como la capacidad de transporte de O₂ disminuye, el gasto cardíaco debe aumentar; el paciente nota palpitaciones. En quienes tienen enfermedad coronaria o arterial periférica aparecen, respectivamente, angina o claudicación; puede desarrollarse insuficiencia cardíaca de gasto elevado. [[K1 s. 357]]</p>
+    <p>En la anemia crónica los hallazgos dependen de la gravedad. Si es leve, hay cansancio y disnea de esfuerzo. Si es grave, como la capacidad de transporte de O₂ disminuye, el gasto cardiaco debe aumentar; el paciente nota palpitaciones. En quienes tienen enfermedad coronaria o arterial periférica aparecen, respectivamente, angina o claudicación; puede desarrollarse insuficiencia cardiaca de gasto elevado. [[K1 s. 357]]</p>
   </div>
 </section>
 
@@ -204,7 +204,7 @@ SAYFALAR['dersler/fizyoloji/74'] = {
     <li><b>Definición.</b> Hb inferior a la esperada según el sexo, la gestación y la altitud; OMS: varón &lt; 130 g/L, mujer no gestante &lt; 120 g/L; hasta el 60% en el paciente quirúrgico. [[K1 s. 356]]</li>
     <li><b>Producción.</b> Célula madre → BFU-E → CFU-E → eritroblasto (B12, folato; globina en el citoplasma, hemo en la mitocondria) → reticulocito → eritrocito; retroalimentación negativa con la EPO renal. [[K1 s. 356]]</li>
     <li><b>Causas.</b> Producción insuficiente (hierro, B12/folato, riñón, enfermedad crónica), hemólisis (sobre todo en el bazo), hemorragia (aguda, crónica; en este paciente, carcinoma de colon). [[K1 s. 356–357]]</li>
-    <li><b>Consecuencias.</b> En la pérdida aguda, hipovolemia; en la crónica, cansancio, disnea, palpitaciones, aumento del GC; en el paciente coronario, angina e insuficiencia cardíaca de gasto elevado. [[K1 s. 357]]</li>
+    <li><b>Consecuencias.</b> En la pérdida aguda, hipovolemia; en la crónica, cansancio, disnea, palpitaciones, aumento del GC; en el paciente coronario, angina e insuficiencia cardiaca de gasto elevado. [[K1 s. 357]]</li>
     <li><b>Hierro.</b> 3–5 g, el 60–70% en la Hb; de 15 mg se absorben 1–2 mg en el duodeno; solo entra Fe²⁺; la hepcidina bloquea la ferroportina; transferrina en el plasma; la mayor parte de los 20 mg diarios de la eritropoyesis procede de la recuperación. [[K1 s. 357–358]]</li>
     <li><b>Preparación.</b> Gestión de la sangre del paciente: hierro IV si hay deficiencia; reducir la pérdida de sangre (ácido tranexámico, recuperación celular, tromboelastografía); umbral postoperatorio de 70 g/L (80 en la enfermedad cardiovascular), una sola unidad. [[K1 s. 357]]</li>
   </ol>
@@ -220,7 +220,7 @@ SAYFALAR['dersler/fizyoloji/74'] = {
     <li>La eritropoyesis avanza en la médula ósea a través de BFU-E y CFU-E hasta el eritroblasto y el reticulocito; la EPO de origen renal (≈90%) y hepático (≈10%) establece una retroalimentación negativa frente a la hipoxemia. [[K1 s. 356]]</li>
     <li>Anemia: según la OMS, Hb &lt; 130 g/L en el varón y &lt; 120 g/L en la mujer no gestante; aparece cuando la pérdida supera la producción; las causas son producción insuficiente, hemólisis y hemorragia. [[K1 s. 356–357]]</li>
     <li>La deficiencia de hierro da un cuadro microcítico hipocrómico, la de B12/folato uno megaloblástico y la insuficiencia renal uno normocítico; la anemia de la enfermedad crónica la produce la hepcidina elevada por la IL-6. [[K1 s. 356]]</li>
-    <li>En la anemia leve lo importante es la causa subyacente; en la anemia grave aumenta el gasto cardíaco y, en el paciente coronario, pueden aparecer angina e insuficiencia cardíaca de gasto elevado. [[K1 s. 357]]</li>
+    <li>En la anemia leve lo importante es la causa subyacente; en la anemia grave aumenta el gasto cardiaco y, en el paciente coronario, pueden aparecer angina e insuficiencia cardiaca de gasto elevado. [[K1 s. 357]]</li>
     <li>Gestión de la sangre del paciente: hierro IV preoperatorio, reducción de la pérdida de sangre y tromboelastografía, umbral postoperatorio de 70/80 g/L y una sola unidad. [[K1 s. 357]]</li>
     <li>El hierro corporal es de 3–5 g; no hay vía de excreción y el equilibrio se establece por la absorción duodenal: solo entra Fe²⁺, la hepcidina cierra la ferroportina y la mayor parte de los 20 mg diarios de la eritropoyesis procede de la recuperación. [[K1 s. 357–358]]</li>
     <li>Policitemia: hematocrito &gt; 0,51 en el varón y &gt; 0,48 en la mujer; el riesgo de trombosis es alto en la primaria (PV): hiperviscosidad, hipercoagulabilidad, trombocitosis. [[K1 s. 358]]</li>

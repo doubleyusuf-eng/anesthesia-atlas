@@ -376,7 +376,7 @@
         </svg>
         <div class="f54-side"><div class="f54-em" data-o="em"></div><div class="f54-camt"><span>Ca²⁺ sarcoplásmico</span><div class="f54-cabar"><i data-o="cab"></i></div><b data-o="cat"></b></div></div></div>
         ${nr ? '<ul class="f54-lg"><li><i style="background:var(--warn)"></i>RS: depósito de Ca²⁺</li><li><i style="background:var(--c-clin)"></i>DHPR: en el túbulo T</li><li><i style="background:var(--warn);opacity:.55"></i>RyR: en la membrana del RS</li><li><i style="background:var(--ok)"></i>SERCA: bomba de Ca²⁺</li></ul>' : ''}
-        <button type="button" class="tag f54-kalp" aria-expanded="false">¿En el músculo cardíaco?</button><p class="f54-kalp-m" hidden>En el corazón, el Ca²⁺ entra en la célula durante la fase de meseta y desencadena la liberación de Ca²⁺ del RS inducida por Ca²⁺ (capítulo 57). ${REF('[[K1 s. 242]]')}</p>`;
+        <button type="button" class="tag f54-kalp" aria-expanded="false">¿En el músculo cardiaco?</button><p class="f54-kalp-m" hidden>En el corazón, el Ca²⁺ entra en la célula durante la fase de meseta y desencadena la liberación de Ca²⁺ del RS inducida por Ca²⁺ (capítulo 57). ${REF('[[K1 s. 242]]')}</p>`;
       const q = (s) => el.querySelector(s), svg = q('svg');
       const adimE = q('[data-o="adim"]'), emE = q('[data-o="em"]'), cab = q('[data-o="cab"]'), cat = q('[data-o="cat"]');
       const apply = () => {
@@ -653,7 +653,7 @@
           svg.innerHTML = s; vo.textContent = hz + ' Hz';
           const j = hz < 8 ? 0 : hz <= 30 ? 1 : 2;
           body.querySelectorAll('[data-j]').forEach((c) => c.classList.toggle('on', +c.dataset.j === j));
-          capSet(el, j === 0 ? '<b>Baja frecuencia.</b> Cada potencial de acción produce una contracción separada; entre ellas, el Ca²⁺ es recaptado por el RS. [[K1 s. 244]]' : j === 1 ? '<b>Sumación.</b> El período refractario es más corto que la relajación de la tensión y que la recaptación de Ca²⁺ por el RS; los nuevos potenciales llegan antes de que acabe la contracción anterior y el Ca²⁺ se acumula en el citoplasma. [[K1 s. 244]]' : '<b>Tétanos.</b> A alta frecuencia, la acumulación de Ca²⁺ produce una tensión creciente y sostenida: el tétanos. [[K1 s. 244]]');
+          capSet(el, j === 0 ? '<b>Baja frecuencia.</b> Cada potencial de acción produce una contracción separada; entre ellas, el Ca²⁺ es recaptado por el RS. [[K1 s. 244]]' : j === 1 ? '<b>Sumación.</b> El periodo refractario es más corto que la relajación de la tensión y que la recaptación de Ca²⁺ por el RS; los nuevos potenciales llegan antes de que acabe la contracción anterior y el Ca²⁺ se acumula en el citoplasma. [[K1 s. 244]]' : '<b>Tétanos.</b> A alta frecuencia, la acumulación de Ca²⁺ produce una tensión creciente y sostenida: el tétanos. [[K1 s. 244]]');
         } else {
           const cx0 = nr ? 40 : 40, cx1 = nr ? 330 : 300, cy0 = nr ? 24 : 36, cy1 = nr ? 190 : 200;
           const gx = (x) => cx0 + (cx1 - cx0) * x / 100, gy = (t) => cy1 - (cy1 - cy0) * t;
@@ -683,7 +683,7 @@
   VIZ.f54_hastalik = (el) => {
     let hk = 'duchenne';
     const H = {
-      duchenne: ['Duchenne', 'Recesiva ligada al X', 'Falta la distrofina: se rompe la unión actina-sarcolema', '3–5 años · debilidad proximal · pseudohipertrofia · insuficiencia respiratoria/cardíaca al final de la adolescencia', '<b>Distrofia muscular de Duchenne.</b> Falta la distrofina: se rompe el eslabón que une la actina al sarcolema mediante la proteína de soporte. Seleccione una enfermedad. [[K1 s. 244]]'],
+      duchenne: ['Duchenne', 'Recesiva ligada al X', 'Falta la distrofina: se rompe la unión actina-sarcolema', '3–5 años · debilidad proximal · pseudohipertrofia · insuficiencia respiratoria/cardiaca al final de la adolescencia', '<b>Distrofia muscular de Duchenne.</b> Falta la distrofina: se rompe el eslabón que une la actina al sarcolema mediante la proteína de soporte. Seleccione una enfermedad. [[K1 s. 244]]'],
       becker: ['Becker', 'Recesiva ligada al X', 'Distrofina reducida y de estructura anómala', 'Más leve que Duchenne · inicio en la adolescencia · muerte en la década de los 30 o en la de los 40', '<b>Distrofia muscular de Becker.</b> La distrofina existe, pero está reducida y su estructura es anómala; el cuadro es más leve que la DMD. [[K1 s. 244–245]]'],
       dm: ['Distrofia miotónica', 'Autosómica dominante', 'Repetición de nucleótidos (DM1: trinucleótidos), anticipación · DMPK (DM1) / CNBP (DM2) → canal de Na⁺ o de Cl⁻ anómalo; membrana hiperexcitable → PA repetitivos, contracción sostenida', 'Miotonía, atrofia muscular, resistencia a la insulina, miocardiopatía, trastornos de la conducción', '<b>Distrofia miotónica.</b> Una mutación de DMPK o de CNBP provoca una expresión anómala de canales de Na⁺ o de Cl⁻ en el sarcolema; la membrana es hiperexcitable y los potenciales de acción repetitivos producen una contracción sostenida (miotonía). [[K1 s. 245]]'],
       kon: ['Miotonía congénita', 'Autosómica dominante', 'Canal de cloruro ClC-1', 'Miotonía · sin debilidad generalizada · disfunción palatofaríngea → disfagia', '<b>Miotonía congénita.</b> El defecto está en el canal de cloruro ClC-1 del sarcolema; hay miotonía, pero no debilidad generalizada. [[K1 s. 245]]'],

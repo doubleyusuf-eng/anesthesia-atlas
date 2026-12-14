@@ -198,7 +198,7 @@ SAYFALAR['dersler/fizyoloji/64'] = {
   </div>
   <div class="blk-body" style="margin-top:16px">
     <p><b>Segmentaria:</b> el músculo circular de segmentos vecinos cierra un compartimento del intestino y después el músculo longitudinal se contrae y relaja de forma continua; el quimo se mezcla con las enzimas sin avanzar y aumenta su contacto con el borde en cepillo, lo que facilita la absorción. <b>Propulsiva:</b> el músculo circular situado detrás del bolo y el músculo longitudinal se contraen de forma muy coordinada y empujan el quimo; cada onda peristáltica dura solo unos segundos y avanza varios centímetros por segundo. [[K1 s. 293]]</p>
-    <p><b>Ayuno:</b> las contracciones son escasas e irregulares; pero cada 90 min un período de contracción intensa y coordinada que se propaga desde el duodeno hasta la válvula ileocecal, el <b>complejo motor migratorio (CMM)</b>, barre el intestino delgado de un extremo a otro y lleva el quimo sin digerir al colon. [[K1 s. 293]]</p>
+    <p><b>Ayuno:</b> las contracciones son escasas e irregulares; pero cada 90 min un periodo de contracción intensa y coordinada que se propaga desde el duodeno hasta la válvula ileocecal, el <b>complejo motor migratorio (CMM)</b>, barre el intestino delgado de un extremo a otro y lleva el quimo sin digerir al colon. [[K1 s. 293]]</p>
   </div>
 </section>
 

@@ -2,7 +2,7 @@ VERI.sorular = VERI.sorular || {};
 VERI.sorular['far16a-1'] = {
   no: 1, kok: 'Nitroprusiato sódico y sus metabolitos', kagit: 'Paper A · Farmacología', kaynak: '[[K3 s. 257–259]]',
   onermeler: [
-    { t: 'El NPS mantiene el gasto cardíaco mediante un efecto inotrópico positivo directo.', d: false, n: 'El gasto lo mantiene la taquicardia refleja. [[K3 s. 257]] El NPS no actúa directamente sobre la contractilidad. [[K3 s. 257]]' },
+    { t: 'El NPS mantiene el gasto cardiaco mediante un efecto inotrópico positivo directo.', d: false, n: 'El gasto lo mantiene la taquicardia refleja. [[K3 s. 257]] El NPS no actúa directamente sobre la contractilidad. [[K3 s. 257]]' },
     { t: 'En la toxicidad por cianuro, la saturación venosa mixta de oxígeno puede aumentar.', d: true, n: 'El cianuro que se une a la citocromo oxidasa altera el uso de oxígeno por los tejidos. [[K3 s. 258]]' },
     { t: 'La mayor parte del tiocianato se convierte de nuevo en cianuro en los eritrocitos.', d: false, n: 'La reconversión en el eritrocito es posible, pero la mayor parte del SCN se elimina por la orina. [[K3 s. 258]]' },
     { t: 'El edetato de dicobalto quela los iones cianuro.', d: true, n: 'La diana del edetato de dicobalto es el ion CN⁻. [[K3 s. 258]]' },
@@ -41,9 +41,9 @@ SAYFALAR['dersler/farmakoloji/16a'] = {
   <h2>Nitroprusiato sódico y respuesta vascular</h2>
   <p class="intro">El nitroprusiato sódico (NPS) es un complejo inorgánico y un profármaco. [[K3 s. 257]] La nitroglicerina (NTG), en cambio, es un nitrato orgánico. [[K3 s. 259]]</p>
   <div class="viz"><div class="viz-head"><h3>La misma vía celular, distinta respuesta vascular</h3></div><div data-viz="a16a_damar"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">La línea discontinua indica el límite inicial de la luz. Los cambios de calibre se dibujan de forma cualitativa. [[K3 s. 257]] [[K3 s. 259]]</p></div>
-  <p>La dilatación conjunta de arterias y venas con el NPS reduce tanto la poscarga como la precarga en la insuficiencia cardíaca. [[K3 s. 257]]</p>
+  <p>La dilatación conjunta de arterias y venas con el NPS reduce tanto la poscarga como la precarga en la insuficiencia cardiaca. [[K3 s. 257]]</p>
   <ul class="ozet">
-    <li><b>Gasto cardíaco.</b> La taquicardia refleja mantiene el gasto, pero en la insuficiencia cardíaca, al disminuir las cargas, el gasto aumenta sin que suba la frecuencia cardíaca. [[K3 s. 257]]</li>
+    <li><b>Gasto cardiaco.</b> La taquicardia refleja mantiene el gasto, pero en la insuficiencia cardiaca, al disminuir las cargas, el gasto aumenta sin que suba la frecuencia cardiaca. [[K3 s. 257]]</li>
     <li><b>Miocardio.</b> La tensión de la pared ventricular y el consumo de oxígeno disminuyen; la contractilidad no se ve afectada directamente. [[K3 s. 257]] En algunos pacientes se desarrolla taquifilaxia de mecanismo incierto. [[K3 s. 257]]</li>
     <li><b>Pulmón.</b> La supresión de la vasoconstricción pulmonar hipóxica puede aumentar el cortocircuito (shunt); el oxígeno adicional puede ser útil. [[K3 s. 257]]</li>
     <li><b>Cerebro.</b> La vasodilatación cerebral y el aumento del flujo sanguíneo elevan la presión intracraneal. [[K3 s. 257]] Durante la perfusión, la autorregulación se mantiene incluso muy por debajo de los límites normales de presión. [[K3 s. 257]]</li>
@@ -81,9 +81,9 @@ SAYFALAR['dersler/farmakoloji/16a'] = {
   <div class="cols">
     <div class="card"><h3>Indicaciones</h3><ul>
       <li>Tratamiento y profilaxis de la angina. [[K3 s. 259]]</li>
-      <li>Insuficiencia ventricular izquierda asociada al infarto de miocardio y uso tras cirugía cardíaca. [[K3 s. 259]]</li>
+      <li>Insuficiencia ventricular izquierda asociada al infarto de miocardio y uso tras cirugía cardiaca. [[K3 s. 259]]</li>
       <li>También se ha usado en el control intraoperatorio de la presión arterial y en el espasmo esofágico. [[K3 s. 259]]</li></ul></div>
-    <div class="card"><h3>Cuando disminuye el retorno venoso</h3><p>La tensión de la pared ventricular y las necesidades de oxígeno disminuyen, y el flujo subendocárdico aumenta. [[K3 s. 259–260]] Estos efectos explican su uso en la cardiopatía isquémica y la insuficiencia cardíaca. [[K3 s. 259–260]]</p><p>Al disminuir la precarga, el gasto puede caer, aunque en la insuficiencia cardíaca puede aumentar. [[K3 s. 260]] Puede aparecer hipotensión postural. [[K3 s. 260]]</p></div>
+    <div class="card"><h3>Cuando disminuye el retorno venoso</h3><p>La tensión de la pared ventricular y las necesidades de oxígeno disminuyen, y el flujo subendocárdico aumenta. [[K3 s. 259–260]] Estos efectos explican su uso en la cardiopatía isquémica y la insuficiencia cardiaca. [[K3 s. 259–260]]</p><p>Al disminuir la precarga, el gasto puede caer, aunque en la insuficiencia cardiaca puede aumentar. [[K3 s. 260]] Puede aparecer hipotensión postural. [[K3 s. 260]]</p></div>
   </div>
   <ul class="ozet">
     <li><b>Dosis altas.</b> Cuando desciende la resistencia sistémica, la presión baja aún más y disminuyen el trabajo del miocardio y la presión de perfusión coronaria. [[K3 s. 260]] La taquicardia acorta el tiempo de perfusión, pero la vasodilatación coronaria puede aumentar directamente el flujo. [[K3 s. 260]]</li>
@@ -100,13 +100,13 @@ SAYFALAR['dersler/farmakoloji/16a'] = {
   <div class="cols"><div class="card"><h3>Administración</h3><ul>
     <li>Se usa en Japón desde 1984 y se comercializó en el Reino Unido en 1994. [[K3 s. 261]]</li>
     <li>La dosis habitual en comprimidos es de 10–30 mg dos veces al día. [[K3 s. 261]] Se ha usado de forma experimental por vía intravenosa. [[K3 s. 261]]</li>
-    <li>Tratamiento y profilaxis de la angina y tratamiento de la insuficiencia cardíaca congestiva y de la hipertensión. [[K3 s. 261]]</li></ul></div>
+    <li>Tratamiento y profilaxis de la angina y tratamiento de la insuficiencia cardiaca congestiva y de la hipertensión. [[K3 s. 261]]</li></ul></div>
     <div class="card"><h3>Cinética</h3><ul>
     <li>La absorción gastrointestinal es buena; el primer paso y la unión a proteínas plasmáticas son insignificantes. [[K3 s. 262]]</li>
     <li>La vía principal es la desnitración; el 20% se elimina por la orina en forma de metabolitos. [[K3 s. 262]]</li>
     <li>La semivida de eliminación es de 1 hora y la duración del efecto, de hasta 12 horas. [[K3 s. 262]] En la disfunción renal estos tiempos no se prolongan. [[K3 s. 262]]</li></ul></div></div>
   <ul class="ozet">
-    <li><b>Circulación coronaria.</b> Mejora el flujo coronario normal y colateral, a lo que contribuye una vasodilatación coronaria que no produce fenómeno de robo. [[K3 s. 261]] En la cardiopatía isquémica y la insuficiencia cardíaca, el gasto aumenta. [[K3 s. 261]]</li>
+    <li><b>Circulación coronaria.</b> Mejora el flujo coronario normal y colateral, a lo que contribuye una vasodilatación coronaria que no produce fenómeno de robo. [[K3 s. 261]] En la cardiopatía isquémica y la insuficiencia cardiaca, el gasto aumenta. [[K3 s. 261]]</li>
     <li><b>Ritmo y conducción.</b> Suprime las torsades de pointes asociadas a QT prolongado. [[K3 s. 261]] In vitro, a concentraciones altas acelera la repolarización y acorta el potencial de acción. [[K3 s. 261]] La contractilidad y la conducción auriculoventricular no cambian. [[K3 s. 261]]</li>
     <li><b>Isquemia experimental.</b> Se reduce la extensión de la isquemia, pero el mecanismo es incierto y se ha propuesto otra vía cardioprotectora aún no definida. [[K3 s. 261]]</li>
     <li><b>Uso prolongado.</b> No se observa relación con la tolerancia y la cefalea suele remitir al continuar el tratamiento. [[K3 s. 261]] Se han descrito úlceras aftosas orales gigantes. [[K3 s. 261]]</li>
@@ -134,7 +134,7 @@ SAYFALAR['dersler/farmakoloji/16a'] = {
 </section>
 <section class="wrap blk ders-sec" id="a16a-ozet">
   <h2>Resumen</h2><ul class="ozet">
-    <li>Con el NPS en la insuficiencia cardíaca disminuyen la precarga y la poscarga, y el gasto aumenta sin taquicardia. [[K3 s. 257]]</li>
+    <li>Con el NPS en la insuficiencia cardiaca disminuyen la precarga y la poscarga, y el gasto aumenta sin taquicardia. [[K3 s. 257]]</li>
     <li>El cianuro altera el uso de oxígeno por el tejido; la semivida del SCN puede pasar de 2 a 7 días en la disfunción renal. [[K3 s. 258]]</li>
     <li>El efecto venoso de la NTG reduce la tensión de la pared y las necesidades de oxígeno. [[K3 s. 259–260]]</li>
     <li>En el primer paso del ISDN se forman mononitratos activos; la biodisponibilidad oral del ISMN es del 100%. [[K3 s. 260–261]]</li>

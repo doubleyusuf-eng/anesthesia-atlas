@@ -297,7 +297,7 @@
       const dar = darMi(el);
       el.innerHTML = `<div class="f32-aks-iz">
         <div class="f32-kart f32-aks-den">
-          ${segHtml('Troponina cardíaca sérica (T o I)', 'tr', [['alt', 'Por debajo del límite superior de referencia'], ['ust', 'Por encima del límite superior de referencia']], s.tr)}
+          ${segHtml('Troponina cardiaca sérica (T o I)', 'tr', [['alt', 'Por debajo del límite superior de referencia'], ['ust', 'Por encima del límite superior de referencia']], s.tr)}
           <fieldset class="f32-olc"><legend>Criterios acompañantes</legend>
             ${OL.map((o, i) => `<label class="f32-chk"><input type="checkbox" data-c="${i}"${s.c[i] ? ' checked' : ''}><span>${o}</span>${i === 2 ? mini('q') : ''}</label>`).join('')}
           </fieldset>
@@ -345,14 +345,14 @@
      ===================================================================== */
   VIZ.f32_yansiyan = (el) => {
     const capY = capYazici(el);
-    const ADIM = ['Isquemia', 'Plexo cardíaco', 'Asta posterior', 'Dolor referido'];
+    const ADIM = ['Isquemia', 'Plexo cardiaco', 'Asta posterior', 'Dolor referido'];
     const CAP = [null,
-      '<b>2 · Plexo cardíaco.</b> Los potenciales de acción pasan por el plexo cardíaco; además de estos aferentes, el corazón recibe fibras simpáticas y parasimpáticas eferentes (capítulo 59). [[K1 s. 142]]',
+      '<b>2 · Plexo cardiaco.</b> Los potenciales de acción pasan por el plexo cardiaco; además de estos aferentes, el corazón recibe fibras simpáticas y parasimpáticas eferentes (capítulo 59). [[K1 s. 142]]',
       '<b>3 · Asta posterior.</b> Las fibras aferentes hacen sinapsis en el asta posterior de la médula espinal; en el mismo segmento entran también aferentes cutáneos. [[K1 s. 142]]',
       '<b>4 · Dolor referido.</b> El estímulo intenso de una víscera se interpreta como si procediera del dermatoma del mismo segmento: opresión, presión o constricción en el centro del tórax; irradiación clásica al brazo izquierdo, al cuello y a la mandíbula inferior. [[K1 s. 141–142]]'];
     const GCAP = {
       diyabet: '<b>Diabetes.</b> La neuropatía autonómica puede alterar la conducción en las neuronas simpáticas aferentes; el IM puede pasar inadvertido. [[K1 s. 142]]',
-      nakil: '<b>Trasplante cardíaco.</b> Como el corazón del donante está totalmente denervado, no hay vía para la señal de dolor isquémico; esto es realmente importante porque la aterosclerosis de las coronarias del injerto se acelera. [[K1 s. 142]]',
+      nakil: '<b>Trasplante cardiaco.</b> Como el corazón del donante está totalmente denervado, no hay vía para la señal de dolor isquémico; esto es realmente importante porque la aterosclerosis de las coronarias del injerto se acelera. [[K1 s. 142]]',
       kadin: '<b>Mujeres.</b> El cuadro es más a menudo atípico; la consulta y el diagnóstico pueden retrasarse. [[K1 s. 141]]',
     };
     const s = { i: RM ? 3 : 0, g: 'tipik' };
@@ -398,7 +398,7 @@
         <circle cx="${cx - 34}" cy="${cy - 37}" r="7" class="f32-sinaps" data-r="sin"/>`;
       const srt = P(27, 338);
       h += T(srt[0] + (dar ? -14 : 0), srt[1] + (dar ? 12 : 4), 'f32-tk', 'espalda', 'middle');
-      h += T(L.plx[0], L.plx[1], 'f32-lb', 'plexo cardíaco', 'middle') + T(L.horn[0], L.horn[1], 'f32-lb', 'asta posterior', L.horn[2]) + T(L.seg[0], L.seg[1], 'f32-tk', 'mismo segmento medular', 'middle');
+      h += T(L.plx[0], L.plx[1], 'f32-lb', 'plexo cardiaco', 'middle') + T(L.horn[0], L.horn[1], 'f32-lb', 'asta posterior', L.horn[2]) + T(L.seg[0], L.seg[1], 'f32-tk', 'mismo segmento medular', 'middle');
       h += Ln(L.horn[2] === 'start' ? L.horn[0] - 3 : L.horn[0] - 72, L.horn[1] + 3, cx + 30, cy - 34, 'f32-kilavuz');
       h += `<text x="${L.beyne[0]}" y="${L.beyne[1]}" class="f32-lb" text-anchor="${L.beyne[2]}" data-r="bt">al cerebro</text>`;
       if (L.etk) h += `<text class="f32-lb f32-bsc" text-anchor="middle">${tsp(['neurona simpática', 'aferente amielínica'], 400, 106, 15)}</text>` + T(400, 290, 'f32-lb f32-acc', 'aferente cutáneo (dermatoma)', 'middle');
@@ -407,8 +407,8 @@
       const sz = P(150, 212);
       h += `<g data-r="sz" class="f32-sz"><rect x="${sz[0] - 46}" y="${sz[1] - 13}" width="92" height="22" rx="6"/><text x="${sz[0]}" y="${sz[1] + 2}" text-anchor="middle" data-r="szt">IM silente</text></g>`;
       el.innerHTML = `${adimHtml(ADIM)}
-        <div class="f32-ctl">${segHtml('Grupo de pacientes', 'g', [['tipik', 'Típico'], ['diyabet', 'Diabetes'], ['nakil', 'Trasplante cardíaco'], ['kadin', 'Mujer']], s.g)}</div>
-        <div class="f32-ya-sahne">${svgAc(L.W, L.H, 'f32-ya-svg', 'Vía desde el corazón isquémico, por la neurona simpática aferente y el plexo cardíaco, hasta el asta posterior de la médula, y áreas de dolor referido', h)}</div>
+        <div class="f32-ctl">${segHtml('Grupo de pacientes', 'g', [['tipik', 'Típico'], ['diyabet', 'Diabetes'], ['nakil', 'Trasplante cardiaco'], ['kadin', 'Mujer']], s.g)}</div>
+        <div class="f32-ya-sahne">${svgAc(L.W, L.H, 'f32-ya-svg', 'Vía desde el corazón isquémico, por la neurona simpática aferente y el plexo cardiaco, hasta el asta posterior de la médula, y áreas de dolor referido', h)}</div>
         <div class="f32-cipler" data-r="cip"><span class="f32-cip-bas">Síntomas acompañantes:</span>${['sudoración', 'náuseas / vómitos', 'disnea', 'síncope', 'fatiga'].map((c) => `<span class="tag">${c}</span>`).join('')}</div>
         <div class="f32-cipler" data-r="rzt"></div>
         <div class="legend"><span><i class="f32-li-a"></i>neurona simpática aferente amielínica</span><span><i class="f32-li-b"></i>aferente cutáneo (dermatoma)</span><span><i class="f32-li-zk"></i>continua: irradiación clásica</span><span><i class="f32-li-zo"></i>discontinua: irradiación posible</span></div>
@@ -617,7 +617,7 @@
     const capY = capYazici(el);
     const BOL = {
       inferior: { ad: 'Inferior', der: { II: 1, III: 1, aVF: 1 }, dt: 'II, III, aVF', st: 'elevación', ar: ['rca', 'piv'], art: 'coronaria derecha (ACD) + interventricular posterior', ya: ['inferior'],
-        not: 'La ACD suele irrigar los nodos SA y AV: la oclusión puede causar hipotensión y bradicardia; el bloqueo cardíaco completo es una forma de presentación frecuente del IAMCEST inferior. [[K1 s. 142]]' },
+        not: 'La ACD suele irrigar los nodos SA y AV: la oclusión puede causar hipotensión y bradicardia; el bloqueo cardiaco completo es una forma de presentación frecuente del IAMCEST inferior. [[K1 s. 142]]' },
       lateral: { ad: 'Lateral', der: { I: 1, aVL: 1, V5: 1, V6: 1 }, dt: 'I, aVL, V5, V6', st: 'elevación', ar: ['cx'], art: 'circunfleja', ya: ['lateral'], not: 'El infarto causa disfunción del ventrículo izquierdo. [[K1 s. 142]]' },
       septal: { ad: 'Septal', der: { V1: 1, V2: 1 }, dt: 'V1, V2', st: 'elevación', ar: ['lad'], art: 'rama septal de la DA', ya: ['septal'], not: 'El haz de His está en el tabique: el infarto puede causar BRI. [[K1 s. 142]]' },
       apikal: { ad: 'Apical', der: { V3: 1, V4: 1 }, dt: 'V3, V4', st: 'elevación', ar: ['lad', 'piv'], art: 'Porción distal de la DA o (en circulación dominante derecha) la interventricular posterior', ya: ['apikal'], not: 'La afectación del ápex se asocia con trombo mural. [[K1 s. 142–143]]' },
@@ -852,7 +852,7 @@
       '<b>5 · Complicaciones.</b> Arritmias, miocardio aturdido y no-reflow. Ninguno de los tratamientos propuestos (precondicionamiento, hipotermia, hiperoxemia, antiinflamatorios, eliminadores de radicales libres) tiene evidencia firme. [[K1 s. 144]]'];
     const KART = [
       ['Arritmias', ['auriculares y ventriculares; desequilibrio iónico y ERO', 'el ritmo idioventricular acelerado es frecuente en el laboratorio de hemodinámica y se tolera bien', 'ectopia ventricular, TV en las horas siguientes → vigilancia en cuidados intensivos cardiológicos', 'la mayoría se resuelve espontáneamente; la cicatriz puede predisponer a un trastorno del ritmo permanente']],
-      ['Disfunción contráctil (aturdimiento)', ['sobrecarga de Ca²⁺ citosólico', 'síntomas de insuficiencia cardíaca; pueden resolverse con una buena reperfusión y con el tiempo', 'la ecocardiografía precoz no muestra la función a largo plazo']],
+      ['Disfunción contráctil (aturdimiento)', ['sobrecarga de Ca²⁺ citosólico', 'síntomas de insuficiencia cardiaca; pueden resolverse con una buena reperfusión y con el tiempo', 'la ecocardiografía precoz no muestra la función a largo plazo']],
       ['Lesión microvascular (no-reflow)', ['inflamación, restos de leucocitos, trombosis, embolia, edema miocárdico', 'arteria abierta, pero el tejido no recibe riego', 'mal resultado a largo plazo']],
     ];
     const s = { i: RM ? 4 : 0, ac: -1 };

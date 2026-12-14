@@ -119,7 +119,7 @@
       defs += `<path id="${id}-d" d="${yol(ro + 6, 270, 495, false)}"/><path id="${id}-s" d="${yol(ro + 17, 135, 270, true)}"/>`;
       const kx = dar ? 24 : 352, ky = dar ? 356 : 64;
       const kapak = (y, cls) => `<g class="f28-kp ${cls}" transform="translate(${kx} ${y})"><circle class="f28-kp-p" cx="0" cy="0" r="3.5"/><circle class="f28-kp-p" cx="40" cy="0" r="3.5"/><line class="f28-kp-y" x1="0" y1="0" x2="19" y2="0"/><line class="f28-kp-y" x1="40" y1="0" x2="21" y2="0"/></g>`;
-      el.innerHTML = `<svg class="f28-svg f28-hk${dar ? ' dar' : ''}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Las seis etapas del ciclo cardíaco en un anillo de reloj; pulse una etapa">
+      el.innerHTML = `<svg class="f28-svg f28-hk${dar ? ' dar' : ''}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Las seis etapas del ciclo cardiaco en un anillo de reloj; pulse una etapa">
         <defs>${defs}</defs>
         ${arcs}
         <g aria-hidden="true">${lbl}
@@ -264,7 +264,7 @@
       let bas = sb(G.x0 + 5, G.P[0] + 14, dar ? 'Presión (mmHg)' : 'Presión (mmHg)')
         + sb(G.x0 + 5, G.Z[0] + 15, dar ? 'ampliación 0–12' : 'ampliación 0–12 mmHg')
                 + sb(G.x0 + 5, G.E[0] + 12, 'ECG')
-        + sb(G.x0 + 5, G.S[0] + 18, dar ? 'ses' : 'Ruidos cardíacos');
+        + sb(G.x0 + 5, G.S[0] + 18, dar ? 'ses' : 'Ruidos cardiacos');
       if (!dar) bas += `<text class="f28-tk" x="${G.x1}" y="${G.tk + 16}" text-anchor="end">Tiempo (s)</text>`;
       else bas += `<text class="f28-tk" x="${G.x1}" y="${G.tk + 17}" text-anchor="end">Tiempo (s)</text>`;
       // işaretler
@@ -290,7 +290,7 @@
       isr += `<line class="f28-w-kes" x1="${G.x0}" x2="${f1(X(0.35))}" y1="${f1(Vy(120))}" y2="${f1(Vy(120))}"/>` + lb(G.x0 + 5, Vy(120) - 5, dar ? 'VTDVI 120' : 'VTDVI 120 mL', 'start', 'v');
       isr += `<line class="f28-w-kes" x1="${G.x0}" x2="${f1(X(0.67))}" y1="${f1(Vy(50))}" y2="${f1(Vy(50))}"/>` + lb(G.x0 + 5, Vy(50) - 5, dar ? 'VTSVI 50' : 'VTSVI 50 mL', 'start', 'v');
       const bx = X(0.62);
-      isr += `<path class="f28-w-par" d="M${f1(bx - 5)} ${f1(Vy(120))} H${f1(bx)} V${f1(Vy(50))} H${f1(bx - 5)}"/>` + lb(bx - 7, (Vy(120) + Vy(50)) / 2 + 2, dar ? 'SV 70' : 'SV 70 mL', 'end', 'v');
+      isr += `<path class="f28-w-par" d="M${f1(bx - 5)} ${f1(Vy(120))} H${f1(bx)} V${f1(Vy(50))} H${f1(bx - 5)}"/>` + lb(bx - 7, (Vy(120) + Vy(50)) / 2 + 2, dar ? 'VS 70' : 'VS 70 mL', 'end', 'v');
       // EKG harfleri
       isr += lb(X(0.2), Ey(0.13) - 6, 'P', 'middle', 'e') + lb(X(0.305) + 6, G.E[0] + 10, 'QRS', 'start', 'e') + lb(X(0.53), Ey(0.26) - 6, 'T', 'middle', 'e');
       // sesler
@@ -321,7 +321,7 @@
            <text class="f28-w-okt lv" x="${sx}" y="458" data-o="lv"></text><text class="f28-w-okt ao" x="${sx}" y="478" data-o="ao"></text>
            <text class="f28-w-okt atr" x="${sx}" y="498" data-o="atr"></text><text class="f28-w-okt vol" x="${sx}" y="518" data-o="vol"></text>`;
       const anahtar = dar ? `<text class="f28-w-an" x="${G.x0 - 30}" y="${G.tk + 40}">1 llenado lento · 2 contr. auricular · 3 CIV</text><text class="f28-w-an" x="${G.x0 - 30}" y="${G.tk + 60}">4 eyección · 5 RIV · 6 llenado rápido</text>` : '';
-      el.innerHTML = `<svg class="f28-svg f28-w${dar ? ' dar' : ''}" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="Diagrama de Wiggers: presión aórtica, ventricular izquierda y auricular, volumen del ventrículo izquierdo, ECG y ruidos cardíacos en el mismo eje de tiempo; a la derecha, esquema del corazón izquierdo con las válvulas">
+      el.innerHTML = `<svg class="f28-svg f28-w${dar ? ' dar' : ''}" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="Diagrama de Wiggers: presión aórtica, ventricular izquierda y auricular, volumen del ventrículo izquierdo, ECG y ruidos cardiacos en el mismo eje de tiempo; a la derecha, esquema del corazón izquierdo con las válvulas">
         <defs><pattern id="${tid}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="f28-tr" x1="0" y1="0" x2="0" y2="7"/></pattern>
           <clipPath id="${cid}"><rect x="${G.x0}" y="${G.Z[0]}" width="${G.x1 - G.x0}" height="${G.Z[1] - G.Z[0]}"/></clipPath>
           <marker id="${oid}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path class="f28-okuc" d="M0 0L10 5L0 10z"/></marker></defs>
@@ -458,7 +458,7 @@
           <line class="f28-dl-ok" x1="60" y1="40" x2="60" y2="10" marker-end="url(#${oid})"/></svg>`;
       el.innerHTML = `<div class="f28-anah" role="group" aria-label="Interruptores"><button type="button" class="f28-tg" data-a="ins" aria-pressed="${st.ins}">Inspiración</button><button type="button" class="f28-tg" data-a="s3" aria-pressed="${st.s3}">Condiciones para que aparezca S3 (mayor volumen auricular + VI de baja distensibilidad)</button></div>
         <div class="f28-dl ${m}">
-          <svg class="f28-svg f28-d${dar ? ' dar' : ''}" viewBox="0 0 ${G.W} ${G.H}" role="group" aria-label="Curva de presión auricular, curva aórtica, ECG y ruidos cardíacos; pulse las ondas y los ruidos">
+          <svg class="f28-svg f28-d${dar ? ' dar' : ''}" viewBox="0 0 ${G.W} ${G.H}" role="group" aria-label="Curva de presión auricular, curva aórtica, ECG y ruidos cardiacos; pulse las ondas y los ruidos">
             ${bant}
             <text class="f28-d-sb" x="${G.x0 + 2}" y="${dar ? 20 : 16}">presión auricular (relativa)</text>
             <text class="f28-d-sb" x="${G.x0 + 2}" y="${G.Ao[0] + 4}">aorta</text>
@@ -613,7 +613,7 @@
     const hrmax = (yas) => Math.round(208 - 0.7 * yas);
     const kapCap = () => {
       const { hr, yas, af } = st, m = model(hr, yas, af), mx = hrmax(yas);
-      if (af) return setCap(cap, '<b>FA: sin contracción auricular.</b> Desaparece la aportación auricular; como en edades avanzadas esta aportación llega hasta el 40% del VTDVI, el GC puede caer de forma notable y una insuficiencia cardíaca previamente bien tolerada puede descompensarse. [[K1 s. 120]]');
+      if (af) return setCap(cap, '<b>FA: sin contracción auricular.</b> Desaparece la aportación auricular; como en edades avanzadas esta aportación llega hasta el 40% del VTDVI, el GC puede caer de forma notable y una insuficiencia cardiaca previamente bien tolerada puede descompensarse. [[K1 s. 120]]');
       const T = vir(m.T, 2), s = vir(m.s, 2), d = vir(m.d, 2);
       let c;
       if (hr === 75) c = null;
@@ -621,7 +621,7 @@
       else if (hr > 150) c = `<b>FC ${hr} lpm.</b> La diástole se acorta a ${d} s (0,5 s en reposo); la sístole se acorta menos. Al disminuir el tiempo de llenado, caen el VS y el GC. [[K1 s. 119]]`;
       else if (hr < 40) c = `<b>FC ${hr} lpm.</b> Diástole ${d} s: un llenado prolongado aumenta moderadamente el VS (hasta 80–90 mL), pero, aun así, el GC disminuye. [[K1 s. 119]]`;
       else if (hr < 50) c = `<b>FC ${hr} lpm.</b> Ciclo de ${T} s: diástole ${d} s. Justo por debajo del intervalo óptimo (50–150 lpm). [[K1 s. 119]]`;
-      else c = `<b>FC ${hr} lpm.</b> Ciclo de ${T} s: sístole ${s} s, diástole ${d} s. En la mayoría de las personas el intervalo óptimo de frecuencia cardíaca en ritmo sinusal es de 50–150 lpm. [[K1 s. 119]]`;
+      else c = `<b>FC ${hr} lpm.</b> Ciclo de ${T} s: sístole ${s} s, diástole ${d} s. En la mayoría de las personas el intervalo óptimo de frecuencia cardiaca en ritmo sinusal es de 50–150 lpm. [[K1 s. 119]]`;
       if (c && hr > mx) c += ` <b>Esta frecuencia supera la FCmáx (${mx} lpm) de una persona de ${yas} años.</b> [[K1 s. 120]]`;
       const yasS = st.son === 'yas' ? `<b>${yas} años: FCmáx = 208 − (0,7 × ${yas}) = ${mx} lpm.</b> Al disminuir la distensibilidad del VI, se enlentece el llenado rápido. La FCmáx es de 194 lpm a los 20 años y de 152 lpm a los 80. [[K1 s. 120]] ` : '';
       if (!c && !yasS) { if (cap) cap.innerHTML = ilkCap; return; }
@@ -646,7 +646,7 @@
       const anah = dar
         ? `<text class="f28-hz-an" x="${G.x0}" y="${G.k[0]}"><tspan class="w">&lt; 40</tspan> el GC cae (aunque el VS suba a 80–90 mL)</text><text class="f28-hz-an" x="${G.x0}" y="${G.k[1]}"><tspan class="o">50–150</tspan> óptimo (sinusal)</text><text class="f28-hz-an" x="${G.x0}" y="${G.k[2]}"><tspan class="w">&gt; 150</tspan> la diástole se acorta → caen el VS y el GC</text>`
         : `<text class="f28-hz-an" x="${G.x0}" y="${G.k[0]}"><tspan class="w">&lt; 40 lpm</tspan> el GC cae (aunque el VS suba a 80–90 mL) · <tspan class="o">50–150</tspan> óptimo (sinusal) · <tspan class="w">&gt; 150</tspan> la diástole se acorta → caen el VS y el GC</text>`;
-      el.innerHTML = `<svg class="f28-svg f28-hz${dar ? ' dar' : ''}" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="Fases de sístole y diástole de un ciclo cardíaco y escala de frecuencia cardíaca">
+      el.innerHTML = `<svg class="f28-svg f28-hz${dar ? ' dar' : ''}" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="Fases de sístole y diástole de un ciclo cardiaco y escala de frecuencia cardiaca">
           <defs><linearGradient id="${gid}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--warn);stop-opacity:.14"/><stop offset="1" style="stop-color:var(--warn);stop-opacity:.6"/></linearGradient></defs>
           <text class="f28-hz-bas" x="${G.x0}" y="${G.bar[0] - 8}">Un ciclo</text>
           <rect class="f28-hz-sis" x="${G.x0}" y="${G.bar[0]}" height="${G.bar[1] - G.bar[0]}" rx="4"/>
@@ -656,14 +656,14 @@
           <text class="f28-hz-sk" y="${(G.bar[0] + G.bar[1]) / 2 + 5}"></text>
           <text class="f28-hz-l" x="${G.x0}" y="${G.l1}" data-o="l1"></text>${G.l2 ? `<text class="f28-hz-l" x="${G.x0}" y="${G.l2}" data-o="l2"></text>` : ''}
           ${eks}
-          <text class="f28-hz-bas" x="${G.x0}" y="${G.hrl - (dar ? 0 : 0)}" data-o="hrb">Frecuencia cardíaca (lpm)</text>
+          <text class="f28-hz-bas" x="${G.x0}" y="${G.hrl - (dar ? 0 : 0)}" data-o="hrb">Frecuencia cardiaca (lpm)</text>
           ${hs}
           <line class="f28-hz-mx" y1="${G.sc[0] - 6}" y2="${G.sc[1] + 6}"/><text class="f28-hz-mxt" y="${G.mx}" text-anchor="middle"></text>
           <path class="f28-hz-isr" d=""/><text class="f28-hz-hrt" y="${G.hrl}" text-anchor="middle"></text>
           ${anah}
         </svg>
         <div class="f28-hz-ctl">
-          <label class="f28-rng"><span>Frecuencia cardíaca <b data-o="hr"></b></span><input type="range" min="30" max="220" step="5" value="${st.hr}" data-r="hr" aria-label="Frecuencia cardíaca, lpm"></label>
+          <label class="f28-rng"><span>Frecuencia cardiaca <b data-o="hr"></b></span><input type="range" min="30" max="220" step="5" value="${st.hr}" data-r="hr" aria-label="Frecuencia cardiaca, lpm"></label>
           <label class="f28-rng"><span>Edad <b data-o="yas"></b></span><input type="range" min="20" max="80" step="1" value="${st.yas}" data-r="yas" aria-label="Edad, años"></label>
           <div class="btn-row"><button type="button" class="f28-tg" data-a="af" aria-pressed="${st.af}">FA</button><button type="button" class="btn ghost" data-p="75">Reposo 75</button><button type="button" class="btn ghost" data-p="200">Deportista, ejercicio máximo 200</button><button type="button" class="btn ghost" data-p="35">Bradicardia 35</button></div>
         </div>
@@ -791,7 +791,7 @@
             <rect class="f28-kz-fr d" x="70" y="4" width="76" height="22" rx="6"/><text class="f28-kz-ft d" x="108" y="19" text-anchor="middle">DIÁSTOLE</text></g>
         </svg>
         <div class="f28-hd">
-          <div class="f28-hd-s"><h4>Frecuencia cardíaca</h4><div class="f28-hd-olc"><i class="bnd"></i></div><div class="f28-hd-tk">${[30, 60, 90, 120, 150].map((h) => `<em style="left:${hrX(h)}%">${h}</em>`).join('')}</div><p data-o="hr"></p></div>
+          <div class="f28-hd-s"><h4>Frecuencia cardiaca</h4><div class="f28-hd-olc"><i class="bnd"></i></div><div class="f28-hd-tk">${[30, 60, 90, 120, 150].map((h) => `<em style="left:${hrX(h)}%">${h}</em>`).join('')}</div><p data-o="hr"></p></div>
           <div class="f28-hd-s"><h4>Ritmo</h4><p data-o="ritim"></p></div>
           <div class="f28-hd-s"><h4>RVS</h4><div class="f28-hd-svr"><span data-v="dusuk">baja</span><span data-v="koru">mantener</span></div><p data-o="svr"></p></div>
           <div class="f28-hd-s"><h4>Además</h4><p data-o="ek"></p></div>

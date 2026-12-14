@@ -13,10 +13,10 @@ VERI.sorular['fiz57-1'] = {
   ],
 };
 VERI.sorular['fiz57-2'] = {
-  no: 2, kok: 'Sobre los períodos refractarios, las células marcapasos y el sistema de conducción:', kagit: 'Paper A · fisiología, Capítulo 57', kaynak: '[[K1 s. 255–257]]',
+  no: 2, kok: 'Sobre los periodos refractarios, las células marcapasos y el sistema de conducción:', kagit: 'Paper A · fisiología, Capítulo 57', kaynak: '[[K1 s. 255–257]]',
   onermeler: [
-    { t: 'El período refractario absoluto del potencial de acción cardíaco dura unos 200 ms.', d: true, n: 'Verdadero. Por la prolongada meseta, el PRA es mucho más largo que en el nervio; un nuevo estímulo solo puede producir respuesta cuando la contracción casi ha terminado. [[K1 s. 255]]' },
-    { t: 'En el período refractario relativo no se puede iniciar un nuevo potencial de acción, por fuerte que sea el estímulo.', d: false, n: 'Falso. Esta es la definición del período refractario absoluto; en el período refractario relativo un estímulo más fuerte de lo normal sí puede iniciar un potencial de acción. [[K1 s. 255]]' },
+    { t: 'El periodo refractario absoluto del potencial de acción cardiaco dura unos 200 ms.', d: true, n: 'Verdadero. Por la prolongada meseta, el PRA es mucho más largo que en el nervio; un nuevo estímulo solo puede producir respuesta cuando la contracción casi ha terminado. [[K1 s. 255]]' },
+    { t: 'En el periodo refractario relativo no se puede iniciar un nuevo potencial de acción, por fuerte que sea el estímulo.', d: false, n: 'Falso. Esta es la definición del periodo refractario absoluto; en el periodo refractario relativo un estímulo más fuerte de lo normal sí puede iniciar un potencial de acción. [[K1 s. 255]]' },
     { t: 'El potencial umbral de la célula del nodo sinoauricular es de unos −65 mV.', d: false, n: 'Falso. En el nodo sinoauricular el umbral es de unos −40 mV; −65 mV es el umbral del miocito de trabajo. [[K1 s. 253, 256]]' },
     { t: 'La vía internodal anterior (vía de Bachmann) lleva el impulso también a la aurícula izquierda por el haz de Bachmann.', d: true, n: 'Verdadero. La vía media es la de Wenckebach y la posterior la de Thorel. [[K1 s. 257]]' },
     { t: 'Las fibras de Purkinje atraviesan toda la pared ventricular y terminan bajo el epicardio.', d: false, n: 'Falso. Las fibras de Purkinje terminan justo bajo el endocardio; desde allí la conducción la continúan los propios miocitos. [[K1 s. 257]]' },
@@ -25,7 +25,7 @@ VERI.sorular['fiz57-2'] = {
 VERI.sorular['fiz57-3'] = {
   no: 3, kok: 'Sobre el acoplamiento excitación–contracción, los efectos del SNA y los aspectos clínicos:', kagit: 'Paper A · fisiología, Capítulo 57', kaynak: '[[K1 s. 258–261]]',
   onermeler: [
-    { t: 'En el músculo cardíaco, la liberación de Ca²⁺ desde el RS la inicia el acoplamiento físico entre el DHPR y el RyR.', d: false, n: 'Falso. Existen ambos receptores, pero no hay unión física entre ellos; el Ca²⁺ que entra por el canal de tipo L abre el RyR (liberación de Ca²⁺ inducida por Ca²⁺). [[K1 s. 258]]' },
+    { t: 'En el músculo cardiaco, la liberación de Ca²⁺ desde el RS la inicia el acoplamiento físico entre el DHPR y el RyR.', d: false, n: 'Falso. Existen ambos receptores, pero no hay unión física entre ellos; el Ca²⁺ que entra por el canal de tipo L abre el RyR (liberación de Ca²⁺ inducida por Ca²⁺). [[K1 s. 258]]' },
     { t: 'El intercambiador Na⁺/Ca²⁺ expulsa un ion de Ca²⁺ a cambio de tres iones de Na⁺, y esto es un transporte activo secundario.', d: true, n: 'Verdadero. Obtiene su energía de la baja concentración intracelular de Na⁺ que mantiene la Na⁺/K⁺-ATPasa. [[K1 s. 258]]' },
     { t: 'Con la estimulación vagal la subunidad Gαi inhibe la adenilato ciclasa; el AMPc desciende y la pendiente del potencial marcapasos disminuye.', d: true, n: 'Verdadero. La subunidad Gβγ, por su parte, abre los canales de K⁺ rectificadores de entrada acoplados a proteína G e hiperpolariza la membrana. [[K1 s. 259]]' },
     { t: 'Con la bupivacaína, los signos de cardiotoxicidad pueden aparecer antes que los de toxicidad en el SNC.', d: true, n: 'Verdadero. Por eso puede no haber una «advertencia» antes del colapso circulatorio. [[K1 s. 261]]' },
@@ -34,15 +34,15 @@ VERI.sorular['fiz57-3'] = {
 };
 
 const D57_NAV = [
-  ['d57-yapi', 'Estructura'], ['d57-dmp', 'PMR y diferencia con el nervio'], ['d57-faz', 'Cinco fases'], ['d57-refrakter', 'Períodos refractarios'],
+  ['d57-yapi', 'Estructura'], ['d57-dmp', 'PMR y diferencia con el nervio'], ['d57-faz', 'Cinco fases'], ['d57-refrakter', 'Periodos refractarios'],
   ['d57-aritmi', 'Antiarrítmicos'], ['d57-pace', 'Potencial marcapasos'], ['d57-iletim', 'Sistema de conducción'], ['d57-euk', 'Excitación–contracción'],
-  ['d57-ots', 'Efectos del SNA'], ['d57-lat', 'Toxicidad de los AL'], ['d57-nakil', 'Trasplante cardíaco'],
+  ['d57-ots', 'Efectos del SNA'], ['d57-lat', 'Toxicidad de los AL'], ['d57-nakil', 'Trasplante cardiaco'],
   ['d57-p1', 'Part I'], ['d57-p2', 'Part II'], ['d57-ozet', 'Resumen'],
 ];
 
 SAYFALAR['dersler/fizyoloji/57'] = {
-  grup: 'dersler', eyebrow: 'Fisiología · Parte 4 · Capítulo 57', baslik: 'Músculo cardíaco',
-  lede: 'El músculo cardíaco es estriado como el esquelético, involuntario como el liso y funciona como una sola unidad gracias a las uniones comunicantes. Tres rasgos lo distinguen: un potencial de acción con meseta larga, células marcapasos que se activan espontáneamente y la liberación de Ca²⁺ inducida por Ca²⁺. [[K1 s. 252–258]]',
+  grup: 'dersler', eyebrow: 'Fisiología · Parte 4 · Capítulo 57', baslik: 'Músculo cardiaco',
+  lede: 'El músculo cardiaco es estriado como el esquelético, involuntario como el liso y funciona como una sola unidad gracias a las uniones comunicantes. Tres rasgos lo distinguen: un potencial de acción con meseta larga, células marcapasos que se activan espontáneamente y la liberación de Ca²⁺ inducida por Ca²⁺. [[K1 s. 252–258]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D57_NAV.map(([id, ad], i) => `<button type="button" data-scroll="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
@@ -50,7 +50,7 @@ SAYFALAR['dersler/fizyoloji/57'] = {
   <h2>Estructura: tres tipos celulares, dos músculos emparentados</h2>
   <p class="intro">La función del corazón es bombear la sangre al sistema vascular; los cardiomiocitos se han especializado para ello en generar actividad espontánea (automatismo), conducir ese impulso y responder a él contrayéndose. [[K1 s. 252]]</p>
   <div class="viz" style="margin-top:14px">
-    <div class="viz-head"><h3>Células cardíacas y músculos emparentados</h3></div>
+    <div class="viz-head"><h3>Células cardiacas y músculos emparentados</h3></div>
     <div data-viz="f57_yapi"></div>
     <p class="viz-cap" aria-live="polite"><b>Miocito auricular y ventricular.</b> Se contrae y además conduce el potencial de acción. Toque una célula o una propiedad. [[K1 s. 252]]</p>
     <p class="viz-foot">Dibujo esquemático; los tamaños celulares y el número de filamentos son representativos.</p>
@@ -96,21 +96,21 @@ SAYFALAR['dersler/fizyoloji/57'] = {
     </tbody>
   </table></div>
   <div class="blk-body" style="margin-top:16px">
-    <p>Con una frecuencia cardíaca (FC) de 75 lpm el potencial de acción ventricular dura ≈ 250 ms. La duración se acorta al aumentar la FC: a 200 lpm es de solo ≈ 150 ms. Por eso el intervalo QT se corrige (QTc) para poder compararlo a distintas frecuencias. [[K1 s. 254–255]]</p>
+    <p>Con una frecuencia cardiaca (FC) de 75 lpm el potencial de acción ventricular dura ≈ 250 ms. La duración se acorta al aumentar la FC: a 200 lpm es de solo ≈ 150 ms. Por eso el intervalo QT se corrige (QTc) para poder compararlo a distintas frecuencias. [[K1 s. 254–255]]</p>
   </div>
 </section>
 
 <section class="wrap blk ders-sec" id="d57-refrakter">
-  <h2>Períodos refractarios y su relación con la contracción</h2>
-  <p class="intro">La meseta larga da al corazón un período refractario absoluto largo; como un nuevo potencial de acción solo puede surgir cuando la contracción casi ha terminado, el músculo cardíaco no se tetaniza. [[K1 s. 255]]</p>
+  <h2>Periodos refractarios y su relación con la contracción</h2>
+  <p class="intro">La meseta larga da al corazón un periodo refractario absoluto largo; como un nuevo potencial de acción solo puede surgir cuando la contracción casi ha terminado, el músculo cardiaco no se tetaniza. [[K1 s. 255]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>¿Cuándo se aplica el segundo estímulo?</h3></div>
     <div data-viz="f57_refrakter"></div>
-    <p class="viz-cap" aria-live="polite"><b>Estímulo a los 100 ms: período refractario absoluto.</b> Por fuerte que sea el estímulo, no surge un nuevo potencial de acción. Arrastre el estímulo. [[K1 s. 255]]</p>
-    <p class="viz-foot">Esquemático; los límites de los períodos y la curva de tensión se han dibujado según las duraciones aproximadas del libro.</p>
+    <p class="viz-cap" aria-live="polite"><b>Estímulo a los 100 ms: periodo refractario absoluto.</b> Por fuerte que sea el estímulo, no surge un nuevo potencial de acción. Arrastre el estímulo. [[K1 s. 255]]</p>
+    <p class="viz-foot">Esquemático; los límites de los periodos y la curva de tensión se han dibujado según las duraciones aproximadas del libro.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p><b>Período refractario absoluto (PRA):</b> tras la despolarización los canales de Na⁺ rápidos se inactivan y no pueden volver al estado de reposo hasta que la membrana se repolarice. Como la meseta es larga, el PRA es de ≈ 200 ms, mucho más largo que en el nervio. Un PRA corto podría provocar tetania en el músculo cardíaco, algo incompatible con el llenado diastólico. <b>Período refractario relativo (PRR):</b> se puede iniciar un nuevo potencial de acción, pero hace falta un estímulo más fuerte de lo normal. [[K1 s. 255]]</p>
+    <p><b>Periodo refractario absoluto (PRA):</b> tras la despolarización los canales de Na⁺ rápidos se inactivan y no pueden volver al estado de reposo hasta que la membrana se repolarice. Como la meseta es larga, el PRA es de ≈ 200 ms, mucho más largo que en el nervio. Un PRA corto podría provocar tetania en el músculo cardiaco, algo incompatible con el llenado diastólico. <b>Periodo refractario relativo (PRR):</b> se puede iniciar un nuevo potencial de acción, pero hace falta un estímulo más fuerte de lo normal. [[K1 s. 255]]</p>
     <p>La contracción empieza poco después de la despolarización y dura hasta ≈ 50 ms tras el final de la repolarización; en total ≈ 300 ms. [[K1 s. 258]]</p>
   </div>
 </section>
@@ -139,7 +139,7 @@ SAYFALAR['dersler/fizyoloji/57'] = {
       <tr><td>MgSO₄</td><td>TdP</td><td>↓ entrada de Ca²⁺ y PDP</td></tr>
     </tbody>
   </table></div>
-  <p class="small muted" style="margin-top:8px">DPA: duración del potencial de acción; PRE: período refractario efectivo; PDP: posdespolarización precoz; TdP: torsades de pointes (TV polimorfa); FV: fibrilación ventricular. [[K1 s. 256]]</p>
+  <p class="small muted" style="margin-top:8px">DPA: duración del potencial de acción; PRE: periodo refractario efectivo; PDP: posdespolarización precoz; TdP: torsades de pointes (TV polimorfa); FV: fibrilación ventricular. [[K1 s. 256]]</p>
   <div class="blk-body" style="margin-top:12px">
     <p>Pocos fármacos encajan en una sola clase: la flecainida (IC) bloquea también los canales de K⁺, la amiodarona (III) bloquea también los de Na⁺ y Ca²⁺, y el sotalol (III) es además β-bloqueante. En la fibrilación ventricular hay pocos fármacos eficaces; por eso se necesita la cardioversión. [[K1 s. 255]]</p>
   </div>
@@ -182,7 +182,7 @@ SAYFALAR['dersler/fizyoloji/57'] = {
 
 <section class="wrap blk ders-sec" id="d57-euk">
   <h2>Acoplamiento excitación–contracción, contracción y relajación</h2>
-  <p class="intro">En el músculo cardíaco, el aumento del Ca²⁺ intracelular no se debe a la unión física entre el túbulo T, el DHPR y el RyR que se observa en el músculo esquelético, sino a la <b>liberación de Ca²⁺ inducida por Ca²⁺</b>. [[K1 s. 258]]</p>
+  <p class="intro">En el músculo cardiaco, el aumento del Ca²⁺ intracelular no se debe a la unión física entre el túbulo T, el DHPR y el RyR que se observa en el músculo esquelético, sino a la <b>liberación de Ca²⁺ inducida por Ca²⁺</b>. [[K1 s. 258]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>El recorrido del Ca²⁺: de la entrada a la recaptación</h3></div>
     <div data-viz="f57_euk"></div>
@@ -224,7 +224,7 @@ SAYFALAR['dersler/fizyoloji/57'] = {
 
 <section class="wrap blk ders-sec" id="d57-lat">
   <h2>Importancia clínica: toxicidad de los anestésicos locales</h2>
-  <p class="intro">Los anestésicos locales bloquean con gran eficacia los canales de Na⁺ rápidos dependientes del voltaje de los nervios periféricos; como existen canales similares en las neuronas del SNC y en los miocitos cardíacos, la toxicidad se conoce desde hace más de 100 años. [[K1 s. 259]]</p>
+  <p class="intro">Los anestésicos locales bloquean con gran eficacia los canales de Na⁺ rápidos dependientes del voltaje de los nervios periféricos; como existen canales similares en las neuronas del SNC y en los miocitos cardiacos, la toxicidad se conoce desde hace más de 100 años. [[K1 s. 259]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Al subir la concentración plasmática: ¿primero el SNC o primero el corazón?</h3></div>
     <div data-viz="f57_lat"></div>
@@ -232,14 +232,14 @@ SAYFALAR['dersler/fizyoloji/57'] = {
     <p class="viz-foot">Esquemático; el eje de concentración es relativo y el libro no da un valor umbral. El orden y las diferencias entre fármacos proceden del libro.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>La toxicidad se agrupa en tres apartados. <b>Inmunológica:</b> alergia, sobre todo a los anestésicos locales de tipo éster; su metabolito, el ácido para-aminobenzoico, es muy alergénico. La alergia puede ser local (urticaria) o sistémica (anafilaxia). <b>Toxicidad en el SNC:</b> primero una fase excitatoria (bloqueo de las interneuronas inhibidoras) y después, al bloquearse también las interneuronas excitadoras, una fase depresiva: coma, depresión respiratoria. <b>Toxicidad cardíaca:</b> se bloquean los canales de Na⁺ y también los de K⁺ y Ca²⁺; los primeros signos son depresión miocárdica directa y bradicardia, y con concentraciones mayores, fibrilación ventricular refractaria. [[K1 s. 260]]</p>
-    <p>Los canales iónicos son <b>estereoespecíficos</b>: un enantiómero es mucho más tóxico que el otro. La levobupivacaína, el enantiómero S puro de la bupivacaína, es menos tóxica para el corazón y el SNC que la bupivacaína racémica. La <b>bupivacaína</b> es claramente más cardiotóxica que los demás anestésicos locales y los signos cardíacos pueden preceder a los del SNC, es decir, puede no haber una «advertencia» antes del colapso circulatorio. La causa es su alta afinidad por los canales de Na⁺ del corazón y que también se une a los canales de Ca²⁺ e impide la liberación de Ca²⁺ desde el RS. [[K1 s. 261]]</p>
+    <p>La toxicidad se agrupa en tres apartados. <b>Inmunológica:</b> alergia, sobre todo a los anestésicos locales de tipo éster; su metabolito, el ácido para-aminobenzoico, es muy alergénico. La alergia puede ser local (urticaria) o sistémica (anafilaxia). <b>Toxicidad en el SNC:</b> primero una fase excitatoria (bloqueo de las interneuronas inhibidoras) y después, al bloquearse también las interneuronas excitadoras, una fase depresiva: coma, depresión respiratoria. <b>Toxicidad cardiaca:</b> se bloquean los canales de Na⁺ y también los de K⁺ y Ca²⁺; los primeros signos son depresión miocárdica directa y bradicardia, y con concentraciones mayores, fibrilación ventricular refractaria. [[K1 s. 260]]</p>
+    <p>Los canales iónicos son <b>estereoespecíficos</b>: un enantiómero es mucho más tóxico que el otro. La levobupivacaína, el enantiómero S puro de la bupivacaína, es menos tóxica para el corazón y el SNC que la bupivacaína racémica. La <b>bupivacaína</b> es claramente más cardiotóxica que los demás anestésicos locales y los signos cardiacos pueden preceder a los del SNC, es decir, puede no haber una «advertencia» antes del colapso circulatorio. La causa es su alta afinidad por los canales de Na⁺ del corazón y que también se une a los canales de Ca²⁺ e impide la liberación de Ca²⁺ desde el RS. [[K1 s. 261]]</p>
     <p>Además del tratamiento de soporte, el tratamiento específico es <b>Intralipid®</b>. Se piensa que actúa como un «sumidero lipídico» que atrae la bupivacaína liposoluble desde el plasma y desde los canales iónicos del corazón; este mecanismo se ha puesto en duda recientemente. [[K1 s. 261]]</p>
   </div>
 </section>
 
 <section class="wrap blk ders-sec" id="d57-nakil">
-  <h2>Importancia clínica: trasplante cardíaco</h2>
+  <h2>Importancia clínica: trasplante cardiaco</h2>
   <p class="intro">El corazón trasplantado queda denervado: carece de inervación tanto simpática como parasimpática. En reposo esto se tolera bien; el automatismo, la autorregulación intrínseca según la ley de Starling y la adrenalina circulante mantienen la función. [[K1 s. 261]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Corazón normal y corazón trasplantado: dos respuestas al mismo estímulo</h3></div>
@@ -276,14 +276,14 @@ SAYFALAR['dersler/fizyoloji/57'] = {
   </ol>
   <div class="cols" style="margin-top:16px">
     <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. En un mismo eje de voltaje (de −90 a +20 mV) dibuje el potencial de acción ventricular, numere las fases 0–4, marque el umbral (−65 mV) y escriba el nombre del canal en cada fase. A su lado añada el potencial del nodo SA (fase 4 con pendiente de −60 → −40 mV); muestre el efecto vagal con una pendiente menor y el simpático con una mayor. [[K1 s. 253–260]]</div>
-    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué el músculo cardíaco no se tetaniza? ¿En qué se diferencia del potencial de acción nervioso? ¿Cómo empieza y cómo termina la contracción? ¿Cuál es la función del nodo AV? ¿Por qué la bupivacaína es más cardiotóxica? ¿Cómo trataría la bradicardia en un corazón trasplantado? Todas las respuestas están en las secciones anteriores. [[K1 s. 255–261]]</div>
+    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué el músculo cardiaco no se tetaniza? ¿En qué se diferencia del potencial de acción nervioso? ¿Cómo empieza y cómo termina la contracción? ¿Cuál es la función del nodo AV? ¿Por qué la bupivacaína es más cardiotóxica? ¿Cómo trataría la bradicardia en un corazón trasplantado? Todas las respuestas están en las secciones anteriores. [[K1 s. 255–261]]</div>
   </div>
 </section>
 
 <section class="wrap blk ders-sec" id="d57-ozet">
   <h2>Resumen</h2>
   <ul class="ozet">
-    <li>El músculo cardíaco es estriado y tiene sistema sarcotubular (como el esquelético), es involuntario y forma un sincitio funcional con las uniones comunicantes (como el liso). [[K1 s. 252]]</li>
+    <li>El músculo cardiaco es estriado y tiene sistema sarcotubular (como el esquelético), es involuntario y forma un sincitio funcional con las uniones comunicantes (como el liso). [[K1 s. 252]]</li>
     <li>Los canales Kir establecen el PMR: ventrículo y Purkinje −90, aurícula −70, nodo SA ≈ −50 mV. [[K1 s. 252]]</li>
     <li>Potencial de acción ventricular: fase 0 por Na⁺, fase 1 por I<sub>to</sub>, meseta de ≈ 200 ms por la entrada de Ca²⁺ a través de canales de tipo L, fase 3 por la salida de K⁺ a través de canales rectificadores tardíos; se acorta al aumentar la FC. [[K1 s. 253–255]]</li>
     <li>El PRA dura ≈ 200 ms y la contracción ≈ 300 ms; el segundo estímulo solo puede producir respuesta cuando la contracción casi ha terminado y el corazón no se tetaniza. [[K1 s. 255, 258]]</li>

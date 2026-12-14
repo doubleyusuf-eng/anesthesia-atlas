@@ -41,7 +41,7 @@
     return svg;
   }
   const dokular = {
-    L: 'En el tejido cardiovascular, la entrada lenta de Ca²⁺ por el canal de tipo L contribuye a la meseta cardíaca y desencadena la liberación de Ca²⁺ desde el interior de la célula. El antagonista bloquea esta entrada. [[K3 s. 262]]',
+    L: 'En el tejido cardiovascular, la entrada lenta de Ca²⁺ por el canal de tipo L contribuye a la meseta cardiaca y desencadena la liberación de Ca²⁺ desde el interior de la célula. El antagonista bloquea esta entrada. [[K3 s. 262]]',
     T: 'En el nódulo SA y en algunos músculos lisos vasculares la entrada continúa por el canal de tipo T. Este canal no se encuentra en el miocardio ventricular. [[K3 s. 262]]',
     N: 'La entrada de Ca²⁺ por el canal de tipo N, propio de las células nerviosas, continúa incluso en presencia del antagonista. [[K3 s. 262]]'
   };
@@ -81,8 +81,8 @@
       S.daire(...nokta, 4, { dolgu: 'accent', renk: 'paper' }), 'scale(' + (1 - atim * kasilma) + ' 1)');
   }
   const yanit = {
-    Verapamil: { r: 22, hiz: .73, kas: .045, av: '↑', genis: '↑', metin: 'El verapamilo reduce la frecuencia cardíaca, alarga el tiempo de conducción AV y reduce la contractilidad. La dilatación arterial es leve. [[K3 s. 262–263]]' },
-    'Nifedipino': { r: 35, hiz: 1.18, kas: .13, av: '→ / ↑', genis: '↑↑↑', metin: 'La dilatación arterial es la más marcada. La animación muestra la posibilidad de que la frecuencia cardíaca y la contracción aumenten de forma refleja y de que el tiempo de conducción AV se mantenga igual. [[K3 s. 263]]' },
+    Verapamil: { r: 22, hiz: .73, kas: .045, av: '↑', genis: '↑', metin: 'El verapamilo reduce la frecuencia cardiaca, alarga el tiempo de conducción AV y reduce la contractilidad. La dilatación arterial es leve. [[K3 s. 262–263]]' },
+    'Nifedipino': { r: 35, hiz: 1.18, kas: .13, av: '→ / ↑', genis: '↑↑↑', metin: 'La dilatación arterial es la más marcada. La animación muestra la posibilidad de que la frecuencia cardiaca y la contracción aumenten de forma refleja y de que el tiempo de conducción AV se mantenga igual. [[K3 s. 263]]' },
     Diltiazem: { r: 28, hiz: .73, kas: .075, av: '↑', genis: '↑↑', metin: 'La conducción AV se enlentece. La reducción de la contractilidad es más leve que con el verapamilo, mientras que la dilatación arterial es más marcada. [[K3 s. 263–264]]' }
   };
   VIZ.a16b_yanit = el => model(el, 'Conducción nodal y luz arterial', 'Fármaco', Object.keys(yanit), (S, t, ad) => {
@@ -107,13 +107,13 @@
     return svg;
   }
   const refleks = {
-    'Basal': 'Compare la luz de la arteriola y el ritmo cardíaco antes y después de administrar hidralazina. [[K3 s. 265]]',
-    'Hidralazina': 'En el mecanismo propuesto, el GMPc aumenta y el Ca²⁺ disponible disminuye. Cuando la arteriola se dilata y la resistencia sistémica baja, aparecen taquicardia refleja y aumento del gasto cardíaco. [[K3 s. 265]]',
-    'Hidralazina + bloqueo β': 'Mientras la arteriola permanece dilatada, el bloqueo β limita la taquicardia refleja y el aumento del gasto cardíaco. [[K3 s. 265]]'
+    'Basal': 'Compare la luz de la arteriola y el ritmo cardiaco antes y después de administrar hidralazina. [[K3 s. 265]]',
+    'Hidralazina': 'En el mecanismo propuesto, el GMPc aumenta y el Ca²⁺ disponible disminuye. Cuando la arteriola se dilata y la resistencia sistémica baja, aparecen taquicardia refleja y aumento del gasto cardiaco. [[K3 s. 265]]',
+    'Hidralazina + bloqueo β': 'Mientras la arteriola permanece dilatada, el bloqueo β limita la taquicardia refleja y el aumento del gasto cardiaco. [[K3 s. 265]]'
   };
   VIZ.a16b_refleks = el => model(el, 'Efectos de la hidralazina y del bloqueo β en el vaso y el corazón', 'Situación', Object.keys(refleks), (S, t, ad) => {
     const x = S.w * .25, y = S.w * .75, bazal = ad === 'Basal', hizli = ad === 'Hidralazina';
-    return etiket(S, x, 23, 'Arteriola') + etiket(S, y, 23, 'Ritmo cardíaco') +
+    return etiket(S, x, 23, 'Arteriola') + etiket(S, y, 23, 'Ritmo cardiaco') +
       grup(x, 111, uzunDamar(S, bazal ? 12 : 25, t)) + grup(y, 111, kalp(S, (t * (hizli ? 1.35 : .86)) % 1, .1, false)) +
       etiket(S, x, 199, bazal ? 'Tono basal' : 'Resistencia ↓') +
       etiket(S, y, 199, bazal ? 'FC basal' : hizli ? 'Taquicardia refleja' : 'Reflejo limitado');
@@ -145,5 +145,5 @@
       etiket(S, x, 197, enz ? 'Bloqueo de PDE5' : 'Bloqueo de receptores ET') + etiket(S, y, 197, 'El músculo liso se relaja');
   }, ad => ad === 'Sildenafilo'
     ? 'El sildenafilo bloquea la PDE5. La degradación del GMPc, representado con hexágonos, disminuye y su nivel aumenta. El músculo liso se relaja en las arterias pulmonares y en el cuerpo cavernoso. [[K3 s. 267]]'
-    : 'El bosentán bloquea los receptores A y B de la membrana. La endotelina, representada con la línea ondulada, no puede unirse a estos receptores. Las resistencias vasculares pulmonar y sistémica disminuyen sin que aumente la frecuencia cardíaca. [[K3 s. 267]]');
+    : 'El bosentán bloquea los receptores A y B de la membrana. La endotelina, representada con la línea ondulada, no puede unirse a estos receptores. Las resistencias vasculares pulmonar y sistémica disminuyen sin que aumente la frecuencia cardiaca. [[K3 s. 267]]');
 })();

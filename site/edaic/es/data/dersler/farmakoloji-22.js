@@ -64,7 +64,7 @@ SAYFALAR['dersler/farmakoloji/22'] = {
   <p class="intro">Son diuréticos de potencia moderada, químicamente relacionados con las sulfonamidas; inhiben la reabsorción de Na⁺ y Cl⁻ en el segmento inicial del túbulo distal. [[K3 s. 328]]</p>
   <div class="viz"><div class="viz-head"><h3>¿Por qué el Na⁺ que llega al túbulo distal hace perder K⁺?</h3></div><div data-viz="a22_tiyazid"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Esquemático/cualitativo. [[K3 s. 328]]</p></div>
   <ul class="ozet">
-    <li><b>Uso.</b> Se usan solas o con otros fármacos en la insuficiencia cardíaca leve y la hipertensión. [[K3 s. 328]] También se han usado en la diabetes insípida: la diuresis reduce la filtración glomerular y el túbulo proximal reabsorbe más Na⁺ y agua. [[K3 s. 328]] También se han usado en la acidosis tubular renal. [[K3 s. 328]]</li>
+    <li><b>Uso.</b> Se usan solas o con otros fármacos en la insuficiencia cardiaca leve y la hipertensión. [[K3 s. 328]] También se han usado en la diabetes insípida: la diuresis reduce la filtración glomerular y el túbulo proximal reabsorbe más Na⁺ y agua. [[K3 s. 328]] También se han usado en la acidosis tubular renal. [[K3 s. 328]]</li>
     <li><b>Metolazona.</b> Junto con un diurético del asa muestra un efecto sinérgico muy potente; es útil en el edema grave. [[K3 s. 328]]</li>
     <li><b>Cardiovascular y renal.</b> El efecto antihipertensivo parece deberse a la reducción del volumen plasmático y de la resistencia vascular sistémica; alcanza el máximo con una dosis baja. [[K3 s. 329]] Pueden reducir el flujo sanguíneo renal y la tasa de filtración glomerular. [[K3 s. 329]]</li>
     <li><b>Bioquímico.</b> Hipopotasemia (arritmia peligrosa en quienes toman digoxina; se controla con K⁺ oral o un diurético ahorrador de K⁺), hipercalcemia, hiponatremia, hipomagnesemia, alcalosis hipoclorémica. [[K3 s. 329]] Como se secretan por la misma vía tubular que el ácido úrico, pueden desencadenar gota. [[K3 s. 329]] Al reducir la actividad de la anhidrasa carbónica, aumentan ligeramente la excreción de bicarbonato. [[K3 s. 328]]</li>
@@ -99,7 +99,7 @@ SAYFALAR['dersler/farmakoloji/22'] = {
   </table></div>
   <div class="viz"><div class="viz-head"><h3>¿Cómo cambia el calcio que pasa a la orina?</h3></div><div data-viz="a22_kars"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Las partículas de Ca²⁺ en la orina muestran la excreción relativa. [[K3 s. 329–331]]</p></div>
   <ul class="ozet">
-    <li><b>Uso.</b> Edema periférico y pulmonar en la insuficiencia cardíaca grave; insuficiencia renal crónica y aguda. [[K3 s. 330]]</li>
+    <li><b>Uso.</b> Edema periférico y pulmonar en la insuficiencia cardiaca grave; insuficiencia renal crónica y aguda. [[K3 s. 330]]</li>
     <li><b>Cardiovascular.</b> La resistencia vascular sistémica disminuye por vasodilatación arteriolar. [[K3 s. 330]] En el edema pulmonar agudo, la precarga y la disnea disminuyen antes de que comience la diuresis. [[K3 s. 330]]</li>
     <li><b>Bioquímico.</b> Al igual que las tiazidas, pueden causar hiponatremia, hipopotasemia, hipomagnesemia y alcalosis hipoclorémica. [[K3 s. 330]] A veces aparece hiperuricemia y, de vez en cuando, gota. [[K3 s. 330]]</li>
     <li><b>Interacción.</b> Puede aumentar el nivel de litio. [[K3 s. 331]]</li>
@@ -136,7 +136,7 @@ SAYFALAR['dersler/farmakoloji/22'] = {
   <ul class="ozet">
     <li><b>Uso.</b> Reducir la PIC en el edema cerebral o en neurocirugía; preservar la función renal perioperatoria en pacientes ictéricos y en cirugía vascular mayor. [[K3 s. 332]]</li>
     <li><b>Preparado y dosis.</b> Solución al 10% o al 20% en agua. [[K3 s. 332]] Con PIC alta, 1 g/kg al inicio y después 0,1–0,2 g/kg. [[K3 s. 332]] Si la osmolalidad sérica supera 320 mOsm/kg, no se administran dosis adicionales por el riesgo de insuficiencia renal. [[K3 s. 332]]</li>
-    <li><b>Cardiovascular.</b> El volumen circulante, la precarga y el gasto cardíaco aumentan al principio; en pacientes predispuestos puede desencadenarse insuficiencia cardíaca. [[K3 s. 332]]</li>
+    <li><b>Cardiovascular.</b> El volumen circulante, la precarga y el gasto cardiaco aumentan al principio; en pacientes predispuestos puede desencadenarse insuficiencia cardiaca. [[K3 s. 332]]</li>
     <li><b>Renal.</b> La diuresis osmótica puede reducir el volumen intravascular; el flujo sanguíneo renal aumenta. [[K3 s. 332]]</li>
     <li><b>SNC.</b> La PIC disminuye de forma aguda; este efecto no se mantiene con la administración prolongada. [[K3 s. 332]] La velocidad de formación de LCR puede disminuir. [[K3 s. 332]] La respuesta alérgica es rara. [[K3 s. 332]]</li>
     <li><b>Cinética.</b> Se absorbe muy poco en el intestino; por vía IV se distribuye por todo el líquido extracelular. [[K3 s. 333]] Como no se reabsorbe, su semivida de eliminación es de 100 min; no se metaboliza de forma significativa. [[K3 s. 333]]</li>
@@ -164,7 +164,7 @@ SAYFALAR['dersler/farmakoloji/22'] = {
 </section>
 <section class="wrap blk ders-sec" id="a22-p2">
   <h2>Part II · SOE 2</h2>
-  <div class="card soe-soru"><span class="tag basic">Pregunta inicial</span><p><b>Un paciente que toma furosemida y bendroflumetiazida por insuficiencia cardíaca acude a cirugía. Explique los lugares de acción de estos fármacos y sus efectos adversos importantes para la anestesia.</b></p></div>
+  <div class="card soe-soru"><span class="tag basic">Pregunta inicial</span><p><b>Un paciente que toma furosemida y bendroflumetiazida por insuficiencia cardiaca acude a cirugía. Explique los lugares de acción de estos fármacos y sus efectos adversos importantes para la anestesia.</b></p></div>
   <h3>Esquema de respuesta</h3><ol class="iskelet">
     <li>La tiazida inhibe la reabsorción de Na⁺/Cl⁻ en el túbulo distal inicial y el diurético del asa, en la rama ascendente gruesa. [[K3 s. 328]] [[K3 s. 330]]</li>
     <li>El Na⁺ que llega al túbulo distal se intercambia por K⁺ y H⁺: hipopotasemia y alcalosis hipoclorémica. [[K3 s. 328]] [[K3 s. 330]]</li>

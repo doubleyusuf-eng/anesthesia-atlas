@@ -8,12 +8,12 @@
   const ratio = n => n.toLocaleString('es-ES', { maximumFractionDigits: 3 });
 
   VIZ.fk05b_hareket = el => SEKIL.grafik(el, {
-    ...frame, baslik: 'Longitud del péndulo y período de oscilación',
-    x: { min: 0, max: 4, ad: 'Tiempo / período inicial', adimlar: [0, 1, 2, 3, 4] },
+    ...frame, baslik: 'Longitud del péndulo y periodo de oscilación',
+    x: { min: 0, max: 4, ad: 'Tiempo / periodo inicial', adimlar: [0, 1, 2, 3, 4] },
     y: { min: -1, max: 1, ad: 'Desplazamiento / amplitud', adimlar: [-1, 0, 1] },
     param: [range('L', 'Longitud / longitud inicial', 1, 4, 1, 1)],
     egriler: [{ f: (x, p) => Math.sin(cycle * x / Math.sqrt(p.L)) }],
-    okuma: p => 'El período es <b>' + ratio(Math.sqrt(p.L)) + '</b> veces el inicial y la frecuencia es <b>' +
+    okuma: p => 'El periodo es <b>' + ratio(Math.sqrt(p.L)) + '</b> veces el inicial y la frecuencia es <b>' +
       ratio(1 / Math.sqrt(p.L)) + '</b> veces la inicial. [[K6 s. 87]]',
   });
 
@@ -85,7 +85,7 @@
 
   VIZ.fk05b_fourier = el => SEKIL.grafik(el, {
     ...frame, baslik: 'De los componentes a la forma de onda',
-    x: { min: 0, max: 1, ad: 'Un ciclo cardíaco', adimlar: [0, 1] },
+    x: { min: 0, max: 1, ad: 'Un ciclo cardiaco', adimlar: [0, 1] },
     y: { min: -2, max: 2, ad: 'Amplitud relativa', adimlar: [0] },
     param: [range('a', 'Amplitud relativa del segundo componente', 0, 1, 0.1, 0.5)],
     egriler: [

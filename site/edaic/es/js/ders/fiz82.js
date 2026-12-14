@@ -134,17 +134,17 @@
   /* 3) Kalp debisi profili ve fizyolojik anemi */
   VIZ.f82_kardiyo = (el) => SEKIL.grafik(el, {
     vb: [640, 310], vbDar: [380, 330],
-    baslik: 'Gasto cardíaco y volumen sanguíneo en el embarazo y el parto',
+    baslik: 'Gasto cardiaco y volumen sanguíneo en el embarazo y el parto',
     secenek: {
       id: 'm', ad: 'Indicador',
-      liste: [{ d: 'co', ad: 'Gasto cardíaco (GC %)' }, { d: 'kan', ad: 'Volumen sanguíneo y anemia fisiológica' }],
+      liste: [{ d: 'co', ad: 'Gasto cardiaco (GC %)' }, { d: 'kan', ad: 'Volumen sanguíneo y anemia fisiológica' }],
     },
     x: { min: 0, max: 5, ad: 'Etapa (0: Antes · 3: 3.er trim. · 4: Parto · 5: Posparto temprano)', adimlar: [0, 1, 2, 3, 4, 5] },
     y: { min: 80, max: 195, ad: 'Respecto a la no gestante (%, esquemático)', adimlar: [100, 125, 150, 175] },
     yatay: () => [{ y: 100, ad: 'No gestante (100%)', renk: 'muted' }],
     egriler: [
       {
-        renk: 'crit', w: 3, ad: 'Gasto cardíaco (GC)', adYer: 0.32,
+        renk: 'crit', w: 3, ad: 'Gasto cardiaco (GC)', adYer: 0.32,
         goster: (p) => p.m === 'co',
         f: (x) => {
           const pts = [100, 125, 140, 150, 165, 175];
@@ -170,7 +170,7 @@
       ? S.t(X(3), Y(158), 'Trim. 3 +50%', { a: 'middle', c: 'b k', renk: 'warn' }) + S.t(X(4.85), Y(184), 'PP +60–80%', { a: 'end', c: 'b k', renk: 'crit' })
       : S.t(X(3.5), Y(155), 'Anemia fisiológica (Hb ~120 g/L)', { a: 'middle', c: 'b k', renk: 'basic' })),
     okuma: (p) => REF(p.m === 'co'
-      ? '<b>Gasto cardíaco (GC).</b> Empieza a aumentar en la semana 4 y alcanza un incremento del 50% en el 3.er trimestre (RVS −20%, FC +25%, VS +30%; contractilidad constante) y sube más en el parto; la autotransfusión posparto de 500 mL lo aumenta además un 60–80%. [[K1 s. 408]]'
+      ? '<b>Gasto cardiaco (GC).</b> Empieza a aumentar en la semana 4 y alcanza un incremento del 50% en el 3.er trimestre (RVS −20%, FC +25%, VS +30%; contractilidad constante) y sube más en el parto; la autotransfusión posparto de 500 mL lo aumenta además un 60–80%. [[K1 s. 408]]'
       : '<b>Anemia fisiológica.</b> El volumen sanguíneo total aumenta alrededor del 40%; como el volumen plasmático (+45%, SRAA) aumenta mucho más que la masa eritrocitaria (+20–30%, EPO), la Hb baja del valor típico de 150 g/L a ~120 g/L y el Hto a ~0,35. [[K1 s. 408]]'),
   });
 
@@ -210,7 +210,7 @@
         s += S.rozet(cx, 240, S.dar ? 'Compensación parcial: simpático ↑ + colaterales' : 'Compensación: descarga simpática (RVS/FC ↑) + venas ácigos, paravertebrales y epidurales', { dolgu: 'warn-soft', renk: 'warn', w: S.dar ? 344 : 535 });
         if (S.dar) s += S.t(cx, 286, 'Venas ácigos, paravertebrales y epidurales', { a: 'middle', c: 'k m' });
       } else if (p.dur === 'anes') {
-        s += S.rozet(cx, 242, S.dar ? 'Sin respuesta simpática → ¡hipotensión grave!' : 'La anestesia suprime la respuesta simpática → riesgo de hipotensión grave / parada cardíaca', { dolgu: 'crit-soft', renk: 'crit', w: S.dar ? 336 : 475 });
+        s += S.rozet(cx, 242, S.dar ? 'Sin respuesta simpática → ¡hipotensión grave!' : 'La anestesia suprime la respuesta simpática → riesgo de hipotensión grave / parada cardiaca', { dolgu: 'crit-soft', renk: 'crit', w: S.dar ? 336 : 475 });
         s += S.t(cx, S.dar ? 286 : 276, 'El flujo sanguíneo placentario no autorregulado se deteriora con rapidez', { a: 'middle', c: 'b k', renk: 'crit' });
       } else {
         s += S.rozet(cx, 242, S.dar ? 'VCI y aorta libres · Retorno venoso normal' : 'Desaparece la compresión de los grandes vasos → se preservan el retorno venoso y la perfusión placentaria', { dolgu: 'ok-soft', renk: 'ok', w: S.dar ? 330 : 485 });
@@ -220,7 +220,7 @@
     },
     metin: (p) => {
       if (p.dur === 'uyanik') return REF('<b>Supino (gestante despierta).</b> La compresión de la VCI reduce el retorno venoso y la de la aorta el flujo uteroplacentario; la mayoría de las gestantes despiertas lo compensan en parte con una mayor descarga simpática y colaterales de las venas ácigos, paravertebrales y epidurales. [[K1 s. 408]]');
-      if (p.dur === 'anes') return REF('<b>Supino (anestesia general o bloqueo neuroaxial).</b> Desaparece la compensación simpática; pueden aparecer con rapidez hipotensión grave, parada cardíaca e intercambio gaseoso fetal insuficiente. [[K1 s. 408]]');
+      if (p.dur === 'anes') return REF('<b>Supino (anestesia general o bloqueo neuroaxial).</b> Desaparece la compensación simpática; pueden aparecer con rapidez hipotensión grave, parada cardiaca e intercambio gaseoso fetal insuficiente. [[K1 s. 408]]');
       return REF('<b>Inclinación lateral / posición lateral completa.</b> Una cuña o la inclinación de la mesa (también en la RCP) suele aliviar la compresión; el alivio completo solo está garantizado en posición lateral completa. [[K1 s. 408–409]]');
     },
   });
@@ -311,7 +311,7 @@
       return s;
     },
     metin: (p) => REF(p.r === 'gfr'
-      ? '<b>FSR y TFG (+50%).</b> Reflejan el aumento del gasto cardíaco y reducen los niveles séricos de creatinina y urea; como la reabsorción tubular no puede seguir el ritmo, pueden aparecer glucosuria y proteinuria de hasta 300 mg/24 h. [[K1 s. 409–410]]'
+      ? '<b>FSR y TFG (+50%).</b> Reflejan el aumento del gasto cardiaco y reducen los niveles séricos de creatinina y urea; como la reabsorción tubular no puede seguir el ritmo, pueden aparecer glucosuria y proteinuria de hasta 300 mg/24 h. [[K1 s. 409–410]]'
       : '<b>Dilatación ureteral y ácido úrico.</b> La compresión mecánica y la progesterona dilatan los uréteres y hacen más frecuentes la ITU y la pielonefritis; el ácido úrico desciende al comienzo del embarazo y sube en el 3.er trimestre. [[K1 s. 409]]'),
   });
 
@@ -355,7 +355,7 @@
       return s;
     },
     metin: (p) => REF(p.k === 'epi'
-      ? '<b>Presión epidural y del LCR.</b> Las venas epidurales ingurgitadas por la compresión de la VCI elevan la presión de −1 a +1 cmH₂O, a +4–10 en el 1.er período del parto y a +60 cmH₂O con el pujo en el 2.º (la del LCR a 70 cmH₂O). [[K1 s. 410]]'
+      ? '<b>Presión epidural y del LCR.</b> Las venas epidurales ingurgitadas por la compresión de la VCI elevan la presión de −1 a +1 cmH₂O, a +4–10 en el 1.er periodo del parto y a +60 cmH₂O con el pujo en el 2.º (la del LCR a 70 cmH₂O). [[K1 s. 410]]'
       : '<b>CAM, hígado y relaxina.</b> La CAM disminuye un 30–40%; la albúmina baja a ~25 g/L y la colinesterasa plasmática un 25% (se prolonga el efecto de la succinilcolina); la relaxina placentaria relaja los ligamentos. [[K1 s. 410]]'),
   });
 })();

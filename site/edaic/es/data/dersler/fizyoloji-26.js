@@ -145,7 +145,7 @@ SAYFALAR['dersler/fizyoloji/26'] = {
 
 <section class="wrap blk ders-sec" id="d26-postop">
   <h2>Después de la cirugía: complicaciones pulmonares y prevención</h2>
-  <p class="intro">Las complicaciones pulmonares postoperatorias (CPP: atelectasia, broncoespasmo, neumonía, edema pulmonar, insuficiencia ventilatoria) son frecuentes en la semana siguiente a la cirugía; las enfermedades pulmonares y cardíacas subyacentes predisponen a estas complicaciones y las técnicas quirúrgicas y anestésicas también contribuyen. [[K1 s. 109]]</p>
+  <p class="intro">Las complicaciones pulmonares postoperatorias (CPP: atelectasia, broncoespasmo, neumonía, edema pulmonar, insuficiencia ventilatoria) son frecuentes en la semana siguiente a la cirugía; las enfermedades pulmonares y cardiacas subyacentes predisponen a estas complicaciones y las técnicas quirúrgicas y anestésicas también contribuyen. [[K1 s. 109]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Cadena de las CPP: factores, mecanismos, medidas</h3></div>
     <div data-viz="f26_ppc"></div>

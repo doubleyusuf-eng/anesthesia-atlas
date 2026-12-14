@@ -42,7 +42,7 @@
       'tasima-umb': '<b>Excepción: vena umbilical.</b> Lleva sangre oxigenada desde la placenta al feto (Capítulo 83). [[K1 s. 163]]',
       'tasima-portal': '<b>Excepción: venas porta.</b> Conectan dos redes capilares: la vena porta hepática (intestino → hígado, sangre desoxigenada; Capítulo 65), las venas porta hipofisarias largas (hipotálamo inferior → hipófisis anterior) y las cortas (hipófisis posterior → anterior; Capítulo 80). [[K1 s. 163]]',
       depolama: '<b>Almacenamiento.</b> El sistema venoso contiene el 65% del volumen de sangre circulante. [[K1 s. 163]]',
-      donus: '<b>Retorno venoso.</b> La velocidad con que la sangre vuelve a la aurícula derecha determina la precarga; por eso es uno de los principales determinantes del gasto cardíaco. [[K1 s. 163]]',
+      donus: '<b>Retorno venoso.</b> La velocidad con que la sangre vuelve a la aurícula derecha determina la precarga; por eso es uno de los principales determinantes del gasto cardiaco. [[K1 s. 163]]',
       isi: '<b>Termorregulación.</b> Las anastomosis arteriovenosas conectan las arteriolas con las vénulas sin pasar por la red capilar; abundan en la piel. Se abren cuando aumenta la temperatura corporal, pasa mucha sangre por la piel y el calor se cede al ambiente. [[K1 s. 163]]',
     };
     const L = {
@@ -111,7 +111,7 @@
           <span class="v" style="flex:65">65%</span><span class="a" style="flex:15">15%</span><span class="d" style="flex:20">20%</span></div>
           <div class="f37-lej"><span><i class="v"></i>Sistema venoso</span><span><i class="a"></i>Sistema arterial</span><span><i class="d"></i>Otros (circulación pulmonar, corazón, capilares)</span></div>`;
       } else if (rol === 'donus') {
-        panel.innerHTML = `<div class="f37-zincir"><span>Velocidad del retorno venoso</span><i aria-hidden="true">→</i><span>Precarga</span><i aria-hidden="true">→</i><span>Gasto cardíaco (GC)</span></div>`;
+        panel.innerHTML = `<div class="f37-zincir"><span>Velocidad del retorno venoso</span><i aria-hidden="true">→</i><span>Precarga</span><i aria-hidden="true">→</i><span>Gasto cardiaco (GC)</span></div>`;
       } else if (rol === 'isi') {
         panel.innerHTML = `<div class="f37-ust">${segHtml('Temperatura corporal', 'isi', [['normal', 'Temperatura corporal: normal'], ['yuksek', 'Temperatura corporal: alta']], sicak ? 'yuksek' : 'normal', 'f37-seg')}</div>
           <svg class="f37-svg f37-isi${sicak ? ' sicak' : ''}" viewBox="0 0 360 170" role="img" aria-label="Anastomosis arteriovenosa en la piel: la arteriola se conecta con la vénula sin pasar por la red capilar">
@@ -353,13 +353,13 @@
      4 · f37_pompa — kanı kalbe geri getiren mekanizmalar (K1 s. 164)
      ===================================================================== */
   VIZ.f37_pompa = (el) => {
-    const SEK = [['kas', 'Bomba muscular'], ['sol', 'Bomba respiratoria'], ['kalp', 'Bomba cardíaca'], ['dolum', 'Presión de llenado'], ['poz', 'Posición']];
+    const SEK = [['kas', 'Bomba muscular'], ['sol', 'Bomba respiratoria'], ['kalp', 'Bomba cardiaca'], ['dolum', 'Presión de llenado'], ['poz', 'Posición']];
     const ILK = capIlk(el);
     const CAP = {
       kasG: '<b>Relajación.</b> La sangre es aspirada desde las venas superficiales hacia las profundas. [[K1 s. 164]]',
       kasK: '<b>Contracción.</b> Las venas profundas se comprimen; las válvulas dejan pasar el flujo solo hacia el corazón. Esta bomba aumenta el retorno venoso en el ejercicio. [[K1 s. 164]]',
       sol: '<b>Bomba respiratoria (abdominotorácica).</b> En la inspiración espontánea, la presión intratorácica negativa abre las venas cavas por tracción radial y reduce su resistencia; el aumento de la presión intraabdominal empuja la sangre hacia el corazón. El retorno aumenta en la inspiración; en el ejercicio, el efecto crece al aumentar la frecuencia respiratoria. [[K1 s. 164]]',
-      kalp: '<b>Bomba cardíaca.</b> Durante la contracción ventricular, los anillos fibrosos AV descienden; la aurícula se expande, su presión a veces cae por debajo de cero y el flujo desde las venas cavas y las venas pulmonares se facilita. El colapso venoso limita este efecto. [[K1 s. 164]]',
+      kalp: '<b>Bomba cardiaca.</b> Durante la contracción ventricular, los anillos fibrosos AV descienden; la aurícula se expande, su presión a veces cae por debajo de cero y el flujo desde las venas cavas y las venas pulmonares se facilita. El colapso venoso limita este efecto. [[K1 s. 164]]',
       dolum: '<b>Presión venosa (presión media de llenado sistémico).</b> Aumenta a medida que se llenan las venas de capacitancia y favorece el retorno: sube cuando aumentan el volumen sanguíneo o el tono venoso simpático; baja con la hemorragia o con la pérdida del tono simpático tras un bloqueo neuroaxial central, y el retorno venoso disminuye. [[K1 s. 164]]',
       poz: '<b>Posición del cuerpo.</b> De pie, la sangre se acumula en las extremidades inferiores; en decúbito supino aumentan la presión venosa y el retorno, y la posición de Trendelenburg aumenta aún más el retorno venoso. De pie, la mayor parte de la sangre venosa está por debajo del corazón y debe volver contra la gravedad. [[K1 s. 164]]',
     };
@@ -490,7 +490,7 @@
 
     /* ---- kalp pompası ---- */
     const kalp = () => {
-      sv.innerHTML = svgAc('Bomba cardíaca: en la sístole ventricular el anillo AV desciende y la aurícula se expande', `
+      sv.innerHTML = svgAc('Bomba cardiaca: en la sístole ventricular el anillo AV desciende y la aurícula se expande', `
         <g class="f37-vg"><path class="f37-vt-o f37-svc"/><path class="f37-vt-i f37-svc-i"/><path class="f37-vt-o f37-ivcK"/><path class="f37-vt-i f37-ivcK-i"/>
         <path class="f37-vt-o f37-pul f37-pv1"/><path class="f37-vt-i f37-pul-i f37-pv1-i"/><path class="f37-vt-o f37-pul f37-pv2"/><path class="f37-vt-i f37-pul-i f37-pv2-i"/></g>
         <path class="f37-atr f37-RA"/><path class="f37-atr f37-LA"/><path class="f37-ven f37-RV"/><path class="f37-ven f37-LV"/>

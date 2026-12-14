@@ -2,7 +2,7 @@
   'use strict';
   const VIZ = window.VIZ;
   VIZ.an02b_bolunme = el => SEKIL.cizim(el, {
-    baslik: 'Septación durante el desarrollo cardíaco', giris: 'Examine por separado, en cortes distintos, el orificio auriculoventricular común, la aurícula y el tracto de salida. [[K5 s. 92–93]]',
+    baslik: 'Septación durante el desarrollo cardiaco', giris: 'Examine por separado, en cortes distintos, el orificio auriculoventricular común, la aurícula y el tracto de salida. [[K5 s. 92–93]]',
     gorunumler: [
       { ad: 'Orificio AV', resim: '../img/anatomi/02b-septasyon.webp', en: 1024, boy: 437, kirp: [0, 12, 330, 408],
         noktalar: [

@@ -47,7 +47,7 @@ VERI.sorular['htp-05-4'] = {
     { t: 'Como el flujo es igual, la resistencia de los dos lechos es igual.', d: false, n: 'La vía que necesita una diferencia de presión mayor para el mismo caudal es la más resistente. [[K4 s. 163]]' },
     { t: 'Comparar solo las presiones de entrada sin conocer las de salida da el mismo cálculo.', d: false, n: 'Lo que determina el flujo es la diferencia entre los dos extremos. [[K4 s. 163]]' },
     { t: 'Si la resistencia del lecho Y es constante y la diferencia de presión se duplica, su caudal también se duplica.', d: true, n: 'Con la misma resistencia, el flujo es proporcional a la diferencia de presión aplicada. [[K4 s. 163]]' },
-    { t: 'La circulación pulmonar normal corresponde, frente a la sistémica, al lecho de alta resistencia del modelo.', d: false, n: 'La circulación pulmonar transporta el gasto cardíaco con una diferencia de presión menor. [[K4 s. 86]]' },
+    { t: 'La circulación pulmonar normal corresponde, frente a la sistémica, al lecho de alta resistencia del modelo.', d: false, n: 'La circulación pulmonar transporta el gasto cardiaco con una diferencia de presión menor. [[K4 s. 86]]' },
   ],
 };
 
@@ -113,12 +113,12 @@ VERI.sorular['htp-06-4'] = {
 
 VERI.sorular['htp-06-5'] = {
   no: 5, kagit: 'Paper A · Farmacología',
-  kok: 'En una preparación cardíaca, la fuerza de contracción aumenta tras administrar dobutamina. En el informe del experimento se valoran por separado la observación en el corazón y la respuesta vascular esperada en el organismo completo.', kaynak: '[[K4 s. 119]]',
+  kok: 'En una preparación cardiaca, la fuerza de contracción aumenta tras administrar dobutamina. En el informe del experimento se valoran por separado la observación en el corazón y la respuesta vascular esperada en el organismo completo.', kaynak: '[[K4 s. 119]]',
   onermeler: [
     { t: 'La observación en el corazón puede explicarse por estimulación directa de los receptores adrenérgicos.', d: true, n: 'En el efecto inotrópico positivo de la dobutamina predomina la estimulación β₁. [[K4 s. 119]]' },
     { t: 'Una contracción más fuerte predice una menor necesidad de oxígeno del miocardio.', d: false, n: 'El aumento de la contractilidad eleva el consumo de oxígeno del corazón. [[K4 s. 119]]' },
     { t: 'El aumento de la fuerza en el corazón aislado indica también que ha aumentado la resistencia vascular sistémica.', d: false, n: 'Este montaje no mide el lecho vascular sistémico. El efecto β₂ de la dobutamina puede reducir la resistencia vascular. [[K4 s. 119]]' },
-    { t: 'La respuesta β₂ en el músculo liso vascular puede observarse al mismo tiempo que el efecto inotrópico cardíaco.', d: true, n: 'Que la misma molécula estimule receptores de distintos tejidos explica esta coexistencia. [[K4 s. 119]]' },
+    { t: 'La respuesta β₂ en el músculo liso vascular puede observarse al mismo tiempo que el efecto inotrópico cardiaco.', d: true, n: 'Que la misma molécula estimule receptores de distintos tejidos explica esta coexistencia. [[K4 s. 119]]' },
     { t: 'Basta con atribuir el fin del efecto del fármaco únicamente a su eliminación inalterada en la orina.', d: false, n: 'La dobutamina es una catecolamina y la COMT la metaboliza rápidamente. [[K4 s. 119]]' },
   ],
 };
@@ -143,7 +143,7 @@ VERI.sorular['htp-07-2'] = {
     { t: 'Para determinar la dominancia no es obligatorio medir el calibre de los vasos.', d: true, n: 'Lo determinante es el origen de la rama correspondiente. [[K4 s. 147]]' },
     { t: 'Ver las conexiones entre las arterias demuestra que una oclusión aguda no producirá isquemia.', d: false, n: 'Las colaterales pueden desarrollarse en una estenosis crónica. En una oclusión brusca, la protección puede ser insuficiente. [[K4 s. 147]]' },
     { t: 'El seno coronario debe situarse en el lado venoso del mapa.', d: true, n: 'Aquí se recoge la mayor parte de la sangre venosa que vuelve del miocardio. [[K4 s. 147]]' },
-    { t: 'En el mapa pueden dibujarse flechas desde algunas venas cardíacas pequeñas directamente hacia las cavidades cardíacas.', d: true, n: 'Las venas de Tebesio pueden desembocar sin pasar por el seno coronario. [[K4 s. 147]]' },
+    { t: 'En el mapa pueden dibujarse flechas desde algunas venas cardiacas pequeñas directamente hacia las cavidades cardiacas.', d: true, n: 'Las venas de Tebesio pueden desembocar sin pasar por el seno coronario. [[K4 s. 147]]' },
   ],
 };
 
@@ -306,7 +306,7 @@ VERI.sorular['htp-09-5'] = {
 SAYFALAR['rehber/sorular/05'] = {
   grup: 'rehber', sekme: 'rehber/sorular', eyebrow: 'Guía de libros · Capítulo 5 · Paper A',
   baslik: 'Fisiología · preguntas de práctica',
-  lede: 'Interprete el espacio muerto, el transporte de oxígeno y el ciclo cardíaco a partir de registros experimentales. Calcule la resistencia vascular y relacione el cambio de pH con la excitabilidad muscular. [[K4 s. 54–103]]',
+  lede: 'Interprete el espacio muerto, el transporte de oxígeno y el ciclo cardiaco a partir de registros experimentales. Calcule la resistencia vascular y relacione el cambio de pH con la excitabilidad muscular. [[K4 s. 54–103]]',
   html: `
 <section class="wrap blk">
 <div class="viz" data-viz="mtf" data-q="htp-05-1"></div>
@@ -316,7 +316,7 @@ SAYFALAR['rehber/sorular/05'] = {
 <div class="viz" data-viz="mtf" data-q="htp-05-5"></div>
 </section>
 <section class="wrap blk"><h2>Trabaje en el atlas</h2>
-<p><a href="#/dersler/fizyoloji/11">Ventilación y espacio muerto</a> · <a href="#/dersler/fizyoloji/08">Transporte de oxígeno</a> · <a href="#/dersler/fizyoloji/28">Ciclo cardíaco</a></p>
+<p><a href="#/dersler/fizyoloji/11">Ventilación y espacio muerto</a> · <a href="#/dersler/fizyoloji/08">Transporte de oxígeno</a> · <a href="#/dersler/fizyoloji/28">Ciclo cardiaco</a></p>
 <p class="small"><a href="#/rehber/sorular">← Todos los capítulos</a> · <a href="#/rehber/sorular/06">Capítulo siguiente →</a></p></section>`,
 };
 
@@ -445,7 +445,7 @@ SAYFALAR['rehber/sorular/17'] = {
 <div class="cols">
 <article class="card soe-soru" id="htp-17-1">
 <h3>Curvas de dos agentes cuyas etiquetas se han borrado</h3>
-<p><b>Pregunta inicial.</b> En un simulador se administran dos agentes volátiles a la misma presión parcial inspirada. Con ventilación y gasto cardíaco iguales, la presión alveolar de X se acerca antes al objetivo. Un residente deduce de esta observación que X es más potente. ¿Cómo valora esta deducción?</p>
+<p><b>Pregunta inicial.</b> En un simulador se administran dos agentes volátiles a la misma presión parcial inspirada. Con ventilación y gasto cardiaco iguales, la presión alveolar de X se acerca antes al objetivo. Un residente deduce de esta observación que X es más potente. ¿Cómo valora esta deducción?</p>
 <h4>Preguntas adicionales</h4>
 <ol>
 <li>¿Cómo pasa del alvéolo a la sangre un agente con mayor solubilidad en sangre?</li>
@@ -467,7 +467,7 @@ SAYFALAR['rehber/sorular/17'] = {
 <ol>
 <li>Si se administró atracurio, ¿qué explica el registro de temperatura y pH?</li>
 <li>Si se administró rocuronio, ¿cómo reduce el sugammadex el fármaco libre?</li>
-<li>Cuando se usa neostigmina, ¿qué mecanismo puede afectar a la frecuencia cardíaca?</li>
+<li>Cuando se usa neostigmina, ¿qué mecanismo puede afectar a la frecuencia cardiaca?</li>
 </ol>
 <details><summary>Apartados de la respuesta esperada</summary>
 <ul class="iskelet">

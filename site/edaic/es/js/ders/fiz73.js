@@ -137,8 +137,8 @@
     ['trali','TRALI',['Ac del donante → pulmón','Lípido → neutrófilo'],'Según el libro, la causa más frecuente de muerte tras la transfusión; indistinguible del SDRA.'],
     ['gvhd','EICH',['Célula T del donante →','tejido del receptor'],'Grave en el receptor inmunodeprimido. En pacientes de alto riesgo se necesita sangre irradiada.'],
     ['sepsis','Septicemia',['Bacterias · sobre todo plaquetas'],'El riesgo es máximo en las plaquetas conservadas a temperatura ambiente.'],
-    ['enf','Transmisión de infecciones',['VHB, VHC, VIH, CMV','Paludismo, priones'],'Se hace cribado con cuestionario y serología; persisten el período ventana y el riesgo de priones.'],
-    ['taco','TACO',['Infusión rápida →','insuficiencia del VI'],'La insuficiencia cardíaca/renal, la edad avanzada y la hipoalbuminemia aumentan el riesgo; furosemida; puede confundirse con la TRALI.'],
+    ['enf','Transmisión de infecciones',['VHB, VHC, VIH, CMV','Paludismo, priones'],'Se hace cribado con cuestionario y serología; persisten el periodo ventana y el riesgo de priones.'],
+    ['taco','TACO',['Infusión rápida →','insuficiencia del VI'],'La insuficiencia cardiaca/renal, la edad avanzada y la hipoalbuminemia aumentan el riesgo; furosemida; puede confundirse con la TRALI.'],
     ['demir','Sobrecarga de hierro',['Hemosiderosis'],'No hay vía de eliminación; con transfusiones frecuentes puede dañar el hígado, el corazón y los órganos endocrinos.']
   ];
   D73_VIZ.f73_komp=el=>SEKIL.sahne(el,{baslik:'Clasificación de las complicaciones transfusionales',vb:[640,810],vbDar:[360,1450],secenek:D73_SEC('k','Complicación',[{d:'genel',ad:'Visión general'},...D73_KOMP.map(a=>({d:a[0],ad:a[1]}))]),

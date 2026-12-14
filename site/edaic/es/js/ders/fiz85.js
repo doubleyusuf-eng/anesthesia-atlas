@@ -76,7 +76,7 @@
         const items = [
           ['Menor sensibilidad β-adrenérgica', 'FC máxima ↓ (FC en reposo constante) · Efecto de la efedrina ↓', 'warn'],
           ['Se debilita la respuesta barorrefleja', 'Se altera la respuesta rápida de la FC a la presión arterial → hipotensión postural', 'basic'],
-          ['Gasto cardíaco: cae ~1% al año', 'Respuesta β ↓ + función de los miocitos ↓ → contractilidad del VI ↓', 'crit'],
+          ['Gasto cardiaco: cae ~1% al año', 'Respuesta β ↓ + función de los miocitos ↓ → contractilidad del VI ↓', 'crit'],
         ];
         items.forEach(([h, sub, col], i) => {
           const y = 20 + i * (S.dar ? 96 : 80);
@@ -88,7 +88,7 @@
     metin: (p) => {
       if (p.m === 'aort') return REF('<b>Aorta rígida e hipertensión sistólica.</b> La aorta no puede dilatarse y la onda de presión reflejada, más rápida, vuelve al corazón en la sístole tardía y aumenta la poscarga del VI. [[K1 s. 424]]');
       if (p.m === 'lv') return REF('<b>HVI, FA y rigidez venosa.</b> Al alterarse la relajación diastólica, la FA provoca con facilidad insuficiencia del VI; por el endurecimiento de las venas, aparece rápidamente hipotensión ante una hipovolemia leve. [[K1 s. 424]]');
-      return REF('<b>Pérdida de la respuesta β y GC.</b> La FC en reposo no cambia, pero la FC máxima disminuye. La hipotensión postural es frecuente y el gasto cardíaco disminuye alrededor de un 1% al año. [[K1 s. 424]]');
+      return REF('<b>Pérdida de la respuesta β y GC.</b> La FC en reposo no cambia, pero la FC máxima disminuye. La hipotensión postural es frecuente y el gasto cardiaco disminuye alrededor de un 1% al año. [[K1 s. 424]]');
     },
   });
 

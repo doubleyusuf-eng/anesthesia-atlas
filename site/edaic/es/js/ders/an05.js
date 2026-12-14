@@ -32,8 +32,8 @@
     ],
     kalp: [
       [501, 311, 'Arco aórtico', 'El plexo superficial está en la concavidad del arco y el profundo por detrás. [[K5 s. 236]]'],
-      [494, 506, 'Región del plexo cardíaco superficial', 'El nervio cardíaco superior izquierdo y la rama cardíaca inferior del vago izquierdo se unen en esta región. [[K5 s. 236]]'],
-      [506, 424, 'Bifurcación traqueal', 'La carina por detrás y el arco aórtico por delante determinan la posición del plexo cardíaco profundo. [[K5 s. 236]]'],
+      [494, 506, 'Región del plexo cardiaco superficial', 'El nervio cardiaco superior izquierdo y la rama cardiaca inferior del vago izquierdo se unen en esta región. [[K5 s. 236]]'],
+      [506, 424, 'Bifurcación traqueal', 'La carina por detrás y el arco aórtico por delante determinan la posición del plexo cardiaco profundo. [[K5 s. 236]]'],
       [570, 561, 'Arteria pulmonar', 'El plexo superficial se sitúa por delante de la arteria pulmonar. [[K5 s. 236]]'],
     ],
     colyak: [
@@ -96,7 +96,7 @@
     gorunum('lomber', 'Dcha. · cava', [130, 0, 405, 300], [0, 2, 5]),
     gorunum('lomber', 'Izq. · aorta', [465, 0, 420, 300], [1, 3, 4]));
 
-  VIZ.an05_kalp = el => levha(el, 'Relaciones anatómicas de los plexos cardíacos',
+  VIZ.an05_kalp = el => levha(el, 'Relaciones anatómicas de los plexos cardiacos',
     'Localice la red superficial en la concavidad del arco. La carina indica la posición de la red profunda por detrás del arco. [[K5 s. 236]]',
     gorunum('kalp', 'Mediastino', null, [0, 2, 3]),
     gorunum('kalp', 'Bajo el arco', [280, 260, 465, 367], [0, 1, 2, 3]));

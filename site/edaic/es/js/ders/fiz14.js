@@ -51,7 +51,7 @@
     const HALKA = [
       { ad: 'Pulmón', alt: 'PaO₂' },
       { ad: 'Sangre', alt: 'Hb · capacidad de transporte' },
-      { ad: 'Circulación', alt: 'Gasto cardíaco · flujo' },
+      { ad: 'Circulación', alt: 'Gasto cardiaco · flujo' },
       { ad: 'Célula', alt: 'Mitocondria' },
     ];
     const TIPLER = ['normal', 'hipoksemik', 'anemik', 'stagnan', 'sitotoksik'];
@@ -329,14 +329,14 @@
         yol: [BRON], par: [{ pts: [...BRON, [340, 131], ...TAIL.slice(1)], renk: 'v' }] },
       { n: 2, kisa: 'Tebesio', fiz: true, rozet: 'Fisiológico · anatómico', bas: 'Venas de Tebesio', m: [370, 308],
         yon: 'Sangre venosa coronaria → aurícula izquierda y ventrículo izquierdo',
-        cap: 'Una pequeña parte de la sangre venosa coronaria drena directamente en las cuatro cavidades cardíacas a través de las venas de Tebesio. Solo la parte que drena en la aurícula izquierda y el ventrículo izquierdo es cortocircuito; la sangre que drena en las cavidades derechas es retorno venoso normal. [[K1 s. 64]]',
+        cap: 'Una pequeña parte de la sangre venosa coronaria drena directamente en las cuatro cavidades cardiacas a través de las venas de Tebesio. Solo la parte que drena en la aurícula izquierda y el ventrículo izquierdo es cortocircuito; la sangre que drena en las cavidades derechas es retorno venoso normal. [[K1 s. 64]]',
         yol: [[[346, 240], [340, 246], [344, 252], [336, 258]], [[348, 312], [341, 318], [345, 324], [337, 330]], [[348, 346], [341, 352], [345, 358], [337, 364]]],
         par: [{ pts: [[336, 258], [318, 270], [290, 276], [290, 322], [228, 322], [228, 300], [228, 246]], renk: 'v' }, { pts: [[337, 330], [300, 324], [290, 322], [228, 322], [228, 300], [228, 246]], renk: 'v' }, { pts: [[337, 364], [300, 340], [260, 324], [228, 322], [228, 300], [228, 246]], renk: 'v' }] },
       { n: 3, kisa: 'Funcional', fiz: true, rozet: 'Fisiológico · funcional', bas: 'Alvéolos basales mal ventilados', m: [86, 108],
         yon: 'Arteria pulmonar → alvéolo mal ventilado → vena pulmonar',
         cap: 'La sangre que atraviesa los alvéolos mal ventilados de la base pulmonar no se oxigena por completo: es un desequilibrio V̇/Q̇ local (Capítulo 15). Representa aproximadamente la mitad del cortocircuito fisiológico normal (2–5%); la otra mitad es cortocircuito anatómico. [[K1 s. 64]]',
         yol: [[[60, 126], [340, 126]]], par: [{ pts: [[30, 131], [60, 131], [60, 126], [340, 126], ...TAIL], renk: 'yari', x: 112 }] },
-      { n: 4, kisa: 'CIV', fiz: false, rozet: 'Patológico · intracardíaco', bas: 'Comunicación interventricular', m: [200, 358], basAd: 'Presión del VD',
+      { n: 4, kisa: 'CIV', fiz: false, rozet: 'Patológico · intracardiaco', bas: 'Comunicación interventricular', m: [200, 358], basAd: 'Presión del VD',
         yon: { normal: 'VI → VD (de izquierda a derecha)', yuksek: 'VD → VI (de derecha a izquierda)' },
         cap: { normal: 'La presión del ventrículo izquierdo es mayor que la del derecho: en la CIV el flujo va de izquierda a derecha. En este sentido no se mezcla sangre venosa con la arterial, es decir, no hay hipoxemia por cortocircuito. [[K1 s. 64]]', yuksek: 'Si aumenta la presión del ventrículo derecho (síndrome de Eisenmenger; obstrucción del tracto de salida del ventrículo derecho, como en la tetralogía de Fallot), el flujo se invierte y pasa de derecha a izquierda: la sangre desoxigenada pasa al ventrículo izquierdo y se produce un cortocircuito patológico. [[K1 s. 64]]' },
         yol: { normal: [[[228, 336], [172, 336]]], yuksek: [[[172, 336], [228, 336]]] },
@@ -365,13 +365,13 @@
         <div class="f14-hr-bas" hidden><span class="f14-hr-basad"></span>${segHtml('Presión', 'bas', [['normal', 'normal'], ['yuksek', 'alta']], 'normal')}</div>
         <div class="f14-hr-liste" role="group" aria-label="Localizaciones del cortocircuito">${YER.map((y) => `<button type="button" data-yer="${y.n}" aria-pressed="false" class="${y.fiz ? 'fiz' : 'pat'}"><i>${y.n}</i>${y.kisa}</button>`).join('')}<button type="button" data-yer="fiz" aria-pressed="false" class="hepsi">Todos los cortocircuitos fisiológicos</button></div>
         <div class="f14-hr-serit">
-          <p>${REF('Cortocircuito fisiológico normal: <b>2–5%</b> del gasto cardíaco [[K1 s. 64]]')}</p>
+          <p>${REF('Cortocircuito fisiológico normal: <b>2–5%</b> del gasto cardiaco [[K1 s. 64]]')}</p>
           <div class="f14-hr-cubuk"><span class="an">≈ mitad anatómica</span><span class="fn">≈ mitad funcional</span></div>
         </div>
       </div>
     </div>`;
     const $ = (s) => el.querySelector(s);
-    const svg = mk('svg', { viewBox: '0 0 400 440', class: 'f14-svg f14-hr-svg', role: 'group', 'aria-label': 'Circulación esquemática: pulmón, las cuatro cavidades cardíacas y circulación sistémica; siete localizaciones de cortocircuito numeradas' }, $('.f14-hr-svgk'));
+    const svg = mk('svg', { viewBox: '0 0 400 440', class: 'f14-svg f14-hr-svg', role: 'group', 'aria-label': 'Circulación esquemática: pulmón, las cuatro cavidades cardiacas y circulación sistémica; siete localizaciones de cortocircuito numeradas' }, $('.f14-hr-svgk'));
     const defs = mk('defs', {}, svg);
     const mrk = mk('marker', { id: 'f14-hr-ok', viewBox: '0 0 10 10', refX: 6, refY: 5, markerWidth: 9, markerHeight: 9, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse' }, defs);
     mk('path', { d: 'M0 0 L10 5 L0 10 Z', class: 'f14-hr-okb' }, mrk);
@@ -671,7 +671,7 @@
       return `<span class="f14-t ${TOK[m][0]}">${TOK[m][1]}</span>`;
     });
     const ADIM = [
-      { satir: ['Flujo a los alvéolos ventilados = QT − QS'], vur: 'akim', cap: '<b>1 · Flujos.</b> El flujo total que llega por la arteria pulmonar es Q̇T (gasto cardíaco). De él, Q̇S va a los alvéolos no ventilados, es decir, al cortocircuito; el resto, Q̇T − Q̇S, atraviesa los alvéolos ventilados. [[K1 s. 66]]' },
+      { satir: ['Flujo a los alvéolos ventilados = QT − QS'], vur: 'akim', cap: '<b>1 · Flujos.</b> El flujo total que llega por la arteria pulmonar es Q̇T (gasto cardiaco). De él, Q̇S va a los alvéolos no ventilados, es decir, al cortocircuito; el resto, Q̇T − Q̇S, atraviesa los alvéolos ventilados. [[K1 s. 66]]' },
       { satir: ['canal superior: CcO₂ · canal inferior: CvO₂'], vur: 'icerik', cap: '<b>2 · Contenidos.</b> La sangre que atraviesa un alvéolo ventilado alcanza el contenido de O₂ propio de la sangre al final del capilar (CcO₂); la que pasa por el cortocircuito conserva el contenido venoso mixto (CvO₂). En la vena pulmonar ambas se mezclan y el contenido arterial es CaO₂. [[K1 s. 65–66]]' },
       { satir: ['QT × CaO₂ = (QT − QS) × CcO₂ + QS × CvO₂'], vur: 'carpim', cap: '<b>3 · Balance de O₂.</b> La cantidad de O₂ en la vena pulmonar debe ser igual a la suma del O₂ procedente de los capilares de los alvéolos ventilados y de los capilares del cortocircuito. [[K1 s. 66]]' },
       { satir: ['QT × CaO₂ = QT × CcO₂ − QS × CcO₂ + QS × CvO₂'], vur: '', cap: '<b>4 · Desarrolle el producto.</b> (Q̇T − Q̇S) × CcO₂ se separa en dos términos. [[K1 s. 66]]' },

@@ -6,8 +6,8 @@ VERI.sorular['fiz23-1'] = {
   no: 1, kok: 'Respecto a la circulación pulmonar y la resistencia vascular pulmonar (RVP):', kagit: 'Paper A · Fisiología, Capítulo 23', kaynak: '[[K1 s. 97–98]]',
   onermeler: [
     { t: 'Con los valores típicos del libro, la RVP equivale aproximadamente a la mitad de la resistencia vascular sistémica (RVS).', d: false, n: 'Falso. La RVP es aproximadamente una décima parte de la RVS: con los valores típicos se calcula una RVP de 160 y una RVS de 1568 dyn·s·cm⁻⁵. [[K1 s. 98]]' },
-    { t: 'Con una PAPm de 15 mmHg, una PCP de 5 mmHg y un gasto cardíaco de 5 L/min, la RVP se calcula en 160 dyn·s·cm⁻⁵.', d: true, n: 'Verdadero. RVP = 80 × (PAPm − PCP) / GC = 80 × (15 − 5) / 5 = 160 dyn·s·cm⁻⁵; el 80 es una constante de conversión de unidades. [[K1 s. 98]]' },
-    { t: 'Todos los valores necesarios para calcular la RVP pueden medirse con un catéter de arteria pulmonar.', d: true, n: 'Verdadero. La PAPm, la PCP y el gasto cardíaco se miden con el CAP. De los valores necesarios para calcular la RVP y la RVS, solo la presión arterial media (PAM) no puede medirse con el CAP. [[K1 s. 98]]' },
+    { t: 'Con una PAPm de 15 mmHg, una PCP de 5 mmHg y un gasto cardiaco de 5 L/min, la RVP se calcula en 160 dyn·s·cm⁻⁵.', d: true, n: 'Verdadero. RVP = 80 × (PAPm − PCP) / GC = 80 × (15 − 5) / 5 = 160 dyn·s·cm⁻⁵; el 80 es una constante de conversión de unidades. [[K1 s. 98]]' },
+    { t: 'Todos los valores necesarios para calcular la RVP pueden medirse con un catéter de arteria pulmonar.', d: true, n: 'Verdadero. La PAPm, la PCP y el gasto cardiaco se miden con el CAP. De los valores necesarios para calcular la RVP y la RVS, solo la presión arterial media (PAM) no puede medirse con el CAP. [[K1 s. 98]]' },
     { t: 'La RVP aumenta a medida que sube la presión arterial pulmonar media.', d: false, n: 'Falso. El aumento de la PAPm reduce de forma notable la RVP: a presión baja se reabren los capilares cerrados (reclutamiento) y a presión alta se dilatan los capilares abiertos (distensión). [[K1 s. 98]]' },
     { t: 'Parte de la sangre venosa de la circulación bronquial, que nutre las vías aéreas de conducción, drena en las venas pulmonares y contribuye al cortocircuito anatómico.', d: true, n: 'Verdadero. Esta sangre con menos oxígeno se mezcla con sangre oxigenada en las venas pulmonares y pasa a la circulación sistémica; es una de las causas del cortocircuito anatómico. [[K1 s. 97]]' },
   ],
@@ -41,13 +41,13 @@ const D23_NAV = [
 
 SAYFALAR['dersler/fizyoloji/23'] = {
   grup: 'dersler', eyebrow: 'Fisiología · Parte 2 · Fisiología respiratoria · Capítulo 23', baslik: 'Circulación pulmonar',
-  lede: 'La circulación pulmonar transporta todo el gasto cardíaco con una presión arterial pulmonar media de solo 15 mmHg. El capítulo trata la estructura de este sistema de baja resistencia, los tres factores que determinan la RVP, la importancia clínica y anestésica de la VPH y el catéter de arteria pulmonar. [[K1 s. 97–101]]',
+  lede: 'La circulación pulmonar transporta todo el gasto cardiaco con una presión arterial pulmonar media de solo 15 mmHg. El capítulo trata la estructura de este sistema de baja resistencia, los tres factores que determinan la RVP, la importancia clínica y anestésica de la VPH y el catéter de arteria pulmonar. [[K1 s. 97–101]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D23_NAV.map(([id, ad], i) => `<button type="button" data-scroll="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
 <section class="wrap blk ders-sec" id="d23-ozellik">
   <h2>¿Qué hace singular a la circulación pulmonar?</h2>
-  <p class="intro">La circulación pulmonar es <b>de baja presión, baja resistencia y alto flujo</b>: todo el gasto cardíaco (5 L/min) atraviesa los pulmones con una presión arterial pulmonar media (PAPm) de solo 15 mmHg. [[K1 s. 97]]</p>
+  <p class="intro">La circulación pulmonar es <b>de baja presión, baja resistencia y alto flujo</b>: todo el gasto cardiaco (5 L/min) atraviesa los pulmones con una presión arterial pulmonar media (PAPm) de solo 15 mmHg. [[K1 s. 97]]</p>
 
   <div class="viz">
     <div class="viz-head"><h3>Estructura: ramificación, capilares y circulación bronquial</h3></div>
@@ -59,7 +59,7 @@ SAYFALAR['dersler/fizyoloji/23'] = {
   <div class="blk-body" style="margin-top:14px">
     <p><b>La presión puede ser baja:</b> a diferencia de la circulación sistémica, la pulmonar no tiene que dirigir la sangre de una región a otra, salvo en la vasoconstricción pulmonar hipóxica (VPH); basta con que la sangre llegue a los vértices. [[K1 s. 97]]</p>
     <p><b>La presión debe ser baja:</b> los capilares pulmonares están rodeados casi por completo de gas alveolar; son muy estrechos (7–10 µm, el hematíe solo pasa deformándose), frágiles y con poco tejido conjuntivo, por lo que se dilatan o colapsan con facilidad. El paso de líquido del capilar al alvéolo (edema pulmonar) depende en parte de la presión transmural, es decir, de la diferencia de presión entre el capilar y el alvéolo. Como la presión alveolar es muy baja, la presión capilar también debe serlo para evitar el edema; el surfactante también contribuye a impedir el paso de líquido. [[K1 s. 97]]</p>
-    <p><b>Circulación bronquial:</b> las vías aéreas de conducción tienen su propia irrigación, que recibe el 3–5% del gasto cardíaco. Una parte de la sangre bronquial con menos oxígeno drena en las venas pulmonares, se mezcla con la sangre oxigenada y pasa a la circulación sistémica: es una de las causas del cortocircuito (shunt) anatómico (capítulo 14). [[K1 s. 97]]</p>
+    <p><b>Circulación bronquial:</b> las vías aéreas de conducción tienen su propia irrigación, que recibe el 3–5% del gasto cardiaco. Una parte de la sangre bronquial con menos oxígeno drena en las venas pulmonares, se mezcla con la sangre oxigenada y pasa a la circulación sistémica: es una de las causas del cortocircuito (shunt) anatómico (capítulo 14). [[K1 s. 97]]</p>
   </div>
   <div class="card clin" style="margin-top:12px">
     <span class="tag clin">Importancia clínica</span>
@@ -89,14 +89,14 @@ SAYFALAR['dersler/fizyoloji/23'] = {
   <p class="intro">La RVP depende de tres factores principales: la presión arterial pulmonar, el volumen pulmonar y la VPH. En cuanto al primer factor, la RVP disminuye de forma notable a medida que aumenta la PAPm. [[K1 s. 98]]</p>
 
   <div class="viz">
-    <div class="viz-head"><h3>Al aumentar el gasto cardíaco: los capilares primero se abren y después se dilatan</h3></div>
+    <div class="viz-head"><h3>Al aumentar el gasto cardiaco: los capilares primero se abren y después se dilatan</h3></div>
     <div data-viz="f23_acilma"></div>
-    <p class="viz-cap" aria-live="polite"><b>Reposo.</b> Gasto cardíaco de 5 L/min, PAPm de 15 mmHg, PCP de 5 mmHg: RVP = 80 × (15 − 5) / 5 = 160 dyn·s·cm⁻⁵. Una parte de los capilares está cerrada. Aumente el gasto cardíaco: primero se abren los capilares cerrados y, cuando todos están abiertos, se dilatan los abiertos; como la RVP desciende, la PAPm solo sube de forma moderada. [[K1 s. 98]]</p>
+    <p class="viz-cap" aria-live="polite"><b>Reposo.</b> Gasto cardiaco de 5 L/min, PAPm de 15 mmHg, PCP de 5 mmHg: RVP = 80 × (15 − 5) / 5 = 160 dyn·s·cm⁻⁵. Una parte de los capilares está cerrada. Aumente el gasto cardiaco: primero se abren los capilares cerrados y, cuando todos están abiertos, se dilatan los abiertos; como la RVP desciende, la PAPm solo sube de forma moderada. [[K1 s. 98]]</p>
     <p class="viz-foot">Modelo esquemático. Los valores en reposo son los del libro [[K1 s. 98]]; las cifras del ejercicio solo indican la dirección. La línea discontinua muestra cuál sería la PAPm si la resistencia fuera constante; el aumento del radio está exagerado.</p>
   </div>
 
   <div class="blk-body" style="margin-top:14px">
-    <p>Existen dos mecanismos: con PAPm baja, la reapertura de capilares cerrados (<b>reclutamiento</b>); con PAPm alta, la dilatación adicional de los capilares abiertos (<b>distensión</b>). Por eso, en el ejercicio el gasto cardíaco aumenta mucho y la PAPm solo sube de forma moderada. [[K1 s. 98]]</p>
+    <p>Existen dos mecanismos: con PAPm baja, la reapertura de capilares cerrados (<b>reclutamiento</b>); con PAPm alta, la dilatación adicional de los capilares abiertos (<b>distensión</b>). Por eso, en el ejercicio el gasto cardiaco aumenta mucho y la PAPm solo sube de forma moderada. [[K1 s. 98]]</p>
     <p>Esta reserva tiene un límite: en los caballos de carreras se alcanza con ejercicio moderado, y el ejercicio intenso puede causar una PAPm muy alta y hemorragia pulmonar. En el ser humano esto no es frecuente. [[K1 s. 99]]</p>
   </div>
 </section>
@@ -153,7 +153,7 @@ SAYFALAR['dersler/fizyoloji/23'] = {
 
   <div class="blk-body" style="margin-top:14px">
     <p><b>Regional.</b> En la neumonía, la VPH aumenta la resistencia de las arteriolas próximas a los alvéolos hipóxicos y reduce el desajuste V̇/Q̇. En la insuficiencia ventricular izquierda aumentan la presión telediastólica del ventrículo izquierdo y la presión venosa pulmonar; por el efecto de las zonas de West, la presión venosa es mayor en las bases y allí produce edema. Cuando los alvéolos basales se vuelven hipóxicos, la VPH dirige la sangre a los vértices: en el edema cardiogénico, <b>desvío hacia los lóbulos superiores</b>. [[K1 s. 100]]</p>
-    <p><b>Generalizada.</b> En el feto los pulmones no están expandidos y la PAO₂ es cero: por la VPH generalizada solo el 10% del gasto cardíaco fetal pasa por los pulmones y la sangre se dirige al conducto arterioso. Con la primera respiración el O₂ entra en los alvéolos, la RVP desciende de forma drástica y el flujo pulmonar aumenta. [[K1 s. 99]] En el síndrome de dificultad respiratoria del recién nacido, el déficit de surfactante aumenta la tensión superficial, causa atelectasia generalizada y dificulta mucho la primera respiración; la RVP, que la VPH mantiene alta, perjudica la perfusión alveolar y los neumocitos mueren. La barrera formada por los neumocitos necróticos (membrana hialina, por su aspecto histopatológico) altera la difusión y aumenta la VPH: círculo vicioso. [[K1 s. 99–100]]</p>
+    <p><b>Generalizada.</b> En el feto los pulmones no están expandidos y la PAO₂ es cero: por la VPH generalizada solo el 10% del gasto cardiaco fetal pasa por los pulmones y la sangre se dirige al conducto arterioso. Con la primera respiración el O₂ entra en los alvéolos, la RVP desciende de forma drástica y el flujo pulmonar aumenta. [[K1 s. 99]] En el síndrome de dificultad respiratoria del recién nacido, el déficit de surfactante aumenta la tensión superficial, causa atelectasia generalizada y dificulta mucho la primera respiración; la RVP, que la VPH mantiene alta, perjudica la perfusión alveolar y los neumocitos mueren. La barrera formada por los neumocitos necróticos (membrana hialina, por su aspecto histopatológico) altera la difusión y aumenta la VPH: círculo vicioso. [[K1 s. 99–100]]</p>
     <p>A gran altitud, la baja presión barométrica produce vasoconstricción y venoconstricción en todo el pulmón; la venoconstricción interviene en el edema pulmonar de las grandes alturas (capítulo 87). Parte de la VPH es también una respuesta a la hipoxemia arterial: en algunos pacientes con hipoxemia arterial por enfermedad pulmonar crónica (fibrosis pulmonar, EPOC) se desarrollan hipertensión arterial pulmonar e insuficiencia ventricular derecha (cor pulmonale) atribuidas a la VPH generalizada. [[K1 s. 100]]</p>
     <p><b>Factores modificadores.</b> La acidosis y la hipercapnia aumentan la VPH; la alcalosis, la hipocapnia, los vasodilatadores (nitratos, nitroprusiato sódico, NO), los broncodilatadores y los anestésicos volátiles la reducen. [[K1 s. 100]]</p>
   </div>
@@ -186,7 +186,7 @@ SAYFALAR['dersler/fizyoloji/23'] = {
     <div class="viz-head"><h3>Hacer flotar el CAP: onda de presión según avanza la punta</h3></div>
     <div data-viz="f23_pac"></div>
     <p class="viz-cap" aria-live="polite"><b>Aurícula derecha.</b> Onda auricular de baja presión: ondas a, c y v, con una media de aproximadamente 2 mmHg. Infle el balón y avance el catéter paso a paso. [[K1 s. 98, 101, 166]]</p>
-    <p class="viz-foot">Morfologías de onda esquemáticas; frecuencia cardíaca de 60 lpm. El libro indica una presión auricular derecha de 2 mmHg y una PCP de 5 mmHg [[K1 s. 98]], así como una presión arterial pulmonar de 25/8 mmHg (media de 15) [[K1 s. 146]]; la presión del ventrículo derecho, los detalles de las ondas y las profundidades son aproximados.</p>
+    <p class="viz-foot">Morfologías de onda esquemáticas; frecuencia cardiaca de 60 lpm. El libro indica una presión auricular derecha de 2 mmHg y una PCP de 5 mmHg [[K1 s. 98]], así como una presión arterial pulmonar de 25/8 mmHg (media de 15) [[K1 s. 146]]; la presión del ventrículo derecho, los detalles de las ondas y las profundidades son aproximados.</p>
   </div>
 
   <div class="blk-body" style="margin-top:14px">
@@ -196,7 +196,7 @@ SAYFALAR['dersler/fizyoloji/23'] = {
   <div class="card clin" style="margin-top:12px">
     <span class="tag clin">Importancia clínica</span>
     <h3 style="margin-top:8px">Usos y por qué ha disminuido su empleo</h3>
-    <p>El CAP se utiliza en el diagnóstico (p. ej., hipertensión pulmonar, síndrome de dificultad respiratoria aguda), en la medición hemodinámica (p. ej., gasto cardíaco, saturación venosa mixta de O₂) y en el tratamiento (p. ej., aspiración de aire en caso de embolia aérea). Pese a su amplio uso en el paciente crítico, su empleo ha disminuido: no se ha demostrado que reduzca la mortalidad en la población general de cuidados intensivos de adultos y tiene complicaciones graves como infección del catéter, infarto pulmonar y rotura de la arteria pulmonar. [[K1 s. 101]]</p>
+    <p>El CAP se utiliza en el diagnóstico (p. ej., hipertensión pulmonar, síndrome de dificultad respiratoria aguda), en la medición hemodinámica (p. ej., gasto cardiaco, saturación venosa mixta de O₂) y en el tratamiento (p. ej., aspiración de aire en caso de embolia aérea). Pese a su amplio uso en el paciente crítico, su empleo ha disminuido: no se ha demostrado que reduzca la mortalidad en la población general de cuidados intensivos de adultos y tiene complicaciones graves como infección del catéter, infarto pulmonar y rotura de la arteria pulmonar. [[K1 s. 101]]</p>
   </div>
 </section>
 
@@ -213,7 +213,7 @@ SAYFALAR['dersler/fizyoloji/23'] = {
   <div class="card soe-soru"><span class="tag basic">Pregunta de apertura · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«Compare la circulación pulmonar con la sistémica. ¿Qué factores determinan la resistencia vascular pulmonar? ¿Qué importancia tiene la vasoconstricción pulmonar hipóxica en la anestesia con ventilación unipulmonar?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de un SOE 1. Tiempo de preparación: 10 minutos.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
-    <li><b>Marco.</b> Baja presión, baja resistencia, alto flujo: todo el gasto cardíaco (5 L/min) pasa con una PAPm de 15 mmHg; la presión arterial pulmonar es 25/8 y la sistémica, 140/80 mmHg. La presión puede ser baja (no hay que dirigir la sangre, basta con llegar a los vértices) y debe serlo (capilares frágiles rodeados de gas alveolar; presión transmural y edema). [[K1 s. 97, 146]]</li>
+    <li><b>Marco.</b> Baja presión, baja resistencia, alto flujo: todo el gasto cardiaco (5 L/min) pasa con una PAPm de 15 mmHg; la presión arterial pulmonar es 25/8 y la sistémica, 140/80 mmHg. La presión puede ser baja (no hay que dirigir la sangre, basta con llegar a los vértices) y debe serlo (capilares frágiles rodeados de gas alveolar; presión transmural y edema). [[K1 s. 97, 146]]</li>
     <li><b>Con cifras.</b> Ley de Darcy: resistencia = diferencia de presión / flujo. RVP = 80 × (PAPm − PCP) / GC = 160 dyn·s·cm⁻⁵; RVS = 80 × (PAM − presión de la aurícula derecha) / GC = 1568 dyn·s·cm⁻⁵; la RVP es aproximadamente una décima parte de la RVS; todos los valores, salvo la PAM, se miden con el CAP. [[K1 s. 98]]</li>
     <li><b>Factor 1, presión arterial pulmonar.</b> A medida que aumenta la PAPm, la RVP desciende: a presión baja, apertura de capilares (reclutamiento); a presión alta, dilatación de capilares (distensión); en el ejercicio la PAPm solo sube de forma moderada. Tiene un límite: hemorragia pulmonar en los caballos de carreras con ejercicio intenso. [[K1 s. 98–99]]</li>
     <li><b>Factor 2, volumen pulmonar.</b> Los capilares alveolares se comprimen con la presión alveolar y se estiran a volumen alto; los vasos extraalveolares se abren por tracción radial y se estrechan a volumen bajo. El resultado es una curva en U: la RVP es mínima en la CRF y disminuye el trabajo del ventrículo derecho. [[K1 s. 99]]</li>
@@ -230,7 +230,7 @@ SAYFALAR['dersler/fizyoloji/23'] = {
 <section class="wrap blk ders-sec" id="d23-ozet">
   <h2>Resumen</h2>
   <ul class="ozet">
-    <li>La circulación pulmonar es de baja presión, baja resistencia y alto flujo: todo el gasto cardíaco pasa con una PAPm de 15 mmHg; la presión capilar baja es imprescindible para evitar el edema. [[K1 s. 97]]</li>
+    <li>La circulación pulmonar es de baja presión, baja resistencia y alto flujo: todo el gasto cardiaco pasa con una PAPm de 15 mmHg; la presión capilar baja es imprescindible para evitar el edema. [[K1 s. 97]]</li>
     <li>La circulación bronquial (3–5% del GC) nutre las vías aéreas de conducción; una parte de su sangre venosa drena en las venas pulmonares y se suma al cortocircuito anatómico; su pérdida en el trasplante se asocia a bronquiolitis obliterante isquémica. [[K1 s. 97]]</li>
     <li>RVP = 80 × (PAPm − PCP) / GC ≈ 160 dyn·s·cm⁻⁵, RVS ≈ 1568 dyn·s·cm⁻⁵: la RVP es aproximadamente una décima parte de la RVS. [[K1 s. 98]]</li>
     <li>A medida que aumenta la PAPm, la RVP desciende: reclutamiento a presión baja, distensión a presión alta; en el ejercicio la PAPm solo sube de forma moderada. [[K1 s. 98]]</li>

@@ -44,7 +44,7 @@ SAYFALAR['dersler/farmakoloji/03a'] = {
 <section class="wrap blk ders-sec" id="a03a-hedef">
 <h2>¿Sobre qué diana actúa un fármaco?</h2>
 <p>El efecto puede derivar de las propiedades fisicoquímicas del fármaco o ser sumamente específico y estereoselectivo para una proteína. [[K3 s. 26]]</p>
-<div class="viz"><div class="viz-head"><h3>Dos consecuencias de la inhibición de la ECA</h3></div><template data-aciklama="anj">El ramipril reduce la conversión de angiotensina I en II. [[K3 s. 26]] El efecto terapéutico en la hipertensión y la insuficiencia cardíaca depende de la disminución de angiotensina II. [[K3 s. 26]]</template>
+<div class="viz"><div class="viz-head"><h3>Dos consecuencias de la inhibición de la ECA</h3></div><template data-aciklama="anj">El ramipril reduce la conversión de angiotensina I en II. [[K3 s. 26]] El efecto terapéutico en la hipertensión y la insuficiencia cardiaca depende de la disminución de angiotensina II. [[K3 s. 26]]</template>
 <template data-aciklama="bra">También se enlentece la conversión de bradicinina en fragmentos inactivos, y la bradicinina acumulada puede causar tos persistente. [[K3 s. 26]]</template>
 <div data-viz="a03a_ace"></div><p class="viz-cap"></p><p class="viz-foot">Esquemático/cualitativo. [[K3 s. 26]]</p></div>
 <p>Las enzimas son catalizadores biológicos y la mayoría de los fármacos que actúan sobre ellas son inhibidores. [[K3 s. 26]] En la figura, siga el efecto del ramipril, un inhibidor de la enzima convertidora de angiotensina (ECA): al enlentecerse la conversión, el sustrato se acumula y el producto disminuye. [[K3 s. 26]]</p>
@@ -109,7 +109,7 @@ SAYFALAR['dersler/farmakoloji/03a'] = {
 <div class="cols"><div class="card"><h3>AMPc y contracción</h3>
 <ul><li>El AMPc producido por la adenilil ciclasa es el mensajero común de diversos estímulos extracelulares. [[K3 s. 31]]</li>
 <li>La proteína cinasa A tiene dos unidades reguladoras (R) y dos catalíticas (C). [[K3 s. 31]] Cuando el AMPc se une a R, la C activa liberada puede modificar la síntesis de proteínas, la activación génica o la permeabilidad iónica. [[K3 s. 31]]</li>
-<li>Las fosfodiesterasas (PDE) degradan el AMPc. [[K3 s. 31]] De las cinco isoenzimas que trata el libro, la más importante en el músculo cardíaco es la PDE III. [[K3 s. 31]] La teofilina y la enoximona aumentan el AMPc intracelular al inhibir las PDE. [[K3 s. 31]]</li>
+<li>Las fosfodiesterasas (PDE) degradan el AMPc. [[K3 s. 31]] De las cinco isoenzimas que trata el libro, la más importante en el músculo cardiaco es la PDE III. [[K3 s. 31]] La teofilina y la enoximona aumentan el AMPc intracelular al inhibir las PDE. [[K3 s. 31]]</li>
 <li>Para obtener inotropismo positivo, los agonistas β-adrenérgicos o el glucagón, no adrenérgico, aumentan la producción de AMPc, mientras que la milrinona reduce su degradación al inhibir la PDE III. [[K3 s. 31]]</li></ul></div>
 <div class="card"><h3>De un lípido a dos mensajeros</h3><ul>
 <li>La fosfolipasa C estimulada por la Gq escinde el fosfatidilinositol 4,5-bisfosfato (PIP₂), lípido de membrana, en inositol trifosfato (IP₃) y diacilglicerol (DAG). [[K3 s. 31]]</li>

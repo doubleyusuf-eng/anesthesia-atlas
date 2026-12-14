@@ -94,7 +94,7 @@ ${sekil('denge','El mismo vaso, dos señales que se oponen','154–158')}
 <h2>Beneficio y riesgo según el órgano</h2>
 <p class="intro">La consecuencia de la pérdida de prostaglandinas depende del tejido: en el riñón puede fallar la perfusión y en el intestino, la defensa de la mucosa. [[K3 s. 156–157]]</p>
 ${sekil('bobrek','¿Cómo se protege el riñón frente a la vasoconstricción?','157')}
-<p>Al valorar el efecto renal, tenga en cuenta también la retención de líquidos y la insuficiencia cardíaca que esta puede desencadenar. [[K3 s. 157]]</p>
+<p>Al valorar el efecto renal, tenga en cuenta también la retención de líquidos y la insuficiencia cardiaca que esta puede desencadenar. [[K3 s. 157]]</p>
 <div class="cols"><div class="card"><h3>Aparato digestivo</h3><ul>
 <li>El moco, el bicarbonato, la rápida renovación celular y la abundante irrigación protegen la mucosa del ácido y de las enzimas. [[K3 s. 156]]</li>
 <li>Las prostaglandinas sustentan la mayoría de estas defensas. [[K3 s. 156]] Con el uso prolongado, las erosiones, frecuentes también fuera del estómago, pueden causar dolor leve, anemia ferropénica o hemorragia mortal. [[K3 s. 156]]</li>
@@ -102,7 +102,7 @@ ${sekil('bobrek','¿Cómo se protege el riñón frente a la vasoconstricción?',
 <li>El riesgo de efectos adversos gastrointestinales (GI) graves es más alto con ketorolaco y piroxicam, intermedio con diclofenaco y naproxeno, y más bajo con ibuprofeno (&lt; 1,2 g/día). [[K3 s. 156–157]]</li>
 <li>El riesgo GI de los inhibidores de la COX-2 es menor que el de los fármacos no selectivos. [[K3 s. 157]]</li></ul></div>
 <div class="card"><h3>Corazón y vasos</h3><ul>
-<li>Entre los eventos mayores figuran el infarto de miocardio, el ictus, la fibrilación auricular y la insuficiencia cardíaca. [[K3 s. 157]]</li>
+<li>Entre los eventos mayores figuran el infarto de miocardio, el ictus, la fibrilación auricular y la insuficiencia cardiaca. [[K3 s. 157]]</li>
 <li>El diclofenaco (150 mg/día) y el ibuprofeno (2,4 g/día) conllevan un riesgo similar al de los inhibidores de la COX-2 en cuanto a eventos coronarios mayores. [[K3 s. 157]]</li>
 <li>En 1000 pacientes tratados durante un año cabe esperar tres eventos coronarios adicionales, uno de ellos mortal. [[K3 s. 157]] Según las advertencias que recoge el libro, no existe una duración de uso exenta de aumento del riesgo. [[K3 s. 157]]</li>
 <li>El riesgo de ictus parece mayor en los varones más jóvenes y en quienes tienen antecedentes de ictus o de accidente isquémico transitorio (AIT). [[K3 s. 157]]</li></ul></div>

@@ -63,7 +63,7 @@
       nokta(443, 179, 'Fuente de luz', 'La fuente ilumina el dedo con luz roja e infrarroja. [[K6 s. 270]]'),
       nokta(437, 276, 'Dedo', 'En la sístole aumenta el volumen de sangre en arterias y arteriolas. [[K6 s. 271]]'),
       nokta(445, 364, 'Fotodetector', 'El fotodetector capta la luz que atraviesa el dedo. [[K6 s. 270–271]]'),
-      nokta(940, 264, 'Conexión al monitor', 'Junto con la saturación estimada, el monitor también puede mostrar la frecuencia cardíaca. [[K6 s. 270]]'),
+      nokta(940, 264, 'Conexión al monitor', 'Junto con la saturación estimada, el monitor también puede mostrar la frecuencia cardiaca. [[K6 s. 270]]'),
     ] }],
   });
 
@@ -156,7 +156,7 @@
   }
   VIZ.fk15b_nabiz = el => SEKIL.sahne(el, {
     baslik: 'Lumen arterial y variación de la luz transmitida con el tiempo', vb: [570, 185], vbDar: [330, 320],
-    hareket: true, sure: 5, secenek: secim('Ciclo cardíaco', ['Ciclo', 'Sístole', 'Diástole']),
+    hareket: true, sure: 5, secenek: secim('Ciclo cardiaco', ['Ciclo', 'Sístole', 'Diástole']),
     ciz(S, t, p) {
       const faz = p.secili === 'Sístole' ? 0.31 : p.secili === 'Diástole' ? 0 : t / 5;
       const x0 = S.dar ? 26 : 253, y0 = S.dar ? 207 : 49, w = S.w - x0 - 18;

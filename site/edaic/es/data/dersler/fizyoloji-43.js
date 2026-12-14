@@ -27,7 +27,7 @@ VERI.sorular['fiz43-3'] = {
   onermeler: [
     { t: 'La anemia reduce el V̇O₂ pico al disminuir la capacidad de transporte de O₂ de la sangre.', d: true, n: 'Verdadero. La capacidad de transporte de O₂ de la sangre es uno de los factores que determinan el aporte de O₂ a los músculos. [[K1 s. 186]]' },
     { t: 'En el paciente sin enfermedad pulmonar grave, la capacidad de ejercicio está limitada con mayor frecuencia por el aparato respiratorio.', d: false, n: 'Falso. Salvo en la enfermedad pulmonar grave, el aparato respiratorio casi nunca limita la capacidad de ejercicio: el aumento de V̇E supera con creces el del GC y el paso de O₂ no suele estar limitado por la difusión. [[K1 s. 186]]' },
-    { t: 'En el paciente que toma un β-bloqueante, el V̇O₂ pico está reducido en consecuencia.', d: true, n: 'Verdadero. Los β-bloqueantes limitan el gasto cardíaco. [[K1 s. 186]]' },
+    { t: 'En el paciente que toma un β-bloqueante, el V̇O₂ pico está reducido en consecuencia.', d: true, n: 'Verdadero. Los β-bloqueantes limitan el gasto cardiaco. [[K1 s. 186]]' },
     { t: '1 MET equivale aproximadamente a un V̇O₂ de 3,5 mL kg⁻¹ min⁻¹ en el paciente en ayunas y en reposo.', d: true, n: 'Verdadero. Esta relación permite convertir los MET en V̇O₂. [[K1 s. 186]]' },
     { t: 'Poder subir cinco pisos de escaleras (≈ 8 MET) se asocia a una mortalidad perioperatoria mínima.', d: true, n: 'Verdadero. No poder subir un piso (≈ 3 MET) se asocia a un riesgo alto, y subir dos pisos (≈ 4 MET) sin parar, a un riesgo bajo. [[K1 s. 186]]' },
   ],
@@ -87,7 +87,7 @@ SAYFALAR['dersler/fizyoloji/43'] = {
     <p class="viz-foot">Montaje esquemático.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>Se miden: la potencia (W); el intercambio gaseoso metabólico (V̇O₂, producción de CO₂ V̇CO₂ y cociente de intercambio respiratorio = V̇CO₂/V̇O₂); las mediciones ventilatorias (saturación de O₂, ventilación minuto V̇E, volumen corriente VT, frecuencia respiratoria, equivalentes ventilatorios de O₂ y de CO₂ V̇E/V̇O₂ y V̇E/V̇CO₂); y las mediciones cardiovasculares (frecuencia cardíaca, cambios del segmento ST en el ECG, presión arterial no invasiva). Los datos se representan en un formato estándar llamado gráfico de nueve paneles. [[K1 s. 185–186]]</p>
+    <p>Se miden: la potencia (W); el intercambio gaseoso metabólico (V̇O₂, producción de CO₂ V̇CO₂ y cociente de intercambio respiratorio = V̇CO₂/V̇O₂); las mediciones ventilatorias (saturación de O₂, ventilación minuto V̇E, volumen corriente VT, frecuencia respiratoria, equivalentes ventilatorios de O₂ y de CO₂ V̇E/V̇O₂ y V̇E/V̇CO₂); y las mediciones cardiovasculares (frecuencia cardiaca, cambios del segmento ST en el ECG, presión arterial no invasiva). Los datos se representan en un formato estándar llamado gráfico de nueve paneles. [[K1 s. 185–186]]</p>
     <p>Una ventaja de la CPET es que suele aportar datos útiles incluso del paciente que no puede completar las demás pruebas, por ejemplo por enfermedad vascular periférica. [[K1 s. 186]]</p>
   </div>
 </section>
@@ -109,7 +109,7 @@ SAYFALAR['dersler/fizyoloji/43'] = {
 
 <section class="wrap blk ders-sec" id="d43-sinir">
   <h2>¿Qué limita el ejercicio?</h2>
-  <p class="intro">La limitación suele ser multifactorial: el aporte de O₂ a los músculos y el gasto cardíaco son determinantes; el aparato respiratorio, en cambio, casi nunca limita el ejercicio, salvo en la enfermedad pulmonar grave. [[K1 s. 186]]</p>
+  <p class="intro">La limitación suele ser multifactorial: el aporte de O₂ a los músculos y el gasto cardiaco son determinantes; el aparato respiratorio, en cambio, casi nunca limita el ejercicio, salvo en la enfermedad pulmonar grave. [[K1 s. 186]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Vía del O₂ del pulmón al músculo: ¿dónde está el cuello de botella?</h3></div>
     <div data-viz="f43_zincir"></div>
@@ -118,9 +118,9 @@ SAYFALAR['dersler/fizyoloji/43'] = {
   </div>
   <div class="blk-body" style="margin-top:16px">
     <p>La anemia reduce la capacidad de transporte de O₂ de la sangre y disminuye el V̇O₂ pico. En el ejercicio normal y en los deportistas, el factor limitante es probablemente la densidad capilar muscular; por eso los deportistas entrenan en altitud. La hipoxemia estimula con fuerza el factor de crecimiento endotelial vascular (VEGF), con lo que aumentan la vascularización muscular y el V̇O₂ pico; además provoca la secreción de eritropoyetina y eleva el hematocrito. [[K1 s. 186]]</p>
-    <p>En la enfermedad cardiovascular, el corazón puede no aumentar el gasto cardíaco (GC) lo suficiente para las necesidades crecientes de los músculos; el V̇O₂ pico también es bajo en quienes toman un fármaco que limita el GC (p. ej., un β-bloqueante). El aparato respiratorio no limita el ejercicio porque el aumento de V̇E supera con creces el del GC y el paso de O₂ a través de la barrera alvéolo-capilar no suele estar limitado por la difusión (Capítulo 10). [[K1 s. 186]]</p>
+    <p>En la enfermedad cardiovascular, el corazón puede no aumentar el gasto cardiaco (GC) lo suficiente para las necesidades crecientes de los músculos; el V̇O₂ pico también es bajo en quienes toman un fármaco que limita el GC (p. ej., un β-bloqueante). El aparato respiratorio no limita el ejercicio porque el aumento de V̇E supera con creces el del GC y el paso de O₂ a través de la barrera alvéolo-capilar no suele estar limitado por la difusión (Capítulo 10). [[K1 s. 186]]</p>
   </div>
-  <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> Se acepta en general que el principal factor limitante del V̇O₂ máx en la persona sana es el gasto cardíaco máximo, es decir, el aporte central de O₂. La densidad capilar muscular y la extracción periférica de O₂ contribuyen en menor medida.</div>
+  <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> Se acepta en general que el principal factor limitante del V̇O₂ máx en la persona sana es el gasto cardiaco máximo, es decir, el aporte central de O₂. La densidad capilar muscular y la extracción periférica de O₂ contribuyen en menor medida.</div>
 </section>
 
 <section class="wrap blk ders-sec" id="d43-met">
@@ -154,7 +154,7 @@ SAYFALAR['dersler/fizyoloji/43'] = {
     <li><b>Por qué.</b> La respuesta al estrés es proporcional a la gravedad del traumatismo y aumenta el V̇O₂; el paciente con escasa reserva fisiológica no puede aumentar el aporte de O₂. Factores: la intervención, las enfermedades concomitantes y la aptitud física. Objetivos: informar al paciente, orientar la decisión del equipo (p. ej., EVAR) y planificar los cuidados posoperatorios (cama de cuidados intermedios). [[K1 s. 185]]</li>
     <li><b>Interrogatorio clínico y DASI.</b> Las preguntas sobre la marcha y las escaleras son subjetivas y el paciente sobrestima su tolerancia al ejercicio. DASI: 12 preguntas ponderadas en MET; &lt; 4 MET, riesgo alto. [[K1 s. 185]]</li>
     <li><b>Prueba de marcha en lanzadera.</b> Conos separados 9 m, tiempo cada vez más corto; &lt; 250 m, riesgo aumentado. Barata, pero puede no ser factible en amputación, enfermedad vascular periférica o artrosis de cadera o rodilla. [[K1 s. 185]]</li>
-    <li><b>CPET.</b> Patrón oro; trabajo creciente en bicicleta con freno electromagnético, &gt; 5000 mediciones en 10 min: potencia, V̇O₂, V̇CO₂, RER, mediciones y equivalentes ventilatorios, frecuencia cardíaca, ST, presión arterial; gráfico de nueve paneles. Aporta datos también en el paciente que no puede caminar. [[K1 s. 185–186]]</li>
+    <li><b>CPET.</b> Patrón oro; trabajo creciente en bicicleta con freno electromagnético, &gt; 5000 mediciones en 10 min: potencia, V̇O₂, V̇CO₂, RER, mediciones y equivalentes ventilatorios, frecuencia cardiaca, ST, presión arterial; gráfico de nueve paneles. Aporta datos también en el paciente que no puede caminar. [[K1 s. 185–186]]</li>
     <li><b>Valores.</b> El V̇O₂ aumenta linealmente; UA &lt; 10,2 y V̇O₂ pico &lt; 15 mL kg⁻¹ min⁻¹, riesgo alto; pico normal 25–40. El pico es la reserva fisiológica; en el deportista, la meseta = V̇O₂ máx. [[K1 s. 186]]</li>
     <li><b>Factores limitantes y MET.</b> Anemia, densidad capilar, GC (cardiopatía, β-bloqueante); el aparato respiratorio no limita salvo en la enfermedad pulmonar grave. 1 MET = 3,5 mL kg⁻¹ min⁻¹; 1 piso ≈ 3, 2 pisos ≈ 4, 5 pisos ≈ 8 MET. [[K1 s. 186]]</li>
   </ol>

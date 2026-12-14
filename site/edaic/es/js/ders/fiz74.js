@@ -112,8 +112,8 @@
   const D74_sonuc = [
     { title: 'Hipovolemia', labels: [[0, 'Taquicardia'], [2, 'Hipotensión'], [3, 'Oliguria']], metin: 'En la hemorragia aguda el cuadro es de hipovolemia: taquicardia, hipotensión, oliguria. [[K1 s. 357]]' },
     { title: 'Anemia crónica leve', labels: [[4, 'Cansancio'], [1, 'Disnea de esfuerzo']], metin: 'En la anemia crónica leve hay cansancio y disnea de esfuerzo; lo importante es la causa subyacente (p. ej., carcinoma de colon). [[K1 s. 357]]' },
-    { title: 'Anemia crónica grave', labels: [[0, ['GC ↑', 'Palpitaciones']]], metin: 'Cuando disminuye la capacidad de transporte de O₂, el gasto cardíaco debe aumentar; el paciente nota palpitaciones. [[K1 s. 357]]' },
-    { title: 'Enf. arterial + anemia', labels: [[0, 'Angina'], [5, 'Claudicación'], [0, ['Insuficiencia', 'cardíaca de alto gasto']]], metin: 'En quien ya tiene enfermedad coronaria o arterial periférica aparecen angina o claudicación; puede desarrollarse insuficiencia cardíaca de gasto elevado. [[K1 s. 357]]' }
+    { title: 'Anemia crónica grave', labels: [[0, ['GC ↑', 'Palpitaciones']]], metin: 'Cuando disminuye la capacidad de transporte de O₂, el gasto cardiaco debe aumentar; el paciente nota palpitaciones. [[K1 s. 357]]' },
+    { title: 'Enf. arterial + anemia', labels: [[0, 'Angina'], [5, 'Claudicación'], [0, ['Insuficiencia', 'cardiaca de alto gasto']]], metin: 'En quien ya tiene enfermedad coronaria o arterial periférica aparecen angina o claudicación; puede desarrollarse insuficiencia cardiaca de gasto elevado. [[K1 s. 357]]' }
   ];
   D74_VIZ.f74_sonuc = el => SEKIL.sahne(el, {
     baslik: 'Hallazgos orgánicos de la anemia', vb: [640, 380], vbDar: [360, 400],

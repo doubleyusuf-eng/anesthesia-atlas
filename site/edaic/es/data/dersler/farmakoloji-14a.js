@@ -58,8 +58,8 @@ SAYFALAR['dersler/farmakoloji/14a'] = {
 
 <section class="wrap blk ders-sec" id="a14a-fentolamin">
 <h2>Fentolamina</h2><p class="intro">La fentolamina, descrita como una imidazolona, es un α-bloqueante competitivo y no selectivo. [[K3 s. 226]] Su afinidad por el receptor α₁ es el triple de su afinidad por α₂. [[K3 s. 226]]</p>
-<ul><li>El bloqueo α₁ dilata los vasos y reduce la presión arterial. [[K3 s. 226]]</li><li>Con el bloqueo α₂ se facilita la liberación de noradrenalina, y aumentan la frecuencia cardíaca y el gasto cardíaco. [[K3 s. 226]]</li></ul>
-<div class="viz"><div class="viz-head"><h3>¿Por qué aumenta el gasto cardíaco mientras desciende la presión?</h3></div><div data-viz="a14a_fentolamin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Esquemático/cualitativo · Contribución de los dos receptores al bloqueo. [[K3 s. 226]]</p></div>
+<ul><li>El bloqueo α₁ dilata los vasos y reduce la presión arterial. [[K3 s. 226]]</li><li>Con el bloqueo α₂ se facilita la liberación de noradrenalina, y aumentan la frecuencia cardiaca y el gasto cardiaco. [[K3 s. 226]]</li></ul>
+<div class="viz"><div class="viz-head"><h3>¿Por qué aumenta el gasto cardiaco mientras desciende la presión?</h3></div><div data-viz="a14a_fentolamin"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Esquemático/cualitativo · Contribución de los dos receptores al bloqueo. [[K3 s. 226]]</p></div>
 <div class="a14a-kartlar"><div class="card"><h3>Presentación y tiempos</h3><ul>
 <li>1 ml de la solución clara, de color amarillo pálido, contiene 10 mg de mesilato de fentolamina. [[K3 s. 226]]</li>
 <li>La dosis intravenosa (IV) de 1–5 mg se ajusta según el efecto. [[K3 s. 226]] El efecto comienza en 1–2 minutos y dura 5–20 minutos. [[K3 s. 226]]</li></ul></div>
@@ -84,11 +84,11 @@ SAYFALAR['dersler/farmakoloji/14a'] = {
 <li>La dosis IV habitual es de 1 mg/kg/día, administrada en infusión lenta por catéter central en al menos 200 ml de suero fisiológico al 0,9%. [[K3 s. 227]]</li></ul></div>
 <div class="card"><h3>Indicaciones</h3><ul>
 <li>Antes de la cirugía del feocromocitoma permite la expansión del volumen intravascular. [[K3 s. 227]]</li>
-<li>Se usa en el período perioperatorio en algunos recién nacidos sometidos a cirugía cardíaca y también en las crisis hipertensivas. [[K3 s. 227]]</li>
+<li>Se usa en el periodo perioperatorio en algunos recién nacidos sometidos a cirugía cardiaca y también en las crisis hipertensivas. [[K3 s. 227]]</li>
 <li>A veces es un tratamiento coadyuvante en el shock grave. [[K3 s. 227]]</li></ul></div>
 <div class="card"><h3>Circulación y sobredosis</h3><ul>
 <li>La hipotensión puede ser ortostática y la taquicardia refleja es típica. [[K3 s. 228]] Para limitar la taquicardia puede ser necesario el bloqueo β. [[K3 s. 227]]</li>
-<li>Aumentan el gasto cardíaco y el flujo sanguíneo de la piel y de las vísceras. [[K3 s. 228]] El mayor flujo en la mucosa nasal causa congestión nasal. [[K3 s. 228]]</li>
+<li>Aumentan el gasto cardiaco y el flujo sanguíneo de la piel y de las vísceras. [[K3 s. 228]] El mayor flujo en la mucosa nasal causa congestión nasal. [[K3 s. 228]]</li>
 <li>En la sobredosis se usa noradrenalina. [[K3 s. 228]] Los efectos β sin oposición de la adrenalina agravan la hipotensión y la taquicardia. [[K3 s. 228]]</li></ul></div>
 <div class="card"><h3>Otros efectos</h3><ul>
 <li>Suele producir sedación marcada, y se han notificado convulsiones tras una infusión IV rápida. [[K3 s. 228]]</li>
@@ -101,13 +101,13 @@ SAYFALAR['dersler/farmakoloji/14a'] = {
 
 <section class="wrap blk ders-sec" id="a14a-selektif">
 <h2>Bloqueo selectivo · Prazosina y yohimbina</h2><p class="intro">La prazosina, un derivado de la quinazolina, es muy selectiva para α₁. [[K3 s. 228]] La yohimbina, en cambio, bloquea el receptor α₂. [[K3 s. 229]]</p>
-<ul><li>Con prazosina se dilatan arterias y venas y disminuye la resistencia vascular sistémica. El descenso más marcado se da en la presión diastólica. [[K3 s. 228]]</li><li>Con yohimbina pueden aumentar la frecuencia cardíaca y la presión arterial. También puede aparecer hipotensión ortostática. [[K3 s. 229]]</li></ul>
+<ul><li>Con prazosina se dilatan arterias y venas y disminuye la resistencia vascular sistémica. El descenso más marcado se da en la presión diastólica. [[K3 s. 228]]</li><li>Con yohimbina pueden aumentar la frecuencia cardiaca y la presión arterial. También puede aparecer hipotensión ortostática. [[K3 s. 229]]</li></ul>
 <div class="viz"><div class="viz-head"><h3>¿Cómo cambia la respuesta circulatoria según el fármaco elegido?</h3></div><div data-viz="a14a_selektif"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Esquemático/cualitativo · Comparación de las respuestas circulatorias. [[K3 s. 228–229]]</p></div>
 <div class="a14a-kartlar"><div class="card"><h3>Prazosina · Uso y dosis</h3><ul>
-<li>Se usa en la hipertensión esencial, la insuficiencia cardíaca congestiva, el síndrome de Raynaud y la hipertrofia prostática benigna. [[K3 s. 228]]</li>
+<li>Se usa en la hipertensión esencial, la insuficiencia cardiaca congestiva, el síndrome de Raynaud y la hipertrofia prostática benigna. [[K3 s. 228]]</li>
 <li>Los comprimidos son de 0,5–2 mg. [[K3 s. 228]] Se empieza con 0,5 mg tres veces al día y la dosis diaria puede aumentarse hasta 20 mg. [[K3 s. 228]]</li></ul></div>
 <div class="card"><h3>Prazosina · Efectos clínicos</h3><ul>
-<li>La primera dosis puede causar hipotensión postural grave y síncope. [[K3 s. 228]] En la insuficiencia cardíaca, el gasto cardíaco puede aumentar al descender las presiones de llenado. [[K3 s. 228]]</li>
+<li>La primera dosis puede causar hipotensión postural grave y síncope. [[K3 s. 228]] En la insuficiencia cardiaca, el gasto cardiaco puede aumentar al descender las presiones de llenado. [[K3 s. 228]]</li>
 <li>La relajación del trígono y del esfínter vesical mejora el flujo urinario en la hipertrofia prostática benigna. [[K3 s. 228]] Se han notificado impotencia y priapismo. [[K3 s. 228]]</li>
 <li>La fatiga, la cefalea, el vértigo y las náuseas disminuyen a medida que continúa el tratamiento. [[K3 s. 228]]</li>
 <li>Al buscar en la orina metabolitos de la noradrenalina (VMA, MHPG) por sospecha de feocromocitoma, pueden darse falsos positivos. [[K3 s. 228]]</li></ul></div>
@@ -138,7 +138,7 @@ SAYFALAR['dersler/farmakoloji/14a'] = {
 <li>Con la fentolamina, el bloqueo α₁ reduce la presión y el bloqueo α₂ facilita la liberación de noradrenalina. [[K3 s. 226]]</li>
 <li>El enlace covalente de la fenoxibenzamina explica el bloqueo prolongado. [[K3 s. 227–228]]</li>
 <li>Con la prazosina, la primera dosis puede causar hipotensión postural grave y síncope. [[K3 s. 228]]</li>
-<li>La yohimbina aumenta la frecuencia cardíaca y la presión, pero también puede causar hipotensión ortostática. [[K3 s. 229]]</li></ul>
+<li>La yohimbina aumenta la frecuencia cardiaca y la presión, pero también puede causar hipotensión ortostática. [[K3 s. 229]]</li></ul>
 <div data-viz="tamam" data-modul="farmakoloji" data-bolum="14a"></div>
 <nav class="ders-gec" aria-label="Entre lecciones"><a href="#/dersler/farmakoloji/13c">← 13c · Otros agentes inotrópicos</a><a href="#/dersler/farmakoloji/14b">Siguiente: 14b · Antagonistas de los adrenorreceptores β →</a></nav></section>`
 };

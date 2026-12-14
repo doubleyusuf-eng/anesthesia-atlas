@@ -405,7 +405,7 @@
   VIZ.f67_otoreg = (el) => {
     const gfr = (p) => (p <= 75 ? (p / 75) * 125 : p <= 165 ? 125 : 125 + ((p - 165) / 35) * 50);
     let oab = 100, touched = false, t = 0, parts = [];
-    el.innerHTML = `<p class="f67-not">FSR ≈ 1000 mL/min = 20% del gasto cardíaco · el riñón es el 1% del peso corporal</p><div class="f67-stage"></div>
+    el.innerHTML = `<p class="f67-not">FSR ≈ 1000 mL/min = 20% del gasto cardiaco · el riñón es el 1% del peso corporal</p><div class="f67-stage"></div>
       <label class="f67-rng"><span>Presión arterial media (PAM)</span><b data-o>100 mmHg</b><input type="range" min="0" max="200" step="5" value="100" aria-label="Presión arterial media, mmHg" data-r></label>
       <dl class="kv f67-kv"><dt>Arteriola aferente</dt><dd data-k="a"></dd><dt>Flujo (FSR y TFG)</dt><dd data-k="f"></dd><dt>Estado</dt><dd data-k="d"></dd></dl>`;
     const stage = el.querySelector('.f67-stage'), rng = el.querySelector('[data-r]');

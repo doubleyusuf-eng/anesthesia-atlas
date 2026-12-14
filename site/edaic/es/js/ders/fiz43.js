@@ -225,7 +225,7 @@
       ['is', 'Potencia', 'vatios (W); aumento continuo', '<b>Potencia.</b> El cicloergómetro con freno electromagnético aumenta la resistencia de forma continua; la potencia desarrollada se registra en vatios (W). [[K1 s. 185]]'],
       ['gas', 'Intercambio gaseoso metabólico', 'V̇O₂ · V̇CO₂ · cociente de intercambio respiratorio = V̇CO₂/V̇O₂', '<b>Intercambio gaseoso metabólico.</b> A partir de los gases espirados se calculan el V̇O₂, la producción de CO₂ (V̇CO₂) y el cociente de intercambio respiratorio (V̇CO₂/V̇O₂). [[K1 s. 186]]'],
       ['ven', 'Ventilatorio', 'sat. O₂ · V̇E · VT · FR · V̇E/V̇O₂ · V̇E/V̇CO₂', '<b>Mediciones ventilatorias.</b> Saturación de O₂, ventilación minuto (V̇E), volumen corriente (VT), frecuencia respiratoria y equivalentes ventilatorios de O₂ y de CO₂ (V̇E/V̇O₂, V̇E/V̇CO₂). [[K1 s. 186]]'],
-      ['kv', 'Cardiovascular', 'FC · segmento ST del ECG · PA no invasiva', '<b>Mediciones cardiovasculares.</b> Frecuencia cardíaca, cambios del segmento ST en el ECG y presión arterial no invasiva. [[K1 s. 186]]'],
+      ['kv', 'Cardiovascular', 'FC · segmento ST del ECG · PA no invasiva', '<b>Mediciones cardiovasculares.</b> Frecuencia cardiaca, cambios del segmento ST en el ECG y presión arterial no invasiva. [[K1 s. 186]]'],
     ];
     let sec = 'is', ilk = true;
     const hp = 'M231 48 C 262 52 268 96 300 120 S 316 140 318 158';
@@ -403,7 +403,7 @@
      5 · f43_zincir — akciğerden kasa O₂ yolu: darboğaz (K1 s. 186)
      ===================================================================== */
   VIZ.f43_zincir = (el) => {
-    const HALKA = [['Pulmón', 'V̇E, paso alvéolo-|capilar'], ['Corazón', 'gasto cardíaco|(GC)'], ['Sangre', 'capacidad de|transporte de O₂ (Hb)'], ['Capilares musculares', 'densidad|capilar']];
+    const HALKA = [['Pulmón', 'V̇E, paso alvéolo-|capilar'], ['Corazón', 'gasto cardiaco|(GC)'], ['Sangre', 'capacidad de|transporte de O₂ (Hb)'], ['Capilares musculares', 'densidad|capilar']];
     const D = {
       saglikli: { ad: 'Sano', k: [100, 90, 85, 70], pk: 70, cap: '<b>Persona sana.</b> Según el libro, el cuello de botella es probablemente la densidad capilar de los músculos, tanto en el ejercicio normal como en los deportistas. [[K1 s. 186]]' },
       anemi: { ad: 'Anemia', k: [100, 90, 50, 70], pk: 50, cap: '<b>Anemia.</b> Disminuye la capacidad de transporte de O₂ de la sangre; se reducen el aporte de O₂ a los músculos y el V̇O₂ pico. [[K1 s. 186]]' },

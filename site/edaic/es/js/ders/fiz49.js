@@ -439,7 +439,7 @@
         ${RM ? '' : '<button type="button" class="btn" data-a="oyn" aria-pressed="false">Reproducir</button>'}
         <b class="f49-adim-ad"></b></div></div>
       <div class="f49-g2">
-        <svg class="f49-svg" viewBox="0 0 360 230" role="img" aria-label="Columnas de PAM, PIC y PPC y monitor: PAM, PIC, PPC, FSC, frecuencia cardíaca, respiración, GCS">
+        <svg class="f49-svg" viewBox="0 0 360 230" role="img" aria-label="Columnas de PAM, PIC y PPC y monitor: PAM, PIC, PPC, FSC, frecuencia cardiaca, respiración, GCS">
           ${tx(105, 14, 'PPC = PAM − PIC', 'f49-t', 'middle')}
           ${[0, 40, 80, 120, 160].map((v) => `<line class="f49-izgara" x1="36" x2="186" y1="${Y(v)}" y2="${Y(v)}"/>${tx(32, Y(v) + 4, v, 'f49-ts', 'end')}`).join('')}
           <rect class="f49-s-map" data-c="map" x="48" width="36" rx="3"/><rect class="f49-s-icp" data-c="icp" x="96" width="36" rx="3"/><rect class="f49-s-cpp" data-c="cpp" x="144" width="36" rx="3"/>

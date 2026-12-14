@@ -9,7 +9,7 @@ VERI.sorular['fiz75-1'] = {
     { t: 'Un neutrófilo fagocita unas 5–20 bacterias antes de morir.', d: true, n: 'Verdadero. Los neutrófilos son el 60% de los leucocitos; el macrófago, en cambio, puede fagocitar hasta 100 bacterias antes de morir. [[K1 s. 360–361]]' },
     { t: 'El aumento de la permeabilidad de las vénulas poscapilares es por sí solo una señal suficiente para que los leucocitos migren al intersticio.', d: false, n: 'Falso. Las células endoteliales deben además mostrar moléculas de adhesión; estas frenan al leucocito y permiten la transmigración, mientras que las moléculas quimiotácticas le marcan la dirección. [[K1 s. 361–362]]' },
     { t: 'La bradicinina, igual que la histamina, produce vasodilatación arteriolar y aumenta la permeabilidad de las vénulas poscapilares.', d: true, n: 'Verdadero. En la inflamación aguda se forma por la degradación de precursores inactivos y sensibiliza las fibras dolorosas periféricas. [[K1 s. 362]]' },
-    { t: 'Un paciente con frecuencia cardíaca de 95/min y frecuencia respiratoria de 24/min cumple los criterios de SRIS según la definición del libro.', d: true, n: 'Verdadero. Bastan dos de los cuatro hallazgos (temperatura > 38 °C o < 36 °C, frecuencia cardíaca > 90/min, frecuencia respiratoria > 20/min, leucocitos > 12 o < 4 × 10⁹/L). [[K1 s. 362]]' },
+    { t: 'Un paciente con frecuencia cardiaca de 95/min y frecuencia respiratoria de 24/min cumple los criterios de SRIS según la definición del libro.', d: true, n: 'Verdadero. Bastan dos de los cuatro hallazgos (temperatura > 38 °C o < 36 °C, frecuencia cardiaca > 90/min, frecuencia respiratoria > 20/min, leucocitos > 12 o < 4 × 10⁹/L). [[K1 s. 362]]' },
   ],
 };
 VERI.sorular['fiz75-2'] = {
@@ -106,7 +106,7 @@ SAYFALAR['dersler/fizyoloji/75'] = {
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Dos de cuatro hallazgos: calculadora de SRIS</h3></div>
     <div data-viz="f75_sirs"></div>
-    <p class="viz-cap" aria-live="polite"><b>0/4 criterios.</b> Temperatura de 37 °C, frecuencia cardíaca de 80/min, frecuencia respiratoria de 14/min, leucocitos 8 × 10⁹/L: SRIS ausente. Mueva los deslizadores; cuando se cumplen dos criterios se iluminan las consecuencias sistémicas. [[K1 s. 362]]</p>
+    <p class="viz-cap" aria-live="polite"><b>0/4 criterios.</b> Temperatura de 37 °C, frecuencia cardiaca de 80/min, frecuencia respiratoria de 14/min, leucocitos 8 × 10⁹/L: SRIS ausente. Mueva los deslizadores; cuando se cumplen dos criterios se iluminan las consecuencias sistémicas. [[K1 s. 362]]</p>
     <p class="viz-foot">Los umbrales son los de la definición del libro; la cadena de consecuencias es esquemática.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">

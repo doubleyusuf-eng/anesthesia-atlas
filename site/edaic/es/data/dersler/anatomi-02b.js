@@ -39,7 +39,7 @@ SAYFALAR['dersler/anatomi/02b'] = {
   lede: '¿Qué recorrido sigue la sangre de la placenta hasta llegar al cerebro? ¿Qué vasos confluyen en la unión por la que pasa un catéter introducido por el cuello?',
   html: `
 <nav class="wrap ders-nav" aria-label="En esta lección">
-  <button type="button" data-scroll="an02b-kalp"><span>01</span>Tubo cardíaco</button>
+  <button type="button" data-scroll="an02b-kalp"><span>01</span>Tubo cardiaco</button>
   <button type="button" data-scroll="an02b-ark"><span>02</span>Arcos aórticos</button>
   <button type="button" data-scroll="an02b-fetus"><span>03</span>Circulación fetal</button>
   <button type="button" data-scroll="an02b-anomali"><span>04</span>Anomalías congénitas</button>
@@ -51,10 +51,10 @@ SAYFALAR['dersler/anatomi/02b'] = {
   <button type="button" data-scroll="an02b-ozet"><span>10</span>Resumen</button>
 </nav>
 <section class="wrap blk ders-sec" id="an02b-kalp">
-  <h2>Del tubo cardíaco a las cuatro cavidades</h2>
+  <h2>Del tubo cardiaco a las cuatro cavidades</h2>
   <p class="intro">Al principio, la entrada venosa y la salida arterial están dispuestas una tras otra en un solo tubo; con el plegamiento del tubo quedan una detrás de la otra. [[K5 s. 92]]</p>
   <div class="viz"><div class="viz-head"><h3>¿Cómo se separan las cavidades comunes?</h3></div><div data-viz="an02b_bolunme"></div><p class="viz-cap" aria-live="polite"></p></div>
-  <p>Los surcos externos del tubo delimitan, de atrás hacia delante, el seno venoso, la aurícula, el ventrículo y el bulbo cardíaco. [[K5 s. 92]] En el tubo en crecimiento, el extremo venoso caudal pasa por detrás del extremo arterial cefálico. [[K5 s. 92]] El seno se incorpora a la aurícula y el bulbo al ventrículo. [[K5 s. 92]] Por ello, en el adulto las aurículas y las grandes venas quedan por detrás de los ventrículos y de las raíces de las grandes arterias. [[K5 s. 92]]</p>
+  <p>Los surcos externos del tubo delimitan, de atrás hacia delante, el seno venoso, la aurícula, el ventrículo y el bulbo cardiaco. [[K5 s. 92]] En el tubo en crecimiento, el extremo venoso caudal pasa por detrás del extremo arterial cefálico. [[K5 s. 92]] El seno se incorpora a la aurícula y el bulbo al ventrículo. [[K5 s. 92]] Por ello, en el adulto las aurículas y las grandes venas quedan por detrás de los ventrículos y de las raíces de las grandes arterias. [[K5 s. 92]]</p>
   <h3>El tabique interauricular después del nacimiento</h3>
   <p>El foramen oval suele cerrarse por completo y en la cara septal de la aurícula derecha queda la fosa oval. [[K5 s. 92–93]] Según K5, en cerca del 10% de los adultos el foramen está funcionalmente cerrado, pero una sonda puede atravesarlo. [[K5 s. 93]]</p>
   <h3>Foramen interventricular transitorio</h3>
@@ -67,7 +67,7 @@ SAYFALAR['dersler/anatomi/02b'] = {
   <h2>Arcos aórticos y nervios laríngeos recurrentes</h2>
   <p class="intro">La parte del arco que persiste en cada lado determina qué vaso rodea el nervio laríngeo recurrente. [[K5 s. 94–95]]</p>
   <div class="viz"><div class="viz-head"><h3>Observe dónde gira cada nervio, a la derecha y a la izquierda</h3></div><div data-viz="an02b_ark"></div><p class="viz-cap" aria-live="polite"></p></div>
-  <p>El tronco arterioso, que sale del bulbo cardíaco, da seis pares de arcos. [[K5 s. 93–94]] Estos arcos, equivalentes a las arterias que irrigan las hendiduras branquiales de los peces, se curvan hacia atrás a ambos lados de la faringe. [[K5 s. 94]] En cada lado desembocan en una aorta dorsal longitudinal; las dos aortas dorsales se fusionan en su parte distal y forman la aorta descendente. [[K5 s. 94]]</p>
+  <p>El tronco arterioso, que sale del bulbo cardiaco, da seis pares de arcos. [[K5 s. 93–94]] Estos arcos, equivalentes a las arterias que irrigan las hendiduras branquiales de los peces, se curvan hacia atrás a ambos lados de la faringe. [[K5 s. 94]] En cada lado desembocan en una aorta dorsal longitudinal; las dos aortas dorsales se fusionan en su parte distal y forman la aorta descendente. [[K5 s. 94]]</p>
   <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Arco</th><th>Resultado final</th></tr></thead><tbody>
   <tr><th>Primero, segundo y quinto</th><td>El primero y el segundo desaparecen, y el quinto, rudimentario, también involuciona. [[K5 s. 94]]</td></tr>
   <tr><th>Tercer par</th><td>Se desarrollan las arterias carótidas. [[K5 s. 94]]</td></tr>
@@ -143,7 +143,7 @@ SAYFALAR['dersler/anatomi/02b'] = {
   <p class="intro">En el acceso yugular, la ecografía muestra la punta de la aguja. [[K5 s. 102–103]] La posición del catéter que queda colocado se comprueba con una radiografía. [[K5 s. 102]]</p>
   <div class="viz"><div class="viz-head"><h3>Punta de la aguja en el cuello y punta del catéter en el tórax</h3></div><div data-viz="an02b_kesit"></div><p class="viz-cap" aria-live="polite"></p></div>
   <h3>¿Con qué finalidad y por qué vía?</h3>
-  <p>El acceso a las venas del cuello y del mediastino superior se utiliza en la cirugía de alto riesgo y en cuidados intensivos, pero también en cuidados intermedios y en planta. [[K5 s. 101]] Por esta vía pueden realizarse la monitorización de la presión venosa central, el cateterismo cardíaco derecho y, si es necesario, con un catéter de arteria pulmonar, la medición del gasto cardíaco y de la saturación venosa mixta de oxígeno (SvO₂). [[K5 s. 101]]</p>
+  <p>El acceso a las venas del cuello y del mediastino superior se utiliza en la cirugía de alto riesgo y en cuidados intensivos, pero también en cuidados intermedios y en planta. [[K5 s. 101]] Por esta vía pueden realizarse la monitorización de la presión venosa central, el cateterismo cardiaco derecho y, si es necesario, con un catéter de arteria pulmonar, la medición del gasto cardiaco y de la saturación venosa mixta de oxígeno (SvO₂). [[K5 s. 101]]</p>
   <p>Otras aplicaciones son la transfusión rápida de sangre, la nutrición parenteral prolongada, el tratamiento farmacológico intravenoso y la colocación de marcapasos. [[K5 s. 98]] [[K5 s. 101]] En quirófano y en cuidados intensivos se utilizan catéteres de varias luces. [[K5 s. 102]] Las vías más frecuentes son las venas yugular y subclavia. [[K5 s. 102]] Una cánula larga introducida desde la fosa antecubital puede enrollarse sobre sí misma o girar hacia arriba y entrar en la yugular interna. [[K5 s. 102]]</p>
   <div class="cols"><div class="card"><h3>Vía subclavia</h3>
   <p>Esta vía se prefiere para catéteres tunelizados de larga duración, como el de Hickman. [[K5 s. 103]] El riesgo de infección es menor que en la vía yugular y, sobre todo, que en la femoral, y hay datos que sugieren que otras complicaciones mayores también podrían disminuir. [[K5 s. 103]] No es necesario girar la cabeza, el punto de entrada es más cómodo y resulta más fácil mantener el catéter fijo durante mucho tiempo. [[K5 s. 103]]</p>

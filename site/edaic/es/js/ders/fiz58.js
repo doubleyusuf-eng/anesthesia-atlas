@@ -79,7 +79,7 @@
         ${seg('Ritmo', 'r', [['d', 'Regular'], ['z', 'Irregular']], duz ? 'd' : 'z')}
         <button type="button" class="btn ghost" data-a="akis" aria-pressed="${String(akis)}"></button></div>
         <div class="f58-oku" data-o="oku" aria-live="polite"></div>
-        <svg class="f58-svg" viewBox="0 0 ${p.W} 300" role="img" aria-label="Papel de ECG en desplazamiento: se cuentan los cuadrados grandes entre dos picos R; 300 dividido por el número de cuadrados grandes da la frecuencia cardíaca">
+        <svg class="f58-svg" viewBox="0 0 ${p.W} 300" role="img" aria-label="Papel de ECG en desplazamiento: se cuentan los cuadrados grandes entre dos picos R; 300 dividido por el número de cuadrados grandes da la frecuencia cardiaca">
           <defs><clipPath id="f58-hiz-cp"><rect x="${p.xs}" y="${p.y0}" width="${p.x1 - p.xs}" height="${p.y1 - p.y0}"/></clipPath>
           <marker id="f58-hiz-mk" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><circle cx="4" cy="4" r="3" class="f58-mk"/></marker></defs>
           <g data-o="dyn"></g>
@@ -119,7 +119,7 @@
     };
     const oku = () => {
       const r = rr();
-      return duz ? `<span>R–R = <b>${n} × 0,2 s = ${fx(r)} s</b></span><span>Frecuencia cardíaca = 300 / ${fx(n)} = <b>${hr(n)} lpm</b></span>`
+      return duz ? `<span>R–R = <b>${n} × 0,2 s = ${fx(r)} s</b></span><span>Frecuencia cardiaca = 300 / ${fx(n)} = <b>${hr(n)} lpm</b></span>`
         : `<span class="f58-cr"><b>El R–R cambia: la regla rápida no es válida</b></span><span>Intervalos sucesivos: 300 / n, cada uno da una frecuencia distinta.</span>`;
     };
     const metin = () => {
@@ -176,12 +176,12 @@
     'QRS.n': '<b>Complejo QRS.</b> Despolarización ventricular y su propagación; lo normal es &lt; 0,12 s (3 cuadrados pequeños). [[K1 s. 262]]',
     'QRS.dal': '<b>Bloqueo de rama.</b> Un defecto de conducción en la rama derecha o izquierda ensancha el QRS (aquí 0,14 s). [[K1 s. 262]]',
     'QRS.pq': '<b>Onda Q patológica.</b> Su duración es &gt; 40 ms (un cuadrado pequeño) o su amplitud supera el 25% de la onda R que la sigue. Causas: embolia pulmonar (patrón clásico S1Q3T3) o infarto de miocardio previo. [[K1 s. 262]]',
-    'ST.n': '<b>Segmento ST.</b> Segmento isoeléctrico que sigue al QRS; corresponde a la fase de meseta del potencial de acción cardíaco. [[K1 s. 262]]',
+    'ST.n': '<b>Segmento ST.</b> Segmento isoeléctrico que sigue al QRS; corresponde a la fase de meseta del potencial de acción cardiaco. [[K1 s. 262]]',
     'ST.cok': '<b>Descenso del ST.</b> Se observa en la isquemia miocárdica. [[K1 s. 262]]',
     'ST.yuk': '<b>Elevación del ST.</b> Se observa en el infarto de miocardio. [[K1 s. 262]]',
     'T.n': '<b>Onda T.</b> Onda de repolarización ventricular. Como la repolarización no es tan rápida como la despolarización, la T es más ancha que el QRS. [[K1 s. 262]]',
     'T.ters': '<b>Onda T invertida.</b> Puede deberse a isquemia ventricular. [[K1 s. 262]]',
-    'QT.n': '<b>Intervalo QT.</b> Desde el inicio de la despolarización ventricular hasta el final de la repolarización; es la duración del potencial de acción cardíaco. QTc normal &lt; 0,44 s (11 cuadrados pequeños). [[K1 s. 262–263]]',
+    'QT.n': '<b>Intervalo QT.</b> Desde el inicio de la despolarización ventricular hasta el final de la repolarización; es la duración del potencial de acción cardiaco. QTc normal &lt; 0,44 s (11 cuadrados pequeños). [[K1 s. 262–263]]',
     'QT.uqt': '<b>QT largo.</b> Un QTc prolongado se asocia a predisposición a taquiarritmias ventriculares (aquí QTc 0,52 s). [[K1 s. 263]]',
   };
   function dOpts(b) {
@@ -285,8 +285,8 @@
     let hr = 60, uz = false, kip = 'genis';
     const html = () => {
       const w = kip === 'dar' ? 360 : 640, h = kip === 'dar' ? 460 : 324;
-      return `<div class="f58-ctl btn-row"><label class="f58-rng"><span>Frecuencia cardíaca <b data-o="hr"></b></span><input type="range" min="40" max="150" step="5" value="${hr}" aria-label="Frecuencia cardíaca, lpm"></label>${seg('Hasta', 'h', [['n', 'QT normal'], ['u', 'QT largo']], uz ? 'u' : 'n')}</div>
-        <svg class="f58-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Al cambiar la frecuencia cardíaca, el QT medido se acorta; el QTc corregido con la fórmula de Bazett permanece constante"><g data-o="sv"></g></svg>`;
+      return `<div class="f58-ctl btn-row"><label class="f58-rng"><span>Frecuencia cardiaca <b data-o="hr"></b></span><input type="range" min="40" max="150" step="5" value="${hr}" aria-label="Frecuencia cardiaca, lpm"></label>${seg('Hasta', 'h', [['n', 'QT normal'], ['u', 'QT largo']], uz ? 'u' : 'n')}</div>
+        <svg class="f58-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Al cambiar la frecuencia cardiaca, el QT medido se acorta; el QTc corregido con la fórmula de Bazett permanece constante"><g data-o="sv"></g></svg>`;
     };
     const ciz = () => {
       const dar = kip === 'dar', W = dar ? 360 : 640;
@@ -653,8 +653,8 @@
       return `<div class="f58-ctl btn-row">${seg('Ejemplo', 'e', EX.map(([k, l]) => [k, l]), mod ? '' : (EX.find((x) => x[2] === th) || [''])[0])}
         <button type="button" class="btn ghost" data-a="iz" aria-pressed="${String(mod)}">Método isoeléctrico</button></div>
         <div class="f58-ctl btn-row" data-o="stp" hidden><button type="button" class="btn ghost" data-a="g">Anterior</button><span class="f58-say" data-o="say"></span><button type="button" class="btn ghost" data-a="i">Siguiente</button><button type="button" class="btn" data-a="cik">Salir del modo</button></div>
-        <svg class="f58-svg" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="Sistema hexaxial: flecha del eje cardíaco arrastrable y QRS en las seis derivaciones"><g data-o="sv"></g>
-          <circle data-o="hd" r="11" class="f58-hd" tabindex="0" role="slider" aria-label="Ángulo del eje cardíaco" aria-valuemin="-180" aria-valuemax="180"/></svg>`;
+        <svg class="f58-svg" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="Sistema hexaxial: flecha del eje cardiaco arrastrable y QRS en las seis derivaciones"><g data-o="sv"></g>
+          <circle data-o="hd" r="11" class="f58-hd" tabindex="0" role="slider" aria-label="Ángulo del eje cardiaco" aria-valuemin="-180" aria-valuemax="180"/></svg>`;
     };
     const kose = (a, r, g) => [g.cx + r * Math.cos(a * Math.PI / 180), g.cy + r * Math.sin(a * Math.PI / 180)];
     const sek = (a1, a2, r, g, cl, lab) => { const p1 = kose(a1, r, g), p2 = kose(a2, r, g); return `<path class="${cl}" d="M${g.cx} ${g.cy}L${p1[0].toFixed(1)} ${p1[1].toFixed(1)}A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}Z"/>`; };

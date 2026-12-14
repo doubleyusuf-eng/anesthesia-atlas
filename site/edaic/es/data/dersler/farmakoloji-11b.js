@@ -2,7 +2,7 @@ VERI.sorular = VERI.sorular || {};
 VERI.sorular['far11b-1'] = {
   no: 1, kok: 'Lidocaína, prilocaína y EMLA', kagit: 'Paper A · Farmacología', kaynak: '[[K3 s. 177–179]]',
   onermeler: [
-    { t: 'La insuficiencia cardíaca aumenta el aclaramiento de lidocaína.', d: false, n: 'El aclaramiento disminuye en la insuficiencia cardíaca o hepática. [[K3 s. 177]]' },
+    { t: 'La insuficiencia cardiaca aumenta el aclaramiento de lidocaína.', d: false, n: 'El aclaramiento disminuye en la insuficiencia cardiaca o hepática. [[K3 s. 177]]' },
     { t: 'EMLA contiene una mezcla oleosa de anestésicos locales a temperatura ambiente.', d: true, n: 'Al mezclarse, las dos bases cristalinas se funden a una temperatura más baja. [[K3 s. 177]]' },
     { t: 'El metabolismo de la prilocaína se limita al hígado.', d: false, n: 'El riñón y el pulmón también metabolizan la prilocaína. [[K3 s. 179]]' },
     { t: 'El uso de fenitoína junto con EMLA aumenta el riesgo de metahemoglobinemia.', d: true, n: 'La fenitoína y las sulfonamidas se encuentran entre los fármacos que aumentan este riesgo. [[K3 s. 178]]' },
@@ -51,7 +51,7 @@ SAYFALAR['dersler/farmakoloji/11b'] = {
       <li><b>Corazón.</b> Por su acción antiarrítmica de clase Ib, se usa para controlar las taquiarritmias ventriculares. [[K3 s. 177]]</li>
       <li><b>Preparados de clorhidrato.</b> La solución incolora al 0,5–2% se prepara sin adrenalina o con adrenalina (1 en 80000–200000). [[K3 s. 177]]</li>
       <li><b>Formas tópicas.</b> Existen gel al 2%, pomada al 5%, espray de 10 mg por dosis y solución al 4% para la mucosa. [[K3 s. 177]]</li>
-      <li><b>Cinética.</b> La unión a la α1-glucoproteína ácida es del 70%. [[K3 s. 177]] El aclaramiento disminuye en la insuficiencia hepática o cardíaca. [[K3 s. 177]]</li>
+      <li><b>Cinética.</b> La unión a la α1-glucoproteína ácida es del 70%. [[K3 s. 177]] El aclaramiento disminuye en la insuficiencia hepática o cardiaca. [[K3 s. 177]]</li>
       <li><b>Transformación hepática.</b> La desalquilación extensa produce monoetilglicina-xilidida y acetaldehído. [[K3 s. 177]] El libro refiere la hidrólisis del primer producto y, por hidroxilación del segundo, la formación de 4-hidroxi-2,6-xilidina, el principal metabolito en orina. [[K3 s. 177]]</li>
     </ul><aside class="note"><b>Nota del Atlas.</b> El libro deriva la 4-hidroxi-2,6-xilidina del acetaldehído; en realidad, este metabolito no procede del acetaldehído, sino de productos del lado de la xilidida. Se elimina por la orina principalmente como su conjugado (4-hidroxi-2,6-dimetilanilina).</aside></div>
     <div class="card"><h3>Prilocaína</h3><ul>
@@ -82,7 +82,7 @@ SAYFALAR['dersler/farmakoloji/11b'] = {
 
 <section class="wrap blk ders-sec" id="a11b-epidural">
   <h2>Bupivacaína, levobupivacaína y ropivacaína</h2>
-  <p class="intro">A pesar de la preocupación por la toxicidad cardíaca y de la existencia de dos agentes más nuevos, la bupivacaína sigue siendo el agente básico de la infusión epidural en el parto y en el postoperatorio. [[K3 s. 178]]</p>
+  <p class="intro">A pesar de la preocupación por la toxicidad cardiaca y de la existencia de dos agentes más nuevos, la bupivacaína sigue siendo el agente básico de la infusión epidural en el parto y en el postoperatorio. [[K3 s. 178]]</p>
   <div class="viz"><div class="viz-head"><h3>¿Qué fibras se bloquean mientras continúa la infusión de ropivacaína?</h3></div><div data-viz="a11b_lif"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Comparación esquemática/cualitativa de las fibras. [[K3 s. 179]]</p></div>
   <p>A dosis equivalentes, el bloqueo motor de la ropivacaína comienza más tarde, es más leve y dura menos que el de la bupivacaína. [[K3 s. 179]] La diferenciación entre el bloqueo sensitivo y el motor, junto con un aclaramiento mayor, puede hacer que la ropivacaína resulte teóricamente más adecuada para la infusión epidural. [[K3 s. 179]]</p>
   <aside class="note"><b>Nota del Atlas.</b> El libro denomina Aβ a las fibras motoras mielínicas grandes; las fibras motoras pertenecen al grupo Aα, mientras que las fibras Aβ conducen el tacto y la presión.</aside>
@@ -93,7 +93,7 @@ SAYFALAR['dersler/farmakoloji/11b'] = {
   </tbody></table></div>
   <ul class="a11b-liste">
     <li><b>Bupivacaína.</b> Su inicio de acción es moderadamente rápido o lento, claramente más tardío que el de la lidocaína. [[K3 s. 178]] Es la amida con mayor unión a proteínas. [[K3 s. 178]] En el hígado, la desalquilación produce ácido pipecólico y pipecolilxilidina. [[K3 s. 178]]</li>
-    <li><b>Levobupivacaína.</b> Es el enantiómero S de la bupivacaína racémica (S + R) y su única ventaja es un menor potencial de toxicidad. [[K3 s. 178]] Los datos en animales y los estudios limitados en voluntarios sugieren que, para la depresión miocárdica por bloqueo de los canales de K⁺ cardíacos, puede requerirse una dosis mayor que con la bupivacaína. [[K3 s. 178–179]] La estimulación del sistema nervioso central o las convulsiones pueden aparecer con dosis más bajas de bupivacaína. [[K3 s. 179]]</li>
+    <li><b>Levobupivacaína.</b> Es el enantiómero S de la bupivacaína racémica (S + R) y su única ventaja es un menor potencial de toxicidad. [[K3 s. 178]] Los datos en animales y los estudios limitados en voluntarios sugieren que, para la depresión miocárdica por bloqueo de los canales de K⁺ cardiacos, puede requerirse una dosis mayor que con la bupivacaína. [[K3 s. 178–179]] La estimulación del sistema nervioso central o las convulsiones pueden aparecer con dosis más bajas de bupivacaína. [[K3 s. 179]]</li>
     <li><b>Ropivacaína.</b> Esta amida se presenta en forma S pura y su perfil de toxicidad es más favorable que el de la bupivacaína. [[K3 s. 179]] La forma R es menos potente y más tóxica. [[K3 s. 179]] El grupo del nitrógeno de la piperidina es propilo en la ropivacaína, butilo en la bupivacaína y metilo en la mepivacaína. [[K3 s. 179]] En el hígado, la hidroxilación aromática forma principalmente 3-hidroxi-ropivacaína y, además, 4-hidroxi-ropivacaína. [[K3 s. 179]] Ambos metabolitos conservan cierta actividad anestésica local. [[K3 s. 179]]</li>
   </ul>
 </section>
@@ -103,7 +103,7 @@ SAYFALAR['dersler/farmakoloji/11b'] = {
   <p class="intro">La cocaína proporciona anestesia tópica y vasoconstricción local, mientras que la cloroprocaína, de acción ultracorta, se ha utilizado en la anestesia neuroaxial. [[K3 s. 180]]</p>
   <ul class="a11b-liste">
     <li>La estimulación del sistema nervioso central, junto con el bloqueo de la captación 1 y de la MAO, aumenta la posibilidad de hipertensión y arritmia. La cocaína también desencadena hipertermia. [[K3 s. 180]]</li>
-    <li>A dosis altas pueden aparecer confusión, alucinaciones, convulsiones, arritmias y rotura cardíaca. [[K3 s. 180]]</li>
+    <li>A dosis altas pueden aparecer confusión, alucinaciones, convulsiones, arritmias y rotura cardiaca. [[K3 s. 180]]</li>
   </ul>
   <div class="viz"><div class="viz-head"><h3>¿Cómo modifica la cocaína tópica la luz del vaso?</h3></div><div data-viz="a11b_kokain"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Corte esquemático/cualitativo del vaso. [[K3 s. 180]]</p></div>
   <div class="cols a11b-kartlar"><div class="card"><h3>Cocaína</h3><ul>
@@ -127,7 +127,7 @@ SAYFALAR['dersler/farmakoloji/11b'] = {
   <h2>Part II · SOE 2 (Farmacología)</h2>
   <div class="card soe-soru"><span class="tag basic">Pregunta inicial</span><p>Compare la bupivacaína, la levobupivacaína y la ropivacaína en cuanto a la infusión epidural. ¿Cómo influyen en esta comparación la elección del enantiómero y la continuación de la infusión?</p></div>
   <h3>Esquema de respuesta</h3><ol class="iskelet">
-    <li>A pesar de la preocupación por la toxicidad cardíaca, la bupivacaína racémica es el principal fármaco para la infusión epidural durante el parto y en el postoperatorio. [[K3 s. 178]]</li>
+    <li>A pesar de la preocupación por la toxicidad cardiaca, la bupivacaína racémica es el principal fármaco para la infusión epidural durante el parto y en el postoperatorio. [[K3 s. 178]]</li>
     <li>Con la levobupivacaína, el enantiómero S, puede requerirse una dosis mayor para la depresión miocárdica o la estimulación central. [[K3 s. 178–179]]</li>
     <li>La ropivacaína se presenta en forma S pura; la forma R tiene menor potencia y mayor toxicidad. [[K3 s. 179]]</li>
     <li>La baja liposolubilidad de la ropivacaína puede limitar al principio el paso a las fibras motoras grandes. [[K3 s. 179]] En la infusión continua, los grados de bloqueo de las fibras Aβ y C se vuelven similares. [[K3 s. 179]]</li>
@@ -138,7 +138,7 @@ SAYFALAR['dersler/farmakoloji/11b'] = {
 </section>
 <section class="wrap blk ders-sec" id="a11b-ozet">
   <h2>Resumen</h2><ul class="ozet">
-    <li>La insuficiencia cardíaca o hepática reduce el aclaramiento de lidocaína. [[K3 s. 177]]</li>
+    <li>La insuficiencia cardiaca o hepática reduce el aclaramiento de lidocaína. [[K3 s. 177]]</li>
     <li>El metabolito o-toluidina de la prilocaína puede causar metahemoglobinemia también durante el uso de EMLA. [[K3 s. 178–179]]</li>
     <li>En la piel intacta, EMLA debe permanecer al menos 60 min; la tetracaína proporciona buena anestesia a los 30 min. [[K3 s. 177]] [[K3 s. 180]]</li>
     <li>La bupivacaína es racémica; la levobupivacaína y la ropivacaína tienen forma S pura. [[K3 s. 178–179]]</li>

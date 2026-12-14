@@ -72,7 +72,7 @@ SAYFALAR['dersler/fizyoloji/69'] = {
     <p class="viz-foot">Balanza esquemática; las cantidades de Na⁺ son representativas.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>Ambos extremos del volumen intravascular son perjudiciales. Un volumen sanguíneo bajo reduce el retorno venoso, la precarga y el gasto cardíaco; aparecen hipotensión sistémica e isquemia de órganos. Un volumen excesivo distiende las células del miocardio y puede desencadenar insuficiencia ventricular izquierda, y produce una hipertensión que daña órganos como el riñón, el corazón y la retina. [[K1 s. 318]]</p>
+    <p>Ambos extremos del volumen intravascular son perjudiciales. Un volumen sanguíneo bajo reduce el retorno venoso, la precarga y el gasto cardiaco; aparecen hipotensión sistémica e isquemia de órganos. Un volumen excesivo distiende las células del miocardio y puede desencadenar insuficiencia ventricular izquierda, y produce una hipertensión que daña órganos como el riñón, el corazón y la retina. [[K1 s. 318]]</p>
     <p>El Na⁺ es el principal catión del LEC; junto con su anión acompañante, constituye más del 90% de la actividad osmótica del organismo. La concentración de Na⁺ es el resultado del equilibrio entre el aporte (dieta o vía intravenosa), la pérdida extrarrenal (sudor, heces) y la excreción renal. Como el riñón puede variar ampliamente la excreción de Na⁺, es el principal regulador del volumen del plasma y del LEC: una pérdida renal neta de Na⁺ reduce el LEC y una ganancia neta lo aumenta. [[K1 s. 318–319]]</p>
   </div>
 </section>

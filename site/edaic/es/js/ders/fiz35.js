@@ -690,7 +690,7 @@
       capYaz(el, v < 0.25
         ? '<b>Normovolemia.</b> Los picos sistólicos varían poco con la respiración. Reduzca el volumen: entre la inspiración y la espiración aumenta la diferencia latido a latido. El área 1 corresponde al mayor volumen sistólico y el área 2, al menor. [[K1 s. 156–157]]'
         : v < 0.75 ? '<b>Hipovolemia.</b> La ventilación con presión positiva cambia la precarga a lo largo del ciclo; la presión sistólica oscila de un latido a otro. Esta oscilación es un indicador de hipovolemia. [[K1 s. 156]]'
-          : '<b>Hipovolemia marcada.</b> La oscilación aumentó; la diferencia entre el área 1 y el área 2, es decir, la variación del volumen sistólico (VVS), se hizo mayor. El área sistólica es proporcional al volumen sistólico; el análisis del contorno del pulso calcula el gasto cardíaco a partir de ella (Capítulo 29). [[K1 s. 156–157]]');
+          : '<b>Hipovolemia marcada.</b> La oscilación aumentó; la diferencia entre el área 1 y el área 2, es decir, la variación del volumen sistólico (VVS), se hizo mayor. El área sistólica es proporcional al volumen sistólico; el análisis del contorno del pulso calcula el gasto cardiaco a partir de ella (Capítulo 29). [[K1 s. 156–157]]');
     };
     rng.addEventListener('input', ayarla);
     const ob = el.querySelector('[data-oyn]');

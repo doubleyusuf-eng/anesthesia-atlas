@@ -7,7 +7,7 @@ VERI.sorular['far18b-1'] = {
     { t: 'El efecto antidepresivo se manifiesta plenamente el mismo día en que aumenta la concentración sináptica de neurotransmisores.', d: false, n: 'Falso. El efecto antidepresivo puede tardar hasta 2 semanas en aparecer. [[K3 s. 285]]' },
     { t: 'En la sobredosis de ATC, si la duración del QRS supera 0,16 segundos, son más probables las arritmias ventriculares.', d: true, n: 'Verdadero. Las convulsiones se asocian a un QRS superior a 0,1 s y las arritmias ventriculares, a un QRS superior a 0,16 s. [[K3 s. 285–286]]' },
     { t: 'En la sobredosis de ATC, para corregir la hipotensión suele bastar con aumentar el volumen intravascular.', d: true, n: 'Verdadero. Si es posible, deben evitarse los inotrópicos, porque pueden desencadenar arritmias. [[K3 s. 286]]' },
-    { t: 'Para revertir los signos anticolinérgicos de la sobredosis de ATC debe administrarse de forma rutinaria un anticolinesterásico.', d: false, n: 'Falso. No se recomienda el anticolinesterásico porque puede desencadenar convulsiones, bradicardia e insuficiencia cardíaca. [[K3 s. 286]]' },
+    { t: 'Para revertir los signos anticolinérgicos de la sobredosis de ATC debe administrarse de forma rutinaria un anticolinesterásico.', d: false, n: 'Falso. No se recomienda el anticolinesterásico porque puede desencadenar convulsiones, bradicardia e insuficiencia cardiaca. [[K3 s. 286]]' },
   ],
 };
 VERI.sorular['far18b-2'] = {
@@ -79,7 +79,7 @@ SAYFALAR['dersler/farmakoloji/18b'] = {
       <li>Se realiza lavado gástrico seguido de carbón activado, cuidados de soporte y tratamiento específico. [[K3 s. 286]]</li>
       <li>Según el libro, las convulsiones pueden tratarse con BZD o fenitoína, y las arritmias ventriculares con fenitoína o lidocaína. [[K3 s. 286]]</li>
       <li>Si es posible, se evitan los inotrópicos, porque pueden desencadenar arritmias; para corregir la hipotensión suele bastar con aumentar el volumen intravascular. [[K3 s. 286]]</li>
-      <li>Los efectos anticolinérgicos pueden revertirse con anticolinesterásicos, pero no se recomienda su uso porque pueden desencadenar convulsiones, bradicardia e insuficiencia cardíaca. [[K3 s. 286]]</li>
+      <li>Los efectos anticolinérgicos pueden revertirse con anticolinesterásicos, pero no se recomienda su uso porque pueden desencadenar convulsiones, bradicardia e insuficiencia cardiaca. [[K3 s. 286]]</li>
     </ul></div>
   </div>
   <div class="note plain"><b>Nota del Atlas.</b> El libro cita la fenitoína para tratar las convulsiones y las arritmias ventriculares en la sobredosis de ATC; por el riesgo de aumentar el bloqueo de los canales de sodio, en el enfoque actual se evita la fenitoína y, ante un QRS ancho y arritmia ventricular, el bicarbonato de sodio es el tratamiento básico.</div>

@@ -103,7 +103,7 @@
   /* 3) Kardiyovasküler: yaşla KH ve SKB eğrisi */
   VIZ.f84_kardiyo = (el) => SEKIL.grafik(el, {
     vb: [640, 310], vbDar: [380, 330],
-    baslik: 'Frecuencia cardíaca y presión arterial sistólica típicas según la edad',
+    baslik: 'Frecuencia cardiaca y presión arterial sistólica típicas según la edad',
     x: { min: 0, max: 18, ad: 'Edad (años)', adimlar: [0, 1, 5, 10, 15, 18] },
     y: { min: 40, max: 140, ad: 'FC (lpm) · PAS (mmHg)', adimlar: [60, 80, 100, 120, 140] },
     yatay: () => [{ y: 60, ad: 'Recién nacido <60 lpm = RCP', renk: 'crit' }],
@@ -121,8 +121,8 @@
       { x: 0, y: 120, renk: 'accent' },
       { x: 0, y: 70, renk: 'basic' },
     ],
-    ek: (S, p, X, Y) => S.rozet(X(11.5), Y(130), S.dar ? 'Índice cardíaco +30–60% · VS fijo' : 'Índice cardíaco +30–60% en el recién nacido · VS fijo (GC dependiente de la FC)', { dolgu: 'warn-soft', renk: 'warn', w: S.dar ? 255 : 375 }),
-    okuma: () => REF('<b>FC y PAS según la edad.</b> La frecuencia cardíaca típica baja de 120 lpm en el recién nacido a 75 lpm en el adulto, mientras que la presión sistólica sube de 70 mmHg a 120 mmHg; por el VS fijo, en el recién nacido una FC <60 lpm es indicación de RCP y, en la bradicardia hipóxica, el primer tratamiento es O₂ + ventilación. [[K1 s. 419–420]]'),
+    ek: (S, p, X, Y) => S.rozet(X(11.5), Y(130), S.dar ? 'Índice cardiaco +30–60% · VS fijo' : 'Índice cardiaco +30–60% en el recién nacido · VS fijo (GC dependiente de la FC)', { dolgu: 'warn-soft', renk: 'warn', w: S.dar ? 255 : 375 }),
+    okuma: () => REF('<b>FC y PAS según la edad.</b> La frecuencia cardiaca típica baja de 120 lpm en el recién nacido a 75 lpm en el adulto, mientras que la presión sistólica sube de 70 mmHg a 120 mmHg; por el VS fijo, en el recién nacido una FC <60 lpm es indicación de RCP y, en la bradicardia hipóxica, el primer tratamiento es O₂ + ventilación. [[K1 s. 419–420]]'),
   });
 
   /* 4) SSS, böbrek, hematoloji ve karaciğer (4 adım) */

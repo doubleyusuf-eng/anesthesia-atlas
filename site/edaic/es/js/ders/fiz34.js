@@ -201,7 +201,7 @@
       g += `<path class="f34-c-bas" d="${pts(m.P, YP)}"/><path class="f34-c-qi" d="${pts(m.Qi, YQ)}"/><path class="f34-c-qo" d="${pts(m.Qo, YQ)}"/>`;
       g += T(L.gx0 + 4, L.p0 + 13, 'Sístole', 'f34-ts') + T(X(TS + (TC - TS) / 2), L.p0 + 13, 'Diástole', 'f34-ts', 'middle');
       g += T(L.gx1 - 4, L.p0 + 13, 'Presión aórtica', 'f34-t f34-crit-t f34-halo', 'end');
-      g += T(L.gx1 - 4, L.q0 + 11, 'flujo periférico', 'f34-ts f34-acc-t f34-halo', 'end') + T(L.gx1 - 4, L.q0 + 25, 'eyección cardíaca (a trazos)', 'f34-ts f34-halo', 'end');
+      g += T(L.gx1 - 4, L.q0 + 11, 'flujo periférico', 'f34-ts f34-acc-t f34-halo', 'end') + T(L.gx1 - 4, L.q0 + 25, 'eyección cardiaca (a trazos)', 'f34-ts f34-halo', 'end');
       g += T(L.gx0 - 6, (L.p0 + L.p1) / 2, 'presión', 'f34-ts', 'middle', `transform="rotate(-90 ${L.gx0 - 10} ${(L.p0 + L.p1) / 2})"`);
       g += T(L.gx0 - 6, (L.q0 + L.q1) / 2, 'flujo', 'f34-ts', 'middle', `transform="rotate(-90 ${L.gx0 - 10} ${(L.q0 + L.q1) / 2})"`);
       g += T(L.gx1, L.q1 + 15, 'tiempo →', 'f34-ts', 'end');
@@ -360,7 +360,7 @@
       hiz: '<b>Velocidad del flujo.</b> Enlentezca el flujo: los eritrocitos forman rouleaux y la viscosidad aumenta. Elija los demás factores en las pestañas. [[K1 s. 149]]',
       hizD: '<b>Flujo bajo.</b> Los eritrocitos interactúan más y forman rouleaux; la viscosidad y la resistencia al flujo aumentan. Con flujo normal, los residuos de ácido siálico de carga negativa repelen las células y evitan la agregación. [[K1 s. 149]]',
       hct: '<b>Hematocrito.</b> Por la interacción entre eritrocitos, un hematocrito alto aumenta la viscosidad; en la anemia aumenta el flujo. El mejor equilibrio entre flujo y capacidad de transporte de O₂ está en un hematocrito de ≈ 0,3. [[K1 s. 149]]',
-      isi: '<b>Temperatura.</b> La viscosidad aumenta al bajar la temperatura. Hasta hace poco, por eso disminuía el flujo en los pacientes enfriados tras una parada cardíaca; en el shock cardiogénico el flujo ya puede estar bajo. [[K1 s. 149]]',
+      isi: '<b>Temperatura.</b> La viscosidad aumenta al bajar la temperatura. Hasta hace poco, por eso disminuía el flujo en los pacientes enfriados tras una parada cardiaca; en el shock cardiogénico el flujo ya puede estar bajo. [[K1 s. 149]]',
       capK: '<b>Efecto Fahraeus–Lindqvist.</b> En vasos de menos de 300 μm los eritrocitos circulan por el centro y junto a la pared queda plasma menos viscoso; la resistencia aumenta menos de lo esperado al disminuir el radio (en arteriolas y capilares). [[K1 s. 149]]',
       capB: '<b>Vaso grande.</b> Los eritrocitos se distribuyen por toda la sección; descienda por debajo de 300 μm. [[K1 s. 149]]',
     };
@@ -427,7 +427,7 @@
       if (sek === 'isi') ust = `${vir(ST.isi, 1)} °C`;
       if (sek === 'cap') ust = `calibre ${Math.round(cap())} μm` + (cap() < 300 ? ' · flujo axial' : '');
       g += T(L.vx0, vy0 - 10, ust, 'f34-t');
-      if (sek === 'isi' && ST.isi <= 34) g += `<rect class="f34-rozet-c" x="${L.vx1 - 196}" y="${r1(vy0 - 26)}" width="196" height="22" rx="11"/>` + T(L.vx1 - 98, vy0 - 11, 'enfriamiento tras parada cardíaca', 'f34-ts f34-clin-t', 'middle');
+      if (sek === 'isi' && ST.isi <= 34) g += `<rect class="f34-rozet-c" x="${L.vx1 - 196}" y="${r1(vy0 - 26)}" width="196" height="22" rx="11"/>` + T(L.vx1 - 98, vy0 - 11, 'enfriamiento tras parada cardiaca', 'f34-ts f34-clin-t', 'middle');
       if (L.kat > 0) g += T(L.vx1 - 6, vy0 + Math.max(11, L.kat * L.vh * 0.5 + 4), 'plasma sin células', 'f34-ts f34-basic-t f34-halo', 'end');
       g += T(L.vx1, vy1 + 16, 'flujo →', 'f34-ts', 'end');
       // göstergeler
@@ -853,7 +853,7 @@
       g += T(X(TS / 2), L.y0 + 14, 'Sístole', 'f34-ts f34-warn-t', 'middle');
       if (T0 - TS > 0.25) g += T(X(TS + (T0 - TS) / 2), L.y0 + 14, 'Diástole', 'f34-ts f34-basic-t', 'middle');
       g += `<line class="f34-tarama" x1="0" x2="0" y1="${L.y0}" y2="${L.y1}" style="display:none"/>`;
-      kut.innerHTML = `<svg class="f34-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Onda de presión arterial, frecuencia cardíaca ${HR} lpm: PAS 120, PAD 80, PAM por área ${Math.round(MA)}, fórmula 93 mmHg">${g}</svg>`;
+      kut.innerHTML = `<svg class="f34-svg" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Onda de presión arterial, frecuencia cardiaca ${HR} lpm: PAS 120, PAD 80, PAM por área ${Math.round(MA)}, fórmula 93 mmHg">${g}</svg>`;
       svg = kut.querySelector('svg'); L.X = X;
       const fark = Math.round(MA) - 93;
       deg.innerHTML = `<div><dt>PAS</dt><dd>120 mmHg</dd></div><div><dt>PAD</dt><dd>80 mmHg</dd></div><div><dt>PP</dt><dd>40 mmHg</dd></div><div><dt>PAM (fórmula)</dt><dd>93 mmHg</dd></div><div><dt>PAM (área)</dt><dd><b>${Math.round(MA)} mmHg</b></dd></div><div><dt>Diferencia</dt><dd class="${Math.abs(fark) >= 3 ? 'f34-warn-c' : ''}">${fark > 0 ? '+' : fark < 0 ? '−' : ''}${Math.abs(fark)} mmHg</dd></div>`;
@@ -865,9 +865,9 @@
       if (!oyn) { cr.setAttribute('width', L.x1 - L.x0); ln.style.display = 'none'; return; }
       const x = L.X(sw); cr.setAttribute('width', r1(Math.max(0, x - L.x0))); ln.style.display = ''; ln.setAttribute('x1', r1(x)); ln.setAttribute('x2', r1(x));
     };
-    const capG = () => (HR <= 75 ? '<b>Frecuencia cardíaca 60 lpm.</b> En reposo la diástole dura aproximadamente el doble que la sístole; la PAM calculada con PAD + 1/3 PP y la obtenida del área bajo la curva casi coinciden. Aumente la frecuencia cardíaca. [[K1 s. 152]]'.replace('60/min', HR + '/min')
-      : HR <= 110 ? `<b>Frecuencia cardíaca ${HR} lpm.</b> La diástole se acorta y la proporción de sístole en el ciclo crece: la PAM obtenida del área bajo la curva empieza a superar la calculada con la fórmula. [[K1 s. 152]]`
-        : '<b>Taquicardia.</b> Deja de cumplirse el supuesto «la sístole es un tercio del ciclo»; PAD + 1/3 PP subestima la PAM real. El cálculo invasivo, que divide el área bajo la curva por la duración del ciclo, es correcto a cualquier frecuencia cardíaca; en el dispositivo oscilométrico, la PAD calculada también puede ser errónea en la taquicardia. [[K1 s. 152–153]]');
+    const capG = () => (HR <= 75 ? '<b>Frecuencia cardiaca 60 lpm.</b> En reposo la diástole dura aproximadamente el doble que la sístole; la PAM calculada con PAD + 1/3 PP y la obtenida del área bajo la curva casi coinciden. Aumente la frecuencia cardiaca. [[K1 s. 152]]'.replace('60/min', HR + '/min')
+      : HR <= 110 ? `<b>Frecuencia cardiaca ${HR} lpm.</b> La diástole se acorta y la proporción de sístole en el ciclo crece: la PAM obtenida del área bajo la curva empieza a superar la calculada con la fórmula. [[K1 s. 152]]`
+        : '<b>Taquicardia.</b> Deja de cumplirse el supuesto «la sístole es un tercio del ciclo»; PAD + 1/3 PP subestima la PAM real. El cálculo invasivo, que divide el área bajo la curva por la duración del ciclo, es correcto a cualquier frecuencia cardiaca; en el dispositivo oscilométrico, la PAD calculada también puede ser errónea en la taquicardia. [[K1 s. 152–153]]');
     el.addEventListener('input', (e) => { if (e.target.dataset.k === 'hr') { HR = +e.target.value; ciz(); capYaz(el, capG()); } });
     el.addEventListener('click', (e) => { if (e.target.closest('.f34-oyn')) { oyn = !oyn; sw = 0; bO.textContent = oyn ? 'Pausar' : 'Reproducir'; bO.setAttribute('aria-pressed', String(oyn)); tarama(); } });
     const stopD = darIzle(el, (n) => { dar = n; el.classList.toggle('f34-dar', n); ciz(); });

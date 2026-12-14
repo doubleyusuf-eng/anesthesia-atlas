@@ -116,7 +116,7 @@
     };
     const CAPS = {
       dik: '<b>Bipedestación.</b> El vértice está unos 30 cm por encima de la base: la columna de sangre intermedia crea una diferencia de 30 cmH₂O ≈ 22 mmHg, mientras que la presión arterial pulmonar media es de solo 15 mmHg. La perfusión aumenta de arriba abajo. [[K1 s. 68]]',
-      egz: '<b>Ejercicio.</b> Al aumentar el gasto cardíaco, también sube la PAPm. La diferencia hidrostática de 22 mmHg no cambia, pero se vuelve relativamente poco importante frente a la presión elevada: la sangre llega también al vértice y se distribuye de forma más uniforme por el pulmón. [[K1 s. 68]]',
+      egz: '<b>Ejercicio.</b> Al aumentar el gasto cardiaco, también sube la PAPm. La diferencia hidrostática de 22 mmHg no cambia, pero se vuelve relativamente poco importante frente a la presión elevada: la sangre llega también al vértice y se distribuye de forma más uniforme por el pulmón. [[K1 s. 68]]',
       sirt: '<b>Decúbito supino.</b> El vértice y la base quedan a la misma altura y desaparece la diferencia vertical entre ellos. Ahora la parte anterior del pulmón está por encima de la posterior; por la misma razón hidrostática, la parte posterior recibe más perfusión. [[K1 s. 68]]',
       yan: '<b>Decúbito lateral.</b> El pulmón inferior (declive) recibe más sangre que el superior (no declive). El principio es el mismo que en bipedestación; solo cambia el eje vertical. [[K1 s. 68]]',
     };
@@ -449,7 +449,7 @@
       '<b>Zona superior · V̇/Q̇ ≈ 1,5.</b> La ventilación es mayor que la perfusión; la PAO₂ aumenta y la PACO₂ disminuye. [[K1 s. 69]]',
       '<b>Vértice · V̇/Q̇ &gt; 3.</b> La sangre que sale de aquí está totalmente oxigenada, pero solo una pequeña parte del flujo sanguíneo total (en el modelo ≈ 2%) pasa por esta zona, por lo que el intercambio gaseoso es escaso. La PAO₂ es alta y la PACO₂ baja. [[K1 s. 69]]',
     ];
-    const CAP_BUTUN = '<b>Todo el pulmón.</b> La ventilación alveolar es de unos 4 L/min y la perfusión (gasto cardíaco) de unos 5 L/min: V̇/Q̇ medio de 0,8. Los valores regionales varían desde 0,6 en la base hasta más de 3 en el vértice. [[K1 s. 68–69]]';
+    const CAP_BUTUN = '<b>Todo el pulmón.</b> La ventilación alveolar es de unos 4 L/min y la perfusión (gasto cardiaco) de unos 5 L/min: V̇/Q̇ medio de 0,8. Los valores regionales varían desde 0,6 en la base hasta más de 3 en el vértice. [[K1 s. 68–69]]';
     const sinif = (vq) => (vq < 0.75 ? 'warn' : vq <= 1.2 ? 'ok' : 'clin');
     const ROZ = { warn: 'PAO₂ baja', ok: 'cerca de la media', clin: 'PAO₂ alta · PACO₂ baja' };
     let sec = -1, g = RM ? 1 : 0, S = null, L = null;
@@ -572,7 +572,7 @@
       } else {
         $('[data-o="ad"]').textContent = 'Pulmón completo';
         roz.hidden = true;
-        dl.innerHTML = `<div><dt>V̇A</dt><dd>≈ 4 L/min</dd></div><div><dt>Q̇ (gasto cardíaco)</dt><dd>≈ 5 L/min</dd></div><div><dt>V̇/Q̇</dt><dd>0,8 (modelo ${fmt(ORT, 2)})</dd></div>`;
+        dl.innerHTML = `<div><dt>V̇A</dt><dd>≈ 4 L/min</dd></div><div><dt>Q̇ (gasto cardiaco)</dt><dd>≈ 5 L/min</dd></div><div><dt>V̇/Q̇</dt><dd>0,8 (modelo ${fmt(ORT, 2)})</dd></div>`;
         vV = 4 * 2.6; vQ = 5 * 2.6;
         if (yazCap && g >= 1) cap.yaz(CAP_BUTUN);
       }
@@ -809,7 +809,7 @@
       { ad: 'Receptores J', g: [['=', 'normal', 'ok'], ['↓', 'disminuida', 'warn'], ['↑', 'aumentada', 'warn']], cap: '<b>Receptores J.</b> La embolia estimula los receptores J de la pared alveolar: aparece sensación de falta de aire y aumenta la V̇E. Esto explica la PaCO₂ baja de los pacientes con TEP. [[K1 s. 70]]' },
       { ad: 'Mediadores', g: [['=', 'normal', 'ok'], ['↓', 'disminuida', 'warn'], ['↑', 'aumentada', 'warn']], cap: '<b>Mediadores inflamatorios.</b> La embolia provoca liberación local de mediadores: broncoconstricción en las vías aéreas pequeñas, lesión de la barrera alvéolo-capilar y edema pulmonar, y disminución de la producción de surfactante con atelectasia. Se reduce la ventilación de la zona C, que sigue perfundida. [[K1 s. 70]]' },
       { ad: 'Resultado: hipoxemia', g: [['↓', 'hipoxemia', 'crit'], ['↓', 'disminuida', 'warn'], ['↑', 'aumentada', 'warn']], cap: '<b>Resultado: hipoxemia.</b> Cada uno de los tres efectos de los mediadores crea zonas de V̇/Q̇ bajo. La sangre no oxigenada por completo de estas zonas se mezcla con la sangre arterial y la PaO₂ desciende; la PaCO₂ se mantiene baja por el aumento de la V̇E. [[K1 s. 70]]' },
-      { ad: 'Mecanismos adicionales', atlas: true, g: [['↓↓', 'la hipoxemia se agrava', 'crit'], ['↓', 'disminuida', 'warn'], ['↑', 'aumentada', 'warn']], cap: '<b>Nota del Atlas · mecanismos adicionales.</b> La sangre desviada de la rama ocluida se dirige a las zonas A y C y reduce allí el V̇/Q̇. En la TEP masiva el gasto cardíaco disminuye, la PO₂ venosa mixta baja y aumenta el efecto de las zonas de V̇/Q̇ bajo. Si la presión de la aurícula derecha sube, puede añadirse un cortocircuito derecha-izquierda a través de un foramen oval permeable. El libro no menciona estos mecanismos.' },
+      { ad: 'Mecanismos adicionales', atlas: true, g: [['↓↓', 'la hipoxemia se agrava', 'crit'], ['↓', 'disminuida', 'warn'], ['↑', 'aumentada', 'warn']], cap: '<b>Nota del Atlas · mecanismos adicionales.</b> La sangre desviada de la rama ocluida se dirige a las zonas A y C y reduce allí el V̇/Q̇. En la TEP masiva el gasto cardiaco disminuye, la PO₂ venosa mixta baja y aumenta el efecto de las zonas de V̇/Q̇ bajo. Si la presión de la aurícula derecha sube, puede añadirse un cortocircuito derecha-izquierda a través de un foramen oval permeable. El libro no menciona estos mecanismos.' },
     ];
     const ROZ = (s) => [
       s >= 6 ? ['A · Q̇ ↑ → V̇/Q̇ ↓', 'warn'] : ['A · V̇/Q̇ ≈ 0,8', 'ok'],

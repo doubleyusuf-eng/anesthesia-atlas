@@ -56,9 +56,9 @@
     const DO2N = 5 * caO2(15) * 10;              // 999,85 ≈ 1000 mL/dk
     const CO3 = 1000 / (caO2(8) * 10);           // 9,2553 L/dk: ḊO₂ 1000'de kalsın (atlas hesabı)
     const ADIM = {
-      1: { co: 5, hb: 15, sa: 98, c: `<b>Normal.</b> GC 5 L/min, [Hb] 15 g/dL, SaO₂ 98%, PaO₂ 13 kPa: CaO₂ ≈ 20,0 mL/100 mL, ${DO} = 5 × 20,0 × 10 ≈ 1000 mL/min. Cada punto representa oxígeno unido a la hemoglobina y la velocidad del flujo representa el gasto cardíaco. [[K1 s. 74]]` },
+      1: { co: 5, hb: 15, sa: 98, c: `<b>Normal.</b> GC 5 L/min, [Hb] 15 g/dL, SaO₂ 98%, PaO₂ 13 kPa: CaO₂ ≈ 20,0 mL/100 mL, ${DO} = 5 × 20,0 × 10 ≈ 1000 mL/min. Cada punto representa oxígeno unido a la hemoglobina y la velocidad del flujo representa el gasto cardiaco. [[K1 s. 74]]` },
       2: { co: 5, hb: 8, sa: 98, c: `<b>Anemia, si el GC no cambia.</b> [Hb] 8 g/dL: CaO₂ ≈ 10,8 mL/100 mL, ${DO} ≈ 540 mL/min; el aporte cae a casi la mitad de lo normal. Si el ${VO} sigue siendo de 250 mL/min, la extracción de los tejidos tiene que subir a 0,46. [[K1 s. 75]]` },
-      3: { co: CO3, hb: 8, sa: 98, c: `<b>El defecto del cálculo: la compensación.</b> El gasto cardíaco del paciente anémico no se queda en 5 L/min; aumenta para mantener el ${DO}, y en ello influye también la baja viscosidad de la sangre anémica. Para que el ${DO} se mantenga en 1000 mL/min, el GC debería ser ≈ 9,3 L/min (cálculo del Atlas). [[K1 s. 75]]` },
+      3: { co: CO3, hb: 8, sa: 98, c: `<b>El defecto del cálculo: la compensación.</b> El gasto cardiaco del paciente anémico no se queda en 5 L/min; aumenta para mantener el ${DO}, y en ello influye también la baja viscosidad de la sangre anémica. Para que el ${DO} se mantenga en 1000 mL/min, el GC debería ser ≈ 9,3 L/min (cálculo del Atlas). [[K1 s. 75]]` },
     };
     const NMAX = 64;
     const PX = Array.from({ length: NMAX }, (_, i) => ((i + 0.5) * 0.6180339887) % 1);
@@ -73,7 +73,7 @@
       <p class="f17-denk" data-o="denk"></p>
       <div class="f17-alt">
         <div class="f17-rngs">
-          ${rng('co', 'Gasto cardíaco (GC)', 2, 12, 0.1, 5, 'Gasto cardíaco, litros/minuto')}
+          ${rng('co', 'Gasto cardiaco (GC)', 2, 12, 0.1, 5, 'Gasto cardiaco, litros/minuto')}
           ${rng('hb', 'Hemoglobina [Hb]', 5, 18, 0.5, 15, 'Concentración de hemoglobina, g/dL')}
           ${rng('sa', 'SaO₂', 80, 100, 1, 98, 'Saturación arterial de oxígeno, porcentaje')}
         </div>
@@ -85,14 +85,14 @@
     </div>`;
     const kok = el.firstElementChild, O = topla(kok, 'data-o'), IN = topla(kok, 'data-s');
     const noktaH = (g) => Array.from({ length: NMAX }, (_, i) => `<circle class="f17-aki-o2" r="${g.r}" cx="-20" cy="${(g.ya + PY[i] * g.yh).toFixed(1)}" opacity="0"/>`).join('');
-    const svgGen = () => `<svg class="f17-svg" viewBox="0 52 720 210" role="img" aria-label="Esquema del flujo de oxígeno: bomba del gasto cardíaco, vaso que transporta el oxígeno unido a la hemoglobina, oxígeno que llega a los tejidos por minuto y barra de ${DO}">
+    const svgGen = () => `<svg class="f17-svg" viewBox="0 52 720 210" role="img" aria-label="Esquema del flujo de oxígeno: bomba del gasto cardiaco, vaso que transporta el oxígeno unido a la hemoglobina, oxígeno que llega a los tejidos por minuto y barra de ${DO}">
         <path class="f17-aki-dis" d="M66 125 H637" stroke-width="62"/>
         <path class="f17-aki-ic" d="M66 125 H637" stroke-width="58"/>
         <rect class="f17-aki-coz" x="116" y="97.5" width="456" height="3"/>
         <text class="f17-sm f17-c-mavi" x="562" y="87" text-anchor="end">disuelto 0,30</text>
         <g>${noktaH(GEN)}</g>
         <g data-t="pompa"><rect class="f17-aki-pompa" x="16" y="70" width="100" height="110" rx="22"/>
-          <text class="f17-sm" x="66" y="102" text-anchor="middle">Gasto cardíaco</text>
+          <text class="f17-sm" x="66" y="102" text-anchor="middle">Gasto cardiaco</text>
           <text class="f17-val" x="66" y="137" text-anchor="middle" data-t="co"></text>
           <text class="f17-sm" x="66" y="158" text-anchor="middle">L/min</text></g>
         <rect class="f17-aki-doku" x="570" y="60" width="134" height="130" rx="14"/>
@@ -108,14 +108,14 @@
         <text class="f17-tk" x="120" y="256">0</text>
         <text class="f17-tk" x="704" y="256" text-anchor="end">2000 mL/min</text>
       </svg>`;
-    const svgDar = () => `<svg class="f17-svg" viewBox="0 0 360 300" role="img" aria-label="Esquema del flujo de oxígeno: bomba del gasto cardíaco, vaso que transporta el oxígeno unido a la hemoglobina y oxígeno que llega a los tejidos por minuto">
+    const svgDar = () => `<svg class="f17-svg" viewBox="0 0 360 300" role="img" aria-label="Esquema del flujo de oxígeno: bomba del gasto cardiaco, vaso que transporta el oxígeno unido a la hemoglobina y oxígeno que llega a los tejidos por minuto">
         <path class="f17-aki-dis" d="M48 80 V125 H286 V200" stroke-width="52"/>
         <path class="f17-aki-ic" d="M48 80 V125 H286 V200" stroke-width="48"/>
         <rect class="f17-aki-coz" x="74" y="102.5" width="186" height="3"/>
         <text class="f17-sm f17-c-mavi" x="258" y="93" text-anchor="end">disuelto 0,30</text>
         <g>${noktaH(DAR)}</g>
         <g data-t="pompa"><rect class="f17-aki-pompa" x="8" y="8" width="80" height="74" rx="16"/>
-          <text class="f17-sm" x="48" y="28" text-anchor="middle">Gasto cardíaco</text>
+          <text class="f17-sm" x="48" y="28" text-anchor="middle">Gasto cardiaco</text>
           <text class="f17-val" x="48" y="54" text-anchor="middle" data-t="co"></text>
           <text class="f17-sm" x="48" y="73" text-anchor="middle">L/min</text></g>
         <rect class="f17-aki-doku" x="220" y="196" width="132" height="94" rx="14"/>
@@ -158,9 +158,9 @@
       if (ADIM[adim]) cap(ADIM[adim].c);
       else {
         let c = `${DO} = ${fmt(co, 1)} × ${fmt(ca, 1)} × 10 = ${d} mL/min (${oran}% de lo normal). [[K1 s. 74]]`;
-        if (hb < 11 && co < 7) c += ' Anemia: el contenido baja de forma casi proporcional a la Hb; si el gasto cardíaco no aumenta, el aporte también baja. [[K1 s. 75]]';
-        else if (hb < 11) c += ' El aumento del gasto cardíaco compensa parcial o totalmente el bajo contenido: esa es la compensación en la anemia. [[K1 s. 75]]';
-        else if (co < 4) c += ' Gasto cardíaco bajo: aunque el contenido sea normal, el aporte disminuye; los tejidos tienen que aumentar la extracción. [[K1 s. 75]]';
+        if (hb < 11 && co < 7) c += ' Anemia: el contenido baja de forma casi proporcional a la Hb; si el gasto cardiaco no aumenta, el aporte también baja. [[K1 s. 75]]';
+        else if (hb < 11) c += ' El aumento del gasto cardiaco compensa parcial o totalmente el bajo contenido: esa es la compensación en la anemia. [[K1 s. 75]]';
+        else if (co < 4) c += ' Gasto cardiaco bajo: aunque el contenido sea normal, el aporte disminuye; los tejidos tienen que aumentar la extracción. [[K1 s. 75]]';
         else c += ' Cuando baja cualquiera de los tres factores (GC, [Hb], SaO₂), el ḊO₂ baja casi en la misma proporción; el término disuelto es muy pequeño. [[K1 s. 74]]';
         cap(c);
       }
@@ -219,7 +219,7 @@
     const cap = capci(el);
     const SEC = {
       ist: { d: 1000, v: 250, c: `<b>Reposo.</b> ${DO} 1000 mL/min, ${VO} 250 mL/min: TEO 0,25. Tres cuartas partes del oxígeno aportado vuelven a los pulmones con la sangre venosa; SvO₂ ≈ 74%. Según el libro, la TEO normal es de 0,2–0,3 y la saturación venosa mixta correspondiente es del 70–80%. [[K1 s. 75]]` },
-      hipo: { d: 600, v: 250, c: `<b>${DO} baja, ${VO} igual.</b> En el ejemplo el gasto cardíaco ha bajado a 3 L/min y el ${DO} es de 600 mL/min. Para mantener el metabolismo aerobio, los tejidos extraen más oxígeno de la sangre que pasa: TEO ≈ 0,42; la sangre venosa vuelve más desaturada (SvO₂ ≈ 57%). [[K1 s. 75]]` },
+      hipo: { d: 600, v: 250, c: `<b>${DO} baja, ${VO} igual.</b> En el ejemplo el gasto cardiaco ha bajado a 3 L/min y el ${DO} es de 600 mL/min. Para mantener el metabolismo aerobio, los tejidos extraen más oxígeno de la sangre que pasa: TEO ≈ 0,42; la sangre venosa vuelve más desaturada (SvO₂ ≈ 57%). [[K1 s. 75]]` },
       egz: { d: 1000, v: 400, c: `<b>${VO} sube, ${DO} igual.</b> En el ejemplo el consumo es de 400 mL/min. Los tejidos aumentan la extracción: TEO 0,40, SvO₂ ≈ 59%. [[K1 s. 75]]` },
       kalp: { f: 0.6, c: `<b>Corazón: TEO de aproximadamente 0,6.</b> Incluso en reposo el miocardio extrae la mayor parte del oxígeno que se le aporta; como queda poco margen para aumentar la extracción, es muy sensible a la isquemia cuando baja la presión de perfusión coronaria. [[K1 s. 75]]` },
       karo: { f: 0.05, c: `<b>Cuerpo carotídeo: TEO baja.</b> Recibe mucho más oxígeno del que consume; la composición de la sangre que lo atraviesa apenas cambia. Esto refleja su función de detectar los cambios en la composición de la sangre. [[K1 s. 75]]` },
@@ -633,7 +633,7 @@
       <div class="f17-rez" data-o="rez" hidden>
         <div class="f17-rez-sol">
           ${rng('hb', 'Hemoglobina [Hb]', 7, 16, 0.5, 15, 'Concentración de hemoglobina, g/dL')}
-          ${rng('mco', 'El gasto cardíaco máximo que el paciente puede alcanzar', 4, 14, 0.5, 8, 'Gasto cardíaco máximo alcanzable, litros/minuto')}
+          ${rng('mco', 'El gasto cardiaco máximo que el paciente puede alcanzar', 4, 14, 0.5, 8, 'Gasto cardiaco máximo alcanzable, litros/minuto')}
           <div class="f17-hesap"><div data-o="h1"></div><div data-o="h2"></div><div data-o="h3"></div></div>
         </div>
         <div class="f17-rez-sag">
@@ -731,7 +731,7 @@
       O.rez.hidden = adim < 5;
       if (adim === 5) {
         const gco = rezCiz();
-        cap(`<b>¿Será suficiente la reserva?</b> Si la TEO se mantiene en el nivel de reposo (0,25), para 375 mL/min el ${DO} debe ser de 1500 mL/min; con una [Hb] de ${fmtY(hb)} g/dL esto significa un gasto cardíaco de ${fmt(gco, 1)} L/min. La reserva cardiopulmonar para afrontar este aumento debe conocerse antes de la operación; según el libro, la prueba de esfuerzo cardiopulmonar es probablemente la mejor forma de evaluarla. [[K1 s. 76]]`);
+        cap(`<b>¿Será suficiente la reserva?</b> Si la TEO se mantiene en el nivel de reposo (0,25), para 375 mL/min el ${DO} debe ser de 1500 mL/min; con una [Hb] de ${fmtY(hb)} g/dL esto significa un gasto cardiaco de ${fmt(gco, 1)} L/min. La reserva cardiopulmonar para afrontar este aumento debe conocerse antes de la operación; según el libro, la prueba de esfuerzo cardiopulmonar es probablemente la mejor forma de evaluarla. [[K1 s. 76]]`);
       } else cap(CAP[adim]);
     };
     const kur = (d) => {
@@ -773,7 +773,7 @@
     const CA = fmt(caO2(15), 1);                 // "20,0"
     const CAP = {
       hep: `<b>Una circulación, dos ecuaciones.</b> La rama roja muestra lo que se aporta a los tejidos (${DO}), el recuadro del tejido lo que se extrae (${VO}) y la rama azul la sangre venosa mixta que vuelve a los pulmones; los puntos de medición están señalados. [[K1 s. 74]]`,
-      sun: `<b>Aporte: ¿qué se aporta?</b> La ecuación del flujo de oxígeno multiplica el gasto cardíaco solo por el contenido arterial: 5 × ${CA} × 10 = 1000 mL/min. El 10 es el coeficiente de conversión de unidades entre L/min y mL/100 mL. [[K1 s. 74]]`,
+      sun: `<b>Aporte: ¿qué se aporta?</b> La ecuación del flujo de oxígeno multiplica el gasto cardiaco solo por el contenido arterial: 5 × ${CA} × 10 = 1000 mL/min. El 10 es el coeficiente de conversión de unidades entre L/min y mL/100 mL. [[K1 s. 74]]`,
       tuk: `<b>Consumo: ¿qué se extrae?</b> El principio de Fick inverso multiplica el flujo por la diferencia arteriovenosa de contenido de oxígeno; el oxígeno que los tejidos «extraen» de la sangre arterial es ${VO}: 5 × (${CA} − 15) × 10 = 250 mL/min. [[K1 s. 74]]`,
       olc: `<b>¿Qué se mide y dónde?</b> El GC y el CvO₂ se miden con un catéter de arteria pulmonar, porque el CvO₂ debe medirse en sangre venosa mixta; el CaO₂ se calcula a partir de la gasometría arterial periférica. [[K1 s. 74]]`,
     };

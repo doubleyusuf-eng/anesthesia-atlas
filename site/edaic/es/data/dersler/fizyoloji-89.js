@@ -111,7 +111,7 @@ SAYFALAR['dersler/fizyoloji/89'] = {
   <div class="cols" style="margin-top:16px">
     <div class="card"><h3>Sistema cardiovascular</h3>
       <ul>
-        <li><b>ECG y ritmo:</b> pueden aparecer <b>ondas J</b> (se cree que reflejan el aumento de la repolarización de la fase 1). La frecuencia cardíaca y la presión arterial descienden a medida que se agrava la hipotermia; a <b>&lt;28 °C</b> la bradicardia grave (<b>&lt;30 lpm</b>) es muy frecuente. Las arritmias se vuelven más frecuentes; a <b>&lt;28 °C</b> puede aparecer <b>FV espontánea</b> (en el RMS Titanic murieron más personas por FV secundaria a hipotermia que por ahogamiento). [[K1 s. 437]]</li>
+        <li><b>ECG y ritmo:</b> pueden aparecer <b>ondas J</b> (se cree que reflejan el aumento de la repolarización de la fase 1). La frecuencia cardiaca y la presión arterial descienden a medida que se agrava la hipotermia; a <b>&lt;28 °C</b> la bradicardia grave (<b>&lt;30 lpm</b>) es muy frecuente. Las arritmias se vuelven más frecuentes; a <b>&lt;28 °C</b> puede aparecer <b>FV espontánea</b> (en el RMS Titanic murieron más personas por FV secundaria a hipotermia que por ahogamiento). [[K1 s. 437]]</li>
         <li><b>Oxígeno y carga de trabajo:</b> la curva de disociación de la oxihemoglobina <b>se desplaza a la izquierda</b> → aumenta la afinidad por el O₂ → disminuye su liberación a los tejidos. <b>La viscosidad sanguínea aumenta</b> → aumenta el trabajo del ventrículo izquierdo. Estos cambios fisiológicos pueden desencadenar <b>isquemia o infarto de miocardio</b>. [[K1 s. 437]]</li>
       </ul>
     </div>
@@ -128,7 +128,7 @@ SAYFALAR['dersler/fizyoloji/89'] = {
 
 <section class="wrap blk ders-sec" id="d89-klinik">
   <h2>Importancia clínica: consecuencias perioperatorias y prevención</h2>
-  <p class="intro">Incluso la hipotermia perioperatoria leve aumenta la frecuencia de eventos cardíacos e infecciones, incrementa el sangrado y prolonga la estancia hospitalaria; por ello son importantes las medidas de prevención. [[K1 s. 438]]</p>
+  <p class="intro">Incluso la hipotermia perioperatoria leve aumenta la frecuencia de eventos cardiacos e infecciones, incrementa el sangrado y prolonga la estancia hospitalaria; por ello son importantes las medidas de prevención. [[K1 s. 438]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Consecuencias de la hipotermia perioperatoria leve y su prevención</h3></div>
     <div data-viz="f89_klinik"></div>
@@ -138,7 +138,7 @@ SAYFALAR['dersler/fizyoloji/89'] = {
   <div class="cols" style="margin-top:16px">
     <div class="card"><h3>Efectos adversos de la hipotermia perioperatoria leve</h3>
       <ul>
-        <li><b>Cardíacos:</b> isquemia de miocardio, infarto y arritmias. [[K1 s. 438]]</li>
+        <li><b>Cardiacos:</b> isquemia de miocardio, infarto y arritmias. [[K1 s. 438]]</li>
         <li><b>Hemorragia:</b> mayor pérdida de sangre intraoperatoria y mayor necesidad de transfusión. [[K1 s. 438]]</li>
         <li><b>Infección:</b> aumento de la frecuencia de infección de la herida postoperatoria. [[K1 s. 438]]</li>
         <li><b>Recuperación:</b> recuperación postoperatoria prolongada y estancia hospitalaria más larga. [[K1 s. 438]]</li>

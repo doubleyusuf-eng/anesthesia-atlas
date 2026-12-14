@@ -3,10 +3,10 @@ VERI.sorular['fiz88-1'] = {
   no: 1, kok: 'Exposición de la cara al agua fría e inmersión con la cabeza fuera', kagit: 'Paper A · Fisiología', kaynak: '[[K1 s. 434]]',
   onermeler: [
     { t: 'En el reflejo de inmersión se acelera la conducción auriculoventricular.', d: false, n: 'La respuesta vagal enlentece la conducción por el nodo AV. [[K1 s. 434]]' },
-    { t: 'Con el reflejo de inmersión, la frecuencia cardíaca disminuye alrededor de un 10–25% en el ser humano.', d: true, n: 'En algunos mamíferos marinos la misma respuesta es un descenso de hasta el 90%. [[K1 s. 434]]' },
+    { t: 'Con el reflejo de inmersión, la frecuencia cardiaca disminuye alrededor de un 10–25% en el ser humano.', d: true, n: 'En algunos mamíferos marinos la misma respuesta es un descenso de hasta el 90%. [[K1 s. 434]]' },
     { t: 'Con la cabeza fuera del agua, la presión del agua aumenta la acumulación de sangre en las venas de las piernas.', d: false, n: 'La presión externa contrarresta el efecto de la gravedad y evita que se acumule sangre en las venas. [[K1 s. 434]]' },
     { t: 'La gran superficie corporal del niño en relación con su peso hace que se enfríe más rápido en agua helada.', d: true, n: 'El enfriamiento más rápido reduce la tasa metabólica cerebral y protege frente a la isquemia. [[K1 s. 434]]' },
-    { t: 'Al entrar en el agua, la distensión de las cavidades cardíacas reduce la diuresis.', d: false, n: 'La distensión de las paredes de las aurículas y los ventrículos provoca la liberación de péptidos natriuréticos que producen diuresis. [[K1 s. 434]]' },
+    { t: 'Al entrar en el agua, la distensión de las cavidades cardiacas reduce la diuresis.', d: false, n: 'La distensión de las paredes de las aurículas y los ventrículos provoca la liberación de péptidos natriuréticos que producen diuresis. [[K1 s. 434]]' },
   ],
 };
 VERI.sorular['fiz88-2'] = {
@@ -37,7 +37,7 @@ const D88_NAV = [
 
 SAYFALAR['dersler/fizyoloji/88'] = {
   grup: 'dersler', eyebrow: 'Fisiología · Parte 11 · Capítulo 88', baslik: 'Buceo',
-  lede: 'El contacto de la cara con agua helada reduce la frecuencia cardíaca. [[K1 s. 434]] Lo que ocurre en los pulmones al descender y volver a la superficie depende de si el buceador contiene la respiración o respira aire de una botella. [[K1 s. 434–435]]',
+  lede: 'El contacto de la cara con agua helada reduce la frecuencia cardiaca. [[K1 s. 434]] Lo que ocurre en los pulmones al descender y volver a la superficie depende de si el buceador contiene la respiración o respira aire de una botella. [[K1 s. 434–435]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D88_NAV.map(([id, ad], i) => `<button type="button" data-scroll="d88-${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
@@ -46,7 +46,7 @@ SAYFALAR['dersler/fizyoloji/88'] = {
   <p class="intro">Cuando el agua helada entra en contacto con las zonas de la cara que reciben inervación sensitiva del nervio trigémino, se desencadena el reflejo de inmersión, que permite permanecer más tiempo bajo el agua. [[K1 s. 434]]</p>
   <div class="viz"><div class="viz-head"><h3>Un estímulo, tres respuestas</h3></div><div data-viz="f88_refleks"></div><p class="viz-cap" aria-live="polite">La respiración suele detenerse con una inspiración brusca y esta apnea evita que los pulmones se llenen de agua. [[K1 s. 434]]</p><p class="viz-foot">Representación esquemática/cualitativa. [[K1 s. 434]]</p></div>
   <ul class="ozet">
-    <li><b>Frecuencia cardíaca.</b> En el ser humano el descenso es de alrededor del 10–25%, mientras que en algunos mamíferos marinos llega al 90%. [[K1 s. 434]]</li>
+    <li><b>Frecuencia cardiaca.</b> En el ser humano el descenso es de alrededor del 10–25%, mientras que en algunos mamíferos marinos llega al 90%. [[K1 s. 434]]</li>
     <li><b>Efecto vagal en la clínica.</b> El nodo sinoauricular genera estímulos con menor frecuencia y, además, se enlentece la conducción en el nodo AV. [[K1 s. 434]] Por ello, sumergir la cara en agua helada puede poner fin a una taquicardia supraventricular. [[K1 s. 434]]</li>
     <li><b>Respuesta según la edad.</b> En el ser humano, este reflejo primitivo heredado de la vida acuática alcanza su máxima intensidad en los recién nacidos y los lactantes. [[K1 s. 434]]</li>
   </ul>

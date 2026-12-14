@@ -348,7 +348,7 @@
       const parts = [];
       const nor = b === 'n' && ort === 'deniz' && fio === 0.21;
       if (nor) parts.push(tr === 0.75 ? '<b>Pulmón normal, nivel del mar, reposo.</b> El equilibrio se alcanza en unos 0,25 s; como el hematíe atraviesa el capilar en 0,75 s, hay un margen de seguridad de aproximadamente el triple. [[K1 s. 40]]'
-        : tr === 0.5 ? '<b>Ejercicio.</b> Al aumentar el gasto cardíaco se acorta el tiempo que el hematíe permanece en el capilar; con una barrera normal, el margen de seguridad sigue siendo suficiente. [[K1 s. 42]]'
+        : tr === 0.5 ? '<b>Ejercicio.</b> Al aumentar el gasto cardiaco se acorta el tiempo que el hematíe permanece en el capilar; con una barrera normal, el margen de seguridad sigue siendo suficiente. [[K1 s. 42]]'
           : '<b>Ejercicio extremo.</b> El tiempo de tránsito baja a 0,25 s; con una barrera normal, la PO₂ alveolar y la plasmática apenas logran equilibrarse en ese tiempo. [[K1 s. 42]]');
       else {
         if (b !== 'n') parts.push(`<b>El engrosamiento ${b === 'h' ? 'leve' : 'marcado'} de la barrera</b> (p. ej., fibrosis pulmonar) reduce la velocidad de difusión; la curva sube más despacio. [[K1 s. 42]]`);

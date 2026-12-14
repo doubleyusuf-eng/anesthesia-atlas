@@ -15,10 +15,10 @@ VERI.sorular['fiz41-1'] = {
 VERI.sorular['fiz41-2'] = {
   no: 2, kok: 'Sobre las fases de la respuesta normal de Valsalva (según la descripción del libro):', kagit: 'Paper A · fisiología, Capítulo 41', kaynak: '[[K1 s. 175–176]]',
   onermeler: [
-    { t: 'En la fase 1, la compresión de los vasos pulmonares impulsa la sangre hacia el corazón izquierdo y la presión arterial media (PAM) aumenta de forma transitoria.', d: true, n: 'Verdadero. El volumen sistólico aumenta transitoriamente y la PAM se eleva; el reflejo barorreceptor reduce de forma transitoria la frecuencia cardíaca. [[K1 s. 176]]' },
-    { t: 'En la fase 2, la frecuencia cardíaca disminuye.', d: false, n: 'Falso. En la fase 2 se dificulta el retorno venoso y la PAM cae; el reflejo barorreceptor aumenta la frecuencia cardíaca y la PAM se aproxima a la normalidad. [[K1 s. 176]]' },
-    { t: 'En la fase 3, el retorno venoso llena los vasos intratorácicos vacíos, el volumen sistólico disminuye y la frecuencia cardíaca aumenta aún más por vía refleja.', d: true, n: 'Verdadero. La presión se libera tras 10 s; el volumen sistólico disminuye, la PAM cae todavía más y la frecuencia cardíaca vuelve a aumentar de forma refleja. [[K1 s. 176]]' },
-    { t: 'Según el libro, el aumento de la PAM por encima de su valor normal (overshoot) en la fase 4 se explica porque la precarga del ventrículo izquierdo se restablece mientras la frecuencia cardíaca sigue elevada.', d: true, n: 'Verdadero. El libro explica el rebote de este modo; a continuación aparece una bradicardia refleja por estímulo vagal. [[K1 s. 176]]' },
+    { t: 'En la fase 1, la compresión de los vasos pulmonares impulsa la sangre hacia el corazón izquierdo y la presión arterial media (PAM) aumenta de forma transitoria.', d: true, n: 'Verdadero. El volumen sistólico aumenta transitoriamente y la PAM se eleva; el reflejo barorreceptor reduce de forma transitoria la frecuencia cardiaca. [[K1 s. 176]]' },
+    { t: 'En la fase 2, la frecuencia cardiaca disminuye.', d: false, n: 'Falso. En la fase 2 se dificulta el retorno venoso y la PAM cae; el reflejo barorreceptor aumenta la frecuencia cardiaca y la PAM se aproxima a la normalidad. [[K1 s. 176]]' },
+    { t: 'En la fase 3, el retorno venoso llena los vasos intratorácicos vacíos, el volumen sistólico disminuye y la frecuencia cardiaca aumenta aún más por vía refleja.', d: true, n: 'Verdadero. La presión se libera tras 10 s; el volumen sistólico disminuye, la PAM cae todavía más y la frecuencia cardiaca vuelve a aumentar de forma refleja. [[K1 s. 176]]' },
+    { t: 'Según el libro, el aumento de la PAM por encima de su valor normal (overshoot) en la fase 4 se explica porque la precarga del ventrículo izquierdo se restablece mientras la frecuencia cardiaca sigue elevada.', d: true, n: 'Verdadero. El libro explica el rebote de este modo; a continuación aparece una bradicardia refleja por estímulo vagal. [[K1 s. 176]]' },
     { t: 'La bradicardia refleja de la fase 4 se produce por estímulo simpático.', d: false, n: 'Falso. La bradicardia se produce por el estímulo vagal del reflejo barorreceptor. [[K1 s. 176]]' },
   ],
 };
@@ -27,8 +27,8 @@ VERI.sorular['fiz41-3'] = {
   onermeler: [
     { t: 'La maniobra de Valsalva aumenta la intensidad del soplo de la miocardiopatía hipertrófica obstructiva (MCHO).', d: true, n: 'Verdadero. La mayoría de los demás soplos, incluido el de la estenosis aórtica, disminuyen; así se distinguen las dos causas principales del soplo sistólico de eyección. [[K1 s. 176]]' },
     { t: 'En la neuropatía autonómica diabética no hay taquicardia compensadora en la fase 2 y la PAM sigue cayendo hasta que se libera la presión.', d: true, n: 'Verdadero. En la fase 4 tampoco se observan rebote de la PAM ni bradicardia compensadora; en la lesión medular el cuadro es el mismo. [[K1 s. 177]]' },
-    { t: 'La respuesta en onda cuadrada puede observarse en la pericarditis constrictiva.', d: true, n: 'Verdadero. La respuesta en onda cuadrada aparece en situaciones con presión venosa elevada (insuficiencia cardíaca congestiva, pericarditis constrictiva). [[K1 s. 177]]' },
-    { t: 'En la respuesta en onda cuadrada hay un rebote evidente de la PAM en la fase 4.', d: false, n: 'Falso. Mientras la presión se mantiene elevada, la PAM permanece alta; la frecuencia cardíaca cambia poco y no hay rebote en la fase 4. [[K1 s. 177]]' },
+    { t: 'La respuesta en onda cuadrada puede observarse en la pericarditis constrictiva.', d: true, n: 'Verdadero. La respuesta en onda cuadrada aparece en situaciones con presión venosa elevada (insuficiencia cardiaca congestiva, pericarditis constrictiva). [[K1 s. 177]]' },
+    { t: 'En la respuesta en onda cuadrada hay un rebote evidente de la PAM en la fase 4.', d: false, n: 'Falso. Mientras la presión se mantiene elevada, la PAM permanece alta; la frecuencia cardiaca cambia poco y no hay rebote en la fase 4. [[K1 s. 177]]' },
     { t: 'Si un buceador realiza la maniobra de Valsalva durante el ascenso, existe riesgo de abrir un foramen oval permeable.', d: true, n: 'Verdadero. En el descenso, la maniobra abre las trompas de Eustaquio e iguala la presión del oído medio; en el ascenso no se recomienda, porque el FOP puede abrirse y las burbujas venosas de gas de la enfermedad por descompresión pueden causar una embolia gaseosa arterial. [[K1 s. 176]]' },
   ],
 };
@@ -41,7 +41,7 @@ const D41_NAV = [
 
 SAYFALAR['dersler/fizyoloji/41'] = {
   grup: 'dersler', eyebrow: 'Fisiología · Parte 3 · Fisiología cardiovascular · Capítulo 41', baslik: 'Maniobra de Valsalva',
-  lede: 'Una espiración forzada de 10 segundos contra la glotis cerrada genera una oscilación predecible de la presión arterial y la frecuencia cardíaca en cuatro fases; esta oscilación muestra si el reflejo barorreceptor está intacto. [[K1 s. 175–177]]',
+  lede: 'Una espiración forzada de 10 segundos contra la glotis cerrada genera una oscilación predecible de la presión arterial y la frecuencia cardiaca en cuatro fases; esta oscilación muestra si el reflejo barorreceptor está intacto. [[K1 s. 175–177]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D41_NAV.map(([id, ad], i) => `<button type="button" data-scroll="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
@@ -62,7 +62,7 @@ SAYFALAR['dersler/fizyoloji/41'] = {
 
 <section class="wrap blk ders-sec" id="d41-evre">
   <h2>Cuatro fases: presión, volumen sistólico y reflejo</h2>
-  <p class="intro">El aumento brusco de la presión intratorácica modifica notablemente la presión arterial media (PAM), el gasto cardíaco y la frecuencia cardíaca (FC); el reflejo barorreceptor corrige cada cambio en sentido contrario. [[K1 s. 175–176]]</p>
+  <p class="intro">El aumento brusco de la presión intratorácica modifica notablemente la presión arterial media (PAM), el gasto cardiaco y la frecuencia cardiaca (FC); el reflejo barorreceptor corrige cada cambio en sentido contrario. [[K1 s. 175–176]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Fase a fase: ¿qué ocurre en el tórax y cómo responden la PAM y la FC?</h3></div>
     <div data-viz="f41_evre"></div>
@@ -101,7 +101,7 @@ SAYFALAR['dersler/fizyoloji/41'] = {
   </div>
   <div class="blk-body" style="margin-top:16px">
     <p><b>Disfunción autonómica</b> (neuropatía autonómica diabética, lesión medular): el reflejo barorreceptor suele estar alterado. En la fase 2 no hay taquicardia compensadora y la PAM cae hasta que se libera la presión; en la fase 4 no hay ni rebote ni bradicardia. [[K1 s. 177]]</p>
-    <p>La <b>respuesta en onda cuadrada</b> aparece en situaciones con presión venosa elevada: insuficiencia cardíaca congestiva, pericarditis constrictiva. El ventrículo izquierdo de estos pacientes trabaja en la meseta de la curva de Starling y la actividad simpática crónicamente elevada mantiene los vasos en un estado de constricción casi máxima. Mientras la presión se mantiene, la PAM permanece alta, la FC cambia poco y no hay rebote en la fase 4. [[K1 s. 177]]</p>
+    <p>La <b>respuesta en onda cuadrada</b> aparece en situaciones con presión venosa elevada: insuficiencia cardiaca congestiva, pericarditis constrictiva. El ventrículo izquierdo de estos pacientes trabaja en la meseta de la curva de Starling y la actividad simpática crónicamente elevada mantiene los vasos en un estado de constricción casi máxima. Mientras la presión se mantiene, la PAM permanece alta, la FC cambia poco y no hay rebote en la fase 4. [[K1 s. 177]]</p>
   </div>
 </section>
 
@@ -115,7 +115,7 @@ SAYFALAR['dersler/fizyoloji/41'] = {
 
 <section class="wrap blk ders-sec" id="d41-p2">
   <h2>En Part II (SOE 1)</h2>
-  <div class="card soe-soru"><span class="tag basic">Pregunta inicial · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«¿Qué es la maniobra de Valsalva? Explique con un dibujo los cambios de la presión arterial y de la frecuencia cardíaca durante la maniobra. ¿Qué cambia en un paciente con neuropatía autonómica diabética?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de SOE 1. Tiempo de preparación: 10 min.</p></div>
+  <div class="card soe-soru"><span class="tag basic">Pregunta inicial · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«¿Qué es la maniobra de Valsalva? Explique con un dibujo los cambios de la presión arterial y de la frecuencia cardiaca durante la maniobra. ¿Qué cambia en un paciente con neuropatía autonómica diabética?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de SOE 1. Tiempo de preparación: 10 min.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
     <li><b>Defina.</b> Espiración forzada contra la glotis cerrada; presión intratorácica ≈ 40 cmH₂O, 10 s. Valsalva (1666–1723): permeabilidad de la trompa de Eustaquio, pus del oído medio. [[K1 s. 175]]</li>
@@ -127,7 +127,7 @@ SAYFALAR['dersler/fizyoloji/41'] = {
   </ol>
   <div class="cols" style="margin-top:16px">
     <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. Dibuje dos bandas sobre un eje temporal común (0–30 s): arriba la PAM (70–110 mmHg), abajo la FC (50–90 lpm). Trace una línea vertical al aplicar la presión y otra al liberarla. Numere las cuatro fases en la parte superior; rotule el rebote y la bradicardia de la fase 4. Después añada en el mismo eje la curva de la neuropatía autonómica con una línea discontinua. [[K1 s. 175–177]]</div>
-    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué se produce el rebote de la fase 4? ¿Por qué no puede hacerse con mascarilla laríngea? ¿Qué soplo aumenta la maniobra y por qué es importante? ¿Por qué no debe hacerla el buceador en el ascenso? ¿Por qué la respuesta es en onda cuadrada en la insuficiencia cardíaca? Todas las respuestas están en las secciones anteriores. [[K1 s. 175–177]]</div>
+    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué se produce el rebote de la fase 4? ¿Por qué no puede hacerse con mascarilla laríngea? ¿Qué soplo aumenta la maniobra y por qué es importante? ¿Por qué no debe hacerla el buceador en el ascenso? ¿Por qué la respuesta es en onda cuadrada en la insuficiencia cardiaca? Todas las respuestas están en las secciones anteriores. [[K1 s. 175–177]]</div>
   </div>
 </section>
 

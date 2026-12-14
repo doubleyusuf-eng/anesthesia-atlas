@@ -17,7 +17,7 @@ VERI.sorular['fiz42-2'] = {
   onermeler: [
     { t: 'La mera anticipación del ejercicio aumenta la actividad simpática eferente y suprime el sistema parasimpático.', d: true, n: 'Verdadero. Se produce venoconstricción, aumento de la FC y de la contractilidad, vasodilatación colinérgica simpática en el músculo y vasoconstricción en el intestino y la piel; es un control anticipatorio. [[K1 s. 179–180]]' },
     { t: 'Anticipar un esprín corto produce un mayor aumento de la FC que anticipar una carrera de resistencia.', d: true, n: 'Verdadero. En la breve duración de un esprín la FC no puede llevarse a un nivel cercano al máximo; en el maratón hay tiempo para iniciar la respuesta. [[K1 s. 180]]' },
-    { t: 'A la máxima intensidad de ejercicio, el músculo esquelético recibe aproximadamente el 50% del gasto cardíaco.', d: false, n: 'Falso. El músculo esquelético, que en reposo recibe aproximadamente el 20% del GC (1000 mL/min), recibe el 80% a la máxima intensidad. [[K1 s. 180]]' },
+    { t: 'A la máxima intensidad de ejercicio, el músculo esquelético recibe aproximadamente el 50% del gasto cardiaco.', d: false, n: 'Falso. El músculo esquelético, que en reposo recibe aproximadamente el 20% del GC (1000 mL/min), recibe el 80% a la máxima intensidad. [[K1 s. 180]]' },
     { t: 'El flujo sanguíneo renal disminuye durante el ejercicio, pero menos que el esplácnico por su potente autorregulación.', d: true, n: 'Verdadero. El flujo esplácnico disminuye de forma marcada; el flujo cerebral no cambia, y los flujos cutáneo y coronario aumentan. [[K1 s. 181]]' },
     { t: 'En el ejercicio dinámico la presión diastólica aumenta de forma marcada y la PAM sube con rapidez.', d: false, n: 'Falso. En el ejercicio dinámico la PAD se mantiene o disminuye, y la PAM puede aumentar lentamente. El aumento rápido de la PAM es propio del ejercicio estático, en el que se ocluyen los lechos capilares. [[K1 s. 180]]' },
   ],
@@ -26,7 +26,7 @@ VERI.sorular['fiz42-3'] = {
   no: 3, kok: 'Sobre la respiración durante el ejercicio, el V̇O₂ máx, el exceso de consumo de O₂ postejercicio y el entrenamiento:', kagit: 'Paper A · fisiología, Capítulo 42', kaynak: '[[K1 s. 181–184]]',
   onermeler: [
     { t: 'En el ejercicio intenso la PaO₂ disminuye porque el paso de O₂ a través de la membrana alveolocapilar está limitado por la difusión.', d: false, n: 'Falso. A nivel del mar, en un pulmón normal el paso de O₂ no está limitado por la difusión; la PaO₂ y la SaO₂ se mantienen normales incluso en el ejercicio intenso. [[K1 s. 182]]' },
-    { t: 'Con el entrenamiento aumenta la frecuencia cardíaca máxima del deportista.', d: false, n: 'Falso. La FC máxima no cambia; la FC en reposo disminuye por el aumento del tono vagal. Lo que aumenta el GC máximo es el incremento del volumen sistólico. [[K1 s. 183]]' },
+    { t: 'Con el entrenamiento aumenta la frecuencia cardiaca máxima del deportista.', d: false, n: 'Falso. La FC máxima no cambia; la FC en reposo disminuye por el aumento del tono vagal. Lo que aumenta el GC máximo es el incremento del volumen sistólico. [[K1 s. 183]]' },
     { t: 'En el ejercicio, el cociente V̇/Q̇ regional del pulmón se aproxima a 1,0 y el cortocircuito fisiológico disminuye.', d: true, n: 'Verdadero. El leve aumento de la PAPm reduce el efecto de la gravedad en el pulmón; el cociente típico en reposo es 0,8. [[K1 s. 182]]' },
     { t: 'La fase láctica del exceso de consumo de O₂ postejercicio es rápida y consiste en la reposición de los depósitos de fosfocreatina.', d: false, n: 'Falso. Los depósitos de fosfocreatina y ATP se reponen en la fase aláctica rápida; la fase láctica es mucho más larga y en ella la mayor parte del lactato se convierte en piruvato en el hígado. [[K1 s. 183]]' },
     { t: 'El V̇O₂ máx puede aumentar hasta un 25% con el entrenamiento.', d: true, n: 'Verdadero. Se cree que se debe al mayor aporte de O₂ por el aumento de la vascularización muscular. [[K1 s. 183]]' },
@@ -130,7 +130,7 @@ SAYFALAR['dersler/fizyoloji/42'] = {
     <p class="viz-foot">Esquemático; el indicador de FC solo muestra la magnitud relativa.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>En las venas, la venoconstricción aumenta el retorno venoso; en el corazón aumentan la FC y la contractilidad, que junto con el retorno venoso elevan el gasto cardíaco (GC). En el músculo esquelético, las fibras colinérgicas simpáticas dilatan los lechos capilares; esto evita que el aumento del GC por anticipación produzca un gran aumento de la presión. En el intestino y la piel se produce vasoconstricción. [[K1 s. 179–180]]</p>
+    <p>En las venas, la venoconstricción aumenta el retorno venoso; en el corazón aumentan la FC y la contractilidad, que junto con el retorno venoso elevan el gasto cardiaco (GC). En el músculo esquelético, las fibras colinérgicas simpáticas dilatan los lechos capilares; esto evita que el aumento del GC por anticipación produzca un gran aumento de la presión. En el intestino y la piel se produce vasoconstricción. [[K1 s. 179–180]]</p>
     <p>La magnitud de la respuesta es función de la duración y la intensidad esperadas: en el maratón hay mucho tiempo para iniciar la respuesta. Este mecanismo, que prevé el resultado y corrige de antemano, es el control anticipatorio. [[K1 s. 180]]</p>
   </div>
 </section>
@@ -161,7 +161,7 @@ SAYFALAR['dersler/fizyoloji/42'] = {
   <h2>Distribución del flujo sanguíneo entre los órganos</h2>
   <p class="intro">El mayor aumento corresponde al músculo esquelético, pero también cambia el flujo de los demás órganos: aumenta en unos, disminuye en otros y se mantiene estable en el cerebro. [[K1 s. 181]]</p>
   <div class="viz" style="margin-top:14px">
-    <div class="viz-head"><h3>Reparto del gasto cardíaco en reposo y en ejercicio intenso</h3></div>
+    <div class="viz-head"><h3>Reparto del gasto cardiaco en reposo y en ejercicio intenso</h3></div>
     <div data-viz="f42_akim"></div>
     <p class="viz-cap" aria-live="polite"><b>Reposo: GC 5 L/min.</b> El músculo recibe aproximadamente el 20% (1000 mL/min) y la circulación coronaria, 250 mL/min. Seleccione el ejercicio intenso. [[K1 s. 180–181]]</p>
     <p class="viz-foot">Los valores del músculo, las coronarias y el GC total proceden del libro [[K1 s. 180–181]]; las barras de los flujos cutáneo, esplácnico, renal y cerebral solo indican el sentido del cambio.</p>
@@ -231,7 +231,7 @@ SAYFALAR['dersler/fizyoloji/42'] = {
     <p class="viz-foot">Las diferencias porcentuales y en L/min proceden del libro [[K1 s. 183]]; los dibujos del corazón y del músculo son esquemáticos.</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>El entrenamiento produce hipertrofia cardíaca y el volumen sistólico aumenta hasta un 40%; esta hipertrofia difiere en estructura y metabolismo de la hipertrofia patológica de la estenosis aórtica. La FC máxima no cambia; el aumento del tono vagal reduce la FC en reposo y puede hacer que la arritmia sinusal de la infancia persista en la edad adulta. Como el volumen sistólico aumenta, el GC en reposo se mantiene igual y el GC máximo aumenta. El V̇O₂ máx puede aumentar hasta un 25% porque el aporte de O₂ crece con la mayor vascularización muscular. [[K1 s. 183]]</p>
+    <p>El entrenamiento produce hipertrofia cardiaca y el volumen sistólico aumenta hasta un 40%; esta hipertrofia difiere en estructura y metabolismo de la hipertrofia patológica de la estenosis aórtica. La FC máxima no cambia; el aumento del tono vagal reduce la FC en reposo y puede hacer que la arritmia sinusal de la infancia persista en la edad adulta. Como el volumen sistólico aumenta, el GC en reposo se mantiene igual y el GC máximo aumenta. El V̇O₂ máx puede aumentar hasta un 25% porque el aporte de O₂ crece con la mayor vascularización muscular. [[K1 s. 183]]</p>
     <p>En el pulmón aumentan la frecuencia respiratoria máxima, el volumen pulmonar y el número de capilares pulmonares; la V̇E máxima puede aumentar como mucho 15 L/min. [[K1 s. 183]]</p>
     <p>La hipertrofia muscular es resultado del trabajo de fuerza, no del entrenamiento aerobio. El entrenamiento de resistencia aeróbica aumenta el diámetro de las fibras de tipo I, la formación de capilares, la densidad mitocondrial y la actividad de las enzimas oxidativas; los esfuerzos intensos repetidos aumentan el diámetro de las fibras de tipo IIb y la actividad de las enzimas anaerobias. El ejercicio con carga aumenta la densidad mineral ósea; es una vía importante para reducir el riesgo de fractura en las personas mayores. [[K1 s. 184]]</p>
   </div>
@@ -247,7 +247,7 @@ SAYFALAR['dersler/fizyoloji/42'] = {
 
 <section class="wrap blk ders-sec" id="d42-p2">
   <h2>En Part II (SOE 1)</h2>
-  <div class="card soe-soru"><span class="tag basic">Pregunta inicial · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«¿Qué ocurre en los aparatos cardiovascular y respiratorio cuando un adulto sano empieza a correr? ¿Cómo y cuánto aumenta el gasto cardíaco?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de un SOE 1. Tiempo de preparación: 10 minutos.</p></div>
+  <div class="card soe-soru"><span class="tag basic">Pregunta inicial · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«¿Qué ocurre en los aparatos cardiovascular y respiratorio cuando un adulto sano empieza a correr? ¿Cómo y cuánto aumenta el gasto cardiaco?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de un SOE 1. Tiempo de preparación: 10 minutos.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
     <li><b>Definición y problema.</b> Distinción entre ejercicio dinámico (carrera) y estático (levantamiento de pesas); mantenimiento de la PAM, la normoglucemia y la temperatura central ante la mayor necesidad de O₂ y la carga de desechos. [[K1 s. 178]]</li>

@@ -6,7 +6,7 @@ VERI.sorular['far09f-1'] = {
     { t: 'El xenón reduce la frecuencia respiratoria y aumenta el volumen corriente.', d: true, n: 'Estos dos cambios mantienen constante el volumen minuto. [[K3 s. 134]]' },
     { t: 'El xenón se metaboliza antes de eliminarse del organismo.', d: false, n: 'El xenón se elimina por los pulmones sin metabolizarse. [[K3 s. 134]]' },
     { t: 'La zeolita del concentrador de oxígeno adsorbe el nitrógeno.', d: true, n: 'Al retenerse el nitrógeno, queda un gas con aproximadamente un 97% de O₂. [[K3 s. 134]]' },
-    { t: 'La administración prolongada de oxígeno al 100% dilata las arterias coronarias.', d: false, n: 'El O₂ al 100% durante mucho tiempo provoca vasoconstricción coronaria y reduce ligeramente el gasto cardíaco. [[K3 s. 135]]' }
+    { t: 'La administración prolongada de oxígeno al 100% dilata las arterias coronarias.', d: false, n: 'El O₂ al 100% durante mucho tiempo provoca vasoconstricción coronaria y reduce ligeramente el gasto cardiaco. [[K3 s. 135]]' }
   ]
 };
 VERI.sorular['far09f-2'] = {
@@ -49,7 +49,7 @@ SAYFALAR['dersler/farmakoloji/09f'] = {
 ${A09F_SEKIL('a09f_ksenon', '¿Cómo se conserva el volumen minuto mientras la respiración se enlentece?', 'El trazado del volumen es esquemático. Ambas vistas muestran el mismo intervalo de tiempo. [[K3 s. 134]]')}
 <ul class="ozet">
 <li><b>Propiedades y producción.</b> El xenón, inerte e inodoro, constituye el 0,0000087% de la atmósfera, no supone riesgo laboral ni ambiental y su CAM es del 71%. [[K3 s. 133]] Se obtiene por destilación fraccionada del aire y su coste de producción es unas 2000 veces el del N₂O. [[K3 s. 134]]</li>
-<li><b>Respiración y circulación.</b> A diferencia de otros anestésicos inhalatorios, la respiración se enlentece mientras aumenta el volumen corriente. [[K3 s. 134]] Ni siquiera a concentraciones altas parece provocar hipoxia por difusión como el N₂O. [[K3 s. 134]] La contractilidad miocárdica no cambia y la frecuencia cardíaca puede disminuir ligeramente. [[K3 s. 134]]</li>
+<li><b>Respiración y circulación.</b> A diferencia de otros anestésicos inhalatorios, la respiración se enlentece mientras aumenta el volumen corriente. [[K3 s. 134]] Ni siquiera a concentraciones altas parece provocar hipoxia por difusión como el N₂O. [[K3 s. 134]] La contractilidad miocárdica no cambia y la frecuencia cardiaca puede disminuir ligeramente. [[K3 s. 134]]</li>
 <li><b>Cerebro y analgesia.</b> El xenón puede usarse para realzar la imagen de TC cerebral y el ¹³³Xe para medir el flujo sanguíneo cerebral. [[K3 s. 134]] Como en humanos parece aumentar el flujo cerebral en grado variable, no se recomienda en la anestesia neuroquirúrgica. [[K3 s. 134]] Proporciona una analgesia marcada. [[K3 s. 134]]</li>
 <li><b>Eliminación.</b> Se elimina por los pulmones sin metabolizarse. [[K3 s. 134]]</li></ul>
 </section>
@@ -65,7 +65,7 @@ ${A09F_SEKIL('a09f_oksijen', '¿Cómo separa la zeolita los gases del aire?', 'C
 <tr><th>O₂ disuelto en sangre</th><td>Electrodo de Clark, electrodo transcutáneo o pulsioximetría [[K3 s. 135]]</td></tr>
 <tr><th>Muestra de sangre in vitro</th><td>Análisis con un equipo de sobremesa o cooximetría [[K3 s. 135]]</td></tr></tbody></table></div>
 <ul class="ozet">
-<li><b>Circulación.</b> Al corregirse la hipoxemia mejoran todos los parámetros cardiovasculares. [[K3 s. 135]] El O₂ al 100% durante mucho tiempo reduce directamente y de forma leve el gasto cardíaco y contrae las arterias coronarias. [[K3 s. 135]] Disminuyen la resistencia vascular pulmonar y la presión arterial pulmonar. [[K3 s. 135]]</li>
+<li><b>Circulación.</b> Al corregirse la hipoxemia mejoran todos los parámetros cardiovasculares. [[K3 s. 135]] El O₂ al 100% durante mucho tiempo reduce directamente y de forma leve el gasto cardiaco y contrae las arterias coronarias. [[K3 s. 135]] Disminuyen la resistencia vascular pulmonar y la presión arterial pulmonar. [[K3 s. 135]]</li>
 <li><b>Ventilación.</b> Una concentración alta produce una depresión respiratoria leve en una persona sana. [[K3 s. 135]] En un paciente cuya respiración depende realmente del estímulo hipóxico, incluso una concentración moderada puede ser mortal. [[K3 s. 135]]</li>
 <li><b>Toxicidad por radicales libres.</b> Cuando la presión parcial de O₂ supera los 200 kPa pueden aparecer ansiedad, náuseas y convulsiones. [[K3 s. 135]] Se produce peroxidación lipídica en la membrana alvéolo-capilar y algunas zonas del pulmón pueden colapsarse. [[K3 s. 135]] En el recién nacido, la constricción de los vasos retinianos en desarrollo puede causar fibroplasia retrolental. [[K3 s. 135]]</li></ul>
 </section>
@@ -85,7 +85,7 @@ ${A09F_SEKIL('a09f_no', '¿Cómo cambia la producción de NO en el endotelio?', 
 <h3>NO inhalado en cuidados intensivos del adulto · Reino Unido, 1997</h3>
 <p>Estos límites de uso proceden de la guía publicada en 1997 por un grupo formado por médicos y representantes de los Ministerios de Sanidad e Industria. [[K3 s. 136]]</p>
 <div class="tbl-wrap a09f-tablo"><table class="tbl"><thead><tr><th>Apartado</th><th>Contenido de la guía de 1997</th></tr></thead><tbody>
-<tr><th>Indicación</th><td>Insuficiencia cardíaca derecha o SDRA grave (PaO₂ &lt; 12 kPa con FiO₂ = 1 pese a una ventilación óptima). [[K3 s. 136]]</td></tr>
+<tr><th>Indicación</th><td>Insuficiencia cardiaca derecha o SDRA grave (PaO₂ &lt; 12 kPa con FiO₂ = 1 pese a una ventilación óptima). [[K3 s. 136]]</td></tr>
 <tr><th>Dosis</th><td>La dosis eficaz más baja, como máximo 40 ppm. [[K3 s. 136]]</td></tr>
 <tr><th>Administración</th><td>Se prefiere la inyección sincronizada con la inspiración. [[K3 s. 136]] En un sistema continuo, el gas se administra con un flujómetro calibrado. [[K3 s. 136]] Los reguladores de presión y las conexiones deben ser de acero inoxidable. [[K3 s. 136]]</td></tr>
 <tr><th>Monitorización del gas</th><td>La exactitud del analizador de quimioluminiscencia o del analizador electroquímico es de 1 ppm. [[K3 s. 136]]</td></tr>
@@ -113,9 +113,9 @@ ${A09F_SEKIL('a09f_karbondioksit', '¿Cómo afecta el aumento de la PaCO₂ a la
 <li><b>Presentación.</b> El CO₂ es incoloro y a concentraciones altas tiene un olor acre. [[K3 s. 137]] Se almacena en estado líquido a 20°C y 51 bar en botellas grises (tipo C de 450 litros, tipo E de 1800 litros). [[K3 s. 137]]</li>
 <li><b>Propiedades físicas.</b> La temperatura crítica es 31°C y la presión crítica 73,8 bar. [[K3 s. 137]] El libro da −78,5°C como punto de ebullición. [[K3 s. 137]]</li>
 <li><b>Uso.</b> Se emplea para la insuflación en laparoscopia, en crioterapia y, a veces, para estimular la respiración tras la anestesia general. [[K3 s. 137]]</li>
-<li><b>Circulación.</b> Por la estimulación simpática aumentan la frecuencia cardíaca, la presión arterial y el gasto cardíaco, y se dilatan las arterias coronarias. [[K3 s. 137]] Una PaCO₂ elevada aumenta la probabilidad de arritmias. [[K3 s. 137]]</li></ul>
+<li><b>Circulación.</b> Por la estimulación simpática aumentan la frecuencia cardiaca, la presión arterial y el gasto cardiaco, y se dilatan las arterias coronarias. [[K3 s. 137]] Una PaCO₂ elevada aumenta la probabilidad de arritmias. [[K3 s. 137]]</li></ul>
 <div class="tbl-wrap a09f-tablo"><table class="tbl"><thead><tr><th>Corazón y vasos</th><th>Administración prolongada de O₂ al 100%</th><th>Aumento de CO₂</th></tr></thead><tbody>
-<tr><th>Gasto cardíaco</th><td>Disminuye ligeramente de forma directa. [[K3 s. 135]]</td><td>Aumenta por la estimulación simpática. [[K3 s. 137]]</td></tr>
+<tr><th>Gasto cardiaco</th><td>Disminuye ligeramente de forma directa. [[K3 s. 135]]</td><td>Aumenta por la estimulación simpática. [[K3 s. 137]]</td></tr>
 <tr><th>Arterias coronarias</th><td>Se contraen. [[K3 s. 135]]</td><td>Se dilatan. [[K3 s. 137]]</td></tr>
 </tbody></table></div>
 <div class="note plain"><b>Nota del Atlas.</b> El libro habla de «ebullición» a −78,5°C. A presión atmosférica el término correcto es sublimación: el CO₂ sólido pasa directamente a gas.</div>
@@ -141,7 +141,7 @@ ${A09F_SEKIL('a09f_absorban', '¿En qué producto se convierte el CO₂ espirado
 <h3>Esquema de respuesta</h3><ol class="iskelet">
 <li>El NO inhalado puede reducir el desequilibrio ventilación/perfusión en el SDRA. [[K3 s. 136]]</li>
 <li>Los eritrocitos inactivan rápidamente el NO, por lo que la circulación sistémica no se ve afectada. [[K3 s. 136]]</li>
-<li>La guía define el SDRA grave como PaO₂ &lt; 12 kPa pese a una ventilación óptima y FiO₂ = 1, y además incluye la insuficiencia cardíaca derecha. [[K3 s. 136]]</li>
+<li>La guía define el SDRA grave como PaO₂ &lt; 12 kPa pese a una ventilación óptima y FiO₂ = 1, y además incluye la insuficiencia cardiaca derecha. [[K3 s. 136]]</li>
 <li>En el apartado de contraindicaciones figuran la metahemoglobinemia, la diátesis hemorrágica, la hemorragia intracraneal y la insuficiencia ventricular izquierda grave. [[K3 s. 136]]</li>
 <li>Se prefiere administrar la dosis eficaz más baja mediante inyección sincronizada con la inspiración (como máximo 40 ppm). [[K3 s. 136]] El sistema continuo exige un flujómetro calibrado. [[K3 s. 136]]</li>
 <li>La exactitud del analizador de gases es de 1 ppm y el límite ambiental medio para un periodo de 8 h es de 25 ppm. [[K3 s. 136]] La metahemoglobina se mide antes del tratamiento, tras el inicio y a diario. [[K3 s. 136]]</li>

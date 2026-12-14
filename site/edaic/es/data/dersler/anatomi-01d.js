@@ -106,7 +106,7 @@ SAYFALAR['dersler/anatomi/01d'] = {
       <p>Para llegar al hilio, el bronquio izquierdo se dirige lateralmente por detrás del cayado aórtico, forma un ángulo de 45° con la vertical y mide 5 cm. [[K5 s. 46–47]] Pasa por debajo del cayado, por delante del esófago, del conducto torácico y de la aorta descendente. [[K5 s. 47]] La arteria pulmonar izquierda se sitúa primero por encima del bronquio y después por delante. [[K5 s. 47]]</p>
     </div>
     <div class="card"><h3>Orificios lobares y elección del tubo</h3>
-      <p>En la vista anterior se distinguen los bronquios lobares superior, medio e inferior a la derecha y las ramas apicoposterior, anterior y lingular a la izquierda. [[K5 s. 43]] En la ramificación del lóbulo inferior se muestran la rama apical y las ramas basales anterior, lateral y posterior, además de la rama basal medial (cardíaca) derecha. [[K5 s. 43]]</p>
+      <p>En la vista anterior se distinguen los bronquios lobares superior, medio e inferior a la derecha y las ramas apicoposterior, anterior y lingular a la izquierda. [[K5 s. 43]] En la ramificación del lóbulo inferior se muestran la rama apical y las ramas basales anterior, lateral y posterior, además de la rama basal medial (cardiaca) derecha. [[K5 s. 43]]</p>
       <p>Como el orificio del bronquio del lóbulo superior derecho está muy cerca de la carina, un tubo colocado en el bronquio derecho puede ocluirlo. [[K5 s. 47]] La ventana lateral situada en la zona del balón distal del tubo de doble luz derecho se alinea con el orificio del lóbulo superior. [[K5 s. 47]] A la izquierda, los 5 cm entre la carina y el orificio del lóbulo superior dejan espacio para el extremo con balón, por lo que no hace falta una ventana especial. [[K5 s. 47]] La colocación se comprueba de forma rutinaria con fibrobroncoscopia. [[K5 s. 47]]</p>
     </div>
   </div>
@@ -131,7 +131,7 @@ SAYFALAR['dersler/anatomi/01d'] = {
     </div>
     <div class="card"><h3>De la cúpula al esternón</h3>
       <p>El vértice de la pleura asciende unos 4 cm por encima del tercio medial de la clavícula. [[K5 s. 48]] El borde anterior desciende por detrás de la articulación esternoclavicular y, a nivel del cartílago de la segunda costilla, en el ángulo de Louis, se encuentra con el borde contralateral por detrás del esternón. [[K5 s. 48]]</p>
-      <p>A la izquierda, el borde se adapta a la escotadura cardíaca del pulmón a nivel del cartílago de la cuarta costilla, se dirige hacia el borde lateral del esternón y desciende desde allí hasta el sexto cartílago. [[K5 s. 48]] El borde derecho desciende recto y sobrepasa algo el ángulo costoxifoideo derecho. [[K5 s. 49]]</p>
+      <p>A la izquierda, el borde se adapta a la escotadura cardiaca del pulmón a nivel del cartílago de la cuarta costilla, se dirige hacia el borde lateral del esternón y desciende desde allí hasta el sexto cartílago. [[K5 s. 48]] El borde derecho desciende recto y sobrepasa algo el ángulo costoxifoideo derecho. [[K5 s. 49]]</p>
     </div>
     <div class="card"><h3>Receso costodiafragmático</h3>
       <p>La pleura parietal no llega a la línea de inserción del diafragma: el músculo diafragma se apoya directamente en los cartílagos costales y los espacios intercostales más inferiores. [[K5 s. 49]] En la respiración tranquila, la base del pulmón no llena el fondo del saco y queda un receso en hendidura entre las pleuras costal y diafragmática, que se tocan. [[K5 s. 49]]</p>

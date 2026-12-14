@@ -513,7 +513,7 @@
       q('[data-o=ekv]').innerHTML = `E<sub>K</sub> = ${fmt(EK(K), 1)} mV`;
       q('[data-o=chips]').innerHTML = (z === 'hiper' ? ['PMR cerca del umbral', 'T picuda', 'Riesgo de FV'] : z === 'hipo' ? ['Debilidad muscular', 'QT largo'] : ['Margen seguro entre PMR y umbral']).map((t) => `<span class="f51-chip ${z}">${t}</span>`).join('');
       pressed(el, 'data-k', K === 4 ? '4' : K === 7.5 ? '7.5' : '');
-      const c = z === 'hiper' ? '<b>Hiperpotasemia: despolarización.</b> Cuando el K⁺ del LEC sube de 4,0 a 7,5 mmol/L, según el libro E<sub>K</sub> pasa de −90 a −80 mV; el PMR se acerca al umbral y transitoriamente se facilita la generación espontánea de potenciales de acción. Cambia la repolarización cardíaca: onda T alta y picuda; arritmias peligrosas como la FV. [[K1 s. 223]]'
+      const c = z === 'hiper' ? '<b>Hiperpotasemia: despolarización.</b> Cuando el K⁺ del LEC sube de 4,0 a 7,5 mmol/L, según el libro E<sub>K</sub> pasa de −90 a −80 mV; el PMR se acerca al umbral y transitoriamente se facilita la generación espontánea de potenciales de acción. Cambia la repolarización cardiaca: onda T alta y picuda; arritmias peligrosas como la FV. [[K1 s. 223]]'
         : z === 'hipo' ? '<b>Hipopotasemia: hiperpolarización.</b> El PMR se aleja del umbral; resulta más difícil generar y propagar un potencial de acción y el músculo esquelético se debilita. En el corazón, la inhibición directa de los canales de K⁺ prolonga el QT de forma proarrítmica. [[K1 s. 223]]'
         : '<b>Normal.</b> Hay un margen de seguridad entre el PMR y el potencial umbral. Ajuste la concentración de K⁺ en el LEC con el deslizador. [[K1 s. 223]]';
       setCap(el, c, st);

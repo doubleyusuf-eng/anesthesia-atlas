@@ -26,7 +26,7 @@ VERI.sorular['fizek88-3'] = {
   no: 3, kagit: 'Paper A · Fisiología', kaynak: '[[K2 s. 446]]',
   kok: 'Evalúe las afirmaciones sobre la ingravidez y el regreso a la Tierra.',
   onermeler: [
-    { t: 'El gasto cardíaco disminuye al comienzo de la ingravidez.', d: false, n: 'Cuando el líquido se desplaza al tórax, el gasto aumenta al principio. [[K2 s. 446]]' },
+    { t: 'El gasto cardiaco disminuye al comienzo de la ingravidez.', d: false, n: 'Cuando el líquido se desplaza al tórax, el gasto aumenta al principio. [[K2 s. 446]]' },
     { t: 'El estiramiento de los receptores de volumen de las aurículas y las vénulas reduce la producción de ADH.', d: true, n: 'Al disminuir la ADH, aumenta el péptido natriurético auricular y se produce diuresis. [[K2 s. 446]]' },
     { t: 'La actividad tónica de los músculos extensores disminuye.', d: true, n: 'La menor actividad de los músculos que trabajan contra la gravedad predispone a la atrofia. [[K2 s. 446]]' },
     { t: 'Aplicar presión negativa a las piernas aumenta el estancamiento venoso en el espacio.', d: true, n: 'La presión negativa aplicada con el traje espacial favorece la acumulación de sangre en las piernas. [[K2 s. 446]]' },
@@ -74,7 +74,7 @@ ${DEK88_DAG}
   <p>La diferencia de presión P (cmH₂O) entre dos puntos se calcula a partir de la distancia h (cm) entre ellos en la dirección de la aceleración, la densidad d (g/cm³) del líquido y la aceleración G, expresada como múltiplo de la gravedad normal. [[K2 s. 445]] La posición del cuerpo respecto a la aceleración y la magnitud de esta determinan la dirección y la magnitud del gradiente de presión. [[K2 s. 445]]</p></div>
   <div class="cols">
   <div class="card"><h3>Ojo y cerebro</h3><p>En la retina disminuye la presión intravascular, aumenta la resistencia vascular y llega menos sangre al ojo. [[K2 s. 445]] En el cerebro, la autorregulación protege mejor la perfusión. [[K2 s. 445]] Como la presión del líquido cefalorraquídeo y la presión vascular cerebral cambian en la misma medida, la diferencia de presión a través de la pared vascular y el calibre del vaso varían muy poco. [[K2 s. 445]]</p></div>
-  <div class="card"><h3>Circulación y respuesta refleja</h3><p>A medida que aumenta el estancamiento en las zonas declives, disminuyen el retorno venoso y después el gasto cardíaco. [[K2 s. 445]] La caída de la presión arterial estimula el barorreflejo. [[K2 s. 445]] La respuesta mediada por el seno carotídeo restablece el flujo sanguíneo al ojo y al cerebro tras unos 5–10 segundos. [[K2 s. 445]] Si la aceleración aumenta gradualmente, los reflejos pueden mantener ese flujo hasta 6 G. [[K2 s. 445]]</p></div></div>
+  <div class="card"><h3>Circulación y respuesta refleja</h3><p>A medida que aumenta el estancamiento en las zonas declives, disminuyen el retorno venoso y después el gasto cardiaco. [[K2 s. 445]] La caída de la presión arterial estimula el barorreflejo. [[K2 s. 445]] La respuesta mediada por el seno carotídeo restablece el flujo sanguíneo al ojo y al cerebro tras unos 5–10 segundos. [[K2 s. 445]] Si la aceleración aumenta gradualmente, los reflejos pueden mantener ese flujo hasta 6 G. [[K2 s. 445]]</p></div></div>
 </section>
 <section class="wrap blk ders-sec" id="dek88-solunum">
   <h2>Respiración y protección con G elevada</h2>
@@ -95,7 +95,7 @@ ${DEK88_DAG}
   <div class="viz"><div class="viz-head"><h3>Del desplazamiento de líquido a la diuresis</h3></div>
     <div data-viz="fek88_sivi"></div><p class="viz-cap"></p>
     <p class="viz-foot">El diagrama de flujo muestra la respuesta a los cambios de volumen al comienzo de la ingravidez. [[K2 s. 446]]</p></div>
-  <p>Las venas del cuello se ingurgitan y la cabeza puede parecer hinchada. [[K2 s. 446]] El gasto cardíaco aumenta al principio. [[K2 s. 446]] Más tarde la actividad simpática disminuye de forma refleja, aumenta el tono parasimpático y bajan tanto la frecuencia cardíaca como el gasto. [[K2 s. 446]]</p>
+  <p>Las venas del cuello se ingurgitan y la cabeza puede parecer hinchada. [[K2 s. 446]] El gasto cardiaco aumenta al principio. [[K2 s. 446]] Más tarde la actividad simpática disminuye de forma refleja, aumenta el tono parasimpático y bajan tanto la frecuencia cardiaca como el gasto. [[K2 s. 446]]</p>
   <div class="cols">
   <div class="card"><h3>Corazón y médula ósea</h3><p>El descondicionamiento que se produce al disminuir la carga de trabajo del miocardio causa cierta atrofia de los ventrículos. [[K2 s. 446]] K2 describe una detención de la actividad de la médula ósea, de causa desconocida, con descenso del número de glóbulos rojos y blancos; esto no es una regla universal. [[K2 s. 446]]</p></div>
   <div class="card"><h3>Similitud con el reposo en cama</h3><p>En los pacientes que permanecen mucho tiempo acostados, la gravedad actúa transversalmente sobre el cuerpo. [[K2 s. 446]] Así no se produce el estancamiento habitual en las piernas que ocurre cuando una persona sana se pone de pie, y algunos de los problemas de la ingravidez también aparecen con el reposo en cama. [[K2 s. 446]]</p></div>
@@ -122,7 +122,7 @@ ${DEK88_DAG}
   <div class="card soe-soru"><h3>Pregunta inicial</h3><p>¿Cómo cambia la distribución de la sangre durante el lanzamiento, la ingravidez y el regreso a la Tierra? Relacione estos cambios con la visión del astronauta y con su capacidad para mantenerse de pie.</p></div>
   <h3>Esquema de respuesta</h3>
   <ol class="iskelet"><li>Relacione la diferencia de presión con la distancia en la dirección de la aceleración, la densidad y la aceleración G. [[K2 s. 445]]</li>
-  <li>Explique cómo la acumulación de sangre en las zonas declives durante la aceleración cefálica reduce el retorno venoso y, a continuación, el gasto cardíaco. [[K2 s. 445]]</li>
+  <li>Explique cómo la acumulación de sangre en las zonas declives durante la aceleración cefálica reduce el retorno venoso y, a continuación, el gasto cardiaco. [[K2 s. 445]]</li>
   <li>Explique la reducción de la perfusión retiniana, la autorregulación cerebral y el momento en que actúa el reflejo del seno carotídeo. [[K2 s. 445]]</li>
   <li>En la ingravidez, vincule el desplazamiento del líquido al tórax con los receptores de volumen, la respuesta hormonal y la diuresis. [[K2 s. 446]]</li>
   <li>Explique que, al regresar, el estancamiento que vuelve a producirse, junto con el volumen sanguíneo reducido y el bajo tono tisular, dificulta mantenerse de pie. [[K2 s. 446]]</li></ol>

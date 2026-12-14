@@ -17,8 +17,8 @@ VERI.sorular['fiz82-2'] = {
   onermeler: [
     { t: 'La mayor parte del aumento del 50% de la ventilación minuto a término se debe al aumento del volumen corriente (40%).', d: true, n: 'Verdadero. La frecuencia respiratoria aumenta solo un 10%; la hiperventilación inducida por la progesterona reduce típicamente la PaCO₂ a 4,3 kPa. [[K1 s. 407]]' },
     { t: 'Durante el embarazo disminuyen de forma notable tanto la distensibilidad pulmonar como la capacidad vital.', d: false, n: 'Falso. La distensibilidad pulmonar y la capacidad vital no cambian; al ascender el diafragma, la distensibilidad de la pared torácica disminuye un 20% y la CRF un 20% en bipedestación (un 30% adicional en supino). [[K1 s. 407]]' },
-    { t: 'El marcado aumento de la contractilidad miocárdica en el embarazo eleva el gasto cardíaco un 50% en el 3.er trimestre.', d: false, n: 'Falso. La contractilidad miocárdica no cambia; el aumento del gasto cardíaco se debe a la disminución de la RVS (−20%), el aumento de la frecuencia cardíaca (+25%) y del volumen sistólico (+30%). [[K1 s. 408]]' },
-    { t: 'La autotransfusión de unos 500 mL por la involución uterina inmediatamente después del parto puede aumentar el gasto cardíaco un 60–80%.', d: true, n: 'Verdadero. Por ello el posparto temprano es especialmente peligroso para las gestantes con riesgo de insuficiencia cardíaca. [[K1 s. 408]]' },
+    { t: 'El marcado aumento de la contractilidad miocárdica en el embarazo eleva el gasto cardiaco un 50% en el 3.er trimestre.', d: false, n: 'Falso. La contractilidad miocárdica no cambia; el aumento del gasto cardiaco se debe a la disminución de la RVS (−20%), el aumento de la frecuencia cardiaca (+25%) y del volumen sistólico (+30%). [[K1 s. 408]]' },
+    { t: 'La autotransfusión de unos 500 mL por la involución uterina inmediatamente después del parto puede aumentar el gasto cardiaco un 60–80%.', d: true, n: 'Verdadero. Por ello el posparto temprano es especialmente peligroso para las gestantes con riesgo de insuficiencia cardiaca. [[K1 s. 408]]' },
     { t: 'La anestesia general y el bloqueo neuroaxial pueden suprimir la respuesta simpática a la compresión aortocava y causar hipotensión grave en decúbito supino.', d: true, n: 'Verdadero. Después de la semana 20 el útero debe desplazarse siempre hacia un lado; solo el decúbito lateral completo garantiza que desaparezca la compresión. [[K1 s. 408–409]]' },
   ],
 };
@@ -105,11 +105,11 @@ SAYFALAR['dersler/fizyoloji/82'] = {
 
 <section class="wrap blk ders-sec" id="d82-kardiyo">
   <h2>Sistema cardiovascular y volumen sanguíneo</h2>
-  <p class="intro">El gasto cardíaco aumenta desde el comienzo del embarazo, sube aún más en el parto y alcanza su pico de mayor riesgo en el posparto temprano. [[K1 s. 407–408]]</p>
+  <p class="intro">El gasto cardiaco aumenta desde el comienzo del embarazo, sube aún más en el parto y alcanza su pico de mayor riesgo en el posparto temprano. [[K1 s. 407–408]]</p>
   <div class="viz" style="margin-top:14px">
-    <div class="viz-head"><h3>Gasto cardíaco desde el embarazo hasta el posparto temprano</h3></div>
+    <div class="viz-head"><h3>Gasto cardiaco desde el embarazo hasta el posparto temprano</h3></div>
     <div data-viz="f82_kardiyo"></div>
-    <p class="viz-cap" aria-live="polite"><b>Gasto cardíaco (GC).</b> Empieza a aumentar en la semana 4 y alcanza un incremento del 50% en el 3.er trimestre y sube más en las contracciones del parto; la autotransfusión de 500 mL tras el parto lo aumenta además un 60–80%. Pase a la vista de anemia fisiológica. [[K1 s. 408]]</p>
+    <p class="viz-cap" aria-live="polite"><b>Gasto cardiaco (GC).</b> Empieza a aumentar en la semana 4 y alcanza un incremento del 50% en el 3.er trimestre y sube más en las contracciones del parto; la autotransfusión de 500 mL tras el parto lo aumenta además un 60–80%. Pase a la vista de anemia fisiológica. [[K1 s. 408]]</p>
     <p class="viz-foot">Perfil temporal esquemático y sin escala (los aumentos del parto y del posparto se suman al gasto previo al parto); los porcentajes y el valor de Hb de 150 → 120 g/L proceden del libro [[K1 s. 408]].</p>
   </div>
   <div class="cols" style="margin-top:16px">
@@ -117,8 +117,8 @@ SAYFALAR['dersler/fizyoloji/82'] = {
       <p>El volumen sanguíneo total aumenta alrededor del <b>40%</b> en el embarazo único (más en el múltiple). La masa eritrocitaria aumenta un <b>20–30%</b> por la eritropoyetina y el volumen plasmático un <b>45%</b> por el SRAA estimulado por el estrógeno; esta diferencia origina la <b>anemia fisiológica del embarazo</b> (Hb ~150 → ~<b>120 g/L</b>, Hto ~<b>0,35</b>). [[K1 s. 408]]</p>
       <p>Cada contracción uterina expulsa <b>300–500 mL</b> de sangre a la circulación sistémica. La pérdida sanguínea típica es de <b>300 mL</b> en el parto vaginal y de <b>500 mL</b> en la cesárea; la <b>autotransfusión de unos 500 mL</b> de la involución uterina protege a la madre de esta pérdida. [[K1 s. 408]]</p>
     </div>
-    <div class="card"><h3>Determinantes del gasto cardíaco y el parto</h3>
-      <p>El gasto cardíaco aumenta un <b>50%</b> desde la semana 4 hasta el 3.er trimestre: <b>RVS −20%</b> por la vasodilatación de la progesterona (PAS −5%, PAD −10%), <b>FC +25%</b> por vía refleja y <b>VS +30%</b> por la mayor precarga (en su mayor parte en el 1.er trimestre); <b>la contractilidad miocárdica no cambia</b>. [[K1 s. 408]]</p>
+    <div class="card"><h3>Determinantes del gasto cardiaco y el parto</h3>
+      <p>El gasto cardiaco aumenta un <b>50%</b> desde la semana 4 hasta el 3.er trimestre: <b>RVS −20%</b> por la vasodilatación de la progesterona (PAS −5%, PAD −10%), <b>FC +25%</b> por vía refleja y <b>VS +30%</b> por la mayor precarga (en su mayor parte en el 1.er trimestre); <b>la contractilidad miocárdica no cambia</b>. [[K1 s. 408]]</p>
       <p>En el parto, por las catecolaminas, el GC sube un <b>25–50%</b> adicional y un <b>20–30%</b> más en las contracciones (la analgesia epidural reduce las catecolaminas debidas al dolor). La autotransfusión posparto de 500 mL aumenta el GC un <b>60–80%</b>; la cardiopatía es la principal causa de muerte materna indirecta en el embarazo (informe MBRRACE-UK 2013–15). [[K1 s. 407–408]]</p>
     </div>
   </div>
@@ -126,7 +126,7 @@ SAYFALAR['dersler/fizyoloji/82'] = {
 
 <section class="wrap blk ders-sec" id="d82-aortokaval">
   <h2>Compresión aortocava y posición</h2>
-  <p class="intro">Desde la semana 20, en la gestante en decúbito supino el útero agrandado comprime la vena cava inferior (VCI) y la aorta descendente, y pone en peligro tanto el gasto cardíaco materno como la perfusión placentaria. [[K1 s. 408]]</p>
+  <p class="intro">Desde la semana 20, en la gestante en decúbito supino el útero agrandado comprime la vena cava inferior (VCI) y la aorta descendente, y pone en peligro tanto el gasto cardiaco materno como la perfusión placentaria. [[K1 s. 408]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Compresión en supino, compensación simpática e inclinación lateral</h3></div>
     <div data-viz="f82_aortokaval"></div>
@@ -134,7 +134,7 @@ SAYFALAR['dersler/fizyoloji/82'] = {
     <p class="viz-foot">Corte esquemático de los grandes vasos; la semana 20 y las vías colaterales proceden del libro [[K1 s. 408–409]].</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>La compresión de la VCI reduce el retorno venoso y el gasto cardíaco, y en supino produce náuseas, palidez, hipotensión o colapso cardiovascular; los signos se resuelven en decúbito lateral. El flujo sanguíneo placentario no se autorregula y es directamente proporcional a la presión de perfusión (Capítulo 83); la compresión de la VCI y de la aorta descendente puede alterar de forma letal el intercambio gaseoso fetal. [[K1 s. 408]]</p>
+    <p>La compresión de la VCI reduce el retorno venoso y el gasto cardiaco, y en supino produce náuseas, palidez, hipotensión o colapso cardiovascular; los signos se resuelven en decúbito lateral. El flujo sanguíneo placentario no se autorregula y es directamente proporcional a la presión de perfusión (Capítulo 83); la compresión de la VCI y de la aorta descendente puede alterar de forma letal el intercambio gaseoso fetal. [[K1 s. 408]]</p>
     <p>La mayoría de las gestantes sin anestesia compensan en parte por dos vías: el aumento simpático reflejo (RVS y FC ↑) y el retorno de la sangre al corazón a través de las <b>venas ácigos, paravertebrales y epidurales</b>. La anestesia general y el bloqueo neuroaxial suprimen la respuesta simpática; por ello la gestante nunca se deja en supino completo, el útero se desplaza hacia la izquierda con una cuña o con la inclinación de la mesa (también en la RCP), pero el alivio completo solo se garantiza en <b>posición lateral completa</b>. [[K1 s. 408–409]]</p>
   </div>
 </section>
@@ -168,11 +168,11 @@ SAYFALAR['dersler/fizyoloji/82'] = {
 
 <section class="wrap blk ders-sec" id="d82-renal">
   <h2>Fisiología renal</h2>
-  <p class="intro">Mientras el mayor gasto cardíaco aumenta en un cincuenta por ciento el flujo sanguíneo renal y la filtración glomerular, la dilatación ureteral aumenta la tendencia a la infección. [[K1 s. 409]]</p>
+  <p class="intro">Mientras el mayor gasto cardiaco aumenta en un cincuenta por ciento el flujo sanguíneo renal y la filtración glomerular, la dilatación ureteral aumenta la tendencia a la infección. [[K1 s. 409]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Aumento del FSR y de la TFG y su efecto en los hallazgos urinarios</h3></div>
     <div data-viz="f82_renal"></div>
-    <p class="viz-cap" aria-live="polite"><b>FSR y TFG (+50%).</b> Reflejan el aumento del gasto cardíaco y reducen los niveles séricos de creatinina y urea; como la reabsorción tubular no puede seguir el ritmo, son más frecuentes la glucosuria y la proteinuria leve. Pase a la otra vista. [[K1 s. 409–410]]</p>
+    <p class="viz-cap" aria-live="polite"><b>FSR y TFG (+50%).</b> Reflejan el aumento del gasto cardiaco y reducen los niveles séricos de creatinina y urea; como la reabsorción tubular no puede seguir el ritmo, son más frecuentes la glucosuria y la proteinuria leve. Pase a la otra vista. [[K1 s. 409–410]]</p>
     <p class="viz-foot">Comparación esquemática del riñón y del túbulo; +50% y los valores de 150 / 300 mg/24 h proceden del libro [[K1 s. 409–410]].</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
@@ -191,13 +191,13 @@ SAYFALAR['dersler/fizyoloji/82'] = {
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Presión epidural/del LCR, CAM y proteínas hepáticas</h3></div>
     <div data-viz="f82_cnshep"></div>
-    <p class="viz-cap" aria-live="polite"><b>Presión epidural y del LCR.</b> Las venas epidurales ingurgitadas por la compresión de la VCI elevan la presión de −1 a +1 cmH₂O, a +4–10 en el 1.er período del parto y a +60 cmH₂O con el pujo en el 2.º (la del LCR a 70 cmH₂O). Pase a la otra pestaña. [[K1 s. 410]]</p>
+    <p class="viz-cap" aria-live="polite"><b>Presión epidural y del LCR.</b> Las venas epidurales ingurgitadas por la compresión de la VCI elevan la presión de −1 a +1 cmH₂O, a +4–10 en el 1.er periodo del parto y a +60 cmH₂O con el pujo en el 2.º (la del LCR a 70 cmH₂O). Pase a la otra pestaña. [[K1 s. 410]]</p>
     <p class="viz-foot">Los valores proceden del libro (la longitud de las barras es esquemática): CAM −30–40%, albúmina 35→25 g/L, colinesterasa −25% [[K1 s. 410]].</p>
   </div>
   <div class="cols" style="margin-top:16px">
     <div class="card"><h3>SNC y espacios neuroaxiales</h3>
       <p>La <b>CAM de los anestésicos volátiles disminuye un 30–40%</b>. Se cree que en ello intervienen la <b>progesterona</b>, de efecto sedante, y las <b>β-endorfinas</b> que libera la placenta sobre todo durante el parto; se sugiere que las β-endorfinas ejercen un efecto analgésico y que, al aumentar la sensibilidad neural a los anestésicos locales, reducen en parte la dosis necesaria en la anestesia regional. [[K1 s. 410]]</p>
-      <p>Las venas epidurales ingurgitadas por la compresión de la VCI elevan la presión epidural desde los <b>−1 cmH₂O</b> de la no gestante hasta alrededor de <b>+1 cmH₂O</b> (+4–10 en el 1.er período del parto y +60 cmH₂O con el pujo en el 2.º) y hacen más frecuente la canulación venosa involuntaria. La <b>presión del LCR</b>, que no cambia en reposo, llega hasta <b>70 cmH₂O</b> en el 2.º período. [[K1 s. 410]]</p>
+      <p>Las venas epidurales ingurgitadas por la compresión de la VCI elevan la presión epidural desde los <b>−1 cmH₂O</b> de la no gestante hasta alrededor de <b>+1 cmH₂O</b> (+4–10 en el 1.er periodo del parto y +60 cmH₂O con el pujo en el 2.º) y hacen más frecuente la canulación venosa involuntaria. La <b>presión del LCR</b>, que no cambia en reposo, llega hasta <b>70 cmH₂O</b> en el 2.º periodo. [[K1 s. 410]]</p>
     </div>
     <div class="card"><h3>Hígado y sistema musculoesquelético</h3>
       <p>Según el libro, la GGT, la ALT y la LDH se elevan levemente; el eritema palmar y los angiomas en araña pueden verse con normalidad. Aumenta la <b>fosfatasa alcalina (FA)</b> de origen hepático y placentario. [[K1 s. 410]]</p>
@@ -227,8 +227,8 @@ SAYFALAR['dersler/fizyoloji/82'] = {
     <li><b>Aspiración y farmacología.</b> Bajo tono del EEI, mayor presión gástrica, gastrina y retraso del vaciamiento en el parto → inducción de secuencia rápida + antiácido sin partículas; CAM −30–40%; colinesterasa plasmática −25% (efecto prolongado de la succinilcolina); posición cuidadosa por la relaxina. [[K1 s. 409–410]]</li>
   </ol>
   <div class="cols" style="margin-top:16px">
-    <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. Dibuje dos gráficos simples sobre el eje de la semana de gestación: (1) en la respiración, V̇E (+50%) y consumo de O₂ (+20%) hacia arriba mientras la CRF (−20% / −30% adicional) va hacia abajo; (2) la curva del gasto cardíaco con +50% en el 3.er trimestre, más alto en el parto y con un nuevo salto del 60–80% en el posparto temprano por la autotransfusión. Debajo añada la compresión de la VCI y de la aorta por el útero en supino. [[K1 s. 407–408]]</div>
-    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué debe mantenerse la PaCO₂ en 4,3 kPa en la gestante? ¿Cómo se produce el síndrome de Sheehan? ¿Cómo compensa la gestante despierta la compresión aortocava? ¿Por qué la tira reactiva de orina no es fiable para el cribado de la diabetes en la gestante? ¿A cuánto asciende la presión epidural en el 2.º período del parto? Todas las respuestas están más arriba. [[K1 s. 406–410]]</div>
+    <div class="note"><b>Dibuje.</b> La guía recomienda empezar la respuesta con un diagrama [[S6 s. 11]]. Dibuje dos gráficos simples sobre el eje de la semana de gestación: (1) en la respiración, V̇E (+50%) y consumo de O₂ (+20%) hacia arriba mientras la CRF (−20% / −30% adicional) va hacia abajo; (2) la curva del gasto cardiaco con +50% en el 3.er trimestre, más alto en el parto y con un nuevo salto del 60–80% en el posparto temprano por la autotransfusión. Debajo añada la compresión de la VCI y de la aorta por el útero en supino. [[K1 s. 407–408]]</div>
+    <div class="note plain"><b>Posibles preguntas adicionales.</b> ¿Por qué debe mantenerse la PaCO₂ en 4,3 kPa en la gestante? ¿Cómo se produce el síndrome de Sheehan? ¿Cómo compensa la gestante despierta la compresión aortocava? ¿Por qué la tira reactiva de orina no es fiable para el cribado de la diabetes en la gestante? ¿A cuánto asciende la presión epidural en el 2.º periodo del parto? Todas las respuestas están más arriba. [[K1 s. 406–410]]</div>
   </div>
 </section>
 

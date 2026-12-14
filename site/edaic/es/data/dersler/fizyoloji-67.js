@@ -15,7 +15,7 @@ VERI.sorular['fiz67-1'] = {
 VERI.sorular['fiz67-2'] = {
   no: 2, kok: 'Sobre el flujo sanguíneo renal y la autorregulación:', kagit: 'Paper A · fisiología, capítulo 67', kaynak: '[[K1 s. 309–310]]',
   onermeler: [
-    { t: 'Los riñones, aunque suponen cerca del 1% del peso corporal, reciben aproximadamente el 20% del gasto cardíaco.', d: true, n: 'Verdadero. Equivale a unos 1000 mL/min, muy por encima de la necesidad metabólica, porque su función es filtrar. [[K1 s. 309]]' },
+    { t: 'Los riñones, aunque suponen cerca del 1% del peso corporal, reciben aproximadamente el 20% del gasto cardiaco.', d: true, n: 'Verdadero. Equivale a unos 1000 mL/min, muy por encima de la necesidad metabólica, porque su función es filtrar. [[K1 s. 309]]' },
     { t: 'El flujo sanguíneo de la médula interna es mayor que el que llega al glomérulo.', d: false, n: 'Falso. El glomérulo recibe unos 500, la médula externa 100 y la médula interna solo 20 mL/100 g/min. [[K1 s. 309]]' },
     { t: 'La constricción de la arteriola eferente aumenta la presión hidrostática de los capilares glomerulares y eleva la TFG.', d: true, n: 'Verdadero. La sangre se acumula en el glomérulo; pero, como la resistencia renal total aumenta, el FSR disminuye. [[K1 s. 309]]' },
     { t: 'En la retroalimentación tubuloglomerular, el segundo mensajero liberado por la mácula densa dilata la arteriola aferente a través de los receptores A1 de adenosina.', d: false, n: 'Falso. La estimulación de A1 constriñe la arteriola aferente, contrae las células mesangiales y suprime la liberación de renina; como resultado, el FSR y la TFG disminuyen. [[K1 s. 310]]' },
@@ -108,7 +108,7 @@ SAYFALAR['dersler/fizyoloji/67'] = {
 
 <section class="wrap blk ders-sec" id="d67-rbf">
   <h2>Flujo sanguíneo renal y autorregulación</h2>
-  <p class="intro">Los riñones suponen el 1% del peso corporal, pero reciben el 20% del gasto cardíaco, unos 1000 mL/min; este flujo se mantiene constante en un amplio rango de presiones. [[K1 s. 309]]</p>
+  <p class="intro">Los riñones suponen el 1% del peso corporal, pero reciben el 20% del gasto cardiaco, unos 1000 mL/min; este flujo se mantiene constante en un amplio rango de presiones. [[K1 s. 309]]</p>
   <div class="viz" style="margin-top:14px">
     <div class="viz-head"><h3>Cambie la presión arterial media</h3></div>
     <div data-viz="f67_otoreg"></div>
@@ -224,7 +224,7 @@ SAYFALAR['dersler/fizyoloji/67'] = {
   <div class="card soe-soru"><span class="tag basic">Pregunta de apertura · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«¿Qué es la autorregulación renal? ¿Mediante qué mecanismos se consigue y por qué es importante en anestesia?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de un SOE 1. Tiempo de preparación: 10 minutos.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
-    <li><b>Cifras.</b> 1% del peso corporal, 20% del gasto cardíaco (≈ 1000 mL/min); glomérulo 500, médula externa 100, médula interna 20 mL/100 g/min. [[K1 s. 309]]</li>
+    <li><b>Cifras.</b> 1% del peso corporal, 20% del gasto cardiaco (≈ 1000 mL/min); glomérulo 500, médula externa 100, médula interna 20 mL/100 g/min. [[K1 s. 309]]</li>
     <li><b>Definición.</b> Con una PAM de 75–165 mmHg, el FSR (y la TFG) se mantienen constantes. Por qué es necesaria: flujo alto → daño por presión y diuresis por presión; flujo bajo → isquemia de la médula y del TCP, acumulación de metabolitos tóxicos. [[K1 s. 309]]</li>
     <li><b>Efectores.</b> La constricción aferente o eferente reduce el FSR; la aferente reduce la TFG y la eferente la aumenta; así el FSR y la TFG se ajustan de forma independiente. [[K1 s. 309]]</li>
     <li><b>Respuesta miogénica.</b> Estiramiento → canales catiónicos activados mecánicamente → despolarización → la arteriola aferente se contrae; al bajar la presión, se relaja. [[K1 s. 309]]</li>
@@ -245,7 +245,7 @@ SAYFALAR['dersler/fizyoloji/67'] = {
     <li>T12–L3, retroperitoneal; la arteria renal derecha y la vena renal izquierda son más largas; ≈ 1 000 000 nefronas por riñón. [[K1 s. 307]]</li>
     <li>Aferente → glomérulo → eferente → vasos rectos: la corteza está bien irrigada y la médula, mal, y los solutos medulares no se lavan. [[K1 s. 308]]</li>
     <li>AYG: célula granular (renina), mácula densa (detecta Na⁺/Cl⁻), célula mesangial extraglomerular (señalización purinérgica). [[K1 s. 308–309]]</li>
-    <li>FSR ≈ 1000 mL/min (20% del gasto cardíaco); constante con una PAM de 75–165 mmHg; mecanismo miogénico + RTG (adenosina, A1). [[K1 s. 309–310]]</li>
+    <li>FSR ≈ 1000 mL/min (20% del gasto cardiaco); constante con una PAM de 75–165 mmHg; mecanismo miogénico + RTG (adenosina, A1). [[K1 s. 309–310]]</li>
     <li>La constricción eferente aumenta la TFG y la aferente la reduce; la angiotensina II constriñe más la eferente; la PGE₂ y la PGI₂ contrarrestan el efecto de los vasopresores y los AINE lo impiden. [[K1 s. 309–311]]</li>
     <li>LRA (&lt; 48 h): prerrenal (reversible), intrínseca (NTA la más frecuente; GN; nefritis intersticial), posrenal (obstrucción). [[K1 s. 311]]</li>
     <li>FPR = aclaramiento de PAH (194 Da, OAT1); FSR = FPR / (1 − Hto). [[K1 s. 311]]</li>

@@ -5,7 +5,7 @@ VERI.sorular = VERI.sorular || {};
 VERI.sorular['fiz48-1'] = {
   no: 1, kok: 'Sobre el flujo sanguíneo cerebral (FSC) y la autorregulación:', kagit: 'Paper A · fisiología, Capítulo 48', kaynak: '[[K1 s. 202]]',
   onermeler: [
-    { t: 'En el adulto, el FSC es aproximadamente el 25% del gasto cardíaco en reposo.', d: false, n: 'Falso. El FSC es aproximadamente el 15% del gasto cardíaco en reposo (≈ 750 mL/min). [[K1 s. 202]]' },
+    { t: 'En el adulto, el FSC es aproximadamente el 25% del gasto cardiaco en reposo.', d: false, n: 'Falso. El FSC es aproximadamente el 15% del gasto cardiaco en reposo (≈ 750 mL/min). [[K1 s. 202]]' },
     { t: 'La presión de perfusión cerebral se obtiene restando la presión intracraneal a la presión arterial media.', d: true, n: 'Verdadero. PPC = PAM − PIC; además, PPC = FSC × RVC. [[K1 s. 202]]' },
     { t: 'Con una PPC de 50–150 mmHg, el FSC se mantiene constante en torno a 50 mL/100 g/min.', d: true, n: 'Verdadero. Esta propiedad se denomina autorregulación. [[K1 s. 202]]' },
     { t: 'En el mecanismo miogénico, las arteriolas cerebrales se dilatan cuando aumenta la tensión de la pared.', d: false, n: 'Falso. Cuando aumenta la tensión de la pared, las arteriolas se contraen y la RVC aumenta; cuando disminuye, se dilatan. [[K1 s. 202]]' },
@@ -41,7 +41,7 @@ const D48_NAV = [
 
 SAYFALAR['dersler/fizyoloji/48'] = {
   grup: 'dersler', eyebrow: 'Fisiología · Parte 4 · Neurofisiología · Capítulo 48', baslik: 'Flujo sanguíneo cerebral',
-  lede: 'El cerebro recibe aproximadamente el 15% del gasto cardíaco y mantiene este flujo constante en un amplio rango de presiones; el metabolismo, los gases sanguíneos y los fármacos anestésicos, en cambio, lo modifican. [[K1 s. 202–204]]',
+  lede: 'El cerebro recibe aproximadamente el 15% del gasto cardiaco y mantiene este flujo constante en un amplio rango de presiones; el metabolismo, los gases sanguíneos y los fármacos anestésicos, en cambio, lo modifican. [[K1 s. 202–204]]',
   html: `
 <nav class="wrap ders-nav" aria-label="En este capítulo">${D48_NAV.map(([id, ad], i) => `<button type="button" data-scroll="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${ad}</button>`).join('')}</nav>
 
@@ -55,7 +55,7 @@ SAYFALAR['dersler/fizyoloji/48'] = {
     <p class="viz-foot">Las ecuaciones proceden del libro; los valores de PAM, PIC y resistencia son representativos. En este panel la autorregulación está desactivada (véase el apartado siguiente).</p>
   </div>
   <div class="blk-body" style="margin-top:16px">
-    <p>En el adulto, el FSC es aproximadamente el 15% del gasto cardíaco en reposo (≈ 750 mL/min). Se expresa según el peso del tejido cerebral: el valor normal es 50 mL/100 g/min. [[K1 s. 202]]</p>
+    <p>En el adulto, el FSC es aproximadamente el 15% del gasto cardiaco en reposo (≈ 750 mL/min). Se expresa según el peso del tejido cerebral: el valor normal es 50 mL/100 g/min. [[K1 s. 202]]</p>
     <p>La PPC es el gradiente de presión neto que impulsa la sangre en la circulación cerebral y depende tanto de la presión arterial media (PAM) como de la presión intracraneal (PIC): <b>PPC = PAM − PIC</b>. Su relación con la resistencia es: <b>PPC = FSC × RVC</b>. [[K1 s. 202]]</p>
   </div>
 </section>
@@ -181,7 +181,7 @@ SAYFALAR['dersler/fizyoloji/48'] = {
   <div class="card soe-soru"><span class="tag basic">Pregunta inicial · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«¿Qué factores regulan el flujo sanguíneo cerebral? ¿Podría dibujar la curva de autorregulación y explicar el efecto de los fármacos anestésicos sobre este flujo?»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de un SOE 1. Tiempo de preparación: 10 minutos.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
-    <li><b>Cifras y ecuaciones.</b> FSC = 15% del gasto cardíaco (≈ 750 mL/min), 50 mL/100 g/min; PPC = PAM − PIC = FSC × RVC. [[K1 s. 202]]</li>
+    <li><b>Cifras y ecuaciones.</b> FSC = 15% del gasto cardiaco (≈ 750 mL/min), 50 mL/100 g/min; PPC = PAM − PIC = FSC × RVC. [[K1 s. 202]]</li>
     <li><b>Autorregulación.</b> FSC constante con PPC de 50–150 mmHg; mecanismo miogénico; por encima de 150, dependiente de la presión; por debajo de 50, isquemia; desplazamiento hacia la derecha en la hipertensión crónica y hacia la izquierda en el recién nacido. [[K1 s. 202]]</li>
     <li><b>Umbrales de isquemia.</b> &lt; 50 acidosis, &lt; 40 alteración de la síntesis de proteínas, &lt; 30 edema, &lt; 20 fallo de la bomba iónica, &lt; 10 muerte celular; pérdida de conciencia si el FSC se mantiene en 30 durante 5 segundos. [[K1 s. 203]]</li>
     <li><b>Acoplamiento flujo–metabolismo.</b> Sustancia gris 70, blanca 20 mL/100 g/min; CO₂, H⁺, K⁺, adenosina; el estado epiléptico y la fiebre aumentan el FSC, y lo reducen la anestesia general y la hipotermia. [[K1 s. 203]]</li>
@@ -198,7 +198,7 @@ SAYFALAR['dersler/fizyoloji/48'] = {
 <section class="wrap blk ders-sec" id="d48-ozet">
   <h2>Resumen</h2>
   <ul class="ozet">
-    <li>El cerebro recibe ≈ 15% del gasto cardíaco; el FSC normal es 50 mL/100 g/min y viene dado por el cociente PPC/RVC (PPC = PAM − PIC). [[K1 s. 202]]</li>
+    <li>El cerebro recibe ≈ 15% del gasto cardiaco; el FSC normal es 50 mL/100 g/min y viene dado por el cociente PPC/RVC (PPC = PAM − PIC). [[K1 s. 202]]</li>
     <li>La autorregulación mantiene constante el FSC por vía miogénica con una PPC de 50–150 mmHg; la curva se desplaza hacia la derecha en la hipertensión crónica y hacia la izquierda en el recién nacido. [[K1 s. 202]]</li>
     <li>El cerebro es el órgano más sensible a la isquemia: al bajar el flujo de 50 a 10 mL/100 g/min aparecen acidosis, alteración de la síntesis de proteínas, edema, fallo de las bombas y muerte celular. [[K1 s. 203]]</li>
     <li>El flujo se acopla al metabolismo tanto a nivel regional como global; los mediadores del acoplamiento local son los metabolitos vasodilatadores. [[K1 s. 203]]</li>

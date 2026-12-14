@@ -105,10 +105,10 @@ SAYFALAR['dersler/fizik/06b'] = {
 <section class="wrap blk ders-sec" id="fk06b-dalga">
 <h2>¿Qué se lee en la onda arterial?</h2>
 <p class="intro">La contracción intermitente del miocardio ventricular genera la presión que impulsa la sangre por la circulación. [[K6 s. 112]]</p>
-${fk06bSekil('dalga','Lea un ciclo cardíaco','La onda es esquemática y su forma puede variar de un paciente a otro. [[K6 s. 112]]')}
+${fk06bSekil('dalga','Lea un ciclo cardiaco','La onda es esquemática y su forma puede variar de un paciente a otro. [[K6 s. 112]]')}
 <ul><li><b>Presión.</b> De los valores máximo y mínimo de la onda se obtienen las presiones sistólica y diastólica, y de su diferencia, la presión de pulso. [[K6 s. 112]]</li>
-<li><b>Tiempo.</b> La presión arterial media (PAM) es la media temporal de la presión durante un ciclo cardíaco. [[K6 s. 112]] Como la diástole dura más, la PAM suele estar algo más cerca de la presión diastólica. [[K6 s. 112]]</li>
-<li><b>Función cardíaca.</b> El registro arterial muestra la frecuencia cardíaca y algunas arritmias que pueden reconocerse por la forma y el tamaño de las ondas. [[K6 s. 112]] La pendiente de la rama ascendente ayuda a estimar la fuerza de contracción del miocardio, y el área bajo la curva, el índice de volumen sistólico. [[K6 s. 112]]</li>
+<li><b>Tiempo.</b> La presión arterial media (PAM) es la media temporal de la presión durante un ciclo cardiaco. [[K6 s. 112]] Como la diástole dura más, la PAM suele estar algo más cerca de la presión diastólica. [[K6 s. 112]]</li>
+<li><b>Función cardiaca.</b> El registro arterial muestra la frecuencia cardiaca y algunas arritmias que pueden reconocerse por la forma y el tamaño de las ondas. [[K6 s. 112]] La pendiente de la rama ascendente ayuda a estimar la fuerza de contracción del miocardio, y el área bajo la curva, el índice de volumen sistólico. [[K6 s. 112]]</li>
 <li><b>Unidad.</b> La presión arterial se mide por lo general en mmHg, mientras que la presión venosa central a veces se expresa por convención en cmH₂O. [[K6 s. 113]]</li></ul></section>
 
 <section class="wrap blk ders-sec" id="fk06b-dinle"><h2>Auscultación y ruidos de Korotkoff</h2>

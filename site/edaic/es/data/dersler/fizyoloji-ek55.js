@@ -8,7 +8,7 @@ VERI.sorular['fizek55-1'] = {
   onermeler: [
     { t: 'Las motoneuronas α tienen unos 5 μm de diámetro y conducen más lentamente que las motoneuronas γ.', d: false, n: 'Falso. Las motoneuronas α miden ≈ 14 μm de diámetro y conducen rápido; las que miden ≈ 5 μm y conducen más lentamente son las motoneuronas γ. [[K2 s. 62]]' },
     { t: 'La célula de Renshaw recibe colaterales de los axones de las motoneuronas y, a través de su propio axón, inhibe a esas mismas motoneuronas o a las vecinas.', d: true, n: 'Verdadero. La célula de Renshaw es una interneurona inhibidora especial que recibe impulsos de la propia motoneurona e inhibe a esta o a las vecinas. [[K2 s. 62]]' },
-    { t: 'El período latente de una respuesta refleja se debe al retraso sináptico.', d: true, n: 'Verdadero. Junto con la especificidad del estímulo y la facilitación espacial o temporal, el período latente debido al retraso sináptico es una característica de los reflejos. [[K2 s. 62]]' },
+    { t: 'El periodo latente de una respuesta refleja se debe al retraso sináptico.', d: true, n: 'Verdadero. Junto con la especificidad del estímulo y la facilitación espacial o temporal, el periodo latente debido al retraso sináptico es una característica de los reflejos. [[K2 s. 62]]' },
     { t: 'Las interneuronas de la médula espinal tienen baja excitabilidad y no muestran descarga espontánea.', d: false, n: 'Falso. Las interneuronas son muy excitables y su frecuencia de descarga espontánea puede ser alta. [[K2 s. 62]]' },
     { t: 'La vía eferente final común del arco reflejo es la motoneurona que va al órgano efector.', d: true, n: 'Verdadero. La información que llega por el receptor y la neurona aferente se integra en la médula con las interneuronas; la única vía de salida es la motoneurona hacia el efector. [[K2 s. 62]]' },
   ],
@@ -58,7 +58,7 @@ SAYFALAR['dersler/fizyoloji/ek55'] = {
 
   <div class="blk-body" style="margin-top:14px">
     <p>La información que llega por el receptor y la neurona aferente se integra en la médula con las interneuronas; la vía eferente final común es la motoneurona que va al efector. En el asta anterior hay dos tipos de motoneuronas: las motoneuronas α, gruesas y de conducción rápida, y las motoneuronas γ, finas y de conducción más lenta. Las interneuronas son muy excitables y su frecuencia de descarga espontánea puede ser alta. [[K2 s. 62]]</p>
-    <p>La <b>célula de Renshaw</b>, una interneurona especial, recibe colaterales de los axones de las motoneuronas y, a través de su propio axón, inhibe a esas mismas motoneuronas o a las vecinas. Entre las características de los reflejos están la especificidad del estímulo, el período latente debido al retraso sináptico y la facilitación espacial o temporal. [[K2 s. 62]]</p>
+    <p>La <b>célula de Renshaw</b>, una interneurona especial, recibe colaterales de los axones de las motoneuronas y, a través de su propio axón, inhibe a esas mismas motoneuronas o a las vecinas. Entre las características de los reflejos están la especificidad del estímulo, el periodo latente debido al retraso sináptico y la facilitación espacial o temporal. [[K2 s. 62]]</p>
   </div>
 </section>
 
@@ -146,7 +146,7 @@ SAYFALAR['dersler/fizyoloji/ek55'] = {
   <div class="card soe-soru"><span class="tag basic">Pregunta de apertura · ejemplo</span><p style="margin-top:10px;font-size:18px"><b>«Defina el arco reflejo. Compare el reflejo de estiramiento con el reflejo de retirada y explique cómo se mantiene el tono muscular.»</b></p><p class="small muted" style="margin-top:6px">Pregunta escrita para este atlas, similar a la apertura de un SOE 1. Tiempo de preparación: 10 minutos.</p></div>
   <h3 style="margin:18px 0 10px">Esquema de respuesta</h3>
   <ol class="iskelet">
-    <li><b>Empiece por la definición.</b> Reflejo: respuesta automática, involuntaria y estereotipada que se da a través de un receptor, una vía aferente y un efector; se integra en la médula con interneuronas y la vía final común es la motoneurona. Características: especificidad del estímulo, período latente debido al retraso sináptico, facilitación espacial y temporal. [[K2 s. 62]]</li>
+    <li><b>Empiece por la definición.</b> Reflejo: respuesta automática, involuntaria y estereotipada que se da a través de un receptor, una vía aferente y un efector; se integra en la médula con interneuronas y la vía final común es la motoneurona. Características: especificidad del estímulo, periodo latente debido al retraso sináptico, facilitación espacial y temporal. [[K2 s. 62]]</li>
     <li><b>Enumere las células.</b> Motoneurona α (≈ 14 μm, rápida), motoneurona γ (≈ 5 μm, lenta), interneuronas muy excitables, célula de Renshaw, que recibe las colaterales de la motoneurona y la inhibe. [[K2 s. 62]]</li>
     <li><b>Dibuje el reflejo de estiramiento.</b> Huso → Ia → motoneurona α del mismo músculo y de los sinergistas (monosináptico, latencia corta); colateral Ia → interneurona inhibidora → antagonista (inhibición recíproca). Componente fásico (Ia) y tónico (tipo II). [[K2 s. 62]]</li>
     <li><b>Añada la reacción de alargamiento.</b> En una contracción fuerte inhibe la motoneurona α y protege las fibras; la fuerza que genera el músculo desencadena su relajación. [[K2 s. 62]]</li>
@@ -163,7 +163,7 @@ SAYFALAR['dersler/fizyoloji/ek55'] = {
 <section class="wrap blk ders-sec" id="dek55-ozet">
   <h2>Resumen</h2>
   <ul class="ozet">
-    <li>El reflejo es la respuesta involuntaria y estereotipada que se da a través de un receptor, una vía aferente y un efector. Se integra mediante interneuronas y la vía final común es la motoneurona; muestra especificidad del estímulo, período latente y facilitación. [[K2 s. 62]]</li>
+    <li>El reflejo es la respuesta involuntaria y estereotipada que se da a través de un receptor, una vía aferente y un efector. Se integra mediante interneuronas y la vía final común es la motoneurona; muestra especificidad del estímulo, periodo latente y facilitación. [[K2 s. 62]]</li>
     <li>La motoneurona α mide ≈ 14 μm y es rápida; la motoneurona γ mide ≈ 5 μm y es lenta; la célula de Renshaw recibe las colaterales de las motoneuronas e inhibe a esas mismas motoneuronas y a las vecinas. [[K2 s. 62]]</li>
     <li>El reflejo de estiramiento es monosináptico: Ia contrae el músculo estirado y sus sinergistas, e inhibe al antagonista a través de una interneurona. El componente fásico es de origen Ia; el tónico, de tipo II. [[K2 s. 62]]</li>
     <li>La reacción de alargamiento inhibe la motoneurona α en una contracción fuerte y protege las fibras; la fuerza que genera el músculo desencadena su relajación. [[K2 s. 62]]</li>

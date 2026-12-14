@@ -83,9 +83,9 @@
         S.t(vx+78,ust+174,dob ? 'Presión, en general ↑' : dop ? 'Posible ↓ de la PA' : 'Presión variable',{a:'middle',renk:'clin'});
     },
     metin:p=>({
-      'Isoprenalina':'La estimulación β₁ aumenta el gasto cardíaco. La vasodilatación mediada por β₂ puede dificultar el mantenimiento de la presión. [[K3 s. 215]]',
+      'Isoprenalina':'La estimulación β₁ aumenta el gasto cardiaco. La vasodilatación mediada por β₂ puede dificultar el mantenimiento de la presión. [[K3 s. 215]]',
       'Dobutamina':'Predomina el efecto β₁. A pesar del descenso limitado de la resistencia periférica, la presión suele subir. [[K3 s. 216]]',
-      'Dopexamina':'La estimulación β₂ cardíaca refuerza la contracción. La estimulación β₂ periférica reduce la poscarga y la presión puede bajar. [[K3 s. 217]]',
+      'Dopexamina':'La estimulación β₂ cardiaca refuerza la contracción. La estimulación β₂ periférica reduce la poscarga y la presión puede bajar. [[K3 s. 217]]',
     })[p.durum],
   });
 

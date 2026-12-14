@@ -2,7 +2,7 @@ VERI.sorular = VERI.sorular || {};
 VERI.sorular['fk08a-1'] = {
   no: 1, kok: 'Velocidad y flujo volumétrico en la aorta', kagit: 'Paper A · Física', kaynak: '[[K6 s. 136–138]]',
   onermeler: [
-    { t: 'La velocidad media medida con Doppler, por sí sola, da el gasto cardíaco.', d: false, n: 'Para hallar el caudal hay que multiplicar la velocidad por el área de la sección. [[K6 s. 137]]' },
+    { t: 'La velocidad media medida con Doppler, por sí sola, da el gasto cardiaco.', d: false, n: 'Para hallar el caudal hay que multiplicar la velocidad por el área de la sección. [[K6 s. 137]]' },
     { t: 'El flujo volumétrico puede expresarse en litros por segundo.', d: true, n: 'Se mide el volumen que pasa por un punto determinado por unidad de tiempo. [[K6 s. 136]]' },
     { t: 'Con un caudal constante, si la sección se estrecha, la velocidad media aumenta.', d: true, n: 'El producto del área por la velocidad media permanece constante. [[K6 s. 136–137]]' },
     { t: 'Que por la aorta pasen 6 L/min de sangre equivale a un flujo de 1 L por segundo.', d: false, n: 'Al convertir de minutos a segundos resulta 6 L/min = 0,1 L/s. [[K6 s. 137]]' },
@@ -45,13 +45,13 @@ ${sekil('debi', 'Cambie el radio de la aorta manteniendo constante el caudal')}
 <ul><li><b>Flujo volumétrico (caudal).</b> En esta lección, el flujo es el volumen que pasa dividido entre el tiempo: <i>Q̇</i> = Δ<i>V</i>/Δ<i>t</i>, que suele expresarse en L/s o mL/s. [[K6 s. 136]]</li>
 <li><b>Flujo másico.</b> En algunas aplicaciones, la cantidad que pasa por unidad de tiempo se expresa en masa en lugar de volumen. [[K6 s. 136]]</li>
 <li><b>Velocidad media.</b> En una sección, <i>v</i> = <i>Q̇</i>/<i>A</i>; si el flujo está en m³/s y el área de la sección en m², la velocidad resulta en m/s. [[K6 s. 137–138]]</li></ul>
-<p>Si el caudal se conserva, en dos secciones de un tubo de diámetro variable se cumple <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>. [[K6 s. 137]] La medición del flujo de gas se usa en anestesia y en fisiología respiratoria; en el flujo sanguíneo se usa la misma relación al calcular el gasto cardíaco. [[K6 s. 136–137]] Para convertir en caudal la velocidad aórtica obtenida con Doppler también hay que conocer el área de la sección de la aorta. [[K6 s. 137]]</p>
+<p>Si el caudal se conserva, en dos secciones de un tubo de diámetro variable se cumple <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub>. [[K6 s. 137]] La medición del flujo de gas se usa en anestesia y en fisiología respiratoria; en el flujo sanguíneo se usa la misma relación al calcular el gasto cardiaco. [[K6 s. 136–137]] Para convertir en caudal la velocidad aórtica obtenida con Doppler también hay que conocer el área de la sección de la aorta. [[K6 s. 137]]</p>
 <p>Primero iguale los dos radios en la figura: cuando el mismo caudal atraviesa áreas iguales, las velocidades de entrada y de salida también son iguales. [[K6 s. 137]] Después estreche solo la salida: para que el mismo volumen pase en el mismo tiempo por una sección menor, la flecha de velocidad de la salida se alarga. [[K6 s. 136–137]]</p>
 <div class="card fk08a-hesap"><h3>Cálculo · Velocidad media en la aorta</h3><ol>
 <li>Convierta el caudal: 6,0 L/min = 0,1 L/s = 0,0001 m³/s. [[K6 s. 137]]</li>
 <li>Como el radio de 1,5 cm equivale a 0,015 m, el área es <i>A</i> = π<i>r</i><sup>2</sup> = π × (0,015 m)<sup>2</sup>. [[K6 s. 137]]</li>
 <li>Divida el caudal entre el área: 0,0001 / [π × (0,015)<sup>2</sup>] ≈ <b>0,14 m/s</b>, es decir, unos <b>14 cm/s</b>. [[K6 s. 137–138]]</li></ol></div>
-<p><b>Comprobación inversa.</b> Si se pidiera hallar el gasto cardíaco, se haría la misma operación al revés: se multiplicaría la velocidad media medida con Doppler por el área calculada a partir del radio. [[K6 s. 137]] Si la velocidad se usa en m/s y el área en m², el resultado sale en m³/s; el valor inicial del ejemplo de la aorta es 0,0001 m³/s. [[K6 s. 137–138]]</p>
+<p><b>Comprobación inversa.</b> Si se pidiera hallar el gasto cardiaco, se haría la misma operación al revés: se multiplicaría la velocidad media medida con Doppler por el área calculada a partir del radio. [[K6 s. 137]] Si la velocidad se usa en m/s y el área en m², el resultado sale en m³/s; el valor inicial del ejemplo de la aorta es 0,0001 m³/s. [[K6 s. 137–138]]</p>
 </section>
 <section class="wrap blk ders-sec" id="fk08a-tabaka">
 <h2>Perfil de velocidad en el flujo laminar</h2>

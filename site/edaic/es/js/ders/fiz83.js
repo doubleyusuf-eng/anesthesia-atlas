@@ -41,13 +41,13 @@
       },
       {
         ad: 'Tolerancia inmunitaria e IgG',
-        metin: REF('Los trofoblastos se ocultan por la pérdida de CMH y una cubierta de mucoproteínas; la inmunidad fetal madura 6 meses después del nacimiento; el feto depende solo de la IgG materna, la única que atraviesa la placenta (riesgo de hemólisis por incompatibilidad RhD, MG transitoria, bloqueo cardíaco por anti-Ro). [[K1 s. 412]]'),
+        metin: REF('Los trofoblastos se ocultan por la pérdida de CMH y una cubierta de mucoproteínas; la inmunidad fetal madura 6 meses después del nacimiento; el feto depende solo de la IgG materna, la única que atraviesa la placenta (riesgo de hemólisis por incompatibilidad RhD, MG transitoria, bloqueo cardiaco por anti-Ro). [[K1 s. 412]]'),
         ciz: (S) => {
           const cx = S.w / 2, bw = S.dar ? 340 : 520, bx = cx - bw / 2;
           let s = '';
           s += S.kutu(bx, 22, bw, 68, { dolgu: 'ok-soft', renk: 'ok', yazi: ['Tolerancia inmunitaria', 'CMH ↓ + cubierta de mucoproteínas + barrera coriónica'], yc: 'b k', lh: 19 });
           s += S.kutu(bx, 108, bw, 68, { dolgu: 'clin-soft', renk: 'clin', yazi: ['Solo pasa la IgG (endocitosis)', 'La inmunidad fetal madura 6 meses después del nacimiento'], yc: 'b k', lh: 19 });
-          s += S.rozet(cx, 212, S.dar ? 'Riesgo: anti-RhD · anti-RACh · anti-Ro' : 'Riesgo clínico: anti-RhD (hemólisis) · anti-RACh (MG) · anti-Ro (bloqueo cardíaco)', { dolgu: 'crit-soft', renk: 'crit', w: S.dar ? 315 : 490 });
+          s += S.rozet(cx, 212, S.dar ? 'Riesgo: anti-RhD · anti-RACh · anti-Ro' : 'Riesgo clínico: anti-RhD (hemólisis) · anti-RACh (MG) · anti-Ro (bloqueo cardiaco)', { dolgu: 'crit-soft', renk: 'crit', w: S.dar ? 315 : 490 });
           return s;
         },
       },
@@ -258,7 +258,7 @@
       },
     ],
     okuma: (p) => REF(p.d === 'erken'
-      ? '<b>Deceleración precoz.</b> Descenso de la frecuencia cardíaca de origen parasimpático, justo después del inicio de la contracción, por hipoxemia leve o compresión de la cabeza fetal; puede verse en un feto sano. [[K1 s. 416]]'
+      ? '<b>Deceleración precoz.</b> Descenso de la frecuencia cardiaca de origen parasimpático, justo después del inicio de la contracción, por hipoxemia leve o compresión de la cabeza fetal; puede verse en un feto sano. [[K1 s. 416]]'
       : '<b>Deceleración tardía.</b> En la hipoxemia grave, los quimiorreceptores periféricos producen vasoconstricción; la hipertensión resultante genera una bradicardia retardada por el reflejo barorreceptor. [[K1 s. 416]]'),
   });
 
