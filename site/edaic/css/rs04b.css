@@ -1,0 +1,10 @@
+[id^="rs04b-"] .tbl { table-layout: fixed; width: 100%; min-width: 0; }
+[id^="rs04b-"] .tbl :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
+[id^="rs04b-"] .tbl :is(th, td):first-child { width: 34%; }
+[id^="rs04b-"] .sk-ust .seg { display: flex; flex-wrap: wrap; }
+[id^="rs04b-"] .sk-svg text { font-family: var(--f-display); }
+[id^="rs04b-"] .ders-gec a { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  [id^="rs04b-"] .tbl :is(th, td) { padding: 8px 6px; }
+  [id^="rs04b-"] .sk-cz { min-width: 0; }
+}

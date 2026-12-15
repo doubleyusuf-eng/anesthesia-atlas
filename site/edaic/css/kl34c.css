@@ -1,0 +1,23 @@
+/* Hücre başlıkları dar ekranda satır içindeki değerle birlikte okunur. */
+.kl34c-tbl { margin:1rem 0 1.5rem; background:var(--paper); }
+.kl34c-tbl :is(td,th) { overflow-wrap:anywhere; hyphens:auto; }
+.kl34c-tbl td:first-child { font-weight:650; color:var(--c-basic); }
+.kl34c-tbl tr:nth-child(even) { background:var(--chip); }
+.kl34c-tbl:not(:has(th:nth-child(3))) td:first-child { width:27%; }
+[id^="kl34c-"] .seg { display:flex; flex-wrap:wrap; max-width:100%; }
+[id^="kl34c-"] .seg button { white-space:normal; overflow-wrap:anywhere; }
+[id^="kl34c-"] :is(h2,h3,.ders-gec a) { overflow-wrap:anywhere; }
+[id^="kl34c-"] .sk-svg { max-width:none; }
+[id^="kl34c-"] .sk-svg text { font-family:var(--f-display),system-ui,sans-serif; }
+.kl34c-okuma { margin:1rem 0; border-left:3px solid var(--c-basic); padding:.6rem 1rem; background:var(--chip); }
+.kl34c-okuma summary { cursor:pointer; font-weight:650; }
+.kl34c-okuma p { margin:.7rem 0; }
+@media (max-width:740px) {
+  .kl34c-tbl, .kl34c-tbl tbody, .kl34c-tbl tr, .kl34c-tbl td { display:block; box-sizing:border-box; width:100%; }
+  .kl34c-tbl thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .kl34c-tbl tr { margin-bottom:.75rem; border:1px solid var(--line); border-radius:10px; }
+  .kl34c-tbl:not(:has(th:nth-child(3))) td:first-child { width:100%; }
+  .kl34c-tbl td:first-child { background:var(--c-basic-soft); border-radius:9px 9px 0 0; }
+  .kl34c-tbl td::before { content:attr(data-ad); display:block; font-weight:600; font-size:.88em; color:var(--muted); }
+  .kl34c-tbl td:last-child { border-bottom:0; }
+}
