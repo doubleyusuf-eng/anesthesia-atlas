@@ -177,14 +177,14 @@
       s += P(S, `M${S.f(A.X(c.plan.t))} ${py - 2}V${py + ph + 2}`, { renk: 'muted', w: 1.4, kesik: true }) + S.t(A.X(c.plan.t) + 4, py + ph - 8, c.plan.ad, { c: 'k m' });
       c.nef.forEach((n, k) => {
         const xb = A.X(n.b + n.d / 2);
-        s += S.t(xb, A.Y(n.z ? 0.45 : 0.18) + 5, n.z ? 'Z' : 'S', { a: 'middle', c: 'b k', renk: n.z ? 'clin' : 'basic' });
+        s += S.t(xb, A.Y(n.z ? 0.45 : 0.18) + 5, n.z ? 'O' : 'E', { a: 'middle', c: 'b k', renk: n.z ? 'clin' : 'basic' });
         const em = c.emek.find((m) => Math.abs(m.e + 0.2 - n.b) < 0.35);
         if (em && tc > n.b) s += S.ok([ [A.X(n.b), sy + 4], [A.X(n.b), py + ph + 4] ], { renk: 'crit', w: 1.8, kesik: true });
         if (c.plan.ad === 'fin programado' && k === 1 && tc > n.b + n.d) s += S.ok([ [A.X(5.2), sy - 2], [A.X(5.2), A.Y(0.5)] ], { renk: 'crit', w: 1.8, kesik: true });
       });
       s += imlec(S, A.X(tc), py - 6, sy + sh + 6);
       s += S.t(x + w, sy + sh + 24, 'tiempo →', { a: 'end', c: 'k m' })
-        + S.t(x, sy + sh + 24, 'Z: oblig. · S: espontánea', { c: 'k m' });
+        + S.t(x, sy + sh + 24, 'O: oblig. · E: espontánea', { c: 'k m' });
       return s;
     },
     metin: (p) => ok('pencere', +p.dal) + ' El periodo refractario y la duración de las ventanas son esquemáticos; el libro no los da en cifras.'
@@ -497,7 +497,7 @@
       return s;
     },
     metin: (p) => (p.dal === '0' ? ok('psv', 0) + ' ' + ok('psv', 1) + ' Al cambiar el esfuerzo, el VT varía con la misma presión de soporte. [[K7 s. 2530]]'
-      : ok('psv', 2) + ' Las respiraciones M (mecánicas) se administran con el VT programado; el volumen de la respiración S (espontánea) depende del esfuerzo y de la mecánica pulmonar. [[K7 s. 2531]]')
+      : ok('psv', 2) + ' Las respiraciones M (mecánicas) se administran con el VT programado; el volumen de la respiración E (espontánea) depende del esfuerzo y de la mecánica pulmonar. [[K7 s. 2531]]')
   });
 
   /* ---------- 11) Zaman çevrimi ve akım çevrimi ---------- */

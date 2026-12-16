@@ -355,8 +355,8 @@
     metin: (p) => {
       const sup = p.poz === 'supin', esik = sup ? 45 : 65, f0 = (sup ? frcSu : frcOt)(p.yas), cc = ccF(p.yas);
       const kismi = cc > f0 && cc < f0 + VT, tam = cc >= f0 + VT;
-      if (cc <= f0) return `${p.yas} años, ${sup ? 'supin' : 'sentado'}: la capacidad de cierre está por debajo de la CRF; las vías aéreas pequeñas permanecen abiertas durante la respiración corriente. Con la edad disminuye la elasticidad pulmonar; aumentan el VR, la CRF y la CC. [[K7 s. 1738]]`;
-      return `${p.yas} años, ${sup ? 'supin' : 'sentado'}: la capacidad de cierre supera la CRF (en esta posición el umbral es de ${esik} años). Cuando el volumen pulmonar desciende por debajo de la CC ${kismi ? 'durante una parte de la respiración corriente' : tam ? 'durante toda la respiración corriente' : ''}, algunas vías aéreas se cierran; el desajuste ventilación–perfusión reduce la PaO₂. Medidas: preoxigenación más prolongada, FiO₂ más alta, PEEP y higiene bronquial. [[K7 s. 1738]]`;
+      if (cc <= f0) return `${p.yas} años, ${sup ? 'supino' : 'sentado'}: la capacidad de cierre está por debajo de la CRF; las vías aéreas pequeñas permanecen abiertas durante la respiración corriente. Con la edad disminuye la elasticidad pulmonar; aumentan el VR, la CRF y la CC. [[K7 s. 1738]]`;
+      return `${p.yas} años, ${sup ? 'supino' : 'sentado'}: la capacidad de cierre supera la CRF (en esta posición el umbral es de ${esik} años). Cuando el volumen pulmonar desciende por debajo de la CC ${kismi ? 'durante una parte de la respiración corriente' : tam ? 'durante toda la respiración corriente' : ''}, algunas vías aéreas se cierran; el desajuste ventilación–perfusión reduce la PaO₂. Medidas: preoxigenación más prolongada, FiO₂ más alta, PEEP y higiene bronquial. [[K7 s. 1738]]`;
     }
   });
 
