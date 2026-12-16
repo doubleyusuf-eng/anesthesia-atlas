@@ -19,8 +19,7 @@ const ATLASES = [
   { id: 'mechanical-ventilation', status: 'live', svg: 'vent', tone: 'orange' },
   { id: 'blood-gas', status: 'live', svg: 'gas', tone: 'wine' },
   { id: 'nerve-block', status: 'live', langs: ['tr', 'en', 'es'], img: 'img/nerve-block.jpg', w: 800, h: 800, tone: 'violet' },
-  // Turkish and English live; the ES card says "coming soon" until the Spanish edition exists
-  { id: 'edaic', status: 'live', langs: ['tr', 'en'], svg: 'exam', tone: 'gold' },
+  { id: 'edaic', status: 'live', langs: ['tr', 'en', 'es'], svg: 'exam', tone: 'gold' },
 ];
 
 const T = {
@@ -172,8 +171,8 @@ const T = {
       },
       'edaic': {
         name: 'Atlas de Preparación para el EDAIC',
-        text: 'Preparación para el Diploma Europeo de Anestesiología y Cuidados Intensivos: cómo son y cómo se puntúan la Parte I y la Parte II, y cómo prepararse según la guía oficial de la ESAIC. Las lecciones empiezan por la fisiología. Edición en español en preparación.',
-        facts: [['Parte I', 'escrita'], ['Parte II', 'oral'], ['MTF', '2 × 60'], ['SOE', '4 × 25 min']],
+        text: 'Preparación para el Diploma Europeo de Anestesiología y Cuidados Intensivos: cómo son y cómo se puntúan la Parte I y la Parte II, y cómo prepararse según la guía oficial de la ESAIC; lecciones animadas de fisiología, farmacología, anatomía, física, anestesia clínica y cuidados intensivos.',
+        facts: [[edaicCount('es'), 'lecciones'], ['9', 'módulos'], ['Parte I', 'escrita'], ['Parte II', 'oral']],
         alt: 'Pantalla de examen: una hoja de respuestas de la Parte I y el resumen de los dos exámenes escritos y los cuatro exámenes orales',
       },
     },
