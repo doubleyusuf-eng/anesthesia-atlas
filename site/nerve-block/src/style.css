@@ -134,7 +134,7 @@ button.ar { width: 100%; background: var(--accent); border-color: var(--accent);
 .dizin b { color:var(--renk); border:1px solid currentColor; border-radius:100%; width:20px; height:20px; display:grid; place-items:center; font:700 12px/1 var(--f-display); flex:none }
 .dizin button:is(:hover,[aria-pressed=true]),.usg .dizin button[aria-pressed=true] { border-color:var(--renk); background:#253b4f; color:#fff }
 body:has(.buyuk[open]) { overflow:hidden }
-.buyuk { margin:auto; padding:0; width:min(1100px,96vw); max-width:97vw; max-height:95dvh; background:#0b1521; color:#f3f8fe; border:1px solid #364a5e; border-radius:19px; overscroll-behavior:contain }
+.buyuk { margin:auto; padding:0; width:min(1230px,96vw); max-width:97vw; max-height:95dvh; background:#0b1521; color:#f3f8fe; border:1px solid #364a5e; border-radius:19px; overscroll-behavior:contain }
 .buyuk::backdrop { background:rgba(4,10,18,.83) }
 .buyuk-kapat { position:sticky; top:14px; z-index:2; float:right; margin:14px 14px 0 0; padding:0; justify-content:center; width:40px; height:40px; font-size:19px }
 .incele { padding:24px; font:500 14px/1.5 var(--f-display) }
@@ -150,6 +150,14 @@ body:has(.buyuk[open]) { overflow:hidden }
 .kesit-ayar { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px }
 .kesit-ayar button { padding:9px 12px }
 .kesit-ayar button[aria-pressed=true] { background:#11433f; border-color:#349684; color:#b7f8ec }
+.kesit-ekran { min-width:0 }
+.kesit-ayar.gorunum { display:flex; flex-wrap:nowrap; gap:3px; padding:3px; border-radius:11px; background:#07111b; border:1px solid #263a50 }
+.gorunum button { flex:1; justify-content:center; padding:8px 4px; color:#b9cbdc; background:transparent; border-color:transparent; text-align:center }
+.gorunum button:hover { background:#21354b }
+.kesit-ayar button[hidden],.cift figure[hidden],.kesit-bilgi .dizin[hidden] { display:none }
+.cift.tek figure { width:min(100%,calc(66dvh * var(--oran))) }
+.cift.tek figcaption { display:none }
+.kesit-dip a { color:#88dfd0; white-space:nowrap }
 .kesit-bilgi .dizin { display:grid; grid-template-columns:minmax(0,1fr) }
 .kesit-bilgi .dizin button { min-height:38px }
 .incele p { font:500 13px/1.5 var(--f-display); color:#acbdcf; margin:10px 0 0 }
@@ -199,8 +207,9 @@ footer .wrap { display: flex; flex-direction: column; gap: 6px; }
 }
 @media (max-width:480px) {
   .kesit-ust small { font-size:10px; letter-spacing:0 }
-  .cift:has(.iz) { flex-direction:column }
-  .cift:has(.iz) figure { width:100% }
+  .gorunum button { font-size:12px }
+  .cift:has(.iz):not(.tek) { flex-direction:column }
+  .cift:has(.iz):not(.tek) figure { width:100% }
 }
 
 /* ---- telefon ve dikey tablet: sahne üstte, panel altta ---- */

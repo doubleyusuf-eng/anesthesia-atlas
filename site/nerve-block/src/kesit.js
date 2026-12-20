@@ -6,6 +6,14 @@ const T = {
   sono:L({tr:'Sanal USG',en:'Virtual US',es:'Ecografía virtual'}),
   anatomi:L({tr:'Anatomi',en:'Anatomy',es:'Anatomía'}),
   balina:L({tr:'Balina gözü',en:'Whale’s eye',es:'Ojo de ballena'}),
+  trafik:L({tr:'Trafik lambası',en:'Traffic light sign',es:'Signo del semáforo'}),
+  trafikNot:L({
+    tr:'İki skalen kas arasındaki üç koyu odak, trafik lambası gibi alt alta dizilir. En yüzeyde C5 kökü (1) görülür. İnce parlak çizgi, C6 kökünün iki fasikül grubunu (2 ve 3) ayırır. Bu dizilim değişebilir. Üçüncü odak her zaman C7’ye karşılık gelmez.',
+    en:'The three dark profiles between the scalenes line up like a traffic light. The most superficial (1) is C5. A thin bright line separates 2 and 3, two fascicular groups within C6. This pattern varies. The third profile does not always represent C7.',
+    es:'Las tres imágenes oscuras entre los escalenos se alinean como las luces de un semáforo. La más superficial (1) corresponde a C5. Una fina línea brillante separa la 2 y la 3, dos grupos fasciculares de una misma raíz C6. El patrón varía. La tercera imagen no siempre corresponde a C7.'
+  }),
+  ikisi:L({tr:'İkisi',en:'Both',es:'Ambos'}),
+  gorunum:L({tr:'Kesit görünümü',en:'Section view',es:'Vista del corte'}),
   apeks:L({tr:'Distal femoral üçgen',en:'Distal femoral triangle',es:'Triángulo femoral distal'}),
   kanal:L({tr:'Kanal içi',en:'Inside the canal',es:'Dentro del canal'}),
   gor:L({tr:'Kesitleri karşılaştır',en:'Compare sections',es:'Comparar cortes'}),
@@ -18,7 +26,7 @@ const T = {
   yon:L({tr:'Yeşil nokta prob işaretinin tarafını gösterir.',en:'The green dot marks the probe indicator side.',es:'El punto verde indica el lado de la marca de la sonda.'}),
   hata:L({tr:'Kesit yüklenemedi.',en:'Section unavailable.',es:'No se pudo cargar el corte.'}),
 };
-const yol = (id,tur) => KOK+'gorseller/'+id+'/'+tur+(tur==='maske'?'.png':'.webp')+(id==='interskalen'?'?v=3':'?v=2');
+const yol = (id,tur) => KOK+'gorseller/'+id+'/'+tur+(tur==='maske'?'.png':'.webp')+'?v=4';
 const $ = id => document.getElementById(id);
 const kutu = $('buyuk');
 const kesitBaslik=kutu.getAttribute('aria-label');
@@ -30,12 +38,12 @@ kutu.addEventListener('click',e=>{
   if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) kutu.close();
 });
 
-export function karsilastir(kap,id) {
+export function karsilastir(kap,id,ilk='sono') {
   const veri=KESITLER[id], balina=id==='adduktor-apeks', kanal=id==='adduktor';
   const noktalar=veri.noktalar.map(e=>({...e,metin:L(e.ad)}));
-  const baslik=balina ? T.balina+' · '+T.apeks : L(veri.ad);
+  const baslik=balina ? T.balina+' · '+T.apeks : L(veri.ad)+(id==='interskalen'?' · '+T.trafik:'');
   const ek = {
-    'adduktor-apeks':T.acikla, adduktor:T.sinir,
+    interskalen:T.trafikNot, 'adduktor-apeks':T.acikla, adduktor:T.sinir,
     fasyailiaka:L({tr:'Suprainguinal kesitte sartorius alanın dışında kalır. Papyon işaretinin tamamı burada görülmez.',en:'The sartorius lies outside this suprainguinal view. The full bow-tie sign is absent.',es:'El sartorio queda fuera de este corte suprainguinal. No se ve el signo completo de la pajarita.'}),
     subgluteal:L({tr:'Bu dar kesitte siyatik siniri gluteus maksimusun derininde izleyin. Büyük trokanter ve kuadratus femoris görüntü alanı dışındadır. Arka femoral kutanöz sinirin seyri kaynak modelde güvenilir olmadığı için gösterilmez.',en:'Look for the sciatic nerve deep to gluteus maximus. The greater trochanter and quadratus femoris are outside this narrow view. The course of the posterior femoral cutaneous nerve is unreliable in this model and is omitted.',es:'Localice el nervio ciático profundo al glúteo mayor. El trocánter mayor y el cuadrado femoral quedan fuera de este campo estrecho. Se omite el nervio cutáneo femoral posterior porque su trayecto en el modelo no es fiable.'}),
     aksiller:L({tr:'Sinir ve damarların yerleşimi bu modelde eğitim amacıyla düzenlenmiştir.',en:'Nerve and vessel positions in this model have been adjusted for teaching.',es:'La posición de nervios y vasos se ha adaptado con fines didácticos.'}),
@@ -43,13 +51,15 @@ export function karsilastir(kap,id) {
     peng:L({tr:'Psoas tendonu bu modelde şematiktir.',en:'The psoas tendon is schematic in this model.',es:'El tendón del psoas es esquemático en este modelo.'}),
   };
   const alt=ek[id];
-  const cm=n=>ondalik(String(n/100))+' cm';
+  const pxMm=veri.pxMm ?? 10;
+  const cm=n=>ondalik(String(n/(10*pxMm)))+' cm';
   kap.innerHTML='<div class="kesit-ust"><small>ANESTHESIA BRIEFS &nbsp; / &nbsp; '+cm(veri.w)+' × '+cm(veri.h)+'</small>'+
-    '<h2>'+baslik+'</h2></div><div class="kesit-icerik"><div class="cift"></div>'+
+    '<h2>'+baslik+'</h2></div><div class="kesit-icerik"><div class="kesit-ekran"><div class="kesit-ayar gorunum" role="group" aria-label="'+T.gorunum+'"></div><div class="cift"></div></div>'+
     '<div class="kesit-bilgi"><div class="kesit-ayar"></div>'+
     (alt?'<p class="kesit-ders">'+alt+'</p>':'')+
     '<div class="dizin"></div><p>'+T.ipucu+'</p></div></div>'+
-    '<p class="kesit-dip">'+T.not+' '+T.yon+'</p>';
+    '<p class="kesit-dip">'+T.not+' '+T.yon+
+    (id==='interskalen'?' <a href="https://pubmed.ncbi.nlm.nih.gov/27203394/" target="_blank" rel="noopener">PubMed 27203394 ↗</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10269976/" target="_blank" rel="noopener">PMC10269976 ↗</a>':'')+'</p>';
   const cift=kap.querySelector('.cift');
   cift.style.setProperty('--oran',veri.w/veri.h);
   const paneller=['sono','anatomi'].map(tur=>{
@@ -64,7 +74,22 @@ export function karsilastir(kap,id) {
   });
   const dizin=anahtarKur(kap.querySelector('.dizin'),ciz);
   dizin.goster(noktalar);
-  const ayar=kap.querySelector('.kesit-ayar');
+  const ayar=kap.querySelector('.kesit-bilgi .kesit-ayar');
+  const secici=kap.querySelector('.gorunum');
+  const modlar=[T.sono,T.anatomi,T.ikisi];
+  function gorunum(sec) {
+    cift.classList.toggle('tek',sec!==2);
+    for (const [i,b] of [...secici.children].entries()) b.setAttribute('aria-pressed',String(i===sec));
+    paneller.forEach((c,i)=>{ c.closest('figure').hidden=sec!==2 && i!==sec; });
+    if (izDugmesi) izDugmesi.hidden=sec===1;
+    ciz();
+  }
+  for (const [i,ad] of modlar.entries()) {
+    const b=document.createElement('button');
+    b.textContent=ad;
+    b.onclick=()=>gorunum(i);
+    secici.append(b);
+  }
   function dugme(ad,islem) {
     const b=document.createElement('button');
     b.textContent=ad; b.onclick=islem; ayar.append(b); return b;
@@ -78,12 +103,12 @@ export function karsilastir(kap,id) {
     ciz();
   });
   isaret.setAttribute('aria-pressed','true');
-  let iz;
+  let iz, izDugmesi;
   if (balina) {
     iz=document.createElement('img');
     iz.alt=''; iz.className='iz'; iz.src=yol(id,'iz');
     paneller[0].before(iz);
-    const b=dugme(T.iz,()=>{iz.hidden=!iz.hidden; b.setAttribute('aria-pressed',String(!iz.hidden));});
+    const b=izDugmesi=dugme(T.iz,()=>{iz.hidden=!iz.hidden; b.setAttribute('aria-pressed',String(!iz.hidden));});
     b.setAttribute('aria-pressed','true');
   }
   if (balina || kanal) dugme((kanal?T.balina:T.kanal)+' ↗',()=>ac(kanal?'adduktor-apeks':'adduktor'));
@@ -122,8 +147,8 @@ export function karsilastir(kap,id) {
       c.save(); c.scale(f,f); c.lineWidth=1.5; c.strokeStyle='#07231d'; c.fillStyle='#48eea5';
       c.beginPath(); c.arc(10,10,4,0,2*Math.PI); c.fill(); c.stroke();
       c.font='600 11px system-ui'; c.textAlign='right'; c.textBaseline='middle';
-      for (let mm=5;mm<veri.h/10;mm+=5) {
-        const y=mm*10*h/veri.h;
+      for (let mm=5;mm<veri.h/pxMm;mm+=5) {
+        const y=mm*pxMm*h/veri.h;
         const uzun=mm%10===0;
         c.fillStyle='#102032'; c.fillRect(w-(uzun?10:6),y-1,10,3);
         c.fillStyle='#fff'; c.fillRect(w-(uzun?9:5),y,10,1);
@@ -138,19 +163,19 @@ export function karsilastir(kap,id) {
   }
   izleyici?.disconnect();
   izleyici=new ResizeObserver(ciz); izleyici.observe(cift);
-  ciz();
+  gorunum(matchMedia('(max-width: 600px)').matches ? (ilk==='anatomi'?1:0) : 2);
 }
-function ac(id) {
+function ac(id,ilk) {
   kutu.setAttribute('aria-label',kesitBaslik);
   if (!kutu.open) kutu.showModal();
-  karsilastir(kutu.querySelector('.incele'),id);
+  karsilastir(kutu.querySelector('.incele'),id,ilk);
   kutu.scrollTop=0;
   kutu.querySelector('.buyuk-kapat').focus({preventScroll:true});
 }
 export function odakGoster(id,adim) {
   const b=$('odak-kesit');
   b.hidden=adim!==2;
-  b.textContent=(id==='adduktor'?T.balina+' · '+T.apeks:T.gor)+' ↗';
+  b.textContent=(id==='interskalen'?T.trafik+' · '+T.gor:id==='adduktor'?T.balina+' · '+T.apeks:T.gor)+' ↗';
   b.onclick=()=>ac(id==='adduktor'?'adduktor-apeks':id);
 }
 // Uygulamadaki özgün çizimler ayrı saklanır. Üretilen kesitler bu dizine yazılmaz.
@@ -251,7 +276,7 @@ export function gorselleriGoster(tanim) {
     b.className='gorsel';
     const img=new Image(); img.alt=tanim.ad+' · '+T[tur]; img.src=yol(tanim.id,tur);
     const ad=document.createElement('span'); ad.textContent=T[tur]+' ↗';
-    b.append(img,ad); b.onclick=()=>ac(tanim.id); liste.append(b);
+    b.append(img,ad); b.onclick=()=>ac(tanim.id,tur); liste.append(b);
   }
   if (tanim.id==='adduktor') {
     const b=document.createElement('button');

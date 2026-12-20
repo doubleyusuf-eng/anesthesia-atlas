@@ -111,6 +111,12 @@ function kur(anat) {
     normal: b.clone().addScaledVector(P.mz, -0.79).normalize(),
     en: u.clone(),
   };
+  // Yalnız referans USG düzleminde üç ayrı odağı adlandır.
+  // 3B etiketler tek C6 kökünü göstermeye devam eder.
+  const trafik = [
+    {p:nokta(0,(kokler[2]*3+kokler[3])/4), metin:L({tr:'C6 · üst fasikül grubu',en:'C6 · upper fascicles',es:'C6 · fascículos superiores'})},
+    {p:nokta(0,(kokler[2]+kokler[3]*3)/4), metin:L({tr:'C6 · alt fasikül grubu',en:'C6 · lower fascicles',es:'C6 · fascículos inferiores'})},
+  ];
   const K = C5.clone().lerp(C6Kok, 0.45);
   const kasIci = (ad, x) => {
     const [ust, alt] = a.isinDerinlik(P, ad, x);
@@ -199,25 +205,25 @@ function kur(anat) {
       kamera: orta,
     },
     {
-      baslik: L({ tr: 'Sono-anatomi', en: 'Sonoanatomy', es: 'Sonoanatomía' }),
+      baslik: L({ tr: 'Sonoanatomi · Trafik lambası', en: 'Sonoanatomy · Traffic light sign', es: 'Sonoanatomía · Signo del semáforo' }),
       metin: L({
-        tr: 'Bu kesitte solda orta skalen, sağda ön skalen görülür. Aradaki üç hipoekoik odağın en yüzeyeli C5, diğer ikisi C6 içindeki fasikül gruplarıdır. Bu “trafik lambası” görünümü herkeste seçilmez. Damarları ayırt etmek için renkli Doppler kullanılır.',
-        en: 'In this view the middle scalene is on the left and the anterior scalene on the right. The three hypoechoic profiles between them represent C5 superficially and two fascicular groups within C6 deeper down. This “traffic light” sign is variable. Color Doppler helps distinguish vessels.',
-        es: 'En este corte, el escaleno medio está a la izquierda y el anterior a la derecha. Entre ambos se observan tres imágenes hipoecoicas. La superficial corresponde a C5 y las otras dos a grupos fasciculares de C6. El signo del semáforo es variable. El Doppler color ayuda a distinguir los vasos.',
+        tr: 'Soldaki orta skalen ile sağdaki ön skalen arasında alt alta dizilen üç koyu (hipoekoik) odak trafik lambasına benzer. Bu kesitte en yüzeyel odak C5 köküdür. Alttaki iki odak, aynı C6 kökünde ince, parlak bir çizgiyle ayrılan iki fasikül grubudur. Bu görünüm kişiden kişiye değişir. Üçüncü odak tek başına C7’yi göstermez. Renkli Doppler damarları ayırt etmeye yardımcı olur.',
+        en: 'Three dark (hypoechoic) profiles line up like a traffic light between the middle scalene on the left and the anterior scalene on the right. Here the most superficial profile is C5. The two deeper profiles are fascicular groups within C6, separated by a thin bright line. This pattern varies. The third profile alone does not identify C7. Color Doppler helps distinguish vessels.',
+        es: 'Entre el escaleno medio a la izquierda y el anterior a la derecha, tres imágenes oscuras (hipoecoicas) se alinean como las luces de un semáforo. Aquí la más superficial corresponde a C5. Las dos profundas son grupos fasciculares de la misma raíz C6, separados por una fina línea brillante. El patrón varía. La tercera imagen por sí sola no identifica C7. El Doppler color ayuda a distinguir los vasos.',
       }),
       katman: { deri: 0.25, kas: 0.35, sinir: 1, arter: 1, ven: 1, kemik: 0.6 },
       vurgu: [KOK, UST_TRUNKUS],
       odak,
       goster: ['kesit'],
       etiket: etiketler(yakin, [
-        [L({ tr: 'C5', en: 'C5', es: 'C5' }), C5, SARI],
-        [L({ tr: 'C6', en: 'C6', es: 'C6' }), C6Kok, SARI],
-        [L({ tr: 'Ön skalen', en: 'Anterior scalene', es: 'Escaleno anterior' }), As, KAS],
-        [L({ tr: 'Orta skalen', en: 'Middle scalene', es: 'Escaleno medio' }), Ms, KAS],
-        [L({ tr: 'Karotis arter', en: 'Carotid artery', es: 'Arteria carótida' }), Kar, KIRMIZI],
-        [L({ tr: 'İnternal juguler ven', en: 'Internal jugular vein', es: 'Vena yugular interna' }), Ij, MAVI],
-        [L({ tr: 'Vertebral arter', en: 'Vertebral artery', es: 'Arteria vertebral' }), Va, KIRMIZI],
-        [L({ tr: 'C6 transvers çıkıntı', en: 'C6 transverse process', es: 'Apófisis transversa de C6' }), C6, KEMIK],
+        [L({ tr: 'C5', en: 'C5', es: 'C5' }), C5, SARI, -0.018, -0.029],
+        [L({ tr: 'C6', en: 'C6', es: 'C6' }), C6Kok, SARI, -0.039, -0.01],
+        [L({ tr: 'Ön skalen', en: 'Anterior scalene', es: 'Escaleno anterior' }), As, KAS, 0.016, -0.033],
+        [L({ tr: 'Orta skalen', en: 'Middle scalene', es: 'Escaleno medio' }), Ms, KAS, -0.038, 0.014],
+        [L({ tr: 'Karotis arter', en: 'Carotid artery', es: 'Arteria carótida' }), Kar, KIRMIZI, 0.029, 0.012],
+        [L({ tr: 'İnternal juguler ven', en: 'Internal jugular vein', es: 'Vena yugular interna' }), Ij, MAVI, 0.018, -0.014],
+        [L({ tr: 'Vertebral arter', en: 'Vertebral artery', es: 'Arteria vertebral' }), Va, KIRMIZI, 0.025, 0.018],
+        [L({ tr: 'C6 transvers çıkıntı', en: 'C6 transverse process', es: 'Apófisis transversa de C6' }), C6, KEMIK, -0.023, 0.033],
       ], { olcek: 0.5, uzaklik: 0.032 }),
       etiketOlcek: 0.5,
       kamera: yakin,
@@ -301,5 +307,5 @@ function kur(anat) {
   };
   const usgYapilar = new Map([[C5, KOK], [C6Kok, KOK], [Ms, MSM], [As, ASM], [Kar, 'Right_common_carotid_artery'], [Ij, 'Internal_jugular_veinr'], [Va, 'Vertebral_arteryr'], [C6, 'Vertebra_C6']]);
   const usgSol = new Map([[C5,true], [C6Kok,true], [Ms,true], [As,false]]);
-  return { grup, objects, steps, usgYapilar, usgSol, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, K, C5, C6Kok, As, Ms, Kar, Ij, krikoid } };
+  return { grup, objects, steps, usgYapilar, usgSol, trafik, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, K, C5, C6Kok, As, Ms, Kar, Ij, krikoid } };
 }

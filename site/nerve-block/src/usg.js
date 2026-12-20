@@ -67,8 +67,8 @@ const SN = 18; // sınıf tablosu boyu (indeks = sınıf + 2)
 //  ARAYUZ: sınırda speküler yansıma gücü; ZAY: TGC sonrası kalan zayıflama (dB/cm; eksi = güçlenme, sıvı)
 const ARAYUZ = new Float32Array(SN), ZAY = new Float32Array(SN);
 for (const [s, a, z] of [
-  [GOVDE, 0.3, 0.4], [DIS, 0, 0], [S.DERI, 0.6, 0], [S.KAS, 0.32, 0], [S.FASYA, 1.5, 0],
-  [S.ARTER, 1.15, -6], [S.VEN, 0.55, -6], [S.SINIR, 0.7, 0.4], [S.KOK, 0.45, -1.5], [S.KEMIK, 0, 0],
+  [GOVDE, 0.3, 0.4], [DIS, 0, 0], [S.DERI, 0.6, 0], [S.KAS, 0.49, 0], [S.FASYA, 1.5, 0],
+  [S.ARTER, 1.15, -6], [S.VEN, 0.55, -6], [S.SINIR, 0.7, 0.4], [S.KOK, 0.57, -0.3], [S.KEMIK, 0, 0],
   [S.KIKIRDAK, 0.4, -1], [S.BAG, 0.9, 0.8], [S.ORGAN, 0.6, 0.6], [S.PLEVRA, 0, 0], [S.HAVA, 0, 0],
   [S.BAGIRSAK, 1.2, 1.5], [S.LA, 0.4, -6], [S.IGNE, 0, 0],
 ]) { ARAYUZ[s + 2] = a; ZAY[s + 2] = z; }
@@ -83,8 +83,8 @@ const GOVDE_RENK = [242, 214, 190];
 const AKCIGER_RENK = [214, 186, 196];
 
 // Görüntü işleme sabitleri
-const DB_ALT = -40; // dinamik aralığın altı (dB)
-const DB_ARALIK = 44; // dinamik aralık (dB)
+const DB_ALT = -43; // dinamik aralığın altı (dB)
+const DB_ARALIK = 47; // dinamik aralık (dB)
 const GAMA = 1.7;
 const HUCRE = 0.15; // saçıcı hücresi (mm)
 
@@ -174,7 +174,7 @@ export class SanalUSG {
     this.kullaniciKapatti = false;
     this.son = 0;
     this.kare = 0;
-    this.Nx = 240; // tarama çizgisi sayısı (38 mm → 0,16 mm/piksel)
+    this.Nx = matchMedia("(min-width: 861px)").matches ? 288 : 240;
     this.W = L7.genislikMm / 1000;
     this.D = 0.05;
     this.kazanc = 0; // dB
@@ -361,6 +361,7 @@ export class SanalUSG {
     this.ech = new Float32Array(n); this.echE = new Int16Array(n);
     this.re = new Float32Array(n); this.im = new Float32Array(n);
     this.tR = new Float32Array(n); this.tI = new Float32Array(n);
+    this.zarf = new Float32Array(n);
     this.img = new ImageData(Nx, this.Ny);
     this.imgA = new ImageData(Nx, this.Ny);
     this.bmod.width = this.anat.width = Nx;
@@ -369,14 +370,14 @@ export class SanalUSG {
     this.olayN = Array.from({ length: Nx }, () => []);
     this.anatAnahtar = '';
     this.scAnahtar = '';
-    // Yanal nokta yayılımı: odak bölgesinde ≈ 0,26 mm, derinlikle genişler; çekirdekler √Σw² ile normlu (benek düzeyi sabit)
+    // Yanal nokta yayılımı: odak bölgesinde ≈ 0,21 mm, derinlikle genişler; çekirdekler √Σw² ile normlu (benek düzeyi sabit)
     const dxMm = W / Nx * 1000, dyMm = D / this.Ny * 1000;
     this.cekirdek = [];
     const onbellek = new Map();
     for (let j = 0; j < this.Ny; j++) {
       const yMm = (j + 0.5) * dyMm;
-      const sigma = (0.32 + 0.003 * Math.max(0, yMm - 15)) / dxMm;
-      const r = Math.min(8, Math.ceil(2.3 * sigma));
+      const sigma = (0.21 + 0.0028 * Math.abs(yMm - 17)) / dxMm;
+      const r = Math.min(13, Math.ceil(2.3 * sigma));
       const key = Math.round(sigma * 20);
       if (!onbellek.has(key)) {
         const w = new Float32Array(2 * r + 1);
@@ -387,8 +388,8 @@ export class SanalUSG {
       }
       this.cekirdek.push(onbellek.get(key));
     }
-    // Eksenel: σ ≈ 0,13 mm
-    const sa = 0.13 / dyMm;
+    // Eksenel: σ ≈ 0,10 mm
+    const sa = 0.10 / dyMm;
     const a1 = Math.exp(-1 / (2 * sa * sa)), a2 = Math.exp(-4 / (2 * sa * sa));
     const na = Math.sqrt(1 + 2 * a1 * a1 + 2 * a2 * a2);
     this.eks = [a2 / na, a1 / na, 1 / na];
@@ -582,7 +583,8 @@ export class SanalUSG {
       const P = this.pozEks, dz = X * P[3] + Y * P[4] + Z * P[5];
       const n = vn((X * P[0] + Y * P[1] + Z * P[2]) / 9 + 11.3, (X * P[6] + Y * P[7] + Z * P[8]) / 9, dz / 1.6);
       const sept = 1 - yumusak(0.008, 0.03, Math.abs(n - 0.5));
-      return 0.22 + 0.08 * vn(X / 9, Y / 9 + 5, Z / 9) + 0.85 * sept;
+      const lobul = vn(X/3.6, Y/3.6+5, Z/3.6);
+      return 0.082 + 0.30*lobul + 1.08*sept;
     }
     const NP = this.parcalar.length;
     if (e >= NP) {
@@ -601,9 +603,11 @@ export class SanalUSG {
       case S.KAS: {
         // kas: hipoekoik zemin + lif boyunca uzanan perimizyum: kesitte parlak noktalar ("yıldızlı gece"),
         // uzun eksende ince paralel çizgiler (tüy deseni)
-        const n = vn(p1 / 0.75 + tohum, p2 / 0.75, a / 8);
-        const per = yumusak(0.67, 0.81, n);
-        return (0.13 + 0.06 * vn(X / 7 + tohum, Y / 7, Z / 7)) + 0.6 * per * this.aniz[e];
+        const dalga = vn(p1/3.8+tohum,p2/3.8,a/9);
+        const n = vn(p1/1.45+tohum, p2/0.76+dalga, a/9);
+        const per = yumusak(0.70,0.86,n);
+        const lif = 1 - yumusak(0.012,0.065,Math.abs(dalga-0.5));
+        return 0.072 + 0.069*dalga + (0.49*per + 0.23*lif)*this.aniz[e];
       }
       case S.SINIR: {
         // sinir: hipoekoik fasiküller, aralarında hiperekoik perinöryum/epinöryum (bal peteği); lif yönünde uzar
@@ -615,9 +619,9 @@ export class SanalUSG {
         const dx = x - (j & 1)*0.5;
         const r2 = (dx - Math.round(dx))**2 + 0.75*(sy-j)**2;
         const bag = yumusak(0.055, 0.18, r2);
-        return (0.075 + 1.05*bag) * (0.25 + 0.75*this.aniz[e]);
+        return (0.067 + 1.55*bag) * (0.25 + 0.75*this.aniz[e]);
       }
-      case S.KOK: return 0.035 + 0.03 * vn(p1 / 0.8, p2 / 0.8, a / 4);
+      case S.KOK: return 0.042 + 0.042 * vn(p1 / 0.8, p2 / 0.8, a / 4);
       case S.BAG: {
         const n = vn(p1 / 0.45 + tohum, p2 / 0.45, a / 7);
         return (0.45 + 0.45 * (1 - yumusak(0.01, 0.06, Math.abs(n - 0.5)))) * this.aniz[e];
@@ -642,6 +646,9 @@ export class SanalUSG {
       this.scAnahtar = scAnahtar;
       const Om = pz.S.clone().multiplyScalar(1000), u = pz.u, b = pz.b, mz = pz.mz;
       const ik = 1 / HUCRE;
+      // İnce örneklemede bir saçıcı birden çok piksele düşer.
+      // Aynı dokunun parlaklığı tarama çizgisi sayısıyla artmasın.
+      const olcek = Math.min(1, dxMm/HUCRE);
       for (let i = 0; i < Nx; i++) {
         const x = W * 500 - (i + 0.5) * dxMm;
         for (let j = 0; j < Ny; j++) {
@@ -656,7 +663,7 @@ export class SanalUSG {
             r += w * ((h & 0xffff) / 65535 - 0.5);
             im += w * ((h >>> 16) / 65535 - 0.5);
           }
-          this.scR[q] = r; this.scI[q] = im;
+          this.scR[q] = r*olcek; this.scI[q] = im*olcek;
         }
       }
       this.echE.fill(-32000);
@@ -725,7 +732,7 @@ export class SanalUSG {
             if (s === S.IGNE && oncekiS !== S.IGNE) coh += 6 * this.nesneParca[e - NP].parlak * T;
             if (oncekiS === S.IGNE && s !== S.IGNE) { igneCik = j; igneP = this.nesneParca[onceki - NP].parlak * T; }
           }
-          if (s === S.KOK) coh += 0.16 * this.septum[q] * T;
+          if (s === S.KOK) coh += 0.175 * Math.min(1,dyMm/0.12) * this.septum[q] * T;
           let ek = ech[q];
           if (deriBas >= 0 && (j - deriBas) * dyMm < 1.7 && s !== S.IGNE && s !== S.LA) ek = Math.max(ek, 0.85); // dermis
           if (igneCik >= 0) {
@@ -779,12 +786,10 @@ export class SanalUSG {
       }
     }
     const [a2, a1, a0] = this.eks;
-    const px = this.img.data;
+    const px = this.img.data, zarf = this.zarf;
     const gurultu = 0.0035;
     const kz = this.kazanc;
     for (let j = 0; j < Ny; j++) {
-      const yMm = (j + 0.5) * dyMm;
-      const kayip = -0.1 * yMm; // TGC sonrası kalan derinlik kaybı (−1 dB/cm)
       for (let i = 0; i < Nx; i++) {
         const q = j * Nx + i;
         let sr = tR[q] * a0, si = tI[q] * a0;
@@ -792,7 +797,25 @@ export class SanalUSG {
         if (j < Ny - 1) { sr += tR[q + Nx] * a1; si += tI[q + Nx] * a1; }
         if (j > 1) { sr += tR[q - 2 * Nx] * a2; si += tI[q - 2 * Nx] * a2; }
         if (j < Ny - 2) { sr += tR[q + 2 * Nx] * a2; si += tI[q + 2 * Nx] * a2; }
-        const A = Math.sqrt(sr * sr + si * si) + gurultu * h3(q, kare, 1);
+        zarf[q] = Math.sqrt(sr*sr + si*si);
+      }
+    }
+    // Log sıkıştırmadan önce benek dalgalanmasını azalt. Sınırlar, sıvı
+    // içi ve akustik gölgeler arasında ortalama alma.
+    const dx = Math.max(1,Math.round(0.31/dxMm)), dy = Math.max(1,Math.round(0.16/dyMm));
+    for (let j=0; j<Ny; j++) {
+      const kayip = -0.067 * (j+0.5)*dyMm;
+      for (let i=0; i<Nx; i++) {
+        const q = j*Nx+i, e = E[q], a = zarf[q];
+        let A = a;
+        if (i>=dx && i<Nx-dx && j>=dy && j<Ny-dy && j+dy<this.sonYanki[i]) {
+          const l=q-dx, r=q+dx, u=q-dy*Nx, d=q+dy*Nx;
+          const ort = ((E[l]===e && j<this.sonYanki[i-dx] ? zarf[l] : a) +
+                       (E[r]===e && j<this.sonYanki[i+dx] ? zarf[r] : a) +
+                       (E[u]===e ? zarf[u] : a) + (E[d]===e ? zarf[d] : a))*0.25;
+          A += 0.34*(ort-a);
+        }
+        A += gurultu*h3(q,kare,1);
         const dB = 20 * Math.log10(A + 1e-7) + kz + kayip;
         let v = (dB - DB_ALT) / DB_ARALIK;
         v = v <= 0 ? 0 : v >= 1 ? 1 : Math.pow(v, GAMA);
@@ -916,6 +939,16 @@ export class SanalUSG {
         if (gor.has(ilk)) continue;
         gor.add(ilk);
         const sol = this.app.prob.serbest ? undefined : blok.usgSol?.get(p);
+        if (blok.trafik && p === blok.noktalar.C6Kok && !this.app.prob.serbest) {
+          const gruplar = blok.trafik.map(({p:odak,metin})=>{
+            const v = odak.clone().sub(pz.S);
+            if (Math.abs(v.dot(pz.mz)) > 0.0002) return null;
+            const yer = this.yapidaBul(v.dot(pz.u),v.dot(pz.b),isim,0.0003);
+            if (!yer) return null;
+            return {sol, metin, ...yer, renk, isim};
+          });
+          if (gruplar.every(Boolean)) { liste.push(...gruplar); continue; }
+        }
         liste.push({ sol, metin: ilk, x, y, renk, isim });
       }
     }
@@ -1050,7 +1083,7 @@ export class SanalUSG {
             }
           }
         }
-        if (this.app.blokTanim.id === 'interskalen' && /^(C5|C6)$/.test(e.metin)) {
+        if (this.app.blokTanim.id === 'interskalen' && /^C[56](?: ·|$)/.test(e.metin)) {
           // Koyu odağı açıkta bırakırken uç daima aynı kök üzerinde kalsın.
           const yon = sola ? -1 : 1;
           const i = Math.floor((0.5 - e.x/W)*Nx), j = Math.floor(e.y/D*Ny);
