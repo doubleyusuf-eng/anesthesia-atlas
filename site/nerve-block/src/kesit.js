@@ -21,6 +21,7 @@ const T = {
 const yol = (id,tur) => KOK+'gorseller/'+id+'/'+tur+(tur==='maske'?'.png':'.webp')+'?v=2';
 const $ = id => document.getElementById(id);
 const kutu = $('buyuk');
+const kesitBaslik=kutu.getAttribute('aria-label');
 let izleyici;
 kutu.querySelector('.buyuk-kapat').onclick = ()=>kutu.close();
 kutu.addEventListener('close',()=>izleyici?.disconnect());
@@ -140,6 +141,7 @@ export function karsilastir(kap,id) {
   ciz();
 }
 function ac(id) {
+  kutu.setAttribute('aria-label',kesitBaslik);
   if (!kutu.open) kutu.showModal();
   karsilastir(kutu.querySelector('.incele'),id);
   kutu.scrollTop=0;
@@ -151,7 +153,96 @@ export function odakGoster(id,adim) {
   b.textContent=(id==='adduktor'?T.balina+' · '+T.apeks:T.gor)+' ↗';
   b.onclick=()=>ac(id==='adduktor'?'adduktor-apeks':id);
 }
+// Uygulamadaki özgün çizimler ayrı saklanır. Üretilen kesitler bu dizine yazılmaz.
+const U = {
+  baslik:L({tr:'Çizimler · Anesthesia Briefs',en:'Illustrations · Anesthesia Briefs',es:'Ilustraciones · Anesthesia Briefs'}),
+  sono:L({tr:'Sono-anatomi',en:'Sonoanatomy',es:'Sonoanatomía'}),
+  not:L({
+    tr:'Anesthesia Briefs uygulamasından İngilizce etiketli eğitim çizimleri. Yapay zekâyla üretilmiştir ve gerçek hasta görüntüsü içermez.',
+    en:'AI-generated teaching illustrations from the Anesthesia Briefs app, labelled in English. They contain no patient images.',
+    es:'Ilustraciones educativas de la aplicación Anesthesia Briefs generadas con IA y rotuladas en inglés. No contienen imágenes de pacientes.'
+  }),
+  fark:L({
+    tr:'Çizimler infrainguinal yaklaşımı gösteriyor. Bu derste suprainguinal yaklaşım anlatılıyor.',
+    en:'The illustrations show the infrainguinal approach. This lesson covers the suprainguinal approach.',
+    es:'Las ilustraciones muestran el abordaje infrainguinal. Esta lección explica el abordaje suprainguinal.'
+  }),
+  tam:L({tr:'Tam boyutta aç',en:'Open full size',es:'Abrir a tamaño completo'}),
+};
+const turler = [['sono', U.sono], ['anatomi', T.anatomi]];
+const cizimAdi = tanim => tanim.id==='fasyailiaka'
+  ? L({tr:'Fasya iliaka · İnfrainguinal',en:'Fascia iliaca · Infrainguinal',es:'Fascia ilíaca · Infrainguinal'})
+  : tanim.ad;
+const uygulamaYolu = (id,tur) => KOK+'gorseller/uygulama/'+id+'/'+tur+'.webp';
+const uygulama = document.createElement('section');
+uygulama.id='uygulama-gorselleri';
+uygulama.hidden=true;
+$('gorseller').before(uygulama);
+
+function cizimAc(tanim,ilk) {
+  const kap=kutu.querySelector('.incele');
+  izleyici?.disconnect();
+  kap.innerHTML='<div class="kesit-ust"><small>ANESTHESIA BRIEFS</small><h2></h2></div>'+
+    '<div class="kesit-ayar cizim-ayar"></div><p class="cizim-fark"></p>'+
+    '<img class="cizim-tam" alt=""><p class="kesit-dip"></p>';
+  const resim=kap.querySelector('.cizim-tam'), ayar=kap.querySelector('.cizim-ayar');
+  const baslik=kap.querySelector('h2');
+  baslik.textContent=cizimAdi(tanim);
+  const not=kap.querySelector('.cizim-fark');
+  not.hidden=tanim.id!=='fasyailiaka';
+  if (!not.hidden) not.textContent=U.fark;
+  kap.querySelector('.kesit-dip').textContent=U.not;
+  const tam=document.createElement('a');
+  tam.target='_blank'; tam.rel='noopener'; tam.textContent=U.tam+' ↗';
+  const dugmeler=turler.map(([tur,ad])=>{
+    const b=document.createElement('button');
+    b.textContent=ad;
+    b.onclick=()=>sec(tur,ad);
+    ayar.append(b);
+    return b;
+  });
+  ayar.append(tam);
+  function sec(tur,ad) {
+    dugmeler.forEach((b,i)=>b.setAttribute('aria-pressed',String(turler[i][0]===tur)));
+    resim.alt=baslik.textContent+' · '+ad;
+    tam.href=resim.src=uygulamaYolu(tanim.id,tur);
+    kutu.setAttribute('aria-label',U.baslik+' · '+resim.alt);
+  }
+  sec(...turler.find(([tur])=>tur===ilk));
+  kutu.showModal();
+  kutu.scrollTop=0;
+  kutu.querySelector('.buyuk-kapat').focus({preventScroll:true});
+}
+function uygulamaGoster(tanim) {
+  uygulama.replaceChildren();
+  uygulama.hidden=tanim.id==='subgluteal';
+  if (uygulama.hidden) return;
+  const baslik=document.createElement('h3');
+  baslik.textContent=U.baslik;
+  const liste=document.createElement('div');
+  liste.className='gorsel-liste';
+  uygulama.append(baslik);
+  if (tanim.id==='fasyailiaka') {
+    const fark=document.createElement('p');
+    fark.className='cizim-fark'; fark.textContent=U.fark;
+    uygulama.append(fark);
+  }
+  for (const [tur,ad] of turler) {
+    const b=document.createElement('button');
+    b.className='gorsel';
+    const img=new Image();
+    img.alt=cizimAdi(tanim)+' · '+ad;
+    img.src=uygulamaYolu(tanim.id,tur);
+    const isim=document.createElement('span'); isim.textContent=ad+' ↗';
+    b.append(img,isim); b.onclick=()=>cizimAc(tanim,tur); liste.append(b);
+  }
+  const not=document.createElement('p');
+  not.className='kucuk'; not.textContent=U.not;
+  uygulama.append(liste,not);
+}
+
 export function gorselleriGoster(tanim) {
+  uygulamaGoster(tanim);
   const bolum=$('gorseller'), liste=bolum.querySelector('.gorsel-liste');
   liste.replaceChildren();
   $('gorsel-not').textContent=T.not;
