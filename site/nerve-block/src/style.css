@@ -115,15 +115,47 @@ button.ar { width: 100%; background: var(--accent); border-color: var(--accent);
   background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
 
 /* ---- çizimler ve büyük görünüm ---- */
-.gorsel-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.gorsel { display: flex; flex-direction: column; gap: 5px; padding: 5px; text-align: left; background: var(--paper); }
-.gorsel img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 7px; background: #0b1016; }
-.gorsel span { font: 650 12.5px/1.2 var(--f-display); color: var(--muted); }
-.buyuk { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(6, 10, 14, .82); }
-.buyuk figure { margin: 0; max-width: min(1000px, 96vw); max-height: 92vh; display: flex; flex-direction: column; gap: 8px; }
-.buyuk img { max-width: 100%; max-height: calc(92vh - 50px); object-fit: contain; border-radius: 10px; background: #fff; }
-.buyuk figcaption { color: #dfe7ef; font: 500 13px/1.45 var(--f-display); }
-.buyuk-kapat { position: absolute; top: 14px; right: 14px; background: #16202b; color: #fff; border-color: #2a394a; }
+.gorsel-liste { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+.gorsel { background:var(--paper); padding:5px; text-align:left; min-width:0 }
+.gorsel img { display:block; width:100%; height:154px; object-fit:contain; border-radius:7px; background:#09131d }
+.gorsel span { display:block; margin:6px 4px 2px; font:650 13px/1.2 var(--f-display) }
+.balina,#odak-kesit { grid-column:1/-1; width:100%; color:var(--accent-ink); background:var(--accent-soft); font-size:14px; margin:4px 0 }
+.usg-ust { flex-wrap:wrap }
+.dizin { display:flex; flex-wrap:wrap; gap:5px; margin:8px 0 }
+.dizin button,.usg .dizin button,.kesit-ayar button,.buyuk-kapat { display:flex; align-items:center; gap:6px; font:550 13px/1.3 var(--f-display); padding:6px 9px; border-radius:8px; background:#142333; color:#edf4f9; border:1px solid #2d435a; text-align:left }
+.usg .dizin button { font-size:12px; padding:4px 7px; flex:1 1 132px }
+.dizin b { color:var(--renk); border:1px solid currentColor; border-radius:100%; width:20px; height:20px; display:grid; place-items:center; font:700 12px/1 var(--f-display); flex:none }
+.dizin button:is(:hover,[aria-pressed=true]),.usg .dizin button[aria-pressed=true] { border-color:var(--renk); background:#253b4f; color:#fff }
+body:has(.buyuk[open]) { overflow:hidden }
+.buyuk { margin:auto; padding:0; width:min(1100px,96vw); max-width:97vw; max-height:95dvh; background:#0b1521; color:#f3f8fe; border:1px solid #364a5e; border-radius:19px; overscroll-behavior:contain }
+.buyuk::backdrop { background:rgba(4,10,18,.83) }
+.buyuk-kapat { position:sticky; top:14px; z-index:2; float:right; margin:14px 14px 0 0; padding:0; justify-content:center; width:40px; height:40px; font-size:19px }
+.incele { padding:24px; font:500 14px/1.5 var(--f-display) }
+.kesit-ust { padding-right:44px }
+.kesit-ust small { font:650 11px/1.3 var(--f-mono); color:#71e0ca; letter-spacing:.075em }
+.kesit-ust h2 { margin:4px 0 15px; font:700 clamp(19px,2vw,26px)/1.25 var(--f-display); color:#f4f8fb }
+.kesit-icerik { display:grid; grid-template-columns:minmax(0,1fr) minmax(230px,28%); gap:22px; align-items:start; clear:both }
+.cift { display:flex; justify-content:center; gap:10px }
+.cift figure { width:min(calc(50% - 5px),calc(66dvh * var(--oran))); margin:0; min-width:0 }
+.cift figcaption { font-size:13px; color:#c6d6e6; font-weight:650; margin-bottom:6px }
+.film { position:relative; width:100%; aspect-ratio:var(--oran); background:#05090e; border-radius:9px; overflow:hidden }
+.film img,.film canvas { position:absolute; inset:0; width:100%; height:100%; display:block }
+.kesit-ayar { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px }
+.kesit-ayar button { padding:9px 12px }
+.kesit-ayar button[aria-pressed=true] { background:#11433f; border-color:#349684; color:#b7f8ec }
+.kesit-bilgi .dizin { display:grid; grid-template-columns:minmax(0,1fr) }
+.kesit-bilgi .dizin button { min-height:38px }
+.incele p { font:500 13px/1.5 var(--f-display); color:#acbdcf; margin:10px 0 0 }
+.incele .kesit-ders { font-size:14px; color:#e6edf3; margin-bottom:16px }
+.incele .kesit-dip { border-top:1px solid #263a50; padding-top:12px; margin-top:18px }
+@media (max-width:800px) {
+  .incele { padding:16px 12px }
+  .kesit-icerik { grid-template-columns:minmax(0,1fr); gap:14px }
+  .kesit-bilgi .dizin { grid-template-columns:repeat(auto-fit,minmax(min(156px,100%),1fr)) }
+  .cift { gap:6px }
+  .cift figure { width:calc(50% - 3px) }
+  .buyuk-kapat { margin:10px 10px 0 0; top:10px }
+}
 
 /* ---- alt bilgi (ailenin düzeni) ---- */
 footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 14px; color: var(--muted); }
@@ -146,6 +178,23 @@ footer .wrap { display: flex; flex-direction: column; gap: 6px; }
   font: 500 12.5px/1.4 var(--f-display); color: var(--muted); }
 .visitor-stats b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 .visitor-stats .live { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #2FB872; box-shadow: 0 0 6px #2FB872; vertical-align: 1px; }
+
+/* Masaüstünde USG açıkken 3B sahne ile aynı pikselleri paylaşmasın. */
+@media (min-width:1151px) {
+  .usg,.usg.ikili { position:static; margin:10px; width:clamp(330px,29vw,485px); align-self:center; max-height:calc(100% - 20px); flex:none }
+  .usg.ikili { width:clamp(370px,33vw,600px) }
+  .uygulama:has(.usg:not([hidden])) aside { width:clamp(308px,25vw,390px); order:2 }
+}
+@media (min-width:861px) and (max-width:1150px) {
+  .uygulama:has(.usg:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) 320px; grid-template-rows:minmax(300px,1fr) minmax(300px,1fr); min-height:640px }
+  .uygulama:has(.usg:not([hidden])) aside { grid-column:2; grid-row:1/3; width:auto }
+  .usg,.usg.ikili { position:static; width:auto; margin:5px 10px; max-height:calc(100% - 10px); align-self:start }
+}
+@media (max-width:480px) {
+  .kesit-ust small { font-size:10px; letter-spacing:0 }
+  .cift:has(.iz) { flex-direction:column }
+  .cift:has(.iz) figure { width:100% }
+}
 
 /* ---- telefon ve dikey tablet: sahne üstte, panel altta ---- */
 @media (max-width: 860px) {

@@ -14,6 +14,7 @@
 //     logaritmik sıkıştırma (kazanç, dinamik aralık).
 import * as THREE from 'three';
 import { L, ondalik } from './dil.js';
+import { isaretle, anahtarKur, yapiAdi } from './isaret.js';
 import { L7 } from './clarius.js';
 
 // Arayüz metinleri (tr | en | es)
@@ -76,7 +77,7 @@ const RENK_ANAT = {
   [S.KAS]: [180, 80, 63], [S.ARTER]: [216, 53, 42], [S.VEN]: [47, 95, 216], [S.SINIR]: [245, 208, 47], [S.KOK]: [245, 208, 47],
   [S.KEMIK]: [238, 230, 210], [S.KIKIRDAK]: [207, 224, 232], [S.BAG]: [251, 247, 236], [S.ORGAN]: [200, 120, 110],
   [S.PLEVRA]: [240, 163, 180], [S.HAVA]: [120, 140, 160], [S.BAGIRSAK]: [205, 150, 130], [S.LA]: [127, 227, 255],
-  [S.IGNE]: [230, 232, 236], [S.FASYA]: [79, 209, 184],
+  [S.IGNE]: [230, 232, 236], [S.FASYA]: [0, 128, 121],
 };
 const GOVDE_RENK = [242, 214, 190];
 const AKCIGER_RENK = [214, 186, 196];
@@ -201,6 +202,7 @@ export class SanalUSG {
         <button class="usg-kapat" title="${T.gizleT}" aria-label="${T.gizle}">✕</button>
       </div>
       <div class="usg-tuval"></div>
+      <div class="dizin" hidden></div>
       <div class="usg-ayar">
         <div class="usg-grup" role="group" aria-label="${T.prob}">
           <button data-is="sol" title="${T.dondurQ}" aria-label="${T.solaD}">↺</button><button data-is="sag" title="${T.dondurE}" aria-label="${T.sagaD}">↻</button><button data-is="eg-" title="${T.egW}" aria-label="${T.eg}">⤺</button><button data-is="eg+" title="${T.egS}" aria-label="${T.obur}">⤻</button>
@@ -253,6 +255,7 @@ export class SanalUSG {
     yer.appendChild(kap);
     yer.appendChild(ac);
     this.kap = kap;
+    this.dizin = anahtarKur(kap.querySelector('.dizin'));
     this.acDugme = ac;
     this.dCikti = kap.querySelector('.usg-d');
   }
@@ -296,6 +299,7 @@ export class SanalUSG {
     const kokTers = new THREE.Matrix4().copy(anat.root.matrixWorld).invert();
     this.parcalar = [];
     for (const m of anat.parts.values()) {
+      if (blok.gizli?.has(m.name)) continue;
       const sinif = sinifBul(m);
       if (sinif === null) continue;
       const g = m.geometry;
@@ -330,6 +334,13 @@ export class SanalUSG {
     blok.objects.kesit?.traverse((m) => { if (m.isMesh && m.geometry.parameters?.height) D = m.geometry.parameters.height; });
     const P = blok.P;
     if (P && blok.noktalar?.T) D = Math.max(D, (blok.noktalar.T.clone().sub(P.S).dot(P.b)) + 0.012);
+    // Derin referanslar ölçeğin altında kalmasın.
+    if (P) for (const [,pt] of blok.steps[2]?.etiket || []) {
+      if (!pt || !blok.usgYapilar?.has(pt)) continue;
+      const r = pt.clone().sub(P.S);
+      if (Math.abs(r.dot(P.u)) < this.W/2 && Math.abs(r.dot(P.mz)) < 0.003)
+        D = Math.max(D, r.dot(P.b) + 0.004);
+    }
     this.D = Math.min(0.09, Math.ceil(D * 200 - 1e-8) / 200);
     this.alanKur();
     this.gorunurluk();
@@ -812,6 +823,11 @@ export class SanalUSG {
           const c = pr?.renk != null ? [(pr.renk >> 16) & 255, (pr.renk >> 8) & 255, pr.renk & 255] : RENK_ANAT[s] || [200, 200, 200];
           [r, gg, bb] = c;
         }
+        // Renkli kesitte de aynı doku alanından gelen lif ve septum desenlerini kullan.
+        const a = this.ech[q];
+        const ton = s === S.KAS ? 40*(a-0.19) : s === S.SINIR ? 28*(a-0.6) :
+          e === GOVDE && !akciger ? 12*(a-0.35) : 0;
+        r += ton; gg += ton; bb += ton;
         if (this.septum[q] > 0.5) [r, gg, bb] = [146, 104, 22];
         if (C[q] >= 0) [r, gg, bb] = RENK_ANAT[S.FASYA];
         if (e !== onceki && e !== DIS && onceki !== DIS) { r *= 0.55; gg *= 0.55; bb *= 0.55; }
@@ -840,15 +856,26 @@ export class SanalUSG {
     const ad = [].concat(adlar);
     const i0 = (0.5 - x/W)*Nx - 0.5, j0 = y/D*Ny - 0.5;
     const dx = sinir*Nx/W, dy = sinir*Ny/D;
-    let sonuc = null, min = sinir*sinir;
+    let sonuc = null, min = Infinity;
+    const kenar = Math.max(1,Math.round(0.0005*Nx/W));
     for (let j = Math.max(0, Math.ceil(j0-dy)); j <= Math.min(Ny-1,j0+dy); j++) {
       for (let i = Math.max(0, Math.ceil(i0-dx)); i <= Math.min(Nx-1,i0+dx); i++) {
         const d = ((i-i0)*W/Nx)**2 + ((j-j0)*D/Ny)**2;
-        if (d >= min) continue;
+        if (d >= min || d > sinir*sinir) continue;
         if (!ad.includes(this.kesittekiYapi(j*Nx+i))) continue;
-        const satir = Math.min(j, this.sonYanki[i]);
+        const satir = Math.min(j, this.sonYanki[i], Ny - 1);
         if (satir < 0 || !ad.includes(this.kesittekiYapi(satir*Nx+i))) continue;
-        min = d;
+        // Tercihen kasın içinde kal, kenardaki damarın üzerine taşma.
+        let puan = d;
+        const q = satir*Nx+i;
+        if (this.parcalar[this.etiketHarita[q]]?.sinif===S.KAS) {
+          const ayni = this.kesittekiYapi(q);
+          for (const delta of [kenar,-kenar,kenar*Nx,-kenar*Nx]) {
+            if (this.kesittekiYapi(q+delta)!==ayni) puan += 0.001**2;
+          }
+        }
+        if (puan>=min) continue;
+        min = puan;
         sonuc = { x: W*(0.5-(i+0.5)/Nx), y: D*(satir+0.5)/Ny };
       }
     }
@@ -864,11 +891,11 @@ export class SanalUSG {
     for (const i of blok.steps[this.app.adim]?.usgYalniz ? [this.app.adim] : [this.app.adim, 2]) {
       for (const [metin, p, , renk] of blok.steps[i]?.etiket || []) {
         if (!p || metin.startsWith('≈')) continue;
-        const ilk = metin.split('\n')[0].replace(/\s*\/$/, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/:\s*$/, '').trim();
-        if (gor.has(ilk)) continue;
         const r = p.clone().sub(pz.S);
         if (Math.abs(r.dot(pz.mz)) > 0.006) continue;
         let x = r.dot(pz.u), y = r.dot(pz.b);
+        // Kadraj dışındaki bir merkezin etiketini görüntü kenarına yapıştırma.
+        if (Math.abs(x) >= this.W/2 || y >= this.D || y<0) continue;
         const ad = blok.usgYapilar?.get(p);
         if (ad) {
           const kok = ad === 'Roots_of_brachial_plexusr';
@@ -878,13 +905,18 @@ export class SanalUSG {
           const yer = this.yapidaBul(x,y,ad, kok ? 0.001 : ad === 'Pleura' ? 0.012 : 0.003);
           if (!yer) continue;
           ({x,y} = yer);
-        } else if (blok.usgYapilar && Math.abs(r.dot(pz.mz)) > 0.0015) continue;
-        if (Math.abs(x) > this.W / 2 || y < 0.001 || y > this.D) continue;
+        } else if (this.app.prob.serbest || Math.abs(r.dot(pz.mz)) > 0.0015) continue;
+        if (!ad && i===3) continue; // probun kenar ve düzlem etiketleri yalnız 3B sahnede
+        if (Math.abs(x) >= this.W / 2 || y < 0.001 || y >= this.D) continue;
         const sutun = Math.min(this.Nx-1, Math.floor((0.5-x/this.W)*this.Nx));
         if (Math.floor(y/this.D*this.Ny) > this.sonYanki[sutun]) continue;
+        const isim = ad ? this.kesittekiYapi(Math.floor(y/this.D*this.Ny)*this.Nx+sutun) : null;
+        if (ad && ![].concat(ad).includes(isim)) continue;
+        const ilk = yapiAdi(metin, isim);
+        if (gor.has(ilk)) continue;
         gor.add(ilk);
         const sol = this.app.prob.serbest ? undefined : blok.usgSol?.get(p);
-        liste.push({ sol, metin: ilk.length > 28 ? ilk.slice(0, 27) + '…' : ilk, x, y, renk });
+        liste.push({ sol, metin: ilk, x, y, renk, isim });
       }
     }
     return liste;
@@ -901,12 +933,13 @@ export class SanalUSG {
     else {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const kapW = this.tuval.parentElement.clientWidth;
-      const maxH = Math.min(window.innerHeight * 0.55, 660);
+      const tablet = window.innerWidth>860 && window.innerWidth<=1150;
+      const maxH = tablet ? Math.max(186,this.kap.parentElement.clientHeight/2-125) : Math.min(window.innerHeight*0.54,660);
       const panelW = ikili ? (kapW - 8) / 2 : kapW;
-      const css = Math.max(0.8, Math.min(panelW / Nx, (maxH - 26) / Ny));
+      const css = Math.max(1 / Nx, Math.min(panelW / Nx, (maxH - 26) / Ny));
       k = css * dpr; f = dpr;
     }
-    const pw = Math.round(Nx * k), ph = Math.round(Ny * k);
+    const pw = Math.floor(Nx * k), ph = Math.round(pw * D / W);
     const ust = Math.round(26 * f);
     const bosluk = ikili ? Math.round(8 * f) : 0;
     const tw = ikili ? pw * 2 + bosluk : pw, th = ph + ust;
@@ -926,6 +959,8 @@ export class SanalUSG {
     const E = this.etiketHarita, jel = Math.min(Ny - 1, Math.round(10 / (D / Ny * 1000)));
     for (let i = 0; i < Nx; i += 8) if (E[jel * Nx + i] !== DIS) temasli++;
     const temas = temasli > Nx / 16;
+    const noktalar = temas ? etk.map(e => ({...e, u: 0.5 - e.x/W, v: e.y/D})) : [];
+    if (!xr) this.dizin.goster(noktalar);
     const yazi = (agirlik, boy) => `${agirlik} ${Math.round(boy * f)}px system-ui, -apple-system, Segoe UI, sans-serif`;
     for (const [tur, x0] of paneller) {
       c.imageSmoothingEnabled = true;
@@ -934,13 +969,16 @@ export class SanalUSG {
       c.textAlign = 'left';
       c.fillStyle = '#c4d1dc';
       c.font = yazi(600, 12);
-      if (tur === 'usg') {
+      if (pw < 225*f) {
+        const ad = tur === 'usg' ? T.usg : T.anat;
+        c.fillText(ad + ' · ' + ondalik((D*100).toFixed(1)) + ' cm', x0+6*f, ust/2, pw-12*f);
+      } else if (tur === 'usg') {
         c.fillText(`L7 · 10 MHz · ${ondalik((D * 100).toFixed(1))} cm`, x0 + 8 * f, ust / 2);
         c.textAlign = 'right';
         c.fillStyle = '#8fa3b5';
         c.fillText(`G ${this.kazanc > 0 ? '+' : ''}${this.kazanc} dB`, x0 + pw - 8 * f, ust / 2);
         c.textAlign = 'left';
-      } else c.fillText(T.ayni, x0 + 8 * f, ust / 2);
+      } else c.fillText(T.ayni, x0 + 8 * f, ust / 2, pw-16*f);
       // prob işareti tarafı
       c.fillStyle = '#35e07a';
       c.beginPath(); c.arc(x0 + 10 * f, ust + 10 * f, 4 * f, 0, Math.PI * 2); c.fill();
@@ -950,25 +988,39 @@ export class SanalUSG {
       for (let mm = 0; mm <= D * 1000 + 1e-6; mm += 5) {
         const y = ust + (mm / 1000) / D * ph, buyuk = mm % 10 === 0;
         c.beginPath(); c.moveTo(x0 + pw - (buyuk ? 8 : 4) * f, y); c.lineTo(x0 + pw - f, y); c.stroke();
-        if (buyuk && mm > 0 && y < ust + ph - 6 * f) c.fillText(String(mm / 10), x0 + pw - 11 * f, y);
+        if (buyuk && mm > 0 && y < ust + ph - 6*f) {
+          c.save(); c.lineWidth = 2.5*f; c.strokeStyle = '#07121dcc'; c.fillStyle = '#fff';
+          c.strokeText(String(mm/10), x0+pw-11*f, y);
+          c.fillText(String(mm/10), x0+pw-11*f, y); c.restore();
+        }
       }
       c.textAlign = 'left';
       if (tur === 'usg' && !temas) {
         c.fillStyle = 'rgba(220,230,240,.85)'; c.font = yazi(600, 13); c.textAlign = 'center';
-        c.fillText(T.degmiyor, x0 + pw / 2, ust + ph / 2);
+        c.fillText(T.degmiyor, x0 + pw / 2, ust + ph / 2, pw-14*f);
         c.textAlign = 'left';
       }
       const ekran = (x, y) => [x0 + (W / 2 - x) / W * pw, ust + y / D * ph];
-      // hedef (yalnız düzleme yakınsa)
+      if (!temas) continue;
+      c.save(); c.beginPath(); c.rect(x0, ust, pw, ph); c.clip();
+      // Hedef halkası yalnız prob düzleminde ve akustik pencere içindeyken.
       for (const hedef of hedefler) {
         const r = hedef.position.clone().sub(pz.S);
         if (Math.abs(r.dot(pz.mz)) < 0.0015) {
-          const [hx, hy] = ekran(r.dot(pz.u), r.dot(pz.b));
+          const x = r.dot(pz.u), y = r.dot(pz.b);
+          if (Math.abs(x) >= W/2 || y < 0 || y >= D ||
+              Math.floor(y/D*Ny) > this.sonYanki[Math.floor((0.5-x/W)*Nx)]) continue;
+          const [hx, hy] = ekran(x, y);
           c.strokeStyle = '#' + hedef.material.color.getHexString(); c.lineWidth = 2 * f;
           c.beginPath(); c.arc(hx, hy, 6 * f, 0, Math.PI * 2); c.stroke(); c.lineWidth = f;
         }
       }
-      // etiketler: nokta + kutu; sol yarıdakiler sağa, sağ yarıdakiler sola yazılır, dikeyde çakışma önlenir
+      c.restore();
+      if (!xr) {
+        isaretle(c, noktalar, this.dizin.secim, x0, ust, pw, ph, f);
+        continue;
+      }
+      // XR'da HTML anahtarı yok, etiketler: nokta + kutu; sol yarıdakiler sağa, sağ yarıdakiler sola yazılır, dikeyde çakışma önlenir
       const yerlesik = [];
       const sirali = etk.map((e) => ({ ...e, p: ekran(e.x, e.y) })).sort((a, b2) => a.p[1] - b2.p[1]);
       c.font = yazi(600, 11.5);

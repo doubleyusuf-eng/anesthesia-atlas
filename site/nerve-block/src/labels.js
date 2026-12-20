@@ -6,7 +6,7 @@ const cache = new Map();
 function textTexture(text, renk) {
   const key = text + '|' + renk;
   if (cache.has(key)) return cache.get(key);
-  const font = 600;
+  const font = 650;
   const px = 44;
   const c = document.createElement('canvas');
   const ctx = c.getContext('2d');
@@ -17,7 +17,7 @@ function textTexture(text, renk) {
   c.width = w;
   c.height = h;
   ctx.font = `${font} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
-  ctx.fillStyle = 'rgba(16,20,26,0.82)';
+  ctx.fillStyle = 'rgba(8,22,36,0.93)';
   const r = 14;
   ctx.beginPath();
   ctx.roundRect(0, 0, w, h, r);
@@ -25,8 +25,8 @@ function textTexture(text, renk) {
   ctx.fillStyle = renk;
   ctx.fillRect(0, 0, 8, h);
   ctx.fillStyle = '#ffffff';
-  ctx.textBaseline = 'top';
-  lines.forEach((l, i) => ctx.fillText(l, 20, 12 + i * (px + 10)));
+  ctx.textBaseline = 'middle';
+  lines.forEach((l, i) => ctx.fillText(l, 20, 11 + (i + 0.5) * (px + 10)));
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
@@ -52,11 +52,11 @@ export function makeLabel(text, anchor, at, renk = '#ffd84a', boy = 0.011) {
   s.renderOrder = 20;
   g.add(s);
   const lg = new THREE.BufferGeometry().setFromPoints([anchor, at]);
-  const line = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: renk, depthTest: false, transparent: true, opacity: 0.9 }));
+  const line = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: renk, depthTest: false, depthWrite: false, transparent: true, opacity: 0.95 }));
   line.renderOrder = 19;
   g.add(line);
   const dot = new THREE.Mesh(
-    new THREE.SphereGeometry(0.0018, 12, 8),
+    new THREE.SphereGeometry(0.00115, 16, 10),
     new THREE.MeshBasicMaterial({ color: renk, depthTest: false, transparent: true }),
   );
   dot.position.copy(anchor);

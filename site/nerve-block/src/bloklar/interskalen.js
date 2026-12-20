@@ -290,7 +290,7 @@ function kur(anat) {
     }),
     kesitBulundu: { kok: !!kesit([KOK, UST_TRUNKUS]), asm: !!As, msm: !!Ms, karotis: !!Kar, ijv: !!Ij, vertebral: !!Va },
   };
-  const usgYapilar = new Map([[C5, KOK], [C6Kok, KOK], [Ms, MSM], [As, ASM]]);
+  const usgYapilar = new Map([[C5, KOK], [C6Kok, KOK], [Ms, MSM], [As, ASM], [Kar, 'Right_common_carotid_artery'], [Ij, 'Internal_jugular_veinr'], [Va, 'Vertebral_arteryr'], [C6, 'Vertebra_C6']]);
   const usgSol = new Map([[C5,true], [C6Kok,true], [Ms,true], [As,false]]);
   return { grup, objects, steps, usgYapilar, usgSol, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, K, C5, C6Kok, As, Ms, Kar, Ij, krikoid } };
 }

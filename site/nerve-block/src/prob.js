@@ -369,6 +369,7 @@ export class ProbSurucu {
       this.degisti(true);
     });
     window.addEventListener('keydown', (e) => {
+      if (document.getElementById('buyuk')?.open) return;
       if (!this.kullanilabilir || e.metaKey || e.ctrlKey) return;
       if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '') && document.activeElement.type !== 'range') return;
       const der = THREE.MathUtils.degToRad;

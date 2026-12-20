@@ -57,6 +57,7 @@
       </div>
       <h2 id="adim-baslik"></h2>
       <p id="adim-metin"></p>
+      <button id="odak-kesit" hidden></button>
       <div class="gezinti">
         <button id="onceki">◀ Previous</button>
         <button id="sonraki">Next ▶</button>
@@ -69,7 +70,7 @@
     </section>
 
     <section id="gorseller" hidden>
-      <h3>Illustrations · Anesthesia Briefs</h3>
+      <h3>Matched sections</h3>
       <div class="gorsel-liste"></div>
       <p class="kucuk" id="gorsel-not"></p>
     </section>
@@ -94,10 +95,10 @@
   </aside>
 </main>
 
-<div id="buyuk" class="buyuk" hidden role="dialog" aria-modal="true" aria-label="Illustration">
-  <figure><img alt=""><figcaption></figcaption></figure>
+<dialog id="buyuk" class="buyuk" aria-label="Section comparison">
   <button class="buyuk-kapat" aria-label="Close">✕</button>
-</div>
+  <div class="incele"></div>
+</dialog>
 
 <footer>
   <div class="wrap foot-brand">
@@ -116,7 +117,7 @@
   <div class="wrap foot-txt">
     <span>This atlas is for education only; it does not replace clinical judgement, institutional protocols or hands-on training. Depths and angles were measured on a single model body.</span>
     <span>3D anatomy: <a href="https://github.com/LluisV/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (Lluís Vinent), <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a> (DBCLS). The 3D anatomy models on this site (<code>models/</code>) are adapted from these data and are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" target="_blank" rel="noopener">CC BY-SA 4.0</a>. A few structures absent from the source were derived or drawn schematically and are labelled as such.</span>
-    <span>The virtual ultrasound image is generated in the browser from the section of the 3D model in the probe plane; it is not a real ultrasound image. The probe model is a Clarius L7 HD3 (from the model in the Advanced Monitoring Atlas); the probe can be grabbed in the scene and slid over the skin. The sonoanatomy and anatomy illustrations in the side panel come from the Anesthesia Briefs app and are AI-generated explanatory teaching images.</span>
+    <span>The virtual ultrasound image is generated in the browser from the section of the 3D model in the probe plane; it is not a real ultrasound image. The probe model is a Clarius L7 HD3 (from the model in the Advanced Monitoring Atlas); the probe can be grabbed in the scene and slid over the skin. The virtual ultrasound and anatomy images in the side panel show the same plane in the same model.</span>
     <span>Sister atlases: <a href="https://atlas.anesthesiabriefs.com/anesthesia-machine/en/">Anesthesia Machine Atlas</a> · <a href="https://atlas.anesthesiabriefs.com/advanced-monitoring/en/">Advanced Monitoring Atlas</a> · <a href="https://atlas.anesthesiabriefs.com/mechanical-ventilation/en/">Mechanical Ventilation Atlas</a> · <a href="https://atlas.anesthesiabriefs.com/blood-gas/en/">Blood Gas Atlas</a></span>
     <span>Contact: <a href="mailto:support@anesthesiabriefs.com">support@anesthesiabriefs.com</a></span>
     <span>© 2026 Anesthesia Briefs and Anestezi Rehberi. All rights reserved for the application and texts; 3D anatomy models CC BY-SA 4.0.</span>

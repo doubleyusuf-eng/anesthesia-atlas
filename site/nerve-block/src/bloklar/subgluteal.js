@@ -45,7 +45,10 @@ function kur(anat, isaretler) {
   const Gm = kesit(GM, 0.004, (v) => Math.abs(v.clone().sub(Sy).dot(u)) < 0.02 && v.clone().sub(Sy).dot(b) < 0);
   const Qf = kesit(QF, 0.004);
   const Hm = kesit([BF, ST, SM], 0.004);
-  const Pf = kesit(PFK, 0.004);
+  // Kaynak ağ bu kesitte PFK'yi gluteus maksimusun içine yerleştiriyor.
+  // Klinik konumu uydurmak yerine bu derste hem 3B hem USG'den çıkar.
+  // https://pubmed.ncbi.nlm.nih.gov/29027690/
+  const gizli = new Set([PFK]);
   const Fm = kesit('Femurr', 0.004);
   const It = kesit('Hip_boner', 0.004);
 
@@ -82,7 +85,7 @@ function kur(anat, isaretler) {
   const probUst = S.clone().addScaledVector(n, 0.1);
   const isaretNokta = S.clone().addScaledVector(u, 0.0215).addScaledVector(n, 0.011);
   const kesitNokta = S.clone().addScaledVector(b, 0.085).addScaledVector(u, -0.032);
-  const odak = [SIY, PFK, GM, QF, BF, ST, SM, AM, IGA, IGV];
+  const odak = [SIY, GM, QF, BF, ST, SM, AM, IGA, IGV];
   const katmanYakin = { deri: 0.25, kas: 0.45, sinir: 1, arter: 1, ven: 1, kemik: 0.8, bag: 0.8 };
 
   const steps = [
@@ -107,9 +110,9 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Subgluteal boşluk', en: 'Subgluteal space', es: 'Espacio subglúteo' }),
       metin: L({
-        tr: 'Siyatik sinir pelvisten piriformisin altından çıkar ve gluteus maksimusun derininde, gemelli–obturator internus ve kuadratus femorisin üzerinden aşağı iner. Büyük trokanter ile iskiyal tüberosite arasındaki bu yağlı fasyal aralık (subgluteal boşluk) blok bölgesidir. Arka femoral kutanöz sinir ve inferior gluteal damarlar sinirin yakınındadır; distalde sinir biseps femoris uzun başının altından geçer.',
-        en: 'The sciatic nerve leaves the pelvis below the piriformis and descends deep to the gluteus maximus, over the gemelli–obturator internus and the quadratus femoris. This fatty fascial interval between the greater trochanter and the ischial tuberosity (the subgluteal space) is the block site. The posterior femoral cutaneous nerve and the inferior gluteal vessels lie close to the nerve; distally the nerve passes beneath the long head of biceps femoris.',
-        es: 'El nervio ciático sale de la pelvis por debajo del piriforme y desciende profundo al glúteo mayor, sobre los gemelos–obturador interno y el cuadrado femoral. Este intervalo fascial graso entre el trocánter mayor y la tuberosidad isquiática (el espacio subglúteo) es el lugar del bloqueo. El nervio cutáneo femoral posterior y los vasos glúteos inferiores están próximos al nervio; distalmente, el nervio pasa por debajo de la cabeza larga del bíceps femoral.',
+        tr: 'Siyatik sinir pelvisten piriformisin altından çıkar ve gluteus maksimusun derininde, gemelli–obturator internus ve kuadratus femorisin üzerinden aşağı iner. Büyük trokanter ile iskiyal tüberosite arasındaki bu yağlı fasyal aralık (subgluteal boşluk) blok bölgesidir. İnferior gluteal damarlar ve arka femoral kutanöz sinir yakın komşulardır. Kaynak modelde arka femoral kutanöz sinirin seyri güvenilir olmadığı için bu derste gösterilmez.',
+        en: 'The sciatic nerve leaves the pelvis below the piriformis and descends deep to the gluteus maximus, over the gemelli–obturator internus and the quadratus femoris. This fatty fascial interval between the greater trochanter and the ischial tuberosity (the subgluteal space) is the block site. The inferior gluteal vessels and posterior femoral cutaneous nerve lie nearby. The latter is omitted here because its course in the source model is unreliable.',
+        es: 'El nervio ciático sale de la pelvis por debajo del piriforme y desciende profundo al glúteo mayor, sobre los gemelos–obturador interno y el cuadrado femoral. Este intervalo fascial graso entre el trocánter mayor y la tuberosidad isquiática (el espacio subglúteo) es el lugar del bloqueo. Los vasos glúteos inferiores y el nervio cutáneo femoral posterior se encuentran cerca. Este último se omite porque su trayecto en el modelo de origen no es fiable.',
       }),
       katman: { deri: 0.3, kas: 0.75, sinir: 1, arter: 1, ven: 1, kemik: 0.8, bag: 0.8 },
       vurgu: [SIY],
@@ -120,7 +123,7 @@ function kur(anat, isaretler) {
         [L({ tr: 'Gluteus maksimus', en: 'Gluteus maximus', es: 'Glúteo mayor' }), a.merkez(GM, (v) => Math.abs(v.y - yL - 0.05) < 0.01 && v.x > S.x - 0.03 && v.x < S.x + 0.03), KAS],
         [L({ tr: 'Kuadratus femoris', en: 'Quadratus femoris', es: 'Cuadrado femoral' }), a.merkez(QF), KAS],
         [L({ tr: 'Biseps femoris (uzun baş)', en: 'Biceps femoris (long head)', es: 'Bíceps femoral (cabeza larga)' }), a.merkez(BF, (v) => Math.abs(v.y - yL + 0.06) < 0.01), KAS],
-        [L({ tr: 'Arka femoral kutanöz sinir', en: 'Posterior femoral cutaneous nerve', es: 'Nervio cutáneo femoral posterior' }), a.merkez(PFK, (v) => Math.abs(v.y - yL + 0.04) < 0.008), SARI],
+
         [L({ tr: 'İnferior gluteal arter', en: 'Inferior gluteal artery', es: 'Arteria glútea inferior' }), a.merkez(IGA, (v) => v.y > yL + 0.03), KIRMIZI],
         [L({ tr: 'Büyük trokanter', en: 'Greater trochanter', es: 'Trocánter mayor' }), GT, KEMIK],
         [L({ tr: 'İskiyal tüberosite', en: 'Ischial tuberosity', es: 'Tuberosidad isquiática' }), IT, KEMIK],
@@ -146,7 +149,7 @@ function kur(anat, isaretler) {
         [L({ tr: 'Hamstring başlangıcı', en: 'Hamstring origin', es: 'Origen de los isquiotibiales' }), Hm, KAS],
         [L({ tr: 'Büyük trokanter / femur', en: 'Greater trochanter / femur', es: 'Trocánter mayor / fémur' }), Fm, KEMIK],
         [L({ tr: 'İskiyal tüberosite', en: 'Ischial tuberosity', es: 'Tuberosidad isquiática' }), It, KEMIK],
-        [L({ tr: 'Arka femoral kutanöz sinir', en: 'Posterior femoral cutaneous nerve', es: 'Nervio cutáneo femoral posterior' }), Pf, SARI],
+
       ], { olcek: 0.55, uzaklik: 0.045 }),
       etiketOlcek: 0.55,
       kamera: yakin,
@@ -225,6 +228,6 @@ function kur(anat, isaretler) {
     }),
     kesitBulundu: { sinir: !!kesit(SIY, 0.004), gluteus: !!Gm, kuadratus: !!Qf, tuberosite: !!It },
   };
-  const usgYapilar = new Map([[Sy, SIY], [Gm, GM], [Qf, QF], [Hm, [BF, ST, SM]], [It, 'Hip_boner'], [Pf, PFK], [Fm, 'Femurr']]);
-  return { grup, objects, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Sy, GT, IT } };
+  const usgYapilar = new Map([[Sy, SIY], [Gm, GM], [Qf, QF], [Hm, [BF, ST, SM]], [It, 'Hip_boner'], [Fm, 'Femurr']]);
+  return { grup, objects, gizli, usgYapilar, steps, etiketleriKur: etiketKurucu(steps), olcum, P, noktalar: { S, E, T, Sy, GT, IT } };
 }

@@ -57,6 +57,7 @@
       </div>
       <h2 id="adim-baslik"></h2>
       <p id="adim-metin"></p>
+      <button id="odak-kesit" hidden></button>
       <div class="gezinti">
         <button id="onceki">◀ Anterior</button>
         <button id="sonraki">Siguiente ▶</button>
@@ -69,7 +70,7 @@
     </section>
 
     <section id="gorseller" hidden>
-      <h3>Ilustraciones · Anesthesia Briefs</h3>
+      <h3>Cortes correlacionados</h3>
       <div class="gorsel-liste"></div>
       <p class="kucuk" id="gorsel-not"></p>
     </section>
@@ -94,10 +95,10 @@
   </aside>
 </main>
 
-<div id="buyuk" class="buyuk" hidden role="dialog" aria-modal="true" aria-label="Ilustración">
-  <figure><img alt=""><figcaption></figcaption></figure>
+<dialog id="buyuk" class="buyuk" aria-label="Comparación de cortes">
   <button class="buyuk-kapat" aria-label="Cerrar">✕</button>
-</div>
+  <div class="incele"></div>
+</dialog>
 
 <footer>
   <div class="wrap foot-brand">
@@ -116,7 +117,7 @@
   <div class="wrap foot-txt">
     <span>Este atlas tiene fines exclusivamente educativos; no sustituye el juicio clínico, los protocolos institucionales ni la formación práctica. Las profundidades y los ángulos se midieron en un único cuerpo modelo.</span>
     <span>Anatomía 3D: <a href="https://github.com/LluisV/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (Lluís Vinent), <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a> (DBCLS). Los modelos anatómicos 3D de este sitio (<code>models/</code>) están adaptados de estos datos y tienen licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Algunas estructuras que no existen en la fuente se derivaron o se dibujaron de forma esquemática y están rotuladas como tales.</span>
-    <span>La imagen ecográfica virtual se genera en el navegador a partir del corte del modelo 3D en el plano de la sonda; no es una imagen ecográfica real. El modelo de sonda es un Clarius L7 HD3 (del modelo del Atlas de Monitorización Avanzada); la sonda puede tomarse en la escena y deslizarse sobre la piel. Las ilustraciones de sonoanatomía y anatomía del panel lateral proceden de la aplicación Anesthesia Briefs y son imágenes didácticas explicativas generadas con inteligencia artificial.</span>
+    <span>La imagen ecográfica virtual se genera en el navegador a partir del corte del modelo 3D en el plano de la sonda; no es una imagen ecográfica real. El modelo de sonda es un Clarius L7 HD3 (del modelo del Atlas de Monitorización Avanzada); la sonda puede tomarse en la escena y deslizarse sobre la piel. La ecografía virtual y la imagen anatómica del panel lateral muestran el mismo corte del mismo modelo.</span>
     <span>Atlas hermanos: <a href="https://atlas.anesthesiabriefs.com/anesthesia-machine/es/">Atlas de la Máquina de Anestesia</a> · <a href="https://atlas.anesthesiabriefs.com/advanced-monitoring/es/">Atlas de Monitorización Avanzada</a> · <a href="https://atlas.anesthesiabriefs.com/mechanical-ventilation/es/">Atlas de Ventilación Mecánica</a> · <a href="https://atlas.anesthesiabriefs.com/blood-gas/es/">Atlas de Gasometría</a></span>
     <span>Contacto: <a href="mailto:support@anesthesiabriefs.com">support@anesthesiabriefs.com</a></span>
     <span>© 2026 Anesthesia Briefs y Anestezi Rehberi. Todos los derechos reservados sobre la aplicación y los textos; modelos anatómicos 3D CC BY-SA 4.0.</span>

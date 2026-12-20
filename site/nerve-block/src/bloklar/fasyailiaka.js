@@ -82,13 +82,6 @@ function kur(anat, isaretler) {
   const Ta = kesit(TA);
   const Dc = DcK;
   const Ke = kesit(KEMIK, 0.003);
-  // Papyon (bow-tie) işareti: sartorius ve İO fasyalarının inguinal ligament hizasında birleştiği yer (kesitte)
-  const ligKesit = (() => {
-    const yl = yLig(S.x);
-    const p = S.clone().addScaledVector(u, (S.y - yl)); // u ≈ kaudal: ligament hizasına kaydır
-    const sk = a.deriVur(p.clone().addScaledVector(n, 0.1), b);
-    return sk ? sk.p.addScaledVector(b, Math.max(0.008, fasyaDerinlikCm / 100 * 0.45)) : p;
-  })();
 
   // ---- Nesneler; prob işareti kraniyale (sagital kesit geleneği): işaret −u ucunda ----
   // Yayılım fasyanın eğimini izler: kesitte fasya boyunca, fasyaya dik ve kesite dik eksenler
@@ -177,9 +170,9 @@ function kur(anat, isaretler) {
     {
       baslik: L({ tr: 'Sono-anatomi', en: 'Sonoanatomy', es: 'Sonoanatomía' }),
       metin: L({
-        tr: 'Parasagital kesitte derinde iliak kemik, kaudalden (AİİS tarafı) kraniyale derinleşen parlak bir çizgi olarak görülür; üzerinde iliak kas ve onu örten parlak fasya iliaka uzanır. Yüzeyelde kaudalde sartorius, kraniyalde internal oblik kasın fasyaları inguinal ligament hizasında birleşerek "papyon" (bow-tie) görüntüsü verir. Derin sirkumfleks iliak arter fasya iliakanın hemen yüzeyelinde küçük bir pulsatil daire olarak seçilir; Doppler ile doğrulanır.',
-        en: 'In the parasagittal view the iliac bone is seen deep as a bright line that deepens from caudal (AIIS side) to cranial; over it lie the iliacus muscle and the bright fascia iliaca covering it. Superficially, the fasciae of the sartorius caudally and the internal oblique cranially meet at the level of the inguinal ligament to form the "bow-tie" image. The deep circumflex iliac artery is seen as a small pulsatile circle just superficial to the fascia iliaca; confirm with Doppler.',
-        es: 'En el corte parasagital se ve en profundidad el hueso ilíaco como una línea brillante que se profundiza de caudal (lado de la EIAI) a craneal; sobre él discurren el músculo ilíaco y la fascia ilíaca brillante que lo cubre. Superficialmente, las fascias del sartorio en caudal y del oblicuo interno en craneal se unen a la altura del ligamento inguinal formando la imagen en "pajarita" (bow-tie). La arteria circunfleja ilíaca profunda se identifica como un pequeño círculo pulsátil justo superficial a la fascia ilíaca; se confirma con Doppler.',
+        tr: 'Başlangıç kesitinde iliak kası ve kasın üzerindeki parlak fasya iliakayı izleyin. Derin sirkumfleks iliak arter modelde fasyanın yüzeyelinde gösterilir. Klinik taramada internal oblik kas ile sartorius, inguinal ligament düzeyinde papyon görünümü oluşturabilir. Bu dar kesitte sartorius görünmediği için papyonun tamamı seçilemez.',
+        en: 'Follow the iliacus and its bright overlying fascia iliaca in the starting view. The model shows the deep circumflex iliac artery superficial to the fascia. In a clinical scan the internal oblique and sartorius may form a bow tie at the inguinal ligament. The sartorius lies outside this narrow view, so the complete sign is absent.',
+        es: 'Siga el músculo ilíaco y la fascia ilíaca brillante que lo recubre en el corte inicial. El modelo muestra la arteria circunfleja ilíaca profunda superficial a la fascia. En la ecografía clínica, el oblicuo interno y el sartorio pueden formar una pajarita a nivel del ligamento inguinal. El sartorio queda fuera de este campo estrecho y el signo se ve incompleto.',
       }),
       katman: katmanYakin,
       vurgu: [FAS],
@@ -190,7 +183,6 @@ function kur(anat, isaretler) {
         [L({ tr: 'Fasya iliaka', en: 'Fascia iliaca', es: 'Fascia ilíaca' }), Fk, YESIL],
         [L({ tr: 'Sartorius', en: 'Sartorius', es: 'Sartorio' }), Sa, KAS, 0.03, -0.03],
         [L({ tr: 'İnternal oblik', en: 'Internal oblique', es: 'Oblicuo interno' }), Io, KAS],
-        [L({ tr: 'Papyon işareti', en: 'Bow-tie sign', es: 'Signo de la pajarita' }), ligKesit, BEYAZ],
         [L({ tr: 'Derin sirkumfleks\niliak arter', en: 'Deep circumflex\niliac artery', es: 'Arteria circunfleja\nilíaca profunda' }), Dc, KIRMIZI],
         [L({ tr: 'İlium', en: 'Ilium', es: 'Ilion' }), Ke, BEYAZ],
       ], { olcek: 0.5, uzaklik: 0.035 }),
