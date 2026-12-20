@@ -723,3 +723,47 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 
 /* İspanyolca uzun sözcükler: dar ekranda tabloda hecele */
 @media (max-width: 480px) { :lang(es) .tbl :is(td, th) { hyphens: auto; overflow-wrap: anywhere; } }
+
+/* ---------- Soru bankası (#/sorular · js/soru-bankasi.js) ---------- */
+.sb{padding-top:8px;padding-bottom:48px}
+.sb-kur{display:flex;flex-direction:column;gap:14px}
+.sb-satir{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
+.sb-et{font:700 12.5px/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.045em;color:var(--muted);padding-top:11px}
+.sb-cips{display:flex;flex-wrap:wrap;gap:8px}
+.sb-cip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14.5px;cursor:pointer;background:var(--paper)}
+.sb-cip:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.sb-cip input{accent-color:var(--accent);margin:0}
+.sb-not{margin:8px 0 0}
+.sb-basla{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.sb-ozet{margin-top:12px}
+.sb-link{background:none;border:0;padding:0;color:var(--accent-ink);text-decoration:underline;cursor:pointer;font:inherit}
+.sb-ust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}
+.sb-saat{font:700 15px/1 var(--f-mono)}
+.sb-bar{flex:1 0 100%;height:6px;border-radius:99px;background:var(--chip);overflow:hidden;display:block}
+.sb-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.sb-calis .mtf,.sb-kart .mtf{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.sb-alt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sb-puan{font:800 22px/1 var(--f-mono)}
+.sb-sag{margin-left:auto}
+.sb-dc{color:var(--ink)}
+.sb-ders{margin:12px 0 0;font-size:14.5px}
+.tf button[disabled]{cursor:default}
+.sb-izgara{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.sb-izgara button{min-width:36px;padding:7px 0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--muted);font:600 13px/1 var(--f-mono);cursor:pointer}
+.sb-izgara button.dolu{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-soft)}
+.sb-izgara button[aria-current="true"]{border-color:var(--ink);color:var(--ink)}
+.sb-h{margin:26px 0 12px}
+.sb-konular{display:flex;flex-direction:column;gap:8px}
+.sb-konu{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:14.5px}
+.sb-konu .sb-bar{flex:none}
+.sb-konu b{font-family:var(--f-mono);text-align:right}
+.sb-kart{margin-bottom:14px}
+@media (max-width:640px){
+  .sb-satir{grid-template-columns:1fr;gap:6px}
+  .sb-et{padding-top:0}
+  .sb-konu{grid-template-columns:minmax(0,1fr) 80px 44px}
+  .sb-calis .mtf,.sb-kart .mtf{padding:14px 14px}
+}
+.sb-sonuc .mtf-score{margin-top:0;padding-top:0;border-top:0}
+.sb-satir > .seg,.sb-satir > div > .seg{justify-self:start}
