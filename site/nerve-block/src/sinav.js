@@ -26,8 +26,15 @@ async function veri(id,v) {
 export async function sinav(m,app,id,signal){
  const state=oku(); state.hata??=[];state.n??=0;state.ok??=0;
  const kaydet=()=>{try{localStorage.setItem(kayit,JSON.stringify(state))}catch{}};
- m.innerHTML=`<div class="lab-tools"></div><div class="lab-grid"><div class="tarama"><canvas tabindex="0" aria-label="${t('USG, ok tuşları ve Enter','US, arrow keys and Enter','Ecografía, flechas e Intro')}"></canvas></div><div class="lab-panel"><small></small><h3></h3><p></p><div role="status"></div><div class="lab-tools"></div><div class="istat"></div></div></div>`;
+ m.innerHTML=`<div class="lab-tools"></div><div class="lab-grid"><div class="tarama"><span class="bekle"></span><canvas hidden tabindex="0" aria-label="${t('USG, ok tuşları ve Enter','US, arrow keys and Enter','Ecografía, flechas e Intro')}"></canvas></div><div class="lab-panel"><small></small><h3></h3><p></p><div role="status"></div><div class="lab-tools"></div><div class="istat"></div></div></div>`;
  const c=m.querySelector('canvas'),g=c.getContext('2d'), tools=m.firstChild,p=m.querySelector('.lab-panel'),out=p.querySelector('[role=status]'),actions=p.querySelector('.lab-tools');
+ const bekle=m.querySelector('.bekle');
+ function yukleniyor(aktif){
+    c.hidden=aktif;
+    bekle.hidden=!aktif;
+    bekle.textContent=aktif?t('Kesit yükleniyor…','Loading section…','Cargando corte…'):'';
+    c.parentElement.setAttribute('aria-busy',String(aktif));
+ }
  let seri=[],no=0,mod=0,kim=0,yanit=null,r,q,ok=0,imlec;
  function puan(){
   p.querySelector('.istat').textContent=t('Bu cihaz','This device','Este dispositivo')+' · '+state.ok+'/'+state.n+(state.n?' · '+Math.round(state.ok*100/state.n)+'%':'');
@@ -35,8 +42,13 @@ export async function sinav(m,app,id,signal){
   tools.children[4].disabled=!state.hata.length;
  }
  function btn(yer,ad,fn){const b=document.createElement('button');b.textContent=ad;b.onclick=fn;yer.append(b);return b}
+ function hata(e){
+   console.error(e);
+   bekle.textContent=t('Kesit yüklenemedi. Bir test seçerek yeniden deneyin.','Section unavailable. Choose a quiz to retry.','No se cargó el corte. Elija un test para reintentar.');
+   out.textContent='';
+ }
  const basla=async k=>{
-  const a=++kim;mod=k;no=0;ok=0; q=null;
+  const a=++kim;mod=k;no=0;ok=0; q=null;yukleniyor(true);actions.replaceChildren();
   [...tools.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
   if(k===0)seri=karistir(tum.filter(x=>x.id===id));
   else if(k===4)seri=karistir(tum.filter(x=>state.hata.includes(x.key)));
@@ -56,17 +68,17 @@ export async function sinav(m,app,id,signal){
   if(!seri.length)return basla(0);
   await sor();
  };
- secenekler.forEach((ad,i)=>btn(tools,ad,()=>basla(i)));
+ secenekler.forEach((ad,i)=>btn(tools,ad,()=>basla(i).catch(hata)));
  async function sor(){
    const a=++kim;
-   actions.replaceChildren();yanit=null;imlec=null;q=null;
+   actions.replaceChildren();yanit=null;imlec=null;q=null;yukleniyor(true);
    const x=seri[no],res=await veri(x.id,x.v);
    if(signal.aborted||a!==kim)return;
    q=x;r=res;c.width=x.v.w;c.height=x.v.h;
    p.querySelector('small').textContent=(no+1)+' / '+seri.length+' · '+L(x.v.ad);
    p.querySelector('h3').textContent=L(x.e.ad);
    p.querySelector('p').textContent=t('İstenen yapıya dokunun. Yalnız işaretlenmiş kesit alanı değerlendirilir.','Tap the requested structure. Only the annotated section is scored.','Toque la estructura solicitada. Solo se evalúa el área anotada.');
-   out.textContent='';puan();ciz();
+   out.textContent='';puan();ciz();yukleniyor(false);
    if(mod===5&&state.gun===gun()) cevap(state.x,state.y,true);
  }
  function ciz(){
@@ -106,8 +118,8 @@ export async function sinav(m,app,id,signal){
    out.textContent+=' · '+t('Referans noktası derinliği','Reference point depth','Profundidad del punto de referencia')+' '+cm+' cm';
    out.dataset.ok=dogru;
    ciz();puan();
-   if(no+1<seri.length)btn(actions,t('Sonraki →','Next →','Siguiente →'),()=>{no++;sor()});
-   else btn(actions,t('Yeni tur','New round','Otra ronda'),()=>basla(mod===5?0:mod));
+   if(no+1<seri.length)btn(actions,t('Sonraki →','Next →','Siguiente →'),()=>{no++;sor().catch(hata)});
+   else btn(actions,t('Yeni tur','New round','Otra ronda'),()=>basla(mod===5?0:mod).catch(hata));
    btn(actions,t('Kesiti incele','Review view','Ver corte'),()=>ac(id));
  }
  c.onclick=e=>{const b=c.getBoundingClientRect();cevap((e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height)};
@@ -119,5 +131,5 @@ export async function sinav(m,app,id,signal){
    e.preventDefault();const i=+(e.key==='ArrowUp'||e.key==='ArrowDown');
    imlec[i]=Math.max(0,Math.min((i?c.height:c.width)-1,imlec[i]+(e.shiftKey?2:10)*(/Up|Left/.test(e.key)?-1:1)));ciz();
  };
- await basla(0);
+ await basla(0).catch(hata);
 }

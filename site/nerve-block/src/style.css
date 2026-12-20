@@ -289,3 +289,6 @@ body:has(.lab[open]) {overflow:hidden}
  .lab-panel h3 {font-size:20px}
  .lab-panel p {font-size:14px}
 }
+
+.tarama canvas[hidden] {display:none}
+.tarama .bekle {padding:58px 14px;color:#a9cadc}
