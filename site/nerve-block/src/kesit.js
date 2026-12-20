@@ -18,7 +18,7 @@ const T = {
   yon:L({tr:'Yeşil nokta prob işaretinin tarafını gösterir.',en:'The green dot marks the probe indicator side.',es:'El punto verde indica el lado de la marca de la sonda.'}),
   hata:L({tr:'Kesit yüklenemedi.',en:'Section unavailable.',es:'No se pudo cargar el corte.'}),
 };
-const yol = (id,tur) => KOK+'gorseller/'+id+'/'+tur+(tur==='maske'?'.png':'.webp')+'?v=2';
+const yol = (id,tur) => KOK+'gorseller/'+id+'/'+tur+(tur==='maske'?'.png':'.webp')+(id==='interskalen'?'?v=3':'?v=2');
 const $ = id => document.getElementById(id);
 const kutu = $('buyuk');
 const kesitBaslik=kutu.getAttribute('aria-label');

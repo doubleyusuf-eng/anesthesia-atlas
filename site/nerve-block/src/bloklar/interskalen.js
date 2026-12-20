@@ -25,25 +25,14 @@ const SKM = 'Sternocleidomastoid_muscler';
 // Kas ve sinirlerin uzak bağlantılarını korumak için değişim kademeli söner.
 function olukKur(a, ref) {
   const yumusak = THREE.MathUtils.smoothstep;
-  const ayarla = (ad, donustur) => a.kesitUyarla(ref, ad, (x, y, z) => {
-    const w = yumusak(z, -14, -3) * (1 - yumusak(z, 15, 29));
+  const ayarla = (ad, donustur, alt = -14, tam = -3) => a.kesitUyarla(ref, ad, (x, y, z) => {
+    const w = yumusak(z, alt, tam) * (1 - yumusak(z, 15, 29));
     if (!w) return;
     const [dx, dy] = donustur(x, y, z);
     return [w * dx, w * dy];
-  }, ad === MSM ? 0.0025 : 0);
-  ayarla(ASM, (x, y, z) => [-2 - 0.52 * (z - 6) + 0.22 * (x + 18), -9 + 0.32 * (y - 28)]);
-  ayarla(MSM, (x, y, z) => [3.4 - 0.16 * x, -8 + 0.33 * (y - 31) - 0.62 * (z - 6)]);
-  ayarla('Scalenus_posterior_muscler', () => [9, -3]);
-
-  // Köklerin oluğa giriş ve çıkışındaki kas kenarlarını da ayır.
-  a.kesitUyarla(ref, MSM, (x, y, z) => {
-    const alt = yumusak(z, -22, -7) * (1 - yumusak(z, -1, 4));
-    const ust = yumusak(z, 18, 25) * (1 - yumusak(z, 32, 43));
-    return [alt * (9.3 + 1.5 * yumusak(y, 23, 30)) + 5.5 * ust, -1.8 * alt * yumusak(y, 20, 30)];
   });
-
   // Eksternal juguler ven bu kesitte SKM yüzeyinde seyreder.
-  ayarla('External_jugular_veinr', (x, y, z) => [-10, -9 - 2 * yumusak(z, 12, 17)]);
+  ayarla('External_jugular_veinr', (x, y, z) => [-10, -9 - 2 * yumusak(z, 12, 17)], -33, -10);
   // Üst trunkusla birleşme yerinde her iki köke aynı ötelemeyi uygula.
   ayarla(UST_TRUNKUS, () => [-10, 0]);
   ayarla(KOK, (x, y, z) => {
@@ -84,9 +73,29 @@ function kur(anat) {
     const ust = yumusak(z, 13, 18) * (1 - yumusak(z, 24, 30));
     return [-alt * (10 + 0.52*x - 4.5*derin + 10*yumusak(y,42,49)) - 3.2*ust, 0];
   },0.002);
-  a.kesitUyarla(P, MSM, (x,y,z) => [
-    5.5 * yumusak(-z,17,23) * (1-yumusak(-z,25,32)) * (1-yumusak(x,0,12)), 0
-  ]);
+
+  // Üç kasın her birini kaynak ağdan tek seferde dönüştür. Ölçüler P
+  // eksenlerinde mm. Uzun geçişler, eskiden üst üste uygulanan kısa
+  // ötelemelerin yol açtığı köşeleri önler. z boyunca sıra değişmez.
+  const zarf = (z, alt, ust) => 1 - yumusak(Math.abs(z), 0, z < 0 ? alt : ust);
+  a.kesitUyarla(P, ASM, (x,y,z) => {
+    const w = zarf(z, 41, 40);
+    // Ön skalenin derin ve yüzeyel lifleri aynı seviyede bükülmesin.
+    const ust = yumusak(z - 0.72*(y-24), 1, 17) * (1-yumusak(z, 19, 39));
+    const dx = w*(-2.4 - 0.3*(x+7)) + 3.85*ust;
+    const dy = -4.5*zarf(z+6,33,29) + 4*zarf(z-22,18,18) - w*0.18*(y-26);
+    return [dx,dy];
+  }, 0.0025);
+  a.kesitUyarla(P, MSM, (x,y,z) => {
+    const w = zarf(z + 16, 31, 48);
+    const dx = 4*zarf(z-26,34,27) + w*(7.6 - 0.15*z - 0.19*x);
+    const dy = -7.2*zarf(z+1,31,36) - (3 + 0.16*(y-28))*zarf(z+22,12,13);
+    return [dx,dy];
+  }, 0.0025);
+  a.kesitUyarla(P, 'Scalenus_posterior_muscler', (x,y,z) => {
+    const w = zarf(z-3,34,38);
+    return [11.8*w,-w];
+  }, 0.0025);
 
   const { n, b, u } = P;
   const kesit = a.kesitci(P, { derinlik: 0.04 });
@@ -141,7 +150,7 @@ function kur(anat) {
   // ---- Kameralar ----
   // Kesit düzlemi aksiyel: iğne yolu en iyi kraniyal-lateralden (baş tarafından) görülür
   const genel = kamera(S.clone().add(new THREE.Vector3(0.02, 0.0, 0.0)), new THREE.Vector3(-0.45, 0.2, 1), 0.55);
-  const orta = kamera(K.clone(), n.clone().addScaledVector(P.mz, -0.52), 0.17);
+  const orta = kamera(K.clone(), n.clone().addScaledVector(u, -0.56).addScaledVector(P.mz, 0.28), 0.17);
   // Lateral-ön-üstten bakış; prob bu adımlarda yarı saydam gösterilir (sapı görüşü kapatmasın)
   const yakin = kamera(K.clone().lerp(S, 0.18), n.clone().addScaledVector(P.mz, 0.85), 0.18);
 
@@ -181,10 +190,10 @@ function kur(anat) {
       odak,
       goster: [],
       etiket: etiketler(orta, [
-        [L({ tr: 'Ön skalen', en: 'Anterior scalene', es: 'Escaleno anterior' }), As || a.merkez(ASM, seviye(0.01)), KAS],
-        [L({ tr: 'Orta skalen', en: 'Middle scalene', es: 'Escaleno medio' }), Ms || a.merkez(MSM, seviye(0.01)), KAS],
-        [L({ tr: 'C5', en: 'C5', es: 'C5' }), C5, SARI],
-        [L({ tr: 'C6', en: 'C6', es: 'C6' }), C6Kok, SARI],
+        [L({ tr: 'Ön skalen', en: 'Anterior scalene', es: 'Escaleno anterior' }), As || a.merkez(ASM, seviye(0.01)), KAS, 0.032, -0.012],
+        [L({ tr: 'Orta skalen', en: 'Middle scalene', es: 'Escaleno medio' }), Ms || a.merkez(MSM, seviye(0.01)), KAS, -0.032, -0.009],
+        [L({ tr: 'C5', en: 'C5', es: 'C5' }), C5, '#f6b11a', -0.031, 0.034],
+        [L({ tr: 'C6', en: 'C6', es: 'C6' }), C6Kok, '#ffa019', 0.031, 0.032],
       ], { olcek: 0.52, uzaklik: 0.034 }),
       etiketOlcek: 0.52,
       kamera: orta,

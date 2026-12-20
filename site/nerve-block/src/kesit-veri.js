@@ -32,8 +32,8 @@ export const KESITLER = {
         }
       },
       {
-        "u": 0.7355263157894737,
-        "v": 0.49857142857142855,
+        "u": 0.7381578947368421,
+        "v": 0.6614285714285715,
         "renk": "#e07a5f",
         "isim": "Scalenus_anterior_muscler",
         "ad": {
@@ -43,8 +43,8 @@ export const KESITLER = {
         }
       },
       {
-        "u": 0.2618421052631579,
-        "v": 0.4785714285714286,
+        "u": 0.2644736842105263,
+        "v": 0.5328571428571428,
         "renk": "#e07a5f",
         "isim": "Scalenus_medius_muscler",
         "ad": {
