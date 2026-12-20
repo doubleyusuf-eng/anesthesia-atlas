@@ -19,6 +19,12 @@ import { L7 } from './clarius.js';
 
 // Arayüz metinleri (tr | en | es)
 const T = {
+  basinc:L({tr:'Bası',en:'Pressure',es:'Presión'}),
+  ip:L({tr:'Simülasyon · Turuncu sinyal damar içindeki akımı temsil eder. Yön veya hız göstermez. Bası yalnız venlerin kesitini değiştirir.',en:'Simulation · Orange represents flow within vessels, without direction or velocity. Pressure changes venous sections only.',es:'Simulación · El naranja representa flujo sin indicar dirección ni velocidad. La presión solo modifica el corte venoso.'}),
+  kay:L({tr:'Kaydır',en:'Slide',es:'Deslizar'}),
+  dis:L({tr:'Uç kesit dışında',en:'Tip outside slice',es:'Punta fuera del corte'}),
+  ic:L({tr:'Uç kesit içinde',en:'Tip within slice',es:'Punta en el corte'}),
+  golge:L({tr:'Uç görüş alanı dışında',en:'Tip outside acoustic window',es:'Punta fuera de la ventana acústica'}),
   usg: L({ tr: 'USG', en: 'US', es: 'US' }),
   baslik: L({ tr: 'Clarius L7 · sanal', en: 'Clarius L7 · virtual', es: 'Clarius L7 · virtual' }),
   gorunum: L({ tr: 'Görünüm', en: 'View', es: 'Vista' }),
@@ -174,6 +180,8 @@ export class SanalUSG {
     this.kullaniciKapatti = false;
     this.son = 0;
     this.kare = 0;
+    this.basi = 0;
+    this.akim = false;
     this.Nx = matchMedia("(min-width: 861px)").matches ? 288 : 240;
     this.W = L7.genislikMm / 1000;
     this.D = 0.05;
@@ -213,6 +221,11 @@ export class SanalUSG {
         <label class="usg-kazanc" title="${T.kazanc}"><span>${T.kazanc}</span><input type="range" min="-15" max="15" step="1" value="0" aria-label="${T.kazanc}"></label>
         <button data-is="oneri" class="usg-oneri" title="${T.oneriT}">${T.oneri}</button>
       </div>
+      <div class="usg-akim"><button class="dop" aria-pressed="false">Power Doppler</button>
+        <label>${T.basinc}<input type="range" min="0" max="100" value="0" step="5"></label>
+        <span>${T.kay}</span><button data-is="kay-" aria-label="${T.kay} −">−</button><button data-is="kay+" aria-label="${T.kay} +">+</button>
+      </div>
+      <p class="akim-not" hidden>${T.ip}</p><output class="uc-bilgi" hidden></output>
       <p class="usg-ipucu">${T.ipucu}</p>
       <p class="usg-not">${T.not}</p>`;
     kap.querySelector('.usg-tuval').appendChild(this.tuval);
@@ -226,11 +239,25 @@ export class SanalUSG {
     kap.querySelector('.usg-kapat').onclick = () => { this.kullaniciKapatti = true; this.gorunurluk(); };
     // Basılı tutunca yinelenen prob düğmeleri
     const der = THREE.MathUtils.degToRad;
+    const dop=kap.querySelector('.dop'), bas=kap.querySelector('.usg-akim input');
+    this.ucBilgi=kap.querySelector('.uc-bilgi');
+    this.akimAyarla=(aktif,basi)=>{
+      this.akim=aktif; this.basi=basi;
+      dop.setAttribute('aria-pressed',String(aktif)); bas.value=String(Math.round(basi*100));
+      kap.querySelector('.akim-not').hidden=!aktif && !basi;
+      this.son=0;
+    };
+    dop.onclick=()=>{
+      if (!this.akim && this.mod==='anatomi') this.modSec('ikisi');
+      this.akimAyarla(!this.akim,this.basi);
+    };
+    bas.oninput=()=>this.akimAyarla(this.akim,Number(bas.value)/100);
     const islemler = {
+      'kay-':()=>this.app.prob.kaydir(0,-0.001), 'kay+':()=>this.app.prob.kaydir(0,0.001),
       sol: () => this.app.prob.dondur(der(-4)), sag: () => this.app.prob.dondur(der(4)),
       'eg-': () => this.app.prob.eg(der(-1.5)), 'eg+': () => this.app.prob.eg(der(1.5)),
       'd-': () => this.derinlikAyarla(this.D - 0.005), 'd+': () => this.derinlikAyarla(this.D + 0.005),
-      oneri: () => this.app.prob.sifirla(),
+      oneri: () => {this.app.prob.sifirla();this.akimAyarla(false,0);},
     };
     for (const b of kap.querySelectorAll('[data-is]')) {
       const f = islemler[b.dataset.is];
@@ -239,7 +266,7 @@ export class SanalUSG {
       b.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         f();
-        if (/^(sol|sag|eg)/.test(b.dataset.is)) zaman = setTimeout(() => { zaman = setInterval(f, 70); }, 350);
+        if (/^(sol|sag|eg|kay)/.test(b.dataset.is)) zaman = setTimeout(() => { zaman = setInterval(f, 70); }, 350);
       });
       for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, dur);
       b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
@@ -294,6 +321,7 @@ export class SanalUSG {
 
   // ---------------------------------------------------------------- blok verisi
   blokDegisti() {
+    this.akimAyarla(false,0);
     const { anat, blok } = this.app;
     anat.root.updateMatrixWorld(true);
     const kokTers = new THREE.Matrix4().copy(anat.root.matrixWorld).invert();
@@ -341,7 +369,7 @@ export class SanalUSG {
       if (Math.abs(r.dot(P.u)) < this.W/2 && Math.abs(r.dot(P.mz)) < 0.003)
         D = Math.max(D, r.dot(P.b) + 0.004);
     }
-    this.D = Math.min(0.09, Math.ceil(D * 200 - 1e-8) / 200);
+    this.D = this.dersDerinligi = Math.min(0.09, Math.ceil(D * 200 - 1e-8) / 200);
     this.alanKur();
     this.gorunurluk();
   }
@@ -524,6 +552,7 @@ export class SanalUSG {
     // Atım: arter aralıkları sistolde derinlikte genişler (duvar hareketi); venler solunumla hafifçe
     const kalp = ((t / 1000) * 72 / 60) % 1;
     const atim = kalp < 0.15 ? Math.sin((kalp / 0.15) * Math.PI / 2) : Math.exp(-(kalp - 0.15) * 5);
+    this.nabiz = atim;
     const dA = 0.00028 * atim, dV = 0.00012 * Math.sin((t / 1000) * 2 * Math.PI / 4.5);
     // Sütunlar: olayları sırala, etiket / çizgi / sınır açısı haritalarını doldur
     const { etiketHarita: E, cizgiHarita: C, kosHarita: K } = this;
@@ -543,6 +572,16 @@ export class SanalUSG {
         say.set(e[1], c + 1);
         const d = s === S.ARTER ? dA : dV;
         e[0] += (c % 2 === 0 ? -d : d);
+        // Aynı vene ait ardışık iki yüzeyi merkeze yaklaştır. Kesit
+        // küçüldüğünde Doppler ve etiketler de yeni lümeni izler.
+        if (s===S.VEN && this.basi) {
+          if (!(c%2)) say.set(~e[1],e);
+          else {
+            const on=say.get(~e[1]), der=(e[0]+on[0])*0.5;
+            const delta=(e[0]-on[0])*0.49*this.basi*Math.exp(-der/0.12);
+            on[0]+=delta; e[0]-=delta;
+          }
+        }
       }
       ev.sort((a, c) => a[0] - c[0]);
       const icerde = [];
@@ -824,6 +863,21 @@ export class SanalUSG {
         px[o4] = g; px[o4 + 1] = g; px[o4 + 2] = Math.min(255, g * 1.02 + 1); px[o4 + 3] = 255;
       }
     }
+    if (this.akim) {
+      // Temsili power Doppler. Sinyali güncel lümenle ve ilk yankıyla sınırla.
+      for (let j=1;j<Ny-1;j++) for (let i=1;i<Nx-1;i++) {
+        const q=j*Nx+i, e=E[q];
+        if (e<0 || j>=this.sonYanki[i] || C[q]>=0) continue;
+        const s=sinifOf(e);
+        if (s!==S.ARTER && s!==S.VEN) continue;
+        const ic=(E[q-1]===e)+(E[q+1]===e)+(E[q-Nx]===e)+(E[q+Nx]===e);
+        if (ic<3) continue;
+        const a=(s===S.ARTER ? 0.53+0.43*this.nabiz : 0.55*(1-0.62*this.basi))*
+          (0.78+0.22*h3(i>>1,j>>1,kare>>1))*(ic===4?1:0.56);
+        const k=q*4;
+        px[k]+=a*(255-px[k]); px[k+1]+=a*(44+135*a-px[k+1]); px[k+2]*=1-a;
+      }
+    }
     this.bmod.getContext('2d').putImageData(this.img, 0, 0);
     if (this.mod !== 'usg') this.anatomiBoya();
   }
@@ -955,7 +1009,19 @@ export class SanalUSG {
     return liste;
   }
 
+  ucDurumu(pz) {
+    const {objects,noktalar}=this.app.blok, igne=objects.igne;
+    if (!igne.visible) return '';
+    const r=noktalar.T.clone().applyQuaternion(igne.quaternion).add(igne.position).sub(pz.S);
+    if (Math.abs(r.dot(pz.mz))>0.0003) return T.dis;
+    const i=Math.floor((0.5-r.dot(pz.u)/this.W)*this.Nx), j=Math.floor(r.dot(pz.b)/this.D*this.Ny);
+    return i<0 || i>=this.Nx || j<0 || j>this.sonYanki[i] ? T.golge : T.ic;
+  }
+
   tuvaleCiz(pz) {
+    const durum=this.ucDurumu(pz);
+    if (this.ucBilgi.textContent!==durum) this.ucBilgi.textContent=durum;
+    this.ucBilgi.hidden=!durum;
     const { Nx, Ny, W, D } = this;
     const ikili = this.mod === 'ikisi';
     // Ölçek: masaüstü/telefonda tuval, paneldeki gerçek boyutu × piksel oranı kadar çizilir (yazılar okunur kalsın);

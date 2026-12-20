@@ -369,9 +369,9 @@ export class ProbSurucu {
       this.degisti(true);
     });
     window.addEventListener('keydown', (e) => {
-      if (document.getElementById('buyuk')?.open) return;
+      if (document.querySelector('dialog[open]')) return;
       if (!this.kullanilabilir || e.metaKey || e.ctrlKey) return;
-      if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '') && document.activeElement.type !== 'range') return;
+      if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
       const der = THREE.MathUtils.degToRad;
       const k = e.key.toLowerCase();
       const islem = {

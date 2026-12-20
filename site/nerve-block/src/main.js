@@ -1,3 +1,4 @@
+import { calis } from './calis.js';
 // Uygulama: sahne, masaüstü arayüzü, eğitim adımları. AR kısmı xr.js'de.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -268,7 +269,7 @@ renderer.setAnimationLoop((t, frame) => {
     if (o.hedef.visible) o.hedef.scale.setScalar(1 + 0.35 * Math.sin(t / 220));
     canlandir(app.blok, app.blok.steps[app.adim], (performance.now() - app.igneBas) / 1000, window.__laSabit);
   }
-  app.usg.guncelle(t);
+  if (!document.querySelector('dialog.lab[open]')) app.usg.guncelle(t);
   xr?.guncelle(frame);
   renderer.render(scene, camera);
 });
@@ -367,6 +368,7 @@ async function basla2() {
     BLOKLAR.push((await import(`./bloklar/${id}.js`)).default);
   }
   blokSecici();
+  calis(app);
   await blokYukle(q.get('blok') || BLOKLAR[0].id, (parseInt(q.get('adim'), 10) || 1) - 1);
   $('onceki').onclick = app.onceki;
   $('sonraki').onclick = app.sonraki;

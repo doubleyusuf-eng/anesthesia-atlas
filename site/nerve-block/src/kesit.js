@@ -1,3 +1,4 @@
+import { ipuclari, t } from './ipuclari.js';
 import { L, KOK, ondalik } from './dil.js';
 import { anahtarKur, isaretle } from './isaret.js';
 import { KESITLER } from './kesit-veri.js';
@@ -34,6 +35,7 @@ let izleyici;
 kutu.querySelector('.buyuk-kapat').onclick = ()=>kutu.close();
 kutu.addEventListener('close',()=>izleyici?.disconnect());
 kutu.addEventListener('click',e=>{
+  if(e.target!==kutu || !e.detail)return;
   const r=kutu.getBoundingClientRect();
   if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) kutu.close();
 });
@@ -41,16 +43,16 @@ kutu.addEventListener('click',e=>{
 export function karsilastir(kap,id,ilk='sono') {
   const veri=KESITLER[id], balina=id==='adduktor-apeks', kanal=id==='adduktor';
   const noktalar=veri.noktalar.map(e=>({...e,metin:L(e.ad)}));
-  const baslik=balina ? T.balina+' · '+T.apeks : L(veri.ad)+(id==='interskalen'?' · '+T.trafik:'');
+  const baslik=balina ? T.balina+' · '+T.apeks : L(veri.ad)+(ipuclari[id]?' · '+ipuclari[id][0]:'');
   const ek = {
     interskalen:T.trafikNot, 'adduktor-apeks':T.acikla, adduktor:T.sinir,
-    fasyailiaka:L({tr:'Suprainguinal kesitte sartorius alanın dışında kalır. Papyon işaretinin tamamı burada görülmez.',en:'The sartorius lies outside this suprainguinal view. The full bow-tie sign is absent.',es:'El sartorio queda fuera de este corte suprainguinal. No se ve el signo completo de la pajarita.'}),
     subgluteal:L({tr:'Bu dar kesitte siyatik siniri gluteus maksimusun derininde izleyin. Büyük trokanter ve kuadratus femoris görüntü alanı dışındadır. Arka femoral kutanöz sinirin seyri kaynak modelde güvenilir olmadığı için gösterilmez.',en:'Look for the sciatic nerve deep to gluteus maximus. The greater trochanter and quadratus femoris are outside this narrow view. The course of the posterior femoral cutaneous nerve is unreliable in this model and is omitted.',es:'Localice el nervio ciático profundo al glúteo mayor. El trocánter mayor y el cuadrado femoral quedan fuera de este campo estrecho. Se omite el nervio cutáneo femoral posterior porque su trayecto en el modelo no es fiable.'}),
     aksiller:L({tr:'Sinir ve damarların yerleşimi bu modelde eğitim amacıyla düzenlenmiştir.',en:'Nerve and vessel positions in this model have been adjusted for teaching.',es:'La posición de nervios y vasos se ha adaptado con fines didácticos.'}),
     infraklavikuler:L({tr:'Lateral ve medial kordlar bu modelde şematiktir.',en:'The lateral and medial cords are schematic in this model.',es:'Los fascículos lateral y medial son esquemáticos en este modelo.'}),
     peng:L({tr:'Psoas tendonu bu modelde şematiktir.',en:'The psoas tendon is schematic in this model.',es:'El tendón del psoas es esquemático en este modelo.'}),
   };
-  const alt=ek[id];
+  const rehber=ipuclari[id];
+  const alt=id==='interskalen' || balina ? ek[id] : [rehber?.[1],ek[id]].filter(Boolean).join(' ');
   const pxMm=veri.pxMm ?? 10;
   const cm=n=>ondalik(String(n/(10*pxMm)))+' cm';
   kap.innerHTML='<div class="kesit-ust"><small>ANESTHESIA BRIEFS &nbsp; / &nbsp; '+cm(veri.w)+' × '+cm(veri.h)+'</small>'+
@@ -72,6 +74,11 @@ export function karsilastir(kap,id,ilk='sono') {
     cift.append(fig);
     return fig.querySelector('canvas');
   });
+  if (rehber && id!=='interskalen') {
+    const a=document.createElement('a');
+    a.textContent=' '+t('Kaynak','Source','Fuente')+' ↗';a.href=rehber[2];a.target='_blank';a.rel='noopener';
+    kap.querySelector('.kesit-dip').append(a);
+  }
   const dizin=anahtarKur(kap.querySelector('.dizin'),ciz);
   dizin.goster(noktalar);
   const ayar=kap.querySelector('.kesit-bilgi .kesit-ayar');
@@ -103,6 +110,15 @@ export function karsilastir(kap,id,ilk='sono') {
     ciz();
   });
   isaret.setAttribute('aria-pressed','true');
+  if (rehber) {
+    const izle=dugme(t('Sırayla göster','Trace structures','Ver en orden'),()=>{
+      if (!goster) isaret.click();
+      const s=rehber[3], i=s.indexOf(dizin.secim);
+      const j=i===s.length-1 ? s[i] : s[i+1];
+      kap.querySelectorAll('.dizin button')[j].click();
+    });
+    izle.title=rehber[0];
+  }
   let iz, izDugmesi;
   if (balina) {
     iz=document.createElement('img');
@@ -165,7 +181,7 @@ export function karsilastir(kap,id,ilk='sono') {
   izleyici=new ResizeObserver(ciz); izleyici.observe(cift);
   gorunum(matchMedia('(max-width: 600px)').matches ? (ilk==='anatomi'?1:0) : 2);
 }
-function ac(id,ilk) {
+export function ac(id,ilk) {
   kutu.setAttribute('aria-label',kesitBaslik);
   if (!kutu.open) kutu.showModal();
   karsilastir(kutu.querySelector('.incele'),id,ilk);
