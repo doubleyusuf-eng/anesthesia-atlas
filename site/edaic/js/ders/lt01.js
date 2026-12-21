@@ -27,56 +27,79 @@
     }]
   });
 
-  // İki dal da görünür kalır. Seçilen olguda izlenecek yol kalın çizilir.
-  function karar(S, baslangic, soru, yollar, secili) {
-    const orta = S.w / 2;
-    const kanat = S.dar ? 92 : 148;
-    const etiket = (x, y, s) => S.t(x, y, s, { a: 'middle', c: 'b' });
-    let svg = etiket(orta, 22, baslangic)
-      + S.ok([ [orta, 32], [orta, 51] ], { renk: 'muted' })
-      + S.cizgi([ [orta, 54], [orta + kanat, 103], [orta, 152], [orta - kanat, 103], [orta, 54] ],
-        { dolgu: 'basic-soft', renk: 'basic' })
-      + etiket(orta, 99, soru);
-    yollar.forEach((dal, i) => {
-      const yon = i === 0 ? -1 : 1;
-      const x = orta + yon * S.w * 0.25;
-      const renk = i === secili ? 'clin' : 'muted';
-      const gen = S.w * 0.47;
-      svg += S.ok([ [orta + yon * kanat, 103], [x, 103], [x, 184] ], { renk, w: i === secili ? 3.5 : 1.5 })
-        + S.t(x + yon * 9, 166, dal[0], { a: i === 0 ? 'end' : 'start', renk, c: 'b k' })
-        + S.kutu(x - gen / 2, 188, gen, 62, { yazi: dal[1], dolgu: i === secili ? 'clin-soft' : 'paper', renk, yc: 'b k' });
-    });
-    return svg;
+  // Seçilen olgunun yolu kalın, alternatifler ince çizilir.
+  function akisPlani(S) {
+    const m = S.w / 2, l = m / 2, r = m + l;
+    const w = S.dar ? 168 : 228;
+    const yazi = (x,y,s,renk='ink') => S.t(x,y,s,{a:'middle',c:'b k',renk});
+    const ok = (pts,on=true) => S.ok(pts,{renk:on?'clin':'muted', w:on?3:1.4});
+    function karar(x,y,s,on=true) {
+      const a = x === m ? (S.dar ? 112 : 144) : w/2;
+      return S.cizgi([ [x,y-48],[x+a,y],[x,y+48],[x-a,y],[x,y-48] ],
+        {dolgu:on?'basic-soft':'paper',renk:on?'basic':'muted'})
+        + yazi(x,y+(Array.isArray(s)?-4:5),s);
+    }
+    function eylem(x,y,s,on=true,gen=w) {
+      return S.kutu(x-gen/2,y-24,gen,48,{yazi:s,yc:'b k',renk:on?'clin':'line',
+        dolgu:on?'clin-soft':'paper',w:on?2.4:1.5});
+    }
+    function ayrim(y,s,dal,sol='Evet',sag='Hayır') {
+      const a = S.dar ? 112 : 144;
+      return karar(m,y,s,dal!==null) + [l,r].map((x,i)=>{
+        const d=i?1:-1, on=dal===i;
+        return ok([ [m+d*a,y],[m+d*(l+46),y],[m+d*(l+46),y+48],[x,y+48],[x,y+73] ],on)
+          + yazi(x,y+40,i?sag:sol,on?'clin':'muted');
+      }).join('');
+    }
+    return {m,l,r,yazi,ok,karar,eylem,ayrim};
   }
 
-  function kararAkisi(el, baslik, olgular) {
-    return SEKIL.adim(el, {
-      baslik, vb: [640, 264], vbDar: [380, 264], oto: false,
-      adimlar: olgular.map((o) => ({
-        ad: o.ad, metin: o.metin, ciz: (S) => karar(S, o.giris, o.soru, o.yollar, o.dal)
-      }))
-    });
-  }
+  VIZ.lt01_onleme = (el) => SEKIL.adim(el, {
+    baslik:'Hastanede ilk değerlendirme ve şok kararı', vb:[640,458], vbDar:[380,458], oto:false,
+    adimlar:[
+      ['Arrest · VF','Yaşam bulgusu yoksa veya kuşkuluysa ekip çağrısı, bası ve defibrilatörün getirilmesi eşzamanlı yürütülür. VF’de şoktan hemen sonra basıya dönün. [[L01 s. 5, 14]]'],
+      ['Arrest · asistoli','Asistolide şok vermeyin. Basıları hemen sürdürün ve mümkün olan en kısa sürede adrenalin verin. [[L01 s. 5, 8, 14]]'],
+      ['Yaşam bulgusu var','ABCDE ile sorunları tanıyıp tedavi edin. Hastayı monitöre bağlayın ve gerekirse acil müdahale ekibini çağırın. [[L01 s. 14]]']
+    ].map(([ad,metin],i)=>({ad,metin,ciz(S){
+      const {m,l,r,yazi,ok,ayrim,eylem}=akisPlani(S), arrest=i!==2;
+      return yazi(m,19,'Yardım çağır · Yanıtı ve solunumu değerlendir')
+        + ok([ [m,26],[m,45] ]) + ayrim(96,['Yaşam bulgusu','var mı?'],arrest?0:1,'Hayır¹','Evet')
+        + eylem(l,195,['KPR başlat','Arrest ekibini çağır'],arrest)
+        + eylem(r,195,['ABCDE uygula','Sorunları tedavi et'],!arrest)
+        + ok([ [r,219],[r,249] ],!arrest) + eylem(r,275,['Monitörize et','IV yol aç'],!arrest)
+        + ok([ [l,219],[l,243],[m,243],[m,279] ],arrest)
+        + yazi(l,264,'Pedleri tak',arrest?'clin':'muted')
+        + ayrim(330,['Şok gerekli','mi?'],arrest?i:null)
+        + eylem(l,429,['Şok ver','Basıya dön'],i===0)
+        + eylem(r,429,'Basıya dön',i===1);
+    }}))
+  });
 
-  const yasam = {
-    giris: 'Yardım çağır ve hastayı değerlendir',
-    soru: ['Yaşam bulgusu', 'var mı?'],
-    yollar: [ ['Hayır¹', ['KPR başlat', 'Arrest ekibini çağır']], ['Evet', ['ABCDE ile değerlendir', 've tedavi et']] ]
-  };
-  VIZ.lt01_onleme = (el) => kararAkisi(el, 'Hastanede ilk değerlendirme', [
-    { ...yasam, ad: 'Yaşam bulgusu var', dal: 1, metin: 'Akut kötüleşmede ABCDE ile sorunları tanıyıp tedavi edin, monitörizasyon sağlayın ve gerekirse acil müdahale ekibini çağırın. [[L01 s. 14]]' },
-    { ...yasam, ad: 'Arrest şüphesi', dal: 0, metin: '¹ Yaşam bulgusu yoksa veya şüphe varsa arrest yolunu izleyin. KPR, ekip çağrısı ve defibrilatörün getirilmesi eşzamanlı yürütülür. [[L01 s. 14]]' }
-  ]);
-
-  const ritim = {
-    giris: 'KPR sürerken defibrilatörü bağla',
-    soru: ['Şoklanabilir', 'ritim mi?'],
-    yollar: [ ['Evet', ['Tek şok ver', 'Hemen 2 dk KPR']], ['Hayır', ['Hemen 2 dk KPR', 'Erken adrenalin']] ]
-  };
-  VIZ.lt01_als = (el) => kararAkisi(el, 'Arrest sürerken ritme göre şok kararı', [
-    { ...ritim, ad: 'VF / nabızsız VT', dal: 0, metin: 'Şoktan sonra ritmi yeniden kontrol etmeyi beklemeden basıya dönün. İki dakikalık KPR döngüsünün sonunda ritmi tekrar değerlendirin. [[L01 s. 5, 7]]' },
-    { ...ritim, ad: 'NEA / asistoli', dal: 1, metin: 'Basıyı hemen sürdürün ve mümkün olan en kısa sürede 1 mg adrenalin verin. Arrest sürerken her iki dalda da geri döndürülebilir nedenleri araştırıp tedavi edin. [[L01 s. 5, 8]]' }
-  ]);
+  VIZ.lt01_als = (el) => SEKIL.adim(el, {
+    baslik:'Ritim analizi, iki dakikalık KPR döngüsü ve ROSC', vb:[640,440], vbDar:[380,440], oto:false,
+    adimlar:[
+      ['VF / nabızsız VT','Tek şoktan sonra ritmi kontrol etmek için beklemeden basıya dönün. Üçüncü şoktan sonra adrenalin ve amiodaron verin. [[L01 s. 5, 7–8]]'],
+      ['NEA / asistoli','Basıyı hemen sürdürün ve mümkün olan en kısa sürede 1 mg adrenalin verin. Her iki dalda da geri döndürülebilir nedenleri araştırıp tedavi edin. [[L01 s. 5, 8]]'],
+      ['ROSC','Spontan dolaşım geri döndüğünde KPR döngüsünden çıkın. ABCDE ile değerlendirin ve arrestin nedenini tedavi edin. [[L01 s. 5]]']
+    ].map(([ad,metin],i)=>({ad,metin,ciz(S){
+      const {m,l,r,yazi,ok,karar,eylem}=akisPlani(S), devam=i!==2;
+      const a=S.dar?112:144, b=S.dar?78:100;
+      return yazi(m,20,'KPR · Defibrilatörü bağla')
+        + ok([ [m,27],[m,48] ]) + karar(m,99,['Şoklanabilir','ritim mi?'],devam)
+        + [l,r].map((x,j)=>{
+          const d=j?1:-1, on=i===j;
+          return ok([ [m+d*a,99],[m+d*(l+46),99],[m+d*(l+46),155],[x,155],[x,185] ],on)
+            + yazi(x,145,j?'Hayır':'Evet',on?'clin':'muted')
+            + eylem(x,211,j?['NEA / asistoli','Erken adrenalin']:['VF / nabızsız VT','Tek şok'],on,b*2)
+            + ok([ [x,235],[x,263],[m+d*30,263],[m+d*30,281] ],on);
+        }).join('')
+        + eylem(m,307,'Hemen 2 dk KPR',devam,192)
+        + ok([ [m-96,307],[9,307],[9,56],[m-55,56],[m-55,75] ],devam)
+        + yazi(m-139,346,'Ritme dön',devam?'clin':'muted')
+        + ok([ [m,331],[m,383] ],!devam) + yazi(m+49,363,'ROSC',!devam?'clin':'muted')
+        + eylem(m,409,'ABCDE · Nedeni tedavi et',!devam,238);
+    }}))
+  });
 
   const sonuclar = [
     { ad: 'Kalıcı ROSC', or: 0.89, alt: 0.80, ust: 0.99, yorum: 'IO önceliği ile kalıcı ROSC olasılığı daha düşük olabilir.' },
@@ -95,7 +118,8 @@
       return sonuclar.map((s, i) => {
         const y = Y(2.65 - i);
         const renk = i === +p.sonuc ? 'clin' : 'muted';
-        return S.t(X(0.78), y - 18, s.ad + ' · ' + sayi(s.or), { c: 'b k', renk })
+        return '<g style="paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round">'
+          + S.t(X(0.78), y - 18, s.ad + ' · ' + sayi(s.or), { c: 'b k', renk }) + '</g>'
           + S.cizgi([ [X(s.alt), y], [X(s.ust), y] ], { renk, w: 3 })
           + [s.alt, s.ust].map((n) => S.cizgi([ [X(n), y - 5], [X(n), y + 5] ], { renk })).join('')
           + S.kutu(X(s.or) - 5, y - 5, 10, 10, { r: 0, renk, dolgu: renk });
@@ -107,20 +131,27 @@
     }
   });
 
-  const tasi = {
-    giris: 'Nabızlı peri-arrest taşiaritmi',
-    soru: ['İnstabilite¹', 'var mı?'],
-    yollar: [ ['Evet', ['Senkronize', 'kardiyoversiyon']], ['Hayır', ['QRS genişliğini ve', 'düzenini değerlendir']] ]
-  };
-  const bradi = {
-    giris: 'Bradikardi · instabilite yok veya giderildi',
-    soru: ['Asistoli riski', 'var mı?'],
-    yollar: [ ['Evet', ['Geçici destek', 'Pacing için uzman çağır']], ['Hayır', ['Hastayı izle']] ]
-  };
-  VIZ.lt01_aritmi = (el) => kararAkisi(el, 'Peri-arrest aritmilerde tedavi yolunun seçimi', [
-    { ...tasi, ad: 'İnstabil taşiaritmi', dal: 0, metin: '¹ Şok, ağır veya süren hipotansiyonla senkop, miyokard iskemisi, ağır kalp yetersizliği ya da ROSC’nin hemen sonrası senkronize şok dalına yönlendirir. Bilinçli hastada sedasyon veya anestezi sağlayın. [[L01 s. 37]]' },
-    { ...tasi, ad: 'Stabil taşiaritmi', dal: 1, metin: 'QRS süresi 0,12 saniyenin altındaysa dar, bu değerde veya üstündeyse geniş QRS dalını izleyin. Her iki dalda da düzenli ve düzensiz ritimlerin tedavileri ayrılır. [[L01 s. 37]]' },
-    { ...bradi, ad: 'Yüksek riskli bradikardi', dal: 0, metin: 'Yakın zamanda asistoli, Mobitz II blok, geniş QRS’li tam blok veya 3 saniyeyi aşan ventriküler duraklama asistoli riski taşır. Geçici destek sağlarken transvenöz pacing için uzman yardımı isteyin. [[L01 s. 38]]' },
-    { ...bradi, ad: 'Düşük riskli bradikardi', dal: 1, metin: 'Yaşamı tehdit eden bulgu yoksa veya başlangıç tedavisine yeterli yanıt alınmışsa asistoli riskini değerlendirin. Risk bulgusu yoksa hastayı gözlemleyin. [[L01 s. 38]]' }
-  ]);
+  VIZ.lt01_aritmi = (el) => SEKIL.adim(el, {
+    baslik:'Nabızlı taşiaritmide QRS ve bradikardide asistoli riski',vb:[640,425],vbDar:[380,425],oto:false,
+    adimlar:[
+      ['İnstabil taşiaritmi','Şok, ağır veya süren hipotansiyonla senkop, miyokard iskemisi, ağır kalp yetersizliği veya ROSC’nin hemen sonrası senkronize şok dalına yönlendirir. Bilinçli hastada sedasyon veya anestezi sağlayın. [[L01 s. 37]]'],
+      ['Stabil · geniş QRS','QRS süresi 0,12 saniye veya üzerindeyse geniş QRS yolunu izleyin. Düzensiz ritimde preeksitasyonlu AF veya polimorfik VT olasılığını değerlendirin. [[L01 s. 37]]'],
+      ['Stabil · dar QRS','Dar ve düzenli taşiaritmide vagal manevralarla başlayın. Dar ve düzensiz ritimde atriyal fibrilasyon olasıdır. [[L01 s. 37]]'],
+      ['Bradi · yanıtsız','Uygun hastada 500 µg IV atropine yanıt yetersizse geçici destek sağlayın ve transvenöz pacing için uzman çağırın. Kalp naklinde veya geniş QRS ile yüksek dereceli AV blokta atropinden kaçının. [[L01 s. 10, 38]]'],
+      ['Bradi · risk var','Yakın zamanda asistoli, Mobitz II blok, geniş QRS’li tam blok veya 3 saniyeyi aşan ventriküler duraklama asistoli riski taşır. Geçici destekle birlikte transvenöz pacing planlayın. [[L01 s. 38]]'],
+      ['Bradi · risk yok','Yaşamı tehdit eden bulgu yoksa veya başlangıç tedavisine yeterli yanıt alınmışsa asistoli riskini değerlendirin. Risk bulgusu yoksa hastayı gözlemleyin. [[L01 s. 38]]']
+    ].map(([ad,metin],i)=>({ad,metin,ciz(S){
+      const {m,l,r,yazi,ok,ayrim,eylem}=akisPlani(S);
+      const bradi=i>=3, ilk=i%3===0;
+      return yazi(m,19,bradi?'Bradikardi · Başlangıç tedavisi sonrası':'Nabızlı taşiaritmi · ABCDE')
+        + ok([ [m,26],[m,45] ])
+        + ayrim(96,bradi?['Yanıt','yetersiz mi?']:['İnstabilite','var mı?'],ilk?0:1)
+        + eylem(l,195,bradi?['Geçici destek ver','Uzman çağır']:['Senkronize','kardiyoversiyon'],ilk)
+        + eylem(r,195,bradi?['Asistoli riskini','değerlendir']:['QRS süresini','ölç'],!ilk)
+        + ok([ [r,219],[r,235],[m,235],[m,243] ],!ilk)
+        + ayrim(294,bradi?['Risk bulgusu','var mı?']:['QRS','≥ 0,12 sn mi?'],ilk?null:i%3-1)
+        + eylem(l,393,bradi?['Geçici destek ver','Uzman çağır']:['Geniş QRS','Düzeni değerlendir'],i%3===1)
+        + eylem(r,393,bradi?'Hastayı izle':['Dar QRS','Düzeni değerlendir'],i%3===2);
+    }}))
+  });
 })();

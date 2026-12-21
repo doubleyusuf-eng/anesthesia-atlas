@@ -2,7 +2,7 @@
   'use strict';
   const VIZ = window.VIZ;
   const sec = (ad, liste) => ({id: 'durum', ad, liste: liste.map(ad => ({ad, d: ad}))});
-  const orta = {a: 'middle', c: 'k'};
+  
   const boyut = {vb: [640, 264], vbDar: [370, 264]};
   const esikler = [4, 5, 10];
   const bulgular = ['Signos centrales precoces', 'Confusión, coma, convulsiones', 'Toxicidad cardiovascular'];
@@ -78,40 +78,61 @@
       'Disopiramida': 'La prolongación del periodo refractario se acompaña de alargamiento del potencial de acción. [[K3 s. 251–252]]'
     }, true);
 
-  // Çift tabakanın her yaprağında kutupsal başlar sıvıya, kuyruklar içe bakar.
-  function zar(S) {
-    let svg = '';
-    for (let x = -144; x <= 144; x += 12) {
+  const grup = (x,y,icerik) => '<g transform="translate('+x+' '+y+')">'+icerik+'</g>';
+  function bicim(d, dolgu, renk='basic', w=2) {
+    return '<path d="'+d+'" fill="'+SEKIL.renk(dolgu)+'" stroke="'+SEKIL.renk(renk)+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+  }
+  // Zarın gözenek hizasındaki kesintisi protein tarafından doldurulur.
+  function zar(S, beta) {
+    let html = '';
+    const lipit = bicim('M-2 3l-1 6 2 5 -2 7 M2 3l2 8 -2 9','none','muted',1.4)
+      + S.daire(0,0,4.6,{dolgu:'basic-soft',renk:'basic',w:1.3});
+    for (let x=beta?60:48;x<=144;x+=12) {
       for (const yon of [-1,1]) {
-        const y = yon * 17;
-        svg += '<g transform="translate(' + x + ' ' + y + ') scale(1 ' + yon + ')">'
-          + '<path d="M-2 -3q-3 -4 0 -7l-2 -5 M2 -3l2 -5 -2 -6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>'
-          + S.daire(0,0,4,{dolgu:'basic-soft',renk:'basic',w:1.2}) + '</g>';
+        const y=4*Math.sin(x/34);
+        html+=grup(yon*x,y-23,lipit)+grup(yon*x,y+23,'<g transform="scale(1 -1)">'+lipit+'</g>');
       }
     }
-    return svg;
+    return html;
   }
-  function kanal(S,t,iceri,blok) {
-    let svg = zar(S);
-    for (const yon of [-1,1]) {
-      svg += '<g transform="scale(' + yon + ' 1)"><path d="M8 -7 C8 -19 17 -36 30 -32 Q44 -29 34 -16 Q28 -5 33 9 Q43 29 29 32 Q19 34 14 20 Q7 8 8 -7Z" fill="var(--c-basic-soft)" stroke="var(--c-basic)" stroke-width="2.5"/><path d="M26 -24 Q14 -5 24 21" fill="none" stroke="var(--c-basic)" stroke-width="3"/></g>';
+  const ilac = bicim('M-16 -3Q-12 -14 -4 -9L2 -5Q12 -12 16 -2Q19 6 9 9L2 6Q-10 16 -16 -3Z','clin','paper')
+    + bicim('M-10 -3l6 4 10 -3','none','paper',1.5);
+
+  function kanal(S,t,hcn,blok) {
+    let svg=zar(S,false);
+    const govde = bicim('M10 -7 C9 -26 23 -50 40 -43 C59 -36 41 -20 44 -8 S56 22 42 31 Q24 51 16 26 Q8 11 10 -7Z','basic-soft')
+      + bicim('M36 -30C14 -2 47 11 30 27','none','basic',8)
+      + bicim('M36 -31C14 -3 47 10 30 26','none','basic-soft',2)
+      + bicim('M22 -27Q10 -22 10 -4L14 12Q19 17 22 8L19 -7Z','basic')
+      + (hcn ? bicim('M20 32C10 53 35 66 51 52S51 25 40 32Q30 41 20 32Z','basic-soft')
+        + bicim('M27 44q9 10 19 -2','none','basic',4) : '');
+    svg+=govde+'<g transform="scale(-1 1)">'+govde+'</g>';
+    const yon=hcn?1:-1, son=blok?-17:82;
+    svg+=S.ok([ [0,-82*yon],[0,son*yon]],{renk:'basic',w:1.5});
+    const n=blok?2:5;
+    for(let i=0;i<n;i++){
+      const u=(t*(blok?1:.4)+i/n)%1;
+      svg+=grup(0,yon*S.lerp(-82,son,u),S.daire(0,0,6,{renk:'paper',dolgu:'basic'})
+        +bicim('M-2.5 0h5 M0 -2.5v5','none','paper',1.3));
     }
-    const dir = iceri ? 1 : -1;
-    const yol = [ [0,-53*dir], [0,blok ? -10*dir : 54*dir]];
-    svg += S.ok(yol,{renk:'basic',w:1.8}) + S.akis(yol,t,{n:blok ? 2 : 4,renk:'basic',r:3.8,hiz:.42});
-    if (blok) svg += '<path d="M-12 -4l7 -7 13 2 6 8 -8 7 -11 -2Z" fill="var(--c-clin)" stroke="var(--paper)" stroke-width="1.6"/>';
-    return svg;
+    if(blok) svg+=ilac;
+    return svg+S.t(18,-64,hcn?'Iƒ neta':'K⁺',{c:'b',renk:'basic'});
   }
-  function reseptor(S,blok) {
-    let svg = zar(S);
-    // Şematik yedi transmembran heliks ve bağlantı halkaları.
-    for (let i=0;i<7;i++) {
-      const x = -38 + i*12, yon = i%2 ? -1 : 1;
-      if (i<6) svg += '<path d="M'+x+' '+(yon*19)+' q6 '+(yon*19)+' 12 0" fill="none" stroke="var(--c-basic)" stroke-width="3"/>';
-      svg += '<g transform="translate('+x+' 0) rotate('+ (yon*6) +')"><rect x="-4" y="-22" width="8" height="44" rx="4" fill="var(--c-basic-soft)" stroke="var(--c-basic)" stroke-width="2"/></g>';
+
+  function reseptor(S,t,blok) {
+    let svg=zar(S,true);
+    // Birbirine halkalarla bağlanan heliksler. L izomeri bağlanma cebinde kalır.
+    for(let i=0;i<7;i++){
+      const x=-45+i*15, yon=i%2?-1:1;
+      if(i<6) svg+=grup(x,0,bicim('M0 '+yon*27+'q7.5 '+yon*25+' 15 0','none','basic',3));
+      let heliks='';
+      for(let y=-27;y<27;y+=9){
+        heliks+=grup(0,y,bicim('M-6 0Q-10 5 5 11Q10 7 6 3Z','basic-soft','basic',1.4));
+      }
+      svg+=grup(x,0,'<g transform="rotate('+yon*5+')">'+heliks+'</g>');
     }
-    if (blok) svg += '<path d="M-20 -23l9 -7 13 3 5 10 -8 6 -11 -2Z" fill="var(--c-clin)" stroke="var(--paper)" stroke-width="2"/>';
-    return svg;
+    const u=Math.min(1,t*1.6);
+    return svg+grup(blok?0:65+15*Math.sin(t),blok?-82+59*u:-65,ilac);
   }
   function pacemaker(x, yavas) {
     const egimSuresi = yavas ? .34 : .18;
@@ -121,38 +142,59 @@
     if (v < .28) return .39 + .48 * Math.sin(v/.28 * Math.PI/2);
     return .12 + .75 * (1 + Math.cos((v-.28)/.72 * Math.PI))/2;
   }
-  function mekanizma(el, tur, adlar, metin) {
-    const hcn = tur === 'HCN', beta = tur === 'Receptor β';
-    return SEKIL.sahne(el, {
-      vb: [640, 260], vbDar: [370, 420], baslik: tur + ' y potencial de membrana',
-      hareket: !beta, secenek: sec(beta ? 'Isómero' : 'Estado',adlar),
-      ciz(S,t,p) {
-        const blok = p.durum === adlar[1];
-        const cx = S.dar ? 185 : 156, cy = S.dar ? 96 : 123;
-        const x = S.dar ? 35 : 331, y = S.dar ? 240 : 60, w = S.dar ? 305 : 275, h = 110;
-        const ilac = beta || blok;
-        const dalga = (tedavi,kesik) => {
-          const pts = [];
-          for (let i=0;i<=220;i++) {
-            const u=i/220;
-            const v=hcn ? pacemaker(u,tedavi) : potansiyel(u,.035,.42,tedavi ? .94 : .72);
-            pts.push([x+w*u,y+h*(1-v)]);
-          }
-          return S.cizgi(pts,{renk:kesik ? 'muted' : ilac ? 'clin' : 'basic',kesik,w:kesik ? 1.8 : 3});
-        };
-        const mekanik = beta ? reseptor(S,blok) : kanal(S,t,hcn,blok);
-        let svg = '<g transform="translate('+cx+' '+cy+')">'+mekanik+'</g>';
-        svg += S.t(cx,cy-66,beta ? 'Receptor β' : hcn ? 'HCN · Iƒ neta' : 'Canal de K⁺', {a:'middle',c:'b'})
-          + S.t(cx-139,cy-32,'Extracelular',{c:'k m'}) + S.t(cx-139,cy+45,'Intracelular',{c:'k m'})
-          + S.t(cx,cy+78,blok ? (beta ? 'Bloqueo β' : 'Bloqueo del canal') : (beta ? 'Sin bloqueo β' : hcn ? 'Entrada' : 'Salida'),orta)
-          + S.t(x,y-16,hcn ? 'Potencial del nodo sinusal' : 'Potencial de acción',{c:'b k'})
-          + S.ok([ [x,y+2], [x,y+h], [x+w+4,y+h]],{renk:'muted',w:1.2})
-          + dalga(ilac,false);
-        if (ilac) svg += dalga(false,true);
-        return svg + S.t(x+w,y+h+20,'Tiempo',{a:'end',c:'k'})
-          + S.t(x,y+h+44,ilac ? 'Trazo discontinuo · basal' : 'Estado basal', {c:'k m'});
+
+  // Tüm süreler çizim oranlarıdır. İvabradinde yalnız faz 4 uzar.
+  function iz(S,t,hcn,etki) {
+    const renk=etki?'clin':'basic';
+    const X=u=>u*278, Y=v=>148-119*v;
+    const deger=(u,aktif)=>hcn?pacemaker(u,aktif):potansiyel(u,.035,.42,aktif ? .94:.72);
+    const dizi=aktif=>Array.from({length:281},(_,i)=>[X(i/280),Y(deger(i/280,aktif))]);
+    const once=dizi(false), simdi=dizi(etki);
+    let svg=S.t(0,0,hcn?'Potencial del nodo sinusal':'Potencial de acción',{c:'b'})
+      +S.ok([ [0,25],[0,149],[285,149]],{renk:'muted',w:1.3})
+      +S.t(281,169,'Tiempo',{c:'k',a:'end'});
+    if(etki&&!hcn) svg+=S.cizgi(simdi.concat(once.slice().reverse()),{dolgu:'clin-soft',renk:'none'});
+    if(etki) svg+=S.cizgi(once,{renk:'muted',kesik:true,w:2});
+    svg+=S.cizgi(simdi,{renk,w:3});
+    if(hcn){
+      const faz=etki ? .34:.18;
+      svg+=S.cizgi(simdi.slice(0,Math.floor(280*faz)+1),{renk:'accent',w:5})
+        +S.t(10,169,'Fase 4',{c:'b k',renk:'accent'});
+    }
+    const u=t/5;
+    svg+=S.cizgi([ [X(u),Y(deger(u,etki))],[X(u),149]],{renk,soluk:true})
+      +S.daire(X(u),Y(deger(u,etki)),5.5,{dolgu:renk,renk:'paper',w:2});
+    const sure=(aktif,y)=>{
+      const bas=hcn?(aktif ? .34:.18)+.16*.28:.12;
+      const son=hcn?bas+(aktif ? .5:.34):aktif ? .83:.61;
+      const r=aktif?renk:'muted';
+      return S.cizgi([ [X(bas),y-4],[X(bas),y+4]],{renk:r})
+        +S.cizgi([ [X(bas),y],[X(son),y]],{renk:r,kesik:!aktif,w:3})
+        +S.cizgi([ [X(son),y-4],[X(son),y+4]],{renk:r});
+    };
+    if(!etki) return svg+S.t(0,194,hcn?'Entre dos picos':'Periodo refractario',{c:'b k'})+sure(false,208)+S.t(0,250,'Estado basal',{c:'k',renk});
+    return svg+S.t(0,194,hcn?'Entre dos picos':'Periodo refractario',{c:'b k'})
+      +sure(false,208)+sure(true,222)
+      +ornek(S,0,250,'Estado basal',true)+ornek(S,150,250,'Acción de los fármacos',false);
+  }
+
+  function mekanizma(el,tur,adlar,metin) {
+    const hcn=tur==='HCN', beta=tur==='Receptor β';
+    return SEKIL.sahne(el,{
+      vb:[640,290],vbDar:[350,556],baslik:tur+' y potencial de membrana',
+      hareket:true,sure:5,secenek:sec(beta?'Isómero':'Estado',adlar),
+      ciz(S,t,p){
+        const blok=p.durum===adlar[1];
+        const ad=beta?'Receptor β':hcn?'Canal HCN':'Canal de K⁺';
+        const etiket=beta?(blok?'Bloqueo β':'Sin bloqueo β'):blok?'Bloqueo del canal':hcn?'Entrada neta':'Salida';
+        const zarKesiti=S.t(0,-107,ad,{a:'middle',c:'b'})
+          +S.t(-146,-51,'Extracelular',{c:'k m'})+S.t(-146,62,'Intracelular',{c:'k m'})
+          +(beta?reseptor(S,t,blok):kanal(S,t,hcn,blok))
+          +S.t(0,111,etiket,{a:'middle',c:'b',renk:blok?'clin':'basic'});
+        return grup(S.dar?175:155,S.dar?130:143,zarKesiti)
+          +grup(S.dar?34:340,S.dar?286:25,iz(S,t,hcn,beta||blok));
       },
-      metin: p => metin[adlar.indexOf(p.durum)]
+      metin:p=>metin[adlar.indexOf(p.durum)]
     });
   }
   VIZ.a15b_amio = el => mekanizma(el,'Canal de K⁺',['Estado basal','Amiodarona'],[

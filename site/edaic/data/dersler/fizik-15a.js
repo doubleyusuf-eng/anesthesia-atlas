@@ -43,7 +43,7 @@ SAYFALAR['dersler/fizik/15a'] = {
 <section class="wrap blk ders-sec" id="fk15a-kirilma">
   <h2>Işık havadan cama geçerken</h2>
   <p class="intro">Işık bir saydam ortamdan diğerine eğik geçtiğinde doğrultusu değişir. [[K6 s. 261–262]] Bir akvaryuma farklı açılardan bakınca balığın yer değiştirmiş gibi görünmesi, havuzun sığ, bardaktaki pipetin bükülmüş görünmesi kırılmanın sonuçlarıdır. [[K6 s. 261]]</p>
-  <div class="viz"><div class="viz-head"><h3>Geliş açısını değiştirin</h3></div><div data-viz="fk15a_snell"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Açılar kesikli normale göre ölçülür. [[K6 s. 262]] Kitaba göre camda ışık yavaşlar. [[K6 s. 261]] Şekil bunu, camdaki dalga cephelerini sıklaştırarak gösterir (şematik).</p></div>
+  <div class="viz"><div class="viz-head"><h3>Geliş açısını değiştirin</h3></div><div data-viz="fk15a_snell"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Açılar kesikli dikmeye göre ölçülür. Eğik kesikli çizgi, gelen ışının yön değiştirmeden izleyeceği yolu gösterir. [[K6 s. 262]] Kitaba göre camda ışık yavaşlar. [[K6 s. 261]] Şekil bunu, camdaki dalga cephelerini sıklaştırarak gösterir (şematik).</p></div>
   <div class="fk15a-kartlar">
     <div class="card"><h3>Kırılma indisi</h3><p><i>n</i> = <i>c</i>/<i>v</i>. [[K6 s. 261]] Burada <i>c</i> ışığın vakumdaki, <i>v</i> ise incelenen ortamdaki hızıdır (m/s). [[K6 s. 261]] Aynı birimde iki hızın oranı olan <i>n</i> boyutsuzdur. [[K6 s. 261]]</p></div>
     <div class="card"><h3>Hızdan indise</h3><p>Camda ışığın hızı vakumdaki hızın yaklaşık üçte ikisidir. [[K6 s. 261]] <i>v</i> ≈ 2<i>c</i>/3 olduğundan <i>n</i> ≈ <i>c</i>/(2<i>c</i>/3) = 1,5 bulunur. [[K6 s. 261]] Havada ışık vakumdakinden çok az yavaştır, dolayısıyla <i>n</i> yaklaşık 1’dir. [[K6 s. 261]]</p></div>
@@ -55,7 +55,7 @@ SAYFALAR['dersler/fizik/15a'] = {
 <section class="wrap blk ders-sec" id="fk15a-kritik">
   <h2>Işın hangi açıda dışarı çıkamaz?</h2>
   <p class="intro">Su altında maskeyle tam yukarı bakan bir dalgıç gökyüzünü görür. [[K6 s. 263]] Uzağa baktığında ise su yüzeyi ayna gibi davranır, deniz tabanındaki cisimleri yansıtabilir. [[K6 s. 263]]</p>
-  <div class="viz"><div class="viz-head"><h3>Camdan havaya giden ışını izleyin</h3></div><div data-viz="fk15a_esik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Camdaki kesikli eğik çizgiler kritik açıyı iki yönde gösterir. Aralarından yüzeye gelen ışın havaya geçer. Açılar Snell yasasıyla hesaplanır. [[K6 s. 261–264]]</p></div>
+  <div class="viz"><div class="viz-head"><h3>Camdan havaya giden ışını izleyin</h3></div><div data-viz="fk15a_esik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kesikli dikmeler yüzey normalini gösterir. Seçtiğiniz ışını hareketli noktalarla izleyin. Açılar cam ve hava için Snell yasasıyla hesaplanır. [[K6 s. 261–264]]</p></div>
   <ol class="iskelet"><li><b>Kritik açının altında.</b> Suyun içinden yüzeye dik doğrultuya yakın gelen ışın havaya çıkar. [[K6 s. 262–263]] Eğik gelen ışın sudan havaya geçerken normalden uzaklaşır. [[K6 s. 262]]</li>
     <li><b>Kritik açıda.</b> Kırılma açısı 90° olduğunda kırılan ışın ara yüzey boyunca yönelir. [[K6 s. 263]] Tam bu durumu sağlayan geliş açısına kritik açı (<i>θ</i><sub>k</sub>) denir. [[K6 s. 263]]</li>
     <li><b>Kritik açının üstünde.</b> Işın bütünüyle geldiği ortama döner (tam iç yansıma). [[K6 s. 261–263]] Bu durum camdan veya kırılma indisi havanınkinden büyük başka bir ortamdan havaya yönelen ışıkta da görülebilir. [[K6 s. 263]]</li></ol>

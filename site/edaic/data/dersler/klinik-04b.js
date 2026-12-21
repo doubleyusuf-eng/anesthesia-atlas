@@ -99,7 +99,7 @@ ${kl04bSekil('pak', 'Baypasta kayan PA kateteri', 'Balon hangi hacimde kamalaş�
 
 <section class="wrap blk ders-sec" id="kl04b-isi"><h2>İdrar, sıcaklık, laboratuvar ve cerrahi alan</h2>
 <p class="intro">Hasta uyutulduktan sonra idrar sondası ve birden çok sıcaklık probu yerleştirilir, her ölçüm yeri farklı bir sıcaklığı temsil eder. [[K7 s. 825–826]]</p>
-${kl04bSekil('isi', 'Sıcaklık ölçüm yeri seçin', 'Bir ölçüm yeri seçin: soğutma ve ısıtma boyunca o probun hangi sıcaklığı izlediğini görün. [[K7 s. 826]]', 'Şematik eğriler: kitap sayısal sıcaklık vermez, yalnız hangi probun neyi temsil ettiğini söyler.')}
+${kl04bSekil('isi', 'Sıcaklık nereden ölçülüyor?', 'Bir ölçüm bölgesi seçin. [[K7 s. 826]]', 'Soğutma ve yeniden ısıtma sırasında özofagus çekirdek sıcaklığını, mesane ve rektum ortalama vücut sıcaklığını yansıtır. [[K7 s. 826]]')}
 <p>Mesane, rektum, özofagus ve pulmoner arter sıcaklıkları çoğu zaman birlikte izlenir. [[K7 s. 826]] Soğutma ve ısıtma sırasında bu değerler birbirinden ayrılır, bu yüzden hangi probun neyi gösterdiğini bilmek gerekir. [[K7 s. 826]]</p>
 <table class="tbl"><thead><tr><th>Ölçüm yeri</th><th>Neyi temsil eder?</th></tr></thead><tbody>
 <tr><td>Mesane ya da rektum</td><td>Soğutma ve ısıtmada ortalama vücut sıcaklığı [[K7 s. 826]]</td></tr>
@@ -114,7 +114,7 @@ ${kl04bSekil('isi', 'Sıcaklık ölçüm yeri seçin', 'Bir ölçüm yeri seçin
 
 <section class="wrap blk ders-sec" id="kl04b-tee"><h2>TEE: prob, düzeyler ve kesitler</h2>
 <p class="intro">Çok düzlemli iki boyutlu TEE ameliyat sırasında kalbin anatomisi ve işlevi hakkında değerli bilgi verir. [[K7 s. 826]]</p>
-${kl04bSekil('prob', 'TEE probunun ucu', 'Probun hangi parçasıyla görüntüyü değiştirdiğinizi görmek için bir numaraya dokunun. [[K7 s. 830]]')}
+${kl04bSekil('prob', 'TEE probunun konumu ve ucu', 'Probun hangi parçasıyla görüntüyü değiştirdiğinizi görmek için bir numaraya dokunun. [[K7 s. 830]]')}
 <p>Prob ucu öne (antefleksiyon) ya da geriye (retrofleksiyon) bükülerek ve demet açısı 0° ile 180° arasında değiştirilerek her konumdan farklı görüntüler alınır. [[K7 s. 830]] Yapıları en iyi göstermek için prob ayrıca saat yönünde ya da tersine döndürülür. [[K7 s. 830]] Transvers görüntüde ekran hastanın sağını ve solunu, ön ve arkasını, sagittal görüntüde baş ve ayak yönünü ön ve arkayla birlikte gösterir. [[K7 s. 828]]</p>
 <p>TEE bölgesel ve global ventrikül bozukluklarını, boşluk boyutlarını, kapak anatomisini ve kalp içi havayı saptar. [[K7 s. 826–827]] Kardiyopleji için koroner sinüs kanülasyonunu doğrulamaya da yardım eder. [[K7 s. 827]] Üç boyutlu ekokardiyografi, başta kapaklar olmak üzere karmaşık anatomiyi daha iyi gösterir. [[K7 s. 827]] <a href="#/dersler/fizik/05b">Doppler etkisi →</a></p>
 ${kl04bSekil('kesit', 'Düzey ve açıya göre kesit', 'Bir düzey seçin ve demet açısını değiştirin: kitabın bu düzey ve açı için verdiği kesit yazılır. [[K7 s. 827–839]]', 'Yandan kesit ve eko görüntüleri şematiktir. Açı aralıkları ve Doppler sayıları kitabın verdiği değerlerdir.')}
@@ -163,7 +163,7 @@ ${kl04bSekil('aort', 'TEE ile aort ve kalan hava', 'Adımları izleyin: aortun h
 
 <section class="wrap blk ders-sec" id="kl04b-beyin"><h2>Beyin izlemi: EEG, TCD ve NIRS</h2>
 <p class="intro">Beyin izlemi anestezi derinliğini ve dolaşım durması öncesi elektriksel sessizliği gösterir, ama baypasa bağlı inmelerin çoğunu önceden haber vermez. [[K7 s. 839]]</p>
-${kl04bSekil('eeg', 'Soğuma, derinleşme ve pompa artefaktı', 'Kaydırıcıyı ilerletin: hipotermi ya da anestezi derinleştikçe EEG’nin aldığı biçimi izleyin, ham kayıttaki pompa artefaktını açın. [[K7 s. 839–840]]', 'EEG izleri şematiktir; genlik ve frekans değerleri kitaptan değildir.')}
+${kl04bSekil('eeg', 'Soğuma, derinleşme ve pompa artefaktı', 'Kaydırıcıyı ilerletin: hipotermi ya da anestezi derinleştikçe EEG’nin aldığı biçimi izleyin, pompayı açıp kapatın. [[K7 s. 839–840]]', 'İzler şematiktir. Üst iz beyin aktivitesini, alt iz ham kaydı gösterir. Bilgisayarlı işleme pompa artefaktını genellikle tanır. [[K7 s. 840]]')}
 <p>Şekildeki kaydırıcı soğumayı ya da anestezinin derinleşmesini temsil eder, her basamakta iz biraz daha yavaşlar ve düzleşir. [[K7 s. 839–840]] Ham kayıtta pompa artefaktı açıldığında düzenli sivri dalgalar eklenir, işlenmiş kayıt bunları ayıklar. [[K7 s. 840]]</p>
 <ul><li><b>İşlenmiş EEG.</b> Bilgisayarla işlenmiş kayıt anestezi derinliğini değerlendirmek için kullanılabilir. [[K7 s. 839]] İşlenmiş ya da ham EEG, beyin korunması umuduyla dolaşım durmasından önce ilaçla sağlanan tam elektriksel sessizliği doğrulamaya yarar. [[K7 s. 839]]</li>
 <li><b>Soğuma ve derinleşme.</b> Hipotermi ilerledikçe ya da anestezi derinleştikçe EEG önce yavaşlar, sonra baskılanma–boşalma (burst suppression) örüntüsüne geçer ve en sonunda izoelektrik olur. [[K7 s. 839–840]]</li>

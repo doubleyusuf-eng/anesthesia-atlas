@@ -10,7 +10,7 @@
   // Cepheler iki ortamda aynı frekanstadır. Sınırda faz süreklidir.
   function dalga(S, merkez, yon, gelen, aralik, faz, renk, kirp) {
     const ux = Math.sin(yon * rad), uy = -Math.cos(yon * rad);
-    const boy = 100, yariEn = 13 * Math.abs(uy);
+    const boy = gelen ? 80 : 108, yariEn = 13 * Math.abs(uy);
     const nokta = (d, h) => [merkez[0] + d * ux - h * uy, merkez[1] + d * uy + h * ux];
     const yonIsareti = gelen ? -1 : 1;
     const uzak = boy * yonIsareti, yakin = -boy * yonIsareti;
@@ -26,45 +26,58 @@
     return '<g clip-path="url(#' + kirp + ')">' + svg + S.ok([bas,son],{renk,w:2.4}) + '</g>';
   }
 
-  function isinlar(S, t, gelis, cikis, yansir, camdan) {
-    const x = S.w / 2, y = 142, sag = S.w - 8;
-    const nokta = (a, r) => [x + r * Math.sin(a * rad), y - r * Math.cos(a * rad)];
-    const yay = (a, b, r) => Array.from({length:41}, (_, i) => nokta(a + (b-a)*i/40,r));
-    const id = camdan ? 'fk15a-esik-' : 'fk15a-snell-';
-    const gelen = camdan ? 180 + gelis : -gelis;
-    const giden = camdan && !yansir ? cikis : 180 - cikis;
-    const merkez = [x,y];
-    let svg = '<defs><clipPath id="'+id+'hava"><rect x="8" y="34" width="'+(sag-8)+'" height="'+(y-34)+'"/></clipPath>' +
-      '<clipPath id="'+id+'cam"><rect x="8" y="'+y+'" width="'+(sag-8)+'" height="107"/></clipPath></defs>' +
-      S.kutu(8,y,sag-8,108,{r:0,dolgu:'basic-soft',renk:'line'}) +
-      S.t(12,23,'Aire · n ≈ 1',{c:'b'}) + S.t(12,273,'Vidrio · n ≈ 1,5',{c:'b'});
-    if (camdan) {
-      // İki kritik doğrultu arasında kalan cam içi gelişler havaya geçebilir.
-      svg += S.cizgi([merkez,...yay(180-kritik,180+kritik,98),merkez],
-        {dolgu:'ok-soft',renk:'none'});
-      for (const a of [180-kritik,180+kritik]) {
-        svg += S.cizgi([merkez,nokta(a,98)],{renk:'ok',kesik:true,w:1.2});
+  // Yerel koordinatlarda sıfır yukarıyı, 180° aşağıyı gösterir.
+  const polar = (a,r) => [r*Math.sin(a*rad), -r*Math.cos(a*rad)];
+  const yay = (a,b,r) => Array.from({length:33}, (_,i)=>polar(a+(b-a)*i/32,r));
+  function levha(S,id,x,y,w,h) {
+    return `<defs><linearGradient id="fk15a-${id}" x2="0" y2="1">
+      <stop stop-color="${S.renk('basic')}" stop-opacity=".27"/>
+      <stop offset=".09" stop-color="${S.renk('basic-soft')}"/>
+      <stop offset="1" stop-color="${S.renk('basic')}" stop-opacity=".13"/>
+      </linearGradient></defs>
+      <path d="M${x} ${y}h${w}v${h}h-${w}Z" fill="url(#fk15a-${id})"/>` +
+      S.cizgi([ [x,y],[x+w,y] ],{renk:'basic',w:1.6});
+  }
+  function snell(S,t,aci) {
+    const x=S.w/2, y=181, kirilma=Math.asin(Math.sin(aci*rad)/1.5)/rad;
+    const merkez=[0,0], cikis=180-kirilma;
+    let svg=levha(S,'levha',5,y,S.w-10,143) +
+      S.t(9,24,'Aire · n ≈ 1',{c:'b'}) +
+      S.t(S.w-9,24,'Incidencia '+derece(aci),{a:'end',c:'b',renk:'accent'}) +
+      S.t(9,348,'Vidrio · n ≈ 1,5',{c:'b'}) +
+      S.t(S.w-9,348,'Refracción '+derece(kirilma),{a:'end',c:'b',renk:'clin'}) +
+      `<g transform="translate(${x} ${y})"><defs>
+        <clipPath id="fk15a-ust"><rect x="-150" y="-145" width="300" height="145"/></clipPath>
+        <clipPath id="fk15a-alt"><rect x="-150" width="300" height="141"/></clipPath>
+      </defs>`;
+    // Aynı aralıklı iki ölçek üzerinde normalden sapmayı karşılaştır.
+    for(const bas of [0,180]){
+      svg+=S.cizgi(yay(bas,bas-90,119),{renk:'muted',w:1});
+      for(let d=0;d<=90;d+=5){
+        const a=bas-d;
+        svg+=S.cizgi([polar(a,119),polar(a,d%15?115:110)],{renk:'muted',w:1});
+        if(d && d%30===0 && d<90) svg+=S.t(...polar(a,143).map((v,i)=>v+5*i),d+'°',{a:'middle',c:'k m'});
       }
     }
-    svg += S.cizgi([ [8,y],[sag,y] ],{renk:'basic',w:2}) +
-      S.cizgi([ [x,32],[x,246] ],{renk:'muted',kesik:true,w:1.2}) +
-      S.t(x,23,'Normal',{a:'middle',c:'m'});
-    svg += dalga(S,merkez,gelen+180,true,camdan?15:22.5,t,'accent',id+(camdan?'cam':'aire'));
-    if (camdan && !yansir && cikis === 90) {
-      const son = nokta(90,105);
-      svg += S.ok([merkez,son],{renk:'clin',w:3}) + S.akis([merkez,son],t,{renk:'clin',n:3,r:3});
-    } else {
-      svg += dalga(S,merkez,giden,false,camdan&&!yansir?22.5:15,t,'clin',id+(camdan&&!yansir?'aire':'cam'));
+    svg+=S.cizgi([ [0,-145],[0,139] ],{renk:'muted',kesik:true,w:1.4})+
+      S.t(12,-119,'Normal',{c:'m k'})+
+      S.cizgi([merkez,polar(180-aci,105)],{renk:'muted',kesik:true,w:1.7});
+    for(const [a,b,r,renk] of [ [0,-aci,48,'accent'],[180,cikis,60,'clin'] ]){
+      svg+=S.cizgi([merkez,...yay(a,b,r),merkez],{renk:'none',dolgu:renk,soluk:true})+
+        S.cizgi(yay(a,b,r),{renk,w:2})+S.cizgi([polar(b,110),polar(b,122)],{renk,w:4});
     }
-    return svg + S.cizgi(yay(camdan?180:0,gelen,34),{renk:'accent',w:2}) +
-      S.cizgi(yay(camdan&&!yansir?0:180,giden,46),{renk:'clin',w:2}) +
-      (yansir ? '' : S.t(sag,23,(camdan?'Refracción':'Incidencia')+' '+derece(camdan?cikis:gelis),{a:'end',renk:camdan?'clin':'accent'})) +
-      S.t(sag,273,(camdan?(yansir?'Reflexión':'Incidencia'):'Refracción')+' '+derece(camdan&&!yansir?gelis:cikis),{a:'end',renk:camdan&&!yansir?'accent':'clin'});
+    svg+=dalga(S,merkez,180-aci,true,22.5,t,'accent','fk15a-ust')+
+      dalga(S,merkez,cikis,false,15,t,'clin','fk15a-alt');
+    // Döner kaynağın çıkış penceresi doğrudan geliş ışınına bakar.
+    return svg+`<g transform="rotate(${-aci}) scale(${Math.min(1,7*Math.cos(aci*rad))} 1)">
+      <path d="M-10 -84V-103L-7 -108H7L10 -103V-84L7 -80H-7Z" fill="${S.renk('muted')}" stroke="${S.renk('ink')}"/>
+      <path d="M-6 -102V-86M-1 -102V-86" stroke="${S.renk('paper')}" opacity=".55" stroke-width="2"/>
+      <ellipse cy="-80" rx="8" ry="3" fill="${S.renk('accent')}"/></g></g>`;
   }
   VIZ.fk15a_snell = el => SEKIL.sahne(el, {
-    baslik: 'Rayo que pasa del aire al vidrio', hareket: true, vb: [510, 287], vbDar: [346, 287],
+    baslik: 'Rayo que pasa del aire al vidrio', hareket: true, vb: [480, 360], vbDar: [350, 360],
     param: [{ id: 'aci', ad: 'Ángulo de incidencia', min: 0, max: 89, adim: 1, deger: 30, birim: '°' }],
-    ciz: (S, t, p) => isinlar(S, t, p.aci, Math.asin(Math.sin(p.aci * rad) / 1.5) / rad, false, false),
+    ciz: (S, t, p) => snell(S,t,p.aci),
     metin: p => 'Incidencia ' + derece(p.aci) + ' · Refracción ' + derece(Math.asin(Math.sin(p.aci * rad) / 1.5) / rad) +
       ' (aire ≈ 1, vidrio ≈ 1,5). [[K6 s. 261–262]]'
   });
@@ -79,13 +92,34 @@
     const gelis = kritik / 2;
     return { gelis, cikis: Math.asin(1.5 * Math.sin(gelis * rad)) / rad, yansir: false };
   }
+  // Her deneyin ara yüzü aynı ölçekte. Mobilde okumalar ışının sağında.
+  function deney(S,t,i,secili) {
+    const {gelis,cikis,yansir}=esikIsini(esikler[i]);
+    const etkin=secili===esikler[i], x=S.dar?103:108+i*216, y=S.dar?91+i*184:129;
+    const ad=['Refracción','Ángulo crítico','Reflexión total'][i];
+    const tx=S.dar?166:0, ty=S.dar?-42:-103;
+    const aci=yansir?180-cikis:cikis, gelen=polar(180+gelis,78), giden=polar(aci,86);
+    const merkez=[0,0], renk=etkin?'clin':'muted';
+    let svg=`<g transform="translate(${x} ${y})">`+
+      levha(S,'cam-'+i,-99,0,198,83)+
+      S.t(tx,ty,ad,{...ortala,renk:etkin?'clin':'ink'})+
+      S.t(tx,S.dar?30:110,'Incidencia '+derece(gelis),{a:'middle',renk:'accent'})+
+      S.t(tx,S.dar?54:134,(yansir?'Reflexión ':'Salida ')+derece(cikis),{a:'middle',renk:'clin'})+
+      S.cizgi([ [0,-82],[0,81] ],{kesik:true,renk:'muted',w:1.3})+
+      S.cizgi(yay(180,180+gelis,33),{renk:'accent'})+
+      S.cizgi(yay(yansir?180:0,aci,39),{renk:'clin'});
+    if(!i || S.dar) svg+=S.t(-92,-60,'Aire',{c:'m k'})+S.t(-92,18,'Vidrio',{c:'m k'});
+    for(const [a,b,c] of [ [gelen,merkez,'accent'],[merkez,giden,'clin'] ]){
+      svg+=S.cizgi([a,b],{renk:c,w:etkin?11:6,soluk:true})+
+        S.ok([a,b],{renk:c,w:etkin?3:1.8});
+      if(etkin) svg+=S.akis([a,b],t,{renk:c,n:3,hiz:0.38,r:3.6});
+    }
+    return svg+S.daire(0,0,4,{renk,dolgu:'paper',w:2})+'</g>';
+  }
   VIZ.fk15a_esik = el => SEKIL.sahne(el, {
-    baslik: 'Ángulo crítico en el paso del vidrio al aire', hareket: true, vb: [510, 287], vbDar: [346, 287],
+    baslik: 'Ángulo crítico en el paso del vidrio al aire', hareket: true, vb: [648, 279], vbDar: [342, 552],
     secenek: secim('Elija el ángulo de incidencia', esikler),
-    ciz: (S, t, p) => {
-      const a = esikIsini(p.secili);
-      return isinlar(S, t, a.gelis, a.cikis, a.yansir, true);
-    },
+    ciz: (S,t,p) => esikler.map((_,i)=>deney(S,t,i,p.secili)).join(''),
     metin: p => {
       const a = esikIsini(p.secili);
       const sonuc = a.yansir ? 'El rayo se refleja por completo hacia el vidrio' :

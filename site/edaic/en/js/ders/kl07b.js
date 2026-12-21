@@ -157,65 +157,67 @@
   });
 
   /* ======================= 2) Fokal / global iskemi: aksiyel beyin kesiti ======================= */
-  const BEYIN = [ [130, 6], [178, 14], [222, 44], [246, 100], [252, 160], [244, 222], [218, 272], [176, 296], [130, 300], [84, 296], [42, 272], [16, 222], [8, 160], [14, 100], [38, 44], [82, 14] ];
   const blob = (cx, cy, r, tohum) => Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2, rr = r * (0.82 + 0.3 * rnd(tohum + i)); return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 1.15]; });
-  function korumaCiz(S, t, p) {
-    const dar = S.dar, m = dar ? harita(58, 8, 0.94) : harita(24, 12, 1), X = m.x, Y = m.y, k = m.k;
-    const mod = p.tip, don = mod === 'a' ? sm(t / 5) : 0;
-    const bd = egri(m.p(BEYIN), true);
-    let s = `<defs><clipPath id="kl07b-beyin-kirp"><path d="${bd}"/></clipPath></defs>`;
-    s += P(S, bd, { dolgu: 'paper', renk: 'ink', w: 2.4 });
-    s += `<g clip-path="url(#kl07b-beyin-kirp)">`;
-    if (mod === 'g') {
-      s += P(S, bd, { dolgu: 'crit-soft', op: 0.55 + 0.15 * Math.sin(t * 2) });
-    } else {
-      s += P(S, egri(m.p(blob(66, 158, 56, 3)), true), { dolgu: don ? 'ok-soft' : 'warn-soft', renk: don ? 'ok' : 'warn', w: 1.5, kesik: '5 4', op: 0.9 });
-      if (don < 1) s += P(S, egri(m.p(blob(66, 158, 56, 3)), true), { dolgu: 'warn-soft', op: (1 - don) * 0.9 });
-      s += P(S, egri(m.p(blob(56, 160, 27, 9)), true), { dolgu: 'crit-soft', renk: 'crit', w: 1.6 });
+  // Aynı yarımküre konturunu aksiyel kesitte ve dolaşımın arka planında kullan.
+  function yarim(S, renk) {
+    const dis = 'M128 34 C126 3 105 3 93 13 Q68 8 60 30 Q38 29 35 54 Q14 65 21 87 Q4 99 13 122 Q-2 142 11 159 Q1 180 16 193 Q8 216 28 227 Q22 249 45 257 Q50 279 72 278 Q87 303 103 290 Q125 302 128 272Z';
+    let s = P(S, dis, {dolgu:renk, renk:'muted', w:1.6});
+    for (const d of [
+      'M93 13Q80 26 97 38T104 62 M60 30Q56 51 73 50T86 65',
+      'M35 54Q28 77 51 74T65 98 M21 87Q26 101 43 96',
+      'M13 122Q35 133 46 114 M11 159Q22 144 36 154T60 146',
+      'M16 193Q29 177 48 180 M28 227Q48 230 46 212T67 196',
+      'M45 257Q71 258 66 231 M72 278Q97 269 90 247 M103 290Q119 268 109 252',
+      'M128 67Q112 80 103 72 M128 224Q110 239 97 225'
+    ]) s += P(S,d,{renk:'muted',w:3,op:0.42});
+    return s;
+  }
+  function beyin(S, sol, sag) {
+    return yarim(S,sol) + '<g transform="translate(260 0) scale(-1 1)">' + yarim(S,sag) + '</g>';
+  }
+  // Eritrositlerin uzun eksenini akım yoluna teğet tut.
+  function kan(S, yol, t, n, hiz, r, renk = 'crit') {
+    let s = '';
+    for (let i=0;i<n;i++) {
+      const u=(t*hiz+i/n)%1, [x,y]=S.boyunca(yol,u), [a,b]=S.boyunca(yol,Math.min(1,u+0.01));
+      s += elips(S,x,y,r,r*0.59,{dolgu:renk,r:Math.atan2(b-y,a-x)*180/Math.PI});
     }
-    s += '</g>';
-    /* sulkuslar, fissür, ventriküller */
-    BEYIN.forEach((q, i) => {
-      if (i === 0 || i === 8) return;
-      const cx = 130, cy = 153, a = [cx + (q[0] - cx) * 0.94, cy + (q[1] - cy) * 0.94], b = [cx + (q[0] - cx) * 0.8, cy + (q[1] - cy) * 0.8];
-      const nx = -(b[1] - a[1]) * 0.35, ny = (b[0] - a[0]) * 0.35;
-      s += P(S, egri(m.p([a, [(a[0] + b[0]) / 2 + nx, (a[1] + b[1]) / 2 + ny], b])), { renk: 'muted', w: 1.3, op: 0.55 });
-    });
-    s += S.cizgi(m.p([ [130, 6], [130, 70] ]), { renk: 'muted', w: 1.6 }) + S.cizgi(m.p([ [130, 236], [130, 300] ]), { renk: 'muted', w: 1.6 });
-    const vent = [ [120, 92], [104, 116], [98, 156], [104, 196], [120, 214] ];
-    s += P(S, egri(m.p(vent)), { renk: 'muted', w: 5 * k, op: 0.3 }) + P(S, egri(m.p(vent.map((q) => [260 - q[0], q[1]]))), { renk: 'muted', w: 5 * k, op: 0.3 });
-    /* MCA ve dalları */
-    const mca = [ [124, 152], [100, 148], [74, 144], [50, 150], [30, 156] ], d1 = [ [74, 144], [56, 124], [36, 112] ], d2 = [ [74, 144], [60, 170], [40, 190] ];
-    const akYok = mod === 'g';
-    [mca, d1, d2].forEach((v) => { s += damar(S, m.p(v), 7 * k + 1.5, 'crit', akYok ? 0.45 : 1); });
-    s += damar(S, m.p([ [124, 152], [130, 152], [136, 152] ]), 7 * k + 1.5, 'crit', akYok ? 0.45 : 1);
-    if (mod === 't') {
-      s += elips(S, X(98), Y(148), 8 * k, 5 * k, { dolgu: 'ink', renk: 'ink', op: 0.85 });
-      s += S.akis(m.p([ [134, 152], [104, 148] ]), t, { renk: 'crit', n: 2, hiz: 0.4, r: 2.6 * k + 0.6 });
-    } else if (mod === 'a') {
-      s += S.cizgi(m.p([ [88, 143], [92, 152], [96, 143], [100, 152], [104, 143], [108, 152] ]), { renk: 'muted', w: 1.4 });
-      [mca, d1, d2].forEach((v, i) => { s += S.akis(m.p(i ? v : [ [134, 152], ...v ]), t, { renk: 'crit', n: 3, hiz: 0.35, r: 2.6 * k + 0.6 }); });
+    return s;
+  }
+  function korumaCiz(S,t,p) {
+    const global=p.tip==='g', acik=p.tip==='a', don=acik?sm(t/3):0;
+    let s='<g transform="translate('+(S.dar?50:18)+' 6)">';
+    s+=beyin(S,global?'crit-soft':'basic-soft',global?'crit-soft':'basic-soft');
+    for (const ters of [false,true]) {
+      const dur=global || (!ters && !acik);
+      s+=ters?'<g transform="translate(260 0) scale(-1 1)">':'<g>';
+      s+=P(S,'M121 102Q94 95 88 75C83 97 107 109 99 133Q107 163 86 206Q106 201 119 166Z',{dolgu:'muted',op:0.55});
+      if (!ters && !global) {
+        for (const [renk,op] of [ ['warn',1-don],['ok',don] ]) {
+          s+=P(S,'M23 112C36 68 75 77 84 110S100 203 65 227Q22 238 20 181Z',{dolgu:renk+'-soft',renk,op,kesik:'4 3'});
+        }
+        s+=P(S,'M30 132Q48 109 65 125C86 149 69 195 43 187Q21 171 30 132Z',{dolgu:'crit',op:0.65});
+      }
+      const ana=[ [116,151],[90,150],[67,144],[44,150],[23,142] ];
+      const yollar=[ana,[ [67,144],[54,115],[40,103] ],[ [67,144],[58,169],[39,198] ],[ [54,115],[60,94],[56,74] ],[ [58,169],[74,183],[75,211] ],[ [44,150],[35,164],[27,168] ]];
+      yollar.forEach((y,i)=>{
+        s+=damar(S,y,i===0?11:i<3?7:5,dur?'muted':'crit');
+        if (!dur) s+=kan(S,y,t,i?2:4,0.46,i?2.4:4);
+      });
+      if (!ters && p.tip==='t') s+=P(S,'M83 146q4 -5 8 0t5 7q-6 6 -14 0Z',{dolgu:'ink'});
+      s+='</g>';
     }
-    /* panel */
-    const px = dar ? 18 : 318, pw = dar ? 324 : 262, py = dar ? Y(300) + 26 : 34;
-    s += S.t(px, py, 'Regional flow (mL/100 g/min)', { c: 'k b' });
-    const sx = (v) => px + v / 30 * pw, by = py + 44;
-    s += dikd(S, sx(0), by, sx(10) - sx(0), 16, { r: 0, dolgu: 'crit-soft' }) + dikd(S, sx(10), by, sx(15) - sx(10), 16, { r: 0, dolgu: 'warn-soft' }) + dikd(S, sx(15), by, sx(30) - sx(15), 16, { r: 0, dolgu: 'ok-soft' });
-    s += S.ok([ [sx(0), by + 22], [sx(30), by + 22] ], { renk: 'muted', w: 1.4 });
-    [0, 10, 15].forEach((v) => { s += S.cizgi([ [sx(v), by], [sx(v), by + 26] ], { renk: 'ink', w: 1.2 }) + S.t(sx(v), by + 42, String(v), { ...ORTA, c: 'k' }); });
-    s += S.t(sx(30), by + 42, 'higher', { a: 'end', c: 'k m' });
-    const isaret = (v, ad, renk, sira) => { const x = sx(v); return `<path d="M${f(x)} ${f(by - 2)}l-6 -9h12z" style="fill:${S.renk(renk)}"/>` + S.t(x, by - 14 - sira * 0, ad, { ...ORTA, c: 'k b', renk }); };
-    const iy = by + 64;
-    if (mod === 'g') {
-      s += isaret(3, 'whole brain', 'crit', 0);
-      s += dikd(S, px, iy, pw, 64, { r: 10, dolgu: 'paper', renk: 'line' }) + S.t(px + 12, iy + 22, 'Circulatory arrest', { c: 'k b' }) + S.t(px + 12, iy + 50, 'or severe hypoxia', { c: 'k b' });
-      const ex = px + pw * 0.58, ew = pw * 0.38;
-      s += S.cizgi([ [ex, iy + 20], [ex + ew, iy + 20] ], { renk: 'crit', w: 2 }) + S.t(ex + ew, iy + 54, 'SpO₂ ↓', { a: 'end', c: 'b', renk: 'crit' });
-    } else {
-      s += isaret(5, 'focus', 'crit', 0) + isaret(12 + 13 * don, don > 0.5 ? 'recovers' : 'penumbra', don > 0.5 ? 'ok' : 'warn', 0);
-      const lj = [ ['crit', 'Severely damaged core'], [don > 0.5 ? 'ok' : 'warn', don > 0.5 ? 'Recovering penumbra' : 'Penumbra: viable, function impaired'] ];
-      lj.forEach((l, i) => { s += dikd(S, px, iy + i * 28, 18, 18, { r: 4, dolgu: l[0] + '-soft', renk: l[0] }) + S.t(px + 26, iy + 14 + i * 28, l[1], { c: 'k' }); });
-      s += S.t(px, iy + 76, mod === 't' ? 'Thrombus in MCA: flow stops' : 'Vessel reopened and stented: flow returns', { c: 'k b', renk: mod === 't' ? 'crit' : 'ok' });
+    s+='</g>';
+    const x=S.dar?30:312,y=S.dar?328:54,w=S.dar?300:264;
+    s+=S.t(x,y,global?'Circulatory arrest':acik?'Flow restored':'Middle cerebral artery occluded',{c:'b'});
+    const d=[ [x+6,y+42],[x+w-6,y+42] ];
+    s+=damar(S,d,35);
+    if (!global) s+=kan(S,p.tip==='t'?[d[0],[x+w*.39,y+42]]:d,t,acik?10:4,.32,8);
+    if (p.tip==='t') s+=P(S,egri(blob(x+w*.46,y+42,14,4),true),{dolgu:'ink'});
+    s+=S.t(x,y+96,'Flow (mL/100 g/min)',{c:'k b'});
+    for (const [i,v,ad,renk] of [ [0,15,'Penumbra','warn'],[1,10,'Pump failure','crit'] ]) {
+      const yy=y+126+i*35;
+      s+=S.t(x,yy,'&lt;'+v,{c:'b',renk})+S.cizgi([ [x+45,yy-5],[x+45+v*4,yy-5] ],{renk,w:7})+S.t(x+118,yy,ad,{c:'k b'});
     }
     return s;
   }
@@ -223,9 +225,9 @@
     vb: [600, 325], vbDar: [360, 520], hareket: true, sure: 9, baslik: 'Focal and global ischaemia: core, penumbra and flow thresholds',
     secenek: { id: 'tip', ad: 'Ischaemia', liste: [{ d: 't', ad: 'Focal: vessel occluded' }, { d: 'a', ad: 'Focal: flow restored' }, { d: 'g', ad: 'Global' }] },
     ciz: korumaCiz,
-    metin: (p) => p.tip === 'g' ? O().koruma[1]
+    metin: (p) => (p.tip === 'g' ? O().koruma[1]
       : p.tip === 'a' ? 'An occluded vessel can sometimes be reopened and stented. [[K7 s. 1096]] If further damage is limited and normal flow returns quickly, the penumbra can recover completely; the severely damaged core remains. [[K7 s. 1096]]'
-      : O().koruma[0]
+      : O().koruma[0]) + ' Ion pumps fail when flow falls below 10 mL/100 g/min. [[K7 s. 1095]]'
   });
 
   VIZ.kl07b_koruma_res = (el) => SEKIL.cizim(el, {
@@ -237,7 +239,7 @@
       en: 1024, boy: 1372,
       noktalar: [
         { x: 745, y: 645, ad: 'Severely damaged core', metin: 'When blood flow falls below 10 mL/100 g/min the ion pumps fail and irreversible infarction develops. [[K7 s. 1095–1096]]' },
-        { x: 740, y: 815, ad: 'Penumbra', metin: 'In this peripheral zone, where flow is below 15 mL/100 g/min, function is lost but the tissue is still viable and can be protected. [[K7 s. 1096]]' },
+        { x: 740, y: 795, ad: 'Penumbra', metin: 'In this peripheral zone, where flow is below 15 mL/100 g/min, function is lost but the tissue is still viable and can be protected. [[K7 s. 1096]]' },
         { x: 858, y: 572, ad: 'Middle cerebral artery with thrombus', metin: 'If the occluded vessel is reopened and flow quickly returns to normal, the penumbra can recover completely. [[K7 s. 1096]]' },
         { x: 265, y: 695, ad: 'Intact contralateral hemisphere', metin: 'In focal ischaemia the contralateral hemisphere is spared, whereas in global ischaemia the whole brain is affected. [[K7 s. 1096]]' }
       ]
@@ -486,7 +488,7 @@
     return s;
   }
   VIZ.kl07b_yol = (el) => SEKIL.sahne(el, {
-    vb: [600, 345], vbDar: [360, 600], hareket: true, sure: 60, baslik: 'Evoked potential pathways and the effect of volatile anaesthetic on the recording',
+    vb: [600, 345], vbDar: [360, 606], hareket: true, sure: 60, baslik: 'Evoked potential pathways and the effect of volatile anaesthetic on the recording',
     secenek: { id: 'yol', ad: 'Response', liste: [{ d: 's', ad: 'Somatosensory' }, { d: 'm', ad: 'Motor' }, { d: 'i', ad: 'Brainstem auditory' }, { d: 'g', ad: 'Visual' }] },
     param: [{ id: 'mac', ad: 'Volatile anaesthetic', min: 0, max: 1.5, adim: 0.1, deger: 0.5, birim: 'MAC' }],
     ciz: yolCiz,
@@ -510,104 +512,101 @@
     a2: [ [140, 98], [138, 70], [134, 40], [128, 14] ], acom: [ [140, 98], [160, 98] ],
     sant: [ [90, 318], [66, 298], [58, 258], [68, 222], [104, 204] ]
   };
-  function klempCiz(S, t, p) {
-    const dar = S.dar, yon = p.yon, kol = p.kol, c = cl((kol - 10) / 70, 0, 1), sant = yon === 'sh';
-    const m = dar ? harita(30, 6, 1) : harita(14, 8, 1), X = m.x, Y = m.y, k = m.k;
-    const perf = sant ? 1 : c;
-    let s = '';
-    /* aynı taraf hemisfer bölgesi */
-    s += P(S, egri(m.p([ [146, 8], [92, 6], [30, 34], [6, 104], [18, 186], [70, 208], [118, 196], [146, 150] ]), true), { dolgu: perf > 0.55 ? 'ok-soft' : perf > 0.3 ? 'warn-soft' : 'crit-soft', op: 0.6 });
-    s += P(S, egri(m.p(AY([ [146, 8], [92, 6], [30, 34], [6, 104], [18, 186], [70, 208], [118, 196], [146, 150] ])), true), { dolgu: 'basic-soft', op: 0.35 });
-    const dw = 9 * k + 2, kw = 6 * k + 2;
-    const ciz = (a, w) => damar(S, m.p(a), w);
-    ['cca', 'ica'].forEach((z) => { s += ciz(W[z], dw) + ciz(AY(W[z]), dw); });
-    s += ciz(W.eca, kw) + ciz(AY(W.eca), kw) + ciz(W.va, kw) + ciz(AY(W.va), kw) + ciz(W.bas, dw);
-    ['pca', 'pcom', 'mca', 'a1', 'a2'].forEach((z) => { s += ciz(W[z], kw) + ciz(AY(W[z]), kw); });
-    s += ciz(W.acom, kw);
-    /* klempler */
-    const klemp = (x, y, r) => `<g transform="rotate(${r} ${f(X(x))} ${f(Y(y))})">${dikd(S, X(x) - 16 * k, Y(y) - 5 * k, 32 * k, 4 * k, { r: 2, dolgu: 'ink' })}${dikd(S, X(x) - 16 * k, Y(y) + 1 * k, 32 * k, 4 * k, { r: 2, dolgu: 'ink' })}</g>`;
-    s += klemp(92, 300, 0) + klemp(72, 246, 50);
+  function klempCiz(S,t,p) {
+    const sant=p.yon==='sh', dar=S.dar;
+    let s='<g transform="translate('+(dar?30:20)+' 12)">';
+    s+='<g transform="translate(0 -5) scale(1.154 .74)" opacity=".52">'+beyin(S,'accent-soft','basic-soft')+'</g>';
+    const on=[...AY(W.cca),...AY(W.ica).slice(1),...AY(W.a1).slice(1),[140,98],[128,112],...W.mca];
+    const arka=[...W.va,...W.bas.slice(1),[132,166],[124,166],[118,150],...W.mca];
+    const bypass=[ [92,338],...W.sant,[107,182],[110,152],...W.mca];
+    // Ön ve arka bağlantıların birleştiği yerde lümen kesintisiz kalsın.
+    const yollar=[ [W.bas,12],[W.acom,9] ];
+    for (const a of [v=>v,AY]) {
+      for (const ad of ['cca','ica','eca','va','pca','pcom','mca','a1','a2'])
+        yollar.push([a(W[ad]),({cca:15,ica:13,pcom:8,mca:11})[ad]||9]);
+      for (const dal of [
+        [ [66,122],[61,98],[42,83],[39,62] ],[ [61,98],[80,77],[79,47] ],
+        [ [40,126],[28,109],[13,107] ],[ [40,126],[36,146],[21,160] ],
+        [ [138,70],[112,62],[101,37] ],[ [86,182],[71,168],[58,164] ],
+        [ [62,236],[43,236],[32,221] ]
+      ]) yollar.push([a(dal),5]);
+    }
+    for (const bord of [true,false]) for (const [pts,w] of yollar)
+      s+=P(S,egri(pts),{renk:bord?'crit':'crit-soft',w:bord?w:w-3});
+    for (const [x,y,r] of [ [92,300,0],[72,246,47] ]) {
+      s+='<g transform="translate('+x+' '+y+') rotate('+r+')">'+
+        P(S,'M17 -4H-15L-32 -12L-35 -8L-20 0L-35 8L-32 12L-15 4H17V1H-13V-1H17Z',{dolgu:'muted',renk:'ink',w:1})+
+        nokta(S,-17,0,3,'paper')+'</g>';
+    }
+    s+=kan(S,[...AY(W.cca),...AY(W.ica).slice(1),...AY(W.mca).slice(1)],t,10,.18,4);
+    s+=kan(S,[...AY(W.va),...W.bas.slice(1),...AY(W.pca).slice(1)],t,8,.19,3);
     if (sant) {
-      s += P(S, egri(m.p(W.sant)), { renk: 'clin', w: 6 * k + 2 }) + P(S, egri(m.p(W.sant)), { renk: 'paper', w: 2.4 * k + 1 });
-      s += S.akis(m.p([...W.sant, [107, 182], [110, 152], [114, 132], [92, 128], [66, 122], [40, 126]]), t, { renk: 'crit', n: 6, hiz: 0.28, r: 3 * k + 0.8 });
+      s+=damar(S,W.sant,13,'clin')+kan(S,bypass,t,11,.22,4,'clin');
     } else {
-      /* geri akım: güdük basıncı ölçümü */
-      s += S.cizgi(m.p([ [96, 262], [66, 262], [52, 280] ]), { renk: 'ink', w: 1.6 }) + nokta(S, X(96), Y(262), 3.5, 'ink') + dikd(S, X(38), Y(280), 28 * k, 12 * k, { r: 3, dolgu: 'paper', renk: 'ink', w: 1.4 });
-      const n = 1 + Math.round(4 * c), hz = 0.12 + 0.3 * c;
-      s += S.akis(m.p([...AY(W.ica).slice(2), [186, 132], [172, 112], [160, 98], [140, 98], [128, 112], [114, 132], [92, 128], [66, 122], [40, 126]]), t, { renk: 'accent', n, hiz: hz * 0.6, r: 3 * k + 0.8 });
-      s += S.akis(m.p([ [150, 196], [150, 168], [132, 166], [124, 166], [118, 150], [114, 132], [110, 152], [107, 182], [104, 214], [100, 246] ]), t, { renk: 'accent', n, hiz: hz * 0.7, r: 3 * k + 0.8 });
+      s+=kan(S,on,t,12,.17,3.6,'accent')+kan(S,arka,t,9,.2,3,'accent');
     }
-    s += S.akis(m.p([...AY(W.cca), ...AY(W.ica).slice(1), [208, 128], [234, 122], [260, 126]]), t, { renk: 'crit', n: 5, hiz: 0.22, r: 3 * k + 0.8 });
-    s += S.akis(m.p([...W.va, ...W.bas.slice(1), [168, 166], [188, 170], [214, 182]]), t, { renk: 'crit', n: 3, hiz: 0.25, r: 3 * k + 0.8 });
-    /* etiketler */
-    s += S.t(X(150), Y(120), 'ACom', { ...ORTA, c: 'k b', renk: 'accent' }) + S.t(X(100), Y(156), 'PCom', { a: 'end', c: 'k b', renk: 'accent' })
-      + S.t(X(30), Y(116), 'MCA', { c: 'k' }) + S.t(X(124), Y(20), 'ACA', { a: 'end', c: 'k' }) + S.t(X(56), Y(214), 'PCA', { c: 'k' })
-      + S.t(X(158), Y(206), 'Basilar', { c: 'k' }) + S.t(X(80), Y(338), 'Right', { a: 'end', c: 'k b' }) + S.t(X(220), Y(330), 'Left', { c: 'k b' })
-      + S.t(X(78), Y(318), 'Clamp', { a: 'end', c: 'k b' });
-    if (!sant) s += S.t(X(30), Y(258), 'Stump', { ...ORTA, c: 'k b' });
-    else s += S.t(X(50), Y(262), 'Shunt', { a: 'end', c: 'k b', renk: 'clin' });
-    /* izlem paneli */
-    const px = dar ? 16 : 334, pw = dar ? 328 : 252, py = dar ? Y(340) + 22 : 30;
-    if (yon === 'g') {
-      const sx = (v) => px + v / 80 * pw, by = py + 34;
-      s += S.t(px, py, `Stump pressure: ${kol} mmHg`, { c: 'b' });
-      s += dikd(S, sx(0), by, sx(25) - sx(0), 18, { r: 0, dolgu: 'crit-soft' }) + dikd(S, sx(25), by, sx(50) - sx(25), 18, { r: 0, dolgu: 'warn-soft' }) + dikd(S, sx(50), by, sx(80) - sx(50), 18, { r: 0, dolgu: 'ok-soft' });
-      [0, 25, 50, 80].forEach((v) => { s += S.cizgi([ [sx(v), by], [sx(v), by + 24] ], { renk: 'ink', w: 1.2 }) + S.t(sx(v), by + 40, String(v), { a: v === 0 ? 'start' : v === 80 ? 'end' : 'middle', c: 'k' }); });
-      s += `<path d="M${f(sx(kol))} ${f(by - 2)}l-7 -11h14z" style="fill:${S.renk('ink')}"/>`;
-      const sat = [ ['<25 mmHg: some surgeons place a shunt', kol < 25, 'crit'], ['25–50: many surgeons use 50 as the threshold', kol >= 25 && kol < 50, 'warn'], ['≥50: above both thresholds', kol >= 50, 'ok'] ];
-      sat.forEach((r, i) => { s += hap(S, px, by + 58 + i * 32, pw, r[0], r[1], r[2]); });
-      s += S.t(px, by + 168, ['After a previous stroke some surgeons', 'place a shunt regardless of pressure.'], { c: 'k m' });
-    } else if (yon === 's') {
-      const gx = px + 34, gw = pw - 40, gy = py + 20, gh = 150, dus = cl((60 - kol) * 0.42, 1, 26);
-      const GY = (v) => gy + 14 + v / 30 * (gh - 28), GX = (u) => gx + u * gw;
-      s += S.t(px, py, 'Cerebral saturation (relative to baseline)', { c: 'k b' });
-      s += `<path d="M${f(gx)} ${f(gy)}V${f(gy + gh)}H${f(gx + gw)}" class="sk-eksen"/>`;
-      [ [0, 'baseline'], [10, '−10%'], [20, '−20%'] ].forEach(([v, ad]) => { s += S.cizgi([ [gx, GY(v)], [gx + gw, GY(v)] ], { renk: v ? 'warn' : 'muted', w: 1.2, kesik: true }) + S.t(gx - 4, GY(v) + 5, ad, { a: 'end', c: 'k m' }); });
-      s += dikd(S, gx, GY(10), gw, GY(20) - GY(10), { r: 0, dolgu: 'warn-soft', op: 0.6 });
-      const son = Math.min(1, (t % 8) / 6), pts = [];
-      for (let u = 0; u <= son; u += 0.01) pts.push([GX(u), GY(u < 0.35 ? 0 : dus * sm((u - 0.35) / 0.3))]);
-      if (pts.length > 1) s += S.cizgi(pts, { renk: dus >= 10 ? 'crit' : 'ok', w: 2.6 });
-      s += S.cizgi([ [GX(0.35), gy], [GX(0.35), gy + gh] ], { renk: 'ink', w: 1.4 }) + S.t(GX(0.35) + 4, gy + gh - 6, 'clamp', { c: 'k b' });
-      s += hap(S, px, gy + gh + 14, pw, dus >= 10 ? `−${Math.round(dus)}%: consider a shunt` : `−${Math.round(dus)}%: below the threshold`, true, dus >= 10 ? 'crit' : 'ok');
-    } else if (yon === 'e') {
-      s += S.t(px, py, 'EEG: before and after clamping', { c: 'k b' });
-      const ew = pw, kx = px + ew * 0.42;
-      const iz = (y, ad, ipsi) => {
-        let o = S.t(px, y - 26, ad, { c: 'k' }) + dikd(S, px, y - 20, ew, 44, { r: 8, dolgu: 'paper', renk: 'line' });
-        const once = eegIz(px + 6, y + 2, kx - px - 6, t, 8, 3.2, null, ipsi ? 1 : 4);
-        const sonra = eegIz(kx, y + 2, px + ew - 6 - kx, t, ipsi ? 8 + 10 * (1 - c) : 8, ipsi ? 3.2 - 2.4 * (1 - c) : 3.2, null, ipsi ? 2 : 5);
-        return o + S.cizgi(once, { renk: 'clin', w: 1.5 }) + S.cizgi(sonra, { renk: ipsi && c < 0.4 ? 'crit' : 'clin', w: 1.5 });
-      };
-      s += iz(py + 50, 'Left hemisphere', false) + iz(py + 124, 'Right hemisphere (clamped side)', true);
-      s += S.cizgi([ [kx, py + 24], [kx, py + 152] ], { renk: 'ink', w: 1.6 }) + S.t(kx + 4, py + 166, 'clamp', { c: 'k b' });
-      s += hap(S, px, py + 180, pw, c < 0.4 ? 'Marked slowing: consider a shunt' : 'No marked change', true, c < 0.4 ? 'crit' : 'ok');
-    } else if (yon === 'u') {
-      s += S.t(px, py, 'Awake patient: regional anaesthesia', { c: 'k b' });
-      const cx = px + 34, cy = py + 56, u = (t % 6) / 6;
-      s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="24" style="fill:none;stroke:${S.renk('line')};stroke-width:6"/>`;
-      s += `<path d="M${f(cx)} ${f(cy - 24)}A24 24 0 ${u > 0.5 ? 1 : 0} 1 ${f(cx + 24 * Math.sin(u * 6.283))} ${f(cy - 24 * Math.cos(u * 6.283))}" style="fill:none;stroke:${S.renk('accent')};stroke-width:6;stroke-linecap:round"/>`;
-      s += S.t(cx, cy + 5, '2–5 min', { ...ORTA, c: 'k b' }) + S.t(cx + 36, cy - 4, 'Frequent', { c: 'k b' }) + S.t(cx + 36, cy + 16, 'examination', { c: 'k' });
-      const gucy = py + 104, guc = cl(0.15 + c * 1.1, 0, 1);
-      s += cubuk(S, px, gucy, pw, guc, guc < 0.5 ? 'crit' : 'ok', 'Contralateral hand grip strength');
-      s += P(S, `M${f(px)} ${f(gucy + 40)}h${f(pw * 0.62)}a10 10 0 0 1 10 10v20a10 10 0 0 1 -10 10h-${f(pw * 0.62 - 22)}l-10 10v-10a10 10 0 0 1 -10 -10v-20a10 10 0 0 1 10 -10z`, { dolgu: 'accent-soft', renk: 'accent', w: 1.6 });
-      s += S.t(px + 12, gucy + 66, 'Verbal contact: consciousness', { c: 'k b' });
-      s += hap(S, px, gucy + 98, pw, 'Aphasia · facial droop · hemiparesis', guc < 0.5, 'crit');
+    const et=(x,y,ad,a='start',renk='ink')=>S.t(x,y,ad,{a,c:'k b',renk});
+    s+=et(190,14,'ACom','start','accent')+et(99,154,'PCom','end','accent')+
+      et(21,72,'MCA','end')+et(119,17,'ACA','end')+et(48,198,'PCA','end')+
+      et(237,209,'Basilar')+S.cizgi([ [233,204],[153,199] ],{renk:'muted',w:1})+et(47,305,'Clamp','end')+et(78,339,'Right','end')+et(222,339,'Left');
+    s+=S.cizgi([ [189,18],[150,98] ],{renk:"accent",w:1})+S.cizgi([ [14,78],[25,99],[40,126] ],{renk:'muted',w:1});
+    if (sant) s+=et(49,272,'Shunt','end','clin');
+    if (p.yon==='g') s+=P(S,'M97 262H33V276',{renk:'ink'})+nokta(S,97,262,3,'ink')+et(32,276,'Stump','end');
+    s+='</g>';
+    const x=dar?22:339,y=dar?387:63,w=dar?316:246;
+    s+='<g transform="translate('+x+' '+y+')">';
+    const label=(yy,ad)=>et(0,yy,ad);
+    if (p.yon==='g') {
+      s+=label(0,'Stump pressure • disputed thresholds');
+      for (const [i,v] of [ [0,25],[1,50] ]) {
+        const yy=58+i*65;
+        s+=et(0,yy-15,v+' mmHg')+S.cizgi([ [0,yy],[w,yy] ],{renk:'line',w:9})+
+          S.cizgi([ [0,yy],[w*v/60,yy] ],{renk:i?'warn':'crit',w:9})+
+          S.cizgi([ [w*v/60,yy-13],[w*v/60,yy+12] ],{renk:'ink'});
+      }
+      s+=label(165,'Below threshold → consider a shunt');
+    } else if (p.yon==='e'||p.yon==='s') {
+      const eeg=p.yon==='e',kx=w*.38;
+      s+=label(0,eeg?'EEG • example of an ischaemic pattern':'Saturation • relative to baseline');
+      if (eeg) {
+        for (const [yy,ad] of [ [60,'Left'],[145,'Right'] ]) {
+          s+=label(yy-23,ad)+S.cizgi(eegIz(0,yy,kx,t,8,3,null,1),{renk:'basic'})+
+            S.cizgi(eegIz(kx,yy,w-kx,t,yy===60?8:13,yy===60?5:1.4,null,3),{renk:yy===60?'basic':'crit'});
+        }
+      } else {
+        s+=dikd(S,47,97,w-47,55,{dolgu:'warn-soft'});
+        for(const [yy,ad] of [ [42,'Basal'],[97,'−10%'],[152,'−20%'] ])
+          s+=et(41,yy+4,ad,'end')+S.cizgi([ [47,yy],[w,yy] ],{renk:'muted',kesik:true,w:1});
+        const pts=Array.from({length:101},(_,i)=>[47+(w-47)*i/100,42+82*sm((47+(w-47)*i/100-kx)/(w*.38))]);
+        s+=S.cizgi(pts,{renk:'clin',w:3})+nokta(S,...pts[Math.min(100,Math.floor(t*23))],5,'clin');
+      }
+      s+=S.cizgi([ [kx,23],[kx,174] ],{renk:'ink',w:1.4,kesik:true})+et(kx,192,'Clamp','middle');
     } else {
-      s += S.t(px, py, 'Shunt: flow to the same hemisphere', { c: 'k b' });
-      s += cubuk(S, px, py + 30, pw, 1, 'ok', 'Ipsilateral perfusion');
-      ['Routine shunt', 'Selective shunt', 'No shunt'].forEach((ad, i) => { s += hap(S, px, py + 76 + i * 32, pw, ad, false, 'accent'); });
-      s += S.t(px, py + 186, ['No outcome data show which approach', 'is better.'], { c: 'k m' });
+      s+=label(0,sant?'Shunt • flow around the clamp':'Collateral flow • right hemisphere');
+      // Büyütülmüş akım yolu
+      if (sant) {
+        const yol=[ [8,103],[40,103],[64,50],[w-66,50],[w-40,103],[w-8,103] ];
+        s+=damar(S,[ [8,103],[w-8,103] ],32)+damar(S,yol,16,'clin')+kan(S,yol,t,10,.27,5,'clin');
+        for (const xx of [80,w-80]) s+=P(S,'M'+xx+' 80v46m6 -46v46',{renk:'ink',w:4});
+        s+=et(w/2,153,'Repair site','middle');
+      } else {
+        const k=w/2;
+        for (const [i,ad] of [ [0,'Contralateral carotid'],[1,'Basilar artery'] ]) {
+          const yy=44+i*111, yol=[ [w-5,yy+10],[k+25,yy+10],[k,109],[6,109] ];
+          s+=damar(S,yol,14)+kan(S,yol,t,7,.29,4,'accent')+et(w,yy-5,ad,'end')+et(k-4,yy+14,i?'PCom':'ACom','end','accent');
+        }
+        s+=et(0,94,'Right MCA')+S.ok([ [43,109],[9,109] ],{renk:'accent',w:2});
+      }
     }
-    return s;
+    return s+'</g>';
   }
   VIZ.kl07b_klemp = (el) => SEKIL.sahne(el, {
-    vb: [600, 360], vbDar: [360, 600], hareket: true, sure: 60, baslik: 'Collateral flow through the circle of Willis and its assessment during carotid clamping',
-    secenek: { id: 'yon', ad: 'Monitoring', liste: [{ d: 'u', ad: 'Awake patient' }, { d: 'g', ad: 'Stump pressure' }, { d: 's', ad: 'Cerebral saturation' }, { d: 'e', ad: 'EEG' }, { d: 'sh', ad: 'Shunt' }] },
-    param: [{ id: 'kol', ad: 'Collateral flow (stump pressure)', min: 10, max: 80, adim: 1, deger: 40, birim: 'mmHg' }],
+    vb: [600, 360], vbDar: [360, 606], hareket: true, sure: 60, baslik: 'Collateral flow through the circle of Willis and its assessment during carotid clamping',
+    secenek: { id: 'yon', ad: 'Monitoring', liste: [{ d: 'u', ad: 'Collateral pathways' }, { d: 'g', ad: 'Stump pressure' }, { d: 's', ad: 'Cerebral saturation' }, { d: 'e', ad: 'EEG' }, { d: 'sh', ad: 'Shunt' }] },
     ciz: klempCiz,
     metin: (p) => ({
-      u: O().klemp[0] + ' The patient is monitored for aphasia, facial droop or hemiparesis. [[K7 s. 1102]]',
-      g: 'Stump pressure distal to the clamp provides an estimate of collateral perfusion. [[K7 s. 1102]] Some surgeons use a shunt if the patient has had a stroke or if stump pressure is below 25 mmHg; many surgeons take 50 mmHg as the threshold, and its reliability is debated. [[K7 s. 1102]]',
+      u: 'Follow the flow that can reach the clamped side via the anterior and posterior communicating arteries. [[K7 s. 1102–1104]] ' + O().klemp[0] + ' The patient is monitored for aphasia, facial droop or hemiparesis. [[K7 s. 1102]]',
+      g: 'Stump pressure distal to the clamp is used to estimate collateral perfusion. [[K7 s. 1102]] Some surgeons use a shunt in patients with a previous stroke regardless of pressure, or if pressure falls below 25 mmHg. Many use a threshold of 50 mmHg, but its reliability is disputed. [[K7 s. 1102]]',
       s: O().klemp[2],
       e: O().klemp[1],
       sh: 'If neurophysiological monitoring shows ischaemia, the surgeon can place a vascular shunt to perfuse the same hemisphere during the repair. [[K7 s. 1104]] Some surgeons shunt everyone and some shunt no one; there are no outcome data showing the best approach. [[K7 s. 1102–1103]]'
@@ -623,8 +622,8 @@
       en: 1024, boy: 687,
       noktalar: [
         { x: 492, y: 256, ad: 'Neck: cervical plexus block / surgical field', metin: 'Regional anaesthesia is usually given as a superficial cervical plexus block. [[K7 s. 1102]]' },
-        { x: 430, y: 296, ad: 'Patient awake, face uncovered', metin: 'The awake patient is monitored for aphasia, facial droop or hemiparesis; verbal contact (“cocktail conversation”) is maintained. [[K7 s. 1102]]' },
-        { x: 890, y: 575, ad: 'Squeeze ball in the contralateral hand (every 2–5 min)', metin: 'Checking the grip strength of the contralateral left hand every 2–5 minutes allows a new motor deficit to be noticed immediately. [[K7 s. 1102]]' },
+        { x: 506, y: 168, ad: 'Patient awake, face uncovered', metin: 'The awake patient is monitored for aphasia, facial droop or hemiparesis; verbal contact (“cocktail conversation”) is maintained. [[K7 s. 1102]]' },
+        { x: 894, y: 567, ad: 'Squeeze ball in the contralateral hand (every 2–5 min)', metin: 'Checking the grip strength of the contralateral left hand every 2–5 minutes allows a new motor deficit to be noticed immediately. [[K7 s. 1102]]' },
         { x: 486, y: 108, ad: 'Cerebral oximetry pads (10–20% fall)', metin: 'A 10–20% fall from baseline on the cerebral saturation monitor suggests placing a shunt. [[K7 s. 1104]]' },
         { x: 828, y: 518, ad: 'Arterial cannula (invasive pressure)', metin: 'Carotid surgery requires invasive arterial pressure monitoring and suitable venous access for vasoactive infusions. [[K7 s. 1105]]' }
       ]
@@ -638,68 +637,64 @@
     gorunumler: [
       { ad: 'Longitudinal section', resim: '../img/klinik/07b-karotis.webp', en: 1024, boy: 342, noktalar: [
         { x: 470, y: 190, ad: 'Plaque causing the stenosis', metin: KL07B_OKUMA.karotis[1] },
-        { x: 520, y: 127, ad: 'Residual lumen', metin: KL07B_OKUMA.karotis[2] }
+        { x: 520, y: 121, ad: 'Residual lumen', metin: KL07B_OKUMA.karotis[2] }
       ] },
       { ad: 'Bifurcation section', resim: '../img/klinik/07b-karotis-bifurkasyon.webp', en: 1024, boy: 687, noktalar: [
-        { x: 412, y: 560, ad: 'Common carotid artery', metin: 'The common carotid below the bifurcation is the reference structure shown for orientation.' },
+        { x: 412, y: 560, ad: 'Common carotid artery', metin: 'The common carotid artery below the bifurcation is shown as an anatomical landmark. [[K7 s. 1104]]' },
         { x: 325, y: 280, ad: 'Plaque at the origin of the internal carotid', metin: KL07B_OKUMA.karotis[1] },
-        { x: 386, y: 265, ad: '<1 mm residual lumen', metin: KL07B_OKUMA.karotis[2] },
-        { x: 575, y: 245, ad: 'External carotid artery', metin: 'The external carotid branch arising at the bifurcation is the reference structure shown for orientation.' },
+        { x: 380, y: 265, ad: '<1 mm residual lumen', metin: KL07B_OKUMA.karotis[2] },
+        { x: 618, y: 245, ad: 'External carotid artery', metin: 'The external carotid artery branching off at the bifurcation is shown as an anatomical landmark. [[K7 s. 1104]]' },
         { x: 295, y: 95, ad: 'Distal internal carotid', metin: 'In advanced stenosis, hyperperfusion syndrome can develop in the affected hemisphere once flow is restored. [[K7 s. 1105]]' }
       ] }
     ]
   });
 
   /* ======================= 8) Güçsüzlüğün zamanlaması ======================= */
-  const ZY = {
-    cca: [ [0, 150], [70, 146], [150, 140] ], eca: [ [150, 140], [196, 166], [246, 184] ],
-    ica: [ [150, 140], [220, 118], [300, 100], [362, 96] ],
-    d: [ [ [362, 96], [420, 60], [460, 36] ], [ [362, 96], [430, 84], [492, 74] ], [ [362, 96], [440, 112], [510, 122] ], [ [362, 96], [420, 140], [470, 170] ] ]
-  };
-  function zamanCiz(S, t, p) {
-    const dar = S.dar, hp = p.tip === 'h', m = dar ? harita(8, 6, 0.6) : harita(20, 8, 1), X = m.x, Y = m.y, k = m.k;
-    const u = (t % 10) / 10;
-    let s = '';
-    s += P(S, egri(m.p([ [356, 96], [400, 14], [520, 6], [556, 96], [520, 194], [400, 190] ]), true), { dolgu: 'basic-soft', op: 0.35 });
-    if (hp) s += P(S, egri(m.p([ [366, 96], [404, 24], [514, 16], [548, 96], [514, 184], [404, 180] ]), true), { dolgu: 'warn-soft', op: 0.25 + 0.55 * sm(u / 0.7) });
-    const genis = hp ? 1.6 : 1;
-    s += damar(S, m.p(ZY.cca), 18 * k + 2) + damar(S, m.p(ZY.eca), 10 * k + 2) + damar(S, m.p(ZY.ica), 15 * k + 2);
-    ZY.d.forEach((d) => { s += damar(S, m.p(d), (6 * genis) * k + 2); });
-    /* endarterektomi dikiş hattı */
-    for (let i = 0; i < 9; i++) { const a = S.boyunca(m.p([ [150, 140], [220, 118] ]), i / 8); s += S.cizgi([ [a[0] - 3 * k, a[1] - 9 * k], [a[0] + 3 * k, a[1] - 3 * k] ], { renk: 'ink', w: 1.4 }); }
-    s += S.t(X(186), Y(96), dar ? 'Suture line' : 'Endarterectomy line', { ...ORTA, c: 'k b' }) + S.t(X(458), Y(212) - (dar ? 0 : 6), 'Same hemisphere', { ...ORTA, c: 'k m' });
-    if (hp) {
-      s += S.akis(m.p([...ZY.cca, ...ZY.ica.slice(1), [430, 84], [492, 74]]), t, { renk: 'crit', n: 10, hiz: 0.5, r: 3.2 * k + 0.8 });
-      s += S.akis(m.p([ [362, 96], [440, 112], [510, 122] ]), t, { renk: 'crit', n: 4, hiz: 0.6, r: 3.2 * k + 0.8 });
-      /* ameliyat öncesi darlık eki */
-      const ix = dar ? 12 : 30, iy = dar ? 4 : 22;
-      s += dikd(S, ix, iy, 140, 44, { r: 8, dolgu: 'paper', renk: 'line' }) + dikd(S, ix + 8, iy + 14, 124, 16, { r: 8, dolgu: 'crit-soft', renk: 'crit' })
-        + P(S, `M${ix + 40} ${iy + 15}Q${ix + 70} ${iy + 30} ${ix + 100} ${iy + 15}Z M${ix + 40} ${iy + 29}Q${ix + 70} ${iy + 16} ${ix + 100} ${iy + 29}Z`, { dolgu: 'warn', op: 0.8 });
-      s += S.t(ix + 70, iy + 62, 'Before: >95%, lumen <1 mm', { ...ORTA, c: 'k b' });
-    } else {
-      s += S.akis(m.p([...ZY.cca, ...ZY.ica.slice(1), [440, 112], [510, 122]]), t, { renk: 'crit', n: 5, hiz: 0.3, r: 3.2 * k + 0.8 });
-      const yol = m.p([ [196, 124], [260, 108], [300, 100], [362, 96], [430, 84], [470, 78] ]);
-      const e = S.boyunca(yol, sm(u / 0.15));
-      s += `<path d="M${f(e[0] - 6 * k)} ${f(e[1])}l${f(4 * k)} ${f(-5 * k)} ${f(6 * k)} ${f(1 * k)} ${f(3 * k)} ${f(5 * k)} ${f(-5 * k)} ${f(4 * k)}z" style="fill:${S.renk('warn')};stroke:${S.renk('ink')};stroke-width:1.2"/>`;
-      if (u > 0.15) s += P(S, egri(m.p([ [472, 76], [520, 52], [548, 84], [530, 100], [494, 80] ]), true), { dolgu: 'crit-soft', renk: 'crit', w: 1.4, op: sm((u - 0.15) / 0.1) * 0.9 });
-      s += S.t(X(250), Y(50), dar ? '' : 'Artery-to-artery embolism', { ...ORTA, c: 'k b', renk: 'warn' });
+  function zamanCiz(S,t,p) {
+    const hp=p.tip==='h', dar=S.dar, u=sm(t/3), w=S.w;
+    let s='<g transform="translate('+(dar?4:14)+' 10) scale('+(dar ? .62 : 1)+')">';
+    s+='<g transform="translate(310 0) scale(.97 .83)">'+beyin(S,hp?'warn-soft':'basic-soft','basic-soft')+'</g>';
+    const ana=[ [15,149],[94,149],[156,134],[238,110],[308,110],[356,117] ];
+    const dal=[ [356,117],[383,94],[397,66],[420,48] ];
+    const alt=[ [356,117],[379,141],[402,157],[412,191] ];
+    s+=damar(S,[ [94,149],[149,180],[204,223] ],23);
+    for (const [yol,r] of [ [ana,39],[ana.slice(2),31],[dal,16],[alt,16],...[
+      [ [383,94],[365,72],[370,48] ],[ [397,66],[391,34] ],[ [379,141],[357,159],[368,185] ],
+      [ [402,157],[402,129],[424,111] ],[ [356,117],[344,94],[346,79] ] ].map(d=>[d]) ]) {
+      s+=damar(S,yol,r||7);
+      if (!r && (hp||yol[0][1]>120)) s+=kan(S,yol,t,3,.52,2);
     }
-    /* zaman çizelgesi */
-    const tx0 = 20, tx1 = S.w - 20, ty = dar ? Y(210) + 46 : 262, TX = (v) => tx0 + v * (tx1 - tx0);
-    s += dikd(S, TX(0), ty - 16, TX(0.26) - TX(0), 32, { r: 6, dolgu: 'accent-soft', op: 0.7 }) + S.t(TX(0.13), ty - 22, 'Recovery', { ...ORTA, c: 'k m' });
-    s += S.ok([ [tx0, ty], [tx1, ty] ], { renk: 'ink', w: 1.8 }) + S.t(tx0, ty + 34, 'End of surgery', { c: 'k' }) + S.t(tx1, ty + 34, 'a few hours later', { a: 'end', c: 'k' });
-    s += S.cizgi([ [TX(u), ty - 14], [TX(u), ty + 14] ], { renk: 'accent', w: 3 });
-    const olay = (v, ad, renk, sira, kesik) => {
-      const acik = u >= v, y = ty + 74 + sira * 30;
-      return dikd(S, TX(v), y - 10, tx1 - TX(v), 14, { r: 7, dolgu: renk + '-soft', renk, w: 1.4, op: acik ? 1 : 0.25 }) + S.cizgi([ [TX(v), ty + 6], [TX(v), y - 10] ], { renk, w: 1.2, soluk: !acik })
-        + S.t(TX(v) + (v > 0.5 ? -6 : 6), y - 16, ad, { a: v > 0.5 ? 'end' : 'start', c: acik ? 'k b' : 'k m', renk: acik ? renk : undefined }) + (kesik ? '' : '');
-    };
-    if (hp) s += olay(0.62, 'Headache', 'warn', 0) + olay(0.8, 'Hemiparesis in severe cases', 'crit', 1);
-    else s += olay(0.16, 'Contralateral weakness (immediate)', 'crit', 0) + S.t(TX(0.16) + 6, ty + 74 + 30, 'More than 95% of these patients are in this group', { c: 'k m' });
+    if (!hp) s+=P(S,'M40 214L40 111L148 110',{renk:'clin',w:1.5});
+    for(let i=0;i<8;i++) {
+      const [x,y]=S.boyunca(ana,.33+i*.032);
+      s+=P(S,'M'+x+' '+(y-21)+'l6 12',{renk:'ink',w:2});
+    }
+    s+=kan(S,ana,t,hp?18:10,hp ? .43 : .24,8)+kan(S,alt,t,hp?9:4,hp ? .58 : .31,5);
+    if (hp) {
+      s+=kan(S,dal,t,9,.58,5);
+      s+=damar(S,[ [18,57],[250,57] ],42);
+      s+=P(S,'M42 38Q107 74 222 38Z M42 76Q107 40 222 76Z',{dolgu:'warn'});
+    } else {
+      const [x,y]=S.boyunca([...ana.slice(2),...dal.slice(1,3)],u);
+      if (u<1) s+=kan(S,dal,t,4,.33,5);
+      else s+=P(S,'M357 52Q366 11 407 23T423 80L390 87Z',{dolgu:'crit',op:.32});
+      s+=P(S,egri(blob(x,y,9,7),true),{dolgu:'warn',renk:'ink'});
+    }
+    s+='</g>';
+    const ty=dar?210:301;
+    s+=S.t(16,dar?23:30,hp?'Before repair · >95% stenosis':'Artery-to-artery embolism',{c:'b'})+
+      S.t(16,dar?158:253,hp?'Increased flow':'Repair line',{c:'k b',renk:'clin'});
+    const xx=hp?w-52:52;
+    s+=S.ok([ [21,ty],[w-18,ty] ],{renk:'muted'})+
+      S.t(18,ty-17,'Recovery',{c:'k b'})+S.t(w-18,ty-17,'Hours later',{c:'k b',a:'end'})+
+      nokta(S,xx,ty,8,hp?'warn':'crit')+
+      S.cizgi([ [xx,ty+8],[xx,ty+22] ],{renk:'muted'})+
+      S.t(hp?w-18:18,ty+43,hp?'Headache':'New contralateral weakness',{a:hp?'end':'start',c:'b'})+
+      S.t(hp?w-18:18,ty+65,hp?'Hemiparesis in severe cases':'Embolism most likely',{a:hp?'end':'start',c:'k m'});
     return s;
   }
   VIZ.kl07b_zaman = (el) => SEKIL.sahne(el, {
-    vb: [600, 380], vbDar: [360, 340], hareket: true, sure: 10, baslik: 'Embolism and hyperperfusion: mechanism and time of onset',
+    vb: [600, 380], vbDar: [360, 296], hareket: true, sure: 10, baslik: 'Embolism and hyperperfusion: mechanism and time of onset',
     secenek: { id: 'tip', ad: 'Cause', liste: [{ d: 'e', ad: 'Embolism: immediately on arrival in recovery' }, { d: 'h', ad: 'Hyperperfusion: hours later' }] },
     ciz: zamanCiz,
     metin: (p) => p.tip === 'h' ? O().zaman[1] : O().zaman[0]

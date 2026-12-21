@@ -1,34 +1,85 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const orta = { a: 'middle', c: 'b' };
   const sayi = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
 
-  // Dikey hat bir sonraki karara, yan dal ise o koşulun eylemine gider.
-  function kararAgaci(S, satirlar, son, secili) {
-    const x = S.dar ? 86 : 166, r = S.dar ? 78 : 110;
-    const sag = S.dar ? 223 : 386, kutuEn = S.w - sag - 6;
-    const aralik = 104;
+  function dalOku(S,yol, x, y, ad, secili) {
+    const renk = secili ? 'basic' : 'muted';
+    return S.ok(yol,{renk,w:secili ? 3.6 : 1.5,kesik:!secili})
+      + S.t(x,y,ad,{a:'middle',c:'k b',renk});
+  }
+  function hedef(S,grup,sonuc,x,y,i) {
+    const w = S.dar ? 140 : Math.min(182,S.w/(grup.sorular.length+1)-12), etkin = sonuc === i;
+    return S.kutu(x-w/2,y-29,w,58,{r:14,renk:etkin?'clin':'line',
+      dolgu:etkin?'clin-soft':'paper',w:etkin?3:1.5,
+      yazi:grup.sonuclar[i][0],yc:etkin?'b k':'k'});
+  }
+
+  // Her düğümün ilk yanıtı bir eyleme, ikincisi sonraki soruya gider.
+  function dallar(S, grup, sonuc) {
+    const n = grup.sorular.length, dar = S.dar;
+    const aralik = S.w / (n + 1), r = dar ? 84 : Math.min(106, aralik/2 - 21);
     let svg = '';
-    function eylem(x0, y, en, etiket, etkin) {
-      return S.kutu(x0, y - 26, en, 52, {
-        yazi: etiket, yc: 'k b', renk: etkin ? 'clin' : 'line',
-        dolgu: etkin ? 'clin-soft' : 'paper', w: etkin ? 3 : 1.5
-      });
-    }
-    satirlar.forEach(([soru, yanit, devam, sonuc], i) => {
-      const y = 46 + i * aralik, etkin = secili === i || secili == null;
-      svg += S.cizgi([ [x-r,y], [x,y-40], [x+r,y], [x,y+40], [x-r,y] ], {
-        dolgu: 'basic-soft', renk: 'basic'
-      }) + S.t(x, y - (soru.length-1)*8 + 4, soru, { ...orta, c: 'k b' });
-      svg += S.ok([ [x+r,y], [sag-3,y] ], { renk: etkin ? 'clin' : 'muted' })
-        + S.t((x+r+sag)/2, y-8, yanit, { a:'middle', c:'k' })
-        + eylem(sag,y,kutuEn,sonuc,etkin);
-      const alt = i === satirlar.length-1 ? y+aralik-26 : y+aralik-40;
-      svg += S.ok([ [x,y+40], [x,alt] ], { renk:'basic' })
-        + S.t(x+9,y+58,devam,{c:'k'});
+    grup.sorular.forEach(([soru,yan,ileri],i)=>{
+      const x = dar ? 88 : (i+.5)*aralik, y = dar ? 56+i*142 : 60;
+      const son = i === n-1, etkin = i <= sonuc;
+      svg += S.cizgi([ [x-r,y],[x,y-51],[x+r,y],[x,y+51],[x-r,y] ],
+        {renk:etkin?'basic':'line',dolgu:etkin?'basic-soft':'paper',w:etkin?2.5:1.5})
+        + S.t(x,y-4,soru,{a:'middle',c:'k b'});
+      if (dar) {
+        svg += dalOku(S,[ [x+r,y],[214,y] ],193,y-10,yan,i===sonuc) + hedef(S,grup,sonuc,286,y,i)
+          + dalOku(S,[ [x,y+51],[x,y+(son?96:90)] ],x+37,y+76,ileri,i<sonuc);
+        if (son) svg += hedef(S,grup,sonuc,x,y+126,n);
+      } else {
+        svg += dalOku(S,[ [x,y+51],[x,169] ],x+29,145,yan,i===sonuc) + hedef(S,grup,sonuc,x,200,i);
+        const yol = son ? [ [x+r,y],[x+aralik,y],[x+aralik,169] ] :
+          [ [x+r,y],[x+aralik-r-1,y] ];
+        svg += dalOku(S,yol,x+aralik/2+(son?r/2:0),y-9,ileri,i<sonuc);
+        if (son) svg += hedef(S,grup,sonuc,x+aralik,200,n);
+      }
     });
-    return svg + eylem(6,46+satirlar.length*aralik,2*x-12,son,secili == null || secili === satirlar.length);
+    return svg;
+  }
+
+  function sec(panel) {
+    const kutular = Array.from(panel.querySelectorAll('select'));
+    const ilk = kutular.findIndex(k=>k.selectedIndex===0);
+    const sonuc = ilk<0 ? kutular.length : ilk;
+    kutular.forEach((k,j)=>{ k.disabled=j>sonuc; });
+    return sonuc;
+  }
+
+  function algoritma(el,baslik,gruplar) {
+    const alan = document.createElement('div');
+    alan.className = 'lt05-secim';
+    const paneller = gruplar.map(g=>{
+      const panel = document.createElement('div');
+      panel.innerHTML = g.sorular.map(([soru,yan,ileri])=>
+        '<label>'+soru.join(' ')+'<select><option>'+yan+'</option><option selected>'+ileri+'</option></select></label>'
+      ).join('');
+      alan.append(panel);
+      return panel;
+    });
+    const temizle = SEKIL.adim(el,{
+      baslik,oto:false,
+      vb:dar=>{
+        const i = Number(el.querySelector('[data-i][aria-pressed="true"]').dataset.i);
+        return dar ? [360,142*gruplar[i].sorular.length+76] : [720,240];
+      },
+      adimlar:gruplar.map((g,i)=>({
+        ad:g.ad,
+        get metin(){return g.sonuclar[sec(paneller[i])][1]+' '+g.not;},
+        ciz:S=>{
+          paneller.forEach((p,j)=>{p.hidden=i!==j;});
+          return dallar(S,g,sec(paneller[i]));
+        }
+      }))
+    });
+    el.querySelector('.sk-ust').after(alan);
+    if(gruplar.length===1) el.querySelector('.sk-ust').hidden=true;
+    el.querySelector('.sk-alt').hidden=true;
+    alan.onchange=()=>el.querySelector('[data-i][aria-pressed="true"]').click();
+    return temizle;
   }
 
   VIZ.lt05_zaman = el => SEKIL.sahne(el, {
@@ -49,6 +100,9 @@
         + S.t(sol,125,'30 gün önce',{c:'k'})
         + S.cizgi([ [X(2),104],[X(2),151],[sag-126,151] ],{renk:'clin'})
         + S.t(sag-131,156,'Son 48 saat',{a:'end',c:'b',renk:'clin'});
+      const y=181;
+      svg+=S.cizgi([ [x,y-7],[x,y],[sag,y],[sag,y-7] ],{renk:'basic',w:2.5})
+        +S.t(Math.min((x+sag)/2,sag-40),y-8,p.gun+' gün',{a:'middle',c:'b',renk:'basic'});
       return svg;
     },
     metin:p=>'Seçilen ilk görüşmeden ameliyata '+p.gun+' gün kalır. Yüksek riskli hastayı pencerenin başında görmek tedaviyi düzenlemeye zaman kazandırır. Son 48 saatte değerlendirmeyi vakayı üstlenen anestezist günceller. [[L11 s. 6]]'
@@ -75,38 +129,47 @@
     ]}]
   });
 
-  VIZ.lt05_antikoag = el => SEKIL.adim(el, {
-    vb:dar=>[dar ? 360 : 640, el.querySelector('[data-i="2"]')?.getAttribute('aria-pressed') === 'true' ? 390 : 190],baslik:'Oral antikoagülasyonda kanama riskine göre karar',oto:false,
-    adimlar:[
-      {ad:'Minör kanama riski',metin:'Dabigatran ve apiksaban için ameliyattan 24 saat önceki akşam dozu atlanabilir. Günde bir kez alınan rivaroksaban ve edoksaban sürdürülür. [[L11 s. 18]]',
-        ciz:S=>kararAgaci(S,[ [
-          ['NOAC günde','iki doz mu?'],'Evet','Hayır',['Akşam dozu','atlanabilir']
-        ]],['Tek dozu sürdür'])},
-      {ad:'Düşük kanama riski',metin:'Doğrudan oral antikoagülana 24 saat ara verilir. K vitamini antagonisti düşük INR ile sürdürülebilir veya kısa süre kesilebilir. [[L11 s. 18]]',
-        ciz:S=>kararAgaci(S,[ [ ['İlaç NOAC','mı?'],'Evet','Hayır',['24 saat','ara ver']]],['VKA: düşük INR','veya kısa ara'])},
-      {ad:'Yüksek kanama riski',metin:'Mekanik kapak ve VKA kullanan hasta doğrudan köprüleme dalına gider. Diğer yüksek tromboz risklerinde önce erteleme olanağı değerlendirilir; ertelenemiyorsa VKA ve NOAC için köprüleme yapılır. [[L11 s. 18]]',
-        ciz:S=>kararAgaci(S,[
-          [ ['Mekanik kapak','ve VKA?'],'Evet','Hayır',['VKA için','köprüle'] ],
-          [ ['Tromboz riski','yüksek mi?'],'Hayır','Evet',['NOAC’a 48 sa','ara ver'] ],
-          [ ['Erteleme','mümkün mü?'],'Evet','Hayır',['Cerrahiyi','ertele'] ]
-        ],['VKA veya NOAC:','köprüle'])}
-    ]
-  });
+  VIZ.lt05_antikoag = el => algoritma(el,'Oral antikoagülanlar ve kanama riski',[
+    {ad:'Minör kanama riski',
+      sorular:[ [ ['Günde iki','doz mu?'],'Evet','Hayır'] ],
+      sonuclar:[
+        [ ['Akşam dozu','atlanabilir'],'Dabigatran veya apiksabanın ameliyattan 24 saat önceki akşam dozu atlanabilir. [[L11 s. 18]]'],
+        [ ['Tek dozu','sürdür'],'Günde bir kez alınan rivaroksaban veya edoksaban sürdürülür. [[L11 s. 18]]']
+      ],not:'Bu dal doğrudan oral antikoagülanlar (NOAC) içindir. [[L11 s. 18]]'},
+    {ad:'Düşük kanama riski',
+      sorular:[ [ ['NOAC','mı?'],'Evet','Hayır'] ],
+      sonuclar:[
+        [ ['24 saat','ara ver'],'Doğrudan oral antikoagülan ameliyattan 24 saat önce kesilir. [[L11 s. 18]]'],
+        [ ['Düşük INR','veya kısa ara'],'K vitamini antagonisti (VKA) düşük INR ile sürdürülebilir veya kısa süre kesilebilir. [[L11 s. 18]]']
+      ],not:''},
+    {ad:'Yüksek kanama riski',
+      sorular:[
+        [ ['Mekanik kapak','ve VKA?'],'Evet','Hayır'],
+        [ ['Tromboz riski','yüksek mi?'],'Hayır','Evet'],
+        [ ['Erteleme','mümkün mü?'],'Evet','Hayır']
+      ],
+      sonuclar:[
+        [ ['VKA için','köprüle'],'Mekanik kapak nedeniyle VKA kullanan hasta doğrudan köprüleme dalına girer. [[L11 s. 18]]'],
+        [ ['NOAC’a 48 sa','ara ver'],'Düşük tromboz riskinde 48 saatlik ara yalnız NOAC için gösterilmiştir. [[L11 s. 18]]'],
+        [ ['Cerrahiyi','ertele'],'Tromboz riski yüksekse önce cerrahiyi erteleme olanağı değerlendirilir. [[L11 s. 18]]'],
+        [ ['VKA / NOAC','köprüle'],'Erteleme mümkün değilse kılavuzun Şekil 1’i VKA veya NOAC için köprülemeyi gösterir. [[L11 s. 18]]']
+      ],not:'Son 3 ayda inme, yüksek venöz tromboemboli nüks riski, sol ventrikül apeks trombüsü ve inme riski çok yüksek atriyal fibrilasyon yüksek risk dalına girer. [[L11 s. 18]]'}
+  ]);
 
-  VIZ.lt05_ikili = el => SEKIL.adim(el, {
-    baslik:'İkili antiplatelet tedavide dört karar yolu',vb:[640,390],vbDar:[360,390],oto:false,
-    ortak:(S,i)=>kararAgaci(S,[
-      [ ['Kanama riski','yüksek mi?'],'Hayır','Evet',['DAPT’yi','sürdür'] ],
-      [ ['Tromboz riski','yüksek mi?'],'Hayır','Evet',['ASA’yı sürdür','P2Y12’yi kes'] ],
-      [ ['Zamana','duyarlı mı?'],'Hayır','Evet',['Cerrahiyi','ertele'] ]
-    ],['GPI / kangrelor','ile köprüle'],i),
-    adimlar:[
-      {ad:'DAPT sürer',metin:'Yüksek kanama riski yoksa ikili tedavi sürdürülür. [[L11 s. 20]]'},
-      {ad:'ASA sürer',metin:'Yüksek kanama riskine düşük tromboz riski eşlik ediyorsa aspirin sürdürülür, P2Y12 inhibitörü kesilir. [[L11 s. 20]]'},
-      {ad:'Erteleme',metin:'PCI üzerinden 6 aydan veya akut koroner sendromdan sonra 12 aydan az geçmiş olması ya da yüksek stent trombozu riski bu dala götürür. Zamana duyarlı olmayan cerrahi ertelenir. [[L11 s. 20]]'},
-      {ad:'Köprüleme',metin:'Her iki risk yüksek ve işlem zamana duyarlıysa kılavuzun şeması GPI veya kangrelor ile köprülemeye yönlendirir. [[L11 s. 20]]'}
-    ]
-  });
+  VIZ.lt05_ikili = el => algoritma(el,'İkili antiplatelet tedavi ve cerrahi',[
+    {ad:'İkili tedavi',
+      sorular:[
+        [ ['Kanama riski','yüksek mi?'],'Hayır','Evet'],
+        [ ['Tromboz riski','yüksek mi?'],'Hayır','Evet'],
+        [ ['Zamana','duyarlı mı?'],'Hayır','Evet']
+      ],
+      sonuclar:[
+        [ ['DAPT’yi','sürdür'],'Kanama riski yüksek değilse ikili tedavi sürdürülür. [[L11 s. 20]]'],
+        [ ['ASA’yı sürdür','P2Y₁₂’yi kes'],'Kanama riski yüksek, tromboz riski düşükse aspirin sürdürülür ve P2Y₁₂ inhibitörü kesilir. [[L11 s. 20]]'],
+        [ ['Cerrahiyi','ertele'],'Her iki risk yüksekse zamana duyarlı olmayan cerrahi ertelenir. [[L11 s. 20]]'],
+        [ ['GPI / kangrelor','ile köprüle'],'Her iki risk yüksek ve cerrahi zamana duyarlıysa Şekil 2, GPI veya kangrelor ile köprülemeyi gösterir. [[L11 s. 20]]']
+      ],not:'PCI üzerinden 6 aydan veya akut koroner sendromdan sonra 12 aydan az geçmiş olması ya da yüksek stent trombozu riski, yüksek tromboz riski dalını seçtirir. [[L11 s. 20]]'}
+  ]);
 
   VIZ.lt05_bakim = el => SEKIL.cizim(el, {
     baslik:'Ameliyat öncesi görüşmede yürüyüşün gözlenmesi',
@@ -118,21 +181,30 @@
     ]}]
   });
 
-  VIZ.lt05_mide = el => SEKIL.adim(el, {
-    baslik:'GLP-1 agonistinde son doz ve aspirasyon riski',vb:[640,288],vbDar:[360,288],oto:false,
-    adimlar:[
-      {ad:'Son doz',metin:'Günlük tedavide işlem günü doz atlanır. Haftalık enjeksiyonun son dozu glisemik kontrol için en az bir, obezite için en az iki hafta öncedir. [[L11 s. 26–27]]',
-        ciz:S=>kararAgaci(S,[
-          [ ['Her gün mü','kullanılıyor?'],'Evet','Haftalık',['Son doz','önceki gün'] ],
-          [ ['Glisemik','kontrol için mi?'],'Evet','Obezite',['Son doz en az','1 hafta önce'] ]
-        ],['Son doz en az','2 hafta önce'])},
-      {ad:'İşlem günü',metin:'Belirtisiz hastada da mide içeriği kalabilir. Önceki 24 saat için berrak sıvı diyeti ve mümkünse işlem günü mide ultrasonu düşünülür. İçerik görülürse devam kararı öncesinde aspirasyon riski hastayla konuşulur. [[L11 s. 7, 26–27]]',
-        ciz:S=>kararAgaci(S,[
-          [ ['Acil ve','ertelenemez mi?'],'Evet','Hayır',['Hızlı seri indüksiyon','ve entübasyon'] ],
-          [ ['US’de içerik','saptandı mı?'],'Evet','Hayır',['Aspirasyon riskini','hastayla görüş'] ]
-        ],['Klinik riski','değerlendir'])}
-    ]
-  });
+  VIZ.lt05_mide = el => algoritma(el,'GLP-1 agonisti, son doz ve işlem günü',[
+    {ad:'Son doz',
+      sorular:[
+        [ ['Günlük','doz mu?'],'Evet','Hayır'],
+        [ ['Glisemik','kontrol mü?'],'Evet','Hayır']
+      ],
+      sonuclar:[
+        [ ['Önceki gün','son doz'],'Günlük oral veya subkutan tedavide işlem günü doz atlanır. [[L11 s. 7, 26–27]]'],
+        [ ['En az 1 hafta','önce'],'Glisemik kontrol için haftalık enjeksiyonun son dozu işlemden en az bir hafta önce verilir. [[L11 s. 26–27]]'],
+        [ ['En az 2 hafta','önce'],'Obezite için haftalık enjeksiyonun son dozu işlemden en az iki hafta önce verilir. [[L11 s. 26–27]]']
+      ],not:'Her iki uygulamada da işlemden önceki 24 saat için berrak sıvı diyeti düşünülür. [[L11 s. 7, 26]]'},
+    {ad:'İşlem günü',
+      sorular:[
+        [ ['Acil, erteleme','olanaksız mı?'],'Evet','Hayır'],
+        [ ['Mide US','mümkün mü?'],'Hayır','Evet'],
+        [ ['US’de katı içerik','/ aşırı sıvı var mı?'],'Evet','Hayır']
+      ],
+      sonuclar:[
+        [ ['Hızlı seri','entübasyon'],'Ertelenemeyen acil girişimde aspirasyon riskini açıklayın ve hızlı seri indüksiyonla endotrakeal entübasyon uygulayın. [[L11 s. 7, 26–27]]'],
+        [ ['Riski açıkla','Hızlı seri uygula'],'Mide ultrasonu yapılamıyorsa kılavuz metni aspirasyon riskini açıklamayı ve hızlı seri indüksiyonla entübasyonu tarif eder. [[L11 s. 27]]'],
+        [ ['Aspirasyon','riskini görüş'],'Ultrasonda katı içerik veya aşırı sıvı saptanırsa sedasyon veya genel anesteziyle devam kararından önce yüksek aspirasyon riskini hastayla görüşün. [[L11 s. 7, 26]]'],
+        [ ['İçerik','saptanmadı'],'Ultrasonda katı madde veya aşırı sıvı aranır. [[L11 s. 27]]']
+      ],not:'Gastrointestinal belirtilerin yokluğu dolu mideyi dışlamaz. [[L11 s. 7, 26–27]]'}
+  ]);
 
   VIZ.lt05_keton = el => SEKIL.sahne(el, {
     baslik:'Proksimal tübülün fırçamsı kenarında sodyum ve glukoz taşınması',

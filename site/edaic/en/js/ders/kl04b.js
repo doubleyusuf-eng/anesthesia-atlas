@@ -20,9 +20,16 @@
   }
   const yelpaze = (S, x, y, R, yon, yarim, o = {}) => P(S, yelpazeD(x, y, R, yon, yarim), { dolgu: o.dolgu || 'accent', renk: o.renk || 'accent', w: 1.2, op: o.op ?? 0.22 });
   /* ekran: ekokardiyografi görüntüsü (koyu yelpaze, parlak duvarlar); tepe (x,y), derinlik R */
-  const EKO = (S, x, y, R, ic) => P(S, yelpazeD(x, y, R, 90, 40), { dolgu: 'ink', renk: 'line', w: 1.5, op: 0.88 }) + `<g transform="translate(${x},${y}) scale(${R / 170})">${ic}</g>`;
-  const dv = (S, d, w = 4) => P(S, d, { renk: 'paper', w });
-  const ek = (S, x, y, yazi) => S.t(x, y, yazi, { a: 'middle', c: 'b k', renk: 'accent' });
+  function EKO(S, x, y, R, ic) {
+    const d = yelpazeD(0, 0, 170, 90, 40);
+    const id = 'kl04b-sektor-' + x + '-' + R;
+    return `<g transform="translate(${x},${y}) scale(${R / 170})">
+      <defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
+      ${P(S,d,{dolgu:'#101a25',renk:'line',w:1.5})}
+      <g clip-path="url(#${id})">${ic}</g></g>`;
+  }
+  const dv = (S, d, w = 4) => P(S, d, { renk: '#e5edef', w });
+  const ek = (S, x, y, yazi) => '<g stroke="#101a25" stroke-width="3" paint-order="stroke">' + S.t(x, y, yazi, { a: 'middle', c: 'b k', renk: '#ffda86' }) + '</g>';
 
   /* ---------- 1) hazırlık ---------- */
   const HZ_AD = ['Assessment', 'Premedication', 'Equipment', 'Before the first incision'];
@@ -39,6 +46,11 @@
     s += P(S, 'M96 76 C70 96 66 150 90 186', { renk: 'crit', w: 1.2, op: 0.5 });
     s += damar(S, 'M152 100 C146 74 150 50 166 36', 'crit', 20);
     s += damar(S, 'M192 96 C198 72 214 60 238 58 L262 54', 'basic', 18);
+    // Ön yüz, interventriküler oluk ve koroner yan dallar
+    s += P(S, 'M95 72 Q126 56 144 90 Q103 111 105 188 Q66 134 95 72Z', {dolgu:'basic-soft',renk:'basic',w:1.5});
+    s += P(S, 'M204 94 Q240 76 253 120 Q280 186 216 255 Q217 173 204 94Z', {dolgu:'crit',op:.15});
+    s += P(S, 'M201 119 Q165 127 159 154 M208 165 Q176 172 167 205 M212 192 Q200 211 202 233 M207 152 Q226 151 243 127 M217 212 Q226 187 250 175 M117 144 Q136 156 139 180 M118 190 Q144 195 150 224', {renk:'crit',w:1.7});
+    s += P(S, 'M220 235 Q207 185 199 148 T165 103 M197 150 Q177 146 154 181 M206 182 Q186 195 182 214', {renk:'basic',w:1.6});
     s += P(S, 'M146 98 C118 112 108 160 122 214', { renk: 'crit', w: 3 });
     s += P(S, 'M196 94 C206 140 214 196 226 250', { renk: 'crit', w: 3 });
     s += S.daire(205, 148, 6, { dolgu: 'paper', renk: 'warn', w: 2.5 });
@@ -276,8 +288,8 @@
     else s += P(S, elips(xt + rb * 0.4, 100, rb * 1.1, rb), { dolgu: 'accent-soft', renk: 'accent', w: 2, op: 0.9 });
     s += '</g>';
     s += ust(S, X(84), Y(0), 'SVC', { c: 'k m' }) + ust(S, X(50), Y(186), dar ? 'SA' : 'Right atrium', { a: 'middle' }) + ust(S, X(184), Y(212), dar ? 'SV' : 'Right ventricle', { a: 'middle' });
-    s += ust(S, X(300), Y(60), dar ? 'PA' : 'Pulmonary artery', { a: 'middle' }) + ust(S, X(xt), dar ? Y(100) + rb * k + 20 : Y(100) - rb * k - 8, kpb ? 'balloon deflated' : 'balloon ' + S.f(p.v) + ' mL', { a: 'middle', c: 'b k', renk: 'accent' });
-    if (kpb) s += S.ok([[X(xt), Y(150)], [X(xt - 46), Y(150)]], { renk: 'ok', w: 2.5 }) + ust(S, X(xt - 23), Y(150) + 20, 'withdraw 2–3 cm', { a: 'middle', c: 'b k', renk: 'ok' });
+    s += ust(S, X(275), Y(60), dar ? 'PA' : 'Pulmonary artery', { a: 'middle' }) + P(S, `M${X(xt)} ${Y(100)-rb*k}V${dar?48:56}`, {renk:'accent',w:1.2,kesik:'3 3'}) + ust(S, X(xt), dar ? 42 : 50, kpb ? 'balloon deflated' : 'balloon ' + S.f(p.v) + ' mL', { a: 'middle', c: 'b k', renk: 'accent' });
+    if (kpb) s += S.ok([[X(xt), Y(150)], [X(xt - 46), Y(150)]], { renk: 'ok', w: 2.5 }) + ust(S, X(xt - 23), Y(150) + (dar ? 17 : 20), 'withdraw 2–3 cm', { a: 'middle', c: 'b k', renk: 'ok' });
     let yazi, dolgu, renk;
     if (p.v < 1.5) { yazi = 'Withdraw further'; dolgu = 'crit-soft'; renk = 'crit'; }
     else if (!kpb) { yazi = 'Acceptable position'; dolgu = 'ok-soft'; renk = 'ok'; }
@@ -296,66 +308,29 @@
         : 'During bypass the catheter migrates distally and may wedge without balloon inflation; it is routinely withdrawn 2–3 cm and the balloon is then inflated slowly. [[K7 s. 825]]'
   });
 
-  /* ---------- 4) sıcaklık ölçüm yeri: KPB boyunca şematik eğriler ---------- */
-  const ISI = [
-    ['naz', 'Nasopharynx / tympanic membrane', 'basic', 0.045, 'Nasopharyngeal and tympanic probes may give the value closest to brain temperature. [[K7 s. 826]]'],
-    ['oes', 'Oesophagus', 'ok', 0.055, 'Oesophageal temperature represents core temperature. [[K7 s. 826]]'],
-    ['pa', 'Pulmonary artery', 'clin', 0.018, 'Pulmonary artery temperature accurately estimates blood temperature; it should equal core temperature when there is no active cooling or warming, and diverges from it during cooling and warming. [[K7 s. 826]]'],
-    ['mio', 'Myocardium', 'crit', 0, 'Myocardial temperature is often measured directly while cardioplegia is being given. [[K7 s. 826]]'],
-    ['mes', 'Bladder / rectum', 'warn', 0.13, 'During cooling and warming, bladder and rectal values represent mean body temperature; they therefore lag behind the core. [[K7 s. 826]]'],
-    ['mesA', 'Bladder, low urine flow', 'warn', 0.28, 'Bladder temperature is also used as a measure of core temperature, but it may track core temperature poorly when urine flow is low. [[K7 s. 825–826]]']
-  ];
-  const FAZ = [0, 0.14, 0.42, 0.58, 0.86, 1];
-  const hedef = (u) => (u < FAZ[1] || u >= FAZ[3] ? 1 : 0.08);
-  const ISI_E = {};
-  ISI.forEach(([id, , , tau]) => {
-    if (!tau) return;
-    const a = []; let v = 1;
-    for (let i = 0; i <= 400; i++) { const u = i / 400; v += (hedef(u) - v) * Math.min(1, (1 / 400) / tau); a.push(v); }
-    ISI_E[id] = a;
-  });
-  function isiCiz(S, t, p) {
-    const dar = S.dar, X0 = dar ? 46 : 70, X1 = dar ? 366 : 470, Y0 = 46, Y1 = 236;
-    const X = (u) => X0 + u * (X1 - X0), Y = (v) => Y1 - v * (Y1 - Y0) * 0.92;
-    let s = P(S, `M${X(FAZ[1])} ${Y0 - 10}H${X(FAZ[4])}V${Y1}H${X(FAZ[1])}Z`, { dolgu: 'chip', op: 0.6, w: 0 });
-    s += S.cizgi([[X0, Y0 - 16], [X0, Y1], [X1, Y1]], { renk: 'ink', w: 1.6 }) + S.t(X0 - 8, Y0, 'warm', { a: 'end', c: 'k m' }) + S.t(X0 - 8, Y1 - 4, 'cold', { a: 'end', c: 'k m' });
-    const ad = dar ? ['', 'cooling', '', 'warming', ''] : ['Pre-CPB', 'Cooling', 'Hypothermia', 'Rewarming', 'Post-CPB'];
-    ad.forEach((a, k) => { if (a) s += S.t((X(FAZ[k]) + X(FAZ[k + 1])) / 2, Y1 + 20, a, { a: 'middle', c: 'k m' }); });
-    s += S.t((X(FAZ[1]) + X(FAZ[4])) / 2, Y0 - 18, 'Cardiopulmonary bypass', { a: 'middle', c: 'b k', renk: 'muted' });
-    if (p.s === 'mio') s += P(S, `M${X(0.2)} ${Y0}H${X(0.62)}V${Y1}H${X(0.2)}Z`, { dolgu: 'crit-soft', op: 0.55, w: 0 }) + S.t((X(0.2) + X(0.62)) / 2, Y0 + 18, 'cardioplegia', { a: 'middle', c: 'b k', renk: 'crit' });
-    const u = RM ? 0.5 : (t % 12) / 12, iu = Math.round(u * 400);
-    s += S.cizgi([[X(u), Y0 - 8], [X(u), Y1]], { renk: 'accent', w: 1.2, kesik: true });
-    ISI.forEach(([id, , renk]) => {
-      const a = ISI_E[id]; if (!a) return;
-      const on = p.s === id || (p.s === 'mio' && id === 'pa');
-      const q = a.filter((_, i) => i % 4 === 0).map((v, i) => [X(i * 4 / 400), Y(v)]);
-      s += P(S, S.d(q), { renk, w: on ? 3.5 : 1.8, op: on ? 1 : 0.35, kesik: id === 'mesA' ? '6 5' : '' });
-      s += S.daire(X(u), Y(a[iu]), on ? 6 : 4, { dolgu: renk, renk: 'paper', w: 1.5 });
-    });
-    /* lejant */
-    const lx = dar ? 14 : 492, ly = dar ? 280 : 52, dy = dar ? 24 : 30;
-    ISI.forEach(([id, ad2, renk], k) => {
-      const on = p.s === id, x = dar ? lx + (k % 2) * 180 : lx, y = dar ? ly + Math.floor(k / 2) * dy : ly + k * dy;
-      s += id === 'mio' ? P(S, `M${x} ${y - 9}h22v12h-22Z`, { dolgu: 'crit-soft', renk: 'crit', w: 1 }) : S.cizgi([[x, y - 4], [x + 22, y - 4]], { renk, w: on ? 4 : 2.5, kesik: id === 'mesA' });
-      s += S.t(x + 28, y + 1, ad2, { c: on ? 'k b' : 'k', renk: on ? 'ink' : 'muted' });
-    });
-    return s;
-  }
-  VIZ.kl04b_isi = (el) => SEKIL.sahne(el, {
-    baslik: 'Choose a temperature measurement site', vb: [640, 270], vbDar: [380, 360], hareket: true, sure: 12,
-    secenek: { id: 's', ad: 'Measurement site', liste: ISI.map(([d, ad]) => ({ d, ad })) },
-    ciz: isiCiz,
-    metin: (p) => ISI.find((z) => z[0] === p.s)[4]
+  VIZ.kl04b_isi = (el) => SEKIL.cizim(el, {
+    baslik: 'Temperature measurement sites', giris: 'Select a site to see which temperature the measurement reflects. [[K7 s. 826]]',
+    gorunumler: [{ ad: 'Lateral view', resim: '../img/klinik/04b-isi.webp', en: 1024, boy: 1536, kirp: [180,0,680,1536], noktalar: [
+      { x: 488, y: 240, ad: 'Nasopharynx', metin: 'Nasopharyngeal and tympanic probes may give the value closest to brain temperature. [[K7 s. 826]]' },
+      { x: 586, y: 664, ad: 'Oesophagus', metin: 'Oesophageal temperature represents core temperature. [[K7 s. 826]]' },
+      { x: 442, y: 582, ad: 'Pulmonary artery', metin: 'Pulmonary artery temperature accurately estimates blood temperature; it should equal core temperature when there is no active cooling or warming, and diverges from it during cooling and warming. [[K7 s. 826]]' },
+      { x: 480, y: 745, ad: 'Myocardium', metin: 'Myocardial temperature is often measured directly while cardioplegia is being given. [[K7 s. 826]]' },
+      { x: 428, y: 1332, ad: 'Bladder', metin: 'During cooling and rewarming, bladder and rectal temperatures reflect mean body temperature and therefore lag behind core temperature. [[K7 s. 826]] Bladder temperature is also used to measure core temperature but may track it poorly when urine flow is low. [[K7 s. 825–826]]' },
+      { x: 561, y: 1320, ad: 'Rectum', metin: 'During cooling and warming, bladder and rectal values represent mean body temperature; they therefore lag behind the core. [[K7 s. 826]]' },
+    ] }]
   });
 
-  /* ---------- 5) TEE probu ---------- */
   VIZ.kl04b_prob = (el) => SEKIL.cizim(el, {
-    baslik: 'Distal tip of the TOE probe', giris: 'Tap a number or a name. [[K7 s. 830]]',
-    gorunumler: [{ ad: 'Lateral view', resim: '../img/klinik/04b-tee.webp', en: 1024, boy: 342, noktalar: [
+    baslik: 'TOE probe position and tip', giris: 'Tap a number or a name. [[K7 s. 830]]',
+    gorunumler: [{ ad: 'In the oesophagus', resim: '../img/klinik/04b-konum.webp', en: 1024, boy: 1024, noktalar: [
+      { x: 605, y: 630, ad: 'Position in the oesophagus', metin: 'The probe is advanced to the upper oesophageal, mid-oesophageal and transgastric positions, and images are obtained in transverse, sagittal and intermediate planes. [[K7 s. 827]]' },
+      { x: 622, y: 197, ad: 'Shaft (rotation)', metin: 'The view of the structures is optimised by rotating the probe shaft clockwise or anticlockwise. [[K7 s. 830]]' },
+      { x: 646, y: 386, ad: 'Flexible portion', metin: 'When the tip is flexed forward/upward (anteflexion) or backward (retroflexion), different images are obtained from the same position. [[K7 s. 830]]' },
+      { x: 625, y: 476, ad: 'Probe tip', metin: 'All four cardiac chambers can be seen in a single view from the mid-oesophagus. [[K7 s. 830]]' }
+    ] }, { ad: 'Tip detail', resim: '../img/klinik/04b-tee.webp', en: 1024, boy: 342, noktalar: [
       { x: 300, y: 250, ad: 'Shaft (rotation)', metin: 'The view of the structures is optimised by rotating the probe shaft clockwise or anticlockwise. [[K7 s. 830]]' },
       { x: 790, y: 172, ad: 'Flexible portion', metin: 'When the tip is flexed forward/upward (anteflexion) or backward (retroflexion), different images are obtained from the same position. [[K7 s. 830]]' },
       { x: 935, y: 90, ad: 'Transducer face (multiplane)', metin: 'The beam angle is varied between 0° and 180°; in the book’s figure the angle is shown in the upper left corner of each image. [[K7 s. 830]]' },
-      { x: 120, y: 252, ad: 'Position in the oesophagus', metin: 'The probe is advanced to the upper oesophageal, mid-oesophageal and transgastric positions, and images are obtained in transverse, sagittal and intermediate planes. [[K7 s. 827]]' }
     ] }]
   });
 
@@ -405,15 +380,15 @@
   /* eko görüntüleri: tepe (0,0), aşağı doğru derinlik 170 */
   function ekoIc(S, g, mv) {
     const E = (cx, cy, rx, ry) => dv(S, elips(cx, cy, rx, ry), 3.5);
-    if (g === '4c') return E(24, 40, 26, 20) + E(-30, 46, 22, 18) + dv(S, 'M2 64 C-10 100 4 150 26 158 C52 150 60 100 46 64') + dv(S, 'M-6 64 C-30 80 -50 130 -40 150 C-24 156 -10 140 -2 110') + ek(S, 24, 45, 'SA') + ek(S, -30, 51, 'RA') + ek(S, 28, 120, 'SV') + ek(S, -32, 118, 'RV');
+    if (g === '4c') return E(24, 40, 26, 20) + E(-30, 46, 22, 18) + dv(S, 'M2 64 C-10 100 4 150 26 158 C52 150 60 100 46 64') + dv(S, 'M-6 64 C-30 80 -50 130 -40 150 C-24 156 -10 140 -2 110') + ek(S, 24, 45, 'SA') + ek(S, -15, 51, 'RA') + ek(S, 28, 120, 'SV') + ek(S, -32, 118, 'RV');
     if (g === 'sax') return dv(S, elips(0, 96, 56, 52), 10) + dv(S, elips(-20, 112, 8, 7), 6) + dv(S, elips(18, 114, 8, 7), 6) + ek(S, 0, 90, 'SV');
     if (g === '2c') return E(0, 34, 26, 18) + dv(S, 'M-24 56 C-30 110 -10 158 2 160 C16 158 34 110 26 56') + dv(S, 'M-20 54 l14 6 M20 54 l-14 6', 3) + ek(S, 0, 39, 'SA') + ek(S, 2, 116, 'SV');
-    if (g === 'avsax') return E(0, 30, 30, 16) + E(-62, 76, 22, 18) + dv(S, elips(0, 86, 26, 26), 4) + dv(S, 'M0 86 L0 60 M0 86 L-22 99 M0 86 L22 99', 2.5) + dv(S, 'M-52 108 C-30 140 30 140 52 108', 8) + ek(S, 0, 35, 'SA') + ek(S, 0, 128, 'RVOT') + ek(S, -62, 81, 'RA');
+    if (g === 'avsax') return E(0, 30, 30, 16) + E(-62, 76, 22, 18) + dv(S, elips(0, 86, 26, 26), 4) + dv(S, 'M0 86 L0 60 M0 86 L-22 99 M0 86 L22 99', 2.5) + dv(S, 'M-52 108 C-30 140 30 140 52 108', 8) + ek(S, 0, 35, 'SA') + ek(S, 0, 128, 'RVOT') + ek(S, -38, 81, 'RA');
     if (g === 'avlax') return E(-8, 30, 30, 16) + dv(S, 'M-70 150 C-60 100 -30 70 0 70 M-70 110 C-50 90 -20 92 -4 98') + dv(S, 'M0 70 L80 104 M-4 98 L76 132') + dv(S, 'M-2 72 l10 10 M-4 96 l10 -8', 2.5) + ek(S, -8, 35, 'SA') + ek(S, -50, 140, 'SV') + ek(S, 50, 112, 'Aorta');
-    if (g === 'ark') return dv(S, 'M-80 52 C-30 40 30 40 80 52') + dv(S, 'M-80 92 C-30 80 30 80 80 92') + ek(S, 0, 72, 'Aorta');
+    if (g === 'ark') return dv(S, 'M-80 52 C-30 40 30 40 80 52') + dv(S, 'M-80 92 C-30 80 30 80 80 92') + ek(S, 0, 72, 'Aorta') + dv(S, 'M-24 45 L-26 25 M-14 44 L-16 22 M-5 44 L-6 20 M5 44 L6 20 M14 44 L16 22 M24 45 L26 25', 2.6);
     if (g === 'mv' || g === 'mvlax') {
       let s = E(0, 32, 34, 18) + dv(S, 'M-44 62 C-50 110 -20 160 0 160 C30 160 50 110 44 62') + dv(S, 'M-40 60 L-6 72 M40 60 L6 72', 3) + ek(S, 0, 37, 'SA') + ek(S, 0, 120, 'SV');
-      if (g === 'mvlax') s += dv(S, 'M40 70 L90 100 M44 96 L90 126', 3) + ek(S, 76, 92, 'Aorta');
+      if (g === 'mvlax') s += dv(S, 'M40 70 L90 100 M44 96 L90 126', 3) + ek(S, 55, 92, 'Aorta');
       return s;
     }
     return P(S, yelpazeD(0, 0, 150, 90, 34), { renk: 'paper', w: 1.5, kesik: '5 4', op: 0.6 }) + S.t(0, 100, '—', { a: 'middle', c: 'b', renk: 'paper' });
@@ -562,7 +537,7 @@
     return S.cizgi(q, o);
   }
   function duvarCiz(S, t, p) {
-    const dar = S.dar, cx = dar ? 190 : 215, cy = dar ? 100 : 160, Ri = dar ? 46 : 58, Ro = dar ? 78 : 96, kor = p.h === 'kor';
+    const dar = S.dar, cx = dar ? 190 : 215, cy = dar ? 105 : 160, Ri = dar ? 46 : 58, Ro = dar ? 78 : 96, kor = p.h === 'kor';
     const u = RM ? 0.4 : (t % 2) / 2, sm = (x) => (1 - Math.cos(PI * x)) / 2;
     const c = kor ? 0 : (u < 0.4 ? sm(u / 0.4) : 1 - sm((u - 0.4) / 0.6));
     let s = '';
@@ -572,20 +547,20 @@
       const ri = Ri * (1 - 0.2 * c * m), ro = Ro * (1 - 0.07 * c * m);
       const o = kor ? { dolgu: DW_KOR[k] + '-soft', renk: DW_KOR[k], w: 2 } : { dolgu: 'clin-soft', renk: k === 0 ? 'crit' : 'clin', w: k === 0 ? 3.5 : 2 };
       s += sektor(S, cx, cy, ri, ro, a0, a1, o);
-      if (!dar) {
-        const R = Ro + 12, lx = cx + R * Math.cos(ac), ly = cy + R * Math.sin(ac), co = Math.cos(ac);
+      {
+        const R = Ro + (dar ? 7 : 12), lx = cx + R * Math.cos(ac), ly = cy + R * Math.sin(ac), co = Math.cos(ac);
         s += S.t(lx, ly + (Math.sin(ac) < -0.5 ? -4 : Math.sin(ac) > 0.5 ? 14 : 5), DW_AD[k], { a: co > 0.1 ? 'start' : co < -0.1 ? 'end' : 'middle', c: 'k' });
       }
     }
     const kont = []; for (let k = 0; k <= 48; k++) kont.push([cx + Ri * Math.cos(2 * PI * k / 48), cy + Ri * Math.sin(2 * PI * k / 48)]);
     if (!kor) s += S.cizgi(kont, { renk: 'muted', w: 2, kesik: true });
-    const lx = dar ? 20 : 450, ly = dar ? 212 : 100, sat = 24;
+    const lx = dar ? 20 : 395, ly = dar ? 228 : 100, sat = 24;
     const satirlar = kor ? [['basic', 'LAD (anterior, anteroseptal)'], ['warn', 'Circumflex (anterolat., inferolat.)'], ['ok', 'Right coronary (inferior, inferoseptal)']]
-      : [[null, 'Dashed line: end-diastole'], ['clin', 'Solid contour: instantaneous position'], ['crit', 'Red edge: affected segment']];
+      : [[null, 'Dashed line: end-diastole'], ['clin', 'Solid contour: instantaneous position'], ['crit', 'Red border — anterior wall']];
     satirlar.forEach(([cc, ad], k) => {
       const yy = ly + k * sat;
       s += cc === null ? S.cizgi([[lx, yy], [lx + 22, yy]], { renk: 'muted', w: 2, kesik: true }) : S.kutu(lx, yy - 8, 22, 16, { r: 3, dolgu: kor ? cc + '-soft' : 'clin-soft', renk: cc, w: cc === 'crit' ? 3 : 1.6 });
-      s += S.t(lx + 30, yy + 5, ad);
+      s += S.t(lx + 30, yy + 5, ad, { c: 'k' });
     });
     return s;
   }
@@ -636,8 +611,8 @@
     return s;
   }
   function aortEko(S, i, t) {
-    if (i === 0) return dv(S, 'M-80 150 C-60 110 -30 80 -8 74 M-80 112 C-50 98 -26 98 -12 104') + dv(S, 'M-8 74 L88 40 M-12 104 L90 80') + dv(S, 'M-8 76 l12 10 M-12 102 l12 -6', 2.5) + ek(S, 50, 80, 'Ascending aorta') + ek(S, -54, 140, 'SV');
-    if (i === 1) return dv(S, 'M-60 28 C-20 22 20 22 60 28', 6) + P(S, yelpazeD(0, 0, 168, 90, 40, 34), { dolgu: 'ink', op: 0.75, w: 0 }) + dv(S, 'M-30 36 L-34 166 M0 34 L0 166 M30 36 L34 166', 1) + ek(S, 0, 90, 'air shadow');
+    if (i === 0) return dv(S, 'M-80 150 C-60 110 -30 80 -8 74 M-80 112 C-50 98 -26 98 -12 104') + dv(S, 'M-8 74 L88 40 M-12 104 L90 80') + dv(S, 'M-8 76 l12 10 M-12 102 l12 -6', 2.5) + ek(S, 19, 110, 'Ascending aorta') + ek(S, -42, 137, 'SV');
+    if (i === 1) return dv(S, 'M-60 28 C-20 22 20 22 60 28', 6) + P(S, yelpazeD(0, 0, 168, 90, 40, 34), { dolgu: '#101a25', op: 0.75, w: 0 }) + dv(S, 'M-30 36 L-34 166 M0 34 L0 166 M30 36 L34 166', 1) + ek(S, 0, 90, 'air shadow');
     if (i === 2) return dv(S, elips(0, 46, 30, 28), 5) + dv(S, 'M-8 30 C-2 40 6 44 14 50', 2) + ek(S, 0, 51, 'Ao') + ek(S, 0, 110, 'short axis');
     if (i === 3) return dv(S, 'M-80 54 C-30 42 30 42 80 54') + dv(S, 'M-80 94 C-30 82 30 82 80 94') + P(S, 'M-10 51 C-6 64 6 66 10 50 Z', { dolgu: 'warn', renk: 'paper', w: 2 }) + ek(S, 0, 120, 'atheroma');
     let s = dv(S, 'M-44 30 C-60 80 -40 150 0 160 C40 150 60 80 44 30');
@@ -661,65 +636,70 @@
     'Finally the record becomes isoelectric; complete electrical silence achieved with drugs before circulatory arrest is confirmed in this way, in the hope of cerebral protection. [[K7 s. 839–840]]'
   ];
   const EEG_EK = ' A roller pump can cause artefact in the raw EEG through the piezoelectric effect of tubing compression; computer processing can usually distinguish this. [[K7 s. 840]]';
-  const W_POMPA = 2.2, ARC0 = 75 * PI / 180;
-  function eegY(k, tau) {
-    if (k === 0) return 7 * (sin(tau * 40) + 0.7 * sin(tau * 67 + 1) + 0.4 * sin(tau * 23));
-    if (k === 1) return 18 * (sin(tau * 11) + 0.5 * sin(tau * 17 + 2));
-    if (k === 2) { const ph = (((tau % 3) + 3) % 3) / 3, env = ph < 0.28 ? sin(PI * ph / 0.28) : 0; return 26 * env * (sin(tau * 38) + 0.6 * sin(tau * 21)) + 0.8 * sin(tau * 6); }
-    return 0.6 * sin(tau * 7);
+  // Boyutsuz çizim zamanı. Her yarım turda bir silindir hortuma girer.
+  const faz = t => t - Math.floor(t);
+  function eegY(k, t) {
+    const f = k === 1 ? 12 : 46;
+    const dalga = sin(f*t + sin(7*t)) + .45*sin(1.57*f*t + 1) + .24*sin(2.3*f*t);
+    const z = faz(t / 2.36);
+    return dalga * [10, 16, z < .35 ? 21*sin(PI*z/.35) : 0, 0][k];
   }
-  /* pompa artefaktı: silindir yarış yoluna her girdiğinde (π/ω aralıkla) iki fazlı sivri dalga */
-  function artefakt(tau) {
-    const T = PI / W_POMPA, ph = ((((tau - ARC0 / W_POMPA) % T) + T) % T) / T, d = 0.07;
-    return ph < d ? 34 * sin(2 * PI * ph / d) * (1 - ph / d) : 0;
-  }
-  function silindirPompa(S, cx, cy, t, acik) {
-    const r = 54, th = acik && !RM ? t * W_POMPA : 0.6;
-    let s = P(S, `M${cx + 66 * cos(ARC0)} ${cy + 66 * sin(ARC0)}A66 66 0 1 1 ${cx + 66 * cos(-ARC0)} ${cy + 66 * sin(-ARC0)}`, { renk: 'muted', w: 12 });
-    const tup = `M${cx + 120} ${cy + r * sin(ARC0)}L${cx + r * cos(ARC0)} ${cy + r * sin(ARC0)}A${r} ${r} 0 1 1 ${cx + r * cos(-ARC0)} ${cy + r * sin(-ARC0)}L${cx + 120} ${cy + r * sin(-ARC0)}`;
-    s += boru(S, tup, 'clin', 'clin-soft', 10);
-    s += `<g transform="rotate(${th * 180 / PI} ${cx} ${cy})">${P(S, `M${cx - r + 8} ${cy}H${cx + r - 8}`, { renk: 'ink', w: 8 })}${S.daire(cx - r + 6, cy, 9, { dolgu: 'paper', renk: 'ink', w: 2 })}${S.daire(cx + r - 6, cy, 9, { dolgu: 'paper', renk: 'ink', w: 2 })}</g>`;
-    s += S.daire(cx, cy, 6, { dolgu: 'ink', renk: 'ink' });
-    if (acik && !RM) {
-      const T = PI / W_POMPA, ph = ((((t - ARC0 / W_POMPA) % T) + T) % T) / T;
-      if (ph < 0.12) { const ex = cx + r * cos(ARC0), ey = cy + r * sin(ARC0) + 14; s += P(S, `M${ex} ${ey - 14}l4 9 9 -3 -5 8 7 6 -10 0 -2 10 -4 -9 -9 3 5 -8 -7 -6 10 0Z`, { dolgu: 'warn', renk: 'warn', w: 1 }); }
+  function rotor(S, t, on) {
+    const aci = on ? t*180 : 34;
+    const metal = { renk:'muted', dolgu:'chip', w:2 };
+    let s = P(S, 'M74 86H0A86 86 0 0 1 0 -86H74L92 -66V66Z', metal);
+    s += P(S, 'M65 67H0A67 67 0 0 1 0 -67H65', {renk:'muted', w:18});
+    const hat = 'M118 64H0A64 64 0 0 1 0 -64H118';
+    s += boru(S, hat, 'clin', 'clin-soft', 14);
+    for (const y of [-64,64]) {
+      s += boru(S, 'M78 '+y+'h19', 'muted', 'paper', 20);
+      s += P(S, 'M84 '+(y-9)+'v18m6 0v-18', {renk:'muted', w:1});
+    }
+    s += '<g transform="rotate('+aci+')">' +
+      P(S,'M-14 -47Q0 -64 14 -47L19 0L14 47Q0 64 -14 47L-19 0Z',metal);
+    for (const y of [-47,47]) {
+      s += S.daire(0,y,21,{renk:'ink',dolgu:'paper',w:2});
+      s += S.daire(0,y,15,metal) + S.daire(0,y,6,{dolgu:'muted'});
+      s += P(S,'M-9 '+(y-7)+'q8 -9 17 -1',{renk:'paper',w:3});
+    }
+    s += S.daire(0,0,13,{renk:'muted',dolgu:'paper'}) + P(S,'M-7 0l4 -6h6l4 6 -4 6h-6Z',{dolgu:'ink'})+'</g>';
+    if (on) {
+      s += P(S,'M0 64H-1',{renk:'warn',w:5+13*Math.exp(-12*faz(t))});
+      s += S.ok([ [52,64],[23,64] ],{renk:'clin'}) + S.ok([ [23,-64],[52,-64] ],{renk:'clin'});
     }
     return s;
   }
   function eegCiz(S, t, p) {
-    const W = S.w, dar = S.dar, k = p.k, acik = p.p !== 'yok';
-    const px = dar ? 120 : 92, py = dar ? 92 : 112;
-    let s = silindirPompa(S, px, py, t, acik) + S.t(px, py + 92, 'Roller pump', { a: 'middle', c: 'b k' }) + S.t(px, py + 110, acik ? 'running' : 'off', { a: 'middle', c: 'k', renk: acik ? 'warn' : 'muted' });
-    const x0 = dar ? 16 : 236, x1 = W - 14, cy = dar ? 286 : 106, v = 70, tt = RM ? 3 : t;
-    s += P(S, `M${x0 - 6} ${cy - 66}H${x1 + 6}V${cy + 54}H${x0 - 6}Z`, { dolgu: 'paper', renk: 'line', w: 1.2 });
-    s += S.t(x0, cy - 48, p.p === 'isl' ? 'EEG (computer-processed)' : 'Raw EEG', { c: 'b k' }) + S.t(x1, cy - 48, EEG_AD[k], { a: 'end', c: 'b k', renk: 'accent' });
-    const q = [], isaret = [];
-    for (let x = x0; x <= x1; x += 1.5) {
-      const tau = tt - (x1 - x) / v, a = acik ? artefakt(tau) : 0;
-      q.push([x, cy - eegY(k, tau) - a]);
-      if (acik && p.p === 'isl' && a > 25) isaret.push(x);
+    const on = p.p === 'acik', dar = S.dar;
+    const x = dar ? 164 : 99, y = dar ? 98 : 125;
+    const l = dar ? 12 : 236, r = S.w-12, top = dar ? 248 : 24;
+    let s = '<g transform="translate('+x+' '+y+')">'+rotor(S,t,on)+'</g>';
+    const et = (x,y,str,renk='ink',a='start') => S.t(x,y,str,{a,renk,c:'b k'});
+    s += et(x+14,y+110,on?'Tube compression':'Pump off',on?'warn':'muted','middle');
+    s += et(l,top,EEG_AD[p.k],'basic')+et(r,top,'Time →','muted','end');
+    const dx = (r-l)/5;
+    for (let j=0; j<5; j++) {
+      const u = r-(faz(t)+j)*dx;
+      s += P(S,'M'+u+' '+(top+26)+'v181',{renk:on?'warn':'line',kesik:'3 4',w:1.3,op:.75});
     }
-    s += S.cizgi(q, { renk: 'ink', w: 1.6 });
-    let son = -99;
-    isaret.forEach((x) => { if (x - son > 20) { s += P(S, `M${x - 6} ${cy + 34}h12l-6 -10Z`, { dolgu: 'ok', renk: 'ok', w: 1 }); son = x; } });
-    if (p.p === 'isl') s += S.t(x1, cy + 48, '▲ recognised as pump artefact', { a: 'end', c: 'k', renk: 'ok' });
-    if (p.p === 'ham') s += S.t(x1, cy + 48, 'spikes are not from the brain', { a: 'end', c: 'k', renk: 'warn' });
-    s += S.cizgi([[x0, cy + 40], [x0 + v, cy + 40]], { renk: 'muted', w: 2 }) + S.t(x0, cy + 48 + 4, '1 s', { c: 'k m' });
-    /* basamak çubuğu */
-    const by = dar ? 362 : 214, bx0 = dar ? 16 : 236, bw = (x1 - bx0) / 4;
-    EEG_AD.forEach((ad, j) => {
-      const on = j === k, x = bx0 + j * bw;
-      s += P(S, `M${x + 2} ${by}h${bw - 4}v36h${-(bw - 4)}Z`, { dolgu: on ? 'accent-soft' : j < k ? 'chip' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2 : 1.2 });
-      const et = [['Baseline'], ['Slowing'], ['Burst–', 'suppression'], ['Isoelectric']][j], d1 = dar ? [['Base.'], ['Slow'], ['Burst–', 'supp.'], ['Isoel.']][j] : et;
-      s += S.t(x + bw / 2, by + (d1.length > 1 ? 15 : 23), d1, { a: 'middle', c: on ? 'b k' : 'k', renk: on ? 'ink' : 'muted', lh: 14 });
-    });
-    s += S.ok([[bx0, by + 50], [x1, by + 50]], { renk: 'basic', w: 2 }) + S.t((bx0 + x1) / 2, by + 70, 'cooling or deepening anaesthesia', { a: 'middle', c: 'k', renk: 'basic' });
-    return s;
+    for (const row of [0,1]) {
+      const cy = top+69+100*row;
+      s += et(l,cy-34,row?'Raw EEG':'Cerebral activity',row?'ink':'basic');
+      s += P(S,'M'+l+' '+cy+'H'+r,{renk:'line',w:1});
+      const q = [];
+      for (let i=0;i<=600;i++) {
+        const u = t-5+i/120, z = faz(u);
+        const a = row && on && z<.105 ? 32*sin(2*PI*z/.105)*(1-z/.105) : 0;
+        q.push([l+i*dx/120,cy-eegY(p.k,u)-a]);
+      }
+      s += S.cizgi(q,{renk:row?'ink':'basic',w:1.6});
+    }
+    return s+et((l+r)/2,top+230,on?'Dashed lines — pump artefact':'Traces identical','muted','middle');
   }
   VIZ.kl04b_eeg = (el) => SEKIL.sahne(el, {
-    baslik: 'Cooling, deepening anaesthesia and pump artefact', vb: [640, 300], vbDar: [380, 450], hareket: true,
-    secenek: { id: 'p', ad: 'Pump artefact', liste: [{ d: 'yok', ad: 'Pump off' }, { d: 'ham', ad: 'Raw EEG + pump' }, { d: 'isl', ad: 'Processed EEG + pump' }] },
-    param: [{ id: 'k', ad: 'Cooling / depth of anaesthesia (0 baseline, 3 isoelectric)', min: 0, max: 3, adim: 1, deger: 0 }],
+    baslik: 'Cooling, deepening anaesthesia and pump artefact', vb: [640, 274], vbDar: [380, 496], hareket: true,
+    secenek: { id: 'p', ad: 'Roller pump', liste: [{ d: 'acik', ad: 'Running' }, { d: 'yok', ad: 'Off' }] },
+    param: [{ id: 'k', ad: 'Cooling / depth of anaesthesia', min: 0, max: 3, adim: 1, deger: 0 }],
     ciz: eegCiz,
     metin: (p) => EEG_M[p.k] + (p.p === 'yok' ? '' : EEG_EK) + ' Most bypass-related strokes are not heralded by EEG changes. [[K7 s. 839]]'
   });

@@ -99,7 +99,7 @@ ${kl04bSekil('pak', 'PA catheter migrating during bypass', 'The balloon volume a
 
 <section class="wrap blk ders-sec" id="kl04b-isi"><h2>Urine, temperature, laboratory tests and the surgical field</h2>
 <p class="intro">After the patient is anaesthetised, a urinary catheter and several temperature probes are placed, and each measurement site represents a different temperature. [[K7 s. 825–826]]</p>
-${kl04bSekil('isi', 'Choose a temperature measurement site', 'Choose a measurement site: see which temperature that probe tracks during cooling and warming. [[K7 s. 826]]', 'Schematic curves: the book gives no numerical temperatures, only what each probe represents.')}
+${kl04bSekil('isi', 'Where is temperature measured?', 'Select a measurement site. [[K7 s. 826]]', 'During cooling and rewarming, oesophageal temperature reflects core temperature, while bladder and rectal temperatures reflect mean body temperature. [[K7 s. 826]]')}
 <p>Bladder, rectal, oesophageal and pulmonary artery temperatures are often monitored together. [[K7 s. 826]] During cooling and warming these values diverge, so one must know what each probe shows. [[K7 s. 826]]</p>
 <table class="tbl"><thead><tr><th>Measurement site</th><th>What does it represent?</th></tr></thead><tbody>
 <tr><td>Bladder or rectum</td><td>Mean body temperature during cooling and warming [[K7 s. 826]]</td></tr>
@@ -114,7 +114,7 @@ ${kl04bSekil('isi', 'Choose a temperature measurement site', 'Choose a measureme
 
 <section class="wrap blk ders-sec" id="kl04b-tee"><h2>TOE: probe, levels and views</h2>
 <p class="intro">Multiplane two-dimensional TOE gives valuable information about the anatomy and function of the heart during surgery. [[K7 s. 826]]</p>
-${kl04bSekil('prob', 'Tip of the TOE probe', 'Tap a number to see which part of the probe changes the image. [[K7 s. 830]]')}
+${kl04bSekil('prob', 'TOE probe position and tip', 'Tap a number to see which part of the probe changes the image. [[K7 s. 830]]')}
 <p>Different images are obtained from each position by flexing the probe tip forward (anteflexion) or backward (retroflexion) and by varying the beam angle between 0° and 180°. [[K7 s. 830]] The probe is also rotated clockwise or anticlockwise to show the structures best. [[K7 s. 830]] In the transverse image the display shows the patient’s right and left and anterior and posterior; in the sagittal image it shows head and foot together with anterior and posterior. [[K7 s. 828]]</p>
 <p>TOE detects regional and global ventricular abnormalities, chamber size, valve anatomy and intracardiac air. [[K7 s. 826–827]] It also helps to confirm coronary sinus cannulation for cardioplegia. [[K7 s. 827]] Three-dimensional echocardiography shows complex anatomy, especially of the valves, better. [[K7 s. 827]] <a href="#/dersler/fizik/05b">The Doppler effect →</a></p>
 ${kl04bSekil('kesit', 'View by probe level and beam angle', 'Select a probe level and adjust the beam angle to display the name of the corresponding view from the book. [[K7 s. 827–839]]', 'The lateral section and echo images are schematic. Angle ranges and Doppler numbers are the values given in the book.')}
@@ -163,7 +163,7 @@ ${kl04bSekil('aort', 'Assessing the aorta and detecting residual air with TOE', 
 
 <section class="wrap blk ders-sec" id="kl04b-beyin"><h2>Brain monitoring: EEG, TCD and NIRS</h2>
 <p class="intro">Brain monitoring shows the depth of anaesthesia and electrical silence before circulatory arrest, but it does not forewarn of most strokes related to bypass. [[K7 s. 839]]</p>
-${kl04bSekil('eeg', 'Cooling, deepening anaesthesia and pump artefact', 'Move the slider: watch the form the EEG takes as hypothermia or anaesthesia deepens, and switch on the pump artefact in the raw record. [[K7 s. 839–840]]', 'EEG traces are schematic; amplitude and frequency values are not from the book.')}
+${kl04bSekil('eeg', 'Cooling, deepening anaesthesia and pump artefact', 'Move the slider to see how the EEG changes as hypothermia or anaesthesia deepens. Switch the pump on and off. [[K7 s. 839–840]]', 'The traces are schematic. The upper trace shows cerebral activity and the lower trace shows the raw recording. Computerised processing usually identifies pump artefact. [[K7 s. 840]]')}
 <p>The slider in the figure represents cooling or deepening of anaesthesia; at each step the trace becomes somewhat slower and flatter. [[K7 s. 839–840]] When pump artefact is switched on in the raw record, regular spikes are added, and the processed record filters them out. [[K7 s. 840]]</p>
 <ul><li><b>Processed EEG.</b> The computer-processed record can be used to assess depth of anaesthesia. [[K7 s. 839]] Processed or raw EEG serves to confirm complete electrical silence achieved with drugs before circulatory arrest, in the hope of cerebral protection. [[K7 s. 839]]</li>
 <li><b>Cooling and deepening.</b> As hypothermia progresses or anaesthesia deepens, the EEG first slows, then moves to a burst suppression pattern and finally becomes isoelectric. [[K7 s. 839–840]]</li>

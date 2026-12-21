@@ -1,34 +1,85 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
-  const orta = { a: 'middle', c: 'b' };
   const sayi = n => n.toLocaleString('es-ES', { maximumFractionDigits: 1 });
 
-  // Dikey hat bir sonraki karara, yan dal ise o koşulun eylemine gider.
-  function kararAgaci(S, satirlar, son, secili) {
-    const x = S.dar ? 86 : 166, r = S.dar ? 78 : 110;
-    const sag = S.dar ? 223 : 386, kutuEn = S.w - sag - 6;
-    const aralik = 104;
+  function dalOku(S,yol, x, y, ad, secili) {
+    const renk = secili ? 'basic' : 'muted';
+    return S.ok(yol,{renk,w:secili ? 3.6 : 1.5,kesik:!secili})
+      + S.t(x,y,ad,{a:'middle',c:'k b',renk});
+  }
+  function hedef(S,grup,sonuc,x,y,i) {
+    const w = S.dar ? 140 : Math.min(182,S.w/(grup.sorular.length+1)-12), etkin = sonuc === i;
+    return S.kutu(x-w/2,y-29,w,58,{r:14,renk:etkin?'clin':'line',
+      dolgu:etkin?'clin-soft':'paper',w:etkin?3:1.5,
+      yazi:grup.sonuclar[i][0],yc:etkin?'b k':'k'});
+  }
+
+  // Her düğümün ilk yanıtı bir eyleme, ikincisi sonraki soruya gider.
+  function dallar(S, grup, sonuc) {
+    const n = grup.sorular.length, dar = S.dar;
+    const aralik = S.w / (n + 1), r = dar ? 84 : Math.min(106, aralik/2 - 21);
     let svg = '';
-    function eylem(x0, y, en, etiket, etkin) {
-      return S.kutu(x0, y - 26, en, 52, {
-        yazi: etiket, yc: 'k b', renk: etkin ? 'clin' : 'line',
-        dolgu: etkin ? 'clin-soft' : 'paper', w: etkin ? 3 : 1.5
-      });
-    }
-    satirlar.forEach(([soru, yanit, devam, sonuc], i) => {
-      const y = 46 + i * aralik, etkin = secili === i || secili == null;
-      svg += S.cizgi([ [x-r,y], [x,y-40], [x+r,y], [x,y+40], [x-r,y] ], {
-        dolgu: 'basic-soft', renk: 'basic'
-      }) + S.t(x, y - (soru.length-1)*8 + 4, soru, { ...orta, c: 'k b' });
-      svg += S.ok([ [x+r,y], [sag-3,y] ], { renk: etkin ? 'clin' : 'muted' })
-        + S.t((x+r+sag)/2, y-8, yanit, { a:'middle', c:'k' })
-        + eylem(sag,y,kutuEn,sonuc,etkin);
-      const alt = i === satirlar.length-1 ? y+aralik-26 : y+aralik-40;
-      svg += S.ok([ [x,y+40], [x,alt] ], { renk:'basic' })
-        + S.t(x+9,y+58,devam,{c:'k'});
+    grup.sorular.forEach(([soru,yan,ileri],i)=>{
+      const x = dar ? 88 : (i+.5)*aralik, y = dar ? 56+i*142 : 60;
+      const son = i === n-1, etkin = i <= sonuc;
+      svg += S.cizgi([ [x-r,y],[x,y-51],[x+r,y],[x,y+51],[x-r,y] ],
+        {renk:etkin?'basic':'line',dolgu:etkin?'basic-soft':'paper',w:etkin?2.5:1.5})
+        + S.t(x,y-4,soru,{a:'middle',c:'k b'});
+      if (dar) {
+        svg += dalOku(S,[ [x+r,y],[214,y] ],193,y-10,yan,i===sonuc) + hedef(S,grup,sonuc,286,y,i)
+          + dalOku(S,[ [x,y+51],[x,y+(son?96:90)] ],x+37,y+76,ileri,i<sonuc);
+        if (son) svg += hedef(S,grup,sonuc,x,y+126,n);
+      } else {
+        svg += dalOku(S,[ [x,y+51],[x,169] ],x+29,145,yan,i===sonuc) + hedef(S,grup,sonuc,x,200,i);
+        const yol = son ? [ [x+r,y],[x+aralik,y],[x+aralik,169] ] :
+          [ [x+r,y],[x+aralik-r-1,y] ];
+        svg += dalOku(S,yol,x+aralik/2+(son?r/2:0),y-9,ileri,i<sonuc);
+        if (son) svg += hedef(S,grup,sonuc,x+aralik,200,n);
+      }
     });
-    return svg + eylem(6,46+satirlar.length*aralik,2*x-12,son,secili == null || secili === satirlar.length);
+    return svg;
+  }
+
+  function sec(panel) {
+    const kutular = Array.from(panel.querySelectorAll('select'));
+    const ilk = kutular.findIndex(k=>k.selectedIndex===0);
+    const sonuc = ilk<0 ? kutular.length : ilk;
+    kutular.forEach((k,j)=>{ k.disabled=j>sonuc; });
+    return sonuc;
+  }
+
+  function algoritma(el,baslik,gruplar) {
+    const alan = document.createElement('div');
+    alan.className = 'lt05-secim';
+    const paneller = gruplar.map(g=>{
+      const panel = document.createElement('div');
+      panel.innerHTML = g.sorular.map(([soru,yan,ileri])=>
+        '<label>'+soru.join(' ')+'<select><option>'+yan+'</option><option selected>'+ileri+'</option></select></label>'
+      ).join('');
+      alan.append(panel);
+      return panel;
+    });
+    const temizle = SEKIL.adim(el,{
+      baslik,oto:false,
+      vb:dar=>{
+        const i = Number(el.querySelector('[data-i][aria-pressed="true"]').dataset.i);
+        return dar ? [360,142*gruplar[i].sorular.length+76] : [720,240];
+      },
+      adimlar:gruplar.map((g,i)=>({
+        ad:g.ad,
+        get metin(){return g.sonuclar[sec(paneller[i])][1]+' '+g.not;},
+        ciz:S=>{
+          paneller.forEach((p,j)=>{p.hidden=i!==j;});
+          return dallar(S,g,sec(paneller[i]));
+        }
+      }))
+    });
+    el.querySelector('.sk-ust').after(alan);
+    if(gruplar.length===1) el.querySelector('.sk-ust').hidden=true;
+    el.querySelector('.sk-alt').hidden=true;
+    alan.onchange=()=>el.querySelector('[data-i][aria-pressed="true"]').click();
+    return temizle;
   }
 
   VIZ.lt05_zaman = el => SEKIL.sahne(el, {
@@ -49,6 +100,9 @@
         + S.t(sol,125,'30 días antes',{c:'k'})
         + S.cizgi([ [X(2),104],[X(2),151],[sag-126,151] ],{renk:'clin'})
         + S.t(sag-131,156,'Últimas 48 h',{a:'end',c:'b',renk:'clin'});
+      const y=181;
+      svg+=S.cizgi([ [x,y-7],[x,y],[sag,y],[sag,y-7] ],{renk:'basic',w:2.5})
+        +S.t(Math.min((x+sag)/2,sag-40),y-8,p.gun+' días',{a:'middle',c:'b',renk:'basic'});
       return svg;
     },
     metin:p=>'Tiempo desde la primera consulta elegida hasta la cirugía: '+p.gun+' días. Ver al paciente de alto riesgo al comienzo de la ventana deja tiempo para ajustar el tratamiento. En las últimas 48 horas, el anestesista que se hace cargo del caso actualiza la evaluación. [[L11 s. 6]]'
@@ -75,38 +129,47 @@
     ]}]
   });
 
-  VIZ.lt05_antikoag = el => SEKIL.adim(el, {
-    vb:dar=>[dar ? 360 : 640, el.querySelector('[data-i="2"]')?.getAttribute('aria-pressed') === 'true' ? 390 : 190],baslik:'Decisión sobre la anticoagulación oral según el riesgo hemorrágico',oto:false,
-    adimlar:[
-      {ad:'Riesgo hemorrágico menor',metin:'En el caso de dabigatrán y apixabán, puede omitirse la dosis de la noche anterior, 24 horas antes de la cirugía. Rivaroxabán y edoxabán, de una toma diaria, se mantienen. [[L11 s. 18]]',
-        ciz:S=>kararAgaci(S,[ [
-          ['¿ACOD con dos','dosis al día?'],'Sí','No',['Dosis nocturna','puede omitirse']
-        ]],['Mantener una toma'])},
-      {ad:'Riesgo hemorrágico bajo',metin:'El anticoagulante oral directo se suspende 24 horas. El antagonista de la vitamina K puede mantenerse con INR bajo o suspenderse durante un periodo breve. [[L11 s. 18]]',
-        ciz:S=>kararAgaci(S,[ [ ['¿El fármaco','es un ACOD?'],'Sí','No',['24 h','de pausa']]],['AVK: INR bajo','o pausa breve'])},
-      {ad:'Riesgo hemorrágico alto',metin:'El paciente con válvula mecánica que toma un AVK va directamente a la rama de terapia puente. En los demás pacientes con alto riesgo trombótico, primero se valora si es posible aplazar la intervención. Si no lo es, se indica terapia puente tanto si toman un AVK como si toman un ACOD. [[L11 s. 18]]',
-        ciz:S=>kararAgaci(S,[
-          [ ['¿Válvula mecánica','y AVK?'],'Sí','No',['AVK:','terapia puente'] ],
-          [ ['¿Riesgo trombótico','alto?'],'No','Sí',['ACOD: 48 h','de pausa'] ],
-          [ ['¿Es posible','aplazar?'],'Sí','No',['Cirugía:','aplazar'] ]
-        ],['AVK o ACOD:','terapia puente'])}
-    ]
-  });
+  VIZ.lt05_antikoag = el => algoritma(el,'Anticoagulantes orales y riesgo hemorrágico',[
+    {ad:'Riesgo hemorrágico menor',
+      sorular:[ [ ['¿Dos','dosis al día?'],'Sí','No'] ],
+      sonuclar:[
+        [ ['Dosis nocturna','puede omitirse'],'Puede omitirse la dosis nocturna de dabigatrán o apixabán prevista para 24 h antes de la cirugía. [[L11 s. 18]]'],
+        [ ['Mantener la toma única','la DAPT'],'Se mantiene el tratamiento con rivaroxabán o edoxabán una vez al día. [[L11 s. 18]]']
+      ],not:'Esta rama corresponde a los anticoagulantes orales de acción directa (ACOD). [[L11 s. 18]]'},
+    {ad:'Riesgo hemorrágico bajo',
+      sorular:[ [ ['¿Es','un ACOD?'],'Sí','No'] ],
+      sonuclar:[
+        [ ['24 h','de pausa'],'El anticoagulante oral de acción directa se suspende 24 h antes de la cirugía. [[L11 s. 18]]'],
+        [ ['INR bajo','o pausa breve'],'El antagonista de la vitamina K (AVK) puede mantenerse con un INR bajo o suspenderse durante un periodo breve. [[L11 s. 18]]']
+      ],not:''},
+    {ad:'Riesgo hemorrágico alto',
+      sorular:[
+        [ ['¿Válvula mecánica','y AVK?'],'Sí','No'],
+        [ ['¿Riesgo trombótico','alto?'],'No','Sí'],
+        [ ['¿Es posible','aplazar?'],'Sí','No']
+      ],
+      sonuclar:[
+        [ ['AVK:','terapia puente'],'El paciente que toma un AVK por una prótesis valvular mecánica pasa directamente a la rama de terapia puente. [[L11 s. 18]]'],
+        [ ['ACOD: 48 h','de pausa'],'Si el riesgo trombótico es bajo, la interrupción de 48 h solo se indica para los ACOD. [[L11 s. 18]]'],
+        [ ['Cirugía:','aplazar'],'Si el riesgo trombótico es alto, primero se valora si es posible aplazar la cirugía. [[L11 s. 18]]'],
+        [ ['AVK / ACOD','terapia puente'],'Si no es posible aplazar la cirugía, la Figura 1 de la guía indica terapia puente para los AVK o los ACOD. [[L11 s. 18]]']
+      ],not:'Se sigue la rama de alto riesgo en caso de ictus en los últimos 3 meses, alto riesgo de recurrencia de tromboembolia venosa, trombo apical del ventrículo izquierdo o fibrilación auricular con riesgo muy alto de ictus. [[L11 s. 18]]'}
+  ]);
 
-  VIZ.lt05_ikili = el => SEKIL.adim(el, {
-    baslik:'Cuatro vías de decisión en el doble tratamiento antiagregante',vb:[640,390],vbDar:[360,390],oto:false,
-    ortak:(S,i)=>kararAgaci(S,[
-      [ ['¿Riesgo hemorrágico','alto?'],'No','Sí',['Mantener','la DAPT'] ],
-      [ ['¿Riesgo trombótico','alto?'],'No','Sí',['Mantener AAS','Suspender P2Y12'] ],
-      [ ['¿Sensible','al tiempo?'],'No','Sí',['Cirugía:','aplazar'] ]
-    ],['Puente con','IGP / cangrelor'],i),
-    adimlar:[
-      {ad:'Sigue la DAPT',metin:'Si no hay riesgo hemorrágico alto, se mantiene el tratamiento doble. [[L11 s. 20]]'},
-      {ad:'Sigue el AAS',metin:'Si el riesgo hemorrágico alto se acompaña de riesgo trombótico bajo, se mantiene el ácido acetilsalicílico y se suspende el inhibidor de P2Y12. [[L11 s. 20]]'},
-      {ad:'Aplazamiento',metin:'Se sigue esta rama si han pasado menos de 6 meses desde la ICP o menos de 12 meses desde el síndrome coronario agudo, o si hay un riesgo alto de trombosis del stent. La cirugía no sensible al tiempo se aplaza. [[L11 s. 20]]'},
-      {ad:'Terapia puente',metin:'Si ambos riesgos son altos y el procedimiento es sensible al tiempo, el esquema de la guía remite a la terapia puente con IGP o cangrelor. [[L11 s. 20]]'}
-    ]
-  });
+  VIZ.lt05_ikili = el => algoritma(el,'Doble antiagregación plaquetaria y cirugía',[
+    {ad:'Terapia doble',
+      sorular:[
+        [ ['¿Riesgo hemorrágico','alto?'],'No','Sí'],
+        [ ['¿Riesgo trombótico','alto?'],'No','Sí'],
+        [ ['¿Sensible','al tiempo?'],'No','Sí']
+      ],
+      sonuclar:[
+        [ ['Mantener','la DAPT'],'Si el riesgo hemorrágico no es alto, se mantiene la doble antiagregación. [[L11 s. 20]]'],
+        [ ['Mantener AAS','Suspender P2Y₁₂'],'Si el riesgo hemorrágico es alto y el trombótico bajo, se mantiene el ácido acetilsalicílico y se suspende el inhibidor de P2Y₁₂. [[L11 s. 20]]'],
+        [ ['Cirugía:','aplazar'],'Si ambos riesgos son altos y la cirugía no es sensible al tiempo, se aplaza. [[L11 s. 20]]'],
+        [ ['Puente con','IGP / cangrelor'],'Si ambos riesgos son altos y la cirugía es sensible al tiempo, la Figura 2 indica terapia puente con IGP o cangrelor. [[L11 s. 20]]']
+      ],not:'Se elige la rama de alto riesgo trombótico si han transcurrido menos de 6 meses desde la ICP o menos de 12 meses desde el síndrome coronario agudo, o si el riesgo de trombosis del stent es alto. [[L11 s. 20]]'}
+  ]);
 
   VIZ.lt05_bakim = el => SEKIL.cizim(el, {
     baslik:'Observación de la marcha en la consulta preoperatoria',
@@ -118,21 +181,30 @@
     ]}]
   });
 
-  VIZ.lt05_mide = el => SEKIL.adim(el, {
-    baslik:'Última dosis de un agonista del GLP-1 y riesgo de aspiración',vb:[640,288],vbDar:[360,288],oto:false,
-    adimlar:[
-      {ad:'Última dosis',metin:'En el tratamiento diario se omite la dosis del día del procedimiento. La última dosis de la inyección semanal es al menos una semana antes para el control glucémico y al menos dos semanas antes para la obesidad. [[L11 s. 26–27]]',
-        ciz:S=>kararAgaci(S,[
-          [ ['¿Se usa','a diario?'],'Sí','Semanal',['Última dosis','día anterior'] ],
-          [ ['¿Para el','control glucémico?'],'Sí','Obesidad',['Última dosis ≥','1 semana antes'] ]
-        ],['Última dosis ≥','2 semanas antes'])},
-      {ad:'Día del procedimiento',metin:'Puede quedar contenido gástrico también en el paciente sin síntomas. Se considera una dieta de líquidos claros durante las 24 horas previas y, si es posible, una ecografía gástrica el día del procedimiento. Si se ve contenido, el riesgo de aspiración se comenta con el paciente antes de decidir si se continúa. [[L11 s. 7, 26–27]]',
-        ciz:S=>kararAgaci(S,[
-          [ ['¿Urgente y','no aplazable?'],'Sí','No',['ISR','e intubación'] ],
-          [ ['¿Contenido en','la ecografía?'],'Sí','No',['Tratar con el paciente','el riesgo de aspiración'] ]
-        ],['Valorar riesgo','clínico'])}
-    ]
-  });
+  VIZ.lt05_mide = el => algoritma(el,'Agonista del GLP-1, última dosis y día del procedimiento',[
+    {ad:'Última dosis',
+      sorular:[
+        [ ['¿Una','dosis al día?'],'Sí','No'],
+        [ ['¿Para el','control glucémico?'],'Sí','No']
+      ],
+      sonuclar:[
+        [ ['Última dosis','el día anterior'],'Con el tratamiento diario por vía oral o subcutánea se omite la dosis del día del procedimiento. [[L11 s. 7, 26–27]]'],
+        [ ['Al menos 1 semana','antes'],'Si se administra una inyección semanal para el control glucémico, la última dosis se administra al menos una semana antes del procedimiento. [[L11 s. 26–27]]'],
+        [ ['Al menos 2 semanas','antes'],'Si se administra una inyección semanal para la obesidad, la última dosis se administra al menos dos semanas antes del procedimiento. [[L11 s. 26–27]]']
+      ],not:'En ambos casos se valora una dieta de líquidos claros durante las 24 h previas al procedimiento. [[L11 s. 7, 26]]'},
+    {ad:'Día del procedimiento',
+      sorular:[
+        [ ['¿Urgente y','no aplazable?'],'Sí','No'],
+        [ ['¿Eco gástrica','aplazar?'],'No','Sí'],
+        [ ['¿Sólidos o exceso','de líquido en la ecografía?'],'Sí','No']
+      ],
+      sonuclar:[
+        [ ['ISR e','intubación'],'Si la intervención urgente no puede aplazarse, explique el riesgo de aspiración y realice una intubación endotraqueal con inducción de secuencia rápida. [[L11 s. 7, 26–27]]'],
+        [ ['Explique el riesgo','Realice una ISR'],'Si no es posible realizar una ecografía gástrica, la guía indica que se explique el riesgo de aspiración y se realice la intubación con inducción de secuencia rápida. [[L11 s. 27]]'],
+        [ ['Comente el riesgo','de aspiración'],'Si la ecografía muestra contenido sólido o exceso de líquido, comente con el paciente el alto riesgo de aspiración antes de decidir continuar con sedación o anestesia general. [[L11 s. 7, 26]]'],
+        [ ['Contenido','no detectado'],'En la ecografía se buscan sólidos o un exceso de líquido. [[L11 s. 27]]']
+      ],not:'La ausencia de síntomas gastrointestinales no descarta que el estómago esté lleno. [[L11 s. 7, 26–27]]'}
+  ]);
 
   VIZ.lt05_keton = el => SEKIL.sahne(el, {
     baslik:'Transporte de sodio y glucosa en el borde en cepillo del túbulo proximal',

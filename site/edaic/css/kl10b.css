@@ -4,7 +4,7 @@
 .kl10b-ders .sk-t { font-size: 14px; }
 .kl10b-bulgular { padding-inline-start: 1.25rem; }
 .kl10b-bulgular li + li { margin-top: .6rem; }
-.kl10b-dal { margin-block: .7rem; }
+.kl10b-ozet summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .kl10b-ders .sk-svgw { max-width: 660px; margin-inline: auto; }
 @media (max-width: 480px) {
   .kl10b-ders .viz { padding-inline: .65rem; }

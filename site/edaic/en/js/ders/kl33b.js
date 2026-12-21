@@ -471,7 +471,7 @@
       const Y1 = 118, Y2 = 226, YT = dar ? 352 : 340, Y3 = dar ? 466 : 440, Y4 = dar ? 556 : 524;
       let s = DEF;
       s += tup(x - (dar ? 98 : 112), 14, 20, 54, 'warn', 0.6) + S.t(x - (dar ? 66 : 78), 34, ['aPTT prolonged:', 'repeat the test'], { c: 'b', lh: 19 });
-      s += yol([[x, 62], [x, Y1 - 40]], true, '', 0, 0) + karar(S, x, Y1, kw, 38, ['Result', 'normal mi?'], true, 1);
+      s += yol([[x, 62], [x, Y1 - 40]], true, '', 0, 0) + karar(S, x, Y1, kw, 38, ['Result', 'normal?'], true, 1);
       s += yol([[x + kw, Y1], [ox - 4, Y1]], !a2, 'yes', (x + kw + ox) / 2, Y1 - 8) + sonuc(S, ox, Y1, ow, dar ? ['Repeat', 'normal'] : ['Repeat normal'], !a2);
       s += yol([[x, Y1 + 38], [x, Y2 - 40]], a2, 'no', x - 26, (Y1 + Y2) / 2 + 5) + karar(S, x, Y2, kw, 38, ['Heparin?', '(including catheter)'], a2, a2);
       s += yol([[x + kw, Y2], [ox - 4, Y2]], a2 && !a3, 'yes', (x + kw + ox) / 2, Y2 - 8) + sonuc(S, ox, Y2, ow, ['Heparin effect', 'possible'], a2 && !a3, 'clin');
@@ -499,7 +499,7 @@
     ciz: (S) => {
       const dar = S.dar, x = dar ? 116 : 250, kw = dar ? 98 : 112, ox = dar ? 246 : 440, ow = dar ? 130 : 180, a2 = D.n === 'h';
       let s = DEF + tup(x - (dar ? 98 : 112), 14, 20, 54, 'basic', 0.6) + S.t(x - (dar ? 66 : 78), 34, ['INR prolonged, no vitamin K antagonist:', 'repeat the test'], { c: 'b k', lh: 19 });
-      s += S.ok([[x, 64], [x, 88]], { w: 3 }) + karar(S, x, 128, kw, 38, ['Result', 'normal mi?'], true, 1);
+      s += S.ok([[x, 64], [x, 88]], { w: 3 }) + karar(S, x, 128, kw, 38, ['Result', 'normal?'], true, 1);
       s += S.ok([[x + kw, 128], [ox - 4, 128]], { renk: a2 ? 'line' : 'ink', w: a2 ? 1.6 : 3 }) + S.t((x + kw + ox) / 2, 120, 'yes', { a: 'middle', c: 'b k', renk: a2 ? 'muted' : 'ink' }) + sonuc(S, ox, 128, ow, ['Possible measurement', 'error'], !a2);
       s += S.ok([[x, 166], [x, 206]], { renk: a2 ? 'ink' : 'line', w: a2 ? 3 : 1.6 }) + S.t(x - 28, 192, 'no', { a: 'middle', c: 'b k', renk: a2 ? 'ink' : 'muted' });
       const o = a2 ? 1 : 0.35;

@@ -2,42 +2,133 @@
   'use strict';
   const VIZ = window.VIZ;
 
-  // Metin görünümündeki dallar ile etkileşimli görünüm aynı veriyi kullanır.
-  function karar(el, baslik) {
-    const dallar = Array.from(el.querySelectorAll('.kl10b-dal'), dal => ({
-      ad: dal.querySelector('b').textContent,
-      yol: Array.from(dal.querySelectorAll('.kl10b-dugum'), n => n.textContent),
-      metin: dal.querySelector('.kl10b-okuma').innerHTML,
-    }));
-    return SEKIL.sahne(el, {
-      baslik, vb: [600, 185], vbDar: [302, 185],
-      secenek: { id: 'dal', ad: baslik, liste: dallar.map(({ ad }, i) => ({ ad, d: String(i) })) },
-      ciz(S, t, p) {
-        const orta = S.w / 2;
-        const en = Math.min(S.w - 8, 400);
-        return dallar[p.dal].yol.map((ad, i) => {
-          const y = 5 + i * 64;
-          const renk = ['basic', 'clin', 'accent'][i];
-          const kutu = S.kutu(orta - en / 2, y, en, 43, {
-            yazi: S.esc(ad), renk, dolgu: renk + '-soft',
-          });
-          if (i === 2) return kutu;
-          const bas = [orta, y + 44];
-          const uc = [orta, y + 62];
-          return kutu + S.ok([bas, uc], { renk: 'muted' });
-        }).join('');
+  const tekrar = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
+  const grup = (x,y,icerik) => `<g transform="translate(${x} ${y})">${icerik}</g>`;
+  const yol = (d, renk='basic', dolgu='none', w=2, op=1) =>
+    `<path d="${d}" stroke="${SEKILrenk(renk)}" fill="${SEKILrenk(dolgu)}" stroke-width="${w}" opacity="${op}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  function SEKILrenk(r) {
+    return r === 'none' ? r : 'var(--' + (/^(basic|clin)/.test(r) ? 'c-' : '') + r + ')';
+  }
+  const etiket = (S,y,ad,renk='ink') => S.t(155,y,ad,{a:'middle',c:'b',renk});
+  const tane = (S,x,y,r,renk) => S.daire(x,y,r,{dolgu:renk,renk});
+
+  // Aynı zaman ekseni üzerinde yan yana, telefonda alt alta iki kesit.
+  function cift(el, adlar, ciz, notlar, sure=5) {
+    return SEKIL.sahne(el,{
+      baslik:adlar.join(' ve '), vb:[640,244], vbDar:[320,500], hareket:true, sure,
+      secenek:{id:'an',ad:'İncelenen evre',liste:[
+        {d:'ak',ad:'Döngü'}, {d:'ilk',ad:'Erken evre'}, {d:'son',ad:'Geç evre'}]},
+      ciz(S,t,p) {
+        const u = p.an==='ak' ? t/sure : p.an==='ilk' ? .12 : .87;
+        return adlar.map((ad,i)=>grup(5+(S.dar?0:i*320),S.dar?i*256:0,
+          etiket(S,20,ad,i?'clin':'basic')+ciz(S,u,i,p.an))).join('');
       },
-      metin: p => dallar[p.dal].metin,
+      metin:p=>notlar[p.an==='ilk'?0:1]
     });
   }
 
-  VIZ.kl10b_para = el => karar(el, 'Sendrom');
-  VIZ.kl10b_enf = el => karar(el, 'Başlangıç bulgusu');
-  VIZ.kl10b_noron = el => karar(el, 'Güç kaybının seyri');
-  VIZ.kl10b_distrofi = el => karar(el, 'Kas dağılımı ve başlangıç');
-  VIZ.kl10b_anestezi = el => karar(el, 'Distrofi tipi');
-  VIZ.kl10b_miyotoni = el => karar(el, 'Hareketin etkisi');
-  VIZ.kl10b_paralizi = el => karar(el, 'Potasyum örüntüsü');
+  function kavsak(S,u,tip) {
+    const lems=tip==='lems', toksin=tip==='toksin';
+    let g=yol('M129 34 V46 C126 67 48 50 37 109 Q32 144 72 145 H238 Q278 144 273 109 C262 50 184 67 181 46 V34','basic','basic-soft');
+    g+=etiket(S,84,lems?'Ca²⁺ kanalına antikor':toksin?'Botulinum toksini':'Sinir ucu');
+    g+=yol('M10 191 H38 '+ 'q10 0 10 16 t10 0 t10 -16 h30 '.repeat(4)+'H300 V218 H10Z','clin','clin-soft');
+    g+=tekrar(4,i=>{
+      const x=64+i*55, engel=toksin || (lems && i!==2);
+      const v=engel?0:Math.min(1,u*2);
+      const y=109+v*32;
+      let s=grup(x+26,145,yol('M-4 -8 Q0 0 -4 8 H-8 V-8Z M4 -8 Q0 0 4 8 H8 V-8Z','basic','basic',1));
+      if(engel && lems) s+=grup(x+26,154,yol('M-6 0 L0 9 L6 0 M0 9 V24','crit','none',4));
+      if(toksin) s+=grup(x,129,yol('M-9 -3 Q-3 -12 1 -4 Q14 -9 9 2 Q4 9 -2 4 Q-14 8 -9 -3Z','crit','crit-soft'));
+      if(v<1) s+=S.daire(x,y,15,{renk:'basic',dolgu:'paper',w:2});
+      else s+=grup(x,145,yol('M-9 0 C-29 -33 29 -33 9 0','basic','paper'));
+      return s+tekrar(5,j=>{
+        const a=j*2*Math.PI/5, f=engel?0:Math.max(0,(u-.5)*2);
+        return tane(S,x+Math.cos(a)*(7+f*9),y+Math.sin(a)*7+f*40,2.6,'accent');
+      });
+    });
+    return g+etiket(S,237,lems?'Salım azalır':toksin?'Salım engellenir':'Asetilkolin → kas');
+  }
+  VIZ.kl10b_para = el => cift(el,['Normal iletim','Lambert–Eaton'],
+    (S,u,i)=>kavsak(S,u,i?'lems':''),[
+      'LEMS’te antikorlar sinir ucundaki voltaj kapılı Ca²⁺ kanallarına bağlanır. [[K7 s. 1189]]',
+      'Renkli tanecikler asetilkolini gösterir. LEMS’te kas tarafına daha az asetilkolin ulaşır. [[K7 s. 1189]]']);
+  VIZ.kl10b_enf = el => cift(el,['Normal iletim','Botulizm'],
+    (S,u,i)=>kavsak(S,u,i?'toksin':''),[
+      'Botulinum toksininin etki yeri sinir ucudur. [[K7 s. 1192]]',
+      'Toksin asetilkolin salımını engeller. [[K7 s. 1192]] Yüz ve bulber kaslardaki güçsüzlüğü inen flask paralizi izleyebilir. [[K7 s. 1192]]']);
+
+  function yayilim(S,u,i) {
+    const id='kl10b-vucut'+i;
+    const yarim='M0 32 C16 31 16 54 9 58 L10 64 Q34 68 34 77 L49 116 Q57 135 51 133 L44 126 L27 90 Q19 109 24 124 Q28 142 20 161 Q23 174 14 197 L21 205 H6 L4 168 L0 139';
+    const form=grup(155,0,yol(yarim,'muted','paper',1)+'<g transform="scale(-1 1)">'+yol(yarim,'muted','paper',1)+'</g>');
+    const h=34+138*u;
+    return `<defs><clipPath id="${id}"><rect x="85" y="${i?32:205-h}" width="140" height="${h}"/></clipPath></defs>`+
+      form+`<g clip-path="url(#${id})">`+form.replaceAll('var(--paper)',S.renk(i?'clin':'basic'))+'</g>'+
+      tekrar(2,j=>grup(155,0,`<g transform="scale(${j?-1:1} 1)">`+
+        yol('M4 73 Q29 68 18 88 Q6 92 4 84Z M5 127 Q26 117 14 157 Q5 148 5 127 M12 166 Q19 159 13 186 M24 76 L30 88 M4 96 V114','muted','none',1,.65)+'</g>'))+
+      S.ok([ [236,i?48:193],[236,i?193:48] ],{renk:i?'clin':'basic',w:3})+
+      etiket(S,234,i?'Yüzden aşağı':'Simetrik yükseliş');
+  }
+  VIZ.kl10b_noron = el => cift(el,['Guillain-Barré','Botulizm'],yayilim,[
+    'Guillain-Barré’de periferik sinirler ve kökler tutulur. [[K7 s. 1194]] Botulizm yüz ve bulber kaslarda başlayabilir. [[K7 s. 1192]]',
+    'Renk güç kaybının yayılma yönünü gösterir. Guillain-Barré’de paralizi yükselir. [[K7 s. 1194]] Botulizmde aşağı iner. [[K7 s. 1192]]']);
+
+  VIZ.kl10b_distrofi = el => SEKIL.cizim(el,{
+    baslik:'Baldırda psödohipertrofi',giris:'Kas lifleri arasındaki yağ dokusunu bulun. [[K7 s. 1195]]',
+    gorunumler:[{ad:'Arkadan',resim:'img/klinik/10b-baldir.webp',en:1024,boy:683,noktalar:[
+      {x:244,y:204,ad:'Karşılaştırma için kas',metin:'Soldaki kasla sağdaki genişlemiş baldırın dış hatlarını karşılaştırın. [[K7 s. 1195]]'},
+      {x:674,y:202,ad:'Yağ infiltrasyonu',metin:'Sarı alanlar kasın içine yerleşen yağ dokusunu gösterir. [[K7 s. 1195]]'},
+      {x:800,y:239,ad:'Psödohipertrofi',metin:'Baldır hacmi artarken proksimal kas gücü simetrik olarak azalabilir. [[K7 s. 1195]]'}
+    ]}]
+  });
+
+  function akciger(S,u,i,an) {
+    if(an!=='ak') u=an==='ilk'?0:.5;
+    const faz=(1-Math.cos(2*Math.PI*u))/2;
+    const k=faz*(i?.23:1), dy=40*k;
+    let g=yol('M145 36 V89 L104 114 L114 127 L155 102 L196 127 L206 114 L165 89 V36','muted','paper');
+    g+=tekrar(6,j=>yol('M146 '+(40+j*8)+' q9 3 18 0','muted','none',1));
+    g+=tekrar(2,j=>grup(155,60,`<g transform="scale(${(j?-1:1)*(1+.12*k)} ${1+.32*k})">`+
+      yol('M-12 19 C-30 -24 -89 31 -93 103 Q-94 122 -75 111 Q-50 98 -17 101 C-1 96 -25 78 -13 62 Z',i?'clin':'basic',i?'clin-soft':'basic-soft')+
+      yol('M-6 36 L-42 56 L-56 89 M-38 54 L-45 31 M-42 56 L-70 66 M-49 72 L-34 84 M-45 42 L-58 44','muted','none',3)+
+      yol('M-15 62 Q-38 89 -89 91','muted','none',1,.6)+'</g>'));
+    g+=yol(`M42 ${193+dy*.8} Q155 ${129+dy*1.1} 268 ${193+dy*.8}`,'accent','none',5);
+    return g+S.akis([ [155,32],[155,91] ],u*4,{renk:'accent',n:i?2:5,ters:u>.5})+
+      etiket(S,239,i?'Vital kapasite &lt; %30':'Beklenen vital kapasite');
+  }
+  VIZ.kl10b_anestezi = el => cift(el,['Referans','Duchenne / Becker'],akciger,[
+    'Akciğer hacmindeki değişimi karşılaştırın. Eşik, beklenen vital kapasiteye göredir. [[K7 s. 1198]]',
+    'Vital kapasite beklenenin %30’undan azsa ameliyat sonrası geçici mekanik ventilasyon sıklıkla gerekir. [[K7 s. 1198]]']);
+
+  function kas(S,k) {
+    const a=119-32*k, b=32+12*k;
+    return grup(155,0,`<g transform="scale(${a/120} ${b/32})">`+
+      yol('M-120 -5 C-69 -5 -69 -33 0 -33 S70 -5 120 -5 V5 C70 5 69 33 0 33 S-70 5 -120 5Z','clin','clin-soft')+
+      tekrar(11,j=>yol(`M-114 0 C-55 0 -73 ${(j-5)*8} 0 ${(j-5)*5.8} S62 0 114 0`,'clin','none',1.4,.8))+
+      tekrar(19,j=>{const x=(j-9)*10,h=29*Math.cos(x/68);return yol(`M${x} ${-h} v${2*h}`,'clin','none',1,.45);})+'</g>');
+  }
+  VIZ.kl10b_miyotoni = el => cift(el,['Isınma fenomeni','Paramiyotoni'],(S,u,i)=>{
+    const faz=(u*4+.19)%1, sert=i?u:1-u;
+    const k=Math.max(0,1-Math.max(0,faz-.2)/( .21+.94*sert));
+    return grup(0,119,kas(S,k))+etiket(S,55,'Tekrarlanan hareket')+
+      S.ok([ [36,187],[274,187] ],{renk:'muted',cift:true})+
+      tekrar(2,j=>yol(`M${155+(j?1:-1)*(119-32*k)} 174 v25`,'accent','none',4))+
+      etiket(S,228,i?'Sertlik artar':'Sertlik azalabilir');
+  },['Miyotonik distrofide harekete başlarken sertlik olabilir. [[K7 s. 1197]] Paramiyotonide soğuk sertliği tetikleyebilir. [[K7 s. 1200]]',
+    'İşaretler kasın uçlarını gösterir. Hareket sürdükçe miyotonik distrofide gevşeme kolaylaşabilir. [[K7 s. 1197]] Paramiyotonide sertlik artar. [[K7 s. 1200]]'],9);
+
+  VIZ.kl10b_paralizi = el => cift(el,['Hipokalemik atak','Hiperkalemik atak'],(S,u,i)=>{
+    const renk=i?'clin':'basic';
+    let g=etiket(S,53,i?'Dışarıda K⁺ yüksek':'Dışarıda K⁺ düşük');
+    g+=tekrar(2,j=>tekrar(22,n=>n>=10 && n<=11 ? '' : grup(8+n*14,j?129:96,
+      yol('M-2 0 v'+(j?-15:15)+' M2 0 v'+(j?-15:15),'muted','none',1.5)+tane(S,0,0,5,'muted'))));
+    g+=tekrar(2,j=>grup(155,112,`<g transform="scale(${j?-1:1} 1)">`+
+      yol(`M-29 -28 Q-7 -40 -7 -22 L${i?-11:-2} 0 L-7 22 Q-9 38 -29 28 Q-20 0 -29 -28Z`,renk,renk+'-soft')+'</g>'));
+    g+=tekrar(i?6:1,j=>tane(S,155,73+79*(i?(u+j/6)%1:1-u),4,renk));
+    return g+S.t(202,80,i?'Na⁺ ↓':'K⁺ ↑',{renk,c:'b'})+etiket(S,175,'Kas lifi')+
+      etiket(S,204,i?'Na⁺ iletkenliği artar':'K⁺ iletkenliği azalır',renk)+etiket(S,233,'Zar uyarılamaz');
+  },['Atak sırasında serum K⁺ düzeyi iki tipte zıt yönde değişir. [[K7 s. 1201]]',
+    'Tanecikler iyon geçişini temsil eder. Her iki durumda da kas zarı doğrudan veya dolaylı uyarıya yanıt vermez. [[K7 s. 1201]]']);
 
   VIZ.kl10b_vaka = el => SEKIL.cizim(el, {
     baslik: 'Kuadriseps biyopsisinde kas ve deri alanı',

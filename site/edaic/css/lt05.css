@@ -16,3 +16,26 @@
   padding: 0 .4rem;
   margin-inline: .1rem .3rem;
 }
+.lt05-secim > div:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .6rem;
+}
+.lt05-secim label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.lt05-secim select {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--c-basic);
+  padding: .5rem;
+  font: inherit;
+  border-radius: .5rem;
+}
+.lt05-secim label:has(:disabled) { color: var(--muted); }
+.lt05-secim select:disabled { border-color: var(--line); }

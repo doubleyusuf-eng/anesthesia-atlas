@@ -1,1 +1,6 @@
-/* kl03e: Kapak hastalıkları (mitral). Dersin özel stilleri tasarım aşamasında eklenir. */
+/* Göreli model ayarlarını klinik ölçüm gibi göstermeyin. */
+[data-viz^="kl03e_"] .sk-rng span { font-size: 0; }
+[data-viz^="kl03e_"] .sk-rng span::before { font-size: .9rem; }
+[data-viz="kl03e_md_akim"] .sk-rng:first-child span::before { content: "Kalp hızı · yavaş ↔ hızlı"; }
+[data-viz="kl03e_md_akim"] .sk-rng:last-child span::before { content: "Kalp debisi · düşük ↔ yüksek"; }
+[data-viz="kl03e_mkp_onyuk"] .sk-rng span::before { content: "Ventrikül hacmi · küçük ↔ dolu"; }

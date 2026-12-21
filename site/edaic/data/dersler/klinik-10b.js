@@ -51,13 +51,16 @@ SAYFALAR['dersler/klinik/10b'] = {
 <section class="wrap blk ders-sec kl10b-ders" id="kl10b-para">
 <h2>Hangi yapı etkileniyor?</h2>
 <p class="intro">Kanserle ilişkili bağışıklık yanıtı, primer tümörden ve metastazlarından uzaktaki bir dokunun işlevini bozduğunda paraneoplastik sendrom gelişir. [[K7 s. 1188]]</p>
-<div class="viz"><div class="viz-head"><h3>Sendromu seçin ve tutulum yerinden klinik bulguya ilerleyin.</h3></div>
-<div data-viz="kl10b_para"><div class="kl10b-dal"><b>LEMS</b><p><span class="kl10b-dugum">Presinaptik Ca²⁺ kanalına antikor</span> → <span class="kl10b-dugum">Asetilkolin salımı azalır</span> → <span class="kl10b-dugum">Proksimal güçsüzlük</span>. [[K7 s. 1189]]</p><p class="kl10b-okuma">LEMS’te aynı hareket tekrarlandığında kas gücü artabilir, ağız kuruluğu otonom tutulumu düşündürür. [[K7 s. 1189]]</p></div>
-<div class="kl10b-dal"><b>Limbik ensefalit</b><p><span class="kl10b-dugum">Merkezî sinir sistemi</span> → <span class="kl10b-dugum">Davranış değişikliği ve nöbet</span> → <span class="kl10b-dugum">Altta yatan kanseri değerlendir</span>. [[K7 s. 1189]]</p><p class="kl10b-okuma">Nörolojik belirtiler ortaya çıktığında küçük hücreli akciğer kanseri henüz tanınmamış olabilir. [[K7 s. 1189]]</p></div>
-<div class="kl10b-dal"><b>Nöromiyotoni</b><p><span class="kl10b-dugum">Periferik sinir</span> → <span class="kl10b-dugum">Sürekli kas lifi etkinliği</span> → <span class="kl10b-dugum">Miyokimi ve ağrılı kramp</span>. [[K7 s. 1190]]</p><p class="kl10b-okuma">Kasın sürekli dalgalanması, periferik sinirde aşırı uyarılabilirliğin görünür ipucudur. [[K7 s. 1190]]</p></div>
-<div class="kl10b-dal"><b>Katı kişi</b><p><span class="kl10b-dugum">Aksiyal rijidite</span> → <span class="kl10b-dugum">Paraspinal tutulum</span> → <span class="kl10b-dugum">Yürüme güçlüğü ve düşme</span>. [[K7 s. 1190]]</p><p class="kl10b-okuma">İlerlemiş olguda omurga deformitesi, aksiyal kas sertliğinin işlevsel sonucunu gösterir. [[K7 s. 1190]]</p></div>
-<div class="kl10b-dal"><b>Polimiyozit</b><p><span class="kl10b-dugum">İnflamatuvar miyopati</span> → <span class="kl10b-dugum">Orofaringeal güçsüzlük</span> → <span class="kl10b-dugum">Disfaji ve aspirasyon</span>. [[K7 s. 1190]]</p><p class="kl10b-okuma">Tekrarlayan pnömoniyle gelen hastada toraks kaslarının güçsüzlüğüne yutma bozukluğu da eşlik edebilir. [[K7 s. 1190]]</p></div></div>
-<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik klinik ilişkiler.</p></div>
+<details class="kl10b-ozet"><summary>Klinik örüntüleri karşılaştırın</summary><ul class="kl10b-bulgular">
+<li><b>LEMS</b> · Presinaptik Ca²⁺ kanalına antikor → Asetilkolin salımı azalır → Proksimal güçsüzlük. [[K7 s. 1189]] LEMS’te aynı hareket tekrarlandığında kas gücü artabilir, ağız kuruluğu otonom tutulumu düşündürür. [[K7 s. 1189]]</li>
+<li><b>Limbik ensefalit</b> · Merkezî sinir sistemi → Davranış değişikliği ve nöbet → Altta yatan kanseri değerlendir. [[K7 s. 1189]] Nörolojik belirtiler ortaya çıktığında küçük hücreli akciğer kanseri henüz tanınmamış olabilir. [[K7 s. 1189]]</li>
+<li><b>Nöromiyotoni</b> · Periferik sinir → Sürekli kas lifi etkinliği → Miyokimi ve ağrılı kramp. [[K7 s. 1190]] Kasın sürekli dalgalanması, periferik sinirde aşırı uyarılabilirliğin görünür ipucudur. [[K7 s. 1190]]</li>
+<li><b>Katı kişi</b> · Aksiyal rijidite → Paraspinal tutulum → Yürüme güçlüğü ve düşme. [[K7 s. 1190]] İlerlemiş olguda omurga deformitesi, aksiyal kas sertliğinin işlevsel sonucunu gösterir. [[K7 s. 1190]]</li>
+<li><b>Polimiyozit</b> · İnflamatuvar miyopati → Orofaringeal güçsüzlük → Disfaji ve aspirasyon. [[K7 s. 1190]] Tekrarlayan pnömoniyle gelen hastada toraks kaslarının güçsüzlüğüne yutma bozukluğu da eşlik edebilir. [[K7 s. 1190]]</li>
+</ul></details>
+<div class="viz"><div class="viz-head"><h3>LEMS’te sinir ucundan ne kadar asetilkolin salınır?</h3></div>
+<div data-viz="kl10b_para"></div>
+<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim, ölçekli değildir. [[K7 s. 1189]]</p></div>
 <p>Timik hiperplazi ve timoma ile ilişkili otoimmün bir hastalık olan miyastenia gravis de bu grupta değerlendirilebilir. [[K7 s. 1188]] Kitap LEMS, limbik ensefalit, nöromiyotoni, katı kişi sendromu, miyotonik distrofi ve polimiyoziti bu bağlamda ele alır. [[K7 s. 1188–1189]]</p>
 <h3>Lambert–Eaton miyastenik sendromu (LEMS)</h3>
 <p>LEMS çoğunlukla küçük hücreli akciğer kanseriyle ilişkilidir, ancak başka malignitelerle birlikte veya altta kanser bulunmadan otoimmün bir hastalık olarak da görülebilir. [[K7 s. 1189]] Küçük hücreli tümör, motor sinir ucundakilerle aynı voltaj kapılı kalsiyum kanallarını taşır ve paraneoplastik olguda otoimmün yanıtı tetikler. [[K7 s. 1189]] Bu kanalları hedefleyen antikorlar nedeniyle presinaptik uçtan motor son plağa salınan asetilkolin kuantalarının sayısı belirgin biçimde azalır. [[K7 s. 1189]]</p>
@@ -77,11 +80,14 @@ SAYFALAR['dersler/klinik/10b'] = {
 <section class="wrap blk ders-sec kl10b-ders" id="kl10b-enf">
 <h2>Gevşek paralizi mi, uyarıyla başlayan spazm mı?</h2>
 <p class="intro">Akut flask paralizi ve botulizmde güç kaybı, tetanosta ise uzamış faringeal veya torasik spazm hava yolu ve ventilasyonu tehdit eder. [[K7 s. 1191–1193]]</p>
-<div class="viz"><div class="viz-head"><h3>Başlangıç bulgusunu seçin ve solunumun hangi mekanizmayla tehlikeye girdiğini karşılaştırın.</h3></div>
-<div data-viz="kl10b_enf"><div class="kl10b-dal"><b>Viral prodrom</b><p><span class="kl10b-dugum">Ateş ve sistemik belirtiler</span> → <span class="kl10b-dugum">Alt motor nöron tutulumu</span> → <span class="kl10b-dugum">Ağır flask güçsüzlük</span>. [[K7 s. 1191]]</p><p class="kl10b-okuma">Ateşli prodromun ardından gelişen ağır paraliziye aseptik menenjit eşlik edebilir. [[K7 s. 1191]]</p></div>
-<div class="kl10b-dal"><b>Çene kilitlenmesi</b><p><span class="kl10b-dugum">Motor deşarj sürer</span> → <span class="kl10b-dugum">Uyarıyla tetiklenen spazm</span> → <span class="kl10b-dugum">Farenks ve toraksta kasılma</span>. [[K7 s. 1192]]</p><p class="kl10b-okuma">Solunum tehdidini açıklayan bulgu, farenks veya toraks kaslarının gevşeyememesidir. [[K7 s. 1192]]</p></div>
-<div class="kl10b-dal"><b>Pitoz ve yüz güçsüzlüğü</b><p><span class="kl10b-dugum">Yüz ve bulber kaslar</span> → <span class="kl10b-dugum">Simetrik inen paralizi</span> → <span class="kl10b-dugum">Hava yolu ve solunum desteği</span>. [[K7 s. 1192]]</p><p class="kl10b-okuma">Yüz ve göz kaslarındaki akut güçsüzlüğün ardından paralizinin aşağı yayılması botulizmi düşündürür. [[K7 s. 1192]]</p></div></div>
-<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik klinik ilişkiler.</p></div>
+<details class="kl10b-ozet"><summary>Klinik örüntüleri karşılaştırın</summary><ul class="kl10b-bulgular">
+<li><b>Viral prodrom</b> · Ateş ve sistemik belirtiler → Alt motor nöron tutulumu → Ağır flask güçsüzlük. [[K7 s. 1191]] Ateşli prodromun ardından gelişen ağır paraliziye aseptik menenjit eşlik edebilir. [[K7 s. 1191]]</li>
+<li><b>Çene kilitlenmesi</b> · Motor deşarj sürer → Uyarıyla tetiklenen spazm → Farenks ve toraksta kasılma. [[K7 s. 1192]] Solunum tehdidini açıklayan bulgu, farenks veya toraks kaslarının gevşeyememesidir. [[K7 s. 1192]]</li>
+<li><b>Pitoz ve yüz güçsüzlüğü</b> · Yüz ve bulber kaslar → Simetrik inen paralizi → Hava yolu ve solunum desteği. [[K7 s. 1192]] Yüz ve göz kaslarındaki akut güçsüzlüğün ardından paralizinin aşağı yayılması botulizmi düşündürür. [[K7 s. 1192]]</li>
+</ul></details>
+<div class="viz"><div class="viz-head"><h3>Botulinum toksini sinir-kas iletimini nerede engeller?</h3></div>
+<div data-viz="kl10b_enf"></div>
+<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim, ölçekli değildir. [[K7 s. 1192]]</p></div>
 <h3>Akut flask paralizi</h3>
 <p>Viral enfeksiyon beyin sapı ve omurilikteki alt motor nöronları tutar. [[K7 s. 1191]] Eskiden en sık örnek poliomiyelitken günümüzde Batı Nil virüsü ve çeşitli enterovirüslere bağlı sendromlar öne çıkmıştır. [[K7 s. 1191]] Başlangıçta bulantı, kusma, kırgınlık, baş ağrısı, karın krampları ve ishal görülebilir. [[K7 s. 1191]] Ateş, döküntü ve lenfadenopatiyi ağır güçsüzlük ve bütün nöraksise yayılabilen aseptik menenjit izleyebilir. [[K7 s. 1191]]</p>
 <p>Klinik şüpheyi beyin omurilik sıvısı analizi, orofarinks ve dışkı örneklerinden virüs izolasyonu ve artan serum antikor titreleri destekleyerek tanıyı doğrular. [[K7 s. 1191]]</p>
@@ -108,10 +114,13 @@ SAYFALAR['dersler/klinik/10b'] = {
 <section class="wrap blk ders-sec kl10b-ders" id="kl10b-noron">
 <h2>Güçsüzlüğün seyri değerlendirmeyi nasıl değiştirir?</h2>
 <p class="intro">Guillain–Barré sendromunda simetrik paralizi aniden başlayıp yükselir, amiyotrofik lateral sklerozda (ALS) güçsüzlük ağrısız ve ilerleyicidir. [[K7 s. 1194]]</p>
-<div class="viz"><div class="viz-head"><h3>Başlangıç örüntüsünü seçerek tutulum yerini ve izlem önceliğini inceleyin.</h3></div>
-<div data-viz="kl10b_noron"><div class="kl10b-dal"><b>Ani ve yükselen</b><p><span class="kl10b-dugum">Periferik sinir ve kök</span> → <span class="kl10b-dugum">Simetrik yükselen paralizi</span> → <span class="kl10b-dugum">Ventilasyon ve otonom izlem</span>. [[K7 s. 1194]]</p><p class="kl10b-okuma">Kan basıncının ve nabzın belirgin dalgalanması, akut motor kayba eşlik eden otonom tutuluma işaret eder. [[K7 s. 1194]]</p></div>
-<div class="kl10b-dal"><b>İlerleyici ve ağrısız</b><p><span class="kl10b-dugum">Motor korteks ve omurilik</span> → <span class="kl10b-dugum">Motor nöron dejenerasyonu</span> → <span class="kl10b-dugum">Hava yolu ve ventilasyon</span>. [[K7 s. 1194]]</p><p class="kl10b-okuma">Ağrısız güçsüzlüğü ilerleyen ALS hastasında anestezi ekibine gereksinim sıklıkla solunum desteği aşamasında doğar. [[K7 s. 1194]]</p></div></div>
-<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik klinik ilişkiler.</p></div>
+<details class="kl10b-ozet"><summary>Klinik örüntüleri karşılaştırın</summary><ul class="kl10b-bulgular">
+<li><b>Ani ve yükselen</b> · Periferik sinir ve kök → Simetrik yükselen paralizi → Ventilasyon ve otonom izlem. [[K7 s. 1194]] Kan basıncının ve nabzın belirgin dalgalanması, akut motor kayba eşlik eden otonom tutuluma işaret eder. [[K7 s. 1194]]</li>
+<li><b>İlerleyici ve ağrısız</b> · Motor korteks ve omurilik → Motor nöron dejenerasyonu → Hava yolu ve ventilasyon. [[K7 s. 1194]] Ağrısız güçsüzlüğü ilerleyen ALS hastasında anestezi ekibine gereksinim sıklıkla solunum desteği aşamasında doğar. [[K7 s. 1194]]</li>
+</ul></details>
+<div class="viz"><div class="viz-head"><h3>Güç kaybı hangi yönde ilerler?</h3></div>
+<div data-viz="kl10b_noron"></div>
+<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim, ölçekli değildir. [[K7 s. 1192]] [[K7 s. 1194]]</p></div>
 <h3>Guillain–Barré sendromu</h3>
 <p>Periferik sinirleri ve sinir köklerini tutan otoimmün süreçte ekstremite uyuşması, ağrı ve parestezi motor kayba eşlik eder. [[K7 s. 1194]] Kalp hızı ve kan basıncındaki belirgin dalgalanmalar disotonomiyi düşündürür. [[K7 s. 1194]] Sık görülen nöromüsküler aciller arasındadır ve ABD’de yıllık insidansı 100.000 kişide 1–2, yıllık hastaneye yatış sayısı 6000’in üzerindedir. [[K7 s. 1194]]</p>
 <p>Enfeksiyona karşı değişmiş bağışıklık yanıtının tetikleyici olduğu düşünülür. [[K7 s. 1194]] Belirtiler sıklıkla akut üst solunum yolu enfeksiyonundan veya ishalden 10–14 gün sonra başlar. [[K7 s. 1194]] İlişkili etkenler arasında sitomegalovirüs, Epstein–Barr, Zika ve varisella-zoster virüsleri, Mycoplasma pneumoniae ve Campylobacter jejuni bulunur. [[K7 s. 1194]] COVID-19 ile birliktelik de bildirilmiştir. [[K7 s. 1194]]</p>
@@ -123,13 +132,16 @@ SAYFALAR['dersler/klinik/10b'] = {
 <section class="wrap blk ders-sec kl10b-ders" id="kl10b-distrofi">
 <h2>Güçsüzlüğün dağılımından organ tutulumuna</h2>
 <p class="intro">Kalıtsal kas distrofilerinde kas liflerinin nekrozu ve rejenerasyonu zamanla dejenerasyona ve ilerleyici güçsüzlüğe yol açar. [[K7 s. 1195]] Genel düşkünlük sekresyon temizliğini ve ameliyat sonrası yürümeyi zorlaştırır, solunum yetmezliği ve pulmoner aspirasyon riski artar. [[K7 s. 1195]]</p>
-<div class="viz"><div class="viz-head"><h3>Dağılımı seçin ve aynı hastada hangi organ bulgusunu arayacağınıza bakın.</h3></div>
-<div data-viz="kl10b_distrofi"><div class="kl10b-dal"><b>Çocukta proksimal</b><p><span class="kl10b-dugum">Yürüme bozukluğu</span> → <span class="kl10b-dugum">Baldırda psödohipertrofi</span> → <span class="kl10b-dugum">Öksürük ve kalbi değerlendir</span>. [[K7 s. 1195–1196]]</p><p class="kl10b-okuma">Yağ infiltrasyonuyla irileşen baldırlar, ilerleyici simetrik proksimal güç kaybıyla birlikte görülebilir. [[K7 s. 1195]]</p></div>
-<div class="kl10b-dal"><b>Ergende proksimal</b><p><span class="kl10b-dugum">Duchenne benzeri dağılım</span> → <span class="kl10b-dugum">Daha yavaş ilerleme</span> → <span class="kl10b-dugum">Erken kardiyomiyopati olabilir</span>. [[K7 s. 1196]]</p><p class="kl10b-okuma">Becker distrofisinde iskelet kasları henüz ağır etkilenmemişken kardiyomiyopati ortaya çıkabilir. [[K7 s. 1196]]</p></div>
-<div class="kl10b-dal"><b>Kraniyal ve distal</b><p><span class="kl10b-dugum">Miyotonik distrofi</span> → <span class="kl10b-dugum">Çoklu organ tutulumu</span> → <span class="kl10b-dugum">Kalp iletisini değerlendir</span>. [[K7 s. 1196–1197]]</p><p class="kl10b-okuma">Gevşeme gecikmesine distal atrofi eşlik ettiğinde, diğer belirtilerden önce gelişebilen ileti bozukluğunu da düşünün. [[K7 s. 1196–1197]]</p></div>
-<div class="kl10b-dal"><b>Yüz ve omuz</b><p><span class="kl10b-dugum">Fasiyoskapulohumeral tip</span> → <span class="kl10b-dugum">Solunum kasları çoğu kez korunur</span> → <span class="kl10b-dugum">Kalp tutulumu seyrek</span>. [[K7 s. 1197]]</p><p class="kl10b-okuma">Yüz ve omuz kuşağı güçsüzlüğüne rağmen solunum kaslarının genellikle korunması bu dağılımın ayırt edici yönüdür. [[K7 s. 1197]]</p></div>
-<div class="kl10b-dal"><b>Omuz veya kalça</b><p><span class="kl10b-dugum">Kuşak tipi distrofi</span> → <span class="kl10b-dugum">Hipoventilasyon olabilir</span> → <span class="kl10b-dugum">Solunum enfeksiyonlarını sorgula</span>. [[K7 s. 1197–1198]]</p><p class="kl10b-okuma">Omuz ya da kalça kuşağı tutulumunda tekrarlayan solunum enfeksiyonları hastalığın bir parçası olabilir. [[K7 s. 1198]]</p></div></div>
-<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik klinik ilişkiler.</p></div>
+<details class="kl10b-ozet"><summary>Klinik örüntüleri karşılaştırın</summary><ul class="kl10b-bulgular">
+<li><b>Çocukta proksimal</b> · Yürüme bozukluğu → Baldırda psödohipertrofi → Öksürük ve kalbi değerlendir. [[K7 s. 1195–1196]] Yağ infiltrasyonuyla irileşen baldırlar, ilerleyici simetrik proksimal güç kaybıyla birlikte görülebilir. [[K7 s. 1195]]</li>
+<li><b>Ergende proksimal</b> · Duchenne benzeri dağılım → Daha yavaş ilerleme → Erken kardiyomiyopati olabilir. [[K7 s. 1196]] Becker distrofisinde iskelet kasları henüz ağır etkilenmemişken kardiyomiyopati ortaya çıkabilir. [[K7 s. 1196]]</li>
+<li><b>Kraniyal ve distal</b> · Miyotonik distrofi → Çoklu organ tutulumu → Kalp iletisini değerlendir. [[K7 s. 1196–1197]] Gevşeme gecikmesine distal atrofi eşlik ettiğinde, diğer belirtilerden önce gelişebilen ileti bozukluğunu da düşünün. [[K7 s. 1196–1197]]</li>
+<li><b>Yüz ve omuz</b> · Fasiyoskapulohumeral tip → Solunum kasları çoğu kez korunur → Kalp tutulumu seyrek. [[K7 s. 1197]] Yüz ve omuz kuşağı güçsüzlüğüne rağmen solunum kaslarının genellikle korunması bu dağılımın ayırt edici yönüdür. [[K7 s. 1197]]</li>
+<li><b>Omuz veya kalça</b> · Kuşak tipi distrofi → Hipoventilasyon olabilir → Solunum enfeksiyonlarını sorgula. [[K7 s. 1197–1198]] Omuz ya da kalça kuşağı tutulumunda tekrarlayan solunum enfeksiyonları hastalığın bir parçası olabilir. [[K7 s. 1198]]</li>
+</ul></details>
+<div class="viz"><div class="viz-head"><h3>Duchenne’de baldır neden iri görünür?</h3></div>
+<div data-viz="kl10b_distrofi"></div>
+<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim, ölçekli değildir. [[K7 s. 1195]]</p></div>
 <h3>Duchenne kas distrofisi</h3>
 <p>En sık ve en ağır kas distrofisi olan Duchenne, X’e bağlı resesif geçer ve neredeyse yalnız erkekleri etkiler. [[K7 s. 1195]] Her 10.000 canlı erkek doğumunda yaklaşık 1–3 olgu görülür, belirtiler çoğunlukla 3–5 yaş arasında başlar. [[K7 s. 1195]] Hastalarda kas lifinin sarkolemmasındaki distrofin proteini anormaldir. [[K7 s. 1195]]</p>
 <ul class="kl10b-bulgular">
@@ -159,11 +171,14 @@ SAYFALAR['dersler/klinik/10b'] = {
 <section class="wrap blk ders-sec kl10b-ders" id="kl10b-anestezi">
 <h2>Aynı bloker, farklı riskler</h2>
 <p class="intro">Anestezi planında distrofinin tipi kadar solunum rezervi, aspirasyon riski ve kalp tutulumu da belirleyicidir. [[K7 s. 1198–1199]]</p>
-<div class="viz"><div class="viz-head"><h3>Distrofi tipini değiştirin ve anestezi planında öne çıkan riski bulun.</h3></div>
-<div data-viz="kl10b_anestezi"><div class="kl10b-dal"><b>Duchenne / Becker</b><p><span class="kl10b-dugum">Solunum rezervini ölç</span> → <span class="kl10b-dugum">Vital kapasite &lt; %30 (beklenen)</span> → <span class="kl10b-dugum">Geçici ventilasyonu planla</span>. [[K7 s. 1198]]</p><p class="kl10b-okuma">Beklenenin %30’undan düşük vital kapasite, ameliyat sonrasında geçici mekanik ventilasyona sık gereksinim duyan grubu işaretler. [[K7 s. 1198]]</p></div>
-<div class="kl10b-dal"><b>Miyotonik distrofi</b><p><span class="kl10b-dugum">Süksinilkolin</span> → <span class="kl10b-dugum">Larinks veya diyafram kasılması</span> → <span class="kl10b-dugum">Ventilasyon güçleşebilir</span>. [[K7 s. 1199]]</p><p class="kl10b-okuma">Diyafram, göğüs duvarı veya larinks kaslarının kasılması ventilasyonu güçleştirebilir, hatta olanaksız kılabilir. [[K7 s. 1199]]</p></div>
-<div class="kl10b-dal"><b>Diğer distrofiler</b><p><span class="kl10b-dugum">Genellikle normal yanıt</span> → <span class="kl10b-dugum">Fenotipler örtüşebilir</span> → <span class="kl10b-dugum">Nondepolarizanı dikkatle kullan</span>. [[K7 s. 1199–1200]]</p><p class="kl10b-okuma">Fasiyoskapulohumeral ve kuşak tipi distrofide yanıt genellikle olağan olsa da süksinilkolinden kaçınılır. [[K7 s. 1199–1200]]</p></div></div>
-<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik klinik ilişkiler.</p></div>
+<details class="kl10b-ozet"><summary>Klinik örüntüleri karşılaştırın</summary><ul class="kl10b-bulgular">
+<li><b>Duchenne / Becker</b> · Solunum rezervini ölç → Vital kapasite &lt; %30 (beklenen) → Geçici ventilasyonu planla. [[K7 s. 1198]] Beklenenin %30’undan düşük vital kapasite, ameliyat sonrasında geçici mekanik ventilasyona sık gereksinim duyan grubu işaretler. [[K7 s. 1198]]</li>
+<li><b>Miyotonik distrofi</b> · Süksinilkolin → Larinks veya diyafram kasılması → Ventilasyon güçleşebilir. [[K7 s. 1199]] Diyafram, göğüs duvarı veya larinks kaslarının kasılması ventilasyonu güçleştirebilir, hatta olanaksız kılabilir. [[K7 s. 1199]]</li>
+<li><b>Diğer distrofiler</b> · Genellikle normal yanıt → Fenotipler örtüşebilir → Nondepolarizanı dikkatle kullan. [[K7 s. 1199–1200]] Fasiyoskapulohumeral ve kuşak tipi distrofide yanıt genellikle olağan olsa da süksinilkolinden kaçınılır. [[K7 s. 1199–1200]]</li>
+</ul></details>
+<div class="viz"><div class="viz-head"><h3>Duchenne ve Becker’de vital kapasite ve solunum desteği</h3></div>
+<div data-viz="kl10b_anestezi"></div>
+<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim, ölçekli değildir. [[K7 s. 1198]]</p></div>
 <h3>Duchenne veya Becker</h3>
 <ul class="kl10b-bulgular">
 <li><b>Hazırlık.</b> Solunum kaslarının zayıflığı ve mide hipomotilitesi aspirasyon riskini artırdığından opioid ya da sedatif premedikasyondan kaçınılır. [[K7 s. 1198]] Kifoskolyoz ve ekstremite ya da boyundaki fleksiyon kontraktürleri ameliyat pozisyonu vermeyi zorlaştırabilir. [[K7 s. 1198]]</li>
@@ -185,11 +200,14 @@ SAYFALAR['dersler/klinik/10b'] = {
 <section class="wrap blk ders-sec kl10b-ders" id="kl10b-miyotoni">
 <h2>Aktivite sürdüğünde sertlik nasıl değişir?</h2>
 <p class="intro">Konjenital miyotoni erken yaşta yaygın sertlikle ortaya çıkar, paramiyotonide ise soğuğun başlattığı sertlik hareketle artar. [[K7 s. 1200]]</p>
-<div class="viz"><div class="viz-head"><h3>Isınma fenomeni ile paradoksal sertliği karşılaştırın, ardından ameliyattaki spazmı seçin.</h3></div>
-<div data-viz="kl10b_miyotoni"><div class="kl10b-dal"><b>Isınma fenomeni</b><p><span class="kl10b-dugum">Miyotonik distrofi</span> → <span class="kl10b-dugum">Sert kasla harekete başlama</span> → <span class="kl10b-dugum">Tekrarla sertlik azalabilir</span>. [[K7 s. 1197]]</p><p class="kl10b-okuma">Hastanın hareketi sürdürdükçe daha rahat gevşediğini bildirmesi ısınma fenomenini tarif eder. [[K7 s. 1197]]</p></div>
-<div class="kl10b-dal"><b>Paradoksal sertlik</b><p><span class="kl10b-dugum">Paramiyotoni konjenita</span> → <span class="kl10b-dugum">Soğukta başlayan kas sertliği</span> → <span class="kl10b-dugum">Hareketle sertlik ağırlaşır</span>. [[K7 s. 1200]]</p><p class="kl10b-okuma">Soğuk sonrası yeniden hareket etmek sertliği artırıyorsa paramiyotoni örüntüsünü düşünün. [[K7 s. 1200]]</p></div>
-<div class="kl10b-dal"><b>Ameliyatta spazm</b><p><span class="kl10b-dugum">Nöromüsküler bloker</span> → <span class="kl10b-dugum">Trismus ve yaygın spazm olabilir</span> → <span class="kl10b-dugum">Entübasyon ve ventilasyon güçleşir</span>. [[K7 s. 1200]]</p><p class="kl10b-okuma">Nöromüsküler bloker paradoksal spazm yapabilir, cerrahi sahaya sınırlı dirençli kasılmada seyreltik lokal anestezik yardımcı olabilir. [[K7 s. 1200]]</p></div></div>
-<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik klinik ilişkiler.</p></div>
+<details class="kl10b-ozet"><summary>Klinik örüntüleri karşılaştırın</summary><ul class="kl10b-bulgular">
+<li><b>Isınma fenomeni</b> · Miyotonik distrofi → Sert kasla harekete başlama → Tekrarla sertlik azalabilir. [[K7 s. 1197]] Hastanın hareketi sürdürdükçe daha rahat gevşediğini bildirmesi ısınma fenomenini tarif eder. [[K7 s. 1197]]</li>
+<li><b>Paradoksal sertlik</b> · Paramiyotoni konjenita → Soğukta başlayan kas sertliği → Hareketle sertlik ağırlaşır. [[K7 s. 1200]] Soğuk sonrası yeniden hareket etmek sertliği artırıyorsa paramiyotoni örüntüsünü düşünün. [[K7 s. 1200]]</li>
+<li><b>Ameliyatta spazm</b> · Nöromüsküler bloker → Trismus ve yaygın spazm olabilir → Entübasyon ve ventilasyon güçleşir. [[K7 s. 1200]] Nöromüsküler bloker paradoksal spazm yapabilir, cerrahi sahaya sınırlı dirençli kasılmada seyreltik lokal anestezik yardımcı olabilir. [[K7 s. 1200]]</li>
+</ul></details>
+<div class="viz"><div class="viz-head"><h3>Tekrarlanan harekette kasın gevşemesini karşılaştırın.</h3></div>
+<div data-viz="kl10b_miyotoni"></div>
+<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim, ölçekli değildir. [[K7 s. 1197]] [[K7 s. 1200]]</p></div>
 <h3>Miyotoni konjenita</h3>
 <p>Thomsen tipi otozomal dominant, Becker tipi otozomal resesiftir. [[K7 s. 1200]] Tutulum iskelet kasıyla sınırlıdır, güçsüzlük çok hafiftir veya yoktur. [[K7 s. 1200]] Kasların neredeyse sürekli kasılı kalması birçok hastada belirgin kas gelişimine yol açar. [[K7 s. 1200]] Kalp tutulumu beklenmez ve yaşam süresi normaldir. [[K7 s. 1200]]</p>
 <p>Antimiyotonik tedavi seçenekleri fenitoin, meksiletin, kinin sülfat ve prokainamiddir. [[K7 s. 1200]] Tokainid, dantrolen, prednizon, asetazolamid ve taurin de kullanılmıştır. [[K7 s. 1200]]</p>
@@ -202,12 +220,15 @@ SAYFALAR['dersler/klinik/10b'] = {
 <section class="wrap blk ders-sec kl10b-ders" id="kl10b-paralizi">
 <h2>Potasyum sonucu hangi kararı değiştirir?</h2>
 <p class="intro">Periyodik paralizide kas lifi istirahat potansiyelinin kısmi depolarizasyonu yeni aksiyon potansiyeli oluşmasını engeller. [[K7 s. 1201]] Uyarılabilirliğin kaybı kendiliğinden başlayan geçici güçsüzlük veya felç atağına dönüşür. [[K7 s. 1201]]</p>
-<div class="viz"><div class="viz-head"><h3>Atak sırasında veya ataklar arasında ölçülen potasyuma göre ilgili dalı açın.</h3></div>
-<div data-viz="kl10b_paralizi"><div class="kl10b-dal"><b>Atakta düşük</b><p><span class="kl10b-dugum">Düşük plazma potasyumu</span> → <span class="kl10b-dugum">Glukozlu IV sıvıdan kaçın</span> → <span class="kl10b-dugum">Potasyum ve EKG izlemi</span>. [[K7 s. 1201–1202]]</p><p class="kl10b-okuma">Glukozlu intravenöz sıvılar potasyumu düşürebilir. [[K7 s. 1202]] Hiperventilasyon da alkaloz yoluyla potasyumu düşürebilir. [[K7 s. 1202]]</p></div>
-<div class="kl10b-dal"><b>Tirotoksik örüntü</b><p><span class="kl10b-dugum">Güçsüzlük atağında düşük K⁺</span> → <span class="kl10b-dugum">Tiroid hormonları yüksek, TSH düşük</span> → <span class="kl10b-dugum">Hipertiroidiyi tedavi et</span>. [[K7 s. 1201]]</p><p class="kl10b-okuma">Tirotoksik paralizide primer tedavi hipertiroidiye yönelir, taşikardi için nonselektif beta blokajı kullanılır. [[K7 s. 1201–1202]]</p></div>
-<div class="kl10b-dal"><b>Atakta yüksek</b><p><span class="kl10b-dugum">Hiperkalemik paralizi</span> → <span class="kl10b-dugum">Süksinilkolin kontrendike</span> → <span class="kl10b-dugum">Potasyumu yakından izle</span>. [[K7 s. 1201–1202]]</p><p class="kl10b-okuma">Hiperkalemik paralizide süksinilkolinin oluşturabileceği ek potasyum artışı ilaç seçiminde belirleyicidir. [[K7 s. 1202]]</p></div>
-<div class="kl10b-dal"><b>Ataklar arasında yüksek</b><p><span class="kl10b-dugum">K⁺ > 7 mEq/L</span> → <span class="kl10b-dugum">Sekonder biçimi düşün</span> → <span class="kl10b-dugum">Nedeni tedavi et, K⁺ kısıtla</span>. [[K7 s. 1202]]</p><p class="kl10b-okuma">Potasyumun ataklar arasında 7 mEq/L’yi aşması sekonder hiperkalemik biçimi düşündürür. [[K7 s. 1202]]</p></div></div>
-<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik klinik ilişkiler.</p></div>
+<details class="kl10b-ozet"><summary>Klinik örüntüleri karşılaştırın</summary><ul class="kl10b-bulgular">
+<li><b>Atakta düşük</b> · Düşük plazma potasyumu → Glukozlu IV sıvıdan kaçın → Potasyum ve EKG izlemi. [[K7 s. 1201–1202]] Glukozlu intravenöz sıvılar potasyumu düşürebilir. [[K7 s. 1202]] Hiperventilasyon da alkaloz yoluyla potasyumu düşürebilir. [[K7 s. 1202]]</li>
+<li><b>Tirotoksik örüntü</b> · Güçsüzlük atağında düşük K⁺ → Tiroid hormonları yüksek, TSH düşük → Hipertiroidiyi tedavi et. [[K7 s. 1201]] Tirotoksik paralizide primer tedavi hipertiroidiye yönelir, taşikardi için nonselektif beta blokajı kullanılır. [[K7 s. 1201–1202]]</li>
+<li><b>Atakta yüksek</b> · Hiperkalemik paralizi → Süksinilkolin kontrendike → Potasyumu yakından izle. [[K7 s. 1201–1202]] Hiperkalemik paralizide süksinilkolinin oluşturabileceği ek potasyum artışı ilaç seçiminde belirleyicidir. [[K7 s. 1202]]</li>
+<li><b>Ataklar arasında yüksek</b> · K⁺ > 7 mEq/L → Sekonder biçimi düşün → Nedeni tedavi et, K⁺ kısıtla. [[K7 s. 1202]] Potasyumun ataklar arasında 7 mEq/L’yi aşması sekonder hiperkalemik biçimi düşündürür. [[K7 s. 1202]]</li>
+</ul></details>
+<div class="viz"><div class="viz-head"><h3>Atak sırasında hangi iyonun iletkenliği değişir?</h3></div>
+<div data-viz="kl10b_paralizi"></div>
+<p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Şematik gösterim, ölçekli değildir. [[K7 s. 1201]]</p></div>
 <h3>Ataklar arasında ne beklenir?</h3>
 <p>Belirtiler çoğunlukla çocuklukta başlar ve solunum kasları tipik olarak korunur. [[K7 s. 1201]] Kitap atakları birkaç saatlik epizotlar olarak tarif eder, güçsüzlüğün çoğunlukla bir saatten kısa sürdüğünü ancak günlerce de sürebildiğini belirtir. [[K7 s. 1201]] Ataklar arasında kas gücü ve serum potasyumu genellikle normaldir. [[K7 s. 1201]] Sık ataklar bazı hastalarda zamanla uzun süreli, ilerleyici güçsüzlük bırakabilir. [[K7 s. 1201]] Hipotermi atakların hem sıklığını hem şiddetini artırır. [[K7 s. 1201]]</p>
 <p>Primer kanalopatiler voltaj kapılı sodyum, kalsiyum veya potasyum kanallarındaki dominant geçişli mutasyonlara bağlıdır, sekonder biçimler edinilmiştir. [[K7 s. 1201]] Aynı kanaldaki farklı kusurlar farklı klinik tablolara, farklı kanallardaki mutasyonlar benzer klinik görünümlere yol açabilir. [[K7 s. 1201]] Klinik sınıflama özgül kanalı belirlemese de prognoz ve tedaviye yön verir. [[K7 s. 1201]]</p>
