@@ -2,6 +2,35 @@
   'use strict';
   const VIZ = window.VIZ;
 
+  VIZ.kl05a_preop_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Radiografías de tórax simuladas',
+    giris: 'La imagen izquierda muestra el aspecto habitual y la derecha, hiperinsuflación. Ambas son simulaciones docentes. [[K7 s. 990]]',
+    gorunumler: [{ ad: 'Radiografías de tórax simuladas', resim: '../img/klinik/05a-grafi.webp', en: 1024, boy: 512,
+      noktalar: [
+        { x: 640, y: 454, ad: 'Diafragma aplanado', metin: 'En la imagen derecha el diafragma está más bajo y aplanado. [[K7 s. 990]]' },
+        { x: 812, y: 344, ad: 'Silueta cardiaca', metin: 'Con hiperinsuflación el corazón puede parecer estrecho y vertical. [[K7 s. 990]]' },
+        { x: 916, y: 240, ad: 'Campo pulmonar hiperlúcido', metin: 'El mayor contenido de aire se representa con un tono más oscuro. [[K7 s. 990]]' },
+        { x: 156, y: 368, ad: 'Cúpula diafragmática', metin: 'Compare la cúpula izquierda de la ilustración con el contorno aplanado de la derecha. [[K7 s. 990]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl05a_intraop_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Cuadros que simulan broncoespasmo',
+    giris: 'Los problemas del tubo a la izquierda y los hallazgos torácicos a la derecha ilustran distintas posibilidades. [[K7 s. 993]]',
+    gorunumler: [{ ad: 'Cuadros que simulan broncoespasmo', resim: '../img/klinik/05a-taklit.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 252, y: 176, ad: 'Acodamiento del tubo', metin: 'La angulación estrecha la luz. [[K7 s. 993]]' },
+        { x: 326, y: 342, ad: 'Tapón de secreciones', metin: 'Las secreciones en el tubo pueden dificultar el flujo de aire. [[K7 s. 993]]' },
+        { x: 240, y: 554, ad: 'Manguito hiperinsuflado', metin: 'Compare el tamaño del manguito y el tubo en el ejemplo inferior. [[K7 s. 993]]' },
+        { x: 674, y: 386, ad: 'Intubación bronquial derecha', metin: 'La punta sobrepasa la carina y entra en el bronquio principal derecho. [[K7 s. 993]]' },
+        { x: 938, y: 292, ad: 'Neumotórax', metin: 'Localice el espacio con aire pleural en el lado izquierdo del paciente. [[K7 s. 993]]' },
+        { x: 584, y: 486, ad: 'Tejido pulmonar', metin: 'El edema y la embolia también forman parte del diagnóstico diferencial y no se representan aquí. [[K7 s. 993]]' }
+      ]
+    }]
+  });
+
+
   /* ---------- ortak çizim yardımcıları ---------- */
   const P = (S, d, fill, stroke, w = 2, op) =>
     `<path d="${d}" fill="${S.renk(fill)}" stroke="${S.renk(stroke)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${op != null ? ` opacity="${S.f(op)}"` : ''}/>`;

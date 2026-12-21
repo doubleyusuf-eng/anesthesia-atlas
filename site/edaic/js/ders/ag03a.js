@@ -269,9 +269,9 @@
   });
   VIZ.ag03a_organ = el=>SEKIL.cizim(el,resim('Stres yanıtı','organ',1536,[
     [510,108,'Hipotalamus ve hipofiz','Hipotalamus–hipofiz–adrenal korteks ekseni ve sempatoadrenal sistem etkinleşir.',1056],
-    [445,531,'Böbreküstü bezi','Kortizol ve katekolamin düzeyleri yükselir.',1056],
+    [445,540,'Böbreküstü bezi','Kortizol ve katekolamin düzeyleri yükselir.',1056],
     [551,408,'Kalp','Oksijen gereksinimi artarken koroner daralma sunumu azaltabilir.',1056],
-    [425,469,'Diyafram','Frenik sinirin refleks inhibisyonu solunumu kısıtlar.',1056],
+    [425,465,'Diyafram','Frenik sinirin refleks inhibisyonu solunumu kısıtlar.',1056],
     [509,710,'Bağırsak','Sempatik etkinlik ve spinal refleksler motilitenin dönüşünü geciktirebilir.',1056],
     [511,249,'Omurilik','Segmental refleksler kas tonusunu artırıp frenik sinir işlevini ve bağırsak hareketlerini azaltabilir.',1055],
     [579,943,'Derin ven','Pıhtılaşma artıp fibrinoliz baskılandığında derin ven trombozu riski artabilir.',1056]

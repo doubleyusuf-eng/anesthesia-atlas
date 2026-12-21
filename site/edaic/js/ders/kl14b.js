@@ -537,7 +537,7 @@
     giris: 'Tiroit arka yüzündeki paratiroit bezleri ile rekürren sinirleri ve direkt laringoskopide glottis görünümünü inceleyin. [[K7 s. 1418–1419]]',
     gorunumler: [
       {
-        ad: 'Tiroit arka yüzü ve sinirler', resim: 'img/klinik/14b-tiroit-arka.webp', en: 1024, boy: 1024,
+        ad: 'Tiroit arka yüzü ve sinirler', resim: 'img/klinik/14b-tiroit-arka.webp', en: 1024, boy: 1024, kirp: [106, 70, 818, 852],
         noktalar: [
           { x: 705, y: 590, ad: 'Sağ tiroit lobu', metin: 'Tiroidektomi, bu bezin çıkarıldığı ameliyattır; komplikasyonları sinir felci, yara hematomu ve hipoparatiroidizmdir. [[K7 s. 1418–1419]]' },
           { x: 318, y: 590, ad: 'Sol tiroit lobu', metin: 'Tiroidektomi sonrası yara hematomu trakeaya bası yaparak hızla solunum yolunu tıkayabilir; sütürlerin hemen açılması gerekebilir. [[K7 s. 1419]]' },

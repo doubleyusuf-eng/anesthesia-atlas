@@ -596,7 +596,7 @@
     baslik: 'Posterior border of sternocleidomastoid and the cervical cutaneous nerves on the right side of the neck',
     giris: 'Examine the four cutaneous branches spreading from the common point midway between mastoid and clavicle, and the external jugular vein running superficially. [[K7 s. 1941–1942]]',
     gorunumler: [{
-      ad: 'Anatomy of the right neck', resim: '../img/klinik/23g-boyun.webp', en: 1024, boy: 687,
+      ad: 'Anatomy of the right neck', resim: '../img/klinik/23g-boyun.webp', en: 1024, boy: 687, kirp: [104, 0, 814, 687],
       noktalar: [
         {x: 365, y: 358, ad: '1. Mastoid process', metin: 'This is the upper attachment of sternocleidomastoid; for the superficial block the midpoint of the muscle is determined from the mastoid–clavicle distance. [[K7 s. 1941–1942]]'},
         {x: 450, y: 365, ad: '2. Posterior border of sternocleidomastoid', metin: 'The posterior border becomes prominent when the patient turns the head against resistance towards the operative side; the injection is made along this border. [[K7 s. 1942]]'},

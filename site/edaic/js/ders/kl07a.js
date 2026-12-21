@@ -2,6 +2,36 @@
   'use strict';
   const VIZ = window.VIZ;
 
+  VIZ.kl07a_ketamin_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Sinapsta NMDA kanalı",
+    giris: "Glutamatı ve kanal içindeki ketamini bulun. Hücresel ayrıntılar farklı ölçeklerde çizilmiştir. [[K7 s. 1093]]",
+    gorunumler: [{ ad: "Sinapsta NMDA kanalı", resim: 'img/klinik/07a-nmda-sinaps.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 346, y: 112, ad: "Presinaptik vezikül", metin: "Veziküller glutamatı sinaptik aralığa bırakır. [[K7 s. 1093]]" },
+        { x: 458, y: 216, ad: "Glutamat", metin: "Altın renkli tanecikler glutamatı temsil eder. [[K7 s. 1093]]" },
+        { x: 488, y: 358, ad: "Ketamin ve NMDA kanalı", metin: "Turuncu şekil, açık kanalın içinde iyon geçişini azaltan ketamini gösterir. [[K7 s. 1093]]" },
+        { x: 172, y: 564, ad: "Mitokondri", metin: "Kıvrımlı iç zar mitokondrinin ayırt edici özelliğidir. [[K7 s. 1093]]" },
+        { x: 866, y: 540, ad: "Çekirdek ayrıntısı", metin: "Alt sağda kromatin ayrı bir ayrıntı olarak gösterilmiştir. [[K7 s. 1093]]" },
+        { x: 368, y: 452, ad: "Postsinaptik proteinler", metin: "Kanalın altında zarın hücre içi yüzünü izleyin. [[K7 s. 1093]]" }
+      ]
+    }]
+  });
+
+  VIZ.kl07a_vazo_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Kan–beyin bariyerinin bütünlüğü",
+    giris: "Altın renkli moleküllerin solda ve sağda nerede bulunduğunu karşılaştırın. [[K7 s. 1094]]",
+    gorunumler: [{ ad: "Kan–beyin bariyerinin bütünlüğü", resim: 'img/klinik/07a-kbb-arteriyol.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 270, y: 398, ad: "Endotel tabakası", metin: "Solda endotel hücreleri kesintisiz bir sınır oluşturur. [[K7 s. 1094]]" },
+        { x: 168, y: 208, ad: "Damar düz kası", metin: "Damar duvarının dış bölümündeki pembe liflere bakın. [[K7 s. 1094]]" },
+        { x: 130, y: 502, ad: "Astrosit son ayağı", metin: "Yeşil uzantılar damar dış yüzüne komşudur. [[K7 s. 1094]]" },
+        { x: 780, y: 410, ad: "Bariyer bütünlüğünde bozulma", metin: "Sağdaki açıklık artmış geçirgenliği simgeler. [[K7 s. 1094]]" },
+        { x: 760, y: 536, ad: "Damar dışına geçiş", metin: "Sağda bazı moleküller çevre dokuya ulaşmıştır. [[K7 s. 1094]]" }
+      ]
+    }]
+  });
+
+
   /* ---------- 1) Volatil anestezikler: Şekil 26-8 OAB-SKA eğri ailesi + arteriyol ---------- */
   VIZ.kl07a_volatil = (el) => SEKIL.sahne(el, {
     baslik: 'Volatil ajanların otoregülasyon eğrisi, CMRO₂ ve SKA üzerine etkisi',

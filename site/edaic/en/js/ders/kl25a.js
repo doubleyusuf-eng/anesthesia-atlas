@@ -773,7 +773,7 @@
   VIZ.kl25a_vciresim = (el) => SEKIL.cizim(el, {
     baslik: 'Assessment of the inferior vena cava by subcostal ultrasonography',
     giris: 'In hypovolaemia, ultrasonography may show a nearly collapsed vena cava or incompletely filled cardiac chambers; the picture is for anatomical orientation and the vessel diameter is schematic. [[K7 s. 2249]]',
-    gorunumler: [{ ad: 'Subcostal sagittal section', resim: '../img/klinik/25a-vci-usg.webp', en: 1024, boy: 765, noktalar: [
+    gorunumler: [{ ad: 'Subcostal sagittal section', resim: '../img/klinik/25a-vci-usg.webp', en: 1024, boy: 765, kirp: [61, 0, 902, 765], noktalar: [
       { x: 502, y: 275, ad: '1. Convex probe (subcostal)', metin: 'Ultrasonography is used in volume assessment; the probe position is schematic and is not described separately in the book. [[K7 s. 2249]]' },
       { x: 410, y: 470, ad: '2. Liver', metin: 'Orientation point: the IVC runs upward behind the liver; not described separately in the book.' },
       { x: 480, y: 412, ad: '3. Inferior vena cava', metin: 'In hypovolaemia a nearly collapsed vena cava may be seen on ultrasonography; in this picture the diameter is drawn as normal. [[K7 s. 2249]]' },

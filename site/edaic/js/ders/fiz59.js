@@ -365,7 +365,7 @@
       // omurilik
       s += n ? `<path d="M6 ${fy - 22} q20 -8 38 0 v44 q-18 8 -38 0 Z" fill="var(--chip)" stroke="var(--line)"/>` : `<path d="M14 ${fy - 32} q36 -10 72 0 v64 q-36 10 -72 0 Z" fill="var(--chip)" stroke="var(--line)"/><path d="M40 ${fy - 14} q10 -10 22 0 q10 10 0 20 q-12 6 -22 -4 z" fill="var(--paper)" stroke="var(--muted)"/>`;
       s += n ? `<circle cx="38" cy="${fy}" r="6" fill="${y.col}"/>` : `<circle cx="86" cy="${fy}" r="9" fill="${y.col}"/>`;
-      s += `<text class="f59-sm" x="${n ? 25 : 50}" y="${n ? fy + 38 : fy + 52}" text-anchor="middle">${n ? '' : esc(gorun[yk])}</text>`;
+      s += `<text class="f59-sm" x="${n ? 25 : 88}" y="${n ? fy + 38 : fy + 52}" text-anchor="middle">${n ? '' : esc(gorun[yk])}</text>`;
       const x0 = n ? 46 : X0;
       s += `<line class="f59-fib pre" x1="${x0}" y1="${fy}" x2="${preEnd}" y2="${fy}" stroke="${y.col}"/>`;
       if (!adrP) {

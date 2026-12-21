@@ -225,13 +225,13 @@
     });
   }
   VIZ.kl13c_erisim = (el) => resim(el, 'erisim', 'Antekübital venöz erişim', 'img/klinik/13c-antekubital.webp', 342, [
-    [397, 200, 'Dirsek önü'], [351, 193, 'Geniş kateter bağlantısı'], [512, 237, 'İnfüzyon hattı']
+    [404, 200, 'Dirsek önü'], [351, 193, 'Geniş kateter bağlantısı'], [512, 237, 'İnfüzyon hattı']
   ]);
   VIZ.kl13c_bas = (el) => resim(el, 'bas', 'Baş ve basınç referansı', 'img/klinik/13c-bas-duzeyi.webp', 577, [
     [252, 412, 'Yükseltilmiş yatak başı'], [322, 244, 'Dış kulak yolu'], [137, 243, 'Transdüserin sıfır düzeyi']
   ]);
   VIZ.kl13c_hilus = (el) => resim(el, 'hilus', 'Greft bağlantıları', 'img/klinik/13c-hilus.webp', 683, [
-    [551, 77, 'Suprahepatik kava'], [555, 581, 'İnfrahepatik kava'], [518, 390, 'Portal ven'],
+    [551, 77, 'Suprahepatik kava'], [555, 581, 'İnfrahepatik kava'], [523, 389, 'Portal ven'],
     [564, 448, 'Hepatik arter'], [478, 416, 'Koledok']
   ]);
 

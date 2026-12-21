@@ -199,7 +199,7 @@
   /* ================= 3, 6, 14. resimler ================= */
   VIZ.kl36d_boyun = (el) => SEKIL.cizim(el, {
     baslik: 'Boyun ve klavikula altı nirengi noktaları', giris: `Bir numaraya ya da ada dokunun; 3 ve 4 giriş izdüşümlerini, 5 klavikula ortasını gösterir.${k8('832–834')}`,
-    gorunumler: [{ ad: 'Önden', resim: 'img/klinik/36d-boyun.webp', en: 1024, boy: 1024, noktalar: [
+    gorunumler: [{ ad: 'Önden', resim: 'img/klinik/36d-boyun.webp', en: 1024, boy: 1024, kirp: [106, 110, 752, 721], noktalar: [
       { x: 644, y: 351, ad: 'Krikoid kıkırdak', metin: `C6 düzeyini verir; ultrason probu da bu düzeyde transvers oblik tutulur.${k8(832)}` },
       { x: 551, y: 382, ad: 'Sternokleidomastoid', metin: `İnterskalen iğne, lateral kenarının hemen arkasından girer.${k8(832)}` },
       { x: 429, y: 351, ad: 'İnterskalen giriş (Chassaignac tüberkülü)', metin: `C6 transvers çıkıntısının deri izdüşümü. Klasik yön cilde 80°, klavikula ortasına, dorsale ve hafif kaudale; Borgeat laterale yönelir.${k8(832)}` },

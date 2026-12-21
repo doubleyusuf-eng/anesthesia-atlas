@@ -596,7 +596,7 @@
     baslik: 'Borde posterior del esternocleidomastoideo y nervios cutáneos cervicales en el lado derecho del cuello',
     giris: 'Observe las cuatro ramas cutáneas que se dispersan desde el punto común situado a mitad de camino entre la mastoides y la clavícula, y la vena yugular externa de trayecto superficial. [[K7 s. 1941–1942]]',
     gorunumler: [{
-      ad: 'Anatomía del lado derecho del cuello', resim: '../img/klinik/23g-boyun.webp', en: 1024, boy: 687,
+      ad: 'Anatomía del lado derecho del cuello', resim: '../img/klinik/23g-boyun.webp', en: 1024, boy: 687, kirp: [104, 0, 814, 687],
       noktalar: [
         {x: 365, y: 358, ad: '1. Apófisis mastoides', metin: 'Es la inserción superior del esternocleidomastoideo; en el bloqueo superficial, el punto medio del músculo se determina a partir de la distancia mastoides–clavícula. [[K7 s. 1941–1942]]'},
         {x: 450, y: 365, ad: '2. Borde posterior del esternocleidomastoideo', metin: 'Cuando el paciente gira la cabeza contra resistencia hacia el lado de la intervención, el borde posterior se hace prominente; la inyección se realiza a lo largo de este borde. [[K7 s. 1942]]'},

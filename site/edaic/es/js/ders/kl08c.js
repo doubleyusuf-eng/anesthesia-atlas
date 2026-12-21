@@ -486,7 +486,7 @@
     baslik: 'Seno esfenoidal, suelo de la silla turca e hipófisis',
     giris: 'Avanzando desde la cavidad del seno hacia la hipófisis, localice el límite óseo intermedio y las estructuras vecinas. [[K7 s. 1139–1140]]',
     gorunumler: [
-      { ad: 'Corte sagital', resim: '../img/klinik/08c-sella-sagittal.webp', en: 1024, boy: 765,
+      { ad: 'Corte sagital', resim: '../img/klinik/08c-sella-sagittal.webp', en: 1024, boy: 765, kirp: [182, 92, 720, 544],
         noktalar: [
           { x: 608, y: 350, ad: 'Seno esfenoidal', metin: 'En la intervención transesfenoidal, el cirujano llega a la silla turca a través del techo del seno esfenoidal. [[K7 s. 1140]]' },
           { x: 645, y: 338, ad: 'Suelo selar', metin: 'El suelo de la silla turca, al que se llega atravesando el techo del seno, es el fino límite óseo situado bajo la glándula. [[K7 s. 1139–1140]]' },

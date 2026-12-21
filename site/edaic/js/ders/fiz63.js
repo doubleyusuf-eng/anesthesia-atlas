@@ -847,7 +847,7 @@
         const f = RM ? 0.7 : cl((T - 0.6) / 3, 0, 1);
         s += dots(path, 0, 6, 'warn', { f, r: 4 }) + tx(94, 190, 'içerik yukarı|(ters peristaltizm)', { fs: 11, c: 'warn', b: 1 });
       }
-      sv.innerHTML = svgW(360, 440, 'Gövde yan kesiti: baş, özofagus, akciğerler, diyafram, mide ve karın duvarı; kusmanın üç evresi', s, 440);
+      sv.innerHTML = svgW(388, 440, 'Gövde yan kesiti: baş, özofagus, akciğerler, diyafram, mide ve karın duvarı; kusmanın üç evresi', s, 440);
       const th = ph === 0 ? 15 : ph === 1 ? 35 + 40 * pulse : 80, ab = ph === 0 ? 15 : ph === 1 ? 30 + 35 * pulse : 40 + 60 * sud;
       const pH = ph === 0 ? 15 : ph === 1 ? 15 + 45 * ez(cl(T / 3, 0, 1)) : 62;
       setBar(el, 'th', th, niteller(th)); setBar(el, 'ab', ab, niteller(ab)); setBar(el, 'ph', pH, pH < 30 ? 'asidik' : 'yükselir');

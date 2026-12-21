@@ -328,7 +328,7 @@
   /* ---------- Bölüm 1: pozitif geri bildirim ---------- */
   VIZ.pozitif = (el) => {
     const DONGU = {
-      dogum: { n: ['La cabeza del bebé distiende el cuello uterino', 'Impulsos nerviosos del cuello uterino al cerebro', 'La hipófisis libera oxitocina', 'Las contracciones uterinas se intensifican'], m: 'Oxitocina', renk: 'var(--c-clin)', artan: true,
+      dogum: { n: ['La cabeza del bebé distiende el cuello uterino', 'Impulsos del cérvix al cerebro', 'La hipófisis libera oxitocina', 'Contracciones uterinas más fuertes'], m: 'Oxitocina', renk: 'var(--c-clin)', artan: true,
         son: '<b>Nace el bebé.</b> El cuello uterino ya no se distiende y el ciclo se detiene por sí solo. [[K1 s. 4]]', cap: 'En cada vuelta aumentan la oxitocina y la fuerza de la contracción: un pequeño estímulo inicial se amplifica por retroalimentación. [[K1 s. 4]]' },
       kanama: { n: ['Desciende la presión arterial', 'Disminuye la perfusión de los órganos', 'Hipoxia tisular', 'Los lechos vasculares se dilatan'], m: 'Presión arterial', renk: 'var(--crit)', artan: false,
         son: '<b>Círculo vicioso.</b> La retroalimentación positiva patológica es incontrolada y puede ser mortal. [[K1 s. 5]]', cap: 'Hemorragia descompensada: en cada vuelta la presión baja un poco más. [[K1 s. 5]]' },

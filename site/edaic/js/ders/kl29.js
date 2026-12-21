@@ -504,7 +504,7 @@
     baslik: 'Bölgesel anestezi öncesi zaman aşımı (time-out) duraklaması',
     giris: 'İşleme başlamadan tüm ekip duraklar; doğru hasta, taraf ve girişim, onam, gereken donanım ve görüntüler doğrulanır; ikinci blok için pozisyon değişirse yeniden duraklanır. [[K7 s. 2552]][[K7 s. 2554–2555]][[K7 s. 2557]]',
     gorunumler: [{
-      ad: 'Blok odası duraklaması', resim: 'img/klinik/29-duraklama.webp', en: 1024, boy: 683,
+      ad: 'Blok odası duraklaması', resim: 'img/klinik/29-duraklama.webp', en: 1024, boy: 683, kirp: [48, 0, 928, 683],
       noktalar: [
         { x: 414, y: 368, ad: '1. Hasta kimlik bilekliği (doğru hasta)', metin: 'Evrensel protokol, girişimin doğru hastaya yapıldığını güvence altına alır. [[K7 s. 2552]]' },
         { x: 574, y: 368, ad: '2. İşaretlenmiş taraf / bölge', metin: 'Doğru taraf ve doğru girişim yeri ekipçe görülerek doğrulanır. [[K7 s. 2552]]' },

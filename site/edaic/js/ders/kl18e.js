@@ -733,7 +733,7 @@
         noktalar: [
           { x: 242, y: 318, ad: 'İki başparmak (meme başı çizgisi altı)', metin: 'İki başparmak (göğsü çevreleyen eller) tekniği genellikle tercih edilir; çünkü daha yüksek en yüksek sistolik ve koroner perfüzyon basıncı oluşturur. Başparmaklar meme başlarını birleştiren çizginin hemen altına konur. [[K7 s. 1662]]' },
           { x: 162, y: 344, ad: 'Göğsü çevreleyen parmaklar', metin: 'Kalan parmaklar göğsü sarar; hız 120/dk, derinlik ön-arka çapın yaklaşık 1/3’ü (≈1 cm) ve nabız hissedilecek kadardır; 3:1 oranda dakikada 90 bası + 30 soluk verilir. [[K7 s. 1662–1663]]' },
-          { x: 242, y: 278, ad: 'Meme başı çizgisi', metin: 'Başparmaklar iki meme başını birleştiren çizginin hemen altına yerleştirilir. [[K7 s. 1662]]' },
+          { x: 242, y: 265, ad: 'Meme başı çizgisi', metin: 'Başparmaklar iki meme başını birleştiren çizginin hemen altına yerleştirilir. [[K7 s. 1662]]' },
           { x: 760, y: 318, ad: 'İki parmak tekniği (sternum alt 1/3)', metin: 'Alternatif teknikte iki parmak sternum alt üçte birine, göğse dik konur; yaklaşık 1 cm bastırılır, hız 120/dk. [[K7 s. 1662–1663]]' },
           { x: 630, y: 325, ad: 'Sırtı destekleyen el', metin: 'İki parmak tekniğinde diğer el yenidoğanı tutar (sırtı destekler). [[K7 s. 1663]]' }
         ]

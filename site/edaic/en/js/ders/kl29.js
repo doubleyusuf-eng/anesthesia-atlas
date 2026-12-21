@@ -504,7 +504,7 @@
     baslik: 'Time-out before regional anaesthesia',
     giris: 'Before starting the procedure the whole team pauses; the correct patient, side and procedure, consent, and the required equipment and images are verified; if the position changes for the second block, the team pauses again. [[K7 s. 2552]][[K7 s. 2554–2555]][[K7 s. 2557]]',
     gorunumler: [{
-      ad: 'Block room pause', resim: '../img/klinik/29-duraklama.webp', en: 1024, boy: 683,
+      ad: 'Block room pause', resim: '../img/klinik/29-duraklama.webp', en: 1024, boy: 683, kirp: [48, 0, 928, 683],
       noktalar: [
         { x: 414, y: 368, ad: '1. Patient identification wristband (correct patient)', metin: 'The universal protocol ensures that the procedure is performed on the correct patient. [[K7 s. 2552]]' },
         { x: 574, y: 368, ad: '2. Marked side / site', metin: 'The correct side and the correct site of the procedure are verified visually by the team. [[K7 s. 2552]]' },

@@ -540,7 +540,7 @@
     baslik: 'Block levels: anatomy of the brachial plexus and lower limb',
     giris: 'In the upper limb, explore the levels from the interscalene groove to the axilla; in the second view, the popliteal sciatic and saphenous nerves. [[K7 s. 1860–1862]]',
     gorunumler: [
-      {ad: 'Brachial plexus (upper limb)', resim: '../img/klinik/23a-pleksus-ust.webp', en: 1024, boy: 687,
+      {ad: 'Brachial plexus (upper limb)', resim: '../img/klinik/23a-pleksus-ust.webp', en: 1024, boy: 687, kirp: [52, 0, 920, 687],
         noktalar: [
           {x: 402, y: 162, ad: 'Interscalene groove (roots)', metin: 'The roots lie between the anterior and middle scalene muscles; the interscalene approach targets the shoulder and proximal humerus. [[K7 s. 1860]]'},
           {x: 462, y: 180, ad: 'Phrenic nerve (over anterior scalene)', metin: 'The ipsilateral phrenic nerve is almost always blocked in an interscalene block; bilateral block is contraindicated. [[K7 s. 1860–1861]]'},
@@ -550,7 +550,7 @@
           {x: 176, y: 420, ad: 'Musculocutaneous nerve', metin: 'It leaves proximally, heading for the coracobrachialis muscle, so it is mostly spared in the axillary approach; it is blocked separately for the lateral forearm. [[K7 s. 1861]]'},
           {x: 305, y: 228, ad: 'Clavicle', metin: 'It is the bony boundary separating the supraclavicular (trunk) level from the infraclavicular (cord) level. [[K7 s. 1860–1861]]'}
         ]},
-      {ad: 'Lower limb (sciatic and saphenous)', resim: '../img/klinik/23a-bacak-alt.webp', en: 1024, boy: 687,
+      {ad: 'Lower limb (sciatic and saphenous)', resim: '../img/klinik/23a-bacak-alt.webp', en: 1024, boy: 687, kirp: [196, 0, 640, 687],
         noktalar: [
           {x: 521, y: 215, ad: 'Sciatic nerve (popliteal block site)', metin: 'Blocking the sciatic nerve just before it divides gives good anaesthesia for foot and ankle surgery. [[K7 s. 1861–1862]]'},
           {x: 498, y: 280, ad: 'Tibial nerve', metin: 'The thicker branch arising from the sciatic nerve above the popliteal crease continues down the back of the leg to the foot. [[K7 s. 1861–1862]]'},

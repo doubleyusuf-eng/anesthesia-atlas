@@ -110,7 +110,8 @@ SAYFALAR['dersler/klinik/03b'] = {
 <div class="card"><h4>EKG ve görüntüleme</h4><p>EKG sıklıkla normaldir; uzun öyküde iskemi, ileti anormalliği, eski infarktüs, SVH ya da strain görülebilir. [[K7 s. 720]] Normal EKG KAH’yi ya da SVH’yi, grafide normal kalp boyutu hipertrofiyi dışlamaz. [[K7 s. 720]] Ekokardiyografi SVH için duyarlıdır, kalp yetersizliği belirtisi olanda sistolik ve diyastolik işlevi değerlendirir; akciğer grafisi asemptomatik hastada nadiren yararlıdır, kardiyomegali ya da pulmoner vasküler konjesyon gösterebilir. [[K7 s. 720]]</p></div>
 <div class="card"><h4>Laboratuvar</h4><p>Böbrek işlevi serum kreatininiyle, potasyum diüretik ya da digoksin alanda ve böbrek bozukluğunda ölçülür. [[K7 s. 720]] Diüretikte 3–3,5 mEq/L hipokalemi sıktır, sonucu kötüleştirmez; replasman yalnız semptomatik ya da digoksin alan hastada yapılır. [[K7 s. 720]] Hipomagnezemi sıktır ve perioperatif aritmi nedeni olabilir; hiperkalemi potasyum tutucu diüretik ya da ACEİ alanda, özellikle böbrek bozukluğunda görülür. [[K7 s. 720]]</p></div>
 <div class="card"><h4>Hazırlık ve premedikasyon</h4><p>Ameliyattan önceki gece ve sabah verilen karbonhidratlı içecek indüksiyon sonrası hemodinamik dengeyi destekleyebilir. [[K7 s. 719]] Hafif–orta “beyaz önlük” hipertansiyonu midazolam gibi bir anksiyolitikle çoğu zaman geçer. [[K7 s. 720]]</p></div>
-</div></section>
+</div><div class="viz"><div class="viz-head"><h3>Kan basıncı ölçümü ve muayene</h3></div><div data-viz="kl03b_karar_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl03b-induksiyon"><h2>Ameliyat sırasında hedef ve indüksiyon</h2>
 <p class="intro">Arteriyel basınç genellikle preoperatif düzeyin %20’si içinde tutulmalıdır. [[K7 s. 721]]</p>
@@ -162,7 +163,8 @@ SAYFALAR['dersler/klinik/03b'] = {
 <p>Basınç derlenme ünitesinde ve erken postoperatif dönemde yakından izlenir. [[K7 s. 724]] Belirgin ve süren yükselme yara hematomuna ve vasküler sütür hattının bozulmasına katkıda bulunabilir. [[K7 s. 724]]</p>
 <ul><li><b>Nedenler.</b> Çoğu zaman çok etkenlidir: solunum anormallikleri, kaygı ve ağrı, hacim yüklenmesi, mesane distansiyonu ya da bunların birleşimi. [[K7 s. 724]]</li>
 <li><b>Tedavi.</b> Katkıda bulunan nedenler düzeltilir, gerekirse parenteral antihipertansif verilir. [[K7 s. 724]] İntravenöz labetalol hipertansiyon ve taşikardide, vazodilatörler yavaş kalp hızında yararlıdır. [[K7 s. 724]]</li>
-<li><b>Oral ilaçlar.</b> Hasta ağızdan almaya başlayınca preoperatif antihipertansifler yeniden başlanır. [[K7 s. 724]]</li></ul></section>
+<li><b>Oral ilaçlar.</b> Hasta ağızdan almaya başlayınca preoperatif antihipertansifler yeniden başlanır. [[K7 s. 724]]</li></ul><div class="viz"><div class="viz-head"><h3>Derlenmede kan basıncı yükselirse</h3></div><div data-viz="kl03b_postop_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl03b-p1"><h2>Part I · Çoklu doğru–yanlış</h2>
 <p>Her önermeyi ayrı değerlendirin.</p>

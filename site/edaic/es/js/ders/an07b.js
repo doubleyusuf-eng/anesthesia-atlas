@@ -39,7 +39,7 @@
         { x: 275, y: 343, ad: 'Cristalino', metin: 'Detrás del cristalino biconvexo, situado tras el iris, se encuentra el vítreo. [[K5 s. 308]]' },
         { x: 265, y: 521, ad: 'Cuerpo ciliar', metin: 'Los procesos ciliares se relacionan con el ligamento suspensorio del cristalino. [[K5 s. 307]]' },
         { x: 491, y: 356, ad: 'Vítreo', metin: 'El gel transparente dentro de la membrana hialoidea llena los cuatro quintos posteriores del globo. [[K5 s. 309]]' },
-        { x: 521, y: 21, ad: 'Esclera', metin: 'La capa opaca externa mantiene la forma del globo. [[K5 s. 306]]' },
+        { x: 521, y: 32, ad: 'Esclera', metin: 'La capa opaca externa mantiene la forma del globo. [[K5 s. 306]]' },
         { x: 864, y: 329, ad: 'Nervio óptico', metin: 'Por detrás, la esclera continúa con la vaina dural del nervio óptico. [[K5 s. 306]]' },
       ],
     }],
@@ -87,7 +87,7 @@
     gorunumler: [{ ad: 'Sistema lagrimal del ojo derecho', resim: '../img/anatomi/07b-gozyasi.webp', en: 1024, boy: 683,
       noktalar: [
         { x: 243, y: 139, ad: 'Glánd. lagrimal', metin: 'El lóbulo principal se aloja en la fosa lagrimal de la parte superolateral de la órbita. [[K5 s. 312]]' },
-        { x: 630, y: 250, ad: 'Canalículo sup.', metin: 'Lleva al saco la lágrima que viene del punto lagrimal del párpado superior. [[K5 s. 312–313]]' },
+        { x: 626, y: 246, ad: 'Canalículo sup.', metin: 'Lleva al saco la lágrima que viene del punto lagrimal del párpado superior. [[K5 s. 312–313]]' },
         { x: 651, y: 294, ad: 'Canalículo inf.', metin: 'Parte de la papila medial del párpado inferior y se abre al saco. [[K5 s. 312–313]]' },
         { x: 704, y: 269, ad: 'Saco lagrimal', metin: 'En la depresión de la pared medial recibe los dos canalículos. [[K5 s. 313]]' },
         { x: 710, y: 442, ad: 'Conducto nasolagrimal', metin: 'Desciende del saco al meato inferior por su propio canal óseo. [[K5 s. 313]]' },

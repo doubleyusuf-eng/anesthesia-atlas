@@ -410,7 +410,7 @@
     baslik: 'Interscalene block position, surface landmarks and probe–needle placement',
     giris: 'Examine the posterior border of sternocleidomastoid at the level of the cricoid (C6), the external jugular vein, the linear probe and the posterolateral in-plane needle entry. [[K7 s. 1878–1880]]',
     gorunumler: [{
-      ad: 'Patient and probe placement', resim: '../img/klinik/23b-interskalen-poz.webp', en: 1024, boy: 687,
+      ad: 'Patient and probe placement', resim: '../img/klinik/23b-interskalen-poz.webp', en: 1024, boy: 687, kirp: [99, 0, 791, 687],
       noktalar: [
         { x: 472, y: 232, ad: '1. Cricoid cartilage level (C6)', metin: 'The plexus passes between the anterior and middle scalene muscles at the level of the cricoid cartilage (C6); the interscalene groove is palpated at this level. [[K7 s. 1878–1879]]' },
         { x: 450, y: 325, ad: '2. Sternocleidomastoid muscle', metin: 'Having the patient lift and turn the head against resistance makes the anatomy more prominent; on ultrasound, the muscle thins superficially towards its posterior border. [[K7 s. 1878–1879]]' },

@@ -733,7 +733,7 @@
         noktalar: [
           { x: 242, y: 318, ad: 'Two thumbs (just below the nipple line)', metin: 'The two-thumb (hands encircling the chest) technique is generally preferred because it produces higher peak systolic and coronary perfusion pressures. The thumbs are placed just below the line joining the nipples. [[K7 s. 1662]]' },
           { x: 162, y: 344, ad: 'Fingers encircling the chest', metin: 'The remaining fingers wrap around the chest; the rate is 120/min, the depth about 1/3 of the anteroposterior diameter (≈1 cm) and enough to produce a palpable pulse; at a 3:1 ratio, 90 compressions + 30 breaths per minute are given. [[K7 s. 1662–1663]]' },
-          { x: 242, y: 278, ad: 'Nipple line', metin: 'The thumbs are placed just below the line joining the two nipples. [[K7 s. 1662]]' },
+          { x: 242, y: 265, ad: 'Nipple line', metin: 'The thumbs are placed just below the line joining the two nipples. [[K7 s. 1662]]' },
           { x: 760, y: 318, ad: 'Two-finger technique (lower 1/3 of the sternum)', metin: 'In the alternative technique, two fingers are placed perpendicular to the chest on the lower third of the sternum; compress about 1 cm, at a rate of 120/min. [[K7 s. 1662–1663]]' },
           { x: 630, y: 325, ad: 'Hand supporting the back', metin: 'In the two-finger technique the other hand holds the neonate (supports the back). [[K7 s. 1663]]' }
         ]

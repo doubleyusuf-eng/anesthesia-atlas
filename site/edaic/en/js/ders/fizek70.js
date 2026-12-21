@@ -74,7 +74,7 @@
     function ciz() {
       const n = dar(el), Bp = yarat(pH, 6.8), Bb = yarat(pH, 6.1);
       if (!n) gv.innerHTML = svgA('0 0 760 372', 'Buffering strength of intracellular protein and phosphate buffers around a pKa of 6.8; the bicarbonate system has a pKa of 6.1; selected pH marker') + hucre(20, 14, 230, 300, false, Bp) + egri(270, 14, 480, 330, false) + '</svg>';
-      else gv.innerHTML = svgA('0 0 360 195', 'Intracellular buffers: protein and phosphate') + hucre(0, 0, 360, 195, true, Bp) + '</svg>' + svgA('0 0 360 296', 'Change in buffer strength with pH: protein/phosphate and bicarbonate curves') + egri(0, 0, 360, 296, true) + '</svg>';
+      else gv.innerHTML = svgA('0 0 360 195', 'Intracellular buffers: protein and phosphate') + hucre(0, 0, 360, 195, true, Bp) + '</svg>' + svgA('0 0 360 316', 'Change in buffer strength with pH: protein/phosphate and bicarbonate curves') + egri(0, 0, 360, 296, true) + '</svg>';
       el.querySelector('[data-o=pH]').textContent = fmt(pH, 2);
       rng.setAttribute('aria-valuetext', 'pH ' + fmt(pH, 2));
       el.querySelector('[data-o=oku]').innerHTML = `<b>pH ${fmt(pH, 2)}</b> · protein/phosphate: <b class="fek70-pro">${nit(Bp)}</b> · bicarbonate: <b class="fek70-bik">${nit(Bb)}</b>`;
@@ -262,7 +262,7 @@
       const cuS = komp ? cu : 'CO₂ elimination (unchanged)', vt = `Ventilation × ${fmt(r1.V, 1)}`;
       const lbl = 'In a metabolic disorder, chemoreceptors sensing pH alter breathing; PaCO₂ and pH change through CO₂ elimination by the lungs';
       if (!n) {
-        gv.innerHTML = svgA('0 0 760 340', lbl) + mrk + kan(20, 120, 180, 120, h, r1) + rec(250, 40, 180, false) + terazi(690, 70, r1, h)
+        gv.innerHTML = svgA('0 0 760 368', lbl) + mrk + kan(20, 120, 180, 120, h, r1) + rec(250, 40, 180, false) + terazi(690, 70, r1, h)
           + ok(130, 116, 250, 90, '', 0, 0) + T(150, 90, 'pH / [H⁺]', 'fek70-tk', 'text-anchor="middle"') + ok(432, 86, 495, 128, '', 0, 0) + T(485, 98, 'drive', 'fek70-tk', 'text-anchor="start"')
           + lung(545, 180) + T(545, 252, vt, 'fek70-t fek70-vt', 'text-anchor="middle"') + `<path class="fek70-yk" d="M545 262C500 284 160 286 110 246" marker-end="url(#fek70-m)"/>` + T(330, 266, cuS, 'fek70-tk', 'text-anchor="middle"')
           + phBar(60, 304, 640, r0, r1, komp) + '</svg>';

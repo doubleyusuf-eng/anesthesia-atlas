@@ -486,7 +486,7 @@
     baslik: 'Sfenoid sinüs, sella tabanı ve hipofiz',
     giris: 'Sinüs boşluğundan hipofize doğru ilerlerken aradaki kemik sınırı ve komşulukları bulun. [[K7 s. 1139–1140]]',
     gorunumler: [
-      { ad: 'Sagittal kesit', resim: 'img/klinik/08c-sella-sagittal.webp', en: 1024, boy: 765,
+      { ad: 'Sagittal kesit', resim: 'img/klinik/08c-sella-sagittal.webp', en: 1024, boy: 765, kirp: [182, 92, 720, 544],
         noktalar: [
           { x: 608, y: 350, ad: 'Sfenoid sinüs', metin: 'Transsfenoidal girişimde cerrah sellaya sfenoid sinüsün tavanından ulaşır. [[K7 s. 1140]]' },
           { x: 645, y: 338, ad: 'Sella tabanı', metin: 'Sinüs tavanının geçilmesiyle ulaşılan sella tabanı bezin altındaki ince kemik sınırdır. [[K7 s. 1139–1140]]' },

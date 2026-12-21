@@ -635,11 +635,11 @@
         ]
       },
       {
-        ad: 'Supinasyon · basıdan uzak', resim: 'img/klinik/27b-dirsek-sup.webp', en: 1024, boy: 683,
+        ad: 'Supinasyon · basıdan uzak', resim: 'img/klinik/27b-dirsek-sup.webp', en: 1024, boy: 683, kirp: [144, 180, 748, 358],
         noktalar: [
-          { x: 298, y: 382, ad: '1. Medial epikondil', metin: 'Supinasyonda kübital tünel kol tahtasından uzaklaşır; kitap bu pozisyonun sorunu önlediğini bildirir. [[K7 s. 2343]]' },
-          { x: 300, y: 355, ad: '2. Ulnar sinir (kübital tünel)', metin: 'Supinasyon pozisyonu kübital tüneldeki ulnar sinire doğrudan dış basıyı önlemeye yardım eder. [[K7 s. 2343]]' },
-          { x: 254, y: 424, ad: '3. Olekranon', metin: 'Supinasyonda dirsek olekranon üzerine oturur ve ulnar sinir dış basıdan uzak kalır (şematik). [[K7 s. 2343]]' },
+          { x: 282, y: 372, ad: '1. Medial epikondil', metin: 'Supinasyonda kübital tünel kol tahtasından uzaklaşır; kitap bu pozisyonun sorunu önlediğini bildirir. [[K7 s. 2343]]' },
+          { x: 323, y: 343, ad: '2. Ulnar sinir (kübital tünel)', metin: 'Supinasyon pozisyonu kübital tüneldeki ulnar sinire doğrudan dış basıyı önlemeye yardım eder. [[K7 s. 2343]]' },
+          { x: 235, y: 361, ad: '3. Olekranon', metin: 'Supinasyonda dirsek olekranon üzerine oturur ve ulnar sinir dış basıdan uzak kalır (şematik). [[K7 s. 2343]]' },
           { x: 560, y: 438, ad: '4. Kol tahtası pedi', metin: 'Kol tahtası abduksiyonu 90°’yi geçmemeli ve önkol supinasyonda rahatça desteklenmelidir. [[K7 s. 2343–2344]]' },
           { x: 732, y: 345, ad: '5. Avuç içi yönü (supinasyon)', metin: 'Avuç içinin yukarı bakması kol tahtası pozisyonunda ulnar nöropatiye karşı koruyucudur. [[K7 s. 2343]]' }
         ]

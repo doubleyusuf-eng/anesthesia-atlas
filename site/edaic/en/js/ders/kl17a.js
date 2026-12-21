@@ -2,6 +2,51 @@
   'use strict';
   const VIZ = window.VIZ;
 
+  VIZ.kl17a_femur_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Proximal femur and joint capsule',
+    giris: 'Trace the anterior capsular attachment to compare fracture levels. [[K7 s. 1506–1507]]',
+    gorunumler: [{ ad: 'Proximal femur and joint capsule', resim: '../img/klinik/17a-kalca-kapsul.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 514, y: 296, ad: 'Femoral head', metin: 'The rounded articular surface lies in the acetabulum. [[K7 s. 1506–1507]]' },
+        { x: 362, y: 430, ad: 'Femoral neck', metin: 'A transcervical fracture crosses the neck. [[K7 s. 1506–1507]]' },
+        { x: 438, y: 206, ad: 'Joint capsule', metin: 'The translucent blue layer represents the capsule. [[K7 s. 1506–1507]]' },
+        { x: 184, y: 366, ad: 'Greater trochanter', metin: 'This prominence lies on the lateral side of the femur. [[K7 s. 1506–1507]]' },
+        { x: 292, y: 536, ad: 'Intertrochanteric line', metin: 'Follow the anterior line of capsular attachment. [[K7 s. 1506–1507]]' },
+        { x: 386, y: 638, ad: 'Lesser trochanter', metin: 'It lies below the neck on the medial side. [[K7 s. 1506–1507]]' },
+        { x: 246, y: 774, ad: 'Subtrochanteric region', metin: 'This region lies below the lesser trochanter. [[K7 s. 1506–1507]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl17a_turnike_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Pneumatic tourniquet setup',
+    giris: 'Trace the connection between cuff and controller. [[K7 s. 1501]]',
+    gorunumler: [{ ad: 'Pneumatic tourniquet setup', resim: '../img/klinik/17a-turnike.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 186, y: 398, ad: 'Tourniquet cuff', metin: 'The wide cuff surrounds the proximal thigh. [[K7 s. 1501]]' },
+        { x: 328, y: 226, ad: 'Air hose', metin: 'The hose connects the cuff to the pressure source. [[K7 s. 1501]]' },
+        { x: 548, y: 124, ad: 'Control unit', metin: 'The unit controls cuff pressure. [[K7 s. 1501]]' },
+        { x: 716, y: 450, ad: 'Distal limb', metin: 'Identify the region beyond the cuff and the position of the knee. [[K7 s. 1501]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl17a_bcis_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Femoral stem fixation',
+    giris: 'The cemented stem is on the left and the cementless stem on the right. Colours are schematic. [[K7 s. 1500]]',
+    gorunumler: [{ ad: 'Femoral stem fixation', resim: '../img/klinik/17a-kalca-protezi.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 252, y: 372, ad: 'Femoral stem', metin: 'The metal stem extends into the medullary canal. [[K7 s. 1500]]' },
+        { x: 206, y: 264, ad: 'Cement mantle', metin: 'Turquoise indicates cement between the stem and bone. [[K7 s. 1500]]' },
+        { x: 132, y: 220, ad: 'Cancellous bone', metin: 'Look at the trabecular pattern in the metaphysis. [[K7 s. 1500]]' },
+        { x: 240, y: 932, ad: 'Medullary canal', metin: 'Follow the canal below the tip of the stem. [[K7 s. 1500]]' },
+        { x: 732, y: 328, ad: 'Porous surface', metin: 'The textured portion of the right stem contacts bone directly. [[K7 s. 1500]]' },
+        { x: 884, y: 96, ad: 'Prosthetic head', metin: 'The spherical head sits on the prosthetic neck. [[K7 s. 1500]]' }
+      ]
+    }]
+  });
+
+
   /* ---------- ortak çizim yardımcıları ---------- */
   const P = (S, d, o = {}) => `<path d="${d}" style="fill:${S.renk(o.f || 'none')};stroke:${S.renk(o.s || 'ink')};stroke-width:${o.w ?? 1.6};opacity:${o.op ?? 1};stroke-linejoin:round;stroke-linecap:round${o.kesik ? ';stroke-dasharray:6 5' : ''}"/>`;
   const G = (x, y, k, ic) => `<g transform="translate(${x},${y}) scale(${k})">${ic}</g>`;

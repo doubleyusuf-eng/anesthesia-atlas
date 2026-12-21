@@ -86,7 +86,7 @@
           <rect class="f38-ven" x="40" y="0" width="34" height="60"/>
           <text class="f38-ts" x="82" y="13">VCS</text>
           <line class="f38-kat" x1="54" y1="-2" x2="54" y2="46"/><circle class="f38-kat-u" cx="54" cy="48" r="4.5"/>
-          <text class="f38-ts f38-acc" x="82" y="28">Punta del catéter:</text>
+          <text class="f38-ts f38-acc" x="82" y="28">Punta:</text>
           <text class="f38-ts" x="82" y="41">VCS, justo</text>
           <text class="f38-ts" x="82" y="54">sobre la AD</text>
           <ellipse class="f38-ra" data-r="ra"/>
@@ -423,8 +423,8 @@
         cap: '<b>Rama ascendente.</b> Administre un bolo: la PVC sube de forma transitoria y el volumen sistólico aumenta. Puede necesitarse más líquido; cambie la posición en la curva. [[K1 s. 167]]' },
       pla: { ad: 'Meseta', p: [0.5, 0.64], c: [12, 16, 16], kal: true, sv: 'VS ≈', svc: 'muted',
         cap: '<b>Meseta.</b> La PVC sube de forma sostenida: el VD está en su precarga máxima y en desventaja mecánica; más líquido puede precipitar la insuficiencia del VD. El GC solo aumenta si se incrementa la contractilidad o la frecuencia cardiaca, o si se reduce la poscarga. [[K1 s. 167]]' },
-      inn: { ad: 'Rama descendente', p: [0.8, 0.95], c: [16, 20, 20], kal: true, sv: 'VS ↓', svc: 'crit',
-        cap: '<b>Rama descendente.</b> Deterioro clínico y aumento marcado de la PVC: el exceso de precarga estira demasiado las fibras miocárdicas y aparece insuficiencia del VD. [[K1 s. 167]]' },
+      inn: { ad: 'Rama desc.', p: [0.8, 0.95], c: [16, 20, 20], kal: true, sv: 'VS ↓', svc: 'crit',
+        cap: '<b>Rama desc..</b> Deterioro clínico y aumento marcado de la PVC: el exceso de precarga estira demasiado las fibras miocárdicas y aparece insuficiencia del VD. [[K1 s. 167]]' },
     };
     const CAP_Z = '<b>Cadena de supuestos.</b> PVC ≈ PAD; la PAD se correlaciona de forma aproximada con la precarga del VD y la PTDVD con la del VI; la precarga del VI es uno de los determinantes del GC. Incluso en una persona sana hay muchos supuestos: un único valor de PVC sirve de poco. Siga la tendencia. [[K1 s. 167]]';
     const CAP_H = '<b>PVC objetivo.</b> Para un llenado venoso adecuado se cita con frecuencia un objetivo de 8–12 mmHg, y de 12–15 mmHg en ventilación mecánica; la guía Surviving Sepsis (2016) restó importancia a la PVC. [[K1 s. 167]]';
@@ -468,7 +468,7 @@
       const SX = (p) => S.x0 + (S.x1 - S.x0) * p, SY = (v) => S.y0 - (S.y0 - S.y1) * (v - 0.1) / 0.9;
       const CX = (s) => C.x0 + (C.x1 - C.x0) * s, CY = (p) => C.y0 - (C.y0 - C.y1) * p / 20;
       let eg = ''; for (let i = 0; i <= 80; i++) { const p = i / 80; eg += (i ? 'L' : 'M') + SX(p).toFixed(1) + ' ' + SY(SV(p)).toFixed(1); }
-      const bol = [[0, 0.42, 'Rama ascendente', 'ok'], [0.42, 0.72, 'Meseta', 'pla'], [0.72, 1, 'Rama descendente', 'crit']];
+      const bol = [[0, 0.42, 'Rama ascendente', 'ok'], [0.42, 0.72, 'Meseta', 'pla'], [0.72, 1, 'Rama desc.', 'crit']];
       sahne.innerHTML = `<svg class="f38-svg${dar ? ' f38-dar' : ''}" viewBox="0 0 ${dar ? 360 : 560} ${H}" role="img" aria-label="Cadena de supuestos de la PVC al gasto cardiaco, curva de Starling del ventrículo derecho y tendencia de la PVC tras un bolo de líquido">
         <defs>${okDef('f38-s-ok', 'f38-uc-m')}${okDef('f38-s-okk', 'f38-uc-a')}</defs>
         ${B.map((b, i) => `<g class="f38-kutu" data-zincir="${i}" role="button" tabindex="0" aria-label="Cadena de supuestos: ${kutular[i][0]}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="8"/><text class="f38-t" x="${b.x + b.w / 2}" y="${b.y + (kutular[i][1] ? 19 : 28)}" text-anchor="middle">${kutular[i][0]}</text>${kutular[i][1] ? `<text class="f38-ts" x="${b.x + b.w / 2}" y="${b.y + 36}" text-anchor="middle">${kutular[i][1]}</text>` : ''}</g>`).join('')}

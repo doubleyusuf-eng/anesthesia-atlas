@@ -81,7 +81,7 @@
           ad: 'Corte sagital',
           resim: '../img/klinik/19c-kaudal.webp',
           en: 1024,
-          boy: 683,
+          boy: 683, kirp: [114, 0, 800, 683],
           noktalar: [
             {
               x: 521,

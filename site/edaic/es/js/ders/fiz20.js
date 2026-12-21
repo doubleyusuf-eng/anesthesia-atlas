@@ -1269,7 +1269,7 @@
         ${oklar.join('')}
         <text class="f20-sm f20-c-akc" x="${cx}" y="${f.sat[0]}" text-anchor="middle">hacia dentro: retracción elástica del pulmón</text>
         <text class="f20-sm f20-c-gk" x="${cx}" y="${f.sat[1]}" text-anchor="middle">hacia fuera: expansión de la caja torácica</text>
-        <text class="f20-sm f20-tn-k" x="${cx}" y="${f.sat[2]}" text-anchor="middle">iguales y opuestas · la respiración corriente parte de aquí</text>
+        <text class="f20-sm f20-tn-k" x="${cx}" y="${f.sat[2]}" text-anchor="middle">iguales y opuestas · inicio de la respiración corriente</text>
       </svg>`;
     };
 

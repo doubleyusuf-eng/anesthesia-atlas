@@ -77,8 +77,8 @@
       en: 1024, boy: 765,
       noktalar: [
         { x: 343, y: 260, ad: 'Arteriyel giriş kanülü (çıkan aorta)', metin: 'Genellikle önce çıkan aortaya yerleştirilir; sistolik KB 90–100 mmHg’ye düşürülür, hiç hava kabarcığı kalmamalıdır ve jet akımı diseksiyon ya da innominat akıma yol açabilir. [[K7 s. 847]]' },
-        { x: 282, y: 294, ad: 'Aort çapraz klempi', metin: 'Çıkan aortaya arteriyel giriş kanülünün proksimalinde konur; ağır aort yetersizliğinde acil klemp ve kardiyopleji gerekebilir. [[K7 s. 848]][[K7 s. 852]]' },
-        { x: 277, y: 332, ad: 'Antegrad kardiyopleji kateteri', metin: 'Aort çapraz klempinin proksimalindeki aort kökünden koroner dolaşıma kardiyopleji verir. [[K7 s. 852]]' },
+        { x: 286, y: 287, ad: 'Aort çapraz klempi', metin: 'Çıkan aortaya arteriyel giriş kanülünün proksimalinde konur; ağır aort yetersizliğinde acil klemp ve kardiyopleji gerekebilir. [[K7 s. 848]][[K7 s. 852]]' },
+        { x: 274, y: 340, ad: 'Antegrad kardiyopleji kateteri', metin: 'Aort çapraz klempinin proksimalindeki aort kökünden koroner dolaşıma kardiyopleji verir. [[K7 s. 852]]' },
         { x: 268, y: 456, ad: 'İki aşamalı venöz kanül (RA + IVC)', metin: 'Sağ atriyal apendiksten konur; bir açıklığı sağ atriyumda, diğer ucu inferior vena kavadadır (KABG ve aort kapak için genellikle yeterlidir). [[K7 s. 847–848]]' },
         { x: 205, y: 460, ad: 'Retrograd kardiyopleji kateteri', metin: 'Sağ atriyumdan koroner sinüse ilerletilerek miyokarda retrograd kardiyopleji sağlar. [[K7 s. 852]]' },
         { x: 912, y: 650, ad: 'Venöz rezervuar', metin: 'KPB başlatıldığında düzey yükselmeli ve akım artırılmalıdır; düzey düşerse kanül yeri, klemp, kıvrılma veya hava kilidi kontrol edilir. [[K7 s. 848]]' },

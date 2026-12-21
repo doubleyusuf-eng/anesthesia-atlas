@@ -77,8 +77,8 @@
       en: 1024, boy: 765,
       noktalar: [
         { x: 343, y: 260, ad: 'Cánula arterial de entrada (aorta ascendente)', metin: 'Suele colocarse primero en la aorta ascendente; la presión arterial sistólica se baja a 90–100 mmHg, no debe quedar ninguna burbuja de aire y el chorro puede causar una disección o dirigir la sangre hacia la arteria innominada. [[K7 s. 847]]' },
-        { x: 282, y: 294, ad: 'Pinza aórtica transversal', metin: 'Se coloca en la aorta ascendente, proximal a la cánula arterial de entrada; en la insuficiencia aórtica grave pueden ser necesarios el pinzamiento urgente y la cardioplejía. [[K7 s. 848]][[K7 s. 852]]' },
-        { x: 277, y: 332, ad: 'Catéter de cardioplejía anterógrada', metin: 'Administra cardioplejía a la circulación coronaria desde la raíz aórtica, proximal a la pinza aórtica. [[K7 s. 852]]' },
+        { x: 286, y: 287, ad: 'Pinza aórtica transversal', metin: 'Se coloca en la aorta ascendente, proximal a la cánula arterial de entrada; en la insuficiencia aórtica grave pueden ser necesarios el pinzamiento urgente y la cardioplejía. [[K7 s. 848]][[K7 s. 852]]' },
+        { x: 274, y: 340, ad: 'Catéter de cardioplejía anterógrada', metin: 'Administra cardioplejía a la circulación coronaria desde la raíz aórtica, proximal a la pinza aórtica. [[K7 s. 852]]' },
         { x: 268, y: 456, ad: 'Cánula venosa de dos etapas (AD + VCI)', metin: 'Se coloca por la orejuela auricular derecha; un orificio queda en la aurícula derecha y la punta, en la vena cava inferior (suele bastar en la cirugía de derivación coronaria y de la válvula aórtica). [[K7 s. 847–848]]' },
         { x: 205, y: 460, ad: 'Catéter de cardioplejía retrógrada', metin: 'Se avanza desde la aurícula derecha hasta el seno coronario para administrar cardioplejía retrógrada al miocardio. [[K7 s. 852]]' },
         { x: 912, y: 650, ad: 'Reservorio venoso', metin: 'Al iniciar la CEC, el nivel debe subir y el flujo debe aumentarse; si el nivel baja, se revisan el sitio de la cánula, la pinza, los acodamientos o el bloqueo por aire. [[K7 s. 848]]' },

@@ -298,7 +298,7 @@
         Array.from({ length: Math.floor((tx1 - tx0) / 24) }, (_, i) => `<line x1="${tx0 + 12 + i * 24}" y1="${mY - 8}" x2="${tx0 + 18 + i * 24}" y2="${mY - 19}" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/><line x1="${tx0 + 18 + i * 24}" y1="${mY + 8}" x2="${tx0 + 12 + i * 24}" y2="${mY + 19}" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>`).join('') + '</g>';
       const cxs = nr ? 308 : 596, cys = nr ? 82 : 72;
       const sect = `<circle cx="${cxs}" cy="${cys}" r="${nr ? 30 : 40}" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><circle cx="${cxs}" cy="${cys}" r="9" fill="var(--accent)"/>` + [0, 1, 2, 3, 4, 5].map((i) => { const a = i * Math.PI / 3; return `<circle cx="${(cxs + (nr ? 22 : 29) * Math.cos(a)).toFixed(1)}" cy="${(cys + (nr ? 22 : 29) * Math.sin(a)).toFixed(1)}" r="5" fill="var(--c-basic)"/>`; }).join('') +
-        `<text x="${cxs}" y="${cys + (nr ? 48 : 58)}" class="f54-t f54-s f54-m" text-anchor="middle">${nr ? '6 thin filaments' : '6 thin filaments, ≈ hexagonal arrangement'}</text>`;
+        `<text x="${nr ? cxs : 516}" y="${cys + (nr ? 48 : 49)}" class="f54-t f54-s f54-m" text-anchor="middle">${nr ? '6 thin filaments' : '6 thin filaments, ≈ hexagonal arrangement'}</text>`;
       void bar;
       el.innerHTML = `<div class="btn-row f54-ctl">${segH('Ca²⁺ state', 'ca', [['0', 'No Ca²⁺'], ['1', 'Ca²⁺ present']], ca ? 1 : 0)}</div>
         <svg class="f54-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Thick filament and myosin molecule above; thin filament below. When Ca²⁺ arrives, tropomyosin shifts and the myosin-binding sites open">
@@ -493,7 +493,7 @@
     const POSE = [[22, 0.86], [22, 1], [-10, 1], [-18, 0.84]];
     const ETK = ['ATP', 'ADP + Pi', 'ADP + Pi released', 'new ATP'];
     return comp(el, (nr) => {
-      const vb = nr ? '200 0 440 300' : '0 0 640 300';
+      const vb = nr ? '146 0 494 300' : '0 0 640 300';
       const HX = 300, D = 38, X0 = 60, PY = 142;
       el.innerHTML = `<div class="btn-row f54-ctl"><button type="button" class="btn" data-a="play">Play</button><button type="button" class="btn ghost" data-a="ileri">Next ›</button>${segH('ATP state', 'atp', [['1', 'ATP present'], ['0', 'No ATP (post-mortem)']], atp ? 1 : 0)}<span class="f54-adim" data-o="sy"></span></div>
         <svg class="f54-svg f54-big" viewBox="${vb}" role="img" aria-label="Thin filament above, thick filament below; a single myosin head binds, bends, pulls actin towards the centre of the sarcomere and detaches with ATP">
@@ -504,7 +504,7 @@
           <g class="f54-ph f54-tr"><line x1="0" y1="0" x2="0" y2="-46" stroke="var(--accent)" stroke-width="3.6"/><ellipse cx="0" cy="-58" rx="12" ry="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.6"/></g>
           <g class="f54-rozet"><rect x="${HX + 34}" y="104" width="96" height="24" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="${HX + 82}" y="121" class="f54-t f54-s f54-rz" text-anchor="middle"></text></g>
           <g class="f54-kil" style="opacity:0"><rect x="${HX - 74}" y="105" width="38" height="28" rx="6" fill="var(--crit-soft)" stroke="var(--crit)" stroke-width="2.4"/><path d="M${HX - 65} 105v-8a10 10 0 0 1 20 0v8" fill="none" stroke="var(--crit)" stroke-width="2.6"/><text x="${HX - 91}" y="124" class="f54-t f54-s" fill="var(--crit)" text-anchor="end">Rigor</text></g>
-          <text x="${nr ? 214 : 450}" y="${nr ? 232 : 232}" class="f54-t f54-s f54-m">← towards the centre of the sarcomere</text>
+          <text x="${nr ? 214 : 450}" y="${nr ? 232 : 232}" class="f54-t f54-s f54-m">← to the sarcomere centre</text>
           <text x="${nr ? 214 : 450}" y="${nr ? 256 : 256}" class="f54-t f54-s" data-o="n">Power strokes: 0</text></svg>
         <ol class="f54-cyc">${['ATP bound → hydrolysis: head energised', 'Head binds to actin', 'Power stroke: ADP + Pi released', 'New ATP → detachment'].map((t, i) => `<li data-c="${i + 1}"><b>${i + 1}</b>${t}</li>`).join('')}</ol>
         <div class="f54-atp"><div data-g="1"><b>1 Energising</b> ATP is hydrolysed, giving the head energy</div><div data-g="2"><b>2 Breaking the bridge</b> when ATP binds, the head detaches</div><div data-g="3"><b>3 Relaxation</b> SERCA pumps Ca²⁺</div></div>`;
@@ -689,7 +689,7 @@
       kon: ['Myotonia congenita', 'Autosomal dominant', 'ClC-1 chloride channel', 'Myotonia · no generalised weakness · palatopharyngeal dysfunction → dysphagia', '<b>Myotonia congenita.</b> The defect is in the ClC-1 chloride channel of the sarcolemma; myotonia occurs but there is no generalised weakness. [[K1 s. 245]]'],
     };
     return comp(el, (nr) => {
-      el.innerHTML = `${segH('Disease', 'h', [['duchenne', 'Duchenne'], ['becker', 'Becker'], ['dm', 'Myotonic dystrophy'], ['kon', 'Myotonia congenita']], hk)}<div class="f54-hst"><svg class="f54-svg" viewBox="0 0 400 290" role="img" aria-label="Myocyte membrane: channels and the actin–dystrophin–sarcolemma link; the site that is disrupted in the selected disease is marked"><defs><pattern id="f54-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--muted)" stroke-width="2"/></pattern></defs><g class="f54-hg"></g></svg><div class="f54-card f54-hcard"></div></div>`;
+      el.innerHTML = `${segH('Disease', 'h', [['duchenne', 'Duchenne'], ['becker', 'Becker'], ['dm', 'Myotonic dystrophy'], ['kon', 'Myotonia congenita']], hk)}<div class="f54-hst"><svg class="f54-svg" viewBox="0 0 426 290" role="img" aria-label="Myocyte membrane: channels and the actin–dystrophin–sarcolemma link; the site that is disrupted in the selected disease is marked"><defs><pattern id="f54-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--muted)" stroke-width="2"/></pattern></defs><g class="f54-hg"></g></svg><div class="f54-card f54-hcard"></div></div>`;
       const g = el.querySelector('.f54-hg'), card = el.querySelector('.f54-hcard');
       const draw = () => {
         const dys = hk === 'duchenne', bek = hk === 'becker', na = hk === 'dm', cl = hk === 'dm' || hk === 'kon', spikes = na || cl;
@@ -724,7 +724,7 @@
     let day = 0, playing = false, stopT = null, acc = 0;
     const lo = (n) => 100 * Math.pow(0.96, n), hi = (n) => 100 * Math.pow(0.98, n);
     return comp(el, (nr) => {
-      const W = nr ? 360 : 640, Hh = nr ? 430 : 270;
+      const W = nr ? 360 : 640, Hh = nr ? 444 : 270;
       el.innerHTML = `<div class="btn-row f54-ctl"><button type="button" class="btn" data-play>Play</button></div>
         <label class="f54-rng"><span>Day in intensive care: <b data-o="d"></b></span><input type="range" min="0" max="21" step="1" value="${day}" data-r aria-label="Days spent in intensive care"></label>
         <svg class="f54-svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Remaining muscle mass in cross-section and the range of muscle loss by day"></svg>

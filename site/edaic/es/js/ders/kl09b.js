@@ -552,7 +552,7 @@
     baslik: 'Niveles anatómicos en la lesión medular',
     giris: 'Seleccione C3–5 y T12–L1 para comparar el nivel que afecta a la respiración con las zonas lesionadas con más frecuencia. [[K7 s. 1162]]',
     gorunumler: [{
-      resim: '../img/klinik/09b-omurga-duzey.webp', en: 1024, boy: 1536,
+      resim: '../img/klinik/09b-omurga-duzey.webp', en: 1024, boy: 1536, kirp: [94, 68, 840, 1380],
       noktalar: [
         { x: 381, y: 300, ad: 'Raíces frénicas C3–5', metin: 'En las lesiones por encima del nivel C3–5 se necesita soporte ventilatorio. [[K7 s. 1162]]' },
         { x: 293, y: 859, ad: 'Diafragma', metin: 'La inervación del diafragma procede del nivel C3–5. [[K7 s. 1162]]' },

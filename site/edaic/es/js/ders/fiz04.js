@@ -482,7 +482,7 @@
         <line class="f04-gb" x1="${GX(0)}" y1="${GY(0)}" x2="${GX(10)}" y2="${f1(GY(PS * 10))}"/>
         <circle class="f04-gm" r="5.5"/><circle class="f04-gm b" r="4"/>
         <text class="f04-ax" x="44" y="196" text-anchor="middle">0</text><text class="f04-ax" x="164" y="196" text-anchor="middle">5</text><text class="f04-ax" x="284" y="196" text-anchor="middle">10</text>
-        <text class="f04-ax" x="164" y="210" text-anchor="middle">diferencia de concentración (relativa)</text>
+        <text class="f04-ax" x="164" y="210" text-anchor="middle">Δ de concentración (relativa)</text>
         <text class="f04-ax" x="44" y="13">flujo (relativo)</text>`;
       noktala();
     };

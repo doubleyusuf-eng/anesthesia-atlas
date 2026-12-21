@@ -67,7 +67,7 @@
       ad: 'Suelo bucal, de perfil', resim: '../img/anatomi/06c-dil.webp', en: 1024, boy: 683,
       noktalar: [
         { x: 857, y: 285, ad: 'Nervio lingual', metin: 'El nervio avanza hacia delante, hacia el lateral de la lengua. [[K5 s. 272]]' },
-        { x: 521, y: 492, ad: 'Cond. de Wharton', metin: 'El nervio lingual rodea este conducto submandibular. [[K5 s. 272]]' },
+        { x: 514, y: 491, ad: 'Cond. de Wharton', metin: 'El nervio lingual rodea este conducto submandibular. [[K5 s. 272]]' },
         { x: 560, y: 517, ad: 'Giro bajo el conducto', metin: 'Al avanzar, el nervio pasa de lateral a medial respecto al conducto. [[K5 s. 272]]' },
         { x: 402, y: 314, ad: 'Ramas hacia la lengua', metin: 'Las ramas terminales discurren justo bajo la mucosa de la lengua. [[K5 s. 272]]' },
       ],

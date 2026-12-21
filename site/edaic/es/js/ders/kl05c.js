@@ -1,6 +1,52 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+
+  VIZ.kl05c_pe_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'De la vena profunda a la arteria pulmonar',
+    giris: 'Siga el posible trayecto de un émbolo en dos vistas a distinta escala. [[K7 s. 1004–1005]]',
+    gorunumler: [{ ad: 'De la vena profunda a la arteria pulmonar', resim: '../img/klinik/05c-pe-kaynak.webp', en: 1024, boy: 1536,
+      noktalar: [
+        { x: 628, y: 1180, ad: 'Trombo en la vena femoral', metin: 'El trombo se sitúa en una vena profunda del muslo izquierdo. [[K7 s. 1004–1005]]' },
+        { x: 450, y: 754, ad: 'Vena cava inferior', metin: 'Las venas ilíacas se unen para formar este vaso. [[K7 s. 1004–1005]]' },
+        { x: 342, y: 408, ad: 'Aurícula derecha', metin: 'Aquí llega la sangre venosa procedente de la parte inferior del cuerpo. [[K7 s. 1004–1005]]' },
+        { x: 474, y: 535, ad: 'Ventrículo derecho', metin: 'La obstrucción vascular pulmonar aumenta la poscarga del ventrículo derecho. [[K7 s. 1004–1005]]' },
+        { x: 556, y: 267, ad: 'Émbolo en silla de montar', metin: 'El coágulo se sitúa sobre la bifurcación de la arteria pulmonar. [[K7 s. 1004–1005]]' },
+        { x: 934, y: 586, ad: 'Zona periférica en cuña', metin: 'La zona oscura representa un posible infarto pulmonar. [[K7 s. 1004–1005]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl05c_lap_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Equipo de laparoscopia',
+    giris: 'Empiece por la vía aérea y observe la línea de insuflación y la inclinación de la mesa. [[K7 s. 1010–1011]]',
+    gorunumler: [{ ad: 'Equipo de laparoscopia', resim: '../img/klinik/05c-laparoskopi.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 148, y: 306, ad: 'Tubo traqueal y circuito', metin: 'El tubo oral se conecta al circuito respiratorio. [[K7 s. 1010–1011]]' },
+        { x: 84, y: 298, ad: 'Sonda nasogástrica', metin: 'Distinga la línea nasal fina del circuito respiratorio. [[K7 s. 1010–1011]]' },
+        { x: 424, y: 172, ad: 'Laparoscopio', metin: 'La óptica entra por el puerto central. [[K7 s. 1010–1011]]' },
+        { x: 358, y: 190, ad: 'Trocar auxiliar', metin: 'Otros puertos permiten introducir instrumentos. [[K7 s. 1010–1011]]' },
+        { x: 586, y: 296, ad: 'Línea de insuflación', metin: 'El tubo fino conecta el puerto al insuflador. [[K7 s. 1010–1011]]' },
+        { x: 884, y: 314, ad: 'Insuflador', metin: 'El equipo regula el flujo y la presión del gas. [[K7 s. 1010–1011]]' },
+        { x: 676, y: 272, ad: 'Inclinación cefálica hacia abajo', metin: 'La cabeza queda por debajo de los pies. [[K7 s. 1010–1011]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl05c_olgu_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Posición en el caso de embolia de CO₂',
+    giris: 'Observe el decúbito lateral izquierdo con la cabeza baja en este caso. La inclinación es esquemática. [[K7 s. 1013]]',
+    gorunumler: [{ ad: 'Posición en el caso de embolia de CO₂', resim: '../img/klinik/05c-co2-emboli-pozisyon.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 420, y: 400, ad: 'Decúbito lateral izquierdo', metin: 'El lado izquierdo se apoya en la mesa y el hombro derecho queda arriba. [[K7 s. 1013]]' },
+        { x: 470, y: 304, ad: 'Pared abdominal', metin: 'En este caso se ha detenido la insuflación y se ha evacuado el neumoperitoneo. [[K7 s. 1013]]' },
+        { x: 298, y: 382, ad: 'Línea del catéter venoso', metin: 'La jeringa representa un intento de aspiración a través de un catéter ya colocado. [[K7 s. 1013]]' },
+        { x: 194, y: 422, ad: 'Circuito respiratorio', metin: 'El tubo traqueal se conecta al circuito a la altura de la boca. [[K7 s. 1013]]' },
+        { x: 726, y: 294, ad: 'Inclinación de la mesa', metin: 'En la figura, el extremo de la cabeza está abajo a la izquierda. [[K7 s. 1013]]' }
+      ]
+    }]
+  });
+
   const RM = window.VIZ_YARDIM.RM;
   const PI = Math.PI;
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));

@@ -47,7 +47,7 @@
     baslik: 'Frenik sinirlerin diyaframı geçişi',
     giris: 'Önden görünümde hastanın sağı resmin solundadır. Sarı sinirleri torasik yüzden abdominal yüzdeki uç dallarına doğru izleyin. [[K5 s. 75]]',
     gorunumler: [{ ad: 'Önden · kısmi kesit', resim: 'img/anatomi/01f-frenik.webp', en: 1024, boy: 683, noktalar: [
-      { x: 300, y: 294, ad: 'Sağ frenik sinir', metin: 'Ana sinir vena kava inferiorun lateralinde santral tendonu deler. [[K5 s. 75]]' },
+      { x: 293, y: 296, ad: 'Sağ frenik sinir', metin: 'Ana sinir vena kava inferiorun lateralinde santral tendonu deler. [[K5 s. 75]]' },
       { x: 331, y: 258, ad: 'Vena kava inferior', metin: 'Sağ frenik sinirin bazı lifleri kaval açıklıktan venle birlikte geçebilir. [[K5 s. 75]]' },
       { x: 616, y: 276, ad: 'Perikardın tutunma yeri', metin: 'Soldaki sinirin geçişini bulmak için perikardın diyaframa tutunduğu kenarı izleyin. [[K5 s. 75]]' },
       { x: 709, y: 345, ad: 'Sol frenik sinir', metin: 'Sol sinir perikardın tutunma yerinin yaklaşık 1 cm lateralinde diyaframın kas bölümünü deler. [[K5 s. 75]]' },

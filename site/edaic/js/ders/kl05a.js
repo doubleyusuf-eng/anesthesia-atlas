@@ -2,6 +2,35 @@
   'use strict';
   const VIZ = window.VIZ;
 
+  VIZ.kl05a_preop_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Akciğer grafisi simülasyonu",
+    giris: "Solda olağan görünüm, sağda hiperinflasyon. İki görüntü de eğitim için üretilmiştir. [[K7 s. 990]]",
+    gorunumler: [{ ad: "Akciğer grafisi simülasyonu", resim: 'img/klinik/05a-grafi.webp', en: 1024, boy: 512,
+      noktalar: [
+        { x: 640, y: 454, ad: "Düzleşmiş diyafram", metin: "Sağdaki örnekte diyafram daha aşağıda ve daha düzdür. [[K7 s. 990]]" },
+        { x: 812, y: 344, ad: "Kalp gölgesi", metin: "Hiperinflasyonda kalp gölgesi dar ve dik görünebilir. [[K7 s. 990]]" },
+        { x: 916, y: 240, ad: "Hiperlüsen akciğer alanı", metin: "Artmış hava içeriği daha koyu bir alan olarak gösterilmiştir. [[K7 s. 990]]" },
+        { x: 156, y: 368, ad: "Diyafram kubbesi", metin: "Soldaki kubbe biçimini sağdaki düz konturla karşılaştırın. [[K7 s. 990]]" }
+      ]
+    }]
+  });
+
+  VIZ.kl05a_intraop_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Bronkospazmı taklit eden durumlar",
+    giris: "Soldaki tüp sorunları ve sağdaki toraks bulguları ayrı olasılıkları gösterir. [[K7 s. 993]]",
+    gorunumler: [{ ad: "Bronkospazmı taklit eden durumlar", resim: 'img/klinik/05a-taklit.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 252, y: 176, ad: "Tüpün kıvrılması", metin: "Keskin kıvrım tüpün içinden geçişi daraltır. [[K7 s. 993]]" },
+        { x: 326, y: 342, ad: "Sekresyon tıkacı", metin: "Tüp içindeki birikim hava akımını engelleyebilir. [[K7 s. 993]]" },
+        { x: 240, y: 554, ad: "Aşırı şişmiş kaf", metin: "Alt örnekte kafın tüpe göre büyüklüğüne bakın. [[K7 s. 993]]" },
+        { x: 674, y: 386, ad: "Sağ ana bronş entübasyonu", metin: "Tüp ucu karinayı geçerek hastanın sağ ana bronşuna uzanır. [[K7 s. 993]]" },
+        { x: 938, y: 292, ad: "Pnömotoraks", metin: "Hastanın solunda akciğer ile göğüs duvarı arasındaki hava alanını bulun. [[K7 s. 993]]" },
+        { x: 584, y: 486, ad: "Akciğer dokusu", metin: "Ödem ve emboli de ayırıcı tanıdadır. Bu şemada gösterilmemiştir. [[K7 s. 993]]" }
+      ]
+    }]
+  });
+
+
   /* ---------- ortak çizim yardımcıları ---------- */
   const P = (S, d, fill, stroke, w = 2, op) =>
     `<path d="${d}" fill="${S.renk(fill)}" stroke="${S.renk(stroke)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${op != null ? ` opacity="${S.f(op)}"` : ''}/>`;

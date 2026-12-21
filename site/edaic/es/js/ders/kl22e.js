@@ -610,7 +610,7 @@
     baslik: 'Hematoma y absceso epidurales espinales: comparación en corte sagital',
     giris: 'Compare el efecto de masa en el espacio epidural posterior, el saco dural comprimido y el nivel del cono medular (L1). [[K7 s. 1852–1853]]',
     gorunumler: [{
-      ad: 'Hematoma y absceso (T11–S1)', resim: '../img/klinik/22e-hematom-apse.webp', en: 1024, boy: 572,
+      ad: 'Hematoma y absceso (T11–S1)', resim: '../img/klinik/22e-hematom-apse.webp', en: 1024, boy: 572, kirp: [138, 0, 752, 572],
       noktalar: [
         { x: 292, y: 290, ad: '1. Hematoma epidural', metin: 'Provoca dolor intenso y súbito en la zona lumbar y las piernas, debilidad motora y pérdida de función esfinteriana; requiere RM/TC urgente y descompresión. [[K7 s. 1852]]' },
         { x: 252, y: 305, ad: '2. Saco dural comprimido', metin: 'Una masa en el espacio epidural posterior comprime hacia delante el saco dural y las raíces nerviosas, y provoca isquemia. [[K7 s. 1852]]' },

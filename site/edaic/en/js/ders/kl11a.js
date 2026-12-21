@@ -417,7 +417,7 @@
     gorunumler: [{
       ad: 'Urinary tract and catheter',
       resim: '../img/klinik/11a-uriner-sistem.webp',
-      en: 1024, boy: 687,
+      en: 1024, boy: 687, kirp: [130, 2, 788, 683],
       noktalar: [
         { x: 332, y: 168, ad: 'Renal cortex', metin: 'One of the causes of renal dysfunction is glomerular dysfunction. [[K7 s. 1259]]' },
         { x: 342, y: 215, ad: 'Medullary pyramid', metin: 'Another cause is tubular dysfunction; markers of tubular injury are summarised in Figure 31–3. [[K7 s. 1259, 1264]]' },

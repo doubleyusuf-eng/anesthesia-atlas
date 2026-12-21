@@ -2,6 +2,35 @@
   'use strict';
   const VIZ = window.VIZ;
 
+  VIZ.kl05a_preop_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Simulated chest radiographs',
+    giris: 'The left image shows typical findings and the right shows hyperinflation. Both are teaching simulations. [[K7 s. 990]]',
+    gorunumler: [{ ad: 'Simulated chest radiographs', resim: '../img/klinik/05a-grafi.webp', en: 1024, boy: 512,
+      noktalar: [
+        { x: 640, y: 454, ad: 'Flattened diaphragm', metin: 'The diaphragm is lower and flatter in the right image. [[K7 s. 990]]' },
+        { x: 812, y: 344, ad: 'Cardiac silhouette', metin: 'With hyperinflation the heart may appear narrow and vertical. [[K7 s. 990]]' },
+        { x: 916, y: 240, ad: 'Hyperlucent lung field', metin: 'Increased air content is depicted by darker shading. [[K7 s. 990]]' },
+        { x: 156, y: 368, ad: 'Diaphragmatic dome', metin: 'Compare the dome on the left with the flatter contour on the right. [[K7 s. 990]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl05a_intraop_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Conditions that mimic bronchospasm',
+    giris: 'Tube problems on the left and thoracic findings on the right illustrate distinct possibilities. [[K7 s. 993]]',
+    gorunumler: [{ ad: 'Conditions that mimic bronchospasm', resim: '../img/klinik/05a-taklit.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 252, y: 176, ad: 'Kinked tube', metin: 'The sharp bend narrows the lumen. [[K7 s. 993]]' },
+        { x: 326, y: 342, ad: 'Mucus plug', metin: 'Secretions inside the tube can impede airflow. [[K7 s. 993]]' },
+        { x: 240, y: 554, ad: 'Overinflated cuff', metin: 'Compare cuff and tube size in the lower example. [[K7 s. 993]]' },
+        { x: 674, y: 386, ad: 'Right main bronchus intubation', metin: 'The tip extends beyond the carina into the right main bronchus. [[K7 s. 993]]' },
+        { x: 938, y: 292, ad: 'Pneumothorax', metin: 'Find the pleural air space on the patient’s left. [[K7 s. 993]]' },
+        { x: 584, y: 486, ad: 'Lung tissue', metin: 'Oedema and embolism are other possibilities, not illustrated here. [[K7 s. 993]]' }
+      ]
+    }]
+  });
+
+
   /* ---------- ortak çizim yardımcıları ---------- */
   const P = (S, d, fill, stroke, w = 2, op) =>
     `<path d="${d}" fill="${S.renk(fill)}" stroke="${S.renk(stroke)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${op != null ? ` opacity="${S.f(op)}"` : ''}/>`;

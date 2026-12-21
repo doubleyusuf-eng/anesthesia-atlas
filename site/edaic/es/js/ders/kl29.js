@@ -504,7 +504,7 @@
     baslik: 'Pausa de seguridad (time-out) antes de la anestesia regional',
     giris: 'Antes de empezar, todo el equipo se detiene; se verifican el paciente, el lado y el procedimiento correctos, el consentimiento, el material necesario y las imágenes; si cambia la posición para el segundo bloqueo, se vuelve a hacer una pausa. [[K7 s. 2552]][[K7 s. 2554–2555]][[K7 s. 2557]]',
     gorunumler: [{
-      ad: 'Pausa en la sala de bloqueos', resim: '../img/klinik/29-duraklama.webp', en: 1024, boy: 683,
+      ad: 'Pausa en la sala de bloqueos', resim: '../img/klinik/29-duraklama.webp', en: 1024, boy: 683, kirp: [48, 0, 928, 683],
       noktalar: [
         { x: 414, y: 368, ad: '1. Pulsera de identificación del paciente (paciente correcto)', metin: 'El protocolo universal garantiza que el procedimiento se realice al paciente correcto. [[K7 s. 2552]]' },
         { x: 574, y: 368, ad: '2. Lado / zona marcados', metin: 'El equipo comprueba visualmente que el lado y el lugar del procedimiento sean los correctos. [[K7 s. 2552]]' },

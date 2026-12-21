@@ -2,6 +2,36 @@
   'use strict';
   const VIZ = window.VIZ;
 
+  VIZ.kl07a_ketamin_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Canal NMDA en la sinapsis',
+    giris: 'Localice el glutamato y la ketamina en el canal. Los detalles celulares se muestran a distintas escalas. [[K7 s. 1093]]',
+    gorunumler: [{ ad: 'Canal NMDA en la sinapsis', resim: '../img/klinik/07a-nmda-sinaps.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 346, y: 112, ad: 'Vesícula presináptica', metin: 'Las vesículas liberan glutamato en la hendidura sináptica. [[K7 s. 1093]]' },
+        { x: 458, y: 216, ad: 'Glutamato', metin: 'Las partículas doradas representan el glutamato. [[K7 s. 1093]]' },
+        { x: 488, y: 358, ad: 'Ketamina y canal NMDA', metin: 'La figura naranja representa la ketamina que reduce el paso de iones por el canal abierto. [[K7 s. 1093]]' },
+        { x: 172, y: 564, ad: 'Mitocondria', metin: 'Los pliegues de la membrana interna identifican la mitocondria. [[K7 s. 1093]]' },
+        { x: 866, y: 540, ad: 'Detalle del núcleo', metin: 'El detalle inferior derecho muestra la cromatina por separado. [[K7 s. 1093]]' },
+        { x: 368, y: 452, ad: 'Proteínas postsinápticas', metin: 'Siga la cara intracelular de la membrana bajo el canal. [[K7 s. 1093]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl07a_vazo_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Integridad de la barrera hematoencefálica',
+    giris: 'Compare la distribución de las moléculas doradas en ambos lados. [[K7 s. 1094]]',
+    gorunumler: [{ ad: 'Integridad de la barrera hematoencefálica', resim: '../img/klinik/07a-kbb-arteriyol.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 270, y: 398, ad: 'Capa endotelial', metin: 'A la izquierda, las células endoteliales forman una barrera continua. [[K7 s. 1094]]' },
+        { x: 168, y: 208, ad: 'Músculo liso vascular', metin: 'Observe las fibras rosadas en la parte externa de la pared vascular. [[K7 s. 1094]]' },
+        { x: 130, y: 502, ad: 'Pie astrocitario', metin: 'Las prolongaciones verdes se sitúan junto a la superficie externa del vaso. [[K7 s. 1094]]' },
+        { x: 780, y: 410, ad: 'Alteración de la barrera', metin: 'El espacio de la derecha simboliza una mayor permeabilidad. [[K7 s. 1094]]' },
+        { x: 760, y: 536, ad: 'Paso al espacio extravascular', metin: 'A la derecha, algunas moléculas han alcanzado el tejido circundante. [[K7 s. 1094]]' }
+      ]
+    }]
+  });
+
+
   /* ---------- 1) Volatil anestezikler: Şekil 26-8 OAB-SKA eğri ailesi + arteriyol ---------- */
   VIZ.kl07a_volatil = (el) => SEKIL.sahne(el, {
     baslik: 'Efecto de los agentes volátiles sobre la curva de autorregulación, la CMRO₂ y el FSC',

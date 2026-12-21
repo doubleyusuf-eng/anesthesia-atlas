@@ -180,7 +180,8 @@ ${kl07aSekil('ketamin', 'Bloqueo NMDA por la ketamina en la sinapsis (Figura 26�
 <li><b>Droperidol.</b> Tiene poco o ningún efecto sobre la CMRO₂ y reduce mínimamente el FSC; aunque fue uno de los pilares de la neuroanestesia con opioides, el riesgo de prolongación del QT y de arritmia mortal ha limitado su uso. [[K7 s. 1094]]</li>
 <li><b>Naloxona y flumazenilo.</b> La reversión de los opioides con naloxona o de las benzodiacepinas con flumazenilo puede invertir las reducciones beneficiosas del FSC y de la CMRO₂ y desencadenar un síndrome de abstinencia en consumidores crónicos. [[K7 s. 1094]]</li>
 </ul></div>
-</div></section>
+</div><div class="viz"><div class="viz-head"><h3>Canal NMDA en la sinapsis</h3></div><div data-viz="kl07a_ketamin_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl07a-vazo"><h2>Vasopresores, vasodilatadores y bloqueantes neuromusculares</h2>
 <p class="intro">El efecto de los fármacos vasoactivos y de los bloqueantes neuromusculares sobre el cerebro depende de la integridad de la autorregulación, del estado de la barrera hematoencefálica (BHE), de los cambios de la presión arterial y de la respuesta a la intubación. [[K7 s. 1094–1095]]</p>
@@ -190,7 +191,8 @@ ${kl07aSekil('vazo', 'PAM, arteriola cerebral, barrera hematoencefálica (BHE) y
 <li><b>Vasopresores.</b> Con autorregulación normal y BHE intacta, los vasopresores solo aumentan el FSC cuando la presión arterial media está por debajo de 50–60 mmHg o por encima de 150–160 mmHg. [[K7 s. 1094]] Si no hay autorregulación, aumentan el FSC al elevar la PPC, y la CMRO₂ suele variar en paralelo al flujo. [[K7 s. 1094]] Cuando se altera la BHE, se intensifica el efecto cerebral de los agentes β-adrenérgicos y la estimulación central de los receptores β₁ eleva la CMRO₂ y el FSC; los β-bloqueantes adrenérgicos, en cambio, no suelen tener efecto directo sobre la CMRO₂ ni sobre el FSC. [[K7 s. 1094]] Un aumento excesivo de la presión arterial con cualquier agente puede alterar la BHE, y los descensos del gasto cardiaco también reducen el FSC. [[K7 s. 1094]]</li>
 <li><b>Vasodilatadores.</b> En ausencia de hipotensión, la mayoría de los vasodilatadores aumentan el FSC de forma dependiente de la dosis mediante vasodilatación cerebral; incluso cuando reducen la presión arterial, el FSC suele conservarse e incluso puede aumentar. [[K7 s. 1094]] El aumento resultante del VSC puede elevar la PIC en pacientes con distensibilidad intracraneal reducida. [[K7 s. 1094]]</li>
 <li><b>Bloqueantes neuromusculares (BNM).</b> No tienen efecto directo sobre el cerebro, pero pueden producir importantes efectos secundarios: la hipertensión y la vasodilatación cerebral mediada por histamina aumentan la PIC, mientras que la hipotensión sistémica por liberación de histamina o bloqueo ganglionar reduce la PPC. [[K7 s. 1095]] La succinilcolina puede aumentar la PIC de forma generalmente mínima y clínicamente irrelevante; aunque una pequeña dosis de defasciculación de un BNM no despolarizante parece atenuar este aumento, se considera innecesaria. [[K7 s. 1095]] La mayoría de los aumentos de la PIC tras un BNM se deben a la respuesta hipertensiva de la anestesia superficial durante la laringoscopia y la intubación traqueal, o a la hipercapnia o hipoxemia causadas por una apnea prolongada. [[K7 s. 1095]]</li>
-</ul></section>
+</ul><div class="viz"><div class="viz-head"><h3>Integridad de la barrera hematoencefálica</h3></div><div data-viz="kl07a_vazo_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl07a-p1"><h2>Part I · Verdadero/falso múltiple</h2>
 <p>Evalúe cada afirmación por separado.</p>

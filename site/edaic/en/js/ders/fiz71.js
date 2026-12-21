@@ -644,10 +644,10 @@
       [[100, '100'], [500, '500'], [600, '600'], [900, '900 mL']].forEach(([v, t]) => { s += T(X(v), sy + 24, t, { c: 'f71-s f71-m', a: v === 900 ? 'end' : (v === 100 ? 'start' : 'middle') }); });
       if (n) {
         s += T(X(500) - 4, 262, ['Evidence of a full bladder', '> 500 mL'], { c: 'f71-s f71-b', a: 'end', st: `fill:${cv('warn')}` });
-        s += T(X(600) + 4, 284, ['Usual catheterisation threshold', '> 600 mL'], { c: 'f71-s f71-b', a: 'start', st: `fill:${cv('crit')}` });
+        s += T(X(600) + 4, 284, ['Usual catheter threshold', '> 600 mL'], { c: 'f71-s f71-b', a: 'start', st: `fill:${cv('crit')}` });
       } else {
         s += T(X(500) - 6, 264, ['Evidence of a full bladder', '> 500 mL'], { c: 'f71-s f71-b', a: 'end', st: `fill:${cv('warn')}` });
-        s += T(X(600) + 6, 264, ['Usual catheterisation threshold', '> 600 mL'], { c: 'f71-s f71-b', a: 'start', st: `fill:${cv('crit')}` });
+        s += T(X(600) + 6, 264, ['Usual catheter threshold', '> 600 mL'], { c: 'f71-s f71-b', a: 'start', st: `fill:${cv('crit')}` });
       }
       s += `<circle cx="${f(X(V))}" cy="${sy}" r="8" style="fill:${cv('accent')};stroke:${cv('paper')};stroke-width:2.4"/>`;
       // risk göstergesi

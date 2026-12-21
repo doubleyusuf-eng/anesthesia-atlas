@@ -249,14 +249,14 @@
           ]
         },
         {
-          ad: 'Relationship of the pelvis and vagina', resim: '../img/klinik/18a-pudendal-pelvis.webp', en: 1024, boy: 687,
+          ad: 'Relationship of the pelvis and vagina', resim: '../img/klinik/18a-pudendal-pelvis.webp', en: 1024, boy: 687, kirp: [148, 36, 762, 573],
           noktalar: [
             { x: 600, y: 336, ad: 'Ischial spine', metin: 'In the transvaginal approach, the needle is placed just below the ischial spine on each side. [[K7 s. 1609]]' },
             { x: 696, y: 295, ad: 'Sacrospinous ligament', metin: 'The needle is passed through the vaginal mucosa and advanced 1–1.5 cm through the sacrospinous ligament. [[K7 s. 1609]]' },
-            { x: 655, y: 398, ad: 'Pudendal nerve (S2–S4)', metin: 'The pudendal nerves (S2–S4) carry perineal sensation; the block provides perineal anaesthesia in the second stage. [[K7 s. 1606]] [[K7 s. 1609]]' },
-            { x: 686, y: 412, ad: 'Internal pudendal vessels', metin: 'The injection is made after negative needle aspiration; possible complications include intravascular injection. [[K7 s. 1609]]' },
+            { x: 634, y: 411, ad: 'Pudendal nerve (S2–S4)', metin: 'The pudendal nerves (S2–S4) carry perineal sensation; the block provides perineal anaesthesia in the second stage. [[K7 s. 1606]] [[K7 s. 1609]]' },
+            { x: 675, y: 392, ad: 'Internal pudendal vessels', metin: 'The injection is made after negative needle aspiration; possible complications include intravascular injection. [[K7 s. 1609]]' },
             { x: 430, y: 414, ad: 'Needle guide (Iowa trumpet)', metin: 'The guide limits the depth of injection. [[K7 s. 1609]]' },
-            { x: 604, y: 366, ad: 'Needle tip projecting from the guide (1–1.5 cm)', metin: 'With the needle projecting only 1–1.5 cm beyond the guide tip, 10 mL of 1% lidocaine or 2% chloroprocaine can be given. [[K7 s. 1609]]' },
+            { x: 637, y: 356, ad: 'Needle tip projecting from the guide (1–1.5 cm)', metin: 'With the needle projecting only 1–1.5 cm beyond the guide tip, 10 mL of 1% lidocaine or 2% chloroprocaine can be given. [[K7 s. 1609]]' },
             { x: 430, y: 290, ad: 'Vaginal wall and fetal head', metin: 'The guide protects the fetus and the vagina from the needle. [[K7 s. 1609]]' }
           ]
         }

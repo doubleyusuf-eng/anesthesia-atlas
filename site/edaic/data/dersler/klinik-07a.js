@@ -180,7 +180,8 @@ ${kl07aSekil('ketamin', 'Ketaminin sinapsta NMDA blokajı (Şekil 26–9) ve Kİ
 <li><b>Droperidol.</b> CMRO₂ üzerinde çok az etkisi vardır ya da yoktur, SKA’yı minimal azaltır; bir zamanlar opioidlerle nöroanestezinin temel taşlarından biri olmasına karşın QT uzaması ve ölümcül aritmi riski kullanımını kısıtlamıştır. [[K7 s. 1094]]</li>
 <li><b>Nalokson ve flumazenil.</b> Opioidlerin naloksonla veya benzodiyazepinlerin flumazenille geri çevrilmesi SKA ve CMRO₂’deki yararlı azalmaları tersine çevirebilir ve kronik kullanıcılarda madde yoksunluğu başlatabilir. [[K7 s. 1094]]</li>
 </ul></div>
-</div></section>
+</div><div class="viz"><div class="viz-head"><h3>Sinapsta NMDA kanalı</h3></div><div data-viz="kl07a_ketamin_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl07a-vazo"><h2>Vazopresörler, vazodilatörler ve nöromüsküler blokerler</h2>
 <p class="intro">Vazoaktif ilaçlar ve nöromüsküler blokerlerin beyin üzerindeki etkisi; otoregülasyonun bütünlüğüne, kan–beyin bariyerinin (KBB) durumuna, kan basıncı değişimine ve entübasyon yanıtına bağlıdır. [[K7 s. 1094–1095]]</p>
@@ -190,7 +191,8 @@ ${kl07aSekil('vazo', 'OAB, serebral arteriyol, kan–beyin bariyeri (KBB) ve NMB
 <li><b>Vazopresörler.</b> Otoregülasyon normal ve KBB sağlamken vazopresörler yalnızca ortalama arter basıncı 50–60 mmHg altında ya da 150–160 mmHg üzerindeyken SKA’yı artırır. [[K7 s. 1094]] Otoregülasyon yoksa SPB’yi yükselterek SKA’yı artırırlar ve CMRO₂ genellikle akıma paralel değişir. [[K7 s. 1094]] KBB bozulduğunda β-adrenerjik ajanların beyin etkisi güçlenir, santral β₁-reseptör uyarılması CMRO₂ ile SKA’yı yükseltir; β-adrenerjik blokerlerin ise genellikle doğrudan CMRO₂ veya SKA etkisi yoktur. [[K7 s. 1094]] Herhangi bir ajanla aşırı kan basıncı artışı KBB’yi bozabilir, kalp debisindeki düşüşler de SKA’yı azaltır. [[K7 s. 1094]]</li>
 <li><b>Vazodilatörler.</b> Hipotansiyon yokken çoğu vazodilatör serebral vazodilatasyon yaparak SKA’yı doza bağlı artırır; kan basıncını düşürdüklerinde bile SKA genellikle korunur, hatta artabilir. [[K7 s. 1094]] Ortaya çıkan SKH artışı intrakraniyal kompliyansı azalmış hastalarda KİB’i yükseltebilir. [[K7 s. 1094]]</li>
 <li><b>Nöromüsküler blokerler (NMB’ler).</b> Beyin üzerinde doğrudan etkileri yoktur ancak önemli ikincil etkiler doğurabilirler: hipertansiyon ve histamin aracılı serebral vazodilatasyon KİB’i artırırken histamin salınımı ya da gangliyon blokajına bağlı sistemik hipotansiyon SPB’yi düşürür. [[K7 s. 1095]] Süksinilkolin KİB’i genellikle minimal ve klinik açıdan önemsiz düzeyde artırabilir; küçük bir nondepolarizan NMB defasikülasyon dozu bu artışı hafifletiyor görünse de gereksiz kabul edilir. [[K7 s. 1095]] NMB sonrası KİB yükselmelerinin çoğu laringoskopi ve trakeal entübasyon sırasındaki yüzeyel anesteziye bağlı hipertansif yanıttan veya uzamış apnenin yol açtığı hiperkapni ya da hipoksemiden kaynaklanır. [[K7 s. 1095]]</li>
-</ul></section>
+</ul><div class="viz"><div class="viz-head"><h3>Kan–beyin bariyerinin bütünlüğü</h3></div><div data-viz="kl07a_vazo_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl07a-p1"><h2>Part I · Çoklu doğru–yanlış</h2>
 <p>Her önermeyi ayrı değerlendirin.</p>

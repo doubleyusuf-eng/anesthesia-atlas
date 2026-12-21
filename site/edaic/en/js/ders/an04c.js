@@ -45,7 +45,7 @@
         noktalar: [
           { x: 424, y: 273, ad: 'Median nerve', metin: 'It runs close to the deep surface of the retinaculum in the carpal tunnel. [[K5 s. 181]]' },
           { x: 536, y: 215, ad: 'Flexor retinaculum', metin: 'The median nerve divides into two terminal branches distal to this covering. [[K5 s. 182]]' },
-          { x: 822, y: 229, ad: 'Ulnar nerve', metin: 'It lies just radial to the pisiform and on the surface of the flexor retinaculum. [[K5 s. 178]] [[K5 s. 180]]' },
+          { x: 828, y: 227, ad: 'Ulnar nerve', metin: 'It lies just radial to the pisiform and on the surface of the flexor retinaculum. [[K5 s. 178]] [[K5 s. 180]]' },
           { x: 780, y: 251, ad: 'Ulnar artery', metin: 'It runs lateral to the nerve as far as the wrist, then passes superficial to the retinaculum with its accompanying veins. [[K5 s. 178]] [[K5 s. 184]]' },
           { x: 848, y: 324, ad: 'Pisiform', metin: 'This palpable bone on the wrist crease is the surface landmark of the ulnar nerve. [[K5 s. 180]]' },
         ],

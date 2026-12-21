@@ -596,7 +596,7 @@
     baslik: 'Sağ boyunda sternokleidomastoid arka kenarı ve servikal kutanöz sinirler',
     giris: 'Mastoid–klavikula ortasında ortak noktadan dağılan dört kutanöz dalı ve yüzeyel seyreden eksternal juguler veni inceleyin. [[K7 s. 1941–1942]]',
     gorunumler: [{
-      ad: 'Sağ boyun anatomisi', resim: 'img/klinik/23g-boyun.webp', en: 1024, boy: 687,
+      ad: 'Sağ boyun anatomisi', resim: 'img/klinik/23g-boyun.webp', en: 1024, boy: 687, kirp: [104, 0, 814, 687],
       noktalar: [
         {x: 365, y: 358, ad: '1. Mastoid çıkıntı', metin: 'Sternokleidomastoid kasının üst tutunma yeridir; yüzeyel blokta kas ortası mastoid–klavikula mesafesinden belirlenir. [[K7 s. 1941–1942]]'},
         {x: 450, y: 365, ad: '2. Sternokleidomastoid arka kenarı', metin: 'Hasta başını dirence karşı ameliyat tarafına çevirdiğinde arka kenar belirginleşir; enjeksiyon bu kenar boyunca yapılır. [[K7 s. 1942]]'},

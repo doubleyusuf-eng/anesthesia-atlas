@@ -1,6 +1,52 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+
+  VIZ.kl05c_pe_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'From deep vein to pulmonary artery',
+    giris: 'Trace a possible embolic route across two views drawn at different scales. [[K7 s. 1004–1005]]',
+    gorunumler: [{ ad: 'From deep vein to pulmonary artery', resim: '../img/klinik/05c-pe-kaynak.webp', en: 1024, boy: 1536,
+      noktalar: [
+        { x: 628, y: 1180, ad: 'Femoral vein thrombus', metin: 'The thrombus lies in a deep vein of the left thigh. [[K7 s. 1004–1005]]' },
+        { x: 450, y: 754, ad: 'Inferior vena cava', metin: 'The iliac veins unite to form this vessel. [[K7 s. 1004–1005]]' },
+        { x: 342, y: 408, ad: 'Right atrium', metin: 'Venous blood from the lower body enters this chamber. [[K7 s. 1004–1005]]' },
+        { x: 474, y: 535, ad: 'Right ventricle', metin: 'Pulmonary vascular obstruction increases right ventricular afterload. [[K7 s. 1004–1005]]' },
+        { x: 556, y: 267, ad: 'Saddle embolus', metin: 'The clot straddles the pulmonary artery bifurcation. [[K7 s. 1004–1005]]' },
+        { x: 934, y: 586, ad: 'Peripheral wedge-shaped area', metin: 'The dark region represents a possible pulmonary infarct. [[K7 s. 1004–1005]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl05c_lap_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Laparoscopic setup',
+    giris: 'Start at the airway, then inspect the insufflation line and table tilt. [[K7 s. 1010–1011]]',
+    gorunumler: [{ ad: 'Laparoscopic setup', resim: '../img/klinik/05c-laparoskopi.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 148, y: 306, ad: 'Tracheal tube and circuit', metin: 'The oral tube connects to the breathing circuit. [[K7 s. 1010–1011]]' },
+        { x: 84, y: 298, ad: 'Nasogastric tube', metin: 'Distinguish the narrow nasal line from the breathing circuit. [[K7 s. 1010–1011]]' },
+        { x: 424, y: 172, ad: 'Laparoscope', metin: 'The optical system enters through the central port. [[K7 s. 1010–1011]]' },
+        { x: 358, y: 190, ad: 'Accessory trocar', metin: 'Additional ports provide access for instruments. [[K7 s. 1010–1011]]' },
+        { x: 586, y: 296, ad: 'Insufflation line', metin: 'The narrow hose connects the port to the insufflator. [[K7 s. 1010–1011]]' },
+        { x: 884, y: 314, ad: 'Insufflator', metin: 'The unit regulates gas flow and pressure. [[K7 s. 1010–1011]]' },
+        { x: 676, y: 272, ad: 'Head-down tilt', metin: 'The head end is lower than the foot end. [[K7 s. 1010–1011]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl05c_olgu_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Position in the CO₂ embolism case',
+    giris: 'Review the left lateral head-down position in this case. The tilt is schematic. [[K7 s. 1013]]',
+    gorunumler: [{ ad: 'Position in the CO₂ embolism case', resim: '../img/klinik/05c-co2-emboli-pozisyon.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 420, y: 400, ad: 'Left lateral decubitus', metin: 'The left side faces the table and the right shoulder is uppermost. [[K7 s. 1013]]' },
+        { x: 470, y: 304, ad: 'Abdominal wall', metin: 'In this scenario insufflation has stopped and the pneumoperitoneum has been released. [[K7 s. 1013]]' },
+        { x: 298, y: 382, ad: 'Venous catheter line', metin: 'The syringe illustrates attempted aspiration through an existing catheter. [[K7 s. 1013]]' },
+        { x: 194, y: 422, ad: 'Breathing circuit', metin: 'The tracheal tube joins the breathing circuit at the mouth. [[K7 s. 1013]]' },
+        { x: 726, y: 294, ad: 'Table inclination', metin: 'The head end of the table is lower on the left. [[K7 s. 1013]]' }
+      ]
+    }]
+  });
+
   const RM = window.VIZ_YARDIM.RM;
   const PI = Math.PI;
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));

@@ -410,7 +410,7 @@
     baslik: 'İnterskalen blok pozisyonu, yüzey işaretleri ve prob–iğne yerleşimi',
     giris: 'Krikoid (C6) düzeyinde sternokleidomastoid arka kenarı, dış juguler ven, lineer prob ve posterolateral düzlem içi iğne girişini inceleyin. [[K7 s. 1878–1880]]',
     gorunumler: [{
-      ad: 'Hasta ve prob yerleşimi', resim: 'img/klinik/23b-interskalen-poz.webp', en: 1024, boy: 687,
+      ad: 'Hasta ve prob yerleşimi', resim: 'img/klinik/23b-interskalen-poz.webp', en: 1024, boy: 687, kirp: [99, 0, 791, 687],
       noktalar: [
         { x: 472, y: 232, ad: '1. Krikoid kıkırdak düzeyi (C6)', metin: 'Pleksus ön ve orta skalen kasları arasından krikoid kıkırdak (C6) düzeyinde geçer; skalen oluk bu düzeyde palpe edilir. [[K7 s. 1878–1879]]' },
         { x: 450, y: 325, ad: '2. Sternokleidomastoid kası', metin: 'Hastanın başı dirence karşı kaldırıp çevirmesi anatomiyi belirginleştirir; ultrasonda kas yüzeyde arka kenarına doğru incelir. [[K7 s. 1878–1879]]' },

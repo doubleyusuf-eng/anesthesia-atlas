@@ -99,7 +99,7 @@
       s += `<g transform="translate(8 ${n ? 8 : 20}) scale(${hs})">${heart(hl)}</g>`;
       const bx = n ? 196 : 188, bw = n ? 156 : 142;
       s += badge('miyosit', bx, n ? 8 : 20, bw, 58, 'Miocito', 'se contrae + conduce');
-      s += badge('pace', bx, n ? 76 : 88, bw, 70, 'Marcapasos (SA, AV)', 'PA espontáneo', 'excitable, no se contrae');
+      s += badge('pace', bx, n ? 76 : 88, bw, 70, 'Marcapasos (SA, AV)', 'PA espontáneo', 'no se contrae');
       s += badge('purk', bx, n ? 156 : 156, bw, 70, 'Fibra de Purkinje', 'PA a los ventrículos', 'no se contrae');
       if (!n) {
         s += tx(350, 14, 'Como el m. esquelético', { b: 1, c: '--ink' }) + card('cizgili', 350, 22, 160, 124, 'Estriado', 'grueso + fino', 'filamentler') + card('stub', 520, 22, 160, 124, 'Sistema sarcotubular', 'túbulo T + RS', 'menos desarrollado');
@@ -521,7 +521,7 @@
     if (RM) oy.style.display = 'none';
     const K = prep(el, () => draw());
     function draw() {
-      const n = K.narrow, W = n ? 360 : 680, H = n ? 440 : 380, x0 = n ? 44 : 60, x1 = n ? 348 : 650;
+      const n = K.narrow, W = n ? 360 : 680, H = n ? 440 : 414, x0 = n ? 44 : 60, x1 = n ? 348 : 650;
       const X = lin(0, TOT, x0, x1), ya0 = n ? 16 : 18, ya1 = n ? 200 : 205, Y = lin(20, -80, ya0, ya1);
       const u = tcur % CYC, st = stepOf(u);
       let s = svgOpen(W, H, 'Potencial de acción del nodo SA durante dos ciclos; debajo, los intervalos en que permanecen abiertos los canales HCN, de Ca²⁺ de tipo T, de Ca²⁺ de tipo L y de K⁺; cursor temporal', n);
@@ -842,7 +842,7 @@
       s += pa(P(sample(f, 0, 3, 0.01).map(([t, v]) => [X(t), Y(v)])), col, 2.8);
       // eğim etiketi
       const t1 = cur.C * 0.3, v1 = f(t1);
-      s += tx(X(t1) - 8, Y(v1) - 14, ST[sel].es, { a: 'end', c: col === '--ink' ? '--ink' : col, b: 1 });
+      s += tx(Math.max(84, X(t1) - 8), Y(v1) - 14, ST[sel].es, { a: 'end', c: col === '--ink' ? '--ink' : col, b: 1 });
       if (sel === 'vag') s += tx(x1, Y(-70) + 16, '−70 mV (hiperpolarizado)', { a: 'end', c: '--accent' });
       if (!RM) s += ci(X(tcur), Y(f(tcur)), 5.5, col === '--ink' ? '--ink' : col, '--paper');
       if (av) {

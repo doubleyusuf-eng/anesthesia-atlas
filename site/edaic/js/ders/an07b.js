@@ -39,7 +39,7 @@
         { x: 275, y: 343, ad: 'Lens', metin: 'İrisin arkasındaki bikonveks lensin gerisinde vitreus yer alır. [[K5 s. 308]]' },
         { x: 265, y: 521, ad: 'Siliyer cisim', metin: 'Siliyer çıkıntılar lensin asıcı bağıyla ilişkilidir. [[K5 s. 307]]' },
         { x: 491, y: 356, ad: 'Vitreus', metin: 'Hiyaloid membran içindeki saydam jel kürenin arka beşte dördünü doldurur. [[K5 s. 309]]' },
-        { x: 521, y: 21, ad: 'Sklera', metin: 'Dıştaki opak kat kürenin biçimini korur. [[K5 s. 306]]' },
+        { x: 521, y: 32, ad: 'Sklera', metin: 'Dıştaki opak kat kürenin biçimini korur. [[K5 s. 306]]' },
         { x: 864, y: 329, ad: 'Optik sinir', metin: 'Arkada sklera, optik sinirin dural kılıfıyla devam eder. [[K5 s. 306]]' },
       ],
     }],
@@ -87,7 +87,7 @@
     gorunumler: [{ ad: 'Sağ gözün lakrimal sistemi', resim: 'img/anatomi/07b-gozyasi.webp', en: 1024, boy: 683,
       noktalar: [
         { x: 243, y: 139, ad: 'Lakrimal bez', metin: 'Ana lob orbitanın üst lateralindeki lakrimal fossada oturur. [[K5 s. 312]]' },
-        { x: 630, y: 250, ad: 'Üst kanalikül', metin: 'Üst kapaktaki punktumdan gelen gözyaşını keseye taşır. [[K5 s. 312–313]]' },
+        { x: 626, y: 246, ad: 'Üst kanalikül', metin: 'Üst kapaktaki punktumdan gelen gözyaşını keseye taşır. [[K5 s. 312–313]]' },
         { x: 651, y: 294, ad: 'Alt kanalikül', metin: 'Alt kapağın medialindeki papilladan başlayıp keseye açılır. [[K5 s. 312–313]]' },
         { x: 704, y: 269, ad: 'Lakrimal kese', metin: 'Medial duvardaki çöküntüde iki kanalikülü karşılar. [[K5 s. 313]]' },
         { x: 710, y: 442, ad: 'Nazolakrimal kanal', metin: 'Kendi kemik kanalı içinde keseden alt meatusa doğru iner. [[K5 s. 313]]' },

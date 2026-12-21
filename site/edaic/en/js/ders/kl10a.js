@@ -399,7 +399,7 @@
     gorunumler: [{
       ad: 'Respiratory pump',
       resim: '../img/klinik/10a-solunum-pompasi.webp',
-      en: 1024, boy: 1527,
+      en: 1024, boy: 1527, kirp: [110, 28, 820, 1220],
       noktalar: [
         { x: 500, y: 120, ad: 'Pharynx', metin: 'Bulbar and pharyngeal muscle weakness predispose to upper airway obstruction and obstructive sleep apnoea. [[K7 s. 1182–1183]]' },
         { x: 500, y: 215, ad: 'Larynx', metin: 'Laryngeal weakness impairs speech, cough and airway protection. [[K7 s. 1182]]' },

@@ -399,7 +399,7 @@
     gorunumler: [{
       ad: 'Solunum pompası',
       resim: 'img/klinik/10a-solunum-pompasi.webp',
-      en: 1024, boy: 1527,
+      en: 1024, boy: 1527, kirp: [110, 28, 820, 1220],
       noktalar: [
         { x: 500, y: 120, ad: 'Farinks', metin: 'Bulbar ve farinks kası güçsüzlüğü üst hava yolu tıkanması ve obstrüktif uyku apnesine zemin hazırlar. [[K7 s. 1182–1183]]' },
         { x: 500, y: 215, ad: 'Larinks', metin: 'Larinks zayıflığı konuşmayı, öksürüğü ve hava yolu korumasını bozar. [[K7 s. 1182]]' },

@@ -94,7 +94,7 @@
         T(svg, 584, 72, 'Plasma', 'f69-s f69-b', 'middle'); T(svg, 584, 87, '3 L', 'f69-s', 'middle');
         S('line', { x1: 613, x2: 613, y1: 224, y2: 236, class: 'f69-bo-ln' }, svg);
         T(svg, 620, 250, 'Transcelular · 1 L', 'f69-s f69-b', 'end'); T(svg, 620, 264, 'LCR, líq. ocular y sinovial', 'f69-s', 'end');
-        T(svg, 420, 232, 'membrana celular (bicapa fosfolipídica)', 'f69-s', 'end'); T(svg, 566, 232, 'endotelio capilar', 'f69-s', 'start');
+        T(svg, 420, 232, 'membrana celular (bicapa fosfolipídica)', 'f69-s', 'end'); T(svg, 540, 232, 'endotelio capilar', 'f69-s', 'start');
       } else {
         T(svg, 180, 156, 'Líquido intracelular · 28 L', 'f69-t f69-b', 'middle');
         T(svg, 180, 282, 'Intersticial · 10 L', 'f69-t f69-b', 'middle');
@@ -213,7 +213,7 @@
         const calc = parts.reduce((a, p) => a + p[1], 0), ek = EK[st.ek][0];
         let x = 10; T(g, 10, 22, 'Osmolaridad calculada = ' + fmt(calc, 0) + ' mOsmol/L', 'f69-s f69-b');
         parts.forEach(([l, v, c]) => { const w = v / 460 * 280; S('rect', { x, y: 30, width: Math.max(w, 1), height: 24, class: c }, g); if (w > 24) T(g, x + w / 2, 46, l, 'f69-s f69-onc', 'middle'); x += w; });
-        T(g, 10, 76, 'Osmolalidad medida (descenso del punto de congelación) = ' + fmt(calc + ek, 0), 'f69-s f69-b');
+        T(g, 10, 76, 'Osmolalidad por crioscopía = ' + fmt(calc + ek, 0), 'f69-s f69-b');
         x = 10; parts.forEach(([l, v, c]) => { const w = v / 460 * 280; S('rect', { x, y: 84, width: Math.max(w, 1), height: 24, class: c }, g); x += w; });
         if (ek) { S('rect', { x, y: 84, width: ek / 460 * 280, height: 24, fill: 'url(#f69-osm-h)', stroke: 'var(--crit)' }, g); T(g, Math.min(x, 150), 128, 'Hiato osmolar = ' + ek + ' (' + EK[st.ek][1] + ')', 'f69-s f69-b f69-crit'); }
         else T(g, 10, 128, 'Hiato osmolar = 0', 'f69-s');
@@ -350,7 +350,7 @@
         wa.innerHTML = ''; const nw = Math.round(6 * a); for (let i = 0; i < nw; i++) { const y = 89 + (i + 0.5) * 15 * (8 / 6) * 0.98; if (y < 200) arrow(wa, 176, y, 110, y, 2, 'var(--accent)'); }
         fl.forEach((p) => { const y = RM ? (p.y + 20) % 270 : (p.y + tm * (36 - 14 * a * 0)) % 270; p.c.setAttribute('cx', p.x); p.c.setAttribute('cy', 6 + y * 0.95); });
         const vol = 1.1 - 0.65 * a, uo = 100 + 1100 * a; drop.setAttribute('transform', `translate(168 ${272}) scale(${vol.toFixed(2)})`); drop.style.fill = osmRenk(uo);
-        dl.textContent = a < 0.35 ? 'Orina diluida' : a > 0.7 ? 'Orina concentrada' : 'Orina de conc. intermedia'; dl2.textContent = '≈ ' + fmt(Math.round(uo / 10) * 10) + ' mOsmol/L';
+        dl.textContent = a < 0.35 ? 'Orina diluida' : a > 0.7 ? 'Orina concentrada' : 'Orina: conc. media'; dl2.textContent = '≈ ' + fmt(Math.round(uo / 10) * 10) + ' mOsmol/L';
       };
       if (ac == null) ac = P;
       draw(ac, 0);
@@ -767,7 +767,7 @@
       dus: { pkt: ['out', '60% reabsorbido'], kalin: ['out', '30% reabsorbido'], dkt: ['out', '≈ 2–3% reabsorbido'], tk: ['out', '≈ 5–7% reabsorbido'], at: 1, lab: '≈ 1% excretado' },
     };
     return mount(el, (dar) => {
-      const W = dar ? 360 : 640, H = dar ? 470 : 342;
+      const W = dar ? 360 : 640, H = dar ? 470 : 368;
       const svg = svgRoot(W, H, 'K⁺ en el riñón: la reabsorción proximal es constante, el manejo distal cambia de sentido según el estado del K⁺', dar, el);
       const nf = nefronCiz(svg, dar), P = nf.P, ov = S('g', {}, svg), side = S('g', {}, svg);
       const AN = { pkt: [119, 66, 0, -1], kalin: [205, 150, 1, 0], dkt: [265, 94, 0, -1], tk: [345, 170, 1, 0] };

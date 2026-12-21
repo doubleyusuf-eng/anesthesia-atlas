@@ -635,11 +635,11 @@
         ]
       },
       {
-        ad: 'Supination · away from pressure', resim: '../img/klinik/27b-dirsek-sup.webp', en: 1024, boy: 683,
+        ad: 'Supination · away from pressure', resim: '../img/klinik/27b-dirsek-sup.webp', en: 1024, boy: 683, kirp: [144, 180, 748, 358],
         noktalar: [
-          { x: 298, y: 382, ad: '1. Medial epicondyle', metin: 'In supination the cubital tunnel moves away from the arm board; the book states that this position prevents the problem. [[K7 s. 2343]]' },
-          { x: 300, y: 355, ad: '2. Ulnar nerve (cubital tunnel)', metin: 'Supination helps prevent direct external pressure on the ulnar nerve in the cubital tunnel. [[K7 s. 2343]]' },
-          { x: 254, y: 424, ad: '3. Olecranon', metin: 'In supination the elbow rests on the olecranon and the ulnar nerve stays away from external pressure (schematic). [[K7 s. 2343]]' },
+          { x: 282, y: 372, ad: '1. Medial epicondyle', metin: 'In supination the cubital tunnel moves away from the arm board; the book states that this position prevents the problem. [[K7 s. 2343]]' },
+          { x: 323, y: 343, ad: '2. Ulnar nerve (cubital tunnel)', metin: 'Supination helps prevent direct external pressure on the ulnar nerve in the cubital tunnel. [[K7 s. 2343]]' },
+          { x: 235, y: 361, ad: '3. Olecranon', metin: 'In supination the elbow rests on the olecranon and the ulnar nerve stays away from external pressure (schematic). [[K7 s. 2343]]' },
           { x: 560, y: 438, ad: '4. Arm board pad', metin: 'With the arm on an arm board, abduction should not exceed 90°, and the forearm should be comfortably supported in supination. [[K7 s. 2343–2344]]' },
           { x: 732, y: 345, ad: '5. Palm direction (supination)', metin: 'The palm facing up is protective against ulnar neuropathy in the arm board position. [[K7 s. 2343]]' }
         ]

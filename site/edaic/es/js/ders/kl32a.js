@@ -462,9 +462,9 @@
   VIZ.kl32a_pron = (el) => SEKIL.cizim(el, {
     baslik: 'Posición en prono sobre un marco de Wilson', giris: `Toque los números: almohadilla de la cabeza, ojos, tórax y abdomen, brazos, soporte de las piernas. ${K8('1131–1133')}`,
     gorunumler: [{ ad: 'De lado', resim: '../img/klinik/32a-pron-wilson.webp', en: 1024, boy: 683, noktalar: [
-      { x: 68, y: 278, ad: 'Cojín cefálico', metin: `Soporta la frente, las regiones malares y el mentón; los ojos, la nariz y la boca quedan libres en el hueco. ${K8(1132)}` },
+      { x: 56, y: 281, ad: 'Cojín cefálico', metin: `Soporta la frente, las regiones malares y el mentón; los ojos, la nariz y la boca quedan libres en el hueco. ${K8(1132)}` },
       { x: 102, y: 256, ad: 'Altura ocular', metin: `Se cierran con cinta. ${K8(1131)} Se comprueba con frecuencia que no hay presión sobre ellos. ${K8(1132)}` },
-      { x: 119, y: 302, ad: 'Tubo endotraqueal', metin: `Sale por la abertura de la almohadilla. ${K8(1131)} Se desconecta del circuito para que no se desplace al girar de supino a prono. ${K8(1131)}` },
+      { x: 121, y: 308, ad: 'Tubo endotraqueal', metin: `Sale por la abertura de la almohadilla. ${K8(1131)} Se desconecta del circuito para que no se desplace al girar de supino a prono. ${K8(1131)}` },
       { x: 218, y: 315, ad: 'Brazo', metin: `La abducción no supera los 90°, el codo está ligeramente flexionado y acolchado. ${K8(1133)} En prono, una mayor abducción puede tolerarse mejor. ${K8(1131)}` },
       { x: 371, y: 227, ad: 'Marco de Wilson', metin: `Sostiene el tronco por ambos lados, desde las clavículas hasta las crestas ilíacas. ${K8(1133)}` },
       { x: 381, y: 277, ad: 'Abdomen', metin: `Cuelga libre; se evita el aumento de la presión intraabdominal e intratorácica. ${K8(1133)}` },

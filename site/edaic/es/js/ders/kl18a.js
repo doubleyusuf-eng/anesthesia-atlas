@@ -249,14 +249,14 @@
           ]
         },
         {
-          ad: 'Relación entre pelvis y vagina', resim: '../img/klinik/18a-pudendal-pelvis.webp', en: 1024, boy: 687,
+          ad: 'Relación entre pelvis y vagina', resim: '../img/klinik/18a-pudendal-pelvis.webp', en: 1024, boy: 687, kirp: [148, 36, 762, 573],
           noktalar: [
             { x: 600, y: 336, ad: 'Espina ciática', metin: 'En el abordaje transvaginal, la aguja se coloca a ambos lados por debajo de la espina ciática. [[K7 s. 1609]]' },
             { x: 696, y: 295, ad: 'Ligamento sacroespinoso', metin: 'Tras atravesar la mucosa vaginal, se avanza la aguja 1–1,5 cm a través del ligamento sacroespinoso. [[K7 s. 1609]]' },
-            { x: 655, y: 398, ad: 'Nervio pudendo (S2–S4)', metin: 'Los nervios pudendos (S2–S4) transmiten la sensibilidad perineal; el bloqueo da anestesia perineal en la segunda etapa. [[K7 s. 1606]] [[K7 s. 1609]]' },
-            { x: 686, y: 412, ad: 'Vasos pudendos internos', metin: 'La inyección se realiza tras una aspiración negativa con la aguja; entre las posibles complicaciones está la inyección intravascular. [[K7 s. 1609]]' },
+            { x: 634, y: 411, ad: 'Nervio pudendo (S2–S4)', metin: 'Los nervios pudendos (S2–S4) transmiten la sensibilidad perineal; el bloqueo da anestesia perineal en la segunda etapa. [[K7 s. 1606]] [[K7 s. 1609]]' },
+            { x: 675, y: 392, ad: 'Vasos pudendos internos', metin: 'La inyección se realiza tras una aspiración negativa con la aguja; entre las posibles complicaciones está la inyección intravascular. [[K7 s. 1609]]' },
             { x: 430, y: 414, ad: 'Guía de la aguja (trompeta de Iowa)', metin: 'La guía limita la profundidad de la inyección. [[K7 s. 1609]]' },
-            { x: 604, y: 366, ad: 'Punta de la aguja que sale de la guía (1–1,5 cm)', metin: 'Con la aguja sobresaliendo solo 1–1,5 cm de la punta de la guía pueden administrarse 10 mL de lidocaína al 1% o cloroprocaína al 2%. [[K7 s. 1609]]' },
+            { x: 637, y: 356, ad: 'Punta de la aguja que sale de la guía (1–1,5 cm)', metin: 'Con la aguja sobresaliendo solo 1–1,5 cm de la punta de la guía pueden administrarse 10 mL de lidocaína al 1% o cloroprocaína al 2%. [[K7 s. 1609]]' },
             { x: 430, y: 290, ad: 'Pared vaginal y cabeza fetal', metin: 'La guía protege de la aguja al feto y la vagina. [[K7 s. 1609]]' }
           ]
         }

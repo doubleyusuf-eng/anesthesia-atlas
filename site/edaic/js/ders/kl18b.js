@@ -211,7 +211,7 @@
         ad: 'Sagittal kesit',
         resim: 'img/klinik/18b-epidural.webp',
         en: 1024,
-        boy: 765,
+        boy: 765, kirp: [145, 47, 724, 664],
         noktalar: [
           { x: 696, y: 240, ad: 'Cilt ve subkütan doku', metin: 'Orta hat L3–4 veya L4–5 girişi; gebede lomber epidural aralığın deriden ortalama derinliği 6 cm’dir [[K7 s. 1614]].' },
           { x: 660, y: 240, ad: 'Supraspinöz ligaman', metin: 'Çoğu klinisyen orta hat yaklaşımını, azınlık paramediyan yaklaşımı tercih eder [[K7 s. 1614]].' },
@@ -589,11 +589,11 @@
     gorunumler: [{
       ad: 'İki LOR tekniği karşılaştırması', resim: 'img/klinik/18b-lor-teknik.webp', en: 1024, boy: 687,
       noktalar: [
-        { x: 232, y: 403, ad: 'L3–4 orta hat giriş yeri', metin: 'Çoğu hekim orta hat yaklaşımını savunur, azınlık paramedian yolu seçer; kateteri L3–4 ya da L4–5 aralığına yerleştirmek T10–S5 blok için genellikle en uygundur. [[K7 s. 1614]]' },
+        { x: 244, y: 416, ad: 'L3–4 orta hat giriş yeri', metin: 'Çoğu hekim orta hat yaklaşımını savunur, azınlık paramedian yolu seçer; kateteri L3–4 ya da L4–5 aralığına yerleştirmek T10–S5 blok için genellikle en uygundur. [[K7 s. 1614]]' },
         { x: 176, y: 316, ad: 'Sırta dayanan sol el', metin: 'Çoğu anestezist epidural iğneyi, hastanın sırtına dayalı sol elle ilerletir (Şekil 41–1A). [[K7 s. 1614–1615]]' },
-        { x: 202, y: 402, ad: 'Tuohy iğne göbeği', metin: 'Epidural iğne sol elle ilerletilir; epidural aralığın ortalama derinliği obstetrik hastada cilden yaklaşık 6 cm’dir. [[K7 s. 1614]]' },
-        { x: 165, y: 398, ad: 'Serum + hava kabarcıklı cam LOR enjektörü', metin: 'Steril serumla dolu cam enjektöre sıkıştırılabilir bir hava kabarcığı eklenir; piston oynatılarak serbestçe hareket ettiği, cidara yapışmadığı doğrulanır. [[K7 s. 1614–1615]]' },
-        { x: 122, y: 400, ad: 'Sürekli basılan piston', metin: 'Sürekli basınç tekniğinde iğne ilerletilirken cam enjektörün pistonuna kesintisiz basınç uygulanır. [[K7 s. 1614–1615]]' },
+        { x: 200, y: 391, ad: 'Tuohy iğne göbeği', metin: 'Epidural iğne sol elle ilerletilir; epidural aralığın ortalama derinliği obstetrik hastada cilden yaklaşık 6 cm’dir. [[K7 s. 1614]]' },
+        { x: 151, y: 403, ad: 'Serum + hava kabarcıklı cam LOR enjektörü', metin: 'Steril serumla dolu cam enjektöre sıkıştırılabilir bir hava kabarcığı eklenir; piston oynatılarak serbestçe hareket ettiği, cidara yapışmadığı doğrulanır. [[K7 s. 1614–1615]]' },
+        { x: 101, y: 395, ad: 'Sürekli basılan piston', metin: 'Sürekli basınç tekniğinde iğne ilerletilirken cam enjektörün pistonuna kesintisiz basınç uygulanır. [[K7 s. 1614–1615]]' },
         { x: 736, y: 384, ad: 'Weiss kanatları (sağ panel)', metin: 'İki elle aralıklı teknikte Weiss iğnesinin kanatlarından tutularak iğne her seferinde birkaç mm (2–3 mm) ilerletilir; ilerlerken dokunsal geri bildirimle direnç sürekli değerlendirilir. [[K7 s. 1614–1615]]' },
         { x: 644, y: 402, ad: 'Hava dolu LOR enjektörü', metin: 'İlerletmeler arasında hava dolu enjektörün pistonuna aralıklı basılarak uç direnci sınanır. Hava kullanılırsa miktar sınırlanır: >2–3 mL hava yamalı ya da tek taraflı analjezi ve baş ağrısıyla ilişkilidir. [[K7 s. 1614–1615]]' },
         { x: 830, y: 215, ad: 'Oturur pozisyon / fleksiyon', metin: 'Oturur pozisyon orta hattı ve omurgayı belirlemeyi çoğu kez kolaylaştırır, özellikle obezlerde; ikinci evrede sakral yayılımı artırabilir. [[K7 s. 1613]]' }

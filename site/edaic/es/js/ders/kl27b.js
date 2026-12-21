@@ -635,11 +635,11 @@
         ]
       },
       {
-        ad: 'Supinación · sin compresión', resim: '../img/klinik/27b-dirsek-sup.webp', en: 1024, boy: 683,
+        ad: 'Supinación · sin compresión', resim: '../img/klinik/27b-dirsek-sup.webp', en: 1024, boy: 683, kirp: [144, 180, 748, 358],
         noktalar: [
-          { x: 298, y: 382, ad: '1. Epicóndilo medial', metin: 'En supinación, el túnel cubital se aleja del reposabrazos; el libro indica que esta posición evita el problema. [[K7 s. 2343]]' },
-          { x: 300, y: 355, ad: '2. Nervio cubital (túnel cubital)', metin: 'La posición en supinación ayuda a evitar la presión externa directa sobre el nervio cubital en el túnel cubital. [[K7 s. 2343]]' },
-          { x: 254, y: 424, ad: '3. Olécranon', metin: 'En supinación, el codo descansa sobre el olécranon y el nervio cubital queda lejos de la presión externa (esquemático). [[K7 s. 2343]]' },
+          { x: 282, y: 372, ad: '1. Epicóndilo medial', metin: 'En supinación, el túnel cubital se aleja del reposabrazos; el libro indica que esta posición evita el problema. [[K7 s. 2343]]' },
+          { x: 323, y: 343, ad: '2. Nervio cubital (túnel cubital)', metin: 'La posición en supinación ayuda a evitar la presión externa directa sobre el nervio cubital en el túnel cubital. [[K7 s. 2343]]' },
+          { x: 235, y: 361, ad: '3. Olécranon', metin: 'En supinación, el codo descansa sobre el olécranon y el nervio cubital queda lejos de la presión externa (esquemático). [[K7 s. 2343]]' },
           { x: 560, y: 438, ad: '4. Acolchado del reposabrazos', metin: 'La abducción en el reposabrazos no debe superar los 90° y el antebrazo debe apoyarse cómodamente en supinación. [[K7 s. 2343–2344]]' },
           { x: 732, y: 345, ad: '5. Dirección de la palma (supinación)', metin: 'Con la palma hacia arriba, la posición en el reposabrazos protege frente a la neuropatía cubital. [[K7 s. 2343]]' }
         ]

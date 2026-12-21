@@ -552,7 +552,7 @@
     baslik: "Omurilik yaralanmasında anatomik düzeyler",
     giris: "C3–5 ve T12–L1 işaretlerini seçerek solunumu etkileyen düzeyle sık yaralanan bölgeleri karşılaştırın. [[K7 s. 1162]]",
     gorunumler: [{
-      resim: 'img/klinik/09b-omurga-duzey.webp', en: 1024, boy: 1536,
+      resim: 'img/klinik/09b-omurga-duzey.webp', en: 1024, boy: 1536, kirp: [94, 68, 840, 1380],
       noktalar: [
         { x: 381, y: 300, ad: "C3–5 frenik kökleri", metin: "C3–5 düzeyinin üzerindeki yaralanmalarda ventilasyon desteği gerekir. [[K7 s. 1162]]" },
         { x: 293, y: 859, ad: "Diyafram", metin: "Diyaframın innervasyonu C3–5 düzeyinden gelir. [[K7 s. 1162]]" },

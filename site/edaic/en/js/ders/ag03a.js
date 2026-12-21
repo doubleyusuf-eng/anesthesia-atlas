@@ -269,9 +269,9 @@
   });
   VIZ.ag03a_organ = el=>SEKIL.cizim(el,resim('Stress response','organ',1536,[
     [510,108,'Hypothalamus and pituitary','The hypothalamic–pituitary–adrenal cortical axis and the sympathoadrenal system are activated.',1056],
-    [445,531,'Adrenal gland','Cortisol and catecholamine levels rise.',1056],
+    [445,540,'Adrenal gland','Cortisol and catecholamine levels rise.',1056],
     [551,408,'Heart','While oxygen demand rises, coronary constriction can reduce oxygen delivery.',1056],
-    [425,469,'Diaphragm','Reflex inhibition of the phrenic nerve restricts breathing.',1056],
+    [425,465,'Diaphragm','Reflex inhibition of the phrenic nerve restricts breathing.',1056],
     [509,710,'Bowel','Sympathetic activity and spinal reflexes can delay the return of motility.',1056],
     [511,249,'Spinal cord','Segmental reflexes can increase muscle tone and reduce phrenic nerve function and intestinal motility.',1055],
     [579,943,'Deep vein','When coagulation increases and fibrinolysis is suppressed, the risk of deep vein thrombosis can rise.',1056]

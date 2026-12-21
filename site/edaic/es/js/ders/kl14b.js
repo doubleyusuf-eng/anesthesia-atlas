@@ -537,7 +537,7 @@
     giris: 'Examine las glándulas paratiroides y los nervios recurrentes en la cara posterior del tiroides y el aspecto de la glotis en la laringoscopia directa. [[K7 s. 1418–1419]]',
     gorunumler: [
       {
-        ad: 'Cara posterior del tiroides y nervios', resim: '../img/klinik/14b-tiroit-arka.webp', en: 1024, boy: 1024,
+        ad: 'Cara posterior del tiroides y nervios', resim: '../img/klinik/14b-tiroit-arka.webp', en: 1024, boy: 1024, kirp: [106, 70, 818, 852],
         noktalar: [
           { x: 705, y: 590, ad: 'Lóbulo tiroideo derecho', metin: 'La tiroidectomía es la operación en la que se extirpa esta glándula; sus complicaciones son la parálisis nerviosa, el hematoma de la herida y el hipoparatiroidismo. [[K7 s. 1418–1419]]' },
           { x: 318, y: 590, ad: 'Lóbulo tiroideo izquierdo', metin: 'Tras la tiroidectomía, el hematoma de la herida puede comprimir la tráquea y obstruir con rapidez la vía aérea; puede ser necesario retirar de inmediato los puntos de sutura. [[K7 s. 1419]]' },

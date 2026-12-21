@@ -521,7 +521,7 @@
     if (RM) oy.style.display = 'none';
     const K = prep(el, () => draw());
     function draw() {
-      const n = K.narrow, W = n ? 360 : 680, H = n ? 440 : 380, x0 = n ? 44 : 60, x1 = n ? 348 : 650;
+      const n = K.narrow, W = n ? 360 : 680, H = n ? 440 : 414, x0 = n ? 44 : 60, x1 = n ? 348 : 650;
       const X = lin(0, TOT, x0, x1), ya0 = n ? 16 : 18, ya1 = n ? 200 : 205, Y = lin(20, -80, ya0, ya1);
       const u = tcur % CYC, st = stepOf(u);
       let s = svgOpen(W, H, 'SA düğüm aksiyon potansiyeli iki döngü boyunca; altında HCN, T tipi Ca²⁺, L tipi Ca²⁺ ve K⁺ kanallarının açık kaldığı aralıklar; zaman imleci', n);
@@ -842,7 +842,7 @@
       s += pa(P(sample(f, 0, 3, 0.01).map(([t, v]) => [X(t), Y(v)])), col, 2.8);
       // eğim etiketi
       const t1 = cur.C * 0.3, v1 = f(t1);
-      s += tx(X(t1) - 8, Y(v1) - 14, ST[sel].es, { a: 'end', c: col === '--ink' ? '--ink' : col, b: 1 });
+      s += tx(Math.max(84, X(t1) - 8), Y(v1) - 14, ST[sel].es, { a: 'end', c: col === '--ink' ? '--ink' : col, b: 1 });
       if (sel === 'vag') s += tx(x1, Y(-70) + 16, '−70 mV (hiperpolarize)', { a: 'end', c: '--accent' });
       if (!RM) s += ci(X(tcur), Y(f(tcur)), 5.5, col === '--ink' ? '--ink' : col, '--paper');
       if (av) {

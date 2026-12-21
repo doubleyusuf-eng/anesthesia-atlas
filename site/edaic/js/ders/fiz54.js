@@ -298,7 +298,7 @@
         Array.from({ length: Math.floor((tx1 - tx0) / 24) }, (_, i) => `<line x1="${tx0 + 12 + i * 24}" y1="${mY - 8}" x2="${tx0 + 18 + i * 24}" y2="${mY - 19}" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/><line x1="${tx0 + 18 + i * 24}" y1="${mY + 8}" x2="${tx0 + 12 + i * 24}" y2="${mY + 19}" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>`).join('') + '</g>';
       const cxs = nr ? 308 : 596, cys = nr ? 82 : 72;
       const sect = `<circle cx="${cxs}" cy="${cys}" r="${nr ? 30 : 40}" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><circle cx="${cxs}" cy="${cys}" r="9" fill="var(--accent)"/>` + [0, 1, 2, 3, 4, 5].map((i) => { const a = i * Math.PI / 3; return `<circle cx="${(cxs + (nr ? 22 : 29) * Math.cos(a)).toFixed(1)}" cy="${(cys + (nr ? 22 : 29) * Math.sin(a)).toFixed(1)}" r="5" fill="var(--c-basic)"/>`; }).join('') +
-        `<text x="${cxs}" y="${cys + (nr ? 48 : 58)}" class="f54-t f54-s f54-m" text-anchor="middle">${nr ? '6 ince filaman' : '6 ince filaman, ≈ altıgen düzen'}</text>`;
+        `<text x="${nr ? cxs : 516}" y="${cys + (nr ? 48 : 49)}" class="f54-t f54-s f54-m" text-anchor="middle">${nr ? '6 ince filaman' : '6 ince filaman, ≈ altıgen düzen'}</text>`;
       void bar;
       el.innerHTML = `<div class="btn-row f54-ctl">${segH('Ca²⁺ durumu', 'ca', [['0', 'Ca²⁺ yok'], ['1', 'Ca²⁺ var']], ca ? 1 : 0)}</div>
         <svg class="f54-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Kalın filaman ve miyozin molekülü üstte; ince filaman altta. Ca²⁺ gelince tropomiyozin kayar ve miyozin bağlama yerleri açılır">
@@ -493,7 +493,7 @@
     const POSE = [[22, 0.86], [22, 1], [-10, 1], [-18, 0.84]];
     const ETK = ['ATP', 'ADP + Pi', 'ADP + Pi ayrılır', 'yeni ATP'];
     return comp(el, (nr) => {
-      const vb = nr ? '200 0 440 300' : '0 0 640 300';
+      const vb = nr ? '146 0 494 300' : '0 0 640 300';
       const HX = 300, D = 38, X0 = 60, PY = 142;
       el.innerHTML = `<div class="btn-row f54-ctl"><button type="button" class="btn" data-a="play">Oynat</button><button type="button" class="btn ghost" data-a="ileri">İleri ›</button>${segH('ATP durumu', 'atp', [['1', 'ATP var'], ['0', 'ATP yok (ölüm sonrası)']], atp ? 1 : 0)}<span class="f54-adim" data-o="sy"></span></div>
         <svg class="f54-svg f54-big" viewBox="${vb}" role="img" aria-label="İnce filaman üstte, kalın filaman altta; tek miyozin başı bağlanır, bükülür, aktini sarkomer ortasına çeker ve ATP ile kopar">
@@ -689,7 +689,7 @@
       kon: ['Konjenital miyotoni', 'Otozomal dominant', 'ClC-1 klorür kanalı', 'Miyotoni · yaygın güçsüzlük yok · palatofaringeal işlev bozukluğu → disfaji', '<b>Konjenital miyotoni.</b> Bozukluk sarkolemmanın ClC-1 klorür kanalındadır; miyotoni olur ama yaygın güçsüzlük olmaz. [[K1 s. 245]]'],
     };
     return comp(el, (nr) => {
-      el.innerHTML = `${segH('Hastalık', 'h', [['duchenne', 'Duchenne'], ['becker', 'Becker'], ['dm', 'Miyotonik distrofi'], ['kon', 'Konjenital miyotoni']], hk)}<div class="f54-hst"><svg class="f54-svg" viewBox="0 0 400 290" role="img" aria-label="Miyosit zarı: kanallar ve aktin–distrofin–sarkolemma bağlantısı; seçilen hastalıkta bozulan yer işaretlenir"><defs><pattern id="f54-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--muted)" stroke-width="2"/></pattern></defs><g class="f54-hg"></g></svg><div class="f54-card f54-hcard"></div></div>`;
+      el.innerHTML = `${segH('Hastalık', 'h', [['duchenne', 'Duchenne'], ['becker', 'Becker'], ['dm', 'Miyotonik distrofi'], ['kon', 'Konjenital miyotoni']], hk)}<div class="f54-hst"><svg class="f54-svg" viewBox="0 0 426 290" role="img" aria-label="Miyosit zarı: kanallar ve aktin–distrofin–sarkolemma bağlantısı; seçilen hastalıkta bozulan yer işaretlenir"><defs><pattern id="f54-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--muted)" stroke-width="2"/></pattern></defs><g class="f54-hg"></g></svg><div class="f54-card f54-hcard"></div></div>`;
       const g = el.querySelector('.f54-hg'), card = el.querySelector('.f54-hcard');
       const draw = () => {
         const dys = hk === 'duchenne', bek = hk === 'becker', na = hk === 'dm', cl = hk === 'dm' || hk === 'kon', spikes = na || cl;
@@ -724,7 +724,7 @@
     let day = 0, playing = false, stopT = null, acc = 0;
     const lo = (n) => 100 * Math.pow(0.96, n), hi = (n) => 100 * Math.pow(0.98, n);
     return comp(el, (nr) => {
-      const W = nr ? 360 : 640, Hh = nr ? 430 : 270;
+      const W = nr ? 360 : 640, Hh = nr ? 444 : 270;
       el.innerHTML = `<div class="btn-row f54-ctl"><button type="button" class="btn" data-play>Oynat</button></div>
         <label class="f54-rng"><span>Yoğun bakımda gün: <b data-o="d"></b></span><input type="range" min="0" max="21" step="1" value="${day}" data-r aria-label="Yoğun bakımda geçen gün"></label>
         <svg class="f54-svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Kas kesitinde kalan kas kütlesi ve günlere göre kayıp bandı"></svg>

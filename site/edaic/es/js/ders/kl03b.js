@@ -1,6 +1,37 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+
+  VIZ.kl03b_karar_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Medición de la presión arterial y exploración',
+    giris: 'Compare las mediciones en sedestación y bipedestación. [[K7 s. 719–720]]',
+    gorunumler: [{ ad: 'Medición de la presión arterial y exploración', resim: '../img/klinik/03b-muayene.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 270, y: 194, ad: 'Medición en sedestación', metin: 'Localice el manguito del brazo y el apoyo del antebrazo. [[K7 s. 719–720]]' },
+        { x: 716, y: 136, ad: 'Medición en bipedestación', metin: 'La segunda lectura muestra el efecto de ponerse de pie. [[K7 s. 719–720]]' },
+        { x: 184, y: 512, ad: 'Oftalmoscopio', metin: 'La exploración del fondo de ojo permite evaluar los vasos retinianos. [[K7 s. 719–720]]' },
+        { x: 586, y: 624, ad: 'Estetoscopio', metin: 'Se utiliza para auscultar el corazón y los pulmones. [[K7 s. 719–720]]' },
+        { x: 788, y: 602, ad: 'Electrodos de ECG', metin: 'Los electrodos adhesivos se colocan en la piel para registrar la actividad eléctrica cardiaca. [[K7 s. 719–720]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl03b_postop_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Hipertensión en reanimación',
+    giris: 'Relacione las posibles causas con los hallazgos a pie de cama. [[K7 s. 724]]',
+    gorunumler: [{ ad: 'Hipertensión en reanimación', resim: '../img/klinik/03b-derlenme.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 284, y: 222, ad: 'Mascarilla de oxígeno', metin: 'Compruebe la posición de la mascarilla y la respiración. [[K7 s. 724]]' },
+        { x: 558, y: 232, ad: 'Transductor de presión', metin: 'Siga la línea de presión desde la muñeca hasta el transductor. [[K7 s. 724]]' },
+        { x: 108, y: 144, ad: 'Monitor', metin: 'Interprete el cambio de presión arterial junto con la frecuencia cardiaca. [[K7 s. 724]]' },
+        { x: 890, y: 78, ad: 'Líquido intravenoso', metin: 'Revise el volumen administrado y la posibilidad de sobrecarga. [[K7 s. 724]]' },
+        { x: 432, y: 330, ad: 'Apósito quirúrgico', metin: 'Valore el dolor y la presencia de un hematoma en la herida. [[K7 s. 724]]' },
+        { x: 602, y: 578, ad: 'Bolsa de orina', metin: 'La falta de drenaje obliga a comprobar si hay distensión vesical. [[K7 s. 724]]' },
+        { x: 520, y: 414, ad: 'Sensor del pulsioxímetro', metin: 'El sensor digital permite vigilar la saturación de oxígeno. [[K7 s. 724]]' }
+      ]
+    }]
+  });
+
   const P = (S, d, fill, stroke, w = 2, ek = '') => `<path d="${d}" style="fill:${S.renk(fill)};stroke:${S.renk(stroke)};stroke-width:${w};stroke-linejoin:round;stroke-linecap:round${ek}"/>`;
   const boru = (S, pts, c, w) => S.cizgi(pts, { renk: c, w }) + S.cizgi(pts, { renk: c + '-soft', w: w - 5 });
   const kesit = (pts, u) => {

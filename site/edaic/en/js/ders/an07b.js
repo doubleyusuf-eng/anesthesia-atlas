@@ -39,7 +39,7 @@
         { x: 275, y: 343, ad: 'Lens', metin: 'The vitreous lies behind the biconvex lens, which sits behind the iris. [[K5 s. 308]]' },
         { x: 265, y: 521, ad: 'Ciliary body', metin: 'The ciliary processes are related to the suspensory ligament of the lens. [[K5 s. 307]]' },
         { x: 491, y: 356, ad: 'Vitreous', metin: 'The clear gel within the hyaloid membrane fills the posterior four fifths of the globe. [[K5 s. 309]]' },
-        { x: 521, y: 21, ad: 'Sclera', metin: 'The outer opaque coat maintains the shape of the globe. [[K5 s. 306]]' },
+        { x: 521, y: 32, ad: 'Sclera', metin: 'The outer opaque coat maintains the shape of the globe. [[K5 s. 306]]' },
         { x: 864, y: 329, ad: 'Optic nerve', metin: 'Posteriorly, the sclera is continuous with the dural sheath of the optic nerve. [[K5 s. 306]]' },
       ],
     }],
@@ -87,7 +87,7 @@
     gorunumler: [{ ad: 'Lacrimal system of the right eye', resim: '../img/anatomi/07b-gozyasi.webp', en: 1024, boy: 683,
       noktalar: [
         { x: 243, y: 139, ad: 'Lacrimal gland', metin: 'The main lobe sits in the lacrimal fossa at the upper lateral part of the orbit. [[K5 s. 312]]' },
-        { x: 630, y: 250, ad: 'Superior canaliculus', metin: 'Carries tears from the punctum in the upper lid to the sac. [[K5 s. 312–313]]' },
+        { x: 626, y: 246, ad: 'Superior canaliculus', metin: 'Carries tears from the punctum in the upper lid to the sac. [[K5 s. 312–313]]' },
         { x: 651, y: 294, ad: 'Inferior canaliculus', metin: 'Starts at the papilla on the medial side of the lower lid and opens into the sac. [[K5 s. 312–313]]' },
         { x: 704, y: 269, ad: 'Lacrimal sac', metin: 'Receives the two canaliculi in the depression on the medial wall. [[K5 s. 313]]' },
         { x: 710, y: 442, ad: 'Nasolacrimal duct', metin: 'Descends from the sac towards the inferior meatus within its own bony canal. [[K5 s. 313]]' },

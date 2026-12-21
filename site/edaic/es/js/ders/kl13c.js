@@ -225,13 +225,13 @@
     });
   }
   VIZ.kl13c_erisim = (el) => resim(el, 'erisim', 'Acceso venoso antecubital', '../img/klinik/13c-antekubital.webp', 342, [
-    [397, 200, 'Pliegue del codo'], [351, 193, 'Conexión del catéter grueso'], [512, 237, 'Línea de infusión']
+    [404, 200, 'Pliegue del codo'], [351, 193, 'Conexión del catéter grueso'], [512, 237, 'Línea de infusión']
   ]);
   VIZ.kl13c_bas = (el) => resim(el, 'bas', 'Cabeza y referencia de presión', '../img/klinik/13c-bas-duzeyi.webp', 577, [
     [252, 412, 'Cabecera elevada'], [322, 244, 'Conducto auditivo externo'], [137, 243, 'Nivel cero del transductor']
   ]);
   VIZ.kl13c_hilus = (el) => resim(el, 'hilus', 'Conexiones del injerto', '../img/klinik/13c-hilus.webp', 683, [
-    [551, 77, 'Cava suprahepática'], [555, 581, 'Cava infrahepática'], [518, 390, 'Vena porta'],
+    [551, 77, 'Cava suprahepática'], [555, 581, 'Cava infrahepática'], [523, 389, 'Vena porta'],
     [564, 448, 'Arteria hepática'], [478, 416, 'Colédoco']
   ]);
 

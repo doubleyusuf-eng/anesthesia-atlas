@@ -639,7 +639,7 @@
     baslik: 'Apical four-chamber TTE window and diastolic Doppler sample volumes',
     giris: 'Click the points to see the sampling sites for transmitral flow (E/A) and lateral annulus tissue Doppler (E′) in a thickened left ventricle. [[K7 s. 1736–1737]]',
     gorunumler: [{
-      ad: 'Apical TTE view', resim: '../img/klinik/20a-eko.webp', en: 1024, boy: 687,
+      ad: 'Apical TTE view', resim: '../img/klinik/20a-eko.webp', en: 1024, boy: 687, kirp: [266, 57, 488, 421],
       noktalar: [
         { x: 570, y: 182, ad: '1. Probe (apical window)', metin: 'The book gives the Doppler measurements (Figure 43–2); the atlas illustration shows the apical window and probe position. [[K7 s. 1737]]' },
         { x: 535, y: 290, ad: '2. Left ventricle (thickened wall)', metin: 'In diastolic dysfunction the ventricle cannot relax, its compliance falls and filling pressures rise; the atlas illustration depicts the wall thickness. [[K7 s. 1736]]' },

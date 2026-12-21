@@ -656,7 +656,7 @@
       let C = '';
       for (let i = 0; i < 22; i++) { const r = i < 11 ? 0 : 1, x = 432 + (i % 11) * 17, t = r ? 168 : 106; C += cift(x, t, i) + no(x, t + 13, i); }
       C += cift(669, 168, 22);
-      return `<svg class="f03-km-svg" viewBox="0 0 720 290" role="img" aria-label="La cromatina del núcleo se organiza en cromosomas cuando la célula se prepara para dividirse; la célula humana tiene 22 pares de autosomas y 1 par de alosomas">
+      return `<svg class="f03-km-svg" viewBox="0 0 720 290" role="img" aria-label="La cromatina del núcleo se organiza en cromosomas al prepararse la célula para dividirse; la célula humana tiene 22 pares de autosomas y 1 par de alosomas">
         <g class="f03-km-pano" data-p="A" tabindex="0" role="button" aria-label="Panel A: cromatina en el núcleo">
           <rect class="f03-km-zemin" x="0" y="0" width="160" height="260"/>
           ${metin(80, 18, ['Núcleo: cromatina'], 'f03-km-t')}
@@ -692,7 +692,7 @@
       let C = '';
       for (let i = 0; i < 22; i++) { const r = Math.floor(i / 8), x = 40 + (i % 8) * 40, t = [640, 705, 775][r]; C += cift(x, t, i) + no(x, t + 13, i); }
       C += cift(320, 775, 22);
-      return `<svg class="f03-km-svg" viewBox="0 0 360 912" role="img" aria-label="La cromatina del núcleo se organiza en cromosomas cuando la célula se prepara para dividirse; la célula humana tiene 22 pares de autosomas y 1 par de alosomas">
+      return `<svg class="f03-km-svg" viewBox="0 0 360 912" role="img" aria-label="La cromatina del núcleo se organiza en cromosomas al prepararse la célula para dividirse; la célula humana tiene 22 pares de autosomas y 1 par de alosomas">
         <g class="f03-km-pano" data-p="A" tabindex="0" role="button" aria-label="Panel A: cromatina en el núcleo">
           <rect class="f03-km-zemin" x="0" y="0" width="360" height="244"/>
           ${metin(180, 18, ['Núcleo: cromatina'], 'f03-km-t')}
@@ -700,7 +700,7 @@
           <clipPath id="f03-kr-clip-a"><circle cx="180" cy="108" r="44"/></clipPath><g clip-path="url(#f03-kr-clip-a)">${kromatin(180, 108, 46)}</g>
           ${metin(180, 204, ['Cromatina'], 'f03-km-l')}${metin(180, 220, ['código genético muy compactado en el núcleo'], 'f03-km-s')}
         </g>
-        ${ok(180, 246, 180, 286)}${metin(194, 262, ['cuando la célula se prepara', 'para dividirse'], 'f03-km-o', 'start', 13)}
+        ${ok(180, 246, 180, 286)}${metin(194, 262, ['al prepararse la célula', 'para dividirse'], 'f03-km-o', 'start', 13)}
         <g class="f03-km-pano" data-p="B" tabindex="0" role="button" aria-label="Panel B: cromosoma, una única molécula de ADN enrollada">
           <rect class="f03-km-zemin" x="0" y="290" width="360" height="206"/>
           ${metin(180, 308, ['Cromosoma'], 'f03-km-t')}

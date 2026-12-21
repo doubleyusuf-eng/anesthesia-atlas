@@ -93,7 +93,7 @@
           <text class="f09-er-k" x="376" y="108" text-anchor="middle">disuelto</text>
           <g class="f09-er-ca"><text class="f09-er-ok" x="118" y="175" text-anchor="middle">⇌</text><text class="f09-er-cal" x="118" y="152" text-anchor="middle">AC</text></g>
           <g class="f09-er-ayr"><text class="f09-er-ok" x="222" y="175" text-anchor="middle">⇌</text></g>
-          <g class="f09-er-deg"><rect x="314" y="212" width="16" height="32" rx="5"/><text class="f09-er-k" x="372" y="205" text-anchor="middle">intercambiador</text></g>
+          <g class="f09-er-deg"><rect x="314" y="212" width="16" height="32" rx="5"/><text class="f09-er-k" x="350" y="205" text-anchor="middle">intercambiador</text></g>
           <g class="f09-er-hb">${[[124, 288], [160, 288], [124, 322], [160, 322]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="19"/>`).join('')}</g>
           <text class="f09-er-k" x="70" y="334" text-anchor="middle">histidina</text>
           <text class="f09-er-k" x="216" y="334" text-anchor="middle">carbamínico</text>
@@ -352,7 +352,7 @@
           <g class="f09-eg-pt"></g>
           <circle class="f09-eg-dot" r="6"/>
           <text class="f09-eg-ax" x="${(X0 + X1) / 2}" y="306" text-anchor="middle">PCO₂ (kPa)</text>
-          <text class="f09-eg-ax" transform="translate(14 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle">Contenido de CO₂ (mL/100 mL de sangre)</text>
+          <text class="f09-eg-ax" transform="translate(14 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle">CO₂ en sangre (mL/100 mL)</text>
           <text class="f09-eg-cl f09-eg-cozl" text-anchor="end">disuelto</text>
         </svg>
         <div class="f09-lej"><span><i style="background:var(--crit)"></i>arterial · SO₂ 97%</span><span><i style="background:var(--c-basic)"></i>venosa mixta · 75%</span><span><i class="kesik" style="border-color:var(--c-basic)"></i>totalmente desoxigenada · 0% (modelo)</span><span><i class="alan"></i>CO₂ disuelto</span><span><i class="kesik" style="border-color:var(--accent)"></i>trayecto a → v̄ (en el intervalo fisiológico)</span></div></div>
@@ -519,7 +519,7 @@
       <path d="M142 38 Q170 44 172 62" fill="none" stroke="var(--c-basic)" stroke-width="1.6" stroke-dasharray="3 3"/>
       <line x1="150" y1="76" x2="170" y2="76" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#f09-bc-ak)"/>
       <text x="174" y="81" class="f09-bc-g">–NHCOOH</text>
-      <text x="174" y="100" class="f09-bc-k">carbamínico</text>
+      <text x="174" y="100" class="f09-bc-k">carbamino</text>
     </svg>`;
     el.innerHTML = `<div class="f09-bc" role="img" aria-label="Producción y depósito de CO₂ comparados con el O₂ y las tres formas de transporte en la sangre">
       <div class="f09-bc-ust">

@@ -199,7 +199,7 @@
   /* ================= 3, 6, 14. resimler ================= */
   VIZ.kl36d_boyun = (el) => SEKIL.cizim(el, {
     baslik: 'Referencias en el cuello y bajo la clavícula', giris: `Toque un número o un nombre; el 3 y el 4 muestran las proyecciones de entrada y el 5, el punto medio de la clavícula.${k8('832–834')}`,
-    gorunumler: [{ ad: 'Frontal', resim: '../img/klinik/36d-boyun.webp', en: 1024, boy: 1024, noktalar: [
+    gorunumler: [{ ad: 'Frontal', resim: '../img/klinik/36d-boyun.webp', en: 1024, boy: 1024, kirp: [106, 110, 752, 721], noktalar: [
       { x: 644, y: 351, ad: 'Cartílago cricoides', metin: `Indica el nivel de C6. A esta altura también se coloca la sonda en un plano transversal oblicuo.${k8(832)}` },
       { x: 551, y: 382, ad: 'Esternocleidomastoideo', metin: `La aguja interescalénica entra justo detrás de su borde lateral.${k8(832)}` },
       { x: 429, y: 351, ad: 'Entrada interescalénica (tubérculo de Chassaignac)', metin: `Proyección cutánea de la apófisis transversa de C6. La dirección clásica es de 80° respecto a la piel, hacia el punto medio de la clavícula, dorsal y ligeramente caudal; la de Borgeat se dirige lateralmente.${k8(832)}` },

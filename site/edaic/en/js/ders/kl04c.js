@@ -77,8 +77,8 @@
       en: 1024, boy: 765,
       noktalar: [
         { x: 343, y: 260, ad: 'Arterial inflow cannula (ascending aorta)', metin: 'Usually placed first in the ascending aorta; systolic BP is lowered to 90–100 mmHg, no air bubbles must remain, and the jet may cause dissection or direct blood preferentially into the innominate artery. [[K7 s. 847]]' },
-        { x: 282, y: 294, ad: 'Aortic cross-clamp', metin: 'Placed on the ascending aorta proximal to the arterial inflow cannula; in severe aortic regurgitation urgent aortic cross-clamping and cardioplegia may be needed. [[K7 s. 848]][[K7 s. 852]]' },
-        { x: 277, y: 332, ad: 'Antegrade cardioplegia catheter', metin: 'Delivers cardioplegia to the coronary circulation from the aortic root proximal to the aortic cross-clamp. [[K7 s. 852]]' },
+        { x: 286, y: 287, ad: 'Aortic cross-clamp', metin: 'Placed on the ascending aorta proximal to the arterial inflow cannula; in severe aortic regurgitation urgent aortic cross-clamping and cardioplegia may be needed. [[K7 s. 848]][[K7 s. 852]]' },
+        { x: 274, y: 340, ad: 'Antegrade cardioplegia catheter', metin: 'Delivers cardioplegia to the coronary circulation from the aortic root proximal to the aortic cross-clamp. [[K7 s. 852]]' },
         { x: 268, y: 456, ad: 'Two-stage venous cannula (RA + IVC)', metin: 'Inserted through the right atrial appendage; one opening lies in the right atrium and the other end in the inferior vena cava (usually sufficient for CABG and aortic valve surgery). [[K7 s. 847–848]]' },
         { x: 205, y: 460, ad: 'Retrograde cardioplegia catheter', metin: 'Advanced from the right atrium into the coronary sinus to deliver retrograde cardioplegia to the myocardium. [[K7 s. 852]]' },
         { x: 912, y: 650, ad: 'Venous reservoir', metin: 'When CPB is started the level should rise and flow should be increased; if the level falls, check the cannula position, clamp, kinking or air lock. [[K7 s. 848]]' },

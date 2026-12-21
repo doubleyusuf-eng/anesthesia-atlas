@@ -2,6 +2,36 @@
   'use strict';
   const VIZ = window.VIZ;
 
+  VIZ.kl07a_ketamin_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'NMDA channel at the synapse',
+    giris: 'Find glutamate and ketamine in the channel. Cellular details are shown at different scales. [[K7 s. 1093]]',
+    gorunumler: [{ ad: 'NMDA channel at the synapse', resim: '../img/klinik/07a-nmda-sinaps.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 346, y: 112, ad: 'Presynaptic vesicle', metin: 'Vesicles release glutamate into the synaptic cleft. [[K7 s. 1093]]' },
+        { x: 458, y: 216, ad: 'Glutamate', metin: 'The gold particles represent glutamate. [[K7 s. 1093]]' },
+        { x: 488, y: 358, ad: 'Ketamine and the NMDA channel', metin: 'The orange shape represents ketamine blocking ion flow within the open channel. [[K7 s. 1093]]' },
+        { x: 172, y: 564, ad: 'Mitochondrion', metin: 'The folded inner membrane identifies the mitochondrion. [[K7 s. 1093]]' },
+        { x: 866, y: 540, ad: 'Nuclear detail', metin: 'The lower right inset shows chromatin separately. [[K7 s. 1093]]' },
+        { x: 368, y: 452, ad: 'Postsynaptic proteins', metin: 'Follow the intracellular membrane surface beneath the channel. [[K7 s. 1093]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl07a_vazo_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Blood–brain barrier integrity',
+    giris: 'Compare the distribution of the gold molecules on the two sides. [[K7 s. 1094]]',
+    gorunumler: [{ ad: 'Blood–brain barrier integrity', resim: '../img/klinik/07a-kbb-arteriyol.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 270, y: 398, ad: 'Endothelial layer', metin: 'On the left the endothelial cells form a continuous boundary. [[K7 s. 1094]]' },
+        { x: 168, y: 208, ad: 'Vascular smooth muscle', metin: 'Look for pink fibres in the outer vessel wall. [[K7 s. 1094]]' },
+        { x: 130, y: 502, ad: 'Astrocyte endfoot', metin: 'The green processes lie against the outer vessel surface. [[K7 s. 1094]]' },
+        { x: 780, y: 410, ad: 'Barrier disruption', metin: 'The gap on the right symbolises increased permeability. [[K7 s. 1094]]' },
+        { x: 760, y: 536, ad: 'Passage beyond the vessel', metin: 'Some molecules have reached the surrounding tissue on the right. [[K7 s. 1094]]' }
+      ]
+    }]
+  });
+
+
   /* ---------- 1) Volatil anestezikler: Şekil 26-8 OAB-SKA eğri ailesi + arteriyol ---------- */
   VIZ.kl07a_volatil = (el) => SEKIL.sahne(el, {
     baslik: 'Effect of volatile agents on the autoregulation curve, CMRO₂ and CBF',

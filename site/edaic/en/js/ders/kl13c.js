@@ -225,13 +225,13 @@
     });
   }
   VIZ.kl13c_erisim = (el) => resim(el, 'erisim', 'Antecubital venous access', '../img/klinik/13c-antekubital.webp', 342, [
-    [397, 200, 'Antecubital fossa'], [351, 193, 'Large-bore catheter connection'], [512, 237, 'Infusion line']
+    [404, 200, 'Antecubital fossa'], [351, 193, 'Large-bore catheter connection'], [512, 237, 'Infusion line']
   ]);
   VIZ.kl13c_bas = (el) => resim(el, 'bas', 'Head and pressure reference', '../img/klinik/13c-bas-duzeyi.webp', 577, [
     [252, 412, 'Raised head of bed'], [322, 244, 'External auditory meatus'], [137, 243, 'Transducer zero level']
   ]);
   VIZ.kl13c_hilus = (el) => resim(el, 'hilus', 'Graft connections', '../img/klinik/13c-hilus.webp', 683, [
-    [551, 77, 'Suprahepatic vena cava'], [555, 581, 'Infrahepatic vena cava'], [518, 390, 'Portal vein'],
+    [551, 77, 'Suprahepatic vena cava'], [555, 581, 'Infrahepatic vena cava'], [523, 389, 'Portal vein'],
     [564, 448, 'Hepatic artery'], [478, 416, 'Common bile duct']
   ]);
 

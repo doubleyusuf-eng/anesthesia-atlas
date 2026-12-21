@@ -462,9 +462,9 @@
   VIZ.kl32a_pron = (el) => SEKIL.cizim(el, {
     baslik: 'Wilson çerçevesinde pron pozisyon', giris: `Numaralara dokunun: baş yastığı, gözler, göğüs ve karın, kollar, bacak desteği. ${K8('1131–1133')}`,
     gorunumler: [{ ad: 'Yandan', resim: 'img/klinik/32a-pron-wilson.webp', en: 1024, boy: 683, noktalar: [
-      { x: 68, y: 278, ad: 'Baş yastığı', metin: `Alın, malar bölge ve çeneyi taşır; göz, burun ve ağız oyukta boş kalır. ${K8(1132)}` },
+      { x: 56, y: 281, ad: 'Baş yastığı', metin: `Alın, malar bölge ve çeneyi taşır; göz, burun ve ağız oyukta boş kalır. ${K8(1132)}` },
       { x: 102, y: 256, ad: 'Göz düzeyi', metin: `Bantlanır. ${K8(1131)} Üzerlerinde bası olmadığı sık sık doğrulanır. ${K8(1132)}` },
-      { x: 119, y: 302, ad: 'Endotrakeal tüp', metin: `Yastığın açıklığından çıkar. ${K8(1131)} Supinden prona çevirirken yerinden çıkmaması için devreden ayrılır. ${K8(1131)}` },
+      { x: 121, y: 308, ad: 'Endotrakeal tüp', metin: `Yastığın açıklığından çıkar. ${K8(1131)} Supinden prona çevirirken yerinden çıkmaması için devreden ayrılır. ${K8(1131)}` },
       { x: 218, y: 315, ad: 'Kol', metin: `Abdüksiyon 90°’yi aşmaz, dirsek hafif bükülü ve pedlidir. ${K8(1133)} Pronda daha fazla abdüksiyon daha iyi tolere edilebilir. ${K8(1131)}` },
       { x: 371, y: 227, ad: 'Wilson çerçevesi', metin: `Gövdeyi iki yandan, köprücük kemiklerinden iliak çıkıntılara kadar destekler. ${K8(1133)}` },
       { x: 381, y: 277, ad: 'Karın', metin: `Serbestçe sarkar; karın içi ve göğüs içi basınç artışı önlenir. ${K8(1133)}` },

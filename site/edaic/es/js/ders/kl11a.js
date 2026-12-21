@@ -417,7 +417,7 @@
     gorunumler: [{
       ad: 'Aparato urinario y sonda',
       resim: '../img/klinik/11a-uriner-sistem.webp',
-      en: 1024, boy: 687,
+      en: 1024, boy: 687, kirp: [130, 2, 788, 683],
       noktalar: [
         { x: 332, y: 168, ad: 'Corteza renal', metin: 'Una de las causas de disfunción renal es la disfunción glomerular. [[K7 s. 1259]]' },
         { x: 342, y: 215, ad: 'Pirámide medular', metin: 'Otra causa es la disfunción tubular; los marcadores de lesión tubular se reúnen en la Figura 31–3. [[K7 s. 1259, 1264]]' },

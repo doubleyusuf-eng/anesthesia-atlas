@@ -733,7 +733,7 @@
         noktalar: [
           { x: 242, y: 318, ad: 'Dos pulgares (justo por debajo de la línea de los pezones)', metin: 'Suele preferirse la técnica de los dos pulgares (manos rodeando el tórax) porque genera presiones sistólicas máximas y de perfusión coronaria más altas. Los pulgares se colocan justo por debajo de la línea que une los pezones. [[K7 s. 1662]]' },
           { x: 162, y: 344, ad: 'Dedos que rodean el tórax', metin: 'Los dedos restantes rodean el tórax; la frecuencia es de 120/min, la profundidad de aproximadamente 1/3 del diámetro anteroposterior (≈1 cm) y suficiente para sentir el pulso; en relación 3:1 se dan 90 compresiones + 30 insuflaciones por minuto. [[K7 s. 1662–1663]]' },
-          { x: 242, y: 278, ad: 'Línea de los pezones', metin: 'Los pulgares se colocan justo por debajo de la línea que une los dos pezones. [[K7 s. 1662]]' },
+          { x: 242, y: 265, ad: 'Línea de los pezones', metin: 'Los pulgares se colocan justo por debajo de la línea que une los dos pezones. [[K7 s. 1662]]' },
           { x: 760, y: 318, ad: 'Técnica de dos dedos (1/3 inferior del esternón)', metin: 'En la técnica alternativa, se colocan dos dedos sobre el tercio inferior del esternón, perpendiculares al tórax; se comprime aproximadamente 1 cm, a una frecuencia de 120/min. [[K7 s. 1662–1663]]' },
           { x: 630, y: 325, ad: 'Mano de apoyo dorsal', metin: 'En la técnica de dos dedos, la otra mano sujeta al recién nacido (sostiene la espalda). [[K7 s. 1663]]' }
         ]

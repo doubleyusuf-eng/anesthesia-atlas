@@ -583,7 +583,7 @@
       const meters = [['Fosforilación de la miosina', 'ok', 'f56-m-ok'], ['Tensión', 'crit', 'f56-m-cr'], ['Consumo de ATP', 'warn', 'f56-m-wa']];
       meters.forEach(([lab, , cl], i) => { s += `<text class="f56-lb" x="${g.gx}" y="${g.gy[i] - 6}">${lab}</text><rect class="f56-m-bg" x="${g.gx}" y="${g.gy[i]}" width="${g.gw}" height="16" rx="8"/><rect class="f56-m ${cl}" x="${g.gx}" y="${g.gy[i]}" width="${g.gw}" height="16" rx="8"/>`; });
       s += `<text class="f56-lb f56-lt-cnt" x="${g.cnt[0]}" y="${g.cnt[1]}">ATP gastado: 0</text>`;
-      s += `<rect class="f56-lt-bx" x="${g.bx}" y="${g.by}" width="${g.bw}" height="${narrow ? 38 : 34}" rx="9"/><text class="f56-lb" x="${g.bx + 10}" y="${g.by + (narrow ? 16 : 21)}">Potencia = fuerza × velocidad: a menor velocidad, menor potencia requerida</text>`;
+      s += `<rect class="f56-lt-bx" x="${g.bx}" y="${g.by}" width="${g.bw}" height="${narrow ? 38 : 34}" rx="9"/><text class="f56-lb" x="${g.bx + 10}" y="${g.by + (narrow ? 16 : 21)}">Potencia = fuerza × velocidad · ↓ velocidad → ↓ potencia</text>`;
       s += narrow ? '' : '';
       s += `<circle class="f56-lt-sf" cx="${g.sf[0]}" cy="${g.sf[1]}" r="15"/><text class="f56-lb" x="${g.sf[0] + 26}" y="${g.sf[1] - 2}">Esfínter:</text><text class="f56-lb" x="${g.sf[0] + 26}" y="${g.sf[1] + 14}">tono prolongado</text>`;
       box.innerHTML = `<svg class="f56-svg" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="Ciclo de los puentes cruzados y puente de cerrojo: actina, cabezas de miosina, fosfato, ATP, indicadores de tensión y de consumo de ATP">${s}</svg>`;

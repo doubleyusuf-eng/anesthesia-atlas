@@ -540,7 +540,7 @@
     baslik: 'Niveles de bloqueo: anatomía del plexo braquial y de la extremidad inferior',
     giris: 'En la extremidad superior, examine los niveles desde el surco interescalénico hasta la axila; en la segunda vista, el nervio ciático poplíteo y el nervio safeno. [[K7 s. 1860–1862]]',
     gorunumler: [
-      {ad: 'Plexo braquial (extremidad superior)', resim: '../img/klinik/23a-pleksus-ust.webp', en: 1024, boy: 687,
+      {ad: 'Plexo braquial (extremidad superior)', resim: '../img/klinik/23a-pleksus-ust.webp', en: 1024, boy: 687, kirp: [52, 0, 920, 687],
         noktalar: [
           {x: 402, y: 162, ad: 'Surco interescalénico (raíces)', metin: 'Las raíces discurren entre los músculos escalenos anterior y medio; el abordaje interescalénico se dirige al hombro y al húmero proximal. [[K7 s. 1860]]'},
           {x: 462, y: 180, ad: 'Nervio frénico (sobre el escaleno anterior)', metin: 'El nervio frénico del mismo lado se bloquea casi siempre en el bloqueo interescalénico; el bloqueo bilateral está contraindicado. [[K7 s. 1860–1861]]'},
@@ -550,7 +550,7 @@
           {x: 176, y: 420, ad: 'Nervio musculocutáneo', metin: 'Como se dirige proximalmente hacia el músculo coracobraquial y se separa, suele respetarse en el abordaje axilar; para la cara lateral del antebrazo se bloquea aparte. [[K7 s. 1861]]'},
           {x: 305, y: 228, ad: 'Clavícula', metin: 'Es el límite óseo que separa el nivel supraclavicular de los troncos del nivel infraclavicular de los fascículos. [[K7 s. 1860–1861]]'}
         ]},
-      {ad: 'Extremidad inferior (ciático y safeno)', resim: '../img/klinik/23a-bacak-alt.webp', en: 1024, boy: 687,
+      {ad: 'Extremidad inferior (ciático y safeno)', resim: '../img/klinik/23a-bacak-alt.webp', en: 1024, boy: 687, kirp: [196, 0, 640, 687],
         noktalar: [
           {x: 521, y: 215, ad: 'Nervio ciático (punto de bloqueo poplíteo)', metin: 'Si el nervio ciático se bloquea justo antes de dividirse, se logra una buena anestesia para la cirugía del pie y del tobillo. [[K7 s. 1861–1862]]'},
           {x: 498, y: 280, ad: 'Nervio tibial', metin: 'La rama más gruesa que se separa del nervio ciático por encima del pliegue poplíteo continúa por la parte posterior de la pierna hasta el pie. [[K7 s. 1861–1862]]'},

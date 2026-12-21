@@ -1,6 +1,37 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+
+  VIZ.kl03b_karar_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Kan basıncı ölçümü ve muayene",
+    giris: "Oturarak ve ayakta ölçümü karşılaştırın. [[K7 s. 719–720]]",
+    gorunumler: [{ ad: "Kan basıncı ölçümü ve muayene", resim: 'img/klinik/03b-muayene.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 270, y: 194, ad: "Oturur pozisyonda ölçüm", metin: "Üst kol manşonunu ve kolun altındaki desteği bulun. [[K7 s. 719–720]]" },
+        { x: 716, y: 136, ad: "Ayakta ölçüm", metin: "İkinci ölçüm pozisyon değişikliğinin etkisini gösterir. [[K7 s. 719–720]]" },
+        { x: 184, y: 512, ad: "Oftalmoskop", metin: "Göz dibi muayenesinde retina damarları değerlendirilir. [[K7 s. 719–720]]" },
+        { x: 586, y: 624, ad: "Stetoskop", metin: "Kalp ve akciğer seslerini dinlemek için kullanılır. [[K7 s. 719–720]]" },
+        { x: 788, y: 602, ad: "EKG elektrotları", metin: "Yapışkan elektrotlar kalbin elektriksel aktivitesini kaydetmek için cilde yerleştirilir. [[K7 s. 719–720]]" }
+      ]
+    }]
+  });
+
+  VIZ.kl03b_postop_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Derlenmede kan basıncı yükselirse",
+    giris: "Olası nedenleri yatak başındaki ipuçlarıyla eşleştirin. [[K7 s. 724]]",
+    gorunumler: [{ ad: "Derlenmede kan basıncı yükselirse", resim: 'img/klinik/03b-derlenme.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 284, y: 222, ad: "Oksijen maskesi", metin: "Maskenin konumunu ve hastanın solunumunu değerlendirin. [[K7 s. 724]]" },
+        { x: 558, y: 232, ad: "Basınç transdüseri", metin: "Basınç hattını bilekten transdüsere kadar izleyin. [[K7 s. 724]]" },
+        { x: 108, y: 144, ad: "Monitör", metin: "Kan basıncı değişimini kalp hızıyla birlikte yorumlayın. [[K7 s. 724]]" },
+        { x: 890, y: 78, ad: "İntravenöz sıvı", metin: "Verilen sıvı miktarını ve hacim yüklenmesi olasılığını gözden geçirin. [[K7 s. 724]]" },
+        { x: 432, y: 330, ad: "Cerrahi pansuman", metin: "Ağrı ve yara yerinde hematom olasılığını değerlendirin. [[K7 s. 724]]" },
+        { x: 602, y: 578, ad: "İdrar torbası", metin: "Drenajın durması mesane distansiyonunu akla getirir. [[K7 s. 724]]" },
+        { x: 520, y: 414, ad: "Oksimetre probu", metin: "Parmak probu oksijen satürasyonunun izlenmesini sağlar. [[K7 s. 724]]" }
+      ]
+    }]
+  });
+
   const P = (S, d, fill, stroke, w = 2, ek = '') => `<path d="${d}" style="fill:${S.renk(fill)};stroke:${S.renk(stroke)};stroke-width:${w};stroke-linejoin:round;stroke-linecap:round${ek}"/>`;
   const boru = (S, pts, c, w) => S.cizgi(pts, { renk: c, w }) + S.cizgi(pts, { renk: c + '-soft', w: w - 5 });
   const kesit = (pts, u) => {

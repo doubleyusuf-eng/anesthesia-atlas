@@ -462,9 +462,9 @@
   VIZ.kl32a_pron = (el) => SEKIL.cizim(el, {
     baslik: 'Prone position on a Wilson frame', giris: `Tap the numbers: head pillow, eyes, chest and abdomen, arms, leg support. ${K8('1131–1133')}`,
     gorunumler: [{ ad: 'From the side', resim: '../img/klinik/32a-pron-wilson.webp', en: 1024, boy: 683, noktalar: [
-      { x: 68, y: 278, ad: 'Head pillow', metin: `It supports the forehead, malar regions and chin; the eyes, nose and mouth lie free in the hollow. ${K8(1132)}` },
+      { x: 56, y: 281, ad: 'Head pillow', metin: `It supports the forehead, malar regions and chin; the eyes, nose and mouth lie free in the hollow. ${K8(1132)}` },
       { x: 102, y: 256, ad: 'Eye level', metin: `Taped shut. ${K8(1131)} Check often that there is no pressure on them. ${K8(1132)}` },
-      { x: 119, y: 302, ad: 'Endotracheal tube', metin: `Exits through the opening of the pillow. ${K8(1131)} It is disconnected from the circuit during the supine-to-prone turn so that it is not dislodged. ${K8(1131)}` },
+      { x: 121, y: 308, ad: 'Endotracheal tube', metin: `Exits through the opening of the pillow. ${K8(1131)} It is disconnected from the circuit during the supine-to-prone turn so that it is not dislodged. ${K8(1131)}` },
       { x: 218, y: 315, ad: 'Arm', metin: `Abduction does not exceed 90° and the elbow is slightly flexed and padded. ${K8(1133)} In the prone position, more abduction may be better tolerated. ${K8(1131)}` },
       { x: 371, y: 227, ad: 'Wilson frame', metin: `Supports the trunk on both sides, from the clavicles to the iliac crests. ${K8(1133)}` },
       { x: 381, y: 277, ad: 'Abdomen', metin: `Hangs freely; a rise in intra-abdominal and intrathoracic pressure is avoided. ${K8(1133)}` },

@@ -1,6 +1,52 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+
+  VIZ.kl05c_pe_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Derin venden pulmoner artere",
+    giris: "İki ayrı ölçekte çizilen bölgelerde trombüsün olası yolunu izleyin. [[K7 s. 1004–1005]]",
+    gorunumler: [{ ad: "Derin venden pulmoner artere", resim: 'img/klinik/05c-pe-kaynak.webp', en: 1024, boy: 1536,
+      noktalar: [
+        { x: 628, y: 1180, ad: "Femoral vende trombüs", metin: "Trombüs hastanın sol uyluğundaki derin vende gösterilmiştir. [[K7 s. 1004–1005]]" },
+        { x: 450, y: 754, ad: "İnferior vena kava", metin: "İliak venler birleşerek bu büyük vene açılır. [[K7 s. 1004–1005]]" },
+        { x: 342, y: 408, ad: "Sağ atriyum", metin: "Alt vücuttan dönen venöz kan bu boşluğa ulaşır. [[K7 s. 1004–1005]]" },
+        { x: 474, y: 535, ad: "Sağ ventrikül", metin: "Pulmoner damar yatağı tıkandığında sağ ventrikülün art yükü artar. [[K7 s. 1004–1005]]" },
+        { x: 556, y: 267, ad: "Eyer embolisi", metin: "Pıhtı, pulmoner arterin iki ana dala ayrıldığı noktaya oturur. [[K7 s. 1004–1005]]" },
+        { x: 934, y: 586, ad: "Periferik kama biçimli alan", metin: "Koyu alan olası bir pulmoner infarktı temsil eder. [[K7 s. 1004–1005]]" }
+      ]
+    }]
+  });
+
+  VIZ.kl05c_lap_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Laparoskopi düzeneği",
+    giris: "Hava yolundan başlayarak insuflasyon hattını ve masa eğimini inceleyin. [[K7 s. 1010–1011]]",
+    gorunumler: [{ ad: "Laparoskopi düzeneği", resim: 'img/klinik/05c-laparoskopi.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 148, y: 306, ad: "Trakeal tüp ve devre", metin: "Ağızdan çıkan tüp solunum devresine bağlanır. [[K7 s. 1010–1011]]" },
+        { x: 84, y: 298, ad: "Nazogastrik tüp", metin: "Burundan çıkan ince hattı solunum devresinden ayırt edin. [[K7 s. 1010–1011]]" },
+        { x: 424, y: 172, ad: "Laparoskop", metin: "Optik sistem orta porttan karına girer. [[K7 s. 1010–1011]]" },
+        { x: 358, y: 190, ad: "Yardımcı trokar", metin: "Aletler için ayrı girişler bulunur. [[K7 s. 1010–1011]]" },
+        { x: 586, y: 296, ad: "İnsuflasyon hattı", metin: "İnce hortum portu insuflatöre bağlar. [[K7 s. 1010–1011]]" },
+        { x: 884, y: 314, ad: "İnsuflatör", metin: "Karın boşluğuna verilen gazın akımını ve basıncını düzenler. [[K7 s. 1010–1011]]" },
+        { x: 676, y: 272, ad: "Baş aşağı masa eğimi", metin: "Görüntüde baş ucu ayak ucundan daha aşağıdadır. [[K7 s. 1010–1011]]" }
+      ]
+    }]
+  });
+
+  VIZ.kl05c_olgu_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "CO₂ embolisi olgusunda pozisyon",
+    giris: "Olgudaki sol lateral ve baş aşağı konumu inceleyin. Eğim şematiktir. [[K7 s. 1013]]",
+    gorunumler: [{ ad: "CO₂ embolisi olgusunda pozisyon", resim: 'img/klinik/05c-co2-emboli-pozisyon.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 420, y: 400, ad: "Sol lateral dekübit", metin: "Sol taraf masaya dönük, sağ omuz üsttedir. [[K7 s. 1013]]" },
+        { x: 470, y: 304, ad: "Karın duvarı", metin: "Olguda insuflasyon durdurulmuş ve pnömoperitonyum boşaltılmıştır. [[K7 s. 1013]]" },
+        { x: 298, y: 382, ad: "Venöz kateter hattı", metin: "Enjektör mevcut kateterden aspirasyon girişimini temsil eder. [[K7 s. 1013]]" },
+        { x: 194, y: 422, ad: "Solunum devresi", metin: "Trakeal tüp ağız hizasında devreye bağlanır. [[K7 s. 1013]]" },
+        { x: 726, y: 294, ad: "Masanın eğimi", metin: "Masanın baş ucu solda ve daha aşağıdadır. [[K7 s. 1013]]" }
+      ]
+    }]
+  });
+
   const RM = window.VIZ_YARDIM.RM;
   const PI = Math.PI;
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));

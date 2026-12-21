@@ -84,6 +84,7 @@ ${kl17aSekil('bcis', 'Síndrome de implantación de cemento óseo (SICO)', 'En e
 </tbody></table></div></div>
 </div>
 <p>La elección entre prótesis cementada y no cementada sigue evolucionando según la articulación afectada, las características del paciente, la técnica quirúrgica y la aparición de nuevos diseños de implantes. [[K7 s. 1501]]</p>
+<div class="viz"><div class="viz-head"><h3>Fijación del vástago femoral</h3></div><div data-viz="kl17a_bcis_atlas22"></div><p class="viz-cap"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="kl17a-turnike"><h2>Torniquetes neumáticos: dolor, hemodinámica y efectos metabólicos</h2>
@@ -119,6 +120,7 @@ ${kl17aSekil('turnike', 'Efectos del torniquete neumático según la fase', 'Sel
 <li>Mantener la normotermia [[K7 s. 1502]]</li>
 </ul></div>
 </div>
+<div class="viz"><div class="viz-head"><h3>Sistema de torniquete neumático</h3></div><div data-viz="kl17a_turnike_atlas22"></div><p class="viz-cap"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="kl17a-fes"><h2>Síndrome de embolia grasa (SEG)</h2>
@@ -211,6 +213,7 @@ ${kl17aSekil('femur', 'Localización de la fractura de fémur proximal, pérdida
 <li><b>Fractura intracapsular desplazada.</b> Puede requerir fijación interna, hemiartroplastia o ATC. [[K7 s. 1508]] La hemiartroplastia y la ATC son más largas e invasivas que la mayoría de las demás intervenciones ortopédicas; suelen realizarse en decúbito lateral, producen más pérdida de sangre y mayores cambios hemodinámicos, sobre todo si se usa cemento, por lo que es imprescindible un acceso venoso que permita una transfusión rápida. [[K7 s. 1509]]</li>
 </ul></div>
 </div>
+<div class="viz"><div class="viz-head"><h3>Fémur proximal y cápsula articular</h3></div><div data-viz="kl17a_femur_atlas22"></div><p class="viz-cap"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="kl17a-p1"><h2>Part I · Verdadero/falso múltiple</h2>

@@ -94,7 +94,7 @@
         T(svg, 584, 72, 'Plazma', 'f69-s f69-b', 'middle'); T(svg, 584, 87, '3 L', 'f69-s', 'middle');
         S('line', { x1: 613, x2: 613, y1: 224, y2: 236, class: 'f69-bo-ln' }, svg);
         T(svg, 620, 250, 'Transsellüler · 1 L', 'f69-s f69-b', 'end'); T(svg, 620, 264, 'BOS, göz, eklem sıvısı', 'f69-s', 'end');
-        T(svg, 420, 232, 'hücre zarı (fosfolipit çift tabaka)', 'f69-s', 'end'); T(svg, 566, 232, 'kapiller endotel', 'f69-s', 'start');
+        T(svg, 420, 232, 'hücre zarı (fosfolipit çift tabaka)', 'f69-s', 'end'); T(svg, 540, 232, 'kapiller endotel', 'f69-s', 'start');
       } else {
         T(svg, 180, 156, 'Hücre içi sıvı · 28 L', 'f69-t f69-b', 'middle');
         T(svg, 180, 282, 'İnterstisyel · 10 L', 'f69-t f69-b', 'middle');
@@ -767,7 +767,7 @@
       dus: { pkt: ['out', '%60 emilir'], kalin: ['out', '%30 emilir'], dkt: ['out', '≈ %2–3 emilir'], tk: ['out', '≈ %5–7 emilir'], at: 1, lab: '≈ %1 atılır' },
     };
     return mount(el, (dar) => {
-      const W = dar ? 360 : 640, H = dar ? 470 : 342;
+      const W = dar ? 360 : 640, H = dar ? 470 : 368;
       const svg = svgRoot(W, H, 'Böbrekte K⁺: proksimal emilim sabit, distal işlem K⁺ durumuna göre yön değiştirir', dar, el);
       const nf = nefronCiz(svg, dar), P = nf.P, ov = S('g', {}, svg), side = S('g', {}, svg);
       const AN = { pkt: [119, 66, 0, -1], kalin: [205, 150, 1, 0], dkt: [265, 94, 0, -1], tk: [345, 170, 1, 0] };

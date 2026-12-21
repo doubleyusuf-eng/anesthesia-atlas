@@ -709,8 +709,8 @@
     baslik: 'Diferencia entre la sección de una aguja hueca y de una maciza en un pinchazo',
     giris: 'Las agujas huecas (hipodérmicas) conllevan más riesgo que las macizas (quirúrgicas) por el mayor inóculo posible. [[K7 s. 2365]]',
     gorunumler: [{ ad: 'Comparación de agujas y secciones', resim: '../img/klinik/27d-igne.webp', en: 1024, boy: 683, noktalar: [
-      { x: 398, y: 374, ad: '1. Punta biselada (bisel)', metin: 'Es la punta de la aguja hueca (hipodérmica); como la luz puede contener sangre, el posible inóculo es mayor que con la aguja maciza. [[K7 s. 2365]]' },
-      { x: 434, y: 388, ad: '2. Luz con sangre', metin: 'La aguja hueca conlleva más riesgo que la aguja maciza (quirúrgica) por el mayor inóculo posible. [[K7 s. 2365]]' },
+      { x: 468, y: 382, ad: '1. Punta biselada (bisel)', metin: 'Es la punta de la aguja hueca (hipodérmica); como la luz puede contener sangre, el posible inóculo es mayor que con la aguja maciza. [[K7 s. 2365]]' },
+      { x: 426, y: 352, ad: '2. Luz con sangre', metin: 'La aguja hueca conlleva más riesgo que la aguja maciza (quirúrgica) por el mayor inóculo posible. [[K7 s. 2365]]' },
       { x: 138, y: 254, ad: '3. Cono de la aguja (conector)', metin: 'Es el extremo posterior de la aguja hueca; los guantes y los sistemas sin aguja o con protección reducen algunas lesiones (no todas). [[K7 s. 2365]]' },
       { x: 680, y: 376, ad: '4. Aguja de sutura maciza curva', metin: 'El posible inóculo de la aguja maciza (quirúrgica) es menor; tras el pinchazo, lo primero es limpiar la herida e informar a la autoridad correspondiente de la institución. [[K7 s. 2365]]' },
       { x: 842, y: 224, ad: '5. Unión con el hilo', metin: 'Extremo de la aguja quirúrgica maciza en el que se une al hilo. [[K7 s. 2365]]' },

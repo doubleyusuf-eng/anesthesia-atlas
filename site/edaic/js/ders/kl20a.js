@@ -639,7 +639,7 @@
     baslik: 'Apikal dört boşluk TTE penceresi ve diyastolik Doppler örnek hacimleri',
     giris: 'Kalınlaşmış sol ventrikülde transmitral akım (E/A) ve lateral anülüs doku Doppleri (E′) örnekleme noktalarını görmek için noktalara tıklayın. [[K7 s. 1736–1737]]',
     gorunumler: [{
-      ad: 'Apikal TTE kesiti', resim: 'img/klinik/20a-eko.webp', en: 1024, boy: 687,
+      ad: 'Apikal TTE kesiti', resim: 'img/klinik/20a-eko.webp', en: 1024, boy: 687, kirp: [266, 57, 488, 421],
       noktalar: [
         { x: 570, y: 182, ad: '1. Prob (apikal pencere)', metin: 'Kitap Doppler ölçümlerini (Şekil 43–2) verir; apikal pencere ve prob konumu atlasın çizimidir. [[K7 s. 1737]]' },
         { x: 535, y: 290, ad: '2. Sol ventrikül (kalınlaşmış duvar)', metin: 'Diyastolik disfonksiyonda ventrikül gevşeyemez, kompliyansı azalır ve dolum basınçları artar; duvar kalınlığı atlasın çizimidir. [[K7 s. 1736]]' },

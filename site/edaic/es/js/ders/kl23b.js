@@ -410,7 +410,7 @@
     baslik: 'Posición del paciente para el bloqueo interescalénico, referencias anatómicas superficiales y colocación de la sonda y la aguja',
     giris: 'Examine el borde posterior del esternocleidomastoideo a nivel del cricoides (C6), la vena yugular externa, la sonda lineal y la inserción de la aguja en plano desde el lado posterolateral. [[K7 s. 1878–1880]]',
     gorunumler: [{
-      ad: 'Colocación del paciente y de la sonda', resim: '../img/klinik/23b-interskalen-poz.webp', en: 1024, boy: 687,
+      ad: 'Colocación del paciente y de la sonda', resim: '../img/klinik/23b-interskalen-poz.webp', en: 1024, boy: 687, kirp: [99, 0, 791, 687],
       noktalar: [
         { x: 472, y: 232, ad: '1. Nivel del cartílago cricoides (C6)', metin: 'El plexo pasa entre los músculos escalenos anterior y medio a nivel del cartílago cricoides (C6); el surco interescalénico se palpa a este nivel. [[K7 s. 1878–1879]]' },
         { x: 450, y: 325, ad: '2. Músculo esternocleidomastoideo', metin: 'Pedir al paciente que levante y gire la cabeza contra resistencia hace más evidente la anatomía; en la ecografía el músculo se adelgaza en superficie hacia su borde posterior. [[K7 s. 1878–1879]]' },

@@ -199,7 +199,7 @@
   /* ================= 3, 6, 14. resimler ================= */
   VIZ.kl36d_boyun = (el) => SEKIL.cizim(el, {
     baslik: 'Landmarks in the neck and below the clavicle', giris: `Touch a number or a name; 3 and 4 show the entry projections, 5 the middle of the clavicle.${k8('832–834')}`,
-    gorunumler: [{ ad: 'From the front', resim: '../img/klinik/36d-boyun.webp', en: 1024, boy: 1024, noktalar: [
+    gorunumler: [{ ad: 'From the front', resim: '../img/klinik/36d-boyun.webp', en: 1024, boy: 1024, kirp: [106, 110, 752, 721], noktalar: [
       { x: 644, y: 351, ad: 'Cricoid cartilage', metin: `Marks the C6 level; the ultrasound probe is also held in an oblique transverse plane at this level.${k8(832)}` },
       { x: 551, y: 382, ad: 'Sternocleidomastoid', metin: `The interscalene needle enters just behind its lateral border.${k8(832)}` },
       { x: 429, y: 351, ad: 'Interscalene entry (Chassaignac’s tubercle)', metin: `Skin projection of the C6 transverse process. Classic direction is 80° to the skin, towards the middle of the clavicle, dorsal and slightly caudal; Borgeat directs it laterally.${k8(832)}` },

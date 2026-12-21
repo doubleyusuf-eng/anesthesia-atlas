@@ -67,7 +67,7 @@
       ad: 'Floor of the mouth, lateral view', resim: '../img/anatomi/06c-dil.webp', en: 1024, boy: 683,
       noktalar: [
         { x: 857, y: 285, ad: 'Lingual nerve', metin: 'The nerve runs forwards towards the side of the tongue. [[K5 s. 272]]' },
-        { x: 521, y: 492, ad: 'Wharton\'s duct', metin: 'The lingual nerve loops around this submandibular duct. [[K5 s. 272]]' },
+        { x: 514, y: 491, ad: 'Wharton\'s duct', metin: 'The lingual nerve loops around this submandibular duct. [[K5 s. 272]]' },
         { x: 560, y: 517, ad: 'Loop beneath the duct', metin: 'Running forwards, the nerve passes from the lateral to the medial side of the duct. [[K5 s. 272]]' },
         { x: 402, y: 314, ad: 'Branches to the tongue', metin: 'The terminal branches run just under the mucosa of the tongue. [[K5 s. 272]]' },
       ],

@@ -84,6 +84,7 @@ ${kl17aSekil('bcis', 'Bone cement implantation syndrome (BCIS)', 'In the longitu
 </tbody></table></div></div>
 </div>
 <p>The choice between cemented and uncemented prostheses continues to evolve according to the joint involved, patient characteristics, surgical technique and the emergence of new implant designs. [[K7 s. 1501]]</p>
+<div class="viz"><div class="viz-head"><h3>Femoral stem fixation</h3></div><div data-viz="kl17a_bcis_atlas22"></div><p class="viz-cap"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="kl17a-turnike"><h2>Pneumatic tourniquets: pain, haemodynamics and metabolic effects</h2>
@@ -119,6 +120,7 @@ ${kl17aSekil('turnike', 'Effects of the pneumatic tourniquet by phase', 'Select 
 <li>Maintaining normothermia [[K7 s. 1502]]</li>
 </ul></div>
 </div>
+<div class="viz"><div class="viz-head"><h3>Pneumatic tourniquet setup</h3></div><div data-viz="kl17a_turnike_atlas22"></div><p class="viz-cap"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="kl17a-fes"><h2>Fat embolism syndrome (FES)</h2>
@@ -211,6 +213,7 @@ ${kl17aSekil('femur', 'Proximal femur fracture site, occult blood loss and surgi
 <li><b>Displaced intracapsular fracture.</b> Internal fixation, hemiarthroplasty or THA may be required. [[K7 s. 1508]] Hemiarthroplasty and THA are longer and more invasive than most other orthopaedic procedures; they are generally performed in the lateral decubitus position, cause more blood loss and, especially when cement is used, greater haemodynamic changes, so venous access allowing rapid transfusion is essential. [[K7 s. 1509]]</li>
 </ul></div>
 </div>
+<div class="viz"><div class="viz-head"><h3>Proximal femur and joint capsule</h3></div><div data-viz="kl17a_femur_atlas22"></div><p class="viz-cap"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="kl17a-p1"><h2>Part I · Multiple true–false</h2>

@@ -552,7 +552,7 @@
     baslik: 'Anatomical levels in spinal cord injury',
     giris: 'By selecting the C3–5 and T12–L1 markers, compare the level that affects breathing with the frequently injured regions. [[K7 s. 1162]]',
     gorunumler: [{
-      resim: '../img/klinik/09b-omurga-duzey.webp', en: 1024, boy: 1536,
+      resim: '../img/klinik/09b-omurga-duzey.webp', en: 1024, boy: 1536, kirp: [94, 68, 840, 1380],
       noktalar: [
         { x: 381, y: 300, ad: 'C3–5 phrenic roots', metin: 'In injuries above C3–5, ventilatory support is needed. [[K7 s. 1162]]' },
         { x: 293, y: 859, ad: 'Diaphragm', metin: 'The diaphragm is innervated from the C3–5 level. [[K7 s. 1162]]' },

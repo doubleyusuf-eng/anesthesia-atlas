@@ -399,7 +399,7 @@
     gorunumler: [{
       ad: 'Bomba respiratoria',
       resim: '../img/klinik/10a-solunum-pompasi.webp',
-      en: 1024, boy: 1527,
+      en: 1024, boy: 1527, kirp: [110, 28, 820, 1220],
       noktalar: [
         { x: 500, y: 120, ad: 'Faringe', metin: 'La debilidad bulbar y de los músculos faríngeos predispone a la obstrucción de la vía aérea superior y a la apnea obstructiva del sueño. [[K7 s. 1182–1183]]' },
         { x: 500, y: 215, ad: 'Laringe', metin: 'La debilidad laríngea altera el habla, la tos y la protección de la vía aérea. [[K7 s. 1182]]' },

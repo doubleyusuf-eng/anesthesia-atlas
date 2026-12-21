@@ -23,9 +23,9 @@
           { x: 425, y: 250, ad: 'Bebek: oransal olarak büyük baş', metin: 'Bebekte baş, erişkine göre oransal olarak daha büyüktür [[K7 s. 1673]].' },
           { x: 160, y: 325, ad: 'Bebek: dar nazal pasajlar (~5 aya zorunlu burun solunumu)', metin: 'Dar burun geçitleri nedeniyle yenidoğan ve küçük bebekler yaklaşık 5 aylık olana dek zorunlu burun solunumu yapar [[K7 s. 1670, 1673]].' },
           { x: 190, y: 405, ad: 'Bebek: oransal olarak büyük dil', metin: 'Bebekte dil, erişkine göre oransal olarak daha büyüktür [[K7 s. 1673]].' },
-          { x: 245, y: 447, ad: 'Bebek: uzun epiglot', metin: 'Bebekte epiglot erişkine göre daha uzun; trakea ve boyun daha kısadır [[K7 s. 1673]].' },
+          { x: 245, y: 440, ad: 'Bebek: uzun epiglot', metin: 'Bebekte epiglot erişkine göre daha uzun; trakea ve boyun daha kısadır [[K7 s. 1673]].' },
           { x: 247, y: 492, ad: 'Bebek: yüksek anterior larinks (C4 düzeyi)', metin: 'Glottis bebekte C4 düzeyindeyken erişkinde C6 düzeyindedir; bu yüzden laringeal giriş daha yukarıda ve öndedir [[K7 s. 1673]].' },
-          { x: 252, y: 540, ad: 'Bebek: en dar nokta = krikoid kıkırdak (<5 yaş)', metin: '5 yaşın altında hava yolunun en dar yeri subglottik krikoid halkadır; küçük çap nedeniyle 1 mm ödem bile akımı çok düşürür [[K7 s. 1673]].' },
+          { x: 252, y: 547, ad: 'Bebek: en dar nokta = krikoid kıkırdak (<5 yaş)', metin: '5 yaşın altında hava yolunun en dar yeri subglottik krikoid halkadır; küçük çap nedeniyle 1 mm ödem bile akımı çok düşürür [[K7 s. 1673]].' },
           { x: 660, y: 395, ad: 'Erişkin: oransal olarak küçük dil', metin: 'Erişkinde dil oransal olarak daha küçük, burun geçitleri daha geniştir [[K7 s. 1673]].' },
           { x: 745, y: 500, ad: 'Erişkin: aşağı/posterior larinks (C6) ve glottis darlığı', metin: 'Erişkinde glottis C6 vertebra düzeyindedir ve hava yolunun en dar noktası ses telleri (glottis) açıklığıdır [[K7 s. 1673]].' },
           { x: 752, y: 650, ad: 'Erişkin: daha uzun trakea ve boyun', metin: 'Erişkinde trakea ve boyun daha uzun, trakea çapı daha geniştir; 1 mm mukoza ödemi kesit alanını bebektekinden daha az daraltır [[K7 s. 1673]].' }

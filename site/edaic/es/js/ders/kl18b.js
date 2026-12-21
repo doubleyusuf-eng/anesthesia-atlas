@@ -211,7 +211,7 @@
         ad: 'Corte sagital',
         resim: '../img/klinik/18b-epidural.webp',
         en: 1024,
-        boy: 765,
+        boy: 765, kirp: [145, 47, 724, 664],
         noktalar: [
           { x: 696, y: 240, ad: 'Piel y tejido subcutáneo', metin: 'Entrada por la línea media en L3–4 o L4–5; en la gestante, la profundidad media del espacio epidural lumbar desde la piel es de 6 cm [[K7 s. 1614]].' },
           { x: 660, y: 240, ad: 'Ligamento supraespinoso', metin: 'La mayoría de los clínicos prefiere el abordaje por la línea media y una minoría el paramediano [[K7 s. 1614]].' },
@@ -589,11 +589,11 @@
     gorunumler: [{
       ad: 'Comparación de las dos técnicas de PDR', resim: '../img/klinik/18b-lor-teknik.webp', en: 1024, boy: 687,
       noktalar: [
-        { x: 232, y: 403, ad: 'L3–4 por línea media', metin: 'La mayoría de los médicos defiende el abordaje por la línea media y una minoría elige la vía paramediana; colocar el catéter en el espacio L3–4 o L4–5 suele ser lo más adecuado para un bloqueo T10–S5. [[K7 s. 1614]]' },
+        { x: 244, y: 416, ad: 'L3–4 por línea media', metin: 'La mayoría de los médicos defiende el abordaje por la línea media y una minoría elige la vía paramediana; colocar el catéter en el espacio L3–4 o L4–5 suele ser lo más adecuado para un bloqueo T10–S5. [[K7 s. 1614]]' },
         { x: 176, y: 316, ad: 'Mano izq. sobre la espalda', metin: 'La mayoría de los anestesistas avanza la aguja epidural con la mano izquierda apoyada en la espalda de la paciente (Figura 41–1A). [[K7 s. 1614–1615]]' },
-        { x: 202, y: 402, ad: 'Conector de Tuohy', metin: 'La aguja epidural se avanza con la mano izquierda; la profundidad media del espacio epidural en la paciente obstétrica es de unos 6 cm desde la piel. [[K7 s. 1614]]' },
-        { x: 165, y: 398, ad: 'Jeringa de vidrio para PDR con suero y burbuja de aire', metin: 'Se añade una burbuja de aire compresible a la jeringa de vidrio llena de suero estéril; moviendo el émbolo se comprueba que se desliza libremente sin pegarse a la pared. [[K7 s. 1614–1615]]' },
-        { x: 122, y: 400, ad: 'Émbolo con presión continua', metin: 'En la técnica de presión continua, se ejerce presión ininterrumpida sobre el émbolo de la jeringa de vidrio mientras se avanza la aguja. [[K7 s. 1614–1615]]' },
+        { x: 200, y: 391, ad: 'Conector de Tuohy', metin: 'La aguja epidural se avanza con la mano izquierda; la profundidad media del espacio epidural en la paciente obstétrica es de unos 6 cm desde la piel. [[K7 s. 1614]]' },
+        { x: 151, y: 403, ad: 'Jeringa de vidrio para PDR con suero y burbuja de aire', metin: 'Se añade una burbuja de aire compresible a la jeringa de vidrio llena de suero estéril; moviendo el émbolo se comprueba que se desliza libremente sin pegarse a la pared. [[K7 s. 1614–1615]]' },
+        { x: 101, y: 395, ad: 'Émbolo con presión continua', metin: 'En la técnica de presión continua, se ejerce presión ininterrumpida sobre el émbolo de la jeringa de vidrio mientras se avanza la aguja. [[K7 s. 1614–1615]]' },
         { x: 736, y: 384, ad: 'Alas de Weiss (panel derecho)', metin: 'En la técnica intermitente a dos manos, se sujetan las alas de la aguja de Weiss y se avanza la aguja unos milímetros (2–3 mm) cada vez; durante el avance se valora continuamente la resistencia mediante la retroalimentación táctil. [[K7 s. 1614–1615]]' },
         { x: 644, y: 402, ad: 'Jeringa de PDR llena de aire', metin: 'Entre los avances se comprueba la resistencia de la punta presionando de forma intermitente el émbolo de la jeringa llena de aire. Si se usa aire, se limita la cantidad: >2–3 mL de aire se asocian con analgesia parcheada o unilateral y con cefalea. [[K7 s. 1614–1615]]' },
         { x: 830, y: 215, ad: 'Posición sentada / flexión', metin: 'La posición sentada suele facilitar la identificación de la línea media y de la columna, sobre todo en la obesidad; en el segundo periodo puede aumentar la extensión sacra. [[K7 s. 1613]]' }

@@ -484,7 +484,7 @@
   VIZ.kl23c_parmak = (el) => SEKIL.cizim(el, { baslik: KL23C_RESIM.parmak.baslik, giris: KL23C_RESIM.parmak.giris,
     gorunumler: [{ ad: KL23C_RESIM.parmak.baslik, resim: '../img/klinik/23c-parmak.webp', en: 1024, boy: 820, noktalar: KL23C_RESIM.parmak.noktalar }] });
   VIZ.kl23c_pozisyon = (el) => SEKIL.cizim(el, { baslik: KL23C_RESIM.pozisyon.baslik, giris: KL23C_RESIM.pozisyon.giris,
-    gorunumler: [{ ad: KL23C_RESIM.pozisyon.baslik, resim: '../img/klinik/23c-pozisyon.webp', en: 1024, boy: 512, noktalar: KL23C_RESIM.pozisyon.noktalar }] });
+    gorunumler: [{ ad: KL23C_RESIM.pozisyon.baslik, resim: '../img/klinik/23c-pozisyon.webp', en: 1024, boy: 512, kirp: [66, 0, 892, 512], noktalar: KL23C_RESIM.pozisyon.noktalar }] });
   VIZ.kl23c_bier = (el) => SEKIL.cizim(el, { baslik: KL23C_RESIM.bier.baslik, giris: KL23C_RESIM.bier.giris,
     gorunumler: [{ ad: KL23C_RESIM.bier.baslik, resim: '../img/klinik/23c-bier.webp', en: 1024, boy: 410, noktalar: KL23C_RESIM.bier.noktalar }] });
 

@@ -1,6 +1,37 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+
+  VIZ.kl03b_karar_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Blood pressure measurement and examination',
+    giris: 'Compare seated and standing measurements. [[K7 s. 719–720]]',
+    gorunumler: [{ ad: 'Blood pressure measurement and examination', resim: '../img/klinik/03b-muayene.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 270, y: 194, ad: 'Seated measurement', metin: 'Identify the upper arm cuff and forearm support. [[K7 s. 719–720]]' },
+        { x: 716, y: 136, ad: 'Standing measurement', metin: 'The second reading shows the effect of standing up. [[K7 s. 719–720]]' },
+        { x: 184, y: 512, ad: 'Ophthalmoscope', metin: 'Fundoscopy allows inspection of the retinal vessels. [[K7 s. 719–720]]' },
+        { x: 586, y: 624, ad: 'Stethoscope', metin: 'Used to listen to the heart and lungs. [[K7 s. 719–720]]' },
+        { x: 788, y: 602, ad: 'ECG electrodes', metin: 'Adhesive electrodes on the skin record cardiac electrical activity. [[K7 s. 719–720]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl03b_postop_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'High blood pressure in recovery',
+    giris: 'Match possible causes to the bedside findings. [[K7 s. 724]]',
+    gorunumler: [{ ad: 'High blood pressure in recovery', resim: '../img/klinik/03b-derlenme.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 284, y: 222, ad: 'Oxygen mask', metin: 'Check mask position and breathing. [[K7 s. 724]]' },
+        { x: 558, y: 232, ad: 'Pressure transducer', metin: 'Trace the pressure line from the wrist to the transducer. [[K7 s. 724]]' },
+        { x: 108, y: 144, ad: 'Monitor', metin: 'Interpret the blood pressure change alongside the heart rate. [[K7 s. 724]]' },
+        { x: 890, y: 78, ad: 'Intravenous fluid', metin: 'Review fluid administration and possible volume overload. [[K7 s. 724]]' },
+        { x: 432, y: 330, ad: 'Surgical dressing', metin: 'Assess pain and look for a wound haematoma. [[K7 s. 724]]' },
+        { x: 602, y: 578, ad: 'Urine bag', metin: 'Absent drainage warrants a check for bladder distension. [[K7 s. 724]]' },
+        { x: 520, y: 414, ad: 'Oximeter probe', metin: 'The finger probe monitors oxygen saturation. [[K7 s. 724]]' }
+      ]
+    }]
+  });
+
   const P = (S, d, fill, stroke, w = 2, ek = '') => `<path d="${d}" style="fill:${S.renk(fill)};stroke:${S.renk(stroke)};stroke-width:${w};stroke-linejoin:round;stroke-linecap:round${ek}"/>`;
   const boru = (S, pts, c, w) => S.cizgi(pts, { renk: c, w }) + S.cizgi(pts, { renk: c + '-soft', w: w - 5 });
   const kesit = (pts, u) => {

@@ -389,7 +389,7 @@
     let G = null;
     const kur = (dar) => {
       const W = dar ? 360 : 600, X0 = dar ? 4 : 112, X1 = W - 6, WIN = dar ? 60 : 90;
-      const SER = [['f', 'Sueño, despertar', 20], ['ton', 'Tono faríngeo', 36], ['ak', 'Flujo de aire', 50], ['ca', 'Esfuerzo diafragmático', 46], ['s', 'SpO₂', 62]];
+      const SER = [['f', 'Sueño, despertar', 20], ['ton', 'Tono faríngeo', 36], ['ak', 'Flujo de aire', 50], ['ca', 'Esfuerzo del diafr.', 46], ['s', 'SpO₂', 62]];
       let y = 4; const LN = {}; let par = '';
       let yaz = '';
       SER.forEach(([k, ad, h]) => {

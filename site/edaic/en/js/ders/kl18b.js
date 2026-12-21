@@ -211,7 +211,7 @@
         ad: 'Sagittal section',
         resim: '../img/klinik/18b-epidural.webp',
         en: 1024,
-        boy: 765,
+        boy: 765, kirp: [145, 47, 724, 664],
         noktalar: [
           { x: 696, y: 240, ad: 'Skin and subcutaneous tissue', metin: 'Midline entry at L3–4 or L4–5; in parturients, the lumbar epidural space lies an average of 6 cm beneath the skin [[K7 s. 1614]].' },
           { x: 660, y: 240, ad: 'Supraspinous ligament', metin: 'Most clinicians prefer the midline approach, a minority the paramedian approach [[K7 s. 1614]].' },
@@ -589,11 +589,11 @@
     gorunumler: [{
       ad: 'Comparison of the two LOR techniques', resim: '../img/klinik/18b-lor-teknik.webp', en: 1024, boy: 687,
       noktalar: [
-        { x: 232, y: 403, ad: 'L3–4 midline entry site', metin: 'Most clinicians favour the midline approach and a minority choose the paramedian route; placing the catheter at the L3–4 or L4–5 interspace is generally optimal for a T10–S5 block. [[K7 s. 1614]]' },
+        { x: 244, y: 416, ad: 'L3–4 midline entry site', metin: 'Most clinicians favour the midline approach and a minority choose the paramedian route; placing the catheter at the L3–4 or L4–5 interspace is generally optimal for a T10–S5 block. [[K7 s. 1614]]' },
         { x: 176, y: 316, ad: 'Left hand braced against the back', metin: 'Most anaesthetists advance the epidural needle with the left hand braced against the patient\'s back (Figure 41–1A). [[K7 s. 1614–1615]]' },
-        { x: 202, y: 402, ad: 'Tuohy needle hub', metin: 'The epidural needle is advanced with the left hand; the mean depth of the epidural space in an obstetric patient is about 6 cm from the skin. [[K7 s. 1614]]' },
-        { x: 165, y: 398, ad: 'Glass LOR syringe with saline + air bubble', metin: 'A compressible air bubble is added to a glass syringe filled with sterile saline; the plunger is moved to confirm that it moves freely and does not stick to the wall. [[K7 s. 1614–1615]]' },
-        { x: 122, y: 400, ad: 'Plunger under continuous pressure', metin: 'In the continuous-pressure technique, uninterrupted pressure is applied to the plunger of the glass syringe while the needle is advanced. [[K7 s. 1614–1615]]' },
+        { x: 200, y: 391, ad: 'Tuohy needle hub', metin: 'The epidural needle is advanced with the left hand; the mean depth of the epidural space in an obstetric patient is about 6 cm from the skin. [[K7 s. 1614]]' },
+        { x: 151, y: 403, ad: 'Glass LOR syringe with saline + air bubble', metin: 'A compressible air bubble is added to a glass syringe filled with sterile saline; the plunger is moved to confirm that it moves freely and does not stick to the wall. [[K7 s. 1614–1615]]' },
+        { x: 101, y: 395, ad: 'Plunger under continuous pressure', metin: 'In the continuous-pressure technique, uninterrupted pressure is applied to the plunger of the glass syringe while the needle is advanced. [[K7 s. 1614–1615]]' },
         { x: 736, y: 384, ad: 'Weiss wings (right panel)', metin: 'In the two-handed intermittent technique, the needle is held by the wings of the Weiss needle and advanced a few mm (2–3 mm) at a time; while advancing, resistance is continuously assessed through tactile feedback. [[K7 s. 1614–1615]]' },
         { x: 644, y: 402, ad: 'Air-filled LOR syringe', metin: 'Between advances, the resistance at the tip is tested by intermittently pressing the plunger of the air-filled syringe. If air is used, its volume is limited: >2–3 mL of air is associated with patchy or unilateral analgesia and headache. [[K7 s. 1614–1615]]' },
         { x: 830, y: 215, ad: 'Sitting position / flexion', metin: 'The sitting position often makes it easier to identify the midline and the spine, especially in obese patients; it may increase sacral spread in the second stage. [[K7 s. 1613]]' }

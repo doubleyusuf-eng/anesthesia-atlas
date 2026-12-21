@@ -48,8 +48,8 @@
   VIZ.kl02c_oral_res = el => SEKIL.cizim(el, {
     baslik: 'Position of the curved blade in the vallecula',
     giris: 'Advance from the blade tip towards the epiglottis and the vocal cords. [[K7 s. 602]]',
-    gorunumler: [{ ad: 'Sagittal section', resim: '../img/klinik/02c-laringoskopi.webp', en: 1024, boy: 683,
-      noktalar: noktalar('oral_res', [[451,426],[503,404],[551,427],[421,329],[499,202],[664,96],[639,515]]) }]
+    gorunumler: [{ ad: 'Sagittal section', resim: '../img/klinik/02c-laringoskopi-v2.webp', en: 1024, boy: 683,
+      noktalar: noktalar('oral_res', [[649,347],[683,293],[656,441],[475,325],[318,142],[144,109],[746,503]]) }]
   });
   VIZ.kl02c_membran_res = el => SEKIL.cizim(el, {
     baslik: 'Cricothyroid membrane on the anterior neck',

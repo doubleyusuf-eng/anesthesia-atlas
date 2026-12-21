@@ -76,7 +76,7 @@
     const [s1x, s1y] = pol(C[0], C[1], 99, -40), [s2x, s2y] = pol(C[0], C[1], 99, 160);
     const SALG0 = [304, 70], SALG1 = pol(C[0], C[1], 76, -36);
     const [mx, my] = pol(C[0], C[1], 60, 238), [ex, ey] = pol(C[0], C[1], 60, 192), [bx, by] = pol(C[0], C[1], 76, 148), [ax, ay] = pol(C[0], C[1], 92, 42);
-    kutu.innerHTML = `<svg class="f47-svg" viewBox="0 0 380 336" role="img" aria-label="Cross-section of a brain capillary: lumen, endothelium, basement membrane, astrocyte foot processes">
+    kutu.innerHTML = `<svg class="f47-svg" viewBox="-26 0 428 336" role="img" aria-label="Cross-section of a brain capillary: lumen, endothelium, basement membrane, astrocyte foot processes">
       <rect class="f47-ecf-z" x="0" y="0" width="380" height="336" rx="10"/>
       ${tx(8, 326, 'brain ECF', 'f47-ts f47-c-ok')}
       <g class="f47-astro-w">

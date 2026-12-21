@@ -709,8 +709,8 @@
     baslik: 'Difference in cross-section between hollow and solid needles in a needlestick injury',
     giris: 'Hollow (hypodermic) needles carry a greater risk than solid (surgical) needles because of the potentially larger inoculum. [[K7 s. 2365]]',
     gorunumler: [{ ad: 'Needle and cross-section comparison', resim: '../img/klinik/27d-igne.webp', en: 1024, boy: 683, noktalar: [
-      { x: 398, y: 374, ad: '1. Bevel', metin: 'The tip of a hollow (hypodermic) needle; because the lumen can carry blood, the potential inoculum is larger than with a solid needle. [[K7 s. 2365]]' },
-      { x: 434, y: 388, ad: '2. Blood-filled lumen', metin: 'A hollow needle carries a greater risk than a solid (surgical) needle because of the potentially larger inoculum. [[K7 s. 2365]]' },
+      { x: 468, y: 382, ad: '1. Bevel', metin: 'The tip of a hollow (hypodermic) needle; because the lumen can carry blood, the potential inoculum is larger than with a solid needle. [[K7 s. 2365]]' },
+      { x: 426, y: 352, ad: '2. Blood-filled lumen', metin: 'A hollow needle carries a greater risk than a solid (surgical) needle because of the potentially larger inoculum. [[K7 s. 2365]]' },
       { x: 138, y: 254, ad: '3. Needle hub', metin: 'The rear end of the hollow needle; gloves and needleless or protected needle systems reduce some (not all) injuries. [[K7 s. 2365]]' },
       { x: 680, y: 376, ad: '4. Solid curved suture needle', metin: 'The potential inoculum of a solid (surgical) needle is smaller; after a stick, the first step is to clean the wound and inform the responsible authority in the institution. [[K7 s. 2365]]' },
       { x: 842, y: 224, ad: '5. Thread attachment', metin: 'The end of the solid surgical needle where the thread is attached. [[K7 s. 2365]]' },

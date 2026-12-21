@@ -1,6 +1,52 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+
+  VIZ.kl03c_pci_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Balon ve koroner stentler",
+    giris: "Üç kesitte plağın ve damar duvarının konumunu karşılaştırın. Kaplama yeşille gösterilmiştir. [[K7 s. 733]]",
+    gorunumler: [{ ad: "Balon ve koroner stentler", resim: 'img/klinik/03c-stent.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 478, y: 84, ad: "Anjiyoplasti balonu", metin: "Üst kesitte balon şişirilerek dar segment genişletiliyor. [[K7 s. 733]]" },
+        { x: 952, y: 122, ad: "Kılavuz tel", metin: "İnce tel balonun ucundan ileri uzanır. [[K7 s. 733]]" },
+        { x: 280, y: 122, ad: "İşaret bandı", metin: "İki bant balonun yerini belirlemeye yardım eder. [[K7 s. 733]]" },
+        { x: 432, y: 188, ad: "Aterom plağı", metin: "Sarı alanı balon ile damar duvarı arasında izleyin. [[K7 s. 733]]" },
+        { x: 450, y: 328, ad: "Çıplak metal stent", metin: "Ortadaki gümüş renkli ağ damar duvarını destekler. [[K7 s. 733]]" },
+        { x: 630, y: 558, ad: "İlaç salınımlı stent", metin: "Alt kesitte yeşil renk ilacı taşıyan kaplamayı temsil eder. [[K7 s. 733]]" },
+        { x: 112, y: 284, ad: "Damar duvarı", metin: "Kırmızı katmanlar lümeni çevreler. [[K7 s. 733]]" }
+      ]
+    }]
+  });
+
+  VIZ.kl03c_angina_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Anginada ağrı ve yayılımı",
+    giris: "Ön ve arka görünümde olası ağrı bölgelerini bulun. [[K7 s. 725–726]]",
+    gorunumler: [{ ad: "Anginada ağrı ve yayılımı", resim: 'img/klinik/03c-angina-yayilim.webp', en: 1024, boy: 683, kirp: [0, 0, 1024, 492],
+      noktalar: [
+        { x: 252, y: 232, ad: "Retrosternal bölge", metin: "Göğüste baskı sıklıkla sternumun arkasında hissedilir. [[K7 s. 725–726]]" },
+        { x: 256, y: 80, ad: "Boyun ve çene", metin: "Ağrı göğüsten boyna ve alt çeneye yayılabilir. [[K7 s. 725–726]]" },
+        { x: 426, y: 376, ad: "Sol kolun iç yüzü", metin: "Önden bakıldığında hastanın sol kolu sağınızda kalır. [[K7 s. 725–726]]" },
+        { x: 254, y: 376, ad: "Epigastriyum", metin: "Rahatsızlık sternumun altında, üst karında hissedilebilir. [[K7 s. 725–726]]" },
+        { x: 770, y: 206, ad: "Kürek kemikleri arası", metin: "Arka görünümde iki skapula arasındaki alana bakın. [[K7 s. 725–726]]" }
+      ]
+    }]
+  });
+
+  VIZ.kl03c_test_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Efor EKG’sinde izlem",
+    giris: "Şema test düzeneğini gösterir. Elektrot konumları temsilidir. [[K7 s. 736]]",
+    gorunumler: [{ ad: "Efor EKG’sinde izlem", resim: 'img/klinik/03c-efor-testi.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 534, y: 176, ad: "Göğüs elektrotları", metin: "Göğüsteki elektrotlardan çıkan kabloları izleyin. [[K7 s. 736]]" },
+        { x: 576, y: 122, ad: "Omuz bölgesi", metin: "Hareketli testte bazı elektrotlar gövdeye taşınır. [[K7 s. 736]]" },
+        { x: 626, y: 184, ad: "Kan basıncı manşonu", metin: "Üst koldaki manşonla efora kan basıncı yanıtı izlenir. [[K7 s. 736]]" },
+        { x: 410, y: 590, ad: "Koşu bandı", metin: "Hasta yürürken iş yükü kademeli olarak artırılabilir. [[K7 s. 736]]" },
+        { x: 110, y: 186, ad: "EKG monitörü", metin: "Efor sırasındaki elektriksel değişiklikler izlenir. [[K7 s. 736]]" },
+        { x: 880, y: 250, ad: "Defibrilatör", metin: "Sağdaki acil müdahale arabasının üzerinde yer alır. [[K7 s. 736]]" }
+      ]
+    }]
+  });
+
   const O = (id) => KL03C_OKUMA[id];
   const fm = (v, n = 2) => v.toFixed(n).replace('.', ',');
   const TAU = Math.PI * 2;

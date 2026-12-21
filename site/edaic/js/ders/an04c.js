@@ -45,7 +45,7 @@
         noktalar: [
           { x: 424, y: 273, ad: 'Median sinir', metin: 'Karpal tünelde retinakulumun derin yüzüne yakın seyreder. [[K5 s. 181]]' },
           { x: 536, y: 215, ad: 'Fleksör retinakulum', metin: 'Median sinir bu örtünün distalinde iki terminal dala ayrılır. [[K5 s. 182]]' },
-          { x: 822, y: 229, ad: 'Ulnar sinir', metin: 'Pisiformun hemen radiyalinde ve fleksör retinakulumun yüzeyinde yer alır. [[K5 s. 178]] [[K5 s. 180]]' },
+          { x: 828, y: 227, ad: 'Ulnar sinir', metin: 'Pisiformun hemen radiyalinde ve fleksör retinakulumun yüzeyinde yer alır. [[K5 s. 178]] [[K5 s. 180]]' },
           { x: 780, y: 251, ad: 'Ulnar arter', metin: 'Bileğe kadar sinirin lateralinden gelir ve eşlikçi venleriyle retinakulumun yüzeyinden geçer. [[K5 s. 178]] [[K5 s. 184]]' },
           { x: 848, y: 324, ad: 'Pisiform', metin: 'Bilek çizgisindeki bu palpe edilebilir kemik, ulnar sinirin yüzey işaretidir. [[K5 s. 180]]' },
         ],

@@ -417,7 +417,7 @@
     gorunumler: [{
       ad: 'Üriner sistem ve kateter',
       resim: 'img/klinik/11a-uriner-sistem.webp',
-      en: 1024, boy: 687,
+      en: 1024, boy: 687, kirp: [130, 2, 788, 683],
       noktalar: [
         { x: 332, y: 168, ad: 'Böbrek korteksi', metin: 'Böbrek işlev bozukluğunun nedenlerinden biri glomerüler işlev bozukluğudur. [[K7 s. 1259]]' },
         { x: 342, y: 215, ad: 'Medüller piramit', metin: 'Nedenlerden bir diğeri tübüler işlev bozukluğudur; tübüler hasar belirteçleri Şekil 31–3’te toplanır. [[K7 s. 1259, 1264]]' },

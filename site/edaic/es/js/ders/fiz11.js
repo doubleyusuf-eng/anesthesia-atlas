@@ -123,7 +123,7 @@
             <g class="f11-tp-sabit">
               <text class="f11-ts f11-t-w f11-h" x="232" y="24">Zona de conducción</text>
               <text class="f11-ts f11-t-w f11-h" x="232" y="40">generaciones 0–16</text>
-              <text class="f11-ts f11-t-w f11-h" x="232" y="56">espacio muerto anatómico</text>
+              <text class="f11-ts f11-t-w f11-h" x="232" y="56">espacio muerto anat.</text>
             </g>
             <g class="f11-tp-dy"></g>
           </svg>

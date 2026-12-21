@@ -110,7 +110,8 @@ SAYFALAR['dersler/klinik/03b'] = {
 <div class="card"><h4>ECG e imagen</h4><p>El ECG es con frecuencia normal; en la hipertensión de larga evolución pueden verse isquemia, anomalías de la conducción, infarto antiguo, HVI o sobrecarga. [[K7 s. 720]] Un ECG normal no descarta la EAC ni la HVI, ni un tamaño cardiaco normal en la radiografía descarta la hipertrofia. [[K7 s. 720]] La ecocardiografía es sensible para la HVI y evalúa la función sistólica y diastólica si hay signos de insuficiencia cardiaca; la radiografía de tórax rara vez es útil en el paciente asintomático y puede mostrar cardiomegalia o congestión vascular pulmonar. [[K7 s. 720]]</p></div>
 <div class="card"><h4>Laboratorio</h4><p>La función renal se mide con la creatinina sérica, y el potasio en quien toma diuréticos o digoxina y en la disfunción renal. [[K7 s. 720]] La hipopotasemia de 3–3,5 mEq/L es frecuente con diuréticos y no empeora el resultado; la reposición se hace solo si hay síntomas o si el paciente toma digoxina. [[K7 s. 720]] La hipomagnesemia es frecuente y puede causar arritmia perioperatoria; la hiperpotasemia aparece con los diuréticos ahorradores de potasio o los IECA, sobre todo en la disfunción renal. [[K7 s. 720]]</p></div>
 <div class="card"><h4>Preparación y premedicación</h4><p>Una bebida con hidratos de carbono la noche anterior y la mañana de la cirugía puede favorecer la estabilidad hemodinámica tras la inducción. [[K7 s. 719]] La hipertensión de «bata blanca» leve–moderada suele resolverse con un ansiolítico como el midazolam. [[K7 s. 720]]</p></div>
-</div></section>
+</div><div class="viz"><div class="viz-head"><h3>Medición de la presión arterial y exploración</h3></div><div data-viz="kl03b_karar_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl03b-induksiyon"><h2>Objetivo intraoperatorio e inducción</h2>
 <p class="intro">Por lo general, la presión arterial no debe variar más de un 20% respecto al valor preoperatorio. [[K7 s. 721]]</p>
@@ -162,7 +163,8 @@ SAYFALAR['dersler/klinik/03b'] = {
 <p>La presión se vigila de cerca en la unidad de recuperación y en el posoperatorio temprano. [[K7 s. 724]] Una elevación marcada y sostenida puede contribuir al hematoma de la herida y a la rotura de la línea de sutura vascular. [[K7 s. 724]]</p>
 <ul><li><b>Causas.</b> La hipertensión suele ser multifactorial: anomalías respiratorias, ansiedad y dolor, sobrecarga de volumen, distensión vesical o una combinación de ellas. [[K7 s. 724]]</li>
 <li><b>Tratamiento.</b> Se corrigen las causas contribuyentes y, si es necesario, se administra un antihipertensivo parenteral. [[K7 s. 724]] El labetalol intravenoso es útil en la hipertensión con taquicardia y los vasodilatadores, con frecuencia cardiaca lenta. [[K7 s. 724]]</li>
-<li><b>Fármacos orales.</b> Cuando el paciente puede tomar medicación por vía oral, se reinician los antihipertensivos preoperatorios. [[K7 s. 724]]</li></ul></section>
+<li><b>Fármacos orales.</b> Cuando el paciente puede tomar medicación por vía oral, se reinician los antihipertensivos preoperatorios. [[K7 s. 724]]</li></ul><div class="viz"><div class="viz-head"><h3>Hipertensión en reanimación</h3></div><div data-viz="kl03b_postop_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl03b-p1"><h2>Part I · Verdadero/falso múltiple</h2>
 <p>Valore cada afirmación por separado.</p>

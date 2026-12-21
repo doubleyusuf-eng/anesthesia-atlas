@@ -610,7 +610,7 @@
     baslik: 'Spinal epidural hematom ve apse: sagittal kesit karşılaştırması',
     giris: 'Posterior epidural aralıktaki kitle etkisini, basılan dural keseyi ve konus (L1) düzeyini karşılaştırın. [[K7 s. 1852–1853]]',
     gorunumler: [{
-      ad: 'Hematom vs Apse (T11–S1)', resim: 'img/klinik/22e-hematom-apse.webp', en: 1024, boy: 572,
+      ad: 'Hematom vs Apse (T11–S1)', resim: 'img/klinik/22e-hematom-apse.webp', en: 1024, boy: 572, kirp: [138, 0, 752, 572],
       noktalar: [
         { x: 292, y: 290, ad: '1. Epidural hematom', metin: 'Ani şiddetli bel/bacak ağrısı, motor güçsüzlük ve sfinkter kaybı yaratır; acil MR/BT ve dekompresyon gerekir. [[K7 s. 1852]]' },
         { x: 252, y: 305, ad: '2. Basılan dural kese', metin: 'Posterior epidural aralıktaki kitle dural keseyi ve sinir köklerini öne doğru sıkıştırarak iskemiye yol açar. [[K7 s. 1852]]' },

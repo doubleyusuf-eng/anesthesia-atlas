@@ -2,6 +2,51 @@
   'use strict';
   const VIZ = window.VIZ;
 
+  VIZ.kl17a_femur_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Fémur proximal y cápsula articular',
+    giris: 'Siga la inserción anterior de la cápsula para comparar los niveles de fractura. [[K7 s. 1506–1507]]',
+    gorunumler: [{ ad: 'Fémur proximal y cápsula articular', resim: '../img/klinik/17a-kalca-kapsul.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 514, y: 296, ad: 'Cabeza femoral', metin: 'La superficie articular redondeada se aloja en el acetábulo. [[K7 s. 1506–1507]]' },
+        { x: 362, y: 430, ad: 'Cuello femoral', metin: 'Una fractura transcervical atraviesa el cuello. [[K7 s. 1506–1507]]' },
+        { x: 438, y: 206, ad: 'Cápsula articular', metin: 'La capa azul translúcida representa la cápsula. [[K7 s. 1506–1507]]' },
+        { x: 184, y: 366, ad: 'Trocánter mayor', metin: 'Es la prominencia lateral del fémur. [[K7 s. 1506–1507]]' },
+        { x: 292, y: 536, ad: 'Línea intertrocantérica', metin: 'Siga la línea de inserción anterior de la cápsula. [[K7 s. 1506–1507]]' },
+        { x: 386, y: 638, ad: 'Trocánter menor', metin: 'Se sitúa bajo el cuello, en el lado medial. [[K7 s. 1506–1507]]' },
+        { x: 246, y: 774, ad: 'Región subtrocantérica', metin: 'Esta región queda por debajo del trocánter menor. [[K7 s. 1506–1507]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl17a_turnike_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Sistema de torniquete neumático',
+    giris: 'Siga la conexión entre el manguito y la unidad de control. [[K7 s. 1501]]',
+    gorunumler: [{ ad: 'Sistema de torniquete neumático', resim: '../img/klinik/17a-turnike.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 186, y: 398, ad: 'Manguito del torniquete', metin: 'El manguito ancho rodea la parte proximal del muslo. [[K7 s. 1501]]' },
+        { x: 328, y: 226, ad: 'Tubo de aire', metin: 'El tubo conecta el manguito con la fuente de presión. [[K7 s. 1501]]' },
+        { x: 548, y: 124, ad: 'Unidad de control', metin: 'La unidad regula la presión del manguito. [[K7 s. 1501]]' },
+        { x: 716, y: 450, ad: 'Extremidad distal', metin: 'Observe la zona distal al manguito y la posición de la rodilla. [[K7 s. 1501]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl17a_bcis_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Fijación del vástago femoral',
+    giris: 'El vástago cementado está a la izquierda y el no cementado a la derecha. Los colores son esquemáticos. [[K7 s. 1500]]',
+    gorunumler: [{ ad: 'Fijación del vástago femoral', resim: '../img/klinik/17a-kalca-protezi.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 252, y: 372, ad: 'Vástago femoral', metin: 'El vástago metálico penetra en el canal medular. [[K7 s. 1500]]' },
+        { x: 206, y: 264, ad: 'Manto de cemento', metin: 'La capa turquesa representa el cemento entre el vástago y el hueso. [[K7 s. 1500]]' },
+        { x: 132, y: 220, ad: 'Hueso esponjoso', metin: 'Observe el patrón trabecular de la metáfisis. [[K7 s. 1500]]' },
+        { x: 240, y: 932, ad: 'Canal medular', metin: 'Siga el canal por debajo de la punta del vástago. [[K7 s. 1500]]' },
+        { x: 732, y: 328, ad: 'Superficie porosa', metin: 'La porción rugosa del vástago derecho contacta directamente con el hueso. [[K7 s. 1500]]' },
+        { x: 884, y: 96, ad: 'Cabeza protésica', metin: 'La cabeza esférica se asienta en el cuello de la prótesis. [[K7 s. 1500]]' }
+      ]
+    }]
+  });
+
+
   /* ---------- ortak çizim yardımcıları ---------- */
   const P = (S, d, o = {}) => `<path d="${d}" style="fill:${S.renk(o.f || 'none')};stroke:${S.renk(o.s || 'ink')};stroke-width:${o.w ?? 1.6};opacity:${o.op ?? 1};stroke-linejoin:round;stroke-linecap:round${o.kesik ? ';stroke-dasharray:6 5' : ''}"/>`;
   const G = (x, y, k, ic) => `<g transform="translate(${x},${y}) scale(${k})">${ic}</g>`;

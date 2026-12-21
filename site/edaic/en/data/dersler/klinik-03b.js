@@ -110,7 +110,8 @@ SAYFALAR['dersler/klinik/03b'] = {
 <div class="card"><h4>ECG and imaging</h4><p>The ECG is often normal; with a long history it may show ischaemia, a conduction abnormality, an old infarct, LVH or strain. [[K7 s. 720]] A normal ECG does not exclude CAD or LVH, and a normal heart size on the chest film does not exclude hypertrophy. [[K7 s. 720]] Echocardiography is sensitive for LVH and assesses systolic and diastolic function in a patient with signs of heart failure; a chest film is rarely useful in an asymptomatic patient, and may show cardiomegaly or pulmonary vascular congestion. [[K7 s. 720]]</p></div>
 <div class="card"><h4>Laboratory</h4><p>Renal function is assessed with serum creatinine; potassium is measured in those taking a diuretic or digoxin and in renal impairment. [[K7 s. 720]] Hypokalaemia of 3–3.5 mEq/L is common with diuretics and does not worsen outcome; replacement is given only if the patient is symptomatic or taking digoxin. [[K7 s. 720]] Hypomagnesaemia is common and can cause perioperative arrhythmia; hyperkalaemia is seen in those taking a potassium-sparing diuretic or an ACEI, especially with renal impairment. [[K7 s. 720]]</p></div>
 <div class="card"><h4>Preparation and premedication</h4><p>A carbohydrate drink given the night before and on the morning of surgery may support haemodynamic stability after induction. [[K7 s. 719]] Mild to moderate “white-coat” hypertension often resolves with an anxiolytic such as midazolam. [[K7 s. 720]]</p></div>
-</div></section>
+</div><div class="viz"><div class="viz-head"><h3>Blood pressure measurement and examination</h3></div><div data-viz="kl03b_karar_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl03b-induksiyon"><h2>Intraoperative target and induction</h2>
 <p class="intro">Arterial pressure should generally be kept within 20% of the preoperative level. [[K7 s. 721]]</p>
@@ -162,7 +163,8 @@ SAYFALAR['dersler/klinik/03b'] = {
 <p>Pressure is closely monitored in the recovery unit and in the early postoperative period. [[K7 s. 724]] A marked and sustained rise can contribute to wound haematoma and disruption of a vascular suture line. [[K7 s. 724]]</p>
 <ul><li><b>Causes.</b> Often multifactorial: respiratory abnormalities, anxiety and pain, volume overload, bladder distension, or a combination of these. [[K7 s. 724]]</li>
 <li><b>Treatment.</b> Contributing causes are corrected, and a parenteral antihypertensive is given if necessary. [[K7 s. 724]] Intravenous labetalol is useful in hypertension with tachycardia, and vasodilators with a slow heart rate. [[K7 s. 724]]</li>
-<li><b>Oral drugs.</b> Preoperative antihypertensives are restarted once the patient can take drugs by mouth. [[K7 s. 724]]</li></ul></section>
+<li><b>Oral drugs.</b> Preoperative antihypertensives are restarted once the patient can take drugs by mouth. [[K7 s. 724]]</li></ul><div class="viz"><div class="viz-head"><h3>High blood pressure in recovery</h3></div><div data-viz="kl03b_postop_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl03b-p1"><h2>Part I · Multiple true–false</h2>
 <p>Evaluate each statement separately.</p>

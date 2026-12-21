@@ -45,7 +45,7 @@
         noktalar: [
           { x: 424, y: 273, ad: 'Nervio mediano', metin: 'En el túnel carpiano discurre cerca de la cara profunda del retináculo. [[K5 s. 181]]' },
           { x: 536, y: 215, ad: 'Retináculo flexor', metin: 'El nervio mediano se divide en dos ramas terminales distalmente a esta cubierta. [[K5 s. 182]]' },
-          { x: 822, y: 229, ad: 'n. cubital', metin: 'Se sitúa inmediatamente en el lado radial del pisiforme y sobre la superficie del retináculo flexor. [[K5 s. 178]] [[K5 s. 180]]' },
+          { x: 828, y: 227, ad: 'n. cubital', metin: 'Se sitúa inmediatamente en el lado radial del pisiforme y sobre la superficie del retináculo flexor. [[K5 s. 178]] [[K5 s. 180]]' },
           { x: 780, y: 251, ad: 'a. cubital', metin: 'Llega a la muñeca por el lado lateral del nervio y pasa sobre la superficie del retináculo con sus venas acompañantes. [[K5 s. 178]] [[K5 s. 184]]' },
           { x: 848, y: 324, ad: 'Pisiforme', metin: 'Este hueso palpable en el pliegue de la muñeca es la referencia superficial del nervio cubital. [[K5 s. 180]]' },
         ],

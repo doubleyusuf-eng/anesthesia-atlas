@@ -47,7 +47,7 @@
     baslik: 'Course of the phrenic nerves through the diaphragm',
     giris: 'In the view from the front, the patient\'s right is on the left of the picture. Follow the yellow nerves from the thoracic surface to their terminal branches on the abdominal surface. [[K5 s. 75]]',
     gorunumler: [{ ad: 'From the front · partial section', resim: '../img/anatomi/01f-frenik.webp', en: 1024, boy: 683, noktalar: [
-      { x: 300, y: 294, ad: 'Right phrenic nerve', metin: 'The main nerve pierces the central tendon lateral to the inferior vena cava. [[K5 s. 75]]' },
+      { x: 293, y: 296, ad: 'Right phrenic nerve', metin: 'The main nerve pierces the central tendon lateral to the inferior vena cava. [[K5 s. 75]]' },
       { x: 331, y: 258, ad: 'Inferior vena cava', metin: 'Some fibres of the right phrenic nerve may pass through the caval opening with the vein. [[K5 s. 75]]' },
       { x: 616, y: 276, ad: 'Pericardial attachment', metin: 'To find where the left nerve passes, follow the edge where the pericardium attaches to the diaphragm. [[K5 s. 75]]' },
       { x: 709, y: 345, ad: 'Left phrenic nerve', metin: 'The left nerve pierces the muscular part of the diaphragm about 1 cm lateral to the pericardial attachment. [[K5 s. 75]]' },

@@ -486,7 +486,7 @@
     baslik: 'Sphenoid sinus, sellar floor and pituitary',
     giris: 'As you move from the sinus cavity towards the pituitary, identify the intervening bony boundary and adjacent structures. [[K7 s. 1139–1140]]',
     gorunumler: [
-      { ad: 'Sagittal section', resim: '../img/klinik/08c-sella-sagittal.webp', en: 1024, boy: 765,
+      { ad: 'Sagittal section', resim: '../img/klinik/08c-sella-sagittal.webp', en: 1024, boy: 765, kirp: [182, 92, 720, 544],
         noktalar: [
           { x: 608, y: 350, ad: 'Sphenoid sinus', metin: 'In the transsphenoidal procedure, the surgeon reaches the sella through the roof of the sphenoid sinus. [[K7 s. 1140]]' },
           { x: 645, y: 338, ad: 'Sellar floor', metin: 'The sellar floor, reached by passing through the sinus roof, is the thin bony boundary beneath the gland. [[K7 s. 1139–1140]]' },

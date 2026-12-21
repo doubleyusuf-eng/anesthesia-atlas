@@ -679,7 +679,7 @@
     let s = '';
     // beyin sapı
     s += rc(G.med[0], G.med[1], G.med[2] - G.med[0], G.med[3] - G.med[1], { f: 'chip', s: 'ink', sw: 2, rx: 26, op: 0.9 });
-    s += tx((G.med[0] + G.med[2]) / 2, G.med[3] + (nar ? 14 : 14), 'Tronco encefálico (bulbo) · barrera hematoencefálica', { c: 'muted', fs: 11 });
+    s += tx((G.med[0] + G.med[2]) / 2, G.med[3] + (nar ? 14 : 14), 'Bulbo raquídeo · barrera hematoencefálica', { c: 'muted', fs: 11 });
     s += pg(G.wedge, { f: 'ink', s: 'ink', op: 0.85 });
     s += tx(G.wedge[1][0] + (nar ? 4 : 10), G.wedge[0][1] + 8, 'IV ventrículo', { a: 'start', c: 'muted', fs: 11 });
     // KTB + damar
@@ -847,7 +847,7 @@
         const f = RM ? 0.7 : cl((T - 0.6) / 3, 0, 1);
         s += dots(path, 0, 6, 'warn', { f, r: 4 }) + tx(94, 190, 'contenido hacia arriba|(peristalsis inversa)', { fs: 11, c: 'warn', b: 1 });
       }
-      sv.innerHTML = svgW(360, 440, 'Corte lateral del tronco: cabeza, esófago, pulmones, diafragma, estómago y pared abdominal; las tres fases del vómito', s, 440);
+      sv.innerHTML = svgW(388, 440, 'Corte lateral del tronco: cabeza, esófago, pulmones, diafragma, estómago y pared abdominal; las tres fases del vómito', s, 440);
       const th = ph === 0 ? 15 : ph === 1 ? 35 + 40 * pulse : 80, ab = ph === 0 ? 15 : ph === 1 ? 30 + 35 * pulse : 40 + 60 * sud;
       const pH = ph === 0 ? 15 : ph === 1 ? 15 + 45 * ez(cl(T / 3, 0, 1)) : 62;
       setBar(el, 'th', th, niteller(th)); setBar(el, 'ab', ab, niteller(ab)); setBar(el, 'ph', pH, pH < 30 ? 'ácido' : 'sube');

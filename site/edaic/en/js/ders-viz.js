@@ -249,7 +249,7 @@
       { x: 200, y: 38, k: 'Variable: PaCO₂', s: ['set point ' + fmt(SP) + ' kPa'] },
       { x: 312, y: 150, k: 'Sensor', s: ['medullary centre', 'chemoreceptors'] },
       { x: 200, y: 262, k: 'Control centre', s: ['medulla: solunum merkezi', 'compares with the set point'] },
-      { x: 88, y: 150, k: 'Effector', s: ['respiratory muscles:', 'tidal volume and respiratory rate ↑'] },
+      { x: 88, y: 150, k: 'Effector', s: ['respiratory muscles:', 'Tidal volume ↑ · RR ↑'] },
     ];
     const box = (n, i) => `<g class="fb-n" data-i="${i}"><rect x="${n.x - 88}" y="${n.y - 30}" width="176" height="${n.s.length > 1 ? 62 : 48}" rx="10"/><text x="${n.x}" y="${n.y - 10}" text-anchor="middle" class="fb-k">${n.k}</text>${n.s.map((s, j) => `<text x="${n.x}" y="${n.y + 7 + j * 14}" text-anchor="middle" class="fb-s">${s}</text>`).join('')}</g>`;
     const ARC = ['M282 52 Q330 80 318 112', 'M318 190 Q320 240 282 262', 'M118 262 Q78 240 82 190', 'M82 112 Q74 70 118 52'];
@@ -328,7 +328,7 @@
   /* ---------- Bölüm 1: pozitif geri bildirim ---------- */
   VIZ.pozitif = (el) => {
     const DONGU = {
-      dogum: { n: ['The baby\'s head stretches the cervix', 'Nerve impulses from the cervix to the brain', 'Oxytocin is released from the pituitary', 'Uterine contractions strengthen'], m: 'Oxytocin', renk: 'var(--c-clin)', artan: true,
+      dogum: { n: ['The baby\'s head stretches the cervix', 'Nerve signals from cervix to brain', 'Oxytocin is released from the pituitary', 'Uterine contractions strengthen'], m: 'Oxytocin', renk: 'var(--c-clin)', artan: true,
         son: '<b>The baby is born.</b> The cervix is no longer stretched and the cycle stops by itself. [[K1 s. 4]]', cap: 'With each cycle, oxytocin levels rise and contractions grow stronger, amplifying the initial stimulus. [[K1 s. 4]]' },
       kanama: { n: ['Arterial blood pressure falls', 'Organ blood flow falls', 'Tissue hypoxia', 'Vascular beds dilate'], m: 'Arterial pressure', renk: 'var(--crit)', artan: false,
         son: '<b>Vicious cycle.</b> Pathological positive feedback is uncontrolled and can be fatal. [[K1 s. 5]]', cap: 'Decompensated haemorrhage: with each turn the pressure falls a little further. [[K1 s. 5]]' },

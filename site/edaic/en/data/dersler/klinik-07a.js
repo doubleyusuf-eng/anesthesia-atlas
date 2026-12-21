@@ -180,7 +180,8 @@ ${kl07aSekil('ketamin', 'NMDA blockade by ketamine at the synapse (Figure 26–9
 <li><b>Droperidol.</b> Has little or no effect on CMRO₂ and minimally reduces CBF; although it was once one of the cornerstones of neuroanaesthesia with opioids, the risk of QT prolongation and fatal arrhythmia has limited its use. [[K7 s. 1094]]</li>
 <li><b>Naloxone and flumazenil.</b> Reversal of opioids with naloxone or of benzodiazepines with flumazenil may reverse the beneficial reductions in CBF and CMRO₂ and may precipitate withdrawal in chronic users. [[K7 s. 1094]]</li>
 </ul></div>
-</div></section>
+</div><div class="viz"><div class="viz-head"><h3>NMDA channel at the synapse</h3></div><div data-viz="kl07a_ketamin_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl07a-vazo"><h2>Vasopressors, vasodilators and neuromuscular blockers</h2>
 <p class="intro">The effects of vasoactive drugs and neuromuscular blockers on the brain depend on the integrity of autoregulation, the state of the blood–brain barrier (BBB), the change in blood pressure and the intubation response. [[K7 s. 1094–1095]]</p>
@@ -190,7 +191,8 @@ ${kl07aSekil('vazo', 'MAP, cerebral arteriole, blood–brain barrier (BBB) and N
 <li><b>Vasopressors.</b> When autoregulation is normal and the BBB is intact, vasopressors increase CBF only when mean arterial pressure is below 50–60 mmHg or above 150–160 mmHg. [[K7 s. 1094]] If autoregulation is absent, they increase CBF by raising CPP, and CMRO₂ generally changes in parallel with flow. [[K7 s. 1094]] When the BBB is impaired, the effect of β-adrenergic agents on the brain is enhanced, and central β₁-receptor stimulation raises CMRO₂ and CBF; β-adrenergic blockers, by contrast, generally have no direct effect on CMRO₂ or CBF. [[K7 s. 1094]] An excessive rise in blood pressure with any agent may impair the BBB, and falls in cardiac output also reduce CBF. [[K7 s. 1094]]</li>
 <li><b>Vasodilators.</b> In the absence of hypotension, most vasodilators increase CBF in a dose-dependent manner by causing cerebral vasodilatation; even when they lower blood pressure, CBF is generally maintained and may even increase. [[K7 s. 1094]] The resulting rise in CBV may raise ICP in patients with reduced intracranial compliance. [[K7 s. 1094]]</li>
 <li><b>Neuromuscular blockers (NMBs).</b> They have no direct effects on the brain but may produce important secondary effects: hypertension and histamine-mediated cerebral vasodilatation raise ICP, whereas systemic hypotension due to histamine release or ganglion blockade lowers CPP. [[K7 s. 1095]] Suxamethonium may cause a small rise in ICP that is usually clinically unimportant; although a small defasciculating dose of a nondepolarising NMB appears to attenuate this rise, it is considered unnecessary. [[K7 s. 1095]] Most rises in ICP after NMBs result from the hypertensive response to laryngoscopy and tracheal intubation during light anaesthesia, or from hypercapnia or hypoxaemia caused by prolonged apnoea. [[K7 s. 1095]]</li>
-</ul></section>
+</ul><div class="viz"><div class="viz-head"><h3>Blood–brain barrier integrity</h3></div><div data-viz="kl07a_vazo_atlas22"></div><p class="viz-cap"></p></div>
+</section>
 
 <section class="wrap blk ders-sec" id="kl07a-p1"><h2>Part I · Multiple true–false</h2>
 <p>Evaluate each statement separately.</p>

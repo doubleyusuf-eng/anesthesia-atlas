@@ -2,6 +2,51 @@
   'use strict';
   const VIZ = window.VIZ;
 
+  VIZ.kl17a_femur_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Proksimal femur ve eklem kapsülü",
+    giris: "Kırık düzeylerini düşünürken ön yüzde kapsülün uzandığı sınırı izleyin. [[K7 s. 1506–1507]]",
+    gorunumler: [{ ad: "Proksimal femur ve eklem kapsülü", resim: 'img/klinik/17a-kalca-kapsul.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 514, y: 296, ad: "Femur başı", metin: "Yuvarlak eklem yüzü asetabulum içinde yer alır. [[K7 s. 1506–1507]]" },
+        { x: 362, y: 430, ad: "Femur boynu", metin: "Transservikal kırık boyundan geçer. [[K7 s. 1506–1507]]" },
+        { x: 438, y: 206, ad: "Eklem kapsülü", metin: "Yarı saydam mavi örtü kapsülü gösterir. [[K7 s. 1506–1507]]" },
+        { x: 184, y: 366, ad: "Büyük trokanter", metin: "Femurun dış yanında belirgin bir çıkıntıdır. [[K7 s. 1506–1507]]" },
+        { x: 292, y: 536, ad: "İntertrokanterik hat", metin: "Ön yüzde kapsülün kemiğe tutunduğu hattı izleyin. [[K7 s. 1506–1507]]" },
+        { x: 386, y: 638, ad: "Küçük trokanter", metin: "Boynun altında, iç tarafta görülür. [[K7 s. 1506–1507]]" },
+        { x: 246, y: 774, ad: "Subtrokanterik bölge", metin: "Küçük trokanterin altında kalan bölgedir. [[K7 s. 1506–1507]]" }
+      ]
+    }]
+  });
+
+  VIZ.kl17a_turnike_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Pnömatik turnike düzeneği",
+    giris: "Manşon ile kontrol ünitesi arasındaki bağlantıyı izleyin. [[K7 s. 1501]]",
+    gorunumler: [{ ad: "Pnömatik turnike düzeneği", resim: 'img/klinik/17a-turnike.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 186, y: 398, ad: "Turnike manşonu", metin: "Geniş manşon uyluğun proksimaline sarılmıştır. [[K7 s. 1501]]" },
+        { x: 328, y: 226, ad: "Hava hortumu", metin: "Hortum manşonu basınç kaynağına bağlar. [[K7 s. 1501]]" },
+        { x: 548, y: 124, ad: "Kontrol ünitesi", metin: "Manşon basıncı bu üniteden ayarlanır. [[K7 s. 1501]]" },
+        { x: 716, y: 450, ad: "Distal ekstremite", metin: "Manşonun distalindeki alanı ve dizin konumunu inceleyin. [[K7 s. 1501]]" }
+      ]
+    }]
+  });
+
+  VIZ.kl17a_bcis_atlas22 = el => SEKIL.cizim(el, {
+    baslik: "Kalça protezinde sap tespiti",
+    giris: "Solda çimentolu, sağda çimentosuz sap yer alır. Renkler şematiktir. [[K7 s. 1500]]",
+    gorunumler: [{ ad: "Kalça protezinde sap tespiti", resim: 'img/klinik/17a-kalca-protezi.webp', en: 1024, boy: 1024,
+      noktalar: [
+        { x: 252, y: 372, ad: "Femoral sap", metin: "Metal sap femurun medüller kanalına uzanır. [[K7 s. 1500]]" },
+        { x: 206, y: 264, ad: "Çimento mantosu", metin: "Turkuaz tabaka sap ile kemik arasındaki çimentoyu gösterir. [[K7 s. 1500]]" },
+        { x: 132, y: 220, ad: "Süngerimsi kemik", metin: "Metafizdeki gözenekli kemik yapısına bakın. [[K7 s. 1500]]" },
+        { x: 240, y: 932, ad: "Medüller kanal", metin: "Sap ucunun altında devam eden kanalı izleyin. [[K7 s. 1500]]" },
+        { x: 732, y: 328, ad: "Gözenekli yüzey", metin: "Sağdaki sapın pürüzlü bölümü kemikle doğrudan temas eder. [[K7 s. 1500]]" },
+        { x: 884, y: 96, ad: "Protez başı", metin: "Küresel baş protez boynuna oturur. [[K7 s. 1500]]" }
+      ]
+    }]
+  });
+
+
   /* ---------- ortak çizim yardımcıları ---------- */
   const P = (S, d, o = {}) => `<path d="${d}" style="fill:${S.renk(o.f || 'none')};stroke:${S.renk(o.s || 'ink')};stroke-width:${o.w ?? 1.6};opacity:${o.op ?? 1};stroke-linejoin:round;stroke-linecap:round${o.kesik ? ';stroke-dasharray:6 5' : ''}"/>`;
   const G = (x, y, k, ic) => `<g transform="translate(${x},${y}) scale(${k})">${ic}</g>`;

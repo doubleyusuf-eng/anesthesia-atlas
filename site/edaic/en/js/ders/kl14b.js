@@ -537,7 +537,7 @@
     giris: 'Examine the parathyroid glands on the posterior surface of the thyroid and the recurrent laryngeal nerves and the appearance of the glottis on direct laryngoscopy. [[K7 s. 1418–1419]]',
     gorunumler: [
       {
-        ad: 'Posterior surface of the thyroid and associated nerves', resim: '../img/klinik/14b-tiroit-arka.webp', en: 1024, boy: 1024,
+        ad: 'Posterior surface of the thyroid and associated nerves', resim: '../img/klinik/14b-tiroit-arka.webp', en: 1024, boy: 1024, kirp: [106, 70, 818, 852],
         noktalar: [
           { x: 705, y: 590, ad: 'Right thyroid lobe', metin: 'Thyroidectomy is the operation in which this gland is removed; its complications are nerve palsy, wound haematoma and hypoparathyroidism. [[K7 s. 1418–1419]]' },
           { x: 318, y: 590, ad: 'Left thyroid lobe', metin: 'After thyroidectomy, a wound haematoma can compress the trachea and rapidly obstruct the airway; the sutures may need to be released immediately. [[K7 s. 1419]]' },

@@ -709,8 +709,8 @@
     baslik: 'İğne batması yaralanmasında içi boş ve dolu iğne kesiti farkı',
     giris: 'İçi boş (hipodermik) iğneler, olası daha büyük inokülum nedeniyle dolu (cerrahi) iğnelerden daha büyük risk taşır. [[K7 s. 2365]]',
     gorunumler: [{ ad: 'İğne ve kesit karşılaştırması', resim: 'img/klinik/27d-igne.webp', en: 1024, boy: 683, noktalar: [
-      { x: 398, y: 374, ad: '1. Eğimli uç (bevel)', metin: 'İçi boş (hipodermik) iğnenin ucudur; lümen kan taşıyabildiğinden olası inokülum dolu iğneden büyüktür. [[K7 s. 2365]]' },
-      { x: 434, y: 388, ad: '2. Kanlı lümen', metin: 'İçi boş iğne, olası daha büyük inokülum nedeniyle dolu (cerrahi) iğneden daha büyük risk taşır. [[K7 s. 2365]]' },
+      { x: 468, y: 382, ad: '1. Eğimli uç (bevel)', metin: 'İçi boş (hipodermik) iğnenin ucudur; lümen kan taşıyabildiğinden olası inokülum dolu iğneden büyüktür. [[K7 s. 2365]]' },
+      { x: 426, y: 352, ad: '2. Kanlı lümen', metin: 'İçi boş iğne, olası daha büyük inokülum nedeniyle dolu (cerrahi) iğneden daha büyük risk taşır. [[K7 s. 2365]]' },
       { x: 138, y: 254, ad: '3. İğne göbeği (hub)', metin: 'İçi boş iğnenin arka ucudur; eldiven ve iğnesiz ya da korumalı iğne sistemleri bazı (hepsi değil) yaralanmaları azaltır. [[K7 s. 2365]]' },
       { x: 680, y: 376, ad: '4. Dolu kıvrık sütür iğnesi', metin: 'Dolu (cerrahi) iğnenin olası inokülumu daha küçüktür; batma sonrası ilk iş yarayı temizlemek ve kurumdaki yetkiliyi bilgilendirmektir. [[K7 s. 2365]]' },
       { x: 842, y: 224, ad: '5. İplik bağlantısı', metin: 'Dolu cerrahi iğnenin ipliğe bağlandığı ucu. [[K7 s. 2365]]' },

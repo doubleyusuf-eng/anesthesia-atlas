@@ -269,9 +269,9 @@
   });
   VIZ.ag03a_organ = el=>SEKIL.cizim(el,resim('Respuesta al estrés','organ',1536,[
     [510,108,'Hipotálamo e hipófisis','Se activan el eje hipotálamo–hipófisis–corteza suprarrenal y el sistema simpatosuprarrenal.',1056],
-    [445,531,'Glándula suprarrenal','Aumentan los niveles de cortisol y catecolaminas.',1056],
+    [445,540,'Glándula suprarrenal','Aumentan los niveles de cortisol y catecolaminas.',1056],
     [551,408,'Corazón','Mientras aumenta la demanda de oxígeno, la constricción coronaria puede reducir el aporte.',1056],
-    [425,469,'Diafragma','La inhibición refleja del nervio frénico restringe la respiración.',1056],
+    [425,465,'Diafragma','La inhibición refleja del nervio frénico restringe la respiración.',1056],
     [509,710,'Intestino','La actividad simpática y los reflejos espinales pueden retrasar la recuperación de la motilidad.',1056],
     [511,249,'Médula espinal','Los reflejos segmentarios pueden aumentar el tono muscular y reducir la función del nervio frénico y los movimientos intestinales.',1055],
     [579,943,'Vena profunda','Cuando la coagulación aumenta y se suprime la fibrinólisis, puede aumentar el riesgo de trombosis venosa profunda.',1056]

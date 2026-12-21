@@ -1,6 +1,52 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+
+  VIZ.kl03c_pci_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Balón y stents coronarios',
+    giris: 'Compare la placa y la pared vascular en las tres vistas. El verde indica el recubrimiento. [[K7 s. 733]]',
+    gorunumler: [{ ad: 'Balón y stents coronarios', resim: '../img/klinik/03c-stent.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 478, y: 84, ad: 'Balón de angioplastia', metin: 'En la vista superior el balón inflado dilata el segmento estrecho. [[K7 s. 733]]' },
+        { x: 952, y: 122, ad: 'Guía coronaria', metin: 'La guía fina sobresale por la punta del balón. [[K7 s. 733]]' },
+        { x: 280, y: 122, ad: 'Banda marcadora', metin: 'Dos bandas ayudan a localizar el balón. [[K7 s. 733]]' },
+        { x: 432, y: 188, ad: 'Placa de ateroma', metin: 'Observe la zona amarilla entre el balón y la pared vascular. [[K7 s. 733]]' },
+        { x: 450, y: 328, ad: 'Stent metálico convencional', metin: 'La malla plateada central sostiene la pared vascular. [[K7 s. 733]]' },
+        { x: 630, y: 558, ad: 'Stent liberador de fármacos', metin: 'El verde representa la capa que libera el fármaco en la vista inferior. [[K7 s. 733]]' },
+        { x: 112, y: 284, ad: 'Pared vascular', metin: 'Las capas rojas rodean la luz. [[K7 s. 733]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl03c_angina_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Dolor anginoso e irradiación',
+    giris: 'Identifique las posibles zonas de dolor en las vistas anterior y posterior. [[K7 s. 725–726]]',
+    gorunumler: [{ ad: 'Dolor anginoso e irradiación', resim: '../img/klinik/03c-angina-yayilim.webp', en: 1024, boy: 683, kirp: [0, 0, 1024, 492],
+      noktalar: [
+        { x: 252, y: 232, ad: 'Región retroesternal', metin: 'La opresión suele sentirse detrás del esternón. [[K7 s. 725–726]]' },
+        { x: 256, y: 80, ad: 'Cuello y mandíbula', metin: 'El dolor puede irradiarse al cuello y la mandíbula. [[K7 s. 725–726]]' },
+        { x: 426, y: 376, ad: 'Cara medial del brazo izquierdo', metin: 'En la vista anterior, el brazo izquierdo del paciente queda a su derecha. [[K7 s. 725–726]]' },
+        { x: 254, y: 376, ad: 'Epigastrio', metin: 'Puede haber molestias en el abdomen superior, bajo el esternón. [[K7 s. 725–726]]' },
+        { x: 770, y: 206, ad: 'Región interescapular', metin: 'En la vista posterior, observe la zona entre las escápulas. [[K7 s. 725–726]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl03c_test_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Monitorización durante la prueba de esfuerzo',
+    giris: 'El esquema muestra el equipo de la prueba. Las posiciones de los electrodos son orientativas. [[K7 s. 736]]',
+    gorunumler: [{ ad: 'Monitorización durante la prueba de esfuerzo', resim: '../img/klinik/03c-efor-testi.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 534, y: 176, ad: 'Electrodos torácicos', metin: 'Siga los cables de los electrodos torácicos. [[K7 s. 736]]' },
+        { x: 576, y: 122, ad: 'Región del hombro', metin: 'Durante el esfuerzo, algunos electrodos se trasladan al tronco. [[K7 s. 736]]' },
+        { x: 626, y: 184, ad: 'Manguito de presión arterial', metin: 'El manguito permite seguir la presión arterial con el esfuerzo. [[K7 s. 736]]' },
+        { x: 410, y: 590, ad: 'Cinta de correr', metin: 'La carga puede aumentar por etapas mientras el paciente camina. [[K7 s. 736]]' },
+        { x: 110, y: 186, ad: 'Monitor de ECG', metin: 'El trazado muestra los cambios eléctricos durante el esfuerzo. [[K7 s. 736]]' },
+        { x: 880, y: 250, ad: 'Desfibrilador', metin: 'El equipo se encuentra en el carro de emergencias de la derecha. [[K7 s. 736]]' }
+      ]
+    }]
+  });
+
   const O = (id) => KL03C_OKUMA[id];
   const fm = (v, n = 2) => v.toFixed(n).replace('.', ',');
   const TAU = Math.PI * 2;

@@ -639,7 +639,7 @@
     baslik: 'Ventana apical de cuatro cámaras de la ETT y volúmenes de muestra del Doppler diastólico',
     giris: 'Haga clic en los puntos para ver los lugares de muestreo del flujo transmitral (E/A) y del Doppler tisular del anillo lateral (E′) en un ventrículo izquierdo engrosado. [[K7 s. 1736–1737]]',
     gorunumler: [{
-      ad: 'Corte apical de la ETT', resim: '../img/klinik/20a-eko.webp', en: 1024, boy: 687,
+      ad: 'Corte apical de la ETT', resim: '../img/klinik/20a-eko.webp', en: 1024, boy: 687, kirp: [266, 57, 488, 421],
       noktalar: [
         { x: 570, y: 182, ad: '1. Sonda (ventana apical)', metin: 'El libro da las mediciones Doppler (Figura 43–2); la ventana apical y la posición de la sonda son un dibujo del atlas. [[K7 s. 1737]]' },
         { x: 535, y: 290, ad: '2. Ventrículo izquierdo (pared engrosada)', metin: 'En la disfunción diastólica el ventrículo no puede relajarse, su distensibilidad disminuye y las presiones de llenado aumentan; el grosor de la pared es un dibujo del atlas. [[K7 s. 1736]]' },

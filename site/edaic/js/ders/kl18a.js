@@ -249,14 +249,14 @@
           ]
         },
         {
-          ad: 'Pelvis ve vajina ilişkisi', resim: 'img/klinik/18a-pudendal-pelvis.webp', en: 1024, boy: 687,
+          ad: 'Pelvis ve vajina ilişkisi', resim: 'img/klinik/18a-pudendal-pelvis.webp', en: 1024, boy: 687, kirp: [148, 36, 762, 573],
           noktalar: [
             { x: 600, y: 336, ad: 'İskial spina', metin: 'Transvajinal yaklaşımda iğne her iki tarafta iskial spinanın altına yerleştirilir. [[K7 s. 1609]]' },
             { x: 696, y: 295, ad: 'Sakrospinöz bağ', metin: 'İğne vajina mukozasını geçip sakrospinöz bağ boyunca 1–1,5 cm ilerletilir. [[K7 s. 1609]]' },
-            { x: 655, y: 398, ad: 'Pudendal sinir (S2–S4)', metin: 'Perinenin duyusunu pudendal sinirler (S2–S4) taşır; blok ikinci evrede perine anestezisi sağlar. [[K7 s. 1606]] [[K7 s. 1609]]' },
-            { x: 686, y: 412, ad: 'İnternal pudendal damarlar', metin: 'Enjeksiyon negatif iğne aspirasyonundan sonra yapılır; olası komplikasyonlar arasında intravasküler enjeksiyon vardır. [[K7 s. 1609]]' },
+            { x: 634, y: 411, ad: 'Pudendal sinir (S2–S4)', metin: 'Perinenin duyusunu pudendal sinirler (S2–S4) taşır; blok ikinci evrede perine anestezisi sağlar. [[K7 s. 1606]] [[K7 s. 1609]]' },
+            { x: 675, y: 392, ad: 'İnternal pudendal damarlar', metin: 'Enjeksiyon negatif iğne aspirasyonundan sonra yapılır; olası komplikasyonlar arasında intravasküler enjeksiyon vardır. [[K7 s. 1609]]' },
             { x: 430, y: 414, ad: 'İğne kılavuzu (Iowa trompeti)', metin: 'Kılavuz enjeksiyon derinliğini sınırlar. [[K7 s. 1609]]' },
-            { x: 604, y: 366, ad: 'Kılavuzdan çıkan iğne ucu (1–1,5 cm)', metin: 'Kılavuz ucundan yalnız 1–1,5 cm çıkan iğneyle 10 mL %1 lidokain veya %2 kloroprokain verilebilir. [[K7 s. 1609]]' },
+            { x: 637, y: 356, ad: 'Kılavuzdan çıkan iğne ucu (1–1,5 cm)', metin: 'Kılavuz ucundan yalnız 1–1,5 cm çıkan iğneyle 10 mL %1 lidokain veya %2 kloroprokain verilebilir. [[K7 s. 1609]]' },
             { x: 430, y: 290, ad: 'Vajina duvarı ve fetal baş', metin: 'Kılavuz fetüsü ve vajinayı iğneden korur. [[K7 s. 1609]]' }
           ]
         }

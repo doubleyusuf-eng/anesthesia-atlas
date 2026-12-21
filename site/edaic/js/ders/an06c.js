@@ -67,7 +67,7 @@
       ad: 'Ağız tabanı, yandan', resim: 'img/anatomi/06c-dil.webp', en: 1024, boy: 683,
       noktalar: [
         { x: 857, y: 285, ad: 'Lingual sinir', metin: 'Sinir dilin yanına doğru öne ilerler. [[K5 s. 272]]' },
-        { x: 521, y: 492, ad: 'Wharton kanalı', metin: 'Lingual sinir bu submandibular kanalın çevresini dolanır. [[K5 s. 272]]' },
+        { x: 514, y: 491, ad: 'Wharton kanalı', metin: 'Lingual sinir bu submandibular kanalın çevresini dolanır. [[K5 s. 272]]' },
         { x: 560, y: 517, ad: 'Kanalın altından dönüş', metin: 'Sinir öne giderken kanalın lateralinden medialine geçer. [[K5 s. 272]]' },
         { x: 402, y: 314, ad: 'Dile giden dallar', metin: 'Terminal dallar dil mukozasının hemen altında seyreder. [[K5 s. 272]]' },
       ],

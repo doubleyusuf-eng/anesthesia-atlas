@@ -530,6 +530,6 @@
   function resimAyar(el, id) {
     const r = KL23F_RESIMLER[id];
     const giris = el.closest('.viz').querySelector('.viz-cap').innerHTML;
-    return { baslik: r.ad, giris, gorunumler: [{ ad: r.ad, resim: r.resim, en: 1024, boy: r.boy, noktalar: r.noktalar }] };
+    return { baslik: r.ad, giris, gorunumler: [{ ad: r.ad, resim: r.resim, en: 1024, boy: r.boy, kirp: id === 'ayak' ? [92, 150, 852, 1220] : undefined, noktalar: r.noktalar }] };
   }
 })();

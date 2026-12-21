@@ -84,6 +84,7 @@ ${kl17aSekil('bcis', 'Kemik çimentosu implantasyon sendromu (BCIS)', 'Femurun b
 </tbody></table></div></div>
 </div>
 <p>Çimentolu ve çimentosuz protez seçimi etkilenen ekleme, hastanın özelliklerine, cerrahi tekniğe ve yeni implant tasarımlarının ortaya çıkmasına göre gelişmeye devam etmektedir. [[K7 s. 1501]]</p>
+<div class="viz"><div class="viz-head"><h3>Kalça protezinde sap tespiti</h3></div><div data-viz="kl17a_bcis_atlas22"></div><p class="viz-cap"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="kl17a-turnike"><h2>Pnömatik turnikeler: ağrı, hemodinami ve metabolik etkiler</h2>
@@ -119,6 +120,7 @@ ${kl17aSekil('turnike', 'Pnömatik turnikenin dönemlere göre etkileri', 'Turni
 <li>Normoterminin korunması [[K7 s. 1502]]</li>
 </ul></div>
 </div>
+<div class="viz"><div class="viz-head"><h3>Pnömatik turnike düzeneği</h3></div><div data-viz="kl17a_turnike_atlas22"></div><p class="viz-cap"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="kl17a-fes"><h2>Yağ embolisi sendromu (FES)</h2>
@@ -211,6 +213,7 @@ ${kl17aSekil('femur', 'Proksimal femur kırığı yerleşimi, gizli kan kaybı v
 <li><b>Deplase intrakapsüler kırık.</b> İnternal tespit, hemiartroplasti veya THA gerekebilir. [[K7 s. 1508]] Hemiartroplasti ve THA diğer ortopedik girişimlerin çoğundan daha uzun ve invazivdir; genellikle lateral dekübit pozisyonda uygulanır, daha fazla kan kaybı ve özellikle çimento kullanıldığında daha büyük hemodinamik değişiklikler yapar, bu nedenle hızlı transfüzyona izin veren venöz erişim şarttır. [[K7 s. 1509]]</li>
 </ul></div>
 </div>
+<div class="viz"><div class="viz-head"><h3>Proksimal femur ve eklem kapsülü</h3></div><div data-viz="kl17a_femur_atlas22"></div><p class="viz-cap"></p></div>
 </section>
 
 <section class="wrap blk ders-sec" id="kl17a-p1"><h2>Part I · Çoklu doğru–yanlış</h2>

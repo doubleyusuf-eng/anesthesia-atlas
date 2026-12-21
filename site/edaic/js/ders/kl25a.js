@@ -773,7 +773,7 @@
   VIZ.kl25a_vciresim = (el) => SEKIL.cizim(el, {
     baslik: 'Subkostal ultrasonografi ile inferior vena kava değerlendirmesi',
     giris: 'Ultrasonografide hipovolemide neredeyse kollabe bir vena kava veya tam dolmamış kalp boşlukları görülebilir; resim anatomik yönlendirme içindir, damar çapı şematiktir. [[K7 s. 2249]]',
-    gorunumler: [{ ad: 'Subkostal sagital kesit', resim: 'img/klinik/25a-vci-usg.webp', en: 1024, boy: 765, noktalar: [
+    gorunumler: [{ ad: 'Subkostal sagital kesit', resim: 'img/klinik/25a-vci-usg.webp', en: 1024, boy: 765, kirp: [61, 0, 902, 765], noktalar: [
       { x: 502, y: 275, ad: '1. Konveks prob (subkostal)', metin: 'Ultrasonografi hacim değerlendirmesinde kullanılır; prob konumu şematiktir, kitapta ayrıca tarif edilmez. [[K7 s. 2249]]' },
       { x: 410, y: 470, ad: '2. Karaciğer', metin: 'Yönlendirme noktası: VCİ karaciğerin arkasında yukarı seyreder; kitapta ayrıca anlatılmaz.' },
       { x: 480, y: 412, ad: '3. İnferior vena kava', metin: 'Ultrasonografide hipovolemide neredeyse kollabe bir vena kava görülebilir; bu resimde çap normal çizilmiştir. [[K7 s. 2249]]' },

@@ -1,6 +1,52 @@
 (function () {
   'use strict';
   const VIZ = window.VIZ;
+
+  VIZ.kl03c_pci_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Balloon and coronary stents',
+    giris: 'Compare the plaque and vessel wall in each view. Green indicates the coating. [[K7 s. 733]]',
+    gorunumler: [{ ad: 'Balloon and coronary stents', resim: '../img/klinik/03c-stent.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 478, y: 84, ad: 'Angioplasty balloon', metin: 'In the top view the inflated balloon widens the narrowed segment. [[K7 s. 733]]' },
+        { x: 952, y: 122, ad: 'Guidewire', metin: 'The thin wire extends beyond the balloon tip. [[K7 s. 733]]' },
+        { x: 280, y: 122, ad: 'Marker band', metin: 'Two bands help locate the balloon. [[K7 s. 733]]' },
+        { x: 432, y: 188, ad: 'Atheromatous plaque', metin: 'Follow the yellow area between balloon and vessel wall. [[K7 s. 733]]' },
+        { x: 450, y: 328, ad: 'Bare metal stent', metin: 'The silver mesh in the middle supports the vessel wall. [[K7 s. 733]]' },
+        { x: 630, y: 558, ad: 'Drug-eluting stent', metin: 'Green represents the drug coating in the lower view. [[K7 s. 733]]' },
+        { x: 112, y: 284, ad: 'Vessel wall', metin: 'The red layers surround the lumen. [[K7 s. 733]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl03c_angina_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Anginal pain and radiation',
+    giris: 'Find possible sites of pain on the front and back views. [[K7 s. 725–726]]',
+    gorunumler: [{ ad: 'Anginal pain and radiation', resim: '../img/klinik/03c-angina-yayilim.webp', en: 1024, boy: 683, kirp: [0, 0, 1024, 492],
+      noktalar: [
+        { x: 252, y: 232, ad: 'Retrosternal area', metin: 'Pressure is often felt behind the sternum. [[K7 s. 725–726]]' },
+        { x: 256, y: 80, ad: 'Neck and jaw', metin: 'Pain may radiate to the neck and lower jaw. [[K7 s. 725–726]]' },
+        { x: 426, y: 376, ad: 'Medial left arm', metin: 'In the front view the patient’s left arm is on your right. [[K7 s. 725–726]]' },
+        { x: 254, y: 376, ad: 'Epigastrium', metin: 'Discomfort may be felt in the upper abdomen below the sternum. [[K7 s. 725–726]]' },
+        { x: 770, y: 206, ad: 'Interscapular area', metin: 'On the back view, look between the shoulder blades. [[K7 s. 725–726]]' }
+      ]
+    }]
+  });
+
+  VIZ.kl03c_test_atlas22 = el => SEKIL.cizim(el, {
+    baslik: 'Monitoring during exercise ECG',
+    giris: 'The diagram shows the test setup. Electrode positions are illustrative. [[K7 s. 736]]',
+    gorunumler: [{ ad: 'Monitoring during exercise ECG', resim: '../img/klinik/03c-efor-testi.webp', en: 1024, boy: 683,
+      noktalar: [
+        { x: 534, y: 176, ad: 'Chest electrodes', metin: 'Follow the leads from the chest electrodes. [[K7 s. 736]]' },
+        { x: 576, y: 122, ad: 'Shoulder region', metin: 'Some electrodes are moved to the torso for exercise testing. [[K7 s. 736]]' },
+        { x: 626, y: 184, ad: 'Blood pressure cuff', metin: 'The upper arm cuff tracks blood pressure during exercise. [[K7 s. 736]]' },
+        { x: 410, y: 590, ad: 'Treadmill', metin: 'The workload can increase in stages as the patient walks. [[K7 s. 736]]' },
+        { x: 110, y: 186, ad: 'ECG monitor', metin: 'The tracing shows electrical changes during exercise. [[K7 s. 736]]' },
+        { x: 880, y: 250, ad: 'Defibrillator', metin: 'The device sits on the emergency trolley on the right. [[K7 s. 736]]' }
+      ]
+    }]
+  });
+
   const O = (id) => KL03C_OKUMA[id];
   const fm = (v, n = 2) => v.toFixed(n);
   const TAU = Math.PI * 2;

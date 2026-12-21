@@ -610,7 +610,7 @@
     baslik: 'Spinal epidural haematoma and abscess: comparison on a sagittal section',
     giris: 'Compare the mass effect in the posterior epidural space, the compressed dural sac and the level of the conus (L1). [[K7 s. 1852–1853]]',
     gorunumler: [{
-      ad: 'Haematoma vs abscess (T11–S1)', resim: '../img/klinik/22e-hematom-apse.webp', en: 1024, boy: 572,
+      ad: 'Haematoma vs abscess (T11–S1)', resim: '../img/klinik/22e-hematom-apse.webp', en: 1024, boy: 572, kirp: [138, 0, 752, 572],
       noktalar: [
         { x: 292, y: 290, ad: '1. Epidural haematoma', metin: 'Causes sudden severe back/leg pain, motor weakness and loss of sphincter function; urgent MRI/CT and decompression are needed. [[K7 s. 1852]]' },
         { x: 252, y: 305, ad: '2. Compressed dural sac', metin: 'A mass in the posterior epidural space compresses the dural sac and nerve roots forwards, causing ischaemia. [[K7 s. 1852]]' },

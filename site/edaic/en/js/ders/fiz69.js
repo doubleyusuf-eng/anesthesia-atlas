@@ -94,7 +94,7 @@
         T(svg, 584, 72, 'Plasma', 'f69-s f69-b', 'middle'); T(svg, 584, 87, '3 L', 'f69-s', 'middle');
         S('line', { x1: 613, x2: 613, y1: 224, y2: 236, class: 'f69-bo-ln' }, svg);
         T(svg, 620, 250, 'Transcellular · 1 L', 'f69-s f69-b', 'end'); T(svg, 620, 264, 'CSF, ocular fluid, joint fluid', 'f69-s', 'end');
-        T(svg, 420, 232, 'cell membrane (phospholipid bilayer)', 'f69-s', 'end'); T(svg, 566, 232, 'capillary endothelium', 'f69-s', 'start');
+        T(svg, 420, 232, 'cell membrane (phospholipid bilayer)', 'f69-s', 'end'); T(svg, 540, 232, 'capillary endothelium', 'f69-s', 'start');
       } else {
         T(svg, 180, 156, 'Intracellular fluid · 28 L', 'f69-t f69-b', 'middle');
         T(svg, 180, 282, 'Interstitial · 10 L', 'f69-t f69-b', 'middle');
@@ -350,7 +350,7 @@
         wa.innerHTML = ''; const nw = Math.round(6 * a); for (let i = 0; i < nw; i++) { const y = 89 + (i + 0.5) * 15 * (8 / 6) * 0.98; if (y < 200) arrow(wa, 176, y, 110, y, 2, 'var(--accent)'); }
         fl.forEach((p) => { const y = RM ? (p.y + 20) % 270 : (p.y + tm * (36 - 14 * a * 0)) % 270; p.c.setAttribute('cx', p.x); p.c.setAttribute('cy', 6 + y * 0.95); });
         const vol = 1.1 - 0.65 * a, uo = 100 + 1100 * a; drop.setAttribute('transform', `translate(168 ${272}) scale(${vol.toFixed(2)})`); drop.style.fill = osmRenk(uo);
-        dl.textContent = a < 0.35 ? 'Dilute urine' : a > 0.7 ? 'Concentrated urine' : 'Urine of intermediate concentration'; dl2.textContent = '≈ ' + fmt(Math.round(uo / 10) * 10) + ' mOsmol/L';
+        dl.textContent = a < 0.35 ? 'Dilute urine' : a > 0.7 ? 'Concentrated urine' : 'Urine: mid-range conc.'; dl2.textContent = '≈ ' + fmt(Math.round(uo / 10) * 10) + ' mOsmol/L';
       };
       if (ac == null) ac = P;
       draw(ac, 0);
@@ -767,7 +767,7 @@
       dus: { pkt: ['out', '60% absorbed'], kalin: ['out', '30% absorbed'], dkt: ['out', '≈ 2–3% absorbed'], tk: ['out', '≈ 5–7% absorbed'], at: 1, lab: '≈ 1% excreted' },
     };
     return mount(el, (dar) => {
-      const W = dar ? 360 : 640, H = dar ? 470 : 342;
+      const W = dar ? 360 : 640, H = dar ? 470 : 368;
       const svg = svgRoot(W, H, 'K⁺ in the kidney: proximal reabsorption is fixed, distal handling changes direction according to K⁺ status', dar, el);
       const nf = nefronCiz(svg, dar), P = nf.P, ov = S('g', {}, svg), side = S('g', {}, svg);
       const AN = { pkt: [119, 66, 0, -1], kalin: [205, 150, 1, 0], dkt: [265, 94, 0, -1], tk: [345, 170, 1, 0] };

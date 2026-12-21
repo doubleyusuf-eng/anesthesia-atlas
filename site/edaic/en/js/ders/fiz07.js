@@ -374,7 +374,7 @@
       s += `<text x="256" y="30" class="f07-t">trachea</text><path d="M300 104L228 116" stroke="var(--muted)" stroke-width="1"/><text x="304" y="106" class="f07-t">carina</text>`;
       s += `<text x="${(rulE[0] - 4).toFixed(1)}" y="${(rulE[1] - 18).toFixed(1)}" text-anchor="middle" class="f07-t">right upper lobe</text>`;
       s += `<text x="${(Rend[0] - 6).toFixed(1)}" y="${(Rend[1] + 30).toFixed(1)}" text-anchor="middle" class="f07-t">to middle and lower lobes</text>`;
-      s += `<text x="${(lulE[0] - 30).toFixed(1)}" y="${(lulE[1] - 20).toFixed(1)}" class="f07-t">left upper lobe</text>`;
+      s += `<text x="${(lulE[0] - 30).toFixed(1)}" y="${(lulE[1] - 20).toFixed(1)}" class="f07-t">LUL</text>`;
       s += `<text x="${(lllE[0] - 10).toFixed(1)}" y="${(lllE[1] + 26).toFixed(1)}" text-anchor="middle" class="f07-t">left lower lobe</text>`;
       g.innerHTML = s;
       dv.textContent = fmt(d) + ' cm';

@@ -47,7 +47,7 @@
     baslik: 'Paso de los nervios frénicos por el diafragma',
     giris: 'En la vista anterior, la derecha del paciente queda a la izquierda de la imagen. Siga los nervios amarillos desde la cara torácica hasta sus ramas terminales en la cara abdominal. [[K5 s. 75]]',
     gorunumler: [{ ad: 'Frontal · corte parcial', resim: '../img/anatomi/01f-frenik.webp', en: 1024, boy: 683, noktalar: [
-      { x: 300, y: 294, ad: 'n. frénico derecho', metin: 'El nervio principal perfora el centro tendinoso lateralmente a la vena cava inferior. [[K5 s. 75]]' },
+      { x: 293, y: 296, ad: 'n. frénico derecho', metin: 'El nervio principal perfora el centro tendinoso lateralmente a la vena cava inferior. [[K5 s. 75]]' },
       { x: 331, y: 258, ad: 'Vena cava inferior', metin: 'Algunas fibras del nervio frénico derecho pueden pasar con la vena por el orificio de la cava. [[K5 s. 75]]' },
       { x: 616, y: 276, ad: 'Inserción del pericardio', metin: 'Para localizar el paso del nervio izquierdo, siga el borde por el que el pericardio se inserta en el diafragma. [[K5 s. 75]]' },
       { x: 709, y: 345, ad: 'n. frénico izquierdo', metin: 'El nervio izquierdo perfora la porción muscular del diafragma aproximadamente 1 cm en sentido lateral respecto a la inserción del pericardio. [[K5 s. 75]]' },

@@ -540,7 +540,7 @@
     baslik: 'Blok düzeyleri: brakiyal pleksus ve alt ekstremite anatomisi',
     giris: 'Üst ekstremitede interskalen oluktan aksillaya uzanan düzeyleri, ikinci görünümde popliteal siyatik ve safen sinirini inceleyin. [[K7 s. 1860–1862]]',
     gorunumler: [
-      {ad: 'Brakiyal pleksus (üst ekstremite)', resim: 'img/klinik/23a-pleksus-ust.webp', en: 1024, boy: 687,
+      {ad: 'Brakiyal pleksus (üst ekstremite)', resim: 'img/klinik/23a-pleksus-ust.webp', en: 1024, boy: 687, kirp: [52, 0, 920, 687],
         noktalar: [
           {x: 402, y: 162, ad: 'İnterskalen oluk (kökler)', metin: 'Ön ve orta skalen kasları arasında kökler uzanır; interskalen yaklaşım omuz ve proksimal humerusu hedefler. [[K7 s. 1860]]'},
           {x: 462, y: 180, ad: 'Frenik sinir (ön skalen üstü)', metin: 'Aynı taraf frenik sinir interskalen blokta hemen her zaman bloke olur; bilateral blok kontrendikedir. [[K7 s. 1860–1861]]'},
@@ -550,7 +550,7 @@
           {x: 176, y: 420, ad: 'Müskülokütanöz sinir', metin: 'Proksimalde korakobrakiyalis kasına yönelip ayrıldığından aksiller yaklaşımda çoğunlukla korunur; lateral önkol için ayrıca bloke edilir. [[K7 s. 1861]]'},
           {x: 305, y: 228, ad: 'Klavikula', metin: 'Supraklaviküler trunkus düzeyi ile infraklaviküler kord düzeyini ayıran kemik sınırdır. [[K7 s. 1860–1861]]'}
         ]},
-      {ad: 'Alt ekstremite (siyatik ve safen)', resim: 'img/klinik/23a-bacak-alt.webp', en: 1024, boy: 687,
+      {ad: 'Alt ekstremite (siyatik ve safen)', resim: 'img/klinik/23a-bacak-alt.webp', en: 1024, boy: 687, kirp: [196, 0, 640, 687],
         noktalar: [
           {x: 521, y: 215, ad: 'Siyatik sinir (popliteal blok yeri)', metin: 'Siyatik sinir bölünmeden hemen önce bloke edildiğinde ayak ve ayak bileği cerrahisi için iyi anestezi sağlanır. [[K7 s. 1861–1862]]'},
           {x: 498, y: 280, ad: 'Tibial sinir', metin: 'Popliteal kıvrım üzerinde siyatik sinirden ayrılan daha kalın dal bacağın arkasından ayağa devam eder. [[K7 s. 1861–1862]]'},

@@ -773,7 +773,7 @@
   VIZ.kl25a_vciresim = (el) => SEKIL.cizim(el, {
     baslik: 'Valoración de la vena cava inferior mediante ecografía subcostal',
     giris: 'En la ecografía pueden verse en la hipovolemia una vena cava casi colapsada o cavidades cardiacas no completamente llenas; la imagen sirve de orientación anatómica y el diámetro del vaso es esquemático. [[K7 s. 2249]]',
-    gorunumler: [{ ad: 'Corte sagital subcostal', resim: '../img/klinik/25a-vci-usg.webp', en: 1024, boy: 765, noktalar: [
+    gorunumler: [{ ad: 'Corte sagital subcostal', resim: '../img/klinik/25a-vci-usg.webp', en: 1024, boy: 765, kirp: [61, 0, 902, 765], noktalar: [
       { x: 502, y: 275, ad: '1. Sonda convexa (subcostal)', metin: 'La ecografía se utiliza en la valoración del volumen; la posición de la sonda es esquemática y el libro no la describe por separado. [[K7 s. 2249]]' },
       { x: 410, y: 470, ad: '2. Hígado', metin: 'Punto de orientación: la VCI asciende por detrás del hígado; el libro no lo describe por separado.' },
       { x: 480, y: 412, ad: '3. Vena cava inferior', metin: 'En la ecografía puede verse en la hipovolemia una vena cava casi colapsada; en esta imagen el diámetro se ha dibujado normal. [[K7 s. 2249]]' },
