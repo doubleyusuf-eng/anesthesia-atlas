@@ -11,7 +11,7 @@
       noktalar:[
         nokta(464,289,'Flexión de mesa','Con el paciente en decúbito supino, la cresta ilíaca se sitúa sobre el punto de flexión de la mesa. [[K7 s. 1311]]'),
         nokta(451,223,'Nivel de cresta ilíaca','Al extender la mesa aumenta la distancia entre la cresta ilíaca y el reborde costal, pero no debe sobrecargarse la región lumbar. [[K7 s. 1311]]'),
-        nokta(53,483,'Cabecera','Para dejar el campo quirúrgico en horizontal, la mesa se inclina además con la cabeza hacia abajo. [[K7 s. 1311–1312]]')
+        nokta(80,471,'Cabecera','Para dejar el campo quirúrgico en horizontal, la mesa se inclina además con la cabeza hacia abajo. [[K7 s. 1311–1312]]')
       ]}]
   });
   VIZ.kl12b_trend = el => SEKIL.cizim(el, {
@@ -19,8 +19,8 @@
     giris:'Observe la posición de la cabeza y del cuello y piense después qué hallazgo cobrará importancia en la extubación. [[K7 s. 1314]]',
     gorunumler:[{ad:'Lateral',resim:'../img/klinik/12b-trendelenburg.webp',en:1024,boy:1024,
       noktalar:[
-        nokta(143,745,'Cabeza y ojos','El Trendelenburg pronunciado puede aumentar la presión intraocular, y se han descrito casos de pérdida visual por neuropatía óptica isquémica o desprendimiento de retina. [[K7 s. 1314]]'),
-        nokta(201,738,'Cuello y vía aérea','El edema de los tejidos de la cabeza y del cuello puede afectar a la vía aérea superior y provocar dificultad respiratoria tras la extubación. [[K7 s. 1314]]'),
+        nokta(122,718,'Cabeza y ojos','El Trendelenburg pronunciado puede aumentar la presión intraocular, y se han descrito casos de pérdida visual por neuropatía óptica isquémica o desprendimiento de retina. [[K7 s. 1314]]'),
+        nokta(200,741,'Cuello y vía aérea','El edema de los tejidos de la cabeza y del cuello puede afectar a la vía aérea superior y provocar dificultad respiratoria tras la extubación. [[K7 s. 1314]]'),
         nokta(800,387,'Inclinación','Para visualizar la pelvis suele emplearse una inclinación con la cabeza hacia abajo superior a 30°, y el tiempo en esta posición debe comunicarse al cirujano. [[K7 s. 1314]]')
       ]}]
   });
@@ -69,7 +69,7 @@
     let s = S.t(x, y, o.ad, {c: 'k b'}) + S.kutu(x, y + 10, w, 12, {dolgu: 'chip', renk: 'line', r: 6});
     if (o.bant) s += S.kutu(X(o.bant[0]), y + 10, X(o.bant[1]) - X(o.bant[0]), 12, {dolgu: (o.br || 'ok') + '-soft', renk: o.br || 'ok', r: 6});
     (o.isaret || []).forEach(v => { s += S.cizgi([ [X(v), y + 24], [X(v), y + 29] ], {renk: 'muted', w: 1.2}) + S.t(X(v), y + 44, yaz(v), {a: 'middle', c: 'k m'}); });
-    if (o.ok) s += S.ok([ [X(o.ok[0]), y + 4], [X(o.ok[1]), y + 4] ], {renk: 'crit', w: 3});
+    if (o.ok) s += S.ok([ [X(o.ok[0]), y + 16], [X(o.ok[1]), y + 16] ], {renk: 'crit', w: 3});
     return s;
   }
   function lej(S, x, y, items, lh) {
@@ -124,11 +124,11 @@
     return s;
   }
   const PROSTAT_PANEL = {
-    acik: {o: {ad: 'Sangrado típico (mL)', min: 0, max: 1000, bant: [0, 500], isaret: [0, 500, 1000]},
+    acik: {o: {ad: 'Sangrado típico &lt; 500 mL', min: 0, max: 1000, bant: [0, 500], isaret: [500]},
       l: [{tip: 'halka', renk: 'basic', ad: 'Aire → embolia gaseosa venosa'}, {renk: 'basic', ad: 'Después, TVP y TEP'}, {tip: 'cizgi', kesik: true, renk: 'crit', ad: 'Incisión media inferior'}, {renk: 'accent', ad: 'Bloqueo neuroaxial: T6'}]},
-    robot: {o: {ad: 'Cabeza abajo (°)', min: 0, max: 45, bant: [30, 45], br: 'crit', isaret: [0, 15, 30, 45]},
+    robot: {o: {ad: 'Cabeza abajo > 30°', min: 0, max: 45, bant: [30, 45], br: 'crit', isaret: [30]},
       l: [{renk: 'accent', ad: 'Neumoperitoneo con CO₂'}, {tip: 'cizgi', renk: 'muted', ad: 'Trocares'}, {renk: 'crit', ad: 'Sin N₂O: distiende el intestino'}, {renk: 'basic', ad: 'Edema de cabeza y cuello, PIO ↑'}]},
-    orsi: {o: {ad: 'Duración (min)', min: 0, max: 60, bant: [20, 45], br: 'clin', isaret: [0, 20, 45, 60]},
+    orsi: {o: {ad: 'Duración (min)', min: 0, max: 60, bant: [20, 45], br: 'clin', isaret: [20, 45]},
       l: [{tip: 'cizgi', kesik: true, renk: 'crit', ad: 'Incisión escrotal media única'}, {renk: 'clin', ad: 'Se extirpan ambos testículos'}, {renk: 'accent', ad: 'Anestesia general con ML o espinal'}]}
   };
   VIZ.kl12b_prostat = el => SEKIL.sahne(el, {
@@ -160,8 +160,8 @@
     if (koter) for (let k = 0; k < 7; k++) { const a = k * 0.9 + t * 9; s += S.cizgi([ [138 + 6 * Math.cos(a), 128 + 6 * Math.sin(a)], [138 + 15 * Math.cos(a), 128 + 15 * Math.sin(a)] ], {renk: 'accent', w: 2}); }
     if (c > 0.5 && c < 1.85) { const q = S.boyunca(SINIR_ALT, Math.min(1, (c - 0.5) / 1.3)); s += S.daire(q[0], q[1], 9, {dolgu: 'accent-soft', renk: 'accent', w: 1}) + S.daire(q[0], q[1], 4.5, {dolgu: 'accent', renk: 'accent'}); }
     if (yanit) s += S.ok([ [8,226],[22,250],[60,262] ], {renk: 'crit', w: 3.5}) + hale(S.t(4, 214, 'Aducción', {c: 'k b', renk: 'crit'}));
-    if (mod === 'nmb' && c > 1.8) s += S.cizgi([ [16,252],[34,270] ], {renk: 'ok', w: 3}) + S.cizgi([ [34,252],[16,270] ], {renk: 'ok', w: 3}) + hale(S.t(4, 240, 'Sin respuesta', {c: 'k b', renk: 'ok'}));
-    s += hale(S.t(180, 150, 'Vejiga', {a: 'middle', c: 'k b'}) + S.t(140, 104, 'Tumor', {c: 'k', renk: 'crit'})
+    if (mod === 'nmb' && c > 1.8) s += S.cizgi([ [16,252],[34,270] ], {renk: 'ok', w: 3}) + S.cizgi([ [34,252],[16,270] ], {renk: 'ok', w: 3}) + hale(S.t(61, 265, 'Sin respuesta', {c: 'k b', renk: 'ok'}));
+    s += hale(S.t(195, 142, 'Vejiga', {a: 'middle', c: 'k b'}) + S.t(140, 104, 'Tumor', {c: 'k', renk: 'crit'})
       + S.t(102, 30, 'Nervio obturador', {c: 'k b', renk: 'accent'}) + S.t(222, 256, 'Resectoscopio', {c: 'k'}) + S.t(214, 220, 'Próstata', {c: 'k'}));
     return s;
   }
@@ -255,10 +255,10 @@
       const yazi = S.t(x, ty, sat, {a: 'middle', c: 'k b', lh});
       if (n.tip === 'karar') {
         const hw = dar ? Math.max(n.hw, 96) : n.hw, hh = n.hh;
-        return g(P(S, `M${x} ${y - hh}L${x + hw} ${y}L${x} ${y + hh}L${x - hw} ${y}Z`, {d: on ? 'accent-soft' : 'paper', c: on ? 'accent' : 'line', w: on ? 2.2 : 1.4}) + yazi, on ? null : 0.45);
+        return g(P(S, `M${x} ${y - hh}L${x + hw} ${y}L${x} ${y + hh}L${x - hw} ${y}Z`, {d: on ? 'accent-soft' : 'paper', c: on ? 'accent' : 'line', w: on ? 2.2 : 1.4}) + yazi, on ? null : 0.76);
       }
       const w = dar ? 250 : n.w, h = n.h;
-      return g(S.kutu(x - w / 2, y - h / 2, w, h, {dolgu: on ? 'clin-soft' : 'paper', renk: on ? 'clin' : 'line', w: on ? 2 : 1.4, r: 12}) + yazi, on ? null : 0.45);
+      return g(S.kutu(x - w / 2, y - h / 2, w, h, {dolgu: on ? 'clin-soft' : 'paper', renk: on ? 'clin' : 'line', w: on ? 2 : 1.4, r: 12}) + yazi, on ? null : 0.76);
     };
     let s = '';
     if (!S.dar) {
@@ -268,7 +268,12 @@
         if (na.tip === 'karar' && Math.abs(nb.x - na.x) > 4) {
           const sx = na.x + Math.sign(nb.x - na.x) * na.hw;
           pts = [ [sx, na.y], [nb.x, na.y], [nb.x, nb.y - yarim(nb)] ];
-          lx = (sx + nb.x) / 2; ly = na.y - 7;
+          lx = (sx + nb.x) / 2; ly = na.y - 10;
+          if (a === 'hac' || a === 'evr') {
+            const side = Math.sign(nb.x - na.x);
+            pts = [ [na.x + side*na.hw,na.y], [na.x+side*106,na.y], [na.x+side*106,211], [nb.x,211], [nb.x,nb.y-yarim(nb)] ];
+            lx = na.x + side*115;
+          }
         } else {
           pts = [ [na.x, na.y + yarim(na)], [nb.x, nb.y - yarim(nb)] ];
           lx = na.x + 7; ly = (pts[0][1] + pts[1][1]) / 2 + 5; la = 'start';
@@ -321,17 +326,23 @@
       ['evr', 'izl', 'Bajo'], ['evr', 'kt2', 'Alto'], ['rt', 'nuk'], ['kt1', 'rez'], ['kt2', 'rp2'] ],
     yollar: {sem: ['kok', 'his', 'hac', 'rt', 'nuk'], semB: ['kok', 'his', 'hac', 'kt1', 'rez'], nsD: ['kok', 'his', 'evr', 'izl'], nsY: ['kok', 'his', 'evr', 'kt2', 'rp2']}
   };
-  VIZ.kl12b_testis = el => SEKIL.sahne(el, {
-    baslik: 'Vía de decisión tras la orquiectomía en el tumor testicular', vb: [640, 342], vbDar: [380, 400],
+  const testisAyar = {
+    baslik: 'Vía de decisión tras la orquiectomía en el tumor testicular', vb: [640, 388], vbDar: [380, 400],
     secenek: {id: 'y', ad: 'Enfermedad', liste: [{d: 'sem', ad: 'Seminoma'}, {d: 'semB', ad: 'Seminoma voluminoso / AFP ↑'}, {d: 'nsD', ad: 'No seminoma de estadio bajo'}, {d: 'nsY', ad: 'No seminoma de estadio alto'}]},
     ciz: (S, t, p) => agacCiz(S, TESTIS, p.y)
-      + (/semB|nsY/.test(p.y) ? S.rozet(S.dar ? 140 : (p.y === 'semB' ? 240 : 560), S.dar ? 384 : 222, 'Bleomicina: O₂ y líquidos ↓', {dolgu: 'crit-soft', renk: 'crit'}) : ''),
+      + (/semB|nsY/.test(p.y) ? S.rozet(S.dar ? 140 : 320, S.dar ? 384 : 364, 'Bleomicina: O₂ y líquidos ↓', {dolgu: 'crit-soft', renk: 'crit'}) : ''),
     metin: p => ({
       sem: KL12B_DALLAR.testis[2][3],
       semB: 'Si el seminoma es voluminoso o si hay una elevación de la alfafetoproteína (AFP), habitualmente asociada a tumores no seminomatosos, la primera opción es la quimioterapia; para el tumor residual suele realizarse una linfadenectomía retroperitoneal (LRP). [[K7 s. 1318]] En el paciente que ha recibido bleomicina se elige la FiO₂ más baja que mantenga la SpO₂ por encima del 90% y se evita la sobrecarga de líquidos. [[K7 s. 1318]]',
       nsD: KL12B_DALLAR.testis[0][3],
       nsY: KL12B_DALLAR.testis[1][3]
     })[p.y]
+  };
+  VIZ.kl12b_testis = el => SEKIL.adim(el, {
+    baslik:testisAyar.baslik, vb:testisAyar.vb, vbDar:testisAyar.vbDar, oto:false,
+    adimlar:testisAyar.secenek.liste.map(({ad,d}) => ({
+      ad, metin:testisAyar.metin({y:d}), ciz:S=>testisAyar.ciz(S,0,{y:d})
+    }))
   });
 
   /* ---------- 6) Böbrek tümörü: ablasyon ya da radikal nefrektomi ---------- */
@@ -369,7 +380,7 @@
     baslik: 'Tumor renal en el retroperitoneo: ablación o nefrectomía radical', vb: [640, 300], vbDar: [380, 560], hareket: true,
     secenek: {id: 'm', ad: 'Procedimiento', liste: [{d: 'abl', ad: 'Ablación percutánea'}, {d: 'nef', ad: 'Nefrectomía radical'}]},
     ciz: (S, t, p) => yer(S, 284, bobrek(S, t, p.m), (x, y, w) => p.m === 'abl'
-      ? olcek(S, x, y, w, {ad: 'Duración (h)', min: 0, max: 4, bant: [2, 4], br: 'warn', isaret: [0, 2, 3, 4]})
+      ? olcek(S, x, y, w, {ad: 'Duración (h)', min: 0, max: 4, bant: [2, 3], br: 'warn', isaret: [2, 3]})
         + lej(S, x, y + 82, [{tip: 'cizgi', renk: 'muted', ad: 'Criosonda o sonda de RF (eco o TC)'}, {renk: 'basic', ad: 'Zona de ablación'}, {renk: 'accent', ad: 'Sin movimiento: TET + relajante'}, {renk: 'warn', ad: 'Sonda urinaria si supera 2–3 h'}, {renk: 'crit', ad: 'RF: cautela con marcapasos y DAI'}])
       : lej(S, x, y, [{tip: 'cizgi', kesik: true, renk: 'crit', ad: 'Contenido de Gerota en bloque', b: true}, {renk: 'clin', ad: 'Masa grande y muy vascularizada'}, {renk: 'crit', ad: '2 vías IV de gran calibre + vía arterial'}, {tip: 'halka', renk: 'basic', ad: 'Retracción de la cava → PA ↓'}, {renk: 'accent', ad: 'AL epidural: después de la hemorragia'}, {renk: 'warn', ad: 'Calentar y vigilar Tª central'}], 28)),
     metin: p => KL12B_DALLAR.bobrek[p.m === 'abl' ? 0 : 1][3]
@@ -405,7 +416,7 @@
   function mayoPanel(S, x, y, w, i) {
     const d = KL12B_DALLAR.mayo[i];
     let s = `<text x="${x}" y="${y + 10}" class="sk-t sk-b" style="font-size:26px;fill:var(--accent-ink)">Nivel ${KAT[i]}</text>`;
-    s += S.t(x, y + 36, d[1], {c: 'k b'}) + S.t(x, y + 56, d[2], {c: 'k'});
+    s += S.t(x, y + 36, d[1], {c: 'k b'}) + S.t(x, y + 56, d[2].replace('<', '&lt;'), {c: 'k'});
     return s + lej(S, x, y + 92, [
       {renk: 'accent', ad: 'ETE: vigilar extremo superior'},
       {renk: 'crit', ad: 'Preparar la transfusión masiva', soluk: i < 1},
@@ -438,7 +449,7 @@
     s += yerde ? sek(S, GREFT, {d: renk, c: f === 'rep' ? 'crit' : 'muted', w: 2, op: f === 'isk' ? 0.75 : 1}) : sek(S, GREFT, {d: 'none', c: 'muted', w: 2, k: '6 5'});
     if (f === 'klemp') { s += klemp(S, 232, 38, -30) + klemp(S, 176, 154, -30); s += S.rozet(84, 196, 'Heparina', {dolgu: 'crit-soft', renk: 'crit'}); }
     if (akar) {
-      s += yolda(S, RA, t, 0.5, 3, 3, 'crit') + yolda(S, RV, t, 0.4, 3, 3, 'basic');
+      s += yolda(S, RA.slice().reverse(), t, 0.5, 3, 3, 'crit') + yolda(S, RV, t, 0.4, 3, 3, 'basic');
       s += yolda(S, kr([ [250,0],[214,70],[170,150],[120,240] ]), t, 0.3, 4, 3, 'crit');
       if (f === 'rep') s += yolda(S, URT, t, 0.35, 5, 3.4, 'warn') + yolda(S, RV, t, 0.4, 2, 4.5, 'accent', 'crit');
       else s += yolda(S, URT, t, 0.08, 1, 3.4, 'warn');
@@ -458,16 +469,16 @@
     return S.cizgi(pts.filter(q => q[0] <= x + w), {renk: sivri ? 'crit' : 'ok', w: 2});
   }
   const NAKIL_L = {
-    haz: [{renk: 'ok', ad: 'K⁺ < 5,5 mEq/L', b: true}, {renk: 'basic', ad: 'Donante fallecido: 24–48 h para la diálisis'}, {renk: 'accent', ad: 'Corregir la coagulopatía'}, {renk: 'warn', ad: 'Sonda urinaria'}],
+    haz: [{renk: 'ok', ad: 'K⁺ &lt; 5,5 mEq/L', b: true}, {renk: 'basic', ad: '24–48 h para la diálisis'}, {renk: 'accent', ad: 'Corregir la coagulopatía'}, {renk: 'warn', ad: 'Sonda urinaria'}],
     klemp: [{renk: 'crit', ad: 'Heparina antes de pinzar', b: true}, {renk: 'basic', ad: 'Injerto lavado con lactato de Ringer frío'}, {renk: 'warn', ad: 'Manitol: diuresis osmótica'}],
     rep: [{renk: 'warn', ad: 'Diuresis abundante: buena función del injerto', b: true}, {tip: 'halka', renk: 'crit', ad: 'K⁺ del líquido de preservación → onda T picuda'}, {renk: 'accent', ad: 'Más marcado en un receptor pequeño'}],
     isk: [{renk: 'warn', ad: 'Primero oliguria, después diuresis', b: true}, {renk: 'accent', ad: 'Ajustar líquidos a la diuresis'}, {renk: 'basic', ad: 'Furosemida o manitol adicional'}]
   };
   VIZ.kl12b_nakil = el => SEKIL.sahne(el, {
-    baslik: 'Injerto renal en la fosa ilíaca: del pinzamiento a la reperfusión', vb: [640, 284], vbDar: [380, 520], hareket: true,
+    baslik: 'Injerto renal en la fosa ilíaca: del pinzamiento a la reperfusión', vb: [640, 310], vbDar: [380, 565], hareket: true,
     secenek: {id: 'f', ad: 'Fase', liste: [{d: 'haz', ad: 'Preparación'}, {d: 'klemp', ad: 'Pinzamiento y anastomosis'}, {d: 'rep', ad: 'Reperfusión'}, {d: 'isk', ad: 'Isquemia prolongada'}]},
-    ciz: (S, t, p) => yer(S, 268, nakil(S, t, p.f), (x, y, w) =>
-      olcek(S, x, y, w, {ad: 'K⁺ sérico (mEq/L)', min: 3, max: 7, bant: [3, 5.5], isaret: [3, 4, 5, 5.5, 7], ok: p.f === 'rep' ? [5.5, 6.8] : null})
+    ciz: (S, t, p) => yer(S, 298, nakil(S, t, p.f), (x, y, w) =>
+      olcek(S, x, y, w, {ad: p.f === 'rep' ? 'K⁺ en la reperfusión (mEq/L)' : 'K⁺ sérico (mEq/L)', min: 3, max: 7, bant: [3, 5.5], isaret: [5.5], ok: p.f === 'rep' ? [5.5, 6.8] : null})
       + S.t(x, y + 74, 'ECG', {c: 'k b'}) + ekg(S, x + 40, y + 98, w - 40, p.f === 'rep') + lej(S, x, y + 140, NAKIL_L[p.f])),
     metin: p => ({
       haz: KL12B_DALLAR.nakil[0][3],
@@ -478,45 +489,68 @@
   });
 
   /* ---------- 9) Derlenmede hipotansiyon: muayeneden tedaviye ---------- */
-  const VAKA = {
-    dugum: {
-      kok: ey(320, 26, 300, 42, ['PA 80/35, FC 140, escalofríos:', 'O₂, medir PA a menudo, vía arterial']),
-      mua: ka(320, 104, 86, 30, ['¿Qué revela', 'la exploración?']),
-      kon: ey(95, 184, 170, 44, ['Inotrópico +', 'Furosemida IV']),
-      siv: ey(320, 184, 196, 44, ['Líquidos: 300–500 mL crist.', 'o 250 mL de coloide']),
-      sep: ey(545, 184, 170, 44, ['Cultivos +', 'antibiótico']),
-      yan: ka(320, 262, 86, 30, ['¿PA ↑, FC ↓', 'o GC ↑?']),
-      hip: ey(160, 326, 176, 40, ['Hipovolemia:', 'puede requerir bolo']),
-      tek: ey(480, 326, 176, 40, ['Reevaluar:', 'Eco, hemorragia'])
-    },
-    kenar: [ ['kok', 'mua'], ['mua', 'kon', 'Crepitantes, IY, S3'], ['mua', 'siv', 'Sin sobrecarga'], ['mua', 'sep', 'Periferia cálida'],
-      ['siv', 'yan'], ['yan', 'hip', 'Sí'], ['yan', 'tek', 'No'] ],
-    yollar: {kon: ['kok', 'mua', 'kon'], yan: ['kok', 'mua', 'siv', 'yan', 'hip'], yok: ['kok', 'mua', 'siv', 'yan', 'tek'], sep: ['kok', 'mua', 'sep']}
-  };
-  VIZ.kl12b_vaka = el => SEKIL.sahne(el, {
-    baslik: 'Hipotensión en la recuperación: primer paso según el hallazgo de la exploración', vb: [640, 354], vbDar: [380, 400],
-    secenek: {id: 'y', ad: 'Hallazgo', liste: [{d: 'kon', ad: 'Congestión'}, {d: 'yan', ad: 'Responde a líquidos'}, {d: 'yok', ad: 'No responde a líquidos'}, {d: 'sep', ad: 'Periferia cálida'}]},
-    ciz: (S, t, p) => agacCiz(S, VAKA, p.y),
-    metin: p => ({
-      kon: KL12B_DALLAR.vaka[1][3],
-      yan: KL12B_DALLAR.vaka[0][3],
-      yok: 'Si no hay una respuesta rápida, se reevalúa la causa. [[K7 s. 1327]] Si la ecocardiografía muestra disfunción ventricular se necesita un inotrópico, y si hay hemorragia manifiesta con anemia e hipotensión se necesita transfusión. [[K7 s. 1327]]',
-      sep: KL12B_DALLAR.vaka[2][3]
-    })[p.y]
+  // Her iki kararın alternatifleri dar ekranda da görünür.
+  function siviYolu(S, dal) {
+    const x = S.dar ? 103 : 185, z = S.w - x;
+    const yazi = (a,b,l,r) => S.t(a,b,l,{a:'middle',c:'k b',renk:r});
+    const karar = (y,ad,etkin) => P(S, `M${x} ${y-40}l98 40 -98 40 -98 -40Z`,
+      {d:etkin?'accent-soft':'paper',c:etkin?'accent':'muted',w:2}) + yazi(x,y+5,ad);
+    const sonuc = (a,b,l,on) => S.kutu(a-96,b-27,192,54,{dolgu:on?'clin-soft':'paper',renk:on?'clin':'line',w:on?2.5:1.4})
+      + yazi(a,b-4,l);
+    const ok = (pts,a,b,ad,on) => {
+      const r = on?'accent':'muted';
+      return S.ok(pts,{renk:r,w:on?3:1.5}) + yazi(a,b,ad,r);
+    };
+    const dene = dal !== 'kon';
+    return yazi(S.w/2,21,'O₂ y medición frecuente de la PA','clin')
+      + karar(81,'¿Sobrecarga?',true)
+      + ok([ [x+98,81],[z,81],[z,122] ],z,71,'Sí',!dene)
+      + sonuc(z,151,['Inotrópico y','Furosemida IV'],!dene)
+      + ok([ [x,121],[x,158] ],x+33,145,'No',dene)
+      + sonuc(x,187,['300–500 mL de cristaloide','o 250 mL de coloide'],dene)
+      + S.ok([ [x,214],[x,240] ],{renk:dene?'accent':'muted'})
+      + karar(282,'¿Respuesta rápida?',dene)
+      + ok([ [x+98,282],[z,282],[z,342] ],z,272,'No',dal==='yok')
+      + ok([ [x,322],[x,358] ],x+28,345,'Sí',dal==='yan')
+      + sonuc(z,371,['Reevaluar','Eco y sangrado'],dal==='yok')
+      + sonuc(x,387,['Posible hipovolemia','Valorar otro bolo'],dal==='yan');
+  }
+  function vakaOlcum(S) {
+    const y = v => 366 - 2*v;
+    let s = '';
+    // Yalnız iki gözlem var. Aradaki zaman için değer türetilmez.
+    for (const [i,sys,dia,kh] of [ [0,80,35,140],[1,110,60,90] ]) {
+      const x = S.w*(i?0.74:0.26);
+      s += S.t(x,29,i?'Postratamiento':'Valoración inicial',{a:'middle',c:'b'})
+        + S.t(x,59,'KH '+kh+'/min',{a:'middle',renk:'clin',c:'b'})
+        + S.cizgi([ [x,y(sys)],[x,y(dia)] ],{w:12,renk:'basic'});
+      for (const v of [sys,dia]) s += S.cizgi([ [x-19,y(v)],[x+19,y(v)] ],{w:3,renk:'basic'})
+        + S.t(x+26,y(v)+5,String(v),{c:'b'});
+    }
+    return s + S.t(S.w/2,360,'Presión sistólica y diastólica (mm Hg)',{a:'middle',c:'b k'});
+  }
+  VIZ.kl12b_vaka = el => SEKIL.adim(el, {
+    baslik:'Fluidoterapia ante la hipotensión tras la RTUP',vb:[640,428],vbDar:[410,428],oto:false,
+    adimlar:[
+      {ad:'Sobrecarga',ciz:S=>siviYolu(S,'kon'),metin:'Los estertores, la ingurgitación yugular y el tercer ruido (S3) sugieren sobrecarga. [[K7 s. 1326]] '+KL12B_DALLAR.vaka[1][3]},
+      {ad:'Responde',ciz:S=>siviYolu(S,'yan'),metin:KL12B_DALLAR.vaka[0][3]+' El aumento del gasto cardiaco también indica una respuesta favorable. [[K7 s. 1327]]'},
+      {ad:'Sin respuesta',ciz:S=>siviYolu(S,'yok'),metin:'Si la ecocardiografía muestra disfunción ventricular, se necesita un inotrópico. Si la anemia y la hipotensión se acompañan de hemorragia importante, se requiere transfusión. [[K7 s. 1327]]'},
+      {ad:'Curso del caso',ciz:vakaOlcum,metin:KL12B_DALLAR.vaka[2][3]+' Las primeras mediciones se realizaron al comenzar los escalofríos. [[K7 s. 1325]] Las segundas corresponden al momento posterior al bolo de líquido y a la perfusión de dopamina. [[K7 s. 1329]]'}
+    ]
   });
 
   VIZ.kl12b_nakil_res = el => SEKIL.cizim(el, {
     baslik: 'Colocación del trasplante renal y anastomosis vasculares',
-    giris: 'Observe la posición del injerto renal en la fosa ilíaca, sus conexiones vasculares y su relación con los riñones nativos. [[K7 s. 1324–1325]]',
+    giris: 'Observe la posición del injerto renal en la fosa ilíaca, sus conexiones vasculares y la entrada del uréter en la vejiga. [[K7 s. 1324–1325]]',
     gorunumler: [{
-      ad: 'Pelvis, vista anterior', resim: '../img/klinik/12b-nakil.webp', en: 1024, boy: 687,
+      ad: 'Pelvis, vista anterior', resim: '../img/klinik/12b-nakil.webp', en: 1024, boy: 1024,
       noktalar: [
-        { x: 343, y: 309, ad: 'Riñón injertado', metin: 'El riñón trasplantado se coloca en la fosa ilíaca, por vía retroperitoneal. [[K7 s. 1324]]' },
-        { x: 450, y: 314, ad: 'Anastomosis de la arteria renal con la arteria ilíaca', metin: 'Los vasos renales se anastomosan a los vasos ilíacos; antes del pinzamiento temporal de los vasos ilíacos se administra heparina. [[K7 s. 1324]]' },
-        { x: 430, y: 322, ad: 'Anastomosis de la vena renal con la vena ilíaca', metin: 'Los vasos renales se anastomosan a los vasos ilíacos; tras retirar la pinza vascular, el potasio del líquido de preservación puede causar hiperpotasemia. [[K7 s. 1324–1325]]' },
-        { x: 425, y: 440, ad: 'Uréter del injerto → vejiga', metin: 'El uréter se anastomosa a la vejiga; la diuresis abundante tras la anastomosis arterial suele indicar una buena función del injerto. [[K7 s. 1324–1325]]' },
-        { x: 625, y: 110, ad: 'Riñones nativos', metin: 'En la imagen, los riñones propios del receptor se muestran arriba, mientras que el injerto se coloca en la fosa ilíaca. La nefrectomía de un injerto fallido puede realizarse en caso de hipertensión resistente o infección crónica. [[K7 s. 1324]]' },
-        { x: 274, y: 266, ad: 'Fosa ilíaca', metin: 'El riñón del donante se coloca en la fosa ilíaca, por vía retroperitoneal. [[K7 s. 1324]]' }
+        { x: 225, y: 413, ad: 'Riñón injertado', metin: 'El riñón trasplantado se coloca en la fosa ilíaca, por vía retroperitoneal. [[K7 s. 1324]]' },
+        { x: 688, y: 337, ad: 'Anastomosis de la arteria renal con la arteria ilíaca', metin: 'Los vasos renales se anastomosan a los vasos ilíacos; antes del pinzamiento temporal de los vasos ilíacos se administra heparina. [[K7 s. 1324]]' },
+        { x: 749, y: 457, ad: 'Anastomosis de la vena renal con la vena ilíaca', metin: 'Los vasos renales se anastomosan a los vasos ilíacos; tras retirar la pinza vascular, el potasio del líquido de preservación puede causar hiperpotasemia. [[K7 s. 1324–1325]]' },
+        { x: 691, y: 890, ad: 'Uréter del injerto → vejiga', metin: 'El uréter se anastomosa a la vejiga; la diuresis abundante tras la anastomosis arterial suele indicar una buena función del injerto. [[K7 s. 1324–1325]]' },
+        { x: 818, y: 853, ad: 'Vejiga', metin: 'El uréter del injerto se anastomosa a la vejiga. [[K7 s. 1324]] En caso de hipertensión resistente o infección crónica, puede extirparse el injerto no funcionante. [[K7 s. 1324]]' },
+        { x: 108, y: 163, ad: 'Fosa ilíaca', metin: 'El riñón del donante se coloca en la fosa ilíaca, por vía retroperitoneal. [[K7 s. 1324]]' }
       ]
     }]
   });

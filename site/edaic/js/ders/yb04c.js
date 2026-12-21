@@ -41,7 +41,7 @@
       const isimler = ['Pnömokok', 'P. aeruginosa', 'Candida'];
       let svg = grup('translate(-3 25)', akciger(S));
       svg += S.daire(49, 120, 11, { renk: 'accent', dolgu: 'none' });
-      svg += yol(S, 'M58 114 L202 65 M59 125 L201 154', 'none', 'line');
+      svg += yol(S, 'M58 114 L202 65 M59 125 L201 154', 'none', 'muted');
       svg += S.daire(264, 111, 74, { renk: 'accent', dolgu: 'paper' });
       // Kapsüllü diplokok, çomak ve tomurcuklanan maya siluetleri.
       const hucre = [
@@ -127,23 +127,46 @@
       'Karaciğer ve böbreğin dolaşımdan laktat alımı azalır. Kanda laktat yükselmesine her iki mekanizma da katkıda bulunur. [[K7 s. 2491]]'
   });
 
-  const destek = [
-    { ad:'Sıvı sonrası', kosul:['Hipotansiyon veya','laktat yüksekliği','sürüyor mu?'], hayir:['Vazopresör','başlanmaz'], ilac:['Norepinefrin'], metin:'Sıvı sonrası OAB 65 mmHg altında kalırsa veya laktat yüksekliği sürerse K7 ilk vazopresör olarak norepinefrini tercih eder. [[K7 s. 2493]]' },
-    { ad:'Norepinefrin sonrası', kosul:['Yeterli hacme karşın','yanıt yetersiz mi?'], hayir:['İnotrop','eklenmez'], ilac:['Pozitif inotrop ekle','(ör. epinefrin)'], metin:'Norepinefrin yanıtı yetersizse önce dolaşan hacmin yeterliliği dikkate alınır. Yeterli hacimde epinefrin gibi bir inotrop eklenir. [[K7 s. 2493]]' },
-    { ad:'İki ilaç sonrası', kosul:['İki ilaca karşın','hipotansiyon','sürüyor mu?'], hayir:['Vazopressin','gerekmez'], ilac:['Vazopressin','düşünülebilir'], metin:'Norepinefrin ve epinefrine dirençli hipotansiyonda kan basıncını yükseltmek için vazopressin düşünülebilir. [[K7 s. 2493]]' }
+  // Her seçim, aynı ağacın kökünden farklı bir sonuca giden yolu gösterir.
+  const kararlar = [
+    { soru:['OAB &lt; 65 mmHg','veya yüksek','laktat var mı?'], evet:'Norepinefrin', hayir:['Vazopresör','başlama'] },
+    { soru:['Yeterli hacme','karşın yanıt','yetersiz mi?'], evet:['İnotrop ekle','(ör. epinefrin)'], hayir:['İnotrop','ekleme'] },
+    { soru:['İki ilaca rağmen','hipotansiyon','sürüyor mu?'], evet:['Vazopressin','düşünülebilir'], hayir:['Vazopressin','ekleme'] }
   ];
   VIZ.yb04c_destek = el => SEKIL.adim(el, {
-    ...boyut, baslik:'Septik şokta tedaviye yanıt', oto:false,
-    adimlar:destek.map(d => ({ ad:d.ad, metin:d.metin, ciz(S) {
-      const svg = yol(S,'M180 5 L312 72 L180 139 L48 72Z','basic-soft','basic') +
-        S.t(180,d.kosul.length===3?59:67,d.kosul,{a:'middle',c:'b'}) +
-        S.ok([ [79,89],[79,180] ],{renk:'muted'}) +
-        S.ok([ [282,88],[282,180] ],{renk:'accent'}) +
-        etiket(S,50,152,'Hayır') + etiket(S,306,152,'Evet') +
-        S.kutu(3,184,153,55,{yazi:d.hayir,renk:'line'}) +
-        S.kutu(198,184,159,55,{yazi:d.ilac,renk:'accent',dolgu:'accent-soft'});
-      return ortala(S,svg);
-    }}))
+    vb:[540,748], vbDar:[360,748], oto:false,
+    baslik:'Septik şokta sıvı sonrası tedavi yolları',
+    adimlar:[
+      { ad:'Sıvıya yanıt', metin:'Sıvı sonrasında hipotansiyon ve laktat yüksekliği düzelirse vazopresöre geçiş ölçütleri ortadan kalkar. [[K7 s. 2493]]' },
+      { ad:'Norepinefrin', metin:'Sıvı sonrası OAB 65 mmHg altında kalırsa veya laktat yüksekliği sürerse K7 ilk vazopresör olarak norepinefrini tercih eder. [[K7 s. 2493]]' },
+      { ad:'İnotrop', metin:'Yeterli hacme karşın norepinefrine yanıt yetersizse epinefrin gibi bir pozitif inotrop eklenir. [[K7 s. 2493]]' },
+      { ad:'Vazopressin', metin:'Norepinefrin ve epinefrine dirençli hipotansiyonda kan basıncını yükseltmek için vazopressin düşünülebilir. [[K7 s. 2493]]' }
+    ],
+    ortak(S, son) {
+      const x = S.dar ? 116 : 159, r = x-4;
+      const sag = S.dar ? 294 : 444;
+      const gen = S.dar ? 126 : 178;
+      let svg = etiket(S,x,20,'Sıvı sonrası');
+      kararlar.forEach((d,i) => {
+        const y = 101+i*247;
+        const devam = i < son, bitis = i === son;
+        const hat = secili => ({renk:secili?'accent':'muted', w:secili?3:1.5, kesik:!secili});
+        const eylem = (cx,cy,w,yazi,secili) => S.kutu(cx-w/2,cy-25,w,50,{
+          yazi, yc:'b k', renk:secili?'accent':'muted', dolgu:secili?'accent-soft':'paper', w:secili?2.5:1.5
+        });
+        svg += yol(S,`M${x} ${y-74} l${r} 74 l-${r} 74 l-${r} -74Z`,
+          i<=son?'basic-soft':'paper',i<=son?'basic':'muted') +
+          S.t(x,y-12,d.soru,{a:'middle',c:'b k'}) +
+          S.ok([ [x+r,y],[sag,y],[sag,y+40] ],hat(bitis)) +
+          S.t(sag,y-10,'Hayır',{a:'middle',c:'b k'}) +
+          eylem(sag,y+68,gen,d.hayir,bitis) +
+          S.ok([ [x,y+74],[x,y+98] ],hat(devam)) +
+          S.t(x+12,y+91,'Evet',{c:'b k'}) +
+          eylem(x,y+126,gen+50,d.evet,devam);
+        if(i<2) svg += S.ok([ [x,y+151],[x,y+171] ],hat(devam));
+      });
+      return svg;
+    }
   });
 
   VIZ.yb04c_kanama = el => SEKIL.cizim(el,{
@@ -177,7 +200,7 @@
         yol(S,`M13 ${178+7*esneme} Q44 ${140+22*esneme} 90 ${168+10*esneme} Q130 ${140+22*esneme} 181 ${177+7*esneme}`,'none','clin',4) +
         etiket(S,91,211,'Diyafram') + etiket(S,270,65,'7 soluk/dk') +
         S.t(270,93,faz<.5?'İnspirasyon':'Ekspirasyon',{a:'middle'}) +
-        yol(S,'M207 139 H334','none','line',3) +
+        yol(S,'M207 139 H334','none','muted',3) +
         S.daire(207+127*faz,139,5,{dolgu:'accent',renk:'accent'}) +
         S.t(270,171,'Bir soluk döngüsü',{a:'middle',c:'m'});
       return ortala(S,svg);

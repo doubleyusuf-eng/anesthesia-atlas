@@ -87,7 +87,7 @@ ${kl04bSekil('yol', 'Choose a catheter site', 'Choose a site to see the course o
 
 <section class="wrap blk ders-sec" id="kl04b-pak"><h2>CVP and the pulmonary artery catheter</h2>
 <p class="intro">CVP is monitored in almost every cardiac patient, but a single measurement is of little use in diagnosing hypovolaemia; the authors use it as a trend indicator. [[K7 s. 824]]</p>
-${kl04bSekil('pak', 'PA catheter migrating during bypass', 'The balloon volume at which wedging occurs shows how far the catheter has advanced. [[K7 s. 825]]', 'The position of the catheter tip is schematic. Numbers from the book: 2–3 cm withdrawal and the 1.5 mL threshold.')}
+${kl04bSekil('pak', 'PA catheter migrating during bypass', 'Follow the cross-section at the dashed line. How does the lumen close with the balloon deflated? [[K7 s. 825]]', 'The sections are schematic. The vessel diameter in cross-section is scaled to fit the screen. [[K7 s. 825]]')}
 <p>The slider shows the volume of air in mL needed for the catheter to wedge. A smaller volume indicates that the tip has advanced into a smaller, more distal branch. [[K7 s. 825]] Below 1.5 mL, the figure states that the catheter must be withdrawn further. [[K7 s. 825]]</p>
 <p>Pulmonary artery occlusion (wedge) pressure reflects left ventricular filling pressure better. [[K7 s. 824–825]] When wedge pressure cannot be measured, a left atrial pressure catheter placed by the surgeon during bypass can be used during and after the operation. [[K7 s. 825]]</p>
 <ul><li><b>Declining use.</b> Because there is very little evidence of a favourable effect on patient outcome, use of the PA catheter has fallen rapidly in almost every setting. [[K7 s. 825]]</li>

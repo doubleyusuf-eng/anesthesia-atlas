@@ -100,9 +100,9 @@
         s += S.akis([ [g.cx - g.hw * 0.9, g.y0 - 4], [g.cx - g.hw * 0.62, g.y0 + 40], [g.ves[0][0], g.ves[0][1] - 18] ], t, { renk: 'crit', n: 2, hiz: 0.3, r: 5 });
         s += S.rozet(g.cx, g.yPost + 38, 'PA: respuesta excesiva', { dolgu: 'crit-soft', renk: 'crit' });
       }
-      s += S.t(g.cx - g.hw + 22, g.y0 + 34, 'Botón presináptico', { c: 'k m' });
+      s += S.t(g.cx, g.y0 + 33, 'Botón presináptico', { a: 'middle', c: 'k m' });
       if (!d.dol) s += S.t(g.cx, g.yPost + 44, 'Célula postsináptica', { a: 'middle', c: 'k m' });
-      s += S.t(g.tx + 14, g.yPre - 22, 'Recaptación', { c: 'k', renk: 'ok' });
+      s += S.t(g.tx, g.yPre - 24, 'Recaptación', { a: 'middle', c: 'k', renk: 'ok' });
       if (dar) {
         s += gosterge(S, 20, 262, 320, 16, d.v, d.renk, 'Aminas en la hendidura (rel.)', false);
         const L = [ [24, 312, nokta(S, 32, 312, 'accent', 5), 'Monoamina'], [190, 312, hex(S, 198, 312, 7, 'warn'), 'Antidepresivo'],
@@ -145,13 +145,11 @@
   }
   function maoYan(S, g, v, renk, ad, ekler) {
     let s = '';
-    if (S.dar) {
-      s += gosterge(S, 20, 262, 320, 16, v, renk, ad, false);
-      ekler.forEach((e, k) => { s += S.rozet(180, 312 + k * 34, e[0], { dolgu: e[1] + '-soft', renk: e[1] }); });
-    } else {
-      s += gosterge(S, 430, 50, 30, 180, v, renk, ad, true);
-      ekler.forEach((e, k) => { s += S.rozet(550, 70 + k * 40, e[0], { dolgu: e[1] + '-soft', renk: e[1], w: 150 }); });
-    }
+    const x = S.dar ? 180 : 520;
+    s += gosterge(S, x - (S.dar ? 150 : 94), S.dar ? 264 : 52, S.dar ? 300 : 188, 16, v, renk, ad, false);
+    ekler.forEach(([etiket, ton], k) => {
+      s += S.t(x, (S.dar ? 316 : 106) + k * 34, etiket, { a: 'middle', c: 'k', renk: ton });
+    });
     return s;
   }
   const MAOI_ADIM = [
@@ -212,7 +210,7 @@
         s += pacman(S, e2, y2 + h / 2, 12, t * 0.5, 'ok');
         if (dar) {
           s += S.t(x1, y2 + h + 26, 'Succinilcolina: duración ↑', { c: 'k', renk: 'warn' });
-          s += S.rozet(W / 2, 318, 'NO administrar petidina', { dolgu: 'crit-soft', renk: 'crit' });
+          s += S.rozet(W / 2, 318, 'NO administrar petidina', { w: 202, dolgu: 'crit-soft', renk: 'crit' });
           s += S.t(W / 2, 350, 'Hipertermia · convulsiones · coma', { a: 'middle', c: 'k', renk: 'crit' });
           s += lej(S, 24, 386, S.cizgi([ [18, 386], [32, 386] ], { renk: 'warn', w: 2.5 }) + nokta(S, 18, 386, 'warn', 5) + nokta(S, 32, 386, 'warn', 5), 'Succinilcolina');
           s += lej(S, 200, 386, pacman(S, 206, 386, 9, 0, 'ok'), 'Enzima');
@@ -234,7 +232,7 @@
         let s = sinaps(S, g, { mito: true, maoBlok: true, dolu: true, uyari: !ant, amin: 'basic', recBlok: ant ? [kare, kare, kare] : null });
         [0, 1, 2].forEach((k) => { s += S.akis(salim(g, k), t, { renk: 'basic', n: 3, hiz: 0.6, r: 3.4 }); });
         s += yarik(S, g, 20, t, 'basic');
-        s += S.rozet(g.cx, g.yPost + 38, ant ? 'Antagonista de la 5-HT en el receptor' : 'Hiperestimulación por 5-HT', { dolgu: ant ? 'ok-soft' : 'crit-soft', renk: ant ? 'ok' : 'crit' });
+        s += S.rozet(g.cx, g.yPost + 38, ant ? 'Antagonista de la 5-HT en el receptor' : 'Hiperestimulación por 5-HT', { w: ant ? 256 : 180, dolgu: ant ? 'ok-soft' : 'crit-soft', renk: ant ? 'ok' : 'crit' });
         return s + maoYan(S, g, ant ? 0.55 : 1, ant ? 'ok' : 'crit', '5-HT en la hendidura', [ ['IMAO', 'warn'], ['Hierba de San Juan', 'warn'], ['Petidina', 'warn'], ['Ciproheptadina', 'ok'] ]);
       }
     }
@@ -259,7 +257,7 @@
   const litBolge = (p) => { const u = litPos(p); return u < 1 / 3 ? 0 : u < 2 / 3 ? 1 : 2; };
   VIZ.kl09c_lityum = (el) => SEKIL.sahne(el, {
     baslik: 'Reabsorción de litio en la nefrona y nivel en sangre',
-    vb: [640, 316], vbDar: [360, 460], hareket: true,
+    vb: [640, 316], vbDar: [360, 472], hareket: true,
     param: [{ id: 'na', ad: 'Pérdida de Na⁺ / diuresis (relativa)', min: 0, max: 10, adim: 1, deger: 0 }],
     ciz(S, t, p) {
       const na = p.na / 10, dar = S.dar;
@@ -268,12 +266,23 @@
       let s = S.cizgi(kap, { renk: 'crit', w: 14 }) + S.cizgi(kap, { renk: 'crit-soft', w: 9 });
       s += S.akis(kap, t, { renk: 'crit', n: 4, hiz: 0.25, r: 3 });
       /* glomerül ve Bowman kapsülü */
-      s += S.daire(60, 70, 25, { dolgu: 'paper', renk: 'basic', w: 2 });
-      s += P(S, 'M48 64 q6 -12 12 0 t12 0 M46 76 q7 10 14 0 t14 0 M52 70 q8 -6 16 0', 'none', 'crit', 2.4);
-      /* tübül */
-      s += S.cizgi(TUBUL, { renk: 'basic', w: 15 }) + S.cizgi(TUBUL, { renk: 'basic-soft', w: 10 });
+      s += P(S, 'M43 50 C64 34 82 51 85 66 L90 74 C77 102 39 103 35 73 Q34 62 40 56', 'basic-soft', 'basic');
+      s += P(S, 'M56 27 Q26 21 30 42 L46 60 M19 46 L44 65', 'none', 'crit', 5);
+      s += P(S, 'M46 60 C65 37 87 78 60 82 S46 50 65 62 S48 93 44 65 M46 60 C36 77 73 83 72 67 S45 51 52 73 Q60 89 70 73', 'none', 'crit', 2.5);
+      // Yuvarlatılmış tübül lümeni ve aynı hat boyunca ilerleyen filtrat.
+      const tubulAkis = [TUBUL[0]];
+      TUBUL.slice(1, -1).forEach(([x, y], i) => {
+        const [ax, ay] = tubulAkis[tubulAkis.length - 1], [nx, ny] = TUBUL[i + 2];
+        for (let j = 1; j <= 6; j++) {
+          const u = j / 6, v = 1 - u;
+          tubulAkis.push([v*v*ax + 2*u*v*x + u*u*(x+nx)/2, v*v*ay + 2*u*v*y + u*u*(y+ny)/2]);
+        }
+      });
+      tubulAkis.push(TUBUL[TUBUL.length - 1]);
+      const yol = 'M' + tubulAkis.map(([x, y]) => f1(x) + ' ' + f1(y)).join('L');
+      s += P(S, yol, 'none', 'basic', 15) + P(S, yol, 'none', 'basic-soft', 10);
       const atilan = Math.max(1, Math.round(7 - na * 5));
-      s += S.akis(TUBUL, t, { renk: 'accent', n: atilan, hiz: 0.12, r: 3.6 });
+      s += S.akis(tubulAkis, t, { renk: 'accent', n: atilan, hiz: 0.12, r: 3.6 });
       /* proksimalde Na⁺ ile birlikte Li⁺ geri emilimi */
       const ng = 2 + Math.round(na * 4);
       for (let k = 0; k < ng; k++) {
@@ -291,7 +300,7 @@
       s += S.t(dar ? 320 : 344, dar ? 284 : 288, dar ? 'Li⁺ en orina' : 'Eliminación urinaria de Li⁺', { a: dar ? 'end' : 'start', c: 'k' });
       s += S.t(60, 112, 'Glomérulo', { a: 'middle', c: 'k m' });
       s += S.t(96, 12, dar ? 'Sangre' : 'Reabsorción a la sangre', { c: 'k', renk: 'crit' });
-      s += S.t(140, 106, 'Túbulo proximal', { a: 'middle', c: 'k m' });
+      s += S.t(135, 136, 'Túbulo proximal', { a: 'middle', c: 'k m' });
       s = '<g transform="translate(0,14)">' + s + '</g>';
       /* kan lityum düzeyi göstergesi */
       const gx = dar ? 20 : 392, gy = dar ? 344 : 150, gw = dar ? 320 : 230, zw = gw / 3, b = litBolge(p), u = litPos(p);
@@ -372,66 +381,66 @@
     for (let k = 1; k < 5; k++) s += S.cizgi([ [x + 8, y + k * h / 5], [x + 14, y + k * h / 5] ], { renk: 'muted', w: 1.2 });
     return s;
   }
-  function kasLifi(S, x1, x2, y, h, sert) {
-    let s = P(S, `M${x1 + 10} ${y} L${x2 - 10} ${y} A10 ${h / 2} 0 0 1 ${x2 - 10} ${y + h} L${x1 + 10} ${y + h} A10 ${h / 2} 0 0 1 ${x1 + 10} ${y} Z`, 'crit-soft', sert ? 'crit' : 'clin', sert ? 2.6 : 1.8);
-    const ad = sert ? 6 : 11;
-    for (let x = x1 + 16; x < x2 - 12; x += ad) s += S.cizgi([ [x, y + 4], [x, y + h - 4] ], { renk: sert ? 'crit' : 'clin', w: 1.2, soluk: !sert });
-    return s;
+  // Aynı lif demetini iki durumda da aynı merkezde göster.
+  function kasDemeti(S, u) {
+    const renk = u > 0.45 ? 'crit' : 'clin';
+    let s = P(S, 'M-118 -6 Q-90 -5 -55 -21 L55 -21 Q90 -5 118 -6 V6 Q90 5 55 21 H-55 Q-90 5 -118 6Z', 'chip', 'muted', 1.3);
+    s += `<g transform="scale(${1 - 0.26 * u} ${1 + 0.45 * u})">`;
+    s += P(S, 'M-102 0 Q0 -65 102 0 Q0 65 -102 0Z', renk + '-soft', renk);
+    for (let i = -4; i <= 4; i++) {
+      s += P(S, `M-98 0 Q0 ${i * 14} 98 0`, 'none', renk, i % 2 ? 1 : 1.8, ';opacity:.75');
+    }
+    for (let x = -84; x <= 84; x += 12) {
+      const h = 30 * (1 - (x / 100) ** 2);
+      s += P(S, `M${x} ${-h} q${x / 10} ${h} 0 ${2 * h}`, 'none', renk, 3, ';opacity:.32');
+    }
+    return s + '</g>';
   }
-  const bobrek = (S, x, y) => P(S, `M${x - 4} ${y - 30} C${x + 28} ${y - 34} ${x + 32} ${y + 30} ${x - 4} ${y + 30} C${x - 20} ${y + 30} ${x - 24} ${y + 10} ${x - 11} ${y + 5} C${x - 4} ${y + 2} ${x - 4} ${y - 6} ${x - 11} ${y - 9} C${x - 24} ${y - 14} ${x - 20} ${y - 30} ${x - 4} ${y - 30} Z`, 'warn-soft', 'warn', 2);
-  const nmsYer = (S) => S.dar
-    ? { g: geo(180, 140, 8), tx: 40, ty: 290, th: 120, m: [90, 340, 290, 44], kx: 140, ky: 420, ex: [200, 340, 420], et: [180, 248] }
-    : { g: geo(150, 120, 14), tx: 340, ty: 44, th: 160, m: [394, 622, 52, 46], kx: 440, ky: 210, ex: [530, 622, 210], et: [150, 262] };
-  function nmsCiz(S, t, i) {
-    const Y = nmsYer(S), g = Y.g;
-    const ilac = (x, y) => hex(S, x, y, 7, 'warn');
-    const agon = (x, y) => S.daire(x, y, 6, { dolgu: 'ok', renk: 'paper', w: 1 });
-    const blok = i === 1 || i === 2;
-    let s = sinaps(S, g, { pompa: false, recBlok: blok ? [ilac, ilac, ilac] : i === 3 ? [agon, agon, agon] : null });
-    s += S.t(Y.et[0], Y.et[1], ['Sinapsis D2:', 'ganglios basales · hipotálamo'], { a: 'middle', c: 'k m', lh: 16 });
-    if (i === 0) {
+
+  VIZ.kl09c_nms = (el) => SEKIL.sahne(el, {
+    baslik: 'Bloqueo dopaminérgico, termorregulación y rigidez muscular',
+    vb: [640, 320], vbDar: [360, 570], hareket: true, sure: 6,
+    secenek: { id: 'durum', ad: 'Transmisión sináptica', liste: [
+      { d: 'nms', ad: 'SNM · bloqueo dopaminérgico' }, { d: 'acik', ad: 'Sin bloqueo' }
+    ] },
+    ciz(S, t, p) {
+      const blok = p.durum === 'nms', cx = S.dar ? 180 : 148;
+      const g = geo(cx, 128, 36);
+      const orta = { a: 'middle', c: 'b k' };
+      let s = S.t(cx, 21, 'Ganglios basales e hipotálamo', orta);
+      s += sinaps(S, g, { pompa: false });
       g.rec.forEach((x, k) => {
-        const u = Math.min(1, ((t * 0.5 + k * 0.2) % 1.4));
-        s += ilac(S.lerp(x - 30, x, u), S.lerp(g.yPre + 6, postY(g, x) - 6, u));
+        const y = postY(g, x) - 6;
+        const u = (t / 2 + k / 3) % 1;
+        // Blokajda dopamin reseptör cebine giremeden yana sapar.
+        if (blok) s += hex(S, x, y, 8, 'warn');
+        const v = Math.min(1, u / .65);
+        const sapma = blok ? Math.max(0, u - .5) * 61 : 0;
+        s += nokta(S, x + sapma, S.lerp(g.yPre, blok ? y - 16 : y, v) - sapma * .42, 'accent', 5);
       });
-      const rx = S.dar ? 180 : 480, ry = S.dar ? 290 : 70;
-      [ ['Antipsicótico (horas–semanas)', 'warn'], ['Suspensión brusca de la medicación antiparkinsoniana', 'basic'], ['Petidina · metoclopramida', 'warn'] ].forEach((e, k) => {
-        s += S.rozet(rx, ry + k * 44, e[0], { dolgu: e[1] + '-soft', renk: e[1], w: S.dar ? 300 : 260 });
-      });
-      return s;
-    }
-    s += S.akis(salim(g, 1), t, { renk: 'accent', n: 2, hiz: 0.4, r: 3.4 });
-    const isi = i === 3 ? Math.max(0.35, 0.9 - (t % 6) * 0.1) : i === 1 ? Math.min(0.9, 0.35 + (t % 6) * 0.12) : 0.92;
-    s += termometre(S, Y.tx, Y.ty, Y.th, isi, isi > 0.6 ? 'crit' : 'ok');
-    s += S.t(Y.tx, Y.ty + Y.th + 44, 'Temperatura', { a: 'middle', c: 'k' });
-    const [m1, m2, my, mh] = Y.m;
-    s += kasLifi(S, m1, m2, my, mh, i !== 3);
-    s += S.t((m1 + m2) / 2, my - 8, i === 3 ? 'Músculo: dantroleno' : 'Rigidez muscular', { a: 'middle', c: 'b k', renk: i === 3 ? 'ok' : 'crit' });
-    if (i === 3) s += hex(S, m2 - 22, my + mh / 2, 9, 'ok') + S.t(g.cx, g.yPost + 40, 'Bromocriptina', { a: 'middle', c: 'b k', renk: 'ok' });
-    s += bobrek(S, Y.kx, Y.ky);
-    s += S.t(Y.kx + 30, Y.ky + 4, 'Riñón', { c: 'k' });
-    const [e1, e2, ey] = Y.ex;
-    const ekg = [];
-    for (let x = e1; x <= e2; x += 2) { const u = x - e1; ekg.push([x, ey - (i === 2 ? 14 * Math.max(0, Math.sin(u / (6 + 4 * Math.sin(u / 23)))) ** 6 : 12 * Math.max(0, Math.sin(u / 7)) ** 8)]); }
-    s += S.cizgi(ekg, { renk: i === 2 ? 'crit' : 'muted', w: 1.8 });
-    s += S.t((e1 + e2) / 2, ey + 22, i === 2 ? 'Inestabilidad autonómica' : 'Ritmo', { a: 'middle', c: 'k', renk: i === 2 ? 'crit' : 'muted' });
-    if (i === 2) {
-      s += S.akis([ [(m1 + m2) / 2, my + mh], [(m1 + m2) / 2 - 20, (my + mh + Y.ky) / 2], [Y.kx + 4, Y.ky - 30] ], t, { renk: 'warn', n: 4, hiz: 0.4, r: 4 });
-      s += S.t((m1 + m2) / 2 + 8, my + mh + 20, 'CK ↑ · rabdomiólisis', { c: 'k', renk: 'warn' });
-      s += S.rozet(S.dar ? 180 : 480, S.dar ? 480 : 276, 'Mortalidad 20–30% (riñón / arritmia)', { dolgu: 'crit-soft', renk: 'crit' });
-    }
-    return s;
-  }
-  const NMS_ADIM = [
-    { ad: 'Desencadenante', metin: 'El SNM puede aparecer horas o semanas después de iniciar el tratamiento antipsicótico; la suspensión brusca de la medicación antiparkinsoniana, la petidina y la metoclopramida también pueden desencadenarlo. [[K7 s. 1169]]' },
-    { ad: 'Bloqueo D2', metin: 'El bloqueo de la dopamina en los ganglios basales y el hipotálamo altera la termorregulación; en su forma grave, el cuadro se parece a la hipertermia maligna. [[K7 s. 1169]]' },
-    { ad: 'Cuadro clínico', metin: 'Se observan rigidez muscular, hipertermia, rabdomiólisis, inestabilidad autonómica, alteración de la conciencia y, con frecuencia, CK elevada; la mortalidad se acerca al 20–30% y las muertes se deben sobre todo a insuficiencia renal o arritmias. [[K7 s. 1169]]' },
-    { ad: 'Tratamiento', metin: 'Se suspende de inmediato el agente responsable y se inician cuidados de soporte; se han usado dantroleno y bromocriptina. Diagnóstico diferencial: síndrome serotoninérgico, hipertermia maligna, catatonia maligna e intoxicaciones agudas como la de cocaína. [[K7 s. 1169]]' }
-  ].map((a, i) => ({ ...a, ciz: (S, t) => nmsCiz(S, t, i) }));
-  VIZ.kl09c_nms = (el) => SEKIL.adim(el, {
-    baslik: 'Síndrome neuroléptico maligno: del bloqueo D2 a los órganos',
-    vb: [640, 300], vbDar: [360, 500], oto: false, hareket: true,
-    adimlar: NMS_ADIM
+      s += S.t(cx, 235, blok ? 'La dopamina no se une' : 'Se une la dopamina', { ...orta, renk: blok ? 'warn' : 'clin' });
+      s += lej(S, cx - 108, 278, nokta(S, cx - 108, 278, 'accent', 5), 'Dopamina');
+      if (blok) s += lej(S, cx + 5, 278, hex(S, cx + 5, 278, 8, 'warn'), 'Antipsicótico');
+      s += S.dar ? '<g transform="translate(12 304)">' : '<g transform="translate(294 28)">';
+      const u = blok ? .6 + .4 * Math.min(t / 2, 1) : 0;
+      const renk = blok ? 'crit' : 'clin';
+      s += termometre(S, 22, 24, 168, .32 + .6 * u, renk);
+      s += S.t(22, 239, 'Temperatura', orta);
+      s += S.t(192, 28, blok ? 'Hipertermia' : 'Balance térmico', { ...orta, renk });
+      if (blok) {
+        for (let x = 144; x <= 240; x += 24) {
+          const y = 82 - 9 * Math.sin(t * Math.PI + x);
+          s += P(S, `M${x} ${y} q-9 -8 0 -16 t0 -16`, 'none', renk, 2.5);
+        }
+      }
+      s += '<g transform="translate(192 149)">' + kasDemeti(S, u) + '</g>';
+      s += S.t(192, 223, blok ? 'Rigidez muscular' : 'Músculo relajado', { ...orta, renk });
+      if (blok) s += S.t(192, 246, 'Rabdomiólisis · CK a menudo ↑', { a: 'middle', c: 'k' });
+      return s + '</g>';
+    },
+    metin: p => p.durum === 'nms'
+      ? 'En el SNM, el bloqueo dopaminérgico altera la termorregulación. La hipertermia y la rigidez muscular pueden acompañarse de alteración de la consciencia e inestabilidad autonómica. [[K7 s. 1169]]'
+      : 'Sin bloqueo, la dopamina puede unirse al receptor. Observe la forma del músculo y el termómetro para comparar esta situación con el SNM. [[K7 s. 1169]]'
   });
 
   /* ---------- 6) Madde kullanımı: anestezik gereksinimi (Tablo 28–4) ---------- */
@@ -464,7 +473,10 @@
           if (sem) s += S.t(x + 12, y, '*', { c: 'b', renk: 'crit' });
         }
         if (p.m !== 'akut') {
-          if (kr == null) s += S.t(cx + 14, y + 9, '?', { c: 'b', renk: 'basic' });
+          if (kr == null) {
+            s += S.t(cx + 10, y + 13, 'Desconocido', { c: 'k', renk: 'basic' });
+            return;
+          }
           const x = cx + (kr || 0) * sx * u;
           s += S.cizgi([ [cx, y + 5], [x, y + 5] ], { renk: 'basic', w: 3, kesik: true }) + S.daire(x, y + 5, 6, { dolgu: 'paper', renk: 'basic', w: 2.4 });
         }
@@ -495,10 +507,9 @@
   VIZ.kl09c_ekt_faz = (el) => SEKIL.grafik(el, {
     baslik: 'Curso bifásico de la frecuencia cardiaca en la convulsión de la TEC',
     vb: [640, 320], vbDar: [380, 360],
-    x: { min: 0, max: 300, ad: 'Tiempo tras el estímulo (s)', adimlar: [0, 60, 120, 180, 240, 300] },
-    y: { min: 0, max: 160, ad: 'FC (lpm)', adimlar: [0, 30, 80, 120, 160] },
+    x: { min: 0, max: 300, ad: 'Tiempo (esquema)', adimlar: [] },
+    y: { min: 0, max: 160, ad: 'FC (lpm)', adimlar: [30] },
     secenek: { id: 'o', ad: 'Intervención', liste: Object.keys(EKT_KH).map((d) => ({ d, ad: EKT_KH[d].ad })) },
-    bolgeler: () => [{ x1: 50, x2: 80, renk: 'ok-soft' }],
     egriler: [
       { f: (x) => khEgri(x, EKT_KH.yok), renk: 'muted', kesik: true, w: 2, goster: (p) => p.o !== 'yok' },
       { f: (x, p) => khEgri(x, EKT_KH[p.o]), renk: 'crit', w: 3 }
@@ -506,26 +517,25 @@
     yatay: () => [{ y: 30, ad: '30/min', renk: 'basic' }],
     dikey: () => [{ x: 20, ad: 'Estímulo', renk: 'accent' }],
     ek: (S, p, X, Y) => {
-      const o = EKT_KH[p.o];
-      return S.t(X(36), Y(khEgri(32, o)) + 22, '1 · parasimpática', { c: 'b k', renk: 'basic' }) +
-        S.t(X(100), Y(Math.max(khEgri(75, o), khEgri(75, EKT_KH.yok))) - 12, '2 · simpática (unos min)', { c: 'b k', renk: 'crit' });
+      return S.t(X(68), Y(52), 'Parasimpático', { c: 'b k', renk: 'basic' }) +
+        S.t(X(196), Y(149), 'Simpático (unos min)', { a: 'middle', c: 'b k', renk: 'crit' });
     },
     okuma: (p) => EKT_KH[p.o].metin
   });
 
   /* ---------- 8) EKT: ajanların nöbet süresine etkisi (EEG + izole kol) ---------- */
   const EKT_AJAN = {
-    meto: { ad: 'Metohexital', L: 45,
+    meto: { ad: 'Metohexital', yon: 0,
       metin: 'Tras una preoxigenación adecuada, lo más habitual es elegir metohexital (0,5–1 mg/kg); a dosis muy pequeñas puede aumentar la actividad convulsiva. La amnesia solo se necesita desde el BNM hasta la convulsión (1–5 min); la succinilcolina (0,25–0,5 mg/kg) proporciona relajación desde el estímulo hasta el final de la convulsión, y se ventila con mascarilla hasta que vuelve la respiración espontánea. [[K7 s. 1172–1173]]' },
-    prop: { ad: 'Propofol (dosis alta)', L: 24,
+    prop: { ad: 'Propofol (dosis alta)', yon: -1,
       metin: 'Se puede usar propofol (1–1,5 mg/kg), pero las dosis más altas reducen la duración de la convulsión. Como la mayoría de los agentes de inducción son anticonvulsivantes, se administran a dosis pequeñas. [[K7 s. 1172–1173]]' },
-    benzo: { ad: 'Benzodiacepina', L: 21,
+    benzo: { ad: 'Benzodiacepina', yon: -1,
       metin: 'Las benzodiacepinas elevan el umbral convulsivo y acortan la duración; además, con cada sesión sucesiva es frecuente que el umbral aumente. [[K7 s. 1173]]' },
-    ket: { ad: 'Ketamina', L: 66,
+    ket: { ad: 'Ketamina', yon: 1,
       metin: 'La ketamina prolonga la convulsión, pero en general no se usa por el despertar tardío, las náuseas, la ataxia y las alucinaciones al despertar; el etomidato también prolonga la recuperación. [[K7 s. 1173]]' },
-    hv: { ad: 'Hiperventilación · cafeína', L: 62,
+    hv: { ad: 'Hiperventilación · cafeína', yon: 1,
       metin: 'La hiperventilación (de rutina en algunos centros) y la cafeína administrada lentamente por vía IV (125–250 mg) pueden prolongar la convulsión sin aumentar el estímulo. La convulsión se vigila en el EEG sin procesar o en el brazo con torniquete inflado antes de la succinilcolina. [[K7 s. 1173]]' },
-    esm: { ad: 'Esmolol 200 mg', L: 27,
+    esm: { ad: 'Esmolol 200 mg', yon: -1,
       metin: 'Un bloqueante β a dosis alta (esmolol 200 mg) puede reducir la duración de la convulsión. Un paciente con marcapasos puede recibir TEC; se deja un imán a mano para pasar el marcapasos al modo de frecuencia fija si es necesario. [[K7 s. 1174]]' }
   };
   VIZ.kl09c_ekt_ilac = (el) => SEKIL.sahne(el, {
@@ -533,31 +543,33 @@
     vb: [640, 300], vbDar: [360, 310], hareket: true, sure: 10,
     secenek: { id: 'e', ad: 'Agente', liste: Object.keys(EKT_AJAN).map((d) => ({ d, ad: EKT_AJAN[d].ad })) },
     ciz(S, t, p) {
-      const a = EKT_AJAN[p.e], dar = S.dar, W = S.w, x0 = dar ? 64 : 92, x1 = W - 14, T = 120, U0 = 10;
-      const X = (s) => x0 + (s / T) * (x1 - x0);
-      const yE = 86, yM = 186, hedef = a.L >= 30 && a.L <= 60, rk = hedef ? 'ok' : 'warn';
-      let s = S.kutu(X(U0 + 30), 26, X(U0 + 60) - X(U0 + 30), 206, { r: 4, dolgu: 'ok-soft', renk: 'ok-soft', w: 1 });
-      s += S.t((X(U0 + 30) + X(U0 + 60)) / 2, 20, 'Objetivo 30–60 s', { a: 'middle', c: 'b k', renk: 'ok' });
-      s += S.cizgi([ [X(U0), 26], [X(U0), 232] ], { renk: 'accent', w: 2, kesik: true }) + S.t(X(U0) + 4, 246, 'Estímulo', { c: 'k', renk: 'accent' });
+      const { yon } = EKT_AJAN[p.e], dar = S.dar, x0 = dar ? 64 : 92, x1 = S.w - 16;
+      // Birimsiz çizim koordinatları. Ajanlara sayısal nöbet süreleri atama.
+      const T = 100, U0 = 8, uzunluk = 55 + yon * 20;
+      const X = v => x0 + v / T * (x1 - x0);
+      const yE = 86, yM = 186, rk = yon ? 'clin' : 'ok';
+      let s = S.t(S.w / 2, 23, 'Objetivo: convulsión de 30–60 s', { a: 'middle', c: 'b k', renk: 'ok' });
+      s += S.cizgi([ [X(U0), 40], [X(U0), 228] ], { renk: 'accent', w: 2, kesik: true });
+      s += S.t(X(U0), 249, 'Estímulo', { a: 'middle', c: 'k', renk: 'accent' });
       const eeg = [], emg = [];
-      for (let x = x0; x <= x1; x += 1.5) {
+      for (let x = x0; x <= x1; x += .45) {
         const sec = (x - x0) / (x1 - x0) * T, rel = sec - U0;
         let ye = Math.sin(x * 1.7) * 3 + Math.sin(x * 0.63) * 2, ym = 0;
-        if (rel > 0 && rel < a.L) {
+        if (rel > 0 && rel < uzunluk) {
           const fz = (rel % 2.2) / 2.2;
           ye = (fz < 0.18 ? -32 * Math.sin(Math.PI * fz / 0.18) : 14 * Math.sin(Math.PI * (fz - 0.18) / 0.82)) * (rel < 3 ? rel / 3 : 1);
-          ym = rel < a.L * 0.3 ? 18 * Math.sin(x * 2.3) : (Math.sin(rel * 1.6) > 0.3 ? 20 * Math.sin(x * 2.1) : 0);
-        } else if (rel >= a.L) ye = Math.sin(x * 1.7) * 0.8;
+          ym = rel < uzunluk * 0.3 ? 18 * Math.sin(rel * 4.1) : (Math.sin(rel * 1.6) > 0.3 ? 20 * Math.sin(rel * 3.6) : 0);
+        } else if (rel >= uzunluk) ye = Math.sin(x * 1.7) * 0.8;
         eeg.push([x, yE + ye]); emg.push([x, yM + ym]);
       }
       s += S.cizgi(eeg, { renk: 'basic', w: 1.6 }) + S.cizgi(emg, { renk: 'clin', w: 1.4 });
-      s += S.cizgi([ [X(U0), 136], [X(U0 + a.L), 136] ], { renk: rk, w: 3 });
-      s += S.t(X(U0 + a.L) + 6, 141, `≈${a.L} s`, { c: 'b k', renk: rk });
+      s += S.cizgi([ [X(U0), 136], [X(U0 + uzunluk), 136] ], { renk: rk, w: 3 });
+      s += S.t(X(U0 + uzunluk / 2), 128, ['Se acorta', 'Referencia', 'Se alarga'][yon + 1], { a: 'middle', c: 'b k', renk: rk });
       s += S.t(8, yE - 4, ['EEG', '(bruto)'], { c: 'b k', lh: 16 }) + S.t(8, yM - 4, dar ? ['Brazo', 'aislado'] : ['Brazo aislado', '(torniquete)'], { c: 'b k', lh: 16 });
       const cx = X(Math.min(T, (t / 10) * T));
       s += S.cizgi([ [cx, 30], [cx, 228] ], { renk: 'muted', w: 1, soluk: true });
-      [0, 30, 60, 90, 120].forEach((v) => { s += S.t(X(v), 272, String(v), { a: 'middle', c: 'k m' }); });
-      s += S.t(x1, dar ? 300 : 294, dar ? 's' : 'segundos (esquema)', { a: 'end', c: 'k m' });
+      s += S.ok([ [x0, 264], [x1, 264] ], { renk: 'muted' });
+      s += S.t(x1, 289, 'Tiempo (sin escala)', { a: 'end', c: 'k m' });
       return s;
     },
     metin: (p) => EKT_AJAN[p.e].metin
@@ -572,14 +584,14 @@
         resim: '../img/klinik/09c-ekt-duzen.webp',
         en: 1024, boy: 687,
         noktalar: [
-          { x: 835, y: 158, ad: 'Electrodos de estimulación bilaterales', metin: 'El estímulo eléctrico se aplica a uno o a los dos hemisferios cerebrales; la pérdida progresiva de memoria es más frecuente cuando los electrodos se colocan de forma bilateral. [[K7 s. 1171]]' },
-          { x: 785, y: 112, ad: 'Electrodos de EEG bruto', metin: 'La actividad convulsiva a veces se vigila con el EEG sin procesar. [[K7 s. 1173]]' },
-          { x: 565, y: 245, ad: 'Brazo derecho con torniquete', metin: 'Antes de inyectar la succinilcolina se infla un torniquete alrededor de un brazo (en la imagen, el manguito); el BNM no llega a ese brazo y se puede observar actividad motora convulsiva en él. [[K7 s. 1173]]' },
-          { x: 895, y: 275, ad: 'Mascarilla y bolsa autohinchable', metin: 'Se mantiene la ventilación controlada con mascarilla, con bolsa o circuito circular, hasta que vuelve la respiración espontánea. [[K7 s. 1173]]' },
-          { x: 582, y: 452, ad: 'Vía IV', metin: 'Para una inducción de acción corta se administran en general metohexital (0,5–1 mg/kg) y el relajante muscular succinilcolina (0,25–0,5 mg/kg). [[K7 s. 1173]]' },
-          { x: 672, y: 245, ad: 'ECG y pulsioxímetro', metin: 'La monitorización debe ser similar a la de otras anestesias generales. [[K7 s. 1173]]' },
+          { x: 840, y: 163, ad: 'Electrodos de estimulación bilaterales', metin: 'El estímulo eléctrico se aplica a uno o a los dos hemisferios cerebrales; la pérdida progresiva de memoria es más frecuente cuando los electrodos se colocan de forma bilateral. [[K7 s. 1171]]' },
+          { x: 811, y: 114, ad: 'Electrodos de EEG bruto', metin: 'La actividad convulsiva a veces se vigila con el EEG sin procesar. [[K7 s. 1173]]' },
+          { x: 581, y: 229, ad: 'Brazo derecho con torniquete', metin: 'Antes de inyectar la succinilcolina se infla un torniquete alrededor de un brazo (en la imagen, el manguito); el BNM no llega a ese brazo y se puede observar actividad motora convulsiva en él. [[K7 s. 1173]]' },
+          { x: 922, y: 247, ad: 'Mascarilla y bolsa autohinchable', metin: 'Se mantiene la ventilación controlada con mascarilla, con bolsa o circuito circular, hasta que vuelve la respiración espontánea. [[K7 s. 1173]]' },
+          { x: 599, y: 446, ad: 'Vía IV', metin: 'Para una inducción de acción corta se administran en general metohexital (0,5–1 mg/kg) y el relajante muscular succinilcolina (0,25–0,5 mg/kg). [[K7 s. 1173]]' },
+          { x: 694, y: 241, ad: 'ECG y pulsioxímetro', metin: 'La monitorización debe ser similar a la de otras anestesias generales. [[K7 s. 1173]]' },
           { x: 486, y: 115, ad: 'Estimulador de TEC', metin: 'El objetivo es provocar una convulsión generalizada terapéutica que dure 30–60 segundos. [[K7 s. 1171]]' },
-          { x: 448, y: 185, ad: 'Imán (para el marcapasos)', metin: 'En el paciente con marcapasos se deja un imán a mano para poder pasar el dispositivo al modo de frecuencia fija cuando sea necesario. [[K7 s. 1174]]' }
+          { x: 460, y: 178, ad: 'Imán (para el marcapasos)', metin: 'En el paciente con marcapasos se deja un imán a mano para poder pasar el dispositivo al modo de frecuencia fija cuando sea necesario. [[K7 s. 1174]]' }
         ]
       },
       {
@@ -588,7 +600,7 @@
         en: 1024, boy: 687,
         noktalar: [
           { x: 315, y: 275, ad: 'Torniquete inflado', metin: 'El torniquete inflado alrededor de un brazo antes de la succinilcolina impide que el BNM llegue a ese brazo. [[K7 s. 1173]]' },
-          { x: 845, y: 382, ad: 'Antebrazo y mano en contracción', metin: 'En el brazo con torniquete se observa actividad motora convulsiva a pesar del BNM. [[K7 s. 1173]]' },
+          { x: 887, y: 370, ad: 'Antebrazo y mano en contracción', metin: 'En el brazo con torniquete se observa actividad motora convulsiva a pesar del BNM. [[K7 s. 1173]]' },
           { x: 745, y: 145, ad: 'Brazo contralateral flácido (BNM eficaz)', metin: 'En los brazos sin torniquete, el BNM produce relajación muscular y así se evitan las lesiones musculoesqueléticas por la convulsión. [[K7 s. 1172–1173]]' }
         ]
       }

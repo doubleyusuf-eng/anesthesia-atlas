@@ -11,3 +11,6 @@
   line-height: 1.5;
 }
 .yb04c-kart[open] summary { margin-bottom: .65rem; }
+
+[data-viz="yb04c_destek"] .sk-svg { max-width: 560px; }
+[data-viz="yb04c_destek"] .sk-adimlar { flex-wrap: wrap; }

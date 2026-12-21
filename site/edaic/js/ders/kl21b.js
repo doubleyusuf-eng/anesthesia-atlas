@@ -115,10 +115,10 @@
     } else if (sel === 'hasta') {
       s += L(268, 152, 'Komorbidite', 'basic') + L(163, 112, 'Hava yolu', 'basic') + L(268, 196, 'Açlık durumu', 'basic') + L(125, 280, 'Monitörizasyon', 'basic');
     } else if (sel === 'ortam') {
-      s += L(46, 118, 'Anestezi cihazı', 'warn') + L(166, 34, 'O₂ + yedek · aspirasyon', 'warn') + L(70, 252, 'Acil araba + defib.', 'warn')
-        + L(236, 112, 'Işık + batarya', 'warn') + L(388, 128, 'Radyasyon', 'warn') + L(150, 284, 'İletişim', 'warn');
+      s += L(80, 105, 'Anestezi cihazı', 'warn') + L(166, 34, 'O₂ + yedek · aspirasyon', 'warn') + L(111, 241, 'Acil araba + defib.', 'warn')
+        + L(248, 153, 'Işık + batarya', 'warn') + L(379, 103, 'Radyasyon', 'warn') + L(150, 284, 'İletişim', 'warn');
     } else {
-      s += L(400, 186, 'Süre', 'clin') + L(310, 82, 'Rahatsızlık', 'clin') + L(318, 182, 'Pozisyon', 'clin') + L(372, 284, 'Cerrahi destek', 'clin');
+      s += L(400, 218, 'Süre', 'clin') + L(310, 82, 'Rahatsızlık', 'clin') + L(290, 170, 'Pozisyon', 'clin') + L(339, 284, 'Cerrahi destek', 'clin');
     }
     return s;
   }
@@ -227,7 +227,7 @@
     if (k === 2) return R(S, x - 14, y - 12, 6, 24, { f: renk + '-soft', s: renk, r: 2 }) + P(S, `M${x - 8} ${y - 4}H${x + 2}Q${x + 20} ${y - 4} ${x + 20} ${y + 14}`, { s: renk, w: 6 }) + P(S, `M${x - 8} ${y - 4}H${x + 2}Q${x + 20} ${y - 4} ${x + 20} ${y + 14}`, { s: 'paper', w: 2 });
     return E(S, x, y, 13, 13, { f: renk + '-soft', s: renk }) + P(S, `M${x} ${y}V${y - 8}M${x} ${y}L${x + 6} ${y + 4}`, { s: renk, w: 1.8 }) + P(S, `M${x + 16} ${y - 10}l8 -4M${x + 17} ${y}h9`, { s: renk, w: 1.6 });
   }
-  const KUR_AD = [['Geri çevirme', '(BZD, opioid)'], ['Balon–maske'], ['Yardımcı', 'hava yolu'], ['Anestezi ekibi', 'zamanında']];
+  const KUR_AD = [ ['Geri çevirme', '(BZD, opioid)'], ['Balon–maske'], ['Yardımcı', 'hava yolu'], ['Anestezi', 'ekibi']];
   VIZ.kl21b_sedasyon = (el) => SEKIL.sahne(el, {
     baslik: 'Sedasyon derinliği sürekliliği', vb: [640, 362], vbDar: [380, 604], hareket: true, sure: 24,
     secenek: { id: 'd', ad: 'Düzey', liste: SED.map((a) => ({ d: a.d, ad: a.ad })) },
@@ -257,8 +257,8 @@
       for (let k = 0; k < 4; k++) {
         const x = 10 + (dar ? (k % 2) : k) * kw, y = ky + (dar ? Math.floor(k / 2) * kh : 0), renk = kOn ? 'crit' : 'muted';
         s += G(R(S, x + 2, y, kw - 4, kh - 6, { f: kOn ? 'crit-soft' : 'paper', s: kOn ? 'crit' : 'line', r: 8, o: kOn ? 0.5 : 1 })
-          + kurtarIkon(S, k, x + 34, y + (kh - 6) / 2, renk)
-          + S.t(x + 68, y + (KUR_AD[k].length === 2 ? 25 : 34), KUR_AD[k], { c: 'k b', renk: kOn ? 'crit' : undefined, lh: 16 }), { o: kOn ? 1 : 0.6 });
+          + G(kurtarIkon(S, k, 0, 0, renk), { tr: `translate(${x+28} ${y+(kh-6)/2}) scale(0.78)` })
+          + S.t(x + 58, y + (KUR_AD[k].length === 2 ? 25 : 34), KUR_AD[k], { c: 'k b', renk: kOn ? 'crit' : undefined, lh: 16 }), { o: kOn ? 1 : 0.6 });
       }
       return s;
     },
@@ -324,8 +324,8 @@
         s += S.cizgi(parca, { renk: 'ink', w: 2.2 });
         const r = 7 + 9 * ac;
         s += G(R(S, uc[0] - r, uc[1] - 8, 2 * r, 16, { f: 'accent-soft', s: 'accent', r: 3, w: 1.6 }) + P(S, `M${uc[0] - r} ${uc[1] - 8}L${uc[0]} ${uc[1] + 8}L${uc[0] + r} ${uc[1] - 8}M${uc[0] - r} ${uc[1] + 8}L${uc[0]} ${uc[1] - 8}L${uc[0] + r} ${uc[1] + 8}`, { s: 'accent', w: 1.2 }));
-        s += P(S, 'M80 178 L104 174', { s: 'ink', w: 2.4 }) + S.t(284, 262, 'Femoral', { c: 'k m' }) + S.t(150, 196, ac > 0.5 ? 'Kapak açıldı' : 'Kapak stenti', { c: 'k b', renk: 'accent' });
-        s += S.t(250, 130, ['Aortik stent:', 'bazen GA'], { c: 'k', lh: 16 });
+        s += P(S, 'M80 178 L104 174', { s: 'ink', w: 2.4 }) + S.t(284, 262, 'Femoral', { c: 'k m' }) + S.t(125, 196, ac > 0.5 ? 'Kapak açıldı' : 'Kapak stenti', { c: 'k b', renk: 'accent' });
+        s += S.t(258, 130, ['Aortik stent:', 'bazen GA'], { c: 'k', lh: 16 });
         return s;
       },
       izler: [
@@ -344,8 +344,8 @@
         const parca = []; for (let u = 0; u <= ilerle + 1e-6; u += 0.02) parca.push(S.boyunca(yolK, Math.min(u, ilerle)));
         s += S.cizgi(parca, { renk: 'ink', w: 2.6 });
         const uc = parca[parca.length - 1]; s += E(S, uc[0], uc[1], 4, 4, { f: 'warn', s: 'ink' });
-        s += S.t(20, 20, 'Ablasyon kateteri', { c: 'b k' });
-        if (pe > 0) s += S.t(268, 230, ['Perikardiyal', 'sıvı → tamponad'], { c: 'k b', renk: 'warn', lh: 16 });
+        s += S.t(8, 14, 'Ablasyon kateteri', { c: 'b k' });
+        if (pe > 0) s += S.t(268, 206, ['Perikardiyal', 'sıvı artışı', '→ tamponad'], { c: 'k b', renk: 'warn', lh: 16 });
         s += S.t(268, 60, 'Perikard', { c: 'k m' });
         return s;
       },
@@ -389,7 +389,7 @@
           s += P(S, `M236 102 L${q(a0)} A${rr} ${rr} 0 0 0 ${q(a1)} Z`, { f: 'accent-soft', s: 'accent', w: 1, o: 0.6 });
         }
         s += S.t(252, 40, ['TEE probu', '(özofagusta)'], { c: 'k b', lh: 16 });
-        s += S.t(20, 20, tara ? 'Sol atriyal apendiks taranıyor' : 'Pıhtı yok → senkronize şok', { c: 'b k', renk: tara ? 'accent' : 'warn' });
+        s += S.t(8, 14, tara ? 'Sol atriyal apendiks taranıyor' : 'Pıhtı yok → senkronize şok', { c: 'b k', renk: tara ? 'accent' : 'warn' });
         if (t > 6 && t < 6.4) s += P(S, 'M300 150 L284 180 L298 180 L282 212', { s: 'warn', w: 3 });
         return s;
       },
@@ -419,11 +419,11 @@
           s += R(S, 296, 118, 8, 50, { f: 'accent-soft', s: 'accent', r: 3 });
           if (tak >= 1) s += E(S, 175, 208, 14, 9, { f: 'accent-soft', s: 'accent' });
         }
-        s += S.t(110, 92, 'ETT', { a: 'end', c: 'k b', renk: 'basic' }) + S.t(312, 110, 'Trakeostomi', { c: 'k b', renk: 'accent' }) + S.t(312, 182, 'Stoma', { c: 'k m' });
+        s += S.t(110, 92, 'ETT', { a: 'end', c: 'k b', renk: 'basic' }) + S.t(210, 94, 'Trakeostomi', { c: 'k b', renk: 'accent' }) + S.t(312, 182, 'Stoma', { c: 'k m' });
         return s;
       },
       izler: [
-        { ad: 'ETCO₂ · trakeostomi tüpü', renk: 'accent', taban: true, v: 30, fn: (u) => (u < 4.2 ? 0 : kapno(u - 4.2, 2.5)) }
+        { ad: 'ETCO₂ · trakeostomi tüpü', renk: 'accent', taban: true, v: 30, fn: (u) => (u < 4.2 ? 0 : kapno(u - 4.2 + 1.3, 2.5)) }
       ],
       not: (t) => (t < 2 ? 'ETT stomanın üstüne çekiliyor' : t < 4.2 ? 'Trakeostomi tüpü yerleşiyor' : t < 6.5 ? 'ETCO₂ görüldü' : 'ETT şimdi çekilebilir')
     }
@@ -468,106 +468,124 @@
   /* =====================================================================
      5) TIPS: portal hipertansiyon → stent → 8 L parasentez (PICD)
      ===================================================================== */
-  const RHV = [ [330, 74], [270, 84], [198, 99], [120, 122] ];
-  const LHV = [ [330, 74], [370, 82], [408, 98] ];
-  const MHV = [ [330, 74], [300, 110], [262, 140] ];
-  const PVA = [ [250, 322], [240, 262], [228, 212] ];
-  const RPV = [ [228, 212], [192, 188], [130, 170] ];
-  const LPV = [ [228, 212], [270, 180], [310, 150] ];
-  const KOR = [ [244, 292], [300, 266], [370, 240], [404, 216], [411, 196] ];
-  const STENT = [ [192, 186], [198, 101] ];
-  function karaciger(S, t, i) {
-    const stent = i === 2, akHiz = stent ? 0.5 : 0.12;
-    let s = '';
-    const asit = i === 3 ? 1 - cl(t / 4) : i === 0 ? 1 : 0.2;
-    if (asit > 0.02) s += P(S, `M14 ${330 - 64 * asit} q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 L434 330 L14 330 Z`, { f: 'basic-soft', s: 'basic', w: 1, o: 0.7 });
-    s += R(S, 396, 104, 30, 120, { f: 'warn-soft', s: 'warn', r: 12 });
-    s += P(S, 'M60 124 C70 70 160 50 260 55 C340 58 400 62 430 80 C440 95 420 115 380 140 C330 175 260 220 180 236 C110 248 60 200 60 124 Z', { f: 'clin-soft', s: 'clin', w: 2 });
-    s += tup(S, 'M330 0 L330 330', 'basic', 22);
-    s += E(S, 330, 14, 40, 22, { f: 'basic-soft', s: 'basic', w: 2 });
-    [RHV, MHV, LHV].forEach((v) => { s += tup(S, yol(v), 'basic', 11); });
-    [PVA, RPV, LPV].forEach((v) => { s += tup(S, yol(v), 'accent', 14); });
-    const vk = stent ? 6 : 12;
-    s += tup(S, yol(KOR), 'accent', vk);
-    for (let k = 0; k < 4; k++) s += E(S, 411, 116 + k * 26, vk * 0.6, vk * 0.9, { f: 'accent-soft', s: 'accent' });
-    if (stent) {
-      s += tup(S, yol(STENT), 'ok', 14);
-      for (let y = 106; y < 180; y += 8) s += P(S, `M189 ${y} L201 ${y + 4} L189 ${y + 8}`, { s: 'ok', w: 1.2 });
-    }
-    /* akış noktaları */
-    if (i !== 1) {
-      s += S.akis(PVA, t, { renk: 'accent', n: 3, hiz: akHiz, r: 3.5 });
-      if (stent) s += S.akis([ [228, 212], [192, 188], [198, 101], [270, 84], [330, 74], [330, 30] ], t, { renk: 'ok', n: 5, hiz: 0.45, r: 3.5 });
-      else {
-        s += S.akis(RPV, t, { renk: 'accent', n: 2, hiz: 0.1, r: 3 }) + S.akis(LPV, t, { renk: 'accent', n: 2, hiz: 0.1, r: 3 });
-        s += S.akis(KOR, t, { renk: 'crit', n: 3, hiz: 0.35, r: 3.5 });
-      }
-      s += S.akis([ [330, 330], [330, 30] ], t, { renk: 'basic', n: 4, hiz: 0.3, r: 3.5 });
-    } else {
-      const u = cl(t / 3), tel = [ [330, -10], [330, 74], [270, 84], [200, 98] ];
-      const pr = []; for (let v = 0; v <= u + 1e-6; v += 0.02) pr.push(S.boyunca(tel, Math.min(v, u)));
-      s += S.cizgi(pr, { renk: 'ink', w: 3 });
-      if (t > 3.2) { const k = cl((t - 3.2) / 1.5); s += S.cizgi([ [199, 100], [S.lerp(199, 192, k), S.lerp(100, 186, k)] ], { renk: 'crit', w: 2.4, kesik: true }); }
-    }
-    return s;
-  }
-  const tipsEt = (S, i) => {
-    let s = S.t(346, 46, 'İVK → SağA', { c: 'k m' }) + S.t(100, 110, 'Hepatik ven', { a: 'end', c: 'k b', renk: 'basic' })
-      + S.t(110, 188, 'Portal ven', { a: 'end', c: 'k b', renk: 'accent' }) + S.t(380, 316, 'Asit', { c: 'k m' }) + S.t(392, 246, 'Varis', { c: 'k b', renk: 'crit' });
-    if (i === 2) s += S.t(184, 146, 'Stent', { a: 'end', c: 'k b', renk: 'ok' });
-    if (i === 1) s += S.t(318, 60, 'İJV kateteri', { a: 'end', c: 'k b' });
-    return s;
+  const portal = [ [202,291], [196,246], [183,205], [154,183], [125,171] ];
+  const hepatik = [ [146,94], [181,84], [216,77], [248,66] ];
+  const kava = [ [248,273], [251,180], [248,66], [248,18] ];
+  const sinus = [ [125,171], [94,163], [75,149], [83,139], [72,130], [91,119], [111,107], [146,94] ];
+  const kanal = [ [125,171], ...hepatik ];
+  const durumlar = {
+    once: ['Portal hipertansiyon', 'Portal kanın sinüzoidlerden hepatik vene uzanan yolunu izleyin. Şant açıldığında kanın bir bölümü bu ağı atlar. [[K7 s. 1779]]'],
+    asit: ['Parasentez', 'Olguda stentten önce yaklaşık 8 L asit boşaltılır. [[K7 s. 1780]] Büyük hacimli parasentez renin–anjiyotensin eksenini etkinleştirip arteriyolleri daha da genişletebilir. Albümin bu dolaşım etkilerini hafifletebilir. [[K7 s. 1780]]'],
+    tel: ['Kateter yolu', 'Genellikle internal juguler venden girilir. [[K7 s. 1779]] Karaciğerde hepatik ven ile portal ven arasında açılacak kanalın yönünü kateterin ucundan izleyin. [[K7 s. 1779]]'],
+    acik: ['Stent açık', 'Örgülü stent düşük dirençli bir yol açar. [[K7 s. 1779]] Portal akımın bir bölümü veya tamamı inferior vena kavaya yönelir ve portal basınç hemen düşer. Burada kısmi yönlenme gösteriliyor. [[K7 s. 1779]]']
   };
-  function gosterge(S, x, y, r, v, ad) {
-    const a = Math.PI * (1 - cl(v));
-    let s = P(S, `M${x - r} ${y} A${r} ${r} 0 0 1 ${x} ${y - r}`, { s: 'ok', w: 8 }) + P(S, `M${x} ${y - r} A${r} ${r} 0 0 1 ${x + r * 0.71} ${y - r * 0.71}`, { s: 'warn', w: 8 })
-      + P(S, `M${x + r * 0.71} ${y - r * 0.71} A${r} ${r} 0 0 1 ${x + r} ${y}`, { s: 'crit', w: 8 });
-    s += P(S, `M${x} ${y} L${(x + (r - 10) * Math.cos(a)).toFixed(1)} ${(y - (r - 10) * Math.sin(a)).toFixed(1)}`, { s: 'ink', w: 2.6 }) + E(S, x, y, 4, 4, { f: 'ink', s: 'ink' });
-    return s + S.t(x, y + 20, ad, { a: 'middle', c: 'k b' });
-  }
-  function picd(S, x, y, w, t) {
-    const bos = cl(t / 4), dil = cl((t - 3) / 2) * (1 - 0.6 * cl((t - 6) / 2)), raas = cl((t - 3) / 2) * (1 - 0.6 * cl((t - 6) / 2)), alb = cl((t - 6) / 1);
-    let s = '';
-    s += R(S, x, y, 34, 96, { f: 'paper', s: 'ink', r: 6 }) + R(S, x + 2, y + 2 + 92 * (1 - bos), 30, 92 * bos, { f: 'basic-soft', s: 'none', r: 4 });
-    for (let k = 0; k <= 8; k += 2) s += P(S, `M${x + 34} ${y + 94 - k * 11.5}h6`, { s: 'ink', w: 1 }) + S.t(x + 44, y + 99 - k * 11.5, String(k), { c: 'k m' });
-    s += S.t(x + 17, y + 116, (8 * bos).toFixed(1).replace('.', ',') + ' L', { a: 'middle', c: 'k b' });
-    const ax = x + w - 46, ay = y + 30;
-    s += E(S, ax, ay, 26 + 10 * dil, 26 + 10 * dil, { f: 'crit-soft', s: 'crit', w: 3 }) + E(S, ax, ay, 12 + 12 * dil, 12 + 12 * dil, { f: 'paper', s: 'crit' });
-    s += S.t(ax, ay + 52, ['Arteriyoler', 'vazodilatasyon'], { a: 'middle', c: 'k', lh: 15 });
-    const ry = y + 140;
-    s += S.t(x, ry, 'RAA ekseni', { c: 'k b' }) + R(S, x, ry + 8, w, 12, { f: 'line', s: 'none', r: 6 }) + R(S, x, ry + 8, w * (0.2 + 0.8 * raas), 12, { f: 'crit', s: 'none', r: 6 });
-    s += G(R(S, x, ry + 34, 26, 40, { f: 'warn-soft', s: 'warn', r: 6 }) + R(S, x + 8, ry + 28, 10, 7, { f: 'warn', s: 'warn', r: 2 }) + S.t(x + 34, ry + 60, 'Albümin', { c: 'k b', renk: 'warn' }), { o: 0.3 + 0.7 * alb });
-    return s;
-  }
-  const TIPS_ADIM = [
-    { ad: 'Portal hipertansiyon',
-      metin: 'Sinüzoidlerden geçemeyen portal kan varislere yönelir; dirençli varis kanaması, dirençli asit, hepatik hidrotoraks, Budd–Chiari, hepatorenal ve hepatopulmoner sendrom ile nakle köprü TIPS endikasyonlarıdır. Olgu: nakil listesindeki 58 yaşında, dekompanse kriptojenik sirozlu, dirençli asitli kadın. [[K7 s. 1779]]', r: 0 },
-    { ad: '8 L parasentez',
-      metin: 'TIPS yerleştirilmeden önce radyolog yaklaşık 8 L asit boşaltır. Büyük hacimli parasentez, renin–anjiyotensin ekseninin belirgin aktivasyonu ve sirozdaki arteriyoler vazodilatasyonun artmasıyla parasentezin indüklediği dolaşım işlev bozukluğuna (PICD) yol açabilir; albümin bu etkiyi azaltabilir. [[K7 s. 1780]]', r: 3 },
-    { ad: 'Kateter yolu',
-      metin: 'Kateter genellikle internal juguler venden ilerletilir, hepatik vene girer ve karaciğer içinden portal vene geçilir. Uzun hareketsizlik, aspirasyon riski ve ağır komorbidite nedeniyle sıklıkla genel anestezi önerilir; olguda etomidat, fentanil ve süksinilkolinle hızlı seri indüksiyon yapılmıştır. [[K7 s. 1779–1780]]', r: 1 },
-    { ad: 'Stent açık',
-      metin: 'İntrahepatik genişleyebilir stent portal ven ile hepatik ven arasında düşük dirençli kanal açar; portal akım kısmen ya da tamamen İVK’ya ve sistemik dolaşıma geçer, portal hipertansiyon derhal dekomprese olur. İntraoperatif dönemde arteriyel kateterle izlem, sık kan gazı, elektrolit ve koagülasyon ölçümü ile değişmiş farmakokinetik gözetilir. [[K7 s. 1779–1780]]', r: 2 }
-  ].map((a) => ({ ...a, ciz: (S, t) => tipsCiz(S, faz(t, 9), a.r) }));
-  function tipsCiz(S, t, i) {
-    const dar = S.dar, k = dar ? 0.8 : 1, ox = dar ? 14 : 0, oy = dar ? 26 : 12;
-    let s = G(karaciger(S, t, i) + tipsEt(S, i), { tr: `translate(${ox} ${oy}) scale(${k})` });
-    const px = dar ? 20 : 470, py = dar ? 316 : 26, pw = dar ? 340 : 160;
-    if (i < 3) {
-      const pb = i === 2 ? 0.95 - 0.65 * cl(t / 2) : 0.92;
-      s += S.t(px, py + 4, 'Portal basınç', { c: 'b k' }) + gosterge(S, px + (dar ? 80 : 80), py + 90, 60, pb, i === 2 ? 'dekompresyon' : 'yüksek');
-      const ly = dar ? py + 20 : py + 150, lx = dar ? px + 180 : px;
-      const sat = [ ['accent', 'Portal akım'], ['basic', 'Sistemik venöz'], ['crit', 'Varise kaçak'], ['ok', 'Stentten akım'] ];
-      sat.forEach(([r, ad], j) => { s += E(S, lx + 6, ly + 14 + j * 22, 5, 5, { f: r, s: r }) + S.t(lx + 18, ly + 19 + j * 22, ad, { c: 'k' }); });
-      if (i === 1) s += S.t(dar ? lx : px, dar ? ly + 110 : py + 260, ['GA + hızlı seri', 'indüksiyon'], { c: 'k b', renk: 'clin', lh: 16 });
-    } else {
-      s += S.t(px, py + 4, 'PICD mekanizması', { c: 'b k' }) + picd(S, px, py + 20, dar ? 300 : pw, t);
+
+  // Yerel eksen boyunca iki yönde örülmüş, açık uçlu stent.
+  function orgu(S, boy, r) {
+    let s = R(S, 0, -r, boy, 2*r, { f:'ok-soft', s:'ok', r:1, w:2 });
+    for (let j = 0; j < 8; j++) {
+      const x = boy*j/8, dx = boy/8;
+      s += P(S, `M${x} ${-r}l${dx} ${2*r} M${x} ${r}l${dx} ${-2*r}`, {s:'ok', w:1.2, o:0.72});
     }
+    for (const x of [0,boy]) s += E(S,x,0,r/4,r,{s:'ok',f:'ok-soft'});
     return s;
   }
-  VIZ.kl21b_tips = (el) => SEKIL.adim(el, {
-    baslik: 'TIPS: portal akımın yön değiştirmesi ve 8 L parasentez', vb: [640, 352], vbDar: [380, 570], oto: false, hareket: true,
-    adimlar: TIPS_ADIM
+  function tipsOrgan(S,t,d) {
+    const acik = d === 'acik', tel = d === 'tel';
+    const et = (x,y,ad,renk='ink') => S.t(x,y,ad,{c:'b',renk});
+    let s = '';
+    if (d === 'asit' || d === 'once') {
+      const h = 62*(1 - (d === 'asit' ? cl(t/5) : 0));
+      s += P(S,`M14 ${286-h} q36 -8 72 0 t72 0 t72 0 t72 0 t72 0 L374 286 Q182 322 14 286Z`,{s:'basic',f:'basic-soft',o:0.65});
+      s += et(33,279,'Asit','basic');
+    }
+    const lob = 'M21 195 C15 127 27 82 79 63 Q137 39 211 55 Q247 62 276 67 C308 73 369 61 365 88 C360 117 308 151 278 161 Q244 173 211 163 Q194 160 182 178 C158 202 145 196 117 209 C64 238 28 249 21 195Z';
+    s += P(S,lob,{f:'clin-soft',s:'clin',w:2.2});
+    s += P(S,'M29 184 Q28 58 181 59 Q43 77 29 184 M30 219 Q80 220 139 192 Q52 247 30 219 M216 61 Q239 101 212 151 Q227 98 216 61',{f:'clin',s:'none',o:0.18});
+    s += P(S,'M260 151 Q317 147 354 96 Q308 136 260 151',{f:'clin',s:'none',o:0.23});
+    s += tup(S,yol(kava),'basic',23);
+    for (const path of ['M248 66 Q285 89 324 91 M288 84 L314 108','M181 84 Q165 79 142 74 M111 107 L71 95','M248 66 Q220 95 208 123'])
+      s += tup(S,path,'basic',8);
+    for (const path of ['M183 205 Q197 156 264 135 L310 123 M267 134 L283 114','M125 171 Q83 183 55 197 M94 163 L54 166'])
+      s += tup(S,path,'accent',9);
+    // Bitişik sinüzoidlerin uçları aynı iki ven dalında birleşir.
+    for (let j=-2;j<=2;j++) {
+      const x = 74+j*12;
+      s += P(S,`M94 163 Q${x-16} 156 ${x} 147 t0 -15 Q${x-12} 123 111 107`,{s:'clin',w:2.7,o:0.7});
+    }
+    s += tup(S,yol(sinus.slice(0,2)),'accent',11) + tup(S,yol(sinus.slice(6)),'basic',10);
+    s += tup(S,yol(portal),'accent',17) + tup(S,yol(hepatik),'basic',16);
+    if (acik) s += G(orgu(S,80,10),{tr:'translate(125 171) rotate(-74.75)'});
+    s += S.akis(kava,t,{renk:'basic',n:6,hiz:0.25,r:3.6});
+    s += S.akis(portal,t,{renk:'accent',n:4,hiz:0.38,r:3.8});
+    s += S.akis(sinus,t,{renk:'clin',n:acik?2:5,hiz:0.18,r:3});
+    if (tel) {
+      const route = [ [248,6], ...hepatik.slice().reverse(), [125,171] ];
+      const u = cl(t/4.5);
+      const pts = Array.from({length:81},(_,j)=>S.boyunca(route,u*j/80));
+      s += P(S,yol(pts),{s:'ink',w:6})+P(S,yol(pts),{s:'paper',w:2});
+      s += E(S,...pts[80],4,4,{s:'ink',f:'warn'});
+    } else {
+      s += S.akis(acik ? kanal : hepatik,t,{renk:acik?'ok':'basic',n:acik?6:3,hiz:0.34,r:3.9});
+    }
+    s += et(14,26,'Hepatik ven','basic') + P(S,'M96 34 L137 91',{s:'basic'});
+    s += et(268,30,'İVK ↑','basic') + et(268,218,'Portal ven','accent') + P(S,'M263 223 L204 236',{s:'accent'});
+    s += et(14,317,'Sinüzoidler','clin') + P(S,'M20 298 L8 284 V143 L49 139',{s:'clin'});
+    if (acik || tel) s += et(268,264,acik?'Stent':'Kateter',acik?'ok':'ink') +
+      P(S,'M260 259 H230 L143 134',{s:acik?'ok':'ink',k:'4 4'});
+    return s;
+  }
+
+  function ayrinti(S,t,d) {
+    const label = (y,a,c='ink')=>S.t(120,y,a,{a:'middle',c:'b',renk:c});
+    if (d==='asit') {
+      const u=cl(t/5), r=15+11*u;
+      let s=label(20,'≈ 8 L parasentez');
+      s+=P(S,'M8 41 H53 V59 M30 58 H76 L83 72 V151 Q83 162 72 162 H34 Q23 162 23 151 V72 Z',{s:'basic',w:3});
+      s+=R(S,27,157-85*u,52,85*u,{f:'basic',s:'none',r:4,o:0.6});
+      s+=S.akis([ [8,41],[53,41],[53,68] ],Math.min(t,5),{n:3,renk:'basic',r:3});
+      s+=E(S,174,108,40,40,{s:'crit',f:'crit-soft',w:3})+E(S,174,108,r,r,{s:'crit',f:'paper',w:3});
+      for(let j=0;j<12;j++) s+=G(E(S,174,75,5,2,{s:'crit',f:'crit',o:0.55}),{tr:`rotate(${30*j} 174 108)`});
+      return s+label(194,'Arteriyol genişleyebilir','crit');
+    }
+    const acik=d==='acik', tel=d==='tel';
+    let s=label(20,tel?'Juguler giriş':acik?'Düşük dirençli şant':'Sinüzoidal ağ');
+    const akim=[ [18,109],[221,109] ];
+    if (acik) s+=G(orgu(S,156,28),{tr:'translate(42 109)'});
+    else if (tel) {
+      s+=P(S,'M29 109 H210',{s:'muted',k:'5 6'});
+      const x=210-179*cl((t-2.3)/2.2);
+      s+=P(S,`M225 109 H${x}`,{s:'ink',w:10})+P(S,`M225 109 H${x}`,{s:'paper',w:4});
+    } else {
+      for(let j=-2;j<=2;j++){
+        const y=109+j*23;
+        const pts=[ [29,109],[62,y],[88,y-6],[110,y+4],[135,y-4],[164,y+4],[211,109] ];
+        s+=tup(S,yol(pts),'clin',7)+S.akis(pts,t,{n:3,hiz:0.13,r:3,renk:'clin'});
+      }
+    }
+    s+=tup(S,'M16 109 H40','accent',32)+tup(S,'M200 109 H224','basic',32);
+    if(acik) s+=S.akis(akim,t,{n:5,hiz:0.38,r:6,renk:'ok'});
+    s+=S.t(6,58,'Portal',{c:'b',renk:'accent'})+S.t(234,58,'Hepatik',{a:'end',c:'b',renk:'basic'});
+    return s+label(198,tel?'← Kateter yönü':acik?'Portal basınç ↓':'Portal basınç yüksek',tel?'ink':acik?'ok':'accent');
+  }
+  VIZ.kl21b_tips = (el) => SEKIL.sahne(el,{
+    baslik:'TIPS öncesi ve sonrası portal akım',vb:[640,336],vbDar:[380,555],hareket:true,sure:9,
+    secenek:{id:'d',ad:'Durum',liste:Object.entries(durumlar).map(([d,v])=>({d,ad:v[0]}))},
+    ciz:(S,t,p)=>tipsOrgan(S,t,p.d)+G(ayrinti(S,t,p.d),{tr:S.dar?'translate(70 340)':'translate(394 64)'}),
+    metin:p=>durumlar[p.d][1]
+  });
+
+  VIZ.kl21b_oda = (el) => SEKIL.cizim(el,{
+    baslik:'Endoskopi odasında başucuna erişim',
+    giris:'Başucundan başlayarak işlem öncesi kontrol edeceğiniz donanımı bulun. [[K7 s. 1772–1773]]',
+    gorunumler:[{ad:'İşlem öncesi',resim:'img/klinik/21b-oda.webp',en:1024,boy:683,noktalar:[
+      {x:241,y:323,ad:'Başucu',metin:'Dar çalışma alanı hastaya erişimi kısıtlayabilir. [[K7 s. 1772]]'},
+      {x:148,y:142,ad:'Hasta monitörü',metin:'Uzak birimde de ameliyathanedeki izlem standardı geçerlidir. [[K7 s. 1772–1773]]'},
+      {x:166,y:355,ad:'Solunum devresi',metin:'Anestezi donanımını işlem öncesinde değerlendirin. [[K7 s. 1772–1773]]'},
+      {x:50,y:375,ad:'Yedek oksijen tüpü',metin:'Oksijen kaynağının yedeği bulunmalıdır. [[K7 s. 1772–1773]]'},
+      {x:550,y:137,ad:'Aspirasyon haznesi',metin:'İşlem yerinde aspirasyon olanağı bulunmalıdır. [[K7 s. 1772–1773]]'},
+      {x:349,y:106,ad:'Duvar telefonu',metin:'İki yönlü iletişim olanağını kontrol edin. [[K7 s. 1772–1773]]'},
+      {x:880,y:377,ad:'Defibrilatör',metin:'Acil müdahale arabası ve defibrilatör hazır olmalıdır. [[K7 s. 1772–1773]]'}
+    ]}]
   });
 })();
-/* Ders 21b: Ameliyathane dışı anestezi (NORA): MRG, endoskopi ve girişimsel birimler */

@@ -19,7 +19,7 @@
     (o.bantlar || []).forEach((b) => {
       const a = X(Math.max(b.t1, o.t0)), z = X(Math.min(b.t2, o.t1));
       s += R(S, a, o.y - 4, z - a, o.h + 8, { dolgu: b.renk || 'accent-soft', op: b.op ?? 0.65, r: 3 });
-      if (b.ad) s += S.t((a + z) / 2, b.alt ? o.y + o.h - 6 : o.y + 12, b.ad, { a: 'middle', c: 'k b', renk: b.yrenk || 'ink' });
+      if (b.ad) s += S.t((a + z) / 2, b.alt ? o.y + o.h - 6 : b.dis ? o.y - 10 : o.y + 12, b.ad, { a: 'middle', c: 'k b', renk: b.yrenk || 'ink' });
     });
     (o.isaret || []).forEach((v) => {
       s += P(S, `M${o.x} ${S.f(Y(v))}H${o.x + o.w}`, { renk: 'line', w: 1 }) + S.t(o.x - 6, Y(v) + 5, String(v), { a: 'end', c: 'k m' });
@@ -120,7 +120,7 @@
   };
   const FB = [ [0.3, 0.72], [0.6, 1.8], [1.66, 1.94], [1.8, 4.6] ];
   VIZ.yb05b_faz = (el) => SEKIL.adim(el, {
-    baslik: 'Bir soluğun evreleri', vb: [640, 300], vbDar: [360, 486], hareket: true, oto: false,
+    baslik: 'Bir soluğun evreleri', vb: [640, 312], vbDar: [360, 502], hareket: true, oto: false,
     ortak: (S, i, t) => {
       const d = S.dar, x = d ? 40 : 46, w = d ? 306 : 380;
       const [a, b] = FB[i], L = Math.max(1.4, (b - a) * 1.3), tc = a + (b - a) * ((t % L) / L);
@@ -132,10 +132,10 @@
         izler: [{ f: (z) => Math.max(0, fzF(z)), renk: 'basic', dolgu: 'basic-soft', w: 0.01 }, { f: (z) => Math.min(0, fzF(z)), renk: 'clin', dolgu: 'clin-soft', w: 0.01 }, { f: fzF, renk: 'basic', w: 2.6 }] });
       let s = p.s + q.s + imlec(S, p.X(tc), 34, fy + fh + 6) + nokta(S, p.X(tc), p.Y(fzP(tc))) + nokta(S, q.X(tc), q.Y(fzF(tc)), 'basic');
       const lab = (x0, y0, yazi, r = 'ink', an) => S.t(x0, y0, yazi, { c: 'b k', renk: r, a: an });
-      if (i === 0) s += S.ok([ [p.X(0.3), p.Y(0.5)], [p.X(0.56), p.Y(0.14)] ], { renk: 'crit', w: 2 }) + lab(p.X(0.04), p.Y(0.6), 'Hasta çabası', 'crit');
-      if (i === 1) s += lab(q.X(1.2), q.Y(0.7) - 8, 'Hedef: akım', 'basic', 'middle') + lab(p.X(1.2), p.Y(0.95) - 6, 'basınç yükselir', 'accent', 'middle');
-      if (i === 2) s += lab(p.X(1.8), p.Y(1.08) - 2, 'Çevrim ölçütü', 'crit', 'middle');
-      if (i === 3) s += lab(q.X(d ? 2.9 : 2.7), q.Y(-0.62), 'Pasif ekspirasyon', 'clin', 'middle');
+      if (i === 0) s += S.ok([ [p.X(0.18), p.Y(0.73)], [p.X(0.53), p.Y(0.14)] ], { renk: 'crit', w: 2 });
+      const etiket = ['Hasta çabası', 'Akım sabit', 'Çevrim ölçütü', 'Pasif ekspirasyon'][i];
+      s += lab(p.X(3.14), p.Y(0.72), etiket, ['crit', 'basic', 'crit', 'clin'][i], 'middle');
+      if (i === 1) s += lab(p.X(3.14), p.Y(0.44), 'Basınç yükselir', 'accent', 'middle');
       s += S.t(x + w, fy + fh + 26, 'zaman →', { a: 'end', c: 'k m' });
       /* sağda / altta: cihaz–tüp–akciğer */
       const dol = fzV(tc) / 0.84, f = fzF(tc);
@@ -145,7 +145,7 @@
       const tp = d ? `M${vx + vw} ${vy + vh / 2}C${cx} ${vy + vh / 2} ${cx} ${vy + vh / 2} ${cx} ${S.f(cy - 74 * sc)}` : `M${vx + vw / 2} ${vy + vh}C${vx + vw / 2} ${vy + vh + 30} ${cx} ${vy + vh + 20} ${cx} ${S.f(cy - 74 * sc)}`;
       s += hortum(S, tp, 5) + akciger(S, cx, cy, sc, dol);
       if (Math.abs(f) > 0.08) s += S.akis(trakeaYol(cx, cy, sc), t, { renk: f > 0 ? 'basic' : 'clin', n: 3, hiz: 0.9, ters: f < 0, r: 3.4 });
-      s += S.t(cx, cy + 82 * sc, f > 0.08 ? 'gaz içeri' : f < -0.08 ? 'gaz dışarı' : 'akım yok', { a: 'middle', c: 'b k', renk: f > 0.08 ? 'basic' : f < -0.08 ? 'clin' : 'muted' });
+      s += S.t(cx, cy + 89 * sc, f > 0.08 ? 'gaz içeri' : f < -0.08 ? 'gaz dışarı' : 'akım yok', { a: 'middle', c: 'b k', renk: f > 0.08 ? 'basic' : f < -0.08 ? 'clin' : 'muted' });
       return s;
     },
     adimlar: ['Tetikleme', 'İnspirasyon', 'Çevrim', 'Ekspirasyon'].map((ad, i) => ({ ad, metin: ok('faz', i) }))
@@ -168,13 +168,13 @@
       const c = PEN[+p.dal], d = S.dar, x = d ? 34 : 50, w = d ? 314 : 570, tc = Math.min(8, t);
       const paw = (z) => 0.12 + c.nef.reduce((a, n) => a + (n.z ? 0.78 : 0.24) * tepe(z, n.b, n.d, n.z ? 0.12 : 0.16), 0);
       const mus = (z) => -c.emek.reduce((a, m) => a + (m.u || 1) * yum((z - m.e) / 0.3) * (1 - yum((z - (m.son || m.e + 0.55)) / 0.45)), 0);
-      const py = 50, ph = d ? 92 : 100, sy = d ? 196 : 200, sh = d ? 70 : 64;
-      const A = serit(S, { x, w, y: py, h: ph, t0: 0, t1: 8, v0: 0, v1: 1, ad: 'Hava yolu basıncı', bantlar: c.bant.filter((b) => !b.alt),
+      const py = 70, ph = d ? 72 : 80, sy = d ? 196 : 200, sh = d ? 70 : 64;
+      const A = serit(S, { x, w, y: py, h: ph, t0: 0, t1: 8, v0: 0, v1: 1, bantlar: c.bant.filter((b) => !b.alt).map(b => ({ ...b, dis: true })),
         izler: [{ f: paw, renk: 'accent', soluk: true }, { f: paw, b: tc, renk: 'accent', w: 2.8 }] });
       const B = serit(S, { x, w, y: sy, h: sh, t0: 0, t1: 8, v0: -1.2, v1: 0.15, sifir: 0, ad: 'Hasta sinyali (kas çabası)', bantlar: c.bant.filter((b) => b.alt),
         izler: [{ f: mus, renk: 'crit', soluk: true }, { f: mus, b: tc, renk: 'crit', w: 2.6 }] });
-      let s = A.s + B.s;
-      s += P(S, `M${S.f(A.X(c.plan.t))} ${py - 2}V${py + ph + 2}`, { renk: 'muted', w: 1.4, kesik: true }) + S.t(A.X(c.plan.t) + 4, py + ph - 8, c.plan.ad, { c: 'k m' });
+      let s = A.s + B.s + S.t(x, 22, 'Hava yolu basıncı', { c: 'b k' });
+      s += P(S, `M${S.f(A.X(c.plan.t))} ${py - 2}V${py + ph + 2}`, { renk: 'muted', w: 1.4, kesik: true }) + S.t(A.X(c.plan.t) + 4, py + ph + 18, c.plan.ad, { c: 'k m' });
       c.nef.forEach((n, k) => {
         const xb = A.X(n.b + n.d / 2);
         s += S.t(xb, A.Y(n.z ? 0.45 : 0.18) + 5, n.z ? 'Z' : 'S', { a: 'middle', c: 'b k', renk: n.z ? 'clin' : 'basic' });
@@ -187,7 +187,7 @@
         + S.t(x, sy + sh + 24, 'Z: zorunlu · S: spontan', { c: 'k m' });
       return s;
     },
-    metin: (p) => ok('pencere', +p.dal) + ' Refrakter dönem ve pencere süreleri şematiktir; kitap metni bunları sayısal vermez.'
+    metin: (p) => ok('pencere', +p.dal) + ' Refrakter dönem ve pencere süreleri şematiktir. [[K7 s. 2522]]'
   });
 
   /* ---------- 4) Devre kompliyansı: devrede kalan hacim ---------- */
@@ -239,10 +239,10 @@
       if (!d) s += S.t(ix + 8, iy - r - 8, 'inspiratuvar kol', { c: 'k m' }) + S.t(ex + 36, ey + r + 28, 'ekspirasyon valfi', { c: 'k m' });
       /* devrede kalan hacim çubuğu */
       const bx = d ? 30 : 60, bw = d ? 300 : 520, by = d ? 262 : 252, kal = p.c * pa;
-      s += S.t(bx, by - 10, 'Devrede kalan hacim = devre kompliyansı × basınç', { c: 'b k' })
+      s += S.t(bx, by - 10, d ? 'Kayıp = kompliyans × basınç' : 'Devrede kalan hacim = devre kompliyansı × basınç', { c: 'b k' })
         + R(S, bx, by, bw, 18, { dolgu: 'paper', renk: 'line', r: 4 }) + R(S, bx, by, (bw * kal) / 150, 18, { dolgu: 'accent-soft', renk: 'accent', r: 4 });
       [0, 90, 150].forEach((v) => { s += P(S, `M${S.f(bx + (bw * v) / 150)} ${by + 18}v6`, { renk: 'muted', w: 1.2 }) + S.t(bx + (bw * v) / 150, by + 40, v + ' mL', { a: v ? (v === 150 ? 'end' : 'middle') : 'start', c: 'k m' }); });
-      s += S.t(bx + (bw * kal) / 150 + 6, by + 14, Math.round(kal) + ' mL', { c: 'b k', a: kal > 110 ? 'end' : 'start', renk: 'accent' });
+      s += S.t(bx + (bw * kal) / 150 + (kal > 110 ? -6 : 6), by + 14, Math.round(kal) + ' mL', { c: 'b k', a: kal > 110 ? 'end' : 'start', renk: 'accent' });
       return s;
     },
     metin: (p) => `Devre ${p.c} mL/cmH₂O genişlediğinde 30 cmH₂O basınçta devrede kalan hacim 30 × ${p.c} = ${30 * p.c} mL olur. [[K7 s. 2522]] `
@@ -286,8 +286,8 @@
       const B = serit(S, { x, w, y: vy, h: vh, t0: 0, t1: 2.4, v0: 0, v1: 0.7, sifir: 0, ad: 'Verilen hacim',
         izler: [{ f: (z) => bcAl(nor, z, 2), renk: 'muted', soluk: true }, { f: (z) => bcAl(sim, z, 2), renk: 'basic', dolgu: 'basic-soft', w: 2.6 }] });
       let s = A.s + B.s + P(S, `M${x} ${S.f(A.Y(25))}H${x + w}`, { renk: 'crit', w: 1.6, kesik: true }) + S.t(x + w, A.Y(25) - 6, 'basınç eşiği', { a: 'end', c: 'b k', renk: 'crit' });
-      if (sim.tc != null) s += P(S, `M${S.f(A.X(sim.tc))} 34V${vy + vh + 4}`, { renk: 'crit', w: 1.4, kesik: true }) + S.t(A.X(sim.tc) + 5, vy + vh - 6, 'çevrim', { c: 'b k', renk: 'crit' });
-      else s += S.t(x + w / 2, A.Y(25) + 22, 'eşiğe ulaşılmıyor, çevrim yok', { a: 'middle', c: 'b k', renk: 'crit' });
+      if (sim.tc != null) s += P(S, `M${S.f(A.X(sim.tc))} 34V${vy + vh + 4}`, { renk: 'crit', w: 1.4, kesik: true }) + S.t(Math.min(A.X(sim.tc), x + 102), vy + vh + 23, 'çevrim', { c: 'b k', renk: 'crit' });
+      else s += S.t(x + w - 55, vy - 9, 'çevrim yok', { a: 'middle', c: 'b k', renk: 'crit' });
       s += imlec(S, A.X(tc), 34, vy + vh + 4) + nokta(S, A.X(tc), A.Y(bcAl(sim, tc, 1))) + nokta(S, B.X(tc), B.Y(bcAl(sim, tc, 2)), 'basic');
       s += S.t(x + w, vy + vh + 24, 'zaman → · gri: olağan', { a: 'end', c: 'k m' });
       /* devre ve akciğer çizimi */
@@ -308,63 +308,74 @@
       return s;
     },
     metin: (p) => (+p.dal === 3 ? 'Akciğer kompliyansı düştüğünde basınç eşiğe daha erken ulaşır; çevrim erken olur ve verilen Vᴛ azalır. [[K7 s. 2522]]' : ok('basinc', Math.min(2, +p.dal)))
-      + ' Eğriler şematik bir modeldir; kitap bu durumlar için sayı vermez.'
+      + ' Eğriler şematiktir. [[K7 s. 2522]]'
   });
 
   /* ---------- karar ağacı yardımcısı (Şekil 58–2 ve 58–3 konusu) ---------- */
   function karo(S, cx, cy, w, h, yazi, on) {
     return P(S, `M${cx} ${cy - h / 2}L${cx + w / 2} ${cy}L${cx} ${cy + h / 2}L${cx - w / 2} ${cy}Z`, { dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'muted', w: on ? 2.2 : 1.4 })
-      + S.t(cx, cy - 4, yazi, { a: 'middle', c: 'k b', lh: 17 });
+      + S.t(cx, cy + 5 - (yazi.length - 1) * 8.5, yazi, { a: 'middle', c: 'k b', lh: 17 });
   }
-  function mini(S, tur, x, y, w, h) {
-    const sx = (u) => x + u * w, sy = (v) => y + h - v * h;
-    const iz = (f, renk, y0 = 0, hh = 1) => { const pts = []; for (let k = 0; k <= 80; k++) { const u = k / 80; pts.push([sx(u), sy(y0 + f(u) * hh)]); } return S.cizgi(pts, { renk, w: 2 }); };
-    if (tur === 'vc') return iz((u) => 0.9 * tepe(u, 0.12, 0.42, 0.02), 'basic', 0.55, 0.42) + iz((u) => (u > 0.12 && u < 0.54 ? 0.2 + (u - 0.12) * 1.6 : 0.05 + 0.6 * Math.exp(-(u - 0.54) / 0.03) * (u > 0.54)), 'accent', 0, 0.5) + S.t(x - 2, y + 12, 'V̇', { a: 'end', c: 'k m' }) + S.t(x - 2, y + h - 2, 'P', { a: 'end', c: 'k m' });
-    if (tur === 'pc') return iz((u) => 0.9 * tepe(u, 0.12, 0.42, 0.02), 'accent', 0.55, 0.42) + iz((u) => (u > 0.12 && u < 0.54 ? 0.95 * Math.exp(-(u - 0.12) / 0.12) : 0), 'basic', 0.02, 0.5) + S.t(x - 2, y + 12, 'P', { a: 'end', c: 'k m' }) + S.t(x - 2, y + h - 2, 'V̇', { a: 'end', c: 'k m' });
-    if (tur === 'tc') return iz((u) => (u > 0.1 && u < 0.9 ? 0.35 + 0.3 * (Math.sin(u * 70) > 0 ? 1 : 0) : 0.1), 'accent');
-    const dizi = { csv: 'sss', imv: 'zsz', cmv: 'zzz' }[tur];
-    let s = '';
-    Array.from(dizi).forEach((c, k) => { const z = c === 'z'; s += iz((u) => (z ? 0.85 : 0.4) * tepe(u, k / 3 + 0.04, z ? 0.18 : 0.14, 0.04), z ? 'clin' : 'basic'); });
-    return s;
-  }
-  /* yer: D1, D2 karoları ve üç sonuç kutusu */
-  const agacYer = (d) => d
-    ? { D1: [120, 92], D2: [120, 262], dw: 214, dh: 100, O: [ { x: 240, y: 42, w: 112, h: 104 }, { x: 240, y: 212, w: 112, h: 104 }, { x: 50, y: 352, w: 140, h: 104 } ] }
-    : { D1: [130, 116], D2: [390, 116], dw: 206, dh: 104, O: [ { x: 60, y: 204, w: 140, h: 112 }, { x: 320, y: 204, w: 140, h: 112 }, { x: 540, y: 60, w: 96, h: 112 } ] };
-  function agac(S, A, k) {
-    /* A: {d1, d2, e:[D1→O1, D1→D2, D2→O2, D2→O3], o:[{ad, mini}], denklem}; k: {d2:bool, o:0|1|2, vurgu} */
-    const L = agacYer(S.dar), [x1, y1] = L.D1, [x2, y2] = L.D2, hw = L.dw / 2, hh = L.dh / 2;
-    const ed = (pts, on, lab, lx, ly, an) => S.ok(pts, { renk: on ? 'accent' : 'muted', w: on ? 3 : 1.5 }) + S.t(lx, ly, lab, { c: 'b k', renk: on ? 'accent' : 'muted', a: an });
-    let s = '';
-    if (A.denklem) s += S.rozet(S.w / 2, 20, A.denklem, { w: S.dar ? 220 : 240 });
-    const O = L.O;
-    if (S.dar) {
-      s += ed([ [x1 + hw, y1], [O[0].x - 2, y1] ], k.o === 0, A.e[0], x1 + hw + 8, y1 - 16, 'end')
-        + ed([ [x1, y1 + hh], [x1, y2 - hh - 2] ], k.d2, A.e[1], x1 + 8, y1 + hh + 26)
-        + ed([ [x2 + hw, y2], [O[1].x - 2, y2] ], k.o === 1, A.e[2], x2 + hw + 8, y2 - 16, 'end')
-        + ed([ [x2, y2 + hh], [x2, O[2].y - 2] ], k.o === 2, A.e[3], x2 + 8, y2 + hh + 24);
+  // İlk iki dal sağda, son dal altta biter. İzler seçili örneğe aittir.
+  function karar(S, dizi, i) {
+    const dal = dizi ? [2, 1, 0][i] : [0, 1, 1, 2][i];
+    const sorular = dizi
+      ? [ ['Spontan soluk', 'mümkün mü?'], ['Zorunlu soluk', 'da var mı?'] ]
+      : [ ['Vᴛ ve akım', 'ayarlı mı?'], ['Basınç ayarlı', 'veya çabayla', 'orantılı mı?'] ];
+    const ad = dizi ? ['CMV', 'IMV', 'CSV'] : ['Hacim', 'Basınç', 'Zaman'];
+    const ilk = dizi ? 'Hayır' : 'Evet', devam = dizi ? 'Evet' : 'Hayır';
+    const yol = (pts, on, x, y, etiket) => {
+      const renk = on ? 'accent' : 'muted';
+      return S.ok(pts, { renk, w: on ? 3 : 1.4 })
+        + S.t(x, y, etiket, { a: 'middle', c: 'k b', renk });
+    };
+    const sonuc = (x, y, j) => S.t(x, y, ad[j], { a: 'middle', c: 'b', renk: dal === j ? 'accent' : 'muted' })
+      + (dal === j ? S.cizgi([ [x - 30, y + 7], [x + 30, y + 7] ], { renk: 'accent', w: 3 }) : '');
+    let s = karo(S, 108, 60, 208, 110, sorular[0], true)
+      + yol([ [212, 60], [277, 60] ], dal === 0, 245, 49, ilk) + sonuc(317, 65, 0)
+      + yol([ [108, 115], [108, 157] ], dal !== 0, 144, 141, devam)
+      + karo(S, 108, 224, 208, 132, sorular[1], dal !== 0)
+      + yol([ [212, 224], [277, 224] ], dal === 1, 245, 213, 'Evet') + sonuc(317, 229, 1)
+      + yol([ [108, 290], [108, 328] ], dal === 2, 144, 314, 'Hayır') + sonuc(108, 348, 2);
+    const x = S.dar ? 16 : 386, w = S.w - x - 16, y = S.dar ? 394 : 44;
+    const orta = (dy, label) => S.t(x + w / 2, y + dy, label, { a: 'middle', c: 'b' });
+    s += orta(0, ad[dal] + (dizi ? ' · soluk dizisi' : ' kontrolü'));
+    if (dizi) {
+      const desen = ['ZZZZ', 'ZSZS', 'SSSS'][dal];
+      s += orta(29, 'Z zorunlu   ·   S spontan');
+      const A = serit(S, { x, w, y: y + 95, h: 110, t0: 0, t1: 4, v0: 0, v1: 1, sifir: 0, ad: 'Hacim' });
+      s += A.s;
+      Array.from(desen).forEach((harf, k) => {
+        const z = harf === 'Z', renk = z ? 'clin' : 'basic';
+        const tepeH = z ? 0.87 : [0.55, 0.42, 0.72, 0.62][k];
+        const soluk = serit(S, { x: A.X(k), w: w / 4, y: y + 95, h: 110, t0: 0, t1: 1, v0: 0, v1: 1,
+          izler: [{ renk, dolgu: renk + '-soft', n: 80, f: u => tepeH * (u < 0.38
+            ? (z ? u / 0.38 : yum(u / 0.38)) : (Math.exp(-(u - 0.38) * 6) - 0.024) / 0.976) }] });
+        s += soluk.s + S.t(A.X(k + 0.38), y + 228, harf, { a: 'middle', c: 'b', renk });
+      });
     } else {
-      s += ed([ [x1, y1 + hh], [x1, O[0].y - 2] ], k.o === 0, A.e[0], x1 + 8, y1 + hh + 24)
-        + ed([ [x1 + hw, y1], [x2 - hw - 2, y1] ], k.d2, A.e[1], (x1 + x2) / 2, y1 - 8, 'middle')
-        + ed([ [x2, y2 + hh], [x2, O[1].y - 2] ], k.o === 1, A.e[2], x2 + 8, y2 + hh + 24)
-        + ed([ [x2 + hw, y2], [O[2].x - 2, y2] ], k.o === 2, A.e[3], x2 + hw + 2, y2 - 8);
+      s += orta(29, 'P = E × V + R × V̇');
+      const caba = u => Math.pow(Math.sin(Math.PI * u), 2);
+      const darbe = u => tepe((u * 7) % 1, 0, 0.35, 0.13);
+      const izler = [
+        [ ['Akım', () => 0.8], ['Hacim', u => u] ],
+        [ ['Basınç', () => 0.92], ['Akım', u => Math.exp(-3 * u)] ],
+        [ ['Hasta çabası', caba], ['Basınç desteği', caba] ],
+        [ ['Basınç darbeleri', darbe] ]
+      ][i];
+      izler.forEach(([ad, f], j) => {
+        const renk = j ? 'clin' : 'basic';
+        s += serit(S, { x, w, y: y + 75 + 94 * j, h: i === 3 ? 151 : 57,
+          t0: 0, t1: 1, v0: 0, v1: 1.1, sifir: 0, ad,
+          izler: [{ f: u => f(u) * yum(u / 0.02), renk, dolgu: renk + '-soft' }] }).s;
+      });
     }
-    s += karo(S, x1, y1, L.dw, L.dh, A.d1, true) + karo(S, x2, y2, L.dw, L.dh, A.d2, k.d2);
-    O.forEach((b, j) => {
-      const on = k.o === j;
-      s += R(S, b.x, b.y, b.w, b.h, { dolgu: on ? 'accent-soft' : 'paper', renk: on ? 'accent' : 'line', w: on ? 2.2 : 1.4, r: 8 })
-        + S.t(b.x + b.w / 2, b.y + 20, A.o[j].ad, { a: 'middle', c: 'b k', lh: 16 })
-        + mini(S, A.o[j].mini, b.x + 22, b.y + 50, b.w - 34, b.h - 60);
-    });
-    return s;
+    return s + S.t(x + w, y + 260, dizi ? 'Zaman → · şematik' : 'İnspirasyon → · şematik', { a: 'end', c: 'k m' });
   }
 
-  /* ---------- 6) Kontrol değişkeni (Şekil 58–2 konusu) ---------- */
-  const KON = { d1: ['Vᴛ ve akım', 'önceden ayarlı mı?'], d2: ['Basınç ayarlı ya da', 'çabayla orantılı mı?'], e: ['Evet', 'Hayır', 'Evet', 'Hayır'],
-    o: [{ ad: ['Hacim', 'kontrolü'], mini: 'vc' }, { ad: ['Basınç', 'kontrolü'], mini: 'pc' }, { ad: ['Zaman', 'kontrolü'], mini: 'tc' }], denklem: 'P = E × V + R × V̇' };
   VIZ.yb05b_kontrol = (el) => SEKIL.adim(el, {
-    baslik: 'Kontrol değişkenini belirleme ağacı', vb: [640, 330], vbDar: [360, 466], oto: false,
-    ortak: (S, i) => agac(S, KON, [{ d2: false, o: 0 }, { d2: true, o: 1 }, { d2: true, o: 1 }, { d2: true, o: 2 }][i]),
+    baslik: 'Kontrol değişkenini belirleme ağacı', vb: [680, 370], vbDar: [360, 670], oto: false,
+    ortak: (S, i) => karar(S, false, i),
     adimlar: [
       { ad: 'Hacim ayarlı', metin: ok('kontrol', 0) + ' Örnek: hacim asist-kontrol ve hacim SIMV. [[K7 s. 2524]]' },
       { ad: 'Basınç ayarlı', metin: ok('kontrol', 1) + ' Örnek: CPAP, basınç desteği, basınç düzenlemeli hacim kontrolü. [[K7 s. 2524]]' },
@@ -374,11 +385,9 @@
   });
 
   /* ---------- 7) Soluk dizisi (Şekil 58–3 konusu) ---------- */
-  const DIZ = { d1: ['Hasta hem tetik hem', 'çevrimi belirler mi?'], d2: ['Cihaz soluk başlatıp', 'bitirebilir mi?'], e: ['Hayır', 'Evet', 'Hayır', 'Evet'],
-    o: [{ ad: ['CMV', 'hep zorunlu'], mini: 'cmv' }, { ad: ['CSV', 'hep spontan'], mini: 'csv' }, { ad: ['IMV', 'karma'], mini: 'imv' }] };
   VIZ.yb05b_dizi = (el) => SEKIL.adim(el, {
-    baslik: 'Soluk dizisini belirleme ağacı', vb: [640, 330], vbDar: [360, 466], oto: false,
-    ortak: (S, i) => agac(S, DIZ, [{ d2: true, o: 1 }, { d2: true, o: 2 }, { d2: false, o: 0 }][i]),
+    baslik: 'Soluk dizisini belirleme ağacı', vb: [680, 370], vbDar: [360, 670], oto: false,
+    ortak: (S, i) => karar(S, true, i),
     adimlar: [
       { ad: 'CSV', metin: ok('dizi', 0) + ' Örnek: basınç destekli ventilasyon (PC-CSV). [[K7 s. 2529–2530]]' },
       { ad: 'IMV', metin: ok('dizi', 1) + ' Örnek: SIMV [[K7 s. 2527]] ve APRV (genellikle PC-IMV). [[K7 s. 2531]]' },
@@ -418,7 +427,7 @@
     },
     metin: (p) => (p.h === '1' && p.r <= 4 ? ok('imv', 2) : p.r >= 10 ? ok('imv', 0) : p.r <= 2 ? ok('imv', 1)
       : 'Ara hızlarda iş cihaz ile hasta arasında paylaşılır; zorunlu hız istenen dakika ventilasyonunu sürdürecek biçimde ayarlanır. [[K7 s. 2527]]')
-      + ' Paylar şematiktir.'
+      + ' Paylar şematiktir. [[K7 s. 2527]]'
   });
 
   /* ---------- 9) Kompliyans azalması: PCV ve VCV ---------- */
@@ -448,11 +457,11 @@
       const vt = z.VT / g.VT, pt = (z.Pt - PCm.PEEP) / (g.Pt - PCm.PEEP);
       const rx = d ? 260 : 545, ry = d ? 360 : 262;
       const sab = mod ? 'Vᴛ sabit' : 'basınç sabit';
-      const deg = mod ? (pt > 1.05 ? 'tepe basınç ↑' : 'tepe basınç olağan') : (vt < 0.95 ? 'Vᴛ ↓' : 'Vᴛ olağan');
+      const deg = mod ? (pt > 1.05 ? 'tepe basınç ↑' : 'Tepe olağan') : (vt < 0.95 ? 'Vᴛ ↓' : 'Vᴛ olağan');
       s += S.rozet(rx, ry, sab, { dolgu: 'paper', renk: 'line', w: 120 }) + S.rozet(rx, ry + 32, deg, { dolgu: (mod ? pt > 1.05 : vt < 0.95) ? 'crit-soft' : 'ok-soft', renk: (mod ? pt > 1.05 : vt < 0.95) ? 'crit' : 'ok', w: 140 });
       return s;
     },
-    metin: (p) => ok('pc', +p.dal) + ' Eğriler şematik bir modeldir; kitap sayı vermez.'
+    metin: (p) => ok('pc', +p.dal) + ' Eğriler şematiktir. [[K7 s. 2528–2529]]'
   });
 
   /* ---------- 10) PSV ve IMV + PSV (Şekil 58–4 ve 58–5 konusu) ---------- */
@@ -488,11 +497,11 @@
         if (n.tip === 'S') {
           const xc = B.X(n.b + n.uc);
           s += P(S, `M${S.f(B.X(n.b))} ${S.f(B.Y(0.25 * n.Fp))}H${S.f(xc + 10)}`, { renk: 'crit', w: 1.3, kesik: true }) + nokta(S, xc, B.Y(0.25 * n.Fp), 'crit');
-          if (k === 1 || (p.dal === '0' && k === 0)) s += S.t(xc + 12, B.Y(0.25 * n.Fp) + 4, '%25', { c: 'b k', renk: 'crit' });
+          if (k === 1 || (p.dal === '0' && k === 0)) s += S.t(xc + 12, B.Y(0.25 * n.Fp) - 6, '%25', { c: 'b k', renk: 'crit' });
         }
       });
       const s0 = ns.find((n) => n.tip === 'S'), ax = A.X(s0.b + s0.uc + 0.35);
-      s += S.ok([ [ax, A.Y(5)], [ax, A.Y(20)] ], { renk: 'accent', w: 1.6, cift: true }) + S.t(ax + 6, A.Y(12.5) + 5, '+15 destek', { c: 'b k', renk: 'accent' });
+      s += S.ok([ [ax, A.Y(5)], [ax, A.Y(20)] ], { renk: 'accent', w: 1.6, cift: true }) + S.t(ax + 6, A.Y(12.5) + 5, d ? '+15' : '+15 destek', { c: 'b k', renk: 'accent' });
       s += imlec(S, A.X(tc), 40, hy + hh + 4) + nokta(S, A.X(tc), A.Y(psvAl(ns, tc).P));
       return s;
     },
@@ -514,16 +523,16 @@
       const fy = d ? 150 : 152, fh = d ? 110 : 96;
       const bant = [];
       if (zaman) { const sifirT = b - tau * Math.log(0.04); if (sifirT < b + Ti) bant.push({ t1: sifirT, t2: b + Ti, renk: 'warn-soft', ad: d ? 'akım yok' : 'akım yok, süre dolmadı', yrenk: 'warn' }); }
-      const B = serit(S, { x, w, y: fy, h: fh, t0: 0, t1: 3, v0: -1.6, v1: 1.1, sifir: 0, ad: 'İnspiratuvar akım', bantlar: bant, izler: [{ f: Fl, renk: 'basic', w: 2.6 }] });
+      const B = serit(S, { x, w, y: fy, h: fh, t0: 0, t1: 3, v0: -1.6, v1: 1.1, sifir: 0, ad: 'Akım', bantlar: bant, izler: [{ f: Fl, renk: 'basic', w: 2.6 }] });
       let s = A.s + B.s, cx = A.X(b + uc);
       s += P(S, `M${S.f(cx)} 30V${fy + fh + 4}`, { renk: 'crit', w: 1.6, kesik: true }) + S.t(cx + 5, A.Y(22) + 2, zaman ? 'ayarlı süre doldu' : 'çevrim', { c: 'b k', renk: 'crit' });
-      if (!zaman) s += P(S, `M${S.f(B.X(b))} ${S.f(B.Y(0.25))}H${S.f(cx + 30)}`, { renk: 'crit', w: 1.3, kesik: true }) + S.t(cx + 34, B.Y(0.25) + 5, 'tepe akımın %25’i', { c: 'b k', renk: 'crit' });
+      if (!zaman) s += P(S, `M${S.f(B.X(b))} ${S.f(B.Y(0.25))}H${S.f(cx + 30)}`, { renk: 'crit', w: 1.3, kesik: true }) + S.t(cx + 34, B.Y(0.25) - 6, 'tepe akımın %25’i', { c: 'b k', renk: 'crit' });
       s += imlec(S, A.X(tc), 30, fy + fh + 4) + nokta(S, B.X(tc), B.Y(Fl(tc)), 'basic');
       s += S.t(x + w, fy + fh + 24, 'zaman →', { a: 'end', c: 'k m' });
       return s;
     },
     metin: (p) => (p.dal === '0' ? ok('bitis', 0) + ' Akım ayarlı süreden önce dursa bile cihaz süre dolana kadar ekspirasyona geçmez. [[K7 s. 2529]]'
-      : ok('bitis', 1) + ' ' + ok('bitis', 2)) + ' Zaman sabiti kaydırıcısı şematiktir.'
+      : ok('bitis', 1) + ' ' + ok('bitis', 2)) + ' Zaman sabiti kaydırıcısı şematiktir. [[K7 s. 2529–2530]]'
   });
 
   /* ---------- 12) IRV ve APRV (Şekil 58–6 konusu) ---------- */
@@ -547,11 +556,11 @@
   })();
   const irvAl = (sim, t, k) => sim.iz[Math.max(0, Math.min(sim.iz.length - 1, Math.round(t / sim.dt)))][k];
   VIZ.yb05b_irv = (el) => SEKIL.sahne(el, {
-    baslik: 'Süre oranı, hava hapsi ve salıverme', vb: [640, 340], vbDar: [360, 370], hareket: true, sure: 12,
+    baslik: 'Süre oranı, hava hapsi ve salıverme', vb: [640, 340], vbDar: [360, 370], hareket: true, sure: 13.5,
     secenek: secim('dal', 'Zamanlama', ['I:E 1:3', 'I:E 1,5:1 (IRV)', 'APRV']),
     ciz: (S, t, p) => {
-      const i = +p.dal, sim = irvSim(i), d = S.dar, x = d ? 40 : 54, w = d ? 306 : 566, T = sim.T, tc = t % T, apr = i === 2;
-      const A = serit(S, { x, w, y: 60, h: d ? 60 : 66, t0: 0, t1: T, v0: 0, v1: 24, isaret: apr ? [5, 20] : [], ad: apr ? 'Hava yolu basıncı (cmH₂O)' : 'Hava yolu basıncı', izler: [{ f: (z) => irvAl(sim, z, 1), renk: 'accent', w: 2.6 }] });
+      const i = +p.dal, sim = irvSim(i), d = S.dar, x = d ? 40 : 54, w = d ? 306 : 566, T = sim.T, tc = t / 13.5 * T, apr = i === 2;
+      const A = serit(S, { x, w, y: 60, h: d ? 60 : 66, t0: 0, t1: T, v0: 0, v1: 24, ad: 'Hava yolu basıncı', izler: [{ f: (z) => irvAl(sim, z, 1), renk: 'accent', w: 2.6 }] });
       const fy = d ? 148 : 158, fh = d ? 76 : 80;
       const B = serit(S, { x, w, y: fy, h: fh, t0: 0, t1: T, v0: -1.1, v1: 1.1, sifir: 0, ad: 'Akım', izler: [{ f: (z) => irvAl(sim, z, 2), renk: 'basic', w: 2.2 }] });
       const hy = d ? 254 : 270, hh = d ? 56 : 46;
@@ -566,20 +575,20 @@
         s += S.cizgi([ [C.X(0), C.Y(0)], ...sonlar ], { renk: i ? 'crit' : 'muted', w: 1.6, kesik: true });
         if (i === 1) {
           const e1 = 2 * e - 0.01;
-          s += nokta(S, B.X(e1), B.Y(irvAl(sim, e1, 2)), 'crit') + S.t(B.X(e1) + 8, B.Y(irvAl(sim, e1, 2)) + 18, d ? 'akım bitmeden yeni soluk' : 'akım sıfıra inmeden yeni soluk → intrinsik PEEP', { c: 'b k', renk: 'crit' })
-            + S.t(x + w, hy + 14, 'FRC ↑ (hava hapsi)', { a: 'end', c: 'b k', renk: 'crit' });
+          s += nokta(S, B.X(e1), B.Y(irvAl(sim, e1, 2)), 'crit') + S.t(x, d ? 354 : 338, d ? 'Akım bitmeden yeni soluk' : 'Akım bitmeden yeni soluk → intrinsik PEEP', { c: 'b k', renk: 'crit' })
+            + S.t(x + w, hy - 9, 'FRC ↑ (hava hapsi)', { a: 'end', c: 'b k', renk: 'crit' });
         }
       } else {
         const r1 = sim.Ti + sim.per, r2 = 2 * sim.per;
-        s += P(S, `M${S.f(A.X(r1))} 30H${S.f(A.X(r2))}`, { renk: 'clin', w: 3 }) + S.t(A.X(r2) + 4, 34, 'kısa salıverme', { c: 'b k', renk: 'clin' })
+        s += P(S, `M${S.f(A.X(r1))} 30H${S.f(A.X(r2))}`, { renk: 'clin', w: 3 }) + S.t(A.X(r2) + 4, 34, d ? 'salıverme' : 'kısa salıverme', { c: 'b k', renk: 'clin' })
           + (d ? '' : S.t(A.X(0.1), 34, 'yüksek düzeyde spontan solunum', { c: 'b k', renk: 'accent' }));
         const e1 = sim.per - 0.01;
-        s += nokta(S, B.X(e1), B.Y(irvAl(sim, e1, 2)), 'crit') + S.t(B.X(e1) + 8, B.Y(irvAl(sim, e1, 2)) + 22, d ? 'oto-PEEP' : 'akım tamamlanmadan basınç yükselir (oto-PEEP)', { c: 'b k', renk: 'crit' });
+        s += nokta(S, B.X(e1), B.Y(irvAl(sim, e1, 2)), 'crit') + S.t(x, d ? 354 : 338, d ? 'Oto-PEEP' : 'Akım bitmeden basınç yükselir (oto-PEEP)', { c: 'b k', renk: 'crit' });
       }
       s += imlec(S, A.X(tc), 40, hy + hh + 4) + S.t(x + w, hy + hh + 22, 'zaman → · şematik', { a: 'end', c: 'k m' });
       return s;
     },
-    metin: (p) => (p.dal === '2' ? ok('irv', 1) + ' Kitabın çiziminde yüksek düzey yaklaşık 20, salıverme yaklaşık 5 cmH₂O’dur. [[K7 s. 2532]]'
+    metin: (p) => (p.dal === '2' ? ok('irv', 1) + ' Basınç düzeyleri ve salıverme süresi şematiktir. [[K7 s. 2532]]'
       : ok('irv', 0) + (p.dal === '1' ? ' Akciğer taban basıncına boşalamadan yeni soluk başlarsa hava hapsi intrinsik PEEP oluşturur ve FRC yeni dengeye kadar artar. [[K7 s. 2532]]' : ''))
   });
 })();

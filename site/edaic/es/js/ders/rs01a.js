@@ -55,39 +55,57 @@
     return ()=>{form.removeEventListener('change',yenile); kapat();};
   };
 
-  // İlk dal doğrudan sonlanır, ikinci dal ek bir koşula bağlıdır.
-  function karar(el,giris,sorular,sonlar,ters=false) {
-    return SEKIL.adim(el,{vb:[600,393],vbDar:[360,393],baslik:giris,oto:false,
+  // Yatay dal eyleme, ilk dikey dal ikinci soruya gider.
+  function karar(el,id,giris,sorular,sonlar,ters=false) {
+    return SEKIL.adim(el,{vb:[600,392],vbDar:[360,392],baslik:giris,oto:false,
       adimlar:sonlar.map(([ad,metin],i)=>({ad,metin,ciz:S=>{
-        const x=S.w/2, sol=x/2, sag=x+sol;
-        const renk=k=>k?'clin':'muted';
-        const ok=(pts,on)=>S.ok(pts,{renk:renk(on),w:on?3:1.5});
-        const soru=(cx,y,r,m,on)=>S.cizgi([ [cx-r,y],[cx,y-49],[cx+r,y],[cx,y+49],[cx-r,y] ],
-          {dolgu:on?'basic-soft':'paper',renk:on?'basic':'muted'})+S.t(cx,y-4,m,orta);
-        const son=(cx,y,k)=>S.kutu(cx-sol+6,y,x-12,63,{yazi:sonlar[k][2],renk:renk(k===i),dolgu:k===i?'clin-soft':'paper'});
-        const etiket=(cx,y,on,ad)=>S.t(cx,y,ad,{...orta,renk:renk(on)});
-        return S.t(x,19,giris,orta)+ok([ [x,26],[x,39] ],true)+soru(x,89,126,sorular[0],true)+
-          ok([ [x,138],[x,161],[sol,161],[sol,192] ],i===0)+etiket(sol,151,!i,ters?'No':'Sí')+
-          ok([ [x,138],[x,161],[sag,161],[sag,175] ],i>0)+etiket(sag,151,i>0,ters?'Sí':'No')+
-          son(sol,194,0)+soru(sag,225,Math.min(111,sol-4),sorular[1],i>0)+
-          ok([ [sag,274],[sag,292],[sol,292],[sol,318] ],i===1)+etiket(sol,284,i===1,'Sí')+
-          ok([ [sag,274],[sag,318] ],i===2)+etiket(sag+30,306,i===2,'No')+
-          son(sol,320,1)+son(sag,320,2);
+        const x=S.dar?84:151, r=S.dar?81:128, sol=S.dar?207:367, w=S.w-sol-5;
+        const stil=on=>({renk:on?'clin':'muted',w:on?3:1.5});
+        const dal=(pts,on,tx,ty,yanit)=>S.ok(pts,stil(on))+S.t(tx,ty,yanit,{...orta,renk:stil(on).renk});
+        const soru=(y,k)=>S.cizgi([ [x-r,y],[x,y-56],[x+r,y],[x,y+56],[x-r,y] ],
+          {renk:k&&!i?'muted':'basic',dolgu:k&&!i?'paper':'basic-soft'})+
+          S.t(x,y-4,sorular[k],orta);
+        const son=(k,y)=>{
+          const l=k===2?5:sol, gen=k===2?2*x-10:w, cx=l+gen/2;
+          const ek=id==='arrest'&&k===1?ritim(S,cx,y-15):
+            id==='uyum'&&k!==2?torba(S,cx,y-17,k):'';
+          const h=ek?88:64;
+          return S.kutu(l,y-h/2,gen,h,{...stil(k===i),dolgu:k===i?'clin-soft':'paper',r:12})+
+            ek+S.t(cx,y+(ek?13:-4),sonlar[k][2],{...orta,renk:k===i?'clin':'ink'});
+        };
+        const yatay=(y,k,yanit)=>dal([ [x+r,y],[sol-3,y] ],i===k,(x+r+sol)/2,y-9,yanit);
+        return S.t(S.w/2,19,giris,orta)+soru(89,0)+yatay(89,0,ters?'No':'Sí')+son(0,89)+
+          dal([ [x,145],[x,170] ],i>0,x+32,162,ters?'Sí':'No')+
+          soru(229,1)+yatay(229,1,'Sí')+son(1,229)+
+          dal([ [x,285],[x,313] ],i===2,x+32,305,'No')+son(2,348);
       }}))});
   }
-  VIZ.rs01a_arrest = el=>karar(el,'Sin pulso ni presión arterial',[ ['Cerrado','¿traumatismo'],['¿Ritmo','organizado?'] ],[
+  // Organize ritim örneği, zaman ve voltaj ölçeği yok.
+  function ritim(S,x,y) {
+    const atim='h5 q3 -5 6 0 h4 l2 3 3 -18 3 23 2 -8 h4 q5 -10 11 0 h4 ';
+    return yol(S,'M'+(x-44)+' '+y+atim+atim,'none','clin',1.8);
+  }
+  function torba(S,x,y,k) {
+    const urun=dx=>'<g transform="translate('+(x+dx)+' '+y+')">'+
+      yol(S,'M-12 -9 Q-12 -14 -5 -14 Q0 -21 5 -14 Q12 -14 12 -9 L10 9 Q9 13 2 13 V17 H-2 V13 Q-9 13 -10 9 Z','paper','muted',1.5)+
+      yol(S,'M-9 -4 Q-3 -7 0 -4 T9 -4 L8 8 Q0 13 -8 8 Z','crit','crit',1)+
+      (dx<0?'':dx>0?yol(S,'M-5 2 L-1 6 L5 -1','none','paper',2):
+        oval(S,-3,3,3.5,4,'paper')+oval(S,-3,3,1.8,2.4,'crit')+yol(S,'M2 3 H7','none','paper',1.8))+'</g>';
+    return k?urun(-32)+S.ok([ [x-14,y],[x+13,y] ],{renk:'clin'})+urun(32):urun(0);
+  }
+  VIZ.rs01a_arrest = el=>karar(el,'arrest','Sin pulso ni presión arterial',[ ['Cerrado','¿traumatismo'],['¿Ritmo','organizado?'] ],[
     ['Cerrado',okuma('arrest',0),['Toracotomía urgente','no recomendada']],
-    ['Penetrante · con ritmo',okuma('arrest',1),['Valorar','toracotomía']],
-    ['Penetrante · sin ritmo','En el grupo de traumatismo penetrante en que K7 describe un posible beneficio hay un ritmo organizado. [[K7 s. 1534]]',['Criterio de posible beneficio','no cumplido']]
+    ['Penetrante · ritmo organizado',okuma('arrest',1),['Valorar','toracotomía']],
+    ['Penetrante · sin ritmo organizado','En el grupo de traumatismo penetrante en que K7 describe un posible beneficio hay un ritmo organizado. [[K7 s. 1534]]',['Criterio de beneficio','no cumplido']]
   ]);
-  VIZ.rs01a_uyum = el=>karar(el,'Tras recibir O Rh negativo de urgencia',[ ['¿Se han administrado','¿unidades &gt;8?'],['¿Ha disminuido','la urgencia?'] ],[
+  VIZ.rs01a_uyum = el=>karar(el,'uyum','O Rh negativo sin pruebas cruzadas',[ ['¿Más de 8','unidades?'],['¿Ha disminuido','la urgencia?'] ],[
     ['Más de ocho unidades',okuma('uyum',2),['Continuar con','O Rh negativo']],
-    ['Urgencia menor',okuma('uyum',1),['Específico de grupo, luego','producto con pruebas cruzadas']],
-    ['Dispensación urgente',okuma('uyum',0),['Reevaluar la necesidad','de productos urgentes']]
+    ['Urgencia menor',okuma('uyum',1),['Del mismo grupo','→ cruce compatible']],
+    ['Dispensación urgente',okuma('uyum',0),['Reevaluar la urgencia','toracotomía']]
   ]);
-  VIZ.rs01a_mtp = el=>karar(el,'Decisión de activar el PTM',[ ['¿Protocolo','activado?'],['¿Continúa','el sangrado?'] ],[
-    ['Iniciar',okuma('mtp',0),['La persona autorizada avisa','al banco de sangre']],
-    ['Mantener',okuma('mtp',1),['Mantener el soporte','hemostático']],
+  VIZ.rs01a_mtp = el=>karar(el,'mtp','Decisión de activar el PTM',[ ['MTP','¿Ya iniciado?'],['¿Continúa','el sangrado?'] ],[
+    ['Iniciar',okuma('mtp',0),['Avisar al banco','de sangre']],
+    ['Mantener',okuma('mtp',1),['Mantener soporte','hemostático']],
     ['Control logrado',okuma('mtp',2),['Avisar al equipo y valorar','el ritmo de transfusión']]
   ],true);
 

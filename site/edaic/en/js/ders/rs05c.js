@@ -347,25 +347,40 @@
       +(d?'':S.ok(call||aed?[ [365,79],[400,79] ]:[ [160,79],[134,79] ],{renk:'accent',w:3}));
   }
 
-  // Düğmedeki yanıtın altında bir sonraki adım görünür.
-  function branches(S,title,choices,preview){
-    const w=S.w,cx=w/2,d=S.dar,y=d?302:281;
-    const question=title.endsWith('?'),rx=d?171:191,ry=question?46:30;
-    let out=line(10,191,w-10,191)+S.ok([ [cx,d?232:217],[cx,y-ry-2] ],{renk:'accent'});
-    if(question)out+=shape('M'+cx+' '+(y-ry)+'l'+rx+' '+ry+' -'+rx+' '+ry+' -'+rx+' -'+ry+'Z','accent','accent-soft',2);
-    else out+=rect(cx-134,y-ry,268,ry*2,12,'accent-soft','accent',2);
-    out+=txt(cx,y+6,title,'ink','middle',d?15:17);
-    if(!choices.length)return out+g(cx,y+76,shape('M-23 0L-7 16L25 -16','ok','none',6));
-    const bottom=d?414:355,span=w/choices.length;
-    choices.forEach(([label,next],i)=>{
-      const x=span*(i+.5),width=min(span-9,d?165:210);
-      const short={'Normal, pulse present':['Normal','pulse present'],'No breathing, pulse present':['Apnoea','pulse present'],'Gasping/apnoea, no pulse':['Apnoea/gasping','no pulse'],'Movement or handover':['Movement','or handover'],'Second rescuer arrived':['Second rescuer','geldi'],'Organised rhythm':['Organised','ritim']};
-      const words=short[label]||label;
-      out+=S.ok([ [cx,y+ry],[cx,y+ry+11],[x,y+ry+11],[x,bottom-3] ],{renk:'accent',w:1.8})
-        +'<g data-rs="'+i+'" class="rs05c-option">'
-        +rect(x-width/2,bottom,width,53,8,'paper','accent')
-        +txt(x,bottom+(Array.isArray(words)?22:32),words,'ink','middle',d?14:15)
-        +txt(x,bottom+76,preview(next),'clin','middle',14)+'</g>';
+  // Her ok, altındaki gerçek düğmenin merkezine iner.
+  function branches(S,title,opts){
+    const cx=S.w/2,y=295,question=title.endsWith('?'),ry=question?55:28;
+    const text=title==='≤60/min and poor perfusion?'?['≤60/min and poor','perfusion?']:title;
+    let out=line(10,186,S.w-10,186)+S.ok([ [cx,218],[cx,y-ry-2] ],{renk:'accent'});
+    out+=question?shape('M'+cx+' 240l174 55 -174 55 -174 -55Z','accent','accent-soft',2)
+      :rect(cx-125,y-ry,250,ry*2,14,'accent-soft','accent',2);
+    out+=txt(cx,y+(Array.isArray(text)?-4:5),text,'ink','middle',16);
+    if(!opts.length)return out+g(cx,365,shape('M-23 0L-7 16L25 -16','ok','none',6));
+    const labels={
+      'Normal, pulse present':['Normal','pulse present'],
+      'No breathing, pulse present':['Apnoea','pulse present'],
+      'Gasping/apnoea, no pulse':['Apnoea/gasping','no pulse'],
+      'Yes · VF / pulseless VT':['Yes','VF / pulseless VT'],
+      'No · Asystole / PEA':['No','Asystole / PEA'],
+      'Organised rhythm':['Organised','ritim'],
+      'Movement or handover':['Movement','or handover']
+    };
+    opts.forEach(([label,next],i)=>{
+      const x=S.w*(i+.5)/opts.length,c=['shock','cpr','first','team'].includes(next)?'accent':'basic';
+      const mark=next==='shock'?bolt(0,0,1.2):
+        next==='seen'?g(0,0,heart(0),.39)+line(-22,23,22,-23,'crit',3):
+        ['first','team','cpr','direct'].includes(next)?g(0,0,chest(.6),.31):
+        next==='breath'?g(0,-5,lungs(.8),.38):
+        ['call','callAfter'].includes(next)?g(-16,-23,phone(true),.4):
+        next==='aed'?g(-34,-21,defib(true),.38):
+        next==='nea'?g(0,0,infusion(),.42):
+        next==='cause'?g(0,0,cycleClock(),.48):
+        next==='check'?g(-42,-19,monitor(84,38)+strip(6,20,72,'org',.4)):
+        next==='end'?shape('M-18 0L-6 12L20 -14','ok','none',5):
+        g(0,0,heart(next==='post'?.6:0),.39);
+      out+=S.ok([ [cx,y+ry],[cx,366],[x,366],[x,383] ],{renk:c,w:2})
+        +txt(x,labels[label]?400:409,labels[label]||label,c,'middle',S.dar?14:16)
+        +g(x,458,mark)+S.ok([ [x,493],[x,510] ],{renk:c,w:2});
     });
     return out;
   }
@@ -374,11 +389,9 @@
     el.classList.add('sk');
     let pair=false,history=[],node='start',shocks=0,afterNea=false;
     const btn=(id,label)=>'<button type="button" class="btn ghost" data-rs="'+id+'">'+label+'</button>';
-    let compact;
+    let stop;
     function render(){
-      compact=el.clientWidth>0&&el.clientWidth<560;
-      const S=SEKIL.yardim(compact);
-      [S.w,S.h]=compact?[360,526]:[640,440];
+      if(stop)stop();
       const k=K(advanced?1179:pair?1176:1175);
       const basic={
         start:['Breathing and pulse?','Make the scene safe; if the child is unresponsive, shout for help.'+k+(pair?' While the second rescuer calls for help and fetches the AED and equipment, the first stays with the child.':' If appropriate, call for help with a mobile phone.')+k+' Assess breathing and pulse together for no more than 10 s.',
@@ -393,18 +406,18 @@
         cpr:['CPR · 30:2','Start alone with 30 compressions and 2 breaths.'+k+' Switch to 15:2 when the second rescuer reaches you.',['AED ready','aed'],['Second rescuer arrived','team']],
         team:['CPR · 15:2','With two rescuers, give 15 compressions and 2 breaths.',['AED ready','aed']],
         aed:['Is a shock advised?','Attach the AED as soon as it is ready and assess the rhythm.',['Yes','shock'],['No','direct']],
-        shock:['Is CPR continuing?','Give one shock and return to 2 min of CPR immediately.',['AED prompt','aed'],['Movement or handover','end']],
-        direct:['Is CPR continuing?','Return to 2 min of CPR immediately without a shock.',['AED prompt','aed'],['Movement or handover','end']],
+        shock:['After CPR?','Give one shock and return to 2 min of CPR immediately.',['AED prompt','aed'],['Movement or handover','end']],
+        direct:['After CPR?','Return to 2 min of CPR immediately without a shock.',['AED prompt','aed'],['Movement or handover','end']],
         end:['End of cycle','The cycle ends when the advanced team takes over or the child moves.']
       };
       const energy=shocks===1?'2':shocks===2?'4':'≥4';
       const next=['Shockable','shock'];
       const als={
-        start:['Is a shock indicated?','Start CPR, give oxygen and attach the monitor/defibrillator.',['VF / pulseless VT','shock'],['Asystole / PEA','nea']],
+        start:['Is a shock indicated?','Start CPR, give oxygen and attach the monitor/defibrillator.',['Yes · VF / pulseless VT','shock'],['No · Asystole / PEA','nea']],
         shock:['Shock · '+energy+' J/kg','Give the shock and immediately do 2 min of CPR.'+k+' '+(afterNea?'In Figure 86.13, move from the non-shockable branch to step 5 or 7.'+k+' Keep to the dosing interval for adrenaline (3–5 min) and consider amiodarone or lidocaine in refractory VF/pulseless VT.':shocks===1?'Obtain IO/IV access.':shocks%2===0?'Give adrenaline every 3–5 min and consider an advanced airway.':'Consider amiodarone or lidocaine and treat the reversible causes.'),next,['Non-shockable','check']],
-        nea:['Rhythm after 2 min?','During 2 min of CPR, obtain IO/IV access, give adrenaline every 3–5 min and consider an advanced airway.',next,['Non-shockable','cause'],['Organised rhythm','pulse']],
+        nea:['Rhythm after 2 min?','During 2 min of CPR, obtain IO/IV access, give adrenaline every 3–5 min and consider an advanced airway.',next,['Asystole','cause'],['Organised rhythm','pulse']],
         cause:['Rhythm after 2 min?','Treat the reversible causes during CPR.',next,['Non-shockable','check']],
-        check:['Is the rhythm organised?','If asystole or PEA is present, return to the non-shockable branch.',['Yes','pulse'],['Asystole','nea']],
+        check:['Is the rhythm organised?','If asystole or PEA is present, return to the non-shockable branch.',['Yes','pulse'],['No · Asystole','nea']],
         pulse:['Is there a pulse?','In an organised rhythm, check the pulse.',['Yes','post'],['No · PEA','nea']],
         post:['ROSC','Proceed to post-arrest care.']
       };
@@ -418,15 +431,24 @@
       // Şok bir eylemdir. Sonraki soru ancak KPR döngüsünden sonra gelir.
       const afterShock=advanced&&node==='shock';
       const prompt=afterShock?'Rhythm after 2 min?':title;
-      const status=afterShock?title+' → '+action:action;
-      const art=header(S,node,pair,shocks)+branches(S,prompt,opts,id=>targets[id])
-        +rect(S.w/2-139,compact?206:194,278,24,8,'paper')
-        +txt(S.w/2,compact?223:211,status,'accent','middle',compact&&afterShock?14:15);
+      const status=afterShock?title+' → '+action.replace('check drug timing','drug timing').replace('amiodarone or lidocaine','antiaritmik'):action;
+      const controls=opts.map(([label,id],i)=>
+        '<button type="button" data-rs="'+i+'" aria-label="'+label+' → '+targets[id]+'"><strong>'+targets[id]+'</strong></button>').join('');
+      // Kitin doğrusal gezinmesi yerine yalnız seçilen dalı kur.
       el.innerHTML=(advanced?'':'<div class="seg" role="group" aria-label="Number of rescuers">'+
         ['Single rescuer','Two or more'].map((label,i)=>'<button type="button" aria-pressed="'+(!!i===pair)+'" data-rs="'+(i?'pair':'solo')+'">'+label+'</button>').join('')+'</div>')+
-        '<svg class="rs05c-tree sk-svg" viewBox="0 0 '+S.w+' '+S.h+'" role="img" aria-label="'+status+' · '+prompt+'">'+art+'</svg><div class="rs05c-controls">'+
-        opts.map(([label],i)=>btn(i,label)).join('')+'</div><div class="rs05c-track">'+
-        history.slice(-5).map(h=>h.label).join(' → ')+'</div><div class="rs05c-controls">'+(history.length?btn('back','Back'):'')+btn('reset','Start over')+'</div>';
+        '<div class="rs05c-node"></div><div class="rs05c-choices" role="group" aria-label="'+prompt+'">'+controls+'</div>'+
+        '<div class="rs05c-track">'+history.slice(-5).map(h=>h.label).join(' → ')+'</div>'+
+        '<div class="rs05c-controls">'+(history.length?btn('back','Back'):'')+btn('reset','Start over')+'</div>';
+      const stage=el.querySelector('.rs05c-node');
+      const height=opts.length?514:400;
+      stop=SEKIL.adim(stage,{
+        ...size(height,height,status+' · '+prompt),oto:false,
+        adimlar:[{ad:prompt,metin:msg+k,ciz:S=>header(S,node,pair,shocks)
+          +txt(S.w/2,207,status,'accent','middle',S.dar&&afterShock?14:15)
+          +branches(S,prompt,opts)}]
+      });
+      stage.classList.remove('sk');
       el.closest('.viz').querySelector('.viz-cap').innerHTML=window.REF(msg+k);
       el.onclick=e=>{
         const b=e.target.closest('[data-rs]');
@@ -438,16 +460,12 @@
           afterNea=afterNea||node==='nea'||node==='cause';node=opts[id][1];if(advanced&&node==='shock')shocks++;
         }else{if(id!=='reset')pair=id==='pair';node='start';shocks=0;afterNea=false;history=[];}
         render();
-        const focus=el.querySelector('.rs05c-controls button');
+        const focus=el.querySelector('.rs05c-choices button, .rs05c-controls button');
         if(focus&&focus.focus)focus.focus({preventScroll:true});
       };
     }
     render();
-    const ro=window.ResizeObserver?new window.ResizeObserver(()=>{
-      if(compact!==(el.clientWidth>0&&el.clientWidth<560))render();
-    }):null;
-    if(ro)ro.observe(el);
-    return ()=>{el.onclick=null;if(ro)ro.disconnect();};
+    return ()=>{el.onclick=null;stop();};
   }
   VIZ.rs05c_tyd=el=>flow(el,false,blsArt);
   VIZ.rs05c_arrest=el=>flow(el,true,alsArt);
@@ -458,7 +476,7 @@
       pin(242,300,'Infant · two fingers','The compression point is on the sternum just below the nipple line.'),
       pin(294,260,'Chest depth in the infant','At least one third of the anteroposterior diameter, about 4 cm.'),
       pin(732,242,'Child · heel of the hand','Compress the lower half of the sternum with one or two hands.'),
-      pin(647,229,'Chest depth in the child','At least one third of the anteroposterior diameter, about 5 cm.'),
+      pin(666,263,'Chest depth in the child','At least one third of the anteroposterior diameter, about 5 cm.'),
       pin(727,286,'Below the compression area','Do not press on the xiphoid region at the lower end of the sternum.')
     ]}]});
   VIZ.rs05c_suda = el => SEKIL.cizim(el,{baslik:'Resuscitation on a manikin at the poolside',giris:'Do not delay oxygen and ventilatory support.'+K(1180),
@@ -466,7 +484,7 @@
       pin(297,396,'Bag and mask','Because the first event is usually respiratory arrest, early oxygen and ventilation are important.',1180),
       pin(450,404,'Chest compressions','A lone rescuer does 2 min of 30:2 CPR before calling for help.',1180),
       pin(855,49,'Call for help','If there is more than one rescuer, help is called immediately.',1180),
-      pin(800,556,'Tube cuff','Because lung injury lowers compliance, a cuffed tube is preferred.',1180),
+      pin(797,555,'Tube cuff','Because lung injury lowers compliance, a cuffed tube is preferred.',1180),
       pin(548,438,'Abdomen','The Heimlich manoeuvre offers no benefit and may delay intubation and increase the risk of aspiration.',1180)
     ]}]});
 

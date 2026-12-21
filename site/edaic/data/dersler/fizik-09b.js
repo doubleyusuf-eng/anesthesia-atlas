@@ -77,7 +77,7 @@ SAYFALAR['dersler/fizik/09b'] = {
 <section class="wrap blk ders-sec" id="fk09b-charles">
 <h2>Charles yasası · Sabit basınçta genleşme</h2>
 <p class="intro">İkinci ideal gaz yasasında basınç ve gaz miktarı sabit tutulur, hacim mutlak sıcaklıkla doğru orantılı değişir. [[K6 s. 170–171]]</p>
-<div class="viz"><div class="viz-head"><h3>Balonun mutlak sıcaklığını değiştirin</h3></div><div data-viz="fk09b_charles"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Balonun hacmi ve grafikteki nokta aynı sıcaklık ayarını izler. Kesikli eğik çizgi ideal gaz doğrusunun mutlak sıfıra uzantısıdır. [[K6 s. 170–171]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Balonun mutlak sıcaklığını değiştirin</h3></div><div data-viz="fk09b_charles"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Sağdaki kesikli kontur ilk hacmi gösterir. [[K6 s. 170]] Kesikli eğik çizgi ideal gaz doğrusunun mutlak sıfıra uzantısıdır. [[K6 s. 170–171]]</p></div>
 <p>Genleşebilen bir kutudaki gazı ısıtınca moleküller hızlanır ve duvarları dışa iter. [[K6 s. 170]] Eşit sayıda molekül taşıyan iki parti balonundan öğle güneşinde bırakılanın hacmi artarken buzdolabına konulan küçülür. [[K6 s. 170]]</p>
 <p><i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>V</i><sub>2</sub>/<i>T</i><sub>2</sub> yazarken <i>T</i> kelvin (K) cinsindendir. [[K6 s. 170–171]] Hacim–sıcaklık doğrusu mutlak sıfıra uzanır, ancak bu sınıra yaklaşıldığında ideal gaz modeli geçerliliğini yitirir. [[K6 s. 170–171]] Yaklaşık −273 °C’ye karşılık gelen 0 K, molekül hareketinin kuramsal olarak durduğu sıcaklıktır. [[K6 s. 170]]</p>
 <details class="fk09b-okuma"><summary>İki balon örneğinde hangi nicelikleri karşılaştırıyoruz?</summary>
@@ -95,7 +95,7 @@ SAYFALAR['dersler/fizik/09b'] = {
 <section class="wrap blk ders-sec" id="fk09b-basinc">
 <h2>Gay-Lussac yasası · Hacim sabitse basınç değişir</h2>
 <p class="intro">Joseph Louis Gay-Lussac’ın adıyla anılan üçüncü ideal gaz yasası, sabit hacimdeki gazın basıncını mutlak sıcaklığına bağlar. [[K6 s. 172]]</p>
-<div class="viz"><div class="viz-head"><h3>Kapalı tüpü başlangıç sıcaklığının iki katına ısıtın</h3></div><div data-viz="fk09b_basinc"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kap aynı hacimde kalır. Kesikli eğik çizgi mutlak sıfıra uzantıyı gösterir; gaz yoğunlaşınca bu model geçerliliğini yitirir. [[K6 s. 172–173]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Kapalı tüpü başlangıç sıcaklığının iki katına ısıtın</h3></div><div data-viz="fk09b_basinc"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Tüpün hacmi sabittir. Tanecik çevresindeki halkalar duvara çarpmayı temsil eder. [[K6 s. 172]] Kesikli eğik çizgi mutlak sıfıra uzantıyı gösterir; gaz yoğunlaşınca bu model geçerliliğini yitirir. [[K6 s. 172–173]]</p></div>
 <p>Özdeş tüplerden biri serin odada kalırken güneşe bırakılan tüpte moleküllerin kinetik enerjisi artar. [[K6 s. 172]] Daha hızlı hareket eden moleküller sert duvarlara daha sık çarpar, böylece gazın basıncı yükselir. [[K6 s. 172]] Soğuyan tüpte basınç düşer. [[K6 s. 172]]</p>
 <p>Basınç yasası <i>P</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>P</i><sub>2</sub>/<i>T</i><sub>2</sub> biçiminde yazılır. [[K6 s. 172]] Basınç–sıcaklık doğrusu Celsius eksenine uzatılırsa ekseni −273,15 °C’de, yani 0 K’de keser. [[K6 s. 172–173]] Bu bir uzatmadır; gaz kaynama noktasının altında yoğunlaşıp sıvıya dönüştüğünde yasa uygulanamaz. [[K6 s. 172]]</p>
 <details class="fk09b-okuma"><summary>Grafikte sıcaklığı iki katına çıkarmak ne demek?</summary>
@@ -107,7 +107,7 @@ SAYFALAR['dersler/fizik/09b'] = {
 <section class="wrap blk ders-sec" id="fk09b-birlesik">
 <h2>Birleşik gaz yasası · Derinden yüzeye çıkan kabarcık</h2>
 <p class="intro">Boyle, Charles ve Gay-Lussac yasaları birleştirildiğinde miktarı değişmeyen gaz için basınç ile hacmin çarpımı mutlak sıcaklıkla orantılıdır. [[K6 s. 173]]</p>
-<div class="viz"><div class="viz-head"><h3>Önce derinliği azaltın, sonra suyu ısıtın</h3></div><div data-viz="fk09b_kabarcik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Eğri, seçtiğiniz su sıcaklığı için aynı kabarcığın farklı derinliklerdeki hacmini gösterir. [[K6 s. 173–174]]</p></div>
+<div class="viz"><div class="viz-head"><h3>Önce derinliği azaltın, sonra suyu ısıtın</h3></div><div data-viz="fk09b_kabarcik"></div><p class="viz-cap" aria-live="polite"></p><p class="viz-foot">Kesikli çember 40 m derinlikte ve 10 °C’de 20 mL olan kabarcığı, dış çizgi seçtiğiniz koşullardaki boyutunu gösterir. [[K6 s. 173–174]]</p></div>
 <p>İlk durum ile son durum için <i>P</i><sub>1</sub>·<i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>P</i><sub>2</sub>·<i>V</i><sub>2</sub>/<i>T</i><sub>2</sub> yazılır. [[K6 s. 173–174]] Kabarcığın gaz miktarı korunurken çevre basıncı ve sıcaklık birlikte değişebildiği için bu örnekte yalnız Boyle yasası yeterli olmaz. [[K6 s. 173–174]]</p>
 <article class="card fk09b-hesap"><h3>Hesap · 40 m’den deniz yüzeyine</h3>
 <p>Dalgıcın tüpünden 40 m’de çıkan kabarcığın başlangıç hacmi 20 mL, su sıcaklığı derinde 10 °C ve yüzeyde 20 °C’dir. [[K6 s. 173–174]]</p>

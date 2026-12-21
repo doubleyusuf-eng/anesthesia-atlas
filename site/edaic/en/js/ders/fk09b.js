@@ -89,74 +89,104 @@
     }],
   });
 
-  // Aynı tanecik kümesini iki sıcaklıkta göster. İzler son kısa yol parçasıdır.
-  function gaz(t, T, rijit, k) {
+  // Hız değişince tanecikler sıçramasın. Mesafeyi her kap için ayrı biriktir.
+  function yollar() {
+    let once, mesafe = 0;
+    return (t, T, k) => {
+      if (t === 0) mesafe = 0;
+      else mesafe += (t - (once ?? 0)) * 85 * Math.sqrt(T) / k;
+      once = t;
+      return mesafe;
+    };
+  }
+
+  function molekuller(d, rijit) {
     let g = '';
-    const yansit = u => 1 - 2 * Math.abs((u % 2) - 1);
-    for (let i = 0; i < 20; i++) {
+    const katla = (u, r) => r - Math.abs(((u % (4*r) + 4*r) % (4*r)) - 2*r);
+    for (let i = 0; i < 24; i++) {
       const a = i * 2.4, u = Math.cos(a), v = Math.sin(a);
-      const b = 34 * Math.sin(i * 1.73), r = Math.sqrt(44 ** 2 - b ** 2);
+      // Dairesel kesitte ardışık kirişler aynı merkez açıyı tarar.
+      const aci = 1.4 + (i * .73 % 1) * 3.5;
+      const kiris = 104 * Math.sin(aci / 2);
       function konum(z) {
-        const d = z * 68 * Math.sqrt(T) / k;
-        if (rijit) return [34 * yansit(10000 + i * .37 + d * u / 68),
-          16 + 52 * yansit(10000 + i * .71 + d * v / 104)];
-        const q = r * yansit(10000 + i * .39 + d / (2 * r));
-        return [q * u - b * v, (q * v + b * u) * 1.13];
+        if (rijit) return [katla(i * 51 + u*z, 39), 12 + katla(i * 83 + v*z, 49)];
+        const q = z / kiris + i * .37, n = Math.floor(q), f = q - n;
+        const h = a + n * aci;
+        return [52 * ((1-f)*Math.cos(h) + f*Math.cos(h+aci)),
+          52 * ((1-f)*Math.sin(h) + f*Math.sin(h+aci))];
       }
-      const [x,y] = konum(t), [x0,y0] = konum(t - .11);
-      g += `<path d="M${x0} ${y0}L${x} ${y}" stroke="currentColor" stroke-width="2.5" opacity=".36"/>
+      const [x,y] = konum(d), [x0,y0] = konum(d-9);
+      const kenar = rijit ? Math.min(39-Math.abs(x),49-Math.abs(y-12)) : 52-Math.hypot(x,y);
+      g += `<path d="M${x0} ${y0}L${x} ${y}" stroke="currentColor" stroke-width="3" opacity=".28"/>
         <circle cx="${x}" cy="${y}" r="3.1" fill="currentColor"/>`;
+      if (kenar < 4) g += `<circle cx="${x}" cy="${y}" r="6" stroke="currentColor" fill="none" opacity="${1-kenar/4}"/>`;
     }
     return g;
   }
 
-  function kap(S, x, t, T, rijit, ilk) {
-    const renk = ilk ? 'basic' : 'clin', c = S.renk(renk);
+  function manometre(T) {
+    let g = `<g transform="translate(23 -103)">
+      <circle r="34" fill="var(--paper)" stroke="var(--muted)" stroke-width="4"/>
+      <path d="M-27 0A27 27 0 0 1 27 0" stroke="currentColor" opacity=".24" stroke-width="6" fill="none"/>`;
+    for (let i=0; i<=16; i++) {
+      g += `<path transform="rotate(${15*i-120})" d="M0 -30V${i%4 ? -26 : -22}" stroke="var(--ink)" stroke-width="1.6"/>`;
+    }
+    return g + `<path transform="rotate(${120*(T-1)})" d="M-2.5 6L0 -26L2.5 6Z" fill="currentColor"/>
+      <circle r="4" fill="currentColor"/></g>`;
+  }
+
+  function kap(S, x, t, T, rijit, ilk, yol) {
+    const renk = ilk ? 'basic' : 'clin';
     const id = 'fk09b-' + (rijit ? 'tup-' : 'balon-') + renk;
     const k = rijit ? 1 : Math.cbrt(T);
-    let g = `<g transform="translate(${x} 123)" color="${c}">
+    const gaz = molekuller(yol(t,T,k), rijit);
+    let g = `<g transform="translate(${x} 148)" color="${S.renk(renk)}">
       <defs><linearGradient id="${id}">
-        <stop stop-color="currentColor" stop-opacity=".42"/>
-        <stop offset=".24" stop-color="currentColor" stop-opacity=".04"/>
-        <stop offset=".62" stop-color="currentColor" stop-opacity=".12"/>
-        <stop offset="1" stop-color="currentColor" stop-opacity=".5"/>
-      </linearGradient></defs>
-      <ellipse cy="85" rx="${38*k}" ry="4" fill="var(--muted)" opacity=".13"/>`;
+        <stop stop-color="currentColor" stop-opacity=".6"/>
+        <stop offset=".22" stop-color="currentColor" stop-opacity=".04"/>
+        <stop offset=".55" stop-color="currentColor" stop-opacity=".09"/>
+        <stop offset=".88" stop-color="currentColor" stop-opacity=".32"/>
+        <stop offset="1" stop-color="currentColor" stop-opacity=".65"/>
+      </linearGradient></defs>`;
     if (rijit) {
-      g += `<path d="M-13 -53 V-60 H13 V-53 Q42 -50 42 -28 V67 Q42 79 30 79 H-30 Q-42 79 -42 67 V-28 Q-42 -50 -13 -53Z"
-          fill="url(#${id})" stroke="currentColor" stroke-width="3"/>
-        <path d="M-41 70 Q0 77 41 70 M-18 -56H18 M0 -56V-74H14" stroke="var(--muted)" stroke-width="6" fill="none"/>
-        <path d="M-35 59V-27Q-35 -42 -19 -44" stroke="var(--paper)" stroke-width="3" fill="none"/>
-        <g transform="translate(15 -85)">
-        <circle r="25" fill="var(--paper)" stroke="var(--muted)" stroke-width="3"/>`;
-      for (let i = 0; i <= 8; i++) {
-        g += `<path transform="rotate(${i*30-120})" d="M0 -21V${i%4 ? -18 : -15}" stroke="var(--ink)" stroke-width="2"/>`;
-      }
-      g += `<path transform="rotate(${120*(T-1)})" d="M-2 4L0 -18L2 4Z" fill="currentColor"/>
-        <circle r="3" fill="currentColor"/></g>` + gaz(t,T,true,k);
+      g += `<ellipse cy="81" rx="55" ry="5" fill="var(--muted)" opacity=".18"/>
+        <g stroke="var(--muted)" stroke-width="2" fill="url(#${id})">
+          <path d="M-10 -58V-85H10V-58Z M-6 -84V-103H6V-84Z"/>
+          <rect x="-34" y="-110" width="33" height="13" rx="4"/>
+          <path d="M-29 -109V-98M-22 -109V-98M-15 -109V-98M-8 -109V-98"/>
+          <path d="M-17 -70H17V-60H-17Z"/>
+        </g>
+        <path d="M-14 -60Q-49 -56 -49 -32V61Q-49 79 -30 79H30Q49 79 49 61V-32Q49 -56 14 -60Z"
+          fill="url(#${id})" stroke="currentColor" stroke-width="2"/>
+        <path d="M-43 61V-30Q-43 -48 -12 -54V-65H12V-54Q43 -48 43 -30V61Q43 71 31 71H-31Q-43 71 -43 61Z"
+          fill="var(--paper)" fill-opacity=".52" stroke="currentColor"/>
+        <path d="M-47 69Q0 77 47 69" stroke="var(--muted)" stroke-width="5" fill="none"/>` + gaz + manometre(T);
     } else {
-      g += `<g transform="scale(${k})">
-        <path d="M0 59 C-18 55 -51 31 -51 -4 C-51 -76 51 -76 51 -4 C51 31 18 55 0 59Z M0 59L-6 65H6Z"
-          fill="url(#${id})" stroke="currentColor" stroke-width="2.4"/>
-        <path d="M-41 -12 Q-38 -36 -17 -44" fill="none" stroke="var(--paper)" stroke-linecap="round" stroke-width="5"/>
-        <path d="M-4 59H4" stroke="currentColor" stroke-width="4"/>${gaz(t,T,false,k)}</g>`;
+      const zar = 'M0 66C-9 57 -58 48 -58 0A58 58 0 0 1 58 0C58 48 9 57 0 66Z';
+      if (!ilk) g += `<path d="${zar}" fill="none" stroke="var(--c-basic)" stroke-width="2" stroke-dasharray="4 4"/>`;
+      g += `<path d="M0 ${68*k} Q14 96 0 103" stroke="var(--muted)" fill="none"/>
+        <g transform="scale(${k})">
+          <path d="${zar} M0 65L-6 74Q0 71 6 74Z" fill="url(#${id})" stroke="currentColor" stroke-width="2"/>
+          <path d="M-46 -14Q-40 -37 -17 -45" stroke="var(--paper)" stroke-linecap="round" stroke-width="6" fill="none"/>
+          <path d="M-4 66H4" stroke="currentColor" stroke-width="5"/>${gaz}</g>`;
     }
-    const label = {a:'middle', c:'b', renk};
-    return g + S.t(0,109, ilk ? 'T₁' : sayi(T) + ' × T₁', label)
-      + S.t(0,131, (rijit ? 'P/P₁' : 'V/V₁') + ' = ' + sayi(T), label) + '</g>';
+    const et = {a:'middle', c:'b', renk};
+    return g + S.t(0,rijit ? 108 : -98, ilk ? 'T₁' : sayi(T) + ' × T₁', et)
+      + S.t(0,131, (rijit ? 'P/P₁' : 'V/V₁') + ' = ' + sayi(T), et) + '</g>';
   }
 
   function sicaklikSahnesi(el, rijit) {
+    const sol = yollar(), sag = yollar();
     const ad = rijit ? 'P/P₁' : 'V/V₁';
     return SEKIL.sahne(el, {
       baslik: rijit ? 'Pressure in cylinders of equal volume' : 'Volume of two balloons at the same pressure',
-      vb: [640, 272], vbDar: [350, 510], hareket: true,
+      vb: [640, 300], vbDar: [350, 585], hareket: true,
       param: [{ ...oran, id: 't', ad: 'Absolute temperature T/T₁', deger: 1.5 }],
       ciz(S, t, p) {
-        const x = S.dar ? 50 : 360, y = S.dar ? 458 : 217;
-        const X = v => x + (S.dar ? 136 : 129) * v, Y = v => y - 83 * v;
-        let g = kap(S, S.dar ? 87 : 76, t, 1, rijit, true)
-          + kap(S, S.dar ? 263 : 231, t, p.t, rijit, false);
+        const x = S.dar ? 50 : 360, y = S.dar ? 526 : 239;
+        const X = v => x + (S.dar ? 136 : 129) * v, Y = v => y - 94 * v;
+        let g = kap(S, S.dar ? 87 : 76, t, 1, rijit, true, sol)
+          + kap(S, S.dar ? 263 : 231, t, p.t, rijit, false, sag);
         for (const v of [1,2]) {
           g += S.cizgi([ [X(v), y], [X(v), Y(2)] ], {renk:'line', w:1})
             + S.cizgi([ [x, Y(v)], [X(2), Y(v)] ], {renk:'line', w:1})
@@ -164,8 +194,9 @@
             + S.t(x-12, Y(v)+5, String(v), {a:'end'});
         }
         return g + S.cizgi([ [x,Y(2)], [x,y], [X(2),y] ], {renk:'muted'})
-          + S.t(x-9,y+18,'0',{a:'end'})
-          + S.t(x,Y(2)-11,ad,{c:'b'})
+          + S.t(x-3,y+20,'0 K',{a:'end',c:'k'})
+          + S.t(x,Y(2)-14,ad,{c:'b'})
+          + S.t(X(2),Y(2)-14,rijit ? 'V constant' : 'P constant',{a:'end',c:'b'})
           + S.t(X(1),y+43,'Absolute temperature T/T₁',{a:'middle'})
           + S.cizgi([ [x,y], [X(.5),Y(.5)] ], {renk:'muted', kesik:true})
           + S.cizgi([ [X(.5),Y(.5)], [X(2),Y(2)] ], {renk:'ink', w:2.5})
@@ -204,6 +235,15 @@
       { id: 't', ad: 'Water temperature', min: 10, max: 20, adim: 1, deger: 10, birim: '°C' },
     ],
     egriler: [{ f: (d, p) => kabarcikHacmi(d, p.t) }],
+    ek(S,p,X,Y) {
+      const hacim = kabarcikHacmi(p.d,p.t);
+      const r = 21 * Math.cbrt(hacim/20);
+      return `<g transform="translate(${X(30)} ${Y(76)})" color="var(--c-basic)">
+        <circle r="${r}" fill="var(--c-basic-soft)" stroke="currentColor" stroke-width="2"/>
+        <circle r="21" stroke="var(--ink)" stroke-dasharray="3 3" fill="none"/>
+        <path d="M-.74 0Q-.7 -.6 -.15 -.74" transform="scale(${r})" stroke="currentColor" opacity=".55" stroke-width=".12" stroke-linecap="round" fill="none"/>`
+        + S.t(0,55,sayi(hacim,1)+' mL',{a:'middle',c:'b',renk:'basic'}) + '</g>';
+    },
     noktalar: p => [{ x: p.d, y: kabarcikHacmi(p.d, p.t) }],
     okuma: p => `At ${p.d} m the absolute pressure is ${sayi(basincOrani(p.d))} times surface pressure. [[K6 s. 174]] At the selected temperature (${273 + p.t} K) the bubble volume is about <b>${sayi(kabarcikHacmi(p.d, p.t), 1)} mL</b>. [[K6 s. 173–174]]`,
   });
@@ -230,8 +270,9 @@
     x: eksen('Oxygen mass (g)', 0, 32, [0, 16, 32]),
     y: eksen('', 0, 22.4, [0, 11.2, 22.4]),
     // Dar ekranda birim, 11,2 etiketinin üstündeki aralığa yerleşir.
-    ek: (S, p, X, Y) => S.t(15, Y(S.dar ? 16.8 : 11.2), 'Volume (L)', { a: 'middle', c: 'k', r: -90 }),
     param: [{ id: 'm', ad: 'Oxygen mass', min: 0, max: 32, adim: 1, deger: 32, birim: 'g' }],
+    ek: (S,p,X,Y) => S.t(15, Y(S.dar ? 16.8 : 11.2), 'Volume (L)', { a:'middle', c:'k', r:-90 })
+      + S.cizgi([ [X(0),Y(oksijenHacmi(p.m))], [X(p.m),Y(oksijenHacmi(p.m))], [X(p.m),Y(0)] ], {renk:'basic',kesik:true}),
     egriler: [{ f: oksijenHacmi }], noktalar: p => [{ x: p.m, y: oksijenHacmi(p.m) }],
     okuma: p => `${p.m} g O₂ ÷ (32 g/mol) = ${sayi(p.m / 32, 5)} mol. [[K6 s. 176]] At 273 K and 101.3 kPa this amount occupies about <b>${sayi(oksijenHacmi(p.m), 1)} L</b>. [[K6 s. 176–177]]`,
   });

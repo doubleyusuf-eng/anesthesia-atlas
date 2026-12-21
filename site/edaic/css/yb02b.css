@@ -18,3 +18,8 @@
   .yb02b-kartlar dd { padding-top: 0; border-top: 0; }
   [id^="yb02b-"] .seg { flex-wrap: wrap; }
 }
+[id^="yb02b-"] .sk-cz-p text { fill: var(--on-accent); }
+@media (max-width: 600px) {
+  [id^="yb02b-"] .sk-cz-p { transform-box: fill-box; transform-origin: center; transform: scale(1.4); }
+  #yb02b-doz .sk-t.sk-m { font-size: 13px; }
+}

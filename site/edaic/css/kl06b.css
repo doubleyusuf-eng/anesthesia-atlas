@@ -1,1 +1,4 @@
 /* Ders 06b: Akciğer rezeksiyonu — bileşen ve sayfa biçimleri (ortak SEKIL ve site.css sınıfları kullanılır). */
+
+.kl06b-test.sk-rng { display:flex; align-items:center; gap:.6rem }
+.kl06b-test input[type=checkbox] { order:-1; width:1.2rem; height:1.2rem; accent-color:var(--accent) }

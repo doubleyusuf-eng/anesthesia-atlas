@@ -87,7 +87,7 @@ ${kl04bSekil('yol', 'Kateter yeri seçin', 'Bir yer seçin: venöz yolun nereden
 
 <section class="wrap blk ders-sec" id="kl04b-pak"><h2>CVP ve pulmoner arter kateteri</h2>
 <p class="intro">CVP neredeyse her kalp hastasında izlenir ama tek ölçümü hipovolemi tanısında pek yararlı değildir, yazarlar onu eğilim göstergesi olarak kullanır. [[K7 s. 824]]</p>
-${kl04bSekil('pak', 'Baypasta kayan PA kateteri', 'Balon hangi hacimde kamalaşıyorsa kateterin ne kadar ilerlediğini gösterir. [[K7 s. 825]]', 'Kateter ucunun konumu şematiktir. Kitaptaki sayılar: 2–3 cm geri çekme ve 1,5 mL eşiği.')}
+${kl04bSekil('pak', 'Baypasta kayan PA kateteri', 'Kesik çizgideki enine kesiti izleyin. Balon boşken lümen nasıl kapanıyor? [[K7 s. 825]]', 'Kesitler şematiktir. Enine kesitte damar çapı ekrana sığacak şekilde ölçeklenir. [[K7 s. 825]]')}
 <p>Kaydırıcı, balonun kaç mL havayla kamalaştığını gösterir: hacim küçüldükçe kateter ucu daha küçük ve daha distaldeki bir dala ilerlemiştir. [[K7 s. 825]] 1,5 mL’nin altına inildiğinde şekil kateterin daha da geri çekilmesi gerektiğini yazar. [[K7 s. 825]]</p>
 <p>Sol ventrikül dolum basıncını pulmoner arter tıkama (kama, wedge) basıncı daha iyi yansıtır. [[K7 s. 824–825]] Kama basıncı ölçülemediğinde cerrahın baypas sırasında yerleştirdiği sol atriyum basınç kateteri ameliyat sırasında ve sonrasında kullanılabilir. [[K7 s. 825]]</p>
 <ul><li><b>Kullanım azaldı.</b> Hasta sonucuna olumlu etkisine dair kanıt çok az olduğundan PA kateteri kullanımı hemen her durumda hızla düştü. [[K7 s. 825]]</li>

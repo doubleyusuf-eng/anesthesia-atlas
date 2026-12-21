@@ -71,13 +71,14 @@
       const yeni=p.secim==='yeni', x=S.w/2, u=ilerle(t,1,4);
       const fosfat=yol(S,'M-9 0 l-13 -10 M9 0 l13 -10 M-2 -12 v-12 M2 -12 v-12','clin')
         +S.t(0,6,'P',orta)+S.t(0,-28,'O',orta);
-      const sol=x-(yeni?81:0), y=143, olcek=yeni ? .50 : .91;
-      let kompleks=cep(S)+((yeni || !u)?yol(S,'M40 9 V-12','clin','none',3):'')
-        + grup(40+(yeni?0:56*u),-19-(yeni?0:44*u),fosfat);
+      const aralik=S.dar?81:125;
+      const sol=x-(yeni?aralik:0), y=143, olcek=yeni ? (S.dar?.50:.76) : .91;
+      let kompleks=cep(S)+((yeni || !u)?yol(S,yeni?'M40 9 V-21':'M40 9 V-12','clin','none',3):'')
+        + grup(40+(yeni?0:56*u),-(yeni?32:19)-(yeni?0:44*u),fosfat,yeni?1.55:1);
       let svg=grup(sol,y,kompleks,olcek);
       if (yeni) {
-        svg+=`<g opacity="${.52+.48*u}">${grup(x+81,y,cep(S),.50)}</g>`
-          +S.t(sol,209,'AChE inhibida',orta)+S.t(x+81,209,'AChE nueva',orta);
+        svg+=`<g opacity="${.52+.48*u}">${grup(x+aralik,y,cep(S),olcek)}</g>`
+          +S.t(sol,209,'AChE inhibida',orta)+S.t(x+aralik,209,'AChE nueva',orta);
       } else svg+=S.t(x,225,u===1?'Cavidad activa reabierta':'Cavidad fosforilada',orta);
       return svg+S.t(x,38,yeni?'El complejo estable persiste':'Se separa el grupo fosforilo',orta);
     },
@@ -86,21 +87,26 @@
       : 'La oxima favorece la hidrólisis. El sitio esterático de la misma enzima recupera su función. [[K3 s. 202–203]]'
   });
 
+  const steroid = S => yol(S,'M-38 0 l7 -12 h14 l7 12 -7 12 h-14Z M-17 -12 l7 -12 h14 l7 12 -7 12 h-14 M4 0 l7 12 h14 l7 -12 -7 -12 H11 M25 -12 l12 -6 10 11 -5 12 -10 -5','clin','clin-soft');
+  function halka(S,x,y,n,r) {
+    const merkezler=Array.from({length:n},(_,i)=>[x+r*Math.sin(i*2*Math.PI/n),y-r*Math.cos(i*2*Math.PI/n)]);
+    let svg=S.cizgi([...merkezler,merkezler[0]],{renk:'basic',w:3});
+    const seker=yol(S,'M-22 -8 L-6 -16 L18 -10 L23 3 L7 15 L-15 10Z M-15 10 L-23 20 M18 -10 L24 -20','basic','basic-soft');
+    merkezler.forEach(([cx,cy],i)=>{
+      svg+='<g transform="translate('+cx+' '+cy+') rotate('+i*360/n+')">'+seker+'</g>';
+    });
+    return svg;
+  }
+
   VIZ.a12d_halka = el => SEKIL.sahne(el,{
     ...sahne, baslik:'Cavidad de la ciclodextrina y encapsulación del aminoesteroide',
     secenek:secenek('Anillo',[ ['8','γ · Sugammadex'],['7','β'],['6','α'] ]),
     ciz:(S,t,p)=>{
       const n=Number(p.secim), x=S.w/2, y=125, r=n*9;
-      const merkezler=Array.from({length:n},(_,i)=>[x+r*Math.sin(i*2*Math.PI/n),y-r*Math.cos(i*2*Math.PI/n)]);
-      let svg=S.cizgi([...merkezler,merkezler[0]],{renk:'basic',w:3});
-      for(let i=0;i<n;i++){
-        const a=i*2*Math.PI/n;
-        const seker=yol(S,'M-22 -8 L-6 -16 L18 -10 L23 3 L7 15 L-15 10Z M-15 10 L-23 20 M18 -10 L24 -20','basic','basic-soft');
-        svg+=`<g transform="translate(${x+r*Math.sin(a)} ${y-r*Math.cos(a)}) rotate(${i*360/n})">${seker}</g>`;
-      }
+      let svg=halka(S,x,y,n,r);
       if(n===8){
         const offset=110*(1-ilerle(t,0,3));
-        svg+=grup(x+offset,y-offset*.43,yol(S,'M-38 0 l7 -12 h14 l7 12 -7 12 h-14Z M-17 -12 l7 -12 h14 l7 12 -7 12 h-14 M4 0 l7 12 h14 l7 -12 -7 -12 H11 M25 -12 l12 -6 10 11 -5 12 -10 -5','clin','clin-soft'),.79);
+        svg+=grup(x+offset,y-offset*.43,steroid(S),.79);
       } else svg+=S.t(x,y+4,'Cavidad',{a:'middle'});
       return svg+S.t(x,28,n+' unidades de azúcar',orta)
         + S.t(x,237,n===8?'Rocuronio':'Interior hidrófobo',orta);
@@ -116,15 +122,36 @@
     {id:'acil',ad:'Urgencia',doz:16,acik:'Para la reversión urgente inmediatamente después de 1,2 mg/kg de rocuronio se necesitan 16 mg/kg. [[K3 s. 204]]'}
   ];
   VIZ.a12d_doz = el=>SEKIL.sahne(el,{
-    vb:[520,220],vbDar:[360,220],baslik:'Dosis de sugammadex según la situación clínica',
+    vb:[600,306],vbDar:[360,322],hareket:true,sure:8,
+    baslik:'Dosis de sugammadex y encapsulación del rocuronio en plasma',
     secenek:secenek('Situación clínica',dozlar.map(k=>[k.id,k.ad])),
     ciz:(S,t,p)=>{
-      const x=18, en=S.w-86;
-      return S.t(x,24,'Sugammadex (mg/kg)',{c:'b'})+dozlar.map((k,i)=>{
-        const y=53+i*60, renk=k.id===p.secim?'clin':'muted', son=x+en*k.doz/16;
-        return S.t(x,y,k.ad,{c:'k'})+yol(S,`M${x} ${y+17} H${son} V${y+29} H${x}Z`,renk,renk)
-          + S.t(son+10,y+29,String(k.doz),{c:'b',renk});
-      }).join('');
+      const k=dozlar.find(d=>d.id===p.secim), w=S.w;
+      const x=S.dar?88:145, hedef=w-x, y=157;
+      const u=ilerle(t,.4,3.6), v=u*u*(3-2*u);
+      const kayma=ilerle(t,4,7)*(S.dar?12:38);
+      const cx=hedef+kayma, mx=x+(hedef-x)*v+kayma;
+      const my=y-30*Math.sin(Math.PI*v);
+      let svg=S.t(12,30,k.id==='acil'?'Urgencia':'Habitual',{c:'b'})
+        +S.t(w-12,30,'Sugammadex · '+k.doz+' mg/kg',{a:'end',c:'b',renk:'basic'});
+      const konum=d=>12+(w-24)*d/16;
+      svg+=yol(S,`M12 46 H${w-12}`,'line','none',5)
+        +yol(S,`M12 46 H${konum(k.doz)}`,'basic','none',5);
+      for(const d of dozlar){
+        svg+=yol(S,`M${konum(d.doz)} 40 v12`,d===k?'basic':'muted');
+      }
+      // Plazma kesiti. Eritrositler yalnızca ortamı tanımlar.
+      svg+=yol(S,`M4 72 Q${w/2} 52 ${w-4} 72 V243 Q${w/2} 263 4 243Z`,'line','paper')
+        +yol(S,`M4 79 Q${w/2} 59 ${w-4} 79 M4 236 Q${w/2} 256 ${w-4} 236`,'basic','none',2);
+      const eritrosit=yol(S,'M-26 0 C-26 -17 25 -19 26 -2 C28 17 -26 20 -26 0Z','crit','crit-soft')
+        +yol(S,'M-14 0 C-12 -7 13 -8 14 -1 C13 5 -12 7 -14 0Z','crit','none',1);
+      for(const [ex,ey,r] of [ [36,102,-23],[x+55,212,18],[x+70,94,10],[36,211,-14] ]){
+        svg+=grup(ex+6*Math.sin(t*Math.PI/4),ey,`<g transform="rotate(${r})">${eritrosit}</g>`,.82);
+      }
+      svg+=grup(cx,y,halka(S,0,0,8,72),.73)
+        +grup(mx,my,steroid(S),.7)
+        +S.t(x,193,'Plasma',{...orta,c:'m',renk:'muted'});
+      return svg+S.t(w/2,287,u===1?'Rocuronio en el anillo':'Rocuronio libre',{...orta,renk:'clin'});
     },
     metin:p=>dozlar.find(k=>k.id===p.secim).acik
   });

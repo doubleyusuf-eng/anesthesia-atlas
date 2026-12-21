@@ -41,7 +41,7 @@
       const isimler = ['Neumococo', 'P. aeruginosa', 'Candida'];
       let svg = grup('translate(-3 25)', akciger(S));
       svg += S.daire(49, 120, 11, { renk: 'accent', dolgu: 'none' });
-      svg += yol(S, 'M58 114 L202 65 M59 125 L201 154', 'none', 'line');
+      svg += yol(S, 'M58 114 L202 65 M59 125 L201 154', 'none', 'muted');
       svg += S.daire(264, 111, 74, { renk: 'accent', dolgu: 'paper' });
       // Kapsüllü diplokok, çomak ve tomurcuklanan maya siluetleri.
       const hucre = [
@@ -127,23 +127,46 @@
       'La captación de lactato de la circulación por el hígado y el riñón disminuye. Ambos mecanismos contribuyen a la elevación del lactato en sangre. [[K7 s. 2491]]'
   });
 
-  const destek = [
-    { ad:'Tras los líquidos', kosul:['¿Persiste la','hipotensión o el','lactato elevado?'], hayir:['No iniciar','vasopresor'], ilac:['Noradrenalina'], metin:'Si tras los líquidos la PAM sigue por debajo de 65 mmHg o persiste el lactato elevado, K7 prefiere la noradrenalina como primer vasopresor. [[K7 s. 2493]]' },
-    { ad:'Tras la noradrenalina', kosul:['Pese al volumen adecuado,','¿respuesta insuficiente?'], hayir:['No añadir','inótropo'], ilac:['Añadir inótropo positivo','(p. ej., adrenalina)'], metin:'Si la respuesta a la noradrenalina es insuficiente, primero se considera si el volumen circulante es adecuado. Con volumen adecuado se añade un inótropo como la adrenalina. [[K7 s. 2493]]' },
-    { ad:'Tras dos fármacos', kosul:['Pese a dos fármacos,','¿persiste la','hipotensión?'], hayir:['No se necesita','vasopresina'], ilac:['Valorar','vasopresina'], metin:'En la hipotensión resistente a la noradrenalina y a la adrenalina puede considerarse la vasopresina para elevar la presión arterial. [[K7 s. 2493]]' }
+  // Her seçim, aynı ağacın kökünden farklı bir sonuca giden yolu gösterir.
+  const kararlar = [
+    { soru:['¿PAM &lt; 65 mmHg','o lactato','elevado?'], evet:'Noradrenalina', hayir:['No iniciar','vasopresor'] },
+    { soru:['¿Respuesta','insuficiente con','volemia adecuada?'], evet:['Añadir inótropo','(p. ej., adrenalina)'], hayir:['No añadir','inótropo'] },
+    { soru:['Pese a dos fármacos,','¿persiste la','hipotensión?'], evet:['Valorar','vasopresina'], hayir:['No añadir','vasopresina'] }
   ];
   VIZ.yb04c_destek = el => SEKIL.adim(el, {
-    ...boyut, baslik:'Respuesta al tratamiento en el shock séptico', oto:false,
-    adimlar:destek.map(d => ({ ad:d.ad, metin:d.metin, ciz(S) {
-      const svg = yol(S,'M180 5 L312 72 L180 139 L48 72Z','basic-soft','basic') +
-        S.t(180,d.kosul.length===3?59:67,d.kosul,{a:'middle',c:'b'}) +
-        S.ok([ [79,89],[79,180] ],{renk:'muted'}) +
-        S.ok([ [282,88],[282,180] ],{renk:'accent'}) +
-        etiket(S,50,152,'No') + etiket(S,306,152,'Sí') +
-        S.kutu(3,184,153,55,{yazi:d.hayir,renk:'line'}) +
-        S.kutu(198,184,159,55,{yazi:d.ilac,renk:'accent',dolgu:'accent-soft'});
-      return ortala(S,svg);
-    }}))
+    vb:[540,748], vbDar:[360,748], oto:false,
+    baslik:'Opciones de tratamiento del shock séptico tras la fluidoterapia',
+    adimlar:[
+      { ad:'Respuesta a líquidos', metin:'Si la hipotensión y la hiperlactatemia se corrigen tras la fluidoterapia, dejan de cumplirse los criterios para iniciar vasopresores. [[K7 s. 2493]]' },
+      { ad:'Noradrenalina', metin:'Si tras los líquidos la PAM sigue por debajo de 65 mmHg o persiste el lactato elevado, K7 prefiere la noradrenalina como primer vasopresor. [[K7 s. 2493]]' },
+      { ad:'Inótropo', metin:'Si la respuesta a la noradrenalina es insuficiente pese a una volemia adecuada, se añade un inótropo positivo como la adrenalina. [[K7 s. 2493]]' },
+      { ad:'Vasopresina', metin:'En la hipotensión resistente a la noradrenalina y a la adrenalina puede considerarse la vasopresina para elevar la presión arterial. [[K7 s. 2493]]' }
+    ],
+    ortak(S, son) {
+      const x = S.dar ? 116 : 159, r = x-4;
+      const sag = S.dar ? 294 : 444;
+      const gen = S.dar ? 126 : 178;
+      let svg = etiket(S,x,20,'Tras los líquidos');
+      kararlar.forEach((d,i) => {
+        const y = 101+i*247;
+        const devam = i < son, bitis = i === son;
+        const hat = secili => ({renk:secili?'accent':'muted', w:secili?3:1.5, kesik:!secili});
+        const eylem = (cx,cy,w,yazi,secili) => S.kutu(cx-w/2,cy-25,w,50,{
+          yazi, yc:'b k', renk:secili?'accent':'muted', dolgu:secili?'accent-soft':'paper', w:secili?2.5:1.5
+        });
+        svg += yol(S,`M${x} ${y-74} l${r} 74 l-${r} 74 l-${r} -74Z`,
+          i<=son?'basic-soft':'paper',i<=son?'basic':'muted') +
+          S.t(x,y-12,d.soru,{a:'middle',c:'b k'}) +
+          S.ok([ [x+r,y],[sag,y],[sag,y+40] ],hat(bitis)) +
+          S.t(sag,y-10,'No',{a:'middle',c:'b k'}) +
+          eylem(sag,y+68,gen,d.hayir,bitis) +
+          S.ok([ [x,y+74],[x,y+98] ],hat(devam)) +
+          S.t(x+12,y+91,'Sí',{c:'b k'}) +
+          eylem(x,y+126,gen+50,d.evet,devam);
+        if(i<2) svg += S.ok([ [x,y+151],[x,y+171] ],hat(devam));
+      });
+      return svg;
+    }
   });
 
   VIZ.yb04c_kanama = el => SEKIL.cizim(el,{
@@ -177,7 +200,7 @@
         yol(S,`M13 ${178+7*esneme} Q44 ${140+22*esneme} 90 ${168+10*esneme} Q130 ${140+22*esneme} 181 ${177+7*esneme}`,'none','clin',4) +
         etiket(S,91,211,'Diafragma') + etiket(S,270,65,'7 resp/min') +
         S.t(270,93,faz<.5?'Inspiración':'Espiración',{a:'middle'}) +
-        yol(S,'M207 139 H334','none','line',3) +
+        yol(S,'M207 139 H334','none','muted',3) +
         S.daire(207+127*faz,139,5,{dolgu:'accent',renk:'accent'}) +
         S.t(270,171,'Un ciclo respiratorio',{a:'middle',c:'m'});
       return ortala(S,svg);

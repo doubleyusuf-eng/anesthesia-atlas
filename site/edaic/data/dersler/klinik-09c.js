@@ -110,7 +110,7 @@ ${kl09cSekil('antipsikotik', 'Antipsikotiklerde EKG değişiklikleri', 'Bir iz s
 
 <section class="wrap blk ders-sec" id="kl09c-nms"><h2>Nöroleptik malign sendrom (NMS)</h2>
 <p class="intro">NMS, santral dopamin blokajının tetiklediği, klinik olarak malign hipertermiyi taklit edebilen ve mortalitesi %20–30’a yaklaşan acil bir sendromdur. [[K7 s. 1169]]</p>
-${kl09cSekil('nms', 'Nöroleptik malign sendrom: D2 blokajından organlara', 'Tetikleyiciden D2 blokajına, ısı, kas ve böbrek tablosuna ve tedaviye ilerleyin. [[K7 s. 1169]]', 'Organ çizimleri şematiktir.')}
+${kl09cSekil('nms', 'NMS’de dopamin blokajı ve kas rijiditesi', 'Dopaminin reseptöre bağlanmasını, vücut ısısını ve kas liflerini karşılaştırın. [[K7 s. 1169]]', 'Isı ve kas boyu şematiktir. [[K7 s. 1169]]')}
 <p>NMS, antipsikotik tedavisinin ilaç başlandıktan saatler ya da haftalar sonra çıkabilen seyrek ve yaşamı tehdit eden bir komplikasyonudur. [[K7 s. 1169]] Parkinson hastalığı ilaçlarının aniden kesilmesi, meperidin ve metoklopramid de tabloyu tetikleyebilir. [[K7 s. 1169]] <a href="#/dersler/klinik/26">Malign hipertermi ile karşılaştırın →</a></p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Başlık</th><th>Kitaptaki özellikler</th></tr></thead><tbody>
 <tr><th>Mekanizma</th><td>Bazal gangliyonlar ve hipotalamusta dopamin blokajı ile termoregülasyonun bozulması [[K7 s. 1169]]</td></tr>
@@ -136,7 +136,7 @@ ${kl09cSekil('madde', 'Akut ve kronik madde kullanımında anestezik gereksinimi
 
 <section class="wrap blk ders-sec" id="kl09c-ekt"><h2>Olgu tartışması · EKT fizyolojisi ve kontrendikasyonlar</h2>
 <div class="kl09c-olgu-bas"><p class="intro"><b>Olgu (K7 s. 1171):</b> İlaç tedavisine dirençli depresyonu olan 64 yaşındaki erkek hasta elektrokonvülsif tedavi (EKT) için planlanmıştır. [[K7 s. 1171]]</p></div>
-${kl09cSekil('ekt_faz', 'EKT nöbetinde kalp hızının iki fazlı seyri', 'Bir müdahale seçin: parasempatik bradikardi ve sempatik taşikardi fazlarının nasıl değiştiğini izleyin. [[K7 s. 1172–1174]]', 'Eğri şematiktir; <30 atım/dk eşiği, 30–60 s nöbet hedefi (yeşil bant: uyarıdan 30–60 s sonra nöbet sonu) ve “birkaç dakika” süren sempatik faz kitaptandır.')}
+${kl09cSekil('ekt_faz', 'EKT nöbetinde kalp hızının iki fazlı seyri', 'Bir müdahale seçin: parasempatik bradikardi ve sempatik taşikardi fazlarının nasıl değiştiğini izleyin. [[K7 s. 1172–1174]]', 'Eğri şematiktir. Belirgin bradikardide hız 30 atım/dk’nın altına inebilir. Sempatik faz genellikle birkaç dakika sürer. [[K7 s. 1172]]')}
 <p>Elektrokonvülsif şok bir veya her iki serebral hemisfere uygulanır; uyaranın paterni, amplitüdü ve süresi değişkendir ve amaç 30–60 saniye süren terapötik bir jeneralize nöbet oluşturmaktır. [[K7 s. 1171]] Terapötik nöbet oluşana dek elektriksel uyaranlar verilir; genellikle toplam 400–700 nöbet saniyesine ulaşılana kadar iyi bir terapötik etki elde edilmez. [[K7 s. 1171]]</p>
 <p>Günde yalnızca bir tedavi uygulandığından hastalar genellikle haftada iki veya üç olmak üzere bir tedavi dizisi için planlanır; özellikle elektrotlar bilateral yerleştirildiğinde seans sayısı arttıkça ilerleyici bellek kaybı sık ortaya çıkar. [[K7 s. 1171]]</p>
 <p>EKT’nin etkinliği ilk keşfedildiğinde şiddetli nöbetleri kontrol edecek ilaç kullanılmadığı için kas-iskelet yaralanmaları sıktı ve tek başına NMB verildiğinde hastalar şoktan hemen önce uyanık ve paralize olduklarını hatırlayabiliyordu; amnezi için genel anestezi ve yaralanmaları önlemek için NMB’nin rutin kullanımı EKT’ye ilgiyi yeniden canlandırmıştır (güncel mortalite 10 000 tedavide 1 ölüm). [[K7 s. 1172]]</p>
@@ -150,7 +150,7 @@ ${kl09cSekil('ekt_faz', 'EKT nöbetinde kalp hızının iki fazlı seyri', 'Bir 
 
 <section class="wrap blk ders-sec" id="kl09c-ekt_yonetim"><h2>EKT’de anestezik seçimi, izlem ve kalp pili</h2>
 <p class="intro">Amnezi yalnızca NMB enjeksiyonundan nöbet oluşumuna kadar olan 1–5 dakika için gerektiğinden nöbet eşiğini en az bozan kısa etkili küçük doz indüksiyon ajanları seçilir. [[K7 s. 1172–1173]]</p>
-${kl09cSekil('ekt_ilac', 'EKT nöbet süresi: EEG ve izole kol', 'Bir ajan seçin: ham EEG ve turnikeli koldaki nöbet süresinin 30–60 s hedefine göre nasıl kısaldığını ya da uzadığını görün. [[K7 s. 1172–1174]]', 'Nöbet süreleri şematik göreli değerlerdir; dozlar ve yönler kitaptandır.')}
+${kl09cSekil('ekt_ilac', 'EKT nöbet süresi: EEG ve izole kol', 'Bir ajan seçin: ham EEG ve turnikeli koldaki nöbet süresinin 30–60 s hedefine göre nasıl kısaldığını ya da uzadığını görün. [[K7 s. 1172–1174]]', 'İzler şematiktir. Çizgi uzunluğu değişimin yönünü gösterir. Hedef nöbet süresi 30–60 saniyedir. [[K7 s. 1171–1174]]')}
 ${kl09cSekil('ekt_duzen', 'EKT hazırlığı ve izole kol turnikesi tekniği', 'Hasta yerleşimini, şakak/EEG elektrotlarını ve süksinilkolin öncesi turnike ile izole edilen kolu inceleyin. [[K7 s. 1171–1174]]')}
 <p>Nöbet kendiliğinden kısa süreli anterograd amnezi, somnolans ve konfüzyon yaptığı için yalnız kısa etkili bir indüksiyon ajanı gerekir; barbitüratlar, etomidat, benzodiazepinler ve propofol antikonvülzan olup nöbet eşiğini yükselttiğinden küçük dozlar kullanılmalıdır. [[K7 s. 1172–1173]] Ardışık her EKT seansında nöbet eşiğinde artış sık gözlenir. [[K7 s. 1173]]</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ajan / yöntem</th><th>Doz veya rol</th><th>Nöbet süresi ve klinik not</th></tr></thead><tbody>

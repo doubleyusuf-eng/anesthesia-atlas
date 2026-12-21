@@ -251,7 +251,7 @@ VERI.sorular = VERI.sorular || {};
 <section class="wrap blk ders-sec" id="kl36b-stim">
   <h2>Siniri bulmak: yüzey işaretinden stimülatöre</h2>
   <p class="intro">Uyuyan çocuk parestezi bildiremez; düşük akımda süren yanıt iğnenin sinire fazla yaklaştığını düşündürebilir. ${K8(821)} Kas yanıtı <b>0,5 mA’in altında sürüyorsa iğne geri çekilir</b>. ${K8(821)}</p>
-  ${sekil('stim', 'Akımı azaltın: kas hâlâ seğiriyor mu?', `Uzaklık ve uyarı biçimi şematiktir. “Uzakta” seçeneğindeki 1,5 mA yalnızca model değeridir. ${K8(821)}`)}
+  ${sekil('stim', 'Akımı azaltın: kas hâlâ seğiriyor mu?', `Uzaklık ve uyarı biçimi şematiktir. “Uzakta” görünümü ilk kas yanıtından önceki konumu gösterir. ${K8(821)}`)}
   <div class="cols">
     <div class="card">
       <h3>Stimülatörün ayarı</h3>
@@ -351,7 +351,15 @@ VERI.sorular = VERI.sorular || {};
 <section class="wrap blk ders-sec" id="kl36b-derlenme">
   <h2>Derlenme, taburculuk ve evde kateter</h2>
   <p class="intro">Bloklu çocuk, sedasyon almamış olsa bile derlenme odasına (PACU) gider; plazma doruğu ameliyattan sonra gelebilir. ${K8(823)}</p>
-  ${sekil('taburcu', 'Bu çocuk PACU’dan ne zaman çıkar?', `Tek enjeksiyon sonrası çıkışta pediatrik Aldrete veya kurumun derlenme ölçütleri geçerlidir. ${K8(823)}`)}
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Durum</th><th>İzlem ve çıkış ölçütü</th></tr></thead><tbody>
+    <tr><th scope="row">Sürekli veya hasta kontrollü epidural</th><td>Yeterli izlem için hastanede kalır. Seçilmiş istisnalar aşağıdadır. ${K8(823)}</td></tr>
+    <tr><th scope="row">Nöroaksiyel morfin veya hidromorfon</th><td>Bir gece hastanede izlenir. ${K8(823)}</td></tr>
+    <tr><th scope="row">Kısa işlem geçiren bebekte ropivakain veya levobupivakain</th><td>Geç plazma doruğu nedeniyle bloktan sonra 2 saate kadar derlenme odasında izlem önerilir. ${K8(823)}</td></tr>
+    <tr><th scope="row">Motor blok yok</th><td>Diğer ölçütler karşılanıyorsa genellikle 30 dakika içinde derlenme odasından çıkabilir. ${K8(823)}</td></tr>
+    <tr><th scope="row">Motor blok var, çocuk sakin ve ailesi yanında</th><td>En azından kısmi motor dönüş gerekir. ${K8(823)}</td></tr>
+    <tr><th scope="row">Motor blok var, çocuk huzursuz</th><td>Tam motor dönüş beklenir. ${K8(823)}</td></tr>
+  </tbody></table></div>
+  ${sekil('taburcu', 'Tek enjeksiyon sonrası motor blok PACU’dan çıkışı nasıl etkiler?', `Tek enjeksiyon sonrası çıkışta pediatrik Aldrete veya kurumun derlenme ölçütleri geçerlidir. ${K8(823)}`)}
   <p>Nitelikli yardım ve yakın izlem acil müdahaleyi hızlandırır. ${K8(823)} Kısa işlemden sonra dış uyaran birden kesilince gizli kalmış dolaşım ve solunum sorunları ortaya çıkar. ${K8(823)} Bebekte ropivakainin ve daha az ölçüde levobupivakainin plazma doruğuna ulaşması gecikebilir (2 saate kadar). ${K8(823)} Kısa ameliyatta bebek bu doruktan önce ameliyathaneden ayrılmış olabilir. ${K8(823)} Bu bebeklerde <b>bloktan sonra 2 saate kadar PACU’da izlem</b> önerilir. ${K8(823)}</p>
   <div class="cols">
     <div class="card">

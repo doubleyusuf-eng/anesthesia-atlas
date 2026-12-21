@@ -347,25 +347,40 @@
       +(d?'':S.ok(call||aed?[ [365,79],[400,79] ]:[ [160,79],[134,79] ],{renk:'accent',w:3}));
   }
 
-  // Düğmedeki yanıtın altında bir sonraki adım görünür.
-  function branches(S,title,choices,preview){
-    const w=S.w,cx=w/2,d=S.dar,y=d?302:281;
-    const question=title.endsWith('?'),rx=d?171:191,ry=question?46:30;
-    let out=line(10,191,w-10,191)+S.ok([ [cx,d?232:217],[cx,y-ry-2] ],{renk:'accent'});
-    if(question)out+=shape('M'+cx+' '+(y-ry)+'l'+rx+' '+ry+' -'+rx+' '+ry+' -'+rx+' -'+ry+'Z','accent','accent-soft',2);
-    else out+=rect(cx-134,y-ry,268,ry*2,12,'accent-soft','accent',2);
-    out+=txt(cx,y+6,title,'ink','middle',d?15:17);
-    if(!choices.length)return out+g(cx,y+76,shape('M-23 0L-7 16L25 -16','ok','none',6));
-    const bottom=d?414:355,span=w/choices.length;
-    choices.forEach(([label,next],i)=>{
-      const x=span*(i+.5),width=min(span-9,d?165:210);
-      const short={'Normal, nabız var':['Normal','nabız var'],'Solunum yok, nabız var':['Apne','nabız var'],'Gasping/apne, nabız yok':['Apne/gasping','nabız yok'],'Hareket veya devir':['Hareket','veya devir'],'İkinci kişi geldi':['İkinci kişi','geldi'],'Organize ritim':['Organize','ritim']};
-      const words=short[label]||label;
-      out+=S.ok([ [cx,y+ry],[cx,y+ry+11],[x,y+ry+11],[x,bottom-3] ],{renk:'accent',w:1.8})
-        +'<g data-rs="'+i+'" class="rs05c-option">'
-        +rect(x-width/2,bottom,width,53,8,'paper','accent')
-        +txt(x,bottom+(Array.isArray(words)?22:32),words,'ink','middle',d?14:15)
-        +txt(x,bottom+76,preview(next),'clin','middle',14)+'</g>';
+  // Her ok, altındaki gerçek düğmenin merkezine iner.
+  function branches(S,title,opts){
+    const cx=S.w/2,y=295,question=title.endsWith('?'),ry=question?55:28;
+    const text=title==='≤60/dk ve kötü perfüzyon?'?['≤60/dk ve kötü','perfüzyon?']:title;
+    let out=line(10,186,S.w-10,186)+S.ok([ [cx,218],[cx,y-ry-2] ],{renk:'accent'});
+    out+=question?shape('M'+cx+' 240l174 55 -174 55 -174 -55Z','accent','accent-soft',2)
+      :rect(cx-125,y-ry,250,ry*2,14,'accent-soft','accent',2);
+    out+=txt(cx,y+(Array.isArray(text)?-4:5),text,'ink','middle',16);
+    if(!opts.length)return out+g(cx,365,shape('M-23 0L-7 16L25 -16','ok','none',6));
+    const labels={
+      'Normal, nabız var':['Normal','nabız var'],
+      'Solunum yok, nabız var':['Apne','nabız var'],
+      'Gasping/apne, nabız yok':['Apne/gasping','nabız yok'],
+      'Evet · VF / nabızsız VT':['Evet','VF / nabızsız VT'],
+      'Hayır · Asistoli / NEA':['Hayır','Asistoli / NEA'],
+      'Organize ritim':['Organize','ritim'],
+      'Hareket veya devir':['Hareket','veya devir']
+    };
+    opts.forEach(([label,next],i)=>{
+      const x=S.w*(i+.5)/opts.length,c=['shock','cpr','first','team'].includes(next)?'accent':'basic';
+      const mark=next==='shock'?bolt(0,0,1.2):
+        next==='seen'?g(0,0,heart(0),.39)+line(-22,23,22,-23,'crit',3):
+        ['first','team','cpr','direct'].includes(next)?g(0,0,chest(.6),.31):
+        next==='breath'?g(0,-5,lungs(.8),.38):
+        ['call','callAfter'].includes(next)?g(-16,-23,phone(true),.4):
+        next==='aed'?g(-34,-21,defib(true),.38):
+        next==='nea'?g(0,0,infusion(),.42):
+        next==='cause'?g(0,0,cycleClock(),.48):
+        next==='check'?g(-42,-19,monitor(84,38)+strip(6,20,72,'org',.4)):
+        next==='end'?shape('M-18 0L-6 12L20 -14','ok','none',5):
+        g(0,0,heart(next==='post'?.6:0),.39);
+      out+=S.ok([ [cx,y+ry],[cx,366],[x,366],[x,383] ],{renk:c,w:2})
+        +txt(x,labels[label]?400:409,labels[label]||label,c,'middle',S.dar?14:16)
+        +g(x,458,mark)+S.ok([ [x,493],[x,510] ],{renk:c,w:2});
     });
     return out;
   }
@@ -374,11 +389,9 @@
     el.classList.add('sk');
     let pair=false,history=[],node='start',shocks=0,afterNea=false;
     const btn=(id,label)=>'<button type="button" class="btn ghost" data-rs="'+id+'">'+label+'</button>';
-    let compact;
+    let stop;
     function render(){
-      compact=el.clientWidth>0&&el.clientWidth<560;
-      const S=SEKIL.yardim(compact);
-      [S.w,S.h]=compact?[360,526]:[640,440];
+      if(stop)stop();
       const k=K(advanced?1179:pair?1176:1175);
       const basic={
         start:['Solunum ve nabız?','Güvenliği sağlayın, yanıtsızsa yardım için seslenin.'+k+(pair?' İkinci kişi yardım çağırıp OED ve ekipman getirirken ilk kişi çocukla kalır.':' Uygunsa cep telefonuyla yardım çağırın.')+k+' Solunum ve nabzı birlikte en çok 10 sn değerlendirin.',
@@ -393,18 +406,18 @@
         cpr:['KPR · 30:2','Tek başınıza 30 bası ve 2 solukla başlayın.'+k+' İkinci kişi yanınıza gelince 15:2’ye geçin.',['OED hazır','aed'],['İkinci kişi geldi','team']],
         team:['KPR · 15:2','İki kurtarıcıyla 15 bası ve 2 soluk uygulayın.',['OED hazır','aed']],
         aed:['Şok öneriliyor mu?','OED’yi hazır olur olmaz bağlayın ve ritmi değerlendirin.',['Evet','shock'],['Hayır','direct']],
-        shock:['KPR sürüyor mu?','Bir şok verin ve hemen 2 dk KPR’ye dönün.',['OED uyarısı','aed'],['Hareket veya devir','end']],
-        direct:['KPR sürüyor mu?','Şok vermeden hemen 2 dk KPR’ye dönün.',['OED uyarısı','aed'],['Hareket veya devir','end']],
+        shock:['KPR sonrası?','Bir şok verin ve hemen 2 dk KPR’ye dönün.',['OED uyarısı','aed'],['Hareket veya devir','end']],
+        direct:['KPR sonrası?','Şok vermeden hemen 2 dk KPR’ye dönün.',['OED uyarısı','aed'],['Hareket veya devir','end']],
         end:['Döngü sonu','İleri ekip devraldığında veya çocuk hareket ettiğinde döngü biter.']
       };
       const energy=shocks===1?'2':shocks===2?'4':'≥4';
       const next=['Şoklanabilir','shock'];
       const als={
-        start:['Şok verilebilir mi?','KPR’ye başlayın, oksijen verin ve monitör/defibrilatörü bağlayın.',['VF / nabızsız VT','shock'],['Asistoli / NEA','nea']],
+        start:['Şok verilebilir mi?','KPR’ye başlayın, oksijen verin ve monitör/defibrilatörü bağlayın.',['Evet · VF / nabızsız VT','shock'],['Hayır · Asistoli / NEA','nea']],
         shock:['Şok · '+energy+' J/kg','Şoku verip hemen 2 dk KPR yapın.'+k+' '+(afterNea?'Şekil 86.13’te şoklanamayan koldan 5 veya 7. basamağa geçilir.'+k+' Adrenalin aralığını (3–5 dk) izleyin ve dirençli VF/nabızsız VT’de amiodaron veya lidokain düşünün.':shocks===1?'IO/IV erişim sağlayın.':shocks%2===0?'Adrenalini 3–5 dk arayla verin ve ileri hava yolunu düşünün.':'Amiodaron veya lidokain düşünün ve geri döndürülebilir nedenleri tedavi edin.'),next,['Şoklanamaz','check']],
-        nea:['2 dk sonra ritim?','2 dk KPR sırasında IO/IV erişim sağlayın, 3–5 dk arayla adrenalin verin ve ileri hava yolunu düşünün.',next,['Şoklanamaz','cause'],['Organize ritim','pulse']],
+        nea:['2 dk sonra ritim?','2 dk KPR sırasında IO/IV erişim sağlayın, 3–5 dk arayla adrenalin verin ve ileri hava yolunu düşünün.',next,['Asistoli','cause'],['Organize ritim','pulse']],
         cause:['2 dk sonra ritim?','KPR sırasında geri döndürülebilir nedenleri tedavi edin.',next,['Şoklanamaz','check']],
-        check:['Ritim organize mi?','Asistoli veya NEA varsa şoklanamayan kola dönün.',['Evet','pulse'],['Asistoli','nea']],
+        check:['Ritim organize mi?','Asistoli veya NEA varsa şoklanamayan kola dönün.',['Evet','pulse'],['Hayır · Asistoli','nea']],
         pulse:['Nabız var mı?','Organize ritimde nabzı kontrol edin.',['Evet','post'],['Hayır · NEA','nea']],
         post:['SDGD','Arrest sonrası bakıma geçin.']
       };
@@ -418,15 +431,24 @@
       // Şok bir eylemdir. Sonraki soru ancak KPR döngüsünden sonra gelir.
       const afterShock=advanced&&node==='shock';
       const prompt=afterShock?'2 dk sonra ritim?':title;
-      const status=afterShock?title+' → '+action:action;
-      const art=header(S,node,pair,shocks)+branches(S,prompt,opts,id=>targets[id])
-        +rect(S.w/2-139,compact?206:194,278,24,8,'paper')
-        +txt(S.w/2,compact?223:211,status,'accent','middle',compact&&afterShock?14:15);
+      const status=afterShock?title+' → '+action.replace('ilaç zamanını kontrol et','ilaç takibi').replace('amiodaron veya lidokain','antiaritmik'):action;
+      const controls=opts.map(([label,id],i)=>
+        '<button type="button" data-rs="'+i+'" aria-label="'+label+' → '+targets[id]+'"><strong>'+targets[id]+'</strong></button>').join('');
+      // Kitin doğrusal gezinmesi yerine yalnız seçilen dalı kur.
       el.innerHTML=(advanced?'':'<div class="seg" role="group" aria-label="Kurtarıcı sayısı">'+
         ['Tek kurtarıcı','İki veya daha çok'].map((label,i)=>'<button type="button" aria-pressed="'+(!!i===pair)+'" data-rs="'+(i?'pair':'solo')+'">'+label+'</button>').join('')+'</div>')+
-        '<svg class="rs05c-tree sk-svg" viewBox="0 0 '+S.w+' '+S.h+'" role="img" aria-label="'+status+' · '+prompt+'">'+art+'</svg><div class="rs05c-controls">'+
-        opts.map(([label],i)=>btn(i,label)).join('')+'</div><div class="rs05c-track">'+
-        history.slice(-5).map(h=>h.label).join(' → ')+'</div><div class="rs05c-controls">'+(history.length?btn('back','Geri'):'')+btn('reset','Başa dön')+'</div>';
+        '<div class="rs05c-node"></div><div class="rs05c-choices" role="group" aria-label="'+prompt+'">'+controls+'</div>'+
+        '<div class="rs05c-track">'+history.slice(-5).map(h=>h.label).join(' → ')+'</div>'+
+        '<div class="rs05c-controls">'+(history.length?btn('back','Geri'):'')+btn('reset','Başa dön')+'</div>';
+      const stage=el.querySelector('.rs05c-node');
+      const height=opts.length?514:400;
+      stop=SEKIL.adim(stage,{
+        ...size(height,height,status+' · '+prompt),oto:false,
+        adimlar:[{ad:prompt,metin:msg+k,ciz:S=>header(S,node,pair,shocks)
+          +txt(S.w/2,207,status,'accent','middle',S.dar&&afterShock?14:15)
+          +branches(S,prompt,opts)}]
+      });
+      stage.classList.remove('sk');
       el.closest('.viz').querySelector('.viz-cap').innerHTML=window.REF(msg+k);
       el.onclick=e=>{
         const b=e.target.closest('[data-rs]');
@@ -438,16 +460,12 @@
           afterNea=afterNea||node==='nea'||node==='cause';node=opts[id][1];if(advanced&&node==='shock')shocks++;
         }else{if(id!=='reset')pair=id==='pair';node='start';shocks=0;afterNea=false;history=[];}
         render();
-        const focus=el.querySelector('.rs05c-controls button');
+        const focus=el.querySelector('.rs05c-choices button, .rs05c-controls button');
         if(focus&&focus.focus)focus.focus({preventScroll:true});
       };
     }
     render();
-    const ro=window.ResizeObserver?new window.ResizeObserver(()=>{
-      if(compact!==(el.clientWidth>0&&el.clientWidth<560))render();
-    }):null;
-    if(ro)ro.observe(el);
-    return ()=>{el.onclick=null;if(ro)ro.disconnect();};
+    return ()=>{el.onclick=null;stop();};
   }
   VIZ.rs05c_tyd=el=>flow(el,false,blsArt);
   VIZ.rs05c_arrest=el=>flow(el,true,alsArt);
@@ -458,7 +476,7 @@
       pin(242,300,'Bebek · iki parmak','Bası noktası sternumda meme çizgisinin hemen altındadır.'),
       pin(294,260,'Bebekte göğüs derinliği','Ön-arka çapın en az üçte biri yaklaşık 4 cm’dir.'),
       pin(732,242,'Çocuk · el topuğu','Sternumun alt yarısına bir veya iki elle basılır.'),
-      pin(647,229,'Çocukta göğüs derinliği','Ön-arka çapın en az üçte biri yaklaşık 5 cm’dir.'),
+      pin(666,263,'Çocukta göğüs derinliği','Ön-arka çapın en az üçte biri yaklaşık 5 cm’dir.'),
       pin(727,286,'Bası alanının altı','Sternumun alt ucundaki ksifoid bölgesine basılmaz.')
     ]}]});
   VIZ.rs05c_suda = el => SEKIL.cizim(el,{baslik:'Havuz kenarında mankenle resüsitasyon',giris:'Oksijen ve soluk desteğini geciktirmeyin.'+K(1180),
@@ -466,7 +484,7 @@
       pin(297,396,'Balon ve maske','İlk olay genellikle solunum durması olduğundan erken oksijen ve ventilasyon önemlidir.',1180),
       pin(450,404,'Göğüs basısı','Yalnız kurtarıcı yardım çağrısından önce 2 dk 30:2 KPR yapar.',1180),
       pin(855,49,'Yardım çağrısı','Birden fazla kurtarıcı varsa yardım hemen çağrılır.',1180),
-      pin(800,556,'Tüp kafı','Akciğer hasarı kompliyansı düşürdüğünden kaflı tüp tercih edilir.',1180),
+      pin(797,555,'Tüp kafı','Akciğer hasarı kompliyansı düşürdüğünden kaflı tüp tercih edilir.',1180),
       pin(548,438,'Karın','Heimlich yararsızdır, entübasyonu geciktirebilir ve aspirasyon olasılığını artırabilir.',1180)
     ]}]});
 

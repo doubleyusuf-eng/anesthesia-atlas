@@ -62,7 +62,8 @@
     'La gliptina inhibe la DPP-4. El GLP-1 endógeno permanece activo más tiempo. [[K3 s. 395]]',
   ], (S, t, mode) => {
     const inhibited = mode === 2, agonist = mode === 1;
-    const u = (t * 0.32) % 1;
+    const u = Math.min(1, ((t * 0.32) % 1) / (agonist || inhibited ? 0.48 : 0.82));
+    const path = [ [178, 53], [222, 70], [257, 119] ];
     const color = agonist ? 'clin' : 'basic';
     return membrane(S, [257]) + receptor(S, 257, 135)
       + group(84, 75, shape(S, 'M-25 -12 Q-18 -32 0 -25 Q8 -24 9 -15 L-2 -4 L12 1 Q25 -10 30 5 Q34 23 13 27 Q-7 36 -21 20 Q-34 6 -25 -12Z', 'warn-soft', 'warn'))
@@ -70,8 +71,8 @@
       + label(S, 83, 30, inhibited ? 'DPP-4 inhibida' : 'DPP-4', 'warn')
       + (inhibited || agonist ? '' : flow(S, [ [161, 53], [104, 69] ], t, 'basic', 2))
       + label(S, 197, 29, agonist ? 'Agonista' : 'GLP-1', color)
-      + S.ok([ [178, 53], [222, 70], [254, 110] ], { renk: color })
-      + peptide(S, 178 + u * 76, 51 + u * 57, color)
+      + S.ok(path, { renk: color })
+      + peptide(S, ...S.boyunca(path, u), color)
       + label(S, 261, 179, 'Receptor de GLP-1') + label(S, 83, 194, 'Célula β')
       + label(S, 253, 213, 'Secreción de insulina ↑', 'basic');
   });
@@ -140,25 +141,58 @@
       + label(S, 202, 179, 'ADN') + label(S, 182, 228, 'Sensibilidad a la insulina ↑', 'basic');
   });
 
-  function decision(S, longer) {
-    const mid = S.w / 2, left = mid / 2, right = S.w - left;
-    const branch = (x, active, answer, action) => {
-      const color = active ? 'clin' : 'muted';
-      const start = mid + (x < mid ? -81 : 81);
-      return S.ok([ [start, 54], [x, 54], [x, 117] ], { renk: color, w: active ? 3 : 1.5 })
-        + label(S, x + (x < mid ? 26 : -25), 95, answer, color)
-        + S.kutu(x - 70, 119, 140, 55, { yazi: action, renk: color, dolgu: active ? 'clin-soft' : 'paper', yc: 'k b' });
-    };
-    return shape(S, `M${mid} 7 l82 47 -82 47 -82 -47Z`, 'basic-soft', 'basic')
-      + label(S, mid, 50, ['¿Más de una', 'comida?'])
-      + branch(left, !longer, 'No', ['Habitualmente', 'no precisa VRIII'])
-      + branch(right, longer, 'Sí', ['Habitualmente', 'precisa VRIII']);
+  // Şırınga pompası ve damar kesiti. Akış hızı ve ölçek nitel.
+  function infusion(S, t, active) {
+    const c = active ? 'clin' : 'muted';
+    const line = [ [213, 91], [237, 91], [249, 96], [258, 110], [292, 146] ];
+    const piston = active ? 75 + 24 * ((t / 12) % 1) : 75;
+    let ticks = '';
+    for (let x = 103; x < 186; x += 9) {
+      ticks += shape(S, `M${x} 78 v${x % 2 ? 7 : 4}`, 'none', c, 1.3);
+    }
+    return label(S, 180, 22, active ? 'Suele precisar VRIII' : 'No suele precisar VRIII', c)
+      + shape(S, 'M21 59 Q21 41 37 41 H186 Q199 41 199 55 V118 Q199 126 190 126 H31 Q21 126 21 116Z', 'basic-soft', 'basic')
+      + shape(S, 'M34 49 H111 V68 H34Z', 'paper', 'basic', 1.5)
+      + (active ? S.akis([ [40, 58], [105, 58] ], t, { renk: c, n: 5, hiz: 0.38 })
+        : shape(S, 'M67 54 v9 M76 54 v9', 'none', c, 3))
+      + S.daire(179, 58, 10, { dolgu: 'paper', renk: 'basic' })
+      + shape(S, 'M179 58 l5 -5 M130 56 h9 M148 56 h9 M32 115 H187', 'none', 'basic')
+      + shape(S, 'M65 72 V110 M65 77 H189 L196 86 H213 V96 H196 L189 105 H65Z', 'paper', c)
+      + shape(S, `M${piston} 79 H188 L194 88 H211 V94 H194 L188 103 H${piston}Z`, active ? 'clin-soft' : 'paper', 'none')
+      + ticks + shape(S, `M30 73 V109 H44 V95 H${piston} V87 H44 V73Z M${piston} 79 v24 h5 V79Z`, c, c)
+      + shape(S, 'M16 145 Q174 138 344 145 V171 Q177 165 16 171Z', 'crit-soft', 'crit')
+      + S.akis([ [23, 157], [336, 157] ], t, { renk: 'crit', n: 7, hiz: 0.2 })
+      + (active ? S.cizgi(line, { renk: c, w: 8 }) + S.cizgi(line, { renk: 'paper', w: 5 })
+        + shape(S, 'M267 126 l7 -7 14 16 -7 7Z M284 138 L299 152 H320', 'paper', c, 3)
+        + S.akis(line.concat([ [299, 152], [320, 152] ]), t, { renk: c, n: 6, hiz: 0.35, r: 2.6 })
+        : shape(S, 'M214 84 v14', 'none', c, 4));
   }
-  VIZ.a25b_periop = el => SEKIL.adim(el, {
-    baslik: 'Necesidad de VRIII según el número de comidas omitidas', vb: [460, 188], vbDar: [360, 188], oto: false,
-    adimlar: [
-      { ad: 'Una comida', ciz: S => decision(S, false), metin: 'Según K3, si se omite una sola comida, no suele ser necesaria la VRIII. La insulina de acción prolongada puede reducirse un 20% el día anterior. [[K3 s. 397]]' },
-      { ad: 'Más de una comida', ciz: S => decision(S, true), metin: 'Según K3, la mayoría de los pacientes necesita VRIII. Si la VRIII está indicada, se mantiene la insulina de acción prolongada habitual junto con la infusión y se reduce un 20% la dosis de esa insulina. [[K3 s. 397]]' },
-    ],
+
+  function basal(S, active) {
+    const c = 'basic';
+    return label(S, 180, 25, 'Insulina de acción prolongada', c)
+      + shape(S, 'M25 72 H65 L79 65 H172 V79 H79 L65 72 M172 55 H285 Q295 55 295 72 Q295 89 285 89 H172Z', 'basic-soft', c)
+      + shape(S, 'M65 66 H80 V78 H65Z M80 59 H172 V85 H80Z M295 61 H319 V83 H295Z M319 65 H328 V79 H319Z', 'paper', c)
+      + shape(S, 'M85 64 H147 V80 H85Z M148 62 H154 V82 H148Z M175 57 H185 V87 H175Z', c, c)
+      + shape(S, 'M154 72 H171 M303 64 v16 M309 64 v16 M315 64 v16 M207 61 h64 q6 0 6 6', 'none', c)
+      + label(S, 180, 121, active ? 'Se mantiene con la VRIII' : 'Día anterior', c)
+      + label(S, 180, 147, active ? 'Reducir dosis un 20%' : 'Posible reducción del 20%', 'clin');
+  }
+
+  VIZ.a25b_periop = el => SEKIL.sahne(el, {
+    baslik: 'Perfusión e insulina de acción prolongada según las comidas omitidas', hareket: true,
+    vb: [640, 188], vbDar: [360, 343],
+    secenek: { id: 'fast', ad: 'Comidas omitidas', liste: [
+      { d: 'long', ad: 'Más de una comida' }, { d: 'short', ad: 'Una comida' },
+    ] },
+    ciz: (S, t, p) => {
+      const active = p.fast === 'long';
+      const pump = infusion(S, t, active), pen = basal(S, active);
+      return S.dar ? pump + group(0, 181, pen)
+        : `<g transform="translate(0 10) scale(.89)">${pump}</g><g transform="translate(320 21) scale(.89)">${pen}</g>`;
+    },
+    metin: p => p.fast === 'long'
+      ? 'Durante la VRIII, si el paciente ya utiliza insulina de acción prolongada, se mantiene a dosis reducida para limitar la hiperglucemia de rebote al finalizar la perfusión. [[K3 s. 397]] Se suspenden los antidiabéticos no insulínicos salvo los agonistas del GLP-1. [[K3 s. 398]]'
+      : 'En ayunos breves, la hora de la intervención influye en la dosis de insulina. [[K3 s. 397]] El día de la cirugía pueden tomarse como de costumbre los agonistas del GLP-1, los inhibidores de la DPP-4 y la pioglitazona. Para la metformina, véase la excepción que se indica a continuación. [[K3 s. 397–398]]',
   });
 })();

@@ -251,7 +251,7 @@ VERI.sorular = VERI.sorular || {};
 <section class="wrap blk ders-sec" id="kl36b-stim">
   <h2>Finding the nerve: from surface landmark to stimulator</h2>
   <p class="intro">An anaesthetised child cannot report paraesthesia; a response persisting at low current may suggest that the needle is too close to the nerve. ${K8(821)} If the muscle response <b>persists below 0.5 mA, the needle is withdrawn</b>. ${K8(821)}</p>
-  ${sekil('stim', 'Reduce the current: is the muscle still twitching?', `Distance and stimulation pattern are schematic. The 1.5 mA in the "Distant" option is only a model value. ${K8(821)}`)}
+  ${sekil('stim', 'Reduce the current: is the muscle still twitching?', `The distance and stimulus pattern are schematic. The “Distant” view shows the position before the first muscle response. ${K8(821)}`)}
   <div class="cols">
     <div class="card">
       <h3>Stimulator setting</h3>
@@ -351,7 +351,15 @@ VERI.sorular = VERI.sorular || {};
 <section class="wrap blk ders-sec" id="kl36b-derlenme">
   <h2>Recovery, discharge and home catheter use</h2>
   <p class="intro">A child with a block goes to the recovery room (PACU) even without sedation; the plasma peak may come after surgery. ${K8(823)}</p>
-  ${sekil('taburcu', 'When does this child leave the PACU?', `After a single injection, the paediatric Aldrete score or the institution's recovery criteria apply for discharge. ${K8(823)}`)}
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Situation</th><th>Monitoring and discharge criteria</th></tr></thead><tbody>
+    <tr><th scope="row">Continuous or patient-controlled epidural analgesia</th><td>The child remains in hospital for adequate monitoring. Selected exceptions are listed below. ${K8(823)}</td></tr>
+    <tr><th scope="row">Neuraxial morphine or hydromorphone</th><td>Monitor in hospital overnight. ${K8(823)}</td></tr>
+    <tr><th scope="row">Ropivacaine or levobupivacaine in an infant undergoing a short procedure</th><td>As peak plasma concentrations may be delayed, monitoring in the PACU for up to 2 hours after the block is recommended. ${K8(823)}</td></tr>
+    <tr><th scope="row">No motor block</th><td>If the other criteria are met, the child can usually leave the PACU within 30 minutes. ${K8(823)}</td></tr>
+    <tr><th scope="row">Motor block, child calm with family present</th><td>At least partial motor recovery is required. ${K8(823)}</td></tr>
+    <tr><th scope="row">Motor block, child restless</th><td>Wait for full motor recovery. ${K8(823)}</td></tr>
+  </tbody></table></div>
+  ${sekil('taburcu', 'How does motor block affect PACU discharge after a single injection?', `After a single injection, the paediatric Aldrete score or the institution's recovery criteria apply for discharge. ${K8(823)}`)}
   <p>Qualified help and close monitoring speed up emergency response. ${K8(823)} After a short procedure, when external stimulation is suddenly removed, hidden circulatory and respiratory problems appear. ${K8(823)} In infants, the plasma peak of ropivacaine and, to a lesser extent, levobupivacaine may be delayed (up to 2 hours). ${K8(823)} After a short operation, the infant may have left the operating theatre before this peak. ${K8(823)} In these infants, <b>monitoring in the PACU for up to 2 hours after the block</b> is recommended. ${K8(823)}</p>
   <div class="cols">
     <div class="card">

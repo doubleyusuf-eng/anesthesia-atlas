@@ -478,7 +478,7 @@
   };
 
   /* ================= 9. sinir stimülatörü ================= */
-  const STIM = { uzak: { ad: 'Uzakta', r: 106, esik: 1.5 }, kilif: { ad: 'Kılıf içinde', r: 66, esik: 0.5 }, fas: { ad: 'Fasikül içinde', r: 26, esik: 0.1 } };
+  const STIM = { uzak: { ad: 'Uzakta', r: 106, esik: Infinity }, kilif: { ad: 'Kılıf içinde', r: 66, esik: 0.5 }, fas: { ad: 'Fasikül içinde', r: 26, esik: 0.1 } };
   const kasCiz = (S, k) => { /* 250 x 130: biseps benzeri kas + tendon + eklem */
     const kis = 22 * k, sis = 15 * k, a = 24 * k;
     let s = `<g transform="translate(196 92) rotate(${n1(-a)})">` + yol('M0 -9Q30 -7 52 -9Q62 -8 60 0Q62 8 52 9Q28 7 0 9Z', V('kemik'), V('kemikkenar'), 1.6) + '</g>';
@@ -512,7 +512,7 @@
       s += igne(318, 30, tx, ty, 4.4, { yalitim: true });
       /* kas */
       const kas = var_ ? Math.max(0, Math.sin(Math.PI * kes(f / 0.3, 0, 1))) : 0;
-      s += gr(S.dar ? -2 : 420, S.dar ? 356 : 26, kasCiz(S, kas), S.dar ? 0.72 : 0.94);
+      s += gr(S.dar ? -2 : 420, S.dar ? 356 : 26, kasCiz(S, kas), S.dar ? 0.72 : 0.90);
       s += S.t(S.dar ? 8 : 424, S.dar ? 452 : 156, var_ ? 'kas seğiriyor' : 'yanıt yok', { c: 'b', renk: var_ ? 'ink' : 'muted' });
       /* cihaz */
       s += gr(C[0], C[1], dik(0, 0, S.dar ? 168 : 226, S.dar ? 116 : 146, V('govde'), 'ink', 12, 1.8) + dik(12, 12, S.dar ? 94 : 124, 48, V('ekran'), 'ink', 6, 1.3) + `<g class="kl36b-e kl36b-buyuk">${S.t(S.dar ? 20 : 26, 43, tr(p.a) + ' mA', { c: 'b' })}</g>`
@@ -523,8 +523,9 @@
       return S.dar ? gr(4, 0, s, 0.99) : s;
     },
     metin: (p) => {
-      const v = p.a >= STIM[p.y].esik - 1e-6, A = tr(p.a) + ' mA';
-      if (p.y === 'uzak') return `<b>Uzakta, ${A}.</b> ${v ? 'Bu örnekte yalnız yüksek akım yanıt oluşturuyor. Yanıt çıkana kadar 2–2,5 mA ile ilerleyin, sonra akımı azaltın.' : 'Yanıt kayboldu: uç henüz uzakta.'}${k8(821)}`;
+      const A = tr(p.a) + ' mA';
+      if (p.y === 'uzak') return `<b>Uzakta, ${A}.</b> Henüz kas yanıtı yok. K8’de başlangıç akımı 2–2,5 mA’dır.${k8(821)}`;
+      const v = p.a >= STIM[p.y].esik - 1e-6;
       if (p.y === 'kilif') return `<b>Kılıf içinde, ${A}.</b> ${!v ? 'Yanıt 0,5 mA’in altında kayboldu: bu bulgu tek başına güvence değildir.' : p.a <= 0.8 ? 'Yanıt 0,5–0,8 mA’de sürüyor: uç sinirden yaklaşık 1 mm uzakta ya da kılıf içinde, yer uygun.' : 'Yanıt var; akımı azaltarak yeri sınayın.'}${k8(821)}`;
       return `<b>Fasikül içinde, ${A}.</b> ${p.a < 0.2 ? 'Yanıt 0,2 mA’in altında bile sürüyor: intrafasiküler yerleşim olası, iğneyi geri çekin.' : p.a < 0.5 ? 'Yanıt 0,5 mA’in altında sürüyor: iğneyi geri çekin.' : 'Bu akımda doğru yerden ayırt edilemez; akımı azaltın.'} Yanıtın kaybolması mutlak güvence değildir: erişkinde intranöral eşik %54’te 0,2 mA’in üzerinde ve 0,5 mA’in altında, %10’da 0,5 mA’in üzerindeydi.${k8(821)}`;
     }
@@ -631,18 +632,36 @@
   });
 
   /* ================= 12. taburculuk kararı ================= */
-  VIZ.kl36b_taburcu = (el) => {
-    const satirlar = [
-      ['Sürekli veya hasta kontrollü epidural', 'Yeterli izlem için hastanede kalır. Seçilmiş istisnalar aşağıdadır.'],
-      ['Nöroaksiyel morfin veya hidromorfon', 'Bir gece hastanede izlenir.'],
-      ['Kısa işlem geçiren bebekte ropivakain veya levobupivakain', 'Geç plazma doruğu nedeniyle bloktan sonra 2 saate kadar derlenme odasında izlem önerilir.'],
-      ['Motor blok yok', 'Diğer ölçütler karşılanıyorsa genellikle 30 dakika içinde derlenme odasından çıkabilir.'],
-      ['Motor blok var, çocuk sakin ve ailesi yanında', 'En azından kısmi motor dönüş gerekir.'],
-      ['Motor blok var, çocuk huzursuz', 'Tam motor dönüş beklenir.']
-    ];
-    const html = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Durum</th><th>İzlem ve çıkış ölçütü</th></tr></thead><tbody>' +
-      satirlar.map(([durum, karar]) => `<tr><th scope="row">${durum}</th><td>${karar}${k8(823)}</td></tr>`).join('') +
-      '</tbody></table></div>';
-    el.innerHTML = window.REF ? window.REF(html) : html;
-  };
+  VIZ.kl36b_taburcu = (el) => SEKIL.adim(el, {
+    baslik: 'Tek enjeksiyon sonrası motor dönüş ölçütleri',
+    vb: [620, 348], vbDar: [370, 380], oto: false,
+    adimlar: [
+      { ad: 'Blok yok', metin: `Diğer çıkış ölçütleri de karşılanırsa çocuk genellikle 30 dakika içinde PACU’dan ayrılabilir.${k8(823)}` },
+      { ad: 'Sakin, ailesi yanında', metin: `Ailesi yanında olsa bile sakin çocukta motor işlev en azından kısmen geri dönmelidir.${k8(823)}` },
+      { ad: 'Huzursuz', metin: `Huzursuz çocukta kısmi dönüş yetmez. PACU’dan çıkış için motor işlevin tam dönmesi gerekir.${k8(823)}` }
+    ],
+    ortak: (S, i) => {
+      const x = S.dar ? 96 : 158, z = S.w - x, w = S.dar ? 168 : 228;
+      const r = S.dar ? 90 : 130, h = 55, y = 64, b = S.dar ? 212 : 194, son = S.h - 62;
+      const karar = (cy, ad, aktif) =>
+        yol(`M${x} ${cy-h}l${r} ${h}l-${r} ${h}l-${r} -${h}Z`, aktif ? 'basic-soft' : 'paper', aktif ? 'basic' : 'muted', 2) +
+        S.t(x, cy - 4, ad, { a: 'middle', c: 'b' });
+      const dal = (pts, tx, ty, ad, aktif) => {
+        const renk = aktif ? 'clin' : 'muted';
+        return S.ok(pts, { renk, w: aktif ? 3.5 : 1.6, kesik: !aktif }) +
+          S.t(tx, ty, ad, { a: 'middle', c: 'b k', renk });
+      };
+      const hedef = (cx, cy, metin, n) => S.kutu(cx-w/2, cy-26, w, 52, {
+        yazi: metin, dolgu: i === n ? 'clin-soft' : 'paper', renk: i === n ? 'clin' : 'line', w: i === n ? 3 : 1.5
+      });
+      const sag = (cy, ad, n) => dal([ [x+r, cy], [z, cy], [z, cy+15] ], (x+r+z)/2, cy-9, ad, i === n);
+      return karar(y, ['Motor blok', 'var mı?'], true) +
+        sag(y, 'Hayır', 0) + hedef(z, y+43, ['Genellikle', '30 dk içinde çıkış'], 0) +
+        dal([ [x, y+h], [x, b-h-2] ], x+28, (y+b)/2+5, 'Evet', i !== 0) +
+        karar(b, ['Çocuk', 'huzursuz mu?'], i !== 0) +
+        sag(b, 'Evet', 2) + hedef(z, b+43, ['Tam dönüşü', 'bekle'], 2) +
+        dal([ [x, b+h], [x, son-2] ], x+32, (b+h+son)/2+5, 'Hayır', i === 1) +
+        hedef(x, son+26, ['Ailesi yanındaysa', 'en az kısmi dönüş'], 1);
+    }
+  });
 })();

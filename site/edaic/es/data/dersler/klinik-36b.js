@@ -251,7 +251,7 @@ VERI.sorular = VERI.sorular || {};
 <section class="wrap blk ders-sec" id="kl36b-stim">
   <h2>Encontrar el nervio: de la referencia superficial al estimulador</h2>
   <p class="intro">El niño dormido no puede referir parestesias; una respuesta que persiste con corriente baja puede indicar que la aguja está demasiado cerca del nervio. ${K8(821)} Si la respuesta muscular <b>persiste por debajo de 0,5 mA, se retira la aguja</b>. ${K8(821)}</p>
-  ${sekil('stim', 'Reduzca la corriente: ¿sigue contrayéndose el músculo?', `La distancia y la forma del estímulo son esquemáticas. Los 1,5 mA de la opción «Lejos» son solo un valor del modelo. ${K8(821)}`)}
+  ${sekil('stim', 'Reduzca la corriente: ¿sigue contrayéndose el músculo?', `La distancia y la forma del estímulo son esquemáticas. La vista «Lejos» muestra la posición previa a la primera respuesta muscular. ${K8(821)}`)}
   <div class="cols">
     <div class="card">
       <h3>Ajuste del estimulador</h3>
@@ -351,7 +351,15 @@ VERI.sorular = VERI.sorular || {};
 <section class="wrap blk ders-sec" id="kl36b-derlenme">
   <h2>Recuperación, alta y catéter en casa</h2>
   <p class="intro">El niño con bloqueo va a la unidad de recuperación postanestésica (URPA) aunque no haya recibido sedación; el pico plasmático puede llegar después de la operación. ${K8(823)}</p>
-  ${sekil('taburcu', '¿Cuándo sale este niño de la URPA?', `Tras una inyección única, el alta de la URPA se decide según la escala de Aldrete pediátrica o los criterios de recuperación del centro. ${K8(823)}`)}
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Situación</th><th>Vigilancia y criterio de alta</th></tr></thead><tbody>
+    <tr><th scope="row">Analgesia epidural continua o controlada por el paciente</th><td>El niño permanece ingresado para garantizar una vigilancia adecuada. Las excepciones se detallan a continuación. ${K8(823)}</td></tr>
+    <tr><th scope="row">Morfina o hidromorfona por vía neuroaxial</th><td>Se mantiene al niño en observación en el hospital durante una noche. ${K8(823)}</td></tr>
+    <tr><th scope="row">Ropivacaína o levobupivacaína en un lactante sometido a un procedimiento breve</th><td>Debido al retraso del pico plasmático, se recomienda vigilar al lactante en la URPA hasta 2 horas después del bloqueo. ${K8(823)}</td></tr>
+    <tr><th scope="row">Sin bloqueo motor</th><td>Si cumple los demás criterios, el niño suele poder salir de la URPA en un plazo de 30 minutos. ${K8(823)}</td></tr>
+    <tr><th scope="row">Con bloqueo motor, niño tranquilo y acompañado por su familia</th><td>Se requiere al menos una recuperación motora parcial. ${K8(823)}</td></tr>
+    <tr><th scope="row">Con bloqueo motor, niño inquieto</th><td>Se espera hasta la recuperación motora completa. ${K8(823)}</td></tr>
+  </tbody></table></div>
+  ${sekil('taburcu', '¿Cómo influye el bloqueo motor tras una inyección única en el alta de la URPA?', `Tras una inyección única, el alta de la URPA se decide según la escala de Aldrete pediátrica o los criterios de recuperación del centro. ${K8(823)}`)}
   <p>Un personal cualificado y una vigilancia estrecha aceleran la respuesta ante una urgencia. ${K8(823)} Tras un procedimiento corto, cuando cesa de golpe el estímulo externo, salen a la luz problemas circulatorios y respiratorios que estaban ocultos. ${K8(823)} En el lactante, el pico plasmático de ropivacaína, y en menor medida el de levobupivacaína, puede retrasarse (hasta 2 horas). ${K8(823)} En una cirugía corta, el lactante puede haber salido del quirófano antes de este pico. ${K8(823)} En estos lactantes se recomienda <b>vigilar en la URPA hasta 2 horas después del bloqueo</b>. ${K8(823)}</p>
   <div class="cols">
     <div class="card">

@@ -30,3 +30,15 @@
 @media(max-width:480px){
   [id^="rs05c-"] :is(th,td){padding:.5rem .3rem;font-size:.86rem}
 }
+.rs05c-node :is(.sk-ust,.sk-alt),.rs05c-choices:empty {display:none}
+[data-viz]:has(>.rs05c-node) {row-gap:6px}
+.rs05c-choices {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.rs05c-choices button {
+  display:grid;align-items:center;
+  margin:0 2px;padding:.55rem .15rem;cursor:pointer;
+  background:var(--paper);color:var(--ink);border:1px solid var(--line);
+  border-radius:10px;font:500 clamp(13px,2vw,16px)/1.25 var(--f-display);
+  text-wrap:balance;
+}
+.rs05c-choices strong {color:var(--accent-ink)}
+.rs05c-choices button:is(:hover,:focus-visible) {background:var(--accent-soft);border-color:var(--accent)}

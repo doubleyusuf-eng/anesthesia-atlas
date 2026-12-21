@@ -347,25 +347,40 @@
       +(d?'':S.ok(call||aed?[ [365,79],[400,79] ]:[ [160,79],[134,79] ],{renk:'accent',w:3}));
   }
 
-  // Düğmedeki yanıtın altında bir sonraki adım görünür.
-  function branches(S,title,choices,preview){
-    const w=S.w,cx=w/2,d=S.dar,y=d?302:281;
-    const question=title.endsWith('?'),rx=d?171:191,ry=question?46:30;
-    let out=line(10,191,w-10,191)+S.ok([ [cx,d?232:217],[cx,y-ry-2] ],{renk:'accent'});
-    if(question)out+=shape('M'+cx+' '+(y-ry)+'l'+rx+' '+ry+' -'+rx+' '+ry+' -'+rx+' -'+ry+'Z','accent','accent-soft',2);
-    else out+=rect(cx-134,y-ry,268,ry*2,12,'accent-soft','accent',2);
-    out+=txt(cx,y+6,title,'ink','middle',d?15:17);
-    if(!choices.length)return out+g(cx,y+76,shape('M-23 0L-7 16L25 -16','ok','none',6));
-    const bottom=d?414:355,span=w/choices.length;
-    choices.forEach(([label,next],i)=>{
-      const x=span*(i+.5),width=min(span-9,d?165:210);
-      const short={'Normal, hay pulso':['Normal','hay pulso'],'Sin respiración, hay pulso':['Apnea','hay pulso'],'Boqueo/apnea, sin pulso':['Apnea/boqueo','sin pulso'],'Movimiento o relevo':['Movimiento','o relevo'],'Llega la segunda persona':['Llega otra','persona'],'Ritmo organizado':['Ritmo','organizado']};
-      const words=short[label]||label;
-      out+=S.ok([ [cx,y+ry],[cx,y+ry+11],[x,y+ry+11],[x,bottom-3] ],{renk:'accent',w:1.8})
-        +'<g data-rs="'+i+'" class="rs05c-option">'
-        +rect(x-width/2,bottom,width,53,8,'paper','accent')
-        +txt(x,bottom+(Array.isArray(words)?22:32),words,'ink','middle',d?14:15)
-        +txt(x,bottom+76,preview(next),'clin','middle',14)+'</g>';
+  // Her ok, altındaki gerçek düğmenin merkezine iner.
+  function branches(S,title,opts){
+    const cx=S.w/2,y=295,question=title.endsWith('?'),ry=question?55:28;
+    const text=title==='¿≤60/min y mala perfusión?'?['¿≤60/min y mala','perfusión?']:title;
+    let out=line(10,186,S.w-10,186)+S.ok([ [cx,218],[cx,y-ry-2] ],{renk:'accent'});
+    out+=question?shape('M'+cx+' 240l174 55 -174 55 -174 -55Z','accent','accent-soft',2)
+      :rect(cx-125,y-ry,250,ry*2,14,'accent-soft','accent',2);
+    out+=txt(cx,y+(Array.isArray(text)?-4:5),text,'ink','middle',16);
+    if(!opts.length)return out+g(cx,365,shape('M-23 0L-7 16L25 -16','ok','none',6));
+    const labels={
+      'Normal, hay pulso':['Normal','hay pulso'],
+      'Sin respiración, hay pulso':['Apnea','hay pulso'],
+      'Boqueo/apnea, sin pulso':['Apnea/boqueo','sin pulso'],
+      'Sí · FV / TV sin pulso':['Sí','FV / TV sin pulso'],
+      'No · Asistolia / AESP':['No','Asistolia / AESP'],
+      'Ritmo organizado':['Ritmo','organizado'],
+      'Movimiento o relevo':['Movimiento','o relevo']
+    };
+    opts.forEach(([label,next],i)=>{
+      const x=S.w*(i+.5)/opts.length,c=['shock','cpr','first','team'].includes(next)?'accent':'basic';
+      const mark=next==='shock'?bolt(0,0,1.2):
+        next==='seen'?g(0,0,heart(0),.39)+line(-22,23,22,-23,'crit',3):
+        ['first','team','cpr','direct'].includes(next)?g(0,0,chest(.6),.31):
+        next==='breath'?g(0,-5,lungs(.8),.38):
+        ['call','callAfter'].includes(next)?g(-16,-23,phone(true),.4):
+        next==='aed'?g(-34,-21,defib(true),.38):
+        next==='nea'?g(0,0,infusion(),.42):
+        next==='cause'?g(0,0,cycleClock(),.48):
+        next==='check'?g(-42,-19,monitor(84,38)+strip(6,20,72,'org',.4)):
+        next==='end'?shape('M-18 0L-6 12L20 -14','ok','none',5):
+        g(0,0,heart(next==='post'?.6:0),.39);
+      out+=S.ok([ [cx,y+ry],[cx,366],[x,366],[x,383] ],{renk:c,w:2})
+        +txt(x,labels[label]?400:409,labels[label]||label,c,'middle',S.dar?14:16)
+        +g(x,458,mark)+S.ok([ [x,493],[x,510] ],{renk:c,w:2});
     });
     return out;
   }
@@ -374,11 +389,9 @@
     el.classList.add('sk');
     let pair=false,history=[],node='start',shocks=0,afterNea=false;
     const btn=(id,label)=>'<button type="button" class="btn ghost" data-rs="'+id+'">'+label+'</button>';
-    let compact;
+    let stop;
     function render(){
-      compact=el.clientWidth>0&&el.clientWidth<560;
-      const S=SEKIL.yardim(compact);
-      [S.w,S.h]=compact?[360,526]:[640,440];
+      if(stop)stop();
       const k=K(advanced?1179:pair?1176:1175);
       const basic={
         start:['¿Respiración y pulso?','Asegure la escena y, si no responde, pida ayuda en voz alta.'+k+(pair?' La segunda persona pide ayuda y trae el DEA y el equipo mientras la primera permanece con el niño.':' Si es posible, pida ayuda con el teléfono móvil.')+k+' Evalúe la respiración y el pulso a la vez durante un máximo de 10 s.',
@@ -393,18 +406,18 @@
         cpr:['RCP · 30:2','Si está solo, empiece con 30 compresiones y 2 ventilaciones.'+k+' Cuando llegue una segunda persona, pase a 15:2.',['DEA listo','aed'],['Llega la segunda persona','team']],
         team:['RCP · 15:2','Con dos reanimadores, aplique 15 compresiones y 2 ventilaciones.',['DEA listo','aed']],
         aed:['¿Se recomienda descarga?','Conecte el DEA en cuanto esté disponible y evalúe el ritmo.',['Sí','shock'],['No','direct']],
-        shock:['¿Continúa la RCP?','Administre una descarga y reanude de inmediato 2 min de RCP.',['Aviso del DEA','aed'],['Movimiento o relevo','end']],
-        direct:['¿Continúa la RCP?','Sin administrar descarga, reanude de inmediato 2 min de RCP.',['Aviso del DEA','aed'],['Movimiento o relevo','end']],
+        shock:['¿Tras la RCP?','Administre una descarga y reanude de inmediato 2 min de RCP.',['Aviso del DEA','aed'],['Movimiento o relevo','end']],
+        direct:['¿Tras la RCP?','Sin administrar descarga, reanude de inmediato 2 min de RCP.',['Aviso del DEA','aed'],['Movimiento o relevo','end']],
         end:['Fin del ciclo','El ciclo termina cuando el equipo avanzado toma el relevo o el niño se mueve.']
       };
       const energy=shocks===1?'2':shocks===2?'4':'≥4';
       const next=['Desfibrilable','shock'];
       const als={
-        start:['¿Está indicada la descarga?','Inicie la RCP, administre oxígeno y conecte el monitor/desfibrilador.',['FV / TV sin pulso','shock'],['Asistolia / AESP','nea']],
+        start:['¿Está indicada la descarga?','Inicie la RCP, administre oxígeno y conecte el monitor/desfibrilador.',['Sí · FV / TV sin pulso','shock'],['No · Asistolia / AESP','nea']],
         shock:['Descarga · '+energy+' J/kg','Administre la descarga y haga de inmediato 2 min de RCP.'+k+' '+(afterNea?'En la Figura 86.13, desde la rama no desfibrilable se pasa al paso 5 o 7.'+k+' Controle el intervalo entre dosis de adrenalina (3–5 min) y, en FV/TV sin pulso refractaria, considere amiodarona o lidocaína.':shocks===1?'Obtenga un acceso IO/IV.':shocks%2===0?'Administre adrenalina cada 3–5 min y considere la vía aérea avanzada.':'Considere amiodarona o lidocaína y trate las causas reversibles.'),next,['No desfibrilable','check']],
-        nea:['¿Ritmo a los 2 min?','Durante los 2 min de RCP, obtenga un acceso IO/IV, administre adrenalina cada 3–5 min y considere la vía aérea avanzada.',next,['No desfibrilable','cause'],['Ritmo organizado','pulse']],
+        nea:['¿Ritmo a los 2 min?','Durante los 2 min de RCP, obtenga un acceso IO/IV, administre adrenalina cada 3–5 min y considere la vía aérea avanzada.',next,['Asistolia','cause'],['Ritmo organizado','pulse']],
         cause:['¿Ritmo a los 2 min?','Trate las causas reversibles durante la RCP.',next,['No desfibrilable','check']],
-        check:['¿Ritmo organizado?','Si hay asistolia o AESP, vuelva a la rama no desfibrilable.',['Sí','pulse'],['Asistolia','nea']],
+        check:['¿Ritmo organizado?','Si hay asistolia o AESP, vuelva a la rama no desfibrilable.',['Sí','pulse'],['No · Asistolia','nea']],
         pulse:['¿Hay pulso?','Compruebe el pulso ante un ritmo organizado.',['Sí','post'],['No · AESP','nea']],
         post:['RCE','Pase a los cuidados posparada.']
       };
@@ -418,15 +431,24 @@
       // Şok bir eylemdir. Sonraki soru ancak KPR döngüsünden sonra gelir.
       const afterShock=advanced&&node==='shock';
       const prompt=afterShock?'¿Ritmo a los 2 min?':title;
-      const status=afterShock?title+' → '+action:action;
-      const art=header(S,node,pair,shocks)+branches(S,prompt,opts,id=>targets[id])
-        +rect(S.w/2-139,compact?206:194,278,24,8,'paper')
-        +txt(S.w/2,compact?223:211,status,'accent','middle',compact&&afterShock?14:15);
+      const status=afterShock?title+' → '+action.replace('comprobar cuándo administrar el fármaco','control de dosis').replace('amiodarona o lidocaína','antiaritmik'):action;
+      const controls=opts.map(([label,id],i)=>
+        '<button type="button" data-rs="'+i+'" aria-label="'+label+' → '+targets[id]+'"><strong>'+targets[id]+'</strong></button>').join('');
+      // Kitin doğrusal gezinmesi yerine yalnız seçilen dalı kur.
       el.innerHTML=(advanced?'':'<div class="seg" role="group" aria-label="Número de reanimadores">'+
         ['Un reanimador','Dos o más'].map((label,i)=>'<button type="button" aria-pressed="'+(!!i===pair)+'" data-rs="'+(i?'pair':'solo')+'">'+label+'</button>').join('')+'</div>')+
-        '<svg class="rs05c-tree sk-svg" viewBox="0 0 '+S.w+' '+S.h+'" role="img" aria-label="'+status+' · '+prompt+'">'+art+'</svg><div class="rs05c-controls">'+
-        opts.map(([label],i)=>btn(i,label)).join('')+'</div><div class="rs05c-track">'+
-        history.slice(-5).map(h=>h.label).join(' → ')+'</div><div class="rs05c-controls">'+(history.length?btn('back','Atrás'):'')+btn('reset','Volver al inicio')+'</div>';
+        '<div class="rs05c-node"></div><div class="rs05c-choices" role="group" aria-label="'+prompt+'">'+controls+'</div>'+
+        '<div class="rs05c-track">'+history.slice(-5).map(h=>h.label).join(' → ')+'</div>'+
+        '<div class="rs05c-controls">'+(history.length?btn('back','Atrás'):'')+btn('reset','Volver al inicio')+'</div>';
+      const stage=el.querySelector('.rs05c-node');
+      const height=opts.length?514:400;
+      stop=SEKIL.adim(stage,{
+        ...size(height,height,status+' · '+prompt),oto:false,
+        adimlar:[{ad:prompt,metin:msg+k,ciz:S=>header(S,node,pair,shocks)
+          +txt(S.w/2,207,status,'accent','middle',S.dar&&afterShock?14:15)
+          +branches(S,prompt,opts)}]
+      });
+      stage.classList.remove('sk');
       el.closest('.viz').querySelector('.viz-cap').innerHTML=window.REF(msg+k);
       el.onclick=e=>{
         const b=e.target.closest('[data-rs]');
@@ -438,16 +460,12 @@
           afterNea=afterNea||node==='nea'||node==='cause';node=opts[id][1];if(advanced&&node==='shock')shocks++;
         }else{if(id!=='reset')pair=id==='pair';node='start';shocks=0;afterNea=false;history=[];}
         render();
-        const focus=el.querySelector('.rs05c-controls button');
+        const focus=el.querySelector('.rs05c-choices button, .rs05c-controls button');
         if(focus&&focus.focus)focus.focus({preventScroll:true});
       };
     }
     render();
-    const ro=window.ResizeObserver?new window.ResizeObserver(()=>{
-      if(compact!==(el.clientWidth>0&&el.clientWidth<560))render();
-    }):null;
-    if(ro)ro.observe(el);
-    return ()=>{el.onclick=null;if(ro)ro.disconnect();};
+    return ()=>{el.onclick=null;stop();};
   }
   VIZ.rs05c_tyd=el=>flow(el,false,blsArt);
   VIZ.rs05c_arrest=el=>flow(el,true,alsArt);
@@ -458,7 +476,7 @@
       pin(242,300,'Lactante · dos dedos','El punto de compresión está en el esternón, justo debajo de la línea intermamilar.'),
       pin(294,260,'Profundidad torácica en el lactante','Al menos un tercio del diámetro anteroposterior, unos 4 cm.'),
       pin(732,242,'Niño · talón de la mano','Se comprime la mitad inferior del esternón con una o dos manos.'),
-      pin(647,229,'Profundidad torácica en el niño','Al menos un tercio del diámetro anteroposterior, unos 5 cm.'),
+      pin(666,263,'Profundidad torácica en el niño','Al menos un tercio del diámetro anteroposterior, unos 5 cm.'),
       pin(727,286,'Bajo la zona de compresión','No se comprime la zona xifoidea, en el extremo inferior del esternón.')
     ]}]});
   VIZ.rs05c_suda = el => SEKIL.cizim(el,{baslik:'Reanimación de un maniquí junto a la piscina',giris:'No retrase el oxígeno ni la ventilación.'+K(1180),
@@ -466,7 +484,7 @@
       pin(297,396,'Bolsa y mascarilla','Como el primer evento suele ser una parada respiratoria, el oxígeno y la ventilación tempranos son importantes.',1180),
       pin(450,404,'Compresión torácica','El reanimador único hace 2 min de RCP 30:2 antes de pedir ayuda.',1180),
       pin(855,49,'Llamada de ayuda','Si hay varios reanimadores, la ayuda se pide de inmediato.',1180),
-      pin(800,556,'Balón del tubo','Como la lesión pulmonar reduce la distensibilidad, se prefiere el tubo con balón.',1180),
+      pin(797,555,'Balón del tubo','Como la lesión pulmonar reduce la distensibilidad, se prefiere el tubo con balón.',1180),
       pin(548,438,'Abdomen','La maniobra de Heimlich es inútil, puede retrasar la intubación y aumentar la probabilidad de aspiración.',1180)
     ]}]});
 

@@ -8,9 +8,15 @@
     y: { min: 0, max: 8, ad: 'HCO₃⁻ rise (mEq/L)', adimlar: [0, 2, 4, 6, 8] },
     param: [{ id: 'co2', ad: 'PaCO₂', min: 40, max: 60, adim: 1, deger: 50, birim: 'mmHg' }],
     egriler: [
-      { f: x => (x - 40) / 10, ad: 'Acute', renk: 'basic', adYer: 0.72 },
-      { f: x => 4 * (x - 40) / 10, ad: 'Chronic', renk: 'accent', kesik: true, adYer: 0.72 },
+      { f: x => (x - 40) / 10, renk: 'basic' },
+      { f: x => 4 * (x - 40) / 10, renk: 'accent', kesik: true },
     ],
+    // Etiketleri kılavuz çizgisinden uzak tut.
+    ek: (S, p, X, Y) => {
+      const x = p.co2 < 52 ? 55 : 48;
+      return S.t(X(x), Y(0.4*(x-40))-24, 'Chronic', {...orta, renk:'accent'}) +
+        S.t(X(x), Y((x-40)/10)-12, 'Acute', {...orta, renk:'basic'});
+    },
     dikey: p => [{ x: p.co2 }],
     noktalar: p => [ { x: p.co2, y: (p.co2 - 40) / 10, renk: 'basic' }, { x: p.co2, y: 4 * (p.co2 - 40) / 10, renk: 'accent' } ],
     okuma: p => {
@@ -63,29 +69,36 @@
       'Increasing ventilation increases CO₂ elimination. In chronic hypercapnia the target is the patient’s usual PaCO₂. [[K7 s. 2224–2225]]',
   });
 
-  VIZ.yb02b_acik = el => SEKIL.sahne(el, {
-    baslik: 'Relative distribution of plasma anions', vb: [560, 208], vbDar: [350, 208],
-    hareket: true, sure: 3, dongu: false,
-    secenek: secim('Cause of the fall in bicarbonate', ['Acid accumulation', 'Bicarbonate loss']),
-    ciz: (S, t, p) => {
-      const x = 15, w = S.w - 30;
-      // Aynı toplam yükte iki bileşim. Dilim genişlikleri nicel ölçek değildir.
-      function sutun(y, klor, bik) {
-        let kenar = x;
-        return [ [klor,'Cl⁻','basic'], [bik,'HCO₃⁻','clin'], [1-klor-bik,'Gap','accent'] ].map(([pay, ad, renk]) => {
-          const bas = kenar; kenar += w * pay;
-          return S.kutu(bas,y,w*pay,38,{r:0,renk,dolgu:renk+'-soft'}) +
-            S.t((bas+kenar)/2,y+24,ad,orta);
-        }).join('');
-      }
-      const asit = p.durum === '0';
-      const kayip = 0.13 * Math.min(t / 1.5, 1);
-      return S.t(x,27,'Baseline') + sutun(40,0.49,0.31) +
-        S.t(x,118,asit?'Unmeasured anion accumulates':'Chloride replaces bicarbonate') + sutun(131,asit?0.49:0.49+kayip,0.31-kayip) +
-        S.t(S.w/2,197,'Total charge constant · schematic',orta);
+  // K7 örneğinde Na⁺ sabit. Klorür ya sabit kalır ya da kaybı bire bir karşılar.
+  const acik = (dus, klor) => 140 - (klor + (24 - dus));
+  VIZ.yb02b_acik = el => SEKIL.grafik(el, {
+    baslik: 'Fall in bicarbonate and plasma anion gap', vb: [620, 324], vbDar: [350, 310],
+    x: { min: 0, max: 12, ad: 'HCO₃⁻ fall (mEq/L)', adimlar: [0, 4, 8, 12] },
+    y: { min: 0, max: 24, ad: 'Anion gap (mEq/L)', adimlar: [0, 7, 12, 14, 20, 24] },
+    param: [{ id: 'dus', ad: 'HCO₃⁻ fall', min: 0, max: 12, adim: 1, deger: 8, birim: 'mEq/L' }],
+    egriler: [
+      { f: x => acik(x, 104), renk: 'clin' },
+      { f: x => acik(x, 104 + x), renk: 'basic', kesik: true },
+    ],
+    noktalar: p => [
+      { x: p.dus, y: acik(p.dus, 104), renk: 'clin' },
+      { x: p.dus, y: 12, renk: 'basic' },
+    ],
+    ek: (S, p, X, Y) => {
+      const x = X(p.dus);
+      return '<rect x="' + X(0) + '" y="' + Y(14) + '" width="' + (X(12)-X(0)) +
+        '" height="' + (Y(7)-Y(14)) + '" fill="' + S.renk('basic') + '" opacity="0.10"/>' +
+        S.cizgi([ [x,Y(12)], [x,Y(12+p.dus)] ], { renk: 'muted', kesik: true, w: 1.5 }) +
+        S.t(X(0)+9,Y(22),'Cl⁻ constant',{c:'b',renk:'clin'}) +
+        S.t(X(12)-8,Y(9),'Cl⁻ rises',{a:'end',c:'b',renk:'basic'}) +
+        S.t(X(0)+9,Y(9),'Normal range',{c:'k'});
     },
-    metin: p => p.durum === '0' ? 'H⁺ consumes bicarbonate. The conjugate anion stays in plasma and the calculated gap widens. [[K7 s. 2227–2228]]' :
-      'The rise in chloride offsets the fall in bicarbonate. The sum of the measured anions and the gap are preserved. [[K7 s. 2229]]',
+    okuma: p => {
+      const bik = 24 - p.dus;
+      return 'With Na⁺ at 140 mEq/L, assume HCO₃⁻ is ' + bik + ' mEq/L. [[K7 s. 2226–2227]] ' +
+        'If Cl⁻ remains constant, the gap is 140 − (104 + ' + bik + ') = <b>' + acik(p.dus,104) + ' mEq/L</b>. [[K7 s. 2227–2228]] ' +
+        'If the rise in Cl⁻ offsets the loss of HCO₃⁻, the gap remains 140 − (' + (104+p.dus) + ' + ' + bik + ') = <b>12 mEq/L</b>. [[K7 s. 2229]]';
+    },
   });
 
   VIZ.yb02b_asit = el => SEKIL.cizim(el, {
@@ -160,9 +173,14 @@
     y:{min:0,max:420,ad:'NaHCO₃ (mEq)',adimlar:[0,105,210,420]},
     param:[{id:'pay',ad:'Distribution fraction',min:25,max:60,adim:1,deger:30,birim:'%'}],
     egriler:[
-      {f:x=>7*x,ad:'Total',renk:'basic',adYer:0.72},
-      {f:x=>3.5*x,ad:'First 50%',renk:'clin',kesik:true,adYer:0.72},
+      {f:x=>7*x,renk:'basic'},
+      {f:x=>3.5*x,renk:'clin',kesik:true},
     ],
+    ek: (S, p, X, Y) => {
+      const x = p.pay < 46 ? 52 : 39;
+      return S.t(X(x), Y(7*x)-19, 'Total', {...orta, renk:'basic'}) +
+        S.t(X(x), Y(3.5*x)-14, 'First 50%', {...orta, renk:'clin'});
+    },
     dikey:p=>[{x:p.pay}],noktalar:p=>[{x:p.pay,y:7*p.pay,renk:'basic'},{x:p.pay,y:3.5*p.pay,renk:'clin'}],
     okuma:p=>'70 kg × '+p.pay+'\x25'+' = '+sayi(0.7*p.pay)+' L. With a base deficit of 10 mEq/L, the total is <b>'+
       sayi(7*p.pay)+' mEq</b> and the first half is <b>'+sayi(3.5*p.pay)+' mEq</b>. Further requirements are assessed with blood gases. [[K7 s. 2232]]',

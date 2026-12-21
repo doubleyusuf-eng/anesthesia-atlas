@@ -52,19 +52,15 @@
   }
 
   /* ---------- 1) Üst abdominal cerrahi sonrası diyafram, atelektazi ve FRC ---------- */
-  function frcOran(gun, rej) {
-    if (gun === 0) return 100;
-    const temel = gun === 1 ? 66 : gun <= 3 ? 66 + (gun - 1) * 5 : 76 + (gun - 3) * 2;
-    return rej ? Math.min(98, temel + (100 - temel) * 0.35) : temel;
-  }
   function akciger(cx, y0, base, dome, s, mb) {
     const X = (d) => cx + s * d;
     return `M${X(mb)} ${base - 12} Q${X(62)} ${base - dome} ${X(108)} ${base} C${X(116)} ${y0 + 92} ${X(96)} ${y0 + 6} ${X(52)} ${y0} C${X(30)} ${y0 - 4} ${X(15)} ${y0 + 28} ${X(15)} ${y0 + 70} Q${X(mb + 4)} ${base - 44} ${X(mb)} ${base - 12}Z`;
   }
   function frcCiz(S, t, p) {
-    const dar = S.dar, rej = p.a === 'rej', g = p.g, frc = frcOran(g, rej);
+    const dar = S.dar, rej = p.a === 'rej', g = p.g;
     const cx = dar ? 190 : 150, y0 = 52, baseN = 230;
-    const kayip = 100 - frc;
+    // Yalnız çizim geometrisi. K7 günlük ölçüm dizisi vermiyor.
+    const kayip = g === 0 ? 0 : (rej ? 22 : 34) * Math.exp(-(g - 1) / 5);
     const amp = g === 0 ? 9 : rej ? 6 : 3;
     const nefes = amp * (0.5 - 0.5 * Math.cos((t / 4) * Math.PI * 2));
     const base = baseN - kayip * 0.95 + nefes, dome = 24 + kayip * 0.3;
@@ -77,7 +73,7 @@
     s += P(S, `M${cx - 8} ${base - 18} C${cx - 30} ${base - 70} ${cx + 30} ${base - 96} ${cx + 56} ${base - 48} C${cx + 64} ${base - 30} ${cx + 40} ${base - 10} ${cx + 8} ${base - 8}Z`, 'crit-soft', 'crit', 1.2, 0.55);
     s += P(S, sag, 'basic-soft', 'basic', 1.8) + P(S, sol, 'basic-soft', 'basic', 1.8);
     if (ateH > 0) {
-      [[-1, 16, sag, 'sag', dome], [1, 38, sol, 'sol', dome + 6]].forEach(([sd, mb, , id, dm]) => {
+      [ [-1, 16, sag, 'sag', dome], [1, 38, sol, 'sol', dome + 6]].forEach(([sd, mb, , id, dm]) => {
         const X = (d) => cx + sd * d;
         const band = `M${X(mb)} ${base - 12} Q${X(62)} ${base - dm} ${X(108)} ${base} L${X(118)} ${base + 6} L${X(118)} ${base - ateH} L${X(108)} ${base - ateH} Q${X(62)} ${base - dm - ateH} ${X(mb)} ${base - 12 - ateH}Z`;
         s += `<g clip-path="url(#kl05a-frc-${id})">${P(S, band, 'crit-soft', 'none', 0, 0.95)}`;
@@ -95,47 +91,41 @@
     s += tube(S, `M${cx} ${y0 + 44} Q${cx + 18} ${y0 + 58} ${cx + 50} ${y0 + 98} M${cx + 50} ${y0 + 98} Q${cx + 66} ${y0 + 118} ${cx + 70} ${base - 48} M${cx + 50} ${y0 + 98} Q${cx + 44} ${y0 + 126} ${cx + 46} ${base - 36}`, 'accent', 7);
     if (g >= 1) {
       const n = rej ? 1 : 3;
-      [[cx - 63, base - 58], [cx + 69, base - 56], [cx - 35, base - 48]].slice(0, n).forEach(([x, y]) => { s += S.daire(x, y, 3.6, { dolgu: 'warn', renk: 'warn', w: 1 }); });
+      [ [cx - 63, base - 58], [cx + 69, base - 56], [cx - 35, base - 48]].slice(0, n).forEach(([x, y]) => { s += S.daire(x, y, 3.6, { dolgu: 'warn', renk: 'warn', w: 1 }); });
     }
     // diyafram
     const dy = (sd) => base + 4 + (sd > 0 ? 4 : 0);
-    s += P(S, `M${cx - 120} ${dy(-1) + 4} Q${cx - 62} ${dy(-1) - dome * 2 + 6} ${cx} ${base - 8} Q${cx + 62} ${dy(1) - (dome + 6) * 2 + 6} ${cx + 120} ${dy(1) + 4}`, 'none', 'clin', 6);
+    s += P(S, `M${cx - 120} ${dy(-1) + 4} Q${cx - 62} ${dy(-1) - dome + 3} ${cx} ${base - 8} Q${cx + 62} ${dy(1) - (dome + 6) + 3} ${cx + 120} ${dy(1) + 4}`, 'none', 'clin', 6);
     s += S.t(cx + 124, base + 26, 'Diaphragm', { a: 'end', c: 'k', renk: 'clin' });
     if (kayip > 1) {
-      s += S.ok([[cx + 132, base + 40], [cx + 132, base + 8]], { renk: 'clin', w: 2 });
+      s += S.ok([ [cx + 132, base + 40], [cx + 132, base + 8]], { renk: 'clin', w: 2 });
       s += S.t(cx - 120, base + 26, 'Basal atelectasis', kucuk({ renk: 'crit' }));
       if (g >= 1) s += S.t(cx - 120, base + 44, 'Secretion retention', kucuk({ renk: 'warn' }));
     }
 
-    // FRC seyri
-    const gx = dar ? 52 : 386, gy = dar ? 330 : 40, gw = dar ? 300 : 232, gh = dar ? 138 : 196;
-    const X = (d) => gx + (d / 10) * gw;
-    const Y = (v) => gy + gh - ((v - 50) / 55) * gh;
-    s += S.t(gx, gy - 14, 'FRC (% of baseline, schematic)', { c: 'b k' });
-    s += `<rect x="${S.f(gx)}" y="${S.f(Y(70))}" width="${S.f(gw)}" height="${S.f(Y(50) - Y(70))}" style="fill:var(--crit-soft);opacity:.6"/>`;
-    s += S.t(gx + gw - 4, Y(56), '>30% fall', { a: 'end', c: 'k', renk: 'crit' });
-    [100, 80, 70, 60].forEach((v) => {
-      s += `<line x1="${S.f(gx)}" x2="${S.f(gx + gw)}" y1="${S.f(Y(v))}" y2="${S.f(Y(v))}" class="sk-izgara"/>`;
-      s += S.t(gx - 6, Y(v) + 4, String(v), { a: 'end', c: 'k m' });
-    });
-    [0, 4, 7, 10].forEach((d) => { s += S.t(X(d), gy + gh + 18, d === 0 ? 'Pre' : d + '. g', orta({ c: 'k m' })); });
-    s += `<path d="M${S.f(gx)} ${gy}V${gy + gh}H${S.f(gx + gw)}" class="sk-eksen"/>`;
-    s += `<rect x="${S.f(X(7))}" y="${gy}" width="${S.f(X(10) - X(7))}" height="${gh}" style="fill:var(--ok-soft);opacity:.55"/>`;
-    s += S.t((X(7) + X(10)) / 2, gy + 14, '7–10. g', orta({ renk: 'ok' }));
-    const ptsOp = [], ptsRj = [];
-    for (let d = 0; d <= 10; d++) { ptsOp.push([X(d), Y(frcOran(d, false))]); ptsRj.push([X(d), Y(frcOran(d, true))]); }
-    s += S.cizgi(ptsOp, { renk: rej ? 'muted' : 'crit', w: rej ? 2 : 3, kesik: rej });
-    if (rej) s += S.cizgi(ptsRj, { renk: 'accent', w: 3 });
-    const px = X(g), py = Y(frc);
-    s += S.cizgi([[px, gy], [px, gy + gh]], { renk: 'accent', w: 1.4, kesik: true });
-    s += S.daire(px, py, 6, { dolgu: rej ? 'accent' : 'crit', renk: 'paper', w: 2 });
-    s += S.rozet(S.clamp(px, gx + 30, gx + gw - 30), py - 20, `${Math.round(frc)}%`, { dolgu: rej ? 'accent-soft' : 'crit-soft', renk: rej ? 'accent' : 'crit' });
+    // Düşüşün büyüklüğü ve süresi için kaynakta verilen üç dayanak.
+    const x = dar ? 28 : 334, y = dar ? 332 : 66, w = dar ? 320 : 278;
+    const X = d => x + w * d / 10;
+    const Y = d => y + (d < 1 ? d : Math.exp(-(d - 1) / 5)) * 104;
+    s += S.t(x, y - 38, 'FRC · schematic course', { c: 'b' });
+    s += S.t(x, y - 12, 'Baseline', kucuk({ renk: 'muted' }));
+    s += P(S, `M${X(7)} ${y}H${X(10)}v130H${X(7)}Z`, 'clin-soft', 'none', 0);
+    s += S.cizgi([ [x,y], [X(10),y] ], { renk: 'muted', kesik: true, w: 1.3 });
+    const pts = Array.from({length: 101}, (_, i) => [X(i / 10), Y(i / 10)]);
+    s += S.cizgi(pts, { renk: 'basic', w: 3 });
+    s += S.ok([ [x+4,y+5], [x+4,Y(1)-3] ], { renk: 'crit' });
+    s += S.t(X(1)+8, y+42, ['>30%', 'fall'], kucuk({ renk: 'crit' }));
+    s += S.cizgi([ [X(g),Y(g)], [X(g),y+130] ], { renk: 'muted', kesik: true, w: 1.3 });
+    s += S.daire(X(g), Y(g), 6, { dolgu: 'basic', renk: 'paper' });
+    s += S.t(x, y+150, 'Day 1 · greatest effect', kucuk({ renk: 'basic' }));
+    s += S.t(X(8.5), y+115, '7–10 days', orta({ renk: 'clin' }));
+    s += S.t(x, y+176, 'Effect of analgesia shown in the lung', kucuk({ renk: 'muted' }));
     return s;
   }
   VIZ.kl05a_frc = (el) => SEKIL.sahne(el, {
-    baslik: 'Diaphragm, atelectasis and FRC after upper abdominal surgery', vb: [640, 300], vbDar: [380, 500], hareket: true, sure: 8,
+    baslik: 'Diaphragm, atelectasis and FRC after upper abdominal surgery', vb: [640, 300], vbDar: [380, 524], hareket: true, sure: 8,
     secenek: { id: 'a', ad: 'Analgesia', liste: [{ d: 'opioid', ad: 'Systemic opioid' }, { d: 'rej', ad: 'Regional analgesia' }] },
-    param: [{ id: 'g', ad: 'Postoperative day', min: 0, max: 10, adim: 1, deger: 1, birim: ' d' }],
+    param: [{ id: 'g', ad: 'Day (0 = preoperative)', min: 0, max: 10, adim: 1, deger: 1, birim: '' }],
     ciz: frcCiz,
     metin: (p) => {
       if (p.g === 0) return 'Before surgery FRC is at baseline; upper abdominal and thoracic procedures close to the diaphragm cause diaphragmatic dysfunction and restrictive impairment. [[K7 s. 984]]';
@@ -178,7 +168,7 @@
     s += `<rect x="${S.f(xi)}" y="${by}" width="${S.f(xe - xi)}" height="10" rx="3" style="fill:var(--c-basic-soft);stroke:var(--c-basic)"/>`;
     s += S.t(bx, by - 6, 'Insp', kucuk({ renk: 'accent' })) + S.t(xe, by - 6, 'Expiration', { a: 'end', c: 'k', renk: 'basic' });
     const cxu = bx + (xe - bx) * (ph / T);
-    s += S.cizgi([[cxu, by - 3], [cxu, by + 13]], { renk: 'ink', w: 2.4 });
+    s += S.cizgi([ [cxu, by - 3], [cxu, by + 13]], { renk: 'ink', w: 2.4 });
     // ekspiratuvar akım–hacim eğrisi
     const gx = dar ? 52 : 330, gy = dar ? 312 : 40, gw = dar ? 300 : 290, gh = dar ? 136 : 178;
     const X = (v) => gx + ((8 - v) / 7) * gw, Y = (f) => gy + gh - f * gh * 0.92;
@@ -188,13 +178,13 @@
     s += S.t(gx + gw / 2, gy + gh + 34, 'Lung volume (larger to the left)', orta({ c: 'k m' }));
     if (+p.e > 0) s += S.cizgi(egri(ref), { renk: 'muted', w: 1.8, kesik: true });
     const pts = egri(st);
-    s += S.cizgi(pts.concat([[X(st.rv), Y(0)], [X(st.tlc), Y(0)]]), { renk: 'none', dolgu: 'basic-soft', w: 0 });
+    s += S.cizgi(pts.concat([ [X(st.rv), Y(0)], [X(st.tlc), Y(0)]]), { renk: 'none', dolgu: 'basic-soft', w: 0 });
     s += S.cizgi(pts, { renk: +p.e >= 3 ? 'crit' : +p.e ? 'warn' : 'ok', w: 3 });
-    [[st.tlc, 'TLC'], [st.rv, 'RV']].forEach(([v, ad]) => {
-      s += S.cizgi([[X(v), gy + gh], [X(v), gy + gh + 6]], { renk: 'ink', w: 1.6 });
+    [ [st.tlc, 'TLC'], [st.rv, 'RV']].forEach(([v, ad]) => {
+      s += S.cizgi([ [X(v), gy + gh], [X(v), gy + gh + 6]], { renk: 'ink', w: 1.6 });
       s += S.t(X(v), gy + gh + 19, ad, orta({ c: 'b k' }));
     });
-    if (+p.e > 0) [[ref.tlc], [ref.rv]].forEach(([v]) => { s += S.cizgi([[X(v), gy + gh - 6], [X(v), gy + gh]], { renk: 'muted', w: 1.4 }); });
+    if (+p.e > 0) [ [ref.tlc], [ref.rv]].forEach(([v]) => { s += S.cizgi([ [X(v), gy + gh - 6], [X(v), gy + gh]], { renk: 'muted', w: 1.4 }); });
     if (!insp) {
       const u = Math.min(1, (ph - Ti) / st.te), v = st.tlc - u * (st.tlc - st.rv);
       const f = u < 0.07 ? st.pk * (u / 0.07) : st.pk * Math.pow((1 - u) / 0.93, st.k);
@@ -202,7 +192,7 @@
     }
     if (+p.e > 0) s += S.t(gx + gw - 2, gy + 12, 'dashed: normal', { a: 'end', c: 'k m' });
     // eşik rozetleri
-    const ad = ['FEF₂₅–₇₅ <70%', 'FEV₁/FVC <70%', 'RV, TLC ↑'];
+    const ad = ['MMEF <70%', 'FEV₁/FVC ↓', 'RV, TLC ↑'];
     const ry = dar ? 506 : 284;
     ad.forEach((a, k) => {
       const on = st.cip[k];
@@ -242,15 +232,15 @@
     else if (m === 'agir') { c = 1; odem = 1; }
     const cx = dar ? 190 : 108, cy = dar ? 104 : 140, R = dar ? 78 : 88;
     let s = bronsKesit(S, cx, cy, R, { lum: Math.max(0.12, 1 - 0.68 * c - 0.15 * (odem - 0.4)), kas: c, odem, muk: m === 'agir' ? 0.9 : m === 'ige' ? 0.3 * c : 0 });
-    s += S.t(cx, cy + R + 20, c > 0.6 ? 'Lumen narrowed' : 'Lumen open', orta({ c: 'b k', renk: c > 0.6 ? 'crit' : 'ok' }));
+    s += S.t(dar ? cx-42 : cx, cy + R + 20, c > 0.6 ? 'Lumen narrowed' : 'Lumen open', orta({ c: 'b k', renk: c > 0.6 ? 'crit' : 'ok' }));
 
     const x0 = dar ? 12 : 236, y0 = dar ? 220 : 16, w = dar ? 356 : 392, H = dar ? 300 : 266;
     if (m === 'agir') return s + agirGrafik(S, t, x0, y0, w, H);
     // büyütme çizgileri
-    const zx = cx + R * 0.6, zy = cy - R * 0.62;
+    const zx = cx + R * 0.6, zy = cy + (dar ? 1 : -1) * R * 0.62;
     s += `<rect x="${S.f(zx - 9)}" y="${S.f(zy - 9)}" width="18" height="18" rx="3" style="fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3"/>`;
-    s += S.cizgi(dar ? [[zx - 9, zy + 9], [x0, y0]] : [[zx + 9, zy - 9], [x0, y0]], { renk: 'muted', w: 1, kesik: true });
-    s += S.cizgi(dar ? [[zx + 9, zy + 9], [x0 + w, y0]] : [[zx + 9, zy + 9], [x0, y0 + H]], { renk: 'muted', w: 1, kesik: true });
+    s += S.cizgi(dar ? [ [zx - 9, zy + 9], [zx - 9, y0]] : [ [zx + 9, zy - 9], [x0, y0]], { renk: 'muted', w: 1, kesik: true });
+    s += S.cizgi(dar ? [ [zx + 9, zy + 9], [x0 + w, y0]] : [ [zx + 9, zy + 9], [x0, y0 + H]], { renk: 'muted', w: 1, kesik: true });
     // doku katmanları
     const yE = y0 + 44, yS = yE + 34, yM = y0 + H - 70, yA = y0 + H - 24;
     s += `<rect x="${x0}" y="${y0}" width="${w}" height="${H}" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>`;
@@ -301,12 +291,12 @@
       s += S.t(mx + mr + 8, my + 6, 'Degranulation ⊣', kucuk({ renk: 'ok', c: 'b k' }));
       s += S.t(mx + mr + 8, my + 24, 'Sodium cromoglicate · nedocromil', kucuk({ renk: 'ok' }));
     }
-    if (m === 'ige' && deg > 0.3) s += S.t(x0 + w * 0.5, yM - 10, 'Histamine · LT C/D/E · PAF · PG', kucuk({ renk: 'clin' }));
+    if (m === 'ige' && deg > 0.3) s += S.t(x0 + w * 0.49, yM - 24, 'Mediator release', kucuk({ renk: 'clin' }));
     // vagal yay ve sinir uçları
     const nx = x0 + w * 0.68, ex = x0 + w * 0.8;
     if (m === 'vagal' || m === 'ipra') {
-      const aff = [[nx, yE + 6], [nx - 4, yS + 30], [nx + 6, yM - 8], [nx - 2, y0 + H - 4]];
-      const eff = [[ex + 8, y0 + H - 4], [ex + 4, yA - 6], [ex, yM + 4]];
+      const aff = [ [nx, yE + 6], [nx - 4, yS + 30], [nx + 6, yM - 8], [nx - 2, y0 + H - 4]];
+      const eff = [ [ex + 8, y0 + H - 4], [ex + 4, yA - 6], [ex, yM + 4]];
       s += S.cizgi(aff, { renk: 'basic', w: 2.4 }) + S.cizgi(eff, { renk: 'basic', w: 2.4 });
       s += S.daire(ex, yM + 4, 5, { dolgu: 'basic', renk: 'basic', w: 1 });
       s += S.akis(aff, t, { renk: 'accent', n: 2, hiz: 0.5, r: 3.4 }) + S.akis(eff, t, { renk: 'accent', n: 2, hiz: 0.6, r: 3.4 });
@@ -318,8 +308,8 @@
       }
       if (m === 'ipra') {
         s += P(S, `M${ex - 30} ${yM - 4} l12 12 M${ex - 18} ${yM - 4} l-12 12`, 'none', 'ok', 3);
-        s += S.t(ex - 34, yM - 12, 'Muscarinic block', { a: 'end', c: 'b k', renk: 'ok' });
-      } else s += S.t(ex - 12, yM - 10, 'ACh → cGMP ↑', { a: 'end', c: 'b k', renk: 'crit' });
+        s += S.t(nx - 12, yM - 12, 'Muscarinic block', { a: 'end', c: 'b k', renk: 'ok' });
+      } else s += S.t(nx - 12, yM - 10, 'ACh → cGMP ↑', { a: 'end', c: 'b k', renk: 'crit' });
     }
     if (m === 'b2') {
       for (let k = 0; k < 6; k++) {
@@ -327,21 +317,21 @@
         s += S.daire(dx, S.lerp(y0 + 14, yM + 2, u), 3.4, { dolgu: 'ok', renk: 'paper', w: 0.8 });
       }
       s += S.t(x0 + w * 0.42, y0 + 30, 'β₂-agonist (inhale)', kucuk({ renk: 'ok', c: 'b k' }));
-      s += S.t(x0 + w * 0.68, yM - 26, ['Adenylyl cyclase → cAMP ↑', 'Theophylline: PDE ⊣ → cAMP breakdown ↓'], { a: 'middle', c: 'k', renk: 'ok', lh: 16 });
+      s += S.t(x0 + w * 0.67, yM - 40, ['Adenylyl cyclase → cAMP ↑', 'Theophylline → breakdown ↓'], { a: 'middle', c: 'k', renk: 'ok', lh: 16 });
     }
     if (m === 'ster') {
-      s += S.t(x0 + w * 0.62, yS + 26, ['Glucocorticoid:', 'oedema and inflammation ↓', '(effect within a few hours)'], { a: 'middle', c: 'k', renk: 'ok', lh: 16 });
+      s += S.t(x0 + w * 0.66, yS + 40, ['Glucocorticoid:', 'oedema and inflammation ↓', '(effect within a few hours)'], { a: 'middle', c: 'k', renk: 'ok', lh: 16 });
     }
     return s;
   }
   /* ağır atak: PaCO2 seyri (şematik) */
   function agirGrafik(S, t, x0, y0, w, H) {
     let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${H}" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>`;
-    const gx = x0 + 44, gy = y0 + 34, gw = w - 64, gh = H - 96;
+    const gx = x0 + 67, gy = y0 + 34, gw = w - 87, gh = H - 96;
     const X = (u) => gx + u * gw, Y = (v) => gy + gh - v * gh;
     s += S.t(x0 + 12, y0 + 20, 'PaCO₂ as the attack continues (schematic)', { c: 'b k' });
     s += `<path d="M${gx} ${gy}V${gy + gh}H${gx + gw}" class="sk-eksen"/>`;
-    s += S.cizgi([[gx, Y(0.5)], [gx + gw, Y(0.5)]], { renk: 'muted', w: 1.4, kesik: true });
+    s += S.cizgi([ [gx, Y(0.5)], [gx + gw, Y(0.5)]], { renk: 'muted', w: 1.4, kesik: true });
     s += S.t(gx - 6, Y(0.5) + 4, 'Normal', { a: 'end', c: 'k m' });
     s += `<rect x="${S.f(X(0.62))}" y="${gy}" width="${S.f(X(1) - X(0.62))}" height="${gh}" style="fill:var(--crit-soft);opacity:.6"/>`;
     const f = (u) => u < 0.3 ? 0.5 - 0.6 * u : u < 0.55 ? 0.32 : 0.32 + Math.pow((u - 0.55) / 0.45, 1.4) * 0.55;
@@ -349,10 +339,10 @@
     s += S.cizgi(pts, { renk: 'crit', w: 3 });
     const u = Math.min(1, t / 6);
     s += S.daire(X(u), Y(f(u)), 6, { dolgu: 'crit', renk: 'paper', w: 2 });
-    s += S.t(X(0.2), Y(0.22), ['Tachypnoea →', 'hypocapnia'], { a: 'middle', c: 'k', renk: 'basic', lh: 15 });
+    s += S.t(X(0.22), Y(0.20), ['Tachypnoea →', 'hypocapnia'], { a: 'middle', c: 'k', renk: 'basic', lh: 15 });
     s += S.t(X(0.32), gy + 16, ['Muscle fatigue →', 'normal/high PaCO₂'], { a: 'middle', c: 'b k', renk: 'crit', lh: 15 });
     s += S.t(gx + gw, gy + gh + 18, 'Duration of attack →', { a: 'end', c: 'k m' });
-    s += S.t(x0 + 12, y0 + H - 14, 'Pulsus paradoxus · ECG signs of right ventricular strain', kucuk({ renk: 'warn' }));
+    s += S.t(x0 + 12, y0 + H - 14, 'Pulsus paradoxus · right ventricular load', kucuk({ renk: 'warn' }));
     return s;
   }
   VIZ.kl05a_astim = (el) => SEKIL.sahne(el, {
@@ -368,24 +358,24 @@
   function preopYer(dar) {
     if (!dar) return {
       bas: { k: 'kutu', x: 222, y: 6, w: 196, h: 32, yazi: 'Asthmatic patient · surgery' },
-      d1: { k: 'elmas', x: 320, y: 88, hw: 104, hh: 38, yazi: ['Emergency surgery +', 'active bronchospasm?'] },
-      e1: { k: 'kutu', x: 8, y: 62, w: 172, h: 52, yazi: ['O₂ + aerosol β₂ +', 'IV glucocorticoid'], renk: 'crit' },
-      e2: { k: 'kutu', x: 8, y: 140, w: 172, h: 52, yazi: ['ABG: severity and response;', 'hypercapnia = air trapping'], renk: 'crit' },
-      d2: { k: 'elmas', x: 320, y: 178, hw: 104, hh: 38, yazi: ['Controlled?', 'no wheeze/dyspnoea'] },
+      d1: { k: 'elmas', x: 320, y: 88, hw: 104, hh: 38, yazi: ['Emergency surgery +', 'bronchospasm?'] },
+      e1: { k: 'kutu', x: 8, y: 62, w: 172, h: 52, yazi: ['O₂ + β₂-agonist', '+ IV steroid'], renk: 'crit' },
+      e2: { k: 'kutu', x: 8, y: 140, w: 172, h: 52, yazi: ['Assess severity', 'and response by ABG'], renk: 'crit' },
+      d2: { k: 'elmas', x: 320, y: 178, hw: 104, hh: 38, yazi: 'Controlled?' },
       o1: { k: 'kutu', x: 460, y: 152, w: 172, h: 52, yazi: ['Bronchodilator regimen;', 'radiograph + PFT (compare)'], renk: 'warn' },
       d3: { k: 'elmas', x: 320, y: 268, hw: 104, hh: 38, yazi: ['Prednisone', '>5 mg/day?'] },
       s1: { k: 'kutu', x: 460, y: 242, w: 172, h: 52, yazi: ['Supplemental glucocorticoid;', 'taper over 1–2 days'], renk: 'warn' },
-      son: { k: 'kutu', x: 210, y: 322, w: 220, h: 32, yazi: 'Continue bronchodilator → surgery', renk: 'ok' }
+      son: { k: 'kutu', x: 195, y: 322, w: 250, h: 32, yazi: 'Continue bronchodilator → surgery', renk: 'ok' }
     };
     return {
       bas: { k: 'kutu', x: 8, y: 6, w: 200, h: 32, yazi: 'Asthmatic patient · surgery' },
-      d1: { k: 'elmas', x: 108, y: 86, hw: 96, hh: 40, yazi: ['Emergency surgery +', 'active bronchospasm?'] },
-      e1: { k: 'kutu', x: 240, y: 50, w: 114, h: 72, yazi: ['O₂ + aerosol', 'β₂ + IV', 'glukokortikoid'], renk: 'crit' },
-      e2: { k: 'kutu', x: 240, y: 136, w: 114, h: 72, yazi: ['ABG: severity', 'and response;', 'hypercapnia!'], renk: 'crit' },
-      d2: { k: 'elmas', x: 108, y: 262, hw: 96, hh: 40, yazi: ['Controlled?', 'no wheeze/dyspnoea'] },
-      o1: { k: 'kutu', x: 240, y: 226, w: 114, h: 72, yazi: ['Bronchodilator', 'optimize;', 'CXR + PFTs'], renk: 'warn' },
+      d1: { k: 'elmas', x: 108, y: 86, hw: 96, hh: 40, yazi: ['Emergency surgery +', 'bronchospasm?'] },
+      e1: { k: 'kutu', x: 247, y: 50, w: 128, h: 72, yazi: ['O₂ + aerosol', 'β₂-agonist', '+ IV steroid'], renk: 'crit' },
+      e2: { k: 'kutu', x: 247, y: 136, w: 128, h: 72, yazi: ['Track response', 'with ABG'], renk: 'crit' },
+      d2: { k: 'elmas', x: 108, y: 262, hw: 96, hh: 40, yazi: 'Controlled?' },
+      o1: { k: 'kutu', x: 247, y: 226, w: 128, h: 72, yazi: ['Adjust', 'treatment', 'CXR + PFT'], renk: 'warn' },
       d3: { k: 'elmas', x: 108, y: 370, hw: 96, hh: 40, yazi: ['Prednisone', '>5 mg/day?'] },
-      s1: { k: 'kutu', x: 240, y: 334, w: 114, h: 72, yazi: ['Supplemental gluco-', 'kortikoid;', 'taper over 1–2 days'], renk: 'warn' },
+      s1: { k: 'kutu', x: 247, y: 334, w: 128, h: 72, yazi: ['Extra steroid', 'over 1–2 days', 'azalt'], renk: 'warn' },
       son: { k: 'kutu', x: 8, y: 440, w: 346, h: 34, yazi: 'Continue bronchodilator → surgery', renk: 'ok' }
     };
   }
@@ -403,22 +393,22 @@
       E.push({ id: 'd2-o1', a: [1], p: [kc(d2, 'r'), kc(o1, 'l')], ad: 'No' });
       E.push({ id: 'o1-d2', a: [1], p: [kc(o1, 'u'), [o1.x + o1.w / 2, d2.y - 54], [d2.x + 50, d2.y - 54], [d2.x + 50, d2.y - 22]] });
       E.push({ id: 'd3-s1', a: [2], p: [kc(d3, 'r'), kc(s1, 'l')], ad: 'Yes' });
-      E.push({ id: 's1-son', a: [2, 3], p: [kc(s1, 'a'), [s1.x + s1.w / 2, son.y + son.h / 2], kc(son, 'r')] });
-      E.push({ id: 'e2-son', a: [0, 3], p: [kc(e2, 'a'), [e2.x + e2.w / 2, son.y + son.h / 2], kc(son, 'l')] });
+      E.push({ id: 's1-son', a: [2], p: [kc(s1, 'a'), [s1.x + s1.w / 2, son.y + son.h / 2], kc(son, 'r')] });
+      E.push({ id: 'e2-son', a: [0], p: [kc(e2, 'a'), [e2.x + e2.w / 2, son.y + son.h / 2], kc(son, 'l')] });
     } else {
       E.push({ id: 'd1-e1', a: [0], p: [kc(d1, 'r'), [e1.x - 4, d1.y]], ad: 'Yes' });
       E.push({ id: 'e1-e2', a: [0], p: [kc(e1, 'a'), kc(e2, 'u')] });
       E.push({ id: 'd2-o1', a: [1], p: [kc(d2, 'r'), [o1.x - 4, d2.y]], ad: 'No' });
       E.push({ id: 'o1-d2', a: [1], p: [kc(o1, 'u'), [o1.x + o1.w / 2, o1.y - 10], [d2.x + 74, o1.y - 10], [d2.x + 74, d2.y - 12]] });
       E.push({ id: 'd3-s1', a: [2], p: [kc(d3, 'r'), [s1.x - 4, d3.y]], ad: 'Yes' });
-      E.push({ id: 's1-son', a: [2, 3], p: [kc(s1, 'a'), [s1.x + s1.w / 2, son.y]] });
+      E.push({ id: 's1-son', a: [2], p: [kc(s1, 'a'), [s1.x + s1.w / 2, son.y]] });
     }
     E.push({ id: 'd1-d2', a: [1, 2, 3], p: [kc(d1, 'a'), kc(d2, 'u')], ad: 'No' });
     E.push({ id: 'd2-d3', a: [2, 3], p: [kc(d2, 'a'), kc(d3, 'u')], ad: 'Yes' });
-    E.push({ id: 'd3-son', a: [2, 3], p: [kc(d3, 'a'), dar ? [d3.x, son.y] : kc(son, 'u')], ad: 'No' });
+    E.push({ id: 'd3-son', a: [3], p: [kc(d3, 'a'), dar ? [d3.x, son.y] : kc(son, 'u')], ad: 'No' });
     return E;
   }
-  const PR_DUGUM = [['bas', 'd1', 'e1', 'e2'], ['bas', 'd1', 'd2', 'o1'], ['d2', 'd3', 's1'], ['d3', 's1', 'son', 'e2']];
+  const PR_DUGUM = [ ['bas', 'd1', 'e1', 'e2'], ['bas', 'd1', 'd2', 'o1'], ['d2', 'd3', 's1', 'son'], ['d3', 'son']];
   function preopCiz(S, i, t) {
     const N = preopYer(S.dar), E = preopKenar(N, S.dar);
     let s = '';
@@ -435,10 +425,10 @@
     Object.entries(N).forEach(([id, n]) => {
       const on = PR_DUGUM[i].includes(id);
       const col = n.renk || 'accent';
-      const op = on ? 1 : 0.45;
+      const op = on ? 1 : 0.83;
       if (n.k === 'elmas') {
         s += `<g opacity="${op}">` + P(S, `M${n.x} ${n.y - n.hh} L${n.x + n.hw} ${n.y} L${n.x} ${n.y + n.hh} L${n.x - n.hw} ${n.y}Z`, on ? 'accent-soft' : 'paper', on ? 'accent' : 'line', on ? 2.2 : 1.5);
-        s += S.t(n.x, n.y - 3, n.yazi, { a: 'middle', c: 'k', lh: 16 }) + '</g>';
+        s += S.t(n.x, n.y + (Array.isArray(n.yazi) ? -3 : 5), n.yazi, { a: 'middle', c: 'k', lh: 16 }) + '</g>';
       } else {
         s += `<g opacity="${op}">` + S.kutu(n.x, n.y, n.w, n.h, { dolgu: on ? col + '-soft' : 'paper', renk: on ? col : 'line', w: on ? 2 : 1.4, r: 10, yazi: n.yazi, yc: 'k', lh: 17 }) + '</g>';
       }
@@ -446,7 +436,7 @@
     return s;
   }
   VIZ.kl05a_preop = (el) => SEKIL.adim(el, {
-    baslik: 'Preoperative decision pathway in the asthmatic patient', vb: [640, 362], vbDar: [360, 484], oto: false, hareket: true,
+    baslik: 'Preoperative decision pathway in the asthmatic patient', vb: [640, 362], vbDar: [380, 484], oto: false, hareket: true,
     adimlar: [
       { ad: 'Emergency surgery', metin: 'A patient presenting for emergency surgery with active bronchospasm is treated intensively: supplemental O₂, an aerosolised β₂-agonist and IV glucocorticoid can markedly improve lung function within a few hours. ABG shows severity and response; even mild hypercapnia is a sign of severe air trapping. [[K7 s. 991]]', ciz: (S, t) => preopCiz(S, 0, t) },
       { ad: 'Control', metin: 'The elective patient should have no or only minimal dyspnoea, wheezing and cough, and resolution of a recent exacerbation should be confirmed by auscultation. If not, the bronchodilator regimen is optimised; the radiograph (hyperinflation) and expiratory PFTs are compared with previous measurements. [[K7 s. 990]]', ciz: (S, t) => preopCiz(S, 1, t) },
@@ -456,74 +446,107 @@
   });
 
   /* ---------- 5) İntraoperatif bronkospazm: basınç, akım ve CO2 izleri ---------- */
-  const KP = { n: { R: 1, tau: 0.3, tc: 0.07 }, hafif: { R: 2, tau: 0.62, tc: 0.32 }, agir: { R: 3.4, tau: 1.2, tc: 0.75 }, ted: { R: 1.6, tau: 0.48, tc: 0.2 } };
-  function kpDeger(o, ie, tt) {
-    const Ti = 1, Te = ie * Ti, T = Ti + Te, ph = ((tt % T) + T) % T;
-    const pk = 0.42 + o.R * 0.13, F0 = Math.min(1, 0.3 / o.tau);
-    const co2 = (x) => (1 - Math.exp(-x / o.tc)) * (o.tc < 0.1 ? 0.86 + 0.02 * x : 0.9);
-    let paw, akim, c;
-    if (ph < 0.8) { paw = 0.06 + o.R * 0.13 + 0.36 * (ph / 0.8); akim = 0.5; }
-    else if (ph < Ti) { paw = 0.42 + (pk - 0.42) * Math.exp(-(ph - 0.8) / 0.03); akim = 0; }
-    else { paw = 0.06 + 0.36 * Math.exp(-(ph - Ti) / 0.08); akim = -F0 * Math.exp(-(ph - Ti) / o.tau); }
-    if (ph < Ti) c = ph < 0.12 ? co2(Te) * (1 - ph / 0.12) : 0;
-    else c = co2(ph - Ti);
-    return { paw, akim, c, pk, son: Math.exp(-Te / o.tau) };
+  // Boyutsuz çizim katsayıları. Yatay eksende bir soluk ve sonraki inspirasyon başlangıcı.
+  const KP = {
+    agir: { ad: 'Severe bronchospasm', daralma: 0.82, sure: 1 },
+    uzun: { ad: 'Severe · long expiration', daralma: 0.82, sure: 1.85 },
+    hafif: { ad: 'Mild obstruction', daralma: 0.4, sure: 1 },
+    ted: { ad: 'After treatment', daralma: 0.18, sure: 1 },
+    n: { ad: 'Normal', daralma: 0, sure: 1 }
+  };
+  const inspAkim = 0.8, inspSure = 0.49, tidalHacim = inspAkim * inspSure;
+  const zamanSabiti = d => 0.17 + 0.63 * d;
+  function dalga(u, d, te) {
+    const bas = 0.62, son = bas + te;
+    const zirve = 0.57 + 0.46 * d;
+    const gaz = x => {
+      const a = Math.max(0, x - 0.055);
+      return (1 - Math.exp(-a / (0.038 + d * d * 0.84))) * (0.83 + 0.055 * a);
+    };
+    if (u < bas || u >= son) {
+      const v = u >= son ? u - son : u;
+      return [v < inspSure ? zirve - 0.28 + v * 0.28 / inspSure : 0.42,
+        v < inspSure ? inspAkim : 0, gaz(te) * Math.max(0, 1 - v / 0.055)];
+    }
+    const x = u - bas, tau = zamanSabiti(d);
+    // Ekspirasyon sonunda tidal hacmin exp(−te/τ) kadarı içeride kalır.
+    return [0.04 + 0.38 * Math.exp(-x / 0.025),
+      -tidalHacim / tau * Math.exp(-x / tau), gaz(x)];
   }
   function kapnoCiz(S, t, p) {
-    const dar = S.dar, o = KP[p.a], ie = p.ie, pen = 10;
-    const tx = dar ? 58 : 104, tw = (dar ? 368 : 622) - tx;
-    const rows = dar ? [{ y: 22, h: 96 }, { y: 150, h: 112 }, { y: 296, h: 96 }] : [{ y: 16, h: 78 }, { y: 118, h: 92 }, { y: 234, h: 78 }];
-    const X = (tt) => tx + (tt / pen) * tw;
-    const ad = dar ? ['Paw', 'Flow', 'CO₂'] : [['Airway', 'pressure'], ['Flow'], ['CO₂']];
-    const renk = ['warn', 'basic', 'ok'];
-    let s = '';
-    const yZ = [(v) => rows[0].y + rows[0].h - v * rows[0].h, (v) => rows[1].y + rows[1].h * 0.42 - v * rows[1].h * 0.42, (v) => rows[2].y + rows[2].h - v * rows[2].h];
-    rows.forEach((r, k) => {
-      s += `<rect x="${tx}" y="${r.y}" width="${S.f(tw)}" height="${r.h}" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>`;
-      s += S.t(dar ? 6 : 12, r.y + r.h / 2 - (Array.isArray(ad[k]) && ad[k].length > 1 ? 4 : -4), ad[k], { c: 'b k', renk: renk[k], lh: 16 });
+    const { daralma: d, sure: te } = KP[p.a];
+    const dar = S.dar, son = 0.62 + te, toplam = son + 0.13;
+    const an = toplam * (t / 8), nefes = an < 0.62 || an >= son;
+    const cx = dar ? 82 : 98, cy = dar ? 82 : 134;
+    let s = bronsKesit(S, cx, cy, dar ? 66 : 79, {
+      lum: 1 - d * 0.87, kas: d, odem: d, muk: 0
     });
-    s += S.cizgi([[tx, yZ[1](0)], [tx + tw, yZ[1](0)]], { renk: 'line', w: 1 });
-    const iz = (oo, k, alan) => { const pts = []; for (let j = 0; j <= 400; j++) { const tt = (j / 400) * pen; pts.push([X(tt), yZ[k](kpDeger(oo, ie, tt)[alan])]); } return pts; };
-    if (p.a !== 'n') s += S.cizgi(iz(KP.n, 2, 'c'), { renk: 'muted', w: 1.5, kesik: true });
-    s += S.cizgi(iz(o, 0, 'paw'), { renk: 'warn', w: 2.4 });
-    s += S.cizgi(iz(o, 1, 'akim'), { renk: 'basic', w: 2.4 });
-    s += S.cizgi(iz(o, 2, 'c'), { renk: 'ok', w: 2.6 });
-    // tepe ve plato çizgileri
-    const v0 = kpDeger(o, ie, 0);
-    s += S.cizgi([[tx, yZ[0](v0.pk)], [tx + tw, yZ[0](v0.pk)]], { renk: 'crit', w: 1.2, kesik: true });
-    s += S.cizgi([[tx, yZ[0](0.42)], [tx + tw, yZ[0](0.42)]], { renk: 'basic', w: 1.2, kesik: true });
-    const T = 1 + ie;
-    s += S.t(X(Math.min(T + 1.1, pen - 1.2)) + 44, yZ[0](v0.pk) - 4, 'Peak', kucuk({ renk: 'crit', c: 'b k' }));
-    s += S.t(X(Math.min(T + 1.1, pen - 1.2)) + 44, yZ[0](0.42) + 14, 'Plateau', kucuk({ renk: 'basic', c: 'b k' }));
-    // tamamlanmayan ekshalasyon
-    const eksik = v0.son > 0.12;
-    for (let tt = T; tt < pen; tt += T) {
-      const v = kpDeger(o, ie, tt - 0.001);
-      if (eksik) s += S.daire(X(tt), yZ[1](v.akim), 5, { dolgu: 'crit-soft', renk: 'crit', w: 2 });
+    const lx = dar ? 262 : cx, ly = dar ? 36 : 252;
+    s += S.t(lx, ly, 'Bronchiolar lumen', orta({ c: 'k m' }));
+    s += S.t(lx, ly+24, d > 0.6 ? 'Marked narrowing' : d ? 'Partial narrowing' : 'Open', orta({ c: 'b', renk: d > 0.6 ? 'crit' : 'clin' }));
+    const faz = nefes ? 'Inspiration' : 'Expiration';
+    s += S.t(lx, ly+61, faz, orta({ c: 'b k', renk: nefes ? 'basic' : 'clin' }));
+    const akim = dalga(an,d,te)[1];
+    const yol = [ [lx-66,ly+82], [lx+66,ly+82] ];
+    s += S.cizgi(yol, { renk: 'line' });
+    if (akim) {
+      const mesafe = nefes ? an : -1.5 * (1 - Math.exp(-(an-0.62)/zamanSabiti(d)));
+      s += S.akis(yol, 3 + mesafe, { renk: nefes ? 'basic' : 'clin', n: 5, hiz: 1 });
     }
-    s += S.t(tx + tw - 8, rows[1].y + rows[1].h - 8, eksik ? 'Exhalation incomplete' : 'Flow falls to zero', { a: 'end', c: 'b k', renk: eksik ? 'crit' : 'ok' });
-    if (p.a !== 'n') s += S.t(tx + tw - 8, rows[2].y + 18, 'Delayed ETCO₂ rise', { a: 'end', c: 'b k', renk: p.a === 'agir' ? 'crit' : 'warn' });
-    // tarama imleci
-    const ct = (t * 1.4) % pen, cxp = X(ct);
-    s += `<rect x="${S.f(cxp)}" y="${rows[0].y}" width="${S.f(Math.min(14, tx + tw - cxp))}" height="${rows[2].y + rows[2].h - rows[0].y}" style="fill:var(--paper);opacity:.85"/>`;
-    const v = kpDeger(o, ie, ct);
-    s += S.daire(cxp, yZ[0](v.paw), 4, { dolgu: 'warn', renk: 'paper', w: 1.4 }) + S.daire(cxp, yZ[1](v.akim), 4, { dolgu: 'basic', renk: 'paper', w: 1.4 }) + S.daire(cxp, yZ[2](v.c), 4, { dolgu: 'ok', renk: 'paper', w: 1.4 });
-    s += S.t(tx + tw, rows[2].y + rows[2].h + 20, `Time →   I:E = 1:${String(ie)}`, { a: 'end', c: 'k m' });
-    return s;
+    const x = dar ? 16 : 222, w = S.w - x - 18, y = dar ? 204 : 54;
+    const X = u => x + w * u / toplam;
+    const stop = X(son), start = X(0.62);
+    const Y = (k,v) => y + [90, 167, 342][k] - [82, 32, 97][k] * v;
+    const cols = ['accent','basic','clin'];
+    s += S.t((x+start)/2, y-16, 'Insp.', orta({ renk:'basic' }));
+    s += S.t((start+stop)/2, y-16, 'Expiration', orta({ renk:'clin', c:'b k' }));
+    s += P(S, `M${start} ${y}H${stop}v342H${start}Z`, 'clin-soft', 'none', 0, 0.42);
+    for (const a of [start,stop]) s += S.cizgi([ [a,y], [a,y+342] ], { renk:'muted', kesik:true, w:1 });
+    const zaman = Array.from({ length: 241 }, (_,i) => toplam*i/240);
+    for (const a of [inspSure,0.62,son]) zaman.push(a-0.0001,a);
+    zaman.sort((a,b) => a-b);
+    const iz = z => zaman.map(u => dalga(u,z,te));
+    const aktif = iz(d), normal = iz(0);
+    const nokta = dalga(an,d,te);
+    ['Pressure','Flow','CO₂'].forEach((ad,k) => {
+      const taban = Y(k,0);
+      s += S.cizgi([ [x,taban], [x+w,taban] ], { renk:'muted', w:1 });
+      const pts = veri => veri.map((v,i) => [X(zaman[i]), Y(k,v[k])]);
+      const egri = pts(aktif);
+      if (k === 2) s += P(S, S.d(egri)+`V${taban}H${x}Z`, 'clin', 'none', 0, 0.12);
+      if (d) s += S.cizgi(pts(normal), { renk:'muted', kesik:true, w:1.7 });
+      s += S.cizgi(egri, { renk:cols[k], w:3 });
+      s += S.t(k ? x : stop-10, y+[24,119,241][k], ad, { a:k ? 'start' : 'end', c:'b k', renk:cols[k] });
+    });
+    for (const [v,ad] of [ [0.57+0.46*d,'Peak'], [0.42,'Plateau'] ]) {
+      const h = Y(0,v);
+      s += S.cizgi([ [X(inspSure),h], [start+12,h] ], { renk:'accent', kesik:true, w:1.4 });
+      s += S.t(start+18,h+(ad==='Peak' ? -1 : 9),ad,kucuk());
+    }
+    if (p.a === 'agir') {
+      s += S.daire(stop,Y(1,dalga(son-0.001,d,te)[1]),5,{renk:'crit',dolgu:'paper',w:2.4});
+      s += S.t(stop-4,y+220,'Flow continues',{a:'end',c:'b k',renk:'crit'});
+    }
+    const cursor = X(an);
+    s += S.cizgi([ [cursor,y], [cursor,y+342] ], {renk:'ink',w:1.1,soluk:true});
+    nokta.forEach((v,k) => { s += S.daire(cursor,Y(k,v),5,{dolgu:cols[k],renk:'paper'}); });
+    if (d) {
+      s += S.cizgi([ [x,y+366], [x+30,y+366] ],{renk:'muted',kesik:true});
+      s += S.t(x+38,y+371,'Normal',kucuk({renk:'muted'}));
+    }
+    return s + S.t(x+w,y+371,'Time →',{a:'end',c:'k m'});
   }
   VIZ.kl05a_kapno = (el) => SEKIL.sahne(el, {
-    baslik: 'Intraoperative bronchospasm: monitor traces and expiratory time', vb: [640, 340], vbDar: [380, 420], hareket: true, sure: 50,
-    secenek: { id: 'a', ad: 'Condition', liste: [{ d: 'n', ad: 'Normal' }, { d: 'hafif', ad: 'Mild obstruction' }, { d: 'agir', ad: 'Severe bronchospasm' }, { d: 'ted', ad: 'After treatment' }] },
-    param: [{ id: 'ie', ad: 'Expiratory time (I:E = 1:x)', min: 2, max: 4, adim: 0.5, deger: 2, birim: '' }],
+    baslik: 'Bronchiolar lumen and three monitor traces for the same breath',
+    vb: [640,442], vbDar: [380,590], hareket: true, sure: 8,
+    secenek: { id:'a', ad:'Condition', liste:Object.entries(KP).map(([d,o]) => ({d,ad:o.ad})) },
     ciz: kapnoCiz,
-    metin: (p) => {
-      const o = KP[p.a], eksik = Math.exp(-p.ie / o.tau) > 0.12;
-      if (p.a === 'n') return 'The normal condition is a schematic reference to compare with the delayed ETCO₂ rise in obstruction. Heated, humidified gases are given when possible. [[K7 s. 992]]';
-      if (p.a === 'hafif') return 'Expiratory obstruction is seen as a delayed rise of ETCO₂ on the capnogram; the severity of obstruction is generally inversely proportional to the rate of ETCO₂ rise. [[K7 s. 992–993]]';
-      if (p.a === 'agir') return (eksik
-        ? 'In severe bronchospasm peak pressure rises (plateau may be unchanged), exhaled tidal volume falls and exhalation is not completed. Prolong the expiratory time: a tidal volume of 6 mL/kg and a long expiration may help avoid air trapping. '
-        : 'As expiration is prolonged, flow may fall to zero; a long expiration with a tidal volume of 6 mL/kg may help equalise gas distribution and avoid air trapping. A rise in PaCO₂ is accepted if there is no contraindication. ') + '[[K7 s. 981]][[K7 s. 992–993]]';
-      return 'Treatment: the volatile agent concentration is increased and an aerosolised bronchodilator is given; a low-dose adrenaline infusion is used in resistant cases and IV hydrocortisone in steroid-responsive patients. The figure shows reduced resistance (schematic). [[K7 s. 993]]';
-    }
+    metin: p => ({
+      agir: 'Peak pressure may rise while plateau pressure remains unchanged. [[K7 s. 993]] The red ring marks ongoing expiratory flow at the start of the next breath. [[K7 s. 992]]',
+      uzun: 'More time is allowed for expiration at the same degree of narrowing. [[K7 s. 992]] Prolonged expiration and a tidal volume of 6 mL/kg may reduce air trapping. [[K7 s. 992]]',
+      hafif: 'The CO₂ curve rises more slowly than the dashed line. The slower the rise, the more severe the obstruction tends to be. [[K7 s. 992–993]]',
+      ted: 'The traces show possible partial improvement after increasing the volatile agent concentration and giving an aerosolised bronchodilator. [[K7 s. 993]]',
+      n: 'The normal breath is shown for comparison. Obstruction delays the rise of the capnogram. [[K7 s. 992–993]]'
+    })[p.a]
   });
 })();

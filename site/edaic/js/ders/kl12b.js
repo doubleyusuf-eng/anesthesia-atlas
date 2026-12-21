@@ -11,7 +11,7 @@
       noktalar:[
         nokta(464,289,'Masa kırığı','Hasta sırtüstü yerleştirilirken iliak krest masanın kırılma noktası üzerine getirilir. [[K7 s. 1311]]'),
         nokta(451,223,'İliak krest hizası','Masaya ekstansiyon verildiğinde iliak krest ile kosta kenarı arasındaki mesafe artar, ancak bele aşırı yük bindirilmemelidir. [[K7 s. 1311]]'),
-        nokta(53,483,'Baş ucu','Ameliyat alanını yatay hale getirmek için masaya ayrıca baş aşağı eğim verilir. [[K7 s. 1311–1312]]')
+        nokta(80,471,'Baş ucu','Ameliyat alanını yatay hale getirmek için masaya ayrıca baş aşağı eğim verilir. [[K7 s. 1311–1312]]')
       ]}]
   });
   VIZ.kl12b_trend = el => SEKIL.cizim(el, {
@@ -19,8 +19,8 @@
     giris:'Baş ve boynun konumunu inceleyin, ardından ekstübasyonda hangi bulgunun önem kazanacağını düşünün. [[K7 s. 1314]]',
     gorunumler:[{ad:'Yandan',resim:'img/klinik/12b-trendelenburg.webp',en:1024,boy:1024,
       noktalar:[
-        nokta(143,745,'Baş ve göz','Dik Trendelenburg göz içi basıncını artırabilir ve iskemik optik nöropati veya retina dekolmanına bağlı görme kaybı bildirilmiştir. [[K7 s. 1314]]'),
-        nokta(201,738,'Boyun ve hava yolu','Baş-boyun dokularındaki ödem üst hava yolunu etkileyebilir ve ekstübasyondan sonra solunum sıkıntısı gelişebilir. [[K7 s. 1314]]'),
+        nokta(122,718,'Baş ve göz','Dik Trendelenburg göz içi basıncını artırabilir ve iskemik optik nöropati veya retina dekolmanına bağlı görme kaybı bildirilmiştir. [[K7 s. 1314]]'),
+        nokta(200,741,'Boyun ve hava yolu','Baş-boyun dokularındaki ödem üst hava yolunu etkileyebilir ve ekstübasyondan sonra solunum sıkıntısı gelişebilir. [[K7 s. 1314]]'),
         nokta(800,387,'Masanın eğimi','Pelvisin görülmesi için sıklıkla 30°’yi aşan baş aşağı eğim kullanılır ve bu pozisyonda geçen süre cerraha bildirilmelidir. [[K7 s. 1314]]')
       ]}]
   });
@@ -69,7 +69,7 @@
     let s = S.t(x, y, o.ad, {c: 'k b'}) + S.kutu(x, y + 10, w, 12, {dolgu: 'chip', renk: 'line', r: 6});
     if (o.bant) s += S.kutu(X(o.bant[0]), y + 10, X(o.bant[1]) - X(o.bant[0]), 12, {dolgu: (o.br || 'ok') + '-soft', renk: o.br || 'ok', r: 6});
     (o.isaret || []).forEach(v => { s += S.cizgi([ [X(v), y + 24], [X(v), y + 29] ], {renk: 'muted', w: 1.2}) + S.t(X(v), y + 44, yaz(v), {a: 'middle', c: 'k m'}); });
-    if (o.ok) s += S.ok([ [X(o.ok[0]), y + 4], [X(o.ok[1]), y + 4] ], {renk: 'crit', w: 3});
+    if (o.ok) s += S.ok([ [X(o.ok[0]), y + 16], [X(o.ok[1]), y + 16] ], {renk: 'crit', w: 3});
     return s;
   }
   function lej(S, x, y, items, lh) {
@@ -124,11 +124,11 @@
     return s;
   }
   const PROSTAT_PANEL = {
-    acik: {o: {ad: 'Tipik kan kaybı (mL)', min: 0, max: 1000, bant: [0, 500], isaret: [0, 500, 1000]},
+    acik: {o: {ad: 'Tipik kan kaybı &lt; 500 mL', min: 0, max: 1000, bant: [0, 500], isaret: [500]},
       l: [{tip: 'halka', renk: 'basic', ad: 'Hava → venöz hava embolisi'}, {renk: 'basic', ad: 'Sonrasında DVT ve PE'}, {tip: 'cizgi', kesik: true, renk: 'crit', ad: 'Alt orta hat kesisi'}, {renk: 'accent', ad: 'Nöroaksiyal blok: T6'}]},
-    robot: {o: {ad: 'Baş aşağı eğim (°)', min: 0, max: 45, bant: [30, 45], br: 'crit', isaret: [0, 15, 30, 45]},
+    robot: {o: {ad: 'Baş aşağı eğim > 30°', min: 0, max: 45, bant: [30, 45], br: 'crit', isaret: [30]},
       l: [{renk: 'accent', ad: 'CO₂ pnömoperitoneum'}, {tip: 'cizgi', renk: 'muted', ad: 'Trokarlar'}, {renk: 'crit', ad: 'N₂O yok: bağırsak gerilir'}, {renk: 'basic', ad: 'Baş-boyun ödemi, GİB ↑'}]},
-    orsi: {o: {ad: 'Girişim süresi (dk)', min: 0, max: 60, bant: [20, 45], br: 'clin', isaret: [0, 20, 45, 60]},
+    orsi: {o: {ad: 'Girişim süresi (dk)', min: 0, max: 60, bant: [20, 45], br: 'clin', isaret: [20, 45]},
       l: [{tip: 'cizgi', kesik: true, renk: 'crit', ad: 'Tek orta hat skrotal kesi'}, {renk: 'clin', ad: 'İki testis çıkarılır'}, {renk: 'accent', ad: 'LMA ile genel ya da spinal'}]}
   };
   VIZ.kl12b_prostat = el => SEKIL.sahne(el, {
@@ -160,8 +160,8 @@
     if (koter) for (let k = 0; k < 7; k++) { const a = k * 0.9 + t * 9; s += S.cizgi([ [138 + 6 * Math.cos(a), 128 + 6 * Math.sin(a)], [138 + 15 * Math.cos(a), 128 + 15 * Math.sin(a)] ], {renk: 'accent', w: 2}); }
     if (c > 0.5 && c < 1.85) { const q = S.boyunca(SINIR_ALT, Math.min(1, (c - 0.5) / 1.3)); s += S.daire(q[0], q[1], 9, {dolgu: 'accent-soft', renk: 'accent', w: 1}) + S.daire(q[0], q[1], 4.5, {dolgu: 'accent', renk: 'accent'}); }
     if (yanit) s += S.ok([ [8,226],[22,250],[60,262] ], {renk: 'crit', w: 3.5}) + hale(S.t(4, 214, 'Adduksiyon', {c: 'k b', renk: 'crit'}));
-    if (mod === 'nmb' && c > 1.8) s += S.cizgi([ [16,252],[34,270] ], {renk: 'ok', w: 3}) + S.cizgi([ [34,252],[16,270] ], {renk: 'ok', w: 3}) + hale(S.t(4, 240, 'Yanıt yok', {c: 'k b', renk: 'ok'}));
-    s += hale(S.t(180, 150, 'Mesane', {a: 'middle', c: 'k b'}) + S.t(140, 104, 'Tümör', {c: 'k', renk: 'crit'})
+    if (mod === 'nmb' && c > 1.8) s += S.cizgi([ [16,252],[34,270] ], {renk: 'ok', w: 3}) + S.cizgi([ [34,252],[16,270] ], {renk: 'ok', w: 3}) + hale(S.t(61, 265, 'Yanıt yok', {c: 'k b', renk: 'ok'}));
+    s += hale(S.t(195, 142, 'Mesane', {a: 'middle', c: 'k b'}) + S.t(140, 104, 'Tümör', {c: 'k', renk: 'crit'})
       + S.t(102, 30, 'Obturator siniri', {c: 'k b', renk: 'accent'}) + S.t(222, 256, 'Rezektoskop', {c: 'k'}) + S.t(214, 220, 'Prostat', {c: 'k'}));
     return s;
   }
@@ -255,10 +255,10 @@
       const yazi = S.t(x, ty, sat, {a: 'middle', c: 'k b', lh});
       if (n.tip === 'karar') {
         const hw = dar ? Math.max(n.hw, 96) : n.hw, hh = n.hh;
-        return g(P(S, `M${x} ${y - hh}L${x + hw} ${y}L${x} ${y + hh}L${x - hw} ${y}Z`, {d: on ? 'accent-soft' : 'paper', c: on ? 'accent' : 'line', w: on ? 2.2 : 1.4}) + yazi, on ? null : 0.45);
+        return g(P(S, `M${x} ${y - hh}L${x + hw} ${y}L${x} ${y + hh}L${x - hw} ${y}Z`, {d: on ? 'accent-soft' : 'paper', c: on ? 'accent' : 'line', w: on ? 2.2 : 1.4}) + yazi, on ? null : 0.76);
       }
       const w = dar ? 250 : n.w, h = n.h;
-      return g(S.kutu(x - w / 2, y - h / 2, w, h, {dolgu: on ? 'clin-soft' : 'paper', renk: on ? 'clin' : 'line', w: on ? 2 : 1.4, r: 12}) + yazi, on ? null : 0.45);
+      return g(S.kutu(x - w / 2, y - h / 2, w, h, {dolgu: on ? 'clin-soft' : 'paper', renk: on ? 'clin' : 'line', w: on ? 2 : 1.4, r: 12}) + yazi, on ? null : 0.76);
     };
     let s = '';
     if (!S.dar) {
@@ -268,7 +268,12 @@
         if (na.tip === 'karar' && Math.abs(nb.x - na.x) > 4) {
           const sx = na.x + Math.sign(nb.x - na.x) * na.hw;
           pts = [ [sx, na.y], [nb.x, na.y], [nb.x, nb.y - yarim(nb)] ];
-          lx = (sx + nb.x) / 2; ly = na.y - 7;
+          lx = (sx + nb.x) / 2; ly = na.y - 10;
+          if (a === 'hac' || a === 'evr') {
+            const side = Math.sign(nb.x - na.x);
+            pts = [ [na.x + side*na.hw,na.y], [na.x+side*106,na.y], [na.x+side*106,211], [nb.x,211], [nb.x,nb.y-yarim(nb)] ];
+            lx = na.x + side*115;
+          }
         } else {
           pts = [ [na.x, na.y + yarim(na)], [nb.x, nb.y - yarim(nb)] ];
           lx = na.x + 7; ly = (pts[0][1] + pts[1][1]) / 2 + 5; la = 'start';
@@ -321,17 +326,23 @@
       ['evr', 'izl', 'Düşük'], ['evr', 'kt2', 'Yüksek'], ['rt', 'nuk'], ['kt1', 'rez'], ['kt2', 'rp2'] ],
     yollar: {sem: ['kok', 'his', 'hac', 'rt', 'nuk'], semB: ['kok', 'his', 'hac', 'kt1', 'rez'], nsD: ['kok', 'his', 'evr', 'izl'], nsY: ['kok', 'his', 'evr', 'kt2', 'rp2']}
   };
-  VIZ.kl12b_testis = el => SEKIL.sahne(el, {
-    baslik: 'Testis tümöründe orşiektomiden sonraki karar yolu', vb: [640, 342], vbDar: [380, 400],
+  const testisAyar = {
+    baslik: 'Testis tümöründe orşiektomiden sonraki karar yolu', vb: [640, 388], vbDar: [380, 400],
     secenek: {id: 'y', ad: 'Hastalık', liste: [{d: 'sem', ad: 'Seminom'}, {d: 'semB', ad: 'Hacimli seminom / AFP ↑'}, {d: 'nsD', ad: 'Düşük evre nonseminom'}, {d: 'nsY', ad: 'Yüksek evre nonseminom'}]},
     ciz: (S, t, p) => agacCiz(S, TESTIS, p.y)
-      + (/semB|nsY/.test(p.y) ? S.rozet(S.dar ? 140 : (p.y === 'semB' ? 240 : 560), S.dar ? 384 : 222, 'Bleomisin: O₂ ve sıvı ↓', {dolgu: 'crit-soft', renk: 'crit'}) : ''),
+      + (/semB|nsY/.test(p.y) ? S.rozet(S.dar ? 140 : 320, S.dar ? 384 : 364, 'Bleomisin: O₂ ve sıvı ↓', {dolgu: 'crit-soft', renk: 'crit'}) : ''),
     metin: p => ({
       sem: KL12B_DALLAR.testis[2][3],
       semB: 'Hacimli seminomda ya da genellikle nonseminomla ilişkili alfa-fetoprotein (AFP) yüksekliğinde ilk tercih kemoterapidir; kalan tümör için genellikle RPLND yapılır. [[K7 s. 1318]] Bleomisin almış hastada SpO₂’yi %90’ın üzerinde tutan en düşük FiO₂ seçilir ve sıvı yüklenmesinden kaçınılır. [[K7 s. 1318]]',
       nsD: KL12B_DALLAR.testis[0][3],
       nsY: KL12B_DALLAR.testis[1][3]
     })[p.y]
+  };
+  VIZ.kl12b_testis = el => SEKIL.adim(el, {
+    baslik:testisAyar.baslik, vb:testisAyar.vb, vbDar:testisAyar.vbDar, oto:false,
+    adimlar:testisAyar.secenek.liste.map(({ad,d}) => ({
+      ad, metin:testisAyar.metin({y:d}), ciz:S=>testisAyar.ciz(S,0,{y:d})
+    }))
   });
 
   /* ---------- 6) Böbrek tümörü: ablasyon ya da radikal nefrektomi ---------- */
@@ -369,7 +380,7 @@
     baslik: 'Retroperitonda böbrek tümörü: ablasyon ya da radikal nefrektomi', vb: [640, 300], vbDar: [380, 560], hareket: true,
     secenek: {id: 'm', ad: 'Girişim', liste: [{d: 'abl', ad: 'Perkütan ablasyon'}, {d: 'nef', ad: 'Radikal nefrektomi'}]},
     ciz: (S, t, p) => yer(S, 284, bobrek(S, t, p.m), (x, y, w) => p.m === 'abl'
-      ? olcek(S, x, y, w, {ad: 'İşlem süresi (sa)', min: 0, max: 4, bant: [2, 4], br: 'warn', isaret: [0, 2, 3, 4]})
+      ? olcek(S, x, y, w, {ad: 'İşlem süresi (sa)', min: 0, max: 4, bant: [2, 3], br: 'warn', isaret: [2, 3]})
         + lej(S, x, y + 82, [{tip: 'cizgi', renk: 'muted', ad: 'Kriyo/RF probu (US ya da BT)'}, {renk: 'basic', ad: 'Ablasyon alanı'}, {renk: 'accent', ad: 'Hareket yok: ETT + gevşetici'}, {renk: 'warn', ad: '2–3 sa aşarsa idrar kateteri'}, {renk: 'crit', ad: 'RF: pil ve ICD önlemi'}])
       : lej(S, x, y, [{tip: 'cizgi', kesik: true, renk: 'crit', ad: 'Gerota içeriği en blok', b: true}, {renk: 'clin', ad: 'Büyük, çok damarlı kitle'}, {renk: 'crit', ad: '2 geniş venöz yol + arter'}, {tip: 'halka', renk: 'basic', ad: 'Kava ekartasyonu → KB ↓'}, {renk: 'accent', ad: 'Epidural LA: kanamadan sonra'}, {renk: 'warn', ad: 'Isıt, çekirdek ısıyı izle'}], 28)),
     metin: p => KL12B_DALLAR.bobrek[p.m === 'abl' ? 0 : 1][3]
@@ -405,7 +416,7 @@
   function mayoPanel(S, x, y, w, i) {
     const d = KL12B_DALLAR.mayo[i];
     let s = `<text x="${x}" y="${y + 10}" class="sk-t sk-b" style="font-size:26px;fill:var(--accent-ink)">Düzey ${KAT[i]}</text>`;
-    s += S.t(x, y + 36, d[1], {c: 'k b'}) + S.t(x, y + 56, d[2], {c: 'k'});
+    s += S.t(x, y + 36, d[1], {c: 'k b'}) + S.t(x, y + 56, d[2].replace('<', '&lt;'), {c: 'k'});
     return s + lej(S, x, y + 92, [
       {renk: 'accent', ad: 'TÖE ile üst ucu izle'},
       {renk: 'crit', ad: 'Masif transfüzyon hazırlığı', soluk: i < 1},
@@ -438,7 +449,7 @@
     s += yerde ? sek(S, GREFT, {d: renk, c: f === 'rep' ? 'crit' : 'muted', w: 2, op: f === 'isk' ? 0.75 : 1}) : sek(S, GREFT, {d: 'none', c: 'muted', w: 2, k: '6 5'});
     if (f === 'klemp') { s += klemp(S, 232, 38, -30) + klemp(S, 176, 154, -30); s += S.rozet(84, 196, 'Heparin', {dolgu: 'crit-soft', renk: 'crit'}); }
     if (akar) {
-      s += yolda(S, RA, t, 0.5, 3, 3, 'crit') + yolda(S, RV, t, 0.4, 3, 3, 'basic');
+      s += yolda(S, RA.slice().reverse(), t, 0.5, 3, 3, 'crit') + yolda(S, RV, t, 0.4, 3, 3, 'basic');
       s += yolda(S, kr([ [250,0],[214,70],[170,150],[120,240] ]), t, 0.3, 4, 3, 'crit');
       if (f === 'rep') s += yolda(S, URT, t, 0.35, 5, 3.4, 'warn') + yolda(S, RV, t, 0.4, 2, 4.5, 'accent', 'crit');
       else s += yolda(S, URT, t, 0.08, 1, 3.4, 'warn');
@@ -458,16 +469,16 @@
     return S.cizgi(pts.filter(q => q[0] <= x + w), {renk: sivri ? 'crit' : 'ok', w: 2});
   }
   const NAKIL_L = {
-    haz: [{renk: 'ok', ad: 'K⁺ < 5,5 mEq/L', b: true}, {renk: 'basic', ad: 'Kadavra: 24–48 sa diyaliz'}, {renk: 'accent', ad: 'Koagülopati düzeltilir'}, {renk: 'warn', ad: 'İdrar kateteri'}],
+    haz: [{renk: 'ok', ad: 'K⁺ &lt; 5,5 mEq/L', b: true}, {renk: 'basic', ad: 'Diyaliz için 24–48 sa'}, {renk: 'accent', ad: 'Koagülopati düzeltilir'}, {renk: 'warn', ad: 'İdrar kateteri'}],
     klemp: [{renk: 'crit', ad: 'Klempten önce heparin', b: true}, {renk: 'basic', ad: 'Greft soğuk RL ile yıkanır'}, {renk: 'warn', ad: 'Mannitol: ozmotik diürez'}],
     rep: [{renk: 'warn', ad: 'Bol idrar: iyi greft işlevi', b: true}, {tip: 'halka', renk: 'crit', ad: 'Koruma sıvısı K⁺ → T sivri'}, {renk: 'accent', ad: 'Küçük alıcıda daha belirgin'}],
     isk: [{renk: 'warn', ad: 'Önce oligüri, sonra diürez', b: true}, {renk: 'accent', ad: 'Sıvıyı buna göre ayarla'}, {renk: 'basic', ad: 'Furosemid ya da ek mannitol'}]
   };
   VIZ.kl12b_nakil = el => SEKIL.sahne(el, {
-    baslik: 'İliak fossada böbrek grefti: klempten reperfüzyona', vb: [640, 284], vbDar: [380, 520], hareket: true,
+    baslik: 'İliak fossada böbrek grefti: klempten reperfüzyona', vb: [640, 310], vbDar: [380, 565], hareket: true,
     secenek: {id: 'f', ad: 'Evre', liste: [{d: 'haz', ad: 'Hazırlık'}, {d: 'klemp', ad: 'Klemp ve anastomoz'}, {d: 'rep', ad: 'Reperfüzyon'}, {d: 'isk', ad: 'Uzamış iskemi'}]},
-    ciz: (S, t, p) => yer(S, 268, nakil(S, t, p.f), (x, y, w) =>
-      olcek(S, x, y, w, {ad: 'Serum K⁺ (mEq/L)', min: 3, max: 7, bant: [3, 5.5], isaret: [3, 4, 5, 5.5, 7], ok: p.f === 'rep' ? [5.5, 6.8] : null})
+    ciz: (S, t, p) => yer(S, 298, nakil(S, t, p.f), (x, y, w) =>
+      olcek(S, x, y, w, {ad: p.f === 'rep' ? 'Reperfüzyonda K⁺ (mEq/L)' : 'Serum K⁺ (mEq/L)', min: 3, max: 7, bant: [3, 5.5], isaret: [5.5], ok: p.f === 'rep' ? [5.5, 6.8] : null})
       + S.t(x, y + 74, 'EKG', {c: 'k b'}) + ekg(S, x + 40, y + 98, w - 40, p.f === 'rep') + lej(S, x, y + 140, NAKIL_L[p.f])),
     metin: p => ({
       haz: KL12B_DALLAR.nakil[0][3],
@@ -478,45 +489,68 @@
   });
 
   /* ---------- 9) Derlenmede hipotansiyon: muayeneden tedaviye ---------- */
-  const VAKA = {
-    dugum: {
-      kok: ey(320, 26, 300, 42, ['KB 80/35, KH 140, titreme:', 'O₂, sık KB, arter kateteri']),
-      mua: ka(320, 104, 86, 30, ['Muayene', 'bulgusu?']),
-      kon: ey(95, 184, 170, 44, ['İnotrop +', 'IV furosemid']),
-      siv: ey(320, 184, 196, 44, ['Sıvı: 300–500 mL krist.', 'ya da 250 mL kolloid']),
-      sep: ey(545, 184, 170, 44, ['Kültür +', 'antibiyotik']),
-      yan: ka(320, 262, 86, 30, ['KB ↑, KH ↓', 'ya da debi ↑?']),
-      hip: ey(160, 326, 176, 40, ['Hipovolemi:', 'bolus gerekebilir']),
-      tek: ey(480, 326, 176, 40, ['Yeniden değerlendir:', 'EKO, kanama'])
-    },
-    kenar: [ ['kok', 'mua'], ['mua', 'kon', 'Raller, JVD, S3'], ['mua', 'siv', 'Yüklenme yok'], ['mua', 'sep', 'Sıcak perifer'],
-      ['siv', 'yan'], ['yan', 'hip', 'Evet'], ['yan', 'tek', 'Hayır'] ],
-    yollar: {kon: ['kok', 'mua', 'kon'], yan: ['kok', 'mua', 'siv', 'yan', 'hip'], yok: ['kok', 'mua', 'siv', 'yan', 'tek'], sep: ['kok', 'mua', 'sep']}
-  };
-  VIZ.kl12b_vaka = el => SEKIL.sahne(el, {
-    baslik: 'Derlenmede hipotansiyon: muayene bulgusuna göre ilk adım', vb: [640, 354], vbDar: [380, 400],
-    secenek: {id: 'y', ad: 'Bulgu', liste: [{d: 'kon', ad: 'Konjesyon'}, {d: 'yan', ad: 'Sıvıya yanıt var'}, {d: 'yok', ad: 'Sıvıya yanıt yok'}, {d: 'sep', ad: 'Sıcak perifer'}]},
-    ciz: (S, t, p) => agacCiz(S, VAKA, p.y),
-    metin: p => ({
-      kon: KL12B_DALLAR.vaka[1][3],
-      yan: KL12B_DALLAR.vaka[0][3],
-      yok: 'Hızlı yanıt alınmazsa neden yeniden değerlendirilir. [[K7 s. 1327]] Ekokardiyografide ventrikül işlev bozukluğu görülürse inotrop, anemi ve hipotansiyonla birlikte açık kanama varsa transfüzyon gerekir. [[K7 s. 1327]]',
-      sep: KL12B_DALLAR.vaka[2][3]
-    })[p.y]
+  // Her iki kararın alternatifleri dar ekranda da görünür.
+  function siviYolu(S, dal) {
+    const x = S.dar ? 103 : 185, z = S.w - x;
+    const yazi = (a,b,l,r) => S.t(a,b,l,{a:'middle',c:'k b',renk:r});
+    const karar = (y,ad,etkin) => P(S, `M${x} ${y-40}l98 40 -98 40 -98 -40Z`,
+      {d:etkin?'accent-soft':'paper',c:etkin?'accent':'muted',w:2}) + yazi(x,y+5,ad);
+    const sonuc = (a,b,l,on) => S.kutu(a-96,b-27,192,54,{dolgu:on?'clin-soft':'paper',renk:on?'clin':'line',w:on?2.5:1.4})
+      + yazi(a,b-4,l);
+    const ok = (pts,a,b,ad,on) => {
+      const r = on?'accent':'muted';
+      return S.ok(pts,{renk:r,w:on?3:1.5}) + yazi(a,b,ad,r);
+    };
+    const dene = dal !== 'kon';
+    return yazi(S.w/2,21,'O₂ ve sık kan basıncı ölçümü','clin')
+      + karar(81,'Yüklenme?',true)
+      + ok([ [x+98,81],[z,81],[z,122] ],z,71,'Evet',!dene)
+      + sonuc(z,151,['İnotrop ve','IV furosemid'],!dene)
+      + ok([ [x,121],[x,158] ],x+33,145,'Hayır',dene)
+      + sonuc(x,187,['300–500 mL kristalloid','ya da 250 mL kolloid'],dene)
+      + S.ok([ [x,214],[x,240] ],{renk:dene?'accent':'muted'})
+      + karar(282,'Hızlı yanıt?',dene)
+      + ok([ [x+98,282],[z,282],[z,342] ],z,272,'Hayır',dal==='yok')
+      + ok([ [x,322],[x,358] ],x+28,345,'Evet',dal==='yan')
+      + sonuc(z,371,['Yeniden değerlendir','EKO ve kanama'],dal==='yok')
+      + sonuc(x,387,['Hipovolemi olası','Ek bolusu değerlendir'],dal==='yan');
+  }
+  function vakaOlcum(S) {
+    const y = v => 366 - 2*v;
+    let s = '';
+    // Yalnız iki gözlem var. Aradaki zaman için değer türetilmez.
+    for (const [i,sys,dia,kh] of [ [0,80,35,140],[1,110,60,90] ]) {
+      const x = S.w*(i?0.74:0.26);
+      s += S.t(x,29,i?'Tedavi sonrası':'İlk değerlendirme',{a:'middle',c:'b'})
+        + S.t(x,59,'KH '+kh+'/dk',{a:'middle',renk:'clin',c:'b'})
+        + S.cizgi([ [x,y(sys)],[x,y(dia)] ],{w:12,renk:'basic'});
+      for (const v of [sys,dia]) s += S.cizgi([ [x-19,y(v)],[x+19,y(v)] ],{w:3,renk:'basic'})
+        + S.t(x+26,y(v)+5,String(v),{c:'b'});
+    }
+    return s + S.t(S.w/2,360,'Sistolik ve diyastolik basınç (mm Hg)',{a:'middle',c:'b k'});
+  }
+  VIZ.kl12b_vaka = el => SEKIL.adim(el, {
+    baslik:'TURP sonrası hipotansiyonda sıvı kararı',vb:[640,428],vbDar:[410,428],oto:false,
+    adimlar:[
+      {ad:'Yüklenme',ciz:S=>siviYolu(S,'kon'),metin:'Raller, juguler ven dolgunluğu ve S3 yüklenmeyi düşündürür. [[K7 s. 1326]] '+KL12B_DALLAR.vaka[1][3]},
+      {ad:'Yanıt var',ciz:S=>siviYolu(S,'yan'),metin:KL12B_DALLAR.vaka[0][3]+' Kalp debisinde artış da olumlu yanıttır. [[K7 s. 1327]]'},
+      {ad:'Yanıt yok',ciz:S=>siviYolu(S,'yok'),metin:'EKO’da ventrikül işlev bozukluğu varsa inotrop, anemi ve hipotansiyona belirgin kanama eşlik ediyorsa transfüzyon gerekir. [[K7 s. 1327]]'},
+      {ad:'Olgunun seyri',ciz:vakaOlcum,metin:KL12B_DALLAR.vaka[2][3]+' İlk ölçümler titreme başladığında alındı. [[K7 s. 1325]] İkinci ölçümler sıvı bolusu ve dopamin infüzyonu sonrasına aittir. [[K7 s. 1329]]'}
+    ]
   });
 
   VIZ.kl12b_nakil_res = el => SEKIL.cizim(el, {
     baslik: 'Böbrek nakli yerleşimi ve damar anastomozları',
-    giris: 'Greft böbreğin iliak fossadaki yerini, damar bağlantılarını ve doğal böbreklerle ilişkisini inceleyin. [[K7 s. 1324–1325]]',
+    giris: 'Greft böbreğin iliak fossadaki yerini, damar bağlantılarını ve üreterin mesaneye girişini inceleyin. [[K7 s. 1324–1325]]',
     gorunumler: [{
-      ad: 'Ön pelvis görünümü', resim: 'img/klinik/12b-nakil.webp', en: 1024, boy: 687,
+      ad: 'Ön pelvis görünümü', resim: 'img/klinik/12b-nakil.webp', en: 1024, boy: 1024,
       noktalar: [
-        { x: 343, y: 309, ad: 'Greft böbrek', metin: 'Nakledilen böbrek iliak fossaya retroperitoneal olarak yerleştirilir. [[K7 s. 1324]]' },
-        { x: 450, y: 314, ad: 'Renal arter–iliak arter anastomozu', metin: 'Renal damarlar iliak damarlara anastomoze edilir; iliak damarların geçici klemplenmesinden önce heparin verilir. [[K7 s. 1324]]' },
-        { x: 430, y: 322, ad: 'Renal ven–iliak ven anastomozu', metin: 'Renal damarlar iliak damarlara anastomoze edilir; damar klempi açıldıktan sonra koruma sıvısındaki potasyum hiperkalemiye yol açabilir. [[K7 s. 1324–1325]]' },
-        { x: 425, y: 440, ad: 'Greft üreteri → mesane', metin: 'Üreter mesaneye anastomoze edilir; arter anastomozundan sonra gelen bol idrar akımı genellikle iyi greft işlevini gösterir. [[K7 s. 1324–1325]]' },
-        { x: 625, y: 110, ad: 'Doğal böbrekler', metin: 'Resimde alıcının kendi böbrekleri yukarıda gösterilir; greft ise iliak fossaya konur. Başarısız greftin nefrektomisi dirençli hipertansiyon veya kronik enfeksiyonda yapılabilir. [[K7 s. 1324]]' },
-        { x: 274, y: 266, ad: 'İliak fossa', metin: 'Donör böbrek iliak fossada retroperitoneal olarak yerleştirilir. [[K7 s. 1324]]' }
+        { x: 225, y: 413, ad: 'Greft böbrek', metin: 'Nakledilen böbrek iliak fossaya retroperitoneal olarak yerleştirilir. [[K7 s. 1324]]' },
+        { x: 688, y: 337, ad: 'Renal arter–iliak arter anastomozu', metin: 'Renal damarlar iliak damarlara anastomoze edilir; iliak damarların geçici klemplenmesinden önce heparin verilir. [[K7 s. 1324]]' },
+        { x: 749, y: 457, ad: 'Renal ven–iliak ven anastomozu', metin: 'Renal damarlar iliak damarlara anastomoze edilir; damar klempi açıldıktan sonra koruma sıvısındaki potasyum hiperkalemiye yol açabilir. [[K7 s. 1324–1325]]' },
+        { x: 691, y: 890, ad: 'Greft üreteri → mesane', metin: 'Üreter mesaneye anastomoze edilir; arter anastomozundan sonra gelen bol idrar akımı genellikle iyi greft işlevini gösterir. [[K7 s. 1324–1325]]' },
+        { x: 818, y: 853, ad: 'Mesane', metin: 'Greft üreteri mesaneye bağlanır. [[K7 s. 1324]] Başarısız greftin nefrektomisi dirençli hipertansiyon veya kronik enfeksiyonda yapılabilir. [[K7 s. 1324]]' },
+        { x: 108, y: 163, ad: 'İliak fossa', metin: 'Donör böbrek iliak fossada retroperitoneal olarak yerleştirilir. [[K7 s. 1324]]' }
       ]
     }]
   });

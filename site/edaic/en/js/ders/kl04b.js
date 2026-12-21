@@ -212,13 +212,13 @@
     s += kemik(S, 'M206 106 C230 96 262 94 300 104 C320 110 336 122 344 138', 10);
     s += P(S, 'M178 54h28v130h-28Z', { dolgu: 'paper', renk: 'muted', w: 2, op: 0.85 });
     s += ust(S, 146, 18, 'Right IJV', { a: 'end' }) + ust(S, 240, 18, 'Left IJV') + ust(S, 20, 62, 'Clavicle', { renk: 'muted' });
-    s += ust(S, 150, 160, 'SVC', { a: 'end' }) + ust(S, 140, 244, 'SA', { a: 'middle', c: 'b k' }) + ust(S, 350, 146, ['1.', 'rib'], { renk: 'muted', lh: 14 });
+    s += ust(S, 150, 160, 'SVC', { a: 'end' }) + ust(S, 140, 244, 'LA', { a: 'middle', c: 'b k' }) + ust(S, 393, 162, ['1.', 'rib'], { a: 'end', renk: 'muted', lh: 14 });
     s += ust(S, 192, 120, 'Sternum', { a: 'middle', r: -90, renk: 'muted' });
     const yer = { aks: [298, 92, 'Axillary'], bra: [318, 200, 'Brachial'], rad: [336, 318, 'Radial'], fem: [262, 340, 'Femoral ↓'] };
     Object.keys(yer).forEach((k) => {
       const [x, yy, ad] = yer[k], alt = y === 'alt' && k !== 'rad', rad = k === 'rad';
       s += S.daire(x, yy, alt ? 7 : 5, { dolgu: alt ? 'ok' : rad ? 'paper' : 'paper', renk: alt ? 'ok' : rad ? 'crit' : 'muted', w: alt ? 2.5 : 2 });
-      s += ust(S, x + (k === 'fem' ? -10 : 10), yy + 5, ad, { a: k === 'fem' ? 'end' : 'start', c: alt ? 'b k' : 'k', renk: alt ? 'ok' : rad ? 'crit' : 'muted' });
+      s += ust(S, x + (k === 'fem' || k === 'rad' ? -10 : 10), yy + 5, ad, { a: k === 'fem' || k === 'rad' ? 'end' : 'start', c: alt ? 'b k' : 'k', renk: alt ? 'ok' : rad ? 'crit' : 'muted' });
     });
     if (y === 'rij') s += S.ok([[150, 0], [152, 40], [156, 80], [160, 114], [162, 170], [158, 226]], { renk: 'accent', w: 4 }) + S.rozet(80, 150, 'straight path', { dolgu: 'accent-soft', renk: 'accent' });
     if (y === 'lij') s += S.ok([[232, 0], [229, 60], [227, 98], [200, 102], [176, 114], [162, 132], [160, 200]], { renk: 'warn', w: 4 }) + S.daire(170, 120, 14, { dolgu: 'none', renk: 'warn', w: 2.5 }) + S.rozet(80, 150, 'difficult passage', { dolgu: 'warn-soft', renk: 'warn' });
@@ -239,7 +239,7 @@
     s += '</g>';
     /* radial ve merkezi basınç izi */
     if (['ster', 'isin', 'brak', 'alt'].includes(y)) {
-      const x0 = dar ? 20 : 470, x1 = dar ? 360 : 630, y0 = dar ? 372 : 92;
+      const x0 = dar ? 20 : 470, x1 = dar ? 360 : 630, y0 = dar ? 398 : 92;
       s += P(S, `M${x0 - 8} ${y0 - 34}H${x1 + 4}V${y0 + 92}H${x0 - 8}Z`, { dolgu: 'paper', renk: 'line', w: 1.2 });
       const rA = y === 'ster' || y === 'isin' ? 0.55 : 1, damp = y === 'brak';
       s += S.t(x0, y0 - 16, 'Central (aortic)', { c: 'k b', renk: 'ink' }) + iz(S, x0, x1, y0 + 20, 26, 'ink', artF, t);
@@ -251,62 +251,88 @@
     return s;
   }
   VIZ.kl04b_yol = (el) => SEKIL.sahne(el, {
-    baslik: 'Choose a catheter site', vb: [640, 350], vbDar: [380, 470], hareket: true,
+    baslik: 'Choose a catheter site', vb: [640, 350], vbDar: [380, 504], hareket: true,
     secenek: { id: 'y', ad: 'Catheter site', liste: Object.keys(YOL).map((d) => ({ d, ad: YOL[d][0] })) },
     ciz: yolCiz,
     metin: (p) => YOL[p.y][1]
   });
 
-  /* ---------- 3) kayan PA kateteri ---------- */
-  const PA_R = (x) => 22 - 19 * Math.pow(Math.max(0, Math.min(1, (x - 214) / 406)), 0.7);
-  const PA_X = (r) => 214 + 406 * Math.pow(Math.max(0, Math.min(1, (22 - r) / 19)), 1 / 0.7);
-  function paAgac(S) {
-    const ust = [], alt = [];
-    for (let x = 214; x <= 620; x += 6) { ust.push([x, 100 - PA_R(x)]); alt.push([x, 100 + PA_R(x)]); }
-    let s = '';
-    [[330, -1, 62], [330, 1, 58], [440, -1, 44], [440, 1, 40], [530, -1, 30], [530, 1, 28]].forEach(([x0, yon, uz]) => {
-      const r0 = PA_R(x0) * 0.75, x1 = x0 + uz * 1.4, y1 = 100 + yon * uz;
-      s += P(S, `M${x0 - r0} ${100 + yon * PA_R(x0) * 0.6}L${x1} ${y1 - 1.5}L${x1} ${y1 + 1.5}L${x0 + r0} ${100 + yon * PA_R(x0) * 0.6}Z`, { dolgu: 'basic-soft', renk: 'basic', w: 1.5 });
-    });
-    s += P(S, 'M' + ust.map((q) => q.join(' ')).join('L') + 'L' + alt.reverse().map((q) => q.join(' ')).join('L') + 'Z', { dolgu: 'basic-soft', renk: 'basic', w: 2 });
-    return s;
-  }
+  /* PA dalı · aynı düzlemin boyuna ve enine kesitleri. Geometri ölçekli değildir. */
   function pakCiz(S, t, p) {
-    const dar = S.dar, k = dar ? 0.56 : 1, ox = dar ? 12 : 10, oy = dar ? 20 : 30, kpb = p.d === 'kpb';
-    const X = (x) => ox + x * k, Y = (y) => oy + y * k;
-    const rb = 13 * Math.cbrt(p.v / 1.5), xt0 = PA_X(rb), xt = Math.min(612, kpb ? xt0 + 46 : xt0);
-    let s = `<g transform="translate(${ox},${oy}) scale(${k})">`;
-    s += damar(S, 'M58 -30 C60 10 62 40 66 66', 'basic', 26);
-    s += P(S, 'M40 60 C10 70 8 140 40 160 C70 176 110 160 116 130 C120 96 100 62 70 56 Z', { dolgu: 'basic-soft', renk: 'basic', w: 2 });
-    s += P(S, 'M116 112 C128 172 170 204 214 188 C240 172 238 124 220 96 C200 78 150 86 116 112 Z', { dolgu: 'basic-soft', renk: 'basic', w: 3 });
-    s += paAgac(S);
-    s += P(S, 'M114 112 l8 10 M114 130 l8 -10', { renk: 'muted', w: 2 }) + P(S, 'M212 88 l8 6 M212 112 l8 -6', { renk: 'muted', w: 2 });
-    const kat = `M58 -30 C60 20 56 90 70 120 C84 160 150 180 196 150 C212 136 214 104 238 100 L${xt} 100`;
-    if (kpb) s += P(S, `M58 -30 C60 20 56 90 70 120 C84 160 150 180 196 150 C212 136 214 104 238 100 L${xt - 46} 100`, { renk: 'ok', w: 3, kesik: '6 4' });
-    s += P(S, kat, { renk: 'accent', w: 3.5 });
-    if (kpb) s += P(S, elips(xt + 2, 100, 4, 3), { dolgu: 'accent-soft', renk: 'accent', w: 1.5 });
-    else s += P(S, elips(xt + rb * 0.4, 100, rb * 1.1, rb), { dolgu: 'accent-soft', renk: 'accent', w: 2, op: 0.9 });
+    const geri = p.d === 'geri', erken = p.d === 'az';
+    const ilerle = (bas, sure) => (1 - cos(PI * S.clamp((t - bas) / sure, 0, 1))) / 2;
+    const u = ilerle(0, 2.4);
+    const x = geri ? 298 - 112 * u : erken ? 232 : 186 + 112 * u;
+    const r = 6 + (298 - x) * 0.15;
+    const b = 6 + (r - 6) * (geri ? ilerle(2.8, 2) : erken ? u : 0);
+    const kapali = r - b < 0.05, renk = kapali && !geri ? 'crit' : 'accent';
+    const k = S.dar ? 1 : 1.16;
+    let s = `<g transform="translate(6 8) scale(${k})">`;
+    const duvar = 'M16 62 L52 67 Q68 69 83 53 L109 24 M129 34 Q96 76 121 78 L298 104 Q321 106 345 100 M345 130 Q321 124 298 126 L121 152 Q107 155 141 193 M121 205 Q88 160 55 163 L16 168';
+    // Dalların ağızlarında lümen kesintisiz kalır.
+    s += P(S, duvar.replace(/ M/g, ' L') + 'Z', { dolgu: 'basic-soft' });
+    for (const [w, c] of [ [10, 'basic'], [6, 'paper'], [3, 'basic-soft'] ])
+      s += P(S, duvar, { renk: c, w });
+    s += P(S, `M${x} 56V173`, { renk: 'muted', w: 1.4, kesik: '4 4' });
+    s += boru(S, `M12 115H${x + 10}`, 'accent', 'accent-soft', 10);
+    s += P(S, `M${x + 10} 112v6`, { renk: 'ink', w: 2 });
+    if (b > 6) {
+      s += P(S, elips(x, 115, b, b - 1), { renk, dolgu: renk + '-soft', w: 2 });
+      s += boru(S, `M${x - b} 115H${x + b + 6}`, 'accent', 'accent-soft', 9);
+      s += P(S, `M${x - b * .74} ${115 - b * .42} q${b * .4} ${-b * .52} ${b * .94} ${-b * .34}`, { renk: 'paper', w: 3 });
+    }
     s += '</g>';
-    s += ust(S, X(84), Y(0), 'SVC', { c: 'k m' }) + ust(S, X(50), Y(186), dar ? 'SA' : 'Right atrium', { a: 'middle' }) + ust(S, X(184), Y(212), dar ? 'SV' : 'Right ventricle', { a: 'middle' });
-    s += ust(S, X(275), Y(60), dar ? 'PA' : 'Pulmonary artery', { a: 'middle' }) + P(S, `M${X(xt)} ${Y(100)-rb*k}V${dar?48:56}`, {renk:'accent',w:1.2,kesik:'3 3'}) + ust(S, X(xt), dar ? 42 : 50, kpb ? 'balloon deflated' : 'balloon ' + S.f(p.v) + ' mL', { a: 'middle', c: 'b k', renk: 'accent' });
-    if (kpb) s += S.ok([[X(xt), Y(150)], [X(xt - 46), Y(150)]], { renk: 'ok', w: 2.5 }) + ust(S, X(xt - 23), Y(150) + (dar ? 17 : 20), 'withdraw 2–3 cm', { a: 'middle', c: 'b k', renk: 'ok' });
-    let yazi, dolgu, renk;
-    if (p.v < 1.5) { yazi = 'Withdraw further'; dolgu = 'crit-soft'; renk = 'crit'; }
-    else if (!kpb) { yazi = 'Acceptable position'; dolgu = 'ok-soft'; renk = 'ok'; }
-    else { yazi = 'Spontaneous wedging: withdraw, inflate slowly'; dolgu = 'warn-soft'; renk = 'warn'; }
-    return s + S.rozet(S.w / 2, dar ? 196 : 262, yazi, { dolgu, renk });
+    const X = 6 + x * k;
+    s += S.t(16, 30, 'PA branch', { c: 'b', renk: 'basic' });
+    s += S.t(16, 207 * k, 'Catheter', { c: 'b k', renk: 'accent' });
+    s += P(S, `M45 ${188*k} V${122*k+8}`, { renk: 'accent', w: 1.3 });
+    if (!erken) s += S.ok([ [6 + k * (geri ? 298 : 186), 45*k], [6 + k * (geri ? 186 : 298), 45*k] ], { renk: geri ? 'clin' : 'crit', w: 2.4 });
+    s += S.t(246*k, 29*k, geri ? 'withdraw 2–3 cm' : erken ? 'Early wedging' : 'Distal migration', { a: 'middle', c: 'b', renk: geri ? 'clin' : 'crit' });
+    s += S.t(X, 191*k, 'Cross-section', { a: 'middle', c: 'k m' });
+    const cx = S.dar ? 84 : 530, cy = S.dar ? 297 : 109;
+    const halka = (rad, c, fill, w) => P(S, elips(cx, cy, rad, rad), { renk: c, dolgu: fill, w });
+    s += halka(65, 'basic', 'basic-soft', 2) + halka(55, 'basic', 'paper', 2);
+    if (b > 6) s += halka(54*b/r, renk, renk + '-soft', 2);
+    s += halka(54*6/r, 'accent', 'accent-soft', 2) + halka(54*3/r, 'accent', 'paper', 1);
+    const tx = S.dar ? 171 : cx, ty = S.dar ? cy : 216, a = S.dar ? 'start' : 'middle';
+    s += S.t(tx, ty - 16, kapali ? 'Lumen occluded' : 'Lumen open', { a, c: 'b', renk: kapali ? renk : 'clin' });
+    return s + S.t(tx, ty + 12, b === 6 ? 'Balloon deflated' : !kapali ? 'Balloon inflating' : erken ? 'Balloon &lt; 1.5 mL' : 'Balloon inflated', { a, c: 'k' });
   }
-  VIZ.kl04b_pak = (el) => SEKIL.sahne(el, {
-    baslik: 'PA catheter migrating during bypass', vb: [640, 290], vbDar: [380, 220],
-    secenek: { id: 'd', ad: 'Time', liste: [{ d: 'once', ad: 'Before bypass' }, { d: 'kpb', ad: 'During bypass' }] },
-    param: [{ id: 'v', ad: 'Balloon volume at which wedging occurs', min: 0.25, max: 1.5, adim: 0.25, deger: 1.5, birim: 'mL' }],
-    ciz: pakCiz,
-    metin: (p) => p.v < 1.5
-      ? 'If the catheter wedges with less than 1.5 mL of air, its tip has advanced into a smaller, more distal branch and it must be withdrawn further; inflating the balloon of a spontaneously wedged catheter can rupture the pulmonary artery and cause fatal haemorrhage. [[K7 s. 825]]'
-      : p.d === 'once'
-        ? 'If at least 1.5 mL of air is needed for the catheter to wedge, the position is acceptable; the wedge pressure reflects left ventricular filling pressure. [[K7 s. 824–825]]'
-        : 'During bypass the catheter migrates distally and may wedge without balloon inflation; it is routinely withdrawn 2–3 cm and the balloon is then inflated slowly. [[K7 s. 825]]'
-  });
+  VIZ.kl04b_pak = (el) => {
+    const dur = SEKIL.sahne(el, {
+      baslik: 'PA catheter migrating during bypass', vb: [640, 262], vbDar: [372, 378],
+      hareket: true, sure: 6, dongu: false,
+      secenek: { id: 'd', ad: 'Condition', liste: [
+        { d: 'kayma', ad: 'Migration on bypass' }, { d: 'geri', ad: 'Withdrawal' }, { d: 'az', ad: 'Early wedging' }
+      ] },
+      ciz: pakCiz,
+      metin: (p) => p.d === 'kayma'
+        ? 'During bypass the catheter may migrate into a narrower branch and wedge even with the balloon deflated. [[K7 s. 825]] Inflating the balloon in this position may rupture the pulmonary artery and cause fatal haemorrhage. [[K7 s. 825]]'
+        : p.d === 'geri'
+          ? 'The catheter is routinely withdrawn 2–3 cm during bypass. [[K7 s. 825]] The balloon is then inflated slowly. [[K7 s. 825]]'
+          : 'If the catheter wedges with less than 1.5 mL of air in the balloon, withdraw it further. [[K7 s. 825]]'
+    });
+    // K7 tek eşik verir. Sayısal ara değer uydurmadan aynı üç durumu hacim sırasıyla seçtir.
+    const durum = ['kayma', 'az', 'geri'];
+    const hacim = ['Balloon deflated', 'Less than 1.5 mL', '1,5 mL'];
+    const etiket = document.createElement('label');
+    etiket.className = 'sk-rng';
+    etiket.innerHTML = '<span>Wedge volume <b></b></span><input type="range" min="0" max="2" step="1" aria-label="Wedge volume">';
+    el.querySelector('.sk-alt').prepend(etiket);
+    const ayar = etiket.querySelector('input');
+    const goster = (i) => {
+      ayar.value = i;
+      ayar.setAttribute('aria-valuetext', hacim[i]);
+      etiket.querySelector('b').textContent = hacim[i];
+    };
+    durum.forEach((d, i) => {
+      const dugme = el.querySelector(`button[data-s="${d}"]`);
+      dugme.addEventListener('click', () => goster(i));
+    });
+    ayar.addEventListener('input', () => el.querySelector(`button[data-s="${durum[ayar.value]}"]`).click());
+    goster(0);
+    return dur;
+  };
 
   VIZ.kl04b_isi = (el) => SEKIL.cizim(el, {
     baslik: 'Temperature measurement sites', giris: 'Select a site to see which temperature the measurement reflects. [[K7 s. 826]]',
@@ -374,20 +400,20 @@
     s += damar(S, 'M100 134 C104 102 120 88 140 86', 'basic', 13);
     s += boru(S, 'M232 -10 L232 228 C232 246 226 256 206 266', 'muted', 'chip', 22);
     if (ozofagusOn) s += S.t(282, 178, 'Oesophagus', { a: 'middle', c: 'k', renk: 'muted', r: 90 });
-    return s + S.t(194, 140, 'SA', { a: 'middle', c: 'k b' }) + S.t(140, 205, 'SV', { a: 'middle', c: 'k b' }) + S.t(86, 186, 'RV', { a: 'middle', c: 'k' }) + S.t(196, 302, 'Stomach', { a: 'middle', c: 'k m' }) + S.t(200, 14, 'Aorta', { a: 'middle', c: 'k', renk: 'crit' });
+    return s + S.t(194, 140, 'LA', { a: 'middle', c: 'k b' }) + S.t(140, 205, 'LV', { a: 'middle', c: 'k b' }) + S.t(78, 178, 'RV', { a: 'middle', c: 'k' }) + S.t(196, 302, 'Stomach', { a: 'middle', c: 'k m' }) + S.t(200, 14, 'Aorta', { a: 'middle', c: 'k', renk: 'crit' });
   }
   const prob = (S, yol, tip, yon) => S.cizgi(yol, { renk: 'ink', w: 5 }) + `<g transform="rotate(${yon} ${tip[0]} ${tip[1]})">${P(S, `M${tip[0] - 6} ${tip[1] - 7}h12a7 7 0 0 1 0 14h-12Z`, { dolgu: 'ink', renk: 'ink', w: 1 })}</g>`;
   /* eko görüntüleri: tepe (0,0), aşağı doğru derinlik 170 */
   function ekoIc(S, g, mv) {
     const E = (cx, cy, rx, ry) => dv(S, elips(cx, cy, rx, ry), 3.5);
-    if (g === '4c') return E(24, 40, 26, 20) + E(-30, 46, 22, 18) + dv(S, 'M2 64 C-10 100 4 150 26 158 C52 150 60 100 46 64') + dv(S, 'M-6 64 C-30 80 -50 130 -40 150 C-24 156 -10 140 -2 110') + ek(S, 24, 45, 'SA') + ek(S, -15, 51, 'RA') + ek(S, 28, 120, 'SV') + ek(S, -32, 118, 'RV');
-    if (g === 'sax') return dv(S, elips(0, 96, 56, 52), 10) + dv(S, elips(-20, 112, 8, 7), 6) + dv(S, elips(18, 114, 8, 7), 6) + ek(S, 0, 90, 'SV');
-    if (g === '2c') return E(0, 34, 26, 18) + dv(S, 'M-24 56 C-30 110 -10 158 2 160 C16 158 34 110 26 56') + dv(S, 'M-20 54 l14 6 M20 54 l-14 6', 3) + ek(S, 0, 39, 'SA') + ek(S, 2, 116, 'SV');
-    if (g === 'avsax') return E(0, 30, 30, 16) + E(-62, 76, 22, 18) + dv(S, elips(0, 86, 26, 26), 4) + dv(S, 'M0 86 L0 60 M0 86 L-22 99 M0 86 L22 99', 2.5) + dv(S, 'M-52 108 C-30 140 30 140 52 108', 8) + ek(S, 0, 35, 'SA') + ek(S, 0, 128, 'RVOT') + ek(S, -38, 81, 'RA');
-    if (g === 'avlax') return E(-8, 30, 30, 16) + dv(S, 'M-70 150 C-60 100 -30 70 0 70 M-70 110 C-50 90 -20 92 -4 98') + dv(S, 'M0 70 L80 104 M-4 98 L76 132') + dv(S, 'M-2 72 l10 10 M-4 96 l10 -8', 2.5) + ek(S, -8, 35, 'SA') + ek(S, -50, 140, 'SV') + ek(S, 50, 112, 'Aorta');
+    if (g === '4c') return E(24, 40, 26, 20) + E(-30, 46, 22, 18) + dv(S, 'M2 64 C-10 100 4 150 26 158 C52 150 60 100 46 64') + dv(S, 'M-6 64 C-30 80 -50 130 -40 150 C-24 156 -10 140 -2 110') + ek(S, 24, 45, 'LA') + ek(S, -15, 51, 'RA') + ek(S, 28, 120, 'LV') + ek(S, -32, 118, 'RV');
+    if (g === 'sax') return dv(S, elips(0, 96, 56, 52), 10) + dv(S, elips(-20, 112, 8, 7), 6) + dv(S, elips(18, 114, 8, 7), 6) + ek(S, 0, 90, 'LV');
+    if (g === '2c') return E(0, 34, 26, 18) + dv(S, 'M-24 56 C-30 110 -10 158 2 160 C16 158 34 110 26 56') + dv(S, 'M-20 54 l14 6 M20 54 l-14 6', 3) + ek(S, 0, 39, 'LA') + ek(S, 2, 116, 'LV');
+    if (g === 'avsax') return E(0, 30, 30, 16) + E(-62, 76, 22, 18) + dv(S, elips(0, 86, 26, 26), 4) + dv(S, 'M0 86 L0 60 M0 86 L-22 99 M0 86 L22 99', 2.5) + dv(S, 'M-52 108 C-30 140 30 140 52 108', 8) + ek(S, 0, 35, 'LA') + ek(S, 0, 128, 'RVOT') + ek(S, -38, 81, 'RA');
+    if (g === 'avlax') return E(-8, 30, 30, 16) + dv(S, 'M-70 150 C-60 100 -30 70 0 70 M-70 110 C-50 90 -20 92 -4 98') + dv(S, 'M0 70 L80 104 M-4 98 L76 132') + dv(S, 'M-2 72 l10 10 M-4 96 l10 -8', 2.5) + ek(S, -8, 35, 'LA') + ek(S, -50, 140, 'LV') + ek(S, 50, 112, 'Aorta');
     if (g === 'ark') return dv(S, 'M-80 52 C-30 40 30 40 80 52') + dv(S, 'M-80 92 C-30 80 30 80 80 92') + ek(S, 0, 72, 'Aorta') + dv(S, 'M-24 45 L-26 25 M-14 44 L-16 22 M-5 44 L-6 20 M5 44 L6 20 M14 44 L16 22 M24 45 L26 25', 2.6);
     if (g === 'mv' || g === 'mvlax') {
-      let s = E(0, 32, 34, 18) + dv(S, 'M-44 62 C-50 110 -20 160 0 160 C30 160 50 110 44 62') + dv(S, 'M-40 60 L-6 72 M40 60 L6 72', 3) + ek(S, 0, 37, 'SA') + ek(S, 0, 120, 'SV');
+      let s = E(0, 32, 34, 18) + dv(S, 'M-44 62 C-50 110 -20 160 0 160 C30 160 50 110 44 62') + dv(S, 'M-40 60 L-6 72 M40 60 L6 72', 3) + ek(S, 0, 37, 'LA') + ek(S, 0, 120, 'LV');
       if (g === 'mvlax') s += dv(S, 'M40 70 L90 100 M44 96 L90 126', 3) + ek(S, 55, 92, 'Aorta');
       return s;
     }
@@ -442,11 +468,14 @@
     const dar = S.dar, cx = dar ? 190 : 225, cy = dar ? 196 : 200, rx = dar ? 150 : 165, ry = dar ? 92 : 100;
     const yb = (x) => cy + ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
     const yt = (x) => cy - 0.8 * ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
-    const yc = (x) => Math.min(yb(x), cy + 12 + 24 * (1 - ((x - cx) / (0.92 * rx)) ** 2));
+    const yc = (x) => {
+      const u = (x - cx) / rx;
+      return cy + (1 - u*u) * (32 + 5*cos(3*PI*u));
+    };
     return { cx, cy, rx, ry, yb, yt, yc };
   }
   function mitBolge(G, x, y, uc) {
-    if (y < G.yt(x) || y > G.yb(x)) return null;
+    if (Math.abs(x - G.cx) > G.rx || y < G.yt(x) || y > G.yb(x)) return null;
     const i = x < G.cx - G.rx / 3 ? 0 : x > G.cx + G.rx / 3 ? 2 : 1;
     if (y > G.yc(x)) return 'P' + (i + 1);
     if (uc) return 'A' + (i + 1);
@@ -465,12 +494,12 @@
   }
   function mitCiz(S, t, p) {
     const G = mitGeo(S), uc = p.s === 'uc', { cx, cy, rx } = G, K = mitKesit(G, p.a, uc), dar = S.dar;
-    const xs = (x0, x1, f) => { const q = []; for (let k = 0; k <= 14; k++) { const x = x0 + (x1 - x0) * k / 14; q.push([x, f(x)]); } return q; };
+    const xs = (x0, x1, f) => { const q = []; for (let k = 0; k <= 60; k++) { const x = x0 + (x1 - x0) * k / 60; q.push([x, f(x)]); } return q; };
     const poli = (q) => 'M' + q.map((z) => z[0].toFixed(1) + ' ' + z[1].toFixed(1)).join('L') + 'Z';
     let s = '';
     const avx = cx + 18, avy = G.yt(avx) - 36;
     s += P(S, elips(avx, avy, 38, 34), { dolgu: 'paper', renk: 'ink', w: 2 });
-    s += P(S, `M${avx} ${avy}L${avx} ${avy - 32}M${avx} ${avy}L${avx - 29} ${avy + 17}M${avx} ${avy}L${avx + 29} ${avy + 17}`, { renk: 'ink', w: 1.6 });
+    s += P(S, `M${avx} ${avy}q-6 -15 0 -32M${avx} ${avy}q-10 14 -29 17M${avx} ${avy}q19 3 29 17`, { renk: 'ink', w: 1.6 });
     s += S.t(avx + 46, avy - 14, 'Aortic valve', { c: 'b k' });
     const PB = [cx - rx, cx - rx / 3, cx + rx / 3, cx + rx], AB = uc ? PB : [cx - rx, cx, cx + rx];
     for (let i = 0; i < 3; i++) {
@@ -542,7 +571,7 @@
     const c = kor ? 0 : (u < 0.4 ? sm(u / 0.4) : 1 - sm((u - 0.4) / 0.6));
     let s = '';
     for (let k = 0; k < 6; k++) {
-      const ac = (-90 + 60 * k) * PI / 180, a0 = ac - 27 * PI / 180, a1 = ac + 27 * PI / 180;
+      const ac = (-90 + 60 * k) * PI / 180, a0 = ac - 29.6 * PI / 180, a1 = ac + 29.6 * PI / 180;
       const m = k === 0 ? { n: 1, hipo: 0.5, aki: 0, dis: -1, kor: 1 }[p.h] : 1;
       const ri = Ri * (1 - 0.2 * c * m), ro = Ro * (1 - 0.07 * c * m);
       const o = kor ? { dolgu: DW_KOR[k] + '-soft', renk: DW_KOR[k], w: 2 } : { dolgu: 'clin-soft', renk: k === 0 ? 'crit' : 'clin', w: k === 0 ? 3.5 : 2 };
@@ -551,6 +580,13 @@
         const R = Ro + (dar ? 7 : 12), lx = cx + R * Math.cos(ac), ly = cy + R * Math.sin(ac), co = Math.cos(ac);
         s += S.t(lx, ly + (Math.sin(ac) < -0.5 ? -4 : Math.sin(ac) > 0.5 ? 14 : 5), DW_AD[k], { a: co > 0.1 ? 'start' : co < -0.1 ? 'end' : 'middle', c: 'k' });
       }
+    }
+    // Papiller kas düzeyinde iki kas kesiti, iç duvarla birlikte merkeze gelir.
+    for (const yon of [-1, 1]) {
+      const d = Ri * (1 - 0.2 * c);
+      s += `<g transform="translate(${cx} ${cy}) scale(${d/50} ${yon*d/50})">` +
+        P(S, 'M42 26 Q33 26 28 19 C21 12 11 21 16 31 Q20 37 29 38 L31 40 Q39 34 42 26Z',
+          { renk: kor ? 'warn' : 'clin', dolgu: kor ? 'warn-soft' : 'clin-soft', w: 1.6 }) + '</g>';
     }
     const kont = []; for (let k = 0; k <= 48; k++) kont.push([cx + Ri * Math.cos(2 * PI * k / 48), cy + Ri * Math.sin(2 * PI * k / 48)]);
     if (!kor) s += S.cizgi(kont, { renk: 'muted', w: 2, kesik: true });
@@ -603,7 +639,7 @@
       s += S.ok([[110, 280], [130, 230], [132, 160]], { renk: 'crit', w: 2.5 });
     }
     s += S.t(210, 14, 'Aorta', { a: 'middle', c: 'k', renk: 'crit' }) + S.t(214, 160, 'Trachea', { a: 'middle', c: 'k', r: -90 }) + S.t(262, 304, 'Oesophagus', { a: 'middle', c: 'k', renk: 'muted', r: -90 });
-    s += S.t(120, 286, 'SV', { a: 'middle', c: 'k b' }) + S.t(306, 200, 'Descending aorta', { a: 'middle', c: 'k', renk: 'crit', r: 90 });
+    s += S.t(120, 286, 'LV', { a: 'middle', c: 'k b' }) + S.t(306, 200, 'Descending aorta', { a: 'middle', c: 'k', renk: 'crit', r: 90 });
     if (i === 0 || i === 3) s += S.t(108, 120, 'Ascending aorta', { a: 'end', c: 'k b', renk: i === 0 ? 'accent' : 'crit' });
     if (i === 1) s += S.t(130, 96, 'unseen portion', { a: 'end', c: 'k b', renk: 'warn' });
     if (i === 3) s += S.t(40, 44, 'epiaortic probe', { c: 'k b', renk: 'ok' }) + S.t(114, 172, 'atheroma', { a: 'end', c: 'k b', renk: 'warn' });
@@ -611,13 +647,13 @@
     return s;
   }
   function aortEko(S, i, t) {
-    if (i === 0) return dv(S, 'M-80 150 C-60 110 -30 80 -8 74 M-80 112 C-50 98 -26 98 -12 104') + dv(S, 'M-8 74 L88 40 M-12 104 L90 80') + dv(S, 'M-8 76 l12 10 M-12 102 l12 -6', 2.5) + ek(S, 19, 110, 'Ascending aorta') + ek(S, -42, 137, 'SV');
+    if (i === 0) return dv(S, 'M-80 150 C-60 110 -30 80 -8 74 M-80 112 C-50 98 -26 98 -12 104') + dv(S, 'M-8 74 L88 40 M-12 104 L90 80') + dv(S, 'M-8 76 l12 10 M-12 102 l12 -6', 2.5) + ek(S, 19, 110, 'Ascending aorta') + ek(S, -42, 137, 'LV');
     if (i === 1) return dv(S, 'M-60 28 C-20 22 20 22 60 28', 6) + P(S, yelpazeD(0, 0, 168, 90, 40, 34), { dolgu: '#101a25', op: 0.75, w: 0 }) + dv(S, 'M-30 36 L-34 166 M0 34 L0 166 M30 36 L34 166', 1) + ek(S, 0, 90, 'air shadow');
     if (i === 2) return dv(S, elips(0, 46, 30, 28), 5) + dv(S, 'M-8 30 C-2 40 6 44 14 50', 2) + ek(S, 0, 51, 'Ao') + ek(S, 0, 110, 'short axis');
     if (i === 3) return dv(S, 'M-80 54 C-30 42 30 42 80 54') + dv(S, 'M-80 94 C-30 82 30 82 80 94') + P(S, 'M-10 51 C-6 64 6 66 10 50 Z', { dolgu: 'warn', renk: 'paper', w: 2 }) + ek(S, 0, 120, 'atheroma');
     let s = dv(S, 'M-44 30 C-60 80 -40 150 0 160 C40 150 60 80 44 30');
     [[-6, 140], [6, 146], [0, 132], [12, 136], [-12, 148]].forEach(([x, y], k) => { s += S.daire(x, y + (RM ? 0 : 3 * sin(t * 3 + k)), 3.2, { dolgu: 'paper', renk: 'paper', w: 1 }); });
-    return s + ek(S, 0, 60, 'SV') + ek(S, 0, 120, 'air at the apex');
+    return s + ek(S, 0, 60, 'LV') + ek(S, 0, 120, 'air at the apex');
   }
   VIZ.kl04b_aort = (el) => SEKIL.adim(el, {
     baslik: 'Assessing the aorta and detecting residual air with TOE', vb: [640, 340], vbDar: [380, 560], oto: false, hareket: true,

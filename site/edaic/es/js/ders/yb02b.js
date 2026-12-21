@@ -8,9 +8,15 @@
     y: { min: 0, max: 8, ad: 'Aumento de HCO₃⁻ (mEq/L)', adimlar: [0, 2, 4, 6, 8] },
     param: [{ id: 'co2', ad: 'PaCO₂', min: 40, max: 60, adim: 1, deger: 50, birim: 'mmHg' }],
     egriler: [
-      { f: x => (x - 40) / 10, ad: 'Agudo', renk: 'basic', adYer: 0.72 },
-      { f: x => 4 * (x - 40) / 10, ad: 'Crónico', renk: 'accent', kesik: true, adYer: 0.72 },
+      { f: x => (x - 40) / 10, renk: 'basic' },
+      { f: x => 4 * (x - 40) / 10, renk: 'accent', kesik: true },
     ],
+    // Etiketleri kılavuz çizgisinden uzak tut.
+    ek: (S, p, X, Y) => {
+      const x = p.co2 < 52 ? 55 : 48;
+      return S.t(X(x), Y(0.4*(x-40))-24, 'Crónico', {...orta, renk:'accent'}) +
+        S.t(X(x), Y((x-40)/10)-12, 'Agudo', {...orta, renk:'basic'});
+    },
     dikey: p => [{ x: p.co2 }],
     noktalar: p => [ { x: p.co2, y: (p.co2 - 40) / 10, renk: 'basic' }, { x: p.co2, y: 4 * (p.co2 - 40) / 10, renk: 'accent' } ],
     okuma: p => {
@@ -63,29 +69,36 @@
       'Al aumentar la ventilación, aumenta la eliminación de CO₂. En la hipercapnia crónica el objetivo es la PaCO₂ habitual del paciente. [[K7 s. 2224–2225]]',
   });
 
-  VIZ.yb02b_acik = el => SEKIL.sahne(el, {
-    baslik: 'Distribución relativa de los aniones plasmáticos', vb: [560, 208], vbDar: [350, 208],
-    hareket: true, sure: 3, dongu: false,
-    secenek: secim('Causa de la disminución del bicarbonato', ['Acúmulo de ácido', 'Pérdida de bicarbonato']),
-    ciz: (S, t, p) => {
-      const x = 15, w = S.w - 30;
-      // Aynı toplam yükte iki bileşim. Dilim genişlikleri nicel ölçek değildir.
-      function sutun(y, klor, bik) {
-        let kenar = x;
-        return [ [klor,'Cl⁻','basic'], [bik,'HCO₃⁻','clin'], [1-klor-bik,'Hiato','accent'] ].map(([pay, ad, renk]) => {
-          const bas = kenar; kenar += w * pay;
-          return S.kutu(bas,y,w*pay,38,{r:0,renk,dolgu:renk+'-soft'}) +
-            S.t((bas+kenar)/2,y+24,ad,orta);
-        }).join('');
-      }
-      const asit = p.durum === '0';
-      const kayip = 0.13 * Math.min(t / 1.5, 1);
-      return S.t(x,27,'Basal') + sutun(40,0.49,0.31) +
-        S.t(x,118,asit?'Se acumula un anión no medido':'El cloruro sustituye al bicarbonato') + sutun(131,asit?0.49:0.49+kayip,0.31-kayip) +
-        S.t(S.w/2,197,'Carga total constante · esquemático',orta);
+  // K7 örneğinde Na⁺ sabit. Klorür ya sabit kalır ya da kaybı bire bir karşılar.
+  const acik = (dus, klor) => 140 - (klor + (24 - dus));
+  VIZ.yb02b_acik = el => SEKIL.grafik(el, {
+    baslik: 'Descenso del bicarbonato e hiato aniónico plasmático', vb: [620, 324], vbDar: [350, 310],
+    x: { min: 0, max: 12, ad: 'Caída de HCO₃⁻ (mEq/L)', adimlar: [0, 4, 8, 12] },
+    y: { min: 0, max: 24, ad: 'Hiato aniónico (mEq/L)', adimlar: [0, 7, 12, 14, 20, 24] },
+    param: [{ id: 'dus', ad: 'Caída de HCO₃⁻', min: 0, max: 12, adim: 1, deger: 8, birim: 'mEq/L' }],
+    egriler: [
+      { f: x => acik(x, 104), renk: 'clin' },
+      { f: x => acik(x, 104 + x), renk: 'basic', kesik: true },
+    ],
+    noktalar: p => [
+      { x: p.dus, y: acik(p.dus, 104), renk: 'clin' },
+      { x: p.dus, y: 12, renk: 'basic' },
+    ],
+    ek: (S, p, X, Y) => {
+      const x = X(p.dus);
+      return '<rect x="' + X(0) + '" y="' + Y(14) + '" width="' + (X(12)-X(0)) +
+        '" height="' + (Y(7)-Y(14)) + '" fill="' + S.renk('basic') + '" opacity="0.10"/>' +
+        S.cizgi([ [x,Y(12)], [x,Y(12+p.dus)] ], { renk: 'muted', kesik: true, w: 1.5 }) +
+        S.t(X(0)+9,Y(22),'Cl⁻ fijo',{c:'b',renk:'clin'}) +
+        S.t(X(12)-8,Y(9),'Cl⁻ sube',{a:'end',c:'b',renk:'basic'}) +
+        S.t(X(0)+9,Y(9),'Rango normal',{c:'k'});
     },
-    metin: p => p.durum === '0' ? 'El H⁺ consume bicarbonato. El anión conjugado permanece en el plasma y el hiato calculado aumenta. [[K7 s. 2227–2228]]' :
-      'El aumento de cloruro compensa la disminución de bicarbonato. La suma de los aniones medidos y el hiato se mantienen. [[K7 s. 2229]]',
+    okuma: p => {
+      const bik = 24 - p.dus;
+      return 'Con Na⁺ de 140 mEq/L, supongamos un HCO₃⁻ de ' + bik + ' mEq/L. [[K7 s. 2226–2227]] ' +
+        'Si el Cl⁻ se mantiene constante, el hiato es 140 − (104 + ' + bik + ') = <b>' + acik(p.dus,104) + ' mEq/L</b>. [[K7 s. 2227–2228]] ' +
+        'Si el aumento del Cl⁻ compensa la pérdida de HCO₃⁻, el hiato se mantiene en 140 − (' + (104+p.dus) + ' + ' + bik + ') = <b>12 mEq/L</b>. [[K7 s. 2229]]';
+    },
   });
 
   VIZ.yb02b_asit = el => SEKIL.cizim(el, {
@@ -160,9 +173,14 @@
     y:{min:0,max:420,ad:'NaHCO₃ (mEq)',adimlar:[0,105,210,420]},
     param:[{id:'pay',ad:'Fracción de distr.',min:25,max:60,adim:1,deger:30,birim:'%'}],
     egriler:[
-      {f:x=>7*x,ad:'Total',renk:'basic',adYer:0.72},
-      {f:x=>3.5*x,ad:'50% inicial',renk:'clin',kesik:true,adYer:0.72},
+      {f:x=>7*x,renk:'basic'},
+      {f:x=>3.5*x,renk:'clin',kesik:true},
     ],
+    ek: (S, p, X, Y) => {
+      const x = p.pay < 46 ? 52 : 39;
+      return S.t(X(x), Y(7*x)-19, 'Total', {...orta, renk:'basic'}) +
+        S.t(X(x), Y(3.5*x)-14, '50% inicial', {...orta, renk:'clin'});
+    },
     dikey:p=>[{x:p.pay}],noktalar:p=>[{x:p.pay,y:7*p.pay,renk:'basic'},{x:p.pay,y:3.5*p.pay,renk:'clin'}],
     okuma:p=>'70 kg × '+p.pay+'\x25'+' = '+sayi(0.7*p.pay)+' L. Con un déficit de bases de 10 mEq/L, el total es de <b>'+
       sayi(7*p.pay)+' mEq</b> y la primera mitad, de <b>'+sayi(3.5*p.pay)+' mEq</b>. La necesidad posterior se valora con gasometría. [[K7 s. 2232]]',

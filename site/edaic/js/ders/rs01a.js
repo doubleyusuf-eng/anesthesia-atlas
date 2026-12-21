@@ -55,39 +55,57 @@
     return ()=>{form.removeEventListener('change',yenile); kapat();};
   };
 
-  // İlk dal doğrudan sonlanır, ikinci dal ek bir koşula bağlıdır.
-  function karar(el,giris,sorular,sonlar,ters=false) {
-    return SEKIL.adim(el,{vb:[600,393],vbDar:[360,393],baslik:giris,oto:false,
+  // Yatay dal eyleme, ilk dikey dal ikinci soruya gider.
+  function karar(el,id,giris,sorular,sonlar,ters=false) {
+    return SEKIL.adim(el,{vb:[600,392],vbDar:[360,392],baslik:giris,oto:false,
       adimlar:sonlar.map(([ad,metin],i)=>({ad,metin,ciz:S=>{
-        const x=S.w/2, sol=x/2, sag=x+sol;
-        const renk=k=>k?'clin':'muted';
-        const ok=(pts,on)=>S.ok(pts,{renk:renk(on),w:on?3:1.5});
-        const soru=(cx,y,r,m,on)=>S.cizgi([ [cx-r,y],[cx,y-49],[cx+r,y],[cx,y+49],[cx-r,y] ],
-          {dolgu:on?'basic-soft':'paper',renk:on?'basic':'muted'})+S.t(cx,y-4,m,orta);
-        const son=(cx,y,k)=>S.kutu(cx-sol+6,y,x-12,63,{yazi:sonlar[k][2],renk:renk(k===i),dolgu:k===i?'clin-soft':'paper'});
-        const etiket=(cx,y,on,ad)=>S.t(cx,y,ad,{...orta,renk:renk(on)});
-        return S.t(x,19,giris,orta)+ok([ [x,26],[x,39] ],true)+soru(x,89,126,sorular[0],true)+
-          ok([ [x,138],[x,161],[sol,161],[sol,192] ],i===0)+etiket(sol,151,!i,ters?'Hayır':'Evet')+
-          ok([ [x,138],[x,161],[sag,161],[sag,175] ],i>0)+etiket(sag,151,i>0,ters?'Evet':'Hayır')+
-          son(sol,194,0)+soru(sag,225,Math.min(111,sol-4),sorular[1],i>0)+
-          ok([ [sag,274],[sag,292],[sol,292],[sol,318] ],i===1)+etiket(sol,284,i===1,'Evet')+
-          ok([ [sag,274],[sag,318] ],i===2)+etiket(sag+30,306,i===2,'Hayır')+
-          son(sol,320,1)+son(sag,320,2);
+        const x=S.dar?84:151, r=S.dar?81:128, sol=S.dar?207:367, w=S.w-sol-5;
+        const stil=on=>({renk:on?'clin':'muted',w:on?3:1.5});
+        const dal=(pts,on,tx,ty,yanit)=>S.ok(pts,stil(on))+S.t(tx,ty,yanit,{...orta,renk:stil(on).renk});
+        const soru=(y,k)=>S.cizgi([ [x-r,y],[x,y-56],[x+r,y],[x,y+56],[x-r,y] ],
+          {renk:k&&!i?'muted':'basic',dolgu:k&&!i?'paper':'basic-soft'})+
+          S.t(x,y-4,sorular[k],orta);
+        const son=(k,y)=>{
+          const l=k===2?5:sol, gen=k===2?2*x-10:w, cx=l+gen/2;
+          const ek=id==='arrest'&&k===1?ritim(S,cx,y-15):
+            id==='uyum'&&k!==2?torba(S,cx,y-17,k):'';
+          const h=ek?88:64;
+          return S.kutu(l,y-h/2,gen,h,{...stil(k===i),dolgu:k===i?'clin-soft':'paper',r:12})+
+            ek+S.t(cx,y+(ek?13:-4),sonlar[k][2],{...orta,renk:k===i?'clin':'ink'});
+        };
+        const yatay=(y,k,yanit)=>dal([ [x+r,y],[sol-3,y] ],i===k,(x+r+sol)/2,y-9,yanit);
+        return S.t(S.w/2,19,giris,orta)+soru(89,0)+yatay(89,0,ters?'Hayır':'Evet')+son(0,89)+
+          dal([ [x,145],[x,170] ],i>0,x+32,162,ters?'Evet':'Hayır')+
+          soru(229,1)+yatay(229,1,'Evet')+son(1,229)+
+          dal([ [x,285],[x,313] ],i===2,x+32,305,'Hayır')+son(2,348);
       }}))});
   }
-  VIZ.rs01a_arrest = el=>karar(el,'Nabız ve basınç alınamıyor',[ ['Künt','travma mı?'],['Organize','ritim var mı?'] ],[
+  // Organize ritim örneği, zaman ve voltaj ölçeği yok.
+  function ritim(S,x,y) {
+    const atim='h5 q3 -5 6 0 h4 l2 3 3 -18 3 23 2 -8 h4 q5 -10 11 0 h4 ';
+    return yol(S,'M'+(x-44)+' '+y+atim+atim,'none','clin',1.8);
+  }
+  function torba(S,x,y,k) {
+    const urun=dx=>'<g transform="translate('+(x+dx)+' '+y+')">'+
+      yol(S,'M-12 -9 Q-12 -14 -5 -14 Q0 -21 5 -14 Q12 -14 12 -9 L10 9 Q9 13 2 13 V17 H-2 V13 Q-9 13 -10 9 Z','paper','muted',1.5)+
+      yol(S,'M-9 -4 Q-3 -7 0 -4 T9 -4 L8 8 Q0 13 -8 8 Z','crit','crit',1)+
+      (dx<0?'':dx>0?yol(S,'M-5 2 L-1 6 L5 -1','none','paper',2):
+        oval(S,-3,3,3.5,4,'paper')+oval(S,-3,3,1.8,2.4,'crit')+yol(S,'M2 3 H7','none','paper',1.8))+'</g>';
+    return k?urun(-32)+S.ok([ [x-14,y],[x+13,y] ],{renk:'clin'})+urun(32):urun(0);
+  }
+  VIZ.rs01a_arrest = el=>karar(el,'arrest','Nabız ve basınç alınamıyor',[ ['Künt','travma mı?'],['Organize','ritim var mı?'] ],[
     ['Künt',okuma('arrest',0),['Acil torakotomi','önerilmez']],
-    ['Penetran · ritim var',okuma('arrest',1),['Torakotomiyi','değerlendir']],
-    ['Penetran · ritim yok','K7’nin olası yarar tanımladığı penetran travma grubunda organize ritim vardır. [[K7 s. 1534]]',['Olası yarar ölçütü','karşılanmıyor']]
+    ['Penetran · organize ritim',okuma('arrest',1),['Torakotomiyi','değerlendir']],
+    ['Penetran · organize ritim yok','K7’nin olası yarar tanımladığı penetran travma grubunda organize ritim vardır. [[K7 s. 1534]]',['Yarar ölçütü','karşılanmıyor']]
   ]);
-  VIZ.rs01a_uyum = el=>karar(el,'Acil O Rh-negatif sonrası',[ ['Karşılaştırılmamış','ünite &gt;8 mi?'],['Aciliyet','azaldı mı?'] ],[
-    ['Sekiz ünite aşıldı',okuma('uyum',2),['O Rh-negatif ile','devam et']],
-    ['Aciliyet azaldı',okuma('uyum',1),['Gruba özgü, sonra','çapraz uyumlu ürün']],
-    ['Acil çıkış',okuma('uyum',0),['Acil ürün ihtiyacını','yeniden değerlendir']]
+  VIZ.rs01a_uyum = el=>karar(el,'uyum','Çapraz karşılaştırmasız O Rh-negatif',[ ['8 ünite','aşıldı mı?'],['Aciliyet','azaldı mı?'] ],[
+    ['Sekiz ünite aşıldı',okuma('uyum',2),['O Rh-negatifle','devam et']],
+    ['Aciliyet azaldı',okuma('uyum',1),['Gruba özgü ürün','→ çapraz uyumlu']],
+    ['Acil çıkış',okuma('uyum',0),['Aciliyeti yeniden','değerlendir']]
   ]);
-  VIZ.rs01a_mtp = el=>karar(el,'MTP kararı alındı',[ ['Protokol','başlatıldı mı?'],['Kanama','sürüyor mu?'] ],[
-    ['Başlat',okuma('mtp',0),['Yetkili kişi bankaya','haber verir']],
-    ['Sürdür',okuma('mtp',1),['Hemostatik desteği','sürdür']],
+  VIZ.rs01a_mtp = el=>karar(el,'mtp','MTP kararı alındı',[ ['MTP','başladı mı?'],['Kanama','sürüyor mu?'] ],[
+    ['Başlat',okuma('mtp',0),['Kan bankasına','haber ver']],
+    ['Sürdür',okuma('mtp',1),['Hemostatik','desteği sürdür']],
     ['Kontrol sağlandı',okuma('mtp',2),['Ekibe bildir, ürün','hızını değerlendir']]
   ],true);
 

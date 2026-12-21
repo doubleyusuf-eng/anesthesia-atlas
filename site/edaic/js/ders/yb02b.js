@@ -8,9 +8,15 @@
     y: { min: 0, max: 8, ad: 'HCO₃⁻ artışı (mEq/L)', adimlar: [0, 2, 4, 6, 8] },
     param: [{ id: 'co2', ad: 'PaCO₂', min: 40, max: 60, adim: 1, deger: 50, birim: 'mmHg' }],
     egriler: [
-      { f: x => (x - 40) / 10, ad: 'Akut', renk: 'basic', adYer: 0.72 },
-      { f: x => 4 * (x - 40) / 10, ad: 'Kronik', renk: 'accent', kesik: true, adYer: 0.72 },
+      { f: x => (x - 40) / 10, renk: 'basic' },
+      { f: x => 4 * (x - 40) / 10, renk: 'accent', kesik: true },
     ],
+    // Etiketleri kılavuz çizgisinden uzak tut.
+    ek: (S, p, X, Y) => {
+      const x = p.co2 < 52 ? 55 : 48;
+      return S.t(X(x), Y(0.4*(x-40))-24, 'Kronik', {...orta, renk:'accent'}) +
+        S.t(X(x), Y((x-40)/10)-12, 'Akut', {...orta, renk:'basic'});
+    },
     dikey: p => [{ x: p.co2 }],
     noktalar: p => [ { x: p.co2, y: (p.co2 - 40) / 10, renk: 'basic' }, { x: p.co2, y: 4 * (p.co2 - 40) / 10, renk: 'accent' } ],
     okuma: p => {
@@ -63,29 +69,36 @@
       'Ventilasyon artırıldığında CO₂ atılımı artar. Kronik hiperkapnide hedef hastanın alışılmış PaCO₂ düzeyidir. [[K7 s. 2224–2225]]',
   });
 
-  VIZ.yb02b_acik = el => SEKIL.sahne(el, {
-    baslik: 'Plazma anyonlarının göreli dağılımı', vb: [560, 208], vbDar: [350, 208],
-    hareket: true, sure: 3, dongu: false,
-    secenek: secim('Bikarbonat azalmasının nedeni', ['Asit birikimi', 'Bikarbonat kaybı']),
-    ciz: (S, t, p) => {
-      const x = 15, w = S.w - 30;
-      // Aynı toplam yükte iki bileşim. Dilim genişlikleri nicel ölçek değildir.
-      function sutun(y, klor, bik) {
-        let kenar = x;
-        return [ [klor,'Cl⁻','basic'], [bik,'HCO₃⁻','clin'], [1-klor-bik,'Açık','accent'] ].map(([pay, ad, renk]) => {
-          const bas = kenar; kenar += w * pay;
-          return S.kutu(bas,y,w*pay,38,{r:0,renk,dolgu:renk+'-soft'}) +
-            S.t((bas+kenar)/2,y+24,ad,orta);
-        }).join('');
-      }
-      const asit = p.durum === '0';
-      const kayip = 0.13 * Math.min(t / 1.5, 1);
-      return S.t(x,27,'Başlangıç') + sutun(40,0.49,0.31) +
-        S.t(x,118,asit?'Ölçülmeyen anyon birikir':'Klorür bikarbonatın yerini alır') + sutun(131,asit?0.49:0.49+kayip,0.31-kayip) +
-        S.t(S.w/2,197,'Toplam yük sabit · şematik',orta);
+  // K7 örneğinde Na⁺ sabit. Klorür ya sabit kalır ya da kaybı bire bir karşılar.
+  const acik = (dus, klor) => 140 - (klor + (24 - dus));
+  VIZ.yb02b_acik = el => SEKIL.grafik(el, {
+    baslik: 'Bikarbonat düşüşü ve plazma anyon açığı', vb: [620, 324], vbDar: [350, 310],
+    x: { min: 0, max: 12, ad: 'HCO₃⁻ düşüşü (mEq/L)', adimlar: [0, 4, 8, 12] },
+    y: { min: 0, max: 24, ad: 'Anyon açığı (mEq/L)', adimlar: [0, 7, 12, 14, 20, 24] },
+    param: [{ id: 'dus', ad: 'HCO₃⁻ düşüşü', min: 0, max: 12, adim: 1, deger: 8, birim: 'mEq/L' }],
+    egriler: [
+      { f: x => acik(x, 104), renk: 'clin' },
+      { f: x => acik(x, 104 + x), renk: 'basic', kesik: true },
+    ],
+    noktalar: p => [
+      { x: p.dus, y: acik(p.dus, 104), renk: 'clin' },
+      { x: p.dus, y: 12, renk: 'basic' },
+    ],
+    ek: (S, p, X, Y) => {
+      const x = X(p.dus);
+      return '<rect x="' + X(0) + '" y="' + Y(14) + '" width="' + (X(12)-X(0)) +
+        '" height="' + (Y(7)-Y(14)) + '" fill="' + S.renk('basic') + '" opacity="0.10"/>' +
+        S.cizgi([ [x,Y(12)], [x,Y(12+p.dus)] ], { renk: 'muted', kesik: true, w: 1.5 }) +
+        S.t(X(0)+9,Y(22),'Cl⁻ sabit',{c:'b',renk:'clin'}) +
+        S.t(X(12)-8,Y(9),'Cl⁻ artar',{a:'end',c:'b',renk:'basic'}) +
+        S.t(X(0)+9,Y(9),'Normal aralık',{c:'k'});
     },
-    metin: p => p.durum === '0' ? 'H⁺ bikarbonatı tüketir. Eşlenik anyon plazmada kalır ve hesaplanan açık büyür. [[K7 s. 2227–2228]]' :
-      'Klorür artışı bikarbonat azalmasını dengeler. Ölçülen anyonların toplamı ve açık korunur. [[K7 s. 2229]]',
+    okuma: p => {
+      const bik = 24 - p.dus;
+      return 'Na⁺ 140 mEq/L iken HCO₃⁻ düzeyi ' + bik + ' mEq/L olsun. [[K7 s. 2226–2227]] ' +
+        'Cl⁻ sabit kalırsa açık 140 − (104 + ' + bik + ') = <b>' + acik(p.dus,104) + ' mEq/L</b> olur. [[K7 s. 2227–2228]] ' +
+        'Cl⁻ artışı HCO₃⁻ kaybını karşılarsa açık 140 − (' + (104+p.dus) + ' + ' + bik + ') = <b>12 mEq/L</b> kalır. [[K7 s. 2229]]';
+    },
   });
 
   VIZ.yb02b_asit = el => SEKIL.cizim(el, {
@@ -140,7 +153,7 @@
       let s=S.t(x,19,'Solunumsal bileşeni düzelt',orta)+S.ok([ [x,26],[x,50] ],{renk:'basic'});
       s+=S.cizgi([ [x,51],[x+89,85],[x,119],[x-89,85],[x,51] ],{renk:'accent',dolgu:'accent-soft'})+
         S.t(x,90,'pH < 7,20 mi?',orta);
-      for(const [merkez,ad,eylem,etkin] of [ [sol,'Evet',['Alkali gereksinimini','değerlendir'],i===0],[sag,'Hayır',['Nedene yönelik','tedaviyi sürdür'],i===1] ]) {
+      for(const [merkez,ad,eylem,etkin] of [ [sol,'Evet',['Alkali ihtiyacını','değerlendir'],i===0],[sag,'Hayır',['Nedene yönelik','tedaviyi sürdür'],i===1] ]) {
         const renk=etkin?'accent':'muted';
         s+=S.ok([ [x,119],[x,135],[merkez,135],[merkez,162] ],{renk}) +
           S.t(merkez+(merkez<x?-8:8),130,ad,{a:'middle',renk}) +
@@ -160,9 +173,14 @@
     y:{min:0,max:420,ad:'NaHCO₃ (mEq)',adimlar:[0,105,210,420]},
     param:[{id:'pay',ad:'Dağılım payı',min:25,max:60,adim:1,deger:30,birim:'%'}],
     egriler:[
-      {f:x=>7*x,ad:'Toplam',renk:'basic',adYer:0.72},
-      {f:x=>3.5*x,ad:'İlk %50',renk:'clin',kesik:true,adYer:0.72},
+      {f:x=>7*x,renk:'basic'},
+      {f:x=>3.5*x,renk:'clin',kesik:true},
     ],
+    ek: (S, p, X, Y) => {
+      const x = p.pay < 46 ? 52 : 39;
+      return S.t(X(x), Y(7*x)-19, 'Toplam', {...orta, renk:'basic'}) +
+        S.t(X(x), Y(3.5*x)-14, 'İlk %50', {...orta, renk:'clin'});
+    },
     dikey:p=>[{x:p.pay}],noktalar:p=>[{x:p.pay,y:7*p.pay,renk:'basic'},{x:p.pay,y:3.5*p.pay,renk:'clin'}],
     okuma:p=>'70 kg × %'+p.pay+' = '+sayi(0.7*p.pay)+' L. Baz açığının büyüklüğü 10 mEq/L olduğunda toplam <b>'+
       sayi(7*p.pay)+' mEq</b>, ilk yarı <b>'+sayi(3.5*p.pay)+' mEq</b> eder. Sonraki gereksinim kan gazıyla değerlendirilir. [[K7 s. 2232]]',
