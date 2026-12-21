@@ -321,7 +321,7 @@
     B: { c: 1, r: 0, w: ['Notify risk management', 'and the insurer'], d: ['Risk mgmt +', 'insurer'] },
     C: { c: 2, r: 0, w: ['Patient/family: open account', 'regret without admitting blame'], d: ['Patient/family', 'conversation'] },
     D: { c: 2, r: 1, tip: 'karar', w: ['Lawsuit: is the insurer', 'shared?'], d: ['Insurer', 'shared?'] },
-    T: { c: 1, r: 1, w: ['Single defence team', 'represents all defendants'], d: ['Single defence', 'ekibi'] },
+    T: { c: 1, r: 1, w: ['Single defence team', 'represents all defendants'], d: ['Single defence', 'team'] },
     Y: { c: 2, r: 2, w: ['Separate attorneys:', 'each shifts blame to the other side'], d: ['Separate attorneys,', 'kusur', 'deflection'] },
     E: { c: 1, r: 2, tip: 'karar', w: ['Settlement', 'reached?'], d: ['Settlement', 'reached?'] },
     N: { c: 0, r: 2, w: ['Report to the', 'NPDB database'], d: ['Report to', 'the NPDB'] },

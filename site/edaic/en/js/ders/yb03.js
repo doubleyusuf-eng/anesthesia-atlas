@@ -187,7 +187,7 @@
       s += S.akis(iz, t, {renk:'accent', n:3, hiz:.18, r:5});
       let y = K.t(150,24,['Haemodynamic','resuscitation complete'],{a:'middle',c:'b k',lh:15}) +
         K.t(150,102,S.dar ? ['Is the gut','working?'] : ['Does the gut absorb and','tolerate feed?'],{a:'middle',c:'b k',lh:15}) +
-        K.t(150,206,S.dar ? ['EN adequate','mi?'] : ['Does EN meet','requirements?'],{a:'middle',c:'b k',lh:15}) +
+        K.t(150,206,S.dar ? ['EN','adequate?'] : ['Does EN meet','requirements?'],{a:'middle',c:'b k',lh:15}) +
         K.t(293,98,'No',{a:'middle',c:'b k',renk:yol === 3 ? 'crit' : 'muted'}) +
         K.t(293,202,'No',{a:'middle',c:'b k',renk:yol === 2 ? 'clin' : 'muted'}) +
         K.t(166,162,'Yes',{c:'b k',renk:aktif.d2 ? 'accent' : 'muted'}) +

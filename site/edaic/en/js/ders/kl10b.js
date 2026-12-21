@@ -15,7 +15,7 @@
   // Aynı zaman ekseni üzerinde yan yana, telefonda alt alta iki kesit.
   function cift(el, adlar, ciz, notlar, sure=5) {
     return SEKIL.sahne(el,{
-      baslik:adlar.join(' ve '), vb:[640,244], vbDar:[320,500], hareket:true, sure,
+      baslik:adlar.join(' and '), vb:[640,244], vbDar:[320,500], hareket:true, sure,
       secenek:{id:'an',ad:'Phase shown',liste:[
         {d:'ak',ad:'Cycle'}, {d:'ilk',ad:'Early phase'}, {d:'son',ad:'Late phase'}]},
       ciz(S,t,p) {

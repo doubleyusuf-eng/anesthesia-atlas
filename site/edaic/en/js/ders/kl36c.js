@@ -354,7 +354,7 @@
 
   /* ================= 6. karar ağacı ================= */
   const AG = { 1: { e: 3, h: 2 }, 2: { e: 'kau', h: 'lom' }, 3: { e: 4, h: 'lka' }, 4: { e: 'tor', h: 'uzu' } };
-  const SORU = { 1: ['Is a catheter', 'needed?'], 2: ['Infant or', 'young child', 'mu?'], 3: ['High thoracic', 'dermatome', 'needed?'], 4: ['Thoracic', 'thoracic epidural experience', 'available?'] };
+  const SORU = { 1: ['Is a catheter', 'needed?'], 2: ['Infant or', 'young child?'], 3: ['High thoracic', 'dermatome', 'needed?'], 4: ['Thoracic', 'thoracic epidural experience', 'available?'] };
   const SON = {
     kau: { ad: ['Caudal,', 'single injection'], dar: ['Caudal,', 'single dose'], r: 'ok', g: 0.97, m: 'When a single dose is planned for surgery below the umbilicus, the caudal route is most often chosen in infants and young children.' },
     lom: { ad: ['Lumbar', 'epidural'], r: 'ok', g: 0.683, m: 'The lumbar approach is used in older patients.' },

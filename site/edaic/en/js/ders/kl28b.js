@@ -523,7 +523,7 @@
         { x: 180, y: 22, w: 320, tip: 'b', yazi: 'Systemic causes and pain excluded', renk: 'accent' },
         { x: 98, y: 108, w: 176, h: 100, tip: 'k', yazi: ['Atropine /', 'skopolamin', 'deliryumu?'], renk: 'clin' },
         { x: 290, y: 108, w: 124, h: 84, tip: 'e', yazi: ['Physostigmine', '1–2 mg IV', '(child', '0.05 mg/kg)'], renk: 'clin' },
-        { x: 98, y: 238, w: 176, h: 90, tip: 'k', yazi: ['Child', 'hasta?'], renk: 'ok' },
+        { x: 98, y: 238, w: 176, h: 90, tip: 'k', yazi: ['Is the patient', 'a child?'], renk: 'ok' },
         { x: 290, y: 238, w: 124, h: 68, tip: 'e', yazi: ['Parent:', 'hug,', 'loving words'], renk: 'ok' },
         { x: 180, y: 346, w: 330, h: 56, tip: 'e', yazi: ['Persistent agitation: midazolam', '0.5–1 mg IV (child 0.05 mg/kg)'], renk: 'basic' },
         { x: 180, y: 410, w: 330, tip: 'b', yazi: 'If severe, limb protection', renk: 'warn' }

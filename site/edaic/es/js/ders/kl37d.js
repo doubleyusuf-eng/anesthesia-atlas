@@ -363,7 +363,7 @@
       const a = kesik ? KR[5] : i === 0 ? KR0 : i === 6 ? KR[4] : KR[i - 1], b = kesik ? KRR : KR[i], u = yum(t / 1.8), d = {}; Object.keys(b).forEach((z) => { d[z] = S.lerp(a[z], b[z], u); });
       const dar = S.dar, k = dar ? 0.86 : 0.94, ox = dar ? 36 : 22, oy = dar ? 144 : 50, H = HY(ox, oy, k); let s = '';
       s += g(ox, oy, k, kalp(S, t, { rv: d.rv, lv: d.lv, fo: d.fo, ra: 1 + (d.rv - 1) * 0.6, qp: d.qp, qs: d.qs, koroner: d.kor, kas: d.kas, aoW: 12 + 13 * d.qs, hr: 10, u: { la: 1 - 0.25 * d.fo, lv: 1 - 0.25 * d.fo, ao: 1 - 0.25 * d.fo } }));
-      if (i === 3) s += et(S, ...H(162, 272), ...H(dar ? 226 : 240, 350), dar ? 'az kan' : 'baja el flujo coronario', {});
+      if (i === 3) s += et(S, ...H(162, 272), ...H(dar ? 226 : 240, 350), dar ? 'menos flujo' : 'baja el flujo coronario', {});
       if (i === 6) s += et(S, ...H(147, 166), ...H(224, dar ? 64 : 62), 'shunt D → I', {});
       // monitör
       const mx = dar ? 8 : 366, my = dar ? 6 : 12, mw = dar ? 344 : 262, mh = dar ? 100 : 124, mt = S.clamp(t, 0, 1e4);

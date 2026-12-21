@@ -152,7 +152,7 @@
       const x=S.w/2,sol=x/2,sag=x+sol;
       let s=S.t(x,19,'Correct the respiratory component',orta)+S.ok([ [x,26],[x,50] ],{renk:'basic'});
       s+=S.cizgi([ [x,51],[x+89,85],[x,119],[x-89,85],[x,51] ],{renk:'accent',dolgu:'accent-soft'})+
-        S.t(x,90,'pH < 7.20 mi?',orta);
+        S.t(x,90,'pH < 7.20?',orta);
       for(const [merkez,ad,eylem,etkin] of [ [sol,'Yes',['Assess the need','for alkali'],i===0],[sag,'No',['Continue','cause-directed treatment'],i===1] ]) {
         const renk=etkin?'accent':'muted';
         s+=S.ok([ [x,119],[x,135],[merkez,135],[merkez,162] ],{renk}) +

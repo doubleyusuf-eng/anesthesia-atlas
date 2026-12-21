@@ -337,7 +337,7 @@
           var len = 12 + yas / 2;
           kafsizTxt = fmtNum(id) + ' mm (4 + Age/4)';
           kafliTxt = fmtNum(kafId) + ' mm (example: −0.5 mm)';
-          yedekTxt = fmtNum(Math.max(2.5, id - 0.5)) + ' ve ' + fmtNum(id + 0.5) + ' mm';
+          yedekTxt = fmtNum(Math.max(2.5, id - 0.5)) + ' and ' + fmtNum(id + 0.5) + ' mm';
           derinlikTxt = fmtNum(len) + ' cm at the lips (12 + Age/2)';
           ventTxt = kg < 10
             ? 'PCV (PIP 15–18 cm H2O) · <10 kg Mapleson/PCV'

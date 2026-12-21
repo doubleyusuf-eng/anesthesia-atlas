@@ -261,7 +261,7 @@
         s += eskenar(c2, 118, ['Severe K⁺ ↑', 'present?'], i === 2);
         s += S.ok([ [c2, 144], [c2, 174] ], { renk: i === 2 ? 'clin' : 'muted', w: i === 2 ? 2.4 : 1.4 });
         s += kutu(c2, 176, 160, 50, ['Dextrose 25–50 g +', 'Soluble insulin 10–20 units'], 'clin', i === 2);
-        s += eskenar(c3, 272, ['Temperature rising', 'mu?'], i === 3);
+        s += eskenar(c3, 272, ['Is temperature', 'rising?'], i === 3);
         s += S.ok([ [c3, 298], [c3, 326] ], { renk: i === 3 ? 'basic' : 'muted', w: i === 3 ? 2.4 : 1.4 });
         s += kutu(c3, 328, 320, 50, ['Surface cooling + cold IV fluids + iced saline lavage', '(consider hypothermic bypass if refractory)'], 'basic', i === 3);
         s += eskenar(c3, 414, ['Symptoms under', 'control?'], i === 4);
@@ -272,7 +272,7 @@
         s += S.ok([ [c1, 80], [c1, 92] ], { renk: i === 1 ? 'warn' : 'muted', w: 2 }) + S.ok([ [c2, 80], [c2, 92] ], { renk: i === 2 ? 'clin' : 'muted', w: 2 }) + S.ok([ [c3, 80], [c3, 92] ], { renk: i === 3 ? 'basic' : 'muted', w: 2 });
         s += eskenar(c1, 120, ['Ongoing metabolic', 'acidosis?'], i === 1);
         s += eskenar(c2, 120, ['Adult with severe', 'hyperkalaemia?'], i === 2);
-        s += eskenar(c3, 120, ['Temperature rising', 'mu?'], i === 3);
+        s += eskenar(c3, 120, ['Is temperature', 'rising?'], i === 3);
         s += S.ok([ [c1, 146], [c1, 178] ], { renk: i === 1 ? 'warn' : 'muted', w: i === 1 ? 2.6 : 1.5 });
         s += S.ok([ [c2, 146], [c2, 178] ], { renk: i === 2 ? 'clin' : 'muted', w: i === 2 ? 2.6 : 1.5 });
         s += S.ok([ [c3, 146], [c3, 178] ], { renk: i === 3 ? 'basic' : 'muted', w: i === 3 ? 2.6 : 1.5 });

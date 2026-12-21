@@ -22,7 +22,7 @@
         + edge([ [x+84,42],[right,42],[right,125] ], i!==0)
         + S.t(left+5,88,'Yes') + S.t(right-5,88,'No',{a:'end'})
         + action(left,104,['Give extra anaesthetic,','reassess'],i===0)
-        + decision(right,160,['BP fall','>20% mi?'],i!==0)
+        + decision(right,160,['BP fall','>20%?'],i!==0)
         + edge([ [right,193],[right,254] ],i===1)
         + edge([ [right-84,160],[left,160],[left,254] ],i===2)
         + S.t(right-5,235,'Yes',{a:'end'}) + S.t(left+5,235,'No')

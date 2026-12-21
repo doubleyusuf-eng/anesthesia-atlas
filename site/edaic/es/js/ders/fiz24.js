@@ -439,7 +439,7 @@
       R.svg.querySelectorAll('.f24-dhd').forEach((g) => g.classList.toggle('on', hasar > 0));
     };
     const katki = (m) => [1, 3 * f, (rad ? 1.2 : 0) + (bleo ? 1.5 : 0)];
-    const liste = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ve ' + a[a.length - 1]);
+    const liste = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]);
     // ---- durum metinleri (kontrol değişince) ----
     const yaz = (ilk) => {
       const m = model(), q = R.q, k3 = katki(m);

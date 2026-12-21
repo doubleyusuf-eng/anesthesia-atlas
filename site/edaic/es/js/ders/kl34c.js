@@ -112,7 +112,7 @@
     ['Déficit de factor','Inhibidor'],(S,i,t)=>{
       const x=i?263:166;
       const a=tup(57,50,'#d4a452',false,.79)+tup(263,50,'#efc36a',false,.79)
-        +T(57,29,'Hasta')+T(263,29,'Donante')
+        +T(57,29,'Paciente')+T(263,29,'Donante')
         +ok(85,77,126,102)+ok(235,77,194,102)
         +tup(160,92,'#d9af54',false,.68)+(i?'':ag(149,133,22,35,5,'#fff0ce'))+T(160,209,'Mezcla')
         +tekrar(3,n=>grup(43+n*13,104+8*(n%2),i?
