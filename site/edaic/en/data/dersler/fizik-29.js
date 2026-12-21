@@ -45,7 +45,7 @@ VERI.sorular = VERI.sorular || {};
 <section class="wrap blk ders-sec" id="fk29-olcum">
 <h2>How reliable is a measurement?</h2>
 <p class="intro">Uncertainty describes the range within which the value of the measured quantity may lie. [[K6 s. 452]] Error is the deviation of the result obtained from the true or accepted value. [[K6 s. 452]]</p>
-${sekil('hata','Where do repeated measurements cluster relative to the reference?','The dial and the dot plot show the same reading. The dashed line is the reference. [[K6 s. 452–453]]')}
+${sekil('hata','Where do repeated measurements cluster relative to the reference?','Schematic measurements are stacked from top to bottom. The ring shows the running mean so far, the dashed line the reference. [[K6 s. 452–453]]')}
 <p>Seeing the deviation in a single result is not enough to understand its source. [[K6 s. 452–453]] With repeated measurements, we look both at how much the results differ from one another and at where the group lies relative to the reference. [[K6 s. 453]]</p>
 <div class="fk29-izgara">
 ${kart('Random error','Observations scatter unpredictably on either side of the true value. [[K6 s. 453]] If only random error is present, the distribution of many measurements is centred around the true value. [[K6 s. 453]] Examples are the practitioner carrying out the procedure differently each time, low resolution of the device, and errors in data recording. [[K6 s. 453]]')}
@@ -78,7 +78,7 @@ ${kart('Randomised controlled trial • What did the intervention change?','An o
 <section class="wrap blk ders-sec" id="fk29-sonuc">
 <h2>Defining the outcome and reading the mortality ratio</h2>
 <p class="intro">The quality and effectiveness of a health service can be assessed by how far a previously defined outcome is achieved. [[K6 s. 455]] The same intervention may need different measures for the patient, the hospital and cost. [[K6 s. 455]]</p>
-${sekil('olum','Read the same death counts on two scales','The two ends of the coloured line show the same schematic mortality ratio on the SMR and HSMR scales. [[K6 s. 455]]')}
+${sekil('olum','Read the same death counts on two scales','Each segment represents the same schematic quantity. The dashed line shows the expected number of deaths. [[K6 s. 455]]')}
 <ul class="ozet"><li><b>Biomedical measures.</b> Body weight or head circumference can be measured directly. [[K6 s. 455]]</li>
 <li><b>Patient experience.</b> Perceived improvement in health, satisfaction, or a pain or discomfort score can be measured. [[K6 s. 455]]</li>
 <li><b>Clinical and economic outcomes.</b> Side effects of treatment, reduction in morbidity or mortality, cost of treatment and length of stay can be monitored. [[K6 s. 455]]</li></ul>
@@ -132,7 +132,7 @@ ${kart('Qualitative • Ordinal','Mutually exclusive categories are ordered, but
 ${sekil('dagilim','Examine the number of peaks and the direction of the tail separately','The columns show schematic frequency in consecutive value ranges, and the curve shows the shape of the distribution. [[K6 s. 458–459]]')}
 <p>First look at whether the most frequent values are gathered in one region or in separate regions. [[K6 s. 453]] [[K6 s. 459]] In a unimodal example one dominant region is seen, whereas in a bimodal example two separate regions stand out. [[K6 s. 459]] Then move from the peak towards the ends and determine in which direction the sparser observations extend. [[K6 s. 459]] What gives skew its name is the direction of the tail, not the side where the tall columns gather. [[K6 s. 459]]</p>
 <p>When you move on to the scatter plot, a different question is now asked: how do the values of two characteristics measured in one person change together? [[K6 s. 458]] [[K6 s. 469–470]] In the ear length study, each person's age and their adjusted ear measurement are the two components of the same observation. [[K6 s. 469–470]] A box-and-whisker plot, on the other hand, summarises the range of one variable and its particular positions in the ordering. [[K6 s. 458–459]]</p>
-${sekil('kutu','What does each part of the box-and-whisker plot show?','The horizontal positions are schematic; this drawing does not contain measurements from a particular sample of patients. [[K6 s. 458–459]]')}
+${sekil('kutu','What does each part of the box-and-whisker plot show?','The four equal shares at the top spread over different widths below. The measurements are schematic. [[K6 s. 458–459]]')}
 <p>Starting from the ends of the plot, read the smallest and largest measurements, then the lower and upper quartiles from the two edges of the box. [[K6 s. 458–459]] The line inside the box gives the median; do not take this line and the geometric centre of the box to be the same. [[K6 s. 453]] [[K6 s. 458–459]] Quartiles primarily describe where a value lies in the ordered data, irrespective of its absolute magnitude. [[K6 s. 458]]</p>
 </section>
 
@@ -184,7 +184,7 @@ ${not('The book explains a 95% confidence interval as a 95% probability that the
 <section class="wrap blk ders-sec" id="fk29-guc">
 <h2>Power calculation: what difference can be detected with how many people?</h2>
 <p class="intro">Power is the probability of correctly rejecting the null hypothesis when a real difference exists: power = 1 − β. [[K6 s. 464–465]] When designing a study, the aim is to find the sample size that will detect the smallest difference regarded as clinically important. [[K6 s. 465]]</p>
-${sekil('guc','Change the target difference in the Size Zero study','The two positions of the slider correspond to the two separate targets whose calculation is given in the book. [[K6 s. 470–471]]')}
+${sekil('guc','Change the target difference in the Size Zero study','Each small line is one participant. Use the slider to choose the target duration. [[K6 s. 470–471]]')}
 <p>β is often chosen as 0.2, in which case power is 0.8. [[K6 s. 464]] Considered together with α = 0.05, the accepted probability of a type II error is four times the probability of a type I error. [[K6 s. 464]] With a fixed sample, reducing one error probability may increase the other; to reduce both together, the sample must be enlarged. [[K6 s. 464]] In practice this may not always be possible. [[K6 s. 464]]</p>
 <h3>What must be decided before the calculation</h3>
 <ul class="ozet"><li>Define the smallest difference that is meaningful for the patient or for clinical practice. [[K6 s. 465]] A difference that can be detected statistically may be clinically unimportant. [[K6 s. 465]]</li>
@@ -198,7 +198,7 @@ ${kart('Worked example • How much should weight loss be accelerated?','In the 
 <section class="wrap blk ders-sec" id="fk29-inhaler">
 <h2>The inhaler trial: how far apart are the means?</h2>
 <p class="intro">The trial examines whether a new inhaler increases peak expiratory flow rate (PEFR) in 200 patients with asthma receiving standard treatment. [[K6 s. 466]] Participants are matched as far as possible and then randomly assigned to drug or placebo, with 100 in each arm. [[K6 s. 466]]</p>
-${sekil('inhaler','Compare the means and spread in the two scenarios','The solid line shows the drug, the dashed line the placebo, and the fill the shared area of the two distributions. The normal densities are calculated from the reported means and standard deviations. [[K6 s. 466–467]]')}
+${sekil('inhaler','Compare the means and spread in the two scenarios','The horizontal lines at the top extend one SD either side of the mean. The solid curve shows the drug, the dashed curve the placebo. The normal densities are calculated from the reported means and standard deviations. [[K6 s. 466–467]]')}
 <p>PEFR is measured both at baseline and at the end of two weeks of treatment. [[K6 s. 466]] The primary outcome is the improvement in PEFR after two weeks. [[K6 s. 466]] Once the change has been obtained for each patient, the values compared are the mean improvements of the drug and placebo arms. [[K6 s. 466–467]] Because the data are normally distributed, the book uses the two-tailed Student’s t-test for these two groups. [[K6 s. 467]]</p>
 <div class="fk29-izgara">
 ${kart('Calculation • Clear separation','In the drug group the mean improvement is 100, in the placebo group 2, and the SD is 20 in both groups. [[K6 s. 466]] The difference between the means is 98 points. [[K6 s. 466]] Even if the distinction is obvious to the eye, a test is still applied: p &lt; 0.0001 is found and H₀, which says that treatment makes no difference, is rejected. [[K6 s. 467]]')}
@@ -214,7 +214,7 @@ ${kart('Calculation • Overlapping groups','In the drug group the mean improvem
 <section class="wrap blk ders-sec" id="fk29-sprey">
 <h2>A categorical outcome: the shark-repellent spray</h2>
 <p class="intro">Because shark attack occurs in humans about once in 1.3 billion, the book uses the seals on Seal Island as a model to test a hypothetical spray. [[K6 s. 468]] Here the measurement is not a mean: by the end of the observation period each seal has either been attacked or not. [[K6 s. 468]]</p>
-${sekil('sprey','Re-read the event rates when the sample changes','The horizontal position of the points shows the percentage of those attacked within the group. [[K6 s. 468–469]]')}
+${sekil('sprey','Re-read the event rates when the sample changes','The coloured arc of the ring shows the proportion of seals in the group that were attacked. [[K6 s. 468–469]]')}
 <p>The 20 000 seals on the island are randomly divided into spray and placebo groups. [[K6 s. 468]] Difficulties such as marking and identifying individuals are assumed to have been taken into account. [[K6 s. 468]] At the end of follow-up, the numbers for the two possible outcomes in each group are entered in a contingency table, and the relationship between categorical variables is examined with the chi-squared (χ²) test. [[K6 s. 468–469]]</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sample and group</th><th>Attacked</th><th>Not attacked</th></tr></thead><tbody>
 <tr><td>20 000 • Placebo</td><td>680</td><td>9320 [[K6 s. 468]]</td></tr><tr><td>20 000 • Spray</td><td>600</td><td>9400 [[K6 s. 468]]</td></tr>
@@ -228,7 +228,7 @@ ${not('For the large sample the book gives the attack percentages as 7.3% and 6.
 <section class="wrap blk ders-sec" id="fk29-kulak">
 <h2>Correlation: do age and ear length change together?</h2>
 <p class="intro">In a Japanese study published in the BMJ in 1996, the ear length, height and age of 400 patients were recorded. [[K6 s. 469–470]] The first analysis showed that taller people tend to have longer ears. [[K6 s. 469]]</p>
-${sekil('kulak','What relationship does the graph show after adjustment for height?','Representative points are drawn for the 400 people in the study. Because the source did not give the individual measurements, the axes show relative position. [[K6 s. 469–470]]')}
+${sekil('kulak','What relationship does the graph show after adjustment for height?','The age distribution of 400 representative points is shown at the top, and the distribution of corrected ear length on the right. Because the source does not give individual measurements, the axes show relative position. [[K6 s. 469–470]]')}
 ${kart('Worked example • Pearson r','The researchers first adjusted ear length for height, then plotted the adjusted values against each patient\'s age on a scatter plot. [[K6 s. 469–470]] The line of best fit sloped upwards, and the unitless Pearson correlation coefficient was found to be r = 0.6 (95% confidence interval 0.53–0.66). [[K6 s. 470]] Accordingly, adjusted ear length tends to increase as age advances. [[K6 s. 470]] The coefficient gives information about the direction and strength of the relationship; it does not explain the cause of this association. [[K6 s. 470]]')}
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pearson r</th><th>Conventional interpretation</th></tr></thead><tbody>
 <tr><td>0–0.2</td><td>Very low, probably meaningless [[K6 s. 470]]</td></tr><tr><td>0.2–0.4</td><td>Low; may need further investigation [[K6 s. 470]]</td></tr>

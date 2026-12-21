@@ -11,9 +11,14 @@
 .rs01a-detay { margin-block: 1rem; }
 @media (max-width: 480px) {
   .rs01a-sekil .sk-svg .sk-t { font-size: 14px; }
-  .rs01a-sekil .sk-cz-p text { font-size: 42px !important; }
+  .rs01a-sekil .sk-cz-p { transform-box: fill-box; transform-origin: center; transform: scale(1.48); }
 }
 .rs01a-fast-sec { min-width: 0; border: 1px solid var(--line); border-radius: .5rem; margin: .8rem 0 0; padding: .5rem .85rem; }
 .rs01a-fast-sec legend { font-weight: 650; }
 .rs01a-fast-sec label { display: inline-flex; gap: .35rem; align-items: center; margin: .2rem .85rem .2rem 0; }
 .rs01a-fast-sec p { margin: .5rem 0; }
+.rs01a-sekil .sk-cz-p text { fill: var(--on-accent); }
+.rs01a-sekil .sk-cz-p.on text { fill: var(--paper); }
+@media (max-width: 480px) {
+  .rs01a-sekil [data-viz="rs01a_tarama"]:has([data-g="0"][aria-pressed="true"]) .sk-cz-p { transform: scale(1.18); }
+}

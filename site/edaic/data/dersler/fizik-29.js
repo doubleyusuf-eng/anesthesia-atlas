@@ -45,7 +45,7 @@ VERI.sorular = VERI.sorular || {};
 <section class="wrap blk ders-sec" id="fk29-olcum">
 <h2>Bir ölçüm ne kadar güvenilir?</h2>
 <p class="intro">Belirsizlik, ölçülen büyüklüğün değerinin bulunabileceği aralığı anlatır. [[K6 s. 452]] Hata ise elde edilen sonucun doğru ya da kabul edilen değerden sapmasıdır. [[K6 s. 452]]</p>
-${sekil('hata','Tekrarlı ölçümler referansa göre nerede toplanıyor?','Gösterge ile nokta grafiği aynı okumayı gösterir. Kesikli çizgi referanstır. [[K6 s. 452–453]]')}
+${sekil('hata','Tekrarlı ölçümler referansa göre nerede toplanıyor?','Şematik ölçümler yukarıdan aşağıya sıralanır. Halka o ana kadarki ortalamayı, kesikli çizgi referansı gösterir. [[K6 s. 452–453]]')}
 <p>Tek bir sonuçta sapmayı görmek, kaynağını anlamaya yetmez. [[K6 s. 452–453]] Tekrarlı ölçümlerde hem sonuçların birbirinden ne kadar ayrıldığına hem de grubun referansa göre konumuna bakılır. [[K6 s. 453]]</p>
 <div class="fk29-izgara">
 ${kart('Rastgele hata','Gözlemler doğru değerin iki yanına öngörülemez biçimde dağılır. [[K6 s. 453]] Yalnız rastgele hata varsa çok sayıda ölçümün dağılımı doğru değer çevresinde merkezlenir. [[K6 s. 453]] Uygulayıcının işlemi her seferinde farklı yapması, cihazın düşük çözünürlüğü ve veri kaydındaki hatalar buna örnektir. [[K6 s. 453]]')}
@@ -78,7 +78,7 @@ ${kart('Randomize kontrollü çalışma • Müdahale neyi değiştirdi?','Gözl
 <section class="wrap blk ders-sec" id="fk29-sonuc">
 <h2>Sonlanımı tanımlamak ve ölüm oranını okumak</h2>
 <p class="intro">Sağlık hizmetinin kalitesi ve etkinliği, önceden tanımlanan bir sonuca ne ölçüde ulaşıldığıyla değerlendirilebilir. [[K6 s. 455]] Aynı müdahalenin hasta, hastane ve maliyet açısından sonuçları farklı ölçüler gerektirebilir. [[K6 s. 455]]</p>
-${sekil('olum','Aynı ölüm sayılarını iki ölçekte okuyun','Renkli çizginin iki ucu aynı şematik ölüm oranını SMR ve HSMR ölçeklerinde gösterir. [[K6 s. 455]]')}
+${sekil('olum','Aynı ölüm sayılarını iki ölçekte okuyun','Her dilim aynı şematik büyüklüğü temsil eder. Kesikli çizgi beklenen ölüm sayısını gösterir. [[K6 s. 455]]')}
 <ul class="ozet"><li><b>Biyomedikal ölçüler.</b> Vücut ağırlığı veya baş çevresi doğrudan ölçülebilir. [[K6 s. 455]]</li>
 <li><b>Hastanın deneyimi.</b> Algılanan sağlık düzelmesi, memnuniyet, ağrı veya rahatsızlık puanı ölçülebilir. [[K6 s. 455]]</li>
 <li><b>Klinik ve ekonomik sonuçlar.</b> Tedavinin yan etkileri, morbidite veya mortalitede azalma, tedavi maliyeti ve yatış süresi izlenebilir. [[K6 s. 455]]</li></ul>
@@ -132,7 +132,7 @@ ${kart('Nitel • Ordinal','Birbirini dışlayan kategoriler sıralıdır, fakat
 ${sekil('dagilim','Tepe sayısı ile kuyruğun yönünü ayrı ayrı inceleyin','Sütunlar ardışık değer aralıklarındaki şematik sıklığı, eğri dağılımın biçimini gösterir. [[K6 s. 458–459]]')}
 <p>Önce en sık değerlerin bir bölgede mi yoksa ayrı bölgelerde mi toplandığına bakın. [[K6 s. 453]] [[K6 s. 459]] Tek tepeli örnekte bir baskın bölge görülür, iki tepeli örnekte iki ayrı bölge öne çıkar. [[K6 s. 459]] Ardından tepeden uçlara doğru ilerleyin ve daha seyrek gözlemlerin hangi yönde uzandığını belirleyin. [[K6 s. 459]] Çarpıklığa adını veren, yüksek sütunların toplandığı taraf değil kuyruğun yönüdür. [[K6 s. 459]]</p>
 <p>Saçılım grafiğine geçildiğinde artık başka bir soru sorulur: bir kişide ölçülen iki özelliğin değerleri birlikte nasıl değişmektedir? [[K6 s. 458]] [[K6 s. 469–470]] Kulak uzunluğu çalışmasında her kişinin yaşı ile ona ait düzeltilmiş kulak ölçümü aynı gözlemin iki bileşenidir. [[K6 s. 469–470]] Bir kutu-bıyık grafiği ise bir değişkenin aralığını ve sıralamadaki belirli konumlarını özetler. [[K6 s. 458–459]]</p>
-${sekil('kutu','Kutu ve bıyıkların hangi bölümü neyi gösterir?','Yatay konumlar şematiktir; bu çizim belirli bir hasta örnekleminin ölçümlerini içermez. [[K6 s. 458–459]]')}
+${sekil('kutu','Kutu ve bıyıkların hangi bölümü neyi gösterir?','Üstteki dört eşit pay altta farklı genişliklere yayılır. Ölçümler şematiktir. [[K6 s. 458–459]]')}
 <p>Grafiğin uçlarından başlayarak en küçük ve en büyük ölçümü, sonra kutunun iki kenarından alt ve üst çeyrekleri okuyun. [[K6 s. 458–459]] Kutu içindeki çizgi ortancayı verir; bu çizgi ile kutunun geometrik ortasını aynı kabul etmeyin. [[K6 s. 453]] [[K6 s. 458–459]] Çeyrekler, mutlak ölçü değerinden önce o değerin sıralanmış veri içindeki yerini anlatır. [[K6 s. 458]]</p>
 </section>
 
@@ -184,7 +184,7 @@ ${not('Kitap, %95 güven aralığını gerçek değerin hesaplanan sınırlar i�
 <section class="wrap blk ders-sec" id="fk29-guc">
 <h2>Güç hesabı: kaç kişiyle hangi fark saptanabilir?</h2>
 <p class="intro">Güç, gerçek bir fark varken sıfır hipotezini doğru biçimde reddetme olasılığıdır: güç = 1 − β. [[K6 s. 464–465]] Araştırma tasarlanırken hedef, klinik bakımdan önemli sayılan en küçük farkı saptayacak örneklem büyüklüğünü bulmaktır. [[K6 s. 465]]</p>
-${sekil('guc','Size Zero çalışmasında hedef farkı değiştirin','Kaydırıcının iki konumu kitapta hesabı verilen iki ayrı hedefe karşılık gelir. [[K6 s. 470–471]]')}
+${sekil('guc','Size Zero çalışmasında hedef farkı değiştirin','Her küçük çizgi bir katılımcıdır. Kaydırıcıyla hedef süreyi seçin. [[K6 s. 470–471]]')}
 <p>β sıklıkla 0,2 seçilir, bu durumda güç 0,8’dir. [[K6 s. 464]] α = 0,05 ile birlikte düşünüldüğünde kabul edilen tip II hata olasılığı tip I hata olasılığının dört katıdır. [[K6 s. 464]] Sabit örneklemde bir hata olasılığını azaltmak ötekini artırabilir, her ikisini birlikte azaltmak için örneklemi büyütmek gerekir. [[K6 s. 464]] Uygulamada bu her zaman mümkün olmayabilir. [[K6 s. 464]]</p>
 <h3>Hesaptan önce belirlenmesi gerekenler</h3>
 <ul class="ozet"><li>Hasta veya klinik uygulama için anlam taşıyan en küçük farkı tanımlayın. [[K6 s. 465]] İstatistiksel olarak saptanabilen bir fark klinik açıdan önemsiz olabilir. [[K6 s. 465]]</li>
@@ -198,7 +198,7 @@ ${kart('Çözümlü örnek • Kilo kaybını ne kadar hızlandırmalı?','Mevcu
 <section class="wrap blk ders-sec" id="fk29-inhaler">
 <h2>İnhaler denemesi: ortalamalar ne kadar ayrılıyor?</h2>
 <p class="intro">Standart tedavi alan 200 astım hastasında yeni bir inhalerin tepe ekspiratuvar akım hızını (PEFR) artırıp artırmadığı araştırılır. [[K6 s. 466]] Katılımcılar olabildiğince eşleştirilir ve ardından ilaç ile plaseboya, her kolda 100 kişi olacak biçimde rastgele atanır. [[K6 s. 466]]</p>
-${sekil('inhaler','İki senaryoda ortalamaları ve yayılımı karşılaştırın','Düz çizgi ilacı, kesikli çizgi plaseboyu, dolgu iki dağılımın ortak alanını gösterir. Normal yoğunluklar bildirilen ortalama ve standart sapmalardan hesaplanmıştır. [[K6 s. 466–467]]')}
+${sekil('inhaler','İki senaryoda ortalamaları ve yayılımı karşılaştırın','Üstteki yatay çizgiler ortalamanın iki yanına birer SS uzanır. Düz eğri ilacı, kesikli eğri plaseboyu gösterir. Normal yoğunluklar bildirilen ortalama ve standart sapmalardan hesaplanmıştır. [[K6 s. 466–467]]')}
 <p>PEFR hem başlangıçta hem iki haftalık tedavi sonunda ölçülür. [[K6 s. 466]] Birincil sonlanım, iki hafta sonunda PEFR’deki iyileşmedir. [[K6 s. 466]] Her hasta için değişim elde edildikten sonra karşılaştırılan değerler, ilaç ve plasebo kollarının ortalama iyileşmeleridir. [[K6 s. 466–467]] Veriler normal dağıldığından kitap bu iki grup için iki yönlü Student t testini kullanır. [[K6 s. 467]]</p>
 <div class="fk29-izgara">
 ${kart('Hesap • Belirgin ayrışma','İlaç grubunda ortalama iyileşme 100, plaseboda 2 ve her iki grupta SS 20’dir. [[K6 s. 466]] Ortalamalar arasındaki fark 98 puandır. [[K6 s. 466]] Ayrım gözle de belirgin olsa bile teste başvurulur: p &lt; 0,0001 bulunur ve tedavinin fark oluşturmadığını söyleyen H₀ reddedilir. [[K6 s. 467]]')}
@@ -214,7 +214,7 @@ ${kart('Hesap • Örtüşen gruplar','İlaç grubunda ortalama iyileşme 10 (SS
 <section class="wrap blk ders-sec" id="fk29-sprey">
 <h2>Kategorik sonlanım: köpekbalığı kovucu sprey</h2>
 <p class="intro">İnsanlarda köpekbalığı saldırısı yaklaşık 1,3 milyarda bir görüldüğünden kitap, varsayımsal bir spreyi sınamak için Seal Island’daki fokları model olarak kullanır. [[K6 s. 468]] Burada ölçüm bir ortalama değildir: her fok gözlem süresi sonunda saldırıya uğramış veya uğramamıştır. [[K6 s. 468]]</p>
-${sekil('sprey','Örneklem değişince olay oranlarını yeniden okuyun','Noktaların yatay konumu saldırıya uğrayanların grup içindeki yüzdesini gösterir. [[K6 s. 468–469]]')}
+${sekil('sprey','Örneklem değişince olay oranlarını yeniden okuyun','Halkanın renkli yayı saldırıya uğrayan fokların gruptaki payını gösterir. [[K6 s. 468–469]]')}
 <p>Adadaki 20 000 fok rastgele sprey ve plasebo gruplarına ayrılır. [[K6 s. 468]] İşaretleme ve tek tek tanıma gibi güçlüklerin hesaba katıldığı varsayılır. [[K6 s. 468]] İzlem sonunda her gruptaki iki olası sonucun sayıları bir çapraz tabloya yazılır ve kategorik değişkenlerin ilişkisi ki-kare (χ²) testiyle incelenir. [[K6 s. 468–469]]</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Örneklem ve grup</th><th>Saldırı var</th><th>Saldırı yok</th></tr></thead><tbody>
 <tr><td>20 000 • Plasebo</td><td>680</td><td>9320 [[K6 s. 468]]</td></tr><tr><td>20 000 • Sprey</td><td>600</td><td>9400 [[K6 s. 468]]</td></tr>
@@ -228,7 +228,7 @@ ${not('Kitap büyük örneklemde saldırı yüzdelerini %7,3 ve %6,4 verir. [[K6
 <section class="wrap blk ders-sec" id="fk29-kulak">
 <h2>Korelasyon: yaşla kulak uzunluğu birlikte değişiyor mu?</h2>
 <p class="intro">1996’da BMJ’de yayımlanan bir Japon araştırmasında 400 hastanın kulak uzunluğu, boyu ve yaşı kaydedildi. [[K6 s. 469–470]] İlk inceleme uzun boylu kişilerde kulağın da daha uzun olma eğiliminde olduğunu gösterdi. [[K6 s. 469]]</p>
-${sekil('kulak','Boy düzeltmesinden sonra hangi ilişki okunur?','Çalışmadaki 400 kişi için temsili noktalar çizilmiştir. Kaynak bireysel ölçümleri vermediğinden eksenler göreli konumu gösterir. [[K6 s. 469–470]]')}
+${sekil('kulak','Boy düzeltmesinden sonra hangi ilişki okunur?','400 temsili noktanın yaş dağılımı üstte, düzeltilmiş kulak uzunluğu dağılımı sağda gösterilir. Kaynak bireysel ölçümleri vermediğinden eksenler göreli konumu gösterir. [[K6 s. 469–470]]')}
 ${kart('Çözümlü örnek • Pearson r','Araştırmacılar kulak uzunluğunu önce boya göre düzeltti, sonra düzeltilmiş değerleri her hastanın yaşıyla karşılıklı olarak saçılım grafiğine yerleştirdi. [[K6 s. 469–470]] En iyi uyum doğrusu yukarı eğimliydi ve birimsiz Pearson korelasyon katsayısı r = 0,6 (%95 güven aralığı 0,53–0,66) bulundu. [[K6 s. 470]] Buna göre yaş ilerledikçe düzeltilmiş kulak uzunluğu artma eğilimindedir. [[K6 s. 470]] Katsayı ilişkinin yönü ve gücü hakkında bilgi verir, bu birlikteliğin nedenini açıklamaz. [[K6 s. 470]]')}
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pearson r</th><th>Geleneksel yorum</th></tr></thead><tbody>
 <tr><td>0–0,2</td><td>Çok düşük, büyük olasılıkla anlamsız [[K6 s. 470]]</td></tr><tr><td>0,2–0,4</td><td>Düşük; ileri inceleme gerektirebilir [[K6 s. 470]]</td></tr>

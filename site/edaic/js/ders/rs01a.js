@@ -6,23 +6,40 @@
   const okuma = (id,i) => RS01A_OKUMA[id][i][1];
   const secenek = id => ({id:'durum',ad:'Görünüm',liste:RS01A_OKUMA[id].map(([ad],i)=>({ad,d:String(i)}))});
 
-  function resim(el,id,baslik,sayfa,boy,yerler,kirp) {
-    return SEKIL.cizim(el,{baslik,giris:'Muayene yerini veya yapıyı seçin. [[K7 s. '+sayfa+']]',
-      gorunumler:[{ad:baslik,resim:'img/resus/01a-'+id+'.webp',en:1024,boy,kirp,
-        noktalar:yerler.map(([x,y,ad,metin],i)=>({x,y,ad:ad || RS01A_OKUMA[id][i][0],metin:metin || okuma(id,i)}))}]});
+  // Yakın planlar aynı 1024 piksellik resmin koordinatlarını kullanır.
+  function resim(el,id,baslik,sayfa,boy,yerler,kadrajlar) {
+    const noktalar=yerler.map(([x,y,ad,metin],i)=>({x,y,ad:ad || RS01A_OKUMA[id][i][0],metin:metin || okuma(id,i)}));
+    return SEKIL.cizim(el,{baslik,giris:'Bir görünüm ve numara seçin. [[K7 s. '+sayfa+']]',
+      gorunumler:kadrajlar.map(([ad,kirp,sira])=>({ad,kirp,resim:'img/resus/01a-'+id+'.webp',en:1024,boy,
+        noktalar:sira?sira.map(i=>noktalar[i]):noktalar}))});
   }
   VIZ.rs01a_tarama = el=>resim(el,'tarama','Birincil muayenenin odakları','1531–1535',342,
-    [ [136,158],[288,122],[397,282],[95,176],[566,182] ],[20,0,767,342]);
-  VIZ.rs01a_boyun = el=>resim(el,'boyun','Manuel doğrusal stabilizasyon','1532',683,[ [350,242],[504,258],[502,395] ]);
-  VIZ.rs01a_king = el=>resim(el,'king','King LT ve larenks girişi','1532–1533',683,[ [551,270],[580,385],[591,503] ],[72,95,710,485]);
-  VIZ.rs01a_toraks = el=>resim(el,'toraks','Ön göğüs duvarında yüzey işaretleri','1534',768,[ [306,51],[306,170] ],[105,0,812,393]);
+    [ [136,158],[288,122],[397,282],[90,182],[566,182] ],[
+      ['Genel',[20,0,767,342]],['Yüz',[20,98,163,125],[0,3]],['Gövde ve kol',[176,15,450,308],[1,2,4]]
+    ]);
+  VIZ.rs01a_boyun = el=>resim(el,'boyun','Manuel doğrusal stabilizasyon','1532',683,
+    [ [350,242],[504,258],[502,395] ],[
+      ['Baş ve gövde',[60,0,904,570]],['İki el',[277,45,447,355],[0,1]]
+    ]);
+  VIZ.rs01a_king = el=>resim(el,'king','King LT ve larenks girişi','1532–1533',683,
+    [ [551,270],[580,385],[591,503] ],[
+      ['Yerleşim',[72,95,710,485]],['Glottis düzeyi',[355,175,326,382]]
+    ]);
+  VIZ.rs01a_toraks = el=>resim(el,'toraks','Ön göğüs duvarında yüzey işaretleri','1534',768,
+    [ [306,51],[306,172],[718,51,'Sol klavikula orta hattı',okuma('toraks',0)],
+      [718,172,'Solda ikinci aralık',okuma('toraks',1)] ],[
+      ['İki taraf',[105,0,812,393]],['Hastanın sağı',[139,0,376,308],[0,1]],['Hastanın solu',[510,0,376,308],[2,3]]
+    ]);
 
   VIZ.rs01a_fast = el=>{
     const yerler = [
       [301,659,'Perihepatik alan'],[733,603,'Perisplenik alan'],
       [583,451,'Perikard'],[512,1092,'Pelvis']
     ].map(([x,y,ad])=>[x,y,ad,'Bu bölgede ultrasonla serbest sıvı aranır. [[K7 s. 1536]]']);
-    const kapat=resim(el,'fast','FAST muayenesinin dört bölgesi','1536',1366,yerler,[172,235,678,1020]);
+    const kapat=resim(el,'fast','FAST muayenesinin dört bölgesi','1536',1366,yerler,[
+      ['Dört bölge',[172,235,678,1020]],['Üst karın',[180,465,662,357],[0,1]],
+      ['Kalp',[350,175,345,321],[2]],['Pelvis',[302,893,420,396],[3]]
+    ]);
     const form=document.createElement('fieldset');
     form.className='rs01a-fast-sec';
     form.innerHTML='<legend>Risk bulgularını seçin</legend>'+['Serbest sıvı','Penetran yaralanma','Sistolik basınç &lt;90 mmHg','Kalp hızı &gt;120/dk'].map((ad,i)=>
@@ -38,36 +55,41 @@
     return ()=>{form.removeEventListener('change',yenile); kapat();};
   };
 
-  // Bir kararın iki dalı aynı anda görünür. Seçim izlenen yolu vurgular.
-  function karar(el,baslik,giris,soru,dallar) {
-    return SEKIL.adim(el,{...alan,baslik,oto:false,adimlar:dallar.map((dal,i)=>({
-      ad:dal.ad,metin:dal.metin,ciz:S=>{
-        const x=S.w/2, dx=S.w/4, dy=46;
-        let svg=S.t(x,21,giris,orta)+S.ok([ [x,30],[x,45] ],{renk:'muted'});
-        svg+=S.cizgi([ [x,46],[x+108,46+dy],[x,46+2*dy],[x-108,46+dy],[x,46] ],{dolgu:'basic-soft',renk:'basic'});
-        svg+=S.t(x,soru.length>1?88:97,soru,orta);
-        dallar.forEach((d,k)=>{
-          const xx=x+(k?dx:-dx), renk=i===k?'clin':'muted';
-          svg+=S.ok([ [x,138],[x,157],[xx,157],[xx,184] ],{renk,w:i===k?3:1.5});
-          svg+=S.t(xx,149,d.yanit,{...orta,renk});
-          svg+=S.kutu(xx-dx+5,186,dx*2-10,57,{renk,dolgu:i===k?'clin-soft':'paper',yazi:d.son});
-        });
-        return svg;
-      }
-    }))});
+  // İlk dal doğrudan sonlanır, ikinci dal ek bir koşula bağlıdır.
+  function karar(el,giris,sorular,sonlar,ters=false) {
+    return SEKIL.adim(el,{vb:[600,393],vbDar:[360,393],baslik:giris,oto:false,
+      adimlar:sonlar.map(([ad,metin],i)=>({ad,metin,ciz:S=>{
+        const x=S.w/2, sol=x/2, sag=x+sol;
+        const renk=k=>k?'clin':'muted';
+        const ok=(pts,on)=>S.ok(pts,{renk:renk(on),w:on?3:1.5});
+        const soru=(cx,y,r,m,on)=>S.cizgi([ [cx-r,y],[cx,y-49],[cx+r,y],[cx,y+49],[cx-r,y] ],
+          {dolgu:on?'basic-soft':'paper',renk:on?'basic':'muted'})+S.t(cx,y-4,m,orta);
+        const son=(cx,y,k)=>S.kutu(cx-sol+6,y,x-12,63,{yazi:sonlar[k][2],renk:renk(k===i),dolgu:k===i?'clin-soft':'paper'});
+        const etiket=(cx,y,on,ad)=>S.t(cx,y,ad,{...orta,renk:renk(on)});
+        return S.t(x,19,giris,orta)+ok([ [x,26],[x,39] ],true)+soru(x,89,126,sorular[0],true)+
+          ok([ [x,138],[x,161],[sol,161],[sol,192] ],i===0)+etiket(sol,151,!i,ters?'Hayır':'Evet')+
+          ok([ [x,138],[x,161],[sag,161],[sag,175] ],i>0)+etiket(sag,151,i>0,ters?'Evet':'Hayır')+
+          son(sol,194,0)+soru(sag,225,Math.min(111,sol-4),sorular[1],i>0)+
+          ok([ [sag,274],[sag,292],[sol,292],[sol,318] ],i===1)+etiket(sol,284,i===1,'Evet')+
+          ok([ [sag,274],[sag,318] ],i===2)+etiket(sag+30,306,i===2,'Hayır')+
+          son(sol,320,1)+son(sag,320,2);
+      }}))});
   }
-  VIZ.rs01a_arrest = el=>karar(el,'Travmatik arrest','Nabız ve kan basıncı alınamıyor',['Künt travma','mı?'],[
-    {ad:'Künt',yanit:'Evet',son:['Acil torakotomi','önerilmez'],metin:okuma('arrest',0)},
-    {ad:'Penetran',yanit:'Hayır · penetran',son:['Organize ritim varsa','torakotomiyi değerlendir'],metin:okuma('arrest',1)}
+  VIZ.rs01a_arrest = el=>karar(el,'Nabız ve basınç alınamıyor',[ ['Künt','travma mı?'],['Organize','ritim var mı?'] ],[
+    ['Künt',okuma('arrest',0),['Acil torakotomi','önerilmez']],
+    ['Penetran · ritim var',okuma('arrest',1),['Torakotomiyi','değerlendir']],
+    ['Penetran · ritim yok','K7’nin olası yarar tanımladığı penetran travma grubunda organize ritim vardır. [[K7 s. 1534]]',['Olası yarar ölçütü','karşılanmıyor']]
   ]);
-  VIZ.rs01a_uyum = el=>karar(el,'Acil çıkış sonrası kan seçimi','Acil O Rh-negatif sonrası',['Karşılaştırılmamış','ünite >8 mi?'],[
-    {ad:'Sekiz ünite aşıldı',yanit:'Evet',son:['O Rh-negatif ile','devam et'],metin:okuma('uyum',2)},
-    {ad:'Aciliyet azaldı',yanit:'Hayır',son:['Aciliyet azalınca','gruba özgü ürüne geç'],metin:okuma('uyum',1)}
+  VIZ.rs01a_uyum = el=>karar(el,'Acil O Rh-negatif sonrası',[ ['Karşılaştırılmamış','ünite &gt;8 mi?'],['Aciliyet','azaldı mı?'] ],[
+    ['Sekiz ünite aşıldı',okuma('uyum',2),['O Rh-negatif ile','devam et']],
+    ['Aciliyet azaldı',okuma('uyum',1),['Gruba özgü, sonra','çapraz uyumlu ürün']],
+    ['Acil çıkış',okuma('uyum',0),['Acil ürün ihtiyacını','yeniden değerlendir']]
   ]);
-  VIZ.rs01a_mtp = el=>karar(el,'MTP sırasında ekip kararı','Yetkili ekip MTP’yi etkinleştirir',['Kanama kontrol','altında mı?'],[
-    {ad:'Kanama sürüyor',yanit:'Hayır',son:['Hemostatik desteği','sürdür'],metin:okuma('mtp',1)},
-    {ad:'Kanama kontrol altında',yanit:'Evet',son:['Ekibe bildir, ürün','hızını değerlendir'],metin:okuma('mtp',2)}
-  ]);
+  VIZ.rs01a_mtp = el=>karar(el,'MTP kararı alındı',[ ['Protokol','başlatıldı mı?'],['Kanama','sürüyor mu?'] ],[
+    ['Başlat',okuma('mtp',0),['Yetkili kişi bankaya','haber verir']],
+    ['Sürdür',okuma('mtp',1),['Hemostatik desteği','sürdür']],
+    ['Kontrol sağlandı',okuma('mtp',2),['Ekibe bildir, ürün','hızını değerlendir']]
+  ],true);
 
   function yol(S,d,dolgu,renk='none',w=2) {
     return '<path d="'+d+'" fill="'+S.renk(dolgu)+'" stroke="'+S.renk(renk)+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -83,41 +105,48 @@
       ciz:(S,t,p)=>ciz(S,t,+p.durum),metin:p=>okuma(id,+p.durum)});
   }
   VIZ.rs01a_kayip = el=>sahne(el,'kayip','Kan kaybında damar yanıtı',(S,t,i)=>{
-    const x=S.w/2, r=[41,24,24,22][i], y=120;
-    const kenar=(yon,ek)=>'M8 '+(y+yon*(39+ek))+' C'+(x-94)+' '+(y+yon*(40+ek))+' '+(x-75)+' '+(y+yon*(r+ek))+' '+x+' '+(y+yon*(r+ek))+' S'+(S.w-65)+' '+(y+yon*(37+ek))+' '+(S.w-8)+' '+(y+yon*(39+ek));
-    let svg=S.t(x,33,['Dolaşan hacmin <%15’i','Dolaşan hacmin %15–30’u','Dolaşan hacmin %30–40’ı','Dolaşan hacmin >%40’ı'][i].replace('<','&lt;'),orta);
+    const x=S.w/2, y=121, daralma=[0,18,18,18][i];
+    const yaricap=u=>42-daralma*Math.sin(Math.PI*u)**4;
+    const duvar=(yon,d)=>Array.from({length:65},(_,j)=>[8+(S.w-16)*j/64,y+yon*(yaricap(j/64)+d)]);
+    let svg=S.t(x,22,['&lt;%15','%15–30','%30–40','&gt;%40'][i]+' kan kaybı',orta);
+    svg+=S.cizgi(duvar(-1,0).concat(duvar(1,0).reverse()),{dolgu:'crit-soft',renk:'none',soluk:true});
     for(const yon of [-1,1]){
-      svg+=yol(S,kenar(yon,4),'none','clin-soft',15)+yol(S,kenar(yon,0),'none','clin',2);
+      svg+=S.cizgi(duvar(yon,9),{renk:'clin-soft',w:18});
+      for(const d of [0,18]) svg+=S.cizgi(duvar(yon,d),{renk:'clin',w:2});
+      for(let j=0;j<14;j++){
+        const u=(j+.5)/14, a=yon*Math.atan2(yaricap(u+.01)-yaricap(u-.01),.02*(S.w-16));
+        svg+='<g transform="translate('+(8+u*(S.w-16))+' '+(y+yon*(yaricap(u)+9))+') rotate('+(a*180/Math.PI)+')">'+
+          oval(S,0,0,(S.w-16)/32,4,'clin')+oval(S,0,0,4,1.7,'paper')+'</g>';
+      }
     }
-    const n=[13,13,7,4][i];
-    for(let k=0;k<n;k++){
-      const u=(k/n+t*[0.18,0.18,0.11,0.07][i])%1;
-      svg+=alyuvar(S,18+u*(S.w-36),y+Math.sin(2.4*k+u*3)*(r-11),18*Math.sin(k+u*3));
+    const n=[12,12,8,5][i];
+    for(let j=0;j<n;j++){
+      const u=(j/n+t*[2,2,1,1][i]/6)%1;
+      svg+=alyuvar(S,14+u*(S.w-28),y+Math.sin(2.4*j+u*3)*(yaricap(u)-11),18*Math.sin(j+u*3));
     }
-    return svg+S.t(x,205,['Perfüzyon korunur','Vazokonstriksiyon','Kompansasyon yetersiz','Derin hipoperfüzyon'][i],orta)+S.t(x,230,'Şematik damar kesiti',{a:'middle',c:'m'});
+    return svg+S.t(x,211,['Perfüzyon korunur','Vazokonstriksiyon','Kompansasyon yetersiz','Derin hipoperfüzyon'][i],orta)+
+      S.t(x,235,'Şematik akım · '+['Basınç korunur','Diyastolik basınç ↑','Basınç ↓','Derin hipotansiyon'][i],{a:'middle',c:'m'});
   });
   VIZ.rs01a_hacim = el=>SEKIL.grafik(el,{...alan,vbDar:[360,280],baslik:'80 kg erişkinde kan kaybı',
     x:{min:0,max:50,ad:'Başlangıç hacminden kayıp (%)',adimlar:[0,15,30,40,50]},
     y:{min:0,max:2800,ad:'',adimlar:[0,840,1680,2240]},
-    ek:(S,p,X,Y)=>S.t(X(0)+6,Y(2590),'Kayıp (mL)',{c:'k'}),
+    ek:(S,p,X,Y)=>S.t(X(0)+6,Y(2420),'Kayıp (mL)',{c:'k'}),
     param:[{id:'oran',ad:'Kan kaybı',min:0,max:50,adim:1,deger:30,birim:'%'}],
     egriler:[{f:x=>56*x,renk:'basic'}],noktalar:p=>[{x:p.oran,y:56*p.oran}],
+    bolgeler:()=>[0,15,30,40].map((x1,i)=>({x1,x2:[15,30,40,50][i],renk:['basic-soft','clin-soft','warn-soft','crit-soft'][i],ad:['I','II','III','IV'][i]})),
     dikey:p=>[{x:p.oran}],okuma:p=>'5.600 mL × %'+p.oran+' = <b>'+(p.oran*56).toLocaleString('tr-TR')+' mL</b> kan kaybı. [[K7 s. 1536–1537]]'
   });
 
-  VIZ.rs01a_baz = el=>sahne(el,'baz','İki baz açığı grubunda koagülopati',(S,t,i)=>{
-    let svg='';
-    [2,20].forEach((oran,k)=>{
-      const x=S.w*(k?0.75:0.25), renk=i===k?'clin':'basic', d=S.dar?12:15;
-      svg+=S.t(x,27,k?'&gt;6 mEq/L':'&lt;6 mEq/L',orta);
-      for(let j=0;j<100;j++){
-        const xx=x+(j%10-4.5)*d, yy=53+Math.floor(j/10)*d;
-        svg+=S.daire(xx,yy,d*0.33,{renk:j<oran?renk:'muted',dolgu:j<oran?renk:'paper',w:1});
-      }
-      svg+=S.t(x,213,'%'+oran,{...orta,renk});
-    });
-    return svg+S.t(S.w/2,240,'Dolu noktalar · koagülopati gelişen pay',{a:'middle',c:'m'});
-  },false);
+  // İki gözlem grubu arasında sürekli bir doz-yanıt eğrisi varsayılmaz.
+  VIZ.rs01a_baz = el=>SEKIL.grafik(el,{...alan,vbDar:[360,290],baslik:'Baz açığına göre koagülopati',
+    secenek:{...secenek('baz'),liste:[{ad:'&lt;6 mEq/L',d:'0'},{ad:'>6 mEq/L',d:'1'}]},
+    x:{min:0,max:4,ad:'Baz açığı (mEq/L)'},y:{min:0,max:24,ad:'Koagülopati (%)',adimlar:[0,10,20]},
+    ek:(S,p,X,Y)=>[2,20].map((v,k)=>{
+      const x=X(1+2*k), w=X(.85)-X(0), renk=k===+p.durum?'clin':'muted';
+      return S.kutu(x-w/2,Y(v),w,Y(0)-Y(v),{r:2,renk,dolgu:renk})+
+        S.t(x,Y(v)-10,'%'+v,{...orta,renk})+S.t(x,Y(0)+21,k?'&gt;6':'&lt;6',orta);
+    }).join(''),okuma:p=>okuma('baz',+p.durum)
+  });
 
   function fibrin(S,x,y,cozulme) {
     let svg='';
@@ -129,7 +158,7 @@
     return svg;
   }
   VIZ.rs01a_tic = el=>sahne(el,'tic','Endotel yüzeyinde trombin ve fibrin',(S,t,i)=>{
-    const x=S.w/2, dalga=(1-Math.cos(t*Math.PI/3))/2;
+    const x=S.w/2, dalga=Math.min(1,t/2);
     let svg='';
     for(let j=0;j<6;j++){
       const w=(S.w-16)/6, xx=8+j*w;
@@ -144,11 +173,22 @@
     svg+=yol(S,'M'+(a-13)+' '+ty+' q-5 -13 9 -16 q10 -9 18 3 q12 5 2 16 l-11 13 q-12 -2 -18 -16 Z','warn-soft','warn',3);
     svg+=S.t(a,30,'Trombin',orta)+S.t(a,165,'Trombomodulin',{a:'middle',c:'k'});
     if(i===1){
-      svg+=S.ok([ [a+25,114],[b-15,99] ],{renk:'clin'});
-      svg+=oval(S,b+22,94,22,14,'accent-soft')+S.t(b+22,99,'aPC',orta)+S.t(b+18,151,'V ve VIII ↓',orta);
+      const u=Math.min(t/3,1);
+      svg+=S.ok([ [a+28,112],[b-20,84] ],{renk:'clin'});
+      svg+=oval(S,b+22,75,32,21,u<.5?'basic-soft':'accent-soft')+
+        S.t(b+22,80,u<.5?'PC':'aPC',orta)+S.t(b+22,30,'Protein C',orta);
+      if(u>=.5) svg+=S.ok([ [b+22,98],[b+22,116] ],{renk:'accent'})+
+        S.t(b+22,132,'V ve VIII ↓',orta)+S.t(b+22,155,'Trombin ↓',orta);
+    } else if(i===2){
+      const u=Math.min(1,t/4);
+      svg+=S.t(b+14,25,'aPC ↑   PAI-1 ↓',orta)+S.t(b+14,49,'tPA ↑',orta);
+      svg+=S.ok([ [b+14,55],[b+14,72] ],{renk:'clin'})+
+        S.t(b+14,90,u<.35?'Plazminojen':'Plazmin',orta);
+      svg+=fibrin(S,b-30,106,Math.max(0,u-.35)*2);
     } else {
-      svg+=fibrin(S,b-32,77,i===2?0.4+dalga:0);
-      svg+=S.t(b+16,42,i===2?'Plazmin':'Fibrin ağı',orta)+S.t(b+16,156,i===2?'Fibrin yıkımı':'Yeni fibrin ↓',orta);
+      svg+=S.t(b+16,30,'Fibrinojen',orta)+fibrinogen(S,b+16,54);
+      svg+=S.ok([ [b+16,70],[b+16,124] ],{renk:'muted'});
+      svg+=S.cizgi([ [b-6,98],[b+38,98] ],{renk:'crit',w:5})+S.t(b+16,150,'Yeni fibrin ↓',orta);
     }
     return svg;
   });

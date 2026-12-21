@@ -55,29 +55,65 @@
       [477, 243, 'Rectum', 'The sacral outflow gives motor fibres to the rectal muscles and inhibitory fibres to the internal anal sphincter. [[K5 s. 241]]'],
     ],
   };
+  // Numara yönleri, işaretin altındaki ince lifleri açıkta bırakır.
+  const yonler = {
+    cikis: ['r','r','l','r','l'], ramuslar: ['d','l','r','r','r'],
+    boyun: ['l','l','l','r','d','r'], lomber: ['l','r','ld','rd','d','d'],
+    kalp: ['u','l','r','r'], colyak: ['l','l','r','u','r','r'],
+    bagirsak: ['u','d'], pelvis: ['r','r','l','l'],
+  };
   const boylar = {
     cikis: 1536, ramuslar: 683, boyun: 936, lomber: 683,
     kalp: 891, colyak: 683, bagirsak: 683, pelvis: 683,
   };
 
   // Kırpmalar ve noktalar aynı 1024 piksel genişlikteki levhaya göre tanımlıdır.
-  function gorunum(dosya, ad, kirp, sira) {
+  function gorunum(dosya, ad, kirp, sira, acik = false) {
     const tumu = isaretler[dosya];
     const secilen = sira ? sira.map(i => tumu[i]) : tumu;
     return {
-      ad, kirp, resim: '../img/anatomi/05-' + dosya + '.webp', en: 1024, boy: boylar[dosya],
-      noktalar: secilen.map(([x, y, ad, metin]) => ({ x, y, ad, metin })),
+      ad, kirp, resim: '../img/anatomi/05-' + dosya + (acik ? '-acik' : '') + '.webp', en: 1024, boy: boylar[dosya],
+      noktalar: secilen.map(([x, y, ad, metin], k) => {
+        const i = sira ? sira[k] : k;
+        if (acik) [x, y] = {1:[452,326], 2:[571,326], 3:[512,310]}[i];
+        return { x, y, ad, metin, yon: yonler[dosya][i] };
+      }),
     };
   }
 
   function levha(el, baslik, giris, ...gorunumler) {
-    return SEKIL.cizim(el, { baslik, giris, gorunumler });
+    const temizle = SEKIL.cizim(el, { baslik, giris, gorunumler });
+    const res = el.querySelector('.sk-cz-res');
+    function bagla() {
+      const i = el.querySelector('[data-g][aria-pressed="true"]').dataset.g;
+      const {x:x0, y:y0, width:w, height:h} = res.querySelector('svg').viewBox.baseVal;
+      const r = Math.max(w,h) / 30;
+      res.querySelectorAll('.sk-cz-p').forEach((g,k) => {
+        const {x,y,yon} = gorunumler[i].noktalar[k];
+        const dx = yon.includes('r') ? 1 : yon.includes('l') ? -1 : 0;
+        const dy = yon.includes('d') ? 1 : yon === 'u' ? -1 : 0;
+        const a = Math.min(x0+w-r*1.4, Math.max(x0+r*1.4, x+dx*r*2.6));
+        const b = Math.min(y0+h-r*1.4, Math.max(y0+r*1.4, y+dy*r*2.6));
+        const boy = g.classList.contains('on') ? r*1.12 : r;
+        g.innerHTML = `<path d="M${a} ${b}L${x} ${y}" stroke="white" stroke-width="${r*.24}"/>
+          <path d="M${a} ${b}L${x} ${y}" stroke="CanvasText" stroke-width="${r*.11}"/>
+          <circle cx="${x}" cy="${y}" r="${r*.22}" style="stroke-width:${r*.09}"/>
+          <circle cx="${a}" cy="${b}" r="${boy}" style="stroke-width:${r*.13}"/>
+          <text x="${a}" y="${b+r*.45}" text-anchor="middle" style="font-size:${r*1.25}px">${k+1}</text>`;
+      });
+    }
+    bagla();
+    const izle = new MutationObserver(bagla);
+    izle.observe(res, {childList:true});
+    return () => { izle.disconnect(); temizle(); };
   }
 
   VIZ.an05_cikis = el => levha(el, 'Stations of the autonomic pathways',
     'Examine the course of the sympathetic chain beside the vertebral column, its union at the sacrum, and the termination of the vagal fibres in the organ wall. [[K5 s. 228–229]] [[K5 s. 240]]',
-    gorunum('cikis', 'Whole chain', [285, 0, 455, 1536]),
+    gorunum('cikis', 'Brainstem and thorax', [270, 0, 490, 700], [0, 1]),
+    gorunum('cikis', 'Lumbar chain', [300, 870, 420, 400], [2]),
     gorunum('cikis', 'Sacral union', [327, 1160, 365, 376], [3, 4]),
+    gorunum('pelvis', 'Sacral outflow', [405, 100, 390, 350], [0, 1]),
     gorunum('bagirsak', 'Vagal termination', [105, 255, 560, 420]));
 
   VIZ.an05_ramuslar = el => levha(el, 'Spinal nerve and sympathetic trunk',
@@ -99,12 +135,13 @@
   VIZ.an05_kalp = el => levha(el, 'Anatomical relations of the cardiac plexuses',
     'Find the superficial network in the concavity of the arch. Use the carina as a landmark to locate the deep plexus behind the arch. [[K5 s. 236]]',
     gorunum('kalp', 'Mediastinum', null, [0, 2, 3]),
-    gorunum('kalp', 'Below the arch', [280, 260, 465, 367], [0, 1, 2, 3]));
+    gorunum('kalp', 'Below the arch', [280, 240, 465, 387], [0, 1, 2, 3]));
 
   VIZ.an05_colyak = el => levha(el, 'Coeliac artery and ganglia',
     'Find the root of the coeliac artery arising from the aorta and the yellow ganglia on either side of the root. [[K5 s. 236–237]]',
     gorunum('colyak', 'Retroperitoneum', null, [0, 3, 4, 5]),
-    gorunum('colyak', 'Arterial root', [260, 190, 465, 285], [1, 3, 2]));
+    gorunum('colyak', 'Arterial root', [260, 190, 465, 285], [1, 3, 2]),
+    gorunum('colyak', 'With branches removed', [285, 160, 455, 320], [1, 3, 2], true));
 
   VIZ.an05_bagirsak = el => levha(el, 'Two nerve networks in the bowel wall',
     'Moving outwards from the villi on the luminal side, find first the submucosal and then the myenteric network. [[K5 s. 240]]',
@@ -114,5 +151,5 @@
   VIZ.an05_pelvis = el => levha(el, 'Sacral outflow and pelvic organs',
     'Trace the fibres leaving the sacrum as far as the pelvic plexus. The bladder and rectum receive branches from this network. [[K5 s. 237]] [[K5 s. 241]]',
     gorunum('pelvis', 'Pelvic organs', null, [2, 3, 1]),
-    gorunum('pelvis', 'Sacral fibres', [425, 106, 325, 338], [0, 1, 3]));
+    gorunum('pelvis', 'Sacral fibres', [405, 106, 390, 338], [0, 1, 3]));
 })();

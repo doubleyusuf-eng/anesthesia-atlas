@@ -18,33 +18,38 @@
   const siklikEkseni = { min: 0, max: 1.18, ad: 'Frec. relativa' };
 
   VIZ.fk29_hata = el => sahne(el, 'De la aguja a la distribución de medidas', {
-    hareket: true, sure: 9, secenek: sec('Tipo de error', ['Aleatorio', 'Sistemático']),
-    vb: [600,260], vbDar: [360,355],
+    hareket:true, sure:11, secenek:sec('Tipo de error',['Aleatorio','Sistemático']),
+    vb:[600,268], vbDar:[360,472],
     ciz(S,t,p) {
-      const cx = S.dar ? 180 : 144, cy = S.dar ? 141 : 169;
-      const radius = S.dar ? 96 : 104;
-      const polar = (angle,r) => [cx + r*Math.sin(angle), cy - r*Math.cos(angle)];
-      const readings = [-1,1,0,-2,1,0,2,-1,0,1,-1,0];
-      const count = Math.min(readings.length, 3 + Math.floor(t*1.5));
-      const value = i => p.kip === 'Sistemático' ? 1.6 : readings[i];
-      const theta = v => v*.40;
-      let svg = S.cizgi([ [cx-radius-9,cy+10], ...ornekle(-Math.PI/2,Math.PI/2,a=>polar(a,radius+9)), [cx+radius+9,cy+10], [cx-radius-9,cy+10] ], {renk:'muted',dolgu:'paper',w:3});
-      svg += S.cizgi(ornekle(-1.15,1.15,a=>polar(a,radius-4)),{renk:'basic',w:3});
-      for(let i=-5;i<=5;i++) svg += S.cizgi([polar(i*.22,radius-4),polar(i*.22,radius-(i%2 ? 12 : 18))],{renk:i?'muted':'clin'});
-      const a = theta(value(count-1));
-      svg += S.cizgi([polar(a-Math.PI/2,5),polar(a,radius-20),polar(a+Math.PI/2,5),polar(a-Math.PI/2,5)],{renk:'basic',dolgu:'basic'}) +
-        nokta(S,cx,cy,8,'ink') + S.t(cx,cy-radius-18,'Referencia',orta);
-      const left=S.dar ? 35 : 310, right=S.w-30, mid=(left+right)/2, base=S.dar ? 314 : 197;
-      const x=v=>mid+v*(right-left)/5;
-      svg += ciz(S,left,base,right,base) + ciz(S,mid,base-102,mid,base,'clin',1.5,true) +
-        S.t(mid,base+28,'Valor medido →',orta) + S.t(mid,base-116,'Lecturas acumuladas',orta);
-      const stacks=new Map();
-      for(let i=0;i<count;i++) {
-        const v=value(i), level=stacks.get(v)||0;
-        svg += nokta(S,x(v),base-5-level*8,3.8,i===count-1?'clin':'basic');
-        stacks.set(v,level+1);
-      }
-      return svg;
+      const cx=S.dar?180:135, cy=132;
+      const polar=(v,r)=>[cx+r*Math.sin(v*.44),cy-r*Math.cos(v*.44)];
+      const values=[-1,2,-2,1,-1,0,2,-1,0,1,-1,0].map(v=>p.kip==='Aleatorio'?v:1.5);
+      const u=Math.min(11,2+t), i=Math.floor(u), f=Math.min(1,(u-i)*3);
+      const v=S.lerp(values[i],values[Math.min(11,i+1)],f*f*(3-2*f));
+      let svg=S.daire(cx,cy,115,{renk:'muted',dolgu:'line',w:2})+
+        S.daire(cx,cy,107,{renk:'ink',dolgu:'paper'})+
+        S.cizgi(ornekle(-2.6,2.6,k=>polar(k,94)),{renk:'basic',w:4});
+      for(let j=-10;j<=10;j++) svg+=S.cizgi([polar(j/4,91),polar(j/4,j%2?83:75)],{renk:j?'muted':'clin',w:j?1.5:4});
+      const needle=[polar(v-3.57,5),polar(v,88),polar(v+3.57,5),polar(v,-25)];
+      svg+=S.cizgi([...needle,needle[0]],{renk:'clin',dolgu:'clin'})+
+        nokta(S,cx,cy,10,'ink')+nokta(S,cx,cy,5,'paper')+
+        S.t(cx,192,'Medición',orta)+S.t(cx-78,124,'−',orta)+S.t(cx+78,124,'+',orta);
+      const left=S.dar?26:295, right=S.w-24, top=S.dar?291:56;
+      const x=k=>(left+right)/2+k*(right-left)/5, y=k=>top+13*k;
+      svg+=S.t(left,top-27,'Repeticiones ↓')+S.t(x(0),top-27,'Referencia',orta)+
+        ciz(S,x(0),top-18,x(0),y(11)+10,'muted',2,true);
+      const means=[];
+      let total=0;
+      values.forEach((a,k)=>{
+        if(k>i)return;
+        total+=a;
+        means.push([x(total/(k+1)),y(k)]);
+        svg+=ciz(S,left,y(k),right,y(k),'line',1)+
+          ciz(S,x(0),y(k),x(a),y(k),'basic',2)+nokta(S,x(a),y(k),4,'basic');
+      });
+      return svg+S.cizgi(means,{renk:'accent',w:3})+
+        S.daire(...means[i],6,{renk:'accent',dolgu:'paper',w:3})+
+        (i<11?nokta(S,x(v),y(i+1),5,'clin'):'');
     }, metin: p => (p.kip==='Aleatorio' ? 'La aguja se desvía a ambos lados de la referencia. El centro de las lecturas repetidas se acerca a la referencia.' :
       'Cuando la calibración se desplaza, la aguja se desvía siempre en el mismo sentido. Las repeticiones se acumulan en el mismo valor sesgado.')+' [[K6 s. 453]]',
   });
@@ -79,47 +84,45 @@
         if(event) svg+=S.cizgi([ [x,y-6],[x+6,y],[x,y+6],[x-6,y],[x,y-6] ],{renk:'clin',dolgu:'clin'});
         else svg+=S.daire(x,y,4.5,{renk:'basic',dolgu:'paper'});
       }
-      if (atama) svg += S.t(son, 53, 'Intervención', sag) + S.t(son, 194, 'Control', sag);
+      if (atama) svg += S.t(son, 50, 'Intervención', sag) + S.t(son, 194, 'Control', sag);
       return svg;
     }, metin: p => tasarimlar[p.kip],
   });
 
-  const oranlar = { 'Igual': 1, 'Menos': 0.5, 'Más': 1.5 };
-  VIZ.fk29_olum = el => sahne(el, 'Dos escalas de la razón de mortalidad', {
-    secenek: sec('Muertes observadas', Object.keys(oranlar)),
-    ciz(S, t, p) {
-      const ratio=oranlar[p.kip], x=v=>36+(S.w-72)*v/1.5;
-      const stop=x(ratio), ref=x(1);
-      let svg=S.t(24,28,'RME · observadas / esperadas') + S.t(24,223,'RMEH · escala hospitalaria');
-      for(const v of [0,.5,1,1.5]) {
-        svg+=ciz(S,x(v),75,x(v),165,'line',1,true) + S.t(x(v),58,tr(v),orta) + S.t(x(v),190,tr(100*v),orta);
-      }
-      svg+=ciz(S,x(0),75,x(1.5),75)+ciz(S,x(0),165,x(1.5),165)+
-        ciz(S,ref,75,ref,165,'muted',2,true)+ciz(S,stop,75,stop,165,'clin',3)+
-        nokta(S,stop,75,6,'clin')+nokta(S,stop,165,6,'clin');
-      if(ratio!==1) svg+=S.ok([ [ref,119],[stop,119] ],{renk:'basic',w:3});
-      return svg;
-    }, metin: p => 'Observadas / esperadas = ' + tr(oranlar[p.kip]) + '. La misma razón se multiplica por 100 en la escala hospitalaria. [[K6 s. 455–456]]',
+  VIZ.fk29_olum = el => sahne(el,'Muertes y población de referencia',{
+    secenek:sec('Muertes observadas',['Menos','Igual','Más']),
+    ciz(S,t,p){
+      const ratio={'Menos':.5,'Igual':1,'Más':1.5}[p.kip];
+      const step=(S.w-48)/18, x=i=>24+step*i;
+      let svg='';
+      [1,ratio].forEach((a,k)=>{
+        const y=53+k*83, renk=k?'clin':'basic';
+        svg+=S.t(24,y-22,k?'Observadas':'Esperadas',{c:'b'});
+        for(let j=0;j<18;j++)svg+=S.kutu(x(j)+2,y,step-4,34,{r:3,renk:j<12*a?renk:'line',dolgu:j<12*a?renk:'paper'});
+      });
+      return svg+ciz(S,x(12),36,x(12),185,'ink',2,true)+
+        S.t(S.w*.25,216,'SMR  '+tr(ratio),orta)+S.t(S.w*.73,216,'HSMR  '+tr(100*ratio),orta);
+    }, metin:p=>('El número observado de muertes '+({'Menos':'queda por debajo del esperado.','Igual':'es igual al esperado.','Más':'supera al esperado.'})[p.kip]+' En el hospital, la misma razón se multiplica por 100. [[K6 s. 455–456]]'),
   });
 
   VIZ.fk29_kanit = el => sahne(el, 'Estimaciones independientes y efecto combinado', {
     secenek: sec('Resultados por estudio', ['Próximos entre sí', 'Más dispersos', 'Estudio C hacia la derecha']),
     ciz(S, t, p) {
-      const x = f => 122 + (S.w - 157) * f;
-      const tahmin = p.kip === 'Próximos entre sí' ? [0.48, 0.57, 0.66] : p.kip === 'Más dispersos' ? [0.25,0.57,0.89] : [0.48,0.57,0.89];
-      const pooled=tahmin.reduce((a,b)=>a+b,0)/tahmin.length;
-      let svg = ciz(S, x(pooled), 34, x(pooled), 183, 'muted', 1.5, true);
-      tahmin.forEach((v, i) => {
-        const y = 42 + i * 39;
-        svg += S.t(16, y + 5, 'Estudio ' + ['A', 'B', 'C'][i]) +
-          ciz(S, x(v - .1), y, x(v + .1), y, 'basic', 2.5) +
-          cubuk(S, x(v) - 5, y - 5, 10, 10, 'basic');
+      const x=v=>100+(S.w-116)*v;
+      const data=p.kip==='Próximos entre sí'?[.4,.5,.6]:p.kip==='Más dispersos'?[.22,.5,.78]:[.4,.5,.78];
+      const m=sum(data)/data.length;
+      let svg='';
+      [...data,m].forEach((v,k)=>{
+        const y=44+46*k, r=k===3?'clin':'basic', sd=k===3 ? .085/Math.sqrt(3) : .085;
+        const curve=a=>y-32*can((a-v)/sd);
+        svg+=S.t(12,y-4,k===3?'Combinada':'Estudio '+'ABC'[k])+
+          alan(S,x,h=>y-h,0,1,a=>y-curve(a),r+'-soft')+
+          S.cizgi(ornekle(0,1,a=>[x(a),curve(a)]),{renk:r,w:2})+
+          ciz(S,x(v),y,x(v),y-32,r,2)+nokta(S,x(v),y-32,4,r);
       });
-      const m = x(pooled), y = 169, yariGenislik = (x(.1)-x(0))/Math.sqrt(tahmin.length);
-      return svg + ciz(S, 15, 143, S.w - 15, 143, 'line') + S.t(16, y + 5, 'Estimación combinada') +
-        S.cizgi([ [m-yariGenislik,y], [m,y-7], [m+yariGenislik,y], [m,y+7], [m-yariGenislik,y] ], { renk: 'clin', dolgu: 'clin' }) +
-        S.ok([ [x(0), 201], [x(1), 201] ]) + S.t((x(0) + x(1)) / 2, 230, 'Tamaño del efecto', orta);
-    }, metin: () => 'Los cuadrados muestran las estimaciones de los estudios independientes y las líneas horizontales, la incertidumbre. En este esquema de pesos iguales, la estimación combinada queda en el centro del rombo. [[K6 s. 456]]',
+      return svg+ciz(S,x(m),9,x(m),191,'ink',1.5,true)+
+        S.ok([ [x(0),198],[x(1),198] ])+S.t(x(.5),225,'Tamaño del efecto',orta);
+    }, metin: () => 'Cada pico muestra una estimación. La línea discontinua marca la estimación combinada en un esquema de pesos iguales. [[K6 s. 456]]',
   });
 
   VIZ.fk29_veri = el => sahne(el, 'Escalas de razón y ordinal', {
@@ -163,15 +166,21 @@
       { dolgu: renk, renk, w: 1 });
   }
   VIZ.fk29_dagilim = el => grafik(el, 'Frecuencia y forma de la distribución', {
-    secenek: sec('Distribución', Object.keys(bicimler)), x: degerEkseni, y: siklikEkseni,
+    secenek: sec('Distribución', ['Asim. positiva','Asim. negativa','Simétrica','Bimodal','Multimodal']), x: degerEkseni, y: siklikEkseni,
     ek(S,p,X,Y) {
       const fn = bicimler[p.kip];
-      let bins='';
-      for(let k=0;k<28;k++) {
-        const lo=-4+8*k/28, hi=lo+8/28, h=fn((lo+hi)/2);
-        bins+=cubuk(S,X(lo)+1,Y(h),X(hi)-X(lo)-2,Y(0)-Y(h),'basic-soft');
+      const peaks=ornekle(-4,4,x=>x,400).filter(x=>fn(x)>fn(x-.02)&&fn(x)>=fn(x+.02));
+      const skew=p.kip.includes('asimétrica'), side=p.kip==='Asim. positiva'?1:-1;
+      let svg='';
+      for(let k=0;k<32;k++){
+        const a=-4+k/4,b=a+.25,h=fn(a+.125);
+        const tail=skew&&side*(a+b)>=0;
+        svg+=S.kutu(X(a)+.5,Y(h),X(b)-X(a)-1,Y(0)-Y(h),{r:0,renk:'paper',dolgu:tail?'clin':'basic-soft',w:1});
       }
-      return bins + S.cizgi(ornekle(-4,4,x => [X(x),Y(fn(x))]), { renk: 'basic', w: 3 });
+      if(skew)svg+=S.ok([ [X(.65*side),Y(.65)],[X(3.5*side),Y(.65)] ],{renk:'clin'})+
+        S.t(X(2*side),Y(.72),'Cola larga',orta);
+      return svg+S.cizgi(ornekle(-4,4,x=>[X(x),Y(fn(x))]),{renk:'basic',w:3})+
+        peaks.map(x=>ciz(S,X(x),Y(fn(x)),X(x),Y(0),'muted',1.5,true)+nokta(S,X(x),Y(fn(x)),5,'basic')).join('');
     }, okuma: p => ({
       'Simétrica': 'Las frecuencias a ambos lados del centro se reflejan entre sí.',
       'Asim. positiva': 'El pico está a la izquierda y la cola larga se dirige hacia los valores altos.',
@@ -189,15 +198,23 @@
       const q = [veri[0],veri[5],veri[10],veri[15],veri[20]];
       const sinir = {'Mitad central':[1,3], 'Cuartil inf.':[0,1], 'Cuartil sup.':[3,4], 'Rango':[0,4]}[p.kip];
       const a = q[sinir[0]], b = q[sinir[1]];
-      let svg = S.t(22,30,'Mediciones ordenadas') + ciz(S,x(0),65,x(1),65,'line');
-      veri.forEach(v => { svg += nokta(S,x(v),65,3.4,v>=a && v<=b ? 'clin' : 'muted'); });
-      q.forEach(v => { svg += ciz(S,x(v),76,x(v),132,'line',1.5,true); });
-      svg+=S.t(x(q[2]),101,'Mediana',orta);
-      return svg + ciz(S,x(0),141,x(1),141) + cubuk(S,x(q[1]),121,x(q[3])-x(q[1]),40,'basic-soft') +
-        ciz(S,x(q[1]),121,x(q[1]),161,'basic') + ciz(S,x(q[3]),121,x(q[3]),161,'basic') +
-        ciz(S,x(q[2]),121,x(q[2]),161,'ink',3) +
-        [0,1].map(v => ciz(S,x(v),129,x(v),153)).join('') + ciz(S,x(a),185,x(b),185,'clin',4) + [a,b].map(v=>ciz(S,x(v),179,x(v),191,'clin',2)).join('') +
-        S.t(S.w/2,222,p.kip === 'Mitad central' ? 'Rango intercuartílico' : p.kip,orta);
+      let svg='';
+      q.forEach((v,i)=>{
+        const label=['Mínimo','Cuartil inf.','Mediana','Cuartil sup.','Máximo'][i];
+        svg+=S.t(x(i/4),i%2?49:24,label,{a:i===0?'start':i===4?'end':'middle'})+
+          ciz(S,x(i/4),i%2?55:31,x(i/4),70,'muted',1,true);
+        if(!i)return;
+        const l=x(q[i-1]),r=x(v),u=x(.25*(i-1)),w=x(i*.25);
+        const ink=q[i-1]>=a&&v<=b?'clin':'basic';
+        svg+='<g opacity=".18">'+S.cizgi([ [u,90],[w,90],[r,135],[l,135],[u,90] ],{renk:ink,dolgu:ink})+'</g>'+
+          cubuk(S,u+2,71,w-u-4,17,ink);
+      });
+      svg+=ciz(S,x(0),156,x(1),156,'ink',2)+
+        S.kutu(x(q[1]),135,x(q[3])-x(q[1]),42,{r:0,renk:'basic',dolgu:'basic-soft',w:2})+
+        ciz(S,x(q[2]),135,x(q[2]),177,'ink',3);
+      veri.forEach(v=>{svg+=nokta(S,x(v),156,3.5,v>=a&&v<=b?'clin':'muted');});
+      return svg+[0,1].map(v=>ciz(S,x(v),143,x(v),169,'ink',2)).join('')+
+        ciz(S,x(a),196,x(b),196,'clin',4)+S.t(S.w/2,228,p.kip==='Mitad central'?'Rango intercuartílico':p.kip,orta);
     }, metin: p => ({
       'Mitad central':'La caja abarca desde el cuartil inferior hasta el superior. La línea interior es la mediana.',
       'Cuartil inf.':'La sección resaltada va del valor mínimo al cuartil inferior.',
@@ -211,47 +228,65 @@
     x: { min:-3.6,max:3.6,ad:'CI · distancia a la media (DE)',adimlar:[-3,-2,-1,0,1,2,3] }, y: siklikEkseni,
     ek(S,p,X,Y) {
       const [z, yuzde] = normalAlan(p.kip);
-      return alan(S,X,Y,-3.6,3.6,can,'clin-soft') + alan(S,X,Y,-z,z,can,'basic-soft') +
-        ciz(S,X(0),Y(.54),X(0),Y(1),'muted',1.5,true) + S.cizgi(ornekle(-3.6,3.6,x => [X(x),Y(can(x))]),{renk:'basic',w:3}) +
-        [-z,z].map(v => ciz(S,X(v),Y(0),X(v),Y(can(v)),'clin',2)).join('') + S.t(X(0),Y(.45),yuzde + '\x25',orta);
-    }, okuma: p => 'Entre los límites seleccionados queda aproximadamente el ' + normalAlan(p.kip)[1] + '% de las observaciones. [[K6 s. 460–461]]',
+      let svg=alan(S,X,Y,-3.6,3.6,can,'clin-soft');
+      for(let i=-3;i<3;i++){
+        const a=Math.max(i,-z),b=Math.min(i+1,z);
+        if(b>a)svg+=alan(S,X,Y,a,b,can,Math.abs(i+.5)<1?'basic-soft':'accent-soft');
+        svg+=ciz(S,X(i),Y(0),X(i),Y(can(i)),'muted',1,true);
+      }
+      return svg+S.cizgi(ornekle(-3.6,3.6,x=>[X(x),Y(can(x))]),{renk:'basic',w:3})+
+        [-z,z].map(x=>ciz(S,X(x),Y(0),X(x),Y(1.04),'clin',1.7)+nokta(S,X(x),Y(can(x)),4,'clin')).join('')+
+        ciz(S,X(-z),Y(1.04),X(z),Y(1.04),'clin',2)+S.t(X(0),Y(1.075),yuzde+'\x25',orta)+
+        S.t(X(z===3?-2.2:-2.65),Y(.84),'−'+String(z).replace('.',','),orta)+S.t(X(z===3?2.2:2.65),Y(.84),'+'+String(z).replace('.',','),orta);
+    }, okuma: p => 'Porcentaje de observaciones en el intervalo seleccionado: aproximadamente ' + normalAlan(p.kip)[1] + '. [[K6 s. 460–461]]',
   });
   function normalAlan(kip) {
-    return {'±1 DE':[1,'68'], '±1,96 DE':[1.96,'95'], '±2 DE':[2,'95'], '±3 DE':[3,'99,7']}[kip];
+    return {'±1 DE':[1,'68'], '±1,96 DE':[1.96,'95'], '±2 DE':[2,'95,4'], '±3 DE':[3,'99,7']}[kip];
   }
 
-  VIZ.fk29_karar = el => grafik(el, 'Umbral de decisión y las dos áreas de error', {
-    secenek: sec('Umbral para rechazar H₀',['Intermedio','Más bajo','Más alto']),
-    x: {min:-4,max:6,ad:'Estadístico de prueba →'}, y:{min:0,max:1.32,ad:'Frec. relativa'},
-    ek(S,p,X,Y) {
-      const esik = {'Intermedio':1,'Más bajo':.4,'Más alto':1.6}[p.kip];
-      const alternatif = x => can(x-2);
-      return alan(S,X,Y,esik,6,can,'clin-soft') + alan(S,X,Y,-4,esik,alternatif,'basic-soft') +
-        S.cizgi(ornekle(-4,6,x => [X(x),Y(can(x))]),{renk:'clin',w:3}) +
-        S.cizgi(ornekle(-4,6,x => [X(x),Y(alternatif(x))]),{renk:'basic',w:3,kesik:true}) +
-        S.t(X(0),Y(1.06),'H₀',orta) + S.t(X(2),Y(1.06),'H₁',orta) +
-        ciz(S,X(esik),Y(0),X(esik),Y(1.18),'muted',1.5) + S.t(X(esik),Y(1.21),'Umbral',orta) +
-        S.t(X(esik)-7,Y(.044),'β',sag) + S.t(X(esik)+7,Y(.044),'α') +
-        S.ok([ [X(esik)-5,Y(1.16)],[X(-3.4),Y(1.16)] ],{renk:'basic'}) +
-        S.ok([ [X(esik)+5,Y(1.16)],[X(5.4),Y(1.16)] ],{renk:'clin'});
-    }, okuma: p => (p.kip === 'Más bajo' ? 'Al desplazar el umbral a la izquierda, el área de falsos positivos (α) aumenta y la de falsos negativos (β) disminuye.' :
+  VIZ.fk29_karar = el => sahne(el,'El mismo límite de decisión para ambas hipótesis',{
+    vb:[600,328],vbDar:[360,330],
+    secenek:sec('Umbral para rechazar H₀',['Intermedio','Más bajo','Más alto']),
+    ciz(S,t,p){
+      const e={'Intermedio':1,'Más bajo':.4,'Más alto':1.6}[p.kip];
+      const X=x=>18+(x+4)*(S.w-36)/10;
+      let svg=S.t(18,26,'H₀ no se rechaza')+S.t(S.w-18,26,'H₀ se rechaza',sag);
+      [0,2].forEach((m,k)=>{
+        const Y=h=>145+126*k-94*h, fn=x=>can(x-m), r=k?'basic':'clin';
+        const a=k?-4:e,b=k?e:6;
+        svg+=alan(S,X,Y,-4,6,fn,r+'-soft')+alan(S,X,Y,a,b,fn,r)+
+          S.cizgi(ornekle(-4,6,x=>[X(x),Y(fn(x))]),{renk:r,w:2.5})+
+          ciz(S,X(-4),Y(0),X(6),Y(0))+S.t(X(k?5.4:-3.4),Y(.8),k?'H₁':'H₀',orta);
+        const d=k?-1:1;
+        svg+=S.t(X(e+d*1.9),Y(.74),k?'β':'α',orta)+
+          S.ok([ [X(e+d*1.9),Y(.64)],[X(e+d*.18),Y(fn(e+d*.18)*.6)] ],{renk:'ink'});
+      });
+      return svg+ciz(S,X(e),33,X(e),282,'ink',2,true)+S.t(S.w/2,313,'Estadístico de prueba →',orta);
+    }, metin: p => (p.kip === 'Más bajo' ? 'Al desplazar el umbral a la izquierda, el área de falsos positivos (α) aumenta y la de falsos negativos (β) disminuye.' :
       p.kip === 'Más alto' ? 'Al desplazar el umbral a la derecha, α disminuye y β aumenta.' : 'A la derecha del umbral, el área bajo H₀ es α; a la izquierda, el área bajo H₁ es β.') + ' [[K6 s. 463–465]]',
   });
 
   VIZ.fk29_guc = el => sahne(el, 'Diferencia objetivo y muestra total', {
-    param: [{id:'gun',ad:'Tiempo meta',min:90,max:98,adim:8,deger:90,birim:'días'}],
+    vb:[600,340],vbDar:[360,340],param: [{id:'gun',ad:'Tiempo meta',min:90,max:98,adim:8,deger:90,birim:'días'}],
     ciz(S,t,p) {
-      const target=p.gun, total=target===90 ? 98 : 2474;
-      const left=32, right=S.w-32, pos=d=>left+(right-left)*(d-90)/10;
-      let svg=S.t(left,26,'Tiempo hasta la misma reducción del IMC') +
-        ciz(S,left,68,right,68,'line',4)+ciz(S,pos(target),68,right,68,'clin',6) +
-        nokta(S,pos(target),68,6,'clin')+nokta(S,right,68,6,'ink') +
-        S.t(left,98,'90 días') + S.t(right,98,'100 días',sag);
-      const width=right-left, arm=total/2/2474*width;
-      svg+=S.t(left,136,'Muestra total necesaria')+S.t(right,136,tr(total),{a:'end',c:'b'})+
-        cubuk(S,left,151,width,25,'line') + cubuk(S,left,151,arm,25,'basic') +
-        cubuk(S,left+arm,151,arm,25,'clin') + S.t(left,210,'Dos brazos iguales') + S.t(right,210,'Fin de escala · 2.474',sag);
-      return svg;
+      const total=p.gun===90?98:2474, step=(S.w-44)/50;
+      let svg=S.t(22,26,'IMC −5 puntos',{c:'b'})+S.t(S.w-22,26,(100-p.gun)+' días de diferencia',sag);
+      const pos=d=>26+(S.w-52)*(d-90)/10;
+      svg+=ciz(S,pos(90),54,pos(100),54,'line',6)+ciz(S,pos(p.gun),54,pos(100),54,'clin',6);
+      for(const d of [90,98,100])svg+=nokta(S,pos(d),54,5,d===p.gun?'clin':'ink')+
+        S.t(pos(d),81,String(d),orta);
+      // İki matriste her küçük çizgi tek bir katılımcıdır.
+      for(const [k,n] of [98,2474].entries()){
+        const active=n===total, y=136;
+        let path='';
+        for(let j=0;j<n;j++){
+          const x=22+(k*25+j%25)*step, top=y+Math.floor(j/25)*1.62;
+          path+='M'+x+' '+top+'h'+(step-1)+'v1.22H'+x+'Z';
+        }
+        svg+=S.t(22+(k*25+12.5)*step,119,(k?'98':'90')+' días · '+tr(n),{...orta,renk:active?'clin':'muted'})+
+          '<path fill="'+S.renk(active?'clin':'muted')+'" opacity="'+(active?1:.48)+'" d="'+path+'"/>';
+      }
+      return svg+ciz(S,S.w/2,100,S.w/2,301,'line')+S.t(S.w/2,325,'Número necesario de participantes',orta);
     }, metin: p => (p.gun===90 ? 'Para una diferencia de 10 días se necesitan 98 personas en total entre los dos brazos (49 por brazo).' :
       'Para detectar una diferencia de 2 días, la muestra total calculada es de 2474 personas.') + ' [[K6 s. 470–471]]',
   });
@@ -263,13 +298,17 @@
     ek(S,p,X,Y) {
       const groups=inhaler(p.kip);
       const overlap=x=>Math.min(...groups.map(([m,ss])=>yogunluk(x,m,ss)));
-      const shade=alan(S,X,Y,-90,175,overlap,'basic-soft');
-      const curves=groups.map(([m,ss],i)=>S.cizgi(ornekle(-90,175,x=>[X(x),Y(yogunluk(x,m,ss))]),{renk:i?'clin':'basic',kesik:!!i,w:3})).join('');
-      return shade + curves + groups.map(([m,ss],i) => {
-        const renk = i ? 'clin' : 'basic', y = yogunluk(m,m,ss);
-        return ciz(S,X(m),Y(0),X(m),Y(y),renk,1,true) +
-          S.t(X(m)+(p.kip==='Solapamiento' && i ? -28 : 0),Y(y)-10,i ? 'Placebo' : 'Fármaco',{a:'middle',renk,c:'b'});
-      }).join('');
+      const colors=['basic','clin'];
+      let svg=groups.map(([m,ss],i)=>alan(S,X,Y,-90,175,x=>yogunluk(x,m,ss),colors[i]+'-soft')).join('');
+      svg+=alan(S,X,Y,-90,175,overlap,'accent-soft');
+      groups.forEach(([m,ss],i)=>{
+        const r=colors[i], h=.026-i*.0034;
+        svg+=S.cizgi(ornekle(-90,175,x=>[X(x),Y(yogunluk(x,m,ss))]),{renk:r,kesik:!!i,w:3})+
+          ciz(S,X(m),Y(0),X(m),Y(h),r,1,true)+
+          ciz(S,X(m-ss),Y(h),X(m+ss),Y(h),r,3)+nokta(S,X(m),Y(h),5,r)+
+          S.t(i?X(m+ss)+8:X(m-ss)-8,Y(h)+5,(i?'Placebo ':'Fármaco ')+m,{renk:r,c:'b',a:i?'start':'end'});
+      });
+      return svg;
     }, okuma: p => (p.kip === 'Solapamiento' ? 'Fármaco 10 ± 20, placebo 5 ± 30 (media ± DE). La curva más ancha del placebo se solapa con la del grupo del fármaco (p = 0,16).' :
       'Fármaco 100 ± 20, placebo 2 ± 20 (media ± DE). Las curvas tienen la misma anchura y sus centros están separados (p &lt; 0,0001).') + ' [[K6 s. 466–467]]',
   });
@@ -277,20 +316,19 @@
   VIZ.fk29_sprey = el => sahne(el, 'Dos grupos en el mismo eje de riesgo', {
     secenek: sec('Muestra',['20 000 focas','100 focas']),
     ciz(S,t,p) {
-      const buyuk = p.kip === '20 000 focas', n = buyuk ? 10000 : 50;
-      const sayilar = buyuk ? [680,600] : [4,2], x = v => 29 + v*(S.w-65)/8;
-      let svg = '';
-      const risk = sayilar.map(v => 100*v/n);
-      sayilar.forEach((v,i) => {
-        const y = 59+i*70, renk = i ? 'clin' : 'basic';
-        svg += S.t(22,y-18,(i ? 'Espray' : 'Placebo')+' · '+tr(v)+' / '+tr(n)) +
-          cubuk(S,x(0),y-5,x(8)-x(0),10,'line') + cubuk(S,x(0),y-5,x(risk[i])-x(0),10,renk) + nokta(S,x(risk[i]),y,6,renk) +
-          ciz(S,x(risk[i]),y+8,x(risk[i]),171,renk,1,true);
+      const large=p.kip==='20 000 focas', n=large?10000:50;
+      const counts=large?[680,600]:[4,2];
+      let svg='';
+      counts.forEach((a,k)=>{
+        const x=S.w*(.25+.5*k),y=106,r=k?'clin':'basic',risk=a/n;
+        const angle=2*Math.PI*risk;
+        const arc=`M${x} ${y-52} A52 52 0 0 1 ${x+52*Math.sin(angle)} ${y-52*Math.cos(angle)}`;
+        svg+=S.t(x,24,k?'Espray':'Placebo',orta)+
+          S.daire(x,y,52,{renk:'line',dolgu:'paper',w:18})+
+          '<path d="'+arc+'" fill="none" stroke="'+S.renk(r)+'" stroke-width="18" stroke-linecap="butt"/>'+
+          S.t(x,y+6,tr(100*risk)+'\x25',orta)+S.t(x,194,tr(a)+' / '+tr(n),orta);
       });
-      svg += ciz(S,x(risk[1]),171,x(risk[0]),171,'ink',3);
-      return svg + ciz(S,x(0),194,x(8),194,'muted') +
-        [0,2,4,6,8].map(v => ciz(S,x(v),191,x(v),198) + S.t(x(v),216,v+'\x25',orta)).join('') +
-        S.t(S.w/2,234,'Dif. de riesgo · '+tr(risk[0]-risk[1])+' puntos porcentuales',orta);
+      return svg+S.t(S.w/2,228,'Dif. de riesgo · '+tr(100*(counts[0]-counts[1])/n)+' puntos porcentuales',orta);
     }, metin: p => (p.kip === '20 000 focas' ? 'El riesgo de ataque es 6,8% con placebo y 6,0% con el espray (p = 0,02).' :
       'El riesgo de ataque es 8% con placebo y 4% con el espray. En la muestra pequeña se obtiene p = 0,4.') + ' [[K6 s. 468–469]]',
   });
@@ -310,13 +348,27 @@
   const kalan = gurultu.map((v,i) => v-ort-egim*yas[i]);
   const olcek = Math.sqrt(xx/sum(kalan.map(v => v*v)));
   VIZ.fk29_kulak = el => grafik(el, 'Edad y longitud de la oreja ajustada por estatura', {
-    secenek: sec('Vista',['Puntos y recta','Solo puntos']),
-    x:{min:-1.9,max:1.9,ad:'Edad →'}, y:{min:-4,max:4,ad:'Longitud de la oreja ajustada'},
-    ek(S,p,X,Y) {
-      const bulut = yas.map((x,i) => nokta(S,X(x),Y(.6*x+.8*kalan[i]*olcek),2.1,'basic')).join('');
-      return bulut + (p.kip==='Solo puntos' ? '' : ciz(S,X(-1.7),Y(-1.02),X(1.7),Y(1.02),'clin',3)) +
-        S.t(X(-1.7),Y(3.5),'r = 0,6',{c:'b'});
-    }, okuma: () => 'Al aumentar la edad, la longitud de la oreja ajustada por estatura tiende a aumentar. El estudio informa r = 0,6. [[K6 s. 469–470]]',
+    secenek:sec('Vista',['Ajuste lineal','Medias','Solo puntos']),
+    x:{min:-1.9,max:2.35,ad:'Edad →'},y:{min:-4,max:5,ad:'Longitud de la oreja ajustada'},
+    ek(S,p,X,Y){
+      const xs=Array(20).fill(0),ys=Array(20).fill(0);
+      let svg='<g opacity=".6">';
+      yas.forEach((x,i)=>{
+        const y=.6*x+.8*kalan[i]*olcek;
+        xs[Math.floor((x+1.8)/.18)]++;
+        ys[Math.floor((y+4)/.4)]++;
+        svg+=nokta(S,X(x),Y(y),2.4,'basic');
+      });
+      svg+='</g>';
+      for(let i=0;i<20;i++){
+        const a=-1.8+i*.18,b=-4+i*.4;
+        if(xs[i])svg+=cubuk(S,X(a),Y(4+xs[i]/28),X(a+.18)-X(a)-1,Y(4)-Y(4+xs[i]/28),'basic');
+        if(ys[i])svg+=cubuk(S,X(1.85),Y(b+.4),X(1.85+.44*ys[i]/Math.max(...ys))-X(1.85),Y(b)-Y(b+.4)-1,'basic');
+      }
+      if(p.kip==='Medias')svg+=ciz(S,X(0),Y(-4),X(0),Y(4),'clin',2,true)+ciz(S,X(-1.8),Y(0),X(1.8),Y(0),'clin',2,true);
+      if(p.kip==='Ajuste lineal')svg+=ciz(S,X(-1.7),Y(-1.02),X(1.7),Y(1.02),'clin',3);
+      return svg+S.t(X(-1.7),Y(3.18),'r = 0,6',{c:'b'});
+    },okuma:p=>({'Ajuste lineal':'La recta muestra la tendencia de la longitud de la oreja corregida a aumentar con la edad.','Medias':'Las líneas discontinuas se cruzan en las medias de la edad y de la longitud de la oreja corregida.','Solo puntos':'Cada punto representa a una persona.'})[p.kip]+' El estudio encontró r = 0,6. [[K6 s. 469–470]]',
   });
 
   const olculer = {
