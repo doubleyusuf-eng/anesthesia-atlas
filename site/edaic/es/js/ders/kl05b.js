@@ -551,20 +551,29 @@
       + boru(S, Ls([ [203, 60], [182, 73], [182, 95] ]), 'crit', 8);
     s += S.t(ox + 178, oy + 121, 'Corazón', { a: 'middle', c: 'b k' });
     const dren = Ls([ [130, 176], [130, 250], [60, 250], [60, 222]]), pk = Ls([ [60, 190], [60, 172]]);
-    const don = va ? Ls([ [60, 110], [60, 10], [238, 10], [238, 132]]) : Ls([ [60, 110], [60, 88], [130, 88], [130, 127]]);
+    const don = va ? Ls([ [60, 110], [60, 10], [238, 10], [238, 132]]) : Ls([ [60, 110], [60, 88], [122, 88], [132, 110], [151, 105]]);
     for (const [pts, renk] of [ [dren, 'basic'], [pk, 'basic'], [don, 'crit'] ]) {
       s += S.cizgi(pts, { renk, w: 8 }) + S.cizgi(pts, { renk: renk + '-soft', w: 5 });
     }
-    s += S.ok(va ? Ls([ [146, 10], [168, 10] ]) : Ls([ [82, 88], [106, 88] ]), { renk: 'crit', w: 2 });
-    s += S.akis(dren, t, { renk: 'basic', n: 3, hiz: 0.35, r: 3.6 }) + S.akis(don, t, { renk: 'crit', n: va ? 5 : 3, hiz: va ? 0.22 : 0.35, r: 3.6 });
+    // Sabit ok uçları, hareket kapalıyken de drenaj ve dönüşü ayırt ettirir.
+    const yon = (x,y,aci,renk) => `<g transform="translate(${ox+x} ${oy+y}) rotate(${aci})">`+
+      yol(S,'M-6 -6 L5 0 L-6 6 L-3 0Z',{dolgu:renk,renk:'paper',w:1})+'</g>';
+    s += S.akis(dren,t,{renk:'basic',n:4,hiz:.35,r:3.3})
+      + S.akis(don,t,{renk:'crit',n:va?8:3,hiz:va ? .15 : .35,r:3.3})
+      + yon(130,223,90,'basic') + yon(92,250,180,'basic') + yon(60,181,-90,'basic');
+    const [tx,ty] = don[don.length-1];
+    s += S.daire(tx,ty,11,{renk:'crit',dolgu:'crit-soft',w:2})
+      + yon(tx-ox,ty-oy,va?90:-15,'crit')
+      + (va ? yon(146,10,0,'crit')+yon(238,45,90,'crit') : yon(94,88,0,'crit'));
     const pc = L(60, 206), a0 = RM ? 0 : t * 5;
     s += S.daire(pc[0], pc[1], 16, { dolgu: 'paper', renk: 'ink', w: 2 });
     for (let j = 0; j < 3; j++) { const a = a0 + (j * 2 * PI) / 3; s += S.cizgi([pc, [pc[0] + 12 * Math.cos(a), pc[1] + 12 * Math.sin(a)]], { renk: 'muted', w: 2.4 }); }
     s += S.kutu(ox + 38, oy + 110, 44, 62, { dolgu: 'paper', renk: 'ink', r: 6, w: 2 });
     for (let j = 0; j < 8; j++) s += S.cizgi(Ls([ [42, 116 + j * 7], [78, 116 + j * 7]]), { renk: j < 4 ? 'crit' : 'basic', w: 1.4, soluk: false });
-    s += S.cizgi(Ls([ [82, 128], [94, 128]]), { renk: 'muted', w: 3 }) + S.t(ox + 98, oy + 133, 'O₂', { c: 'k b', renk: 'muted' });
+    s += S.cizgi(Ls([ [82, 128], [94, 128]]), { renk: 'muted', w: 3 }) + S.t(ox + 95, oy + 133, 'O₂', { c: 'k b', renk: 'muted' });
     s += S.t(ox + 27, oy + 141, 'Oxigenador', { a: 'middle', c: 'k', r: -90 });
-    s += S.t(ox + 60, oy + 273, 'Bomba', { a: 'middle', c: 'k' });
+    s += S.cizgi(Ls([ [44,206],[30,206],[30,245],[52,259] ]),{renk:'muted',w:1.1});
+    s += S.t(ox + 52, oy + 273, 'Bomba', { a: 'middle', c: 'k' });
     s += S.t(ox + 120, oy + 211, 'Vena', { a: 'end', c: 'k', renk: 'basic' });
     s += S.t(ox + 248, oy + 206, 'Aorta', { c: 'k', renk: 'crit' });
     s += S.t(ox + 150, oy + 278, va ? 'ECMO VA' : 'ECMO VV', { a: 'middle', c: 'b', renk: va ? 'crit' : 'ok' });

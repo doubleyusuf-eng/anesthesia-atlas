@@ -273,6 +273,17 @@
     s += P(S, duvar.replace(/ M/g, ' L') + 'Z', { dolgu: 'basic-soft' });
     for (const [w, c] of [ [10, 'basic'], [6, 'paper'], [3, 'basic-soft'] ])
       s += P(S, duvar, { renk: c, w });
+    // İki kesitte de akıma açık bölge aynı renkte. Kama oluşunca geçiş durur.
+    const bosluk = r-b;
+    if (bosluk>2) {
+      for (const yon of [-1,1]) {
+        // Kesit daraldıkça izler de incelir. Akım hızı nicel değildir.
+        const orta = 115+yon*(r+b)/2;
+        const iz = [[22,115+yon*25],[108,115+yon*23],[x-b-12,orta],[x,orta],
+          [x+b+11,115+yon*Math.min((r+b)/2,8)],[338,115+yon*6]];
+        s += S.akis(iz,t,{renk:'basic',n:8,hiz:.34,r:Math.min(3,bosluk*.35)});
+      }
+    }
     s += P(S, `M${x} 56V173`, { renk: 'muted', w: 1.4, kesik: '4 4' });
     s += boru(S, `M12 115H${x + 10}`, 'accent', 'accent-soft', 10);
     s += P(S, `M${x + 10} 112v6`, { renk: 'ink', w: 2 });
@@ -292,6 +303,16 @@
     const cx = S.dar ? 84 : 530, cy = S.dar ? 297 : 109;
     const halka = (rad, c, fill, w) => P(S, elips(cx, cy, rad, rad), { renk: c, dolgu: fill, w });
     s += halka(65, 'basic', 'basic-soft', 2) + halka(55, 'basic', 'paper', 2);
+    if (!kapali) {
+      s += halka(54,'none','basic-soft',1);
+      // Daire içindeki nokta: gözlemciye doğru açık lümen.
+      const merkez = 27*(1+b/r), boy = Math.min(7,22*(1-b/r));
+      if (boy > 2) for (let j=0;j<6;j++) {
+        const a=j*PI/3, px=cx+merkez*cos(a), py=cy+merkez*sin(a);
+        s += S.daire(px,py,boy,{renk:'basic',dolgu:'paper',w:1.2})
+          + S.daire(px,py,boy*.38,{renk:'none',dolgu:'basic'});
+      }
+    }
     if (b > 6) s += halka(54*b/r, renk, renk + '-soft', 2);
     s += halka(54*6/r, 'accent', 'accent-soft', 2) + halka(54*3/r, 'accent', 'paper', 1);
     const tx = S.dar ? 171 : cx, ty = S.dar ? cy : 216, a = S.dar ? 'start' : 'middle';

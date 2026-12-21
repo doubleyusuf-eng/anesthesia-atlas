@@ -25,7 +25,7 @@
       s += P(S, `M${o.x} ${S.f(Y(v))}H${o.x + o.w}`, { renk: 'line', w: 1 }) + S.t(o.x - 6, Y(v) + 5, String(v), { a: 'end', c: 'k m' });
     });
     if (o.sifir != null) s += P(S, `M${o.x} ${S.f(Y(o.sifir))}H${o.x + o.w}`, { renk: 'muted', w: 1.2 });
-    s += P(S, `M${o.x} ${o.y - 4}V${o.y + o.h + 4}`, { renk: 'ink', w: 1.6 });
+    if (!o.eksenGizle) s += P(S, `M${o.x} ${o.y - 4}V${o.y + o.h + 4}`, { renk: 'ink', w: 1.6 });
     if (o.ad) s += S.t(o.x + 4, o.y - 9, o.ad, { c: 'b k' });
     (o.izler || []).forEach((iz) => {
       const a = Math.max(iz.a ?? o.t0, o.t0), b = Math.min(iz.b ?? o.t1, o.t1);
@@ -317,7 +317,7 @@
       + S.t(cx, cy + 5 - (yazi.length - 1) * 8.5, yazi, { a: 'middle', c: 'k b', lh: 17 });
   }
   // İlk iki dal sağda, son dal altta biter. İzler seçili örneğe aittir.
-  function karar(S, dizi, i) {
+  function karar(S, dizi, i, u) {
     const dal = dizi ? [2, 1, 0][i] : [0, 1, 1, 2][i];
     const sorular = dizi
       ? [ ['Spontaneous breaths', 'possible?'], ['Mandatory breaths', 'as well?'] ]
@@ -326,7 +326,7 @@
     const ilk = dizi ? 'No' : 'Yes', devam = dizi ? 'Yes' : 'No';
     const yol = (pts, on, x, y, etiket) => {
       const renk = on ? 'accent' : 'muted';
-      return S.ok(pts, { renk, w: on ? 3 : 1.4 })
+      return S.ok(pts, { renk, w: on ? 3 : 1.4, kesik: !on })
         + S.t(x, y, etiket, { a: 'middle', c: 'k b', renk });
     };
     const sonuc = (x, y, j) => S.t(x, y, ad[j], { a: 'middle', c: 'b', renk: dal === j ? 'accent' : 'muted' })
@@ -341,18 +341,29 @@
     const orta = (dy, label) => S.t(x + w / 2, y + dy, label, { a: 'middle', c: 'b' });
     s += orta(0, ad[dal] + (dizi ? ' · breath sequence' : ' control'));
     if (dizi) {
-      const desen = ['ZZZZ', 'ZSZS', 'SSSS'][dal];
-      s += orta(29, 'Z mandatory   ·   S spontaneous');
+      const zor = 'Mandatory', spo = 'Spontaneous';
+      const secili = Math.min(3, Math.floor(u * 4));
+      s += S.t(x+w/2-9, y+30, zor[0]+' · '+zor, {a:'end',c:'b k',renk:'clin'})
+        + S.t(x+w/2+9, y+30, spo[0]+' · '+spo, {c:'b k',renk:'basic'});
       const A = serit(S, { x, w, y: y + 95, h: 110, t0: 0, t1: 4, v0: 0, v1: 1, sifir: 0, ad: 'Volume' });
       s += A.s;
-      Array.from(desen).forEach((harf, k) => {
-        const z = harf === 'Z', renk = z ? 'clin' : 'basic';
+      for (let k = 0; k < 4; k++) {
+        const z = dal === 0 || (dal === 1 && k % 2 === 0), renk = z ? 'clin' : 'basic';
         const tepeH = z ? 0.87 : [0.55, 0.42, 0.72, 0.62][k];
-        const soluk = serit(S, { x: A.X(k), w: w / 4, y: y + 95, h: 110, t0: 0, t1: 1, v0: 0, v1: 1,
-          izler: [{ renk, dolgu: renk + '-soft', n: 80, f: u => tepeH * (u < 0.38
-            ? (z ? u / 0.38 : yum(u / 0.38)) : (Math.exp(-(u - 0.38) * 6) - 0.024) / 0.976) }] });
-        s += soluk.s + S.t(A.X(k + 0.38), y + 228, harf, { a: 'middle', c: 'b', renk });
-      });
+        const hacim = v => tepeH * (v < 0.38 ? (z ? v / 0.38 : yum(v / 0.38))
+          : (Math.exp(-(v - 0.38) * 6) - Math.exp(-3.72)) / (1 - Math.exp(-3.72)));
+        if(k) s += P(S, `M${A.X(k)} ${y+95}v110`, {renk:'line',kesik:true,w:1});
+        const soluk = serit(S, { x: A.X(k), w: w / 4, y: y + 95, h: 110, t0: 0, t1: 1, v0: 0, v1: 1, eksenGizle:true,
+          izler: [{ renk, dolgu: renk + '-soft', n: 100, f: hacim }] });
+        s += soluk.s;
+        const cx = A.X(k+.5);
+        if (k === secili) {
+          const sx = A.X(u*4);
+          s += imlec(S,sx,y+92,y+205) + nokta(S,sx,A.Y(hacim(u*4-k)))
+            + S.kutu(cx-16,y+211,32,25,{dolgu:renk+'-soft',renk,r:10});
+        }
+        s += S.t(cx,y+229,z?zor[0]:spo[0],{a:'middle',c:'b',renk});
+      }
     } else {
       s += orta(29, 'P = E × V + R × V̇');
       const caba = u => Math.pow(Math.sin(Math.PI * u), 2);
@@ -365,35 +376,42 @@
       ][i];
       izler.forEach(([ad, f], j) => {
         const renk = j ? 'clin' : 'basic';
-        s += serit(S, { x, w, y: y + 75 + 94 * j, h: i === 3 ? 151 : 57,
+        const top = y+75+94*j, h = i === 3 ? 151 : 57;
+        const deger = v => f(v)*yum(v/0.02);
+        const iz = serit(S, { x, w, y:top, h,
           t0: 0, t1: 1, v0: 0, v1: 1.1, sifir: 0, ad,
-          izler: [{ f: u => f(u) * yum(u / 0.02), renk, dolgu: renk + '-soft' }] }).s;
+          izler: [{ f: deger, renk, dolgu: renk + '-soft' }] });
+        s += iz.s + imlec(S,iz.X(u),top,top+h) + nokta(S,iz.X(u),iz.Y(deger(u)));
       });
     }
     return s + S.t(x + w, y + 260, dizi ? 'Time → · schematic' : 'Inspiration → · schematic', { a: 'end', c: 'k m' });
   }
 
-  VIZ.yb05b_kontrol = (el) => SEKIL.adim(el, {
-    baslik: 'Decision tree for identifying the control variable', vb: [680, 370], vbDar: [360, 670], oto: false,
-    ortak: (S, i) => karar(S, false, i),
-    adimlar: [
+  // Eşzamanlı izleri aynı zaman noktasında okumak için ortak imleç.
+  function izAgaci(el, dizi, baslik, adimlar) {
+    return SEKIL.sahne(el, {
+      baslik, vb:[680,370], vbDar:[360,670],
+      secenek:secim('tip',baslik,adimlar.map(a=>a.ad)),
+      param:[{id:'konum',ad:'Time position',min:0,max:100,adim:1,deger:dizi?34:45,birim:'%'}],
+      ciz:(S,t,p)=>karar(S,dizi,+p.tip,p.konum/100),
+      metin:p=>adimlar[+p.tip].metin
+    });
+  }
+  VIZ.yb05b_kontrol = (el) => izAgaci(el, false,
+    'Decision tree for identifying the control variable', [
       { ad: 'Volume preset', metin: ok('kontrol', 0) + ' Examples: volume assist-control and volume SIMV. [[K7 s. 2524]]' },
       { ad: 'Pressure preset', metin: ok('kontrol', 1) + ' Examples: CPAP, pressure support, pressure-regulated volume control. [[K7 s. 2524]]' },
       { ad: 'Proportional to effort', metin: 'Pressure that varies in proportion to effort is also pressure control: automatic tube compensation, proportional assist ventilation, neurally adjusted ventilatory assist. [[K7 s. 2524]]' },
       { ad: 'None of these', metin: ok('kontrol', 2) + ' Example: intrapulmonary percussive ventilation. [[K7 s. 2524]]' }
-    ]
-  });
+    ]);
 
   /* ---------- 7) Soluk dizisi (Şekil 58–3 konusu) ---------- */
-  VIZ.yb05b_dizi = (el) => SEKIL.adim(el, {
-    baslik: 'Decision tree for identifying the breath sequence', vb: [680, 370], vbDar: [360, 670], oto: false,
-    ortak: (S, i) => karar(S, true, i),
-    adimlar: [
+  VIZ.yb05b_dizi = (el) => izAgaci(el, true,
+    'Decision tree for identifying the breath sequence', [
       { ad: 'CSV', metin: ok('dizi', 0) + ' Example: pressure support ventilation (PC-CSV). [[K7 s. 2529–2530]]' },
       { ad: 'IMV', metin: ok('dizi', 1) + ' Examples: SIMV [[K7 s. 2527]] and APRV (generally PC-IMV). [[K7 s. 2531]]' },
       { ad: 'CMV', metin: ok('dizi', 2) + ' Example: assist-control (VC-CMV). [[K7 s. 2529]]' }
-    ]
-  });
+    ]);
 
   /* ---------- 8) IMV: zorunlu hız ve işin paylaşılması ---------- */
   VIZ.yb05b_imv = (el) => SEKIL.sahne(el, {

@@ -29,7 +29,7 @@ SAYFALAR['giris'] = {
     </div>
   </div>
   <div class="ev-kolaj" aria-label="Figuras de las lecciones">
-    <a class="k1" href="#/dersler/klinik"><img src="../img/klinik/02c-laringoskopi.webp" alt="Corte de la cabeza, el cuello y la vía aérea durante la laringoscopia" fetchpriority="high"><span>Anestesia clínica</span></a>
+    <a class="k1" href="#/dersler/klinik"><img src="../img/klinik/kapak-maske.webp" alt="Mascarilla de anestesia conectada a un circuito respiratorio" fetchpriority="high"><span>Anestesia clínica</span></a>
     <a class="k2" href="#/dersler/anatomi"><img src="../img/anatomi/01c-glottis.webp" alt="Glotis y cuerdas vocales vistas desde arriba"><span>Anatomía</span></a>
     <a class="k3" href="#/dersler/farmakoloji"><img src="../img/farmakoloji/09a-beyin.webp" alt="Corte sagital medio del cerebro"><span>Farmacología</span></a>
     <a class="k4" href="#/dersler/resus"><img src="../img/resus/02a-basi.webp" alt="Compresiones torácicas en un maniquí"><span>Reanimación</span></a>

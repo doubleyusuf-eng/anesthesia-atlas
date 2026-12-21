@@ -29,7 +29,7 @@ SAYFALAR['giris'] = {
     </div>
   </div>
   <div class="ev-kolaj" aria-label="Derslerden şekiller">
-    <a class="k1" href="#/dersler/klinik"><img src="img/klinik/02c-laringoskopi.webp" alt="Laringoskopi sırasında baş, boyun ve hava yolunun kesiti" fetchpriority="high"><span>Klinik anesteziyoloji</span></a>
+    <a class="k1" href="#/dersler/klinik"><img src="img/klinik/kapak-maske.webp" alt="Solunum devresine bağlı anestezi yüz maskesi" fetchpriority="high"><span>Klinik anesteziyoloji</span></a>
     <a class="k2" href="#/dersler/anatomi"><img src="img/anatomi/01c-glottis.webp" alt="Yukarıdan görülen glottis ve ses telleri"><span>Anatomi</span></a>
     <a class="k3" href="#/dersler/farmakoloji"><img src="img/farmakoloji/09a-beyin.webp" alt="Beynin orta hat kesiti"><span>Farmakoloji</span></a>
     <a class="k4" href="#/dersler/resus"><img src="img/resus/02a-basi.webp" alt="Mankende göğüs basısı"><span>Resüsitasyon</span></a>

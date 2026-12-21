@@ -528,6 +528,10 @@
     } else {
       s += S.akis(acik ? kanal : hepatik,t,{renk:acik?'ok':'basic',n:acik?6:3,hiz:0.34,r:3.9});
     }
+    // Durağan oklar büyük damarlardaki yönü, kesikli çizgi büyütülen alanı belirtir.
+    s += S.ok([ [197,260],[191,233] ],{renk:'accent',w:2.5})
+      + S.ok([ [249,165],[249,137] ],{renk:'basic',w:2.5});
+    if(acik) s+=S.ok([ [132,149],[140,119] ],{renk:'ok',w:3});
     s += et(14,26,'Hepatik ven','basic') + P(S,'M96 34 L137 91',{s:'basic'});
     s += et(268,30,'İVK ↑','basic') + et(268,218,'Portal ven','accent') + P(S,'M263 223 L204 236',{s:'accent'});
     s += et(14,317,'Sinüzoidler','clin') + P(S,'M20 298 L8 284 V143 L49 139',{s:'clin'});
@@ -551,11 +555,11 @@
     const acik=d==='acik', tel=d==='tel';
     let s=label(20,tel?'Juguler giriş':acik?'Düşük dirençli şant':'Sinüzoidal ağ');
     const akim=[ [18,109],[221,109] ];
+    const uc=210-179*cl((t-2.3)/2.2);
     if (acik) s+=G(orgu(S,156,28),{tr:'translate(42 109)'});
     else if (tel) {
       s+=P(S,'M29 109 H210',{s:'muted',k:'5 6'});
-      const x=210-179*cl((t-2.3)/2.2);
-      s+=P(S,`M225 109 H${x}`,{s:'ink',w:10})+P(S,`M225 109 H${x}`,{s:'paper',w:4});
+      s+=P(S,`M225 109 H${uc}`,{s:'ink',w:10})+P(S,`M225 109 H${uc}`,{s:'paper',w:4});
     } else {
       for(let j=-2;j<=2;j++){
         const y=109+j*23;
@@ -565,8 +569,15 @@
     }
     s+=tup(S,'M16 109 H40','accent',32)+tup(S,'M200 109 H224','basic',32);
     if(acik) s+=S.akis(akim,t,{n:5,hiz:0.38,r:6,renk:'ok'});
+    // Yakın planda kanın ve kateterin zıt yönlerini duraklatıldığında da göster.
+    const renk = tel?'ink':acik?'ok':'clin';
+    const yon = tel ? [ [174,174],[66,174] ] : [ [66,174],[174,174] ];
+    s+=S.ok(yon,{renk,w:2.8});
+    if(tel) {
+      s+=E(S,uc,109,5,5,{s:'ink',f:'warn',w:2});
+    }
     s+=S.t(6,58,'Portal',{c:'b',renk:'accent'})+S.t(234,58,'Hepatik',{a:'end',c:'b',renk:'basic'});
-    return s+label(198,tel?'← Kateter yönü':acik?'Portal basınç ↓':'Portal basınç yüksek',tel?'ink':acik?'ok':'accent');
+    return s+label(198,tel?'Kateter yönü':acik?'Portal basınç ↓':'Portal basınç yüksek',tel?'ink':acik?'ok':'accent');
   }
   VIZ.kl21b_tips = (el) => SEKIL.sahne(el,{
     baslik:'TIPS öncesi ve sonrası portal akım',vb:[640,336],vbDar:[380,555],hareket:true,sure:9,

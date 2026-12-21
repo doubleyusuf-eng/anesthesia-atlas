@@ -516,18 +516,25 @@
       + sonuc(x,387,['Posible hipovolemia','Valorar otro bolo'],dal==='yan');
   }
   function vakaOlcum(S) {
-    const y = v => 366 - 2*v;
-    let s = '';
-    // Yalnız iki gözlem var. Aradaki zaman için değer türetilmez.
-    for (const [i,sys,dia,kh] of [ [0,80,35,140],[1,110,60,90] ]) {
-      const x = S.w*(i?0.74:0.26);
-      s += S.t(x,29,i?'Postratamiento':'Valoración inicial',{a:'middle',c:'b'})
-        + S.t(x,59,'KH '+kh+'/min',{a:'middle',renk:'clin',c:'b'})
-        + S.cizgi([ [x,y(sys)],[x,y(dia)] ],{w:12,renk:'basic'});
-      for (const v of [sys,dia]) s += S.cizgi([ [x-19,y(v)],[x+19,y(v)] ],{w:3,renk:'basic'})
-        + S.t(x+26,y(v)+5,String(v),{c:'b'});
+    // İki ayrı gözlem. Basınç aralıklarını ortak ölçekte, kalp hızını ayrı göster.
+    const y = v => 374 - 1.7*v, merkez = {a:'middle',c:'b'};
+    let s = S.t(S.w/2,63,'Frecuencia cardiaca',{...merkez,renk:'clin',c:'k b'});
+    for (let v=0; v<=120; v+=20) {
+      s += S.cizgi([ [42,y(v)], [S.w-16,y(v)] ],{w:v?1:1.6,renk:v?'line':'muted'})
+        + S.t(33,y(v)+5,String(v),{a:'end',c:'k m'});
     }
-    return s + S.t(S.w/2,360,'Presión sistólica y diastólica (mm Hg)',{a:'middle',c:'b k'});
+    for (const [i,sys,dia,kh] of [ [0,80,35,140],[1,110,60,90] ]) {
+      const x = S.w*(i?0.74:0.26), w = S.w*.32;
+      s += S.t(x,26,i?'Postratamiento':'Valoración inicial',merkez)
+        + S.t(x,91,kh+'/min',{...merkez,renk:'clin'})
+        + S.kutu(x-w/2,105,w,10,{r:5,renk:'none',dolgu:'clin-soft'})
+        + S.kutu(x-w/2,105,w*kh/140,10,{r:5,renk:'none',dolgu:'clin'})
+        + S.kutu(x-18,y(sys),36,y(dia)-y(sys),{r:4,dolgu:'basic-soft',renk:'basic'})
+        + S.cizgi([ [x,y(sys)],[x,y(dia)] ],{w:3,renk:'basic'});
+      for (const v of [sys,dia]) s += S.cizgi([ [x-22,y(v)],[x+22,y(v)] ],{w:4,renk:'basic'})
+        + S.t(x+30,y(v)+5,String(v),{c:'b',renk:'basic'});
+    }
+    return s + S.t(S.w/2,406,'Presión sistólica y diastólica (mm Hg)',{a:'middle',c:'b k'});
   }
   VIZ.kl12b_vaka = el => SEKIL.adim(el, {
     baslik:'Fluidoterapia ante la hipotensión tras la RTUP',vb:[640,428],vbDar:[410,428],oto:false,

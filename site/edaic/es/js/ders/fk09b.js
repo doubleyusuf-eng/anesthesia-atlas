@@ -131,6 +131,9 @@
     for (let i=0; i<=16; i++) {
       g += `<path transform="rotate(${15*i-120})" d="M0 -30V${i%4 ? -26 : -22}" stroke="var(--ink)" stroke-width="1.6"/>`;
     }
+    // Referans çentiği ile ibrenin arasındaki yay, basınç değişimini gösterir.
+    const theta = 120*(T-1)*Math.PI/180;
+    if (Math.abs(theta) > .001) g += `<path d="M0 -19 A19 19 0 0 ${theta>0?1:0} ${19*Math.sin(theta)} ${-19*Math.cos(theta)}" stroke="currentColor" stroke-width="4" fill="none" opacity=".65"/>`;
     return g + `<path transform="rotate(${120*(T-1)})" d="M-2.5 6L0 -26L2.5 6Z" fill="currentColor"/>
       <circle r="4" fill="currentColor"/></g>`;
   }
@@ -187,6 +190,12 @@
         const X = v => x + (S.dar ? 136 : 129) * v, Y = v => y - 94 * v;
         let g = kap(S, S.dar ? 87 : 76, t, 1, rijit, true, sol)
           + kap(S, S.dar ? 263 : 231, t, p.t, rijit, false, sag);
+        // Aynı renk, aynı kap ve eğri noktası. Aralık ve fark sıcaklıkla birlikte değişir.
+        const fark = Math.round((p.t-1)*100);
+        const etiket = (rijit?'ΔP':'ΔV')+' = '+(fark>0?'+':'')+fark+'%';
+        g += S.kutu(Math.min(X(1),X(p.t)),Y(2),Math.abs(X(p.t)-X(1)),y-Y(2),
+          {r:0,dolgu:'clin-soft',renk:'none'});
+        g += S.t(X(1),Y(2)-14,etiket,{a:'middle',c:'b',renk:'clin'});
         for (const v of [1,2]) {
           g += S.cizgi([ [X(v), y], [X(v), Y(2)] ], {renk:'line', w:1})
             + S.cizgi([ [x, Y(v)], [X(2), Y(v)] ], {renk:'line', w:1})
@@ -194,12 +203,13 @@
             + S.t(x-12, Y(v)+5, String(v), {a:'end'});
         }
         return g + S.cizgi([ [x,Y(2)], [x,y], [X(2),y] ], {renk:'muted'})
-          + S.t(x-3,y+20,'0 K',{a:'end',c:'k'})
+          + S.t(x-3,y+20,'0',{a:'end',c:'k'})
           + S.t(x,Y(2)-14,ad,{c:'b'})
           + S.t(X(2),Y(2)-14,rijit ? 'V fija' : 'P fija',{a:'end',c:'b'})
           + S.t(X(1),y+43,'Temperatura absoluta T/T₁',{a:'middle'})
           + S.cizgi([ [x,y], [X(.5),Y(.5)] ], {renk:'muted', kesik:true})
           + S.cizgi([ [X(.5),Y(.5)], [X(2),Y(2)] ], {renk:'ink', w:2.5})
+          + S.cizgi([ [X(1),Y(1)], [X(p.t),Y(p.t)] ], {renk:'clin',w:5})
           + S.cizgi([ [X(p.t),y], [X(p.t),Y(p.t)], [x,Y(p.t)] ], {renk:'clin', w:1.6, kesik:true})
           + S.daire(X(1),Y(1),8,{renk:'basic',dolgu:'paper',w:3})
           + S.daire(X(p.t),Y(p.t),6,{renk:'paper',dolgu:'clin'});

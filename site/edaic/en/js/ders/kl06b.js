@@ -626,7 +626,11 @@
 
   /* ---------- 6) Postoperatif yaşamı tehdit eden komplikasyonlar ---------- */
   function izPanel(S, x, y, w, h, u, mod) {
-    let s = S.cizgi([ [x, y + h], [x + w, y + h] ], { renk: 'line', w: 1.2 }) + S.cizgi([ [x, y], [x, y + h] ], { renk: 'line', w: 1.2 });
+    // İki sinyal ortak zamanı paylaşır, düşey ölçekleri bağımsızdır.
+    let s = S.kutu(x,y,w,h,{renk:'line',dolgu:'paper',r:5});
+    for(let j=1;j<9;j++) s+=yol(S,`M${x+j*w/9} ${y}v${h}`,{renk:'line',w:.8,op:.65});
+    s += yol(S,`M${x} ${y+h*.5}h${w}`,{renk:'line',w:1.6})
+      + yol(S,`M${x+.3*w} ${y}v${h}`,{renk:'muted',w:1.2,kesik:true});
     const on = 0.3, ramp = (sx) => Math.max(0, Math.min(1, (sx - on) / 0.3));
     let kb = '', cvp = '', ekg = '';
     for (let i = 0; i <= 720; i++) {
@@ -634,8 +638,8 @@
       const ph = (sx * 9) % 1, r = ramp(sx);
       const nab = ph < 0.2 ? Math.sin((ph / 0.2) * Math.PI / 2) : 1 - (ph - 0.2) * 1.1;
       const kv = (0.72 - 0.42 * r) + 0.1 * nab * (1 - 0.5 * r);
-      kb += (kb ? 'L' : 'M') + S.f(x + sx * w) + ' ' + S.f(y + h - kv * h * (mod === 'sol' ? 0.5 : 1));
-      if (mod === 'sag') { const cv = 0.18 + 0.5 * r + 0.02 * Math.sin(ph * 2 * Math.PI); cvp += (cvp ? 'L' : 'M') + S.f(x + sx * w) + ' ' + S.f(y + h - cv * h); }
+      kb += (kb ? 'L' : 'M') + S.f(x + sx * w) + ' ' + S.f(y + h * (.99 - kv*.53));
+      if (mod === 'sag') { const cv = 0.18 + 0.5 * r + 0.02 * Math.sin(ph * 2 * Math.PI); cvp += (cvp ? 'L' : 'M') + S.f(x + sx * w) + ' ' + S.f(y + h * (.49 - cv*.54)); }
       if (mod === 'sol') {
         const st = 0.35 * r; let e = 0;
         if (ph > 0.1 && ph < 0.16) e = 0.12 * Math.sin(((ph - 0.1) / 0.06) * Math.PI);
@@ -644,6 +648,7 @@
         ekg += (ekg ? 'L' : 'M') + S.f(x + sx * w) + ' ' + S.f(y + h * 0.28 - e * h * 0.22);
       }
     }
+    if(u<1) s+=yol(S,`M${x+w*u} ${y}v${h}`,{renk:'accent',op:.68,w:1.6});
     s += yol(S, kb, { renk: 'crit', w: 2.2 });
     if (mod === 'sag') s += yol(S, cvp, { renk: 'basic', w: 2.4 }) + S.t(x + w + 4, y + 18, 'CVP ↑', { c: 'b k', renk: 'basic' }) + S.t(x + w + 4, y + h - 10, 'BP ↓', { c: 'b k', renk: 'crit' });
     if (mod === 'sol') s += yol(S, ekg, { renk: 'ok', w: 2 }) + S.t(x + w + 4, y + 18, 'Ischaemia', { c: 'b k', renk: 'ok' }) + S.t(x + w + 4, y + h - 10, 'BP ↓', { c: 'b k', renk: 'crit' });
