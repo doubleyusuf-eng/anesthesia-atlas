@@ -53,7 +53,7 @@
       yeniOturum: 'Back to the list', zayif: 'Topics to revise', yok: 'No cases match this selection.',
       ornek: 'EXAMPLE · written for this atlas, not an official question', sifirla: 'Reset history', emin: 'Are you sure? Press again',
       MOD: { fizyoloji: 'Physiology', farmakoloji: 'Pharmacology', fizik: 'Physics', anatomi: 'Anatomy', klinik: 'Clinical', yogun: 'Intensive care', resus: 'Resuscitation', agri: 'Pain', literatur: 'Literature' },
-      yokDil: 'The oral practice cases are being translated; for now they are available in Turkish.',
+      yokDil: '',
     },
     es: {
       nav: 'Práctica oral', eyebrow: 'Part II · práctica SOE', baslik: 'Práctica del examen oral',
@@ -78,7 +78,7 @@
       yeniOturum: 'Volver a la lista', zayif: 'Temas para repasar', yok: 'Ningún caso coincide con esta selección.',
       ornek: 'EJEMPLO · escrito para este atlas, no es una pregunta oficial', sifirla: 'Reiniciar historial', emin: '¿Seguro? Pulse otra vez',
       MOD: { fizyoloji: 'Fisiología', farmakoloji: 'Farmacología', fizik: 'Física', anatomi: 'Anatomía', klinik: 'Clínica', yogun: 'Cuidados intensivos', resus: 'Reanimación', agri: 'Dolor', literatur: 'Literatura' },
-      yokDil: 'Los casos de práctica oral se están traduciendo; por ahora están disponibles en turco.',
+      yokDil: '',
     },
   }[DIL];
 
@@ -157,7 +157,7 @@ ${Object.keys(gec).length ? `<p class="small" style="margin-top:18px"><button ty
     const o = olgu(O.liste[O.k]), d = D(), i = O.q, q = o.sorular[i];
     const noktalar = `<div class="sz-nokta">${o.sorular.map((_, j) => `<button type="button" data-git="${j}" aria-current="${j === i}" class="${d.puan[j] !== null ? 'dolu' : ''}">${j + 1}</button>`).join('')}</div>`;
     const ders = (q.dersler || []).map((x) => { const [m, id] = x.split(':'); const ad = (window.SOZLU_DERS || {})[x]; return `<a href="#/dersler/${m}/${id}">${T.MOD[m] || m} ${id}${ad ? ' · ' + esc(ad) : ''}</a>`; }).join('<br>');
-    const cevap = d.acik[i] ? `<div class="sz-cevap"><h4>${T.beklenen}</h4><ul class="sz-liste">${q.beklenen.map((b, j) => `<li><label><input type="checkbox" data-isaret="${j}" ${d.isaret[i].includes(j) ? 'checked' : ''}> <span>${REF(esc(b)).replace(/^(Atlas notu[^:]*:)/, '<b class="sz-atlas">$1</b>')}</span></label></li>`).join('')}</ul>
+    const cevap = d.acik[i] ? `<div class="sz-cevap"><h4>${T.beklenen}</h4><ul class="sz-liste">${q.beklenen.map((b, j) => `<li><label><input type="checkbox" data-isaret="${j}" ${d.isaret[i].includes(j) ? 'checked' : ''}> <span>${REF(esc(b)).replace(/^(Atlas notu[^:]*:|Atlas note[^:]*:|Nota del atlas[^:]*:)/, '<b class="sz-atlas">$1</b>')}</span></label></li>`).join('')}</ul>
 ${q.tehlike && q.tehlike.length ? `<div class="note sz-tehlike"><b>${T.tehlike}:</b> ${q.tehlike.map(esc).join(' · ')}</div>` : ''}
 <p class="small sz-ders"><b>${T.dersler}:</b><br>${ders}</p>
 <h4>${T.puanVer}</h4><p class="small muted">${oneri(d, q, i)}</p>
