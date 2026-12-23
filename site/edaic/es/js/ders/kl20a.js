@@ -642,9 +642,9 @@
       ad: 'Corte apical de la ETT', resim: '../img/klinik/20a-eko.webp', en: 1024, boy: 687, kirp: [266, 57, 488, 421],
       noktalar: [
         { x: 570, y: 182, ad: '1. Sonda (ventana apical)', metin: 'El libro da las mediciones Doppler (Figura 43–2); la ventana apical y la posición de la sonda son un dibujo del atlas. [[K7 s. 1737]]' },
-        { x: 535, y: 290, ad: '2. Ventrículo izquierdo (pared engrosada)', metin: 'En la disfunción diastólica el ventrículo no puede relajarse, su distensibilidad disminuye y las presiones de llenado aumentan; el grosor de la pared es un dibujo del atlas. [[K7 s. 1736]]' },
-        { x: 462, y: 240, ad: '3. Aurícula izquierda', metin: 'En la disfunción diastólica, la contribución auricular al llenado ventricular es aún más importante; el agrandamiento auricular predispone a la fibrilación y al aleteo auriculares. [[K7 s. 1737]]' },
-        { x: 495, y: 258, ad: '4. Extremos de las valvas mitrales (Doppler PW E/A)', metin: 'La velocidad pico E del flujo diastólico transmitral (Figura 43–2A: 90,9 cm/s) se mide aquí; la posición del volumen de muestra es un dibujo del atlas. [[K7 s. 1737]]' },
+        { x: 546, y: 261, ad: '2. Ventrículo izquierdo (pared engrosada)', metin: 'En la disfunción diastólica el ventrículo no puede relajarse, su distensibilidad disminuye y las presiones de llenado aumentan; el grosor de la pared es un dibujo del atlas. [[K7 s. 1736]]' },
+        { x: 472, y: 255, ad: '3. Aurícula izquierda', metin: 'En la disfunción diastólica, la contribución auricular al llenado ventricular es aún más importante; el agrandamiento auricular predispone a la fibrilación y al aleteo auriculares. [[K7 s. 1737]]' },
+        { x: 510, y: 257, ad: '4. Extremos de las valvas mitrales (Doppler PW E/A)', metin: 'La velocidad pico E del flujo diastólico transmitral (Figura 43–2A: 90,9 cm/s) se mide aquí; la posición del volumen de muestra es un dibujo del atlas. [[K7 s. 1737]]' },
         { x: 497, y: 232, ad: '5. Anillo mitral lateral (Doppler tisular E′)', metin: 'La velocidad del anillo mitral lateral se mide con Doppler tisular (E′ 6,95 cm/s); una E/E′ > 15 indica una presión telediastólica del ventrículo izquierdo elevada y < 8 una función diastólica normal. [[K7 s. 1736–1737]]' },
         { x: 650, y: 410, ad: '6. Decúbito lateral izquierdo', metin: 'El decúbito lateral izquierdo es la postura habitual para la ETT; el libro no la describe, es un dibujo del atlas. Los valores Doppler del libro están en la Figura 43–2. [[K7 s. 1737]]' }
       ]

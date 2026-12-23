@@ -76,7 +76,7 @@ const KL23F_RESIMLER = {
   prob: {ad:'Hueco poplíteo', resim:'../img/klinik/23f-popliteal.webp', boy:1536, noktalar:[
     {x:487,y:684,ad:'Sonda lineal',metin:'Al colocar una sonda lineal de alta frecuencia en transversal sobre la parte posterior de la rodilla, se buscan en corte transversal los vasos de la fosa y el nervio o sus ramas. [[K7 s. 1933]]'},
     {x:472,y:830,ad:'Pliegue poplíteo',metin:'Proximal al pliegue de flexión, la arteria queda justo lateral al tendón del semitendinoso y la vena lateral a la arteria. [[K7 s. 1932]]'},
-    {x:318,y:640,ad:'Lado del bíceps femoral (lateral)',metin:'El límite lateral de la parte superior de la fosa poplítea es el tendón del bíceps femoral; el nervio suele ser adyacente al borde medial de este músculo. [[K7 s. 1932–1933]]'},
+    {x:359,y:558,ad:'Lado del bíceps femoral (lateral)',metin:'El límite lateral de la parte superior de la fosa poplítea es el tendón del bíceps femoral; el nervio suele ser adyacente al borde medial de este músculo. [[K7 s. 1932–1933]]'},
     {x:652,y:640,ad:'Lado del semitendinoso/semimembranoso (medial)',metin:'Estos dos tendones forman el límite medial; la arteria queda justo lateral al semitendinoso. [[K7 s. 1932]]'},
     {x:326,y:716,ad:'Punción',metin:'Se hace avanzar la aguja en el plano ecográfico desde el borde lateral de la sonda, atravesando el bíceps femoral. [[K7 s. 1935]]'},
     {x:336,y:905,ad:'Región de la cabeza del peroné',metin:'El nervio peroneo común abandona la fosa entre la cabeza y el cuello del peroné. [[K7 s. 1932]]'},

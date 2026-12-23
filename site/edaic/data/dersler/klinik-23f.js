@@ -76,7 +76,7 @@ const KL23F_RESIMLER = {
   prob: {ad:'Diz arkası', resim:'img/klinik/23f-popliteal.webp', boy:1536, noktalar:[
     {x:487,y:684,ad:'Lineer prob',metin:'Yüksek frekanslı lineer prob diz arkasına transvers yerleştirildiğinde fossadaki damarlar ve sinir ya da dalları enine kesitte aranır. [[K7 s. 1933]]'},
     {x:472,y:830,ad:'Diz fleksiyon çizgisi',metin:'Fleksiyon çizgisinin proksimalinde arter semitendinozus tendonunun hemen lateralinde, ven ise arterin lateralinde yer alır. [[K7 s. 1932]]'},
-    {x:318,y:640,ad:'Biseps femoris tarafı (lateral)',metin:'Üst fossanın lateral sınırı biseps femoris tendonudur; sinir sıklıkla bu kasın medial kenarına komşudur. [[K7 s. 1932–1933]]'},
+    {x:359,y:558,ad:'Biseps femoris tarafı (lateral)',metin:'Üst fossanın lateral sınırı biseps femoris tendonudur; sinir sıklıkla bu kasın medial kenarına komşudur. [[K7 s. 1932–1933]]'},
     {x:652,y:640,ad:'Semitendinozus/semimembranozus tarafı (medial)',metin:'Medial sınırı bu iki tendon oluşturur; arter semitendinozusun hemen lateralindedir. [[K7 s. 1932]]'},
     {x:326,y:716,ad:'İğne girişi',metin:'İğne probun lateralinden, biseps femorisi geçerek ultrason düzleminde ilerletilir. [[K7 s. 1935]]'},
     {x:336,y:905,ad:'Fibula başı bölgesi',metin:'Ortak peroneal sinir fossayı fibula başı ile boynu arasından terk eder. [[K7 s. 1932]]'},

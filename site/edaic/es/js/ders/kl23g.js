@@ -598,15 +598,15 @@
     gorunumler: [{
       ad: 'Anatomía del lado derecho del cuello', resim: '../img/klinik/23g-boyun.webp', en: 1024, boy: 687, kirp: [104, 0, 814, 687],
       noktalar: [
-        {x: 365, y: 358, ad: '1. Apófisis mastoides', metin: 'Es la inserción superior del esternocleidomastoideo; en el bloqueo superficial, el punto medio del músculo se determina a partir de la distancia mastoides–clavícula. [[K7 s. 1941–1942]]'},
-        {x: 450, y: 365, ad: '2. Borde posterior del esternocleidomastoideo', metin: 'Cuando el paciente gira la cabeza contra resistencia hacia el lado de la intervención, el borde posterior se hace prominente; la inyección se realiza a lo largo de este borde. [[K7 s. 1942]]'},
+        {x: 348, y: 357, ad: '1. Apófisis mastoides', metin: 'Es la inserción superior del esternocleidomastoideo; en el bloqueo superficial, el punto medio del músculo se determina a partir de la distancia mastoides–clavícula. [[K7 s. 1941–1942]]'},
+        {x: 434, y: 386, ad: '2. Borde posterior del esternocleidomastoideo', metin: 'Cuando el paciente gira la cabeza contra resistencia hacia el lado de la intervención, el borde posterior se hace prominente; la inyección se realiza a lo largo de este borde. [[K7 s. 1942]]'},
         {x: 492, y: 372, ad: '3. Punto de emergencia común (punto medio)', metin: 'Las ramas cutáneas emergen del borde posterior aproximadamente a mitad de la longitud del músculo entre la mastoides y la clavícula. [[K7 s. 1941]]'},
-        {x: 410, y: 402, ad: '4. Nervio occipital menor', metin: 'Es una de las cuatro ramas cutáneas; en conjunto, estas ramas inervan la piel del occipucio. El trayecto de la rama en la imagen es esquemático. [[K7 s. 1940–1941]]'},
-        {x: 380, y: 315, ad: '5. Nervio auricular mayor', metin: 'Es una de las cuatro ramas cutáneas; en conjunto, estas ramas inervan la piel de la mandíbula y del cuello. El trayecto de la rama en la imagen es esquemático. [[K7 s. 1940–1941]]'},
+        {x: 390, y: 417, ad: '4. Nervio occipital menor', metin: 'Es una de las cuatro ramas cutáneas; en conjunto, estas ramas inervan la piel del occipucio. El trayecto de la rama en la imagen es esquemático. [[K7 s. 1940–1941]]'},
+        {x: 407, y: 319, ad: '5. Nervio auricular mayor', metin: 'Es una de las cuatro ramas cutáneas; en conjunto, estas ramas inervan la piel de la mandíbula y del cuello. El trayecto de la rama en la imagen es esquemático. [[K7 s. 1940–1941]]'},
         {x: 552, y: 248, ad: '6. Nervio cervical transverso', metin: 'Es una de las cuatro ramas cutáneas; se dispersa desde el punto común hacia el músculo. El trayecto de la rama en la imagen es esquemático. [[K7 s. 1940–1941]]'},
         {x: 660, y: 445, ad: '7. Nervios supraclaviculares', metin: 'Es una de las cuatro ramas cutáneas; se distribuye por encima de la clavícula hacia la piel del hombro y del tórax. El trayecto de la rama en la imagen es esquemático. [[K7 s. 1940–1941]]'},
         {x: 520, y: 312, ad: '8. Vena yugular externa', metin: 'Reconocer esta vena, que cruza el esternocleidomastoideo, ayuda a evitar la inyección intravascular. [[K7 s. 1942]]'},
-        {x: 718, y: 300, ad: '9. Clavícula', metin: 'Es el límite óseo inferior que rebasan las ramas supraclaviculares; en la cirugía de clavícula, el bloqueo superficial proporciona analgesia. [[K7 s. 1941]]'}
+        {x: 727, y: 305, ad: '9. Clavícula', metin: 'Es el límite óseo inferior que rebasan las ramas supraclaviculares; en la cirugía de clavícula, el bloqueo superficial proporciona analgesia. [[K7 s. 1941]]'}
       ]
     }]
   });

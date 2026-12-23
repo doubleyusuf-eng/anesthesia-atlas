@@ -101,7 +101,7 @@ const KL04F_RESIM = {
     dosya:'img/klinik/04f-bos-dren.webp', boy:1024, baslik:'Lomber BOS drenajında kateterin konumu',
     noktalar:[
       {x:380,y:549,ad:"Lomber kateter",metin:"Lomber kateterden BOS boşaltılması omurilik perfüzyonunu destekleyebilir. [[K7 s. 892]]"},
-      {x:434,y:416,ad:"İntratekal BOS aralığı",metin:"Bu aralıktaki basınç yükselirse aynı ortalama arter basıncında omurilik perfüzyon basıncı düşer. [[K7 s. 892]]"},
+      {x:415,y:395,ad:"İntratekal BOS aralığı",metin:"Bu aralıktaki basınç yükselirse aynı ortalama arter basıncında omurilik perfüzyon basıncı düşer. [[K7 s. 892]]"},
       {x:410,y:332,ad:"Konus medullaris",metin:"Çizimde konus ucu kateter girişinin üstündedir, kitap lomber kateterle BOS boşaltmayı anlatır. [[K7 s. 892]]"},
       {x:913,y:731,ad:"Drenaj haznesi ve transdüser",metin:"Hazne boşaltılan BOS’u toplar. Drenajın amacı BOS basıncını düşürmektir. [[K7 s. 891–892]]"},
       {x:173,y:548,ad:"Aort ve segmenter arter",metin:"Omuriliğin kanlanmasına torasik ve abdominal aorttan gelen dallar katkıda bulunur. [[K7 s. 891]]"}

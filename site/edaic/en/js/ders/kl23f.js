@@ -504,10 +504,10 @@
     gorunumler: [{
       ad: 'Sims position', resim: '../img/klinik/23f-sims.webp', en: 1024, boy: 765,
       noktalar: [
-        { x: 452, y: 260, ad: '1. Greater trochanter', metin: 'This is the lateral bony landmark; the curvilinear probe is placed between the greater trochanter and the ischial tuberosity. [[K7 s. 1930–1931]]' },
-        { x: 508, y: 435, ad: '2. Ischial tuberosity', metin: 'This is the medial bony landmark; in the subgluteal view the sciatic nerve is sought between the two bones. [[K7 s. 1930–1931]]' },
+        { x: 465, y: 275, ad: '1. Greater trochanter', metin: 'This is the lateral bony landmark; the curvilinear probe is placed between the greater trochanter and the ischial tuberosity. [[K7 s. 1930–1931]]' },
+        { x: 454, y: 389, ad: '2. Ischial tuberosity', metin: 'This is the medial bony landmark; in the subgluteal view the sciatic nerve is sought between the two bones. [[K7 s. 1930–1931]]' },
         { x: 512, y: 345, ad: '3. Curvilinear probe (midpoint)', metin: 'A wide (curvilinear) probe is placed transversely at the midpoint between the two bones; both bones should be seen in the same image. [[K7 s. 1930–1931]]' },
-        { x: 568, y: 250, ad: '4. Needle entry (lateral, in plane)', metin: 'The needle enters just lateral to the probe, near the greater trochanter, and is advanced until its tip is seen deep to gluteus maximus beside the sciatic nerve. [[K7 s. 1932]]' },
+        { x: 531, y: 294, ad: '4. Needle entry (lateral, in plane)', metin: 'The needle enters just lateral to the probe, near the greater trochanter, and is advanced until its tip is seen deep to gluteus maximus beside the sciatic nerve. [[K7 s. 1932]]' },
         { x: 380, y: 325, ad: '5. Upper (operative) hip', metin: 'The patient is placed in the Sims position or prone; the side of the procedure is uppermost. [[K7 s. 1930]]' }
       ]
     }]
@@ -519,11 +519,11 @@
     gorunumler: [{
       ad: 'Probe and needle placement from the front', resim: '../img/klinik/23f-peng-prob.webp', en: 1024, boy: 765,
       noktalar: [
-        { x: 315, y: 315, ad: '1. Anterior superior iliac spine', metin: 'Shown in the atlas diagram as a general surface landmark; the book does not describe this landmark for PENG.' },
-        { x: 502, y: 260, ad: '2. Pubic tubercle', metin: 'Shown in the atlas diagram as a general surface landmark; the book does not describe this landmark for PENG.' },
-        { x: 528, y: 305, ad: '3. Inguinal region (femoral pulse, medial)', metin: 'The atlas diagram shows the anterior hip region; the target is the articular branches of the femoral and obturator nerves that reach the anterior capsule. [[K7 s. 1939]]' },
-        { x: 432, y: 342, ad: '4. Probe (over the anterior hip capsule)', metin: 'The probe placed over the anterior hip joint is schematic; the book does not specify the probe type or angle. The block targets the branches to the anterior capsule in a fascial plane. [[K7 s. 1939]]' },
-        { x: 322, y: 412, ad: '5. Needle entry (lateral)', metin: 'The needle path is schematic; the book does not describe the needle direction. The aim is hip analgesia without motor block. [[K7 s. 1939–1940]]' }
+        { x: 330, y: 327, ad: '1. Anterior superior iliac spine', metin: 'Shown in the atlas diagram as a general surface landmark; the book does not describe this landmark for PENG.' },
+        { x: 558, y: 346, ad: '2. Pubic tubercle', metin: 'Shown in the atlas diagram as a general surface landmark; the book does not describe this landmark for PENG.' },
+        { x: 503, y: 333, ad: '3. Inguinal region (femoral pulse, medial)', metin: 'The atlas diagram shows the anterior hip region; the target is the articular branches of the femoral and obturator nerves that reach the anterior capsule. [[K7 s. 1939]]' },
+        { x: 441, y: 322, ad: '4. Probe (over the anterior hip capsule)', metin: 'The probe placed over the anterior hip joint is schematic; the book does not specify the probe type or angle. The block targets the branches to the anterior capsule in a fascial plane. [[K7 s. 1939]]' },
+        { x: 403, y: 378, ad: '5. Needle entry (lateral)', metin: 'The needle path is schematic; the book does not describe the needle direction. The aim is hip analgesia without motor block. [[K7 s. 1939–1940]]' }
       ]
     }]
   });

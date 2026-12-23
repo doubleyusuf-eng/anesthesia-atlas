@@ -499,7 +499,7 @@
         { x: 345, y: 360, ad: 'Ulnar alan · avuç', metin: 'Mediyal avucu, beşinci parmağı ve dördüncü parmağın ulnar yarısını kapsar. [[K7 s. 1899]]' },
         { x: 648, y: 340, ad: 'Ulnar alan · el sırtı', metin: 'El sırtının ulnar tarafı ile beşinci parmağın ve dördüncü parmak ulnar yarısının dorsal yüzünü innerve eder. [[K7 s. 1899]]' },
         { x: 790, y: 320, ad: 'Yüzeyel radyal dal · el sırtı', metin: 'El sırtının radyal tarafı ile dorsal 3,5 parmağın proksimalini kapsar. [[K7 s. 1900]]' },
-        { x: 800, y: 395, ad: 'Cilt altı alan bloğu yeri', metin: 'Radyal sinir bloğuna alternatif: başparmak ve işaret parmağı tabanının proksimalinde el sırtında cilt altı alan bloğu yapılabilir. [[K7 s. 1902–1903]]' }
+        { x: 844, y: 289, ad: 'Cilt altı alan bloğu yeri', metin: 'Radyal sinir bloğuna alternatif: başparmak ve işaret parmağı tabanının proksimalinde el sırtında cilt altı alan bloğu yapılabilir. [[K7 s. 1902–1903]]' }
       ]
     }]
   });

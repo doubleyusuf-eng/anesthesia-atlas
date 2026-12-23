@@ -76,7 +76,7 @@ const KL23F_RESIMLER = {
   prob: {ad:'Back of the knee', resim:'../img/klinik/23f-popliteal.webp', boy:1536, noktalar:[
     {x:487,y:684,ad:'Linear probe',metin:'When a high-frequency linear probe is placed transversely behind the knee, the vessels and the nerve or its branches in the fossa are sought in cross-section. [[K7 s. 1933]]'},
     {x:472,y:830,ad:'Knee flexion crease',metin:'Proximal to the flexion crease, the artery lies just lateral to the semitendinosus tendon and the vein lies lateral to the artery. [[K7 s. 1932]]'},
-    {x:318,y:640,ad:'Biceps femoris side (lateral)',metin:'The lateral border of the upper fossa is the biceps femoris tendon; the nerve is often adjacent to the medial edge of this muscle. [[K7 s. 1932–1933]]'},
+    {x:359,y:558,ad:'Biceps femoris side (lateral)',metin:'The lateral border of the upper fossa is the biceps femoris tendon; the nerve is often adjacent to the medial edge of this muscle. [[K7 s. 1932–1933]]'},
     {x:652,y:640,ad:'Semitendinosus/semimembranosus side (medial)',metin:'These two tendons form the medial border; the artery lies just lateral to semitendinosus. [[K7 s. 1932]]'},
     {x:326,y:716,ad:'Needle entry',metin:'The needle is advanced in plane from lateral to the probe, passing through biceps femoris. [[K7 s. 1935]]'},
     {x:336,y:905,ad:'Fibular head region',metin:'The common peroneal nerve leaves the fossa between the head and the neck of the fibula. [[K7 s. 1932]]'},

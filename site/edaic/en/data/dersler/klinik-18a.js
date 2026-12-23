@@ -80,7 +80,7 @@ const KL18A_OKUMA = {
   ],
   kse_res: [
     'A lumbar epidural catheter meets different needs from the first stage to delivery. [[K7 s. 1601]]',
-    'In the combined spinal–epidural technique, the spinal needle passes through the Tuohy needle and punctures the dura, allowing rapid onset of analgesia. [[K7 s. 1601]]'
+    'The spinal needle passes through the Tuohy needle into the subarachnoid space. After the spinal injection, the fine needle is withdrawn and the epidural catheter is inserted. [[K7 s. 1622–1623]]'
   ]
 };
 const kl18aSekil = (ad, baslik, alt) => `<div class="viz kl18a-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl18a_${ad}">${KL18A_OKUMA[ad].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${alt ? `<p class="viz-foot">${alt}</p>` : ''}</div>`;
@@ -161,7 +161,7 @@ ${kl18aSekil('pudendal','Ligament, needle and guide below the ischial spine')}
 <section class="wrap blk ders-sec" id="kl18a-baglanti"><h2>How do the chapter's key concepts change the birth plan?</h2>
 <p class="intro">Continuous lumbar epidural is the most widely used and most versatile technique because it can meet different needs from the first stage to delivery. [[K7 s. 1601]]</p>
 ${kl18aSekil('secim','Examine the neuraxial option according to the clinical situation','The lumbar sagittal section and block–time curves are schematic; for caesarean section the epidural dose is given in 5 mL increments. [[K7 s. 1601–1602]]')}
-${kl18aSekil('kse_res','Cross-section showing the combined spinal–epidural (CSE) technique and epidural catheter','Left side vertebral bodies (anterior), right side skin (posterior); the needle-through-needle technique is shown. [[K7 s. 1601]]')}
+${kl18aSekil('kse_res','Combined spinal–epidural (CSE) · Needle-through-needle technique','The vertebral bodies are on the left and the skin is on the right. The section shows the stage before epidural catheter placement. [[K7 s. 1622–1623]]')}
 <ul><li><b><a href="#/dersler/klinik/18b">Labour analgesia</a>.</b> Combining a local anaesthetic with an opioid in the epidural markedly reduces the drug requirement compared with using either alone. [[K7 s. 1600]] Epidural analgesia with a dilute mixture does not increase the rate of operative delivery and has little or no effect on the progress of labour. [[K7 s. 1601]]</li>
 <li><b>Placement and hypotension.</b> The absence of blood or cerebrospinal fluid on aspiration does not exclude intravascular or intrathecal placement of the epidural needle or catheter. [[K7 s. 1601]] Hypotension is common with regional techniques; to protect the fetus, intravenous phenylephrine boluses (40–120 micrograms), supplemental oxygen, left displacement of the uterus and an intravenous fluid bolus may be used. [[K7 s. 1601]]</li>
 <li><b><a href="#/dersler/klinik/18c">Anaesthesia for caesarean section</a>.</b> Spinal or epidural anaesthesia is preferred to general anaesthesia because of less haemodynamic fluctuation, slower resolution of analgesia in recovery and lower maternal mortality. [[K7 s. 1601]] With spinal anaesthesia, the low local anaesthetic dose avoids the risk of serious systemic toxicity. [[K7 s. 1601]] With epidural anaesthesia, the risk of systemic toxicity is reduced by giving dilute solution slowly in labour and, for caesarean section, by dividing the total dose into 5 mL increments. [[K7 s. 1601–1602]]</li>

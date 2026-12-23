@@ -499,7 +499,7 @@
         { x: 345, y: 360, ad: 'Cubital · palma', metin: 'Abarca la parte medial de la palma, el quinto dedo y la mitad cubital del cuarto dedo. [[K7 s. 1899]]' },
         { x: 648, y: 340, ad: 'Cubital · dorso de la mano', metin: 'Inerva el lado cubital del dorso de la mano y la cara dorsal del quinto dedo y de la mitad cubital del cuarto. [[K7 s. 1899]]' },
         { x: 790, y: 320, ad: 'Rama radial superficial · dorso de la mano', metin: 'Abarca el lado radial del dorso de la mano y la porción proximal de la cara dorsal de 3,5 dedos. [[K7 s. 1900]]' },
-        { x: 800, y: 395, ad: 'Zona del bloqueo de campo subcutáneo', metin: 'Alternativa al bloqueo del nervio radial: puede hacerse un bloqueo de campo subcutáneo en el dorso de la mano, proximal a la base del pulgar y del índice. [[K7 s. 1902–1903]]' }
+        { x: 844, y: 289, ad: 'Zona del bloqueo de campo subcutáneo', metin: 'Alternativa al bloqueo del nervio radial: puede hacerse un bloqueo de campo subcutáneo en el dorso de la mano, proximal a la base del pulgar y del índice. [[K7 s. 1902–1903]]' }
       ]
     }]
   });

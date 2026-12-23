@@ -504,10 +504,10 @@
     gorunumler: [{
       ad: 'Posición de Sims', resim: '../img/klinik/23f-sims.webp', en: 1024, boy: 765,
       noktalar: [
-        { x: 452, y: 260, ad: '1. Trocánter mayor', metin: 'Es la referencia ósea lateral; la sonda convexa se coloca entre el trocánter mayor y la tuberosidad isquiática. [[K7 s. 1930–1931]]' },
-        { x: 508, y: 435, ad: '2. Tuberosidad isquiática', metin: 'Es la referencia ósea medial; en el corte subglúteo el nervio ciático se busca entre los dos huesos. [[K7 s. 1930–1931]]' },
+        { x: 465, y: 275, ad: '1. Trocánter mayor', metin: 'Es la referencia ósea lateral; la sonda convexa se coloca entre el trocánter mayor y la tuberosidad isquiática. [[K7 s. 1930–1931]]' },
+        { x: 454, y: 389, ad: '2. Tuberosidad isquiática', metin: 'Es la referencia ósea medial; en el corte subglúteo el nervio ciático se busca entre los dos huesos. [[K7 s. 1930–1931]]' },
         { x: 512, y: 345, ad: '3. Sonda convexa (punto medio)', metin: 'La sonda curvilínea de campo amplio se coloca transversalmente en el punto medio entre los dos huesos; ambos deben verse en la misma imagen. [[K7 s. 1930–1931]]' },
-        { x: 568, y: 250, ad: '4. Entrada de la aguja (lateral, en plano)', metin: 'La aguja entra justo lateral a la sonda, cerca del trocánter mayor; se avanza hasta ver la punta bajo el glúteo mayor, junto al nervio ciático. [[K7 s. 1932]]' },
+        { x: 531, y: 294, ad: '4. Entrada de la aguja (lateral, en plano)', metin: 'La aguja entra justo lateral a la sonda, cerca del trocánter mayor; se avanza hasta ver la punta bajo el glúteo mayor, junto al nervio ciático. [[K7 s. 1932]]' },
         { x: 380, y: 325, ad: '5. Cadera que queda arriba (lado quirúrgico)', metin: 'El paciente se coloca en posición de Sims o en decúbito prono; el lado a intervenir queda arriba. [[K7 s. 1930]]' }
       ]
     }]
@@ -519,11 +519,11 @@
     gorunumler: [{
       ad: 'Vista anterior de la colocación de la sonda y la aguja', resim: '../img/klinik/23f-peng-prob.webp', en: 1024, boy: 765,
       noktalar: [
-        { x: 315, y: 315, ad: '1. Espina ilíaca anterosuperior', metin: 'En el esquema del Atlas se muestra como referencia general de superficie; el libro no describe esta referencia para el PENG.' },
-        { x: 502, y: 260, ad: '2. Tubérculo púbico', metin: 'En el esquema del Atlas se muestra como referencia general de superficie; el libro no describe esta referencia para el PENG.' },
-        { x: 528, y: 305, ad: '3. Región inguinal (pulso femoral, medial)', metin: 'En el esquema del Atlas señala la región anterior de la cadera; el objetivo son las ramas articulares de los nervios femoral y obturador que van a la cápsula anterior. [[K7 s. 1939]]' },
-        { x: 432, y: 342, ad: '4. Sonda (sobre la cápsula anterior de la cadera)', metin: 'La posición de la sonda sobre la cara anterior de la articulación de la cadera se muestra de forma esquemática; el libro no indica el tipo ni el ángulo de la sonda. El objetivo del bloqueo son las ramas que discurren por el plano fascial hacia la cápsula anterior. [[K7 s. 1939]]' },
-        { x: 322, y: 412, ad: '5. Entrada de la aguja (lateral)', metin: 'El trayecto de la aguja es esquemático; el libro no describe su dirección. El objetivo es la analgesia de cadera sin bloqueo motor. [[K7 s. 1939–1940]]' }
+        { x: 330, y: 327, ad: '1. Espina ilíaca anterosuperior', metin: 'En el esquema del Atlas se muestra como referencia general de superficie; el libro no describe esta referencia para el PENG.' },
+        { x: 558, y: 346, ad: '2. Tubérculo púbico', metin: 'En el esquema del Atlas se muestra como referencia general de superficie; el libro no describe esta referencia para el PENG.' },
+        { x: 503, y: 333, ad: '3. Región inguinal (pulso femoral, medial)', metin: 'En el esquema del Atlas señala la región anterior de la cadera; el objetivo son las ramas articulares de los nervios femoral y obturador que van a la cápsula anterior. [[K7 s. 1939]]' },
+        { x: 441, y: 322, ad: '4. Sonda (sobre la cápsula anterior de la cadera)', metin: 'La posición de la sonda sobre la cara anterior de la articulación de la cadera se muestra de forma esquemática; el libro no indica el tipo ni el ángulo de la sonda. El objetivo del bloqueo son las ramas que discurren por el plano fascial hacia la cápsula anterior. [[K7 s. 1939]]' },
+        { x: 403, y: 378, ad: '5. Entrada de la aguja (lateral)', metin: 'El trayecto de la aguja es esquemático; el libro no describe su dirección. El objetivo es la analgesia de cadera sin bloqueo motor. [[K7 s. 1939–1940]]' }
       ]
     }]
   });

@@ -257,7 +257,7 @@
             { x: 675, y: 392, ad: 'Vasos pudendos internos', metin: 'La inyección se realiza tras una aspiración negativa con la aguja; entre las posibles complicaciones está la inyección intravascular. [[K7 s. 1609]]' },
             { x: 430, y: 414, ad: 'Guía de la aguja (trompeta de Iowa)', metin: 'La guía limita la profundidad de la inyección. [[K7 s. 1609]]' },
             { x: 637, y: 356, ad: 'Punta de la aguja que sale de la guía (1–1,5 cm)', metin: 'Con la aguja sobresaliendo solo 1–1,5 cm de la punta de la guía pueden administrarse 10 mL de lidocaína al 1% o cloroprocaína al 2%. [[K7 s. 1609]]' },
-            { x: 430, y: 290, ad: 'Pared vaginal y cabeza fetal', metin: 'La guía protege de la aguja al feto y la vagina. [[K7 s. 1609]]' }
+            { x: 467, y: 365, ad: 'Pared vaginal y cabeza fetal', metin: 'La guía protege de la aguja al feto y la vagina. [[K7 s. 1609]]' }
           ]
         }
       ]
@@ -364,18 +364,28 @@
     }]
   });
 
-  VIZ.kl18a_kse_res = el => SEKIL.cizim(el, {
-    baslik: 'Técnica combinada espinal–epidural (CSE) y catéter epidural en corte lumbar',
-    giris: 'Examine el ligamento amarillo, la aguja de Tuohy situada en el espacio epidural, la punta de la aguja espinal que atraviesa la duramadre y el catéter epidural. [[K7 s. 1601]]',
-    gorunumler: [{
-      ad: 'Corte sagital lumbar (L2–L5)', resim: '../img/klinik/18a-kse.webp', en: 1024, boy: 687,
+  VIZ.kl18a_kse_res = el => {
+    const kesit = {
+      resim: '../img/klinik/18a-kse.webp', en: 1024, boy: 683,
       noktalar: [
-        { x: 512, y: 250, ad: 'Ligamento amarillo', metin: 'El ligamento amarillo se extiende por detrás del espacio epidural en los espacios interlaminares; la aguja y el catéter epidurales se colocan en este espacio. [[K7 s. 1601]]' },
-        { x: 424, y: 200, ad: 'Espacio epidural y catéter', metin: 'La analgesia epidural lumbar continua alivia el dolor en la primera etapa del parto; el mismo catéter proporciona analgesia o anestesia para el parto vaginal o la cesárea posteriores. [[K7 s. 1601]]' },
-        { x: 600, y: 345, ad: 'Aguja epidural (Tuohy)', metin: 'En la técnica combinada espinal–epidural (CSE) de analgesia/anestesia, la aguja y el catéter epidurales se combinan con la administración espinal. [[K7 s. 1601]]' },
-        { x: 378, y: 338, ad: 'Punta de la aguja a nivel de la duramadre (CSE)', metin: 'La CSE puede beneficiar especialmente a las pacientes con dolor intenso en la fase temprana y a las que recibirán analgesia/anestesia justo antes del parto. [[K7 s. 1601]]' },
-        { x: 374, y: 262, ad: 'Duramadre', metin: 'La colocación involuntaria de la aguja o del catéter epidural en un vaso o en el espacio intratecal es posible aunque la aspiración no devuelva sangre ni LCR. [[K7 s. 1601]]' }
+        { x: 462, y: 291, ad: 'Ligamento amarillo', metin: 'El ligamento amarillo se extiende por detrás del espacio epidural en los espacios interlaminares; la aguja y el catéter epidurales se colocan en este espacio. [[K7 s. 1601]]' },
+        { x: 411, y: 264, ad: 'Espacio epidural', metin: 'Tras la inyección espinal, se retira la aguja espinal y se introduce el catéter en el espacio epidural. [[K7 s. 1622–1623]] La analgesia epidural lumbar continua alivia el dolor en la primera etapa del parto; el mismo catéter proporciona analgesia o anestesia para el parto vaginal o la cesárea posteriores. [[K7 s. 1601]]' },
+        { x: 484, y: 349, ad: 'Aguja epidural (Tuohy)', metin: 'En la técnica combinada espinal–epidural (CSE) de analgesia/anestesia, la aguja y el catéter epidurales se combinan con la administración espinal. [[K7 s. 1601]]' },
+        { x: 342, y: 342, ad: 'Punta de la aguja espinal', metin: 'La punta de la aguja fina se encuentra en el espacio subaracnoideo. [[K7 s. 1622–1623]] La CSE puede beneficiar especialmente a las pacientes con dolor intenso en la fase temprana y a las que recibirán analgesia/anestesia justo antes del parto. [[K7 s. 1601]]' },
+        { x: 370, y: 296, ad: 'Duramadre', metin: 'La colocación involuntaria de la aguja o del catéter epidural en un vaso o en el espacio intratecal es posible aunque la aspiración no devuelva sangre ni LCR. [[K7 s. 1601]]' }
       ]
-    }]
-  });
+    };
+    return SEKIL.cizim(el, {
+      baslik: 'Posición de las agujas en la anestesia combinada espinal-epidural',
+      giris: 'La punta de la aguja de Tuohy queda en el espacio epidural. La aguja espinal fina pasa por su interior y atraviesa la duramadre hasta el espacio subaracnoideo. [[K7 s. 1622–1623]]',
+      gorunumler: [
+        { ...kesit, ad: 'Puntas de las agujas · Primer plano', kirp: [273, 242, 279, 186] },
+        {
+          ...kesit, ad: 'Corte sagital lumbar (L2–L5)',
+          // Tam kesitte büyüyen numara ince iğnenin ucunu örtmesin.
+          noktalar: kesit.noktalar.map((n, i) => i === 3 ? { ...n, y: n.y + 19 } : n)
+        }
+      ]
+    });
+  };
 })();

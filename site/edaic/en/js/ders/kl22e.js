@@ -595,13 +595,13 @@
     baslik: 'Epidural blood patch technique and spread of injected blood',
     giris: 'Examine the spread of 15–20 mL of autologous blood, given through a Tuohy needle, in the epidural space next to the dural hole. [[K7 s. 1851]]',
     gorunumler: [{
-      ad: 'Cross-section in the lateral decubitus position', resim: '../img/klinik/22e-kan-yamasi.webp', en: 1024, boy: 687,
+      ad: 'Sagittal lumbar section', resim: '../img/klinik/22e-kan-yamasi.webp', en: 1024, boy: 683,
       noktalar: [
-        { x: 548, y: 376, ad: '1. Tuohy needle (same or one space below)', metin: 'The needle is placed in the epidural space at the level of the dural puncture or one space below. [[K7 s. 1851]]' },
-        { x: 682, y: 410, ad: '2. Syringe of autologous blood (15–20 mL)', metin: '15–20 mL of the patient\'s own venous blood is injected into the epidural space. [[K7 s. 1851]]' },
-        { x: 475, y: 348, ad: '3. Epidural blood mass', metin: 'The injected blood stops the continuing CSF leak by mass effect or by forming a clot. [[K7 s. 1851]]' },
-        { x: 525, y: 326, ad: '4. Dural hole', metin: 'The site of the dural puncture is the source of the CSF leak; the blood is given outside the dura, into the epidural space. [[K7 s. 1851]]' },
-        { x: 342, y: 322, ad: '5. Cauda equina / CSF', metin: 'Once CSF stops leaking from the subarachnoid space, intracranial pressure may return to normal within a few hours. [[K7 s. 1851]]' }
+        { x: 438, y: 325, ad: '1. Tuohy needle (same or one space below)', metin: 'The needle is placed in the epidural space at the level of the dural puncture or one space below. [[K7 s. 1851]]' },
+        { x: 947, y: 328, ad: '2. Syringe of autologous blood (15–20 mL)', metin: '15–20 mL of the patient\'s own venous blood is injected into the epidural space. [[K7 s. 1851]]' },
+        { x: 452, y: 260, ad: '3. Epidural blood mass', metin: 'The injected blood stops the continuing CSF leak by mass effect or by forming a clot. [[K7 s. 1851]]' },
+        { x: 433, y: 211, ad: '4. Dural hole', metin: 'The site of the dural puncture is the source of the CSF leak; the blood is given outside the dura, into the epidural space. [[K7 s. 1851]]' },
+        { x: 370, y: 317, ad: '5. Cauda equina / CSF', metin: 'Once CSF stops leaking from the subarachnoid space, intracranial pressure may return to normal within a few hours. [[K7 s. 1851]]' }
       ]
     }]
   });
@@ -615,9 +615,9 @@
         { x: 292, y: 290, ad: '1. Epidural haematoma', metin: 'Causes sudden severe back/leg pain, motor weakness and loss of sphincter function; urgent MRI/CT and decompression are needed. [[K7 s. 1852]]' },
         { x: 252, y: 305, ad: '2. Compressed dural sac', metin: 'A mass in the posterior epidural space compresses the dural sac and nerve roots forwards, causing ischaemia. [[K7 s. 1852]]' },
         { x: 286, y: 190, ad: '3. Conus (L1)', metin: 'In adults the spinal cord ends at L1; the level of compression determines whether conus or cauda equina signs appear. [[K7 s. 1852]]' },
-        { x: 740, y: 296, ad: '4. Epidural abscess', metin: 'It begins with fever and local spinal tenderness and can progress to radicular pain and paralysis; the prognosis is related to the deficit at diagnosis. [[K7 s. 1853]]' },
-        { x: 795, y: 230, ad: '5. Catheter tract', metin: 'Epidural catheters can provide a route of entry for infection leading to abscess formation; catheter removal can also be associated with haematoma. [[K7 s. 1852–1853]]' },
-        { x: 806, y: 150, ad: '6. Ligamentum flavum', metin: 'The haematoma and abscess lie in the posterior epidural space, in front of this ligament. [[K7 s. 1852–1853]]' }
+        { x: 752, y: 293, ad: '4. Epidural abscess', metin: 'It begins with fever and local spinal tenderness and can progress to radicular pain and paralysis; the prognosis is related to the deficit at diagnosis. [[K7 s. 1853]]' },
+        { x: 783, y: 212, ad: '5. Catheter tract', metin: 'Epidural catheters can provide a route of entry for infection leading to abscess formation; catheter removal can also be associated with haematoma. [[K7 s. 1852–1853]]' },
+        { x: 769, y: 161, ad: '6. Ligamentum flavum', metin: 'The haematoma and abscess lie in the posterior epidural space, in front of this ligament. [[K7 s. 1852–1853]]' }
       ]
     }]
   });

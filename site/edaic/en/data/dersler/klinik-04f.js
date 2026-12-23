@@ -101,7 +101,7 @@ const KL04F_RESIM = {
     dosya:'../img/klinik/04f-bos-dren.webp', boy:1024, baslik:'Position of the catheter in lumbar CSF drainage',
     noktalar:[
       {x:380,y:549,ad:'Lumbar catheter',metin:'Draining CSF through the lumbar catheter may support spinal cord perfusion. [[K7 s. 892]]'},
-      {x:434,y:416,ad:'Intrathecal CSF space',metin:'If the pressure in this space rises, spinal cord perfusion pressure falls at the same mean arterial pressure. [[K7 s. 892]]'},
+      {x:415,y:395,ad:'Intrathecal CSF space',metin:'If the pressure in this space rises, spinal cord perfusion pressure falls at the same mean arterial pressure. [[K7 s. 892]]'},
       {x:410,y:332,ad:'Conus medullaris',metin:'In the drawing the tip of the conus lies above the catheter entry, and the book describes draining CSF through a lumbar catheter. [[K7 s. 892]]'},
       {x:913,y:731,ad:'Drainage reservoir and transducer',metin:'The reservoir collects the drained CSF. The aim of drainage is to lower CSF pressure. [[K7 s. 891–892]]'},
       {x:173,y:548,ad:'Aorta and segmental artery',metin:'Branches from the thoracic and abdominal aorta contribute to the blood supply of the spinal cord. [[K7 s. 891]]'}

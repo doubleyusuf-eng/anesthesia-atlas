@@ -751,15 +751,15 @@
   VIZ.kl03g_fallot_res = (el) => SEKIL.cizim(el, {
     baslik: 'Cuatro componentes anatómicos de la tetralogía de Fallot',
     giris: 'Examine en el corte la estenosis de la salida del ventrículo derecho, la hipertrofia, la CIV y la aorta cabalgante. [[K7 s. 787]]',
-    gorunumler: [{ ad: 'Corte anterior', resim: '../img/klinik/03g-fallot.webp', en: 1024, boy: 1372,
+    gorunumler: [{ ad: 'Corte anterior', resim: '../img/klinik/03g-fallot.webp', en: 1024, boy: 1371,
       noktalar: [
-        { x: 578, y: 640, ad: 'Estenosis infundibular', metin: 'La estenosis por hipertrofia del músculo subpulmonar es dinámica y se considera responsable de las crisis hipercianóticas. [[K7 s. 787]]' },
-        { x: 598, y: 745, ad: 'Válvula pulmonar y tracto de salida', metin: 'En al menos el 20–25% de los casos hay además estenosis de la válvula pulmonar o, raramente, estenosis supravalvular. [[K7 s. 787]]' },
-        { x: 320, y: 1085, ad: 'Pared hipertrófica del ventrículo derecho', metin: 'El ventrículo derecho, que trabaja contra una resistencia elevada del tracto de salida, se hipertrofia de forma marcada. [[K7 s. 787]]' },
-        { x: 510, y: 785, ad: 'CIV', metin: 'Por el amplio defecto del tabique superior, la sangre desoxigenada se mezcla con la sangre de la aorta mediante un cortocircuito de derecha a izquierda. [[K7 s. 787]]' },
-        { x: 450, y: 560, ad: 'Aorta cabalgante', metin: 'La aorta ancha se sitúa sobre el defecto y recibe sangre de los dos ventrículos, izquierdo y derecho. [[K7 s. 787]]' },
-        { x: 755, y: 935, ad: 'Ventrículo izquierdo', metin: 'A través de la CIV, el ventrículo izquierdo comparte con el derecho la presión y la eyección sistémica. [[K7 s. 787]]' },
-        { x: 280, y: 690, ad: 'Aurícula derecha', metin: 'La sangre venosa sistémica pasa de la aurícula derecha al ventrículo derecho hipertrófico. [[K7 s. 787]]' }
+        { x: 365, y: 720, ad: 'Estenosis infundibular', metin: 'La estenosis por hipertrofia del músculo subpulmonar es dinámica y se considera responsable de las crisis hipercianóticas. [[K7 s. 787]]' },
+        { x: 363, y: 644, ad: 'Válvula pulmonar y tracto de salida', metin: 'En al menos el 20–25% de los casos hay además estenosis de la válvula pulmonar o, raramente, estenosis supravalvular. [[K7 s. 787]]' },
+        { x: 369, y: 1024, ad: 'Pared hipertrófica del ventrículo derecho', metin: 'El ventrículo derecho, que trabaja contra una resistencia elevada del tracto de salida, se hipertrofia de forma marcada. [[K7 s. 787]]' },
+        { x: 519, y: 781, ad: 'CIV', metin: 'Por el amplio defecto del tabique superior, la sangre desoxigenada se mezcla con la sangre de la aorta mediante un cortocircuito de derecha a izquierda. [[K7 s. 787]]' },
+        { x: 515, y: 636, ad: 'Aorta cabalgante', metin: 'La aorta ancha se sitúa sobre el defecto y recibe sangre de los dos ventrículos, izquierdo y derecho. [[K7 s. 787]]' },
+        { x: 720, y: 954, ad: 'Ventrículo izquierdo', metin: 'A través de la CIV, el ventrículo izquierdo comparte con el derecho la presión y la eyección sistémica. [[K7 s. 787]]' },
+        { x: 234, y: 678, ad: 'Aurícula derecha', metin: 'La sangre venosa sistémica pasa de la aurícula derecha al ventrículo derecho hipertrófico. [[K7 s. 787]]' }
       ] }]
   });
 

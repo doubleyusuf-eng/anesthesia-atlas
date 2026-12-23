@@ -101,7 +101,7 @@ const KL04F_RESIM = {
     dosya:'../img/klinik/04f-bos-dren.webp', boy:1024, baslik:'Posición del catéter en el drenaje lumbar de LCR',
     noktalar:[
       {x:380,y:549,ad:'Catéter lumbar',metin:'El drenaje de LCR por el catéter lumbar puede favorecer la perfusión medular. [[K7 s. 892]]'},
-      {x:434,y:416,ad:'Espacio intratecal del LCR',metin:'Si aumenta la presión en este espacio, con la misma presión arterial media disminuye la presión de perfusión medular. [[K7 s. 892]]'},
+      {x:415,y:395,ad:'Espacio intratecal del LCR',metin:'Si aumenta la presión en este espacio, con la misma presión arterial media disminuye la presión de perfusión medular. [[K7 s. 892]]'},
       {x:410,y:332,ad:'Cono medular',metin:'En el dibujo, la punta del cono queda por encima de la entrada del catéter; el libro describe el drenaje de LCR con catéter lumbar. [[K7 s. 892]]'},
       {x:913,y:731,ad:'Cámara de drenaje y transductor',metin:'La cámara recoge el LCR drenado. El objetivo del drenaje es reducir la presión del LCR. [[K7 s. 891–892]]'},
       {x:173,y:548,ad:'Aorta y arteria segmentaria',metin:'Las ramas de la aorta torácica y abdominal contribuyen a la irrigación de la médula espinal. [[K7 s. 891]]'}

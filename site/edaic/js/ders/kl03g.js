@@ -751,15 +751,15 @@
   VIZ.kl03g_fallot_res = (el) => SEKIL.cizim(el, {
     baslik: 'Fallot tetralojisinde dört anatomik bileşen',
     giris: 'Sağ ventrikül çıkış darlığı, hipertrofi, VSD ve ata binen aortu kesitte inceleyin. [[K7 s. 787]]',
-    gorunumler: [{ ad: 'Önden kesit', resim: 'img/klinik/03g-fallot.webp', en: 1024, boy: 1372,
+    gorunumler: [{ ad: 'Önden kesit', resim: 'img/klinik/03g-fallot.webp', en: 1024, boy: 1371,
       noktalar: [
-        { x: 578, y: 640, ad: 'İnfundibüler stenoz', metin: 'Subpulmonik kas hipertrofisine bağlı darlık dinamiktir ve hipersiyanotik nöbetlerden sorumlu tutulur. [[K7 s. 787]]' },
-        { x: 598, y: 745, ad: 'Pulmoner kapak ve çıkış yolu', metin: 'Olguların en az %20–25’inde pulmoner kapak stenozu ya da nadiren supravalvüler darlık da bulunur. [[K7 s. 787]]' },
-        { x: 320, y: 1085, ad: 'Hipertrofik sağ ventrikül duvarı', metin: 'Yüksek çıkış yolu direncine karşı çalışan sağ ventrikül belirgin hipertrofiye olur. [[K7 s. 787]]' },
-        { x: 510, y: 785, ad: 'VSD', metin: 'Üst septumdaki geniş defektten aorta sağdan sola şantla oksijensiz kan karışır. [[K7 s. 787]]' },
-        { x: 450, y: 560, ad: 'Ata binen aort', metin: 'Geniş aort defektin üzerinde yer alır ve hem sol hem sağ ventrikülden kan alır. [[K7 s. 787]]' },
-        { x: 755, y: 935, ad: 'Sol ventrikül', metin: 'Sol ventrikül VSD üzerinden sağ ventrikülle basıncı ve sistemik atımı paylaşır. [[K7 s. 787]]' },
-        { x: 280, y: 690, ad: 'Sağ atriyum', metin: 'Sistemik venöz kan sağ atriyumdan hipertrofik sağ ventriküle geçer. [[K7 s. 787]]' }
+        { x: 365, y: 720, ad: 'İnfundibüler stenoz', metin: 'Subpulmonik kas hipertrofisine bağlı darlık dinamiktir ve hipersiyanotik nöbetlerden sorumlu tutulur. [[K7 s. 787]]' },
+        { x: 363, y: 644, ad: 'Pulmoner kapak ve çıkış yolu', metin: 'Olguların en az %20–25’inde pulmoner kapak stenozu ya da nadiren supravalvüler darlık da bulunur. [[K7 s. 787]]' },
+        { x: 369, y: 1024, ad: 'Hipertrofik sağ ventrikül duvarı', metin: 'Yüksek çıkış yolu direncine karşı çalışan sağ ventrikül belirgin hipertrofiye olur. [[K7 s. 787]]' },
+        { x: 519, y: 781, ad: 'VSD', metin: 'Üst septumdaki geniş defektten aorta sağdan sola şantla oksijensiz kan karışır. [[K7 s. 787]]' },
+        { x: 515, y: 636, ad: 'Ata binen aort', metin: 'Geniş aort defektin üzerinde yer alır ve hem sol hem sağ ventrikülden kan alır. [[K7 s. 787]]' },
+        { x: 720, y: 954, ad: 'Sol ventrikül', metin: 'Sol ventrikül VSD üzerinden sağ ventrikülle basıncı ve sistemik atımı paylaşır. [[K7 s. 787]]' },
+        { x: 234, y: 678, ad: 'Sağ atriyum', metin: 'Sistemik venöz kan sağ atriyumdan hipertrofik sağ ventriküle geçer. [[K7 s. 787]]' }
       ] }]
   });
 

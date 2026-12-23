@@ -80,7 +80,7 @@ const KL18A_OKUMA = {
   ],
   kse_res: [
     'El catéter epidural lumbar cubre necesidades distintas desde la primera etapa hasta el parto. [[K7 s. 1601]]',
-    'En la técnica combinada espinal–epidural, la aguja espinal pasa a través de la aguja de Tuohy, perfora la duramadre e inicia rápidamente la analgesia. [[K7 s. 1601]]'
+    'La aguja espinal pasa por la aguja de Tuohy hasta el espacio subaracnoideo. Tras la inyección espinal, se retira la aguja fina y se coloca el catéter epidural. [[K7 s. 1622–1623]]'
   ]
 };
 const kl18aSekil = (ad, baslik, alt) => `<div class="viz kl18a-sekil"><div class="viz-head"><h3>${baslik}</h3></div><div data-viz="kl18a_${ad}">${KL18A_OKUMA[ad].map(m => '<p>'+m+'</p>').join('')}</div><p class="viz-cap" aria-live="polite"></p>${alt ? `<p class="viz-foot">${alt}</p>` : ''}</div>`;
@@ -161,7 +161,7 @@ ${kl18aSekil('pudendal','Ligamento, aguja y guía bajo la espina ciática')}
 <section class="wrap blk ders-sec" id="kl18a-baglanti"><h2>¿Cómo modifican el plan del parto los conceptos principales del capítulo?</h2>
 <p class="intro">La epidural lumbar continua es la técnica más utilizada y versátil porque cubre necesidades distintas desde la primera etapa hasta el parto. [[K7 s. 1601]]</p>
 ${kl18aSekil('secim','Examine la opción neuroaxial según la situación clínica','El corte sagital lumbar y las curvas de bloqueo–tiempo son esquemáticos; en la cesárea, la dosis epidural se administra en partes de 5 mL. [[K7 s. 1601–1602]]')}
-${kl18aSekil('kse_res','Corte con técnica combinada espinal–epidural (CSE) y catéter epidural','A la izquierda, cuerpos vertebrales (anterior); a la derecha, piel (posterior); se muestra la técnica de aguja a través de aguja. [[K7 s. 1601]]')}
+${kl18aSekil('kse_res','Anestesia combinada espinal-epidural · Técnica de aguja a través de aguja','Los cuerpos vertebrales se ven a la izquierda y la piel a la derecha. El corte muestra la fase previa a la colocación del catéter epidural. [[K7 s. 1622–1623]]')}
 <ul><li><b><a href="#/dersler/klinik/18b">Analgesia del parto</a>.</b> Combinar un anestésico local con un opioide en la epidural reduce de forma notable la necesidad de fármaco respecto a usar cada uno por separado. [[K7 s. 1600]] La analgesia epidural con una mezcla diluida no aumenta la tasa de partos operatorios y tiene poco o ningún efecto sobre la progresión del parto. [[K7 s. 1601]]</li>
 <li><b>Colocación e hipotensión.</b> Que no refluya sangre ni líquido cefalorraquídeo en la aspiración no descarta que la aguja o el catéter epidural estén en un vaso o en el espacio intratecal. [[K7 s. 1601]] La hipotensión es frecuente en las técnicas regionales; para proteger al feto pueden usarse bolos intravenosos de fenilefrina (40–120 microgramos), oxígeno suplementario, desplazamiento uterino a la izquierda y un bolo intravenoso de líquidos. [[K7 s. 1601]]</li>
 <li><b><a href="#/dersler/klinik/18c">Anestesia para la cesárea</a>.</b> Se prefiere la anestesia espinal o epidural a la general por las menores fluctuaciones hemodinámicas, la resolución más lenta de la analgesia en la recuperación y la menor mortalidad materna. [[K7 s. 1601]] En la espinal, la dosis baja de anestésico local evita el riesgo de toxicidad sistémica grave. [[K7 s. 1601]] En la epidural, el riesgo de toxicidad sistémica se reduce administrando lentamente la solución diluida durante el parto y, en la cesárea, fraccionando la dosis total en partes de 5 mL. [[K7 s. 1601–1602]]</li>

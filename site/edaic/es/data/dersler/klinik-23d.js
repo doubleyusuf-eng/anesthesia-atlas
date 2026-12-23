@@ -109,10 +109,10 @@ KL23D_NOKTA.papyon = [
 ];
 KL23D_NOKTA.fasya_prob = [
   [268,175,'EIAS','La espina ilíaca anterosuperior determina el límite lateral de la colocación suprainguinal de la sonda. [[K7 s. 1915–1916]]'],
-  [315,268,'Pliegue inguinal','El abordaje infrainguinal se realiza por debajo del pliegue; el suprainguinal, sobre el ligamento y perpendicular al pliegue. [[K7 s. 1914–1916]]'],
+  [346,278,'Pliegue inguinal','El abordaje infrainguinal se realiza por debajo del pliegue; el suprainguinal, sobre el ligamento y perpendicular al pliegue. [[K7 s. 1914–1916]]'],
   [510,415,'Sonda infrainguinal (transversal)','Los vasos femorales y la fascia ilíaca se reconocen igual que en el bloqueo femoral; la sonda queda transversal por debajo del ligamento, la aguja se introduce desde el borde lateral de la sonda, atraviesa la fascia a la altura del tercio lateral del ligamento y se inyectan 30–50 mL. [[K7 s. 1914]]'],
   [395,315,'Sonda suprainguinal (parasagital)','Se coloca justo medial a la EIAS, en posición parasagital-oblicua, aproximadamente perpendicular al ligamento, y se inyectan 50–60 mL. [[K7 s. 1915–1916]]'],
-  [590,315,'Zona del pulso femoral (medial)','Una vez reconocidos los vasos femorales situados en el lado medial, se logra la distribución bajo la fascia ilíaca. [[K7 s. 1914]]']
+  [581,400,'Zona del pulso femoral (medial)','Una vez reconocidos los vasos femorales situados en el lado medial, se logra la distribución bajo la fascia ilíaca. [[K7 s. 1914]]']
 ];
 const KL23D_NAV = [['pleksus','Plexos'],['secim','Elección del bloqueo'],['femoral','Bloqueo femoral'],['fasya','Fascia ilíaca'],['lateral','Muslo lateral'],['p1','Part I'],['p2','Part II'],['ozet','Resumen']];
 function kl23dSekil(ad, baslik, ayak) {

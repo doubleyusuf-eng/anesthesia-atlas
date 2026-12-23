@@ -257,7 +257,7 @@
             { x: 675, y: 392, ad: 'Internal pudendal vessels', metin: 'The injection is made after negative needle aspiration; possible complications include intravascular injection. [[K7 s. 1609]]' },
             { x: 430, y: 414, ad: 'Needle guide (Iowa trumpet)', metin: 'The guide limits the depth of injection. [[K7 s. 1609]]' },
             { x: 637, y: 356, ad: 'Needle tip projecting from the guide (1–1.5 cm)', metin: 'With the needle projecting only 1–1.5 cm beyond the guide tip, 10 mL of 1% lidocaine or 2% chloroprocaine can be given. [[K7 s. 1609]]' },
-            { x: 430, y: 290, ad: 'Vaginal wall and fetal head', metin: 'The guide protects the fetus and the vagina from the needle. [[K7 s. 1609]]' }
+            { x: 467, y: 365, ad: 'Vaginal wall and fetal head', metin: 'The guide protects the fetus and the vagina from the needle. [[K7 s. 1609]]' }
           ]
         }
       ]
@@ -364,18 +364,28 @@
     }]
   });
 
-  VIZ.kl18a_kse_res = el => SEKIL.cizim(el, {
-    baslik: 'Combined spinal–epidural (CSE) and epidural catheter in lumbar section',
-    giris: 'Examine the ligamentum flavum, the Tuohy needle resting in the epidural space, the spinal needle tip passing through the dura, and the epidural catheter. [[K7 s. 1601]]',
-    gorunumler: [{
-      ad: 'Lumbar sagittal section (L2–L5)', resim: '../img/klinik/18a-kse.webp', en: 1024, boy: 687,
+  VIZ.kl18a_kse_res = el => {
+    const kesit = {
+      resim: '../img/klinik/18a-kse.webp', en: 1024, boy: 683,
       noktalar: [
-        { x: 512, y: 250, ad: 'Ligamentum flavum', metin: 'The ligamentum flavum lies behind the epidural space between the laminae; the epidural needle and catheter are placed in this space. [[K7 s. 1601]]' },
-        { x: 424, y: 200, ad: 'Epidural space and catheter', metin: 'Continuous lumbar epidural analgesia relieves pain in the first stage of labour; the same catheter provides analgesia/anaesthesia for a subsequent vaginal delivery or caesarean section. [[K7 s. 1601]]' },
-        { x: 600, y: 345, ad: 'Epidural (Tuohy) needle', metin: 'In the combined spinal–epidural (CSE) analgesia/anaesthesia technique, the epidural needle and catheter are combined with a spinal injection. [[K7 s. 1601]]' },
-        { x: 378, y: 338, ad: 'Needle tip at the level of the dura (CSE)', metin: 'CSE can be particularly useful for patients with severe pain in early labour and for those who need analgesia/anaesthesia immediately before delivery. [[K7 s. 1601]]' },
-        { x: 374, y: 262, ad: 'Dura mater', metin: 'Unintended intravascular or intrathecal placement of the epidural needle or catheter is possible even if aspiration yields no blood or CSF. [[K7 s. 1601]]' }
+        { x: 462, y: 291, ad: 'Ligamentum flavum', metin: 'The ligamentum flavum lies behind the epidural space between the laminae; the epidural needle and catheter are placed in this space. [[K7 s. 1601]]' },
+        { x: 411, y: 264, ad: 'Epidural space', metin: 'After the spinal injection, the spinal needle is withdrawn and the epidural catheter is threaded into this space. [[K7 s. 1622–1623]] Continuous lumbar epidural analgesia relieves pain in the first stage of labour; the same catheter provides analgesia/anaesthesia for a subsequent vaginal delivery or caesarean section. [[K7 s. 1601]]' },
+        { x: 484, y: 349, ad: 'Epidural (Tuohy) needle', metin: 'In the combined spinal–epidural (CSE) analgesia/anaesthesia technique, the epidural needle and catheter are combined with a spinal injection. [[K7 s. 1601]]' },
+        { x: 342, y: 342, ad: 'Spinal needle tip', metin: 'The fine needle tip lies in the subarachnoid space. [[K7 s. 1622–1623]] CSE can be particularly useful for patients with severe pain in early labour and for those who need analgesia/anaesthesia immediately before delivery. [[K7 s. 1601]]' },
+        { x: 370, y: 296, ad: 'Dura mater', metin: 'Unintended intravascular or intrathecal placement of the epidural needle or catheter is possible even if aspiration yields no blood or CSF. [[K7 s. 1601]]' }
       ]
-    }]
-  });
+    };
+    return SEKIL.cizim(el, {
+      baslik: 'Needle positions in combined spinal–epidural anaesthesia',
+      giris: 'The Tuohy needle tip remains in the epidural space. The fine spinal needle passes through the Tuohy needle and crosses the dura into the subarachnoid space. [[K7 s. 1622–1623]]',
+      gorunumler: [
+        { ...kesit, ad: 'Needle tips · Close-up', kirp: [273, 242, 279, 186] },
+        {
+          ...kesit, ad: 'Lumbar sagittal section (L2–L5)',
+          // Tam kesitte büyüyen numara ince iğnenin ucunu örtmesin.
+          noktalar: kesit.noktalar.map((n, i) => i === 3 ? { ...n, y: n.y + 19 } : n)
+        }
+      ]
+    });
+  };
 })();

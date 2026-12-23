@@ -595,13 +595,13 @@
     baslik: 'Técnica del parche hemático epidural y extensión de la sangre en el espacio epidural',
     giris: 'Estudie la extensión en el espacio epidural, junto al orificio dural, de 15–20 mL de sangre autóloga administrados con una aguja de Tuohy. [[K7 s. 1851]]',
     gorunumler: [{
-      ad: 'Corte transversal en decúbito lateral', resim: '../img/klinik/22e-kan-yamasi.webp', en: 1024, boy: 687,
+      ad: 'Corte sagital lumbar', resim: '../img/klinik/22e-kan-yamasi.webp', en: 1024, boy: 683,
       noktalar: [
-        { x: 548, y: 376, ad: '1. Aguja de Tuohy (mismo espacio o uno más abajo)', metin: 'La aguja se coloca en el espacio epidural, a la altura de la punción dural o en el espacio inmediatamente inferior. [[K7 s. 1851]]' },
-        { x: 682, y: 410, ad: '2. Jeringa de sangre autóloga (15–20 mL)', metin: 'Se inyectan en el espacio epidural 15–20 mL de la propia sangre venosa del paciente. [[K7 s. 1851]]' },
-        { x: 475, y: 348, ad: '3. Masa de sangre epidural', metin: 'La sangre administrada detiene la fuga continua de LCR por efecto de masa o por formación de coágulo. [[K7 s. 1851]]' },
-        { x: 525, y: 326, ad: '4. Orificio dural', metin: 'El lugar de la punción dural es el origen de la fuga de LCR; la sangre se administra fuera de la duramadre, en el espacio epidural. [[K7 s. 1851]]' },
-        { x: 342, y: 322, ad: '5. Cauda equina / LCR', metin: 'Cuando cesa la fuga de LCR en el espacio subaracnoideo, la presión intracraneal puede normalizarse en unas horas. [[K7 s. 1851]]' }
+        { x: 438, y: 325, ad: '1. Aguja de Tuohy (mismo espacio o uno más abajo)', metin: 'La aguja se coloca en el espacio epidural, a la altura de la punción dural o en el espacio inmediatamente inferior. [[K7 s. 1851]]' },
+        { x: 947, y: 328, ad: '2. Jeringa de sangre autóloga (15–20 mL)', metin: 'Se inyectan en el espacio epidural 15–20 mL de la propia sangre venosa del paciente. [[K7 s. 1851]]' },
+        { x: 452, y: 260, ad: '3. Masa de sangre epidural', metin: 'La sangre administrada detiene la fuga continua de LCR por efecto de masa o por formación de coágulo. [[K7 s. 1851]]' },
+        { x: 433, y: 211, ad: '4. Orificio dural', metin: 'El lugar de la punción dural es el origen de la fuga de LCR; la sangre se administra fuera de la duramadre, en el espacio epidural. [[K7 s. 1851]]' },
+        { x: 370, y: 317, ad: '5. Cauda equina / LCR', metin: 'Cuando cesa la fuga de LCR en el espacio subaracnoideo, la presión intracraneal puede normalizarse en unas horas. [[K7 s. 1851]]' }
       ]
     }]
   });
@@ -615,9 +615,9 @@
         { x: 292, y: 290, ad: '1. Hematoma epidural', metin: 'Provoca dolor intenso y súbito en la zona lumbar y las piernas, debilidad motora y pérdida de función esfinteriana; requiere RM/TC urgente y descompresión. [[K7 s. 1852]]' },
         { x: 252, y: 305, ad: '2. Saco dural comprimido', metin: 'Una masa en el espacio epidural posterior comprime hacia delante el saco dural y las raíces nerviosas, y provoca isquemia. [[K7 s. 1852]]' },
         { x: 286, y: 190, ad: '3. Cono medular (L1)', metin: 'En el adulto la médula termina en L1; el nivel de la compresión determina los hallazgos del cono medular o de la cauda equina. [[K7 s. 1852]]' },
-        { x: 740, y: 296, ad: '4. Absceso epidural', metin: 'Comienza con fiebre y dolor localizado a la palpación de la columna, y puede progresar a dolor radicular y parálisis; el pronóstico se relaciona con el déficit en el momento del diagnóstico. [[K7 s. 1853]]' },
-        { x: 795, y: 230, ad: '5. Trayecto del catéter', metin: 'Los catéteres epidurales pueden constituir una vía de entrada para el desarrollo de un absceso; su retirada también puede asociarse a hematoma. [[K7 s. 1852–1853]]' },
-        { x: 806, y: 150, ad: '6. Ligamento amarillo', metin: 'El hematoma y el absceso se localizan en el espacio epidural posterior, por delante de este ligamento. [[K7 s. 1852–1853]]' }
+        { x: 752, y: 293, ad: '4. Absceso epidural', metin: 'Comienza con fiebre y dolor localizado a la palpación de la columna, y puede progresar a dolor radicular y parálisis; el pronóstico se relaciona con el déficit en el momento del diagnóstico. [[K7 s. 1853]]' },
+        { x: 783, y: 212, ad: '5. Trayecto del catéter', metin: 'Los catéteres epidurales pueden constituir una vía de entrada para el desarrollo de un absceso; su retirada también puede asociarse a hematoma. [[K7 s. 1852–1853]]' },
+        { x: 769, y: 161, ad: '6. Ligamento amarillo', metin: 'El hematoma y el absceso se localizan en el espacio epidural posterior, por delante de este ligamento. [[K7 s. 1852–1853]]' }
       ]
     }]
   });

@@ -109,10 +109,10 @@ KL23D_NOKTA.papyon = [
 ];
 KL23D_NOKTA.fasya_prob = [
   [268,175,'SİAS','Spina iliaka anterior superior, suprainguinal prob yerleşiminin lateral sınırını belirler. [[K7 s. 1915–1916]]'],
-  [315,268,'İnguinal kıvrım','İnfrainguinal yaklaşım kıvrımın altında, suprainguinal yaklaşım ise ligaman üzerinde kıvrıma dik uygulanır. [[K7 s. 1914–1916]]'],
+  [346,278,'İnguinal kıvrım','İnfrainguinal yaklaşım kıvrımın altında, suprainguinal yaklaşım ise ligaman üzerinde kıvrıma dik uygulanır. [[K7 s. 1914–1916]]'],
   [510,415,'İnfrainguinal prob (enine)','Femoral damarlar ve fasya iliaka femoral blokla aynı biçimde tanınır; prob ligamanın altında enine durur, iğne probun lateralinden girip fasyayı ligamanın lateral üçte birine denk gelen yerde deler ve 30–50 mL verilir. [[K7 s. 1914]]'],
   [395,315,'Suprainguinal prob (parasagittal)','SİAS’ın hemen medialinde, ligamana yaklaşık dik parasagittal-oblik yerleştirilerek 50–60 mL verilir. [[K7 s. 1915–1916]]'],
-  [590,315,'Femoral nabız bölgesi (medialde)','Medialdeki femoral damarlar tanındıktan sonra fasya iliaka altında yayılım sağlanır. [[K7 s. 1914]]']
+  [581,400,'Femoral nabız bölgesi (medialde)','Medialdeki femoral damarlar tanındıktan sonra fasya iliaka altında yayılım sağlanır. [[K7 s. 1914]]']
 ];
 const KL23D_NAV = [['pleksus','Pleksuslar'],['secim','Blok seçimi'],['femoral','Femoral blok'],['fasya','Fasya iliaka'],['lateral','Lateral uyluk'],['p1','Part I'],['p2','Part II'],['ozet','Özet']];
 function kl23dSekil(ad, baslik, ayak) {

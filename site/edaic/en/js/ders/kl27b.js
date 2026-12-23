@@ -627,9 +627,9 @@
       {
         ad: 'Pronation · under pressure', resim: '../img/klinik/27b-dirsek-pron.webp', en: 1024, boy: 683,
         noktalar: [
-          { x: 332, y: 345, ad: '1. Medial epicondyle', metin: 'The ulnar nerve passes behind the medial epicondyle in the cubital tunnel; the book\'s figure shows external compression of the nerve within the tunnel. [[K7 s. 2343]]' },
-          { x: 318, y: 396, ad: '2. Ulnar nerve (cubital tunnel)', metin: 'In forearm pronation the tunnel turns towards the arm board and the nerve remains exposed to external pressure. [[K7 s. 2343]]' },
-          { x: 272, y: 362, ad: '3. Olecranon', metin: 'Together with the medial epicondyle, the olecranon bounds the cubital tunnel; in pronation the tunnel faces the arm board. [[K7 s. 2343]]' },
+          { x: 342, y: 312, ad: '1. Medial epicondyle', metin: 'The ulnar nerve passes behind the medial epicondyle in the cubital tunnel; the book\'s figure shows external compression of the nerve within the tunnel. [[K7 s. 2343]]' },
+          { x: 291, y: 336, ad: '2. Ulnar nerve (cubital tunnel)', metin: 'In forearm pronation the tunnel turns towards the arm board and the nerve remains exposed to external pressure. [[K7 s. 2343]]' },
+          { x: 376, y: 357, ad: '3. Olecranon', metin: 'Together with the medial epicondyle, the olecranon bounds the cubital tunnel; in pronation the tunnel faces the arm board. [[K7 s. 2343]]' },
           { x: 560, y: 445, ad: '4. Arm board pad', metin: 'Padding alone is not sufficient; ulnar neuropathy has also been seen in patients in whom additional padding of the elbow was documented. [[K7 s. 2343]]' },
           { x: 775, y: 385, ad: '5. Palm direction (pronation)', metin: 'With the palm facing down (pronation), the cubital tunnel faces the arm board and the ulnar nerve is exposed to external pressure. [[K7 s. 2343]]' }
         ]
@@ -638,8 +638,8 @@
         ad: 'Supination · away from pressure', resim: '../img/klinik/27b-dirsek-sup.webp', en: 1024, boy: 683, kirp: [144, 180, 748, 358],
         noktalar: [
           { x: 282, y: 372, ad: '1. Medial epicondyle', metin: 'In supination the cubital tunnel moves away from the arm board; the book states that this position prevents the problem. [[K7 s. 2343]]' },
-          { x: 323, y: 343, ad: '2. Ulnar nerve (cubital tunnel)', metin: 'Supination helps prevent direct external pressure on the ulnar nerve in the cubital tunnel. [[K7 s. 2343]]' },
-          { x: 235, y: 361, ad: '3. Olecranon', metin: 'In supination the elbow rests on the olecranon and the ulnar nerve stays away from external pressure (schematic). [[K7 s. 2343]]' },
+          { x: 312, y: 343, ad: '2. Ulnar nerve (cubital tunnel)', metin: 'Supination helps prevent direct external pressure on the ulnar nerve in the cubital tunnel. [[K7 s. 2343]]' },
+          { x: 354, y: 357, ad: '3. Olecranon', metin: 'In supination the elbow rests on the olecranon and the ulnar nerve stays away from external pressure (schematic). [[K7 s. 2343]]' },
           { x: 560, y: 438, ad: '4. Arm board pad', metin: 'With the arm on an arm board, abduction should not exceed 90°, and the forearm should be comfortably supported in supination. [[K7 s. 2343–2344]]' },
           { x: 732, y: 345, ad: '5. Palm direction (supination)', metin: 'The palm facing up is protective against ulnar neuropathy in the arm board position. [[K7 s. 2343]]' }
         ]

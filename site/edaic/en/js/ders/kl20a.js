@@ -642,9 +642,9 @@
       ad: 'Apical TTE view', resim: '../img/klinik/20a-eko.webp', en: 1024, boy: 687, kirp: [266, 57, 488, 421],
       noktalar: [
         { x: 570, y: 182, ad: '1. Probe (apical window)', metin: 'The book gives the Doppler measurements (Figure 43–2); the atlas illustration shows the apical window and probe position. [[K7 s. 1737]]' },
-        { x: 535, y: 290, ad: '2. Left ventricle (thickened wall)', metin: 'In diastolic dysfunction the ventricle cannot relax, its compliance falls and filling pressures rise; the atlas illustration depicts the wall thickness. [[K7 s. 1736]]' },
-        { x: 462, y: 240, ad: '3. Left atrium', metin: 'In diastolic dysfunction the atrial contribution to ventricular filling becomes even more important; atrial enlargement predisposes to atrial fibrillation and flutter. [[K7 s. 1737]]' },
-        { x: 495, y: 258, ad: '4. Mitral leaflet tips (PW Doppler E/A)', metin: 'The peak E velocity of transmitral diastolic filling flow (Figure 43–2A: 90.9 cm/s) is measured here; the atlas illustration shows the sample volume position. [[K7 s. 1737]]' },
+        { x: 546, y: 261, ad: '2. Left ventricle (thickened wall)', metin: 'In diastolic dysfunction the ventricle cannot relax, its compliance falls and filling pressures rise; the atlas illustration depicts the wall thickness. [[K7 s. 1736]]' },
+        { x: 472, y: 255, ad: '3. Left atrium', metin: 'In diastolic dysfunction the atrial contribution to ventricular filling becomes even more important; atrial enlargement predisposes to atrial fibrillation and flutter. [[K7 s. 1737]]' },
+        { x: 510, y: 257, ad: '4. Mitral leaflet tips (PW Doppler E/A)', metin: 'The peak E velocity of transmitral diastolic filling flow (Figure 43–2A: 90.9 cm/s) is measured here; the atlas illustration shows the sample volume position. [[K7 s. 1737]]' },
         { x: 497, y: 232, ad: '5. Lateral mitral annulus (tissue Doppler E′)', metin: 'The velocity of the lateral mitral annulus is measured by tissue Doppler (E′ 6.95 cm/s); E/E′ > 15 indicates high left ventricular end-diastolic pressure, < 8 normal diastolic function. [[K7 s. 1736–1737]]' },
         { x: 650, y: 410, ad: '6. Left lateral decubitus position', metin: 'The atlas illustrates the usual left lateral position for TTE. The book does not describe this position. The book\'s Doppler values are in Figure 43–2. [[K7 s. 1737]]' }
       ]

@@ -109,10 +109,10 @@ KL23D_NOKTA.papyon = [
 ];
 KL23D_NOKTA.fasya_prob = [
   [268,175,'ASIS','The anterior superior iliac spine defines the lateral limit of suprainguinal probe placement. [[K7 s. 1915–1916]]'],
-  [315,268,'Inguinal crease','For the infrainguinal approach, the probe is placed below the crease. For the suprainguinal approach, it is placed over the ligament, perpendicular to the crease. [[K7 s. 1914–1916]]'],
+  [346,278,'Inguinal crease','For the infrainguinal approach, the probe is placed below the crease. For the suprainguinal approach, it is placed over the ligament, perpendicular to the crease. [[K7 s. 1914–1916]]'],
   [510,415,'Infrainguinal probe (transverse)','Identify the femoral vessels and fascia iliaca as for a femoral block, with the probe transverse below the ligament. Insert the needle lateral to the probe, pierce the fascia at the level of the lateral third of the ligament and inject 30–50 mL. [[K7 s. 1914]]'],
   [395,315,'Suprainguinal probe (parasagittal)','Place the probe just medial to the ASIS in a slightly oblique parasagittal orientation, roughly perpendicular to the ligament, and inject 50–60 mL. [[K7 s. 1915–1916]]'],
-  [590,315,'Femoral pulse area (medially)','Identify the femoral vessels on the medial side, then ensure that the injectate spreads beneath the fascia iliaca. [[K7 s. 1914]]']
+  [581,400,'Femoral pulse area (medially)','Identify the femoral vessels on the medial side, then ensure that the injectate spreads beneath the fascia iliaca. [[K7 s. 1914]]']
 ];
 const KL23D_NAV = [['pleksus','Plexuses'],['secim','Choosing a block'],['femoral','Femoral block'],['fasya','Fascia iliaca'],['lateral','Lateral thigh'],['p1','Part I'],['p2','Part II'],['ozet','Summary']];
 function kl23dSekil(ad, baslik, ayak) {

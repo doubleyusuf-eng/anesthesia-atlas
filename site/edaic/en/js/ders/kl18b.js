@@ -216,11 +216,11 @@
           { x: 696, y: 240, ad: 'Skin and subcutaneous tissue', metin: 'Midline entry at L3–4 or L4–5; in parturients, the lumbar epidural space lies an average of 6 cm beneath the skin [[K7 s. 1614]].' },
           { x: 660, y: 240, ad: 'Supraspinous ligament', metin: 'Most clinicians prefer the midline approach, a minority the paramedian approach [[K7 s. 1614]].' },
           { x: 600, y: 430, ad: 'Interspinous ligament', metin: 'Fibrous tissue between the spinous processes; the needle is advanced with both hands in 2–3 mm steps or with continuous pressure [[K7 s. 1614–1615]].' },
-          { x: 522, y: 320, ad: 'Ligamentum flavum', metin: 'Loss of resistance is felt when the needle tip passes this ligament and enters the epidural space [[K7 s. 1614–1615]].' },
+          { x: 517, y: 253, ad: 'Ligamentum flavum', metin: 'Loss of resistance is felt when the needle tip passes this ligament and enters the epidural space [[K7 s. 1614–1615]].' },
           { x: 486, y: 468, ad: 'Epidural space', metin: 'Injecting air (>2–3 mL) to detect loss of resistance can cause patchy block and headache [[K7 s. 1614]].' },
-          { x: 512, y: 419, ad: 'Epidural needle tip', metin: 'The bevelled tip stops just short of the dura mater; the rate of accidental dural puncture (wet tap) in obstetrics is 0.25–9% [[K7 s. 1613–1615]].' },
-          { x: 493, y: 180, ad: 'Epidural catheter', metin: 'A multi-orifice catheter is advanced 4–6 cm (single-orifice 3–5 cm); <5 cm may slip out in obesity, and excessive length increases the risk of knotting/venous placement [[K7 s. 1616]].' },
-          { x: 465, y: 265, ad: 'Dura and arachnoid mater', metin: 'After accidental dural puncture, the catheter can be placed intrathecally for continuous spinal analgesia (0.0625–0.125% bupivacaine + 2–3 mcg/mL fentanyl, 1–3 mL/h) or epidural placement can be attempted at another level [[K7 s. 1615–1616]].' },
+          { x: 502, y: 414, ad: 'Epidural needle tip', metin: 'The bevelled tip stops just short of the dura mater; the rate of accidental dural puncture (wet tap) in obstetrics is 0.25–9% [[K7 s. 1613–1615]].' },
+          { x: 482, y: 182, ad: 'Epidural catheter', metin: 'A multi-orifice catheter is advanced 4–6 cm (single-orifice 3–5 cm); <5 cm may slip out in obesity, and excessive length increases the risk of knotting/venous placement [[K7 s. 1616]].' },
+          { x: 461, y: 269, ad: 'Dura and arachnoid mater', metin: 'After accidental dural puncture, the catheter can be placed intrathecally for continuous spinal analgesia (0.0625–0.125% bupivacaine + 2–3 mcg/mL fentanyl, 1–3 mL/h) or epidural placement can be attempted at another level [[K7 s. 1615–1616]].' },
           { x: 415, y: 360, ad: 'Subarachnoid CSF and cauda equina', metin: 'In CSE, a long spinal needle is advanced through the epidural needle into this space [[K7 s. 1622–1623]].' },
           { x: 275, y: 350, ad: 'Vertebral body and disc', metin: 'Ultrasound helps predict the depth of the epidural space and the best needle angle; the benefit is most evident in obese patients [[K7 s. 1614]].' }
         ]

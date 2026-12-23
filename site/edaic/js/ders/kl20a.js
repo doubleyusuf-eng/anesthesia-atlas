@@ -642,9 +642,9 @@
       ad: 'Apikal TTE kesiti', resim: 'img/klinik/20a-eko.webp', en: 1024, boy: 687, kirp: [266, 57, 488, 421],
       noktalar: [
         { x: 570, y: 182, ad: '1. Prob (apikal pencere)', metin: 'Kitap Doppler ölçümlerini (Şekil 43–2) verir; apikal pencere ve prob konumu atlasın çizimidir. [[K7 s. 1737]]' },
-        { x: 535, y: 290, ad: '2. Sol ventrikül (kalınlaşmış duvar)', metin: 'Diyastolik disfonksiyonda ventrikül gevşeyemez, kompliyansı azalır ve dolum basınçları artar; duvar kalınlığı atlasın çizimidir. [[K7 s. 1736]]' },
-        { x: 462, y: 240, ad: '3. Sol atriyum', metin: 'Diyastolik disfonksiyonda ventrikül dolumuna atriyal katkı daha da önemlidir; atriyal genişleme atriyal fibrilasyon ve flutter’a yatkınlık yapar. [[K7 s. 1737]]' },
-        { x: 495, y: 258, ad: '4. Mitral kapak uçları (PW Doppler E/A)', metin: 'Transmitral diyastolik dolum akımının tepe E hızı (Şekil 43–2A: 90,9 cm/s) buradan ölçülür; örnek hacmin konumu atlasın çizimidir. [[K7 s. 1737]]' },
+        { x: 546, y: 261, ad: '2. Sol ventrikül (kalınlaşmış duvar)', metin: 'Diyastolik disfonksiyonda ventrikül gevşeyemez, kompliyansı azalır ve dolum basınçları artar; duvar kalınlığı atlasın çizimidir. [[K7 s. 1736]]' },
+        { x: 472, y: 255, ad: '3. Sol atriyum', metin: 'Diyastolik disfonksiyonda ventrikül dolumuna atriyal katkı daha da önemlidir; atriyal genişleme atriyal fibrilasyon ve flutter’a yatkınlık yapar. [[K7 s. 1737]]' },
+        { x: 510, y: 257, ad: '4. Mitral kapak uçları (PW Doppler E/A)', metin: 'Transmitral diyastolik dolum akımının tepe E hızı (Şekil 43–2A: 90,9 cm/s) buradan ölçülür; örnek hacmin konumu atlasın çizimidir. [[K7 s. 1737]]' },
         { x: 497, y: 232, ad: '5. Lateral mitral anülüs (doku Doppleri E′)', metin: 'Mitral lateral anülüsün hızı doku Dopplerle ölçülür (E′ 6,95 cm/s); E/E′ > 15 yüksek sol ventrikül sonu-diyastolik basıncı, < 8 normal diyastolik işlevi gösterir. [[K7 s. 1736–1737]]' },
         { x: 650, y: 410, ad: '6. Sol lateral dekübit pozisyon', metin: 'Sol yan yatış, TTE için olağan duruştur; kitapta anlatılmaz, atlasın çizimidir. Kitabın Doppler değerleri Şekil 43–2’dedir. [[K7 s. 1737]]' }
       ]

@@ -751,15 +751,15 @@
   VIZ.kl03g_fallot_res = (el) => SEKIL.cizim(el, {
     baslik: 'Four anatomical components of tetralogy of Fallot',
     giris: 'Examine the right ventricular outflow narrowing, hypertrophy, VSD and overriding aorta in section. [[K7 s. 787]]',
-    gorunumler: [{ ad: 'Anterior section', resim: '../img/klinik/03g-fallot.webp', en: 1024, boy: 1372,
+    gorunumler: [{ ad: 'Anterior section', resim: '../img/klinik/03g-fallot.webp', en: 1024, boy: 1371,
       noktalar: [
-        { x: 578, y: 640, ad: 'Infundibular stenosis', metin: 'The narrowing due to subpulmonic muscle hypertrophy is dynamic and is thought to cause hypercyanotic spells. [[K7 s. 787]]' },
-        { x: 598, y: 745, ad: 'Pulmonary valve and outflow tract', metin: 'In at least 20–25% of cases there is also pulmonary valve stenosis or, rarely, supravalvular narrowing. [[K7 s. 787]]' },
-        { x: 320, y: 1085, ad: 'Hypertrophic right ventricular wall', metin: 'The right ventricle working against a high outflow resistance becomes markedly hypertrophic. [[K7 s. 787]]' },
-        { x: 510, y: 785, ad: 'VSD', metin: 'Deoxygenated blood passes through the large defect in the upper septum and mixes with aortic blood via a right-to-left shunt. [[K7 s. 787]]' },
-        { x: 450, y: 560, ad: 'Overriding aorta', metin: 'The wide aorta sits over the defect and receives blood from both the left and right ventricles. [[K7 s. 787]]' },
-        { x: 755, y: 935, ad: 'Left ventricle', metin: 'Through the VSD, the left ventricle shares pressure and systemic ejection with the right ventricle. [[K7 s. 787]]' },
-        { x: 280, y: 690, ad: 'Right atrium', metin: 'Systemic venous blood passes from the right atrium to the hypertrophic right ventricle. [[K7 s. 787]]' }
+        { x: 365, y: 720, ad: 'Infundibular stenosis', metin: 'The narrowing due to subpulmonic muscle hypertrophy is dynamic and is thought to cause hypercyanotic spells. [[K7 s. 787]]' },
+        { x: 363, y: 644, ad: 'Pulmonary valve and outflow tract', metin: 'In at least 20–25% of cases there is also pulmonary valve stenosis or, rarely, supravalvular narrowing. [[K7 s. 787]]' },
+        { x: 369, y: 1024, ad: 'Hypertrophic right ventricular wall', metin: 'The right ventricle working against a high outflow resistance becomes markedly hypertrophic. [[K7 s. 787]]' },
+        { x: 519, y: 781, ad: 'VSD', metin: 'Deoxygenated blood passes through the large defect in the upper septum and mixes with aortic blood via a right-to-left shunt. [[K7 s. 787]]' },
+        { x: 515, y: 636, ad: 'Overriding aorta', metin: 'The wide aorta sits over the defect and receives blood from both the left and right ventricles. [[K7 s. 787]]' },
+        { x: 720, y: 954, ad: 'Left ventricle', metin: 'Through the VSD, the left ventricle shares pressure and systemic ejection with the right ventricle. [[K7 s. 787]]' },
+        { x: 234, y: 678, ad: 'Right atrium', metin: 'Systemic venous blood passes from the right atrium to the hypertrophic right ventricle. [[K7 s. 787]]' }
       ] }]
   });
 

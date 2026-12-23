@@ -487,11 +487,11 @@
         { x: 354, y: 485, ad: '3. Saco dural / LCR', metin: 'En el abordaje raquídeo, la aguja atraviesa el espacio epidural, perfora la duramadre y la aracnoides y se obtiene un flujo libre de LCR. [[K7 s. 1785]]' },
         { x: 388, y: 220, ad: '4. Cauda equina', metin: 'Como en el adulto la médula espinal termina en L1, a nivel de L3–L4 las raíces nerviosas de la cauda equina discurren dentro del saco dural. [[K7 s. 1797–1798]]' },
         { x: 438, y: 255, ad: '5. Espacio epidural', metin: 'Es el espacio potencial de límites relativamente definidos entre la duramadre y el ligamento amarillo; en el canal también hay tejido adiposo y el plexo venoso. [[K7 s. 1794]]' },
-        { x: 535, y: 330, ad: '6. Ligamento amarillo', metin: 'Es uno de los tres ligamentos dorsales que atraviesa la aguja en la línea media; al atravesarlo en el abordaje epidural se produce una pérdida brusca de resistencia. [[K7 s. 1793]] [[K7 s. 1785]]' },
+        { x: 530, y: 354, ad: '6. Ligamento amarillo', metin: 'Es uno de los tres ligamentos dorsales que atraviesa la aguja en la línea media; al atravesarlo en el abordaje epidural se produce una pérdida brusca de resistencia. [[K7 s. 1793]] [[K7 s. 1785]]' },
         { x: 590, y: 385, ad: '7. Lig. interespinoso', metin: 'Se sitúa entre las apófisis espinosas vecinas y es uno de los ligamentos dorsales que estabilizan la columna. [[K7 s. 1793]]' },
         { x: 662, y: 395, ad: '8. Lig. supraespinoso', metin: 'Contribuye a la estabilidad de la parte posterior; es uno de los tres ligamentos dorsales que atraviesa la aguja en la línea media. [[K7 s. 1793]]' },
         { x: 595, y: 215, ad: '9. Apófisis espinosa', metin: 'En el abordaje por la línea media se avanza por la abertura entre dos apófisis espinosas vecinas. [[K7 s. 1793]]' },
-        { x: 452, y: 342, ad: '10. Punta de la Tuohy', metin: 'En el abordaje epidural, la aguja atraviesa el ligamento amarillo y entra en el espacio epidural; en el raquídeo atraviesa el espacio epidural y perfora la duramadre y la aracnoides. [[K7 s. 1785]]' },
+        { x: 467, y: 343, ad: '10. Punta de la Tuohy', metin: 'En el abordaje epidural, la aguja atraviesa el ligamento amarillo y entra en el espacio epidural; en el raquídeo atraviesa el espacio epidural y perfora la duramadre y la aracnoides. [[K7 s. 1785]]' },
         { x: 860, y: 352, ad: '11. Jeringa de pérdida de resistencia', metin: 'Cuando la aguja atraviesa el ligamento amarillo, la resistencia a la inyección del aire o del suero salino de la jeringa se pierde de forma brusca. [[K7 s. 1785]]' }
       ]
     }]

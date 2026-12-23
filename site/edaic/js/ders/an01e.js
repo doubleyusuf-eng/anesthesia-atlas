@@ -55,12 +55,12 @@
       { x: 686, y: 554, ad: 'Vagus', metin: 'Sağ vagus kökün arkasında seyreder. [[K5 s. 63]]' },
       { x: 531, y: 725, ad: 'Pulmoner bağ', metin: 'Sağ kökün altında pulmoner bağ uzanır. [[K5 s. 63]]' }
     ] }, { ad: 'Sol kök', resim: 'img/anatomi/01e-hilus-sol.webp', en: 1024, boy: 936, noktalar: [
-      { x: 426, y: 419, ad: 'Sol kök', metin: 'Kökte bronş, pulmoner damarların arkasında kalır. [[K5 s. 62]]' },
-      { x: 551, y: 130, ad: 'Aort arkı', metin: 'Aort arkı sol kökün üzerinden geçer. [[K5 s. 62]]' },
-      { x: 280, y: 601, ad: 'İnen aort', metin: 'Arkın devamı olan inen aort kökün arkasındadır. [[K5 s. 62]]' },
-      { x: 347, y: 536, ad: 'Vagus', metin: 'Sol vagus kökün arkasından geçer. [[K5 s. 62]]' },
-      { x: 694, y: 485, ad: 'Frenik sinir', metin: 'Sol frenik sinir kökün önünde seyreder. [[K5 s. 62]]' },
-      { x: 492, y: 744, ad: 'Pulmoner bağ', metin: 'Sol kökün altında pulmoner bağ bulunur. [[K5 s. 62]]' }
+      { x: 432, y: 465, ad: 'Sol kök', metin: 'Kökte bronş, pulmoner damarların arkasında kalır. [[K5 s. 62]]' },
+      { x: 551, y: 118, ad: 'Aort arkı', metin: 'Aort arkı sol kökün üzerinden geçer. [[K5 s. 62]]' },
+      { x: 274, y: 600, ad: 'İnen aort', metin: 'Arkın devamı olan inen aort kökün arkasındadır. [[K5 s. 62]]' },
+      { x: 345, y: 551, ad: 'Vagus', metin: 'Sol vagus kökün arkasından geçer. [[K5 s. 62]]' },
+      { x: 695, y: 520, ad: 'Frenik sinir', metin: 'Sol frenik sinir kökün önünde seyreder. [[K5 s. 62]]' },
+      { x: 493, y: 728, ad: 'Pulmoner bağ', metin: 'Sol kökün altında pulmoner bağ bulunur. [[K5 s. 62]]' }
     ] }]
   });
 

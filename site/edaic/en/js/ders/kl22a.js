@@ -487,11 +487,11 @@
         { x: 354, y: 485, ad: '3. Dural sac / CSF', metin: 'In spinal puncture the needle crosses the epidural space, pierces the dura and arachnoid, and free CSF flow is obtained. [[K7 s. 1785]]' },
         { x: 388, y: 220, ad: '4. Cauda equina', metin: 'Because the spinal cord ends at L1 in the adult, the nerve roots of the cauda equina run within the dural sac at the L3–L4 level. [[K7 s. 1797–1798]]' },
         { x: 438, y: 255, ad: '5. Epidural space', metin: 'A potential space between the dura and the ligamentum flavum with relatively well-defined boundaries; the canal also contains fat and the venous plexus. [[K7 s. 1794]]' },
-        { x: 535, y: 330, ad: '6. Ligamentum flavum', metin: 'One of the three dorsal ligaments the needle crosses in the midline; as the needle passes through it during an epidural procedure, there is a sudden loss of resistance. [[K7 s. 1793]] [[K7 s. 1785]]' },
+        { x: 530, y: 354, ad: '6. Ligamentum flavum', metin: 'One of the three dorsal ligaments the needle crosses in the midline; as the needle passes through it during an epidural procedure, there is a sudden loss of resistance. [[K7 s. 1793]] [[K7 s. 1785]]' },
         { x: 590, y: 385, ad: '7. Interspinous ligament', metin: 'It lies between adjacent spinous processes and is one of the dorsal ligaments that stabilise the spine. [[K7 s. 1793]]' },
         { x: 662, y: 395, ad: '8. Supraspinous ligament', metin: 'It contributes to the stability of the posterior spine and is one of the three dorsal ligaments the needle crosses in the midline. [[K7 s. 1793]]' },
         { x: 595, y: 215, ad: '9. Spinous process', metin: 'In the midline approach, the needle advances through the gap between two adjacent spinous processes. [[K7 s. 1793]]' },
-        { x: 452, y: 342, ad: '10. Tuohy needle tip', metin: 'In an epidural procedure the needle passes through the ligamentum flavum and enters the epidural space; in a spinal procedure it crosses the epidural space and pierces the dura and arachnoid. [[K7 s. 1785]]' },
+        { x: 467, y: 343, ad: '10. Tuohy needle tip', metin: 'In an epidural procedure the needle passes through the ligamentum flavum and enters the epidural space; in a spinal procedure it crosses the epidural space and pierces the dura and arachnoid. [[K7 s. 1785]]' },
         { x: 860, y: 352, ad: '11. Loss-of-resistance syringe', metin: 'As the needle passes through the ligamentum flavum, resistance to injection of air or saline in the syringe is suddenly lost. [[K7 s. 1785]]' }
       ]
     }]

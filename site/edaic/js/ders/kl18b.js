@@ -216,11 +216,11 @@
           { x: 696, y: 240, ad: 'Cilt ve subkütan doku', metin: 'Orta hat L3–4 veya L4–5 girişi; gebede lomber epidural aralığın deriden ortalama derinliği 6 cm’dir [[K7 s. 1614]].' },
           { x: 660, y: 240, ad: 'Supraspinöz ligaman', metin: 'Çoğu klinisyen orta hat yaklaşımını, azınlık paramediyan yaklaşımı tercih eder [[K7 s. 1614]].' },
           { x: 600, y: 430, ad: 'İnterspinöz ligaman', metin: 'Spinoz çıkıntılar arasındaki lifli doku; iğne iki elle 2–3 mm adımlarla veya sürekli basınçla ilerletilir [[K7 s. 1614–1615]].' },
-          { x: 522, y: 320, ad: 'Ligamentum flavum', metin: 'İğne ucu bu bağı geçip epidural aralığa girince direnç kaybı hissedilir [[K7 s. 1614–1615]].' },
+          { x: 517, y: 253, ad: 'Ligamentum flavum', metin: 'İğne ucu bu bağı geçip epidural aralığa girince direnç kaybı hissedilir [[K7 s. 1614–1615]].' },
           { x: 486, y: 468, ad: 'Epidural aralık', metin: 'Direnç kaybı için >2–3 mL hava enjeksiyonu yamalı blok ve baş ağrısı yapabilir [[K7 s. 1614]].' },
-          { x: 512, y: 419, ad: 'Epidural iğne ucu', metin: 'Eğimli uç dura mater önünde durur; obstetride istem dışı ıslak ponksiyon oranı %0,25–%9’dur [[K7 s. 1613–1615]].' },
-          { x: 493, y: 180, ad: 'Epidural kateter', metin: 'Çok delikli kateter 4–6 cm (tek delikli 3–5 cm) ilerletilir; <5 cm obezitede çıkabilir, aşırı uzunluk düğümlenme/ven riskini artırır [[K7 s. 1616]].' },
-          { x: 465, y: 265, ad: 'Dura ve araknoid mater', metin: 'İstem dışı delinirse kateter sürekli spinal (%0,0625–%0,125 bupivakain + 2–3 mcg/mL fentanil, 1–3 mL/saat) olarak kullanılabilir veya seviye değiştirilir [[K7 s. 1615–1616]].' },
+          { x: 502, y: 414, ad: 'Epidural iğne ucu', metin: 'Eğimli uç dura mater önünde durur; obstetride istem dışı ıslak ponksiyon oranı %0,25–%9’dur [[K7 s. 1613–1615]].' },
+          { x: 482, y: 182, ad: 'Epidural kateter', metin: 'Çok delikli kateter 4–6 cm (tek delikli 3–5 cm) ilerletilir; <5 cm obezitede çıkabilir, aşırı uzunluk düğümlenme/ven riskini artırır [[K7 s. 1616]].' },
+          { x: 461, y: 269, ad: 'Dura ve araknoid mater', metin: 'İstem dışı delinirse kateter sürekli spinal (%0,0625–%0,125 bupivakain + 2–3 mcg/mL fentanil, 1–3 mL/saat) olarak kullanılabilir veya seviye değiştirilir [[K7 s. 1615–1616]].' },
           { x: 415, y: 360, ad: 'Subaraknoid BOS ve kauda ekuina', metin: 'KSE’de uzun spinal iğne epidural iğnenin içinden bu aralığa ilerletilir [[K7 s. 1622–1623]].' },
           { x: 275, y: 350, ad: 'Vertebra korpusu ve disk', metin: 'Ultrason epidural aralığın derinliğini ve en iyi iğne açısını öngörmeye yardım eder; yararı en çok obezlerde belirgindir [[K7 s. 1614]].' }
         ]

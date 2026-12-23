@@ -257,7 +257,7 @@
             { x: 675, y: 392, ad: 'İnternal pudendal damarlar', metin: 'Enjeksiyon negatif iğne aspirasyonundan sonra yapılır; olası komplikasyonlar arasında intravasküler enjeksiyon vardır. [[K7 s. 1609]]' },
             { x: 430, y: 414, ad: 'İğne kılavuzu (Iowa trompeti)', metin: 'Kılavuz enjeksiyon derinliğini sınırlar. [[K7 s. 1609]]' },
             { x: 637, y: 356, ad: 'Kılavuzdan çıkan iğne ucu (1–1,5 cm)', metin: 'Kılavuz ucundan yalnız 1–1,5 cm çıkan iğneyle 10 mL %1 lidokain veya %2 kloroprokain verilebilir. [[K7 s. 1609]]' },
-            { x: 430, y: 290, ad: 'Vajina duvarı ve fetal baş', metin: 'Kılavuz fetüsü ve vajinayı iğneden korur. [[K7 s. 1609]]' }
+            { x: 467, y: 365, ad: 'Vajina duvarı ve fetal baş', metin: 'Kılavuz fetüsü ve vajinayı iğneden korur. [[K7 s. 1609]]' }
           ]
         }
       ]
@@ -364,18 +364,28 @@
     }]
   });
 
-  VIZ.kl18a_kse_res = el => SEKIL.cizim(el, {
-    baslik: 'Lomber kesitte kombine spinal–epidural (KSE) ve epidural kateter',
-    giris: 'Sarı bağı, epidural aralıkta duran Tuohy iğnesini, durayı geçen spinal iğne ucunu ve epidural kateteri inceleyin. [[K7 s. 1601]]',
-    gorunumler: [{
-      ad: 'Lomber sagittal kesit (L2–L5)', resim: 'img/klinik/18a-kse.webp', en: 1024, boy: 687,
+  VIZ.kl18a_kse_res = el => {
+    const kesit = {
+      resim: 'img/klinik/18a-kse.webp', en: 1024, boy: 683,
       noktalar: [
-        { x: 512, y: 250, ad: 'Sarı bağ (ligamentum flavum)', metin: 'Sarı bağ lamina aralıklarında epidural aralığın arkasında uzanır; epidural iğne ve kateter bu aralığa yerleştirilir. [[K7 s. 1601]]' },
-        { x: 424, y: 200, ad: 'Epidural aralık ve kateter', metin: 'Sürekli lomber epidural analjezi doğumun birinci evresinde ağrıyı giderir; aynı kateter sonraki vajinal doğum ya da sezaryen için analjezi/anestezi sağlar. [[K7 s. 1601]]' },
-        { x: 600, y: 345, ad: 'Epidural (Tuohy) iğnesi', metin: 'Kombine spinal–epidural (KSE) analjezi/anestezi tekniğinde epidural iğne ve kateter spinal uygulamayla birleştirilir. [[K7 s. 1601]]' },
-        { x: 378, y: 338, ad: 'İğne ucu dura düzeyinde (KSE)', metin: 'KSE, erken evrede şiddetli ağrısı olanlara ve doğumdan hemen önce analjezi/anestezi alacaklara özellikle yarar sağlayabilir. [[K7 s. 1601]]' },
-        { x: 374, y: 262, ad: 'Dura mater', metin: 'Epidural iğne ya da kateterin istenmeden damar içine veya intratekal yerleşmesi, aspirasyonda kan ya da BOS gelmese bile olasıdır. [[K7 s. 1601]]' }
+        { x: 462, y: 291, ad: 'Sarı bağ (ligamentum flavum)', metin: 'Sarı bağ lamina aralıklarında epidural aralığın arkasında uzanır; epidural iğne ve kateter bu aralığa yerleştirilir. [[K7 s. 1601]]' },
+        { x: 411, y: 264, ad: 'Epidural aralık', metin: 'Spinal enjeksiyondan sonra spinal iğne çıkarılır ve epidural kateter bu aralığa ilerletilir. [[K7 s. 1622–1623]] Sürekli lomber epidural analjezi doğumun birinci evresinde ağrıyı giderir; aynı kateter sonraki vajinal doğum ya da sezaryen için analjezi/anestezi sağlar. [[K7 s. 1601]]' },
+        { x: 484, y: 349, ad: 'Epidural (Tuohy) iğnesi', metin: 'Kombine spinal–epidural (KSE) analjezi/anestezi tekniğinde epidural iğne ve kateter spinal uygulamayla birleştirilir. [[K7 s. 1601]]' },
+        { x: 342, y: 342, ad: 'Spinal iğne ucu', metin: 'İnce iğnenin ucu subaraknoid aralıktadır. [[K7 s. 1622–1623]] KSE, erken evrede şiddetli ağrısı olanlara ve doğumdan hemen önce analjezi/anestezi alacaklara özellikle yarar sağlayabilir. [[K7 s. 1601]]' },
+        { x: 370, y: 296, ad: 'Dura mater', metin: 'Epidural iğne ya da kateterin istenmeden damar içine veya intratekal yerleşmesi, aspirasyonda kan ya da BOS gelmese bile olasıdır. [[K7 s. 1601]]' }
       ]
-    }]
-  });
+    };
+    return SEKIL.cizim(el, {
+      baslik: 'Kombine spinal–epidural teknikte iki iğnenin konumu',
+      giris: 'Tuohy iğnesinin ucu epidural aralıkta kalır. İçinden geçen ince spinal iğne durayı aşarak subaraknoid aralığa ulaşır. [[K7 s. 1622–1623]]',
+      gorunumler: [
+        { ...kesit, ad: 'İğne uçları · Yakın plan', kirp: [273, 242, 279, 186] },
+        {
+          ...kesit, ad: 'Lomber sagittal kesit (L2–L5)',
+          // Tam kesitte büyüyen numara ince iğnenin ucunu örtmesin.
+          noktalar: kesit.noktalar.map((n, i) => i === 3 ? { ...n, y: n.y + 19 } : n)
+        }
+      ]
+    });
+  };
 })();

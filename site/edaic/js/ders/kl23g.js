@@ -598,15 +598,15 @@
     gorunumler: [{
       ad: 'Sağ boyun anatomisi', resim: 'img/klinik/23g-boyun.webp', en: 1024, boy: 687, kirp: [104, 0, 814, 687],
       noktalar: [
-        {x: 365, y: 358, ad: '1. Mastoid çıkıntı', metin: 'Sternokleidomastoid kasının üst tutunma yeridir; yüzeyel blokta kas ortası mastoid–klavikula mesafesinden belirlenir. [[K7 s. 1941–1942]]'},
-        {x: 450, y: 365, ad: '2. Sternokleidomastoid arka kenarı', metin: 'Hasta başını dirence karşı ameliyat tarafına çevirdiğinde arka kenar belirginleşir; enjeksiyon bu kenar boyunca yapılır. [[K7 s. 1942]]'},
+        {x: 348, y: 357, ad: '1. Mastoid çıkıntı', metin: 'Sternokleidomastoid kasının üst tutunma yeridir; yüzeyel blokta kas ortası mastoid–klavikula mesafesinden belirlenir. [[K7 s. 1941–1942]]'},
+        {x: 434, y: 386, ad: '2. Sternokleidomastoid arka kenarı', metin: 'Hasta başını dirence karşı ameliyat tarafına çevirdiğinde arka kenar belirginleşir; enjeksiyon bu kenar boyunca yapılır. [[K7 s. 1942]]'},
         {x: 492, y: 372, ad: '3. Ortak çıkış noktası (orta nokta)', metin: 'Kutanöz dallar kasın mastoid ile klavikula arasındaki uzunluğunun yaklaşık ortasında arka kenardan çıkar. [[K7 s. 1941]]'},
-        {x: 410, y: 402, ad: '4. Küçük oksipital sinir', metin: 'Dört kutanöz daldan biridir; kutanöz dallar birlikte oksiput derisini innerve eder. Resimde dal seyri şematiktir. [[K7 s. 1940–1941]]'},
-        {x: 380, y: 315, ad: '5. Büyük auriküler sinir', metin: 'Dört kutanöz daldan biridir; kutanöz dallar birlikte çene ve boyun derisini innerve eder. Resimde dal seyri şematiktir. [[K7 s. 1940–1941]]'},
+        {x: 390, y: 417, ad: '4. Küçük oksipital sinir', metin: 'Dört kutanöz daldan biridir; kutanöz dallar birlikte oksiput derisini innerve eder. Resimde dal seyri şematiktir. [[K7 s. 1940–1941]]'},
+        {x: 407, y: 319, ad: '5. Büyük auriküler sinir', metin: 'Dört kutanöz daldan biridir; kutanöz dallar birlikte çene ve boyun derisini innerve eder. Resimde dal seyri şematiktir. [[K7 s. 1940–1941]]'},
         {x: 552, y: 248, ad: '6. Transvers servikal sinir', metin: 'Dört kutanöz daldan biridir; ortak noktadan kasa doğru yayılır. Resimde dal seyri şematiktir. [[K7 s. 1940–1941]]'},
         {x: 660, y: 445, ad: '7. Supraklaviküler sinirler', metin: 'Dört kutanöz daldan biridir; klavikula üzerinden omuz ve göğüs derisine dağılır. Resimde dal seyri şematiktir. [[K7 s. 1940–1941]]'},
         {x: 520, y: 312, ad: '8. Eksternal juguler ven', metin: 'Sternokleidomastoidi çaprazlayan bu veni ayırt etmek damar içi enjeksiyondan kaçınmaya yardımcı olur. [[K7 s. 1942]]'},
-        {x: 718, y: 300, ad: '9. Klavikula', metin: 'Supraklaviküler dalların aştığı alt kemik sınırdır; klavikula girişimlerinde yüzeyel blok analjezi sağlar. [[K7 s. 1941]]'}
+        {x: 727, y: 305, ad: '9. Klavikula', metin: 'Supraklaviküler dalların aştığı alt kemik sınırdır; klavikula girişimlerinde yüzeyel blok analjezi sağlar. [[K7 s. 1941]]'}
       ]
     }]
   });

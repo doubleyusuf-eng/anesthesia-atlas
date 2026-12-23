@@ -55,12 +55,12 @@
       { x: 686, y: 554, ad: 'Vagus', metin: 'The right vagus runs behind the root. [[K5 s. 63]]' },
       { x: 531, y: 725, ad: 'Pulmonary ligament', metin: 'The pulmonary ligament extends below the right root. [[K5 s. 63]]' }
     ] }, { ad: 'Left root', resim: '../img/anatomi/01e-hilus-sol.webp', en: 1024, boy: 936, noktalar: [
-      { x: 426, y: 419, ad: 'Left root', metin: 'In the root, the bronchus lies behind the pulmonary vessels. [[K5 s. 62]]' },
-      { x: 551, y: 130, ad: 'Aortic arch', metin: 'The aortic arch passes over the left root. [[K5 s. 62]]' },
-      { x: 280, y: 601, ad: 'Descending aorta', metin: 'The descending aorta, the continuation of the arch, lies behind the root. [[K5 s. 62]]' },
-      { x: 347, y: 536, ad: 'Vagus', metin: 'The left vagus passes behind the root. [[K5 s. 62]]' },
-      { x: 694, y: 485, ad: 'Phrenic nerve', metin: 'The left phrenic nerve runs in front of the root. [[K5 s. 62]]' },
-      { x: 492, y: 744, ad: 'Pulmonary ligament', metin: 'The pulmonary ligament lies below the left root. [[K5 s. 62]]' }
+      { x: 432, y: 465, ad: 'Left root', metin: 'In the root, the bronchus lies behind the pulmonary vessels. [[K5 s. 62]]' },
+      { x: 551, y: 118, ad: 'Aortic arch', metin: 'The aortic arch passes over the left root. [[K5 s. 62]]' },
+      { x: 274, y: 600, ad: 'Descending aorta', metin: 'The descending aorta, the continuation of the arch, lies behind the root. [[K5 s. 62]]' },
+      { x: 345, y: 551, ad: 'Vagus', metin: 'The left vagus passes behind the root. [[K5 s. 62]]' },
+      { x: 695, y: 520, ad: 'Phrenic nerve', metin: 'The left phrenic nerve runs in front of the root. [[K5 s. 62]]' },
+      { x: 493, y: 728, ad: 'Pulmonary ligament', metin: 'The pulmonary ligament lies below the left root. [[K5 s. 62]]' }
     ] }]
   });
 

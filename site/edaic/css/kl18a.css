@@ -7,8 +7,11 @@
 .kl18a-doz dt {font-weight:700; color:var(--c-clin); border-top:1px solid var(--line); padding-top:.85rem}
 .kl18a-doz dd {margin:.25rem 0 .85rem}
 .kl18a-sekil .seg {flex-wrap:wrap}
+[data-viz="kl18a_kse_res"]:has([data-g="0"][aria-pressed="true"]) .sk-cz-p circle {stroke-width:1.2}
 @media(max-width:560px) {
   .kl18a-sekil .sk-cz-p text {font-size:44px !important}
+  [data-viz="kl18a_kse_res"] .sk-cz-p text {font-size:32px !important}
+  [data-viz="kl18a_kse_res"]:has([data-g="0"][aria-pressed="true"]) .sk-cz-p text {font-size:10px !important}
 }
 .kl18a-nedenler {list-style:none; padding:0}
 .kl18a-nedenler li {display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; border-bottom:1px solid var(--line); padding-block:.25rem}

@@ -499,7 +499,7 @@
         { x: 345, y: 360, ad: 'Ulnar territory · palm', metin: 'Covers the medial palm, the fifth digit and the ulnar half of the fourth digit. [[K7 s. 1899]]' },
         { x: 648, y: 340, ad: 'Ulnar territory · dorsum of hand', metin: 'Supplies the ulnar side of the dorsum of the hand and the dorsal surfaces of the fifth digit and the ulnar half of the fourth digit. [[K7 s. 1899]]' },
         { x: 790, y: 320, ad: 'Superficial radial branch · dorsum of hand', metin: 'Covers the radial side of the dorsum of the hand and the proximal dorsal surfaces of the radial 3.5 digits. [[K7 s. 1900]]' },
-        { x: 800, y: 395, ad: 'Site of the subcutaneous field block', metin: 'An alternative to the radial nerve block: a subcutaneous field block can be performed on the dorsum of the hand, proximal to the bases of the thumb and index finger. [[K7 s. 1902–1903]]' }
+        { x: 844, y: 289, ad: 'Site of the subcutaneous field block', metin: 'An alternative to the radial nerve block: a subcutaneous field block can be performed on the dorsum of the hand, proximal to the bases of the thumb and index finger. [[K7 s. 1902–1903]]' }
       ]
     }]
   });

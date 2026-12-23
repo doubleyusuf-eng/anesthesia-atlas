@@ -55,12 +55,12 @@
       { x: 686, y: 554, ad: 'Vago', metin: 'El vago derecho discurre por detrás de la raíz. [[K5 s. 63]]' },
       { x: 531, y: 725, ad: 'Lig. pulmonar', metin: 'El ligamento pulmonar se extiende por debajo de la raíz derecha. [[K5 s. 63]]' }
     ] }, { ad: 'Raíz izq.', resim: '../img/anatomi/01e-hilus-sol.webp', en: 1024, boy: 936, noktalar: [
-      { x: 426, y: 419, ad: 'Raíz izq.', metin: 'En la raíz, el bronquio queda por detrás de los vasos pulmonares. [[K5 s. 62]]' },
-      { x: 551, y: 130, ad: 'Cayado aórt.', metin: 'El cayado aórtico pasa por encima de la raíz izquierda. [[K5 s. 62]]' },
-      { x: 280, y: 601, ad: 'Aorta desc.', metin: 'La aorta descendente, continuación del cayado, queda por detrás de la raíz. [[K5 s. 62]]' },
-      { x: 347, y: 536, ad: 'Vago', metin: 'El vago izquierdo pasa por detrás de la raíz. [[K5 s. 62]]' },
-      { x: 694, y: 485, ad: 'Nervio frénico', metin: 'El nervio frénico izquierdo discurre por delante de la raíz. [[K5 s. 62]]' },
-      { x: 492, y: 744, ad: 'Lig. pulmonar', metin: 'El ligamento pulmonar está por debajo de la raíz izquierda. [[K5 s. 62]]' }
+      { x: 432, y: 465, ad: 'Raíz izq.', metin: 'En la raíz, el bronquio queda por detrás de los vasos pulmonares. [[K5 s. 62]]' },
+      { x: 551, y: 118, ad: 'Cayado aórt.', metin: 'El cayado aórtico pasa por encima de la raíz izquierda. [[K5 s. 62]]' },
+      { x: 274, y: 600, ad: 'Aorta desc.', metin: 'La aorta descendente, continuación del cayado, queda por detrás de la raíz. [[K5 s. 62]]' },
+      { x: 345, y: 551, ad: 'Vago', metin: 'El vago izquierdo pasa por detrás de la raíz. [[K5 s. 62]]' },
+      { x: 695, y: 520, ad: 'Nervio frénico', metin: 'El nervio frénico izquierdo discurre por delante de la raíz. [[K5 s. 62]]' },
+      { x: 493, y: 728, ad: 'Lig. pulmonar', metin: 'El ligamento pulmonar está por debajo de la raíz izquierda. [[K5 s. 62]]' }
     ] }]
   });
 

@@ -598,15 +598,15 @@
     gorunumler: [{
       ad: 'Anatomy of the right neck', resim: '../img/klinik/23g-boyun.webp', en: 1024, boy: 687, kirp: [104, 0, 814, 687],
       noktalar: [
-        {x: 365, y: 358, ad: '1. Mastoid process', metin: 'This is the upper attachment of sternocleidomastoid; for the superficial block the midpoint of the muscle is determined from the mastoid–clavicle distance. [[K7 s. 1941–1942]]'},
-        {x: 450, y: 365, ad: '2. Posterior border of sternocleidomastoid', metin: 'The posterior border becomes prominent when the patient turns the head against resistance towards the operative side; the injection is made along this border. [[K7 s. 1942]]'},
+        {x: 348, y: 357, ad: '1. Mastoid process', metin: 'This is the upper attachment of sternocleidomastoid; for the superficial block the midpoint of the muscle is determined from the mastoid–clavicle distance. [[K7 s. 1941–1942]]'},
+        {x: 434, y: 386, ad: '2. Posterior border of sternocleidomastoid', metin: 'The posterior border becomes prominent when the patient turns the head against resistance towards the operative side; the injection is made along this border. [[K7 s. 1942]]'},
         {x: 492, y: 372, ad: '3. Common emergence point (midpoint)', metin: 'The cutaneous branches emerge from the posterior border of the muscle at about the midpoint between the mastoid and the clavicle. [[K7 s. 1941]]'},
-        {x: 410, y: 402, ad: '4. Lesser occipital nerve', metin: 'One of the four cutaneous branches; together the cutaneous branches supply the skin of the occiput. The course of the branch in the picture is schematic. [[K7 s. 1940–1941]]'},
-        {x: 380, y: 315, ad: '5. Greater auricular nerve', metin: 'One of the four cutaneous branches; together the cutaneous branches supply the skin of the jaw and neck. The course of the branch in the picture is schematic. [[K7 s. 1940–1941]]'},
+        {x: 390, y: 417, ad: '4. Lesser occipital nerve', metin: 'One of the four cutaneous branches; together the cutaneous branches supply the skin of the occiput. The course of the branch in the picture is schematic. [[K7 s. 1940–1941]]'},
+        {x: 407, y: 319, ad: '5. Greater auricular nerve', metin: 'One of the four cutaneous branches; together the cutaneous branches supply the skin of the jaw and neck. The course of the branch in the picture is schematic. [[K7 s. 1940–1941]]'},
         {x: 552, y: 248, ad: '6. Transverse cervical nerve', metin: 'One of the four cutaneous branches; it runs from the common point of emergence towards the muscle. The course of the branch in the picture is schematic. [[K7 s. 1940–1941]]'},
         {x: 660, y: 445, ad: '7. Supraclavicular nerves', metin: 'One of the four cutaneous branches; it passes over the clavicle to the skin of the shoulder and chest. The course of the branch in the picture is schematic. [[K7 s. 1940–1941]]'},
         {x: 520, y: 312, ad: '8. External jugular vein', metin: 'Identifying this vein, which crosses sternocleidomastoid, helps to avoid intravascular injection. [[K7 s. 1942]]'},
-        {x: 718, y: 300, ad: '9. Clavicle', metin: 'This is the lower bony boundary crossed by the supraclavicular branches; in clavicular procedures the superficial block provides analgesia. [[K7 s. 1941]]'}
+        {x: 727, y: 305, ad: '9. Clavicle', metin: 'This is the lower bony boundary crossed by the supraclavicular branches; in clavicular procedures the superficial block provides analgesia. [[K7 s. 1941]]'}
       ]
     }]
   });
