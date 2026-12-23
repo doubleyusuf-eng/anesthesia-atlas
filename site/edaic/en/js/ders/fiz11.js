@@ -528,9 +528,9 @@
     };
     const fazHesap = () => {
       const ilk4 = S > 0 ? Math.min(S, 500) : 150;
-      if (t < TE) return ease(t / TE) * 500 < 150 ? 0 : 1;
+      if (t < TE) return t < TE * easeTers(0.3) ? 0 : 1;
       if (t < TE + P1) return 2;
-      if (t < TE + P1 + TI) return ease((t - TE - P1) / TI) * 500 < ilk4 ? 3 : 4;
+      if (t < TE + P1 + TI) return t < TE + P1 + TI * easeTers(ilk4 / 500) ? 3 : 4;
       return S < 500 ? 4 : 3;
     };
     const ciz = () => {
@@ -580,7 +580,7 @@
       if (S === 0) { if (cap) { cap.innerHTML = cap0; cap._h = null; } return; }
       if (S < 350) yaz(cap, `<b>Snorkel ${S} mL.</b> At end-expiration the snorkel is filled with alveolar gas; the first ${S} mL of the next breath is this used gas: rebreathing. The fresh gas reaching the alveoli falls from 350 to ${350 - S} mL; to maintain alveolar ventilation, the tidal volume, and therefore minute ventilation, must be increased. [[K1 s. 47]]`);
       else if (S < 500) yaz(cap, `<b>Snorkel ${S} mL.</b> At end-expiration the 350 mL of the snorkel nearest the mouth contains alveolar gas, which is inspired at the start of the next breath; the fresh gas entering through the mouth then only fills the airway and does not reach the alveoli. All the gas entering the alveoli is used gas: low PO₂, high PCO₂; a risk of hypoxaemia and hypercapnia. [[K1 s. 47]]`);
-      else yaz(cap, '<b>Snorkel larger than the tidal volume.</b> The whole breath comes from inside the snorkel and atmospheric air never reaches the mouth. All the gas entering the alveoli is used alveolar gas: low PO₂, high PCO₂. The person becomes progressively more hypoxaemic. [[K1 s. 47]]');
+      else yaz(cap, '<b>Snorkel volume equals or exceeds tidal volume.</b> The entire breath comes from the snorkel. Atmospheric air never reaches the mouth. Only previously exhaled alveolar gas reaches the alveoli, with low PO₂ and high PCO₂. Hypoxaemia worsens progressively. [[K1 s. 47]]');
     };
     const okuB = () => {
       o('M').textContent = M + ' mL';

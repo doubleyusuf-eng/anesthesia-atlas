@@ -66,7 +66,7 @@ SAYFALAR['dersler/fizyoloji/28'] = {
     <div class="viz-head"><h3>Kardiyak siklus diyagramı: altı evreyi izleyin</h3></div>
     <div data-viz="f28_wiggers"></div>
     <p class="viz-cap" aria-live="polite"><b>1 · Yavaş ventriküler doluş.</b> Atriyal basınç ventrikül basıncından biraz yüksektir; AV kapaklar açıktır ve kan atriyumdan ventriküle yavaşça akar. İleri düğmesiyle evreleri izleyin. [[K1 s. 117]]</p>
-    <p class="viz-foot">Şematik model: siklus 0,8 s (HR 75/dk) [[K1 s. 119]]; basınç ölçeği kitaptaki şekle benzer, atriyal eğri sağ atriyumdur [[K1 s. 118]]; hacimler LVEDV 120 mL, LVESV 50 mL [[K1 s. 119]].</p>
+    <p class="viz-foot">Şematik model: siklus 0,8 s (HR 75/dk) [[K1 s. 119]]; mitral kapak için sol atriyum basıncı modellenmiştir. Kitaptaki eğri sağ atriyuma aittir [[K1 s. 118]]; hacimler LVEDV 120 mL, LVESV 50 mL [[K1 s. 119]].</p>
   </div>
   <div class="tbl-wrap" style="margin:14px 0">
     <table class="tbl">
@@ -148,13 +148,13 @@ SAYFALAR['dersler/fizyoloji/28'] = {
       <thead><tr><th></th><th>Kalp hızı</th><th>Ritim</th><th>SVR</th><th>Ayrıca</th></tr></thead>
       <tbody>
         <tr><th>Aort darlığı</th><td>düşük/normal, 50–70/dk: stenotik kapaktan sistolik ejeksiyona zaman</td><td>sinüs: AF LV doluşunu ağır bozar, kötü tolere edilir</td><td>ani düşüşlerden kaçın: CO görece sabit, hipotansiyon koroner perfüzyonu bozabilir</td><td>kitaba göre nöroaksiyel blok kontrendike; ilaçlar dikkatle titre edilir</td></tr>
-        <tr><th>Mitral darlığı</th><td>düşük/normal, 50–70/dk: stenotik kapaktan LV doluşuna zaman</td><td>sinüs: intraoperatif AF'de acil kardiyoversiyon</td><td>koru: CO görece sabit</td><td>hiperkarbi, asidoz, hipoksiden kaçın (pulmoner hipertansiyon)</td></tr>
+        <tr><th>Mitral darlığı</th><td>düşük/normal, 50–70/dk: stenotik kapaktan LV doluşuna zaman</td><td>sinüs ritmi korunur. AF hemodinamik instabiliteye yol açarsa acil kardiyoversiyon</td><td>koru: CO görece sabit</td><td>hiperkarbi, asidoz, hipoksiden kaçın (pulmoner hipertansiyon)</td></tr>
         <tr><th>Aort yetersizliği<br><span class="small muted">"dolu, hızlı, ileri"</span></th><td>yüksek/normal, 90–110/dk: kısa diyastol regürjitan fraksiyonu azaltır</td><td>—</td><td>düşük: ileri akım artar, regürjitan fraksiyon azalır</td><td>kontraktiliteyi koru</td></tr>
         <tr><th>Mitral yetersizliği</th><td>yüksek/normal, 90–110/dk: kitaba göre kısa diyastol regürjitan fraksiyonu azaltır</td><td>—</td><td>düşük: ileri akım korunur, regürjitan fraksiyon azalır</td><td>hiperkarbi, asidoz, hipoksiden kaçın (pulmoner hipertansiyon)</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="note plain" style="margin-top:12px"><b>Atlas notu.</b> Güncel uygulamada aort darlığında nöroaksiyel blok mutlak kontrendikasyon sayılmaz: ani SVR düşüşü yapan tek doz spinalden kaçınılır, yavaş titre edilen epidural ya da kombine spinal–epidural dikkatle kullanılabilir.</div>
+  <div class="note plain" style="margin-top:12px"><b>Atlas notu.</b> Kitap mitral darlığında intraoperatif AF için acil kardiyoversiyon önerir [[K1 s. 120]]. AHA 2025’e göre hızlı ventrikül yanıtlı AF hemodinamik instabiliteye yol açıyorsa acil elektriksel kardiyoversiyon gerekir. Stabil hastada karar klinik duruma bağlıdır.<br>Güncel uygulamada aort darlığında nöroaksiyel blok mutlak kontrendikasyon sayılmaz: ani SVR düşüşü yapan tek doz spinalden kaçınılır, yavaş titre edilen epidural ya da kombine spinal–epidural dikkatle kullanılabilir.</div>
   <div class="note plain" style="margin-top:12px"><b>Atlas notu.</b> Mitral yetersizliğinde geri akım diyastolde değil sistolde olur; yüksek/normal hızın yararı, bradikardide uzayan doluşla LV'nin aşırı genişleyip regürjitan hacmin artmasını önlemesidir.</div>
 </section>
 

@@ -178,14 +178,14 @@
     const cap = capY(el);
     const COf = pchip([40, 60, 75, 100, 120, 140, 150, 165, 180, 200], [3.4, 4.4, 5.25, 6.6, 7.4, 7.8, 7.6, 6.8, 5.6, 4.0]);
     const S = { hr: 70 };
-    const mdl = (hr) => { const T0 = 60 / hr, ts = 0.30 - 0.0006 * (hr - 75), td = T0 - ts, co = COf(hr); return { T0, ts, td, co, sv: (co * 1000) / hr }; };
-    const durum = (hr) => (hr < 58 ? 0 : hr < 98 ? 1 : hr <= 122 ? 2 : hr < 148 ? 3 : 4);
+    const mdl = (hr) => { const T0 = 60 / hr, ts = Math.min(0.30, 0.06 + 0.3 * T0), td = T0 - ts, co = COf(hr); return { T0, ts, td, co, sv: (co * 1000) / hr }; };
+    const durum = (hr) => (hr < 58 ? 0 : hr < 98 ? 1 : hr <= 122 ? 2 : hr <= 150 ? 3 : 4);
     const CAP = [
       (h) => `<b>Bradycardia, ${h}/min.</b> Diastole is long but the number of beats is small: CO falls. [[K1 s. 122]]`,
       (h) => `<b>Rest, ${h}/min.</b> Acetylcholine continuously released from vagal endings slows the sinus node through M2 receptors from 100–120 to 60–70/min; it is the parasympathetic limb that is tonically active on the heart. [[K1 s. 122]]`,
       (h) => `<b>Denervated heart, ${h}/min.</b> In the absence of autonomic influence, the basal rate of the SA node is 100–120/min. [[K1 s. 122]]`,
       (h) => `<b>Exercise, ${h}/min.</b> Vagal tone is withdrawn; noradrenaline from sympathetic endings and adrenaline from the adrenal medulla increase the rate through β1 receptors. CO increases up to about 140/min. [[K1 s. 122]]`,
-      (h) => `<b>Tachycardia, ${h}/min.</b> Diastolic filling time falls to ~0.15 s and below; because the ventricle fills only in diastole, SV and CO fall. In ventricular tachycardia this can cause ischaemia and reduce contractility further: a vicious circle. [[K1 s. 122]]`,
+      (h) => `<b>Tachycardia, ${h}/min.</b> Diastole lasts ${fmt(mdl(h).td, 2)} s in this model. As heart rate rises, filling time approaches 0.15 s and both SV and CO fall. In ventricular tachycardia this can cause ischaemia, further reducing contractility in a vicious circle. [[K1 s. 122]]`,
     ];
     el.innerHTML = `<div class="f29-sls">${sl('hr', 'Heart rate', 40, 200, 5, 70)}</div><div class="f29-ctl f29-seg">${dugmeler([[70, 'Rest 70'], [110, 'Denervated 110'], [140, 'Exercise 140'], [180, 'Tachycardia 180']], 'hz')}</div><div class="f29-fig"></div><p class="f29-oku" aria-live="off"></p>`;
     const fig = el.querySelector('.f29-fig'), oku = el.querySelector('.f29-oku'), inp = el.querySelector('input');
@@ -196,7 +196,7 @@
         : { W: 760, H: 350, bx0: 20, bx1: 360, by: 34, bh: 36, gx0: 450, gx1: 735, gy0: 300, gy1: 34, ay: 120, hk: 1.35 };
       let s = '';
       // siklus çubuğu
-      const bw = L.bx1 - L.bx0, kritik = m.td < 0.15;
+      const bw = L.bx1 - L.bx0, kritik = S.hr > 150;
       s += T(L.bx0, L.by - 10, 'A one-second window: successive cycles', 'f29-s');
       for (let t = 0; t < 1 - 1e-6; t += m.T0) {
         const a = L.bx0 + t * bw, b = L.bx0 + Math.min(1, t + m.ts) * bw, c = L.bx0 + Math.min(1, t + m.T0) * bw;

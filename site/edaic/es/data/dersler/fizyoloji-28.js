@@ -66,7 +66,7 @@ SAYFALAR['dersler/fizyoloji/28'] = {
     <div class="viz-head"><h3>Diagrama del ciclo cardiaco: siga las seis etapas</h3></div>
     <div data-viz="f28_wiggers"></div>
     <p class="viz-cap" aria-live="polite"><b>1 · Llenado ventricular lento.</b> La presión auricular es algo mayor que la ventricular; las válvulas AV están abiertas y la sangre pasa lentamente de la aurícula al ventrículo. Siga las etapas con el botón Siguiente. [[K1 s. 117]]</p>
-    <p class="viz-foot">Modelo esquemático: ciclo de 0,8 s (FC 75 lpm) [[K1 s. 119]]; la escala de presión se parece a la de la figura del libro y la curva auricular es la de la aurícula derecha [[K1 s. 118]]; volúmenes: VTDVI 120 mL, VTSVI 50 mL [[K1 s. 119]].</p>
+    <p class="viz-foot">Modelo esquemático: ciclo de 0,8 s (FC 75 lpm) [[K1 s. 119]]; se modela la presión de la aurícula izquierda para la válvula mitral. El libro muestra la presión de la aurícula derecha [[K1 s. 118]]; volúmenes: VTDVI 120 mL, VTSVI 50 mL [[K1 s. 119]].</p>
   </div>
   <div class="tbl-wrap" style="margin:14px 0">
     <table class="tbl">
@@ -148,13 +148,13 @@ SAYFALAR['dersler/fizyoloji/28'] = {
       <thead><tr><th></th><th>Frecuencia cardiaca</th><th>Ritmo</th><th>RVS</th><th>Además</th></tr></thead>
       <tbody>
         <tr><th>Estenosis aórtica</th><td>baja/normal, 50–70 lpm: tiempo para la eyección sistólica a través de la válvula estenótica</td><td>sinusal: la FA altera gravemente el llenado del VI y se tolera mal</td><td>evitar descensos bruscos: el GC es relativamente fijo y la hipotensión puede comprometer la perfusión coronaria</td><td>según el libro, el bloqueo neuroaxial está contraindicado; los fármacos se titulan con cuidado</td></tr>
-        <tr><th>Estenosis mitral</th><td>baja/normal, 50–70 lpm: tiempo para el llenado del VI a través de la válvula estenótica</td><td>sinusal: cardioversión urgente si aparece FA intraoperatoria</td><td>mantener: el GC es relativamente fijo</td><td>evitar hipercapnia, acidosis e hipoxia (hipertensión pulmonar)</td></tr>
+        <tr><th>Estenosis mitral</th><td>baja/normal, 50–70 lpm: tiempo para el llenado del VI a través de la válvula estenótica</td><td>mantener el ritmo sinusal. Cardioversión urgente si la FA causa inestabilidad hemodinámica</td><td>mantener: el GC es relativamente fijo</td><td>evitar hipercapnia, acidosis e hipoxia (hipertensión pulmonar)</td></tr>
         <tr><th>Insuficiencia aórtica<br><span class="small muted">«lleno, rápido, adelante»</span></th><td>alta/normal, 90–110 lpm: una diástole corta reduce la fracción regurgitante</td><td>—</td><td>baja: aumenta el flujo anterógrado y disminuye la fracción regurgitante</td><td>mantener la contractilidad</td></tr>
         <tr><th>Insuficiencia mitral</th><td>alta/normal, 90–110 lpm: según el libro, una diástole corta reduce la fracción regurgitante</td><td>—</td><td>baja: se mantiene el flujo anterógrado y disminuye la fracción regurgitante</td><td>evitar hipercapnia, acidosis e hipoxia (hipertensión pulmonar)</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> En la práctica actual, la estenosis aórtica no se considera una contraindicación absoluta para el bloqueo neuroaxial: se evita la raquianestesia en dosis única, que provoca un descenso brusco de la RVS, y puede usarse con cuidado una epidural titulada lentamente o una técnica combinada espinal–epidural.</div>
+  <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> El libro recomienda la cardioversión urgente ante la FA intraoperatoria en la estenosis mitral [[K1 s. 120]]. Según la AHA 2025, se requiere cardioversión eléctrica inmediata si la FA con respuesta ventricular rápida causa inestabilidad hemodinámica. En pacientes estables, la decisión depende del contexto clínico.<br>En la práctica actual, la estenosis aórtica no se considera una contraindicación absoluta para el bloqueo neuroaxial: se evita la raquianestesia en dosis única, que provoca un descenso brusco de la RVS, y puede usarse con cuidado una epidural titulada lentamente o una técnica combinada espinal–epidural.</div>
   <div class="note plain" style="margin-top:12px"><b>Nota del Atlas.</b> En la insuficiencia mitral el reflujo ocurre en la sístole y no en la diástole; la ventaja de una frecuencia alta/normal es que evita que, con bradicardia, el llenado prolongado dilate en exceso el VI y aumente el volumen regurgitante.</div>
 </section>
 

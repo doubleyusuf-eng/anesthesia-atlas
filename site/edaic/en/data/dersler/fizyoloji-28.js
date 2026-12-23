@@ -66,7 +66,7 @@ SAYFALAR['dersler/fizyoloji/28'] = {
     <div class="viz-head"><h3>The cardiac cycle diagram: follow the six stages</h3></div>
     <div data-viz="f28_wiggers"></div>
     <p class="viz-cap" aria-live="polite"><b>1 · Slow ventricular filling.</b> Atrial pressure is slightly higher than ventricular pressure; the AV valves are open and blood flows slowly from the atrium into the ventricle. Follow the stages with the Next button. [[K1 s. 117]]</p>
-    <p class="viz-foot">Schematic model: cycle 0.8 s (HR 75/min) [[K1 s. 119]]; the pressure scale is similar to that in the book, and the atrial trace shows right atrial pressure [[K1 s. 118]]; volumes LVEDV 120 mL, LVESV 50 mL [[K1 s. 119]].</p>
+    <p class="viz-foot">Schematic model: cycle 0.8 s (HR 75/min) [[K1 s. 119]]; left atrial pressure is modelled for the mitral valve. The book shows right atrial pressure [[K1 s. 118]]; volumes LVEDV 120 mL, LVESV 50 mL [[K1 s. 119]].</p>
   </div>
   <div class="tbl-wrap" style="margin:14px 0">
     <table class="tbl">
@@ -148,13 +148,13 @@ SAYFALAR['dersler/fizyoloji/28'] = {
       <thead><tr><th></th><th>Heart rate</th><th>Rhythm</th><th>SVR</th><th>Also</th></tr></thead>
       <tbody>
         <tr><th>Aortic stenosis</th><td>low/normal, 50–70/min: time for systolic ejection through the stenotic valve</td><td>sinus: AF severely impairs LV filling and is poorly tolerated</td><td>avoid sudden falls: CO is relatively fixed, and hypotension can impair coronary perfusion</td><td>according to the book neuraxial block is contraindicated; titrate drugs carefully</td></tr>
-        <tr><th>Mitral stenosis</th><td>low/normal, 50–70/min: time for LV filling through the stenotic valve</td><td>sinus: urgent cardioversion for intraoperative AF</td><td>maintain: CO is relatively fixed</td><td>avoid hypercarbia, acidosis and hypoxia (pulmonary hypertension)</td></tr>
+        <tr><th>Mitral stenosis</th><td>low/normal, 50–70/min: time for LV filling through the stenotic valve</td><td>maintain sinus rhythm. Urgent cardioversion if AF causes haemodynamic instability</td><td>maintain: CO is relatively fixed</td><td>avoid hypercarbia, acidosis and hypoxia (pulmonary hypertension)</td></tr>
         <tr><th>Aortic regurgitation<br><span class="small muted">"full, fast, forward"</span></th><td>high/normal, 90–110/min: a short diastole reduces the regurgitant fraction</td><td>—</td><td>low: forward flow increases, regurgitant fraction falls</td><td>maintain contractility</td></tr>
         <tr><th>Mitral regurgitation</th><td>high/normal, 90–110/min: according to the book, a short diastole reduces the regurgitant fraction</td><td>—</td><td>low: forward flow is maintained, regurgitant fraction falls</td><td>avoid hypercarbia, acidosis and hypoxia (pulmonary hypertension)</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="note plain" style="margin-top:12px"><b>Atlas note.</b> In current practice neuraxial block is not considered absolutely contraindicated in patients with aortic stenosis: a single-shot spinal that causes a sudden fall in SVR is avoided, but a slowly titrated epidural or a combined spinal–epidural can be used with care.</div>
+  <div class="note plain" style="margin-top:12px"><b>Atlas note.</b> The book recommends urgent cardioversion for intraoperative AF in mitral stenosis [[K1 s. 120]]. AHA 2025 recommends immediate electrical cardioversion when AF with a rapid ventricular response causes haemodynamic instability. In stable patients, the decision depends on the clinical context.<br>In current practice neuraxial block is not considered absolutely contraindicated in patients with aortic stenosis: a single-shot spinal that causes a sudden fall in SVR is avoided, but a slowly titrated epidural or a combined spinal–epidural can be used with care.</div>
   <div class="note plain" style="margin-top:12px"><b>Atlas note.</b> In mitral regurgitation the backflow occurs in systole, not in diastole; the benefit of a high/normal rate is that it prevents the LV from over-distending with the longer filling of bradycardia, which would increase the regurgitant volume.</div>
 </section>
 

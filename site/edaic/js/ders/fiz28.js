@@ -65,18 +65,17 @@
   ];
   const evreOf = (t) => { for (let i = 0; i < 6; i++) if (t < EV[i].t1) return i; return 5; };
   const orta = (i) => (EV[i].t0 + EV[i].t1) / 2;
-  // LV 0,28 s düğümü 6 → 5,5 mmHg (atriyal eğriyi 0,28 yerine ≈ 0,29 s'de, S1'e yakın kessin diye; raporda belirtildi)
-  const LV = mono([[0, 2.5], [0.18, 3.5], [0.25, 5.5], [0.28, 5.5], [0.30, 7], [0.35, 80], [0.45, 120], [0.55, 110], [0.60, 100], [0.665, 6.5], [0.72, 2], [0.80, 2.5]]);
+  // Wiggers sol kalbi gösterir. Mitral geçişleri LA ve LV eğrilerinin ortak düğümleridir.
+  const T_MK = EV[2].t0, T_MA = EV[5].t0;
+  const LA = mono([[0, 4], [0.18, 5], [0.25, 9], [T_MK, 8], [0.33, 8.7], [0.42, 3], [0.60, 6], [T_MA, 8], [0.74, 3], [0.80, 4]]);
+  const LV = mono([[0, 3], [0.18, 4], [0.25, 6], [T_MK, 8], [0.35, 80], [0.45, 120], [0.55, 110], [0.60, 100], [T_MA, 8], [0.72, 2], [0.80, 3]]);
   const AO = mono([[0, 88], [0.18, 84], [0.30, 81], [0.35, 80], [0.45, 118], [0.55, 108], [0.60, 100], [0.61, 96], [0.63, 101], [0.80, 88]]);
-  const ATR = mono([[0, 3], [0.18, 4], [0.25, 7], [0.28, 6], [0.30, 5], [0.33, 5.5], [0.42, 0], [0.60, 5], [0.665, 7], [0.74, 2], [0.80, 3]]);
+  const ATR = mono([[0, 3], [0.18, 4], [0.25, 7], [0.28, 6], [0.30, 5], [0.33, 5.5], [0.42, 0], [0.60, 5], [0.67, 7], [0.74, 2], [0.80, 3]]);
   const VOL = mono([[0, 100], [0.18, 113], [0.30, 120], [0.35, 120], [0.45, 75], [0.60, 50], [0.67, 50], [0.80, 100]]);
   const gauss = (t, m, s) => Math.exp(-((t - m) * (t - m)) / (2 * s * s));
   const EKG = (t) => 0.13 * gauss(t, 0.2, 0.017) - 0.1 * gauss(t, 0.278, 0.004) + 1 * gauss(t, 0.29, 0.0045) - 0.22 * gauss(t, 0.302, 0.004) + 0.26 * gauss(t, 0.53, 0.026);
-  const kes = (f, a, b) => { let fa = f(a); for (let i = 0; i < 50; i++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } return (a + b) / 2; };
-  const T_MK = kes((t) => LV(t) - ATR(t), 0.25, 0.31); // mitral kapanır (LV > atriyum)
-  const T_MA = kes((t) => LV(t) - ATR(t), 0.61, 0.70); // mitral açılır (atriyum > LV)
   const avAcik = (t) => t < T_MK || t >= T_MA;
-  const slAcik = (t) => t >= 0.35 && t < 0.60;
+  const slAcik = (t) => t >= EV[3].t0 && t < EV[3].t1;
 
   /* kapak yaprağı ucu: post (px,py), merkeze yön dx (±1), akım yönü ny (±1), uzunluk L, açı θ (0 kapalı) */
   const yaprak = (px, py, dx, ny, L, th) => { const q = (th * Math.PI) / 180; return [px + dx * L * Math.cos(q), py + ny * L * Math.sin(q)]; };
@@ -92,8 +91,7 @@
     '<b>İzovolümetrik gevşeme · diyastol.</b> Semilüner kapaklar kapanmıştır; ventrikül basıncı atriyumunkinin altına inene kadar hacim değişmez. [[K1 s. 119]]',
     '<b>Hızlı ventriküler doluş · diyastol.</b> Atriyal basınç ventrikülünkini aşınca AV kapaklar açılır; ventrikül hâlâ gevşediği için kan hızla akar. [[K1 s. 119]]',
   ];
-  const HK_AV = [true, true, false, false, false, true];
-  const HK_SL = [false, false, false, true, false, false];
+  const HK_AV = EV.map(e => avAcik(e.t0)), HK_SL = EV.map(e => slAcik(e.t0));
 
   VIZ.f28_halka = (el) => {
     const cap = capOf(el);
@@ -130,7 +128,6 @@
           <text class="f28-hk-alt" x="${cx}" y="${cy + 28}" text-anchor="middle">1 siklus = 0,8 s</text>
           <line class="f28-hk-ibre" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - ri}"/>
           <circle class="f28-hk-uc" cx="${cx}" cy="${cy - r}" r="7"/>
-          <circle class="f28-hk-mrk2" cx="${cx}" cy="${cy}" r="4"/>
         </g>
         <g class="f28-hk-kart" aria-hidden="true">
           <rect class="f28-kart" x="${kx - 14}" y="${ky - 30}" width="${dar ? 306 : 284}" height="${dar ? 222 : 234}" rx="12"/>
@@ -154,10 +151,11 @@
       const kpAyar = (g, acik) => { const [a, b] = g.querySelectorAll('.f28-kp-y'); a.setAttribute('x2', acik ? 8 : 19); a.setAttribute('y2', acik ? 17 : 0); b.setAttribute('x2', acik ? 32 : 21); b.setAttribute('y2', acik ? 17 : 0); g.classList.toggle('acik', acik); };
       let cur = -1;
       const render = () => {
-        const a = ang(st.t), [px, py] = pt(r, a), [qx, qy] = pt(ri - 12, a);
+        const a = ang(st.t), [px, py] = pt(ri - 10, a), [qx, qy] = pt(ri - 30, a);
+        ibre.setAttribute('x1', f1(px)); ibre.setAttribute('y1', f1(py));
         ibre.setAttribute('x2', f1(qx)); ibre.setAttribute('y2', f1(qy));
         uc.setAttribute('cx', f1(px)); uc.setAttribute('cy', f1(py));
-        sayac.textContent = `t = ${vir(st.t, 2)} s`;
+        sayac.textContent = `t = ${vir(st.t, 3)} s`;
         const i = evreOf(st.t);
         if (i === cur) return;
         cur = i;
@@ -191,8 +189,8 @@
     '<b>1 · Yavaş ventriküler doluş.</b> Atriyal basınç ventrikül basıncından biraz yüksektir; AV kapaklar açıktır ve kan atriyumdan ventriküle yavaşça akar. İleri düğmesiyle evreleri izleyin. [[K1 s. 117]]',
     '<b>2 · Atriyal kasılma.</b> SA düğümün pacemaker hücreleri kendiliğinden depolarize olur; uyarı atriyumlara hızla yayılır (P dalgası) ve atriyumlar kasılır. Atriyal itki istirahatte doluşun yalnız %10\'udur; basınç kapaksız venlere geri iletilir: a dalgası. Bu evrenin sonundaki hacim diyastol sonu hacmidir (LVEDV 120 mL). [[K1 s. 117, 119]]',
     '<b>3 · İzovolümetrik kasılma.</b> Uyarı AV düğüm ve His–Purkinje sistemiyle ventriküllere yayılır (QRS). Ventrikül basıncı atriyumunkini aşınca AV kapaklar kapanır: S1 (mitral triküspitten biraz önce). Semilüner kapaklar henüz kapalıdır: basınç hızla yükselir, hacim değişmez; yükselişin eğimi kontraktiliteyi yansıtır. Kapağın atriyuma bombeleşmesi c dalgasıdır. [[K1 s. 117–118]]',
-    '<b>4 · Ejeksiyon.</b> Ventrikül basıncı aort ve pulmoner arterinkini (burada ≈ 80 mmHg) aşınca semilüner kapaklar açılır. Akım önce hızlıdır; miyositler repolarize olmaya başlayınca (T dalgası) kuvvet azalır. Ventrikül triküspit kapağı aşağı çeker: x inişi. Hacim 120 mL\'den 50 mL\'ye iner (SV 70 mL). [[K1 s. 118–119]]',
-    '<b>5 · İzovolümetrik gevşeme.</b> Ventrikül basıncı aortunkinin altına inince semilüner kapaklar kapanır: S2 (aort pulmonerden biraz önce) ve aort eğrisinde dikrotik çentik. Kalan hacim sistol sonu hacmidir (LVESV 50 mL). Basıncın atriyumunkinin altına inmesi kısa sürer; bu sırada venöz dönüş atriyal basıncı yükseltir: v dalgası. [[K1 s. 118–119]]',
+    '<b>4 · Ejeksiyon.</b> Sol ventrikül basıncı aort basıncını (burada ≈ 80 mmHg) aşınca aort kapağı açılır. Akım önce hızlıdır; miyositler repolarize olmaya başlayınca (T dalgası) kuvvet azalır. AV kapak düzlemi aşağı inerken atriyal basınç düşer (x inişi). Hacim 120 mL\'den 50 mL\'ye iner (SV 70 mL). [[K1 s. 118–119]]',
+    '<b>5 · İzovolümetrik gevşeme.</b> Sol ventrikül basıncı aort basıncının altına inince aort kapağı kapanır ve dikrotik çentik oluşur. S2’de aort bileşeni pulmoner bileşenden biraz önce gelir. Kalan hacim sistol sonu hacmidir (LVESV 50 mL). Basıncın atriyumunkinin altına inmesi kısa sürer; bu sırada venöz dönüş atriyal basıncı yükseltir: v dalgası. [[K1 s. 118–119]]',
     '<b>6 · Hızlı ventriküler doluş.</b> Atriyal basınç ventrikülünkini aşınca AV kapaklar açılır. Ventrikül hâlâ gevşediği için basıncı düşmeyi sürdürür ve kan hızla dolar; atriyal basınç düşer: y inişi. Sonra yavaş doluşla siklus yeniden başlar. [[K1 s. 119]]',
   ];
 
@@ -203,16 +201,16 @@
     <rect class="f28-kl-ao" x="104" y="6" width="34" height="${KB - 6}"/>
     <ellipse class="f28-kl-la" cx="50" cy="64" rx="46" ry="42"/>
     <line class="f28-kl-ok f28-kl-okd" x1="50" y1="58" x2="50" y2="146" marker-end="url(#${okId})"/>
-    <line class="f28-kl-ok f28-kl-oke" x1="121" y1="214" x2="121" y2="26" marker-end="url(#${okId})"/>
+    <line class="f28-kl-ok f28-kl-oke" x1="121" y1="151" x2="121" y2="26" marker-end="url(#${okId})"/>
     <g class="f28-kl-mv"><line class="f28-kl-y" x1="28" y1="${KB}"/><line class="f28-kl-y" x1="72" y1="${KB}"/><circle class="f28-kl-p" cx="28" cy="${KB}" r="3.5"/><circle class="f28-kl-p" cx="72" cy="${KB}" r="3.5"/></g>
     <g class="f28-kl-av"><line class="f28-kl-y" x1="104" y1="${KB}"/><line class="f28-kl-y" x1="138" y1="${KB}"/><circle class="f28-kl-p" cx="104" cy="${KB}" r="3.5"/><circle class="f28-kl-p" cx="138" cy="${KB}" r="3.5"/></g>
     <text class="f28-kl-t" x="50" y="${dar ? 50 : 46}" text-anchor="middle">${dar ? 'LA' : 'Sol atriyum'}</text>
     <text class="f28-kl-t" x="${dar ? 76 : 83}" y="${dar ? 176 : 170}" text-anchor="middle">${dar ? 'LV' : 'Sol ventrikül'}</text>
-    <text class="f28-kl-sabit" x="${dar ? 76 : 83}" y="${dar ? 206 : 190}" text-anchor="middle">hacim sabit</text>
+    <text class="f28-kl-sabit" x="83" y="${dar ? 253 : 280}" text-anchor="middle">hacim sabit</text>
     <text class="f28-kl-t f28-kl-tao" x="144" y="${dar ? 34 : 26}">${dar ? 'Ao' : 'Aort'}</text>`;
   const kalpAyar = (g, t) => {
     const v = VOL(t), s = 0.7 + (0.3 * (v - 50)) / 70, i = evreOf(t);
-    g.querySelector('.f28-kl-lv').setAttribute('transform', `translate(83 ${KB}) scale(${s.toFixed(3)}) translate(-83 -${KB})`);
+    g.querySelector('.f28-kl-lv').setAttribute('transform', `translate(83 ${KB}) scale(1 ${s.toFixed(3)}) translate(-83 -${KB})`);
     const av = avAcik(t), sl = slAcik(t);
     const [m1, m2] = g.querySelectorAll('.f28-kl-mv .f28-kl-y'), [a1, a2] = g.querySelectorAll('.f28-kl-av .f28-kl-y');
     const set = (ln, p) => { ln.setAttribute('x2', f1(p[0])); ln.setAttribute('y2', f1(p[1])); };
@@ -240,7 +238,7 @@
       const Zy = (p) => G.Z[1] - (p / 12) * (G.Z[1] - G.Z[0]);
       const Vy = (v) => G.V[1] - ((v - 40) / 90) * (G.V[1] - G.V[0]);
       const Ey = (e) => G.E[1] - 6 - e * (G.E[1] - G.E[0] - 10);
-      const egri = (f, Y, t0 = 0, t1 = SIK, n = 260) => { let d = ''; for (let j = 0; j <= n; j++) { const t = t0 + ((t1 - t0) * j) / n; d += (j ? 'L' : 'M') + f1(X(t)) + ' ' + f1(Y(f(t))); } return d; };
+      const egri = (f, Y, t0 = 0, t1 = SIK, n = 400) => { let d = ''; for (let j = 0; j <= n; j++) { const t = t0 + ((t1 - t0) * j) / n; d += (j ? 'L' : 'M') + f1(X(t)) + ' ' + f1(Y(f(t))); } return d; };
       const tid = yeniId('tarama'), cid = yeniId('kirp'), oid = yeniId('ok');
       const bTop = G.bant + 6, bBot = G.ax;
       // evre bantları
@@ -282,9 +280,9 @@
       isr += nok(T_MK, Zy(LV(T_MK))) + lb(X(0.345) + 9, G.Z[0] + (dar ? 16 : 17), dar ? 'M kapanır' : 'mitral kapanır', 'start');
       isr += nok(T_MA, Zy(LV(T_MA))) + (dar ? lb(G.x1, G.Z[0] + 16, 'M açılır', 'end') : lb(X(0.70) + 2, G.Z[0] + 17, 'mitral açılır', 'start'));
       // a c x v y
-      [['a', 0.25, 7, -1], ['c', 0.33, 5.5, -1], ['x', 0.42, 0, 1], ['v', 0.665, 7, -1], ['y', 0.74, 2, 1]].forEach(([h, t, p, s]) => {
+      [['a', 0.25, -1], ['c', 0.33, -1], ['x', 0.42, 1], ['v', T_MA, -1], ['y', 0.74, 1]].forEach(([h, t, s]) => {
         const xx = X(t) + (h === 'x' ? 10 : h === 'v' && dar ? -10 : 0);
-        isr += lb(xx, Zy(p) + (s < 0 ? -7 : 15) - (h === 'x' ? 4 : 0), h, 'middle', 'h');
+        isr += lb(xx, Zy(LA(t)) + (s < 0 ? -7 : 15) - (h === 'x' ? 4 : 0), h, 'middle', 'h');
       });
       // hacim etiketleri
       isr += `<line class="f28-w-kes" x1="${G.x0}" x2="${f1(X(0.35))}" y1="${f1(Vy(120))}" y2="${f1(Vy(120))}"/>` + lb(G.x0 + 5, Vy(120) - 5, dar ? 'LVEDV 120' : 'LVEDV 120 mL', 'start', 'v');
@@ -300,14 +298,14 @@
       isr += lb(X(0.3) - 6, G.S[1] - 6, 'S1', 'end', 'sn') + lb(X(0.315) + 6, G.S[1] - 6, 'M1 T1', 'start', 'm');
       isr += lb(X(0.6) - 6, G.S[1] - 6, 'S2', 'end', 'sn') + lb(X(0.615) + 6, G.S[1] - 6, 'A2 P2', 'start', 'm');
       // eğriler
-      const crv = `<path class="f28-c-ao" d="${egri(AO, Py)}"/><path class="f28-c-atr" d="${egri(ATR, Py)}"/><path class="f28-c-lv" d="${egri(LV, Py)}"/>
-        <g clip-path="url(#${cid})"><path class="f28-c-atr" d="${egri(ATR, Zy)}"/><path class="f28-c-lv" d="${egri(LV, Zy)}"/></g>
+      const crv = `<path class="f28-c-ao" d="${egri(AO, Py)}"/><path class="f28-c-atr" d="${egri(LA, Py)}"/><path class="f28-c-lv" d="${egri(LV, Py)}"/>
+        <g clip-path="url(#${cid})"><path class="f28-c-atr" d="${egri(LA, Zy)}"/><path class="f28-c-lv" d="${egri(LV, Zy)}"/></g>
         <path class="f28-c-vol" d="${egri(VOL, Vy)}"/><path class="f28-c-ekg" d="${egri(EKG, Ey, 0, SIK, 400)}"/>
         ${dar ? '' : `<text class="f28-w-ad ao" x="${G.x1 + 5}" y="${f1(Py(AO(0.8)) + 4)}">Aort</text>`}
         <text class="f28-w-ad lv" x="${f1(X(0.345) - 6)}" y="${f1(Py(dar ? 104 : 100))}" text-anchor="end">${dar ? 'LV' : 'Sol ventrikül'}</text>
         ${dar ? `<text class="f28-w-ad ao" x="${f1(X(0.1))}" y="${f1(Py(88) - 7)}" text-anchor="middle">Aort</text>` : ''}`;
       // kalp + sağ sütun
-      const kalpTr = dar ? 'translate(10 6) scale(0.64)' : 'translate(728 44)';
+      const kalpTr = dar ? 'translate(10 6) scale(0.64)' : 'translate(741 34)';
       const sx = dar ? 128 : 726;
       const yaz = dar
         ? `<text class="f28-w-ead" x="${sx}" y="26"></text><text class="f28-w-efaz" x="${sx}" y="48"></text>
@@ -339,7 +337,7 @@
         <button type="button" class="btn ghost" data-a="ileri">İleri ▶</button>
         <div class="f28-nok" role="group" aria-label="Evre seç">${EV.map((e, i) => `<button type="button" data-i="${i}" aria-label="${i + 1} · ${e.ad}" aria-pressed="false">${i + 1}</button>`).join('')}</div>
       </div>
-      <div class="f28-lej" aria-hidden="true"><span style="--k:var(--c-clin)"><i></i>Aort</span><span style="--k:var(--accent)"><i></i>Sol ventrikül</span><span style="--k:var(--c-basic)"><i></i>Atriyum</span><span style="--k:var(--ok)"><i></i>LV hacmi</span></div>`;
+      <div class="f28-lej" aria-hidden="true"><span style="--k:var(--c-clin)"><i></i>Aort</span><span style="--k:var(--accent)"><i></i>Sol ventrikül</span><span style="--k:var(--c-basic)"><i></i>Sol atriyum</span><span style="--k:var(--ok)"><i></i>LV hacmi</span></div>`;
       const svg = el.querySelector('svg'), kl = svg.querySelector('.f28-kl'), iml = svg.querySelector('.f28-w-iml');
       const q = (s) => svg.querySelector(s);
       const d = { ao: q('.f28-w-d.ao'), lv: q('.f28-w-d.lv'), atr: q('.f28-w-d.atr'), lvz: q('.f28-w-d.lvz'), vol: q('.f28-w-d.vol') };
@@ -348,16 +346,16 @@
       const tx = (s, v) => { const n = q(`[data-o="${s}"]`); if (n) n.textContent = v; };
       let sonI = -1;
       const render = () => {
-        const t = st.t, x = X(t), lv = LV(t), ao = AO(t), at = ATR(t), vo = VOL(t);
+        const t = st.t, x = X(t), lv = LV(t), ao = AO(t), at = LA(t), vo = VOL(t);
         iml.setAttribute('x1', f1(x)); iml.setAttribute('x2', f1(x));
         pos(d.ao, x, Py(ao)); pos(d.lv, x, Py(lv)); pos(d.atr, x, Zy(at)); pos(d.vol, x, Vy(vo));
         pos(d.lvz, x, Zy(Math.min(lv, 12))); d.lvz.style.opacity = lv <= 12 ? 1 : 0;
         kalpAyar(kl, t);
         const R = Math.round;
-        if (dar) tx('oku', `t ${vir(t, 2)} s · LV ${R(lv)} · Ao ${R(ao)} · Atr ${R(at)} mmHg · ${R(vo)} mL`);
-        else { tx('t', `t = ${vir(t, 2)} s`); tx('lv', `LV ${R(lv)} mmHg`); tx('ao', `Aort ${R(ao)} mmHg`); tx('atr', `Atriyum ${R(at)} mmHg`); tx('vol', `Hacim ${R(vo)} mL`); }
-        tx('mv', `${dar ? 'Mitral' : 'Mitral (triküspit)'}: ${avAcik(t) ? 'açık' : 'kapalı'}`);
-        tx('av', `${dar ? 'Aort kapağı' : 'Aort (pulmoner)'}: ${slAcik(t) ? 'açık' : 'kapalı'}`);
+        if (dar) tx('oku', `t ${vir(t, 3)} s · LV ${R(lv)} · Ao ${R(ao)} · Atr ${R(at)} mmHg · ${R(vo)} mL`);
+        else { tx('t', `t = ${vir(t, 3)} s`); tx('lv', `LV ${R(lv)} mmHg`); tx('ao', `Aort ${R(ao)} mmHg`); tx('atr', `Atriyum ${R(at)} mmHg`); tx('vol', `Hacim ${R(vo)} mL`); }
+        tx('mv', avAcik(t) ? 'Mitral açık' : 'Mitral kapalı');
+        tx('av', slAcik(t) ? 'Aort kapağı açık' : 'Aort kapağı kapalı');
         const i = st.cur;
         if (i !== sonI) {
           sonI = i;
@@ -399,15 +397,15 @@
      3 · a, c, x, v, y ve S1, S2, S3
      ===================================================================== */
   const DL = {
-    a: { cap: '<b>a dalgası.</b> Atriyal kasılmanın basıncı, kapakları olmadığı için venae cavae ve pulmoner venlere geri iletilir. Başka bir dalgaya ya da sese dokunun. [[K1 s. 117]]', bant: [1], seg: [0.18, 0.29], k: 'Triküspit (mitral) · açık', ust: 'atriyum', alt: 'ventrikül', th0: 70, th: 70, ok: [60, 40, 60, 8], h: 'Atriyum kasılır; basınç kapaksız venlere geri iletilir (yukarı ok).' },
-    c: { cap: '<b>c dalgası · izovolümetrik kasılma.</b> Artan sağ ventrikül basıncı triküspit kapağı sağ atriyuma doğru bombeleştirir; solda mitral kapak sol atriyuma bombeleşir. [[K1 s. 118]]', bant: [2], seg: [0.29, 0.36], k: 'Triküspit (mitral) · kapalı', ust: 'atriyum', alt: 'ventrikül', th0: 0, th: -28, ok: [60, 62, 60, 34], h: 'Kapalı kapak, artan ventrikül basıncıyla atriyuma doğru bombeleşir.' },
+    a: { cap: '<b>a dalgası.</b> Atriyal kasılmanın basıncı, kapakları olmadığı için venae cavae ve pulmoner venlere geri iletilir. Başka bir dalgaya ya da sese dokunun. [[K1 s. 117]]', bant: [1], seg: [0.18, T_MK], k: 'Triküspit (mitral) · açık', ust: 'atriyum', alt: 'ventrikül', th0: 70, th: 70, ok: [60, 40, 60, 8], h: 'Atriyum kasılır; basınç kapaksız venlere geri iletilir (yukarı ok).' },
+    c: { cap: '<b>c dalgası · izovolümetrik kasılma.</b> Artan sağ ventrikül basıncı triküspit kapağı sağ atriyuma doğru bombeleştirir; solda mitral kapak sol atriyuma bombeleşir. [[K1 s. 118]]', bant: [2], seg: [T_MK, 0.35], k: 'Triküspit (mitral) · kapalı', ust: 'atriyum', alt: 'ventrikül', th0: 0, th: -28, ok: [60, 62, 60, 34], h: 'Kapalı kapak, artan ventrikül basıncıyla atriyuma doğru bombeleşir.' },
     x: { cap: '<b>x inişi · ejeksiyon.</b> Sağ ventrikül kasılması triküspit kapağı aşağı çeker; sağ atriyum uzar, basıncı sıfıra düşer ve atriyum hızla kanla dolar. [[K1 s. 118]]', bant: [3], seg: [0.35, 0.47], k: 'Triküspit · kapalı', ust: 'atriyum', alt: 'ventrikül', th0: 0, th: 0, dy: 12, ok: [60, 50, 60, 76], h: 'Kasılan ventrikül kapalı kapağı aşağı çeker; atriyum uzar, basıncı düşer.' },
-    v: { cap: '<b>v dalgası · geç sistol ve izovolümetrik gevşeme.</b> Akciğerlerden ve venae cavae\'den gelen venöz dönüş, AV kapaklar kapalıyken atriyal basıncı yavaşça yükseltir. [[K1 s. 119]]', bant: [3, 4], seg: [0.47, 0.665], k: 'Triküspit (mitral) · kapalı', ust: 'atriyum', alt: 'ventrikül', th0: 0, th: 0, ok: [60, 4, 60, 36], h: 'Venöz dönüş, kapalı kapağın üstünde atriyumu doldurur (aşağı ok).' },
-    y: { cap: '<b>y inişi · hızlı doluş.</b> Atriyal basınç ventrikülünkini aşınca AV kapaklar açılır ve kan ventriküle akar; atriyal basınç düşer. [[K1 s. 119]]', bant: [5], seg: [0.665, 0.8], k: 'Triküspit (mitral) · açılır', ust: 'atriyum', alt: 'ventrikül', th0: 0, th: 70, ok: [60, 22, 60, 76], h: 'Kapak açılır; kan ventriküle akar, atriyal basınç düşer.' },
+    v: { cap: '<b>v dalgası · geç sistol ve izovolümetrik gevşeme.</b> Akciğerlerden ve venae cavae\'den gelen venöz dönüş, AV kapaklar kapalıyken atriyal basıncı yavaşça yükseltir. [[K1 s. 119]]', bant: [3, 4], seg: [0.47, 0.67], k: 'Triküspit (mitral) · kapalı', ust: 'atriyum', alt: 'ventrikül', th0: 0, th: 0, ok: [60, 4, 60, 36], h: 'Venöz dönüş, kapalı kapağın üstünde atriyumu doldurur (aşağı ok).' },
+    y: { cap: '<b>y inişi · hızlı doluş.</b> Atriyal basınç ventrikülünkini aşınca AV kapaklar açılır ve kan ventriküle akar; atriyal basınç düşer. [[K1 s. 119]]', bant: [5], seg: [0.67, 0.8], k: 'Triküspit (mitral) · açılır', ust: 'atriyum', alt: 'ventrikül', th0: 0, th: 70, ok: [60, 22, 60, 76], h: 'Kapak açılır; kan ventriküle akar, atriyal basınç düşer.' },
     S1: { cap: '<b>S1 · AV kapakların kapanması.</b> Ventrikül basıncı atriyumunkini aşınca kapanırlar; mitral kapak triküspitten biraz önce kapandığı için S1 çiftlenir. [[K1 s. 117]]', bant: [2], k: 'Mitral, sonra triküspit · kapanır', ust: 'atriyum', alt: 'ventrikül', th0: 70, th: 0, h: 'AV kapaklar kapanır: önce M1, hemen ardından T1.' },
-    S2: { cap: '<b>S2 · semilüner kapakların kapanması.</b> Ventrikül basıncı aort ve pulmoner arterinkinin altına inince kapanırlar; aort kapağı pulmonerden biraz önce kapanır. İnspirasyonu açın. [[K1 s. 118]]', bant: [4], k: 'Aort, sonra pulmoner · kapanır', ust: 'arter', alt: 'ventrikül', sl: true, th0: -70, th: 0, h: 'Semilüner kapaklar kapanır: önce A2, ardından P2.' },
-    S2i: { cap: '<b>Fizyolojik S2 çiftlenmesi.</b> İnspirasyon, aort ve pulmoner kapağın kapanması arasındaki farkı, özellikle gençlerde, belirginleştirir: A2 ile P2 ayrılır. [[K1 s. 118]]', bant: [4], k: 'Aort, sonra pulmoner · kapanır', ust: 'arter', alt: 'ventrikül', sl: true, th0: -70, th: 0, h: 'İnspirasyonda pulmoner kapak daha geç kapanır: A2–P2 aralığı genişler.' },
-    cen: { cap: '<b>Dikrotik çentik · aort kapağının kapanması.</b> Kitaba göre kapağın ve aortun elastik geri tepmesinin yaptığı pozitif bir sapmadır; sayfadaki Atlas notu ayrıntıyı verir. [[K1 s. 118]]', bant: [4], aseg: [0.59, 0.65], k: 'Aort kapağı · kapanır', ust: 'aort', alt: 'sol ventrikül', sl: true, th0: -70, th: 0, h: 'Kapak kapanır; kapağın ve aortun elastik geri tepmesi küçük bir dalga yapar.' },
+    S2: { cap: '<b>S2 · semilüner kapakların kapanması.</b> Ventrikül basıncı aort ve pulmoner arterinkinin altına inince kapanırlar; aort kapağı pulmonerden biraz önce kapanır. İnspirasyonu açın. [[K1 s. 118]]', bant: [4], k: 'Aort, sonra pulmoner · kapanır', ust: 'arter', alt: 'ventrikül', sl: true, th0: 70, th: 0, h: 'Semilüner kapaklar kapanır: önce A2, ardından P2.' },
+    S2i: { cap: '<b>Fizyolojik S2 çiftlenmesi.</b> İnspirasyon, aort ve pulmoner kapağın kapanması arasındaki farkı, özellikle gençlerde, belirginleştirir: A2 ile P2 ayrılır. [[K1 s. 118]]', bant: [4], k: 'Aort, sonra pulmoner · kapanır', ust: 'arter', alt: 'ventrikül', sl: true, th0: 70, th: 0, h: 'İnspirasyonda pulmoner kapak daha geç kapanır: A2–P2 aralığı genişler.' },
+    cen: { cap: '<b>Dikrotik çentik · aort kapağının kapanması.</b> Kitaba göre kapağın ve aortun elastik geri tepmesinin yaptığı pozitif bir sapmadır; sayfadaki Atlas notu ayrıntıyı verir. [[K1 s. 118]]', bant: [4], aseg: [0.59, 0.65], k: 'Aort kapağı · kapanır', ust: 'aort', alt: 'sol ventrikül', sl: true, th0: 70, th: 0, h: 'Kapak kapanır; kapağın ve aortun elastik geri tepmesi küçük bir dalga yapar.' },
     S3y: { cap: '<b>Doluş normalde sessizdir.</b> S3 koşulunu açın. [[K1 s. 119]]', bant: [5], k: 'Mitral · açık', ust: 'atriyum', alt: 'ventrikül', th0: 70, th: 70, ok: [60, 22, 60, 76], h: 'Hızlı doluş normalde ses çıkarmaz.' },
     S3: { cap: '<b>S3 · hızlı doluş.</b> Artmış atriyal kan hacmi (ör. mitral yetersizlik) kompliyansı düşük bir LV\'ye (ör. miyokard enfarktüsünden sonra ya da dilate kardiyomiyopatide) akınca ventrikül duvarı titreşir. [[K1 s. 119]]', bant: [5], k: 'Mitral · açık', ust: 'atriyum', alt: 'sol ventrikül', th0: 70, th: 70, ok: [60, 22, 60, 76], tit: true, h: 'Kan kompliyansı düşük LV\'ye hızla akar; ventrikül duvarı titreşir.' },
   };
@@ -419,8 +417,8 @@
     const kur = (m) => {
       const dar = m === 'dar';
       const G = dar
-        ? { W: 400, H: 490, x0: 16, x1: 388, A: [44, 212], Ao: [270, 318], E: [338, 380], pil: 402, bar: [422, 452], alt: 474, r: 17, fs: 14 }
-        : { W: 560, H: 420, x0: 16, x1: 548, A: [40, 172], Ao: [224, 264], E: [282, 322], pil: 344, bar: [362, 392], alt: 410, r: 14, fs: 13 };
+        ? { W: 400, H: 490, x0: 16, x1: 388, A: [56, 212], Ao: [270, 318], E: [338, 380], pil: 402, bar: [422, 452], alt: 474, r: 17, fs: 14 }
+        : { W: 560, H: 420, x0: 16, x1: 548, A: [51, 172], Ao: [224, 264], E: [282, 322], pil: 344, bar: [362, 392], alt: 410, r: 14, fs: 13 };
       const X = (t) => G.x0 + (t / SIK) * (G.x1 - G.x0);
       const Ay = (p) => G.A[1] - (p / 8) * (G.A[1] - G.A[0]);
       const Aoy = (p) => G.Ao[1] - ((p - 78) / 44) * (G.Ao[1] - G.Ao[0]);
@@ -434,7 +432,7 @@
         ? `<g class="f28-d-r" data-k="${k}" role="button" tabindex="0" aria-pressed="false" aria-label="${s}"><rect x="${f1(x - w / 2)}" y="${f1(y - R + 2)}" width="${w}" height="${2 * R - 4}" rx="${R - 2}"/><text x="${f1(x)}" y="${f1(y + 5)}" text-anchor="middle">${s}</text></g>`
         : `<g class="f28-d-r" data-k="${k}" role="button" tabindex="0" aria-pressed="false" aria-label="${s} dalgası"><circle cx="${f1(x)}" cy="${f1(y)}" r="${R}"/><text x="${f1(x)}" y="${f1(y + 5)}" text-anchor="middle">${s}</text></g>`);
       let rz = '';
-      [['a', 0.25, 7, -1], ['c', 0.33, 5.5, -1], ['x', 0.42, 0, 1], ['v', 0.665, 7, -1], ['y', 0.74, 2, 1]].forEach(([k, t, p, s]) => {
+      [['a', 0.25, 7, -1], ['c', 0.33, 5.5, -1], ['x', 0.42, 0, 1], ['v', 0.67, 7, -1], ['y', 0.74, 2, 1]].forEach(([k, t, p, s]) => {
         rz += `<circle class="f28-d-nk" cx="${f1(X(t))}" cy="${f1(Ay(p))}" r="3.5"/>` + roz(k, X(t), Ay(p) + s * off, k);
       });
       const cx = X(0.61), cy = Aoy(AO(0.61)), px = X(dar ? 0.71 : 0.70), py = G.Ao[1] - 1;
@@ -479,7 +477,9 @@
         const [l1, l2] = kart.querySelectorAll('.f28-dl-y');
         const n = sl ? -1 : 1, y = 50 + (dy || 0);
         // sl: açık yapraklar yukarı (arter), AV: açık yapraklar aşağı (ventrikül); th < 0 karşı yöne bombeleşme
-        const a = yaprak(24, y, 1, n, 34, th), b = yaprak(96, y, -1, n, 34, th);
+        // c dalgasında yapraklar birlikte bombeleşir, aralarında açıklık kalmaz.
+        const uzunluk = th < 0 ? 36 / Math.cos(th * Math.PI / 180) : 36;
+        const a = yaprak(24, y, 1, n, uzunluk, th), b = yaprak(96, y, -1, n, uzunluk, th);
         l1.setAttribute('y1', y); l2.setAttribute('y1', y);
         l1.setAttribute('x2', f1(a[0])); l1.setAttribute('y2', f1(a[1])); l2.setAttribute('x2', f1(b[0])); l2.setAttribute('y2', f1(b[1]));
         kart.querySelectorAll('.f28-dl-p').forEach((c) => c.setAttribute('cy', y));
@@ -558,7 +558,7 @@
         <label class="f28-rng"><span>LVEDV (diyastol sonu hacmi) <b data-o="edv"></b></span><input type="range" min="50" max="250" step="5" value="120" data-r="edv" aria-label="LVEDV, mL"></label>
         <label class="f28-rng"><span>LVESV (sistol sonu hacmi) <b data-o="esv"></b></span><input type="range" min="10" max="200" step="5" value="50" data-r="esv" aria-label="LVESV, mL"></label>
         <div class="f28-sonuc"><div><span>SV = LVEDV − LVESV</span><b data-o="sv"></b></div><div><span>EF = SV / LVEDV</span><b data-o="ef"></b></div></div>
-        <div class="f28-olc" data-o="osv"><span class="f28-olc-ad">SV (mL) <em>normal 55–100 mL</em></span><span class="f28-olc-tr"><i class="bnd" style="left:27.5%;width:22.5%"></i><i class="isr"></i></span><span class="f28-olc-tk"><em style="left:0">0</em><em style="left:50%">100</em><em style="left:100%">200</em></span></div>
+        <div class="f28-olc" data-o="osv"><span class="f28-olc-ad">SV (mL) <em>normal 55–100 mL</em></span><span class="f28-olc-tr"><i class="bnd" style="left:22.9167%;width:18.75%"></i><i class="isr"></i></span><span class="f28-olc-tk"><em style="left:0">0</em><em style="left:50%">120</em><em style="left:100%">240</em></span></div>
         <div class="f28-olc" data-o="oef"><span class="f28-olc-ad">EF <em>normal %55–70</em></span><span class="f28-olc-tr"><i class="bnd" style="left:55%;width:15%"></i><i class="isr"></i></span><span class="f28-olc-tk"><em style="left:0">%0</em><em style="left:50%">%50</em><em style="left:100%">%100</em></span></div>
         <div class="btn-row"><button type="button" class="btn ghost" data-a="tip">Tipik değerler (70 kg erkek)</button></div>
       </div></div>`;
@@ -566,6 +566,7 @@
     const rE = q('[data-r="edv"]'), rS = q('[data-r="esv"]');
     const dis = q('.f28-hc-dis'), svp = q('.f28-hc-sv'), ic = q('.f28-hc-ic'), duv = q('.f28-hc-duv'), nIc = q('.f28-hc-n.ic'), aok = q('.f28-hc-aok');
     const isr = (k, f, ok) => { const o = q(`[data-o="${k}"]`); o.querySelector('.isr').style.left = clamp(f, 0, 1) * 100 + '%'; o.classList.toggle('ok', ok); o.classList.toggle('dis', !ok); };
+    const efYuzde = f => vir(100 * f, (f < 0.55 && Math.round(100 * f) === 55) || (f > 0.70 && Math.round(100 * f) === 70) ? 1 : 0);
     let sv = 70, ef = 70 / 120;
     const ciz = () => {
       const sE = sOf(st.edv), sS = sOf(st.esv);
@@ -576,9 +577,9 @@
       sv = st.edv - st.esv; ef = sv / st.edv;
       q('[data-o="edv"]').textContent = `${st.edv} mL`; q('[data-o="esv"]').textContent = `${st.esv} mL`;
       q('[data-o="sv"]').textContent = `= ${st.edv} − ${st.esv} = ${sv} mL`;
-      q('[data-o="ef"]').textContent = `= ${sv} / ${st.edv} = %${Math.round(ef * 100)}`;
-      const svN = sv >= 55 && sv <= 100, efP = Math.round(ef * 100), efN = efP >= 55 && efP <= 70;
-      isr('osv', sv / 200, svN); isr('oef', ef, efN);
+      q('[data-o="ef"]').textContent = `= ${sv} / ${st.edv} = %${efYuzde(ef)}`;
+      const svN = sv >= 55 && sv <= 100, efP = efYuzde(ef), efN = ef >= 0.55 && ef <= 0.70;
+      isr('osv', sv / 240, svN); isr('oef', ef, efN);
       if (!RM) { duv.setAttribute('d', LVd(sE)); }
       return { svN, efN, efP };
     };
@@ -757,9 +758,9 @@
     as: { ad: 'Aort darlığı', kap: 'ao', tur: 'dar', hr: [50, 70], hrN: 'Düşük/normal hız: stenotik kapaktan sistolik ejeksiyona zaman tanır.', ritim: 'Sinüs ritmi: AF kötü tolere edilir', svr: 'koru', svrN: 'Ani düşüşten kaçın: CO görece sabit, hipotansiyon koroner perfüzyonu bozabilir.', ek: ['Nöroaksiyel blok: kitaba göre kontrendike (Atlas notuna bakın)', 'İlaçları dikkatle titre et'], faz: 's',
       akim: [{ y: 'ao', yon: 1, f: 's', dar: true }, { y: 'mit', yon: 1, f: 'd' }],
       cap: '<b>Aort darlığı.</b> Düşük/normal hız (50–70/dk) stenotik kapaktan sistolik ejeksiyona zaman tanır; AF LV doluşunu ağır bozar ve kötü tolere edilir. CO görece sabit olduğundan SVR\'deki ani düşüşler kompanse edilemez; hipotansiyon koroner perfüzyonu bozabilir. [[K1 s. 120]]' },
-    ms: { ad: 'Mitral darlığı', kap: 'mit', tur: 'dar', hr: [50, 70], hrN: 'Düşük/normal hız: dar kapaktan LV doluşuna zaman tanır.', ritim: 'Sinüs ritmi: intraoperatif AF → acil kardiyoversiyon', svr: 'koru', svrN: 'SVR korunur.', ek: ['Hiperkarbi, asidoz, hipoksiden kaçın (pulmoner hipertansiyon ağırlaşır)'], faz: 'd',
+    ms: { ad: 'Mitral darlığı', kap: 'mit', tur: 'dar', hr: [50, 70], hrN: 'Düşük/normal hız: dar kapaktan LV doluşuna zaman tanır.', ritim: 'Sinüs ritmini koru. AF hemodinamiyi bozarsa acil kardiyoversiyon', svr: 'koru', svrN: 'SVR korunur.', ek: ['Hiperkarbi, asidoz, hipoksiden kaçın (pulmoner hipertansiyon ağırlaşır)'], faz: 'd',
       akim: [{ y: 'mit', yon: 1, f: 'd', dar: true }, { y: 'ao', yon: 1, f: 's' }],
-      cap: '<b>Mitral darlığı.</b> Kan dar kapaktan diyastolde geçer: düşük/normal hız (50–70/dk) LV doluşuna zaman tanır. Sinüs ritmi korunur; intraoperatif AF\'de acil kardiyoversiyon endikedir. SVR korunur; hiperkarbi, asidoz ve hipoksi pulmoner hipertansiyonu ağırlaştırabilir. [[K1 s. 120]]' },
+      cap: '<b>Mitral darlığı.</b> Kan dar kapaktan diyastolde geçer: düşük/normal hız (50–70/dk) LV doluşuna zaman tanır. Sinüs ritmi korunur. AF hemodinamik instabiliteye yol açarsa acil senkronize elektriksel kardiyoversiyon gerekir (Atlas notuna bakın). SVR korunur; hiperkarbi, asidoz ve hipoksi pulmoner hipertansiyonu ağırlaştırabilir. [[K1 s. 120]]' },
     ar: { ad: 'Aort yetersizliği', kap: 'ao', tur: 'yet', hr: [90, 110], hrN: 'Yüksek/normal hız: diyastolü kısaltır, regürjitan fraksiyon azalır.', ritim: null, svr: 'dusuk', svrN: 'Düşük SVR ileri akımı artırır, regürjitan fraksiyonu azaltır.', ek: ['Kontraktiliteyi koru', '“Dolu, hızlı, ileri”'], faz: 'd',
       akim: [{ y: 'ao', yon: 1, f: 's' }, { y: 'ao', yon: -1, f: 'd', geri: true, u0: 0.12, u1: 0.62 }, { y: 'mit', yon: 1, f: 'd' }],
       cap: '<b>Aort yetersizliği · "dolu, hızlı, ileri".</b> Kan diyastolde aorttan LV\'ye geri kaçar: yüksek/normal hız (90–110/dk) diyastolü kısaltıp regürjitan fraksiyonu azaltır. Düşük SVR ileri akımı artırır, regürjitan fraksiyonu azaltır; kontraktilite korunur. [[K1 s. 120]]' },

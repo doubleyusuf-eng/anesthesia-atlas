@@ -178,14 +178,14 @@
     const cap = capY(el);
     const COf = pchip([40, 60, 75, 100, 120, 140, 150, 165, 180, 200], [3.4, 4.4, 5.25, 6.6, 7.4, 7.8, 7.6, 6.8, 5.6, 4.0]);
     const S = { hr: 70 };
-    const mdl = (hr) => { const T0 = 60 / hr, ts = 0.30 - 0.0006 * (hr - 75), td = T0 - ts, co = COf(hr); return { T0, ts, td, co, sv: (co * 1000) / hr }; };
-    const durum = (hr) => (hr < 58 ? 0 : hr < 98 ? 1 : hr <= 122 ? 2 : hr < 148 ? 3 : 4);
+    const mdl = (hr) => { const T0 = 60 / hr, ts = Math.min(0.30, 0.06 + 0.3 * T0), td = T0 - ts, co = COf(hr); return { T0, ts, td, co, sv: (co * 1000) / hr }; };
+    const durum = (hr) => (hr < 58 ? 0 : hr < 98 ? 1 : hr <= 122 ? 2 : hr <= 150 ? 3 : 4);
     const CAP = [
       (h) => `<b>Bradicardia, ${h}/min.</b> La diástole es larga pero hay pocos latidos: el GC cae. [[K1 s. 122]]`,
       (h) => `<b>Reposo, ${h}/min.</b> La acetilcolina liberada de forma continua por las terminaciones vagales enlentece el nodo sinusal, por los receptores M2, de 100–120 a 60–70/min; la rama con actividad tónica sobre el corazón es la parasimpática. [[K1 s. 122]]`,
       (h) => `<b>Corazón denervado, ${h}/min.</b> Sin influencia autónoma, la frecuencia basal del nodo SA es de 100–120/min. [[K1 s. 122]]`,
       (h) => `<b>Ejercicio, ${h}/min.</b> Se retira el tono vagal; la noradrenalina de las terminaciones simpáticas y la adrenalina de la médula suprarrenal aumentan la frecuencia a través de los receptores β1. El GC aumenta hasta que la FC alcanza unos 140/min. [[K1 s. 122]]`,
-      (h) => `<b>Taquicardia, ${h}/min.</b> El tiempo de llenado diastólico baja a ~0,15 s o menos; como el ventrículo solo se llena en la diástole, el VS y el GC caen. En la taquicardia ventricular esto puede causar isquemia y la contractilidad disminuye aún más: círculo vicioso. [[K1 s. 122]]`,
+      (h) => `<b>Taquicardia, ${h} lpm.</b> En el modelo la diástole dura ${fmt(mdl(h).td, 2)} s. Al aumentar la frecuencia, el tiempo de llenado se aproxima a 0,15 s y disminuyen el VS y el GC. En la taquicardia ventricular esto puede causar isquemia y reducir aún más la contractilidad en un círculo vicioso. [[K1 s. 122]]`,
     ];
     el.innerHTML = `<div class="f29-sls">${sl('hr', 'Frecuencia cardiaca', 40, 200, 5, 70)}</div><div class="f29-ctl f29-seg">${dugmeler([[70, 'Reposo 70'], [110, 'Denervado 110'], [140, 'Ejercicio 140'], [180, 'Taquicardia 180']], 'hz')}</div><div class="f29-fig"></div><p class="f29-oku" aria-live="off"></p>`;
     const fig = el.querySelector('.f29-fig'), oku = el.querySelector('.f29-oku'), inp = el.querySelector('input');
@@ -196,7 +196,7 @@
         : { W: 760, H: 350, bx0: 20, bx1: 360, by: 34, bh: 36, gx0: 450, gx1: 735, gy0: 300, gy1: 34, ay: 120, hk: 1.35 };
       let s = '';
       // siklus çubuğu
-      const bw = L.bx1 - L.bx0, kritik = m.td < 0.15;
+      const bw = L.bx1 - L.bx0, kritik = S.hr > 150;
       s += T(L.bx0, L.by - 10, 'Ventana de un segundo: ciclos consecutivos', 'f29-s');
       for (let t = 0; t < 1 - 1e-6; t += m.T0) {
         const a = L.bx0 + t * bw, b = L.bx0 + Math.min(1, t + m.ts) * bw, c = L.bx0 + Math.min(1, t + m.T0) * bw;

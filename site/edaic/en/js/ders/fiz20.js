@@ -1009,8 +1009,10 @@
   VIZ.f20_peep = (el) => {
     const cap = capci(el);
     const KG = 70, VMAX = 1200, LIP = 18 - 6 * Math.log(2 + Math.sqrt(3)), UIP = 18 + 6 * Math.log(2 + Math.sqrt(3));
-    const Vp = (P) => VMAX * sig((P - 18) / 6);
-    const Pv = (V) => { const s = V / VMAX; return 18 + 6 * Math.log(s / (1 - s)); };
+    // Hacim ekseninin sıfırı, PEEP 0 iken dinlenme hacmidir.
+    const V0 = VMAX * sig(-3);
+    const Vp = (P) => VMAX * sig((P - 18) / 6) - V0;
+    const Pv = (V) => { const s = (V + V0) / VMAX; return 18 + 6 * Math.log(s / (1 - s)); };
     let peep = 0, mlkg = 6, sp = 0, sv = 6 * KG, tw = null, G = null, kirli = true;
 
     el.innerHTML = `<div class="f20-pp">
@@ -1068,9 +1070,9 @@
       </svg>`;
     };
     const hesap = (p, vt) => {
-      const v0 = Vp(p), s = (v0 + vt) / VMAX;
-      let pp = s < 0.9995 ? Pv(v0 + vt) : Infinity;
-      const tavan = !(pp <= 45);
+      const v0 = Vp(p), tavan = v0 + vt > Vp(45);
+      if (tavan) return { v0, tavan };
+      const pp = Pv(v0 + vt);
       return { v0, pp, tavan, dP: pp - p, C: vt / (pp - p) };
     };
     const ciz = () => {
@@ -1083,38 +1085,43 @@
       at(T.u1, 'cx', x1); at(T.u1, 'cy', y1); at(T.u2, 'cx', x2); at(T.u2, 'cy', y2);
       at(T.ucg, 'd', `M${n2(x1)} ${n2(y1)}H${n2(x2)}V${n2(y2)}`);
       const fp = (v) => fmt(v, 1);
-      const ppS = h.tavan ? '> 45' : fp(h.pp), dpS = h.tavan ? `> ${fp(45 - sp)}` : fp(h.dP), cS = h.tavan ? `< ${Math.round(sv / (45 - sp))}` : String(Math.round(h.C));
-      yaz(T.tp, `PEEP ${Math.round(sp)}`); yaz(T.tpp, `Pplat ${ppS}`);
-      yaz(T.tdp, `ΔP ${dpS}`); at(T.tdp, 'x', (x1 + x2) / 2); at(T.tdp, 'y', y1 + 16);
-      yaz(T.tvt, `VT ${Math.round(sv)}`);
+      const ppS = h.tavan ? '—' : fp(h.pp), dpS = h.tavan ? '—' : fp(h.dP), cS = h.tavan ? '—' : String(Math.round(h.C));
+      yaz(T.tp, `PEEP ${Math.round(sp)}`); yaz(T.tpp, h.tavan ? '' : `Pplat ${ppS}`);
+      yaz(T.tdp, h.tavan ? '' : `ΔP ${dpS}`); at(T.tdp, 'x', (x1 + x2) / 2); at(T.tdp, 'y', y1 + 16);
+      // Sıfır çizgisine yakınken ΔP yalnızca alttaki değer kutusunda kalsın.
+      gos(T.tdp, !h.tavan && y1 + 21 < g.y0);
+      yaz(T.tvt, h.tavan ? '' : `VT ${Math.round(sv)}`);
+      gos(T.ucg, !h.tavan); gos(T.u2, !h.tavan);
       const sag = x2 + 8 + (d ? 52 : 56) < (d ? 358 : 716);
       at(T.tvt, 'x', sag ? x2 + 8 : x2 - 8); at(T.tvt, 'text-anchor', sag ? 'start' : 'end'); at(T.tvt, 'y', (y1 + y2) / 2 + 4);
       yaz(T.tc, d ? '' : `C = ${cS}`); at(T.tc, 'x', x2 - 7); at(T.tc, 'y', y1 - 8);
-      gos(T.tc, !d && (x2 - x1) > 70 && (y1 - y2) > 50);
+      gos(T.tc, !h.tavan && !d && (x2 - x1) > 70 && (y1 - y2) > 50);
       // nokta etiketleri: sabit etiketlere ve birbirine çarpmayan ilk aday konum
       if (!G.eng || G.eng.some((b) => !b)) G.eng = [...G.svg.querySelectorAll('.f20-eng, .f20-tk')].map(kutu);
       const sinir = { x0: g.x0 + 2, x1: d ? 358 : 718, y0: 2, y1: g.y0 - 2 };
-      const dinamik = [kutu(T.tdp), kutu(T.tvt), T.tc._g === false ? null : kutu(T.tc)];
+      const dinamik = [T.tdp._g === false ? null : kutu(T.tdp), kutu(T.tvt), T.tc._g === false ? null : kutu(T.tc)];
       yerles(T.tp, [[x1 - 9, y1 - 9, 'end'], [x1 + 8, y1 - 12, 'start'], [x1 - 10, y1 + 5, 'end']], G.eng.concat(dinamik), sinir);
       yerles(T.tpp, [[x2 - 9, y2 - 9, 'end'], [x2 - 11, y2 + 5, 'end'], [x2 + 9, y2 - 9, 'start'], [x2 + 10, y2 + 5, 'start'], [x2 - 9, y2 + 20, 'end'], [x2 - 12, y2 + 34, 'end'], [x2 - 12, y2 + 48, 'end']], G.eng.concat(dinamik, [kutu(T.tp)]), sinir);
       // çipler, uyarılar, açıklama (hedef değerlerle)
       const H = hesap(peep, mlkg * KG), vt = mlkg * KG;
-      const PPs = H.tavan ? '> 45' : fp(H.pp), DPs = H.tavan ? `> ${fp(45 - peep)}` : fp(H.dP), Cs = H.tavan ? `< ${Math.round(vt / (45 - peep))}` : String(Math.round(H.C));
+      const PPs = H.tavan ? '—' : fp(H.pp), DPs = H.tavan ? '—' : fp(H.dP), Cs = H.tavan ? '—' : String(Math.round(H.C));
       yaz(O.cvt, `${vt} mL`); yaz(O.cpe, String(peep)); yaz(O.cpp, PPs); yaz(O.cdp, DPs); yaz(O.ccv, `${Cs} mL/cmH₂O`);
       yaz(O.vp, `${peep} cmH₂O`); yaz(O.vv, `${mlkg} mL/kg × 70 kg = ${vt} mL`);
       IN.p.setAttribute('aria-valuetext', `${peep} cmH₂O`); IN.v.setAttribute('aria-valuetext', `${mlkg} mL/kg, ${vt} mL`);
       const asiri = H.tavan || H.pp > UIP, alt = peep < LIP, ust30 = H.tavan || H.pp > 30;
       const uy = [];
       if (alt) uy.push(['', 'End-expiration is below the lower inflection point.']);
-      if (asiri) uy.push(['', 'End-inspiration is above the upper inflection point: overdistension.']);
-      if (ust30) uy.push(['', 'Pplat exceeds 30 cmH₂O.']);
+      if (asiri && !H.tavan) uy.push(['', 'End-inspiration is above the upper inflection point: overdistension.']);
+      if (H.tavan) uy.push(['', 'The target volume cannot be reached within the pressure range shown.']);
+      else if (ust30) uy.push(['', 'Pplat exceeds 30 cmH₂O.']);
       if (!uy.length) uy.push(['ok', 'The tidal breath is on the steepest part of the curve.']);
       const uyH = uy.map(([c, t]) => `<p class="f20-uyari ${c}">${t}</p>`).join('');
       if (O.uy._h !== uyH) { O.uy.innerHTML = uyH; O.uy._h = uyH; }
       const iyi = uy[0][0] === 'ok'; O.cc.classList.toggle('ok', iyi); O.cc.classList.toggle('krit', !iyi);
       bas(kok, 'p', [0, 14, 20].includes(peep) ? peep : '-');
       let c;
-      if (asiri) c = `<b>End-inspiration is above the upper inflection point.</b> The breath ends on the flat upper part of the curve: the alveoli are overdistended and a much larger pressure is needed for the same volume (C ${Cs} mL/cmH₂O). Pplat ${PPs} cmH₂O. [[K1 s. 87]]` + (ust30 ? ' Plateau pressure exceeds the 30 cmH₂O limit. [[K1 s. 51]]' : '');
+      if (H.tavan) c = '<b>Model limit.</b> At this PEEP, pressures up to 45 cmH₂O do not achieve the target volume. The curve stops at the edge of the graph. Plateau pressure, driving pressure and compliance are omitted. [[K1 s. 87]]';
+      else if (asiri) c = `<b>End-inspiration is above the upper inflection point.</b> The breath ends on the flat upper part of the curve: the alveoli are overdistended and a much larger pressure is needed for the same volume (C ${Cs} mL/cmH₂O). Pplat ${PPs} cmH₂O. [[K1 s. 87]]` + (ust30 ? ' Plateau pressure exceeds the 30 cmH₂O limit. [[K1 s. 51]]' : '');
       else if (alt) c = `<b>End-expiration is below the lower inflection point.</b> The breath starts on the flat lower part of the curve: a larger pressure is needed for the same volume (C ${Cs} mL/cmH₂O). Raising PEEP to just above the lower inflection point moves tidal breathing onto the more compliant part of the curve. [[K1 s. 87]]`;
       else c = `<b>The tidal breath is on the steepest part of the curve.</b> End-expiration is above the lower and end-inspiration below the upper inflection point: C ${Cs} mL/cmH₂O, Pplat ${PPs} cmH₂O. In practice this point is sought by clinical judgement, with a tidal volume of 6 mL/kg and safe peak and plateau pressures in mind. [[K1 s. 87]]`;
       cap(c);

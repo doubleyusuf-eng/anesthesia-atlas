@@ -46,8 +46,8 @@
       { k: 'a', t: 0.18, r: [0.08, 0.24], h: [0.04, 0.28], cap: '<b>a wave.</b> The a wave reflects RA contraction and immediately follows the P wave on the ECG. Tap a component or play the cycle. [[K1 s. 166]]', lx: 0.18, lp: 4.6, ust: true },
       { k: 'c', t: 0.33, r: [0.28, 0.38], h: [0.28, 0.40], cap: '<b>c wave.</b> In early systole RV contraction bulges the tricuspid valve towards the RA; CVP rises slightly. It coincides with the carotid pulse. [[K1 s. 166]]', lx: 0.34, lp: 3.9, ust: true },
       { k: 'x', t: 0.47, r: [0.38, 0.54], h: [0.36, 0.53], cap: '<b>x descent.</b> The atrium relaxes and the RA is pulled downwards as the RV contracts; the fall in CVP allows the RA to fill rapidly. [[K1 s. 166]]', lx: 0.52, lp: 1.8, ust: false },
-      { k: 'v', t: 0.66, r: [0.54, 0.76], h: [0.52, 0.74], cap: '<b>v wave.</b> Venous return continues throughout ventricular systole; the RA fills while the tricuspid valve is closed. [[K1 s. 166]]', lx: 0.72, lp: 4.2, ust: true },
-      { k: 'y', t: 0.85, r: [0.76, 0.92], h: [0.72, 0.89], cap: '<b>y descent.</b> The tricuspid valve opens, blood flows from the RA to the RV and CVP falls. [[K1 s. 166]]', lx: 0.86, lp: 1.4, ust: false },
+      { k: 'v', t: 0.70, r: [0.54, 0.72], h: [0.52, 0.74], cap: '<b>v wave.</b> Venous return continues throughout ventricular systole; the RA fills while the tricuspid valve is closed. [[K1 s. 166]]', lx: 0.72, lp: 4.2, ust: true },
+      { k: 'y', t: 0.85, r: [0.72, 0.92], h: [0.72, 0.89], cap: '<b>y descent.</b> The tricuspid valve opens, blood flows from the RA to the RV and CVP falls. [[K1 s. 166]]', lx: 0.86, lp: 1.4, ust: false },
     ];
     el.innerHTML = `<div class="f38-ust btn-row">
         <button type="button" class="btn" data-a="oyna"${RM ? ' hidden' : ''}>Play</button>
@@ -64,7 +64,7 @@
         : { W: 560, H: 330, x0: 44, x1: 350, fz: [4, 22], eb: 72, ea: 26, ey: 38, c0: 284, c1: 104, ax: 308, hx: 372, hy: 22, hs: 1 };
       const X = (tt) => G.x0 + (G.x1 - G.x0) * tt, Y = (p) => G.c0 - (G.c0 - G.c1) * p / 6, YE = (v) => G.eb - G.ea * v;
       const yol = (f, a, b, n, YY) => { let d = ''; for (let i = 0; i <= n; i++) { const tt = a + (b - a) * i / n; d += (i ? 'L' : 'M') + X(tt).toFixed(1) + ' ' + YY(f(tt)).toFixed(1); } return d; };
-      const faz = [[0, 0.26, 'Diastole'], [0.26, 0.76, 'Systole'], [0.76, 1, 'Diastole']];
+      const faz = [[0, 0.29, 'Diastole'], [0.29, 0.65, 'Systole'], [0.65, 1, 'Diastole']];
       const ekgEt = [[0.115, 'P'], [0.268, 'QRS'], [0.58, 'T']];
       sahne.innerHTML = `<svg class="f38-svg${dar ? ' f38-dar' : ''}" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="Central venous pressure waveform on the same time axis as the ECG, and a schematic section of the right heart">
         <defs>${okDef('f38-d-ok', 'f38-uc-b')}${okDef('f38-d-okw', 'f38-uc-w')}</defs>
@@ -115,11 +115,11 @@
     const kalp = (tt) => {
       const { q } = R; if (!q) return;
       const raK = gs(tt, 0.17, 0.035);                        // RA kasılması
-      const rvK = ss(0.25, 0.32, tt) * (1 - ss(0.66, 0.78, tt)); // RV kasılması
-      const acik = 1 - ss(0.26, 0.29, tt) * (1 - ss(0.76, 0.8, tt)); // triküspit açıklığı
+      const rvK = ss(0.29, 0.35, tt) * (1 - ss(0.65, 0.72, tt)); // RV kasılması
+      const acik = 1 - ss(0.26, 0.29, tt) * (1 - ss(0.72, 0.76, tt)); // triküspit açıklığı
       const sis = gs(tt, 0.33, 0.03);                         // kapağın RA'ya şişmesi (c)
       const ini = ss(0.36, 0.52, tt) * (1 - ss(0.72, 0.9, tt)); // AV düzleminin inişi (x)
-      const dol = clamp(0.25 + 0.75 * ss(0.36, 0.76, tt) - 0.75 * ss(0.77, 0.9, tt) - 0.25 * ss(0.1, 0.24, tt) + 0.25 * ss(0.92, 1, tt), 0.05, 1);
+      const dol = clamp(0.25 + 0.75 * ss(0.36, 0.72, tt) - 0.75 * ss(0.72, 0.9, tt) - 0.25 * ss(0.1, 0.24, tt) + 0.25 * ss(0.92, 1, tt), 0.05, 1);
       const vp = 144 + 12 * ini, top = 58, hw = 50 * (1 - 0.13 * raK) + 4 * ini;
       const ra = q('ra'), rd = q('radol');
       [ra, rd].forEach((e) => { e.setAttribute('cx', 72); e.setAttribute('cy', (top + vp) / 2); e.setAttribute('rx', hw.toFixed(1)); e.setAttribute('ry', ((vp - top) / 2).toFixed(1)); });

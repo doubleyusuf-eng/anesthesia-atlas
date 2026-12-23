@@ -178,14 +178,14 @@
     const cap = capY(el);
     const COf = pchip([40, 60, 75, 100, 120, 140, 150, 165, 180, 200], [3.4, 4.4, 5.25, 6.6, 7.4, 7.8, 7.6, 6.8, 5.6, 4.0]);
     const S = { hr: 70 };
-    const mdl = (hr) => { const T0 = 60 / hr, ts = 0.30 - 0.0006 * (hr - 75), td = T0 - ts, co = COf(hr); return { T0, ts, td, co, sv: (co * 1000) / hr }; };
-    const durum = (hr) => (hr < 58 ? 0 : hr < 98 ? 1 : hr <= 122 ? 2 : hr < 148 ? 3 : 4);
+    const mdl = (hr) => { const T0 = 60 / hr, ts = Math.min(0.30, 0.06 + 0.3 * T0), td = T0 - ts, co = COf(hr); return { T0, ts, td, co, sv: (co * 1000) / hr }; };
+    const durum = (hr) => (hr < 58 ? 0 : hr < 98 ? 1 : hr <= 122 ? 2 : hr <= 150 ? 3 : 4);
     const CAP = [
       (h) => `<b>Bradikardi, ${h}/dk.</b> Diyastol uzun ama vuru sayısı az: CO düşer. [[K1 s. 122]]`,
       (h) => `<b>İstirahat, ${h}/dk.</b> Vagus uçlarından sürekli salınan asetilkolin, M2 reseptörleriyle sinüs düğümünü 100–120'den 60–70/dk'ya yavaşlatır; kalpte tonik etkin olan parasempatik koldur. [[K1 s. 122]]`,
       (h) => `<b>Denerve kalp, ${h}/dk.</b> Otonom etki yokken SA düğümün bazal hızı 100–120/dk'dır. [[K1 s. 122]]`,
       (h) => `<b>Egzersiz, ${h}/dk.</b> Vagal tonus çekilir; sempatik uçlardan noradrenalin, adrenal medulladan adrenalin β1 reseptörleriyle hızı artırır. Yaklaşık 140/dk'ya kadar CO artar. [[K1 s. 122]]`,
-      (h) => `<b>Taşikardi, ${h}/dk.</b> Diyastolik dolum süresi ~0,15 s'ye ve altına iner; ventrikül yalnız diyastolde dolabildiği için SV ve CO düşer. Ventriküler taşikardide bu iskemi yapabilir, kontraktilite daha da düşer: kısır döngü. [[K1 s. 122]]`,
+      (h) => `<b>Taşikardi, ${h}/dk.</b> Modelde diyastol ${fmt(mdl(h).td, 2)} s sürer. Hız arttıkça doluş süresi 0,15 s’ye yaklaşır ve SV ile CO düşer. Ventriküler taşikardide bu iskemi yapabilir, kontraktilite daha da düşer: kısır döngü. [[K1 s. 122]]`,
     ];
     el.innerHTML = `<div class="f29-sls">${sl('hr', 'Kalp hızı', 40, 200, 5, 70)}</div><div class="f29-ctl f29-seg">${dugmeler([[70, 'İstirahat 70'], [110, 'Denerve 110'], [140, 'Egzersiz 140'], [180, 'Taşikardi 180']], 'hz')}</div><div class="f29-fig"></div><p class="f29-oku" aria-live="off"></p>`;
     const fig = el.querySelector('.f29-fig'), oku = el.querySelector('.f29-oku'), inp = el.querySelector('input');
@@ -196,7 +196,7 @@
         : { W: 760, H: 350, bx0: 20, bx1: 360, by: 34, bh: 36, gx0: 450, gx1: 735, gy0: 300, gy1: 34, ay: 120, hk: 1.35 };
       let s = '';
       // siklus çubuğu
-      const bw = L.bx1 - L.bx0, kritik = m.td < 0.15;
+      const bw = L.bx1 - L.bx0, kritik = S.hr > 150;
       s += T(L.bx0, L.by - 10, 'Bir saniyelik pencere: art arda sikluslar', 'f29-s');
       for (let t = 0; t < 1 - 1e-6; t += m.T0) {
         const a = L.bx0 + t * bw, b = L.bx0 + Math.min(1, t + m.ts) * bw, c = L.bx0 + Math.min(1, t + m.T0) * bw;

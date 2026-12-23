@@ -528,9 +528,9 @@
     };
     const fazHesap = () => {
       const ilk4 = S > 0 ? Math.min(S, 500) : 150;
-      if (t < TE) return ease(t / TE) * 500 < 150 ? 0 : 1;
+      if (t < TE) return t < TE * easeTers(0.3) ? 0 : 1;
       if (t < TE + P1) return 2;
-      if (t < TE + P1 + TI) return ease((t - TE - P1) / TI) * 500 < ilk4 ? 3 : 4;
+      if (t < TE + P1 + TI) return t < TE + P1 + TI * easeTers(ilk4 / 500) ? 3 : 4;
       return S < 500 ? 4 : 3;
     };
     const ciz = () => {
@@ -580,7 +580,7 @@
       if (S === 0) { if (cap) { cap.innerHTML = cap0; cap._h = null; } return; }
       if (S < 350) yaz(cap, `<b>Şnorkel ${S} mL.</b> Ekspirasyon sonunda şnorkel alveoler gazla doludur; sonraki soluğun ilk ${S} mL'si bu kullanılmış gazdır: yeniden soluma. Alveollere ulaşan taze gaz 350'den ${350 - S} mL'ye iner; alveoler ventilasyonu korumak için tidal hacim, yani dakika ventilasyonu artırılmalıdır. [[K1 s. 47]]`);
       else if (S < 500) yaz(cap, `<b>Şnorkel ${S} mL.</b> Ekspirasyon sonunda şnorkelin ağza yakın 350 mL'si alveoler gazla doludur ve sonraki soluğun başında solunur; ardından ağızdan giren taze gaz yalnızca hava yolunu doldurur, alveole ulaşmaz. Alveollere giren gazın tamamı kullanılmış gazdır: PO₂'si düşük, PCO₂'si yüksektir; hipoksemi ve hiperkapni riski. [[K1 s. 47]]`);
-      else yaz(cap, '<b>Şnorkel tidal hacimden büyük.</b> Soluğun tamamı şnorkelin içinden gelir, atmosfer havası ağza hiç ulaşmaz. Alveollere giren gazın tamamı kullanılmış alveoler gazdır: PO₂ düşük, PCO₂ yüksek. Kişi giderek daha hipoksemik olur. [[K1 s. 47]]');
+      else yaz(cap, '<b>Şnorkel hacmi tidal hacme eşit ya da daha büyük.</b> Soluğun tamamı şnorkelin içinden gelir, atmosfer havası ağza hiç ulaşmaz. Alveollere giren gazın tamamı kullanılmış alveoler gazdır: PO₂ düşük, PCO₂ yüksek. Kişi giderek daha hipoksemik olur. [[K1 s. 47]]');
     };
     const okuB = () => {
       o('M').textContent = M + ' mL';

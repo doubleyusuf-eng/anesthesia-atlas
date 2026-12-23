@@ -790,7 +790,7 @@
     const LC = { s: [[0, 82], [0.1, 12], [0.22, 22], [0.5, 36], [0.8, 32], [1, 28]], d: [[0, 28], [0.1, 140], [0.2, 147], [0.5, 120], [1, 82]] };
     const RC = { s: [[0, 13], [0.12, 11], [0.35, 21], [0.55, 24], [0.8, 22], [1, 17]], d: [[0, 17], [0.1, 15], [0.5, 13.5], [1, 13]] };
     let HR = 60, oyna = !RM, tc = 0.62, dar = el.clientWidth < DAR, E = {};
-    const sure = () => { const T0 = 60 / HR, S = 0.3 * Math.pow(60 / HR, 0.25); return { T: T0, S, D: T0 - S }; };
+    const sure = () => { const T0 = 60 / HR, S = Math.min(0.3, 0.06 + 0.3 * T0); return { T: T0, S, D: T0 - S }; };
     const deger = (K, tau, m) => (tau < m.S ? kp(K.s, tau / m.S) : kp(K.d, (tau - m.S) / m.D));
     const kur = () => {
       dar = el.clientWidth < DAR;
@@ -806,6 +806,9 @@
             <p class="f27-not">${REF('Rest: 250 mL/min = 5% of cardiac output; up to 5 times that in exercise · O₂ extraction ≈ 70% (skeletal muscle 25%) [[K1 s. 114]]')}</p>
           </div>
         </div>`;
+      sonComp = -1;
+      const play = el.querySelector('[data-a="oyn"]');
+      if (play) { play.setAttribute('aria-pressed', String(oyna)); play.textContent = oyna ? 'Pause' : 'Play'; }
       E = { gr: el.querySelector('.f27-ak-gr svg'), dv: el.querySelector('.f27-ak-duvar'), oku: el.querySelector('.f27-oku'), hr: el.querySelector('[data-o="hr"]') };
       ciz();
     };
@@ -839,7 +842,7 @@
       s += T(Math.min(xi + 8, R - 4), gL.Y(58), 'f27-tk f27-hl f27-ak-izo', dar ? 'isovolumetric contraction: sharp fall' : 'sharp fall during isovolumetric contraction');
       s += T(R - 4, gL.Y(180), 'f27-tk2 f27-hl f27-okt', HR > 110 ? '' : 'more flow in diastole', 'end');
       if (HR > 110) s += T(R - 4, gL.Y(180), 'f27-tk2 f27-wr f27-hl', 'diastole shortened → left coronary flow ↓', 'end');
-      s += T((L + xs) / 2, gR.Y(28) + 2, 'f27-tk f27-hl f27-bsc', 'more flow in systole', 'middle');
+      s += T((L + R) / 2, gR.Y(28) + 2, 'f27-tk f27-hl f27-bsc', 'more flow in systole', 'middle');
       // zaman ekseni
       const adimS = m.T > 0.7 ? 0.25 : 0.1, ond = adimS < 0.2 ? 1 : 2;
       for (let v = 0; v <= m.T + 1e-6; v += adimS) s += `<line x1="${r1(X(v))}" y1="374" x2="${r1(X(v))}" y2="379" class="f27-eks"/>` + T(X(v), 392, 'f27-tk', fmt(v, ond), 'middle');
@@ -891,8 +894,7 @@
     const imlec = () => {
       const m = E.m, tau = tc * m.T;
       const sis = tau < m.S;
-      const comp = sis ? clamp(Math.min(tau / (0.12 * m.S), (m.S - tau) / (0.12 * m.S)), 0, 1) : 0;
-      const cb = comp > 0.5 ? 1 : 0;
+      const cb = sis ? 1 : 0;
       if (RM) { if (sonComp !== 2) { E.dv.innerHTML = duvar(0); sonComp = 2; } }
       else if (cb !== sonComp) { E.dv.innerHTML = duvar(cb); sonComp = cb; }
       if (!RM) {
@@ -923,6 +925,7 @@
     const hrCap = () => {
       const m = sure();
       if (HR === 60) cap(null);
+      else if (HR <= 75) cap(`<b>Heart rate ${HR}/min.</b> Systole lasts ${fmt(m.S, 2)} s. Diastole shortens to ${fmt(m.D, 2)} s. [[K1 s. 115]]`);
       else cap(`<b>Heart rate ${HR}/min.</b> Diastole fell to ${fmt(m.D, 2)} s and systole to ${fmt(m.S, 2)} s; diastole shortened much more than systole. Left coronary flow falls while right coronary flow is relatively unaffected. [[K1 s. 115]]`);
     };
     el.addEventListener('input', (e) => { if (e.target.type === 'range') { HR = +e.target.value; ciz(); hrCap(); } });
@@ -935,9 +938,9 @@
     kur();
     const durRO = genislikIzle(el, kur);
     const dur = ticker(el, (dt) => {
-      if (RM) return;
+      if (RM || !oyna) return;
       akT += dt;
-      if (oyna) tc = (tc + (dt * 0.5) / E.m.T) % 1; // imleç yarı hızda
+      tc = (tc + (dt * 0.5) / E.m.T) % 1; // imleç yarı hızda
       imlec();
     });
     return () => { dur(); durRO(); };

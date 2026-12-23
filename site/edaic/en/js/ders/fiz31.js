@@ -282,15 +282,15 @@
     let q = Object.assign({}, Y_DURUM.N.q), sec = 'N', durGecis = () => {};
     const capYaz = aciklama(el);
     const temizle = duyarli(el, (dar) => {
-      const g = dar ? DAR : GENIS, { X, Y, s } = cerceve(g);
+      const g = { ...(dar ? DAR : GENIS), T: 28 }, { X, Y, s } = cerceve(g);
       const kirp = kimlik('kirp-yuk'), ok = kimlik('ok');
-      const edp = edpvrNok(NORM, 200), edA = edp.filter((x) => x[0] <= 160.01), edB = edp.filter((x) => x[0] >= 160);
+      const edp = edpvrNok(NORM, 240), edA = edp.filter((x) => x[0] <= 160.01), edB = edp.filter((x) => x[0] >= 160);
       const espN = espvrUc(2.5, 200, 180);
       el.innerHTML = `<div class="f31-ust">${segHtml('Condition', Object.entries(Y_DURUM).map(([k, d]) => [k, d.ad]))}<button type="button" class="btn ghost f31-sifir" data-a="sifir">Reset to normal</button></div>
         <div class="f31-ikili${dar ? ' dar' : ''}">
           <svg class="f31-svg" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="Pressure–volume graph: EDPVR curve, ESPVR line, normal and current loops">
             <defs><clipPath id="${kirp}"><rect x="${g.L}" y="${g.T}" width="${g.R - g.L}" height="${g.B - g.T}"/></clipPath>${okMarker(ok, 'f31-okuc2')}</defs>
-            ${s}
+            <g class="f31-axes">${s}</g>
             <g clip-path="url(#${kirp})">
               <path class="f31-edpvr" d="${yol(edA, X, Y)}"/><path class="f31-edpvr kalin" d="${yol(edB, X, Y)}"/>
               <line class="f31-espvr f31-espN" x1="${X(V0)}" y1="${Y(0)}" x2="${X(espN[0])}" y2="${Y(espN[1])}"/>
@@ -298,8 +298,8 @@
               <path class="f31-norm" d="${yol(MN.halka, X, Y, true)}"/>
               <path class="f31-cur" d=""/>
             </g>
-            ${yazi(X(200) - 2, Y(ped(NORM, 200)) - 8, 'EDPVR', 'f31-edlb', 'end')}
-            ${dar ? '' : yazi(X(176), Y(ped(NORM, 176)) - 14, 'compliance falls', 'f31-edlb f31-kucuk', 'end')}
+            ${yazi(g.R - 4, g.B - 8, 'EDPVR', 'f31-edlb', 'end')}
+            ${dar ? '' : yazi(g.R - 4, g.B - 24, 'compliance falls', 'f31-edlb f31-kucuk', 'end')}
             <text class="f31-lb f31-halo f31-esplb" text-anchor="end">ESPVR</text>
             <path class="f31-yay" marker-end="url(#${ok})" d=""/>
             <g class="f31-oklar"></g>
@@ -323,10 +323,23 @@
       const svY = (p) => Y(p);
       const ciz = () => {
         const m = D31_MODEL(q);
+        // Uç yüklerde de halkanın tümünü ve normal karşılaştırmayı aynı eksende tut.
+        const vmax = m.EDV > 194 ? 240 : 200;
+        const pmax = m.tepe > 230 ? 320 : m.tepe > 170 ? 240 : 180;
+        if (g.vmax !== vmax || g.pmax !== pmax) {
+          Object.assign(g, { vmax, pmax, dy: dar || pmax > 180 ? 40 : 20 });
+          $('.f31-axes').innerHTML = cerceve(g).s;
+          $('.f31-norm').setAttribute('d', yol(MN.halka, X, Y, true));
+          el.querySelectorAll('.f31-edpvr').forEach((p, i) => p.setAttribute('d', yol(i ? edB : edA, X, Y)));
+          const ref = espvrUc(2.5, vmax, pmax);
+          const normal = $('.f31-espN');
+          normal.setAttribute('x2', X(ref[0])); normal.setAttribute('y2', Y(ref[1]));
+          for (const line of el.querySelectorAll('.f31-espvr')) line.setAttribute('x1', X(V0));
+        }
         $('.f31-cur').setAttribute('d', yol(m.halka, X, Y, true));
-        const u = espvrUc(q.Ees, 200, 180), espC = $('.f31-espC');
+        const u = espvrUc(q.Ees, vmax, pmax), espC = $('.f31-espC');
         espC.setAttribute('x2', X(u[0])); espC.setAttribute('y2', Y(u[1]));
-        const lb = $('.f31-esplb'); lb.setAttribute('x', X(u[0]) - 6); lb.setAttribute('y', Y(u[1]) + 14);
+        const lb = $('.f31-esplb'); lb.setAttribute('x', X(u[0]) - 6); lb.setAttribute('y', Y(u[1]) + (X(u[0]) > g.R - 125 ? 36 : 14));
         const degisti = Math.abs(q.Ees - 2.5) > 0.04;
         $('.f31-espN').style.display = degisti ? '' : 'none';
         const yy = $('.f31-yay');
@@ -341,7 +354,7 @@
         $('.f31-oklar').innerHTML = oklar;
         // SV okları
         const fark = Math.abs(m.SV - 70) > 0.6 || Math.abs(m.ESV - 50) > 0.6;
-        const yN = dar ? 22 : 20, yC = dar ? 46 : 40;
+        const yN = pmax * 0.12, yC = pmax * 0.26;
         const svN = $('.f31-svN'), svC = $('.f31-svC'), tN = $('.f31-svNt'), tC = $('.f31-svCt');
         svN.style.display = tN.style.display = fark ? '' : 'none';
         [[svN, tN, MN, yN, 'SV 70'], [svC, tC, m, yC, `SV ${tam(m.SV)}`]].forEach(([l, t, mm, yp, txt]) => {
@@ -357,6 +370,8 @@
         else if (sec === 'kon') n = dar ? [[X(m.ESV) - 9, Y(m.Pes) + 22, 'LVESV falls', 'end']] : [[X(u[0]) - 46, Y(u[1]) + 30, 'ESPVR steepens', 'end'], [X(m.ESV) - 9, Y(m.Pes) + 26, 'LVESV falls', 'end'], [X(m.EDV) + 9, Y(m.LVEDP) - 4, 'LVEDV falls slightly', 'start']];
         if (sec !== 'N' && sec) { const svt = sec === 'ard' ? 'SV falls' : 'SV rises'; tC.textContent = `SV ${tam(m.SV)} · ${svt}`; }
         $('.f31-notlar').innerHTML = n.map(([x, y, t, a]) => yazi(x.toFixed(1), y.toFixed(1), t, 'f31-not', a)).join('');
+        el.querySelectorAll('.f31-edlb').forEach(t => { t.style.display = m.EDV > 145 ? 'none' : ''; });
+        $('.f31-durum').setAttribute('y', 16);
         $('.f31-durum').textContent = sec ? (sec === 'N' ? '' : Y_DURUM[sec].ad) : 'Your setting';
         // okumalar
         const r = (a, b) => farkS(a, b);

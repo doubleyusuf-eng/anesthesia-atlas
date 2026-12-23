@@ -528,9 +528,9 @@
     };
     const fazHesap = () => {
       const ilk4 = S > 0 ? Math.min(S, 500) : 150;
-      if (t < TE) return ease(t / TE) * 500 < 150 ? 0 : 1;
+      if (t < TE) return t < TE * easeTers(0.3) ? 0 : 1;
       if (t < TE + P1) return 2;
-      if (t < TE + P1 + TI) return ease((t - TE - P1) / TI) * 500 < ilk4 ? 3 : 4;
+      if (t < TE + P1 + TI) return t < TE + P1 + TI * easeTers(ilk4 / 500) ? 3 : 4;
       return S < 500 ? 4 : 3;
     };
     const ciz = () => {
@@ -580,7 +580,7 @@
       if (S === 0) { if (cap) { cap.innerHTML = cap0; cap._h = null; } return; }
       if (S < 350) yaz(cap, `<b>Tubo de ${S} mL.</b> Al final de la espiración el tubo está lleno de gas alveolar; los primeros ${S} mL de la siguiente respiración son este gas usado: reinhalación. El gas fresco que llega a los alvéolos baja de 350 a ${350 - S} mL; para mantener la ventilación alveolar hay que aumentar el volumen corriente y, con ello, la ventilación minuto. [[K1 s. 47]]`);
       else if (S < 500) yaz(cap, `<b>Tubo de ${S} mL.</b> Al final de la espiración, los 350 mL del tubo más cercanos a la boca están llenos de gas alveolar y se inhalan al comienzo de la siguiente respiración; después, el gas fresco que entra por la boca solo llena la vía aérea y no llega a los alvéolos. Todo el gas que entra en los alvéolos es gas usado, con PO₂ baja y PCO₂ alta; riesgo de hipoxemia e hipercapnia. [[K1 s. 47]]`);
-      else yaz(cap, '<b>El volumen del tubo supera el volumen corriente.</b> Todo el gas inspirado procede del interior del tubo y el aire atmosférico no llega nunca a la boca. Todo el gas que entra en los alvéolos es gas alveolar usado: PO₂ baja y PCO₂ alta. La persona se vuelve cada vez más hipoxémica. [[K1 s. 47]]');
+      else yaz(cap, '<b>El volumen del tubo iguala o supera el volumen corriente.</b> Toda la inspiración procede del tubo. El aire atmosférico no llega a la boca. A los alvéolos solo llega gas alveolar ya espirado, con PO₂ baja y PCO₂ alta. La hipoxemia se agrava progresivamente. [[K1 s. 47]]');
     };
     const okuB = () => {
       o('M').textContent = M + ' mL';

@@ -64,55 +64,66 @@
     ] }],
   });
 
-  VIZ.fk14b_faz = el => SEKIL.sahne(el, {
-    vb: [640, 350], vbDar: [360, 350], hareket: true, sure: 5, dongu: false,
-    baslik: 'Compartimentos de gas y cambios de volumen opuestos',
-    secenek: secim('Fase respiratoria', ['Inspiración', 'Espiración']),
-    ciz(S, t, p) {
-      const giris = p.tur === 'Inspiración';
-      const u = Math.min(1, t / 5), ilerleme = v => (1 - Math.cos(Math.PI * v)) / 2;
-      const dolum = v => giris ? ilerleme(v) : 1 - ilerleme(v);
-      const x = S.w * 0.3, hasta = S.w * 0.8, taban = 153, ust = 53 + 49 * dolum(u);
-      const kat = (taban - ust) / 8;
-      let govde = 'M-37 ' + taban;
-      for (let i = 0; i < 8; i++) govde += ' l-8 ' + (-kat / 2) + ' 8 ' + (-kat / 2);
-      govde += ' q37 -7 74 0';
-      for (let i = 0; i < 8; i++) govde += ' l8 ' + (kat / 2) + ' -8 ' + (kat / 2);
-      let kesit = yol(S, 'M-58 155 V54 Q-58 30 -36 30 H36 Q58 30 58 54 V155Z', 'basic', 'basic-soft', 3)
-        + yol(S, govde + ' Z', 'clin', 'clin-soft');
-      for (let i = 0; i < 8; i++) {
-        const y = ust + (i + 0.5) * kat;
-        kesit += yol(S, 'M-45 ' + y + ' Q0 ' + (y + kat * 0.44) + ' 45 ' + y, 'clin', 'none', 1.5);
-      }
-      const hastaYolu = [ [x, 154], [x, 179], [x + 73, 179], [x + 73, 66], [hasta, 66], [hasta, 85] ];
-      const boru = (pts, renk, ters) => S.cizgi(pts, { renk, w: 10 }) +
-        S.cizgi(pts, { renk: 'paper', w: 7 }) + (u < 1 ? S.akis(pts, t, { renk, ters, r: 2.7 }) : '');
-      let svg = '<g transform="translate(' + x + ' 0)">' + kesit +
-        yol(S, 'M-61 154 H61 V162 H-61Z', 'muted', 'paper') + '</g>'
-        + boru([ [9, 69], [x - 53, 69] ], 'basic', !giris)
-        + boru(hastaYolu, 'clin', !giris) + akciger(S, hasta, 83, 0.72 + 0.42 * dolum(u))
-        + S.ok(giris ? [ [16, 83], [x - 65, 83] ] : [ [x - 65, 83], [16, 83] ], { renk: 'basic' })
-        + S.t(x, 18, 'Cámara externa', ortada) + S.t(hasta, 18, 'Pulmón', ortada);
-      if (!giris) svg += boru([ [x + 73, 201], [x + 73, 179], [x + 40, 179] ], 'accent', false)
-        + S.t(x + 85, 202, 'Gas fresco', { renk: 'accent' });
-      const sol = 28, sag = S.w - 25, X = v => sol + (sag - sol) * v;
-      svg += S.t(sol, 226, 'Volumen relativo', { c: 'b' }) +
-        S.t(sag, 226, 'Durante la fase →', { a: 'end' });
-      for (const [ad, renk, hacim] of [
-        ['Fuelle', 'basic', v => 1 - dolum(v)], ['Pulmón', 'clin', dolum],
-      ]) {
-        const Y = v => 304 - 62 * hacim(v);
-        const pts = Array.from({ length: 61 }, (_, i) => [X(i / 60), Y(i / 60)]);
-        svg += S.cizgi(pts, { renk, w: 3, kesik: ad === 'Fuelle' })
-          + S.daire(X(u), Y(u), 5, { dolgu: renk, renk: 'paper' });
-      }
-      return svg + S.t(sol, 334, '┄ Fuelle', { renk: 'basic', c: 'b' })
-        + S.t(sag, 334, '━ Pulmón', { a: 'end', renk: 'clin', c: 'b' });
-    },
-    metin: p => p.tur === 'Inspiración'
-      ? 'La vía azul lleva el gas impulsor a la cámara externa. El gas anestésico del fuelle comprimido llega al pulmón por otra vía. [[K6 s. 254]]'
-      : 'La cámara se abre a la atmósfera. El gas que vuelve del pulmón y el gas fresco que se une al circuito vuelven a llenar el fuelle. [[K6 s. 254]]',
-  });
+  VIZ.fk14b_faz = el => {
+    // Tek faz tamamlandığında saati durdur. Oynat seçilirse aynı fazı baştan göster.
+    let bitti = false;
+    const tekrar = e => {
+      if (bitti && e.target.closest('.sk-oyn[aria-pressed="false"]')) el.querySelector('.sk-bas').click();
+    };
+    el.addEventListener('click', tekrar, true);
+    const temizle = SEKIL.sahne(el, {
+      vb: [640, 350], vbDar: [360, 350], hareket: true, sure: 5, dongu: false,
+      baslik: 'Compartimentos de gas y cambios de volumen opuestos',
+      secenek: secim('Fase respiratoria', ['Inspiración', 'Espiración']),
+      ciz(S, t, p) {
+        bitti = t >= 5;
+        if (bitti) el.querySelector('.sk-oyn[aria-pressed="true"]')?.click();
+        const giris = p.tur === 'Inspiración';
+        const u = Math.min(1, t / 5), ilerleme = v => (1 - Math.cos(Math.PI * v)) / 2;
+        const dolum = v => giris ? ilerleme(v) : 1 - ilerleme(v);
+        const x = S.w * 0.3, hasta = S.w * 0.8, taban = 153, ust = 53 + 49 * dolum(u);
+        const kat = (taban - ust) / 8;
+        let govde = 'M-37 ' + taban;
+        for (let i = 0; i < 8; i++) govde += ' l-8 ' + (-kat / 2) + ' 8 ' + (-kat / 2);
+        govde += ' q37 -7 74 0';
+        for (let i = 0; i < 8; i++) govde += ' l8 ' + (kat / 2) + ' -8 ' + (kat / 2);
+        let kesit = yol(S, 'M-58 155 V54 Q-58 30 -36 30 H36 Q58 30 58 54 V155Z', 'basic', 'basic-soft', 3)
+          + yol(S, govde + ' Z', 'clin', 'clin-soft');
+        for (let i = 0; i < 8; i++) {
+          const y = ust + (i + 0.5) * kat;
+          kesit += yol(S, 'M-45 ' + y + ' Q0 ' + (y + kat * 0.44) + ' 45 ' + y, 'clin', 'none', 1.5);
+        }
+        const hastaYolu = [ [x, 154], [x, 179], [x + 73, 179], [x + 73, 66], [hasta, 66], [hasta, 85] ];
+        const boru = (pts, renk, ters) => S.cizgi(pts, { renk, w: 10 }) +
+          S.cizgi(pts, { renk: 'paper', w: 7 }) + (u < 1 ? S.akis(pts, t, { renk, ters, r: 2.7 }) : '');
+        let svg = '<g transform="translate(' + x + ' 0)">' + kesit +
+          yol(S, 'M-61 154 H61 V162 H-61Z', 'muted', 'paper') + '</g>'
+          + boru([ [9, 69], [x - 53, 69] ], 'basic', !giris)
+          + boru(hastaYolu, 'clin', !giris) + akciger(S, hasta, 83, 0.72 + 0.42 * dolum(u))
+          + S.ok(giris ? [ [16, 83], [x - 65, 83] ] : [ [x - 65, 83], [16, 83] ], { renk: 'basic' })
+          + S.t(x, 18, 'Cámara externa', ortada) + S.t(hasta, 18, 'Pulmón', ortada);
+        if (!giris) svg += boru([ [x + 73, 201], [x + 73, 179], [x + 40, 179] ], 'accent', false)
+          + S.t(x + 85, 202, 'Gas fresco', { renk: 'accent' });
+        const sol = 28, sag = S.w - 25, X = v => sol + (sag - sol) * v;
+        svg += S.t(sol, 226, 'Volumen relativo', { c: 'b' }) +
+          S.t(sag, 226, 'Durante la fase →', { a: 'end' });
+        for (const [ad, renk, hacim] of [
+          ['Fuelle', 'basic', v => 1 - dolum(v)], ['Pulmón', 'clin', dolum],
+        ]) {
+          const Y = v => 304 - 62 * hacim(v);
+          const pts = Array.from({ length: 61 }, (_, i) => [X(i / 60), Y(i / 60)]);
+          svg += S.cizgi(pts, { renk, w: 3, kesik: ad === 'Fuelle' })
+            + S.daire(X(u), Y(u), 5, { dolgu: renk, renk: 'paper' });
+        }
+        return svg + S.t(sol, 334, '┄ Fuelle', { renk: 'basic', c: 'b' })
+          + S.t(sag, 334, '━ Pulmón', { a: 'end', renk: 'clin', c: 'b' });
+      },
+      metin: p => p.tur === 'Inspiración'
+        ? 'La vía azul lleva el gas impulsor a la cámara externa. El gas anestésico del fuelle comprimido llega al pulmón por otra vía. [[K6 s. 254]]'
+        : 'La cámara se abre a la atmósfera. El gas que vuelve del pulmón y el gas fresco que se une al circuito vuelven a llenar el fuelle. [[K6 s. 254]]',
+    });
+    return () => { el.removeEventListener('click', tekrar, true); temizle(); };
+  };
   VIZ.fk14b_akim = el => SEKIL.sahne(el, {
     ...boyut, baslik: 'Variación del flujo inspiratorio en el tiempo',
     secenek: secim('Forma del flujo', ['Constante', 'Decelerante', 'Sinusoidal']),

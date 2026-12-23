@@ -65,18 +65,17 @@
   ];
   const evreOf = (t) => { for (let i = 0; i < 6; i++) if (t < EV[i].t1) return i; return 5; };
   const orta = (i) => (EV[i].t0 + EV[i].t1) / 2;
-  // LV 0,28 s düğümü 6 → 5,5 mmHg (atriyal eğriyi 0,28 yerine ≈ 0,29 s'de, S1'e yakın kessin diye; raporda belirtildi)
-  const LV = mono([[0, 2.5], [0.18, 3.5], [0.25, 5.5], [0.28, 5.5], [0.30, 7], [0.35, 80], [0.45, 120], [0.55, 110], [0.60, 100], [0.665, 6.5], [0.72, 2], [0.80, 2.5]]);
+  // Wiggers sol kalbi gösterir. Mitral geçişleri LA ve LV eğrilerinin ortak düğümleridir.
+  const T_MK = EV[2].t0, T_MA = EV[5].t0;
+  const LA = mono([[0, 4], [0.18, 5], [0.25, 9], [T_MK, 8], [0.33, 8.7], [0.42, 3], [0.60, 6], [T_MA, 8], [0.74, 3], [0.80, 4]]);
+  const LV = mono([[0, 3], [0.18, 4], [0.25, 6], [T_MK, 8], [0.35, 80], [0.45, 120], [0.55, 110], [0.60, 100], [T_MA, 8], [0.72, 2], [0.80, 3]]);
   const AO = mono([[0, 88], [0.18, 84], [0.30, 81], [0.35, 80], [0.45, 118], [0.55, 108], [0.60, 100], [0.61, 96], [0.63, 101], [0.80, 88]]);
-  const ATR = mono([[0, 3], [0.18, 4], [0.25, 7], [0.28, 6], [0.30, 5], [0.33, 5.5], [0.42, 0], [0.60, 5], [0.665, 7], [0.74, 2], [0.80, 3]]);
+  const ATR = mono([[0, 3], [0.18, 4], [0.25, 7], [0.28, 6], [0.30, 5], [0.33, 5.5], [0.42, 0], [0.60, 5], [0.67, 7], [0.74, 2], [0.80, 3]]);
   const VOL = mono([[0, 100], [0.18, 113], [0.30, 120], [0.35, 120], [0.45, 75], [0.60, 50], [0.67, 50], [0.80, 100]]);
   const gauss = (t, m, s) => Math.exp(-((t - m) * (t - m)) / (2 * s * s));
   const EKG = (t) => 0.13 * gauss(t, 0.2, 0.017) - 0.1 * gauss(t, 0.278, 0.004) + 1 * gauss(t, 0.29, 0.0045) - 0.22 * gauss(t, 0.302, 0.004) + 0.26 * gauss(t, 0.53, 0.026);
-  const kes = (f, a, b) => { let fa = f(a); for (let i = 0; i < 50; i++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } return (a + b) / 2; };
-  const T_MK = kes((t) => LV(t) - ATR(t), 0.25, 0.31); // mitral kapanır (LV > atriyum)
-  const T_MA = kes((t) => LV(t) - ATR(t), 0.61, 0.70); // mitral açılır (atriyum > LV)
   const avAcik = (t) => t < T_MK || t >= T_MA;
-  const slAcik = (t) => t >= 0.35 && t < 0.60;
+  const slAcik = (t) => t >= EV[3].t0 && t < EV[3].t1;
 
   /* kapak yaprağı ucu: post (px,py), merkeze yön dx (±1), akım yönü ny (±1), uzunluk L, açı θ (0 kapalı) */
   const yaprak = (px, py, dx, ny, L, th) => { const q = (th * Math.PI) / 180; return [px + dx * L * Math.cos(q), py + ny * L * Math.sin(q)]; };
@@ -92,8 +91,7 @@
     '<b>Isovolumetric relaxation · diastole.</b> The semilunar valves have closed; volume does not change until ventricular pressure falls below atrial pressure. [[K1 s. 119]]',
     '<b>Rapid ventricular filling · diastole.</b> When atrial pressure exceeds ventricular pressure the AV valves open; because the ventricle is still relaxing, blood flows in rapidly. [[K1 s. 119]]',
   ];
-  const HK_AV = [true, true, false, false, false, true];
-  const HK_SL = [false, false, false, true, false, false];
+  const HK_AV = EV.map(e => avAcik(e.t0)), HK_SL = EV.map(e => slAcik(e.t0));
 
   VIZ.f28_halka = (el) => {
     const cap = capOf(el);
@@ -130,7 +128,6 @@
           <text class="f28-hk-alt" x="${cx}" y="${cy + 28}" text-anchor="middle">1 cycle = 0.8 s</text>
           <line class="f28-hk-ibre" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - ri}"/>
           <circle class="f28-hk-uc" cx="${cx}" cy="${cy - r}" r="7"/>
-          <circle class="f28-hk-mrk2" cx="${cx}" cy="${cy}" r="4"/>
         </g>
         <g class="f28-hk-kart" aria-hidden="true">
           <rect class="f28-kart" x="${kx - 14}" y="${ky - 30}" width="${dar ? 306 : 284}" height="${dar ? 222 : 234}" rx="12"/>
@@ -154,10 +151,11 @@
       const kpAyar = (g, acik) => { const [a, b] = g.querySelectorAll('.f28-kp-y'); a.setAttribute('x2', acik ? 8 : 19); a.setAttribute('y2', acik ? 17 : 0); b.setAttribute('x2', acik ? 32 : 21); b.setAttribute('y2', acik ? 17 : 0); g.classList.toggle('acik', acik); };
       let cur = -1;
       const render = () => {
-        const a = ang(st.t), [px, py] = pt(r, a), [qx, qy] = pt(ri - 12, a);
+        const a = ang(st.t), [px, py] = pt(ri - 10, a), [qx, qy] = pt(ri - 30, a);
+        ibre.setAttribute('x1', f1(px)); ibre.setAttribute('y1', f1(py));
         ibre.setAttribute('x2', f1(qx)); ibre.setAttribute('y2', f1(qy));
         uc.setAttribute('cx', f1(px)); uc.setAttribute('cy', f1(py));
-        sayac.textContent = `t = ${vir(st.t, 2)} s`;
+        sayac.textContent = `t = ${vir(st.t, 3)} s`;
         const i = evreOf(st.t);
         if (i === cur) return;
         cur = i;
@@ -191,8 +189,8 @@
     '<b>1 · Slow ventricular filling.</b> Atrial pressure is slightly higher than ventricular pressure; the AV valves are open and blood flows slowly from the atrium into the ventricle. Follow the stages with the Next button. [[K1 s. 117]]',
     '<b>2 · Atrial contraction.</b> The pacemaker cells of the SA node depolarise spontaneously; the impulse spreads rapidly through the atria (P wave) and the atria contract. The atrial kick accounts for only 10% of filling at rest. Its pressure is transmitted back into the valveless veins and appears as the a wave. The volume at the end of this stage is the end-diastolic volume (LVEDV 120 mL). [[K1 s. 117, 119]]',
     '<b>3 · Isovolumetric contraction.</b> The impulse spreads to the ventricles via the AV node and the His–Purkinje system (QRS). When ventricular pressure exceeds atrial pressure the AV valves close: S1 (mitral slightly before tricuspid). The semilunar valves are still closed: pressure rises rapidly, volume does not change; the slope of the rise reflects contractility. Bulging of the valve into the atrium is the c wave. [[K1 s. 117–118]]',
-    '<b>4 · Ejection.</b> When ventricular pressure exceeds that in the aorta and pulmonary artery (here ≈ 80 mmHg) the semilunar valves open. Flow is first rapid; force falls as the myocytes begin to repolarise (T wave). The ventricle pulls the tricuspid valve downward: x descent. Volume falls from 120 mL to 50 mL (SV 70 mL). [[K1 s. 118–119]]',
-    '<b>5 · Isovolumetric relaxation.</b> When ventricular pressure falls below aortic pressure the semilunar valves close: S2 (aortic slightly before pulmonary) and the dicrotic notch on the aortic trace. The remaining volume is the end-systolic volume (LVESV 50 mL). It takes a short time for pressure to fall below atrial pressure; meanwhile venous return raises atrial pressure: v wave. [[K1 s. 118–119]]',
+    '<b>4 · Ejection.</b> The aortic valve opens when LV pressure exceeds aortic pressure (≈ 80 mmHg here). Flow is rapid at first. As myocytes begin to repolarise (T wave), contractile force falls. Atrial pressure falls as the AV plane moves downwards (x descent). Volume falls from 120 mL to 50 mL (SV 70 mL). [[K1 s. 118–119]]',
+    '<b>5 · Isovolumetric relaxation.</b> When LV pressure falls below aortic pressure, the aortic valve closes and the dicrotic notch appears. The aortic component of S2 slightly precedes the pulmonary component. The remaining volume is the end-systolic volume (LVESV 50 mL). LV pressure soon falls below atrial pressure. Meanwhile, venous return raises atrial pressure (v wave). [[K1 s. 118–119]]',
     '<b>6 · Rapid ventricular filling.</b> When atrial pressure exceeds ventricular pressure the AV valves open. Because the ventricle is still relaxing, its pressure continues to fall and blood fills it rapidly; atrial pressure falls: y descent. The cycle then begins again with slow filling. [[K1 s. 119]]',
   ];
 
@@ -203,16 +201,16 @@
     <rect class="f28-kl-ao" x="104" y="6" width="34" height="${KB - 6}"/>
     <ellipse class="f28-kl-la" cx="50" cy="64" rx="46" ry="42"/>
     <line class="f28-kl-ok f28-kl-okd" x1="50" y1="58" x2="50" y2="146" marker-end="url(#${okId})"/>
-    <line class="f28-kl-ok f28-kl-oke" x1="121" y1="214" x2="121" y2="26" marker-end="url(#${okId})"/>
+    <line class="f28-kl-ok f28-kl-oke" x1="121" y1="151" x2="121" y2="26" marker-end="url(#${okId})"/>
     <g class="f28-kl-mv"><line class="f28-kl-y" x1="28" y1="${KB}"/><line class="f28-kl-y" x1="72" y1="${KB}"/><circle class="f28-kl-p" cx="28" cy="${KB}" r="3.5"/><circle class="f28-kl-p" cx="72" cy="${KB}" r="3.5"/></g>
     <g class="f28-kl-av"><line class="f28-kl-y" x1="104" y1="${KB}"/><line class="f28-kl-y" x1="138" y1="${KB}"/><circle class="f28-kl-p" cx="104" cy="${KB}" r="3.5"/><circle class="f28-kl-p" cx="138" cy="${KB}" r="3.5"/></g>
     <text class="f28-kl-t" x="50" y="${dar ? 50 : 46}" text-anchor="middle">${dar ? 'LA' : 'Left atrium'}</text>
     <text class="f28-kl-t" x="${dar ? 76 : 83}" y="${dar ? 176 : 170}" text-anchor="middle">${dar ? 'LV' : 'Left ventricle'}</text>
-    <text class="f28-kl-sabit" x="${dar ? 76 : 83}" y="${dar ? 206 : 190}" text-anchor="middle">volume constant</text>
+    <text class="f28-kl-sabit" x="83" y="${dar ? 253 : 280}" text-anchor="middle">volume constant</text>
     <text class="f28-kl-t f28-kl-tao" x="144" y="${dar ? 34 : 26}">${dar ? 'Ao' : 'Aorta'}</text>`;
   const kalpAyar = (g, t) => {
     const v = VOL(t), s = 0.7 + (0.3 * (v - 50)) / 70, i = evreOf(t);
-    g.querySelector('.f28-kl-lv').setAttribute('transform', `translate(83 ${KB}) scale(${s.toFixed(3)}) translate(-83 -${KB})`);
+    g.querySelector('.f28-kl-lv').setAttribute('transform', `translate(83 ${KB}) scale(1 ${s.toFixed(3)}) translate(-83 -${KB})`);
     const av = avAcik(t), sl = slAcik(t);
     const [m1, m2] = g.querySelectorAll('.f28-kl-mv .f28-kl-y'), [a1, a2] = g.querySelectorAll('.f28-kl-av .f28-kl-y');
     const set = (ln, p) => { ln.setAttribute('x2', f1(p[0])); ln.setAttribute('y2', f1(p[1])); };
@@ -240,7 +238,7 @@
       const Zy = (p) => G.Z[1] - (p / 12) * (G.Z[1] - G.Z[0]);
       const Vy = (v) => G.V[1] - ((v - 40) / 90) * (G.V[1] - G.V[0]);
       const Ey = (e) => G.E[1] - 6 - e * (G.E[1] - G.E[0] - 10);
-      const egri = (f, Y, t0 = 0, t1 = SIK, n = 260) => { let d = ''; for (let j = 0; j <= n; j++) { const t = t0 + ((t1 - t0) * j) / n; d += (j ? 'L' : 'M') + f1(X(t)) + ' ' + f1(Y(f(t))); } return d; };
+      const egri = (f, Y, t0 = 0, t1 = SIK, n = 400) => { let d = ''; for (let j = 0; j <= n; j++) { const t = t0 + ((t1 - t0) * j) / n; d += (j ? 'L' : 'M') + f1(X(t)) + ' ' + f1(Y(f(t))); } return d; };
       const tid = yeniId('tarama'), cid = yeniId('kirp'), oid = yeniId('ok');
       const bTop = G.bant + 6, bBot = G.ax;
       // evre bantları
@@ -282,9 +280,9 @@
       isr += nok(T_MK, Zy(LV(T_MK))) + lb(X(0.345) + 9, G.Z[0] + (dar ? 16 : 17), dar ? 'M closes' : 'mitral closes', 'start');
       isr += nok(T_MA, Zy(LV(T_MA))) + (dar ? lb(G.x1, G.Z[0] + 16, 'M opens', 'end') : lb(X(0.70) + 2, G.Z[0] + 17, 'mitral opens', 'start'));
       // a c x v y
-      [['a', 0.25, 7, -1], ['c', 0.33, 5.5, -1], ['x', 0.42, 0, 1], ['v', 0.665, 7, -1], ['y', 0.74, 2, 1]].forEach(([h, t, p, s]) => {
+      [['a', 0.25, -1], ['c', 0.33, -1], ['x', 0.42, 1], ['v', T_MA, -1], ['y', 0.74, 1]].forEach(([h, t, s]) => {
         const xx = X(t) + (h === 'x' ? 10 : h === 'v' && dar ? -10 : 0);
-        isr += lb(xx, Zy(p) + (s < 0 ? -7 : 15) - (h === 'x' ? 4 : 0), h, 'middle', 'h');
+        isr += lb(xx, Zy(LA(t)) + (s < 0 ? -7 : 15) - (h === 'x' ? 4 : 0), h, 'middle', 'h');
       });
       // hacim etiketleri
       isr += `<line class="f28-w-kes" x1="${G.x0}" x2="${f1(X(0.35))}" y1="${f1(Vy(120))}" y2="${f1(Vy(120))}"/>` + lb(G.x0 + 5, Vy(120) - 5, dar ? 'LVEDV 120' : 'LVEDV 120 mL', 'start', 'v');
@@ -300,14 +298,14 @@
       isr += lb(X(0.3) - 6, G.S[1] - 6, 'S1', 'end', 'sn') + lb(X(0.315) + 6, G.S[1] - 6, 'M1 T1', 'start', 'm');
       isr += lb(X(0.6) - 6, G.S[1] - 6, 'S2', 'end', 'sn') + lb(X(0.615) + 6, G.S[1] - 6, 'A2 P2', 'start', 'm');
       // eğriler
-      const crv = `<path class="f28-c-ao" d="${egri(AO, Py)}"/><path class="f28-c-atr" d="${egri(ATR, Py)}"/><path class="f28-c-lv" d="${egri(LV, Py)}"/>
-        <g clip-path="url(#${cid})"><path class="f28-c-atr" d="${egri(ATR, Zy)}"/><path class="f28-c-lv" d="${egri(LV, Zy)}"/></g>
+      const crv = `<path class="f28-c-ao" d="${egri(AO, Py)}"/><path class="f28-c-atr" d="${egri(LA, Py)}"/><path class="f28-c-lv" d="${egri(LV, Py)}"/>
+        <g clip-path="url(#${cid})"><path class="f28-c-atr" d="${egri(LA, Zy)}"/><path class="f28-c-lv" d="${egri(LV, Zy)}"/></g>
         <path class="f28-c-vol" d="${egri(VOL, Vy)}"/><path class="f28-c-ekg" d="${egri(EKG, Ey, 0, SIK, 400)}"/>
         ${dar ? '' : `<text class="f28-w-ad ao" x="${G.x1 + 5}" y="${f1(Py(AO(0.8)) + 4)}">Aorta</text>`}
         <text class="f28-w-ad lv" x="${f1(X(0.345) - 6)}" y="${f1(Py(dar ? 104 : 100))}" text-anchor="end">${dar ? 'LV' : 'Left ventricle'}</text>
         ${dar ? `<text class="f28-w-ad ao" x="${f1(X(0.1))}" y="${f1(Py(88) - 7)}" text-anchor="middle">Aorta</text>` : ''}`;
       // kalp + sağ sütun
-      const kalpTr = dar ? 'translate(10 6) scale(0.64)' : 'translate(728 44)';
+      const kalpTr = dar ? 'translate(10 6) scale(0.64)' : 'translate(741 34)';
       const sx = dar ? 128 : 726;
       const yaz = dar
         ? `<text class="f28-w-ead" x="${sx}" y="26"></text><text class="f28-w-efaz" x="${sx}" y="48"></text>
@@ -339,7 +337,7 @@
         <button type="button" class="btn ghost" data-a="ileri">Next ▶</button>
         <div class="f28-nok" role="group" aria-label="Select stage">${EV.map((e, i) => `<button type="button" data-i="${i}" aria-label="${i + 1} · ${e.ad}" aria-pressed="false">${i + 1}</button>`).join('')}</div>
       </div>
-      <div class="f28-lej" aria-hidden="true"><span style="--k:var(--c-clin)"><i></i>Aorta</span><span style="--k:var(--accent)"><i></i>Left ventricle</span><span style="--k:var(--c-basic)"><i></i>Atrium</span><span style="--k:var(--ok)"><i></i>LV volume</span></div>`;
+      <div class="f28-lej" aria-hidden="true"><span style="--k:var(--c-clin)"><i></i>Aorta</span><span style="--k:var(--accent)"><i></i>Left ventricle</span><span style="--k:var(--c-basic)"><i></i>Left atrium</span><span style="--k:var(--ok)"><i></i>LV volume</span></div>`;
       const svg = el.querySelector('svg'), kl = svg.querySelector('.f28-kl'), iml = svg.querySelector('.f28-w-iml');
       const q = (s) => svg.querySelector(s);
       const d = { ao: q('.f28-w-d.ao'), lv: q('.f28-w-d.lv'), atr: q('.f28-w-d.atr'), lvz: q('.f28-w-d.lvz'), vol: q('.f28-w-d.vol') };
@@ -348,16 +346,16 @@
       const tx = (s, v) => { const n = q(`[data-o="${s}"]`); if (n) n.textContent = v; };
       let sonI = -1;
       const render = () => {
-        const t = st.t, x = X(t), lv = LV(t), ao = AO(t), at = ATR(t), vo = VOL(t);
+        const t = st.t, x = X(t), lv = LV(t), ao = AO(t), at = LA(t), vo = VOL(t);
         iml.setAttribute('x1', f1(x)); iml.setAttribute('x2', f1(x));
         pos(d.ao, x, Py(ao)); pos(d.lv, x, Py(lv)); pos(d.atr, x, Zy(at)); pos(d.vol, x, Vy(vo));
         pos(d.lvz, x, Zy(Math.min(lv, 12))); d.lvz.style.opacity = lv <= 12 ? 1 : 0;
         kalpAyar(kl, t);
         const R = Math.round;
-        if (dar) tx('oku', `t ${vir(t, 2)} s · LV ${R(lv)} · Ao ${R(ao)} · Atr ${R(at)} mmHg · ${R(vo)} mL`);
-        else { tx('t', `t = ${vir(t, 2)} s`); tx('lv', `LV ${R(lv)} mmHg`); tx('ao', `Aorta ${R(ao)} mmHg`); tx('atr', `Atrium ${R(at)} mmHg`); tx('vol', `Volume ${R(vo)} mL`); }
-        tx('mv', `${dar ? 'Mitral' : 'Mitral (tricuspid)'}: ${avAcik(t) ? 'open' : 'closed'}`);
-        tx('av', `${dar ? 'Aortic valve' : 'Aortic (pulmonary)'}: ${slAcik(t) ? 'open' : 'closed'}`);
+        if (dar) tx('oku', `t ${vir(t, 3)} s · LV ${R(lv)} · Ao ${R(ao)} · Atr ${R(at)} mmHg · ${R(vo)} mL`);
+        else { tx('t', `t = ${vir(t, 3)} s`); tx('lv', `LV ${R(lv)} mmHg`); tx('ao', `Aorta ${R(ao)} mmHg`); tx('atr', `Atrium ${R(at)} mmHg`); tx('vol', `Volume ${R(vo)} mL`); }
+        tx('mv', avAcik(t) ? 'Mitral valve open' : 'Mitral valve closed');
+        tx('av', slAcik(t) ? 'Aortic valve open' : 'Aortic valve closed');
         const i = st.cur;
         if (i !== sonI) {
           sonI = i;
@@ -399,15 +397,15 @@
      3 · a, c, x, v, y ve S1, S2, S3
      ===================================================================== */
   const DL = {
-    a: { cap: '<b>a wave.</b> The pressure of atrial contraction is transmitted back into the venae cavae and pulmonary veins because they have no valves. Touch another wave or sound. [[K1 s. 117]]', bant: [1], seg: [0.18, 0.29], k: 'Tricuspid (mitral) · open', ust: 'atrium', alt: 'ventricle', th0: 70, th: 70, ok: [60, 40, 60, 8], h: 'The atrium contracts; pressure is transmitted back into the valveless veins (upward arrow).' },
-    c: { cap: '<b>c wave · isovolumetric contraction.</b> The rising right ventricular pressure makes the tricuspid valve bulge towards the right atrium; on the left the mitral valve bulges towards the left atrium. [[K1 s. 118]]', bant: [2], seg: [0.29, 0.36], k: 'Tricuspid (mitral) · closed', ust: 'atrium', alt: 'ventricle', th0: 0, th: -28, ok: [60, 62, 60, 34], h: 'The closed valve bulges towards the atrium with the rising ventricular pressure.' },
+    a: { cap: '<b>a wave.</b> The pressure of atrial contraction is transmitted back into the venae cavae and pulmonary veins because they have no valves. Touch another wave or sound. [[K1 s. 117]]', bant: [1], seg: [0.18, T_MK], k: 'Tricuspid (mitral) · open', ust: 'atrium', alt: 'ventricle', th0: 70, th: 70, ok: [60, 40, 60, 8], h: 'The atrium contracts; pressure is transmitted back into the valveless veins (upward arrow).' },
+    c: { cap: '<b>c wave · isovolumetric contraction.</b> The rising right ventricular pressure makes the tricuspid valve bulge towards the right atrium; on the left the mitral valve bulges towards the left atrium. [[K1 s. 118]]', bant: [2], seg: [T_MK, 0.35], k: 'Tricuspid (mitral) · closed', ust: 'atrium', alt: 'ventricle', th0: 0, th: -28, ok: [60, 62, 60, 34], h: 'The closed valve bulges towards the atrium with the rising ventricular pressure.' },
     x: { cap: '<b>x descent · ejection.</b> Right ventricular contraction pulls the tricuspid valve downward; the right atrium lengthens, its pressure falls to zero and the atrium fills rapidly with blood. [[K1 s. 118]]', bant: [3], seg: [0.35, 0.47], k: 'Tricuspid · closed', ust: 'atrium', alt: 'ventricle', th0: 0, th: 0, dy: 12, ok: [60, 50, 60, 76], h: 'The contracting ventricle pulls the closed valve downward; the atrium lengthens and its pressure falls.' },
-    v: { cap: '<b>v wave · late systole and isovolumetric relaxation.</b> Venous return from the lungs and venae cavae slowly raises atrial pressure while the AV valves are closed. [[K1 s. 119]]', bant: [3, 4], seg: [0.47, 0.665], k: 'Tricuspid (mitral) · closed', ust: 'atrium', alt: 'ventricle', th0: 0, th: 0, ok: [60, 4, 60, 36], h: 'Venous return fills the atrium above the closed valve (downward arrow).' },
-    y: { cap: '<b>y descent · rapid filling.</b> When atrial pressure exceeds ventricular pressure the AV valves open and blood flows into the ventricle; atrial pressure falls. [[K1 s. 119]]', bant: [5], seg: [0.665, 0.8], k: 'Tricuspid (mitral) · opens', ust: 'atrium', alt: 'ventricle', th0: 0, th: 70, ok: [60, 22, 60, 76], h: 'The valve opens; blood flows into the ventricle and atrial pressure falls.' },
+    v: { cap: '<b>v wave · late systole and isovolumetric relaxation.</b> Venous return from the lungs and venae cavae slowly raises atrial pressure while the AV valves are closed. [[K1 s. 119]]', bant: [3, 4], seg: [0.47, 0.67], k: 'Tricuspid (mitral) · closed', ust: 'atrium', alt: 'ventricle', th0: 0, th: 0, ok: [60, 4, 60, 36], h: 'Venous return fills the atrium above the closed valve (downward arrow).' },
+    y: { cap: '<b>y descent · rapid filling.</b> When atrial pressure exceeds ventricular pressure the AV valves open and blood flows into the ventricle; atrial pressure falls. [[K1 s. 119]]', bant: [5], seg: [0.67, 0.8], k: 'Tricuspid (mitral) · opens', ust: 'atrium', alt: 'ventricle', th0: 0, th: 70, ok: [60, 22, 60, 76], h: 'The valve opens; blood flows into the ventricle and atrial pressure falls.' },
     S1: { cap: '<b>S1 · closure of the AV valves.</b> They close when ventricular pressure exceeds atrial pressure; because the mitral valve closes slightly before the tricuspid, S1 is split. [[K1 s. 117]]', bant: [2], k: 'Mitral, then tricuspid · closes', ust: 'atrium', alt: 'ventricle', th0: 70, th: 0, h: 'The AV valves close: M1 first, T1 immediately after.' },
-    S2: { cap: '<b>S2 · closure of the semilunar valves.</b> They close when ventricular pressure falls below that in the aorta and pulmonary artery; the aortic valve closes slightly before the pulmonary. Switch inspiration on. [[K1 s. 118]]', bant: [4], k: 'Aortic, then pulmonary · closes', ust: 'artery', alt: 'ventricle', sl: true, th0: -70, th: 0, h: 'The semilunar valves close: A2 first, then P2.' },
-    S2i: { cap: '<b>Physiological splitting of S2.</b> Inspiration accentuates the difference between closure of the aortic and pulmonary valves, especially in young people: A2 and P2 separate. [[K1 s. 118]]', bant: [4], k: 'Aortic, then pulmonary · closes', ust: 'artery', alt: 'ventricle', sl: true, th0: -70, th: 0, h: 'In inspiration the pulmonary valve closes later: the A2–P2 interval widens.' },
-    cen: { cap: '<b>Dicrotic notch · closure of the aortic valve.</b> According to the book it is a positive deflection produced by elastic recoil of the valve and aorta; the Atlas note on the page gives the detail. [[K1 s. 118]]', bant: [4], aseg: [0.59, 0.65], k: 'Aortic valve · closes', ust: 'aort', alt: 'left ventricle', sl: true, th0: -70, th: 0, h: 'The valve closes; elastic recoil of the valve and aorta produces a small wave.' },
+    S2: { cap: '<b>S2 · closure of the semilunar valves.</b> They close when ventricular pressure falls below that in the aorta and pulmonary artery; the aortic valve closes slightly before the pulmonary. Switch inspiration on. [[K1 s. 118]]', bant: [4], k: 'Aortic, then pulmonary · closes', ust: 'artery', alt: 'ventricle', sl: true, th0: 70, th: 0, h: 'The semilunar valves close: A2 first, then P2.' },
+    S2i: { cap: '<b>Physiological splitting of S2.</b> Inspiration accentuates the difference between closure of the aortic and pulmonary valves, especially in young people: A2 and P2 separate. [[K1 s. 118]]', bant: [4], k: 'Aortic, then pulmonary · closes', ust: 'artery', alt: 'ventricle', sl: true, th0: 70, th: 0, h: 'In inspiration the pulmonary valve closes later: the A2–P2 interval widens.' },
+    cen: { cap: '<b>Dicrotic notch · closure of the aortic valve.</b> According to the book it is a positive deflection produced by elastic recoil of the valve and aorta; the Atlas note on the page gives the detail. [[K1 s. 118]]', bant: [4], aseg: [0.59, 0.65], k: 'Aortic valve · closes', ust: 'aort', alt: 'left ventricle', sl: true, th0: 70, th: 0, h: 'The valve closes; elastic recoil of the valve and aorta produces a small wave.' },
     S3y: { cap: '<b>Filling is normally silent.</b> Switch the S3 condition on. [[K1 s. 119]]', bant: [5], k: 'Mitral · open', ust: 'atrium', alt: 'ventricle', th0: 70, th: 70, ok: [60, 22, 60, 76], h: 'Rapid filling normally makes no sound.' },
     S3: { cap: '<b>S3 · rapid filling.</b> When an increased atrial blood volume (e.g. in mitral regurgitation) flows into an LV with reduced compliance (e.g. after myocardial infarction or in dilated cardiomyopathy), the ventricular wall vibrates. [[K1 s. 119]]', bant: [5], k: 'Mitral · open', ust: 'atrium', alt: 'left ventricle', th0: 70, th: 70, ok: [60, 22, 60, 76], tit: true, h: 'Blood flows rapidly into the low-compliance LV; the ventricular wall vibrates.' },
   };
@@ -419,8 +417,8 @@
     const kur = (m) => {
       const dar = m === 'dar';
       const G = dar
-        ? { W: 400, H: 490, x0: 16, x1: 388, A: [44, 212], Ao: [270, 318], E: [338, 380], pil: 402, bar: [422, 452], alt: 474, r: 17, fs: 14 }
-        : { W: 560, H: 420, x0: 16, x1: 548, A: [40, 172], Ao: [224, 264], E: [282, 322], pil: 344, bar: [362, 392], alt: 410, r: 14, fs: 13 };
+        ? { W: 400, H: 490, x0: 16, x1: 388, A: [56, 212], Ao: [270, 318], E: [338, 380], pil: 402, bar: [422, 452], alt: 474, r: 17, fs: 14 }
+        : { W: 560, H: 420, x0: 16, x1: 548, A: [51, 172], Ao: [224, 264], E: [282, 322], pil: 344, bar: [362, 392], alt: 410, r: 14, fs: 13 };
       const X = (t) => G.x0 + (t / SIK) * (G.x1 - G.x0);
       const Ay = (p) => G.A[1] - (p / 8) * (G.A[1] - G.A[0]);
       const Aoy = (p) => G.Ao[1] - ((p - 78) / 44) * (G.Ao[1] - G.Ao[0]);
@@ -434,7 +432,7 @@
         ? `<g class="f28-d-r" data-k="${k}" role="button" tabindex="0" aria-pressed="false" aria-label="${s}"><rect x="${f1(x - w / 2)}" y="${f1(y - R + 2)}" width="${w}" height="${2 * R - 4}" rx="${R - 2}"/><text x="${f1(x)}" y="${f1(y + 5)}" text-anchor="middle">${s}</text></g>`
         : `<g class="f28-d-r" data-k="${k}" role="button" tabindex="0" aria-pressed="false" aria-label="${s} wave"><circle cx="${f1(x)}" cy="${f1(y)}" r="${R}"/><text x="${f1(x)}" y="${f1(y + 5)}" text-anchor="middle">${s}</text></g>`);
       let rz = '';
-      [['a', 0.25, 7, -1], ['c', 0.33, 5.5, -1], ['x', 0.42, 0, 1], ['v', 0.665, 7, -1], ['y', 0.74, 2, 1]].forEach(([k, t, p, s]) => {
+      [['a', 0.25, 7, -1], ['c', 0.33, 5.5, -1], ['x', 0.42, 0, 1], ['v', 0.67, 7, -1], ['y', 0.74, 2, 1]].forEach(([k, t, p, s]) => {
         rz += `<circle class="f28-d-nk" cx="${f1(X(t))}" cy="${f1(Ay(p))}" r="3.5"/>` + roz(k, X(t), Ay(p) + s * off, k);
       });
       const cx = X(0.61), cy = Aoy(AO(0.61)), px = X(dar ? 0.71 : 0.70), py = G.Ao[1] - 1;
@@ -479,7 +477,9 @@
         const [l1, l2] = kart.querySelectorAll('.f28-dl-y');
         const n = sl ? -1 : 1, y = 50 + (dy || 0);
         // sl: açık yapraklar yukarı (arter), AV: açık yapraklar aşağı (ventrikül); th < 0 karşı yöne bombeleşme
-        const a = yaprak(24, y, 1, n, 34, th), b = yaprak(96, y, -1, n, 34, th);
+        // c dalgasında yapraklar birlikte bombeleşir, aralarında açıklık kalmaz.
+        const uzunluk = th < 0 ? 36 / Math.cos(th * Math.PI / 180) : 36;
+        const a = yaprak(24, y, 1, n, uzunluk, th), b = yaprak(96, y, -1, n, uzunluk, th);
         l1.setAttribute('y1', y); l2.setAttribute('y1', y);
         l1.setAttribute('x2', f1(a[0])); l1.setAttribute('y2', f1(a[1])); l2.setAttribute('x2', f1(b[0])); l2.setAttribute('y2', f1(b[1]));
         kart.querySelectorAll('.f28-dl-p').forEach((c) => c.setAttribute('cy', y));
@@ -558,7 +558,7 @@
         <label class="f28-rng"><span>LVEDV (end-diastolic volume) <b data-o="edv"></b></span><input type="range" min="50" max="250" step="5" value="120" data-r="edv" aria-label="LVEDV, mL"></label>
         <label class="f28-rng"><span>LVESV (end-systolic volume) <b data-o="esv"></b></span><input type="range" min="10" max="200" step="5" value="50" data-r="esv" aria-label="LVESV, mL"></label>
         <div class="f28-sonuc"><div><span>SV = LVEDV − LVESV</span><b data-o="sv"></b></div><div><span>EF = SV / LVEDV</span><b data-o="ef"></b></div></div>
-        <div class="f28-olc" data-o="osv"><span class="f28-olc-ad">SV (mL) <em>normal 55–100 mL</em></span><span class="f28-olc-tr"><i class="bnd" style="left:27.5%;width:22.5%"></i><i class="isr"></i></span><span class="f28-olc-tk"><em style="left:0">0</em><em style="left:50%">100</em><em style="left:100%">200</em></span></div>
+        <div class="f28-olc" data-o="osv"><span class="f28-olc-ad">SV (mL) <em>normal 55–100 mL</em></span><span class="f28-olc-tr"><i class="bnd" style="left:22.9167%;width:18.75%"></i><i class="isr"></i></span><span class="f28-olc-tk"><em style="left:0">0</em><em style="left:50%">120</em><em style="left:100%">240</em></span></div>
         <div class="f28-olc" data-o="oef"><span class="f28-olc-ad">EF <em>normal 55–70%</em></span><span class="f28-olc-tr"><i class="bnd" style="left:55%;width:15%"></i><i class="isr"></i></span><span class="f28-olc-tk"><em style="left:0">0%</em><em style="left:50%">50%</em><em style="left:100%">100%</em></span></div>
         <div class="btn-row"><button type="button" class="btn ghost" data-a="tip">Typical values (70 kg man)</button></div>
       </div></div>`;
@@ -566,6 +566,7 @@
     const rE = q('[data-r="edv"]'), rS = q('[data-r="esv"]');
     const dis = q('.f28-hc-dis'), svp = q('.f28-hc-sv'), ic = q('.f28-hc-ic'), duv = q('.f28-hc-duv'), nIc = q('.f28-hc-n.ic'), aok = q('.f28-hc-aok');
     const isr = (k, f, ok) => { const o = q(`[data-o="${k}"]`); o.querySelector('.isr').style.left = clamp(f, 0, 1) * 100 + '%'; o.classList.toggle('ok', ok); o.classList.toggle('dis', !ok); };
+    const efYuzde = f => vir(100 * f, (f < 0.55 && Math.round(100 * f) === 55) || (f > 0.70 && Math.round(100 * f) === 70) ? 1 : 0);
     let sv = 70, ef = 70 / 120;
     const ciz = () => {
       const sE = sOf(st.edv), sS = sOf(st.esv);
@@ -576,9 +577,9 @@
       sv = st.edv - st.esv; ef = sv / st.edv;
       q('[data-o="edv"]').textContent = `${st.edv} mL`; q('[data-o="esv"]').textContent = `${st.esv} mL`;
       q('[data-o="sv"]').textContent = `= ${st.edv} − ${st.esv} = ${sv} mL`;
-      q('[data-o="ef"]').textContent = `= ${sv} / ${st.edv} = ${Math.round(ef * 100)}%`;
-      const svN = sv >= 55 && sv <= 100, efP = Math.round(ef * 100), efN = efP >= 55 && efP <= 70;
-      isr('osv', sv / 200, svN); isr('oef', ef, efN);
+      q('[data-o="ef"]').textContent = `= ${sv} / ${st.edv} = ${efYuzde(ef)}%`;
+      const svN = sv >= 55 && sv <= 100, efP = efYuzde(ef), efN = ef >= 0.55 && ef <= 0.70;
+      isr('osv', sv / 240, svN); isr('oef', ef, efN);
       if (!RM) { duv.setAttribute('d', LVd(sE)); }
       return { svN, efN, efP };
     };
@@ -757,9 +758,9 @@
     as: { ad: 'Aortic stenosis', kap: 'ao', tur: 'dar', hr: [50, 70], hrN: 'Low/normal rate: allows time for systolic ejection through the stenotic valve.', ritim: 'Sinus rhythm: AF is poorly tolerated', svr: 'koru', svrN: 'Avoid sudden falls: CO is relatively fixed, and hypotension can impair coronary perfusion.', ek: ['Neuraxial block: contraindicated according to the book (see the Atlas note)', 'Titrate drugs carefully'], faz: 's',
       akim: [{ y: 'ao', yon: 1, f: 's', dar: true }, { y: 'mit', yon: 1, f: 'd' }],
       cap: '<b>Aortic stenosis.</b> A low/normal rate (50–70/min) allows time for systolic ejection through the stenotic valve; AF severely impairs LV filling and is poorly tolerated. Because CO is relatively fixed, sudden falls in SVR cannot be compensated for; hypotension can impair coronary perfusion. [[K1 s. 120]]' },
-    ms: { ad: 'Mitral stenosis', kap: 'mit', tur: 'dar', hr: [50, 70], hrN: 'Low/normal rate: allows time for LV filling through the narrow valve.', ritim: 'Sinus rhythm: intraoperative AF → urgent cardioversion', svr: 'koru', svrN: 'SVR is maintained.', ek: ['Avoid hypercarbia, acidosis and hypoxia (pulmonary hypertension worsens)'], faz: 'd',
+    ms: { ad: 'Mitral stenosis', kap: 'mit', tur: 'dar', hr: [50, 70], hrN: 'Low/normal rate: allows time for LV filling through the narrow valve.', ritim: 'Maintain sinus rhythm. Urgent cardioversion if AF causes haemodynamic instability', svr: 'koru', svrN: 'SVR is maintained.', ek: ['Avoid hypercarbia, acidosis and hypoxia (pulmonary hypertension worsens)'], faz: 'd',
       akim: [{ y: 'mit', yon: 1, f: 'd', dar: true }, { y: 'ao', yon: 1, f: 's' }],
-      cap: '<b>Mitral stenosis.</b> Blood passes through the narrow valve in diastole: a low/normal rate (50–70/min) allows time for LV filling. Sinus rhythm is maintained; urgent cardioversion is indicated for intraoperative AF. SVR is maintained; hypercarbia, acidosis and hypoxia can worsen pulmonary hypertension. [[K1 s. 120]]' },
+      cap: '<b>Mitral stenosis.</b> Blood crosses the narrowed valve in diastole. A low to normal rate (50–70/min) allows time for LV filling. Maintain sinus rhythm. If AF causes haemodynamic instability, urgent synchronised electrical cardioversion is indicated (see Atlas note). Maintain SVR and avoid hypercarbia, acidosis and hypoxia, which can worsen pulmonary hypertension. [[K1 s. 120]]' },
     ar: { ad: 'Aortic regurgitation', kap: 'ao', tur: 'yet', hr: [90, 110], hrN: 'High/normal rate: shortens diastole, so the regurgitant fraction falls.', ritim: null, svr: 'dusuk', svrN: 'Low SVR increases forward flow and reduces the regurgitant fraction.', ek: ['Maintain contractility', '“Full, fast, forward”'], faz: 'd',
       akim: [{ y: 'ao', yon: 1, f: 's' }, { y: 'ao', yon: -1, f: 'd', geri: true, u0: 0.12, u1: 0.62 }, { y: 'mit', yon: 1, f: 'd' }],
       cap: '<b>Aortic regurgitation · "full, fast, forward".</b> Blood leaks back from the aorta into the LV in diastole: a high/normal rate (90–110/min) shortens diastole and reduces the regurgitant fraction. Low SVR increases forward flow and reduces the regurgitant fraction; contractility is maintained. [[K1 s. 120]]' },
