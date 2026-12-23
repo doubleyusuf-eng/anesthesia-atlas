@@ -585,18 +585,28 @@
   });
 
   /* ============ 8. Klinik resimler (SEKIL.cizim) ============ */
-  VIZ.kl03f_asalan_res = (el) => SEKIL.cizim(el, {
-    baslik: 'Normal, kalsifik ve biküspit aort kapağı (kısa eksen)',
-    giris: 'Normal üç yapraklı kapakla kalsifik dejenerasyonu ve biküspit kapağı karşılaştırın. [[K7 s. 767–768]]',
-    gorunumler: [{ ad: 'Kısa eksen karşılaştırma', resim: 'img/klinik/03f-aort-kapak.webp', en: 1024, boy: 572,
-      noktalar: [
-        { x: 178, y: 285, ad: 'Normal üç kapakçık ve geniş açıklık', metin: 'Normal aort kapağı üç yaprakçıklıdır; yaprakçıklar sistolde açılır. [[K7 s. 767]]' },
-        { x: 545, y: 230, ad: 'Kalsiyum nodülleri', metin: 'Dejeneratif kalsifik aort darlığında normal yaprakçıklarda kalsiyum birikir ve tam açılmalarını engeller. [[K7 s. 767]]' },
-        { x: 512, y: 284, ad: 'Daralmış açıklık', metin: 'Darlıklı aort kapağı TEE orta özofageal kısa eksen kesitte belirgin görülür. [[K7 s. 768]]' },
-        { x: 838, y: 215, ad: 'Biküspit kapak', metin: 'Yaprakçık sayısı ya da yapısındaki bozukluk (en sık biküspit kapak) türbülans yapar, kapağı zedeler ve sonunda darlığa götürür. [[K7 s. 767]]' },
-        { x: 850, y: 298, ad: 'Yarık açıklık', metin: 'Biküspit kapakta açıklık iki yaprakçık arasındadır; bu yapı konjenitaldir. [[K7 s. 767–768]]' }
-      ] }]
-  });
+  VIZ.kl03f_asalan_res = (el) => {
+    const kesit = { resim: 'img/klinik/03f-aort-kapak.webp', en: 1024, boy: 384 };
+    const noktalar = [
+      { x: 175, y: 192, ad: 'Normal üç kapakçık ve geniş açıklık', metin: 'Normal aort kapağı üç yaprakçıklıdır; yaprakçıklar sistolde açılır. [[K7 s. 767]]' },
+      { x: 564, y: 138, ad: 'Kalsiyum nodülleri', metin: 'Dejeneratif kalsifik aort darlığında normal yaprakçıklarda kalsiyum birikir ve tam açılmalarını engeller. [[K7 s. 767]]' },
+      { x: 512, y: 201, ad: 'Daralmış açıklık', metin: 'Darlıklı aort kapağı TEE orta özofageal kısa eksen kesitte belirgin görülür. [[K7 s. 768]]' },
+      { x: 849, y: 110, ad: 'Biküspit kapak · Üst yaprakçık', metin: 'Yaprakçık sayısı ya da yapısındaki bozukluk (en sık biküspit kapak) türbülans yapar, kapağı zedeler ve sonunda darlığa götürür. [[K7 s. 767]]' },
+      { x: 849, y: 192, ad: 'Yarık açıklık', metin: 'Biküspit kapakta açıklık iki yaprakçık arasındadır; bu yapı konjenitaldir. [[K7 s. 767–768]]' },
+      { x: 849, y: 274, ad: 'Biküspit kapak · Alt yaprakçık', metin: 'Bu kesitte alttaki yaprakçığın serbest kenarı, açıklığın alt sınırını oluşturur. [[K7 s. 767–768]]' }
+    ];
+    return SEKIL.cizim(el, {
+      baslik: 'Normal, kalsifik ve biküspit aort kapağı (kısa eksen)',
+      giris: 'Normal üç yapraklı kapakla kalsifik dejenerasyonu ve biküspit kapağı karşılaştırın. [[K7 s. 767–768]]',
+      gorunumler: [
+        { ...kesit, ad: 'Kısa eksen karşılaştırma', noktalar },
+        { ...kesit, ad: 'Normal kapak', kirp: [9, 26, 332, 332], noktalar: [noktalar[0]] },
+        { ...kesit, ad: 'Kalsifik kapak', kirp: [346, 26, 332, 332],
+          noktalar: [noktalar[1], { ...noktalar[2], y: 192 }] },
+        { ...kesit, ad: 'Biküspit kapak', kirp: [683, 26, 332, 332], noktalar: noktalar.slice(3) }
+      ]
+    });
+  };
 
   VIZ.kl03f_kopru_res = (el) => SEKIL.cizim(el, {
     baslik: 'İki yapraklı mekanik aort kapağı protezi',

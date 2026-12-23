@@ -62,7 +62,7 @@
     baslik: 'İnen denetimin beyin sapındaki düzeyleri', giris: 'PAG’den başlayıp ponsu, medullayı ve omuriliği seçin. [[K5 s. 331]]',
     gorunumler: [{ ad: 'Sagittal kesit', resim: 'img/anatomi/08-inhibisyon.webp', en: 1024, boy: 1536,
       noktalar: [
-        { x: 451, y: 189, ad: 'Periakuaduktal gri madde', metin: 'PAG endorfinlerden ve opioid reseptörlerinden zengindir. [[K5 s. 330]]' },
+        { x: 487, y: 186, ad: 'Periakuaduktal gri madde', metin: 'PAG endorfinlerden ve opioid reseptörlerinden zengindir. [[K5 s. 330]]' },
         { x: 352, y: 578, ad: 'Pons', metin: 'PAG’den kaynaklanan inhibitör projeksiyonlar pons üzerinden dorsal boynuza ulaşabilir. [[K5 s. 331]]' },
         { x: 467, y: 911, ad: 'Medulla oblongata', metin: 'Nükleus rafe magnusta ara sinaps yapan yol dorsolateral funikulusta aşağı iner. [[K5 s. 331]]' },
         { x: 493, y: 1360, ad: 'Omurilik', metin: 'Beyin sapından inen yollar dorsal boynuzda özellikle I, IIo ve V. laminalarda sonlanır. [[K5 s. 331]]' },

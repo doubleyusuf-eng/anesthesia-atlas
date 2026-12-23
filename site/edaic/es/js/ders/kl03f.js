@@ -585,18 +585,28 @@
   });
 
   /* ============ 8. Klinik resimler (SEKIL.cizim) ============ */
-  VIZ.kl03f_asalan_res = (el) => SEKIL.cizim(el, {
-    baslik: 'Válvula aórtica normal, calcificada y bicúspide (eje corto)',
-    giris: 'Compare la válvula normal de tres valvas con la válvula con degeneración cálcica y la válvula bicúspide. [[K7 s. 767–768]]',
-    gorunumler: [{ ad: 'Comparación en eje corto', resim: '../img/klinik/03f-aort-kapak.webp', en: 1024, boy: 572,
-      noktalar: [
-        { x: 178, y: 285, ad: 'Tres valvas normales y orificio amplio', metin: 'La válvula aórtica normal tiene tres valvas, que se abren en la sístole. [[K7 s. 767]]' },
-        { x: 545, y: 230, ad: 'Nódulos de calcio', metin: 'En la estenosis aórtica calcificada degenerativa, el calcio se deposita en las valvas normales e impide que se abran por completo. [[K7 s. 767]]' },
-        { x: 512, y: 284, ad: 'Orificio estrechado', metin: 'La válvula aórtica estenótica se ve con claridad en el plano medioesofágico de eje corto de la ETE. [[K7 s. 768]]' },
-        { x: 838, y: 215, ad: 'Válvula bicúspide', metin: 'La alteración del número de valvas o de su estructura (con más frecuencia la válvula bicúspide) genera turbulencia, lesiona la válvula y acaba produciendo estenosis. [[K7 s. 767]]' },
-        { x: 850, y: 298, ad: 'Orificio en hendidura', metin: 'En la válvula bicúspide el orificio se sitúa entre las dos valvas; esta estructura es congénita. [[K7 s. 767–768]]' }
-      ] }]
-  });
+  VIZ.kl03f_asalan_res = (el) => {
+    const kesit = { resim: '../img/klinik/03f-aort-kapak.webp', en: 1024, boy: 384 };
+    const noktalar = [
+      { x: 175, y: 192, ad: 'Tres valvas normales y orificio amplio', metin: 'La válvula aórtica normal tiene tres valvas, que se abren en la sístole. [[K7 s. 767]]' },
+      { x: 564, y: 138, ad: 'Nódulos de calcio', metin: 'En la estenosis aórtica calcificada degenerativa, el calcio se deposita en las valvas normales e impide que se abran por completo. [[K7 s. 767]]' },
+      { x: 512, y: 201, ad: 'Orificio estrechado', metin: 'La válvula aórtica estenótica se ve con claridad en el plano medioesofágico de eje corto de la ETE. [[K7 s. 768]]' },
+      { x: 849, y: 110, ad: 'Válvula bicúspide · Valva superior', metin: 'La alteración del número de valvas o de su estructura (con más frecuencia la válvula bicúspide) genera turbulencia, lesiona la válvula y acaba produciendo estenosis. [[K7 s. 767]]' },
+      { x: 849, y: 192, ad: 'Orificio en hendidura', metin: 'En la válvula bicúspide el orificio se sitúa entre las dos valvas; esta estructura es congénita. [[K7 s. 767–768]]' },
+      { x: 849, y: 274, ad: 'Válvula bicúspide · Valva inferior', metin: 'En este corte, el borde libre de la valva inferior forma el límite inferior del orificio. [[K7 s. 767–768]]' }
+    ];
+    return SEKIL.cizim(el, {
+      baslik: 'Válvula aórtica normal, calcificada y bicúspide (eje corto)',
+      giris: 'Compare la válvula normal de tres valvas con la válvula con degeneración cálcica y la válvula bicúspide. [[K7 s. 767–768]]',
+      gorunumler: [
+        { ...kesit, ad: 'Comparación en eje corto', noktalar },
+        { ...kesit, ad: 'Válvula normal', kirp: [9, 26, 332, 332], noktalar: [noktalar[0]] },
+        { ...kesit, ad: 'Válvula calcificada', kirp: [346, 26, 332, 332],
+          noktalar: [noktalar[1], { ...noktalar[2], y: 192 }] },
+        { ...kesit, ad: 'Válvula bicúspide', kirp: [683, 26, 332, 332], noktalar: noktalar.slice(3) }
+      ]
+    });
+  };
 
   VIZ.kl03f_kopru_res = (el) => SEKIL.cizim(el, {
     baslik: 'Prótesis valvular aórtica mecánica bivalva',

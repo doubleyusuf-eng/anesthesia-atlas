@@ -211,7 +211,7 @@
         { x: 298, y: 536, ad: 'Sonda de ecografía', metin: `El diagnóstico puede hacerse con ayuda de la ecografía.${k8(817)}` }] },
       { ad: 'Canal vertebral', resim: '../img/klinik/36b-gergin-omurilik.webp', en: 1024, boy: 1024, noktalar: [
         { x: 258, y: 232, ad: 'Extremo medular normal', metin: `Compare el extremo de la médula del ejemplo de la izquierda con el de la derecha. El esquema no sirve para determinar el nivel.${k8(817)}` },
-        { x: 267, y: 550, ad: 'Filum terminale laxo', metin: `Compare la línea fina y ondulada de la izquierda con la línea recta de la derecha.${k8(817)}` },
+        { x: 249, y: 551, ad: 'Filum terminale laxo', metin: `Compare la línea fina y ondulada de la izquierda con la línea recta de la derecha.${k8(817)}` },
         { x: 769, y: 575, ad: 'Médula traccionada hacia abajo', metin: `La médula anclada se diagnostica mal con frecuencia. Una alteración leve del esfínter o una disestesia perineal pueden hacer sospecharla.${k8(817)}` },
         { x: 783, y: 698, ad: 'Filum tenso', metin: `En el ejemplo de la derecha, siga la línea gruesa que baja desde el extremo de la médula. En la médula anclada puede preferirse un método de analgesia distinto del epidural.${k8(817)}` }] }]
   });

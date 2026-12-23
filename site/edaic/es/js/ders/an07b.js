@@ -76,8 +76,8 @@
         { x: 224, y: 540, ad: 'Pestañas', metin: 'Las pestañas nacen de la unión mucocutánea. [[K5 s. 312]]' },
         { x: 286, y: 380, ad: 'Orbicular de los ojos', metin: 'Las fibras del orbicular se sitúan en un plano profundo al tejido conjuntivo laxo. [[K5 s. 312]]' },
         { x: 363, y: 395, ad: 'Glánd. tarsales', metin: 'Los orificios de las glándulas tarsales están justo detrás de las pestañas. [[K5 s. 312]]' },
-        { x: 442, y: 341, ad: 'Conjuntiva palpebral', metin: 'La mucosa que tapiza el interior del párpado es aquí gruesa y vascularizada. [[K5 s. 312]]' },
-        { x: 738, y: 115, ad: 'Aponeurosis del elev.', metin: 'El elevador del párpado superior participa en el movimiento de este párpado. [[K5 s. 311–313]]' },
+        { x: 480, y: 325, ad: 'Conjuntiva palpebral', metin: 'La mucosa que tapiza el interior del párpado es aquí gruesa y vascularizada. [[K5 s. 312]]' },
+        { x: 603, y: 154, ad: 'Aponeurosis del elev.', metin: 'El elevador del párpado superior participa en el movimiento de este párpado. [[K5 s. 311–313]]' },
       ],
     }],
   });

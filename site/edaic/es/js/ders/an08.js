@@ -62,7 +62,7 @@
     baslik: 'Niveles del tronco encefálico en el control descendente', giris: 'Partiendo de la SGPA, seleccione el puente, el bulbo raquídeo y la médula espinal. [[K5 s. 331]]',
     gorunumler: [{ ad: 'Corte sagital', resim: '../img/anatomi/08-inhibisyon.webp', en: 1024, boy: 1536,
       noktalar: [
-        { x: 451, y: 189, ad: 'Sustancia gris periacueductal', metin: 'La SGPA es rica en endorfinas y en receptores opioides. [[K5 s. 330]]' },
+        { x: 487, y: 186, ad: 'Sustancia gris periacueductal', metin: 'La SGPA es rica en endorfinas y en receptores opioides. [[K5 s. 330]]' },
         { x: 352, y: 578, ad: 'Puente', metin: 'Las proyecciones inhibidoras originadas en la SGPA pueden llegar al asta dorsal a través del puente. [[K5 s. 331]]' },
         { x: 467, y: 911, ad: 'Bulbo raquídeo', metin: 'La vía que hace relevo en el núcleo magno del rafe desciende por el funículo dorsolateral. [[K5 s. 331]]' },
         { x: 493, y: 1360, ad: 'Médula espinal', metin: 'Las vías que descienden desde el tronco encefálico terminan en el asta dorsal, sobre todo en las láminas I, IIo y V. [[K5 s. 331]]' },

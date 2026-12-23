@@ -41,8 +41,8 @@
         ] },
       { ad: 'Derin hedef', resim: 'img/anatomi/06c-blok.webp', en: 1024, boy: 683, kirp: [517, 42, 502, 599],
         noktalar: [
-          { x: 772, y: 385, ad: 'Lateral pterigoid lamina', metin: 'Kafa tabanına dik ilk ilerleyişte yaklaşık 3,5–5,0 cm derinde laminaya ulaşılır. [[K5 s. 269]]' },
-          { x: 854, y: 281, ad: 'Foramen ovale çıkışındaki sinir', metin: 'İğne geri çekilip posterosuperiora yöneltildiğinde laminanın arkasından bu hedefe ulaşır. [[K5 s. 269]]' },
+          { x: 761, y: 375, ad: 'Lateral pterigoid lamina', metin: 'Kafa tabanına dik ilk ilerleyişte yaklaşık 3,5–5,0 cm derinde laminaya ulaşılır. [[K5 s. 269]]' },
+          { x: 857, y: 289, ad: 'Foramen ovale çıkışındaki sinir', metin: 'İğne geri çekilip posterosuperiora yöneltildiğinde laminanın arkasından bu hedefe ulaşır. [[K5 s. 269]]' },
         ] },
     ],
   });

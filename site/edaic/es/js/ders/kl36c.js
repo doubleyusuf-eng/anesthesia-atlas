@@ -190,10 +190,10 @@
         { x: 806, y: 450, ad: 'Cuerno sacro', metin: `Los dos cuernos limitan el hiato a cada lado.${k8(824)}` },
         { x: 814, y: 512, ad: 'Hiato sacro', metin: `La abertura en V se debe a la falta de fusión del arco de S5 y, con frecuencia, de S4; la membrana sacrococcígea la cubre.${k8(824)}` }
       ] },
-      { ad: 'Dirección de la aguja', resim: '../img/klinik/36c-kaudal-igne.webp', en: 1024, boy: 1024, noktalar: [
-        { x: 676, y: 357, ad: 'Primera posición', metin: `En la primera posición la aguja es perpendicular a la piel. La línea tenue solo indica la dirección.${k8(825)}` },
+      { ad: 'Dirección de la aguja', resim: '../img/klinik/36c-kaudal-igne.webp', en: 1024, boy: 1024, kirp: [114, 176, 884, 656], noktalar: [
+        { x: 676, y: 450, ad: 'Primera posición', metin: `En la primera posición la aguja es perpendicular a la piel. La línea tenue solo indica la dirección.${k8(825)}` },
         { x: 741, y: 638, ad: 'Membrana sacrococcígea', metin: `Al perforar la membrana se cambia la dirección.${k8(825)}` },
-        { x: 796, y: 418, ad: 'Segunda posición', metin: `La aguja se orienta en sentido cefálico.${k8(825)}` },
+        { x: 637, y: 625, ad: 'Segunda posición', metin: `La aguja se orienta en sentido cefálico.${k8(825)}` },
         { x: 361, y: 657, ad: 'Extremo del saco dural', metin: `Su distancia al vértice del hiato es de 30 mm de media entre los 10 meses y los 18 años (13,6–54,7 mm). Inyectar el fármaco tras perforar la duramadre puede causar colapso circulatorio o apnea.${k8(824)}` },
         { x: 480, y: 661, ad: 'Grasa epidural', metin: `En el lactante es fluida; con la edad se densifica y la extensión disminuye.${k8(824)}` }
       ] }
@@ -638,7 +638,7 @@
     gorunumler: [{ ad: 'Dos posiciones', resim: '../img/klinik/36c-spinal.webp', en: 1024, boy: 683, noktalar: [
       { x: 121, y: 296, ad: 'Sentado: manos del ayudante', metin: `La posición sentada es una de las dos opciones para la anestesia raquídea.${k8(829)}` },
       { x: 246, y: 436, ad: 'Sentado: punción', metin: `En el lactante la médula y el saco dural terminan más abajo.${k8(829)} La técnica es parecida a la punción lumbar.${k8(829)}` },
-      { x: 267, y: 505, ad: 'LCR en el pabellón de la aguja', metin: `En el lactante en decúbito supino la presión del LCR es baja; la aguja se avanza despacio y antes de avanzar se comprueba el reflujo de LCR.${k8(829)}` },
+      { x: 275, y: 480, ad: 'LCR en el pabellón de la aguja', metin: `En el lactante en decúbito supino la presión del LCR es baja; la aguja se avanza despacio y antes de avanzar se comprueba el reflujo de LCR.${k8(829)}` },
       { x: 714, y: 427, ad: 'De lado: dorso', metin: `En decúbito lateral, la flexión aleja la médula del ligamento amarillo.${k8(826)}` },
       { x: 805, y: 434, ad: 'De lado: punción', metin: `La técnica es parecida a la punción lumbar.${k8(829)}` }
     ] }]

@@ -245,7 +245,7 @@
   /* ---------- 5) Resim: lomber enine kesit (QL) ---------- */
   VIZ.kl23h_ql_resim = (el) => SEKIL.cizim(el, {
     baslik: KL23H_RESIM.ql_resim.ad, giris: KL23H_RESIM.ql_resim.giris,
-    gorunumler: [{ ad: KL23H_RESIM.ql_resim.ad, resim: 'img/klinik/23h-ql.webp', en: 1024, boy: 572, noktalar: KL23H_RESIM.ql_resim.noktalar }],
+    gorunumler: [{ ad: KL23H_RESIM.ql_resim.ad, resim: 'img/klinik/23h-ql.webp', en: 1024, boy: 683, kirp: [95, 0, 835, 683], noktalar: KL23H_RESIM.ql_resim.noktalar }],
   });
 
   /* ---------- 6) QL yaklaşımları: prob yeri, iğne yolu, hedef yüz (K7 s. 1960–1962, Şekil 46–81) ---------- */

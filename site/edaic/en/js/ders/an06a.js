@@ -11,7 +11,7 @@
         { x: 571, y: 248, ad: 'Olfactory tract', metin: 'Mitral cell axons run backwards within the tract. [[K5 s. 248]]' },
         { x: 510, y: 397, ad: 'Optic chiasma', metin: 'Fibres from the medial halves of the retinae cross here. [[K5 s. 250]]' },
         { x: 515, y: 602, ad: 'Basilar artery', metin: 'One of the vessels used to follow the relations between arteries and nerve roots at the base of the brain. [[K5 s. 246]]' },
-        { x: 565, y: 885, ad: 'Vertebral artery', metin: 'In the K5 view of the base of the brain, the vertebral arteries are shown together with the basilar artery. [[K5 s. 246]]' },
+        { x: 548, y: 881, ad: 'Vertebral artery', metin: 'In the K5 view of the base of the brain, the vertebral arteries are shown together with the basilar artery. [[K5 s. 246]]' },
         { x: 365, y: 620, ad: 'Root of nerve V', metin: 'The somatic sensory column relates to facial sensation, and the motor nucleus of V relates to the muscles of the first arch. [[K5 s. 245–247]]' },
       ],
     }],

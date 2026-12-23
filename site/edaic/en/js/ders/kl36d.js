@@ -203,11 +203,11 @@
       { x: 644, y: 351, ad: 'Cricoid cartilage', metin: `Marks the C6 level; the ultrasound probe is also held in an oblique transverse plane at this level.${k8(832)}` },
       { x: 551, y: 382, ad: 'Sternocleidomastoid', metin: `The interscalene needle enters just behind its lateral border.${k8(832)}` },
       { x: 429, y: 351, ad: 'Interscalene entry (Chassaignac’s tubercle)', metin: `Skin projection of the C6 transverse process. Classic direction is 80° to the skin, towards the middle of the clavicle, dorsal and slightly caudal; Borgeat directs it laterally.${k8(832)}` },
-      { x: 365, y: 461, ad: 'Parascalene entry', metin: `The junction of the lower third and upper two thirds of the line from the middle of the clavicle to C6. Far from the pleura and the great vessels.${k8(832)}` },
-      { x: 333, y: 516, ad: 'Middle of the clavicle', metin: `The vertical midclavicular needle enters perpendicularly just below it: contraindicated in children. The anterolateral approach enters 1 cm below, angled laterally.${k8(834)}` },
+      { x: 397, y: 462, ad: 'Parascalene entry', metin: `The junction of the lower third and upper two thirds of the line from the middle of the clavicle to C6. Far from the pleura and the great vessels.${k8(832)}` },
+      { x: 381, y: 518, ad: 'Middle of the clavicle', metin: `The vertical midclavicular needle enters perpendicularly just below it: contraindicated in children. The anterolateral approach enters 1 cm below, angled laterally.${k8(834)}` },
       { x: 222, y: 578, ad: 'Coracoid process', metin: `The medial paracoracoid entry is 1–2 cm caudal and medial to it, depending on age.${k8(834)}` },
       { x: 139, y: 672, ad: 'Deltopectoral groove', metin: `Its caudal end marks the medial paracoracoid entry; the anterolateral needle advances in line with this groove.${k8(834)}` },
-      { x: 313, y: 484, ad: 'Lung apex', metin: `In infants it extends into the neck and is at risk of puncture during periclavicular blocks.${k8(830)}` }
+      { x: 351, y: 463, ad: 'Lung apex', metin: `In infants it extends into the neck and is at risk of puncture during periclavicular blocks.${k8(830)}` }
     ] }]
   });
   VIZ.kl36d_el = (el) => SEKIL.cizim(el, {

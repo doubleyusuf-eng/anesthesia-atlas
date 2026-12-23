@@ -211,7 +211,7 @@
         { x: 298, y: 536, ad: 'Ultrasound probe', metin: `The diagnosis can be made with the help of ultrasound.${k8(817)}` }] },
       { ad: 'Inside the spine', resim: '../img/klinik/36b-gergin-omurilik.webp', en: 1024, boy: 1024, noktalar: [
         { x: 258, y: 232, ad: 'Normal cord end', metin: `Compare the cord end in the left example with the right. The diagram is not for determining level.${k8(817)}` },
-        { x: 267, y: 550, ad: 'Lax filum terminale', metin: `Compare the thin, wavy line on the left with the straight line on the right.${k8(817)}` },
+        { x: 249, y: 551, ad: 'Lax filum terminale', metin: `Compare the thin, wavy line on the left with the straight line on the right.${k8(817)}` },
         { x: 769, y: 575, ad: 'Cord pulled downwards', metin: `A tethered cord is often misdiagnosed. Mild sphincter disturbance or perineal dysaesthesia may raise suspicion.${k8(817)}` },
         { x: 783, y: 698, ad: 'Tight filum', metin: `In the right example, follow the thick line running down from the cord end. In children with a tethered cord, an alternative to epidural analgesia may be preferred.${k8(817)}` }] }]
   });

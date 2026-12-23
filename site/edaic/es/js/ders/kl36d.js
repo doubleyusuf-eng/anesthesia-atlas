@@ -203,11 +203,11 @@
       { x: 644, y: 351, ad: 'Cartílago cricoides', metin: `Indica el nivel de C6. A esta altura también se coloca la sonda en un plano transversal oblicuo.${k8(832)}` },
       { x: 551, y: 382, ad: 'Esternocleidomastoideo', metin: `La aguja interescalénica entra justo detrás de su borde lateral.${k8(832)}` },
       { x: 429, y: 351, ad: 'Entrada interescalénica (tubérculo de Chassaignac)', metin: `Proyección cutánea de la apófisis transversa de C6. La dirección clásica es de 80° respecto a la piel, hacia el punto medio de la clavícula, dorsal y ligeramente caudal; la de Borgeat se dirige lateralmente.${k8(832)}` },
-      { x: 365, y: 461, ad: 'Entrada paraescalénica', metin: `Unión del tercio inferior y los dos tercios superiores de la línea que une el punto medio de la clavícula con C6. Está lejos de la pleura y de los grandes vasos.${k8(832)}` },
-      { x: 333, y: 516, ad: 'Punto medio de la clavícula', metin: `En el abordaje medioclavicular vertical, contraindicado en niños, la aguja entra perpendicularmente justo por debajo. El abordaje anterolateral entra 1 cm por debajo, inclinado hacia lateral.${k8(834)}` },
+      { x: 397, y: 462, ad: 'Entrada paraescalénica', metin: `Unión del tercio inferior y los dos tercios superiores de la línea que une el punto medio de la clavícula con C6. Está lejos de la pleura y de los grandes vasos.${k8(832)}` },
+      { x: 381, y: 518, ad: 'Punto medio de la clavícula', metin: `En el abordaje medioclavicular vertical, contraindicado en niños, la aguja entra perpendicularmente justo por debajo. El abordaje anterolateral entra 1 cm por debajo, inclinado hacia lateral.${k8(834)}` },
       { x: 222, y: 578, ad: 'Apófisis coracoides', metin: `La entrada paracoracoidea medial está 1–2 cm caudal y medial a este punto, según la edad.${k8(834)}` },
       { x: 139, y: 672, ad: 'Surco deltopectoral', metin: `Su extremo caudal indica el punto de la entrada paracoracoidea medial; la aguja anterolateral avanza a la altura de este surco.${k8(834)}` },
-      { x: 313, y: 484, ad: 'Vértice pulmonar', metin: `En el lactante se extiende hacia el cuello; corre riesgo de punción en el abordaje periclavicular.${k8(830)}` }
+      { x: 351, y: 463, ad: 'Vértice pulmonar', metin: `En el lactante se extiende hacia el cuello; corre riesgo de punción en el abordaje periclavicular.${k8(830)}` }
     ] }]
   });
   VIZ.kl36d_el = (el) => SEKIL.cizim(el, {

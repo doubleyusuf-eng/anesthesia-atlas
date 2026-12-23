@@ -585,18 +585,28 @@
   });
 
   /* ============ 8. Klinik resimler (SEKIL.cizim) ============ */
-  VIZ.kl03f_asalan_res = (el) => SEKIL.cizim(el, {
-    baslik: 'Normal, calcified and bicuspid aortic valves (short-axis view)',
-    giris: 'Compare the normal trileaflet valve with calcific degeneration and the bicuspid valve. [[K7 s. 767–768]]',
-    gorunumler: [{ ad: 'Short-axis comparison', resim: '../img/klinik/03f-aort-kapak.webp', en: 1024, boy: 572,
-      noktalar: [
-        { x: 178, y: 285, ad: 'Three normal cusps and a wide orifice', metin: 'The normal aortic valve is trileaflet; the leaflets open in systole. [[K7 s. 767]]' },
-        { x: 545, y: 230, ad: 'Calcium nodules', metin: 'In degenerative calcific aortic stenosis, calcium is deposited in normal leaflets and prevents them from opening fully. [[K7 s. 767]]' },
-        { x: 512, y: 284, ad: 'Narrowed orifice', metin: 'The stenotic aortic valve is clearly seen on the TOE mid-oesophageal short-axis view. [[K7 s. 768]]' },
-        { x: 838, y: 215, ad: 'Bicuspid valve', metin: 'An abnormal number of leaflets or abnormal leaflet structure (most often a bicuspid valve) causes turbulence, damages the valve and eventually leads to stenosis. [[K7 s. 767]]' },
-        { x: 850, y: 298, ad: 'Slit-like orifice', metin: 'In a bicuspid valve the orifice lies between the two leaflets; this structure is congenital. [[K7 s. 767–768]]' }
-      ] }]
-  });
+  VIZ.kl03f_asalan_res = (el) => {
+    const kesit = { resim: '../img/klinik/03f-aort-kapak.webp', en: 1024, boy: 384 };
+    const noktalar = [
+      { x: 175, y: 192, ad: 'Three normal cusps and a wide orifice', metin: 'The normal aortic valve is trileaflet; the leaflets open in systole. [[K7 s. 767]]' },
+      { x: 564, y: 138, ad: 'Calcium nodules', metin: 'In degenerative calcific aortic stenosis, calcium is deposited in normal leaflets and prevents them from opening fully. [[K7 s. 767]]' },
+      { x: 512, y: 201, ad: 'Narrowed orifice', metin: 'The stenotic aortic valve is clearly seen on the TOE mid-oesophageal short-axis view. [[K7 s. 768]]' },
+      { x: 849, y: 110, ad: 'Bicuspid valve · Upper leaflet', metin: 'An abnormal number of leaflets or abnormal leaflet structure (most often a bicuspid valve) causes turbulence, damages the valve and eventually leads to stenosis. [[K7 s. 767]]' },
+      { x: 849, y: 192, ad: 'Slit-like orifice', metin: 'In a bicuspid valve the orifice lies between the two leaflets; this structure is congenital. [[K7 s. 767–768]]' },
+      { x: 849, y: 274, ad: 'Bicuspid valve · Lower leaflet', metin: 'In this view, the free edge of the lower leaflet forms the lower border of the orifice. [[K7 s. 767–768]]' }
+    ];
+    return SEKIL.cizim(el, {
+      baslik: 'Normal, calcified and bicuspid aortic valves (short-axis view)',
+      giris: 'Compare the normal trileaflet valve with calcific degeneration and the bicuspid valve. [[K7 s. 767–768]]',
+      gorunumler: [
+        { ...kesit, ad: 'Short-axis comparison', noktalar },
+        { ...kesit, ad: 'Normal valve', kirp: [9, 26, 332, 332], noktalar: [noktalar[0]] },
+        { ...kesit, ad: 'Calcified valve', kirp: [346, 26, 332, 332],
+          noktalar: [noktalar[1], { ...noktalar[2], y: 192 }] },
+        { ...kesit, ad: 'Bicuspid valve', kirp: [683, 26, 332, 332], noktalar: noktalar.slice(3) }
+      ]
+    });
+  };
 
   VIZ.kl03f_kopru_res = (el) => SEKIL.cizim(el, {
     baslik: 'Bileaflet mechanical aortic valve prosthesis',

@@ -11,7 +11,7 @@
         { x: 571, y: 248, ad: 'Olfaktör traktus', metin: 'Mitral hücre aksonları traktus içinde arkaya ilerler. [[K5 s. 248]]' },
         { x: 510, y: 397, ad: 'Optik kiazma', metin: 'Medial retina yarılarından gelen lifler burada çaprazlaşır. [[K5 s. 250]]' },
         { x: 515, y: 602, ad: 'Baziler arter', metin: 'Beyin tabanındaki arter ve sinir kökü komşuluklarının izlendiği damarlardan biridir. [[K5 s. 246]]' },
-        { x: 565, y: 885, ad: 'Vertebral arter', metin: 'K5’in beyin tabanı görünümünde vertebral arterler ile baziler arter birlikte gösterilir. [[K5 s. 246]]' },
+        { x: 548, y: 881, ad: 'Vertebral arter', metin: 'K5’in beyin tabanı görünümünde vertebral arterler ile baziler arter birlikte gösterilir. [[K5 s. 246]]' },
         { x: 365, y: 620, ad: 'V. sinirin kökü', metin: 'Somatik duyu sütunu yüz duyusuyla, V’in motor çekirdeği birinci ark kaslarıyla ilişkilidir. [[K5 s. 245–247]]' },
       ],
     }],

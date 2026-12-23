@@ -190,10 +190,10 @@
         { x: 806, y: 450, ad: 'Sakral kornu', metin: `İki kornu hiatusu iki yandan sınırlar.${k8(824)}` },
         { x: 814, y: 512, ad: 'Sakral hiatus', metin: `V biçimli açıklık S5 ve sıklıkla S4 arkının birleşmemesindendir; üstünü sakrokoksigeal membran örter.${k8(824)}` }
       ] },
-      { ad: 'İğne yönü', resim: 'img/klinik/36c-kaudal-igne.webp', en: 1024, boy: 1024, noktalar: [
-        { x: 676, y: 357, ad: 'Birinci konum', metin: `İlk konumda iğne cilde diktir. Soluk çizgi yalnız yönü gösterir.${k8(825)}` },
+      { ad: 'İğne yönü', resim: 'img/klinik/36c-kaudal-igne.webp', en: 1024, boy: 1024, kirp: [114, 176, 884, 656], noktalar: [
+        { x: 676, y: 450, ad: 'Birinci konum', metin: `İlk konumda iğne cilde diktir. Soluk çizgi yalnız yönü gösterir.${k8(825)}` },
         { x: 741, y: 638, ad: 'Sakrokoksigeal membran', metin: `Membran delinince yön değiştirilir.${k8(825)}` },
-        { x: 796, y: 418, ad: 'İkinci konum', metin: `İğne sefale çevrilir.${k8(825)}` },
+        { x: 637, y: 625, ad: 'İkinci konum', metin: `İğne sefale çevrilir.${k8(825)}` },
         { x: 361, y: 657, ad: 'Dural kesenin ucu', metin: `Hiatusun tepesinden uzaklığı 10 ay–18 yaşta ortalama 30 mm’dir (13,6–54,7 mm). Duraya girip ilaç vermek dolaşım kollapsı ya da apne yapabilir.${k8(824)}` },
         { x: 480, y: 661, ad: 'Epidural yağ', metin: `Bebekte akışkandır; yaşla yoğunlaşır ve yayılım azalır.${k8(824)}` }
       ] }
@@ -638,7 +638,7 @@
     gorunumler: [{ ad: 'İki pozisyon', resim: 'img/klinik/36c-spinal.webp', en: 1024, boy: 683, noktalar: [
       { x: 121, y: 296, ad: 'Oturur: yardımcının elleri', metin: `Oturur pozisyon, spinal için iki seçenekten biridir.${k8(829)}` },
       { x: 246, y: 436, ad: 'Oturur: iğne girişi', metin: `Bebekte kord ve dural kese daha aşağıda biter.${k8(829)} Teknik lomber ponksiyona benzer.${k8(829)}` },
-      { x: 267, y: 505, ad: 'İğne göbeğinde BOS', metin: `Sırtüstü bebekte BOS basıncı düşüktür; iğne yavaş ilerletilir, ilerlemeden önce BOS geri akışı kontrol edilir.${k8(829)}` },
+      { x: 275, y: 480, ad: 'İğne göbeğinde BOS', metin: `Sırtüstü bebekte BOS basıncı düşüktür; iğne yavaş ilerletilir, ilerlemeden önce BOS geri akışı kontrol edilir.${k8(829)}` },
       { x: 714, y: 427, ad: 'Yan: sırt', metin: `Yan pozisyonda bükülme kordu ligamentum flavumdan uzaklaştırır.${k8(826)}` },
       { x: 805, y: 434, ad: 'Yan: iğne girişi', metin: `Teknik lomber ponksiyona benzer.${k8(829)}` }
     ] }]

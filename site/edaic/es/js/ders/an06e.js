@@ -95,7 +95,7 @@
     gorunumler: [
       { ad: 'Cara lateral del cuello', resim: '../img/anatomi/06e-aksesuar.webp', en: 1024, boy: 936,
         noktalar: [
-          { x: 479, y: 115, ad: 'Trago', metin: 'Al trazar la proyección superficial del XI, comience por esta referencia en la parte superior. [[K5 s. 290]]' },
+          { x: 458, y: 96, ad: 'Trago', metin: 'Al trazar la proyección superficial del XI, comience por esta referencia en la parte superior. [[K5 s. 290]]' },
           { x: 425, y: 451, ad: 'Esternocleidomastoideo', metin: 'El XI perfora e inerva este músculo; la unión de los tercios superior y medio del borde posterior es la referencia de superficie del nervio. [[K5 s. 290]]' },
           { x: 575, y: 478, ad: 'Nervio accesorio', metin: 'El nervio que atraviesa el triángulo posterior puede lesionarse en la disección de los ganglios linfáticos del cuello. [[K5 s. 290]]' },
           { x: 710, y: 598, ad: 'Trapecio', metin: 'El nervio llega al borde anterior del músculo y entra en su cara profunda. [[K5 s. 290]]' },

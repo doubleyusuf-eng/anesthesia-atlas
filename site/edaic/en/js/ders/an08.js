@@ -62,7 +62,7 @@
     baslik: 'Brainstem levels of descending control', giris: 'Starting from the PAG, select the pons, the medulla and the spinal cord. [[K5 s. 331]]',
     gorunumler: [{ ad: 'Sagittal section', resim: '../img/anatomi/08-inhibisyon.webp', en: 1024, boy: 1536,
       noktalar: [
-        { x: 451, y: 189, ad: 'Periaqueductal grey matter', metin: 'The PAG is rich in endorphins and opioid receptors. [[K5 s. 330]]' },
+        { x: 487, y: 186, ad: 'Periaqueductal grey matter', metin: 'The PAG is rich in endorphins and opioid receptors. [[K5 s. 330]]' },
         { x: 352, y: 578, ad: 'Pons', metin: 'Inhibitory projections originating from the PAG can reach the dorsal horn via the pons. [[K5 s. 331]]' },
         { x: 467, y: 911, ad: 'Medulla oblongata', metin: 'The pathway that relays in the nucleus raphe magnus descends in the dorsolateral funiculus. [[K5 s. 331]]' },
         { x: 493, y: 1360, ad: 'Spinal cord', metin: 'Descending pathways from the brainstem terminate in the dorsal horn, especially in laminae I, IIo and V. [[K5 s. 331]]' },

@@ -41,8 +41,8 @@
         ] },
       { ad: 'Deep target', resim: '../img/anatomi/06c-blok.webp', en: 1024, boy: 683, kirp: [517, 42, 502, 599],
         noktalar: [
-          { x: 772, y: 385, ad: 'Lateral pterygoid plate', metin: 'On the first advance perpendicular to the skull base, the plate is reached at a depth of about 3.5–5.0 cm. [[K5 s. 269]]' },
-          { x: 854, y: 281, ad: 'Nerve at the exit of the foramen ovale', metin: 'When the needle is withdrawn and redirected posterosuperiorly, it reaches this target behind the plate. [[K5 s. 269]]' },
+          { x: 761, y: 375, ad: 'Lateral pterygoid plate', metin: 'On the first advance perpendicular to the skull base, the plate is reached at a depth of about 3.5–5.0 cm. [[K5 s. 269]]' },
+          { x: 857, y: 289, ad: 'Nerve at the exit of the foramen ovale', metin: 'When the needle is withdrawn and redirected posterosuperiorly, it reaches this target behind the plate. [[K5 s. 269]]' },
         ] },
     ],
   });

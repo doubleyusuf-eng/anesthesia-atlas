@@ -203,11 +203,11 @@
       { x: 644, y: 351, ad: 'Krikoid kıkırdak', metin: `C6 düzeyini verir; ultrason probu da bu düzeyde transvers oblik tutulur.${k8(832)}` },
       { x: 551, y: 382, ad: 'Sternokleidomastoid', metin: `İnterskalen iğne, lateral kenarının hemen arkasından girer.${k8(832)}` },
       { x: 429, y: 351, ad: 'İnterskalen giriş (Chassaignac tüberkülü)', metin: `C6 transvers çıkıntısının deri izdüşümü. Klasik yön cilde 80°, klavikula ortasına, dorsale ve hafif kaudale; Borgeat laterale yönelir.${k8(832)}` },
-      { x: 365, y: 461, ad: 'Paraskalen giriş', metin: `Klavikula ortası–C6 çizgisinin alt üçte biri ile üst üçte ikisinin birleşimi. Plevradan ve büyük damarlardan uzaktır.${k8(832)}` },
-      { x: 333, y: 516, ad: 'Klavikulanın ortası', metin: `Vertikal midklaviküler iğne hemen altından dik girer: çocukta kontrendike. Anterolateral yaklaşım 1 cm altından, laterale eğik girer.${k8(834)}` },
+      { x: 397, y: 462, ad: 'Paraskalen giriş', metin: `Klavikula ortası–C6 çizgisinin alt üçte biri ile üst üçte ikisinin birleşimi. Plevradan ve büyük damarlardan uzaktır.${k8(832)}` },
+      { x: 381, y: 518, ad: 'Klavikulanın ortası', metin: `Vertikal midklaviküler iğne hemen altından dik girer: çocukta kontrendike. Anterolateral yaklaşım 1 cm altından, laterale eğik girer.${k8(834)}` },
       { x: 222, y: 578, ad: 'Korakoid çıkıntı', metin: `Medial parakorakoid giriş bunun yaşa göre 1–2 cm kaudal ve medialindedir.${k8(834)}` },
       { x: 139, y: 672, ad: 'Deltopektoral oluk', metin: `Kaudal ucu medial parakorakoid girişin yerini verir; anterolateral iğne bu oluk hizasında ilerler.${k8(834)}` },
-      { x: 313, y: 484, ad: 'Akciğer tepesi', metin: `Bebekte boyna uzanır; periklaviküler iğnenin tehlikesidir.${k8(830)}` }
+      { x: 351, y: 463, ad: 'Akciğer tepesi', metin: `Bebekte boyna uzanır; periklaviküler iğnenin tehlikesidir.${k8(830)}` }
     ] }]
   });
   VIZ.kl36d_el = (el) => SEKIL.cizim(el, {

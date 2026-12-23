@@ -211,7 +211,7 @@
         { x: 298, y: 536, ad: 'Ultrason probu', metin: `Tanı ultrason yardımıyla konabilir.${k8(817)}` }] },
       { ad: 'Omurga içi', resim: 'img/klinik/36b-gergin-omurilik.webp', en: 1024, boy: 1024, noktalar: [
         { x: 258, y: 232, ad: 'Normal omurilik ucu', metin: `Soldaki örnekte omurilik ucunu sağdakiyle karşılaştırın. Şema düzey tayini için değildir.${k8(817)}` },
-        { x: 267, y: 550, ad: 'Gevşek filum terminale', metin: `Soldaki ince, dalgalı çizgiyi sağdaki düz çizgiyle karşılaştırın.${k8(817)}` },
+        { x: 249, y: 551, ad: 'Gevşek filum terminale', metin: `Soldaki ince, dalgalı çizgiyi sağdaki düz çizgiyle karşılaştırın.${k8(817)}` },
         { x: 769, y: 575, ad: 'Aşağı çekilmiş omurilik', metin: `Gergin omurilik sıkça yanlış tanı alır. Hafif sfinkter bozukluğu veya perineal dizestezi kuşku uyandırabilir.${k8(817)}` },
         { x: 783, y: 698, ad: 'Gergin filum', metin: `Sağdaki örnekte omurilik ucundan aşağı uzanan kalın çizgiyi izleyin. Gergin omurilikte epidural dışında bir analjezi yöntemi tercih edilebilir.${k8(817)}` }] }]
   });

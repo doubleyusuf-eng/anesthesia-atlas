@@ -397,7 +397,7 @@
         noktalar: noktalar.map(([x, y, ad], i) => ({ x, y, ad, metin: O()[id][i] })) }] });
   }
   VIZ.kl23b_kose = (el) => resim(el, 'kose', '../img/klinik/23b-kose.webp', 'Needle direction for the supraclavicular approach', 1024, 525, 'Colour section', [
-    [440, 400, 'First rib'], [571, 240, 'Subclavian artery'], [421, 213, 'Plexus divisions'], [318, 247, 'In-plane needle']
+    [440, 400, 'First rib'], [571, 240, 'Subclavian artery'], [421, 213, 'Plexus divisions'], [410, 281, 'In-plane needle']
   ]);
   VIZ.kl23b_kordlar = (el) => resim(el, 'kordlar', '../img/klinik/23b-kordlar.webp', 'Relationship of the cords to the axillary artery', 1024, 512, 'Parasagittal section', [
     [466, 263, 'Axillary artery'], [784, 279, 'Axillary vein'], [352, 272, 'Lateral cord'], [586, 275, 'Medial cord'], [468, 365, 'Posterior cord']

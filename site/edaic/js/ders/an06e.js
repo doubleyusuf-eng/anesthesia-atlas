@@ -95,7 +95,7 @@
     gorunumler: [
       { ad: 'Boynun yan yüzü', resim: 'img/anatomi/06e-aksesuar.webp', en: 1024, boy: 936,
         noktalar: [
-          { x: 479, y: 115, ad: 'Tragus', metin: 'XI’in yüzey izdüşümünü çizerken üstte bu işaretten başlayın. [[K5 s. 290]]' },
+          { x: 458, y: 96, ad: 'Tragus', metin: 'XI’in yüzey izdüşümünü çizerken üstte bu işaretten başlayın. [[K5 s. 290]]' },
           { x: 425, y: 451, ad: 'Sternokleidomastoid', metin: 'XI bu kası deler ve inerve eder, arka kenarın üst ve orta üçte birinin birleşimi sinirin yüzey işaretidir. [[K5 s. 290]]' },
           { x: 575, y: 478, ad: 'Aksesuar sinir', metin: 'Posterior üçgeni geçen sinir, boyun lenf nodu diseksiyonunda hasar görebilir. [[K5 s. 290]]' },
           { x: 710, y: 598, ad: 'Trapez', metin: 'Sinir kasın ön kenarına ulaşır ve derin yüzüne girer. [[K5 s. 290]]' },

@@ -95,7 +95,7 @@
     gorunumler: [
       { ad: 'Side of the neck', resim: '../img/anatomi/06e-aksesuar.webp', en: 1024, boy: 936,
         noktalar: [
-          { x: 479, y: 115, ad: 'Tragus', metin: 'When drawing the surface projection of XI, start from this landmark at the top. [[K5 s. 290]]' },
+          { x: 458, y: 96, ad: 'Tragus', metin: 'When drawing the surface projection of XI, start from this landmark at the top. [[K5 s. 290]]' },
           { x: 425, y: 451, ad: 'Sternocleidomastoid', metin: 'XI pierces and supplies this muscle, and the junction of the upper and middle thirds of the posterior border is the surface landmark of the nerve. [[K5 s. 290]]' },
           { x: 575, y: 478, ad: 'Accessory nerve', metin: 'The nerve crossing the posterior triangle may be damaged during cervical lymph node dissection. [[K5 s. 290]]' },
           { x: 710, y: 598, ad: 'Trapezius', metin: 'The nerve reaches the anterior border of the muscle and enters its deep surface. [[K5 s. 290]]' },

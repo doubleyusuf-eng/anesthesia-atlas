@@ -11,7 +11,7 @@
         { x: 571, y: 248, ad: 'Tracto olfatorio', metin: 'Los axones de las células mitrales avanzan hacia atrás dentro del tracto. [[K5 s. 248]]' },
         { x: 510, y: 397, ad: 'Quiasma óptico', metin: 'Aquí se cruzan las fibras de las mitades mediales de la retina. [[K5 s. 250]]' },
         { x: 515, y: 602, ad: 'Arteria basilar', metin: 'Es uno de los vasos que permiten apreciar las relaciones entre las arterias y las raíces nerviosas en la base del encéfalo. [[K5 s. 246]]' },
-        { x: 565, y: 885, ad: 'Arteria vertebral', metin: 'En la vista de la base del encéfalo de K5 se muestran juntas las arterias vertebrales y la arteria basilar. [[K5 s. 246]]' },
+        { x: 548, y: 881, ad: 'Arteria vertebral', metin: 'En la vista de la base del encéfalo de K5 se muestran juntas las arterias vertebrales y la arteria basilar. [[K5 s. 246]]' },
         { x: 365, y: 620, ad: 'Raíz del nervio V', metin: 'La columna sensitiva somática se relaciona con la sensibilidad facial y el núcleo motor del V, con los músculos del primer arco. [[K5 s. 245–247]]' },
       ],
     }],

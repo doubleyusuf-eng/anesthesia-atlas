@@ -41,8 +41,8 @@
         ] },
       { ad: 'Diana profunda', resim: '../img/anatomi/06c-blok.webp', en: 1024, boy: 683, kirp: [517, 42, 502, 599],
         noktalar: [
-          { x: 772, y: 385, ad: 'Lámina pterigoidea lateral', metin: 'En el primer avance, perpendicular a la base del cráneo, se alcanza la lámina a unos 3,5–5,0 cm de profundidad. [[K5 s. 269]]' },
-          { x: 854, y: 281, ad: 'Nervio a la salida del foramen oval', metin: 'Una vez retirada y orientada hacia atrás y hacia arriba, la aguja alcanza este objetivo por detrás de la lámina. [[K5 s. 269]]' },
+          { x: 761, y: 375, ad: 'Lámina pterigoidea lateral', metin: 'En el primer avance, perpendicular a la base del cráneo, se alcanza la lámina a unos 3,5–5,0 cm de profundidad. [[K5 s. 269]]' },
+          { x: 857, y: 289, ad: 'Nervio a la salida del foramen oval', metin: 'Una vez retirada y orientada hacia atrás y hacia arriba, la aguja alcanza este objetivo por detrás de la lámina. [[K5 s. 269]]' },
         ] },
     ],
   });

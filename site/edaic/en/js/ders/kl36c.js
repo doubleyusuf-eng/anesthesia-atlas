@@ -190,10 +190,10 @@
         { x: 806, y: 450, ad: 'Sacral cornu', metin: `The two cornua bound the hiatus on either side.${k8(824)}` },
         { x: 814, y: 512, ad: 'Sacral hiatus', metin: `The V-shaped opening is due to non-fusion of the arch of S5 and often S4; the sacrococcygeal membrane covers it.${k8(824)}` }
       ] },
-      { ad: 'Needle direction', resim: '../img/klinik/36c-kaudal-igne.webp', en: 1024, boy: 1024, noktalar: [
-        { x: 676, y: 357, ad: 'First position', metin: `In the first position the needle is perpendicular to the skin. The faint line shows only the direction.${k8(825)}` },
+      { ad: 'Needle direction', resim: '../img/klinik/36c-kaudal-igne.webp', en: 1024, boy: 1024, kirp: [114, 176, 884, 656], noktalar: [
+        { x: 676, y: 450, ad: 'First position', metin: `In the first position the needle is perpendicular to the skin. The faint line shows only the direction.${k8(825)}` },
         { x: 741, y: 638, ad: 'Sacrococcygeal membrane', metin: `Once the membrane is pierced, the direction is changed.${k8(825)}` },
-        { x: 796, y: 418, ad: 'Second position', metin: `The needle is turned cephalad.${k8(825)}` },
+        { x: 637, y: 625, ad: 'Second position', metin: `The needle is turned cephalad.${k8(825)}` },
         { x: 361, y: 657, ad: 'Tip of the dural sac', metin: `In children aged 10 months–18 years, the mean distance from the apex of the hiatus is 30 mm (13.6–54.7 mm). Injecting the drug after puncturing the dura can cause circulatory collapse or apnoea.${k8(824)}` },
         { x: 480, y: 661, ad: 'Epidural fat', metin: `In the infant it is fluid; it becomes denser with age and spread decreases.${k8(824)}` }
       ] }
@@ -638,7 +638,7 @@
     gorunumler: [{ ad: 'Two positions', resim: '../img/klinik/36c-spinal.webp', en: 1024, boy: 683, noktalar: [
       { x: 121, y: 296, ad: 'Sitting: the assistant\'s hands', metin: `The sitting position is one of two options for spinal anaesthesia.${k8(829)}` },
       { x: 246, y: 436, ad: 'Sitting: needle entry', metin: `In the infant the cord and dural sac end lower.${k8(829)} The technique resembles lumbar puncture.${k8(829)}` },
-      { x: 267, y: 505, ad: 'CSF in the needle hub', metin: `In the supine infant CSF pressure is low; advance the needle slowly and check for CSF backflow before advancing.${k8(829)}` },
+      { x: 275, y: 480, ad: 'CSF in the needle hub', metin: `In the supine infant CSF pressure is low; advance the needle slowly and check for CSF backflow before advancing.${k8(829)}` },
       { x: 714, y: 427, ad: 'Lateral: back', metin: `In the lateral position, flexion moves the cord away from the ligamentum flavum.${k8(826)}` },
       { x: 805, y: 434, ad: 'Lateral: needle entry', metin: `The technique resembles lumbar puncture.${k8(829)}` }
     ] }]

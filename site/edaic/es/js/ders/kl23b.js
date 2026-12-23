@@ -397,7 +397,7 @@
         noktalar: noktalar.map(([x, y, ad], i) => ({ x, y, ad, metin: O()[id][i] })) }] });
   }
   VIZ.kl23b_kose = (el) => resim(el, 'kose', '../img/klinik/23b-kose.webp', 'Dirección de la aguja en el abordaje supraclavicular', 1024, 525, 'Corte en color', [
-    [440, 400, 'Primera costilla'], [571, 240, 'Arteria subclavia'], [421, 213, 'Divisiones del plexo'], [318, 247, 'Aguja en plano']
+    [440, 400, 'Primera costilla'], [571, 240, 'Arteria subclavia'], [421, 213, 'Divisiones del plexo'], [410, 281, 'Aguja en plano']
   ]);
   VIZ.kl23b_kordlar = (el) => resim(el, 'kordlar', '../img/klinik/23b-kordlar.webp', 'Relación de los fascículos con la arteria axilar', 1024, 512, 'Corte parasagital', [
     [466, 263, 'Arteria axilar'], [784, 279, 'Vena axilar'], [352, 272, 'Fascículo lateral'], [586, 275, 'Fascículo medial'], [468, 365, 'Fascículo posterior']

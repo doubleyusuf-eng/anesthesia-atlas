@@ -397,7 +397,7 @@
         noktalar: noktalar.map(([x, y, ad], i) => ({ x, y, ad, metin: O()[id][i] })) }] });
   }
   VIZ.kl23b_kose = (el) => resim(el, 'kose', 'img/klinik/23b-kose.webp', 'Supraklaviküler girişte iğnenin doğrultusu', 1024, 525, 'Renkli kesit', [
-    [440, 400, 'İlk kaburga'], [571, 240, 'Subklaviyen arter'], [421, 213, 'Pleksus divizyonları'], [318, 247, 'Düzlem içi iğne']
+    [440, 400, 'İlk kaburga'], [571, 240, 'Subklaviyen arter'], [421, 213, 'Pleksus divizyonları'], [410, 281, 'Düzlem içi iğne']
   ]);
   VIZ.kl23b_kordlar = (el) => resim(el, 'kordlar', 'img/klinik/23b-kordlar.webp', 'Kordların aksiller arterle ilişkisi', 1024, 512, 'Parasagittal kesit', [
     [466, 263, 'Aksiller arter'], [784, 279, 'Aksiller ven'], [352, 272, 'Lateral kord'], [586, 275, 'Medial kord'], [468, 365, 'Posterior kord']

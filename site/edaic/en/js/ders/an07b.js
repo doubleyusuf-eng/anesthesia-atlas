@@ -76,8 +76,8 @@
         { x: 224, y: 540, ad: 'Eyelashes', metin: 'The lashes arise at the mucocutaneous junction. [[K5 s. 312]]' },
         { x: 286, y: 380, ad: 'Orbicularis oculi', metin: 'The orbicularis fibres lie deep to the loose connective tissue. [[K5 s. 312]]' },
         { x: 363, y: 395, ad: 'Tarsal glands', metin: 'The openings of the tarsal glands lie just behind the lashes. [[K5 s. 312]]' },
-        { x: 442, y: 341, ad: 'Palpebral conjunctiva', metin: 'The mucosa lining the inside of the lid is thick and vascular here. [[K5 s. 312]]' },
-        { x: 738, y: 115, ad: 'Levator aponeurosis', metin: 'Levator palpebrae superioris takes part in the movement of the upper lid. [[K5 s. 311–313]]' },
+        { x: 480, y: 325, ad: 'Palpebral conjunctiva', metin: 'The mucosa lining the inside of the lid is thick and vascular here. [[K5 s. 312]]' },
+        { x: 603, y: 154, ad: 'Levator aponeurosis', metin: 'Levator palpebrae superioris takes part in the movement of the upper lid. [[K5 s. 311–313]]' },
       ],
     }],
   });

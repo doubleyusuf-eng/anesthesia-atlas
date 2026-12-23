@@ -76,8 +76,8 @@
         { x: 224, y: 540, ad: 'Kirpikler', metin: 'Kirpikler mukokutanöz birleşimden çıkar. [[K5 s. 312]]' },
         { x: 286, y: 380, ad: 'Orbikülaris okuli', metin: 'Gevşek bağ dokusunun derininde orbikülaris lifleri yer alır. [[K5 s. 312]]' },
         { x: 363, y: 395, ad: 'Tarsal bezler', metin: 'Tarsal bezlerin ağızları kirpiklerin hemen arkasındadır. [[K5 s. 312]]' },
-        { x: 442, y: 341, ad: 'Palpebral konjonktiva', metin: 'Kapağın içini döşeyen mukoza burada kalın ve damarlıdır. [[K5 s. 312]]' },
-        { x: 738, y: 115, ad: 'Levator aponevrozu', metin: 'Levator palpebrae superioris üst kapağın hareketine katılır. [[K5 s. 311–313]]' },
+        { x: 480, y: 325, ad: 'Palpebral konjonktiva', metin: 'Kapağın içini döşeyen mukoza burada kalın ve damarlıdır. [[K5 s. 312]]' },
+        { x: 603, y: 154, ad: 'Levator aponevrozu', metin: 'Levator palpebrae superioris üst kapağın hareketine katılır. [[K5 s. 311–313]]' },
       ],
     }],
   });
